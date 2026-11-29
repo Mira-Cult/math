@@ -99,7 +99,7 @@ class AtlasTest(unittest.TestCase):
             exp = literal(ROOT/spec["source"])
             self.assertEqual(len(exp),2*spec["states"])
             for is_preview, path in [(False, key+".svg"), (True, key+"-preview.svg")]:
-                if is_preview and spec["role"] != "main":
+                if is_preview and spec["role"] == "pipeline":
                     continue
                 with self.subTest(machine=key, preview=is_preview):
                     pic = ET.parse(ROOT/"atlas"/path).getroot()
@@ -124,12 +124,40 @@ class AtlasTest(unittest.TestCase):
                     self.assertEqual(cells, {t:v for t,v in exp.items()
                                             if not is_preview or t[0] in subset})
 
+    def test_clickable_machine_figures(self):
+        cases = {
+            "collatz/evaluator12": [("collatz12", True)],
+            "collatz/cycle16": [("collatz16", True)],
+            "collatz/beeping17": [("collatz17", True)],
+            "pa-independent-beepers": [("pa27", True), ("pa28", True)],
+            "pa-independent-beepers/machines/M27": [("pa27", True)],
+            "pa-independent-beepers/machines/M28": [("pa28", True)],
+            "pa-soundness-236": [(name, False) for name in
+                                 ("pa236", "pa237", "pa804", "pa926")],
+            "p-equals-np-285": [("pnp285", False), ("pnp286", False)],
+            "np-equals-conp/beeper266": [("npconp266", False), ("npconp267", False)],
+            "np-equals-conp/beeper284": [("npconp284", False), ("npconp285", False)],
+        }
+        for page, figures in cases.items():
+            path = ROOT / page
+            text = (path/"README.md").read_text(encoding="utf-8")
+            links = re.findall(r"\[!\[[^\]]+\]\(([^ )]+)\)\]\(([^ )]+)\)", text)
+            linked = {((path/src).resolve(), (path/href).resolve()) for src, href in links}
+            for key, full_inline in figures:
+                with self.subTest(page=page, machine=key):
+                    svg = ROOT/"atlas"/(key+".svg")
+                    inline = svg if full_inline else ROOT/"atlas"/(key+"-preview.svg")
+                    self.assertIn((inline, svg), linked)
+                    self.assertTrue(inline.is_file())
+                    self.assertTrue(svg.is_file())
+
     def test_atlas_links(self):
         # Only new atlas-navigation links; do not claim a legacy proof-link audit.
         pages = [ROOT/"atlas/README.md",ROOT/"README.md"]
         pages += [p for p in ROOT.glob("*/README.md") if p.parent.name != "atlas"]
         pages += [p for p in ROOT.glob("*/*/README.md") if
                   p.parent.parent.name in {"collatz","np-equals-conp"}]
+        pages += list(ROOT.glob("pa-independent-beepers/machines/*/README.md"))
         count = 0
         for p in pages:
             for target in re.findall(r"\]\(([^ )]+)\)",p.read_text(encoding="utf-8")):

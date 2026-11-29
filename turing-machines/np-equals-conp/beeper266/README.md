@@ -19,7 +19,11 @@ changed 266-state implementation.
 
 [![266-state NP versus coNP beeper with the marked arm highlighted](../../atlas/npconp266-preview.svg)](../../atlas/npconp266.svg)
 
-[267-state exit companion](../../atlas/npconp267.svg).
+### 267-state companion
+
+[Open the full companion atlas](../../atlas/npconp267.svg).
+
+[![Start and both exits from state 1 in the 267-state companion](../../atlas/npconp267-preview.svg)](../../atlas/npconp267.svg)
 
 ## Start here
 

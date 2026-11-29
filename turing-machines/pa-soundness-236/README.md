@@ -33,6 +33,18 @@ verification inputs.
 
 [![M236: four bit-output arms highlighted](../atlas/pa236-preview.svg)](../atlas/pa236.svg)
 
+### Parent and archived bindings
+
+These views label the literal emitted bits. They do not extend the M236 theorem
+to another table. Click a figure to see every row.
+
+[![Raw 237-state parent of M236](../atlas/pa237-preview.svg)](../atlas/pa237.svg)
+
+[![Archived PA804 successor binding](../atlas/pa804-preview.svg)](../atlas/pa804.svg)
+
+[![Frozen PA926 integration binding](../atlas/pa926-preview.svg)](../atlas/pa926.svg)
+
+
 ## Start here
 
 - [Exact 472-row machine](machine.tm), including its initial configuration and

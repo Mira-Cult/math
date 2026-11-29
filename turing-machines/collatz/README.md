@@ -17,10 +17,9 @@ different reductions; none asserts the Collatz conjecture.
 [16-state cycle detector](../atlas/collatz16.svg) ·
 [17-state blank-tape beeper](../atlas/collatz17.svg).
 The halt target Z is not counted as a working state. The beeper instead
-marks exits from O. The 12- and 16-state packages include their own previews;
-the 17-state source writeup remains byte-for-byte pinned.
+marks exits from O. Each package includes its complete atlas.
 
-[![17-state Collatz beeper: both exits from state O are tagged](../atlas/collatz17-preview.svg)](../atlas/collatz17.svg)
+[![17-state Collatz beeper: both exits from state O are tagged](../atlas/collatz17.svg)](../atlas/collatz17.svg)
 
 ## Verify locally
 

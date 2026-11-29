@@ -6,7 +6,11 @@
 
 [![284-state NP versus coNP beeper with the marked arm highlighted](../../atlas/npconp284-preview.svg)](../../atlas/npconp284.svg)
 
-[285-state exit companion](../../atlas/npconp285.svg).
+### 285-state companion
+
+[Open the full companion atlas](../../atlas/npconp285.svg).
+
+[![Start and both exits from state 1 in the 285-state companion](../../atlas/npconp285-preview.svg)](../../atlas/npconp285.svg)
 
 
 An explicit deterministic, two-symbol, single-tape Turing machine, started on

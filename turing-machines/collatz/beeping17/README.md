@@ -1,5 +1,13 @@
 # A 17-state beeping machine for the full Collatz conjecture
 
+## Transition atlas
+
+The complete table shows all 17 states. Both exits from O beep.
+Click the image to open the zoomable SVG.
+
+[![Full 17-state Collatz beeper table with both exits from O highlighted](../../atlas/collatz17.svg)](../../atlas/collatz17.svg)
+
+
 This note gives a two-symbol Turing machine that starts on a blank tape and
 beeps infinitely often if and only if every positive integer reaches 1 under
 the ordinary Collatz map. The machine has exactly 17 states, including its
