@@ -242,7 +242,8 @@ def main():
                 need(dst.is_file() and dst.read_bytes()==data, f"stale generated file: {dst}")
             else:
                 dst.write_bytes(data)
-        print(f'{spec["id"]}: {2*len(m[0])} arms; {len(m[3])} highlights')
+        visible = "1 state highlight" if "highlight_state" in spec else f"{len(m[3])} highlights"
+        print(f'{spec["id"]}: {2*len(m[0])} arms; {visible}')
 
 
 if __name__ == "__main__":
