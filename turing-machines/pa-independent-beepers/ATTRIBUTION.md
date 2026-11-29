@@ -1,0 +1,27 @@
+# Attribution and references
+
+**Mira Cult** is the collective byline for these two constructions and this
+writeup. Mira set the goal of using proof-theoretic dynamics to reduce the state
+count and requested that the designated-state and marked-transition conventions
+be stated separately. OpenAI GPT-6.2 Astra assisted with machine compression and
+proof review. Google's Gemini assisted with the Lean formalization. The pinned
+Lean source, kernel build and byte comparisons are the verification evidence;
+no external referee review or priority claim is made.
+
+- A. Kapila, [*The 51-state beeper: every battle ends, and what Peano Arithmetic
+  can prove about it*](https://hexagonmath.org/pdf/2611.00281v1). Source of the
+  worm-based machine architecture, its dispatch recurrence and the Hardy
+  growth approach. The two smaller literal tables and their tape simulations
+  are separate constructions.
+- L. D. Beklemishev, [*The Worm Principle*](https://www.cambridge.org/core/books/abs/logic-colloquium-02/worm-principle/6DDF0AFF5673E877D1843CD1A45A14A0).
+  Background on the worm ordinal and combinatorial termination principle.
+- W. Buchholz and S. Wainer, [*Provably computable functions and the fast
+  growing hierarchy*](https://epub.ub.uni-muenchen.de/3843/), 1987.
+  Background for the fast-growing hierarchy and PA witness bounds formalized here.
+- S. Aaronson, [*The Busy Beaver Frontier*](https://www.scottaaronson.com/papers/bb.pdf),
+  2020. The designated-state beeping convention and quasihalting context.
+
+The package imports the separately distributed [tmlib](https://github.com/Mira-Cult/tmlib)
+at its pinned public revision. See the parent repository's
+[license notice](../ATTRIBUTION.md#license-choice); no new license for
+third-party material is granted here.
