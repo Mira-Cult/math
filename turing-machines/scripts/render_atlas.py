@@ -128,9 +128,17 @@ def load(spec):
 
 def render(spec, machine, preview=False):
     states, meta, rows, marks = machine
-    # Full atlases are zoomable; the companion preview keeps event arms readable inline.
+    # A destination-based observer can be shown by its designated state
+    # without displaying its matching arms as separately marked transitions.
+    designated = spec.get("highlight_state")
+    if designated is not None:
+        need(designated in states and spec["observer"] == "enter:" + designated,
+             "state badge must match the designated entry observer")
+        marks = {}
+    # Full atlases are zoomable; the companion preview keeps highlights readable inline.
     if preview:
-        shown = list(dict.fromkeys([meta["start"], *[q for q, _ in marks]]))
+        highlights = [designated] if designated is not None else [q for q, _ in marks]
+        shown = list(dict.fromkeys([meta["start"], *highlights]))
         columns, block_w, row_h, pad, top, header = 1, 558, 31, 28, 142, 36
         chunks = [shown]
     else:
@@ -147,6 +155,10 @@ def render(spec, machine, preview=False):
     legend = "Each arm: write · move · next state. Badges indicate events, not writes."
     initial = "Encoded positive input" if spec["id"] == "collatz12" else "All-zero start tape"
     brief = "Selected rows: initial state and all event states." if preview else f"Full table: {2*len(states)} arms; source SHA-256 {spec['sha256'][:16]}…"
+    if designated is not None:
+        legend = f"Highlighted state {designated} is the beep state. A beep occurs on entry."
+        if preview:
+            brief = "Selected rows: initial state and designated beep state."
     if spec["role"] == "pipeline":
         legend = "Each arm: write · move · next state. Badges describe source annotations only."
     if "Z" in {t[2] for t in rows.values()}:
@@ -167,7 +179,8 @@ def render(spec, machine, preview=False):
     txt(pad, 85, spec["summary"], 14, "heading muted")
     txt(pad, 107, f"START {meta['start']} · HEAD {meta['head']} · {initial}", 13, "muted")
     if preview:
-        txt(pad, 127, "Selected rows: start and all highlighted source states", 12, "muted")
+        selected = "Selected rows: start and designated beep state" if designated else "Selected rows: start and all highlighted source states"
+        txt(pad, 127, selected, 12, "muted")
 
     for col, chunk in enumerate(chunks):
         x = pad+col*(block_w+14)
@@ -184,7 +197,13 @@ def render(spec, machine, preview=False):
             if j%2:
                 svg.append(f'<rect x="{x+1}" y="{y}" width="{block_w-2}" height="{row_h}" fill="#f5f8fa"/>')
             baseline = y+(20 if preview else 16)
-            txt(x+shoulder//2, baseline, q, 14, "heading" if q==meta["start"] else "muted", "middle")
+            if q == designated:
+                svg.append(f'<g data-designated-state="{q}">')
+                svg.append(f'<rect x="{x+3}" y="{y+2}" width="{shoulder-6}" height="{row_h-4}" rx="4" fill="{TINT["BEEP"]}" stroke="{MARKS["BEEP"]}"/>')
+                svg.append(f'<text x="{x+shoulder//2}" y="{baseline}" class="badge" font-size="14" text-anchor="middle" style="fill:{MARKS["BEEP"]}">{q}</text>')
+                svg.append('</g>')
+            else:
+                txt(x+shoulder//2, baseline, q, 14, "heading" if q==meta["start"] else "muted", "middle")
             for i, r in enumerate("01"):
                 w, d, dest = rows[q,r]
                 event = marks.get((q,r), "-")

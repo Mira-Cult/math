@@ -11,7 +11,7 @@ an event. These diagrams depict transitions, not an execution or a proof.
 | Family | Full transition atlases | Observer |
 | --- | --- | --- |
 | [Collatz](../collatz/README.md) | [12-state evaluator](collatz12.svg) · [16-state cycle detector](collatz16.svg) · [17-state beeper](collatz17.svg) | The first two halt on reaching Z. The third beeps on either exit from O. |
-| [PA-independent beeping](../pa-independent-beepers/README.md) | [M27](pa27.svg) · [M28](pa28.svg) | M27 marks only 16 / read 0. M28 beeps on every transition entering 27, including a self-loop. |
+| [PA-independent beeping](../pa-independent-beepers/README.md) | [M27](pa27.svg) · [M28](pa28.svg) | M27 marks only 16 / read 0. M28 highlights only beep state 27; each entry, including a self-loop, counts. |
 | [PA soundness](../pa-soundness-236/README.md) | [M236](pa236.svg) | Four transitions emit bits for a separate ω-observer. |
 | [P versus NP](../p-equals-np-285/README.md) | [285 states](pnp285.svg) | One marked transition. |
 | [NP versus coNP](../np-equals-conp/README.md) | [266 states](npconp266.svg) · [284 states](npconp284.svg) | Each machine marks one transition. |

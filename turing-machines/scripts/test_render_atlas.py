@@ -17,7 +17,7 @@ EVENTS = {
     "collatz16": ("A", {"O0": "HALT"}),
     "collatz17": ("A", {"O0": "BEEP", "O1": "BEEP"}),
     "pa27": ("13", {"16/0": "BEEP"}),
-    "pa28": ("13", {"16/0": "BEEP", "27/1": "BEEP"}),
+    "pa28": ("13", {}),
     "pa236": ("0", {"134/0": "BIT1", "136/0": "BIT1", "137/1": "BIT0", "146/0": "BIT0"}),
     "pnp285": ("0", {"121/1": "BEEP"}),
     "pnp286": ("0", {"122/1": "BEEP"}),
@@ -36,6 +36,9 @@ EVENTS = {
     "np-vendor270-selected-raw": ("0", {"1/0": "STATE", "1/1": "STATE"}),
     "np-vendor277-parent": ("0", {"1/0": "STATE", "1/1": "STATE"}),
 }
+
+
+DESIGNATED_STATE = {"pa28": "27"}
 
 
 def literal(source):
@@ -109,8 +112,16 @@ class AtlasTest(unittest.TestCase):
                     self.assertFalse(any(t.tag == SVG+"script" for t in pic.iter()))
                     self.assertTrue(any(t.text.startswith("START " + initial + " ·")
                                         for t in pic.findall(SVG+"text") if t.text))
+                    designated = DESIGNATED_STATE.get(key)
+                    badges = [node for node in pic.findall(SVG+"g")
+                              if "data-designated-state" in node.attrib]
+                    self.assertEqual([n.get("data-designated-state") for n in badges],
+                                     [] if designated is None else [designated])
                     cells = {}
                     for node in pic.findall(SVG+"g"):
+                        if node in badges:
+                            self.assertEqual([t.text for t in node.findall(SVG+"text")], [designated])
+                            continue
                         a = node.attrib
                         q, r = a["data-state"],a["data-read"]
                         self.assertNotIn((q,r), cells)
@@ -121,6 +132,8 @@ class AtlasTest(unittest.TestCase):
                         self.assertEqual(shown, ([] if label=="-" else [label]) +
                                          ["  ".join(exp[q,r])])
                     subset = {initial} | {p.split("/")[0] if "/" in p else p[0] for p in event}
+                    if designated is not None:
+                        subset.add(designated)
                     self.assertEqual(cells, {t:v for t,v in exp.items()
                                             if not is_preview or t[0] in subset})
 
