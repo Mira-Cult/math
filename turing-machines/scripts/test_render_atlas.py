@@ -16,6 +16,7 @@ EVENTS = {
     "collatz12": ("A", {"L0": "HALT"}),
     "collatz16": ("A", {"O0": "HALT"}),
     "collatz17": ("A", {"O0": "BEEP", "O1": "BEEP"}),
+    "pa26": ("0", {"11/0": "BEEP"}),
     "pa27": ("13", {"16/0": "BEEP"}),
     "pa28": ("13", {}),
     "pa236": ("0", {"134/0": "BIT1", "136/0": "BIT1", "137/1": "BIT0", "146/0": "BIT0"}),
@@ -68,24 +69,28 @@ class AtlasTest(unittest.TestCase):
                 seen.add(name)
                 self.assertEqual((ROOT/name).read_bytes(), src)
         self.assertEqual(seen, {str(f.relative_to(ROOT)) for f in ROOT.rglob("*.tm")})
-        self.assertEqual((len(seen), len(hashes)), (32,22))
+        self.assertEqual((len(seen), len(hashes)), (33,23))
         self.assertEqual({s["id"] for s in CAT["machines"]}, set(EVENTS))
 
     def test_observer_examples(self):
+        m26 = ROOT/"pa-independent-beepers/machines/M26"
+        self.assertEqual((m26/"events.tsv").read_text().splitlines(),
+                         ["state\tread\tlabel", "11\t0\tbeep"])
         m27 = ROOT/"pa-independent-beepers/machines/M27"
         self.assertEqual((m27/"events.tsv").read_text().splitlines(),
                          ["state\tread\tlabel", "16\t0\tbeep"])
         for name, modes, warmup in (
+            ("pa26", "sidecar", [12,16,56,60]),
             ("pa27", "sidecar", [14,107]),
             ("pa28", "entry", [14,15,16]),
         ):
             spec = next(s for s in CAT["machines"] if s["id"] == name)
             table = literal(ROOT/spec["source"])
-            trace, tape, head, state = [], set(), 0, "13"
+            trace, tape, head, state = [], set(), 0, EVENTS[name][0]
             for step in range(1, 501):
                 read = str(int(head in tape))
                 write, move, nxt = table[state,read]
-                beep = (state,read) == ("16","0") if modes == "sidecar" else nxt == "27"
+                beep = f"{state}/{read}" in EVENTS[name][1] if modes == "sidecar" else nxt == "27"
                 if beep:
                     trace.append(step)
                 if state == "16" and read == "1" and modes == "sidecar":
@@ -142,7 +147,8 @@ class AtlasTest(unittest.TestCase):
             "collatz/evaluator12": [("collatz12", True)],
             "collatz/cycle16": [("collatz16", True)],
             "collatz/beeping17": [("collatz17", True)],
-            "pa-independent-beepers": [("pa27", False), ("pa28", False)],
+            "pa-independent-beepers": [("pa26", False), ("pa27", False), ("pa28", False)],
+            "pa-independent-beepers/machines/M26": [("pa26", True)],
             "pa-independent-beepers/machines/M27": [("pa27", True)],
             "pa-independent-beepers/machines/M28": [("pa28", True)],
             "pa-soundness-236": [("pa236", False)],

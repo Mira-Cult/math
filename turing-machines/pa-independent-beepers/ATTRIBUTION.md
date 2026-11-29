@@ -1,17 +1,17 @@
 # Attribution and references
 
-**Mira Cult** is the collective byline for these two constructions and this
+**Mira Cult** is the collective byline for these constructions and this
 writeup. Mira set the goal of using proof-theoretic dynamics to reduce the state
 count and requested that the designated-state and marked-transition conventions
 be stated separately. OpenAI GPT-6.2 Astra assisted with machine compression and
-proof review. Google's Gemini assisted with the Lean formalization. The pinned
+proof review, including the Stair26 transition reduction and verification of its written argument. Google's Gemini assisted with the M27/M28 Lean formalization. The pinned
 Lean source, kernel build and byte comparisons are the verification evidence;
 no external referee review or priority claim is made.
 
 - A. Kapila, [*The 51-state beeper: every battle ends, and what Peano Arithmetic
   can prove about it*](https://hexagonmath.org/pdf/2611.00281v1). Source of the
   worm-based machine architecture, its dispatch recurrence and the Hardy
-  growth approach. The two smaller literal tables and their tape simulations
+  growth approach. The smaller literal tables and their tape simulations
   are separate constructions.
 - L. D. Beklemishev, [*The Worm Principle*](https://www.cambridge.org/core/books/abs/logic-colloquium-02/worm-principle/6DDF0AFF5673E877D1843CD1A45A14A0).
   Background on the worm ordinal and combinatorial termination principle.
