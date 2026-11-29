@@ -6,6 +6,10 @@
 
 - [0136: Uniform fibers on exchanged normal layers](manuscripts/0136-exchanged-normal-layers.md). A proper paired layer forces at least two projected translations per stabilizer coset. For even fiber size, the projected stabilizer shares a prime with that size, at either quotient parity.
 
+## Higher-rotation crossed cores
+
+- [0137: Actual stabilizer restrictions for one-packet crossed cores](odd-prime-pair/manuscripts/0137-crossed-actual-stabilizer.md). A collision bound for the actual stabilizer in a specified nonabelian profile, and a bound on the shared part of two crossed actions when the axes are abelian.
+
 ## Burnside and Hall–Sylow questions
 
 - [0124: Infinite two-generator Bol loops at every odd prime exponent](bol-burnside/two-generators.md). The explicit loops are residually finite; at exponent three they show that the free right Bol loop on at least two generators is infinite.

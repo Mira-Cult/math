@@ -6,6 +6,10 @@
 
 - [0136: Uniform fibers on exchanged normal layers](manuscripts/0136-exchanged-normal-layers.md). A proper paired layer forces at least two projected translations per stabilizer coset. For even fiber size, the projected stabilizer shares a prime with that size, at either quotient parity.
 
+## Higher-rotation crossed cores
+
+- [0137: Actual stabilizer restrictions for one-packet crossed cores](odd-prime-pair/manuscripts/0137-crossed-actual-stabilizer.md). In the normalized class-two, entirely Hall-moving elementary Frattini profile, a negative upper direction with zero first-axis label must be central; its lower label is injective. With abelian physical axes and the stated actual index and top-action hypotheses, at most $`2k+1`$ shared upper dimensions remain at rotation order $`p^k`$.
+
 ## Burnside and Hall–Sylow questions
 
 - [0124: Infinite two-generator Bol loops at every odd prime exponent](bol-burnside/two-generators.md). The explicit loops are residually finite; at exponent three they show that the free right Bol loop on at least two generators is infinite.
@@ -215,7 +219,7 @@ Numbered expositions are linked where available. Other links identify supporting
 
 This catalogue covers all seventeen original claim records and every manuscript currently released in this public workspace. It does not claim that unpublished source work has been exhaustively audited. A compound manuscript can contain lemmas, examples and conjectures beyond its headline family: its hypotheses and section labels control their status. A material new theorem should get a new ID rather than being hidden under0010; an alternative proof of the same result retains its ID. Corrections retain IDs and state which conclusion changed.
 
-The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). The next unallocated public claim number is 0137.
+The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). The next unallocated public claim number is 0138.
 
 
 ## Manuscript-local QR labels, no permanent numeric allocation
