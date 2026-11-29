@@ -167,7 +167,7 @@ def render(spec, machine, preview=False):
     if designated is not None:
         keys = [("BEEP", [])]
     table_bottom = top+header+largest*row_h
-    height = table_bottom + 65 + 22*len(keys)
+    height = table_bottom + 86 + 22*len(keys)
     title = f"{spec['title']} · {len(states)} states"
     legend = "Event symbols describe the observer, not tape writes."
     initial = "Encoded positive input" if spec["id"] == "collatz12" else "All-zero start tape"
@@ -183,13 +183,21 @@ def render(spec, machine, preview=False):
     svg = [
         f'<svg xmlns="{NS}" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(title)}{" preview" if preview else " transition atlas"}</title>',
-        f'<desc id="desc">{escape(spec["summary"]+" "+initial+". "+brief+" "+legend)}</desc>',
+        f'<desc id="desc">{escape(spec["summary"]+" "+initial+". "+brief+" White square is tape symbol 0; black square is tape symbol 1. "+legend)}</desc>',
         f'<rect width="{width}" height="{height}" fill="#f2f6f5"/>',
         '<style>text{font-family:monospace;fill:#182537} .heading{font-family:sans-serif;font-weight:bold}.muted{fill:#41566a}.badge{font-weight:bold}</style>',
     ]
 
     def txt(x, y, value, size=14, css="", anchor="start"):
         svg.append(f'<text x="{x}" y="{y}" font-size="{size}" class="{css}" text-anchor="{anchor}">{escape(str(value))}</text>')
+
+    def tape_symbol(x, y, bit, use, size=12):
+        fill = "#ffffff" if bit == "0" else "#000000"
+        svg.append(f'<rect data-tape-symbol="{bit}" data-symbol-use="{use}" '
+                   f'x="{x-size//2}" y="{y-size//2}" width="{size}" height="{size}" '
+                   f'fill="{fill}" stroke="#293747" stroke-width="1.25" '
+                   f'role="img" aria-label="{use.capitalize()} symbol {bit}">'
+                   f'<title>{use.capitalize()} symbol {bit}</title></rect>')
 
     def marker(x, y, event, legend=False):
         fill = "none" if event == "BIT0" else MARKS[event]
@@ -205,7 +213,7 @@ def render(spec, machine, preview=False):
         heading = f"BEEP STATE  /  {designated} (entry)"
     else:
         heading = "MARKED TRANSITIONS  /  " + " · ".join(
-            f"{kind} {arms[0][0]}/{arms[0][1]}" if len(arms) == 1
+            f"{kind} at state {arms[0][0]}" if len(arms) == 1
             else f"{kind} ×{len(arms)}" for kind, arms in keys)
     txt(pad, 128, heading, 11, "heading muted")
     if preview:
@@ -226,7 +234,9 @@ def render(spec, machine, preview=False):
         centers = tuple(arm_width*n//100 for n in (26, 53, 80))
         for r in (0, 1):
             xx = x+shoulder+r*arm_width
-            txt(xx+arm_width//2, top+18, f"READ {r}", 13, "heading", "middle")
+            center = xx+arm_width//2
+            txt(center-12, top+18, "READ", 13, "heading", "middle")
+            tape_symbol(center+17, top+13, str(r), "read", 13)
             for dx, label in zip(centers, fields):
                 txt(xx+dx, top+37, label, 10, "muted", "middle")
         grid = f'M{x+shoulder},{top}V{y_end}M{x+shoulder+arm_width},{top}V{y_end}'
@@ -255,7 +265,8 @@ def render(spec, machine, preview=False):
                     svg.append(f'<rect x="{xx+2}" y="{y+2}" width="{arm_width-4}" height="{row_h-4}" rx="4" fill="{TINT[event]}" stroke="{MARKS[event]}"/>')
                     svg.append(f'<title>{event}: state {q} reads {r}</title>')
                     marker(xx+13, baseline-4, event)
-                for dx, value in zip(centers, (w, d, dest)):
+                tape_symbol(xx+centers[0], baseline-4, w, "write", 14 if preview else 11)
+                for dx, value in zip(centers[1:], (d, dest)):
                     txt(xx+dx, baseline, value, 15 if preview else 13,
                         "badge" if event != "-" else "", "middle")
                 svg.append('</g>')
@@ -281,6 +292,12 @@ def render(spec, machine, preview=False):
         txt(pad+22, y, kind, 12, "heading")
         txt(pad+92, y, details, 12, "muted")
         svg.append('</g>')
+    symbol_y = height-53
+    txt(pad, symbol_y+4, "TAPE SYMBOLS", 11, "heading muted")
+    tape_symbol(pad+100, symbol_y, "0", "key", 12)
+    txt(pad+112, symbol_y+4, "0", 12)
+    tape_symbol(pad+146, symbol_y, "1", "key", 12)
+    txt(pad+158, symbol_y+4, "1", 12)
     txt(pad, height-28, legend, 12, "heading muted")
     txt(pad, height-9, brief, 11, "muted")
     svg.append("</svg>")

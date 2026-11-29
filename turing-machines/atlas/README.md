@@ -9,6 +9,10 @@ designated-state observer, the state itself is highlighted instead. A tape
 write does not itself emit an event. These diagrams depict transitions, not
 an execution or a proof.
 
+The read headers and write cells use a white square for tape symbol `0` and a
+black square for tape symbol `1`. State and destination labels are unchanged.
+Colored event marks belong to the observer, not to the tape alphabet.
+
 ## Featured machines
 
 | Family | Full transition atlases | Observer |

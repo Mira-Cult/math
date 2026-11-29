@@ -126,6 +126,16 @@ class AtlasTest(unittest.TestCase):
                     self.assertGreaterEqual(labels.count("WRITE"), 2)
                     self.assertEqual(labels.count("WRITE"), labels.count("MOVE"))
                     self.assertEqual(labels.count("WRITE"), labels.count("NEXT"))
+                    tape_key = [t for t in pic.findall(SVG+"rect") if t.get("data-symbol-use") == "key"]
+                    self.assertEqual([t.get("data-tape-symbol") for t in tape_key], ["0", "1"])
+                    self.assertEqual([t.get("fill") for t in tape_key], ["#ffffff", "#000000"])
+                    headers = [t for t in pic.findall(SVG+"rect") if t.get("data-symbol-use") == "read"]
+                    self.assertEqual(len(headers), labels.count("WRITE"))
+                    self.assertEqual([t.get("data-tape-symbol") for t in headers],
+                                     ["0", "1"]*(len(headers)//2))
+                    self.assertEqual([t.get("fill") for t in headers],
+                                     ["#ffffff", "#000000"]*(len(headers)//2))
+                    self.assertEqual(labels.count("READ"), len(headers))
                     legends = [n for n in pic.findall(SVG+"g") if "data-legend" in n.attrib]
                     self.assertEqual({n.get("data-legend") for n in legends},
                                      {"BEEP"} if designated is not None else set(event.values()))
@@ -143,7 +153,12 @@ class AtlasTest(unittest.TestCase):
                         label = event.get(q+r if q.isalpha() else q+"/"+r, "-")
                         self.assertEqual(a["data-event"], label)
                         shown = [t.text for t in node.findall(SVG+"text")]
-                        self.assertEqual(shown, list(exp[q,r]))
+                        self.assertEqual(shown, list(exp[q,r][1:]))
+                        writes = [t for t in node.findall(SVG+"rect") if t.get("data-symbol-use") == "write"]
+                        self.assertEqual([t.get("data-tape-symbol") for t in writes], [exp[q,r][0]])
+                        self.assertEqual(writes[0].get("fill"),
+                                         "#ffffff" if exp[q,r][0] == "0" else "#000000")
+                        self.assertEqual(writes[0].get("aria-label"), "Write symbol "+exp[q,r][0])
                         markers = [t for t in node.findall(SVG+"path") if t.get("data-marker")]
                         self.assertEqual([t.get("data-marker") for t in markers],
                                          [] if label == "-" else [label])
