@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Check emitted cells against source literals independently of the rendering parser."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import unittest
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+SVG = "{http://www.w3.org/2000/svg}"
+CAT = json.loads((ROOT/"atlas/catalogue.json").read_text(encoding="utf-8"))
+
+# Independent explicit highlight oracle, not inferred from the renderer's observer configuration.
+EVENTS = {
+    "collatz12": ("A", {"L0": "HALT"}),
+    "collatz16": ("A", {"O0": "HALT"}),
+    "collatz17": ("A", {"O0": "BEEP", "O1": "BEEP"}),
+    "pa27": ("13", {"16/0": "BEEP"}),
+    "pa28": ("13", {"16/0": "BEEP", "27/1": "BEEP"}),
+    "pa236": ("0", {"134/0": "BIT1", "136/0": "BIT1", "137/1": "BIT0", "146/0": "BIT0"}),
+    "pnp285": ("0", {"121/1": "BEEP"}),
+    "pnp286": ("0", {"122/1": "BEEP"}),
+    "npconp266": ("0", {"104/1": "BEEP"}),
+    "npconp267": ("0", {"1/0": "BEEP", "1/1": "BEEP"}),
+    "npconp284": ("0", {"99/1": "BEEP"}),
+    "npconp285": ("0", {"1/0": "BEEP", "1/1": "BEEP"}),
+    "pa237": ("0", {"135/0": "BIT1", "137/0": "BIT1", "138/1": "BIT0", "147/0": "BIT0"}),
+    "pa804": ("0", {"174/1": "BIT0", "175/1": "BIT1"}),
+    "pa926": ("0", {"198/1": "BIT0", "199/1": "BIT1"}),
+    "np-vendor269-events": ("0", {"106/1": "FLAG"}),
+    "np-vendor270-ingress": ("0", {"107/1": "FLAG"}),
+    "np-vendor270-state": ("0", {"1/0": "STATE", "1/1": "STATE"}),
+    "np-vendor272-raw": ("0", {"1/0": "STATE", "1/1": "STATE"}),
+    "np-vendor267-ingress": ("0", {"105/1": "FLAG"}),
+    "np-vendor270-selected-raw": ("0", {"1/0": "STATE", "1/1": "STATE"}),
+    "np-vendor277-parent": ("0", {"1/0": "STATE", "1/1": "STATE"}),
+}
+
+
+def literal(source):
+    data = source.read_text(encoding="utf-8")
+    if data.startswith("#!"):
+        return {(q, r): (w, d, n) for q, r, w, d, n in
+                re.findall(r"^(\d+) ([01]) ([01]) ([LR]) (\d+)(?: [-01])?$", data, re.M)}
+    if data.startswith("entry="):
+        return {(q, str(r)): re.fullmatch(r"([01])([LR])(\d+)", t).groups()
+                for q, a, b in re.findall(r"^(\d+) (\w+) (\w+)$", data, re.M)
+                for r, t in enumerate((a, b))}
+    return {(chr(65+i), str(r)): tuple(t)
+            for i, packed in enumerate(data.strip().split("_"))
+            for r, t in enumerate([packed[:3], packed[3:]])}
+
+
+class AtlasTest(unittest.TestCase):
+    def test_literal_inventory(self):
+        seen, hashes = set(), set()
+        for spec in CAT["machines"]:
+            src = (ROOT/spec["source"]).read_bytes()
+            self.assertEqual(hashlib.sha256(src).hexdigest(), spec["sha256"])
+            self.assertNotIn(spec["sha256"], hashes)
+            hashes.add(spec["sha256"])
+            for name in [spec["source"], *spec["aliases"]]:
+                self.assertNotIn(name, seen)
+                seen.add(name)
+                self.assertEqual((ROOT/name).read_bytes(), src)
+        self.assertEqual(seen, {str(f.relative_to(ROOT)) for f in ROOT.rglob("*.tm")})
+        self.assertEqual((len(seen), len(hashes)), (32,22))
+        self.assertEqual({s["id"] for s in CAT["machines"]}, set(EVENTS))
+
+    def test_observer_examples(self):
+        m27 = ROOT/"pa-independent-beepers/machines/M27"
+        self.assertEqual((m27/"events.tsv").read_text().splitlines(),
+                         ["state\tread\tlabel", "16\t0\tbeep"])
+        for name, modes, warmup in (
+            ("pa27", "sidecar", [14,107]),
+            ("pa28", "entry", [14,15,16]),
+        ):
+            spec = next(s for s in CAT["machines"] if s["id"] == name)
+            table = literal(ROOT/spec["source"])
+            trace, tape, head, state = [], set(), 0, "13"
+            for step in range(1, 501):
+                read = str(int(head in tape))
+                write, move, nxt = table[state,read]
+                beep = (state,read) == ("16","0") if modes == "sidecar" else nxt == "27"
+                if beep:
+                    trace.append(step)
+                if state == "16" and read == "1" and modes == "sidecar":
+                    self.assertFalse(beep)
+                (tape.add if write == "1" else tape.discard)(head)
+                head += 1 if move == "R" else -1
+                state = nxt
+            self.assertEqual(trace[:len(warmup)],warmup)
+
+    def test_display_and_metadata(self):
+        for spec in CAT["machines"]:
+            key = spec["id"]
+            initial, event = EVENTS[key]
+            exp = literal(ROOT/spec["source"])
+            self.assertEqual(len(exp),2*spec["states"])
+            for is_preview, path in [(False, key+".svg"), (True, key+"-preview.svg")]:
+                if is_preview and spec["role"] != "main":
+                    continue
+                with self.subTest(machine=key, preview=is_preview):
+                    pic = ET.parse(ROOT/"atlas"/path).getroot()
+                    self.assertIsNotNone(pic.find(SVG+"title"))
+                    self.assertIsNotNone(pic.find(SVG+"desc"))
+                    self.assertTrue(pic.get("viewBox").startswith("0 0 "))
+                    self.assertFalse(any(t.tag == SVG+"script" for t in pic.iter()))
+                    self.assertTrue(any(t.text.startswith("START " + initial + " ·")
+                                        for t in pic.findall(SVG+"text") if t.text))
+                    cells = {}
+                    for node in pic.findall(SVG+"g"):
+                        a = node.attrib
+                        q, r = a["data-state"],a["data-read"]
+                        self.assertNotIn((q,r), cells)
+                        cells[q,r] = a["data-write"],a["data-move"],a["data-to"]
+                        label = event.get(q+r if q.isalpha() else q+"/"+r, "-")
+                        self.assertEqual(a["data-event"], label)
+                        shown = [t.text for t in node.findall(SVG+"text")]
+                        self.assertEqual(shown, ([] if label=="-" else [label]) +
+                                         ["  ".join(exp[q,r])])
+                    subset = {initial} | {p.split("/")[0] if "/" in p else p[0] for p in event}
+                    self.assertEqual(cells, {t:v for t,v in exp.items()
+                                            if not is_preview or t[0] in subset})
+
+    def test_atlas_links(self):
+        # Only new atlas-navigation links; do not claim a legacy proof-link audit.
+        pages = [ROOT/"atlas/README.md",ROOT/"README.md"]
+        pages += [p for p in ROOT.glob("*/README.md") if p.parent.name != "atlas"]
+        pages += [p for p in ROOT.glob("*/*/README.md") if
+                  p.parent.parent.name in {"collatz","np-equals-conp"}]
+        count = 0
+        for p in pages:
+            for target in re.findall(r"\]\(([^ )]+)\)",p.read_text(encoding="utf-8")):
+                if "atlas/" in target or p.parent == ROOT/"atlas":
+                    self.assertTrue((p.parent/target).is_file(),(p,target))
+                    count += 1
+        self.assertGreaterEqual(count,45)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

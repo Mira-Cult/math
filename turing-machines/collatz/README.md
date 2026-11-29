@@ -10,6 +10,18 @@ different reductions; none asserts the Collatz conjecture.
 | [16-state cycle detector](cycle16/README.md) | From blank tape, halts exactly when a nontrivial positive ordinary Collatz cycle exists. It does not detect nonperiodic divergence. | Lean-certified |
 | [17-state beeper](beeping17/README.md) | From blank tape, beeps infinitely often exactly when every positive orbit reaches 1. | Ordinary mathematical proof and finite checks; no Lean certificate |
 
+
+## Transition atlases
+
+[12-state input evaluator](../atlas/collatz12.svg) ·
+[16-state cycle detector](../atlas/collatz16.svg) ·
+[17-state blank-tape beeper](../atlas/collatz17.svg).
+The halt target Z is not counted as a working state. The beeper instead
+marks exits from O. The 12- and 16-state packages include their own previews;
+the 17-state source writeup remains byte-for-byte pinned.
+
+[![17-state Collatz beeper: both exits from state O are tagged](../atlas/collatz17-preview.svg)](../atlas/collatz17.svg)
+
 ## Verify locally
 
 Install the pinned Lean toolchain `leanprover/lean4:v4.30.0` using

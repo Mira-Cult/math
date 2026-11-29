@@ -4,6 +4,11 @@ A machine package includes its writeup, exact transition table, proof material,
 provenance, attribution, and verification instructions. Related machines are
 grouped into families.
 
+
+[Browse the transition atlas gallery](atlas/README.md) for every featured machine
+and its distinct proof companions. Each full SVG is zoomable and shows both
+read choices for all states.
+
 ## PA-independent beeping
 
 The [27-state and 28-state beepers](pa-independent-beepers/README.md) both

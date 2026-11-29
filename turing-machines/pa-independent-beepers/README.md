@@ -1,5 +1,17 @@
 # Two small binary beepers whose infinite beeping is independent of PA
 
+## Transition atlases
+
+[Open the full M27 atlas](../atlas/pa27.svg) ·
+[Open the full M28 atlas](../atlas/pa28.svg).
+M27 marks state 16 reading 0 only. M28 marks any transition entering
+state 27, including the transition from 27 back to itself.
+
+[![M27: state 16 read 0 alone beeps](../atlas/pa27-preview.svg)](../atlas/pa27.svg)
+
+[![M28: both arms entering state 27 beep](../atlas/pa28-preview.svg)](../atlas/pa28.svg)
+
+
 **Mira Cult**
 
 Two explicit deterministic Turing machines start on an all-zero, two-way infinite
