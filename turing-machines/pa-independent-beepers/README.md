@@ -1,42 +1,38 @@
-# Two small binary beepers whose infinite beeping is independent of PA
+# Small binary beepers whose infinite beeping is independent of PA
 
 **Mira Cult**
 
-Two explicit deterministic Turing machines start on an all-zero, two-way infinite
-tape. Both beep infinitely often. For each machine, first-order Peano arithmetic
-(PA) proves neither the arithmetic sentence asserting that it beeps infinitely
-often nor its negation. The result is verified in Lean 4.33.1 for the literal
-transition tables below.
+**[Stair26](machines/M26/README.md)** is a 26-state binary machine that beeps
+infinitely often from blank tape, but PA cannot prove it. It starts in state 0
+and marks exactly one transition, taken twice per restart.
+[Table](machines/M26/machine.tm) · [Written proof](machines/M26/PROOF.md) · [Full atlas](../atlas/pa26.svg)
 
-**[Lean proof that both machines never stop beeping](lean/BeeperPA/NeverStopsBeeping.lean).**
-The two theorems state directly that, after any cutoff, the actual blank-tape
-run takes M27’s marked arm or enters M28’s beep state, respectively.
+The family also includes two literal tables whose independence results are
+verified in Lean 4.33.1. The [direct Lean endpoints](lean/BeeperPA/NeverStopsBeeping.lean)
+show that M27 and M28 never stop beeping on their actual blank-tape runs.
 
-| Machine | Working states | Initial state | What counts as a beep |
-| --- | ---: | ---: | --- |
-| [M27](machines/M27/README.md) | 27 | 13 | Execute the arm for state 16 reading 0: write 1, move left, enter state 10. The [event file](machines/M27/events.tsv) marks only this arm. |
-| [M28](machines/M28/README.md) | 28 | 13 | Enter state 27, regardless of the scanned symbol. |
+| Machine | Working states | Initial state | What counts as a beep | Evidence |
+| --- | ---: | ---: | --- | --- |
+| [Stair26](machines/M26/README.md) | 26 | 0 | State 11 reads 0: write 1, move left, enter state 2. | [Written proof](machines/M26/PROOF.md) and finite replay |
+| [M27](machines/M27/README.md) | 27 | 13 | State 16 reads 0: write 1, move left, enter state 10. | Lean |
+| [M28](machines/M28/README.md) | 28 | 13 | Enter state 27, regardless of the scanned symbol. | Lean |
 
-The mark is an observer; it is neither a tape symbol nor an extra instruction.
-M27 is a **marked-transition** witness. Merely visiting its state 16 does not
-count. M28 is the witness for the **designated-state** model. Counting exits
-rather than entrances gives the same infinitude assertion for M28: the machine
-has no halting arm and does not start in state 27. The results concern eventual
-silence (quasihalting), not ordinary halting, and do not establish minimality in
-either model.
+Stair26 and M27 mark **transitions**. M28 is the separate **designated-state**
+witness; counting exits instead of entrances gives the same infinitude assertion
+because it never halts and does not start in state 27. These are results about
+eventual silence, not ordinary halting. No minimal state count is claimed.
 
 ## Transition atlases
 
-[Open the full M27 atlas](../atlas/pa27.svg) ·
-[Open the full M28 atlas](../atlas/pa28.svg).
-M27 marks one transition: state 16 reading 0. M28 highlights the
-designated beep state 27; entering it (including from itself) is a beep.
+[![Stair26: start at 0; state 11 reading 0 is the only marked arm](../atlas/pa26-preview.svg)](../atlas/pa26.svg)
 
 [![M27: state 16 read 0 alone beeps](../atlas/pa27-preview.svg)](../atlas/pa27.svg)
 
 [![M28: state 27 is the only highlighted state](../atlas/pa28-preview.svg)](../atlas/pa28.svg)
 
 ## Precise statement
+
+This section concerns the Lean-verified M27 and M28. For Stair26, see the [separate proof](machines/M26/PROOF.md).
 
 Let the configuration at time `t` be the one after exactly `t` moves, so time
 zero is the blank initial configuration with head at cell 0. Let `E27(t)` say

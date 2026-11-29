@@ -11,11 +11,11 @@ read choices for all states.
 
 ## PA-independent beeping
 
-The [27-state and 28-state beepers](pa-independent-beepers/README.md) both
-beep infinitely often from blank tape, but first-order PA cannot prove or
-refute either infinite-beeping sentence. The 27-state machine marks one
-transition; the 28-state machine has a designated beep state. The writeup
-includes the exact tables and a complete, pinned Lean proof for both.
+The [PA-independent beepers](pa-independent-beepers/README.md) beep infinitely
+often from blank tape, but PA cannot prove infinite beeping. The new
+[26-state staircase beeper](pa-independent-beepers/machines/M26/README.md)
+marks one transition and has a written proof. The earlier 27-state
+marked-transition and 28-state designated-state machines are verified in Lean.
 
 ## PA soundness
 
