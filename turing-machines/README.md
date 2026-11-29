@@ -14,7 +14,7 @@ read choices for all states.
 The [PA-independent beepers](pa-independent-beepers/README.md) beep infinitely
 often from blank tape, but PA cannot prove infinite beeping. The new
 [26-state staircase beeper](pa-independent-beepers/machines/M26/README.md)
-marks one transition and has a written proof. The earlier 27-state
+marks one transition and has both a written proof and a [Lean theorem guide](pa-independent-beepers/machines/M26/README.md#what-lean-proves). The earlier 27-state
 marked-transition and 28-state designated-state machines are verified in Lean.
 
 ## PA soundness

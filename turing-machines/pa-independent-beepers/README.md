@@ -5,15 +5,14 @@
 **[Stair26](machines/M26/README.md)** is a 26-state binary machine that beeps
 infinitely often from blank tape, but PA cannot prove it. It starts in state 0
 and marks exactly one transition, taken twice per restart.
-[Table](machines/M26/machine.tm) · [Written proof](machines/M26/PROOF.md) · [Full atlas](../atlas/pa26.svg)
+[Table](machines/M26/machine.tm) · [Written proof](machines/M26/PROOF.md) · [Lean theorem guide](machines/M26/README.md#what-lean-proves) · [Full atlas](../atlas/pa26.svg)
 
-The family also includes two literal tables whose independence results are
-verified in Lean 4.33.1. The [direct Lean endpoints](lean/BeeperPA/NeverStopsBeeping.lean)
-show that M27 and M28 never stop beeping on their actual blank-tape runs.
+Lean 4.33.1 verifies the infinite beeping and PA independence of all three
+blank-tape machines.
 
 | Machine | Working states | Initial state | What counts as a beep | Evidence |
 | --- | ---: | ---: | --- | --- |
-| [Stair26](machines/M26/README.md) | 26 | 0 | State 11 reads 0: write 1, move left, enter state 2. | [Written proof](machines/M26/PROOF.md) and finite replay |
+| [Stair26](machines/M26/README.md) | 26 | 0 | State 11 reads 0: write 1, move left, enter state 2. | [Lean](lean/BeeperPA/Stair26/PublicTable.lean) and [written proof](machines/M26/PROOF.md) |
 | [M27](machines/M27/README.md) | 27 | 13 | State 16 reads 0: write 1, move left, enter state 10. | Lean |
 | [M28](machines/M28/README.md) | 28 | 13 | Enter state 27, regardless of the scanned symbol. | Lean |
 
@@ -32,12 +31,11 @@ eventual silence, not ordinary halting. No minimal state count is claimed.
 
 ## Precise statement
 
-This section concerns the Lean-verified M27 and M28. For Stair26, see the [separate proof](machines/M26/PROOF.md).
-
 Let the configuration at time `t` be the one after exactly `t` moves, so time
-zero is the blank initial configuration with head at cell 0. Let `E27(t)` say
+zero is the blank initial configuration with head at cell 0. Let `E26(t)` say
+that this configuration has state 11 and reads 0 at the head. Let `E27(t)` say
 that this configuration has state 16 and reads 0 at the head. Let `E28(t)` say
-that the configuration at time `t+1` has state 27. Thus both predicates refer
+that the configuration at time `t+1` has state 27. Thus all three predicates refer
 to the event on move `t+1`.
 
 For each event predicate `E`, let `Inf(E)` be the closed first-order arithmetic
@@ -47,7 +45,7 @@ finite blank-tape trace to express `E(t)`. The theorem is:
 1. `Inf(E)` is true in the standard natural numbers.
 2. `PA ⊬ Inf(E)` and `PA ⊬ ¬Inf(E)`.
 
-The Lean development also proves independence for the formulation “not
+For M27 and M28 the Lean development also proves independence for the formulation “not
 eventually silent” and for the formulation “the event count is unbounded.”
 Truth is tied to the actual event stream, not just to properties of the
 arithmetic encoding. As a small convention check, M27's first two beeps occur
@@ -56,7 +54,8 @@ on the next move. M28's first three beeps are on moves 14, 15 and 16.
 
 ## Construction and proof guide
 
-The machines implement a version of the Beklemishev–Kapila worm process, not
+For Stair26’s distinct staircase restart, see [its written proof](machines/M26/PROOF.md).
+M27 and M28 implement a version of the Beklemishev–Kapila worm process, not
 proof enumeration. There are two scales: a **dispatch** is one update of a finite
 list of natural numbers, while a **battle** is the succession of dispatches
 from a positive seed until the list becomes all zero. Inside a battle the
@@ -118,9 +117,13 @@ of PA soundness excludes a derivation of the false negation. See the
 
 ## Verify the proof
 
-The [Lean endpoints](lean/BeeperPA/Main.lean) bind the machine literals and
-state the main results as `m27_true_closed_pa_independent` and
-`m28_true_closed_pa_independent`. They also print the axiom dependencies.
+| Machine | Lean proves the actual run beeps forever | Lean proves PA cannot prove it (or its negation) |
+| --- | --- | --- |
+| Stair26 | [`never_stops_beeping`](lean/BeeperPA/Stair26/PublicTable.lean#L162) | [`pa_independence`](lean/BeeperPA/Stair26/PublicTable.lean#L170) |
+| M27 | [`m27_never_stops_beeping`](lean/BeeperPA/NeverStopsBeeping.lean#L15) | [`m27_true_closed_pa_independent`](lean/BeeperPA/Main.lean#L288) |
+| M28 | [`m28_never_stops_beeping`](lean/BeeperPA/NeverStopsBeeping.lean#L23) | [`m28_true_closed_pa_independent`](lean/BeeperPA/Main.lean#L298) |
+
+The entry points also print their axiom dependencies.
 Only Lean’s standard `propext`, `Classical.choice` and `Quot.sound` are needed. The package contains the ordinal and witness-bounding
 proofs; it does not ask the reader to assume a simulation theorem or an
 ordinal-bounding postulate. [tmlib](https://github.com/Mira-Cult/tmlib)

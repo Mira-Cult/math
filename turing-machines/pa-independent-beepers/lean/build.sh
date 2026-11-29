@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 SOURCE=$(pwd)
-JOB=$(mktemp -d "${TMPDIR:-/tmp}/kapila-27-28-lean-XXXXXX")
+JOB=$(mktemp -d "${TMPDIR:-/tmp}/pa-independent-beepers-lean-XXXXXX")
 trap 'rm -rf "$JOB"' EXIT HUP INT TERM
 mkdir "$JOB/lean"
 cp -R "$SOURCE/BeeperPA" "$JOB/lean/"

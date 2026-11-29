@@ -3,8 +3,9 @@
 The three machine files are literal blank-tape witnesses. Stair26 has a
 [written proof](machines/M26/PROOF.md) and an exact finite replay. Its public
 state numbering swaps original rows 0 and 19 and remaps every target. The
-marked transition and event times are unchanged. Published Lean
-source for M27 and M28 consists of their executable semantics, trace arithmetization, the
+marked transition and event times are unchanged. The [public-table Lean proof](lean/BeeperPA/Stair26/PublicTable.lean)
+checks that permutation for the entire run and proves the PA result for the
+public table. The published Lean source includes executable semantics, trace arithmetization, the
 physical simulations, and the ordinal and PA bounding proofs used by the
 reader-facing endpoints. The proofs do not depend on private source.
 See [attribution](ATTRIBUTION.md) for the earlier 51-state construction and

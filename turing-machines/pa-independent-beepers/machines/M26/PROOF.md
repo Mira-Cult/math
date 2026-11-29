@@ -14,8 +14,9 @@ eventually strictly dominate every PA-provably total function of their
 chronological index. In particular PA does not prove that it marks
 infinitely often. Non-provability of the false finiteness statement uses
 the usual arithmetic soundness premise (here `Σ₂` soundness suffices).
-This is an external proof for the literal table, not a new machine-checked
-PA formalization. Its arithmetic uses canonical-worm facts and the Hardy
+This is the written proof for the literal public table. See also the
+[Lean-checked results for that same table](README.md#what-lean-proves).
+The written argument uses canonical-worm facts and the Hardy
 bound of Annanay Kapila, [*The 51-state beeper M51: every battle ends, and
 what Peano Arithmetic can prove about it*](https://hexagonmath.org/pdf/2611.00281v1),
 v1, based on Racheline's original 51-state machine. No simulation theorem
