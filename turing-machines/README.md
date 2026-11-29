@@ -4,6 +4,14 @@ A machine package includes its writeup, exact transition table, proof material,
 provenance, attribution, and verification instructions. Related machines are
 grouped into families.
 
+## PA-independent beeping
+
+The [27-state and 28-state beepers](pa-independent-beepers/README.md) both
+beep infinitely often from blank tape, but first-order PA cannot prove or
+refute either infinite-beeping sentence. The 27-state machine marks one
+transition; the 28-state machine has a designated beep state. The writeup
+includes the exact tables and a complete, pinned Lean proof for both.
+
 ## PA soundness
 
 The [236-state PA soundness package](pa-soundness-236/README.md) includes the
