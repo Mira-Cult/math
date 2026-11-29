@@ -7,9 +7,9 @@
 M27 marks state 16 reading 0 only. M28 marks any transition entering
 state 27, including the transition from 27 back to itself.
 
-[![M27: state 16 read 0 alone beeps](../atlas/pa27-preview.svg)](../atlas/pa27.svg)
+[![M27: state 16 read 0 alone beeps](../atlas/pa27.svg)](../atlas/pa27.svg)
 
-[![M28: both arms entering state 27 beep](../atlas/pa28-preview.svg)](../atlas/pa28.svg)
+[![M28: both arms entering state 27 beep](../atlas/pa28.svg)](../atlas/pa28.svg)
 
 
 **Mira Cult**
@@ -22,8 +22,8 @@ transition tables below.
 
 | Machine | Working states | Initial state | What counts as a beep |
 | --- | ---: | ---: | --- |
-| [M27](machines/M27/machine.tm) | 27 | 13 | Execute the arm for state 16 reading 0: write 1, move left, enter state 10. The [event file](machines/M27/events.tsv) marks only this arm. |
-| [M28](machines/M28/machine.tm) | 28 | 13 | Enter state 27, regardless of the scanned symbol. |
+| [M27](machines/M27/README.md) | 27 | 13 | Execute the arm for state 16 reading 0: write 1, move left, enter state 10. The [event file](machines/M27/events.tsv) marks only this arm. |
+| [M28](machines/M28/README.md) | 28 | 13 | Enter state 27, regardless of the scanned symbol. |
 
 The mark is an observer; it is neither a tape symbol nor an extra instruction.
 M27 is a **marked-transition** witness. Merely visiting its state 16 does not

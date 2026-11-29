@@ -48,3 +48,10 @@ Source hashes, original blob identities, import closure, machine table strings,
 local provenance, document paths and compatibility-table equality are checked.
 A fresh Lean build/kernel replay is separate from byte-identity checking; consult
 [VALIDATION.md](VALIDATION.md) for what was actually rerun for this change.
+
+## Illustrated visitor page
+
+The canonical 17-state article now embeds a full transition atlas. Its README
+was written for the public release; the article's current and previous hashes
+are recorded in the [source manifest](beeping17/SOURCE.json). The checker still
+checks the current README as well as the unchanged machine and checker bytes.

@@ -215,7 +215,7 @@ def main():
     for spec in registry():
         m = load(spec)
         for is_preview, suffix in [(False, ""), (True, "-preview")]:
-            if is_preview and spec["role"] != "main":
+            if is_preview and spec["role"] == "pipeline":
                 continue
             dst = DIRECTORY / f'{spec["id"]}{suffix}.svg'
             data = render(spec, m, preview=is_preview).encode("utf-8")

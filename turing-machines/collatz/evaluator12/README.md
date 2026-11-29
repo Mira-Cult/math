@@ -2,9 +2,9 @@
 
 ## Transition atlas
 
-[Open the full transition table (SVG)](../../atlas/collatz12.svg). The preview highlights the start row and the rows carrying observer events.
+[Open the full transition table (SVG)](../../atlas/collatz12.svg). The complete table below highlights the stop instruction.
 
-[![Collatz input evaluator with the halt arm highlighted](../../atlas/collatz12-preview.svg)](../../atlas/collatz12.svg)
+[![Collatz input evaluator with the halt arm highlighted](../../atlas/collatz12.svg)](../../atlas/collatz12.svg)
 
 
 These machines use one two-way infinite tape indexed by the integers, symbols

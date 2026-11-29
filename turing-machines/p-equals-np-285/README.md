@@ -20,6 +20,12 @@ visits to state 1.
 
 [![P versus NP beeper with the only marked arm highlighted](../atlas/pnp285-preview.svg)](../atlas/pnp285.svg)
 
+### 286-state companion
+
+[Open the full companion atlas](../atlas/pnp286.svg).
+
+[![Start and the transition entering state 1 in the 286-state companion](../atlas/pnp286-preview.svg)](../atlas/pnp286.svg)
+
 ## Start here
 
 - [Proof guide](PROOF.md): the argument in ordinary mathematical language.

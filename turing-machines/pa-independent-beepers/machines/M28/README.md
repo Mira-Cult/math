@@ -1,0 +1,9 @@
+# M28: a 28-state PA-independent beeper
+
+The machine starts in state 13 on an all-zero tape. Every transition into
+state 27 beeps, including its self-loop. Exiting 27 for a different state
+does not itself beep.
+
+[![All 28 states; both arms entering state 27 beep](../../../atlas/pa28.svg)](../../../atlas/pa28.svg)
+
+[Exact transition table](machine.tm) · [Family writeup and proof](../../README.md)
