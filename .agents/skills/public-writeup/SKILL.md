@@ -100,6 +100,23 @@ a useful public research account; do not duplicate the separate paper-writing
 workflow. A workspace can also record precise open questions, current scope
 and reusable source beyond a paper's chosen thesis.
 
+### Guide readers to the Lean theorems
+
+If a result has a Lean formalization, add a short **What Lean proves** guide
+near the result. For each top-level claim, give its plain mathematical
+statement and link the exact theorem identifier, preferably to the declaration.
+Name the hypotheses, object or input binding, and any important gap between
+the informal result and the checked statement. Link the build procedure
+separately; a passing build is not a statement of the theorem.
+
+For an independence result, distinguish truth in the intended model from
+non-derivability in the object theory. In a beeper writeup, lead with (1) Lean
+proves the literal blank-tape run takes the marked transition infinitely often,
+and (2) Lean proves PA cannot derive the arithmetic sentence expressing that
+fact. Mention unprovability of the negation separately if it is also proved.
+Show which observer and table the theorem uses; do not present a finite replay
+or a generic simulation lemma as the endpoint.
+
 ## Organize the public workspace for both audiences
 
 Use one canonical front page and one authoritative catalogue. The front page

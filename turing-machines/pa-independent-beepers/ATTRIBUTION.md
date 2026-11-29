@@ -4,7 +4,7 @@
 writeup. Mira set the goal of using proof-theoretic dynamics to reduce the state
 count and requested that the designated-state and marked-transition conventions
 be stated separately. OpenAI GPT-6.2 Astra assisted with machine compression and
-proof review, including the Stair26 transition reduction and verification of its written argument. Google's Gemini assisted with the M27/M28 Lean formalization. The pinned
+proof review, including the Stair26 transition reduction and verification of its written argument. Google's Gemini assisted with the Stair26, M27 and M28 Lean formalizations. The pinned
 Lean source, kernel build and byte comparisons are the verification evidence;
 no external referee review or priority claim is made.
 
