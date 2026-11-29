@@ -1,0 +1,236 @@
+{
+  "machines": [
+    {
+      "id": "collatz12",
+      "title": "Collatz input evaluator",
+      "states": 12,
+      "source": "collatz/evaluator12/collatz12.tm",
+      "sha256": "28ae1d5db170aa1cd1d486827985c58ae280d5f7e4b69da6a5fdc099c3db9012",
+      "syntax": "packed",
+      "observer": "halt",
+      "summary": "Encoded positive input; halt when the orbit reaches 1.",
+      "role": "main",
+      "aliases": [
+        "machines/collatz12.tm"
+      ]
+    },
+    {
+      "id": "collatz16",
+      "title": "Collatz cycle detector",
+      "states": 16,
+      "source": "collatz/cycle16/collatz-cycle16.tm",
+      "sha256": "6904107db5c32cca7dd8395e63f0e07e8abaa1449330bc17bca0f82351076867",
+      "syntax": "packed",
+      "observer": "halt",
+      "summary": "Blank tape; halts exactly if a nontrivial positive cycle exists.",
+      "role": "main",
+      "aliases": [
+        "machines/collatz-cycle16.tm"
+      ]
+    },
+    {
+      "id": "collatz17",
+      "title": "Collatz beeper",
+      "states": 17,
+      "source": "collatz/beeping17/collatz_beeping17.tm",
+      "sha256": "88f60c6fcbd05cd3ce1dd1f821c4f07133b18b1cbf5a5e44bdad245be99215f0",
+      "syntax": "packed",
+      "observer": "exit:O",
+      "summary": "Blank tape; infinitely many beeps iff the Collatz conjecture holds.",
+      "role": "main",
+      "aliases": []
+    },
+    {
+      "id": "pa27",
+      "title": "PA-independent beeper (M27)",
+      "states": 27,
+      "source": "pa-independent-beepers/machines/M27/machine.tm",
+      "sha256": "79315e09811a1b01ba19fa9b2b06bd1ba206bfd8b1fa9044577466c6ee42925d",
+      "syntax": "paired",
+      "observer": "sidecar",
+      "summary": "Only state 16 reading 0 beeps. State 16 reading 1 is silent.",
+      "role": "main",
+      "aliases": [],
+      "sidecar": "pa-independent-beepers/machines/M27/events.tsv",
+      "sidecar_sha256": "7e5e41344fa91b7a7cdeaf1ee1f95c1e74329e12f1d06d80d626175420c66aef"
+    },
+    {
+      "id": "pa28",
+      "title": "PA-independent beeper (M28)",
+      "states": 28,
+      "source": "pa-independent-beepers/machines/M28/machine.tm",
+      "sha256": "86de42686fba61066b9c92e4b8199a5ac64ff0833305af37a7727968e2cf9cc9",
+      "syntax": "paired",
+      "observer": "enter:27",
+      "summary": "Beeps on entering state 27, including reentry from 27.",
+      "role": "main",
+      "aliases": []
+    },
+    {
+      "id": "pa236",
+      "title": "PA soundness (M236)",
+      "states": 236,
+      "source": "pa-soundness-236/machine.tm",
+      "sha256": "bcf4a1fd22e9959a4145688d05ec20591d97967050ad1a16beeb22a187edaedc",
+      "syntax": "rows",
+      "observer": "bits",
+      "summary": "Output bits feed an ω-observer; not a beep or halting test.",
+      "role": "main",
+      "aliases": [
+        "pa-soundness-236/formalization/bindings/m236/machine.tm"
+      ]
+    },
+    {
+      "id": "pnp285",
+      "title": "P versus NP beeper",
+      "states": 285,
+      "source": "p-equals-np-285/events.tm",
+      "sha256": "1aeafb43c7a9a8f599476ea23bbb5723506d33ca26e5186771fb942a88ad19d7",
+      "syntax": "rows",
+      "observer": "flag",
+      "summary": "One marked arm; infinitely many beeps iff P ≠ NP.",
+      "role": "main",
+      "aliases": [
+        "p-equals-np-285/formalization/Shared/PNP/Record285/events.tm"
+      ]
+    },
+    {
+      "id": "npconp266",
+      "title": "NP versus coNP beeper",
+      "states": 266,
+      "source": "np-equals-conp/beeper266/events.tm",
+      "sha256": "c5b0a16ce6edba5df3372ab9d6290db8d7ca747a6660a9d10f3a9d1fc8e5331c",
+      "syntax": "rows",
+      "observer": "flag",
+      "summary": "One marked arm; infinitely many beeps iff NP ≠ coNP.",
+      "role": "main",
+      "aliases": [
+        "np-equals-conp/beeper266/reproducibility/source/problems/np-conp-formulations/selector/continuation/compact/control_regions/machines/reuse_clock_roles_zero_geometry_selected/events.tm"
+      ]
+    },
+    {
+      "id": "npconp284",
+      "title": "NP versus coNP beeper",
+      "states": 284,
+      "source": "np-equals-conp/beeper284/events.tm",
+      "sha256": "0c924f63d3cdd89f97078aef409010fa868b189466ab186a17e105f81e9279aa",
+      "syntax": "rows",
+      "observer": "flag",
+      "summary": "One marked arm; infinitely many beeps iff NP ≠ coNP.",
+      "role": "main",
+      "aliases": [
+        "np-equals-conp/beeper284/formalization/Shared/Beeping/NPcoNP/Inputs/selected284-events.tm"
+      ]
+    },
+    {
+      "id": "pnp286",
+      "title": "P versus NP companion",
+      "states": 286,
+      "source": "p-equals-np-285/companion.tm",
+      "sha256": "12fba54d7e9c51ca6e149ae4103a3753378a7cff7cfb3e66bcda19804bfeb880",
+      "syntax": "rows",
+      "observer": "enter:1",
+      "summary": "Counts visits to state 1, not exits or transition flags.",
+      "role": "companion",
+      "aliases": [
+        "p-equals-np-285/formalization/Shared/PNP/Record285/companion.tm"
+      ]
+    },
+    {
+      "id": "npconp267",
+      "title": "NP versus coNP companion",
+      "states": 267,
+      "source": "np-equals-conp/beeper266/machine.tm",
+      "sha256": "668c5c91d2510aadc0fac6342f80fc3f4d248d6a2fd828d375a45b57e780e712",
+      "syntax": "rows",
+      "observer": "exit:1",
+      "summary": "Counts exits from state 1 (B), not entry.",
+      "role": "companion",
+      "aliases": [
+        "np-equals-conp/beeper266/reproducibility/source/problems/np-conp-formulations/selector/continuation/compact/control_regions/machines/reuse_clock_roles_zero_geometry_selected/machine.tm"
+      ]
+    },
+    {
+      "id": "npconp285",
+      "title": "NP versus coNP companion",
+      "states": 285,
+      "source": "np-equals-conp/beeper284/companion.tm",
+      "sha256": "5b2e39f9df0b872c0854273df7f2b7f050fdce525363538dea5c9dfabdcad868",
+      "syntax": "rows",
+      "observer": "exit:1",
+      "summary": "Counts exits from state 1 (B), not entry.",
+      "role": "companion",
+      "aliases": [
+        "np-equals-conp/beeper284/formalization/Shared/Beeping/NPcoNP/Inputs/selected285-exit.tm"
+      ]
+    },
+    {
+      "id": "pa237",
+      "title": "Raw parent of M236",
+      "states": 237,
+      "source": "pa-soundness-236/raw.tm",
+      "sha256": "e73b3c7fbcbbc4614e4ee33a6e33cacfb3b8e2dc32822591db2afdfedf01a9e8",
+      "syntax": "rows",
+      "observer": "bits",
+      "summary": "Literal labelled-bit parent table; not an additional compact result.",
+      "role": "archive",
+      "aliases": [
+        "pa-soundness-236/formalization/bindings/m236/raw.tm"
+      ]
+    },
+    {
+      "id": "pa804",
+      "title": "PA 804-state binding",
+      "states": 804,
+      "source": "pa-soundness-236/formalization/bindings/pa804/machine.tm",
+      "sha256": "ba5ecf486757f55aa872d1a10fc5360cbed2070cde2d975fa2ee1c54fc536df8",
+      "syntax": "rows",
+      "observer": "bits",
+      "summary": "Earlier labelled-bit binding retained with the proof sources.",
+      "role": "archive",
+      "aliases": []
+    },
+    {
+      "id": "pa926",
+      "title": "PA 926-state binding",
+      "states": 926,
+      "source": "pa-soundness-236/formalization/bindings/pa926/machine.tm",
+      "sha256": "2358b4847410f8ec69d0b51d7e7fe93fb5aa1c47877a650de8bd2d9b82356969",
+      "syntax": "rows",
+      "observer": "bits",
+      "summary": "Frozen historical labelled-bit binding retained with the proof sources.",
+      "role": "archive",
+      "aliases": []
+    }
+  ],
+  "pipeline_tables": [
+    {
+      "source": "np-equals-conp/beeper266/reproducibility/source/problems/np-conp-formulations/selector/continuation/compact/control_regions/machines/reuse_clock_roles_zero_geometry/events.tm",
+      "sha256": "0f560ddb16f4bf01e78e319a13e0073f6fe8524d70e94f1d133f3b4cf7812844"
+    },
+    {
+      "source": "np-equals-conp/beeper266/reproducibility/source/problems/np-conp-formulations/selector/continuation/compact/control_regions/machines/reuse_clock_roles_zero_geometry/ingress-prequotient.tm",
+      "sha256": "4f974575968477d311b0d5c0e3e45d13226afba6c03ab573cf35ff5f6b7948e5"
+    },
+    {
+      "source": "np-equals-conp/beeper266/reproducibility/source/problems/np-conp-formulations/selector/continuation/compact/control_regions/machines/reuse_clock_roles_zero_geometry/machine.tm",
+      "sha256": "c52f52eade186cc1bd3f67f44e715dee1bff3551b2c379f9e9e4488784cc442e"
+    },
+    {
+      "source": "np-equals-conp/beeper266/reproducibility/source/problems/np-conp-formulations/selector/continuation/compact/control_regions/machines/reuse_clock_roles_zero_geometry/raw.tm",
+      "sha256": "ac25fb6eb76ebc8c35eca1461605370fee20e8aa4f6028258362082e4437d44d"
+    },
+    {
+      "source": "np-equals-conp/beeper266/reproducibility/source/problems/np-conp-formulations/selector/continuation/compact/control_regions/machines/reuse_clock_roles_zero_geometry_selected/ingress-prequotient.tm",
+      "sha256": "a5f5d947e3d0474e7c2cfbdd0841b512d934fbbe9a9451a6d0bcff243153cef6"
+    },
+    {
+      "source": "np-equals-conp/beeper266/reproducibility/source/problems/np-conp-formulations/selector/continuation/compact/control_regions/machines/reuse_clock_roles_zero_geometry_selected/raw.tm",
+      "sha256": "776a1b4001052b848a9beb4758e885e5addb1657ff61dc8c7aa60ee052389a8d"
+    },
+    {
+      "source": "np-equals-conp/beeper266/reproducibility/source/problems/np-conp-formulations/selector/continuation/compact/operand_dispatch/machines/control_mode_parent/raw.tm",
+      "sha256": "d35f7ebeef3b0198fc90de9d172da5202d74cf607dc315fe941fba5993ec8173"
+    }
+  ]
+}

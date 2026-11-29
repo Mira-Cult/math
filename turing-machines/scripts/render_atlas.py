@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Render literal public transition tables to deterministic, self-contained SVGs."""
+import argparse
+import csv
+from hashlib import sha256
+from html import escape
+from itertools import islice
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parent.parent
+DIRECTORY = ROOT / "atlas"
+NS = "http://www.w3.org/2000/svg"
+FORMATS = {"bit-events-v1": ("bits", 6), "beeper-events-v1": ("flag", 6),
+           "beeper-v1": ("entry-or-exit", 5)}
+MARKS = {"HALT": "#8b3c13", "BEEP": "#871754", "BIT0": "#006658",
+         "BIT1": "#871754"}
+TINT = {"HALT": "#fff0d9", "BEEP": "#ffeeF5", "BIT0": "#e2f4ed",
+        "BIT1": "#ffeeF5"}
+
+
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read_pinned(rel, digest):
+    data = (ROOT / rel).read_bytes()
+    need(sha256(data).hexdigest() == digest, f"source hash changed: {rel}")
+    return data.decode("utf-8")
+
+
+def parse_source(text, spec, sidecar=None):
+    """Return source-order states, initialization, and all 2N exact arms."""
+    lines = text.splitlines()
+    rows, marked, meta = {}, {}, {}
+    observer = spec["observer"]
+
+    def arm(q, r, w, d, dest, event=None):
+        need((q, r) not in rows and r in "01" and w in "01" and d in "LR",
+             f"invalid/duplicate transition {q}/{r}")
+        rows[q, r] = (w, d, dest)
+        if observer == "bits":
+            need(event in {"-", "0", "1"}, "invalid output bit")
+            if event != "-":
+                marked[q, r] = "BIT" + event
+        elif observer == "flag":
+            need(event in {"0", "1"}, "invalid event flag")
+            if event == "1":
+                marked[q, r] = "BEEP"
+        elif observer == "halt" and dest == "Z":
+            marked[q, r] = "HALT"
+        elif observer == "enter:" + dest or observer == "exit:" + q:
+            marked[q, r] = "BEEP"
+
+    if spec["syntax"] == "packed":
+        need(len(lines) == 1, "expected one packed row")
+        states = [chr(65+i) for i in range(spec["states"])]
+        packs = lines[0].split("_")
+        need(len(packs) == len(states), "packed state count")
+        for q, pair in zip(states, packs):
+            need(re.fullmatch(r"(?:[01][LR][A-Z]){2}", pair), "packed arm syntax")
+            for r, i in zip("01", (0, 3)):
+                arm(q, r, *pair[i:i+3])
+        meta.update(start="A", blank="0", head="0")
+    elif spec["syntax"] == "paired":
+        need(re.fullmatch(r"entry=\d+", lines[0]), "missing entry state")
+        meta.update(start=lines[0][6:], blank="0", head="0")
+        states = [str(i) for i in range(spec["states"])]
+        for line in lines[1:]:
+            q, *pair = line.split()
+            need(len(pair) == 2, "paired row arity")
+            for r, cell in zip("01", pair):
+                m = re.fullmatch(r"([01])([LR])(\d+)", cell)
+                need(m is not None, f"invalid paired arm {cell}")
+                arm(q, r, *m.groups())
+        if observer == "sidecar":
+            fields = csv.DictReader(sidecar.splitlines(), delimiter="\t")
+            need(fields.fieldnames == ["state", "read", "label"], "bad event header")
+            for rec in fields:
+                key = rec["state"], rec["read"]
+                need(key in rows and key not in marked and rec["label"] == "beep",
+                     "unknown, duplicate, or invalid sidecar event")
+                marked[key] = "BEEP"
+    elif spec["syntax"] == "rows":
+        states = [str(i) for i in range(spec["states"])]
+        for line in lines:
+            if line.startswith("#! "):
+                k, v = line[3:].split()
+                need(k not in meta, f"duplicate metadata {k}")
+                meta[k] = v
+            elif line.strip() and not line.startswith("#"):
+                need(meta.get("format") in FORMATS, "unrecognized/missing source format")
+                kind, arity = FORMATS[meta["format"]]
+                cells = line.split()
+                need(len(cells) == arity, "literal arm arity")
+                need(kind == observer or kind == "entry-or-exit" and
+                     observer in {"enter:"+meta.get("beep", ""), "exit:"+meta.get("beep", "")},
+                     "observer does not match source format")
+                arm(*cells)
+        wanted = {"format", "states", "start", "blank", "head"}
+        if meta.get("format") == "beeper-v1":
+            wanted.add("beep")
+        need(set(meta) == wanted and int(meta["states"]) == len(states), "bad state metadata")
+    else:
+        raise ValueError("unrecognized input syntax")
+
+    need(set(rows) == {(q, r) for q in states for r in "01"}, "incomplete or extra transition")
+    allowed = set(states) | ({"Z"} if observer == "halt" else set())
+    need(all(t[2] in allowed for t in rows.values()), "target outside permitted states")
+    need(meta["start"] in states and meta["blank"] in "01", "invalid initialization")
+    int(meta["head"])
+    need(bool(marked), "observer has no matching arms")
+    return states, meta, rows, marked
+
+
+def load(spec):
+    data = read_pinned(spec["source"], spec["sha256"])
+    for alias in spec["aliases"]:
+        read_pinned(alias, spec["sha256"])
+    side = read_pinned(spec["sidecar"], spec["sidecar_sha256"]) if "sidecar" in spec else None
+    return parse_source(data, spec, side)
+
+
+def render(spec, machine, preview=False):
+    states, meta, rows, marks = machine
+    # Full atlases are zoomable; the companion preview keeps event arms readable inline.
+    if preview:
+        shown = list(dict.fromkeys([meta["start"], *[q for q, _ in marks]]))
+        columns, block_w, row_h, pad, top, header = 1, 558, 31, 28, 142, 36
+        chunks = [shown]
+    else:
+        columns = min(4, max(1, (len(states)+11)//12))
+        per_column = (len(states)+columns-1)//columns
+        chunks = [states[i:i+per_column] for i in range(0, len(states), per_column)]
+        block_w, row_h, pad, top, header = 344, 24, 24, 137, 33
+    width = 2*pad + len(chunks)*block_w + 14*(len(chunks)-1)
+    if not preview:
+        width = max(660, width)
+    largest = max(map(len, chunks))
+    height = top+header+largest*row_h+55
+    title = f"{spec['title']} · {len(states)} states"
+    legend = "Each arm: write · move · next state. Badges indicate events, not writes."
+    initial = "Encoded positive input" if spec["id"] == "collatz12" else "All-zero start tape"
+    brief = "Selected rows: initial state and all event states." if preview else f"Full table: {2*len(states)} arms; source SHA-256 {spec['sha256'][:16]}…"
+    if "Z" in {t[2] for t in rows.values()}:
+        legend = "Each arm: write · move · next state. Z is a halt target, not a counted state."
+    svg = [
+        f'<svg xmlns="{NS}" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        f'<title id="title">{escape(title)}{" preview" if preview else " transition atlas"}</title>',
+        f'<desc id="desc">{escape(spec["summary"]+" "+initial+". "+brief+" "+legend)}</desc>',
+        f'<rect width="{width}" height="{height}" fill="#f2f6f5"/>',
+        '<style>text{font-family:monospace;fill:#182537} .heading{font-family:sans-serif;font-weight:bold}.muted{fill:#41566a}.badge{font-weight:bold}</style>',
+    ]
+
+    def txt(x, y, value, size=14, css="", anchor="start"):
+        svg.append(f'<text x="{x}" y="{y}" font-size="{size}" class="{css}" text-anchor="{anchor}">{escape(str(value))}</text>')
+
+    txt(pad, 29, "TURING MACHINE  /  " + ("READING VIEW" if preview else "TRANSITION ATLAS"), 12, "heading muted")
+    txt(pad, 59, title, 24, "heading")
+    txt(pad, 85, spec["summary"], 14, "heading muted")
+    txt(pad, 107, f"START {meta['start']} · HEAD {meta['head']} · {initial}", 13, "muted")
+    if preview:
+        txt(pad, 127, "Selected rows: start and all highlighted source states", 12, "muted")
+
+    for col, chunk in enumerate(chunks):
+        x = pad+col*(block_w+14)
+        shoulder = 54
+        arm_width = (block_w-shoulder)//2
+        y_end = top+header+len(chunk)*row_h
+        svg.append(f'<rect x="{x}" y="{top}" width="{block_w}" height="{y_end-top}" rx="5" fill="#fff" stroke="#bdcdd0"/>')
+        txt(x+shoulder//2, top+21, "STATE", 11, "heading muted", "middle")
+        for r in (0, 1):
+            txt(x+shoulder+r*arm_width+arm_width//2, top+21, f"READ {r}", 13, "heading", "middle")
+        grid = f'M{x+shoulder},{top}V{y_end}M{x+shoulder+arm_width},{top}V{y_end}'
+        for j, q in enumerate(chunk):
+            y = top+header+j*row_h
+            if j%2:
+                svg.append(f'<rect x="{x+1}" y="{y}" width="{block_w-2}" height="{row_h}" fill="#f5f8fa"/>')
+            baseline = y+(20 if preview else 16)
+            txt(x+shoulder//2, baseline, q, 14, "heading" if q==meta["start"] else "muted", "middle")
+            for i, r in enumerate("01"):
+                w, d, dest = rows[q,r]
+                event = marks.get((q,r), "-")
+                xx = x+shoulder+i*arm_width
+                attrs = dict(state=q, read=r, write=w, move=d, to=dest, event=event)
+                svg.append('<g '+ ' '.join(f'data-{k}="{v}"' for k,v in attrs.items())+'>')
+                if event != "-":
+                    svg.append(f'<rect x="{xx+2}" y="{y+2}" width="{arm_width-4}" height="{row_h-4}" rx="4" fill="{TINT[event]}" stroke="{MARKS[event]}"/>')
+                    svg.append(f'<text class="badge" x="{xx+arm_width-6}" y="{baseline}" text-anchor="end" font-size="11" style="fill:{MARKS[event]}">{event}</text>')
+                txt(xx+11, baseline, f"{w}  {d}  {dest}", 15 if preview else 13)
+                svg.append('</g>')
+            grid += f'M{x},{y}H{x+block_w}'
+        svg.append(f'<path d="{grid}" stroke="#bdcdd0" fill="none"/>')
+    txt(pad, height-29, legend, 12, "heading muted")
+    txt(pad, height-10, brief, 11, "muted")
+    svg.append("</svg>")
+    return "\n".join(svg)+"\n"
+
+
+def registry():
+    return json.loads((DIRECTORY / "catalogue.json").read_text())["machines"]
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check", action="store_true", help="compare generated SVG bytes with tracked files")
+    opt = cli.parse_args()
+    for spec in registry():
+        m = load(spec)
+        for is_preview, suffix in [(False, ""), (True, "-preview")]:
+            if is_preview and spec["role"] != "main":
+                continue
+            dst = DIRECTORY / f'{spec["id"]}{suffix}.svg'
+            data = render(spec, m, preview=is_preview).encode("utf-8")
+            if opt.check:
+                need(dst.is_file() and dst.read_bytes()==data, f"stale generated file: {dst}")
+            else:
+                dst.write_bytes(data)
+        print(f'{spec["id"]}: {2*len(m[0])} arms; {len(m[3])} highlights')
+
+
+if __name__ == "__main__":
+    main()

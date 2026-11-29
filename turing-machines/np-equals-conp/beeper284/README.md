@@ -1,5 +1,14 @@
 # A 284-state beeper for NP versus coNP
 
+## Transition atlas
+
+[Open the full transition table (SVG)](../../atlas/npconp284.svg). The preview highlights the start row and the rows carrying observer events.
+
+[![284-state NP versus coNP beeper with the marked arm highlighted](../../atlas/npconp284-preview.svg)](../../atlas/npconp284.svg)
+
+[285-state exit companion](../../atlas/npconp285.svg).
+
+
 An explicit deterministic, two-symbol, single-tape Turing machine, started on
 the wholly blank two-way tape. Its table has **284 states and 568 transitions**.
 It never halts. One particular transition is designated a beep:

@@ -22,6 +22,17 @@ It combines a complete correctly framed record stream with a winning strategy
 for each finite natural-number game. Strategies may depend on the game and
 need not be computable. [Read the precise definition and examples](OBSERVER.md).
 
+
+## Transition atlas
+
+[Open the full M236 atlas](../atlas/pa236.svg). Its two bit labels are
+separate from the tape write; neither is a halting or beep signal.
+Also available: [raw 237-state parent](../atlas/pa237.svg) and
+[archived 804-state](../atlas/pa804.svg) and [926-state](../atlas/pa926.svg)
+verification inputs.
+
+[![M236: four bit-output arms highlighted](../atlas/pa236-preview.svg)](../atlas/pa236.svg)
+
 ## Start here
 
 - [Exact 472-row machine](machine.tm), including its initial configuration and

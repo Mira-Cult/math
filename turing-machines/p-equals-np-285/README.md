@@ -10,6 +10,16 @@ It never halts. Instead, one particular transition is designated a **beep**:
 This is a reduction of the question to an infinite-run property, **not a
 resolution of P versus NP**. No finite quiet observation establishes P = NP.
 
+
+## Transition atlas
+
+[Open the full 285-state atlas](../atlas/pnp285.svg) ·
+[286-state entry-observer companion](../atlas/pnp286.svg).
+The 285-state table marks a single transition; the companion counts
+visits to state 1.
+
+[![P versus NP beeper with the only marked arm highlighted](../atlas/pnp285-preview.svg)](../atlas/pnp285.svg)
+
 ## Start here
 
 - [Proof guide](PROOF.md): the argument in ordinary mathematical language.

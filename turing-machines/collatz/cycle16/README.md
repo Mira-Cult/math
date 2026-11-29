@@ -1,5 +1,12 @@
 # 16-state binary Collatz cycle detector
 
+## Transition atlas
+
+[Open the full transition table (SVG)](../../atlas/collatz16.svg). The preview highlights the start row and the rows carrying observer events.
+
+[![Collatz cycle detector with the halt arm highlighted](../../atlas/collatz16-preview.svg)](../../atlas/collatz16.svg)
+
+
 These machines use one two-way infinite tape indexed by the integers, symbols
 `0` and `1`, and blank `0`. Every transition writes a bit, moves one cell
 left or right, and enters its next state. `Z` alone halts. The state counts
