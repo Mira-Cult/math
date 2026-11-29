@@ -15,9 +15,9 @@ NS = "http://www.w3.org/2000/svg"
 FORMATS = {"bit-events-v1": ("bits", 6), "beeper-events-v1": ("flag", 6),
            "beeper-v1": ("entry-or-exit", 5)}
 MARKS = {"HALT": "#8b3c13", "BEEP": "#871754", "BIT0": "#006658",
-         "BIT1": "#871754"}
+         "BIT1": "#871754", "FLAG": "#5e447a", "STATE": "#304b71"}
 TINT = {"HALT": "#fff0d9", "BEEP": "#ffeeF5", "BIT0": "#e2f4ed",
-        "BIT1": "#ffeeF5"}
+        "BIT1": "#ffeeF5", "FLAG": "#f3eefb", "STATE": "#e9f1fd"}
 
 
 def need(condition, message):
@@ -45,14 +45,16 @@ def parse_source(text, spec, sidecar=None):
             need(event in {"-", "0", "1"}, "invalid output bit")
             if event != "-":
                 marked[q, r] = "BIT" + event
-        elif observer == "flag":
+        elif observer in {"flag", "flag-only"}:
             need(event in {"0", "1"}, "invalid event flag")
             if event == "1":
-                marked[q, r] = "BEEP"
+                marked[q, r] = "BEEP" if observer == "flag" else "FLAG"
         elif observer == "halt" and dest == "Z":
             marked[q, r] = "HALT"
         elif observer == "enter:" + dest or observer == "exit:" + q:
             marked[q, r] = "BEEP"
+        elif observer == "state:" + q:
+            marked[q, r] = "STATE"
 
     if spec["syntax"] == "packed":
         need(len(lines) == 1, "expected one packed row")
@@ -95,8 +97,9 @@ def parse_source(text, spec, sidecar=None):
                 kind, arity = FORMATS[meta["format"]]
                 cells = line.split()
                 need(len(cells) == arity, "literal arm arity")
-                need(kind == observer or kind == "entry-or-exit" and
-                     observer in {"enter:"+meta.get("beep", ""), "exit:"+meta.get("beep", "")},
+                need(kind == observer or (kind, observer) == ("flag", "flag-only") or
+                     kind == "entry-or-exit" and observer in
+                     {mode+meta.get("beep", "") for mode in ("enter:", "exit:", "state:")},
                      "observer does not match source format")
                 arm(*cells)
         wanted = {"format", "states", "start", "blank", "head"}
@@ -144,6 +147,8 @@ def render(spec, machine, preview=False):
     legend = "Each arm: write · move · next state. Badges indicate events, not writes."
     initial = "Encoded positive input" if spec["id"] == "collatz12" else "All-zero start tape"
     brief = "Selected rows: initial state and all event states." if preview else f"Full table: {2*len(states)} arms; source SHA-256 {spec['sha256'][:16]}…"
+    if spec["role"] == "pipeline":
+        legend = "Each arm: write · move · next state. Badges describe source annotations only."
     if "Z" in {t[2] for t in rows.values()}:
         legend = "Each arm: write · move · next state. Z is a halt target, not a counted state."
     svg = [

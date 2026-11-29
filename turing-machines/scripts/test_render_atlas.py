@@ -28,6 +28,13 @@ EVENTS = {
     "pa237": ("0", {"135/0": "BIT1", "137/0": "BIT1", "138/1": "BIT0", "147/0": "BIT0"}),
     "pa804": ("0", {"174/1": "BIT0", "175/1": "BIT1"}),
     "pa926": ("0", {"198/1": "BIT0", "199/1": "BIT1"}),
+    "np-vendor269-events": ("0", {"106/1": "FLAG"}),
+    "np-vendor270-ingress": ("0", {"107/1": "FLAG"}),
+    "np-vendor270-state": ("0", {"1/0": "STATE", "1/1": "STATE"}),
+    "np-vendor272-raw": ("0", {"1/0": "STATE", "1/1": "STATE"}),
+    "np-vendor267-ingress": ("0", {"105/1": "FLAG"}),
+    "np-vendor270-selected-raw": ("0", {"1/0": "STATE", "1/1": "STATE"}),
+    "np-vendor277-parent": ("0", {"1/0": "STATE", "1/1": "STATE"}),
 }
 
 
@@ -57,14 +64,6 @@ class AtlasTest(unittest.TestCase):
                 self.assertNotIn(name, seen)
                 seen.add(name)
                 self.assertEqual((ROOT/name).read_bytes(), src)
-        for spec in CAT["pipeline_tables"]:
-            name = spec["source"]
-            self.assertNotIn(name, seen)
-            seen.add(name)
-            digest = hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
-            self.assertEqual(digest, spec["sha256"])
-            self.assertNotIn(digest, hashes)
-            hashes.add(digest)
         self.assertEqual(seen, {str(f.relative_to(ROOT)) for f in ROOT.rglob("*.tm")})
         self.assertEqual((len(seen), len(hashes)), (32,22))
         self.assertEqual({s["id"] for s in CAT["machines"]}, set(EVENTS))

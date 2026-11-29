@@ -28,13 +28,27 @@ The archive entries show the output labels in the corresponding exact tables.
 They do not assert separate results or transfer the M236 proof to differently
 configured machines.
 
+## Build intermediates
+
+These seven exact tables are vendored with the 266-state NP versus coNP proof
+generator. They have no separate result in this gallery: **FLAG** shows a
+literal source event bit and **STATE** marks both rows of the configured state
+without asserting an entry or exit observation convention.
+
+- Original build: [269-state marked table](np-vendor269-events.svg),
+  [270-state ingress prequotient](np-vendor270-ingress.svg),
+  [270-state intermediate state table](np-vendor270-state.svg),
+  [272-state raw control table](np-vendor272-raw.svg).
+- Selected build: [267-state ingress prequotient](np-vendor267-ingress.svg),
+  [270-state selected raw table](np-vendor270-selected-raw.svg).
+- [277-state control-mode parent](np-vendor277-parent.svg).
+
 ## Exact sources and regeneration
 
 The [source catalogue](catalogue.json) pins each source, its SHA-256 and its
-byte-identical aliases. It also lists the seven distinct vendored intermediate
-or control tables used by the 266-state proof generator, which are proof
-artifacts, not separate visitor-facing machines. No table, observer sidecar,
-or proof file is changed.
+byte-identical aliases. All 22 distinct public literal tables are represented
+once; ten additional paths are byte-identical copies. No table, observer
+sidecar, pinned source writeup, or proof file is changed.
 
 From the repository root, with Python 3 and no third-party dependencies:
 
