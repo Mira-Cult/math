@@ -59,6 +59,10 @@ avoid products of distinct marks, and not give a proper loop quotient.
 These conditions distinguish representations that could be realized by
 loops from abstract signed representations with the same dimension.
 
+## Nonabelian cores with Hall-moving Frattini subgroup
+
+- [Actual stabilizer restrictions for one-packet crossed cores](manuscripts/0137-crossed-actual-stabilizer.md). In the normalized class-two profile, an active negative upper direction cannot hide entirely in the lower label. For abelian physical axes satisfying the stated index and top-action hypotheses, the common quotient of the two crossed attachments has dimension at most $`2k+1`$ at rotation order $`p^k`$. Neither bound is a classification.
+
 ## Nonabelian cores with fixed Frattini subgroup
 
 These results treat canonical nonabelian cores whose Frattini subgroup is
