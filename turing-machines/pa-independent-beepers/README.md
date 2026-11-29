@@ -1,17 +1,5 @@
 # Two small binary beepers whose infinite beeping is independent of PA
 
-## Transition atlases
-
-[Open the full M27 atlas](../atlas/pa27.svg) ·
-[Open the full M28 atlas](../atlas/pa28.svg).
-M27 marks one transition: state 16 reading 0. M28 highlights the
-designated beep state 27; entering it (including from itself) is a beep.
-
-[![M27: state 16 read 0 alone beeps](../atlas/pa27.svg)](../atlas/pa27.svg)
-
-[![M28: state 27 is the only highlighted state](../atlas/pa28.svg)](../atlas/pa28.svg)
-
-
 **Mira Cult**
 
 Two explicit deterministic Turing machines start on an all-zero, two-way infinite
@@ -36,6 +24,17 @@ rather than entrances gives the same infinitude assertion for M28: the machine
 has no halting arm and does not start in state 27. The results concern eventual
 silence (quasihalting), not ordinary halting, and do not establish minimality in
 either model.
+
+## Transition atlases
+
+[Open the full M27 atlas](../atlas/pa27.svg) ·
+[Open the full M28 atlas](../atlas/pa28.svg).
+M27 marks one transition: state 16 reading 0. M28 highlights the
+designated beep state 27; entering it (including from itself) is a beep.
+
+[![M27: state 16 read 0 alone beeps](../atlas/pa27-preview.svg)](../atlas/pa27.svg)
+
+[![M28: state 27 is the only highlighted state](../atlas/pa28-preview.svg)](../atlas/pa28.svg)
 
 ## Precise statement
 

@@ -142,14 +142,13 @@ class AtlasTest(unittest.TestCase):
             "collatz/evaluator12": [("collatz12", True)],
             "collatz/cycle16": [("collatz16", True)],
             "collatz/beeping17": [("collatz17", True)],
-            "pa-independent-beepers": [("pa27", True), ("pa28", True)],
+            "pa-independent-beepers": [("pa27", False), ("pa28", False)],
             "pa-independent-beepers/machines/M27": [("pa27", True)],
             "pa-independent-beepers/machines/M28": [("pa28", True)],
-            "pa-soundness-236": [(name, False) for name in
-                                 ("pa236", "pa237", "pa804", "pa926")],
-            "p-equals-np-285": [("pnp285", False), ("pnp286", False)],
-            "np-equals-conp/beeper266": [("npconp266", False), ("npconp267", False)],
-            "np-equals-conp/beeper284": [("npconp284", False), ("npconp285", False)],
+            "pa-soundness-236": [("pa236", False)],
+            "p-equals-np-285": [("pnp285", False)],
+            "np-equals-conp/beeper266": [("npconp266", False)],
+            "np-equals-conp/beeper284": [("npconp284", False)],
         }
         for page, figures in cases.items():
             path = ROOT / page
@@ -163,6 +162,22 @@ class AtlasTest(unittest.TestCase):
                     self.assertIn((inline, svg), linked)
                     self.assertTrue(inline.is_file())
                     self.assertTrue(svg.is_file())
+
+    def test_companion_figures_are_links_only(self):
+        cases = {
+            "pa-soundness-236": {"pa237", "pa804", "pa926"},
+            "p-equals-np-285": {"pnp286"},
+            "np-equals-conp/beeper266": {"npconp267"},
+            "np-equals-conp/beeper284": {"npconp285"},
+        }
+        for page, archives in cases.items():
+            text = (ROOT / page / "README.md").read_text(encoding="utf-8")
+            embeds = re.findall(r"!\[[^\]]*\]\(([^ )]+)\)", text)
+            for key in archives:
+                with self.subTest(page=page, atlas=key):
+                    self.assertRegex(text, rf"(?<!!)\[[^\]]+\]\([^)]*/{key}\.svg\)")
+                    self.assertFalse(any(Path(src).stem in {key, key + "-preview"}
+                                         for src in embeds))
 
     def test_atlas_links(self):
         # Only new atlas-navigation links; do not claim a legacy proof-link audit.
