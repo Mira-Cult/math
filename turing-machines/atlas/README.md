@@ -1,10 +1,13 @@
 # Turing machine transition atlases
 
 Every full SVG shows the literal transition for each state and each possible
-read symbol. Open an atlas to zoom. The choice under **READ 0** or **READ 1**
-lists the symbol to write, the move (**L** or **R**), and the next state.
-Badges label a halt, a beep, or an output bit. A tape write does not itself emit
-an event. These diagrams depict transitions, not an execution or a proof.
+read symbol. Open an atlas to zoom. Each **READ 0** and **READ 1** group
+has separate **WRITE**, **MOVE**, and **NEXT** columns. A colored shape marks
+an event on the relevant arm; the footer legend identifies the shape and its
+event, including distinct shapes and colors for **BIT0** and **BIT1**. For a
+designated-state observer, the state itself is highlighted instead. A tape
+write does not itself emit an event. These diagrams depict transitions, not
+an execution or a proof.
 
 ## Featured machines
 

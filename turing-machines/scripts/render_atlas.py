@@ -16,8 +16,19 @@ FORMATS = {"bit-events-v1": ("bits", 6), "beeper-events-v1": ("flag", 6),
            "beeper-v1": ("entry-or-exit", 5)}
 MARKS = {"HALT": "#8b3c13", "BEEP": "#871754", "BIT0": "#006658",
          "BIT1": "#871754", "FLAG": "#5e447a", "STATE": "#304b71"}
-TINT = {"HALT": "#fff0d9", "BEEP": "#ffeeF5", "BIT0": "#e2f4ed",
-        "BIT1": "#ffeeF5", "FLAG": "#f3eefb", "STATE": "#e9f1fd"}
+TINT = {"HALT": "#fff0d9", "BEEP": "#ffeef5", "BIT0": "#e2f4ed",
+        "BIT1": "#ffeef5", "FLAG": "#f3eefb", "STATE": "#e9f1fd"}
+
+# Shapes identify event kinds independently of color.
+SHAPES = {
+    "HALT": "M-4,-4H4V4H-4Z",
+    "BEEP": "M0,-5L5,0L0,5L-5,0Z",
+    "BIT0": "M0,-5L5,0L0,5L-5,0Z",
+    "BIT1": "M0,-5L5,4H-5Z",
+    "FLAG": "M-5,-4H4V1L-5,4Z",
+    "STATE": "M-4,-4H4V4H-4Z",
+}
+EVENT_ORDER = ("HALT", "BEEP", "BIT0", "BIT1", "FLAG", "STATE")
 
 
 def need(condition, message):
@@ -139,20 +150,26 @@ def render(spec, machine, preview=False):
     if preview:
         highlights = [designated] if designated is not None else [q for q, _ in marks]
         shown = list(dict.fromkeys([meta["start"], *highlights]))
-        columns, block_w, row_h, pad, top, header = 1, 558, 31, 28, 142, 36
+        columns, block_w, row_h, pad, top, header = 1, 558, 31, 28, 167, 53
         chunks = [shown]
     else:
-        columns = min(4, max(1, (len(states)+11)//12))
+        columns = 6 if len(states) >= 180 else min(4, max(1, (len(states)+11)//12))
         per_column = (len(states)+columns-1)//columns
         chunks = [states[i:i+per_column] for i in range(0, len(states), per_column)]
-        block_w, row_h, pad, top, header = 344, 24, 24, 137, 33
+        block_w, row_h, pad, top, header = 344, 24, 24, 151, 48
     width = 2*pad + len(chunks)*block_w + 14*(len(chunks)-1)
     if not preview:
         width = max(660, width)
     largest = max(map(len, chunks))
-    height = top+header+largest*row_h+55
+    groups = {kind: [arm for arm in rows if marks.get(arm) == kind]
+              for kind in EVENT_ORDER}
+    keys = [(kind, arms) for kind, arms in groups.items() if arms]
+    if designated is not None:
+        keys = [("BEEP", [])]
+    table_bottom = top+header+largest*row_h
+    height = table_bottom + 65 + 22*len(keys)
     title = f"{spec['title']} · {len(states)} states"
-    legend = "Each arm: write · move · next state. Badges indicate events, not writes."
+    legend = "Event symbols describe the observer, not tape writes."
     initial = "Encoded positive input" if spec["id"] == "collatz12" else "All-zero start tape"
     brief = "Selected rows: initial state and all event states." if preview else f"Full table: {2*len(states)} arms; source SHA-256 {spec['sha256'][:16]}…"
     if designated is not None:
@@ -160,9 +177,9 @@ def render(spec, machine, preview=False):
         if preview:
             brief = "Selected rows: initial state and designated beep state."
     if spec["role"] == "pipeline":
-        legend = "Each arm: write · move · next state. Badges describe source annotations only."
+        legend = "Event symbols describe source annotations only."
     if "Z" in {t[2] for t in rows.values()}:
-        legend = "Each arm: write · move · next state. Z is a halt target, not a counted state."
+        legend = "Z is a halt target, not a counted state."
     svg = [
         f'<svg xmlns="{NS}" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(title)}{" preview" if preview else " transition atlas"}</title>',
@@ -174,13 +191,26 @@ def render(spec, machine, preview=False):
     def txt(x, y, value, size=14, css="", anchor="start"):
         svg.append(f'<text x="{x}" y="{y}" font-size="{size}" class="{css}" text-anchor="{anchor}">{escape(str(value))}</text>')
 
+    def marker(x, y, event, legend=False):
+        fill = "none" if event == "BIT0" else MARKS[event]
+        attr = "data-legend-symbol" if legend else "data-marker"
+        svg.append(f'<path {attr}="{event}" d="{SHAPES[event]}" transform="translate({x},{y})" '
+                   f'fill="{fill}" stroke="{MARKS[event]}" stroke-width="1.25"/>')
+
     txt(pad, 29, "TURING MACHINE  /  " + ("READING VIEW" if preview else "TRANSITION ATLAS"), 12, "heading muted")
     txt(pad, 59, title, 24, "heading")
     txt(pad, 85, spec["summary"], 14, "heading muted")
     txt(pad, 107, f"START {meta['start']} · HEAD {meta['head']} · {initial}", 13, "muted")
+    if designated is not None:
+        heading = f"BEEP STATE  /  {designated} (entry)"
+    else:
+        heading = "MARKED TRANSITIONS  /  " + " · ".join(
+            f"{kind} {arms[0][0]}/{arms[0][1]}" if len(arms) == 1
+            else f"{kind} ×{len(arms)}" for kind, arms in keys)
+    txt(pad, 128, heading, 11, "heading muted")
     if preview:
         selected = "Selected rows: start and designated beep state" if designated else "Selected rows: start and all highlighted source states"
-        txt(pad, 127, selected, 12, "muted")
+        txt(pad, 150, selected, 12, "muted")
 
     for col, chunk in enumerate(chunks):
         x = pad+col*(block_w+14)
@@ -188,9 +218,17 @@ def render(spec, machine, preview=False):
         arm_width = (block_w-shoulder)//2
         y_end = top+header+len(chunk)*row_h
         svg.append(f'<rect x="{x}" y="{top}" width="{block_w}" height="{y_end-top}" rx="5" fill="#fff" stroke="#bdcdd0"/>')
-        txt(x+shoulder//2, top+21, "STATE", 11, "heading muted", "middle")
+        if not preview:
+            label = f"STATES {chunk[0]}–{chunk[-1]}" if len(chunk) > 1 else f"STATE {chunk[0]}"
+            txt(x, top-9, label, 11, "heading muted")
+        txt(x+shoulder//2, top+30, "STATE", 11, "heading muted", "middle")
+        fields = ("WRITE", "MOVE", "NEXT")
+        centers = tuple(arm_width*n//100 for n in (26, 53, 80))
         for r in (0, 1):
-            txt(x+shoulder+r*arm_width+arm_width//2, top+21, f"READ {r}", 13, "heading", "middle")
+            xx = x+shoulder+r*arm_width
+            txt(xx+arm_width//2, top+18, f"READ {r}", 13, "heading", "middle")
+            for dx, label in zip(centers, fields):
+                txt(xx+dx, top+37, label, 10, "muted", "middle")
         grid = f'M{x+shoulder},{top}V{y_end}M{x+shoulder+arm_width},{top}V{y_end}'
         for j, q in enumerate(chunk):
             y = top+header+j*row_h
@@ -203,7 +241,10 @@ def render(spec, machine, preview=False):
                 svg.append(f'<text x="{x+shoulder//2}" y="{baseline}" class="badge" font-size="14" text-anchor="middle" style="fill:{MARKS["BEEP"]}">{q}</text>')
                 svg.append('</g>')
             else:
-                txt(x+shoulder//2, baseline, q, 14, "heading" if q==meta["start"] else "muted", "middle")
+                start = q == meta["start"]
+                if start:
+                    svg.append(f'<rect x="{x+5}" y="{y+3}" width="{shoulder-10}" height="{row_h-6}" rx="4" fill="#e2efea"/>')
+                txt(x+shoulder//2, baseline, q, 14, "heading" if start else "muted", "middle")
             for i, r in enumerate("01"):
                 w, d, dest = rows[q,r]
                 event = marks.get((q,r), "-")
@@ -212,13 +253,36 @@ def render(spec, machine, preview=False):
                 svg.append('<g '+ ' '.join(f'data-{k}="{v}"' for k,v in attrs.items())+'>')
                 if event != "-":
                     svg.append(f'<rect x="{xx+2}" y="{y+2}" width="{arm_width-4}" height="{row_h-4}" rx="4" fill="{TINT[event]}" stroke="{MARKS[event]}"/>')
-                    svg.append(f'<text class="badge" x="{xx+arm_width-6}" y="{baseline}" text-anchor="end" font-size="11" style="fill:{MARKS[event]}">{event}</text>')
-                txt(xx+11, baseline, f"{w}  {d}  {dest}", 15 if preview else 13)
+                    svg.append(f'<title>{event}: state {q} reads {r}</title>')
+                    marker(xx+13, baseline-4, event)
+                for dx, value in zip(centers, (w, d, dest)):
+                    txt(xx+dx, baseline, value, 15 if preview else 13,
+                        "badge" if event != "-" else "", "middle")
                 svg.append('</g>')
             grid += f'M{x},{y}H{x+block_w}'
         svg.append(f'<path d="{grid}" stroke="#bdcdd0" fill="none"/>')
-    txt(pad, height-29, legend, 12, "heading muted")
-    txt(pad, height-10, brief, 11, "muted")
+    for j, (kind, arms) in enumerate(keys):
+        y = table_bottom + 23 + 22*j
+        svg.append(f'<g data-legend="{kind}">')
+        if designated is not None:
+            svg.append(f'<rect x="{pad+3}" y="{y-10}" width="10" height="10" rx="2" '
+                       f'fill="{TINT["BEEP"]}" stroke="{MARKS["BEEP"]}"/>')
+            details = f"Enter state {designated}"
+        else:
+            marker(pad+8, y-5, kind, legend=True)
+            if len(arms) == 1:
+                q, r = arms[0]
+                w, d, dest = rows[q, r]
+                details = f"State {q} reads {r} → write {w}, move {'left' if d == 'L' else 'right'}, enter {dest}"
+            elif len(arms) <= 6:
+                details = ", ".join(f"{q}/{r}" for q, r in arms) + " (state/read)"
+            else:
+                details = f"{len(arms)} marked arms"
+        txt(pad+22, y, kind, 12, "heading")
+        txt(pad+92, y, details, 12, "muted")
+        svg.append('</g>')
+    txt(pad, height-28, legend, 12, "heading muted")
+    txt(pad, height-9, brief, 11, "muted")
     svg.append("</svg>")
     return "\n".join(svg)+"\n"
 
