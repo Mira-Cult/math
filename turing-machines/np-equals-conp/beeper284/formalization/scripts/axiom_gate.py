@@ -16,8 +16,10 @@ import subprocess
 import sys
 import tempfile
 
+from shared_artifacts import merged_lean_path
+
 ROOT = Path(__file__).resolve().parent.parent
-ROOT_NAMES = ("Shared", "ComplexityBridge", "PNP", "NPCONP", "MachineBindings")
+ROOT_NAMES = ("Beeper284", "Shared", "ComplexityBridge", "PNP", "NPCONP", "MachineBindings")
 ALLOWED = ("propext", "Classical.choice", "Quot.sound")
 CANONICAL_MODULE = "FormalConjecturesForMathlib.Computability.Complexity"
 PROBE_MODULE = "AxiomGateProbe"
@@ -72,8 +74,8 @@ def modules() -> list[str]:
             if not all(NAME.fullmatch(part) for part in parts):
                 raise RuntimeError(f"invalid Lean module path: {path}")
             found.add(".".join(parts))
-    if not found or "Shared" not in found:
-        raise RuntimeError("no Shared root module found")
+    if not found or "Beeper284" not in found:
+        raise RuntimeError("no Beeper284 root module found")
     return sorted(found)
 
 
@@ -231,10 +233,12 @@ def run() -> None:
     # Explicit module targets ensure unindexed project sources are built and audited.
     build_modules(project_modules)
     lean_path = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], text=True).strip()
-    with tempfile.TemporaryDirectory(prefix="math-axiom-gate-", dir=os.environ.get("TMPDIR")) as tmp:
+    with merged_lean_path(lean_path) as shared_path, tempfile.TemporaryDirectory(
+        prefix="math-axiom-gate-", dir=os.environ.get("TMPDIR")
+    ) as tmp:
         temp = Path(tmp)
         env = os.environ.copy()
-        env["LEAN_PATH"] = str(temp) + os.pathsep + lean_path
+        env["LEAN_PATH"] = str(temp) + os.pathsep + shared_path
         if args.self_test:
             external = temp / "ExternalProbe.lean"
             external.write_text("namespace ExternalProbe\naxiom hiddenAxiom : True\nend ExternalProbe\n", encoding="utf-8")

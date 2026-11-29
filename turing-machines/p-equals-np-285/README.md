@@ -16,11 +16,13 @@ resolution of P versus NP**. No finite quiet observation establishes P = NP.
 - [Interface audit](INTERFACE.md): what to inspect to check that Lean formalizes
   this literal machine, its actual blank start, and the intended complexity classes.
 - [The exact marked table](events.tm) and [286-state companion](companion.tm).
-- [Formalization](formalization/): the unchanged local dependency closure of the
-  selected Lean endpoint, certificate generators, frozen inputs, and public dependency pins.
+- [Formalization](formalization/): the selected Lean endpoint, its unchanged local
+  proof sources, certificate generators, frozen inputs, and public dependencies.
+  The five foundational beeper modules now come from pinned TMLib.
 - [Reproduction and verification status](VERIFICATION.md).
-- [Attribution](ATTRIBUTION.md), [provenance](PROVENANCE.json), and
-  [source inventory](SOURCE-MANIFEST.json).
+- [Attribution](ATTRIBUTION.md), [provenance](PROVENANCE.json),
+  [historical source inventory](SOURCE-MANIFEST.json), and
+  [TMLib migration inventory](TMLIB-MIGRATION.json).
 
 ## What it searches for
 

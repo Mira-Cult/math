@@ -1,5 +1,5 @@
-/-! Public-release umbrella. All scientific modules are byte-identical to the
-pinned source revision. This intentionally excludes unrelated upstream projects. -/
+/-! Public-release umbrella. Foundational beeper definitions and refinement
+lemmas come from the pinned TMLib dependency. The release endpoints are unchanged. -/
 import Shared.PNP.Record285.PublicEndpoint
 import Shared.PNP.Record285.SourceCandidateClockTotal
 import Shared.PNP.Record285.SourceControllerTotal

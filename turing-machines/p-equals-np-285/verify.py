@@ -11,6 +11,17 @@ ROOT = Path(__file__).resolve().parent
 FORMAL = ROOT / "formalization"
 MARKED_HASH = "1aeafb43c7a9a8f599476ea23bbb5723506d33ca26e5186771fb942a88ad19d7"
 COMPANION_HASH = "12fba54d7e9c51ca6e149ae4103a3753378a7cff7cfb3e66bcda19804bfeb880"
+TMLIB_REPO = "Mira-Cult/tmlib"
+TMLIB_MODULES = {
+    f"Shared.Beeping.{leaf}" for leaf in (
+        "Events", "Machines", "Refinement", "RefinementEventCount", "RefinementIntervals",
+    )
+}
+REPLACED_BUILD = {
+    "formalization/lakefile.toml", "formalization/lake-manifest.json",
+    "formalization/scripts/axiom_gate.py",
+}
+NEW_BUILD = {"formalization/PNP285.lean"}
 
 
 def require(condition: bool, message: str) -> None:
@@ -69,17 +80,45 @@ def main() -> None:
     inventory = json.loads((ROOT / "SOURCE-MANIFEST.json").read_text())
     require(inventory["source_revision"] == "d2352cd63de5840d05dcdc89e78dc9f7052ee32f",
             "Unexpected scientific source revision")
-    tracked = {item["public_path"] for item in inventory["files"]}
-    require(len(tracked) == len(inventory["files"]), "Duplicate inventory path")
+    inventory_files = {item["public_path"]: item for item in inventory["files"]}
+    require(len(inventory_files) == len(inventory["files"]), "Duplicate inventory path")
+    migration = json.loads((ROOT / "TMLIB-MIGRATION.json").read_text())
+    require(migration["base_public_revision"] == "3832fda0a92c2595e710b4445cd771074c14a60d",
+            "Unexpected pre-migration public revision")
+    require(migration["tmlib_repository"] == TMLIB_REPO, "Unexpected TMLib repository")
+    modules = migration["migrated_modules"]
+    require(set(modules) == TMLIB_MODULES, "Unexpected migrated module names")
+    removed = {"formalization/" + name.replace(".", "/") + ".lean" for name in modules}
+    require(removed <= inventory_files.keys(), "Replaced modules missing from historical inventory")
+    umbrella = migration["removed_public_umbrella"]
+    require(umbrella == "formalization/Shared.lean", "Unexpected legacy umbrella")
+    for name in removed | {umbrella}:
+        path = ROOT / name
+        require(not path.exists() and not path.is_symlink(), f"Local TMLib shadow: {path}")
+    for key, expected in (("replaced_build_files", REPLACED_BUILD),
+                          ("added_build_files", NEW_BUILD)):
+        entries = {item["public_path"]: item for item in migration[key]}
+        require(set(entries) == expected and len(entries) == len(migration[key]),
+                f"Unexpected paths in {key}")
+        for name, item in entries.items():
+            raw = (ROOT / name).read_bytes()
+            require(len(raw) == item["bytes"], f"Wrong migrated length: {name}")
+            require(hashlib.sha256(raw).hexdigest() == item["sha256"],
+                    f"Wrong migrated digest: {name}")
+    require(REPLACED_BUILD <= inventory_files.keys() and not NEW_BUILD & inventory_files.keys(),
+            "Migration does not match historical inventory")
+    tracked = (inventory_files.keys() - removed) | NEW_BUILD
     for path in FORMAL.rglob("*"):
         if any(part in {".lake", "__pycache__"} for part in path.parts):
             continue
         require(not path.is_symlink(), f"Symlink in formalization: {path}")
-        if path.is_file() and not any(part in {".lake", "__pycache__"} for part in path.parts):
-            require(path == FORMAL / "Shared.lean" or str(path.relative_to(ROOT)) in tracked,
+        if path.is_file():
+            require(str(path.relative_to(ROOT)) in tracked,
                     f"Uninventoried scientific source: {path}")
-    for item in inventory["files"]:
-        path = ROOT / item["public_path"]
+    unchanged = inventory_files.keys() - removed - REPLACED_BUILD
+    for name in unchanged:
+        path = ROOT / name
+        item = inventory_files[name]
         raw = path.read_bytes()
         require(len(raw) == item["bytes"], f"Wrong length: {path}")
         require(hashlib.sha256(raw).hexdigest() == item["sha256"], f"Wrong digest: {path}")
@@ -88,6 +127,7 @@ def main() -> None:
 
     local_imports = 0
     external_imports = set()
+    tmlib_imports = 0
     for path in FORMAL.rglob("*.lean"):
         if ".lake" in path.parts:
             continue
@@ -96,7 +136,9 @@ def main() -> None:
             for name in match[1].split():
                 if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", name):
                     continue
-                if name.startswith("Shared."):
+                if name in modules:
+                    tmlib_imports += 1
+                elif name.startswith("Shared."):
                     local_imports += 1
                     target = FORMAL / (name.replace(".", "/") + ".lean")
                     require(target.is_file(), f"Missing local import: {name}")
@@ -105,20 +147,34 @@ def main() -> None:
         for included in re.findall(r'include_str\s+"([^"]+)"', source):
             require((path.parent / included).is_file(), f"Missing include: {included}")
     manifest = json.loads((FORMAL / "lake-manifest.json").read_text())
-    require(len(manifest["packages"]) == 10, "Unexpected lockfile package count")
+    require(len(manifest["packages"]) == 11, "Unexpected lockfile package count")
     require(all(p["url"].startswith("https://github.com/") for p in manifest["packages"]),
             "Non-public dependency URL")
     pins = {p["name"]: p["rev"] for p in manifest["packages"]}
     require(pins["mathlib"] == "0df444a360eaa60ab8c11dca51a86af692955474", "Wrong mathlib pin")
     require(pins["formal_conjectures"] == "5a2fb85045c86e4a184b15ce7531ba199a3c4580", "Wrong complexity pin")
+    tmlib_pin = [p for p in manifest["packages"] if p["name"] == "tmlib"]
+    require(len(tmlib_pin) == 1 and tmlib_pin[0]["url"] == f"https://github.com/{TMLIB_REPO}.git"
+            and pins["tmlib"] == migration["tmlib_revision"]
+            and tmlib_pin[0]["inputRev"] == pins["tmlib"], "Wrong TMLib pin")
+    tmlib_checkout = FORMAL / ".lake/packages/tmlib"
+    for name, item in modules.items():
+        require(item["tmlib_path"] == name.replace(".", "/") + ".lean", f"Wrong TMLib path: {name}")
+        require(re.fullmatch(r"[0-9a-f]{64}", item["sha256"]) is not None, f"Wrong module digest: {name}")
+        if tmlib_checkout.is_dir():
+            raw = (tmlib_checkout / item["tmlib_path"]).read_bytes()
+            require(hashlib.sha256(raw).hexdigest() == item["sha256"],
+                    f"Wrong installed TMLib module digest: {name}")
     require(all(re.fullmatch(r"[0-9a-f]{40}", p["rev"]) for p in manifest["packages"]),
             "Unpinned dependency")
     require((FORMAL / "lean-toolchain").read_text().strip() == "leanprover/lean4:v4.33.1",
             "Wrong Lean toolchain")
     print("PASS: 570 marked rows, 572 companion rows, unique event, exact literal copies")
     print("PASS: all 572 event-coloured quotient rows (companion ingress to marked event)")
-    print(f"PASS: {len(inventory['files'])} unchanged upstream source/input files")
+    print(f"PASS: {len(unchanged)} unchanged upstream source/input files; narrow TMLib migration inventory")
     print(f"PASS: {local_imports} local import edges and literal includes resolve")
+    print(f"PASS: {tmlib_imports} import edges point to the five pinned TMLib modules "
+          f"({'installed sources checked' if tmlib_checkout.is_dir() else 'not installed'})")
     print(f"External imports: {', '.join(sorted(external_imports))}")
     print("Integrity checks are not kernel checking or mathematical review.")
 
