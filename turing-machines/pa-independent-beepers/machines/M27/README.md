@@ -6,4 +6,4 @@ for state 16 reading 1 is silent. The mark is in the separate event file.
 
 [![All 27 states; only state 16 reading 0 beeps](../../../atlas/pa27.svg)](../../../atlas/pa27.svg)
 
-[Exact transition table](machine.tm) · [Exact event file](events.tsv) · [Family writeup and proof](../../README.md)
+[Exact transition table](machine.tm) · [Exact event file](events.tsv) · [Family writeup and proof](../../README.md) · [Lean theorem: beeps after every cutoff](../../lean/BeeperPA/NeverStopsBeeping.lean#L13-L20)

@@ -20,6 +20,10 @@ tape. Both beep infinitely often. For each machine, first-order Peano arithmetic
 often nor its negation. The result is verified in Lean 4.33.1 for the literal
 transition tables below.
 
+**[Lean proof that both machines never stop beeping](lean/BeeperPA/NeverStopsBeeping.lean).**
+The two theorems state directly that, after any cutoff, the actual blank-tape
+run takes M27’s marked arm or enters M28’s beep state, respectively.
+
 | Machine | Working states | Initial state | What counts as a beep |
 | --- | ---: | ---: | --- |
 | [M27](machines/M27/README.md) | 27 | 13 | Execute the arm for state 16 reading 0: write 1, move left, enter state 10. The [event file](machines/M27/events.tsv) marks only this arm. |
@@ -71,9 +75,10 @@ last letter of `Y`, lower that letter by one to get `Y⁻`. The donor block
 `B(Y)` is the suffix of `Y⁻` strictly after the rightmost earlier letter of
 `Y` less than `c`; if there is no such letter, use all of `Y⁻`. To form
 `C_n(Y)`, append to `Y⁻` a prefix of the infinite repetition of `B(Y)`.
-At each appended letter `a`, take it in full and subtract `a+1` from the
-remaining budget if the budget exceeds `a); otherwise append the remaining
-budget and stop. The positive dispatch replaces the worm by
+Start with remaining index `b = n`. For each next offered donor letter `a`,
+append `b` and stop if `b ≤ a`; otherwise append `a`, subtract `a+1`
+from `b`, and continue cycling. The appended part has total cost `n+1`
+when a letter `a` costs `a+1`. The positive dispatch replaces the worm by
 `C_(z+1)(Y) ++ 0^(r+1)`, where `r` is the sum of the letters in the donor.
 A mature all-zero worm of length `z` instead restarts at
 `[z+1] ++ 0^(z+3)`. See [the process definitions](lean/BeeperPA/Worm/Process.lean).
