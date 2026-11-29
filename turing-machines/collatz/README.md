@@ -19,9 +19,10 @@ different reductions; none asserts the Collatz conjecture.
 The halt target Z is not counted as a working state. The beeper instead
 marks exits from O. Each package includes its complete atlas.
 
-[![17-state Collatz beeper: both exits from state O are tagged](../atlas/collatz17.svg)](../atlas/collatz17.svg)
-
 ## Verify locally
+
+The commands in this section check the 12-state and 16-state Lean packages.
+The [17-state beeper](beeping17/README.md) has its own conventional proof and checks.
 
 Install the pinned Lean toolchain `leanprover/lean4:v4.30.0` using
 [elan](https://github.com/leanprover/elan), then run from the repository root:

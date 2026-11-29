@@ -23,28 +23,6 @@ for each finite natural-number game. Strategies may depend on the game and
 need not be computable. [Read the precise definition and examples](OBSERVER.md).
 
 
-## Transition atlas
-
-[Open the full M236 atlas](../atlas/pa236.svg). Its two bit labels are
-separate from the tape write; neither is a halting or beep signal.
-Also available: [raw 237-state parent](../atlas/pa237.svg) and
-[archived 804-state](../atlas/pa804.svg) and [926-state](../atlas/pa926.svg)
-verification inputs.
-
-[![M236: four bit-output arms highlighted](../atlas/pa236-preview.svg)](../atlas/pa236.svg)
-
-### Parent and archived bindings
-
-These views label the literal emitted bits. They do not extend the M236 theorem
-to another table. Click a figure to see every row.
-
-[![Raw 237-state parent of M236](../atlas/pa237-preview.svg)](../atlas/pa237.svg)
-
-[![Archived PA804 successor binding](../atlas/pa804-preview.svg)](../atlas/pa804.svg)
-
-[![Frozen PA926 integration binding](../atlas/pa926-preview.svg)](../atlas/pa926.svg)
-
-
 ## Start here
 
 - [Exact 472-row machine](machine.tm), including its initial configuration and
@@ -57,6 +35,13 @@ to another table. Click a figure to see every row.
   and [historical-style observer corollary](formalization/lean/PASoundness/M236HistoricalPASoundness.lean).
 - [Original producer and reproduction recipe](producer/README.md),
   [source identity manifest](SOURCE-MANIFEST.json), and [attribution](ATTRIBUTION.md).
+
+## Transition atlas
+
+[Open the full M236 atlas](../atlas/pa236.svg). The four output-bit labels
+are separate from tape writes; none is a halt or beep signal.
+
+[![M236: four bit-output arms highlighted](../atlas/pa236-preview.svg)](../atlas/pa236.svg)
 
 ## What is fixed
 
@@ -103,5 +88,12 @@ The selected game identifier is an **H-formula code**, not a PA proof code.
 The historical manuscript's normalized-PA record coding and this compact
 coding are not asserted to agree record by record. The formal historical-style
 observer equivalence concerns the observer on a given physical stream.
+
+### Parent and archived bindings
+
+These are separate verification inputs; the M236 theorem applies only to its
+own table. [Raw 237-state parent](../atlas/pa237.svg) ·
+[Archived 804-state binding](../atlas/pa804.svg) ·
+[Frozen 926-state binding](../atlas/pa926.svg).
 
 [Back to the machine index](../README.md).
