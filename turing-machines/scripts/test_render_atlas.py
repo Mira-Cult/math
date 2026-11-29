@@ -122,8 +122,17 @@ class AtlasTest(unittest.TestCase):
                               if "data-designated-state" in node.attrib]
                     self.assertEqual([n.get("data-designated-state") for n in badges],
                                      [] if designated is None else [designated])
+                    labels = [t.text for t in pic.findall(SVG+"text")]
+                    self.assertGreaterEqual(labels.count("WRITE"), 2)
+                    self.assertEqual(labels.count("WRITE"), labels.count("MOVE"))
+                    self.assertEqual(labels.count("WRITE"), labels.count("NEXT"))
+                    legends = [n for n in pic.findall(SVG+"g") if "data-legend" in n.attrib]
+                    self.assertEqual({n.get("data-legend") for n in legends},
+                                     {"BEEP"} if designated is not None else set(event.values()))
                     cells = {}
                     for node in pic.findall(SVG+"g"):
+                        if node in legends:
+                            continue
                         if node in badges:
                             self.assertEqual([t.text for t in node.findall(SVG+"text")], [designated])
                             continue
@@ -134,8 +143,15 @@ class AtlasTest(unittest.TestCase):
                         label = event.get(q+r if q.isalpha() else q+"/"+r, "-")
                         self.assertEqual(a["data-event"], label)
                         shown = [t.text for t in node.findall(SVG+"text")]
-                        self.assertEqual(shown, ([] if label=="-" else [label]) +
-                                         ["  ".join(exp[q,r])])
+                        self.assertEqual(shown, list(exp[q,r]))
+                        markers = [t for t in node.findall(SVG+"path") if t.get("data-marker")]
+                        self.assertEqual([t.get("data-marker") for t in markers],
+                                         [] if label == "-" else [label])
+                        if markers:
+                            legend = next(n for n in legends if n.get("data-legend") == label)
+                            symbol = next(t for t in legend.findall(SVG+"path"))
+                            for attr in ("d", "fill", "stroke"):
+                                self.assertEqual(symbol.get(attr), markers[0].get(attr))
                     subset = {initial} | {p.split("/")[0] if "/" in p else p[0] for p in event}
                     if designated is not None:
                         subset.add(designated)
