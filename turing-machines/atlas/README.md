@@ -19,6 +19,7 @@ Colored event marks belong to the observer, not to the tape alphabet.
 | --- | --- | --- |
 | [Collatz](../collatz/README.md) | [12-state evaluator](collatz12.svg) · [16-state cycle detector](collatz16.svg) · [17-state beeper](collatz17.svg) | The first two halt on reaching Z. The third beeps on either exit from O. |
 | [PA-independent beeping](../pa-independent-beepers/README.md) | [Stair26](pa26.svg) · [M27](pa27.svg) · [M28](pa28.svg) | Stair26 marks 11 / read 0; M27 marks 16 / read 0. M28 highlights only beep state 27; each entry, including a self-loop, counts. |
+| [Buchholz Hydra beeping](../buchholz-hydra-beeper/README.md) | [59-state beeper](buchholz59.svg) · [60-state reference](buchholz60.svg) | Only q3 reading 0 beeps. |
 | [PA soundness](../pa-soundness-236/README.md) | [M236](pa236.svg) | Four transitions emit bits for a separate ω-observer. |
 | [P versus NP](../p-equals-np-285/README.md) | [285 states](pnp285.svg) | One marked transition. |
 | [NP versus coNP](../np-equals-conp/README.md) | [266 states](npconp266.svg) · [284 states](npconp284.svg) | Each machine marks one transition. |
@@ -53,7 +54,7 @@ without asserting an entry or exit observation convention.
 ## Exact sources and regeneration
 
 The [source catalogue](catalogue.json) pins each source, its SHA-256 and its
-byte-identical aliases. All 23 distinct public literal tables are represented
+byte-identical aliases. All 25 distinct public literal tables are represented
 once; ten additional paths are byte-identical copies. Each glyph is rendered directly from its pinned literal and observer convention.
 
 From the repository root, with Python 3 and no third-party dependencies:

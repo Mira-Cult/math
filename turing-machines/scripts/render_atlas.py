@@ -96,6 +96,21 @@ def parse_source(text, spec, sidecar=None):
                 need(key in rows and key not in marked and rec["label"] == "beep",
                      "unknown, duplicate, or invalid sidecar event")
                 marked[key] = "BEEP"
+    elif spec["syntax"] == "marked-q":
+        entries = [line for line in lines if line.strip()]
+        start = re.fullmatch(r"entry (q[0-9]+)", entries[0])
+        mark = re.fullmatch(r"mark (q[0-9]+) ([01])", entries[1])
+        need(start is not None and mark is not None and observer == "literal-arm",
+             "bad literal entry/mark header")
+        states = [f"q{i}" for i in range(spec["states"])]
+        meta.update(start=start[1], blank="0", head="0")
+        for line in entries[2:]:
+            m = re.fullmatch(r"(q[0-9]+) ([01])([LR])(q[0-9]+) ([01])([LR])(q[0-9]+)", line)
+            need(m is not None, "bad literal q-table row")
+            arm(m[1], "0", m[2], m[3], m[4])
+            arm(m[1], "1", m[5], m[6], m[7])
+        need(mark.groups() in rows, "marked arm is absent")
+        marked[mark.groups()] = "BEEP"
     elif spec["syntax"] == "rows":
         states = [str(i) for i in range(spec["states"])]
         for line in lines:
