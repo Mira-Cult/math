@@ -154,6 +154,10 @@ def load(spec):
 
 def render(spec, machine, preview=False):
     states, meta, rows, marks = machine
+
+    def display_state(state):
+        # The diagram uses numbers, but source state IDs remain in the SVG data.
+        return state[1:] if spec["syntax"] == "marked-q" else state
     # A destination-based observer can be shown by its designated state
     # without displaying its matching arms as separately marked transitions.
     designated = spec.get("highlight_state")
@@ -223,12 +227,12 @@ def render(spec, machine, preview=False):
     txt(pad, 29, "TURING MACHINE  /  " + ("READING VIEW" if preview else "TRANSITION ATLAS"), 12, "heading muted")
     txt(pad, 59, title, 24, "heading")
     txt(pad, 85, spec["summary"], 14, "heading muted")
-    txt(pad, 107, f"START {meta['start']} · HEAD {meta['head']} · {initial}", 13, "muted")
+    txt(pad, 107, f"START {display_state(meta['start'])} · HEAD {meta['head']} · {initial}", 13, "muted")
     if designated is not None:
         heading = f"BEEP STATE  /  {designated} (entry)"
     else:
         heading = "MARKED TRANSITIONS  /  " + " · ".join(
-            f"{kind} at state {arms[0][0]}" if len(arms) == 1
+            f"{kind} at state {display_state(arms[0][0])}" if len(arms) == 1
             else f"{kind} ×{len(arms)}" for kind, arms in keys)
     txt(pad, 128, heading, 11, "heading muted")
     if preview:
@@ -242,7 +246,7 @@ def render(spec, machine, preview=False):
         y_end = top+header+len(chunk)*row_h
         svg.append(f'<rect x="{x}" y="{top}" width="{block_w}" height="{y_end-top}" rx="5" fill="#fff" stroke="#bdcdd0"/>')
         if not preview:
-            label = f"STATES {chunk[0]}–{chunk[-1]}" if len(chunk) > 1 else f"STATE {chunk[0]}"
+            label = f"STATES {display_state(chunk[0])}–{display_state(chunk[-1])}" if len(chunk) > 1 else f"STATE {display_state(chunk[0])}"
             txt(x, top-9, label, 11, "heading muted")
         txt(x+shoulder//2, top+30, "STATE", 11, "heading muted", "middle")
         fields = ("WRITE", "MOVE", "NEXT")
@@ -269,7 +273,7 @@ def render(spec, machine, preview=False):
                 start = q == meta["start"]
                 if start:
                     svg.append(f'<rect x="{x+5}" y="{y+3}" width="{shoulder-10}" height="{row_h-6}" rx="4" fill="#e2efea"/>')
-                txt(x+shoulder//2, baseline, q, 14, "heading" if start else "muted", "middle")
+                txt(x+shoulder//2, baseline, display_state(q), 14, "heading" if start else "muted", "middle")
             for i, r in enumerate("01"):
                 w, d, dest = rows[q,r]
                 event = marks.get((q,r), "-")
@@ -278,10 +282,10 @@ def render(spec, machine, preview=False):
                 svg.append('<g '+ ' '.join(f'data-{k}="{v}"' for k,v in attrs.items())+'>')
                 if event != "-":
                     svg.append(f'<rect x="{xx+2}" y="{y+2}" width="{arm_width-4}" height="{row_h-4}" rx="4" fill="{TINT[event]}" stroke="{MARKS[event]}"/>')
-                    svg.append(f'<title>{event}: state {q} reads {r}</title>')
+                    svg.append(f'<title>{event}: state {display_state(q)} reads {r}</title>')
                     marker(xx+13, baseline-4, event)
                 tape_symbol(xx+centers[0], baseline-4, w, "write", 14 if preview else 11)
-                for dx, value in zip(centers[1:], (d, dest)):
+                for dx, value in zip(centers[1:], (d, display_state(dest))):
                     txt(xx+dx, baseline, value, 15 if preview else 13,
                         "badge" if event != "-" else "", "middle")
                 svg.append('</g>')
@@ -299,9 +303,9 @@ def render(spec, machine, preview=False):
             if len(arms) == 1:
                 q, r = arms[0]
                 w, d, dest = rows[q, r]
-                details = f"State {q} reads {r} → write {w}, move {'left' if d == 'L' else 'right'}, enter {dest}"
+                details = f"State {display_state(q)} reads {r} → write {w}, move {'left' if d == 'L' else 'right'}, enter {display_state(dest)}"
             elif len(arms) <= 6:
-                details = ", ".join(f"{q}/{r}" for q, r in arms) + " (state/read)"
+                details = ", ".join(f"{display_state(q)}/{r}" for q, r in arms) + " (state/read)"
             else:
                 details = f"{len(arms)} marked arms"
         txt(pad+22, y, kind, 12, "heading")

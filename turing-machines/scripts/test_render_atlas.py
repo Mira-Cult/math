@@ -121,7 +121,9 @@ class AtlasTest(unittest.TestCase):
                     self.assertIsNotNone(pic.find(SVG+"desc"))
                     self.assertTrue(pic.get("viewBox").startswith("0 0 "))
                     self.assertFalse(any(t.tag == SVG+"script" for t in pic.iter()))
-                    self.assertTrue(any(t.text.startswith("START " + initial + " ·")
+                    hydra = key in {"buchholz59", "buchholz60"}
+                    initial_label = initial[1:] if hydra else initial
+                    self.assertTrue(any(t.text.startswith("START " + initial_label + " ·")
                                         for t in pic.findall(SVG+"text") if t.text))
                     designated = DESIGNATED_STATE.get(key)
                     badges = [node for node in pic.findall(SVG+"g")
@@ -129,6 +131,13 @@ class AtlasTest(unittest.TestCase):
                     self.assertEqual([n.get("data-designated-state") for n in badges],
                                      [] if designated is None else [designated])
                     labels = [t.text for t in pic.findall(SVG+"text")]
+                    if hydra:
+                        self.assertFalse(any(re.search(r"\bq[0-9]+", t.text or "")
+                                             for t in pic.iter() if t.tag in {SVG+"text", SVG+"title", SVG+"desc"}))
+                        row_labels = [t.text for t in pic.findall(SVG+"text")
+                                      if t.get("font-size") == "14" and t.get("text-anchor") == "middle"]
+                        self.assertEqual(row_labels, ["0", "3"] if is_preview
+                                         else [str(i) for i in range(spec["states"])])
                     self.assertGreaterEqual(labels.count("WRITE"), 2)
                     self.assertEqual(labels.count("WRITE"), labels.count("MOVE"))
                     self.assertEqual(labels.count("WRITE"), labels.count("NEXT"))
@@ -159,7 +168,8 @@ class AtlasTest(unittest.TestCase):
                         label = event.get(q+r if q.isalpha() else q+"/"+r, "-")
                         self.assertEqual(a["data-event"], label)
                         shown = [t.text for t in node.findall(SVG+"text")]
-                        self.assertEqual(shown, list(exp[q,r][1:]))
+                        move, dest = exp[q,r][1:]
+                        self.assertEqual(shown, [move, dest[1:] if hydra else dest])
                         writes = [t for t in node.findall(SVG+"rect") if t.get("data-symbol-use") == "write"]
                         self.assertEqual([t.get("data-tape-symbol") for t in writes], [exp[q,r][0]])
                         self.assertEqual(writes[0].get("fill"),
