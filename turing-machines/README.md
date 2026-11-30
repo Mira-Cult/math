@@ -17,6 +17,13 @@ often from blank tape, but PA cannot prove infinite beeping. The new
 marks one transition and has both a written proof and a [Lean theorem guide](pa-independent-beepers/machines/M26/README.md#what-lean-proves). The earlier 27-state
 marked-transition and 28-state designated-state machines are verified in Lean.
 
+## Buchholz Hydra beeping
+
+The [59-state Buchholz Hydra beeper](buchholz-hydra-beeper/README.md) beeps
+infinitely often from blank tape, and the corresponding arithmetic sentence
+is independent of Π¹₁-CA + BI. The package includes both literal tables, an
+end-to-end Lean proof, and [reusable Lean libraries](../lean/README.md).
+
 ## PA soundness
 
 The [236-state PA soundness package](pa-soundness-236/README.md) includes the

@@ -16,6 +16,8 @@ EVENTS = {
     "collatz12": ("A", {"L0": "HALT"}),
     "collatz16": ("A", {"O0": "HALT"}),
     "collatz17": ("A", {"O0": "BEEP", "O1": "BEEP"}),
+    "buchholz59": ("q0", {"q3/0": "BEEP"}),
+    "buchholz60": ("q0", {"q3/0": "BEEP"}),
     "pa26": ("0", {"11/0": "BEEP"}),
     "pa27": ("13", {"16/0": "BEEP"}),
     "pa28": ("13", {}),
@@ -47,6 +49,10 @@ def literal(source):
     if data.startswith("#!"):
         return {(q, r): (w, d, n) for q, r, w, d, n in
                 re.findall(r"^(\d+) ([01]) ([01]) ([LR]) (\d+)(?: [-01])?$", data, re.M)}
+    if data.startswith("entry q"):
+        return {(q, str(r)): re.fullmatch(r"([01])([LR])(q[0-9]+)", t).groups()
+                for q, a, b in re.findall(r"^(q[0-9]+) (\w+) (\w+)$", data, re.M)
+                for r, t in enumerate((a, b))}
     if data.startswith("entry="):
         return {(q, str(r)): re.fullmatch(r"([01])([LR])(\d+)", t).groups()
                 for q, a, b in re.findall(r"^(\d+) (\w+) (\w+)$", data, re.M)
@@ -69,7 +75,7 @@ class AtlasTest(unittest.TestCase):
                 seen.add(name)
                 self.assertEqual((ROOT/name).read_bytes(), src)
         self.assertEqual(seen, {str(f.relative_to(ROOT)) for f in ROOT.rglob("*.tm")})
-        self.assertEqual((len(seen), len(hashes)), (33,23))
+        self.assertEqual((len(seen), len(hashes)), (35,25))
         self.assertEqual({s["id"] for s in CAT["machines"]}, set(EVENTS))
 
     def test_observer_examples(self):

@@ -1,0 +1,18 @@
+# Shared Lean libraries
+
+The [Buchholz Hydra beeper](../turing-machines/buchholz-hydra-beeper/README.md)
+is the first consumer of this shared library layout. The machine sources and its
+proof entry point live in its own package, not in these libraries.
+
+| Package | Modules and role |
+| --- | --- |
+| [`tmlib`](tmlib/lakefile.toml) | Binary Turing machine semantics, parsing, marked events, and trace refinement. |
+| [`pa-logic`](pa-logic/lakefile.toml) | Syntax and derivability for first-order arithmetic, including formulas for literal marked machine traces. |
+| [`l2-logic`](l2-logic/lakefile.toml) | Classical second-order arithmetic, the specified comprehension and bar induction schemata, and standard-model soundness. |
+| [`buchholz-ordinals`](buchholz-ordinals/lakefile.toml) | Hydra accessibility, proof embeddings, witness bounding, and the generic beeping independence theorem. |
+
+All four use Lean 4.33.1 and have only local package dependencies. From the
+repository root, `sh turing-machines/buchholz-hydra-beeper/lean/build.sh`
+builds the full dependency closure, checks the literal machines, and audits
+the endpoint theorems' axioms. To reuse a library, use its directory as a
+local Lake dependency; do not copy its modules into a problem package.
