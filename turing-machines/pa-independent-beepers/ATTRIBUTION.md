@@ -21,7 +21,7 @@ no external referee review or priority claim is made.
 - S. Aaronson, [*The Busy Beaver Frontier*](https://www.scottaaronson.com/papers/bb.pdf),
   2020. The designated-state beeping convention and quasihalting context.
 
-The package imports the separately distributed [tmlib](https://github.com/Mira-Cult/tmlib)
-at its pinned public revision. See the parent repository's
+The package imports the shared [tmlib](../../lean/tmlib) package included in
+this repository. See the parent repository's
 [license notice](../ATTRIBUTION.md#license-choice); no new license for
 third-party material is granted here.

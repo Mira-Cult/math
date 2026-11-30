@@ -126,9 +126,9 @@ of PA soundness excludes a derivation of the false negation. See the
 The entry points also print their axiom dependencies.
 Only Lean’s standard `propext`, `Classical.choice` and `Quot.sound` are needed. The package contains the ordinal and witness-bounding
 proofs; it does not ask the reader to assume a simulation theorem or an
-ordinal-bounding postulate. [tmlib](https://github.com/Mira-Cult/tmlib)
-supplies the shared observer interface; the pin is in
-[the Lake manifest](lean/lake-manifest.json).
+ordinal-bounding postulate. The in-repository [tmlib](../../lean/tmlib)
+supplies the shared observer interface via a local Lake dependency. Clone
+this repository rather than downloading just this directory.
 
 From this directory, with Lean 4.33.1 on the path:
 
