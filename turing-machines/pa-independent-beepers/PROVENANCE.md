@@ -20,6 +20,7 @@ the proof-theoretic references.
 | [M28 machine](machines/M28/machine.tm) | `86de42686fba61066b9c92e4b8199a5ac64ff0833305af37a7727968e2cf9cc9` |
 
 Run `cd lean && sh build.sh` from this package to check the Lean proofs and
-the public files against the exact literals used by the theorems. The only
-external Lean source is [Mira-Cult/tmlib](https://github.com/Mira-Cult/tmlib) at
-the [locked revision](lean/lake-manifest.json).
+the public files against the exact literals used by the theorems. The build
+uses this repository’s [shared tmlib package](../../lean/tmlib) without
+fetching it from GitHub. Earlier snapshots used the standalone repository at
+revision `c95b19f49915812159e52bd22a59fa802c627908`.
