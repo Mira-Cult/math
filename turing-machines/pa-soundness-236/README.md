@@ -69,12 +69,13 @@ compact calculus, and then to genuine syntactic PA derivability and standard
 translations; it does not manufacture an equivalence by independently assuming
 or proving the two soundness statements.
 
-On the published packet, an independent clean-checkout project build (reusing
+On the original public release revision, an independent clean-checkout project build (reusing
 manifest-pinned `mathlib` cache artifacts), the aggregate transitive axiom and
 structural non-shortcut audits, a fresh same-kernel
 `leanchecker --fresh PASoundness` replay, finite Lean reference checks, and
-conventional source/generator checks all passed; see
-[VERIFICATION.md](VERIFICATION.md). It does **not** claim a from-source rebuild
+conventional source/generator checks all passed. See
+[VERIFICATION.md](VERIFICATION.md) for those receipts and the separate migration
+to tmlib. It does **not** claim a from-source rebuild
 of `mathlib`, an independent kernel implementation, or external human referee
 certification.
 

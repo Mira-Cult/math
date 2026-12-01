@@ -5,8 +5,7 @@ Finite local blocks for composing literal transition proofs. Zero-step blocks
 are useful for pure reads and administrative identities; a complete source
 step must still satisfy the separate strict positivity obligation.
 -/
-namespace PASoundness
-namespace WordEventSystem
+namespace TMLib.Stream.WordEventSystem
 
 variable {C A : Type} (M : WordEventSystem C A)
 
@@ -62,23 +61,18 @@ theorem Block.positive_trans_right {start middle finish : C} {left right : Nat}
     (_h₂ : M.Block middle right finish second) (hp : 0 < right) : 0 < left+right := by
   omega
 
-/-- An emitted position has a unique value in any deterministic ordered
-execution. This does not manufacture values at missing positions. -/
-theorem emitsAtPosition_unique {k : Nat} {a b : A}
-    (ha : M.EmitsAtPosition k a) (hb : M.EmitsAtPosition k b) : a = b := by
-  obtain ⟨pre₁, len₁, t₁, tail₁, h₁⟩ := ha
-  obtain ⟨pre₂, len₂, t₂, tail₂, h₂⟩ := hb
-  obtain ⟨later₁, e₁⟩ := M.prefix_extends (Nat.le_max_left t₁ t₂)
-  obtain ⟨later₂, e₂⟩ := M.prefix_extends (Nat.le_max_right t₁ t₂)
-  have g₁ : (M.prefixWord (max t₁ t₂))[k]? = some a := by
-    rw [e₁, h₁]
-    simp [len₁]
-  have g₂ : (M.prefixWord (max t₁ t₂))[k]? = some b := by
-    rw [e₂, h₂]
-    simp [len₂]
-  exact Option.some.inj (g₁.symm.trans g₂)
+end TMLib.Stream.WordEventSystem
 
-end WordEventSystem
+namespace PASoundness.WordEventSystem
+export TMLib.Stream.WordEventSystem (Block)
+namespace Block
+export TMLib.Stream.WordEventSystem.Block
+  (mk endpoint output refl single trans snoc iterate
+   positive_trans_left positive_trans_right)
+end Block
+end PASoundness.WordEventSystem
+
+namespace PASoundness
 
 /-- Construct the global refinement interface from a silent local startup and
 local finite blocks. Only per-step endpoint relations and exact finite words
@@ -92,7 +86,7 @@ def SegmentSimulation.ofBlocks {S T A : Type}
     (positive : ∀ s t, Rel s t → 0 < duration s t)
     (blocks : ∀ s t, Rel s t → ∃ finish,
       target.Block t (duration s t) finish (source.step s).2 ∧
-        Rel (source.step s).1 finish) : SegmentSimulation source target where
+        Rel (source.step s).1 finish) : WordSegmentSimulation source target where
   Rel := Rel
   startup := startup
   initial := by

@@ -42,7 +42,7 @@ theorem frameDuration_spec (blocks : StageFrameBlocks)
 /-- The actual graph starts clean and silent. Each source frame is represented
 by one of the supplied positive-duration graph blocks. -/
 noncomputable def schedulerSimulation (blocks : StageFrameBlocks) :
-    SegmentSimulation (Source.source M236Game.selectedValue) graphSystem where
+    WordSegmentSimulation (Source.source M236Game.selectedValue) graphSystem where
   Rel := CleanStage
   startup := 0
   initial := by

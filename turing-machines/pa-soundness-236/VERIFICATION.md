@@ -5,7 +5,7 @@ checking are distinct evidence. None of the finite checks decides ω-acceptance.
 
 ## Contents and pins
 
-[SOURCE-MANIFEST.json](SOURCE-MANIFEST.json) inventories **2,335 byte-identical
+[SOURCE-MANIFEST.json](SOURCE-MANIFEST.json) records the **2,335 original
 upstream files**:
 
 - 2,289 files in the complete `lean/`, `code/` and `bindings/` trees from
@@ -19,13 +19,17 @@ upstream files**:
 
 Entries give original path, commit, Git blob SHA, byte length and SHA-256.
 Top-level machine tables exactly duplicate the bound inputs. Public prose and
-small verification/runner scripts are release-specific. Proof sources are
-unchanged. No `.olean`, native binary, cache, raw build log or credential is
-included.
+small verification/runner scripts are release-specific. The original manifest
+is preserved byte for byte. [TMLIB-MIGRATION.json](TMLIB-MIGRATION.json)
+separately lists the public adaptation to shared [tmlib](https://github.com/Mira-Cult/tmlib/tree/c95b19f49915812159e52bd22a59fa802c627908).
+Only the listed Lean and Lake files change; the rest remain byte-identical.
+Two formerly vendored Lean modules are supplied by tmlib. No `.olean`, native
+binary, cache, raw build log or credential is included.
 
 - Lean: `leanprover/lean4:v4.33.1`.
 - mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`.
-- All nine direct/transitive Lake package revisions are fixed in
+- tmlib: `c95b19f49915812159e52bd22a59fa802c627908`.
+- All ten direct/transitive Lake package revisions are fixed in
   [lake-manifest.json](formalization/lean/lake-manifest.json).
 - Use Python 3.12 for conventional source tools.
 
@@ -33,7 +37,18 @@ Historical commit identifiers are provenance. Rebuilding the included formal
 source or producer needs no private workbench access; public Lean dependency
 downloads are still needed.
 
-## Checks performed for this release
+## Shared semantics migration
+
+The project uses tmlib's `Shared.Beeping` for binary machine and tape
+semantics, and `TMLib.Stream` for ordered word output and segment
+refinements. Compatibility names in this package refer to those shared
+definitions. The observer is still the typed label map (`Option Bool`):
+`some false` emits a zero, `some true` emits a one, and `none` emits
+nothing. It does not use the scalar convenience observer. The literal
+transition tables, label tables, certificate data, and PA-facing
+acceptance statement are not changed by this migration.
+
+## Checks performed for the original release
 
 On 2026-11-10, using Python 3.12.14:
 
@@ -116,7 +131,7 @@ in this public packet.
   the aggregate build and audit at
   `60e9d76399dee09c01c3cecdb37c3830b3ce2612`, 5,275 jobs. The final source head
   `f312d4eb` differs only in `M236-CONTINUATION.md` and `OBSERVER-GUIDE.md`.
-  The mathematical/code payload included here is unchanged from that build.
+  The upstream payload predates the separately documented tmlib adaptation.
 - The audit permits only `propext`, `Classical.choice`, and `Quot.sound`.
   It roots both final PA-facing endpoints and the historical corollary. Its
   structural checks forbid dependencies on the specified project PA/K

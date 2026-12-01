@@ -1,9 +1,61 @@
 name = "beepingShared"
 version = "0.1.0"
-defaultTargets = ["Shared"]
+defaultTargets = ["PNP285"]
 
+# Keep the release umbrella separate from TMLib's Shared umbrella.
 [[lean_lib]]
-name = "Shared"
+name = "PNP285"
+
+# Claim only the local descendants and Beeping modules.
+[[lean_lib]]
+name = "PNP285Modules"
+roots = []
+globs = [
+  "Shared.Codes.*",
+  "Shared.ComplexityBridge.*",
+  "Shared.NPCONP.*",
+  "Shared.PNP.*",
+  "Shared.Beeping.NPcoNP.*",
+  "Shared.Beeping.BinaryBlockScan",
+  "Shared.Beeping.BinaryBlockWrite",
+  "Shared.Beeping.BinaryLoader",
+  "Shared.Beeping.BinaryLoaderRefinement",
+  "Shared.Beeping.BinaryMove",
+  "Shared.Beeping.BinaryReadWrite",
+  "Shared.Beeping.BinarySourceCompiler",
+  "Shared.Beeping.BinarySourceLoaded",
+  "Shared.Beeping.BinarySourceMovement",
+  "Shared.Beeping.BinarySourceRefinement",
+  "Shared.Beeping.ComparisonAlphabetBits",
+  "Shared.Beeping.ComparisonCommit",
+  "Shared.Beeping.ComparisonImplementation",
+  "Shared.Beeping.ComparisonJoined",
+  "Shared.Beeping.ComparisonResultReader",
+  "Shared.Beeping.ComparisonSingleTape",
+  "Shared.Beeping.ComparisonTM2",
+  "Shared.Beeping.ComparisonTotalized",
+  "Shared.Beeping.Controller",
+  "Shared.Beeping.ControllerBinary",
+  "Shared.Beeping.ControllerBinaryClasses",
+  "Shared.Beeping.ControllerBinaryGenerator",
+  "Shared.Beeping.ControllerCode",
+  "Shared.Beeping.ControllerRefinement",
+  "Shared.Beeping.ControllerTM1Interior",
+  "Shared.Beeping.ControllerTM1Progress",
+  "Shared.Beeping.ControllerTM2Candidates",
+  "Shared.Beeping.ControllerTM2Loop",
+  "Shared.Beeping.ControllerTM2Refinement",
+  "Shared.Beeping.MarkedTM1Post",
+  "Shared.Beeping.MarkedTM1Support",
+  "Shared.Beeping.PostFiniteSupport",
+  "Shared.Beeping.PostInputEvents",
+  "Shared.Beeping.PostInputLoader",
+  "Shared.Beeping.PostInputRefinement",
+  "Shared.Beeping.PostSourceRefinement",
+  "Shared.Beeping.PostTableBinding",
+  "Shared.Beeping.PostTableGenerator",
+  "Shared.Beeping.TM0Totalize",
+]
 
 [[require]]
 name = "mathlib"
@@ -14,3 +66,8 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 name = "formal_conjectures"
 git = "https://github.com/google-deepmind/formal-conjectures.git"
 rev = "5a2fb85045c86e4a184b15ce7531ba199a3c4580"
+
+[[require]]
+name = "tmlib"
+git = "https://github.com/Mira-Cult/tmlib.git"
+rev = "c95b19f49915812159e52bd22a59fa802c627908"

@@ -12,13 +12,20 @@ examined by the scoped nonauthor review, not a moving branch name.
 file's original path, Git blob identity, length and SHA-256 digest.
 [IMPORT-CLOSURE.json](IMPORT-CLOSURE.json) records the recursive local import
 closure of `Shared.Beeping.NPcoNP.Bootstrap284AlignedFromBlank` and its external
-imports. The public `Shared.lean` umbrella is release-specific and imports
-only that endpoint. No proof is edited to make this package build.
+imports at initial publication. Both JSON receipts retain that frozen
+provenance. The public `Beeper284.lean` umbrella imports only the same
+endpoint; it does not replace the library's `Shared.lean`. The four common
+modules `Shared.Beeping.Events`, `Machines`, `Refinement`, and
+`RefinementEventCount` now come from pinned tmlib rather than local copies.
+The release-specific Lean proof modules are unchanged. The Lake configuration,
+lockfile, and axiom-gate root configuration were updated as packaging metadata;
+the ten original dependency pins were preserved.
 
 - Lean: `leanprover/lean4:v4.33.1`.
 - mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`.
 - Google DeepMind formal-conjectures: `5a2fb85045c86e4a184b15ce7531ba199a3c4580`.
-- All ten direct and transitive packages have fixed Git revisions in
+- tmlib: `c95b19f49915812159e52bd22a59fa802c627908`.
+- All eleven direct and transitive packages have fixed Git revisions in
   `formalization/lake-manifest.json`.
 
 The marked table has SHA-256
@@ -122,7 +129,8 @@ c++ -O3 -std=c++17 -Wall -Wextra -pedantic replay.cpp -o /tmp/npconp284-replay
 /tmp/npconp284-replay events.tm
 ```
 
-`verify.py` checks all source-manifest hashes, the exact local import closure,
+`verify.py` checks the retained source-manifest hashes, the exact endpoint import
+closure (using the recorded headers of the extracted tmlib modules),
 literal includes, pinned dependencies, all 568 literal rows against the Lean
 numeric table, and the 570-row companion quotient. The quotient check compares
 the marked transition to **arrival** at companion state 1. Hence a marked
@@ -154,10 +162,11 @@ clean-build resource bound is claimed here.
 ```sh
 cd formalization
 lake env lean --version
-LEAN_NUM_THREADS=1 lake build Shared.Beeping.NPcoNP.Bootstrap284AlignedFromBlank
-lake env lean Shared/Beeping/NPcoNP/Bootstrap284AlignedFromBlank.lean
-LEAN_NUM_THREADS=1 lake env leanchecker -v Shared.Beeping.NPcoNP.Bootstrap284AlignedFromBlank
-LEAN_NUM_THREADS=1 lake env leanchecker --fresh -v Shared.Beeping.NPcoNP.Bootstrap284AlignedFromBlank
+LEAN_NUM_THREADS=1 lake build Beeper284
+python3 ../verify.py --tmlib-source .lake/packages/tmlib
+lake lean Shared/Beeping/NPcoNP/Bootstrap284AlignedFromBlank.lean
+LEAN_NUM_THREADS=1 lake env python3 scripts/shared_artifacts.py leanchecker -v Shared.Beeping.NPcoNP.Bootstrap284AlignedFromBlank
+LEAN_NUM_THREADS=1 lake env python3 scripts/shared_artifacts.py leanchecker --fresh -v Shared.Beeping.NPcoNP.Bootstrap284AlignedFromBlank
 LEAN_NUM_THREADS=1 lake env python3 scripts/axiom_gate.py --self-test
 ```
 
@@ -165,7 +174,11 @@ The endpoint source prints axiom inventories for the literal conjunction,
 the constructed initial alignment, and the unconditional eventual-silence
 equivalence. The rejecting gate audits every included project module and tests
 its rejection of temporary bad declarations. It serializes expensive certificate
-families before the aggregate build. Axiom checking and inspection of the
+families before the aggregate build. For standalone Lean tools, the
+`shared_artifacts.py` wrapper exposes disjoint local and tmlib `Shared`
+artifacts in one temporary, collision-checked search directory without copying
+or changing compiled files. Use a fresh build after moving from the old
+package to avoid stale local copies of extracted modules. Axiom checking and inspection of the
 intended definitions are different obligations.
 
 For a clean project rebuild, use a fresh copy with no project `.lake/build`.

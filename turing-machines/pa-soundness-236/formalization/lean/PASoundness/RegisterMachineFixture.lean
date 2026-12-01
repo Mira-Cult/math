@@ -113,7 +113,7 @@ theorem local_blocks (s : Config 1 5) (t : Shared.Beeping.Machines.Config 6)
   · rw [step4]
     exact ⟨_, final_return, Or.inl ⟨rfl,rfl⟩⟩
 
-def simulation : SegmentSimulation program.system MachineFixture.physical :=
+def simulation : WordSegmentSimulation program.system MachineFixture.physical :=
   SegmentSimulation.ofBlocks Related 2 (MachineFixture.ready false)
     MachineFixture.startup_block (Or.inl ⟨rfl,rfl⟩) duration
     (fun s t _ => duration_positive s t) local_blocks

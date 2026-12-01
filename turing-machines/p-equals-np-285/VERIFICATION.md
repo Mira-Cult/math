@@ -8,17 +8,22 @@ Lean kernel checking. None decides P versus NP.
 The scientific sources are pinned to
 `d2352cd63de5840d05dcdc89e78dc9f7052ee32f` in Mira-Cult/math-wip, the reviewed
 head of [PR #88](https://github.com/Mira-Cult/math-wip/pull/88) on 2026-11-04.
-This packet contains **801 byte-identical upstream files**: the local Lean
+The original public packet contained **801 byte-identical upstream files**: the local Lean
 import closure, selected audits and fixtures, certificate generators and frozen
 inputs, axiom-gate script, Lake/toolchain files, and locked Nix shell.
 [SOURCE-MANIFEST.json](SOURCE-MANIFEST.json) records their original paths, Git
-blob identities, byte lengths and SHA-256 digests. The small `Shared.lean`
-umbrella and public prose/checkers are release-specific. Theorems are not edited.
+blob identities, byte lengths and SHA-256 digests. The
+[TMLib migration inventory](TMLIB-MIGRATION.json) records the five modules
+provided by the dependency and the small build and verification changes.
+The migrated packet retains **793** files from that inventory byte-for-byte.
+The local proof sources, public theorem statements, and event tables are unchanged.
+`PNP285.lean` is the release umbrella; `Shared.lean` belongs to TMLib.
 
 - Lean: `leanprover/lean4:v4.33.1`.
 - mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`.
 - Google DeepMind formal-conjectures: `5a2fb85045c86e4a184b15ce7531ba199a3c4580`.
-- All ten direct/transitive package revisions are fixed in `lake-manifest.json`.
+- TMLib: [`c95b19f49915812159e52bd22a59fa802c627908`](https://github.com/Mira-Cult/tmlib/tree/c95b19f49915812159e52bd22a59fa802c627908).
+- TMLib and all ten earlier direct/transitive package revisions are fixed in `lake-manifest.json`.
 - The optional shell inputs are separately fixed in `flake.lock`.
 
 The marked table is unchanged from producer
@@ -149,19 +154,20 @@ upstream aarch64-darwin execution evidence described above.
 ```sh
 cd formalization
 lake env lean --version
+LEAN_NUM_THREADS=1 lake build PNP285
 LEAN_NUM_THREADS=1 lake build Shared.PNP.Record285.PublicEndpoint \
   Shared.PNP.Record285.LiteralEndpoint \
   Shared.PNP.Record285.SourceControllerTotal \
   Shared.PNP.Record285.PayloadUniversalCoverage \
   Shared.PNP.Record285.PythonControlProgressAudit \
   Shared.PNP.Record285.AlignedPhysicalAudit
-lake env lean Shared/PNP/Record285/PublicEndpoint.lean
-lake env lean Shared/PNP/Record285/LiteralEndpointAudit.lean
-lake env lean Shared/PNP/Record285/AlignedPhysicalAudit.lean
-lake env lean Shared/PNP/Record285/LiteralQuotientAudit.lean
-lake env lean Shared/PNP/Record285/SourceControllerTotalAudit.lean
-lake env lean Shared/PNP/Record285/PayloadUniversalCoverageAudit.lean
-lake env lean Shared/PNP/Record285/PythonControlProgressAudit.lean
+lake lean Shared/PNP/Record285/PublicEndpoint.lean
+lake lean Shared/PNP/Record285/LiteralEndpointAudit.lean
+lake lean Shared/PNP/Record285/AlignedPhysicalAudit.lean
+lake lean Shared/PNP/Record285/LiteralQuotientAudit.lean
+lake lean Shared/PNP/Record285/SourceControllerTotalAudit.lean
+lake lean Shared/PNP/Record285/PayloadUniversalCoverageAudit.lean
+lake lean Shared/PNP/Record285/PythonControlProgressAudit.lean
 LEAN_NUM_THREADS=1 python3 scripts/axiom_gate.py --self-test
 ```
 
@@ -169,6 +175,8 @@ Keep the committed lockfile; do not run `lake update` to obtain newer revisions.
 A fresh clone starts without project `.lake/build`. If upstream dependency
 caches are reused, record that separately. Reusing project artifacts is an
 incremental build and must not be described as a clean project rebuild.
+Use `lake lean` for individual source audits, rather than `lake env lean`:
+Lake's module-specific map resolves the `Shared.*` imports across the two packages.
 The gate rejects axioms beyond the standard three and includes a temporary
 negative self-test; it is separate from inspecting definition meaning.
 

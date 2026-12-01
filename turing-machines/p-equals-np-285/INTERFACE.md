@@ -45,17 +45,17 @@ that theorem's type. This is not a halting equivalence or a decision of P vs NP.
 
 ## 1. Bytes, machine model, and observation
 
-[`Machines.lean`](formalization/Shared/Beeping/Machines.lean) defines
+[`Machines.lean`](https://github.com/Mira-Cult/tmlib/blob/c95b19f49915812159e52bd22a59fa802c627908/Shared/Beeping/Machines.lean) defines
 `Machine.step`: read the current cell, select a fixed row, write, move one
 cell left or right, enter the next state, and return the row's Boolean event
 flag. The observer flag does not change the next configuration. The tape is `Int → Bool`. There is no oracle or unit-cost arithmetic
 operation in a physical machine transition.
 
-[`Events.lean`](formalization/Shared/Beeping/Events.lean) defines `BeepAt t`
+[`Events.lean`](https://github.com/Mira-Cult/tmlib/blob/c95b19f49915812159e52bd22a59fa802c627908/Shared/Beeping/Events.lean) defines `BeepAt t`
 as the flag of the outgoing transition from `run t`. `FiniteEventTimes`
 means a finite list contains every event time. The theorem
 `eventuallySilent_iff_finiteEventTimes` connects it to eventual silence.
-[`Refinement.lean`](formalization/Shared/Beeping/Refinement.lean) defines
+[`Refinement.lean`](https://github.com/Mira-Cult/tmlib/blob/c95b19f49915812159e52bd22a59fa802c627908/Shared/Beeping/Refinement.lean) defines
 infinitely many events by an event at or beyond every natural time threshold.
 
 [`Table.lean`](formalization/Shared/PNP/Record285/Table.lean) embeds its adjacent

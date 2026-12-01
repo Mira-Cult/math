@@ -76,8 +76,12 @@ theorem same_output : SameOutput (machineWordSystem raw rawLabels)
     (machineWordSystem machine machineLabels) := by
   intro w
   constructor <;> rintro ⟨t, suffix, h⟩ <;> refine ⟨t, suffix, ?_⟩
-  · rw [← prefix_eq t]; exact h
-  · rw [prefix_eq t]; exact h
+  · change (machineWordSystem machine machineLabels).prefixWord t = w ++ suffix
+    rw [← prefix_eq t]
+    exact h
+  · change (machineWordSystem raw rawLabels).prefixWord t = w ++ suffix
+    rw [prefix_eq t]
+    exact h
 
 /-- The four actual event rows and a silent neighboring row. -/
 theorem selected_event_fixtures :
