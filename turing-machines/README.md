@@ -9,6 +9,16 @@ grouped into families.
 and its distinct proof companions. Each full SVG is zoomable and shows both
 read choices for all states.
 
+## Ordinary halting and consistency
+
+These machines start on a blank binary tape. Their claims concern **ordinary
+halting**, not a beep or a condition on an infinite output stream.
+
+| Machine | Halting claim | Verification |
+| --- | --- | --- |
+| **ZFC254** (254 working states) | Halts if and only if the specified formalization of ZFC derives a contradiction. | Mira-Cult's [exact transition table](https://github.com/jeff87654/busy-beaver/blob/c132d7eae8158cd3a9850ea3eb7251158c3dd821/ZF/m254/machine/zfc_254.tm), verified end to end by Jeff in [Coq](https://github.com/jeff87654/busy-beaver/blob/c132d7eae8158cd3a9850ea3eb7251158c3dd821/ZF/m254/coq/e2e/E2E254.v). The source also states a separate equivalence for the library's closed-schema ZF. See the [proof guide](https://github.com/jeff87654/busy-beaver/blob/c132d7eae8158cd3a9850ea3eb7251158c3dd821/ZF/m254/README.md) for the exact axiom sets and verification instructions. |
+| **PA238** (238 working states) | Historical consistency-search construction targeting PA: the intended equivalence is blank-tape halting iff PA derives a contradiction. | The exact table and a reviewed reduction are preserved in the research archive. No end-to-end proof-assistant certificate for this table is published here. It is distinct from the [236-state PA soundness machine](pa-soundness-236/README.md), which uses ω-acceptance. |
+
 ## PA-independent beeping
 
 The [PA-independent beepers](pa-independent-beepers/README.md) beep infinitely
