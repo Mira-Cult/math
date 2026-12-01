@@ -372,3 +372,10 @@ These supporting proofs retain exact source review scope, corrections and pendin
 [0112](../manuscripts/0112-elementary-radical-example.md) constructs a simple proper loop of exponent six and order $`20\cdot3^{119}`$. The [self-contained evidence bundle](elementary-psl2-19/README.md) supplies the original input, deterministic regeneration, two separate verifiers and exact review scope.
 
 [0113](../manuscripts/0113-infinite-augmentation-chain.md) embeds the preceding loop in a strict infinite chain without changing its exponent. The [two chain verifiers and exact review record](augmentation-chain/README.md) distinguish the finite checks from the all-stage proof.
+
+## Affine-square operation classification
+
+- [0138: Affine-square operation classification in dimensions two and three](../manuscripts/0138-affine-square-operations.md).
+- [Prime-dimensional swap proof](affine-square-classification/paired-affine-prime-dimensions.md)
+- [All inversions in dimension three, odd fields](affine-square-classification/affine-square-three-odd-fields.md)
+- [All inversions in dimension three, even fields](affine-square-classification/affine-square-three-even-fields.md)

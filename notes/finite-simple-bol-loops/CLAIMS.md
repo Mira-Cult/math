@@ -71,6 +71,7 @@ The latest synchronized proofs extend full-socle exclusions to every exceptional
 - [0096: All-field dimension-four linear and unitary full-socle exclusions](manuscripts/0096-rank-four-full-socles.md).
 - [0097: Binary symplectic full socles and direct geometric action obstructions](manuscripts/0097-binary-symplectic-full-socles-and-actions.md).
 - [0099: Operation classification for factor-swapping affine squares](manuscripts/0099-affine-square-factor-exchange.md).
+- [0138: Affine-square operation classification in dimensions two and three](manuscripts/0138-affine-square-operations.md). Exact group-level classification, with seven classes for ASL₃(2)² and twelve for ASL₃(3)².
 - [0098: Stabilizer orbits above an odd normal kernel](manuscripts/0098-odd-kernel-stabilizer-orbits.md).
 
 - [0100: Matched natural matrix radicals over centerless special linear squares](manuscripts/0100-matched-tensor-radicals.md): all finite fields, natural rank at least three and the ordinary matched swap; binary rank three separately proved.
@@ -88,7 +89,7 @@ The latest synchronized proofs extend full-socle exclusions to every exceptional
 - [0112: A finite simple left Bol loop of exponent six](manuscripts/0112-elementary-radical-example.md): one explicit loop of order $`20\cdot3^{119}`$ with elementary radical of dimension 236 and quotient $`\mathrm{PSL}_2(19)`$ in its canonical left group. The [two verifiers and scoped AI audit](sources/elementary-psl2-19/README.md) cover the fixed construction, not the unrestricted classification.
 - [0113: An infinite nested chain of simple left Bol loops of exponent six](manuscripts/0113-infinite-augmentation-chain.md): the loop in 0112 embeds into a strict chain with orders $`20\cdot3^{119+19n}`$ and left groups $`(C_3)^{236+38n}\rtimes\mathrm{PSL}_2(19)`$. The countable locally finite union is simple and proper. The [chain programs and audit](sources/augmentation-chain/README.md) cover the induction, not uniqueness at a fixed order.
 
-The binary quadratic-refinement action also has an operation theorem: its only possible loop is the 120-element Paige loop, not a new proper Bol loop. Odd normal kernels now have an exact stabilizer-orbit and multiplicity theorem. The elementary-layer lift parameterization and factor-swapping affine-square exhaustion now have scoped model mathematical reviews. The all-inversions affine-square theorem over odd fields now also has two scoped model reviews; characteristic-two factor-preserving inversion remains open.
+The binary quadratic-refinement action also has an operation theorem: its only possible loop is the 120-element Paige loop, not a new proper Bol loop. Odd normal kernels now have an exact stabilizer-orbit and multiplicity theorem. The elementary-layer lift parameterization and factor-swapping affine-square exhaustion now have scoped model mathematical reviews. [0138](manuscripts/0138-affine-square-operations.md) removes the inversion hypothesis in dimension two for q ≥ 4 and in dimension three for every q, in the stated affine-square groups. Higher-rank factor-preserving cases remain open beyond the specific exclusions.
 
 **The unrestricted classification remains open.** In particular, the old many-factor symplectic source dispatch remains globally unverified and its earlier aggregate acceptances remain withdrawn. The new direct geometric proofs do not retroactively repair that induction. The [publication record](PUBLICATION-2026-11-17-LATEST.md) gives the exact source boundary and verification limits.
 
@@ -219,7 +220,7 @@ Numbered expositions are linked where available. Other links identify supporting
 
 This catalogue covers all seventeen original claim records and every manuscript currently released in this public workspace. It does not claim that unpublished source work has been exhaustively audited. A compound manuscript can contain lemmas, examples and conjectures beyond its headline family: its hypotheses and section labels control their status. A material new theorem should get a new ID rather than being hidden under0010; an alternative proof of the same result retains its ID. Corrections retain IDs and state which conclusion changed.
 
-The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). The next unallocated public claim number is 0138.
+The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). The next unallocated public claim number is 0139.
 
 
 ## Manuscript-local QR labels, no permanent numeric allocation

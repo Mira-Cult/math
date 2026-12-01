@@ -1,0 +1,45 @@
+# All inversions for the characteristic-two affine square
+
+[Published result and scope](../../manuscripts/0138-affine-square-operations.md). This is the mathematical source at `756b2368d31c657259985842dc0c8dec0326fefb`, with public links and review labels updated.
+
+**Proposed theorem for [0323:C0010](../../claims/0010.md).** Put q=2^f≥4, V=F_q², A=SL₂(q), X=V⋊A. Every finite simple proper left Bol loop with canonical left multiplication group abstractly X² has a factor-exchanging canonical inversion. Consequently its isomorphism classes are precisely the [root-graph classes](../odd-completion/nonbruck-root-graph-parameters.md), subject to the canonical-folder, construction and isomorphism inputs of the [reviewed swap theorem](../full-socle-completion/paired-affine-swap-exhaustion.md) at `e8644c4779fe3ad9cc03c69f97d2ac8071a95a05`. Together with the [odd-field result](../full-socle-completion/paired-affine-odd-inversions.md) reviewed at `bb5a92abe1c4963c1218fbea4508987a9e88c118`, this would determine the operations from the abstract canonical group for every prime power q≥4.
+
+## Automorphisms and the field case
+
+Use the [canonical marked extension](../odd-completion/elementary-two-marked-lifts.md) with identity stabilizer H, left translations K and invariant outside involutions Λ=tK. Thus |Λ||H|=|X|², H∩Λ²=1 and K generates X². Transitivity of A on the nonzero vectors makes V the unique minimal normal subgroup of X, since C_X(V)=V. The center of X is trivial. The [direct-square argument](../full-socle-completion/paired-affine-odd-inversions.md#direct-squares) therefore permutes the two factors for every automorphism, also in characteristic two. Assume for contradiction that t acts componentwise by α₁ and α₂.
+
+Identify X with its inner automorphism group. In each coordinate an outside label belongs to the coset Xα_i in Aut(X) and squares to the identity. If α_i is inner, the coset contains the identity as a possible label. These coset identifications are bijective on the outside slice and respect conjugation by X and products of two marks, since X is centerless. Thus Λ is a union of pairs of full X-conjugacy classes. The associated translations are obtained by multiplication by the fixed pair of representatives of t.
+
+An automorphism of X preserves V and restricts there to a semilinear map T. Indeed the faithful conjugation action on V identifies X/V with A, and the endomorphisms commuting with A are just field scalars, by commuting with all upper and lower elementary matrices as in the [odd-field normalizer calculation](../full-socle-completion/paired-affine-odd-inversions.md#structure-of-autx). The normalizer therefore preserves the field of scalars. Every semilinear T induces an automorphism of X. After removing this action the residual automorphism has the form D_d:(v,a)↦(v+d(a),a) for a 1-cocycle d:A→V. Such cocycles form an F_q-vector space. This description includes nonprincipal derivations.
+
+Suppose the field action is nonidentity. Then q=s² and it is the involution σ of F_q over F_s. The induced semilinear involution T is GL₂(q)-conjugate to σ. To see descent in characteristic two, choose c with c+σ(c)=1. For each v the fixed vectors v+Tv and cv+σ(c)Tv span v over F_q. Thus the fixed vectors span V and supply an F_q-basis. In that basis α=D_d σ and α²=1 gives σd=d under the induced semilinear action on cocycles. Since cd+σ(cd)=d, conjugation by D_{cd} removes d. We may use σ as the representative in this coordinate.
+
+All involutions of Xσ form one X-class F. For a label (v,a)σ the descent above gives a=hσ(h)⁻¹. Since det(a)=1, det(h) lies in F_s×, and multiplying h on the right by diag(det(h)⁻¹,1) gives h∈A. The translation condition is v=aσ(v). Then v=(1+aσ)(cv), so a translation conjugation removes v. The centralizer of σ in X is ASL₂(s), whence
+
+    |F|=s³(s²+1),      |C_X(σ)|=s³(s²−1).
+
+Here and below a class square means the set of products of two members. F² contains V, since the translation commutators include a nonzero vector and X conjugation supplies all nonzero translations.
+
+## Coordinates with trivial field action
+
+Here T is linear and T²=1, so det(T)=1. Removing its inner action leaves a derivation representative D=D_d for the same outside coset XD. Over a matrix a∈A, the label (v,a)D squares to one exactly when a²=1 and (1+a)v=a d(a). If a=1 all q² labels occur. Call their conjugacy classes low. Conjugation by X on the labels vD acts affinely, with the full linear action of A on differences. Any low class L with more than one member has L²=V: a nonzero difference occurs, all its A-conjugates occur, and the class square lies in V. If a low singleton exists, its member centralizes X inside Aut(X), hence is the identity automorphism (X is centerless and identified with Inn(X)). In that case the original coordinate automorphism is inner.
+
+The nonidentity involutions in A form one class of q²−1 transvections. For example there are q+1 fixed lines and q−1 nonidentity parameters per line, and the diagonal torus scales those parameters by all squares, which are all nonzero scalars. On a transvection a, the image and kernel of 1+a are its fixed line. The cocycle identity gives (1+a)d(a)=0. Thus the fiber has exactly q involutions, transitively permuted by translation conjugation. All such fibers form a single high class U of size u=q(q²−1). At least one selected pair has a high member in this coordinate: if all labels projected to the identity matrix, all translations in this coordinate would have the same linear part, which must be the identity since 1∈K. This contradicts generation. The total number of available labels is m=q²+u.
+
+The set U² contains V and every element of odd prime order in X. The first assertion follows by varying translation lifts over a fixed transvection. For the second, an odd prime-order element has nontrivial semisimple linear part a of nonzero trace z. A scalar of determinant one in this characteristic is 1, and a nonidentity translation has order two. The matrix a is GL₂(q)-conjugate to the product of the upper transvection with parameter 1 and the lower transvection with parameter z, by its characteristic polynomial and nonscalarity. Consequently a=bc with transvections having distinct fixed lines L_b,L_c. Any chosen involution lifts over b and c have product over a, in the inside group. Varying the two lifts varies the translation part by all of L_b+bL_c=V. This proves the assertion for every derivation. For an inner coordinate U² also contains every involution of X. In that case work directly in X: for a transvection with fixed line L every affine involution over it has translation in L. Express its parameter as a sum of two nonzero parameters on L, possible for q≥4, and assign the required translation to the first lift. The identity belongs to every nonempty class square.
+
+## Excluding field actions
+
+For two field coordinates Λ=F×F. Since F² contains V, H∩V²=1 and H embeds into A². This gives |H|₂≤q². The order formula instead gives |H|₂=s⁶=q³.
+
+With one field coordinate and one coordinate of trivial field action we have Λ=F×(U∪D₀), where D₀ is a union of low classes of size e between 0 and q². The field and high class squares both contain V, giving |H|₂≤q² again. Since |X²|₂=q⁶, it follows that q⁴ divides |Λ|. Using |F|₂=s³ gives s⁵ dividing q(q²−1)+e=s⁶−s²+e. Hence e=s²=q because 0≤e≤s⁴<s⁵. But no invariant set of q low labels is possible. If e≥2, their ordered differences include a nonzero vector and, by A-transitivity, all q²−1 nonzero vectors. For e=q there are only q(q−1) ordered distinct pairs, a contradiction.
+
+## Excluding two coordinates of trivial field action
+
+If Λ contains U₁×U₂, the class squares imply H∩V²=1, and every odd prime-order element of X² lies in U₁²×U₂². Thus H is a 2-group embedded in A² and |H|≤q². But |Λ|≤m², and m=q³+q²−q<q²(q²−1)=|X|/q for q≥4. This contradicts |Λ||H|=|X|².
+
+Exclude that pair. If U₁×L is selected with L a low class of size greater than one, its square again contains V², and H embeds in A². Moreover H₀=H∩(X×V) is a 2-group: any element of odd prime order in it has second coordinate 1 and first coordinate in U₁², contrary to collision-freeness. Its projection on the first A is injective since H∩V²=1, so |H₀|≤q. Projecting H on the second A gives |H|≤q|A|, hence |Λ|≥q³|A|. With the high-high pair already excluded we have |Λ|≤q⁴+2u q²<q³|A| for q≥4, a contradiction. The same argument applies in reverse order.
+
+Each coordinate must occur in a high pair. The only remaining partners of either high class are low singletons, forcing both actions to be inner. There is one singleton in each such coordinate, and Λ must include U₁×{1} and {1}×U₂. Now U₁² contains every element of prime order in X, so collision-freeness gives H∩(X×1)=1. Hence |H|≤|X| and |Λ|≥|X|. The remaining pairs contribute at most q⁴+2u labels, strictly fewer than |X|=q³(q²−1) for q≥4. This last contradiction excludes all factor-preserving actions and proves the theorem under the stated interfaces.
+
+Independent mathematical review of the characteristic-two deductions is pending. No bounded-order search is used.

@@ -4,7 +4,7 @@
 
 The [latest six result families](README.md#latest-classification-advances-17-november-2026) supersede older open-family descriptions below. In odd characteristic, the socle-containing even-dimensional PSL/PSU canonical branch remains open in dimensions at least six. Other symplectic and orthogonal full actions, surviving natural alternating/symmetric loop operations, and general extension and isomorphism classification remain open. The larger-even-field symplectic exclusions concern their stated actual stabilizers, not every field or action.
 
-The global many-factor factorization-source coverage is unverified; earlier global acceptances were withdrawn. Local corrected arguments and direct geometric exclusions retain their separate scopes. The odd-kernel orbit theorem, elementary-lift reconstruction and factor-swapping affine exhaustion have scoped model reviews. The odd-field all-inversions affine theorem now also has two scoped model reviews; factor-preserving inversion in characteristic two remains open. No source-boundary date is an assertion that all its contents are accepted.
+The global many-factor factorization-source coverage is unverified; earlier global acceptances were withdrawn. Local corrected arguments and direct geometric exclusions retain their separate scopes. The odd-kernel orbit theorem, elementary-lift reconstruction and factor-swapping affine exhaustion have scoped model reviews. [0138](manuscripts/0138-affine-square-operations.md) removes the inversion hypothesis in dimension two for q ≥ 4 and in dimension three for every q, in the stated affine-square groups. Higher-rank factor-preserving cases remain open beyond the specific exclusions. No source-boundary date is an assertion that all its contents are accepted.
 
 
 **Central extension family, separate from full-socle exclusions:** [0093](loop-decomposition/README.md) gives intrinsic direct-factor types for finite prime-exponent Bruck loops with central trilinear associators. It does not classify arbitrary extensions or nonassociative simple loops. [0092](graph-loops/README.md) gives graph-native construction and recovery, not simple-loop exhaustion.
@@ -103,6 +103,8 @@ These are narrower exact canonical groups with prescribed swap inversion, not cl
 | All proper Bol loops from exact factorization, or all isotopes isomorphic | **Not established; universal G-loop assertion is refuted.** Isotopy equivalence must not be substituted for loop isomorphism | [0018](0018-non-g-loop-non-bruck-existence.md), [open problems](OPEN_PROBLEMS.md) |
 
 ## 5. Bruck radicals and even affine branches
+
+[0138: Affine-square operation classification in dimensions two and three](manuscripts/0138-affine-square-operations.md). In dimension two q ≥ 4 and in dimension three every q are covered, with no inversion hypothesis. The regular-subgroup parametrization in higher prime dimensions still assumes factor exchange.
 
 | Family and hypotheses | Status and output | Proof / next boundary |
 | --- | --- | --- |
