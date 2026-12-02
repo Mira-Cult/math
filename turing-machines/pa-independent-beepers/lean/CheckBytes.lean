@@ -15,3 +15,4 @@ def main : IO Unit := do
   checkBytes "../machines/M27/machine.tm" BeeperPA.Machine27Marked.machine27Tm
   checkBytes "../machines/M27/events.tsv" BeeperPA.Machine27Marked.events27Tsv
   checkBytes "../machines/M28/machine.tm" BeeperPA.Machine28State.machine28Tm
+  checkBytes "../machines/M27StairState/machine.tm" BeeperPA.Machine27StairState.machineTm

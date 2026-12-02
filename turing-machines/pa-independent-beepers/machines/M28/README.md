@@ -6,4 +6,4 @@ does not itself beep.
 
 [![All 28 states; only the designated beep state 27 is highlighted](../../../atlas/pa28.svg)](../../../atlas/pa28.svg)
 
-[Exact transition table](machine.tm) · [Family writeup and proof](../../README.md) · [Lean theorem: beeps after every cutoff](../../lean/BeeperPA/NeverStopsBeeping.lean#L22-L26)
+[Exact transition table](machine.tm) · [Archived writeup and proof](../../ARCHIVE.md) · [Lean theorem: beeps after every cutoff](../../lean/BeeperPA/NeverStopsBeeping.lean#L22-L26)

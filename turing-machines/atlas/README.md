@@ -19,7 +19,7 @@ Colored event marks belong to the observer, not to the tape alphabet.
 | Family | Full transition atlases | Observer |
 | --- | --- | --- |
 | [Collatz](../collatz/README.md) | [12-state evaluator](collatz12.svg) · [16-state cycle detector](collatz16.svg) · [17-state beeper](collatz17.svg) | The first two halt on reaching Z. The third beeps on either exit from O. |
-| [PA-independent beeping](../pa-independent-beepers/README.md) | [Stair26](pa26.svg) · [M27](pa27.svg) · [M28](pa28.svg) | Stair26 marks 11 / read 0; M27 marks 16 / read 0. M28 highlights only beep state 27; each entry, including a self-loop, counts. |
+| [PA-independent beeping](../pa-independent-beepers/README.md) | [Stair26](pa26.svg) · [27-state companion](pa26-state27.svg) | Stair26 marks state 11 on read 0; its companion highlights only state 26, and beeps upon entry. |
 | [Buchholz Hydra beeping](../buchholz-hydra-beeper/README.md) | [59-state beeper](buchholz59.svg) · [60-state reference](buchholz60.svg) | Only state 3 reading 0 beeps. |
 | [PA soundness](../pa-soundness-236/README.md) | [M236](pa236.svg) | Four transitions emit bits for a separate ω-observer. |
 | [P versus NP](../p-equals-np-285/README.md) | [285 states](pnp285.svg) | One marked transition. |

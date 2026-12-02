@@ -21,11 +21,11 @@ halting**, not a beep or a condition on an infinite output stream.
 
 ## PA-independent beeping
 
-The [PA-independent beepers](pa-independent-beepers/README.md) beep infinitely
-often from blank tape, but PA cannot prove infinite beeping. The new
-[26-state staircase beeper](pa-independent-beepers/machines/M26/README.md)
-marks one transition and has both a written proof and a [Lean theorem guide](pa-independent-beepers/machines/M26/README.md#what-lean-proves). The earlier 27-state
-marked-transition and 28-state designated-state machines are verified in Lean.
+[Stair26](pa-independent-beepers/machines/M26/README.md) marks one transition
+in 26 states. Its [27-state companion](pa-independent-beepers/machines/M27StairState/README.md)
+instead marks state 26 and beeps at the same times. Both start from blank tape,
+and Lean proves that first-order PA neither proves nor refutes their infinite
+beeping. See the [proof and exact tables](pa-independent-beepers/README.md).
 
 ## Buchholz Hydra beeping
 
