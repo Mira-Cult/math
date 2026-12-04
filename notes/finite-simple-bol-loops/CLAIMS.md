@@ -2,6 +2,10 @@
 
 <a id="odd-order-native-hall-and-sylow-subloops"></a>
 
+## Universal embedding at odd order
+
+[Every finite odd left Bol loop embeds as an actual subloop of a finite simple non-Moufang left Bol loop of odd order](odd-universal-embedding/README.md). The embedding preserves multiplication. The linked package includes both proof stages, the simplicity criterion, separate AI proof-review records, and finite replays. No claim is made about even orders, uniqueness of the host, or the general classification.
+
 ## Normal layers exchanged by marked inversion
 
 - [0136: Uniform fibers on exchanged normal layers](manuscripts/0136-exchanged-normal-layers.md). A proper paired layer forces at least two projected translations per stabilizer coset. For even fiber size, the projected stabilizer shares a prime with that size, at either quotient parity.
