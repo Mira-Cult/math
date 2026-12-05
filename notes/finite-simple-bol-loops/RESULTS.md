@@ -6,6 +6,8 @@
 
 [Every finite odd left Bol loop embeds as an actual subloop of a finite simple non-Moufang left Bol loop of odd order](odd-universal-embedding/README.md). The embedding preserves multiplication. The linked package includes both proof stages, the simplicity criterion, separate AI proof-review records, and finite replays. No claim is made about even orders, uniqueness of the host, or the general classification.
 
+**A different question is whether two embeddings can agree on a common subloop.** [0139](manuscripts/0139-odd-bol-amalgamation-obstruction.md) gives two order-81 groups and a nine-point identification with no joint finite odd host. The obstruction persists in a locally finite odd host and even if the two input groups are separately enlarged to simple odd loops.
+
 ## Normal layers exchanged by marked inversion
 
 - [0136: Uniform fibers on exchanged normal layers](manuscripts/0136-exchanged-normal-layers.md). A proper paired layer forces at least two projected translations per stabilizer coset. For even fiber size, the projected stabilizer shares a prime with that size, at either quotient parity.
