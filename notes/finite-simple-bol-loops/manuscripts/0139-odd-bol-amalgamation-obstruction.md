@@ -10,7 +10,8 @@ The obstruction is a line intrinsic to the action of the ambient **sandwich perm
 
 In an odd finite left Bol loop $`T`$, write $`L_x(y)=xy`$ and $`s_x(y)=x(yx)`$. The Bol law gives $`L_{s_x(y)}=L_xL_yL_x`$. The group
 $$
- E_T=\langle (L_x,L_x^{-1}):x\in T\rangle$$
+ E_T=\langle (L_x,L_x^{-1}):x\in T\rangle
+$$
 acts on the row labels by $`L_y\mapsto uL_yv^{-1}`$ for a pair $`(u,v)`$. It has odd order, since it is a subgroup of two copies of $`\mathrm{LMlt}(T)`$, which has odd order by [Foguel–Kinyon–Phillips, Theorem 6.7](https://arxiv.org/pdf/math/0208231#page=15).
 
 This action preserves the row operation $`L_aL_b^{-1}L_a`$, and hence the operation $`a(b^{-1}a)`$ on labels. On an abelian subgroup $`A`$, written additively, that operation is $`2a-b`$. A permutation of $`A`$ preserving it is affine: after subtracting its value at zero, the resulting map $`f`$ has $`f(2a)=2f(a)`$ and $`f(2a-b)=2f(a)-f(b)`$; substitute $`a=(x+y)/2,\ b=y`$. The stabilizer of $`A`$ in the sandwich action contains every translation, since $`s_a(y)=y+2a`$. Its action on $`A`$ therefore has the form $`A_{\mathrm{trans}}\rtimes U`$, where $`U`$ is an odd subgroup of $`\mathrm{Aut}(A)`$. For $`A=C_3^2`$, $`|U|`$ divides $`3`$, the odd part of $`|\mathrm{GL}_2(3)|`$.
@@ -19,13 +20,15 @@ This action preserves the row operation $`L_aL_b^{-1}L_a`$, and hence the operat
 
 Let $`V=\mathbb F_3^3`$ with basis $`e_0,e_1,e_2`$. Let $`T_0`$ be the cyclic shift on $`V`$, and write $`t`$ for the element of order three inducing it in $`X=V\rtimes\langle t\rangle`$. Put $`w=e_0+e_1+e_2`$ and $`A=\langle w,t\rangle`$. The element $`g=(1-T_0)e_0`$ lies in $`X'`$, and
 $$
- (1-T_0)g=(1-T_0)^2e_0=w.$$
+ (1-T_0)g=(1-T_0)^2e_0=w.
+$$
 Thus conjugation by $`g`$ fixes $`w`$ and takes $`t`$ to $`wt`$.
 
 Conjugation by $`g`$ is induced by an actual word in the sandwich permutations of the associative loop $`X`$. Indeed, in $`X\times X`$ the pairs $`(x,x^{-1})`$ generate a subgroup containing
 $$
  (x,x^{-1})(y,y^{-1})(xy,(xy)^{-1})^{-1}
-   =(1,x^{-1}y^{-1}xy).$$
+   =(1,x^{-1}y^{-1}xy).
+$$
 It is invariant under swapping the coordinates. Hence it contains $`X'\times X'`$, in particular $`(g,g)`$, which induces $`y\mapsto gyg^{-1}`$. The same word acts the same way on the embedded $`X`$ in any Bol host.
 
 Accordingly the linear trace on $`A`$ in every such odd host contains the nonidentity transvection $`u:w\mapsto w,\ t\mapsto w+t`$ (additive notation on $`A`$). By §1 the trace is exactly $`\langle u\rangle`$, with fixed line $`\langle w\rangle`$; the full affine trace has order $`27`$. In particular any based host automorphism preserving $`A`$ must preserve that fixed line.
