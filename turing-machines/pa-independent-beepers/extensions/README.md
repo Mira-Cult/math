@@ -8,15 +8,21 @@ marked pair and the instructions used to initialize the tape.
 
 | Extension | Tape | Symbols | Working states | Defined arms | Beep |
 | --- | --- | ---: | ---: | ---: | --- |
+| [Stair-28](stair28/README.md) | Two-sided line, ℤ | 7 | 7 | 28 | State 1 reads blank |
 | [Stair-36](stair36/README.md) | Two-sided line, ℤ | 5 | 11 | 36 | State 1 reads blank |
 | [Stair-34](stair34/README.md) | Unwrapped square grid, ℤ² | 7 | 11 | 34 | State 1 reads blank |
 
 Each machine has one head and starts on an entirely blank tape. A beep
 is a marked transition, not a halt. Each version's written proof
 establishes infinite beeping and states the hypotheses for independence
-from first-order PA. The finite replay checks do not replace those proofs.
+from first-order PA. [Stair-28 also has a replayable Lean proof](stair28/lean/README.md)
+of its exact marked recurrence. The finite replay checks do not replace those proofs.
 
 ## Transition atlases
+
+### Stair-28 on a line
+
+[![Stair-28 transition table; state 1 reading blank is the only beep.](stair28/atlas.svg)](stair28/atlas.svg)
 
 ### Stair-36 on a line
 
@@ -30,7 +36,7 @@ The [34-arm trace certificate](stair34/EXACT_PREFIX.md) proves that
 reproducing the exact first 737 physical moves of Stair-34, including
 its tape writes and beep bits, requires all 34 arms. It does not
 rule out another timing, geometry, or encoding. There is no general
-minimum claim for either machine.
+minimum claim for any of these machines.
 
 ## Earlier versions
 
