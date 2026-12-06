@@ -1,6 +1,6 @@
 # Why Stair-28 is PA-independent
 
-This guide describes the accompanying, replayable Lean proof. In particular the machine-to-word argument does **not** depend on a private predecessor table or on extrapolating a simulated prefix. All clocks below count native transitions; a mark belongs to the configuration immediately before its transition.
+Start with the [top-level Lean statements](lean/Stair28/Theorem.lean): the exact machine really beeps infinitely often, but PA can neither prove nor refute it. This guide explains the accompanying, replayable Lean proof. In particular the machine-to-word argument does **not** depend on a private predecessor table or on extrapolating a simulated prefix. All clocks below count native transitions; a mark belongs to the configuration immediately before its transition.
 
 ## 1. The literal machine and its cut map
 
@@ -24,4 +24,4 @@ The arithmetic event formula is compiled from the literal state and ink table us
 
 If PA proved recurrence, its checked ordinal witness extraction would give a bound at some finite notation below ε₀ for the next mark beyond each sufficiently large input. The padded greedy schedule yields, for **every** such bound, a native quiet interval starting beyond any fixed cutoff whose right endpoint is above that bound at its left endpoint. This uses the cofinal zero-restart sizes, the greedy lower bound on the descent, and the polynomial relation to the real cut clock; only positive cuts are used in the quiet interval. The reusable [padded schedule proof](lean/support/TMLibPA/PaddedSchedule.lean) and [witness-bound obstruction](lean/support/TMLibPA/EventOrdinal.lean) express the quantifiers and discharge the contradiction. So PA cannot prove recurrence. Since recurrence is true, checked external standard-model soundness of PA rules out a PA proof of its negation. This does not appeal to PA proving its own soundness.
 
-The final statements are `Stair28.recurrence_sentence_exact`, `Stair28.actual_recurrence`, and `Stair28.pa_independent` in [Independence.lean](lean/Stair28/Independence.lean). The mathematical claim is about this chart's specific marker, not the ordinary nonhalting problem and not a lower bound on instruction count.
+The public statement file is [Theorem.lean](lean/Stair28/Theorem.lean). Its consistency equivalence is external: consistency is equivalent to lack of a PA proof of recurrence. From a contradiction PA would prove any sentence, including recurrence; the nonprovability direction is already established above. [Independence.lean](lean/Stair28/Independence.lean) contains the underlying machine-to-arithmetic proof. The mathematical claim is about this chart's specific marker, not the ordinary nonhalting problem and not a lower bound on instruction count.
