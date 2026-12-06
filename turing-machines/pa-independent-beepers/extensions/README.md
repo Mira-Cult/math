@@ -11,6 +11,8 @@ instructions used to initialize the tape.
 | [Stair-38](stair38/README.md) | Two-sided line, ℤ | 5 | 11 | 38 | State 1 reads blank |
 | [Stair-35](stair35/README.md) | Unwrapped square grid, ℤ² | 8 | 12 | 35 | State 1 reads blank |
 
+Rendered atlases: [Stair-38](stair38/atlas.svg) · [Stair-35](stair35/atlas.svg).
+
 Readable tables: [Stair-38](stair38/TABLE.md) · [Stair-35](stair35/TABLE.md).
 
 Each machine has one head and starts on an entirely blank tape. A beep is a

@@ -7,6 +7,8 @@ Two blank-tape, ordinary one-tape machines derived from the published binary [pa
 | [B4](buchholz-77x4.tm) | 4 | 25 | 77 | [(21, 0)](buchholz-77x4.events.tsv) |
 | [B6](buchholz-76x6.tm) | 6 | 24 | 76 | [(15, 0)](buchholz-76x6.events.tsv) |
 
+Rendered atlases: [B4, 77 arms](buchholz-77x4-atlas.svg) · [B6, 76 arms](buchholz-76x6-atlas.svg).
+
 These are **arm counts, not state counts**. Both machines start at state 0 on an all-zero two-way tape. Arms are indexed by the columns 0 through 3 or 0 through 5. Entry `wLq` or `wRq` writes w, moves one cell and enters state q. `---` is undefined. A mark is the execution of the indicated transition; it is not an arrival or a state visit.
 
 | Symbol | Name | Logical interpretation |
