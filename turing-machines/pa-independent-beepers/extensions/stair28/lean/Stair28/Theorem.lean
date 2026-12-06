@@ -68,7 +68,6 @@ theorem pa_consistent_iff_pa_does_not_prove_stair28_recurrence :
     fun noProof contradiction =>
       noProof (pa_proves_anything_from_contradiction contradiction _)⟩
 
-set_option pp.width 160
 #print axioms Stair28.stair28_beeps_infinitely_often
 #print axioms Stair28.stair28_reads_blank_in_state_one_infinitely_often
 #print axioms Stair28.pa_consistent_iff_pa_does_not_prove_stair28_recurrence
