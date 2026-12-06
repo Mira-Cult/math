@@ -1,26 +1,42 @@
 # Stair on other tape models
 
 The canonical binary [Stair-26 and state-marked companion](../README.md)
-are unchanged. These blank-start extensions minimize the number of **defined
-transition arms** rather than the number of states on a binary tape. An arm
-is one defined (state, read-symbol) pair, including the marked pair and the
-instructions used to initialize the tape.
+are unchanged. These blank-start extensions optimize the number of
+**defined transition arms** rather than the number of states on a binary
+tape. An arm is one defined (state, read-symbol) pair, including the
+marked pair and the instructions used to initialize the tape.
 
 | Extension | Tape | Symbols | Working states | Defined arms | Beep |
 | --- | --- | ---: | ---: | ---: | --- |
-| [Stair-38](stair38/README.md) | Two-sided line, ℤ | 5 | 11 | 38 | State 1 reads blank |
-| [Stair-35](stair35/README.md) | Unwrapped square grid, ℤ² | 8 | 12 | 35 | State 1 reads blank |
+| [Stair-36](stair36/README.md) | Two-sided line, ℤ | 5 | 11 | 36 | State 1 reads blank |
+| [Stair-34](stair34/README.md) | Unwrapped square grid, ℤ² | 7 | 11 | 34 | State 1 reads blank |
 
-Rendered atlases: [Stair-38](stair38/atlas.svg) · [Stair-35](stair35/atlas.svg).
+Each machine has one head and starts on an entirely blank tape. A beep
+is a marked transition, not a halt. Each version's written proof
+establishes infinite beeping and states the hypotheses for independence
+from first-order PA. The finite replay checks do not replace those proofs.
 
-Readable tables: [Stair-38](stair38/TABLE.md) · [Stair-35](stair35/TABLE.md).
+## Transition atlases
 
-Each machine has one head and starts on an entirely blank tape. A beep is a
-marked transition, not a halt. The written proofs give the corresponding
-infinite-beeping results and state the hypotheses for independence from
-first-order PA. The replay checks are finite and do not replace those proofs.
+### Stair-36 on a line
 
-The 35-arm lower bound applies to the exact first 1,913 physical moves of
-the listed grid machine, including its writes and beep bits. It does not
-exclude a smaller beeper with different motion, timing, or tape encoding.
-There is no general minimum claim for either model.
+[![Stair-36 transition table. The only marked transition is state 1 reading the blank symbol.](stair36/atlas.svg)](stair36/atlas.svg)
+
+### Stair-34 on an unwrapped square grid
+
+[![Stair-34 transition table with compass moves. The only marked transition is state 1 reading the blank symbol.](stair34/atlas.svg)](stair34/atlas.svg)
+
+The [34-arm trace certificate](stair34/EXACT_PREFIX.md) proves that
+reproducing the exact first 737 physical moves of Stair-34, including
+its tape writes and beep bits, requires all 34 arms. It does not
+rule out another timing, geometry, or encoding. There is no general
+minimum claim for either machine.
+
+## Earlier versions
+
+The previous [38-arm line machine](stair38/README.md) and
+[35-arm grid machine](stair35/README.md) remain available at their original
+URLs, including their atlases ([38](stair38/atlas.svg), [35](stair35/atlas.svg))
+and readable tables ([38](stair38/TABLE.md), [35](stair35/TABLE.md)).
+The [35-arm trace certificate](stair35/EXACT_PREFIX.md) concerns the
+first 1,913 physical moves of that earlier grid machine only.
