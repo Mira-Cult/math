@@ -13,6 +13,8 @@ neither prove nor refute the corresponding arithmetic sentence.
 
 [Stair26 table](machines/M26/machine.tm) · [Companion table](machines/M27StairState/machine.tm) · [Written proof](machines/M26/PROOF.md)
 
+[Multicolor and two-dimensional Stair extensions](extensions/README.md)
+
 ## Transition atlases
 
 [![Stair26: only state 11 on read 0 is marked](../atlas/pa26-preview.svg)](../atlas/pa26.svg)
