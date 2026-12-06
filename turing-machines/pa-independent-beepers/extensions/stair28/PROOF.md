@@ -1,0 +1,27 @@
+# Why Stair-28 is PA-independent
+
+This guide describes the accompanying, replayable Lean proof. In particular the machine-to-word argument does **not** depend on a private predecessor table or on extrapolating a simulated prefix. All clocks below count native transitions; a mark belongs to the configuration immediately before its transition.
+
+## 1. The literal machine and its cut map
+
+Write G, X, U, O, P, E, B for the symbols encoded as 0 through 6. G is blank, X is the height unit and P is the settled delimiter. A settled cut stores a nonempty word of natural heights as runs of X, separated by P with two final P protectors. State 0 sits on the blank immediately to the left. The height order in the following formulas is the **reverse** of the tape order; positive play acts on the last nonzero height in this mathematical order.
+
+* **Blank founder.** Its eight actions are FETCH/G, SHELF/G, RESTORE/B, FX/G, RESTORE/P, FETCH/P, FU/G, RESTORE/P. They settle at guard −2 with P at −1, 0 and 1, representing `(0,0)`. The mark is at tick 1.
+* **Zero restart.** For a nonempty all-zero word of length z, FETCH and SHELF convert the guard and old delimiters to z+2 fuel cells B. The marked exterior read at relative tick z+2 writes one new protector and RESTORE uses the last B for the second. The remaining z+1 fuel cells each pay for one X. The machine borrows and restores the previous X as it advances left; at exhaustion it inserts one separator without renewing the fuel. It settles at guard h−2 after 4z+12 moves, with word `(z+1,0)` and no other marks.
+* **Positive cut.** Write the word as Y followed by z zeros, where Y ends in c>0. Let b be the nearest previous height below c, allowing the implicit exterior height 0. In Y⁻ lower the terminal c by one, and let D be the nonempty suffix of Y⁻ after that earlier height (all of Y⁻ if b is exterior). After Y⁻, append the weighted prefix of the infinite repetition of D with budget z+2; a height d costs d+1, and a final partial block spends the remaining units before closing. Call this candidate V. The actual next word is V followed by sum(D) additional zeros. This cut is entirely silent.
+
+For the positive case, the literal proof strips the zero tail, compares the actual older runs against c, and restores the temporary P→U→P corridor across failed comparisons. The first lower run chooses the donor. The fuelled queue repeats its glyphs up to the budget and the exhausted queue drains without renewing. The proof checks the exact output, guard, duration, all intermediate beep bits, and right confinement for arbitrary widths. See [the native cut theorem](lean/Stair28/Cut.lean), [the periodic clipping and donor proof](lean/Stair28/Donor.lean), and [iteration from blank](lean/Stair28/Iteration.lean).
+
+## 2. Infinite marks in the standard model
+
+The cut sequence stays in canonical worm notation. On each positive cut the greedy candidate V has smaller rank than the stripped starting rank, by the finite greedy theorem in the repository's PA library; appending a finite tail cannot reach the preceding limit rank. Thus a positive battle cannot continue forever in the well-founded ordinal order below ε₀. A zero cut emits a mark and starts the next battle. The native cut clock strictly increases, so these marks occur at unbounded ticks.
+
+The extra zero tail must not be treated as part of the greedy maximization. The proof uses the smaller greedy candidate and its preserved lower bound before accounting for the extra zeros. Each cut increases width by at least one, width is paid for by elapsed native time, and the next cut costs at most `128 (width+3)^3` moves. These bounds and the exact padded restart are proved in [Budget.lean](lean/Stair28/Budget.lean) and assembled in [Independence.lean](lean/Stair28/Independence.lean).
+
+## 3. Why PA neither proves nor refutes it
+
+The arithmetic event formula is compiled from the literal state and ink table using an integer-tape trace encoding. In standard arithmetic it means exactly that tick t is a marked native transition. The closed recurrence sentence has the form “for every N there exists t≥N with a mark at t,” with the finite trace witnessed arithmetically.
+
+If PA proved recurrence, its checked ordinal witness extraction would give a bound at some finite notation below ε₀ for the next mark beyond each sufficiently large input. The padded greedy schedule yields, for **every** such bound, a native quiet interval starting beyond any fixed cutoff whose right endpoint is above that bound at its left endpoint. This uses the cofinal zero-restart sizes, the greedy lower bound on the descent, and the polynomial relation to the real cut clock; only positive cuts are used in the quiet interval. The reusable [padded schedule proof](lean/support/TMLibPA/PaddedSchedule.lean) and [witness-bound obstruction](lean/support/TMLibPA/EventOrdinal.lean) express the quantifiers and discharge the contradiction. So PA cannot prove recurrence. Since recurrence is true, checked external standard-model soundness of PA rules out a PA proof of its negation. This does not appeal to PA proving its own soundness.
+
+The final statements are `Stair28.recurrence_sentence_exact`, `Stair28.actual_recurrence`, and `Stair28.pa_independent` in [Independence.lean](lean/Stair28/Independence.lean). The mathematical claim is about this chart's specific marker, not the ordinary nonhalting problem and not a lower bound on instruction count.
