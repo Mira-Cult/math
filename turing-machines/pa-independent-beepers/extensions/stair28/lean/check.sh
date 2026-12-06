@@ -44,4 +44,14 @@ done
 cat axioms.txt
 grep -Fx "'Stair28.pa_independent' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.txt >/dev/null
 grep -Fx "'Stair28.actual_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.txt >/dev/null
+if ! "$lean_bin" -o Stair28/Theorem.olean Stair28/Theorem.lean > headline-axioms.txt 2>&1; then
+  cat headline-axioms.txt
+  exit 1
+fi
+cat headline-axioms.txt
+tr '\n' ' ' < headline-axioms.txt | sed -E 's/[[:space:]]+/ /g' > normalized-axioms.txt
+for name in stair28_beeps_infinitely_often stair28_reads_blank_in_state_one_infinitely_often \
+    pa_consistent_iff_pa_does_not_prove_stair28_recurrence pa_does_not_refute_stair28_recurrence; do
+  grep -F "'Stair28.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" normalized-axioms.txt >/dev/null
+done
 "$lean_bin" --run Stair28/Replay.lean "$literal" "$marked"
