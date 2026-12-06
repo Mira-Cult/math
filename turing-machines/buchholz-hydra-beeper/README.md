@@ -14,6 +14,8 @@ for the literal 59-state table.
 [Build and verify](#build-and-verify) ·
 [Shared Lean libraries](../../lean/README.md)
 
+[Multicolor Buchholz extensions](extensions/README.md)
+
 ## The machine
 
 The tape is two-way infinite and initially all zero. The head starts at cell 0
