@@ -23,10 +23,10 @@ Each $`t_{r,n}`$ is minimal outside the principal ideal below $`b_*`$, because e
 
 ```math
  N_r(x):=\exists t\,[x\le b_*\land t\le a\land t\nleq b_*
-           \land W_r(t)\land \operatorname{SC}(t,x)]
+           \land W_r(t)\land \mathrm{SC}(t,x)]
 ```
 
-is $`\Sigma_2`$, since $`\operatorname{SC}(t,x)`$ is the $`\Pi_1`$ condition $`x<t\land\forall u(u<t\to u\le x)`$. It selects **exactly** the literal $`g_{r,n}`$ in the genuine chart: $`W_r(t)`$ produces a wanted $`t_{r,n}\le t`$; if it is a strict predecessor, $`\operatorname{SC}(t,x)`$ puts it below $`x\le b_*`$, contradiction; hence $`t=t_{r,n}`$, whose greatest strict predecessor is $`g_{r,n}`$. Conversely its own cover witnesses membership. In trial charts $`N_r`$ may select different degrees, but always selects a countable set, as $`N_r(x)`$ implies $`x\le b_*`$. No random or strong-cover correctness is assumed of arbitrary parameters beyond the literal formulas.
+is $`\Sigma_2`$, since $`\mathrm{SC}(t,x)`$ is the $`\Pi_1`$ condition $`x<t\land\forall u(u<t\to u\le x)`$. It selects **exactly** the literal $`g_{r,n}`$ in the genuine chart: $`W_r(t)`$ produces a wanted $`t_{r,n}\le t`$; if it is a strict predecessor, $`\mathrm{SC}(t,x)`$ puts it below $`x\le b_*`$, contradiction; hence $`t=t_{r,n}`$, whose greatest strict predecessor is $`g_{r,n}`$. Conversely its own cover witnesses membership. In trial charts $`N_r`$ may select different degrees, but always selects a countable set, as $`N_r(x)`$ implies $`x\le b_*`$. No random or strong-cover correctness is assumed of arbitrary parameters beyond the literal formulas.
 
 ## 2. Positive sorted arithmetic relations and actual arbitrary-degree outputs
 
@@ -34,10 +34,10 @@ For each chosen numerical argument signature use distinct role copies for the di
 
 ```math
  \bigwedge_j N_{r_j}(x_j)\land
- \exists j\,[\operatorname{Join}(\bar x,j)\land j\le b_*\land W_R(j)].
+ \exists j\,[\mathrm{Join}(\bar x,j)\land j\le b_*\land W_R(j)].
 ```
 
-For fixed arity $`\operatorname{Join}`$ is genuinely $`\Pi_1`$ in pure order. By finite-join independence a selected tuple join below another tuple join of the same signature must be the same tuple join, with roles fixing its order. The decoder is $`\Sigma_2`$ and exact. Independently code the complementary table on the same typed tuple space, and check coverage and disjointness there. Use a single main sort for standard numbers, including row indices (which are numbers). To reduce any duplicated-role occurrence to sorted arguments, existentially pick its copies in the required roles using the positive total copy graph, then use the corresponding sorted table decoder. This is still positive $`\Sigma_2`$. The complementary sorted table yields the correct complementary single-sort predicate under the rail guards and copied-data validation. Each relation has a fixed finite arity; only finitely many roles are needed.
+For fixed arity $`\mathrm{Join}`$ is genuinely $`\Pi_1`$ in pure order. By finite-join independence a selected tuple join below another tuple join of the same signature must be the same tuple join, with roles fixing its order. The decoder is $`\Sigma_2`$ and exact. Independently code the complementary table on the same typed tuple space, and check coverage and disjointness there. Use a single main sort for standard numbers, including row indices (which are numbers). To reduce any duplicated-role occurrence to sorted arguments, existentially pick its copies in the required roles using the positive total copy graph, then use the corresponding sorted table decoder. This is still positive $`\Sigma_2`$. The complementary sorted table yields the correct complementary single-sort predicate under the rail guards and copied-data validation. Each relation has a fixed finite arity; only finitely many roles are needed.
 
 There is also a genuine $`\Sigma_2`$ **degree-output** map on the main keys. Given any fixed list of actual real representatives $`D_i`$ bounded in degree by $`b_D=\deg B_D`$, take $`H=\bigoplus_i(G_{0,i}\mathbin{\mathrm{xor}}D_i)`$. For each fixed $`i`$, $`G_{0,i}\oplus H\equiv_T D_i\oplus H`$ because $`i`$ can be hard-coded and its corresponding column read. Conditional on the entire fixed target list, $`H`$ is fair. Almost surely, simultaneously for each $`i`$ and each real $`Y\le_T B_D`$ not computable by $`D_i`$, $`Y\nleq_T D_i\oplus H`$, by the same cone-null lemma and countability. Thus the genuine meet exists and
 
@@ -48,8 +48,8 @@ There is also a genuine $`\Sigma_2`$ **degree-output** map on the main keys. Giv
 This uses literal keys from Section 1, **not** arbitrary supersets or approximate representatives. In trial charts the syntactic decoder
 
 ```math
- F(i,d):=N_0(i)\land\exists j\,[\operatorname{Join}(i,h,j)\land
-                                      \operatorname{Meet}(j,b_D,d)]
+ F(i,d):=N_0(i)\land\exists j\,[\mathrm{Join}(i,h,j)\land
+                                      \mathrm{Meet}(j,b_D,d)]
 ```
 
 is $`\Sigma_2`$, since both checks inside the existential are $`\Pi_1`$. We validate it as a map below; it need not yield an output for a trial chart until its totality is checked.
@@ -105,14 +105,14 @@ Choose an actual arithmetic formula $`A(n)`$ for the characteristic function of 
 **Target jump ideals.** Let $`I_c(d)`$ be the quantifier-free guard $`d\le p_c\land d\le q_c`$, with a designated degree least element $`o`$ checked by $`\forall d\,o\le d`$. Such a guard automatically cuts out a nonempty countable downward-closed join ideal, for all parameters. To ensure jump closure, use the actual pure-order arithmetic-in predicate from [Arslanov–Lempp–Shore, *Interpolating d-r.e. and REA degrees between r.e. degrees*, p. 3](https://richardashore.github.io/papers/pdf/int122.pdf#page=3), quoting Jockusch–Shore. Let $`C(v,w)`$ assert $`v\le w`$ and that for every $`z\ge v`$, $`z\vee w`$ is not a strict minimal cover of $`z`$. Encode as
 
 ```math
- v\le w\ \land\ \forall z,j[(z\ge v\land\operatorname{Join}(z,w,j))
+ v\le w\ \land\ \forall z,j[(z\ge v\land\mathrm{Join}(z,w,j))
                        \to(j=z\lor\exists u(z<u<j))].
 ```
 
-This is $`\Pi_2`$. Then $`u`$ is arithmetic in $`v`$ iff there are $`j,w`$ with $`\operatorname{Join}(u,v,j)`$, $`j<w`$, and $`C(v,w)`$. The strict witness matches the cited theorem. Thus the needed closure check is
+This is $`\Pi_2`$. Then $`u`$ is arithmetic in $`v`$ iff there are $`j,w`$ with $`\mathrm{Join}(u,v,j)`$, $`j<w`$, and $`C(v,w)`$. The strict witness matches the cited theorem. Thus the needed closure check is
 
 ```math
- \forall v,u,j,w[(I_c(v)\land\operatorname{Join}(u,v,j)
+ \forall v,u,j,w[(I_c(v)\land\mathrm{Join}(u,v,j)
                            \land j<w\land C(v,w))\to I_c(u)].
 ```
 

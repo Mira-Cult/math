@@ -84,10 +84,10 @@ The same soundness and existence apply to both: every accepted chart sends the f
 
 ## 6. Effective compilation from a $`\Delta^0_2`$ index
 
-Fix a standard index system for partial computable functions of two natural-number arguments. An index $`e`$ is valid for this input convention if its function $`f_e(n,t)`$ is total, binary-valued, and converges as $`t\to\infty`$ separately for each $`n`$. Let $`A_e(n)=\lim_t f_e(n,t)`$. Use the fixed elementary computation predicate $`\operatorname{Halt}(e,n,t,z,b)`$ for a halting computation with finite transcript $`z`$ and output $`b`$. In the arithmetic part of §1, substitute the formula
+Fix a standard index system for partial computable functions of two natural-number arguments. An index $`e`$ is valid for this input convention if its function $`f_e(n,t)`$ is total, binary-valued, and converges as $`t\to\infty`$ separately for each $`n`$. Let $`A_e(n)=\lim_t f_e(n,t)`$. Use the fixed elementary computation predicate $`\mathrm{Halt}(e,n,t,z,b)`$ for a halting computation with finite transcript $`z`$ and output $`b`$. In the arithmetic part of §1, substitute the formula
 
 ```math
- \exists s\,\forall t\ge s\,\exists z\ \operatorname{Halt}(\overline e,n,t,z,1)
+ \exists s\,\forall t\ge s\,\exists z\ \mathrm{Halt}(\overline e,n,t,z,1)
 ```
 
 for the intended real's $`1`$-bit predicate. Here $`\overline e`$ is a standard arithmetic numeral inside the interpreted arithmetic, not a degree parameter. On a valid index this formula holds exactly when $`A_e(n)=1`$. Its complement specifies the other bit. The same construction works for an index of a total binary oracle computation in $`0'`$, by compiling its arithmetic computation predicate with $`0'`$ interpreted as the halting set.
