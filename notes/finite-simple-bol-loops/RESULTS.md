@@ -6,6 +6,8 @@
 
 [Every finite odd left Bol loop embeds as an actual subloop of a finite simple non-Moufang left Bol loop of odd order](odd-universal-embedding/README.md). The embedding preserves multiplication. The linked package includes both proof stages, the simplicity criterion, separate AI proof-review records, and finite replays. No claim is made about even orders, uniqueness of the host, or the general classification.
 
+[0141](claims/0141.md) lifts the source row-normalizers coherently in the same simple host. [0142](claims/0142.md) constructs a finite simple proper odd Bol loop with exactly any prescribed positive number of ordinary isomorphism types in its full oriented isotopy class. The follow-ups have written proofs and finite replays; they do not inherit independent review from the underlying embedding.
+
 **A different question is whether two embeddings can agree on a common subloop.** [0139](manuscripts/0139-odd-bol-amalgamation-obstruction.md) gives two order-81 groups and a nine-point identification with no joint finite odd host. The obstruction persists in a locally finite odd host and even if the two input groups are separately enlarged to simple odd loops.
 
 [0140](claims/0140.md) determines what happens when the gluing changes or even hosts are allowed: an incompatible identification works strongly in the alternating group, while a compatible one has a sharp minimum strong group order.

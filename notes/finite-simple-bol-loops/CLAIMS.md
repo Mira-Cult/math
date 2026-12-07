@@ -6,6 +6,11 @@
 
 [Every finite odd left Bol loop embeds as an actual subloop of a finite simple non-Moufang left Bol loop of odd order](odd-universal-embedding/README.md). The embedding preserves multiplication. The linked package includes both proof stages, the simplicity criterion, separate AI proof-review records, and finite replays. No claim is made about even orders, uniqueness of the host, or the general classification.
 
+## Equivariant embeddings and isotope counts
+
+- [0141: Equivariant universal odd Bol embedding](claims/0141.md). [Proof](odd-universal-embedding/manuscripts/equivariant-universal-simple-odd-bol-hosts-and-their-entire-midpoint-action.md).
+- [0142: Every positive integer is an oriented isotope-class size](claims/0142.md). [Proof](odd-universal-embedding/manuscripts/every-positive-integer-is-a-complete-isotopy-class-count-of-a-finite-simple-odd-bol-loop.md).
+
 ## Odd amalgamation
 
 - [0139: Two order-81 groups that cannot be glued over nine points](claims/0139.md). [Self-contained proof and exact scope](manuscripts/0139-odd-bol-amalgamation-obstruction.md). Individual embedding into simple odd loops is compatible with failure of a common odd host for the specified identification.
@@ -229,7 +234,7 @@ Numbered expositions are linked where available. Other links identify supporting
 
 This catalogue covers all seventeen original claim records and every manuscript currently released in this public workspace. It does not claim that unpublished source work has been exhaustively audited. A compound manuscript can contain lemmas, examples and conjectures beyond its headline family: its hypotheses and section labels control their status. A material new theorem should get a new ID rather than being hidden under0010; an alternative proof of the same result retains its ID. Corrections retain IDs and state which conclusion changed.
 
-The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). The next unallocated public claim number is 0141.
+The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). The next unallocated public claim number is 0143.
 
 
 ## Manuscript-local QR labels, no permanent numeric allocation

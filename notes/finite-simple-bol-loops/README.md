@@ -12,6 +12,8 @@ This workspace brings together results on Bol loops, their translation groups, a
 
 [Every finite odd left Bol loop embeds as an actual subloop of a finite simple non-Moufang left Bol loop of odd order](odd-universal-embedding/README.md). The embedding preserves multiplication. The linked package includes both proof stages, the simplicity criterion, separate AI proof-review records, and finite replays. No claim is made about even orders, uniqueness of the host, or the general classification.
 
+[0141](claims/0141.md) lifts the source row-normalizers coherently in the same simple host. [0142](claims/0142.md) constructs a finite simple proper odd Bol loop with exactly any prescribed positive number of ordinary isomorphism types in its full oriented isotopy class. The follow-ups have written proofs and finite replays; they do not inherit independent review from the underlying embedding.
+
 ## Burnside and Hall–Sylow questions
 
 - [Burnside questions at exponent three](bol-burnside/README.md). The free Bol loop of exponent three on two generators is infinite, but its matched one-sided translation group is locally a finite 3-group. The explicit loop construction works at every odd prime exponent.

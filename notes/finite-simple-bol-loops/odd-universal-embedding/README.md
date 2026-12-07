@@ -22,6 +22,24 @@ Run the three Python programs with NumPy. The consolidation independently reran 
 
 The public copies preserve the reviewed mathematical text, with Markdown math and links adapted for GitHub. Links from their original filenames to raw stdout or ancillary manuscripts not copied in this checkpoint are readable in the [exact source snapshot](https://github.com/Mira-Cult/math-wip/tree/e677140723d5087798d06014df1e0ccb2df26a1e/problems/0323-finite-simple-non-moufang-bol-loops). The raw outputs are not replay inputs. Links labeled “research source” may require repository access. Every proof stage used by the embedding theorem, its review records, and the three replay programs are included here. Later claims about narrower host classes, exact nuclei, amalgamation, or coefficient groups remain separate work.
 
+## Equivariant embeddings and exact isotope counts
+
+[0141: Equivariant embedding](../claims/0141.md) lifts every source row-normalizer coherently in the specified host. Every host origin is equivalent to a source origin; the proof also computes each full based automorphism subgroup inside the actual left multiplication group, not the full automorphism group. [0142: Prescribed isotope counts](../claims/0142.md) uses these facts to construct a finite simple proper odd Bol loop with any prescribed positive number of ordinary isomorphism types in its full oriented isotopy class.
+
+- [Equivariant embedding proof](manuscripts/equivariant-universal-simple-odd-bol-hosts-and-their-entire-midpoint-action.md)
+- [Exact isotope-count proof](manuscripts/every-positive-integer-is-a-complete-isotopy-class-count-of-a-finite-simple-odd-bol-loop.md)
+
+Both manuscripts are author-verified continuations. The independent reviews of Stages I and II are not independent reviews of these proofs. The optional exact-factorization-host comparison in the research source is not included here.
+
+The two additional NumPy programs compile and run using the public source above. The recorded output hashes were reproduced:
+
+| Program | Recorded output | SHA-256 |
+| --- | --- | --- |
+| [Equivariant controls](code/verify_native_equivariance_and_generated_midpoint_stock.py) | [Output](evidence/native-equivariance-generated-midpoint-stock.out) | `5e07a8fc949ed65e64c6ff988a1d83a17624a777deba42b27241618c743b010e` |
+| [Isotope-count controls](code/verify_prescribed_complete_native_isotope_counts.py) | [Output](evidence/prescribed-complete-native-isotope-counts.out) | `6a5b2e581fe67c65d3d5825c7eda76c62f577a68266c36e5fb4e3fa7fc49a986` |
+
+The controls replay finite examples and algebraic identities. They do not enumerate the large simple hosts or replace the universal proof.
+
 ## Background and scope
 
 [Nagy’s simple proper Bol loops](https://arxiv.org/abs/math/0703919) provide finite simple examples at odd order. The result here is a containment statement for an arbitrary specified finite odd left Bol loop. It neither asserts a single finite host for all inputs nor classifies the possible hosts. It is separate from the provisional countable native-host construction for groups of exponent three.
