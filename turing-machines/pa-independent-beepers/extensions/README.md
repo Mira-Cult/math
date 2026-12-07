@@ -10,13 +10,13 @@ marked pair and the instructions used to initialize the tape.
 | --- | --- | ---: | ---: | ---: | --- |
 | [Stair-28](stair28/README.md) | Two-sided line, ℤ | 7 | 7 | 28 | State 1 reads blank |
 | [Stair-36](stair36/README.md) | Two-sided line, ℤ | 5 | 11 | 36 | State 1 reads blank |
+| [Stair-36 (ternary)](stair36-ternary/README.md) | Two-sided line, ℤ | 3 | 13 | 36 | State B (state 1) reads blank |
 | [Stair-34](stair34/README.md) | Unwrapped square grid, ℤ² | 7 | 11 | 34 | State 1 reads blank |
 
 Each machine has one head and starts on an entirely blank tape. A beep
 is a marked transition, not a halt. Each version's written proof
 establishes infinite beeping and states the hypotheses for independence
-from first-order PA. [Stair-28 also has a replayable Lean proof](stair28/lean/README.md)
-of its exact marked recurrence. The finite replay checks do not replace those proofs.
+from first-order PA. [Stair-28](stair28/lean/README.md) and [ternary Stair-36](stair36-ternary/lean/README.md) also have replayable Lean proofs of their exact marked recurrence and PA independence. The finite replay checks do not replace those proofs.
 
 ## Transition atlases
 
@@ -27,6 +27,10 @@ of its exact marked recurrence. The finite replay checks do not replace those pr
 ### Stair-36 on a line
 
 [![Stair-36 transition table. The only marked transition is state 1 reading the blank symbol.](stair36/atlas.svg)](stair36/atlas.svg)
+
+### Ternary Stair-36 on a line
+
+[![Ternary Stair-36 transition table. Only state 1 reading blank beeps.](stair36-ternary/atlas.svg)](stair36-ternary/atlas.svg)
 
 ### Stair-34 on an unwrapped square grid
 
