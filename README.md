@@ -78,6 +78,8 @@ and the [30-polygon construction](tilings/collatz-30/ATTRIBUTION.md).
 
 ## Logic and complexity
 
+- **[Four-block definitions in the Turing degrees](notes/logic/turing-degree-four-block-definitions/README.md):** Every arithmetical Turing degree has a parameter-free Π₄ and Σ₄ singleton definition in the full pure order. A computable compiler takes a Δ⁰₂ index to either definition. The optimal bound for all degrees at or below 0′ remains three or four; the writeup is not formally verified.
+
 - **[Power-of-two counting captures uniform TC⁰](notes/logic/power-of-two-counting/README.md):** On every finite linear order, ordinary truncated multiplication is definable using only order and a unary power-of-two cardinality test nested at most three deep. This gives DLOGTIME-uniform TC⁰ capture on nonempty ordered words. [Paper (PDF)](notes/logic/power-of-two-counting/paper/power-of-two-counting.pdf). Depth one is impossible; depth two remains open.
 
 - **[Unary existential updates for “no adjacent aa”](notes/logic/unary-existential-no-aa/README.md):** a uniform maintaining program with unary auxiliary relations and no built-in arithmetic. This refutes the specific nonmembership prediction, not just a positive-update variant.
