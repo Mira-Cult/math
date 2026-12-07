@@ -17,7 +17,7 @@ Use countably many independent fair binary reals $`G_{r,n}`$, with finitely many
 1. every $`G_{r,n}`$ is 2-random, and the degree family is independent under finite joins;
 2. every $`g_{r,n}`$ has a strong minimal cover $`t_{r,n}\nleq b_*`$.
 
-For (2), [Barmpalias–Lewis(-Pye), *Measure and cupping in the Turing degrees*, Theorem 1.1](https://eprints.illc.uva.nl/id/eprint/409/1/PP-2011-05.text.pdf#page=2) gives a strong minimal cover of every 2-random degree. Here "strong" means that $`g<t`$ and **every** $`u<t`$ satisfies $`u\le g`$. Hold a single 2-random $`G=G_{r,n}`$ fixed and fix any real $`T`$ representing one such cover. The remaining joined tape is fair and independent; since $`T\nleq_T G`$, the probability that this tape joined to $`G`$ computes $`T`$ is zero. The relativized cone-null fact used here follows by taking one oracle functional with positive probability of outputting $`T`$, then a finite cylinder with conditional probability $`>1/2`$; relative to $`G`$, a search for a $`>1/2`$ majority of convergent bit computations computes every bit of $`T`$. The statement that reals $`T,G`$ have the strong-cover relation is arithmetical: every strict subdegree of $`T`$ has a representative $`\Phi_e^T`$ for some natural program $`e`$; require such representatives to be computable from $`G`$. Therefore existence of a real $`T`$ giving the strong cover and avoiding the joined tape is analytic, hence universally measurable; its bad sections over each fixed 2-random $`G`$ are null by the previous argument. Apply Fubini in the completed product and take the countable intersection. For finite-join independence, condition on all the other tapes and use the countability of the sets computable by their join. Distinct numerical roles use disjoint random keys.
+For (2), [Barmpalias–Lewis(-Pye), *Measure and cupping in the Turing degrees*, Theorem 1.1](https://eprints.illc.uva.nl/id/eprint/409/1/PP-2011-05.text.pdf#page=2) gives a strong minimal cover of every 2-random degree. Here "strong" means that $`g\lt t`$ and **every** $`u\lt t`$ satisfies $`u\le g`$. Hold a single 2-random $`G=G_{r,n}`$ fixed and fix any real $`T`$ representing one such cover. The remaining joined tape is fair and independent; since $`T\nleq_T G`$, the probability that this tape joined to $`G`$ computes $`T`$ is zero. The relativized cone-null fact used here follows by taking one oracle functional with positive probability of outputting $`T`$, then a finite cylinder with conditional probability $`\gt 1/2`$; relative to $`G`$, a search for a $`\gt 1/2`$ majority of convergent bit computations computes every bit of $`T`$. The statement that reals $`T,G`$ have the strong-cover relation is arithmetical: every strict subdegree of $`T`$ has a representative $`\Phi_e^T`$ for some natural program $`e`$; require such representatives to be computable from $`G`$. Therefore existence of a real $`T`$ giving the strong cover and avoiding the joined tape is analytic, hence universally measurable; its bad sections over each fixed 2-random $`G`$ are null by the previous argument. Apply Fubini in the completed product and take the countable intersection. For finite-join independence, condition on all the other tapes and use the countability of the sets computable by their join. Distinct numerical roles use disjoint random keys.
 
 Each $`t_{r,n}`$ is minimal outside the principal ideal below $`b_*`$, because every proper predecessor is below $`g_{r,n}`$. Distinct keys cannot have the same strong cover, because the greatest proper predecessor is unique. Therefore the covers form a countable antichain. Take a common bound $`a`$ of the covers, and for each role $`r`$ a separate raw $`W_r`$ code for just its covers, guarded by $`t\le a`$. The pure-order formula
 
@@ -26,7 +26,7 @@ Each $`t_{r,n}`$ is minimal outside the principal ideal below $`b_*`$, because e
            \land W_r(t)\land \mathrm{SC}(t,x)]
 ```
 
-is $`\Sigma_2`$, since $`\mathrm{SC}(t,x)`$ is the $`\Pi_1`$ condition $`x<t\land\forall u(u<t\to u\le x)`$. It selects **exactly** the literal $`g_{r,n}`$ in the genuine chart: $`W_r(t)`$ produces a wanted $`t_{r,n}\le t`$; if it is a strict predecessor, $`\mathrm{SC}(t,x)`$ puts it below $`x\le b_*`$, contradiction; hence $`t=t_{r,n}`$, whose greatest strict predecessor is $`g_{r,n}`$. Conversely its own cover witnesses membership. In trial charts $`N_r`$ may select different degrees, but always selects a countable set, as $`N_r(x)`$ implies $`x\le b_*`$. No random or strong-cover correctness is assumed of arbitrary parameters beyond the literal formulas.
+is $`\Sigma_2`$, since $`\mathrm{SC}(t,x)`$ is the $`\Pi_1`$ condition $`x\lt t\land\forall u(u\lt t\to u\le x)`$. It selects **exactly** the literal $`g_{r,n}`$ in the genuine chart: $`W_r(t)`$ produces a wanted $`t_{r,n}\le t`$; if it is a strict predecessor, $`\mathrm{SC}(t,x)`$ puts it below $`x\le b_*`$, contradiction; hence $`t=t_{r,n}`$, whose greatest strict predecessor is $`g_{r,n}`$. Conversely its own cover witnesses membership. In trial charts $`N_r`$ may select different degrees, but always selects a countable set, as $`N_r(x)`$ implies $`x\le b_*`$. No random or strong-cover correctness is assumed of arbitrary parameters beyond the literal formulas.
 
 ## 2. Positive sorted arithmetic relations and actual arbitrary-degree outputs
 
@@ -106,14 +106,14 @@ Choose an actual arithmetic formula $`A(n)`$ for the characteristic function of 
 
 ```math
  v\le w\ \land\ \forall z,j[(z\ge v\land\mathrm{Join}(z,w,j))
-                       \to(j=z\lor\exists u(z<u<j))].
+                       \to(j=z\lor\exists u(z\lt u\lt j))].
 ```
 
-This is $`\Pi_2`$. Then $`u`$ is arithmetic in $`v`$ iff there are $`j,w`$ with $`\mathrm{Join}(u,v,j)`$, $`j<w`$, and $`C(v,w)`$. The strict witness matches the cited theorem. Thus the needed closure check is
+This is $`\Pi_2`$. Then $`u`$ is arithmetic in $`v`$ iff there are $`j,w`$ with $`\mathrm{Join}(u,v,j)`$, $`j\lt w`$, and $`C(v,w)`$. The strict witness matches the cited theorem. Thus the needed closure check is
 
 ```math
  \forall v,u,j,w[(I_c(v)\land\mathrm{Join}(u,v,j)
-                           \land j<w\land C(v,w))\to I_c(u)].
+                           \land j\lt w\land C(v,w))\to I_c(u)].
 ```
 
 It is $`\Pi_3`$, since all arithmetic witnesses were brought into the universal guard and $`C`$ is $`\Pi_2`$. It is exactly closure under arithmetic-in (downward, join and jump closure imply it, and it includes the first jump).

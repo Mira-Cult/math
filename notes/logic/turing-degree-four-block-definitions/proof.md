@@ -24,7 +24,7 @@ where
 
 ```math
  \mathrm{Can}(i)\ \Longleftrightarrow\
- \neg\exists j<i\,
+ \neg\exists j\lt i\,
       (X_i^{(1)}\le_T X_j^{(1)}\ \land\ X_j^{(1)}\le_T X_i^{(1)}).
 ```
 
