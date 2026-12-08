@@ -16,6 +16,10 @@
 - [0139: Two order-81 groups that cannot be glued over nine points](claims/0139.md). [Self-contained proof and exact scope](manuscripts/0139-odd-bol-amalgamation-obstruction.md). Individual embedding into simple odd loops is compatible with failure of a common odd host for the specified identification.
 - [0140: Strong wreath amalgams and sharp compatible group minima](claims/0140.md). [Alternating realization](manuscripts/0140-odd-even-wreath-amalgams.md) · [Sharp minimum](manuscripts/0140-compatible-wreath-amalgam-minimum.md).
 
+## Arbitrary normal cuts
+
+- [0143: Prime overlap at every proper normal cut](claims/0143.md). The orbit size and projected stabilizer order share a prime, even for a cut not stabilized by inversion. [Proof](manuscripts/0143-normal-subgroup-prime-overlap.md).
+
 ## Normal layers exchanged by marked inversion
 
 - [0136: Uniform fibers on exchanged normal layers](manuscripts/0136-exchanged-normal-layers.md). A proper paired layer forces at least two projected translations per stabilizer coset. For even fiber size, the projected stabilizer shares a prime with that size, at either quotient parity.

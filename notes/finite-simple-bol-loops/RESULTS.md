@@ -20,6 +20,10 @@
 
 - [0137: Actual stabilizer restrictions for one-packet crossed cores](odd-prime-pair/manuscripts/0137-crossed-actual-stabilizer.md). A collision bound for the actual stabilizer in a specified nonabelian profile, and a bound on the shared part of two crossed actions when the axes are abelian.
 
+## Normal-subgroup prime overlap
+
+- [0143: Prime overlap at every proper normal cut](claims/0143.md). The orbit size and projected stabilizer order share a prime, even for a cut not stabilized by inversion. [Proof](manuscripts/0143-normal-subgroup-prime-overlap.md).
+
 ## Burnside and Hall–Sylow questions
 
 - [0124: Infinite two-generator Bol loops at every odd prime exponent](bol-burnside/two-generators.md). The explicit loops are residually finite; at exponent three they show that the free right Bol loop on at least two generators is infinite.

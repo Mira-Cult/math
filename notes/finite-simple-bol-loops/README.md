@@ -53,6 +53,8 @@ For every pair of odd primes *p*, *q* with *p* dividing *q* − 1, [an explicit 
 
 ## The classification picture
 
+- [0143: Prime overlap at every proper normal cut](claims/0143.md). The orbit size and projected stabilizer order share a prime, even for a cut not stabilized by inversion. [Proof](manuscripts/0143-normal-subgroup-prime-overlap.md).
+
 [Exchanged normal layers](manuscripts/0136-exchanged-normal-layers.md) give a restriction that applies across ambient groups: when an exchanged proper layer has even translation-fiber size, the actual projected stabilizer shares a prime with that size.
 
 Three kinds of progress fit together; none can replace the others.
