@@ -6,13 +6,13 @@ by itself imply formal verification or external referee acceptance.
 
 ## Analysis, set theory and geometry
 
-- **[Borel two-point sets](notes/geometry/borel-two-point-sets/README.md)** — A Borel set meeting each line in exactly two points cannot have σ-finite Hausdorff length. Existence remains open. [Paper (PDF)](notes/geometry/borel-two-point-sets/paper/paper.pdf)
+- **[Krzyż’s conjecture: the sharp 2/e bound](notes/analysis/krzyz/README.md)**. If a holomorphic function on the unit disk is zero-free and bounded in modulus by 1, every nonconstant Taylor coefficient has modulus at most 2/e. The Lean proof gives the sharp bound in every order and classifies all equality cases. [Paper (PDF)](notes/analysis/krzyz/paper/paper.pdf) · [Lean guide](notes/analysis/krzyz/README.md#readers-guide-to-the-lean-formalization)
 
-- **[Tall analytic ideals](notes/set-theory/tall-analytic-ideals/README.md)** — No tall analytic ideal on the natural numbers has the Ramsey property on every positive set. This includes the Borel case. [Paper (PDF)](notes/set-theory/tall-analytic-ideals/paper/paper.pdf) · [Lean guide](notes/set-theory/tall-analytic-ideals/README.md#readers-guide-to-the-lean-formalization)
+- **[Borel two-point sets](notes/geometry/borel-two-point-sets/README.md)**. A Borel subset of the plane that meets every line in exactly two points cannot have σ-finite one-dimensional Hausdorff measure. Whether a Borel two-point set exists is still open. [Paper (PDF)](notes/geometry/borel-two-point-sets/paper/paper.pdf)
 
-- **[ℤ-Ramsey ultrafilters](notes/set-theory/z-ramsey-ultrafilters/README.md)** — Every nonprincipal ℤ-Ramsey ultrafilter has a member with distinct pairwise distances and is selective. Existence is separate. [Paper (PDF)](notes/set-theory/z-ramsey-ultrafilters/paper/paper.pdf) · [Lean guide](notes/set-theory/z-ramsey-ultrafilters/README.md#readers-guide-to-the-lean-formalization)
+- **[No tall analytic ideal is Ramsey](notes/set-theory/tall-analytic-ideals/README.md)**. Every tall analytic ideal on ℕ, including every tall Borel ideal, has a positive set whose pairs admit a two-coloring with no positive homogeneous subset. The theorem is formalized in Lean. [Paper (PDF)](notes/set-theory/tall-analytic-ideals/paper/paper.pdf) · [Lean guide](notes/set-theory/tall-analytic-ideals/README.md#readers-guide-to-the-lean-formalization)
 
-- **[Krzyż’s coefficient conjecture](notes/analysis/krzyz/README.md)** — In every positive order the sharp bound is 2/e, with equality exactly for the stated rotations under both upper norm conventions. [Paper (PDF)](notes/analysis/krzyz/paper/paper.pdf) · [Lean guide](notes/analysis/krzyz/README.md#readers-guide-to-the-lean-formalization)
+- **[Every nonprincipal ℤ-Ramsey ultrafilter is selective](notes/set-theory/z-ramsey-ultrafilters/README.md)**. Such an ultrafilter contains a set on which distinct unordered pairs have distinct distances. In particular it is selective and hence a P-point. The Lean theorem assumes the ultrafilter exists. [Paper (PDF)](notes/set-theory/z-ramsey-ultrafilters/paper/paper.pdf) · [Lean guide](notes/set-theory/z-ramsey-ultrafilters/README.md#readers-guide-to-the-lean-formalization)
 
 ## Prime arrays and lattice reductions
 
@@ -38,17 +38,17 @@ all-odd-order square theorem.
 
 ## Counting and combinatorics
 
-- **[Planar equality in the NPA hierarchy](notes/combinatorics/planar-npa/README.md)** — At every positive level the quantum graph class is exactly the boundary-planar part of the classical class under full cyclic boundary rotation. [Paper (PDF)](notes/combinatorics/planar-npa/paper/paper.pdf)
+- **[Planar graph classes in the NPA hierarchy](notes/combinatorics/planar-npa/README.md)**. At each level, the quantum NPA graph class equals the boundary-planar part of the classical Lasserre graph class, using full cyclic rotation of the boundary labels. This answers the graph-class question, not equality of the semidefinite programs. [Paper (PDF)](notes/combinatorics/planar-npa/paper/paper.pdf)
 
-- **[Union-closed families](notes/combinatorics/union-closed-families/README.md)** — Some element occurs in more than 40.10002% of the members of every finite union-closed family with nonempty union. The 50% conjecture remains open. [Paper (PDF)](notes/combinatorics/union-closed-families/paper/paper.pdf)
+- **[Union-closed families: above 40.10002%](notes/combinatorics/union-closed-families/README.md)**. In every finite union-closed family with nonempty union, some element belongs to strictly more than 40.10002% of its sets. The 50% conjecture remains open. [Paper (PDF)](notes/combinatorics/union-closed-families/paper/paper.pdf)
 
-- **[Shannon capacity of the seven-cycle](notes/combinatorics/shannon-capacity/README.md)** — A 300-coordinate construction gives a strict lower bound of 3.258849407268533348890148094957. The exact value remains open. [Paper (PDF)](notes/combinatorics/shannon-capacity/paper/paper.pdf)
+- **[A higher lower bound for the Shannon capacity of the seven-cycle](notes/combinatorics/shannon-capacity/README.md)**. A 300-coordinate construction proves that the capacity of the seven-cycle is strictly greater than 3.258849407268533348890148094957. Its exact value remains open. [Paper (PDF)](notes/combinatorics/shannon-capacity/paper/paper.pdf)
 
-- **[Greedy Bₕ sequences](notes/combinatorics/greedy-bh-sequences/README.md)** — The kth positive term is eventually quasipolynomial in h of exact degree k−1. Least eventual periods are unbounded as k varies. [Paper (PDF)](notes/combinatorics/greedy-bh-sequences/paper/paper.pdf)
+- **[Greedy Bₕ sequences: exact eventual degree at every fixed index](notes/combinatorics/greedy-bh-sequences/README.md)**. For each fixed k, the kth positive term is eventually a polynomial in h on each residue class of a suitable modulus, and every constituent has degree k−1. The least such eventual periods are unbounded as k varies. [Paper (PDF)](notes/combinatorics/greedy-bh-sequences/paper/paper.pdf)
 
-- **[Serial symmetric exchange](notes/combinatorics/serial-symmetric-exchange/README.md)** — For finite matroids of branch-width at most three, the last exchange can be prescribed. The general Gabow conjecture remains open. [Paper (PDF)](notes/combinatorics/serial-symmetric-exchange/paper/paper.pdf)
+- **[Gabow’s serial exchange conjecture at branch-width at most three](notes/combinatorics/serial-symmetric-exchange/README.md)**. Any two bases of a finite matroid of branch-width at most three admit a complete sequence of symmetric exchanges, with any chosen basis occurrence going last. The unrestricted conjecture remains open. [Paper (PDF)](notes/combinatorics/serial-symmetric-exchange/paper/paper.pdf)
 
-- **[A 12-vertex Sidorenko counterexample](notes/combinatorics/sidorenko/README.md)** — A 20-edge pattern and a deterministic regular simple host, building on OpenAI’s refutation and subsequent orbit calculations. Minimality remains open. [Paper (PDF)](notes/combinatorics/sidorenko/paper/paper.pdf)
+- **[A 12-vertex counterexample to Sidorenko’s conjecture](notes/combinatorics/sidorenko/README.md)**. A bipartite graph with 12 vertices and 20 edges violates Sidorenko’s inequality in an explicitly constructed regular simple host. It improves the size of the earlier counterexample; the minimum is still open. [Paper (PDF)](notes/combinatorics/sidorenko/paper/paper.pdf)
 
 | Result | Exact scope | Sources and verification |
 | --- | --- | --- |
@@ -101,13 +101,13 @@ and the [30-polygon construction](tilings/collatz-30/ATTRIBUTION.md).
 
 ## Logic and complexity
 
-- **[Cohomological consistency](notes/logic/cohomological-consistency/README.md)** — Sharp worst-case common-support width for Taylor templates of size at least two and arity bound at least three, using separate prime-field witnesses. Optimal general integer width remains open. [Paper (PDF)](notes/logic/cohomological-consistency/paper/paper.pdf)
+- **[Positive two-variable logic: from NL to undecidability](notes/logic/positive-two-variable-logic/README.md)**. With order alone, every predicate-monotone two-variable sentence on finite words has a predicate-positive two-variable equivalent. For two NFAs and a fixed predicate set, positive nonseparability is NL-complete with order alone. Adding successor makes positive separation undecidable, even with just one letter predicate. [Paper (PDF)](notes/logic/positive-two-variable-logic/paper/paper.pdf)
 
-- **[Counting on consecutive orders](notes/logic/three-variable-counting/README.md)** — For thresholds at most t with 1 ≤ t ≤ n, the minimum three-variable formula size lies between √(n/t) and 56√(n/t) in the specified order signature. [Paper (PDF)](notes/logic/three-variable-counting/paper/paper.pdf)
+- **[Sharp prime-field width for cohomological consistency](notes/logic/cohomological-consistency/README.md)**. For Taylor templates on a domain of at least two elements and with an arity bound of at least three, the paper determines the exact worst-case width when the prime-field witnesses may differ but use the same surviving partial maps. The optimal general integer width remains open. [Paper (PDF)](notes/logic/cohomological-consistency/paper/paper.pdf)
 
-- **[Positive two-variable logic](notes/logic/positive-two-variable-logic/README.md)** — On finite ordered words every monotone two-variable sentence has a predicate-positive equivalent in two variables. Adding successor changes the answer. [Paper (PDF)](notes/logic/positive-two-variable-logic/paper/paper.pdf)
+- **[Optimal formula size for distinguishing adjacent finite orders](notes/logic/three-variable-counting/README.md)**. To distinguish linear orders of sizes n+1 and n+2, three-variable counting logic with order, successor, endpoints, and thresholds at most t needs formula size between √(n/t) and 56√(n/t), uniformly for 1 ≤ t ≤ n under the stated size convention. [Paper (PDF)](notes/logic/three-variable-counting/paper/paper.pdf)
 
-- **[Dynamic regular languages](notes/logic/dynamic-regular-languages/README.md)** — One existential witness per unary update and a quantifier-free answer suffice for every regular language under single-slot edits. The algebraic counterexample uses the all-context order. [Paper (PDF)](notes/logic/dynamic-regular-languages/paper/paper.pdf) · [Lean guide](notes/logic/dynamic-regular-languages/README.md#readers-guide-to-the-lean-formalization)
+- **[One existential witness maintains any regular language](notes/logic/dynamic-regular-languages/README.md)**. After writing or erasing one slot in a word, every regular language can be maintained with unary auxiliary predicates, one existential witness per unary update formula, and a quantifier-free answer update. The theorem is formalized in Lean. [Paper (PDF)](notes/logic/dynamic-regular-languages/paper/paper.pdf) · [Lean guide](notes/logic/dynamic-regular-languages/README.md#readers-guide-to-the-lean-formalization)
 
 - **[Four-block definitions in the Turing degrees](notes/logic/turing-degree-four-block-definitions/README.md):** Every arithmetical Turing degree has a parameter-free Π₄ and Σ₄ singleton definition in the full pure order. A computable compiler takes a Δ⁰₂ index to either definition. The optimal bound for all degrees at or below 0′ remains three or four; the writeup is not formally verified.
 
@@ -121,7 +121,7 @@ and the [30-polygon construction](tilings/collatz-30/ATTRIBUTION.md).
 
 ## Nonassociative algebra
 
-- **[Centrally nilpotent loops of order 24](notes/nonassociative-algebra/nilpotent-loops-order-24/README.md)** — Exactly 3,403,607,706,035,071,755,872,769,704,415,660,764,414 isomorphism classes, with a breakdown by center and an exact counting program. [Paper (PDF)](notes/nonassociative-algebra/nilpotent-loops-order-24/paper/paper.pdf)
+- **[Exact census of centrally nilpotent loops of order 24](notes/nonassociative-algebra/nilpotent-loops-order-24/README.md)**. There are 3,403,607,706,035,071,755,872,769,704,415,660,764,414 isomorphism classes of centrally nilpotent loops of order 24. The paper includes center-specific counts and a replayable exact counting program. [Paper (PDF)](notes/nonassociative-algebra/nilpotent-loops-order-24/paper/paper.pdf)
 
 - **[Bol-loop research](notes/finite-simple-bol-loops/README.md):** one workspace for the simple-loop classification, Burnside and Hall–Sylow questions, and graph and analytic applications. The [claim catalogue](notes/finite-simple-bol-loops/CLAIMS.md) links each result to its proof and review scope.
 
