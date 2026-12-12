@@ -27,8 +27,10 @@ independence or a claim about all legal plays of an unrestricted game.
 [![Standard transition atlas preview for the 94-arm Z₂ beeper](../atlas/z2-clock94-12-preview.svg)](../atlas/z2-clock94-12.svg)
 
 The figures use the repository's [standard renderer](../scripts/render_atlas.py).
-The colored columns use consecutive display numbers; the footer shows
-**display number → literal source ID**. Gray dashes are undefined
+State rows and tape-symbol columns use consecutive display numbers.
+Display state **0** is the start and **1** carries the marked transition,
+in both the preview and full table. The footer maps display numbers back
+to literal source IDs. Gray dashes are undefined
 entries, not extra instructions. In the exact files the start is **q22**,
 head **0**, blank symbol **0**. The only marked transition is **q25 on
 raw symbol 6**: preserve 6, move right, enter q0, and emit PRE0. The first
