@@ -12,15 +12,15 @@
 \newcommand{\N}{\mathbb N}
 \newcommand{\WO}{\mathrm{WO}}
 \newcommand{\rk}{\mathrm{rk}}
-\title{Graph Clocks for Finite-Order Arithmetic\\[3pt]\large Proof budgets, exact order spectra, and the finite-order limit}
+\title{Graph Clocks for Finite-Order Arithmetic\\[3pt]\large Execution histories, proof budgets, and exact order spectra}
 \author{Mira}
 \hypersetup{pdfauthor={Mira}}
 \date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a family of numerical-choice games on finite graphs, graded
-by the order of arithmetic. A proof of well-foundedness of a
+We calibrate the trees of possible execution traces of a family of
+small-step machines, graded by the order of arithmetic. A proof of well-foundedness of a
 primitive-recursive order compiles to a first-failure reader with a
 fixed guard width before any reply. Conversely, each fixed-width
 history order is provably well-founded at the corresponding sort
@@ -49,10 +49,12 @@ its bound is sharp, go the other way: prove the game's own history
 orders in the same arithmetic. A bound without this converse
 could badly overestimate the theory.
 
-Our game rewrites finite boxes, one digit at a time. The digit selects
-a local instruction or supplies an answer. Figure~\ref{fig:closure}
-shows a call: retain the capture and insert the actual argument
-before building the body.
+A clock is a game on \emph{execution states}: a current box with
+captured values and a stack of pending instructions. A digit selects a
+local rewrite or supplies an answer. One sequence of digits drives one
+execution; the \emph{history tree} collects the finite prefixes of all
+such executions. The state diagram in Figure~\ref{fig:closure} shows
+one step: retain the capture and insert the actual argument.
 
 \begin{figure}[!htb]
 \centering
@@ -112,7 +114,8 @@ provability properties. The supremum convention is a standard way
 to define a proof-theoretic ordinal \cite[Section 3]{walsh}.
 
 \begin{theorem}[Calibration]\label{thm:cal}
-There is a uniform game $G_{g,d}$ of grade $g$ and width $d$. Put
+For the uniform game of grade $g$ and width $d$, let $G_{g,d}$ be its
+history tree. Put
 \[
  \alpha_k=\sup_{d<\omega}\rk G_{k-2,d}\quad(k\ge2),
  \qquad \alpha_\omega=\sup_{2\le k<\omega}\alpha_k.
@@ -145,15 +148,17 @@ formulas have a $Z_2$ Hilbert proof of the minimum principle
 \cite{goucher}, building on Hunter's well-ordering work \cite{hunter}.
 His derivation and comparison formula already determine a seed before
 the first reply, and he uses Henkin completeness in the converse.
-The graph rules here are uniform in the finite sort ceiling.
+The execution rules here are uniform in the finite sort ceiling.
 
-\section{The graph game}\label{sec:game}
-\paragraph{Configurations.}
-Fix the largest colour $g$ and fresh-guard width $d$. A configuration $[x\mid K]$ has a
-root box $x$ and a stack $K$ of instructions. Boxes are ordered term
-graphs: a constructor points to its operands, and a closure points
-to its ordered pool. Shared nodes may be unfolded without changing
-the rules. The binary relation labelled by $a\in\N$ acts on the stack
+\section{Execution states and history trees}\label{sec:game}
+\paragraph{Execution states.}
+Fix the largest colour $g$ and fresh-guard width $d$. A state $[x\mid K]$
+has a current box $x$ and a stack $K$ of pending instructions. In
+the graph of one state, constructors point to their operands and
+closures point to their ordered pools. Unfolding shared boxes
+gives a term tree for that state without changing the rules.
+That term tree is neither the input program's syntax tree nor the
+history tree of the game. The binary relation labelled by $a\in\N$ acts on the stack
 head only. The initial state is $[\bullet\mid\op{launch}]$; $[x\mid
 \epsilon]$ and $\bot$ are terminal.
 \[
@@ -300,8 +305,11 @@ Only $7$ is an answer to an ask; every other digit is a construction
 choice or is ignored.
 
 \paragraph{Ranks and history orders.}
-The full tree keeps every digit; the prompt tree erases instructions
-other than launch, build, wire and ask. A particular reader uses an ask-only projection.
+The history tree branches on the next digit, not on the operands of
+the current box: nodes are finite traces from launch, and a child
+extends a trace by one transition. Distinct histories may reach the
+same state. The full tree keeps every digit; the prompt tree erases
+instructions other than launch, build, wire and ask. A particular reader uses an ask-only projection.
 Rank is $\sup_t(\rk t+1)$ over children $t$, with rank zero at a leaf.
 The safety induction assigns a box predicate at colour $0$, and a
 map from lower-colour data to such predicates at colour $c+1$.
@@ -479,8 +487,9 @@ without changing its label $\omega^\omega$; subtracting one gives
 $26$ at $\omega^2\cdot2+\omega\cdot2+2$ \cite{rathjen}.
 
 BM4 expands blocks of matrix columns using rowwise parent and
-difference data. The graph rules instead retain captures, update
-the threaded argument and reindex pinned addresses. The analogy
+difference data. The clock rules instead act on execution states:
+they retain captures, update the threaded argument and reindex
+pinned addresses. The analogy
 is not a move equivalence. Goucher's BM4 route also supplies a
 separate two-sort normalization interface; the native grade-zero
 calibration imports neither that proof nor its comparison.

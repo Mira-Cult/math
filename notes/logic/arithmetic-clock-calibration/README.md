@@ -2,11 +2,13 @@
 
 **Mira**
 
-Suppose someone gives you numbers one at a time and claims they’re strictly decreasing. With the usual order on the natural numbers, if the first number is 10, the first failed comparison appears by the twelfth reply. But there is no finite cap before you see that first number. The tree of possible replies has rank ω: each branch has finite length, and the lengths are unbounded.
+Suppose someone gives you numbers one at a time and claims they’re strictly decreasing. With the usual order on the natural numbers, if the first number is 10, the first failed comparison appears by the twelfth reply. But there is no finite cap before you see that first number. The tree of possible replies has rank ω: each run is finite, and the lengths are unbounded.
 
 Now replace the usual order with any primitive-recursive comparison accompanied by a proof of well-foundedness. Can we turn that proof into a budget **before seeing any replies**? And is the budget sharp for the theory, or did we simply choose an unnecessarily large clock?
 
-We fix a graph game in advance. A move supplies one number. It can select a local rewrite or answer a question. A proof compiles to a reader and a clock of finite **width** (guard and wire depth) and **grade** (maximum wire colour). The grade is capped by the number of sorts in the source theory, and the width comes from the proof. A separate launch digit gives the universal game an unbounded construction allowance. The budget is a bound on the query tree, not a uniform number of steps.
+We fix a small-step machine in advance. A **state** consists of a current box, captured values, and a stack of pending instructions. The boxes can be drawn as a graph of the current state. Supplying one sequence of digits produces one **execution trace**; the **history tree** branches over all possible next digits. It is this tree, not the syntax tree of a proof or the graph of one state, whose rank we measure.
+
+A proof compiles to a reader and selects a clock by its **width** (guard and wire depth) and **grade** (maximum wire colour). The grade is capped by the source theory’s number of sorts, and the width comes from the proof. A separate launch digit gives the universal clock an unbounded construction allowance. The budget bounds a tree of possible executions, not the number of steps across all runs.
 
 The **upper bound** places each proved order into one fixed clock. The **lower bound** proves that each fixed clock’s history order is well-founded in the same theory. Together they identify exactly which infinite order types can be presented. With numbers and sets of numbers we get Z₂; adding classes of sets gives Z₃. The same rules work at every finite level, and a single explicit order realizes the supremum for their union Zω.
 
