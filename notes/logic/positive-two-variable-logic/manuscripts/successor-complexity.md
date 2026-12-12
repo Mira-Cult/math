@@ -93,7 +93,7 @@ Consider the two words
 
 ```math
 \begin{aligned}
- w_0 &= s\, T^{m+2}\phantom{Z'}T^{m+2}\,t,\\
+ w_0 &= s\, T^{m+2}\quad T^{m+2}\,t,\\
  w_1 &= s\, T^{m+2} Z' T^{m+2}\,t .
 \end{aligned}
 ```

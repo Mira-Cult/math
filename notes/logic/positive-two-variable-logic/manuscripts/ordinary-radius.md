@@ -118,7 +118,7 @@ extra turns of $`E`$. Now use the two words
 
 ```math
 \begin{array}{l}
-     s\,E^b D^m E^b\phantom{Z'} E^b D^m E^b\,t,\\
+     s\,E^b D^m E^b\quad  E^b D^m E^b\,t,\\
      s\,E^b D^m E^b Z' E^b D^m E^b\,t
  \end{array}
 ```
