@@ -73,6 +73,7 @@ These are narrower exact canonical groups with prescribed swap inversion, not cl
 | Family and hypotheses | Status and output | Proof / remaining scope |
 | --- | --- | --- |
 | Entire canonical group G=PSL₂(q)ⁿ, q a prime power ≥4, no prescribed inversion | **Classified in scope, with counts.** Paired paths; the field-dependent counts are in the theorem | [0026](manuscripts/0026-psl2-power-classification.md). Larger canonical overgroups are not included |
+| Entire canonical socle A₅ × A₅ | **Classified in scope.** Exactly three proper Bol isotypes of orders 60, 120 and 120; all factor-permuting canonical groups are excluded. | [0145](claims/0145.md) |
 | G=A₅²ᴬ×PSL₂(7)²ᴮ, A,B≥1, with the stated paired inversion | **Classified in scope.** Path lengths, binary/ternary matrices, connectivity criterion and exact equivalence | [0028–0030](manuscripts/0028-0030-mixed-paired-classification.md) |
 | Arbitrary mixed simple socles, inversion and overgroups | **Open.** Mixed path constructions and restrictions are not an exhaustive classification | [0059](CLAIMS.md), [open problems](OPEN_PROBLEMS.md) |
 | Pure PSL₂(q) permutation envelopes, odd q≡1 mod4 outside {5,9,29}, odd top and H→Q surjective (in particular odd nilpotent top) | **Excluded in scope.** The actual projective-tensor theorem, not an exclusion of arbitrary outer lifts | [0069](manuscripts/0069-psl2-odd-permutation-top-exclusions.md) |

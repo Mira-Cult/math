@@ -24,6 +24,7 @@
 
 - [0143: Prime overlap at every proper normal cut](claims/0143.md). The orbit size and projected stabilizer order share a prime, even for a cut not stabilized by inversion. [Proof](manuscripts/0143-normal-subgroup-prime-overlap.md).
 - [0144: Exactly two Bol loops with canonical socle PSL₂(8)²](claims/0144.md). Their orders are 504 and 1512. [Classification proof](manuscripts/0144-psl2-eight-square-socle.md) · [Odd-outer reduction](manuscripts/0144-odd-outer-square-socles.md).
+- [0145: Exactly three Bol loops with canonical socle A₅ × A₅](claims/0145.md). One has order 60 and two have order 120. [Classification proof](manuscripts/0145-a5-square-canonical-socle.md) · [GAP certificate](sources/code/verify_a5_square_outer.g).
 
 ## Burnside and Hall–Sylow questions
 
