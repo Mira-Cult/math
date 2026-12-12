@@ -1,0 +1,2112 @@
+/-! Total ordinary Call transport for the exact frozen Shadow builder.
+No reserve, install, Unpack, logic, or primary well-foundedness claim. -/
+namespace Z2LexicalBM4CallTransport
+open Z2LexicalBM4Shadow Z2LexicalBM4ShadowTotal Z2LexicalBM4PeelInvariant
+
+private theorem range_first_two {n : Nat} (pos : 0 < n) :
+    List.range (n+1) = [0,1] ++ (List.range (n-1)).map (fun x => 2+x) := by
+  have eq : n+1 = 2+(n-1) := by omega
+  rw [eq, List.range_add]
+  rfl
+
+theorem expand_first_copy_profile {a : Matrix} {p : Pivot} {z n i k : Nat}
+    (last : a.length = z+1) (top : topAt a z = some p) (pos : 0 < n) (hi : i ≤ z) :
+    digit (expand a n) i k = digit (expand a 2) i k := by
+  have hB := (parent_spec (topAt_parent top)).1
+  have diff : 0 < z-p.binder := by omega
+  let pref := a.take z ++ copyRaw a p z 1
+  have wp : pref.length = z+(z-p.binder) := by
+    change (a.take z ++ copyRaw a p z 1).length = _
+    rw [List.length_append,List.length_take,Nat.min_eq_left (by omega),
+      copyRaw_length (by omega)]
+  have data : a.take p.binder ++ (List.range (n+1)).flatMap (copyRaw a p z) =
+      pref ++ (((List.range (n-1)).map fun x => 2+x).flatMap (copyRaw a p z)) := by
+    rw [range_first_two pos,List.flatMap_append]
+    simp only [List.flatMap_cons,List.flatMap_nil,List.append_nil,copyRaw_zero,
+      ← List.append_assoc,take_block (Nat.le_of_lt hB),pref]
+  rw [expand_of_top last top, data, expand_two_copy a p z last top, digit_trim, digit_trim]
+  change digit (pref ++ _) i k = digit (pref ++ _) i k
+  unfold digit entry
+  simp only [List.getElem?_append_left (l₁ := pref) (by omega : i < pref.length)]
+
+theorem call_label_before {s : Snap} {p : Pivot} {i n : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p)
+    (labels : s.labels.length = s.matrix.length) (early : i < s.active) :
+    (s.expandAt n s.active).labels[i]? = s.labels[i]? := by
+  have zb := (parent_spec (topAt_parent top)).1
+  have eq : s.matrix.length-1=s.active := by omega
+  have cut : (s.labels.take s.active).length = s.active := by
+    simp [List.length_take,Nat.min_eq_left (by omega : s.active ≤ s.labels.length)]
+  simp only [Snap.expandAt,expandLabels,eq,top,List.replicate_succ,List.flatten_cons,
+    ← List.append_assoc,take_block (Nat.le_of_lt zb)]
+  rw [List.getElem?_append_left (by omega),List.getElem?_take,if_pos early]
+
+theorem call_parents_before {s : Snap} {p : Pivot} {row i h n : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (pos : 0 < n) (early : i < s.active) :
+    parent (expand s.matrix n) row i = parent s.matrix row i := by
+  obtain ⟨_,rt,_⟩ := rect_expand_of_top (n := n) r last top
+  have eq : s.matrix.length-1=s.active := by omega
+  have wt := expand_width_of_pivot (n := n) (eq ▸ top)
+  rw [eq] at wt
+  have hb := (parent_spec (topAt_parent top)).1
+  have mul := Nat.mul_le_mul_right (s.active-p.binder) (by omega : 1 ≤ n+1)
+  refine parent_prefix rt r (by omega) (by omega) row ?_ i (Nat.le_refl i)
+  intro k x y _ hx hy
+  exact ⟨(expand_first_copy_profile last top pos (by omega)).trans
+        (expand_two_digit_before last top (by omega)),
+         (expand_first_copy_profile last top pos (by omega)).trans
+        (expand_two_digit_before last top (by omega))⟩
+
+theorem call_ancestor_below {s : Snap} {p : Pivot} {row b h n : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (pos : 0 < n) (lower : row < p.row) :
+    ancestor (expand s.matrix n) row b s.active =
+      ancestor s.matrix row b s.active := by
+  obtain ⟨_,rt,_⟩ := rect_expand_of_top (n := n) r last top
+  have eq : s.matrix.length-1=s.active := by omega
+  have wt := expand_width_of_pivot (n := n) (eq ▸ top)
+  rw [eq] at wt
+  have hb := (parent_spec (topAt_parent top)).1
+  have mul := Nat.mul_le_mul_right (s.active-p.binder) (by omega : 2 ≤ n+1)
+  have prior :
+      ∀ k i, k ≤ row → i ≤ s.active → digit (expand s.matrix n) i k = digit s.matrix i k := by
+    intro k i hk hi
+    rw [expand_first_copy_profile last top pos hi]
+    by_cases early : i < s.active
+    · exact expand_two_digit_before last top early
+    · have eq : i = s.active := by omega
+      subst i
+      rw [expand_two_digit_active last top, if_pos (by omega)]
+  exact congrArg (fun xs : List Nat => xs.contains b)
+    (ancestors_prefix rt r (by omega) (by omega) prior (z := s.active) (fuel := s.active) (by omega))
+
+theorem prep_label_before {s : Snap} {i : Nat} (early : i < s.active) :
+    s.prepare.labels[i]? = s.labels[i]? := by
+  exact List.getElem?_take.trans (if_pos (by omega))
+
+theorem prep_parent_before {s : Snap} {i row : Nat} (v : s.valid = true) (early : i < s.active) :
+    parent s.prepare.matrix row i = parent s.matrix row i := by
+  simp only [Snap.valid,Bool.and_eq_true_iff,decide_eq_true_eq] at v
+  obtain ⟨h,r⟩ := rect_of_rectangular (Bool.and_eq_true_iff.mp v.1.1).1
+  have rp : Rect s.prepare.matrix _ := rect_trim (rect_take (n := s.active+1) r)
+  have w := prepared_width v.1.2
+  refine parent_prefix rp r (by omega) (by omega) row ?_ i (Nat.le_refl i)
+  exact fun k _ _ _ hx hy => ⟨digit_prepare (by omega),digit_prepare (by omega)⟩
+
+/-- If two roots have exactly the same first parent and all earlier
+parents agree, their full ancestor sets agree despite differing scan fuel. -/
+theorem ancestor_rebase {a b : Matrix} {row old new i : Nat}
+    (root : parent a row old = parent b row new)
+    (prefixes : ∀ j, j < old → parent a row j = parent b row j) :
+    ancestor a row i old = ancestor b row i new := by
+  have move : ∀ {c d : Matrix} {x y bound : Nat},
+      parent c row x = parent d row y →
+      (∀ j, j < bound → parent c row j = parent d row j) →
+      (∀ j, parent c row x = some j → j < bound) →
+      ancestor c row i x = true → ancestor d row i y = true := by
+    intro c d x y bound root before first hit
+    obtain ⟨n,pos,_,w⟩ := walk_of_mem_ancestors (List.contains_iff_mem.mp hit)
+    cases w with
+    | here => omega
+    | back edge tail =>
+      have hb := first _ edge
+      have copied := tail.copy_before hb (fun e => (parent_spec e).1) before
+      have final : Walk (parent d row) i y (_+1) := .back (root.symm.trans edge) copied
+      have budget := final.length_le (fun e => (parent_spec e).1)
+      exact List.contains_iff_mem.mpr (final.in_ancestors (by omega) (by omega))
+  have forward := move root prefixes (fun j e => (parent_spec e).1)
+  have backward :=
+    move root.symm (fun j hj => (prefixes j hj).symm)
+      (fun j e => (parent_spec (root.trans e)).1)
+  cases lhs : ancestor a row i old <;> cases rhs : ancestor b row i new <;> try rfl
+  · exact False.elim (Bool.false_ne_true (lhs.symm.trans (backward rhs)))
+  · exact False.elim (Bool.false_ne_true (rhs.symm.trans (forward lhs)))
+
+/-- The full first-copy terminal comparison works at every row, including
+the rows lost as terminal zeros. -/
+theorem call_parent_agrees_with_peel {s : Snap} {p : Pivot} {row h n : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (pos : 0 < n) :
+    parent (expand s.matrix n) row s.active =
+      parent (s.expandAt 2 s.active).prepare.matrix row s.active := by
+  obtain ⟨_,rt,_⟩ := rect_expand_of_top (n := n) r last top
+  obtain ⟨⟨_,ru⟩,wu⟩ := peel_rect_width r last top
+  have eq : s.matrix.length-1=s.active := by omega
+  have wt := expand_width_of_pivot (n := n) (eq ▸ top)
+  rw [eq] at wt
+  have hb := (parent_spec (topAt_parent top)).1
+  have mul := Nat.mul_le_mul_right (s.active-p.binder) (by omega : 2 ≤ n+1)
+  refine parent_prefix rt ru (by omega) (by omega) row ?_ s.active (Nat.le_refl _)
+  intro k i j _ hi hj
+  exact ⟨(expand_first_copy_profile last top pos hi).trans (digit_prepare (s := s.expandAt 2 s.active) hi).symm,
+    (expand_first_copy_profile last top pos hj).trans (digit_prepare (s := s.expandAt 2 s.active) hj).symm⟩
+
+private theorem comparison_cut {f g : Nat → Bool} {b z : Nat} (le : b ≤ z)
+    (inside : ∀ i, i < b → f i = g i)
+    (outside : ∀ i, b ≤ i → i < z → f i = false) :
+    greatestBelow f z = greatestBelow g b := by
+  induction z with
+  | zero =>
+    have eq : b=0 := by omega
+    subst b
+    rfl
+  | succ z ih =>
+    by_cases bz : b ≤ z
+    · rw [show greatestBelow f (z+1) = (if f z then some z else greatestBelow f z) from rfl,
+        outside z bz (by omega)]
+      change greatestBelow f z = greatestBelow g b
+      exact ih bz (fun i bi iz => outside i bi (by omega))
+    · have eq : b = z+1 := by omega
+      subst b
+      have aux : ∀ k, (∀ i, i < k → f i = g i) → greatestBelow f k = greatestBelow g k := by
+        intro k
+        induction k with
+        | zero => intro _; rfl
+        | succ k ih =>
+          intro h
+          simp only [greatestBelow,h k (by omega)]
+          split
+          · rfl
+          · exact ih (fun i hi => h i (by omega))
+      exact aux _ inside
+
+/-- At and above the terminal pivot the exposed active's
+parent equals the earlier binder's original parent. This is stronger
+than merely retaining the requested edge. -/
+theorem call_parent_rebased {s : Snap} {p : Pivot} {h n k : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (pos : 0 < n) (ge : p.row ≤ k) :
+    parent (expand s.matrix n) k s.active = parent s.matrix k p.binder := by
+  let a := s.matrix
+  let t := expand s.matrix n
+  have bEarly := (parent_spec (topAt_parent top)).1
+  have eq : a.length-1=s.active := by change s.matrix.length-1=s.active; omega
+  have w := expand_width_of_pivot (n := n) (eq ▸ top)
+  rw [eq] at w
+  have mul := Nat.mul_le_mul_right (s.active-p.binder) (by omega : 2 ≤ n+1)
+  have ta : s.active < t.length := by change s.active < (expand s.matrix n).length; omega
+  have sb : p.binder < a.length := by change p.binder < s.matrix.length; omega
+  obtain ⟨_,rt,_⟩ := rect_expand_of_top (n := n) r last top
+  have same {j : Nat} (k : Nat) (earlier : j < s.active) :
+      parent t k j = parent a k j := call_parents_before r last top pos earlier
+  have key : ∀ d, parent t (p.row+d) s.active = parent a (p.row+d) p.binder := by
+    intro d
+    induction d with
+    | zero =>
+      simpa using (call_parent_agrees_with_peel (row := p.row) r last top pos).trans
+        (peel_parent_at_pivot r last top)
+    | succ d ih =>
+      let k := p.row+d
+      change parent t (k+1) s.active = parent a (k+1) p.binder
+      have anc (i : Nat) : ancestor a k i p.binder = ancestor t k i s.active :=
+        ancestor_rebase ih.symm (fun j hj => (same k (by omega : j < s.active)).symm)
+      rw [parent_candidate ta,parent_candidate sb]
+      apply comparison_cut (Nat.le_of_lt bEarly)
+      · intro i iEarly
+        have iz : i < s.active := by omega
+        have cc : entryLt t (k+1) i s.active = entryLt a (k+1) i p.binder := by
+          rw [entryLt_eq_digits rt (by omega) ta,entryLt_eq_digits r (by omega) sb]
+          have g : ¬ k+1 < p.row := by unfold k; omega
+          change decide (digit (expand s.matrix n) i (k+1) <
+              digit (expand s.matrix n) s.active (k+1)) = _
+          rw [(expand_first_copy_profile last top pos (Nat.le_of_lt iz)).trans
+            (expand_two_digit_before last top iz),
+            expand_first_copy_profile last top pos (Nat.le_refl _),
+            expand_two_digit_active last top,if_neg g]
+        simp only [candidate, ← anc i, cc]
+      · intro i bi _
+        have falseAnc : ancestor a k i p.binder = false := by
+          cases h : ancestor a k i p.binder with
+          | false => rfl
+          | true =>
+            have bad := (ancestor_gap h).1
+            omega
+        simp only [candidate, ← anc i, falseAnc, Bool.false_and]
+  have kEq : p.row+(k-p.row) = k := by omega
+  simpa only [kEq] using key (k-p.row)
+
+theorem call_ancestor_rebased {s : Snap} {p : Pivot} {h n k i : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (pos : 0 < n) (ge : p.row ≤ k) :
+    ancestor s.matrix k i p.binder = ancestor (expand s.matrix n) k i s.active :=
+  ancestor_rebase (call_parent_rebased r last top pos ge).symm
+    (fun _ hj => (call_parents_before (row := k) r last top pos
+      (Nat.lt_trans hj (parent_spec (topAt_parent top)).1)).symm)
+
+theorem call_capture_kept {s : Snap} {p : Pivot} {h n k i : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (pos : 0 < n)
+    (captured : ancestor s.matrix k i p.binder = true) :
+    ancestor (expand s.matrix n) k i s.active = true := by
+  by_cases low : k < p.row
+  · rw [call_ancestor_below r last top pos low]
+    exact ancestor_join captured (ancestor_lower (Nat.le_of_lt low)
+      (parent_is_ancestor (topAt_parent top)))
+  · exact (call_ancestor_rebased r last top pos (by omega : p.row ≤ k)).symm.trans captured
+
+
+/-- Links that must survive the entire exposure, not just arrive from the
+final local precursor. Preserve earlier parent/label maps and old incoming
+edges below the demanded row with the original active address. -/
+structure ScopeLinks (old new : Snap) (row : Nat) : Prop where
+  focus : new.active = old.active
+  labels : ∀ i, i < old.active → old.labels[i]? = new.labels[i]?
+  parents : ∀ k i, i < old.active → parent old.matrix k i = parent new.matrix k i
+  incoming : ∀ k i, k < row →
+    ancestor old.matrix k i old.active = ancestor new.matrix k i new.active
+
+theorem ScopeLinks.trans {s t u : Snap} {row : Nat} (a : ScopeLinks s t row)
+    (b : ScopeLinks t u row) : ScopeLinks s u row := by
+  refine ⟨b.focus.trans a.focus,?_,?_,?_⟩
+  · intro i early
+    exact (a.labels i early).trans (b.labels i (by rw [a.focus]; exact early))
+  · intro k i early
+    exact (a.parents k i early).trans (b.parents k i (by rw [a.focus]; exact early))
+  · exact fun k i smaller => (a.incoming k i smaller).trans (b.incoming k i smaller)
+
+theorem scope_prepare {s : Snap} {row : Nat} (v : s.valid = true) :
+    ScopeLinks s s.prepare row :=
+  ⟨rfl,fun _ hi => (prep_label_before hi).symm,
+       fun _ _ hi => (prep_parent_before v hi).symm,
+       fun _ _ _ => (prepare_ancestor v).symm⟩
+
+theorem scope_terminal_or_peel {s : Snap} {p : Pivot} {row h n : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (pos : 0 < n) (rle : row ≤ p.row)
+    (labs : s.labels.length = s.matrix.length) :
+    ScopeLinks s (s.expandAt n s.active) row :=
+  ⟨rfl,fun _ hi => (call_label_before last top labs hi).symm,
+    fun _ _ hi => (call_parents_before r last top pos hi).symm,
+    fun _ _ smaller => (call_ancestor_below r last top pos (by omega)).symm⟩
+
+theorem ScopeLinks.kept {s t : Snap} {row : Nat} (h : ScopeLinks s t row) :
+    keptPrefix s t = true := by
+  simp only [keptPrefix,List.all_eq_true,Bool.and_eq_true_iff,decide_eq_true_eq,List.mem_range]
+  exact fun i hi => ⟨h.labels i hi,fun k _ => h.parents k i hi⟩
+
+theorem ScopeLinks.incoming_all {s t : Snap} {row : Nat} (h : ScopeLinks s t row) :
+    incomingBelow s t row t.active = true := by
+  simp only [incomingBelow,List.all_eq_true,List.mem_range]
+  intro k hk i mem
+  have whole : k < row := by omega
+  rw [← h.incoming k i whole]
+  exact List.contains_iff_mem.mpr mem
+
+theorem ScopeLinks.earlier_anc {s t : Snap} {row b k fuel : Nat}
+    (h : ScopeLinks s t row) (earlier : b < s.active) :
+    ancestors (parent s.matrix k) b fuel = ancestors (parent t.matrix k) b fuel :=
+  ancestors_congr_lt (Nat.le_refl b) (fun i hi => h.parents k i (by omega))
+    (fun e => (parent_spec e).1)
+
+theorem call_end_from_scope {s t : Snap} {row binder g H : Nat}
+    (inv : FixedActiveInv s.prepare H row binder t) (scope : ScopeLinks s t row)
+    (hit : topAt t.matrix t.active = some ⟨row,binder⟩) : CallEnd s t row binder g := by
+  obtain ⟨h,r,_⟩ := inv.shape
+  have lab := of_decide_eq_true (Bool.and_eq_true_iff.mp inv.valid).2
+  have early : binder < s.active := by
+    have p := (parent_spec (topAt_parent hit)).1
+    rw [scope.focus] at p
+    exact p
+  let u := t.expandAt (g+2) t.active
+  have suffix : ScopeLinks t u row := scope_terminal_or_peel (p := ⟨row,binder⟩) r inv.width hit
+    (by omega) (Nat.le_refl _) lab
+  have both := scope.trans suffix
+  have cap : capturedAt s u binder u.active = true := by
+    simp only [capturedAt,List.all_eq_true,List.mem_range]
+    intro k _ i mem
+    rw [scope.earlier_anc early] at mem
+    have own : ancestor t.matrix k i binder = true := List.contains_iff_mem.mpr mem
+    exact call_capture_kept (p := ⟨row,binder⟩) r inv.width hit (by omega : 0 < g+2) own
+  refine ⟨expanded_call_valid r inv.width hit lab (by omega),call_copy_changes inv.width hit,?_⟩
+  change (decide (u.active = s.active) && keptPrefix s u &&
+    incomingBelow s u row u.active && capturedAt s u binder u.active) = true
+  simp only [Bool.and_eq_true_iff,decide_eq_true_eq]
+  exact ⟨⟨⟨both.focus,both.kept⟩,both.incoming_all⟩,cap⟩
+
+/-- Every genuine ordinary-call request on exact valid raw coordinates
+passes the unchanged full certificate check. The old source issuer,
+logical operands, primary generated-domain and global-order promises
+are deliberately not conclusions of this local geometry theorem. -/
+theorem ordinary_call_certify_total {s : Snap} {row binder grade : Nat}
+    (valid : s.valid = true) (edge : ancestor s.matrix row binder s.active = true) :
+    ∃ c : {c : Cert // Accepted s (.call row binder grade) c},
+      certify s (.call row binder grade) = some c := by
+  have pv := prepare_valid valid
+  have placed : s.active < s.matrix.length :=
+    of_decide_eq_true (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp valid).1).2
+  have wid := prepared_width placed
+  obtain ⟨H,hp⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp pv).1).1).1
+  have rows := head_len_of_rect hp (by omega)
+  let Inv := fun t : Snap => FixedActiveInv s.prepare H row binder t ∧ ScopeLinks s t row
+  have p0 : FixedActiveInv s.prepare H row binder s.prepare :=
+    ⟨pv,rfl,wid,⟨H,hp,Nat.le_refl _⟩,
+      by change ancestor s.prepare.matrix row binder s.active = true; rw [prepare_ancestor valid]; exact edge,
+      fun i _k ii => ⟨i,ii,rfl⟩⟩
+  have initial : Inv s.prepare := ⟨p0,scope_prepare valid⟩
+  have B : PeelLaws row binder (alphabets s.prepare row) (FixedActiveInv s.prepare H row binder) :=
+    fixedActive_laws rows
+  have L : PeelLaws row binder (alphabets s.prepare row) Inv := by
+    refine ⟨fun t m => B.valid t m.1,fun t m => B.covered t m.1,fun t m => B.edge t m.1,?_⟩
+    intro t p m hp ne
+    have frame := B.peel t p m.1 hp ne
+    obtain ⟨h,r,_⟩ := m.1.shape
+    have lab := of_decide_eq_true (Bool.and_eq_true_iff.mp m.1.valid).2
+    have leR : row ≤ p.row := by
+      obtain ⟨q,hq,lr,_⟩ := topAt_of_ancestor m.1.edge
+      obtain rfl := Option.some.inj (hq.symm.trans hp)
+      exact lr
+    have between : ScopeLinks t (t.expandAt 2 t.active) row :=
+      scope_terminal_or_peel r m.1.width hp (by omega) leR lab
+    exact ⟨frame.expandedValid,frame.preparedValid,frame.physicalChange,frame.coveredNext,
+      frame.lexNext,⟨frame.stays,m.2.trans (between.trans (scope_prepare frame.expandedValid))⟩,frame.localPath⟩
+  exact call_certify_success valid initial L (prepare_path valid)
+    (fun _ m h => call_end_from_scope m.1 m.2 h)
+
+theorem ordinary_call_certify_from_seed {s : Snap} {height row binder grade : Nat}
+    (seeded : FromSeed height s.matrix)
+    (valid : s.valid = true) (edge : ancestor s.matrix row binder s.active = true) :
+    ∃ c : {c : Cert // Accepted s (.call row binder grade) c},
+      certify s (.call row binder grade) = some c ∧ FromSeed height c.val.after.matrix := by
+  obtain ⟨cert,got⟩ := ordinary_call_certify_total (grade := grade) valid edge
+  exact ⟨cert,got,cert.property.fromSeed seeded⟩
+
+
+end Z2LexicalBM4CallTransport
+
+
+/-! Concrete Reserve, Save and Install geometry; source ownership/captured
+recipe admissibility and global normalization remain separate. -/
+namespace Z2LexicalBM4ReserveTransport
+open Z2LexicalBM4Shadow Z2LexicalBM4ShadowTotal Z2LexicalBM4PeelInvariant
+  Z2LexicalBM4CallTransport
+
+def installResult (s : Snap) (b address : Nat) : Snap :=
+  let t := s.expandAt 0 s.active
+  {t with labels := t.labels.set b address}
+
+theorem install_matrix {s : Snap} {b address : Nat} :
+    (installResult s b address).matrix = trim (s.matrix.take (s.matrix.length-1)) :=
+  expand_zero _
+
+theorem zero_width {a : Matrix} : (expand a 0).length = a.length-1 := by
+  rw [expand_zero,length_trim,List.length_take,Nat.min_eq_left (by omega)]
+
+theorem install_valid {s : Snap} {b address : Nat}
+    (valid : s.valid = true) (room : s.active+1 < s.matrix.length) :
+    (installResult s b address).valid = true := by
+  simp only [Snap.valid,Bool.and_eq_true_iff,decide_eq_true_eq] at valid
+  obtain ⟨_,r⟩ := rect_of_rectangular (Bool.and_eq_true_iff.mp valid.1.1).1
+  have good := trim_valid (rect_take (n := s.matrix.length-1) r)
+  have lv : (s.labels.take (s.matrix.length-1)).length = s.matrix.length-1 := by
+    simp [List.length_take,Nat.min_eq_left (by omega : s.matrix.length-1 ≤ s.labels.length)]
+  have ge : validMatrix (expand s.matrix 0) = true := by rwa [expand_zero]
+  unfold installResult
+  simp [Snap.valid,Snap.expandAt,expandLabels_zero,zero_width,lv,ge,
+    show s.active < s.matrix.length-1 by omega]
+
+theorem install_kept {s : Snap} {row b address : Nat}
+    (valid : s.valid = true) (room : s.active+1 < s.matrix.length)
+    (edge : ancestor s.matrix row b s.active = true) :
+    installKeeps s (installResult s b address) b address = true := by
+  have before := (ancestor_gap edge).1
+  have bt : b < s.matrix.length-1 := by omega
+  have bound : s.active < s.matrix.length-1 := by omega
+  obtain ⟨_,r⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp valid).1).1).1
+  have lab := of_decide_eq_true (Bool.and_eq_true_iff.mp valid).2
+  have lv : (s.labels.take (s.matrix.length-1)).length = s.matrix.length-1 := by
+    simp [List.length_take,Nat.min_eq_left (by omega : s.matrix.length-1 ≤ s.labels.length)]
+  have w : (installResult s b address).matrix.length = s.matrix.length-1 := zero_width
+  have hold : (installResult s b address).labels[b]? = some address := by
+    simp only [installResult,Snap.expandAt,expandLabels_zero]
+    exact List.getElem?_set_self (by omega)
+  have beforeParent : ∀ j k, j ≤ s.active →
+      parent s.matrix k j = parent (installResult s b address).matrix k j := by
+    intro j k le
+    rw [install_matrix]
+    have rt := rect_trim (rect_take (n := s.matrix.length-1) r)
+    have length := length_trim (s.matrix.take (s.matrix.length-1))
+    rw [List.length_take,Nat.min_eq_left (by omega)] at length
+    refine parent_prefix r rt (by omega) (by omega) k ?_ j (Nat.le_refl j)
+    intro r0 i0 j0 _ hi hj
+    simp only [digit_trim,digit_take (by omega : i0 < s.matrix.length-1),
+      digit_take (by omega : j0 < s.matrix.length-1),and_self]
+  simp only [installKeeps,Bool.and_eq_true_iff,decide_eq_true_eq,List.all_eq_true,List.mem_range]
+  refine ⟨⟨⟨rfl,by omega⟩,hold⟩,?_⟩
+  intro j jb
+  refine ⟨?_,fun k _ => beforeParent j k (by omega)⟩
+  by_cases eq : j=b
+  · simp [eq]
+  · simp only [decide_eq_true_eq,Bool.or_eq_true]
+    right
+    rw [show (installResult s b address).labels = (s.labels.take (s.matrix.length-1)).set b address by
+      simp [installResult,Snap.expandAt,expandLabels_zero],List.getElem?_set_ne (Ne.symm eq),
+      List.getElem?_take,if_pos (by omega)]
+
+/-- Exact physical room and an old active-row edge authorize geometry.
+Vacancy/issuer of the store is still typed logical evidence, not a fact
+derived from the ordinal matrix. -/
+theorem install_certify_total {s : Snap} {row b address : Nat}
+    (valid : s.valid = true) (room : s.active+1 < s.matrix.length)
+    (edge : ancestor s.matrix row b s.active = true) :
+    ∃ c : {c : Cert // Accepted s (.install row b address) c},
+      certify s (.install row b address) = some c ∧
+      c.val.after = installResult s b address := by
+  have endOK := install_valid (b := b) (address := address) valid room
+  let c : Cert := ⟨installResult s b address,[0],0,[],none⟩
+  have oldGood := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp valid).1).1
+  have newGood := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp endOK).1).1
+  have width : 0 < s.matrix.length := by omega
+  have chk : Accepted s (.install row b address) c := by
+    refine ⟨?_, .step oldGood (expand_zero_changes width) (.nil newGood),rfl,
+      install_kept valid room edge⟩
+    simp only [installResult] at endOK
+    simp [build,require,valid,edge,room,endOK,c,installResult]
+  exact ⟨⟨c,chk⟩,by simp [certify,chk.route,check_complete chk],rfl⟩
+
+/-- j is the offset of a *positive* copy: j=0 is copy 1. -/
+def tip (s : Snap) (b j : Nat) : Nat := s.active+j*(s.active-b)
+
+def reserveStage (s : Snap) (b count off : Nat) : Snap :=
+  s.expandAt (off+2*count+2) (tip s b (off+count))
+
+def reserveSlots (s : Snap) (b count off : Nat) : List Nat :=
+  (List.range count).map (fun j => tip s b (off+j))
+
+theorem tip_strict {s : Snap} {b i j : Nat} (before : b < s.active) (h : i < j) :
+    tip s b i < tip s b j := by
+  unfold tip
+  exact Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_right h (by omega)) _
+
+theorem tip_at_least {s : Snap} {b j : Nat} (before : b < s.active) :
+    s.active+j ≤ tip s b j := by
+  have x := Nat.mul_le_mul_left j (by omega : 1 ≤ s.active-b)
+  simp [tip] at *
+  omega
+
+theorem tip_width {s : Snap} {p : Pivot} {n j : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p)
+    (h : j+1 ≤ n) :
+    tip s p.binder j+(n-j)*(s.active-p.binder) = (expand s.matrix n).length := by
+  have prior := (parent_spec (topAt_parent top)).1
+  have eq : s.matrix.length-1=s.active := by omega
+  have w := expand_width_of_pivot (n := n) (eq ▸ top)
+  rw [eq] at w
+  rw [w,show n+1 = 1+j+(n-j) by omega,Nat.add_mul,Nat.add_mul,Nat.one_mul]
+  unfold tip
+  omega
+
+theorem tip_inside {s : Snap} {p : Pivot} {n j : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p)
+    (h : j+1 ≤ n) :
+    tip s p.binder j < (expand s.matrix n).length := by
+  have prior := (parent_spec (topAt_parent top)).1
+  have eq := tip_width last top h
+  have mul := Nat.mul_pos (by omega : 0 < n-j) (by omega : 0 < s.active-p.binder)
+  omega
+
+theorem reserve_room {s : Snap} {p : Pivot} {count off : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p) :
+    (reserveStage s p.binder count off).active+1 <
+      (reserveStage s p.binder count off).matrix.length := by
+  have prior := (parent_spec (topAt_parent top)).1
+  have eq := tip_width (n := off+2*count+2) (j := off+count) last top (by omega)
+  have b := Nat.mul_le_mul_left
+    (off+2*count+2-(off+count)) (by omega : 1 ≤ s.active-p.binder)
+  rw [Nat.mul_one] at b
+  change tip s p.binder (off+count)+1 < (expand s.matrix (off+2*count+2)).length
+  omega
+
+theorem reserve_stage_valid {s : Snap} {p : Pivot} {h count off : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p)
+    (labels : s.labels.length = s.matrix.length) :
+    (reserveStage s p.binder count off).valid = true := by
+  have inside := tip_inside (n := off+2*count+2) (j := off+count) last top (by omega)
+  simp [reserveStage,Snap.valid,Snap.expandAt,expand_valid_of_top r last top,inside,
+    expandLabels_matches_width last top labels]
+
+private theorem reserve_slot_nth {s : Snap} {b count off l : Nat} (h : l<count) :
+    (reserveSlots s b count off)[l]? = some (tip s b (off+l)) := by
+  simp [reserveSlots,List.getElem?_map,List.getElem?_range h]
+
+/-- The exact remaining late-copy effect, genuinely stronger than a
+first-positive-copy theorem. All physical destination indices are fixed. -/
+structure TipTransport (s : Snap) (p : Pivot) (n : Nat) : Prop where
+  chain : ∀ i j, i < j → j+1 ≤ n → ∀ k, k < p.row →
+    ancestor (expand s.matrix n) k (tip s p.binder i) (tip s p.binder j) = true
+  capture : ∀ j, j+1 ≤ n → ∀ k i, ancestor s.matrix k i p.binder = true →
+    ancestor (expand s.matrix n) k i (tip s p.binder j) = true
+
+theorem TipTransport.incoming {s : Snap} {p : Pivot} {n h k i j : Nat}
+    (tt : TipTransport s p n)
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p)
+    (fit : j+1 ≤ n) (low : k < p.row) (e : ancestor s.matrix k i s.active = true) :
+    ancestor (expand s.matrix n) k i (tip s p.binder j) = true := by
+  have at1 := (call_ancestor_below r last top (by omega : 0<n) low).trans e
+  by_cases j0 : j = 0
+  · simpa [tip,j0] using at1
+  · have chain := tt.chain 0 j (by omega) fit k low
+    rw [show tip s p.binder 0 = s.active by simp [tip]] at chain
+    exact ancestor_join at1 chain
+
+theorem reserve_slot_bounds {s : Snap} {p : Pivot} {floor limit count : Nat}
+    (before : p.binder < s.active) :
+    let off := max floor limit
+    let w := reserveStage s p.binder count off
+    (reserveSlots s p.binder count off).all
+      (fun i => s.active ≤ i && floor ≤ i && limit ≤ i && i < w.active) = true := by
+  change (reserveSlots s p.binder count (max floor limit)).all (fun i =>
+    decide (s.active ≤ i) && decide (floor ≤ i) && decide (limit ≤ i) &&
+      decide (i < tip s p.binder (max floor limit+count))) = true
+  simp only [reserveSlots,List.all_map,List.all_eq_true,List.mem_range]
+  intro i hi
+  have lower := tip_at_least (j := max floor limit+i) before
+  have f := Nat.le_max_left floor limit
+  have l := Nat.le_max_right floor limit
+  have p1 : s.active ≤ tip s p.binder (max floor limit+i) := by omega
+  have p2 : floor ≤ tip s p.binder (max floor limit+i) := by omega
+  have p3 : limit ≤ tip s p.binder (max floor limit+i) := by omega
+  have p4 := tip_strict before (show max floor limit+i < max floor limit+count by omega)
+  simp [p1,p2,p3,p4]
+
+theorem reserve_candidate_fits {start t : Snap} {row b count off : Nat} {h : Nat}
+    (rect : Rect t.matrix h) (last : t.matrix.length = t.active+1)
+    (top : topAt t.matrix t.active = some ⟨row,b⟩)
+    (scope : ScopeLinks start t row) (labels : t.labels.length = t.matrix.length)
+    (tt : TipTransport t ⟨row,b⟩ (off+2*count+2)) :
+    fitsOp start ⟨reserveStage t b count off,[],0,reserveSlots t b count off,none⟩
+      (.reserve row b count off off) = true := by
+  let n := off+2*count+2
+  let w := reserveStage t b count off
+  let slots := reserveSlots t b count off
+  have prior : b < t.active := (parent_spec (topAt_parent top)).1
+  have bStart : b < start.active := by rw [scope.focus] at prior; exact prior
+  have pos : 0 < n := by unfold n; omega
+  have u := scope_terminal_or_peel (p := ⟨row,b⟩) rect last top pos (Nat.le_refl _) labels
+  have eq : w.active = tip t b (off+count) := rfl
+  have lowActive : start.active ≤ w.active := by
+    rw [eq,← scope.focus]
+    have bound := tip_at_least (j := off+count) prior
+    omega
+  have kept : keptPrefix start w = true := by
+    have fixed : keptPrefix start (t.expandAt n t.active) = true := (scope.trans u).kept
+    exact fixed
+  have oldCapture {k i : Nat} (own : ancestor start.matrix k i b = true) :
+      ancestor t.matrix k i b = true := by
+    unfold ancestor at own ⊢
+    rwa [← scope.earlier_anc bStart]
+  have kTip (j : Nat) (fit : j+1 ≤ n) :
+      (incomingBelow start w row (tip t b j) &&
+        capturedAt start w b (tip t b j)) = true := by
+    apply Bool.and_eq_true_iff.mpr
+    constructor
+    · simp only [incomingBelow,List.all_eq_true,List.mem_range]
+      intro k hk i m
+      have kLe : k < row := by omega
+      have old : ancestor start.matrix k i start.active = true := List.contains_iff_mem.mpr m
+      have now : ancestor t.matrix k i t.active = true := (scope.incoming k i kLe).symm.trans old
+      exact tt.incoming rect last top fit kLe now
+    · simp only [capturedAt,List.all_eq_true,List.mem_range]
+      intro k _ i m
+      exact tt.capture j fit k i (oldCapture (List.contains_iff_mem.mpr m))
+  change (keptPrefix start w && decide (start.active ≤ w.active) &&
+    decide (slots.length = count) &&
+    (w.active :: slots).all (fun tip => incomingBelow start w row tip && capturedAt start w b tip) &&
+    slots.zipIdx.all (fun (i,k) =>
+      (w.active :: slots.drop (k+1)).all (fun j =>
+        (List.range row).all (fun r => ancestor w.matrix r i j)))) = true
+  simp only [Bool.and_eq_true_iff,decide_eq_true_eq,List.all_eq_true]
+  refine ⟨⟨⟨⟨kept,lowActive⟩,by simp [slots,reserveSlots]⟩,?_⟩,?_⟩
+  · intro dst dest
+    rcases List.mem_cons.mp dest with atExit | inSlots
+    · rw [atExit,eq]
+      exact Bool.and_eq_true_iff.mp (kTip (off+count) (by unfold n; omega))
+    · obtain ⟨j,hj,addr⟩ := List.mem_map.mp inSlots
+      have c := List.mem_range.mp hj
+      rw [← addr]
+      exact Bool.and_eq_true_iff.mp (kTip (off+j) (by unfold n; omega))
+  · intro loc m dst atDst k hk
+    have kBound := List.mem_range.mp hk
+    rcases loc with ⟨src,j⟩
+    have input := List.mk_mem_zipIdx_iff_getElem?.mp m
+    obtain ⟨inBound,_⟩ := List.getElem?_eq_some_iff.mp input
+    have jBound : j < count := by simpa [slots,reserveSlots] using inBound
+    have sourceEq := Option.some.inj ((reserve_slot_nth jBound).symm.trans input)
+    rw [← sourceEq]
+    rcases List.mem_cons.mp atDst with atExit | inTail
+    · rw [atExit,eq]
+      exact tt.chain (off+j) (off+count) (by omega) (by omega) k kBound
+    · obtain ⟨l,hl,eqDst⟩ := List.mem_iff_getElem.mp inTail
+      have index : j+1+l < count := by
+        simp only [List.length_drop,show slots.length = count by simp [slots,reserveSlots]] at hl
+        omega
+      have nth : (slots.drop (j+1))[l]? = some dst := by
+        rw [List.getElem?_eq_getElem hl,eqDst]
+      rw [List.getElem?_drop,reserve_slot_nth index] at nth
+      rw [← Option.some.inj nth]
+      exact tt.chain (off+j) (off+(j+1+l)) (by omega) (by omega) k kBound
+
+
+/-- Fixed-active exposure already proved for ordinary Call also computes
+the exact ready snapshot needed by the frozen reserve dispatcher. -/
+theorem expose_with_scope {s : Snap} {row binder : Nat}
+    (v : s.valid = true) (edge : ancestor s.matrix row binder s.active = true) :
+    ∃ e : Exposure, expose s row binder = some e ∧ e.ready.valid = true ∧
+      e.ready.matrix.length = e.ready.active+1 ∧ ScopeLinks s e.ready row ∧
+      topAt e.ready.matrix e.ready.active = some ⟨row,binder⟩ ∧
+      Path s.matrix e.word e.ready.matrix := by
+  have pv := prepare_valid v
+  have placed : s.active < s.matrix.length :=
+    of_decide_eq_true (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).2
+  have wid := prepared_width placed
+  obtain ⟨H,hp⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp pv).1).1).1
+  have rows := head_len_of_rect hp (by omega)
+  let Inv := fun t : Snap => FixedActiveInv s.prepare H row binder t ∧ ScopeLinks s t row
+  have p0 : FixedActiveInv s.prepare H row binder s.prepare :=
+    ⟨pv,rfl,wid,⟨H,hp,Nat.le_refl _⟩,
+      by change ancestor s.prepare.matrix row binder s.active = true; rw [prepare_ancestor v]; exact edge,
+      fun i _k ii => ⟨i,ii,rfl⟩⟩
+  have initial : Inv s.prepare := ⟨p0,scope_prepare v⟩
+  have B : PeelLaws row binder (alphabets s.prepare row) (FixedActiveInv s.prepare H row binder) :=
+    fixedActive_laws rows
+  have L : PeelLaws row binder (alphabets s.prepare row) Inv := by
+    refine ⟨fun t m => B.valid t m.1,fun t m => B.covered t m.1,fun t m => B.edge t m.1,?_⟩
+    intro t p m hp ne
+    have frame := B.peel t p m.1 hp ne
+    obtain ⟨h,r,_⟩ := m.1.shape
+    have lab := of_decide_eq_true (Bool.and_eq_true_iff.mp m.1.valid).2
+    have leR : row ≤ p.row := by
+      obtain ⟨q,hq,lr,_⟩ := topAt_of_ancestor m.1.edge
+      obtain rfl := Option.some.inj (hq.symm.trans hp)
+      exact lr
+    have between : ScopeLinks t (t.expandAt 2 t.active) row :=
+      scope_terminal_or_peel r m.1.width hp (by omega) leR lab
+    exact ⟨frame.expandedValid,frame.preparedValid,frame.physicalChange,frame.coveredNext,
+      frame.lexNext,⟨frame.stays,m.2.trans (between.trans (scope_prepare frame.expandedValid))⟩,
+      frame.localPath⟩
+  obtain ⟨e,ok,info,top,path⟩ := expose_path_success v initial L (prepare_path v)
+  exact ⟨e,ok,info.1.valid,info.1.width,info.2,top,path⟩
+
+private theorem reserve_changed {s : Snap} {p : Pivot} {count off : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p) :
+    s.matrix ≠ (reserveStage s p.binder count off).matrix := by
+  have h := call_copy_changes (g := off+2*count) last top
+  exact h
+
+/-- Caller supplies the structural all-tip lemma for the actual terminal
+precursor, not a returned proof, allocator result, or successful route. -/
+theorem reserve_certify_via_tips {s : Snap} {row b count floor limit : Nat}
+    (v : s.valid = true) (edge : ancestor s.matrix row b s.active = true)
+    (later : ∀ e : Exposure, expose s row b = some e →
+      e.ready.valid = true → e.ready.matrix.length = e.ready.active+1 →
+      topAt e.ready.matrix e.ready.active = some ⟨row,b⟩ → ScopeLinks s e.ready row →
+      TipTransport e.ready ⟨row,b⟩ (max floor limit+2*count+2)) :
+    ∃ c : {c : Cert // Accepted s (.reserve row b count floor limit) c},
+      certify s (.reserve row b count floor limit) = some c ∧
+      c.val.after.valid = true ∧ c.val.after.active+1 < c.val.after.matrix.length ∧
+      c.val.reserved = reserveSlots s b count (max floor limit) ∧
+      c.val.after.active = tip s b (max floor limit+count) := by
+  obtain ⟨e,ok,valid,last,scope,top,path⟩ := expose_with_scope v edge
+  obtain ⟨_,r⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp valid).1).1).1
+  have lab := of_decide_eq_true (Bool.and_eq_true_iff.mp valid).2
+  let off := max floor limit
+  let n := off+2*count+2
+  let w := reserveStage e.ready b count off
+  let slots := reserveSlots e.ready b count off
+  let c : Cert := ⟨w,e.word ++ [n],e.peels,slots,none⟩
+  have fit := reserve_candidate_fits r last top scope lab (later e ok valid last top scope)
+  have good : w.valid = true := reserve_stage_valid r last top lab
+  have bounds := reserve_slot_bounds (s := e.ready) (p := ⟨row,b⟩)
+    (floor := floor) (limit := limit) (count := count) (parent_spec (topAt_parent top)).1
+  have route : build s (.reserve row b count floor limit) = some c := by
+    change build s (.reserve row b count floor limit) = some c
+    simp only [build,ok]
+    change (require (w.valid && slots.all (fun i => e.ready.active ≤ i && floor ≤ i &&
+      limit ≤ i && i < w.active))).bind (fun _ => some c) = _
+    rw [good,bounds]
+    rfl
+  have tail : Path e.ready.matrix [n] w.matrix :=
+    .step (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp valid).1).1
+      (reserve_changed last top)
+      (.nil (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp good).1).1)
+  have acc : Accepted s (.reserve row b count floor limit) c :=
+    ⟨route,path.append tail,by simp [c],fit⟩
+  refine ⟨⟨c,acc⟩,by simp [certify,route,check_complete acc],
+    good,reserve_room last top,?_,?_⟩
+  · change slots = reserveSlots s b count off
+    simp [slots,reserveSlots,tip,scope.focus]
+  · change tip e.ready b (off+count) = tip s b (off+count)
+    simp [tip,scope.focus]
+
+theorem one_reserve_slot_edge {s : Snap} {row b floor limit slot tag : Nat} {c : Cert}
+    (ok : Accepted s (.reserve row b 1 floor limit) c)
+    (only : c.reserved = [slot]) (lt : tag < row) :
+    ancestor c.after.matrix tag slot c.after.active = true := by
+  have tr := ok.transport
+  simp only [fitsOp,Bool.and_eq_true_iff,List.all_eq_true] at tr
+  have t := tr.2 (slot,0) (by simp [only,List.zipIdx_cons])
+  exact t c.after.active (by simp) tag (List.mem_range.mpr lt)
+
+/-- One exact physical Save reserve and one exact write to its named
+slot. No returned authority or vacancy is invented. -/
+theorem save_certify_via_tips {s : Snap} {fuel b floor limit tag address : Nat}
+    (v : s.valid = true) (edge : ancestor s.matrix fuel b s.active = true) (tagLow : tag < fuel)
+    (later : ∀ e : Exposure, expose s fuel b = some e →
+      e.ready.valid = true → e.ready.matrix.length = e.ready.active+1 →
+      topAt e.ready.matrix e.ready.active = some ⟨fuel,b⟩ → ScopeLinks s e.ready fuel →
+      TipTransport e.ready ⟨fuel,b⟩ (max floor limit+4)) :
+    let slot := tip s b (max floor limit)
+    ∃ (reserve : {c : Cert // Accepted s (.reserve fuel b 1 floor limit) c})
+      (saved : {c : Cert // Accepted reserve.val.after (.install tag slot address) c}),
+      certify s (.reserve fuel b 1 floor limit) = some reserve ∧
+      reserve.val.reserved = [slot] ∧
+      certify reserve.val.after (.install tag slot address) = some saved ∧
+      saved.val.after = installResult reserve.val.after slot address ∧
+      floor ≤ slot ∧ limit ≤ slot := by
+  let slot := tip s b (max floor limit)
+  have bound := tip_at_least (j := max floor limit) (ancestor_gap edge).1
+  obtain ⟨reserve,rOk,v',room,list,_⟩ := reserve_certify_via_tips (count := 1) v edge
+    (by simpa using later)
+  have one : reserve.val.reserved = [slot] := by simpa [reserveSlots,slot] using list
+  obtain ⟨saved,sOk,out⟩ := install_certify_total (address := address) v' room
+    (one_reserve_slot_edge reserve.property one tagLow)
+  have f := Nat.le_max_left floor limit
+  have l := Nat.le_max_right floor limit
+  exact ⟨reserve,saved,rOk,one,sOk,out,by omega,by omega⟩
+
+
+def singleCopy (s : Snap) (p : Pivot) (base : List Nat) (j : Nat) : List Nat :=
+  base.zipIdx.map fun (x,k) =>
+    if k < p.row then x+j*(digit s.matrix s.active k-digit s.matrix p.binder k) else x
+
+theorem block_single {s : Snap} {p : Pivot} {col : List Nat}
+    (adjacent : p.binder+1=s.active) (atB : s.matrix[p.binder]? = some col) :
+    block s.matrix p.binder s.active = [col] := by
+  have len : s.active-p.binder = 1 := by omega
+  simp [block,len,List.take_one,List.head?_eq_getElem?,List.getElem?_drop,atB]
+
+theorem expand_single {s : Snap} {p : Pivot} {col : List Nat} {n : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p)
+    (adjacent : p.binder+1=s.active) (atB : s.matrix[p.binder]? = some col) :
+    expand s.matrix n = trim (s.matrix.take p.binder ++ (List.range (n+1)).map (singleCopy s p col)) := by
+  rw [expand_of_top last top,List.map_eq_flatMap]
+  have eq : copyRaw s.matrix p s.active = fun j => [singleCopy s p col j] := by
+    funext j
+    simp [copyRaw,block_single adjacent atB,List.zipIdx_cons,singleCopy]
+  rw [eq]
+
+theorem digit_single_copy {s : Snap} {p : Pivot} {n j k : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p)
+    (adjacent : p.binder+1=s.active) (fit : j≤n) :
+    digit (expand s.matrix n) (p.binder+j) k =
+      if k < p.row then digit s.matrix p.binder k+j*
+        (digit s.matrix s.active k-digit s.matrix p.binder k)
+      else digit s.matrix p.binder k := by
+  have b := (parent_spec (topAt_parent top)).1
+  let col := s.matrix[p.binder]'(by omega)
+  have atB : s.matrix[p.binder]? = some col := List.getElem?_eq_getElem _
+  have prefixLen : (s.matrix.take p.binder).length = p.binder := by
+    simp [List.length_take,Nat.min_eq_left (by omega : p.binder ≤ s.matrix.length)]
+  rw [expand_single last top adjacent atB,digit_trim]
+  unfold digit entry
+  rw [List.getElem?_append_right (by omega),prefixLen,Nat.add_sub_cancel_left,
+      List.getElem?_map,List.getElem?_range (by omega),atB]
+  change ((singleCopy s p col j)[k]?).getD 0 = _
+  rw [singleCopy,List.getElem?_map,List.getElem?_zipIdx]
+  cases hc : col[k]? with
+  | none =>
+    have hi : ¬k < p.row := by
+      intro lt
+      have actual := (parent_spec (topAt_parent top)).2
+      cases raw : entry s.matrix p.binder p.row with
+      | none =>
+        cases z : entry s.matrix s.active p.row <;> simp [entryLt,raw,z] at actual
+      | some a =>
+        unfold entry at raw
+        rw [atB] at raw
+        obtain ⟨_,_⟩ := List.getElem?_eq_some_iff.mp raw
+        have gone := List.getElem?_eq_none_iff.mp hc
+        omega
+    simp [hi,hc]
+  | some d =>
+    by_cases hi : k < p.row
+    · simp [hi,digit,entry,atB,hc]
+    · simp [hi,hc]
+
+theorem single_copy_step {s : Snap} {p : Pivot} {n j row h : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (adjacent : p.binder+1=s.active)
+    (fit : j<n) (below : row < p.row) :
+    parent (expand s.matrix n) row (p.binder+j+1) = some (p.binder+j) := by
+  let t := expand s.matrix n
+  have eq : s.matrix.length-1=s.active := by omega
+  have w := expand_width_of_pivot (n := n) (eq ▸ top)
+  rw [eq,show s.active-p.binder=1 by omega,Nat.mul_one] at w
+  obtain ⟨_,rt,_⟩ := rect_expand_of_top (n := n) r last top
+  have within : p.binder+j+1 < t.length := by change p.binder+j+1 < (expand s.matrix n).length; omega
+  have predInside : p.binder+j < t.length := by omega
+  have numerical {k : Nat} (low : k < p.row) :
+      entryLt t k (p.binder+j) (p.binder+j+1) = true := by
+    rw [entryLt_eq_digits rt predInside within,decide_eq_true_eq]
+    change digit (expand s.matrix n) (p.binder+j) k <
+      digit (expand s.matrix n) (p.binder+(j+1)) k
+    rw [digit_single_copy last top adjacent (by omega : j≤n),if_pos low,
+      digit_single_copy last top adjacent (by omega : j+1≤n),if_pos low]
+    have old := ancestor_lower_digit (k := k) (Nat.le_of_lt low)
+      (parent_is_ancestor (topAt_parent top))
+    rw [Nat.succ_mul]
+    omega
+  induction row with
+  | zero =>
+    rw [parent_candidate within]
+    simp only [greatestBelow,candidate,numerical below,if_true]
+  | succ k ih =>
+    rw [parent_candidate within]
+    have h0 : ancestor t k (p.binder+j) (p.binder+j+1) = true :=
+      parent_is_ancestor (ih (by omega))
+    simp only [greatestBelow,candidate,h0,numerical below,Bool.and_self,if_true]
+
+theorem single_copy_chain {s : Snap} {p : Pivot} {n i j row h : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (adjacent : p.binder+1=s.active)
+    (before : i<j) (fit : j≤n) (below : row<p.row) :
+    ancestor (expand s.matrix n) row (p.binder+i) (p.binder+j) = true := by
+  induction j with
+  | zero => omega
+  | succ j ih =>
+    have next := parent_is_ancestor (single_copy_step r last top adjacent (by omega : j<n) below)
+    by_cases eq : i=j
+    · subst i
+      exact next
+    · exact ancestor_join (ih (by omega) (by omega)) next
+
+
+private theorem parent_scan_cut {f g : Nat → Bool} {b z : Nat} (le : b≤z)
+    (inside : ∀ i, i<b → f i = g i)
+    (outside : ∀ i, b≤i → i<z → f i = false) :
+    greatestBelow f z = greatestBelow g b := by
+  induction z with
+  | zero =>
+    have eq : b=0 := by omega
+    subst b
+    rfl
+  | succ k ih =>
+    by_cases bk : b≤k
+    · rw [show greatestBelow f (k+1) = (if f k then some k else greatestBelow f k) from rfl,
+        outside k bk (by omega)]
+      exact ih bk (fun i bi ik => outside i bi (by omega))
+    · have eq : b=k+1 := by omega
+      subst b
+      have common : ∀ n, (∀ i, i<n → f i = g i) → greatestBelow f n = greatestBelow g n := by
+        intro n eq
+        induction n with
+        | zero => rfl
+        | succ n h =>
+          simp only [greatestBelow,eq n (by omega)]
+          split
+          · rfl
+          · exact h (fun i hi => eq i (by omega))
+      exact common _ inside
+
+theorem single_copy_old_prefix {s : Snap} {p : Pivot} {h n k i : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (pos : 0<n) :
+    ancestor (expand s.matrix n) k i p.binder = ancestor s.matrix k i p.binder := by
+  have before := (parent_spec (topAt_parent top)).1
+  exact congrArg (·.contains i) (ancestors_congr_lt (Nat.le_refl p.binder)
+    (fun j hj => call_parents_before (row := k) r last top pos (by omega : j<s.active))
+    (fun e => (parent_spec e).1) (fuel := p.binder))
+
+theorem single_copy_parent_high {s : Snap} {p : Pivot} {n j row h : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (adjacent : p.binder+1=s.active)
+    (positive : 0<n) (fit : j≤n) (high : p.row≤row) :
+    parent (expand s.matrix n) row (p.binder+j) = parent s.matrix row p.binder := by
+  let t := expand s.matrix n
+  have eq : s.matrix.length-1=s.active := by omega
+  have w := expand_width_of_pivot (n := n) (eq ▸ top)
+  rw [eq,show s.active-p.binder=1 by omega,Nat.mul_one] at w
+  obtain ⟨_,rt,_⟩ := rect_expand_of_top (n := n) r last top
+  have within : p.binder+j < t.length := by change p.binder+j < (expand s.matrix n).length; omega
+  have bOrig : p.binder < s.matrix.length := by omega
+  have sub : ∀ k, p.row≤k → (∀ d, k=d+1 → ∀ i, i<p.binder →
+      ancestor t d i (p.binder+j) = ancestor s.matrix d i p.binder) →
+      parent t k (p.binder+j) = parent s.matrix k p.binder := by
+    intro k ge low
+    have digitAt : digit t (p.binder+j) k = digit s.matrix p.binder k := by
+      simpa [t,show ¬k<p.row by omega] using digit_single_copy (k := k) last top adjacent fit
+    rw [parent_candidate within,parent_candidate bOrig]
+    apply parent_scan_cut (by omega)
+    · intro i ib
+      have iz : i < s.active := by omega
+      have comparison : entryLt t k i (p.binder+j) = entryLt s.matrix k i p.binder := by
+        rw [entryLt_eq_digits rt (by omega) within,entryLt_eq_digits r (by omega) bOrig,digitAt]
+        have earlier := (expand_first_copy_profile (n := n) last top positive (Nat.le_of_lt iz)).trans
+          (expand_two_digit_before (k := k) last top iz)
+        exact congrArg (fun d => decide (d<digit s.matrix p.binder k)) earlier
+      cases k with
+      | zero => exact comparison
+      | succ kk => simp only [candidate,comparison,low kk rfl i ib]
+    · intro i bi ij
+      have ini : i = p.binder+(i-p.binder) := by omega
+      have bound : i-p.binder≤n := by omega
+      have di : digit t i k = digit s.matrix p.binder k := by
+        rw [ini]
+        simpa [t,show ¬k<p.row by omega] using digit_single_copy (k := k) last top adjacent bound
+      have fail : entryLt t k i (p.binder+j) = false := by
+        rw [entryLt_eq_digits rt (by omega) within,di,digitAt]
+        simp
+      cases k with
+      | zero => exact fail
+      | succ _ => simp [candidate,fail]
+  have key : ∀ d, parent t (p.row+d) (p.binder+j) = parent s.matrix (p.row+d) p.binder := by
+    intro d
+    induction d with
+    | zero =>
+      apply sub p.row (Nat.le_refl _)
+      intro l el i ib
+      have lv : l < p.row := by omega
+      by_cases j0 : j=0
+      · subst j
+        exact single_copy_old_prefix r last top positive
+      have bend : ancestor t l p.binder (p.binder+j) = true := by
+        simpa [t] using single_copy_chain (i := 0) r last top adjacent (by omega : 0<j) fit lv
+      have oldB : ancestor t l i p.binder = ancestor s.matrix l i p.binder :=
+        single_copy_old_prefix r last top positive
+      rw [← oldB]
+      cases a : ancestor t l i (p.binder+j) <;> cases b : ancestor t l i p.binder <;> try rfl
+      · have hit := ancestor_join b bend
+        exact False.elim (Bool.false_ne_true (a.symm.trans hit))
+      · have hit := ancestor_between a bend ib
+        exact False.elim (Bool.false_ne_true (b.symm.trans hit))
+    | succ d ih =>
+      apply sub (p.row+(d+1)) (by omega)
+      intro l el i ib
+      have eq : l = p.row+d := by omega
+      subst l
+      exact (ancestor_rebase ih.symm (fun k hk =>
+        (call_parents_before r last top positive (by omega : k<s.active)).symm)).symm
+  simpa only [show p.row+(row-p.row)=row by omega] using key (row-p.row)
+
+/-- Full late-tip transport for the first nontrivial geometry class:
+a one-column bad block, arbitrary pivot row and arbitrary reserve batch. -/
+theorem single_block_tips {s : Snap} {p : Pivot} {n h : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (adjacent : p.binder+1=s.active) :
+    TipTransport s p n := by
+  have tipEq (j : Nat) : tip s p.binder j = p.binder+(j+1) := by
+    unfold tip
+    rw [show s.active-p.binder=1 by omega,Nat.mul_one]
+    omega
+  constructor
+  · intro i j before fit k low
+    rw [tipEq,tipEq]
+    exact single_copy_chain r last top adjacent (by omega) fit low
+  · intro j fit k i owned
+    rw [tipEq]
+    have pos : 0<n := by omega
+    by_cases low : k<p.row
+    · have atB := (single_copy_old_prefix (n := n) r last top pos).trans owned
+      have longer := single_copy_chain (i := 0) r last top adjacent (by omega : 0<j+1) fit low
+      have bend : ancestor (expand s.matrix n) k p.binder (p.binder+(j+1)) = true := by
+        simpa using longer
+      exact ancestor_join atB bend
+    · have rooted := single_copy_parent_high (j := j+1) r last top adjacent pos fit (by omega : p.row≤k)
+      have finalAnc := ancestor_rebase (i := i) rooted.symm (fun j hj =>
+        (call_parents_before (row := k) r last top pos (by omega : j<s.active)).symm)
+      exact finalAnc.symm.trans owned
+
+
+theorem ready_adjacent_tips {s : Snap} {row b n : Nat}
+    (adjacent : b+1=s.active) :
+    ∀ e : Exposure, e.ready.valid = true → e.ready.matrix.length = e.ready.active+1 →
+      topAt e.ready.matrix e.ready.active = some ⟨row,b⟩ → ScopeLinks s e.ready row →
+      TipTransport e.ready ⟨row,b⟩ n := by
+  intro e v last top links
+  obtain ⟨_,r⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1).1
+  exact single_block_tips r last top (adjacent.trans links.focus.symm)
+
+/-- Actual cold allocator coverage: one-column bad block, arbitrary
+prepared physical column and fuel row, arbitrary batch and floors. -/
+theorem reserve_certify_adjacent {s : Snap} {row b count floor limit : Nat}
+    (v : s.valid = true) (edge : ancestor s.matrix row b s.active = true)
+    (adjacent : b+1=s.active) :
+    ∃ c : {c : Cert // Accepted s (.reserve row b count floor limit) c},
+      certify s (.reserve row b count floor limit) = some c ∧
+      c.val.after.valid = true ∧ c.val.after.active+1 < c.val.after.matrix.length ∧
+      c.val.reserved = reserveSlots s b count (max floor limit) ∧
+      c.val.after.active = tip s b (max floor limit+count) :=
+  reserve_certify_via_tips v edge (fun e _ => ready_adjacent_tips adjacent e)
+
+theorem save_certify_adjacent {s : Snap} {fuel b floor limit tag address : Nat}
+    (v : s.valid = true) (edge : ancestor s.matrix fuel b s.active = true)
+    (tagLow : tag<fuel) (adjacent : b+1=s.active) :
+    let slot := tip s b (max floor limit)
+    ∃ (reserve : {c : Cert // Accepted s (.reserve fuel b 1 floor limit) c})
+      (saved : {c : Cert // Accepted reserve.val.after (.install tag slot address) c}),
+      certify s (.reserve fuel b 1 floor limit) = some reserve ∧
+      reserve.val.reserved = [slot] ∧
+      certify reserve.val.after (.install tag slot address) = some saved ∧
+      saved.val.after = installResult reserve.val.after slot address ∧
+      floor ≤ slot ∧ limit ≤ slot :=
+  save_certify_via_tips v edge tagLow (fun e _ => ready_adjacent_tips adjacent e)
+
+theorem installWrites {s : Snap} {b row address : Nat} {c : Cert}
+    (acc : Accepted s (.install row b address) c) :
+    c.after.labels[b]? = some address := by
+  have h := acc.transport
+  simp only [fitsOp,installKeeps,Bool.and_eq_true_iff,decide_eq_true_eq] at h
+  exact h.1.2
+
+/-- Finite nominal invariant needed for using the same allocator as Fresh.
+The actual earlier captures and existing declaration keys are supplied by
+the client. This does not recognize extensional sets or synthesize captures. -/
+structure NominalBounds (captures occupied : List Nat) (floor limit : Nat) : Prop where
+  earlier : ∀ i ∈ captures, i < floor
+  covered : ∀ i ∈ occupied, i < limit
+
+theorem fresh_certify_adjacent {s : Snap} {fuel b floor limit tag address : Nat}
+    {captures occupied : List Nat}
+    (v : s.valid = true) (edge : ancestor s.matrix fuel b s.active = true)
+    (tagLow : tag<fuel) (adjacent : b+1=s.active)
+    (nominal : NominalBounds captures occupied floor limit) :
+    let slot := tip s b (max floor limit)
+    ∃ (reserve : {c : Cert // Accepted s (.reserve fuel b 1 floor limit) c})
+      (fresh : {c : Cert // Accepted reserve.val.after (.install tag slot address) c}),
+      certify s (.reserve fuel b 1 floor limit) = some reserve ∧
+      reserve.val.reserved = [slot] ∧
+      certify reserve.val.after (.install tag slot address) = some fresh ∧
+      fresh.val.after.labels[slot]? = some address ∧
+      (∀ i ∈ captures, i<slot) ∧ slot ∉ occupied := by
+  obtain ⟨r,c,ok,issued,installed,_,floor',limit'⟩ :=
+    save_certify_adjacent (address := address) (floor := floor) (limit := limit) v edge tagLow adjacent
+  refine ⟨r,c,ok,issued,installed,installWrites c.property,?_,?_⟩
+  · exact fun i hi => Nat.lt_of_lt_of_le (nominal.earlier i hi) floor'
+  · intro m
+    have bad := nominal.covered _ m
+    omega
+
+
+/-- Checked consumption of the old fuel-chain tail. A reserve does not
+invent this chain; it preserves its earlier actual marks at all outputs. -/
+theorem reserveFuelOK_of_accepted {s : Snap} {row b count floor limit : Nat}
+    {c : Cert} {chain : List Nat}
+    (v : s.valid = true) (acc : Accepted s (.reserve row b count floor limit) c)
+    (last : chain.getLast? = some b) (old : validChain s row s.active chain = true) :
+    reserveFuelOK s row b chain c = true := by
+  obtain ⟨tail,split⟩ := List.getLast?_eq_some_iff.mp last
+  have decoded := old
+  simp only [validChain,Bool.and_eq_true_iff,List.all_eq_true] at decoded
+  obtain ⟨oldTip,oldPairs⟩ := decoded
+  have edge := oldTip b (by rw [split]; simp)
+  obtain ⟨p,top,below,_⟩ := topAt_of_ancestor edge
+  obtain ⟨h,r⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1).1
+  have nz : 0<s.matrix.length := by
+    have := of_decide_eq_true (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).2
+    omega
+  have size : row < rows s.matrix := by
+    have hb := parent_row_bounded r (topAt_parent top)
+    change row < (s.matrix.head?.map List.length |>.getD 0)
+    rw [head_len_of_rect r nz]
+    omega
+  have tr := acc.transport
+  simp only [fitsOp,Bool.and_eq_true_iff,List.all_eq_true,decide_eq_true_eq] at tr
+  have earlierCells := tr.1.1.1.1
+  simp only [keptPrefix,List.all_eq_true,Bool.and_eq_true_iff,decide_eq_true_eq,List.mem_range] at earlierCells
+  have scopes (j : Nat) (early : j < s.active) (i : Nat) :
+      ancestor s.matrix row i j = ancestor c.after.matrix row i j := by
+    exact congrArg (·.contains i) (ancestors_congr_lt (Nat.le_refl j)
+      (fun k hk => (earlierCells k (by omega)).2 row (by omega : row<max (rows s.matrix) (rows c.after.matrix)))
+      (fun eq => (parent_spec eq).1) (fuel := j))
+  have beforeB (i : Nat) (mem : i ∈ tail) : ancestor s.matrix row i b = true := by
+    obtain ⟨j,jb,atI⟩ := List.mem_iff_getElem.mp mem
+    have zip : (i,j) ∈ chain.zipIdx := by
+      rw [List.mk_mem_zipIdx_iff_getElem?,split,List.getElem?_append_left jb,
+        List.getElem?_eq_getElem jb,atI]
+    have atB : b ∈ chain.drop (j+1) := by
+      rw [split,List.drop_append,Nat.sub_eq_zero_of_le (by omega)]
+      simp
+    exact oldPairs (i,j) zip b atB
+  simp only [reserveFuelOK,last,decide_true,old,Bool.true_and,List.all_eq_true]
+  intro dst listed
+  have received := (tr.1.2 dst listed).2
+  simp only [capturedAt,List.all_eq_true,List.mem_range] at received
+  rw [split,List.dropLast_concat]
+  simp only [validChain,Bool.and_eq_true_iff,List.all_eq_true]
+  constructor
+  · intro i it
+    exact received row size i (List.contains_iff_mem.mp (beforeB i it))
+  · intro mark mz j mj
+    rcases mark with ⟨i,k⟩
+    have mz' : (i,k) ∈ chain.zipIdx := by
+      rw [split,List.zipIdx_append]
+      exact List.mem_append_left _ mz
+    have mj' : j ∈ chain.drop (k+1) := by
+      rw [split,List.drop_append]
+      exact List.mem_append_left _ mj
+    have earlier : j < s.active := (ancestor_gap (oldTip j (List.mem_of_mem_drop mj'))).1
+    exact (scopes j earlier i).symm.trans (oldPairs (i,k) mz' j mj')
+
+
+/-- Finite exact witness to both all-tip obligations. Its answer is
+independent of the reserve reply and checks no logical payload. -/
+def checkTips (s : Snap) (p : Pivot) (n : Nat) : Bool :=
+  let m := expand s.matrix n
+  (List.range n).all fun j =>
+    (List.range j).all (fun i =>
+      (List.range p.row).all (fun k => ancestor m k (tip s p.binder i) (tip s p.binder j))) &&
+    (List.range (rows s.matrix)).all (fun k =>
+      (ancestors (parent s.matrix k) p.binder p.binder).all (fun i =>
+        ancestor m k i (tip s p.binder j)))
+
+theorem checkTips_iff {s : Snap} {p : Pivot} {n : Nat} (v : s.valid = true) :
+    checkTips s p n = true ↔ TipTransport s p n := by
+  constructor
+  · intro ok
+    simp only [checkTips,List.all_eq_true,List.mem_range,Bool.and_eq_true_iff] at ok
+    refine ⟨fun i j before fit k low => (ok j (by omega)).1 i before k low,?_⟩
+    intro j fit k i owns
+    obtain ⟨h,r⟩ := rect_of_rectangular
+      (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1).1
+    have w : 0<s.matrix.length := by
+      have b := of_decide_eq_true (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).2
+      omega
+    have kSmall : k < rows s.matrix := by
+      obtain ⟨owned,hop⟩ := ancestors_head_exists (List.contains_iff_mem.mp owns)
+      have hi := parent_row_bounded r hop
+      change k < (s.matrix.head?.map List.length |>.getD 0)
+      rw [head_len_of_rect r w]
+      exact hi
+    exact (ok j (by omega)).2 k kSmall i (List.contains_iff_mem.mp owns)
+  · intro cert
+    simp only [checkTips,List.all_eq_true,List.mem_range,Bool.and_eq_true_iff]
+    intro j fit
+    exact ⟨fun i before k low => cert.chain i j before (by omega) k low,
+      fun k _ i mem => cert.capture j (by omega) k i (List.contains_iff_mem.mpr mem)⟩
+
+/-- A complete check for a concrete wider placement, not a global theorem
+that every wider placement has the tested cross-copy geometry. -/
+theorem save_certify_checked_tips {s : Snap} {e : Exposure}
+    {fuel b floor limit tag address : Nat}
+    (v : s.valid = true) (edge : ancestor s.matrix fuel b s.active = true) (tagLow : tag<fuel)
+    (ready : expose s fuel b = some e)
+    (tested : checkTips e.ready ⟨fuel,b⟩ (max floor limit+4) = true) :
+    let slot := tip s b (max floor limit)
+    ∃ (reserve : {c : Cert // Accepted s (.reserve fuel b 1 floor limit) c})
+      (saved : {c : Cert // Accepted reserve.val.after (.install tag slot address) c}),
+      certify s (.reserve fuel b 1 floor limit) = some reserve ∧
+      reserve.val.reserved = [slot] ∧
+      certify reserve.val.after (.install tag slot address) = some saved ∧
+      saved.val.after = installResult reserve.val.after slot address ∧
+      floor ≤ slot ∧ limit ≤ slot := by
+  apply save_certify_via_tips v edge tagLow
+  intro got matched vReady _ _ _
+  have eq := Option.some.inj (matched.symm.trans ready)
+  subst got
+  exact (checkTips_iff vReady).mp tested
+
+
+theorem install_preserves_chain {s : Snap} {markRow b address fuelRow : Nat}
+    {c : Cert} {chain : List Nat} (v : s.valid = true)
+    (acc : Accepted s (.install markRow b address) c)
+    (old : validChain s fuelRow s.active chain = true) :
+    validChain c.after fuelRow c.after.active chain = true := by
+  cases chain with
+  | nil => simp [validChain]
+  | cons f rest =>
+    simp only [validChain,Bool.and_eq_true_iff,List.all_eq_true] at old ⊢
+    have request := old.1 f (by simp)
+    obtain ⟨p,top,below,_⟩ := topAt_of_ancestor request
+    obtain ⟨h,r⟩ := rect_of_rectangular
+      (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1).1
+    have nz : 0<s.matrix.length := by
+      have hb := of_decide_eq_true (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).2
+      omega
+    have sz : fuelRow < rows s.matrix := by
+      have hb := parent_row_bounded r (topAt_parent top)
+      change fuelRow < (s.matrix.head?.map List.length |>.getD 0)
+      rw [head_len_of_rect r nz]
+      omega
+    have protects := acc.transport
+    simp only [fitsOp,installKeeps,Bool.and_eq_true_iff,decide_eq_true_eq,
+      List.all_eq_true,List.mem_range] at protects
+    have same : ∀ j, j≤s.active → ∀ i,
+        ancestor s.matrix fuelRow i j = ancestor c.after.matrix fuelRow i j := by
+      intro j hj i
+      exact congrArg (·.contains i) (ancestors_congr_lt (Nat.le_refl j)
+        (fun k hk => (protects.2 k (by omega)).2 fuelRow
+          (by omega : fuelRow < max (rows s.matrix) (rows c.after.matrix)))
+        (fun e => (parent_spec e).1) (fuel := j))
+    constructor
+    · intro i m
+      rw [protects.1.1.1,← same s.active (Nat.le_refl _) i]
+      exact old.1 i m
+    · intro entry m j pos
+      have hb := (ancestor_gap (old.1 j (List.mem_of_mem_drop pos))).1
+      rw [← same j (Nat.le_of_lt hb) entry.1]
+      exact old.2 entry m j pos
+
+/-- Authenticate the exact shortening of an actually supplied fuel chain
+across reserve and the following unchanged physical install. -/
+theorem save_shortens_fuel {s : Snap}
+    {row b floor limit tag slot address : Nat} {r c : Cert} {chain : List Nat}
+    (v : s.valid = true) (rv : r.after.valid = true)
+    (allocated : Accepted s (.reserve row b 1 floor limit) r)
+    (installed : Accepted r.after (.install tag slot address) c)
+    (usesIssuedSlot : r.reserved = [slot])
+    (last : chain.getLast? = some b) (old : validChain s row s.active chain = true) :
+    r.reserved = [slot] ∧ validChain c.after row c.after.active chain.dropLast = true := by
+  have shortened := reserveFuelOK_of_accepted v allocated last old
+  simp only [reserveFuelOK,last,decide_true,old,Bool.true_and,List.all_eq_true] at shortened
+  exact ⟨usesIssuedSlot,install_preserves_chain rv installed (shortened r.after.active (by simp))⟩
+
+
+theorem accepted_reserve_valid {s : Snap} {row b count floor limit : Nat} {c : Cert}
+    (acc : Accepted s (.reserve row b count floor limit) c) : c.after.valid = true := by
+  have route := acc.route
+  cases he : expose s row b with
+  | none => simp [build,he] at route
+  | some e =>
+    let off := max floor limit
+    let w := reserveStage e.ready b count off
+    let slots := reserveSlots e.ready b count off
+    have reduced : (require (w.valid && slots.all (fun i => e.ready.active ≤ i &&
+      floor ≤ i && limit ≤ i && i<w.active))).bind (fun _ =>
+        some ⟨w,e.word ++ [off+2*count+2],e.peels,slots,none⟩) = some c := by
+      simpa only [build,he] using! route
+    cases total : w.valid && slots.all (fun i => e.ready.active ≤ i && floor ≤ i &&
+      limit ≤ i && i<w.active) with
+    | false => simp [require,total] at reduced
+    | true =>
+      simp [require,total] at reduced
+      rw [← reduced]
+      exact (Bool.and_eq_true_iff.mp total).1
+
+
+end Z2LexicalBM4ReserveTransport
+
+
+/-! Exact finite interface to Hunter's proved cross-copy ancestry lemma.
+The public foundation dependency is pinned in the validation report.
+No GeneratedStrictDescent, global BM4 well-foundedness or semantic data. -/
+namespace Z2LexicalBM4WideReserve
+open YesMetaZFC
+open Z2LexicalBM4Shadow Z2LexicalBM4ShadowTotal Z2LexicalBM4PeelInvariant
+  Z2LexicalBM4CallTransport Z2LexicalBM4ReserveTransport
+
+theorem primary_greatest (n : Nat) (f : Nat → Bool) :
+    BMS.greatestBelow? n f = greatestBelow f n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [BMS.greatestBelow?,greatestBelow,ih]
+
+theorem primary_walk (f : Nat → Option Nat) (z n : Nat) :
+    BMS.ancestorChain f z n = ancestors f z n := by
+  induction n generalizing z with
+  | zero => rfl
+  | succ n ih =>
+    simp only [BMS.ancestorChain,ancestors]
+    split <;> simp_all
+
+private theorem primary_entry_lt (a : Matrix) (k i z : Nat) :
+    (match BMS.entry? a i k, BMS.entry? a z k with
+     | some left, some right => decide (left < right)
+     | _, _ => false) = entryLt a k i z := by
+  rw [entryLt]
+  have ei : BMS.entry? a i k = entry a i k := rfl
+  have ez : BMS.entry? a z k = entry a z k := rfl
+  rw [ei, ez]
+
+
+theorem primary_parent (a : Matrix) (row z : Nat) :
+    BMS.parent row a z = parent a row z := by
+  induction row generalizing z with
+  | zero =>
+    simp only [BMS.parent, parent, primary_greatest]
+    split
+    · apply congrArg (fun p => greatestBelow p z)
+      funext i
+      exact primary_entry_lt a 0 i z
+    · rfl
+  | succ row ih =>
+    simp only [BMS.parent, parent, primary_greatest, primary_walk]
+    have pf : BMS.parent row a = parent a row := funext ih
+    rw [pf]
+    split
+    · apply congrArg (fun p => greatestBelow p z)
+      funext i
+      exact congrArg (fun d : Bool => (ancestors (parent a row) z z).contains i && d)
+        (primary_entry_lt a (row + 1) i z)
+    · rfl
+
+theorem primary_ancestor (a : Matrix) (row b z : Nat) :
+    BMS.isAncestor a row b z = ancestor a row b z := by
+  have pf : BMS.parent row a = parent a row := funext (primary_parent a row)
+  simp [BMS.isAncestor,ancestor,primary_walk,pf]
+
+private theorem primary_support_hit {xs : List Nat} (pos : BMS.supportHeight xs ≠ 0) :
+    ∃ k x, xs[k]? = some x ∧ x ≠ 0 ∧ BMS.supportHeight xs = k+1 := by
+  induction xs with
+  | nil => contradiction
+  | cons x xs ih =>
+    by_cases hz : BMS.supportHeight xs = 0
+    · by_cases xz : x=0
+      · simp [BMS.supportHeight_cons_l,hz,xz] at pos
+      · exact ⟨0,x,rfl,xz,by simp [BMS.supportHeight_cons_l,hz,xz]⟩
+    · obtain ⟨k,v,atK,nz,ht⟩ := ih hz
+      exact ⟨k+1,v,atK,nz,by simp [BMS.supportHeight_cons_l,ht]⟩
+
+theorem primary_support (xs : List Nat) :
+    BMS.supportHeight xs = supportHeight xs := by
+  apply Nat.le_antisymm
+  · by_cases hz : BMS.supportHeight xs = 0
+    · omega
+    · obtain ⟨k,x,atK,nz,h⟩ := primary_support_hit hz
+      have lt := supportHeight_ge atK nz
+      omega
+  · by_cases hz : supportHeight xs = 0
+    · omega
+    · obtain ⟨x,k,atK,nz,h⟩ := supportHeight_hit hz
+      have lt := BMS.row_lt_supportHeight_of_getElem?_eq_some xs k x atK nz
+      omega
+
+theorem primary_height (a : Matrix) :
+    BMS.trimHeight a = height a := by
+  unfold BMS.trimHeight
+  change a.foldl (fun h col => max h (BMS.supportHeight col)) 0 =
+    a.foldl (fun h col => max h (supportHeight col)) 0
+  simp only [primary_support]
+
+theorem primary_trim (a : Matrix) :
+    BMS.trimZeroRows a = trim a := by
+  unfold BMS.trimZeroRows
+  rw [primary_height]
+  rfl
+
+def primary_valid (a : Matrix) (v : validMatrix a = true) : BMS.ValidArray :=
+  ⟨⟨a,(Bool.and_eq_true_iff.mp v).1⟩,
+    (primary_trim a).trans (of_decide_eq_true (Bool.and_eq_true_iff.mp v).2)⟩
+
+theorem primary_maximal {a : Matrix} {p : Pivot} {z : Nat}
+    (last : a.length=z+1) (top : topAt a z = some p) :
+    BMS.maximalParentRow a = some p.row := by
+  have final := topAt_parent top
+  obtain ⟨col,x,atZ,atRow⟩ := parent_row_exists final
+  unfold BMS.maximalParentRow
+  rw [last]
+  simp only [atZ,Option.map_some,Option.getD_some,primary_greatest,primary_parent]
+  cases h : greatestBelow (fun k => (parent a k z).isSome) col.length with
+  | none => simp [topAt,atZ,h] at top
+  | some k =>
+    cases b : parent a k z with
+    | none => simp [topAt,atZ,h,b] at top
+    | some b =>
+      simp [topAt,atZ,h,b] at top
+      cases top
+      rfl
+
+theorem primary_ascending (a : Matrix) (p : Pivot) (u k : Nat) :
+    BMS.ascending a p.row p.binder u k =
+      (decide (k<p.row) && (u == 0 || ancestor a k p.binder (p.binder+u))) := by
+  simp [BMS.ascending,primary_ancestor]
+
+theorem primary_copy {a : Matrix} {p : Pivot} {z h n : Nat}
+    (rect : Rect a h) (last : a.length=z+1) (top : topAt a z = some p) :
+    BMS.copyBlock a (BMS.slice a p.binder (z-p.binder)) p.row p.binder n
+      (a[z]?.getD []) = copyRaw a p z n := by
+  have bind := topAt_parent top
+  have earlier := (parent_spec bind).1
+  have limit := parent_row_bounded rect bind
+  let colZ := a[z]'(by omega)
+  let colB := a[p.binder]'(by omega)
+  have hitZ : a[z]? = some colZ := List.getElem?_eq_getElem _
+  have hitB : a[p.binder]? = some colB := List.getElem?_eq_getElem _
+  have lZ := rect colZ (List.getElem_mem (by omega))
+  have lB := rect colB (List.getElem_mem (by omega))
+  have head : (block a p.binder z).head? = some colB := by
+    simp [block,List.head?_eq_getElem?,List.getElem?_drop,Nat.sub_pos_of_lt earlier,hitB]
+  change BMS.copyBlock a (block a p.binder z) p.row p.binder n
+    (a[z]?.getD []) = copyRaw a p z n
+  unfold BMS.copyBlock copyRaw
+  simp only [head,hitZ,Option.getD_some,List.mapIdx_eq_zipIdx_map,primary_ascending]
+  apply List.map_congr_left
+  intro u _
+  rcases u with ⟨base,l⟩
+  apply List.map_congr_left
+  intro cell _
+  rcases cell with ⟨v,k⟩
+  by_cases low : k < p.row
+  · have kB : k<colB.length := by omega
+    have kZ : k<colZ.length := by omega
+    simp [List.getElem?_eq_getElem kB,List.getElem?_eq_getElem kZ,digit,entry,hitZ,hitB]
+  · simp [low]
+
+theorem primary_expand {a : Matrix} {p : Pivot} {z h n : Nat}
+    (rect : Rect a h) (last : a.length=z+1) (top : topAt a z = some p) :
+    BMS.expand a n = expand a n := by
+  rw [expand_of_top last top]
+  unfold BMS.expand BMS.expandRaw
+  simp only [primary_trim,last,primary_maximal last top,primary_parent,topAt_parent top,
+    primary_copy (n := _) rect last top]
+
+def contextAt {s : Snap} {p : Pivot} (v : s.valid = true)
+    (last : s.matrix.length=s.active+1) (top : topAt s.matrix s.active = some p) :
+    BMS.ExpansionContext (primary_valid s.matrix
+      (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1) :=
+  ⟨s.active,p.row,p.binder,last,primary_maximal last top,
+    (primary_parent s.matrix p.row s.active).trans (topAt_parent top)⟩
+
+/-- Exact primary Hunter previous→next boundary at an arbitrary local
+column, ported to the actual unmodified Shadow expansion and ancestor. -/
+theorem previous_to_next {s : Snap} {p : Pivot} {n k u : Nat}
+    (v : s.valid = true) (last : s.matrix.length=s.active+1)
+    (top : topAt s.matrix s.active = some p) (pos : 0<n)
+    (low : k<p.row) (localRoom : u<s.active-p.binder) :
+    ancestor s.matrix k (p.binder+u) s.active =
+      ancestor (expand s.matrix n) k (p.binder+(n-1)*(s.active-p.binder)+u)
+        (p.binder+n*(s.active-p.binder)) := by
+  let c := contextAt v last top
+  obtain ⟨h,r⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1).1
+  have h := c.previous_to_next_all_rows pos k low (localColumn := u) localRoom
+  change BMS.isAncestor s.matrix k (p.binder+u) s.active =
+    BMS.isAncestor (BMS.expand s.matrix n) k (p.binder+(n-1)*(s.active-p.binder)+u)
+      (p.binder+n*(s.active-p.binder)+0) at h
+  rw [primary_ancestor,primary_expand r last top,primary_ancestor,Nat.add_zero] at h
+  exact h
+
+theorem raw_entry_pos {s : Snap} {p : Pivot}
+    (before : p.binder<s.active) (i : Nat) :
+    tip s p.binder i = p.binder+(i+1)*(s.active-p.binder)+0 := by
+  unfold tip
+  rw [Nat.succ_mul,Nat.add_zero]
+  omega
+
+theorem first_copy_ancestor {s : Snap} {p : Pivot} {n i j k : Nat}
+    (v : s.valid = true) (last : s.matrix.length=s.active+1)
+    (top : topAt s.matrix s.active = some p) (before : i<j)
+    (fits : j+1≤n) (low : k<p.row) :
+    ancestor (expand s.matrix n) k (tip s p.binder i) (tip s p.binder j) = true := by
+  let c := contextAt v last top
+  obtain ⟨h,r⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1).1
+  have prior := (parent_spec (topAt_parent top)).1
+  have chain := c.first_copy_ancestor_of_lt fits (by omega : i+1<j+1) low
+  change BMS.isAncestor (BMS.expand s.matrix n) k
+    (p.binder+(i+1)*(s.active-p.binder)+0) (p.binder+(j+1)*(s.active-p.binder)+0) = true at chain
+  rw [primary_expand r last top,primary_ancestor,← raw_entry_pos prior i,← raw_entry_pos prior j] at chain
+  exact chain
+
+/-- All higher saved captures originate strictly before the original
+bad block. For the selected positive copy use the precise Hunter
+good-to-copy equation, then genuine prefix inclusion in the final copy. -/
+theorem later_capture {s : Snap} {p : Pivot} {n j k i : Nat}
+    (v : s.valid = true) (last : s.matrix.length=s.active+1)
+    (top : topAt s.matrix s.active = some p) (fit : j+1≤n)
+    (owns : ancestor s.matrix k i p.binder = true) :
+    ancestor (expand s.matrix n) k i (tip s p.binder j) = true := by
+  let c := contextAt v last top
+  obtain ⟨h,r⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1).1
+  have prior := (parent_spec (topAt_parent top)).1
+  have earlier := (ancestor_gap owns).1
+  have width : 0<s.active-p.binder := by omega
+  have oldSmall : ancestor (expand s.matrix (j+1)) k i p.binder = true :=
+    (single_copy_old_prefix r last top (by omega : 0<j+1)).trans owns
+  have sourceEdge : BMS.isAncestor ((primary_valid s.matrix
+      (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1).expand (j+1)).raw
+      k i (c.copyPosition 0 0) = true := by
+    rw [BMS.ValidArray.raw_expand,c.copyPosition_zero]
+    change BMS.isAncestor (BMS.expand s.matrix (j+1)) k i (p.binder+0) = true
+    rw [primary_expand r last top,primary_ancestor,Nat.add_zero]
+    exact oldSmall
+  have one := (c.lemma25_all (j+1) k).good_to_copy (goodColumn := i) (localColumn := 0) earlier width
+  have inCopy := one.symm.trans sourceEdge
+  have dstFits := c.copyPosition_lt_length (index := j+1) (localColumn := 0) (Nat.le_refl (j+1)) width
+  have whole := c.isAncestor_expand_of_ge_index fit dstFits inCopy
+  change BMS.isAncestor (BMS.expand s.matrix n) k i
+    (p.binder+(j+1)*(s.active-p.binder)+0) = true at whole
+  rw [primary_expand r last top,primary_ancestor,← raw_entry_pos prior j] at whole
+  exact whole
+
+/-- Full raw late-tip lemma, arbitrary width, from the exact primary
+arithmetic geometry. No generated reachability or conditional validator. -/
+theorem all_width_tips {s : Snap} {p : Pivot} {n : Nat}
+    (v : s.valid = true) (last : s.matrix.length=s.active+1)
+    (top : topAt s.matrix s.active = some p) : TipTransport s p n :=
+  ⟨fun _ _ before fit _ low => first_copy_ancestor v last top before fit low,
+    fun _ fit _ _ owns => later_capture v last top fit owns⟩
+
+theorem reserve_certify_wide {s : Snap} {row b count floor limit : Nat}
+    (v : s.valid = true) (edge : ancestor s.matrix row b s.active = true) :
+    ∃ c : {c : Cert // Accepted s (.reserve row b count floor limit) c},
+      certify s (.reserve row b count floor limit) = some c ∧
+      c.val.after.valid = true ∧ c.val.after.active+1 < c.val.after.matrix.length ∧
+      c.val.reserved = reserveSlots s b count (max floor limit) ∧
+      c.val.after.active = tip s b (max floor limit+count) :=
+  reserve_certify_via_tips v edge (fun _ _ valid last top _ => all_width_tips valid last top)
+
+theorem save_certify_wide {s : Snap} {fuel b floor limit tag address : Nat}
+    (v : s.valid = true) (edge : ancestor s.matrix fuel b s.active = true) (tagLow : tag<fuel) :
+    let slot := tip s b (max floor limit)
+    ∃ (reserve : {c : Cert // Accepted s (.reserve fuel b 1 floor limit) c})
+      (saved : {c : Cert // Accepted reserve.val.after (.install tag slot address) c}),
+      certify s (.reserve fuel b 1 floor limit) = some reserve ∧
+      reserve.val.reserved = [slot] ∧
+      certify reserve.val.after (.install tag slot address) = some saved ∧
+      saved.val.after = installResult reserve.val.after slot address ∧
+      floor ≤ slot ∧ limit ≤ slot :=
+  save_certify_via_tips v edge tagLow (fun _ _ valid last top _ => all_width_tips valid last top)
+
+theorem fresh_certify_wide {s : Snap} {fuel b floor limit tag address : Nat}
+    {captures occupied : List Nat}
+    (v : s.valid = true) (edge : ancestor s.matrix fuel b s.active = true)
+    (tagLow : tag<fuel) (nominal : NominalBounds captures occupied floor limit) :
+    let slot := tip s b (max floor limit)
+    ∃ (reserve : {c : Cert // Accepted s (.reserve fuel b 1 floor limit) c})
+      (fresh : {c : Cert // Accepted reserve.val.after (.install tag slot address) c}),
+      certify s (.reserve fuel b 1 floor limit) = some reserve ∧
+      reserve.val.reserved = [slot] ∧
+      certify reserve.val.after (.install tag slot address) = some fresh ∧
+      fresh.val.after.labels[slot]? = some address ∧
+      (∀ i ∈ captures, i<slot) ∧ slot ∉ occupied := by
+  obtain ⟨r,c,ok,issued,installed,_,floor',limit'⟩ :=
+    save_certify_wide (address := address) (floor := floor) (limit := limit) v edge tagLow
+  refine ⟨r,c,ok,issued,installed,installWrites c.property,?_,?_⟩
+  · exact fun i hi => Nat.lt_of_lt_of_le (nominal.earlier i hi) floor'
+  · intro m
+    have bad := nominal.covered _ m
+    omega
+
+
+end Z2LexicalBM4WideReserve
+
+
+/-! Exact physical Unpack with its original caller and complete finite
+directory transport. No recipe decoder, witness manufacture or global WF. -/
+namespace Z2LexicalBM4UnpackTransport
+open YesMetaZFC
+open Z2LexicalBM4Shadow Z2LexicalBM4ShadowTotal Z2LexicalBM4PeelInvariant
+  Z2LexicalBM4CallTransport Z2LexicalBM4ReserveTransport Z2LexicalBM4WideReserve
+
+def openingMove (s : Snap) (marker token : Nat) : Move :=
+  ⟨s.active,marker,token⟩
+
+theorem openingMove.before_pivot {s : Snap} {marker tok i : Nat} (h : i<marker) :
+    (openingMove s marker tok).copyCol i = i := by
+  simp [openingMove,Move.copyCol,h]
+
+theorem openingMove.in_block {s : Snap} {marker tok i : Nat} (h : marker≤i) :
+    (openingMove s marker tok).copyCol i = i+(s.active-marker) := by
+  simp [openingMove,Move.copyCol,Move.delta,show ¬i<marker by omega]
+
+theorem openingMove.head {s : Snap} {marker tok : Nat} (h : marker<s.active) :
+    (openingMove s marker tok).copyCol marker = s.active := by
+  rw [openingMove.in_block (Nat.le_refl _)]
+  omega
+
+theorem openingMove.position_one {s : Snap} {marker tok i : Nat} (h : marker≤i) :
+    (openingMove s marker tok).copyCol i = marker+1*(s.active-marker)+(i-marker) := by
+  rw [openingMove.in_block h,Nat.one_mul]
+  omega
+
+theorem openingMove.new_focus {s : Snap} {marker tok : Nat} (h : marker≤tok)
+    (mOld : marker≤s.active) :
+    (openingMove s marker tok).newActive = s.active+(tok-marker) := by
+  rw [Move.newActive]
+  change (openingMove s marker tok).copyCol tok = _
+  rw [openingMove.in_block h]
+  omega
+
+theorem opening_label {s : Snap} {p : Pivot} {n token i : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p)
+    (labels : s.labels.length = s.matrix.length)
+    (positive : 0<n) (before : i<s.active) :
+    (expandLabels s.matrix s.labels n)[(openingMove s p.binder token).copyCol i]? = s.labels[i]? := by
+  by_cases good : i<p.binder
+  · rw [openingMove.before_pivot good]
+    exact call_label_before last top labels before
+  · have bi : p.binder≤i := by omega
+    have bz := (parent_spec (topAt_parent top)).1
+    have eq : s.matrix.length-1=s.active := by omega
+    have zWidth : (s.labels.take s.active).length = s.active := by
+      simp [List.length_take,Nat.min_eq_left (by omega : s.active ≤ s.labels.length)]
+    have inBlock : i-p.binder < (block s.labels p.binder s.active).length := by
+      rw [length_block (by omega)]
+      omega
+    have nEq : n=(n-1)+1 := by omega
+    simp only [expandLabels,eq,top]
+    rw [List.replicate_succ,List.flatten_cons,← List.append_assoc,take_block (Nat.le_of_lt bz)]
+    have add : (openingMove s p.binder token).copyCol i = s.active+(i-p.binder) := by
+      rw [openingMove.in_block bi]
+      omega
+    rw [add,List.getElem?_append_right (by omega),zWidth,Nat.add_sub_cancel_left,nEq,
+      List.replicate_succ,List.flatten_cons,List.getElem?_append_left inBlock]
+    simp [block,List.getElem?_drop,show i-p.binder<s.active-p.binder by omega,
+      Nat.add_sub_of_le bi]
+
+private theorem prefix_ancestor_after {s : Snap} {p : Pivot} {k i j h n : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length=s.active+1)
+    (top : topAt s.matrix s.active = some p) (nPos : 0<n) (early : j<s.active) :
+    ancestor (expand s.matrix n) k i j = ancestor s.matrix k i j := by
+  exact congrArg (·.contains i) (ancestors_congr_lt (Nat.le_refl j)
+    (fun l hl => call_parents_before (row := k) r last top nPos (by omega : l<s.active))
+    (fun q => (parent_spec q).1) (fuel := j))
+
+/-- Exact moved ancestry for every old edge in the retained prefix.
+This is Hunter good-to-copy or inside-copy at 1, then native prefix
+inclusion into the actual longer terminal expansion. -/
+theorem opening_ancestor {s : Snap} {p : Pivot} {k i j n token : Nat}
+    (v : s.valid = true) (last : s.matrix.length=s.active+1)
+    (top : topAt s.matrix s.active = some p) (nPos : 0<n) (early : j<s.active)
+    (edge : ancestor s.matrix k i j = true) :
+    ancestor (expand s.matrix n) k ((openingMove s p.binder token).copyCol i)
+      ((openingMove s p.binder token).copyCol j) = true := by
+  obtain ⟨h,r⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1).1
+  have ij := (ancestor_gap edge).1
+  by_cases good : j<p.binder
+  · rw [openingMove.before_pivot good,openingMove.before_pivot (by omega : i<p.binder),
+      prefix_ancestor_after r last top nPos early]
+    exact edge
+  have bj : p.binder≤j := by omega
+  let c := contextAt v last top
+  have jLoc : j-p.binder < s.active-p.binder := by omega
+  have to0 : c.copyPosition 0 (j-p.binder) = j := by
+    rw [c.copyPosition_zero]
+    change p.binder+(j-p.binder)=j
+    omega
+  have to1 : c.copyPosition 1 (j-p.binder) = (openingMove s p.binder token).copyCol j :=
+    (openingMove.position_one bj).symm
+  have old1 := (prefix_ancestor_after (n := 1) r last top (by omega) early).trans edge
+  have oldPrimary : BMS.isAncestor ((primary_valid s.matrix
+      (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1).expand 1).raw k i
+      (c.copyPosition 0 (j-p.binder)) = true := by
+    rw [BMS.ValidArray.raw_expand,to0]
+    change BMS.isAncestor (BMS.expand s.matrix 1) k i j = true
+    rwa [primary_expand r last top,primary_ancestor]
+  have same : BMS.isAncestor ((primary_valid s.matrix
+      (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).1).expand 1).raw k
+      ((openingMove s p.binder token).copyCol i) (c.copyPosition 1 (j-p.binder)) = true := by
+    by_cases ig : i<p.binder
+    · have goodCopy := (c.lemma25_all 1 k).good_to_copy (goodColumn := i) (localColumn := j-p.binder) ig jLoc
+      rw [openingMove.before_pivot ig]
+      exact goodCopy.symm.trans oldPrimary
+    · have bi : p.binder≤i := by omega
+      have iLoc : i-p.binder < c.blockLength := by change i-p.binder<s.active-p.binder; omega
+      have ini : c.copyPosition 0 (i-p.binder) = i := by
+        rw [c.copyPosition_zero]
+        change p.binder+(i-p.binder)=i
+        omega
+      have outi : c.copyPosition 1 (i-p.binder) = (openingMove s p.binder token).copyCol i :=
+        (openingMove.position_one bi).symm
+      have within := (c.lemma25_all 1 k).inside_copy (leftLocal := i-p.binder)
+        (rightLocal := j-p.binder) iLoc jLoc
+      rw [ini,outi] at within
+      exact within.symm.trans oldPrimary
+  have room := c.copyPosition_lt_length (index := 1) (Nat.le_refl 1) jLoc
+  have final := c.isAncestor_expand_of_ge_index nPos room same
+  rw [to1,BMS.ValidArray.raw_expand] at final
+  change BMS.isAncestor (BMS.expand s.matrix n) k
+    ((openingMove s p.binder token).copyCol i) ((openingMove s p.binder token).copyCol j) = true at final
+  rwa [primary_expand r last top,primary_ancestor] at final
+
+/-- Physical caller remains original (never remapped with the payload).
+The old incoming proof is joined with the moved marker-to-token proof. -/
+theorem opening_incoming {s : Snap} {p : Pivot} {k i n token h : Nat}
+    (v : s.valid = true) (r : Rect s.matrix h) (last : s.matrix.length=s.active+1)
+    (top : topAt s.matrix s.active = some p) (nPos : 0<n)
+    (before : token<s.active) (registered : ancestor s.matrix p.row p.binder token = true)
+    (low : k<p.row) (edge : ancestor s.matrix k i s.active = true) :
+    ancestor (expand s.matrix n) k i (openingMove s p.binder token).newActive = true := by
+  have early := (parent_spec (topAt_parent top)).1
+  have q := opening_ancestor (n := n) (token := token) v last top nPos before
+    (ancestor_lower (Nat.le_of_lt low) registered)
+  rw [openingMove.head early] at q
+  exact ancestor_join ((call_ancestor_below r last top nPos low).trans edge) q
+
+structure OpenLinks (old after : Snap) (row : Nat) (m : Move) : Prop where
+  atToken : after.active = m.newActive
+  oldCursor : m.oldActive = old.active
+  oldLabels : ∀ i, i<old.active → old.labels[i]? = after.labels[i]?
+  oldParents : ∀ k i, i<old.active → parent old.matrix k i = parent after.matrix k i
+  movedLabels : ∀ i, i<old.active → old.labels[i]? = after.labels[m.copyCol i]?
+  movedEdges : ∀ k i j, j<old.active → ancestor old.matrix k i j = true →
+    ancestor after.matrix k (m.copyCol i) (m.copyCol j) = true
+  incoming : ∀ k i, k<row → ancestor old.matrix k i old.active = true →
+    ancestor after.matrix k i after.active = true
+
+theorem OpenLinks.kept {s t : Snap} {r : Nat} {m : Move} (h : OpenLinks s t r m) :
+    keptPrefix s t = true := by
+  simp only [keptPrefix,List.all_eq_true,Bool.and_eq_true_iff,decide_eq_true_eq,List.mem_range]
+  exact fun i hi => ⟨h.oldLabels i hi,fun k _ => h.oldParents k i hi⟩
+
+theorem OpenLinks.relocated {s t : Snap} {r : Nat} {m : Move} (h : OpenLinks s t r m) :
+    relocatedPrefix m s t = true := by
+  simp only [relocatedPrefix,List.all_eq_true,Bool.and_eq_true_iff,decide_eq_true_eq,List.mem_range]
+  exact fun j hj => ⟨h.movedLabels j hj,fun k _ i mem =>
+    h.movedEdges k i j hj (List.contains_iff_mem.mpr mem)⟩
+
+theorem OpenLinks.incoming_check {s t : Snap} {r : Nat} {m : Move} (h : OpenLinks s t r m) :
+    incomingBelow s t r t.active = true := by
+  simp only [incomingBelow,List.all_eq_true,List.mem_range]
+  exact fun k hk i mem => h.incoming k i (by omega) (List.contains_iff_mem.mpr mem)
+
+/-- The original caller is used at its old address. Its own transitive
+captured paths are retained, because all its earlier parent maps agree. -/
+theorem OpenLinks.original_caller {s t : Snap} {r k i : Nat} {m : Move}
+    (h : OpenLinks s t r m) (low : k<r) (old : ancestor s.matrix k i s.active = true) :
+    ancestor t.matrix k i t.active = true ∧ t.labels[i]? = s.labels[i]? ∧
+      ∀ q j, ancestor s.matrix q j i = ancestor t.matrix q j i := by
+  have early := (ancestor_gap old).1
+  refine ⟨h.incoming k i low old,(h.oldLabels i early).symm,?_⟩
+  intro q j
+  exact congrArg (·.contains j) (ancestors_congr_lt (Nat.le_refl i)
+    (fun k hk => h.oldParents q k (by omega)) (fun e => (parent_spec e).1) (fuel := i))
+
+
+/-- The moved payload is reached through the old token's own edge,
+not through the continued original caller. -/
+theorem OpenLinks.moved_payload {s t : Snap} {r k i : Nat} {m : Move}
+    (h : OpenLinks s t r m) (earlier : m.token<s.active)
+    (owns : ancestor s.matrix k i m.token = true) :
+    ancestor t.matrix k (m.copyCol i) t.active = true ∧
+      t.labels[m.copyCol i]? = s.labels[i]? := by
+  have hi := (ancestor_gap owns).1
+  refine ⟨?_,(h.movedLabels i (by omega)).symm⟩
+  rw [h.atToken,Move.newActive]
+  exact h.movedEdges k i m.token earlier owns
+
+/-- Frozen geometry result for a genuine returned token. Its focus is
+the same token's physical address in copy one, not a new selection. -/
+def openStage (s : Snap) (marker token grade : Nat) : Snap :=
+  s.expandAt (grade+3) (openingMove s marker token).newActive
+
+theorem opening_room {s : Snap} {p : Pivot} {token grade : Nat}
+    (last : s.matrix.length=s.active+1) (top : topAt s.matrix s.active = some p)
+    (before : token<s.active) (reg : ancestor s.matrix p.row p.binder token = true) :
+    (openStage s p.binder token grade).active + (grade+2) ≤
+      (openStage s p.binder token grade).matrix.length := by
+  have early := (parent_spec (topAt_parent top)).1
+  have ht := (ancestor_gap reg).1
+  have eq : s.matrix.length-1=s.active := by omega
+  have w := expand_width_of_pivot (n := grade+3) (eq ▸ top)
+  rw [eq] at w
+  rw [show grade+3+1=2+(grade+2) by omega,Nat.add_mul,Nat.succ_mul,Nat.one_mul] at w
+  have extra := Nat.mul_le_mul_left (grade+2) (by omega : 1≤s.active-p.binder)
+  rw [Nat.mul_one] at extra
+  change (openingMove s p.binder token).newActive+(grade+2) ≤ (expand s.matrix (grade+3)).length
+  rw [openingMove.new_focus (Nat.le_of_lt ht) (Nat.le_of_lt early)]
+  omega
+
+theorem opening_valid {s : Snap} {p : Pivot} {token grade h : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length=s.active+1) (top : topAt s.matrix s.active = some p)
+    (before : token<s.active) (reg : ancestor s.matrix p.row p.binder token = true)
+    (labels : s.labels.length=s.matrix.length) :
+    (openStage s p.binder token grade).valid = true := by
+  have w := opening_room (grade := grade) last top before reg
+  have inside : (openStage s p.binder token grade).active <
+      (openStage s p.binder token grade).matrix.length := by omega
+  simp only [Snap.valid,Bool.and_eq_true_iff,decide_eq_true_eq]
+  exact ⟨⟨expand_valid_of_top r last top,inside⟩,expandLabels_matches_width last top labels⟩
+
+theorem opening_links {start s : Snap} {p : Pivot} {token grade h : Nat}
+    (v : s.valid = true) (r : Rect s.matrix h) (last : s.matrix.length=s.active+1)
+    (top : topAt s.matrix s.active = some p)
+    (before : token<start.active) (scope : ScopeLinks start s p.row)
+    (registered : ancestor start.matrix p.row p.binder token = true)
+    (labels : s.labels.length=s.matrix.length) :
+    OpenLinks start (openStage s p.binder token grade) (p.row) (openingMove start p.binder token) := by
+  have within : token<s.active := by rwa [scope.focus]
+  have reg : ancestor s.matrix p.row p.binder token = true := by
+    exact List.contains_iff_mem.mpr (by
+      rw [← scope.earlier_anc (b := token) before]
+      exact List.contains_iff_mem.mp registered)
+  have same : openingMove s p.binder token = openingMove start p.binder token := by
+    simp [openingMove,scope.focus]
+  let t := openStage s p.binder token grade
+  let n := grade+3
+  have pos : 0<n := by unfold n; omega
+  have preserved := scope_terminal_or_peel r last top pos (Nat.le_refl p.row) labels
+  have old := scope.trans preserved
+  refine ⟨by change (openingMove s p.binder token).newActive = _; rw [same],rfl,?_,?_,?_,?_,?_⟩
+  · exact old.labels
+  · exact old.parents
+  · intro i hi
+    have hi' : i<s.active := by rwa [scope.focus]
+    rw [← same]
+    exact (scope.labels i hi).trans (opening_label last top labels pos hi').symm
+  · intro k i j hj owns
+    rw [← same]
+    have j' : j<s.active := by rwa [scope.focus]
+    have move := scope.earlier_anc (k := k) (fuel := j) hj
+    have newer : ancestor s.matrix k i j = true := List.contains_iff_mem.mpr (by
+      rw [← move]
+      exact List.contains_iff_mem.mp owns)
+    exact opening_ancestor v last top pos j' newer
+  · intro k i low oldEdge
+    exact opening_incoming v r last top pos within reg low
+      ((scope.incoming k i low).symm.trans oldEdge)
+
+theorem unpack_certify_wide {s : Snap} {row marker token grade : Nat}
+    (v : s.valid = true) (live : ancestor s.matrix row marker s.active = true)
+    (registered : ancestor s.matrix row marker token = true) (before : token<s.active) :
+    ∃ c : {c : Cert // Accepted s (.unpack row marker token grade) c},
+      certify s (.unpack row marker token grade) = some c ∧
+      c.val.move = some (openingMove s marker token) ∧
+      OpenLinks s c.val.after row (openingMove s marker token) ∧
+      c.val.after.valid = true ∧ c.val.after.active+(grade+2)≤c.val.after.matrix.length := by
+  obtain ⟨e,ex,valid,last,scope,top,path⟩ := expose_with_scope v live
+  obtain ⟨h,r⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp valid).1).1).1
+  have labels := of_decide_eq_true (Bool.and_eq_true_iff.mp valid).2
+  have within : token<e.ready.active := by rwa [scope.focus]
+  have reg : ancestor e.ready.matrix row marker token = true := List.contains_iff_mem.mpr (by
+    rw [← scope.earlier_anc before]
+    exact List.contains_iff_mem.mp registered)
+  have now : openingMove e.ready marker token = openingMove s marker token := by
+    simp [openingMove,scope.focus]
+  let u := openStage e.ready marker token grade
+  let c : Cert := ⟨u,e.word ++ [grade+3],e.peels,[],some (openingMove s marker token)⟩
+  have good : u.valid = true := opening_valid r last top within reg labels
+  have room : u.active+(grade+2)≤u.matrix.length := opening_room last top within reg
+  have links : OpenLinks s u row (openingMove s marker token) :=
+    opening_links valid r last top before scope registered labels
+  have route : build s (.unpack row marker token grade) = some c := by
+    simp only [build,require,v,registered,before,Bool.true_and,decide_true,if_true,ex]
+    change (require u.valid).bind
+        (fun _ => some ⟨u,e.word ++ [grade+3],e.peels,[],some (openingMove e.ready marker token)⟩) =
+      some c
+    simp [require,good,now,c]
+  have final : Path e.ready.matrix [grade+3] u.matrix :=
+    .step (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp valid).1).1
+      (call_copy_changes (g := grade+1) last top)
+      (.nil (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp good).1).1)
+  have fit : fitsOp s c (.unpack row marker token grade) = true := by
+    simp only [fitsOp,c]
+    simp only [openingMove, decide_true, Bool.true_and]
+    simp only [Bool.and_eq_true_iff]
+    exact ⟨⟨⟨decide_eq_true links.atToken.symm,links.kept⟩,links.incoming_check⟩,links.relocated⟩
+  have accepted : Accepted s (.unpack row marker token grade) c :=
+    ⟨route,path.append final,by simp [c],fit⟩
+  exact ⟨⟨c,accepted⟩,by simp [certify,route,check_complete accepted],rfl,links,good,room⟩
+
+
+def oldEntries (m : Move) (xs : List (Nat × α)) : List (Nat × α) :=
+  xs.filter (fun x => x.1<m.oldActive)
+
+def copiedEntries (m : Move) (rename : (Nat → Nat) → α → α)
+    (xs : List (Nat × α)) : List (Nat × α) :=
+  ((oldEntries m xs).filter (fun x => m.pivot ≤ x.1)).map
+    (fun (i,a) => (m.copyCol i, rename m.copyCol a))
+
+theorem copyDirectory_shape (m : Move) (rename : (Nat → Nat) → α → α)
+    (xs : List (Nat × α)) :
+    m.copyDirectory rename xs = oldEntries m xs ++ copiedEntries m rename xs := by
+  have lift : ∀ ys : List (Nat × α), (ys.filterMap (fun (i,a) =>
+      if m.pivot≤i then some (m.copyCol i,rename m.copyCol a) else none)) =
+      (ys.filter (fun q => m.pivot≤q.1)).map (fun (i,a) => (m.copyCol i,rename m.copyCol a)) := by
+    intro ys
+    induction ys with
+    | nil => rfl
+    | cons e rest ih =>
+      rcases e with ⟨i,a⟩
+      by_cases yes : m.pivot≤i <;> simp [yes, ih]
+  exact congrArg (oldEntries m xs ++ ·) (lift (oldEntries m xs))
+
+theorem copyCol_injective (m : Move) :
+    ∀ {i j : Nat}, m.copyCol i = m.copyCol j → i=j := by
+  intro i j eq
+  by_cases lt : i<j
+  · have impossible := m.copyCol_strict lt
+    omega
+  · by_cases gt : j<i
+    · have impossible := m.copyCol_strict gt
+      omega
+    · omega
+
+theorem copyBlock_bounds {m : Move} {i : Nat} (low : m.pivot≤i) (hi : i<m.oldActive) :
+    m.oldActive ≤ m.copyCol i ∧ m.copyCol i < m.oldActive+m.delta := by
+  unfold Move.copyCol Move.delta
+  simp [show ¬i<m.pivot by omega]
+  omega
+
+theorem copiedEntries_exact_mem {m : Move} {rename : (Nat → Nat) → α → α}
+    {xs : List (Nat × α)} {e : Nat × α} :
+    e ∈ copiedEntries m rename xs ↔
+      ∃ i a, (i,a) ∈ xs ∧ m.pivot≤i ∧ i<m.oldActive ∧
+        (m.copyCol i,rename m.copyCol a)=e := by
+  simp only [copiedEntries,oldEntries,List.mem_map,List.mem_filter,decide_eq_true_eq]
+  constructor
+  · rintro ⟨⟨i,a⟩,⟨⟨m,hi⟩,lo⟩,eq⟩
+    exact ⟨i,a,m,lo,hi,eq⟩
+  · rintro ⟨i,a,m,lo,hi,eq⟩
+    exact ⟨(i,a),⟨⟨m,hi⟩,lo⟩,eq⟩
+
+theorem originalEntry_kept {m : Move} {rename : (Nat → Nat) → α → α}
+    {xs : List (Nat × α)} {i : Nat} {a : α}
+    (mem : (i,a) ∈ xs) (hi : i<m.oldActive) :
+    (i,a) ∈ m.copyDirectory rename xs := by
+  rw [copyDirectory_shape]
+  apply List.mem_append_left
+  exact List.mem_filter.mpr ⟨mem,decide_eq_true hi⟩
+
+theorem copiedEntry_kept {m : Move} {rename : (Nat → Nat) → α → α}
+    {xs : List (Nat × α)} {i : Nat} {a : α}
+    (mem : (i,a) ∈ xs) (lo : m.pivot≤i) (hi : i<m.oldActive) :
+    (m.copyCol i, rename m.copyCol a) ∈ m.copyDirectory rename xs := by
+  rw [copyDirectory_shape]
+  exact List.mem_append_right _ (copiedEntries_exact_mem.mpr ⟨i,a,mem,lo,hi,rfl⟩)
+
+theorem copyDirectory_valid {m : Move} {rename : (Nat → Nat) → α → α}
+    {xs : List (Nat × α)} {limit : Nat} (dir : directoryValid xs limit = true) :
+    directoryValid (m.copyDirectory rename xs) (m.oldActive+m.delta) = true := by
+  have no : (xs.map Prod.fst).Nodup := of_decide_eq_true (Bool.and_eq_true_iff.mp dir).1
+  have oldNo : ((oldEntries m xs).map Prod.fst).Nodup :=
+    no.sublist (List.filter_sublist.map _)
+  have copyNo : ((copiedEntries m rename xs).map Prod.fst).Nodup := by
+    have nod : (((oldEntries m xs).filter (fun x => m.pivot≤x.1)).map Prod.fst).Nodup :=
+      oldNo.sublist (List.filter_sublist.map _)
+    simp only [copiedEntries,List.map_map,Function.comp_def,List.nodup_iff_pairwise_ne,List.pairwise_map] at nod ⊢
+    exact nod.imp (fun eq mov => eq (copyCol_injective m mov))
+  have allNo : ((m.copyDirectory rename xs).map Prod.fst).Nodup := by
+    rw [copyDirectory_shape,List.map_append,List.nodup_append]
+    refine ⟨oldNo,copyNo,?_⟩
+    intro a hA b hB
+    obtain ⟨entry,eA,ha⟩ := List.mem_map.mp hA
+    obtain ⟨other,eB,hb⟩ := List.mem_map.mp hB
+    obtain ⟨i,val,_,low,early,eq⟩ := copiedEntries_exact_mem.mp eB
+    have aBelow : a<m.oldActive := by
+      rw [← ha]
+      exact of_decide_eq_true (List.mem_filter.mp eA).2
+    have bAbove : m.oldActive≤b := by
+      rw [← hb,← eq]
+      exact (copyBlock_bounds low early).1
+    omega
+  apply Bool.and_eq_true_iff.mpr
+  refine ⟨decide_eq_true allNo,List.all_eq_true.mpr ?_⟩
+  intro e mE
+  rw [copyDirectory_shape,List.mem_append] at mE
+  rcases mE with old | moved
+  · have lt : e.1<m.oldActive := of_decide_eq_true (List.mem_filter.mp old).2
+    exact decide_eq_true (by omega)
+  · obtain ⟨i,a,_,low,early,eq⟩ := copiedEntries_exact_mem.mp moved
+    rw [← eq]
+    exact decide_eq_true (copyBlock_bounds low early).2
+
+/-- Successful checked directory relocation with *all* dormant copied
+entries. Directory validity does not use only the currently active prefix
+of the new matrix; it is bounded by the entire first copied slab. -/
+theorem copyDirectoryChecked_total {m : Move} {rename : (Nat → Nat) → α → α}
+    {xs : List (Nat × α)} {limit : Nat} (dir : directoryValid xs limit = true)
+    (markerBeforeToken : m.pivot<m.token) (tokenBeforeActive : m.token<m.oldActive) :
+    m.copyDirectoryChecked rename xs limit = some (m.copyDirectory rename xs) := by
+  simp [Move.copyDirectoryChecked,require,dir,markerBeforeToken,tokenBeforeActive,
+    copyDirectory_valid dir]
+
+theorem copyDirectory_captures_earlier {m : Move} {rename : (Nat → Nat) → α → α}
+    {xs : List (Nat × α)} {captures : α → List Nat}
+    (old : ∀ i a, (i,a) ∈ xs → ∀ j ∈ captures a, j<i)
+    (covariant : ∀ a, captures (rename m.copyCol a) = (captures a).map m.copyCol) :
+    ∀ i a, (i,a) ∈ m.copyDirectory rename xs → ∀ j ∈ captures a, j<i := by
+  intro i a mem j cap
+  rw [copyDirectory_shape,List.mem_append] at mem
+  rcases mem with kept | moved
+  · exact old i a (List.mem_filter.mp kept).1 j cap
+  · obtain ⟨ii,aa,ancestor,_,_,eq⟩ := copiedEntries_exact_mem.mp moved
+    cases eq
+    rw [covariant] at cap
+    obtain ⟨a0,actual,rfl⟩ := List.mem_map.mp cap
+    exact m.copyCol_strict (old ii aa ancestor a0 actual)
+
+/-- For a moved capture whose exact old declaration was supplied, the new
+directory contains the corresponding exact declaration. Captures before
+the marker use the retained original entry, not an invented alias. -/
+theorem relocated_capture_entry {m : Move} {rename : (Nat → Nat) → α → α}
+    {xs : List (Nat × α)} {i : Nat} {a : α}
+    (old : (i,a) ∈ xs) (hi : i<m.oldActive) :
+    (m.copyCol i,if i<m.pivot then a else rename m.copyCol a) ∈ m.copyDirectory rename xs := by
+  by_cases good : i<m.pivot
+  · simp [Move.copyCol,good,originalEntry_kept (rename := rename) old hi]
+  · simp [good,copiedEntry_kept (rename := rename) old (by omega : m.pivot≤i) hi]
+
+
+
+/-- Every declaration in the retained+copied slab has a physical column.
+The bound includes declarations dormant beyond the new token cursor. -/
+theorem OpenLinks.directory_room {s t : Snap} {r : Nat} {m : Move}
+    (links : OpenLinks s t r m) (old : s.valid = true) (fresh : t.valid = true)
+    (before : m.pivot<m.oldActive) : m.oldActive+m.delta≤t.matrix.length := by
+  have ls : s.labels.length=s.matrix.length :=
+    of_decide_eq_true (Bool.and_eq_true_iff.mp old).2
+  have lt : t.labels.length=t.matrix.length :=
+    of_decide_eq_true (Bool.and_eq_true_iff.mp fresh).2
+  have inside : s.active<s.matrix.length :=
+    of_decide_eq_true (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp old).1).2
+  let i := m.oldActive-1
+  have hi : i<s.active := by unfold i; rw [← links.oldCursor]; omega
+  have ilo : m.pivot≤i := by unfold i; omega
+  have lookup := links.movedLabels i hi
+  have key : m.copyCol i = i+m.delta := by
+    simp [Move.copyCol,show ¬i<m.pivot by omega]
+  have labelI : i<s.labels.length := by omega
+  rw [List.getElem?_eq_getElem labelI] at lookup
+  obtain ⟨record, _⟩ := List.getElem?_eq_some_iff.mp lookup.symm
+  have physical : m.copyCol i<t.matrix.length := lt ▸ record
+  rw [key] at physical
+  dsimp [i] at physical
+  omega
+
+/-- Operational Unpack result deliberately keeps distinct caller and data
+roles. The client supplies the checked recipe transport plus finite exact
+declaration table; the result includes every inherited dormant copy. -/
+theorem unpack_and_directory {s : Snap} {row marker token grade limit : Nat}
+    {xs : List (Nat × α)} {rename : (Nat → Nat) → α → α} {captures : α → List Nat}
+    (v : s.valid = true) (live : ancestor s.matrix row marker s.active = true)
+    (registered : ancestor s.matrix row marker token = true) (before : token<s.active)
+    (dir : directoryValid xs limit = true)
+    (earlier : ∀ i a, (i,a) ∈ xs → ∀ j ∈ captures a, j<i)
+    (renameKeeps : ∀ a, captures (rename (openingMove s marker token).copyCol a) =
+      (captures a).map (openingMove s marker token).copyCol) :
+    let m := openingMove s marker token
+    ∃ (c : {c : Cert // Accepted s (.unpack row marker token grade) c}) (ys : List (Nat × α)),
+      certify s (.unpack row marker token grade) = some c ∧ c.val.move = some m ∧
+      OpenLinks s c.val.after row m ∧ c.val.after.valid = true ∧
+      c.val.after.active+(grade+2)≤c.val.after.matrix.length ∧
+      m.copyDirectoryChecked rename xs limit = some ys ∧
+      ys = oldEntries m xs ++ copiedEntries m rename xs ∧
+      directoryValid ys (m.oldActive+m.delta) = true ∧
+      m.oldActive+m.delta≤c.val.after.matrix.length ∧
+      (∀ i a, (i,a) ∈ ys → ∀ j ∈ captures a, j<i) := by
+  obtain ⟨c,run,exactMove,links,ok,room⟩ := unpack_certify_wide (grade := grade) v live registered before
+  let m := openingMove s marker token
+  have markToken : m.pivot<m.token := (ancestor_gap registered).1
+  have tokenOld : m.token<m.oldActive := before
+  exact ⟨c,m.copyDirectory rename xs,run,exactMove,links,ok,room,
+    copyDirectoryChecked_total dir markToken tokenOld,copyDirectory_shape m rename xs,
+    copyDirectory_valid dir,links.directory_room v ok (Nat.lt_trans markToken tokenOld),
+    copyDirectory_captures_earlier earlier renameKeeps⟩
+
+theorem unpack_remains_generated {s : Snap} {height row marker token grade : Nat}
+    (prior : FromSeed height s.matrix)
+    (v : s.valid = true) (live : ancestor s.matrix row marker s.active = true)
+    (registered : ancestor s.matrix row marker token = true) (before : token<s.active) :
+    ∃ c : {c : Cert // Accepted s (.unpack row marker token grade) c},
+      certify s (.unpack row marker token grade) = some c ∧
+      FromSeed height c.val.after.matrix ∧
+      OpenLinks s c.val.after row (openingMove s marker token) := by
+  obtain ⟨c,run,_,links,_,_⟩ := unpack_certify_wide (grade := grade) v live registered before
+  exact ⟨c,run,c.property.fromSeed prior,links⟩
+
+
+end Z2LexicalBM4UnpackTransport
+
+

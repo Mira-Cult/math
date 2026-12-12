@@ -1,0 +1,1087 @@
+/-! Unified `PreInv` invariant for Passes 0–5 of the closed-Book compiler and
+exact preservation of `expectedLinks`, `links`, `origin`, `scope`, `frame`,
+`grade`, `site`, `sealedEntry`, and pending-leaf metadata under `retained`
+relocation. -/
+
+namespace Z2LexicalClosedBookRetain
+
+open Z2Source
+open Z2LexicalClosedBookRelocate
+open Z2LexicalClosedBookCoverage (Link atSource origin scope frame site sealedEntry
+  family exactOrigin matchesAuthor expectedLinks coreLinks compLinks logicalLinks
+  quantLinks indLinks view)
+
+abbrev CovRow := Z2LexicalClosedBookEmitInd.MixedRow
+abbrev Wire := Z2LexicalClosedBookCoverage.Wire
+abbrev Leaf := Z2LexicalClosedBookCoverage.Leaf
+
+def liftCore (r : Z2LexicalClosedBookEmitCore.Row) : CovRow :=
+  .previous (.previous (.previous (.original r)))
+
+def liftComp (r : Z2LexicalClosedBookEmitComp.MixedRow) : CovRow :=
+  .previous (.previous (.previous r))
+
+def liftLogical (r : Z2LexicalClosedBookEmitLogical.MixedRow) : CovRow :=
+  .previous (.previous r)
+
+def liftQuant (r : Z2LexicalClosedBookEmitQuant.MixedRow) : CovRow :=
+  .previous r
+
+def relocLink (f : Nat → Nat) (e : Link) : Link :=
+  { e with pc := f e.pc }
+
+/-- Core pending-leaf metadata preserved across passes until its family's emitter runs. -/
+def PendingMeta (w : Wire) (allowed : Leaf → Bool) (c : Z2LexicalClosedBookEmitCore.Row) : Prop :=
+  ∃ l goal,
+    allowed l = true ∧
+    atSource w ⟨0, 0⟩ c.origin.path = some (c.origin.depth, .ax l) ∧
+    c.head = .pendingLeaf l (Z2LexicalSignedBook.emit c.origin.depth c.origin.path l) ∧
+    c.frame = [.kont goal] ∧
+    (Z2LexicalHilbertIngress.Proof.ax l).infer c.origin.depth = some goal ∧
+    max (Z2LexicalSignedBook.rank goal + 1)
+      (((Z2LexicalSignedBook.emit c.origin.depth c.origin.path l).map (·.cap)).getD 0) ≤ c.grade
+
+/-- Non-pending row validity inside a contiguous-PC list `rs : List CovRow`. -/
+def ActiveRowOK (w : Wire) (rs : List CovRow) (r : CovRow) : Prop :=
+  r.residual = false ∧
+  exactOrigin w r = true ∧
+  ∃ es, expectedLinks r = some es ∧ es.map Link.pc = r.links ∧
+    ∀ e ∈ es, r.pc < e.pc ∧ e.pc < rs.length ∧ (rs[e.pc]?).any e.matches = true
+
+/-- Unified invariant for Passes 0–5 (lifted into `CovRow`). -/
+structure PreInv (w : Wire) (allowed : Leaf → Bool) (rs : List CovRow) : Prop where
+  nonempty : rs.isEmpty = false
+  pcs : rs.map Z2LexicalClosedBookEmitInd.MixedRow.pc = List.range rs.length
+  covers : ∀ trail d' sub, atSource w ⟨0, 0⟩ trail = some (d', sub) →
+    ∃ r ∈ rs, (origin r).path = trail
+  pendingUnique : ∀ r₁ r₂,
+    liftCore r₁ ∈ rs → liftCore r₂ ∈ rs →
+    r₁.phase = .pending → r₂.phase = .pending →
+    r₁.origin.path = r₂.origin.path → r₁.pc = r₂.pc
+  rowsOK : ∀ r ∈ rs,
+    match r with
+    | .previous (.previous (.previous (.original c))) =>
+      if c.phase = .pending then PendingMeta w allowed c else ActiveRowOK w rs r
+    | _ => ActiveRowOK w rs r
+
+theorem PreInv.links_lt {w : Wire} {allowed : Leaf → Bool} {rs : List CovRow}
+    (h : PreInv w allowed rs) {r : CovRow} (hr : r ∈ rs) :
+    ∀ q ∈ r.links, q < rs.length := by
+  have hrow := h.rowsOK r hr
+  cases r with
+  | induction q =>
+    obtain ⟨_, _, es, _, hmap, hall⟩ := hrow
+    intro k hk; rw [← hmap] at hk
+    obtain ⟨e, he, rfl⟩ := List.mem_map.mp hk
+    exact (hall e he).2.1
+  | previous r =>
+    cases r with
+    | quantified q =>
+      obtain ⟨_, _, es, _, hmap, hall⟩ := hrow
+      intro k hk; rw [← hmap] at hk
+      obtain ⟨e, he, rfl⟩ := List.mem_map.mp hk
+      exact (hall e he).2.1
+    | previous r =>
+      cases r with
+      | logical q =>
+        obtain ⟨_, _, es, _, hmap, hall⟩ := hrow
+        intro k hk; rw [← hmap] at hk
+        obtain ⟨e, he, rfl⟩ := List.mem_map.mp hk
+        exact (hall e he).2.1
+      | previous r =>
+        cases r with
+        | comprehension q =>
+          obtain ⟨_, _, es, _, hmap, hall⟩ := hrow
+          intro k hk; rw [← hmap] at hk
+          obtain ⟨e, he, rfl⟩ := List.mem_map.mp hk
+          exact (hall e he).2.1
+        | original c =>
+          dsimp only at hrow
+          split at hrow
+          · obtain ⟨l, goal, _, _, hhead, _, _, _⟩ := hrow
+            intro k hk
+            simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+              Z2LexicalClosedBookEmitQuant.MixedRow.links,
+              Z2LexicalClosedBookEmitLogical.MixedRow.links,
+              Z2LexicalClosedBookEmitComp.MixedRow.links, hhead] at hk
+          · obtain ⟨_, _, es, _, hmap, hall⟩ := hrow
+            intro k hk; rw [← hmap] at hk
+            obtain ⟨e, he, rfl⟩ := List.mem_map.mp hk
+            exact (hall e he).2.1
+
+/-- Shared contract for a relocated row `r'` produced from `r` via `f`. -/
+structure RelocRow (f : Nat → Nat) (r r' : CovRow) : Prop where
+  pc_eq : r'.pc = f r.pc
+  links_eq : r'.links = r.links.map f
+  origin_eq : origin r' = origin r
+  scope_eq : scope r' = scope r
+  frame_eq : frame r' = frame r
+  grade_eq : Z2LexicalClosedBookCoverage.grade r' = Z2LexicalClosedBookCoverage.grade r
+  site_eq : site r' = site r
+  sealed_eq : sealedEntry r' = sealedEntry r
+  family_eq : family r' = family r
+  residual_eq : r'.residual = r.residual
+  expected_eq : expectedLinks r' = (expectedLinks r).map (List.map (relocLink f))
+  pending_eq : ∀ c, r = liftCore c →
+    ∃ c', r' = liftCore c' ∧
+      c'.pc = f c.pc ∧ c'.origin = c.origin ∧ c'.phase = c.phase ∧
+      c'.frame = c.frame ∧ c'.grade = c.grade ∧
+      (c.phase = .pending → c'.head = c.head)
+  pending_back : ∀ c', r' = liftCore c' →
+    ∃ c, r = liftCore c ∧
+      c'.pc = f c.pc ∧ c'.origin = c.origin ∧ c'.phase = c.phase ∧
+      c'.frame = c.frame ∧ c'.grade = c.grade ∧
+      (c'.phase = .pending → c'.head = c.head)
+
+theorem RelocRow.matches_iff {f : Nat → Nat} {r r' : CovRow} (h : RelocRow f r r') (e : Link) :
+    (relocLink f e).matches r' = true ↔
+      (f r.pc == f e.pc) = true ∧
+      ((decide (scope r = e.scope) || (sealedEntry r && (e.scope == e.origin.depth))) &&
+        decide (origin r = e.origin ∧ frame r = e.frame ∧
+          Z2LexicalClosedBookCoverage.grade r = e.grade) &&
+        e.codeSite.all (fun expected => site r == some expected)) = true := by
+  simp only [Link.matches, relocLink, h.pc_eq, h.scope_eq, h.sealed_eq,
+    h.origin_eq, h.frame_eq, h.grade_eq, h.site_eq, Bool.and_eq_true]
+  exact ⟨fun ⟨⟨⟨a, b⟩, c⟩, d⟩ => ⟨a, ⟨b, c⟩, d⟩, fun ⟨a, ⟨b, c⟩, d⟩ => ⟨⟨⟨a, b⟩, c⟩, d⟩⟩
+
+theorem RelocRow.matches_of_matches {f : Nat → Nat} {r r' : CovRow} (h : RelocRow f r r')
+    {e : Link} (hm : e.matches r = true) :
+    (relocLink f e).matches r' = true := by
+  rw [h.matches_iff]
+  simp only [Link.matches, Bool.and_eq_true, beq_iff_eq] at hm
+  exact ⟨by rw [beq_iff_eq, hm.1.1.1], by simp [hm.1.1.2, hm.1.2, hm.2]⟩
+
+theorem RelocRow.exactOrigin_eq {f : Nat → Nat} {r r' : CovRow} (h : RelocRow f r r') (w : Wire) :
+    exactOrigin w r' = exactOrigin w r := by
+  simp [exactOrigin, h.origin_eq, h.family_eq]
+
+/-- Relocation of `EmitComp`'s retained CoreRow (via `relocateHead`). -/
+theorem comp_retained_reloc {rows : List Z2LexicalClosedBookEmitCore.Row} (f : Nat → Nat)
+    (hrel : ∀ i, Z2LexicalClosedBookEmitComp.relocate rows i = f i)
+    (c : Z2LexicalClosedBookEmitCore.Row)
+    (hpending : c.phase = .pending → ∀ t saved caps formal body after,
+      c.head ≠ .save t saved caps formal body after) :
+    RelocRow f (liftCore c)
+      (liftCore {c with pc := f c.pc, head := Z2LexicalClosedBookEmitComp.relocateHead rows c.head}) := by
+  cases hh : c.head with
+  | save t saved caps formal body after =>
+    simp only [Z2LexicalClosedBookEmitComp.relocateHead, hrel]
+    refine ⟨rfl, by simp [liftCore, Z2LexicalClosedBookEmitInd.MixedRow.links,
+        Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+        Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+      rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_, ?_⟩
+    · simp only [liftCore, expectedLinks, coreLinks, hh]
+      cases Z2LexicalClosedBookCoverage.selectPorts c.frame caps <;> simp
+      cases Z2LexicalClosedBookCoverage.properInputs t <;> simp
+      cases Z2LexicalClosedBookCoverage.selectPorts (t :: c.frame) after.slots <;>
+        simp [relocLink]
+    · intro c0 hc0; cases hc0
+      exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, fun hp => False.elim (hpending hp _ _ _ _ _ _ hh)⟩
+    · intro c0 hc0; cases hc0
+      exact ⟨c, rfl, rfl, rfl, rfl, rfl, rfl, fun hp => False.elim (hpending hp _ _ _ _ _ _ hh)⟩
+  | call target args =>
+    simp only [Z2LexicalClosedBookEmitComp.relocateHead]
+    refine ⟨rfl, by simp [liftCore, Z2LexicalClosedBookEmitInd.MixedRow.links,
+        Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+        Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+      rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by simp [liftCore, expectedLinks, coreLinks, hh],
+      (fun c0 hc0 => by cases hc0; exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => hh.symm⟩),
+      (fun c0 hc0 => by cases hc0; exact ⟨c, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => hh.symm⟩)⟩
+  | impossibleNe t =>
+    simp only [Z2LexicalClosedBookEmitComp.relocateHead]
+    refine ⟨rfl, by simp [liftCore, Z2LexicalClosedBookEmitInd.MixedRow.links,
+        Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+        Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+      rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by simp [liftCore, expectedLinks, coreLinks, hh],
+      (fun c0 hc0 => by cases hc0; exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => hh.symm⟩),
+      (fun c0 hc0 => by cases hc0; exact ⟨c, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => hh.symm⟩)⟩
+  | pendingLeaf l s =>
+    simp only [Z2LexicalClosedBookEmitComp.relocateHead]
+    refine ⟨rfl, by simp [liftCore, Z2LexicalClosedBookEmitInd.MixedRow.links,
+        Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+        Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+      rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by simp [liftCore, expectedLinks, coreLinks, hh],
+      (fun c0 hc0 => by cases hc0; exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => hh.symm⟩),
+      (fun c0 hc0 => by cases hc0; exact ⟨c, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => hh.symm⟩)⟩
+
+/-- Relocation of `EmitLogical.retained` (covers Core + Comp rows). -/
+theorem logical_retained_reloc {tab : List (Nat × Nat)} {f : Nat → Nat} {n : Nat}
+    (htab : ∀ i < n, Z2LexicalClosedBookEmitLogical.relocate tab i = some (f i))
+    (r : Z2LexicalClosedBookEmitComp.MixedRow)
+    (hpc : r.pc < n) (hlinks : ∀ q ∈ r.links, q < n)
+    (hpending : ∀ c, r = .original c → c.phase = .pending →
+      ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after) :
+    ∃ r', Z2LexicalClosedBookEmitLogical.retained tab r = some r' ∧
+      RelocRow f (liftComp r) (liftComp r') := by
+  cases r with
+  | original c =>
+    have hrpc := htab c.pc hpc
+    cases hh : c.head with
+    | save t saved caps formal body after =>
+      have hb : body < n := hlinks body (by simp [Z2LexicalClosedBookEmitComp.MixedRow.links, hh])
+      have ha : after.pc < n := hlinks after.pc (by simp [Z2LexicalClosedBookEmitComp.MixedRow.links, hh])
+      refine ⟨.original {c with pc := f c.pc, head := .save t saved caps formal (f body) ⟨f after.pc, after.slots⟩},
+        ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitLogical.retained, Z2LexicalClosedBookEmitComp.MixedRow.pc,
+          hrpc, hh, htab body hb, htab after.pc ha]
+      · refine ⟨rfl, by simp [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.links,
+            Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+            Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_, ?_⟩
+        · simp only [liftComp, expectedLinks, coreLinks, hh]
+          cases Z2LexicalClosedBookCoverage.selectPorts c.frame caps <;> simp
+          cases Z2LexicalClosedBookCoverage.properInputs t <;> simp
+          cases Z2LexicalClosedBookCoverage.selectPorts (t :: c.frame) after.slots <;>
+            simp [relocLink]
+        · intro c0 hc0; cases hc0
+          exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, fun hp => False.elim (hpending c rfl hp _ _ _ _ _ _ hh)⟩
+        · intro c0 hc0; cases hc0
+          exact ⟨c, rfl, rfl, rfl, rfl, rfl, rfl, fun hp => False.elim (hpending c rfl hp _ _ _ _ _ _ hh)⟩
+    | call target args =>
+      refine ⟨.original {c with pc := f c.pc}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitLogical.retained, Z2LexicalClosedBookEmitComp.MixedRow.pc, hrpc, hh]
+      · refine ⟨rfl, by simp [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.links,
+            Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+            Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by simp [liftComp, expectedLinks, coreLinks, hh],
+          (fun c0 hc0 => by cases hc0; exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => rfl⟩),
+          (fun c0 hc0 => by cases hc0; exact ⟨c, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => rfl⟩)⟩
+    | impossibleNe t =>
+      refine ⟨.original {c with pc := f c.pc}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitLogical.retained, Z2LexicalClosedBookEmitComp.MixedRow.pc, hrpc, hh]
+      · refine ⟨rfl, by simp [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.links,
+            Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+            Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by simp [liftComp, expectedLinks, coreLinks, hh],
+          (fun c0 hc0 => by cases hc0; exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => rfl⟩),
+          (fun c0 hc0 => by cases hc0; exact ⟨c, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => rfl⟩)⟩
+    | pendingLeaf l s =>
+      refine ⟨.original {c with pc := f c.pc}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitLogical.retained, Z2LexicalClosedBookEmitComp.MixedRow.pc, hrpc, hh]
+      · refine ⟨rfl, by simp [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.links,
+            Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+            Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by simp [liftComp, expectedLinks, coreLinks, hh],
+          (fun c0 hc0 => by cases hc0; exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => rfl⟩),
+          (fun c0 hc0 => by cases hc0; exact ⟨c, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => rfl⟩)⟩
+  | comprehension q =>
+    have hrpc := htab q.pc hpc
+    cases hh : q.head with
+    | save t saved caps formal body after =>
+      have hb : body < n := hlinks body (by simp [Z2LexicalClosedBookEmitComp.MixedRow.links, hh])
+      have ha : after < n := hlinks after (by simp [Z2LexicalClosedBookEmitComp.MixedRow.links, hh])
+      refine ⟨.comprehension {q with pc := f q.pc, head := .save t saved caps formal (f body) (f after)},
+        ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitLogical.retained, Z2LexicalClosedBookEmitComp.MixedRow.pc,
+          hrpc, hh, htab body hb, htab after ha]
+      · refine ⟨rfl, by simp [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.links,
+            Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+            Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+        simp only [liftComp, expectedLinks, compLinks, hh]
+        cases Z2LexicalClosedBookCoverage.selectPorts q.frame caps <;> simp
+        cases Z2LexicalClosedBookCoverage.properInputs t <;> simp [relocLink]
+    | fresh fr b after =>
+      have ha : after < n := hlinks after (by simp [Z2LexicalClosedBookEmitComp.MixedRow.links, hh])
+      refine ⟨.comprehension {q with pc := f q.pc, head := .fresh fr b (f after)}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitLogical.retained, Z2LexicalClosedBookEmitComp.MixedRow.pc,
+          hrpc, hh, htab after ha]
+      · refine ⟨rfl, by simp [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.links,
+            Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+            Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+          by simp [liftComp, expectedLinks, compLinks, hh, relocLink],
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+    | pack owner m payload after =>
+      have ha : after < n := hlinks after (by simp [Z2LexicalClosedBookEmitComp.MixedRow.links, hh])
+      refine ⟨.comprehension {q with pc := f q.pc, head := .pack owner m payload (f after)}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitLogical.retained, Z2LexicalClosedBookEmitComp.MixedRow.pc,
+          hrpc, hh, htab after ha]
+      · refine ⟨rfl, by simp [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.links,
+            Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+            Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+          by simp [liftComp, expectedLinks, compLinks, hh, relocLink],
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+    | call callee arg args =>
+      refine ⟨.comprehension {q with pc := f q.pc}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitLogical.retained, Z2LexicalClosedBookEmitComp.MixedRow.pc, hrpc, hh]
+      · refine ⟨rfl, by simp [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.links,
+            Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+            Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+          by simp [liftComp, expectedLinks, compLinks, hh],
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+    | openPack owner tok m caller fwd =>
+      refine ⟨.comprehension {q with pc := f q.pc}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitLogical.retained, Z2LexicalClosedBookEmitComp.MixedRow.pc, hrpc, hh]
+      · refine ⟨rfl, by simp [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.links,
+            Z2LexicalClosedBookEmitQuant.MixedRow.links, Z2LexicalClosedBookEmitLogical.MixedRow.links,
+            Z2LexicalClosedBookEmitComp.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+          by simp [liftComp, expectedLinks, compLinks, hh],
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+
+/-- Relocation of `EmitQuant.retained` (covers Core + Comp + Logical rows). -/
+theorem quant_retained_reloc {tab : List (Nat × Nat)} {f : Nat → Nat} {n : Nat}
+    (htab : ∀ i < n, Z2LexicalClosedBookEmitLogical.relocate tab i = some (f i))
+    (r : Z2LexicalClosedBookEmitLogical.MixedRow)
+    (hpc : r.pc < n) (hlinks : ∀ q ∈ r.links, q < n)
+    (hpending : ∀ c, r = .previous (.original c) → c.phase = .pending →
+      ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after) :
+    ∃ r', Z2LexicalClosedBookEmitQuant.retained tab r = some r' ∧
+      RelocRow f (liftLogical r) (liftLogical r') := by
+  cases r with
+  | previous r =>
+    obtain ⟨r', hr', hrel⟩ := logical_retained_reloc htab r hpc hlinks (fun c hc => hpending c (congrArg _ hc))
+    exact ⟨.previous r', by simp [Z2LexicalClosedBookEmitQuant.retained, hr'], hrel⟩
+  | logical r =>
+    have hrpc := htab r.pc hpc
+    rcases r with ⟨pc, orig, ⟨st, Γ, op⟩, gr, sav⟩
+    cases op with
+    | save1 a b c =>
+      have hb : b < n := hlinks b (by simp [Z2LexicalClosedBookEmitLogical.MixedRow.links, Z2LexicalPropositionalBook.TRow.targets])
+      have hc : c < n := hlinks c (by simp [Z2LexicalClosedBookEmitLogical.MixedRow.links, Z2LexicalPropositionalBook.TRow.targets])
+      refine ⟨.logical ⟨f pc, orig, ⟨st, Γ, .save1 a (f b) (f c)⟩, gr, sav⟩, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitQuant.retained, Z2LexicalClosedBookEmitQuant.relocate,
+          hrpc, htab b hb, htab c hc]
+      · refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+        cases sav <;> simp [liftLogical, expectedLinks, logicalLinks,
+          Z2LexicalPropositionalBook.TRow.targets, relocLink]
+    | save2 a b c d =>
+      have hc : c < n := hlinks c (by simp [Z2LexicalClosedBookEmitLogical.MixedRow.links, Z2LexicalPropositionalBook.TRow.targets])
+      have hd : d < n := hlinks d (by simp [Z2LexicalClosedBookEmitLogical.MixedRow.links, Z2LexicalPropositionalBook.TRow.targets])
+      refine ⟨.logical ⟨f pc, orig, ⟨st, Γ, .save2 a b (f c) (f d)⟩, gr, sav⟩, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitQuant.retained, Z2LexicalClosedBookEmitQuant.relocate,
+          hrpc, htab c hc, htab d hd]
+      · refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+        cases sav <;> simp [liftLogical, expectedLinks, logicalLinks,
+          Z2LexicalPropositionalBook.TRow.targets, relocLink]
+    | savePick a caps ix hsel b c =>
+      have hb : b < n := hlinks b (by simp [Z2LexicalClosedBookEmitLogical.MixedRow.links, Z2LexicalPropositionalBook.TRow.targets])
+      have hc : c < n := hlinks c (by simp [Z2LexicalClosedBookEmitLogical.MixedRow.links, Z2LexicalPropositionalBook.TRow.targets])
+      refine ⟨.logical ⟨f pc, orig, ⟨st, Γ, .savePick a caps ix hsel (f b) (f c)⟩, gr, sav⟩, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitQuant.retained, Z2LexicalClosedBookEmitQuant.relocate,
+          hrpc, htab b hb, htab c hc]
+      · refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+        cases sav <;> simp [liftLogical, expectedLinks, logicalLinks,
+          Z2LexicalPropositionalBook.TRow.targets, relocLink]
+    | absurd i hi =>
+      refine ⟨.logical ⟨f pc, orig, ⟨st, Γ, .absurd i hi⟩, gr, sav⟩, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitQuant.retained, Z2LexicalClosedBookEmitQuant.relocate, hrpc]
+      · refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+        cases sav <;> simp [liftLogical, expectedLinks, logicalLinks, Z2LexicalPropositionalBook.TRow.targets]
+    | j1 i j a hi hj =>
+      refine ⟨.logical ⟨f pc, orig, ⟨st, Γ, .j1 i j a hi hj⟩, gr, sav⟩, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitQuant.retained, Z2LexicalClosedBookEmitQuant.relocate, hrpc]
+      · refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+        cases sav <;> simp [liftLogical, expectedLinks, logicalLinks, Z2LexicalPropositionalBook.TRow.targets]
+    | j2 i j l a b hi hj hl =>
+      refine ⟨.logical ⟨f pc, orig, ⟨st, Γ, .j2 i j l a b hi hj hl⟩, gr, sav⟩, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitQuant.retained, Z2LexicalClosedBookEmitQuant.relocate, hrpc]
+      · refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+        cases sav <;> simp [liftLogical, expectedLinks, logicalLinks, Z2LexicalPropositionalBook.TRow.targets]
+
+/-- Relocation of `EmitAll.retained` (covers Core + Comp + Logical + Quant rows). -/
+theorem all_retained_reloc {tab : List (Nat × Nat)} {f : Nat → Nat} {n : Nat}
+    (htab : ∀ i < n, Z2LexicalClosedBookEmitLogical.relocate tab i = some (f i))
+    (r : Z2LexicalClosedBookEmitQuant.MixedRow)
+    (hpc : r.pc < n) (hlinks : ∀ q ∈ r.links, q < n)
+    (hpending : ∀ c, r = .previous (.previous (.original c)) → c.phase = .pending →
+      ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after) :
+    ∃ r', Z2LexicalClosedBookEmitAll.retained tab r = some r' ∧
+      RelocRow f (liftQuant r) (liftQuant r') := by
+  cases r with
+  | previous r =>
+    obtain ⟨r', hr', hrel⟩ := quant_retained_reloc htab r hpc hlinks (fun c hc => hpending c (congrArg _ hc))
+    exact ⟨.previous r', by simp [Z2LexicalClosedBookEmitAll.retained, hr'], hrel⟩
+  | quantified r =>
+    have hrpc := htab r.pc hpc
+    cases hh : r.head with
+    | save form saved caps b a =>
+      have hb : b < n := hlinks b (by simp [Z2LexicalClosedBookEmitQuant.MixedRow.links, hh])
+      have ha : a < n := hlinks a (by simp [Z2LexicalClosedBookEmitQuant.MixedRow.links, hh])
+      refine ⟨.quantified {r with pc := f r.pc, head := .save form saved caps (f b) (f a)}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitAll.retained, Z2LexicalClosedBookEmitAll.relocate,
+          hrpc, hh, htab b hb, htab a ha]
+      · refine ⟨rfl, by simp [liftQuant, Z2LexicalClosedBookEmitInd.MixedRow.links,
+            Z2LexicalClosedBookEmitQuant.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+        simp only [liftQuant, expectedLinks, quantLinks, Z2LexicalClosedBookCoverage.quantSaveLinks, hh]
+        cases Z2LexicalClosedBookCoverage.selectPorts r.frame caps <;>
+          simp [relocLink]
+    | call inv callee args =>
+      refine ⟨.quantified {r with pc := f r.pc}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitAll.retained, Z2LexicalClosedBookEmitAll.relocate, hrpc, hh]
+      · refine ⟨rfl, by simp [liftQuant, Z2LexicalClosedBookEmitInd.MixedRow.links,
+            Z2LexicalClosedBookEmitQuant.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+          by simp [liftQuant, expectedLinks, quantLinks, hh],
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+
+/-- Relocation of `EmitPA.retained` (covers all `CovRow` variants). -/
+theorem pa_retained_reloc {tab : List (Nat × Nat)} {f : Nat → Nat} {n : Nat}
+    (htab : ∀ i < n, Z2LexicalClosedBookEmitLogical.relocate tab i = some (f i))
+    (r : CovRow) (hpc : r.pc < n) (hlinks : ∀ q ∈ r.links, q < n)
+    (hpending : ∀ c, r = liftCore c → c.phase = .pending →
+      ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after) :
+    ∃ r', Z2LexicalClosedBookEmitPA.retained tab r = some r' ∧
+      RelocRow f r r' := by
+  cases r with
+  | previous r =>
+    obtain ⟨r', hr', hrel⟩ := all_retained_reloc htab r hpc hlinks (fun c hc => hpending c (congrArg _ hc))
+    exact ⟨.previous r', by simp [Z2LexicalClosedBookEmitPA.retained, hr'], hrel⟩
+  | induction r =>
+    have hrpc := htab r.pc hpc
+    cases hh : r.head with
+    | ordinary op =>
+      cases op with
+      | save form saved caps b a =>
+        have hb : b < n := hlinks b (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hh])
+        have ha : a < n := hlinks a (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hh])
+        refine ⟨.induction {r with pc := f r.pc, head := .ordinary (.save form saved caps (f b) (f a))}, ?_, ?_⟩
+        · simp [Z2LexicalClosedBookEmitPA.retained, Z2LexicalClosedBookEmitPA.relocate,
+            Z2LexicalClosedBookEmitAll.relocate, hrpc, hh, htab b hb, htab a ha]
+        · refine ⟨rfl, by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hh],
+            rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+            (fun _ h => by cases h), (fun _ h => by cases h)⟩
+          cases hv : r.view with
+          | delivery => simp [expectedLinks, indLinks, hv, hh]
+          | fixed Γ =>
+            simp only [expectedLinks, indLinks, Z2LexicalClosedBookCoverage.quantSaveLinks, hv, hh]
+            cases Z2LexicalClosedBookCoverage.selectPorts Γ caps <;>
+              simp [relocLink]
+      | call inv callee args =>
+        refine ⟨.induction {r with pc := f r.pc}, ?_, ?_⟩
+        · simp [Z2LexicalClosedBookEmitPA.retained, Z2LexicalClosedBookEmitPA.relocate,
+            Z2LexicalClosedBookEmitAll.relocate, hrpc, hh]
+        · refine ⟨rfl, by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hh],
+            rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+            by cases hv : r.view <;> simp [expectedLinks, indLinks, hv, hh],
+            (fun _ h => by cases h), (fun _ h => by cases h)⟩
+    | batch m c b s cb ex =>
+      have hcb : cb < n := hlinks cb (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hh])
+      have hex : ex < n := hlinks ex (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hh])
+      refine ⟨.induction {r with pc := f r.pc, head := .batch m c b s (f cb) (f ex)}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitPA.retained, Z2LexicalClosedBookEmitPA.relocate,
+          Z2LexicalClosedBookEmitAll.relocate, hrpc, hh, htab cb hcb, htab ex hex]
+      · refine ⟨rfl, by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_,
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+        cases hv : r.view <;> simp [expectedLinks, indLinks, hv, hh, relocLink]
+    | pairApply a b p fl k =>
+      refine ⟨.induction {r with pc := f r.pc}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitPA.retained, Z2LexicalClosedBookEmitPA.relocate,
+          Z2LexicalClosedBookEmitAll.relocate, hrpc, hh]
+      · refine ⟨rfl, by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+          by cases hv : r.view <;> simp [expectedLinks, indLinks, hv, hh],
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+    | deliver m hd bs =>
+      refine ⟨.induction {r with pc := f r.pc}, ?_, ?_⟩
+      · simp [Z2LexicalClosedBookEmitPA.retained, Z2LexicalClosedBookEmitPA.relocate,
+          Z2LexicalClosedBookEmitAll.relocate, hrpc, hh]
+      · refine ⟨rfl, by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hh],
+          rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+          by cases hv : r.view <;> simp [expectedLinks, indLinks, hv, hh],
+          (fun _ h => by cases h), (fun _ h => by cases h)⟩
+
+/-- Generic `PreInv` step for any variable-length expansion pass (Passes 1–5). -/
+theorem preInv_step {w : Wire} {allowed allowed' : Leaf → Bool}
+    {rs : List CovRow} (hinv : PreInv w allowed rs)
+    (span : CovRow → Nat) (hpos : ∀ r ∈ rs, 1 ≤ span r)
+    (yss : List (List CovRow)) (hlen : yss.length = rs.length)
+    (hchunk : ∀ (i : Nat) (hi : i < rs.length),
+      let ys := yss[i]'(hlen ▸ hi)
+      let base := offset span rs i
+      ys.length = span rs[i] ∧
+      ys.map Z2LexicalClosedBookEmitInd.MixedRow.pc = List.range' base (span rs[i]) ∧
+      (∃ q ∈ ys, (origin q).path = (origin rs[i]).path) ∧
+      ((∃ r', ys = [r'] ∧ RelocRow (offset span rs) rs[i] r' ∧
+          (∀ c', r' = liftCore c' → c'.phase = .pending → PendingMeta w allowed' c')) ∨
+       (∀ q ∈ ys,
+          (∀ c, q ≠ liftCore c) ∧
+          q.residual = false ∧
+          exactOrigin w q = true ∧
+          ∃ es, expectedLinks q = some es ∧ es.map Link.pc = q.links ∧
+            ∀ e ∈ es, q.pc < e.pc ∧ base ≤ e.pc ∧ e.pc < base + span rs[i] ∧
+              (ys[e.pc - base]?).any e.matches = true) ∧
+        (∀ e : Link, e.matches rs[i] = true →
+          (ys[0]?).any (relocLink (offset span rs) e).matches = true))) :
+    PreInv w allowed' yss.flatten := by
+  have hpcs_flat := flatten_pcs Z2LexicalClosedBookEmitInd.MixedRow.pc span rs yss hlen
+    (fun i hi => ⟨(hchunk i hi).1, (hchunk i hi).2.1⟩)
+  have hlen_flat : yss.flatten.length = offset span rs rs.length := by
+    rw [hpcs_flat.1, offset_length]
+  have hnonempty : yss.flatten.isEmpty = false := by
+    cases hrs : rs with
+    | nil => exact False.elim (by simpa [hrs] using hinv.nonempty)
+    | cons r0 rs0 =>
+      have hlen0 : 1 ≤ yss.flatten.length := by
+        rw [hpcs_flat.1, hrs, List.map_cons, List.sum_cons]
+        have : 1 ≤ span r0 := hpos r0 (by rw [hrs]; exact List.mem_cons_self)
+        omega
+      cases hy : yss.flatten with
+      | nil => simp [hy] at hlen0
+      | cons _ _ => rfl
+  refine ⟨hnonempty, hpcs_flat.2, ?_, ?_, ?_⟩
+  · -- covers
+    intro trail d' sub hat
+    obtain ⟨r, hr, hpath⟩ := hinv.covers trail d' sub hat
+    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hr
+    obtain ⟨q, hq, hqpath⟩ := (hchunk i hi).2.2.1
+    exact ⟨q, (mem_flatten_iff_getElem yss q).mpr ⟨i, hlen ▸ hi, hq⟩, hqpath.trans hpath⟩
+  · -- pendingUnique
+    intro c₁ c₂ h₁ h₂ hp₁ hp₂ hpath
+    obtain ⟨i₁, hi₁', hm₁⟩ := (mem_flatten_iff_getElem yss _).mp h₁
+    obtain ⟨i₂, hi₂', hm₂⟩ := (mem_flatten_iff_getElem yss _).mp h₂
+    have hi₁ : i₁ < rs.length := hlen ▸ hi₁'
+    have hi₂ : i₂ < rs.length := hlen ▸ hi₂'
+    rcases (hchunk i₁ hi₁).2.2.2 with ⟨r₁', hys₁, hrel₁, _⟩ | ⟨hpatch₁, _⟩
+    · rcases (hchunk i₂ hi₂).2.2.2 with ⟨r₂', hys₂, hrel₂, _⟩ | ⟨hpatch₂, _⟩
+      · rw [hys₁, List.mem_singleton] at hm₁
+        rw [hys₂, List.mem_singleton] at hm₂
+        obtain ⟨oc₁, hoc₁, hpc₁, horig₁, hph₁, _, _, _⟩ := hrel₁.pending_back c₁ hm₁.symm
+        obtain ⟨oc₂, hoc₂, hpc₂, horig₂, hph₂, _, _, _⟩ := hrel₂.pending_back c₂ hm₂.symm
+        have heq_pc := hinv.pendingUnique oc₁ oc₂
+          (hoc₁ ▸ List.getElem_mem hi₁) (hoc₂ ▸ List.getElem_mem hi₂)
+          (hph₁ ▸ hp₁) (hph₂ ▸ hp₂) (by rw [← horig₁, ← horig₂, hpath])
+        rw [hpc₁, hpc₂, heq_pc]
+      · exact False.elim ((hpatch₂ _ hm₂).1 c₂ rfl)
+    · exact False.elim ((hpatch₁ _ hm₁).1 c₁ rfl)
+  · -- rowsOK
+    intro q hq
+    obtain ⟨i, hi', hqm⟩ := (mem_flatten_iff_getElem yss q).mp hq
+    have hi : i < rs.length := hlen ▸ hi'
+    have hpc_i : rs[i].pc = i := getPC_eq_index Z2LexicalClosedBookEmitInd.MixedRow.pc rs hinv.pcs i hi
+    rcases (hchunk i hi).2.2.2 with ⟨r', hys, hrel, hpmeta⟩ | ⟨hpatch, _⟩
+    · rw [hys, List.mem_singleton] at hqm
+      subst hqm
+      have hrow_i := hinv.rowsOK rs[i] (List.getElem_mem hi)
+      have hactive_transfer : ActiveRowOK w rs rs[i] → ActiveRowOK w yss.flatten q := by
+        rintro ⟨hres, horig, es, hexp, hmap, hall⟩
+        refine ⟨hrel.residual_eq.trans hres, (hrel.exactOrigin_eq w).trans horig,
+          es.map (relocLink (offset span rs)), by rw [hrel.expected_eq, hexp]; rfl, ?_, ?_⟩
+        · rw [List.map_map, hrel.links_eq, ← hmap, List.map_map]; rfl
+        · intro e' he'
+          obtain ⟨e, he, rfl⟩ := List.mem_map.mp he'
+          obtain ⟨hlt, hlt_len, hany⟩ := hall e he
+          have hlt_new : q.pc < offset span rs e.pc := by
+            rw [hrel.pc_eq]
+            exact offset_lt_of_lt span rs hpos (by omega) hlt
+          have hlt_flat : offset span rs e.pc < yss.flatten.length := by
+            rw [hlen_flat]
+            exact offset_lt_of_lt span rs hpos hlt_len hlt_len
+          refine ⟨hlt_new, hlt_flat, ?_⟩
+          have hpos_e : 0 < span rs[e.pc] := by
+            have := hpos rs[e.pc] (List.getElem_mem hlt_len); omega
+          dsimp only [relocLink]
+          rw [flatten_getElem?_zero span rs yss hlen (fun k hk => (hchunk k hk).1) e.pc hlt_len hpos_e]
+          have hm_e : e.matches rs[e.pc] = true := by
+            rw [List.getElem?_eq_getElem hlt_len] at hany
+            simpa using hany
+          rcases (hchunk e.pc hlt_len).2.2.2 with ⟨t', htys, htrel, _⟩ | ⟨_, hhead⟩
+          · rw [htys]
+            simpa using! htrel.matches_of_matches hm_e
+          · exact hhead e hm_e
+      have hnoncore : (∀ c', q ≠ liftCore c') → ActiveRowOK w yss.flatten q := by
+        intro hnc
+        apply hactive_transfer
+        have hnc_old : ∀ c, rs[i] ≠ liftCore c := by
+          intro c hc
+          obtain ⟨c', hc', _⟩ := hrel.pending_eq c hc
+          exact hnc c' hc'
+        rcases hri : rs[i] with r1 | r1
+        · rcases r1 with r2 | r2
+          · rcases r2 with r3 | r3
+            · rcases r3 with c | r3
+              · exact False.elim (hnc_old c hri)
+              · simpa [hri] using hrow_i
+            · simpa [hri] using hrow_i
+          · simpa [hri] using hrow_i
+        · simpa [hri] using hrow_i
+      rcases hq' : q with r1 | r1
+      · rcases r1 with r2 | r2
+        · rcases r2 with r3 | r3
+          · rcases r3 with c' | r3
+            · dsimp only
+              split
+              · rename_i hph
+                exact hpmeta c' hq' hph
+              · rename_i hph
+                rw [← hq']
+                apply hactive_transfer
+                obtain ⟨c, hc, _, _, hph_eq, _, _, _⟩ := hrel.pending_back c' hq'
+                have hnotp : c.phase ≠ .pending := fun hp => hph (hph_eq.trans hp)
+                rw [hc] at hrow_i ⊢
+                simpa [liftCore, hnotp] using hrow_i
+            · dsimp only; rw [← hq']; exact hnoncore (fun _ h => by rw [hq'] at h; cases h)
+          · dsimp only; rw [← hq']; exact hnoncore (fun _ h => by rw [hq'] at h; cases h)
+        · dsimp only; rw [← hq']; exact hnoncore (fun _ h => by rw [hq'] at h; cases h)
+      · dsimp only; rw [← hq']; exact hnoncore (fun _ h => by rw [hq'] at h; cases h)
+    · obtain ⟨hnotcore, hres, horig, es, hexp, hmap, hall⟩ := hpatch q hqm
+      have hact : ActiveRowOK w yss.flatten q := by
+        refine ⟨hres, horig, es, hexp, hmap, ?_⟩
+        intro e he
+        obtain ⟨hlt, hge, hlt_end, hany⟩ := hall e he
+        have hlt_flat : e.pc < yss.flatten.length := by
+          rw [hlen_flat]
+          have := offset_add_span_le span rs hi hi
+          omega
+        refine ⟨hlt, hlt_flat, ?_⟩
+        have hsub : e.pc = offset span rs i + (e.pc - offset span rs i) := by omega
+        rw [hsub, flatten_getElem? span rs yss hlen (fun k hk => (hchunk k hk).1) i hi
+          (e.pc - offset span rs i) (by omega)]
+        exact hany
+      rcases hq' : q with r1 | r1
+      · rcases r1 with r2 | r2
+        · rcases r2 with r3 | r3
+          · rcases r3 with c | r3
+            · exact False.elim (hnotcore c hq')
+            · dsimp only; rw [← hq']; exact hact
+          · dsimp only; rw [← hq']; exact hact
+        · dsimp only; rw [← hq']; exact hact
+      · dsimp only; rw [← hq']; exact hact
+
+end Z2LexicalClosedBookRetain
+
+
+
+/-! Source-exact admission of a pending arithmetic patch. This separates
+lack of authored syntax from failure of grade, ABI, or local validation. -/
+namespace Z2LexicalClosedBookEmitPA
+
+theorem select_complete {r : CoreRow} {l : Leaf} {p : Plan} {signed}
+    (head : r.head = .pendingLeaf l signed) (plan : ofLeaf l = some p)
+    (source : (Z2LexicalHilbertIngress.Proof.ax l).infer r.origin.depth = some p.goal)
+    (phase : r.phase = .pending) (frame : r.frame = [.kont p.goal])
+    (fuel : p.fuel ≤ r.grade) (check : valid r.origin r.grade p = true) :
+    ∃ q, select r = some q ∧ q.original = r ∧ q.plan = p := by
+  refine ⟨⟨r,p,fuel,check⟩,?_,rfl,rfl⟩
+  have ok : (Z2LexicalHilbertIngress.Proof.ax l).infer r.origin.depth = some p.goal ∧
+        r.phase = .pending ∧ r.frame = [.kont p.goal] ∧ p.fuel ≤ r.grade ∧
+        valid r.origin r.grade p = true := ⟨source,phase,frame,fuel,check⟩
+  simp [select,head,plan,ok]
+
+theorem selected_fuel_and_validation {r : CoreRow} {q : Patch}
+    (h : select r = some q) :
+    q.plan.fuel ≤ r.grade ∧ valid r.origin r.grade q.plan = true := by
+  have he := (select_exact h).1
+  rw [← he]
+  exact ⟨q.paid,q.typed⟩
+
+theorem all_missing_kinds_have_plan {l : Leaf}
+    (h : Z2LexicalClosedBookCoverage.unsupported
+        (Z2LexicalClosedBookCoverage.classify l) = true) :
+    ∃ p, ofLeaf l = some p ∧ p.leaf = l := by
+  have hh : (ofLeaf l).isSome = true :=
+    (Z2LexicalClosedBookCoveragePA.admits_missing_exactly l).trans h
+  cases hp : ofLeaf l with
+  | none => simp [hp] at hh
+  | some p => exact ⟨p,rfl,ofLeaf_exact hp⟩
+
+theorem closed_law_valid_at_minimum (law : Z2Source.PA) :
+    let p := Plan.arithmetic law
+    valid ⟨⟨0,0⟩, []⟩ p.fuel p = true := by
+  cases law <;> decide
+
+theorem closed_law_rejects_below_minimum (law : Z2Source.PA) (g : Nat)
+    (below : g < (Plan.arithmetic law).fuel) :
+    valid ⟨⟨0,0⟩, []⟩ g (.arithmetic law) = false := by
+  have lt4 : g < 4 := by
+    cases law <;> simp [Plan.fuel] at below <;> omega
+  have small : g = 0 ∨ g = 1 ∨ g = 2 ∨ g = 3 := by omega
+  rcases small with e | e | e | e <;> subst g <;> cases law <;>
+    simp only [Plan.fuel] at below <;>
+    first | omega | decide
+
+
+
+
+
+
+end Z2LexicalClosedBookEmitPA
+
+
+
+
+namespace Z2LexicalClosedBookEmitPA
+
+theorem emit_grade_invariant (o : Origin) (p : Plan) (g h : Nat)
+    (hg : p.fuel ≤ g) (hh : p.fuel ≤ h) :
+    valid o g p = valid o h p := by
+  cases p with
+  | arithmetic law =>
+    cases law <;> simp [Plan.fuel] at hg hh <;>
+    have gt1 : 1 < g ∧ 1 < h := by omega
+    all_goals
+      try have gt2 : 2 < g ∧ 2 < h := by omega
+      try have gt3 : 3 < g ∧ 3 < h := by omega
+      simp_all [valid,emit,unaryEq,binaryEq,wrap,nonzeroRows,injectiveRows,positiveEq,
+        mk,save,ret,Row.check,Row.link,List.find?,Row.slot]
+  | subst x y a =>
+    simp [Plan.fuel] at hg hh
+    simp [valid,emit,substitutionRows,mk,save,ret,Row.check,Row.link,List.find?,Row.slot,
+      show 1 < g by omega,show 1 < h by omega]
+
+/-- A proof of the required grade can be reused without re-analysing a patch. -/
+theorem valid_of_minimum (o : Origin) (p : Plan) (g : Nat) (hg : p.fuel ≤ g)
+    (base : valid o p.fuel p = true) : valid o g p = true :=
+  (emit_grade_invariant o p g p.fuel hg (Nat.le_refl _)).trans base
+
+section
+deriving instance ReflBEq for Z2Source.Ty
+deriving instance ReflBEq for Z2Source.Tm
+deriving instance ReflBEq for Z2LexicalHilbertIngress.Formula
+deriving instance ReflBEq for Z2LexicalSignedBook.Port
+deriving instance ReflBEq for Z2LexicalSignedBook.Test
+deriving instance ReflBEq for Z2Source.Depth
+deriving instance ReflBEq for Z2LexicalClosedBookEmitCore.Origin
+
+
+theorem law_valid_at_any_grade (o : Origin) (law : Z2Source.PA) (g : Nat)
+    (hg : (Plan.arithmetic law).fuel ≤ g) :
+    valid o g (.arithmetic law) = true := by
+  apply valid_of_minimum _ _ _ hg
+  rcases o with ⟨⟨m,n⟩,path⟩
+  cases law <;>
+    simp [valid,emit,unaryEq,binaryEq,wrap,nonzeroRows,injectiveRows,positiveEq,
+      mk,save,ret,Row.check,Row.link,List.find?,Row.slot,Plan.fuel,
+      Z2LexicalClosedBookEmitComp.portScoped,Z2LexicalHilbertIngress.Formula.scopedB,
+      Z2Source.Depth.enter,Z2Source.Tm.scoped,Z2LexicalClosedBookEmitQuant.Form.captured,
+      Z2LexicalClosedBookEmitQuant.Form.formal,Z2LexicalClosedBookEmitQuant.Form.inputs,
+      EqBasis.formula,EqBasis.terms,EqBasis.guard,NeBasis.formula,NeBasis.terms,NeBasis.guard,
+      x0,x1,injBody,Z2LexicalClosedBookEmitQuant.Form.port,
+      Z2LexicalClosedBookEmitQuant.Invocation.arg,Z2LexicalClosedBookEmitQuant.Invocation.target,
+      Z2LexicalClosedBookEmitQuant.Invocation.arguments,Z2LexicalClosedBookEmitInd.allowed,
+      Z2LexicalClosedBookEmitInd.argTypes]
+  all_goals first | decide | omega
+
+theorem subst_valid_at_any_grade (o : Origin) (x y : Z2Source.Tm) (a : F)
+    (g : Nat) (hg : 2 ≤ g) (hx : x.scoped o.depth = true) (hy : y.scoped o.depth = true)
+    (ha : a.scopedB (o.depth.enter .num) = true) : valid o g (.subst x y a) = true := by
+  apply valid_of_minimum _ _ _ hg
+  have hxs := Z2LexicalHilbertIngressTotal.instantiateScope o.depth (.num x) a hx ha
+  have hys := Z2LexicalHilbertIngressTotal.instantiateScope o.depth (.num y) a hy ha
+  simp [valid,emit,substitutionRows,mk,save,ret,Row.check,Row.link,List.find?,
+    Row.slot,Plan.fuel,Plan.cap,Z2LexicalClosedBookEmitComp.portScoped,
+    Z2LexicalHilbertIngress.Formula.scopedB,
+    Z2LexicalClosedBookEmitQuant.Form.captured,Z2LexicalClosedBookEmitQuant.Form.formal,
+    Z2LexicalClosedBookEmitQuant.Form.inputs,Z2LexicalClosedBookEmitQuant.Form.port,
+    Z2LexicalClosedBookEmitQuant.Invocation.arg,Z2LexicalClosedBookEmitQuant.Invocation.target,
+    Z2LexicalClosedBookEmitQuant.Invocation.arguments,Z2LexicalClosedBookEmitInd.allowed,
+    Z2LexicalClosedBookEmitInd.argTypes,EqBasis.formula,EqBasis.terms,EqBasis.guard,
+    NeBasis.formula,NeBasis.terms,NeBasis.guard,Z2LexicalSignedBook.Port.width,
+    Z2LexicalSignedBook.rank,Z2LexicalSignedBook.arrow,hx,hy,ha,hxs,hys]
+  all_goals try omega
+
+/-- The arithmetic selector cannot reject a source-typed pending PA or
+numeric EqSubst row once its entry frame and fuel are supplied. This is
+local admission: it does not assert that the upstream compiler supplied them. -/
+theorem select_arithmetic_total {r : CoreRow} {l : Leaf} {p : Plan} {signed}
+    (head : r.head = .pendingLeaf l signed) (plan : ofLeaf l = some p)
+    (source : (Z2LexicalHilbertIngress.Proof.ax l).infer r.origin.depth = some p.goal)
+    (phase : r.phase = .pending) (frame : r.frame = [.kont p.goal])
+    (fuel : p.fuel ≤ r.grade) :
+    ∃ q, select r = some q ∧ q.original = r ∧ q.plan = p := by
+  apply select_complete head plan source phase frame fuel
+  cases p with
+  | arithmetic law => exact law_valid_at_any_grade _ law _ fuel
+  | subst x y a =>
+    have eq := ofLeaf_exact plan
+    rw [← eq] at source
+    have hscope : (x.scoped r.origin.depth && y.scoped r.origin.depth &&
+        a.scopedB (r.origin.depth.enter .num)) = true := by
+      by_cases test : (x.scoped r.origin.depth && y.scoped r.origin.depth &&
+        a.scopedB (r.origin.depth.enter .num)) = true
+      · exact test
+      · simp [Plan.leaf,Z2LexicalHilbertIngress.Proof.infer,
+        Z2LexicalHilbertIngress.Leaf.formula,test] at source
+    have hh : (x.scoped r.origin.depth = true ∧ y.scoped r.origin.depth = true) ∧
+        a.scopedB (r.origin.depth.enter .num) = true := by
+      simpa only [Bool.and_eq_true] using hscope
+    exact subst_valid_at_any_grade _ x y a _ fuel hh.1.1 hh.1.2 hh.2
+
+end
+
+
+
+
+
+
+end Z2LexicalClosedBookEmitPA
+
+
+
+namespace Z2LexicalClosedBookEmitPA
+
+open Z2LexicalClosedBookEmitCore
+
+theorem plan_fuel_le_goal_bound (p : Plan) :
+    p.fuel ≤ Z2LexicalSignedBook.rank p.goal + 1 := by
+  cases p with
+  | arithmetic l => cases l <;> decide
+  | subst x y a =>
+    simp [Plan.fuel, Plan.goal, Z2LexicalSignedBook.rank, Z2LexicalSignedBook.arrow]
+
+theorem certified_arithmetic_pending
+    (r : CoreRow) (l : Leaf) (p : Plan) (signed)
+    (head : r.head = .pendingLeaf l signed) (plan : ofLeaf l = some p)
+    (source : (Z2LexicalHilbertIngress.Proof.ax l).infer r.origin.depth = some p.goal)
+    (phase : r.phase = .pending) (frame : r.frame = [.kont p.goal])
+    (bound : Z2LexicalSignedBook.rank p.goal + 1 ≤ r.grade) :
+    ∃ q, select r = some q ∧ q.original = r ∧ q.plan = p :=
+  select_arithmetic_total head plan source phase frame
+    (Nat.le_trans (plan_fuel_le_goal_bound p) bound)
+
+namespace CoreBudget
+
+/-- The only origin fact needed for admission is the exact inferred formula
+at each actual source depth. It follows from quotation itself. -/
+def Sourced : Recipe → Prop
+  | .residual src l goal _ => (Z2LexicalHilbertIngress.Proof.ax l).infer src.depth = some goal
+  | .mp _ _ _ x f => Sourced x ∧ Sourced f
+  | .gen _ _ _ c => Sourced c
+  | .refl .. => True
+
+theorem quote_sourced (w : Wire) (d : Z2Source.Depth) (path : Site) (q : Recipe)
+    (hq : quote d path w = some q) : Sourced q := by
+  induction w generalizing d path q with
+  | ax l =>
+    cases h : (Z2LexicalHilbertIngress.Proof.ax l).infer d with
+    | none => simp [quote,h] at hq
+    | some a =>
+      simp [quote,h] at hq
+      subst q
+      cases l <;> first | exact h | trivial
+  | gen ty child ih =>
+    cases h : quote (d.enter ty) (path ++ [0]) child with
+    | none => simp [quote,h] at hq
+    | some c =>
+      simp [quote,h] at hq
+      subst q
+      exact ih _ _ c h
+  | mp arg fn ai fi =>
+    cases ha : quote d (path ++ [0]) arg with
+    | none => simp [quote,ha] at hq
+    | some ar =>
+      cases hf : quote d (path ++ [1]) fn with
+      | none => simp [quote,ha,hf] at hq
+      | some fr =>
+        cases h : fr.goal <;> simp [quote,ha,hf,h] at hq
+        case imp a b =>
+          rcases hq with ⟨_,sameRecipe⟩
+          subst q
+          exact ⟨ai _ _ ar ha, fi _ _ fr hf⟩
+
+theorem residual_grade (recipe : Recipe) (base grade : Nat)
+    (srcOK : Sourced recipe) (enough : recipe.bound ≤ grade) (r : CoreRow) (atRow : r ∈ emitRows base grade recipe)
+    (l : Leaf) (s) (pending : r.head = .pendingLeaf l s) :
+    ∃ goal : F, r.phase = .pending ∧ r.frame = [.kont goal] ∧
+      Z2LexicalSignedBook.rank goal + 1 ≤ r.grade ∧
+      (Z2LexicalHilbertIngress.Proof.ax l).infer r.origin.depth = some goal := by
+  induction recipe generalizing base grade r with
+  | refl src t =>
+    simp only [emitRows,List.mem_cons,List.not_mem_nil,or_false] at atRow
+    rcases atRow with h | h | h <;> subst r <;> cases pending
+  | residual src ll goal info =>
+    simp only [emitRows,List.mem_singleton] at atRow
+    subst r
+    have same : ll = l := (Head.pendingLeaf.inj pending).1
+    subst ll
+    exact ⟨goal,rfl,rfl,Nat.le_trans (Nat.le_max_left ..) enough,srcOK⟩
+  | mp src a b x f xih fih =>
+    simp only [emitRows,List.mem_append,List.mem_cons,List.not_mem_nil,or_false] at atRow
+    rcases atRow with ((h | h | h) | h) | h
+    · subst r; cases pending
+    · subst r; cases pending
+    · subst r; cases pending
+    · exact xih _ _ srcOK.1 (Nat.le_refl _) r h pending
+    · apply fih _ _ srcOK.2 _ r h pending
+      simp only [Recipe.bound] at enough
+      omega
+  | gen src ty a c ih =>
+    simp only [emitRows,List.mem_append,List.mem_cons,
+      List.not_mem_nil,or_false] at atRow
+    rcases atRow with (h | h) | h
+    · subst r; cases pending
+    · exact ih _ _ srcOK (Nat.le_refl _) r h pending
+    · subst r; cases pending
+
+theorem infer_apply_plan {l : Leaf} {p : Plan} {d : Z2Source.Depth} {g : F}
+    (plan : ofLeaf l = some p)
+    (src : (Z2LexicalHilbertIngress.Proof.ax l).infer d = some g) :
+    g = p.goal := by
+  rw [← ofLeaf_exact plan] at src
+  cases p with
+  | arithmetic law =>
+    cases law <;>
+      simp [Plan.leaf,Z2LexicalHilbertIngress.Proof.infer,
+        Z2LexicalHilbertIngress.Leaf.formula,Bind.bind,Option.bind] at src <;>
+      exact src.2.symm
+  | subst x y a =>
+    by_cases fit : (x.scoped d && y.scoped d && a.scopedB (d.enter .num)) = true
+    · simp [Plan.leaf,Z2LexicalHilbertIngress.Proof.infer,
+        Z2LexicalHilbertIngress.Leaf.formula,Bind.bind,Option.bind,fit] at src
+      exact src.2.symm
+    · simp [Plan.leaf,Z2LexicalHilbertIngress.Proof.infer,
+        Z2LexicalHilbertIngress.Leaf.formula,Bind.bind,Option.bind,fit] at src
+
+/-- No pending arithmetic occurrence from a successfully quoted core needs a
+caller-supplied frame, fuel, or source-inference premise. -/
+theorem quoted_core_arithmetic {w : Wire} {d : Z2Source.Depth} {path : Site}
+    {q : Recipe} (h : quote d path w = some q) {r : CoreRow}
+    (hr : r ∈ emitRows 0 q.bound q) {l : Leaf} {s}
+    (head : r.head = .pendingLeaf l s) {p : Plan} (plan : ofLeaf l = some p) :
+    ∃ patch, select r = some patch ∧ patch.original = r ∧ patch.plan = p := by
+  obtain ⟨goal,phase,frame,cost,src⟩ :=
+    residual_grade q 0 q.bound (quote_sourced w d path q h) (Nat.le_refl _) r hr l s head
+  have hg := infer_apply_plan plan src
+  subst goal
+  exact certified_arithmetic_pending r l p s head plan src phase frame cost
+
+theorem compiled_core_arithmetic {old : Z2Source.Pf}
+    {b : Z2LexicalClosedBookEntry.Plan old} {c : Core old} (hc : Z2LexicalClosedBookEmitCore.compile b = some c)
+    {r : CoreRow} (hr : r ∈ c.rows) {l : Leaf} {s}
+    (head : r.head = .pendingLeaf l s) {p : Plan} (plan : ofLeaf l = some p) :
+    ∃ patch, select r = some patch ∧ patch.original = r ∧ patch.plan = p := by
+  cases hq : quote Z2LexicalClosedBookEntry.closedDepth [] b.wire with
+  | none => simp [Z2LexicalClosedBookEmitCore.compile,hq] at hc
+  | some q =>
+    simp [Z2LexicalClosedBookEmitCore.compile,hq] at hc
+    subst c
+    exact quoted_core_arithmetic hq hr head plan
+
+/-- The three earlier selectors do not reinterpret an arithmetic row as
+other syntax, regardless of its address or available fuel. -/
+theorem earlier_selectors_leave_arithmetic {r : CoreRow} {l : Leaf} {s} {p : Plan}
+    (head : r.head = .pendingLeaf l s) (plan : ofLeaf l = some p) :
+    Z2LexicalClosedBookEmitComp.select r = none ∧
+    Z2LexicalClosedBookEmitAll.select r = none ∧
+    Z2LexicalClosedBookEmitInd.select r = none := by
+  have same := ofLeaf_exact plan
+  subst l
+  cases p <;> simp [head,Plan.leaf,Z2LexicalClosedBookEmitComp.select,
+    Z2LexicalClosedBookEmitAll.select,Z2LexicalClosedBookEmitAll.ofLeaf,
+    Z2LexicalClosedBookEmitInd.select]
+
+end CoreBudget
+
+
+
+
+
+
+
+end Z2LexicalClosedBookEmitPA
+
+
+
+namespace Z2LexicalClosedBookEmitPA
+
+def checkAt (o : Origin) (pc g : Nat) (p : Plan) : Bool :=
+  let rs := emit o o.depth pc g p
+  rs.all fun r => r.check rs p.cap
+
+private theorem beq_shift (pc a b : Nat) : (pc+a == pc+b) = (a == b) := by
+  simp only [Bool.beq_eq_decide_eq, Nat.add_left_cancel_iff]
+
+private theorem beq_right (pc b : Nat) : (pc == pc+b) = (0 == b) := by
+  simpa only [Nat.add_zero] using beq_shift pc 0 b
+
+theorem checkAt_eq (o : Origin) (pc g : Nat) (p : Plan) :
+    checkAt o pc g p = valid o g p := by
+  cases p with
+  | arithmetic l =>
+    cases l <;>
+      simp [checkAt,valid,emit,unaryEq,binaryEq,wrap,nonzeroRows,injectiveRows,positiveEq,
+        mk,save,ret,Row.check,Row.link,List.find?,Row.slot,Nat.add_assoc,beq_shift,beq_right]
+  | subst x y a =>
+    simp [checkAt,valid,emit,substitutionRows,mk,save,ret,Row.check,Row.link,List.find?,
+      Row.slot,beq_shift,beq_right]
+
+theorem Patch.checked_at_any_pc (p : Patch) (pc : Nat) (r : Row) (h : r ∈ p.rows pc) :
+    r.check (p.rows pc) p.plan.cap = true := by
+  have hc : checkAt p.original.origin pc p.original.grade p.plan = true :=
+    (checkAt_eq ..).trans p.typed
+  exact List.all_eq_true.mp hc r h
+
+/-- Each translated address occurs exactly once inside its own patch. -/
+theorem emitted_pc_interval (o : Origin) (d : Z2Source.Depth) (pc g : Nat) (p : Plan) :
+    (emit o d pc g p).map Row.pc = List.range' pc p.span := by
+  cases p with
+  | arithmetic l =>
+    cases l <;> simp [emit,unaryEq,binaryEq,wrap,nonzeroRows,injectiveRows,positiveEq,
+      mk,Plan.span,List.range',Nat.add_assoc]
+  | subst x y a => simp [emit,substitutionRows,mk,Plan.span,List.range']
+
+private theorem row_eq_of_mem_pc {rs : List Row} (unique : (rs.map Row.pc).Nodup)
+    {r s : Row} (hr : r ∈ rs) (hs : s ∈ rs) (eq : r.pc = s.pc) : r = s := by
+  induction rs with
+  | nil => cases hr
+  | cons a as ih =>
+    simp only [List.map_cons,List.nodup_cons] at unique
+    rcases List.mem_cons.mp hr with er | hr
+    · rcases List.mem_cons.mp hs with es | hs
+      · exact er.trans es.symm
+      · have np : s.pc = a.pc := eq.symm.trans (congrArg Row.pc er)
+        exact False.elim (unique.1 (List.mem_map.mpr ⟨s,hs,np⟩))
+    · rcases List.mem_cons.mp hs with es | hs
+      · have np : r.pc = a.pc := eq.trans (congrArg Row.pc es)
+        exact False.elim (unique.1 (List.mem_map.mpr ⟨r,hr,np⟩))
+      · exact ih unique.2 hr hs
+
+/-- If the local directory contains precisely the same rows, it may store
+them in any order. This is the guarantee needed by the per-origin hash index. -/
+theorem lookup_congr_unique {rs ts : List Row}
+    (unique : (rs.map Row.pc).Nodup) (same : ∀ q, q ∈ rs ↔ q ∈ ts) (pc : Nat) :
+    rs.find? (fun r => r.pc == pc) = ts.find? (fun r => r.pc == pc) := by
+  cases a : rs.find? (fun r => r.pc == pc) <;> cases b : ts.find? (fun r => r.pc == pc)
+  · rfl
+  · rename_i t
+    exact False.elim ((List.find?_eq_none.mp a) t ((same t).mpr (List.mem_of_find?_eq_some b))
+      (List.find?_some (p := fun q : Row => q.pc == pc) b))
+  · rename_i r
+    exact False.elim ((List.find?_eq_none.mp b) r ((same r).mp (List.mem_of_find?_eq_some a))
+      (List.find?_some (p := fun q : Row => q.pc == pc) a))
+  · rename_i r t
+    congr 1
+    exact row_eq_of_mem_pc unique (List.mem_of_find?_eq_some a)
+      ((same t).mpr (List.mem_of_find?_eq_some b))
+      ((eq_of_beq (List.find?_some (p := fun q : Row => q.pc == pc) a)).trans (eq_of_beq (List.find?_some (p := fun q : Row => q.pc == pc) b)).symm)
+
+theorem Row.check_eq_of_directory (r : Row) (rs ts : List Row) (cap : Nat)
+    (h : ∀ pc, rs.find? (fun q => q.pc == pc) = ts.find? (fun q => q.pc == pc)) :
+    r.check rs cap = r.check ts cap := by
+  cases hh : r.head with
+  | ordinary x =>
+    cases x <;> simp [Row.check,hh,Row.link,h]
+  | saveEq | impossibleNe | challenge | compare | transport =>
+    simp [Row.check,hh,Row.link,h]
+
+theorem Patch.checked_in_reindexed_directory (p : Patch) (pc : Nat) (r : Row) (t : List Row)
+    (hr : r ∈ p.rows pc) (same : ∀ q, q ∈ p.rows pc ↔ q ∈ t) :
+    r.check t p.plan.cap = true := by
+  have unique : ((p.rows pc).map Row.pc).Nodup := by
+    rw [Patch.rows,emitted_pc_interval]
+    exact List.nodup_range' _
+  rw [← r.check_eq_of_directory _ _ _ (lookup_congr_unique unique same)]
+  exact p.checked_at_any_pc pc r hr
+
+
+
+
+
+end Z2LexicalClosedBookEmitPA
+
+
+
+

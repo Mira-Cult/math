@@ -1,0 +1,75 @@
+import ApertureTelescopeAudit
+import ApertureOmegaFront
+import ApertureWideRawRank
+import ApertureWidthExact
+
+/-! Audit the new comparisons without rerunning imported commands. -/
+#print axioms Aperture.Graded.Wide.Dynamic.transition
+#print axioms Aperture.Graded.Wide.Dynamic.legalSpec
+#print axioms Aperture.Graded.Wide.rootlessSpec
+#print axioms Aperture.Levels.Omega.wellFounded
+#print axioms Aperture.Levels.Omega.agrees
+#print axioms Aperture.Levels.Omega.descends
+#print axioms Aperture.Levels.Omega.slice
+#print axioms Aperture.Levels.Omega.representsClip
+#print axioms Aperture.Names.Mixed.Numerics.Cut.chooseColumn
+#print axioms Aperture.Names.Mixed.Numerics.Cut.minimum
+#print axioms Aperture.Names.Mixed.Numerics.Cut.project
+#print axioms Aperture.Names.Mixed.Numerics.Cut.fixed
+#print axioms Aperture.Names.Mixed.Numerics.Cut.selected
+#print axioms Aperture.Names.Mixed.Numerics.Cut.safe
+#print axioms Aperture.Levels.Omega.clipStock
+#print axioms Aperture.Levels.Omega.clipBelow
+#print axioms Aperture.Levels.Omega.wholeBlock
+#print axioms Aperture.Levels.Omega.later
+#print axioms Aperture.Levels.Omega.clipSame
+#print axioms Aperture.Levels.Omega.fixedPrefix
+#print axioms Aperture.Levels.Omega.exactRootless
+#print axioms Aperture.Levels.Omega.exactLaunch
+#print axioms Aperture.Levels.Omega.outside
+#print axioms Aperture.Levels.Omega.sameSlice
+#print axioms Aperture.Levels.Omega.embedAt
+#print axioms Aperture.Levels.Omega.allPositions
+#print axioms Aperture.Levels.Omega.clipSharp
+#print axioms Aperture.Names.Mixed.Numerics.Cut.changeColumn
+#print axioms Aperture.Names.Mixed.Numerics.Cut.pull
+#print axioms Aperture.Levels.Omega.leftInv
+#print axioms Aperture.Levels.Omega.rightInv
+#print axioms Aperture.Levels.Omega.foldExact
+#print axioms Aperture.Levels.Omega.inRange
+#print axioms Aperture.Levels.Omega.prefixAgree
+#print axioms Aperture.Levels.Omega.prefixStock
+#print axioms Aperture.Levels.Omega.prefixAbove
+#print axioms Aperture.Levels.Omega.prefixBelow
+#print axioms Aperture.Levels.Omega.prefixSharp
+#print axioms Aperture.Graded.Wide.literalSpec
+#print axioms Aperture.Graded.Wide.validPromote
+#print axioms Aperture.Graded.Wide.beforePromote
+#print axioms Aperture.Graded.Wide.orderedInject
+#print axioms Aperture.Graded.Wide.oneMoreRoot
+#print axioms Aperture.Graded.Wide.extraRoot
+#print axioms Aperture.Graded.Wide.insertEq
+#print axioms Aperture.Graded.Wide.fullSlice
+#print axioms Aperture.Graded.Wide.belowLiteral
+#print axioms Aperture.Graded.Wide.belowBlocks
+#print axioms Aperture.Graded.Wide.exactLiteral
+#print axioms Aperture.Graded.Wide.literalLaunch
+#print axioms Aperture.Graded.Wide.literalCuts
+#print axioms Aperture.Graded.Wide.escapes
+#print axioms Aperture.Graded.Wide.proofImage
+#print axioms Aperture.Names.Mixed.Numerics.WBank.chooseColumn
+#print axioms Aperture.Names.Mixed.Numerics.WBank.safe
+#print axioms Aperture.Names.Mixed.Numerics.WBank.tailOnly
+#print axioms Aperture.Names.Mixed.Numerics.WBank.close
+#print axioms Aperture.Levels.Widths.wellFounded
+#print axioms Aperture.Levels.Widths.compareAt
+#print axioms Aperture.Levels.Widths.characterized
+#print axioms Aperture.Levels.Widths.written
+#print axioms Aperture.Levels.Widths.frontExact
+#print axioms Aperture.Levels.Widths.genuine
+#print axioms Aperture.Levels.Widths.frontStock
+#print axioms Aperture.Levels.Widths.lesser
+#print axioms Aperture.Levels.Widths.finiteLater
+#print axioms Aperture.Levels.Widths.exactWidths
+#print axioms Aperture.Levels.Widths.notHere
+#print axioms Aperture.Levels.Widths.threshold

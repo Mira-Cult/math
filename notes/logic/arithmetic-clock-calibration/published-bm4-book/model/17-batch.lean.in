@@ -1,0 +1,1238 @@
+theorem step_batch_preserves {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {w : NormWorld} {pc : Nat} {env : Env} {ir : Z2LexicalClosedBookEmitInd.Row}
+    {ns : List Nat} {ss : List Name}
+    {nTm : Tm} {callerIdx baseIdx stepIdx properPC deliverPC : Nat}
+    (harch : ArchiveInv k w)
+    (hlive : LiveInvAt k w pc env (.previous (.induction ir)) ns ss)
+    (hhead : ir.head = .batch nTm callerIdx baseIdx stepIdx properPC deliverPC)
+    (hready : IndReady ir) :
+    ∃ w' : NormWorld,
+      step k.rows a w.rt = .ok (.step w'.rt) ∧
+      Strict w'.snap.matrix w.snap.matrix ∧
+      BookInv k w' := by
+  let V := bookBound k.rows a
+  let H := V + 1
+  let goal := (Z2LexicalClosedBookEntry.ofChecked p a h).goal
+  let row : MixedRow := .previous (.induction ir)
+  have hrow_mem : row ∈ k.rows := List.mem_of_getElem? hlive.rowAt
+  -- 1. Unpack `IndReady ir`
+  unfold IndReady at hready
+  rw [hhead] at hready
+  cases hview_ir : ir.view with
+  | delivery => rw [hview_ir] at hready; cases hready
+  | fixed Γ =>
+    rw [hview_ir] at hready
+    rcases hready with ⟨_, rfl, hgrade2, rfl, rfl, rfl, rfl, hsc_n, hsc_s⟩
+    have hns_pos : 1 ≤ ns.length := Nat.le_trans hsc_n hlive.scopeNum
+    have hss_pos : 1 ≤ ss.length := Nat.le_trans hsc_s hlive.scopeSet
+    cases ns with
+    | nil => simp at hns_pos
+    | cons count nsTail =>
+      -- 2. Extract `properPC` and `deliverPC` links via `book_previous_links`
+      obtain ⟨es, hes, _, hall⟩ := book_previous_links k hlive.rowAt
+      simp only [Z2LexicalClosedBookCoverage.expectedLinks, Z2LexicalClosedBookCoverage.indLinks,
+        hview_ir, hhead, Option.some.injEq] at hes
+      subst hes
+      obtain ⟨_, cbRow, hcb_at, hcb_match⟩ := hall _ List.mem_cons_self
+      obtain ⟨_, delRow, hdel_at, hdel_match⟩ := hall _ (List.mem_cons_of_mem _ List.mem_cons_self)
+      have hcb_lt : properPC < k.rows.length := (List.getElem?_eq_some_iff.mp hcb_at).1
+      have hdel_lt : deliverPC < k.rows.length := (List.getElem?_eq_some_iff.mp hdel_at).1
+      obtain ⟨hcb_scn, hcb_scs, hcb_view, hcb_gr⟩ := targetMatches_props hcb_match
+      obtain ⟨hdel_scn, hdel_scs, hdel_view, hdel_gr⟩ := targetMatches_props hdel_match
+      -- 3. Extract live `prevRef` (slot 0), `baseRef` (slot 1), `stepRef` (slot 2)
+      have hframe := hlive.frameOK
+      have hrow_view : rowView row = .fixed
+          [tag (.kont (Z2LexicalClosedBookEmitInd.tok (.var 0))),
+           tag Z2LexicalClosedBookEmitInd.base,
+           tag Z2LexicalClosedBookEmitInd.step] := by
+        simp [row, rowView, Z2LexicalClosedBookTyped.rowView, Z2LexicalClosedBookCoverage.frame, hview_ir, view]
+      rw [hrow_view] at hframe
+      obtain ⟨prevRef, prevInfo, hprev_slot, hprev_arch, hprev_anc, hprev_match⟩ := hframe 0 (by simp)
+      obtain ⟨baseRef, baseInfo, hbase_slot, hbase_arch, hbase_anc, hbase_match⟩ := hframe 1 (by simp)
+      obtain ⟨stepRef, stepInfo, hstep_slot, hstep_arch, hstep_anc, hstep_match⟩ := hframe 2 (by simp)
+      have hprev_tp : prevInfo.kind.proto? goal =
+          some (.k (.atom (.mem (numeralTm count) (.inr ss[0]?)))) := by
+        simpa [CellMatchesTag, tag, Z2LexicalClosedBookEmitInd.tok, value, resolveProtoExact,
+          normFormula, normTm, evalClosedUnder, resolveSetSlot] using hprev_match
+      have hbase_tp : baseInfo.kind.proto? goal =
+          some (.atom (.mem .zero (.inr ss[0]?))) := by
+        simpa [CellMatchesTag, tag, Z2LexicalClosedBookEmitInd.base, Z2LexicalClosedBookEmitInd.tok,
+          value, resolveProtoExact, normFormula, normTm, evalClosedUnder, resolveSetSlot] using! hbase_match
+      have hstep_tp : stepInfo.kind.proto? goal =
+          some (resolveProtoExact (count :: nsTail) ss (value Z2LexicalClosedBookEmitInd.steps)) := by
+        simpa [CellMatchesTag, tag, Z2LexicalClosedBookEmitInd.step] using hstep_match
+      have hstep_tp_any : ∀ idx : Nat,
+          stepInfo.kind.proto? goal =
+            some (resolveProtoExact (idx :: nsTail) ss (value Z2LexicalClosedBookEmitInd.steps)) := by
+        intro idx
+        rw [hstep_tp]
+        simp [Z2LexicalClosedBookEmitInd.steps, Z2LexicalClosedBookEmitInd.ar,
+          Z2LexicalClosedBookEmitInd.tok, value, resolveProtoExact, normFormula, normTm,
+          evalClosedUnder]
+      -- `prevEntry.value` is `.closure _` (since `prevInfo.proto? = some (.k _)`)
+      have hprev_cell := harch.cells prevRef prevInfo hprev_arch
+      have hprev_isClosure : ∃ ePrev qPrev,
+          Z2LexicalProofKernel.read w.rt.kernel prevRef = .ok ePrev ∧ ePrev.value = .closure qPrev := by
+        rcases hprev_cell with ⟨_, _, _, _, _, _, hpb⟩
+        cases hpk : prevInfo.kind with
+        | observer => rw [hpk] at hpb; exact ⟨_, _, hpb.2.2.2.2.1, rfl⟩
+        | closure _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
+          rw [hpk] at hpb; obtain ⟨e, q, hr, hv, _⟩ := hpb.2.2.2.2.2.2.2; exact ⟨e, q, hr, hv⟩
+        | marker _ _ _ _ _ _ => rw [hpk] at hprev_tp; cases hprev_tp
+        | packed _ _ _ _ _ _ _ _ _ => rw [hpk] at hprev_tp; cases hprev_tp
+      obtain ⟨ePrev, qPrev, hprev_kread, hprev_kval⟩ := hprev_isClosure
+      have hstep_cell := harch.cells stepRef stepInfo hstep_arch
+      obtain ⟨eStep, hstep_kread⟩ := cell_readable_of_cellInv hstep_cell
+      have hbase_cell := harch.cells baseRef baseInfo hbase_arch
+      -- 4. Compute kernel `reserveBatch`
+      let oldScalars : Env := nsTail.map .num ++ ss.map .set
+      let oldCaps : Env := Value.ref stepRef :: oldScalars
+      let baseSerial := w.rt.kernel.nextSerial
+      let rb := reserveBatch properPC 1 oldCaps ir.origin.path count w.rt.kernel prevRef
+      let k' := rb.1
+      let headRef := rb.2
+      let newMetas := batchMetas baseSerial count nsTail.length ss.length
+      have hcur_le : w.rt.kernel.cursor ≤ w.rt.kernel.directory.length := harch.cursorLe
+      have hhead_read : ∃ eHead, Z2LexicalProofKernel.read k' headRef = .ok eHead :=
+        batch_head_readable properPC 1 oldCaps ir.origin.path count w.rt.kernel prevRef hcur_le hprev_kread
+      have henv'_act : activeEnv k' (Value.ref headRef :: env) = true := by
+        rw [activeEnv_cons, Bool.and_eq_true]
+        exact ⟨activeValue_ref_of_read hhead_read.choose_spec,
+          batch_activeEnv properPC 1 oldCaps ir.origin.path count w.rt.kernel prevRef hcur_le hlive.envActive⟩
+      let lay' : Layout := ⟨0 :: w.rt.layout.refs.map (· + 1),
+        w.rt.layout.nums.map (· + 1), w.rt.layout.sets.map (· + 1)⟩
+      let k_next : State := { k' with focus := .run deliverPC (Value.ref headRef :: env) }
+      let rt' : RTState := ⟨k_next, lay', newMetas ++ w.rt.metas, w.rt.transports⟩
+      have hstep : step k.rows a w.rt = .ok (.step rt') := by
+        have hne : (pc == k.rows.length + 2) = false := beq_false_of_ne (by have := hlive.pcLt; omega)
+        have heval_c : evalTmIn env w.rt.layout (.var 0) = .ok count := by
+          simp [evalTmIn, hlive.numsOk, evalTm, Bind.bind, Except.bind, Pure.pure, Except.pure]
+        unfold step
+        rw [hlive.focusRun]
+        simp only [hne, Bool.false_eq_true, ↓reduceIte, hlive.rowAt, stepRow, hhead,
+          heval_c, hprev_slot, hprev_kread, hprev_kval, hstep_slot, hlive.numsOk, hlive.setsOk,
+          Bind.bind, Except.bind, Pure.pure, Except.pure]
+        change (if activeEnv k' (Value.ref headRef :: env) = true then _ else _) = _
+        simp only [henv'_act, ↓reduceIte]
+        rfl
+      -- 5. Pay BM4 `bm4_batch` (`cbRow = 1 < H`, `chain2` from `ir.grade = 2`)
+      have h2 : 2 ≤ V := bookBound_ge_two k.rows a
+      have hchain2 : validChain w.snap H w.snap.active (List.range 2) = true := by
+        have hr := hlive.running
+        change validChain w.snap H w.snap.active (List.range ir.grade) = true at hr
+        rwa [hgrade2] at hr
+      obtain ⟨c, out, hstrict, hval', hseed', hslots_len, _, hpre', hrun1, hslots_ok,
+        hcarry_old, hslots_edges⟩ :=
+        bm4_batch (height := V + 3) (H := H) (count := count) (cbRow := 1)
+          (baseAddr := w.rt.kernel.directory.length) harch.snapValid harch.seeded (by omega) hchain2
+      let slots := reserveSlots w.snap 1 count 0
+      -- 6. Define extended Archive for all `count` newly created batch callbacks
+      let basePos := w.rt.kernel.directory.length
+      let cbGuard : Option Z2LexicalSignedBook.Test := rowArithGuard cbRow
+      let mkCbInfo (j : Nat) (hj : j < count) : CellInfo :=
+        ⟨.closure (.k (.atom (.mem (numeralTm (count - 1 - j)) (.inr ss[0]?))))
+           properPC none 1 [] [] nsTail ss (rowScope cbRow)
+           [tag (.proof (Z2LexicalClosedBookEmitInd.tok (.var 0))),
+            tag Z2LexicalClosedBookEmitInd.step,
+            tag (.kont (Z2LexicalClosedBookEmitInd.tok (.succ (.var 0))))]
+           cbGuard true (count - 1 - j) (batchPrevRef w.rt.kernel prevRef j) stepRef,
+         1, slots[j]'(by simp [slots, reserveSlots]; exact hj), 1⟩
+      let arch' : Archive := fun r =>
+        if hcond : basePos ≤ r.pos ∧ r.pos < basePos + count ∧ r.serial = baseSerial + (r.pos - basePos) then
+          some (mkCbInfo (r.pos - basePos) (by omega))
+        else w.archive r
+      let w' : NormWorld := ⟨rt', out, arch'⟩
+      have hcb_guard_absent : ∀ ar, cbRow = .arithmetic ar → ar.guard = .absent := by
+        intro ar har
+        rw [har] at hcb_at
+        exact book_previous_link_pa_guard k hrow_mem (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hhead]) hcb_at
+      have harch'_old : ∀ r c0, w.archive r = some c0 → arch' r = some c0 := by
+        intro r c0 hc0
+        have hr_lt : r.pos < basePos := by
+          have := (harch.cells r c0 hc0).1; omega
+        dsimp only [arch']
+        have hnot : ¬ (basePos ≤ r.pos ∧ r.pos < basePos + count ∧ r.serial = baseSerial + (r.pos - basePos)) := by
+          omega
+        simp [hnot, hc0]
+      have harch'_new : ∀ j (hj : j < count),
+          arch' (batchRef w.rt.kernel j) = some (mkCbInfo j hj) := by
+        intro j hj
+        have hcond : basePos ≤ basePos + j ∧ basePos + j < basePos + count ∧
+            baseSerial + j = baseSerial + (basePos + j - basePos) :=
+          ⟨by omega, by omega, by omega⟩
+        simp only [arch', batchRef]
+        change (if h : basePos ≤ basePos + j ∧ basePos + j < basePos + count ∧
+            baseSerial + j = baseSerial + (basePos + j - basePos) then
+            some (mkCbInfo (basePos + j - basePos) (by omega)) else _) = _
+        rw [dif_pos hcond]
+        have hsub : basePos + j - basePos = j := Nat.add_sub_cancel_left basePos j
+        simp [hsub]
+      -- 7. Prove `ArchiveInv k w'`
+      have hscope' : scopeGuard k_next = true := by
+        have hsg := harch.guard
+        simp only [scopeGuard, Bool.and_eq_true, decide_eq_true_eq] at hsg
+        change scopeGuard k' = true
+        refine Z2LexicalScope.batch_scope properPC 1 oldCaps ir.origin.path count w.rt.kernel prevRef
+          hsg.2 hsg.1 ?_ ⟨ePrev, hprev_kread⟩
+        intro r hr
+        simp only [oldCaps, oldScalars, List.mem_filterMap] at hr
+        obtain ⟨v, hv_mem, hv_eq⟩ := hr
+        rcases List.mem_cons.mp hv_mem with rfl | hv_sc
+        · cases hv_eq; exact ⟨eStep, hstep_kread⟩
+        · rcases List.mem_append.mp hv_sc with hnm | hsm
+          · obtain ⟨_, _, rfl⟩ := List.mem_map.mp hnm; cases hv_eq
+          · obtain ⟨_, _, rfl⟩ := List.mem_map.mp hsm; cases hv_eq
+      have hdir' : DirSerialsOK k_next := by
+        have hd := dirSerialsOK_reserveBatch properPC 1 oldCaps ir.origin.path count w.rt.kernel prevRef harch.dirSerials
+        exact ⟨hd.serialLt, hd.serialInj, hd.markerOwned⟩
+      have htele := batch_telescope properPC 1 oldCaps ir.origin.path count w.rt.kernel prevRef hcur_le
+      have hact_le : w.snap.active ≤ out.active := hpre'.grows
+      have hslot_ge_act : ∀ j (hj : j < count), w.snap.active ≤ slots[j]'(by simp [slots, reserveSlots]; exact hj) := by
+        intro j hj
+        have h1lt : 1 < w.snap.active := by have := harch.activeMin; omega
+        have htip := Z2LexicalBM4ReserveTransport.tip_at_least (s := w.snap) (b := 1) (j := 0 + j) h1lt
+        simp only [slots, reserveSlots, List.getElem_map, List.getElem_range]
+        exact Nat.le_trans (Nat.le_add_right _ _) htip
+      have harch' : ArchiveInv k w' := by
+        refine ⟨hscope', hdir', ?_, hval', hseed',
+          Nat.le_trans harch.activeMin hact_le, ?_, ?_⟩
+        · intro m hm
+          have hmb := metas_bounded_after_batch (count := count) (outerNums := nsTail.length)
+            (setsLen := ss.length) harch.metasBounded m hm
+          change m.serial < k'.nextSerial
+          rw [batch_nextSerial_eq]; exact hmb
+        · intro r1 r2 i1 i2 h1 h2 hlt
+          dsimp only [w', arch'] at h1 h2
+          by_cases c1 : basePos ≤ r1.pos ∧ r1.pos < basePos + count ∧ r1.serial = baseSerial + (r1.pos - basePos) <;>
+          by_cases c2 : basePos ≤ r2.pos ∧ r2.pos < basePos + count ∧ r2.serial = baseSerial + (r2.pos - basePos)
+          · rw [dif_pos c1, Option.some.injEq] at h1; subst h1
+            rw [dif_pos c2, Option.some.injEq] at h2; subst h2
+            have hj1 : r1.pos - basePos < count := by omega
+            have hj2 : r2.pos - basePos < count := by omega
+            have hjlt : r1.pos - basePos < r2.pos - basePos := by omega
+            have hedge := (hslots_edges (r1.pos - basePos) hj1 1 (by omega)).2 (r2.pos - basePos) hj2 hjlt
+            exact (Z2LexicalBM4ShadowTotal.ancestor_gap hedge).1
+          · rw [dif_pos c1, Option.some.injEq] at h1; subst h1
+            rw [dif_neg c2] at h2
+            have := (harch.cells r2 i2 h2).1; omega
+          · rw [dif_neg c1] at h1
+            rw [dif_pos c2, Option.some.injEq] at h2; subst h2
+            have hcol1 := (harch.cells r1 i1 h1).2.2.1
+            have hge := hslot_ge_act (r2.pos - basePos) (by omega)
+            exact Nat.lt_of_lt_of_le hcol1 hge
+          · rw [dif_neg c1] at h1
+            rw [dif_neg c2] at h2
+            exact harch.colMono r1 r2 i1 i2 h1 h2 hlt
+        · intro r info hinfo
+          dsimp only [w', arch'] at hinfo
+          by_cases hc : basePos ≤ r.pos ∧ r.pos < basePos + count ∧ r.serial = baseSerial + (r.pos - basePos)
+          · rw [dif_pos hc, Option.some.injEq] at hinfo
+            subst hinfo
+            let j := r.pos - basePos
+            have hj : j < count := by omega
+            have hr_eq : r = batchRef w.rt.kernel j := by
+              rcases r with ⟨rpos, rser⟩
+              dsimp only [j, basePos, baseSerial] at hc ⊢
+              simp only [batchRef, Ref.mk.injEq]
+              exact ⟨by omega, hc.2.2⟩
+            have hcell_all : ∀ (jj : Nat) (hjj : jj < count),
+                CellInv k w' (batchRef w.rt.kernel jj) (mkCbInfo jj hjj) := by
+              intro jj hjj
+              obtain ⟨hsl_lt, _, hsl_vc⟩ := hslots_ok jj hjj
+              have hread_j := htele.2.2 jj hjj
+              refine ⟨by change basePos + jj < k'.cursor; rw [batch_cursor_eq, batch_dir_len]; omega,
+                by dsimp only [mkCbInfo]; omega, hsl_lt, by dsimp only [mkCbInfo]; omega, hsl_vc, ?_, ?_⟩
+              · intro tp htp nm hnm
+                dsimp only [mkCbInfo, CellKind.proto?] at htp
+                cases htp
+                cases hss0 : ss[0]? with
+                | none => rw [hss0] at hnm; cases hnm
+                | some nm0 =>
+                  rw [hss0] at hnm
+                  simp only [protoMentions, normFormulaMentions] at hnm
+                  subst hnm
+                  have hmem0 : nm ∈ ss := List.mem_of_getElem? hss0
+                  exact ((hlive.setsKnown nm hmem0).after_batch properPC 1 oldCaps ir.origin.path count hcur_le prevRef).mono_bound
+                    (by change w.rt.kernel.cursor ≤ basePos + jj; omega)
+              · refine ⟨by simp, (fun _ _ hbad => nomatch hbad), (fun _ _ hbad => nomatch hbad), rfl,
+                  Nat.le_trans harch.activeMin (hslot_ge_act jj hjj), hcb_lt,
+                  ⟨cbRow, hcb_at, rfl,
+                    by simpa [view, tag] using hcb_view, hcb_gr,
+                    fun ar har => by dsimp only [cbGuard]; rw [har]; rfl⟩,
+                  _, _, hread_j, rfl, rfl, rfl,
+                  (fun hneK => absurd rfl (hneK _)),
+                  ?_, ?_, ?_, ?_⟩
+                · exact lookupMeta_batch_new baseSerial count nsTail.length ss.length jj w.rt.metas hjj
+                · intro nm hnm
+                  exact ((hlive.setsKnown nm hnm).after_batch properPC 1 oldCaps ir.origin.path count hcur_le prevRef).mono_bound
+                    (by change w.rt.kernel.cursor ≤ basePos + jj; omega)
+                · intro gd hgd
+                  cases hcb : cbRow with
+                  | previous _ => dsimp only [cbGuard] at hgd; rw [hcb] at hgd; cases hgd
+                  | arithmetic ar =>
+                    dsimp only [cbGuard] at hgd; rw [hcb] at hgd; cases hgd
+                    have hga := hcb_guard_absent ar hcb
+                    rw [hga]; exact ⟨fun _ => rfl, trivial⟩
+                · simp only [↓reduceIte]
+                  refine ⟨trivial, trivial, hss_pos, rfl, trivial,
+                    Nat.le_trans hcb_scn hlive.scopeNum, Nat.le_trans hcb_scs hlive.scopeSet,
+                    trivial, ?_, ?_⟩
+                  · cases jj with
+                    | zero =>
+                      have hsub0 : count - 1 - 0 + 1 = count := by omega
+                      refine ⟨prevInfo, harch'_old prevRef prevInfo hprev_arch,
+                        by have := hprev_cell.1; change prevRef.pos < basePos + 0; omega,
+                        (hcarry_old prevInfo.row prevInfo.col (by have := hprev_cell.2.1; omega) hprev_anc).2 0 hjj,
+                        by rw [hsub0]; exact hprev_tp⟩
+                    | succ j' =>
+                      have hj' : j' < count := by omega
+                      have hsubS : count - 1 - (j' + 1) + 1 = count - 1 - j' := by omega
+                      refine ⟨mkCbInfo j' hj', harch'_new j' hj',
+                        by change basePos + j' < basePos + (j' + 1); omega,
+                        (hslots_edges j' hj' 1 (by omega)).2 (j' + 1) hjj (by omega),
+                        by simp only [mkCbInfo, CellKind.proto?, hsubS]⟩
+                  · refine ⟨stepInfo, harch'_old stepRef stepInfo hstep_arch,
+                      by have := hstep_cell.1; change stepRef.pos < basePos + jj; omega,
+                      (hcarry_old stepInfo.row stepInfo.col (by have := hstep_cell.2.1; omega) hstep_anc).2 jj hjj,
+                      hstep_tp_any (count - 1 - jj)⟩
+            have hgoal : CellInv k w' r (mkCbInfo j hj) := by rw [hr_eq]; exact hcell_all j hj
+            exact hgoal
+          · rw [dif_neg hc] at hinfo
+            have hc0 := harch.cells r info hinfo
+            apply cellInv_mono_ext (w := w) (w' := w')
+              (by change w.rt.kernel.cursor ≤ k'.cursor; rw [batch_cursor_eq, batch_dir_len]; omega)
+              (by change w.rt.kernel.nextSerial ≤ k'.nextSerial; rw [batch_nextSerial_eq]; omega)
+              hact_le
+              (fun x e _ hr => batch_read_old properPC 1 oldCaps ir.origin.path count w.rt.kernel prevRef hcur_le hr)
+              (fun nm hnm => batch_knownName properPC 1 oldCaps ir.origin.path count w.rt.kernel prevRef hcur_le hnm)
+              (fun ser m hser hm => by
+                change lookupMeta (newMetas ++ w.rt.metas) ser = some m
+                rw [lookupMeta_batch_old baseSerial count nsTail.length ss.length ser w.rt.metas hser]
+                exact hm)
+              harch.dirSerials
+              (fun row i j hj ha => hpre'.earlier row i j hj ha)
+              (fun j gr hj hvc => validChain_of_prefix hpre' hj hvc)
+              harch'_old
+              hc0
+      -- 8. Prove `LiveInvAt` at `deliverPC` (`.delivery` view)
+      have hhead_info : ∃ headInfo, arch' headRef = some headInfo ∧
+          ancestor out.matrix headInfo.row headInfo.col out.active = true ∧
+          headInfo.kind.proto? goal = some (.k (.atom (.mem .zero (.inr ss[0]?)))) := by
+        cases count with
+        | zero =>
+          have hhr : headRef = prevRef := htele.1 rfl
+          rw [hhr]
+          exact ⟨prevInfo, harch'_old prevRef prevInfo hprev_arch,
+            (hcarry_old prevInfo.row prevInfo.col (by have := hprev_cell.2.1; omega) hprev_anc).1,
+            hprev_tp⟩
+        | succ n =>
+          have hhr : headRef = batchRef w.rt.kernel n := htele.2.1 n rfl
+          rw [hhr]
+          refine ⟨mkCbInfo n (Nat.lt_succ_self n), harch'_new n (Nat.lt_succ_self n),
+            (hslots_edges n (Nat.lt_succ_self n) 1 (by omega)).1, ?_⟩
+          have hsub : n + 1 - 1 - n = 0 := by omega
+          simp only [mkCbInfo, CellKind.proto?, hsub]; rfl
+      obtain ⟨headInfo, hhead_arch, hhead_anc, hhead_tp⟩ := hhead_info
+      have hlive' : LiveInvAt k w' deliverPC (Value.ref headRef :: env) delRow (count :: nsTail) ss := by
+        refine ⟨hdel_lt, hdel_at, rfl, henv'_act,
+          readNums_shift_cons hlive.numsOk, readSets_shift_cons hlive.setsOk, ?_,
+          Nat.le_trans hdel_scn hlive.scopeNum, Nat.le_trans hdel_scs hlive.scopeSet,
+          by rw [hdel_gr]; exact hrun1, ?_, by rw [hdel_view]; simp, ?_, ?_⟩
+        · intro nm hnm
+          exact ((hlive.setsKnown nm hnm).after_batch properPC 1 oldCaps ir.origin.path count hcur_le prevRef).mono_bound
+            (by change w.rt.kernel.cursor ≤ k'.cursor; rw [batch_cursor_eq, batch_dir_len]; omega)
+        · intro ar har
+          rw [har] at hdel_at
+          have hga := book_previous_link_pa_guard k hrow_mem (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hhead]) hdel_at
+          rw [hga]; trivial
+        · intro ts' hts' _; rw [hdel_view] at hts'; cases hts'
+        · rw [hdel_view]
+          exact ⟨hss_pos, headRef, headInfo, baseRef, baseInfo, rfl,
+            (readRefSlot_afterSave_none.2 1).trans hbase_slot,
+            hhead_arch, harch'_old baseRef baseInfo hbase_arch,
+            hhead_anc, (hcarry_old baseInfo.row baseInfo.col (by have := hbase_cell.2.1; omega) hbase_anc).1,
+            hhead_tp, hbase_tp⟩
+      exact ⟨w', hstep, hstrict, ⟨harch', deliverPC, Value.ref headRef :: env, delRow, count :: nsTail, ss, hlive'⟩⟩
+
+/-! ### 13. Step 7/7: `step_open_preserves` (`EmitComp.Head.openPack` + immediate `doInvoke`) -/
+
+private theorem numeralTm_inj : ∀ {m n : Nat}, numeralTm m = numeralTm n → m = n
+  | 0, 0, _ => rfl
+  | _ + 1, 0, h => by cases h
+  | 0, _ + 1, h => by cases h
+  | _ + 1, _ + 1, h => congrArg Nat.succ (numeralTm_inj (Tm.succ.inj h))
+
+private def renameCellKind (v : Z2LexicalProofKernel.View) : CellKind → CellKind
+  | .observer => .observer
+  | .closure tp bodyPC formal arity capRefs capTags nums sets bodyScope bodyTags bodyGuard
+      isBatchCb batchIdx batchPrev batchStep =>
+    .closure (tp.mapNames v.name) bodyPC formal arity (capRefs.map v.ref) capTags nums
+      (sets.map v.name) bodyScope bodyTags bodyGuard isBatchCb batchIdx
+      (v.ref batchPrev) (v.ref batchStep)
+  | .marker owner originPath frame body nums sets =>
+    .marker (v.name owner) originPath frame body nums (sets.map v.name)
+  | .packed markerRef n payloadRef owner originPath frame body mNums mSets =>
+    .packed (v.ref markerRef) n (v.ref payloadRef) (v.name owner) originPath frame body
+      mNums (mSets.map v.name)
+
+private theorem NameValidBefore.after_copyView_old {s : State} (hc : s.cursor ≤ s.directory.length)
+    {b : Nat} {tok : Ref} (hb : b ≤ tok.pos) (htok : tok.pos < s.cursor)
+    {bound : Nat} {nm : Name} (h : NameValidBefore s bound nm) :
+    NameValidBefore (copyView s (viewAt s b) tok) bound nm := by
+  refine ⟨knownName_after_copyView_old hc hb htok h.1, ?_, ?_⟩
+  · cases nm with
+    | empty | driver => trivial
+    | owned i =>
+      have hi : i < s.nextSerial := h.2.1
+      change i < s.nextSerial + s.cursor; omega
+  · intro ser hser
+    obtain ⟨m', me, mrec, hlt, hmser, hr, hv⟩ := h.2.2 ser hser
+    exact ⟨m', me, mrec, hlt, hmser, copyView_read_old hc hb htok hr, hv⟩
+
+private theorem NameValidBefore.after_copyView_moved {s : State} (hd : DirSerialsOK s)
+    (hc : s.cursor ≤ s.directory.length) {b : Nat} {tok : Ref} (hb : b ≤ tok.pos) (htok : tok.pos < s.cursor)
+    {origPos : Nat} {nm : Name} (hlo : b ≤ origPos) (hhi : origPos ≤ tok.pos)
+    (h : NameValidBefore s origPos nm) :
+    NameValidBefore (copyView s (viewAt s b) tok) (s.cursor + (origPos - b)) ((viewAt s b).name nm) := by
+  cases nm with
+  | empty =>
+    exact ⟨rfl, trivial, fun _ hbad => by cases hbad⟩
+  | driver =>
+    exact ⟨rfl, trivial, fun _ hbad => by cases hbad⟩
+  | owned ser =>
+    obtain ⟨m', me, mrec, hlt, hmser, hr, hv⟩ := h.2.2 ser rfl
+    obtain ⟨hm'_cur, hm'_get, hm'_ser⟩ := Z2LexicalScope.fetch_iff.mp hr
+    by_cases hbefore : m'.pos < b
+    · have hfix : (viewAt s b).name (.owned ser) = .owned ser := by
+        rw [← hmser, hm'_ser]; exact viewAt_name_earlier hd hc hbefore hm'_get
+      rw [hfix]
+      exact (h.after_copyView_old hc hb htok).mono_bound (by omega)
+    · have hge : b ≤ m'.pos := by omega
+      have hren : (viewAt s b).name (.owned ser) = .owned (s.nextSerial + m'.pos) :=
+        viewAt_name_inBlock hd hc hge hm'_cur hm'_get hv
+      rw [hren]
+      have hmv_read := copyView_read_moved hc hb htok hge (by omega) hr
+      have hmv_val : (⟨s.nextSerial + m'.pos, me.authored, (viewAt s b).record me.value⟩ : Entry).value =
+          .marker (.owned (s.nextSerial + m'.pos)) ((viewAt s b).recipe mrec) := by
+        simp [hv, Z2LexicalProofKernel.View.record, hren]
+      have hmv_ref_pos : ((viewAt s b).ref m').pos = s.cursor + (m'.pos - b) := by
+        simp [Z2LexicalProofKernel.View.ref, viewAt, hge, hm'_cur]
+      have hmv_ref_ser : ((viewAt s b).ref m').serial = s.nextSerial + m'.pos := by
+        simp [Z2LexicalProofKernel.View.ref, viewAt, hge, hm'_cur]
+      refine ⟨?_, ?_, ?_⟩
+      · obtain ⟨hmv_lt, hmv_get, _⟩ := Z2LexicalScope.fetch_iff.mp hmv_read
+        simp only [knownName, List.any_eq_true]
+        refine ⟨⟨s.nextSerial + m'.pos, me.authored, (viewAt s b).record me.value⟩, ?_,
+          by simp [hv, Z2LexicalProofKernel.View.record, hren]⟩
+        rw [List.mem_iff_getElem?]
+        exact ⟨((viewAt s b).ref m').pos, by rw [List.getElem?_take_of_lt hmv_lt]; exact hmv_get⟩
+      · change s.nextSerial + m'.pos < s.nextSerial + s.cursor; omega
+      · intro ser' hser'
+        cases Name.owned.inj hser'
+        exact ⟨(viewAt s b).ref m', ⟨s.nextSerial + m'.pos, me.authored, (viewAt s b).record me.value⟩,
+          (viewAt s b).recipe mrec, by rw [hmv_ref_pos]; omega, hmv_ref_ser, hmv_read, hmv_val⟩
+
+private theorem closureContract_mapNames {tp : ResolvedProto} {formal : Option Ty} {arity : Nat}
+    {bodyScope : Depth} {bodyTags capTags : List Tag} {nums : List Nat} {sets : List Name}
+    (f : Name → Name)
+    (hcc : ClosureContract tp formal arity bodyScope bodyTags capTags nums sets) :
+    ClosureContract (tp.mapNames f) formal arity bodyScope bodyTags capTags nums (sets.map f) := by
+  cases tp with
+  | bot => cases hcc
+  | k a =>
+    rcases hcc with ⟨rfl, rfl, hbn, hbs, hmkNum, pIn, hbt, hpIn⟩
+    exact ⟨rfl, rfl, hbn, by simpa using hbs, hmkNum, pIn, hbt, by rw [resolveProtoExact_mapNames, hpIn]⟩
+  | p a b =>
+    rcases hcc with ⟨rfl, rfl, hbn, hbs, hmkNum, p1, p2, hbt, hp1, hp2⟩
+    exact ⟨rfl, rfl, hbn, by simpa using hbs, hmkNum, p1, p2, hbt,
+      by rw [resolveProtoExact_mapNames, hp1], by rw [resolveProtoExact_mapNames, hp2]⟩
+  | atom nf =>
+    cases nf with
+    | bot | truth | mem _ _ | neg _ | imp _ _ | and _ _ | or _ _ | iff _ _ => cases hcc
+    | eqN t1 t2 => exact hcc
+    | all s body =>
+      cases s with
+      | num =>
+        rcases hcc with ⟨rfl, rfl, hbn, hbs, hcapSc, hcapMark, hmkNum, fBody, hbt, hfBody⟩
+        exact ⟨rfl, rfl, hbn, by simpa using hbs, by simpa using hcapSc, hcapMark, hmkNum, fBody, hbt,
+          by rw [normFormula_mapNames, hfBody]⟩
+      | set =>
+        rcases hcc with ⟨rfl, rfl, hbn, hbs, hnoMark, hcapSc, fBody, hbt, hfBody⟩
+        exact ⟨rfl, rfl, hbn, by simpa using hbs, hnoMark, by simpa using hcapSc, fBody, hbt,
+          by rw [normFormula_mapNames, hfBody]⟩
+    | ex s body =>
+      rcases hcc with ⟨rfl, rfl, hbn, hbs, hmkNum, fAll, hbt, hfAll⟩
+      exact ⟨rfl, rfl, hbn, by simpa using hbs, hmkNum, fAll, hbt,
+        by rw [normFormula_mapNames, hfAll]; rfl⟩
+
+private theorem resolveSetSlot_map (f : Name → Name) (sd : Nat) (names : List Name) (x : Nat) :
+    resolveSetSlot sd (names.map f) x =
+      match resolveSetSlot sd names x with
+      | .inl i => .inl i
+      | .inr o => .inr (o.map f) := by
+  unfold resolveSetSlot
+  by_cases hx : x < sd
+  · simp [hx]
+  · simp [hx, List.getElem?_map]
+
+private theorem resolveInterface_view_tag (v : Z2LexicalProofKernel.View) (t : Interface) :
+    resolveInterface (v.tag t) = (resolveInterface t).mapNames v.name := by
+  unfold resolveInterface Z2LexicalProofKernel.View.tag
+  change resolveFm 0 (t.names.map v.name) (normFm 0 t.numbers t.body) =
+    (resolveFm 0 t.names (normFm 0 t.numbers t.body)).mapNames v.name
+  suffices h : ∀ (sd : Nat) (f : Fm),
+      resolveFm sd (t.names.map v.name) f = (resolveFm sd t.names f).mapNames v.name from h 0 _
+  intro sd f
+  induction f generalizing sd with
+  | bot | eqN _ _ => rfl
+  | mem a x =>
+    simp only [resolveFm, ResolvedFm.mapNames, resolveSetSlot_map]
+  | eqS x y =>
+    simp only [resolveFm, rPair, rImp, rEither, ResolvedFm.mapNames, resolveSetSlot_map]
+  | neg a ih => simp [resolveFm, ResolvedFm.mapNames, ih]
+  | and a b iha ihb => simp [resolveFm, rPair, ResolvedFm.mapNames, iha, ihb]
+  | or a b iha ihb => simp [resolveFm, rEither, ResolvedFm.mapNames, iha, ihb]
+  | all s a ih => cases s <;> simp [resolveFm, ResolvedFm.mapNames, ih]
+  | ex s a ih => cases s <;> simp [resolveFm, ResolvedFm.mapNames, ih]
+
+private theorem list_map_id_of_mem {α : Type} {f : α → α} :
+    ∀ {l : List α}, (∀ x ∈ l, f x = x) → l.map f = l
+  | [], _ => rfl
+  | x :: xs, h => by
+    simp only [List.map_cons, h x List.mem_cons_self,
+      list_map_id_of_mem (fun y hy => h y (List.mem_cons_of_mem _ hy))]
+
+theorem step_open_preserves {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {w : NormWorld} {pc : Nat} {env : Env} {cr : Z2LexicalClosedBookEmitComp.Row}
+    {ns : List Nat} {ss : List Name}
+    {ownerIdx tokenIdx callerIdx : Nat} {nTm : Tm} {fwd : Z2LexicalClosedBookEmitComp.OpenForward}
+    (harch : ArchiveInv k w)
+    (hlive : LiveInvAt k w pc env
+      (.previous (.previous (.previous (.previous (.comprehension cr))))) ns ss)
+    (hhead : cr.head = .openPack ownerIdx tokenIdx nTm callerIdx fwd)
+    (hready : CompReady cr) :
+    (∃ rt1 res,
+      step k.rows a w.rt = .ok (.step rt1) ∧
+      step k.rows a rt1 = .ok (.observed res) ∧
+      ObserverSound a) ∨
+    (∃ (rt1 : RTState) (w2 : NormWorld),
+      step k.rows a w.rt = .ok (.step rt1) ∧
+      step k.rows a rt1 = .ok (.step w2.rt) ∧
+      Strict w2.snap.matrix w.snap.matrix ∧
+      BookInv k w2) := by
+  let V := bookBound k.rows a
+  let H := V + 1
+  let goal := (Z2LexicalClosedBookEntry.ofChecked p a h).goal
+  rcases hready with ⟨_, hcr_h⟩
+  rw [hhead] at hcr_h
+  rcases hcr_h with ⟨rfl, _, originPath, frame, body, hown_at, htok_at, hcal_at, hsc_n, hsc_s⟩
+  have hown_lt : ownerIdx < cr.frame.length := (List.getElem?_eq_some_iff.mp hown_at).1
+  have htok_lt : tokenIdx < cr.frame.length := (List.getElem?_eq_some_iff.mp htok_at).1
+  have hcal_lt : callerIdx < cr.frame.length := (List.getElem?_eq_some_iff.mp hcal_at).1
+  -- 1. Extract live marker, token, and caller cells from `hlive.frameOK`
+  have hframe := hlive.frameOK
+  change ∀ i (hi : i < (cr.frame.map tag).length), _ at hframe
+  obtain ⟨mRef, mInfo, _, hm_arch, hm_anc, hm_match⟩ := hframe ownerIdx (by simp; exact hown_lt)
+  obtain ⟨tokRef, tokInfo, htok_slot, htok_arch, _, htok_match⟩ := hframe tokenIdx (by simp; exact htok_lt)
+  obtain ⟨calRef, calInfo, hcal_slot, hcal_arch, hcal_anc, hcal_match⟩ := hframe callerIdx (by simp; exact hcal_lt)
+  have hown_tag : (cr.frame.map tag)[ownerIdx]'(by simp; exact hown_lt) =
+      .marker originPath frame body := by
+    have h1 := List.getElem?_eq_getElem hown_lt; rw [hown_at, Option.some.injEq] at h1; simp [← h1, tag]
+  have htok_tag : (cr.frame.map tag)[tokenIdx]'(by simp; exact htok_lt) =
+      .ordinary (.atom (.mem (.var 0) 0)) := by
+    have h1 := List.getElem?_eq_getElem htok_lt; rw [htok_at, Option.some.injEq] at h1; simp [← h1, tag, value]
+  have hcal_tag : (cr.frame.map tag)[callerIdx]'(by simp; exact hcal_lt) =
+      .ordinary (.k (value (body.weaken .set))) := by
+    have h1 := List.getElem?_eq_getElem hcal_lt; rw [hcal_at, Option.some.injEq] at h1; simp [← h1, tag]
+  rw [hown_tag] at hm_match
+  rw [htok_tag] at htok_match
+  rw [hcal_tag] at hcal_match
+  obtain ⟨ownerNm, mNums, mSets, hm_kind, hm_ns, hss_eq⟩ := hm_match
+  have hm_cell := harch.cells mRef mInfo hm_arch
+  rcases hm_cell with ⟨hm_pos, hm_row_le, hm_col_lt, _, _, _, hm_body⟩
+  rw [hm_kind] at hm_body
+  rcases hm_body with ⟨hm_row_eq, hm_col_min, _, hm_owner, hm_nl, hm_sl, hbody_sc, hm_kread, hm_sets_valid⟩
+  -- Deduce `ns = v :: mNums`
+  have hns_ge : mNums.length + 1 ≤ ns.length := by
+    have : cr.scope.num ≤ ns.length := hlive.scopeNum; omega
+  have hns_ex : ∃ v, ns = v :: mNums := by
+    rcases hm_ns with hsame | hv
+    · rw [hsame] at hns_ge; omega
+    · exact hv
+  obtain ⟨v, rfl⟩ := hns_ex
+  -- Deduce `tokInfo` MUST be `.packed mRef v payRef ...` (same `mRef` via `DirSerialsOK`!)
+  have htok_tp : tokInfo.kind.proto? goal = some (.atom (.mem (numeralTm v) (.inr (some ownerNm)))) := by
+    simpa [CellMatchesTag, hss_eq, resolveProtoExact, normFormula, normTm, evalClosedUnder,
+      resolveSetSlot] using htok_match
+  have htok_cell := harch.cells tokRef tokInfo htok_arch
+  rcases htok_cell with ⟨htok_pos, _, htok_col_lt, _, _, _, htok_body⟩
+  cases htk : tokInfo.kind with
+  | observer => rw [htk] at htok_tp; cases htok_tp
+  | marker _ _ _ _ _ _ => rw [htk] at htok_tp; cases htok_tp
+  | closure tp0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
+    rw [htk] at htok_tp htok_body
+    simp only [CellKind.proto?, Option.some.injEq] at htok_tp
+    exact absurd htok_tp (htok_body.2.2.1 _ _)
+  | packed mRef' n' payRef ownerNm' originPath' frame' body' mNums' mSets' =>
+    rw [htk] at htok_tp htok_body
+    simp only [CellKind.proto?, Option.some.injEq] at htok_tp
+    have hmem_eq : NormFormula.mem (numeralTm n') (.inr (some ownerNm')) =
+        NormFormula.mem (numeralTm v) (.inr (some ownerNm)) := ResolvedProto.atom.inj htok_tp
+    have hn_eq : n' = v := numeralTm_inj (NormFormula.mem.inj hmem_eq).1
+    have hown_eq : ownerNm' = ownerNm := Option.some.inj (Sum.inr.inj (NormFormula.mem.inj hmem_eq).2)
+    subst n'; subst ownerNm'
+    rcases htok_body with ⟨_, _, _, hm'_lt_tok, hpay_lt_tok,
+      ⟨mInfo', hm'_arch, hm'_kind, hm'_anc_tok⟩,
+      ⟨payInfo, hpay_arch, hpay_anc_tok, hpay_tp⟩,
+      ⟨eTok, htok_kread, htok_kval⟩⟩
+    -- Prove `mRef' = mRef` using `DirSerialsOK.serialInj`
+    have hm'_cell := harch.cells mRef' mInfo' hm'_arch
+    rcases hm'_cell with ⟨hm'_pos, _, _, _, _, _, hm'_body⟩
+    rw [hm'_kind] at hm'_body
+    have hm'_owner := hm'_body.2.2.2.1
+    have hm'_kread := hm'_body.2.2.2.2.2.2.2.1
+    have hser_eq : mRef'.serial = mRef.serial := Name.owned.inj (hm'_owner.symm.trans hm_owner)
+    obtain ⟨_, hm_get, hm_es⟩ := Z2LexicalScope.fetch_iff.mp hm_kread
+    obtain ⟨_, hm'_get, hm'_es⟩ := Z2LexicalScope.fetch_iff.mp hm'_kread
+    have hpos_eq : mRef'.pos = mRef.pos :=
+      harch.dirSerials.serialInj mRef'.pos mRef.pos _ _ hm'_get hm_get (by simp [hser_eq])
+    have hmRef_eq : mRef' = mRef := by
+      cases mRef; cases mRef'; simp only [Ref.mk.injEq]; exact ⟨hpos_eq, hser_eq⟩
+    subst mRef'
+    have hmInfo_eq : mInfo' = mInfo := Option.some.inj (hm'_arch.symm.trans hm_arch)
+    subst mInfo'
+    have hmKind_eq := hm'_kind.symm.trans hm_kind
+    cases hmKind_eq
+    -- Caller properties (`calInfo.proto? = some (.k (resolveProtoExact (v :: mNums) mSets (value body)))`)
+    have hcal_tp : calInfo.kind.proto? goal = some (.k (resolveProtoExact (v :: mNums) mSets (value body))) := by
+      simp only [CellMatchesTag, hss_eq] at hcal_match
+      have hwk : resolveProtoExact (v :: mNums) (ownerNm :: mSets) (.k (value (body.weaken .set))) =
+          .k (resolveProtoExact (v :: mNums) mSets (value body)) := by
+        simp only [Z2LexicalHilbertIngress.Formula.weaken, value_subst, resolveProtoExact]
+        exact congrArg ResolvedProto.k
+          (resolveProtoExact_weaken_set (protoScoped_value ⟨mNums.length + 1, mSets.length⟩ body ▸ hbody_sc))
+      rwa [hwk] at hcal_match
+    have hcal_cell := harch.cells calRef calInfo hcal_arch
+    have hcal_row_lt : calInfo.row < mInfo.row := by
+      rw [cell_row_eq_of_proto? hcal_cell hcal_tp, hm_row_eq]
+      change (resolveProtoExact (v :: mNums) mSets (value body)).width + 1 < rank body + 2
+      rw [resolveProtoExact_width, protoWidth_value]; omega
+    have hcal_role : ∃ eCal, Z2LexicalProofKernel.read w.rt.kernel calRef = .ok eCal ∧
+        ((∃ q, eCal.value = .closure q) ∨ (∃ t, eCal.value = .terminal t)) := by
+      rcases hcal_cell with ⟨_, _, _, _, _, _, hcb⟩
+      cases hck : calInfo.kind with
+      | observer => rw [hck] at hcb; exact ⟨_, hcb.2.2.2.2.1, .inl ⟨_, rfl⟩⟩
+      | closure _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
+        rw [hck] at hcb; obtain ⟨e, q, hr, hv, _⟩ := hcb.2.2.2.2.2.2.2; exact ⟨e, hr, .inl ⟨q, hv⟩⟩
+      | marker _ _ _ _ _ _ => rw [hck] at hcal_tp; cases hcal_tp
+      | packed _ _ _ _ _ _ _ _ _ => rw [hck] at hcal_tp; cases hcal_tp
+    obtain ⟨eCal, hcal_kread, hcal_val_role⟩ := hcal_role
+    -- Payload `publicInterface` & `interfaceCompat`
+    obtain ⟨ePay, gotTag, hpay_kread, hpay_pub, hpay_res, _⟩ :=
+      publicInterface_of_cellInv harch hpay_arch hpay_tp (resolveProtoExact_value_ne_k _ _ _)
+    let mrec : Recipe := ⟨originPath, protoToFm (value body), mNums, mSets⟩
+    have hcompat : interfaceCompat gotTag (mrec.atNum v) = true := by
+      unfold interfaceCompat
+      apply beq_iff_eq.mpr
+      rw [hpay_res]
+      exact (resolveInterface_protoToFm_eq_resProtoInfo (v :: mNums) mSets (value body)).symm
+    -- 2. Execute physical `stepRow_openPack_exact`
+    let vView := viewAt w.rt.kernel mRef.pos
+    let kCopy := copyView w.rt.kernel vView tokRef
+    let movedPay := vView.ref payRef
+    have hcur_le : w.rt.kernel.cursor ≤ w.rt.kernel.directory.length := harch.cursorLe
+    have hm_le_tok : mRef.pos ≤ tokRef.pos := Nat.le_of_lt hm'_lt_tok
+    have hcal_new_read : ∃ e, Z2LexicalProofKernel.read kCopy calRef = .ok e :=
+      ⟨eCal, copyView_read_old hcur_le hm_le_tok htok_pos hcal_kread⟩
+    have hmov_new_read : ∃ e, Z2LexicalProofKernel.read kCopy movedPay = .ok e := by
+      by_cases hlt : payRef.pos < mRef.pos
+      · have hnot : ¬ (mRef.pos ≤ payRef.pos ∧ payRef.pos < w.rt.kernel.cursor) := by omega
+        have hfix : movedPay = payRef := by simp [movedPay, Z2LexicalProofKernel.View.ref, vView, viewAt, hnot]
+        rw [hfix]; exact ⟨ePay, copyView_read_old hcur_le hm_le_tok htok_pos hpay_kread⟩
+      · exact ⟨_, copyView_read_moved hcur_le hm_le_tok htok_pos (by omega) hpay_lt_tok hpay_kread⟩
+    have hstep1_row := stepRow_openPack_exact (s := w.rt) (env := env) (cr := cr)
+      hhead htok_slot hcal_slot harch.guard htok_kread htok_kval hm_kread rfl
+      hpay_kread hcal_kread hcal_val_role hm'_lt_tok hpay_lt_tok hpay_pub hcompat rfl
+      hcal_new_read hmov_new_read
+    let k1 : State := { kCopy with focus := .invoke calRef [.ref movedPay] }
+    let rt1 : RTState := ⟨k1, w.rt.layout, movedMetasOf w.rt vView ++ w.rt.metas, w.rt.transports⟩
+    have hstep1 : step k.rows a w.rt = .ok (.step rt1) := by
+      have hne : (pc == k.rows.length + 2) = false := beq_false_of_ne (by have := hlive.pcLt; omega)
+      unfold step
+      rw [hlive.focusRun]
+      simp only [hne, Bool.false_eq_true, ↓reduceIte, hlive.rowAt]
+      exact hstep1_row
+    -- 3. Pay BM4 `bm4_open`
+    let mMove := openingMove w.snap mInfo.col tokInfo.col
+    obtain ⟨cOpen, hstrict1, hval1, hseed1, hact1, hpre1, _, hmovEdges, hmovChain,
+      ⟨hcal_anc1, _⟩, ⟨hpay_anc1, _⟩⟩ :=
+      bm4_open (height := V + 3) (H := H) harch.snapValid harch.seeded
+        hm_anc hm'_anc_tok htok_col_lt hcal_row_lt hcal_anc hpay_anc_tok
+    let snap1 := cOpen.val.after
+    -- 4. Build `arch1` covering old cells + moved cells in `[mRef.pos, tokRef.pos)`
+    let arch1 : Archive := fun r =>
+      if hlt : r.pos < w.rt.kernel.cursor then
+        w.archive r
+      else
+        let origPos := mRef.pos + (r.pos - w.rt.kernel.cursor)
+        if hbd : origPos < tokRef.pos ∧ r.serial = w.rt.kernel.nextSerial + origPos then
+          match w.rt.kernel.directory[origPos]? with
+          | none => none
+          | some e0 =>
+            (w.archive ⟨origPos, e0.serial⟩).map fun origInfo =>
+              ⟨renameCellKind vView origInfo.kind, origInfo.row, mMove.copyCol origInfo.col, origInfo.grade⟩
+        else none
+    let w1 : NormWorld := ⟨rt1, snap1, arch1⟩
+    have harch1_old : ∀ r info, w.archive r = some info → arch1 r = some info := by
+      intro r info hinfo
+      have hr_lt := (harch.cells r info hinfo).1
+      simp [arch1, hr_lt, hinfo]
+    have harch1_moved : ∀ r info, w.archive r = some info → mRef.pos ≤ r.pos → r.pos < tokRef.pos →
+        arch1 (vView.ref r) =
+          some ⟨renameCellKind vView info.kind, info.row, mMove.copyCol info.col, info.grade⟩ := by
+      intro r info hinfo hlo hhi
+      have hrc := harch.cells r info hinfo
+      obtain ⟨e0, he0⟩ := cell_readable_of_cellInv hrc
+      obtain ⟨hr_cur, hr_get, hr_ser⟩ := Z2LexicalScope.fetch_iff.mp he0
+      have hpos_mv : (vView.ref r).pos = w.rt.kernel.cursor + (r.pos - mRef.pos) := by
+        simp [vView, Z2LexicalProofKernel.View.ref, viewAt, hlo, hr_cur]
+      have hser_mv : (vView.ref r).serial = w.rt.kernel.nextSerial + r.pos := by
+        simp [vView, Z2LexicalProofKernel.View.ref, viewAt, hlo, hr_cur]
+      have hnot_lt : ¬ ((vView.ref r).pos < w.rt.kernel.cursor) := by omega
+      have horig_eq : mRef.pos + ((vView.ref r).pos - w.rt.kernel.cursor) = r.pos := by omega
+      have hbd : mRef.pos + ((vView.ref r).pos - w.rt.kernel.cursor) < tokRef.pos ∧
+          (vView.ref r).serial = w.rt.kernel.nextSerial + (mRef.pos + ((vView.ref r).pos - w.rt.kernel.cursor)) :=
+        ⟨by omega, by rw [hser_mv, horig_eq]⟩
+      have href_eq : (⟨r.pos, e0.serial⟩ : Ref) = r := by
+        cases r; exact congrArg (Ref.mk _) hr_ser.symm
+      dsimp only [arch1]
+      rw [dif_neg hnot_lt, dif_pos hbd]
+      simp only [horig_eq, hr_get, href_eq, hinfo, Option.map_some]
+    -- Helper: `vView.name` fixes every name mentioned in any cell created strictly before `mRef.pos`
+    have hfix_before : ∀ r info tp, w.archive r = some info → r.pos < mRef.pos →
+        info.kind.proto? goal = some tp → tp.mapNames vView.name = tp := by
+      intro r info tp hinfo hr_lt htp
+      apply proto_mapNames_id_of_mentions
+      intro nm hnm
+      have hnv := (harch.cells r info hinfo).2.2.2.2.2.1 tp htp nm hnm
+      cases nm with
+      | empty | driver => rfl
+      | owned ser =>
+        obtain ⟨m', me, _, hm'_lt, hm'_ser, hm'_read, _⟩ := hnv.2.2 ser rfl
+        obtain ⟨_, hm'_get, hm'_es⟩ := Z2LexicalScope.fetch_iff.mp hm'_read
+        rw [← hm'_ser, hm'_es]
+        exact viewAt_name_earlier harch.dirSerials hcur_le (Nat.lt_trans hm'_lt hr_lt) hm'_get
+    have hcopyCol_ref : ∀ r info, w.archive r = some info → r.pos < tokRef.pos →
+        ∃ info', arch1 (vView.ref r) = some info' ∧
+          info'.row = info.row ∧ info'.col = mMove.copyCol info.col ∧
+          info'.kind.proto? goal = (info.kind.proto? goal).map (·.mapNames vView.name) ∧
+          (∀ ow op fr bo mN mS, info.kind = .marker ow op fr bo mN mS →
+            info'.kind = .marker (vView.name ow) op fr bo mN (mS.map vView.name)) := by
+      intro r info hinfo hr_tok
+      by_cases hlt : r.pos < mRef.pos
+      · have hnot : ¬ (mRef.pos ≤ r.pos ∧ r.pos < w.rt.kernel.cursor) := by omega
+        have hv_eq : vView.ref r = r := by simp [vView, Z2LexicalProofKernel.View.ref, viewAt, hnot]
+        have hcol_lt : info.col < mInfo.col := harch.colMono r mRef info mInfo hinfo hm_arch hlt
+        have hcc_eq : mMove.copyCol info.col = info.col := openingMove.before_pivot hcol_lt
+        rw [hv_eq, hcc_eq]
+        refine ⟨info, harch1_old r info hinfo, rfl, rfl, ?_, ?_⟩
+        · cases htp : info.kind.proto? goal with
+          | none => rfl
+          | some tp => simp [hfix_before r info tp hinfo hlt htp]
+        · intro ow op fr bo mN mS hmk
+          have hrc := harch.cells r info hinfo
+          rcases hrc with ⟨_, _, _, _, _, _, hrb⟩
+          rw [hmk] at hrb
+          have hown_fix : vView.name ow = ow := by
+            have h1 := hrb.2.2.2.1
+            have hr_k := hrb.2.2.2.2.2.2.2.1
+            obtain ⟨_, hr_get, _⟩ := Z2LexicalScope.fetch_iff.mp hr_k
+            rw [h1]; exact viewAt_name_earlier harch.dirSerials hcur_le hlt hr_get
+          have hmS_fix : mS.map vView.name = mS := by
+            apply list_map_id_of_mem
+            intro nm hnm
+            have hnv := hrb.2.2.2.2.2.2.2.2 nm hnm
+            cases nm with
+            | empty | driver => rfl
+            | owned ser =>
+              obtain ⟨m', me, _, hm'_lt, hm'_ser, hm'_read, _⟩ := hnv.2.2 ser rfl
+              obtain ⟨_, hm'_get, hm'_es⟩ := Z2LexicalScope.fetch_iff.mp hm'_read
+              rw [← hm'_ser, hm'_es]
+              exact viewAt_name_earlier harch.dirSerials hcur_le (Nat.lt_trans hm'_lt hlt) hm'_get
+          rw [hown_fix, hmS_fix]; exact hmk
+      · have hge : mRef.pos ≤ r.pos := by omega
+        refine ⟨⟨renameCellKind vView info.kind, info.row, mMove.copyCol info.col, info.grade⟩,
+          harch1_moved r info hinfo hge hr_tok, rfl, rfl, ?_, ?_⟩
+        · cases hk : info.kind with
+          | observer =>
+            have hc := harch.cells r info hinfo
+            rcases hc with ⟨_, _, _, _, _, _, hrb⟩
+            rw [hk] at hrb
+            have hr0 : r = ⟨0, 0⟩ := hrb.1
+            have hm_ge1 : 1 ≤ mRef.pos := by
+              cases hmp : mRef.pos with
+              | succ _ => omega
+              | zero =>
+                obtain ⟨_, h0, _⟩ := Z2LexicalScope.fetch_iff.mp hrb.2.2.2.2.1
+                obtain ⟨_, hm0', _⟩ := Z2LexicalScope.fetch_iff.mp hm_kread
+                rw [hr0] at h0
+                rw [hmp] at hm0'
+                have hser_eq0 : mRef.serial = 0 := by
+                  have heq := Option.some.inj (hm0'.symm.trans h0)
+                  have := congrArg Entry.serial heq
+                  simpa using this
+                have hmeq : mRef = ⟨0, 0⟩ := by cases mRef; simp_all
+                rw [hmeq] at hm_arch; rw [hr0] at hinfo
+                have hinfo_eq := Option.some.inj (hm_arch.symm.trans hinfo)
+                rw [hinfo_eq, hk] at hm_kind; cases hm_kind
+            simp [hr0] at hge; omega
+          | closure _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ => rfl
+          | marker _ _ _ _ _ _ => rfl
+          | packed _ _ _ _ _ _ _ _ _ => rfl
+        · intro ow op fr bo mN mS hmk; simp [renameCellKind, hmk]
+    -- 5. Verify `ArchiveInv k w1`
+    have hcopy_cur_val : kCopy.cursor = w.rt.kernel.cursor + (tokRef.pos - mRef.pos) := by
+      simp [kCopy, copyView, vView, Z2LexicalProofKernel.View.ref, viewAt, hm_le_tok, htok_pos]
+    have hcopy_ser_val : kCopy.nextSerial = w.rt.kernel.nextSerial + w.rt.kernel.cursor := rfl
+    have hmetas1_bd : ∀ m ∈ movedMetasOf w.rt vView ++ w.rt.metas, m.serial < k1.nextSerial := by
+      intro m hm
+      rcases List.mem_append.mp hm with hnew | hold
+      · unfold movedMetasOf at hnew
+        obtain ⟨⟨e, i⟩, hmem, hmap⟩ := List.mem_filterMap.mp hnew
+        cases hlm : lookupMeta w.rt.metas e.serial with
+        | none => simp [hlm] at hmap
+        | some m0 =>
+          simp only [hlm, Option.map_some, Option.some.injEq] at hmap
+          subst hmap
+          obtain ⟨_, hk, _⟩ := List.mem_zipIdx hmem
+          have hpre_len : (w.rt.kernel.directory.take w.rt.kernel.cursor).length = w.rt.kernel.cursor :=
+            by simp [Nat.min_eq_left hcur_le]
+          simp only [List.length_drop, hpre_len] at hk
+          change vView.serialBase + i < w.rt.kernel.nextSerial + w.rt.kernel.cursor
+          change w.rt.kernel.nextSerial + i < w.rt.kernel.nextSerial + w.rt.kernel.cursor
+          omega
+      · have := harch.metasBounded m hold
+        change m.serial < w.rt.kernel.nextSerial + w.rt.kernel.cursor; omega
+    have hcol_le_m : ∀ r info, w.archive r = some info → mRef.pos ≤ r.pos → mInfo.col ≤ info.col := by
+      intro r info hinfo hge
+      by_cases heq : r.pos = mRef.pos
+      · obtain ⟨e1, he1⟩ := cell_readable_of_cellInv (harch.cells r info hinfo)
+        obtain ⟨_, hg1, hs1⟩ := Z2LexicalScope.fetch_iff.mp he1
+        obtain ⟨_, hg2, hs2⟩ := Z2LexicalScope.fetch_iff.mp hm_kread
+        rw [heq] at hg1
+        have heq_e := Option.some.inj (hg1.symm.trans hg2)
+        have hreq : r = mRef := by
+          rcases r with ⟨rpos, rser⟩; rcases mRef with ⟨mpos, mser⟩
+          dsimp only at heq hs1 hs2
+          simp only [Ref.mk.injEq]
+          exact ⟨heq, by rw [hs1, heq_e, ← hs2]⟩
+        rw [hreq] at hinfo
+        have := Option.some.inj (hinfo.symm.trans hm_arch)
+        rw [this]; exact Nat.le_refl _
+      · exact Nat.le_of_lt (harch.colMono mRef r mInfo info hm_arch hinfo (by omega))
+    have harch1 : ArchiveInv k w1 := by
+      refine ⟨copyView_scopeGuard harch.guard hm_le_tok htok_pos, ?_, hmetas1_bd,
+        hval1, hseed1, Nat.le_trans harch.activeMin hpre1.grows, ?_, ?_⟩
+      · have hd := dirSerialsOK_copyView harch.dirSerials hcur_le mRef.pos tokRef
+        exact ⟨hd.serialLt, hd.serialInj, hd.markerOwned⟩
+      · -- `colMono` for `arch1`
+        intro r1 r2 i1 i2 h1 h2 hlt
+        dsimp only [w1, arch1] at h1 h2
+        by_cases c1 : r1.pos < w.rt.kernel.cursor <;> by_cases c2 : r2.pos < w.rt.kernel.cursor
+        · simp only [c1, ↓reduceDIte] at h1; simp only [c2, ↓reduceDIte] at h2
+          exact harch.colMono r1 r2 i1 i2 h1 h2 hlt
+        · simp only [c1, ↓reduceDIte] at h1; simp only [c2, ↓reduceDIte] at h2
+          split at h2
+          · rename_i hbd2
+            cases hg2 : w.rt.kernel.directory[mRef.pos + (r2.pos - w.rt.kernel.cursor)]? with
+            | none => rw [hg2] at h2; cases h2
+            | some e2 =>
+              rw [hg2] at h2; dsimp only at h2
+              cases ha2 : w.archive ⟨mRef.pos + (r2.pos - w.rt.kernel.cursor), e2.serial⟩ with
+              | none => rw [ha2] at h2; cases h2
+              | some oi2 =>
+                rw [ha2] at h2; dsimp only [Option.map] at h2; cases h2
+                have hcol1 := (harch.cells r1 i1 h1).2.2.1
+                have hge2 := hcol_le_m _ oi2 ha2 (show mRef.pos ≤ mRef.pos + (r2.pos - w.rt.kernel.cursor) by omega)
+                change i1.col < mMove.copyCol oi2.col
+                rw [openingMove.in_block hge2]
+                omega
+          · cases h2
+        · omega
+        · simp only [c1, ↓reduceDIte] at h1; simp only [c2, ↓reduceDIte] at h2
+          split at h1
+          · rename_i hbd1
+            split at h2
+            · rename_i hbd2
+              cases hg1 : w.rt.kernel.directory[mRef.pos + (r1.pos - w.rt.kernel.cursor)]? with
+              | none => rw [hg1] at h1; cases h1
+              | some e1 =>
+                cases hg2 : w.rt.kernel.directory[mRef.pos + (r2.pos - w.rt.kernel.cursor)]? with
+                | none => rw [hg2] at h2; cases h2
+                | some e2 =>
+                  rw [hg1] at h1; rw [hg2] at h2; dsimp only at h1 h2
+                  cases ha1 : w.archive ⟨mRef.pos + (r1.pos - w.rt.kernel.cursor), e1.serial⟩ with
+                  | none => rw [ha1] at h1; cases h1
+                  | some oi1 =>
+                    cases ha2 : w.archive ⟨mRef.pos + (r2.pos - w.rt.kernel.cursor), e2.serial⟩ with
+                    | none => rw [ha2] at h2; cases h2
+                    | some oi2 =>
+                      rw [ha1] at h1; rw [ha2] at h2
+                      dsimp only [Option.map] at h1 h2; cases h1; cases h2
+                      have hge1 := hcol_le_m _ oi1 ha1 (show mRef.pos ≤ mRef.pos + (r1.pos - w.rt.kernel.cursor) by omega)
+                      have hge2 := hcol_le_m _ oi2 ha2 (show mRef.pos ≤ mRef.pos + (r2.pos - w.rt.kernel.cursor) by omega)
+                      have hlt_orig : oi1.col < oi2.col := harch.colMono _ _ oi1 oi2 ha1 ha2
+                        (show mRef.pos + (r1.pos - w.rt.kernel.cursor) < mRef.pos + (r2.pos - w.rt.kernel.cursor) by omega)
+                      change mMove.copyCol oi1.col < mMove.copyCol oi2.col
+                      rw [openingMove.in_block hge1, openingMove.in_block hge2]
+                      omega
+            · cases h2
+          · cases h1
+      · -- `cells` for `arch1`
+        intro r info hinfo
+        dsimp only [w1, arch1] at hinfo
+        by_cases c1 : r.pos < w.rt.kernel.cursor
+        · simp only [c1, ↓reduceDIte] at hinfo
+          exact cellInv_mono_ext (w := w) (w' := w1)
+            (by change w.rt.kernel.cursor ≤ kCopy.cursor; rw [hcopy_cur_val]; omega)
+            (by change w.rt.kernel.nextSerial ≤ kCopy.nextSerial; rw [hcopy_ser_val]; omega)
+            hpre1.grows
+            (fun x e _ hr => copyView_read_old hcur_le hm_le_tok htok_pos hr)
+            (fun nm hnm => knownName_after_copyView_old hcur_le hm_le_tok htok_pos hnm)
+            (fun ser m hser hm => by
+              change lookupMeta (movedMetasOf w.rt vView ++ w.rt.metas) ser = some m
+              rw [lookupMeta_moved_retained w.rt mRef.pos hser]; exact hm)
+            harch.dirSerials
+            (fun row i j hj ha => hpre1.earlier row i j hj ha)
+            (fun j gr hj hvc => validChain_of_prefix hpre1 hj hvc)
+            harch1_old
+            (harch.cells r info hinfo)
+        · simp only [c1, ↓reduceDIte] at hinfo
+          split at hinfo
+          · rename_i hbd
+            let origPos := mRef.pos + (r.pos - w.rt.kernel.cursor)
+            cases hg0 : w.rt.kernel.directory[origPos]? with
+            | none => rw [hg0] at hinfo; cases hinfo
+            | some e0 =>
+              rw [hg0] at hinfo; dsimp only at hinfo
+              let origRef : Ref := ⟨origPos, e0.serial⟩
+              cases ha0 : w.archive origRef with
+              | none => rw [ha0] at hinfo; cases hinfo
+              | some origInfo =>
+                rw [ha0] at hinfo; dsimp only [Option.map] at hinfo; cases hinfo
+                have horig_c := harch.cells origRef origInfo ha0
+                rcases horig_c with ⟨horig_pos, horig_row, horig_col, horig_gr, horig_vc, horig_ment, horig_body⟩
+                have horig_ge_m : mRef.pos ≤ origRef.pos := by change mRef.pos ≤ origPos; omega
+                have horig_lt_tok : origRef.pos < tokRef.pos := hbd.1
+                have hr_eq_mv : r = vView.ref origRef := by
+                  rcases r with ⟨rpos, rser⟩
+                  dsimp only [origPos, origRef] at c1 hbd horig_ge_m horig_pos ⊢
+                  have hge_op : mRef.pos ≤ mRef.pos + (rpos - w.rt.kernel.cursor) := by omega
+                  have hlt_op : mRef.pos + (rpos - w.rt.kernel.cursor) < w.rt.kernel.cursor := horig_pos
+                  simp [vView, Z2LexicalProofKernel.View.ref, viewAt, hge_op, hlt_op]
+                  exact ⟨by omega, hbd.2⟩
+                have hrp_mv : r.pos = w.rt.kernel.cursor + (origRef.pos - mRef.pos) := by
+                  change r.pos = w.rt.kernel.cursor + (origPos - mRef.pos)
+                  dsimp only [origPos]; omega
+                have hcol_ge_m : mInfo.col ≤ origInfo.col := hcol_le_m origRef origInfo ha0 horig_ge_m
+                have hcol_lt_tok : origInfo.col < tokInfo.col := harch.colMono origRef tokRef origInfo tokInfo ha0 htok_arch horig_lt_tok
+                have hnew_col_lt : mMove.copyCol origInfo.col < snap1.active := by
+                  rw [hact1, openingMove.in_block hcol_ge_m, openingMove.new_focus (Nat.le_of_lt (harch.colMono mRef tokRef mInfo tokInfo hm_arch htok_arch hm'_lt_tok)) (Nat.le_of_lt hm_col_lt)]
+                  omega
+                have hnew_col_min : V + 2 ≤ mMove.copyCol origInfo.col := by
+                  rw [openingMove.in_block hcol_ge_m]; omega
+                have hnew_pos_lt : r.pos < k1.cursor := by
+                  change r.pos < kCopy.cursor; rw [hcopy_cur_val]; omega
+                have hvc_mv : validChain snap1 H (mMove.copyCol origInfo.col) (List.range origInfo.grade) = true :=
+                  hmovChain origInfo.col origInfo.grade horig_col (by omega) horig_vc
+                have hment_mv : ∀ tp, (renameCellKind vView origInfo.kind).proto? goal = some tp →
+                    ∀ nm, protoMentions tp nm → NameValidBefore k1 r.pos nm := by
+                  intro tp htp nm hnm
+                  have horig_tp_ex : ∃ tp0, origInfo.kind.proto? goal = some tp0 ∧ tp = tp0.mapNames vView.name := by
+                    cases hk0 : origInfo.kind with
+                    | observer =>
+                      rw [hk0] at horig_body
+                      have h0 : origRef = ⟨0, 0⟩ := horig_body.1
+                      have hm_ge1 : 1 ≤ mRef.pos := by
+                        cases hmp0 : mRef.pos with
+                        | succ _ => omega
+                        | zero =>
+                          obtain ⟨_, h0', _⟩ := Z2LexicalScope.fetch_iff.mp horig_body.2.2.2.2.1
+                          obtain ⟨_, hm0', _⟩ := Z2LexicalScope.fetch_iff.mp hm_kread
+                          rw [h0] at h0' ha0
+                          rw [hmp0] at hm0'
+                          have hser_eq0 : mRef.serial = 0 := by
+                            have heq := Option.some.inj (hm0'.symm.trans h0')
+                            have := congrArg Entry.serial heq
+                            simpa using this
+                          have hmeq : mRef = ⟨0, 0⟩ := by cases mRef; simp_all
+                          rw [hmeq] at hm_arch
+                          have hinfo_eq := Option.some.inj (hm_arch.symm.trans ha0)
+                          rw [hinfo_eq, hk0] at hm_kind; cases hm_kind
+                      simp [h0] at horig_ge_m; omega
+                    | closure tp0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
+                      rw [hk0] at htp; cases htp; exact ⟨tp0, rfl, rfl⟩
+                    | marker _ _ _ _ _ _ => rw [hk0] at htp; cases htp
+                    | packed _ n0 _ ow0 _ _ _ _ _ =>
+                      rw [hk0] at htp; cases htp
+                      exact ⟨.atom (.mem (numeralTm n0) (.inr (some ow0))), rfl, rfl⟩
+                  obtain ⟨tp0, htp0, rfl⟩ := horig_tp_ex
+                  have hex_nm0 : ∃ nm0, protoMentions tp0 nm0 ∧ vView.name nm0 = nm := by
+                    clear htp htp0
+                    induction tp0 with
+                    | bot => cases hnm
+                    | k a ih => exact ih hnm
+                    | p a b iha ihb =>
+                      rcases hnm with h1 | h2
+                      · obtain ⟨nm0, hn1, hn2⟩ := iha h1; exact ⟨nm0, .inl hn1, hn2⟩
+                      · obtain ⟨nm0, hn1, hn2⟩ := ihb h2; exact ⟨nm0, .inr hn1, hn2⟩
+                    | atom nf0 =>
+                      induction nf0 with
+                      | bot | truth | eqN _ _ => cases hnm
+                      | mem t s =>
+                        cases s with
+                        | inl _ => cases hnm
+                        | inr o =>
+                          cases o with
+                          | none => cases hnm
+                          | some x =>
+                            simp only [ResolvedProto.mapNames, NormFormula.mapNames, protoMentions] at hnm
+                            exact ⟨x, rfl, hnm.symm⟩
+                      | neg a ih => exact ih hnm
+                      | imp a b iha ihb | and a b iha ihb | or a b iha ihb | iff a b iha ihb =>
+                        rcases hnm with h1 | h2
+                        · obtain ⟨nm0, hn1, hn2⟩ := iha h1; exact ⟨nm0, .inl hn1, hn2⟩
+                        · obtain ⟨nm0, hn1, hn2⟩ := ihb h2; exact ⟨nm0, .inr hn1, hn2⟩
+                      | all _ a ih | ex _ a ih => exact ih hnm
+                  obtain ⟨nm0, hnm0, rfl⟩ := hex_nm0
+                  have hnv0 := horig_ment tp0 htp0 nm0 hnm0
+                  have hrp : r.pos = w.rt.kernel.cursor + (origRef.pos - mRef.pos) := by
+                    change r.pos = w.rt.kernel.cursor + (origPos - mRef.pos)
+                    dsimp only [origPos]; omega
+                  rw [hrp]
+                  exact hnv0.after_copyView_moved harch.dirSerials hcur_le hm_le_tok htok_pos horig_ge_m (Nat.le_of_lt horig_lt_tok)
+                refine ⟨hnew_pos_lt, horig_row, hnew_col_lt, horig_gr, hvc_mv, hment_mv, ?_⟩
+                dsimp only
+                cases hk0 : origInfo.kind with
+                | observer =>
+                  rw [hk0] at horig_body
+                  have h0 : origRef = ⟨0, 0⟩ := horig_body.1
+                  have hm_ge1 : 1 ≤ mRef.pos := by
+                    cases hmp0 : mRef.pos with
+                    | succ _ => omega
+                    | zero =>
+                      obtain ⟨_, h0', _⟩ := Z2LexicalScope.fetch_iff.mp horig_body.2.2.2.2.1
+                      obtain ⟨_, hm0', _⟩ := Z2LexicalScope.fetch_iff.mp hm_kread
+                      rw [h0] at h0' ha0
+                      rw [hmp0] at hm0'
+                      have hser_eq0 : mRef.serial = 0 := by
+                        have heq := Option.some.inj (hm0'.symm.trans h0')
+                        have := congrArg Entry.serial heq
+                        simpa using this
+                      have hmeq : mRef = ⟨0, 0⟩ := by cases mRef; simp_all
+                      rw [hmeq] at hm_arch
+                      have hinfo_eq := Option.some.inj (hm_arch.symm.trans ha0)
+                      rw [hinfo_eq, hk0] at hm_kind; cases hm_kind
+                  simp [h0] at horig_ge_m; omega
+                | closure tp0 bodyPC formal arity capRefs capTags nums sets bodyScope bodyTags bodyGuard
+                    isBatchCb batchIdx batchPrev batchStep =>
+                  rw [hk0] at horig_body
+                  dsimp only [renameCellKind]
+                  rcases horig_body with ⟨hneBot, heqN, hneMem, hrowEq, _, hbr_lt, hbr,
+                    e, q, hre, hval, hqb, hqa, htag, hlm, hsets, hguard, hrest⟩
+                  have hmv_read := copyView_read_moved hcur_le hm_le_tok htok_pos horig_ge_m horig_lt_tok hre
+                  have hmv_meta := lookupMeta_moved_relocated w.rt mRef.pos hcur_le horig_ge_m hre hlm
+                  have hser_r : (vView.ref origRef).serial = w.rt.kernel.nextSerial + origRef.pos := by
+                    simp [vView, Z2LexicalProofKernel.View.ref, viewAt, horig_ge_m, horig_pos]
+                  refine ⟨by cases tp0 <;> simp [ResolvedProto.mapNames] at hneBot ⊢,
+                    fun t1 t2 hmt => by
+                      cases tp0 with
+                      | atom nf0 => cases nf0 <;> simp [ResolvedProto.mapNames, NormFormula.mapNames] at hmt; exact heqN t1 t2 (by rw [hmt.1, hmt.2])
+                      | _ => simp [ResolvedProto.mapNames] at hmt,
+                    fun t s hmt => by
+                      cases tp0 with
+                      | atom nf0 => cases nf0 <;> simp [ResolvedProto.mapNames, NormFormula.mapNames] at hmt; exact hneMem _ _ rfl
+                      | _ => simp [ResolvedProto.mapNames] at hmt,
+                    by rw [proto_width_mapNames, hrowEq], hnew_col_min, hbr_lt, hbr,
+                    ⟨w.rt.kernel.nextSerial + origRef.pos, e.authored, vView.record e.value⟩,
+                    { q with captures := q.captures.map vView.value, tag := q.tag.map vView.tag },
+                    by rw [hr_eq_mv]; exact hmv_read,
+                    by simp [hval, Z2LexicalProofKernel.View.record],
+                    hqb, hqa, ?_, ?_, ?_, hguard, ?_⟩
+                  · intro hneK
+                    have hneK0 : ∀ a', tp0 ≠ .k a' := by
+                      intro a' heq; rw [heq] at hneK; exact hneK (a'.mapNames vView.name) rfl
+                    obtain ⟨t, hqt, hres, hsc⟩ := htag hneK0
+                    refine ⟨vView.tag t, by simp [hqt], ?_, ?_⟩
+                    · rw [resolveInterface_view_tag, hres, resProtoInfo_mapNames]
+                    · simpa [Z2LexicalProofKernel.View.tag, Interface.depth] using hsc
+                  · dsimp only [w1, rt1]
+                    rw [← hser_r]
+                    simpa [vView, List.length_map] using hmv_meta
+                  · intro nm hnm
+                    obtain ⟨nm0, hnm0, rfl⟩ := List.mem_map.mp hnm
+                    rw [hrp_mv]
+                    exact (hsets nm0 hnm0).after_copyView_moved harch.dirSerials hcur_le hm_le_tok htok_pos horig_ge_m (Nat.le_of_lt horig_lt_tok)
+                  · cases isBatchCb with
+                    | true =>
+                      simp only [↓reduceIte] at hrest ⊢
+                      rcases hrest with ⟨hf, ha, hss, hcaps, htp0, hbn, hbs, hbt,
+                        ⟨pInfo, hpArch, hpPos, hpAnc, hpTp⟩,
+                        ⟨sInfo, hsArch, hsPos, hsAnc, hsTp⟩⟩
+                      obtain ⟨pInfo', hpArch', hpRow', hpCol', hpTp', _⟩ := hcopyCol_ref batchPrev pInfo hpArch (Nat.lt_trans hpPos horig_lt_tok)
+                      obtain ⟨sInfo', hsArch', hsRow', hsCol', hsTp', _⟩ := hcopyCol_ref batchStep sInfo hsArch (Nat.lt_trans hsPos horig_lt_tok)
+                      refine ⟨hf, ha, by simpa using hss, ?_, ?_, hbn, by simpa using hbs, hbt,
+                        ⟨pInfo', hpArch', ?_, by rw [hpRow', hpCol']; exact hmovEdges _ _ _ horig_col hpAnc, ?_⟩,
+                        ⟨sInfo', hsArch', ?_, by rw [hsRow', hsCol']; exact hmovEdges _ _ _ horig_col hsAnc, ?_⟩⟩
+                      · simp only [hcaps, List.map_cons, List.map_append, List.map_map]; rfl
+                      · rw [htp0]; simp [ResolvedProto.mapNames, NormFormula.mapNames, List.getElem?_map]
+                      · by_cases hltp : batchPrev.pos < mRef.pos
+                        · have hnotp : ¬ (mRef.pos ≤ batchPrev.pos ∧ batchPrev.pos < w.rt.kernel.cursor) := by omega
+                          simp [vView, Z2LexicalProofKernel.View.ref, viewAt, hnotp]; omega
+                        · have hp_cur := (harch.cells batchPrev pInfo hpArch).1
+                          simp [vView, Z2LexicalProofKernel.View.ref, viewAt, show mRef.pos ≤ batchPrev.pos by omega, hp_cur]
+                          omega
+                      · rw [hpTp', hpTp]; simp [ResolvedProto.mapNames, NormFormula.mapNames, List.getElem?_map]
+                      · by_cases hlts : batchStep.pos < mRef.pos
+                        · have hnots : ¬ (mRef.pos ≤ batchStep.pos ∧ batchStep.pos < w.rt.kernel.cursor) := by omega
+                          simp [vView, Z2LexicalProofKernel.View.ref, viewAt, hnots]; omega
+                        · have hs_cur := (harch.cells batchStep sInfo hsArch).1
+                          simp [vView, Z2LexicalProofKernel.View.ref, viewAt, show mRef.pos ≤ batchStep.pos by omega, hs_cur]
+                          omega
+                      · rw [hsTp', hsTp, Option.map_some, resolveProtoExact_mapNames]
+                    | false =>
+                      simp only [Bool.false_eq_true, ↓reduceIte] at hrest ⊢
+                      rcases hrest with ⟨hcaps, hcc, hlen, hcapAll⟩
+                      refine ⟨by simp only [hcaps, List.map_append, List.map_map]; rfl,
+                        closureContract_mapNames vView.name hcc, by simpa using hlen, fun i hi => ?_⟩
+                      have hi0 : i < capRefs.length := by simpa using hi
+                      obtain ⟨ci, hciArch, hciPos, hciAnc, hciMatch⟩ := hcapAll i hi0
+                      obtain ⟨ci', hciArch', hciRow', hciCol', hciTp', hciMark'⟩ :=
+                        hcopyCol_ref (capRefs[i]'hi0) ci hciArch (Nat.lt_trans hciPos horig_lt_tok)
+                      refine ⟨ci', by simpa using hciArch', ?_, by rw [hciRow', hciCol']; exact hmovEdges _ _ _ horig_col hciAnc, ?_⟩
+                      · simp only [List.getElem_map]
+                        by_cases hltc : (capRefs[i]'hi0).pos < mRef.pos
+                        · have hnotc : ¬ (mRef.pos ≤ (capRefs[i]'hi0).pos ∧ (capRefs[i]'hi0).pos < w.rt.kernel.cursor) := by omega
+                          simp [vView, Z2LexicalProofKernel.View.ref, viewAt, hnotc]; omega
+                        · have hc_cur := (harch.cells _ ci hciArch).1
+                          simp [vView, Z2LexicalProofKernel.View.ref, viewAt, show mRef.pos ≤ (capRefs[i]'hi0).pos by omega, hc_cur]
+                          omega
+                      · cases hct : capTags[i]'(hlen ▸ hi0) with
+                        | ordinary cp =>
+                          rw [hct] at hciMatch
+                          simp only [CellMatchesTag] at hciMatch ⊢
+                          rw [hciTp', hciMatch, Option.map_some, resolveProtoExact_mapNames]
+                        | marker op fr bo =>
+                          rw [hct] at hciMatch
+                          obtain ⟨ow, mN, mS, hmk, hns_m, hss_m⟩ := hciMatch
+                          exact ⟨vView.name ow, mN, mS.map vView.name, hciMark' ow op fr bo mN mS hmk,
+                            hns_m, by rw [hss_m]; rfl⟩
+                | marker owner0 originPath0 frame0 body0 nums0 sets0 =>
+                  rw [hk0] at horig_body
+                  dsimp only [renameCellKind]
+                  rcases horig_body with ⟨hrowEq, _, hgr0, hown0, hnl0, hsl0, hsc0, hre, hsets0⟩
+                  have hmv_read := copyView_read_moved hcur_le hm_le_tok htok_pos horig_ge_m horig_lt_tok hre
+                  have hren0 : vView.name owner0 = .owned (w.rt.kernel.nextSerial + origRef.pos) := by
+                    obtain ⟨_, hget0, _⟩ := Z2LexicalScope.fetch_iff.mp hre
+                    exact viewAt_name_inBlock harch.dirSerials hcur_le horig_ge_m horig_pos hget0 rfl
+                  refine ⟨hrowEq, hnew_col_min, hgr0, by rw [hren0, hr_eq_mv]; simp [vView, Z2LexicalProofKernel.View.ref, viewAt, horig_ge_m, horig_pos],
+                    hnl0, by simpa using hsl0, by simpa using hsc0, ?_, ?_⟩
+                  · rw [hr_eq_mv]
+                    simpa [vView, Z2LexicalProofKernel.View.ref, Z2LexicalProofKernel.View.record,
+                      Z2LexicalProofKernel.View.recipe, viewAt, horig_ge_m, horig_pos] using! hmv_read
+                  · intro nm hnm
+                    obtain ⟨nm0, hnm0, rfl⟩ := List.mem_map.mp hnm
+                    have hrp : r.pos = w.rt.kernel.cursor + (origRef.pos - mRef.pos) := by
+                      change r.pos = w.rt.kernel.cursor + (origPos - mRef.pos); dsimp only [origPos]; omega
+                    rw [hrp]
+                    exact (hsets0 nm0 hnm0).after_copyView_moved harch.dirSerials hcur_le hm_le_tok htok_pos horig_ge_m (Nat.le_of_lt horig_lt_tok)
+                | packed mRef0 n0 pRef0 owner0 originPath0 frame0 body0 mNums0 mSets0 =>
+                  rw [hk0] at horig_body
+                  dsimp only [renameCellKind]
+                  rcases horig_body with ⟨hrowEq, _, hgr0, hmPos0, hpPos0,
+                    ⟨mInfo0, hmArch0, hmKind0, hmAnc0⟩,
+                    ⟨pInfo0, hpArch0, hpAnc0, hpTp0⟩,
+                    ⟨eP0, hre0, hval0⟩⟩
+                  obtain ⟨mInfo0', hmArch0', hmRow0', hmCol0', _, hmMark0'⟩ :=
+                    hcopyCol_ref mRef0 mInfo0 hmArch0 (Nat.lt_trans hmPos0 horig_lt_tok)
+                  obtain ⟨pInfo0', hpArch0', hpRow0', hpCol0', hpTp0', _⟩ :=
+                    hcopyCol_ref pRef0 pInfo0 hpArch0 (Nat.lt_trans hpPos0 horig_lt_tok)
+                  have hmv_read := copyView_read_moved hcur_le hm_le_tok htok_pos horig_ge_m horig_lt_tok hre0
+                  refine ⟨hrowEq, hnew_col_min, hgr0, ?_, ?_,
+                    ⟨mInfo0', hmArch0', hmMark0' _ _ _ _ _ _ hmKind0, by rw [hmRow0', hmCol0']; exact hmovEdges _ _ _ horig_col hmAnc0⟩,
+                    ⟨pInfo0', hpArch0', by rw [hpRow0', hpCol0']; exact hmovEdges _ _ _ horig_col hpAnc0,
+                      by rw [hpTp0', hpTp0, Option.map_some, resolveProtoExact_mapNames]⟩,
+                    ⟨_, by rw [hr_eq_mv]; exact hmv_read, ?_⟩⟩
+                  · by_cases hltm : mRef0.pos < mRef.pos
+                    · have hnotm : ¬ (mRef.pos ≤ mRef0.pos ∧ mRef0.pos < w.rt.kernel.cursor) := by omega
+                      simp [vView, Z2LexicalProofKernel.View.ref, viewAt, hnotm]; omega
+                    · have hm_cur0 := (harch.cells mRef0 mInfo0 hmArch0).1
+                      simp [vView, Z2LexicalProofKernel.View.ref, viewAt, show mRef.pos ≤ mRef0.pos by omega, hm_cur0]; omega
+                  · by_cases hltp : pRef0.pos < mRef.pos
+                    · have hnotp : ¬ (mRef.pos ≤ pRef0.pos ∧ pRef0.pos < w.rt.kernel.cursor) := by omega
+                      simp [vView, Z2LexicalProofKernel.View.ref, viewAt, hnotp]; omega
+                    · have hp_cur0 := (harch.cells pRef0 pInfo0 hpArch0).1
+                      simp [vView, Z2LexicalProofKernel.View.ref, viewAt, show mRef.pos ≤ pRef0.pos by omega, hp_cur0]; omega
+                  · simp only [hval0, Z2LexicalProofKernel.View.record, Z2LexicalProofKernel.View.tag,
+                      Recipe.atNum]; rfl
+          · cases hinfo
+    -- 6. Verify `InvokeArgsOK k w1 calInfo [.ref movedPay]` and compose with `step_invoke_preserves`!
+    obtain ⟨payInfo1, hpay1_arch, hpay1_row, hpay1_col, hpay1_tp0, _⟩ :=
+      hcopyCol_ref payRef payInfo hpay_arch hpay_lt_tok
+    have hmSets_fix : mSets.map vView.name = mSets := by
+      apply list_map_id_of_mem
+      intro nm hnm
+      have hnv := hm_sets_valid nm hnm
+      cases nm with
+      | empty | driver => rfl
+      | owned ser =>
+        obtain ⟨m', me, _, hm'_lt, hm'_ser, hm'_read, _⟩ := hnv.2.2 ser rfl
+        obtain ⟨_, hm'_get, hm'_es⟩ := Z2LexicalScope.fetch_iff.mp hm'_read
+        rw [← hm'_ser, hm'_es]
+        exact viewAt_name_earlier harch.dirSerials hcur_le hm'_lt hm'_get
+    have hpay1_tp : payInfo1.kind.proto? goal = some (resolveProtoExact (v :: mNums) mSets (value body)) := by
+      rw [hpay1_tp0, hpay_tp, Option.map_some, ← resolveProtoExact_mapNames, hmSets_fix]
+    have hpay1_anc : ancestor snap1.matrix payInfo1.row payInfo1.col snap1.active = true := by
+      rw [hpay1_row, hpay1_col]; exact hpay_anc1
+    have hargs1 : InvokeArgsOK k w1 calInfo [.ref movedPay] := by
+      unfold InvokeArgsOK
+      cases hck : calInfo.kind with
+      | marker _ _ _ _ _ _ => rw [hck] at hcal_tp; cases hcal_tp
+      | packed _ _ _ _ _ _ _ _ _ => rw [hck] at hcal_tp; cases hcal_tp
+      | observer =>
+        rw [hck] at hcal_tp
+        simp only [CellKind.proto?, Option.some.injEq] at hcal_tp
+        have htp_eq : resolveProtoExact (v :: mNums) mSets (value body) = resolveProtoExact [] [] (value goal) :=
+          (ResolvedProto.k.inj hcal_tp).symm
+        exact ⟨movedPay, payInfo1, rfl, hpay1_arch, by rw [hpay1_tp, htp_eq]⟩
+      | closure tpC _ _ _ _ _ _ setsC _ _ _ isBatchCbC batchIdxC _ _ =>
+        rw [hck] at hcal_tp
+        simp only [CellKind.proto?, Option.some.injEq] at hcal_tp
+        cases isBatchCbC with
+        | true =>
+          have hcal_c := harch.cells calRef calInfo hcal_arch
+          rcases hcal_c with ⟨_, _, _, _, _, _, hcb⟩
+          rw [hck] at hcb
+          have htp_cb := hcb.2.2.2.2.2.2.2.choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2.1
+          -- `tpC = .k (.atom (.mem ...))`, so `payInfo1` matches it!
+          have htp_inner : resolveProtoExact (v :: mNums) mSets (value body) =
+              .atom (.mem (numeralTm batchIdxC) (.inr setsC[0]?)) :=
+            ResolvedProto.k.inj (hcal_tp.symm.trans htp_cb)
+          exact ⟨movedPay, payInfo1, rfl, hpay1_arch, hpay1_anc, by rw [hpay1_tp, htp_inner]⟩
+        | false =>
+          rw [hcal_tp]
+          exact ⟨movedPay, payInfo1, rfl, hpay1_arch, hpay1_anc, hpay1_tp⟩
+    rcases step_invoke_preserves harch1 (harch1_old calRef calInfo hcal_arch) hcal_anc1 hargs1 with
+      ⟨res, hinv_obs, hsound⟩ | ⟨w2, hinv_step, hstrict2, hinv2⟩
+    · left
+      exact ⟨rt1, res, hstep1, hinv_obs, hsound⟩
+    · right
+      exact ⟨rt1, w2, hstep1, hinv_step, strict_trans hstrict2 hstrict1, hinv2⟩
+
+end Z2LexicalClosedBookNormState
+
+

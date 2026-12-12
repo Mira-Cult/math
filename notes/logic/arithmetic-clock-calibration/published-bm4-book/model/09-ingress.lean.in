@@ -1,0 +1,1027 @@
+/-- Exact old Comp provider, translated from native Iff to the unchanged
+old expanded conjunction/implication matrix under both real binders. -/
+theorem compRawReplay (d : Depth) (a : F) (ha : a.scopedB (d.enter .num) = true) :
+    ∃ r, Z2LexicalHilbertIngress.compRaw d a = some r ∧ Good d []
+      (.ex .set (.all .num (Z2LexicalHilbertIngress.rawIff (.mem (.var 0) 0) (a.weaken .set)))) r := by
+  let dY := d.enter .set
+  let dd := dY.enter .num
+  let y := Formula.mem (.var 0) 0
+  let Y := a.weaken .set
+  let G := Formula.all .num (.iff y Y)
+  let H := Formula.all .num (Z2LexicalHilbertIngress.rawIff y Y)
+  have hy : y.scopedB dd = true := rfl
+  have hY : Y.scopedB dd = true := weakenScope (d.enter .num) .set a ha
+  obtain ⟨c,hc,hcg⟩ := compAtReplay d a ha
+  obtain ⟨term,ht,htg⟩ := iffNativeToRawWireReplay dd y Y hy hY
+  obtain ⟨w,hw,hwg⟩ := allMapReplay dY .num [] _ _ term rfl htg
+  obtain ⟨x,hx,hxg⟩ := exMapReplay d .set [] G H w rfl hwg
+  obtain ⟨r,hr,hrg⟩ := nabReplay d [] _ _ x c hxg hcg
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let b ← Z2LexicalHilbertIngress.compAt d a
+    let t ← Z2LexicalHilbertIngress.iffWire dd false y Y
+    let w' ← Z2LexicalHilbertIngress.allMap dY .num [] t
+    let x' ← Z2LexicalHilbertIngress.exMap d .set [] w'
+    Z2LexicalHilbertIngress.nab x' b) = _
+  simp [hc,ht,hw,hx,hr,Bind.bind,Option.bind]
+
+theorem lowerComprehension (d : Depth) (body : Fm) (s : Seq)
+    (hOld : Z2Source.infer d (.ax (.comp body)) = some s) :
+    LowerGood d (.ax (.comp body)) s := by
+  have hz := hOld
+  simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hz
+  obtain ⟨a,ha,hs⟩ := hz
+  have hh := ha
+  change (Z2Source.require (body.scoped (d.enter .num)) >>= fun _ => some body.comprehension) = some a at hh
+  obtain ⟨_,hb,hA⟩ := Option.bind_eq_some_iff.mp hh
+  obtain rfl := Option.some.inj hA
+  have hScope : (Formula.quote body).scopedB (d.enter .num) = true :=
+    (quoteScope _ _).trans (sourceRequire hb)
+  obtain ⟨r,hr,hrg⟩ := compRawReplay d (Formula.quote body) hScope
+  have hQ : Formula.quote body.comprehension =
+      Formula.ex .set (.all .num (Z2LexicalHilbertIngress.rawIff (.mem (.var 0) 0) ((Formula.quote body).weaken .set))) := by
+    have eq := quoteWeaken .set body
+    change Formula.ex .set (.all .num (Z2LexicalHilbertIngress.rawIff (.mem (.var 0) 0)
+      (Formula.quote (body.weaken .set)))) = _
+    rw [eq]
+  rw [← hQ] at hrg
+  exact lowerCheckedAxiom d _ _ r s hOld ha hr hrg
+
+
+
+
+
+
+
+
+private theorem liftSetAcrossNum :
+    (Subst.shift .set).lift .num = Subst.shift .set := by
+  apply eqSub
+  · intro n
+    cases n <;> rfl
+  · intro s
+    rfl
+
+private theorem compCommuteSetWeakNum (s : Subst) (hs : ∀ j, s.set j = j) :
+    compSub (Subst.shift .set) s = compSub s (Subst.shift .set) := by
+  apply eqSub
+  · intro i
+    change s.num i = (s.num i).subst Tm.var
+    exact (tmSubIdent _).symm
+  · intro i
+    change s.set (i+1) = s.set i + 1
+    rw [hs _,hs _]
+
+private theorem weakSetZero (a : F) :
+    (a.weaken .set).instantiate (.num .zero) = (a.instantiate (.num .zero)).weaken .set := by
+  unfold Formula.weaken Formula.instantiate
+  rw [formulaSubCompose,formulaSubCompose,compCommuteSetWeakNum _ (fun _ => rfl)]
+
+private theorem weakSetSucc (a : F) :
+    (a.weaken .set).subst Z2LexicalHilbertIngress.succSub = (a.subst Z2LexicalHilbertIngress.succSub).weaken .set := by
+  unfold Formula.weaken
+  rw [formulaSubCompose,formulaSubCompose,compCommuteSetWeakNum _ (fun _ => rfl)]
+
+private theorem openSuccessorAfterNumWeak (a : F) :
+    (a.subst ((Subst.shift .num).lift .num)).instantiate (.num (.succ (.var 0))) =
+      a.subst Z2LexicalHilbertIngress.succSub := by
+  unfold Formula.instantiate
+  rw [formulaSubCompose]
+  have e : compSub ((Subst.shift .num).lift .num)
+      (Subst.openArg (.num (.succ (.var 0)))) = Z2LexicalHilbertIngress.succSub := by
+    apply eqSub
+    · intro i
+      cases i <;> rfl
+    · intro i; rfl
+  rw [e]
+
+private theorem succScope (d : Depth) (a : F) (ha : a.scopedB (d.enter .num) = true) :
+    (a.subst Z2LexicalHilbertIngress.succSub).scopedB (d.enter .num) = true := by
+  have h : ScopeFits Z2LexicalHilbertIngress.succSub (d.enter .num) (d.enter .num) := by
+    refine ⟨?_,fun _ h => h⟩
+    intro i hi
+    cases i with
+    | zero =>
+      change decide (0 < d.num+1) = true
+      simp
+    | succ j =>
+      change decide (j+1 < d.num+1) = true
+      exact decide_eq_true hi
+  exact formulaSubScope h a ha
+
+/-- Full old induction, with *arbitrary* impredicative sorted motive. It
+uses exactly its frozen translated Comp provider and actual subset
+induction proof, not an arithmetic approximation of the motive. -/
+theorem indRawReplay (d : Depth) (a : F) (ha : a.scopedB (d.enter .num) = true) :
+    ∃ r, Z2LexicalHilbertIngress.indRaw d a = some r ∧ Good d []
+      (.or (.neg (.and (a.instantiate (.num .zero))
+        (.all .num (.or (.neg a) (a.subst Z2LexicalHilbertIngress.succSub))))) (.all .num a)) r := by
+  let dY := d.enter .set
+  let dI := dY.enter .num
+  let p0 := a.instantiate (.num .zero)
+  let aS := a.subst Z2LexicalHilbertIngress.succSub
+  let stepBody := Formula.or (.neg a) aS
+  let step := Formula.all .num stepBody
+  let prem := Formula.and p0 step
+  let out := Formula.all .num a
+  let yi := Formula.mem (.var 0) 0
+  let ys := Formula.mem (.succ (.var 0)) 0
+  let y0 := Formula.mem .zero 0
+  let A := a.weaken .set
+  let AS := aS.weaken .set
+  let A0 := p0.weaken .set
+  let gbody := Formula.iff yi A
+  let g := Formula.all .num gbody
+  let Γ := [g,prem.weaken .set]
+  let childΓ := Γ.map (Formula.weaken .num)
+  let stepΓ := yi :: childΓ
+  let Yall := Formula.all .num yi
+  let Ystep := Formula.all .num (.imp yi ys)
+  have hp0 : p0.scopedB d = true :=
+    instantiateScope d (.num .zero) a rfl ha
+  have haS := succScope d a ha
+  have hStep : step.scopedB d = true := by
+    simp [step,stepBody,Formula.scopedB,ha,haS,aS]
+  have hPrem : prem.scopedB d = true := by simp [prem,Formula.scopedB,hp0,hStep]
+  have hOut : out.scopedB d = true := ha
+  have hA : A.scopedB dI = true := weakenScope (d.enter .num) .set a ha
+  have hAS : AS.scopedB dI = true := weakenScope (d.enter .num) .set aS haS
+  have hYi : yi.scopedB dI = true := rfl
+  have hG : g.scopedB dY = true := by
+    change (yi.scopedB dI && A.scopedB dI) = true
+    simp [hYi,hA]
+  have hΓ : ListScoped dY Γ :=
+    prependScope dY [prem.weaken .set] g hG
+      (prependScope dY [] _ (weakenScope d .set prem hPrem) rfl)
+  have hChild := weakenContextScope dY .num Γ hΓ
+  have hStepΓ : ListScoped dI stepΓ := prependScope dI childΓ yi hYi hChild
+  have hΓP : ListScoped d [prem] := prependScope d [] prem hPrem rfl
+
+  obtain ⟨C,hC,hCG⟩ := compAtReplay d a ha
+  obtain ⟨graph,hGraph,hGraphG⟩ := positionalReplay dY Γ 0 g hΓ rfl
+  obtain ⟨known,hKnown,hKnownG⟩ := positionalReplay dY Γ 1 (prem.weaken .set) hΓ rfl
+  obtain ⟨base,hBase,hBaseG⟩ := projectionReplay dY Γ A0 (step.weaken .set) known true hKnownG
+  let zW := Arg.num .zero
+  have hzW : zW.scoped dY = true := rfl
+  obtain ⟨baseWire,hBW,hBWG⟩ := specReplay dY zW Γ gbody graph hGraphG hzW
+    (instantiateScope dY zW gbody hzW hG)
+  have hBW' : Good dY Γ (.iff y0 A0) baseWire := by
+    have hEq : gbody.instantiate zW = Formula.iff y0 A0 := by
+      change Formula.iff y0 ((a.weaken .set).instantiate (.num .zero)) = _
+      rw [weakSetZero]
+    rw [hEq] at hBWG
+    exact hBWG
+  obtain ⟨rev0,hRev0,hRev0G⟩ := iffDirReplay dY Γ y0 A0 baseWire false hBW'
+  obtain ⟨bY,hBY,hBYG⟩ := nabReplay dY Γ A0 y0 rev0 base hRev0G hBaseG
+
+  obtain ⟨graphI,hGraphI,hGraphIG⟩ :=
+    positionalReplay dI stepΓ 1 (g.weaken .num) hStepΓ rfl
+  obtain ⟨knownI,hKnownI,hKnownIG⟩ :=
+    positionalReplay dI stepΓ 2 ((prem.weaken .set).weaken .num) hStepΓ rfl
+  let stepY := step.weaken .set
+  have hStepY : stepY = Formula.all .num (.or (.neg A) AS) := by
+    change Formula.all .num (stepBody.subst ((Subst.shift .set).lift .num)) = _
+    rw [liftSetAcrossNum]
+    rfl
+  obtain ⟨knownStep,hKS,hKSG⟩ := projectionReplay dI stepΓ
+    (A0.weaken .num) (stepY.weaken .num) knownI false hKnownIG
+  let iW := Arg.num (.var 0)
+  let sW := Arg.num (.succ (.var 0))
+  have hiW : iW.scoped dI = true := rfl
+  have hsW : sW.scoped dI = true := rfl
+  let row := Formula.or (.neg A) AS
+  have eRow : stepY.weaken .num = .all .num (row.subst ((Subst.shift .num).lift .num)) := by
+    rw [hStepY]; rfl
+  have hKSG' : Good dI stepΓ (.all .num (row.subst ((Subst.shift .num).lift .num))) knownStep := by
+    change Good dI stepΓ (stepY.weaken .num) knownStep at hKSG
+    rwa [eRow] at hKSG
+  obtain ⟨stepR,hStepR,hStepRG⟩ := specReplay dI iW stepΓ _ knownStep hKSG' hiW
+    (instantiateScope dI iW _ hiW (axesFromGood dI _ _ knownStep hKSG').2)
+  change Good dI stepΓ ((row.subst ((Subst.shift .num).lift .num)).instantiate (Z2LexicalHilbertIngress.freshArg .num)) stepR at hStepRG
+  rw [freshOpenShift] at hStepRG
+  obtain ⟨stepI,hStepI,hStepIG⟩ := rawImpReplay dI stepΓ A AS stepR hStepRG
+
+  let gI := gbody.subst ((Subst.shift .num).lift .num)
+  have hGraphIG' : Good dI stepΓ (.all .num gI) graphI := hGraphIG
+  have hGI : gI.scopedB (dI.enter .num) = true := (axesFromGood dI _ _ graphI hGraphIG').2
+  obtain ⟨atI,hAtI,hAtIG⟩ := specReplay dI iW stepΓ gI graphI hGraphIG' hiW
+    (instantiateScope dI iW gI hiW hGI)
+  change Good dI stepΓ ((gbody.subst ((Subst.shift .num).lift .num)).instantiate (Z2LexicalHilbertIngress.freshArg .num)) atI at hAtIG
+  rw [freshOpenShift] at hAtIG
+  obtain ⟨readI,hReadI,hReadIG⟩ := iffDirReplay dI stepΓ yi A atI true hAtIG
+  obtain ⟨seen,hSeen,hSeenG⟩ := positionalReplay dI stepΓ 0 yi hStepΓ rfl
+  obtain ⟨iB,hIB,hIBG⟩ := nabReplay dI stepΓ yi A readI seen hReadIG hSeenG
+  obtain ⟨sB,hSB,hSBG⟩ := nabReplay dI stepΓ A AS stepI iB hStepIG hIBG
+  obtain ⟨atS,hAtS,hAtSG⟩ := specReplay dI sW stepΓ gI graphI hGraphIG' hsW
+    (instantiateScope dI sW gI hsW hGI)
+  have eAtS : gI.instantiate sW = Formula.iff ys AS := by
+    change (gbody.subst ((Subst.shift .num).lift .num)).instantiate (.num (.succ (.var 0))) = _
+    rw [openSuccessorAfterNumWeak]
+    change Formula.iff ys ((a.weaken .set).subst Z2LexicalHilbertIngress.succSub) = _
+    rw [weakSetSucc]
+  rw [eAtS] at hAtSG
+  obtain ⟨readS,hReadS,hReadSG⟩ := iffDirReplay dI stepΓ ys AS atS false hAtSG
+  obtain ⟨sY,hSY,hSYG⟩ := nabReplay dI stepΓ AS ys readS sB hReadSG hSBG
+  obtain ⟨lamStep,hlamStep,hlamStepG⟩ := lambdaReplay dI childΓ yi ys sY hSYG
+  obtain ⟨pStep,hPS,hPSG⟩ := genUnderReplay dY .num Γ lamStep _ hΓ hlamStepG
+
+  have hInd : (Z2LexicalHilbertIngress.indHead).scopedB dY = true := rfl
+  obtain ⟨sub,hSub,hSubG⟩ := fromAxReplay dY Γ Z2LexicalHilbertIngress.indHead .subsetInd hΓ rfl hInd
+  let YW := Arg.set 0
+  have hYW : YW.scoped dY = true := rfl
+  let indB := Formula.imp (.and y0 Ystep) Yall
+  have subEq : Z2LexicalHilbertIngress.indHead = Formula.all .set indB := rfl
+  rw [subEq] at hSubG
+  obtain ⟨subset,hSubset,hSubsetG⟩ := specReplay dY YW Γ indB sub hSubG hYW
+    (instantiateScope dY YW indB hYW hInd)
+  have subInst : indB.instantiate YW = indB := rfl
+  rw [subInst] at hSubsetG
+  obtain ⟨both,Z2LexicalHilbertIngress.Both,hBothG⟩ := pairReplay dY Γ y0 Ystep bY pStep hBYG hPSG
+  obtain ⟨allY,hAllY,hAllYG⟩ := nabReplay dY Γ _ Yall subset both hSubsetG hBothG
+
+  obtain ⟨graphAt,hGraphAt,hGraphAtG⟩ := positionalReplay dI childΓ 0 (g.weaken .num) hChild rfl
+  obtain ⟨qat,hQat,hQatG⟩ := specReplay dI iW childΓ gI graphAt hGraphAtG hiW
+    (instantiateScope dI iW gI hiW hGI)
+  change Good dI childΓ ((gbody.subst ((Subst.shift .num).lift .num)).instantiate (Z2LexicalHilbertIngress.freshArg .num)) qat at hQatG
+  rw [freshOpenShift] at hQatG
+  obtain ⟨pt,hPt,hPtG⟩ := iffDirReplay dI childΓ yi A qat true hQatG
+  obtain ⟨map,hMap,hMapG⟩ := allMapReplay dY .num Γ yi A pt hΓ hPtG
+  obtain ⟨allB,hAllB,hAllBG⟩ := nabReplay dY Γ Yall (.all .num A) map allY hMapG hAllYG
+  have outEq : out.weaken .set = Formula.all .num A := by
+    change Formula.all .num (a.subst ((Subst.shift .set).lift .num)) = _
+    rw [liftSetAcrossNum]
+    rfl
+  rw [← outEq] at hAllBG
+  obtain ⟨ℓ,hℓ,hℓG⟩ := lambdaReplay dY [prem.weaken .set] g (out.weaken .set) allB hAllBG
+  obtain ⟨wire,hWire,hWireG⟩ := genUnderReplay d .set [prem] ℓ _ hΓP hℓG
+  obtain ⟨e,hE,hEG⟩ := mappedReplay d [prem] [] a.comp C [] hCG hΓP rfl
+  obtain ⟨body,hBody,hBodyG⟩ := receiveExReplay d .set [prem] g out e wire hEG hWireG hOut
+  obtain ⟨final,hFinal,hFinalG⟩ := lambdaReplay d [] prem out body hBodyG
+  obtain ⟨r,hR,hRG⟩ := implRawReplay d [] prem out final hFinalG
+  refine ⟨r,?_,hRG⟩
+  change (do
+    let C' ← Z2LexicalHilbertIngress.compAt d a
+    let graph' ← Z2LexicalHilbertIngress.localVar Γ 0
+    let known' ← Z2LexicalHilbertIngress.localVar Γ 1
+    let base' ← Z2LexicalHilbertIngress.proj dY true known'
+    let bY' ← Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.iffDir dY false (← Z2LexicalHilbertIngress.spec dY zW graph')) base'
+    let graphI' ← Z2LexicalHilbertIngress.localVar stepΓ 1
+    let knownI' ← Z2LexicalHilbertIngress.localVar stepΓ 2
+    let stepI' ← Z2LexicalHilbertIngress.rawImp dI (← Z2LexicalHilbertIngress.spec dI iW (← Z2LexicalHilbertIngress.proj dI false knownI'))
+    let iB' ← Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.iffDir dI true (← Z2LexicalHilbertIngress.spec dI iW graphI')) (← Z2LexicalHilbertIngress.localVar stepΓ 0)
+    let sB' ← Z2LexicalHilbertIngress.nab stepI' iB'
+    let sY' ← Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.iffDir dI false (← Z2LexicalHilbertIngress.spec dI sW graphI')) sB'
+    let pStep' ← Z2LexicalHilbertIngress.genUnder dY .num Γ (← Z2LexicalHilbertIngress.lam sY')
+    let subset' ← Z2LexicalHilbertIngress.spec dY YW (← Z2LexicalHilbertIngress.fromAx dY Γ .subsetInd)
+    let allY' ← Z2LexicalHilbertIngress.nab subset' (← Z2LexicalHilbertIngress.pair dY bY' pStep')
+    let pt' ← Z2LexicalHilbertIngress.iffDir dI true (← Z2LexicalHilbertIngress.spec dI iW (← Z2LexicalHilbertIngress.localVar childΓ 0))
+    let allB' ← Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.allMap dY .num Γ pt') allY'
+    let wire' ← Z2LexicalHilbertIngress.genUnder d .set [prem] (← Z2LexicalHilbertIngress.lam allB')
+    let e' ← Z2LexicalHilbertIngress.mapped C' [prem] []
+    Z2LexicalHilbertIngress.implRaw d (← Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.receiveEx d .set g out e' wire'))) = _
+  simp only [hC,hGraph,hKnown,hBase,hBW,hRev0,hBY,hGraphI,hKnownI,hKS,hStepR,hStepI,
+    hAtI,hReadI,hSeen,hIB,hSB,hAtS,hReadS,hSY,hlamStep,hPS,hSub,hSubset,Z2LexicalHilbertIngress.Both,hAllY,
+    hGraphAt,hQat,hPt,hMap,hAllB,hℓ,hWire,hE,hBody,hFinal,hR,Bind.bind,Option.bind]
+
+theorem lowerInduction (d : Depth) (body : Fm) (s : Seq)
+    (hOld : Z2Source.infer d (.ax (.ind body)) = some s) :
+    LowerGood d (.ax (.ind body)) s := by
+  have hz := hOld
+  simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hz
+  obtain ⟨a,ha,hs⟩ := hz
+  have hh := ha
+  change (Z2Source.require (body.scoped (d.enter .num)) >>= fun _ => some body.induction) = some a at hh
+  obtain ⟨_,hb,hA⟩ := Option.bind_eq_some_iff.mp hh
+  obtain rfl := Option.some.inj hA
+  have hScope : (Formula.quote body).scopedB (d.enter .num) = true :=
+    (quoteScope _ _).trans (sourceRequire hb)
+  obtain ⟨r,hr,hrg⟩ := indRawReplay d (Formula.quote body) hScope
+  have hQ : Formula.quote body.induction =
+      Formula.or (.neg (.and ((Formula.quote body).instantiate (.num .zero))
+        (.all .num (.or (.neg (Formula.quote body)) ((Formula.quote body).subst Z2LexicalHilbertIngress.succSub)))))
+        (.all .num (Formula.quote body)) := by
+    change Formula.or (.neg (.and (Formula.quote (body.instantiate (.num .zero)))
+      (.all .num (.or (.neg (Formula.quote body)) (Formula.quote (body.subst Z2LexicalHilbertIngress.succSub))))))
+      (.all .num (Formula.quote body)) = _
+    rw [quoteInstantiate,quoteSubstitution]
+  rw [← hQ] at hrg
+  exact lowerCheckedAxiom d _ _ r s hOld ha hr hrg
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+theorem rawIffToNativeReplay (d : Depth) (Γ : List F) (a b : F) (p : Local)
+    (hp : Good d Γ (Z2LexicalHilbertIngress.rawIff a b) p) :
+    ∃ r, Z2LexicalHilbertIngress.rawIffToNative d p = some r ∧ Good d Γ (.iff a b) r := by
+  obtain ⟨l,hl,hlg⟩ := projectionReplay d Γ (.or (.neg a) b) (.or (.neg b) a) p true hp
+  obtain ⟨r,hr,hrg⟩ := projectionReplay d Γ (.or (.neg a) b) (.or (.neg b) a) p false hp
+  obtain ⟨v,hv,hvg⟩ := rawImpReplay d Γ a b l hlg
+  obtain ⟨w,hw,hwg⟩ := rawImpReplay d Γ b a r hrg
+  obtain ⟨out,hO,hOG⟩ := iffMakeReplay d Γ a b v w hvg hwg
+  refine ⟨out,?_,hOG⟩
+  change (do
+    let p₁ ← Z2LexicalHilbertIngress.rawImp d (← Z2LexicalHilbertIngress.proj d true p)
+    let p₂ ← Z2LexicalHilbertIngress.rawImp d (← Z2LexicalHilbertIngress.proj d false p)
+    Z2LexicalHilbertIngress.iffMake d p₁ p₂) = _
+  simp [hl,hr,hv,hw,hO,Bind.bind,Option.bind]
+
+theorem iffRawToNativeWireReplay (d : Depth) (a b : F)
+    (ha : a.scopedB d = true) (hb : b.scopedB d = true) :
+    ∃ p, Z2LexicalHilbertIngress.iffWire d true a b = some p ∧ Good d [] (.imp (Z2LexicalHilbertIngress.rawIff a b) (.iff a b)) p := by
+  let f := Z2LexicalHilbertIngress.rawIff a b
+  have hf : f.scopedB d = true := by
+    change (Formula.and (.or (.neg a) b) (.or (.neg b) a)).scopedB d = true
+    simp [Formula.scopedB,ha,hb]
+  obtain ⟨x,hx,hxg⟩ := positionalReplay d [f] 0 f (prependScope d [] f hf rfl) rfl
+  obtain ⟨q,hq,hqg⟩ := rawIffToNativeReplay d [f] a b x hxg
+  obtain ⟨p,hp,hpg⟩ := lambdaReplay d [] f _ q hqg
+  refine ⟨p,?_,hpg⟩
+  change (do
+    let x' ← Z2LexicalHilbertIngress.localVar [f] 0
+    let q' ← Z2LexicalHilbertIngress.rawIffToNative d x'
+    Z2LexicalHilbertIngress.lam q') = _
+  simp [hx,hq,hp,Bind.bind,Option.bind]
+
+private theorem twoPrefixReads (x y : F) (Γ : List F) :
+    ((@Z2LexicalHilbertIngress.slots) Γ.length 2).mapM (fun k => (x::y::Γ)[k]?) = some Γ :=
+  offsetReads [x,y] Γ
+
+theorem negMapReplay (d : Depth) (Γ : List F) (b a : F) (p : Local)
+    (hp : Good d Γ (.imp b a) p) :
+    ∃ r, Z2LexicalHilbertIngress.negMap d p = some r ∧ Good d Γ (.imp (.neg a) (.neg b)) r := by
+  obtain ⟨hΓ,hab⟩ := axesFromGood d Γ _ p hp
+  simp only [Formula.scopedB,Bool.and_eq_true] at hab
+  let Δ := Formula.neg a :: Γ
+  let Δ' := b :: Δ
+  have hΔ : ListScoped d Δ := prependScope d Γ (.neg a) hab.2 hΓ
+  have hΔ' := prependScope d Δ b hab.1 hΔ
+  obtain ⟨n,hn,hng⟩ := positionalReplay d Δ' 1 (.neg a) hΔ' rfl
+  obtain ⟨f,hf,hfg⟩ := mappedReplay d Δ' Γ _ p _ hp hΔ' (twoPrefixReads b (.neg a) Γ)
+  obtain ⟨v,hv,hvg⟩ := positionalReplay d Δ' 0 b hΔ' rfl
+  obtain ⟨pos,hy,hyg⟩ := nabReplay d Δ' b a f v hfg hvg
+  obtain ⟨bot,hBot,hBotG⟩ := contraReplay d Δ' a pos n hyg hng
+  obtain ⟨l,hl,hlg⟩ := lambdaReplay d Δ b .bot bot hBotG
+  obtain ⟨g,hg,hgg⟩ := fromAxReplay d Δ _ (.negIntro b) hΔ rfl
+    (by simp [Formula.scopedB,hab.1])
+  obtain ⟨f',hf',hfg'⟩ := nabReplay d Δ _ _ g l hgg hlg
+  obtain ⟨r,hr,hrg⟩ := lambdaReplay d Γ (.neg a) (.neg b) f' hfg'
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let .imp b' a' := p.right | none
+    let G := Formula.neg a' :: p.left
+    let G' := b' :: G
+    let n' ← Z2LexicalHilbertIngress.localVar G' 1
+    let t' ← Z2LexicalHilbertIngress.mapped p G' ((@Z2LexicalHilbertIngress.slots) p.left.length 2)
+    let pos' ← Z2LexicalHilbertIngress.nab t' (← Z2LexicalHilbertIngress.localVar G' 0)
+    let cancel ← Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.contra d pos' n')
+    Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.fromAx d G (.negIntro b')) cancel)) = _
+  simp [hp.1,hp.2.1,hn,hf,hv,hy,hBot,hl,hg,hf',hr,Δ,Δ',Bind.bind,Option.bind]
+
+theorem andMapReplay (d : Depth) (Γ : List F) (a a' b b' : F) (p q : Local)
+    (hp : Good d Γ (.imp a a') p) (hq : Good d Γ (.imp b b') q) :
+    ∃ r, Z2LexicalHilbertIngress.andMap d p q = some r ∧ Good d Γ (.imp (.and a b) (.and a' b')) r := by
+  obtain ⟨hΓ,ha⟩ := axesFromGood d Γ _ p hp
+  have hb := (axesFromGood d Γ _ q hq).2
+  simp only [Formula.scopedB,Bool.and_eq_true] at ha hb
+  let c := Formula.and a b
+  let Δ := c::Γ
+  have hC : c.scopedB d = true := by simp [c,Formula.scopedB,ha.1,hb.1]
+  have hΔ := prependScope d Γ c hC hΓ
+  obtain ⟨v,hv,hvg⟩ := positionalReplay d Δ 0 c hΔ rfl
+  obtain ⟨l,hl,hlg⟩ := mappedReplay d Δ Γ _ p _ hp hΔ (wkReadIndices c Γ)
+  obtain ⟨r,hr,hrg⟩ := mappedReplay d Δ Γ _ q _ hq hΔ (wkReadIndices c Γ)
+  obtain ⟨pa,hPa,hPaG⟩ := projectionReplay d Δ a b v true hvg
+  obtain ⟨pb,hPb,hPbG⟩ := projectionReplay d Δ a b v false hvg
+  obtain ⟨x,hx,hxg⟩ := nabReplay d Δ a a' l pa hlg hPaG
+  obtain ⟨y,hy,hyg⟩ := nabReplay d Δ b b' r pb hrg hPbG
+  obtain ⟨j,hj,hjg⟩ := pairReplay d Δ a' b' x y hxg hyg
+  obtain ⟨out,hO,hOG⟩ := lambdaReplay d Γ c _ j hjg
+  refine ⟨out,?_,hOG⟩
+  change (do
+    let .imp a₀ _ := p.right | none
+    let .imp b₀ _ := q.right | none
+    let G := Formula.and a₀ b₀ :: p.left
+    let v' ← Z2LexicalHilbertIngress.localVar G 0
+    let l' ← Z2LexicalHilbertIngress.mapped p G ((@Z2LexicalHilbertIngress.slots) p.left.length 1)
+    let r' ← Z2LexicalHilbertIngress.mapped q G ((@Z2LexicalHilbertIngress.slots) q.left.length 1)
+    let x' ← Z2LexicalHilbertIngress.nab l' (← Z2LexicalHilbertIngress.proj d true v')
+    let y' ← Z2LexicalHilbertIngress.nab r' (← Z2LexicalHilbertIngress.proj d false v')
+    Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.pair d x' y')) = _
+  simp [hp.1,hp.2.1,hq.1,hq.2.1,hv,hl,hr,hPa,hPb,hx,hy,hj,hO,Δ,c,
+    Bind.bind,Option.bind]
+
+theorem orMapReplay (d : Depth) (Γ : List F) (a a' b b' : F) (p q : Local)
+    (hp : Good d Γ (.imp a a') p) (hq : Good d Γ (.imp b b') q) :
+    ∃ r, Z2LexicalHilbertIngress.orMap d p q = some r ∧ Good d Γ (.imp (.or a b) (.or a' b')) r := by
+  obtain ⟨hΓ,ha⟩ := axesFromGood d Γ _ p hp
+  have hb := (axesFromGood d Γ _ q hq).2
+  simp only [Formula.scopedB,Bool.and_eq_true] at ha hb
+  let c := Formula.or a b
+  let Δ := c::Γ
+  let Da := a::Δ
+  let Db := b::Δ
+  have hC : c.scopedB d = true := by simp [c,Formula.scopedB,ha.1,hb.1]
+  have hΔ := prependScope d Γ c hC hΓ
+  have hDa := prependScope d Δ a ha.1 hΔ
+  have hDb := prependScope d Δ b hb.1 hΔ
+  obtain ⟨v,hv,hvg⟩ := positionalReplay d Δ 0 c hΔ rfl
+  obtain ⟨l,hl,hlg⟩ := mappedReplay d Da Γ _ p _ hp hDa (twoPrefixReads a c Γ)
+  obtain ⟨r,hr,hrg⟩ := mappedReplay d Db Γ _ q _ hq hDb (twoPrefixReads b c Γ)
+  obtain ⟨va,hVa,hVaG⟩ := positionalReplay d Da 0 a hDa rfl
+  obtain ⟨vb,hVb,hVbG⟩ := positionalReplay d Db 0 b hDb rfl
+  obtain ⟨x,hx,hxg⟩ := nabReplay d Da a a' l va hlg hVaG
+  obtain ⟨y,hy,hyg⟩ := nabReplay d Db b b' r vb hrg hVbG
+  obtain ⟨xl,hxl,hxlg⟩ := leftOrReplay d Da a' b' x hxg hb.2
+  obtain ⟨yr,hyr,hyrg⟩ := rightOrReplay d Db a' b' y hyg ha.2
+  obtain ⟨j,hj,hjg⟩ := byOrReplay d Δ a b _ v xl yr hvg hxlg hyrg
+  obtain ⟨out,hO,hOG⟩ := lambdaReplay d Γ c _ j hjg
+  refine ⟨out,?_,hOG⟩
+  change (do
+    let .imp a₀ a₁ := p.right | none
+    let .imp b₀ b₁ := q.right | none
+    let G := Formula.or a₀ b₀ :: p.left
+    let h₁ ← Z2LexicalHilbertIngress.mapped p (a₀::G) ((@Z2LexicalHilbertIngress.slots) p.left.length 2)
+    let h₂ ← Z2LexicalHilbertIngress.mapped q (b₀::G) ((@Z2LexicalHilbertIngress.slots) q.left.length 2)
+    let x₀ ← Z2LexicalHilbertIngress.leftOr d (← Z2LexicalHilbertIngress.nab h₁ (← Z2LexicalHilbertIngress.localVar (a₀::G) 0)) b₁
+    let y₀ ← Z2LexicalHilbertIngress.rightOr d a₁ (← Z2LexicalHilbertIngress.nab h₂ (← Z2LexicalHilbertIngress.localVar (b₀::G) 0))
+    Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.byOr d (← Z2LexicalHilbertIngress.localVar G 0) x₀ y₀)) = _
+  simp [hp.1,hp.2.1,hq.1,hq.2.1,hl,hr,hVa,hVb,hx,hy,hxl,hyr,hv,hj,hO,Δ,Da,Db,c,
+    Bind.bind,Option.bind]
+
+theorem impMapReplay (d : Depth) (Γ : List F) (a' a b b' : F) (p q : Local)
+    (hp : Good d Γ (.imp a' a) p) (hq : Good d Γ (.imp b b') q) :
+    ∃ r, Z2LexicalHilbertIngress.impMap p q = some r ∧ Good d Γ (.imp (.imp a b) (.imp a' b')) r := by
+  obtain ⟨hΓ,ha⟩ := axesFromGood d Γ _ p hp
+  have hb := (axesFromGood d Γ _ q hq).2
+  simp only [Formula.scopedB,Bool.and_eq_true] at ha hb
+  let c := Formula.imp a b
+  let Δ := a'::c::Γ
+  have hC : c.scopedB d = true := by simp [c,Formula.scopedB,ha.2,hb.1]
+  have hΔ := prependScope d (c::Γ) a' ha.1 (prependScope d Γ c hC hΓ)
+  obtain ⟨l,hl,hlg⟩ := mappedReplay d Δ Γ _ p _ hp hΔ (twoPrefixReads a' c Γ)
+  obtain ⟨r,hr,hrg⟩ := mappedReplay d Δ Γ _ q _ hq hΔ (twoPrefixReads a' c Γ)
+  obtain ⟨x0,hx0,hx0g⟩ := positionalReplay d Δ 0 a' hΔ rfl
+  obtain ⟨x,hx,hxg⟩ := nabReplay d Δ a' a l x0 hlg hx0g
+  obtain ⟨v,hv,hvg⟩ := positionalReplay d Δ 1 c hΔ rfl
+  obtain ⟨y,hy,hyg⟩ := nabReplay d Δ a b v x hvg hxg
+  obtain ⟨z,hz,hzg⟩ := nabReplay d Δ b b' r y hrg hyg
+  obtain ⟨k,hk,hkg⟩ := lambdaReplay d (c::Γ) a' b' z hzg
+  obtain ⟨out,hO,hOG⟩ := lambdaReplay d Γ c _ k hkg
+  refine ⟨out,?_,hOG⟩
+  change (do
+    let .imp aa a₀ := p.right | none
+    let .imp b₀ _ := q.right | none
+    let G := aa :: .imp a₀ b₀ :: p.left
+    let l' ← Z2LexicalHilbertIngress.mapped p G ((@Z2LexicalHilbertIngress.slots) p.left.length 2)
+    let r' ← Z2LexicalHilbertIngress.mapped q G ((@Z2LexicalHilbertIngress.slots) q.left.length 2)
+    let x' ← Z2LexicalHilbertIngress.nab l' (← Z2LexicalHilbertIngress.localVar G 0)
+    let y' ← Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.localVar G 1) x'
+    Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.nab r' y'))) = _
+  simp [hp.1,hp.2.1,hq.1,hq.2.1,hl,hr,hx0,hx,hv,hy,hz,hk,hO,Δ,c,Bind.bind,Option.bind]
+
+def GoodBoth (d : Depth) (Γ : List F) (a b : F) (q : Z2LexicalHilbertIngress.Both) : Prop :=
+  Good d Γ (.imp a b) (Z2LexicalHilbertIngress.Both.forward q) ∧ Good d Γ (.imp b a) (Z2LexicalHilbertIngress.Both.backward q)
+
+theorem iffMapReplay (d : Depth) (Γ : List F) (a a' b b' : F) (l r : Z2LexicalHilbertIngress.Both)
+    (hl : GoodBoth d Γ a a' l) (hr : GoodBoth d Γ b b' r) :
+    ∃ q, Z2LexicalHilbertIngress.iffMap d l r = some q ∧ Good d Γ (.imp (.iff a b) (.iff a' b')) q := by
+  obtain ⟨hΓ,ha⟩ := axesFromGood d Γ _ _ hl.1
+  have hb := (axesFromGood d Γ _ _ hr.1).2
+  simp only [Formula.scopedB,Bool.and_eq_true] at ha hb
+  let C := Formula.iff a b
+  let Δ := C::Γ
+  have hC : C.scopedB d = true := by simp [C,Formula.scopedB,ha.1,hb.1]
+  have hΔ := prependScope d Γ C hC hΓ
+  obtain ⟨f,hf,hfg⟩ := impMapReplay d Γ a' a b b' (Z2LexicalHilbertIngress.Both.backward l) (Z2LexicalHilbertIngress.Both.forward r) hl.2 hr.1
+  obtain ⟨g,hg,hgg⟩ := impMapReplay d Γ b' b a a' (Z2LexicalHilbertIngress.Both.backward r) (Z2LexicalHilbertIngress.Both.forward l) hr.2 hl.1
+  obtain ⟨f',hf',hfg'⟩ := mappedReplay d Δ Γ _ f _ hfg hΔ (wkReadIndices C Γ)
+  obtain ⟨g',hg',hgg'⟩ := mappedReplay d Δ Γ _ g _ hgg hΔ (wkReadIndices C Γ)
+  obtain ⟨v,hv,hvg⟩ := positionalReplay d Δ 0 C hΔ rfl
+  obtain ⟨gAB,hGAB,hGABG⟩ := iffDirReplay d Δ a b v true hvg
+  obtain ⟨gBA,hGBA,hGBAG⟩ := iffDirReplay d Δ a b v false hvg
+  obtain ⟨p,hp,hpg⟩ := nabReplay d Δ _ _ f' gAB hfg' hGABG
+  obtain ⟨q,hq,hqg⟩ := nabReplay d Δ _ _ g' gBA hgg' hGBAG
+  obtain ⟨u,hu,hug⟩ := iffMakeReplay d Δ a' b' p q hpg hqg
+  obtain ⟨out,hO,hOG⟩ := lambdaReplay d Γ C _ u hug
+  refine ⟨out,?_,hOG⟩
+  change (do
+    let .imp a₀ _ := (Z2LexicalHilbertIngress.Both.forward l).right | none
+    let .imp b₀ _ := (Z2LexicalHilbertIngress.Both.forward r).right | none
+    let G := Formula.iff a₀ b₀ :: (Z2LexicalHilbertIngress.Both.forward l).left
+    let f₀ ← Z2LexicalHilbertIngress.impMap (Z2LexicalHilbertIngress.Both.backward l) (Z2LexicalHilbertIngress.Both.forward r)
+    let h₀ ← Z2LexicalHilbertIngress.impMap (Z2LexicalHilbertIngress.Both.backward r) (Z2LexicalHilbertIngress.Both.forward l)
+    let f₁ ← Z2LexicalHilbertIngress.mapped f₀ G ((@Z2LexicalHilbertIngress.slots) f₀.left.length 1)
+    let h₁ ← Z2LexicalHilbertIngress.mapped h₀ G ((@Z2LexicalHilbertIngress.slots) h₀.left.length 1)
+    let v' ← Z2LexicalHilbertIngress.localVar G 0
+    let p' ← Z2LexicalHilbertIngress.nab f₁ (← Z2LexicalHilbertIngress.iffDir d true v')
+    let q' ← Z2LexicalHilbertIngress.nab h₁ (← Z2LexicalHilbertIngress.iffDir d false v')
+    Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.iffMake d p' q')) = _
+  simp [hl.1.1,hl.1.2.1,hr.1.2.1,hf,hg,hfg.1,hgg.1,hf',hg',hv,hGAB,hGBA,hp,hq,hu,hO,
+    Δ,C,Bind.bind,Option.bind]
+
+
+
+
+
+
+
+
+theorem sameBothReplay (d : Depth) (Γ : List F) (a b : F)
+    (hΓ : ListScoped d Γ) (ha : a.scopedB d = true) (e : a = b) :
+    ∃ r, Z2LexicalHilbertIngress.sameBoth Γ a b = some r ∧ GoodBoth d Γ a b r := by
+  subst b
+  let p := Z2LexicalHilbertIngress.closed Γ (.imp a a) (Z2LexicalHilbertIngress.reflImp a)
+  have hp := closedReplay d Γ (.imp a a) (Z2LexicalHilbertIngress.reflImp a) hΓ (implicationIdentity d a ha)
+  refine ⟨Z2LexicalHilbertIngress.Both.mk p p,?_,hp,hp⟩
+  change (if a == a then some (Z2LexicalHilbertIngress.Both.mk p p) else none) = _
+  simp
+
+/-- One distinguished old Set substitution column. Syntax of all other
+columns and the entire numeric substitution stays identical. -/
+structure PointLink (x y z : Nat) (s t : Subst) : Prop where
+  numeric : s.num = t.num
+  leftAt : s.set z = x
+  rightAt : t.set z = y
+  others : ∀ j, j ≠ z → s.set j = t.set j
+
+private theorem PointLink.lift {s t : Subst} {x y z : Nat} (h : PointLink x y z s t)
+    (ty : Ty) : PointLink (Z2LexicalHilbertIngress.shiftSetIndex ty x) (Z2LexicalHilbertIngress.shiftSetIndex ty y) (Z2LexicalHilbertIngress.shiftSetIndex ty z)
+      (s.lift ty) (t.lift ty) := by
+  cases ty
+  · change PointLink x y z (s.lift .num) (t.lift .num)
+    refine ⟨?_,h.leftAt,h.rightAt,h.others⟩
+    funext j
+    cases j with
+    | zero => rfl
+    | succ j =>
+      change (s.num j).rename (·+1) = (t.num j).rename (·+1)
+      rw [h.numeric]
+  · change PointLink (x+1) (y+1) (z+1) (s.lift .set) (t.lift .set)
+    refine ⟨h.numeric,?_,?_,?_⟩
+    · change s.set z + 1 = x + 1
+      rw [h.leftAt]
+    · change t.set z + 1 = y + 1
+      rw [h.rightAt]
+    · intro j hj
+      cases j with
+      | zero => rfl
+      | succ j =>
+        change s.set j + 1 = t.set j + 1
+        rw [h.others j (by omega)]
+
+private theorem pointEqScope (d : Depth) (x y : Nat) (hx : x < d.set) (hy : y < d.set) :
+    (Formula.pointEq x y).scopedB d = true := by
+  simp [Formula.pointEq,Formula.scopedB,Depth.enter,Tm.scoped,hx,hy]
+
+private theorem pointEqWeaken (ty : Ty) (x y : Nat) :
+    (Formula.pointEq x y).weaken ty = Formula.pointEq (Z2LexicalHilbertIngress.shiftSetIndex ty x) (Z2LexicalHilbertIngress.shiftSetIndex ty y) := by
+  cases ty <;> rfl
+
+private theorem pointIxBound (d : Depth) (ty : Ty) (x : Nat) (hx : x < d.set) :
+    Z2LexicalHilbertIngress.shiftSetIndex ty x < (d.enter ty).set := by
+  cases ty
+  · exact hx
+  · exact Nat.succ_lt_succ hx
+
+/-- Structural, two-way pointwise equality elimination for every wire
+formula, including implications, nested Num and Set binders, and the
+actual generated impredicative Comp shape. -/
+theorem pointCongrReplay (d : Depth) (x y z : Nat) (s t : Subst) (a : F)
+    (hx : x < d.set) (hy : y < d.set) (h : PointLink x y z s t)
+    (ha : (a.subst s).scopedB d = true) (hb : (a.subst t).scopedB d = true) :
+    ∃ q, Z2LexicalHilbertIngress.pointCongr d x y z s t a = some q ∧
+      GoodBoth d [Formula.pointEq x y] (a.subst s) (a.subst t) q := by
+  induction a generalizing d x y z s t with
+  | bot =>
+    exact sameBothReplay d [Formula.pointEq x y] .bot .bot
+      (prependScope d [] _ (pointEqScope d x y hx hy) rfl) rfl rfl
+  | truth =>
+    exact sameBothReplay d [Formula.pointEq x y] .truth .truth
+      (prependScope d [] _ (pointEqScope d x y hx hy) rfl) rfl rfl
+  | eqN a b =>
+    have eq : (Formula.eqN a b).subst s = (Formula.eqN a b).subst t := by
+      simp [Formula.subst,h.numeric]
+    exact sameBothReplay d _ _ _
+      (prependScope d [] _ (pointEqScope d x y hx hy) rfl) ha eq
+  | mem n j =>
+    let E := Formula.pointEq x y
+    have hE : ListScoped d [E] := prependScope d [] E (pointEqScope d x y hx hy) rfl
+    by_cases eq : j = z
+    · subst j
+      let n' := n.subst s.num
+      let w := Arg.num n'
+      let L := Formula.mem n' x
+      let R := Formula.mem n' y
+      have hL : (Formula.mem n z).subst s = L := by simp [L,n',Formula.subst,h.leftAt]
+      have hR : (Formula.mem n z).subst t = R := by simp [R,n',Formula.subst,h.rightAt,h.numeric]
+      rw [hL] at ha
+      rw [hR] at hb
+      have hs : w.scoped d = true := by
+        change n'.scoped d = true
+        simp only [L,Formula.scopedB,Bool.and_eq_true] at ha
+        exact ha.1
+      obtain ⟨p,hp,hpg⟩ := positionalReplay d [E] 0 E hE rfl
+      let f := Formula.iff (.mem (.var 0) x) (.mem (.var 0) y)
+      have ep : f.instantiate w = Formula.iff L R := rfl
+      obtain ⟨q,hq,hqg⟩ := specReplay d w [E] f p hpg hs (instantiateScope d w f hs (pointEqScope d x y hx hy))
+      rw [ep] at hqg
+      obtain ⟨l,hl,hlg⟩ := iffDirReplay d [E] L R q true hqg
+      obtain ⟨r,hr,hrg⟩ := iffDirReplay d [E] L R q false hqg
+      refine ⟨Z2LexicalHilbertIngress.Both.mk l r,?_,?_⟩
+      · rw [Z2LexicalHilbertIngress.pointCongr]
+        simp [hp,hq,hl,hr,E,w,n',Bind.bind,Option.bind,pure]
+      · rw [hL,hR]
+        exact ⟨hlg,hrg⟩
+    · have e : (Formula.mem n j).subst s = (Formula.mem n j).subst t := by
+        simp [Formula.subst,h.numeric,h.others j eq]
+      obtain ⟨r,hr,hrg⟩ := sameBothReplay d [E] _ _ hE ha e
+      refine ⟨r,?_,hrg⟩
+      rw [Z2LexicalHilbertIngress.pointCongr]
+      simpa [eq,E] using hr
+  | neg a ih =>
+    obtain ⟨q,hq,hqg⟩ := ih d x y z s t hx hy h ha hb
+    obtain ⟨l,hl,hlg⟩ := negMapReplay d _ _ _ (Z2LexicalHilbertIngress.Both.backward q) hqg.2
+    obtain ⟨r,hr,hrg⟩ := negMapReplay d _ _ _ (Z2LexicalHilbertIngress.Both.forward q) hqg.1
+    refine ⟨Z2LexicalHilbertIngress.Both.mk l r,?_,hlg,hrg⟩
+    rw [Z2LexicalHilbertIngress.pointCongr]
+    simp [hq,hl,hr,Bind.bind,Option.bind,pure]
+  | and a b ia ib =>
+    simp only [Formula.scopedB,Formula.subst,Bool.and_eq_true] at ha hb
+    obtain ⟨q,hq,hqg⟩ := ia d x y z s t hx hy h ha.1 hb.1
+    obtain ⟨p,hp,hpg⟩ := ib d x y z s t hx hy h ha.2 hb.2
+    obtain ⟨l,hl,hlg⟩ := andMapReplay d _ _ _ _ _ (Z2LexicalHilbertIngress.Both.forward q) (Z2LexicalHilbertIngress.Both.forward p) hqg.1 hpg.1
+    obtain ⟨r,hr,hrg⟩ := andMapReplay d _ _ _ _ _ (Z2LexicalHilbertIngress.Both.backward q) (Z2LexicalHilbertIngress.Both.backward p) hqg.2 hpg.2
+    refine ⟨Z2LexicalHilbertIngress.Both.mk l r,?_,hlg,hrg⟩
+    rw [Z2LexicalHilbertIngress.pointCongr]
+    simp [hq,hp,hl,hr,Bind.bind,Option.bind,pure]
+  | or a b ia ib =>
+    simp only [Formula.scopedB,Formula.subst,Bool.and_eq_true] at ha hb
+    obtain ⟨q,hq,hqg⟩ := ia d x y z s t hx hy h ha.1 hb.1
+    obtain ⟨p,hp,hpg⟩ := ib d x y z s t hx hy h ha.2 hb.2
+    obtain ⟨l,hl,hlg⟩ := orMapReplay d _ _ _ _ _ (Z2LexicalHilbertIngress.Both.forward q) (Z2LexicalHilbertIngress.Both.forward p) hqg.1 hpg.1
+    obtain ⟨r,hr,hrg⟩ := orMapReplay d _ _ _ _ _ (Z2LexicalHilbertIngress.Both.backward q) (Z2LexicalHilbertIngress.Both.backward p) hqg.2 hpg.2
+    refine ⟨Z2LexicalHilbertIngress.Both.mk l r,?_,hlg,hrg⟩
+    rw [Z2LexicalHilbertIngress.pointCongr]
+    simp [hq,hp,hl,hr,Bind.bind,Option.bind,pure]
+  | imp a b ia ib =>
+    simp only [Formula.scopedB,Formula.subst,Bool.and_eq_true] at ha hb
+    obtain ⟨q,hq,hqg⟩ := ia d x y z s t hx hy h ha.1 hb.1
+    obtain ⟨p,hp,hpg⟩ := ib d x y z s t hx hy h ha.2 hb.2
+    obtain ⟨l,hl,hlg⟩ := impMapReplay d _ _ _ _ _ (Z2LexicalHilbertIngress.Both.backward q) (Z2LexicalHilbertIngress.Both.forward p) hqg.2 hpg.1
+    obtain ⟨r,hr,hrg⟩ := impMapReplay d _ _ _ _ _ (Z2LexicalHilbertIngress.Both.forward q) (Z2LexicalHilbertIngress.Both.backward p) hqg.1 hpg.2
+    refine ⟨Z2LexicalHilbertIngress.Both.mk l r,?_,hlg,hrg⟩
+    rw [Z2LexicalHilbertIngress.pointCongr]
+    simp [hq,hp,hl,hr,Bind.bind,Option.bind,pure]
+  | iff a b ia ib =>
+    simp only [Formula.scopedB,Formula.subst,Bool.and_eq_true] at ha hb
+    obtain ⟨q,hq,hqg⟩ := ia d x y z s t hx hy h ha.1 hb.1
+    obtain ⟨p,hp,hpg⟩ := ib d x y z s t hx hy h ha.2 hb.2
+    obtain ⟨l,hl,hlg⟩ := iffMapReplay d _ _ _ _ _ q p hqg hpg
+    obtain ⟨r,hr,hrg⟩ := iffMapReplay d _ _ _ _ _ (Z2LexicalHilbertIngress.Both.mk (Z2LexicalHilbertIngress.Both.backward q) (Z2LexicalHilbertIngress.Both.forward q))
+      (Z2LexicalHilbertIngress.Both.mk (Z2LexicalHilbertIngress.Both.backward p) (Z2LexicalHilbertIngress.Both.forward p)) ⟨hqg.2,hqg.1⟩ ⟨hpg.2,hpg.1⟩
+    refine ⟨Z2LexicalHilbertIngress.Both.mk l r,?_,hlg,hrg⟩
+    rw [Z2LexicalHilbertIngress.pointCongr]
+    simp [hq,hp,hl,hr,Bind.bind,Option.bind,pure]
+  | all ty a ih =>
+    obtain ⟨q,hq,hqg⟩ := ih (d.enter ty) _ _ _ _ _ (pointIxBound d ty x hx)
+      (pointIxBound d ty y hy) (h.lift ty) ha hb
+    have hΓ : ListScoped d [Formula.pointEq x y] :=
+      prependScope d [] _ (pointEqScope d x y hx hy) rfl
+    have eq : [Formula.pointEq (Z2LexicalHilbertIngress.shiftSetIndex ty x) (Z2LexicalHilbertIngress.shiftSetIndex ty y)] =
+        [Formula.pointEq x y].map (Formula.weaken ty) := by simp [pointEqWeaken]
+    rw [eq] at hqg
+    obtain ⟨l,hl,hlg⟩ := allMapReplay d ty _ _ _ (Z2LexicalHilbertIngress.Both.forward q) hΓ hqg.1
+    obtain ⟨r,hr,hrg⟩ := allMapReplay d ty _ _ _ (Z2LexicalHilbertIngress.Both.backward q) hΓ hqg.2
+    refine ⟨Z2LexicalHilbertIngress.Both.mk l r,?_,hlg,hrg⟩
+    rw [Z2LexicalHilbertIngress.pointCongr]
+    simp [hq,hl,hr,Bind.bind,Option.bind,pure]
+  | ex ty a ih =>
+    obtain ⟨q,hq,hqg⟩ := ih (d.enter ty) _ _ _ _ _ (pointIxBound d ty x hx)
+      (pointIxBound d ty y hy) (h.lift ty) ha hb
+    have hΓ : ListScoped d [Formula.pointEq x y] :=
+      prependScope d [] _ (pointEqScope d x y hx hy) rfl
+    have eq : [Formula.pointEq (Z2LexicalHilbertIngress.shiftSetIndex ty x) (Z2LexicalHilbertIngress.shiftSetIndex ty y)] =
+        [Formula.pointEq x y].map (Formula.weaken ty) := by simp [pointEqWeaken]
+    rw [eq] at hqg
+    obtain ⟨l,hl,hlg⟩ := exMapReplay d ty _ _ _ (Z2LexicalHilbertIngress.Both.forward q) hΓ hqg.1
+    obtain ⟨r,hr,hrg⟩ := exMapReplay d ty _ _ _ (Z2LexicalHilbertIngress.Both.backward q) hΓ hqg.2
+    refine ⟨Z2LexicalHilbertIngress.Both.mk l r,?_,hlg,hrg⟩
+    rw [Z2LexicalHilbertIngress.pointCongr]
+    simp [hq,hl,hr,Bind.bind,Option.bind,pure]
+
+theorem setSubstRawReplay (d : Depth) (x y : Nat) (a : F)
+    (hx : x < d.set) (hy : y < d.set) (ha : a.scopedB (d.enter .set) = true) :
+    ∃ r, Z2LexicalHilbertIngress.setSubstRaw d x y a = some r ∧ Good d []
+      (.or (.neg (Formula.pointEq x y))
+        (.or (.neg (a.instantiate (.set x))) (a.instantiate (.set y)))) r := by
+  let σ := Subst.openArg (.set x)
+  let τ := Subst.openArg (.set y)
+  have hp : PointLink x y 0 σ τ := by
+    refine ⟨rfl,rfl,rfl,?_⟩
+    intro j hj
+    cases j with
+    | zero => contradiction
+    | succ j => rfl
+  have hA := instantiateScope d (.set x) a (decide_eq_true hx) ha
+  have hB := instantiateScope d (.set y) a (decide_eq_true hy) ha
+  obtain ⟨q,hq,hqg⟩ := pointCongrReplay d x y 0 σ τ a hx hy hp hA hB
+  let E := Formula.pointEq x y
+  let A := a.instantiate (.set x)
+  let B := a.instantiate (.set y)
+  let f := Z2LexicalHilbertIngress.Both.forward q
+  have hf : Good d [E] (.imp A B) f := hqg.1
+  have hSameGood := sameReplay d [E] (.imp A B) f hf
+  obtain ⟨g,hg,hgg⟩ := implRawReplay d [E] A B f hf
+  obtain ⟨j,hj,hjg⟩ := lambdaReplay d [] E _ g hgg
+  obtain ⟨r,hr,hrg⟩ := implRawReplay d [] E _ j hjg
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let p ← Z2LexicalHilbertIngress.pointCongr d x y 0 σ τ a
+    let l ← Z2LexicalHilbertIngress.same (Z2LexicalHilbertIngress.Both.forward p) [E] (.imp A B)
+    Z2LexicalHilbertIngress.implRaw d (← Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.implRaw d l))) = _
+  change Z2LexicalHilbertIngress.same (Z2LexicalHilbertIngress.Both.forward q) [E] (.imp A B) = some (Z2LexicalHilbertIngress.Both.forward q) at hSameGood
+  change Z2LexicalHilbertIngress.implRaw d (Z2LexicalHilbertIngress.Both.forward q) = some g at hg
+  simp [hq,hSameGood,hg,hj,hr,Bind.bind,Option.bind]
+
+
+
+
+private theorem sourceEqSubstArgs {d : Depth} {x y : Arg} {body out : Fm}
+    (h : (Ax.eqSubst x y body).formula d = some out) :
+    ∃ e, x.eq y = some e ∧ x.scoped d = true ∧ y.scoped d = true ∧
+      body.scoped (d.enter x.ty) = true ∧
+      out = e.imp ((body.instantiate x).imp (body.instantiate y)) := by
+  simp only [Ax.formula,Bind.bind,Option.bind_eq_some_iff] at h
+  obtain ⟨e,he,u,hu,ho⟩ := h
+  have hG := sourceRequire hu
+  simp only [Bool.and_eq_true] at hG
+  have hO : e.imp ((body.instantiate x).imp (body.instantiate y)) = out :=
+    Option.some.inj ho
+  exact ⟨e,he,hG.1.1,hG.1.2,hG.2,hO.symm⟩
+
+private theorem quoteRawImp (a b : Fm) :
+    Formula.quote (a.imp b) = .or (.neg (Formula.quote a)) (Formula.quote b) := rfl
+
+theorem lowerSetSubstitution (d : Depth) (x y : Nat) (a : Fm) (s : Seq)
+    (hOld : Z2Source.infer d (.ax (.eqSubst (.set x) (.set y) a)) = some s) :
+    LowerGood d (.ax (.eqSubst (.set x) (.set y) a)) s := by
+  have hz := hOld
+  simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hz
+  obtain ⟨b,hB,_⟩ := hz
+  obtain ⟨e,he,hx,hy,ha,eqB⟩ := sourceEqSubstArgs hB
+  change some (.eqS x y) = some e at he
+  obtain rfl := Option.some.inj he
+  obtain ⟨r,hr,hrg⟩ := setSubstRawReplay d x y (Formula.quote a)
+    (of_decide_eq_true hx) (of_decide_eq_true hy) ((quoteScope _ _).trans ha)
+  have eh :
+      Formula.quote b = .or (.neg (Formula.pointEq x y))
+        (.or (.neg ((Formula.quote a).instantiate (.set x))) ((Formula.quote a).instantiate (.set y))) := by
+    rw [eqB,quoteRawImp,quoteRawImp,quoteInstantiate,quoteInstantiate]
+    rfl
+  rw [← eh] at hrg
+  exact lowerCheckedAxiom d _ _ r s hOld hB hr hrg
+
+theorem lowerNumericSubstitution (d : Depth) (x y : Tm) (a : Fm) (s : Seq)
+    (hOld : Z2Source.infer d (.ax (.eqSubst (.num x) (.num y) a)) = some s) :
+    LowerGood d (.ax (.eqSubst (.num x) (.num y) a)) s := by
+  have hz := hOld
+  simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hz
+  obtain ⟨b,hB,_⟩ := hz
+  obtain ⟨e,he,hx,hy,ha,eqB⟩ := sourceEqSubstArgs hB
+  change some (.eqN x y) = some e at he
+  obtain rfl := Option.some.inj he
+  let E := Formula.eqN x y
+  let Γ := [E]
+  let M := Formula.quote a
+  let A := M.instantiate (.num x)
+  let B := M.instantiate (.num y)
+  change x.scoped d = true at hx
+  change y.scoped d = true at hy
+  have hE : E.scopedB d = true := by simp [E,Formula.scopedB,hx,hy]
+  have hΓ := prependScope d [] E hE rfl
+  have hM : M.scopedB (d.enter .num) = true := (quoteScope _ _).trans ha
+  have hA : A.scopedB d = true := instantiateScope d (.num x) M hx hM
+  have hB' : B.scopedB d = true := instantiateScope d (.num y) M hy hM
+  have hTag : (Leaf.eqSubst x y M).formula d = some (.imp E (.imp A B)) :=
+    by simp [Leaf.formula,hx,hy,hM,A,B,E]
+  have hSc : (Formula.imp E (.imp A B)).scopedB d = true := by
+    change (E.scopedB d && (A.scopedB d && B.scopedB d)) = true
+    simp [hE,hA,hB']
+  obtain ⟨f,hf,hfg⟩ := fromAxReplay d Γ _ (.eqSubst x y M) hΓ hTag hSc
+  obtain ⟨v,hv,hvg⟩ := positionalReplay d Γ 0 E hΓ rfl
+  obtain ⟨j,hj,hjg⟩ := nabReplay d Γ E _ f v hfg hvg
+  obtain ⟨g,hg,hgg⟩ := implRawReplay d Γ A B j hjg
+  obtain ⟨l,hl,hlg⟩ := lambdaReplay d [] E _ g hgg
+  obtain ⟨r,hr,hrg⟩ := implRawReplay d [] E _ l hlg
+  have hProof : Z2LexicalHilbertIngress.lowerAx d (.eqSubst (.num x) (.num y) a) = some r := by
+    change (do
+      let f' ← Z2LexicalHilbertIngress.fromAx d Γ (.eqSubst x y M)
+      let j' ← Z2LexicalHilbertIngress.nab f' (← Z2LexicalHilbertIngress.localVar Γ 0)
+      Z2LexicalHilbertIngress.implRaw d (← Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.implRaw d j'))) = _
+    simp [hf,hv,hj,hg,hl,hr,Bind.bind,Option.bind]
+  have eh : Formula.quote b = .or (.neg E) (.or (.neg A) B) := by
+    rw [eqB,quoteRawImp,quoteRawImp,quoteInstantiate,quoteInstantiate]
+    rfl
+  rw [← eh] at hrg
+  exact lowerCheckedAxiom d _ _ r s hOld hB hProof hrg
+
+theorem lowerExtensionality (d : Depth) (x y : Nat) (s : Seq)
+    (hOld : Z2Source.infer d (.ax (.ext x y)) = some s) :
+    LowerGood d (.ax (.ext x y)) s := by
+  have hz := hOld
+  simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hz
+  obtain ⟨b,hB,_⟩ := hz
+  have hc := hB
+  change (Z2Source.require (decide (x < d.set) && decide (y < d.set)) >>= fun _ => some (Fm.extensionality x y)) = some b at hc
+  obtain ⟨_,he,hBod⟩ := Option.bind_eq_some_iff.mp hc
+  obtain rfl := Option.some.inj hBod
+  have hh := sourceRequire he
+  simp only [Bool.and_eq_true,decide_eq_true_eq] at hh
+  let dd := d.enter .num
+  let X := Formula.mem (.var 0) x
+  let Y := Formula.mem (.var 0) y
+  have hx : X.scopedB dd = true := by simp [X,dd,Depth.enter,Tm.scoped,Formula.scopedB,hh.1]
+  have hy : Y.scopedB dd = true := by simp [Y,dd,Depth.enter,Tm.scoped,Formula.scopedB,hh.2]
+  obtain ⟨q,hq,hqg⟩ := iffRawToNativeWireReplay dd X Y hx hy
+  obtain ⟨g,hg,hgg⟩ := allMapReplay d .num [] _ _ q rfl hqg
+  obtain ⟨r,hr,hrg⟩ := implRawReplay d [] _ _ g hgg
+  have hProof : Z2LexicalHilbertIngress.lowerAx d (.ext x y) = some r := by
+    change (do
+      let q' ← Z2LexicalHilbertIngress.iffWire dd true X Y
+      Z2LexicalHilbertIngress.implRaw d (← Z2LexicalHilbertIngress.allMap d .num [] q')) = _
+    simp [hq,hg,hr,Bind.bind,Option.bind]
+  exact lowerCheckedAxiom d _ _ r s hOld hB hProof hrg
+
+
+
+private theorem bneReflFalse {α : Type} [BEq α] [ReflBEq α] (a : α) : (a != a) = false := by
+  change (!(a == a)) = false
+  simp
+
+theorem succInjectiveReplay (d : Depth) :
+    ∃ r, Z2LexicalHilbertIngress.lowerAx d (.pa .succInjective) = some r ∧
+      Good d [] (Formula.quote PA.succInjective.formula) r := by
+  let a := Formula.eqN (.succ (.var 1)) (.succ (.var 0))
+  let b := Formula.eqN (.var 1) (.var 0)
+  let d1 := d.enter .num
+  let d2 := d1.enter .num
+  let V0 := Arg.num (.var 0)
+  let V1 := Arg.num (.var 1)
+  let G := Formula.all .num (.imp a b)
+  let H := Formula.all .num G
+  let J := Formula.all .num (.imp
+    (.eqN (.succ (.var 2)) (.succ (.var 0))) (.eqN (.var 2) (.var 0)))
+  have hEq : Z2LexicalHilbertIngress.injective = H := rfl
+  have hForm (e : Depth) : (Leaf.pa .succInjective).formula e = some H := rfl
+  have hScope (e : Depth) : H.scopedB e = true := rfl
+  obtain ⟨law,hLaw,hLawG⟩ := fromAxReplay d [] H (.pa .succInjective) rfl (hForm d) (hScope d)
+  obtain ⟨law1,hLaw1,hLaw1G⟩ := fromAxReplay d1 [] H (.pa .succInjective) rfl (hForm d1) (hScope d1)
+  have hw01 : V0.scoped d1 = true := rfl
+  obtain ⟨first,hFirst,hFirstG⟩ := specReplay d1 V0 [] G law1 hLaw1G hw01
+    (instantiateScope d1 V0 G hw01 (hScope d1))
+  have eFirst : G.instantiate V0 = G := rfl
+  rw [eFirst] at hFirstG
+  obtain ⟨law2,hLaw2,hLaw2G⟩ := fromAxReplay d2 [] H (.pa .succInjective) rfl (hForm d2) (hScope d2)
+  have hw12 : V1.scoped d2 = true := rfl
+  obtain ⟨first2,hFirst2,hFirst2G⟩ := specReplay d2 V1 [] G law2 hLaw2G hw12
+    (instantiateScope d2 V1 G hw12 (hScope d2))
+  have eq2 : G.instantiate V1 = J := rfl
+  rw [eq2] at hFirst2G
+  have hw02 : V0.scoped d2 = true := rfl
+  obtain ⟨second,hSec,hSecG⟩ := specReplay d2 V0 [] _ first2 hFirst2G hw02
+    (instantiateScope d2 V0 _ hw02 (axesFromGood d2 _ _ first2 hFirst2G).2)
+  have hSecG' : Good d2 [] (.imp a b) second := hSecG
+  obtain ⟨v,hv,hvg⟩ := implRawReplay d2 [] a b second hSecG'
+  obtain ⟨w,hw,hwg⟩ := genUnderReplay d1 .num [] v _ rfl hvg
+  obtain ⟨r,hr,hrg⟩ := genUnderReplay d .num [] w _ rfl hwg
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let law' ← Z2LexicalHilbertIngress.fromAx d [] (.pa .succInjective)
+    let law1' ← Z2LexicalHilbertIngress.fromAx d1 [] (.pa .succInjective)
+    let first' ← Z2LexicalHilbertIngress.spec d1 V0 law1'
+    let law2' ← Z2LexicalHilbertIngress.fromAx d2 [] (.pa .succInjective)
+    let first2' ← Z2LexicalHilbertIngress.spec d2 V1 law2'
+    let second' ← Z2LexicalHilbertIngress.spec d2 V0 first2'
+    if second'.right != Formula.imp a b || law'.right != Z2LexicalHilbertIngress.injective || first'.right != G then none
+    else Z2LexicalHilbertIngress.genUnder d .num [] (← Z2LexicalHilbertIngress.genUnder d1 .num [] (← Z2LexicalHilbertIngress.implRaw d2 second'))) = _
+  simp [hLaw,hLaw1,hLaw2,hFirst,hFirst2,hSec,hLawG.2.1,hFirstG.2.1,hSecG'.2.1,hEq,
+    bneReflFalse,hv,hw,hr,Bind.bind,Option.bind]
+
+theorem lowerPA (d : Depth) (m : PA) (s : Seq)
+    (hOld : Z2Source.infer d (.ax (.pa m)) = some s) :
+    LowerGood d (.ax (.pa m)) s := by
+  have hz := hOld
+  simp only [Z2Source.infer,Ax.formula,Bind.bind,Option.bind] at hz
+  have hs : (⟨[],[m.formula]⟩ : Seq) = s := (scopedResultFacts hz).2
+  obtain rfl := hs
+  have hsc' := checkedQuotedRight d _ ⟨[],[m.formula]⟩ hOld
+  have hsc : (Formula.quote m.formula).scopedB d = true := headScope d _ [] hsc'
+  have hAdapt : ∃ r, Z2LexicalHilbertIngress.lowerAx d (.pa m) = some r ∧ Good d [] (Formula.quote m.formula) r := by
+    cases m
+    case succInjective => exact succInjectiveReplay d
+    all_goals
+      exact fromAxReplay d [] _ _ rfl rfl hsc
+  obtain ⟨r,hr,hrg⟩ := hAdapt
+  exact lowerCheckedAxiom d _ _ r _ hOld rfl hr hrg
+
+theorem lowerAllAxioms (d : Depth) (m : Ax) (s : Seq)
+    (hOld : Z2Source.infer d (.ax m) = some s) : LowerGood d (.ax m) s := by
+  cases m with
+  | pa m => exact lowerPA d m s hOld
+  | eqRefl a =>
+    cases a
+    · exact lowerNumericReflexivity d _ s hOld
+    · exact lowerSetReflexivity d _ s hOld
+  | eqSubst x y body =>
+    cases x <;> cases y
+    · exact lowerNumericSubstitution d _ _ body s hOld
+    · simp [Z2Source.infer,Ax.formula,Arg.eq,Bind.bind,Option.bind] at hOld
+    · simp [Z2Source.infer,Ax.formula,Arg.eq,Bind.bind,Option.bind] at hOld
+    · exact lowerSetSubstitution d _ _ body s hOld
+  | ext x y => exact lowerExtensionality d x y s hOld
+  | ind a => exact lowerInduction d a s hOld
+  | comp a => exact lowerComprehension d a s hOld
+
+theorem allReadyLeaves (p : Pf) (d : Depth) : ReadyLeaves d p := by
+  induction p generalizing d <;> simp only [ReadyLeaves]
+  case ax m => exact lowerAllAxioms d m
+  case cut _ _ _ p q => exact ⟨p d,q d⟩
+  case andR _ _ p q => exact ⟨p d,q d⟩
+  case orL _ _ p q => exact ⟨p d,q d⟩
+  all_goals first | trivial | solve_by_elim
+
+theorem lowerTotal (d : Depth) (p : Pf) (s : Seq)
+    (hOld : Z2Source.infer d p = some s) : LowerGood d p s :=
+  lowerOfReadyLeaves p d s (allReadyLeaves p d) hOld
+
+theorem runAtTotal (frame : List Ty) (p : Pf) (s : Seq)
+    (hOld : Z2Source.infer (Z2LexicalHilbertIngress.depthOf frame) p = some s) :
+    ∃ c, runAt frame p = .ok c :=
+  runAtOfLowerGood frame p s hOld (lowerTotal _ p s hOld)
+
+theorem runClosedTotal (p : Pf) (a : Fm)
+    (hOld : Z2Source.infer ⟨0,0⟩ p = some ⟨[],[a]⟩) :
+    ∃ c, runClosed p = .ok c :=
+  runClosedOfLowerGood p a hOld (lowerTotal _ p _ hOld)
+
+
+
+
+
+
+/-- A proof-facing total entry point. It runs the unchanged executable and
+returns its own exact evidence; the malformed branch is logically empty.
+No data is chosen from the existence proof. -/
+def compileCheckedAt (frame : List Ty) (p : Pf) (s : Seq)
+    (h : Z2Source.infer (Z2LexicalHilbertIngress.depthOf frame) p = some s) :
+    { c : Accepted (Z2LexicalHilbertIngress.depthOf frame) p //
+        runAt frame p = .ok c ∧ c.old = s } :=
+  match hp : runAt frame p with
+  | .ok a => ⟨a,rfl,Option.some.inj (a.oldValid.symm.trans h)⟩
+  | .error k => False.elim (by
+      obtain ⟨_,hek⟩ := runAtTotal frame p s h
+      rw [hp] at hek
+      contradiction)
+
+/-- Total closed finite data with the exact translated theorem, not a
+normalization trace or native primary object. -/
+def compileCheckedClosed (p : Pf) (a : Fm)
+    (h : Z2Source.infer ⟨0,0⟩ p = some ⟨[],[a]⟩) :
+    { c : Closed p // runClosed p = .ok c ∧ c.oldGoal = a } :=
+  match hp : runClosed p with
+  | .ok c => ⟨c,rfl,by simpa using Option.some.inj (c.oldValid.symm.trans h)⟩
+  | .error k => False.elim (by
+      obtain ⟨_,hek⟩ := runClosedTotal p a h
+      rw [hp] at hek
+      contradiction)
+
+
+
+
+end NativeIngress
+
+#print axioms NativeIngress.compileCheckedClosed
+
+namespace Z2LexicalHilbertIngressTotal
+abbrev compileCheckedClosed := NativeIngress.compileCheckedClosed
+end Z2LexicalHilbertIngressTotal
+
+namespace Z2LexicalClosedBookEntry
+open Z2Source
+def ofChecked (p : Pf) (a : Fm)
+    (h : Z2Source.infer closedDepth p = some ⟨[],[a]⟩) : Plan p :=
+  ⟨(Z2LexicalHilbertIngressTotal.compileCheckedClosed p a h).1⟩
+
+end Z2LexicalClosedBookEntry
+
+

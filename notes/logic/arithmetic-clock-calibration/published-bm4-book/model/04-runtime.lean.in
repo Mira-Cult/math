@@ -1,0 +1,2122 @@
+/-! Static producers for all six frozen PA axioms and numerical EqSubst.
+A case on actual supplied numbers is a typed local selector, not an
+oracle for the matrix or a manufactured proof parameter. -/
+
+namespace Z2LexicalClosedBookEmitPA
+
+open Z2Source
+abbrev F := Z2LexicalHilbertIngress.Formula
+abbrev Leaf := Z2LexicalHilbertIngress.Leaf
+abbrev Origin := Z2LexicalClosedBookEmitCore.Origin
+abbrev CoreRow := Z2LexicalClosedBookEmitCore.Row
+abbrev Prior := Z2LexicalClosedBookEmitInd.MixedRow
+abbrev Port := Z2LexicalSignedBook.Port
+abbrev Guard := Z2LexicalSignedBook.Test
+
+def eval (v : Nat → Nat) : Tm → Nat
+  | .zero => 0
+  | .var i => v i
+  | .succ a => (eval v a).succ
+  | .add a b => eval v a + eval v b
+  | .mul a b => eval v a * eval v b
+
+def bindVal (v : Nat → Nat) (t : Tm) : Nat → Nat
+  | 0 => eval v t
+  | i+1 => v i
+
+theorem bindVal_guard (v : Nat → Nat) (x y : Tm) (h : eval v x = eval v y) :
+    bindVal v x = bindVal v y := by
+  funext i; cases i <;> simp [bindVal,h]
+
+
+private def push {α : Type} (f : Nat → α) (u : α) : Nat → α
+  | 0 => u
+  | n+1 => f n
+
+private theorem evalRename (v : Nat → Nat) (j : Nat → Nat) (t : Tm) :
+    eval v (t.rename j) = eval (fun i => v (j i)) t := by
+  induction t <;> simp [eval,Tm.rename, *]
+
+private theorem evalSubst (v : Nat → Nat) (j : Nat → Tm) (t : Tm) :
+    eval v (t.subst j) = eval (fun i => eval v (j i)) t := by
+  induction t <;> simp [eval,Tm.subst, *]
+
+structure Environment where
+  num : Nat → Nat
+  set : Nat → Nat → Prop
+
+def Environment.enterNum (e : Environment) (n : Nat) : Environment :=
+  ⟨push e.num n,e.set⟩
+
+def Environment.enterSet (e : Environment) (t : Nat → Prop) : Environment :=
+  ⟨e.num,push e.set t⟩
+
+def Environment.pull (e : Environment) (s : Subst) : Environment :=
+  ⟨fun i => eval e.num (s.num i),fun i => e.set (s.set i)⟩
+
+private theorem pullNum (e : Environment) (s : Subst) (n : Nat) :
+    (e.enterNum n).pull (s.lift .num) = (e.pull s).enterNum n := by
+  apply congrArg (fun f => Environment.mk f (fun i => e.set (s.set i)))
+  funext i
+  cases i with
+  | zero => rfl
+  | succ i =>
+    change eval (push e.num n) ((s.num i).rename (·+1)) = eval e.num (s.num i)
+    rw [evalRename]
+    rfl
+
+private theorem pullSet (e : Environment) (s : Subst) (t : Nat → Prop) :
+    (e.enterSet t).pull (s.lift .set) = (e.pull s).enterSet t := by
+  apply congrArg (Environment.mk (fun i => eval e.num (s.num i)))
+  funext i
+  cases i <;> rfl
+
+/-- A metatheoretic readback relation only. In particular this is not a
+decider for a truth formula with Set quantifiers. -/
+def sat (e : Environment) : F → Prop
+  | .bot => False
+  | .truth => True
+  | .eqN x y => eval e.num x = eval e.num y
+  | .mem a x => e.set x (eval e.num a)
+  | .neg a => ¬sat e a
+  | .imp a b => sat e a → sat e b
+  | .and a b => sat e a ∧ sat e b
+  | .or a b => sat e a ∨ sat e b
+  | .iff a b => sat e a ↔ sat e b
+  | .all .num a => ∀ n, sat (e.enterNum n) a
+  | .all .set a => ∀ t, sat (e.enterSet t) a
+  | .ex .num a => ∃ n, sat (e.enterNum n) a
+  | .ex .set a => ∃ t, sat (e.enterSet t) a
+
+theorem satSubst (e : Environment) (s : Subst) (a : F) :
+    sat e (a.subst s) ↔ sat (e.pull s) a := by
+  induction a generalizing e s
+  case all t a ih =>
+    cases t <;> simp [Z2LexicalHilbertIngress.Formula.subst,sat,ih,pullNum,pullSet]
+  case ex t a ih =>
+    cases t <;> simp [Z2LexicalHilbertIngress.Formula.subst,sat,ih,pullNum,pullSet]
+  all_goals simp_all [Z2LexicalHilbertIngress.Formula.subst,sat,Environment.pull,evalSubst]
+
+private theorem samePull (e : Environment) (x y : Tm) (h : eval e.num x = eval e.num y) :
+    e.pull (Subst.openArg (.num x)) = e.pull (Subst.openArg (.num y)) := by
+  apply congrArg (fun f => Environment.mk f e.set)
+  funext i
+  cases i with
+  | zero => exact h
+  | succ i => rfl
+
+/-- The positive cast preserves even an impredicative predicate's original
+Set valuation. This theorem only applies to the actual equal numeric values. -/
+theorem exact_transport (e : Environment) (x y : Tm) (a : F)
+    (equal : eval e.num x = eval e.num y) :
+    sat e (a.instantiate (.num x)) ↔ sat e (a.instantiate (.num y)) := by
+  unfold Z2LexicalHilbertIngress.Formula.instantiate
+  rw [satSubst,satSubst,samePull _ _ _ equal]
+
+/-- An arithmetic guard refines only the exact actual numeric valuation.
+A Set interpretation is never tested or changed by EqSubst. -/
+def guardHolds (v : Nat → Nat) : Guard → Prop
+  | .absent => True
+  | .equal a b => eval v a = eval v b
+  | .unequal a b => eval v a ≠ eval v b
+
+def branch (v : Nat → Nat) (x y : Tm) :
+    {g : Guard // (g = .equal x y ∨ g = .unequal x y) ∧ guardHolds v g} :=
+  if h : eval v x = eval v y then ⟨.equal x y,Or.inl rfl,h⟩
+  else ⟨.unequal x y,Or.inr rfl,h⟩
+
+inductive EqBasis where
+  | addZero (x : Tm)
+  | addSucc (x y : Tm)
+  | mulZero (x : Tm)
+  | mulSucc (x y : Tm)
+  | assumed (x y : Tm)
+  deriving DecidableEq, BEq, Repr
+
+def EqBasis.terms : EqBasis → Tm × Tm
+  | .addZero x => (.add x .zero,x)
+  | .addSucc x y => (.add x (.succ y),.succ (.add x y))
+  | .mulZero x => (.mul x .zero,.zero)
+  | .mulSucc x y => (.mul x (.succ y),.add (.mul x y) x)
+  | .assumed x y => (x,y)
+
+def EqBasis.guard : EqBasis → Guard
+  | .assumed x y => .equal x y
+  | _ => .absent
+
+def EqBasis.formula (e : EqBasis) : F := .eqN e.terms.1 e.terms.2
+
+theorem EqBasis.holds (e : EqBasis) (v : Nat → Nat) (h : guardHolds v e.guard) :
+    eval v e.terms.1 = eval v e.terms.2 := by
+  cases e with
+  | addZero => simp [EqBasis.terms,eval]
+  | addSucc => rfl
+  | mulZero => rfl
+  | mulSucc => rfl
+  | assumed => exact h
+
+inductive NeBasis where
+  | succZero (x : Tm)
+  | succOfNe (x y : Tm)
+  | assumed (x y : Tm)
+  deriving DecidableEq, BEq, Repr
+
+def NeBasis.terms : NeBasis → Tm × Tm
+  | .succZero x => (.succ x,.zero)
+  | .succOfNe x y => (.succ x,.succ y)
+  | .assumed x y => (x,y)
+
+def NeBasis.guard : NeBasis → Guard
+  | .succZero _ => .absent
+  | .succOfNe x y | .assumed x y => .unequal x y
+
+def NeBasis.formula (e : NeBasis) : F := .eqN e.terms.1 e.terms.2
+
+theorem NeBasis.holds (e : NeBasis) (v : Nat → Nat) (h : guardHolds v e.guard) :
+    eval v e.terms.1 ≠ eval v e.terms.2 := by
+  cases e with
+  | succZero => exact Nat.succ_ne_zero _
+  | succOfNe => exact fun he => h (Nat.succ.inj he)
+  | assumed => exact h
+
+inductive Head where
+  | ordinary (h : Z2LexicalClosedBookEmitQuant.Head)
+  | saveEq (e : EqBasis) (body after : Nat)
+  | impossibleNe (e : EqBasis)
+  | challenge (e : NeBasis) (proofOperand : Nat)
+  | compare (x y : Tm) (eq ne : Nat)
+  | transport (x y : Tm) (body : F) (value caller : Nat)
+  deriving Repr
+
+structure Row where
+  pc : Nat
+  origin : Origin
+  scope : Depth
+  frame : List Port
+  grade : Nat
+  guard : Guard
+  head : Head
+  deriving Repr
+
+def ret (a : F) (k j : Nat) : Head := .ordinary (.call (.unit (.k a)) k [j])
+def save (a : Z2LexicalClosedBookEmitQuant.Form) (g : Nat) (b a' : Nat) : Head :=
+  .ordinary (.save a g [] b a')
+
+inductive Plan where
+  | arithmetic (law : PA)
+  | subst (x y : Tm) (body : F)
+  deriving Repr
+
+def Plan.leaf : Plan → Leaf
+  | .arithmetic law => .pa law
+  | .subst x y a => .eqSubst x y a
+
+def x0 : Tm := .var 0
+def x1 : Tm := .var 1
+
+def injBody : F := .imp (.eqN (.succ x1) (.succ x0)) (.eqN x1 x0)
+
+def Plan.goal : Plan → F
+  | .arithmetic .succInjective => .all .num (.all .num injBody)
+  | .arithmetic ax => Z2LexicalHilbertIngress.Formula.quote ax.formula
+  | .subst x y a => .imp (.eqN x y) (.imp (a.instantiate (.num x)) (a.instantiate (.num y)))
+
+def Plan.fuel : Plan → Nat
+  | .arithmetic .succInjective => 4
+  | .arithmetic .succNotZero | .arithmetic .addZero | .arithmetic .mulZero | .subst .. => 2
+  | .arithmetic .addSucc | .arithmetic .mulSucc => 3
+
+/-- Geometry cap of the concrete descriptor, not local savings credit. -/
+def Plan.cap : Plan → Nat
+  | .arithmetic ax => 3 * Z2LexicalSignedBook.rank (Plan.arithmetic ax).goal + 2
+  | .subst _ _ a => Z2LexicalSignedBook.rank a + 16
+
+def mk (o : Origin) (d : Depth) (pc g : Nat) (Γ : List Port) (h : Head)
+    (test : Guard := .absent) : Row :=
+  ⟨pc,o,d,Γ,g,test,h⟩
+
+def positiveEq (o : Origin) (d : Depth) (pc g : Nat) (e : EqBasis) : List Row :=
+  let a := e.formula
+  [mk o d pc g [.kont a] (.saveEq e (pc+1) (pc+2)) e.guard,
+   mk o d (pc+1) 0 [] (.impossibleNe e) e.guard,
+   mk o d (pc+2) (g-1) [.proof a,.kont a] (ret a 1 0) e.guard]
+
+def nonzeroRows (o : Origin) (d : Depth) (pc g : Nat) : List Row :=
+  let e := NeBasis.succZero x0
+  let a := e.formula
+  let z : F := .neg a
+  [mk o d pc g [.kont z] (save (.neg a) 0 (pc+1) (pc+2)),
+   mk o d (pc+1) 0 [.proof a,.kont .bot] (.challenge e 0),
+   mk o d (pc+2) (g-1) [.proof z,.kont z] (ret z 1 0)]
+
+def injectiveRows (o : Origin) (d : Depth) (pc g : Nat) : List Row :=
+  let yes := EqBasis.assumed x1 x0
+  let no := NeBasis.succOfNe x1 x0
+  let a := no.formula
+  let b := yes.formula
+  let plus := yes.guard
+  let minus := no.guard
+  [mk o d pc g [.kont injBody] (save (.fn a b) 1 (pc+1) (pc+6)),
+   mk o d (pc+1) 1 [.proof a,.kont b] (.compare x1 x0 (pc+2) (pc+5)),
+   mk o d (pc+2) 1 [.proof a,.kont b] (.saveEq yes (pc+3) (pc+4)) plus,
+   mk o d (pc+3) 0 [] (.impossibleNe yes) plus,
+   mk o d (pc+4) 0 [.proof b,.proof a,.kont b] (ret b 2 0) plus,
+   mk o d (pc+5) 1 [.proof a,.kont b] (.challenge no 0) minus,
+   mk o d (pc+6) (g-1) [.proof injBody,.kont injBody] (ret injBody 1 0)]
+
+def substitutionRows (o : Origin) (d : Depth) (pc g : Nat) (x y : Tm) (a : F) : List Row :=
+  let ax := a.instantiate (.num x)
+  let ay := a.instantiate (.num y)
+  let e : F := .eqN x y
+  let q : F := .imp ax ay
+  let z : F := .imp e q
+  let id : F := .imp ax ax
+  let plus : Guard := .equal x y
+  let minus : Guard := .unequal x y
+  [mk o d pc g [.kont z] (save (.fn e q) 1 (pc+1) (pc+6)),
+   mk o d (pc+1) 1 [.proof e,.kont q] (.compare x y (pc+2) (pc+5)),
+   mk o d (pc+2) 1 [.proof e,.kont q] (save (.fn ax ax) 0 (pc+3) (pc+4)) plus,
+   mk o d (pc+3) 0 [.proof ax,.kont ax] (ret ax 1 0) plus,
+   mk o d (pc+4) 0 [.proof id,.proof e,.kont q] (.transport x y a 0 2) plus,
+   mk o d (pc+5) 1 [.proof e,.kont q] (.challenge (.assumed x y) 0) minus,
+   mk o d (pc+6) (g-1) [.proof z,.kont z] (ret z 1 0)]
+
+theorem substitution_frames (o : Origin) (d : Depth) (pc g : Nat) (x y : Tm) (a : F) :
+    (substitutionRows o d pc g x y a).map Row.frame =
+      (Z2LexicalSignedBook.eqRows x y a).map Z2LexicalSignedBook.Row.frame ∧
+    (substitutionRows o d pc g x y a).map Row.guard =
+      (Z2LexicalSignedBook.eqRows x y a).map Z2LexicalSignedBook.Row.guard := ⟨rfl,rfl⟩
+
+/-- One literal numeric binder around previously authored code. The proper
+body sees its actual parameter and correct predecessor callback; when a
+second binder is entered its two numeric coordinates are distinct. -/
+def wrap (o : Origin) (scope : Depth) (pc g : Nat) (a : F) (saved : Nat)
+    (body : List Row) : List Row :=
+  let u : F := .all .num a
+  let k := pc+1+body.length
+  [mk o scope pc g [.kont u] (save (.all .num a) saved (pc+1) k)] ++ body ++
+    [mk o scope k (g-1) [.proof u,.kont u] (ret u 1 0)]
+
+def unaryEq (o : Origin) (d : Depth) (pc g : Nat) (e : EqBasis) : List Row :=
+  wrap o d pc g e.formula 1 (positiveEq o (d.enter .num) (pc+1) 1 e)
+
+def binaryEq (o : Origin) (d : Depth) (pc g : Nat) (e : EqBasis) : List Row :=
+  wrap o d pc g (.all .num e.formula) 2 (unaryEq o (d.enter .num) (pc+1) 2 e)
+
+def emit (o : Origin) (d : Depth) (pc g : Nat) : Plan → List Row
+  | .arithmetic .addZero => unaryEq o d pc g (.addZero x0)
+  | .arithmetic .mulZero => unaryEq o d pc g (.mulZero x0)
+  | .arithmetic .addSucc => binaryEq o d pc g (.addSucc x1 x0)
+  | .arithmetic .mulSucc => binaryEq o d pc g (.mulSucc x1 x0)
+  | .arithmetic .succNotZero =>
+      wrap o d pc g (.neg (NeBasis.succZero x0).formula) 1
+        (nonzeroRows o (d.enter .num) (pc+1) 1)
+  | .arithmetic .succInjective =>
+      wrap o d pc g (.all .num injBody) 3
+        (wrap o (d.enter .num) (pc+1) 3 injBody 2
+          (injectiveRows o ((d.enter .num).enter .num) (pc+2) 2))
+  | .subst x y a => substitutionRows o d pc g x y a
+
+def Plan.span : Plan → Nat
+  | .arithmetic .addZero | .arithmetic .mulZero | .arithmetic .succNotZero => 5
+  | .arithmetic .addSucc | .arithmetic .mulSucc | .subst .. => 7
+  | .arithmetic .succInjective => 11
+
+theorem emitted_length (o : Origin) (d : Depth) (pc g : Nat) (p : Plan) :
+    (emit o d pc g p).length = p.span := by
+  cases p with
+  | arithmetic l => cases l <;> rfl
+  | subst => rfl
+
+theorem emitted_entry (o : Origin) (d : Depth) (pc g : Nat) (p : Plan) :
+    ((emit o d pc g p).head?).map (fun r => (r.origin,r.scope,r.pc,r.frame,r.grade)) =
+      some (o,d,pc,[.kont p.goal],g) := by
+  cases p with
+  | arithmetic l => cases l <;> rfl
+  | subst => rfl
+
+def ofLeaf : Leaf → Option Plan
+  | .pa law => some (.arithmetic law)
+  | .eqSubst x y a => some (.subst x y a)
+  | _ => none
+
+theorem ofLeaf_exact {l : Leaf} {p : Plan} (h : ofLeaf l = some p) : p.leaf = l := by
+  cases l <;> simp [ofLeaf] at h <;> subst p <;> rfl
+
+
+def Row.slot (r : Row) (i : Nat) (p : Port) : Bool := r.frame[i]? == some p
+
+def Row.link (r : Row) (rs : List Row) (pc : Nat) (d : Depth) (Γ : List Port)
+    (g : Nat) (guard : Guard) : Bool :=
+  match rs.find? (·.pc == pc) with
+  | none => false
+  | some q => decide (r.pc < pc) && q.scope == d &&
+      q.origin == r.origin && q.frame == Γ && q.grade == g && q.guard == guard
+
+def Row.check (r : Row) (rows : List Row) (cap : Nat) : Bool :=
+  let Γ := r.frame
+  let d := r.scope
+  let term := Tm.scoped d
+  let frameOK := Γ.all (Z2LexicalClosedBookEmitComp.portScoped d) &&
+    Γ.all (fun p => decide (p.width ≤ cap))
+  frameOK &&
+  match r.head with
+  | .ordinary (.save f g ix b a) =>
+    let stored := ix.mapM (fun j => Γ[j]?)
+    match stored with
+    | none => false
+    | some ps =>
+        decide (g < r.grade ∧ f.port.width ≤ cap) &&
+        Z2LexicalClosedBookEmitComp.portScoped d f.port &&
+        r.link rows b (f.formal.elim d d.enter) (f.inputs++f.captured ps) g r.guard &&
+        r.link rows a d (f.port::Γ) (r.grade-1) r.guard
+  | .ordinary (.call i callee args) =>
+    Z2LexicalClosedBookEmitInd.allowed i && i.arg.all (fun w => w.scoped d) &&
+    r.slot callee i.target && Z2LexicalClosedBookEmitInd.argTypes Γ args i.arguments
+  | .saveEq e b a =>
+    let t : Port := .proof e.formula
+    decide (0 < r.grade) && r.guard == e.guard && e.formula.scopedB d &&
+    r.link rows b d [] 0 e.guard && r.link rows a d (t::Γ) (r.grade-1) e.guard &&
+    ((rows.find? (·.pc == b)).any fun q =>
+      match q.head with | .impossibleNe witnessed => witnessed == e | _ => false)
+  | .impossibleNe e =>
+    Γ.isEmpty && r.grade == 0 && r.guard == e.guard && e.formula.scopedB d
+  | .challenge e i =>
+    r.guard == e.guard && e.formula.scopedB d && r.slot i (.proof e.formula)
+  | .compare x y e n =>
+    r.guard == .absent && term x && term y && decide (e ≠ n) &&
+    r.link rows e d Γ r.grade (.equal x y) && r.link rows n d Γ r.grade (.unequal x y)
+  | .transport x y body value caller =>
+    let a := body.instantiate (.num x)
+    let b := body.instantiate (.num y)
+    term x && term y && body.scopedB (d.enter .num) && r.guard == .equal x y &&
+      r.slot value (.proof (.imp a a)) && r.slot caller (.kont (.imp a b))
+
+def valid (o : Origin) (g : Nat) (p : Plan) : Bool :=
+  let rs := emit o o.depth 0 g p
+  rs.all fun r => r.check rs p.cap
+
+structure Patch where
+  original : CoreRow
+  plan : Plan
+  paid : plan.fuel ≤ original.grade
+  typed : valid original.origin original.grade plan = true
+
+def select (r : CoreRow) : Option Patch :=
+  match r.head with
+  | .pendingLeaf l _ => do
+    let p ← ofLeaf l
+    if ok : (Z2LexicalHilbertIngress.Proof.ax l).infer r.origin.depth = some p.goal ∧
+        r.phase = .pending ∧ r.frame = [.kont p.goal] ∧ p.fuel ≤ r.grade ∧
+        valid r.origin r.grade p = true then
+      return ⟨r,p,ok.2.2.2.1,ok.2.2.2.2⟩
+    else none
+  | _ => none
+
+theorem select_exact {r : CoreRow} {p : Patch} (h : select r = some p) :
+    p.original = r ∧ (∃ signed, r.head = .pendingLeaf p.plan.leaf signed) ∧
+    (Z2LexicalHilbertIngress.Proof.ax p.plan.leaf).infer r.origin.depth = some p.plan.goal ∧
+    r.phase = .pending ∧ r.frame = [.kont p.plan.goal] := by
+  cases hr : r.head with
+  | save | call | impossibleNe => simp [select,hr] at h
+  | pendingLeaf l signed =>
+    cases hl : ofLeaf l with
+    | none => simp [select,hr,hl] at h
+    | some q =>
+      by_cases ok : (Z2LexicalHilbertIngress.Proof.ax l).infer r.origin.depth = some q.goal ∧
+        r.phase = .pending ∧ r.frame = [.kont q.goal] ∧ q.fuel ≤ r.grade ∧
+        valid r.origin r.grade q = true
+      · simp [select,hr,hl,ok] at h
+        subst p
+        have eq := ofLeaf_exact hl
+        rw [eq]
+        exact ⟨rfl,⟨signed,rfl⟩,ok.1,ok.2.1,ok.2.2.1⟩
+      · simp [select,hr,hl,ok] at h
+
+def Patch.rows (p : Patch) (pc : Nat) : List Row :=
+  emit p.original.origin p.original.origin.depth pc p.original.grade p.plan
+
+theorem Patch.typedAtZero (p : Patch) (r : Row) (h : r ∈ p.rows 0) :
+    r.check (p.rows 0) p.plan.cap = true :=
+  List.all_eq_true.mp p.typed r h
+
+def inspect : Prior → Option Patch
+  | .previous (.previous (.previous (.original r))) => select r
+  | _ => none
+
+def span : Option Patch → Nat
+  | none => 1
+  | some p => p.plan.span
+
+def positions (pc : Nat) : List (Prior × Option Patch) → List (Nat × Nat)
+  | [] => []
+  | (r,p)::rs => (r.pc,pc)::positions (pc+span p) rs
+
+abbrev relocate := Z2LexicalClosedBookEmitAll.relocate
+
+def retained (tab : List (Nat × Nat)) : Prior → Option Prior
+  | .previous r => (.previous ·) <$> Z2LexicalClosedBookEmitAll.retained tab r
+  | .induction r => do
+      let pc ← relocate tab r.pc
+      let head ← (match r.head with
+        | .ordinary (.save t g cs b a) => do
+          pure (Z2LexicalClosedBookEmitInd.Head.ordinary
+            (.save t g cs (← relocate tab b) (← relocate tab a)))
+        | .batch n c b s cb e => do
+          return .batch n c b s (← relocate tab cb) (← relocate tab e)
+        | h => pure h : Option Z2LexicalClosedBookEmitInd.Head)
+      return .induction {r with pc := pc, head := head}
+
+inductive MixedRow where
+  | previous (r : Prior)
+  | arithmetic (r : Row)
+
+def materialize (rs : List Prior) : Option (List MixedRow) := do
+  let ps := rs.map fun r => (r,inspect r)
+  let pcMap := positions 0 ps
+  let out ← ps.mapM fun (r,p) => do
+    match p with
+    | none => return [.previous (← retained pcMap r)]
+    | some q => return (q.rows (← relocate pcMap r.pc)).map .arithmetic
+  return out.flatten
+
+def MixedRow.pc : MixedRow → Nat
+  | .previous r => r.pc
+  | .arithmetic r => r.pc
+
+def MixedRow.residual : MixedRow → Bool
+  | .previous r => r.residual
+  | .arithmetic _ => false
+
+def MixedRow.isPA : MixedRow → Bool
+  | .previous _ => false
+  | .arithmetic _ => true
+
+def MixedRow.links : MixedRow → List Nat
+  | .previous r => r.links
+  | .arithmetic r => match r.head with
+    | .ordinary (.save _ _ _ a b) | .saveEq _ a b | .compare _ _ a b => [a,b]
+    | _ => []
+
+def checkedLinks (rs : List MixedRow) : Bool :=
+  rs.all (fun r => r.links.all (fun q => decide (r.pc < q ∧ q < rs.length)))
+
+def compile {p : Pf} (b : Z2LexicalClosedBookEntry.Plan p) : Option (List MixedRow) :=
+  (Z2LexicalClosedBookEmitInd.compile b).bind materialize
+
+
+end Z2LexicalClosedBookEmitPA
+
+
+
+
+
+
+/-! Optional static validation of the composition of the arithmetic collar
+and the older signed Book. A successful certificate says nothing about paid
+execution, or about success of the producer for all checked source proofs. -/
+namespace Z2LexicalClosedBookCoveragePA
+
+
+abbrev Wire := Z2LexicalHilbertIngress.Proof
+
+abbrev Row := Z2LexicalClosedBookEmitPA.MixedRow
+
+def origin : Row → Z2LexicalClosedBookCoverage.Origin
+  | .previous r => Z2LexicalClosedBookCoverage.origin r
+  | .arithmetic r => r.origin
+
+def admittedLeaf (l : Z2LexicalClosedBookCoverage.Leaf) : Bool := (Z2LexicalClosedBookEmitPA.ofLeaf l).isSome
+
+theorem admits_missing_exactly (l : Z2LexicalClosedBookCoverage.Leaf) :
+    admittedLeaf l = Z2LexicalClosedBookCoverage.unsupported (Z2LexicalClosedBookCoverage.classify l) := by
+  cases l <;> rfl
+
+def exactOrigin (w : Wire) : Row → Bool
+  | .previous r => Z2LexicalClosedBookCoverage.exactOrigin w r
+  | .arithmetic r =>
+    match Z2LexicalClosedBookCoverage.atSource w ⟨0,0⟩ r.origin.path with
+    | some (d,.ax l) => decide (d = r.origin.depth) && admittedLeaf l
+    | _ => false
+
+def targetMatches (e : Z2LexicalClosedBookCoverage.Link) : Row → Bool
+  | .previous r => e.matches r
+  | .arithmetic r =>
+    r.pc == e.pc && decide (r.scope = e.scope ∧ r.origin = e.origin ∧
+      Z2LexicalClosedBookCoverage.view r.frame = e.frame ∧ r.grade = e.grade) && e.codeSite.isNone
+
+def previousLinks (a : Array Row) (r : Z2LexicalClosedBookCoverage.Row) : Bool :=
+  match Z2LexicalClosedBookCoverage.expectedLinks r with
+  | none => false
+  | some es => es.map Z2LexicalClosedBookCoverage.Link.pc == r.links &&
+    es.all (fun e => decide (r.pc < e.pc) && (a[e.pc]?).any (targetMatches e))
+
+def footprint : Wire → List Nat → Std.HashSet (List Nat) → Bool
+  | .ax _, path, seen => seen.contains path
+  | .mp x f, path, seen =>
+      seen.contains path && footprint x (path++[0]) seen && footprint f (path++[1]) seen
+  | .gen _ w, path, seen => seen.contains path && footprint w (path++[0]) seen
+
+def indexPA (rs : List Row) : Std.HashMap (List Nat) (List Z2LexicalClosedBookEmitPA.Row) :=
+  rs.foldl (fun m r => match r with
+    | .previous _ => m
+    | .arithmetic q => m.insert q.origin.path (q :: (m.getD q.origin.path []))) ∅
+
+def arithmeticLinks (w : Wire) (m : Std.HashMap (List Nat) (List Z2LexicalClosedBookEmitPA.Row))
+    (r : Z2LexicalClosedBookEmitPA.Row) : Bool :=
+  match Z2LexicalClosedBookCoverage.atSource w ⟨0,0⟩ r.origin.path with
+  | some (_, .ax l) =>
+    (Z2LexicalClosedBookEmitPA.ofLeaf l).any fun p => r.check (m.getD r.origin.path []) p.cap
+  | _ => false
+
+def checked (w : Wire) (rs : List Row) : Bool :=
+  let a := rs.toArray
+  let m := indexPA rs
+  !rs.isEmpty && rs.map Z2LexicalClosedBookEmitPA.MixedRow.pc == List.range rs.length &&
+    rs.all (fun r => !r.residual && exactOrigin w r && match r with
+      | .previous q => previousLinks a q
+      | .arithmetic q => arithmeticLinks w m q) &&
+    footprint w [] (rs.foldl (fun s r => s.insert (origin r).path) ∅)
+
+structure Book {p : Z2Source.Pf} (b : Z2LexicalClosedBookEntry.Plan p) where
+  rows : List Row
+  emitted : Z2LexicalClosedBookEmitPA.compile b = some rows
+  passes : checked b.wire rows = true
+
+def compile {p : Z2Source.Pf} (b : Z2LexicalClosedBookEntry.Plan p) : Option (Book b) :=
+  match h : Z2LexicalClosedBookEmitPA.compile b with
+  | none => none
+  | some rs => if ok : checked b.wire rs = true then some ⟨rs,h,ok⟩ else none
+
+theorem Book.noResidual {p : Z2Source.Pf} {b : Z2LexicalClosedBookEntry.Plan p}
+    (k : Book b) {r : Row} (h : r ∈ k.rows) : r.residual = false := by
+  have hh := k.passes
+  unfold checked at hh
+  simp only [Bool.and_eq_true] at hh
+  have rowOK := List.all_eq_true.mp hh.1.2 r h
+  simp only [Bool.and_eq_true, Bool.not_eq_true'] at rowOK
+  exact rowOK.1.1
+
+
+end Z2LexicalClosedBookCoveragePA
+
+
+
+
+
+/-! Executable operational semantics for an accepted `Z2LexicalClosedBookCoveragePA.Book`
+in an optional module. The frozen kernel (`Z2LexicalProofKernel`), source calculus,
+compiler, and checker are unchanged.
+
+Key properties:
+- Starts from the actual empty machine (`directory = []`, `cursor = 0`, `nextSerial = 0`)
+  and boots the literal original pre-First observer closure at `Ref ⟨0, 0⟩`.
+- Reuses `Z2LexicalProofKernel` state, directory, `reserve`, `reserveBatch`, `viewAt`,
+  `copyView`, `openValue`, and `read` directly.
+- Executes `EmitPA.Head.compare` by evaluating both numeric terms in the live scope
+  and branching without modifying the directory or cursor.
+- Executes `EmitPA.Head.transport` with explicit evaluated-equality checking and
+  `normInterface` transport evidence that preserves exact formula structure and
+  nominal (`Set`/`Name`) bindings. -/
+
+namespace Z2LexicalClosedBookRuntime
+
+open Z2Source
+open Z2LexicalProofKernel
+
+abbrev MixedRow := Z2LexicalClosedBookEmitPA.MixedRow
+abbrev Formula := Z2LexicalHilbertIngress.Formula
+abbrev Port := Z2LexicalSignedBook.Port
+
+/-! ### 1. Formula conversion, live numeric evaluation, and evaluated-equality transport -/
+
+/-- Convert `Z2LexicalHilbertIngress.Formula` back to `Z2Source.Fm` for kernel interfaces. -/
+def toFm : Formula → Fm
+  | .bot => .bot
+  | .truth => .neg .bot
+  | .eqN a b => .eqN a b
+  | .mem t x => .mem t x
+  | .neg a => .neg (toFm a)
+  | .imp a b => Fm.imp (toFm a) (toFm b)
+  | .and a b => .and (toFm a) (toFm b)
+  | .or a b => .or (toFm a) (toFm b)
+  | .iff a b => Fm.iff (toFm a) (toFm b)
+  | .all s a => .all s (toFm a)
+  | .ex s a => .ex s (toFm a)
+
+/-- Convert a natural number to its canonical numeral `Tm`. -/
+def numeralTm : Nat → Tm
+  | 0 => .zero
+  | n + 1 => .succ (numeralTm n)
+
+/-- Evaluate a `Tm` in a live list of numeric bindings (index 0 = innermost). -/
+def evalTm (nums : List Nat) : Tm → Nat
+  | .zero => 0
+  | .var i => nums[i]?.getD 0
+  | .succ t => evalTm nums t + 1
+  | .add a b => evalTm nums a + evalTm nums b
+  | .mul a b => evalTm nums a * evalTm nums b
+
+theorem evalTm_numeral (nums : List Nat) (n : Nat) : evalTm nums (numeralTm n) = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [numeralTm, evalTm, ih]
+
+/-- Evaluate a `Tm` into a closed `Nat` when all variables are bound below `depth`,
+returning `none` if an inner bound variable `< depth` occurs. -/
+def evalClosedUnder (depth : Nat) (nums : List Nat) : Tm → Option Nat
+  | .zero => some 0
+  | .var i =>
+    if i < depth then none
+    else nums[i - depth]?
+  | .succ t => (evalClosedUnder depth nums t).map (· + 1)
+  | .add a b => do
+    let va ← evalClosedUnder depth nums a
+    let vb ← evalClosedUnder depth nums b
+    pure (va + vb)
+  | .mul a b => do
+    let va ← evalClosedUnder depth nums a
+    let vb ← evalClosedUnder depth nums b
+    pure (va * vb)
+
+/-- Normalize numeric terms under `nums` above binder depth `depth`:
+any subterm whose free variables are all bound by `nums` (index ≥ `depth`) is
+reduced to its exact canonical numeral `numeralTm (evalTm nums t)`, while
+inner bound variables `< depth` stay symbolic. -/
+def normTm (depth : Nat) (nums : List Nat) (t : Tm) : Tm :=
+  match evalClosedUnder depth nums t with
+  | some n => numeralTm n
+  | none =>
+    match t with
+    | .zero => .zero
+    | .var i => .var i
+    | .succ a => .succ (normTm depth nums a)
+    | .add a b => .add (normTm depth nums a) (normTm depth nums b)
+    | .mul a b => .mul (normTm depth nums a) (normTm depth nums b)
+
+/-- Normalize a `Fm` modulo ONLY evaluated numeric terms under `nums`.
+Every connective, quantifier, binder depth, and set/name index is preserved identically. -/
+def normFm (depth : Nat) (nums : List Nat) : Fm → Fm
+  | .bot => .bot
+  | .eqN a b => .eqN (normTm depth nums a) (normTm depth nums b)
+  | .mem t x => .mem (normTm depth nums t) x
+  | .eqS x y => .eqS x y
+  | .neg a => .neg (normFm depth nums a)
+  | .and a b => .and (normFm depth nums a) (normFm depth nums b)
+  | .or a b => .or (normFm depth nums a) (normFm depth nums b)
+  | .all .num a => .all .num (normFm (depth + 1) nums a)
+  | .all .set a => .all .set (normFm depth nums a)
+  | .ex .num a => .ex .num (normFm (depth + 1) nums a)
+  | .ex .set a => .ex .set (normFm depth nums a)
+
+/-- Normalized interface: evaluates all outer-bound numeric terms in `body` using `numbers`,
+while keeping `names` verbatim. -/
+def normInterface (t : Interface) : Interface :=
+  ⟨normFm 0 t.numbers t.body, [], t.names⟩
+
+/-- Canonical CPS-resolved formula with outer numeric terms normalized and every
+free set index resolved to its actual live `Name` (bound set indices `< setDepth`
+stay symbolic as `Sum.inl i`, free set references `≥ setDepth` resolve to
+`Sum.inr (names[i - setDepth]?)`). Propositional connectives are canonicalized to
+the exact `Z2LexicalPropositionalCompiler.Proto` basis (`bot`, `p`), and `Fm.eqS`
+expands to extensional `Formula.pointEq` (`∀ n. n ∈ x ↔ n ∈ y`). Unused ambient
+set bindings not read by the formula are projected away; every read set slot
+retains its exact live `Name`. -/
+inductive ResolvedFm where
+  | bot
+  | eqN (a b : Tm)
+  | mem (t : Tm) (s : Sum Nat (Option Name))
+  | p (a b : ResolvedFm)
+  | all (s : Ty) (a : ResolvedFm)
+  | ex (s : Ty) (a : ResolvedFm)
+  deriving DecidableEq, Repr
+
+def rPair (a b : ResolvedFm) : ResolvedFm := .p (.p a (.p b .bot)) .bot
+def rEither (a b : ResolvedFm) : ResolvedFm := .p (.p a .bot) (.p (.p b .bot) .bot)
+def rImp (a b : ResolvedFm) : ResolvedFm := rEither (.p a .bot) b
+
+def resolveSetSlot (setDepth : Nat) (names : List Name) (x : Nat) : Sum Nat (Option Name) :=
+  if x < setDepth then .inl x else .inr names[x - setDepth]?
+
+/-- Resolve free set references in an already numeric-normalized `Fm` into its
+exact `Proto`-canonical `ResolvedFm`. -/
+def resolveFm (setDepth : Nat) (names : List Name) : Fm → ResolvedFm
+  | .bot => .bot
+  | .eqN a b => .eqN a b
+  | .mem t x => .mem t (resolveSetSlot setDepth names x)
+  | .eqS x y =>
+    let rx := ResolvedFm.mem (.var 0) (resolveSetSlot setDepth names x)
+    let ry := ResolvedFm.mem (.var 0) (resolveSetSlot setDepth names y)
+    .all .num (rPair (rImp rx ry) (rImp ry rx))
+  | .neg a => .p (resolveFm setDepth names a) .bot
+  | .and a b => rPair (resolveFm setDepth names a) (resolveFm setDepth names b)
+  | .or a b => rEither (resolveFm setDepth names a) (resolveFm setDepth names b)
+  | .all .num a => .all .num (resolveFm setDepth names a)
+  | .all .set a => .all .set (resolveFm (setDepth + 1) names a)
+  | .ex .num a => .ex .num (resolveFm setDepth names a)
+  | .ex .set a => .ex .set (resolveFm (setDepth + 1) names a)
+
+/-- Resolve an `Interface` into its exact numeric-normalized, live-name-resolved formula. -/
+def resolveInterface (t : Interface) : ResolvedFm :=
+  resolveFm 0 t.names (normFm 0 t.numbers t.body)
+
+/-- Apply a nominal renaming `f : Name → Name` to every resolved live `Name` in a `ResolvedFm`. -/
+def ResolvedFm.mapNames (f : Name → Name) : ResolvedFm → ResolvedFm
+  | .bot => .bot
+  | .eqN a b => .eqN a b
+  | .mem t s => .mem t (match s with | .inl i => .inl i | .inr o => .inr (o.map f))
+  | .p a b => .p (a.mapNames f) (b.mapNames f)
+  | .all s a => .all s (a.mapNames f)
+  | .ex s a => .ex s (a.mapNames f)
+
+/-- Every live `Name` actually read by a `ResolvedFm`. -/
+def ResolvedFm.mentions (r : ResolvedFm) (nm : Name) : Prop :=
+  match r with
+  | .bot | .eqN _ _ => False
+  | .mem _ (.inl _) => False
+  | .mem _ (.inr o) => o = some nm
+  | .p a b => a.mentions nm ∨ b.mentions nm
+  | .all _ a | .ex _ a => a.mentions nm
+
+theorem resolveFm_mapNames (f : Name → Name) (setDepth : Nat) (names : List Name) (fm : Fm) :
+    resolveFm setDepth (names.map f) fm = (resolveFm setDepth names fm).mapNames f := by
+  induction fm generalizing setDepth with
+  | bot => rfl
+  | eqN _ _ => rfl
+  | mem t x =>
+    simp only [resolveFm, ResolvedFm.mapNames, resolveSetSlot]
+    split <;> simp
+  | eqS x y =>
+    simp only [resolveFm, rPair, rImp, rEither, ResolvedFm.mapNames, resolveSetSlot]
+    split <;> split <;> simp
+  | neg a ih => simp [resolveFm, ResolvedFm.mapNames, ih]
+  | and a b iha ihb => simp [resolveFm, rPair, ResolvedFm.mapNames, iha, ihb]
+  | or a b iha ihb => simp [resolveFm, rEither, ResolvedFm.mapNames, iha, ihb]
+  | all s a ih => cases s <;> simp [resolveFm, ResolvedFm.mapNames, ih]
+  | ex s a ih => cases s <;> simp [resolveFm, ResolvedFm.mapNames, ih]
+
+theorem resolveInterface_view (w : View) (t : Interface) :
+    resolveInterface (w.tag t) = (resolveInterface t).mapNames w.name :=
+  resolveFm_mapNames w.name 0 t.names (normFm 0 t.numbers t.body)
+
+theorem resolveFm_mentions_mem {setDepth : Nat} {names : List Name} {fm : Fm} {nm : Name}
+    (h : (resolveFm setDepth names fm).mentions nm) : nm ∈ names := by
+  induction fm generalizing setDepth with
+  | bot | eqN _ _ => cases h
+  | mem t x =>
+    simp only [resolveFm, resolveSetSlot] at h
+    split at h
+    · cases h
+    · exact List.mem_of_getElem? h
+  | eqS x y =>
+    have hslot : ∀ z, (ResolvedFm.mem (.var 0) (resolveSetSlot setDepth names z)).mentions nm → nm ∈ names := by
+      intro z hz
+      simp only [resolveSetSlot] at hz
+      split at hz
+      · cases hz
+      · exact List.mem_of_getElem? hz
+    simp only [resolveFm, rPair, rImp, rEither, ResolvedFm.mentions, or_false] at h
+    rcases h with (h1 | h1) | (h1 | h1) <;> exact hslot _ h1
+  | neg a ih =>
+    simp only [resolveFm, ResolvedFm.mentions] at h
+    rcases h with h1 | h2
+    · exact ih h1
+    · cases h2
+  | and a b iha ihb =>
+    simp only [resolveFm, rPair, ResolvedFm.mentions] at h
+    rcases h with ((h1 | (h2 | h3)) | h4)
+    · exact iha h1
+    · exact ihb h2
+    · cases h3
+    · cases h4
+  | or a b iha ihb =>
+    simp only [resolveFm, rEither, ResolvedFm.mentions] at h
+    rcases h with (h1 | h2) | ((h3 | h4) | h5)
+    · exact iha h1
+    · cases h2
+    · exact ihb h3
+    · cases h4
+    · cases h5
+  | all s a ih => cases s <;> exact ih h
+  | ex s a ih => cases s <;> exact ih h
+
+theorem ResolvedFm.mapNames_inj {f : Name → Name} {P : Name → Prop}
+    (hinj : ∀ x y, P x → P y → f x = f y → x = y)
+    {r1 r2 : ResolvedFm}
+    (h1 : ∀ x, r1.mentions x → P x) (h2 : ∀ x, r2.mentions x → P x)
+    (heq : r1.mapNames f = r2.mapNames f) : r1 = r2 := by
+  induction r1 generalizing r2 with
+  | bot => cases r2 <;> simp [ResolvedFm.mapNames] at heq ⊢
+  | eqN a1 b1 =>
+    cases r2 <;> simp [ResolvedFm.mapNames] at heq ⊢
+    exact heq
+  | mem t1 s1 =>
+    cases r2 <;> simp [ResolvedFm.mapNames] at heq ⊢
+    case mem t2 s2 =>
+      refine ⟨heq.1, ?_⟩
+      have hs := heq.2
+      cases s1 <;> cases s2 <;> simp at hs ⊢
+      case inl.inl => exact hs
+      case inr.inr o1 o2 =>
+        cases o1 <;> cases o2 <;> simp at hs ⊢
+        case some.some x1 x2 =>
+          exact hinj x1 x2 (h1 x1 rfl) (h2 x2 rfl) hs
+  | p a1 b1 iha ihb =>
+    cases r2 <;> simp [ResolvedFm.mapNames] at heq ⊢
+    exact ⟨iha (fun x hx => h1 x (.inl hx)) (fun x hx => h2 x (.inl hx)) heq.1,
+           ihb (fun x hx => h1 x (.inr hx)) (fun x hx => h2 x (.inr hx)) heq.2⟩
+  | all s1 a1 ih =>
+    cases r2 <;> simp [ResolvedFm.mapNames] at heq ⊢
+    exact ⟨heq.1, ih h1 h2 heq.2⟩
+  | ex s1 a1 ih =>
+    cases r2 <;> simp [ResolvedFm.mapNames] at heq ⊢
+    exact ⟨heq.1, ih h1 h2 heq.2⟩
+
+/-- Explicit proof-transport equivalence between two interfaces:
+same formula skeleton, equal evaluated numeric terms, and identical live `Name`
+at every set slot actually read by the formula. Unused ambient set bindings
+not read by the formula are projected away; read set bindings are never erased. -/
+def interfaceCompat (t1 t2 : Interface) : Bool :=
+  resolveInterface t1 == resolveInterface t2
+
+theorem interfaceCompat_refl (t : Interface) : interfaceCompat t t = true := by
+  simp [interfaceCompat]
+
+private def liftWeakenSet : Nat → Subst
+  | 0 => Subst.shift .set
+  | k + 1 => (liftWeakenSet k).lift .set
+
+private theorem liftWeakenSet_num (k : Nat) : (liftWeakenSet k).num = Tm.var := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    funext i
+    simp [liftWeakenSet, Subst.lift, ih]
+
+private theorem liftWeakenSet_set (k x : Nat) :
+    (liftWeakenSet k).set x = if x < k then x else x + 1 := by
+  induction k generalizing x with
+  | zero => simp [liftWeakenSet, Subst.shift]
+  | succ k ih =>
+    cases x with
+    | zero => simp [liftWeakenSet, Subst.lift]
+    | succ j =>
+      simp only [liftWeakenSet, Subst.lift, ih j]
+      by_cases hj : j < k
+      · have hj' : j + 1 < k + 1 := by omega
+        simp [hj, hj']
+      · have hj' : ¬ (j + 1 < k + 1) := by omega
+        simp [hj, hj']
+
+private theorem liftWeakenSet_lift_num (k : Nat) :
+    (liftWeakenSet k).lift .num = liftWeakenSet k := by
+  have hn : (liftWeakenSet k).num = Tm.var := liftWeakenSet_num k
+  cases h : liftWeakenSet k with
+  | mk nf sf =>
+    rw [h] at hn; subst hn
+    simp only [Subst.lift]
+    congr 1
+    funext i; cases i <;> rfl
+
+private theorem tm_subst_var (t : Tm) : t.subst Tm.var = t := by
+  induction t <;> simp [Tm.subst, *]
+
+private theorem normFm_liftWeakenSet (numDepth setDepth : Nat) (nums : List Nat) (fm : Fm) :
+    normFm numDepth nums (fm.subst (liftWeakenSet setDepth)) =
+      (normFm numDepth nums fm).subst (liftWeakenSet setDepth) := by
+  induction fm generalizing numDepth setDepth with
+  | bot => rfl
+  | eqN a b => simp [Fm.subst, normFm, liftWeakenSet_num, tm_subst_var]
+  | mem t x => simp [Fm.subst, normFm, liftWeakenSet_num, tm_subst_var]
+  | eqS x y => rfl
+  | neg a ih => simp [Fm.subst, normFm, ih]
+  | and a b iha ihb => simp [Fm.subst, normFm, iha, ihb]
+  | or a b iha ihb => simp [Fm.subst, normFm, iha, ihb]
+  | all s a ih =>
+    cases s with
+    | num => simp [Fm.subst, normFm, liftWeakenSet_lift_num, ih]
+    | set => exact congrArg (Fm.all .set) (ih numDepth (setDepth + 1))
+  | ex s a ih =>
+    cases s with
+    | num => simp [Fm.subst, normFm, liftWeakenSet_lift_num, ih]
+    | set => exact congrArg (Fm.ex .set) (ih numDepth (setDepth + 1))
+
+/-- Source-authorized projection of an unused nominal capture under `Fm.weaken .set`:
+weakening `fm` by a new set binder `nm` produces the exact same `resolveInterface`
+as `fm` in the original `names` tape (preserving every read set variable!). -/
+theorem resolveInterface_weaken_set (fm : Fm) (nums : List Nat) (names : List Name) (nm : Name) :
+    resolveInterface ⟨fm.weaken .set, nums, nm :: names⟩ = resolveInterface ⟨fm, nums, names⟩ := by
+  unfold resolveInterface Fm.weaken
+  change resolveFm 0 (nm :: names) (normFm 0 nums (fm.subst (liftWeakenSet 0))) =
+    resolveFm 0 names (normFm 0 nums fm)
+  rw [normFm_liftWeakenSet]
+  suffices h : ∀ (d : Nat) (f : Fm),
+      resolveFm d (nm :: names) (f.subst (liftWeakenSet d)) = resolveFm d names f from
+    h 0 (normFm 0 nums fm)
+  intro d f
+  induction f generalizing d with
+  | bot => rfl
+  | eqN a b => simp [Fm.subst, resolveFm, liftWeakenSet_num, tm_subst_var]
+  | mem t x =>
+    simp only [Fm.subst, resolveFm, liftWeakenSet_num, tm_subst_var, resolveSetSlot, liftWeakenSet_set]
+    by_cases hx : x < d
+    · simp [hx]
+    · have hx' : ¬ (x + 1 < d) := by omega
+      have hsub : x + 1 - d = (x - d) + 1 := by omega
+      simp [hx, hx', hsub]
+  | eqS x y =>
+    have hslot : ∀ z, resolveSetSlot d (nm :: names) ((liftWeakenSet d).set z) = resolveSetSlot d names z := by
+      intro z
+      simp only [resolveSetSlot, liftWeakenSet_set]
+      by_cases h : z < d
+      · simp [h]
+      · have h' : ¬ (z + 1 < d) := by omega
+        have hsub : z + 1 - d = (z - d) + 1 := by omega
+        simp [h, h', hsub]
+    simp only [Fm.subst, resolveFm, hslot]
+  | neg a ih => simp [Fm.subst, resolveFm, ih]
+  | and a b iha ihb => simp [Fm.subst, resolveFm, iha, ihb]
+  | or a b iha ihb => simp [Fm.subst, resolveFm, iha, ihb]
+  | all s a ih =>
+    cases s with
+    | num => simp [Fm.subst, resolveFm, liftWeakenSet_lift_num, ih]
+    | set => exact congrArg (ResolvedFm.all .set) (ih (d + 1))
+  | ex s a ih =>
+    cases s with
+    | num => simp [Fm.subst, resolveFm, liftWeakenSet_lift_num, ih]
+    | set => exact congrArg (ResolvedFm.ex .set) (ih (d + 1))
+
+/-- Exact support theorem for formulas that read no set variable (`fm.scoped ⟨n, 0⟩`):
+any ambient `names` tape projects to `[]`. -/
+theorem resolveInterface_no_sets {fm : Fm} {nums : List Nat} {names : List Name}
+    (hs : fm.scoped ⟨nums.length, 0⟩ = true) :
+    resolveInterface ⟨fm, nums, names⟩ = resolveInterface ⟨fm, nums, []⟩ := by
+  unfold resolveInterface
+  suffices h : ∀ (nd sd : Nat) (f : Fm),
+      f.scoped ⟨nums.length + nd, sd⟩ = true →
+      resolveFm sd names (normFm nd nums f) = resolveFm sd [] (normFm nd nums f) from
+    h 0 0 fm hs
+  intro nd sd f hf
+  induction f generalizing nd sd with
+  | bot => rfl
+  | eqN _ _ => rfl
+  | mem t x =>
+    simp only [Fm.scoped, Bool.and_eq_true, decide_eq_true_eq] at hf
+    simp [normFm, resolveFm, resolveSetSlot, hf.2]
+  | eqS x y =>
+    simp only [Fm.scoped, Bool.and_eq_true, decide_eq_true_eq] at hf
+    simp [normFm, resolveFm, resolveSetSlot, hf.1, hf.2]
+  | neg a ih => exact congrArg (fun r => ResolvedFm.p r .bot) (ih nd sd hf)
+  | and a b iha ihb =>
+    simp only [Fm.scoped, Bool.and_eq_true] at hf
+    simp only [normFm, resolveFm]
+    rw [iha nd sd hf.1, ihb nd sd hf.2]
+  | or a b iha ihb =>
+    simp only [Fm.scoped, Bool.and_eq_true] at hf
+    simp only [normFm, resolveFm]
+    rw [iha nd sd hf.1, ihb nd sd hf.2]
+  | all s a ih =>
+    cases s with
+    | num =>
+      simp only [Fm.scoped, Depth.enter] at hf
+      exact congrArg (ResolvedFm.all .num) (ih (nd + 1) sd (by simpa [Nat.add_assoc] using hf))
+    | set =>
+      simp only [Fm.scoped, Depth.enter] at hf
+      exact congrArg (ResolvedFm.all .set) (ih nd (sd + 1) hf)
+  | ex s a ih =>
+    cases s with
+    | num =>
+      simp only [Fm.scoped, Depth.enter] at hf
+      exact congrArg (ResolvedFm.ex .num) (ih (nd + 1) sd (by simpa [Nat.add_assoc] using hf))
+    | set =>
+      simp only [Fm.scoped, Depth.enter] at hf
+      exact congrArg (ResolvedFm.ex .set) (ih nd (sd + 1) hf)
+
+/-- Soundness of `evalClosedUnder` at depth 0 for scoped terms. -/
+theorem evalClosedUnder_zero_of_scoped {nums : List Nat} {s : Nat} {t : Tm}
+    (hs : t.scoped ⟨nums.length, s⟩ = true) :
+    evalClosedUnder 0 nums t = some (evalTm nums t) := by
+  induction t with
+  | zero => rfl
+  | var i =>
+    simp only [Tm.scoped, decide_eq_true_eq] at hs
+    simp [evalClosedUnder, evalTm, List.getElem?_eq_getElem hs]
+  | succ a ih =>
+    simp only [Tm.scoped] at hs
+    simp [evalClosedUnder, evalTm, ih hs]
+  | add a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at hs
+    simp [evalClosedUnder, evalTm, iha hs.1, ihb hs.2]
+  | mul a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at hs
+    simp [evalClosedUnder, evalTm, iha hs.1, ihb hs.2]
+
+private theorem evalClosedUnder_rename_succ (depth : Nat) (nums : List Nat) (t : Tm) :
+    evalClosedUnder (depth + 1) nums (t.rename (· + 1)) = evalClosedUnder depth nums t := by
+  induction t with
+  | zero => rfl
+  | var i =>
+    simp only [Tm.rename, evalClosedUnder]
+    by_cases h : i < depth
+    · have h' : i + 1 < depth + 1 := by omega
+      simp [h, h']
+    · have h' : ¬ (i + 1 < depth + 1) := by omega
+      have hsub : i + 1 - (depth + 1) = i - depth := by omega
+      simp [h, h', hsub]
+  | succ a ih => simp [Tm.rename, evalClosedUnder, ih]
+  | add a b iha ihb => simp [Tm.rename, evalClosedUnder, iha, ihb]
+  | mul a b iha ihb => simp [Tm.rename, evalClosedUnder, iha, ihb]
+
+private def shiftTm (u : Tm) : Nat → Tm
+  | 0 => u
+  | k + 1 => (shiftTm u k).rename (· + 1)
+
+private def liftOpenNum (x : Tm) : Nat → Subst
+  | 0 => Subst.openArg (.num x)
+  | k + 1 => (liftOpenNum x k).lift .num
+
+private theorem liftOpenNum_set (x : Tm) (k : Nat) :
+    (liftOpenNum x k).set = id := by
+  induction k with
+  | zero => rfl
+  | succ k ih => exact ih
+
+private theorem evalClosedUnder_shiftTm {nums : List Nat} {u : Tm}
+    (hu : evalClosedUnder 0 nums u = some (evalTm nums u)) (k : Nat) :
+    evalClosedUnder k nums (shiftTm u k) = some (evalTm nums u) := by
+  induction k with
+  | zero => exact hu
+  | succ k ih => exact (evalClosedUnder_rename_succ k nums (shiftTm u k)).trans ih
+
+private theorem liftOpenNum_num_eq (u : Tm) (k i : Nat) :
+    (liftOpenNum u k).num i =
+      if i < k then Tm.var i
+      else if i = k then shiftTm u k
+      else Tm.var (i - 1) := by
+  induction k generalizing i with
+  | zero =>
+    cases i <;> rfl
+  | succ k ih =>
+    cases i with
+    | zero => rfl
+    | succ j =>
+      simp only [liftOpenNum, Subst.lift, ih j]
+      by_cases hj : j < k
+      · have hj' : j + 1 < k + 1 := by omega
+        simp [hj, hj', Tm.rename]
+      · by_cases hje : j = k
+        · subst hje
+          have h1 : ¬ (j < j) := by omega
+          have h2 : ¬ (j + 1 < j + 1) := by omega
+          simp [h1, h2, shiftTm]
+        · have h1 : ¬ (j + 1 < k + 1) := by omega
+          have h3 : j - 1 + 1 = j := by omega
+          simp [hj, hje, h1, Tm.rename, h3]
+
+private theorem evalClosedUnder_subst_open_eq {depth : Nat} {nums : List Nat} {x y : Tm}
+    (hx : evalClosedUnder 0 nums x = some (evalTm nums x))
+    (hy : evalClosedUnder 0 nums y = some (evalTm nums y))
+    (heq : evalTm nums x = evalTm nums y)
+    (t : Tm) :
+    evalClosedUnder depth nums (t.subst (liftOpenNum x depth).num) =
+    evalClosedUnder depth nums (t.subst (liftOpenNum y depth).num) := by
+  induction t with
+  | zero => rfl
+  | var i =>
+    simp only [Tm.subst, liftOpenNum_num_eq]
+    split
+    · rfl
+    · split
+      · rw [evalClosedUnder_shiftTm hx depth, evalClosedUnder_shiftTm hy depth, heq]
+      · rfl
+  | succ a ih => simp [Tm.subst, evalClosedUnder, ih]
+  | add a b iha ihb => simp [Tm.subst, evalClosedUnder, iha, ihb]
+  | mul a b iha ihb => simp [Tm.subst, evalClosedUnder, iha, ihb]
+
+private theorem normTm_subst_open_eq {depth : Nat} {nums : List Nat} {x y : Tm}
+    (hx : evalClosedUnder 0 nums x = some (evalTm nums x))
+    (hy : evalClosedUnder 0 nums y = some (evalTm nums y))
+    (heq : evalTm nums x = evalTm nums y)
+    (t : Tm) :
+    normTm depth nums (t.subst (liftOpenNum x depth).num) =
+    normTm depth nums (t.subst (liftOpenNum y depth).num) := by
+  have hev := evalClosedUnder_subst_open_eq (depth := depth) hx hy heq t
+  induction t with
+  | zero => rfl
+  | var i =>
+    unfold normTm
+    rw [hev]
+    cases h : evalClosedUnder depth nums ((Tm.var i).subst (liftOpenNum y depth).num) with
+    | some n => rfl
+    | none =>
+      have hvar_eq : (Tm.var i).subst (liftOpenNum x depth).num =
+          (Tm.var i).subst (liftOpenNum y depth).num := by
+        simp only [Tm.subst, liftOpenNum_num_eq]
+        split
+        · rfl
+        · split
+          · rename_i _ hi
+            have hy_some : evalClosedUnder depth nums ((Tm.var i).subst (liftOpenNum y depth).num) =
+                some (evalTm nums y) := by
+              rw [hi]
+              simp only [Tm.subst, liftOpenNum_num_eq, Nat.lt_irrefl, ↓reduceIte]
+              exact evalClosedUnder_shiftTm hy depth
+            rw [hy_some] at h
+            cases h
+          · rfl
+      rw [hvar_eq]
+  | succ a ih =>
+    unfold normTm
+    rw [hev]
+    cases evalClosedUnder depth nums ((Tm.succ a).subst (liftOpenNum y depth).num) with
+    | some n => rfl
+    | none =>
+      simp only [Tm.subst]
+      exact congrArg Tm.succ (ih (evalClosedUnder_subst_open_eq hx hy heq a))
+  | add a b iha ihb =>
+    unfold normTm
+    rw [hev]
+    cases evalClosedUnder depth nums ((Tm.add a b).subst (liftOpenNum y depth).num) with
+    | some n => rfl
+    | none =>
+      simp only [Tm.subst]
+      rw [iha (evalClosedUnder_subst_open_eq hx hy heq a),
+          ihb (evalClosedUnder_subst_open_eq hx hy heq b)]
+  | mul a b iha ihb =>
+    unfold normTm
+    rw [hev]
+    cases evalClosedUnder depth nums ((Tm.mul a b).subst (liftOpenNum y depth).num) with
+    | some n => rfl
+    | none =>
+      simp only [Tm.subst]
+      rw [iha (evalClosedUnder_subst_open_eq hx hy heq a),
+          ihb (evalClosedUnder_subst_open_eq hx hy heq b)]
+
+private theorem liftOpenNum_lift_set (x : Tm) (k : Nat) :
+    (liftOpenNum x k).lift .set = liftOpenNum x k := by
+  have hs : (liftOpenNum x k).set = id := liftOpenNum_set x k
+  cases h : liftOpenNum x k with
+  | mk nf sf =>
+    rw [h] at hs
+    subst hs
+    simp only [Subst.lift]
+    congr 1
+    funext i; cases i <;> rfl
+
+/-- Explicit `EqSubst` transport theorem: when `x` and `y` are scoped in `nums` and
+evaluate to the same natural number, `normFm` equates `a[x/0]` and `a[y/0]` for
+every formula `a`, preserving all set variables and formula structure identically. -/
+theorem normFm_instantiate_eq {nums : List Nat} {s : Nat} {x y : Tm}
+    (hx : x.scoped ⟨nums.length, s⟩ = true) (hy : y.scoped ⟨nums.length, s⟩ = true)
+    (heq : evalTm nums x = evalTm nums y) (a : Fm) :
+    normFm 0 nums (a.instantiate (.num x)) = normFm 0 nums (a.instantiate (.num y)) := by
+  have hx' := evalClosedUnder_zero_of_scoped hx
+  have hy' := evalClosedUnder_zero_of_scoped hy
+  suffices hgen : ∀ depth (f : Fm),
+      normFm depth nums (f.subst (liftOpenNum x depth)) =
+      normFm depth nums (f.subst (liftOpenNum y depth)) by
+    exact hgen 0 a
+  intro depth f
+  induction f generalizing depth with
+  | bot => rfl
+  | eqN u v =>
+    simp only [Fm.subst, normFm]
+    rw [normTm_subst_open_eq hx' hy' heq u, normTm_subst_open_eq hx' hy' heq v]
+  | mem t s =>
+    simp only [Fm.subst, normFm, liftOpenNum_set]
+    exact congrArg (fun t' => Fm.mem t' s) (normTm_subst_open_eq hx' hy' heq t)
+  | eqS s1 s2 =>
+    simp only [Fm.subst, normFm, liftOpenNum_set]
+  | neg p ih => simp only [Fm.subst, normFm, ih depth]
+  | and p q ihp ihq => simp only [Fm.subst, normFm, ihp depth, ihq depth]
+  | or p q ihp ihq => simp only [Fm.subst, normFm, ihp depth, ihq depth]
+  | all s p ih =>
+    cases s with
+    | num =>
+      simp only [Fm.subst, normFm]
+      exact congrArg (Fm.all .num) (ih (depth + 1))
+    | set =>
+      simp only [Fm.subst, normFm, liftOpenNum_lift_set]
+      exact congrArg (Fm.all .set) (ih depth)
+  | ex s p ih =>
+    cases s with
+    | num =>
+      simp only [Fm.subst, normFm]
+      exact congrArg (Fm.ex .num) (ih (depth + 1))
+    | set =>
+      simp only [Fm.subst, normFm, liftOpenNum_lift_set]
+      exact congrArg (Fm.ex .set) (ih depth)
+
+/-- Exact interface transport theorem for `EqSubst`: preserves every read set/name binding. -/
+theorem interfaceCompat_eqSubst {nums : List Nat} {names : List Name} {x y : Tm}
+    (hx : x.scoped ⟨nums.length, names.length⟩ = true)
+    (hy : y.scoped ⟨nums.length, names.length⟩ = true)
+    (heq : evalTm nums x = evalTm nums y) (body : Fm) :
+    interfaceCompat
+      ⟨body.instantiate (.num x), nums, names⟩
+      ⟨body.instantiate (.num y), nums, names⟩ = true := by
+  simp [interfaceCompat, resolveInterface, normFm_instantiate_eq hx hy heq body]
+
+/-! ### 2. Runtime state over frozen `Z2LexicalProofKernel.State` -/
+
+/-- Logical-to-physical slot layout of the current `kernel.focus` environment.
+Every logical proof slot `i`, numeric variable `j`, and set variable `k` maps to an
+exact physical index in `env : Z2LexicalProofKernel.Env`. -/
+structure Layout where
+  refs : List Nat
+  nums : List Nat
+  sets : List Nat
+  deriving DecidableEq, Repr
+
+/-- Stored closure layout metadata (keyed by `Entry.serial`), used to recover
+`Layout` when entering a closure body. The closure's actual `body`, `arity`,
+`captures`, and `tag` live inside `Z2LexicalProofKernel.State.directory`. -/
+structure ClosureMeta where
+  serial : Nat
+  bodyLayout : Layout
+  deriving DecidableEq, Repr
+
+/-- Explicit transport record witnessing an `EqSubst` step along `evalTm nums x = evalTm nums y`. -/
+structure TransportRecord where
+  pc : Nat
+  origin : Site
+  x : Tm
+  y : Tm
+  body : Fm
+  nums : List Nat
+  sets : List Name
+  valX : Nat
+  valY : Nat
+  valueRef : Ref
+  callerRef : Ref
+  deriving DecidableEq, Repr
+
+/-- Optional runtime state wrapping the exact frozen `Z2LexicalProofKernel.State`. -/
+structure RTState where
+  kernel : State
+  layout : Layout
+  metas : List ClosureMeta
+  transports : List TransportRecord
+  deriving Repr
+
+/-- Result of reaching the original pre-First observer with a readable, scoped proof operand. -/
+structure Observed where
+  observerRef : Ref
+  observerOrigin : Site
+  payloadRef : Ref
+  payloadOrigin : Site
+  payloadTag : Interface
+  goalTag : Interface
+  compat : interfaceCompat payloadTag goalTag = true
+  deriving Repr
+
+inductive RTOutcome where
+  | step (state : RTState)
+  | observed (result : Observed)
+  deriving Repr
+
+/-! ### 3. Helpers for reading slots, evaluating `Tm`/`Arg`, and building `Interface` -/
+
+def Layout.refSlot (l : Layout) (i : Nat) : Option Nat := l.refs[i]?
+def Layout.numSlot (l : Layout) (i : Nat) : Option Nat := l.nums[i]?
+def Layout.setSlot (l : Layout) (i : Nat) : Option Nat := l.sets[i]?
+
+def readRefSlot (env : Env) (l : Layout) (i : Nat) : Except Error Ref := do
+  let some idx := l.refSlot i | throw .badArgument
+  evalRef env (.slot idx)
+
+def readNums (env : Env) (l : Layout) : Except Error (List Nat) :=
+  l.nums.mapM (fun idx => evalNum env (.slot idx))
+
+def readSets (env : Env) (l : Layout) : Except Error (List Name) :=
+  l.sets.mapM (fun idx => evalSet env (.slot idx))
+
+def evalTmIn (env : Env) (l : Layout) (t : Tm) : Except Error Nat := do
+  let ns ← readNums env l
+  pure (evalTm ns t)
+
+def evalArgIn (env : Env) (l : Layout) : Arg → Except Error Value
+  | .num t => .num <$> evalTmIn env l t
+  | .set i => do
+    let some idx := l.setSlot i | throw .badArgument
+    let nm ← evalSet env (.slot idx)
+    pure (.set nm)
+
+/-- Convert a `Tm` to a kernel `Expr` using `l.nums`. -/
+def tmToExpr (l : Layout) : Tm → Option Expr
+  | .zero => some (.num 0)
+  | .var i => (l.numSlot i).map .slot
+  | .succ a => (tmToExpr l a).map .succ
+  | .add a b => do pure (.add (← tmToExpr l a) (← tmToExpr l b))
+  | .mul a b => do pure (.mul (← tmToExpr l a) (← tmToExpr l b))
+
+/-- Proof arity (number of proof `Ref` arguments, excluding any scalar formal) of a `Port`. -/
+def portRefArity : Port → Option Nat
+  | .kont _ => some 1
+  | .proof .bot => some 0
+  | .proof (.eqN _ _) => some 0
+  | .proof (.mem _ _) => some 0
+  | .proof (.neg _) => some 2
+  | .proof (.imp _ _) => some 2
+  | .proof (.and _ _) => some 2
+  | .proof (.or _ _) => some 2
+  | .proof (.iff _ _) => some 2
+  | .proof (.all _ _) => some 1
+  | .proof (.ex _ _) => some 2
+  | .proof .truth => some 0
+  | .marker _ _ _ => none
+
+structure ProtoInfo where
+  fm : Fm
+  isBot : Bool
+  asNeg : Option Fm
+  asDoubleNeg : Option Fm
+  asHalfPair : Option (Fm × Fm)
+
+def protoInfo : Z2LexicalPropositionalCompiler.Proto → ProtoInfo
+  | .bot =>
+    ⟨.bot, true, none, none, none⟩
+  | .atom f =>
+    ⟨toFm f, false, none, none, none⟩
+  | .k a =>
+    let ia := protoInfo a
+    ⟨.neg ia.fm, false, none, none, none⟩
+  | .p a b =>
+    let ia := protoInfo a
+    let ib := protoInfo b
+    let fm : Fm :=
+      if ib.isBot then
+        match ia.asHalfPair with
+        | some (fa, fb) => .and fa fb
+        | none => .neg ia.fm
+      else
+        match ia.asNeg, ib.asDoubleNeg with
+        | some fa, some fb => .or fa fb
+        | _, _ => Fm.imp ia.fm ib.fm
+    let asNeg := if ib.isBot then some ia.fm else none
+    let asDoubleNeg := if ib.isBot then ia.asNeg else none
+    let asHalfPair := ib.asNeg.map fun fb => (ia.fm, fb)
+    ⟨fm, false, asNeg, asDoubleNeg, asHalfPair⟩
+
+def protoToFm (p : Z2LexicalPropositionalCompiler.Proto) : Fm :=
+  (protoInfo p).fm
+
+def portTag (env : Env) (l : Layout) : Port → Except Error (Option Interface)
+  | .proof a => do
+    let ns ← readNums env l
+    let ss ← readSets env l
+    let fm := protoToFm (Z2LexicalPropositionalCompiler.value a)
+    unless fm.scoped ⟨ns.length, ss.length⟩ do throw .badScope
+    pure (some ⟨fm, ns, ss⟩)
+  | _ => pure none
+
+/-- Public proof interface of a live kernel record:
+- For a `.closure q`, its stored interface `q.tag` (identical to `Record.interface`).
+- For a `.packed m n _ _`, the exact public membership `n ∈ owner(m)` (`⟨.mem (.var 0) 0, [n], [owner]⟩`)
+  matching `Z2LexicalPublicProofRead.publicMem`, enabling nested comprehensions. -/
+def publicInterface (k : State) : Record → Option Interface
+  | .closure q => q.tag
+  | .packed m n _ _ =>
+    match read k m with
+    | .ok me =>
+      match me.value with
+      | .marker owner _ => some ⟨.mem (.var 0) 0, [n], [owner]⟩
+      | _ => none
+    | .error _ => none
+  | _ => none
+
+def scalarExprs (l : Layout) : List Expr :=
+  (l.nums ++ l.sets).map .slot
+
+def captureExprs (l : Layout) (caps : List Nat) : Except Error (List Expr) := do
+  let capIdxs ← caps.mapM (fun i =>
+    (l.refSlot i).elim (.error .badArgument) .ok)
+  pure (capIdxs.map .slot ++ scalarExprs l)
+
+def shiftLayout (l : Layout) (k : Nat) : Layout :=
+  ⟨l.refs.map (· + k), l.nums.map (· + k), l.sets.map (· + k)⟩
+
+def afterSaveLayout (l : Layout) (proj : Option (List Nat)) : Except Error Layout :=
+  match proj with
+  | none => pure ⟨0 :: l.refs.map (· + 1), l.nums.map (· + 1), l.sets.map (· + 1)⟩
+  | some slots => do
+    let rs ← slots.mapM (fun i =>
+      if i == 0 then pure 0
+      else (l.refs[i - 1]?).elim (.error .badArgument) (fun j => pure (j + 1)))
+    pure ⟨rs, l.nums.map (· + 1), l.sets.map (· + 1)⟩
+
+def mkBodyLayout (formal : Option Ty) (inputRefs capRefs numCount setCount : Nat) : Layout :=
+  match formal with
+  | none =>
+    let rCount := inputRefs + capRefs
+    ⟨List.range rCount,
+     (List.range numCount).map (· + rCount),
+     (List.range setCount).map (· + rCount + numCount)⟩
+  | some .num =>
+    let rStart := 1
+    let rCount := inputRefs + capRefs
+    ⟨(List.range rCount).map (· + rStart),
+     0 :: (List.range numCount).map (· + rStart + rCount),
+     (List.range setCount).map (· + rStart + rCount + numCount)⟩
+  | some .set =>
+    let rStart := 1
+    let rCount := inputRefs + capRefs
+    ⟨(List.range rCount).map (· + rStart),
+     (List.range numCount).map (· + rStart + rCount),
+     0 :: (List.range setCount).map (· + rStart + rCount + numCount)⟩
+
+/-- Body layout for a `reserveBatch` callback closure:
+on invoke `env' = [.ref tok_i, .num i, .ref prev, .ref stepRef, ...outerNums, ...outerSets]`,
+matching `EmitInd.emit` row `pc + 6` (`frame = [proof (tok i), step, kont (tok (succ i))]`). -/
+def batchBodyLayout (numCount setCount : Nat) : Layout :=
+  ⟨[0, 3, 2],
+   1 :: (List.range numCount).map (· + 4),
+   (List.range setCount).map (· + 4 + numCount)⟩
+
+def lookupMeta (ms : List ClosureMeta) (serial : Nat) : Option ClosureMeta :=
+  ms.find? (·.serial == serial)
+
+/-! ### 4. Actual Empty Boot and Original Pre-First Observer -/
+
+/-- Exact empty starting state before Boot: empty directory, cursor 0, nextSerial 0,
+pointing at the Boot block `pc = rows.length + 2` with empty environment `[]`. -/
+def bootEmpty (rows : List MixedRow) : RTState :=
+  ⟨⟨[], 0, 0, false, .run (rows.length + 2) []⟩, ⟨[], [], []⟩, [], []⟩
+
+/-- Observer origin and Boot origin, matching `Z2ClosedEqReflAudit.wrapped`. -/
+def observerOrigin : Site := [900, 0]
+def bootOrigin : Site := [900, 2]
+
+/-- Execute the literal empty Boot Save: reserves the original pre-First observer closure
+at `Ref ⟨0, 0⟩` with `body = rows.length`, `arity = 1`, `captures = []`, `tag = none`,
+and enters `pc = 0` with `[.ref ⟨0, 0⟩]`. Matches `Z2ClosedEqReflAudit.exact_boot_lexical`. -/
+def stepBoot (rows : List MixedRow) (s : RTState) : Except Error RTOutcome := do
+  let obsPC := rows.length
+  let (k', r) := reserve s.kernel bootOrigin (.closure ⟨obsPC, 1, [], none⟩)
+  let m : ClosureMeta := ⟨r.serial, mkBodyLayout none 1 0 0 0⟩
+  pure (.step ⟨{ k' with focus := .run 0 [.ref r] }, ⟨[0], [], []⟩, m :: s.metas, s.transports⟩)
+
+/-! ### 5. Single-step transition over all 6 row families of `MixedRow` -/
+
+def doSave (s : RTState) (env : Env) (origin : Site)
+    (body : Nat) (formal : Option Ty) (refArity : Nat) (caps : List Nat)
+    (tag : Option Interface) (afterPC : Nat) (afterProj : Option (List Nat)) :
+    Except Error RTOutcome := do
+  let capExprs ← captureExprs s.layout caps
+  let cs ← evalAll env capExprs
+  unless activeEnv s.kernel cs do throw .badScope
+  let arity := refArity + if formal.isSome then 1 else 0
+  let (k', r) := reserve s.kernel origin (.closure ⟨body, arity, cs, tag⟩)
+  let lay' ← afterSaveLayout s.layout afterProj
+  let m : ClosureMeta :=
+    ⟨r.serial, mkBodyLayout formal refArity caps.length s.layout.nums.length s.layout.sets.length⟩
+  let env' := Value.ref r :: env
+  unless activeEnv k' env' do throw .badScope
+  pure (.step ⟨{ k' with focus := .run afterPC env' }, lay', m :: s.metas, s.transports⟩)
+
+def doCall (s : RTState) (env : Env) (calleeIdx : Nat)
+    (argOpt : Option Arg) (argIdxs : List Nat) : Except Error RTOutcome := do
+  let callee ← readRefSlot env s.layout calleeIdx
+  let pre ← match argOpt with
+    | none => pure []
+    | some a => do pure [← evalArgIn env s.layout a]
+  let ps ← argIdxs.mapM (fun i => Value.ref <$> readRefSlot env s.layout i)
+  pure (.step ⟨{ s.kernel with focus := .invoke callee (pre ++ ps) }, s.layout, s.metas, s.transports⟩)
+
+def doInvoke (rows : List MixedRow) (goal : Fm) (s : RTState)
+    (callee : Ref) (args : Env) : Except Error RTOutcome := do
+  let f ← read s.kernel callee
+  match f.value with
+  | .closure q =>
+    unless args.length = q.arity do throw .badArgument
+    let env' := args ++ q.captures
+    unless activeEnv s.kernel env' do throw .badScope
+    -- Check if we just entered the original pre-First observer at `rows.length`
+    if q.body == rows.length then
+      match callee, args with
+      | ⟨0, 0⟩, [.ref payload] =>
+        let h ← read s.kernel payload
+        let some ptag := publicInterface s.kernel h.value | throw .wrongPayload
+        let gtag : Interface := ⟨goal, [], []⟩
+        unless ptag.body.scoped ptag.depth && gtag.body.scoped gtag.depth do throw .badScope
+        if hc : interfaceCompat ptag gtag = true then
+          pure (.observed ⟨callee, f.authored, payload, h.authored, ptag, gtag, hc⟩)
+        else throw .wrongPayload
+      | _, _ => throw .outsideClosedProtocol
+    else
+      let some m := lookupMeta s.metas f.serial | throw .badEnvironment
+      pure (.step ⟨{ s.kernel with focus := .run q.body env' }, m.bodyLayout, s.metas, s.transports⟩)
+  | _ => throw .wrongPhase
+
+def doQuantHead (s : RTState) (env : Env) (origin : Site)
+    (h : Z2LexicalClosedBookEmitQuant.Head) : Except Error RTOutcome :=
+  match h with
+  | .save form _ caps body after => do
+    let tag ← portTag env s.layout form.port
+    doSave s env origin body form.formal form.inputs.length caps tag after none
+  | .call inv callee args =>
+    doCall s env callee inv.arg args
+
+def stepRow (s : RTState) (env : Env) (r : MixedRow) : Except Error RTOutcome :=
+  match r with
+  | .previous (.previous (.previous (.previous (.original cr)))) =>
+    match cr.head with
+    | .save target _ caps formal body after => do
+      let some refAr := portRefArity target | throw .badEnvironment
+      let tag ← portTag env s.layout target
+      doSave s env cr.origin.path body formal refAr caps tag after.pc (some after.slots)
+    | .call callee args => doCall s env callee none args
+    | .impossibleNe _ => throw .outsideClosedProtocol
+    | .pendingLeaf .. => throw .outsideClosedProtocol
+  | .previous (.previous (.previous (.previous (.comprehension cr)))) =>
+    match cr.head with
+    | .save target _ caps formal body after => do
+      let some refAr := portRefArity target | throw .badEnvironment
+      let tag ← portTag env s.layout target
+      doSave s env cr.origin.path body formal refAr caps tag after none
+    | .call callee arg args => doCall s env callee arg args
+    | .fresh _ body after => do
+      let nsAll ← readNums env s.layout
+      let ssAll ← readSets env s.layout
+      let ns := nsAll.take cr.scope.num
+      let ss := ssAll.take cr.scope.set
+      unless ss.all (knownName s.kernel) do throw .badScope
+      let fm := protoToFm (Z2LexicalPropositionalCompiler.value body)
+      unless fm.scoped ⟨ns.length + 1, ss.length⟩ do throw .badScope
+      let nm := Name.owned s.kernel.nextSerial
+      let (k', mref) := reserve s.kernel cr.origin.path (.marker nm ⟨cr.origin.path, fm, ns, ss⟩)
+      let env' := Value.set nm :: Value.ref mref :: env
+      unless activeEnv k' env' do throw .badScope
+      let lay' : Layout :=
+        ⟨1 :: s.layout.refs.map (· + 2),
+         (s.layout.nums.take cr.scope.num).map (· + 2),
+         0 :: (s.layout.sets.take cr.scope.set).map (· + 2)⟩
+      pure (.step ⟨{ k' with focus := .run after env' }, lay', s.metas, s.transports⟩)
+    | .pack owner n payload after => do
+      let m ← readRefSlot env s.layout owner
+      let v ← evalTmIn env s.layout n
+      let a ← readRefSlot env s.layout payload
+      let hm ← read s.kernel m
+      let ha ← read s.kernel a
+      let .marker _ rec := hm.value | throw .wrongMarker
+      let t := rec.atNum v
+      let some gotTag := publicInterface s.kernel ha.value | throw .wrongPayload
+      unless interfaceCompat gotTag t do throw .wrongPayload
+      let (k', z) := reserve s.kernel cr.origin.path (.packed m v a t)
+      let env' := Value.ref z :: env
+      unless activeEnv k' env' do throw .badScope
+      let lay' := ⟨0 :: s.layout.refs.map (· + 1), s.layout.nums.map (· + 1), s.layout.sets.map (· + 1)⟩
+      pure (.step ⟨{ k' with focus := .run after env' }, lay', s.metas, s.transports⟩)
+    | .openPack _ token _ caller _ => do
+      let tok ← readRefSlot env s.layout token
+      let cal ← readRefSlot env s.layout caller
+      -- Reuse frozen kernel's `openValue` when payload interface matches literally;
+      -- otherwise perform the exact same `viewAt`/`copyView` with `interfaceCompat`.
+      match openValue s.kernel tok cal with
+      | .ok (.step k') =>
+        -- Copy closure metadata for moved serials
+        let w := viewAt s.kernel (match read s.kernel tok with
+          | .ok e => match e.value with | .packed m _ _ _ => m.pos | _ => 0
+          | .error _ => 0)
+        let movedMetas := ((s.kernel.directory.take s.kernel.cursor).drop w.base).zipIdx w.base
+          |>.filterMap fun (e, i) =>
+            (lookupMeta s.metas e.serial).map (fun m => { m with serial := w.serialBase + i })
+        pure (.step ⟨k', s.layout, movedMetas ++ s.metas, s.transports⟩)
+      | .ok (.done _) => throw .outsideClosedProtocol
+      | .error err =>
+        -- Check if it was only an evaluated-equality transport difference in payload interface
+        unless scopeGuard s.kernel do throw err
+        let q ← read s.kernel tok
+        let .packed marker n payload tag := q.value | throw err
+        let m ← read s.kernel marker
+        let .marker _ rec := m.value | throw err
+        let got ← read s.kernel payload
+        let saved ← read s.kernel cal
+        match saved.value with
+        | .closure _ | .terminal _ => pure ()
+        | _ => throw .wrongPhase
+        unless marker.pos < tok.pos && payload.pos < tok.pos do throw .badScope
+        let some gotTag := publicInterface s.kernel got.value | throw .wrongPayload
+        unless interfaceCompat gotTag tag && tag == rec.atNum n do throw .wrongPayload
+        let w := viewAt s.kernel marker.pos
+        let k' := copyView s.kernel w tok
+        let moved := w.ref payload
+        let _ ← read k' cal
+        let _ ← read k' moved
+        let movedMetas := ((s.kernel.directory.take s.kernel.cursor).drop w.base).zipIdx w.base
+          |>.filterMap fun (e, i) =>
+            (lookupMeta s.metas e.serial).map (fun m => { m with serial := w.serialBase + i })
+        pure (.step ⟨{ k' with focus := .invoke cal [.ref moved] }, s.layout, movedMetas ++ s.metas, s.transports⟩)
+  | .previous (.previous (.previous (.logical lr))) =>
+    let allRefs := List.range lr.typed.Γ.length
+    let saveTag : Except Error (Option Interface) := do
+      let ns ← readNums env s.layout
+      let ss ← readSets env s.layout
+      match lr.typed.op with
+      | .save1 a _ _ =>
+        let fm := protoToFm (.k a)
+        pure (if fm.scoped ⟨ns.length, ss.length⟩ then some ⟨fm, ns, ss⟩ else none)
+      | .save2 a b _ _ =>
+        let fm := protoToFm (.p a b)
+        pure (if fm.scoped ⟨ns.length, ss.length⟩ then some ⟨fm, ns, ss⟩ else none)
+      | .savePick .. => pure none
+      | _ => pure none
+    match lr.typed.op with
+    | .absurd f _ => doCall s env f none []
+    | .j1 f x _ _ _ => doCall s env f none [x]
+    | .j2 f x k _ _ _ _ _ => doCall s env f none [x, k]
+    | .save1 _ body after => do
+      let tag ← saveTag
+      doSave s env lr.typed.site body none 1 allRefs tag after none
+    | .save2 _ _ body after => do
+      let tag ← saveTag
+      doSave s env lr.typed.site body none 2 allRefs tag after none
+    | .savePick _ _ caps _ body after =>
+      doSave s env lr.typed.site body none 1 caps none after none
+  | .previous (.previous (.quantified qr)) =>
+    doQuantHead s env qr.site qr.head
+  | .previous (.induction ir) =>
+    match ir.head with
+    | .ordinary h => doQuantHead s env ir.origin.path h
+    | .pairApply _ _ p fallback kBot => doCall s env p none [fallback, kBot]
+    | .batch nTm caller base step proper deliver => do
+      let count ← evalTmIn env s.layout nTm
+      let prev ← readRefSlot env s.layout caller
+      let prevEntry ← read s.kernel prev
+      match prevEntry.value with
+      | .closure _ | .terminal _ => pure ()
+      | _ => throw .wrongPhase
+      let stepRef ← readRefSlot env s.layout step
+      -- Captures for each batch callback: `[stepRef] ++ outer scalars`
+      -- Note `reserveBatch` prepends `.num i :: .ref prev :: old`
+      -- Body `proper` expects `[proof (tok i), step, kont (tok (succ i))]` with num `i` at index 0.
+      let ns ← readNums env s.layout
+      let ss ← readSets env s.layout
+      let oldScalars : Env := ns.tail.map .num ++ ss.map .set
+      let oldCaps : Env := Value.ref stepRef :: oldScalars
+      let baseSerial := s.kernel.nextSerial
+      let (k', headRef) := reserveBatch proper 1 oldCaps ir.origin.path count s.kernel prev
+      let newMetas : List ClosureMeta := (List.range count).map fun j =>
+        ⟨baseSerial + j, batchBodyLayout ns.tail.length ss.length⟩
+      let env' := Value.ref headRef :: env
+      unless activeEnv k' env' do throw .badScope
+      let lay' : Layout := ⟨0 :: s.layout.refs.map (· + 1), s.layout.nums.map (· + 1), s.layout.sets.map (· + 1)⟩
+      -- Note: for `deliver` row, `base` is at logical slot `base + 1` (since `head` was pushed at 0).
+      let _ := base
+      pure (.step ⟨{ k' with focus := .run deliver env' }, lay', newMetas ++ s.metas, s.transports⟩)
+    | .deliver _ head _ =>
+      -- In `EmitInd.emit`, `batch` had `frame = [caller, base, step]` (`base` at 1),
+      -- and `batch` pushed `head` at slot 0, so `base` is at slot 2 in `s.layout.refs`!
+      doCall s env head none [2]
+  | .arithmetic ar =>
+    match ar.head with
+    | .ordinary h => doQuantHead s env ar.origin.path h
+    | .saveEq e body after => do
+      let tag ← portTag env s.layout (.proof e.formula)
+      doSave s env ar.origin.path body none 0 [] tag after none
+    | .impossibleNe _ => throw .outsideClosedProtocol
+    | .challenge _ proofOp => doCall s env proofOp none []
+    | .compare x y eqPC nePC => do
+      -- Administrative step: evaluate x and y in live scope, branch without modifying directory/cursor
+      let vx ← evalTmIn env s.layout x
+      let vy ← evalTmIn env s.layout y
+      let targetPC := if vx == vy then eqPC else nePC
+      pure (.step ⟨{ s.kernel with focus := .run targetPC env }, s.layout, s.metas, s.transports⟩)
+    | .transport x y body valIdx calIdx => do
+      -- Explicit proof transport along evaluated numerical equality
+      let ns ← readNums env s.layout
+      let ss ← readSets env s.layout
+      let vx := evalTm ns x
+      let vy := evalTm ns y
+      unless vx == vy do throw .wrongPayload
+      let valRef ← readRefSlot env s.layout valIdx
+      let calRef ← readRefSlot env s.layout calIdx
+      let _ ← read s.kernel valRef
+      let trec : TransportRecord :=
+        ⟨ar.pc, ar.origin.path, x, y, toFm body, ns, ss, vx, vy, valRef, calRef⟩
+      pure (.step ⟨{ s.kernel with focus := .invoke calRef [.ref valRef] },
+        s.layout, s.metas, trec :: s.transports⟩)
+
+/-- Single operational step of the full accepted `Book` runtime. -/
+def step (rows : List MixedRow) (goal : Fm) (s : RTState) : Except Error RTOutcome :=
+  match s.kernel.focus with
+  | .invoke callee args => doInvoke rows goal s callee args
+  | .run pc env =>
+    if pc == rows.length + 2 then
+      stepBoot rows s
+    else
+      match rows[pc]? with
+      | none => throw .badBlock
+      | some r => stepRow s env r
+
+/-- Fuel-bounded execution for regression checks (not a substitution for the uniform proof). -/
+def runFuel (rows : List MixedRow) (goal : Fm) : Nat → RTState → Except Error (Nat × Observed)
+  | 0, _ => throw .outsideClosedProtocol
+  | fuel + 1, s => do
+    match ← step rows goal s with
+    | .observed res => pure (0, res)
+    | .step s' => do
+      let (n, res) ← runFuel rows goal fuel s'
+      pure (n + 1, res)
+
+/-- Scopedness of a `Z2LexicalPropositionalCompiler.Proto` at depth `d`. -/
+def protoScoped (d : Depth) : Z2LexicalPropositionalCompiler.Proto → Bool
+  | .bot => true
+  | .atom f => f.scopedB d
+  | .k a => protoScoped d a
+  | .p a b => protoScoped d a && protoScoped d b
+
+theorem protoScoped_value (d : Depth) (a : Formula) :
+    protoScoped d (Z2LexicalPropositionalCompiler.value a) = a.scopedB d := by
+  induction a with
+  | bot | truth | eqN _ _ | mem _ _ | all _ _ | ex _ _ => rfl
+  | neg a ih => simp [Z2LexicalPropositionalCompiler.value, protoScoped, Z2LexicalHilbertIngress.Formula.scopedB, ih]
+  | imp a b iha ihb => simp [Z2LexicalPropositionalCompiler.value, protoScoped, Z2LexicalHilbertIngress.Formula.scopedB, iha, ihb]
+  | and a b iha ihb =>
+    simp [Z2LexicalPropositionalCompiler.value, Z2LexicalPropositionalCompiler.pair,
+      protoScoped, Z2LexicalHilbertIngress.Formula.scopedB, iha, ihb]
+  | or a b iha ihb =>
+    simp [Z2LexicalPropositionalCompiler.value, Z2LexicalPropositionalCompiler.either,
+      protoScoped, Z2LexicalHilbertIngress.Formula.scopedB, iha, ihb]
+  | iff a b iha ihb =>
+    simp [Z2LexicalPropositionalCompiler.value, Z2LexicalPropositionalCompiler.pair,
+      protoScoped, Z2LexicalHilbertIngress.Formula.scopedB, iha, ihb, Bool.and_comm]
+
+theorem scoped_toFm (d : Depth) (a : Formula) : (toFm a).scoped d = a.scopedB d := by
+  induction a generalizing d with
+  | bot | truth | eqN _ _ | mem _ _ => rfl
+  | neg a ih => exact ih d
+  | imp a b iha ihb => simp [toFm, Fm.imp, Fm.scoped, Z2LexicalHilbertIngress.Formula.scopedB, iha, ihb]
+  | and a b iha ihb => simp [toFm, Fm.scoped, Z2LexicalHilbertIngress.Formula.scopedB, iha, ihb]
+  | or a b iha ihb => simp [toFm, Fm.scoped, Z2LexicalHilbertIngress.Formula.scopedB, iha, ihb]
+  | iff a b iha ihb =>
+    simp [toFm, Fm.iff, Fm.imp, Fm.scoped, Z2LexicalHilbertIngress.Formula.scopedB, iha, ihb, Bool.and_comm]
+  | all s a ih => exact ih (d.enter s)
+  | ex s a ih => exact ih (d.enter s)
+
+private theorem protoInfo_scoped (d : Depth) (p : Z2LexicalPropositionalCompiler.Proto) :
+    (protoInfo p).fm.scoped d = protoScoped d p ∧
+    (∀ fa, (protoInfo p).asNeg = some fa → fa.scoped d = protoScoped d p) ∧
+    (∀ fb, (protoInfo p).asDoubleNeg = some fb → fb.scoped d = protoScoped d p) ∧
+    (∀ fa fb, (protoInfo p).asHalfPair = some (fa, fb) → (fa.scoped d && fb.scoped d) = protoScoped d p) := by
+  induction p with
+  | bot => simp [protoInfo, protoScoped, Fm.scoped]
+  | atom f => simp [protoInfo, protoScoped, scoped_toFm]
+  | k a ih => simp [protoInfo, protoScoped, Fm.scoped, ih.1]
+  | p a b iha ihb =>
+    obtain ⟨hfa, hna, hda, hpa⟩ := iha
+    obtain ⟨hfb, hnb, hdb, hpb⟩ := ihb
+    simp only [protoInfo, protoScoped]
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · cases hb_bot : (protoInfo b).isBot
+      · simp only [Bool.false_eq_true, ↓reduceIte]
+        cases h1 : (protoInfo a).asNeg with
+        | none => simp [Fm.imp, Fm.scoped, hfa, hfb]
+        | some fa =>
+          cases h2 : (protoInfo b).asDoubleNeg with
+          | none => simp [Fm.imp, Fm.scoped, hfa, hfb]
+          | some fb => simp [Fm.scoped, hna fa h1, hdb fb h2]
+      · simp only [↓reduceIte]
+        have hb_eq : b = .bot := by
+          cases b <;> simp [protoInfo] at hb_bot; rfl
+        subst hb_eq
+        cases hp : (protoInfo a).asHalfPair with
+        | none => simp [Fm.scoped, protoScoped, hfa]
+        | some pr => simp [Fm.scoped, protoScoped, hpa pr.1 pr.2 hp]
+    · intro fa h
+      cases hb_bot : (protoInfo b).isBot
+      · simp [hb_bot] at h
+      · have hb_eq : b = .bot := by
+          cases b <;> simp [protoInfo] at hb_bot; rfl
+        subst hb_eq
+        simp only [hb_bot, ↓reduceIte, Option.some.injEq] at h
+        subst h
+        simp [protoScoped, hfa]
+    · intro fb h
+      cases hb_bot : (protoInfo b).isBot
+      · simp [hb_bot] at h
+      · have hb_eq : b = .bot := by
+          cases b <;> simp [protoInfo] at hb_bot; rfl
+        subst hb_eq
+        simp only [hb_bot, ↓reduceIte] at h
+        simp [protoScoped, hna fb h]
+    · intro fa fb h
+      cases hnb' : (protoInfo b).asNeg with
+      | none => simp [hnb'] at h
+      | some fb0 =>
+        simp only [hnb', Option.map_some, Option.some.injEq, Prod.mk.injEq] at h
+        obtain ⟨rfl, rfl⟩ := h
+        rw [hfa, hnb fb0 hnb']
+
+theorem scoped_protoToFm (d : Depth) (p : Z2LexicalPropositionalCompiler.Proto) :
+    (protoToFm p).scoped d = protoScoped d p :=
+  (protoInfo_scoped d p).1
+
+theorem toFm_subst (s : Subst) (a : Formula) : toFm (a.subst s) = (toFm a).subst s := by
+  induction a generalizing s with
+  | bot | truth | eqN _ _ | mem _ _ => rfl
+  | neg a ih => simp [Z2LexicalHilbertIngress.Formula.subst, toFm, Fm.subst, ih]
+  | imp a b iha ihb => simp [Z2LexicalHilbertIngress.Formula.subst, toFm, Fm.imp, Fm.subst, iha, ihb]
+  | and a b iha ihb => simp [Z2LexicalHilbertIngress.Formula.subst, toFm, Fm.subst, iha, ihb]
+  | or a b iha ihb => simp [Z2LexicalHilbertIngress.Formula.subst, toFm, Fm.subst, iha, ihb]
+  | iff a b iha ihb => simp [Z2LexicalHilbertIngress.Formula.subst, toFm, Fm.iff, Fm.imp, Fm.subst, iha, ihb]
+  | all t a ih => simp [Z2LexicalHilbertIngress.Formula.subst, toFm, Fm.subst, ih]
+  | ex t a ih => simp [Z2LexicalHilbertIngress.Formula.subst, toFm, Fm.subst, ih]
+
+def protoSubst (s : Subst) : Z2LexicalPropositionalCompiler.Proto → Z2LexicalPropositionalCompiler.Proto
+  | .bot => .bot
+  | .atom f => .atom (f.subst s)
+  | .k a => .k (protoSubst s a)
+  | .p a b => .p (protoSubst s a) (protoSubst s b)
+
+theorem value_subst (s : Subst) (a : Formula) :
+    Z2LexicalPropositionalCompiler.value (a.subst s) = protoSubst s (Z2LexicalPropositionalCompiler.value a) := by
+  induction a with
+  | bot | truth | eqN _ _ | mem _ _ | all _ _ | ex _ _ => rfl
+  | neg a ih => simp [Z2LexicalHilbertIngress.Formula.subst, Z2LexicalPropositionalCompiler.value, protoSubst, ih]
+  | imp a b iha ihb => simp [Z2LexicalHilbertIngress.Formula.subst, Z2LexicalPropositionalCompiler.value, protoSubst, iha, ihb]
+  | and a b iha ihb =>
+    simp [Z2LexicalHilbertIngress.Formula.subst, Z2LexicalPropositionalCompiler.value,
+      Z2LexicalPropositionalCompiler.pair, protoSubst, iha, ihb]
+  | or a b iha ihb =>
+    simp [Z2LexicalHilbertIngress.Formula.subst, Z2LexicalPropositionalCompiler.value,
+      Z2LexicalPropositionalCompiler.either, protoSubst, iha, ihb]
+  | iff a b iha ihb =>
+    simp [Z2LexicalHilbertIngress.Formula.subst, Z2LexicalPropositionalCompiler.value,
+      Z2LexicalPropositionalCompiler.pair, protoSubst, iha, ihb]
+
+private theorem protoInfo_subst (s : Subst) (p : Z2LexicalPropositionalCompiler.Proto) :
+    (protoInfo (protoSubst s p)).fm = (protoInfo p).fm.subst s ∧
+    (protoInfo (protoSubst s p)).isBot = (protoInfo p).isBot ∧
+    (protoInfo (protoSubst s p)).asNeg = (protoInfo p).asNeg.map (·.subst s) ∧
+    (protoInfo (protoSubst s p)).asDoubleNeg = (protoInfo p).asDoubleNeg.map (·.subst s) ∧
+    (protoInfo (protoSubst s p)).asHalfPair =
+      (protoInfo p).asHalfPair.map fun pr => (pr.1.subst s, pr.2.subst s) := by
+  induction p with
+  | bot => simp [protoSubst, protoInfo, Fm.subst]
+  | atom f => simp [protoSubst, protoInfo, toFm_subst]
+  | k a ih => simp [protoSubst, protoInfo, Fm.subst, ih.1]
+  | p a b iha ihb =>
+    obtain ⟨hfa, hba, hna, hda, hpa⟩ := iha
+    obtain ⟨hfb, hbb, hnb, hdb, hpb⟩ := ihb
+    simp only [protoSubst, protoInfo, hfa, hna, hpa, hfb, hbb, hnb, hdb]
+    refine ⟨?_, trivial, ?_, ?_, ?_⟩
+    · cases (protoInfo b).isBot
+      · simp only [Bool.false_eq_true, ↓reduceIte]
+        cases (protoInfo a).asNeg <;> cases (protoInfo b).asDoubleNeg <;> simp [Fm.imp, Fm.subst]
+      · simp only [↓reduceIte]
+        cases (protoInfo a).asHalfPair <;> simp [Fm.subst]
+    · cases (protoInfo b).isBot <;> simp
+    · cases (protoInfo b).isBot <;> simp
+    · cases (protoInfo b).asNeg <;> simp
+
+theorem protoToFm_protoSubst (s : Subst) (p : Z2LexicalPropositionalCompiler.Proto) :
+    protoToFm (protoSubst s p) = (protoToFm p).subst s :=
+  (protoInfo_subst s p).1
+
+theorem protoToFm_value_subst (s : Subst) (a : Formula) :
+    protoToFm (Z2LexicalPropositionalCompiler.value (a.subst s)) =
+      (protoToFm (Z2LexicalPropositionalCompiler.value a)).subst s := by
+  rw [value_subst, protoToFm_protoSubst]
+
+/-- Direct CPS resolution of a `Proto` at `(numDepth, setDepth, nums, names)`. -/
+def resolveProto (numDepth setDepth : Nat) (nums : List Nat) (names : List Name) :
+    Z2LexicalPropositionalCompiler.Proto → ResolvedFm
+  | .bot => .bot
+  | .atom f => resolveFm setDepth names (normFm numDepth nums (toFm f))
+  | .k a => .p (resolveProto numDepth setDepth nums names a) .bot
+  | .p a b => .p (resolveProto numDepth setDepth nums names a) (resolveProto numDepth setDepth nums names b)
+
+private inductive InQuoteImage : Z2LexicalPropositionalCompiler.Proto → Prop where
+  | bot : InQuoteImage .bot
+  | atom (f : Formula) : InQuoteImage (.atom f)
+  | neg {a} : InQuoteImage a → InQuoteImage (.p a .bot)
+  | pair {a b} : InQuoteImage a → InQuoteImage b → InQuoteImage (.p (.p a (.p b .bot)) .bot)
+  | either {a b} : InQuoteImage a → InQuoteImage b → InQuoteImage (.p (.p a .bot) (.p (.p b .bot) .bot))
+
+private theorem value_quote_inImage (fm : Fm) :
+    InQuoteImage (Z2LexicalPropositionalCompiler.value (Z2LexicalHilbertIngress.Formula.quote fm)) := by
+  induction fm with
+  | bot => exact .bot
+  | eqN _ _ | mem _ _ | eqS _ _ | all _ _ | ex _ _ => exact .atom _
+  | neg _ ih => exact .neg ih
+  | and _ _ iha ihb => exact .pair iha ihb
+  | or _ _ iha ihb => exact .either iha ihb
+
+theorem resolveFm_normFm_toFm_quote (numDepth setDepth : Nat) (nums : List Nat) (names : List Name) (fm : Fm) :
+    resolveFm setDepth names (normFm numDepth nums (toFm (Z2LexicalHilbertIngress.Formula.quote fm))) =
+      resolveFm setDepth names (normFm numDepth nums fm) := by
+  induction fm generalizing numDepth setDepth with
+  | bot => rfl
+  | eqN _ _ => rfl
+  | mem _ _ => rfl
+  | eqS x y =>
+    simp [Z2LexicalHilbertIngress.Formula.quote, Z2LexicalHilbertIngress.Formula.pointEq,
+      toFm, Fm.iff, Fm.imp, normFm, normTm, evalClosedUnder, resolveFm, rPair, rImp, rEither]
+  | neg a ih => simp [Z2LexicalHilbertIngress.Formula.quote, toFm, normFm, resolveFm, ih]
+  | and a b iha ihb => simp [Z2LexicalHilbertIngress.Formula.quote, toFm, normFm, resolveFm, iha, ihb]
+  | or a b iha ihb => simp [Z2LexicalHilbertIngress.Formula.quote, toFm, normFm, resolveFm, iha, ihb]
+  | all s a ih =>
+    cases s with
+    | num => exact congrArg (ResolvedFm.all .num) (ih (numDepth + 1) setDepth)
+    | set => exact congrArg (ResolvedFm.all .set) (ih numDepth (setDepth + 1))
+  | ex s a ih =>
+    cases s with
+    | num => exact congrArg (ResolvedFm.ex .num) (ih (numDepth + 1) setDepth)
+    | set => exact congrArg (ResolvedFm.ex .set) (ih numDepth (setDepth + 1))
+
+private theorem resolveProto_value_quote (numDepth setDepth : Nat) (nums : List Nat) (names : List Name) (fm : Fm) :
+    resolveProto numDepth setDepth nums names
+        (Z2LexicalPropositionalCompiler.value (Z2LexicalHilbertIngress.Formula.quote fm)) =
+      resolveFm setDepth names (normFm numDepth nums fm) := by
+  induction fm generalizing numDepth setDepth with
+  | bot => rfl
+  | eqN _ _ => rfl
+  | mem _ _ => rfl
+  | eqS x y =>
+    simp [Z2LexicalHilbertIngress.Formula.quote, Z2LexicalHilbertIngress.Formula.pointEq,
+      Z2LexicalPropositionalCompiler.value, resolveProto, toFm, Fm.iff, Fm.imp,
+      normFm, normTm, evalClosedUnder, resolveFm, rPair, rImp, rEither]
+  | neg a ih =>
+    simp [Z2LexicalHilbertIngress.Formula.quote, Z2LexicalPropositionalCompiler.value,
+      resolveProto, normFm, resolveFm, ih]
+  | and a b iha ihb =>
+    simp [Z2LexicalHilbertIngress.Formula.quote, Z2LexicalPropositionalCompiler.value,
+      Z2LexicalPropositionalCompiler.pair, resolveProto, normFm, resolveFm, rPair, iha, ihb]
+  | or a b iha ihb =>
+    simp [Z2LexicalHilbertIngress.Formula.quote, Z2LexicalPropositionalCompiler.value,
+      Z2LexicalPropositionalCompiler.either, resolveProto, normFm, resolveFm, rEither, iha, ihb]
+  | all s a _ =>
+    cases s with
+    | num => exact congrArg (ResolvedFm.all .num) (resolveFm_normFm_toFm_quote (numDepth + 1) setDepth nums names a)
+    | set => exact congrArg (ResolvedFm.all .set) (resolveFm_normFm_toFm_quote numDepth (setDepth + 1) nums names a)
+  | ex s a _ =>
+    cases s with
+    | num => exact congrArg (ResolvedFm.ex .num) (resolveFm_normFm_toFm_quote (numDepth + 1) setDepth nums names a)
+    | set => exact congrArg (ResolvedFm.ex .set) (resolveFm_normFm_toFm_quote numDepth (setDepth + 1) nums names a)
+
+theorem protoInfo_isBot (p : Z2LexicalPropositionalCompiler.Proto) :
+    (protoInfo p).isBot = true ↔ p = .bot := by
+  cases p <;> simp [protoInfo]
+
+theorem protoInfo_asNeg (p : Z2LexicalPropositionalCompiler.Proto) :
+    (protoInfo p).asNeg = match p with | .p a .bot => some (protoToFm a) | _ => none := by
+  cases p with
+  | bot | atom _ | k _ => rfl
+  | p a b =>
+    cases b <;> rfl
+
+theorem protoInfo_asDoubleNeg (p : Z2LexicalPropositionalCompiler.Proto) :
+    (protoInfo p).asDoubleNeg = match p with | .p (.p a .bot) .bot => some (protoToFm a) | _ => none := by
+  cases p with
+  | bot | atom _ | k _ => rfl
+  | p a b =>
+    cases b with
+    | bot =>
+      simp only [protoInfo, protoInfo_asNeg, ↓reduceIte]
+      cases a with
+      | p _ c => cases c <;> rfl
+      | bot | atom _ | k _ => rfl
+    | atom _ | k _ | p _ _ =>
+      simp [protoInfo]
+
+theorem protoInfo_asHalfPair (p : Z2LexicalPropositionalCompiler.Proto) :
+    (protoInfo p).asHalfPair = match p with | .p a (.p b .bot) => some (protoToFm a, protoToFm b) | _ => none := by
+  cases p with
+  | bot | atom _ | k _ => rfl
+  | p a b =>
+    simp only [protoInfo, protoInfo_asNeg]
+    cases b with
+    | p b1 b2 =>
+      cases b2 <;> rfl
+    | bot | atom _ | k _ => rfl
+
+private def protoSize : Z2LexicalPropositionalCompiler.Proto → Nat
+  | .bot => 1
+  | .atom _ => 1
+  | .k a => protoSize a + 1
+  | .p a b => protoSize a + protoSize b + 1
+
+private theorem resolveFm_normFm_protoToFm_inImage (numDepth setDepth : Nat) (nums : List Nat) (names : List Name)
+    (p : Z2LexicalPropositionalCompiler.Proto) (hp : InQuoteImage p) :
+    resolveFm setDepth names (normFm numDepth nums (protoToFm p)) =
+      resolveProto numDepth setDepth nums names p := by
+  suffices h : ∀ n (p : Z2LexicalPropositionalCompiler.Proto), protoSize p = n → InQuoteImage p →
+      resolveFm setDepth names (normFm numDepth nums (protoToFm p)) =
+        resolveProto numDepth setDepth nums names p from h (protoSize p) p rfl hp
+  intro n
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    intro p hsz hp
+    cases hp with
+    | bot => rfl
+    | atom f => rfl
+    | @neg a ha =>
+      cases hhp : (protoInfo a).asHalfPair with
+      | none =>
+        have hfm : protoToFm (.p a .bot) = .neg (protoToFm a) := by
+          simp [protoToFm, protoInfo, hhp]
+        rw [hfm]
+        simp only [normFm, resolveFm, resolveProto]
+        rw [ih (protoSize a) (by simp [protoSize] at hsz; omega) a rfl ha]
+      | some pr =>
+        rw [protoInfo_asHalfPair] at hhp
+        cases a with
+        | p x u =>
+          cases u with
+          | p y z =>
+            cases z with
+            | bot =>
+              have hxy : InQuoteImage x ∧ InQuoteImage y := by
+                cases ha with
+                | either hu hv => exact ⟨.neg hu, .neg hv⟩
+              have hfm : protoToFm (.p (.p x (.p y .bot)) .bot) = .and (protoToFm x) (protoToFm y) := by
+                simp [protoToFm, protoInfo, protoInfo_asHalfPair]
+              rw [hfm]
+              simp only [normFm, resolveFm, rPair, resolveProto]
+              rw [ih (protoSize x) (by simp [protoSize] at hsz; omega) x rfl hxy.1,
+                  ih (protoSize y) (by simp [protoSize] at hsz; omega) y rfl hxy.2]
+            | atom _ | k _ | p _ _ => simp at hhp
+          | bot | atom _ | k _ => simp at hhp
+        | bot | atom _ | k _ => simp at hhp
+    | @pair a b ha hb =>
+      have hfm : protoToFm (.p (.p a (.p b .bot)) .bot) = .and (protoToFm a) (protoToFm b) := by
+        simp [protoToFm, protoInfo, protoInfo_asHalfPair]
+      rw [hfm]
+      simp only [normFm, resolveFm, rPair, resolveProto]
+      rw [ih (protoSize a) (by simp [protoSize] at hsz; omega) a rfl ha,
+          ih (protoSize b) (by simp [protoSize] at hsz; omega) b rfl hb]
+    | @either a b ha hb =>
+      have hfm : protoToFm (.p (.p a .bot) (.p (.p b .bot) .bot)) = .or (protoToFm a) (protoToFm b) := by
+        simp [protoToFm, protoInfo, protoInfo_asNeg]
+      rw [hfm]
+      simp only [normFm, resolveFm, rEither, resolveProto]
+      rw [ih (protoSize a) (by simp [protoSize] at hsz; omega) a rfl ha,
+          ih (protoSize b) (by simp [protoSize] at hsz; omega) b rfl hb]
+
+/-- Master CPS coherence theorem: for EVERY `Z2Source.Fm`, the `Proto`-canonical
+tag `protoToFm (value (Formula.quote fm))` has the EXACT same `resolveInterface`
+as `fm` itself (covering `eqS`, De Morgan `Proto` equivalences, and all connectives). -/
+theorem resolveInterface_protoToFm_value_quote (fm : Fm) (nums : List Nat) (names : List Name) :
+    resolveInterface ⟨protoToFm (Z2LexicalPropositionalCompiler.value
+        (Z2LexicalHilbertIngress.Formula.quote fm)), nums, names⟩ =
+      resolveInterface ⟨fm, nums, names⟩ := by
+  unfold resolveInterface
+  rw [resolveFm_normFm_protoToFm_inImage 0 0 nums names _ (value_quote_inImage fm),
+      resolveProto_value_quote]
+
+/-- Reflexive-transitive execution relation of the actual `Book` runtime. -/
+inductive Steps (rows : List MixedRow) (goal : Fm) : RTState → Nat → RTState → Prop where
+  | nil {s : RTState} : Steps rows goal s 0 s
+  | cons {s1 s2 s3 : RTState} {n : Nat}
+      (h : step rows goal s1 = .ok (.step s2))
+      (rest : Steps rows goal s2 n s3) : Steps rows goal s1 (n + 1) s3
+
+/-- Finite arrival at the original pre-First observer from `s0`. -/
+def ReachesObserver (rows : List MixedRow) (goal : Fm) (s0 : RTState) : Prop :=
+  ∃ n s1 res, Steps rows goal s0 n s1 ∧ step rows goal s1 = .ok (.observed res)
+
+end Z2LexicalClosedBookRuntime
+
+
+

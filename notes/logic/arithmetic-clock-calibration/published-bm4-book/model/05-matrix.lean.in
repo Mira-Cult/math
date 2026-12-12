@@ -1,0 +1,2283 @@
+namespace Z2LexicalScope
+open Z2LexicalProofKernel
+theorem reserve_scope (s : State) (o : Site) (x : Record) (safe : directoryRefsOK s = true)
+    (hc : s.cursor ≤ s.directory.length)
+    (cap : ∀ r ∈ x.references, ∃ t, fetch s r = .ok t) :
+    directoryRefsOK (reserve s o x).1 = true := by
+  apply (directoryRefs_iff _).mpr
+  intro j e hj r hr
+  change (s.directory ++ [⟨s.nextSerial,o,x⟩])[j]? = some e at hj
+  by_cases old : j < s.directory.length
+  · rw [List.getElem?_append_left old] at hj
+    obtain ⟨t,ht⟩ := (directoryRefs_iff s).mp safe _ _ hj _ hr
+    obtain ⟨h1,h2,h3⟩ := fetch_iff.mp ht
+    refine ⟨t,fetch_iff.mpr ⟨h1,?_,h3⟩⟩
+    change (s.directory ++ [⟨s.nextSerial,o,x⟩])[r.pos]? = some t
+    rw [List.getElem?_append_left (Nat.lt_trans h1 old),h2]
+  · rw [List.getElem?_append_right (Nat.le_of_not_lt old)] at hj
+    by_cases atNew : j = s.directory.length
+    · have eq : (⟨s.nextSerial,o,x⟩ : Entry) = e := by simpa [atNew] using hj
+      subst e
+      obtain ⟨t,ht⟩ := cap r hr
+      obtain ⟨h1,h2,h3⟩ := fetch_iff.mp ht
+      have prior : r.pos < s.directory.length := Nat.lt_of_lt_of_le h1 hc
+      refine ⟨t,fetch_iff.mpr ⟨atNew.symm ▸ prior,?_,h3⟩⟩
+      change (s.directory ++ [⟨s.nextSerial,o,x⟩])[r.pos]? = some t
+      rw [List.getElem?_append_left prior,h2]
+    · have h : 0 < j-s.directory.length := by omega
+      have impossible : ([⟨s.nextSerial,o,x⟩] : List Entry)[j-s.directory.length]? = none := by
+        apply List.getElem?_eq_none
+        exact h
+      rw [impossible] at hj
+      cases hj
+
+theorem batch_scope (body : BlockId) (ar : Nat) (cap : Env) (o : Site)
+    (n : Nat) (s : State) (prev : Ref) (safe : directoryRefsOK s = true)
+    (hc : s.cursor ≤ s.directory.length)
+    (other : ∀ r ∈ cap.filterMap (fun | .ref r => some r | _ => none),
+      ∃ e, fetch s r = .ok e)
+    (hprev : ∃ t, fetch s prev = .ok t) :
+    scopeGuard (reserveBatch body ar cap o n s prev).1 = true := by
+  induction n generalizing s prev with
+  | zero => simp [reserveBatch,scopeGuard,show directoryRefsOK {s with cursor := s.directory.length} = true from safe]
+  | succ n ih =>
+      let q := Record.closure ⟨body,ar,.num n :: .ref prev :: cap,none⟩
+      let st := reserve s (o++[n]) q
+      have allowed : ∀ r ∈ q.references, ∃ e, fetch s r = .ok e := by
+        intro r hr
+        have hrr : r ∈ prev :: (cap.filterMap (fun | .ref r => some r | _ => none)) := hr
+        rcases List.mem_cons.mp hrr with rfl|use
+        · exact hprev
+        · exact other r use
+      have exactNew : ∃ t, fetch st.1 st.2 = .ok t :=
+        ⟨_,Z2LexicalCPS.reserve_exact _ _ _⟩
+      have oldStill : ∀ r ∈ cap.filterMap (fun | .ref r => some r | _ => none),
+          ∃ z, fetch st.1 r = .ok z := by
+        intro r hr
+        obtain ⟨z,hz⟩ := other r hr
+        exact ⟨z,read_after_reserve hc hz⟩
+      have reach := ih st.1 st.2 (reserve_scope s _ q safe hc allowed)
+        (by change s.directory.length+1 ≤ (s.directory ++ [(⟨s.nextSerial,o++[n],q⟩ : Entry)]).length; simp)
+        oldStill exactNew
+      exact reach
+
+end Z2LexicalScope
+set_option maxRecDepth 5000
+set_option maxHeartbeats 4000000
+/-! Local, arithmetic-only BM4 geometry for a lexical proof shadow.
+It verifies finite exact expansion paths and deterministic route witnesses.
+It does not implement logical state, prove BM4 well-founded, or claim that
+every rectangular matrix is reachable from a seed. -/
+
+namespace Z2LexicalBM4Shadow
+
+abbrev Matrix := List (List Nat)
+
+def entry (a : Matrix) (col row : Nat) : Option Nat :=
+  a[col]?.bind fun xs => xs[row]?
+
+def digit (a : Matrix) (col row : Nat) : Nat := (entry a col row).getD 0
+
+def greatestBelow (p : Nat → Bool) : Nat → Option Nat
+  | 0 => none
+  | n+1 => if p n then some n else greatestBelow p n
+
+def ancestors (p : Nat → Option Nat) (x : Nat) : Nat → List Nat
+  | 0 => []
+  | n+1 =>
+    match p x with
+    | none => []
+    | some y => y :: ancestors p y n
+
+def entryLt (a : Matrix) (k i z : Nat) : Bool :=
+  match entry a i k, entry a z k with
+  | some x, some y => decide (x < y)
+  | _, _ => false
+
+def parent (a : Matrix) : Nat → Nat → Option Nat
+  | 0, z => if z < a.length then greatestBelow (fun i => entryLt a 0 i z) z else none
+  | k+1, z =>
+    if z < a.length then
+      let xs := ancestors (parent a k) z z
+      greatestBelow (fun i => xs.contains i && entryLt a (k+1) i z) z
+    else none
+
+def ancestor (a : Matrix) (k i z : Nat) : Bool :=
+  (ancestors (parent a k) z z).contains i
+
+def rectangular : Matrix → Bool
+  | [] => true
+  | a::as => as.all fun b => b.length == a.length
+
+def supportHeight (xs : List Nat) : Nat :=
+  (xs.zipIdx).foldl (fun h (x,k) => if x == 0 then h else k+1) 0
+
+def trim (a : Matrix) : Matrix :=
+  let h := a.foldl (fun acc col => max acc (supportHeight col)) 0
+  a.map (·.take h)
+
+def validMatrix (a : Matrix) : Bool := rectangular a && decide (trim a = a)
+
+def seed (height : Nat) : Matrix := [List.replicate height 0, List.replicate height 1]
+
+structure Pivot where
+  row : Nat
+  binder : Nat
+  deriving DecidableEq, Repr
+
+def topAt (a : Matrix) (z : Nat) : Option Pivot := do
+  let col ← a[z]?
+  let row ← greatestBelow (fun k => (parent a k z).isSome) col.length
+  let binder ← parent a row z
+  pure ⟨row,binder⟩
+
+def block (xs : List α) (b z : Nat) : List α :=
+  (xs.drop b).take (z-b)
+
+def expand (a : Matrix) (n : Nat) : Matrix :=
+  let z := a.length-1
+  match topAt a z with
+  | none => trim (a.take z)
+  | some p =>
+    let old := block a p.binder z
+    let copies := (List.range (n+1)).flatMap fun j =>
+      old.zipIdx.map fun (col,t) =>
+        col.zipIdx.map fun (x,k) =>
+          if k < p.row && (t == 0 || ancestor a k p.binder (p.binder+t)) then
+            x + j * (digit a z k - digit a p.binder k)
+          else x
+    trim (a.take p.binder ++ copies)
+
+def expandLabels (a : Matrix) (xs : List Nat) (n : Nat) : List Nat :=
+  let z := a.length-1
+  match topAt a z with
+  | none => xs.take z
+  | some p =>
+    xs.take p.binder ++ (List.replicate (n+1) (block xs p.binder z)).flatten
+
+/-- Replays only strict literal expansion steps at normalized endpoints. -/
+def replay (a : Matrix) : List Nat → Option Matrix
+  | [] => if validMatrix a then some a else none
+  | n::ns =>
+    let b := expand a n
+    if validMatrix a && decide (a ≠ b) then replay b ns else none
+
+inductive Path : Matrix → List Nat → Matrix → Prop
+  | nil (ok : validMatrix a = true) : Path a [] a
+  | step (ok : validMatrix a = true) (change : a ≠ expand a n)
+      (tail : Path (expand a n) ns b) : Path a (n::ns) b
+
+theorem replay_sound {a b : Matrix} {word : List Nat}
+    (h : replay a word = some b) : Path a word b := by
+  induction word generalizing a b with
+  | nil =>
+    by_cases ok : validMatrix a = true
+    · have eq : a = b := Option.some.inj (by simpa [replay,ok] using h)
+      subst b
+      exact .nil ok
+    · simp [replay,ok] at h
+  | cons n rest ih =>
+    simp [replay] at h
+    exact .step h.1.1 h.1.2 (ih h.2)
+
+theorem replay_complete (p : Path a word b) : replay a word = some b := by
+  induction p with
+  | nil ok => simp [replay, ok]
+  | step ok change _ ih => simp [replay,ok,change,ih]
+
+theorem Path.append (p : Path a first b) (q : Path b second c) :
+    Path a (first ++ second) c := by
+  induction p with
+  | nil _ => exact q
+  | step ok change _ ih => exact .step ok change (ih q)
+
+/-- Numeric admission from a designated seed. Rectangular shape alone is
+not such an admission. Consecutive certificate paths extend this witness. -/
+def FromSeed (height : Nat) (a : Matrix) : Prop :=
+  ∃ word, Path (seed height) word a
+
+theorem FromSeed.extend (h : FromSeed height a) (p : Path a word b) :
+    FromSeed height b := by
+  obtain ⟨prior,r⟩ := h
+  exact ⟨prior ++ word, r.append p⟩
+
+structure Snap where
+  matrix : Matrix
+  active : Nat
+  labels : List Nat
+  deriving DecidableEq, Repr
+
+def Snap.valid (s : Snap) : Bool :=
+  validMatrix s.matrix && decide (s.active < s.matrix.length) &&
+    decide (s.labels.length = s.matrix.length)
+
+def Snap.prepare (s : Snap) : Snap :=
+  ⟨trim (s.matrix.take (s.active+1)),s.active,s.labels.take (s.active+1)⟩
+
+def Snap.trimWord (s : Snap) : List Nat :=
+  List.replicate (s.matrix.length-(s.active+1)) 0
+
+def Snap.expandAt (s : Snap) (n focus : Nat) : Snap :=
+  ⟨expand s.matrix n,focus,expandLabels s.matrix s.labels n⟩
+
+def require (b : Bool) : Option Unit := if b then some () else none
+
+/-- Row alphabets use the original active prefix and are fixed for one
+exposure.  The rank below counts smaller elements, independently of the
+order in which eraseDups listed the distinct alphabet digits. -/
+def alphabets (s : Snap) (row : Nat) : List (Nat × List Nat) :=
+  ((List.range ((s.matrix.head?).map List.length |>.getD 0)).drop row).map fun k =>
+    (k, (((List.range (s.active+1)).map fun i => digit s.matrix i k)).eraseDups)
+
+def covered (alpha : List (Nat × List Nat)) (s : Snap) : Bool :=
+  alpha.all fun (k,ds) => ds.contains (digit s.matrix s.active k)
+
+def index (alpha : List (Nat × List Nat)) (s : Snap) : Nat :=
+  alpha.foldl (fun acc (k,ds) =>
+    acc * ds.length + ds.countP (· < digit s.matrix s.active k)) 0
+
+structure Exposure where
+  ready : Snap
+  word : List Nat
+  peels : Nat
+  deriving DecidableEq, Repr
+
+private def peelLoop (row binder : Nat) (alpha : List (Nat × List Nat)) :
+    Nat → Snap → List Nat → Nat → Option Exposure
+  | fuel, s, word, peels => do
+    require (s.valid && covered alpha s && ancestor s.matrix row binder s.active)
+    let p ← topAt s.matrix s.active
+    if p = ⟨row,binder⟩ then
+      pure ⟨s,word,peels⟩
+    else
+      match fuel with
+      | 0 => none
+      | fuel'+1 =>
+        let t := s.expandAt 2 s.active
+        let u := t.prepare
+        require (t.valid && u.valid && decide (s.matrix ≠ t.matrix) &&
+          covered alpha u && decide (index alpha u < index alpha s))
+        peelLoop row binder alpha fuel' u (word ++ (2 :: t.trimWord)) (peels+1)
+
+private theorem dropRequire {b : Bool} {f : Unit → Option α} {x : α}
+    (ok : (require b).bind f = some x) : f () = some x := by
+  cases b <;> simp [require] at ok
+  exact ok
+
+private theorem peelLoop_budget (row binder : Nat) (alpha : List (Nat × List Nat))
+    (fuel : Nat) (s : Snap) (word : List Nat) (used : Nat) (e : Exposure)
+    (ok : peelLoop row binder alpha fuel s word used = some e) :
+    e.peels ≤ used+fuel := by
+  induction fuel generalizing s word used with
+  | zero =>
+    unfold peelLoop at ok
+    have h := dropRequire ok
+    cases hp : topAt s.matrix s.active with
+    | none => simp [hp] at h
+    | some p =>
+      by_cases hit : p = ⟨row,binder⟩
+      · simp [hp,hit] at h
+        subst e
+        exact Nat.le_refl _
+      · simp [hp,hit] at h
+  | succ n ih =>
+    unfold peelLoop at ok
+    have h := dropRequire ok
+    cases hp : topAt s.matrix s.active with
+    | none => simp [hp] at h
+    | some p =>
+      by_cases hit : p = ⟨row,binder⟩
+      · simp [hp,hit] at h
+        subst e
+        change used ≤ used+(n+1)
+        omega
+      · simp [hp,hit] at h
+        have next := dropRequire h
+        have bound := ih _ _ _ next
+        omega
+
+def expose (s : Snap) (row binder : Nat) : Option Exposure := do
+  require s.valid
+  let t := s.prepare
+  let alpha := alphabets t row
+  peelLoop row binder alpha (index alpha t) t s.trimWord 0
+
+theorem expose_budget {s : Snap} {row binder : Nat} {e : Exposure}
+    (ok : expose s row binder = some e) :
+    e.peels ≤ index (alphabets s.prepare row) s.prepare := by
+  unfold expose at ok
+  have h := peelLoop_budget row binder (alphabets s.prepare row) _
+    s.prepare s.trimWord 0 e (dropRequire ok)
+  simpa using h
+
+structure Move where
+  oldActive : Nat
+  pivot : Nat
+  token : Nat
+  deriving DecidableEq, Repr
+
+def Move.delta (m : Move) : Nat := m.oldActive - m.pivot
+
+def Move.copyCol (m : Move) (i : Nat) : Nat :=
+  if i < m.pivot then i else i + m.delta
+
+theorem Move.copyCol_strict (m : Move) {i j : Nat} (h : i < j) :
+    m.copyCol i < m.copyCol j := by
+  unfold Move.copyCol
+  split <;> split <;> omega
+
+def Move.newActive (m : Move) : Nat := m.copyCol m.token
+
+/-- Keep the original prefix, then copy exactly the bad block from the old
+prefix. Declarations above the *new* cursor remain if in that copied block.
+Mapping of actual recipe captures is given explicitly, not silently omitted. -/
+def Move.copyDirectory (m : Move) (rename : (Nat → Nat) → α → α)
+    (xs : List (Nat × α)) : List (Nat × α) :=
+  let old := xs.filter (fun x => x.1 < m.oldActive)
+  let copied := old.filterMap fun (i,a) =>
+    if m.pivot ≤ i then some (m.copyCol i, rename m.copyCol a) else none
+  old ++ copied
+
+/-- Caller supplies its finite full declaration bound, not just live slots. -/
+def directoryValid (xs : List (Nat × α)) (lim : Nat) : Bool :=
+  decide ((xs.map Prod.fst).Nodup) && xs.all (fun (i,_) => i < lim)
+
+def Move.copyDirectoryChecked (m : Move) (rename : (Nat → Nat) → α → α)
+    (xs : List (Nat × α)) (lim : Nat) : Option (List (Nat × α)) := do
+  require (directoryValid xs lim &&
+    decide (m.pivot < m.token ∧ m.token < m.oldActive))
+  let ys := m.copyDirectory rename xs
+  require (directoryValid ys (m.oldActive+m.delta))
+  pure ys
+
+inductive Op where
+  | call (row binder grade : Nat)
+  | reserve (row binder count floor directoryLimit : Nat)
+  | unpack (row marker token grade : Nat)
+  | install (row binder address : Nat)
+  deriving DecidableEq, Repr
+
+structure Cert where
+  after : Snap
+  word : List Nat
+  peels : Nat
+  reserved : List Nat
+  move : Option Move
+  deriving DecidableEq, Repr
+
+def build (s : Snap) : Op → Option Cert
+  | .call row b grade => do
+    let e ← expose s row b
+    let n := grade+2
+    let w := e.ready.expandAt n e.ready.active
+    require w.valid
+    pure ⟨w,e.word ++ [n],e.peels,[],none⟩
+  | .reserve row b count floor limit => do
+    let e ← expose s row b
+    let z := e.ready.active
+    let off := max floor limit
+    let n := off+2*count+2
+    let step := z-b
+    let slots := (List.range count).map (fun j => z+(off+j)*step)
+    let w := e.ready.expandAt n (z+(off+count)*step)
+    require (w.valid && slots.all (fun i => z ≤ i && floor ≤ i && limit ≤ i && i < w.active))
+    pure ⟨w,e.word ++ [n],e.peels,slots,none⟩
+  | .unpack row b u grade => do
+    require (s.valid && ancestor s.matrix row b u && decide (u < s.active))
+    let e ← expose s row b
+    let m := Move.mk e.ready.active b u
+    let n := grade+3
+    let w := e.ready.expandAt n m.newActive
+    require w.valid
+    pure ⟨w,e.word ++ [n],e.peels,[],some m⟩
+  | .install row binder address => do
+    require (s.valid && ancestor s.matrix row binder s.active &&
+      decide (s.active+1 < s.matrix.length))
+    let t := s.expandAt 0 s.active
+    let w := {t with labels := t.labels.set binder address}
+    require w.valid
+    pure ⟨w,[0],0,[],none⟩
+
+def rows (a : Matrix) : Nat := (a.head?.map List.length).getD 0
+
+def keptPrefix (old after : Snap) : Bool :=
+  (List.range old.active).all fun i =>
+    decide (old.labels[i]? = after.labels[i]?) &&
+      (List.range (max (rows old.matrix) (rows after.matrix))).all fun k =>
+        decide (parent old.matrix k i = parent after.matrix k i)
+
+def incomingBelow (old after : Snap) (row dst : Nat) : Bool :=
+  (List.range (min row (rows old.matrix))).all fun k =>
+    (ancestors (parent old.matrix k) old.active old.active).all fun i =>
+      ancestor after.matrix k i dst
+
+def capturedAt (old after : Snap) (binder dst : Nat) : Bool :=
+  (List.range (rows old.matrix)).all fun k =>
+    (ancestors (parent old.matrix k) binder binder).all fun i =>
+      ancestor after.matrix k i dst
+
+def validChain (s : Snap) (row tip : Nat) (xs : List Nat) : Bool :=
+  xs.all (fun i => ancestor s.matrix row i tip) &&
+    xs.zipIdx.all (fun (i,k) =>
+      (xs.drop (k+1)).all fun j => ancestor s.matrix row i j)
+
+/-- Verify actual saved marks after a reserve.  The old active chain and
+its selected last ancestor are caller data; geometry does not invent them. -/
+def reserveFuelOK (old : Snap) (row binder : Nat) (chain : List Nat) (c : Cert) : Bool :=
+  decide (chain.getLast? = some binder) && validChain old row old.active chain &&
+    (c.after.active :: c.reserved).all (fun tip =>
+      validChain c.after row tip chain.dropLast)
+
+def relocatedPrefix (m : Move) (old after : Snap) : Bool :=
+  (List.range old.active).all fun j =>
+    decide (old.labels[j]? = after.labels[m.copyCol j]?) &&
+      (List.range (rows old.matrix)).all fun k =>
+        (ancestors (parent old.matrix k) j j).all fun i =>
+          ancestor after.matrix k (m.copyCol i) (m.copyCol j)
+
+def installKeeps (old after : Snap) (binder address : Nat) : Bool :=
+  decide (after.active = old.active) &&
+    decide (after.matrix.length+1 = old.matrix.length) &&
+    decide (after.labels[binder]? = some address) &&
+    (List.range (old.active+1)).all fun j =>
+      (decide (j = binder) || decide (old.labels[j]? = after.labels[j]?)) &&
+      (List.range (max (rows old.matrix) (rows after.matrix))).all fun k =>
+        decide (parent old.matrix k j = parent after.matrix k j)
+
+def fitsOp (s : Snap) (c : Cert) : Op → Bool
+  | .call row b _ =>
+      decide (c.after.active = s.active) && keptPrefix s c.after &&
+        incomingBelow s c.after row c.after.active &&
+        capturedAt s c.after b c.after.active
+  | .reserve row b count _ _ =>
+      keptPrefix s c.after && decide (s.active ≤ c.after.active) &&
+        decide (c.reserved.length = count) &&
+        (c.after.active :: c.reserved).all (fun tip =>
+          incomingBelow s c.after row tip && capturedAt s c.after b tip) &&
+        c.reserved.zipIdx.all (fun (i,k) =>
+          (c.after.active :: c.reserved.drop (k+1)).all fun j =>
+            (List.range row).all fun r => ancestor c.after.matrix r i j)
+  | .unpack row marker token _ =>
+    match c.move with
+    | none => false
+    | some m => decide (m = ⟨s.active,marker,token⟩) &&
+        decide (m.newActive = c.after.active) && keptPrefix s c.after &&
+        incomingBelow s c.after row c.after.active && relocatedPrefix m s c.after
+  | .install _ b addr => installKeeps s c.after b addr
+
+/-- Check *both* route/metadata identity and the separate strict raw path.
+An old proof kernel still has to authenticate the operands and source roles
+supplied to Op; this module accepts no typed proof or release authority. -/
+def check (s : Snap) (op : Op) (c : Cert) : Bool :=
+  decide (build s op = some c) &&
+    (decide (replay s.matrix c.word = some c.after.matrix) &&
+      (!c.word.isEmpty && fitsOp s c op))
+
+structure Accepted (s : Snap) (op : Op) (c : Cert) : Prop where
+  route : build s op = some c
+  path : Path s.matrix c.word c.after.matrix
+  nonempty : c.word.isEmpty = false
+  transport : fitsOp s c op = true
+
+theorem check_sound {s : Snap} {op : Op} {c : Cert} (h : check s op c = true) :
+    Accepted s op c := by
+  have outer := Bool.and_eq_true_iff.mp h
+  have inner := Bool.and_eq_true_iff.mp outer.2
+  have geom := Bool.and_eq_true_iff.mp inner.2
+  have ne : c.word.isEmpty = false := by
+    have ok := geom.1
+    cases hword : c.word.isEmpty <;> simp_all
+  exact ⟨of_decide_eq_true outer.1, replay_sound (of_decide_eq_true inner.1), ne, geom.2⟩
+
+
+theorem check_complete {s : Snap} {op : Op} {c : Cert} (h : Accepted s op c) :
+    check s op c = true := by
+  simp [check,h.route,replay_complete h.path,h.nonempty,h.transport]
+
+theorem Accepted.fromSeed (h : Accepted s op c) (start : FromSeed height s.matrix) :
+    FromSeed height c.after.matrix := start.extend h.path
+
+def certify (s : Snap) (op : Op) : Option {c : Cert // Accepted s op c} := do
+  let c ← build s op
+  if h : check s op c = true then
+    pure ⟨c, check_sound h⟩
+  else none
+
+end Z2LexicalBM4Shadow
+
+
+namespace Z2LexicalBM4ShadowTotal
+open Z2LexicalBM4Shadow
+
+theorem greatestBelow_spec {p : Nat → Bool} {n i : Nat}
+    (h : greatestBelow p n = some i) :
+    i < n ∧ p i = true ∧ ∀ j, j < n → p j = true → j ≤ i := by
+  induction n with
+  | zero => simp [greatestBelow] at h
+  | succ n ih =>
+    by_cases hn : p n = true
+    · simp [greatestBelow, hn] at h
+      subst i
+      exact ⟨Nat.lt_succ_self n, hn, fun j hj _ => Nat.le_of_lt_succ hj⟩
+    · simp [greatestBelow, hn] at h
+      obtain ⟨hi, hp, hmax⟩ := ih h
+      refine ⟨by omega, hp, ?_⟩
+      intro j hj hj'
+      have jn : j < n := by
+        by_cases he : j = n
+        · subst j; contradiction
+        · omega
+      exact hmax j jn hj'
+
+theorem greatestBelow_exists {p : Nat → Bool} {n j : Nat}
+    (hj : j < n) (hp : p j = true) : ∃ i, greatestBelow p n = some i := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    by_cases hn : p n = true
+    · exact ⟨n, by simp [greatestBelow, hn]⟩
+    · have hj' : j < n := by
+        by_cases h : j = n
+        · subst j; contradiction
+        · omega
+      obtain ⟨i, hi⟩ := ih hj'
+      exact ⟨i, by simp [greatestBelow, hn, hi]⟩
+
+theorem ancestors_head_exists {p : Nat → Option Nat} {z i fuel : Nat}
+    (h : i ∈ ancestors p z fuel) : ∃ y, p z = some y := by
+  cases fuel with
+  | zero => simp [ancestors] at h
+  | succ f =>
+    cases he : p z with
+    | none => simp [ancestors, he] at h
+    | some y => exact ⟨y, rfl⟩
+
+theorem entryLt_digit {a : Matrix} {k i z : Nat} (h : entryLt a k i z = true) :
+    digit a i k < digit a z k := by
+  cases hi : entry a i k <;> cases hz : entry a z k <;>
+    simp_all [entryLt, digit]
+
+theorem parent_spec {a : Matrix} {r z i : Nat} (h : parent a r z = some i) :
+    i < z ∧ entryLt a r i z = true := by
+  cases r with
+  | zero =>
+    by_cases hz : z < a.length
+    · simp [parent, hz] at h
+      exact ⟨(greatestBelow_spec h).1, (greatestBelow_spec h).2.1⟩
+    · simp [parent, hz] at h
+  | succ r =>
+    by_cases hz : z < a.length
+    · simp [parent, hz] at h
+      obtain ⟨hi, hp, _⟩ := greatestBelow_spec h
+      exact ⟨hi, (Bool.and_eq_true_iff.mp hp).2⟩
+    · simp [parent, hz] at h
+
+theorem parent_gap {a : Matrix} {r z i : Nat} (h : parent a r z = some i) :
+    i < z ∧ digit a i r < digit a z r :=
+  ⟨(parent_spec h).1, entryLt_digit (parent_spec h).2⟩
+
+theorem ancestor_gap {a : Matrix} {r z i : Nat}
+    (h : ancestor a r i z = true) :
+    i < z ∧ digit a i r < digit a z r := by
+  have aux : ∀ n z, i ∈ ancestors (parent a r) z n →
+      i < z ∧ digit a i r < digit a z r := by
+    intro n
+    induction n with
+    | zero => simp [ancestors]
+    | succ n ih =>
+      intro z hz
+      cases hp : parent a r z with
+      | none => simp [ancestors, hp] at hz
+      | some p =>
+        simp only [ancestors, hp, List.mem_cons] at hz
+        have hp' := parent_gap hp
+        rcases hz with he | rest
+        · subst p; exact hp'
+        · have hi := ih p rest
+          exact ⟨Nat.lt_trans hi.1 hp'.1, Nat.lt_trans hi.2 hp'.2⟩
+  exact aux z z (List.contains_iff_mem.mp h)
+
+theorem parent_row_exists {a : Matrix} {r z i : Nat}
+    (h : parent a r z = some i) : ∃ col val,
+    a[z]? = some col ∧ col[r]? = some val := by
+  have hlt := (parent_spec h).2
+  cases hv : entry a z r with
+  | none =>
+    cases he : entry a i r <;> simp [entryLt, he, hv] at hlt
+  | some val =>
+    cases hc : a[z]? with
+    | none => simp [entry, hc] at hv
+    | some col => exact ⟨col, val, rfl, by simpa [entry, hc] using hv⟩
+
+theorem topAt_of_ancestor {a : Matrix} {row binder z : Nat}
+    (h : ancestor a row binder z = true) :
+    ∃ p, topAt a z = some p ∧ row ≤ p.row ∧ p.binder < z := by
+  obtain ⟨i, hi⟩ := ancestors_head_exists (List.contains_iff_mem.mp h)
+  obtain ⟨col, val, hc, hcell⟩ := parent_row_exists hi
+  obtain ⟨hrow, _⟩ := List.getElem?_eq_some_iff.mp hcell
+  have hs : (parent a row z).isSome = true := by simp [hi]
+  obtain ⟨r, hr⟩ := greatestBelow_exists (p := fun k => (parent a k z).isSome) hrow hs
+  obtain ⟨_, hsome, hmax⟩ := greatestBelow_spec hr
+  obtain ⟨b, hb⟩ := Option.isSome_iff_exists.mp hsome
+  exact ⟨⟨r,b⟩, by simp [topAt, hc, hr, hb], hmax row hrow hs, (parent_spec hb).1⟩
+
+theorem countBelow_mono {x y : Nat} (h : x ≤ y) (ds : List Nat) :
+    ds.countP (· < x) ≤ ds.countP (· < y) := by
+  induction ds with
+  | nil => simp
+  | cons d ds ih =>
+    simp only [List.countP_cons, decide_eq_true_eq]
+    by_cases hdx : d < x
+    · have hdy : d < y := Nat.lt_of_lt_of_le hdx h
+      simp [hdx,hdy]; omega
+    · simp [hdx]; omega
+
+theorem countBelow_strict {x y : Nat} {ds : List Nat}
+    (m : x ∈ ds) (lt : x < y) :
+    ds.countP (· < x) < ds.countP (· < y) := by
+  induction ds with
+  | nil => simp at m
+  | cons d ds ih =>
+    simp only [List.countP_cons, decide_eq_true_eq]
+    rcases List.mem_cons.mp m with he | mem
+    · subst d
+      have mono := countBelow_mono (Nat.le_of_lt lt) ds
+      simp [lt]; omega
+    · have rest := ih mem
+      by_cases hdx : d < x
+      · have hdy : d < y := Nat.lt_trans hdx lt
+        simp [hdx,hdy]; omega
+      · simp [hdx]; omega
+
+theorem countBelow_lt {x : Nat} {ds : List Nat} (m : x ∈ ds) :
+    ds.countP (· < x) < ds.length := by
+  have hw := countBelow_strict m (Nat.lt_succ_self x)
+  have bound : ds.countP (· < x.succ) ≤ ds.length := List.countP_le_length
+  omega
+
+def advance (s : Snap) (acc : Nat) (f : Nat × List Nat) : Nat :=
+  acc * f.2.length + f.2.countP (· < digit s.matrix s.active f.1)
+
+theorem advance_lt {t s : Snap} {x y : Nat} (h : x < y)
+    {k : Nat} {ds : List Nat} (m : digit t.matrix t.active k ∈ ds) :
+    advance t x (k,ds) < advance s y (k,ds) := by
+  have small := countBelow_lt m
+  have prod := Nat.mul_le_mul_right ds.length (Nat.succ_le_of_lt h)
+  rw [Nat.succ_mul] at prod
+  unfold advance
+  dsimp
+  omega
+
+/-- Strict lexicographic comparison for covered finite alphabets. The
+list order is the significance order, not reverse matrix rows. -/
+inductive DigitLex (t s : Snap) : List (Nat × List Nat) → Prop
+  | first {k ds rest} :
+      digit t.matrix t.active k < digit s.matrix s.active k →
+      DigitLex t s ((k,ds)::rest)
+  | tie {k ds rest} :
+      digit t.matrix t.active k = digit s.matrix s.active k →
+      DigitLex t s rest → DigitLex t s ((k,ds)::rest)
+
+theorem fold_advance_lt {t s : Snap} {x y : Nat} (h : x < y)
+    {alpha : List (Nat × List Nat)} (m : covered alpha t = true) :
+    alpha.foldl (advance t) x < alpha.foldl (advance s) y := by
+  induction alpha generalizing x y with
+  | nil => simpa using h
+  | cons a as ih =>
+    rcases a with ⟨k,ds⟩
+    simp only [covered, List.all_cons, Bool.and_eq_true_iff] at m
+    simp only [List.foldl_cons]
+    exact ih (advance_lt h (List.contains_iff_mem.mp m.1)) m.2
+
+theorem index_lt_of_digitLex {t s : Snap} {alpha : List (Nat × List Nat)}
+    (rel : DigitLex t s alpha) (m : covered alpha t = true) :
+    index alpha t < index alpha s := by
+  have aux : ∀ x, alpha.foldl (advance t) x < alpha.foldl (advance s) x := by
+    induction rel with
+    | first h =>
+      intro x
+      simp only [covered, List.all_cons, Bool.and_eq_true_iff] at m
+      simp only [List.foldl_cons]
+      have step := countBelow_strict (List.contains_iff_mem.mp m.1) h
+      exact fold_advance_lt (by unfold advance; dsimp; omega) m.2
+    | @tie k ds rest e _ ih =>
+      intro x
+      simp only [covered, List.all_cons, Bool.and_eq_true_iff] at m
+      simp only [List.foldl_cons]
+      have eq : advance t x (k,ds) = advance s x (k,ds) := by
+        unfold advance
+        dsimp
+        rw [e]
+      rw [eq]
+      exact ih m.2 _
+  exact aux 0
+
+
+private theorem mem_dedup {x : Nat} (xs : List Nat) :
+    x ∈ xs.eraseDups ↔ x ∈ xs := by
+  cases xs with
+  | nil => simp
+  | cons y ys =>
+    rw [List.eraseDups_cons, List.mem_cons, List.mem_cons,
+      mem_dedup (ys.filter (fun b => !b == y)), List.mem_filter]
+    by_cases e : x = y
+    · simp [e]
+    · simp [e]
+termination_by xs.length
+decreasing_by
+  simp_wf
+  exact Nat.lt_succ_of_le (List.length_filter_le _ _)
+
+theorem initial_alphabet_covered (s : Snap) (row : Nat) :
+    covered (alphabets s row) s = true := by
+  simp only [covered, alphabets, List.all_map, List.all_eq_true]
+  intro k _
+  exact List.contains_iff_mem.mpr ((mem_dedup _).mpr
+    (List.mem_map.mpr ⟨s.active, by simp, rfl⟩))
+
+/-- The static set of digits available at each row is all that is needed
+for the bound. Digits need not be monotone above the pivot row. -/
+theorem covered_of_old_digits {s t : Snap} {row : Nat}
+    (uses : ∀ k, (∃ i, i ≤ s.active ∧ digit t.matrix t.active k = digit s.matrix i k)) :
+    covered (alphabets s row) t = true := by
+  simp only [covered, alphabets, List.all_map, List.all_eq_true]
+  intro k _
+  obtain ⟨i, hi, value⟩ := uses k
+  exact List.contains_iff_mem.mpr ((mem_dedup _).mpr
+    (List.mem_map.mpr ⟨i, by simpa using (Nat.lt_succ_of_le hi), value.symm⟩))
+
+theorem digitLex_of_pivot {s t : Snap} {alpha : List (Nat × List Nat)} {q : Nat}
+    (ties : ∀ k, k < q → digit t.matrix t.active k = digit s.matrix s.active k)
+    (pivot : digit t.matrix t.active q < digit s.matrix s.active q)
+    (ordered : alpha.Pairwise (fun a b => a.1 < b.1))
+    (present : ∃ ds, (q,ds) ∈ alpha) : DigitLex t s alpha := by
+  induction alpha with
+  | nil => simp at present
+  | cons x xs ih =>
+    obtain ⟨r, rs⟩ := x
+    obtain ⟨ds, m⟩ := present
+    rw [List.mem_cons] at m
+    rcases m with he | mem
+    · cases he
+      exact .first pivot
+    · have hrq := (List.pairwise_cons.mp ordered).1 (q,ds) mem
+      exact .tie (ties r hrq) (ih (List.pairwise_cons.mp ordered).2 ⟨ds,mem⟩)
+
+
+theorem topAt_parent {a : Matrix} {z : Nat} {p : Pivot} (h : topAt a z = some p) :
+    parent a p.row z = some p.binder := by
+  cases hc : a[z]? with
+  | none => simp [topAt, hc] at h
+  | some col =>
+    cases hr : greatestBelow (fun k => (parent a k z).isSome) col.length with
+    | none => simp [topAt, hc, hr] at h
+    | some row =>
+      cases hb : parent a row z with
+      | none => simp [topAt, hc, hr, hb] at h
+      | some binder =>
+        simp [topAt, hc, hr, hb] at h
+        cases h
+        exact hb
+
+theorem length_trim (a : Matrix) : (trim a).length = a.length := by
+  simp [trim]
+
+theorem length_block {xs : List α} {b z : Nat} (h : z ≤ xs.length) :
+    (block xs b z).length = z-b := by
+  simp [block, List.length_take, List.length_drop, Nat.min_eq_left (by omega : z-b ≤ xs.length-b)]
+
+private theorem length_flatMap_const {xs : List α} {f : α → List β} {k : Nat}
+    (h : ∀ i, (f i).length = k) : (xs.flatMap f).length = xs.length * k := by
+  induction xs with
+  | nil => simp
+  | cons i rest ih => simp [List.flatMap_cons, h, ih, Nat.succ_mul, Nat.add_comm]
+
+theorem expand_width_of_pivot {a : Matrix} {p : Pivot} {n : Nat}
+    (h : topAt a (a.length-1) = some p) :
+    (expand a n).length = p.binder + (n+1)*(a.length-1-p.binder) := by
+  have hlt := (parent_spec (topAt_parent h)).1
+  simp only [expand, h, length_trim, List.length_append, List.length_take,
+    Nat.min_eq_left (by omega : p.binder ≤ a.length)]
+  rw [length_flatMap_const (k := a.length-1-p.binder)]
+  · simp
+  · intro j
+    simp [length_block (by omega : a.length-1 ≤ a.length)]
+
+theorem expandTwo_changes {s : Snap} {p : Pivot}
+    (prepared : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) :
+    s.matrix ≠ (s.expandAt 2 s.active).matrix := by
+  have hp := (parent_spec (topAt_parent top)).1
+  have eq : s.matrix.length-1 = s.active := by omega
+  have width := expand_width_of_pivot (n := 2) (eq ▸ top)
+  rw [eq] at width
+  intro h
+  have same := congrArg List.length h
+  change s.matrix.length = (expand s.matrix 2).length at same
+  omega
+
+theorem take_block {xs : List α} {b z : Nat} (h : b ≤ z) :
+    xs.take b ++ block xs b z = xs.take z := by
+  have eq : b + (z-b) = z := by omega
+  simpa [block, eq] using (List.take_add (l := xs) (i := b) (j := z-b)).symm
+
+/-- Literal zero is a deletion of the last column followed by normalization,
+regardless of whether the last column has a parent. -/
+theorem expand_zero (a : Matrix) : expand a 0 = trim (a.take (a.length-1)) := by
+  cases h : topAt a (a.length-1) with
+  | none => simp [expand, h]
+  | some p =>
+    have hb : p.binder ≤ a.length-1 := Nat.le_of_lt (parent_spec (topAt_parent h)).1
+    have cols (c : List Nat) (i : Nat) :
+        (c.zipIdx.map fun (x,k) =>
+          if k < p.row && (i == 0 || ancestor a k p.binder (p.binder+i)) then
+            x + 0 * (digit a (a.length-1) k - digit a p.binder k) else x) = c := by
+      simp only [Nat.zero_mul, Nat.add_zero, ite_self]
+      exact List.zipIdx_map_fst _ _
+    simp only [expand, h, Nat.zero_add, List.range_one, List.flatMap_cons,
+      List.flatMap_nil, List.append_nil, cols, List.zipIdx_map_fst, take_block hb]
+
+theorem expandLabels_zero {a : Matrix} {xs : List Nat} :
+    expandLabels a xs 0 = xs.take (a.length-1) := by
+  cases h : topAt a (a.length-1) with
+  | none => simp [expandLabels, h]
+  | some p =>
+    have hb : p.binder ≤ a.length-1 := Nat.le_of_lt (parent_spec (topAt_parent h)).1
+    simp [expandLabels, h, take_block hb]
+
+theorem expand_zero_changes {a : Matrix} (h : 0 < a.length) : a ≠ expand a 0 := by
+  intro hd
+  have he := congrArg List.length hd
+  rw [expand_zero, length_trim, List.length_take] at he
+  simp only [Nat.min_eq_left (by omega : a.length-1 ≤ a.length)] at he
+  omega
+
+open Lean Elab Term in
+/-- Resolve the one private helper of the frozen legacy module, uniformly
+also for the native concatenated replay (which has a different module name).
+The resulting term is the ordinary kernel constant, not an oracle. -/
+local elab "frozenPeel" : term => do
+  let info ← getConstInfo `Z2LexicalBM4Shadow.expose
+  let some body := info.value? | throwError "frozen expose has no definition"
+  let some n := body.find? (fun e => e.isConst &&
+      privateToUserName e.constName! == `Z2LexicalBM4Shadow.peelLoop)
+    | throwError "frozen expose does not use the expected peel helper"
+  return n
+
+
+private theorem peel_zero (row binder : Nat) (alpha : List (Nat × List Nat))
+    (s : Snap) (word : List Nat) (used : Nat) :
+    frozenPeel row binder alpha 0 s word used = (do
+      require (s.valid && covered alpha s && ancestor s.matrix row binder s.active)
+      let p ← topAt s.matrix s.active
+      if p = ⟨row,binder⟩ then pure ⟨s,word,used⟩ else none) := rfl
+
+private theorem peel_succ (row binder : Nat) (alpha : List (Nat × List Nat))
+    (n : Nat) (s : Snap) (word : List Nat) (used : Nat) :
+    frozenPeel row binder alpha (n+1) s word used = (do
+      require (s.valid && covered alpha s && ancestor s.matrix row binder s.active)
+      let p ← topAt s.matrix s.active
+      if p = ⟨row,binder⟩ then pure ⟨s,word,used⟩ else
+        let t := s.expandAt 2 s.active
+        let u := t.prepare
+        require (t.valid && u.valid && decide (s.matrix ≠ t.matrix) &&
+          covered alpha u && decide (index alpha u < index alpha s))
+        frozenPeel row binder alpha n u (word ++ (2 :: t.trimWord)) (used+1)) := rfl
+
+/-- A peel specifies the one computed index-2 copy and zero trim,
+not a choice of a smaller state. No successful expose is a field. -/
+structure PeelFrame (row binder : Nat) (alpha : List (Nat × List Nat))
+    (Inv : Snap → Prop) (s : Snap) : Prop where
+  expandedValid : (s.expandAt 2 s.active).valid = true
+  preparedValid : (s.expandAt 2 s.active).prepare.valid = true
+  physicalChange : s.matrix ≠ (s.expandAt 2 s.active).matrix
+  coveredNext : covered alpha (s.expandAt 2 s.active).prepare = true
+  lexNext : DigitLex (s.expandAt 2 s.active).prepare s alpha
+  stays : Inv (s.expandAt 2 s.active).prepare
+  localPath : Path s.matrix (2 :: (s.expandAt 2 s.active).trimWord)
+    (s.expandAt 2 s.active).prepare.matrix
+
+/-- Explicit local compatibility laws. No route, certificate, or
+global well-foundedness assumption is a field. -/
+structure PeelLaws (row binder : Nat) (alpha : List (Nat × List Nat))
+    (Inv : Snap → Prop) : Prop where
+  valid (s : Snap) : Inv s → s.valid = true
+  covered (s : Snap) : Inv s → Z2LexicalBM4Shadow.covered alpha s = true
+  edge (s : Snap) : Inv s → ancestor s.matrix row binder s.active = true
+  peel (s : Snap) (p : Pivot) : Inv s → topAt s.matrix s.active = some p →
+    p ≠ ⟨row,binder⟩ → PeelFrame row binder alpha Inv s
+
+private theorem loop_success {row binder : Nat} {alpha : List (Nat × List Nat)}
+    {Inv : Snap → Prop} (L : PeelLaws row binder alpha Inv)
+    (fuel : Nat) (s : Snap) (word : List Nat) (used : Nat)
+    (hInv : Inv s) (budget : index alpha s ≤ fuel) :
+    ∃ e : Exposure, frozenPeel row binder alpha fuel s word used = some e ∧
+      Inv e.ready ∧ topAt e.ready.matrix e.ready.active = some ⟨row,binder⟩ ∧
+      ∃ suffix, e.word = word ++ suffix ∧ Path s.matrix suffix e.ready.matrix := by
+  induction fuel generalizing s word used with
+  | zero =>
+    obtain ⟨p, hp, _, _⟩ := topAt_of_ancestor (L.edge s hInv)
+    by_cases hit : p = ⟨row,binder⟩
+    · subst p
+      refine ⟨⟨s,word,used⟩, ?_, hInv, hp, [], by simp, .nil (by
+        exact (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (L.valid s hInv)).1).1)⟩
+      simp [peel_zero, require, hp, L.valid s hInv, L.covered s hInv, L.edge s hInv]
+    · have step := L.peel s p hInv hp hit
+      have down := index_lt_of_digitLex step.lexNext step.coveredNext
+      omega
+  | succ n ih =>
+    obtain ⟨p, hp, _, _⟩ := topAt_of_ancestor (L.edge s hInv)
+    by_cases hit : p = ⟨row,binder⟩
+    · subst p
+      refine ⟨⟨s,word,used⟩, ?_, hInv, hp, [], by simp, .nil (by
+        exact (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (L.valid s hInv)).1).1)⟩
+      simp [peel_succ, require, hp, L.valid s hInv, L.covered s hInv, L.edge s hInv]
+    · have step := L.peel s p hInv hp hit
+      have down := index_lt_of_digitLex step.lexNext step.coveredNext
+      let t := s.expandAt 2 s.active
+      obtain ⟨e, he, hready, target, tail, wt, path⟩ :=
+        ih t.prepare (word ++ 2 :: t.trimWord) (used+1) step.stays (by
+          change index alpha (s.expandAt 2 s.active).prepare ≤ n
+          omega)
+      refine ⟨e, ?_, hready, target, (2 :: t.trimWord) ++ tail, ?_, step.localPath.append path⟩
+      · simpa [peel_succ, require, hp, hit, L.valid s hInv, L.covered s hInv, L.edge s hInv,
+          step.expandedValid, step.preparedValid, step.physicalChange, step.coveredNext,
+          down, t] using he
+      · simpa [List.append_assoc] using wt
+
+theorem expose_success {s : Snap} {row binder : Nat} {Inv : Snap → Prop}
+    (h : s.valid = true) (initial : Inv s.prepare)
+    (L : PeelLaws row binder (alphabets s.prepare row) Inv) :
+    ∃ e : Exposure, expose s row binder = some e ∧
+      Inv e.ready ∧ topAt e.ready.matrix e.ready.active = some ⟨row,binder⟩ := by
+  obtain ⟨e, h', hr, target, _, _, _⟩ :=
+    loop_success L _ _ s.trimWord 0 initial (Nat.le_refl _)
+  exact ⟨e, by simpa [expose, require, h] using h', hr, target⟩
+
+theorem call_build_success {s : Snap} {row binder grade : Nat} {Inv : Snap → Prop}
+    (h : s.valid = true) (initial : Inv s.prepare)
+    (L : PeelLaws row binder (alphabets s.prepare row) Inv)
+    (terminal : ∀ t, Inv t → topAt t.matrix t.active = some ⟨row,binder⟩ →
+      (t.expandAt (grade+2) t.active).valid = true) :
+    ∃ c : Cert, build s (.call row binder grade) = some c ∧ c.word.isEmpty = false := by
+  obtain ⟨e, er, ei, et⟩ := expose_success h initial L
+  have done := terminal e.ready ei et
+  let c : Cert := ⟨e.ready.expandAt (grade+2) e.ready.active,
+    e.word ++ [grade+2],e.peels,[],none⟩
+  exact ⟨c, by simp [build, er, require, done, c], by simp [c]⟩
+
+
+theorem expose_path_success {s : Snap} {row binder : Nat} {Inv : Snap → Prop}
+    (h : s.valid = true) (initial : Inv s.prepare)
+    (L : PeelLaws row binder (alphabets s.prepare row) Inv)
+    (preparePath : Path s.matrix s.trimWord s.prepare.matrix) :
+    ∃ e : Exposure, expose s row binder = some e ∧ Inv e.ready ∧
+      topAt e.ready.matrix e.ready.active = some ⟨row,binder⟩ ∧
+      Path s.matrix e.word e.ready.matrix := by
+  obtain ⟨e, h', hr, target, suff, word, path⟩ :=
+    loop_success L _ _ s.trimWord 0 initial (Nat.le_refl _)
+  refine ⟨e, by simpa [expose, require, h] using h', hr, target, ?_⟩
+  rw [word]
+  exact preparePath.append path
+
+/-- All terminal obligations independent of the prior peel trace. The
+computed endpoint and exact checker transport, not a returned certificate,
+are tested here. -/
+structure CallEnd (start t : Snap) (row binder grade : Nat) : Prop where
+  valid : (t.expandAt (grade+2) t.active).valid = true
+  physicalChange : t.matrix ≠ (t.expandAt (grade+2) t.active).matrix
+  transport : fitsOp start ⟨t.expandAt (grade+2) t.active,[],0,[],none⟩
+    (.call row binder grade) = true
+
+theorem call_certify_success {s : Snap} {row binder grade : Nat} {Inv : Snap → Prop}
+    (h : s.valid = true) (initial : Inv s.prepare)
+    (L : PeelLaws row binder (alphabets s.prepare row) Inv)
+    (preparePath : Path s.matrix s.trimWord s.prepare.matrix)
+    (terminal : ∀ t, Inv t → topAt t.matrix t.active = some ⟨row,binder⟩ →
+      CallEnd s t row binder grade) :
+    ∃ c : {c : Cert // Accepted s (.call row binder grade) c},
+      certify s (.call row binder grade) = some c := by
+  obtain ⟨e, er, ei, et, path⟩ := expose_path_success h initial L preparePath
+  have done := terminal e.ready ei et
+  let c : Cert := ⟨e.ready.expandAt (grade+2) e.ready.active,
+    e.word ++ [grade+2],e.peels,[],none⟩
+  have readyOK := (Bool.and_eq_true_iff.mp
+    (Bool.and_eq_true_iff.mp (L.valid e.ready ei)).1).1
+  have endOK := (Bool.and_eq_true_iff.mp
+    (Bool.and_eq_true_iff.mp done.valid).1).1
+  have term : Path e.ready.matrix [grade+2] c.after.matrix :=
+    .step readyOK done.physicalChange (.nil endOK)
+  have accept : Accepted s (.call row binder grade) c :=
+    ⟨by simp [build, er, require, done.valid, c], path.append term,
+      by simp [c], done.transport⟩
+  exact ⟨⟨c, accept⟩, by simp [certify, accept.route, check_complete accept]⟩
+
+
+def lexTest (t s : Snap) : List (Nat × List Nat) → Bool
+  | [] => false
+  | (k,_)::as =>
+    let x := digit t.matrix t.active k
+    let y := digit s.matrix s.active k
+    decide (x < y) || (decide (x = y) && lexTest t s as)
+
+theorem lexTest_sound {t s : Snap} {alpha : List (Nat × List Nat)}
+    (ok : lexTest t s alpha = true) : DigitLex t s alpha := by
+  induction alpha with
+  | nil => simp [lexTest] at ok
+  | cons head tail ih =>
+    rcases head with ⟨k,ds⟩
+    simp only [lexTest, Bool.or_eq_true, Bool.and_eq_true_iff,
+      decide_eq_true_eq] at ok
+    rcases ok with lt | ⟨eq, rest⟩
+    · exact .first lt
+    · exact .tie eq (ih rest)
+
+def checkPeel (alpha : List (Nat × List Nat)) (states : List Snap) (s : Snap) : Bool :=
+  let t := s.expandAt 2 s.active
+  let u := t.prepare
+  t.valid && u.valid && decide (s.matrix ≠ t.matrix) &&
+    covered alpha u && lexTest u s alpha && states.contains u &&
+    decide (replay s.matrix (2 :: t.trimWord) = some u.matrix)
+
+theorem checkPeel_sound {row binder : Nat} {alpha : List (Nat × List Nat)}
+    {states : List Snap} {s : Snap} (h : checkPeel alpha states s = true) :
+    PeelFrame row binder alpha (· ∈ states) s := by
+  simp only [checkPeel, Bool.and_eq_true_iff, decide_eq_true_eq] at h
+  rcases h with ⟨⟨⟨⟨⟨⟨ve, vp⟩, change⟩, cov⟩, lx⟩, inside⟩, path⟩
+  exact ⟨ve, vp, change, cov, lexTest_sound lx, List.contains_iff_mem.mp inside,
+    replay_sound path⟩
+
+def checkEnd (start t : Snap) (row binder grade : Nat) : Bool :=
+  let u := t.expandAt (grade+2) t.active
+  u.valid && decide (t.matrix ≠ u.matrix) &&
+    fitsOp start ⟨u,[],0,[],none⟩ (.call row binder grade)
+
+theorem checkEnd_sound {start t : Snap} {row binder grade : Nat}
+    (h : checkEnd start t row binder grade = true) : CallEnd start t row binder grade := by
+  simp only [checkEnd, Bool.and_eq_true_iff, decide_eq_true_eq] at h
+  exact ⟨h.1.1, h.1.2, h.2⟩
+
+def checkCell (start : Snap) (row binder grade : Nat) (states : List Snap) (s : Snap) : Bool :=
+  let alpha := alphabets start.prepare row
+  s.valid && covered alpha s && ancestor s.matrix row binder s.active &&
+  (match topAt s.matrix s.active with
+    | none => false
+    | some p => if p = ⟨row,binder⟩ then checkEnd start s row binder grade
+                else checkPeel alpha states s)
+
+/-- A finite envelope is a set of candidate snapshots in any order, not a
+sequence of successful proposals. The verifier tests the one successor for
+every nonterminal cell and the unmodified terminal copy for every hit. -/
+def checkEnvelope (start : Snap) (row binder grade : Nat) (states : List Snap) : Bool :=
+  start.valid && states.contains start.prepare &&
+    decide (replay start.matrix start.trimWord = some start.prepare.matrix) &&
+    states.all (checkCell start row binder grade states)
+
+theorem checkEnvelope_sound {start : Snap} {row binder grade : Nat}
+    {states : List Snap} (h : checkEnvelope start row binder grade states = true) :
+    ∃ c : {c : Cert // Accepted start (.call row binder grade) c},
+      certify start (.call row binder grade) = some c := by
+  simp only [checkEnvelope, Bool.and_eq_true_iff, decide_eq_true_eq,
+    List.all_eq_true] at h
+  have cell := fun t (m : t ∈ states) => h.2 t m
+  have reads : ∀ t, t ∈ states → t.valid = true ∧
+      covered (alphabets start.prepare row) t = true ∧
+      ancestor t.matrix row binder t.active = true := by
+    intro t m
+    have eq := cell t m
+    simp only [checkCell, Bool.and_eq_true_iff] at eq
+    exact ⟨eq.1.1.1, eq.1.1.2, eq.1.2⟩
+  have L : PeelLaws row binder (alphabets start.prepare row) (· ∈ states) :=
+    ⟨fun t m => (reads t m).1, fun t m => (reads t m).2.1,
+      fun t m => (reads t m).2.2, by
+      intro t p m hp nh
+      have eq := cell t m
+      simp only [checkCell, hp, if_neg nh, Bool.and_eq_true_iff] at eq
+      exact checkPeel_sound eq.2⟩
+  apply call_certify_success h.1.1.1 (List.contains_iff_mem.mp h.1.1.2) L
+    (replay_sound h.1.2)
+  intro t m hp
+  have eq := cell t m
+  simp only [checkCell, hp, Bool.and_eq_true_iff] at eq
+  exact checkEnd_sound eq.2
+
+def columns (alpha : List (Nat × List Nat)) : List (List Nat) :=
+  match alpha with
+  | [] => [[]]
+  | (_,ds)::as => ds.flatMap fun d => (columns as).map (d :: ·)
+
+/-- Work envelope for one fixed active column, generated without running
+the search or supplying a trace. It enumerates the product of old-row
+alphabets and the original possible active labels. Earlier columns and
+labels remain fixed. Eligibility is tested
+at the requested current edge; no change to canonical output ordering. -/
+def digitBox (start : Snap) (row binder : Nat) : List Snap :=
+  let s := start.prepare
+  (columns (alphabets s 0)).flatMap fun col =>
+    s.labels.eraseDups.filterMap fun label =>
+      let t : Snap := ⟨trim (s.matrix.take s.active ++ [col]),s.active,
+        s.labels.take s.active ++ [label]⟩
+      if ancestor t.matrix row binder t.active then some t else none
+
+
+end Z2LexicalBM4ShadowTotal
+
+
+/-! First-copy geometry of the frozen list-matrix implementation.
+No proof command, raw table codec or global termination principle. -/
+namespace Z2LexicalBM4PeelInvariant
+open Z2LexicalBM4Shadow Z2LexicalBM4ShadowTotal
+
+private def cellStep (h : Nat) (cell : Nat × Nat) : Nat :=
+  if cell.1 == 0 then h else cell.2+1
+
+private theorem foldCell_ge {xs : List (Nat × Nat)} {a l : Nat}
+    (a_ge : l ≤ a) (xs_ge : ∀ cell ∈ xs, l ≤ cell.2+1) :
+    l ≤ xs.foldl cellStep a := by
+  induction xs generalizing a with
+  | nil => exact a_ge
+  | cons x xs ih =>
+    simp only [List.foldl_cons]
+    apply ih
+    · unfold cellStep
+      split
+      · exact a_ge
+      · exact xs_ge x (by simp)
+    · exact fun v hv => xs_ge v (by simp [hv])
+
+private theorem zipHeight_ge {xs : List Nat} {k x : Nat} (atK : xs[k]? = some x)
+    (nz : x ≠ 0) (base acc : Nat) :
+    base+k+1 ≤ (xs.zipIdx base).foldl cellStep acc := by
+  induction xs generalizing k base acc with
+  | nil => simp at atK
+  | cons y ys ih =>
+    rw [List.zipIdx_cons, List.foldl_cons]
+    cases k with
+    | zero =>
+      simp only [List.getElem?_cons_zero, Option.some.injEq] at atK
+      subst y
+      apply foldCell_ge
+      · simp [cellStep, nz]
+      · intro c hc
+        have := List.le_snd_of_mem_zipIdx hc
+        omega
+    | succ k =>
+      simp only [List.getElem?_cons_succ] at atK
+      have h := ih atK (base+1) (cellStep acc (y,base))
+      omega
+
+theorem supportHeight_ge {xs : List Nat} {k x : Nat} (atK : xs[k]? = some x)
+    (nz : x ≠ 0) : k < supportHeight xs := by
+  have h := zipHeight_ge atK nz 0 0
+  change 0+k+1 ≤ supportHeight xs at h
+  omega
+
+private def heightStep (h : Nat) (xs : List Nat) : Nat := max h (supportHeight xs)
+
+private theorem foldHeight_ge {xs : Matrix} {acc : Nat} :
+    acc ≤ xs.foldl heightStep acc := by
+  induction xs generalizing acc with
+  | nil => simp
+  | cons x xs ih =>
+    exact Nat.le_trans (Nat.le_max_left _ _) (ih (acc := heightStep acc x))
+
+private theorem foldHeight_ge_mem {xs : Matrix} {x : List Nat} {acc : Nat}
+    (m : x ∈ xs) : supportHeight x ≤ xs.foldl heightStep acc := by
+  induction xs generalizing acc with
+  | nil => simp at m
+  | cons y ys ih =>
+    rcases List.mem_cons.mp m with eq | ne
+    · subst y
+      exact Nat.le_trans (Nat.le_max_right _ _) (foldHeight_ge (acc := heightStep acc x))
+    · exact ih ne
+
+def height (a : Matrix) : Nat := a.foldl heightStep 0
+
+theorem digit_trim (a : Matrix) (i k : Nat) : digit (trim a) i k = digit a i k := by
+  change ((a.map (·.take (height a)))[i]?.bind (·[k]?)).getD 0 =
+    (a[i]?.bind (·[k]?)).getD 0
+  rw [List.getElem?_map]
+  cases hi : a[i]? with
+  | none => rfl
+  | some col =>
+    change ((col.take (height a))[k]?).getD 0 = (col[k]?).getD 0
+    rw [List.getElem?_take]
+    split
+    · rfl
+    · next high =>
+      cases hk : col[k]? with
+      | none => rfl
+      | some x =>
+        by_cases hn : x = 0
+        · simp [hn]
+        · have hs := supportHeight_ge hk hn
+          obtain ⟨_, eq⟩ := List.getElem?_eq_some_iff.mp hi
+          have ht := foldHeight_ge_mem (acc := 0) (List.mem_of_getElem eq)
+          unfold height at high
+          omega
+
+theorem digit_take {a : Matrix} {i n k : Nat} (hi : i < n) :
+    digit (a.take n) i k = digit a i k := by
+  unfold digit entry
+  rw [List.getElem?_take, if_pos hi]
+
+theorem digit_prepare {s : Snap} {i k : Nat} (h : i ≤ s.active) :
+    digit s.prepare.matrix i k = digit s.matrix i k := by
+  exact (digit_trim _ _ _).trans (digit_take (by omega))
+
+/-- Fixed raw height before trimming; also covers the all-zero case. -/
+def Rect (a : Matrix) (h : Nat) : Prop :=
+  ∀ col ∈ a, col.length = h
+
+theorem rect_of_rectangular {a : Matrix} (h : rectangular a = true) : ∃ n, Rect a n := by
+  cases a with
+  | nil => exact ⟨0, by simp [Rect]⟩
+  | cons head rest =>
+    refine ⟨head.length, ?_⟩
+    intro col mem
+    rcases List.mem_cons.mp mem with eq | more
+    · subst col; rfl
+    · simpa [rectangular] using (List.all_eq_true.mp (show rest.all (fun b => b.length == head.length) = true from h) col more)
+
+private theorem foldCell_le {xs : List (Nat × Nat)} {acc h : Nat}
+    (init : acc ≤ h) (bound : ∀ cell ∈ xs, cell.2+1 ≤ h) :
+    xs.foldl cellStep acc ≤ h := by
+  induction xs generalizing acc with
+  | nil => exact init
+  | cons x xs ih =>
+    simp only [List.foldl_cons]
+    apply ih
+    · unfold cellStep
+      split
+      · exact init
+      · exact bound x (by simp)
+    · exact fun v hv => bound v (by simp [hv])
+
+theorem supportHeight_le (xs : List Nat) : supportHeight xs ≤ xs.length := by
+  apply foldCell_le (Nat.zero_le _)
+  intro c hc
+  have := List.snd_lt_add_of_mem_zipIdx hc
+  omega
+
+private theorem foldHeight_le {xs : Matrix} {acc h : Nat}
+    (init : acc ≤ h) (bound : ∀ col ∈ xs, col.length ≤ h) :
+    xs.foldl heightStep acc ≤ h := by
+  induction xs generalizing acc with
+  | nil => exact init
+  | cons x xs ih =>
+    simp only [List.foldl_cons]
+    apply ih
+    · exact Nat.max_le.mpr ⟨init, Nat.le_trans (supportHeight_le x) (bound x (by simp))⟩
+    · exact fun col hc => bound col (by simp [hc])
+
+theorem rect_trim {a : Matrix} {h : Nat} (r : Rect a h) : Rect (trim a) (height a) := by
+  have H : height a ≤ h := foldHeight_le (Nat.zero_le _) (fun col hm => Nat.le_of_eq (r col hm))
+  intro t ht
+  change t ∈ a.map (·.take (height a)) at ht
+  obtain ⟨old, ho, eq⟩ := List.mem_map.mp ht
+  subst t
+  rw [List.length_take, r old ho, Nat.min_eq_left H]
+
+theorem rect_take {a : Matrix} {h n : Nat} (r : Rect a h) : Rect (a.take n) h :=
+  fun col m => r col (List.mem_of_mem_take m)
+
+theorem entryLt_eq_digits {a : Matrix} {h i j k : Nat} (r : Rect a h)
+    (hi : i < a.length) (hj : j < a.length) :
+    entryLt a k i j = decide (digit a i k < digit a j k) := by
+  let ci := a[i]
+  let cj := a[j]
+  have ai : a[i]? = some ci := List.getElem?_eq_getElem hi
+  have aj : a[j]? = some cj := List.getElem?_eq_getElem hj
+  have li := r ci (List.getElem_mem hi)
+  have lj := r cj (List.getElem_mem hj)
+  by_cases hk : k < h
+  · simp [entryLt,digit,entry,ai,aj,List.getElem?_eq_getElem (by omega : k < ci.length),
+      List.getElem?_eq_getElem (by omega : k < cj.length)]
+  · have e1 : entry a i k = none := by
+      unfold entry; rw [ai]; exact List.getElem?_eq_none (by omega)
+    have e2 : entry a j k = none := by
+      unfold entry; rw [aj]; exact List.getElem?_eq_none (by omega)
+    simp [entryLt,digit,e1,e2]
+
+private theorem greatestBelow_congr {f g : Nat → Bool} {n : Nat}
+    (eq : ∀ i, i < n → f i = g i) : greatestBelow f n = greatestBelow g n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [greatestBelow, greatestBelow, eq n (by omega)]
+    split
+    · rfl
+    · exact ih (fun i hi => eq i (by omega))
+
+theorem ancestors_congr_lt {p q : Nat → Option Nat} {z cut fuel : Nat}
+    (hz : z ≤ cut) (conditions : ∀ i, i ≤ cut → p i = q i)
+    (smaller : ∀ {i j}, p i = some j → j < i) :
+    ancestors p z fuel = ancestors q z fuel := by
+  induction fuel generalizing z with
+  | zero => rfl
+  | succ n ih =>
+    rw [ancestors, ancestors, ← conditions z hz]
+    split
+    · rfl
+    · rename_i j eq
+      have hj := smaller eq
+      rw [ih (by omega)]
+
+/-- Comparison only depends on the exact earlier columns. Row padding can
+be discarded, or changed after the greatest visible row. -/
+theorem parent_prefix {a b : Matrix} {ha hb cut : Nat} (ra : Rect a ha) (rb : Rect b hb)
+    (wa : cut < a.length) (wb : cut < b.length) (row : Nat)
+    (compare : ∀ k i j, k ≤ row → i ≤ cut → j ≤ cut →
+      digit a i k = digit b i k ∧ digit a j k = digit b j k) :
+    ∀ j, j ≤ cut → parent a row j = parent b row j := by
+  have cmp {k i j : Nat} (hk : k ≤ row) (hi : i ≤ cut) (hj : j ≤ cut) :
+      entryLt a k i j = entryLt b k i j := by
+    rw [entryLt_eq_digits ra (by omega) (by omega),
+        entryLt_eq_digits rb (by omega) (by omega),
+        (compare k i j hk hi hj).1, (compare k i j hk hi hj).2]
+  induction row with
+  | zero =>
+    intro z hz
+    simp only [parent, if_pos (by omega : z < a.length), if_pos (by omega : z < b.length)]
+    apply greatestBelow_congr
+    exact fun i hi => cmp (Nat.le_refl _) (by omega) hz
+  | succ k ih =>
+    have prior := ih (fun r i j hr hi hj => compare r i j (by omega) hi hj)
+      (by
+        intro r i j hr hi hj
+        exact cmp (by omega) hi hj)
+    intro z hz
+    have sameAnc := ancestors_congr_lt hz prior (fun eq => (parent_spec eq).1)
+      (fuel := z)
+    simp only [parent, if_pos (by omega : z < a.length), if_pos (by omega : z < b.length)]
+    rw [sameAnc]
+    apply greatestBelow_congr
+    intro i hi
+    rw [cmp (Nat.le_refl _) (by omega) hz]
+
+theorem ancestors_prefix {a b : Matrix} {ha hb cut row : Nat} (ra : Rect a ha) (rb : Rect b hb)
+    (wa : cut < a.length) (wb : cut < b.length)
+    (compare : ∀ k i, k ≤ row → i ≤ cut → digit a i k = digit b i k)
+    {z fuel : Nat} (hz : z ≤ cut) :
+    ancestors (parent a row) z fuel = ancestors (parent b row) z fuel :=
+  ancestors_congr_lt hz (parent_prefix ra rb wa wb row
+    (fun k i j hk hi hj => ⟨compare k i hk hi, compare k j hk hj⟩))
+    (fun eq => (parent_spec eq).1)
+
+
+/-- An exact finite route along a deterministic parent function. Length
+is explicit so the frozen bounded ancestor scan can be related to it. -/
+inductive Walk (p : Nat → Option Nat) : Nat → Nat → Nat → Prop
+  | here : Walk p i i 0
+  | back : p z = some j → Walk p i j n → Walk p i z (n+1)
+
+theorem Walk.join {p : Nat → Option Nat} {i j z n m : Nat}
+    (one : Walk p i j n) (two : Walk p j z m) : Walk p i z (n+m) := by
+  induction two with
+  | here => exact one
+  | back e _ ih => exact .back e (ih one)
+
+theorem Walk.length_le {p : Nat → Option Nat} {i z n : Nat}
+    (w : Walk p i z n) (dec : ∀ {x y}, p x = some y → y < x) :
+    i+n ≤ z := by
+  induction w with
+  | here => simp
+  | back e _ prev =>
+    have := dec e
+    omega
+
+theorem walk_of_mem_ancestors {p : Nat → Option Nat} {i z fuel : Nat}
+    (h : i ∈ ancestors p z fuel) : ∃ n, 0 < n ∧ n ≤ fuel ∧ Walk p i z n := by
+  induction fuel generalizing z with
+  | zero => simp [ancestors] at h
+  | succ fuel ih =>
+    cases e : p z with
+    | none => simp [ancestors, e] at h
+    | some x =>
+      simp only [ancestors, e, List.mem_cons] at h
+      rcases h with ei | tail
+      · subst x
+        exact ⟨1, by omega, by omega, .back e .here⟩
+      · obtain ⟨k, kp, kle, w⟩ := ih tail
+        exact ⟨k+1, by omega, by omega, .back e w⟩
+
+theorem Walk.in_ancestors {p : Nat → Option Nat} {i z n fuel : Nat}
+    (w : Walk p i z n) (pos : 0 < n) (enough : n ≤ fuel) :
+    i ∈ ancestors p z fuel := by
+  induction fuel generalizing z n with
+  | zero => omega
+  | succ fuel ih =>
+    cases w with
+    | here => omega
+    | back e tail =>
+      rename_i x k
+      simp only [ancestors, e, List.mem_cons]
+      by_cases kn : 0 < k
+      · exact Or.inr (ih tail kn (by omega))
+      · have ke : k = 0 := by omega
+        subst k
+        cases tail
+        exact Or.inl rfl
+
+theorem parent_lower_walk {a : Matrix} {r i j : Nat}
+    (h : parent a (r+1) j = some i) :
+    ∃ n, 0 < n ∧ Walk (parent a r) i j n := by
+  by_cases hb : j < a.length
+  · simp only [parent, if_pos hb] at h
+    obtain ⟨_, test, _⟩ := greatestBelow_spec h
+    obtain ⟨n, hp, _, tail⟩ :=
+      walk_of_mem_ancestors (List.contains_iff_mem.mp (Bool.and_eq_true_iff.mp test).1)
+    exact ⟨n, hp, tail⟩
+  · simp [parent, hb] at h
+
+theorem Walk.lower_parent {a : Matrix} {r i j n : Nat}
+    (w : Walk (parent a (r+1)) i j n) :
+    ∃ m, n ≤ m ∧ Walk (parent a r) i j m := by
+  induction w with
+  | here => exact ⟨0, by simp, .here⟩
+  | back e _ ih =>
+    obtain ⟨m, h, w⟩ := ih
+    obtain ⟨g, gpos, v⟩ := parent_lower_walk e
+    exact ⟨m+g, by omega, w.join v⟩
+
+theorem Walk.lower_to {a : Matrix} {r k i j n : Nat} (h : k ≤ r)
+    (w : Walk (parent a r) i j n) :
+    ∃ m, n ≤ m ∧ Walk (parent a k) i j m := by
+  induction r generalizing n with
+  | zero =>
+    have hk : k = 0 := by omega
+    subst k
+    exact ⟨n, Nat.le_refl _, w⟩
+  | succ r ih =>
+    by_cases hk : k = r+1
+    · subst k
+      exact ⟨n, Nat.le_refl _, w⟩
+    · obtain ⟨m, hnm, lower⟩ := w.lower_parent
+      obtain ⟨q, hmq, lw⟩ := ih (by omega) lower
+      exact ⟨q, Nat.le_trans hnm hmq, lw⟩
+
+theorem ancestor_lower {a : Matrix} {r k i j : Nat} (hk : k ≤ r)
+    (h : ancestor a r i j = true) : ancestor a k i j = true := by
+  obtain ⟨n, pos, _, w⟩ := walk_of_mem_ancestors (List.contains_iff_mem.mp h)
+  obtain ⟨m, le, low⟩ := w.lower_to hk
+  have sz := low.length_le (fun e => (parent_spec e).1)
+  exact List.contains_iff_mem.mpr (low.in_ancestors (by omega) (by omega))
+
+theorem parent_is_ancestor {a : Matrix} {r i j : Nat}
+    (h : parent a r j = some i) : ancestor a r i j = true := by
+  have hd := (parent_spec h).1
+  have w : Walk (parent a r) i j 1 := .back h .here
+  exact List.contains_iff_mem.mpr (w.in_ancestors (by omega) (by omega))
+
+theorem ancestor_lower_digit {a : Matrix} {r k i j : Nat} (hr : k ≤ r)
+    (h : ancestor a r i j = true) : digit a i k < digit a j k :=
+  (ancestor_gap (ancestor_lower hr h)).2
+
+
+/-- Bad-block copy before the common zero-row trim. -/
+def copyRaw (a : Matrix) (p : Pivot) (z j : Nat) : Matrix :=
+  (block a p.binder z).zipIdx.map fun (col,t) =>
+    col.zipIdx.map fun (x,k) =>
+      if k < p.row && (t == 0 || ancestor a k p.binder (p.binder+t)) then
+        x + j * (digit a z k - digit a p.binder k)
+      else x
+
+theorem copyRaw_zero (a : Matrix) (p : Pivot) (z : Nat) :
+    copyRaw a p z 0 = block a p.binder z := by
+  unfold copyRaw
+  simp only [Nat.zero_mul, Nat.add_zero, ite_self, List.zipIdx_map_fst]
+
+theorem expand_two_copy (a : Matrix) (p : Pivot) (z : Nat)
+    (last : a.length = z+1) (top : topAt a z = some p) :
+    expand a 2 = trim (a.take z ++ copyRaw a p z 1 ++ copyRaw a p z 2) := by
+  have hb := (parent_spec (topAt_parent top)).1
+  have eq : a.length-1 = z := by omega
+  simp only [expand,eq,top]
+  change trim (a.take p.binder ++ (List.range 3).flatMap (copyRaw a p z)) = _
+  rw [show List.range 3 = [0,1,2] by decide]
+  simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, copyRaw_zero,
+    ← List.append_assoc, take_block (Nat.le_of_lt hb)]
+
+theorem rect_copyRaw {a : Matrix} {p : Pivot} {z j h : Nat} (rect : Rect a h) :
+    Rect (copyRaw a p z j) h := by
+  intro col m
+  obtain ⟨old, mem, eq⟩ := List.mem_map.mp m
+  subst col
+  rw [List.length_map, List.length_zipIdx]
+  exact rect _ (List.mem_of_mem_drop (List.mem_of_mem_take (List.fst_mem_of_mem_zipIdx mem)))
+
+theorem rect_append {a b : Matrix} {h : Nat} (ra : Rect a h) (rb : Rect b h) :
+    Rect (a ++ b) h :=
+  fun col m => (List.mem_append.mp m).elim (ra col) (rb col)
+
+theorem prepared_width {s : Snap} (placed : s.active < s.matrix.length) :
+    s.prepare.matrix.length = s.active+1 := by
+  change (trim (s.matrix.take (s.active+1))).length = s.active+1
+  rw [length_trim, List.length_take, Nat.min_eq_left (by omega)]
+
+theorem copyRaw_length {a : Matrix} {p : Pivot} {z j : Nat} (h : z ≤ a.length) :
+    (copyRaw a p z j).length = z-p.binder := by
+  simp [copyRaw, length_block h]
+
+private theorem colAt_copyHead {a : Matrix} {p : Pivot} {z j : Nat} {col : List Nat}
+    (lt : p.binder < z) (atB : a[p.binder]? = some col) :
+    (copyRaw a p z j)[0]? = some
+      (col.zipIdx.map fun (x,k) =>
+        if k < p.row then x + j * (digit a z k - digit a p.binder k) else x) := by
+  rw [copyRaw, List.getElem?_map, List.getElem?_zipIdx]
+  have head : (block a p.binder z)[0]? = some col := by
+    simp [block, List.getElem?_drop, Nat.sub_pos_of_lt lt, atB]
+  simp [head]
+
+/-- First copy at the old active position. Earlier columns are unchanged
+and comparison uses original addresses, not a newly selected pivot. -/
+theorem expand_two_digit_before {a : Matrix} {p : Pivot} {z i k : Nat}
+    (last : a.length = z+1) (top : topAt a z = some p) (hi : i < z) :
+    digit (expand a 2) i k = digit a i k := by
+  rw [expand_two_copy a p z last top, digit_trim]
+  unfold digit entry
+  have zwidth : (a.take z).length = z := by simp [List.length_take, last]
+  rw [List.getElem?_append_left (by simp [zwidth]; omega),
+      List.getElem?_append_left (by omega), List.getElem?_take, if_pos hi]
+
+theorem expand_two_digit_active {a : Matrix} {p : Pivot} {z k : Nat}
+    (last : a.length = z+1) (top : topAt a z = some p) :
+    digit (expand a 2) z k =
+      if k < p.row then digit a z k else digit a p.binder k := by
+  have hpar := topAt_parent top
+  have bindLt := (parent_spec hpar).1
+  have hz : z < a.length := by omega
+  have hb : p.binder < a.length := by omega
+  let col := a[p.binder]
+  have atB : a[p.binder]? = some col := List.getElem?_eq_getElem hb
+  have head := colAt_copyHead (j := 1) bindLt atB
+  let raw := a.take z ++ copyRaw a p z 1 ++ copyRaw a p z 2
+  have zwidth : (a.take z).length = z := by simp [List.length_take, last]
+  have rwRaw : raw[z]? = some (col.zipIdx.map (fun (x,k) =>
+      if k < p.row then x + 1 * (digit a z k - digit a p.binder k) else x)) := by
+    change (a.take z ++ copyRaw a p z 1 ++ copyRaw a p z 2)[z]? = _
+    rw [List.getElem?_append_left (by
+          rw [List.length_append, zwidth, copyRaw_length (by omega)]; omega),
+        List.getElem?_append_right (by simp [zwidth]), zwidth, Nat.sub_self, head]
+  rw [expand_two_copy a p z last top, digit_trim]
+  change digit raw z k = _
+  unfold digit entry
+  rw [rwRaw, atB]
+  change ((col.zipIdx.map _)[k]?).getD 0 = _
+  rw [List.getElem?_map, List.getElem?_zipIdx]
+  cases hc : col[k]? with
+  | none =>
+    have hk : ¬ k < p.row := by
+      intro low
+      have r : ∃ x, entry a p.binder p.row = some x := by
+        have witness := (parent_spec hpar).2
+        cases he : entry a p.binder p.row with
+        | none => cases hf : entry a z p.row <;> simp [entryLt,he,hf] at witness
+        | some x => exact ⟨x,rfl⟩
+      obtain ⟨x, hx⟩ := r
+      rw [entry, atB] at hx
+      have topBound := (List.getElem?_eq_some_iff.mp hx).1
+      have absent := List.getElem?_eq_none_iff.mp hc
+      omega
+    simp [hc,hk]
+  | some x =>
+    by_cases hk : k < p.row
+    · have less := ancestor_lower_digit (k := k) (Nat.le_of_lt hk) (parent_is_ancestor hpar)
+      have eq : digit a p.binder k = x := by simp [digit, entry, atB, hc]
+      simp [hk]
+      change x + (digit a z k - digit a p.binder k) = digit a z k
+      rw [eq] at less ⊢
+      omega
+    · simp [hc,hk]
+
+/-- Numeric effect of the *whole* computed peel, including trim and then
+the fixed-active prefix preparation. At a higher row the new digit may
+increase: only the pivot row and the tied prefix constrain comparison. -/
+theorem peel_digit {s : Snap} {p : Pivot} {i k : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p)
+    (hi : i ≤ s.active) :
+    digit (s.expandAt 2 s.active).prepare.matrix i k =
+      if i < s.active then digit s.matrix i k
+      else if k < p.row then digit s.matrix s.active k else digit s.matrix p.binder k := by
+  rw [digit_prepare (by simpa [Snap.expandAt] using hi)]
+  change digit (expand s.matrix 2) i k = _
+  by_cases early : i < s.active
+  · simp [early, expand_two_digit_before last top early]
+  · have eq : i = s.active := by omega
+    subst i
+    simpa using (expand_two_digit_active (k := k) last top)
+
+
+theorem Walk.comparable {p : Nat → Option Nat} {i j z n m : Nat}
+    (w : Walk p i z n) (v : Walk p j z m) :
+    (∃ k, Walk p i j k) ∨ (∃ k, Walk p j i k) := by
+  induction w generalizing j m with
+  | here => exact .inr ⟨_,v⟩
+  | back e step ih =>
+    cases v with
+    | here => exact .inl ⟨_, .back e step⟩
+    | back f tail =>
+      have eq := Option.some.inj (e.symm.trans f)
+      subst eq
+      exact ih tail
+
+theorem ancestor_between {a : Matrix} {r i b z : Nat}
+    (hi : ancestor a r i z = true) (hb : ancestor a r b z = true) (earlier : i < b) :
+    ancestor a r i b = true := by
+  obtain ⟨_, _, _, w⟩ := walk_of_mem_ancestors (List.contains_iff_mem.mp hi)
+  obtain ⟨_, _, _, v⟩ := walk_of_mem_ancestors (List.contains_iff_mem.mp hb)
+  rcases w.comparable v with ⟨k, good⟩ | ⟨k, nope⟩
+  · have up := good.length_le (fun e => (parent_spec e).1)
+    have kn : 0 < k := by
+      by_cases eq : k = 0
+      · subst k
+        cases good
+        omega
+      · omega
+    exact List.contains_iff_mem.mpr (good.in_ancestors kn (by omega))
+  · have up := nope.length_le (fun e => (parent_spec e).1)
+    omega
+
+theorem ancestor_join {a : Matrix} {r i b z : Nat}
+    (hi : ancestor a r i b = true) (hb : ancestor a r b z = true) :
+    ancestor a r i z = true := by
+  obtain ⟨k, kp, _, w⟩ := walk_of_mem_ancestors (List.contains_iff_mem.mp hi)
+  obtain ⟨m, mp, _, v⟩ := walk_of_mem_ancestors (List.contains_iff_mem.mp hb)
+  have bound := (w.join v).length_le (fun e => (parent_spec e).1)
+  exact List.contains_iff_mem.mpr ((w.join v).in_ancestors (by omega) (by omega))
+
+def candidate (a : Matrix) (r i j : Nat) : Bool :=
+  match r with
+  | 0 => entryLt a 0 i j
+  | r+1 => ancestor a r i j && entryLt a (r+1) i j
+
+theorem parent_candidate {a : Matrix} {r j : Nat} (h : j < a.length) :
+    parent a r j = greatestBelow (fun i => candidate a r i j) j := by
+  cases r <;> simp [parent, candidate, ancestor, h]
+
+private theorem greatestBelow_cut {f g : Nat → Bool} {b z : Nat} (le : b ≤ z)
+    (inside : ∀ i, i < b → f i = g i)
+    (outside : ∀ i, b ≤ i → i < z → f i = false) :
+    greatestBelow f z = greatestBelow g b := by
+  induction z with
+  | zero =>
+    have eq : b = 0 := by omega
+    subst b
+    rfl
+  | succ z ih =>
+    by_cases bz : b ≤ z
+    · rw [greatestBelow, outside z bz (by omega)]
+      exact ih bz (fun i bi iz => outside i bi (by omega))
+    · have eq : b = z+1 := by omega
+      subst b
+      exact greatestBelow_congr inside
+
+theorem rect_expand_two {a : Matrix} {p : Pivot} {z n : Nat}
+    (r : Rect a n) (last : a.length = z+1) (top : topAt a z = some p) :
+    ∃ m, Rect (expand a 2) m := by
+  rw [expand_two_copy a p z last top]
+  exact ⟨_,rect_trim (rect_append (rect_append (rect_take r) (rect_copyRaw r)) (rect_copyRaw r))⟩
+
+theorem peel_rect_width {s : Snap} {p : Pivot} {n : Nat} (r : Rect s.matrix n)
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p) :
+    (∃ m, Rect (s.expandAt 2 s.active).prepare.matrix m) ∧
+      (s.expandAt 2 s.active).prepare.matrix.length = s.active+1 := by
+  obtain ⟨m, re⟩ := rect_expand_two r last top
+  refine ⟨⟨_,rect_trim (rect_take re)⟩, ?_⟩
+  apply prepared_width
+  change s.active < (expand s.matrix 2).length
+  have bound := (parent_spec (topAt_parent top)).1
+  have eq : s.matrix.length-1 = s.active := by omega
+  have w := expand_width_of_pivot (n:=2) (eq ▸ top)
+  rw [eq] at w
+  omega
+
+theorem peel_ancestor_below {s : Snap} {p : Pivot} {row b h : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (lower : row < p.row) :
+    ancestor (s.expandAt 2 s.active).prepare.matrix row b s.active =
+      ancestor s.matrix row b s.active := by
+  obtain ⟨⟨h', rp⟩, w⟩ := peel_rect_width r last top
+  have equal := ancestors_prefix r rp (by omega : s.active < s.matrix.length)
+    (by omega : s.active < (s.expandAt 2 s.active).prepare.matrix.length)
+    (row := row) (fun k i hk hi => by
+      rw [peel_digit last top hi]
+      split
+      · rfl
+      · rename_i hi'
+        have eq : i = s.active := by omega
+        subst i
+        simp [show k < p.row by omega]) (z:=s.active) (fuel:=s.active) (by omega)
+  unfold ancestor
+  rw [equal]
+
+theorem peel_parents_before {s : Snap} {p : Pivot} {row i h : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) (earlier : i < s.active) :
+    parent (s.expandAt 2 s.active).prepare.matrix row i = parent s.matrix row i := by
+  obtain ⟨⟨_, targetR⟩, w⟩ := peel_rect_width r last top
+  refine parent_prefix targetR r (by omega) (by omega) row ?_ i (Nat.le_refl i)
+  intro k x y _ hx hy
+  exact ⟨by rw [peel_digit last top (by omega)]; simp [show x < s.active by omega],
+    by rw [peel_digit last top (by omega)]; simp [show y < s.active by omega]⟩
+
+
+/-- At the pivot row new active has exactly the earlier binder's own
+parent, not the binder itself. The proof checks both sides of that old
+binder cutoff in the candidate scan. -/
+theorem peel_parent_at_pivot {s : Snap} {p : Pivot} {h : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p) :
+    parent (s.expandAt 2 s.active).prepare.matrix p.row s.active =
+      parent s.matrix p.row p.binder := by
+  obtain ⟨⟨ht, rt⟩, wt⟩ := peel_rect_width r last top
+  let t := (s.expandAt 2 s.active).prepare.matrix
+  change parent t p.row s.active = _
+  have pOld := topAt_parent top
+  have bz := (parent_spec pOld).1
+  have ta : s.active < t.length := by change s.active < (s.expandAt 2 s.active).prepare.matrix.length; omega
+  have sz : s.active < s.matrix.length := by omega
+  have sb : p.binder < s.matrix.length := by omega
+  have tw {i : Nat} (lt : i < s.active) :
+      entryLt t p.row i s.active = entryLt s.matrix p.row i p.binder := by
+    rw [entryLt_eq_digits rt (by omega) ta, entryLt_eq_digits r (by omega) sb]
+    simp only [peel_digit last top (Nat.le_of_lt lt), if_pos lt,
+      peel_digit last top (Nat.le_refl s.active), Nat.lt_irrefl, if_false]
+  have oldMax := greatestBelow_spec ((parent_candidate sz).symm.trans pOld)
+  rw [parent_candidate ta, parent_candidate sb]
+  apply greatestBelow_cut (Nat.le_of_lt bz)
+  · intro i ib
+    have iz : i < s.active := by omega
+    cases hrow : p.row with
+    | zero =>
+      simpa only [hrow,candidate] using tw iz
+    | succ k =>
+      have low : k < p.row := by omega
+      have comp := peel_ancestor_below (b := i) r last top low
+      have bAnc := ancestor_lower (Nat.le_of_lt low) (parent_is_ancestor pOld)
+      have iAnc : ancestor s.matrix k i s.active = ancestor s.matrix k i p.binder := by
+        cases av : ancestor s.matrix k i s.active <;>
+          cases bv : ancestor s.matrix k i p.binder <;> try rfl
+        · have wrong := ancestor_join bv bAnc
+          simp [av] at wrong
+        · have wrong := ancestor_between av bAnc ib
+          simp [bv] at wrong
+      simp only [candidate]
+      rw [show ancestor t k i s.active = ancestor s.matrix k i s.active from comp, iAnc,
+        show entryLt t (k+1) i s.active = entryLt s.matrix (k+1) i p.binder by
+          simpa only [hrow] using tw iz]
+  · intro i ib iz
+    have strict : digit s.matrix p.binder p.row < digit s.matrix s.active p.row :=
+      (parent_gap pOld).2
+    by_cases eq : i = p.binder
+    · subst i
+      have falseCmp : entryLt t p.row p.binder s.active = false := by
+        rw [tw bz, entryLt_eq_digits r sb sb]
+        simp
+      cases hrow : p.row <;> rw [hrow] at falseCmp <;> simp [candidate, falseCmp]
+    · cases isGood : candidate t p.row i s.active with
+      | false => rfl
+      | true =>
+        have newLt : entryLt t p.row i s.active = true := by
+          cases hrow : p.row <;> simp only [hrow,candidate,Bool.and_eq_true_iff] at isGood
+          · simpa only [hrow] using isGood
+          · simpa only [hrow] using isGood.2
+        rw [tw iz, entryLt_eq_digits r (by omega) sb, decide_eq_true_eq] at newLt
+        have oldLt : entryLt s.matrix p.row i s.active = true := by
+          rw [entryLt_eq_digits r (by omega) sz, decide_eq_true_eq]
+          exact Nat.lt_trans newLt strict
+        have oldGood : candidate s.matrix p.row i s.active = true := by
+          cases hrow : p.row with
+          | zero => simpa only [hrow,candidate] using oldLt
+          | succ k =>
+            have low : k < p.row := by omega
+            have comp := peel_ancestor_below (b := i) r last top low
+            simp only [hrow,candidate,Bool.and_eq_true_iff] at isGood ⊢
+            exact ⟨(show ancestor t k i s.active = ancestor s.matrix k i s.active from comp) ▸ isGood.1,
+              by simpa only [hrow] using oldLt⟩
+        have out := oldMax.2.2 i iz oldGood
+        omega
+
+theorem Walk.copy_before {p q : Nat → Option Nat} {i j n bound : Nat}
+    (w : Walk p i j n) (early : j < bound)
+    (small : ∀ {x y}, p x = some y → y < x)
+    (parents : ∀ x, x < bound → p x = q x) :
+    Walk q i j n := by
+  induction w with
+  | here => exact .here
+  | back e tail ih =>
+    have prev := small e
+    exact .back ((parents _ early) ▸ e) (ih (by omega))
+
+/-- The demanded edge survives the exact nonterminal peel. In the equal
+row case it is the saved ancestor strictly earlier than the old pivot. -/
+theorem peel_keeps_selected {s : Snap} {p : Pivot} {row b h : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1)
+    (top : topAt s.matrix s.active = some p)
+    (edge : ancestor s.matrix row b s.active = true) (different : p ≠ ⟨row,b⟩) :
+    ancestor (s.expandAt 2 s.active).prepare.matrix row b s.active = true := by
+  have topRank : row ≤ p.row := by
+    obtain ⟨q, hq, order, _⟩ := topAt_of_ancestor edge
+    have eq := Option.some.inj (hq.symm.trans top)
+    subst q
+    exact order
+  by_cases smallRow : row < p.row
+  · rw [peel_ancestor_below r last top smallRow]
+    exact edge
+  have rowEq : row = p.row := by omega
+  subst row
+  have unequal : p.binder ≠ b := by
+    intro eq
+    apply different
+    cases p
+    simp_all
+  have old := topAt_parent top
+  have new := peel_parent_at_pivot r last top
+  let t := (s.expandAt 2 s.active).prepare.matrix
+  have hWalk := walk_of_mem_ancestors (List.contains_iff_mem.mp edge)
+  obtain ⟨k,kp,_,up⟩ := hWalk
+  cases up with
+  | here => omega
+  | back e tail =>
+    have eq := Option.some.inj (e.symm.trans old)
+    subst eq
+    cases tail with
+    | here => contradiction
+    | back inner rest =>
+      have small := (parent_spec inner).1
+      have early := (parent_spec old).1
+      have copy := rest.copy_before (q := parent t p.row) (bound := s.active)
+        (by omega) (fun e' => (parent_spec e').1)
+        (fun i hi => (peel_parents_before r last top hi (row := p.row)).symm)
+      have final : Walk (parent t p.row) b s.active (_+1) := .back (new.trans inner) copy
+      have cap := final.length_le (fun e' => (parent_spec e').1)
+      exact List.contains_iff_mem.mpr (final.in_ancestors (by omega) (by omega))
+
+
+private theorem foldCell_hit {xs : List (Nat × Nat)} {acc : Nat} :
+    xs.foldl cellStep acc = acc ∨ ∃ x k,
+      (x,k) ∈ xs ∧ x ≠ 0 ∧ xs.foldl cellStep acc = k+1 := by
+  induction xs generalizing acc with
+  | nil => simp
+  | cons c xs ih =>
+    rcases c with ⟨x,k⟩
+    simp only [List.foldl_cons]
+    rcases ih (acc := cellStep acc (x,k)) with keep | ⟨y,j,mem,neq,e⟩
+    · by_cases hz : x = 0
+      · exact .inl (by simpa [cellStep,hz] using keep)
+      · exact .inr ⟨x,k,by simp,hz,by simpa [cellStep,hz] using keep⟩
+    · exact .inr ⟨y,j,by simp [mem],neq,e⟩
+
+theorem supportHeight_hit {col : List Nat} (nz : supportHeight col ≠ 0) :
+    ∃ x k, col[k]? = some x ∧ x ≠ 0 ∧ supportHeight col = k+1 := by
+  rcases foldCell_hit (xs := col.zipIdx) (acc := 0) with z | ⟨x,i,m,nonzero,h⟩
+  · exact False.elim (nz z)
+  · exact ⟨x,i,List.mk_mem_zipIdx_iff_getElem?.mp m,nonzero,h⟩
+
+private theorem foldHeight_hit {a : Matrix} {acc : Nat} :
+    a.foldl heightStep acc = acc ∨ ∃ col ∈ a, a.foldl heightStep acc = supportHeight col := by
+  induction a generalizing acc with
+  | nil => simp
+  | cons hd tl ih =>
+    simp only [List.foldl_cons]
+    rcases ih (acc := heightStep acc hd) with op | ⟨col,mem,eq⟩
+    · by_cases bound : supportHeight hd ≤ acc
+      · exact .inl (by simpa [heightStep,Nat.max_eq_left bound] using op)
+      · exact .inr ⟨hd,by simp,by simpa [heightStep,Nat.max_eq_right (by omega : acc ≤ supportHeight hd)] using op⟩
+    · exact .inr ⟨col,by simp [mem],eq⟩
+
+theorem height_hit {a : Matrix} (nz : height a ≠ 0) : ∃ i k x,
+    height a = k+1 ∧ digit a i k = x ∧ x ≠ 0 := by
+  rcases foldHeight_hit (a := a) (acc := 0) with z | ⟨col,mem,eq⟩
+  · exact False.elim (nz z)
+  obtain ⟨x,k,cell,nonzero,support⟩ := supportHeight_hit (by
+    intro hem
+    apply nz
+    exact eq.trans hem)
+  obtain ⟨i,hi,hc⟩ := List.mem_iff_getElem.mp mem
+  have entryAt : a[i]? = some col := by rw [List.getElem?_eq_getElem hi,hc]
+  exact ⟨i,k,x,eq.trans support,by simp [digit,entry,entryAt,cell],nonzero⟩
+
+theorem digit_pos_below_height {a : Matrix} {i k : Nat} (nz : digit a i k ≠ 0) :
+    k < height a := by
+  cases h : a[i]? with
+  | none => simp [digit,entry,h] at nz
+  | some col =>
+    cases r : col[k]? with
+    | none => simp [digit,entry,h,r] at nz
+    | some x =>
+      have hx : x ≠ 0 := by simpa [digit,entry,h,r] using nz
+      have atCol := supportHeight_ge r hx
+      obtain ⟨_,eq⟩ := List.getElem?_eq_some_iff.mp h
+      exact Nat.lt_of_lt_of_le atCol (foldHeight_ge_mem (List.mem_of_getElem eq))
+
+theorem height_of_digits {a b : Matrix} (same : ∀ i k, digit a i k = digit b i k) :
+    height a = height b := by
+  have dir : ∀ (a b : Matrix), (∀ i k, digit a i k = digit b i k) → height a ≤ height b := by
+    intro a b same
+    by_cases z : height a = 0
+    · omega
+    · obtain ⟨i,k,x,h,y,nonzero⟩ := height_hit z
+      have np : digit b i k ≠ 0 := by rwa [← same i k,y]
+      have bound := digit_pos_below_height np
+      omega
+  exact Nat.le_antisymm (dir a b same) (dir b a (fun i k => (same i k).symm))
+
+theorem trim_idem (a : Matrix) : trim (trim a) = trim a := by
+  have h := height_of_digits (digit_trim a)
+  change (a.map (·.take (height a))).map (·.take (height (trim a))) =
+    a.map (·.take (height a))
+  rw [h,List.map_map]
+  simp [Function.comp_def,List.take_take]
+
+theorem rect_is_rectangular {a : Matrix} {n : Nat} (r : Rect a n) : rectangular a = true := by
+  cases a with
+  | nil => rfl
+  | cons hd tl =>
+    change tl.all (fun b => b.length == hd.length) = true
+    apply List.all_eq_true.mpr
+    intro col mem
+    have c := r col (by simp [mem])
+    have hd' := r hd (by simp)
+    simp [c,hd']
+
+theorem trim_valid {a : Matrix} {h : Nat} (r : Rect a h) :
+    validMatrix (trim a) = true := by
+  simp [validMatrix,rect_is_rectangular (rect_trim r),trim_idem]
+
+theorem peel_matrix_valid {s : Snap} {p : Pivot} {h : Nat} (r : Rect s.matrix h)
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p) :
+    validMatrix (s.expandAt 2 s.active).matrix = true ∧
+      validMatrix (s.expandAt 2 s.active).prepare.matrix = true := by
+  obtain ⟨he, re⟩ := rect_expand_two r last top
+  refine ⟨?_,trim_valid (rect_take re)⟩
+  show validMatrix (expand s.matrix 2) = true
+  rw [expand_two_copy s.matrix p s.active last top]
+  exact trim_valid (rect_append (rect_append (rect_take r) (rect_copyRaw r)) (rect_copyRaw r))
+
+theorem peel_digit_supply {start s : Snap} {p : Pivot}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p)
+    (supply : ∀ i k, i ≤ s.active → ∃ j, j ≤ start.active ∧
+      digit s.matrix i k = digit start.matrix j k) :
+    ∀ i k, i ≤ s.active → ∃ j, j ≤ start.active ∧
+      digit (s.expandAt 2 s.active).prepare.matrix i k = digit start.matrix j k := by
+  intro i k hi
+  rw [peel_digit last top hi]
+  split
+  · exact supply i k hi
+  · split
+    · exact supply s.active k (Nat.le_refl _)
+    · have earlier := (parent_spec (topAt_parent top)).1
+      exact supply p.binder k (Nat.le_of_lt earlier)
+
+theorem alphabets_ordered (s : Snap) (r : Nat) :
+    (alphabets s r).Pairwise (fun a b => a.1 < b.1) := by
+  unfold alphabets
+  rw [List.pairwise_map]
+  exact List.pairwise_lt_range.drop (i := r)
+
+theorem alphabets_has_row {s : Snap} {r q H : Nat}
+    (height : (s.matrix.head?.map List.length |>.getD 0) = H)
+    (ge : r ≤ q) (lt : q < H) : ∃ ds, (q,ds) ∈ alphabets s r := by
+  unfold alphabets
+  rw [height]
+  refine ⟨_,List.mem_map.mpr ⟨q,?_ ,rfl⟩⟩
+  rw [List.mem_iff_getElem]
+  refine ⟨q-r, ?_, ?_⟩
+  · rw [List.length_drop,List.length_range]
+    omega
+  · have eq : r + (q-r) = q := by omega
+    simp [List.getElem_drop, eq]
+
+/-- Digit alphabets are chosen once at exposure start, not recomputed at
+every peel. The rank descends at the actual top row. -/
+theorem peel_lex_covered {start s : Snap} {p : Pivot} {row H : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p)
+    (rows : (start.matrix.head?.map List.length |>.getD 0) = H)
+    (low : row ≤ p.row) (within : p.row < H)
+    (supply : ∀ i k, i ≤ s.active → ∃ j, j ≤ start.active ∧
+      digit s.matrix i k = digit start.matrix j k) :
+    DigitLex (s.expandAt 2 s.active).prepare s (alphabets start row) ∧
+      covered (alphabets start row) (s.expandAt 2 s.active).prepare = true := by
+  refine ⟨digitLex_of_pivot (q := p.row) ?_ ?_ (alphabets_ordered _ _)
+    (alphabets_has_row rows low within), ?_⟩
+  · intro k lb
+    change digit (s.expandAt 2 s.active).prepare.matrix s.active k = _
+    simp [peel_digit last top (Nat.le_refl s.active),lb]
+  · change digit (s.expandAt 2 s.active).prepare.matrix s.active p.row < _
+    simpa [peel_digit last top (Nat.le_refl s.active)] using (parent_gap (topAt_parent top)).2
+  · apply covered_of_old_digits
+    intro k
+    exact peel_digit_supply last top supply s.active k (Nat.le_refl _)
+
+
+theorem digit_not_a_column {a : Matrix} {i k : Nat} (hi : a.length ≤ i) :
+    digit a i k = 0 := by
+  simp [digit,entry,List.getElem?_eq_none hi]
+
+theorem digit_take_after {a : Matrix} {i n k : Nat} (hi : n ≤ i) :
+    digit (a.take n) i k = 0 := by
+  exact digit_not_a_column (by rw [List.length_take]; omega)
+
+theorem height_take_le (a : Matrix) (n : Nat) : height (a.take n) ≤ height a := by
+  by_cases nz : height (a.take n) = 0
+  · omega
+  obtain ⟨i,k,x,eq,atX,xnz⟩ := height_hit nz
+  have hi : i < n := by
+    by_cases yes : i < n
+    · exact yes
+    · rw [digit_take_after (by omega)] at atX
+      exact False.elim (xnz atX.symm)
+  rw [digit_take hi] at atX
+  have q := digit_pos_below_height (show digit a i k ≠ 0 by rwa [atX])
+  omega
+
+theorem trim_take_trim (a : Matrix) (n : Nat) :
+    trim ((trim a).take n) = trim (a.take n) := by
+  have heights : height ((trim a).take n) = height (a.take n) := by
+    apply height_of_digits
+    intro i k
+    by_cases hi : i < n
+    · rw [digit_take hi,digit_take hi,digit_trim]
+    · rw [digit_take_after (by omega),digit_take_after (by omega)]
+  change (((a.map (·.take (height a))).take n).map
+    (·.take (height ((trim a).take n)))) = (a.take n).map (·.take (height (a.take n)))
+  rw [heights,← List.map_take,List.map_map]
+  simp [Function.comp_def,List.take_take,Nat.min_eq_left (height_take_le a n)]
+
+theorem repeated_zero_path {a : Matrix} {n h : Nat} (r : Rect a h)
+    (v : validMatrix a = true) (le : n ≤ a.length) :
+    Path a (List.replicate (a.length-n) 0) (trim (a.take n)) := by
+  generalize hdiff : a.length-n = fuel
+  induction fuel generalizing a h with
+  | zero =>
+    have equal : n = a.length := by omega
+    have atEnd : trim (a.take n) = a := by
+      rw [List.take_of_length_le (by omega)]
+      exact of_decide_eq_true (Bool.and_eq_true_iff.mp v).2
+    rw [atEnd]
+    exact .nil v
+  | succ k ih =>
+    have pos : 0 < a.length := by omega
+    have chang := expand_zero_changes pos
+    have w : (expand a 0).length = a.length-1 := by
+      simp [expand_zero,length_trim,List.length_take,Nat.min_eq_left (by omega : a.length-1 ≤ a.length)]
+    have rep : (expand a 0).length-n = k := by omega
+    have nex : n ≤ (expand a 0).length := by omega
+    have rv : Rect (expand a 0) (height (a.take (a.length-1))) := by
+      rw [expand_zero]
+      exact rect_trim (rect_take r)
+    have vv : validMatrix (expand a 0) = true := by
+      rw [expand_zero]
+      exact trim_valid (rect_take r)
+    have tail := ih rv vv nex rep
+    have final : trim ((expand a 0).take n) = trim (a.take n) := by
+      rw [expand_zero,trim_take_trim,List.take_take,Nat.min_eq_left (by omega)]
+    rw [final] at tail
+    exact .step v chang tail
+
+theorem prepare_path {s : Snap} (v : s.valid = true) :
+    Path s.matrix s.trimWord s.prepare.matrix := by
+  simp only [Snap.valid,Bool.and_eq_true_iff,decide_eq_true_eq] at v
+  obtain ⟨n,r⟩ := rect_of_rectangular (Bool.and_eq_true_iff.mp v.1.1).1
+  exact repeated_zero_path r v.1.1 (by omega)
+
+theorem expand_of_top {a : Matrix} {p : Pivot} {z n : Nat}
+    (last : a.length = z+1) (top : topAt a z = some p) :
+    expand a n = trim (a.take p.binder ++ (List.range (n+1)).flatMap (copyRaw a p z)) := by
+  have eq : a.length-1=z := by omega
+  simp only [expand,eq,top]
+  rfl
+
+theorem rect_flatMap {xs : List α} {f : α → Matrix} {h : Nat}
+    (all : ∀ x, Rect (f x) h) : Rect (xs.flatMap f) h := by
+  induction xs with
+  | nil => simp [Rect]
+  | cons x xs ih =>
+    rw [List.flatMap_cons]
+    exact rect_append (all x) ih
+
+theorem expand_valid_of_top {a : Matrix} {p : Pivot} {z h n : Nat}
+    (r : Rect a h) (last : a.length = z+1) (top : topAt a z = some p) :
+    validMatrix (expand a n) = true := by
+  rw [expand_of_top last top]
+  exact trim_valid (rect_append (rect_take r) (rect_flatMap (fun j => rect_copyRaw r)))
+
+theorem rect_expand_of_top {a : Matrix} {p : Pivot} {z h n : Nat}
+    (r : Rect a h) (last : a.length = z+1) (top : topAt a z = some p) :
+    ∃ m, Rect (expand a n) m ∧ m ≤ h := by
+  rw [expand_of_top last top]
+  let raw := a.take p.binder ++ (List.range (n+1)).flatMap (copyRaw a p z)
+  have rect : Rect raw h := rect_append (rect_take r) (rect_flatMap (fun j => rect_copyRaw r))
+  exact ⟨height raw, rect_trim rect,
+    foldHeight_le (Nat.zero_le _) (fun col m => Nat.le_of_eq (rect col m))⟩
+
+private theorem length_repeat_flat {xs : List α} {n : Nat} :
+    (List.replicate n xs).flatten.length = n*xs.length := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    simp only [List.replicate_succ,List.flatten_cons,List.length_append,ih,Nat.succ_mul]
+    omega
+
+theorem expandLabels_matches_width {s : Snap} {p : Pivot} {n : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p)
+    (labels : s.labels.length = s.matrix.length) :
+    (expandLabels s.matrix s.labels n).length = (expand s.matrix n).length := by
+  have eq : s.matrix.length-1 = s.active := by omega
+  have bz := (parent_spec (topAt_parent top)).1
+  have w := expand_width_of_pivot (n := n) (eq ▸ top)
+  rw [eq] at w
+  simp only [expandLabels,eq,top,List.length_append,List.length_take,length_repeat_flat,
+    Nat.min_eq_left (by omega : p.binder ≤ s.labels.length),
+    length_block (by omega : s.active ≤ s.labels.length),w]
+
+theorem expanded_call_valid {s : Snap} {p : Pivot} {h n : Nat}
+    (r : Rect s.matrix h) (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p)
+    (labels : s.labels.length = s.matrix.length) (nonzero : n > 0) :
+    (s.expandAt n s.active).valid = true := by
+  have eq : s.matrix.length-1 = s.active := by omega
+  have w := expand_width_of_pivot (n := n) (eq ▸ top)
+  rw [eq] at w
+  have bz := (parent_spec (topAt_parent top)).1
+  have d : 0 < s.active-p.binder := by omega
+  have ml : 2*(s.active-p.binder) ≤ (n+1)*(s.active-p.binder) :=
+    Nat.mul_le_mul_right _ (by omega)
+  have lt : s.active < (expand s.matrix n).length := by omega
+  simp [Snap.valid,Snap.expandAt,expand_valid_of_top r last top,
+    lt,expandLabels_matches_width last top labels]
+
+theorem prepare_valid {s : Snap} (ok : s.valid = true) :
+    s.prepare.valid = true := by
+  simp only [Snap.valid,Bool.and_eq_true_iff,decide_eq_true_eq] at ok
+  obtain ⟨h,r⟩ := rect_of_rectangular (Bool.and_eq_true_iff.mp ok.1.1).1
+  have held := prepared_width ok.1.2
+  have width : s.prepare.labels.length = s.active+1 := by
+    simp only [Snap.prepare,List.length_take]
+    rw [Nat.min_eq_left (by omega)]
+  have good : validMatrix s.prepare.matrix = true := trim_valid (rect_take r)
+  have pop : s.prepare.active < s.active+1 := Nat.lt_succ_self s.active
+  simp [Snap.valid,good,pop,width,held]
+
+
+theorem head_len_of_rect {a : Matrix} {h : Nat} (r : Rect a h) (nz : 0 < a.length) :
+    (a.head?.map List.length |>.getD 0) = h := by
+  cases a with
+  | nil => simp at nz
+  | cons first later =>
+    simpa using r first (by simp)
+
+theorem prepare_ancestor {s : Snap} {row binder : Nat} (v : s.valid = true) :
+    ancestor s.prepare.matrix row binder s.active =
+      ancestor s.matrix row binder s.active := by
+  simp only [Snap.valid,Bool.and_eq_true_iff,decide_eq_true_eq] at v
+  obtain ⟨h,r⟩ := rect_of_rectangular (Bool.and_eq_true_iff.mp v.1.1).1
+  have rv := rect_trim (rect_take (n := s.active+1) r)
+  have w := prepared_width v.1.2
+  have eq := ancestors_prefix rv r (by omega : s.active < s.prepare.matrix.length)
+    v.1.2 (row := row) (fun _ _ _ hi => digit_prepare hi) (z := s.active)
+    (fuel := s.active) (by omega)
+  change ancestors (parent s.prepare.matrix row) s.active s.active = _ at eq
+  exact congrArg (·.contains binder) eq
+
+theorem parent_row_bounded {a : Matrix} {r z i h : Nat} (rect : Rect a h)
+    (p : parent a r z = some i) : r < h := by
+  obtain ⟨col,x,atZ,atR⟩ := parent_row_exists p
+  obtain ⟨_,e⟩ := List.getElem?_eq_some_iff.mp atZ
+  have ch := rect col (List.mem_of_getElem e)
+  obtain ⟨_,_⟩ := List.getElem?_eq_some_iff.mp atR
+  omega
+
+theorem rect_prepare_le {s : Snap} {h : Nat} (r : Rect s.matrix h) :
+    ∃ m, Rect s.prepare.matrix m ∧ m ≤ h := by
+  have t := rect_take (n := s.active+1) r
+  exact ⟨_,rect_trim t,
+    foldHeight_le (Nat.zero_le _) (fun col mem => Nat.le_of_eq (t col mem))⟩
+
+theorem call_copy_changes {s : Snap} {p : Pivot} {g : Nat}
+    (last : s.matrix.length = s.active+1) (top : topAt s.matrix s.active = some p) :
+    s.matrix ≠ (s.expandAt (g+2) s.active).matrix := by
+  have eq : s.matrix.length-1=s.active := by omega
+  have w := expand_width_of_pivot (n := g+2) (eq ▸ top)
+  rw [eq] at w
+  have earlier := (parent_spec (topAt_parent top)).1
+  have lt : 0 < s.active-p.binder := by omega
+  have mul := Nat.mul_le_mul_right (s.active-p.binder) (by omega : 3 ≤ g+2+1)
+  intro eq
+  have same := congrArg List.length eq
+  change s.matrix.length = (expand s.matrix (g+2)).length at same
+  omega
+
+structure FixedActiveInv (start : Snap) (H row binder : Nat) (t : Snap) : Prop where
+  valid : t.valid = true
+  fixed : t.active = start.active
+  width : t.matrix.length = t.active+1
+  shape : ∃ h, Rect t.matrix h ∧ h ≤ H
+  edge : ancestor t.matrix row binder t.active = true
+  supply : ∀ i k, i ≤ t.active → ∃ j, j ≤ start.active ∧
+    digit t.matrix i k = digit start.matrix j k
+
+theorem fixedActive_laws {start : Snap} {H row binder : Nat}
+    (rows : (start.matrix.head?.map List.length |>.getD 0) = H) :
+    PeelLaws row binder (alphabets start row) (FixedActiveInv start H row binder) := by
+  refine ⟨fun _ q => q.valid, ?_, fun _ q => q.edge, ?_⟩
+  · intro t q
+    exact covered_of_old_digits (fun k => q.supply t.active k (Nat.le_refl _))
+  · intro t p q ht neq
+    obtain ⟨h,r,lh⟩ := q.shape
+    have pSize := Nat.lt_of_lt_of_le (parent_row_bounded r (topAt_parent ht)) lh
+    have labels := (Bool.and_eq_true_iff.mp q.valid).2
+    have v : (t.expandAt 2 t.active).valid = true :=
+      expanded_call_valid r q.width ht (of_decide_eq_true labels) (by omega)
+    have vp := prepare_valid v
+    have vWidth : t.active < (t.expandAt 2 t.active).matrix.length := by
+      have vp := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).2
+      exact of_decide_eq_true vp
+    have w := prepared_width (s := t.expandAt 2 t.active) vWidth
+    obtain ⟨eh, er, ehBound⟩ := rect_expand_of_top (n := 2) r q.width ht
+    obtain ⟨m,mr,mBound⟩ := rect_prepare_le (s := t.expandAt 2 t.active) er
+    have oldRow : row ≤ p.row := by
+      obtain ⟨p0, p0eq, le, _⟩ := topAt_of_ancestor q.edge
+      obtain rfl := Option.some.inj (p0eq.symm.trans ht)
+      exact le
+    have ⟨lex,cov⟩ := peel_lex_covered q.width ht rows oldRow pSize q.supply
+    have inv : FixedActiveInv start H row binder (t.expandAt 2 t.active).prepare :=
+      ⟨vp,q.fixed,w,⟨m,mr,by omega⟩,peel_keeps_selected r q.width ht q.edge neq,
+        peel_digit_supply q.width ht q.supply⟩
+    exact ⟨v,vp,expandTwo_changes q.width ht,cov,lex,inv,
+      .step (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp q.valid).1).1
+       (expandTwo_changes q.width ht) (prepare_path v)⟩
+
+/-- Ordinary call geometry from *any* exact normalized/rectangular
+snapshot and actual saved edge. No certificate table, guessed future
+route, generated-stock hypothesis, or primary WF appears as input.
+Only read/reference authority and terminal transport remain separate. -/
+theorem ordinary_call_route_total {s : Snap} {row binder grade : Nat}
+    (v : s.valid = true) (edge : ancestor s.matrix row binder s.active = true) :
+    ∃ c : Cert, build s (.call row binder grade) = some c ∧
+      c.word.isEmpty = false ∧ Path s.matrix c.word c.after.matrix := by
+  have pv := prepare_valid v
+  have placed : s.active < s.matrix.length :=
+    of_decide_eq_true (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp v).1).2
+  have wid := prepared_width placed
+  obtain ⟨H,hp⟩ := rect_of_rectangular
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp pv).1).1).1
+  have rows := head_len_of_rect hp (by omega)
+  have initial : FixedActiveInv s.prepare H row binder s.prepare :=
+    ⟨pv,rfl,wid,⟨H,hp,Nat.le_refl _⟩,by change ancestor s.prepare.matrix row binder s.active = true; rw [prepare_ancestor v]; exact edge,
+      fun i _k ii => ⟨i,ii,rfl⟩⟩
+  obtain ⟨e,run,inv,top,path⟩ := expose_path_success v initial (fixedActive_laws rows) (prepare_path v)
+  obtain ⟨h,r, _⟩ := inv.shape
+  have labels := of_decide_eq_true (Bool.and_eq_true_iff.mp inv.valid).2
+  have tValid := expanded_call_valid r inv.width top labels (by omega : grade+2 > 0)
+  let c : Cert := ⟨e.ready.expandAt (grade+2) e.ready.active, e.word ++ [grade+2],e.peels,[],none⟩
+  have step : Path e.ready.matrix [grade+2] c.after.matrix :=
+    .step (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp inv.valid).1).1
+      (call_copy_changes inv.width top)
+      (.nil (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp tValid).1).1)
+  exact ⟨c,by simp [build,run,require,tValid,c],by simp [c],path.append step⟩
+
+
+end Z2LexicalBM4PeelInvariant
+
+

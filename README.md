@@ -101,6 +101,8 @@ and the [30-polygon construction](tilings/collatz-30/ATTRIBUTION.md).
 
 ## Logic and complexity
 
+- **[Proof budgets and exact ordinal calibration for finite-order arithmetic](notes/logic/arithmetic-clock-calibration/README.md):** One explicit family of clocks calibrates the provable well-orders of full finite-order arithmetic from Z₂ to Zω, with sharp separation sentences and a primitive-recursive order of the exact limit type. [Lean sources and replay](notes/logic/arithmetic-clock-calibration/core/README.md). The PA/ε₀ anchor separates the paper argument from the verified operational and notation checks.
+
 - **[Positive two-variable logic: from NL to undecidability](notes/logic/positive-two-variable-logic/README.md)**. With order alone, every predicate-monotone two-variable sentence on finite words has a predicate-positive two-variable equivalent. For two NFAs and a fixed predicate set, positive nonseparability is NL-complete with order alone. Adding successor makes positive separation undecidable, even with just one letter predicate. [Paper (PDF)](notes/logic/positive-two-variable-logic/paper/paper.pdf)
 
 - **[Sharp prime-field width for cohomological consistency](notes/logic/cohomological-consistency/README.md)**. For Taylor templates on a domain of at least two elements and with an arity bound of at least three, the paper determines the exact worst-case width when the prime-field witnesses may differ but use the same surviving partial maps. The optimal general integer width remains open. [Paper (PDF)](notes/logic/cohomological-consistency/paper/paper.pdf)

@@ -25,3 +25,9 @@ Each project pins Mathlib locally. Run its build and audit commands from its own
 - [ℤ-Ramsey ultrafilters](../notes/set-theory/z-ramsey-ultrafilters/lean/README.md)
 - [Tall analytic ideals](../notes/set-theory/tall-analytic-ideals/lean/README.md)
 - [Dynamic regular languages](../notes/logic/dynamic-regular-languages/lean/README.md)
+
+## Finite-order proof budgets and ordinal calibration
+
+- [Native clock calibration](../notes/logic/arithmetic-clock-calibration/core/README.md) (Lean 4.36.0): fixed levels from Z₂, their strict separations, and the Zω limit comparison, without a Mathlib or BMS import.
+- [Optional ε₀ and Goodstein compatibility](../notes/logic/arithmetic-clock-calibration/pa-e0-compat/README.md): imports the public ordinal code and the restricted clock only when explicitly requested.
+- [Optional published BMS compatibility](../notes/logic/arithmetic-clock-calibration/published-bm4-book/README.md): proves the same closed Z₂ source and runtime interface from Goucher’s pinned theorem, independently of the native core build.

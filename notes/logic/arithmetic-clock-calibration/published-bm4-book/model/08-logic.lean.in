@@ -1,0 +1,2090 @@
+theorem lowerContractionRight (d : Depth) (p : Pf) (t s : Seq)
+    (hP : Z2Source.infer d p = some t)
+    (hOld : Z2Source.infer d (.ctrR p) = some s) (hLower : LowerGood d p t) :
+    LowerGood d (.ctrR p) s := by
+  obtain ⟨a,rs,hl,rfl⟩ := rightCtrView d p t s hP hOld
+  let u : Seq := ⟨t.left,a :: rs⟩
+  let Γ := Z2LexicalHilbertIngress.qleft u
+  let out := Z2LexicalHilbertIngress.qright u
+  have hSlotsOK : (0 :: (@Z2LexicalHilbertIngress.slots) out.length 0).mapM (fun j => out[j]?) = some (Z2LexicalHilbertIngress.qright t) := by
+    have e : Z2LexicalHilbertIngress.qright t = Formula.quote a :: Formula.quote a :: rs.map Formula.quote := by
+      change t.right.map Formula.quote = _
+      rw [hl]
+      rfl
+    rw [e]
+    exact ctrIndices _ _
+  obtain ⟨x,hx,hxs,hxg⟩ := hLower
+  obtain ⟨r,hr,hrg⟩ := mapRightReplay d Γ out (Z2LexicalHilbertIngress.qright t) _ x.lowered hxg
+    (checkedQuotedRight d _ u hOld) hSlotsOK
+  have hs := sameReplay d Γ (Formula.alternatives out) r hrg
+  refine ⟨⟨u,r⟩,?_,rfl,hrg⟩
+  rw [lower,hOld]
+  change (do
+    let v ← (do
+      let x' ← lower d p
+      Z2LexicalHilbertIngress.mapRight d x'.lowered out (Z2LexicalHilbertIngress.qright x'.source) (0 :: (@Z2LexicalHilbertIngress.slots) out.length 0))
+    let z ← Z2LexicalHilbertIngress.same v Γ (Formula.alternatives out)
+    some (Work.mk u z)) = _
+  simp [hx,hxs,hr,hs,Bind.bind,Option.bind]
+
+theorem lowerExchangeLeft (d : Depth) (i : Nat) (p : Pf) (t s : Seq)
+    (hP : Z2Source.infer d p = some t)
+    (hOld : Z2Source.infer d (.swapL i p) = some s) (hLower : LowerGood d p t) :
+    LowerGood d (.swapL i p) s := by
+  have hz := hOld
+  simp only [Z2Source.infer,hP,Bind.bind,Option.bind_eq_some_iff,Option.some.injEq] at hz
+  obtain ⟨v,hv,ls,hl,hz⟩ := hz
+  have hv' : v = t := hv.symm
+  subst v
+  obtain rfl : (⟨ls,t.right⟩ : Seq) = s := (scopedResultFacts hz).2
+  let u : Seq := ⟨ls,t.right⟩
+  let Γ := Z2LexicalHilbertIngress.qleft u
+  let out := Formula.alternatives (Z2LexicalHilbertIngress.qright u)
+  have hg : ((List.range Γ.length).map (Z2LexicalHilbertIngress.swapIdx i)).mapM (fun j => Γ[j]?) = some (Z2LexicalHilbertIngress.qleft t) :=
+    swapReads Formula.quote i _ _ hl
+  obtain ⟨x,hx,hxs,hxg⟩ := hLower
+  obtain ⟨r,hr,hrg⟩ := mappedReplay d Γ (Z2LexicalHilbertIngress.qleft t) out x.lowered _ hxg
+    (checkedQuotedLeft d _ u hOld) hg
+  have hs := sameReplay d Γ out r hrg
+  refine ⟨⟨u,r⟩,?_,rfl,hrg⟩
+  rw [lower,hOld]
+  change (do
+    let v ← (do
+      let x' ← lower d p
+      Z2LexicalHilbertIngress.mapped x'.lowered Γ ((List.range Γ.length).map (Z2LexicalHilbertIngress.swapIdx i)))
+    let z ← Z2LexicalHilbertIngress.same v Γ out
+    some (Work.mk u z)) = _
+  simp [hx,hr,hs,Bind.bind,Option.bind]
+
+theorem lowerExchangeRight (d : Depth) (i : Nat) (p : Pf) (t s : Seq)
+    (hP : Z2Source.infer d p = some t)
+    (hOld : Z2Source.infer d (.swapR i p) = some s) (hLower : LowerGood d p t) :
+    LowerGood d (.swapR i p) s := by
+  have hz := hOld
+  simp only [Z2Source.infer,hP,Bind.bind,Option.bind_eq_some_iff,Option.some.injEq] at hz
+  obtain ⟨v,hv,rs,hl,hz⟩ := hz
+  have hv' : v = t := hv.symm
+  subst v
+  obtain rfl : (⟨t.left,rs⟩ : Seq) = s := (scopedResultFacts hz).2
+  let u : Seq := ⟨t.left,rs⟩
+  let Γ := Z2LexicalHilbertIngress.qleft u
+  let out := Z2LexicalHilbertIngress.qright u
+  have hg : ((List.range out.length).map (Z2LexicalHilbertIngress.swapIdx i)).mapM (fun j => out[j]?) = some (Z2LexicalHilbertIngress.qright t) :=
+    swapReads Formula.quote i _ _ hl
+  obtain ⟨x,hx,hxs,hxg⟩ := hLower
+  obtain ⟨r,hr,hrg⟩ := mapRightReplay d Γ out (Z2LexicalHilbertIngress.qright t) _ x.lowered hxg
+    (checkedQuotedRight d _ u hOld) hg
+  have hs := sameReplay d Γ (Formula.alternatives out) r hrg
+  refine ⟨⟨u,r⟩,?_,rfl,hrg⟩
+  rw [lower,hOld]
+  change (do
+    let v ← (do
+      let x' ← lower d p
+      Z2LexicalHilbertIngress.mapRight d x'.lowered out (Z2LexicalHilbertIngress.qright x'.source) ((List.range out.length).map (Z2LexicalHilbertIngress.swapIdx i)))
+    let z ← Z2LexicalHilbertIngress.same v Γ (Formula.alternatives out)
+    some (Work.mk u z)) = _
+  simp [hx,hxs,hr,hs,Bind.bind,Option.bind]
+
+
+
+
+
+
+
+/-- All structural rules in the old source are covered, with genuinely
+nested mixed-sort ExL. This is an inductive fragment, not a fixture ledger. -/
+inductive StructuralCore : Pf → Prop where
+  | ident (a : Fm) : StructuralCore (.ident a)
+  | bottom : StructuralCore .botL
+  | wkL (a : Fm) {p : Pf} : StructuralCore p → StructuralCore (.wkL a p)
+  | wkR (a : Fm) {p : Pf} : StructuralCore p → StructuralCore (.wkR a p)
+  | ctrL {p : Pf} : StructuralCore p → StructuralCore (.ctrL p)
+  | ctrR {p : Pf} : StructuralCore p → StructuralCore (.ctrR p)
+  | swapL (i : Nat) {p : Pf} : StructuralCore p → StructuralCore (.swapL i p)
+  | swapR (i : Nat) {p : Pf} : StructuralCore p → StructuralCore (.swapR i p)
+  | exL (ty : Ty) (a : Fm) (ctx : Seq) {p : Pf} :
+      StructuralCore p → StructuralCore (.exL ty a ctx p)
+
+theorem lowerStructuralCore {p : Pf} (adm : StructuralCore p) (d : Depth) (s : Seq)
+    (ho : Z2Source.infer d p = some s) : LowerGood d p s := by
+  induction adm generalizing d s with
+  | ident a => exact lowerIdent d a s ho
+  | bottom =>
+    change some (Z2Source.Seq.mk [.bot] []) = some s at ho
+    obtain rfl := Option.some.inj ho
+    exact lowerBottom d
+  | exL ty a ctx hi ih =>
+    have hh := ho
+    simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hh
+    obtain ⟨_,_,t,ht,_⟩ := hh
+    exact lowerExistentialLeft d ty a ctx _ s t ho ht (ih (d.enter ty) t ht)
+  | _ =>
+    have hh := ho
+    simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hh
+    obtain ⟨t,ht,_⟩ := hh
+    first
+    | exact lowerWeakLeft d _ _ s t ho ht (by solve_by_elim)
+    | exact lowerWeakRight d _ _ s t ho ht (by solve_by_elim)
+    | exact lowerContractionLeft d _ t s ht ho (by solve_by_elim)
+    | exact lowerContractionRight d _ t s ht ho (by solve_by_elim)
+    | exact lowerExchangeLeft d _ _ t s ht ho (by solve_by_elim)
+    | exact lowerExchangeRight d _ _ t s ht ho (by solve_by_elim)
+
+theorem runAtStructuralCore {p : Pf} (adm : StructuralCore p) (frame : List Ty) (s : Seq)
+    (ho : Z2Source.infer (Z2LexicalHilbertIngress.depthOf frame) p = some s) :
+    ∃ c, runAt frame p = .ok c :=
+  runAtOfLowerGood frame p s ho (lowerStructuralCore adm _ s ho)
+
+
+
+
+
+
+
+
+
+private theorem prependScope (d : Depth) (xs : List F) (x : F)
+    (hx : x.scopedB d = true) (hxs : ListScoped d xs) :
+    ListScoped d (x :: xs) := by
+  simp only [ListScoped,List.all_cons,Bool.and_eq_true]
+  exact ⟨hx,hxs⟩
+
+private theorem headScope (d : Depth) (x : F) (xs : List F)
+    (hxs : ListScoped d (x::xs)) : x.scopedB d = true := by
+  simp only [ListScoped,List.all_cons,Bool.and_eq_true] at hxs
+  exact hxs.1
+
+theorem pairReplay (d : Depth) (Γ : List F) (a b : F) (p q : Local)
+    (hp : Good d Γ a p) (hq : Good d Γ b q) :
+    ∃ r, Z2LexicalHilbertIngress.pair d p q = some r ∧ Good d Γ (.and a b) r := by
+  obtain ⟨hΓ,ha⟩ := axesFromGood d Γ _ p hp
+  have hb := (axesFromGood d Γ _ q hq).2
+  obtain ⟨f,hf,hfg⟩ := fromAxReplay d Γ _ (.andIntro a b) hΓ rfl
+    (by simp [Formula.scopedB,ha,hb])
+  obtain ⟨g,hg,hgg⟩ := nabReplay d Γ _ _ f p hfg hp
+  obtain ⟨r,hr,hrg⟩ := nabReplay d Γ _ _ g q hgg hq
+  refine ⟨r,?_,hrg⟩
+  change (do let f' ← Z2LexicalHilbertIngress.fromAx d p.left (.andIntro p.right q.right); Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.nab f' p) q) = _
+  simp [hp.1,hp.2.1,hq.2.1,hf,hg,hr,Bind.bind,Option.bind]
+
+theorem projectionReplay (d : Depth) (Γ : List F) (a b : F) (p : Local) (first : Bool)
+    (hp : Good d Γ (.and a b) p) :
+    ∃ r, Z2LexicalHilbertIngress.proj d first p = some r ∧ Good d Γ (if first then a else b) r := by
+  obtain ⟨hΓ,hab⟩ := axesFromGood d Γ _ p hp
+  simp only [Formula.scopedB,Bool.and_eq_true] at hab
+  let tag := if first then Leaf.andLeft a b else Leaf.andRight a b
+  let dst := if first then a else b
+  have ht : tag.formula d = some (.imp (.and a b) dst) := by cases first <;> rfl
+  have hdst : dst.scopedB d = true := by cases first <;> simp [dst,hab.1,hab.2]
+  obtain ⟨f,hf,hfg⟩ := fromAxReplay d Γ _ tag hΓ ht
+    (by simp [Formula.scopedB,hab.1,hab.2,hdst])
+  obtain ⟨r,hr,hrg⟩ := nabReplay d Γ _ _ f p hfg hp
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let .and a' b' := p.right | none
+    let f' ← Z2LexicalHilbertIngress.fromAx d p.left (if first then .andLeft a' b' else .andRight a' b')
+    Z2LexicalHilbertIngress.nab f' p) = _
+  have hf' : Z2LexicalHilbertIngress.fromAx d Γ (if first then .andLeft a b else .andRight a b) = some f := hf
+  simp [hp.1,hp.2.1,hf',hr,Bind.bind,Option.bind]
+
+theorem contraReplay (d : Depth) (Γ : List F) (a : F) (p q : Local)
+    (hp : Good d Γ a p) (hq : Good d Γ (.neg a) q) :
+    ∃ r, Z2LexicalHilbertIngress.contra d p q = some r ∧ Good d Γ .bot r := by
+  obtain ⟨hΓ,ha⟩ := axesFromGood d Γ _ p hp
+  obtain ⟨f,hf,hfg⟩ := fromAxReplay d Γ _ (.negElim a) hΓ rfl
+    (by simp [Formula.scopedB,ha])
+  obtain ⟨g,hg,hgg⟩ := nabReplay d Γ _ _ f p hfg hp
+  obtain ⟨r,hr,hrg⟩ := nabReplay d Γ _ _ g q hgg hq
+  refine ⟨r,?_,hrg⟩
+  change (do let f' ← Z2LexicalHilbertIngress.fromAx d p.left (.negElim p.right); Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.nab f' p) q) = _
+  simp [hp.1,hp.2.1,hf,hg,hr,Bind.bind,Option.bind]
+
+theorem byClassReplay (d : Depth) (Γ : List F) (a c : F) (p q : Local)
+    (hp : Good d (a :: Γ) c p) (hq : Good d (.neg a :: Γ) c q) :
+    ∃ r, Z2LexicalHilbertIngress.byClass d a p q = some r ∧ Good d Γ c r := by
+  obtain ⟨hPa,hc⟩ := axesFromGood d (a :: Γ) _ p hp
+  have hab : a.scopedB d = true ∧ ListScoped d Γ := by
+    simpa [ListScoped,List.all_cons,Bool.and_eq_true] using hPa
+  obtain ⟨f,hf,hfg⟩ := fromAxReplay d Γ _ (.caseAnalysis a c) hab.2 rfl
+    (by simp [Formula.scopedB,hab.1,hc])
+  obtain ⟨u,hu,hug⟩ := lambdaReplay d Γ a c p hp
+  obtain ⟨v,hv,hvg⟩ := lambdaReplay d Γ (.neg a) c q hq
+  obtain ⟨g,hg,hgg⟩ := nabReplay d Γ _ _ f u hfg hug
+  obtain ⟨r,hr,hrg⟩ := nabReplay d Γ _ _ g v hgg hvg
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let _ :: Δ := p.left | none
+    let f' ← Z2LexicalHilbertIngress.fromAx d Δ (.caseAnalysis a p.right)
+    Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.nab f' (← Z2LexicalHilbertIngress.lam p)) (← Z2LexicalHilbertIngress.lam q)) = _
+  simp [hp.1,hp.2.1,hf,hu,hv,hg,hr,Bind.bind,Option.bind]
+
+theorem lowerNegationLeft (d : Depth) (p : Pf) (t s : Seq)
+    (hP : Z2Source.infer d p = some t)
+    (hOld : Z2Source.infer d (.negL p) = some s) (hLower : LowerGood d p t) :
+    LowerGood d (.negL p) s := by
+  cases hTail : t.right with
+  | nil => simp [Z2Source.infer,hP,hTail,Bind.bind,Option.bind] at hOld
+  | cons a rest =>
+    have hz := hOld
+    simp only [Z2Source.infer,hP,hTail,Bind.bind,Option.bind] at hz
+    obtain rfl : (⟨.neg a :: t.left,rest⟩ : Seq) = s := (scopedResultFacts hz).2
+    let u : Seq := ⟨.neg a :: t.left,rest⟩
+    let A := Formula.quote a
+    let B := Formula.alternatives (Z2LexicalHilbertIngress.qright u)
+    let Γ := Z2LexicalHilbertIngress.qleft u
+    let posΓ := A :: Γ
+    have hΓ : ListScoped d Γ := checkedQuotedLeft d _ u hOld
+    have hB : B.scopedB d = true := alternativesScope d _ (checkedQuotedRight d _ u hOld)
+    have hA : A.scopedB d = true := by
+      have hc := checkedQuotedRight d p t hP
+      change ListScoped d (t.right.map Formula.quote) at hc
+      rw [hTail] at hc
+      exact headScope d _ _ hc
+    have hqRight : Z2LexicalHilbertIngress.qright t = A :: Z2LexicalHilbertIngress.qright u := by
+      change t.right.map Formula.quote = _
+      rw [hTail]
+      rfl
+    have hGet : ((@Z2LexicalHilbertIngress.slots) t.left.length 1).mapM (fun j => Γ[j]?) = some (Z2LexicalHilbertIngress.qleft t) := by
+      simpa [show (Z2LexicalHilbertIngress.qleft t).length = t.left.length from List.length_map _] using!
+        wkReadIndices (.neg A) (Z2LexicalHilbertIngress.qleft t)
+    obtain ⟨x,hx,hxs,hxg⟩ := hLower
+    rw [hqRight] at hxg
+    obtain ⟨q,hq,hqg⟩ := mappedReplay d Γ _ (.or A B) x.lowered _ hxg hΓ hGet
+    have hpΓ : ListScoped d posΓ := prependScope d Γ A hA hΓ
+    obtain ⟨l,hl,hlg⟩ := positionalReplay d posΓ 0 A hpΓ rfl
+    obtain ⟨n,hn,hng⟩ := positionalReplay d posΓ 1 (.neg A) hpΓ rfl
+    obtain ⟨b,hb,hbg⟩ := contraReplay d posΓ A l n hlg hng
+    obtain ⟨y,hy,hyg⟩ := absurdReplay d posΓ B b hbg hB
+    obtain ⟨z,hz',hzg⟩ := positionalReplay d (B :: Γ) 0 B (prependScope d Γ B hB hΓ) rfl
+    obtain ⟨r,hr,hrg⟩ := byOrReplay d Γ A B B q y z hqg hyg hzg
+    have hs := sameReplay d Γ B r hrg
+    refine ⟨⟨u,r⟩,?_,rfl,hrg⟩
+    rw [lower,hOld]
+    change (do
+      let v ← (do
+        let x' ← lower d p
+        let a' :: _ := Z2LexicalHilbertIngress.qright x'.source | none
+        let q' ← Z2LexicalHilbertIngress.mapped x'.lowered Γ ((@Z2LexicalHilbertIngress.slots) x'.source.left.length 1)
+        let l' ← Z2LexicalHilbertIngress.localVar (a'::Γ) 0
+        let n' ← Z2LexicalHilbertIngress.localVar (a'::Γ) 1
+        let y' ← Z2LexicalHilbertIngress.absurd d (← Z2LexicalHilbertIngress.contra d l' n') B
+        let z' ← Z2LexicalHilbertIngress.localVar (B::Γ) 0
+        Z2LexicalHilbertIngress.byOr d q' y' z')
+      let w ← Z2LexicalHilbertIngress.same v Γ B
+      some (Work.mk u w)) = _
+    simp [hx,hxs,hqRight,hq,hl,hn,hb,hy,hz',hr,hs,posΓ,Bind.bind,Option.bind]
+
+theorem lowerNegationRight (d : Depth) (p : Pf) (t s : Seq)
+    (hP : Z2Source.infer d p = some t)
+    (hOld : Z2Source.infer d (.negR p) = some s) (hLower : LowerGood d p t) :
+    LowerGood d (.negR p) s := by
+  cases hTail : t.left with
+  | nil => simp [Z2Source.infer,hP,hTail,Bind.bind,Option.bind] at hOld
+  | cons a rest =>
+    have hz := hOld
+    simp only [Z2Source.infer,hP,hTail,Bind.bind,Option.bind] at hz
+    obtain rfl : (⟨rest,.neg a :: t.right⟩ : Seq) = s := (scopedResultFacts hz).2
+    let u : Seq := ⟨rest,.neg a :: t.right⟩
+    let A := Formula.quote a
+    let B := Formula.alternatives (Z2LexicalHilbertIngress.qright t)
+    let Γ := Z2LexicalHilbertIngress.qleft u
+    let out := Formula.or (.neg A) B
+    have hΓ := checkedQuotedLeft d _ u hOld
+    have hB : B.scopedB d = true := alternativesScope d _ (checkedQuotedRight d p t hP)
+    have hqLeft : Z2LexicalHilbertIngress.qleft t = A :: Γ := by
+      change t.left.map Formula.quote = _
+      rw [hTail]
+      rfl
+    obtain ⟨x,hx,hxs,hxg⟩ := hLower
+    rw [hqLeft] at hxg
+    have hA : A.scopedB d = true := headScope d _ _ (axesFromGood d _ _ x.lowered hxg).1
+    have hnA : (Formula.neg A).scopedB d = true := hA
+    obtain ⟨l,hl,hlg⟩ := rightOrReplay d (A::Γ) (.neg A) B x.lowered hxg hnA
+    obtain ⟨y,hy,hyg⟩ := positionalReplay d (.neg A::Γ) 0 (.neg A)
+      (prependScope d Γ _ hnA hΓ) rfl
+    obtain ⟨z,hz',hzg⟩ := leftOrReplay d (.neg A::Γ) _ B y hyg hB
+    obtain ⟨r,hr,hrg⟩ := byClassReplay d Γ A out l z hlg hzg
+    have hs := sameReplay d Γ out r hrg
+    refine ⟨⟨u,r⟩,?_,rfl,hrg⟩
+    rw [lower,hOld]
+    change (do
+      let v ← (do
+        let x' ← lower d p
+        let a' :: _ := Z2LexicalHilbertIngress.qleft x'.source | none
+        let l' ← Z2LexicalHilbertIngress.rightOr d (.neg a') x'.lowered
+        let z' ← Z2LexicalHilbertIngress.leftOr d (← Z2LexicalHilbertIngress.localVar (.neg a' :: Γ) 0) x'.lowered.right
+        Z2LexicalHilbertIngress.byClass d a' l' z')
+      let w ← Z2LexicalHilbertIngress.same v Γ out
+      some (Work.mk u w)) = _
+    simp [hx,hxs,hqLeft,hxg.2.1,hl,hy,hz',hr,hs,B,Bind.bind,Option.bind]
+
+
+
+
+
+
+
+
+theorem quoteInstantiate (w : Arg) (a : Fm) :
+    Formula.quote (a.instantiate w) = (Formula.quote a).instantiate w :=
+  quoteSubstitution _ _
+
+theorem specReplay (d : Depth) (w : Arg) (Γ : List F) (a : F) (p : Local)
+    (hp : Good d Γ (.all w.ty a) p) (hw : w.scoped d = true)
+    (ha : (Formula.instantiate w a).scopedB d = true) :
+    ∃ r, Z2LexicalHilbertIngress.spec d w p = some r ∧ Good d Γ (Formula.instantiate w a) r := by
+  obtain ⟨hΓ,hs⟩ := axesFromGood d Γ _ p hp
+  have hBody : a.scopedB (d.enter w.ty) = true := hs
+  have ht : (Leaf.allSpec w a).formula d = some (.imp (.all w.ty a) (a.instantiate w)) :=
+    by simp [Leaf.formula,hw,hBody]
+  obtain ⟨f,hf,hfg⟩ := fromAxReplay d Γ _ (.allSpec w a) hΓ ht
+    (by simp [Formula.scopedB,hBody,ha])
+  obtain ⟨r,hr,hrg⟩ := nabReplay d Γ _ _ f p hfg hp
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let .all sort b := p.right | none
+    if sort != w.ty then none else Z2LexicalHilbertIngress.fromAx d p.left (.allSpec w b) >>= (Z2LexicalHilbertIngress.nab · p)) = _
+  have hneq : (w.ty != w.ty) = false := by
+    change (!(w.ty == w.ty)) = false
+    simp
+  simp [hp.1,hp.2.1,hneq,hf,hr,Bind.bind,Option.bind]
+
+theorem emitExReplay (d : Depth) (w : Arg) (Γ : List F) (a : F) (p : Local)
+    (hp : Good d Γ (a.instantiate w) p) (hw : w.scoped d = true)
+    (ha : a.scopedB (d.enter w.ty) = true) :
+    ∃ r, Z2LexicalHilbertIngress.emitEx d w a p = some r ∧ Good d Γ (.ex w.ty a) r := by
+  obtain ⟨hΓ,hs⟩ := axesFromGood d Γ _ p hp
+  have ht : (Leaf.exIntro w a).formula d = some (.imp (a.instantiate w) (.ex w.ty a)) :=
+    by simp [Leaf.formula,hw,ha]
+  obtain ⟨f,hf,hfg⟩ := fromAxReplay d Γ _ (.exIntro w a) hΓ ht
+    (by simp [Formula.scopedB,ha,hs])
+  obtain ⟨r,hr,hrg⟩ := nabReplay d Γ _ _ f p hfg hp
+  refine ⟨r,?_,hrg⟩
+  change (Z2LexicalHilbertIngress.fromAx d p.left (.exIntro w a) >>= (Z2LexicalHilbertIngress.nab · p)) = _
+  simp [hp.1,hf,hr,Bind.bind,Option.bind]
+
+/-- AllL follows the actual sorted term and the actual ordered child panel.
+The old scope check supplies exactly the scope of the instantiated leaf. -/
+theorem lowerUniversalLeft (d : Depth) (w : Arg) (a : Fm) (p : Pf) (t s : Seq)
+    (hP : Z2Source.infer d p = some t)
+    (hOld : Z2Source.infer d (.allL w a p) = some s) (hLower : LowerGood d p t) :
+    LowerGood d (.allL w a p) s := by
+  cases ht : t.left with
+  | nil => simp [Z2Source.infer,hP,ht,Bind.bind,Option.bind] at hOld
+  | cons k ls =>
+    have hz := hOld
+    simp only [Z2Source.infer,hP,ht,Bind.bind,Option.bind] at hz
+    obtain ⟨hh,hs⟩ := requiredScoped hz
+    simp only [Bool.and_eq_true,decide_eq_true_eq] at hh
+    obtain ⟨⟨hw,ha⟩,rfl⟩ := hh
+    obtain rfl := hs
+    let u : Seq := ⟨.all w.ty a :: ls,t.right⟩
+    let A := Formula.quote a
+    let I := A.instantiate w
+    let E := Formula.all w.ty A
+    let Δ := ls.map Formula.quote
+    let Γ := E :: Δ
+    let B := Formula.alternatives (Z2LexicalHilbertIngress.qright t)
+    have hΓ : ListScoped d Γ := checkedQuotedLeft d _ u hOld
+    have eqL : Z2LexicalHilbertIngress.qleft t = I :: Δ := by
+      change t.left.map Formula.quote = _
+      rw [ht]
+      simp [I,A,Δ,quoteInstantiate]
+    have hI : I.scopedB d = true := by
+      have hc := checkedQuotedLeft d _ _ hP
+      rw [eqL] at hc
+      exact headScope d _ _ hc
+    obtain ⟨x,hx,hxs,hxg⟩ := hLower
+    rw [eqL] at hxg
+    obtain ⟨v,hv,hvg⟩ := positionalReplay d Γ 0 E hΓ rfl
+    obtain ⟨j,hj,hjg⟩ := specReplay d w Γ A v hvg hw hI
+    obtain ⟨args,ha',har,hag⟩ := mapPositionsReplay d Γ Δ _
+      hΓ (wkReadIndices E Δ)
+    have hArgs : ∀ z ∈ j :: args, Good d Γ z.right z := by
+      intro z hz'
+      rcases List.mem_cons.mp hz' with rfl | hRest
+      · rw [hjg.2.1]; exact hjg
+      · exact hag z hRest
+    have hRights : (j :: args).map Local.right = I :: Δ := by
+      simp [hjg.2.1,har,I]
+    obtain ⟨r,hr,hrg⟩ := feedReplay d Γ (I::Δ) B x.lowered _ hΓ hxg hArgs hRights
+    have hS := sameReplay d Γ B r hrg
+    refine ⟨Work.mk u r,?_,rfl,hrg⟩
+    rw [lower,hOld]
+    change (do
+      let res ← (do
+        let x' ← lower d p
+        let j' ← Z2LexicalHilbertIngress.spec d w (← Z2LexicalHilbertIngress.localVar Γ 0)
+        let ts ← ((@Z2LexicalHilbertIngress.slots) (Γ.length-1) 1).mapM (Z2LexicalHilbertIngress.localVar Γ)
+        Z2LexicalHilbertIngress.feed x'.lowered Γ (j'::ts))
+      let z ← Z2LexicalHilbertIngress.same res Γ B
+      some (Work.mk u z)) = _
+    have hLen : Γ.length - 1 = Δ.length := by simp [Γ]
+    simp [hx,hv,hj,ha',hLen,hr,hS,Bind.bind,Option.bind]
+
+theorem lowerExistentialRight (d : Depth) (w : Arg) (a : Fm) (p : Pf) (t s : Seq)
+    (hP : Z2Source.infer d p = some t)
+    (hOld : Z2Source.infer d (.exR w a p) = some s) (hLower : LowerGood d p t) :
+    LowerGood d (.exR w a p) s := by
+  cases ht : t.right with
+  | nil => simp [Z2Source.infer,hP,ht,Bind.bind,Option.bind] at hOld
+  | cons k ls =>
+    have hz := hOld
+    simp only [Z2Source.infer,hP,ht,Bind.bind,Option.bind] at hz
+    obtain ⟨hh,hs⟩ := requiredScoped hz
+    simp only [Bool.and_eq_true,decide_eq_true_eq] at hh
+    obtain ⟨⟨hw,ha⟩,rfl⟩ := hh
+    obtain rfl := hs
+    let u : Seq := ⟨t.left,.ex w.ty a :: ls⟩
+    let A := Formula.quote a
+    let I := A.instantiate w
+    let E := Formula.ex w.ty A
+    let Δ := ls.map Formula.quote
+    let Γ := Z2LexicalHilbertIngress.qleft t
+    let B := Formula.alternatives Δ
+    have hΓ : ListScoped d Γ := checkedQuotedLeft d _ t hP
+    have eqR : Z2LexicalHilbertIngress.qright t = I :: Δ := by
+      change t.right.map Formula.quote = _
+      rw [ht]
+      simp [I,A,Δ,quoteInstantiate]
+    have hh : I.scopedB d = true ∧ ListScoped d Δ := by
+      have h₀ := checkedQuotedRight d _ t hP
+      rw [eqR] at h₀
+      simpa [ListScoped,List.all_cons,Bool.and_eq_true] using h₀
+    have hB := alternativesScope d _ hh.2
+    have hA : A.scopedB (d.enter w.ty) = true := (quoteScope _ _).trans ha
+    have hE : E.scopedB d = true := hA
+    obtain ⟨x,hx,hxs,hxg⟩ := hLower
+    rw [eqR] at hxg
+    obtain ⟨v,hv,hvg⟩ := positionalReplay d (I::Γ) 0 I
+      (prependScope d Γ I hh.1 hΓ) rfl
+    obtain ⟨j,hj,hjg⟩ := emitExReplay d w (I::Γ) A v hvg hw hA
+    obtain ⟨l,hl,hlg⟩ := leftOrReplay d (I::Γ) E B j hjg hB
+    obtain ⟨y,hy,hyg⟩ := positionalReplay d (B::Γ) 0 B (prependScope d Γ B hB hΓ) rfl
+    obtain ⟨z,hz',hzg⟩ := rightOrReplay d (B::Γ) E B y hyg hE
+    obtain ⟨r,hr,hrg⟩ := byOrReplay d Γ I B (.or E B) x.lowered l z hxg hlg hzg
+    have hs := sameReplay d Γ (.or E B) r hrg
+    refine ⟨Work.mk u r,?_,rfl,hrg⟩
+    rw [lower,hOld]
+    change (do
+      let res ← (do
+        let x' ← lower d p
+        let a' :: tail := Z2LexicalHilbertIngress.qright x'.source | none
+        let l' ← Z2LexicalHilbertIngress.leftOr d (← Z2LexicalHilbertIngress.emitEx d w A (← Z2LexicalHilbertIngress.localVar (a'::Γ) 0))
+          (Formula.alternatives tail)
+        let z' ← Z2LexicalHilbertIngress.rightOr d E (← Z2LexicalHilbertIngress.localVar (Formula.alternatives tail :: Γ) 0)
+        Z2LexicalHilbertIngress.byOr d x'.lowered l' z')
+      let b ← Z2LexicalHilbertIngress.same res Γ (.or E B)
+      some (Work.mk u b)) = _
+    simp [hx,hxs,eqR,hv,hj,hl,hy,hz',hr,hs,B,Bind.bind,Option.bind]
+
+
+
+
+
+/-- Generalization keeps the genuine mixed-sort eigen support. The two
+classical branches are over the unchanged older succedent fold; the
+negative branch opens the exact binder-local negated fold. -/
+theorem lowerUniversalRight (d : Depth) (ty : Ty) (a : Fm) (ctx : Seq) (p : Pf) (z t : Seq)
+    (ho : Z2Source.infer d (.allR ty a ctx p) = some z)
+    (ht : Z2Source.infer (d.enter ty) p = some t)
+    (hLower : LowerGood (d.enter ty) p t) :
+    LowerGood d (.allR ty a ctx p) z := by
+  have h₀ := ho
+  simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff,ht] at h₀
+  obtain ⟨u,hu,v,hv,w,hw,hz⟩ := h₀
+  obtain rfl : t = v := Option.some.inj hv
+  have hGuard := sourceRequire hu
+  simp only [Bool.and_eq_true] at hGuard
+  have hCtx := sourceRequire hw
+  simp only [decide_eq_true_eq] at hCtx
+  subst t
+  obtain rfl : (⟨ctx.left,.all ty a :: ctx.right⟩ : Seq) = z := (scopedResultFacts hz).2
+  let uo : Seq := ⟨ctx.left,.all ty a :: ctx.right⟩
+  let ti : Seq := ⟨(ctx.weaken ty).left,a :: (ctx.weaken ty).right⟩
+  let dd := d.enter ty
+  let Γ := Z2LexicalHilbertIngress.qleft ctx
+  let A := Formula.quote a
+  let E := Formula.all ty A
+  let B := Formula.alternatives (Z2LexicalHilbertIngress.qright ctx)
+  let out := Formula.or E B
+  let old := Formula.neg B :: Γ
+  let Γw := Γ.map (Formula.weaken ty)
+  let Bw := B.weaken ty
+  let pΓ := old.map (Formula.weaken ty)
+  let negW := Formula.neg Bw
+  let nΓ := Bw :: pΓ
+  have hΓ : ListScoped d Γ := checkedQuotedLeft d _ uo ho
+  have hA : A.scopedB dd = true := (quoteScope _ _).trans hGuard.2
+  have hE : E.scopedB d = true := hA
+  have hB : B.scopedB d = true := by
+    have hh := checkedQuotedRight d _ uo ho
+    change ListScoped d (E :: Z2LexicalHilbertIngress.qright ctx) at hh
+    simp only [ListScoped,List.all_cons,Bool.and_eq_true] at hh
+    exact alternativesScope d _ hh.2
+  have hΓw : ListScoped dd Γw := by
+    have h := checkedQuotedLeft dd p ti ht
+    change ListScoped dd (Z2LexicalHilbertIngress.qleft (ctx.weaken ty)) at h
+    rw [quoteLeftWeaken] at h
+    exact h
+  have hBw : Bw.scopedB dd = true := by
+    have h := checkedQuotedRight dd p ti ht
+    change ListScoped dd (A :: Z2LexicalHilbertIngress.qright (ctx.weaken ty)) at h
+    simp only [ListScoped,List.all_cons,Bool.and_eq_true] at h
+    have hs := alternativesScope dd _ h.2
+    rw [quoteRightWeaken,← weakenAlternatives] at hs
+    exact hs
+  have hOld : ListScoped d old := prependScope d Γ _ hB hΓ
+  have hpΓ : ListScoped dd pΓ :=
+    prependScope dd Γw negW hBw hΓw
+  have hNΓ : ListScoped dd nΓ := prependScope dd pΓ Bw hBw hpΓ
+  have heRight : Z2LexicalHilbertIngress.qright ti = A :: (Z2LexicalHilbertIngress.qright ctx).map (Formula.weaken ty) := by
+    change A :: Z2LexicalHilbertIngress.qright (ctx.weaken ty) = _
+    rw [quoteRightWeaken]
+  have heLeft : Z2LexicalHilbertIngress.qleft ti = Γw := quoteLeftWeaken ty ctx
+  obtain ⟨x,hx,hxs,hxg⟩ := hLower
+  have hxg' : Good dd Γw (.or A Bw) x.lowered := by
+    rw [heRight,heLeft] at hxg
+    simp only [Formula.alternatives,← weakenAlternatives] at hxg
+    exact hxg
+  obtain ⟨u,hu,hug⟩ := positionalReplay d (B::Γ) 0 B (prependScope d Γ B hB hΓ) rfl
+  obtain ⟨pos,hPos,hPosG⟩ := rightOrReplay d (B::Γ) E B u hug hE
+  have hLen : Γw.length = Γ.length := List.length_map _
+  have hGet : ((@Z2LexicalHilbertIngress.slots) Γ.length 1).mapM (fun j => pΓ[j]?) = some Γw := by
+    simpa only [hLen] using! wkReadIndices negW Γw
+  obtain ⟨q,hq,hqg⟩ := mappedReplay dd pΓ Γw _ x.lowered _ hxg' hpΓ hGet
+  obtain ⟨yes,hYes,hYesG⟩ := positionalReplay dd (A::pΓ) 0 A (prependScope dd pΓ A hA hpΓ) rfl
+  obtain ⟨l,hl,hlg⟩ := positionalReplay dd nΓ 0 Bw hNΓ rfl
+  obtain ⟨r,hr,hrg⟩ := positionalReplay dd nΓ 1 negW hNΓ rfl
+  obtain ⟨bot,hBot,hBotG⟩ := contraReplay dd nΓ Bw l r hlg hrg
+  obtain ⟨no,hNo,hNoG⟩ := absurdReplay dd nΓ A bot hBotG hA
+  obtain ⟨h,hH,hHG⟩ := byOrReplay dd pΓ A Bw A q yes no hqg hYesG hNoG
+  obtain ⟨g,hG,hGG⟩ := genUnderReplay d ty old h A hOld hHG
+  obtain ⟨neg,hNeg,hNegG⟩ := leftOrReplay d old E B g hGG hB
+  obtain ⟨outP,hOut,hOutG⟩ := byClassReplay d Γ B out pos neg hPosG hNegG
+  have hS := sameReplay d Γ out outP hOutG
+  refine ⟨Work.mk uo outP,?_,rfl,hOutG⟩
+  rw [lower,ho]
+  change (do
+    let result ← (do
+      let x' ← lower dd p
+      let a' :: _ := Z2LexicalHilbertIngress.qright x'.source | none
+      let pos' ← Z2LexicalHilbertIngress.rightOr d E (← Z2LexicalHilbertIngress.localVar (B::Γ) 0)
+      let q' ← Z2LexicalHilbertIngress.mapped x'.lowered pΓ ((@Z2LexicalHilbertIngress.slots) Γ.length 1)
+      let yes' ← Z2LexicalHilbertIngress.localVar (a'::pΓ) 0
+      let no' ← Z2LexicalHilbertIngress.absurd dd (← Z2LexicalHilbertIngress.contra dd (← Z2LexicalHilbertIngress.localVar nΓ 0) (← Z2LexicalHilbertIngress.localVar nΓ 1)) a'
+      let h' ← Z2LexicalHilbertIngress.byOr dd q' yes' no'
+      let g' ← Z2LexicalHilbertIngress.genUnder d ty old h'
+      Z2LexicalHilbertIngress.byClass d B pos' (← Z2LexicalHilbertIngress.leftOr d g' B))
+    let v' ← Z2LexicalHilbertIngress.same result Γ out
+    some (Work.mk uo v')) = _
+  change lower dd p = some x at hx
+  change x.source = ti at hxs
+  simp [hx,hxs,heRight,hu,hPos,hq,hYes,hl,hr,hBot,hNo,hH,hG,hNeg,hOut,hS,
+    Bind.bind,Option.bind]
+
+
+
+
+
+
+/-- The unchanged old AX occurrence is checked first. Its adapter proof is
+the sole missing theorem-specific ingredient: singleton wrapping itself is total. -/
+theorem lowerCheckedAxiom (d : Depth) (m : Ax) (a : Fm) (p : Local) (s : Seq)
+    (hOld : Z2Source.infer d (.ax m) = some s)
+    (hF : m.formula d = some a)
+    (hP : Z2LexicalHilbertIngress.lowerAx d m = some p) (hG : Good d [] (Formula.quote a) p) :
+    LowerGood d (.ax m) s := by
+  have hZ := hOld
+  simp only [Z2Source.infer,hF,Bind.bind,Option.bind] at hZ
+  obtain rfl : (⟨[],[a]⟩ : Seq) = s := (scopedResultFacts hZ).2
+  have ha := (axesFromGood d [] _ p hG).2
+  have hs : ListScoped d [Formula.quote a] := prependScope d [] _ ha rfl
+  obtain ⟨r,hr,hrg⟩ := injectReplay d [] [Formula.quote a] 0 _ p hG hs rfl
+  have hS := sameReplay d [] (.or (Formula.quote a) .bot) r hrg
+  refine ⟨Work.mk ⟨[],[a]⟩ r,?_,rfl,hrg⟩
+  rw [lower,hOld]
+  change (do
+    let v ← (do
+      let x ← Z2LexicalHilbertIngress.lowerAx d m
+      Z2LexicalHilbertIngress.inject d x [Formula.quote a] 0)
+    let z ← Z2LexicalHilbertIngress.same v [] (.or (Formula.quote a) .bot)
+    some (Work.mk ⟨[],[a]⟩ z)) = _
+  simp [hP,hr,hS,Bind.bind,Option.bind]
+
+theorem lowerNumericReflexivity (d : Depth) (t : Tm) (s : Seq)
+    (hOld : Z2Source.infer d (.ax (.eqRefl (.num t))) = some s) :
+    LowerGood d (.ax (.eqRefl (.num t))) s := by
+  have hz := hOld
+  simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hz
+  obtain ⟨a,ha,hs⟩ := hz
+  have ho := (scopedResultFacts hs).1
+  change ([a].all (Fm.scoped d)) = true at ho
+  have hA : (Formula.quote a).scopedB d = true := by
+    simpa [quoteScope] using ho
+  have hv := ha
+  change (Z2Source.require (t.scoped d) >>= fun _ => some (.eqN t t)) = some a at hv
+  obtain ⟨_,_,hv⟩ := Option.bind_eq_some_iff.mp hv
+  obtain rfl := Option.some.inj hv
+  obtain ⟨r,hr,hrg⟩ := fromAxReplay d [] (.eqN t t) (.eqRefl t) rfl rfl hA
+  exact lowerCheckedAxiom d _ _ r s hOld ha hr hrg
+
+/-- Exact structural/propositional-unary/quantifier ingress. Numeric
+reflexivity is an admitted old AX base, not a fresh source rule. -/
+inductive ScopedUnary : Pf → Prop where
+  | ident (a : Fm) : ScopedUnary (.ident a)
+  | bottom : ScopedUnary .botL
+  | numericRefl (t : Tm) : ScopedUnary (.ax (.eqRefl (.num t)))
+  | wkL (a : Fm) {p : Pf} : ScopedUnary p → ScopedUnary (.wkL a p)
+  | wkR (a : Fm) {p : Pf} : ScopedUnary p → ScopedUnary (.wkR a p)
+  | ctrL {p : Pf} : ScopedUnary p → ScopedUnary (.ctrL p)
+  | ctrR {p : Pf} : ScopedUnary p → ScopedUnary (.ctrR p)
+  | swapL (i : Nat) {p : Pf} : ScopedUnary p → ScopedUnary (.swapL i p)
+  | swapR (i : Nat) {p : Pf} : ScopedUnary p → ScopedUnary (.swapR i p)
+  | negL {p : Pf} : ScopedUnary p → ScopedUnary (.negL p)
+  | negR {p : Pf} : ScopedUnary p → ScopedUnary (.negR p)
+  | allL (w : Arg) (a : Fm) {p : Pf} : ScopedUnary p → ScopedUnary (.allL w a p)
+  | exR (w : Arg) (a : Fm) {p : Pf} : ScopedUnary p → ScopedUnary (.exR w a p)
+  | allR (ty : Ty) (a : Fm) (ctx : Seq) {p : Pf} :
+      ScopedUnary p → ScopedUnary (.allR ty a ctx p)
+  | exL (ty : Ty) (a : Fm) (ctx : Seq) {p : Pf} :
+      ScopedUnary p → ScopedUnary (.exL ty a ctx p)
+
+theorem lowerScopedUnary {p : Pf} (adm : ScopedUnary p) (d : Depth) (s : Seq)
+    (ho : Z2Source.infer d p = some s) : LowerGood d p s := by
+  induction adm generalizing d s with
+  | ident a => exact lowerIdent d a s ho
+  | bottom =>
+    change some (Z2Source.Seq.mk [.bot] []) = some s at ho
+    obtain rfl := Option.some.inj ho
+    exact lowerBottom d
+  | numericRefl t => exact lowerNumericReflexivity d t s ho
+  | exL ty a ctx hi ih =>
+    have hh := ho
+    simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hh
+    obtain ⟨_,_,t,ht,_⟩ := hh
+    exact lowerExistentialLeft d ty a ctx _ s t ho ht (ih (d.enter ty) t ht)
+  | allR ty a ctx hi ih =>
+    have hh := ho
+    simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hh
+    obtain ⟨_,_,t,ht,_⟩ := hh
+    exact lowerUniversalRight d ty a ctx _ s t ho ht (ih (d.enter ty) t ht)
+  | _ =>
+    have hh := ho
+    simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hh
+    obtain ⟨t,ht,_⟩ := hh
+    first
+    | exact lowerWeakLeft d _ _ s t ho ht (by solve_by_elim)
+    | exact lowerWeakRight d _ _ s t ho ht (by solve_by_elim)
+    | exact lowerContractionLeft d _ t s ht ho (by solve_by_elim)
+    | exact lowerContractionRight d _ t s ht ho (by solve_by_elim)
+    | exact lowerExchangeLeft d _ _ t s ht ho (by solve_by_elim)
+    | exact lowerExchangeRight d _ _ t s ht ho (by solve_by_elim)
+    | exact lowerNegationLeft d _ t s ht ho (by solve_by_elim)
+    | exact lowerNegationRight d _ t s ht ho (by solve_by_elim)
+    | exact lowerUniversalLeft d _ _ _ t s ht ho (by solve_by_elim)
+    | exact lowerExistentialRight d _ _ _ t s ht ho (by solve_by_elim)
+
+theorem runAtScopedUnary {p : Pf} (adm : ScopedUnary p) (frame : List Ty) (s : Seq)
+    (ho : Z2Source.infer (Z2LexicalHilbertIngress.depthOf frame) p = some s) :
+    ∃ c, runAt frame p = .ok c :=
+  runAtOfLowerGood frame p s ho (lowerScopedUnary adm _ s ho)
+
+theorem runClosedScopedUnary {p : Pf} (adm : ScopedUnary p) (a : Fm)
+    (ho : Z2Source.infer ⟨0,0⟩ p = some ⟨[],[a]⟩) :
+    ∃ c, runClosed p = .ok c :=
+  runClosedOfLowerGood p a ho (lowerScopedUnary adm _ _ ho)
+
+
+
+
+
+
+private theorem prependArgs (d : Depth) (Γ : List F) (q : Local) (a : F) (ts : List Local)
+    (hq : Good d Γ a q) (hts : ∀ x ∈ ts, Good d Γ x.right x) :
+    ∀ x ∈ q :: ts, Good d Γ x.right x := by
+  intro x hx
+  rcases List.mem_cons.mp hx with rfl | hx
+  · rw [hq.2.1]
+    exact hq
+  · exact hts x hx
+
+private theorem mapMPositionsCongr {α β : Type} (xs : List α) (f g : α → Option β)
+    (hh : ∀ x ∈ xs, f x = g x) : xs.mapM f = xs.mapM g := by
+  induction xs with
+  | nil => rfl
+  | cons a as ih =>
+    rw [List.mapM_cons,List.mapM_cons,hh a (List.mem_cons_self ..),
+      ih (fun x hx => hh x (List.mem_cons_of_mem _ hx))]
+
+/-- Literal old prefix and offset positions, with no equality-based routing. -/
+private theorem prefixReads {α : Type} (pre post : List α) :
+    ((@Z2LexicalHilbertIngress.slots) pre.length 0).mapM (fun j => (pre ++ post)[j]?) = some pre := by
+  change (((List.range pre.length).map (·+0)).mapM (fun j => (pre ++ post)[j]?)) = _
+  rw [List.mapM_map]
+  calc
+    _ = (List.range pre.length).mapM (fun j => pre[j]?) := by
+      apply mapMPositionsCongr
+      intro j hj
+      exact List.getElem?_append_left (List.mem_range.mp hj)
+    _ = _ := rangeReads pre
+
+private theorem offsetReads {α : Type} (pre post : List α) :
+    ((@Z2LexicalHilbertIngress.slots) post.length pre.length).mapM (fun j => (pre ++ post)[j]?) = some post := by
+  change (((List.range post.length).map (·+pre.length)).mapM (fun j => (pre ++ post)[j]?)) = _
+  rw [List.mapM_map]
+  have ee : (fun j => (pre ++ post)[j]?) ∘ (·+pre.length) = fun j => post[j]? := by
+    funext j
+    change (pre ++ post)[j+pre.length]? = post[j]?
+    rw [List.getElem?_append_right (by omega),Nat.add_sub_cancel]
+  rw [ee]
+  exact rangeReads post
+
+private theorem keepHeadOffsetReads {α : Type} (a : α) (pr su : List α) :
+    (0 :: (@Z2LexicalHilbertIngress.slots) su.length (pr.length + 1)).mapM
+      (fun j => (a :: pr ++ su)[j]?) = some (a :: su) := by
+  have h : ((@Z2LexicalHilbertIngress.slots) su.length (pr.length + 1)).mapM
+      (fun j => (a :: pr ++ su)[j]?) = some su :=
+    offsetReads (a :: pr) su
+  change ((@Z2LexicalHilbertIngress.slots) su.length (pr.length + 1)).mapM (fun j => (a :: (pr ++ su))[j]?) = _ at h
+  simp [List.mapM_cons,h,Bind.bind,Option.bind,pure]
+
+theorem lowerConjunctionLeft (d : Depth) (p : Pf) (t s : Seq)
+    (hP : Z2Source.infer d p = some t)
+    (hOld : Z2Source.infer d (.andL p) = some s) (hLower : LowerGood d p t) :
+    LowerGood d (.andL p) s := by
+  cases ht : t.left with
+  | nil => simp [Z2Source.infer,hP,ht,Bind.bind,Option.bind] at hOld
+  | cons a as =>
+    cases as with
+    | nil => simp [Z2Source.infer,hP,ht,Bind.bind,Option.bind] at hOld
+    | cons b ls =>
+      have hz := hOld
+      simp only [Z2Source.infer,hP,ht,Bind.bind,Option.bind] at hz
+      obtain rfl : (⟨.and a b::ls,t.right⟩ : Seq) = s := (scopedResultFacts hz).2
+      let u : Seq := ⟨.and a b::ls,t.right⟩
+      let A := Formula.quote a
+      let B := Formula.quote b
+      let C := Formula.and A B
+      let Δ := ls.map Formula.quote
+      let Γ := C :: Δ
+      let E := Formula.alternatives (Z2LexicalHilbertIngress.qright t)
+      have hΓ : ListScoped d Γ := checkedQuotedLeft d _ u hOld
+      have eqL : Z2LexicalHilbertIngress.qleft t = A :: B :: Δ := by
+        change t.left.map Formula.quote = _
+        rw [ht]; rfl
+      obtain ⟨x,hx,hxs,hxg⟩ := hLower
+      rw [eqL] at hxg
+      obtain ⟨q,hq,hqg⟩ := positionalReplay d Γ 0 C hΓ rfl
+      obtain ⟨l,hl,hlg⟩ := projectionReplay d Γ A B q true hqg
+      obtain ⟨r,hr,hrg⟩ := projectionReplay d Γ A B q false hqg
+      obtain ⟨ts,hts,htr,htg⟩ := mapPositionsReplay d Γ Δ _ hΓ (wkReadIndices C Δ)
+      have hArgs : ∀ z ∈ l :: r :: ts, Good d Γ z.right z :=
+        prependArgs d Γ l A _ hlg (prependArgs d Γ r B _ hrg htg)
+      have hRights : (l :: r :: ts).map Local.right = A :: B :: Δ := by
+        simp [hlg.2.1,hrg.2.1,htr]
+      obtain ⟨out,hOut,hOutG⟩ := feedReplay d Γ (A::B::Δ) E x.lowered _ hΓ hxg hArgs hRights
+      have hS := sameReplay d Γ E out hOutG
+      refine ⟨Work.mk u out,?_,rfl,hOutG⟩
+      rw [lower,hOld]
+      change (do
+        let res ← (do
+          let x' ← lower d p
+          let c' ← Z2LexicalHilbertIngress.localVar Γ 0
+          let a' ← Z2LexicalHilbertIngress.proj d true c'
+          let b' ← Z2LexicalHilbertIngress.proj d false c'
+          let ts' ← ((@Z2LexicalHilbertIngress.slots) (Γ.length-1) 1).mapM (Z2LexicalHilbertIngress.localVar Γ)
+          Z2LexicalHilbertIngress.feed x'.lowered Γ (a'::b'::ts'))
+        let z ← Z2LexicalHilbertIngress.same res Γ E
+        some (Work.mk u z)) = _
+      have hLen : Γ.length - 1 = Δ.length := by simp [Γ]
+      simp [hx,hq,hl,hr,hLen,hts,hOut,hS,Bind.bind,Option.bind]
+
+theorem lowerDisjunctionRight (d : Depth) (p : Pf) (t s : Seq)
+    (hP : Z2Source.infer d p = some t)
+    (hOld : Z2Source.infer d (.orR p) = some s) (hLower : LowerGood d p t) :
+    LowerGood d (.orR p) s := by
+  cases ht : t.right with
+  | nil => simp [Z2Source.infer,hP,ht,Bind.bind,Option.bind] at hOld
+  | cons a as =>
+    cases as with
+    | nil => simp [Z2Source.infer,hP,ht,Bind.bind,Option.bind] at hOld
+    | cons b rs =>
+      have hz := hOld
+      simp only [Z2Source.infer,hP,ht,Bind.bind,Option.bind] at hz
+      obtain rfl : (⟨t.left,.or a b::rs⟩ : Seq) = s := (scopedResultFacts hz).2
+      let u : Seq := ⟨t.left,.or a b::rs⟩
+      let A := Formula.quote a
+      let B := Formula.quote b
+      let C := Formula.or A B
+      let Γ := Z2LexicalHilbertIngress.qleft t
+      let T := Formula.alternatives (rs.map Formula.quote)
+      let Q := Formula.or B T
+      let E := Formula.or C T
+      have eqR : Z2LexicalHilbertIngress.qright t = A :: B :: rs.map Formula.quote := by
+        change t.right.map Formula.quote = _
+        rw [ht]; rfl
+      obtain ⟨x,hx,hxs,hxg⟩ := hLower
+      rw [eqR] at hxg
+      have hxg' : Good d Γ (.or A Q) x.lowered := hxg
+      obtain ⟨hΓ,hsc⟩ := axesFromGood d Γ _ _ hxg'
+      obtain ⟨hA,hB,hT⟩ : A.scopedB d = true ∧ B.scopedB d = true ∧ T.scopedB d = true := by
+        simpa [Q,Formula.scopedB,Bool.and_eq_true] using hsc
+      have hQ : Q.scopedB d = true := by simp [Q,Formula.scopedB,hB,hT]
+      have hC : C.scopedB d = true := by simp [C,Formula.scopedB,hA,hB]
+      have hQΓ := prependScope d Γ Q hQ hΓ
+      obtain ⟨va,hVa,hVaG⟩ := positionalReplay d (A::Γ) 0 A (prependScope d Γ A hA hΓ) rfl
+      obtain ⟨c,hCa,hCaG⟩ := leftOrReplay d (A::Γ) A B va hVaG hB
+      obtain ⟨l,hL,hLG⟩ := leftOrReplay d (A::Γ) C T c hCaG hT
+      obtain ⟨q,hQ',hQG⟩ := positionalReplay d (Q::Γ) 0 Q hQΓ rfl
+      obtain ⟨vb,hVb,hVbG⟩ := positionalReplay d (B::Q::Γ) 0 B (prependScope d _ B hB hQΓ) rfl
+      obtain ⟨cb,hCb,hCbG⟩ := rightOrReplay d (B::Q::Γ) A B vb hVbG hA
+      obtain ⟨r,hR,hRG⟩ := leftOrReplay d (B::Q::Γ) C T cb hCbG hT
+      obtain ⟨vt,hVt,hVtG⟩ := positionalReplay d (T::Q::Γ) 0 T (prependScope d _ T hT hQΓ) rfl
+      obtain ⟨k,hK,hKG⟩ := rightOrReplay d (T::Q::Γ) C T vt hVtG hC
+      obtain ⟨g,hG,hGG⟩ := byOrReplay d (Q::Γ) B T E q r k hQG hRG hKG
+      obtain ⟨out,hOut,hOutG⟩ := byOrReplay d Γ A Q E x.lowered l g hxg' hLG hGG
+      have hS := sameReplay d Γ E out hOutG
+      refine ⟨Work.mk u out,?_,rfl,hOutG⟩
+      rw [lower,hOld]
+      change (do
+        let res ← (do
+          let x' ← lower d p
+          let a' :: b' :: rs' := Z2LexicalHilbertIngress.qright x'.source | none
+          let tail := Formula.alternatives rs'
+          let l' ← Z2LexicalHilbertIngress.leftOr d (← Z2LexicalHilbertIngress.leftOr d (← Z2LexicalHilbertIngress.localVar (a'::Γ) 0) b') tail
+          let q' ← Z2LexicalHilbertIngress.localVar (.or b' tail :: Γ) 0
+          let r' ← Z2LexicalHilbertIngress.leftOr d (← Z2LexicalHilbertIngress.rightOr d a' (← Z2LexicalHilbertIngress.localVar (b'::q'.left) 0)) tail
+          let k' ← Z2LexicalHilbertIngress.rightOr d (.or a' b') (← Z2LexicalHilbertIngress.localVar (tail::q'.left) 0)
+          Z2LexicalHilbertIngress.byOr d x'.lowered l' (← Z2LexicalHilbertIngress.byOr d q' r' k'))
+        let z ← Z2LexicalHilbertIngress.same res Γ E
+        some (Work.mk u z)) = _
+      simp [hx,hxs,eqR,hVa,hCa,hL,hQ',hQG.1,hVb,hCb,hR,hVt,hK,hG,hOut,hS,
+        T,Q,C,Bind.bind,Option.bind]
+
+
+
+
+
+theorem lowerDisjunctionLeft (d : Depth) (p q : Pf) (t u s : Seq)
+    (hP : Z2Source.infer d p = some t) (hQ : Z2Source.infer d q = some u)
+    (hOld : Z2Source.infer d (.orL p q) = some s)
+    (hLowerP : LowerGood d p t) (hLowerQ : LowerGood d q u) :
+    LowerGood d (.orL p q) s := by
+  cases ht : t.left with
+  | nil => simp [Z2Source.infer,hP,hQ,ht,Bind.bind,Option.bind] at hOld
+  | cons a ls =>
+    cases hu : u.left with
+    | nil => simp [Z2Source.infer,hP,hQ,ht,hu,Bind.bind,Option.bind] at hOld
+    | cons b rs =>
+      have hz := hOld
+      simp only [Z2Source.infer,hP,hQ,ht,hu,Bind.bind,Option.bind] at hz
+      obtain ⟨hh,hs⟩ := requiredScoped hz
+      simp only [Bool.and_eq_true,decide_eq_true_eq] at hh
+      obtain ⟨eTail,eRight⟩ := hh
+      subst rs
+      obtain rfl : (⟨.or a b::ls,t.right⟩ : Seq) = s := hs
+      let so : Seq := ⟨.or a b::ls,t.right⟩
+      let A := Formula.quote a
+      let B := Formula.quote b
+      let C := Formula.or A B
+      let Δ := ls.map Formula.quote
+      let Γ := C :: Δ
+      let E := Formula.alternatives (Z2LexicalHilbertIngress.qright t)
+      have hΓ : ListScoped d Γ := checkedQuotedLeft d _ so hOld
+      have hC := headScope d C Δ hΓ
+      obtain ⟨hA,hB⟩ : A.scopedB d = true ∧ B.scopedB d = true := by
+        simpa [C,Formula.scopedB,Bool.and_eq_true] using hC
+      have eqL : Z2LexicalHilbertIngress.qleft t = A :: Δ := by
+        change t.left.map Formula.quote = _
+        rw [ht]; rfl
+      have eqR : Z2LexicalHilbertIngress.qleft u = B :: Δ := by
+        change u.left.map Formula.quote = _
+        rw [hu]; rfl
+      have eU : Z2LexicalHilbertIngress.qright u = Z2LexicalHilbertIngress.qright t := by
+        change u.right.map Formula.quote = t.right.map Formula.quote
+        rw [eRight]
+      obtain ⟨x,hx,hxs,hxg⟩ := hLowerP
+      obtain ⟨y,hy,hys,hyg⟩ := hLowerQ
+      rw [eqL] at hxg
+      rw [eqR,eU] at hyg
+      obtain ⟨p0,hp0,hp0g⟩ := positionalReplay d Γ 0 C hΓ rfl
+      have hLen : Γ.length - 1 = Δ.length := by simp [Γ]
+      have getA : (0 :: (@Z2LexicalHilbertIngress.slots) (Γ.length-1) 2).mapM (fun j => (A::Γ)[j]?) = some (A::Δ) := by
+        simpa only [hLen] using! keepHeadOffsetReads A [C] Δ
+      have getB : (0 :: (@Z2LexicalHilbertIngress.slots) (Γ.length-1) 2).mapM (fun j => (B::Γ)[j]?) = some (B::Δ) := by
+        simpa only [hLen] using! keepHeadOffsetReads B [C] Δ
+      obtain ⟨l,hl,hlg⟩ := mappedReplay d (A::Γ) (A::Δ) E x.lowered _ hxg
+        (prependScope d Γ A hA hΓ) getA
+      obtain ⟨r,hr,hrg⟩ := mappedReplay d (B::Γ) (B::Δ) E y.lowered _ hyg
+        (prependScope d Γ B hB hΓ) getB
+      obtain ⟨res,hRes,hResG⟩ := byOrReplay d Γ A B E p0 l r hp0g hlg hrg
+      have hS := sameReplay d Γ E res hResG
+      refine ⟨Work.mk so res,?_,rfl,hResG⟩
+      rw [lower,hOld]
+      change (do
+        let out ← (do
+          let x' ← lower d p
+          let y' ← lower d q
+          let a' :: _ := Z2LexicalHilbertIngress.qleft x'.source | none
+          let b' :: _ := Z2LexicalHilbertIngress.qleft y'.source | none
+          let p' ← Z2LexicalHilbertIngress.localVar Γ 0
+          let l' ← Z2LexicalHilbertIngress.mapped x'.lowered (a'::Γ) (0 :: (@Z2LexicalHilbertIngress.slots) (Γ.length-1) 2)
+          let r' ← Z2LexicalHilbertIngress.mapped y'.lowered (b'::Γ) (0 :: (@Z2LexicalHilbertIngress.slots) (Γ.length-1) 2)
+          Z2LexicalHilbertIngress.byOr d p' l' r')
+        let z ← Z2LexicalHilbertIngress.same out Γ E
+        some (Work.mk so z)) = _
+      simp [hx,hy,hxs,hys,eqL,eqR,hp0,hl,hr,hRes,hS,Bind.bind,Option.bind]
+
+theorem lowerConjunctionRight (d : Depth) (p q : Pf) (t u s : Seq)
+    (hP : Z2Source.infer d p = some t) (hQ : Z2Source.infer d q = some u)
+    (hOld : Z2Source.infer d (.andR p q) = some s)
+    (hLowerP : LowerGood d p t) (hLowerQ : LowerGood d q u) :
+    LowerGood d (.andR p q) s := by
+  cases ht : t.right with
+  | nil => simp [Z2Source.infer,hP,hQ,ht,Bind.bind,Option.bind] at hOld
+  | cons a ls =>
+    cases hu : u.right with
+    | nil => simp [Z2Source.infer,hP,hQ,ht,hu,Bind.bind,Option.bind] at hOld
+    | cons b rs =>
+      have hz := hOld
+      simp only [Z2Source.infer,hP,hQ,ht,hu,Bind.bind,Option.bind] at hz
+      obtain ⟨hh,hs⟩ := requiredScoped hz
+      simp only [Bool.and_eq_true,decide_eq_true_eq] at hh
+      obtain ⟨eLeft,eTail⟩ := hh
+      subst rs
+      obtain rfl : (⟨t.left,.and a b::ls⟩ : Seq) = s := hs
+      let so : Seq := ⟨t.left,.and a b::ls⟩
+      let A := Formula.quote a
+      let B := Formula.quote b
+      let C := Formula.and A B
+      let Δ := ls.map Formula.quote
+      let T := Formula.alternatives Δ
+      let Γ := Z2LexicalHilbertIngress.qleft t
+      let E := Formula.or C T
+      have hΓ : ListScoped d Γ := checkedQuotedLeft d _ t hP
+      have hC : C.scopedB d = true := headScope d C Δ (checkedQuotedRight d _ so hOld)
+      obtain ⟨hA,hB⟩ : A.scopedB d = true ∧ B.scopedB d = true := by
+        simpa [C,Formula.scopedB,Bool.and_eq_true] using hC
+      have eqL : Z2LexicalHilbertIngress.qright t = A :: Δ := by
+        change t.right.map Formula.quote = _
+        rw [ht]; rfl
+      have eqR : Z2LexicalHilbertIngress.qright u = B :: Δ := by
+        change u.right.map Formula.quote = _
+        rw [hu]; rfl
+      have eU : Z2LexicalHilbertIngress.qleft u = Γ := by
+        change u.left.map Formula.quote = t.left.map Formula.quote
+        rw [eLeft]
+      have hT : T.scopedB d = true := by
+        have h := checkedQuotedRight d _ t hP
+        rw [eqL] at h
+        simp only [ListScoped,List.all_cons,Bool.and_eq_true] at h
+        exact alternativesScope d _ h.2
+      obtain ⟨x,hx,hxs,hxg⟩ := hLowerP
+      obtain ⟨y,hy,hys,hyg⟩ := hLowerQ
+      rw [eqL] at hxg
+      rw [eqR,eU] at hyg
+      have hAΓ := prependScope d Γ A hA hΓ
+      have hPos := prependScope d _ B hB hAΓ
+      obtain ⟨q',hq',hqg⟩ := mappedReplay d (A::Γ) Γ (.or B T) y.lowered _ hyg
+        hAΓ (wkReadIndices A Γ)
+      obtain ⟨pa,hpa,hpag⟩ := positionalReplay d (B::A::Γ) 1 A hPos rfl
+      obtain ⟨pb,hpb,hpbg⟩ := positionalReplay d (B::A::Γ) 0 B hPos rfl
+      obtain ⟨ab,hab,habg⟩ := pairReplay d (B::A::Γ) A B pa pb hpag hpbg
+      obtain ⟨hit,hHit,hHitG⟩ := leftOrReplay d (B::A::Γ) C T ab habg hT
+      obtain ⟨v,hV,hVG⟩ := positionalReplay d (T::A::Γ) 0 T (prependScope d _ T hT hAΓ) rfl
+      obtain ⟨miss,hMiss,hMissG⟩ := rightOrReplay d (T::A::Γ) C T v hVG hC
+      obtain ⟨yes,hYes,hYesG⟩ := byOrReplay d (A::Γ) B T E q' hit miss hqg hHitG hMissG
+      obtain ⟨w,hW,hWG⟩ := positionalReplay d (T::Γ) 0 T (prependScope d _ T hT hΓ) rfl
+      obtain ⟨no,hNo,hNoG⟩ := rightOrReplay d (T::Γ) C T w hWG hC
+      obtain ⟨res,hRes,hResG⟩ := byOrReplay d Γ A T E x.lowered yes no hxg hYesG hNoG
+      have hS := sameReplay d Γ E res hResG
+      refine ⟨Work.mk so res,?_,rfl,hResG⟩
+      rw [lower,hOld]
+      change (do
+        let out ← (do
+          let x' ← lower d p
+          let y' ← lower d q
+          let a' :: r' := Z2LexicalHilbertIngress.qright x'.source | none
+          let b' :: _ := Z2LexicalHilbertIngress.qright y'.source | none
+          let tail := Formula.alternatives r'
+          let q' ← Z2LexicalHilbertIngress.mapped y'.lowered (a'::Γ) ((@Z2LexicalHilbertIngress.slots) Γ.length 1)
+          let ab' ← Z2LexicalHilbertIngress.pair d (← Z2LexicalHilbertIngress.localVar (b'::a'::Γ) 1) (← Z2LexicalHilbertIngress.localVar (b'::a'::Γ) 0)
+          let hit' ← Z2LexicalHilbertIngress.leftOr d ab' tail
+          let miss' ← Z2LexicalHilbertIngress.rightOr d (.and a' b') (← Z2LexicalHilbertIngress.localVar (tail::a'::Γ) 0)
+          let yes' ← Z2LexicalHilbertIngress.byOr d q' hit' miss'
+          let no' ← Z2LexicalHilbertIngress.rightOr d (.and a' b') (← Z2LexicalHilbertIngress.localVar (tail::Γ) 0)
+          Z2LexicalHilbertIngress.byOr d x'.lowered yes' no')
+        let z ← Z2LexicalHilbertIngress.same out Γ E
+        some (Work.mk so z)) = _
+      simp [hx,hy,hxs,hys,eqL,eqR,hq',hpa,hpb,hab,hHit,hV,hMiss,hYes,hW,hNo,hRes,hS,
+        T,C,Bind.bind,Option.bind]
+
+
+
+
+
+private theorem scopeAppend (d : Depth) (xs ys : List F) (hx : ListScoped d xs)
+    (hy : ListScoped d ys) : ListScoped d (xs ++ ys) := by
+  simp only [ListScoped,List.all_append,Bool.and_eq_true]
+  exact ⟨hx,hy⟩
+
+/-- A Cut is compiled as an ordered case of the supplier's folded alternatives.
+Only the actual matched head is sent to the receiver. This proves compiler
+totality for Cut, not old raw cut elimination or a reduction-height bound. -/
+theorem lowerCut (d : Depth) (a : Fm) (p q : Pf) (t u s : Seq)
+    (hP : Z2Source.infer d p = some t) (hQ : Z2Source.infer d q = some u)
+    (hOld : Z2Source.infer d (.cut a p q) = some s)
+    (hLowerP : LowerGood d p t) (hLowerQ : LowerGood d q u) :
+    LowerGood d (.cut a p q) s := by
+  cases ht : t.right with
+  | nil => simp [Z2Source.infer,hP,hQ,ht,Bind.bind,Option.bind] at hOld
+  | cons x ls =>
+    cases hu : u.left with
+    | nil => simp [Z2Source.infer,hP,hQ,ht,hu,Bind.bind,Option.bind] at hOld
+    | cons y rs =>
+      have hz := hOld
+      simp only [Z2Source.infer,hP,hQ,ht,hu,Bind.bind,Option.bind] at hz
+      obtain ⟨hh,hs⟩ := requiredScoped hz
+      simp only [Bool.and_eq_true,decide_eq_true_eq] at hh
+      obtain ⟨ex,ey⟩ := hh
+      subst x
+      subst y
+      obtain rfl : (⟨t.left ++ rs,ls ++ u.right⟩ : Seq) = s := hs
+      let so : Seq := ⟨t.left ++ rs,ls ++ u.right⟩
+      let A := Formula.quote a
+      let Δp := Z2LexicalHilbertIngress.qleft t
+      let Δq := rs.map Formula.quote
+      let Γ := Δp ++ Δq
+      let outP := ls.map Formula.quote
+      let outQ := Z2LexicalHilbertIngress.qright u
+      let output := outP ++ outQ
+      let T := Formula.alternatives outP
+      let E := Formula.alternatives output
+      have srcRight : Z2LexicalHilbertIngress.qright t = A :: outP := by
+        change t.right.map Formula.quote = _
+        rw [ht]; rfl
+      have srcLeft : Z2LexicalHilbertIngress.qleft u = A :: Δq := by
+        change u.left.map Formula.quote = _
+        rw [hu]; rfl
+      have dstLeft : Z2LexicalHilbertIngress.qleft so = Γ := List.map_append
+      have dstRight : Z2LexicalHilbertIngress.qright so = output := List.map_append
+      have nP : Δp.length = t.left.length := List.length_map _
+      have nQ : Δq.length = u.left.length - 1 := by
+        change (rs.map Formula.quote).length = u.left.length - 1
+        rw [hu]
+        simp
+      have nR : outQ.length = u.right.length := List.length_map _
+      have hΓ := checkedQuotedLeft d _ so hOld
+      rw [dstLeft] at hΓ
+      have hOut := checkedQuotedRight d _ so hOld
+      rw [dstRight] at hOut
+      obtain ⟨x,hx,hxs,hxg⟩ := hLowerP
+      obtain ⟨y,hy,hys,hyg⟩ := hLowerQ
+      rw [srcRight] at hxg
+      rw [srcLeft] at hyg
+      have hSc := (axesFromGood d _ _ x.lowered hxg).2
+      have hAT : A.scopedB d = true ∧ T.scopedB d = true := by
+        simpa [Formula.alternatives,Formula.scopedB,Bool.and_eq_true,T] using hSc
+      have hGetL : ((@Z2LexicalHilbertIngress.slots) t.left.length 0).mapM (fun j => Γ[j]?) = some Δp := by
+        simpa only [nP] using prefixReads Δp Δq
+      obtain ⟨l,hl,hlg⟩ := mappedReplay d Γ Δp (.or A T) x.lowered _ hxg hΓ hGetL
+      have hGetR : (0 :: (@Z2LexicalHilbertIngress.slots) (u.left.length-1) (t.left.length+1)).mapM
+          (fun j => (A::Γ)[j]?) = some (A::Δq) := by
+        simpa only [nP,nQ] using! keepHeadOffsetReads A Δp Δq
+      obtain ⟨r,hr,hrg⟩ :=
+        mappedReplay d (A::Γ) (A::Δq) _ y.lowered _ hyg
+          (prependScope d Γ A hAT.1 hΓ) hGetR
+      have hGetOutR : ((@Z2LexicalHilbertIngress.slots) u.right.length outP.length).mapM
+          (fun j => output[j]?) = some outQ := by
+        simpa only [nR] using offsetReads outP outQ
+      obtain ⟨hit,hHit,hHitG⟩ := mapRightReplay d (A::Γ) output outQ _ r hrg hOut hGetOutR
+      obtain ⟨tail,hTail,hTailG⟩ := positionalReplay d (T::Γ) 0 T
+        (prependScope d Γ T hAT.2 hΓ) rfl
+      obtain ⟨miss,hMiss,hMissG⟩ := mapRightReplay d (T::Γ) output outP _ tail hTailG hOut
+        (prefixReads outP outQ)
+      obtain ⟨res,hRes,hResG⟩ := byOrReplay d Γ A T E l hit miss hlg hHitG hMissG
+      have hS := sameReplay d Γ E res hResG
+      have hGood : Good d (Z2LexicalHilbertIngress.qleft so) (Formula.alternatives (Z2LexicalHilbertIngress.qright so)) res := by
+        rwa [dstLeft,dstRight]
+      refine ⟨Work.mk so res,?_,rfl,hGood⟩
+      rw [lower,hOld]
+      change (do
+        let out ← (do
+          let x' ← lower d p
+          let y' ← lower d q
+          let n := x'.source.left.length
+          let lt := (Z2LexicalHilbertIngress.qright x'.source).drop 1
+          let rt := Z2LexicalHilbertIngress.qright y'.source
+          let l' ← Z2LexicalHilbertIngress.mapped x'.lowered (Z2LexicalHilbertIngress.qleft so) ((@Z2LexicalHilbertIngress.slots) n 0)
+          let r' ← Z2LexicalHilbertIngress.mapped y'.lowered (A::Z2LexicalHilbertIngress.qleft so)
+            (0 :: (@Z2LexicalHilbertIngress.slots) (y'.source.left.length-1) (n+1))
+          let hit' ← Z2LexicalHilbertIngress.mapRight d r' (Z2LexicalHilbertIngress.qright so) rt ((@Z2LexicalHilbertIngress.slots) rt.length lt.length)
+          let tail' ← Z2LexicalHilbertIngress.localVar (Formula.alternatives lt :: Z2LexicalHilbertIngress.qleft so) 0
+          let miss' ← Z2LexicalHilbertIngress.mapRight d tail' (Z2LexicalHilbertIngress.qright so) lt ((@Z2LexicalHilbertIngress.slots) lt.length 0)
+          Z2LexicalHilbertIngress.byOr d l' hit' miss')
+        let z ← Z2LexicalHilbertIngress.same out (Z2LexicalHilbertIngress.qleft so) (Formula.alternatives (Z2LexicalHilbertIngress.qright so))
+        some (Work.mk so z)) = _
+      have hHit' : Z2LexicalHilbertIngress.mapRight d r output (Z2LexicalHilbertIngress.qright u)
+          ((@Z2LexicalHilbertIngress.slots) (Z2LexicalHilbertIngress.qright u).length outP.length) = some hit := by
+        change Z2LexicalHilbertIngress.mapRight d r output outQ ((@Z2LexicalHilbertIngress.slots) outQ.length outP.length) = some hit
+        rw [nR]
+        exact hHit
+      have hTail' : Z2LexicalHilbertIngress.localVar (Formula.alternatives outP :: Γ) 0 = some tail := hTail
+      have hf : Z2LexicalHilbertIngress.same res Γ (Formula.alternatives output) = some res := hS
+      simp only [hx,hy,hxs,hys,srcRight,dstLeft,dstRight,hl,hr,hHit',hTail',hMiss,hRes,hf,
+        List.drop_succ_cons,List.drop_zero,Bind.bind,Option.bind]
+
+
+
+
+/-- Remaining obligation at each *actual* old AX occurrence, at the
+declared two-sorted depth. This is an inductive proof specification, not
+an oracle, new proof constructor, or executable assumption. -/
+def ReadyLeaves (d : Depth) : Pf → Prop
+  | .ax m => ∀ s, Z2Source.infer d (.ax m) = some s → LowerGood d (.ax m) s
+  | .cut _ p q | .andR p q | .orL p q => ReadyLeaves d p ∧ ReadyLeaves d q
+  | .allR ty _ _ p | .exL ty _ _ p => ReadyLeaves (d.enter ty) p
+  | .wkL _ p | .wkR _ p | .ctrL p | .ctrR p | .swapL _ p | .swapR _ p |
+    .negL p | .negR p | .andL p | .orR p | .allL _ _ p | .exR _ _ p => ReadyLeaves d p
+  | .ident _ | .botL => True
+
+/-- Full ordinary constructor coverage, relative only to exact old AX leaf
+adapter success. No restriction on the formula grade or number of cuts. -/
+theorem lowerOfReadyLeaves (p : Pf) (d : Depth) (z : Seq)
+    (ha : ReadyLeaves d p) (ho : Z2Source.infer d p = some z) :
+    LowerGood d p z := by
+  induction p generalizing d z <;> simp only [ReadyLeaves] at ha
+  case ident a => exact lowerIdent d a z ho
+  case ax m => exact ha z ho
+  case botL =>
+    change some (Z2Source.Seq.mk [.bot] []) = some z at ho
+    obtain rfl := Option.some.inj ho
+    exact lowerBottom d
+  case cut a p q pi qi =>
+    have hh := ho
+    simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hh
+    obtain ⟨s,hs,t,ht,_⟩ := hh
+    exact lowerCut d a p q s t z hs ht ho (pi d s ha.1 hs) (qi d t ha.2 ht)
+  case andR p q pi qi =>
+    have hh := ho
+    simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hh
+    obtain ⟨s,hs,t,ht,_⟩ := hh
+    exact lowerConjunctionRight d p q s t z hs ht ho (pi d s ha.1 hs) (qi d t ha.2 ht)
+  case orL p q pi qi =>
+    have hh := ho
+    simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hh
+    obtain ⟨s,hs,t,ht,_⟩ := hh
+    exact lowerDisjunctionLeft d p q s t z hs ht ho (pi d s ha.1 hs) (qi d t ha.2 ht)
+  case allR ty a ctx p ih =>
+    have hh := ho
+    simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hh
+    obtain ⟨_,_,t,ht,_⟩ := hh
+    exact lowerUniversalRight d ty a ctx p z t ho ht (ih (d.enter ty) t ha ht)
+  case exL ty a ctx p ih =>
+    have hh := ho
+    simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hh
+    obtain ⟨_,_,t,ht,_⟩ := hh
+    exact lowerExistentialLeft d ty a ctx p z t ho ht (ih (d.enter ty) t ha ht)
+  all_goals
+    have hh := ho
+    simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hh
+    obtain ⟨t,ht,_⟩ := hh
+    first
+    | exact lowerWeakLeft d _ _ z t ho ht (by solve_by_elim)
+    | exact lowerWeakRight d _ _ z t ho ht (by solve_by_elim)
+    | exact lowerContractionLeft d _ t z ht ho (by solve_by_elim)
+    | exact lowerContractionRight d _ t z ht ho (by solve_by_elim)
+    | exact lowerExchangeLeft d _ _ t z ht ho (by solve_by_elim)
+    | exact lowerExchangeRight d _ _ t z ht ho (by solve_by_elim)
+    | exact lowerNegationLeft d _ t z ht ho (by solve_by_elim)
+    | exact lowerNegationRight d _ t z ht ho (by solve_by_elim)
+    | exact lowerConjunctionLeft d _ t z ht ho (by solve_by_elim)
+    | exact lowerDisjunctionRight d _ t z ht ho (by solve_by_elim)
+    | exact lowerUniversalLeft d _ _ _ t z ht ho (by solve_by_elim)
+    | exact lowerExistentialRight d _ _ _ t z ht ho (by solve_by_elim)
+
+theorem runAtOfReadyLeaves (frame : List Ty) (p : Pf) (s : Seq)
+    (ha : ReadyLeaves (Z2LexicalHilbertIngress.depthOf frame) p)
+    (ho : Z2Source.infer (Z2LexicalHilbertIngress.depthOf frame) p = some s) :
+    ∃ c, runAt frame p = .ok c :=
+  runAtOfLowerGood frame p s ho (lowerOfReadyLeaves p _ s ha ho)
+
+theorem runClosedOfReadyLeaves (p : Pf) (a : Fm)
+    (ha : ReadyLeaves ⟨0,0⟩ p)
+    (ho : Z2Source.infer ⟨0,0⟩ p = some ⟨[],[a]⟩) :
+    ∃ c, runClosed p = .ok c :=
+  runClosedOfLowerGood p a ho (lowerOfReadyLeaves p _ _ ha ho)
+
+/-- This honest theory fragment is executable to recognize and permits
+arbitrary ordinary proof structure and both object quantifier sorts. -/
+def OnlyNumericRefl : Pf → Bool
+  | .ax (.eqRefl (.num _)) => true
+  | .ax _ => false
+  | .cut _ p q | .andR p q | .orL p q => OnlyNumericRefl p && OnlyNumericRefl q
+  | .wkL _ p | .wkR _ p | .ctrL p | .ctrR p | .swapL _ p | .swapR _ p |
+    .negL p | .negR p | .andL p | .orR p | .allL _ _ p | .exR _ _ p |
+    .allR _ _ _ p | .exL _ _ _ p => OnlyNumericRefl p
+  | .ident _ | .botL => true
+
+theorem readyOnlyNumericRefl (p : Pf) (d : Depth) (h : OnlyNumericRefl p = true) :
+    ReadyLeaves d p := by
+  induction p generalizing d <;> simp only [OnlyNumericRefl,ReadyLeaves,Bool.and_eq_true] at h ⊢
+  case ax m =>
+    cases m <;> try contradiction
+    case eqRefl arg =>
+      cases arg <;> try contradiction
+      case num t => exact lowerNumericReflexivity d t
+  case cut a p q pi qi => exact ⟨pi d h.1,qi d h.2⟩
+  case andR p q pi qi => exact ⟨pi d h.1,qi d h.2⟩
+  case orL p q pi qi => exact ⟨pi d h.1,qi d h.2⟩
+  all_goals first | trivial | solve_by_elim
+
+theorem runAtOrdinaryWithNumericRefl (frame : List Ty) (p : Pf) (s : Seq)
+    (ha : OnlyNumericRefl p = true)
+    (ho : Z2Source.infer (Z2LexicalHilbertIngress.depthOf frame) p = some s) :
+    ∃ c, runAt frame p = .ok c :=
+  runAtOfReadyLeaves frame p s (readyOnlyNumericRefl p _ ha) ho
+
+theorem runClosedOrdinaryWithNumericRefl (p : Pf) (a : Fm)
+    (ha : OnlyNumericRefl p = true)
+    (ho : Z2Source.infer ⟨0,0⟩ p = some ⟨[],[a]⟩) :
+    ∃ c, runClosed p = .ok c :=
+  runClosedOfReadyLeaves p a (readyOnlyNumericRefl p _ ha) ho
+
+
+
+
+
+
+/-! Sorted target substitution. These are proof obligations of the frozen
+wire; this section neither changes the end formula nor introduces a rule. -/
+def ScopeFits (s : Subst) (d e : Depth) : Prop :=
+  (∀ j, j < d.num → (s.num j).scoped e = true) ∧
+    (∀ j, j < d.set → s.set j < e.set)
+
+private theorem numShiftScope (t : Tm) (d : Depth) (h : t.scoped d = true) :
+    (t.rename (·+1)).scoped (d.enter .num) = true := by
+  induction t <;> simp_all [Tm.scoped,Tm.rename,Depth.enter]
+
+private theorem setShiftScope (t : Tm) (d : Depth) :
+    t.scoped (d.enter .set) = t.scoped d := by
+  induction t <;> simp_all [Tm.scoped,Depth.enter]
+  rfl
+
+theorem ScopeFits.lift {s : Subst} {d e : Depth} (h : ScopeFits s d e) (ty : Ty) :
+    ScopeFits (s.lift ty) (d.enter ty) (e.enter ty) := by
+  rcases h with ⟨hn,hs⟩
+  cases ty with
+  | num =>
+    constructor
+    · intro i hi
+      cases i with
+      | zero => simp [Subst.lift,Depth.enter,Tm.scoped]
+      | succ i => exact numShiftScope _ _ (hn i (Nat.lt_of_succ_lt_succ hi))
+    · exact hs
+  | set =>
+    constructor
+    · intro i hi
+      exact (setShiftScope _ _).trans (hn i hi)
+    · intro i hi
+      cases i with
+      | zero => exact Nat.zero_lt_succ _
+      | succ i => exact Nat.succ_lt_succ (hs i (Nat.lt_of_succ_lt_succ hi))
+
+theorem tmSubScope {s : Subst} {d e : Depth} (fit : ScopeFits s d e) (t : Tm)
+    (h : t.scoped d = true) : (t.subst s.num).scoped e = true := by
+  induction t <;> simp_all [Tm.scoped,Tm.subst,ScopeFits]
+
+theorem formulaSubScope {s : Subst} {d e : Depth} (fit : ScopeFits s d e) (a : F)
+    (ha : a.scopedB d = true) : (a.subst s).scopedB e = true := by
+  induction a generalizing s d e
+  case all ty a ih => exact ih (fit.lift ty) ha
+  case ex ty a ih => exact ih (fit.lift ty) ha
+  case eqN a b =>
+    simp only [Formula.scopedB,Bool.and_eq_true] at ha
+    simpa only [Formula.subst,Formula.scopedB,Bool.and_eq_true] using
+      And.intro (tmSubScope fit _ ha.1) (tmSubScope fit _ ha.2)
+  case mem a j =>
+    simp only [Formula.scopedB,Bool.and_eq_true,decide_eq_true_eq] at ha
+    simpa only [Formula.subst,Formula.scopedB,Bool.and_eq_true,decide_eq_true_eq] using
+      And.intro (tmSubScope fit _ ha.1) (fit.2 j ha.2)
+  case neg a ih => exact ih fit ha
+  case bot => rfl
+  case truth => rfl
+  all_goals
+    rename_i a b ia ib
+    simp only [Formula.scopedB,Bool.and_eq_true] at ha
+    simpa only [Formula.subst,Formula.scopedB,Bool.and_eq_true] using
+      And.intro (ia fit ha.1) (ib fit ha.2)
+
+theorem fitsShift (d : Depth) (ty : Ty) : ScopeFits (Subst.shift ty) d (d.enter ty) := by
+  cases ty with
+  | num => exact ⟨fun i hi => by simpa [Subst.shift,Depth.enter,Tm.scoped] using hi,
+      fun _ hi => hi⟩
+  | set => exact ⟨fun i hi => by simpa [Subst.shift,Depth.enter,Tm.scoped] using hi,
+      fun i hi => Nat.succ_lt_succ hi⟩
+
+theorem fitsOpen (d : Depth) (w : Arg) (hw : w.scoped d = true) :
+    ScopeFits (Subst.openArg w) (d.enter w.ty) d := by
+  cases w with
+  | num t =>
+    refine ⟨?_,fun j hj => hj⟩
+    intro j hj
+    cases j with
+    | zero => exact hw
+    | succ j =>
+      change decide (j < d.num) = true
+      exact decide_eq_true (Nat.lt_of_succ_lt_succ hj)
+  | set i =>
+    refine ⟨?_,?_⟩
+    · intro j hj
+      exact decide_eq_true hj
+    · intro j hj
+      cases j with
+      | zero => exact of_decide_eq_true hw
+      | succ j => exact Nat.lt_of_succ_lt_succ hj
+
+theorem weakenScope (d : Depth) (ty : Ty) (a : F) (ha : a.scopedB d = true) :
+    (a.weaken ty).scopedB (d.enter ty) = true :=
+  formulaSubScope (fitsShift d ty) a ha
+
+theorem instantiateScope (d : Depth) (w : Arg) (a : F) (hw : w.scoped d = true)
+    (ha : a.scopedB (d.enter w.ty) = true) :
+    (a.instantiate w).scopedB d = true :=
+  formulaSubScope (fitsOpen d w hw) a ha
+
+
+
+
+
+theorem iffDirReplay (d : Depth) (Γ : List F) (a b : F) (p : Local) (forward : Bool)
+    (hp : Good d Γ (.iff a b) p) :
+    ∃ r, Z2LexicalHilbertIngress.iffDir d forward p = some r ∧ Good d Γ (if forward then .imp a b else .imp b a) r := by
+  obtain ⟨hΓ,hab⟩ := axesFromGood d Γ _ p hp
+  simp only [Formula.scopedB,Bool.and_eq_true] at hab
+  let tag := if forward then Leaf.iffLeft a b else Leaf.iffRight a b
+  let dst := if forward then Formula.imp a b else .imp b a
+  have ht : tag.formula d = some (.imp (.iff a b) dst) := by cases forward <;> rfl
+  have hdst : dst.scopedB d = true := by cases forward <;> simp [dst,Formula.scopedB,hab.1,hab.2]
+  obtain ⟨f,hf,hfg⟩ := fromAxReplay d Γ _ tag hΓ ht (by simp [Formula.scopedB,hab.1,hab.2,hdst])
+  obtain ⟨r,hr,hrg⟩ := nabReplay d Γ _ _ f p hfg hp
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let .iff a' b' := p.right | none
+    let u ← Z2LexicalHilbertIngress.fromAx d p.left (if forward then .iffLeft a' b' else .iffRight a' b')
+    Z2LexicalHilbertIngress.nab u p) = _
+  have hf' : Z2LexicalHilbertIngress.fromAx d Γ (if forward then .iffLeft a b else .iffRight a b) = some f := hf
+  simp [hp.1,hp.2.1,hf',hr,Bind.bind,Option.bind]
+
+theorem iffMakeReplay (d : Depth) (Γ : List F) (a b : F) (p q : Local)
+    (hp : Good d Γ (.imp a b) p) (hq : Good d Γ (.imp b a) q) :
+    ∃ r, Z2LexicalHilbertIngress.iffMake d p q = some r ∧ Good d Γ (.iff a b) r := by
+  obtain ⟨hΓ,hab⟩ := axesFromGood d Γ _ p hp
+  simp only [Formula.scopedB,Bool.and_eq_true] at hab
+  obtain ⟨f,hf,hfg⟩ := fromAxReplay d Γ _ (.iffIntro a b) hΓ rfl
+    (by simp [Formula.scopedB,hab.1,hab.2])
+  obtain ⟨g,hg,hgg⟩ := nabReplay d Γ _ _ f p hfg hp
+  obtain ⟨r,hr,hrg⟩ := nabReplay d Γ _ _ g q hgg hq
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let .imp a' b' := p.right | none
+    let f' ← Z2LexicalHilbertIngress.fromAx d p.left (.iffIntro a' b')
+    Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.nab f' p) q) = _
+  simp [hp.1,hp.2.1,hf,hg,hr,Bind.bind,Option.bind]
+
+theorem allMapReplay (d : Depth) (ty : Ty) (Γ : List F) (a b : F) (p : Local)
+    (hΓ : ListScoped d Γ)
+    (hp : Good (d.enter ty) (Γ.map (Formula.weaken ty)) (.imp a b) p) :
+    ∃ r, Z2LexicalHilbertIngress.allMap d ty Γ p = some r ∧ Good d Γ (.imp (.all ty a) (.all ty b)) r := by
+  obtain ⟨q,hq,hqg⟩ := genUnderReplay d ty Γ p _ hΓ hp
+  have hab := (axesFromGood (d.enter ty) _ _ p hp).2
+  simp only [Formula.scopedB,Bool.and_eq_true] at hab
+  obtain ⟨f,hf,hfg⟩ := fromAxReplay d Γ _ (.allDist ty a b) hΓ rfl
+    (by simp [Formula.scopedB,hab.1,hab.2])
+  obtain ⟨r,hr,hrg⟩ := nabReplay d Γ _ _ f q hfg hqg
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let .imp a' b' := p.right | none
+    let q' ← Z2LexicalHilbertIngress.genUnder d ty Γ p
+    Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.fromAx d Γ (.allDist ty a' b')) q') = _
+  simp [hp.2.1,hq,hf,hr,Bind.bind,Option.bind]
+
+/-- The original reflexivity AX on a Set is made into exact pointwise Iff
+without selecting or comparing real values. -/
+theorem lowerSetReflexivity (d : Depth) (x : Nat) (s : Seq)
+    (hOld : Z2Source.infer d (.ax (.eqRefl (.set x))) = some s) :
+    LowerGood d (.ax (.eqRefl (.set x))) s := by
+  have hz := hOld
+  simp only [Z2Source.infer,Bind.bind,Option.bind_eq_some_iff] at hz
+  obtain ⟨a,ha,hs⟩ := hz
+  have hv := ha
+  change (Z2Source.require (decide (x < d.set)) >>= fun _ => some (.eqS x x)) = some a at hv
+  obtain ⟨_,hx,hv⟩ := Option.bind_eq_some_iff.mp hv
+  obtain rfl := Option.some.inj hv
+  let e := d.enter .num
+  let A := Formula.mem (.var 0) x
+  have hA : A.scopedB e = true := by
+    simp [A,e,Formula.scopedB,Depth.enter,Tm.scoped,of_decide_eq_true (sourceRequire hx)]
+  let idA := Z2LexicalHilbertIngress.closed [] (.imp A A) (Z2LexicalHilbertIngress.reflImp A)
+  have hId : Good e [] (.imp A A) idA :=
+    closedReplay e [] _ _ rfl (implicationIdentity e A hA)
+  obtain ⟨f,hf,hfg⟩ := fromAxReplay e [] _ (.iffIntro A A) rfl rfl (by simp [Formula.scopedB,hA])
+  obtain ⟨g,hg,hgg⟩ := nabReplay e [] _ _ f idA hfg hId
+  obtain ⟨k,hk,hkg⟩ := nabReplay e [] _ _ g idA hgg hId
+  obtain ⟨r,hr,hrg⟩ := genUnderReplay d .num [] k (.iff A A) rfl hkg
+  have hL : Z2LexicalHilbertIngress.lowerAx d (.eqRefl (.set x)) = some r := by
+    change (do
+      let f' ← Z2LexicalHilbertIngress.fromAx e [] (.iffIntro A A)
+      Z2LexicalHilbertIngress.genUnder d .num [] (← Z2LexicalHilbertIngress.nab (← Z2LexicalHilbertIngress.nab f' idA) idA)) = _
+    simp [hf,hg,hk,hr,Bind.bind,Option.bind]
+  exact lowerCheckedAxiom d _ _ r s hOld ha hL hrg
+
+
+
+
+
+
+/-! Formal sorted substitution algebra. The two concrete witness terms
+for the old quantifier rules are never abstracted by equality search. -/
+def compSub (s t : Subst) : Subst :=
+  ⟨fun i => (s.num i).subst t.num, fun i => t.set (s.set i)⟩
+
+private theorem eqSub {s t : Subst}
+    (hn : ∀ i, s.num i = t.num i) (hs : ∀ i, s.set i = t.set i) : s = t := by
+  cases s
+  cases t
+  congr
+  · exact funext hn
+  · exact funext hs
+
+private theorem tmRenameOpen (a : Tm) (s : Subst) :
+    (a.rename (·+1)).subst (s.lift .num).num = (a.subst s.num).rename (·+1) := by
+  induction a <;> simp_all [Tm.rename,Tm.subst,Subst.lift]
+
+private theorem compLift (s t : Subst) (ty : Ty) :
+    compSub (s.lift ty) (t.lift ty) = (compSub s t).lift ty := by
+  cases ty with
+  | num =>
+    apply eqSub
+    · intro i
+      cases i with
+      | zero => rfl
+      | succ j => exact tmRenameOpen (s.num j) t
+    · intro i
+      rfl
+  | set =>
+    apply eqSub
+    · intro i; rfl
+    · intro i
+      cases i <;> rfl
+
+private theorem compTm (a : Tm) (s t : Subst) :
+    (a.subst s.num).subst t.num = a.subst (compSub s t).num := by
+  induction a <;> simp_all [Tm.subst,compSub]
+
+theorem formulaSubCompose (a : F) (s t : Subst) :
+    (a.subst s).subst t = a.subst (compSub s t) := by
+  induction a generalizing s t
+  case all ty a ih =>
+    simp only [Formula.subst]
+    rw [ih,compLift]
+  case ex ty a ih =>
+    simp only [Formula.subst]
+    rw [ih,compLift]
+  all_goals simp_all [Formula.subst,compTm,compSub]
+
+private theorem tmSubIdent (a : Tm) : a.subst Tm.var = a := by
+  induction a <;> simp_all [Tm.subst]
+
+private theorem liftId (ty : Ty) : (Subst.identity.lift ty) = Subst.identity := by
+  cases ty <;> apply eqSub <;> intro i <;> cases i <;> rfl
+
+theorem formulaSubIdent (a : F) : a.subst Subst.identity = a := by
+  induction a
+  case all ty a ih => simp only [Formula.subst,liftId,ih]
+  case ex ty a ih => simp only [Formula.subst,liftId,ih]
+  all_goals simp_all [Formula.subst,Subst.identity,tmSubIdent]
+
+def ScopeAgree (d : Depth) (s t : Subst) : Prop :=
+  (∀ i, i < d.num → s.num i = t.num i) ∧ (∀ i, i < d.set → s.set i = t.set i)
+
+private theorem ScopeAgree.lift {d : Depth} {s t : Subst} (h : ScopeAgree d s t) (ty : Ty) :
+    ScopeAgree (d.enter ty) (s.lift ty) (t.lift ty) := by
+  cases ty with
+  | num =>
+    refine ⟨?_,h.2⟩
+    intro i hi
+    cases i with
+    | zero => rfl
+    | succ j =>
+      change (s.num j).rename (·+1) = (t.num j).rename (·+1)
+      rw [h.1 j (Nat.lt_of_succ_lt_succ hi)]
+  | set =>
+    refine ⟨h.1,?_⟩
+    intro i hi
+    cases i with
+    | zero => rfl
+    | succ j =>
+      change s.set j + 1 = t.set j + 1
+      rw [h.2 j (Nat.lt_of_succ_lt_succ hi)]
+
+private theorem tmSubAgreement (d : Depth) (a : Tm) (s t : Subst)
+    (h : a.scoped d = true) (hs : ScopeAgree d s t) :
+    a.subst s.num = a.subst t.num := by
+  induction a <;> simp_all [Tm.subst,Tm.scoped,ScopeAgree,Bool.and_eq_true]
+
+theorem formulaSubAgreement (d : Depth) (a : F) (s t : Subst)
+    (h : a.scopedB d = true) (hs : ScopeAgree d s t) : a.subst s = a.subst t := by
+  induction a generalizing d s t
+  case all ty a ih =>
+    simp only [Formula.subst,Formula.all.injEq, true_and]
+    exact ih (d.enter ty) _ _ h (hs.lift ty)
+  case ex ty a ih =>
+    simp only [Formula.subst,Formula.ex.injEq, true_and]
+    exact ih (d.enter ty) _ _ h (hs.lift ty)
+  case mem a j =>
+    simp only [Formula.scopedB,Bool.and_eq_true,decide_eq_true_eq] at h
+    simp [Formula.subst,tmSubAgreement d a s t h.1 hs,hs.2 j h.2]
+  case eqN a b =>
+    simp only [Formula.scopedB,Bool.and_eq_true] at h
+    simp [Formula.subst,tmSubAgreement d a s t h.1 hs,tmSubAgreement d b s t h.2 hs]
+  case neg a ih => simp [Formula.subst,ih d s t h hs]
+  case bot => rfl
+  case truth => rfl
+  all_goals
+    rename_i a b ia ib
+    simp only [Formula.scopedB,Bool.and_eq_true] at h
+    simp [Formula.subst,ia d s t h.1 hs,ib d s t h.2 hs]
+
+def ren (n s : Nat → Nat) : Subst := ⟨Tm.var ∘ n,s⟩
+def bump (k : Nat) (f : Nat → Nat) (j : Nat) : Nat :=
+  if j < k then j else f (j-k) + k
+
+def tapeWidth (ts : List Ty) : Depth :=
+  ⟨ts.count .num,ts.count .set⟩
+
+def tapeLift (s : Subst) : List Ty → Subst
+  | [] => s
+  | ty::ts => (tapeLift s ts).lift ty
+
+theorem sealSubstitution (ts : List Ty) (a : F) (s : Subst) :
+    (Formula.sealFree ts a).subst s = Formula.sealFree ts (a.subst (tapeLift s ts)) := by
+  induction ts generalizing a with
+  | nil => rfl
+  | cons ty ts ih =>
+    change (Formula.sealFree ts (.all ty a)).subst s =
+      Formula.sealFree ts (.all ty (a.subst ((tapeLift s ts).lift ty)))
+    rw [ih]
+    rfl
+
+private theorem numBump (k : Nat) (f : Nat → Nat) (j : Nat) :
+    (bump k f j) + 1 = bump (k+1) f (j+1) := by
+  unfold bump
+  by_cases h : j < k
+  · simp [h,Nat.succ_lt_succ h]
+  · simp [h,show ¬j+1 < k+1 by omega,Nat.add_sub_add_right,Nat.add_assoc]
+
+private theorem liftTapeRen (ts : List Ty) (n s : Nat → Nat) :
+    tapeLift (ren n s) ts =
+      ren (bump (tapeWidth ts).num n) (bump (tapeWidth ts).set s) := by
+  induction ts with
+  | nil =>
+    apply eqSub <;> intro i <;> simp [tapeLift,ren,tapeWidth,bump]
+  | cons ty ts ih =>
+    change (tapeLift (ren n s) ts).lift ty = _
+    rw [ih]
+    cases ty with
+    | num =>
+      apply eqSub
+      · intro i
+        cases i with
+        | zero => simp [ren,Subst.lift,tapeWidth,List.count_cons,bump]
+        | succ i =>
+          change Tm.var (bump (tapeWidth ts).num n i + 1) = _
+          rw [numBump]
+          congr
+          simp [tapeWidth,List.count_cons]
+      · intro i
+        change bump (ts.count .set) s i = bump ((Ty.num::ts).count .set) s i
+        rw [List.count_cons]
+        rfl
+    | set =>
+      apply eqSub
+      · intro i
+        change Tm.var (bump (ts.count .num) n i) = Tm.var (bump ((Ty.set::ts).count .num) n i)
+        rw [List.count_cons]
+        rfl
+      · intro i
+        cases i with
+        | zero => simp [ren,Subst.lift,tapeWidth,List.count_cons,bump]
+        | succ i =>
+          change bump (tapeWidth ts).set s i + 1 = _
+          rw [numBump]
+          simp [ren,tapeWidth,List.count_cons]
+
+private theorem bumpIdentity (k j : Nat) : bump k id j = j := by
+  unfold bump
+  split <;> simp_all <;> omega
+
+def lateSlot (k j : Nat) : Nat :=
+  if j = 0 then k else j-1
+
+def stageSlot (top k j : Nat) : Nat :=
+  if j < k then j else if j < top then j+k else j+k-top
+
+def stageSub (top stay : Depth) : Subst :=
+  ren (stageSlot top.num stay.num) (stageSlot top.set stay.set)
+
+private theorem stageStep (top k j : Nat) (hk : k < top) :
+    bump k (lateSlot k) (stageSlot top (k+1) j) = stageSlot top k j := by
+  by_cases h : j < k
+  · simp [stageSlot,bump,h,show j < k+1 by omega]
+  by_cases e : j = k
+  · subst j
+    simp [stageSlot,bump,lateSlot,hk]
+  have hgt : ¬ j < k+1 := by omega
+  by_cases ht : j < top
+  · have h1 : ¬ j + (k+1) < k := by omega
+    have h2 : j + (k+1) - k ≠ 0 := by omega
+    simp [stageSlot,bump,lateSlot,h,hgt,ht,h1,h2]
+    omega
+  · have h1 : ¬ j + (k+1) - top < k := by omega
+    have h2 : j + (k+1) - top - k ≠ 0 := by omega
+    simp [stageSlot,bump,lateSlot,h,hgt,ht,h1,h2]
+    omega
+
+private theorem stageStart (top j : Nat) : stageSlot top top j = j := by
+  unfold stageSlot
+  split <;> simp_all
+
+private theorem stageStop (top j : Nat) (h : j < top) : stageSlot top 0 j = j := by
+  simp [stageSlot,h]
+
+private theorem tapeWidthSnoc (ts : List Ty) (t : Ty) :
+    tapeWidth (ts ++ [t]) = (tapeWidth ts).enter t := by
+  cases t <;> simp [tapeWidth,Depth.enter,List.count_append,List.count_cons,
+    show (Ty.num == Ty.set) = false from rfl,show (Ty.set == Ty.num) = false from rfl]
+
+private theorem openerRename (ty : Ty) (i : Nat) :
+    Subst.openArg (match ty with | .num => .num (.var i) | .set => .set i) =
+      match ty with | .num => ren (lateSlot i) id | .set => ren id (lateSlot i) := by
+  cases ty <;> apply eqSub <;> intro j <;> cases j <;> simp [ren,lateSlot,Subst.openArg]
+
+def indexedArg (d : Depth) : Ty → Arg
+  | .num => .num (.var d.num)
+  | .set => .set d.set
+
+private theorem stageOpen (top : Depth) (ts : List Ty) (ty : Ty)
+    (hn : (tapeWidth (ts++[ty])).num ≤ top.num)
+    (hs : (tapeWidth (ts++[ty])).set ≤ top.set) :
+    compSub (stageSub top (tapeWidth (ts++[ty])))
+      (tapeLift (Subst.openArg (indexedArg (tapeWidth ts) ty)) ts)
+      = stageSub top (tapeWidth ts) := by
+  rw [tapeWidthSnoc] at hn hs ⊢
+  cases ty
+  · change compSub (stageSub top ((tapeWidth ts).enter .num))
+      (tapeLift (Subst.openArg (.num (.var (tapeWidth ts).num))) ts) = _
+    rw [show Subst.openArg (.num (.var (tapeWidth ts).num)) =
+      ren (lateSlot (tapeWidth ts).num) id from openerRename .num _,liftTapeRen]
+    apply eqSub <;> intro j
+    · change Tm.var (bump (tapeWidth ts).num (lateSlot (tapeWidth ts).num)
+        (stageSlot top.num ((tapeWidth ts).num+1) j)) = Tm.var (stageSlot top.num (tapeWidth ts).num j)
+      rw [stageStep _ _ _ (by exact hn)]
+    · change bump (tapeWidth ts).set id (stageSlot top.set (tapeWidth ts).set j) = _
+      exact bumpIdentity _ _
+  · change compSub (stageSub top ((tapeWidth ts).enter .set))
+      (tapeLift (Subst.openArg (.set (tapeWidth ts).set)) ts) = _
+    rw [show Subst.openArg (.set (tapeWidth ts).set) =
+      ren id (lateSlot (tapeWidth ts).set) from openerRename .set _,liftTapeRen]
+    apply eqSub <;> intro j
+    · change Tm.var (bump (tapeWidth ts).num id (stageSlot top.num (tapeWidth ts).num j)) = _
+      rw [bumpIdentity]
+      rfl
+    · change bump (tapeWidth ts).set (lateSlot (tapeWidth ts).set)
+         (stageSlot top.set ((tapeWidth ts).set+1) j) = stageSlot top.set (tapeWidth ts).set j
+      exact stageStep _ _ _ (by exact hs)
+
+
+
+
+
+
+
+
+private theorem snocInd {α : Type} (xs : List α) {C : List α → Prop}
+    (zero : C []) (step : ∀ t a, C t → C (t ++ [a])) : C xs := by
+  suffices hh : ∀ rev : List α, C rev.reverse by simpa using hh xs.reverse
+  intro rev
+  induction rev with
+  | nil => exact zero
+  | cons a as ih => simpa only [List.reverse_cons] using step as.reverse a ih
+
+private theorem sealSnoc (ts : List Ty) (t : Ty) (a : F) :
+    Formula.sealFree (ts ++ [t]) a = .all t (Formula.sealFree ts a) := by
+  induction ts generalizing a with
+  | nil => rfl
+  | cons ty ts ih => exact ih (.all ty a)
+
+def depthPlus (d e : Depth) : Depth := ⟨d.num + e.num,d.set + e.set⟩
+
+private theorem depthPlusRight (d e : Depth) (ty : Ty) :
+    depthPlus d (e.enter ty) = depthPlus (d.enter ty) e := by
+  cases ty <;> simp [depthPlus,Depth.enter] <;> omega
+
+private theorem tapeFold (ts : List Ty) (d : Depth) :
+    ts.foldl Depth.enter d = depthPlus d (tapeWidth ts) := by
+  induction ts using snocInd with
+  | zero => simp [tapeWidth,depthPlus]
+  | step pre ty ih =>
+    rw [List.foldl_append,ih,tapeWidthSnoc]
+    cases ty <;> simp [depthPlus,Depth.enter,Nat.add_assoc]
+
+private theorem depthOfWidth (ts : List Ty) : Z2LexicalHilbertIngress.depthOf ts = tapeWidth ts := by
+  change ts.foldl Depth.enter ⟨0,0⟩ = _
+  rw [tapeFold]
+  simp [depthPlus]
+
+private theorem closedTapeScope (d : Depth) (ts : List Ty) (a : F)
+    (h : a.scopedB (depthPlus d (tapeWidth ts)) = true) :
+    (Formula.sealFree ts a).scopedB d = true := by
+  induction ts using snocInd generalizing d with
+  | zero => simpa [Formula.sealFree,tapeWidth,depthPlus] using h
+  | step pre ty ih =>
+    rw [sealSnoc]
+    rw [tapeWidthSnoc,depthPlusRight] at h
+    exact ih (d.enter ty) h
+
+private theorem scopeMonotone (d e : Depth) (a : F)
+    (h : a.scopedB d = true) (hn : d.num ≤ e.num) (hs : d.set ≤ e.set) :
+    a.scopedB e = true := by
+  have fit : ScopeFits Subst.identity d e := ⟨fun i hi => by
+    change decide (i < e.num) = true
+    exact decide_eq_true (Nat.lt_of_lt_of_le hi hn),
+    fun i hi => Nat.lt_of_lt_of_le hi hs⟩
+  simpa [formulaSubIdent] using formulaSubScope fit a h
+
+private theorem foldArgAppend (ts us : List Ty) (d : Depth) :
+    Z2LexicalHilbertIngress.frameArgs (ts ++ us) d = Z2LexicalHilbertIngress.frameArgs ts d ++ Z2LexicalHilbertIngress.frameArgs us (ts.foldl Depth.enter d) := by
+  induction ts generalizing d with
+  | nil => rfl
+  | cons t ts ih =>
+    cases t
+    · change Arg.num (.var d.num) :: Z2LexicalHilbertIngress.frameArgs (ts ++ us) (d.enter .num) =
+        Arg.num (.var d.num) :: (Z2LexicalHilbertIngress.frameArgs ts (d.enter .num) ++ Z2LexicalHilbertIngress.frameArgs us (ts.foldl Depth.enter (d.enter .num)))
+      rw [ih]
+    · change Arg.set d.set :: Z2LexicalHilbertIngress.frameArgs (ts ++ us) (d.enter .set) =
+        Arg.set d.set :: (Z2LexicalHilbertIngress.frameArgs ts (d.enter .set) ++ Z2LexicalHilbertIngress.frameArgs us (ts.foldl Depth.enter (d.enter .set)))
+      rw [ih]
+
+
+private theorem frameArgsSnoc (ts : List Ty) (ty : Ty) :
+    (Z2LexicalHilbertIngress.frameArgs (ts ++ [ty]) ⟨0,0⟩).reverse =
+      indexedArg (tapeWidth ts) ty :: (Z2LexicalHilbertIngress.frameArgs ts ⟨0,0⟩).reverse := by
+  rw [foldArgAppend,List.reverse_append]
+  have e : ts.foldl Depth.enter ⟨0,0⟩ = tapeWidth ts := depthOfWidth ts
+  rw [e]
+  cases ty <;> rfl
+
+private theorem frameBounds (d : Depth) (ts : List Ty) (ty : Ty)
+    (hn : (tapeWidth (ts ++ [ty])).num ≤ d.num)
+    (hs : (tapeWidth (ts ++ [ty])).set ≤ d.set) :
+    (indexedArg (tapeWidth ts) ty).scoped d = true ∧
+      (tapeWidth ts).num ≤ d.num ∧ (tapeWidth ts).set ≤ d.set := by
+  rw [tapeWidthSnoc] at hn hs
+  cases ty
+  · change (tapeWidth ts).num + 1 ≤ d.num at hn
+    change (tapeWidth ts).set ≤ d.set at hs
+    exact ⟨decide_eq_true (by omega),by omega,hs⟩
+  · change (tapeWidth ts).num ≤ d.num at hn
+    change (tapeWidth ts).set + 1 ≤ d.set at hs
+    exact ⟨decide_eq_true (by omega),hn,by omega⟩
+
+private theorem stageOpenF (d : Depth) (ts : List Ty) (ty : Ty) (a : F)
+    (hn : (tapeWidth (ts++[ty])).num ≤ d.num)
+    (hs : (tapeWidth (ts++[ty])).set ≤ d.set) :
+    (Formula.sealFree ts (a.subst (stageSub d (tapeWidth (ts++[ty]))))).instantiate
+        (indexedArg (tapeWidth ts) ty) =
+      Formula.sealFree ts (a.subst (stageSub d (tapeWidth ts))) := by
+  unfold Formula.instantiate
+  rw [sealSubstitution,formulaSubCompose]
+  have h := stageOpen d ts ty hn hs
+  change compSub (stageSub d (tapeWidth (ts++[ty])))
+     (tapeLift (Subst.openArg (indexedArg (tapeWidth ts) ty)) ts) = _ at h
+  rw [h]
+
+/-- The literal frozen reverse-order weak argument list is total beneath
+any finite canonical closure tape. The old proof is transported by
+instantiation; this is not a truth or membership-query algorithm. -/
+theorem reopenTapeReplay (d : Depth) (ts : List Ty) (Γ : List F) (a : F) (p : Local)
+    (hn : (tapeWidth ts).num ≤ d.num) (hs : (tapeWidth ts).set ≤ d.set)
+    (hp : Good d Γ (Formula.sealFree ts (a.subst (stageSub d (tapeWidth ts)))) p) :
+    ∃ r, (Z2LexicalHilbertIngress.frameArgs ts ⟨0,0⟩).reverse.foldlM (fun z w => Z2LexicalHilbertIngress.spec d w z) p = some r ∧
+      Good d Γ (a.subst (stageSub d ⟨0,0⟩)) r := by
+  induction ts using snocInd generalizing p with
+  | zero => exact ⟨p,rfl,hp⟩
+  | step pre ty ih =>
+    have ⟨hw,hnum,hset⟩ := frameBounds d pre ty hn hs
+    let w := indexedArg (tapeWidth pre) ty
+    let b := Formula.sealFree pre (a.subst (stageSub d (tapeWidth (pre ++ [ty]))))
+    have eTy : w.ty = ty := by cases ty <;> rfl
+    rw [sealSnoc] at hp
+    have hp' : Good d Γ (.all ty b) p := hp
+    rw [← eTy] at hp'
+    have ha := (axesFromGood d Γ _ p hp').2
+    obtain ⟨v,hV,hVG⟩ := specReplay d w Γ b p hp' hw (instantiateScope d w b hw ha)
+    have ep : b.instantiate w = Formula.sealFree pre (a.subst (stageSub d (tapeWidth pre))) :=
+      stageOpenF d pre ty a hn hs
+    rw [ep] at hVG
+    obtain ⟨r,hR,hRG⟩ := ih v hnum hset hVG
+    refine ⟨r,?_,hRG⟩
+    rw [frameArgsSnoc,List.foldlM_cons]
+    change (Z2LexicalHilbertIngress.spec d w p >>= fun q => (Z2LexicalHilbertIngress.frameArgs pre ⟨0,0⟩).reverse.foldlM (fun z w => Z2LexicalHilbertIngress.spec d w z) q) = _
+    rw [hV]
+    exact hR
+
+private theorem frameOfWidth (d : Depth) : tapeWidth (Z2LexicalHilbertIngress.frameOf d) = d := by
+  cases d with
+  | mk n s =>
+    have hNum : ∀ k, (List.replicate k Ty.num).count Ty.num = k := by
+      intro k; induction k <;> simp_all [List.replicate_succ,List.count_cons]
+    have hSet : ∀ k, (List.replicate k Ty.set).count Ty.set = k := by
+      intro k; induction k <;> simp_all [List.replicate_succ,List.count_cons]
+    have hNS : ∀ k, (List.replicate k Ty.num).count Ty.set = 0 := by
+      intro k; induction k <;> simp_all [List.replicate_succ,List.count_cons,show (Ty.num == Ty.set) = false from rfl]
+    have hSN : ∀ k, (List.replicate k Ty.set).count Ty.num = 0 := by
+      intro k; induction k <;> simp_all [List.replicate_succ,List.count_cons,show (Ty.set == Ty.num) = false from rfl]
+    change tapeWidth (List.replicate n Ty.num ++ List.replicate s Ty.set) = _
+    simp [tapeWidth,List.count_append,hNum,hSet,hNS,hSN]
+
+private theorem stageStartSub (d : Depth) (a : F) : a.subst (stageSub d d) = a := by
+  have hh : stageSub d d = Subst.identity := by
+    apply eqSub
+    · intro i
+      exact congrArg Tm.var (stageStart _ _)
+    · intro i
+      exact stageStart _ _
+  rw [hh,formulaSubIdent]
+
+private theorem stageStopSub (d : Depth) (a : F) (h : a.scopedB d = true) :
+    a.subst (stageSub d ⟨0,0⟩) = a := by
+  have hh : ScopeAgree d (stageSub d ⟨0,0⟩) Subst.identity :=
+    ⟨fun i hi => congrArg Tm.var (stageStop _ _ hi),fun i hi => stageStop _ _ hi⟩
+  rw [formulaSubAgreement d a _ _ h hh,formulaSubIdent]
+
+theorem compScope (d : Depth) (a : F) (h : a.scopedB (d.enter .num) = true) :
+    a.comp.scopedB d = true := by
+  have hw := weakenScope (d.enter .num) .set a h
+  change ((Formula.mem (.var 0) 0).scopedB ((d.enter .set).enter .num) &&
+    (a.weaken .set).scopedB ((d.enter .set).enter .num)) = true
+  simp only [Bool.and_eq_true]
+  exact ⟨rfl,hw⟩
+
+/-- The literal original closed Comp leaf is admissible at its precise
+matrix and both sorted depths; reopening yields exactly that scoped Comp. -/
+theorem compAtReplay (d : Depth) (a : F) (ha : a.scopedB (d.enter .num) = true) :
+    ∃ r, Z2LexicalHilbertIngress.compAt d a = some r ∧ Good d [] a.comp r := by
+  let ts := Z2LexicalHilbertIngress.frameOf d
+  have tw : tapeWidth ts = d := frameOfWidth d
+  have th : Z2LexicalHilbertIngress.depthOf ts = d := (depthOfWidth ts).trans tw
+  have hc := compScope d a ha
+  let f := Formula.sealFree ts a.comp
+  have hs : a.comp.scopedB (depthPlus ⟨0,0⟩ (tapeWidth ts)) = true := by
+    simpa [depthPlus,tw] using hc
+  have hcs : f.scopedB ⟨0,0⟩ = true := closedTapeScope _ ts _ hs
+  have hsd : f.scopedB d = true := scopeMonotone _ _ _ hcs (Nat.zero_le _) (Nat.zero_le _)
+  have hTag : (Leaf.compClosed ts a).formula d = some f := by
+    simp [Leaf.formula,th,ha,f]
+  obtain ⟨v,hV,hVG⟩ := fromAxReplay d [] f (.compClosed ts a) rfl hTag hsd
+  have hVG' : Good d [] (Formula.sealFree ts (a.comp.subst (stageSub d (tapeWidth ts)))) v := by
+    rw [tw,stageStartSub]
+    exact hVG
+  obtain ⟨r,hR,hRG⟩ := reopenTapeReplay d ts [] a.comp v
+    (by rw [tw]; exact Nat.le_refl _) (by rw [tw]; exact Nat.le_refl _) hVG'
+  rw [stageStopSub d a.comp hc] at hRG
+  have he := sameReplay d [] a.comp r hRG
+  refine ⟨r,?_,hRG⟩
+  change (do
+    let z ← Z2LexicalHilbertIngress.fromAx d [] (.compClosed ts a)
+    let u ← (Z2LexicalHilbertIngress.frameArgs ts ⟨0,0⟩).reverse.foldlM (fun z w => Z2LexicalHilbertIngress.spec d w z) z
+    Z2LexicalHilbertIngress.same u [] a.comp) = _
+  simp only [hV,hR,he,Bind.bind,Option.bind]
+
+
+
+
+
+
+
+
+
+
+
+
+
+theorem implRawReplay (d : Depth) (Γ : List F) (a b : F) (p : Local)
+    (hp : Good d Γ (.imp a b) p) :
+    ∃ r, Z2LexicalHilbertIngress.implRaw d p = some r ∧ Good d Γ (.or (.neg a) b) r := by
+  obtain ⟨hΓ,hab⟩ := axesFromGood d Γ _ p hp
+  simp only [Formula.scopedB,Bool.and_eq_true] at hab
+  have hA := prependScope d Γ a hab.1 hΓ
+  have hNeg : (.neg a : F).scopedB d = true := hab.1
+  obtain ⟨f,hf,hfg⟩ := mappedReplay d (a::Γ) Γ _ p _ hp hA (wkReadIndices a Γ)
+  obtain ⟨v,hv,hvg⟩ := positionalReplay d (a::Γ) 0 a hA rfl
+  obtain ⟨u,hu,hug⟩ := nabReplay d (a::Γ) a b f v hfg hvg
+  obtain ⟨yes,hY,hYG⟩ := rightOrReplay d (a::Γ) (.neg a) b u hug hNeg
+  obtain ⟨n,hn,hng⟩ := positionalReplay d (.neg a::Γ) 0 (.neg a)
+    (prependScope d Γ _ hNeg hΓ) rfl
+  obtain ⟨no,hN,hNG⟩ := leftOrReplay d (.neg a::Γ) _ b n hng hab.2
+  obtain ⟨r,hr,hrg⟩ := byClassReplay d Γ a _ yes no hYG hNG
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let .imp a' b' := p.right | none
+    let f' ← Z2LexicalHilbertIngress.mapped p (a'::p.left) ((@Z2LexicalHilbertIngress.slots) p.left.length 1)
+    let y ← Z2LexicalHilbertIngress.rightOr d (.neg a') (← Z2LexicalHilbertIngress.nab f' (← Z2LexicalHilbertIngress.localVar (a'::p.left) 0))
+    let n' ← Z2LexicalHilbertIngress.leftOr d (← Z2LexicalHilbertIngress.localVar (.neg a'::p.left) 0) b'
+    Z2LexicalHilbertIngress.byClass d a' y n') = _
+  simp [hp.1,hp.2.1,hf,hv,hu,hY,hn,hN,hr,Bind.bind,Option.bind]
+
+theorem rawImpReplay (d : Depth) (Γ : List F) (a b : F) (p : Local)
+    (hp : Good d Γ (.or (.neg a) b) p) :
+    ∃ r, Z2LexicalHilbertIngress.rawImp d p = some r ∧ Good d Γ (.imp a b) r := by
+  obtain ⟨hΓ,hab⟩ := axesFromGood d Γ _ p hp
+  simp only [Formula.scopedB,Bool.and_eq_true] at hab
+  have hA := prependScope d Γ a hab.1 hΓ
+  let Δ := a::Γ
+  let neg := Formula.neg a
+  let le := neg::Δ
+  have hNeg : neg.scopedB d = true := hab.1
+  have hLe := prependScope d Δ neg hNeg hA
+  obtain ⟨f,hf,hfg⟩ := mappedReplay d Δ Γ _ p _ hp hA (wkReadIndices a Γ)
+  obtain ⟨v,hv,hvg⟩ := positionalReplay d le 1 a hLe rfl
+  obtain ⟨u,hu,hug⟩ := positionalReplay d le 0 neg hLe rfl
+  obtain ⟨bot,hBot,hBotG⟩ := contraReplay d le a v u hvg hug
+  obtain ⟨l,hl,hlg⟩ := absurdReplay d le b bot hBotG hab.2
+  obtain ⟨q,hq,hqg⟩ := positionalReplay d (b::Δ) 0 b (prependScope d Δ b hab.2 hA) rfl
+  obtain ⟨x,hx,hxg⟩ := byOrReplay d Δ neg b b f l q hfg hlg hqg
+  obtain ⟨r,hr,hrg⟩ := lambdaReplay d Γ a b x hxg
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let .or (.neg a') b' := p.right | none
+    let Γ' := a' :: p.left
+    let f' ← Z2LexicalHilbertIngress.mapped p Γ' ((@Z2LexicalHilbertIngress.slots) p.left.length 1)
+    let l' ← Z2LexicalHilbertIngress.absurd d (← Z2LexicalHilbertIngress.contra d (← Z2LexicalHilbertIngress.localVar (.neg a'::Γ') 1)
+      (← Z2LexicalHilbertIngress.localVar (.neg a'::Γ') 0)) b'
+    let r' ← Z2LexicalHilbertIngress.localVar (b'::Γ') 0
+    Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.byOr d f' l' r')) = _
+  simp [hp.1,hp.2.1,hf,hv,hu,hBot,hl,hq,hx,hr,le,Δ,neg,Bind.bind,Option.bind]
+
+theorem nativeIffToRawReplay (d : Depth) (Γ : List F) (a b : F) (p : Local)
+    (hp : Good d Γ (.iff a b) p) :
+    ∃ r, Z2LexicalHilbertIngress.nativeIffToRaw d p = some r ∧ Good d Γ (Z2LexicalHilbertIngress.rawIff a b) r := by
+  obtain ⟨f,hf,hfg⟩ := iffDirReplay d Γ a b p true hp
+  obtain ⟨g,hg,hgg⟩ := iffDirReplay d Γ a b p false hp
+  obtain ⟨l,hl,hlg⟩ := implRawReplay d Γ a b f hfg
+  obtain ⟨r,hr,hrg⟩ := implRawReplay d Γ b a g hgg
+  obtain ⟨q,hq,hqg⟩ := pairReplay d Γ _ _ l r hlg hrg
+  refine ⟨q,?_,hqg⟩
+  change (do Z2LexicalHilbertIngress.pair d (← Z2LexicalHilbertIngress.implRaw d (← Z2LexicalHilbertIngress.iffDir d true p)) (← Z2LexicalHilbertIngress.implRaw d (← Z2LexicalHilbertIngress.iffDir d false p))) = _
+  simp [hf,hg,hl,hr,hq,Bind.bind,Option.bind]
+
+theorem iffNativeToRawWireReplay (d : Depth) (a b : F)
+    (ha : a.scopedB d = true) (hb : b.scopedB d = true) :
+    ∃ p, Z2LexicalHilbertIngress.iffWire d false a b = some p ∧ Good d [] (.imp (.iff a b) (Z2LexicalHilbertIngress.rawIff a b)) p := by
+  let f := Formula.iff a b
+  have hf : f.scopedB d = true := by simp [f,Formula.scopedB,ha,hb]
+  obtain ⟨x,hx,hxg⟩ := positionalReplay d [f] 0 f (prependScope d [] f hf rfl) rfl
+  obtain ⟨q,hq,hqg⟩ := nativeIffToRawReplay d [f] a b x hxg
+  obtain ⟨p,hp,hpg⟩ := lambdaReplay d [] f _ q hqg
+  refine ⟨p,?_,hpg⟩
+  change (do
+    let x' ← Z2LexicalHilbertIngress.localVar [f] 0
+    let q' ← Z2LexicalHilbertIngress.nativeIffToRaw d x'
+    Z2LexicalHilbertIngress.lam q') = _
+  simp [hx,hq,hp,Bind.bind,Option.bind]
+
+theorem freshType (ty : Ty) : (Z2LexicalHilbertIngress.freshArg ty).ty = ty := by
+  cases ty <;> rfl
+
+theorem freshScope (d : Depth) (ty : Ty) : (Z2LexicalHilbertIngress.freshArg ty).scoped (d.enter ty) = true := by
+  cases ty
+  · change decide (0 < d.num+1) = true
+    simp
+  · change decide (0 < d.set+1) = true
+    simp
+
+theorem freshOpenShift (ty : Ty) (a : F) :
+    (a.subst ((Subst.shift ty).lift ty)).instantiate (Z2LexicalHilbertIngress.freshArg ty) = a := by
+  unfold Formula.instantiate
+  rw [formulaSubCompose]
+  have eq : compSub ((Subst.shift ty).lift ty) (Subst.openArg (Z2LexicalHilbertIngress.freshArg ty)) =
+      Subst.identity := by
+    cases ty <;> apply eqSub <;> intro i <;> cases i <;> rfl
+  rw [eq,formulaSubIdent]
+
+private theorem weakenContextScope (d : Depth) (ty : Ty) (Γ : List F) (hΓ : ListScoped d Γ) :
+    ListScoped (d.enter ty) (Γ.map (Formula.weaken ty)) := by
+  induction Γ with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [ListScoped,List.all_cons,Bool.and_eq_true] at hΓ
+    exact prependScope _ _ _ (weakenScope d ty x hΓ.1) (ih hΓ.2)
+
+theorem exMapReplay (d : Depth) (ty : Ty) (Γ : List F) (a b : F) (p : Local)
+    (hΓ : ListScoped d Γ)
+    (hp : Good (d.enter ty) (Γ.map (Formula.weaken ty)) (.imp a b) p) :
+    ∃ r, Z2LexicalHilbertIngress.exMap d ty Γ p = some r ∧ Good d Γ (.imp (.ex ty a) (.ex ty b)) r := by
+  let dd := d.enter ty
+  let T := Formula.ex ty b
+  let A := Formula.ex ty a
+  let b' := b.subst ((Subst.shift ty).lift ty)
+  let wi := Z2LexicalHilbertIngress.freshArg ty
+  let W := Γ.map (Formula.weaken ty)
+  let pΓ := a::W
+  let eΓ := A::Γ
+  have hAbs := (axesFromGood dd _ _ p hp).2
+  simp only [Formula.scopedB,Bool.and_eq_true] at hAbs
+  have hA : A.scopedB d = true := hAbs.1
+  have hT : T.scopedB d = true := hAbs.2
+  have hT' : b'.scopedB (dd.enter wi.ty) = true := by
+    rw [freshType]
+    exact weakenScope d ty T hT
+  have hpΓ := prependScope dd W a hAbs.1 (weakenContextScope d ty Γ hΓ)
+  have heΓ := prependScope d Γ A hA hΓ
+  have hLen : W.length = Γ.length := List.length_map _
+  have hGet : ((@Z2LexicalHilbertIngress.slots) Γ.length 1).mapM (fun j => pΓ[j]?) = some W := by
+    simpa only [hLen] using wkReadIndices a W
+  obtain ⟨w,hw,hwg⟩ := mappedReplay dd pΓ W _ p _ hp hpΓ hGet
+  obtain ⟨x,hx,hxg⟩ := positionalReplay dd pΓ 0 a hpΓ rfl
+  obtain ⟨v,hv,hvg⟩ := nabReplay dd pΓ a b w x hwg hxg
+  have hVG : Good dd pΓ (b'.instantiate wi) v := by
+    rw [freshOpenShift]
+    exact hvg
+  obtain ⟨z,hz,hzg⟩ := emitExReplay dd wi pΓ b' v hVG (freshScope d ty) hT'
+  have hzG : Good dd pΓ (T.weaken ty) z := by
+    change Good dd pΓ (.ex ty b') z
+    rw [← freshType ty]
+    exact hzg
+  obtain ⟨l,hl,hlg⟩ := lambdaReplay dd W a (T.weaken ty) z hzG
+  obtain ⟨g,hg,hgg⟩ := genUnderReplay d ty Γ l _ hΓ hlg
+  obtain ⟨g',hg',hgg'⟩ := mappedReplay d eΓ Γ _ g _ hgg heΓ (wkReadIndices A Γ)
+  obtain ⟨q,hq,hqg⟩ := positionalReplay d eΓ 0 A heΓ rfl
+  obtain ⟨x',hx',hxg'⟩ := receiveExReplay d ty eΓ a T q g' hqg hgg' hT
+  obtain ⟨r,hr,hrg⟩ := lambdaReplay d Γ A T x' hxg'
+  refine ⟨r,?_,hrg⟩
+  change (do
+    let .imp a₀ b₀ := p.right | none
+    let T' := Formula.ex ty b₀
+    let .ex _ bw := T'.weaken ty | none
+    let pΓ' := a₀ :: Γ.map (Formula.weaken ty)
+    let w' ← Z2LexicalHilbertIngress.mapped p pΓ' ((@Z2LexicalHilbertIngress.slots) Γ.length 1)
+    let x₀ ← Z2LexicalHilbertIngress.localVar pΓ' 0
+    let z₀ ← Z2LexicalHilbertIngress.emitEx dd wi bw (← Z2LexicalHilbertIngress.nab w' x₀)
+    let g₀ ← Z2LexicalHilbertIngress.genUnder d ty Γ (← Z2LexicalHilbertIngress.lam z₀)
+    let eΓ' := Formula.ex ty a₀ :: Γ
+    let g₁ ← Z2LexicalHilbertIngress.mapped g₀ eΓ' ((@Z2LexicalHilbertIngress.slots) Γ.length 1)
+    Z2LexicalHilbertIngress.lam (← Z2LexicalHilbertIngress.receiveEx d ty a₀ T' (← Z2LexicalHilbertIngress.localVar eΓ' 0) g₁)) = _
+  have Tweak : T.weaken ty = .ex ty b' := rfl
+  simp [hp.2.1,hw,hx,hv,hz,hl,hg,hg',hq,hx',hr,Tweak,T,A,pΓ,eΓ,W,b',
+    Bind.bind,Option.bind]
+
