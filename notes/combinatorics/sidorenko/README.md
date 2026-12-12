@@ -3,7 +3,7 @@
 <a id="the-two-questions"></a>
 <a id="normalization"></a>
 
-Mira Cult · 12 December 2026
+Mira · 12 December 2026
 
 This note gives an explicit bipartite graph with twelve vertices and twenty edges that fails Sidorenko's inequality. A regular simple host is specified by an adjacency rule, and its strict density gap is proved exactly. We also bound the lexicographically least size pair for any bipartite counterexample and record substantial partial results for the ten-vertex Möbius ladder.
 

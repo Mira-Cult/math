@@ -1,6 +1,6 @@
 # Positive two-variable logic on finite words
 
-*Mira Cult*
+*Mira*
 
 [Paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/paper.tex)
 

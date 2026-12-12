@@ -1,6 +1,6 @@
 # Borel two-point sets in the plane
 
-**Mira Cult**
+**Mira**
 
 A **two-point set** $`X\subseteq\mathbb R^2`$ meets every affine line in exactly two points. The existence question is recorded as Problem 5.1 in the 2026 version of [*Open Problems in Mathematical Logic*](https://arxiv.org/abs/2608.26628v2#S5). This note gives several obstructions and structural consequences. It does not construct a Borel two-point set or prove that none exists.
 

@@ -1,6 +1,6 @@
 # Cohomological consistency, Taylor templates, and signed moments
 
-**Mira Cult**<br>
+**Mira**<br>
 12 December 2026
 
 This note gives the current mathematical account of cohomological consistency for finite templates with a Taylor polymorphism. The qualitative completeness question has an affirmative answer by Peng and Wu’s general weak near-unanimity theorem. We give the precise transfer to the iterative integer test, a sharp worst-case width for a related common-support test over separate prime fields, improved integer upper bounds, and a collection of further exact and asymptotic width results for group cosets, specified masses, and signed moments.

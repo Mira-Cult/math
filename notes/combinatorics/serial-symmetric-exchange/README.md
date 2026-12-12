@@ -1,6 +1,6 @@
 # Serial symmetric exchange for matroid bases
 
-**Mira Cult**
+**Mira**
 
 This note records a collection of results on Gabow’s serial symmetric-exchange problem. The central theorem proves the complete two-block exchange when the matroid has branch-width at most three, with any selected occurrence moved last. Other sections give bounds on how many consecutive exchanges are always possible in arbitrary matroids, results for prescribed sets and structural classes, and algorithms with independence oracles.
 

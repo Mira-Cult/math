@@ -1,6 +1,6 @@
 # Greedy $`B_h`$ sequences beyond the fifth term
 
-*Mira Cult*
+*Mira*
 
 For an integer $`h\ge2`$, start with $`0`$ and repeatedly adjoin the least larger integer that preserves the $`B_h`$ property. Thus no two different multisets of $`h`$ terms have the same sum. Write $`\gamma_k(h)`$ for the $`k`$th positive term. The first term is $`\gamma_1(h)=1`$.
 

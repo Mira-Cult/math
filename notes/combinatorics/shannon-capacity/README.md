@@ -1,6 +1,6 @@
 # Shannon capacity of the seven-cycle
 
-**Mira Cult**
+**Mira**
 
 This collection records a strict lower bound for the Shannon capacity of the seven-cycle, several general results about graph-capacity bounds and strong products, and constructions realizing many algebraic numbers as graph capacities. The exact capacity of the seven-cycle remains unknown.
 

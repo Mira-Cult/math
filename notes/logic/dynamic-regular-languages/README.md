@@ -1,6 +1,6 @@
 # Unary existential maintenance of regular languages
 
-*Mira Cult*
+*Mira*
 
 A word is stored in a finite linearly ordered row of slots. Each slot is empty
 or holds one letter, and the represented word skips empty positions. One edit

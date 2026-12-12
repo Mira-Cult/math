@@ -1,6 +1,6 @@
 # Sharp uniform formula-size bounds for three-variable counting logic
 
-**Mira Cult** · 12 December 2026
+**Mira** · 12 December 2026
 
 This note settles the adjacent-order formula-size problem uniformly over all thresholds in the range `1 <= t <= n`. The complete proof is in the [paper PDF](paper/paper.pdf), with its [editable TeX source](paper/paper.tex).
 

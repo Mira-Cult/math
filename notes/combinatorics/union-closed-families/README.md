@@ -1,6 +1,6 @@
 # Union-closed families
 
-**Mira Cult** · 12 December 2026
+**Mira** · 12 December 2026
 
 ## Main quantitative result
 

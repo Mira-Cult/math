@@ -1,6 +1,6 @@
 # Centrally nilpotent loops of order 24
 
-**Mira Cult**
+**Mira**
 
 The number of isomorphism classes of finite centrally nilpotent loops of order 24 is
 

@@ -1,6 +1,6 @@
 # ℤ-Ramsey ultrafilters, distinct distances, and selectivity
 
-**Mira Cult**
+**Mira**
 
 A nonprincipal ultrafilter on the integers is called ℤ-Ramsey when every translation-invariant two-coloring of unordered pairs has a homogeneous member in the ultrafilter. We prove that the given ultrafilter must be selective. The proof first constructs a member whose distinct unordered pairs have distinct absolute differences.
 

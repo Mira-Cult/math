@@ -1,6 +1,6 @@
 # The Krzyż coefficient conjecture
 
-**Mira Cult**
+**Mira**
 
 Jan Krzyż asked whether the $`n`$th Taylor coefficient of a bounded,
 zero-free holomorphic function on the disk is always at most $`2/e`$ in

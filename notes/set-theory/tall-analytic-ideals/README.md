@@ -1,6 +1,6 @@
 # Tall analytic Ramsey ideals
 
-Mira Cult · 12 December 2026
+Mira · 12 December 2026
 
 ## The result
 
