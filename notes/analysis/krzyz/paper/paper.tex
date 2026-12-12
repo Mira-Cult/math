@@ -1,5 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,hmargin=1in,vmargin=0.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={The Krzyż coefficient conjecture via an inverse phase},
@@ -126,15 +128,28 @@ enclosed region. Its two boundary values relate \(\rho\) on \(I\) to
 an average of data outside \(I\). This gives the integral identity
 \eqref{eq:balance} for continuous periodic test functions.
 
-The main comparison uses the inverse of \(z+\cot(z/2)\), the function
-\(Q\) for \eqref{eq:model}. The resulting test function turns
-\eqref{eq:balance} into a sum of nonnegative terms for the deficit
-\(\pi n(2/e-M_n)\). Equality first identifies the intervals, then the
-inverse, and finally the masses of \emph{every} maximizer. The estimate
-needed for long intervals is proved by a contour deformation in
-Appendix~\ref{sec:abel}. A separate Lean formalization proves the
-theorem, including attainment and the finite representation, without
-assuming any of the coefficient results cited above.
+\begin{center}
+\fbox{\begin{minipage}{0.91\linewidth}
+\textbf{The key comparison.}
+Measure the coefficient deficit by \(\pi n(2/e-M_n)\). The inverse
+phase breaks this quantity into one integral over the real parts of
+the inverse curve and one integral for each interval over which the
+curve leaves the real line. The density in every integral is
+\(\rho=\re X'\). A test function built from the one-atom model makes
+each integral nonnegative. Equality forces every slit interval to
+match a translate of the model interval. This pins down the inverse
+phase and ultimately every extremizer's masses.
+\end{minipage}}
+\end{center}
+
+The model inverse is the inverse of \(z+\cot(z/2)\), the function \(Q\)
+for \eqref{eq:model}. Section~\ref{sec:model} gives the exact deficit
+identity \eqref{eq:deficit}; Section~\ref{sec:comparison} proves the
+interval comparison. The estimate for long intervals is proved by
+contour deformation in Appendix~\ref{sec:abel}. The separate
+\href{https://github.com/Mira-Cult/math/tree/56701b7d8ad48ac6043b0963f54445fdd8f7db69/notes/analysis/krzyz/lean}{Lean formalization}
+includes attainment and the finite representation and does not assume
+any of the coefficient results cited above.
 
 \section{Selecting an extremizer}\label{sec:selection}
 
@@ -1236,7 +1251,46 @@ Integrate on a rectangle with vertical sides at \(\pi,b\). The top
 edge vanishes at large height by \eqref{eq:Vbounds}. We can lower
 the bottom edge to the real line by continuity and the integrable
 majorant \(O(|q-b|^{-1/2})\) at \(b\). The pole at \(-4\) lies
-outside the rectangle.
+outside the rectangle. Figure~\ref{fig:abel-contour} shows the orientation.
+
+\begin{figure}[!ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(350,133)
+\small
+\put(10,24){\vector(1,0){327}}
+\put(324,29){\(\re q\)}
+\put(45,12){\vector(0,1){107}}
+\put(51,113){\(\im q\)}
+\put(108,24){\circle*{4}}
+\put(261,24){\circle{6}}
+\put(108,9){\makebox(0,0){\(\pi\)}}
+\put(261,9){\makebox(0,0){\(b\)}}
+\put(79,100){\makebox(0,0){\(H\)}}
+\put(85,100){\line(1,0){5}}
+\put(92,100){\line(1,0){5}}
+\put(99,100){\line(1,0){5}}
+\thicklines
+\put(111,24){\vector(1,0){92}}
+\put(203,24){\line(1,0){54}}
+\put(261,28){\vector(0,1){46}}
+\put(261,74){\line(0,1){26}}
+\put(261,100){\vector(-1,0){88}}
+\put(173,100){\line(-1,0){65}}
+\put(108,100){\vector(0,-1){49}}
+\put(108,51){\line(0,-1){24}}
+\thinlines
+\put(129,62){\(\pi+iy\)}
+\put(271,62){\(b+iy\)}
+\put(184,114){\makebox(0,0){top edge tends to zero}}
+\end{picture}
+\caption{The contour for \eqref{eq:rays}. The rectangular path is
+oriented counterclockwise. Take its lower side to the real interval
+\([\pi,b]\) by a limit, using integrability at the square-root endpoint
+\(b\). The upper side vanishes as \(H\to\infty\), leaving the two
+vertical ray integrals with opposite signs.}
+\label{fig:abel-contour}
+\end{figure}
 
 We need a lower bound for the negative real part of
 \eqref{eq:rays}. On the ray from \(b\), \(|k_b(b+iy)|\le y^{-1/2}\).
