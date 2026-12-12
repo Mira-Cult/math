@@ -49,7 +49,7 @@ separator precisely if for every $`r,m\ge1`$ there are $`x\in X,y\in Y`$
 and formal words $`F,G`$ of radius-$`r`$ labels with
 
 ```math
-D_r(x)\equiv_m F\ \le\ G\equiv_m D_r(y).                     \tag{1}
+D_r(x)\equiv_m F\ \le\ G\equiv_m D_r(y).\qquad\text{(1)}
 ```
 
 Here $`\equiv_m`$ is ordinary two-variable rank equivalence with order
@@ -195,7 +195,7 @@ lower stage still has only initial payloads at its headers.
 In the common line the switches encountered must alternate
 
 ```math
-v_0,\ u_0,\ v_1,\ u_1,\ v_2,\ u_2,\ldots                        \tag{2}
+v_0,\ u_0,\ v_1,\ u_1,\ v_2,\ u_2,\ldots\qquad\text{(2)}
 ```
 
 with the possibility of a final $`\widehat u_i`$ instead of $`u_i`$.

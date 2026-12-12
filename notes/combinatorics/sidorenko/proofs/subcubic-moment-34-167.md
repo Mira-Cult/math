@@ -7,7 +7,7 @@ called B, and the [two-square estimate](two-square-entropy.md)
 
 ```math
 t(C_4,G)^6\le(\mathbb E G)^6(\mathbb E G^3)t(H,G)
- \tag{E}
+\qquad\text{(E)}
 ```
 
 for nonnegative rectangular kernels $`G`$ of finite third moment.
@@ -55,7 +55,7 @@ For sufficiently small $`\epsilon`$ and $`q\le1`$ we claim
 
 ```math
 t(H,W)\ge1+5x-O_{M_1}(qx).
- \tag{1}
+\qquad\text{(1)}
 ```
 
 In particular
@@ -63,7 +63,7 @@ In particular
 ```math
 q\asymp L_0 M^{4/21}\epsilon^{2/21}
         +L_0^{5/3}M^{25/42}\epsilon^{17/63}.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Since $`q`$ dominates both summands separately, $`q\le1`$ gives
@@ -115,7 +115,7 @@ cubic term. This gives
 
 ```math
 \mathbb E N^3\lesssim_{M_1}m_0 x .
- \tag{3}
+\qquad\text{(3)}
 ```
 
 We spell out how the remaining estimates in A change.
@@ -179,7 +179,7 @@ By the choice of $`\kappa`$,
  \min\left\{\tfrac2{21}-\tfrac4{21}\lambda\delta,\,
              \tfrac{17}{63}-\tfrac{25}{42}\lambda\delta\right\}
  \ge\kappa .
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Indeed the last two inequalities are respectively equivalent

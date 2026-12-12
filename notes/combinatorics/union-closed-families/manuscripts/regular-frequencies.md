@@ -74,7 +74,7 @@ points, called masks. Write $`R`$ for their number and $`r`$ for the number
 of masks through each point. If the added rows are new and distinct, the
 frequency becomes $`q=A/B`$ in lowest terms precisely when
 ```math
-DR-Br=T,\qquad D=B-A,\qquad T=(AM-Ba)M^{t-1}. \tag{1}
+DR-Br=T,\qquad D=B-A,\qquad T=(AM-Ba)M^{t-1}.\qquad\text{(1)}
 ```
 In each construction the masks include every singleton, so the resulting
 family is separating. Neither construction adds the empty row.

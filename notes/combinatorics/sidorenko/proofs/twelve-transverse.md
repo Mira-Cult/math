@@ -39,7 +39,7 @@ $`\xi_\kappa\in\{-1,1\}`$ on $`B`$,
 \mathbb E\prod_{(i,j)\in B} K_{\xi_{ij}}(X_i-Y_j)
  =
  \prod_{e:\,U_e\subseteq B}\left(1+\prod_{\kappa\in U_e}\xi_\kappa\right)
- +O_D(q^{-1/400}).                                                \tag{1}
+ +O_D(q^{-1/400}).\qquad\text{(1)}
 ```
 
 Here $`e`$ ranges over boundary edges and $`U_e`$ is the square of
@@ -75,7 +75,7 @@ the left side of (1) equals
 
 ```math
 \int\prod_{j:\, |A_j|<4}G_j\,d\nu+O_D(q^{-1/400}).
-                                                                  \tag{2}
+\qquad\text{(2)}
 ```
 
 Restrict first to the event that all cofacial differences are
@@ -106,7 +106,7 @@ we use
 
 ```math
 |\mathbb E d(W)|=O_m(q^{-1}),\qquad
- |\mathbb E d(W)d(W-H)|=O_m(q^{-1})\quad(H=H^T\ne0).           \tag{3}
+ |\mathbb E d(W)d(W-H)|=O_m(q^{-1})\quad(H=H^T\ne0).\qquad\text{(3)}
 ```
 
 The second estimate is uniform even for singular nonzero $`H`$.
@@ -143,7 +143,7 @@ $`j`$ forces
 
 ```math
 \eta_{ik}=\epsilon_{ik,j}
-                   \qquad (i,k\in A_j,\ i\ne k)              \tag{4}
+                   \qquad (i,k\in A_j,\ i\ne k)\qquad\text{(4)}
 ```
 
 by [OAI26, Lemma 4.4, (4.8)](../REFERENCES.md). In detail,
@@ -163,7 +163,7 @@ a_i=c_0\xi_{i1}\xi_{i4}\quad(i=4,5).
 We have
 
 ```math
-\int 1\,d\nu=1+a_4a_5+O_D(q^{-1/400}).     \tag{5}
+\int 1\,d\nu=1+a_4a_5+O_D(q^{-1/400}).\qquad\text{(5)}
 ```
 
 Indeed the points $`0,2,1,3`$ attach to only one full center each,
@@ -190,7 +190,7 @@ we prove
 
 ```math
 \int\prod_{ik\in L}\eta_{ik}\,d\nu
-                          =O_D(q^{-1/400}).                  \tag{6}
+                          =O_D(q^{-1/400}).\qquad\text{(6)}
 ```
 
 In particular the signs in this calculation need no joint
@@ -228,7 +228,7 @@ gives
 \mathbb E_W |f_\mu(W)|^2 =
  \mathbb E_{X,X'}\big(\mathbb E_{U\ {\rm uniform}}
                        d(X-U)d(X'-U)\big)^k=O_D(1/q).
-                                                                  \tag{7}
+\qquad\text{(7)}
 ```
 
 Indeed $`X=X'`$ has probability at most the largest atom, and

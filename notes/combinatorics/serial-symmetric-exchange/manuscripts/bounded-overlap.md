@@ -35,7 +35,7 @@ Otherwise $`s=|S|\ge R`$. We apply the [composition lemma](clusters.md)
 to $`m\ge2`$ disjoint nonempty groups $`T_1,\ldots,T_m`$ in $`S`$ joined by
 $`m-1`$ columns in the configurations specified there. It suffices that
 ```math
- \sum_{i=1}^m v(|T_i|)\ge v(s).                                    \tag{1}
+ \sum_{i=1}^m v(|T_i|)\ge v(s).\qquad\text{(1)}
 ```
 Indeed $`m-1+\sum_i\lfloor v(|T_i|)\rfloor\ge \lfloor v(s)\rfloor`$.
 If the $`m-1`$ linking moves suffice, take those moves without internal

@@ -13,7 +13,7 @@ copies $`A,B`$ of $`X`$ and set $`G=A\cup B`$. Given $`G`$, draw $`(C,D)`$ indep
 of $`(A,B)`$ with the conditional law of $`(A,B)`$ given $`G`$. Set $`U=A\cup C`$.
 Then
 ```math
-H(U)+\tfrac32 H(G)\ \ge\ (\tfrac52+10^{-4}) H(X). \tag{1}
+H(U)+\tfrac32 H(G)\ \ge\ (\tfrac52+10^{-4}) H(X).\qquad\text{(1)}
 ```
 
 **Frequency bound.** Every finite union-closed family of finite sets
@@ -87,14 +87,14 @@ by conditional independence given $`G`$ and the fact that each pair
 determines $`G`$. Thus $`\sum_i R_i=H(G)`$ and $`\sum_i e_i=H(X)`$. It
 suffices to prove at each coordinate with $`q\ge q_0=76/125`$ that
 ```math
-L+\tfrac32 R\ \ge\ (\tfrac52+10^{-4}) e. \tag{2}
+L+\tfrac32 R\ \ge\ (\tfrac52+10^{-4}) e.\qquad\text{(2)}
 ```
 
 ## Small conditional entropy
 
 First we show
 ```math
-L+\tfrac32 R\ \ge\ 2u+\tfrac12 qe. \tag{3}
+L+\tfrac32 R\ \ge\ 2u+\tfrac12 qe.\qquad\text{(3)}
 ```
 Define
 $`I_r=I(T;F\mid F_r)`$ and $`J_r=I(S_r;F\mid F_r,T)`$, with $`I`$ denoting
@@ -192,7 +192,7 @@ Require for any two values
 $`z,w`$ in the range of $`Z`$ that
 ```math
 N(z,w):=\max_p\left[z_0w_0K_*(p)+
-       \sum_{j,k=1}^3z_jw_kK_{jk}(p)\right]\le1. \tag{4}
+       \sum_{j,k=1}^3z_jw_kK_{jk}(p)\right]\le1.\qquad\text{(4)}
 ```
 At the four histories, use $`z=Z(x,y)`$ from the first pair and $`w`$ from the
 second, with $`p_{st}=P_{00}+P_{st}`$. The ten summands in (4) then form
@@ -206,7 +206,7 @@ The contribution of the weights is $`-2\mathbb E[\pi(x,y)\cdot\log Z(x,y)]`$,
 by conditioning each pair on its own histories. Hence
 ```math
 L+\tfrac32R\ \ge\ \mathbb E J_Z(x,y),\qquad
- J_Z(x,y)=3\left(h(x)+h(y)+\pi(x,y)\cdot\log Z(x,y)\right). \tag{5}
+ J_Z(x,y)=3\left(h(x)+h(y)+\pi(x,y)\cdot\log Z(x,y)\right).\qquad\text{(5)}
 ```
 
 ## The certificate
@@ -231,14 +231,14 @@ $`a_0,\ldots,a_5,w_1,\ldots`$. The following finite tests suffice.
    throughout $`[0,1]`$ by concavity between successive knots and vanishing
    at the endpoints. By independence, taking expectations of $`B`$ and
    subtracting its value with the mean set to $`q_0`$ gives
-   ```math
-   (q-q_0)\left[2a_1+(q+q_0)a_2+
-      2\mathbb E(a_4h(x)+W(x))\right]\ge0.
-   ```
+```math
+(q-q_0)\left[2a_1+(q+q_0)a_2+
+   2\mathbb E(a_4h(x)+W(x))\right]\ge0.
+```
    Check at both endpoints of the entropy interval that
-   ```math
-   a_0+2a_1q_0+a_2q_0^2+2(a_3+a_4q_0)e+a_5e^2-\tfrac52 e>10^{-4}.
-   ```
+```math
+a_0+2a_1q_0+a_2q_0^2+2(a_3+a_4q_0)e+a_5e^2-\tfrac52 e>10^{-4}.
+```
    The inequality extends to the interval by concavity. Thus
    $`\mathbb E B(x,y)>(5/2+10^{-4})e`$ as $`e<1`$.
 2. Each grid rectangle $`I`$ gets a positive vector $`z_I`$ independent of the

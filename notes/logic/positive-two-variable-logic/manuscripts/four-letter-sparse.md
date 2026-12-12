@@ -81,7 +81,7 @@ If the lower factor uses a chain of at most two letters, then with
 arbitrary upper string the bound is
 
 ```math
-O(q(1+\Delta/t)).                   \tag{1}
+O(q(1+\Delta/t)).\qquad\text{(1)}
 ```
 
 It suffices to take $`\Delta\le t/20`$, and $`t=O(q)`$ is immediate.
@@ -116,7 +116,7 @@ For any lower factor on at most three letters, again with arbitrary
 upper string, the bound is
 
 ```math
-O(q^2(1+\Delta/t)).                  \tag{2}
+O(q^2(1+\Delta/t)).\qquad\text{(2)}
 ```
 
 Take $`\Delta\le t/20`$. We may assume $`t`$ exceeds a sufficiently
@@ -154,7 +154,7 @@ and $`X\subseteq G`$, put $`b_t(X)=|(X+t)\setminus X|`$. We have
 
 ```math
 \sum_{t\in E}\big(b_t(X)+b_{t+1}(X)\big)
- \ge c l\min(l,|X|,|G\setminus X|)                         \tag{3}
+ \ge c l\min(l,|X|,|G\setminus X|)\qquad\text{(3)}
 ```
 
 for an absolute $`c>0`$. Let the minimum on the right be $`z>0`$.
@@ -179,7 +179,7 @@ each use at most three letters, possibly different on the two
 sides, and $`t\ge q^3/\lambda`$ for $`\lambda\ge1`$. The bound is
 
 ```math
-O(\lambda^2(1+\Delta/q^2)).             \tag{4}
+O(\lambda^2(1+\Delta/q^2)).\qquad\text{(4)}
 ```
 
 Reduce to $`\Delta\le q^2`$ and $`\lambda\le c_1 q`$ for a sufficiently
@@ -228,7 +228,7 @@ At all but $`O(R)`$ lower cell indices $`i`$ we have
 
 ```math
 \alpha_i=\gamma_{i+z}\quad\text{and both are nonspecial}.
-                                                               \tag{5}
+\qquad\text{(5)}
 ```
 
 Otherwise the two cells have union $`D`$. Translating the upper cell
@@ -392,7 +392,7 @@ length $`L=\lceil q^{3-\varepsilon}\rceil`$ we have
 ```math
 L\sum_I b(I)
        =O(q^{7-\alpha}+q^{6+2\varepsilon}+q^{6+\varepsilon+\alpha}).
-                                                               \tag{6}
+\qquad\text{(6)}
 ```
 
 
@@ -491,7 +491,7 @@ east move is available at incompatible pairs. We claim
 
 ```math
 \Xi\le O\left(\left[L(M+N)+L\sum_I b_{\rm loc}(I)\right]
-                         \log^2(2M+2N)\right),               \tag{7}
+                         \log^2(2M+2N)\right),\qquad\text{(7)}
 ```
 
 where $`I`$ ranges through consecutive full lower blocks of length

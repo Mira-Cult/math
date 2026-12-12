@@ -60,7 +60,7 @@ integer-valued on $`\mathbb Z_p`$ and satisfies
 
 ```math
 P(x)\equiv x/p^d\pmod {p^{(p-1)d+1}}
-                        \qquad(x\in p^d\mathbb Z_p).           \tag{1}
+                        \qquad(x\in p^d\mathbb Z_p).\qquad\text{(1)}
 ```
 
 Indeed let $`h(x)`$ be the least residue modulo $`p^d`$ and use the

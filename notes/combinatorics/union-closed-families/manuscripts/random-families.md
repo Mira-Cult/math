@@ -20,7 +20,7 @@ each copy.
 **Theorem.** There is one probability distribution $`\beta`$ on the
 integers $`t\ge2`$, with $`\sum t\beta_t\le1/c`$, such that
 ```math
-\sum_{t\ge2}\beta_t L_t(A)\ge L_1(A)                    \tag{1}
+\sum_{t\ge2}\beta_t L_t(A)\ge L_1(A)\qquad\text{(1)}
 ```
 for **every** such random family satisfying $`a(A)\le c`$, with no
 restriction on the size of its ground set.
@@ -30,7 +30,7 @@ the following inequality for all such random families, **without**
 a restriction on $`a(A)`$,
 ```math
 \mathbb E\log|A_1\vee A_2|\ge
- 2(1-a(A))\,\mathbb E\log|A|.                            \tag{2}
+ 2(1-a(A))\,\mathbb E\log|A|.\qquad\text{(2)}
 ```
 Indeed, if $`c=1/2`$ then $`\beta`$ is concentrated at two. If $`a=a(A)\le1/2`$,
 take $`A`$ with probability $`u=1/(2(1-a))`$ and the singleton family
@@ -97,7 +97,7 @@ For the auxiliary family $`F`$, the unmodified output always has size
 at most $`|F|`$ even with any number of empty singleton symbols. Hence
 ```math
 \sum_t\beta^\epsilon_t[1-(1-\rho)^t]
- \le \frac{\rho+2\epsilon}{c+\epsilon}                    \tag{3}
+ \le \frac{\rho+2\epsilon}{c+\epsilon}\qquad\text{(3)}
 ```
 throughout the allowed interval of $`\rho`$. Along any sequence
 $`\epsilon\downarrow0`$ this gives tightness, by taking a fixed
@@ -150,7 +150,7 @@ Writing $`a=a(A)`$, one always has
  \begin{cases}
  2c(1-a)/(1-c)&0\le a\le c,\\
  \displaystyle\frac{2(2u-1)}{1/c-2(1-u)},\quad u=c/a & c\lt a<2c,
- \end{cases}                                             \tag{4}
+ \end{cases}\qquad\text{(4)}
 ```
 when $`L_1(A)>0`$ and $`a<2c`$. The [frequency bound](pair-frequency.md)
 gives $`c\ge0.4000032`$ here. In particular all laws with $`a\le0.4`$
@@ -192,7 +192,7 @@ Let $`B,C`$ be two nonempty union-closed families on a common
 nonempty ground with $`B\vee C\subseteq C`$. If $`|B|>|C|`$, then for
 every $`0<s<1`$,
 ```math
-\max_i \big[(1-s)p_i(B)+s p_i(C)\big]>c.                 \tag{5}
+\max_i \big[(1-s)p_i(B)+s p_i(C)\big]>c.\qquad\text{(5)}
 ```
 Indeed take $`A`$ equal to $`C`$ with probability $`s`$ and to $`B`$
 otherwise. Then

@@ -9,7 +9,7 @@ Put $`x=t(C_4,W)-1,\ z=Cx^{3/8}`$. Then
 
 ```math
 z\le 1/100 \quad\Longrightarrow\quad t(H,W)\ge1+4x.
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Moreover $`t(H,W)\ge1+(5-O(z^{2/3}))x`$ uniformly as $`z\to0`$.
@@ -28,7 +28,7 @@ Equation (1) of the one-third proof gives
 
 ```math
 t(H,W)\ge1+5x+\mathrm{tr}Z^5 .
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Let
@@ -44,7 +44,7 @@ with threshold $`L=\epsilon^6/\delta^2`$,
 ```math
 d=\pi(D)\le7\delta\epsilon^2,\qquad
  \int_E ab\,d\pi\le18\epsilon^8/\delta.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Indeed the two terms for $`d`$ are at most
@@ -65,7 +65,7 @@ Then
 \|Z_{DD}\|_{S_4}\le s,\quad
  \|Z_{EE}\|_{S_4}\le t,\quad
  \|Z_{DE}\|_{S_4}\le t.
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Here $`S_4`$ is the Schatten norm. For the first bound use
@@ -104,7 +104,7 @@ values, divided by $`x`$, is at most
 
 ```math
 \frac{5s t^4+11t^5}{x}=5\alpha\beta^4+11\beta^5 r^3 .
- \tag{5}
+\qquad\text{(5)}
 ```
 
 ## A path bound for at least three rungs in D
@@ -116,7 +116,7 @@ of each entry of $`Z`$ is at most one. We use
 \|R\|_{\rm op}\le \ell:=21/10,\qquad \|R1-2\|_2\le v:=\sqrt C\,\epsilon^3,
  \qquad
  \|R1_D\|_2\le w:=2d+2\epsilon\sqrt d+2v .
- \tag{6}
+\qquad\text{(6)}
 ```
 
 The first follows from $`\|Z\|_{\rm op}\le 2\epsilon+C\epsilon^2`$
@@ -176,7 +176,7 @@ divided by $`x`$ is at most
 
 ```math
 50\ell^2\left(14\delta+2\sqrt{7\delta}+4\sqrt z\,r^2\right)^2 .
- \tag{7}
+\qquad\text{(7)}
 ```
 
 ## Conclusion

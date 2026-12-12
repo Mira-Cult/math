@@ -16,7 +16,7 @@ row with membership probabilities $`p_i`$. Put $`V=\{i:p_i\ge c-\delta\}`$.
 For every probability vector $`w`$ on $`V`$,
 ```math
 -\log\Pr\left(\sum_i w_i X_i\ge1/2+\delta\right)
- \le C\big(1+(a-c)L\big). \tag{1}
+ \le C\big(1+(a-c)L\big).\qquad\text{(1)}
 ```
 There is an increasing probability law on $`\mathcal F`$ of entropy
 at least $`L-C(1+(a-c)L)`$ under which **every** point of $`V`$ occurs
@@ -27,7 +27,7 @@ $`m^{1-o(1)}`$ rows, uniformly in the weights. For a regular sequence
 all points are included. In addition we will obtain
 ```math
 a-c=\Omega_c\!\left(\frac{\log\log m}{\log m}\right) \qquad(m\to\infty)
- \tag{2}
+\qquad\text{(2)}
 ```
 for all families under the assumption $`c<1/2`$. This strengthens the
 [inverse-logarithmic bound](nonattainment.md). Neither conclusion
@@ -40,7 +40,7 @@ Put $`q=1-c`$ and $`\phi=(1+\sqrt5)/2`$. By
 binary entropy. Let $`Z`$ have any law on $`[0,1]`$ of mean $`q`$ and take
 independent copies $`Z_1,\ldots,Z_t`$. For each integer $`t\ge2`$,
 ```math
-\mathbb E h(Z_1\cdots Z_t)-\mathbb E h(Z)+\log2-h(q^t)>0 . \tag{3}
+\mathbb E h(Z_1\cdots Z_t)-\mathbb E h(Z)+\log2-h(q^t)>0 .\qquad\text{(3)}
 ```
 For each fixed $`t`$ the lower bound is uniform over such laws and
 remains strictly positive near this mean. Indeed the space of laws
@@ -56,7 +56,7 @@ Expansion of $`h(x)=-x\log x+x-\sum_{j\ge2}x^j/(j(j-1))`$ gives
  &=-(t-1)q^t+\sum_{j\ge2}\frac{t q^{t-1}a_j-a_j^t}{j(j-1)},\\
  b\Delta_1-\Delta_b
  &=\sum_{j\ge2}\frac{(b-b^j)(a_j-q^j)}{j(j-1)} .
- \end{aligned} \tag{4}
+ \end{aligned}\qquad\text{(4)}
 ```
 We have $`q^j\le a_j\le q`$. The concave numerator
 $`tq^{t-1}a-a^t`$ in the first line lies above its chord from
@@ -66,7 +66,7 @@ Using the second line in (4) therefore gives
 ```math
 \mathbb E h(Z_1\cdots Z_t)-e
  \ge h(q^t)-h(q)+(1-q^{t-1})\Delta_1
-      -\sum_{\ell=1}^{t-1}q^{t-1-\ell}\Delta_{q^\ell}. \tag{5}
+      -\sum_{\ell=1}^{t-1}q^{t-1-\ell}\Delta_{q^\ell}.\qquad\text{(5)}
 ```
 
 Write $`d(x\Vert y)`$ for Bernoulli relative entropy, so
@@ -178,7 +178,7 @@ Writing $`|u|`$ for the number of ones in a pattern, we claim
                   \ge D_1+\gamma k && (2\le t\lt T),\\
  D_T^*&:=\mathbb E_{S,\,u\sim Q_{S,T}}
        [-\log P_S(\{z:|z|\ge|u|\})]\ge D_1+\gamma k .
- \end{aligned} \tag{6}
+ \end{aligned}\qquad\text{(6)}
 ```
 The last bound remains useful for arbitrarily many additional inputs
 because their union preserves the lower bound on the number of ones.
@@ -195,7 +195,7 @@ Tilting $`P_S`$ by $`e^{b|z|}`$, nonnegativity of relative entropy and
 Jensen's inequality give
 ```math
 \mathbb E_S D_{\rm KL}(Q_{S,t}\Vert P_S)
- \ge b_t\mathbb E|u|-k\log(1+(e^{b_t}-1)s)-\log2. \tag{7}
+ \ge b_t\mathbb E|u|-k\log(1+(e^{b_t}-1)s)-\log2.\qquad\text{(7)}
 ```
 The same right side bounds $`D_T^*`$ from below for $`t=T`$, by the
 exponential Markov inequality.

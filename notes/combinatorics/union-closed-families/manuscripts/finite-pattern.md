@@ -39,7 +39,7 @@ where $`(k)_t`$ is the falling factorial. Then
       |S|\,\frac{m_t(\delta)\log(k+1)}k+n(\log 2)e^{-2k\tau^2}\right].
 
  \end{aligned}
-\tag{1}
+\qquad\text{(1)}
 ```
 
 ## Describing forced ones
@@ -103,7 +103,7 @@ projection. Let $`\rho_j`$ be the conditional law of the projected
 $`j`$th row. By the entropy chain rule and subadditivity,
 ```math
 L-\mathbb E\, k^{-1}\sum_j H(\rho_j)
- \le D+H(M)/k+n(\log2)e^{-2k\tau^2}.                        \tag{2}
+ \le D+H(M)/k+n(\log2)e^{-2k\tau^2}.\qquad\text{(2)}
 ```
 Indeed the joint conditional entropy before erasure is at least
 $`kH(X)-H(M)`$, and each erased label costs at most $`\log2`$
@@ -151,7 +151,7 @@ Set $`w=\alpha\gamma`$. Then
 ```math
 a\le c+w/100,\quad D\le w^2 L/2000
  \quad\Longrightarrow\quad
- H(R)\ge\frac{w^5 L}{2^{33}K^2\log(2K/w)}.                   \tag{3}
+ H(R)\ge\frac{w^5 L}{2^{33}K^2\log(2K/w)}.\qquad\text{(3)}
 ```
 In particular, taking $`E`$ to be the event that the union is
 within distance $`r`$ of one of $`M`$ prescribed patterns on $`S`$,

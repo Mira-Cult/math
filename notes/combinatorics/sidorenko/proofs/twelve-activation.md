@@ -74,7 +74,7 @@ $`B\subseteq C`$ and signs $`\xi\in\{\pm1\}^B`$, independent uniform $`X_i,Y_j\i
 ```math
 \mathbb E\prod_{(i,j)\in B}K_{\xi_{ij}}(X_i-Y_j)
 =\prod_{e\in E:\,U_e\subseteq B}\left(1+\prod_{\kappa\in U_e}\xi_\kappa\right)+o(1).
-\tag{RL12}
+\qquad\text{(RL12)}
 ```
 
 The error is uniform over this finite family; pointwise convergence for
@@ -118,7 +118,7 @@ or the reversal
 
 ```math
 \rho_P=(0\ 3)(1\ 2)(4\ 5),\qquad
-\rho_F=(F_0\ F_3)(F_1\ F_4)(F_2\ F_5).\tag{1}
+\rho_F=(F_0\ F_3)(F_1\ F_4)(F_2\ F_5).\qquad\text{(1)}
 ```
 
 Here endomorphisms may initially repeat images. To see the claim without an
@@ -151,7 +151,7 @@ v&0&1&2&3&4&5\\\hline
 \begin{array}{c|cccccc}
 v&F_0&F_1&F_2&F_3&F_4&F_5\\\hline
 \delta(v)&5&1&0&4&2&3
-\end{array}\tag{2}
+\end{array}\qquad\text{(2)}
 ```
 
 Checking the twenty incidences shows that (2) preserves adjacency. Hence
@@ -159,7 +159,7 @@ for **every** rectangular kernel $`W`$, independently of `RL12`, reindexing
 source vertices gives the exact equality
 
 ```math
-t_{P,F}(W^T)=t_{P,F}(W).\tag{3}
+t_{P,F}(W^T)=t_{P,F}(W).\qquad\text{(3)}
 ```
 
 This permits exact symmetrization for the oriented kernel.
@@ -187,14 +187,14 @@ is $`\Gamma_\kappa`$, and its two branch biases cancel. Therefore
 ```math
 A_{ab}(\varnothing,\beta)=0\quad(\beta\ne\varnothing),\qquad
 A_{ab}(\alpha,\beta)=0\quad
-(\alpha\cap\beta=\varnothing,\ \alpha\cup\beta\ne\varnothing).\tag{4}
+(\alpha\cap\beta=\varnothing,\ \alpha\cup\beta\ne\varnothing).\qquad\text{(4)}
 ```
 
 At an incident target corner with adjacent edges $`e,f`$, the exceptional
 overlap is
 
 ```math
-A_\kappa(U_e,U_f)=\sigma_\kappa\theta/2.\tag{5}
+A_\kappa(U_e,U_f)=\sigma_\kappa\theta/2.\qquad\text{(5)}
 ```
 
 For arbitrary part-preserving type map $`m=(a:P\to P,b:F\to F)`$, including maps
@@ -203,14 +203,14 @@ with repeated images, define the full all-nonempty coefficient
 ```math
 C(m)=\sum_{\alpha:E\to\mathcal P(C)\setminus\{\varnothing\}}
 \prod_{\kappa=(i,j)\in C}
-A_{a(i),b(j)}\bigl(\alpha_{e(\kappa)},\alpha_{f(\kappa)}\bigr).\tag{6}
+A_{a(i),b(j)}\bigl(\alpha_{e(\kappa)},\alpha_{f(\kappa)}\bigr).\qquad\text{(6)}
 ```
 
 The key support identity is
 
 ```math
 \bigcap_{\kappa\in U_g}M_\kappa=U_g
-\quad\text{for every boundary edge }g.\tag{7}
+\quad\text{for every boundary edge }g.\qquad\text{(7)}
 ```
 
 To prove it, availability is symmetric: $`\gamma\in M_\kappa`$ exactly when the two
@@ -234,7 +234,7 @@ gives
 
 ```math
 C(\mathrm{id})=\prod_{\kappa\in C}(\sigma_\kappa\theta/2)
-=-(\theta/2)^{20}.\tag{8}
+=-(\theta/2)^{20}.\qquad\text{(8)}
 ```
 
 For the reversal $`\rho`$, relabel the ten boundary edges by $`\rho`$ and reindex
@@ -242,7 +242,7 @@ the twenty source corners. The unique nonzero labeling is
 $`\alpha_g=U_{\rho(g)}`$; its product uses each target sign once, so
 
 ```math
-C(\rho)=-(\theta/2)^{20}.\tag{9}
+C(\rho)=-(\theta/2)^{20}.\qquad\text{(9)}
 ```
 
 The local laws need not be invariant under $`\rho`$; the full-product
@@ -284,7 +284,7 @@ per source incidence. Its prior-weighted coefficient is
 
 ```math
 c(T)=Z_P^{-6}Z_F^{-6}T^{-20s_{\max}}
-\sum_{m=(a,b)}C(m)T^{Q(m)}.\tag{10}
+\sum_{m=(a,b)}C(m)T^{Q(m)}.\qquad\text{(10)}
 ```
 
 At maximum score, non-endomorphisms have zero coefficient and (1) are
@@ -297,7 +297,7 @@ independent uniform matrix coordinates, and
 
 ```math
 W_q((a,x),(b,y))=\mathbb E_{S,\xi\mid a,b}
-\prod_{\gamma\in S}K_{\xi_\gamma}(x_\gamma-y_\gamma).\tag{11}
+\prod_{\gamma\in S}K_{\xi_\gamma}(x_\gamma-y_\gamma).\qquad\text{(11)}
 ```
 
 This is a finite rational nonnegative kernel. It has mean exactly one at
@@ -316,7 +316,7 @@ labels empty or all labels nonempty. The former contributes one; (10)
 is the latter. Since all sums are finite, the premise's $`o(1)`$ survives:
 
 ```math
-t_{P,F}(W_q)=1+c(T)+o(1).\tag{12}
+t_{P,F}(W_q)=1+c(T)+o(1).\qquad\text{(12)}
 ```
 
 Fix a sufficiently large odd prime $`q`$ so that $`t_{P,F}(W_q)<1`$; denote
@@ -328,7 +328,7 @@ $`t_{P,F}(W^T)=t_{P,F}(W)<1`$.
 On the product probability space $`\Omega=X\times Y`$, set
 
 ```math
-V((x,y),(x',y'))=W(x,y')W(x',y).\tag{13}
+V((x,y),(x',y'))=W(x,y')W(x',y).\qquad\text{(13)}
 ```
 
 It is symmetric, finite, rational and nonnegative, and $`\mathbb E V=1`$. The two
@@ -336,7 +336,7 @@ factors in the product over the incidences of $`H`$ use disjoint families
 of independent vertex coordinates. Hence
 
 ```math
-t(H,V)=t_{P,F}(W)t_{P,F}(W^T)=t_{P,F}(W)^2<1.\tag{14}
+t(H,V)=t_{P,F}(W)t_{P,F}(W^T)=t_{P,F}(W)^2<1.\qquad\text{(14)}
 ```
 
 All atom weights of $`\Omega`$ are rational. Clone each atom in proportion to

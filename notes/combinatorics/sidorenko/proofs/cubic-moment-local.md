@@ -11,7 +11,7 @@ $`x=t(C_4,W)-1`$. Uniformly as $`\mathbb E W^3\to1`$,
 
 ```math
 t(H,W)\ge1+(5-o(1))x .
- \tag{1}
+\qquad\text{(1)}
 ```
 
 In particular some absolute $`\delta>0`$ suffices for
@@ -42,7 +42,7 @@ We use the elementary bound
 0\le G\le W,\quad \eta=\mathbb E G
  \quad\Longrightarrow\quad
  \|G\|_{S_4}\le(1+\sqrt2)\epsilon+2\sqrt\eta.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Here are details for completeness. A kernel $`V=U1_D`$ with nested
@@ -86,7 +86,7 @@ In particular $`0\le N\le1`$. We establish
 \|P\|_2=o(\epsilon),\qquad
  \|N\|_2=O(\epsilon^{3/2}),\qquad
  \mathbb E N^3=O(x).
- \tag{3}
+\qquad\text{(3)}
 ```
 
 For either a row or a column of $`U`$, let $`d_2`$ denote its squared
@@ -140,7 +140,7 @@ By the layer-cake identity with level $`2tZ`$, and $`N\le1`$,
 ```math
 \mathbb E N^3\le96\,\mathbb E\int_0^{1/(2Z)}
  Z\left(B_t^2+\sum_{i\lt j}L_t(y_i,y_j)^2\right)\,dt .
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Indeed the level integral before estimation has integrand
@@ -181,7 +181,7 @@ Use $`L_c(a)=L(a,c)`$. We will need
 ```math
 \mathbb E_c\|L_c\|_2^3=o(x),\qquad
  \mathbb E_c\|N_c\|_2^3=o(x).
- \tag{5}
+\qquad\text{(5)}
 ```
 
 First $`\|L_c\|_2\le\epsilon\sqrt{d_2(c)}`$, so its fourth moment is
@@ -193,7 +193,7 @@ The slice $`S_c`$ has the decomposition
 ```math
 S_c=1\otimes L_c+L_c\otimes1+F_c,\qquad
  F_c=U^* M_{W(\cdot,c)} U ,
- \tag{6}
+\qquad\text{(6)}
 ```
 
 where $`M_f`$ denotes multiplication by $`f`$.
@@ -237,7 +237,7 @@ $`o(x)`$ by (5). We record estimates for the kernel $`A=Un`$
  \|A\|_3=O(\epsilon^2),\qquad
  \|A\|_\infty\le2,\qquad
  \|A\|_6=O(\epsilon).
- \tag{7}
+\qquad\text{(7)}
 ```
 
 The first uses $`\|n\|_2\le\|N\|_2`$ and
@@ -268,7 +268,7 @@ by
 ```math
 -\sum_{i\lt j\lt k}N_i N_j N_k
  -\sum_i\ \sum_{\substack{j\lt k\\i\notin\{j,k\}}}N_i P_j P_k .
- \tag{8}
+\qquad\text{(8)}
 ```
 
 To see this, group monomials by their set of positive factors after

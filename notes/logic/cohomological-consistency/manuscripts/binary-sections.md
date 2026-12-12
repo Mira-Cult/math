@@ -26,7 +26,7 @@ with value zero if empty. Then
 
 ```math
 \lambda_R(\mathcal T)\le\lambda_R(\mathcal S)
-        \le\lambda_R(\mathcal T)+a .                          \tag{1}
+        \le\lambda_R(\mathcal T)+a .\qquad\text{(1)}
 ```
 
 In particular the finiteness questions are equivalent.
@@ -154,7 +154,7 @@ Suppose more strongly that each $`K\in\mathcal S\setminus\mathcal T`$
 has a unique minimal nontrivial normal subgroup. Then
 
 ```math
-\lambda_R(\mathcal S)\le\lambda_R(\mathcal T)+1 .   \tag{2}
+\lambda_R(\mathcal S)\le\lambda_R(\mathcal T)+1 .\qquad\text{(2)}
 ```
 
 The argument uses auxiliary comparisons which can also give exact

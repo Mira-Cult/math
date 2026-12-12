@@ -77,7 +77,7 @@ Then the minimum rank, allowing infinity, is
 
 ```math
 1+\min\left(\min_i\max_j c(i,j),\;
-                     \min_j\max_i c(i,j)\right).             \tag{1}
+                     \min_j\max_i c(i,j)\right).\qquad\text{(1)}
 ```
 
 Indeed at level $`t\ge0`$ relate $`i,j`$ when $`c(i,j)>t`$.

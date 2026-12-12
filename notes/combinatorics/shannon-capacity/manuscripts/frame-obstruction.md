@@ -129,7 +129,7 @@ are $`a,b,c`$ in some order):
  \begin{array}{lll}
  U_k+Z_j+L_k,& X_j+R_j+L_k,& Q_j+T_k+S_j,\\
  U_j+Z_k+L_j,& X_k+R_k+L_j,& Q_k+T_j+S_k .
- \end{array}                                                     \tag{1}
+ \end{array}\qquad\text{(1)}
 ```
 The $`Z`$'s and $`T`$'s here are supported on $`P_j+P_k`$:
 the other two entries in the same triangle avoid their tag,
@@ -140,7 +140,7 @@ The orthogonal pairs $`(r_j,r_k),(q_j,s_k),(q_k,s_j),(x_j,x_k)`$
 have distinct tags disjoint from the three active coordinates.
 Removing the tags therefore gives
 ```math
-             R_jR_k=Q_jS_k=S_jQ_k=X_jX_k=0 .                   \tag{2}
+             R_jR_k=Q_jS_k=S_jQ_k=X_jX_k=0 .\qquad\text{(2)}
 ```
 All the stated triangle and edge checks follow by multiplying
 the displayed integer matrices and are unchanged by transposition.
@@ -192,7 +192,7 @@ $`m`$ copies of $`G`$. Then
              \tau(G[K_m])&=m\tau(G),\\
  1+(m-1)T(G)\ \le\ \tau(G\vee K_m)&\le mT(G).
  \end{aligned}
-\tag{3}
+\qquad\text{(3)}
 ```
 The first equality follows by direct sums in the complete
 join, which gives an upper bound for both. Conversely in

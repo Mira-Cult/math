@@ -36,7 +36,7 @@ This includes the distribution attaining the threshold $`2+2^{1/9}`$.
 such choice of probabilities, then
 ```math
             f_\alpha(r)\ \ge\ H(r)+\sum_i r_i\log x_i^*
-                       \qquad\text{for every distribution }r.       \tag{A}
+                       \qquad\text{for every distribution }r.\qquad\text{(A)}
 ```
 In particular equality holds at every $`p`$ above.
 
@@ -143,7 +143,7 @@ $`\varepsilon_L>0`$ such that
   \limsup_{n\to\infty}
        \left(\sum_{u\in L,\ |u|=n}\ \prod_j w_{u_j}(t)\right)^{1/n}
                   \ \le\ 4 \quad(0\le t\le\varepsilon_L).
-                                                                    \tag{B}
+\qquad\text{(B)}
 ```
 Thus no one regular language realizes the strict increase above.
 More generally use any edge probabilities defining $`d`$ above

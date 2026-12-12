@@ -50,7 +50,7 @@ The three $`P_i`$ are mutually disjoint, by the exclusion of six-cycles
 through $`E`$. At a state of $`\mathcal U_E`$ with statuses $`x_1,x_2,x_3`$
 of these lists, the number of lifts meeting $`E`$ in a proper subset is
 ```math
-R(x)=2^{\#\{j:x_j=1\}}-1_{\min x_j>0}.                        \tag{1}
+R(x)=2^{\#\{j:x_j=1\}}-1_{\min x_j>0}.\qquad\text{(1)}
 ```
 Indeed including $`i`$ requires activity of $`P_i`$ and excluding it
 requires removability of $`P_i`$. These are sufficient by simultaneous
@@ -118,7 +118,7 @@ this way since adding $`f`$ preserves the requirements. Consequently
 the sum for a proposed bound $`v^*`$ on the status of $`f`$ is the
 sum, over projected states, of
 ```math
-I(y,z)v^*_0 + A(y)A(z)v^*_1 + (1-A(y)A(z))v^*_2.              \tag{2}
+I(y,z)v^*_0 + A(y)A(z)v^*_1 + (1-A(y)A(z))v^*_2.\qquad\text{(2)}
 ```
 
 Finally, on the projected system impose any test $`D,O,A`$ on one

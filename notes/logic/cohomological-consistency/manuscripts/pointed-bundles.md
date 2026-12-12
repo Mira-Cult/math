@@ -20,7 +20,7 @@ since $`d+D\le2A`$. At most one slot of index $`\beta`$ remains.
 Put $`b=\sum_{i<\beta}b_i`$, $`B=\sum_i b_i`$. If $`b\ge1`$, then
 
 ```math
-m\ge2B+1.                          \tag{1}
+m\ge2B+1.\qquad\text{(1)}
 ```
 
 Indeed removing the $`b`$ lower slots altogether must destroy
@@ -71,7 +71,7 @@ After extraction of this power the remaining tester is
 $`B^p E_j(Q)^p`$ with $`B=Q/P`$ on the row. Its cost is at most
 
 ```math
-\min(r,R_p+p^{j+1}-p),                         \tag{2}
+\min(r,R_p+p^{j+1}-p),\qquad\text{(2)}
 ```
 
 since $`E_j^p`$ is integer-valued of degree at most $`p^{j+1}-p`$.

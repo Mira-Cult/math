@@ -34,7 +34,7 @@ one, even when smaller generators would violate the strict inequality.
 
 We may also assume
 ```math
-\text{no edge contains three vertices of degree three}. \tag{1}
+\text{no edge contains three vertices of degree three}.\qquad\text{(1)}
 ```
 Indeed three such generators would be three distinct triples through a
 point, which [V04](../references.md), Theorem 2.21, excludes from an ordinary
@@ -78,7 +78,7 @@ w_v=\min\left(1,\frac{3d_v}{4(d_v-2)}\right),\qquad
 We claim
 ```math
 \sum_v\frac{w_v}{d_v}\sum_{E\ni v}\Pr(E\subseteq S)
-       \le \frac12\sum_v w_v. \tag{2}
+       \le \frac12\sum_v w_v.\qquad\text{(2)}
 ```
 As in the three-generator argument the same inequality holds for any antitone law
 on the admissible sets by decomposing into positive multiples of downset
@@ -125,7 +125,7 @@ each such class from $`v`$ will be at most
 3/4\quad(s_v=1),\qquad
  1/2\quad(s_v\ge2,\ d_v=3),\qquad
  3/8\quad(s_v\ge2,\ d_v\ge4).
- \tag{3}
+\qquad\text{(3)}
 ```
 There is one exception. Suppose $`s_v=1`$ with unique minimal class $`C`$ below $`v`$.
 Every other vertex of $`D_S(v)`$ lies weakly above $`C`$, so every active edge
@@ -271,7 +271,7 @@ distinct requests, with the second one a target. We count its amount toward that
 target. All requests used in transfers have states of the form
 ```math
 S=T+a+v,\quad D_S(v)=\{a,v\},\qquad
- S'=T+a+u,\quad D_{S'}(u)=\{a,u\}.                              \tag{4}
+ S'=T+a+u,\quad D_{S'}(u)=\{a,u\}.\qquad\text{(4)}
 ```
 In the second state $`u`$ is a centre and $`a`$ unblocked. In the first, $`a`$ is
 either unblocked or in the minimal class $`\{a,v\}`$. In particular different
@@ -421,7 +421,7 @@ distinct.
 Here the spare capacity after all initial payments is at least
 ```math
 B(Y,b)-(w-3/4)\quad\text{if unblocked or }d=3,\qquad
- B(Y,b)-2(w-3/4)\quad\text{otherwise}.                         \tag{5}
+ B(Y,b)-2(w-3/4)\quad\text{otherwise}.\qquad\text{(5)}
 ```
 Indeed $`b`$ has no strict upper vertex, so it owes no further payments to any
 centre. A transfer of an initial payment into a blocked cell requires degree at
@@ -507,7 +507,7 @@ several minimal classes below it, its cost at $`b`$ is at most $`3/8`$ since
 $`d_z>2m`$. Otherwise $`D_Y(z)=\{b,z\}`$ and the reserve in the last bullet of the
 request list supplies $`m\rho`$. This suffices because
 ```math
-B(Y,b)+m\rho-3/4=w(2-m/d)-3/4\ge3/8.                        \tag{6}
+B(Y,b)+m\rho-3/4=w(2-m/d)-3/4\ge3/8.\qquad\text{(6)}
 ```
 
 Suppose $`b`$ is blocked. Its own cost $`w`$ is already covered since $`m<d/2`$. For

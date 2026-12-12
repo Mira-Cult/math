@@ -18,7 +18,7 @@ $`\log|F|-H(X)=o(n)`$, $`p_i\le c+o(1)`$ uniformly, and a positive
 fraction of the points having $`p_i\ge u`$ for some fixed $`u>0`$,
 there is a constant $`k>0`$ such that
 ```math
-\liminf f(x)\ge k x^3 \qquad (0\lt x\le1).                  \tag{1}
+\liminf f(x)\ge k x^3 \qquad (0\lt x\le1).\qquad\text{(1)}
 ```
 The same lower bound holds with probability tending to one for
 $`C(S_x)/n`$, reducing $`k`$ if needed. In particular this applies
@@ -45,7 +45,7 @@ $`S\subseteq U`$, $`s=|S|`$, and $`\xi>0`$,
           \left[\Lambda+n\xi+
           \sum_{j\notin S}\sqrt{I(X_j;X_S)/2}\right].
  \end{aligned}
-\tag{2}
+\qquad\text{(2)}
 ```
 
 Indeed use the common pattern experiment $`W=(R,X_R)`$, without a
@@ -119,14 +119,14 @@ a limit for $`D=0`$. We obtain, for a constant $`A`$ depending only on
 $`c,u,v`$,
 ```math
 x\frac{|U|}{n}\le A\left[
-     \sqrt{f'(x)}+\sqrt{D/n}+\frac{\Lambda}{n}\right].        \tag{3}
+     \sqrt{f'(x)}+\sqrt{D/n}+\frac{\Lambda}{n}\right].\qquad\text{(3)}
 ```
 Here $`D/n\le\log2`$. In particular if $`|U|\ge\alpha n>0`$, then
 by integrating on $`[x/2,x]`$ we get
 ```math
 f(x)\ge\frac x2\left(
       \frac{\alpha x}{2A}-\sqrt{D/n}-\frac{\Lambda}n
-                      \right)_+^2.                         \tag{4}
+                      \right)_+^2.\qquad\text{(4)}
 ```
 Taking $`v`$ strictly between $`c`$ and $`1/2`$ proves (1), decreasing
 $`u`$ if necessary.

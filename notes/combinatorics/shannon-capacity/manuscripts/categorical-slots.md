@@ -31,7 +31,7 @@ extension of the original field.
 
 **Theorem.** For any two nonempty graphs,
 ```math
-                  T(H\times K)\ge\min\{T(H),s(K)\}.             \tag{1}
+                  T(H\times K)\ge\min\{T(H),s(K)\}.\qquad\text{(1)}
 ```
 In particular $`s(K)\le T(K)`$ by taking $`H`$ to be a large
 clique and using projection. The minimum law follows whenever
@@ -48,11 +48,11 @@ Let $`X_a,Y_a`$ be independent matrices of respective sizes
 $`\ell b\times rb`$ and $`rb\times\ell b`$, and write
 ```math
   D_X=\bigoplus_a(I_d\otimes X_a),\qquad
-  D_Y=\bigoplus_a(I_d\otimes Y_a).                              \tag{2}
+  D_Y=\bigoplus_a(I_d\otimes Y_a).\qquad\text{(2)}
 ```
 We claim the matrix
 ```math
-                       D_Y(W\otimes I_{\ell b})D_X              \tag{3}
+                       D_Y(W\otimes I_{\ell b})D_X\qquad\text{(3)}
 ```
 generically has corank bounded independently of $`b`$.
 The constant may depend on $`W,\ell,r`$.
@@ -61,7 +61,7 @@ For any direct sums $`U=\bigoplus_a U_a,\ V=\bigoplus_a V_a`$
 of subspaces of the $`d`$-dimensional block spaces, one has
 ```math
        \mathrm{rank}(W|_U\bmod V)
-                          \ge (r/\ell)(\dim U-\dim V).           \tag{4}
+                          \ge (r/\ell)(\dim U-\dim V).\qquad\text{(4)}
 ```
 Indeed the block $`a`$ on the diagonal of the restricted and
 projected map has rank $`q_a=\dim(U_a\bmod V_a)`$. In each
@@ -176,7 +176,7 @@ the supports of appropriate optimizing distributions.
 
 Call a probability vector $`\pi`$ on $`H`$ optimal if
 ```math
-                    T(H)\sum_i\pi_i e_i\le N                    \tag{5}
+                    T(H)\sum_i\pi_i e_i\le N\qquad\text{(5)}
 ```
 in every family of column and row spaces in ambient dimension
 $`N`$ with zero pairings on edges of $`H`$, where $`e_i`$ is
@@ -200,7 +200,7 @@ Choose optimal vectors $`\pi,\sigma`$ and put
 If both constants are positive, then
 ```math
           T(H\times K)\ \ge\
-                 m+\frac{1}{17+1/c_H+1/c_K}.                    \tag{6}
+                 m+\frac{1}{17+1/c_H+1/c_K}.\qquad\text{(6)}
 ```
 In particular it suffices that deleting the indicated clique
 strictly decreases the value in each factor. Indeed an optimal
@@ -249,7 +249,7 @@ $`E=P-YX`$. The common column space
 $`\mathrm{im}X\cap\mathrm{im}Y`$ and the
 intersection of their row spaces pair in rank at least
 ```math
-                  \mathrm{rank}P-8\eta .                  \tag{7}
+                  \mathrm{rank}P-8\eta .\qquad\text{(7)}
 ```
 Indeed take columns $`Pz`$ for $`Ez=0`$ and rows $`uP`$
 for $`uE=0`$, which are in the indicated intersections.
@@ -266,7 +266,7 @@ $`X_{ia}X_{ib}+X_{ia}X_{ja}`$ differs from $`X_{ia}`$ by
 rank at most $`\eta`$. Thus by (7)
 ```math
                       u_i+v_a\ge d-17\eta
-                         \qquad(i\in I,\ a\in J).                \tag{8}
+                         \qquad(i\in I,\ a\in J).\qquad\text{(8)}
 ```
 
 ### Adding columns at the common intersections

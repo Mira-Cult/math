@@ -142,7 +142,7 @@ row expansion used above gives
 
 ```math
 F_l(i)=p^{\rho(l)}B_i\pmod{p^e}
-                           \quad\text{on row }i.                 \tag{1}
+                           \quad\text{on row }i.\qquad\text{(1)}
 ```
 
 Every term involving at least two positive parts has disappeared.
@@ -185,7 +185,7 @@ the indices to the rows in each set.
 We claim that
 
 ```math
-n V_n=0\pmod{p^e}\qquad (3\le n\le M),            \tag{2}
+n V_n=0\pmod{p^e}\qquad (3\le n\le M),\qquad\text{(2)}
 ```
 
 except that if $`x=py`$ and $`n=p+1`$ we claim only
@@ -205,7 +205,7 @@ $`\ell`$, contribute a unit times
 ```math
 \binom{n'}k p^\eta V_{n'},
         \qquad n'=n+k-1,\qquad
-        \eta=\sum\rho(l_i)-w_{n'}\ge0 .                          \tag{3}
+        \eta=\sum\rho(l_i)-w_{n'}\ge0 .\qquad\text{(3)}
 ```
 
 Here the sum in $`\eta`$ is over the whole new list including

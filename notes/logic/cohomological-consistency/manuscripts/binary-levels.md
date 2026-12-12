@@ -75,7 +75,7 @@ Write one such equation on a row as
 
 ```math
 a_i x_i+a_j x_j+p^{t-s}g(h_i,h_j)=d,\qquad
- (x_i,h_i),(x_j,h_j)\in C_t\oplus B,                          \tag{1}
+ (x_i,h_i),(x_j,h_j)\in C_t\oplus B,\qquad\text{(1)}
 ```
 
 where $`g:B^2\to C_s`$ is a homomorphism. The subscripts name the two
@@ -270,7 +270,7 @@ $`x_i\equiv b_i\bmod p^{\alpha_i}`$. Call (1) high if
 $`\max(e_i-\alpha_i,e_j-\alpha_j)>s`$. In every high equation
 
 ```math
-e_i-\alpha_i=e_j-\alpha_j=e>s.                  \tag{2}
+e_i-\alpha_i=e_j-\alpha_j=e>s.\qquad\text{(2)}
 ```
 
 Indeed take $`q=\max(s,e_j-\alpha_j)`$ in its partial bijection.
@@ -312,7 +312,7 @@ $`\alpha`$-residues. Division by $`p^{t-e}`$ and normalization of the
 unit coefficients gives
 
 ```math
-v_j=\gamma v_i+c+p^{e-s}g'(h_i,h_j)\pmod{p^e},             \tag{3}
+v_j=\gamma v_i+c+p^{e-s}g'(h_i,h_j)\pmod{p^e},\qquad\text{(3)}
 ```
 
 where $`\gamma`$ is a unit and $`g'`$ is linear. Take a maximum-weight
@@ -330,7 +330,7 @@ weight $`e`$, every $`v_i`$ occurring at a nonzero entry of a table
 on $`(Y,i)`$ as above satisfies
 
 ```math
-(\gamma-1)v_i+c=0\pmod {p^{e-s}}.           \tag{4}
+(\gamma-1)v_i+c=0\pmod {p^{e-s}}.\qquad\text{(4)}
 ```
 
 Indeed take the corresponding conditional level-one data starting
@@ -366,7 +366,7 @@ by $`p^{e-s}`$. For a forest edge the quantity is zero. Thus the
 high equations on these supports take the form
 
 ```math
-v_j-v_i=p^{e-s}d_{ij}(w_i,h_i,h_j)\pmod{p^e},               \tag{5}
+v_j-v_i=p^{e-s}d_{ij}(w_i,h_i,h_j)\pmod{p^e},\qquad\text{(5)}
 ```
 
 where $`d_{ij}`$ is affine into $`C_s`$.
@@ -397,7 +397,7 @@ each high one by
 
 ```math
 r_{j,a}-r_{i,a}=p^{e-a}d_{ij}(w_i,h_i,h_j)
-                    \quad(s\le a\le e)\quad\text{in }C_s.       \tag{6}
+                    \quad(s\le a\le e)\quad\text{in }C_s.\qquad\text{(6)}
 ```
 
 The discarded low digits agree on the restricted row, since
@@ -409,7 +409,7 @@ At each nonisolated vertex impose also
 ```math
 r_{i,a}=\left\lfloor b'_i/p^{a-s}\right\rfloor
                       +p^{q_i+s-a} w_i\pmod{p^s},
-                  \qquad s\le a\le q_i+s.                      \tag{7}
+                  \qquad s\le a\le q_i+s.\qquad\text{(7)}
 ```
 
 These unary affine equations hold on all the indicated supports.
@@ -467,7 +467,7 @@ pairs $`(x,x')`$ with $`x'\equiv x\bmod p^{(j-s)_+}`$, then
 
 ```math
 \mu_j(m')-\mu_j(m)=\sum_{x,x'} \lambda(x,x')(x'-x)
-                 \quad\text{in } C_j,                         \tag{8}
+                 \quad\text{in } C_j,\qquad\text{(8)}
 ```
 
 where $`\lambda`$ denotes the coupling. These weighted differences are
@@ -494,7 +494,7 @@ the lower residues $`C_d`$, meaning pushforward on labels. Define
 B_j(m)=
  \sum_{z\in C_d}\widetilde\rho(z)\widehat z+
  \sum_{x\in C_j}m(x)(x-\widehat{x\bmod p^d})
-                        \quad\text{in }C_j .                  \tag{9}
+                        \quad\text{in }C_j .\qquad\text{(9)}
 ```
 
 Here $`\widehat z`$ is any choice of representatives, and the second
@@ -529,7 +529,7 @@ either precision, and also on their weights by pushforward. We need
 
 ```math
 E_j(\rho)\bmod p^{j-1}=A_j(\rho),\qquad
- A_j(\rho)=E_{j-1}(\pi\rho)+D_j(\rho),                       \tag{10}
+ A_j(\rho)=E_{j-1}(\pi\rho)+D_j(\rho),\qquad\text{(10)}
 ```
 
 where $`D_j=B_{j-1}(\pi m)-\pi B_j(m)`$. In $`C_{j-1}`$ one has
@@ -539,7 +539,7 @@ D_j(\rho)=
  \sum_{z\in C_{d-1}}
  \left(\widetilde{\pi\rho}(z)-
           \sum_{y\in C_d:\,\pi y=z}\widetilde\rho(y)\right)\widehat z.
-                                                                    \tag{11}
+\qquad\text{(11)}
 ```
 
 Indeed subtract (9) in the two precisions. The difference between
@@ -555,7 +555,7 @@ We maintain a stronger property. If an affine stabilizer of $`\rho`$
 on $`C_d`$ has linear part $`u`$ with $`k=v_p(u-1)<d`$, then
 
 ```math
-E_j(\rho)\in p^{N-k} C_j .             \tag{12}
+E_j(\rho)\in p^{N-k} C_j .\qquad\text{(12)}
 ```
 
 For $`j\le h`$ this is immediate. We now give the inductive choices.
@@ -863,7 +863,7 @@ the binary rows
 a_l=X,\qquad b_l=B_l,\qquad
  a_0-p^k b_0=Z\pmod{p^{s+k}},\\
  a_1+p^{2k} b_1=(1+p^k)X\pmod{p^{s+2k}}.
-\end{gathered} \tag{13}
+\end{gathered}\qquad\text{(13)}
 ```
 
 These are separate subgroup constraints. One can use an equality

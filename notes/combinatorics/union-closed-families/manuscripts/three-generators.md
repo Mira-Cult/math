@@ -66,7 +66,7 @@ For later use, let $`C`$ be a minimal class at $`S`$, choose a representative
 $`a\in C`$, and consider the following two collections of absent triples
 as $`F`$ ranges over the inactive edges through $`a`$.
 ```math
-(S,a,F),\qquad (S\setminus\{a\},a,F). \tag{1}
+(S,a,F),\qquad (S\setminus\{a\},a,F).\qquad\text{(1)}
 ```
 We use the second collection only when $`C=\{a\}`$. All these collections
 are disjoint across states $`S`$ and classes $`C`$. The output identifies
@@ -255,7 +255,7 @@ Combining weights of points with the same edge, take $`c_E\ge0`$ such
 that $`\sum_{E\ni u} c_E=d>0`$ at every vertex. We claim
 ```math
 \sum_{E\in\mathcal H}|E|c_E\Pr(E\subseteq S)
-      \le \tfrac12\sum_{E\in\mathcal H}|E|c_E. \tag{2}
+      \le \tfrac12\sum_{E\in\mathcal H}|E|c_E.\qquad\text{(2)}
 ```
 Use mass $`c_E`$ on $`(u,E)`$.
 
@@ -302,7 +302,7 @@ d_u\ge3,\qquad
 We prove
 ```math
 \sum_{u\in V}\frac1{d_u-1}\sum_{E\ni u}\Pr(E\subseteq S)
-       \le \tfrac12\sum_{u\in V}\frac{d_u}{d_u-1}. \tag{3}
+       \le \tfrac12\sum_{u\in V}\frac{d_u}{d_u-1}.\qquad\text{(3)}
 ```
 
 Use incidence mass $`b_u=1/(d_u-1)`$. Fix $`S`$ and a minimal class $`C`$
@@ -316,9 +316,9 @@ collection in (1) has mass $`(d_a-k)b_a`$.
   above it. Otherwise two distinct edges would share three vertices.
   Give both collections to $`u`$. Since $`2k\le\min(d_a,d_u)`$, their
   combined mass is
-  ```math
-  \frac{2(d_a-k)}{d_a-1}\ge \frac{2k}{2k-1}\ge 1+b_u .
-  ```
+```math
+\frac{2(d_a-k)}{d_a-1}\ge \frac{2k}{2k-1}\ge 1+b_u .
+```
 
 For $`u`$ in a minimal class, $`D_S(u)`$ is that class and is contained
 in every active edge through $`u`$. Send each present triple directly

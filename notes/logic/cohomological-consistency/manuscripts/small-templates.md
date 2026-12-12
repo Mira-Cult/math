@@ -124,7 +124,7 @@ All these choices on compatible labels respect the arrow equalities.
 Impose the following equation
 
 ```math
-\sum_{\lambda\in F}L_b(a+\lambda b)+L_b(b)=0                  \tag{1}
+\sum_{\lambda\in F}L_b(a+\lambda b)+L_b(b)=0\qquad\text{(1)}
 ```
 
 for all $`a,b:D\to F`$. To implement it using arity three and four
@@ -153,7 +153,7 @@ projections. For those $`j`$ impose
 ```math
 U'_j= U_j+
  \binom{L_{a_j}(a_j)}{L_{b_j}(a_j)},\qquad
- U_{j+1}=S U'_j,\qquad U_{p+1}=cU_0.                            \tag{2}
+ U_{j+1}=S U'_j,\qquad U_{p+1}=cU_0.\qquad\text{(2)}
 ```
 
 The last equation is imposed once at the end. Use a ternary
@@ -218,7 +218,7 @@ other scalars. Thus only the constant term contributes and we have
 
 ```math
 \sum_{j=1}^p D(e_1,\dots,\widehat e_j,\dots,e_p;e_j)
-   =(p-1)!\prod_i t(e_i),                                       \tag{3}
+   =(p-1)!\prod_i t(e_i),\qquad\text{(3)}
 ```
 
 where

@@ -36,10 +36,10 @@ with $`0\le t\le n`$.
 * In the first test, retain any $`s\le t`$ coordinates. Write a word
   as $`(x,z)`$ with $`x`$ on the retained coordinates. For every
   nonnegative vector $`u`$ on the remaining words require
-  ```math
-        \left[\sum_{z,w} u(z)X_{(x,z),(y,w)}u(w)\right]_{x,y}
-                  \quad\text{completely positive}.
-  ```
+```math
+\left[\sum_{z,w} u(z)X_{(x,z),(y,w)}u(w)\right]_{x,y}
+          \quad\text{completely positive}.
+```
   Denote the optimum by $`P_t(G,n)`$.
 * In the second test allow a separate vector $`u_x\ge0`$
   for each retained word, using $`u_x(z)u_y(w)`$ in the display.
@@ -83,7 +83,7 @@ and $`0\le t\le n`$,
     P^a_t(G,n)&\ge K^{-(t+1)}
       \left(\sum_{i=0}^t\binom ni q^i\right)^{-2k}\lambda^n .
  \end{aligned}
-\tag{1}
+\qquad\text{(1)}
 ```
 In particular $`\vartheta'(G^n)\ge K^{-1}\lambda^n`$, and
 for $`t=o(n)`$ even the third test has exponential rate
@@ -109,7 +109,7 @@ with $`a>0`$ and $`B`$ of unit diagonal. If
 ```math
        \lambda\sum_{i\in S}a_i^2<1
                 \quad\text{for every } S\text{ with } B[S]=I,
-                                                                    \tag{2}
+\qquad\text{(2)}
 ```
 then $`P_{\lfloor\delta n\rfloor}(G,n)=\lambda^n`$
 for some $`\delta>0`$ and all sufficiently large $`n`$.
@@ -177,7 +177,7 @@ Here absolute values are entrywise. For
 $`T(x)=(1-x)I+xR`$, when $`\kappa>\lambda`$ we have, uniformly
 for $`x\in[0,1]`$ and all nonnegative vectors $`v`$,
 ```math
-       v^\top(C+W)v\ge\eta\sum_i g(i)v_i (T(x)v)_i               \tag{3}
+       v^\top(C+W)v\ge\eta\sum_i g(i)v_i (T(x)v)_i\qquad\text{(3)}
 ```
 for some $`\eta>0`$. Indeed if the left side vanishes on a
 nonnegative unit vector, its support is a clique $`S`$, and
@@ -276,7 +276,7 @@ $`\Phi_j`$ and $`\Psi_j`$ have ratio one.
 Choose $`0<\rho\le1`$. Put
 ```math
       r_0=1/2,\qquad r_j=\rho r_{j-1}/(1+c_j^{-1})\quad(j\ge1),
-      \qquad M=F_0+\sum_{j=1}^k r_j F_j .                       \tag{4}
+      \qquad M=F_0+\sum_{j=1}^k r_j F_j .\qquad\text{(4)}
 ```
 This has unit diagonal. Since $`\Phi_j\succeq T_{j+1}`$, the
 positive semidefinite contributions telescope to give
@@ -302,7 +302,7 @@ Use the scalar one for a zero-fold tensor power.
 For $`1\le j\le k`$, positive semidefinite order and
 $`\Psi_{j-1}\ge|\Phi_{j-1}|`$ entrywise give
 ```math
-                 b_j(u)\le A_{j-1}(u)\le D_{j-1}(u).             \tag{5}
+                 b_j(u)\le A_{j-1}(u)\le D_{j-1}(u).\qquad\text{(5)}
 ```
 
 When $`\kappa>\lambda`$, for all sufficiently small fixed
@@ -310,7 +310,7 @@ $`\delta>0`$ and $`t\le\delta n`$, there is a fixed
 $`\gamma>0`$ with
 ```math
             b_j(u)\le e^{-\gamma n}
-                       \max\{D_{j-1}(u),D_j(u)\}.               \tag{6}
+                       \max\{D_{j-1}(u),D_j(u)\}.\qquad\text{(6)}
 ```
 Let $`P,Q`$ be the quadratic forms on $`u`$ of the sums over
 all $`m`$ replacements of one factor of $`T_j^{[m]}`$ by
@@ -345,7 +345,7 @@ Define $`d(u)=\max_{0\le i\le k}r_iD_i(u)>0`$.
 In both applications we have
 ```math
              r_j(1+c_j^{-1}) b_j(u)\le\varepsilon d(u)
-                      \qquad(1\le j\le k).                     \tag{7}
+                      \qquad(1\le j\le k).\qquad\text{(7)}
 ```
 For (1) take $`\varepsilon=\rho`$ by (5).
 For the clique cover gap take $`\rho=1`$ and
@@ -362,7 +362,7 @@ $`\ell_i\ge0`$, and $`U-N`$ is nonnegative off the diagonal.
 Then
 ```math
                     U-N+\xi\left(\sum_i\ell_i\right)I
-                    \quad\text{is completely positive}.        \tag{8}
+                    \quad\text{is completely positive}.\qquad\text{(8)}
 ```
 Indeed test against a copositive matrix $`Q`$, assumed to have
 strictly positive diagonal by adding arbitrarily small multiples
@@ -419,7 +419,7 @@ subtractions, and then on each row's groups, gives
 We claim that
 ```math
                     U_0-\frac{\sigma^t}{D} I
-                     \quad\text{is completely positive}.       \tag{9}
+                     \quad\text{is completely positive}.\qquad\text{(9)}
 ```
 Fix one group $`u`$ in row $`i`$, with certificate on
 $`s\le t`$ coordinates, and take a maximizing index in
@@ -445,7 +445,7 @@ Apply (8) to $`U=U_0-\sigma^t I/D`$, with
 $`\xi=k\varepsilon`$. This proves complete positivity of
 $`AMA^\top`$ whenever
 ```math
-                          k\varepsilon D^2\le\sigma^t.           \tag{10}
+                          k\varepsilon D^2\le\sigma^t.\qquad\text{(10)}
 ```
 For (1) take $`\rho=\sigma^t/(k D_{\max}^2)`$ using the
 respective bounds $`D_{\max}`$ for the two tests. Since
@@ -481,7 +481,7 @@ The sum of entries only increases, since $`Y^{[l-s]}\succeq
 J^{[l-s]}`$. Thus the initial sum of entries is at most
 ```math
                 \lambda^{l-s}\alpha(H^s)
-                      \quad\text{times its trace}.              \tag{11}
+                      \quad\text{times its trace}.\qquad\text{(11)}
 ```
 
 To transfer this to $`G`$, first consider words with at least
@@ -620,7 +620,7 @@ of $`G[V']`$ is strictly larger than $`\lambda`$. Then there
 are $`c,\delta>0`$ such that, for all sufficiently large $`n`$,
 ```math
             P^a_{\lfloor\delta n\rfloor}(G,n)
-                        \ge (1-e^{-c n})\lambda^n.               \tag{12}
+                        \ge (1-e^{-c n})\lambda^n.\qquad\text{(12)}
 ```
 The same argument as before works on $`V'`$, using its own
 $`p,g,\beta,\mathcal A_n`$. Here choose $`W`$ strictly positive

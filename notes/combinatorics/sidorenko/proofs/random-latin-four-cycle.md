@@ -22,7 +22,7 @@ tables of arbitrary finite groups.
 
 ```math
 t(H,W)\ge t(C_4,W)^5+(2-d^{-4}-o(1))Z .
-    \tag{1}
+\qquad\text{(1)}
 ```
 
   For example this applies to $`p=n^{-\alpha+o(1)}`$ at every
@@ -33,7 +33,7 @@ t(H,W)\ge t(C_4,W)^5+(2-d^{-4}-o(1))Z .
 ```math
 t(H,W)\ge1+(5-o(1))(t(C_4,W)-1),\qquad
     t(H,W)\ge1+(10-o(1))(1-p)^2 z .
-    \tag{2}
+\qquad\text{(2)}
 ```
 
 All asymptotic probability statements refer to the random color
@@ -52,7 +52,7 @@ that, with $`a=(2+\tau)(1-p)^2`$,
  t(C_4,W)&=1+az+O_{\mathbb P}(z/\sqrt d),\\
  t(H,W)&\ge1+5az+(2-d^{-4})Z-O_{\mathbb P}(z/\sqrt d).
  \end{aligned}
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Here $`O_{\mathbb P}(b)`$ denotes a random error bounded in
@@ -126,7 +126,7 @@ Thus, by also counting the expected number of equal edge pairs,
 P_2=s(2+\tau)/n+O(n^{-2}),\quad
  P_1+2P_2=\binom e2/n+O(n^{-2}),\quad
  P_0+P_1+P_2=1+O(n^{-2}).
- \tag{4}
+\qquad\text{(4)}
 ```
 
 ## The three contributions
@@ -138,7 +138,7 @@ For fixed $`k\le 30`$ let
 ```math
 a_k=\frac{(d)_k}{(n)_k}
    =p^k\left(1-\binom k2(1/d-1/n)+O(d^{-2})\right),
- \tag{5}
+\qquad\text{(5)}
 ```
 
 with falling factorials. This is the probability that $`k`$
@@ -148,7 +148,7 @@ specified distinct colors are all selected. By (4) and (5),
 \mathbb E_A\sum_{j=0}^2 X_j
  =p^{-e}\sum_{j=0}^2 P_j a_{e-j}
  =1+saz+O(z/d).
- \tag{6}
+\qquad\text{(6)}
 ```
 
 In detail, $`P_0+p^{-1}P_1+p^{-2}P_2`$ equals

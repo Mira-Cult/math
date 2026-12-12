@@ -214,7 +214,7 @@ is dominated by $`2/c_0`$ times the original law of one split, by summing the
 rejection probabilities. In particular for two independent rounds at the same
 parent,
 ```math
- \mathbb E\sum_i\Phi_i\le10^{-6}\Phi+O(m^{-0.065}),\tag{1}
+ \mathbb E\sum_i\Phi_i\le10^{-6}\Phi+O(m^{-0.065}),\qquad\text{(1)}
 ```
 where the sum ranges over all six children, using zero for missing splits. This
 follows from the bounds on $`\mathbb E\Phi'_{\rm dir}`$ in each direction, since
@@ -274,11 +274,11 @@ For a sufficiently large fixed $`A_0\ge L^2`$ we prove by induction on lengths
 that on admissible intervals with feasible endpoints,
 ```math
  \Pr(\mathrm{failure})\le\Phi+m^{-2d},\qquad
- \mathbb E D^2\le A_0(\Phi+m^{-d}).\tag{2}
+ \mathbb E D^2\le A_0(\Phi+m^{-d}).\qquad\text{(2)}
 ```
 We include the auxiliary estimate
 ```math
- \Pr(D>0)\le m^{-d/2}\qquad\text{if }\Phi\le m^{-d}.\tag{3}
+ \Pr(D>0)\le m^{-d/2}\qquad\text{if }\Phi\le m^{-d}.\qquad\text{(3)}
 ```
 Fix $`A_0`$ before choosing $`m_0`$ sufficiently large. For $`\Phi>1`$ the assertions
 are trivial. For table calls with $`\Phi\le1`$, the walk estimates ensure

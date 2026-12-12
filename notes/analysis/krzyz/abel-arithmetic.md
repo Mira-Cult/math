@@ -14,7 +14,7 @@ For $`t\ge R`$, write $`\xi(t)\in(0,\pi/2]`$ for the *other* real inverse
 and $`s(t)=\sin \xi(t)`$. Then
 ```math
  J(b)=\int_R^b\frac{s(t)-p(t)}{(t+4)\sqrt{b-t}}\,dt>0
- \qquad(b>R).                                                    \tag{1}
+ \qquad(b>R).\qquad\text{(1)}
 ```
 
 ## Elementary estimates

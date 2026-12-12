@@ -280,7 +280,7 @@ basis, by triangularity on every digit. Thus each coefficient
 costs at most
 
 ```math
-d+(1+r/p)b/\lambda .              \tag{1}
+d+(1+r/p)b/\lambda .\qquad\text{(1)}
 ```
 
 The same description holds for coefficients of $`X^{1-p}`$
@@ -354,7 +354,7 @@ Put $`f_i(z)=f(e_i z)`$. Use $`q_0(t)=(t^p-t)/p`$ on $`O`$ and write
 
 ```math
 f_i\big((\Psi T-T^p)/p\big)
-       =\frac{f_i(\Psi T)^p-f_i(T^p)}p-q_0(f_i(\Psi T)).      \tag{2}
+       =\frac{f_i(\Psi T)^p-f_i(T^p)}p-q_0(f_i(\Psi T)).\qquad\text{(2)}
 ```
 
 The displayed fraction is an integral homogeneous polynomial
@@ -375,7 +375,7 @@ $`P=f_i(\Psi X)`$. This is zero modulo $`p`$ on $`S`$. We claim that
 modulo $`p^2`$ it is a marker polynomial of ordinary weight at most
 
 ```math
-b=D/p+2q .                          \tag{3}
+b=D/p+2q .\qquad\text{(3)}
 ```
 
 Indeed expand $`e_i`$ as a combination of point masses in $`E`$.

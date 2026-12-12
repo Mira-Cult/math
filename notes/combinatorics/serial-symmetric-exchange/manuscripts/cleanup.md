@@ -18,7 +18,7 @@ $`k`$. Recall that for every $`R'\subseteq S`$ and every partition
 $`V=V_P+V_Q`$,
 ```math
  r_{N_P/(U+(S-R'))}(V_P)+r_{N_Q/(U+(S-R'))}(V_Q)
- \ \ge\ |R'|-t-p-1 . \tag{1}
+ \ \ge\ |R'|-t-p-1 .\qquad\text{(1)}
 ```
 This is the [projected rank bound](pending.md#the-two-projections).
 We use it after selecting several small column sets. The first selections
@@ -261,7 +261,7 @@ where $`Z_P=Y_i+F_Q`$ and $`Z_Q=Y_i+F_P`$ have size at most $`2d+k`$,
 ```math
  c\in\mathrm{cl}_{N_P}(U+(S-R_0)+Z_P)
  \quad\text{or}\quad
- c\in\mathrm{cl}_{N_Q}(U+(S-R_0)+Z_Q). \tag{2}
+ c\in\mathrm{cl}_{N_Q}(U+(S-R_0)+Z_Q).\qquad\text{(2)}
 ```
 Both hold if $`c\in Y_i`$. For a current type $`P`$ column, if $`D'_c`$
 misses $`R_0`$ then $`c`$ is a loop of $`N_P^i/(S_i-R_0)`$ by the support

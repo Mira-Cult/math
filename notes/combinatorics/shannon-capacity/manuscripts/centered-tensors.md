@@ -34,7 +34,7 @@ Then
  H_K(G)\le
   \left(1+\frac{2\log(2/(1-t/m))}{1-t/m}\right)
   \mathrm{GR}(T).
- \tag{1}
+\qquad\text{(1)}
 ```
 In particular $`t/m\le1/2`$ gives the absolute upper factor $`1+4\log4`$.
 
@@ -56,7 +56,7 @@ occur among the input legs. This gives on $`W`$
 ```math
     L(y)y^{[m]}=0,\qquad
     L_{iz}(y)=0\quad(i\not\sim z).
- \tag{2}
+\qquad\text{(2)}
 ```
 The entries of $`L`$ are homogeneous of degree $`t`$ in $`y`$.
 Every variable in column $`z`$ has label adjacent or equal to $`z`$.
@@ -64,7 +64,7 @@ The dependence on $`u`$ remains multiaffine, and
 ```math
   \left(\prod_{j=2}^k \partial_{u_{jz}}\right)L_{zz}
       =T(z,\ldots,z)y_z^t .
- \tag{3}
+\qquad\text{(3)}
 ```
 
 ### Fitting matrices at a generic point
@@ -115,7 +115,7 @@ $`\Gamma\subseteq \mathbb P^{N-1}\times\mathbb P^{N-1}`$
 be the graph over $`Y`$ of the morphism
 $`[y]\mapsto[y^{[m]}]`$. Then
 ```math
-    \deg_{a,d-a}\Gamma=m^{d-a}\deg Y.                       \tag{4}
+    \deg_{a,d-a}\Gamma=m^{d-a}\deg Y.\qquad\text{(4)}
 ```
 Indeed for $`h\ge N(m-1)`$, every monomial of degree $`h+mb`$
 is a product of a degree-$`h`$ monomial and $`b`$ powers $`y_z^m`$.
@@ -142,7 +142,7 @@ polynomial ring over the domain of $`\Gamma'`$. By
 [Theorem 1.11](../references.md#mixed-degrees-and-differentials) we get
 ```math
  \deg_{a,d+r-a}X=\deg_{a,d-a}\Gamma'\le m^{d-a}\deg Y
-       \qquad(0\le a\le d).                               \tag{5}
+       \qquad(0\le a\le d).\qquad\text{(5)}
 ```
 For $`a<r-\ell`$ the left side vanishes because $`d+r-a>N-1`$.
 For $`a>d`$ it vanishes since $`X`$ projects into $`Y`$.
@@ -196,7 +196,7 @@ Write $`w(x)=\prod_i y_{i,x_i}`$. We claim
 ```math
  \mathrm{GR}(T)\ \ge\
  \frac{\sum_{x\in A}w(x)}
-      {(1+4\log4)\,V_{s-1}(2h)V_s(h)}.                       \tag{6}
+      {(1+4\log4)\,V_{s-1}(2h)V_s(h)}.\qquad\text{(6)}
 ```
 
 Greedily choose $`S\subseteq A`$ by taking a remaining word of

@@ -24,7 +24,7 @@ only exist on each set of at most $`a`$ columns separately.
 **Theorem.** We can take $`k`$ serial symmetric exchanges from $`S_0`$
 if
 ```math
- s\ge a q\eta^{-d-1}.                                        \tag{1}
+ s\ge a q\eta^{-d-1}.\qquad\text{(1)}
 ```
 The algorithm is deterministic and polynomial with just the original
 independence oracle. It needs neither the auxiliary elements nor the
@@ -46,7 +46,7 @@ The search sometimes starts over from the original pair on a
 smaller $`S`$. The following rule for a label $`e`$ will specify when.
 Call it a restart if
 ```math
- |G(e)|>\eta m,\qquad |R-G(e)|>\eta m.                     \tag{2}
+ |G(e)|>\eta m,\qquad |R-G(e)|>\eta m.\qquad\text{(2)}
 ```
 In that case take $`S=R-G(e)`$ for the next run. Keep a single list
 $`B'`$ throughout the search, recording all columns pivoted in any run,

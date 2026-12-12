@@ -34,7 +34,7 @@ value for a general spectral point.
 
 **Theorem.** For every spectral point $`f`$,
 ```math
-                     f(J_r(G))\le B_r(f(G)).                     \tag{1}
+                     f(J_r(G))\le B_r(f(G)).\qquad\text{(1)}
 ```
 For every field, the fractional Haemers bound has equality
 in (1) for every nonempty graph and every number of layers.
@@ -53,7 +53,7 @@ and the edgeless graph $`I_7`$,
              &=1/7,\quad
        \lim_{r\to\infty}\big(h(J_r(I_7))-7\big)^{1/r}=1/6 .
  \end{aligned}
-\tag{2}
+\qquad\text{(2)}
 ```
 In fact the equalities on the input and the strict comparison
 for every $`r\ge2`$ hold throughout an infinite-dimensional
@@ -69,13 +69,13 @@ is a compact, convex, downward closed set $`A_f(Y)`$ of
 nonnegative vectors on $`V(Y)`$ with
 ```math
              F_f(Y,P)=H(P)+\max_{v\in A_f(Y)}
-                                  \sum_a P(a)\log_2 v_a .       \tag{3}
+                                  \sum_a P(a)\log_2 v_a .\qquad\text{(3)}
 ```
 In Vrana's notation take $`A_f(Y)=C_f(Y)^*`$. Omit terms
 of probability zero. Maximizing first over $`P`$ gives
 ```math
  \max_{v\in A_f(Y)} v\cdot w
-         =\max_P 2^{F_f(Y,P)}\prod_a w_a^{P(a)}                 \tag{4}
+         =\max_P 2^{F_f(Y,P)}\prod_a w_a^{P(a)}\qquad\text{(4)}
 ```
 for nonnegative weights $`w`$, with $`0^0=1`$. This is just
 the entropy maximization formula for $`\sum_a v_aw_a`$.
@@ -96,7 +96,7 @@ the resulting $`h`$ is a spectral point by Vrana's Theorems
 1.1 and 1.2. By (3),
 ```math
      h(Y)=\max_{v^i\in A_{f_i}(Y)}\sum_{a\in V(Y)}
-                                   \prod_i (v^i_a)^{\lambda_i}.  \tag{5}
+                                   \prod_i (v^i_a)^{\lambda_i}.\qquad\text{(5)}
 ```
 Here we use finitely many positive coefficients summing to one.
 The identity follows by maximizing first over $`P`$ as in (4).
@@ -108,7 +108,7 @@ on level $`j`$. Write $`t=f(G)`$. For $`-1\le i\le r-1`$,
 ```math
        \frac1t\sum_{j=0}^i x_j+
                     \sum_{\substack{j=i+2,i+4,\ldots\\j\le r}}
-                       x_j\le 1 .                                \tag{6}
+                       x_j\le 1 .\qquad\text{(6)}
 ```
 Indeed the prefix through level $`i`$ has spectral value at most
 $`t`$ by forgetting levels. Each indicated remaining level is
@@ -131,7 +131,7 @@ The last two constraints give $`x_{r-1}=t x_r`$ and
 $`\sum_{j<r}x_j=t`$. Thus the unique possible optimal sums are
 ```math
          x_j=\frac{t(t-1)^{r-1-j}}{D_r(t)}
-               \quad (j\lt r),\qquad x_r=\frac1{D_r(t)} .            \tag{7}
+               \quad (j\lt r),\qquad x_r=\frac1{D_r(t)} .\qquad\text{(7)}
 ```
 At $`t=1`$ the last two constraints and equality in the objective
 force $`x_{r-1}=x_r=1`$ and all earlier sums zero, also as in
@@ -152,7 +152,7 @@ bounds the objective in (5) by $`\sum_j x_j`$. Applying Hölder
 to each row of (6) shows that $`x`$ satisfies (6) at $`t=d`$.
 For $`r\ge2`$, if at least two $`t_k`$ differ, then
 ```math
-                          h(J_r(G))\lt B_r(d).                      \tag{8}
+                          h(J_r(G))\lt B_r(d).\qquad\text{(8)}
 ```
 Indeed $`d>1`$. Equality would force every row of (6) tight for
 $`x`$, and thus also for every $`x^k`$. The last row would have
@@ -199,7 +199,7 @@ over the original field by restriction of scalars.
 **Theorem.** For every field, nonempty finite graph $`G`$
 and integer $`r\ge1`$,
 ```math
-              H_{\mathbb F}(J_r(G))=B_r(H_{\mathbb F}(G)).       \tag{9}
+              H_{\mathbb F}(J_r(G))=B_r(H_{\mathbb F}(G)).\qquad\text{(9)}
 ```
 This proves the conjectured formula in
 [Csonka, §1, p. 6](https://arxiv.org/pdf/2507.09811v2#page=6).
@@ -218,7 +218,7 @@ through a space $`L`$ of dimension $`\ell`$, with block size $`m`$,
 so $`B_i A_i=I_m`$. We will construct a representation of $`G`$
 of ratio at most
 ```math
-                      \frac{R}{d}-\frac1{D_r(\ell/m)} .         \tag{10}
+                      \frac{R}{d}-\frac1{D_r(\ell/m)} .\qquad\text{(10)}
 ```
 Letting $`\ell/m`$ tend to $`H_{\mathbb F}(G)`$ and taking the
 infimum over $`R/d`$ proves (9).
@@ -322,7 +322,7 @@ Consider a clique with letter sets $`S_j`$ in its nonapex
 levels and put $`y_j=|S_j|/b`$, $`a_j=\omega(G[S_j])/b`$.
 Then $`y_0=a_0`$. For $`1\le j<r`$,
 ```math
-                      y_j-a_j\le u(1-a_{j-1}) .                  \tag{11}
+                      y_j-a_j\le u(1-a_{j-1}) .\qquad\text{(11)}
 ```
 To see this take a maximum clique $`C`$ of $`G[S_{j-1}]`$
 and put $`U=S_j\setminus C`$.
@@ -346,7 +346,7 @@ dual solution for the fractional clique cover, as required.
 We prove the explicit estimates, for $`r\ge2`$,
 ```math
        \frac1{D_r(8)}
-       \le h(J_r(X))-7 \le \frac3{D_r(8)}.                       \tag{12}
+       \le h(J_r(X))-7 \le \frac3{D_r(8)}.\qquad\text{(12)}
 ```
 They imply both limits in (2), since $`h(J_r(I_7))-7=1/D_r(7)`$.
 
@@ -402,7 +402,7 @@ last nonapex level write $`v=v_{r-1}, w=w_{r-1}`$ and use
 since $`\lambda<1/2`$ by $`\sqrt{48}<7`$. Altogether the
 objective minus seven is at most
 ```math
-                    -6\lambda s-6bq+(13/6)b w .                \tag{13}
+                    -6\lambda s-6bq+(13/6)b w .\qquad\text{(13)}
 ```
 
 To bound $`w`$, denote by $`e_i\ge0`$ the slack in (6)
@@ -454,7 +454,7 @@ intersection has size $`p-1`$. These graphs are vertex-transitive.
 For fixed $`p`$ we have
 ```math
  \lim_{n\to\infty}\frac{\log h_\eta(Y_{p,n})}{\log n}
-                         =(2-\eta_p)(p-1).                      \tag{14}
+                         =(2-\eta_p)(p-1).\qquad\text{(14)}
 ```
 
 Indeed $`H_p(Y_{p,n})`$ grows as $`n^{p-1}`$ up to constants.
@@ -493,7 +493,7 @@ complex subspaces as real subspaces of twice the dimension.
 
 **Corollary.** For every nonempty $`G`$ and $`r\ge1`$,
 ```math
-                       P(J_r(G))=B_r(P(G)).                      \tag{15}
+                       P(J_r(G))=B_r(P(G)).\qquad\text{(15)}
 ```
 
 Repeat the lower-bound proof of (9), taking both representations
@@ -575,10 +575,10 @@ Then $`N_f(Y,w)\le1`$ if and only if
 * $`w_i\le1`$ on all layers and $`w_i+w_j\le1`$ on all edges,
 * there are numbers $`0\le p_i\le w_i`$, zero on $`S`$
   and equal to $`w_i`$ on $`A`$, with
-  ```math
-       T w_i\le 1+(T-1)p_i-\max_{j\sim i}p_j
-                                  \quad(i\in S\cup U).           \tag{16}
-  ```
+```math
+T w_i\le 1+(T-1)p_i-\max_{j\sim i}p_j
+                           \quad(i\in S\cup U).\qquad\text{(16)}
+```
 
 The empty maximum is zero. Expanding each maximum gives linear
 inequalities, so scaling gives a linear program for the weighted
@@ -601,7 +601,7 @@ walk $`i_0,\ldots,i_k`$ starting in $`S`$ and continuing in
 $`U`$, take an optional apex $`a`$ adjacent to $`i_k`$, putting
 $`w_a=0`$ if omitted. Then
 ```math
-            \sum_{j=0}^k u^{k-j}(T w_{i_j}-1)+w_a\le0.          \tag{17}
+            \sum_{j=0}^k u^{k-j}(T w_{i_j}-1)+w_a\le0.\qquad\text{(17)}
 ```
 Indeed give $`J_{k+1}(G)`$ these weights in order. Mapping
 the levels to the vertices of the walk preserves separation,

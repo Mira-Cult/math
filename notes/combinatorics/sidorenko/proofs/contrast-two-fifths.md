@@ -43,7 +43,7 @@ In particular $`r^8\le z`$. We retain both estimates in (A3),
 ```math
 d=\pi(D)\le7\delta\epsilon^2,\qquad
  \int_E ab\,d\pi\le18\epsilon^8/\delta .
- \tag{1}
+\qquad\text{(1)}
 ```
 
 ## An operator bound with one rung in E
@@ -55,7 +55,7 @@ by the operator being used. We claim that on the rung law,
 \|B M_{1_E}\|_{\rm op}
  \le \sqrt{C(1+10/\delta)}\,\epsilon^2
  \le 101\epsilon^{6/5}=:p .
- \tag{2}
+\qquad\text{(2)}
 ```
 
 The block with output in $`E`$ obeys the same bound by taking
@@ -78,7 +78,7 @@ Let $`F=U1_E`$. The self-adjoint operator $`Q M_F Q`$ satisfies
 
 ```math
 \|Q M_F Q\|_{\rm op}\le\|A_X M_F A_Y\|_{\rm op}.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Indeed the two operators have the same nonzero eigenvalues.
@@ -134,7 +134,7 @@ Now $`\sqrt C\,\epsilon=\sqrt z\,r`$, so these terms cost at most
 
 ```math
 50(21/10)^2\left(14\delta+2\sqrt{7\delta}+4\sqrt z\,r\right)^2 x .
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Put
@@ -198,7 +198,7 @@ divided by $`x`$ is at most
 ```math
 2020\alpha\beta^3+80 z r^2+5555\beta^4r^2
  +512\sqrt{7/1000}\,z r .
- \tag{5}
+\qquad\text{(5)}
 ```
 
 Since $`r\le z^{1/8}`$, the bound (4) is $`O(zx)`$ and

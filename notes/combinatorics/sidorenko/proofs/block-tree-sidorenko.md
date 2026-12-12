@@ -13,7 +13,7 @@ R_j=N(j)\cap U,\quad B_j=N(j)\cap Z,\quad
 connected, and
 
 ```math
-\sum_{j:\,R_j=U} b_j\ge k.                   \tag{1}
+\sum_{j:\,R_j=U} b_j\ge k.\qquad\text{(1)}
 ```
 
 Then $`H`$ is Sidorenko.
@@ -67,7 +67,7 @@ Under the tree hypothesis alone we claim
 
 ```math
 L(x_U)\ge
-   \left[\int\prod_{j\in J} h_j(x)^{b_j/k}\,d\mu(x)\right]^k .    \tag{2}
+   \left[\int\prod_{j\in J} h_j(x)^{b_j/k}\,d\mu(x)\right]^k .\qquad\text{(2)}
 ```
 
 Indeed let $`\lambda`$ be a probability law on $`X`$ with density
@@ -111,7 +111,7 @@ the integrand in $`L`$ by $`P`$. The factors $`W`$ cancel and give
         +\sum_j b_j\int\log h_j\,d\lambda
         +\sum_{ii'\in E(T)}\mathbb E_P\log p_{ii'}\\
  &\ge -k\int f\log f\,d\mu+\sum_j b_j\int\log h_j\,d\lambda .
- \end{aligned}                                                    \tag{3}
+ \end{aligned}\qquad\text{(3)}
 ```
 
 The last terms discarded are nonnegative since $`p_{ii'}`$ are
@@ -135,7 +135,7 @@ and $`\log D_{R_j}`$ has expectation $`d_{r_j}`$. We obtain
 ```math
 \log t \ \ge\
  \sum_{j\in J}\left(d_{r_j}+b_j(d_{r_j+1}-d_{r_j})\right)
-                         -d_u-k(d_{u+1}-d_u).                   \tag{4}
+                         -d_u-k(d_{u+1}-d_u).\qquad\text{(4)}
 ```
 
 All terms in the sum are nonnegative. Those with $`R_j=U`$ alone

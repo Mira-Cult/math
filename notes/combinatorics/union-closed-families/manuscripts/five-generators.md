@@ -27,7 +27,7 @@ empty set. The correspondence between complements of generator unions and
 admissible sets takes absence of $`p`$ to containment of $`E_p`$ in a random
 admissible $`S`$, with antitone law. Suppose for contradiction that
 ```math
-\Pr(E_p\subseteq S)>1/2\qquad\text{for every p}. \tag{1}
+\Pr(E_p\subseteq S)>1/2\qquad\text{for every p}.\qquad\text{(1)}
 ```
 Split the antitone law into a probability mixture of uniform laws on nonempty
 downsets of admissible sets, by its upper level sets. Include the chosen downset
@@ -74,7 +74,7 @@ X=S\cap A,\qquad Y=S\cap L,\qquad
 ```
 We have
 ```math
-m_i>.49995,\qquad 2m_i-\Pr(i\in A)>\ell_i . \tag{2}
+m_i>.49995,\qquad 2m_i-\Pr(i\in A)>\ell_i .\qquad\text{(2)}
 ```
 Indeed $`m_i=(1-\theta)\mathbb E Z_i(1-v_i)\ge
 (1-\theta)\mathbb E Z_iD_i`$. Also
@@ -86,7 +86,7 @@ of $`A\cup B`$ lies in some edge contained in $`S\setminus\{i\}`$.
 Write $`u_i`$ for the probability that $`i\in X`$ and its deletion is not
 good. Then
 ```math
-\sum_i u_i \le .00041\sum_i\ell_i. \tag{3}
+\sum_i u_i \le .00041\sum_i\ell_i.\qquad\text{(3)}
 ```
 Indeed if a present vertex $`j`$ prevents deletion of another vertex $`i`$,
 all its active edges (edges contained in $`S`$) contain $`i`$. Hence
@@ -113,7 +113,7 @@ f_i=\mathbb E f_i(W,X),\qquad F_i=f_i+16u_i.
 For $`i\in x`$ and any $`t>0`$, we have
 ```math
 f_i(W,x)\ge g_i(W,x)(\log_2 t+b)
-       -bt\frac{|\Omega_{x\setminus\{i\}}|}{|\Omega_x|}. \tag{4}
+       -bt\frac{|\Omega_{x\setminus\{i\}}|}{|\Omega_x|}.\qquad\text{(4)}
 ```
 Indeed, on good deletion the output lies in $`\Omega_{x\setminus\{i\}}`$. The union
 is admissible and below $`S`$, and all other bits in $`A\cup B`$ are unchanged. Given
@@ -130,7 +130,7 @@ For $`0<t\le 2^{14}`$ the factor $`\log_2 t+b`$ is at most 16. Thus on averaging
 over $`W`$ and $`x`$ with $`i\in x`$, we may replace $`g`$ by one if we use $`F_i`$ on the
 left. Taking $`t=1`$ gives
 ```math
-F_i\ge b(2m_i-\Pr(i\in A))>1.4\ell_i. \tag{5}
+F_i\ge b(2m_i-\Pr(i\in A))>1.4\ell_i.\qquad\text{(5)}
 ```
 Here the ratio term after multiplying by the mass of $`x`$ gives the mass of
 $`x\setminus\{i\}`$, and including ratios' target fibers not reached from a
@@ -148,7 +148,7 @@ The projection $`\pi_i(Y)`$ determines every indicator for an edge avoiding $`i`
 Thus the chain rule gives
 ```math
 f_i(W,x)\le \sum_{e\ni i} v_e\quad(i\in x),\qquad
- \sum_i f_i(W,x)\le 4H(Y\mid W,X=x), \tag{6}
+ \sum_i f_i(W,x)\le 4H(Y\mid W,X=x),\qquad\text{(6)}
 ```
 since each edge under consideration meets $`L`$.
 
@@ -156,7 +156,7 @@ We may split the nonnegative amount $`v_e`$ among vertices $`c\in e\cap L`$ so t
 their totals $`h_c(W,x)`$, extended by zeros outside $`L`$, satisfy
 ```math
 \sum_{c\in J}h_c(W,x)\le H(Y\cap J\mid W,X=x)
-       \quad\text{for every }J\subseteq L. \tag{7}
+       \quad\text{for every }J\subseteq L.\qquad\text{(7)}
 ```
 Here is a separation proof. The possible totals of arbitrary nonnegative splits
 form a compact convex set. So do the nonnegative vectors satisfying (7). If these
@@ -181,7 +181,7 @@ Set $`h_i=\mathbb E h_i(W,X)`$. We have $`0\le h_i\le\ell_i`$, because pinned bi
 have zero entropy. Summing (6) yields $`\sum_i f_i\le4\sum_i h_i`$. From (3) and
 (5) we get
 ```math
-4\sum_i h_i>(1.4-.00656)\sum_i\ell_i. \tag{8}
+4\sum_i h_i>(1.4-.00656)\sum_i\ell_i.\qquad\text{(8)}
 ```
 Define
 ```math
@@ -189,7 +189,7 @@ r_i=\frac{h_i}{F_i+h_i}.
 ```
 By (5), $`0\le r_i<.42`$. We claim
 ```math
-\sum_{i\in e}r_i<.975\qquad\text{for each edge e}. \tag{9}
+\sum_{i\in e}r_i<.975\qquad\text{for each edge e}.\qquad\text{(9)}
 ```
 
 To see why this suffices, multiply the first bound of (6) by $`r_i`$ and sum over
@@ -230,7 +230,7 @@ P(n)=\sum_{i=1}^5\frac{K\cdot.501\cdot w}
 ```
 Averaging over the rounding gives
 ```math
-\mathbb E_n\sum_{i\in I}(a_i F_i-d_i h_i)\le\mathbb E_n P(n). \tag{10}
+\mathbb E_n\sum_{i\in I}(a_i F_i-d_i h_i)\le\mathbb E_n P(n).\qquad\text{(10)}
 ```
 To see this, omit coordinates with $`x_i=0`$. Since $`x_i\le r_i`$, the contribution
 of coordinate $`i`$, taken as zero if $`s_i=0`$, is at most
@@ -256,7 +256,7 @@ R_Q=\sum_{i\in Q}a_i(\log_2 t_{Q,i}+b)
 ```
 Using (4) with $`t=t_{Q,i}`$ gives
 ```math
-\sum_{i\in I}a_i F_i\ge \mathbb E R_Q. \tag{11}
+\sum_{i\in I}a_i F_i\ge \mathbb E R_Q.\qquad\text{(11)}
 ```
 Indeed after averaging over $`x`$ containing $`i`$, the ratio term contributes the
 mass of $`x\setminus\{i\}`$ times the same multiplier. Include any extra such
@@ -269,7 +269,7 @@ C_J\longleftarrow d_i\log_2\frac{1+2^{C_J/d_i}}2 .
 Then
 ```math
 \sum_{i\in I} d_i h_i+\Pr(I\subseteq S)
- \le \mathbb E\left[\sum_{i\in J}d_i+C_J1_{Q=H}\right]. \tag{12}
+ \le \mathbb E\left[\sum_{i\in J}d_i+C_J1_{Q=H}\right].\qquad\text{(12)}
 ```
 Indeed condition on $`W`$ and $`x`$. Order $`J`$ by decreasing $`d_i`$, using the reverse
 order of the replacements. Combining (7) on the prefixes bounds the weighted
@@ -285,7 +285,7 @@ This is exactly the stated recurrence after subtracting the baseline $`d_i`$.
 The elementary finite check in the next section supplies tangents such that
 ```math
 R_Q+\frac{1+\sum_{i\in I}c_i}{2}
- -\sum_{i\in J}d_i-\sum_{i\in Q}c_i-C_J1_{Q=H}\ge 1/1000+P(n) . \tag{13}
+ -\sum_{i\in J}d_i-\sum_{i\in Q}c_i-C_J1_{Q=H}\ge 1/1000+P(n) .\qquad\text{(13)}
 ```
 Combining (11)–(13),
 ```math

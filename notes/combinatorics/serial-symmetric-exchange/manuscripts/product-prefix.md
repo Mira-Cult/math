@@ -45,7 +45,7 @@ At the initial state restrict the rows to any nonempty set $`S`$ of $`s`$
 permitted rows. Write $`F_c,G_c`$ for the initial supports on $`S`$ of
 column $`c`$ in $`P,Q`$, and $`f_c,g_c`$ for their sizes. Suppose
 ```math
- \sum_c f_cg_c\le s^3/K. \tag{1}
+ \sum_c f_cg_c\le s^3/K.\qquad\text{(1)}
 ```
 We show that $`k`$ moves are then possible.
 

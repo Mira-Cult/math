@@ -22,7 +22,7 @@ We will show that, in the notation of (4), for $`\gamma\ge5`$ and
 $`c=\max(\gamma,\min s)`$ using the minimum on the current gap,
 ```math
  \left|\int_c^\infty e^{ib(s)}\frac{ds}{(s-1)^2}\right|
- \le |Z(\sqrt{2c-1})|\le |Z(\sqrt{2\gamma-1})|. \tag{12}
+ \le |Z(\sqrt{2c-1})|\le |Z(\sqrt{2\gamma-1})|.\qquad\text{(12)}
 ```
 For the conjectured maximizers $`b(s)`$ differs from $`Q(t)`$ by a constant,
 so this bound is sharp.
@@ -36,7 +36,7 @@ $`t`$ as variable and put $`\beta=dt/dh_*`$. By strict convexity of $`s`$
 and (10) in [the speed argument](lattice.md#the-speed-bound),
 $`0<\beta\le1`$. We claim that
 ```math
- -\frac{d\beta}{dt}\le\frac{2(1-\beta)}{1+t^2}. \tag{13}
+ -\frac{d\beta}{dt}\le\frac{2(1-\beta)}{1+t^2}.\qquad\text{(13)}
 ```
 First, $`s^{-3/2}\,ds/dy`$ is nondecreasing by (3). Since it equals
 $`\sqrt2\,\beta t/\sqrt{1+t^2}`$, we have
@@ -109,7 +109,7 @@ where $`k\ge0`$ also follows from monotonicity of $`m`$. Put
 ```
 We use the scalar bound
 ```math
- m\ge B(t):=\frac d2+\frac1{t^2-1}\qquad(t\ge3). \tag{14}
+ m\ge B(t):=\frac d2+\frac1{t^2-1}\qquad(t\ge3).\qquad\text{(14)}
 ```
 Its elementary and numerical verification is given below.
 
@@ -121,7 +121,7 @@ $`\phi=b(s)-b(c)`$, so $`d\phi/dq=1/\beta`$ by $`db/dy=s-1`$.
 Write $`q_c=Q(t_c)`$. Differentiating $`e^{i\phi}G`$ and integrating gives
 ```math
  \int_{q_c}^\infty e^{i\phi(q)}f(q)\,dq
- =G(q_c)+i\int_{q_c}^\infty (1/\beta-1)e^{i\phi(q)}G(q)\,dq. \tag{15}
+ =G(q_c)+i\int_{q_c}^\infty (1/\beta-1)e^{i\phi(q)}G(q)\,dq.\qquad\text{(15)}
 ```
 This follows first on compact interior intervals. The lower limit is
 valid by continuity of $`b`$ and local integrability of $`d\phi/dq`$,

@@ -34,7 +34,7 @@ satisfying
 
 ```math
 A\cap Y=\varnothing,\qquad X\subseteq C,\qquad
-                          D\cap C\subseteq A .                \tag{1}
+                          D\cap C\subseteq A .\qquad\text{(1)}
 ```
 
 Test the regular language
@@ -97,7 +97,7 @@ with the following properties.
    or for some $`j\in J`$, $`i\in I`$ and $`z\in D`$ we have
 
 ```math
-f_j(w)\preceq z\preceq f_i(w).         \tag{2}
+f_j(w)\preceq z\preceq f_i(w).\qquad\text{(2)}
 ```
 
 
@@ -136,7 +136,7 @@ gives $`z\in A`$, then monotonicity gives $`f_i(w)\in A`$.
 The regular candidate is
 
 ```math
-L=A'\cup\big(C'\cap\{w:w\in K_{a(w)}\}\big).         \tag{3}
+L=A'\cup\big(C'\cap\{w:w\in K_{a(w)}\}\big).\qquad\text{(3)}
 ```
 
 Requirements 1 and 2 show that it separates $`X,Y`$ as sets.

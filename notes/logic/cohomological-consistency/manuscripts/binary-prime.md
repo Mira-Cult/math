@@ -44,7 +44,7 @@ with $`m(1)=1`$. Require for each row separately that
 
 ```math
 m(F)=0\quad\text{for every }F\in A_t
- \text{ vanishing on the assignments satisfying that row}.       \tag{1}
+ \text{ vanishing on the assignments satisfying that row}.\qquad\text{(1)}
 ```
 
 For example, compatible signed tables of mass one supported on
@@ -217,7 +217,7 @@ Suppose $`v:S\to V`$ has scalar coordinates of degree at most $`b`$
 on $`S`$, and
 
 ```math
-v(u y)=\rho(u)v(y)+f(u)                         \tag{2}
+v(u y)=\rho(u)v(y)+f(u)\qquad\text{(2)}
 ```
 
 where $`\rho`$ is the module action and $`f`$ a cocycle, meaning
@@ -226,7 +226,7 @@ $`a=a(n,p,b,d)`$ with the following property. Suppose a signed
 measure $`\mu`$ of mass one on $`S`$ with passive labels satisfies
 
 ```math
-\int v(y) F(y,z)\,d\mu=0\qquad (F\in A_a).       \tag{3}
+\int v(y) F(y,z)\,d\mu=0\qquad (F\in A_a).\qquad\text{(3)}
 ```
 
 Then its moments through $`A_d`$ can be realized by a signed measure

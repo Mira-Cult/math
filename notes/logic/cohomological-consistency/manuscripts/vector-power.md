@@ -52,7 +52,7 @@ write $`1`$ for the tuple of point masses at zero. Use $`X=([x_U])_U`$
 on unrestricted assignments. We prove by induction on $`h`$ that
 
 ```math
-f(X)\in J_{w_h}+p^h A                                 \tag{1}
+f(X)\in J_{w_h}+p^h A\qquad\text{(1)}
 ```
 
 for every $`O`$-linear form $`f`$ on $`\Lambda`$ taking $`E`$ into $`p^h O`$.
@@ -78,7 +78,7 @@ satisfies
 
 ```math
 y_i\in J_{w_j}+p^j A_{w_j}
-                   \qquad(1\le j\lt h,\ j\le a_i).                 \tag{2}
+                   \qquad(1\le j\lt h,\ j\le a_i).\qquad\text{(2)}
 ```
 
 Indeed the corresponding coordinate form on $`\Lambda_0`$ extends
@@ -106,7 +106,7 @@ coefficients $`t_i`$, with one additional factor of cost $`d`$ if
 $`m\le p`$, belong to
 
 ```math
-J_{w_h}+p^h A.                    \tag{3}
+J_{w_h}+p^h A.\qquad\text{(3)}
 ```
 
 In the proof all terms are actual functions and repeated indices

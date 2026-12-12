@@ -67,14 +67,14 @@ union and reveal all the labels on $`J^c`$. Then
   \frac1n\sum_B \mathbb E\,
        \mathrm{dist}_1\big(
           \mathcal L(X_B\mid \ell_{J^c}),\mathcal P_k\big)
-                    \longrightarrow0 .                            \tag{A}
+                    \longrightarrow0 .\qquad\text{(A)}
 ```
 This is uniform over the choices of the collection, which may
 vary with $`n`$ but is fixed before drawing the word. In
 particular for **every** set $`J`$,
 ```math
                  \frac1n\sum_{i\in J} I(X_i;\ell_{J^c})
-                          \longrightarrow0 .                      \tag{B}
+                          \longrightarrow0 .\qquad\text{(B)}
 ```
 In (B) the normalization is by the whole length, so the
 conclusion is informative when a positive fraction of letters
@@ -171,7 +171,7 @@ $`\Pr(i,j)=d_i d_j Y_{ij}`$.
 
 **Proposition.** All maximizers lie in
 ```math
-                       x^*\otimes x^*+V\otimes V,                \tag{1}
+                       x^*\otimes x^*+V\otimes V,\qquad\text{(1)}
 ```
 and they contain a relative neighborhood of $`x^*\otimes x^*`$
 in this nine-dimensional affine space.
@@ -248,7 +248,7 @@ Write $`e_K`$ for the indicator vector of a tight pair and set
 $`c=(0,-3,2,0,2,0)`$. The kernel of $`Q`$ is spanned by
 ```math
    e_K\otimes e_L-e_A\otimes e_A,\qquad
-   c\otimes e_L,\quad e_K\otimes c,\qquad c\otimes c.             \tag{2}
+   c\otimes e_L,\quad e_K\otimes c,\qquad c\otimes c.\qquad\text{(2)}
 ```
 For the relations involving $`c`$, use
 $`\sum_i c_i x_i=0`$ and the fact that
@@ -269,7 +269,7 @@ will use a symmetric matrix $`F`$ with diagonal $`z`$ and zeros
 on edges, and a matrix $`D'`$ vanishing both on edges and on
 the diagonal. Assume
 ```math
-    Fe_K=z,\qquad D'e_K=0,\qquad (F-D')c\in E^\perp.            \tag{3}
+    Fe_K=z,\qquad D'e_K=0,\qquad (F-D')c\in E^\perp.\qquad\text{(3)}
 ```
 Write $`P`$ for orthogonal projection onto $`W`$, and set
 ```math
@@ -284,7 +284,7 @@ Form the symmetric matrix
         T&=D'_1\otimes D'_2+D'_1\otimes R_2^\top
                                 +R_1^\top\otimes D'_2,\\
         \Delta&=H_1\otimes H_2+T+T^\top .
- \end{aligned}                                                   \tag{4}
+ \end{aligned}\qquad\text{(4)}
 ```
 It has diagonal $`z_1\otimes z_2`$ and vanishes on every
 graph edge. Indeed $`H_i`$ vanishes on edges, and each summand
@@ -363,7 +363,7 @@ and $`\mathbb R^7`$ in all the others.
 **Theorem.** The affine hull of the maximizers is
 ```math
                   (x^*)^{\otimes k}+\mathcal U_k,
-       \qquad \dim\mathcal U_k=7^k-4^k-3k4^{k-1}.                 \tag{5}
+       \qquad \dim\mathcal U_k=7^k-4^k-3k4^{k-1}.\qquad\text{(5)}
 ```
 The product point is in their relative interior.
 

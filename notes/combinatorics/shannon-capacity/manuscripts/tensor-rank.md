@@ -17,7 +17,7 @@ the condition
 ```math
  \text{for every }m\ge1\text{ and independent }I\subseteq
  V(G^{\boxtimes m}),\qquad T^{\otimes m}|_{I^k}
- \text{ is diagonal}.                                          \tag{1}
+ \text{ is diagonal}.\qquad\text{(1)}
 ```
 The entry at $`k`$ words is the product of the $`m`$ entries at
 their symbols in each position. Thus (1) asks that every nonzero
@@ -30,7 +30,7 @@ We show that (1) implies
 ```math
   H_K(G)\ \le\ \mathrm{GR}_K(T)
             \ \le\ \mathrm{pr}_{\mathbb F}(T)
-            \ \le\ \mathrm{sr}_{\mathbb F}(T).            \tag{2}
+            \ \le\ \mathrm{sr}_{\mathbb F}(T).\qquad\text{(2)}
 ```
 Here $`\mathrm{GR}`$ is geometric rank. Partition rank
 $`\mathrm{pr}`$ is the minimum number of summands, each a
@@ -111,7 +111,7 @@ restriction discards some equations. We use the formula
  \mathrm{GR}_K(T)
  =\min_t\bigl(t+\mathrm{codim}\{x:
        \mathrm{rank}M(x)=t\}\bigr),\quad
- M(x)_{ij}=T(e_i,e_j,x_3,\ldots,x_k),                          \tag{3}
+ M(x)_{ij}=T(e_i,e_j,x_3,\ldots,x_k),\qquad\text{(3)}
 ```
 where $`x=(x_3,\ldots,x_k)`$ and empty strata are omitted. This is
 the higher-order form of their Theorem 3.1(ii). Over a rank-$`t`$
@@ -214,7 +214,7 @@ such that
 ```
 we have
 ```math
-               \sum_i a_i r_i+\sum_j b_j s_j\le r.             \tag{4}
+               \sum_i a_i r_i+\sum_j b_j s_j\le r.\qquad\text{(4)}
 ```
 
 **Proof.** By a rank factorization we can represent $`T`$ as a
@@ -293,7 +293,7 @@ $`d(q/2)^n`$.
 Let $`G\to C_5`$ and $`A\subseteq V(G)^n`$. We claim that a
 fitting matrix on the subgraph induced by $`A`$ has rank at least
 ```math
-          \sum_{x\in A}\prod_{j=1}^n y_{j,x_j},                \tag{5}
+          \sum_{x\in A}\prod_{j=1}^n y_{j,x_j},\qquad\text{(5)}
 ```
 where each $`0\le y_{j,i}\le1`$ and $`y_{j,i}+y_{j,i'}\le1`$
 on every edge $`ii'`$ of $`G`$. For weights $`1/2`$, group the
@@ -343,7 +343,7 @@ of at most $`\binom k2-1`$ positions such that
 ```math
  \mathrm{GR}_K(T)\ \ge\
    \alpha\left(\mathop{\boxtimes}_{j\in D}G_j\right)
-     H_K\left(\mathop{\boxtimes}_{j\notin D} G_j\right),        \tag{6}
+     H_K\left(\mathop{\boxtimes}_{j\notin D} G_j\right),\qquad\text{(6)}
 ```
 with the empty product interpreted as the one-vertex graph.
 

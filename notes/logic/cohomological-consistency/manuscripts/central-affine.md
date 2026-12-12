@@ -67,7 +67,7 @@ by compatibility. All values are killed by $`p^e`$. To obtain a
 solution above top zero it suffices to show
 
 ```math
-\sum_C g_C(0)=0                             \tag{1}
+\sum_C g_C(0)=0\qquad\text{(1)}
 ```
 
 for every selection of characters with $`\sum_C\lambda_{Ci}=0`$ at
@@ -109,7 +109,7 @@ commutative group ring. It is again a compatible family of mass zero.
 For any compatible family $`z`$ of mass zero we will have
 
 ```math
-\Phi(D(z))=-\Phi(z).                      \tag{2}
+\Phi(D(z))=-\Phi(z).\qquad\text{(2)}
 ```
 
 

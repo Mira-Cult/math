@@ -110,7 +110,7 @@ b_f=0.2357-0.019(s+t),\qquad a_f=1-b_f.
 ```
 We prove
 ```math
-N_{E\setminus\{i\}}\ge N_E\prod_{f\in P_i}a_f.              \tag{18}
+N_{E\setminus\{i\}}\ge N_E\prod_{f\in P_i}a_f.\qquad\text{(18)}
 ```
 
 For $`R\subseteq P_i`$ let $`M(R)`$ count states retaining $`R`$ from
@@ -119,7 +119,7 @@ $`P_i`$, with everything else of $`\mathcal U_E`$ retained. To prove
 ```math
 \sum_{R\subseteq P_i\setminus\{f\}}
  \frac{\prod_{g\in R}a_g}{\binom3{|R|}}
- \big[M(R\cup\{f\})-M(R)-b_f M(R\cup\{f\})\big]\le0.      \tag{19}
+ \big[M(R\cup\{f\})-M(R)-b_f M(R\cup\{f\})\big]\le0.\qquad\text{(19)}
 ```
 Indeed remove the four pairs in uniform random order. When removing
 $`f`$ let $`R`$ be the pairs left after this step. Multiply the difference
@@ -152,7 +152,7 @@ The two counts of interest, divided by $`|\mathcal C|`$, are
 Q=\frac{M(R\cup\{f\})-M(R)}{|\mathcal C|}=u_v+u_{v'}-w,\\
  P=\frac{M(R\cup\{f\})}{|\mathcal C|}
     =1+d_v+d_{v'}+y-x_v-x_{v'}.
-\end{gathered} \tag{20}
+\end{gathered}\qquad\text{(20)}
 ```
 Indeed a state is lost precisely if the active pair is bad. Every
 state can have the pair added. For a fixed projection one may omit
@@ -167,7 +167,7 @@ Put
 By (1) on $`\mathcal C`$ and the subfamily $`B_v`$, both restricted to
 $`D_{v'}^c`$, we have
 ```math
-u_v-w\le A_s(1-u_{v'})+H_s(d_v-x_{v'}).                       \tag{21}
+u_v-w\le A_s(1-u_{v'})+H_s(d_v-x_{v'}).\qquad\text{(21)}
 ```
 Indeed $`D_{v'}^c`$ is increasing, so union closure and preservation
 under adding distinguished edges hold on this restriction. The
@@ -221,7 +221,7 @@ fail the product test with probability bounded by
 ```math
 q_x=(3/4)^4
   \prod_{L\text{ affecting }x}
-  \begin{cases}2/3 & L=1,\\4/3 & L=0.\end{cases}              \tag{22}
+  \begin{cases}2/3 & L=1,\\4/3 & L=0.\end{cases}\qquad\text{(22)}
 ```
 The bits $`L`$ that occur are at most one membership bit of $`R`$ and
 possibly $`J`$. Indeed if $`x`$ is on one of these lists, its corresponding
@@ -285,7 +285,7 @@ this family. We prove the three inequalities
 u\le c+g d+\epsilon n,\qquad
  (g,c,\epsilon)\in
  \{(0.5,0.0166,0.010),(0.531,0.005,0.011),(2/3,-0.045,0.016)\}.
-                                                               \tag{23}
+\qquad\text{(23)}
 ```
 Only the last is used when $`|T|=1`$, and in that case we assert
 only the last. We may also use the estimates as count inequalities
@@ -300,11 +300,11 @@ ordered so $`h\ge l`$. We have
 ```math
 q\le0.35p+\beta,\qquad
  \beta=0.068+(h+l)\begin{cases}0.032& h\le1,\\0.041&h=2.\end{cases}
-                                                               \tag{24}
+\qquad\text{(24)}
 ```
 Also when $`h\le1`$,
 ```math
-q\le 0.533p+0.032(h+l).                                     \tag{25}
+q\le 0.533p+0.032(h+l).\qquad\text{(25)}
 ```
 
 To prove (24), condition on the pair active, assuming $`p>0`$. As in

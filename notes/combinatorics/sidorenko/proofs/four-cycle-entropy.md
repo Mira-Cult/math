@@ -10,7 +10,7 @@ of positive finite third moment,
 
 ```math
 t(C_4,G)^7\le (\mathbb E G)^7(\mathbb E G^3)^2\,t(H,G).
- \tag{1}
+\qquad\text{(1)}
 ```
 
 No regularity or normalization is assumed.

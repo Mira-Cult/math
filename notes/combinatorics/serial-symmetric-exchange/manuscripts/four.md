@@ -143,7 +143,7 @@ the two matroids.
 Consequently, if $`x,z`$ share a mate and at least one pivot with that
 mate is safe, there is no arc between them in either direction. Hence
 ```math
- |P(x)\cap Q(z)|\ge2,\qquad |P(z)\cap Q(x)|\ge2. \tag{1}
+ |P(x)\cap Q(z)|\ge2,\qquad |P(z)\cap Q(x)|\ge2.\qquad\text{(1)}
 ```
 Indeed the fundamental cocircuit at $`x`$ in $`M`$ and that at $`z`$ in
 $`M^*`$ relative to $`X+V`$ have no common element in $`Y`$ because there

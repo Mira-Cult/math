@@ -10,7 +10,7 @@ such that
 
 ```math
 1\lt t(H,V)\lt c(V)^5 .
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Consequently the stronger comparison $`t(H,V)\ge c(V)^5`$ fails,
@@ -48,7 +48,7 @@ Our rectangular matrix is
 ```math
 W_q((X_1,X_2,X_3),(Y_1,Y_2,Y_3))
    =\mathbb E_P K_{A_{ij}}(X_i,Y_j)K_\epsilon(X_k,Y_k).
- \tag{2}
+\qquad\text{(2)}
 ```
 
 It is nonnegative and rational. Its degrees equal one, by integrating
@@ -69,7 +69,7 @@ is therefore the expectation over the matchings of
 
 ```math
 \prod_L \left(1+\prod_{e\in L}\mathrm{sign}(e)\right),
- \tag{3}
+\qquad\text{(3)}
 ```
 
 where $`L`$ runs through all four-cycles of copies. We justify the
@@ -102,7 +102,7 @@ Consequently the averages of (3) for $`C_4,H`$ respectively are
 
 ```math
 c_0=1+\langle1,B1\rangle,\qquad h_0=\mathrm{tr}(J+B)^5.
- \tag{4}
+\qquad\text{(4)}
 ```
 
 ## A negative eigenvalue
@@ -151,7 +151,7 @@ belongs to the constant vector. Thus (4) gives
 c_0=1+\tau,\qquad
  h_0=(1+\tau)^5+\frac{2\cdot4^5-5^5}{216^5}
      =c_0^5-\frac{1077}{216^5}.
- \tag{5}
+\qquad\text{(5)}
 ```
 
 ## Explicit approximation and consequences

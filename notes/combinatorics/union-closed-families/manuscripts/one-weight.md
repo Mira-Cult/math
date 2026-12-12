@@ -24,7 +24,7 @@ and use $`B(0)=f(0)`$, the continuous limit, and $`B(r)=0`$ for $`r\ge c`$.
 **Theorem.** There is a single probability vector $`w`$ on $`V`$ such that
 $`\max_i w_i\le1/(\alpha L)`$ and, for every law $`\nu`$ on $`F`$,
 ```math
-H(\nu)\le L\left[1-B\big(\mathbb E_\nu(w\cdot X)\big)\right].  \tag{1}
+H(\nu)\le L\left[1-B\big(\mathbb E_\nu(w\cdot X)\big)\right].\qquad\text{(1)}
 ```
 In particular for a uniform row and every $`0\le r<c`$,
 ```math
@@ -94,13 +94,13 @@ z(r)=-B'(r)=\frac1{1-r}\int_r^c\frac{-f'(u)}{Y(u)}\,du,\qquad
 ```
 Since $`Y`$ is strictly increasing and $`f(c)=0`$,
 ```math
-z(r)Y(r)<\frac{f(r)}{1-r}\le -f'(r).                          \tag{2}
+z(r)Y(r)<\frac{f(r)}{1-r}\le -f'(r).\qquad\text{(2)}
 ```
 Hence $`z'(r)<0`$, as $`(1-r)Y(r)z'(r)=z(r)Y(r)+f'(r)`$.
 The function decreases from infinity to zero. Indeed
 $`-f'(u)\ge A_0/(1-u)`$ and $`Y(u)\le u/(1-u)`$ give
 ```math
-z(r)\ge A_0\log(c/r)\ge M(1+\log(1/r))\quad(0\lt r\le3c/4).        \tag{3}
+z(r)\ge A_0\log(c/r)\ge M(1+\log(1/r))\quad(0\lt r\le3c/4).\qquad\text{(3)}
 ```
 
 Define
@@ -112,7 +112,7 @@ Also $`B(t)=\sup_{z\ge0}(G(z)-zt)`$ for $`t\in[0,1]`$, using
 the tangent at $`t`$ for $`0<t<c`$, taking $`z\to\infty`$ at zero and
 using zero for $`t\ge c`$. Whenever $`0\le t\le r=G'(z)`$ we have
 ```math
-G(z)-z\psi(t)\le f(t).                                        \tag{4}
+G(z)-z\psi(t)\le f(t).\qquad\text{(4)}
 ```
 Indeed $`G(z)=f(r)+z\psi(r)`$, and by (2),
 $`z(\psi(r)-\psi(t))\le zY(r)(r-t)\le f(t)-f(r)`$.
@@ -136,7 +136,7 @@ Assume for now that $`\varnothing\in F`$. For $`Z>0`$ maximize
 over $`w\in\Delta_d`$, and call the maximum $`\delta`$. The extrema
 exist by compactness and continuity. We will show
 ```math
-\delta\ge-2\alpha\exp(-aZ/(2\alpha)).                          \tag{5}
+\delta\ge-2\alpha\exp(-aZ/(2\alpha)).\qquad\text{(5)}
 ```
 This suffices by taking an accumulation point of maximizing vectors
 as $`Z\to\infty`$, and using continuity at each fixed $`z`$.
@@ -151,7 +151,7 @@ There is a finite mixture of minimizing $`z_j`$, with probabilities
 $`\gamma_j`$, such that
 ```math
 p=\sum_j\gamma_j p^{z_j},\qquad
- t=w\cdot p=\max_{u\in\Delta_d}u\cdot p.                        \tag{6}
+ t=w\cdot p=\max_{u\in\Delta_d}u\cdot p.\qquad\text{(6)}
 ```
 Indeed for each $`u\in\Delta_d`$ some minimizing $`z`$ has
 $`(u-w)\cdot p^z\le0`$. Otherwise the directional derivative toward
@@ -204,7 +204,7 @@ R_j^*=\sum_{i\in E}\left(
 Entropy subadditivity over the marks, $`P(z_j,w)=G(z_j)+\delta`$
 and (4) give
 ```math
-I_j+R_j^*\le L(f(t_j)+\delta).                                 \tag{7}
+I_j+R_j^*\le L(f(t_j)+\delta).\qquad\text{(7)}
 ```
 
 ## Two erasure estimates
@@ -264,7 +264,7 @@ I\ge L f(b)-\sum_j\gamma_j H_j\ge L f(t)-\sum_j\gamma_j H_j .
 Combining with (7) and using $`f''(u)\le-2A_0`$, we get
 ```math
 -\delta L\le\sum_j\gamma_j
-     [H_j-R_j^*-A_0L(t_j-t)^2].                              \tag{8}
+     [H_j-R_j^*-A_0L(t_j-t)^2].\qquad\text{(8)}
 ```
 
 If $`t_j>3c/4`$, then $`t_j-t>c/4`$. Since $`|E|\le d`$,
@@ -310,7 +310,7 @@ simultaneously for all $`T\subseteq V`$
 ```math
 w(T)\le\frac{K}{L}\,h_*(T),\qquad
  h_*(T)=\min\{|T|\log 2,\,g(r(T))\},\qquad
- K=\frac{8(m+1)}{a_* A_0},\quad a_*=1/200.                     \tag{9}
+ K=\frac{8(m+1)}{a_* A_0},\quad a_*=1/200.\qquad\text{(9)}
 ```
 This gives an alternative cap on single points. More generally, if
 some projection has only $`\exp(o(L))`$ possible patterns then the
@@ -470,7 +470,7 @@ and put $`d_j=r(J_j)`$. We claim
 \log\left|\left\{\bigcup_{j=1}^l(x_j\setminus J_j):
                               x_1,\ldots,x_l\in F\right\}\right|
  \le L+\sum_{j=1}^l D_l(d_j),\qquad
- D_l(d)=d\big(4+\log_2\min\{l,L/d\}\big).                \tag{10}
+ D_l(d)=d\big(4+\log_2\min\{l,L/d\}\big).\qquad\text{(10)}
 ```
 Use $`D_l(0)=0`$ and $`L/0=+\infty`$. Form consecutive blocks greedily with $`\sum d_j\le L`$
 within each block. If there are $`B`$ blocks then $`(B-1)L\le2\sum_j d_j`$

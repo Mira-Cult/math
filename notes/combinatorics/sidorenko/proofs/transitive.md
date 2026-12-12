@@ -13,7 +13,7 @@ Set $`z=C\sqrt x`$. Then
 ```math
 z\le1/5\ \Longrightarrow\ t(H,W)\ge 1+4x,\qquad
  z\le1/2\ \Longrightarrow\ t(H,W)\ge 1+x.
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Also $`t(H,W)\ge1+(5-o(1))x`$ uniformly as $`z\to0`$.
@@ -49,7 +49,7 @@ We claim the following bound for all such kernels, without symmetry,
 t(H,W)\ge (1+x)^5-
  \left[\min\{x^{1/20},3/5\}\, x^{1/5}
              +(\beta C^3 D)^{1/5}\right]^5 .
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Use the probability law $`d\pi=W\,d\mu\,d\nu`$ on rungs. The
@@ -64,7 +64,7 @@ $`U(u,v')U(u',v)`$. The following two estimates are the key.
 
 ```math
 \|B\|_{\rm op}\le\beta,\qquad \|B\|_{S_4}^4\le C^3 D .
- \tag{3}
+\qquad\text{(3)}
 ```
 
 For the first, take a real function $`f`$ on the rungs. Put

@@ -30,7 +30,7 @@ depending only on $`c,u,v`$ such that
 ```math
 \boxed{\displaystyle
  \sum_{\substack{i:\ u\le p_i\le v\\ I(X_i;O_i)\le\delta}} x_i
-       \le K\big(\eta L+\sqrt{DL}\big).}                     \tag{1}
+       \le K\big(\eta L+\sqrt{DL}\big).}\qquad\text{(1)}
 ```
 In particular, under uniform counting and a common initial sampling
 probability $`x>0`$, all but at most $`K\eta L/x`$ points with frequencies
@@ -67,7 +67,7 @@ Consequently, for a fixed $`S`$ with all $`p_i\in[u,v]`$ and $`W=(R,X_R)`$
 as in that estimate, whenever the stopping condition holds we have
 ```math
 g|S|\le K_0\big[
-   C(S)+I(T;X_{S\setminus R}\mid W)+\eta L+\sqrt{DL}\big],   \tag{2}
+   C(S)+I(T;X_{S\setminus R}\mid W)+\eta L+\sqrt{DL}\big],\qquad\text{(2)}
 ```
 where $`C(S)=\sum_{i\in S}h(p_i)-H(X_S)`$ is total correlation,
 and $`g,K_0>0`$ depend only on $`c,u,v`$. Indeed the term $`B`$ is

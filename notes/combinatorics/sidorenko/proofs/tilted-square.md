@@ -12,13 +12,13 @@ $`G`$ with finite third moment,
 \left(\mathbb E_{u,v}
      \Big(\int G(u,y)G(v,y)\,d\nu(y)\Big)^{5/2}\right)^4
  \le t(H,G)\left(\int\|G(\cdot,y)\|_{5/3}\,d\nu(y)\right)^5,
- \tag{1}
+\qquad\text{(1)}
 ```
 
 ```math
 \big\|G^{15/17}\big\|_{L^{17/12}(\nu)\to L^{17/5}(\mu)}^{17}
  \le t(H,G).
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Powers of kernels here are pointwise. In (1) the notation $`u,v`$
@@ -41,7 +41,7 @@ We claim
 
 ```math
 L^4\le t(H,G)\,D_0^5 .
- \tag{3}
+\qquad\text{(3)}
 ```
 
 ## Changing the square law
@@ -58,7 +58,7 @@ $`J_G=\mathbb E\log G(U,Y)`$. Then
 ```math
 R=d+2c,\qquad d=\tfrac52\mathbb E\log P(U,V)-\log L,\qquad
  c=2J_F-\mathbb E\log P(U,V).
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Use exactly the two-copy gluing and conditional sampling of the
@@ -67,7 +67,7 @@ present square edge law, and its relative entropy satisfies
 
 ```math
 K\le 5R-d-3r-2b .
- \tag{5}
+\qquad\text{(5)}
 ```
 
 Here the rows need not be conditionally independent given the columns.

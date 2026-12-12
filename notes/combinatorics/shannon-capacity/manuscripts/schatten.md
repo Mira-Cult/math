@@ -38,7 +38,7 @@ for small exponents and trace estimates for large ones.
 
 In the inequalities we allow zero compressions. On $`C_m`$ for $`m\ge4`$ we show
 ```math
- \sum_i \mathrm{Tr}|Q_i S Q_i|^p\le 2\mathrm{Tr}|S|^p. \tag{1}
+ \sum_i \mathrm{Tr}|Q_i S Q_i|^p\le 2\mathrm{Tr}|S|^p.\qquad\text{(1)}
 ```
 Write $`U_i=\mathrm{ran}Q_i`$ and let $`P_A`$ project onto
 $`\sum_{i\in A}U_i`$. We abbreviate subsets by their vertex labels.
@@ -47,11 +47,11 @@ Both exponent ranges use nonnegative weights $`f_i`$ and an increasing
 set function $`h`$ with $`h(\varnothing)=0`$. We will verify two inequalities.
 Whenever $`i\notin A`$ has no neighbor in $`A`$,
 ```math
- h(A\cup\{i\})\ge h(A)+f_i.                                   \tag{2}
+ h(A\cup\{i\})\ge h(A)+f_i.\qquad\text{(2)}
 ```
 For three distinct vertices with $`0,2`$ nonadjacent,
 ```math
- h(01)+h(12)\ge f_0+f_1+f_2.                                 \tag{3}
+ h(01)+h(12)\ge f_0+f_1+f_2.\qquad\text{(3)}
 ```
 With the usual consecutive labeling of $`C_7`$, (2) yields
 ```math
@@ -74,7 +74,7 @@ The $`G_A`$ are positive definite and increase with inclusion of $`A`$.
 
 Under the conditions of (2), any $`H\ge G_A,G_i`$ satisfies
 ```math
- \log\det H\ge h(A)+f_i.                                      \tag{4}
+ \log\det H\ge h(A)+f_i.\qquad\text{(4)}
 ```
 In fact $`W=S(\mathrm{ran}P_A)`$ is orthogonal to $`U_i`$.
 In the splitting $`W\oplus W^\perp`$, the Schur complement of the
@@ -173,7 +173,7 @@ $`\delta,\varepsilon\downarrow0`$.
 For any graph and any independent set $`I`$, successive applications
 of (2) give
 ```math
- \sum_{i\in I}\mathrm{Tr}|Q_i S Q_i|^p\le\mathrm{Tr}|S|^p, \tag{5}
+ \sum_{i\in I}\mathrm{Tr}|Q_i S Q_i|^p\le\mathrm{Tr}|S|^p,\qquad\text{(5)}
 ```
 using the same integral for small $`p`$.
 Thus $`\alpha(G)\le O_p(G)`$. Tensoring feasible families gives
@@ -247,7 +247,7 @@ letter $`i`$ exactly $`nP_i`$ times. Using natural logarithms define
 with $`\log0=-\infty`$. For every $`p>0`$ we have
 ```math
  (n+1)^{-d}e^{nF(P)}\le O_p(G_n(P))
- \le \bar\chi_f(G_n(P))\le e^{nF(P)},                         \tag{6}
+ \le \bar\chi_f(G_n(P))\le e^{nF(P)},\qquad\text{(6)}
 ```
 where $`\bar\chi_f`$ is the fractional clique cover number.
 

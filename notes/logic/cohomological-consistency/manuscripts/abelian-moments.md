@@ -75,7 +75,7 @@ satisfies
 
 ```math
 |\alpha|_*\le D\rho(v_p(f_\alpha)),\qquad
-                     \rho(v)=1+v/3,                            \tag{1}
+                     \rho(v)=1+v/3,\qquad\text{(1)}
 ```
 
 with the zero coefficient unrestricted. Every integral form has order at most
@@ -97,7 +97,7 @@ above $`D\rho(k)`$ into $`p^{k+1}O`$ for each integer $`k\ge0`$.
 If $`f`$ has order at most $`D`$ and $`f(E)\subseteq p^hO`$, then
 
 ```math
-f(X)\equiv_{r+2hD+6hN}0\bmod p^h.              \tag{2}
+f(X)\equiv_{r+2hD+6hN}0\bmod p^h.\qquad\text{(2)}
 ```
 
 Use the ordinary base-$`p`$ digits with standard representatives,
@@ -180,7 +180,7 @@ There exists a form $`g`$ of order at most $`\theta D`$ satisfying
 
 ```math
 f(\Psi y)\equiv p g(y)\pmod{p^{h+1}}
-                              \qquad(y\in E).                   \tag{3}
+                              \qquad(y\in E).\qquad\text{(3)}
 ```
 
 If $`h\ge2`$, we can also arrange that all its coefficients are
@@ -236,7 +236,7 @@ For $`q(t)=(t^p-t)/p`$ on $`O`$, define a new linear form by the
 representation
 
 ```math
-f^\star(X)=q(f(\Psi X))+g(X).              \tag{4}
+f^\star(X)=q(f(\Psi X))+g(X).\qquad\text{(4)}
 ```
 
 We verify this representation exists at order at most
@@ -312,7 +312,7 @@ W_h=(2h-1)U,\qquad w_h(D)=W_h-V_*+V(D).
 We will prove
 
 ```math
-f(X)\equiv_{w_h(D)}0\bmod p^h            \tag{5}
+f(X)\equiv_{w_h(D)}0\bmod p^h\qquad\text{(5)}
 ```
 
 for forms of order at most $`D\le D_{\max}`$ with
@@ -409,7 +409,7 @@ Use $`R=X-T`$, $`\delta(X)=0`$, and expand over $`O`$ to get
           Y\sum_{m=2}^{p-1}\frac{(-1)^m\binom pm}{p}X^{p-m}T^m\\
         &+Y\frac{\Psi T-T^p}{p}
             +\mathbf 1_{\{p=2\}}Y T^2 .
- \end{aligned}                                                \tag{6}
+ \end{aligned}\qquad\text{(6)}
 ```
 
 The left side is in $`E`$ pointwise. Substitute
@@ -430,7 +430,7 @@ order at most $`D`$ and takes $`E`$ into $`p^hO`$. Use
 
 ```math
 f_i\left(\frac{\Psi T-T^p}{p}\right)=
-    \frac{f_i(\Psi T)^p-f_i(T^p)}p-q(f_i(\Psi T)).              \tag{7}
+    \frac{f_i(\Psi T)^p-f_i(T^p)}p-q(f_i(\Psi T)).\qquad\text{(7)}
 ```
 
 The fraction on the right is an integral homogeneous polynomial

@@ -19,7 +19,7 @@ adaptive tree identifying $`X`$ with
 ```math
 \boxed{\displaystyle
  \sum_{a:\ p_a\le c+\eta} w_a h(p_a)
-        \le C\big(\eta L+\sqrt{DL}\big).}                    \tag{1}
+        \le C\big(\eta L+\sqrt{DL}\big).}\qquad\text{(1)}
 ```
 For a uniform row, the same upper bound $`C\eta L`$ holds even for
 the expected **number** of those queries.
@@ -50,7 +50,7 @@ only on $`c`$, such that whenever $`\ell>0`$, $`d\le\kappa\ell`$ and the
 maximum conditional frequency is at most $`a_0`$, some set of points
 $`S`$ satisfies, under the current law,
 ```math
-|S|\le B\ell,\qquad H(X_S)\ge b\ell .                       \tag{2}
+|S|\le B\ell,\qquad H(X_S)\ge b\ell .\qquad\text{(2)}
 ```
 Indeed choose $`B`$ larger and $`0<b\le1`$ smaller than the corresponding
 constants in [the projection bound](record-entropy.md) for the full

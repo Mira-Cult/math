@@ -49,7 +49,7 @@ extensions of cost $`d`$, and $`L`$ pairing with the putative witness.
 Thus
 
 ```math
-L(g)=pL(Bg)\pmod{p^{e-1}}                        \tag{1}
+L(g)=pL(Bg)\pmod{p^{e-1}}\qquad\text{(1)}
 ```
 
 for any tester of cost at most $`t=T_h`$. At cost at most
@@ -93,7 +93,7 @@ integer $`V`$ such that
        D=e-s+N\le v_p(n!)+V,\\
        t\ge ds+N+(p-1)V-(2p-1),\qquad t\ge p+d-2 .
  \end{gathered}
-\tag{2}
+\qquad\text{(2)}
 ```
 
 Iterate (1) $`s`$ times as above, the first time at full precision.
@@ -240,7 +240,7 @@ $`\lambda\le p(p-1)-1`$ and $`z\ge p^3`$. This contradiction proves
 the claim. Thus for $`0\le j<n`$
 
 ```math
-v_p(n!)-v_p(j!)\le3+(n-j-1)/(p-1),                        \tag{3}
+v_p(n!)-v_p(j!)\le3+(n-j-1)/(p-1),\qquad\text{(3)}
 ```
 
 by deleting a term of maximal valuation from the interval.
@@ -268,7 +268,7 @@ For $`j\ge1`$ and any integer $`V\le j`$, the pairing of $`H_j(A)`$
 has valuation at least $`\min(e,V+v_p(j!))`$ at external budget
 
 ```math
-p(j-1)+\lambda(V-1).                    \tag{4}
+p(j-1)+\lambda(V-1).\qquad\text{(4)}
 ```
 
 This assertion also holds with an arbitrary additional integral
@@ -321,7 +321,7 @@ for $`\mathrm{cost}(f)\le t`$,
 
 ```math
 L((1-A) f)=\sum_\alpha p^{g_\alpha}L(Y_\alpha f)
-                                                   \pmod{p^{e-1}}, \tag{5}
+                                                   \pmod{p^{e-1}},\qquad\text{(5)}
 ```
 
 where the $`Y_\alpha`$ are the $`B_i`$ or the extensions of
@@ -366,7 +366,7 @@ repetitions, of total gain $`G`$ and total cost $`Z`$. For
 $`G<e`$ and $`0\le j\le n-u`$ we claim
 
 ```math
-L(Y H_j(A))=0\pmod{p^{e-G}}.             \tag{6}
+L(Y H_j(A))=0\pmod{p^{e-G}}.\qquad\text{(6)}
 ```
 
 Use descending induction on $`G`$, and for each $`G`$ descending
@@ -375,7 +375,7 @@ induction on $`j`$. Put $`V=e-G-v_p(j!)`$.
 For $`j\ge1`$ with $`u>0`$ or $`j=n`$, we have
 
 ```math
-p(j-1)+\lambda(V-1)+Z\le t.                  \tag{7}
+p(j-1)+\lambda(V-1)+Z\le t.\qquad\text{(7)}
 ```
 
 In fact this follows from $`e\le m+v_p(n!)`$ if

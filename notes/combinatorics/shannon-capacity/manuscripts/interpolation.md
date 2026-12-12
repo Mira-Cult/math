@@ -23,12 +23,12 @@ nonadjacent pairs are real and nonpositive. For $`0\le d\le1`$
 take any Hermitian $`K`$ satisfying
 ```math
     z^*Kz\le \|z\|_1^{2d}(z^*Wz)^{1-d}
-                     \quad\text{for all complex vectors }z.     \tag{1}
+                     \quad\text{for all complex vectors }z.\qquad\text{(1)}
 ```
 Use counting measure and omit factors with exponent zero.
 Our **global tests** require
 ```math
-                       \mathrm{Tr}(KX)\le M^d             \tag{2}
+                       \mathrm{Tr}(KX)\le M^d\qquad\text{(2)}
 ```
 for every such triple with $`K`$ positive semidefinite on
 $`{\bf1}^\perp`$. This last condition means $`z^*Kz\ge0`$
@@ -76,10 +76,10 @@ Interpolation gives (1).
 
 1. For any $`F`$ of order $`N`$, writing $`a=\alpha(F)`$ and
    $`t=\vartheta'(F)`$, we have
-   ```math
-         L(F)\le t\left(1+\frac{(1/a-1/t)^2}{32N^2}\right)^{-2}.
-                                                                 \tag{3}
-   ```
+```math
+L(F)\le t\left(1+\frac{(1/a-1/t)^2}{32N^2}\right)^{-2}.
+\qquad\text{(3)}
+```
    In particular $`L(F)=t`$ exactly when $`a=t`$. If $`a<t`$
    strict improvement already follows from positive semidefinite
    $`K`$ in the span of $`I,J`$, at any one fixed $`0<d<1`$,
@@ -144,7 +144,7 @@ To verify (1) normalize $`\|z\|_1=1`$ and put
 ```
 Since $`t z^*Wz\ge(1-\delta)u+\delta g`$, it suffices to show
 ```math
-             ((1-\delta)u+\delta g)^s\ge u+\delta C.            \tag{4}
+             ((1-\delta)u+\delta g)^s\ge u+\delta C.\qquad\text{(4)}
 ```
 
 At $`u=1`$, $`z`$ is a probability vector times a common phase,
@@ -196,7 +196,7 @@ the displayed decomposition, denoted here by $`B_Z`$. By (1)
 and Hölder,
 ```math
       \mathrm{Tr}(K Z)\le B_Z^d
-                               \mathrm{Tr}(W Z)^{1-d}.     \tag{5}
+                               \mathrm{Tr}(W Z)^{1-d}.\qquad\text{(5)}
 ```
 A completely positive matrix has a decomposition with cost
 equal to its objective, by taking nonnegative vectors. Costs
@@ -226,7 +226,7 @@ argument are its (4), the exact matrix in
 and the mixture used to prove its (12). They all admit expansions
 ```math
  U_n=b_k\Phi_k^{[n]}+Z_n+Y_n,\qquad
- Y_n=\sum_{j=0}^{k-1} b_j(\Phi_j^{[n]}-T_{j+1}^{[n]}),           \tag{6}
+ Y_n=\sum_{j=0}^{k-1} b_j(\Phi_j^{[n]}-T_{j+1}^{[n]}),\qquad\text{(6)}
 ```
 where $`Z_n`$ is completely positive and $`0<b_j\le1`$.
 Indeed for the first construction take $`b_j=r_j`$ and
@@ -250,7 +250,7 @@ for restriction followed by congruence by $`\mathrm{diag}(w)`$
 and division by $`\pi`$. Extend by zero as necessary. The
 candidate is $`X=\widetilde U_n`$, of objective
 ```math
-                M\ge b_k\pi\lambda^n.                           \tag{7}
+                M\ge b_k\pi\lambda^n.\qquad\text{(7)}
 ```
 For the exact matrix $`\pi=1`$ and $`M=\lambda^n`$.
 
@@ -287,7 +287,7 @@ scaled objective at most $`M`$. Equation (5) and
 $`\mathrm{Tr}(WX)\le1`$ now give, uniformly in the tests,
 ```math
     \mathrm{Tr}(KX)/M^d\le (1+O(nr^{n-1}/M))^d
-                           \le 1+d e^{-c_1 n}                   \tag{8}
+                           \le 1+d e^{-c_1 n}\qquad\text{(8)}
 ```
 for some $`c_1>0`$ and all large $`n`$, taking $`\epsilon`$
 small enough in (7).
@@ -306,7 +306,7 @@ We have
  \|Y\|_{\rm op}+\|\mathcal D(Y)\|_{\rm op}=O(r^n),
  \qquad
  (1-e^{-\tau n})\lambda^n I
-        \preceq\mathcal D(A)\preceq\lambda^n I                   \tag{9}
+        \preceq\mathcal D(A)\preceq\lambda^n I\qquad\text{(9)}
 ```
 for some $`\tau>0`$ and all large $`n`$. For the first estimate
 every one-letter factor in $`Y_n`$ has absolute row sum weighted
@@ -357,7 +357,7 @@ objective $`M-m_E`$ and pairing with $`W`$ at most one. Applying
 (5) to both gives
 ```math
        \mathrm{Tr}(KX)/M^d\le
-            \frac{(M-m_E)^d+m_E}{M^d}.                              \tag{10}
+            \frac{(M-m_E)^d+m_E}{M^d}.\qquad\text{(10)}
 ```
 Fix $`0<D<1`$ with $`r<(\lambda e^{-\epsilon})^D`$.
 This right side is convex in $`d`$, equals one at one, and
@@ -402,7 +402,7 @@ semidefinite one-letter factors $`U_i`$ use the bound
     \le \mathrm{Tr}\left(W_T\bigotimes_{i\in T}\widetilde U_i\right)
          \prod_{i\in S} B_{\widetilde U_i}^d
                           \mathrm{Tr}(\widetilde U_i)^{1-d}.
-                                                               \tag{11}
+\qquad\text{(11)}
 ```
 Indeed for each rank-one choice on $`S`$ apply the defining
 bound on $`D_i`$ in the rectangular test, multiplicativity of

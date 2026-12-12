@@ -19,7 +19,7 @@ $`p^hM`$, including with torsion.
 This proof treats the lower bound throughout and the upper bound for
 
 ```math
-2(2p-1)D-1\le r\le 2P .               \tag{1}
+2(2p-1)D-1\le r\le 2P .\qquad\text{(1)}
 ```
 
 [Odd primes](pointed-bundles.md) and [powers of two](pointed-binary.md)
@@ -27,7 +27,7 @@ are treated separately below this arity range. In (1) we have
 the simpler formula
 
 ```math
-t=\min\{d(m-1)+A b:m\ge1,\ b\ge0,\ m+v_p((m+b)!)\ge h+1\}.   \tag{2}
+t=\min\{d(m-1)+A b:m\ge1,\ b\ge0,\ m+v_p((m+b)!)\ge h+1\}.\qquad\text{(2)}
 ```
 
 The minimum ranges over integers.
@@ -38,7 +38,7 @@ The asserted general value of $`t`$ is the minimum of
 
 ```math
 d(m-1)+\sum_{i=0}^{a-1}p^i b_i,\qquad
- m-\sum_i(\beta-i)b_i+v_p((m+\sum b_i)!)\ge h+1,               \tag{3}
+ m-\sum_i(\beta-i)b_i+v_p((m+\sum b_i)!)\ge h+1,\qquad\text{(3)}
 ```
 
 over integers $`m\ge1`$ and $`b_i\ge0`$. In the range (1) this
@@ -139,7 +139,7 @@ We will prove that for any product of groups $`A_l(Q)`$ of total
 multiplicity $`n>0`$, the pairing has valuation at least
 
 ```math
-\beta n+1\quad\text{at budget}\quad A(n-1).       \tag{4}
+\beta n+1\quad\text{at budget}\quad A(n-1).\qquad\text{(4)}
 ```
 
 This suffices. For any $`m+b=n`$, $`m\ge1`$, we then get valuation
@@ -177,7 +177,7 @@ $`p^j`$. Require on the row
 
 ```math
 p^j W=P H(B),\qquad
- H(B)\equiv H_0(B)\pmod {p^{(a-j+1)(p-1)}},                    \tag{5}
+ H(B)\equiv H_0(B)\pmod {p^{(a-j+1)(p-1)}},\qquad\text{(5)}
 ```
 
 where $`H`$ and the affine $`H_0`$ have integral coefficients.
@@ -227,7 +227,7 @@ supplies valuation at least
 
 ```math
 \beta l+K,\qquad
- K=l+(t+1)(p^k-1)-\mathbf1_{l\ge p}.                            \tag{6}
+ K=l+(t+1)(p^k-1)-\mathbf1_{l\ge p}.\qquad\text{(6)}
 ```
 
 We give below a budget check for the extracted integral row tester.
@@ -252,7 +252,7 @@ rows, and use induction on those left. This meets the target, with
 room for the extracted row tester of cost
 
 ```math
-A(l+\textstyle\sum_{\rm discarded} w). \tag{7}
+A(l+\textstyle\sum_{\rm discarded} w).\qquad\text{(7)}
 ```
 
 If just one group remains, using its row directly also saves
@@ -279,7 +279,7 @@ addition identity again. Their residual tester is
 ```math
 \frac{\binom{H}{l}-\binom{H-p^gH^{p^k}}{l}}
           {p^{g-\mathbf1_{l\ge p}}},\qquad
-                g=(t+1)(p^k-1).                                \tag{8}
+                g=(t+1)(p^k-1).\qquad\text{(8)}
 ```
 
 This is a polynomial in $`H`$ over $`\mathbb Z_{(p)}`$, since
@@ -294,7 +294,7 @@ are divisible by $`p^{v+1}`$. Thus it suffices to have
 
 ```math
 \Delta_v\ge 2p-\frac{2}{v+1}\quad(0\le v\lt e),\qquad
-         \Delta_e\ge2p.                                         \tag{9}
+         \Delta_e\ge2p.\qquad\text{(9)}
 ```
 
 Indeed use successive differences of these approximations,
@@ -427,7 +427,7 @@ $`2p^2`$ and a single $`W`$ costs one. We claim valuation $`V`$
 at external budget
 
 ```math
-c(n,V)=n+(p-1)V-(2p-1)                              \tag{10}
+c(n,V)=n+(p-1)V-(2p-1)\qquad\text{(10)}
 ```
 
 for all-large products at $`1\le V\le2n`$, and for arbitrary
@@ -485,7 +485,7 @@ In the excluded case all groups have size $`p`$. Use
 
 ```math
 W=pJ(W)+p!F_p(W),\qquad
- J(W)=\frac{W-\prod_{b=0}^{p-1}(W-p^2 b)}p .                     \tag{11}
+ J(W)=\frac{W-\prod_{b=0}^{p-1}(W-p^2 b)}p .\qquad\text{(11)}
 ```
 
 The polynomial $`J`$ is integer-valued by Frobenius and

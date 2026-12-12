@@ -131,7 +131,7 @@ There is a section $`w=w^0`$ with each scalar component of the form
 
 ```math
 w_i^0=a_i t_i+\sum_\nu U_{i\nu}(x_i) H_{i\nu},
- \qquad a_i\in F.                                           \tag{S}
+ \qquad a_i\in F.\qquad\text{(S)}
 ```
 
 Here $`t_i`$ is the third digit of the actual lifted coordinate,
@@ -317,7 +317,7 @@ direction is a sum of marked terms satisfying
 ```math
 u+\tfrac p8 l\le p^3-1
   \quad\text{or}\quad
-  l\le3p,\quad u+l\le p^3+2p-1 .                         \tag{H′}
+  l\le3p,\quad u+l\le p^3+2p-1 .\qquad\text{(H′)}
 ```
 
 In particular $`l\le8q`$ throughout. This implies
@@ -333,7 +333,7 @@ Any monomial $`t^a`$ with $`|a|>0`$ acting on $`g`$ gives a marked sum with
 (H′) and also
 
 ```math
-u+l\le n-|a|.                   \tag{T}
+u+l\le n-|a|.\qquad\text{(T)}
 ```
 
 Indeed choose the first factor as above, take the other differences,
@@ -360,7 +360,7 @@ Both are integral, and the latter is in the augmentation ideal.
 Binomial expansion gives
 
 ```math
-D(z)=Q(Z)-\sum_j \Theta_j\Psi(\partial_j Z)\pmod p.          \tag{1}
+D(z)=Q(Z)-\sum_j \Theta_j\Psi(\partial_j Z)\pmod p.\qquad\text{(1)}
 ```
 
 When $`|a|\le 10p`$, every product
@@ -456,7 +456,7 @@ case, and positive $`b_j`$ requires order at least $`p^2`$. Type 2 occurs
 only below $`p^3`$. Thus (H′),($`T`$) hold for $`\phi`$ with
 
 ```math
-u+l\le p^3-1-p|b|.                        \tag{2}
+u+l\le p^3-1-p|b|.\qquad\text{(2)}
 ```
 
 

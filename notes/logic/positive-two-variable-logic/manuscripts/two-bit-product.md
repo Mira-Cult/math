@@ -61,7 +61,7 @@ that visit the following barrier holds in the guard around $`c_i`$,
 where $`x,y`$ denote row and column.
 
 ```math
-y\le L+x-c_i\qquad (|x-c_i|\le H).           \tag{1}
+y\le L+x-c_i\qquad (|x-c_i|\le H).\qquad\text{(1)}
 ```
 
 It holds just after the left step, at $`(c_i-1,L-1)`$. South and west
@@ -106,7 +106,7 @@ at most $`R`$ in that much cost, since the upper word begins with $`P`$
 ones. Therefore
 
 ```math
-d(x,y)>R \qquad\text{if }x\le N/2,\ y>R .             \tag{2}
+d(x,y)>R \qquad\text{if }x\le N/2,\ y>R .\qquad\text{(2)}
 ```
 
 The same holds for the reversed words.
@@ -118,7 +118,7 @@ $`1\le i,j`$ with $`j\le P-R`$,
 
 ```math
 e(N-i,M+1-j)>R
-                \quad\text{if }i>R\text{ or }j\le i .        \tag{3}
+                \quad\text{if }i>R\text{ or }j\le i .\qquad\text{(3)}
 ```
 
 Indeed in the reversed table an endpoint in the last $`P-R`$ columns

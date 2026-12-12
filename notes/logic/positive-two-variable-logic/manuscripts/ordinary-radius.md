@@ -44,7 +44,7 @@ possibly empty. We claim
 
 ```math
 pE=p\quad\Longrightarrow\quad pWE=p
-                      \tag{1}
+\qquad\text{(1)}
 ```
 
 for every reachable state $`p`$.
@@ -153,7 +153,7 @@ on $`A`$, possibly empty. We show that
 
 ```math
 x\in L\ \Longleftrightarrow\ y\in L .
-                         \tag{2}
+\qquad\text{(2)}
 ```
 
 

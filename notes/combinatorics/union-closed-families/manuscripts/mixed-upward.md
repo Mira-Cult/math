@@ -14,7 +14,7 @@ given earlier bits in a specified order. Thus $`\sum e_i^C=\log|C|`$.
 No such hypothesis is made on $`B`$. There are orders such that
 ```math
 \log|A\vee B|\ \ge\
- \sum_{i\in V}\big[(1-p_i^B)e_i^A+(1-p_i^A)e_i^B\big].      \tag{1}
+ \sum_{i\in V}\big[(1-p_i^B)e_i^A+(1-p_i^A)e_i^B\big].\qquad\text{(1)}
 ```
 More precisely read $`A`$ by repeatedly choosing a remaining point
 of $`U`$ of largest current conditional entropy, then read $`V\setminus U`$.
@@ -29,7 +29,7 @@ Consequently
 ```math
 \mathbb E\log|A\vee B|\ \ge\
  (1-a_B)\mathbb E\log|A|+(1-a_A)\mathbb E\log|B|,
- \qquad a_C=\max_i\mathbb E p_i^C.                         \tag{2}
+ \qquad a_C=\max_i\mathbb E p_i^C.\qquad\text{(2)}
 ```
 The two-upward result in [the random-family setting](upward-pressure.md)
 allows varying unions. The restriction to a common $`U`$ in (2) is used
@@ -43,7 +43,7 @@ all subsets of $`V`$ containing some row of $`B`$. Fix any order of $`V`$.
 There is a law of $`Y`$ on $`\uparrow B`$ such that, simultaneously for
 every prefix $`S`$ of this order and $`X`$ uniform on $`B`$,
 ```math
-H(Y_S)\ge\sum_{i\in S}(1-p_i^B)+\tfrac12 H(X_S\mid X_{V\setminus S}). \tag{3}
+H(Y_S)\ge\sum_{i\in S}(1-p_i^B)+\tfrac12 H(X_S\mid X_{V\setminus S}).\qquad\text{(3)}
 ```
 At $`S=V`$ this gives the familiar interval argument for Reimer's
 average size bound with $`\log|\uparrow B|`$ in place of $`|V|`$ on
@@ -107,7 +107,7 @@ $`f_i^B=H(Y_i\mid Y_{<i})`$ for the resulting law. Summing (3) with
 coefficients equal to the successive drops of $`w_i`$, including the
 last drop to zero, gives
 ```math
-\sum_i w_i f_i^B\ge\sum_i w_i(1-p_i^B+e_i^B/2).           \tag{4}
+\sum_i w_i f_i^B\ge\sum_i w_i(1-p_i^B+e_i^B/2).\qquad\text{(4)}
 ```
 Here the reverse order on $`B`$ gives
 $`\sum_{i\in S}e_i^B=H(X_S\mid X_{V\setminus S})`$ for prefixes $`S`$.

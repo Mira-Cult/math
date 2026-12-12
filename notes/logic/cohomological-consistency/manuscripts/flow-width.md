@@ -67,7 +67,7 @@ constructions give
 
 ```math
 \sum_j F(e_1,\ldots,\widehat e_j,\ldots,e_p,e_j)
-     =\prod_i\mu(e_i).                                          \tag{1}
+     =\prod_i\mu(e_i).\qquad\text{(1)}
 ```
 
 
@@ -77,7 +77,7 @@ $`a=\sum_{t\in J}\lambda_t e_t`$. Include $`J=\varnothing`$.
 Compare the sums
 
 ```math
-\sum_b V(a,e_{ijb})=\sum_b V(a,e_{ij'b}) .                      \tag{2}
+\sum_b V(a,e_{ijb})=\sum_b V(a,e_{ij'b}) .\qquad\text{(2)}
 ```
 
 Each variable here belongs to the probe $`J`$ enlarged by its one
@@ -95,7 +95,7 @@ bottom correction is linear in the second entries at common first
 coordinates. We will also use the scalar normalization
 
 ```math
-\sum_{i,b}\mu(e_{i1b})=1 .                   \tag{3}
+\sum_{i,b}\mu(e_{i1b})=1 .\qquad\text{(3)}
 ```
 
 Use $`\mathbb F_p`$ variables tied by binary projections to these

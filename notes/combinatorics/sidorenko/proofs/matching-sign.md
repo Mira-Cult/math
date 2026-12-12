@@ -34,7 +34,7 @@ With any nonnegative type kernel $`w`$ of mean one, put
 ```math
 Z=\mathbb E\left[\prod_{ij\in E(H)}w(a_i,b_j)
                           \prod_{C\subseteq H:\ C\simeq C_4}\Phi_C\right].
- \tag{1}
+\qquad\text{(1)}
 ```
 
 The diagonal matching case is the multi-coordinate sign model with
@@ -99,7 +99,7 @@ T=\sum_{k=0}^d\frac1{k!}\Lambda_k^* F_k\Lambda_k,\qquad
  Z=\mathrm{tr}T^5,\qquad
  \langle1,T1\rangle_\pi=\sum_{k=0}^d\frac{\tau_k}{k!},
  \quad \tau_k=\|M_k\|_{S_4}^4.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 To verify the trace, fix the two diagonal matchings of an original
@@ -146,7 +146,7 @@ All indices stop at $`d`$.
 
 ```math
 Z\ge(1+\tau)^5-\frac{(D\tau_*)^{5/2}}{3\sqrt3}.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 In particular $`Z\ge1`$ whenever $`D\tau_*\le(90\sqrt3)^{2/5}\tau`$.

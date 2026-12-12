@@ -78,7 +78,7 @@ no $`X,Y`$ with
 
 ```math
 X\succeq u,\qquad Y\preceq v,\qquad X\equiv_q Y
-                                                        \tag{1}
+\qquad\text{(1)}
 ```
 
 where the inequalities use pointwise inclusion at equal length and

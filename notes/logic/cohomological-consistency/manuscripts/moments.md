@@ -48,7 +48,7 @@ the corresponding table. The criterion is
 ```math
 \sum_C F_C(s_C)=0\quad(s\in S)
  \qquad\Longrightarrow\qquad
- \sum_C\lambda[F_C]=0,\qquad |C|\le d. \tag{1}
+ \sum_C\lambda[F_C]=0,\qquad |C|\le d.\qquad\text{(1)}
 ```
 
 The displayed scopes need not be constraint scopes. If (1) holds, the

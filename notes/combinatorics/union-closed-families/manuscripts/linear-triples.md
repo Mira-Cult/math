@@ -33,7 +33,7 @@ including none. If $`\mathcal D`$ consists of the members of $`\mathcal B`$
 containing none of the listed sets, then
 ```math
 |\mathcal D|\le (3/4)^m 2^{-s(1-\lambda)}
-      |\mathcal B|^\lambda |\mathcal C|^{1-\lambda}.             \tag{1}
+      |\mathcal B|^\lambda |\mathcal C|^{1-\lambda}.\qquad\text{(1)}
 ```
 
 We prove two numerical inequalities. For $`x=(x_0,x_1,x_2)\ge0`$ put
@@ -43,7 +43,7 @@ L(x)=\frac{\sum x_i-(3-2\sqrt2)\min x_i}{\sqrt2}.
 Use bitwise union $`i\vee j`$ on the two-bit representations of the indices.
 For $`x,y\ge0`$ one has
 ```math
-\sum_{r=0}^3\max_{i\vee j=r}x_i y_j\ge L(x)L(y).             \tag{2}
+\sum_{r=0}^3\max_{i\vee j=r}x_i y_j\ge L(x)L(y).\qquad\text{(2)}
 ```
 To see this, write the left side as $`M`$. By scaling and continuity
 take $`x=(1,a,b)`$ and $`y=(1,c,d)`$. Then
@@ -61,7 +61,7 @@ For $`x,u\ge0`$ the second inequality is
 ```math
 \sum_i x_i^{2\lambda}u_i^{1-\lambda}
    \le \frac34 L(x)^{2\lambda}
-      (\sum u_i+\max u_i)^{1-\lambda}.                          \tag{3}
+      (\sum u_i+\max u_i)^{1-\lambda}.\qquad\text{(3)}
 ```
 By rearranging, write the entries of $`x`$ in descending order $`a,b,c`$,
 and use the same order for $`u`$. The maximum over $`u`$ with
@@ -107,7 +107,7 @@ coordinates by $`3`$, including none. For two such families $`D,D'`$ put
 $`D\vee D'=\{x\vee y:x\in D,\ y\in D'\}`$. We claim
 ```math
 |D||D'|\le (3/4)^{2m}|D\vee D'|^{2\lambda}
-                       (|C(D)||C(D')|)^{1-\lambda}.            \tag{4}
+                       (|C(D)||C(D')|)^{1-\lambda}.\qquad\text{(4)}
 ```
 This is immediate at $`m=0`$. For an induction step let $`D_i`$ be the
 suffixes with first symbol $`i`$, and put
@@ -200,7 +200,7 @@ only decrease a ratio at most one. Therefore
            {|\mathcal C|+|\mathcal B_z|+|\mathcal B_t|}
  \le\frac{q_zd_z^\lambda+q_td_t^\lambda}{1+d_z+d_t}
  \le b\left[\frac{(q_z/c)^{7/5}+(q_t/c)^{7/5}}{2}\right]^{5/7}.
-                                                               \tag{5}
+\qquad\text{(5)}
 ```
 The last inequality uses Hölder and the maximum of
 $`x^\lambda/(1+x)`$ at $`x=\lambda/(1-\lambda)`$.
@@ -213,7 +213,7 @@ Write $`G=g_z+g_t`$, $`H=h_z+h_t`$. Since $`(4/3)^{7/5}<3/2`$,
 The tangent bound in (5) yields
 ```math
 \frac{|\mathcal U^-|}{|\mathcal U|}
-   \ge (1-b)[1+e(G-5H/2)]\ge(1-b)L_0^{G-3H}.                  \tag{6}
+   \ge (1-b)[1+e(G-5H/2)]\ge(1-b)L_0^{G-3H}.\qquad\text{(6)}
 ```
 For the last inequality note $`b<0.1606`$ by taking seventh powers at
 $`k=7`$, so $`e<1/70`$. Thus $`L_0^G\le 1+eG`$ for $`0\le G\le4`$
@@ -232,7 +232,7 @@ $`n_{il}+n_{jl}-2n_{ij}`$. These three exponents sum to zero as $`l`$
 varies. Thus by the arithmetic-geometric mean inequality,
 ```math
 \sum_{|T|=2} N_T\ge3RN_E,\qquad
- \sum_{|T|=1} N_T\ge3R^2N_E.                                  \tag{7}
+ \sum_{|T|=1} N_T\ge3R^2N_E.\qquad\text{(7)}
 ```
 Here $`R>0.349`$ since $`(1-0.1606)^6>0.349`$ and $`R`$ increases
 for $`k\ge7`$. For monotonicity expand
@@ -337,7 +337,7 @@ Here is a certificate of four linear bounds. All numbers are exact.
 Each row proves
 ```math
 u-gd\le c+\sum_{a=1}^5 y_{R_a}\langle R_a(r)\rangle
-                   + y_B\langle B\rangle.                    \tag{8}
+                   + y_B\langle B\rangle.\qquad\text{(8)}
 ```
 The multipliers in the last fifteen columns are displayed in
 millionths.
@@ -383,7 +383,7 @@ in which it is bad, is at most
 b\left[\frac{L_z+L_t}2\right]^{1-\lambda},\qquad
  b=2(1-\lambda)(3/4)^5
        \left(\frac{\lambda}{2(1-\lambda)}\right)^\lambda,
- \qquad L_v=(4/3)^{(g_v+h_v)/(1-\lambda)}2^{-g_v}.          \tag{9}
+ \qquad L_v=(4/3)^{(g_v+h_v)/(1-\lambda)}2^{-g_v}.\qquad\text{(9)}
 ```
 In fact the proof there works directly for any $`T`$ since the steps
 through (5) use only the counts of available alternatives. Here
@@ -395,7 +395,7 @@ Fix $`i\in E`$. Remove the five pairs from $`i`$ one at a time from
 $`\mathcal U_E`$. At a step removing $`\{z,t\}`$ put $`G=g_z+g_t`$.
 We claim the fraction lost is at most
 ```math
-0.20-0.0064G.                                               \tag{10}
+0.20-0.0064G.\qquad\text{(10)}
 ```
 For $`G\ge1`$ this follows from (9) since
 $`L_v\le(3/4)^{g_v}`$. Indeed
@@ -436,7 +436,7 @@ $`E`$ sharing an original edge with $`i`$ and one with $`j`$, as before.
 Over the five steps $`G`$ sums to $`n=n_{ij}+n_{il}`$.
 Multiplying the retention fractions in (10) gives
 ```math
-N_{\{j,l\}}\ge0.8^5(1+0.008n)N_E.                         \tag{11}
+N_{\{j,l\}}\ge0.8^5(1+0.008n)N_E.\qquad\text{(11)}
 ```
 
 ### Restoring the one- and two-vertex states
@@ -451,7 +451,7 @@ at most two edges through omitted root vertices. The same holds in
 every subcollection of the five pairs, by disjointness. Thus we may
 use $`r=0.667`$ by the conditional product comparison, and row two gives
 ```math
-M_j(T)\le0.074N_T+N_\varnothing/3.                            \tag{12}
+M_j(T)\le0.074N_T+N_\varnothing/3.\qquad\text{(12)}
 ```
 
 If $`T=\{j,l\}`$, write $`i`$ for the omitted vertex. In any subcollection
@@ -486,7 +486,7 @@ With row three's multipliers the resulting total error is at most
 $`0.008725694 n_{ij}`$. Together the two rows give
 ```math
 M_j(T)\le 0.463 N_{\{l\}}+
-       \min(0.016,-0.019+0.009n_{ij})N_T.                      \tag{13}
+       \min(0.016,-0.019+0.009n_{ij})N_T.\qquad\text{(13)}
 ```
 
 Count the original states by their intersection $`T`$ with $`E`$,
@@ -536,7 +536,7 @@ give nonpositive expectations, since completing a pair and deleting
 unsupported endpoints respect the restriction. For any row of the
 following table one has
 ```math
-u\le c+gd.                                                     \tag{14}
+u\le c+gd.\qquad\text{(14)}
 ```
 The last ten columns are multipliers in millionths.
 
@@ -571,7 +571,7 @@ Fix $`i\in E`$ and remove its four pairs one at a time from
 $`\mathcal U_E`$. We show that each step loses a fraction at most
 $`0.232`$ of the current states. This implies
 ```math
-N_{E\setminus\{i\}}\ge 0.768^4 N_E.                           \tag{15}
+N_{E\setminus\{i\}}\ge 0.768^4 N_E.\qquad\text{(15)}
 ```
 
 Suppose the pair removed is $`\{z,t\}`$ from the original edge
@@ -606,7 +606,7 @@ w=\Pr(D_z\cap D_t),\quad y=\Pr(B_z\cap B_t).
 Removing $`\{z,t\}`$ loses $`|\mathcal C|(2u-w)`$ states. Before removal
 the number of states divided by $`|\mathcal C|`$ is
 ```math
-1+2d+y-2x.                                                    \tag{16}
+1+2d+y-2x.\qquad\text{(16)}
 ```
 Indeed one may omit $`z`$ and retain $`t`$ exactly on $`B_z\setminus D_t`$,
 and similarly for $`t`$. Both can be omitted exactly on $`B_z\cap B_t`$
@@ -619,7 +619,7 @@ the opposite list removed gives $`x\le-0.077d+0.8y`$ by averaging
 the two applications after multiplying by the probability of the
 conditioning event. We also have
 ```math
-u-w\le0.173(1-u)+0.174(d-x).                                \tag{17}
+u-w\le0.173(1-u)+0.174(d-x).\qquad\text{(17)}
 ```
 For example, on the list from $`z`$, restrict to the event that some
 pair from $`t`$ is active. This is a restriction outside the endpoints

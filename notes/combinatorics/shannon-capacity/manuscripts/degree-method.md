@@ -41,12 +41,12 @@ $`a_2,\ldots,a_k`$ such that at every nonzero block with
 $`i_1=i`$,
 ```math
  M \sum_{j:\,i_j\notin\{i-1,i,i+1\}} a_j
-        \ \le\ \sum_{j:\,i_j\ne i} a_j.                          \tag{1}
+        \ \le\ \sum_{j:\,i_j\ne i} a_j.\qquad\text{(1)}
 ```
 Then
 ```math
        \mathrm{GR}(T)\ \ge\
-          \left(\frac12-\frac{4}{\log_2 M}\right)G .               \tag{2}
+          \left(\frac12-\frac{4}{\log_2 M}\right)G .\qquad\text{(2)}
 ```
 For instance, if each nonzero block separates at most one pair
 of legs, take all weights one and $`M=k-1`$ when $`k\ge3`$.
@@ -68,7 +68,7 @@ this means $`x_{j,i}=0`$. Choose these maps so that for each
 $`i`$ with $`g_i>0`$,
 ```math
  T_i(\,\cdot\,,L_{2,i}y_i^{[a_2]},\ldots,L_{k,i}y_i^{[a_k]})=0
-       \quad\Longrightarrow\quad y_i=0.                           \tag{3}
+       \quad\Longrightarrow\quad y_i=0.\qquad\text{(3)}
 ```
 Such a choice exists. For fixed nonzero $`y_i`$, evaluation
 at the indicated powers of $`y_i`$ is surjective and linear in
@@ -83,7 +83,7 @@ Let $`W`$ be a largest irreducible component of the common zero
 set of the equations $`T(\,\cdot\,,x_2,\ldots,x_k)=0`$ after
 substitution, and $`d=\dim W`$. Then
 ```math
-                       G-d\le\mathrm{GR}(T).                \tag{4}
+                       G-d\le\mathrm{GR}(T).\qquad\text{(4)}
 ```
 Indeed, take a largest component of the original zero set in the
 space of all $`x`$ and multiply it by the $`G`$-dimensional space
@@ -129,7 +129,7 @@ at most $`g_i`$.
 
 We need the estimate
 ```math
- h(S\cup R)+h(S\cap R)\le h(S)+h(R)+e.                           \tag{5}
+ h(S\cup R)+h(S\cap R)\le h(S)+h(R)+e.\qquad\text{(5)}
 ```
 For nonzero finite-dimensional subspaces $`P_0,B,C`$ of a field
 extension of $`K`$, write a product for the $`K`$-linear span of
@@ -163,7 +163,7 @@ limit proves (5).
 
 If $`i\notin S`$ and $`i-1,i+1\in S`$, we claim that
 ```math
-                         h(S\cup\{i\})\le h(S)+e.                 \tag{6}
+                         h(S\cup\{i\})\le h(S)+e.\qquad\text{(6)}
 ```
 If $`g_i=0`$ this is immediate. Otherwise in the output block
 $`i`$ the equations after substitution are homogeneous of degree
@@ -247,7 +247,7 @@ subset of $`C_7^{\boxtimes n}`$. Fix an integer $`M>256`$, put
 $`b=1/2-4/\log_2 M`$, and write $`D=\lceil20 M k^{3/2}\rceil`$.
 Then
 ```math
-     \mathrm{GR}(T)\ \ge\ 7^n b^n 7^{-D}.                 \tag{7}
+     \mathrm{GR}(T)\ \ge\ 7^n b^n 7^{-D}.\qquad\text{(7)}
 ```
 In particular, if $`k=o(n^{2/3})`$, one can take $`M\to\infty`$
 slowly enough that $`D=o(n)`$. The lower exponential rate is then
@@ -271,7 +271,7 @@ distinguished $`p\in P`$, and positive integer weights $`w_j`$ on
 $`P\setminus\{p\}`$ satisfy
 ```math
  M\!\sum_{j\in P\setminus\{p\}:u_j\not\sim u_p}w_j
- \ \le\ \sum_{j\in P\setminus\{p\}:u_j\ne u_p}w_j             \tag{8}
+ \ \le\ \sum_{j\in P\setminus\{p\}:u_j\ne u_p}w_j\qquad\text{(8)}
 ```
 for every supported tuple $`u`$ of each current factor outside at
 most $`D`$ positions. Importantly, the tuple is unrestricted on
@@ -346,7 +346,7 @@ $`S\subseteq V(C_7^{\boxtimes n})`$, let $`U`$ be the product of the
 current factors restricted to $`S^a`$. We show by induction on
 $`a\ge2`$ that
 ```math
-                 \mathrm{GR}(U)\ \ge\ b^n 7^{-D}|S|.    \tag{9}
+                 \mathrm{GR}(U)\ \ge\ b^n 7^{-D}|S|.\qquad\text{(9)}
 ```
 We only use the product test on the full word alphabet to select
 $`P`$ as above, even if the rank estimate is needed on a subset.

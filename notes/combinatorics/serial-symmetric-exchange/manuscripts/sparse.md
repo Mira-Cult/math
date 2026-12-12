@@ -74,7 +74,7 @@ All the arguments below stop if ever a path of length $`k`$ is found.
 
 Here and below an unused column $`c`$ with $`x\in G(c)`$ satisfies
 ```math
- |F(c)\cap G_x\cap T|\le 3L.                               \tag{1}
+ |F(c)\cap G_x\cap T|\le 3L.\qquad\text{(1)}
 ```
 Indeed pivot $`x,b_x`$. Every row of this intersection outside
 $`F_x\cup G(c)`$ becomes a partner of $`c`$, by the support rules.
@@ -88,7 +88,7 @@ same first support bound.
 For an unused column $`c`$ and $`x\in T\cap G(c)`$ put
 $`J=F(c)\cap T`$. We claim
 ```math
- |\{y\in J:x\notin G_y\}|\le 32 k L.                     \tag{2}
+ |\{y\in J:x\notin G_y\}|\le 32 k L.\qquad\text{(2)}
 ```
 Suppose $`|J|>32kL`$, so $`i\notin G(c)`$ by (1) and $`T\subseteq G_i`$.
 Remove from $`J`$ the rows in $`G_x\cup F_x\cup G(c)`$, losing at most
@@ -142,7 +142,7 @@ of them. For every unused column $`c`$ at the state before pivoting
 $`i`$, if $`x_m\in G(c)`$, then
 ```math
  \left|F(c)\cap T\cap\bigcup_{j=1}^m G_{x_j}\right|
- \le 4kL.                                                  \tag{3}
+ \le 4kL.\qquad\text{(3)}
 ```
 
 First exclude all rows in $`\bigcup_j F_{x_j}`$ at cost at most $`kL`$.

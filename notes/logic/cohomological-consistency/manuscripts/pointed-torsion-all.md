@@ -67,7 +67,7 @@ $`0\le u\le a-1`$, put $`J=p^u`$, and let $`g`$ be an integer tester.
 Then
 
 ```math
-cL(g)\equiv pL(Bg)\pmod{p^{e-a+1+u}}           \tag{1}
+cL(g)\equiv pL(Bg)\pmod{p^{e-a+1+u}}\qquad\text{(1)}
 ```
 
 at width $`r`$ plus the cost of $`g`$ and an additional $`J+d-2`$
@@ -121,7 +121,7 @@ Write $`n=m+b`$, $`v=v_p(n!)`$. We have $`m\le h+1`$ by comparison
 with $`(h+1,0)`$. When $`b>0`$,
 
 ```math
-m\ge a+(a-1)b.                              \tag{2}
+m\ge a+(a-1)b.\qquad\text{(2)}
 ```
 
 Indeed $`v-v_p(m!)\ge1+(a-1)b`$ by comparison with $`(m,0)`$.
@@ -137,7 +137,7 @@ in particular $`b\le m`$.
 Use (1) at $`g=(B)_j`$ and $`u=\max(0,\delta-j)`$, giving
 
 ```math
-(c-pj)L((B)_j)\equiv pL((B)_{j+1})\pmod{p^{h+1-j}} .           \tag{3}
+(c-pj)L((B)_j)\equiv pL((B)_{j+1})\pmod{p^{h+1-j}} .\qquad\text{(3)}
 ```
 
 For $`0\le j\le m-1`$ the ordinary scope $`dj\le T_h`$ fits.

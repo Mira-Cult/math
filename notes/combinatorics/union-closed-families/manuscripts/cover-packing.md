@@ -21,7 +21,7 @@ T_i\subseteq S\cap X^i\quad(1\le i\le t),\qquad
 ```
 such that for every $`I\subseteq[t]`$ with $`|I|=1`$ or $`\beta_{|I|}>0`$,
 ```math
-\log|\{y\in F:y\supseteq\bigcup_{i\in I}T_i\}|=L-o(L).     \tag{1}
+\log|\{y\in F:y\supseteq\bigcup_{i\in I}T_i\}|=L-o(L).\qquad\text{(1)}
 ```
 All errors may be taken deterministic and sublinear in $`L`$.
 In particular, write
@@ -31,7 +31,7 @@ In particular, write
 If the covering probability is bounded below by a positive constant,
 then for each $`j<t`$ with $`\beta_j>0`$,
 ```math
-|S|\ge \frac{t}{t-j}\frac{\Gamma(S)}{\log2}-o(L).           \tag{2}
+|S|\ge \frac{t}{t-j}\frac{\Gamma(S)}{\log2}-o(L).\qquad\text{(2)}
 ```
 This last conclusion holds even without $`|S|=O(L)`$, since otherwise
 it is automatic on terms with $`|S|\ge tL/\log2`$.
@@ -63,7 +63,7 @@ a bounded number of label tests so that except on an event of
 probability at most $`\eta`$, every successful tuple lies in a
 product cell in which
 ```math
-\mathbb E(|S\setminus G_t|\mid\text{product cell})\le\eta |S| . \tag{3}
+\mathbb E(|S\setminus G_t|\mid\text{product cell})\le\eta |S| .\qquad\text{(3)}
 ```
 Indeed sample $`d`$ independent uniform labels of $`S`$ and test them
 in every row. A successful tuple fails to cover a tested label
@@ -92,7 +92,7 @@ by independence. For the other labels, a recorded input gives a
 one except with conditional probability at most $`\theta`$.
 Hence the mean number of labels with no recorded one is at most
 ```math
-KL(\eta/\theta^t+\theta).                                  \tag{4}
+KL(\eta/\theta^t+\theta).\qquad\text{(4)}
 ```
 Assign each label with a recorded one to the first row recording
 a one there. Its assigned set $`T_i`$ lies in $`X^i`$. By (4) and

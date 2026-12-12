@@ -510,7 +510,7 @@ $`L=D(S)`$ and $`L_C`$ for its projection. Initially put
 $`v=\mu+2m`$. We have through this level the arrow laws and
 
 ```math
-D(U_C(v))=L_C                             \tag{1}
+D(U_C(v))=L_C\qquad\text{(1)}
 ```
 
 for every $`C`$. Indeed the homogeneous lemma applies at level

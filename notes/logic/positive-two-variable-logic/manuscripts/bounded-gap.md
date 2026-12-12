@@ -37,14 +37,14 @@ Suppose we have two languages $`A,B\in\mathcal C`$ with
 ```math
 A\cap Y=\varnothing,\qquad X\subseteq B,
                  \qquad W\cap B\subseteq A .
-                 \tag{1}
+\qquad\text{(1)}
 ```
 
 Then separation is equivalent to membership of
 
 ```math
 A\cup(B\cap X)
-                 \tag{2}
+\qquad\text{(2)}
 ```
 
 in $`\mathcal C`$. Indeed (2) separates the inputs as sets.
@@ -88,7 +88,7 @@ For the current expression decide the two questions
  \text{(a)} &\text{Can some } U_N\text{ be separated from }Y?\\
  \text{(b)} &\text{Can }X\text{ be separated from some }U_N?
  \end{array}
- \tag{3}
+\qquad\text{(3)}
 ```
 
 We give these decisions below. If both answers are negative, **no**

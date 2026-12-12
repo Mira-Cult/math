@@ -30,7 +30,7 @@ only on each $`f_i`$ such that
 ```math
 s(\pi\widetilde x)=s(0)+\sum_i Q_i(\widetilde x_i)
                                       + H(\widetilde x),
-                 \qquad \deg H\le 2p-1.                         \tag{A}
+                 \qquad \deg H\le 2p-1.\qquad\text{(A)}
 ```
 
 In particular no rank bound on $`R`$ is needed. The $`Q_i`$ vanish at
@@ -286,7 +286,7 @@ further virtual additive reading of weight $`p`$:
 
 ```math
 a=b'_1-\sum_j c_j b'_{j1}
-                         +(L-L^p)/p\bmod p .                    \tag{1}
+                         +(L-L^p)/p\bmod p .\qquad\text{(1)}
 ```
 
 The expression is a polynomial of weight at most $`p`$, using the

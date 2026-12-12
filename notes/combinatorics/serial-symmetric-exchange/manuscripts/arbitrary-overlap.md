@@ -66,7 +66,7 @@ Put
 A call asks for $`h`$ further steps, with
 ```math
  t+h\le k,\qquad h\le v_r(|S|),\qquad e+W(h)\le1/4.
- \tag{1}
+\qquad\text{(1)}
 ```
 The call either obtains an actual path of length $`k`$ from the original
 family or makes fixed choices of $`x\in S`$ and $`h`$ further steps,
@@ -116,7 +116,7 @@ $`F_c=S`$ when none exists. Define $`G_c`$ similarly in the second test.
 The dual closure rule gives
 ```math
  c\in\mathrm{cl}_{N_P}(U+F_c),\qquad
- c\in\mathrm{cl}_{N_Q}(U+G_c).                           \tag{2}
+ c\in\mathrm{cl}_{N_Q}(U+G_c).\qquad\text{(2)}
 ```
 When $`F_c\ne S`$ and $`x\in F_c`$, the point $`x`$ lies outside the
 closure of $`S-F_c`$ in $`L^+_P(\{c\})`$. The analogous rule applies
@@ -128,7 +128,7 @@ Suppose some $`c`$ has both supports of size at least $`\epsilon s`$
 and one of size at least $`\delta s`$. We find disjoint sets $`I,J`$,
 with no heavy set of either test meeting both, of sizes at least
 ```math
- |I|\ge \epsilon\delta^2s/1024,\qquad |J|\ge\delta^2s/1024.     \tag{3}
+ |I|\ge \epsilon\delta^2s/1024,\qquad |J|\ge\delta^2s/1024.\qquad\text{(3)}
 ```
 First discard the pairwise intersections within each test, fewer
 than $`\epsilon s/10`$ rows altogether since
@@ -180,7 +180,7 @@ be disjoint sets of size at least $`b^{-6000}s`$ each. Suppose the
 columns can be ordered as $`c_1,\ldots,c_{j-1}`$ with
 ```math
  A_i\subseteq F_{c_i},\qquad
- A_\ell\subseteq S-F_{c_i}\quad (\ell>i).                   \tag{4}
+ A_\ell\subseteq S-F_{c_i}\quad (\ell>i).\qquad\text{(4)}
 ```
 The group order in this test can be chosen separately from the
 order in which the path is constructed.
@@ -205,7 +205,7 @@ Then $`S+T`$ spans $`L^+(C)`$ since $`C`$ is spanned by $`S`$ there and
 $`S+T`$ spans $`L`$. It follows that
 ```math
  T+\{x_i:i\lt j\}+A_j
- \quad\text{spans }L^+(C).                                  \tag{5}
+ \quad\text{spans }L^+(C).\qquad\text{(5)}
 ```
 For independent uniform representatives $`x_i\in A_i`$, the probability
 that $`T+x_1+\cdots+x_j`$ fails to be a basis of $`L^+(C)`$ is at most

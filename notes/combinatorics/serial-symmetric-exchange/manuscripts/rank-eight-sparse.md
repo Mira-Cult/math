@@ -47,7 +47,7 @@ Moreover the first step of the exchange in $`N`$ shows that for some
 $`i\in X,b\in C-G`$,
 ```math
  U-i+b\text{ is a basis in }P,\qquad
- F+(C-G-b)+i\text{ is a basis in }Q.                 \tag{1}
+ F+(C-G-b)+i\text{ is a basis in }Q.\qquad\text{(1)}
 ```
 
 ## Enumerating possible restrictions

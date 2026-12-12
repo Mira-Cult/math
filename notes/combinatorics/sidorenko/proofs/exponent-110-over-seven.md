@@ -15,7 +15,7 @@ moment,
  \|G^{21/22}\|_{L^{22/15}(\nu)\to L^{22/7}(\mu)}^{110/7}
    &\le t(H,G).
  \end{aligned}
- \tag{1}
+\qquad\text{(1)}
 ```
 
 The kernel power is pointwise. Testing with constants gives
@@ -68,7 +68,7 @@ We use
 ```math
 f\ge r,\qquad s\ge 2r,\qquad
  [IJKU]=2q-r=R+m-r,\qquad [IJKVW]=t+2\gamma .
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Indeed $`JV,KW`$ are edges, and $`J,K`$ are independent given
@@ -136,7 +136,7 @@ We verify that the cost $`K_1`$ satisfies
 
 ```math
 K_1\le 5R-5r+t .
- \tag{3}
+\qquad\text{(3)}
 ```
 
 In L, given $`A,D`$ the two groups $`X,B,V`$ and $`Y,C,W`$
@@ -189,7 +189,7 @@ $`B`$ present. Thus
 
 ```math
 [BCDXY]_{\rm N}=e+2\gamma .
- \tag{4}
+\qquad\text{(4)}
 ```
 
 **Construction 2.** Start with $`30958`$ distributed as
@@ -220,7 +220,7 @@ of $`X`$ costs $`e+2\gamma-b_1`$. Hence the total cost is
 
 ```math
 K_2=2e+6\gamma+b_1-2b_0.
- \tag{5}
+\qquad\text{(5)}
 ```
 
 **Construction 3.** Start with $`04965`$ distributed as
@@ -260,7 +260,7 @@ $`R+m-r-t`$ by (2). Summing gives
 
 ```math
 K_3=4R-2r+2b_3-2s-b_2 .
- \tag{6}
+\qquad\text{(6)}
 ```
 
 **A combined bound.** In N put $`h=[CDVY]`$. Then
@@ -297,7 +297,7 @@ Thus (5), (6) and $`s\ge2r`$ give
 
 ```math
 K_2+2K_3\le\tfrac{29}2R-\tfrac{23}2m-13r+2e+4t .
- \tag{7}
+\qquad\text{(7)}
 ```
 
 ## Construction 4
@@ -347,7 +347,7 @@ the identities. Thus this draw costs $`\gamma+e-f`$, and
 
 ```math
 K_4=\tfrac{11}2R-5r+\tfrac52m-t-l+e-f .
- \tag{8}
+\qquad\text{(8)}
 ```
 
 We need two lower bounds on $`l`$. The projections at $`AX`$
@@ -371,7 +371,7 @@ Substituting the two bounds in (8) and using $`f\ge r`$ gives
  K_4&\le\tfrac{11}2R-5r+\tfrac52m-t-e,\\
  K_4&\le\tfrac{11}2R-6r+\tfrac32m-t .
  \end{aligned}
- \tag{9}
+\qquad\text{(9)}
 ```
 
 ## Combining the constructions
@@ -382,7 +382,7 @@ The best cost $`K`$ satisfies
 ```math
 35K\le 7K_1+3(K_2+2K_3)+19K_4
       \le 183R-182r .
- \tag{10}
+\qquad\text{(10)}
 ```
 
 For the last inequality use (3), (7) and respectively six and
@@ -398,7 +398,7 @@ since all vertices have law $`\sigma`$. Hence (10) becomes
 
 ```math
 35K_0\le183R_0-182r_0-18a.
- \tag{11}
+\qquad\text{(11)}
 ```
 
 For a positive symmetric kernel $`L_0`$, put

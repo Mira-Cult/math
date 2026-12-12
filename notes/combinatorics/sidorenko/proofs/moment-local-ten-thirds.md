@@ -12,7 +12,7 @@ $`\mathbb E W^{10/3}\le M<\infty`$, as $`x\downarrow0`$,
 
 ```math
 t(H,W)\ \ge\ 1+5x-O_M(x^{1+1/400}).
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Consequently, for each $`M`$ there is $`c_M>0`$ such that
@@ -38,7 +38,7 @@ $`0\le G\le W`$ and $`\eta=\mathbb E G`$, then
 
 ```math
 \|G\|_{S_4}\le(1+\sqrt2)\epsilon+2\sqrt\eta.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Take $`\eta>0`$, since otherwise the claim is immediate. Let $`d,e`$
@@ -103,7 +103,7 @@ If $`W\le c_I,c_J`$ on the respective sets, then
 
 ```math
 \|K_{IJ}\|_{S_4}\le\sqrt{c_I c_J}\,\epsilon^2.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Indeed on product law the square of the operator with kernel $`K`$
@@ -126,7 +126,7 @@ For $`I\subseteq\{W>t\}`$ the moment bound gives
 
 ```math
 \eta_I\le M t^{-7/3},\qquad \|W_I\|_{S_2}^2\le M t^{-4/3}.
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Thus
@@ -136,7 +136,7 @@ Thus
  \eta_A=O(\epsilon^{133/60}),\quad
  \|W_A\|_{S_4}=O(\epsilon),\quad
  \|W_G\|_{S_2}=O(\epsilon^{76/75}).
- \tag{5}
+\qquad\text{(5)}
 ```
 
 The $`S_4`$ estimate uses (2).
@@ -147,7 +147,7 @@ denote the constant function on $`E`$. We have
 ```math
 \|T_E\mathbf1-\mathbf1\|_2=O(\epsilon^{2+1/24}),\qquad
  \|T_E1_A\|_2=O(\epsilon^{2+1/24}).
- \tag{6}
+\qquad\text{(6)}
 ```
 
 For the first, the norm of $`F`$ on $`E`$ is at most
@@ -189,7 +189,7 @@ The parenthesis is nonnegative since $`m_3\ge-nm_2`$. Hence
 ```math
 t(H,W)\ge\mathrm{tr}T_E^5
  \ge1+5x+\mathrm{tr}Z^5-O(\epsilon^{49/12}).
- \tag{7}
+\qquad\text{(7)}
 ```
 
 The first inequality again uses the nonnegative kernel.
@@ -213,7 +213,7 @@ Consequently
  =5\left(\|Z_t^2 1_A\|_2^2+
  2\langle Z_t^2 1_A,Z_t^2 1_L\rangle\right)
  =O(\epsilon^{49/12}).
- \tag{8}
+\qquad\text{(8)}
 ```
 
 ## The remaining block words
@@ -230,7 +230,7 @@ By (3) and (5),
 ```math
 \|J\|_{S_4}=O(\epsilon^{13/20}),\qquad
  \|B\|_{S_4}=O(\epsilon).
- \tag{9}
+\qquad\text{(9)}
 ```
 
 Here and below the constant blocks have $`S_4`$ norm
@@ -241,7 +241,7 @@ operator norms we obtain
 ```math
 \|f-1_A\|_2+\|g-1_A\|_2+\|R1_A\|_2+\|J^*1_A\|_2
  =O(\epsilon^{2+1/24}).
- \tag{10}
+\qquad\text{(10)}
 ```
 
 Indeed $`J1_L`$ and $`T_{LL}1_L`$ are the two restrictions of
@@ -291,7 +291,7 @@ The three terms $`P,S,K`$ give
 \langle1_G,R1_A\rangle
  \le\eta_G\eta_A+2\|U\|_{10/3}(\eta_G\eta_A)^{7/10}
  +\epsilon^2\|W_G\|_{S_2}\|W_A\|_{S_4}.
- \tag{11}
+\qquad\text{(11)}
 ```
 
 For $`S`$ the integrand for either summand reduces to $`U`$ times

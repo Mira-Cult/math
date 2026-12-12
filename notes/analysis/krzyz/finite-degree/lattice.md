@@ -34,7 +34,7 @@ gives $`|c_j|=\sqrt{\lambda_j}\le\lambda_j`$. Thus
 $`|d\psi/d\theta|\le L/2`$, whence $`|dL/d\theta|\le L\sqrt{L-n^2}`$.
 In the coordinate $`y=n\theta`$ this reads
 ```math
- \left|\frac{ds}{dy}\right|\le s\sqrt{2s-1}. \tag{10}
+ \left|\frac{ds}{dy}\right|\le s\sqrt{2s-1}.\qquad\text{(10)}
 ```
 For equally spaced atoms of mass $`1/n`$ the slope is
 $`s=\frac12\csc^2((y-y_0)/2)`$ for a suitable $`y_0`$, which gives equality.
@@ -79,7 +79,7 @@ Pairing the two starting phases just as there gives for $`0<v\le\pi/2`$
 ```math
  \frac E2\ge
  \int_0^{\min(v,a_-)}W_-(u)(1-\cos(v-u))\,du+
- \int_0^{a_+}W_+(u)(1-\cos(v-u))\,du. \tag{11}
+ \int_0^{a_+}W_+(u)(1-\cos(v-u))\,du.\qquad\text{(11)}
 ```
 Here $`a_\pm<\pi/2`$ by the table, and the cutoff $`v`$ prevents any overlap
 in the middle interval. In (11) we require both crossings and hence $`v>0`$.

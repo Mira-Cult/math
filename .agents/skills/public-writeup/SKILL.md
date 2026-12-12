@@ -264,8 +264,11 @@ December 2026 GitHub checks, `\operatorname` triggered a macro error,
 a literal less-than sign before a letter could truncate a display, and
 formulas inside link labels could disappear. Where appropriate use
 `\mathrm` for upright labels, `\lt` in displays, and plain link text with
-the formula outside the link. Compare the rendered result with the source
-after any such edit.
+the formula outside the link. GitHub also skipped indented math fences
+in lists and stacked some displays with `\tag` vertically. Use unindented
+display fences and put the equation number in ordinary text inside the
+display when needed. Compare the result with the source. Check the shape
+of numbered equations visually even when all symbols are present.
 
 Publish on the repository's permitted branch/PR workflow without overwriting
 active work. Preserve source history. Check the published revision, links and

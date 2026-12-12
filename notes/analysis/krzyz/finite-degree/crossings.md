@@ -52,7 +52,7 @@ $`w=\min(1,\tau(s-1))`$ over its outer parts $`s>1`$, in the same coordinate.
 With the replacement above, the coupling argument before (6) of [the slope comparison](slope.md#coupling-and-summation)
 gives
 ```math
- \mathcal L\ge W-2K^+_\gamma-2\tau v+(2+\tau)(2v-D)+E, \tag{7}
+ \mathcal L\ge W-2K^+_\gamma-2\tau v+(2+\tau)(2v-D)+E,\qquad\text{(7)}
 ```
 where the previously discarded nonnegative terms are
 ```math
@@ -68,7 +68,7 @@ For $`a>1`$ set $`q_a=q(a)`$ and $`\tau_a=1/(a-1)`$. We claim that when
 $`q_2\le v\le\pi/2`$,
 ```math
  E\ge2\sum_{a\in\{2,\gamma\}}\int_0^{q_a}
-       (V(u)-\tau_a)(1-\cos(v-u))\,du. \tag{8}
+       (V(u)-\tau_a)(1-\cos(v-u))\,du.\qquad\text{(8)}
 ```
 In this range both crossings $`l,r`$ exist. At $`l`$ use phase $`b=-g`$
 and at $`r`$ use $`b=g`$. On either side of either crossing, put
@@ -107,7 +107,7 @@ Let $`P(z)=z^2/2-z^4/24`$. For the parameters $`v_0`$ in the table below set
 ```
 We have for every $`v\ge0`$
 ```math
- (2+\tau)(2v-D)+E\ge2(pv+b_0). \tag{9}
+ (2+\tau)(2v-D)+E\ge2(pv+b_0).\qquad\text{(9)}
 ```
 First suppose $`q_2\le v\le\pi/2`$. Use $`D\le2\sin v`$, (8), and
 $`1-\cos z\ge P(z)`$ on $`|z|\le\pi/2`$ to bound the left side below by

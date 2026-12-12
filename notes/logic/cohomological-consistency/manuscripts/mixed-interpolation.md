@@ -209,7 +209,7 @@ modulo $`p`$ a polynomial of degree at most $`C_e p`$ in low digits
 vanishing on $`X'`$. Then
 
 ```math
-E L^p=0\bmod p^2.                  \tag{A}
+E L^p=0\bmod p^2.\qquad\text{(A)}
 ```
 
 Indeed the pairing with $`L`$ on the module of compatible table
@@ -403,7 +403,7 @@ if $`m\le m(d)`$ and
 
 ```math
 F+pG=0\pmod {p^2}\quad\text{on }S,\qquad
-           F\in A(d,m),\quad G\in B(b(d)),                         \tag{1}
+           F\in A(d,m),\quad G\in B(b(d)),\qquad\text{(1)}
 ```
 
 then the same equality holds in expectation. Here $`pG`$ is
@@ -461,7 +461,7 @@ and low descent applies. We show directly that
 
 ```math
 R+G=0\text{ on }S\quad\Longrightarrow\quad
-                             \langle R\rangle+\langle G\rangle=0. \tag{2}
+                             \langle R\rangle+\langle G\rangle=0.\qquad\text{(2)}
 ```
 
 
@@ -539,7 +539,7 @@ that projection, written as a linear combination of ambient low
 digits. The contribution of $`R`$ is exactly
 
 ```math
--\sum_i\bar a_i V_i^{\otimes p},          \tag{3}
+-\sum_i\bar a_i V_i^{\otimes p},\qquad\text{(3)}
 ```
 
 where bars indicate residues. Indeed use the $`p`$-argument formula
@@ -558,7 +558,7 @@ together with (3). Consequently
 
 ```math
 \sum_j c_j P_j-\sum_i\bar a_i V_i=0
-                                      \qquad\text{on }S.           \tag{4}
+                                      \qquad\text{on }S.\qquad\text{(4)}
 ```
 
 For lifts take $`\widetilde V_i=[v_i]-\widetilde l_i`$, using an
@@ -568,7 +568,7 @@ diagonal expectation
 
 ```math
 \frac{1}{p}E\left(\sum_j\widetilde c_j\widetilde P_j^p
-                     -\sum_i a_i\widetilde V_i^p\right)\pmod p.    \tag{5}
+                     -\sum_i a_i\widetilde V_i^p\right)\pmod p.\qquad\text{(5)}
 ```
 
 Indeed the subtracted $`p`$th power of the lifted relation (4)
@@ -620,7 +620,7 @@ $`p^2`$ on $`S\times S`$. Then its diagonal has zero raw expectation
 at width
 
 ```math
-C_c(r+p\log(p+1))+m+1+W(d').                    \tag{6}
+C_c(r+p\log(p+1))+m+1+W(d').\qquad\text{(6)}
 ```
 
 The proof records the precise torsion issue.
@@ -819,7 +819,7 @@ We claim that both on $`S`$ and in expectation this new numerator
 satisfies
 
 ```math
-pN_0+pF+p^2T=L([u])+p^2J\pmod {p^3},             \tag{7}
+pN_0+pF+p^2T=L([u])+p^2J\pmod {p^3},\qquad\text{(7)}
 ```
 
 where $`L`$ is a low polynomial of degree $`O_c(p)`$ divisible in

@@ -170,7 +170,7 @@ $`\Phi(u^p)`$, proving property 1. If $`Z_q=\sum_u z_u u`$ then
 ```math
 \Phi(Q(Z_q))=
           \frac{\widehat M(Z_q,\ldots,Z_q)-\sum_u z_u B_u}{p}
-                      \bmod p.                                 \tag{4}
+                      \bmod p.\qquad\text{(4)}
 ```
 
 Indeed on a nonconstant cyclic orbit of $`p`$ input monomials
@@ -190,7 +190,7 @@ B_{t_jv}=
     \sum_{i,\,|\gamma|\le3} h_{i\gamma}\widehat\chi_{i,\gamma}(v)
            +p\sum_{i,\,|\delta|\le3p} k_{i\delta}
                              \widehat\chi_{i,\delta}(v)
-                   \pmod {p^2}.                                \tag{5}
+                   \pmod {p^2}.\qquad\text{(5)}
 ```
 
 For this, restrict each slot of $`\widehat M`$ under multiplication
@@ -202,7 +202,7 @@ field restriction is
 \Phi(t_j^p v_1\cdots v_p)
          =\sum_{i,\delta}d_{i\delta}
                            \chi_{i,\delta}(v_1\cdots v_p),
-                         \qquad |\delta|\le3p,                    \tag{6}
+                         \qquad |\delta|\le3p,\qquad\text{(6)}
 ```
 
 by the first consequence above, applying it after retaining
@@ -265,7 +265,7 @@ $`d`$ then uses the observation
 
 ```math
 \widehat\chi_{i,\delta}(Z_{x,d})
-                       \qquad (0\lt d\lt q).                           \tag{7}
+                       \qquad (0\lt d\lt q).\qquad\text{(7)}
 ```
 
 For the terms multiplied by $`p`$, the marker orders $`|\delta|`$

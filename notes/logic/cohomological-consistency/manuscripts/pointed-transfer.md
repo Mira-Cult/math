@@ -60,7 +60,7 @@ groups. In the equations
 
 ```math
 v_g+\sum_{h\ne g}\sum_{l=1}^{k+1}\epsilon_{gh}t_{gh,l}
-                              =c_g                             \tag{1}
+                              =c_g\qquad\text{(1)}
 ```
 
 use opposite signs at the two ends, with $`t_{gh,l}=t_{hg,l}`$.
@@ -165,7 +165,7 @@ equation (1), at this height. The resulting lower bound for moment
 width over $`\mathbb Z/p^e\mathbb Z`$ is
 
 ```math
-r+d-1+t .                            \tag{2}
+r+d-1+t .\qquad\text{(2)}
 ```
 
 Here we use that construction at the empty pin. Its field $`\mathbb F_p`$ embeds in $`F`$, and an

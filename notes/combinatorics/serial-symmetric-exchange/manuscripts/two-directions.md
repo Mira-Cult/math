@@ -35,7 +35,7 @@ steps as $`s`$ grows. We build on the [sparse case](either.md).
 Reduce each $`D_c`$ to an inclusion-minimal set. Thus, for example,
 if $`c`$ has type $`P`$ then for every $`x\in D_c`$,
 ```math
- x\in\mathrm{cl}_{P^S}(U_P+c+(D_c-x)).                 \tag{1}
+ x\in\mathrm{cl}_{P^S}(U_P+c+(D_c-x)).\qquad\text{(1)}
 ```
 This follows by exchange in the closure operator.
 
@@ -44,7 +44,7 @@ This follows by exchange in the closure operator.
 In one run use any pool $`S'\subseteq S`$ of at least $`s/2`$ rows.
 We either find $`k`$ steps or produce disjoint $`I,Z\subseteq S'`$ with
 ```math
- |I|\le3k,\qquad |Z|\ge s/W.                               \tag{2}
+ |I|\le3k,\qquad |Z|\ge s/W.\qquad\text{(2)}
 ```
 The type $`P`$ columns with $`D_c`$ meeting $`Z`$ and avoiding $`I`$ will
 have total rank at most $`2k`$ in $`Q^Z`$, and likewise with $`P,Q`$
@@ -125,7 +125,7 @@ in either graph and satisfies
 Partition the columns with $`D_c\cap I=\varnothing`$ into
 $`C_P+C_Q`$ with
 ```math
- r_{P^R}(C_P),\quad r_{Q^R}(C_Q)\le 2k.                    \tag{3}
+ r_{P^R}(C_P),\quad r_{Q^R}(C_Q)\le 2k.\qquad\text{(3)}
 ```
 Members of $`Y`$ may be assigned arbitrarily. For any other such
 column locally assigned to $`P`$, if its current exception set
@@ -284,7 +284,7 @@ If $`s\ge (d+1)l M_0`$, the algorithm can find $`k`$ steps or produce
 a set $`C`$ of $`d+1`$ columns such that
 ```math
  C\text{ is independent in both }P^S/Z,\ Q^S/Z
- \quad\text{for every } Z\subseteq S,\ |Z|\le q.            \tag{4}
+ \quad\text{for every } Z\subseteq S,\ |Z|\le q.\qquad\text{(4)}
 ```
 This keeps the deterministic polynomial running time with just the
 original oracle. Consequently the local theorem with this size bound
@@ -311,7 +311,7 @@ so any covered node gives $`k`$ steps. If every branch closes, let
 $`F`$ be the union of the recorded columns. For every $`D\subseteq S`$,
 $`|D|\le l`$, and every partition $`F=F_P+F_Q`$, we have
 ```math
- r_{P^S/D}(F_P)+r_{Q^S/D}(F_Q)\ \ge\ d+1.                    \tag{5}
+ r_{P^S/D}(F_P)+r_{Q^S/D}(F_Q)\ \ge\ d+1.\qquad\text{(5)}
 ```
 Indeed follow the branch assigning each recorded column according
 to the partition. Just as above the $`d+1`$ choices are independent

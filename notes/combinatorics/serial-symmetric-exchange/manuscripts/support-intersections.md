@@ -27,7 +27,7 @@ a class in their $`Q`$ partition whose complement $`D_c`$ has size at
 most $`L`$, with $`L\ge1`$. Call these columns ordinary. We claim that
 the family gives a path of total length $`k`$ if
 ```math
- s\ge 2^{12}(k^5 L+k^2(a+k)).                              \tag{1}
+ s\ge 2^{12}(k^5 L+k^2(a+k)).\qquad\text{(1)}
 ```
 
 For each $`x\in S`$ take as candidates the ordinary columns with

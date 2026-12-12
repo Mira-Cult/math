@@ -18,7 +18,7 @@ D=L-H(\sigma),\quad p_i=\mathbb E_\sigma X_i,\quad
 
 **Theorem.** With constants depending only on $`c`$,
 ```math
-\tau L+\sqrt{DL}=\Omega_c(\log L)\qquad(L\to\infty).           \tag{1}
+\tau L+\sqrt{DL}=\Omega_c(\log L)\qquad(L\to\infty).\qquad\text{(1)}
 ```
 In particular if $`a\le c`$ then
 ```math
@@ -32,13 +32,13 @@ More precisely, take $`d=\tau+\sqrt D`$. For all sufficiently small
 $`d>0`$ and every $`0<\eta<c/2`$ we have
 ```math
 \frac D\eta+\int_{c-\eta}^{a}r(V_y)\,dy
-       \ \ge\ \Omega_c\big(\log(1/d)\big),                   \tag{2}
+       \ \ge\ \Omega_c\big(\log(1/d)\big),\qquad\text{(2)}
 ```
 where the integral is zero if its upper endpoint is smaller.
 For example if $`a\le c`$ and $`D\to0`$, then for some constant $`C>0`$
 ```math
 r\big(V_{c-CD/\log(1/D)}\big)
-             =\Omega_c\big((\log(1/D))^2/D\big).             \tag{3}
+             =\Omega_c\big((\log(1/D))^2/D\big).\qquad\text{(3)}
 ```
 Thus when the entropy deficit is of order $`(\log L)^2/L`$, the
 logarithm of the number of patterns on the points with frequencies
@@ -70,7 +70,7 @@ $`\beta`$ we claim
  &\le D_\mu+I_\mu(X;M\mid X_S)
          +(1+1/c)\int_0^1 r(J_u)\,du,\\
  J_u&=\{i\notin S:(1-u)(1-q_i)>c\}.
- \end{aligned}                                              \tag{4}
+ \end{aligned}\qquad\text{(4)}
 ```
 
 Indeed, choose $`u`$ uniformly on $`[0,1]`$ independently of $`X,M`$.
@@ -102,7 +102,7 @@ By conditional independence of the marks,
 ```math
 I_\mu(X;M\mid X_S)
  \le\sum_{i\notin S}\big[h(q_i\alpha_i)-q_i h(\alpha_i)\big]
- \le\sum_{i\notin S}\min\{h(q_i),-q_i\log q_i\cdot\lambda_i\}.   \tag{5}
+ \le\sum_{i\notin S}\min\{h(q_i),-q_i\log q_i\cdot\lambda_i\}.\qquad\text{(5)}
 ```
 Indeed conditional on $`X_S`$ the marks inside $`S`$ are independent of
 the row and the remaining marks. Use subadditivity for the remaining
@@ -127,7 +127,7 @@ As in the [two-law argument](equal-readings.md#large-upper-sets-for-laws-of-near
 sample a list of $`k`$ independent points of law $`w`$ and write $`S`$
 for the set of its distinct points. For $`k`$ above a fixed constant,
 ```math
-\mathbb E_S[D_t(S)-H(P_S)]\ge\gamma k\qquad(t\ge2).           \tag{6}
+\mathbb E_S[D_t(S)-H(P_S)]\ge\gamma k\qquad(t\ge2).\qquad\text{(6)}
 ```
 This uses the proof of (14) there, whose gain is $`\gamma`$ times
 the list length. The exponential moment is taken under $`\pi`$,
@@ -139,7 +139,7 @@ not change the pattern probabilities or entropies on the left.
 It follows from (4) and (6) that
 ```math
 K\le C_1\left(1+D_\mu+I_\mu(X;M)
-      +\int_0^1 r\big(\{i:(1-u)(1-q_i)>c\}\big)\,du\right).   \tag{7}
+      +\int_0^1 r\big(\{i:(1-u)(1-q_i)>c\}\big)\,du\right).\qquad\text{(7)}
 ```
 Here $`I_\mu(X;M\mid X_S)\le I_\mu(X;M)`$ by the chain rule.
 
@@ -207,12 +207,12 @@ write $`B=\sum_i\lambda_i`$ and let the uniform abundance be
 $`c+\varepsilon`$. As $`\varepsilon\downarrow0`$,
 ```math
 D_\mu+I_\mu(X;M)=\Omega_c(\log(1/\varepsilon)),
- \qquad B=\Omega_c(\log(1/\varepsilon)).                     \tag{8}
+ \qquad B=\Omega_c(\log(1/\varepsilon)).\qquad\text{(8)}
 ```
 Furthermore, if $`D_\mu\to0`$, then
 ```math
 I_\mu(X;M)=\Omega_c(\log(1/D_\mu)),\qquad
- \sum_i\min(1,\lambda_i)=\Omega_c(\log(1/D_\mu)).              \tag{9}
+ \sum_i\min(1,\lambda_i)=\Omega_c(\log(1/D_\mu)).\qquad\text{(9)}
 ```
 
 Indeed $`B>0`$ by [nonattainment](nonattainment.md). Take

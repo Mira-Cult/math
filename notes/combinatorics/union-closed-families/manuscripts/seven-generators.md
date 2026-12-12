@@ -26,7 +26,7 @@ Use the setup of the [five-occurrence proof](five-generators.md),
 $`E_p=\{i:p\in A_i\}`$. If the conclusion fails there is a random
 admissible $`S`$, a union of edges with antitone law, satisfying
 ```math
-\Pr(e\subseteq S)>1/2\qquad\text{for every edge }e.                 \tag{1}
+\Pr(e\subseteq S)>1/2\qquad\text{for every edge }e.\qquad\text{(1)}
 ```
 Entropies and logarithms use bits and $`b=1/\ln 2`$.
 
@@ -45,7 +45,7 @@ $`A\sqcup L=[n]`$, with $`B\subseteq L`$. Write $`X=S\cap A`$, $`Y=S\cap L`$,
 $`m_i=\Pr(i\in X)`$, $`\ell_i=\Pr(i\in L\setminus B)`$. As there,
 ```math
 m_i>(1-\theta)/2,\qquad 2m_i-\Pr(i\in A)>\ell_i,\qquad
- \ell_i<.501.                                                       \tag{2}
+ \ell_i<.501.\qquad\text{(2)}
 ```
 
 For **any** $`i\in S\setminus B`$ delete $`i`$, take the union of all edges
@@ -54,7 +54,7 @@ if some other present vertex of $`A\cup B`$ is lost. Write $`u_i^H,u_i^L`$
 for the probabilities of bad deletion with $`i`$ high and low respectively,
 and $`u_i=u_i^H+u_i^L`$. The argument for (3) there gives
 ```math
-\sum_i u_i\le6.01\theta\sum_i\ell_i.                               \tag{3}
+\sum_i u_i\le6.01\theta\sum_i\ell_i.\qquad\text{(3)}
 ```
 Indeed a blocking vertex can block at most six deletions, and conditional
 on $`S`$ it has probability at most
@@ -67,7 +67,7 @@ these values. Write $`f_i(W,x)=H(Y\mid\pi_i Y)`$ for $`i\in x`$, zero
 otherwise, and $`f_i=\mathbb E f_i(W,X)`$. By the high deletion bound
 (4) there with tangent one,
 ```math
-f_i+16u_i^H\ge b(2m_i-\Pr(i\in A))>1.44\ell_i.                    \tag{4}
+f_i+16u_i^H\ge b(2m_i-\Pr(i\in A))>1.44\ell_i.\qquad\text{(4)}
 ```
 
 For $`i\in L\setminus B`$ write $`p_i^*=\Pr(i\in Y\mid W,X=x)`$, and
@@ -83,7 +83,7 @@ For a low deletion extend the projection by $`\pi_i Y=Y`$ when $`i`$ is
 absent. Then for $`i\in L\setminus B`$,
 ```math
 H(Y\mid\pi_i Y)\ge D(p_i^*)-16\Pr(\text{bad deletion of }i\mid W,X=x).
-                                                                         \tag{5}
+\qquad\text{(5)}
 ```
 Indeed $`Y`$ is uniform on a fiber of size $`N_x`$. Include all absent
 inputs with the good ones and let their combined fraction be $`g`$.
@@ -106,7 +106,7 @@ $`z_{ei}`$ on $`i\in e\cap L`$ satisfying (4) of the six-occurrence proof.
 For every suffix $`R`$ and every $`J\subseteq L`$ this gives
 ```math
 \sum_{e\in R,\ i\in J} z_{ei}\le H(Y\cap J\mid U_{\text{before }R}).
-                                                                         \tag{6}
+\qquad\text{(6)}
 ```
 
 Use the following simultaneous choices, with all local amounts zero
@@ -195,7 +195,7 @@ Define
 Writing $`\mathbb E_n`$ for this rounding, we have
 ```math
 \mathbb E_n\sum_{i\in I}(a_i F_i-d_i h_i)
- \le \mathbb E_n P(n)+.0009.                                      \tag{7}
+ \le \mathbb E_n P(n)+.0009.\qquad\text{(7)}
 ```
 Indeed $`r_i\ge K p_i`$ gives the upper bound
 ```math
@@ -242,7 +242,7 @@ interpreted as zero for $`J=\varnothing`$. Then
 ```math
 \mathbb E_n\sum_{i\in J}(d_i\widetilde h_i+\lambda_i a_i h_i^0)
  \le\mathbb E_n\left[\mathcal B_J(v)-\alpha(q) I(Y_J;U_e)+P_*(n)\right].
-                                                                         \tag{8}
+\qquad\text{(8)}
 ```
 Here $`I(Y_J;U_e)`$ denotes mutual information in the local law. For the
 proof take $`J\ne\varnothing`$. Up through edge $`e`$ in the order, all
@@ -296,7 +296,7 @@ using tangents $`0<t_{Q,i}\le2^{14}`$ for $`i\in Q`$. They can depend on
 the rounded pattern and $`H`$. The high deletion argument (11) of the
 five-occurrence proof gives
 ```math
-\sum_{i\in I}a_i(f_i+16u_i^H)\ge\mathbb E_{W,X} R_Q.                  \tag{9}
+\sum_{i\in I}a_i(f_i+16u_i^H)\ge\mathbb E_{W,X} R_Q.\qquad\text{(9)}
 ```
 
 Put $`P_1=\Pr(U_e=1\mid W,X=x)`$. For $`I\cap B=\varnothing`$ the
@@ -308,7 +308,7 @@ finite check will show
  \ge\mathcal B_J(v)-\alpha(q) I(Y_J;U_e)
  -\sum_{i\in R}a_i D(p_i^*)+B_0P_1.&
  \end{aligned}
-\tag{10}
+\qquad\text{(10)}
 ```
 It also ensures that the left side is always at least
 $`\sum_{i\in J}d_i`$. This already suffices if $`Q\ne H`$ since $`P_1=0`$,
@@ -353,7 +353,7 @@ $`R\subseteq J`$. Write $`\alpha=\alpha(q)`$. Since $`\mathcal B_J(v)-
 \alpha H(Y_J)=\mathcal B_J(v-\alpha)`$, it remains to bound
 ```math
 \mathcal B_J(v-\alpha)+\alpha H(Y_J\mid U_e)
- +B_0 P_1-\sum_{i\in R} a_i D(p_i^*).                              \tag{11}
+ +B_0 P_1-\sum_{i\in R} a_i D(p_i^*).\qquad\text{(11)}
 ```
 Choose two nonnegative scalars $`x_0,y_0\le256`$. Set $`t_0=.705`$ and
 ```math
@@ -378,7 +378,7 @@ and take $`L_1=\log(2^{L_0}-2^{-Z})`$ for $`k=7`$, $`L_1=L_0`$ otherwise.
 Then
 ```math
 H(Y_J\mid U_e)-\sum_{i\in J} z_i p_i^*
- \le (1-P_1)L_1-P_1 Z.                                               \tag{12}
+ \le (1-P_1)L_1-P_1 Z.\qquad\text{(12)}
 ```
 Indeed $`U_e=1`$ forces all bits of $`Y_J`$ to be one. For $`U_e=0`$ use the
 entropy bound with weights $`2^{-\sum_{i\in T}z_i}`$ on patterns

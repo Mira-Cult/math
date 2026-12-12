@@ -114,7 +114,7 @@ Zero probabilities amount to deleting policies.
 Use variables $`u_{je}>0`$ with the local list constraints
 ```math
            \sum_a H_b(a)\prod_q u_{j_{bq},a_q}\le1
-                      \qquad(\text{each }b).                     \tag{1}
+                      \qquad(\text{each }b).\qquad\text{(1)}
 ```
 Write $`u^{d_p}=\prod_{j,e}u_{je}^{d_{pje}}`$.
 For each class $`i`$ and each prefix $`P`$ in its tree of left
@@ -123,7 +123,7 @@ type sequences, compute $`V`$ recursively from the leaves.
  V_{i,P}(u)=
  \sum_{\substack{p\text{ in }i\\P_p=P}} W_p u^{d_p}
  +\sum_{j\text{ next at }(i,P)}
-                  \max_e\frac{V_{i,P\|(j,e)}(u)}{u_{je}}.        \tag{2}
+                  \max_e\frac{V_{i,P\|(j,e)}(u)}{u_{je}}.\qquad\text{(2)}
 ```
 Here $`P\|(j,e)`$ denotes appending the indicated type. Each next
 kind in (2) corresponds to one possible next width, and the first
@@ -137,7 +137,7 @@ no left slots or requests. Put
 ```math
        \mathcal R_\theta=
           \inf_{u\text{ satisfying (1)}}\max_i
-                    V_{i,\varnothing}(u)^{1/n_i}.                \tag{3}
+                    V_{i,\varnothing}(u)^{1/n_i}.\qquad\text{(3)}
 ```
 If $`\mathcal R_\theta>1`$, then
 $`\Theta_\omega(G)\ge t\mathcal R_\theta>t`$.
@@ -160,7 +160,7 @@ number of entries of type $`(j,e)`$ in local list $`b`$ with
 pattern $`a`$. Require
 ```math
  \sum_p n_{i(p)}y_p=1,\qquad
- x_{je}=\sum_p y_p d_{pje}+\sum_{b,a}q_{ba} B_{baje}.            \tag{4}
+ x_{je}=\sum_p y_p d_{pje}+\sum_{b,a}q_{ba} B_{baje}.\qquad\text{(4)}
 ```
 Here $`i(p)`$ is the class of term $`p`$.
 Thus every left slot receives its word either from another
@@ -175,7 +175,7 @@ The count exponent is
 ```math
  \Phi_\theta=
    \sum_i L(y_i)-\sum_j L(x_j)+\sum_p y_p\log W_p
-   +\sum_b\left(L(q_b)+\sum_a q_{ba}\log H_b(a)\right).          \tag{5}
+   +\sum_b\left(L(q_b)+\sum_a q_{ba}\log H_b(a)\right).\qquad\text{(5)}
 ```
 The subtraction reflects that list words already prescribe roles.
 In fact, at each prefix in class $`i`$, split the counts by the
@@ -493,7 +493,7 @@ vector $`(a_{je})_e`$ on its roles. Then
  \left(
     \sum_{p\text{ of }i,\pi}w_p u^{d_p}
              \prod_{(j,e)\in P_p}\frac{a_{je}}{u_{je}}
- \right)^{1/n_i}.                                               \tag{6}
+ \right)^{1/n_i}.\qquad\text{(6)}
 ```
 In addition, an optimal choice uses at most $`D+1`$ active pairs
 of class and policy and local lists **combined**, where $`D`$

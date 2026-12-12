@@ -22,7 +22,7 @@ prime test of [PW-S, Corollary 2.2](../references.md#pw-s).
 a Taylor polymorphism and for each $`p\in\Pi(T)`$ there is an $`a\ge1`$ with
 
 ```math
-p^a M=p^{a+1}M. \tag{1}
+p^a M=p^{a+1}M.\qquad\text{(1)}
 ```
 
 The same characterization holds if the input mass is fixed to any
@@ -48,7 +48,7 @@ $`p\in\Pi(T)`$ there are a subset $`B\subseteq T`$ and a surjection
 $`\pi:B\to V=\mathbb F_p^s`$, $`s>0`$, such that the relation
 
 ```math
-\{(x,y,z,u)\in B^4:\ \pi(x)+\pi(y)=\pi(z)+\pi(u)\} \tag{2}
+\{(x,y,z,u)\in B^4:\ \pi(x)+\pi(y)=\pi(z)+\pi(u)\}\qquad\text{(2)}
 ```
 
 is preserved by every polymorphism of $`T`$.
@@ -132,7 +132,7 @@ input in $`S`$. Hence
 
 ```math
 x\equiv_j y\quad\Longrightarrow\quad
- m(t(x,b),t(x,c),z)\mathrel\theta m(t(y,b),t(y,c),z). \tag{3}
+ m(t(x,b),t(x,c),z)\mathrel\theta m(t(y,b),t(y,c),z).\qquad\text{(3)}
 ```
 
 In particular $`t(y,b)=t(y,c)`$ implies $`t(x,b)\mathrel\theta t(x,c)`$,
@@ -141,7 +141,7 @@ by putting $`z=t(x,c)`$.
 For every $`g\in G`$ and $`x\equiv_j y`$ we have
 
 ```math
-m(gx,gy,z)\mathrel\theta m(x,y,z),\qquad z\in A. \tag{4}
+m(gx,gy,z)\mathrel\theta m(x,y,z),\qquad z\in A.\qquad\text{(4)}
 ```
 
 For a generator $`L=L_{u,v}`$, apply the last implication from (3) to

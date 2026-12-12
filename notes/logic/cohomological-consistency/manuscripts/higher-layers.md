@@ -211,7 +211,7 @@ last digit plus original-label terms. Altogether the middle section
 has the form
 
 ```math
-w_i^0=a_i t_i+\sum_\nu U_{i\nu}(x_i)H_{i\nu} .              \tag{S}
+w_i^0=a_i t_i+\sum_\nu U_{i\nu}(x_i)H_{i\nu} .\qquad\text{(S)}
 ```
 
 Here $`a_i=0`$ at a small site. Elsewhere $`t_i`$ now denotes the highest digit of $`\tilde x_i`$,
@@ -279,7 +279,7 @@ that $`D(z+e)\equiv D(z)\bmod E_L`$ for $`e\in E_L`$.
 For $`L=Cb`$ with $`C>3`$ fixed the stronger estimate
 
 ```math
-D(E_L)\subset J+I_w^{(C-2)q}+p^2 I                 \tag{1}
+D(E_L)\subset J+I_w^{(C-2)q}+p^2 I\qquad\text{(1)}
 ```
 
 holds. Indeed the mixed terms between monomials in $`I_w^L`$ have
@@ -308,7 +308,7 @@ With $`L=Cb`$ one may choose $`H=O_{C,a}(r+b)`$ so that the top
 measure $`z'`$ of the common output satisfies
 
 ```math
-z'-D(z)\in E_L.                          \tag{2}
+z'-D(z)\in E_L.\qquad\text{(2)}
 ```
 
 For this, use the integral basis of powers $`T^\alpha`$ below

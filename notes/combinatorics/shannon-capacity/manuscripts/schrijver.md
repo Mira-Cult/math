@@ -33,7 +33,7 @@ such that for every $`n\ge1`$,
  c\,\vartheta(G,w)^n
      \le \vartheta'(G^n,w^{\otimes n})
      \le \vartheta(G^n,w^{\otimes n})=\vartheta(G,w)^n.
-                                                               \tag{1}
+\qquad\text{(1)}
 ```
 In particular the regularized Schrijver number equals the Lovász
 number. This answers the regularization question posed for
@@ -55,7 +55,7 @@ of $`G^n`$ with
  B_n\succeq \frac{P^{\otimes n}}{(q+1)2^m},\qquad
  m=\left\lceil q\log(1+1/\eta)\right\rceil,\qquad
  \eta=\min_{i,j}P_{ij}.
-                                                               \tag{2}
+\qquad\text{(2)}
 ```
 Here and below all logarithms are natural. It suffices to treat
 $`q\ge2`$, since for one letter the identity works.
@@ -77,7 +77,7 @@ properties. It is entrywise nonnegative and zero on the diagonal
 and edges of $`G^n`$, and
 ```math
             F\succeq T(x+h)^{\otimes n}-d\,T(x)^{\otimes n}.
-                                                               \tag{3}
+\qquad\text{(3)}
 ```
 The cost $`d`$ will be independent of $`n`$.
 
@@ -148,7 +148,7 @@ $`s x_i+(1-s)x'_i`$.
 We have
 ```math
                 \vartheta(G,w)=\max_{x\in\mathcal K(G)}w^\top x.
-                                                               \tag{4}
+\qquad\text{(4)}
 ```
 Indeed take a feasible matrix with Gram vectors $`d_i v_i`$,
 where $`d_i\ge0`$, $`\sum_i d_i^2=1`$. For a zero vector take
@@ -173,7 +173,7 @@ of the denominator in (2). In particular, for unit weights, the
 correlations on the support satisfy
 ```math
           B_n\succeq c\,\lambda^n d^{\otimes n}(d^{\otimes n})^\top
-                                                               \tag{5}
+\qquad\text{(5)}
 ```
 for a fixed positive unit vector $`d`$.
 
@@ -202,7 +202,7 @@ gives value $`-\infty`$. Then
 ```math
  \frac{\exp(n f_G(p))}{2(q+1)(n+1)^{q(1+\log 2)}}
      \le \vartheta'(G_p)\le\vartheta(G_p)\le\exp(n f_G(p)).
-                                                               \tag{6}
+\qquad\text{(6)}
 ```
 Thus both normalized logarithms differ from the same function
 by $`O_q(\log(n+1)/n)`$, uniformly even when the type varies
@@ -242,7 +242,7 @@ above is entrywise nonnegative. Then
 ```math
               \frac{\vartheta'(G^n)}{\vartheta(G)^n}
               \quad\text{is nonincreasing in }n .
-                                                               \tag{7}
+\qquad\text{(7)}
 ```
 Indeed contract the last coordinate of a Schrijver optimizer $`X`$
 on $`G^{n+1}`$ against $`Y`$, forming the matrix
@@ -316,7 +316,7 @@ $`\eta=\min_i w_i/\lambda`$, we have
 ```math
  \lambda^n\le\vartheta^+(G^{\vee n},w^{\otimes n})
        \le(q+1)2^{\lceil q\log(1+1/\eta)\rceil}\lambda^n.
-                                                               \tag{8}
+\qquad\text{(8)}
 ```
 Indeed a tensor power of a Lovász optimizer is still primal
 feasible on this disjunctive power. For the upper bound take

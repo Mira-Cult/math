@@ -9,7 +9,7 @@ Keep its references A, B, C, R, S. We use two inequalities of
 \|G\|_{S_4}^4\le(\mathbb E G^{16/13})^{26/23}t(H,G)^{4/23},
  \qquad
  \|G^{10/11}\|_{33/23\to33/10}^{33/2}\le t(H,G).
- \tag{E}
+\qquad\text{(E)}
 ```
 
 The powers of kernels are pointwise.
@@ -69,7 +69,7 @@ $`\mathcal P(b)`$ implies
  \rho=\sigma L_0^3,\qquad m_0=\epsilon^{-b}L_0^3,\qquad
  q=(m_0^2\rho)^{1/3}=\epsilon^{\kappa-16b/23}L_0^3.
  \end{gathered}
- \tag{1}
+\qquad\text{(1)}
 ```
 
 As in Q, assume $`t(H,W)\le1+5x`$ for this implication.
@@ -79,7 +79,7 @@ For $`G_s=W1_{\{W>s\}}`$ the proof of (Q3) gives
 
 ```math
 t(H,G_s)\lesssim \mathbb E G_s+\epsilon^{-b}x\quad(s\ge h).
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Indeed $`\mathbb E G_s\lesssim s^{-26/15}`$ suffices for the
@@ -88,7 +88,7 @@ We now have
 
 ```math
 s\|G_s\|_{S_4}^2\lesssim \sigma\quad(s\ge\epsilon^{-1/2}).
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Up to $`T=\epsilon^{-2+a}\ge h`$ apply (C2) as in Q, since
@@ -115,7 +115,7 @@ We first record that for every $`0\le F\le J`$,
 
 ```math
 t(H,F)\le C_1(\mathbb E F+\epsilon^{-b}x)
- \tag{4}
+\qquad\text{(4)}
 ```
 
 with a uniform constant $`C_1\ge1`$.
@@ -148,7 +148,7 @@ Testing (E) with the two rectangle indicators gives
 t(H,F)\ge
     \big((\mathbb E F^{10/11})v^{-23/33}\big)^{33/2}
  \ \gtrsim\ \beta\big(\beta/v^{26/37}\big)^{851/52}.
- \tag{5}
+\qquad\text{(5)}
 ```
 
 Starting with $`J`$, whenever a rectangle has retained mass
@@ -165,7 +165,7 @@ But (4) also applies to $`F_*`$, so
 \mathbb E F_*\le\epsilon^{-b}x,\qquad
  \int_{I\times J'} (J-F_*)\,d\mu d\nu
  \le K(\mu(I)\nu(J'))^{26/37}
- \tag{6}
+\qquad\text{(6)}
 ```
 
 for every rectangle.
@@ -175,7 +175,7 @@ From (6) we get
 
 ```math
 \|U_0\|_{p\to p'}\lesssim L_0^2.
- \tag{7}
+\qquad\text{(7)}
 ```
 
 Indeed $`W1_{\{W\le h\}}-1`$ has kernel cap $`h`$ in magnitude
@@ -196,7 +196,7 @@ Let $`B_2=|U_0|^2`$ pointwise. We have
 
 ```math
 \|B_2\|_{p'\to p}\lesssim L_0\epsilon^{-22b/851}.
- \tag{8}
+\qquad\text{(8)}
 ```
 
 Indeed $`B_2\le1+(W1_{\{W\le D\}})^2`$.
@@ -228,7 +228,7 @@ That proof gives
 
 ```math
 \mathbb E N^3\lesssim m_0x .
- \tag{9}
+\qquad\text{(9)}
 ```
 
 ## Error estimates and conclusion

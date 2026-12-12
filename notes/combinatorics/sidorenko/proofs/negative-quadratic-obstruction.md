@@ -28,7 +28,7 @@ $`A_-\ge0`$ for its negative part.
 \|B_-\|_{S_5}>
  \big((1+x)^5-1\big)^{1/5}
  -\bigg(x\min\Big\{x^{1/4},\frac{5^5}{6^6}\Big\}\bigg)^{1/5}.
- \tag{1}
+\qquad\text{(1)}
 ```
 
 The right side is positive. In particular, along any sequence
@@ -36,7 +36,7 @@ of such violations with $`x\downarrow0`$,
 
 ```math
 \mathrm{tr}B_-^5\ge(5-o(1))x.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 This is a necessary structural condition, not a proof of
@@ -55,7 +55,7 @@ $`\mathrm{tr}T^5<1`$, then
 ```math
 \sum_i(\lambda_i^-)^5
  >\rho^5-1\ge(1+x)^5-1.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Let $`s_i`$ be the positive singular values of $`U`$.
@@ -79,7 +79,7 @@ for each $`i`$. Therefore
  &\le x\min\Big\{x^{1/4},\max_{0\le s\le1}s(1-s)^5\Big\}\\
  &=x\min\Big\{x^{1/4},\frac{5^5}{6^6}\Big\}.
  \end{aligned}
- \tag{4}
+\qquad\text{(4)}
 ```
 
 The maximum occurs at $`s=1/6`$. This is the

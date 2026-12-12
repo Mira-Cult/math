@@ -113,7 +113,7 @@ If $`j_z=1`$ then $`J_z=\{M_i\}\subseteq J_w`$ for all such $`w`$, so the
 deletion cannot be available. Hence
 ```math
 j_z=1\quad\Longrightarrow\quad |\mathcal D_z|\lt e,\qquad
- \delta_z\ge\delta_i+2b_*-1. \tag{1}
+ \delta_z\ge\delta_i+2b_*-1.\qquad\text{(1)}
 ```
 No minimizer has $`j_z=1`$, since then $`b_z\ge2b_*`$ and $`b_*\ge1`$.
 The case $`j_z=0`$ was excluded above. Thus $`b_*\ge2`$ and $`k\ge5`$.
@@ -157,7 +157,7 @@ the initial entry.
 Call $`i`$ short when $`h_i=5`$ and long otherwise. If a short list contains a triple $`E`$
 with other owners $`j,k`$, its form is
 ```math
-P_i=\{E,E+j,E+k,E+j+k,W_i\},\qquad M_i=E+j+k,\quad W_i\subsetneq E. \tag{2}
+P_i=\{E,E+j,E+k,E+j+k,W_i\},\qquad M_i=E+j+k,\quad W_i\subsetneq E.\qquad\text{(2)}
 ```
 Indeed only $`j,k`$ have two occurrences among the square vertices.
 Every other coordinate has zero or four, hence cannot have two among
@@ -206,7 +206,7 @@ its thin credit, if any, in the same proportions. Group credits stay
 on the list concerned. Denote the resulting totals on list $`i`$ by
 $`s_i,a_i`$, so $`\sum_i s_i=s`$, $`\sum_i a_i=a`$. We have
 ```math
-0\le a\le s,\qquad a_i\ge1/2\quad(h_i<15). \tag{3}
+0\le a\le s,\qquad a_i\ge1/2\quad(h_i<15).\qquad\text{(3)}
 ```
 Indeed a shared or thin proper maximum gives at least $`1/2`$.
 Otherwise there are at least two private nonthin proper maxima.
@@ -225,7 +225,7 @@ Thus, with $`v`$ the number of triples,
  h\le7:\quad &s_i=(h-1)/2+p'/2-v/6,
  \qquad v\le h-1-\lceil\log_2 h\rceil,\\
  h\ge8:\quad &s_i\ge(h-1+\lceil\log_2 h\rceil)/4+p'/2.
- \end{aligned} \tag{4}
+ \end{aligned}\qquad\text{(4)}
 ```
 The first line uses the absence of multiplicity four at lengths below
 eight. At length six with two triples their square faces must share an
@@ -237,7 +237,7 @@ so every mark on the list is flagged.
 We prove
 ```math
 5s+a\ge\tfrac{25}2 n,\qquad
- s+a\ge\tfrac{19}6 n,\qquad s+\tfrac{11}3a\ge\tfrac92 n. \tag{5}
+ s+a\ge\tfrac{19}6 n,\qquad s+\tfrac{11}3a\ge\tfrac92 n.\qquad\text{(5)}
 ```
 The first inequality controls short lists with many shared entries.
 The last two use a separate accounting for lists with few credits.
@@ -422,7 +422,7 @@ Let $`X`$ be uniform on the remaining rows and $`p_y=\Pr(y\in X)`$.
 
 We claim
 ```math
-p_y\le b+\frac{L'_y+O(\sqrt n)}{r}. \tag{6}
+p_y\le b+\frac{L'_y+O(\sqrt n)}{r}.\qquad\text{(6)}
 ```
 Indeed the degree bound outside $`T`$ gives $`p_z\le b+L_z/r`$ where $`L_z`$
 counts all omissions of $`z`$ among the $`\sigma n`$ marks. For the
@@ -454,7 +454,7 @@ sources of triples. For $`N>0`$, write $`w`$ for the outdegree minus its
 mean, divided by $`N`$. By (6),
 ```math
 p\le Q+o(1),\qquad Q=\mu+\alpha w,\qquad
- |w|\le1/2,\quad\mathbb E w=0,\quad\mathbb E w^2\le1/12. \tag{7}
+ |w|\le1/2,\quad\mathbb E w=0,\quad\mathbb E w^2\le1/12.\qquad\text{(7)}
 ```
 The error is uniform over units.
 
@@ -494,7 +494,7 @@ bit on both input histories. Its absence probability is then the product
 of two independent copies of $`q_y`$. Summing the preceding formulas gives
 ```math
 L\ge 2M(Z)-\|V(Z)\|^2\ge\phi M(Z),\qquad
- \|V(Z)\|^2\le dM(Z)\le\lambda L. \tag{8}
+ \|V(Z)\|^2\le dM(Z)\le\lambda L.\qquad\text{(8)}
 ```
 The argument needs no closure for the support of $`Z`$ itself.
 
@@ -512,7 +512,7 @@ Consequently (6)–(8) give
 If there are no units the omitted average term is zero. Since
 $`H_*/L=1+o(1)`$ and $`2/\phi-1=\lambda`$, this implies
 ```math
-\beta(1+\alpha)\le\lambda+o(1). \tag{9}
+\beta(1+\alpha)\le\lambda+o(1).\qquad\text{(9)}
 ```
 
 ### Choosing the deletion size
@@ -530,7 +530,7 @@ Now use
 permitted by (5). In particular $`r\ge(5/2)n-1`$. Up to $`O(1/n)`$,
 ```math
 \alpha=\frac{\sigma-x}{\tau-1-\sigma},\qquad
- \beta=\frac{1+x}{\tau-1-\sigma}. \tag{10}
+ \beta=\frac{1+x}{\tau-1-\sigma}.\qquad\text{(10)}
 ```
 If the number of units is zero then $`\sigma=x=25/12`$ up to rounding,
 and $`\beta\ge37/155-o(1)>\lambda`$, contradicting (9). Also
@@ -549,7 +549,7 @@ Set $`\lambda_0=0.236068>\lambda`$. For each of the pairs
 we use
 ```math
 t' D(u,v)\le c h(v)+\phi K(t')^2u h(u)
- \qquad(0\le u,v,t'\le1). \tag{11}
+ \qquad(0\le u,v,t'\le1).\qquad\text{(11)}
 ```
 The [arithmetic check](#checking-the-scalar-inequalities) below proves
 these four scalar inequalities.
@@ -557,7 +557,7 @@ these four scalar inequalities.
 For independent random variables $`U',V'`$ in $`[0,1]`$ this implies
 ```math
 \mathbb E D(U',V')\le c\mathbb E h(V')
-                    +\phi K(\mathbb E U')\mathbb E h(U'). \tag{12}
+                    +\phi K(\mathbb E U')\mathbb E h(U').\qquad\text{(12)}
 ```
 Indeed fix $`v\in(0,1)`$ and $`\rho=\mathbb E U'`$. The function
 $`D(u,v)-\phi K\rho h(u)`$ is first convex, then concave, with either
@@ -615,7 +615,7 @@ using (8). Average over units, use the bound on $`g_A`$ in the estimate
 of $`M(X)`$ preceding (9), and divide by $`L`$. We obtain
 ```math
 \alpha+\beta-\lambda_0\le
- \mathbb E\left[2\alpha p(1-z)-2p(1-p)(\lambda_0-C)\right]+o(1). \tag{13}
+ \mathbb E\left[2\alpha p(1-z)-2p(1-p)(\lambda_0-C)\right]+o(1).\qquad\text{(13)}
 ```
 
 ## Extracting the coefficient
@@ -634,7 +634,7 @@ gives
 \beta(1+\alpha)-\frac{\lambda_0}2
  -\lambda_0\left(\frac{\beta^2}2+2\alpha^2\mathbb E w^2\right)
  -\mathbb E\left[2Q(1-Q)\kappa\left(\frac{\alpha}{1-Q}\right)\right]
- \le o(1). \tag{14}
+ \le o(1).\qquad\text{(14)}
 ```
 
 Hold $`\sigma,x`$ and the tournament offsets $`w`$ fixed and increase
@@ -666,7 +666,7 @@ $`-2(\lambda_0-a')\alpha^2\le0`$. We obtain
 ```math
 \beta(1+\alpha(1+b'))-b'\alpha-\frac{\lambda_0+a'}2
  -(\lambda_0-a')\left(\frac{\beta^2}2+\frac{\alpha^2}6\right)
- \le o(1). \tag{15}
+ \le o(1).\qquad\text{(15)}
 ```
 On each interval $`x`$ is affine in $`\sigma`$ and $`\beta`$ is decreasing
 affine in $`\alpha`$ by (10), so the left side is concave in $`\alpha`$.

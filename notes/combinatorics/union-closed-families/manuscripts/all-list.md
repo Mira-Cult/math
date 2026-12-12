@@ -19,7 +19,7 @@ copies of $`X`$, restricted to $`S`$, is within Hamming distance $`o(L)`$
 of one of $`\exp(o(L))`$ prescribed patterns. For every fixed $`t\ge3`$,
 ```math
 \limsup\alpha_t\le 1-(1-b)^{t-2},\qquad
- \limsup\alpha_3\le 2b^2 .                                    \tag{1}
+ \limsup\alpha_3\le 2b^2 .\qquad\text{(1)}
 ```
 More generally $`t-2`$ in the first bound can be replaced by $`t-j`$
 for each $`2\le j\le t`$ with $`\beta_j>0`$.
@@ -37,7 +37,7 @@ There exists $`d>0`$ depending only on $`c`$ such that whenever a finite
 signal $`Z`$ about the row has $`I(X;Z)=o(L)`$,
 ```math
 D=\{i:H(X_i\mid Z)\le d\}
- \quad\Longrightarrow\quad H(X_D)=o(L).                     \tag{2}
+ \quad\Longrightarrow\quad H(X_D)=o(L).\qquad\text{(2)}
 ```
 Indeed use the [record estimates (5) and (6)](record-entropy.md#comparing-the-entropies-of-records)
 for the projection onto $`D`$. In the
@@ -118,7 +118,7 @@ support. On every remaining label at most $`bk`$ indices have
 $`A_j`$ fixing the bit to one. We claim that for all but $`o(k^2)`$
 ordered pairs $`(i,j)`$,
 ```math
-\log|A_i\vee A_j|\ge L-o(L),                                \tag{3}
+\log|A_i\vee A_j|\ge L-o(L),\qquad\text{(3)}
 ```
 where $`\vee`$ takes all unions. Likewise for any fixed number of
 indices of positive mass in $`\beta`$, the corresponding assertion

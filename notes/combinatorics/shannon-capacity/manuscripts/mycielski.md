@@ -48,7 +48,7 @@ edgeless graph on $`d`$ vertices. There is a spectral point $`h`$
 with
 ```math
     h(X)=h(I_7)=7,\qquad
-    h(J(X))<7+1/7=h(J(I_7)).                                    \tag{1}
+    h(J(X))<7+1/7=h(J(I_7)).\qquad\text{(1)}
 ```
 A continuum of distinct points even satisfy the two equalities
 at the input and the strict comparison
@@ -70,7 +70,7 @@ This compact convex set contains each coordinate vector and
 $`N(a)=\max_{x\in U_f}x\cdot a`$ by norm duality and absoluteness.
 Every $`x\in U_f`$ satisfies
 ```math
-           x_B+x_S\le t,\qquad x_B+t x_A\le t,\qquad x_S\le1.    \tag{2}
+           x_B+x_S\le t,\qquad x_B+t x_A\le t,\qquad x_S\le1.\qquad\text{(2)}
 ```
 The first follows by forgetting the levels after deleting the
 apex. This is a separation-preserving map to $`G`$.
@@ -88,7 +88,7 @@ of $`f`$. Use base-two logarithms in this section. For a
 distribution $`P`$ on $`J(G)`$ let $`p`$ be its marginal on
 the three levels. We claim
 ```math
- F(J(G),P)\le H(p)+\max_{x\in U_f}\sum_j p_j\log x_j,             \tag{3}
+ F(J(G),P)\le H(p)+\max_{x\in U_f}\sum_j p_j\log x_j,\qquad\text{(3)}
 ```
 omitting terms with $`p_j=0`$.
 Indeed let $`x`$ maximize the sum of logarithms. It is positive
@@ -111,7 +111,7 @@ defines a spectral point, with the empty graph assigned zero.
 Put $`t_i=f_i(G)`$, $`d=t_1^\lambda t_2^{1-\lambda}`$.
 We show that if $`t_1\ne t_2`$, then
 ```math
-                         h(J(G))\lt d+1/d .                        \tag{4}
+                         h(J(G))\lt d+1/d .\qquad\text{(4)}
 ```
 
 Choose a maximizing $`P`$ for $`h(J(G))`$, and maximizing
@@ -160,7 +160,7 @@ bound, and constant dual weights $`1/4`$ give the lower bound.
 
 For every integer $`d\ge2`$ both points satisfy
 ```math
-                    f_i(J(I_d))=d+1/d .                         \tag{5}
+                    f_i(J(I_d))=d+1/d .\qquad\text{(5)}
 ```
 They have the common upper bound by (2), and $`f_1\le f_2`$.
 For the matching lower bound use an ordered matrix of rank
@@ -250,7 +250,7 @@ of **positions** in pattern $`b`$.
 **Theorem.** One has
 ```math
        \Theta(G)\ge T,\qquad
-       \Theta(J(G))\ge(T^m+1)^{1/m}.                            \tag{6}
+       \Theta(J(G))\ge(T^m+1)^{1/m}.\qquad\text{(6)}
 ```
 In particular, if the first bound is exact for any such menu
 and distribution then $`J`$ strictly increases capacity.
@@ -268,7 +268,7 @@ Different labelings already separate, and the same labeling
 aligns each instance of the chosen codes. This gives
 ```math
        \binom{km}{(km p_i)_i}
-                 \prod_b N_b^{km\rho_b/l_b}                    \tag{7}
+                 \prod_b N_b^{km\rho_b/l_b}\qquad\text{(7)}
 ```
 words, with limiting $`(km)`$-th root $`T`$.
 

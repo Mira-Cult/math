@@ -28,7 +28,7 @@ and signs $`\xi_e\in\{-1,1\}`$ on $`B`$,
  =
  \prod_{\substack{C\in\mathcal C\\ C\subseteq B}}
  \left(1+\prod_{e\in C}\xi_e\right)+O_H(q^{-1}).
- \tag{1}
+\qquad\text{(1)}
 ```
 
 All vertex variables are independent. The error is uniform in the
@@ -46,7 +46,7 @@ on each side. Put $`x=(u,v)`$, $`w=(w_0,w_1,w_2)`$, and
  K_\xi(X,Y)&=q\,1_{\{r=\ell_x(w)\}}
        \big(1+\xi\epsilon\omega\chi(u w_1)\big).
  \end{aligned}
- \tag{2}
+\qquad\text{(2)}
 ```
 
 The degree assertions follow by integrating over $`\epsilon,r`$ or
@@ -75,7 +75,7 @@ The $`s`$-labels have even sum at each vertex and
 \sum_j t_{ij}=0\quad(i\in P),\qquad
  \sum_{i\in N(j)}\big(U_{x_i}(t_{ij})+s_{ij}g_{x_i}\big)=0
  \quad(j\in F).
- \tag{3}
+\qquad\text{(3)}
 ```
 
 ## The generic count
@@ -165,7 +165,7 @@ components. We claim
 
 ```math
 D-r_A\le (k-1)+(k-b)-1 .
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Let $`h_j`$ count the blocks meeting face $`j`$. Distinct blocks

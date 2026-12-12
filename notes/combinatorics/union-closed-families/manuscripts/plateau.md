@@ -18,7 +18,7 @@ Then with $`v=r+\log(2M)`$,
 ```math
 \boxed{\displaystyle \alpha\,\frac{\Gamma}{L}
  \le C_{c,t,\beta_t,\theta}\left((a-c)_++\sqrt{D/L}
-       +\frac1{[\log(e+L/v)]^\theta}\right).}                 \tag{1}
+       +\frac1{[\log(e+L/v)]^\theta}\right).}\qquad\text{(1)}
 ```
 In particular for two rows of a uniform law, the probability of
 covering all but $`r`$ of the labels is
@@ -93,7 +93,7 @@ The reconstruction argument and the three estimates above give
  \mathbb E(d+g)&=O(s^2 L),\\
  \mathbb E H_*&\ge L-2T-O(s^2 L),\\
  \mathbb E\Psi&\le -\gamma T/2+O(sL).
- \end{aligned}                                               \tag{2}
+ \end{aligned}\qquad\text{(2)}
 ```
 The conditional probabilities in the first line refer to each
 realized state. Apply [the last step of compression](compression.md#one-application-of-the-universal-inequality)
@@ -101,7 +101,7 @@ with negative-cylinder tolerance $`s`$ and added empty symbol of
 probability $`O(s)`$. It gives $`\mathbb E\Psi\ge-O(sL)`$ since
 $`\mathbb E(d+g)/s=O(sL)`$. Consequently
 ```math
-T=O(sL),\qquad L-\mathbb E H_*=O(sL).                      \tag{3}
+T=O(sL),\qquad L-\mathbb E H_*=O(sL).\qquad\text{(3)}
 ```
 Also the expected probability of the original event in a product
 of $`t`$ independent rows from the final mixture is at least
@@ -141,7 +141,7 @@ Therefore
  \mathbb E\, k^{-1}\sum_j H(\xi_j)&\ge H_*-g-Q,\\
  \mathbb E\, k^{-1}\sum_j\big[\log|B_j|-H(\xi_j)\big]
      &\le d+g+Q.
- \end{aligned}                                               \tag{4}
+ \end{aligned}\qquad\text{(4)}
 ```
 The second line uses $`\log|B_j|\le\log|F_{A_j}|`$ and the
 definition of $`d`$. These expectations are at the fixed state.
@@ -161,7 +161,7 @@ gives
 ```math
 \beta_t(1-u)^t
  \big[b_k\alpha'\Gamma-\delta|J|\log2\big]
- \le L-H_*+g+Q+(d+g+Q)/s+uL,                               \tag{5}
+ \le L-H_*+g+Q+(d+g+Q)/s+uL,\qquad\text{(5)}
 ```
 where $`b_k=(k)_t/k^t`$. It is important here to divide $`d+g`$,
 not the total entropy loss in (3), by $`s`$.

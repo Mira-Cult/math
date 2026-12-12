@@ -34,7 +34,7 @@ $`C_i\in\mathbb Z[V_D]`$, with the coefficient at $`v`$ counting the
 edge starting at $`v`$. Then
 
 ```math
-\sum_{i\in D}(u_i-1)C_i=v_*-1 .                              \tag{1}
+\sum_{i\in D}(u_i-1)C_i=v_*-1 .\qquad\text{(1)}
 ```
 
 The exponent sum is $`\sum_i\varepsilon(C_i)`$, with
@@ -60,7 +60,7 @@ Require
 
 ```math
 v_*^E=\alpha_*(v_*^D),\qquad
- C_j^E=\sum_{\alpha(i)=j}\alpha_*(C_i^D).                       \tag{2}
+ C_j^E=\sum_{\alpha(i)=j}\alpha_*(C_i^D).\qquad\text{(2)}
 ```
 
 Indeed, renaming letters by $`\alpha`$ acts on a walk by precisely these
@@ -98,7 +98,7 @@ slot. Write $`m=M_1`$. Within any vertex,
  \begin{cases}
  m([i_1]_D)&\text{if all }i_a\text{ are equal},\\
  0&\text{otherwise}.
- \end{cases}                                                  \tag{3}
+ \end{cases}\qquad\text{(3)}
 ```
 
 Here we used normalization, duplication and marginalization.
@@ -135,7 +135,7 @@ By (3),
 Hence
 
 ```math
-1+pQ(X)=(1+m(X))^p .                                         \tag{4}
+1+pQ(X)=(1+m(X))^p .\qquad\text{(4)}
 ```
 
 The coordinate vector $`X_D`$ maps to $`X_E`$ under every $`\alpha_*`$.

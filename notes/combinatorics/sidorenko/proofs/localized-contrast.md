@@ -13,7 +13,7 @@ everywhere. Set $`x=t(C_4,W)-1`$. In every rank,
 Cx^{5/16}\le\tfrac14
  \quad\Longrightarrow\quad
  t(H,W)\ge 1+4x.
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Moreover $`t(H,W)\ge1+(5-o(1))x`$ as $`Cx^{5/16}\to0`$.
@@ -59,7 +59,7 @@ law $`\mu\otimes\nu`$. Then
 K^2=(UU^*)\otimes(U^*U),\qquad
  \|K\|_{S_4}=\epsilon^2,\qquad
  \|T_c\|_{S_4}\le C\epsilon^2.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Indeed $`T_c`$ identifies with $`M_{\sqrt W} K M_{\sqrt W}`$
@@ -74,7 +74,7 @@ We prove
 
 ```math
 \mathrm{tr} T_c^5\ge-141 C^{24/5}\epsilon^{10}.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Define $`a(u),b(v)`$ as the diagonals of the integral kernels
@@ -91,7 +91,7 @@ The two bounds we need are
 ```math
 \pi(D)\le 7\epsilon^2 C^{-1/5},\qquad
  \int_{D^c}ab\,d\pi\le18\epsilon^8 C^{1/5}.
- \tag{4}
+\qquad\text{(4)}
 ```
 
 To see this, group positive values of $`a,b`$ in
@@ -148,7 +148,7 @@ norm at most $`C\epsilon^2`$. Thus
 ```math
 |\mathrm{tr}T_c^5-\mathrm{tr}B^5|
  \le 15 C^{24/5}\epsilon^{10}.
- \tag{5}
+\qquad\text{(5)}
 ```
 
 Here and below the absolute trace of five factors is bounded by
@@ -182,7 +182,7 @@ Whenever $`\|Z\|_{\rm op}\le y`$, the block expansion gives
  &=5\langle d,(yI+Z)(y^2I+Z^2)d\rangle\\
  &\quad+5\|d\|^2\langle d,(yI+Z)d\rangle\ge0 .
  \end{aligned}
- \tag{6}
+\qquad\text{(6)}
 ```
 
 Indeed, cyclic words of length five visiting both blocks have two
@@ -208,7 +208,7 @@ Telescoping once more, (3) and (6) imply
 t(H,W)\ge1+5x-x\big[
  141(C\epsilon^{5/4})^{24/5}
  +20(2\epsilon^{1/4}+C\epsilon^{5/4})^4\big].
- \tag{7}
+\qquad\text{(7)}
 ```
 
 This already proves the asymptotic assertion.

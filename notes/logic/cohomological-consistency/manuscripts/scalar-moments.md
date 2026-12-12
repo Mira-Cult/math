@@ -126,7 +126,7 @@ are simultaneously spanned by subsets of one basis, and
 
 ```math
 K_T+K_U=K_{T\cap U}
-                 \qquad(T,U\subseteq S).                       \tag{1}
+                 \qquad(T,U\subseteq S).\qquad\text{(1)}
 ```
 
 Indeed the projection onto zero-mass measures on the full space
@@ -140,7 +140,7 @@ and the surviving images are independent. Lifting this basis proves
 both assertions. It follows from (1) by expanding tensors that
 
 ```math
-F_{l+l'-1}(K_{T\cap U})\subseteq F_l(K_T)+F_{l'}(K_U).        \tag{2}
+F_{l+l'-1}(K_{T\cap U})\subseteq F_l(K_T)+F_{l'}(K_U).\qquad\text{(2)}
 ```
 
 
@@ -149,7 +149,7 @@ Construct $`M_S\in V^{\otimes q}`$ for all $`|S|\le B`$, satisfying
 
 ```math
 M_S-M_T\in F_{L_{|T|}}(K_T)
-                        \qquad(T\subsetneq S).                 \tag{3}
+                        \qquad(T\subsetneq S).\qquad\text{(3)}
 ```
 
 Start with $`M_\varnothing=0`$. Take $`M_{\{i\}}=0`$ for $`i\ne a`$,
@@ -202,7 +202,7 @@ of evaluations on $`I`$ of all polynomials of degree at most $`K`$. Then
 
 ```math
 \sum_{i\in I}\prod_{h=1}^q x_{hi}^{p^{a_h}}=0
-                     \quad\text{on true arrays}.               \tag{4}
+                     \quad\text{on true arrays}.\qquad\text{(4)}
 ```
 
 Indeed every monomial of degree at most $`eK`$ has an exponent less

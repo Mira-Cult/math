@@ -65,7 +65,7 @@ Consider a pivot $`i,b_i`$ on a different unused permitted row.
 Suppose that after this pivot $`E`$ is covered by two clean pools
 and at most $`k\Delta`$ additional rows. Then at most
 ```math
- C=1024 k^4\Delta                                           \tag{1}
+ C=1024 k^4\Delta\qquad\text{(1)}
 ```
 rows of $`E`$ lose their designated partners, counting use of the same
 label as a loss.
@@ -125,7 +125,7 @@ apply. This also covers a sequence with just one pivot.
 
 We have
 ```math
- \left|W_i\cap\bigcup_{l=1}^i G_{a_l}\right|\le i\Delta .       \tag{2}
+ \left|W_i\cap\bigcup_{l=1}^i G_{a_l}\right|\le i\Delta .\qquad\text{(2)}
 ```
 Group the rows counted by the last $`l\in[1,i]`$ for which they lie
 in $`G_{a_l}`$. Pivot $`a_{l+1},\ldots,a_i`$ from the start. These
@@ -144,13 +144,13 @@ individual support entries there do not change.
 Call the two paths compatible if
 ```math
  z_j\notin F_{a_i},\qquad a_i\notin G_{z_j}
- \qquad (1\le i\le m,\ 1\le j\le n).                        \tag{3}
+ \qquad (1\le i\le m,\ 1\le j\le n).\qquad\text{(3)}
 ```
 For compatible paths we claim
 ```math
  \left|\left(\bigcup_{i=0}^m F_{a_i}\right)
      \cap\left(\bigcup_{j=0}^n G_{z_j}\right)\right|
- \le D,\qquad D=16k^2\Delta .                               \tag{4}
+ \le D,\qquad D=16k^2\Delta .\qquad\text{(4)}
 ```
 
 Use $`W_i`$ as above and let $`V_j`$ denote the corresponding new rows
@@ -208,7 +208,7 @@ $`T\subseteq U\subseteq S`$ with
 ```math
  \frac{s}{K^4}\le |U|\le\frac{3s}{5},\qquad
  |T|\ge |U|-4\tau s,\qquad
- |F_x-U|\le\tau s\quad(x\in T).                            \tag{5}
+ |F_x-U|\le\tau s\quad(x\in T).\qquad\text{(5)}
 ```
 
 First build a collection of first paths, closed under prefixes and
@@ -246,7 +246,7 @@ Finish the first exploration with this additional exclusion.
 For $`x`$ assigned to $`A`$, do not use $`x`$ if
 ```math
  |\{z\in S:x\in G_z,\ |G_z\cap U_A|\le D\}|
- >\tau^2s.                                                \tag{6}
+ >\tau^2s.\qquad\text{(6)}
 ```
 For each $`A`$ at most $`D/\tau^2`$ rows are so excluded, by summing
 over $`z`$ and using $`x\in U_A`$. By (4) against the empty second path

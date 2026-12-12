@@ -315,7 +315,7 @@ the inner parameter $`d`$. We obtain
 
 ```math
 d_*(x,y)>R\quad\text{if } x\lt c_m,\quad y-x>5rG .
-                                                               \tag{1}
+\qquad\text{(1)}
 ```
 
 Indeed the left starts have nonpositive difference. A path of cost

@@ -20,7 +20,7 @@ r(V)=\log|\{x\cap V:x\in\mathcal F\}|,\qquad
 ```
 We will show, as $`a\to c`$,
 ```math
-\int_c^a r(V_y)\,dy=\Omega_c(\log(1/(a-c))).           \tag{1}
+\int_c^a r(V_y)\,dy=\Omega_c(\log(1/(a-c))).\qquad\text{(1)}
 ```
 Thus both $`\sum_i (p_i-c)_+=\Omega_c(\log(1/(a-c)))`$ and
 ```math
@@ -49,7 +49,7 @@ We claim the finite bound
 \sum_t\beta_t D_t(S)-H(P_S)
  \le\int_0^1\!\big[H(X_{J_u}\mid X_S)+
                  (G'(1)-G'(u))r(J_u)\big]\,du
- \le (1+1/c)\int_0^1 r(J_u)\,du.                       \tag{2}
+ \le (1+1/c)\int_0^1 r(J_u)\,du.\qquad\text{(2)}
 ```
 
 Sample $`u`$ uniformly on $`[0,1]`$ independently of $`X`$. Take all rows
@@ -106,7 +106,7 @@ is bounded by the tail probability used in the second line of (6).
 This use of the sampling argument needs no empty row. Averaging (2) now gives
 ```math
 K\le C\left(1+\int_0^1 r(\{i:(1-u)p_i>c\})\,du\right)
- \le C'\left(1+\int_c^a r(V_y)\,dy\right),             \tag{3}
+ \le C'\left(1+\int_c^a r(V_y)\,dy\right),\qquad\text{(3)}
 ```
 by the substitution $`y=c/(1-u)`$.
 

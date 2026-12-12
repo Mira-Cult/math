@@ -147,7 +147,7 @@ L_*=\sum_i\lambda_i p_i\log(1/p_i)>0,
 For any law $`\nu`$ with marginals $`q_i`$, and $`0\le tK\le1`$,
 ```math
 t\sum_i\lambda_i(q_i-p_i)-D(\nu\Vert\mu)
- \le Kt^2 B .                                                \tag{1}
+ \le Kt^2 B .\qquad\text{(1)}
 ```
 Indeed use $`D(\nu\Vert\mu)\ge K^{-1}\sum_i\lambda_i d(q_i\Vert p_i)`$
 and the Bernoulli log moment bound
@@ -160,7 +160,7 @@ different $`t_i\in[0,t]`$ in each term on the left of (1). Taking
 the supremum in (1) with $`t=1`$ gives
 ```math
 D(\mu\Vert P)=\log\mathbb E_\mu e^{\sum_i\lambda_i(X_i-p_i)}
- \le KB.                                                    \tag{2}
+ \le KB.\qquad\text{(2)}
 ```
 
 Draw $`X\sim\mu`$. Reveal each bit independently given $`X`$, with
@@ -183,7 +183,7 @@ the one-bit mutual informations. Each one-bit channel can first
 reveal the bit independently with probability $`C\lambda_i`$, then
 erase some of the revealed ones. This proves the rate estimate and
 ```math
-I\le KB+C\sum_i\lambda_i h(p_i).                             \tag{3}
+I\le KB+C\sum_i\lambda_i h(p_i).\qquad\text{(3)}
 ```
 
 ## Two sets of positive demands
@@ -207,7 +207,7 @@ The probability inside the expectation is evaluated for fixed $`T`$.
 By subadditivity of conditional entropy,
 ```math
 I(Y;T)\ge\sum_i I(Y_i;T_i)-\mathrm{TC}(T)
- \ge \sum_i r_i\log(1/q_i)-\mathrm{TC}(T),             \tag{4}
+ \ge \sum_i r_i\log(1/q_i)-\mathrm{TC}(T),\qquad\text{(4)}
 ```
 where $`\mathrm{TC}(Z)=\sum_i H(Z_i)-H(Z)`$, and similarly for
 $`T`$. The last inequality uses the sure inclusion when $`T_i=1`$.

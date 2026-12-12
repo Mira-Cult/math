@@ -22,7 +22,7 @@ where $`E`$ is the [unrestricted exchange family threshold](pending.md).
 For a permitted pool of $`s_0`$ rows it suffices for $`k`$ steps that
 ```math
  2^\ell\big(\log(2Kn/s_0)+2\ell a\big)\le \log(2\sqrt n).
- \tag{1}
+\qquad\text{(1)}
 ```
 
 As in the [product argument](product-prefix.md), suppose that no
@@ -38,7 +38,7 @@ be the initial supports of a column $`c`$ on $`S`$ in $`P,Q`$ respectively,
 with sizes $`f_c,g_c`$. We seek disjoint subsets $`I,J`$ of $`S`$ satisfying
 ```math
  |J\cap F_{d_y}|<\Delta\quad(y\in I),\qquad
- |I\cap G_{d_z}|<\Delta\quad(z\in J).                    \tag{2}
+ |I\cap G_{d_z}|<\Delta\quad(z\in J).\qquad\text{(2)}
 ```
 
 Here is the support observation behind (2), valid at any reachable

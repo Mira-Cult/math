@@ -21,7 +21,7 @@ with $`H(\nu)=L-o(L)`$ and maximum marginal at most $`c+o(1)`$, with
 $`L\to\infty`$. For $`X\sim\nu`$ we will prove
 ```math
 \log|\{y\in F:y\supseteq X\}|\ \ge\ (1-1/m)L-o(L)
- \qquad\text{with probability tending to one}.                \tag{1}
+ \qquad\text{with probability tending to one}.\qquad\text{(1)}
 ```
 This count also equals $`|\{y\setminus X:y\in F\}|`$, since one
 can join any row to $`X`$. The result controls the lower tail.
@@ -37,7 +37,7 @@ Then
 ```math
 \mathbb E\left(m\log\frac{|F|}{|\uparrow B|}
                  -\log\frac{|F|}{|B|}\right)_+
-       =o(H(B))                                               \tag{2}
+       =o(H(B))\qquad\text{(2)}
 ```
 whenever $`H(B)/(\sqrt L+(a-c)L)\to\infty`$. Here $`H(B)`$ is the entropy
 of the cell index. In particular one may use the transcripts of
@@ -78,7 +78,7 @@ For $`0<u<1`$ and $`\eta>0`$ we have
 \boxed{\displaystyle
  u\,\mathbb E\big(R(u)J_Z-I_Z\big)_+
  \ \le\ \frac{\tau+\eta}{c}C+
-   (1+1/\eta)(D+\log2)+\frac u\eta\mathbb E d_Z .}             \tag{3}
+   (1+1/\eta)(D+\log2)+\frac u\eta\mathbb E d_Z .}\qquad\text{(3)}
 ```
 When $`\nu=P`$ one may replace $`D+\log2`$ by $`u^2/[4(1-u)]`$.
 
@@ -109,7 +109,7 @@ such that
  \Pr_\sigma(i\in X)\le\Pr_\rho(i\in X)+\eta\quad(i\in V),\\
  \mathbb E D(\xi\Vert P)&\le I+d/\eta.
  \end{aligned}
-\tag{4}
+\qquad\text{(4)}
 ```
 This adds the domination requirement to the
 [negative-cylinder construction](equal-readings.md#large-upper-sets-for-laws-of-nearly-full-entropy).
@@ -221,7 +221,7 @@ For every $`\gamma>0`$ we have
 ```math
 \Pr_\nu\left(\log|\uparrow\{X\}|
        \le (1-1/m-\gamma)L\right)
- \le O_{c,\beta,\gamma}\left(\tau+\sqrt{D/L}+1/L\right).       \tag{5}
+ \le O_{c,\beta,\gamma}\left(\tau+\sqrt{D/L}+1/L\right).\qquad\text{(5)}
 ```
 In particular, if $`c<1/2`$ and $`\nu=P`$ with maximum frequency
 $`a\to c`$, the exceptional probability is $`O_{c,\beta,\gamma}(a-c)`$

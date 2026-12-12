@@ -9,13 +9,13 @@ $`G`$ with finite third moment,
 ```math
 t(C_4,G)^{23/4}\le
      (\mathbb E G^{16/13})^{13/2}\,t(H,G),
- \tag{1}
+\qquad\text{(1)}
 ```
 
 ```math
 \big\|G^{10/11}\big\|_{L^{33/23}(\nu)\to L^{33/10}(\mu)}^{33/2}
  \le t(H,G).
- \tag{2}
+\qquad\text{(2)}
 ```
 
 The kernel power is pointwise. In particular, for $`0\le G\le1`$
@@ -23,7 +23,7 @@ and $`p=\mathbb E G`$,
 
 ```math
 t(H,G)\ge p^{33/2}.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Indeed in (2) test with constants and use $`G^{10/11}\ge G`$.
@@ -81,7 +81,7 @@ Conditional independence gives
 ```math
 D(A\mid Y,Z)=(R-h)/2,\qquad
  D(Y\mid X,A)=(R-d)/2 .
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Our aim is to realize the displayed graph with edge laws $`\pi`$
@@ -89,7 +89,7 @@ and total relative entropy $`K`$ satisfying
 
 ```math
 K\le 5R-\frac72 r-m-\frac12 l .
- \tag{5}
+\qquad\text{(5)}
 ```
 
 ## Choosing the extra column
@@ -112,7 +112,7 @@ $`X,Y,Z`$, so the chain rule gives
 
 ```math
 I(B;A\mid X,Y)=r-m-\tau.
- \tag{6}
+\qquad\text{(6)}
 ```
 
 We choose between two conditional laws for $`Q`$,
@@ -131,7 +131,7 @@ using fresh randomness in each case.
     &\le (R+d)/2-r+(R+h)/2-r+r-m-\tau\\
     &=R-r-\tau .
    \end{aligned}
-   \tag{7}
+\qquad\text{(7)}
 ```
 
   Certainly $`D(B,Q)\ge l`$.
@@ -149,7 +149,7 @@ D(Z\mid X,Y,A,B)=D(Z\mid X,Y,A)+\tau=(R-d)/2+\tau
 
 ```math
 D(B,Q)=r,\qquad D(B,Q\mid X,Y)=R-r .
-   \tag{8}
+\qquad\text{(8)}
 ```
 
 In both cases $`X,A,Q`$ has the law of $`X,A,Y`$.
@@ -193,7 +193,7 @@ apply Jensen relative to the reference product measure. This gives
 
 ```math
 \log t(H,G)\ge15J_G-K .
- \tag{9}
+\qquad\text{(9)}
 ```
 
 To prove (1), take the square law with density
@@ -246,7 +246,7 @@ Consequently (5) and $`m\ge l`$ give
 
 ```math
 K\le \tfrac{33}2 r-\tfrac{23}2 l .
- \tag{10}
+\qquad\text{(10)}
 ```
 
 Let $`f,g`$ be positive row and column functions, respectively,

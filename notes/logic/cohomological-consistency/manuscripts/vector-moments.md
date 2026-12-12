@@ -22,7 +22,7 @@ all prescribed unary polynomial moments of total degree at most $`D`$
 at width
 
 ```math
-r+\lfloor C_p\log D\rfloor .                \tag{1}
+r+\lfloor C_p\log D\rfloor .\qquad\text{(1)}
 ```
 
 In particular, if every dimension is at most $`n\ge1`$, use
@@ -38,7 +38,7 @@ variables, write $`b(1)=0`$ and for $`a\ge2`$ put
 ```math
 b(a)=\min\left\{a-1,\
       \max_{2\le m\le \min(a,p)}
-                \big(md+b(\lfloor a/m\rfloor)\big)\right\}.   \tag{2}
+                \big(md+b(\lfloor a/m\rfloor)\big)\right\}.\qquad\text{(2)}
 ```
 
 Then width $`\max\{d,r+b(D)\}`$ suffices. This gives (1) since
@@ -141,7 +141,7 @@ The left side belongs to $`E`$, and $`\pi T=0`$. Consequently
 
 ```math
 T=(1-\pi)\left(\sum_{m=2}^{p-1}\frac{X^{p+1-m}T^m}{m(m-1)}
-                    -R\gamma(T)\right).                       \tag{3}
+                    -R\gamma(T)\right).\qquad\text{(3)}
 ```
 
 
@@ -176,7 +176,7 @@ coefficient of $`T`$ of degree at most $`a`$, multiplied by an arbitrary
 function on $`t`$ further variables, pairs to zero at width
 
 ```math
-t+r+b(a).                           \tag{4}
+t+r+b(a).\qquad\text{(4)}
 ```
 
 The tester may overlap any of the variables already used. The

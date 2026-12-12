@@ -314,7 +314,7 @@ The property required of $`H_X`$ is that for any nonempty words $`u,v`$
 on complementary sets of positions, with $`|X|=n`$, one has
 
 ```math
-H_n(u\mathbin{\mathrm{sh}} v)-H_{|u|}(u)*H_{|v|}(v)\in B(X).                 \tag{1}
+H_n(u\mathbin{\mathrm{sh}} v)-H_{|u|}(u)*H_{|v|}(v)\in B(X).\qquad\text{(1)}
 ```
 
 Set $`H_1`$ to the identity. Suppose $`n>1`$ and all smaller degrees have
@@ -341,7 +341,7 @@ prescribe
 
 ```math
 D_X(u\mathbin{\mathrm{sh}} v)=\rho\big(H_{|u|}(u)*H_{|v|}(v)-u\mathbin{\mathrm{sh}} v\big).
-                                                               \tag{2}
+\qquad\text{(2)}
 ```
 
 The difference lies in $`Q_{<}(X)`$ so the projection is defined.
@@ -357,7 +357,7 @@ for any list of $`l\ge2`$ nonempty words on complementary positions,
 ```math
 D_X(u_1\mathbin{\mathrm{sh}}\dots\mathbin{\mathrm{sh}} u_l)=
  \rho\left(H(u_1)*\dots*H(u_l)-u_1\mathbin{\mathrm{sh}}\dots\mathbin{\mathrm{sh}} u_l\right).
-                                                               \tag{3}
+\qquad\text{(3)}
 ```
 
 
@@ -432,7 +432,7 @@ We adjust the word in order of increasing $`j=2,\dots,D`$ to arrange
 ```math
 G_j(f_1,\dots,f_j)=0
  \quad\text{when all }f_i\in A_{t_j}\text{ and some }f_i\in I_{t_j}.
-                                                               \tag{4}
+\qquad\text{(4)}
 ```
 
 Degree one holds from the start. At step $`j`$ every shuffle of a

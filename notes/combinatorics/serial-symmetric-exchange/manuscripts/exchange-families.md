@@ -48,7 +48,7 @@ and $`C\subseteq V`$ with $`|T|=|C|+1`$,
 Write $`N_P^T=N_P/(S-T)`$ and similarly for $`Q`$. For every partition
 $`V=V_P+V_Q`$ we have
 ```math
- r_{N_P^T}(V_P)+r_{N_Q^T}(V_Q)\ge |T|-t-1. \tag{1}
+ r_{N_P^T}(V_P)+r_{N_Q^T}(V_Q)\ge |T|-t-1.\qquad\text{(1)}
 ```
 Indeed use the [rank inequality](long-prefixes.md#framework) on rows
 $`X+T`$, assigning $`Y`$ to one side. Adding $`Y`$ to both parts and contracting

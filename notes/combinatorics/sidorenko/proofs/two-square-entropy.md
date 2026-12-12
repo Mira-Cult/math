@@ -10,7 +10,7 @@ $`G`$ with finite third moment,
 
 ```math
 t(C_4,G)^6\le (\mathbb E G)^6(\mathbb E G^3)\,t(H,G).
- \tag{1}
+\qquad\text{(1)}
 ```
 
 This strengthens the [four-cycle bound](four-cycle-entropy.md) since
@@ -49,7 +49,7 @@ given the rows, and conversely. In particular
 ```math
 D(U,V,Y)=(R+d)/2,\qquad D(U,Y,Z)=(R+h)/2,\qquad
  d+2b\ge4r-R .
- \tag{2}
+\qquad\text{(2)}
 ```
 
 The last inequality follows from $`D(U,V,Y)\ge2r-b`$ by conditioning.
@@ -64,7 +64,7 @@ relative entropy is
 
 ```math
 2\big(d+3(R-d)/2\big)-r=3R-d-r .
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Use $`U,V,V'`$ for $`a_0,a_1,a_4`$, respectively, and $`Y_i`$

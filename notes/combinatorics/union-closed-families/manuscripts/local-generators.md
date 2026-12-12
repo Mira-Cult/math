@@ -55,7 +55,7 @@ vertices $`I_i`$ is empty and $`B_i=0`$.
 
 We have
 ```math
-\sum_{S,i} B_i\ \le\ \sum_{S,i} A_i^*.                         \tag{1}
+\sum_{S,i} B_i\ \le\ \sum_{S,i} A_i^*.\qquad\text{(1)}
 ```
 Indeed fix an edge $`e`$. For $`S`$ where $`e`$ is active let $`N_e(S)`$ be
 the number of admissible states between $`S\setminus e`$ and $`S`$,
@@ -102,7 +102,7 @@ Take $`b=42`$ and $`x_i=X(k_i,g_i)`$ from
 ```
 We will prove at each vertex
 ```math
-\sum_S (x_i A_i^*+b B_i+C_i)\ \ge\ \tfrac12|\mathcal D|.         \tag{2}
+\sum_S (x_i A_i^*+b B_i+C_i)\ \ge\ \tfrac12|\mathcal D|.\qquad\text{(2)}
 ```
 Summing and applying (1) gives the same bound summed over $`i`$ for
 $`(x_i+b)A_i^*`$. Consequently weighting each point $`e`$ by
@@ -133,7 +133,7 @@ incident edges. In addition to $`T`$ and $`i`$, the state contains precisely
 the vertices in $`R`$ whose masks meet $`A`$, since they can only be covered
 by edges through $`i`$. Thus $`A`$ determines the state and satisfies
 ```math
-A=[k]\setminus\bigcup_{M\in R:\ M\cap A=\varnothing} M.         \tag{3}
+A=[k]\setminus\bigcup_{M\in R:\ M\cap A=\varnothing} M.\qquad\text{(3)}
 ```
 The present states form a downset in the inclusion order on nonempty
 masks satisfying (3). Indeed for a smaller such mask, take the union

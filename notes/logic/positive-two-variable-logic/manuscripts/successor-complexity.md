@@ -161,7 +161,7 @@ $`q=pWE`$. If the chosen mode has no witness, then
  \text{mode}&\text{equal}&\text{lower}&\text{upper}\\ \hline
  \text{conclusion}& p\simeq q & q\sqsubseteq p & p\sqsubseteq q .
  \end{array}
- \tag{1}
+\qquad\text{(1)}
 ```
 
 
@@ -225,7 +225,7 @@ We also have
 
 ```math
 p u F \simeq p u F E w F = q w F
-                         \tag{2}
+\qquad\text{(2)}
 ```
 
 by (1) in equal mode for the guard $`F`$, reachable state $`p u F`$
@@ -516,7 +516,7 @@ on $`Q`$ such that, writing $`Z=e s' e t e`$,
 
 ```math
 pZ=p,\qquad qZ=q,\qquad p t Z=q .
-                       \tag{3}
+\qquad\text{(3)}
 ```
 
 Indeed, lift a violating substitution to nonempty words,

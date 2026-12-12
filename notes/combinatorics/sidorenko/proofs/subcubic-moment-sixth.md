@@ -34,7 +34,7 @@ $`x=\|U\|_{S_4}^4=\epsilon^4\le1`$ for $`U=W-1`$. We first record
 
 ```math
 t(H,W)\ge 1-O(Mx)
- \tag{1}
+\qquad\text{(1)}
 ```
 
 with an absolute constant. We give the parameter dependence in the
@@ -45,7 +45,7 @@ kernel $`S_0=D-1=P-N`$ of C and its centered cubic tensor $`B`$,
 \|N\|_2\lesssim M^{1/4}\epsilon^{3/2},\quad
  \mathbb E N^3\lesssim Mx,\quad
  \|B\|_2+\|P\|_2\lesssim\sqrt M\,\epsilon .
- \tag{2}
+\qquad\text{(2)}
 ```
 
 These are the estimates of (C3), using the truncation
@@ -94,14 +94,14 @@ For sufficiently small $`\epsilon>0`$ and $`q\le1`$ we claim
 
 ```math
 t(H,W)\ge 1+5x-O_{M_1}(qx).
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Note that
 
 ```math
 q=L_0 M^{5/24}\epsilon^{1/12}.
- \tag{4}
+\qquad\text{(4)}
 ```
 
 In particular $`q\le1`$ gives $`M\le\epsilon^{-2/5}`$
@@ -119,7 +119,7 @@ We have
 
 ```math
 t(H,G_s)\lesssim M/s^2 .
- \tag{5}
+\qquad\text{(5)}
 ```
 
 Indeed $`\eta=\mathbb E G_s\le M/s^2\le\epsilon^2`$. The domination
@@ -144,7 +144,7 @@ Two consequences are
 ```math
 s\|G_s\|_{S_4}^2\lesssim\sigma\quad(s\ge\epsilon^{-1/2}),
  \qquad \|U\|_{L^{3/2}\to L^3}\lesssim\omega .
- \tag{6}
+\qquad\text{(6)}
 ```
 
 For the first, until $`s=T`$ use (C2) to get
@@ -163,7 +163,7 @@ We strengthen the lower-tail estimate to
 
 ```math
 \mathbb E N^3\lesssim_{M_1} x .
- \tag{7}
+\qquad\text{(7)}
 ```
 
 For this step let $`V_0=W1_{\{W\le\epsilon^{-3}\}}`$,
@@ -179,7 +179,7 @@ We will choose a row weight using the estimate
 ```math
 \|B_2\|_{L^3\to L^{3/2}}
  \lesssim_{M_1} \epsilon^{-1/9}+L_0(M\sigma)^{1/3}.
- \tag{7a}
+\qquad\text{(7a)}
 ```
 
 Indeed $`B_2\le1+V_0^2`$. Below height $`\epsilon^{-1/2}`$
@@ -247,7 +247,7 @@ With these parameters the estimates of R give
  \mathbb E_y\|F_y\|_1^3&\lesssim x\rho,
  &\int W A^2+\left|\int W A(UL)\right|&\lesssim_{M_1} qx.
  \end{aligned}
- \tag{8}
+\qquad\text{(8)}
 ```
 
 Here are the parameter checks. The first part of (6) gives (R1)
@@ -257,7 +257,7 @@ $`c\ge\rho/12`$ for small $`\epsilon`$. In particular
 ```math
 \Pr(|K|>s)\lesssim\sigma^2/s^4
  \quad\text{for }s\ge\rho/\epsilon^2.
- \tag{9}
+\qquad\text{(9)}
 ```
 
 Every middle band of (R4) is covered by (6) and the row split (R6)
@@ -289,7 +289,7 @@ where the square is pointwise. By (9), as at the end of R,
 \int(K^2-J)\lesssim\sigma^2\epsilon^6,\qquad
  \|J\|_2\lesssim\rho,\qquad
  \|V_*\|_{3/2}\lesssim \epsilon^{8/3}\rho^{2/3}.
- \tag{10}
+\qquad\text{(10)}
 ```
 
 Indeed $`\|J\|_2^2\lesssim\rho^2+\sigma^2 L_0`$ by integrating

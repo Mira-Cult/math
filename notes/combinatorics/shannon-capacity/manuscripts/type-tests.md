@@ -46,12 +46,12 @@ $`0<\delta\le1`$ if and only if
 ```math
         f_\vartheta(p)\lt f_\kappa(p)
                  \quad\text{or}\quad f_\alpha(p)=f_\vartheta(p).
-                                                                    \tag{1}
+\qquad\text{(1)}
 ```
 For every $`0<\delta\le1`$,
 ```math
    \limsup_n n^{-1}\log P_{\lfloor\delta n\rfloor}(G,n,p)
-       \le (1-\delta) f_\kappa(p)+\delta f_\alpha(p).             \tag{2}
+       \le (1-\delta) f_\kappa(p)+\delta f_\alpha(p).\qquad\text{(2)}
 ```
 
 **Odd cycles.** For $`G=C_{2m+1}`$, $`m\ge2`$, let
@@ -67,7 +67,7 @@ $`m\ge3`$ put
 We have
 ```math
   \tau_m=m+\max_{3\le k\le m}g_{m-k+1}(a_k)
-         =m+\frac12-\frac{(\pi+1)^2}{8m}+O(m^{-2}).              \tag{3}
+         =m+\frac12-\frac{(\pi+1)^2}{8m}+O(m^{-2}).\qquad\text{(3)}
 ```
 The supremum is unchanged when restricted to rational types.
 For any $`\tau>\tau_m`$ there are $`c,\delta>0`$ such that
@@ -75,7 +75,7 @@ simultaneously at every $`n,p`$ with integral $`np`$ and
 $`e^{f_\vartheta(p)}\ge\tau`$,
 ```math
  P^a_{\lfloor\delta n\rfloor}(G,n,p)
-           \ge c (n+1)^{-(2m+1)}\exp(n f_\vartheta(p)).          \tag{4}
+           \ge c (n+1)^{-(2m+1)}\exp(n f_\vartheta(p)).\qquad\text{(4)}
 ```
 In particular $`\tau_3=2+2^{1/9}`$, strictly below the
 [seven-cycle lower bound](../paper/paper.pdf). Hence this
@@ -175,7 +175,7 @@ could increase in $`\mathcal Q(G)`$. By the same tangent and
 linear programming argument as above there are numbers $`t_e\ge0`$
 on the tight edges, summing to one, such that
 ```math
-                   p_i=x_i d_i,\qquad d_i=\sum_{e\ni i}t_e .     \tag{5}
+                   p_i=x_i d_i,\qquad d_i=\sum_{e\ni i}t_e .\qquad\text{(5)}
 ```
 Conversely this condition on a vector $`x\in\mathcal K(G)`$
 with full-support $`p`$ ensures optimality for both programs.
@@ -217,7 +217,7 @@ The total product on all gaps is $`e^{-\sum_{\rm odd} z_j}`$.
 By concavity of $`\log\cos`$ on $`[0,\pi/2)`$ and the angle
 constraint,
 ```math
-       e^{-\sum_{\rm odd}z_j}\le c_k^k .                         \tag{6}
+       e^{-\sum_{\rm odd}z_j}\le c_k^k .\qquad\text{(6)}
 ```
 
 ### Entropy on the paths
@@ -234,7 +234,7 @@ Consequently
         b_j&\text{on an even path},\\
         b_j(1+1/b_j)^{a^{(j)}}&\text{on an odd path}.
        \end{cases}
- \end{aligned}                                                   \tag{7}
+ \end{aligned}\qquad\text{(7)}
 ```
 Indeed the conditional contributions after $`H(s)`$ are
 weighted averages of the two parity entropies, with weights
@@ -255,7 +255,7 @@ is decreasing and convex there. Also $`L(z)+L(-z)\le1`$.
 We claim that
 ```math
    \sum_{\rm odd} L(z_j)
-      \le (o-1)/2+L\left(\sum_{\rm odd} z_j\right).               \tag{8}
+      \le (o-1)/2+L\left(\sum_{\rm odd} z_j\right).\qquad\text{(8)}
 ```
 If an entry in this cyclic list is negative, its triple with
 its two neighbors has the form $`a,-d,c`$, with $`a,c\ge d>0`$.

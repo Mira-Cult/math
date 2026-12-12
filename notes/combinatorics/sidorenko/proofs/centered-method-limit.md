@@ -17,7 +17,7 @@ condition, for every endpoint-type pair,
 
 ```math
 \mathbb E(\varphi_\alpha\mid T_u,T_v)=0
-                    \quad(\alpha\ne\varnothing).       \tag{0}
+                    \quad(\alpha\ne\varnothing).\qquad\text{(0)}
 ```
 
 The square factor for each independent coordinate is
@@ -57,7 +57,7 @@ would have at least three common neighbors. Thus the number
 $`s(uv)`$ of squares through the edge obeys
 
 ```math
-2\le s(uv)\le\min\{d_K(u)-1,d_K(v)-1\}.             \tag{1}
+2\le s(uv)\le\min\{d_K(u)-1,d_K(v)-1\}.\qquad\text{(1)}
 ```
 
 Hence $`\delta(K)\ge3`$. Write the side sizes as
@@ -65,7 +65,7 @@ $`n_L\le n_R`$. Counting left pairs through right vertices,
 
 ```math
 3n_R\le\sum_{y\in R}\binom{d_K(y)}2
-       \le2\binom{n_L}2=n_L(n_L-1),                \tag{2}
+       \le2\binom{n_L}2=n_L(n_L-1),\qquad\text{(2)}
 ```
 
 and symmetrically with $`L,R`$ exchanged. This forces
@@ -230,7 +230,7 @@ C_K=\mathbb E_{S,\text{boundary marks}}
        \sum_{\boldsymbol\alpha\text{ on crossing squares},\
                          \alpha_c\ne\varnothing}
               F_{\boldsymbol\alpha}(S,\text{boundary marks})^2
-       \ge0.                                                 \tag{3}
+       \ge0.\qquad\text{(3)}
 ```
 
 All labels are nonempty here: edge-square connectivity showed
@@ -253,7 +253,7 @@ surviving square family use all of $`E(K)`$. If the expansion
 is exact, therefore,
 
 ```math
-t(K,W)=1+C_K,\qquad C_K\ge0.       \tag{4}
+t(K,W)=1+C_K,\qquad C_K\ge0.\qquad\text{(4)}
 ```
 
 For an asymptotic rank-layer expansion, the equality has an

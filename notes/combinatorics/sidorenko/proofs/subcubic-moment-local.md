@@ -18,7 +18,7 @@ $`x=t(C_4,W)-1\downarrow0`$,
 
 ```math
 t(H,W)\ge1+5x-O_{M,\delta}(x^{1+\kappa/4}).
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Thus $`t(H,W)\ge1+4x`$ at sufficiently small $`x`$ depending only on
@@ -56,7 +56,7 @@ $`\lambda(1-\delta)/2=1+\kappa`$. Consequently
  &\le2\sqrt M\,T^{-(1-\delta)/2}
  =O_M(\epsilon^{1+\kappa}).
  \end{aligned}
- \tag{2}
+\qquad\text{(2)}
 ```
 
 In particular $`\theta=\|V-1\|_{\rm op}=o(1)`$.
@@ -104,7 +104,7 @@ the mean, $`L^2`$ and pointwise bounds. Hence
 
 ```math
 Vg^2=m f,\qquad V^*f^2=m g,\qquad m=1+O(\eta).
- \tag{3}
+\qquad\text{(3)}
 ```
 
 The two multipliers coincide by pairing with $`f^2,g^2`$
@@ -120,7 +120,7 @@ to these supports and cancellation of the vertex factors give
 
 ```math
 t(H,W)\ge t(H,V)\ge m^{15}t(H,W').
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Its third moment in the new laws is at most

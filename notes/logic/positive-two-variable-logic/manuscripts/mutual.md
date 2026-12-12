@@ -354,7 +354,7 @@ All letters of both factors, and all members of all level-$`Q`$
 supports at cuts of the factors, lie in
 
 ```math
-\uparrow(A\cup B).                 \tag{1}
+\uparrow(A\cup B).\qquad\text{(1)}
 ```
 
 To prove this, a member of a level-$`Q`$ support is either a

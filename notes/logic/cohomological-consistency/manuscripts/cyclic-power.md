@@ -76,14 +76,14 @@ A polynomial in low digits of degree $`D`$ vanishing on $`U`$ modulo
 $`p^j`$ is congruent to zero at that precision and width
 
 ```math
-D+jr+6jL.                               \tag{1}
+D+jr+6jL.\qquad\text{(1)}
 ```
 
 For a polynomial in all digits of weighted degree $`D`$ vanishing
 on $`S`$ the following width suffices instead,
 
 ```math
-D+r+5jN.                                \tag{2}
+D+r+5jN.\qquad\text{(2)}
 ```
 
 Take Smith coordinates for the relevant subgroup as in the field
@@ -223,7 +223,7 @@ nonempty. Write $`X=([x_i])_i`$ as in the field argument. We
 prove for every $`h\ge1`$ that
 
 ```math
-f(X)\in J_{w_h}+p^h A,\qquad w_h=(21h-1)(r+L),                \tag{3}
+f(X)\in J_{w_h}+p^h A,\qquad w_h=(21h-1)(r+L),\qquad\text{(3)}
 ```
 
 for every $`O`$-linear form $`f`$ on $`\Lambda`$ with $`f(E)\subseteq p^hO`$. For $`h=1`$ this is the field result, using the same
@@ -245,7 +245,7 @@ There exists a linear form $`g`$ on $`\Lambda`$ with
 
 ```math
 f(\Psi y)\equiv p^{h+1-c}g(y)\pmod {p^{h+1}}
-                          \qquad(y\in E).                       \tag{4}
+                          \qquad(y\in E).\qquad\text{(4)}
 ```
 
 Indeed $`\delta(y)=(y^p-\Psi y)/p`$ belongs to $`E`$ for $`y\in E`$.
@@ -281,7 +281,7 @@ For $`P=f(\Psi X)`$ each summand is unary in the low digits. It
 is divisible by $`p^h`$ in total on $`S`$. We claim that
 
 ```math
-q(P)+p^{h-c}g(X)\in J_{16h(r+L)}+p^h A.              \tag{5}
+q(P)+p^{h-c}g(X)\in J_{16h(r+L)}+p^h A.\qquad\text{(5)}
 ```
 
 Indeed on $`S`$ this follows pointwise from (4) and
@@ -339,7 +339,7 @@ Take again a form $`f`$ as in (3). We have
 
 ```math
 f\left(\frac{\Psi T-T^p}p\right)
-       =\frac{f(\Psi T)^p-f(T^p)}p-q(f(\Psi T)).                 \tag{6}
+       =\frac{f(\Psi T)^p-f(T^p)}p-q(f(\Psi T)).\qquad\text{(6)}
 ```
 
 The first term is a homogeneous polynomial of degree $`p`$ in

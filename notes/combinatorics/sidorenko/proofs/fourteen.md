@@ -46,14 +46,14 @@ For a nonnegative kernel $`Z`$ of both degrees one assume
 \mathbb E Z^3\lesssim M,\qquad
  \|Z-1\|_{S_4}\lesssim\epsilon,\qquad
  s\|Z1_{\{Z>s\}}\|_{S_4}^2\lesssim\sigma\quad(s\ge\epsilon^{-1/2}).
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Then the proof of R gives
 
 ```math
 t(H,Z)\ge 1+5\|Z-1\|_{S_4}^4-O(q\epsilon^4).
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Here are the details of the parameter change. Skip the proof of the tail
@@ -101,7 +101,7 @@ Keep the bounds on $`\epsilon,q`$ above. We prove
 
 ```math
 t(H,W)\ge1+5\epsilon^4-O(q\epsilon^4).
- \tag{3}
+\qquad\text{(3)}
 ```
 
 We may assume $`t(H,W)\le1+5\epsilon^4`$. Set

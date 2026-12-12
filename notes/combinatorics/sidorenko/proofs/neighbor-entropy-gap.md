@@ -19,7 +19,7 @@ such that
 
 ```math
 r_n=(\alpha+o(1))\log n,\qquad m_{2,n}=o(1),\qquad
- m_{3,n}=(3\alpha-1+o(1))\log n. \tag{1}
+ m_{3,n}=(3\alpha-1+o(1))\log n.\qquad\text{(1)}
 ```
 
 Hence $`4m_{2,n}<m_{3,n}<r_n/2`$ eventually. Both sufficient
@@ -53,7 +53,7 @@ $`d\ge n\theta/2`$ this yields
 ```math
 \mathbb E_A[(t(C_4,W_A)-1)\mathbf1_{\{d\ge n\theta/2\}}]
  \le C'\frac{n}{(n\theta)^2}
- =O(n^{2\alpha-1})=o(1). \tag{2}
+ =O(n^{2\alpha-1})=o(1).\qquad\text{(2)}
 ```
 
 Jensen under the probability law with density $`D_2`$ gives
@@ -86,7 +86,7 @@ $`d^3\ge(n\theta/2)^3`$ and taking a union bound gives
 \mathbb E_A[\Pr(C_3>1\mid A)
  \mathbf1_{\{d\ge n\theta/2\}}]
  \le C''\left((n\theta)^{-1}+n\theta^3+
-               \theta^2+\theta/n\right)=o(1). \tag{3}
+               \theta^2+\theta/n\right)=o(1).\qquad\text{(3)}
 ```
 
 As $`C_3\le n`$, (3) implies

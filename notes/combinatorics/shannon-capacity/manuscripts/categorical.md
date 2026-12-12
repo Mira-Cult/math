@@ -12,7 +12,7 @@ projections to both factors are adjacent.
 
 **Theorem.** For vertex-transitive $`H,K`$,
 ```math
-                    T(H\times K)=\min\{T(H),T(K)\}.              \tag{1}
+                    T(H\times K)=\min\{T(H),T(K)\}.\qquad\text{(1)}
 ```
 The formula also holds for any two graphs obtained from
 vertex-transitive graphs by iterating categorical products,
@@ -50,7 +50,7 @@ minimizes $`N/d`$ by taking the infimum. Allow arbitrary
 families of the above kind and put
 ```math
                  \tau(H)=\inf_{e_i>0\ \forall i}
-                               \max_i\frac{N-L_i}{e_i}.         \tag{2}
+                               \max_i\frac{N-L_i}{e_i}.\qquad\text{(2)}
 ```
 This is homomorphism monotone by pulling back families, and
 $`1\le \tau(H)\le T(H)`$.
@@ -58,7 +58,7 @@ $`1\le \tau(H)\le T(H)`$.
 **Dual form.** The largest real $`t`$ admitting a probability
 vector $`p`$ with
 ```math
-                     \sum_i p_i(L_i+t e_i)\le N               \tag{L}
+                     \sum_i p_i(L_i+t e_i)\le N\qquad\text{(L)}
 ```
 for **all** families, including those with zero pairing ranks,
 is $`\tau(H)`$. Indeed such an inequality implies $`t\le\tau(H)`$.
@@ -116,7 +116,7 @@ columns $`A_i`$, use the annihilator of the neighbor span
 $`W_i=\sum_{j\sim i}A_j`$ for the rows. This gives
 ```math
     \mathbb E_p(\dim W_i-a_i)
-             \ \ge\ (t-2)\mathbb E_p \dim(A_i\bmod W_i),        \tag{3}
+             \ \ge\ (t-2)\mathbb E_p \dim(A_i\bmod W_i),\qquad\text{(3)}
 ```
 where the last dimension is that of the image in $`V/W_i`$.
 
@@ -172,7 +172,7 @@ rows, with dimensions $`a_i,b_i`$ and pairing rank $`r_i`$. If
 the inner graph on this fiber has value $`s_i`$ and (L), then
 ```math
     \mathbb E_{j\mid i}(L_{ij}+s_i e_{ij})\le a_i+b_i-r_i,
-          \qquad s_i \mathbb E_{j\mid i} e_{ij}\le r_i.          \tag{J}
+          \qquad s_i \mathbb E_{j\mid i} e_{ij}\le r_i.\qquad\text{(J)}
 ```
 Indeed quotient both spaces by the radicals of the pairing.
 In the resulting perfect pairing of dimension $`r_i`$, every
@@ -236,7 +236,7 @@ levels with probabilities $`p_i z_j`$. Set
 $`F=\overline L+t\overline e`$. The desired inequality,
 after multiplication by $`T`$, is equivalent to
 ```math
-                T(N-F-q e_*)\ge q(L_*-\overline L).           \tag{M}
+                T(N-F-q e_*)\ge q(L_*-\overline L).\qquad\text{(M)}
 ```
 Write
 ```math
@@ -250,7 +250,7 @@ Write
 We prove
 ```math
  N-F-q e_*\ge q\Delta,\qquad
- L_*-\overline L\le\frac{t}{t-1}\Delta .                       \tag{N}
+ L_*-\overline L\le\frac{t}{t-1}\Delta .\qquad\text{(N)}
 ```
 Since $`T\ge t/(t-1)`$ and $`\Delta\ge0`$, this suffices.
 

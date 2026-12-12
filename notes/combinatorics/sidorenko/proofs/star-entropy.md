@@ -11,7 +11,7 @@ $`G`$ with $`\mathbb E G^3<\infty`$,
 ```math
 t(H,G)\,\mathbb E G^3\ge
  \|G\|_{L^{3/2}(\nu)\to L^3(\mu)}^{18}.
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Here the norm is for the integral operator with kernel $`G`$.
@@ -48,7 +48,7 @@ under the density $`W`$ gives $`2I\le\log\mathbb E W^3`$. Hence
 
 ```math
 t(H,W)\ge \exp(4R_3-2I)\ge(\mathbb E W^3)^{-1}.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 For general nonzero $`G`$ use the normalization in Peng and Wu,

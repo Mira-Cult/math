@@ -152,7 +152,7 @@ $`\bar H`$ acts linearly on it. For mass-one weights on $`\bar H`$ the
 condition for $`\bar b`$ to be their centre is exactly
 
 ```math
-\sum_i m_i \log(\bar b^{-1}\bar g_i)=0.                     \tag{1}
+\sum_i m_i \log(\bar b^{-1}\bar g_i)=0.\qquad\text{(1)}
 ```
 
 

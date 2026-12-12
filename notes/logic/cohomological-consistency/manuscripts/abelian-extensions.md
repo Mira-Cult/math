@@ -119,7 +119,7 @@ we seek additive functionals $`D`$ with values in $`J`$ and prescribed
 values
 
 ```math
-D(\delta g)=\mathbb E g-g(0).                      \tag{1}
+D(\delta g)=\mathbb E g-g(0).\qquad\text{(1)}
 ```
 
 This prescription is well-defined because the kernel of $`\delta`$
@@ -136,7 +136,7 @@ Put $`b_q(x,y)=q(x,0,y)`$. Use the three defects
  q(x,y,z)-b_q(x-y,z)+b_q(x-y,y),\\
  b_q(x,y)-b_q(y,x),\\
  b_q(x,y)+b_q(x+y,z)-b_q(y,z)-b_q(x,y+z).
-\end{split}                                                     \tag{2}
+\end{split}\qquad\text{(2)}
 ```
 
 Their tuple is denoted $`A(q)`$. It vanishes exactly when $`q=\delta g`$
@@ -155,7 +155,7 @@ according as the order of this quotient is $`1,p`$ or at least $`p^2`$.
 For a surjective homomorphism $`s:U\to V`$,
 
 ```math
-K(q\circ s)=s^{-1}K(q),                      \tag{3}
+K(q\circ s)=s^{-1}K(q),\qquad\text{(3)}
 ```
 
 where pullbacks on triples are implicit. In particular the three cases
@@ -317,7 +317,7 @@ exact or low binary equation now has
 
 ```math
 d_i(\lambda_i)+d_j(\lambda_j)
-                       =\mathbb E g-g(0).                      \tag{4}
+                       =\mathbb E g-g(0).\qquad\text{(4)}
 ```
 
 For an elementary $`V_i`$ and $`F`$-valued low function this assignment

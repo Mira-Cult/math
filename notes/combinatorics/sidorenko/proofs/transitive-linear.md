@@ -13,7 +13,7 @@ entries. With $`z=Cx`$,
 ```math
 z\le1/2500\ \Longrightarrow\ t(H,W)\ge1+4x,\qquad
  z\le1/1000\ \Longrightarrow\ t(H,W)\ge1+2x.
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Uniformly as $`z\to0`$ one has
@@ -34,7 +34,7 @@ We will prove
 
 ```math
 q\le7/100\ \Longrightarrow\ t(H,W)\ge1+(5-36q)x .
- \tag{2}
+\qquad\text{(2)}
 ```
 
 This gives the asymptotic bound. For (1) we may use the earlier
@@ -54,7 +54,7 @@ equal to $`1+x`$ by integration. Hence
 ```math
 t(H,W)=\mathrm{tr}T^5=(1+x)^5-x^5+
                \mathrm{tr}Z^5\ge1+5x+\mathrm{tr}Z^5 .
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Let $`J`$ swap the two coordinates on the product row space
@@ -76,7 +76,7 @@ gives by symmetry of the kernels
 \|P\|_{\rm op}\le \mathbb E(1+L)|L|\le\sqrt{x(1+x)}=:\beta,
  \qquad
  \|P_h\|_{\rm op}\le \mathbb E(1+L)|L|1_{\{|L|>1\}}\le2x.
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Here $`L\ge-1`$.
@@ -88,7 +88,7 @@ As they are invariant under $`J`$,
 ```math
 B=B_0+D,\quad B_0=A_0^*JA_0,\quad D=A_1^*JA_1,\qquad
  -P\le B_0\le P
- \tag{5}
+\qquad\text{(5)}
 ```
 
 in operator order. Put $`m(u,w)=\int |U_w|\,d\nu_u\le2+K(u,w)`$.
@@ -102,7 +102,7 @@ Hilbert–Schmidt norm is at most $`4C^2x`$. Therefore
 
 ```math
 \|D\|_{S_4}^4\le64 z^2 x.
- \tag{6}
+\qquad\text{(6)}
 ```
 
 ## The fourth and fifth powers of the retained block
@@ -145,7 +145,7 @@ square. We have shown
 
 ```math
 \sup a\le17,\qquad \|a\|_2\le q.
- \tag{7}
+\qquad\text{(7)}
 ```
 
 For any two operators $`G,H_0`$ acting in blocks at fixed first
@@ -159,7 +159,7 @@ basis of normalized atom indicators. By trace Cauchy–Schwarz,
  =\mathrm{tr}\big((FJFJ)^2\big)
  \le \mathrm{tr}(F^2 J F^2 J)
  =\mathbb E a(u,w)a(w,u)\le q^2.
- \tag{8}
+\qquad\text{(8)}
 ```
 
 Set $`G=A_0 R^2 A_0^*`$, which is positive semidefinite in blocks.
@@ -192,7 +192,7 @@ Together with (4), (5), (8), this bounds the signed fifth trace,
  \sqrt{\mathrm{tr}(R^2 B_0^4)\mathrm{tr}B_0^4}
  \le (2q^2+6q)x .
  \end{aligned}
- \tag{9}
+\qquad\text{(9)}
 ```
 
 ## The other terms
@@ -209,7 +209,7 @@ In particular $`\mathrm{tr}S^5\ge0`$ and
 ```math
 \|S\|_{S_4}^4\le2(1+6\sqrt x+x)x,\qquad
  \|S\|_{S_4}\le(6/5)x^{1/4}\le\sqrt q/3.
- \tag{10}
+\qquad\text{(10)}
 ```
 
 We used $`\sum_i s_i^4=x`$ and $`\sqrt x\le7/1300`$.

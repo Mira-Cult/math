@@ -121,7 +121,7 @@ In particular, for nonempty $`Y`$,
  \sup_{K\ne\varnothing}
   \big(\Theta(X\sqcup K)-\Theta(Y\sqcup K)\big)
           &=\sup_{f\in\Delta_m}(f(X)-f(Y)).
- \end{aligned}                                                   \tag{1}
+ \end{aligned}\qquad\text{(1)}
 ```
 For the upper bounds choose minimal points minimizing on the
 expressions with $`Y`$. For the reverse bounds approximate any
@@ -285,7 +285,7 @@ for large $`n`$. Thus a common $`g`$ exists.
 Take a minimal $`f\le g`$ and approximate each given weight from
 below by rational weights. This proves the assertion. In particular
 ```math
-                \Theta_a(X)=\min_{f\in\Delta_m}f(X,a)           \tag{2}
+                \Theta_a(X)=\min_{f\in\Delta_m}f(X,a)\qquad\text{(2)}
 ```
 by applying the criterion to the single graph with its weights
 divided by its capacity when positive. Here $`\Theta_a`$ is the
@@ -386,7 +386,7 @@ Thus the map preserves separation, proving the proposition.
 By the upper-bound part of the norm formula and (2),
 ```math
  R_*\le\min_{f\in\Delta_m}\max(1,f(G,\omega)/t)
-         =\max(1,\Theta_\omega(G)/t).                           \tag{3}
+         =\max(1,\Theta_\omega(G)/t).\qquad\text{(3)}
 ```
 This proves the rate bound independently of the stationary
 counting argument, at the cost of spectral duality. No restriction
@@ -446,8 +446,7 @@ The local constraints can be replaced by one common minimal
 spectral point $`f_d`$ per depth $`d`$, satisfying
 ```math
        f_d\big(F_j,(w_t(x) z_{e_j(x)})_x\big)\le1
-         \quad\text{for all kinds $`j`$ at depth $`d`$ and all
-                        $`z\in K_j`$}.                           \tag{4}
+         \quad\text{for all kinds }j\text{ at depth }d\text{ and all }z\in K_j.\qquad\text{(4)}
 ```
 Indeed the constraints say exactly that weighted independence
 is at most one for every finite product of the indicated
@@ -599,7 +598,7 @@ The coefficient scales vertex weights. Then
 ```math
   \Theta(A)=2\lambda,\qquad
   \lambda e^{-1/n}\le \frac{\Theta(X\boxtimes A^n)}{(2\lambda)^n}
-                       \le \lambda .                            \tag{5}
+                       \le \lambda .\qquad\text{(5)}
 ```
 Indeed all spectral points satisfy $`f(X)f(Y)\ge q`$ by
 the diagonal independent set. A common minimal point with
@@ -663,7 +662,7 @@ nonnegative vertex weights $`w`$, put
 With the previous independent blowup convention,
 ```math
  L_f(X,w)=\sup_{0\ne a\in\mathbb Z_{\ge0}^{V(X)}}
-                     \frac{\sum_x w_xa_x}{f(\overline X[a])}.     \tag{6}
+                     \frac{\sum_x w_xa_x}{f(\overline X[a])}.\qquad\text{(6)}
 ```
 Indeed in any independent set $`C`$ of $`X\boxtimes K`$ each
 fiber $`C_x`$ is independent in $`K`$, and all vertices of $`C_x`$
@@ -677,7 +676,7 @@ and use all pairs of a vertex and one of its copies.
  \lim_{n\to\infty}L_f(X^{\boxtimes n},w^{\otimes n})^{1/n}
   =\sup_{n\ge1} L_f(X^{\boxtimes n},w^{\otimes n})^{1/n}
   =\min_{\substack{g\le f\text{ pointwise}\\g\text{ minimal}}}
-                                        g(X,w).                 \tag{7}
+                                        g(X,w).\qquad\text{(7)}
 ```
 Thus $`f`$ is minimal exactly when the left side at unit
 weights equals $`f(X)`$ on every nonempty graph $`X`$.
@@ -741,18 +740,18 @@ spectral point $`g`$. Then for any spectral point $`f`$,
 uniformly in the length-$`n`$ types,
 ```math
  \frac1n\log L_f(X_{n,P},\mathbf1)=
-       \min_{g\le f,\ g\text{ minimal}} F_g(X,P)+o(1).           \tag{8a}
+       \min_{g\le f,\ g\text{ minimal}} F_g(X,P)+o(1).\qquad\text{(8a)}
 ```
 In particular, for every **minimal** $`f`$,
 ```math
  \frac1n\log f((\overline X)^{\vee n}[T_P])
-                         =H(P)-F_f(X,P)+o(1),                 \tag{8b}
+                         =H(P)-F_f(X,P)+o(1),\qquad\text{(8b)}
 ```
 where $`\vee`$ denotes the disjunctive product (adjacency in at
 least one factor). Consequently
 ```math
  \lim_{n\to\infty} f(Y^{\vee n},w^{\otimes n})^{1/n}
-                       =L_f(Y,w)                              \tag{8c}
+                       =L_f(Y,w)\qquad\text{(8c)}
 ```
 for every minimal $`f`$ and every fixed weight vector. Thus the
 complementary function regularizes back to a minimal point on
@@ -937,7 +936,7 @@ When $`X`$ is vertex-transitive we also have
           \frac{\Theta(K)}{\Theta(Y\boxtimes(\overline X\vee K))}
        =q\sup_{n\ge1}\frac{Q_{n-1}}{Q_n},
  \qquad Q_n=\Theta(Y^n\boxtimes(\overline X)^{\vee n}),\
- Q_0=1.                                                         \tag{9}
+ Q_0=1.\qquad\text{(9)}
 ```
 Indeed, for any $`X`$ on $`q`$ vertices, the coding inequality
 ```math

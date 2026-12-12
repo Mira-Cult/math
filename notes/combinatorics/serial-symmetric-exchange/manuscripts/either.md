@@ -23,7 +23,7 @@ or we find a set $`R\subseteq S`$ with
 such that for every $`U\subseteq R`$ and every partition $`B_0=J+J'`$
 we have
 ```math
- r_{P^U}(J)+r_{Q^U}(J')\ge |U|-4k.                       \tag{1}
+ r_{P^U}(J)+r_{Q^U}(J')\ge |U|-4k.\qquad\text{(1)}
 ```
 The construction is deterministic and polynomial time with an
 independence oracle.
@@ -44,7 +44,7 @@ can be controlled, each set with its own small list of rows to avoid.
 Use any pool $`S'\subseteq S`$ of at least $`s/2`$ rows.
 We either find $`k`$ steps or produce disjoint $`I,Z\subseteq S'`$ with
 ```math
- |I|\le 3k,\qquad |Z|\ge s/K^{70}.                        \tag{2}
+ |I|\le 3k,\qquad |Z|\ge s/K^{70}.\qquad\text{(2)}
 ```
 The type $`P`$ columns with $`D_c`$ meeting $`Z`$ and avoiding $`I`$ will have
 total rank at most $`2k`$ in $`Q^Z`$, and likewise with $`P,Q`$ interchanged.

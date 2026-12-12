@@ -38,7 +38,7 @@ products $`HG`$ on the full product, where
 H|_S=0,\qquad \deg H\le 2L,\qquad \deg H+\deg G\le D,\\
 G\text{ is a tester of cost }\le B_L(D)
                  :=2L+\lfloor D/p\rfloor-1.
-\end{gathered} \tag{1}
+\end{gathered}\qquad\text{(1)}
 ```
 
 Scalars may be absorbed in $`H`$. A term that is zero may be omitted.
@@ -109,7 +109,7 @@ that $`P\bmod p`$ vanishes on $`U`$. Then
 
 ```math
 q(P)=Q+\sum HG,\qquad
-                      \deg Q\le\min(pb,2L),                    \tag{2}
+                      \deg Q\le\min(pb,2L),\qquad\text{(2)}
 ```
 
 where the products meet (1) at $`D=pb`$ with the improved tester
@@ -294,7 +294,7 @@ zero, and each mixed term from $`\delta`$ has degree above $`D`$
 in $`Z`$. For a pure term with $`b\ge1`$ we use
 
 ```math
-\delta(c Z^b)=c b Z^{p(b-1)}\delta(Z)+q(c)\Psi(Z^b).          \tag{3}
+\delta(c Z^b)=c b Z^{p(b-1)}\delta(Z)+q(c)\Psi(Z^b).\qquad\text{(3)}
 ```
 
 This follows by factoring a difference of powers. The first
@@ -311,7 +311,7 @@ integers. The lift-change rule gives
 
 ```math
 f(\delta(\widetilde T))=f(\delta(T_0))+h_f(R)
-                              -\widehat f(\Psi_0 R_0)/p\pmod p.  \tag{4}
+                              -\widehat f(\Psi_0 R_0)/p\pmod p.\qquad\text{(4)}
 ```
 
 Indeed use $`Y=\widetilde R`$ in $`h_f`$, for which $`f(\delta(Y))=0`$.
@@ -337,7 +337,7 @@ $`k\le b<L`$. We have
 
 ```math
 c=P+p Q_0\pmod {p^2},\qquad
-              \deg Q_0\le b+(p-1)\min(b,L/p),                  \tag{5}
+              \deg Q_0\le b+(p-1)\min(b,L/p),\qquad\text{(5)}
 ```
 
 where $`P`$ is a sum of unary polynomials of degree at most $`b`$
@@ -414,7 +414,7 @@ Since the left hand side belongs to $`E`$, applying $`1-\pi`$ yields
 T=(1-\pi)\left(
    -(\Psi X-1)T+
    \sum_{m=2}^{p-1}\frac{X^{p+1-m}T^m}{m(m-1)}
-   +\frac{X\Psi(T)}{p-1}+R\delta(-\widetilde T)\right).          \tag{6}
+   +\frac{X\Psi(T)}{p-1}+R\delta(-\widetilde T)\right).\qquad\text{(6)}
 ```
 
 

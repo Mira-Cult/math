@@ -24,7 +24,7 @@ union, and put $`C(Y)=\{i:A_i\subseteq Y\}`$. Let $`Y`$ have probability
 law $`\nu`$ on $`\mathcal F`$ satisfying
 ```math
 \rho^{|C(Y')\setminus C(Y)|}\nu(Y')\le\nu(Y)\le\nu(Y')
- \qquad(Y\subseteq Y',\quad Y,Y'\in\mathcal F)                \tag{1}
+ \qquad(Y\subseteq Y',\quad Y,Y'\in\mathcal F)\qquad\text{(1)}
 ```
 for some $`0<\rho\le 1`$. Set $`\theta=\rho/(1+\rho)`$. The ordinary
 uniform case has $`\rho=1`$, $`\theta=1/2`$.
@@ -63,7 +63,7 @@ b_i=\sum_{p\in A_i}a_{ip}\Pr(i\notin C(Y),\ J_{ip}\cap C(Y)\ne\varnothing)
 one has
 ```math
 \sum_{i=1}^n\sum_{p\in A_i}a_{ip}\big(\Pr(p\in Y)-1/2\big)
- \ge\sum_{i=1}^n\left(1-\frac{\kappa_i}{2(1-c_i)}\right)b_i.    \tag{2}
+ \ge\sum_{i=1}^n\left(1-\frac{\kappa_i}{2(1-c_i)}\right)b_i.\qquad\text{(2)}
 ```
 
 ## A comparison on edge unions
@@ -73,7 +73,7 @@ empty edges. Call the unions of edges admissible. Let $`w`$ be a probability
 law on the admissible sets with
 ```math
 w(T)\ge\rho^{|T\setminus S|}w(S)
- \quad\text{for admissible }S\subseteq T.                      \tag{3}
+ \quad\text{for admissible }S\subseteq T.\qquad\text{(3)}
 ```
 If $`B`$ is an independent $`\theta`$-sample of $`V`$, its largest admissible
 subset is
@@ -104,7 +104,7 @@ The law $`w`$ of $`S`$ is antitone and satisfies (3) by (1).
 For distinct $`i,j`$ and any $`L\subseteq V\setminus\{i,j\}`$ we have
 ```math
 \mathbb E[K_i(S\setminus\{i\})\mid i\in S,\ j\notin S,\ L\subseteq S]
- \le \mathbb E K_i(B_{ij})                                     \tag{4}
+ \le \mathbb E K_i(B_{ij})\qquad\text{(4)}
 ```
 whenever the conditioning has positive probability. To see this, work
 on $`V\setminus\{i,j\}`$ with the edges $`E_p\setminus\{i\}`$ for
@@ -135,7 +135,7 @@ form in (4). Therefore
 If $`i\in S`$ and $`K_i>0`$, all available points at $`i`$ lie in $`A_j`$ for
 some $`j\ne i`$, so their total $`a_{ip}`$ mass is at most $`c_i`$. Thus
 ```math
-(1-c_i)\mathbb E[1_{i\in S}K_i]\le\kappa_i b_i.                \tag{5}
+(1-c_i)\mathbb E[1_{i\in S}K_i]\le\kappa_i b_i.\qquad\text{(5)}
 ```
 
 Put $`\delta_j=\Pr(j\in S)-1/2`$ and call $`j\in S`$ blocked if
@@ -185,7 +185,7 @@ probability that no point at $`i`$ is available under the independent
 $`q`$-sample with $`j`$ fixed absent. Then
 ```math
 \kappa_i\le
- \left(t_i+\frac1{\ln(\theta/q)}\right)\max_{j\ne i}u_{ij}(q).   \tag{6}
+ \left(t_i+\frac1{\ln(\theta/q)}\right)\max_{j\ne i}u_{ij}(q).\qquad\text{(6)}
 ```
 In fact for a sample of rate $`s`$ under this fixing, the expectation
 of $`K_i`$ is $`t_i u_{ij}(s)-s u'_{ij}(s)`$. If some point is available,
@@ -272,7 +272,7 @@ probability at least $`(1-c)^D`$. The deletion injects these states
 into those containing $`A`$ and missing $`i`$, with nondecreasing weight
 by antitonicity. Therefore
 ```math
-\Pr(i\in S\mid A\subseteq S)\le m.                          \tag{7}
+\Pr(i\in S\mid A\subseteq S)\le m.\qquad\text{(7)}
 ```
 The bound $`1-m^r`$ follows by the chain rule along any edge.
 
@@ -293,7 +293,7 @@ By a union bound and the same injection, every point has frequency
 at least
 ```math
 1-\left[1+\max\left(0,\ 1-u(1+(k-1)m^{r-1})\right)\right]^{-r}.
-                                                               \tag{8}
+\qquad\text{(8)}
 ```
 
 We may also impose the $`G_f`$ successively, ending with $`G_E`$.
@@ -365,7 +365,7 @@ Under $`Q`$ given $`F`$, let $`L_z`$ be the event that deleting $`z`$ would
 cause some $`x\notin f`$ to lose all support or to violate an earlier
 $`G`$ condition. We claim
 ```math
-Q(L_z\mid F)\le3(1-\alpha_z).                               \tag{9}
+Q(L_z\mid F)\le3(1-\alpha_z).\qquad\text{(9)}
 ```
 
 Call the union-closed family obtained by imposing the earlier successes

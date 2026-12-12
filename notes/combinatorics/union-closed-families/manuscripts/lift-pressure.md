@@ -13,7 +13,7 @@ a=\max_i\mathbb E\rho\{x:i\in x\},\qquad S=\mathbb E H(\rho).
 ```
 For a **fixed** list $`(A_j,\rho_j)_{1\le j\le t}`$ let
 ```math
-m((A_j,\rho_j)_j)=\max H(X_1\cup\cdots\cup X_t),            \tag{1}
+m((A_j,\rho_j)_j)=\max H(X_1\cup\cdots\cup X_t),\qquad\text{(1)}
 ```
 where the joint law is arbitrary subject to $`X_j\in A_j`$ and
 ```math
@@ -29,14 +29,14 @@ realization of the **whole** list, before taking this expectation.
 [the random family theorem](random-families.md) satisfies
 ```math
 \sum_{t\ge2}\beta_t M_t\ge S\qquad(a\le c),\qquad
- \sum_{t\ge2}t\beta_t\le1/c.                                \tag{2}
+ \sum_{t\ge2}t\beta_t\le1/c.\qquad\text{(2)}
 ```
 The two explicit pair bounds in
 [equation (4)](random-families.md#a-pair-bound-without-the-unknown-distribution)
 hold with $`M_2/S`$ on the left when $`S>0`$ and $`a<2c`$. Moreover
 Frankl's union-closed sets conjecture is equivalent to
 ```math
-M_2\ge2(1-a)S                                                \tag{3}
+M_2\ge2(1-a)S\qquad\text{(3)}
 ```
 for all these random inputs.
 
@@ -60,7 +60,7 @@ For any fixed list as in (1),
 ```math
 \lim_{n\to\infty}\frac1n
    \log|B_n(A_1,\rho_1)\vee\cdots\vee B_n(A_t,\rho_t)|
- =m((A_j,\rho_j)_j).                                        \tag{4}
+ =m((A_j,\rho_j)_j).\qquad\text{(4)}
 ```
 Indeed each output has empirical law coming from a feasible joint
 empirical law of the inputs. There are polynomially many output
@@ -119,7 +119,7 @@ For a fixed list the value in (1) also equals
  \exp\left(\max_{x_1\cup\cdots\cup x_t=y}
                     \sum_j W_j(x_j)\right)
  -\sum_j\mathbb E_{\rho_j} W_j
- \right],                                                   \tag{5}
+ \right],\qquad\text{(5)}
 ```
 where $`W_j`$ runs through increasing real functions on $`A_j`$.
 Thus (2) and (3) have equivalent formulations using weighted counts,
@@ -165,7 +165,7 @@ v(s)=\frac q{q+s},\qquad A(s)=1-\frac{G(v(s))}{v(s)},\qquad
 There is a probability vector $`w`$ on the ground such that, with
 $`W=w\cdot X`$,
 ```math
-\mathbb E_\rho W\ge c+\kappa\,\frac{J(\rho)-I(\rho)}L        \tag{6}
+\mathbb E_\rho W\ge c+\kappa\,\frac{J(\rho)-I(\rho)}L\qquad\text{(6)}
 ```
 for every indicated law. In particular $`\mathbb E_\rho W\ge c`$
 for every increasing law on all of $`F`$. No empty row is needed.
@@ -183,7 +183,7 @@ positive $`\epsilon`$. The same weights in this asymptotic statement
 can be chosen so every law increasing on all of $`F`$ satisfies
 ```math
 \mathbb E_\rho W
- \ge c+c(m-1)\left(1-\frac{H(\rho)}L\right)-o(1),              \tag{7}
+ \ge c+c(m-1)\left(1-\frac{H(\rho)}L\right)-o(1),\qquad\text{(7)}
 ```
 with error uniform over the laws. This includes the uniform laws
 on all nonempty upper sets, in particular every principal upper set.
@@ -290,7 +290,7 @@ on $`F`$ with $`\mathbb E_\sigma W\le r`$ satisfy
 1-\frac{H(\sigma)}L\ge
  \frac{Y(r)}{\kappa}
  \int_{Y(r)}^{Y(c)}\frac{e^{-v}-(1-c)}{v^2}\,dv,
- \qquad Y(x)=-\log(1-x).                                    \tag{8}
+ \qquad Y(x)=-\log(1-x).\qquad\text{(8)}
 ```
 In particular this applies if all marginals are at most $`r`$.
 Taking the uniform law on the rows with $`W\le r`$ gives a lower-tail
@@ -339,7 +339,7 @@ is no such law.
 The same weights satisfy a finite moment inequality. Let
 $`Z_k=\mathbb E_U(1-W)^k`$ for integers $`k\ge0`$. Whenever $`Z_k>0`$,
 ```math
-\frac{Z_{k+1}}{Z_k}\le 1-c-\frac{\kappa}{L}\log Z_k .         \tag{9}
+\frac{Z_{k+1}}{Z_k}\le 1-c-\frac{\kappa}{L}\log Z_k .\qquad\text{(9)}
 ```
 In fact draw a uniform row and $`k`$ independent points of law $`w`$,
 independent of that row. Condition jointly on all sampled points
@@ -366,13 +366,13 @@ $`H=H(P)>0`$. Redefine $`a=\max_i P(X_i=1)`$ and $`\epsilon=a-c`$.
 Then $`a>c`$, and as $`a\to c`$,
 ```math
 H\longrightarrow\infty,\qquad
- \epsilon H=\Omega_c(\log H).                               \tag{10}
+ \epsilon H=\Omega_c(\log H).\qquad\text{(10)}
 ```
 In addition, there exist $`\delta,C_1>0`$ depending only on $`c`$ such
 that for $`\epsilon`$ sufficiently small, every probability vector
 $`w`$ supported on points of $`P`$-frequency at least $`c-\delta`$ satisfies
 ```math
--\log P(w\cdot X\ge1/2+\delta)\le C_1(1+\epsilon H).           \tag{11}
+-\log P(w\cdot X\ge1/2+\delta)\le C_1(1+\epsilon H).\qquad\text{(11)}
 ```
 There is one law increasing on $`F`$ giving all these points frequency
 at least $`1/2+\delta`$ at relative entropy cost at most $`C_1(1+\epsilon H)`$
@@ -388,7 +388,7 @@ d=\mathbb E D(\rho\Vert P),\quad C=-\mathbb E_\mu\log P(X),
 ```
 Uniformly over all such choices, as $`a\to c`$,
 ```math
-d+\tau C=\Omega_c(\log(1/\epsilon)).                        \tag{12}
+d+\tau C=\Omega_c(\log(1/\epsilon)).\qquad\text{(12)}
 ```
 Thus for uniform $`P`$ and mixture frequencies at most $`c`$, every
 such representation incurs the mean entropy deficit
@@ -427,7 +427,7 @@ $`D_1\ge H_S`$, (2) gives
  &\le (1-G(1-v)-v)(C-H_S)+vd\\
  &\le (1-v)C+vd .
  \end{aligned}
-\tag{13}
+\qquad\text{(13)}
 ```
 
 First take $`\rho=P`$. For $`S`$ a single most frequent point and $`a<1/2`$,

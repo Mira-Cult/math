@@ -67,7 +67,7 @@ on the unused rows of $`S`$. If the following pivot already gives $`k`$
 exchanges, return the path. Otherwise for $`x\in F-G`$ with a current unused
 partner $`b`$, we have
 ```math
- |F(b)\cap(G-F)|\le\Delta,                                    \tag{1}
+ |F(b)\cap(G-F)|\le\Delta,\qquad\text{(1)}
 ```
 where $`F(b)`$ denotes its current first support. Indeed pivot $`x,b`$.
 Every row counted becomes a simultaneous partner of $`c`$. For the
@@ -81,7 +81,7 @@ We will use the following consequence of the small support theorem
 from the initial state. In any $`W\subseteq S`$ with $`|W|\ge s/K^{60}`$,
 at least half of its rows $`x`$ satisfy
 ```math
- |F_x\cap W|,\ |G_x\cap W|\ \ge\ |W|/K^6.                 \tag{2}
+ |F_x\cap W|,\ |G_x\cap W|\ \ge\ |W|/K^6.\qquad\text{(2)}
 ```
 Otherwise at least $`|W|/4`$ rows have the same side small. On that
 subpool take $`L=\lceil |W|/K^6\rceil\ge\Delta`$. Its size is at least
@@ -97,7 +97,7 @@ We seek disjoint ordered groups $`T_1,\ldots,T_\ell`$ of size at least
 $`s/K^{16}`$ each, satisfying for $`i<j`$
 ```math
  |F_x\cap T_j|\le4\tau s\quad (x\in T_i),\qquad
- |G_z\cap T_i|\le4\tau s\quad (z\in T_j).                 \tag{3}
+ |G_z\cap T_i|\le4\tau s\quad (z\in T_j).\qquad\text{(3)}
 ```
 We require either two groups, one of size at least $`\delta s`$, or
 $`d`$ groups.
@@ -116,7 +116,7 @@ $`w`$. There are at most $`\Delta/\tau`$ exceptional rows. For each
 nonexceptional $`z`$,
 ```math
  |\{w\in G_z:z\in G_w\}|
- \le |M_z|+\Delta+\tau s\le 2\tau s.                      \tag{4}
+ \le |M_z|+\Delta+\tau s\le 2\tau s.\qquad\text{(4)}
 ```
 
 Fix $`y`$ with $`|F_y|,|G_y|\ge s/K^{14}`$. Write
@@ -126,7 +126,7 @@ of size less than $`\delta s`$ with
 ```math
  |G_z-U_y^G|\le4\tau s
  \quad\text{for all but at most }12\Delta/\tau
- \text{ rows }z\in G_y.                                  \tag{5}
+ \text{ rows }z\in G_y.\qquad\text{(5)}
 ```
 Call $`z\in J`$ good if it is nonexceptional and belongs to $`F_x`$
 for at most $`\tau|I|/10`$ rows $`x\in I`$. By (1) each $`x\in I`$

@@ -40,7 +40,7 @@ Let $`S(t)=|\{s>t\}|/(2\pi)`$ and $`I(t)=\int_0^t S(v)\,dv`$, so
 $`I(t)`$ is the circle mean of $`\min(s,t)`$.
 We first show for any positive masses and $`t>0`$ that
 ```math
- I(t)/t\le G(S(t)),\qquad G(v)=v+\sin(\pi v)/\pi. \tag{1}
+ I(t)/t\le G(S(t)),\qquad G(v)=v+\sin(\pi v)/\pi.\qquad\text{(1)}
 ```
 On each gap the slope is strictly convex with infinite endpoint limits,
 as is immediate term by term from the positive multiples of squared
@@ -89,7 +89,7 @@ Then $`I(t)=X(T(t),t)`$. Write $`A=T(1)`$ and $`x=I(1)`$.
 Since $`s\ge1/2`$, for $`\gamma>1`$ we have
 ```math
  1/2\le A\le1,\quad x=X(A,1)\ge x_*=1/2+1/\pi,
- \qquad I(\gamma)\ge X(A,\gamma). \tag{2}
+ \qquad I(\gamma)\ge X(A,\gamma).\qquad\text{(2)}
 ```
 As a function of $`x`$, the last lower bound is convex, with derivative
 $`\sqrt{(\gamma-A)/(1-A)}`$ on the interior by direct differentiation.
@@ -101,7 +101,7 @@ oriented from the minimum of $`s`$ toward a pole, write primes for
 derivatives in that coordinate. Then
 ```math
  0\lt s'\le\sqrt2\,s^{3/2},\qquad
- s s''\ge\tfrac32(s')^2 \tag{3}
+ s s''\ge\tfrac32(s')^2\qquad\text{(3)}
 ```
 in the interior. Indeed each summand
 $`w=m_j\csc^2((\theta-u_j)/2)/(2n)`$ satisfies
@@ -122,7 +122,7 @@ If $`m`$ is the slope minimum in the gap and $`c=\max(\gamma,m)`$ then
 ```math
  \left|\int_c^\infty e^{ib(s)}\frac{ds}{(s-1)^2}\right|
  \le K_\gamma
- := B F(q_\gamma)+C\big(V(q_\gamma)-V(q_\gamma+2)\big), \tag{4}
+ := B F(q_\gamma)+C\big(V(q_\gamma)-V(q_\gamma+2)\big),\qquad\text{(4)}
 ```
 where $`q_\gamma=q(\gamma)`$ and
 ```math
@@ -134,7 +134,7 @@ with $`r(0)=0`$, $`r'\ge1`$ and $`r'`$ nonincreasing on $`(0,\infty)`$.
 For $`\lambda>0`$,
 ```math
  \left|\int_0^\infty e^{-\lambda v+ir(v)}\,dv\right|
- \le (1+\lambda^2)^{-1/2}. \tag{5}
+ \le (1+\lambda^2)^{-1/2}.\qquad\text{(5)}
 ```
 In fact, multiplying the integral by $`\lambda-i`$, integrating the
 derivative of the exponential and changing variables $`u=r(v)`$ gives
@@ -202,7 +202,7 @@ Indeed one can give the value zero extra weight $`n\rho-N`$ in
 Jensen's inequality. Thus (2) and the total loss imply
 ```math
  M_n\le U(x):=1-2(1-x)+(2+\tau)\rho\sin(\pi d)/\pi
-        +\rho K_\gamma/\pi-\tau(X(A,\gamma)-x). \tag{6}
+        +\rho K_\gamma/\pi-\tau(X(A,\gamma)-x).\qquad\text{(6)}
 ```
 The right side is concave on $`[x_*,1]`$. For the following two choices
 $`d=(1-x)/\rho<1/2`$ there, and

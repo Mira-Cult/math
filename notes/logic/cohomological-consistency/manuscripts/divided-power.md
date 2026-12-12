@@ -57,7 +57,7 @@ constant term. Ordinary substitution gives the expansion
 ```math
 D(z)=Q(Z)-\sum_j\Theta_j(\partial_j Z)(t^p)
         -p\sum_{\sum a_j=2}\Theta^a(\partial^{[a]} Z)(t^p)
-                                              \pmod{p^2}.        \tag{2}
+                                              \pmod{p^2}.\qquad\text{(2)}
 ```
 
 For field coefficients one simply truncates at each $`N_j`$. For

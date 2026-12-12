@@ -40,7 +40,7 @@ if $`\mathcal C`$ contains
 
 ```math
 \{((x,b),(y,b),(x+y,b)):x,y\in W,\ b\in C_q\}
-                       \quad\text{on }(W\rtimes C_q)^3,          \tag{1}
+                       \quad\text{on }(W\rtimes C_q)^3,\qquad\text{(1)}
 ```
 
 where $`W`$ is a simple $`\mathbb F_p[C_q]`$-module with nontrivial

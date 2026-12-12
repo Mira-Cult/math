@@ -67,7 +67,7 @@ supports. Hence
 
 ```math
 \sum_{\sigma\in S_3}F_3(e_{\sigma(1)},e_{\sigma(2)},e_{\sigma(3)})
- =\mu(e)\mu(f)\mu(g).                                         \tag{1}
+ =\mu(e)\mu(f)\mu(g).\qquad\text{(1)}
 ```
 
 One may also write each group element by a positive word because
@@ -125,7 +125,7 @@ $`t`$ above therefore gives
 
 ```math
 \partial_i F=F((q-w_i)v)-F((q-w_i+u)v)=F(qv)-F((q+u)v).
-                                                               \tag{2}
+\qquad\text{(2)}
 ```
 
 Crucially this expression is independent of the auxiliary index $`i`$

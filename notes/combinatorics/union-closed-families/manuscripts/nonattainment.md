@@ -43,7 +43,7 @@ $`\bar I=\mathbb E I(\mathcal A)`$ and $`\bar J=\mathbb E J(\mathcal A)`$.
 If $`0<\theta<1`$ and $`(2-\theta)\bar J>\bar I`$, then
 ```math
 c\le\max_{i\in U}\left[(1-\theta)p_i(\mathcal F)
-                        +\theta\mathbb E p_i(\mathcal A)\right]. \tag{1}
+                        +\theta\mathbb E p_i(\mathcal A)\right].\qquad\text{(1)}
 ```
 
 *Proof.* By finite approximation and strictness it suffices to use

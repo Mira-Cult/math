@@ -31,7 +31,7 @@ gives
 ```math
 t(H,W)=1+5x+5(e_2+x^2+e_3+xe_2+e_4)+\mathrm{tr}Z^5
  \ge1+5x+\mathrm{tr}Z^5 .
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Indeed for two or three copies of $`Z`$ the five consecutive placements
@@ -51,7 +51,7 @@ with threshold $`L=\epsilon^6`$, gives
 
 ```math
 d\le7\epsilon^2,\qquad \int_E ab\,d\pi\le18\epsilon^8 .
- \tag{2}
+\qquad\text{(2)}
 ```
 
 In fact the two bounds there before specifying $`L`$ are
@@ -73,7 +73,7 @@ We claim
 \|Z_{DD}\|_{S_4},\ \|T_{DD}\|_{S_4}\le s,\qquad
  \|Z_{EE}\|_{S_4}\le t,\qquad
  \|Z_{DE}\|_{S_4}\le\sqrt{st}.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 For this, let $`K`$ be the kernel of $`T_c`$ on the product law,
@@ -155,7 +155,7 @@ Counting all five rotations of the one-$`E`$ word yields
 \frac{-\mathrm{tr}Z^5}{x}\le
  \sum_{k=2}^5\binom5k A^{5-k}B^k r^{k-2}
  +35A^4r^2+105A^3Br^3+100A^3 .
- \tag{4}
+\qquad\text{(4)}
 ```
 
 As $`r\le z^{1/4}`$, $`A=O(z^{1/4})`$ and $`B=O(1)`$, the

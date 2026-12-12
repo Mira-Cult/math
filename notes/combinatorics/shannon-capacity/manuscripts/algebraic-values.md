@@ -70,7 +70,7 @@ expected size $`ab/N`$, at most one.
 **Lemma.** For every $`i,j\ge0`$,
 ```math
  \alpha(X^iY^j)=N^{\min(i,j)}a^{(i-j)_+}b^{(j-i)_+}
-   =\min_{a\le t\le N/b} t^i(N/t)^j.                       \tag{1}
+   =\min_{a\le t\le N/b} t^i(N/t)^j.\qquad\text{(1)}
 ```
 
 Indeed mismatches in a pair of vertices separate in one of
@@ -88,7 +88,7 @@ graphs treats $`j\ge i`$.
 For every nonzero polynomial $`P`$ with nonnegative integral
 coefficients it follows that
 ```math
-        \Theta(P(X,Y))=\min_{a\le t\le N/b}P(t,N/t).          \tag{2}
+        \Theta(P(X,Y))=\min_{a\le t\le N/b}P(t,N/t).\qquad\text{(2)}
 ```
 For each power $`n`$, expand $`P^n`$ and substitute (1)
 termwise, using distributivity and additivity of $`\alpha`$.
@@ -103,7 +103,7 @@ differences $`i-j`$. The exact expansion just given says
 ```math
  \frac{\alpha(P(X,Y)^n)}{R^n}=
  \mathbb E\!\left[(a/t)^{(S_n)_+}
-                  (bt/N)^{(-S_n)_+}\right].                 \tag{3}
+                  (bt/N)^{(-S_n)_+}\right].\qquad\text{(3)}
 ```
 
 The mean of one difference is the derivative of
@@ -796,10 +796,10 @@ Two consequences illustrate the scope of this reduction.
 * Among $`1\le k\le K`$, the number of exponents for which
   $`\gamma^k`$ is nonintegral and some graph realizes it with
   surplus at most $`s`$ is bounded by
-  ```math
-          O_\gamma(1)+\sum_{j=0}^{\lfloor2s\rfloor}
-                                  2^{\binom j2}.
-  ```
+```math
+O_\gamma(1)+\sum_{j=0}^{\lfloor2s\rfloor}
+                        2^{\binom j2}.
+```
   Indeed each such fractional part occurs on a graph of order
   at most $`2s`$, and the fractional parts of nonintegral powers
   are eventually distinct, as shown below. In particular the

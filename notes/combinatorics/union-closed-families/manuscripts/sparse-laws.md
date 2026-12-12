@@ -40,7 +40,7 @@ $`[n]`$. Fix positive rates $`a_i`$, and let $`\nu_s`$ be the product
 law with inclusion probabilities $`p_i(s)=1-\exp(-s a_i)`$ for $`s>0`$.
 Then
 ```math
-s\longmapsto \frac{\log \nu_s(\mathcal F)}{s}             \tag{1}
+s\longmapsto \frac{\log \nu_s(\mathcal F)}{s}\qquad\text{(1)}
 ```
 is nondecreasing. Its derivative is strictly positive everywhere unless
 $`\mathcal F=2^U`$ for some $`U\subseteq[n]`$, in which case (1) is
@@ -49,7 +49,7 @@ constant.
 Equivalently, let $`Z(\boldsymbol t)=\sum_{A\in\mathcal F}\prod_{i\in A}t_i`$.
 For every positive vector $`\boldsymbol t`$ and every $`r\ge1`$,
 ```math
-Z\big((1+t_i)^r-1:i\in[n]\big)\ge Z(\boldsymbol t)^r.    \tag{2}
+Z\big((1+t_i)^r-1:i\in[n]\big)\ge Z(\boldsymbol t)^r.\qquad\text{(2)}
 ```
 There is equality for $`r>1`$ precisely for the power sets above. For
 positive integers $`r`$ the probability inequality follows immediately
@@ -93,7 +93,7 @@ Since $`\sum_A w_A\le1`$, the log-sum inequality gives
  &=\sum_i b_i(-\log p_i)
        +\sum_B\mu_B\sum_{A:\,A\prec B}
               \frac{L(p(B\setminus A))}{t(B\setminus A)}.
- \end{aligned}                                                  \tag{3}
+ \end{aligned}\qquad\text{(3)}
 ```
 For a fixed $`B`$, the gaps $`S=B\setminus A`$ are pairwise disjoint.
 Indeed any two distinct immediate predecessors of $`B`$ have union $`B`$.
@@ -108,7 +108,7 @@ $`\sum_{i\in B}L(p_i)/t_i`$. We conclude
 ```math
 H(\mu)\le \sum_i b_i\,\frac{h(p_i)}{p_i},
  \qquad
- \log Z\le\sum_i b_i\,\frac{-\log q_i}{p_i},              \tag{4}
+ \log Z\le\sum_i b_i\,\frac{-\log q_i}{p_i},\qquad\text{(4)}
 ```
 where $`h`$ denotes binary entropy. The two inequalities are equivalent
 since $`H(\mu)=\log Z-\sum_i b_i\log t_i`$.
@@ -179,7 +179,7 @@ asymptotically by the binomial coefficient estimate.
 
 Under hypothesis 2 we prove
 ```math
-H(X)\le h_2(r)\log m. \tag{1}
+H(X)\le h_2(r)\log m.\qquad\text{(1)}
 ```
 The equation numbers in this part start anew.
 
@@ -197,7 +197,7 @@ Fix a coordinate order. Generate two copies of $`X`$ sequentially, using their s
 
 Take $`k-1`$ further independent copies of $`X`$, independent also of the first pair. Let $`U`$ be the union of all $`k+1`$ copies. At a coordinate write $`x,y,x_1,\ldots,x_{k-1}`$ for the forecasts, all with the same marginal law, and $`Z=x_1\cdots x_{k-1}`$. We will prove
 ```math
-\mathbb E h(M(x,y)Z)\ge \frac{\log2}{h(q)}\mathbb E h(x), \tag{2}
+\mathbb E h(M(x,y)Z)\ge \frac{\log2}{h(q)}\mathbb E h(x),\qquad\text{(2)}
 ```
 with strict inequality if $`\mathbb E h(x)>0`$ and $`x`$ is nonconstant. The entropy chain rule, conditioning each output bit on all input histories, gives $`H(U)\ge H(X)/h_2(r)`$ on summing (2). Since $`U\in\mathcal F`$, this proves (1) under the common-mean assumption.
 
@@ -205,7 +205,7 @@ with strict inequality if $`\mathbb E h(x)>0`$ and $`x`$ is nonconstant. The ent
 
 Write $`V=\mathrm{Var}x`$, $`\rho=V/(qr)`$ and $`e=\mathbb E h(x)`$. First,
 ```math
-1-\frac{e}{h(q)}\ \ge\ \frac{\log(q/r)}{(2q-1)h(q)} V\ \ge\ .82\rho. \tag{3}
+1-\frac{e}{h(q)}\ \ge\ \frac{\log(q/r)}{(2q-1)h(q)} V\ \ge\ .82\rho.\qquad\text{(3)}
 ```
 Indeed the Bernoulli divergence $`D(u\|q)`$ is at least $`C(u-q)^2`$ for $`C=\log(q/r)/(2q-1)`$. Their difference has derivative $`\log(u/(1-u))-C(2u-1)`$ and is symmetric about $`1/2`$. On $`(1/2,1)`$ the ratio $`\log(u/(1-u))/(2u-1)`$ increases strictly by the series for $`\mathrm{arctanh}`$. Hence the difference is minimized at $`u=q,r`$, where it vanishes. Average to get the first inequality. For the second use $`h(q)\le r(1+\log(1/r))`$, $`q/(2q-1)\ge1+r`$ and $`(1+r)\log(q/r)\ge\log(1/r)`$, the last by $`-\log q\le r/q`$ and $`\log(1/r)\ge\log100>4.6`$. Now $`4.6/5.6>.82`$.
 
@@ -248,7 +248,7 @@ Conditional independence with identical conditional laws given the common random
 ```math
 \frac{h(q)}e\mathbb E h(MZ)
  \ge q^{l+2} A(d)\frac{A(lb)}{A(b)}
- \ge q^{l+2} A(lad)\frac{A(d)}{A(ad)} . \tag{4}
+ \ge q^{l+2} A(lad)\frac{A(d)}{A(ad)} .\qquad\text{(4)}
 ```
 As $`-A''(s)\le1/s`$, we have $`A'(as)\le A'(s)+\log(1/a)`$. Integrating and using $`A(d)\ge d(1+\log(1/r))`$ gives
 ```math

@@ -25,7 +25,7 @@ and put $`\overline S=\sum_a\alpha_a S(\mu_a)`$.
 **Theorem.** Suppose each $`\mu_a`$ maximizes $`\Phi`$ and $`\overline S>0`$.
 Then
 ```math
-\max_i\Pr_\mu(i\in X)\ge c.                                      \tag{1}
+\max_i\Pr_\mu(i\in X)\ge c.\qquad\text{(1)}
 ```
 If $`c<1/2`$ and the maximizer is unique, the inequality is strict,
 by the [last proposition](#what-equality-at-the-infimum-requires).
@@ -63,7 +63,7 @@ D_g(\nu)=H(Y)-\sum_j\left[H(Y)-\frac{H(\Gamma_j)}{d_j}\right],
 Each bracket is nonnegative and equals $`\theta_j H(f_j(X))`$ if
 $`Y`$ determines that reading. Then
 ```math
-\overline D_g\ \ge\ \overline S-b(M-\mathbb E_\mu V).           \tag{2}
+\overline D_g\ \ge\ \overline S-b(M-\mathbb E_\mu V).\qquad\text{(2)}
 ```
 For maximizers the right side is $`(1-b)\overline S`$. Thus a
 constant $`Y`$ when all frequencies are at most $`r<c`$ gives (1).
@@ -144,7 +144,7 @@ Conditional on the planted array, the expected number of admissible
 assignments of this joint type in the block is at most
 ```math
 \exp\left\{N\left[H(W\mid P)-\sum_j\theta_j H(f_j(W)\mid R_j)\right]
-            +O(\log N)\right\}.                                 \tag{3}
+            +O(\log N)\right\}.\qquad\text{(3)}
 ```
 There are $`\exp(NH(W\mid P)+O(\log N))`$ assignments before imposing
 agreement. Within the copies with one fixed $`R_j`$ value, the induced
@@ -165,7 +165,7 @@ $`M-\mathbb E V(W)`$. The empirical threshold on $`V`$ and the polynomial
 number of joint types therefore give
 ```math
 \log\mathbb E|\mathcal A_G|\le n(M-\mathbb E_{\mu^{[k]}}V)+o(n).
-                                                                  \tag{4}
+\qquad\text{(4)}
 ```
 
 ## Entropy of the planted assignments
@@ -173,7 +173,7 @@ number of joint types therefore give
 We prove
 ```math
 \frac1k H(\mathbf P\mid\mathbf Y,G)
- \ \ge\ n(\overline S_k-\overline D_{g,k})-o(n).                 \tag{5}
+ \ \ge\ n(\overline S_k-\overline D_{g,k})-o(n).\qquad\text{(5)}
 ```
 Write $`U`$ for the number of choices of all orderings without
 constraints. The type count and the same multinomial ratio as above,
@@ -184,7 +184,7 @@ now for the planted reading tuples in a full block, give
  &=n\sum_{\ell=1}^k H_{\nu_\ell}(X\mid Y)+o(n),\\
  \log U-H(G\mid\mathbf P)
  &=n\sum_{\ell=1}^k\sum_j\theta_j H_{\nu_\ell}(f_j(X))+o(n).
- \end{aligned}                                                  \tag{6}
+ \end{aligned}\qquad\text{(6)}
 ```
 In the first line $`\mathbf Y`$ itself is uniform on the corresponding
 lists of its prescribed counts in each block by permutation symmetry.
@@ -195,7 +195,7 @@ We also have
 \log U-H(G\mid\mathbf Y)
  \ \ge\ n\sum_{\ell=1}^k\sum_j
        \left[H_{\nu_\ell}(Y)-\frac1{d_j}H_{\nu_\ell}(\Gamma_j)\right]
-        -o(n).                                                  \tag{7}
+        -o(n).\qquad\text{(7)}
 ```
 Consider one ordering in block $`s`$ for reading $`j`$. At a uniformly
 chosen group, the common reading tuple has its empirical law on
@@ -231,7 +231,7 @@ subadditivity, gives
 ```math
 H(\mathbf X\mid\mathbf Y^*,G)
  \ge\frac1k H(\mathbf P\mid\mathbf Y,G).
-                                                                  \tag{8}
+\qquad\text{(8)}
 ```
 In particular $`H(\mathbf X\mid G)\ge n\overline S_k-o(n)`$ by
 using the same proof with constant $`g`$.
@@ -245,7 +245,7 @@ By conditional Jensen,
 \mathbb E(p_{v,i}(G)-p_i)^2
  \le\mathbb E\left(\frac1k\sum_{\ell=1}^k
       1_{i\in\mathbf X^\ell_v}-p_i\right)^2
- \le \frac1k+(\Pr_{\mu^{[k]}}(i\in X)-p_i)^2+o(1).           \tag{9}
+ \le \frac1k+(\Pr_{\mu^{[k]}}(i\in X)-p_i)^2+o(1).\qquad\text{(9)}
 ```
 Indeed at each copy the planted tuple has its block's prescribed
 law, tending to the product of the listed laws in some order.
@@ -260,7 +260,7 @@ by $`W_G`$, $`\mathbf Y^*`$ and the rows at these $`e(G)`$ copies. All
 target rows lie in the support of $`\mu`$. Thus (5) and (8) imply
 ```math
 H(W_G\mid G)\ge n(\overline S_k-\overline D_{g,k})
-                      -o(n)-\mathbb E e(G)\log|\mathcal F|.       \tag{10}
+                      -o(n)-\mathbb E e(G)\log|\mathcal F|.\qquad\text{(10)}
 ```
 When $`r>0`$, mix the projected law at each $`G`$ with the empty row,
 keeping the projected law with probability $`r/(r+\eta)`$. All
@@ -269,13 +269,13 @@ with the empty row adjoined is union-closed, so the assumed
 entropy bound, concavity, Jensen's inequality and (4) give
 ```math
 \frac r{r+\eta}H(W_G\mid G)\le b\,\mathbb E\log(|\mathcal A_G|+1)
- \le bn(M-\mathbb E_{\mu^{[k]}}V)+o(n).                       \tag{11}
+ \le bn(M-\mathbb E_{\mu^{[k]}}V)+o(n).\qquad\text{(11)}
 ```
 For $`r>0`$, divide by $`n`$ and take $`N\to\infty`$ for fixed $`k`$,
 then $`k\to\infty`$, obtaining
 ```math
 \frac r{r+\eta}(\overline S-\overline D_g)
- \le b(M-\mathbb E_\mu V).                                   \tag{12}
+ \le b(M-\mathbb E_\mu V).\qquad\text{(12)}
 ```
 Now let $`\eta\downarrow0`$. When $`r=0`$, all retained bits vanish
 on the support of the target rows, so (10) in the same limits gives
@@ -293,7 +293,7 @@ $`c+o(1)`$, uniformly over its support, there is a constant $`\delta>0`$
 depending only on $`c`$ such that
 ```math
 -\log\Pr_{\mathrm{uniform\ on\ }\mathcal B}
-       [w\cdot X\ge 1/2+\delta]=o(L).                          \tag{13}
+       [w\cdot X\ge 1/2+\delta]=o(L).\qquad\text{(13)}
 ```
 The probability uses uniform counting even though the marginal
 hypotheses use $`\sigma`$.
@@ -311,7 +311,7 @@ from $`P_J`$. We have for some $`\epsilon>0`$
 \begin{aligned}
  \mathbb E[-\log P_J^0(u)] &\ge D_1+\epsilon L &&(2\le t\lt T),\\
  \mathbb E[-\log P_J^0\{z:|z|\ge |u|\}]&\ge D_1+\epsilon L &&(t=T).
- \end{aligned}                                                \tag{14}
+ \end{aligned}\qquad\text{(14)}
 ```
 Indeed the proof of (6) in that estimate works with these two laws.
 The exponential moment for the log-sum and Markov bounds is taken
@@ -327,7 +327,7 @@ $`\mathbb E d\le L-H(\sigma)=o(L)`$. We can sample a nonempty
 union-closed subfamily $`C`$ of $`F`$ with
 ```math
 \mathbb E p_i(C)\le\mathbb E_\tau X_i+\eta,\qquad
- \mathbb E\log |C|\ge\log|F|-(1+1/\eta)d                    \tag{15}
+ \mathbb E\log |C|\ge\log|F|-(1+1/\eta)d\qquad\text{(15)}
 ```
 for any $`\eta>0`$, with expectations here only over this additional
 sampling.
@@ -374,7 +374,7 @@ probability vector $`w`$ on $`I`$ there is a mixture $`\nu`$ of maximizers with
 ```math
 \nu(B)\ge\mu(B)\ \text{for every increasing }B\subseteq\mathcal F,
  \quad \mathbb E_\nu V=\mathbb E_\mu V,\quad
- \mathbb E_\nu(w\cdot X)\ge 1/2+\delta/2,                     \tag{16}
+ \mathbb E_\nu(w\cdot X)\ge 1/2+\delta/2,\qquad\text{(16)}
 ```
 where $`\delta`$ is from (13). If $`\mu`$ is itself a maximizer with
 $`S(\mu)>0`$, then $`\nu`$ can be chosen to be a single maximizer.
@@ -393,7 +393,7 @@ $`\zeta>0`$ such that for every sufficiently large $`k`$, as $`N\to\infty`$
 the number of members of $`\mathcal A_G`$ with empirical row law $`\xi`$
 satisfying
 ```math
-\mathbb E_\xi(w\cdot X)\ge1/2+3\delta/4                      \tag{17}
+\mathbb E_\xi(w\cdot X)\ge1/2+3\delta/4\qquad\text{(17)}
 ```
 is at most $`\exp(n(\overline S-\zeta))`$ with probability tending to one.
 

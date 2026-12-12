@@ -34,7 +34,7 @@ on an independent set in the strong power of the split graph.
 Use $`L`$ coordinatewise and natural logarithms. Assume
 ```math
  D(\mathcal L(L(X))\Vert\lambda^{\otimes n})=o(n),\qquad
-         \frac1n\mathbb E\,\#\{i:X_i\in\{0,2\}\}\to\beta.        \tag{1}
+         \frac1n\mathbb E\,\#\{i:X_i\in\{0,2\}\}\to\beta.\qquad\text{(1)}
 ```
 
 **Theorem on information density.** For cut $`i`$ with $`1\le i\le n`$, put
@@ -44,7 +44,7 @@ Use $`L`$ coordinatewise and natural logarithms. Assume
 using $`P`$ for the law of $`X`$ and its marginals.
 For every finite $`M`$,
 ```math
-                       \frac1n\sum_i\Pr(j_i(X)\le M)\to0.        \tag{A}
+                       \frac1n\sum_i\Pr(j_i(X)\le M)\to0.\qquad\text{(A)}
 ```
 Thus the average total variation distance from the product
 of the two marginals tends to one. Indeed on $`j_i>M`$ the
@@ -58,7 +58,7 @@ unchanged, since the splitting probabilities cancel.
 Thus for any fixed $`M`$,
 ```math
        \frac1n\#\{i:I(X_1,\ldots,X_i\,;\,
-                         X_{i+1},\ldots,X_n)\le M\}\to0 .         \tag{2}
+                         X_{i+1},\ldots,X_n)\le M\}\to0 .\qquad\text{(2)}
 ```
 This holds with the coordinates in any order, even one chosen
 separately at each length.
@@ -88,7 +88,7 @@ let $`S_i`$ be its state after $`i`$ letters.
 **Theorem on states.** Under (1) one necessarily has
 ```math
                  \frac1n\sum_{i=1}^{n}\max_s
-                        \Pr(S_i=s)\ \longrightarrow\ 0.        \tag{S}
+                        \Pr(S_i=s)\ \longrightarrow\ 0.\qquad\text{(S)}
 ```
 Thus even a positive fraction of cuts through the code with a
 single state carrying positive mass is impossible. For any fixed
@@ -152,9 +152,9 @@ We need two properties of this limit.
 2. For every finite interval $`J`$ and every function $`F`$ of
    its letters whose fibers consist of pairwise confusable words,
    almost surely
-   ```math
-                     H_\mu(F(X_J))\ge |J| H(\lambda).           \tag{3}
-   ```
+```math
+H_\mu(F(X_J))\ge |J| H(\lambda).\qquad\text{(3)}
+```
    Indeed at finite length the labels determine the codeword.
    On disjoint $`k`$-blocks in one phase use $`F`$ wherever it
    has smaller entropy than the block labels, and use the labels
@@ -172,7 +172,7 @@ function $`F`$ on its letters with confusable fibers, the law
 $`\nu=\mu(\cdot\mid A)`$ satisfies
 ```math
                 H_\nu(F(X_B))\ \ge\
-                            H_\nu(L(X_B))-\frac{\log 2}{p}.       \tag{B}
+                            H_\nu(L(X_B))-\frac{\log 2}{p}.\qquad\text{(B)}
 ```
 Indeed output one flag indicating $`A`$, followed by $`F(X_B)`$
 on $`A`$ and $`L(X_B)`$ otherwise. Even if the flag is random
@@ -201,7 +201,7 @@ For any set $`J`$ of positions, let $`N_J`$ count the endpoints
 there. We claim
 ```math
        \sum_{u\in C_n}\lambda^{\otimes n}(L(u))\exp(zN_J(u))
-                        \le B(z)^{|J|}.                          \tag{C}
+                        \le B(z)^{|J|}.\qquad\text{(C)}
 ```
 Fix the labels off $`J`$. The retained subwords are distinct
 and independent. Choose one of the two twins independently
@@ -238,7 +238,7 @@ well.
 This gives for the stationary limit
 ```math
        \mathbb E\left|\frac1k\#\{i\in[1,k]:X_i\in\{0,2\}\}
-                            -\beta\right|\ \longrightarrow 0.   \tag{4}
+                            -\beta\right|\ \longrightarrow 0.\qquad\text{(4)}
 ```
 In particular endpoints cannot vanish identically on the active
 event, since that has positive probability.
@@ -249,7 +249,7 @@ We use the following finite-length estimate for any interval
 $`B=(i,j]`$ and $`u>0`$:
 ```math
  \Pr\big(M_i=M_j=1,\ -\log P(X_B\mid L(X_B))>2M+u\big)
-                                               \le3e^{-u/3}.     \tag{5}
+                                               \le3e^{-u/3}.\qquad\text{(5)}
 ```
 To prove it denote the three consecutive parts by $`R,B,S`$,
 using these letters also for the random subwords.
@@ -322,7 +322,7 @@ words conditional on all labels.
 In particular
 ```math
      \lim_{k\to\infty}\frac1k
-       \mathbb E\big[p H_\nu(X_{[1,k]}\mid L(X_{[1,k]}))\big]=0. \tag{D}
+       \mathbb E\big[p H_\nu(X_{[1,k]}\mid L(X_{[1,k]}))\big]=0.\qquad\text{(D)}
 ```
 To see this, fix $`b,r`$. Partition $`[1,k]`$ into $`b`$-blocks,
 omitting boundary pieces so each retained block has at least
@@ -478,7 +478,7 @@ witnesses within these bounds,
      y_i^a &=y_i &&\text{on }(-\infty,-b],\\
      y_i^a &=x_i^a &&\text{on }[-2b,\infty).
  \end{aligned}
-\tag{6}
+\qquad\text{(6)}
 ```
 For the first equality use the left-tail estimate above,
 also for $`x_i^a,x_i`$. For the second, the right match of

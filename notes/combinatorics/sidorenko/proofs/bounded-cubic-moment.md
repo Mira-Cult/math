@@ -10,7 +10,7 @@ one and $`\mathbb E W^3\le M`$,
 
 ```math
 t(H,W)\ge1+(5-o_M(1))x,\qquad x=t(C_4,W)-1\downarrow0 .
- \tag{1}
+\qquad\text{(1)}
 ```
 
 In particular for every $`M`$ some $`c_M>0`$ suffices for
@@ -27,7 +27,7 @@ data and some fixed $`\alpha>0`$ we have
 ```math
 x=\epsilon^4>0,\qquad \epsilon\longrightarrow0,\qquad
  t(H,W)\le1+(5-\alpha)x .
- \tag{2}
+\qquad\text{(2)}
 ```
 
 All $`o`$'s below are along this sequence. Bounds denoted by $`O`$
@@ -40,7 +40,7 @@ For each fixed $`c>0`$ we claim
 
 ```math
 \|W1_{\{W>c/\epsilon^2\}}\|_{S_4}=o(\epsilon).
- \tag{3}
+\qquad\text{(3)}
 ```
 
 First the kernel $`V=W1_{\{W\le1/\epsilon\}}`$ satisfies
@@ -146,7 +146,7 @@ We next prove the improvement
 ```math
 \mathbb E_y\|F_y\|_{L^1(Y^2)}^3=o(x),
  \qquad F_y=U^* M_{W(\cdot,y)} U .
- \tag{4}
+\qquad\text{(4)}
 ```
 
 The norm is at most four since column integrals of $`W`$ are one
@@ -210,7 +210,7 @@ For $`n(a,y)=\mathbb E_d N(a,y,d)`$ and $`A=Un`$, we claim
 
 ```math
 \int W A^2=o(x),\qquad \int W A(UL)=o(x).
- \tag{5}
+\qquad\text{(5)}
 ```
 
 Here products under an integral are pointwise, while $`Un,UL`$
@@ -219,7 +219,7 @@ $`\|n\|_2=O(\epsilon^{3/2})`$, $`\|n\|_3^3=O(x)`$, and
 
 ```math
 \mathbb E_y\|n(\cdot,y)\|_2^3=o(x)
- \tag{6}
+\qquad\text{(6)}
 ```
 
 by (C3) and (C5).
@@ -231,7 +231,7 @@ $`0\le m\le n`$, Cauchy–Schwarz in the row of $`U`$ gives
 \int V(Um)^2\le
  4\int d_V(y)\|n(\cdot,y)\|_2^2\,d\nu(y)
  +2\epsilon\|V\|_{S_4}\|m^2\|_2 ,
- \tag{7}
+\qquad\text{(7)}
 ```
 
 where $`d_V(y)=\mathbb E_u V(u,y)`$.
@@ -284,7 +284,7 @@ The last estimate needed is
 ```math
 \mathbb E_{u,v}K(u,v)^2
  \left|\mathbb E_{a,e}U(u,a)U(v,e)n(a,e)\right|=o(x).
- \tag{8}
+\qquad\text{(8)}
 ```
 
 Fix $`c>0`$. Rows with $`d_2(u)>c/\epsilon^2`$ form a set $`I`$

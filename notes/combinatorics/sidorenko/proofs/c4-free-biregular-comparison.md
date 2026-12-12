@@ -12,7 +12,7 @@ uniform probability law on each side.
 
 ```math
 t(H,W)\ge t(C_4,W)^5.
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Consequently $`t(H,B)\ge p^{15}`$. This strengthens the
@@ -38,7 +38,7 @@ the four-cycle-free hypothesis gives
 
 ```math
 C=M^{\mathsf T}M-I_E.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Indeed coincident edges and edges sharing one endpoint are
@@ -64,7 +64,7 @@ Thus (1) is equivalent to
 
 ```math
 \mathrm{tr}C^5\ge D^5.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 ## Fifth spectral moment

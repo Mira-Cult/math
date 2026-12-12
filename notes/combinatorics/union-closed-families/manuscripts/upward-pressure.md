@@ -37,23 +37,23 @@ S=\mathbb E H(\rho),\qquad
 
 * If $`\rho`$ is increasing on $`A`$ almost surely, then for all integers
   $`t\ge2`$,
-  ```math
-  M_t\ge t(1-a)^{t-1}S .                                   \tag{1}
-  ```
+```math
+M_t\ge t(1-a)^{t-1}S .\qquad\text{(1)}
+```
   In particular this gives the required $`2(1-a)S`$ at two.
 * For arbitrary prescribed laws, if $`a\le r<1/2`$ and $`r>0`$, let
   $`K`$ be independent with geometric law on $`1,2,\ldots`$ of mean
   $`\log(1/r)/h(r)`$, where $`h`$ is binary entropy. Then
-  ```math
-  \mathbb E M_K\ge S/h(r).                                \tag{2}
-  ```
+```math
+\mathbb E M_K\ge S/h(r).\qquad\text{(2)}
+```
 
 **Consequence.** Let $`X`$ be supported on a union-closed family
 $`\mathcal F`$, with all inclusion probabilities at most $`r`$.
 If, conditionally on a variable $`Z`$, its law is supported on a
 subfamily $`A_Z\subseteq\mathcal F`$ upward on its own union, then
 ```math
-H(X\mid Z)\le h(r)\log|\mathcal F| .                      \tag{3}
+H(X\mid Z)\le h(r)\log|\mathcal F| .\qquad\text{(3)}
 ```
 Indeed every output in (2) belongs to $`\mathcal F`$. In particular
 this applies when the coordinates are independent given $`Z`$, since
@@ -115,7 +115,7 @@ e_{ji}^+=\mathbb E h(\max(1/2,p_{ji})).
 Set $`e_{ji}^+=0`$ for $`i\notin U_j`$. We claim
 ```math
 m\ge \sum_{i\in\bigcup_j U_j}
-             \prod_{j:i\in U_j} e_{ji}^+ .                 \tag{4}
+             \prod_{j:i\in U_j} e_{ji}^+ .\qquad\text{(4)}
 ```
 
 Use the weighted counting formula (5) in
@@ -139,7 +139,7 @@ We use one fact about independent bits $`B_1,\ldots,B_l`$, with
 $`l\ge1`$. Write $`[B]`$ for the unordered pair consisting of the bit
 string and its bitwise complement. Then
 ```math
-H(B\mid[B])\ge \prod_j H(B_j).                             \tag{5}
+H(B\mid[B])\ge \prod_j H(B_j).\qquad\text{(5)}
 ```
 For two bits of means $`u,v`$, the left side is
 $`h(u)+h(v)-h(u+v-2uv)`$. To see the bound, write
@@ -166,7 +166,7 @@ the corresponding sum on the remaining positions with $`f_j`$ fixed
 at bit $`b_j`$ for $`j\in J`$. In particular
 $`Q=Q_{\mathbf0}+Q_{\mathbf1}`$. The $`Q_b`$ are increasing in $`b`$ and
 ```math
-Q_b+Q_{\bar b}\le Q.                                      \tag{6}
+Q_b+Q_{\bar b}\le Q.\qquad\text{(6)}
 ```
 Indeed pointwise on a remaining assignment, the product over $`J`$
 splits into factors over the ones and zeros of $`b`$. Each of these
@@ -206,7 +206,7 @@ u_i=\Pr(i\notin U(A)),\qquad b_i=\mathbb E e_i^+ .
 ```
 Averaging (4) on independent inputs gives
 ```math
-M_t\ge\sum_i[(u_i+b_i)^t-u_i^t].                           \tag{7}
+M_t\ge\sum_i[(u_i+b_i)^t-u_i^t].\qquad\text{(7)}
 ```
 Indeed a missing position contributes the factor one, with the
 case of all missing subtracted. These quantities are measurable
@@ -256,13 +256,13 @@ Then $`0<z<1`$ and $`G(y)=\mathbb E y^K`$ for the stated geometric
 law. We show that whenever $`0<b\le v\le1`$, $`0\le x\le1/2`$
 and $`1-v+bx\le r`$,
 ```math
-\frac{G(v)-G(v-b)}b\ge\frac{h(x)}{h(r)}.                   \tag{8}
+\frac{G(v)-G(v-b)}b\ge\frac{h(x)}{h(r)}.\qquad\text{(8)}
 ```
 Use $`v=u_i+b_i`$, $`b=b_i`$ above. We may assume $`x>0`$.
 
 We record two elementary monotonicities. For $`0<x\le1/2`$,
 ```math
-x^2\log(1/x)\le(1-x)^2\log(1/(1-x)).                      \tag{9}
+x^2\log(1/x)\le(1-x)^2\log(1/(1-x)).\qquad\text{(9)}
 ```
 Indeed the difference of the two sides is convex, by its second
 derivative $`2\log((1-x)/x)`$, and vanishes at zero and half.
@@ -287,7 +287,7 @@ v=q+bx,\qquad 0\le b\le\min(q/(1-x),r/x)
 with the continuous limit at zero. The denominator to be maximized is
 ```math
 (A-zbx)(A+zb(1-x))
- = A^2+zA(1-2x)b-z^2x(1-x)b^2 .                            \tag{10}
+ = A^2+zA(1-2x)b-z^2x(1-x)b^2 .\qquad\text{(10)}
 ```
 
 For $`x\le r`$ its derivative at $`b=q/(1-x)`$ is $`z(A-2x)\ge0`$.

@@ -67,7 +67,7 @@ A scheme has the form
 
 ```math
 R_0\,\mathcal B_1^*\,R_1\cdots
-                       \mathcal B_b^*\,R_b .                  \tag{1}
+                       \mathcal B_b^*\,R_b .\qquad\text{(1)}
 ```
 
 The $`R_i`$ are fixed connecting walks. Each $`\mathcal B_i`$ is a
@@ -130,7 +130,7 @@ each $`q`$ we arrange the implications
 ```math
 \text{scheme at }(t+3)q
  \ \Longrightarrow\ \text{new graph succeeds at }q
- \ \Longrightarrow\ \text{scheme at }q .                       \tag{2}
+ \ \Longrightarrow\ \text{scheme at }q .\qquad\text{(2)}
 ```
 
 The [pumping lemma](separation.md#pumping-all-checks-at-once)

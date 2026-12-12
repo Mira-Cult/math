@@ -22,7 +22,7 @@ column. Fix $`2\le k\le n`$ and put
 Use $`\Delta=E`$ from the [unrestricted exchange family theorem](pending.md).
 For $`k`$ steps it suffices that the permitted pool have size at least
 ```math
- K^{20}\Delta (2K^{16})^d . \tag{1}
+ K^{20}\Delta (2K^{16})^d .\qquad\text{(1)}
 ```
 As in the [unequal split argument](lopsided.md), we may suppose every
 unused column at every reachable state has fewer than $`\Delta`$ unused
@@ -44,7 +44,7 @@ We will either construct $`k`$ steps from the initial state or find
 disjoint $`I,J\subseteq S`$ with $`|I|,|J|\ge W/2`$ satisfying
 ```math
  |J\cap F_{d_y}|<\Delta\quad(y\in I),\qquad
- |I\cap G_{d_z}|<\Delta\quad(z\in J).                 \tag{2}
+ |I\cap G_{d_z}|<\Delta\quad(z\in J).\qquad\text{(2)}
 ```
 
 Use the [two split constructions](lopsided.md#an-unequal-split).

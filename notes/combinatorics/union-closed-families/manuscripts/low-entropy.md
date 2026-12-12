@@ -69,7 +69,7 @@ R=4e-H(S_1,S_2\mid F),\qquad
 ```
 The claim at a site with $`e\le4/25`$ and no new auxiliary signal there is
 ```math
-L+\frac{17}{20}R\ge\frac{37}{20}e+\min\{.005e,10^{-5}\}. \tag{1}
+L+\frac{17}{20}R\ge\frac{37}{20}e+\min\{.005e,10^{-5}\}.\qquad\text{(1)}
 ```
 The absence of a new auxiliary signal is relevant to the global chain rule. The local proof uses only the stated conditional independence and marginal properties. In particular, the forecasts used below are functions of $`F_r`$ alone, even if $`F`$ also contains past signals.
 
@@ -93,7 +93,7 @@ Write $`t=t(x,y)`$ for the probability that $`\widetilde\tau`$ assigns to the se
 
 We use the elementary bound
 ```math
-h(a)+\tfrac{17}5 d(a\|b)\ge\tfrac{271}{100}b(1-b). \tag{2}
+h(a)+\tfrac{17}5 d(a\|b)\ge\tfrac{271}{100}b(1-b).\qquad\text{(2)}
 ```
 For $`0<b<1`$ let $`b_*=b^{3/2}/(b^{3/2}+(1-b)^{3/2})`$, $`z=\sqrt{b(1-b)}`$, $`v=3z^2-2z^3`$. The left side equals
 ```math
@@ -124,7 +124,7 @@ Define $`f(t)=\sqrt{271/100}\,t\sqrt{1-t^2}`$. Since $`1-t_1t_2\ge\sqrt{(1-t_1^2
 Combining these estimates gives the main comparison
 ```math
 L+\kappa R\ge A u-2\kappa\mathbb E(1-g)D(\tau\|\widetilde\tau)
-       +\frac{[\mathbb E(1-g)f(t)]^2}{4(1-q^2)}. \tag{3}
+       +\frac{[\mathbb E(1-g)f(t)]^2}{4(1-q^2)}.\qquad\text{(3)}
 ```
 
 ## Very low entropy

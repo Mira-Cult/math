@@ -6,7 +6,7 @@ permitted rows. Suppose that in $`Q`$ we can add an auxiliary element
 $`p`$ with support containing $`S`$ at the basis $`A`$. For every column
 $`c\in B`$, require that for some $`D_c\subseteq S`$ of size at most $`q`$,
 ```math
- c\in\mathrm{cl}_Q\big((A-S)+p+D_c\big).               \tag{1}
+ c\in\mathrm{cl}_Q\big((A-S)+p+D_c\big).\qquad\text{(1)}
 ```
 Closures involving $`p`$ use the extension. We impose no corresponding
 condition in $`P`$.

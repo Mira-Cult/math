@@ -17,7 +17,7 @@ and external budget
 
 ```math
 V=am+\sum_i k_i,\qquad
-                 S=d(m-1)+\sum_i L_i .                          \tag{1}
+                 S=d(m-1)+\sum_i L_i .\qquad\text{(1)}
 ```
 
 A slot of index $`k_i`$ has defect $`a-k_i`$. Choose a minimum
@@ -41,7 +41,7 @@ destroy eligibility. Thus
 ```math
 v_2(n!)-v_2((n-v)!)\ge1+\sum_{i\in I}(a-1-k_i),
   \qquad
-  s_2(n-v)-s_2(n)\ge1+\sum_{i\in I}(a-2-k_i),                  \tag{2}
+  s_2(n-v)-s_2(n)\ge1+\sum_{i\in I}(a-2-k_i),\qquad\text{(2)}
 ```
 
 where $`s_2`$ counts binary ones. Write $`q=v_2(n)`$, so $`q\ge c`$
@@ -120,7 +120,7 @@ $`Q=P x`$ and require
 
 ```math
 2^jW=P H,\qquad H=H_0(x)+2^{h+1}H_2(x)+2^{2h} H_*,
-                  \qquad h=a-j,                                \tag{3}
+                  \qquad h=a-j,\qquad\text{(3)}
 ```
 
 where $`H_0`$ is integral affine, $`H_2`$ integral of degree at most
@@ -162,7 +162,7 @@ Only the first term of the displayed expansion needs further work.
 On its row this term including $`2^j`$ has valuation at least
 
 ```math
-a+E,\qquad E=h(2^t-1),                         \tag{4}
+a+E,\qquad E=h(2^t-1),\qquad\text{(4)}
 ```
 
 with remaining tester $`H^{2^t}`$.

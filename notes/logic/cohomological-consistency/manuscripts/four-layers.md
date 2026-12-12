@@ -98,7 +98,7 @@ For each row we claim a decomposition modulo $`p^2`$
 
 ```math
 p h_C(x,w)=\sum_{i\in C}\widetilde\lambda_{Ci} q_i(x_i,w_i)
-                  +G_C(x)+pL_C(x)w,                              \tag{1}
+                  +G_C(x)+pL_C(x)w,\qquad\text{(1)}
 ```
 
 where $`q_i`$ depends only on $`i`$. Moreover each entry of $`pL_C(x)`$

@@ -36,7 +36,7 @@ p=c+(1-2c)/16,\quad q=1-p,\quad \gamma=(1-2c)/4.
 We need the two bounds
 ```math
 \sum_t t\beta_t\le1/c,\qquad
- \sum_{t=2}^6\beta_t t q^{t-1}\ge1+\gamma.                     \tag{1}
+ \sum_{t=2}^6\beta_t t q^{t-1}\ge1+\gamma.\qquad\text{(1)}
 ```
 The constants in $`O(\cdot)`$ below can depend on $`c`$.
 
@@ -49,7 +49,7 @@ $`P`$ on rows of $`\mathcal F`$ such that
 ```math
 P(y)\subseteq U\setminus y,\qquad
  P(y)\setminus z\subseteq P(y\cup z),\qquad
- |P(y)|\le C L,\quad C=C_0 x,                                 \tag{2}
+ |P(y)|\le C L,\quad C=C_0 x,\qquad\text{(2)}
 ```
 for an absolute constant $`C_0`$. Moreover $`y\cap U`$ is the largest
 projected row avoiding $`P(y)`$.
@@ -123,7 +123,7 @@ we have
  \mathbb E d' &\le d+\lambda M+CL e^{-\lambda},\\
  \mathbb E\Psi' &\le\Psi-\gamma h_R+
  O\big((k+\lambda+1)M+CL e^{-\lambda}+L/\sqrt k\big).
- \end{aligned}                                               \tag{3}
+ \end{aligned}\qquad\text{(3)}
 ```
 The expectations are for this one refinement of a fixed state.
 For the first inequality, fix $`j`$ and condition on the other
@@ -162,7 +162,7 @@ restricted sets, summed over $`Q`$ with weights $`e^{-\lambda |Q|}`$,
 are at most $`|B|\exp(CL e^{-\lambda})`$ as before. The expected
 log size therefore falls from $`K_t`$ by at least
 ```math
-H(Q\mid\mathbf A)-t\lambda M-CL e^{-\lambda}.               \tag{4}
+H(Q\mid\mathbf A)-t\lambda M-CL e^{-\lambda}.\qquad\text{(4)}
 ```
 
 To estimate the entropy, $`B_j`$ retains the marks of draw $`j`$ on
@@ -214,7 +214,7 @@ as in [the frequency correction](record-entropy.md#controlling-frequencies).
 If $`D`$ is the set flagged at this refinement, it follows that
 ```math
 \mathbb E\,\mathbb E_{\rm new}|P(Y)\cap D|
- \le CL e^{-k\delta^2/2}.                                   \tag{5}
+ \le CL e^{-k\delta^2/2}.\qquad\text{(5)}
 ```
 Here the inner expectation uses a row of the new mixture. Indeed
 average the intersections for the actual $`k`$ sampled rows, using
@@ -236,7 +236,7 @@ its bits with $`P(Y)\cap S`$. By the chain rule and termination,
 ```math
 M\le L/b,\qquad
  \sum_{i\in I} H(R_i\mid A,R_S)\le b\,\mathbb E|P(Y)\cap I|.
-                                                               \tag{6}
+\qquad\text{(6)}
 ```
 Indeed the entropy of all the selected bits given $`A`$ is at most $`L`$.
 
@@ -248,7 +248,7 @@ reservations. There are at most $`k C L/\eta`$ new reservations in
 one step by (2). For the new set $`I'`$,
 ```math
 \mathbb E\,\mathbb E_{\rm new}|P(Y)\cap I'|
- \le\frac b{\log(1/\eta)}\mathbb E_{\rm old}|P(Y)\cap I| .   \tag{7}
+ \le\frac b{\log(1/\eta)}\mathbb E_{\rm old}|P(Y)\cap I| .\qquad\text{(7)}
 ```
 Indeed in each new component a remaining mark of probability
 $`u\le\eta`$ has $`u\le h(u)/\log(1/\eta)`$, with $`h`$ binary
@@ -266,7 +266,7 @@ Use that whole remaining record $`P(Y)\cap I`$ in the fifth
 refinement. Flag as before. Take as next ground $`U'`$ the surviving
 reservations. Deterministically,
 ```math
-|U'|\le4k C L/\eta\le\exp(x^{2/3})L                         \tag{8}
+|U'|\le4k C L/\eta\le\exp(x^{2/3})L\qquad\text{(8)}
 ```
 for all sufficiently large $`x`$. Within each posterior component
 the fifth record is known exactly. Subsequent refinements condition
@@ -284,7 +284,7 @@ the largest-row property of (2). The expected entropy cost of
 specifying each flagged record, even at the end of all stages, is
 at most
 ```math
-2x\,CL e^{-k\delta^2/2}+L e^{-x}=O(x^{-1/64}L).              \tag{9}
+2x\,CL e^{-k\delta^2/2}+L e^{-x}=O(x^{-1/64}L).\qquad\text{(9)}
 ```
 For a random subset $`V`$ of $`U`$ the entropy inequality
 $`H(V)\le 2x\mathbb E|V|+|U|e^{-2x}`$ follows by comparing with
@@ -321,7 +321,7 @@ summing (3) from the initial state, we obtain
  \mathbb E g+\mathbb E d &\le o(L)+O(\omega L),\\
  \mathbb E H_* &\ge L-T_H-o(L)-O(\omega L),\\
  \mathbb E\Psi &\le -\gamma T_H+o(L)+O(\omega L).
- \end{aligned}                                              \tag{10}
+ \end{aligned}\qquad\text{(10)}
 ```
 The terms involving $`d`$ or $`\Psi`$ on the left are the final values.
 These estimates do not multiply the initial deficit by a factor

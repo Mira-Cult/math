@@ -21,7 +21,7 @@ Then $`x\ge0`$, and for $`x\le(2^{19}R^4N^4)^{-10}`$,
 ```math
 t(H,W)\ \ge\ 1+\big(5-2^{19}R^4x^{1/10}\big)x
  \ \ge\ 1+4x .
- \tag{1}
+\qquad\text{(1)}
 ```
 
 When $`R=1`$, biregularity forces $`W=1`$ and $`x=0`$. For every fixed
@@ -49,7 +49,7 @@ there are at most $`R-1`$ of them. In particular
 ```math
 x=\sum_i s_i^4,\qquad
  \sigma^2:=\mathbb E U^2=\sum_i s_i^2\le R^{1/2}x^{1/2}.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 If $`x=0`$ the assertion follows, so take $`0<x\le1`$.
@@ -110,7 +110,7 @@ Consequently
 ```math
 |t(F,U)|\le 2^{m_{23}/6} R^{a/4}x^{a/4} L^b,\qquad
  a=m_{22}+m_{23}/3,\qquad b=m_{33}+m_{23}/2 .
- \tag{3}
+\qquad\text{(3)}
 ```
 
 For $`v`$ vertices, $`v_2`$ of degree two, and $`e`$ edges, define
@@ -147,7 +147,7 @@ If $`c\ge66`$, then $`a/4+b/15\ge 11/10`$, so (3) gives
 
 ```math
 |t(F,U)|\le 8R^4 x^{1/10}(x+L^{15}).
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Indeed $`a,b,m_{23}\le15`$, and
@@ -165,7 +165,7 @@ Thus all proper terms combined contribute at least
 
 ```math
 1+5x-2^{18}R^4 x^{1/10}(x+L^{15}),
- \tag{5}
+\qquad\text{(5)}
 ```
 
 using at most $`2^{15}`$ error terms.
@@ -181,7 +181,7 @@ sum of the absolute differences by
 15\|U_-\|_3 L^{14}
  \le 15R^{1/6}x^{1/6} L^{14}
  \le 15R^{1/6}x^{1/10}(x+L^{15}).
- \tag{6}
+\qquad\text{(6)}
 ```
 
 All factors in $`t(H,U_+)`$ are nonnegative. Restrict the five
@@ -196,7 +196,7 @@ so convexity gives
  &\ge N^{-4}(L^{15}-5\sigma^2 L^{12})\\
  &\ge N^{-4}\big(L^{15}-5 R^{1/2}x^{3/10}(x+L^{15})\big).
  \end{aligned}
- \tag{7}
+\qquad\text{(7)}
 ```
 
 Here the penultimate line uses

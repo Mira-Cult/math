@@ -47,7 +47,7 @@ law is antitone. By splitting an antitone law into its level sets it
 suffices to prove
 ```math
 \sum_e w_e(s_e-3/4)(2\Pr(e\subseteq S)-1)
- \ \le\ -\tfrac1{128}\sum_e w_e \tag{1}
+ \ \le\ -\tfrac1{128}\sum_e w_e\qquad\text{(1)}
 ```
 for $`S`$ uniform on any nonempty downset $`\mathcal D`$ of admissible sets.
 
@@ -83,7 +83,7 @@ $`\Delta_W(e,f)`$ be the total variation distance between the conditional
 law of $`X_{e\cup f}`$ and the product of its conditional marginals.
 Set the distance to zero on null outcomes. For some $`\theta`$ we have
 ```math
-\mathbb E_{W,i,e,f}\Delta_W(e,f)=o(1). \tag{2}
+\mathbb E_{W,i,e,f}\Delta_W(e,f)=o(1).\qquad\text{(2)}
 ```
 
 Indeed $`g_i(\theta)=\mathbb E_B H(X_i\mid X_B)`$ satisfies
@@ -135,7 +135,7 @@ P_e=\prod_{i\in e}q_i,\quad
 ```
 We claim
 ```math
-\frac1n\mathbb E |(X'\setminus T)\cap A|=o(1). \tag{3}
+\frac1n\mathbb E |(X'\setminus T)\cap A|=o(1).\qquad\text{(3)}
 ```
 Put $`Z_i=\sum_{e\ni i}w_e1_{e\subseteq X'}`$ and $`q_i'=p_iq_i`$.
 In the independent product model on $`X'`$ with means $`q_i'`$,
@@ -158,7 +158,7 @@ one-edge version bound the errors. This proves (3), as $`Z_i=0`$
 on $`i\in X'\setminus T`$. The one-edge estimate also gives
 ```math
 \sum_e w_e s_e\left|\mathbb E P_e-\Pr(e\subseteq S)\right|=o(n).
- \tag{4}
+\qquad\text{(4)}
 ```
 
 For fixed $`W`$ the increase in entropy of the bits on $`A`$ under thinning
@@ -187,7 +187,7 @@ so the expected bracket is at most $`\delta n+o(n)`$.
 
 For $`2\le s\le r`$ and $`c_s=1-3/(4s)`$ we have
 ```math
-g(q)\ge c_s(2q^s-1)+\frac1{64s}\qquad (0\le q\le1). \tag{5}
+g(q)\ge c_s(2q^s-1)+\frac1{64s}\qquad (0\le q\le1).\qquad\text{(5)}
 ```
 For $`s\ge3`$ and $`x=1-q\ge1/s`$, this follows from $`g\ge0`$ and
 $`q^s\le e^{-1}`$. For $`0\le x\le1/s`$ use
@@ -210,7 +210,7 @@ $`\ln(1+t)\le t`$ and $`e^t\ge 1+t`$ for $`t\ge0`$.
 Define $`G_i=g(q_i)`$ on $`A`$ and $`G_i=-h(q_i)`$ on $`L`$. For
 $`e\subseteq A`$ of size $`2\le s_e\le r`$, (5) and AM–GM give
 ```math
-\sum_{i\in e}G_i\ge(s_e-3/4)(2P_e-1)+1/64. \tag{6}
+\sum_{i\in e}G_i\ge(s_e-3/4)(2P_e-1)+1/64.\qquad\text{(6)}
 ```
 Fix $`0<\tau<1/2`$ so small that $`h(\tau)+2r\tau<1/8`$. An edge of
 positive weight meeting $`L`$ with $`P_e\le\tau^r`$ has a vertex

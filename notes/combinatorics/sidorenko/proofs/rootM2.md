@@ -35,7 +35,7 @@ The proof of (Q2) with the threshold $`\epsilon^{-10/7}`$ gives
 ```math
 c\ge\epsilon^{4/7},\quad G_c=W1_{\{W>c/\epsilon^2\}}
  \quad\Longrightarrow\quad \|G_c\|_{S_4}^2\lesssim\epsilon^2\sigma/c .
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Indeed $`V=W1_{\{W\le\epsilon^{-10/7}\}}`$ has deleted mass at most
@@ -56,7 +56,7 @@ We claim
 ```math
 \|N\|_2\lesssim M^{1/4}\epsilon^{3/2},\qquad
  \mathbb E N^3\lesssim \sqrt M\, x .
- \tag{2}
+\qquad\text{(2)}
 ```
 
 The proof of the second bound is deferred to the next section.
@@ -65,7 +65,7 @@ We also have
 ```math
 \|B\|_2+\|P\|_2\lesssim\epsilon\sqrt\rho,\qquad
  \mathbb E_y\|L_y\|_2^3\lesssim x\sqrt\rho,
- \tag{3}
+\qquad\text{(3)}
 ```
 
 where $`B`$ inside a norm denotes the centered cubic tensor of C.
@@ -92,7 +92,7 @@ For each,
 
 ```math
 \|J^{3/2}\|_{\rm op}^2\le2s\|J\|_{S_4}^2\lesssim\sigma .
- \tag{4}
+\qquad\text{(4)}
 ```
 
 In fact (C2) bounds $`s\|J\|_{S_4}^2`$ by
@@ -109,7 +109,7 @@ its mass is at most $`M\epsilon^6`$. Thus
 ```math
 \|U_0\|_{S_4}\lesssim\epsilon,\qquad
  \|U_0\|_{L^{3/2}\to L^3}\lesssim \rho^{1/3}.
- \tag{5}
+\qquad\text{(5)}
 ```
 
 For the second estimate, $`U_0-J_*`$ has $`L^\infty`$ norm
@@ -182,7 +182,7 @@ Writing $`j_h,j_l`$ for the two parts, the splitting in Q gives
 \int j_h\le b_y^{2/3},\qquad
  \|U^*M_{j_l}U\|_{S_2}^2\le \int j_l^2 a\le b_y^{4/3},
  \qquad \mathbb E_y b_y^2\le x\|J^{3/2}\|_{\rm op}^2.
- \tag{6}
+\qquad\text{(6)}
 ```
 
 Here $`J^{3/2}`$ is a pointwise power. In particular
@@ -198,7 +198,7 @@ expectation at most $`M\epsilon^6`$. Consequently
 ```math
 \mathbb E_y\|F_y\|_1^3\lesssim x\rho+\epsilon^{9/2}+M\epsilon^6
  \lesssim x\rho, \qquad F_y=U^*M_{W(\cdot,y)}U.
- \tag{7}
+\qquad\text{(7)}
 ```
 
 For $`A=Un,\ n(a,y)=\mathbb E_b N(a,y,b)`$, we next prove
@@ -207,7 +207,7 @@ with $`m_0=\sqrt M`$,
 ```math
 \int W A^2\lesssim q x,\qquad
  \left|\int W A(UL)\right|\lesssim q x.
- \tag{8}
+\qquad\text{(8)}
 ```
 
 The low and high ranges in the first integral cost at most

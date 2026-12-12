@@ -10,7 +10,7 @@ $`x=t(C_4,W)-1`$. Then
 
 ```math
 t(H,W)\ge t(C_4,W)^5+x^{3/2}.
- \tag{1}
+\qquad\text{(1)}
 ```
 
 The conclusion also holds for bounded measurable rectangular kernels
@@ -34,7 +34,7 @@ W=1+s f\otimes g,
  \quad\mathbb E f^2=\mathbb E g^2=1,
  \quad 0\lt s\le1,
  \quad x=s^4.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 The upper bound on $`s`$ follows by applying Jensen twice to the
@@ -52,7 +52,7 @@ of degree three contribute $`a`$ or $`b`$. Direct counting gives
  &+(13+35B+15A^2)s^{10}+(95A+30AB)s^{11}\\
  &+(145A^2+5A^2B)s^{12}+75A^3s^{13}
    +15A^4s^{14}+A^5s^{15}.
-\end{aligned}\tag{3}
+\end{aligned}\qquad\text{(3)}
 ```
 
 For example, the five four-cycles give $`5s^4`$. The exact
@@ -101,7 +101,7 @@ where
  &+(70t-60t^2+10t^3)s^3\\
  &+(13-95t+145t^2-75t^3+15t^4-t^5)s^4\\
  &-10s^6-5s^{10}-s^{14}.
-\end{aligned}\tag{4}
+\end{aligned}\qquad\text{(4)}
 ```
 
 For $`0\le s,t\le1`$, the polynomial $`-\partial_t Q`$ has the
@@ -122,7 +122,7 @@ following Bernstein expansion:
 10&55/4&65/4&35/2&35/2\\
 80&30&25/2&25/2&20
 \end{pmatrix}.
-\tag{5}
+\qquad\text{(5)}
 ```
 
 All entries are positive, so $`Q(s,t)\ge Q(s,1)`$. A direct

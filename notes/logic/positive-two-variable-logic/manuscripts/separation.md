@@ -24,7 +24,7 @@ words satisfying
 ```math
 x\in X,\qquad y\in Y,\qquad
 x\equiv_k u,\qquad u\preceq v,\qquad v\equiv_k y.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 
@@ -74,7 +74,7 @@ H_{q,A}={}&
 (A^*\times A^*)
 (C_{a_1}\cdots C_{a_m})^{\geq q}.
 \end{aligned}
-\tag{2}
+\qquad\text{(2)}
 ```
 
 
@@ -87,7 +87,7 @@ $`f_m(q)=f_{m-1}(q)+2qm+1`$. On words over $`A`$,
 
 ```math
 \equiv_{f_m(q)}\ \subseteq\ H_{q,A}\ \subseteq\ \equiv_q .
-\tag{3}
+\qquad\text{(3)}
 ```
 
 
@@ -182,7 +182,7 @@ For $`q\geq 1`$ let $`W(q)`$ be the existence of
 x\in X,\qquad y\in Y,\qquad
 (x,u)\in H_{q,\Sigma},\qquad u\preceq v,\qquad
 (y,v)\in H_{q,\Sigma}.
-\tag{4}
+\qquad\text{(4)}
 ```
 
 

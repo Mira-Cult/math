@@ -13,7 +13,7 @@ is $`r+t`$, with
 
 ```math
 t=\min\{d(m-1)+b:m\ge1,\ b\ge0,
-                    \quad m-(a-1)b+v_p((m+b)!)\ge h+1\}.        \tag{1}
+                    \quad m-(a-1)b+v_p((m+b)!)\ge h+1\}.\qquad\text{(1)}
 ```
 
 Here $`m,b`$ are integers. The upper bound uses only local legality and the empty pin.

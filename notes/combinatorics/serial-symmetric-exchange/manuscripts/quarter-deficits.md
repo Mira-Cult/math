@@ -12,7 +12,7 @@ Let $`A,B`$ be disjoint sets of size $`n>0`$ and $`M_1,M_2`$ rank-$`n`$ matroids
 $`A\sqcup B`$ in which both $`A`$ and $`B`$ are bases. As before, $`d(N)=n+1-g(N)`$,
 where $`g(N)`$ is the size of a smallest circuit. Suppose
 ```math
- \max\{d(M_1^*),d(M_2)\}+\max\{d(M_1),d(M_2^*)\}\le n/4. \tag{Q}
+ \max\{d(M_1^*),d(M_2)\}+\max\{d(M_1),d(M_2^*)\}\le n/4.\qquad\text{(Q)}
 ```
 For all sufficiently large $`n`$ there is a monotone path from $`A`$ to $`B`$ through
 common bases, exchanging one element of $`A`$ for one of $`B`$ at each step. The
@@ -295,7 +295,7 @@ must land there. The case $`t=j`$ is impossible.
 For $`j\ge2`$ and an integer $`1\le t\le pn`$, a more precise estimate is
 ```math
  B_j(t)\le j(j-1)B_{j-1}^*(\lambda(j-1))+
- \frac{j(pn-t+1)}{(n-j+2)t(1-\lambda)}B_{j-1}(t-1) \tag{B}
+ \frac{j(pn-t+1)}{(n-j+2)t(1-\lambda)}B_{j-1}(t-1)\qquad\text{(B)}
 ```
 for $`0<\lambda<1`$. Let $`Q`$ be independent, $`H=\mathrm{cl}_N(Q)`$ and
 $`x\in H\cap X`$. Call $`y\in V`$ available if $`Q-y+x`$ is independent. If some such

@@ -28,7 +28,7 @@ random active set $`S=\{k:z_k\ne0\}`$ satisfies
 
 ```math
 \mathbb E(2^{|S|}-1\mid a,b)\le (90\sqrt3)^{2/5}.
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Then $`Z_n\ge1`$. In particular marks with at most three simultaneously
@@ -57,7 +57,7 @@ We prove
 
 ```math
 Z_5\ge(1+\tau)^5-\frac{(d\tau)^{5/2}}{3\sqrt3}.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Thus it suffices that $`d\le(90\sqrt3)^{2/5}`$, which follows
@@ -112,7 +112,7 @@ For $`t_i=s_i^4/\tau_\alpha`$ and $`q=\sum_i t_i^2`$,
  \le \tfrac12\sqrt{(1-q)
   \left((\sum_i t_i^{3/2})^2-\sum_i t_i^3\right)}
  \le \tfrac12(1-q)\sqrt q\le\frac1{3\sqrt3}.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 The first inequality is Cauchy–Schwarz on pairs. The second uses
@@ -135,7 +135,7 @@ Hölder with exponents $`8/3,8/5`$,
 \|\Lambda\|_{\rm op}^2
  \le\max_{a,b}\sum_\alpha\tau_\alpha^{3/8}p_\alpha(a,b)
  \le \tau^{3/8}d^{5/8}.
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Since $`T\ge-\Lambda^*F_-\Lambda`$, min–max bounds

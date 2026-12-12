@@ -11,7 +11,7 @@ third moment,
 ```math
 \|G^{75/77}\|_{L^{77/52}(\nu)\to L^{77/25}(\mu)}^{77/5}
  \le t(H,G).
- \tag{1}
+\qquad\text{(1)}
 ```
 
 The kernel power is pointwise. In particular if $`0\le G\le1`$
@@ -54,7 +54,7 @@ Consequently
  F&=[ABCVWX]=6r-m_2,\\
  [ACVWX]&=m_3+3r-m_2,\qquad J=[ACWX]\ge r .
  \end{aligned}
- \tag{2}
+\qquad\text{(2)}
 ```
 
 For the second line one may start with $`VWX`$ and add $`A,C`$
@@ -99,7 +99,7 @@ by extra conditioning. Including the initial $`F`$, the total is
 
 ```math
 K_1\le 17r-4m_2+m_3-2J\le15r-4m_2+m_3 .
- \tag{3}
+\qquad\text{(3)}
 ```
 
 **Second construction.** Draw row $`0`$ and five independent
@@ -111,14 +111,14 @@ all edge laws are again $`\pi`$ with total cost
 
 ```math
 K_2=17r-4m_3 .
- \tag{4}
+\qquad\text{(4)}
 ```
 
 The better construction has cost
 
 ```math
 K\le (4K_1+K_2)/5\le\tfrac{77}5r-\tfrac{16}5m_2.
- \tag{5}
+\qquad\text{(5)}
 ```
 
 ## From entropy to densities
@@ -137,7 +137,7 @@ Using $`0\log0=0`$, Jensen under the constructed law gives
 ```math
 \log t(H,G)\ge15r-K\ge
  \max\{4m_2-m_3,\ 4m_3-2r\}.
- \tag{6}
+\qquad\text{(6)}
 ```
 
 In particular $`m_3\le4m_2`$ or $`m_3\ge r/2`$ suffices for

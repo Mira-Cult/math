@@ -39,7 +39,7 @@ For every sort $`K`$ and every nontrivial elementary abelian normal
 $`p`$-subgroup $`N`$ test pp-definability of
 
 ```math
-P_N=\{(z,az,bz,abz):z\in K,\ a,b\in N\}.                 \tag{1}
+P_N=\{(z,az,bz,abz):z\in K,\ a,b\in N\}.\qquad\text{(1)}
 ```
 
 It is a subgroup by normality and commutativity of $`N`$. If so

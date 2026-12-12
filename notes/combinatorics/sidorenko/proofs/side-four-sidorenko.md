@@ -96,7 +96,7 @@ t\ \ge\ \mathbb E_{x_U} G
          \prod_{R\subseteq U}
            \left(\frac{D_{Rz}}{\sqrt{D_R}}\right)^{m_{Rzw}}
        d\mu(x_z)
-  \right]^2.                                                   \tag{1}
+  \right]^2.\qquad\text{(1)}
 ```
 
 Here each sample averages $`W(x_z,y)`$ to $`D_{Rz}/D_R`$.
@@ -135,7 +135,7 @@ Choose $`z,w`$ with $`a_z=a_w=0`$. Then (1) reduces to
 
 ```math
 t\ \ge\ \mathbb E_{x,y}K(x,y)^g
-      \left[\int K(x,z)^B K(y,z)^C\,d\mu(z)\right]^2,             \tag{2}
+      \left[\int K(x,z)^B K(y,z)^C\,d\mu(z)\right]^2,\qquad\text{(2)}
 ```
 
 where

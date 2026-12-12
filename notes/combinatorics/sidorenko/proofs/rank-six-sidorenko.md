@@ -62,7 +62,7 @@ Multiplying the terms around a cycle gives
  \mathrm{tr}T^3=m,\quad
  \mathrm{tr}T^4=\mathbb E\prod_{I\in\binom{[4]}3}D_Y(Y_I)
  \le \rho m,
- \tag{1}
+\qquad\text{(1)}
 ```
 
 where $`\rho`$ is the largest eigenvalue of T. Indeed, the four cyclic
@@ -118,7 +118,7 @@ For any finite mean-one biregular kernel $`W=1+U`$,
 
 ```math
 \mathbb E(S_Y)_-^3 \le 3x+\tfrac7{27}(\mathbb E U^2)^2.
-  \tag{D}
+\qquad\text{(D)}
 ```
 
 Set $`Q=\mathbb E_X U_+(X,\cdot)^{\otimes3}\ge0`$. Since $`S_Y\ge-1`$,
@@ -201,7 +201,7 @@ We establish
 \mathrm{tr}T^4\le
  1+6x+4x^{3/2}+12c_0+w^{4/3}+\tfrac{604}{81}xw^{1/3},
  \quad c_0=\|T1-1\|_{L^2(\pi)}^2.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 For this part write $`a_X=\mathbb E L_X^3\ge0`$, since this is the
@@ -224,7 +224,7 @@ By (D),
 ```math
 \ell_Y^3=w-3(3x+a_X)+2\mathbb E(S_Y)_-^3
  \le w-\tfrac{11}{27}x-3a_X .
- \tag{3}
+\qquad\text{(3)}
 ```
 
 For fixed $`d\in Y`$ consider the operator with kernel $`S_Y(d,b,c)`$
@@ -241,7 +241,7 @@ The integral of three distinct centered factors in (1) is therefore
 b_3=3c_0+\mathbb E_d\mathrm{tr} F_d^3,\qquad
  c_0=\mathbb E_d\langle v_d,F_dv_d\rangle
      =\|(WW^*W)-1\|_{L^2(\pi)}^2 .
- \tag{4}
+\qquad\text{(4)}
 ```
 
 The last equality follows by integrating $`U(X,b)L_Y(d,b)`$ in b.
@@ -251,7 +251,7 @@ Multiplying the three F kernels gives
 \mathbb E_d\mathrm{tr} F_d^3
  =\mathbb E D_X(X_1,X_2,X_3)L_{12}L_{23}L_{31}
  \le x^{3/2}+\ell_X(a_X+2x),
- \tag{5}
+\qquad\text{(5)}
 ```
 
 where $`L_{ij}=L_X(X_i,X_j)`$. The constant term is
@@ -293,7 +293,7 @@ We have
 
 ```math
 p_{16+j}\le s_j(1+s_j)\qquad(1\le j\le5).
- \tag{6}
+\qquad\text{(6)}
 ```
 
 Indeed, after discarding the negative forms, group the constant and
@@ -326,7 +326,7 @@ u\lt V,\qquad
  \rho^4+n^4 A\le\mathrm{tr}T^4\le\rho m
  =\rho^4+\rho\beta n^3,\qquad
  \delta\le\beta/A,\qquad n^5=\delta^5/(1-u\delta^5).
- \tag{7}
+\qquad\text{(7)}
 ```
 
 We always take $`A\ge1`$.
@@ -335,7 +335,7 @@ Power means initially allow
 
 ```math
 A=1+20q^4,\qquad V=1-20q^5,\qquad q=((1+\beta)/20)^{1/3}.
- \tag{8}
+\qquad\text{(8)}
 ```
 
 Thus $`\beta<20^{2/5}-1<232/100`$. In particular
@@ -343,7 +343,7 @@ Thus $`\beta<20^{2/5}-1<232/100`$. In particular
 ```math
 n\le17/20,\qquad x\le un^5/5\le1/64,\qquad
  \tau=(x/(5n^4))^{1/4}\le(un/25)^{1/4}\le7/20 .
- \tag{9}
+\qquad\text{(9)}
 ```
 
 The elementary interval bounds for this step are given below.
@@ -363,7 +363,7 @@ Put $`p=\min\{\tau(1+n\tau),((1+\beta)/20)^{1/3}\}`$. We can take
 ```math
 q=((1+\beta-5p^3)/15)^{1/3},\qquad
  A=1+5p^4+15q^4,\qquad V=1-5p^5-15q^5.
- \tag{10}
+\qquad\text{(10)}
 ```
 
 Indeed, if the cap on the last five cubic powers is at least
@@ -403,7 +403,7 @@ Dividing by $`n^4`$ and writing $`L=x/n^4=5\tau^4`$ yields
 ```math
 A\le (8+12n+12x)un/5+B^{4/3}
        +L(-6-12n+4\sqrt{x}+\tfrac{604}{81}nB^{1/3}).
- \tag{11}
+\qquad\text{(11)}
 ```
 
 At fixed L, the right side is nondecreasing in $`u,n,x,\beta`$

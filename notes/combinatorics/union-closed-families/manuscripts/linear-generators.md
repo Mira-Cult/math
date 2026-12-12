@@ -98,7 +98,7 @@ states it suffices to test the absent state alone and the truncations
 ```math
 \text{absent contribution}+
  \sum_{\substack{0\le j\le l\\h+j>0}}\binom{k-h}{j}
- \text{present contribution}(k,h,j),\qquad 0\le l\le k-h.     \tag{1}
+ \text{present contribution}(k,h,j),\qquad 0\le l\le k-h.\qquad\text{(1)}
 ```
 Indeed the fraction of choices kept at each level of a downset is
 nonincreasing by deleting a uniformly chosen member of a uniform
@@ -124,7 +124,7 @@ $`B=C=0`$ and $`U=(s-1)h`$. At a present state put
 ```
 Then
 ```math
-\sum B\le\sum A_i^*,\qquad \sum C\le0,\qquad \sum U\le0.     \tag{2}
+\sum B\le\sum A_i^*,\qquad \sum C\le0,\qquad \sum U\le0.\qquad\text{(2)}
 ```
 
 For the first comparison fix an edge $`e`$. At a state with $`e`$ active
@@ -177,7 +177,7 @@ to every point. In each row take $`\alpha,\zeta`$ as indicated.
 ```
 Use $`x_i=\zeta(r-1)/(k_i-1)`$. Then
 ```math
-\sum_{S,i}\big(x_i A_i^*+\alpha B+\zeta C\big)\ge0.          \tag{3}
+\sum_{S,i}\big(x_i A_i^*+\alpha B+\zeta C\big)\ge0.\qquad\text{(3)}
 ```
 The [integer check](../code/README.md#linear-generators) evaluates
 (1) for this expression, multiplied by $`k_i-1`$. All 2,040 truncations
@@ -207,7 +207,7 @@ Now take all admissible states. For each vertex and for $`1\le n\le k`$
 write $`N_n`$ for the number of states of active degree $`n`$ there.
 Put $`Q=2^{r-1}-1`$ with $`r\ge2`$. For $`1\le n<k`$,
 ```math
-(k-n)N_n\le(n+1)Q N_{n+1}.                                  \tag{4}
+(k-n)N_n\le(n+1)Q N_{n+1}.\qquad\text{(4)}
 ```
 Indeed at a present vertex adjoin any inactive incident edge. This
 activates that edge and no other through the vertex, by linearity.
@@ -225,7 +225,7 @@ By (4) its total is nonpositive. For each of the following ranges
 the second part of the [integer check](../code/README.md#linear-generators)
 exhibits nonnegative integers $`x,\zeta,u,\lambda_j`$, with $`x>0`$, for which
 ```math
-\sum_{S,i}(x A_i^*+\zeta C+uU+P(n_i))\ge0.                  \tag{5}
+\sum_{S,i}(x A_i^*+\zeta C+uU+P(n_i))\ge0.\qquad\text{(5)}
 ```
 With $`4\le |e|\le5`$ it checks $`9\le k\le22`$,
 and with $`|e|=6`$ it checks $`9\le k\le53`$. In total this gives
@@ -238,7 +238,7 @@ and with $`|e|=6`$ it checks $`9\le k\le53`$. In total this gives
 We may again allow different generator sizes. It suffices that each
 size $`k`$ satisfy
 ```math
-2Q\big[(1+1/Q)^{k-1}-1\big]\ge k(r-1).                       \tag{6}
+2Q\big[(1+1/Q)^{k-1}-1\big]\ge k(r-1).\qquad\text{(6)}
 ```
 For $`r=5`$ it suffices that all sizes be at least 23,
 and for $`r=6`$ at least 54. These substitutions are included in
@@ -283,7 +283,7 @@ Z=\begin{cases}
 ```
 with a zero term when $`h=0`$. Then
 ```math
-\sum_{S,i}(bB+Z)\le b\sum_{S,i}A_i^*.                     \tag{7}
+\sum_{S,i}(bB+Z)\le b\sum_{S,i}A_i^*.\qquad\text{(7)}
 ```
 
 For an active edge $`e`$ at $`S`$ use $`N_e(S)`$ from (2). Put
@@ -357,7 +357,7 @@ has at most $`2^r-1`$ possibilities when inactive and one when active.
 Thus
 ```math
 L\le \frac1{Nk}\sum_e H(Z_e)\le
- \frac{\log2+\frac12\log(2^r-1)}r.                         \tag{8}
+ \frac{\log2+\frac12\log(2^r-1)}r.\qquad\text{(8)}
 ```
 For the first inequality expand the entropies in one vertex order.
 Each vertex occurs $`k`$ times, always with at most the conditioning
@@ -373,7 +373,7 @@ $`q=p^{r-1}`$,
 ```
 Because $`S`$ is a function of $`X`$ with values in $`\mathcal D`$,
 ```math
-L\ge h(p)-N^{-1}H(X\mid S)\ge h(p)-h\big(p(1-q)^k\big).   \tag{9}
+L\ge h(p)-N^{-1}H(X\mid S)\ge h(p)-h\big(p(1-q)^k\big).\qquad\text{(9)}
 ```
 Indeed the error set $`X\setminus S`$ determines $`X`$ given $`S`$.
 
@@ -400,7 +400,7 @@ a=p(1-q)^K,\qquad
 ```
 We claim
 ```math
-L\ge h(p)-F(a,b).                                           \tag{10}
+L\ge h(p)-F(a,b).\qquad\text{(10)}
 ```
 
 Reveal $`X`$ given $`S`$ in an independent uniform vertex order. At
@@ -472,7 +472,7 @@ R_l=\sum_{j=0}^{r-1}w_j\sum_{s=0}^j P_{ljs}
 ```
 the chain rule and the mean activation assumption yield
 ```math
-L\le \tfrac12\left(R_r+\max_{0\le l\lt r} R_l\right)            \tag{11}
+L\le \tfrac12\left(R_r+\max_{0\le l\lt r} R_l\right)\qquad\text{(11)}
 ```
 whenever $`R_r\le\max_{l<r}R_l`$. To specify the predictors compactly
 use positive weights $`d_l`$ from the [exact check](../code/verify-linear-entropy.py)

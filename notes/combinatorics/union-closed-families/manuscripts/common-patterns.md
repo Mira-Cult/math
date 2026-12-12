@@ -26,9 +26,9 @@ hold eventually.
 
 1. Let $`J`$ consist of the points outside $`S`$ whose inclusion
    probability given $`W`$ exceeds $`c+\eta`$. Then
-   ```math
-   H(X_J\mid W,X_S)\ge\delta s .                          \tag{1}
-   ```
+```math
+H(X_J\mid W,X_S)\ge\delta s .\qquad\text{(1)}
+```
    This is entropy still present after giving the entire pattern
    on $`S`$.
 2. Starting from $`W`$, query points outside $`S`$ in any adaptive
@@ -37,9 +37,9 @@ hold eventually.
    may always query a remaining point above this bound until none
    exists. Let $`T`$ record the queried points and their answers.
    Then
-   ```math
-   I(T;X_{S\setminus R}\mid W)\ge\delta s .              \tag{2}
-   ```
+```math
+I(T;X_{S\setminus R}\mid W)\ge\delta s .\qquad\text{(2)}
+```
    Thus the answers predict a linear amount of information about
    the *unseen* part of the pattern. The query rule may be any
    deterministic function of the data so far.
@@ -72,7 +72,7 @@ on integers $`t\ge2`$, with $`m=\sum_t t\beta_t\le1/c`$. Define
 Indeed $`1/2\le rq<rq+(1-r)q^2<q`$. For every $`\xi>0`$ we have
 ```math
 gs+C\le B+(m-1)I+\Delta+b\sqrt{s\Delta/2}
-        +(1+1/\xi)D+(m+1)\frac{\eta+\xi}{c+\eta+\xi}L .     \tag{3}
+        +(1+1/\xi)D+(m+1)\frac{\eta+\xi}{c+\eta+\xi}L .\qquad\text{(3)}
 ```
 For (1) take no queries, so $`I=0`$. For (2) the stopping criterion
 gives $`B=0`$. Taking $`\eta,\xi`$ small fixed and then $`\delta`$ small
@@ -92,7 +92,7 @@ In particular $`(Y_t)_R=X_R`$. We show
  \le B+(m-1)I
      +(1+1/\xi)D+(m+1)\frac{\eta+\xi}{c+\eta+\xi}L .
  \end{aligned}
-\tag{4}
+\qquad\text{(4)}
 ```
 Apply the universal inequality **separately** for each realization
 of $`(W,T)`$. First sample the remaining pattern on $`S`$ and the

@@ -96,7 +96,7 @@ C&\{i_0,u_0,v_0\}\\
 D&\{i_1,u_0,v_0\}\\
 E&\{i_0,u_1,v_1\}\\
 F&\{i_1,u_1,v_1\}.
-\end{array}                                                   \tag{1}
+\end{array}\qquad\text{(1)}
 ```
 
 Call this graph $`G_{\rm paired}`$. Its eleven squares consist of
@@ -157,7 +157,7 @@ X&U\cup\{v_0\}\\
 Y&\{u_0\}\cup V\\
 T_0&\{i_0,u_0,v_1\}\\
 T_1&\{i_1,u_1,v_0\}.
-\end{array}                                                   \tag{2}
+\end{array}\qquad\text{(2)}
 ```
 
 These are the twelve-activation source graph under

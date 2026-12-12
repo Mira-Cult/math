@@ -23,7 +23,7 @@ Consider the following condition on the list.
 
 ```math
 \text{For every eligible }i\lt k\text{ and }i\lt j\lt k,\qquad
-          S_i\subseteq S_j\quad\text{or}\quad S_k\subseteq S_j.       \tag{*}
+          S_i\subseteq S_j\quad\text{or}\quad S_k\subseteq S_j.\qquad\text{(*)}
 ```
 
 

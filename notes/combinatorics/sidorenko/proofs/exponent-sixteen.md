@@ -15,7 +15,7 @@ t(C_4,G)^{11/2}
  \qquad
  \|G^{15/16}\|_{L^{16/11}(\nu)\to L^{16/5}(\mu)}^{16}
    \le t(H,G).
- \tag{1}
+\qquad\text{(1)}
 ```
 
 The power of the operator kernel is pointwise. For $`0\le G\le1`$
@@ -106,7 +106,7 @@ Hence all edges of $`H`$ have law $`\pi`$, at total cost
 
 ```math
 K_1=2F'-J+2(z-s+w).
- \tag{2}
+\qquad\text{(2)}
 ```
 
 **Second construction.** Start with $`(0,2,5,6,7)`$ distributed
@@ -140,7 +140,7 @@ have law $`\pi`$, at cost
 
 ```math
 K_2=2(T-\gamma)+2F-J-2u+2w.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 **Averaging.** Since conditioning increases conditional relative
@@ -164,7 +164,7 @@ As $`m\ge2a`$, the better of the two constructions has cost
    &= F+F'-J+z+T-\gamma-s-u+2w\\
    &\le 3T-s-u\le \tfrac{11}2R-6r.
  \end{aligned}
- \tag{4}
+\qquad\text{(4)}
 ```
 
 ## Densities
@@ -175,7 +175,7 @@ gives
 
 ```math
 \log t(H,L)\ge15j-K\ge15j-\tfrac{11}2R+6r .
- \tag{5}
+\qquad\text{(5)}
 ```
 
 Taking the square law with density
@@ -209,7 +209,7 @@ $`\mathbb E_\pi\log(h(X)h(Y))\le (22/16)a`$, so
 
 ```math
 16\log Z_0\le15j+22a-16r\le\log t(H,L).
- \tag{6}
+\qquad\text{(6)}
 ```
 
 For a finite positive rectangular kernel $`G`$ take the reference law

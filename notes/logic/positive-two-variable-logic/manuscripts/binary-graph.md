@@ -76,7 +76,7 @@ of the lower ones into the upper ones, with
 
 ```math
 1+d_i=\sum_{h=j_i}^{j_{i+1}-1}(1+d'_h)
-                             \quad(1\le i\lt m).                 \tag{1}
+                             \quad(1\le i\lt m).\qquad\text{(1)}
 ```
 
 Primes denote the upper gaps and sums use absorbing infinity.

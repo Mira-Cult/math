@@ -16,7 +16,7 @@ nonempty union and $`X`$ any probability law on $`\mathcal F`$. Suppose every el
 of the union belongs to $`X`$ with probability at most $`r`$, where $`0<r\le 1/10`$.
 Then
 ```math
-H(X)\le \frac{h(r)}C\log|\mathcal F|. \tag{1}
+H(X)\le \frac{h(r)}C\log|\mathcal F|.\qquad\text{(1)}
 ```
 Equality holds precisely when $`\mathcal F`$ consists of all unions of disjoint
 nonempty blocks and $`X`$ includes those blocks independently with probability $`r`$.
@@ -40,7 +40,7 @@ As $`0\le e\le h(q)`$, there is a unique $`v\in[0,d]`$ with $`e=qA(v)`$. Set $`z
 We will construct a union $`U`$ of dependent samples of $`X`$ for which the
 conditional entropy contribution at this coordinate is at least
 ```math
-\frac C{h(q)}e=C\frac{A(v)}{A(d)} . \tag{2}
+\frac C{h(q)}e=C\frac{A(v)}{A(d)} .\qquad\text{(2)}
 ```
 It will be strictly larger for $`0<v<d`$, uniformly on closed subintervals of
 $`(0,d)`$ with $`q`$ fixed. We may condition each union bit on all preceding bits of
@@ -66,7 +66,7 @@ We use the independent product estimate of [YZ26](../references.md), Lemma 3.4,
 p. 6, attributed there to Pebody. In the form needed here, if $`Z`$ is the product
 of $`l`$ independent copies of $`x`$ independent of $`M\in[0,1]`$, then
 ```math
-\mathbb E h(MZ)\ge(q/z)^l\mathbb E h(z^l M). \tag{3}
+\mathbb E h(MZ)\ge(q/z)^l\mathbb E h(z^l M).\qquad\text{(3)}
 ```
 To see this, tilt the law of each $`x`$ by the density $`x/q`$, and write $`b=-\log x`$
 under the tilted law. Thus $`\mathbb E A(b)=A(v)`$ under this law. For fixed $`M>0`$,
@@ -98,7 +98,7 @@ Choose $`\eta\in[0,1]`$ so that $`z^{k-1}M(z,z)=1/2`$. This is possible since
 $`z^k\ge q^k\ge1/2`$. Write $`D(a\Vert b)`$ for binary relative entropy and
 $`L_b=-\log(1-b)`$. The normalized divergence estimate proved below gives
 ```math
-C-h(z^{k-1}M)\le \frac C{L_z}\big[D(x\Vert z)+D(y\Vert z)\big]. \tag{4}
+C-h(z^{k-1}M)\le \frac C{L_z}\big[D(x\Vert z)+D(y\Vert z)\big].\qquad\text{(4)}
 ```
 Indeed $`M/M(z,z)`$ is a convex combination of $`(x/z)(y/z)`$ and $`\min(x/z,y/z)`$, so
 (4) follows by convexity from that estimate and its one-variable case.
@@ -131,7 +131,7 @@ conditional law gives
 ```
 We claim that
 ```math
-\mathbb E\big[w^2 A((k-1)v+2b)\big]\ge R A(v). \tag{5}
+\mathbb E\big[w^2 A((k-1)v+2b)\big]\ge R A(v).\qquad\text{(5)}
 ```
 This implies (2) with strict inequality for $`v>0`$. Indeed
 $`u\mapsto C e^{(k+1)u}/A(u)`$ decreases strictly on $`[b_0,d]`$, as its logarithmic
@@ -157,7 +157,7 @@ $`b_0`$ and
 The checker verifies $`\beta>0`$, $`0<\gamma<R`$ and
 ```math
 w^2 A((k-1)v+2b)-w[\beta+\gamma A(b)]
-       +\beta-(R-\gamma)T(v)\ge0                                  \tag{6}
+       +\beta-(R-\gamma)T(v)\ge0\qquad\text{(6)}
 ```
 at both endpoints of each interval for every $`b\ge0`$ and $`0\le w\le(10/9)e^{-b}`$.
 Concavity in $`v`$ yields (6) throughout. Taking expectations and using $`T\ge A`$
@@ -244,7 +244,7 @@ Conditioning on all pasts and the refinements, then applying (3) to the extra
 samples, reduces (2) to
 ```math
 \mathbb E F(s;x_1,x_2,x_3)\ge
- G:=\frac{Cs A(v)}{q^l A(d)}.                                    \tag{7}
+ G:=\frac{Cs A(v)}{q^l A(d)}.\qquad\text{(7)}
 ```
 
 ### Very small $`v`$
@@ -297,7 +297,7 @@ values it verifies
 F(s;x_1,x_2,x_3)\ge P_a(x_1,x_2,x_3)
  :=a_0+a_1\sum_i x_i+a_2\sum_i h_i+\\
  a_3\sum_{i\lt j}x_ix_j+a_4\sum_{i\ne j}x_i h_j+a_5\sum_{i\lt j}h_i h_j .
-\end{gathered} \tag{8}
+\end{gathered}\qquad\text{(8)}
 ```
 The forecast grids are justified below. Between consecutive values interpolate
 the coefficient vectors linearly in $`s=e^{-lv}`$. Then (8) continues to hold by
@@ -334,7 +334,7 @@ Set $`s_0=q^l`$ and $`s_1=q^{.85l}`$. The checker verifies
 ```math
 C-F(s_0;x_1,x_2,x_3)\le P_*,
  \qquad
- C-F(s_1;x_1,x_2,x_3)\le P_*+\epsilon .                         \tag{9}
+ C-F(s_1;x_1,x_2,x_3)\le P_*+\epsilon .\qquad\text{(9)}
 ```
 Interpolate using concavity of $`F`$ in $`s`$. Set $`\Delta=h(t)-e_2=\mathbb E D_i`$
 and $`\chi=(s-s_0)/(s_1-s_0)`$. Pairwise independence shows that (7) follows from
@@ -420,7 +420,7 @@ allowance in addition to the forecast interpolation errors, bisecting to at most
 It remains to prove (4). For $`0<p<1`$ put $`F_p(x)=D(px\Vert p)/L_p`$ on $`[0,1/p]`$. We show
 ```math
 F_{1/2}(xy)\le F_z(x)+F_z(y)
- \quad\text{for } .9\le z<1,\quad 0\le x,y\le1/z .              \tag{10}
+ \quad\text{for } .9\le z<1,\quad 0\le x,y\le1/z .\qquad\text{(10)}
 ```
 The case $`y=1`$ gives the one-variable estimate.
 

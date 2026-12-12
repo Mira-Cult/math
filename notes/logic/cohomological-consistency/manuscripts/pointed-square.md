@@ -18,7 +18,7 @@ where the minimum is over integers
 
 ```math
 t=\min\{ d(m-1)+pb+c:m\ge1,\ b,c\ge0,
-                 \quad m-c+v_p((m+b+c)!)\ge h+1\}.              \tag{1}
+                 \quad m-c+v_p((m+b+c)!)\ge h+1\}.\qquad\text{(1)}
 ```
 
 As before only ordinary local legality is needed for the upper
@@ -116,14 +116,14 @@ and any integer $`1\le V\le 2n`$, its pairing has valuation at
 least $`V`$ at external budget
 
 ```math
-n+\lambda V-D.                      \tag{2}
+n+\lambda V-D.\qquad\text{(2)}
 ```
 
 The following bounds will be used for $`l\ge p`$:
 
 ```math
 l\ge1+\lambda,\qquad
-            R_l\le Dl-\lambda v_p(l!).                          \tag{3}
+            R_l\le Dl-\lambda v_p(l!).\qquad\text{(3)}
 ```
 
 For $`D=d\le2p-1`$, the second bound follows since
@@ -163,7 +163,7 @@ $`2\le V\le n+1`$, the pairing has valuation at least $`V`$ at
 external budget
 
 ```math
-n+(p-1)V-(2p-1).                       \tag{4}
+n+(p-1)V-(2p-1).\qquad\text{(4)}
 ```
 
 It suffices to treat $`V=n+1`$, giving budget $`p(n-1)`$.

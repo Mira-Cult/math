@@ -28,7 +28,7 @@ current bits in pair $`r`$, and $`U_{st}=X^{1s}\cup X^{2t}`$. Put
 \begin{aligned}
  L&=\tfrac14\sum_{s,t=1}^2 H(U_{st,i}\mid U_{st,\lt i}),\\
  R&=4e+2H(M\mid X^{11},X^{12})-H(M\mid G)-H(S_1,S_2,M\mid F).
- \end{aligned} \tag{1}
+ \end{aligned}\qquad\text{(1)}
 ```
 These local quantities dominate the ones used in the resampling
 argument. Indeed conditioning on $`F`$ can only decrease each entropy
@@ -42,7 +42,7 @@ $`q`$ at every coordinate, and a distinguished coordinate with $`e>0`$,
 such that for every signal as above
 ```math
 L+\kappa R<(1+\kappa)e,\qquad H(G_i\mid G_{\lt i})< e.
- \tag{2}
+\qquad\text{(2)}
 ```
 Also, for each given channel on the indicated inputs there is such a law with both
 $`L<e`$ and $`R<e`$. In both assertions the only forecasts at $`i`$ are
@@ -127,7 +127,7 @@ the part with $`T=0`$ has mass $`\lambda^2(a-d)`$. It follows that
  2H(T\mid I)-H(T\mid I_1,I_2,E)-I(I_1;I_2\mid D,T)
  &\le \lambda^2 R_0(v,d),\\
  R_0(v,d)&=2p^2h(g)-(v-d)h\left(\frac{a-d}{v-d}\right)-C(d).
- \end{aligned} \tag{3}
+ \end{aligned}\qquad\text{(3)}
 ```
 
 The construction below realizes the following bounds as limits of
@@ -139,7 +139,7 @@ actual resampling experiments, uniformly over the channel. They are
  L&\le L_0(v,d)+o(1),\qquad
  L_0(v,d)=\left[\lambda^2(v-d)+\tfrac12\lambda p(1-\lambda p)\right]\log 2,\\
  H(G_i\mid G_{\lt i})&\le\lambda^2(p^2+b)\log 2 .
- \end{aligned} \tag{4}
+ \end{aligned}\qquad\text{(4)}
 ```
 The reason for the bound on $`L`$ is that a crossed history will
 identify whether its two selected arms are both active and whether
@@ -174,7 +174,7 @@ the following rational bounds.
  (u+p(1-p)/2)\log2<0.6064477,\qquad (p^2+b)\log2<0.605,\\
  2p^2h(g)<1.1744894,\qquad \Phi(d_0)>0.5680462,\qquad
  |\Phi'(d_0)|<0.0000841.
- \end{gathered} \tag{5}
+ \end{gathered}\qquad\text{(5)}
 ```
 For example these bounds follow by reducing each logarithm to
 $`[1,2]`$ by powers of two. At $`z`$ in this interval, $`w=(z-1)/(z+1)`$
@@ -279,7 +279,7 @@ $`Z^{(j)}_t`$ is $`c`$ when $`w=1`$. When $`w=0`$ its mean is given by
   & J=1 & J=0\\\hline
  j=1 & c & -1\\
  j=2 & -1 & c
- \end{array} \tag{6}
+ \end{array}\qquad\text{(6)}
 ```
 For the third vector take a private Bernoulli bit $`K`$ independent
 of everything generated so far with
@@ -305,7 +305,7 @@ inequality of (4).
 First analyze the experiment that conditions the two independent
 returns on
 ```math
-(D,T,M,\mathcal V,E). \tag{7}
+(D,T,M,\mathcal V,E).\qquad\text{(7)}
 ```
 For now retain the flag values in place of their codes. We check below
 that the codes and the extra bit $`E`$ in (7) change the relevant entropy
@@ -345,7 +345,7 @@ the omission probability in the crossed history as
 ```math
 q^2+(1-q^2)m^2
  \left[1+\frac{(cz-\delta)(cz'-\delta)}{1-\delta^2}\right].
- \tag{8}
+\qquad\text{(8)}
 ```
 The two original pairs have the same activity XOR, so $`\delta`$ is
 the same for both. The bits across the $`n`$ positions are independent

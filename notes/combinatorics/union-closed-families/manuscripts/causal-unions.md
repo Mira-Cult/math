@@ -9,7 +9,7 @@ entropy. If a random set $`X`$ belongs to a union-closed family
 $`\mathcal F`$ and has all inclusion probabilities at most $`r<1/2`$,
 one can try to couple several copies so their union $`U`$ satisfies
 ```math
-H(U)\ge H(X)/h(r).                                          \tag{1}
+H(U)\ge H(X)/h(r).\qquad\text{(1)}
 ```
 This would give $`H(X)\le h(r)\log|\mathcal F|`$, as in the
 [sharp sparse bound](sparse-tenth.md). We give an obstruction to
@@ -28,7 +28,7 @@ on the positions actually read.
 
 **Theorem.** Let $`0<r<1/2`$ satisfy
 ```math
-a:=\frac{\log(1/r)}{h(r)}<2.                               \tag{2}
+a:=\frac{\log(1/r)}{h(r)}<2.\qquad\text{(2)}
 ```
 There is $`\xi>0`$ and, for arbitrarily large $`N`$, a law $`X`$ on
 subsets of $`[N]`$ with every inclusion probability equal to $`r`$,
@@ -102,10 +102,10 @@ with the following properties.
    Uniformly in $`S`$, $`\mathbb E b_S(X\cap S)=o(1)`$, and the law of
    $`X\cap S`$ differs by $`o(1)`$ in total variation from the Bernoulli
    product law of mean $`r`$. For every $`D\subseteq x\subseteq S`$,
-   ```math
-   \Pr(Z\text{ is good},\ C_Z\cap D\ne\varnothing\mid X\cap S=x)
-   =(1-b_S(x))\left[1-(1-\delta/r)^{|D|}+o(1)\right].       \tag{3}
-   ```
+```math
+\Pr(Z\text{ is good},\ C_Z\cap D\ne\varnothing\mid X\cap S=x)
+=(1-b_S(x))\left[1-(1-\delta/r)^{|D|}+o(1)\right].\qquad\text{(3)}
+```
    The error is uniform over all these choices.
 
 4. Let $`P\subseteq[N]`$ be a random set of positions, chosen
@@ -163,7 +163,7 @@ Consequently
  \mathbb E[L_z(x)1_{z\text{ good}}1_{C_z\cap D\ne\varnothing}]
    &=1-(1-\delta/r)^{|D|}+o(1).
  \end{aligned}
-\tag{4}
+\qquad\text{(4)}
 ```
 Indeed the probability of a label failing the cutoff under this
 tilt is $`o(1)`$ uniformly by Chebyshev's inequality.
@@ -208,7 +208,7 @@ derivative $`\log(1/r)=a h(r)`$ there. Hence, for $`\delta`$
 sufficiently small and $`N`$ large,
 ```math
 N-(a+\epsilon)\delta N\le H(X)/h(r)
-    \le N-(a-2\epsilon)\delta N .                           \tag{5}
+    \le N-(a-2\epsilon)\delta N .\qquad\text{(5)}
 ```
 Here we used the bound on $`\eta`$ and the first label property.
 
@@ -253,12 +253,12 @@ First fix a nonadaptive order and any finite number $`n`$ of copies.
 Let $`S`$ consist of the first $`d`$ positions, let $`x_l`$ be the pattern of copy $`l`$
 there, and write $`y=\bigcup_l x_l`$. Suppose that
 ```math
-H(U)\ge N-(a+2\epsilon)\delta N.                            \tag{6}
+H(U)\ge N-(a+2\epsilon)\delta N.\qquad\text{(6)}
 ```
 Fix $`r<b_0<b<1/2`$. With probability at least $`1-\epsilon-o(1)`$
 the joint history satisfies
 ```math
-|y|\ge bd,\qquad |x_1|\le b_0d .                           \tag{7}
+|y|\ge bd,\qquad |x_1|\le b_0d .\qquad\text{(7)}
 ```
 Indeed the second assertion holds with probability $`1-o(1)`$ by
 the third label property. For the first, there are at most
@@ -291,7 +291,7 @@ Off (7) retain no labels. We claim that, conditionally on each
 history satisfying (7),
 ```math
 \mathbb E[F(J)\mid\text{history}]
- \ge 2\delta-\delta^2-\delta b_S(x_1)-o(1).                 \tag{8}
+ \ge 2\delta-\delta^2-\delta b_S(x_1)-o(1).\qquad\text{(8)}
 ```
 All errors are uniform in the number of copies and the order.
 

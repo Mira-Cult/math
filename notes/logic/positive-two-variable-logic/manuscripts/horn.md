@@ -21,7 +21,7 @@ $`K_1,\ldots,K_s`$, it is decidable whether there are simultaneous
 definitions in $`\mathcal C_r`$ satisfying any finite list of rules
 
 ```math
-E\cap\bigcap_{i\in I}K_i\subseteq K_j .            \tag{1}
+E\cap\bigcap_{i\in I}K_i\subseteq K_j .\qquad\text{(1)}
 ```
 
 Each $`E`$ is a given regular language, $`I\subseteq\{1,\ldots,s\}`$
@@ -96,7 +96,7 @@ Then
 
 ```math
 \sqsubseteq_{k(q)}\ \subseteq\ R_q\
-                            \subseteq\ \sqsubseteq_q              \tag{2}
+                            \subseteq\ \sqsubseteq_q\qquad\text{(2)}
 ```
 
 for some $`k(q)\ge1`$. The right inclusion follows from ordinary

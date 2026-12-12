@@ -184,7 +184,7 @@ Then $`\ell(1)=1`$ and
 
 ```math
 \ell\big((\sum_i X_i)P'\big)=\ell(P')
-       \qquad(\deg P'\le k-1),                                  \tag{1}
+       \qquad(\deg P'\le k-1),\qquad\text{(1)}
 ```
 
 since a square-free monomial on $`S`$ with $`|S|<k`$ has $`k-|S|`$
@@ -206,7 +206,7 @@ each are scalar multiples of $`X_i`$ and their product is zero. Thus
 the rule respects all test relations. It gives
 
 ```math
-\Phi\big((\sum_a e_{ija})P'\big)=X_i\Phi(P')                    \tag{2}
+\Phi\big((\sum_a e_{ija})P'\big)=X_i\Phi(P')\qquad\text{(2)}
 ```
 
 when $`P'`$ uses at most $`k-1`$ distinct free settings of that replica.
@@ -239,7 +239,7 @@ We check the row and column sum identities needed for these tables.
 With a product of at most $`k-1`$ other outcome indicators as tester,
 
 ```math
-\sum_s z_{rs}=a_r,\qquad \sum_r z_{rs}=a_s                      \tag{3}
+\sum_s z_{rs}=a_r,\qquad \sum_r z_{rs}=a_s\qquad\text{(3)}
 ```
 
 hold under evaluation. For a matching with an accompanying probe one
@@ -413,7 +413,7 @@ $`L_{\sum_{i\in S}e_i}(\sum_{i\in S}e_i)`$ gives
 
 ```math
 \sum_{i=1}^p F(e_1,\dots,\widehat e_i,\dots,e_p,e_i)
-      =\prod_{i=1}^p \mu(e_i).                                    \tag{4}
+      =\prod_{i=1}^p \mu(e_i).\qquad\text{(4)}
 ```
 
 For the left side use linearity in the distinguished argument, then

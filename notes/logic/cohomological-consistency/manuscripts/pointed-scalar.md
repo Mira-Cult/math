@@ -15,7 +15,7 @@ $`r+t`$, where
 t=\begin{cases}
  \min\{d(m-1)+b:m\ge1,\ b\ge0,\ m+v_p((m+b)!)\ge h+1\},&d\lt p,\\
  (p-1)h,&d=p .
- \end{cases}                                                     \tag{1}
+ \end{cases}\qquad\text{(1)}
 ```
 
 The minimum ranges over integers. The upper bound uses just the
@@ -485,7 +485,7 @@ $`m`$, $`b`$ now summed over copies, the same bound holds since the
 multinomial coefficient is integral. In particular, if
 
 ```math
-E\le d+t-1,                     \tag{2}
+E\le d+t-1,\qquad\text{(2)}
 ```
 
 then every weight has valuation at least $`-h`$. For $`d<p`$ and

@@ -59,7 +59,7 @@ A call asks for $`h`$ additional steps, with
 ```math
  t+h\le k,\qquad p+j\le d,\qquad j=\lceil\log_2(h+1)\rceil,
  \qquad |S|\ge R L^j (2/\tau)^{r_P+r_Q+2j}.
- \tag{1}
+\qquad\text{(1)}
 ```
 Here $`r_P,r_Q`$ are the ranks on $`S`$ of the two row matroids defined
 below. Initially each is one, so $`|S|\ge E`$ suffices for $`h=k-t`$.
@@ -69,7 +69,7 @@ and $`h`$ additional row and column choices, using only rows of $`S`$, with
 expected total charge at most
 ```math
  \rho^h(e+2h\zeta).
- \tag{2}
+\qquad\text{(2)}
 ```
 These choices are independent of $`T`$. We require (2) to be at most
 $`1/4`$. This holds initially since $`(1+1/k)^k<3`$ and remains true in
@@ -105,7 +105,7 @@ Consequently $`N'_P`$ is obtained from $`N_P`$ by more contractions and
 deletions retaining $`U`$. The nullity $`|U|-r_{N_P}(U)`$ cannot decrease
 under those operations or upon enlarging $`U`$ to $`U'`$. Hence
 ```math
- r'_P\le r_P+p'-p,\qquad r'_Q\le r_Q+p'-p. \tag{3}
+ r'_P\le r_P+p'-p,\qquad r'_Q\le r_Q+p'-p.\qquad\text{(3)}
 ```
 In particular a call retaining the same pending groups cannot increase
 either rank, even if many more columns have been fixed.

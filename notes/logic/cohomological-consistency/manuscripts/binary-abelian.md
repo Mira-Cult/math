@@ -57,7 +57,7 @@ $`e>s`$. Its quotient is $`C_{p^e}\oplus B`$ with $`p^sB=0`$. The cyclic equatio
 this edge has the form
 
 ```math
-u_j=\alpha u_i+c+p^{e-s}g(h_i,h_j)\pmod{p^e},                \tag{1}
+u_j=\alpha u_i+c+p^{e-s}g(h_i,h_j)\pmod{p^e},\qquad\text{(1)}
 ```
 
 where $`t_i,t_j\ge e`$, $`\alpha`$ is a unit, and $`g`$ is a homomorphism into
@@ -87,7 +87,7 @@ width two and applies also for $`s=0`$.
 Consequently with $`x_i=v_i\bmod p^s`$ all high equations have become
 
 ```math
-v_j-v_i=p^{e-s}d_{ij}(x_i,h_i,h_j)\pmod{p^e},              \tag{2}
+v_j-v_i=p^{e-s}d_{ij}(x_i,h_i,h_j)\pmod{p^e},\qquad\text{(2)}
 ```
 
 where $`d_{ij}`$ is affine into $`C_{p^s}`$. Reverse traversal negates its value.
@@ -106,7 +106,7 @@ each high edge impose the relaxed affine equations in $`C_{p^s}`$
 
 ```math
 r_{j,l}-r_{i,l}=p^{e-l}d_{ij}(x_i,h_i,h_j)
- \qquad(s\le l\le e).                                      \tag{3}
+ \qquad(s\le l\le e).\qquad\text{(3)}
 ```
 
 These hold on every legal pair by (2), since the residues agree below

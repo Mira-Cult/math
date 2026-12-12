@@ -43,7 +43,7 @@ number of rows. Unions from any such families lie in the family
 prescribed by the OR of their patterns. Thus if patterns are chosen
 with law $`Q`$ on this support, the universal law implies
 ```math
-\sum_z (Q_z-\overline Q_z)\log P_z\le0                     \tag{1}
+\sum_z (Q_z-\overline Q_z)\log P_z\le0\qquad\text{(1)}
 ```
 whenever all mean frequencies in these random families are at most
 $`c`$. The notation $`\overline Q`$ uses the same operation as for $`P`$.
@@ -53,12 +53,12 @@ always be omitted since the support is closed under OR.
 
 In fact
 ```math
-d>\max(b,f).                                              \tag{2}
+d>\max(b,f).\qquad\text{(2)}
 ```
 To prove this, the left side of (1) at $`P`$ is
 ```math
 K(a)\log(a/d)+[K(a+b)-K(a)]\log(b/d)
-                  +[K(a+f)-K(a)]\log(f/d).                 \tag{3}
+                  +[K(a+f)-K(a)]\log(f/d).\qquad\text{(3)}
 ```
 For $`q=a+b\le.6`$, put $`u_t=(q^t-a^t)/b`$ if $`b>0`$. The derivatives
 $`t x^{t-1}`$ decrease with $`t\ge2`$ on $`[0,.6]`$, so $`u_t\le u_2=q+a`$.
@@ -96,7 +96,7 @@ $`1-2a-b\le 1-d`$, with the analogous bound for $`f`$.
 Write $`x=Q_{00}`$ and let $`y`$ be either $`Q_{10}`$ or $`Q_{01}`$. We
 claim
 ```math
-K(x+y)\le K(x).                                           \tag{4}
+K(x+y)\le K(x).\qquad\text{(4)}
 ```
 First $`x-Q_{10}\ge a-b+.4d>.1`$, since
 ```math
@@ -131,7 +131,7 @@ strictly positive by (2), (4) and $`0<x<1`$. Hence some remaining
 point has conditional frequencies $`z_s`$ at the four patterns $`s`$
 satisfying, in vector notation,
 ```math
-Q\cdot z>c,\qquad .2\lt p=P\cdot z\le r,\qquad P_2\cdot z\lt p. \tag{5}
+Q\cdot z>c,\qquad .2\lt p=P\cdot z\le r,\qquad P_2\cdot z\lt p.\qquad\text{(5)}
 ```
 Here $`p>.2`$ uses $`Q_s\le2P_s`$. Values on null patterns are immaterial.
 
@@ -143,7 +143,7 @@ To make use of the last inequality in (5), define
 ```
 We claim that $`Y`$ is a probability vector and
 ```math
-D_{\rm KL}(\overline P\Vert Y)<.0235(b+f).                     \tag{6}
+D_{\rm KL}(\overline P\Vert Y)<.0235(b+f).\qquad\text{(6)}
 ```
 For $`0<v<1`$,
 ```math
@@ -192,7 +192,7 @@ are independent copies of $`Z\in[0,1]`$ with mean $`q`$ and $`t\ge2`$ is
 an integer, then
 ```math
 \mathbb E h(Z_1\cdots Z_t)-\mathbb E h(Z)
- \ \ge\ \min\{0,h(q^t)-h(q)\}. \tag{*}
+ \ \ge\ \min\{0,h(q^t)-h(q)\}.\qquad\text{(*)}
 ```
 Both alternatives are sharp by taking $`Z`$ supported on $`\{0,1\}`$
 or taking $`Z`$ constant.

@@ -17,12 +17,12 @@ copies. Let $`\beta`$ be the distribution in the
 **Theorem.** Fix $`0<\gamma\le1`$ and any positive integer $`t`$ such
 that $`\sum_{j\ge t}\beta_j>0`$. For all $`S\subseteq V`$ satisfying
 ```math
-\log |\{x\setminus S:x\in F\}|\le(1-\gamma)L,              \tag{1}
+\log |\{x\setminus S:x\in F\}|\le(1-\gamma)L,\qquad\text{(1)}
 ```
 and all nonempty $`\mathcal Y\subseteq 2^S`$ with $`\log|\mathcal Y|=o(L)`$,
 we have
 ```math
-\Pr\big(\min_{y\in\mathcal Y}|(G_t\cap S)\mathbin\triangle y|\le o(L)\big)=o(1).   \tag{2}
+\Pr\big(\min_{y\in\mathcal Y}|(G_t\cap S)\mathbin\triangle y|\le o(L)\big)=o(1).\qquad\text{(2)}
 ```
 This means any nonnegative sequence of radii sublinear in $`L`$
 is allowed. In particular the theorem applies to two copies, where
@@ -56,7 +56,7 @@ $`KL`$ labels for a constant $`K=K(c,t,\alpha,\epsilon)`$ such that
 ```math
 \sigma^{\otimes t}(E)\ge\alpha/2,\qquad
  H_\sigma(X_J)\ge(1-\epsilon)L,\qquad
- \max_{i\in J}\Pr_\sigma(i\in X)\le c+\epsilon.              \tag{3}
+ \max_{i\in J}\Pr_\sigma(i\in X)\le c+\epsilon.\qquad\text{(3)}
 ```
 
 Indeed consider a single refinement in
@@ -126,7 +126,7 @@ with the following property. In all but $`\eta`$ total mass of cells
 $`R`$ of the product partition $`C^t`$, write $`\Pr_R`$ for the
 conditional product law on $`R`$ and $`d_R=\Pr_R(E)`$. Then
 ```math
-|\Pr_R(E\cap Q)-d_R\Pr_R(Q)|\le\eta                       \tag{4}
+|\Pr_R(E\cap Q)-d_R\Pr_R(Q)|\le\eta\qquad\text{(4)}
 ```
 for every rectangle $`Q\subseteq R`$, that is, every product of
 subsets of the respective cells. We omit null cells.
@@ -198,7 +198,7 @@ support. We need not impose the cell membership or the tests for
 $`E`$ on this family. For fixed $`\theta,\eta,k`$ there are boundedly
 many good cells, so uniformly in the parameters,
 ```math
-H(Z)\le KL h(\theta)+o(L).                                \tag{5}
+H(Z)\le KL h(\theta)+o(L).\qquad\text{(5)}
 ```
 For a tuple of symbols call a bit determined if the indicated
 bits alone determine that union bit on the product of their families
@@ -208,7 +208,7 @@ bounds above, averaging over the parameters, the mean number of
 undetermined bits on $`W`$ conditional on a good product cell is
 at most
 ```math
-KL\big[\theta+t(\eta/b+(1-b)^k)\big].                     \tag{6}
+KL\big[\theta+t(\eta/b+(1-b)^k)\big].\qquad\text{(6)}
 ```
 Fix parameters attaining this bound averaged over all good cells
 with their conditional weights. This uses only a finite random

@@ -27,7 +27,7 @@ generator indices, with edges $`E_p=\{i:p\in A_i\}`$. If the conclusion fails
 then there is an antitone random admissible set $`S`$, a union of edges,
 with
 ```math
-\Pr(e\subseteq S)>1/2\quad\text{for every edge }e. \tag{1}
+\Pr(e\subseteq S)>1/2\quad\text{for every edge }e.\qquad\text{(1)}
 ```
 Use $`M=10^{33}`$ reference points at each vertex, $`\theta=5\cdot10^{-7}`$
 as the sampling rate, and eligibility coins of parameter
@@ -45,7 +45,7 @@ deletion of $`i\in X`$, $`f_i`$ for the mean conditional entropy lost by
 projection of $`Y`$ under deletion, and $`F_i=f_i+16u_i`$. As there,
 ```math
 m_i>(1-\theta)/2,\qquad 2m_i-\Pr(i\in A)>\ell_i,\qquad
- F_i>1.44\ell_i,\qquad \sum_i u_i\le 2.6\cdot10^{-6}\sum_i\ell_i. \tag{2}
+ F_i>1.44\ell_i,\qquad \sum_i u_i\le 2.6\cdot10^{-6}\sum_i\ell_i.\qquad\text{(2)}
 ```
 For the last bound, a vertex blocking deletion can block at most five
 others and has conditional probability at most
@@ -60,7 +60,7 @@ five-occurrence proof, the indicators recover $`Y`$ and those avoiding $`i`$
 are determined by the projection after deleting $`i\in x`$. Consequently
 ```math
 f_i(W,x)\le \sum_{e\ni i}v_e,\qquad
- \sum_i f_i(W,x)\le 5 H(Y). \tag{3}
+ \sum_i f_i(W,x)\le 5 H(Y).\qquad\text{(3)}
 ```
 
 ## 2. Splitting entropy along the edge order
@@ -69,7 +69,7 @@ We split each $`v_e`$ into nonnegative amounts $`z_{ec}`$ supported on
 $`c\in e\cap L`$ so that **every suffix** $`D`$ of the edge order satisfies
 ```math
 \sum_{e\in D,\,c\in T}z_{ec}
- \le H(Y_T\mid U_{\text{before }D}) \qquad(T\subseteq L). \tag{4}
+ \le H(Y_T\mid U_{\text{before }D}) \qquad(T\subseteq L).\qquad\text{(4)}
 ```
 Work backwards from the empty suffix. When prepending $`e`$, the conditional
 entropy capacities increase. For each $`T`$ containing $`e\cap L`$ the
@@ -97,7 +97,7 @@ We may choose $`h`$ and random tie resolutions so that
 ```math
 h_c=\mathbb E \widetilde h_c,\qquad
  \widetilde h_c=\sum_{e\ni c}\gamma_{ec} z_{ec} \quad(c\in L),
- \qquad \widetilde h_c=0 \quad(c\notin L). \tag{5}
+ \qquad \widetilde h_c=0 \quad(c\notin L).\qquad\text{(5)}
 ```
 Expectations include $`W,X`$ and the choice of order.
 
@@ -149,7 +149,7 @@ We have the stronger estimate
 \sum_{i\in J}d_i\widetilde h_i
  \le \mathcal B_J(d)-\alpha H(U_e),\qquad
  \alpha=\min_{i\in J} d_i\left(1-\max(1/4,\tau_e/(1-s_i))\right).
- \tag{6}
+\qquad\text{(6)}
 ```
 Take $`\alpha=0`$ if $`J`$ is empty. Otherwise all amounts $`z_{fi}`$ with
 $`i\in J`$ charged up to and including $`e`$ have multiplier
@@ -200,7 +200,7 @@ P(n)=\sum_{i=1}^k\frac{D\cdot.501\,w}
 Then
 ```math
 \mathbb E_n\sum_{i\in I}(a_i F_i-d_i h_i)
- \le\mathbb E_n P(n)+.0004\,1_{k=6}. \tag{7}
+ \le\mathbb E_n P(n)+.0004\,1_{k=6}.\qquad\text{(7)}
 ```
 For $`k=5`$ this is the rounding estimate (10) of the five-occurrence proof.
 For $`k=6`$ write
@@ -241,13 +241,13 @@ Finally put $`C_J=C+\Delta-l\alpha'`$. Then
 ```math
 \mathbb E_n\left[\sum_{i\in I}d_i h_i+\Pr(I\subseteq S)\right]
  \le \mathbb E_{n,W,X}\left[\sum_{i\in J}d_i+C_J1_{Q=H}\right]
-      +1_{k=6}\,\tfrac34 D w^2. \tag{8}
+      +1_{k=6}\,\tfrac34 D w^2.\qquad\text{(8)}
 ```
 
 For $`k=5`$ use directly (12) of the five-occurrence proof. For $`k=6`$,
 fix $`W,x`$ and a sorted order. We first claim
 ```math
-\mathbb E_n\alpha(q)\le\alpha(p)+\tfrac34 D w^2. \tag{9}
+\mathbb E_n\alpha(q)\le\alpha(p)+\tfrac34 D w^2.\qquad\text{(9)}
 ```
 If $`J\ne\varnothing`$ choose a minimizing coordinate $`j`$ for $`\alpha(p)`$.
 If the $`1/4`$ branch attains the maximum there, use that branch at $`q`$
@@ -298,7 +298,7 @@ and $`\alpha'`$ as in §5 with
 ```math
 R_Q+\frac{1+\sum_{i\in I}c_i}{2}
  -\sum_{i\in J}d_i-\sum_{i\in Q}c_i-C_J1_{Q=H}
- \ge .00002 + P(n) + 1_{k=6}(.0004+\tfrac34 D w^2). \tag{10}
+ \ge .00002 + P(n) + 1_{k=6}(.0004+\tfrac34 D w^2).\qquad\text{(10)}
 ```
 Combine (8) and (10) and average to get
 ```math

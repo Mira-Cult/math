@@ -22,7 +22,7 @@ H(X)=L-o(L),\qquad \max_i\Pr(i\in X)\le c+o(1).
 The next two conclusions still hold when the maximum marginal condition is relaxed to
 ```math
 \sum_{i:\Pr(i\in X)>c+\delta} H(X_i\mid X_{\lt i})=o(L)
- \quad\text{for every fixed }\delta>0                                \tag{1}
+ \quad\text{for every fixed }\delta>0\qquad\text{(1)}
 ```
 in a fixed order of the ground set, allowed to vary with $`\mathcal F`$. Here $`X_i`$
 denotes the membership bit. In particular any fixed number of exceptional labels
@@ -37,7 +37,7 @@ Z_i=\Pr(X_i=0\mid X_j,\ j\text{ earlier in }S),\qquad
 ```
 Then
 ```math
-\frac u4 H(X_S)\le 15\sum_{i\in S} d_i+o(L).                      \tag{2}
+\frac u4 H(X_S)\le 15\sum_{i\in S} d_i+o(L).\qquad\text{(2)}
 ```
 Consequently $`S`$ has a subset $`A`$ of at most $`O_c(L)`$ labels with
 $`H(X_A)\ge b_c H(X_S)-o(L)`$ for a constant $`b_c>0`$. No bound on the cardinality
@@ -49,12 +49,12 @@ B(x\cup y)=B(x)\cup B(y),\qquad \Pr(i\in B(X))\le p\quad(i\in I).
 ```
 Suppose a record $`R(x)\subseteq I\setminus B(x)`$ satisfies
 ```math
-R(x)\setminus B(y)\subseteq R(x\cup y)\qquad(x,y\in\mathcal F).     \tag{3}
+R(x)\setminus B(y)\subseteq R(x\cup y)\qquad(x,y\in\mathcal F).\qquad\text{(3)}
 ```
 Require either $`|R(x)|\le C L`$ for every $`x`$ and some fixed $`C`$, or
 $`R(x\cup y)\subseteq R(x)\cup R(y)`$ for every $`x,y`$. Then
 ```math
-\mathbb E|R(X)|=o(L)\quad\Longrightarrow\quad H(R(X))=o(L).        \tag{4}
+\mathbb E|R(X)|=o(L)\quad\Longrightarrow\quad H(R(X))=o(L).\qquad\text{(4)}
 ```
 For example, with $`I`$ a list of pairs $`(J_i,K_i)`$ of subsets of the ground, take
 $`B(x)=\{i:x\cap K_i\ne\varnothing\}`$ and
@@ -67,7 +67,7 @@ size restriction on $`I`$ or the largest possible number of failures.
 Let $`\beta`$ be the probability distribution from the universal theorem. We need
 only the first five masses, since
 ```math
-\sum_{t=2}^6\beta_t t q^{t-1}\ge 1+u/4.                             \tag{5}
+\sum_{t=2}^6\beta_t t q^{t-1}\ge 1+u/4.\qquad\text{(5)}
 ```
 Indeed $`t q^{t-1}\ge 2q-(t-2)/4`$ for $`2\le t\le6`$. For $`3\le t\le5`$ the
 difference increases with $`q\ge1/2`$ and is nonnegative at $`1/2`$. For $`t=6`$ use
@@ -100,7 +100,7 @@ Q_t=\left(\bigcup_{j=1}^t r(X_j)\right)\setminus
 ```
 Within this construction subscripts on $`X`$ index independent rows. We claim
 ```math
-\sum_{t=2}^6 \beta_t H(Q_t)\le H(r(X))+o(L).                         \tag{6}
+\sum_{t=2}^6 \beta_t H(Q_t)\le H(r(X))+o(L).\qquad\text{(6)}
 ```
 
 Sample $`k`$ independent rows, with $`k`$ large and fixed for now. Write $`r_j=r(X_j)`$
@@ -116,7 +116,7 @@ contains the support of $`\rho_j`$.
 For each $`j`$ we have
 ```math
 L-\mathbb E H(\rho_j)\le H(r(X))+o(L),\qquad
- \mathbb E[\log |A_j|-H(\rho_j)]=o(L).                               \tag{7}
+ \mathbb E[\log |A_j|-H(\rho_j)]=o(L).\qquad\text{(7)}
 ```
 Fix the records of the other rows. The record and extra bits of row $`j`$ partition
 the $`j`$th row space into cells of probabilities $`w_{z,b}`$, with $`z`$ the record
@@ -140,7 +140,7 @@ k^{-1}\sum_{j=1}^k\Pr_{\rho_j}(i\in X)>c+2\delta.
 ```
 Denote the projection by $`\pi`$. For each $`j`$,
 ```math
-\mathbb E[H(\rho_j)-H(\pi\rho_j)]\le e^{-k\delta^2/2}L+o(L).        \tag{8}
+\mathbb E[H(\rho_j)-H(\pi\rho_j)]\le e^{-k\delta^2/2}L+o(L).\qquad\text{(8)}
 ```
 Indeed, for a label of original marginal at most $`c+\delta`$, even conditional on
 the entire $`X_j`$ the probability of erasure is at most $`e^{-k\delta^2/2}`$.
@@ -180,7 +180,7 @@ the singleton family $`\{\varnothing\}`$ with probability $`3\delta/(c+3\delta)`
 This gives a random family $`D`$ with all mean frequencies at most $`c`$ conditional
 on $`W`$ and
 ```math
-L-\mathbb E\log|D|\le H(r(X))+o(L).                                 \tag{9}
+L-\mathbb E\log|D|\le H(r(X))+o(L).\qquad\text{(9)}
 ```
 
 ### Restrictions on the possible outputs
@@ -288,7 +288,7 @@ implication indices at each OR site.
 Put $`s=1/\sqrt{\log K}`$. For some set of record sites $`S`$,
 ```math
 \sum_{i\in S}\Pr(R_i\ne0)\le3CsL,\qquad
- \sum_i H(R_i\mid R_S)\le 3L/s.                                      \tag{10}
+ \sum_i H(R_i\mid R_S)\le 3L/s.\qquad\text{(10)}
 ```
 Indeed, select each record site independently with probability $`t`$, writing $`S_t`$
 for the selected sites. Differentiating the finite polynomial
@@ -310,13 +310,13 @@ $`kCL/\eta=o(KL)`$. For the unmarked sites,
 \mathbb E\sum_{i\text{ unmarked}}\Pr_\tau(R_i\ne0)
  \le \sum_i\mathbb E[b_i(Z)1_{b_i(Z)\le\eta}]
  \le \frac{\sum_i H(R_i\mid Z)}{\log(1/\eta)}
- \le\frac{3L}{s\log(1/\eta)}=o(L).                                  \tag{11}
+ \le\frac{3L}{s\log(1/\eta)}=o(L).\qquad\text{(11)}
 ```
 
 In the prediction order put $`e_i(\tau)=H_\tau(X_i\mid X_{<i})`$. We have
 ```math
 \mathbb E[L-H(\tau)]=o(L),\qquad
- \mathbb E\sum_{i:v_i>a+\delta}e_i(\tau)=o(L).                        \tag{12}
+ \mathbb E\sum_{i:v_i>a+\delta}e_i(\tau)=o(L).\qquad\text{(12)}
 ```
 The first follows from concavity and $`H(Z)=o(L)`$. For the second, the nonnegative
 differences $`e_i(\tau)-k^{-1}\sum_j e_i(\rho_{Z_j})`$ sum to at most $`\log k=o(L)`$

@@ -20,7 +20,7 @@ omission probability $`q=3/5`$. There are two unions $`U,G`$ of samples
 from this law, with the dependence specified below, such that
 ```math
 H(U)+\frac{17}{20}H(G)\ge
- \left(\frac{37}{20}+0.0000148\right)H(X). \tag{1}
+ \left(\frac{37}{20}+0.0000148\right)H(X).\qquad\text{(1)}
 ```
 The [exact-mean reduction](low-entropy.md#the-frequency-consequence)
 then gives the frequency theorem. In particular it handles omission
@@ -92,7 +92,7 @@ entropy. Now use $`H(M\mid G)\le\sum_i\log D_i`$ and $`\sum_i e_i=H(X)`$.
 
 With $`\kappa=17/20`$ we will prove
 ```math
-L_i+\kappa R_i\ge (1+\kappa+0.0000148)e_i. \tag{2}
+L_i+\kappa R_i\ge (1+\kappa+0.0000148)e_i.\qquad\text{(2)}
 ```
 This implies (1) by summation. For $`e_i\le4/25`$ use the
 [low-entropy comparison](low-entropy.md#local-setting-and-claim).
@@ -122,7 +122,7 @@ inner product of the densities, that
 ```math
 N(z,w)=\max_p\left[z_0w_0 K_*(p)+
  \sum_{j,k=1}^3 z_jw_k\langle\ell_j,\ell'_k\rangle K_{jk}(p)\right]\le1.
- \tag{3}
+\qquad\text{(3)}
 ```
 Here $`N`$ also depends on the two associated signal thresholds.
 
@@ -140,7 +140,7 @@ for pair two. Rearranging gives
 ```math
 L+\kappa R\ge\mathbb E J_z(x,y),\qquad
  J_z(x,y)=\tfrac{17}{10}\left[h(x)+h(y)+\pi(x,y)\cdot\log z\right].
- \tag{4}
+\qquad\text{(4)}
 ```
 
 ## Certification by rectangles
@@ -186,7 +186,7 @@ Use $`z=z_I\exp(-10d_I/17)`$ throughout this rectangle, so $`J_z\ge B`$.
 Equation (3) for these scaled vectors follows by homogeneity from
 the checked inequalities
 ```math
-17\log N(z_I,z_{I'})\le 10(d_I+d_{I'}) \tag{5}
+17\log N(z_I,z_{I'})\le 10(d_I+d_{I'})\qquad\text{(5)}
 ```
 for all pairs of rectangles. The checker uses only rectangles whose
 first interval index is at least the second. For the transposed
@@ -238,7 +238,7 @@ $`u_i^*=t^*+(1-t^*)m_i^*`$. Write $`d`$ for binary relative entropy and
 $`D`$ for relative entropy. We have
 ```math
 \sum_{i=1}^4 d(u_i\|u_i^*)
- \le 4d(t\|t^*) + 2(1-t)D(m\|m^*). \tag{6}
+ \le 4d(t\|t^*) + 2(1-t)D(m\|m^*).\qquad\text{(6)}
 ```
 For each $`i`$, observe whether the first summand occurs, and if it
 does not, whether the remaining label is $`i`$. Taking the logical
@@ -270,7 +270,7 @@ Let $`r=t^*/(1-t^*)`$ and set
 ```
 Then
 ```math
-17\Phi(t,m)\le tL_A+(1-t)L_B-3h(t). \tag{7}
+17\Phi(t,m)\le tL_A+(1-t)L_B-3h(t).\qquad\text{(7)}
 ```
 To check this, write $`-h(u_i)`$ as
 $`u_i\log u_i^*+(1-u_i)\log(1-u_i^*)+d(u_i\|u_i^*)`$.

@@ -16,11 +16,11 @@ B_c(r)=Y(r)\int_{Y(r)}^{Y(c)} \frac{1-(1-c)e^v}{v^2}\,dv
 ```
 Set $`B_c(0)=c`$, the continuous limit. For every such family $`\mathcal F`$ of $`m`$ rows and every probability law $`\nu`$ on it, with **no monotonicity assumption**, if all marginals are at most $`r<c`$ then
 ```math
-H(\nu)\le (1-B_c(r))\log m. \tag{1}
+H(\nu)\le (1-B_c(r))\log m.\qquad\text{(1)}
 ```
 For every $`0<r<c`$ there is a probability vector $`w`$ on the points such that
 ```math
-\Pr_{X\text{ uniform}}[w\cdot X\le r]\le m^{-B_c(r)}. \tag{2}
+\Pr_{X\text{ uniform}}[w\cdot X\le r]\le m^{-B_c(r)}.\qquad\text{(2)}
 ```
 In particular $`B_c(c-\epsilon)\sim\epsilon^2/[2(1-c)^2Y(c)]`$. If $`c=1/2`$ this coefficient is $`2/\log2`$, attained to leading order on a Boolean cube with independent input law of marginal $`1/2-\epsilon`$. Neither bound requires adjoining an empty row in its statement.
 
@@ -33,7 +33,7 @@ with $`c`$ replaced by $`0.4000032`$ for $`r<0.4000032`$.
 
 Let $`L=\log m>0`$, $`\mu`$ uniform. Suppose a random nonempty union-closed subfamily $`A\subseteq\mathcal F`$ has average frequencies $`\mathbb E p_i(A)\le t<c`$ at every point. Then
 ```math
-I=\mathbb E[-\log\mu(A)]\ \ge\ \frac{c-t}{1-t}L. \tag{3}
+I=\mathbb E[-\log\mu(A)]\ \ge\ \frac{c-t}{1-t}L.\qquad\text{(3)}
 ```
 Indeed if this fails choose $`I/L<\alpha<(c-t)/(1-t)`$. Add a new symbol for the singleton family consisting of the top row, with probability $`\alpha`$, using the old symbols with remaining probability. Frequencies in this mixture are at most $`\alpha+(1-\alpha)t<c`$. Its mean log deficit is $`(1-\alpha)I+\alpha L<(2\alpha-\alpha^2)L`$. The union of any two or more symbols has deficit $`L`$ whenever either of the first two is the new symbol and nonnegative deficit otherwise. Thus the strict deficit separation in the [product construction](nonattainment.md#a-construction-with-union-closed-subfamilies) holds, also after passing to rational masses retaining both strict margins and sampling two positions without replacement. Repeating the construction gives a family of abundance below $`c`$, impossible. The top symbol guarantees nonempty union.
 
@@ -52,7 +52,7 @@ P(S)=Q(S)\mu(A_S)/Z.
 ```
 Since $`X`$ given $`S`$ is uniform on $`A_S`$, (3) applies to this random cylinder. Consequently
 ```math
-\frac{c-t}{1-t}L\le I=-\log Z-D(P\Vert Q). \tag{4}
+\frac{c-t}{1-t}L\le I=-\log Z-D(P\Vert Q).\qquad\text{(4)}
 ```
 Conditional on $`X`$ after this conditioning, each $`i\notin X`$ is still selected with probability $`b_i`$, so $`P[i\in S]=(1-t)b_i`$ (also true when $`b_i=0`$). By subadditivity of entropy, with $`d`$ denoting Bernoulli divergence,
 ```math

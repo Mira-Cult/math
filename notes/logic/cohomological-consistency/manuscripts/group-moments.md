@@ -37,7 +37,7 @@ largest power of $`p`$ at most $`n/p`$. We may take
 
 ```math
 D=d(pL-1),\qquad
- b=d+\max\{d,r+D+[1+(p-1)(e-1)]L-2\}.                       \tag{1}
+ b=d+\max\{d,r+D+[1+(p-1)(e-1)]L-2\}.\qquad\text{(1)}
 ```
 
 In particular this is linear in $`e`$ and in $`n`$ separately since

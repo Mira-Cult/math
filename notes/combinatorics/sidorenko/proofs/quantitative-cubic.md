@@ -24,7 +24,7 @@ Use the square entropy inequality for $`H`$. For any nonnegative $`G`$
 on finite probability spaces it gives
 
 ```math
-\|G\|_{S_4}^4\le(\mathbb E G)(\mathbb E G^3)^{2/7}\,t(H,G)^{1/7}. \tag{1}
+\|G\|_{S_4}^4\le(\mathbb E G)(\mathbb E G^3)^{2/7}\,t(H,G)^{1/7}.\qquad\text{(1)}
 ```
 
 Cut $`V=W1_{\{W\le\epsilon^{-7/5}\}}`$.
@@ -58,7 +58,7 @@ Using $`\mathbb E G_c\le M\epsilon^4/c^2`$ in (1) gives
 
 ```math
 \|G_c\|_{S_4}^2\lesssim \epsilon^2 M^{5/7}\epsilon^{1/5}/c
- \le\epsilon^2\sigma/c. \tag{2}
+ \le\epsilon^2\sigma/c.\qquad\text{(2)}
 ```
 
 ## Triple and slice estimates
@@ -70,7 +70,7 @@ row inner products of magnitude $`O(\sqrt M/\epsilon)`$.
 Also the weight $`X`$ in (C4) has $`L^3`$ norm $`O(M)`$. Thus
 
 ```math
-\|N\|_2\lesssim M^{1/4}\epsilon^{3/2},\qquad \mathbb E N^3\lesssim Mx. \tag{3}
+\|N\|_2\lesssim M^{1/4}\epsilon^{3/2},\qquad \mathbb E N^3\lesssim Mx.\qquad\text{(3)}
 ```
 
 Split $`U=U_0+G_c`$, $`c=Mq^3`$. Both parts have $`S_4`$ norm
@@ -83,7 +83,7 @@ Since $`M\rho/c=Mq^3`$, this proves
 
 ```math
 \|B\|_2^2=\mathbb E K^3\lesssim Mq^3\epsilon^2,\qquad
- \|P\|_2\lesssim \sqrt M q^{3/2}\epsilon . \tag{4}
+ \|P\|_2\lesssim \sqrt M q^{3/2}\epsilon .\qquad\text{(4)}
 ```
 
 Write $`Z_y=\|L_y\|_2`$. If $`s\ge\sqrt\rho`$, split again with
@@ -93,7 +93,7 @@ Thus $`\Pr(Z_y>s)\lesssim x\rho/s^4`$. Integrating above $`\sqrt\rho`$
 and using $`\mathbb E Z_y^2=x`$ below gives
 
 ```math
-\mathbb E Z_y^3\lesssim x\sqrt\rho\le Mq^3 x. \tag{5}
+\mathbb E Z_y^3\lesssim x\sqrt\rho\le Mq^3 x.\qquad\text{(5)}
 ```
 
 Here is a direct estimate for the slice in (B4).
@@ -155,7 +155,7 @@ $`1\otimes |L_y|+|L_y|\otimes1`$, so (5) gives
 
 ```math
 \mathbb E_y\big(\|N_y\|_2^3+\|n_y\|_2^3+\|p_y\|_2^3\big)
- \lesssim Mq^{3/2}x. \tag{6}
+ \lesssim Mq^{3/2}x.\qquad\text{(6)}
 ```
 
 ## Weighted estimates and completion

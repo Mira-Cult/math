@@ -23,7 +23,7 @@ the corresponding principal submatrix is invertible and diagonal.
 Write $`b_q=q/2^{(q-1)/q}`$. Each minimum lies between
 ```math
   \binom{n+q^2-1}{q^2-1}^{-1} b_q^{q\lfloor n/q\rfloor}
-  \quad\text{and}\quad q b_q^n.                              \tag{1}
+  \quad\text{and}\quad q b_q^n.\qquad\text{(1)}
 ```
 Thus for fixed $`q`$ the limiting $`n`$th root in both cases is
 $`b_q>q/2`$. In particular it equals $`7/2^{6/7}`$ for the seven-cycle.
@@ -67,7 +67,7 @@ Thus $`K_{x,y}`$, up to the common sign, is
 ```math
  2\#\{j:gA_j=A_j\}
    -\#\{j:gA_j=A_{j+2}\}
-   -\#\{j:gA_{j+2}=A_j\}.                                   \tag{2}
+   -\#\{j:gA_{j+2}=A_j\}.\qquad\text{(2)}
 ```
 Rotations by $`\pm1`$ make all counts zero, since $`q\ge5`$.
 A matching of at least two edges cannot fix $`A_j`$. Each edge
@@ -110,7 +110,7 @@ $`s_1\ge\cdots\ge s_q`$,
 ```math
  \langle v,\sigma^{\otimes n}v\rangle
  \le \left(s_1^2\cdots s_k^2 s_{k+1}\right)^m
- \le (2^{q-1}/q^q)^m.                                      \tag{3}
+ \le (2^{q-1}/q^q)^m.\qquad\text{(3)}
 ```
 In the product eigenbasis any term using an eigenvector twice in
 one alternating group has zero coefficient. Multiplying the largest
@@ -122,7 +122,7 @@ of $`s_{k+1}`$.
 We give the elementary permutation symmetry estimate
 ```math
  \frac{P}{r}\le\binom{n+q^2-1}{q^2-1}
-               \mathbb E\,\sigma^{\otimes n}                  \tag{4}
+               \mathbb E\,\sigma^{\otimes n}\qquad\text{(4)}
 ```
 for a suitable distribution of trace-one positive matrices. The vector
 with entries $`P_{xy}/\sqrt r`$, regrouped into $`n`$ pairs of

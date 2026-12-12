@@ -53,7 +53,7 @@ $`v\notin Q_{x_i}`$ whenever $`i>h(v)`$. Name $`V=\{a,b,c\}`$ so
 $`h(a)\le h(b)\le h(c)`$ and put $`r=h(b)`$. Then
 ```math
  P^{r-1}|(F+b+c)=L|(F+b+c),\qquad
- Q^r|(F+a+b)=L^*|(F+a+b).                         \tag{1}
+ Q^r|(F+a+b)=L^*|(F+a+b).\qquad\text{(1)}
 ```
 
 For the first equality, $`b,c`$ both lie in the span in $`M`$ of $`F`$
@@ -85,7 +85,7 @@ for some step $`r`$ and distinct $`a,c\in V`$,
 ```math
  P^{r-1} \text{ and } (Q^r)^*
  \text{ have the same bases among triples containing } c
- \text{ and missing } a.                                    \tag{2}
+ \text{ and missing } a.\qquad\text{(2)}
 ```
 This compares six triples. Equivalently the matroids agree after
 contracting $`c`$ and deleting $`a`$. Under our ordered support

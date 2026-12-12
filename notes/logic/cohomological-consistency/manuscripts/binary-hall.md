@@ -45,7 +45,7 @@ $`\lambda_R(A),\lambda_R(H)`$ and the following terms, when applicable.
   If $`e_q\ge s`$, include
 
 ```math
-D+1,\qquad D=q^{s-\min(s,h)}.                \tag{1}
+D+1,\qquad D=q^{s-\min(s,h)}.\qquad\text{(1)}
 ```
 
 
@@ -63,7 +63,7 @@ For general nilpotent $`H`$ the finite-level conditions give
 \lambda_R(G)\le
  \max\{2,\lambda_R(A),\lambda_R(H),
           1+\max_{H_q\ {\rm active\ noncyclic}}\lambda_R(H_q)\},
-                                                               \tag{2}
+\qquad\text{(2)}
 ```
 
 using zero for the inner maximum if empty. The noncyclic $`H_q`$
@@ -695,7 +695,7 @@ Define
 ```math
 x_U=\sum_{b\in O_U}
        \left(\prod_{\substack{b'\in O_U\\b'\ne b}}
-         (1-D_U(b'))(D_U(b)-D_U(b'))^{-1}\right)x_{U,b}.        \tag{3}
+         (1-D_U(b'))(D_U(b)-D_U(b'))^{-1}\right)x_{U,b}.\qquad\text{(3)}
 ```
 
 We claim that these values solve the original rotation problem

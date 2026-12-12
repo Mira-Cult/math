@@ -8,7 +8,7 @@ Use entropy and logarithms in bits. For a uniform row $`X`$, put
 $`L=\log |F|`$, $`a=\max_i\Pr(i\in X)`$ and $`W=\mathbb E|X|`$. We prove
 ```math
 \boxed{\displaystyle W\ge B(a)L,\qquad
- B(a)=\frac{58-75a}{76-70a}\qquad(a\le1/2).}                \tag{1}
+ B(a)=\frac{58-75a}{76-70a}\qquad(a\le1/2).}\qquad\text{(1)}
 ```
 Thus a counterexample to Frankl's union-closed sets conjecture
 would exceed the [Reimer bound](../references.md) by at least
@@ -23,7 +23,7 @@ W_\nu=\mathbb E_\nu |X|,\quad
 ```
 Then
 ```math
-W_\nu+2R_\nu+6\sqrt{DL}\ge B(a)L .                         \tag{2}
+W_\nu+2R_\nu+6\sqrt{DL}\ge B(a)L .\qquad\text{(2)}
 ```
 The error is independent of the ground size. Thus (1) follows from
 (2) by the [two-fifths bound](pair-frequency.md). Moreover every
@@ -37,7 +37,7 @@ $`R_\nu\le o(1)W_\nu/c`$.
 We start with a positive law $`\mu`$ on $`F`$ satisfying
 ```math
 \mu(x)\le 2^{\theta |x\triangle y|}\mu(y)\qquad(x,y\in F),
- \qquad 0\le\theta\le1/10.                                  \tag{3}
+ \qquad 0\le\theta\le1/10.\qquad\text{(3)}
 ```
 Write $`p_i=\Pr_\mu(i\in X)`$, $`W=\sum_i p_i`$ and $`d=L-H(\mu)`$.
 In particular uniform counting uses $`\theta=d=0`$.
@@ -64,7 +64,7 @@ for the family of sets containing some row of $`F`$. We claim
                  +\tfrac12(s_i-g_i)\ell(z_i^2)\right]
                  +2.2\theta W .
  \end{aligned}
-\tag{4}
+\qquad\text{(4)}
 ```
 For fair bits the right side can be taken as
 $`\sum_i(2p_i-r_i)+1.1\theta W`$.
@@ -107,7 +107,7 @@ This proves (4).
 
 If $`A\subseteq F`$ is nonempty and upward on its union $`U`$, then
 ```math
-\log |A|\le\sum_{i\in U}(2p_i-r_i)+1.1\theta W+d.           \tag{5}
+\log |A|\le\sum_{i\in U}(2p_i-r_i)+1.1\theta W+d.\qquad\text{(5)}
 ```
 To see this, fix any realized trace $`z`$ outside $`U`$ and let
 $`B=\{x\subseteq U:x\cup z\in F\}`$. This is union-closed, and
@@ -140,7 +140,7 @@ each allowed insertion with its deletion and using (3) gives
 We claim
 ```math
 \mathbb E_\mu\log |A_{D(X)}|
- \ge\sum_i[u_i-\min(p_i,s_i+g_i)]-2\theta W .               \tag{6}
+ \ge\sum_i[u_i-\min(p_i,s_i+g_i)]-2\theta W .\qquad\text{(6)}
 ```
 For a fixed realized $`U`$, let $`B_U=\{x:D(x)=U\}`$. Under $`\mu`$
 conditioned on $`B_U`$, and in any fixed coordinate order on $`U`$,
@@ -175,7 +175,7 @@ Apply (5) with $`U=D(X)`$ and use (6). Since $`|1-2p_i+r_i|\le1`$,
 replacing $`u_i`$ by $`2p_i-s_i`$ costs at most $`\theta W`$. This gives
 ```math
 \sum_i[(2p_i-s_i)(1-2p_i+r_i)-\min(p_i,s_i+g_i)]
- \le d+4.1\theta W .                                        \tag{7}
+ \le d+4.1\theta W .\qquad\text{(7)}
 ```
 
 ## Choosing the product probabilities
@@ -191,7 +191,7 @@ f_i=f(x,y)=2-\log(1/z)-(1-x)\ell(z)-\tfrac12(x-y)\ell(z^2).
 ```
 For $`0\le y\le x\le1`$ the required scalar inequality is
 ```math
-K f(x,y)+(2-x)(1-2a+ar)-\min(1,x+y)\ge2-4a .               \tag{8}
+K f(x,y)+(2-x)(1-2a+ar)-\min(1,x+y)\ge2-4a .\qquad\text{(8)}
 ```
 For fixed $`x`$ the left side is minimized at $`y=\min(x,1-x)`$.
 Indeed the terms other than the minimum have combined slope in
@@ -228,7 +228,7 @@ $`\sum p_i f_i\le 2W-L+d+2.2\theta W`$. Hence
 ```
 Since $`2K-2+4a\ge2.05`$ and $`K\le1.4`$ this gives
 ```math
-W\ge B(a)L-1.2d-3.6\theta W-2R_\mu .                       \tag{9}
+W\ge B(a)L-1.2d-3.6\theta W-2R_\mu .\qquad\text{(9)}
 ```
 Uniform counting gives (1).
 
@@ -266,7 +266,7 @@ L_1=\mathbb E\log|F|,\qquad L_2=\mathbb E\log|F\vee F'|,\qquad
 ```
 with $`F'`$ an independent copy. Then
 ```math
-L_2\ge2(1-a)L_1-C(a)(W-L_1/2),                              \tag{10}
+L_2\ge2(1-a)L_1-C(a)(W-L_1/2),\qquad\text{(10)}
 ```
 where
 ```math

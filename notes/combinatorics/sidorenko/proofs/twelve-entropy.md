@@ -80,7 +80,7 @@ In $`P,T`$, $`U\subseteq N(v)`$ has size two, three respectively.
 $`C,P,T`$ equal to
 
 ```math
-10710 F(V)-35 B(F),                         \tag{1}
+10710 F(V)-35 B(F),\qquad\text{(1)}
 ```
 
 with total weight $`10360`$ on $`T`$.
@@ -137,7 +137,7 @@ the profiles used below the required extension is possible. For
 two leaves we may take
 
 ```math
-g\le b(\lfloor h/2\rfloor)\le b(h)/3          \tag{2}
+g\le b(\lfloor h/2\rfloor)\le b(h)/3\qquad\text{(2)}
 ```
 
 by [OAI26, Lemma 6.4](../REFERENCES.md), where $`h`$ is their pair
@@ -150,7 +150,7 @@ $`D`$, one may take
 ```math
 S_{\mathrm{loc}}=\frac K2-\frac16\sum_{p\in\binom U2} b(h_p)-g
              \ \ge\ -\frac{1}{10000}\sum_{p\in\binom U2} b(h_p).
-                                                               \tag{3}
+\qquad\text{(3)}
 ```
 
 This is a local consequence of the same source. We give the
@@ -204,7 +204,7 @@ and define
 
 ```math
 F(S)= |S|\log_q|\mathcal L|-H_q(L_S)
-                 -a\,|A\cap E(H[S])| .                       \tag{4}
+                 -a\,|A\cap E(H[S])| .\qquad\text{(4)}
 ```
 
 The empty set gives zero. Every one-vertex marginal is uniform,
@@ -248,7 +248,7 @@ the support. The entropy chain rule now gives
 
 ```math
 F(Uv)-F(U)=\log_q|\mathcal L|-H_q(L_v\mid L_U)-al
-                   \ge -g-O_D(1/\log q).                     \tag{5}
+                   \ge -g-O_D(1/\log q).\qquad\text{(5)}
 ```
 
 For two leaves, $`P=F(U)+3(F(Uv)-F(U))`$ is bounded below by

@@ -11,7 +11,7 @@ as B. We use the [two-square](two-square-entropy.md) and
 \|G\|_{S_4}^4\le(\mathbb E G)(\mathbb E G^3)^{1/6}t(H,G)^{1/6},
  \qquad
  \|G^{15/17}\|_{17/12\to17/5}^{17}\le t(H,G)
- \tag{E}
+\qquad\text{(E)}
 ```
 
 for nonnegative kernels of finite third moment. The kernel power
@@ -57,7 +57,7 @@ For now take finite spaces. Impose the additional bound
 ```math
 \mathbb E W^3\le M=C_0\epsilon^{-\alpha},
  \quad C_0\ge1.
- \tag{1}
+\qquad\text{(1)}
 ```
 
 For $`0\le b\le4/7`$ let $`\mathcal P(b)`$ be the assertion
@@ -80,7 +80,7 @@ We prove that $`\mathcal P(b)`$ implies
  \rho=\sigma L_0^3,\quad m_0=\epsilon^{-b/12}L_0^3,\quad
  q=(m_0^2\rho)^{1/3}=\epsilon^{\kappa-b/12}L_0^3 .
  \end{gathered}
- \tag{2}
+\qquad\text{(2)}
 ```
 
 Here $`q`$ can be large in the first iterations. We will use
@@ -94,7 +94,7 @@ For all $`s\ge h`$,
 
 ```math
 t(H,G_s)\lesssim\mathbb E G_s+\epsilon^{-b}x.
- \tag{3}
+\qquad\text{(3)}
 ```
 
 Indeed, let $`\eta=\mathbb E G_s\lesssim s^{-7/4}`$ and $`V=W-G_s`$.
@@ -117,7 +117,7 @@ We deduce
 ```math
 s\|G_s\|_{S_4}^2\lesssim\sigma
  \quad (s\ge\epsilon^{-1/2}).
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Up to $`T=\epsilon^{-2+a}\ge h`$, (C2) gives the bound
@@ -145,7 +145,7 @@ For the lower tail $`N`$ in C, we will show
 
 ```math
 \mathbb E N^3\lesssim m_0 x .
- \tag{5}
+\qquad\text{(5)}
 ```
 
 In this step only, take $`D=\epsilon^{-16/7}`$,
@@ -157,7 +157,7 @@ We claim
 \|U_0\|_{10/7\to10/3}\lesssim L_0\epsilon^{-7b/120},
  \qquad
  \|B_2\|_{10/3\to10/7}\lesssim L_0\epsilon^{-b/40}.
- \tag{6}
+\qquad\text{(6)}
 ```
 
 For $`W1_{\{W\le h\}}-1`$, interpolate the kernel cap $`h`$
@@ -288,7 +288,7 @@ so (2) gives $`\mathcal P(0)`$. Applying (2) once more yields
 ```math
 t(H,W)\ge1+5x-O(\epsilon^\kappa L_0^3 x)
  \quad\text{under (1).}
- \tag{7}
+\qquad\text{(7)}
 ```
 
 This passes to arbitrary probability spaces under (1) by the finite

@@ -40,7 +40,7 @@ Then
 \lambda(2-\delta)=4+\kappa,\qquad
  1/12-(5/24)\lambda\delta=\kappa,\qquad
  \eta\le M_0 T^{-(2-\delta)}=O(\epsilon^{4+\kappa}).
- \tag{1}
+\qquad\text{(1)}
 ```
 
 We will use $`\kappa\le1/12,\ \lambda\delta\le2/5,\ \lambda\le11/5`$.
@@ -52,7 +52,7 @@ $`\xi=O(\epsilon^{4-\kappa})`$. We claim that
 
 ```math
 t(H,F)\ge1-O(\xi).
- \tag{2}
+\qquad\text{(2)}
 ```
 
 The bound (C2) from the [cubic proof](cubic-moment-local.md) applied
@@ -75,7 +75,7 @@ Under the $`L^2`$ isometries in S, its centered kernel becomes
 ```math
 m^{-1}\sqrt f\,(F-1)\sqrt g+
  m^{-1}\sqrt f\otimes\sqrt g-f^{3/2}\otimes g^{3/2},
- \tag{3}
+\qquad\text{(3)}
 ```
 
 extended by zero. The first term is $`O(\epsilon)`$ in $`S_4`$
@@ -114,7 +114,7 @@ in $`L^2`$ since $`3-\delta>2`$, gives
 \|W-V\|_{S_4}^4\lesssim
  \epsilon^{4+\kappa+(4-2\lambda\delta)/7}
  \lesssim\epsilon^{4+4\kappa}.
- \tag{4}
+\qquad\text{(4)}
 ```
 
 Here $`4-2\lambda\delta\ge21\kappa`$ by the bounds following (1).

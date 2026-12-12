@@ -28,7 +28,7 @@ If $`G\to C_5`$ by an edge-preserving vertex map, we obtain
 ```math
  \lim_{n\to\infty}I_*(G^{\boxtimes n})^{1/n}
   =\lim_{n\to\infty}I_1(G^{\boxtimes n})^{1/n}
-  =\bar\chi_f(G).                                               \tag{1}
+  =\bar\chi_f(G).\qquad\text{(1)}
 ```
 Here $`\bar\chi_f`$ is the minimum total weight of a fractional
 clique cover. An odd cycle of length $`q\ge5`$ maps to $`C_5`$
@@ -45,7 +45,7 @@ $`M=\sum_w k_w>0`$. For every admissible matrix on
 $`C_q^{\boxtimes n}`$,
 ```math
        \min\{n_{\ge0}(F),n_{\le0}(F)\}\ \ge\ \frac{M}{4\cdot2^n}.
-                                                                    \tag{2}
+\qquad\text{(2)}
 ```
 The proof uses a multiplicative trace inequality and a block version
 of [diagonal scaling](../references.md#inertia-bounds).
@@ -68,7 +68,7 @@ number and the number of vertices, by taking the indicators of a
 clique and by Cauchy–Schwarz, respectively. We will prove
 ```math
            L(G\boxtimes J)=L(G)L(J),\qquad
-           L(C_q)=2\quad(q\ge4).                              \tag{3}
+           L(C_q)=2\quad(q\ge4).\qquad\text{(3)}
 ```
 We use this parameter to give lower bounds on the best inertia
 certificates. There is no assertion that $`L`$ bounds Shannon
@@ -111,7 +111,7 @@ The inequality is Hilbert–Schmidt Cauchy–Schwarz on the two products,
 and the last equality uses $`\|R_i A_i\|_2=\|Q_i B_i\|_2`$.
 Thus
 ```math
- \sum_{i,j}\mathrm{Tr} A_i B_j=z_0+2z_1\le 2t.          \tag{4}
+ \sum_{i,j}\mathrm{Tr} A_i B_j=z_0+2z_1\le 2t.\qquad\text{(4)}
 ```
 
 For two nonzero families on the cycle, scale them separately
@@ -131,7 +131,7 @@ same nonedge condition, without any relation by conjugation, put
 We claim
 ```math
              \sum_{i,j}\mathrm{Tr} A_i B_j
-                          \le L(G)\mathrm{Tr}XY.            \tag{5}
+                          \le L(G)\mathrm{Tr}XY.\qquad\text{(5)}
 ```
 All inverse powers below are taken to be zero on the kernel.
 Set $`L_i=X^{-1/2}A_i X^{-1/2}`$, $`K_j=Y^{-1/2}B_j Y^{-1/2}`$.
@@ -203,7 +203,7 @@ in the product has such a pair in at least one coordinate. This proves (3).
 On any graph $`G`$ with vertex dimensions $`k_w\ge0`$ totaling
 $`M>0`$, we claim for admissible matrices that
 ```math
-          \min\{n_{\ge0}(F),n_{\le0}(F)\}\ge \frac{M}{4L(G)}. \tag{6}
+          \min\{n_{\ge0}(F),n_{\le0}(F)\}\ge \frac{M}{4L(G)}.\qquad\text{(6)}
 ```
 Choose $`\varepsilon>0`$ small enough that $`F+\varepsilon I`$
 is invertible and its positive count equals the nonnegative count
@@ -257,7 +257,7 @@ For any nonnegative weights $`y_{j,i}\le1`$, with
 $`y_{j,i}+y_{j,i'}\le1`$ whenever $`ii'\in E(G)`$, we claim
 ```math
  \frac{n_{\ge0}(F)}{k}\ \ge\
- \tfrac14\sum_{x\in A}\prod_{j=1}^n y_{j,x_j}.                  \tag{7}
+ \tfrac14\sum_{x\in A}\prod_{j=1}^n y_{j,x_j}.\qquad\text{(7)}
 ```
 
 First set all weights equal to $`1/2`$. The coordinatewise map to

@@ -16,7 +16,7 @@ on true projections and coefficients in an abelian group killed by
 $`p^e`$, a global measure realizing the unary marginals exists at width
 
 ```math
-r+(e-1)(p-1)+U_e(D).                    \tag{1}
+r+(e-1)(p-1)+U_e(D).\qquad\text{(1)}
 ```
 
 Here $`U_1(n)=\lceil\log_2 n\rceil`$, and $`U_e(n)\le n-1`$ for all
@@ -52,7 +52,7 @@ $`F`$-linear form, the expansion of $`\tau(y)^b`$ modulo $`p^{h+1}`$
 uses monomials of support size at most
 
 ```math
-w(b)+h(p-1) .                         \tag{2}
+w(b)+h(p-1) .\qquad\text{(2)}
 ```
 
 Indeed expand
@@ -80,7 +80,7 @@ particular $`g_0(T)=0`$, and a leaf alone has $`g_u=0`$ for all $`u`$.
 For children $`A,B`$ and $`i+j\ge1`$,
 
 ```math
-1+g_i(A)+g_j(B)\le g_{i+j}(T).              \tag{3}
+1+g_i(A)+g_j(B)\le g_{i+j}(T).\qquad\text{(3)}
 ```
 
 
@@ -97,7 +97,7 @@ $`R_v`$, $`P`$ is a sum of terms
 p^h\tau(\ell(x))^b G(x),\quad
     0\le h\lt v,\quad 1\le b\lt Q,\qquad
     w(b)-1+|\mathrm{supp}G|
-                    \le h(p-1)+g_{h+1}(T),                   \tag{4}
+                    \le h(p-1)+g_{h+1}(T),\qquad\text{(4)}
 ```
 
 where $`\ell`$ is one defining row and $`G`$ is a scalar times a
@@ -128,7 +128,7 @@ relation to $`zu+tw`$ for $`u,w\in S`$ and $`z,t\in F`$ gives
 
 ```math
 \sum_i\lambda_i\tau(u_i)^a\tau(w_i)^b=0
-                              \quad\text{in }R_v.              \tag{5}
+                              \quad\text{in }R_v.\qquad\text{(5)}
 ```
 
 Indeed take the coefficient of $`\tau(z)^a\tau(t)^b`$ by
@@ -146,7 +146,7 @@ $`\alpha\otimes\beta`$ for each of which, for some $`0\le u\le v`$,
 
 ```math
 L_a\alpha\in p^u R_v^S,\qquad
-           L_b\beta\in p^{v-u} R_v^S .                         \tag{6}
+           L_b\beta\in p^{v-u} R_v^S .\qquad\text{(6)}
 ```
 
 To see this, diagonalize each map separately by invertible row and
@@ -183,7 +183,7 @@ coefficient divisible by $`p^u`$. For $`u\le h<v`$ every monomial
 with coefficient nonzero modulo $`p^{h+1}`$ has support size at most
 
 ```math
-1+h(p-1)+g_u(A).                       \tag{7}
+1+h(p-1)+g_u(A).\qquad\text{(7)}
 ```
 
 Indeed $`P_A`$ uses only unary terms. In a term of $`Z_A`$ with

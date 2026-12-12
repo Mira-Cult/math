@@ -80,13 +80,13 @@ Write $`L_b(a)=[T^{p-1}]V(a,b)`$. From the cyclic diagonal condition
 
 ```math
 L_t(t)=C_m(t),\qquad
- C_m(t)=\frac{\langle\mu(t)\rangle-m(\langle t\rangle)}{p!}.   \tag{1}
+ C_m(t)=\frac{\langle\mu(t)\rangle-m(\langle t\rangle)}{p!}.\qquad\text{(1)}
 ```
 
 We claim the last subgroup enforces
 
 ```math
-\sum_{\lambda\in\mathbb F_p}L_b(a+\lambda b)+L_b(b)=0.         \tag{2}
+\sum_{\lambda\in\mathbb F_p}L_b(a+\lambda b)+L_b(b)=0.\qquad\text{(2)}
 ```
 
 To see this, take any word in its generators, with letter exponents
@@ -105,7 +105,7 @@ coordinates of this word on the actual generators give
     +C_n(a+b)-C_n(a)+\nu(H(a,b))\\
  &\qquad=-C_n(b)+C_n(a+b)-C_n(a)+\nu(H(a,b))\\
  &\qquad=H(\nu(a),\nu(b)).
- \end{aligned}                                                \tag{3}
+ \end{aligned}\qquad\text{(3)}
 ```
 
 The first equality uses $`\sum_\lambda\lambda^{p-1}=-1`$ and vanishing

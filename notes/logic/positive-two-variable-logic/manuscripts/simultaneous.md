@@ -94,7 +94,7 @@ lists $`F,G`$ of radius-$`h`$ observations satisfying
 
 ```math
 D_h(D_r(x))\equiv_m F\ \preceq\ G\equiv_m D_h(D_r(y)).
-          \tag{1}
+\qquad\text{(1)}
 ```
 
 Here $`\equiv_m`$ denotes ordinary order-only two-variable rank

@@ -12,7 +12,7 @@ For every $`m\ge4`$, with $`a=\lfloor m/2\rfloor`$, we prove
  \lim_{n\to\infty}\Theta(C_m^{\vee n})^{1/n}
     &=a .
  \end{aligned}
-\tag{1}
+\qquad\text{(1)}
 ```
 Here $`K`$ ranges over nonempty finite graphs, $`\boxtimes`$
 denotes strong product and $`\vee`$ the disjunctive product,
@@ -80,7 +80,7 @@ products by tensoring. Consequently there exists a single
 minimal point $`f`$ satisfying
 ```math
                     f(X)\le h_\mathbb F(X)
-                    \qquad\text{for every }X.                   \tag{2}
+                    \qquad\text{for every }X.\qquad\text{(2)}
 ```
 Indeed use simultaneous selection for all nonempty $`X`$ with
 uniform weight $`1/h_\mathbb F(X)`$. We may extend the field
@@ -97,7 +97,7 @@ adjacent. Suppose a matrix $`A`$ on the copies has rank
 at most $`r>0`$, diagonal one, and
 ```math
           A_{xy}=0\quad\text{if }x\ne y,\quad x\sim y,
-                                   \quad l(x)\le l(y).           \tag{3}
+                                   \quad l(x)\le l(y).\qquad\text{(3)}
 ```
 Ties require both zeros. Set $`z_i=d_i/r`$, using integer
 $`d_i,r`$. Since the matrix on the copies of a clique
@@ -111,7 +111,7 @@ satisfying (2) obeys
        &\le B_n(L):=\min\{1+nL,\ 2+6L\sqrt n\},\\
  f(G,w)&\ge w\cdot z .
  \end{aligned}
-\tag{4}
+\qquad\text{(4)}
 ```
 We may use the closure of all $`z`$ from (3) with fixed
 $`L`$. This closure is convex.
@@ -167,7 +167,7 @@ point as in (2),
        \le f(Z_n,w^{\otimes n})
        \le B_n(L)\alpha_w(\overline G)^n.
  \end{aligned}
-\tag{5}
+\qquad\text{(5)}
 ```
 For the last inequality use $`z=w/\alpha_w(\overline G)\in
 \mathcal Q(G)`$ when $`w\ne0`$. The first inequality follows
@@ -183,7 +183,7 @@ omitting terms with $`p_i=0`$. Then
 ```math
  \frac{\exp(nJ(p))}{(n+1)^{|V(G)|}}
  \le\alpha(Z_n[T_p])\le\Theta(Z_n[T_p])
- \le f(Z_n[T_p])\le B_n(L)\exp(nJ(p)).                         \tag{6}
+ \le f(Z_n[T_p])\le B_n(L)\exp(nJ(p)).\qquad\text{(6)}
 ```
 Indeed at a maximizer $`z`$, the weight $`z^{\otimes n}`$
 is constant on $`T_p`$, giving the last bound by (4).
@@ -205,7 +205,7 @@ Then
 ```math
  \lim_n b_\mathbb F(G^n,w^{\otimes n})^{1/n}
     =\min_{\substack{f\ \text{minimal}\\ f\le h_\mathbb F}}
-                f(G,w).                                        \tag{7}
+                f(G,w).\qquad\text{(7)}
 ```
 The same limit results if one uses only a single level.
 Thus, allowing the power to grow, the ordered matrix
@@ -253,7 +253,7 @@ Work over any fixed infinite field.
 **Theorem.** Every minimal point satisfying (2) has
 ```math
  f(E_{p/q})=p/q,\qquad
- f(\overline{E_{p/q}})=p/\lfloor p/q\rfloor .                    \tag{8}
+ f(\overline{E_{p/q}})=p/\lfloor p/q\rfloor .\qquad\text{(8)}
 ```
 Both values equal the fractional clique cover bound. The point
 is the same for all $`p,q`$. In addition the hypotheses of
@@ -424,7 +424,7 @@ Then with $`R=R(G,Y)`$ and $`n\ge2`$,
 ```math
  R\ \ge\ \frac{\Theta(G\boxtimes K_n)}{\Theta(Y\boxtimes K_n)}
  \ \ge\ \left(\frac{p^n}{R\Theta(Y^n\boxtimes Z_n)}\right)^{1/(n-1)}
- \ \longrightarrow\ R.                                         \tag{9}
+ \ \longrightarrow\ R.\qquad\text{(9)}
 ```
 Indeed take $`g`$ minimal and minimizing on $`G\boxtimes K_n`$.
 The ratio is at least $`g(G)/g(Y)`$, and the diagonal code
@@ -445,7 +445,7 @@ Using the scalar matrix with $`L=p-1`$ in (4) gives
 ```math
  r^n\le\Theta(Z_n)\le B_n(p-1)r^n,\qquad
  \frac{\Theta(G\boxtimes Z_n)}{\Theta(Z_n)}
-      \ge\frac{p}{r}\, B_n(p-1)^{-1/(n-1)} .                     \tag{10}
+      \ge\frac{p}{r}\, B_n(p-1)^{-1/(n-1)} .\qquad\text{(10)}
 ```
 The lower bound on $`\Theta(Z_n)`$ uses a clique of size $`r`$
 in $`G`$. Setting $`q=2`$ proves (1).
