@@ -6,9 +6,11 @@ A proof that a binary primitive-recursive comparison is well-founded can be used
 
 For each full finite order of arithmetic from $Z_2$ upward, the clocks have exactly the strength of the primitive-recursive well-orders provably well-founded in the corresponding calculus. The levels increase strictly. There is one primitive-recursive order of exactly the limit type, and its literal well-foundedness sentence is not derivable in the finite-proof union $Z_\omega$.
 
+- [Paper: Graph Clocks for Finite-Order Arithmetic](paper/README.md)
 - [Statement, worked example and proof guide](PROOF.md)
 - [Lean source, theorem entry points and reproduction](core/README.md)
 - [PA and the ε₀ anchor](pa-arrow-floor/CALIBRATION.md) · [Optional public ε₀ and Goodstein check](pa-e0-compat/README.md)
+- [Checked guard from a first-order induction certificate](pa-proof-budget/README.md)
 - [Optional Goucher/BMS normalization proof](published-bm4-book/README.md) · [Verification and scope](RELEASE-CHECK.md)
 
 ## What is calibrated?
@@ -19,13 +21,13 @@ For a clock with grade $k-2$ and width $d$, take its tree of finite possible run
 
 **Calibration.** For every $k\geq2$, the supremum of the order types of the checked presentations on all of $\mathbb N$ is $\alpha_k$. At every $k\geq2$, the interval theorem also states that every infinite type strictly below $\alpha_k$ has such a presentation. For the finite-proof union, the exact interval ends at $\alpha_\omega=\sup_{2\le k<\omega}\alpha_k$. The lower endpoint is $\omega$ because the domain is all natural numbers; it does not limit the possible ranks of finite query trees.
 
-**Separation.** There is one concrete primitive-recursive comparison of the history words of the grade-$(k-2)$ clock, with width chosen by its first answer. Its canonical well-foundedness sentence is provable at ceiling $n$ exactly when $n\geq k+1$. This proves strict growth from $Z_2$ onward and gives a specified sentence forcing each next finite level. The history order of this rooted game strictly exceeds $\alpha_k$; the rank of the game tree itself is $\alpha_k$.
+**Separation.** There is one concrete primitive-recursive comparison of the history words of the clock of grade $k-2$, with width chosen by its first answer. Its canonical well-foundedness sentence is provable at ceiling $n$ exactly when $n\geq k+1$. This proves strict growth from $Z_2$ onward and gives a specified sentence forcing each next finite level. The history order of this rooted game strictly exceeds $\alpha_k$; the rank of the game tree itself is $\alpha_k$.
 
 **Limit.** One primitive-recursive comparison, with no final point above all the grades, has order type exactly $\alpha_\omega$. Each finite prefix of its grade blocks has a presentation with a checked proof at a stated finite ceiling. The whole comparison has no accepted canonical well-foundedness proof in $Z_\omega$. Choosing a grade and then a width in the clock game also has rank exactly $\alpha_\omega$.
 
 ## Relation to standard examples
 
-The arrow-only restriction, which still permits higher simple types, has a separate ε₀ analysis. The paper proof uses a uniform first-order transfinite-induction convention; the Lean files check the restricted operational rules and an embedding of standard ε₀ notation cuts, not the entire PA proof translation. The Goodstein client illustrates a standard ordinal descent on those codes. It does not assert that PA proves uniform Goodstein termination.
+The arrow-only restriction, which still permits higher simple types, has a separate ε₀ analysis. The paper proof uses a uniform first-order transfinite-induction convention; the Lean files check the restricted operational rules and an embedding of standard ε₀ notation cuts. A separate certified source upper computes a guard from a fresh-predicate induction certificate and, under a stated arithmetic edge-coverage hypothesis, gives decreasing clock labels. The effective replay construction and the converse PA proofs for fixed blocks remain part of the paper calibration. The Goodstein client illustrates a standard ordinal descent on those codes. It does not assert that PA proves uniform Goodstein termination.
 
 At $Z_2$ the native proof of the grade-zero calibration uses no BMS. A separate compatibility package imports Goucher's published BMS well-order theorem to prove the closed-source and evaluator-arrival propositions of a two-sorted normalization interface. Those propositions concern the Book evaluator, not the native ordinal checker. Neither the BMS adapter nor Mathlib is needed for the native core. The package does not identify individual BMS and native moves or equate the two published conventions for well-order presentations.
 
@@ -33,8 +35,9 @@ The result is an external calibration of the specified stock presentations. It i
 
 ## Background
 
-- Gerhard Gentzen, *Die Widerspruchsfreiheit der reinen Zahlentheorie* (1936), for the classical ε₀ analysis of first-order arithmetic.
+- Gerhard Gentzen, [*Die Widerspruchsfreiheit der reinen Zahlentheorie*](https://doi.org/10.1007/BF01565428), *Mathematische Annalen* 112 (1936), 493–565, for the classical ε₀ analysis of first-order arithmetic.
 - Michael Rathjen, [*Goodstein revisited*](https://arxiv.org/abs/1405.4484), for hereditary base change, ordinal descent, and the distinctions among the termination statements.
+- Rachel Hunter, [*Well-Orderedness of the Bashicu Matrix System*](https://arxiv.org/abs/2307.04606v3), for the well-ordering argument underlying the BM4 comparison.
 - Henry Towsner, [*Proofs that Modify Proofs*](https://arxiv.org/abs/2403.17922), for a different approach to analysis of full second-order arithmetic.
 - Adam P. Goucher, [*The proof-theoretic ordinal of Z₂ and the Bashicu matrix system*](https://github.com/apgoucher/z2_eq_bm4/tree/9bd7bb00bf9f6f191be45704c38b9f019278765c), for the published BMS route. The optional compatibility replay uses his literal `bm4WellOrdered` at that revision. It is an imported, checked theorem there, not an assumption of the native proof.
 
