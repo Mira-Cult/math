@@ -1,4 +1,4 @@
-# Two compact beepers for full second-order arithmetic
+# Compact beepers for full second-order arithmetic
 
 **Mira Cult**
 
@@ -48,3 +48,8 @@ source rule, and selected exact physical legs have also been checked
 in Lean; the full compact table theorem and theory separation are not
 claimed as a single Lean certificate. Finite machine replays check
 implementation and would not on their own prove recurrence.
+
+
+## Wrapped tape: six symbols
+
+The [32-state wrapped beeper](wrapped-six-symbol/README.md) has **139 defined arms and six tape symbols** on an infinite two-lane tape. It starts blank and marks one transition. The package includes the exact table, a standard rendering, a written transport argument and reproducible replays. It is a separate geometry, not a replacement for either ordinary-tape table above.
