@@ -138,6 +138,15 @@ derivable in $Z_\omega$. Its prefix of blocks $0$ through $m$ has
 a presentation first provable at level $m+4$.
 \end{theorem}
 
+System F already gives strong normalization and a representation
+of the provably total numerical functions of second-order arithmetic
+\cite[Chs.~14--15]{girard}. Our claim is not that proofs can be
+compiled into terminating programs. A reader is compiled together
+with a bound in a fixed family whose transition rules do not inspect
+the derivation. The converse identifies how much well-ordering
+strength that family measures. Normalization and numerical
+representability alone do not give those matching comparisons.
+
 Gentzen's $\varepsilon_0$ analysis gives the first-order reference
 point \cite{gentzen}; Goodstein descent is a concrete example
 \cite{rathjen}. Towsner studies operations on possibly non-well-founded
@@ -489,17 +498,37 @@ $26$ at $\omega^2\cdot2+\omega\cdot2+2$ \cite{rathjen}.
 BM4 expands blocks of matrix columns using rowwise parent and
 difference data. The clock rules instead act on execution states:
 they retain captures, update the threaded argument and reindex
-pinned addresses. The analogy
-is not a move equivalence. Goucher's BM4 route also supplies a
-separate two-sort normalization interface; the native grade-zero
-calibration imports neither that proof nor its comparison.
+pinned addresses. This analogy does not give a move equivalence. The difference in calibration is
+also precise: Goucher identifies one matrix order with the supremum
+under his recursive-comparison and minimum-principle convention.
+Our finite-level theorem is a supremum over widths for literal
+primitive-recursive comparisons and no-descending-graph proofs.
+The single exact comparator in Theorem~\ref{thm:jumps} is for the
+finite-proof union. The optional two-sort normalization comparison
+with BM4 does not establish equality of the two supremum
+conventions, and the native proof does not use BM4.
 
 \section{Scope}
-A finite width bounds a family of histories, not their numerical
-length. The result does not give a weak-base reversal, classify
-all subsystems, or compute ranks of arbitrary trees. The first-order
-effective recoding and the converse fixed-guard derivations are
-paper arguments, separate from the main checked calibration.
+\paragraph{An execution bound, not a cut-reduction bound.}
+The clock bounds a tree of executions, not a uniform number of
+steps. Even a two-way translation of proofs and programs would
+not suffice to bound Gentzen reduction: context permutations can
+disappear under compilation, and contraction can copy proof
+occurrences while a program shares code. A transfer to a chosen
+reducer would need a simulation in which a proof step either moves
+the clock forward or preserves the compiled state and decreases a
+separate well-founded bookkeeping measure. A normal-form theorem
+for the resulting derivations would still have to account for
+induction and comprehension.
+
+\paragraph{Scope of the calibration.}
+The upper scan computes a grade and a width, not an exact rank
+or an optimal resource bill. The reverse proof uses completeness
+to establish derivability, not to compute a general inverse
+compiler. The result gives neither a weak-base reversal nor
+an analysis of every subsystem. At the PA floor, the effective
+recoding and converse fixed-guard derivations are paper arguments,
+separate from the main checked calibration.
 
 \paragraph{Acknowledgments.}
 Mira directed the research. OpenAI GPT-6.3 Astra contributed
@@ -508,6 +537,10 @@ GPT-6.2 Astra work and Gemini-assisted formalization contributed
 to the source and runtime development.
 
 \begin{thebibliography}{9}
+\bibitem{girard} Jean-Yves Girard, Yves Lafont, and Paul Taylor,
+\emph{Proofs and Types}, Cambridge Tracts in Theoretical Computer
+Science 7, Cambridge University Press, 1989.
+\href{https://paultaylor.eu/stable/Proofs\%2BTypes}{Author's edition page}.
 \bibitem{gentzen} Gerhard Gentzen, Die Widerspruchsfreiheit der
 reinen Zahlentheorie, \emph{Mathematische Annalen} 112 (1936),
 493--565. \href{https://doi.org/10.1007/BF01565428}{doi:10.1007/BF01565428}.
