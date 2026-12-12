@@ -1,0 +1,10 @@
+#lang racket/base
+(require racket/list racket/match json "six-rail.rkt")
+(match-define (vector source role carrier dst) (current-command-line-arguments))
+(define m (lower (read-raw source) 42 (string->number role) (string->number carrier) #:pack? #t))
+(call-with-output-file (string-append dst ".rktd") (lambda (p) (write (layout-wire m) p) (newline p)) #:exists 'truncate)
+(call-with-output-file (string-append dst ".json") (lambda (p)
+  (write-json (hasheq 'role (layout-role m) 'carrier (layout-carrier m) 'tag (layout-tag m)
+                     'states (layout-states m) 'glyphs (layout-glyphs m) 'filled (layout-filled m)
+                     'start (third (layout-wire m))
+                     'rows (last (layout-wire m))) p)) #:exists 'truncate)
