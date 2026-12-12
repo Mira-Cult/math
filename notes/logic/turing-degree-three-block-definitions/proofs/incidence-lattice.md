@@ -1,7 +1,5 @@
 # Construction of the numerical incidence lattice
 
-This proof excerpt supplies the numbered construction used in the three-block argument. Section numbers are retained so the proof references stay exact.
-
 ## 1. True numerical rails
 
 Make finitely many disjoint sorts of atoms $`n_{i,k}`$, one per $`k\in\omega`$ in each role $`i`$, and one breaker atom $`z_i`$ per role. For each required sorted argument signature $`(i_1,\ldots,i_r)`$ with distinct roles, adjoin a private marker for each tuple $`(k_1,\ldots,k_r)`$. Its only atom predecessors are $`n_{i_j,k_j}`$ for its own arguments. Markers do not lie below other markers.

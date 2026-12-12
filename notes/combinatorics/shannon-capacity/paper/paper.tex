@@ -1,4 +1,5 @@
 \documentclass[11pt]{article}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{hyperref}
@@ -489,12 +490,12 @@ Under addition, weights and vectors both add. For products set
 \[
 (w,m)(w',m')=(ww',wm'+w'm).
 \]
-For \(w>0\), put \(\mu(w,m)=m/w\). A sum takes the
+For \(T=(w,m)\) write \(|T|=w\), and for \(w>0\) put \(\mu(T)=m/w\). A sum takes the
 weight-proportional average of its count vectors, and a product adds
 mean counts.
 
 Choose positive rational prices \(\gamma_k\), \(1\leq k\leq9\).
-For each \(k\), choose a probability distribution \(p_{bj}\) on pairs
+For each \(k\), choose a rational probability distribution \(p_{bj}\) on pairs
 consisting of a list \(b\) and a distinguished entry \(j\) with
 \(k_j=k\). A right mark of type \((k,e)\) uses entry \(j\) of a word in
 \(J_b\), with its other entries filled at anchors. Define \(D_{(k,e)}\)
@@ -522,7 +523,7 @@ T_{s,h}=
 \sum_{a\in\{P,Q\}^4}H_{(h,h,h,h)}(a)
 \prod_{i=1}^4U_{(s,(h,a_i))}.
 \]
-If \(T=(w,m)\) with \(w>0\), choose \(0<r\leq w^{1/4}\) and write
+If \(T=(w,m)\) with \(w>0\), choose a rational \(0<r\leq w^{1/4}\) and write
 \[
 Q_4(T)=\left(r,\frac{r}{4w}m\right),\qquad
 E_s=U_{(s)}+\sum_hQ_4(T_{s,h}).
@@ -590,18 +591,28 @@ the partial-code property of the remaining factors separates choices
 within one product.
 
 For the weight count, temporarily divide every consumed width-\(5k\)
-anchor weight by \(\gamma_k\). Averaging over schedules gives exactly
-\eqref{eq:D}, because the \(p_{bj}\) sum to one for every width.
-Combining left and right block weights gives \eqref{eq:U}--\eqref{eq:F}.
-For each positive sum with weights \(w_i\), use every permutation of a
-multiset containing the \(i\)-th alternative in proportion \(w_i/\sum_j
-w_j\). This realizes its weighted mean count vector exactly, and
-Stirling's formula gives rate \(\sum_iw_i\). Apply this choice
-successively from the outer sums inward. Pool equal subexpressions at
-each stage. Grouping second marks in fours gives per-position mean
-\(m/(4w)\) and rate at least \(r\). Every frequency is rational, so a
-sufficiently divisible \(N\) makes all counts integral, including
-consumption of exactly \(NA_k\) anchors of each width in every level.
+anchor weight by \(\gamma_k\). Count pairs of a random schedule and a
+filling, weighted by the schedule probability times the weight of the
+filling. For each filling, independence sums unused schedule choices
+out to one. Thus every used right-mark instruction contributes
+\(p_{bj}\), as in \eqref{eq:D}; summing filling alternatives gives
+\eqref{eq:U}--\eqref{eq:F}.
+
+Inside this joint sum retain only fillings having the specified exact
+types at every level. At a positive sum with alternative weights
+\(w_i\), use each alternative in proportion \(w_i/\sum_j w_j\)
+among all occurrences of the sum. For \(M\) occurrences, the
+multinomial weight has \(M\)-th root tending to \(\sum_i w_i\) by
+Stirling's formula. Apply the count from the outer sums inward,
+pooling repeated subexpressions. A product adds the anchor demands
+of its factors. For a group of four second marks, use the exact
+type of the underlying sum \(T=(w,m)\); its mean count per
+position is \(m/(4w)\) and its rate per position is \(w^{1/4}\geq r\).
+The expressions are finite and the proportions rational, so a
+single divisibility condition on \(N\) clears all multiplicities
+including the groups of four. Every retained schedule--filling pair
+consumes exactly \(NA_k\) anchors of width \(5k\) at each level.
+We do not assert this count for an unconditioned random schedule.
 
 By \eqref{eq:target-tests}, the limiting target factor is
 \begin{equation}
@@ -620,8 +631,7 @@ The limiting factor per target is at least
 \end{equation}
 Here \(Ku+\sum_kA_k=K\) by \eqref{eq:AK}. The extra \(54N\) anchors
 of each width have fixed positive contributions totaling \(c^N\) for
-some \(c>0\) independent of \(L,N\). The finite loss in completing
-second marks is another positive constant. Choose \(L\) so large that
+some \(c>0\) independent of \(L,N\). The divisibility condition avoids leftover second marks. Choose \(L\) so large that
 \(R^Lc>1\), then take sufficiently large divisible \(N\). Averaging
 over the finite collection of schedules gives total weight greater than
 one, so some fixed schedule has a partial code of weight greater than

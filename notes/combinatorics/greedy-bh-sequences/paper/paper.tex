@@ -1,4 +1,5 @@
 \documentclass[11pt]{article}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[T1]{fontenc}
@@ -306,26 +307,18 @@ This is the volume of $\{z\in\R^d:\pos(z)\leq1-t,\ \negc(z)\leq1\}$. Integrating
 =\frac{V_{d+1}}2.
 \end{equation}
 For the last equality, the summand with $j=i+1$ is $j/(d+1)$ times the $j$th summand in $V_{d+1}$. Those summands are symmetric under $j\mapsto d+1-j$, so their weighted mean index is $(d+1)/2$.
-The safe-trial estimate gives $c\leq1$. If $u_0=V_{d+1}/(2c)>1$, it also gives $c_k\leq c<V_{d+1}/2$. Suppose instead $u_0\leq1$. For $y=Lx$ with $x$ uniformly distributed on $[0,1)^d$, count strict violations of \eqref{eq:limit-test}. Only primitive pairs $(m,n)$ need to be counted, where primitive means that no integer greater than one divides $m,n_1,\ldots,n_d$. Division by a common divisor preserves both strict inequalities. A violating pair necessarily has $m<1/u$.
+The safe-trial estimate gives $c\leq1$. If $u_0=V_{d+1}/(2c)>1$, it also gives $c_k\leq c<V_{d+1}/2$. Suppose instead $u_0\leq1$. For $y=Lx$ with $x$ uniformly distributed on $[0,1)^d$, count strict violations of \eqref{eq:limit-test}. Count all pairs $(m,n)$; no primitivity restriction is needed. A violating pair necessarily has $m<1/u$.
 
 The point $Lx$ need not lie in $\mathcal Q$. Translate it by an element of $L\Z^d$ and reduce its coordinates into $\mathcal Q$, using the upper triangular form of $L$ from last coordinate to first. This does not change whether a violation exists, since replacing $y$ by $y+Lz$ only reindexes $n$ by $mz$. Thus a point with no violation gives an allowed $y$ in Proposition~\ref{prop:leading}.
 
-For each such $m$, averaging over $x$ gives expected number of violating translates
-\[
-\frac{W_d(mu)}{c}\prod_{p\mid m}(1-p^{-d}),
-\]
-where the product is over distinct prime divisors. To verify this formula, set $w=mx+n$. As $x$ ranges over the unit cube and $n$ ranges over primitive residue classes, each point of $\R^d$ is counted with multiplicity
-\[
-m^d\prod_{p\mid m}(1-p^{-d}).
-\]
-Indeed, for each prime divisor $p$ of $m$, the fraction of residue vectors modulo $p$ whose $d$ coordinates are all divisible by $p$ is $p^{-d}$. The Chinese remainder theorem gives the product over the distinct primes. The Jacobian of $x\mapsto mx+n$ contributes $m^{-d}$, and the linear map $w\mapsto Lw$ has Jacobian $c$.
+For each such $m$, averaging over $x$ gives the expected number \(W_d(mu)/c\) of violating translates. Under \(w=mx+n\), almost every point is counted \(m^d\) times as \(n\) ranges over \(\mathbb Z^d\); that factor cancels the Jacobian \(m^d\) of the change from \(x\) to \(w\). The map \(w\mapsto Lw\) changes volume by \(c\).
 
 The polynomial $W_d$ is strictly decreasing for $d\geq1$. Since $c\leq1$ and $V_{d+1}/2>1/k!$, we have $u_0>1/k!$. For $u_0$, its right Riemann sum satisfies
 \[
 u_0\sum_{1\leq m\leq1/u_0}W_d(mu_0)
 <\int_0^1W_d(t)\,dt=cu_0.
 \]
-By continuity, the same strict inequality holds for some $u<u_0$ sufficiently close to $u_0$, with the sum taken over $m<1/u$. Such a $u$ can also be chosen above $1/k!$. Dropping the prime factors only increases the sum. The expected number of strict violations is therefore less than one, so some $y$ has none. Proposition~\ref{prop:leading} gives $c_k\leq cu$. Letting $u$ increase to $u_0$ proves $c_k\leq V_{d+1}/2$.
+By continuity, the same strict inequality holds for some $u<u_0$ sufficiently close to $u_0$, with the sum taken over $m<1/u$. Such a $u$ can also be chosen above $1/k!$. The expected number of strict violations is therefore less than one, so some $y$ has none. Proposition~\ref{prop:leading} gives $c_k\leq cu$. Letting $u$ increase to $u_0$ proves $c_k\leq V_{d+1}/2$.
 
 Finally, Stirling's formula and $\binom{2j}{j}=\exp(j\log4+O(\log j))$ give $\log V_j=-j\log j+O(j)$, proving the logarithmic estimate.
 \end{proof}
@@ -445,7 +438,7 @@ For $k=4$, the formula quoted in the introduction separates as
 \frac12h^3+\frac32h^2+\frac32h+\frac12,&h\equiv1\pmod2.
 \end{cases}
 \]
-Both constituents have degree three, as Theorem~\ref{thm:main} predicts. This example also shows why exact degree does not imply a single leading coefficient across all residue classes.
+Both constituents have degree three, as Theorem~\ref{thm:main} predicts. Their leading coefficients agree; the quadratic and constant coefficients distinguish the two constituents.
 
 Theorem~\ref{thm:period} concerns common progressions. It does not say that the individual sequence $p_k$ is increasing, nor does it give a linear lower bound for every $p_k$. Its direct conclusion is that the cumulative least common multiple grows at least linearly along a subsequence. The maximum individual period through index $k$ must grow at least logarithmically. Determining the constituent polynomials, their least periods, and their earliest valid orders remains a separate problem at general indices.
 

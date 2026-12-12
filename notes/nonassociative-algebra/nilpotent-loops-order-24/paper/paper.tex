@@ -1,4 +1,5 @@
 \documentclass[11pt]{article}
+\usepackage{lmodern}
 
 \usepackage[margin=1.08in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -7,7 +8,6 @@
 \usepackage{microtype}
 \usepackage{hyperref}
 \usepackage{url}
-\usepackage[group-separator={\,},group-minimum-digits=4]{siunitx}
 
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 \setlist{nosep,leftmargin=2em}
@@ -52,7 +52,7 @@ zx=xz,\qquad z(xy)=(zx)y,\qquad (xz)y=x(zy),\qquad (xy)z=x(yz)
 \]
 for all $x,y$. The center is an abelian normal subloop, so its order divides $|L|$. Write $\zeta_0(L)=\{1\}$ and define $\zeta_{i+1}(L)/\zeta_i(L)=Z(L/\zeta_i(L))$. A finite loop is centrally nilpotent when $\zeta_c(L)=L$ for some $c$. We count loops up to isomorphism, not isotopy.
 
-Daly and Vojt\v{t}\v{e}chovsk\'y developed a cocycle and cohomology method for enumerating centrally nilpotent loops. Their enumeration covers every order below $24$ and gives $2,623,755$ classes at order $12$ [DV09, Theorem 2.1 and \S9.3, Table 2]. Iftikhar and Nagy later formulated central-extension isomorphism as an affine action on normalized functions and reported a count for several elementary-torsion strata at order $24$ [IN26, Theorem 4.8 and \S8, Table 2]. Their convention is
+Daly and Vojt\v{e}chovsk\'y developed a cocycle and cohomology method for enumerating centrally nilpotent loops. Their enumeration covers every order below $24$ and gives $2,623,755$ classes at order $12$ [DV09, Theorem 2.1 and \S9.3, Table 2]. Iftikhar and Nagy later formulated central-extension isomorphism as an affine action on normalized functions and reported a count for several elementary-torsion strata at order $24$ [IN26, Theorem 4.8 and \S8, Table 2]. Their convention is
 \[
 Z_p(L)=\{z\in Z(L):pz=0\},
 \]
@@ -187,7 +187,7 @@ with its standard flag of dimensions $D$ in the first factor and, when $e=1$, th
 
 Every flag of dimension sequence $D$ in an elementary abelian group is conjugate to the standard flag by an automorphism, as is seen by extending an adapted basis. The order-three factor is canonical when it is present. Thus these fixed marked kernels cover all flags counted by $M_D^e$.
 
-The auxiliary nilpotent bases needed are the trivial loop, the loops of prime order, the two loops of order four, and the three loops of order six. The order-four loops are the two central extensions of $C_2$ by $C_2$, both groups. For order six, every nilpotent loop has a central subgroup of order two or three. A central extension of $C_2$ by $C_3$ is abelian and yields the single group $C_6$, which also has a central subgroup of order two. Thus every order-six loop is represented among the sixteen normalized functions for an extension of $C_3$ by $C_2$. The code tests all identity-fixing permutations of their six points and retains three isomorphism types in total. Every automorphism group used in the later orbit averages is also computed by testing all permutations that fix the identity and preserve the multiplication table and marked subgroups. Thus no unlisted quotient type or automorphism enters the finite sums.
+The auxiliary nilpotent bases needed are the trivial loop, the loops of prime order, the two loops of order four, and the three loops of order six. The order-four loops are the two central extensions of $C_2$ by $C_2$, both groups. For order six, every nilpotent loop has a central subgroup of order two or three. With kernel $C_3$ and quotient $C_2$, every normalized function satisfies the cocycle identity: the only triple of nonidentity quotient elements is $(1,1,1)$, and the same term occurs on both sides. The resulting group is abelian and hence is $C_6$, which also has a central subgroup of order two. Thus every order-six loop is represented among the sixteen normalized functions with kernel $C_2$ and quotient $C_3$. The code tests all identity-fixing permutations of their six points and retains three isomorphism types in total. Every automorphism group used in the later orbit averages is also computed by testing all permutations that fix the identity and preserve the multiplication table and marked subgroups. Thus no unlisted quotient type or automorphism enters the finite sums.
 
 To evaluate \eqref{eq:coker}, split $A$ into its primary components. For a primary factor $A=\prod_i C_{q_i}$, with $q_i=p^{s_i}$ and $q=p^{\max_i s_i}$, write the coordinate equations of $\Phi_{a,b}$ over $\Z/q$. For each ordered pair of nonidentity elements $x,y\in J$ and each target coordinate $i$, the equation is
 \begin{equation}\label{eq:matrix}
@@ -277,8 +277,8 @@ The successive-extension sums give
 \toprule
 Kernel $C_p$ & Nilpotent quotient classes & Marked extensions\\
 \midrule
-$C_2$ & \num{2623755} & \num{3403607706035071753554129211597390348288}\\
-$C_3$ & \num{139} & \num{2318640494101035419767}\\
+$C_2$ & \ensuremath{2\,623\,755} & \ensuremath{3\,403\,607\,706\,035\,071\,753\,554\,129\,211\,597\,390\,348\,288}\\
+$C_3$ & \ensuremath{139} & \ensuremath{2\,318\,640\,494\,101\,035\,419\,767}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -291,21 +291,21 @@ The one-extension calculations and the successive-extension counts give the foll
 \toprule
 $D$ & $M_D^0$ & $M_D^1$\\
 \midrule
-$1$ & \num{3403607706035071753554129211597390348288} & \num{39804}\\
-$2$ & \num{641384579073} & \num{2}\\
-$12$ & \num{1924149542912} & \num{3}\\
-$3$ & \num{4} & \num{1}\\
-$13$ & \num{8} & \num{1}\\
-$23$ & \num{8} & \num{1}\\
-$123$ & \num{13} & \num{1}\\
+$1$ & \ensuremath{3\,403\,607\,706\,035\,071\,753\,554\,129\,211\,597\,390\,348\,288} & \ensuremath{39\,804}\\
+$2$ & \ensuremath{641\,384\,579\,073} & \ensuremath{2}\\
+$12$ & \ensuremath{1\,924\,149\,542\,912} & \ensuremath{3}\\
+$3$ & \ensuremath{4} & \ensuremath{1}\\
+$13$ & \ensuremath{8} & \ensuremath{1}\\
+$23$ & \ensuremath{8} & \ensuremath{1}\\
+$123$ & \ensuremath{13} & \ensuremath{1}\\
 \bottomrule
 \end{tabular}
 \end{center}
 Applying \eqref{eq:R} gives
 \begin{align*}
-R_1^0&=\num{3403607706035071753554129209673240805381},&
-R_2^0&=\num{641384579065},& R_3^0&=4,\\
-R_1^1&=\num{39801},& R_2^1&=1,& R_3^1&=1.
+R_1^0&=\ensuremath{3\,403\,607\,706\,035\,071\,753\,554\,129\,209\,673\,240\,805\,381},&
+R_2^0&=\ensuremath{641\,384\,579\,065},& R_3^0&=4,\\
+R_1^1&=\ensuremath{39\,801},& R_2^1&=1,& R_3^1&=1.
 \end{align*}
 Together with $P=2,318,640,494,101,035,419,767$, formula \eqref{eq:total} yields the total in Theorem~\ref{thm:main}.
 
@@ -315,8 +315,8 @@ For the exact full-center subcounts, let $U^e$ count a marked central $C_4$, let
 \toprule
 $e$ & $U^e$ & $T^e$ & $Y^e$\\
 \midrule
-$0$ & \num{1374392942592} & \num{18} & \num{15}\\
-$1$ & \num{2} & \num{1} & \num{1}\\
+$0$ & \ensuremath{1\,374\,392\,942\,592} & \ensuremath{18} & \ensuremath{15}\\
+$1$ & \ensuremath{2} & \ensuremath{1} & \ensuremath{1}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -325,9 +325,9 @@ The $2$-primary part of a center in a loop of order $24$ has order at most eight
 It follows that the exact center counts are
 \begin{align*}
 \#\{Z(L)\cong C_2\}&=R_1^0-R_1^1-A^0+A^1
-=\num{3403607706035071753554129208298847823007},\\
+=\ensuremath{3\,403\,607\,706\,035\,071\,753\,554\,129\,208\,298\,847\,823\,007},\\
 \#\{Z(L)\cong C_4\}&=A^0-A^1-Y^0+Y^1
-=\num{1374392942559},\\
+=\ensuremath{1\,374\,392\,942\,559},\\
 \#\{Z(L)\cong C_6\}&=R_1^1-A^1=39800,\\
 \#\{Z(L)\cong C_8\}&=Y^0-Y^1=14.
 \end{align*}

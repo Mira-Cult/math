@@ -1,7 +1,5 @@
 # Numbering the actual lower ideal and checking signed truth tables
 
-This proof excerpt supplies the numbered construction used in the three-block argument. Section numbers are retained so the proof references stay exact.
-
 ## 1. Genuine numbered rows of a whole actual countable ideal
 
 A leading packet supplies degrees $`p,q`$ and uses the actual cut

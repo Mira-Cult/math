@@ -1,7 +1,5 @@
 # Principal projections and signed pad tables
 
-This proof excerpt supplies the numbered construction used in the three-block argument. Section numbers are retained so the proof references stay exact.
-
 ## 1. Principal projections and onto certificates by relative separation
 
 Let $`N`$ be a putative numerical label domain, with an actual degree $`g_i`$ for a label $`i`$. The variables for $`g_i`$ are assumed to be the labels themselves, or already available through a positive $`\Sigma_1`$ association. In this subsection all uses of $`N`$ and declared source table/complement entries must have positive $`\Sigma_1`$ tests; this is a hypothesis about the further numerical compiler. Write $`w_i=g_i\vee h`$, for one degree $`h`$, and let the actual target $`I`$ be an exact-pair ideal bounded by $`B`$, with quantifier-free test $`I(d)`$.

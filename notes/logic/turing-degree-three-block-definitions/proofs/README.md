@@ -1,6 +1,6 @@
 # Proof guide
 
-The [main proof](../proof.md) contains the uniform compiler for $\Delta^0_2$ singletons and the matching lower bound. In the guide below, a proof labeled “excerpt” supplies only the sections used; older conditional routes are not premises of the final theorem.
+The [main proof](../proof.md) contains the uniform compiler for $\Delta^0_2$ singletons and the matching lower bound. In the guide below, the supporting notes give the constructions used in the final proof.
 
 | Part of the proof | Arguments |
 | --- | --- |

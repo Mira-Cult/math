@@ -1,6 +1,6 @@
 # One arithmetic cap on a countable N-chain forces an ANR anchor and three-block arithmetic in both signs
 
-The result is conditional on the mathematical inputs specified here, in particular the nonhigh auxiliary theorem and the earlier anchored arithmetic compiler; it is not a formal verification. There are two separate assertions.
+We use the nonhigh auxiliary theorem and the anchored arithmetic compiler to prove two assertions.
 
 * There is a pure-order, parameter-free $`\Sigma_3`$ formula $`E(h)`$ true of $`0'`$ such that **every** $`h`$ satisfying it is array nonrecursive (ANR).
 * Every ordinary arithmetic relation on finitely many representative reals invariant under Turing equivalence in each coordinate has **both** a pure $`\Pi_3`$ definition and a pure $`\Sigma_3`$ definition on the whole Turing degrees. The two syntactic translations are effective; there is no support assumption or prescribed finite-jump bound on the input tuple.
@@ -123,5 +123,3 @@ The support promise holds by construction. Denote the resulting pure $`\Sigma_3`
 If $`R`$ is false use $`h=K`$; if $`R`$ is true any occupied cap is ANR and its join with the tuple remains ANR. The right side is pure $`\Sigma_3`$ by merging independent packets and their tests, with $`h`$ in the first block. This gives the $`\Pi_3`$ sign of $`R`$; apply the identical construction to the arithmetic predicate $`\neg R`$ for the opposite sign. This includes zero tuples and nonarithmetical input degrees.
 
 For example, the true jump graph and both jump comparisons now have both block signs on arbitrary inputs. Each arithmetically specified representative gives both signs for its degree equality, uniformly in the arithmetic specification. This does not assert that every real, or every degree, has an arithmetic singleton definition. Nor is the anchor test itself claimed to isolate $`K`$.
-
-**Review record.** The independent gate reviewer checked §§1–2 of the 12,545-byte draft, the adversarial reviewer checked §§2–4, and the coordinator checked §§1–4 including the original Small statement and the true signed-chart and arithmetic signs. The mathematical text is unchanged.

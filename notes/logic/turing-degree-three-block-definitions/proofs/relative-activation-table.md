@@ -77,7 +77,3 @@ If the support promise allows $`X=0`$ as another exception, include $`X>0`$ in (
 ## Scope
 
 The argument applies, for instance, to a principal containing any genuine c.e.-and-above pair, even without an identified or uniformly selectable such pair. It says nothing by itself about a nonzero AR principal containing **no** pair $`b<y\le b'`$. For example a hyperimmune-free principal has no such pair: every lower remains hyperimmune-free over any smaller base, whereas a proper limit-computable extension computes its own first agreement times with longer and longer prefixes of a base-computable approximation. Indeed for a limit approximation $`A_s\to A`$ over the base take $`f(n)=\min\{s\ge n:A_s\upharpoonright n=A\upharpoonright n\}`$. If a base-computable bound $`h`$ held past a fixed cutoff, then on input $`k`$ one could find $`n>k`$ past the cutoff with bit $`k`$ constant throughout $`[n,h(n)]`$. Such $`n`$ exist by convergence, and that bit is correct by $`f(n)\le h(n)`$, contradicting properness.
-
-## Independent checks
-
-The exact 9,077-byte review draft passed root and Adversary on §2, including the universal opening of positive entries and the absence of a post-tester join, and Race on §§1,3 and scope. These checks import the cited signed-table and ANR-supported compiler results, as well as the relative activation argument.

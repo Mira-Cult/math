@@ -1,7 +1,5 @@
 # The relative jump comparison
 
-This proof excerpt supplies the numbered construction used in the three-block argument. Section numbers are retained so the proof references stay exact.
-
 ## 1. A relative activation
 
 Write $`K=0'`$. All statements concern the genuine Turing degrees. Arithmetic relations on degrees mean ordinary arithmetic predicates of representative tapes invariant under replacing each tape by a Turing-equivalent one. Blocks here are finite alternating blocks of degree quantifiers; no jump, zero, join or degree constant belongs to the final language.

@@ -18,7 +18,3 @@ F'\equiv_T F\oplus K\equiv_T A\oplus F
 ```
 
 Thus $`m=\deg F`$ really does satisfy $`m'=x\vee m=x\vee K`$, including for arbitrary positive $`x`$ outside the subhalting cone. No later use of the join identities needs a modified hypothesis.
-
-## Independent audit
-
-The coordinating reader checked the exact 2,035-byte correction, including the reverse decoding for positive inputs not below the ordinary halting degree. The adversarial reader separately checked the identical two-bit repair in the 14,642-byte bounded-gate manuscript.

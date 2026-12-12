@@ -1,4 +1,5 @@
 \documentclass[11pt]{article}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{microtype}
@@ -252,13 +253,32 @@ Let $T=D\cup W$ be a balanced branch whose two children $D,W$ are balanced and e
 \begin{proof}
 Write $S=E-T$, and let $P,Q$ be the initial parts in $T$, with $P_D,P_W$ and $Q_D,Q_W$ their child parts. The pairwise interactions of $S,D,W$ are one. For $Z\subseteq S$ put $d_D(Z)=\ib(D,Z)$ and $d_W(Z)=\ib(W,Z)$. Saturation and the rank identity show that if a child part of $P$ sees $S$, then the profile of $P$ is $d_D$ or $d_W$; the same holds if it sees the other child. These statements also hold for $Q$.
 
-First suppose $I,J$ are two exterior middle parts, each compatible with both $P,Q$, so all four unions with $P,Q$ are bases. Combining the two child transfer orders in opposite orientations gives a direct reversal of $P,Q$ with $I,J$ fixed, except possibly when one of $I,J$ has values $(d_D,d_W)=(1,1)$ and the other has values $(0,0)$. To see this, between the first and last child transfers one child is full and the other low. The full child combines with either exterior part when its interaction with that part is zero; either assignment works unless the two exterior values are exactly the exceptional pair above. In that exceptional case, say $d_W(I)=d_W(J)=1$. Then
-\[
- \ib(D,W+I)=\ib(D,W)+\ib(T,I)-\ib(W,I)=1,
-\]
-and likewise with $J$. Neither $P_D$ nor $Q_D$ can see $W$, since then the corresponding parent profile would be $d_W$. Reverse $P_D,Q_D$ in the minor obtained by contracting $W$. Saturation makes every intermediate part compatible with both $I,J$. Next reverse $P_W,Q_W$ after contracting $S$; the initial basis tests make every intermediate part compatible with either exterior part. This gives the direct reversal in the remaining case.
+First suppose $I,J$ are exterior middle parts each compatible with
+both $P,Q$. Opposite child transfers give a direct reversal when
+$d_D(I)=d_W(J)=0$ or $d_W(I)=d_D(J)=0$: in the intermediate state
+each full child must avoid the exterior part on its side.
+If neither assignment works, the two signatures $(d_D,d_W)(I)$ and
+$(d_D,d_W)(J)$ either share a $1$ in one coordinate or are
+$(1,1),(0,0)$ in some order.
 
-We next construct a transfer order in $T$. If the profiles of $P,Q$ are both $d_D$ (or both $d_W$), exchange the exterior after contracting that child and insert the direct reversal at the initial state. Otherwise, to begin a transfer in child $D$, holding $W$ fixed requires
+In the shared-$1$ case, assume $d_W(I)=d_W(J)=1$ by symmetry.
+Neither $P_D$ nor $Q_D$ sees $W$: otherwise the rank identity gives
+interaction one between its union with $W$ and $S$, and saturation
+makes its parent profile $d_W$, contrary to compatibility with $I$.
+Neither $P_W$ nor $Q_W$ sees $S$, for the same profile reason. Now
+\[
+ \ib(D,W+I)=\ib(D,W)+\ib(T,I)-\ib(W,I)=1=\ib(D,W),
+\]
+and likewise with $J$. Reverse $P_D,Q_D$ after contracting $W$.
+Each intermediate part avoids $W$ and hence, by saturation, avoids
+$W+I$ and $W+J$. With the $W$ parts fixed, the basis tests stay valid.
+Then reverse $P_W,Q_W$ after contracting $S$. Each intermediate
+$W$ part avoids $S$, and the fixed $D$ parts avoid its union with either
+exterior part by the same saturation equality. Thus both reversals lift.
+The only signature pair not covered by these direct reversals is
+$(1,1),(0,0)$.
+
+We next construct a transfer order in $T$. If the profiles of $P,Q$ are both $d_D$ (or both $d_W$), exchange the exterior after contracting that child and insert the direct reversal at the initial state. The exceptional signature pair cannot occur there, since its $(1,1)$ part would block the shared profile. Otherwise, to begin a transfer in child $D$, holding $W$ fixed requires
 \[
  \ib(P_W,S)=0,\qquad \ib(Q_W,D)=0.
 \]
@@ -309,7 +329,7 @@ Use the end-transfer order already proved, with its two final transfers $w,z$. T
 
 \subsection{Balanced parent with two balanced children}
 
-Let $T=D\cup W$ be balanced with two balanced children. The balanced-join lemma gives a transfer order and distinct profiles for the initial parts of $T$. We claim the child parts of the initial parent parts are ordinary at the junction. If some child part were nonordinary, the rank rules would force its parent part to have profile $d_D$ or $d_W$. If the two parent parts shared a blocker, the junction rules would force their profiles to be $d_D,d_W$ in some order; the blocker would then see both children. Saturation would force the nonordinary child part to induce both profiles on its parent part, a contradiction. Thus the two parent parts have disjoint blocker sets. Replace $T$ by two markers for these parent parts and prescribe $h$ last in the resulting smaller matroid on $S$ and the markers. Separate marker moves lift by the transfer order; a direct marker swap lifts by the direct reversal from the balanced-join lemma. This gives a full exchange, contrary to minimality. Hence the child parts are ordinary.
+Let $T=D\cup W$ be balanced with two balanced children. The balanced-join lemma gives a transfer order and distinct profiles for the initial parts of $T$. We claim the child parts of the initial parent parts are ordinary at the junction. If some child part were nonordinary, the rank rules would force its parent part to have profile $d_D$ or $d_W$. If the two parent parts shared a blocker, the junction rules would force their profiles to be $d_D,d_W$ in some order; the blocker would then see both children. Saturation would force the nonordinary child part to induce both profiles on its parent part, a contradiction. Thus the two parent parts have disjoint blocker sets. Replace $T$ by two markers for these parent parts and prescribe $h$ last in the resulting smaller matroid on $S$ and the markers. Separate marker moves lift by the transfer order; a direct marker swap lifts by the direct reversal from the balanced-join lemma. At least one parent part has profile $d_D$ or $d_W$, so compatibility excludes a $(1,1)$ exterior signature at the swap. The resulting full exchange contradicts minimality. Hence the child parts are ordinary.
 
 For a branch of size at least six, choose a child $D$ with at least four labels. Use its three divisions. The prefix of a chosen division is the parent prefix, with $W$ stationary. At the division, the two parts of $D$ combine with the ordinary stationary parts of $W$; the junction rules show that the resulting blocker sets are disjoint in each coordinate. For the suffix, perform the suffix of $D$ and then a transfer order in $W$ in the same orientation, pairing the last transfer of the former with the first of the latter. If the suffix of $D$ is empty, use the transfer order in $W$ directly. During a child's transfer interval the other child is held at its initial or reversed partition with ordinary parts, so every full and low test is preserved. The balanced-join transfer order and these three divisions prove the balanced-branch assertion here.
 

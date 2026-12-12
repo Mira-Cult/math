@@ -1,4 +1,5 @@
 \documentclass[11pt]{article}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{microtype}
@@ -163,7 +164,7 @@ If \eqref{eq:N-condition} holds for every pair of forecast values, then
 \end{lemma}
 
 \begin{proof}
-Condition on $F$ and the signal value. The summands in \eqref{eq:N-condition}, divided by $D_i$, form a subprobability measure on $(S_1,S_2,M_i)$. For the actual conditional law, the four probabilities $p_{st}$ above are the marginals that occur in the orientation factors. The log-sum inequality bounds its entropy by the cross-entropy against this subprobability measure. The products $K_*$ and $K_{jk}$ contribute $L/(4/5)$. The two weight vectors contribute $-2\E[\pi\cdot\log z]$. The signal densities and uniform reference measure contribute $2\cH(M_i\mid A,B)-\log D_i$, because
+Fix the four histories $F$. The summands in \eqref{eq:N-condition} before averaging over the signal, divided by $D_i$, give a subprobability measure on the joint space of $(S_1,S_2,M_i)$. For the actual conditional law, the four probabilities $p_{st}$ above are the marginals that occur in the orientation factors. The log-sum inequality bounds its entropy by the cross-entropy against this subprobability measure. The products $K_*$ and $K_{jk}$ contribute $L/(4/5)$. The two weight vectors contribute $-2\E[\pi\cdot\log z]$. The signal densities and uniform reference measure contribute $2\cH(M_i\mid A,B)-\log D_i$, because
 \[
  \E\log\ell_{S_1}(M_i)=\log D_i-\cH(M_i\mid A,B),
 \]
@@ -469,7 +470,7 @@ Also $f_0(x)/(1-x)$ is increasing, so $(1-y)f_0(x)\geq(1-x)f_0(y)$. It follows, 
 \]
 Combining this with \eqref{eq:kernel-bound} and \eqref{eq:single-orientation} gives
 \begin{equation}\label{eq:low-gap}
- L+\kappa R\geq2Aqe-\bigl[A(S+z_0)^2-\eta S^2\bigr],
+ L+\kappa R\geq2\alpha qe-\bigl[\alpha(S+z_0)^2-\eta S^2\bigr],
  \qquad \eta=\frac{8(1-q)}{3(1+q)\log2}.
 \end{equation}
 
@@ -495,14 +496,14 @@ In this averaging, the high-forecast contribution to $\E h(x)$ is $e-z_0$, its c
 
 The numerical bounds
 \[
- 0.963<\eta<0.97,\qquad (A-\eta)c(r_0)>A,
+ 0.963<\eta<0.97,\qquad (\alpha-\eta)c(r_0)>\alpha,
 \]
 follow from $q=599/1000$, $\alpha=31/20$, $c(r_0)>4$, and $0.693<\log2<0.694$. The bracket in \eqref{eq:low-gap} is increasing in $S$. After using \eqref{eq:S-bound}, it decreases with $z_0\in[0,B/c(r_0)]$, and so is at most $(\alpha-\eta)B^2$. Moreover,
 \[
  \frac{B^2}{e}\leq
  \frac{2q\log2}{(1-r_0)(\log(1/r_0)+1-r_0)}<0.087,
 \]
-using $r_0<1/5400$, $8.59<\log5400<8.60$, and $\log2<0.694$. Therefore the bracket is less than $0.0511e$. Since $2Aq=1.8569$, we get
+using $r_0<1/5400$, $8.59<\log5400<8.60$, and $\log2<0.694$. Therefore the bracket is less than $0.0511e$. Since $2\alpha q=1.8569$, we get
 \[
  L+\kappa R>1.8058e\geq(1+\kappa)e+\min\{0.005e,10^{-6}\}
 \]
@@ -520,7 +521,7 @@ Suppose $10^{-3}\leq e\leq7/20$. The exact certificate source specifies a grid o
 \[
  0\leq\sigma(x)\leq0.9h(x)+0.1x.
 \]
-It suffices to check these inequalities at grid nodes because the right side is concave. Thus $b_0=\E\sigma(x)\in[0,0.39]$. Select the certificate plane whose interval contains $b_0$. In each forecast cell use a constant trial prior $\widetilde\tau=(ts,t(1-s),1-t)$ and a nonnegative rational parameter $\lambda$ from that plane. Swap the first two labels when the first forecast-cell index is smaller than the second, with a fixed rule at grid nodes. This makes the construction symmetric.
+It suffices to check these inequalities at grid nodes because the right side is concave. Thus $b_0=\E\sigma(x)\in[0,0.39]$. Select the certificate plane whose interval contains $b_0$. Use the selected plane's nonnegative rational parameter $\lambda$ in every cell. The trial prior $\widetilde\tau=(ts,t(1-s),1-t)$ is constant on each cell, but may vary between cells. Swap the first two labels when the first forecast-cell index is smaller than the second, with a fixed rule at grid nodes. This makes the construction symmetric.
 
 Expanding \eqref{eq:local-P} gives $L+\kappa R\geq\E J(x,y)$, where
 \begin{align*}
@@ -713,7 +714,7 @@ since $(9/5+10^{-6})r=9/5$. This contradiction gives $a(\F)>b$ for every such fa
 
 \section{Scope and acknowledgments}
 
-The result gives a universal lower bound strictly above $0.4010002$. It leaves the $1/2$ conjecture open. The computer-assisted part is confined to the finite scalar inequalities described in Section~\ref{sec:adaptive}. The entropy identities, reductions to rectangles, and conversion from the entropy inequality to the family statement are proved analytically.
+The result gives a universal lower bound strictly above $0.4010002$. It leaves the $1/2$ conjecture open. The computer-assisted part is confined to the finite scalar inequalities described in Sections~\ref{sec:low} and~\ref{sec:adaptive}. The entropy identities, reductions to rectangles, and conversion from the entropy inequality to the family statement are proved analytically.
 
 Mira guided this work. OpenAI's GPT-6 models in Codex developed the
 mathematical arguments and the accompanying code. GPT-6 Luna drafted the paper.

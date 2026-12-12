@@ -1,7 +1,5 @@
 # Transporting local codes inside a principal interval
 
-This proof excerpt supplies the numbered construction used in the three-block argument. Section numbers are retained so the proof references stay exact.
-
 ## 1. SW local codes only need the principal bridge
 
 Write $`K=\mathbf0'`$. Let $`I`$ be the actual intermediate ideal, with $`K\in I`$, and let literal $`Q`$ (degree $`q`$) compute a presentation of $`I`$ by one representative per degree, including its true order. Suppose

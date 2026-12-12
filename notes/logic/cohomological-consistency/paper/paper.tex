@@ -1,4 +1,5 @@
 \documentclass[11pt]{article}
+\usepackage{lmodern}
 
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -463,37 +464,72 @@ unary supports and row projections. All unary supports are now full, every
 row is subdirect, and the instance remains unsatisfiable. Otherwise domain
 size drops and induction applies.
 
-We record the term-restriction principle used repeatedly. For finitely many
-contexts $H$ and compatible targets $Y_H\subseteq S(H)$, suppose that for
-arbitrarily large $N$ a single $N$-ary term sends every surjective word over
-$S(H)$ into $Y_H$, simultaneously for all $H$. Then there is a stable
-subfamily at the same width with its $H$-projection in $Y_H$. To see this,
-for fixed $N$ and term let $S_d(U)$ consist of outputs on which the term is
-constant on a $d$-dimensional combinatorial subspace of $S(U)^N$. The finite
-Hales--Jewett theorem \cite{HJ} gives bounds $D(d)>d$ such that a pin in
-$S_{D(d)}(V)$ extends into $S_d(U)$ and has compatible mass-one tables
-supported on $S_d$. For the latter, color words by the finite vector of term
-outputs obtained from all context maps and all tagged letters $(W,b)$,
-$b\in S(W)$. A monochromatic $d$-subspace makes the pushed-forward product
-of the original pinned witnesses supported on $S_d$. Iterate $d\mapsto D(d)$
-more times than $\sum_U|S(U)|$ and choose $N$ large enough that every level is
-nonempty. Two consecutive levels agree on all contexts; their common sets
-form the asserted stable family. The same proof works for each field because
-the product tables are pushed forward linearly. Consequently, for any
-variable $x$ and proper compatible subset $Y\subsetneq D_x$, no arbitrarily
-large arity term can send every surjective word on $D_x$ into $Y$. Such a
-term would give, by the restriction principle, a stable subfamily whose
-support at $x$ lies in $Y$; closing it under the WNU preserves that support
-and contradicts minimality.
+\begin{lemma}[Restriction by a common term]\label{lem:term-restriction}
+Let \(S\) be a stable family closed under the operations. For each of
+finitely many designated contexts \(H\), choose \(Y_H\subseteq S(H)\).
+Suppose that for arbitrarily large \(N\) there is a single \(N\)-ary term
+\(t\) sending every surjective word over \(S(H)\) into \(Y_H\),
+simultaneously for all designated contexts. Then \(S\) has a stable
+subfamily at the same width whose \(H\)-sets lie in \(Y_H\).
+\end{lemma}
 
-For completeness, the finite combinatorial input is obtained by induction
-on the alphabet size. For two letters $a,b$, color a word by the vector of
-colors over all assignments to the other coordinates. Repeatedly choosing
-long intervals forces two words $a^u b^{N-u}$ to have the same vector, hence
-makes one free coordinate insensitive to replacing $a$ by $b$. Make as many
-such coordinates as needed, apply induction to the alphabet with $b$
-removed, then restore $b$. This gives a monochromatic combinatorial
-subspace of every prescribed finite dimension.
+\begin{proof}
+Fix \(N,t\). Let \(S_d(U)\) consist of the values attained constantly
+by \(t\) on some \(d\)-dimensional combinatorial subspace of \(S(U)^N\).
+The sets decrease with \(d\). Restriction preserves membership, since
+\(S(U)\to S(V)\) is onto for \(V\subseteq U\). If \(d\geq |S(H)|\),
+fill the variable letters surjectively to see \(S_d(H)\subseteq Y_H\).
+
+For every \(d\) we choose a finite \(D(d)>d\), independent of \(N,t\),
+such that each pin in \(S_{D(d)}(V)\) extends into \(S_d(U)\) for
+\(V\subseteq U\) and has compatible mass-one pinned tables supported
+on \(S_d\) in every field. For extension, lift the fixed letters of
+the witnessing subspace to \(S(U)\), and color the cube of \(D(d)\)
+free letters over \(S(U)\) by the term output. The multidimensional
+finite Hales--Jewett theorem~\cite{HJ} gives a monochromatic
+\(d\)-subspace whose output restricts to the pin.
+
+For the tables use the tagged alphabet
+\(\mathcal A=\{(W,b): W\text{ a context},\,b\in S(W)\}\).
+Color \(\mathcal A^{D(d)}\) by the vector of term outputs indexed by
+contexts \(U\) and all pairs of maps
+\[
+ \phi:S(V)\to S(U),\qquad
+ \psi:\mathcal A\to S(U),\qquad \psi(U,b)=b\quad(b\in S(U)).
+\]
+In each vector coordinate, interpret the fixed letters by \(\phi\)
+and letters filling the free blocks by \(\psi\). The number of colors
+depends only on \(S\). Increase \(D(d)\) to obtain a monochromatic
+\(d\)-subspace for this vector coloring and fix one word in it.
+
+In each field take the product of the old witness tables pinned on
+\(V\) at each fixed letter and on \(W\) at \(b\) for each tagged
+letter \((W,b)\). Use one factor per letter of either kind, reusing
+its sample for all occurrences, and push forward through \(t\).
+The tables commute with restriction and have mass one. On \(V\),
+the fixed letters take their prescribed values and the original
+subspace permits any assignment to its variable letters, so the
+table is pinned. On \(U\), each contributing tuple of samples
+determines one pair \(\phi,\psi\) in the coloring. The prescribed
+values of the tags \((U,b)\) make \(\psi\) onto, so the monochromatic
+subspace projects to a \(d\)-subspace over \(S(U)\) with the same
+constant output. This places every output with nonzero weight
+in \(S_d(U)\). The word and the target sets are independent of the
+field; only the original witness tables vary with it.
+
+Start at \(d\geq\max_U|S(U)|\) and iterate \(d\mapsto D(d)\) more
+than \(\sum_U|S(U)|\) times. Choose an allowed arity \(N\) large enough
+that Hales--Jewett applied directly to the output coloring over
+each \(S(U)\) makes the final sets nonempty. Some two consecutive
+levels agree in every context. Their common sets have the required
+onto restrictions and pinned tables and give the desired subfamily.
+\end{proof}
+
+In particular no arbitrarily large arity term can send all
+surjective words on \(D_x\) into a proper compatible subset
+\(Y\subsetneq D_x\). The lemma would give a stable subfamily whose
+support at \(x\) lies in \(Y\). Closing it under the WNU preserves
+that support and contradicts minimality.
 
 A compatible relation alternative is useful: if no such common term exists
 for a fixed sufficiently large $N$, form a matrix whose rows are all
@@ -1340,13 +1376,6 @@ A. Gkantzounis,
 \emph{Affine hierarchies: Exact coefficient heights and algebraic
 completeness}, version 1 (19 November 2026), Theorems 3.1 and 3.8.
 \href{https://doi.org/10.5281/zenodo.24368757}{Zenodo record}.
-
-\bibitem{PWcentral}
-P. Wu and Q. Peng,
-\emph{Local moments and central lifting in cohomological consistency},
-Zenodo 24788160, version 1.0.0 (4 December 2026), Theorem 1.2(1), p.~2,
-and Sections 3--4.
-\href{https://doi.org/10.5281/zenodo.24788160}{Zenodo record}.
 
 \bibitem{PW26}
 Q. Peng and P. Wu,

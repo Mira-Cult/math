@@ -46,7 +46,7 @@ Indeed ANR of a finite joint is arithmetic on representatives, so the bracketed 
 
 ## 2. Unrestricted consequence of one inhabited ANR gate
 
-Suppose there is a parameter-free pure-order $`\Sigma_3`$ formula $`G(p)`$ such that some degree satisfies it and **every** degree satisfying it is absolutely ANR. For this step use [One arithmetic cap on a countable $`N`$-chain](arithmetic-anchor.md), conditional on its stated prerequisites. No cofinality, singleton, uniqueness or effective selection of a port is needed.
+Suppose there is a parameter-free pure-order $`\Sigma_3`$ formula $`G(p)`$ such that some degree satisfies it and **every** degree satisfying it is absolutely ANR. For this step use [One arithmetic cap on a countable $`N`$-chain](arithmetic-anchor.md). No cofinality, singleton, uniqueness or effective selection of a port is needed.
 
 For arbitrary invariant $`R`$ as in (1), the following is exactly its complement:
 
@@ -57,7 +57,3 @@ For arbitrary invariant $`R`$ as in (1), the following is exactly its complement
 At a false tuple take any occupation of $`G`$; at a true one upward closure of ANR makes (4) false for every occupation. The leading existential merges with the two leading packets, and their universal and final blocks merge after renaming bound variables. Thus **every lightface coanalytic invariant relation is parameter-free pure $`\Pi_3`$** and **every lightface analytic invariant relation is parameter-free pure $`\Sigma_3`$**. These are sufficient definability bounds, not an identification of either entire order-theoretic fragment with a pointclass.
 
 In particular every invariant lightface $`\Delta^1_1`$ relation gets both signs, given syntax for the two presentations. Every hyperarithmetic degree has both signs: if $`A`$ is hyperarithmetic, $`\{A\}`$ has an analytic singleton prescription via its unique computable well-order jump hierarchy and a reduction, or directly by its two analytic bit definitions. For either $`Y\equiv_T A`$ or $`Y\not\equiv_T A`$, existentially supply that same unique tape and check the indicated arithmetic comparison; thus both relations are analytic. The construction with a hierarchy and a reduction index is effective under the well-order and totality promises. No $`\Sigma_3`$ singleton for an arbitrary nonhyperarithmetic coanalytic singleton, and no replacement of the witness (1) by an extra universal **real** quantifier, follows from this proof.
-
-## Review scope
-
-The coordinating reader and the guard reader independently checked §§1–2 of the 7,032-byte draft, including the choice of witness row before closure, literal input and witness reductions, signed arithmetic checks, directions of the analytic and coanalytic signs and the leading merge. Their checks of §2 assume the separate gate, not a new proof of that gate. The anchored and whole-chart prerequisites are inherited. This is a mathematical argument, not a formal verification.

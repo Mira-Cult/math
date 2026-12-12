@@ -11,7 +11,7 @@ The full direct construction and proof are in the [paper](paper/paper.pdf) and i
 
 ## The twelve-vertex theorem
 
-Let $`P={0,1,2,3,4,5}`$ be six points and let $`F_0,ldots,F_5`$ be six further vertices. Give the faces these cyclic boundaries:
+Let $`P=\{0,1,2,3,4,5\}`$ be six points and let $`F_0,\ldots,F_5`$ be six further vertices. Give the faces these cyclic boundaries:
 
 ```math
 F_0=021,\qquad F_1=0542,\qquad F_2=015,\qquad

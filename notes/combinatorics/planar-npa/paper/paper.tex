@@ -1,4 +1,5 @@
 \documentclass[11pt]{article}
+\usepackage{lmodern}
 
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -134,7 +135,7 @@ Take an $\Lk$ expression and attach $R$ above its root. Represent a series compo
 
 At a cut through a term port, every final vertex occurring on both sides must be represented in one of the $2k$ label positions at that port. Thus the cut width is at most $2k$. At a series trinode there are three lists of $k$ positions, one for each pair of arms. A vertex in two arms requires at least one interface position. A vertex in all three arms requires at least two distinct interface positions, since one position links only two arms. Counting these interface positions gives $g\leq3k$.
 
-Now replace the assigned source edges in each atomic factor by individual leaves along its decorated tree edge. At a cut inside one factor, one side consists only of a subset of that atom's edges. Their endpoints occur among the atom's $2k$ labels, so the width is at most $2k$. A cut isolating one edge has width at most two. At a new trinode with singleton edge arm $F$ and other arms $A,B$,
+Now replace the assigned source edges in each atomic factor by individual leaves along its decorated tree edge. At an inserted spine cut, a shared final vertex either crosses the original term port or is incident to one of the inserted atom edges. In both cases it is the image of a label at the same port: all endpoints of a parallel atomic factor belong to those port labels. Thus even when both shores contain other factors the width is at most $2k$. A cut isolating one edge has width at most two. At a new trinode with singleton edge arm $F$ and other arms $A,B$,
 \[
   g(A,B,F)=|V(A)\cap V(B)|+|V(F)\cap(V(A)\cup V(B))|
   \leq2k+2\leq3k.
@@ -166,7 +167,7 @@ We now use a plane hypergraph. Its tokens are its hyperedges, viewed as distinct
 For a token set $D$, define $V(D)$ as before, and use the same cut width and trinode value. A tree is a \emph{bond tree} if, at every tree edge, each shore induces a connected subgraph of $M$.
 
 \begin{lemma}[Small planar hypergraphs]
-Every connected plane hypergraph on at most $2k$ vertices has a tree with edge widths at most $2k$ and trinode values at most $3k$.
+For $k\geq2$, every connected plane hypergraph on at most $2k$ vertices has a tree with edge widths at most $2k$ and trinode values at most $3k$.
 \end{lemma}
 
 \begin{proof}

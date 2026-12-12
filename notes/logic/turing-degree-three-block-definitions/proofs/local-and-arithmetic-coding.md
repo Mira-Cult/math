@@ -1,7 +1,5 @@
 # Local degree codes and the arithmetic chart
 
-This proof excerpt supplies the numbered construction used in the three-block argument. Section numbers are retained so the proof references stay exact.
-
 ## 1. One actual double-jump endpoint forces equality of the ideals
 
 Write $`K=\mathbf0'`$. Let $`J`$ be an actual jump ideal including $`K`$, $`I`$ an actual ordinary lower join ideal, and $`f:J\cong I`$ an actual onto order isomorphism. Set $`d=f(K)`$. If the actual $`d''\in I`$, then $`I=J`$ and $`f`$ fixes a cofinal cone pointwise. No actual jump closure of $`I`$ is assumed.

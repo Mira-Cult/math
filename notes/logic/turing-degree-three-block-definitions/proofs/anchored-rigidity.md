@@ -1,7 +1,5 @@
 # One actual ANR port suffices by blocking persistent initial embeddings
 
-This proof excerpt supplies the numbered construction used in the three-block argument. Section numbers are retained so the proof references stay exact.
-
 ## 1. Local arithmetic and persistence for anchored initial embeddings
 
 Fix actual $`s,d`$ with $`d`$ array nonrecursive, and consider only initial embeddings $`f`$ on actual lower join ideals containing $`s`$, with $`f(s)=d`$. Their outputs on an input $`x\ge s`$ satisfy

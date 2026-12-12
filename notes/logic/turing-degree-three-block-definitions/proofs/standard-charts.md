@@ -1,7 +1,5 @@
 # The fixed numerical chart and its incidence parameters
 
-This proof excerpt supplies the numbered construction used in the three-block argument. Section numbers are retained so the proof references stay exact.
-
 ## 1. One fixed actual numerical presentation and a finite low-ceiling binding tuple
 
 [Slaman–Soskova, Theorem 4.1 and Corollary 4.2](https://people.math.wisc.edu/~soskova/preprints/autdef.pdf#page=7) give a finite tuple $`\vec p`$ in the actual $`\Delta^0_2`$ degree structure $`[0,K]`$ whose pointwise stabilizer in its **actual order automorphism group** is trivial. This is local, not the global rigidity theorem, and no parameter-free rigidity of the interval is used. Fix one honest raw approximation index $`i_j`$ for each $`p_j`$, and one honest raw index $`i_\bot`$ for the computable degree. These are finitely many ordinary program integers, hardwired in the emitter; the degrees themselves stay held.

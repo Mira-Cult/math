@@ -151,4 +151,4 @@ The test uses one common surviving family and a separate pinned witness for each
 
 There is no research implementation in this collection. The proofs are mathematical arguments; no experimental output or generated certificate is needed to check the stated claims. The exact external sources and theorem locators are in [references](references.md).
 
-**AI acknowledgment.** Mira guided this work. OpenAI GPT-6 models using Codex developed the mathematical arguments and wrote the exposition and formalization where applicable.
+**AI acknowledgment.** Mira guided this work. OpenAI GPT-6 models using Codex developed the mathematical arguments and wrote the exposition. No Lean formalization of this result is claimed.

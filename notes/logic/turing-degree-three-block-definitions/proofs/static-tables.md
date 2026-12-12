@@ -1,7 +1,5 @@
 # Static arithmetic tables with positive witness tests
 
-This proof excerpt supplies the numbered construction used in the three-block argument. Section numbers are retained so the proof references stay exact.
-
 ## 1. A static arithmetic rail with positive $`\Sigma_1`$ table tests
 
 Use the bounded incidence lattice from [the numerical compiler](incidence-lattice.md): disjoint numeral-atom roles, one breaker $`z_i`$ per role, actual role rails $`b_i`$, and one private marker per tuple in each finite list of signatures. Any two distinct numeral atoms in one role force its breaker; closure never creates marker elements or numeral atoms. Realize it as a genuine initial segment with top $`b`$. Put $`b_N=\bigvee_i b_i`$. A genuine auxiliary numeral is marked by the quantifier-free test $`0<n\le b_i`$ and $`z_i\nleq n`$, once the shared actual least degree is verified. Distinct occurrences of argument roles use sorted copies.

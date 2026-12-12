@@ -36,7 +36,7 @@ The proof is given in the [paper source](paper/paper.tex) and
 [Lean formalization guide](#readers-guide-to-the-lean-formalization) points to
 the checked theorem and its dependency route.
 
-Earlier all-orders claims include Krushkal’s [2022 journal article](https://doi.org/10.1007/s10958-022-06192-1) and his [2025 survey, §§7.2–7.3](https://arxiv.org/pdf/2507.19767). [Wikström, §1](https://arxiv.org/pdf/2610.15206v2#page=2) and [MacDonald, §1](https://arxiv.org/pdf/2605.08411v2) report that the earlier arguments lack general acceptance. Stupin’s [v1, Theorem 7](https://arxiv.org/pdf/2504.10223v1#page=10) was [withdrawn in v2](https://arxiv.org/pdf/2504.10223v2#page=1) because of a gap. The [revised v7 abstract](https://arxiv.org/abs/2504.10223v7) concerns the first three orders. The proof here is independent of those arguments and makes no claim of priority.
+Earlier all-orders claims include Krushkal’s [2022 journal article](https://doi.org/10.1007/s10958-022-06192-1) and his [2025 survey, §§7.2–7.3](https://arxiv.org/pdf/2507.19767). [Wikström, §1](https://arxiv.org/pdf/2610.15206v2#page=2) and [MacDonald’s structural paper, introduction](https://arxiv.org/html/2605.08411v2) report that the earlier arguments lack general acceptance. Stupin’s [v1, Theorem 7](https://arxiv.org/pdf/2504.10223v1#page=10) was [withdrawn in v2](https://arxiv.org/pdf/2504.10223v2#page=1) because of a gap. The [revised v7 abstract](https://arxiv.org/abs/2504.10223v7) concerns the first three orders. The proof here is independent of those arguments and makes no claim of priority.
 
 ## Proof idea
 
@@ -214,6 +214,7 @@ and the complete degree-one argument
   sixth coefficient,” [arXiv:2610.15206v2](https://arxiv.org/pdf/2610.15206v2).
 - Xiaohui Xie, “Krzyż’s conjecture for the seventh coefficient,”
   [arXiv:2611.00397v1](https://arxiv.org/pdf/2611.00397v1), Theorem 1.1.
+- Sullivan F. MacDonald, “Structural aspects of extremal functions in the Krzyż conjecture,” [arXiv:2605.08411v2](https://arxiv.org/abs/2605.08411v2), introduction.
 - Sullivan Francis MacDonald, “A convolution inequality and the Krzyż
   conjecture,” [arXiv:2611.05363v2](https://arxiv.org/html/2611.05363v2).
 - Toru Tanaka, “A Kernel-Verified Uniform Bound of 0.85084 for the Krzyż
