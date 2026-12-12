@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[hmargin=1in,vmargin=.88in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,capt-of,tikz}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,longtable,tikz}
 \usetikzlibrary{arrows.meta}
 \newcommand{\op}[1]{\mathsf{#1}}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
@@ -32,10 +32,27 @@ recovers the $\varepsilon_0$ scale of Peano arithmetic.
 \end{abstract}
 
 \section{The calibration problem}
-A graph clock rewrites finite boxes. A player supplies one number per
-move; the rules, not a source proof, determine what the number means.
-Figure~\ref{fig:closure} shows a call: keep the capture, insert the
-actual argument as slot zero, and start building the body.
+A player supplies $a_0,a_1,\ldots$ and claims that each number is
+smaller than the previous one. For ordinary $<$, the opening
+number $a_0=n$ guarantees a failed comparison within $n+2$
+replies. Every play ends, but there is no finite cap before the
+opening number. The tree of possible queries has rank $\omega$:
+the branches starting at $0,1,2,\ldots$ have increasing finite
+ranks.
+
+Now replace $<$ by a computable comparison and give the reader a
+proof that no infinite descent exists. What can the proof tell us
+about the possible queries \emph{before it sees the first reply}?
+We seek one game, with rules fixed independently of the proof,
+and a compiler that chooses a finite instance of it. To tell whether
+its bound is sharp, go the other way: prove the game's own history
+orders in the same arithmetic. A bound without this converse
+could badly overestimate the theory.
+
+Our game rewrites finite boxes, one digit at a time. The digit selects
+a local instruction or supplies an answer. Figure~\ref{fig:closure}
+shows a call: retain the capture and insert the actual argument
+before building the body.
 
 \begin{figure}[!htb]
 \centering
@@ -68,8 +85,9 @@ $[x\mid\mathsf{call}(C(0,[c]))K]\to[x\mid\mathsf{build}(0,[x,c])K]$.}
 \label{fig:closure}
 \end{figure}
 
-Let $Z_k$, for $k\geq2$, be the classical many-sorted calculus with the
-number sort and $k-1$ iterated set sorts. It has arithmetic, extensionality,
+Let $Z_k$ have $k$ sorts: numbers, sets of numbers, sets of such
+sets, and so on. Thus $Z_2$ has numbers and their sets; $Z_3$
+adds classes of those sets. The calculus is classical. It has arithmetic, extensionality,
 induction and full comprehension at the available set sorts. Proofs are
 finite. In Henkin semantics the set sorts need not be external powersets:
 they must contain the sets required by the internal axioms. Let
@@ -209,13 +227,20 @@ the default is $\bot$. Unused digits are ignored. Index pools from
 zero and write $U L$ for entrywise wrapping. Build at $p=0$ picks
 $L_{a\bmod|L|}$; at $p=q+1$, let $j=a\bmod5$ and $i=\lfloor a/5\rfloor$.
 Write $D=\op{build}(q,L)$ inside those rows. An invalid pick blocks.
-\begin{center}
-\small
+{\small
 \renewcommand{\arraystretch}{1.12}
-\begin{tabular}{@{}lll@{}}
+\begin{longtable}{@{}lll@{}}
+\caption{Graph transitions other than \(\op{wire}\).}\label{tab:machine}\\
 \toprule
 Head & Case & New root; instructions before $K$ \\
 \midrule
+\endfirsthead
+\toprule
+Head & Case & New root; instructions before $K$ (continued) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
 $\op{launch}$ & & $x;\op{build}(a,[W(\bullet)])\,\op{obs}$\\
 $\op{build}(p,L)$ & $p=0$ & $L_{a\bmod |L|};\epsilon$\\
  & $j=0$ & $L_{i\bmod |L|};\epsilon$\\
@@ -241,10 +266,7 @@ $\op{loop}(n,y)$ & $n=0$ & $x;\epsilon$\\
 $\op{obs}$ & $\tau(W(x))=(0,0,E)$ & $[x\mid\epsilon]$ (discard $K$)\\
  & $\tau(W(x))=(0,0,\op{gate}(f))$ & $x;\op{ask}(f)$\\
 $\op{ask}(f)$ & & $W(N_{a,1});\op{call}(W(f))\,\op{obs}$\\
-\bottomrule
-\end{tabular}
-\captionof{table}{Graph transitions other than \(\op{wire}\).}\label{tab:machine}
-\end{center}
+\end{longtable}}
 For head $\op{wire}(w,z,r)$, the next stack is $K$. The new root is
 \[
 \begin{array}{ll}

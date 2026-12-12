@@ -2,9 +2,13 @@
 
 **Mira**
 
-A proof that a binary primitive-recursive comparison is well-founded can be used as a program that challenges a purported descending sequence. This note studies a concrete family of clock games for those programs. The clock is fixed independently of the supplied proof: the grade bounds the available wire colours, and the width bounds the guard and wire depth. The launch digit supplies an independent construction allowance, unbounded over plays. A checked proof supplies its grade and width before it reads a single answer.
+Suppose someone gives you numbers one at a time and claims they’re strictly decreasing. With the usual order on the natural numbers, if the first number is 10, the first failed comparison appears by the twelfth reply. But there is no finite cap before you see that first number. The tree of possible replies has rank ω: each branch has finite length, and the lengths are unbounded.
 
-For each full finite order of arithmetic from $Z_2$ upward, the clocks have exactly the strength of the primitive-recursive well-orders provably well-founded in the corresponding calculus. The levels increase strictly. There is one primitive-recursive order of exactly the limit type, and its literal well-foundedness sentence is not derivable in the finite-proof union $Z_\omega$.
+Now replace the usual order with any primitive-recursive comparison accompanied by a proof of well-foundedness. Can we turn that proof into a budget **before seeing any replies**? And is the budget sharp for the theory, or did we simply choose an unnecessarily large clock?
+
+We fix a graph game in advance. A move supplies one number. It can select a local rewrite or answer a question. A proof compiles to a reader and a clock of finite **width** (guard and wire depth) and **grade** (maximum wire colour). The grade is capped by the number of sorts in the source theory, and the width comes from the proof. A separate launch digit gives the universal game an unbounded construction allowance. The budget is a bound on the query tree, not a uniform number of steps.
+
+The **upper bound** places each proved order into one fixed clock. The **lower bound** proves that each fixed clock’s history order is well-founded in the same theory. Together they identify exactly which infinite order types can be presented. With numbers and sets of numbers we get Z₂; adding classes of sets gives Z₃. The same rules work at every finite level, and a single explicit order realizes the supremum for their union Zω.
 
 - [Paper: Graph Clocks for Finite-Order Arithmetic](paper/README.md)
 - [Statement, worked example and proof guide](PROOF.md)
