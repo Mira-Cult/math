@@ -15,7 +15,7 @@ distinguished coordinate $`i`$. Let $`X`$ be a random subset, and take two
 independent samples $`X^{11},X^{12}`$. Let $`G`$ be their union, so its
 omission bits are the products of their bits. In one sample put
 ```math
-P=\Pr(X_i=1\mid X_{<i}),\qquad e=H(X_i\mid X_{<i}).
+P=\Pr(X_i=1\mid X_{\lt i}),\qquad e=H(X_i\mid X_{\lt i}).
 ```
 Here and below $`X_i=1`$ means omission. A signal $`M`$ at $`i`$ is drawn by
 an arbitrary finite channel whose inputs are the two forecasts $`P`$ and
@@ -26,7 +26,7 @@ Write $`F`$ for all four histories, $`S_r=(X^{r1}_i,X^{r2}_i)`$ for the
 current bits in pair $`r`$, and $`U_{st}=X^{1s}\cup X^{2t}`$. Put
 ```math
 \begin{aligned}
- L&=\tfrac14\sum_{s,t=1}^2 H(U_{st,i}\mid U_{st,<i}),\\
+ L&=\tfrac14\sum_{s,t=1}^2 H(U_{st,i}\mid U_{st,\lt i}),\\
  R&=4e+2H(M\mid X^{11},X^{12})-H(M\mid G)-H(S_1,S_2,M\mid F).
  \end{aligned} \tag{1}
 ```
@@ -41,7 +41,7 @@ there is a law $`X`$ on a finite ground set, with omission probability
 $`q`$ at every coordinate, and a distinguished coordinate with $`e>0`$,
 such that for every signal as above
 ```math
-L+\kappa R<(1+\kappa)e,\qquad H(G_i\mid G_{<i})< e.
+L+\kappa R<(1+\kappa)e,\qquad H(G_i\mid G_{\lt i})< e.
  \tag{2}
 ```
 Also, for each given channel on the indicated inputs there is such a law with both
@@ -138,7 +138,7 @@ actual resampling experiments, uniformly over the channel. They are
  R&\le\lambda^2R_0(v,d)+o(1),\\
  L&\le L_0(v,d)+o(1),\qquad
  L_0(v,d)=\left[\lambda^2(v-d)+\tfrac12\lambda p(1-\lambda p)\right]\log 2,\\
- H(G_i\mid G_{<i})&\le\lambda^2(p^2+b)\log 2 .
+ H(G_i\mid G_{\lt i})&\le\lambda^2(p^2+b)\log 2 .
  \end{aligned} \tag{4}
 ```
 The reason for the bound on $`L`$ is that a crossed history will

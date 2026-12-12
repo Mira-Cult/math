@@ -111,7 +111,7 @@ defines a spectral point, with the empty graph assigned zero.
 Put $`t_i=f_i(G)`$, $`d=t_1^\lambda t_2^{1-\lambda}`$.
 We show that if $`t_1\ne t_2`$, then
 ```math
-                         h(J(G))<d+1/d .                        \tag{4}
+                         h(J(G))\lt d+1/d .                        \tag{4}
 ```
 
 Choose a maximizing $`P`$ for $`h(J(G))`$, and maximizing

@@ -44,7 +44,7 @@ Thus adjacent $`B,C`$ are a positive test. The condition excluding
 $`L,Z,L`$ is the positive universal test
 
 ```math
-\forall x<y<z\quad (b\lor c)(x)\lor p(y)\lor(b\lor c)(z)
+\forall x\lt y\lt z\quad (b\lor c)(x)\lor p(y)\lor(b\lor c)(z)
 ```
 
 with the order guard expanded by its structural complement.

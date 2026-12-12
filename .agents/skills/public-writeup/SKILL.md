@@ -258,6 +258,15 @@ rather than assuming a delimiter conversion is enough. Renderer behavior can
 change. Fix unsupported macros and inspect again. A clean error count alone
 does not show that every intended formula and adjacent word survived.
 
+Check both the number and the content of the rendered formulas. Wait for
+the math renderer to finish and inspect error banners inside it. In the
+December 2026 GitHub checks, `\operatorname` triggered a macro error,
+a literal less-than sign before a letter could truncate a display, and
+formulas inside link labels could disappear. Where appropriate use
+`\mathrm` for upright labels, `\lt` in displays, and plain link text with
+the formula outside the link. Compare the rendered result with the source
+after any such edit.
+
 Publish on the repository's permitted branch/PR workflow without overwriting
 active work. Preserve source history. Check the published revision, links and
 rendering after the push. If access or tooling prevents a rendering check,

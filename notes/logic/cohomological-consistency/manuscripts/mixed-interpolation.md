@@ -395,7 +395,7 @@ additional weight at most $`b`$. We use
 ```math
 m(d)=(c+3)p-\left\lfloor\frac{d-1}{p-1}\right\rfloor,\qquad
  b(d)=(c+12)p-\left\lfloor\frac{d-1}{p-1}\right\rfloor
-                    \quad (1\le d<q).
+                    \quad (1\le d\lt q).
 ```
 
 In particular these give the original allowances. We prove that

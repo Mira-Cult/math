@@ -56,12 +56,12 @@ for the analogous ordinary homomorphism density.
 
 Fix one positive even dimension $`D=2r`$ with $`r\ge1`$. For each odd prime $`q`$, let $`S_D`$ be the finite
 space of symmetric $`D\times D`$ matrices over $`\mathbb F_q`$ with uniform measure. With
-$`\operatorname{sgn}(Z)`$ the quadratic character of the determinant of the induced
-nondegenerate form on the quotient by $`\operatorname{rad}(Z)`$, define
+$`\mathrm{sgn}(Z)`$ the quadratic character of the determinant of the induced
+nondegenerate form on the quotient by $`\mathrm{rad}(Z)`$, define
 
 ```math
-K_\xi(Z)=\frac{\mathbf{1}_{\{\operatorname{rank}(Z)=r,\ \operatorname{sgn}(Z)=\xi\}}}
-{\Pr(\operatorname{rank}(Z')=r,\ \operatorname{sgn}(Z')=\xi)},
+K_\xi(Z)=\frac{\mathbf{1}_{\{\mathrm{rank}(Z)=r,\ \mathrm{sgn}(Z)=\xi\}}}
+{\Pr(\mathrm{rank}(Z')=r,\ \mathrm{sgn}(Z')=\xi)},
 \qquad \xi\in\{+1,-1\}.
 ```
 
@@ -88,7 +88,7 @@ limit is needed below.
 finite uniform rational nonnegative symmetric matrix $`A`$ with
 
 ```math
-t(H,A)<(\operatorname{mean}A)^{20}.
+t(H,A)<(\mathrm{mean}A)^{20}.
 ```
 
 There is also a finite simple graph $`G`$ with at least one edge and

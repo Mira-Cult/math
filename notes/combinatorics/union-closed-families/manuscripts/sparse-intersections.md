@@ -17,7 +17,7 @@ d_i=\sum_{p\in A_i}w_p,\qquad b_{ij}=\sum_{p\in A_i\cap A_j}w_p .
 Suppose
 ```math
 \sum_i|d_i-1|\le\epsilon_r n,\qquad
- \sum_{i<j}b_{ij}^2\le\epsilon_r n .
+ \sum_{i\lt j}b_{ij}^2\le\epsilon_r n .
 ```
 For a random union $`Y`$ with the given law we have
 ```math

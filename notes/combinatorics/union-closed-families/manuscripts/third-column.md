@@ -26,7 +26,7 @@ two points with frequency above $`c`$. Suppose all remaining points
 have frequency at most $`r`$. For a uniform row, let $`P`$ be the joint
 law on the two distinguished points, written in order $`00,10,01,11`$ as
 ```math
-P=(a,b,f,d),\qquad .4<b+d,f+d<.5 .
+P=(a,b,f,d),\qquad .4\lt b+d,f+d<.5 .
 ```
 Thus $`a>d>0`$ by the frequency bounds and the presence of the full row.
 Write $`P_t`$ for the coordinatewise OR of $`t`$ independent samples
@@ -131,7 +131,7 @@ strictly positive by (2), (4) and $`0<x<1`$. Hence some remaining
 point has conditional frequencies $`z_s`$ at the four patterns $`s`$
 satisfying, in vector notation,
 ```math
-Q\cdot z>c,\qquad .2<p=P\cdot z\le r,\qquad P_2\cdot z<p. \tag{5}
+Q\cdot z>c,\qquad .2\lt p=P\cdot z\le r,\qquad P_2\cdot z\lt p. \tag{5}
 ```
 Here $`p>.2`$ uses $`Q_s\le2P_s`$. Values on null patterns are immaterial.
 
@@ -300,7 +300,7 @@ $`[b-(a+b)^t+a^t]\log(d/b)`$, where $`a+b>.5`$ and $`d<.5-b`$.
 When the coefficient is positive it is at most
 $`b-2^{-t}+(.5-b)^t`$, by monotonicity of the increment. Thus
 ```math
-B_t+.0235(b+f)\le \sup_{0<b\le.25}
+B_t+.0235(b+f)\le \sup_{0\lt b\le.25}
  \left\{2[b-2^{-t}+(.5-b)^t]\log((.5-b)/b)+.047 b\right\}.
 ```
 The upper bounds used for $`t=2,\ldots,11`$ in order are

@@ -52,8 +52,8 @@ respectively. Transitivity makes the row sum of $`T`$ constant,
 equal to $`1+x`$ by integration. Hence
 
 ```math
-t(H,W)=\operatorname{tr}T^5=(1+x)^5-x^5+
-               \operatorname{tr}Z^5\ge1+5x+\operatorname{tr}Z^5 .
+t(H,W)=\mathrm{tr}T^5=(1+x)^5-x^5+
+               \mathrm{tr}Z^5\ge1+5x+\mathrm{tr}Z^5 .
  \tag{3}
 ```
 
@@ -149,15 +149,15 @@ square. We have shown
 ```
 
 For any two operators $`G,H_0`$ acting in blocks at fixed first
-row, $`\operatorname{tr}(GJH_0J)`$ equals the integral of
+row, $`\mathrm{tr}(GJH_0J)`$ equals the integral of
 $`g(u,w)h_0(w,u)`$ against $`\mu^2`$, where $`g,h_0`$ are their
 block kernel diagonals. This follows directly in the orthonormal
 basis of normalized atom indicators. By trace Cauchy–Schwarz,
 
 ```math
-\operatorname{tr}B_0^4
- =\operatorname{tr}\big((FJFJ)^2\big)
- \le \operatorname{tr}(F^2 J F^2 J)
+\mathrm{tr}B_0^4
+ =\mathrm{tr}\big((FJFJ)^2\big)
+ \le \mathrm{tr}(F^2 J F^2 J)
  =\mathbb E a(u,w)a(w,u)\le q^2.
  \tag{8}
 ```
@@ -167,8 +167,8 @@ Its nonnegative block diagonal $`g`$ satisfies
 
 ```math
 \mathbb E g
- =\int\operatorname{tr}G_u\,d\mu(u)
- \le\beta\int\operatorname{tr}R_u^2\,d\mu(u)
+ =\int\mathrm{tr}G_u\,d\mu(u)
+ \le\beta\int\mathrm{tr}R_u^2\,d\mu(u)
  =\beta\,\mathbb E(1+L)L^2 1_{\{|L|\le1\}}\le 2\beta x.
 ```
 
@@ -176,8 +176,8 @@ Here $`A_0^*A_0\le P\le\beta I`$ on every block.
 Writing $`Y=JFJ`$ and using $`YFY\le\beta Y^2`$, we get
 
 ```math
-\operatorname{tr}(R^2 B_0^4)
- =\operatorname{tr}(G Y F Y)
+\mathrm{tr}(R^2 B_0^4)
+ =\mathrm{tr}(G Y F Y)
  \le\beta\,\mathbb E g(u,w)a(w,u)
  \le34\beta^2 x .
 ```
@@ -186,10 +186,10 @@ Together with (4), (5), (8), this bounds the signed fifth trace,
 
 ```math
 \begin{aligned}
- |\operatorname{tr}B_0^5|
- &\le\operatorname{tr}(P B_0^4)\\
+ |\mathrm{tr}B_0^5|
+ &\le\mathrm{tr}(P B_0^4)\\
  &\le2x q^2+
- \sqrt{\operatorname{tr}(R^2 B_0^4)\operatorname{tr}B_0^4}
+ \sqrt{\mathrm{tr}(R^2 B_0^4)\mathrm{tr}B_0^4}
  \le (2q^2+6q)x .
  \end{aligned}
  \tag{9}
@@ -204,7 +204,7 @@ left and right singular functions lift to unit vectors of inner
 product $`s_i`$, orthogonal to the pairs from the other indices.
 Their sums and differences give eigenvalues $`s_i(1+s_i)`$ and
 $`-s_i(1-s_i)`$ of $`S`$, with zero on the remaining space.
-In particular $`\operatorname{tr}S^5\ge0`$ and
+In particular $`\mathrm{tr}S^5\ge0`$ and
 
 ```math
 \|S\|_{S_4}^4\le2(1+6\sqrt x+x)x,\qquad
@@ -222,7 +222,7 @@ therefore cost at most
 
 ```math
 \begin{aligned}
- 5|\operatorname{tr}(S B_0^4)|
+ 5|\mathrm{tr}(S B_0^4)|
  &\le10\|B_0^2 J_X\|_{S_2}\|U\|_{S_4}\|J_Y^*B_0^2\|_{S_4}\\
  &\le20\beta^2\sqrt z\, x^{1/4}\sqrt q\le qx.
  \end{aligned}

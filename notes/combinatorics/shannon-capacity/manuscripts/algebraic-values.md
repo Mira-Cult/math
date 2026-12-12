@@ -147,7 +147,7 @@ matrices on codes, giving $`\alpha(X^n)\le d^n`$.
 
 In $`Y`$ an independent set of size $`b`$ is
 ```math
- e_d+\operatorname{span}_{\mathbb F_2}
+ e_d+\mathrm{span}_{\mathbb F_2}
              \{e_{2i-1}+e_{2i}:1\le i\le d/2-1\}.
 ```
 For the upper bound let $`M_{xy}=(-1)^{x\cdot y}`$ over the reals,

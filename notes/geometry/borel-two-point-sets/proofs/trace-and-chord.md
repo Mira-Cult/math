@@ -66,7 +66,7 @@ Let $`G_n`$ be dense open sets whose intersection is contained in the comeager p
 For each affine line $`L`$, let $`P(L)=X\cap L`$, viewed as an unordered pair with the Hausdorff metric, and set
 
 ```math
-d_X(L)=\operatorname{diam}P(L)>0.
+d_X(L)=\mathrm{diam}P(L)>0.
 ```
 
 **Theorem.** For any two-point set, $`P`$ is nowhere continuous. If $`X`$ is Borel, every nonempty open family $`W`$ of lines contains lines of arbitrarily small chord length. Consequently, $`d_X`$ is nowhere continuous and is not lower semicontinuous at any line. In every nonempty open $`W`$, at least one set $`\{L\in W:d_X(L)>1/n\}`$ is not relatively $`F_\sigma`$, so $`d_X`$ is not Baire class one on $`W`$.

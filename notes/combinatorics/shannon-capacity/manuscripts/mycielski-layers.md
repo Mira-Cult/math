@@ -43,12 +43,12 @@ These equalities determine the weighted values on
 [more general patterns](#from-a-path-to-weighted-bipartite-patterns)
 of layers by linear programming.
 There is a single spectral point $`h`$ such that for the
-[binary graph $`X`$ on 32 vertices](algebraic-values.md#the-binary-pair)
+[binary graph X on 32 vertices](algebraic-values.md#the-binary-pair)
 and the edgeless graph $`I_7`$,
 ```math
  \begin{aligned}
        h(X)=h(I_7)&=7,\\
-       h(J_r(X))&<h(J_r(I_7))=B_r(7) \qquad (r\ge2),\\
+       h(J_r(X))&\lt h(J_r(I_7))=B_r(7) \qquad (r\ge2),\\
        \lim_{r\to\infty}\big(h(J_r(X))-7\big)^{1/r}
              &=1/7,\quad
        \lim_{r\to\infty}\big(h(J_r(I_7))-7\big)^{1/r}=1/6 .
@@ -131,7 +131,7 @@ The last two constraints give $`x_{r-1}=t x_r`$ and
 $`\sum_{j<r}x_j=t`$. Thus the unique possible optimal sums are
 ```math
          x_j=\frac{t(t-1)^{r-1-j}}{D_r(t)}
-               \quad (j<r),\qquad x_r=\frac1{D_r(t)} .            \tag{7}
+               \quad (j\lt r),\qquad x_r=\frac1{D_r(t)} .            \tag{7}
 ```
 At $`t=1`$ the last two constraints and equality in the objective
 force $`x_{r-1}=x_r=1`$ and all earlier sums zero, also as in
@@ -152,7 +152,7 @@ bounds the objective in (5) by $`\sum_j x_j`$. Applying Hölder
 to each row of (6) shows that $`x`$ satisfies (6) at $`t=d`$.
 For $`r\ge2`$, if at least two $`t_k`$ differ, then
 ```math
-                          h(J_r(G))<B_r(d).                      \tag{8}
+                          h(J_r(G))\lt B_r(d).                      \tag{8}
 ```
 Indeed $`d>1`$. Equality would force every row of (6) tight for
 $`x`$, and thus also for every $`x^k`$. The last row would have
@@ -335,7 +335,7 @@ Consequently $`b(y_j-a_j)\le |U|-b'\le (t-1)b'`$,
 which proves (11). Multiply (11) by $`u^{r-1-j}`$ and sum.
 The resulting telescoping bound is
 ```math
-       \sum_{j<r} y_j u^{r-1-j}\le D_r(t)-1+a_{r-1}.
+       \sum_{j\lt r} y_j u^{r-1-j}\le D_r(t)-1+a_{r-1}.
 ```
 If the apex belongs to the clique, $`a_{r-1}=0`$. Thus the
 total weight on any clique is at most one. This is a feasible

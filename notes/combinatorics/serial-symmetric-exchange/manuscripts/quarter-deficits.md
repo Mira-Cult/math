@@ -277,7 +277,7 @@ hyperplane of $`N`$ has size at most $`n-1+pn`$ since its complement is a cocirc
 For independent uniform subsets $`X\subseteq A`$, $`V\subseteq B`$ of sizes $`j`$ and
 $`j-1`$, put $`Q=(A-X)\cup V`$ and let
 ```math
- B_j(t)=\Pr(Q\text{ independent in }N,\ |\operatorname{cl}_N(Q)\cap X|\ge t).
+ B_j(t)=\Pr(Q\text{ independent in }N,\ |\mathrm{cl}_N(Q)\cap X|\ge t).
 ```
 Use a star for the same probability in $`N^*`$ with $`A,B`$ interchanged. All bounds
 are proved for both orientations of the two blocks. We round real thresholds up.
@@ -297,7 +297,7 @@ For $`j\ge2`$ and an integer $`1\le t\le pn`$, a more precise estimate is
  B_j(t)\le j(j-1)B_{j-1}^*(\lambda(j-1))+
  \frac{j(pn-t+1)}{(n-j+2)t(1-\lambda)}B_{j-1}(t-1) \tag{B}
 ```
-for $`0<\lambda<1`$. Let $`Q`$ be independent, $`H=\operatorname{cl}_N(Q)`$ and
+for $`0<\lambda<1`$. Let $`Q`$ be independent, $`H=\mathrm{cl}_N(Q)`$ and
 $`x\in H\cap X`$. Call $`y\in V`$ available if $`Q-y+x`$ is independent. If some such
 $`x`$ has fewer than $`(1-\lambda)(j-1)`$ available labels, choose $`x'\in X-H`$ (it
 exists since $`A`$ spans). Remove $`x`$ from the dual basis complementary to $`Q+x'`$.

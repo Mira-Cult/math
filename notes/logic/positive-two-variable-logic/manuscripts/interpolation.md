@@ -103,7 +103,7 @@ that two positions carrying $`p`$ are adjacent. With three variables this is
 
 ```math
 \exists x\exists y\forall z\,
-(x<y\land p(x)\land p(y)\land (z\le x\lor y\le z)).
+(x\lt y\land p(x)\land p(y)\land (z\le x\lor y\le z)).
 ```
 
 

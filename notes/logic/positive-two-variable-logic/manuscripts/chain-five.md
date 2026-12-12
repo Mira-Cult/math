@@ -55,7 +55,7 @@ in periods on four successive ranges of lower positions, with
 ```math
 s_h=2\lfloor h/r^2\rfloor,\qquad
  C_h=U-12-6h,\qquad
- T_h=U+L-12-6(h\bmod r^2),\qquad 0\le h<R_0 ,
+ T_h=U+L-12-6(h\bmod r^2),\qquad 0\le h\lt R_0 ,
 ```
 
 cut after $`C_h,T_h,N-h`$ for the lower length $`N=2U+L`$.
@@ -314,7 +314,7 @@ Write $`d_*(x,y)`$ for the table distance, to distinguish it from
 the inner parameter $`d`$. We obtain
 
 ```math
-d_*(x,y)>R\quad\text{if } x<c_m,\quad y-x>5rG .
+d_*(x,y)>R\quad\text{if } x\lt c_m,\quad y-x>5rG .
                                                                \tag{1}
 ```
 

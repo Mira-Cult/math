@@ -79,7 +79,7 @@ self-adjoint operator $`T`$ with kernel $`W(u,v')W(u',v)`$ between
 $`(u,v)`$ and $`(u',v')`$. Thus
 
 ```math
-t(H,W)=\operatorname{tr}T^5,\qquad
+t(H,W)=\mathrm{tr}T^5,\qquad
  \langle1,T1\rangle=1+x,\qquad T1=1+F,\quad F=UU^*U.
 ```
 
@@ -179,16 +179,16 @@ small $`\epsilon`$. For $`m_j=\langle\mathbf1,Z^j\mathbf1\rangle`$,
 expanding cyclic words gives
 
 ```math
-\operatorname{tr}T_E^5
+\mathrm{tr}T_E^5
  =n^5+5n^3 a+5(n^2m_2+na^2+nm_3+a m_2+m_4)
- +\operatorname{tr}Z^5 .
+ +\mathrm{tr}Z^5 .
 ```
 
 The parenthesis is nonnegative since $`m_3\ge-nm_2`$. Hence
 
 ```math
-t(H,W)\ge\operatorname{tr}T_E^5
- \ge1+5x+\operatorname{tr}Z^5-O(\epsilon^{49/12}).
+t(H,W)\ge\mathrm{tr}T_E^5
+ \ge1+5x+\mathrm{tr}Z^5-O(\epsilon^{49/12}).
  \tag{7}
 ```
 
@@ -209,7 +209,7 @@ by (6), $`1-n=\eta_{D_0}`$, and (5). Apply $`Z_t`$ once more.
 Consequently
 
 ```math
-\frac{d}{dt}\operatorname{tr}Z_t^5
+\frac{d}{dt}\mathrm{tr}Z_t^5
  =5\left(\|Z_t^2 1_A\|_2^2+
  2\langle Z_t^2 1_A,Z_t^2 1_L\rangle\right)
  =O(\epsilon^{49/12}).
@@ -247,7 +247,7 @@ operator norms we obtain
 Indeed $`J1_L`$ and $`T_{LL}1_L`$ are the two restrictions of
 $`T_E\mathbf1-T_E1_A`$.
 
-Expand $`\operatorname{tr}D^5`$ as the sum over cyclic words
+Expand $`\mathrm{tr}D^5`$ as the sum over cyclic words
 of length five on the two sets $`A,L`$. Words with no consecutive
 $`L`$'s are nonnegative, since they use only $`R,J,J^*`$.
 Up to cyclic rotation the remaining possibilities are as follows.
@@ -255,12 +255,12 @@ Up to cyclic rotation the remaining possibilities are as follows.
 * $`LLLLL`$ and $`ALLLL`$ have absolute contributions at most
   $`\|B\|_{S_4}^5`$ and $`\|J\|_{S_4}^2\|B\|_{S_4}^3`$, respectively,
   hence $`O(\epsilon^{43/10})`$.
-* $`AAALL`$ contributes $`\operatorname{tr}(R^2 J B J^*)`$,
+* $`AAALL`$ contributes $`\mathrm{tr}(R^2 J B J^*)`$,
   bounded below by $`-\|Rf\|_2^2`$ since using $`T_{LL}`$ in place
   of $`B`$ gives a nonnegative integral. Likewise $`ALALL`$ contributes
-  $`\operatorname{tr}(J J^* J B J^*)\ge-\|J^* f\|_2^2`$.
+  $`\mathrm{tr}(J J^* J B J^*)\ge-\|J^* f\|_2^2`$.
   Both losses are $`O(\epsilon^{49/12})`$ by (10).
-* $`AALLL`$ contributes $`\operatorname{tr}(R J B^2 J^*)`$.
+* $`AALLL`$ contributes $`\mathrm{tr}(R J B^2 J^*)`$.
   For the part with both $`A`$ positions in $`A'`$,
 
 ```math
@@ -277,7 +277,7 @@ This is a nonnegative kernel bounded by $`R`$. Expanding
 $`B^2=(T_{LL}-P_{LL})^2`$ and keeping the two negative terms gives
 
 ```math
-\operatorname{tr}(R'J B^2 J^*)\ge-2\langle f,R'g\rangle
+\mathrm{tr}(R'J B^2 J^*)\ge-2\langle f,R'g\rangle
  \ge-4\langle 1_G,R1_A\rangle-O(\epsilon^{49/12}).
 ```
 
@@ -305,7 +305,7 @@ and the last is $`O(\epsilon^{4+1/75})`$ by (5).
 Both exponents exceed $`401/100`$.
 
 All words together give
-$`\operatorname{tr}D^5\ge-O(\epsilon^{401/100})`$.
+$`\mathrm{tr}D^5\ge-O(\epsilon^{401/100})`$.
 Combining with (7)–(8) proves (1).
 
 ## Limit and moment-only consequence

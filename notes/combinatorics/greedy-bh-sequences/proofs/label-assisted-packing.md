@@ -12,10 +12,10 @@ D(u,v)=\sum_{i=1}^d d_0(u_i,v_i),
 
 where $`d_0(a,b)=\|x_a-x_b\|^2`$ for fixed real Euclidean vectors. The special choice $`d_0(a,b)=|x_a-x_b|`$ is also available through the interval-indicator construction in [the scalar code argument](span-and-packing.md#a-finite-alphabet-code-estimate).
 
-Attach a $`q`$-dimensional label space to each letter. Let $`B`$ be a positive semidefinite matrix on the letter-label pairs and set $`\rho=B^2`$, normalized by $`\operatorname{tr}\rho=1`$. For each letter $`a`$, write $`\rho_{aa}`$ for the corresponding diagonal block, and put
+Attach a $`q`$-dimensional label space to each letter. Let $`B`$ be a positive semidefinite matrix on the letter-label pairs and set $`\rho=B^2`$, normalized by $`\mathrm{tr}\rho=1`$. For each letter $`a`$, write $`\rho_{aa}`$ for the corresponding diagonal block, and put
 
 ```math
-p_a=\operatorname{tr}\rho_{aa},\qquad
+p_a=\mathrm{tr}\rho_{aa},\qquad
 \sigma_a=\rho_{aa}/p_a,\qquad
 H_c=\sum_a p_a H(\sigma_a),\qquad
 L=\sum_{a,b}d_0(a,b)\|B_{ab}\|_F^2.
@@ -52,7 +52,7 @@ e^{-d(H_c-\eta)}\dim F_u
 \le (d+1)^{|\mathcal A|q^2}e^{-d\eta}=o(1).
 ```
 
-Thus $`\|(1-R)Z\|_F=o(1)`$. Since $`P`$ and $`R`$ commute, $`E=PR`$ has rank at most $`\operatorname{rank}P`$ and $`\|Z-EZE\|_F=o(1)`$.
+Thus $`\|(1-R)Z\|_F=o(1)`$. Since $`P`$ and $`R`$ commute, $`E=PR`$ has rank at most $`\mathrm{rank}P`$ and $`\|Z-EZE\|_F=o(1)`$.
 
 Apply the least-eigenmatrix argument from the scalar code proof to the operator $`X\mapsto E(D\circ X)E`$ on symmetric matrices $`X=EXE`$. The multiplier $`D`$ acts by multiplying each label block $`X_{uv}`$ by $`D(u,v)`$. A positive semidefinite trial matrix $`EZE`$ gives a least eigenvalue $`\theta\le dL+o(d)`$. The sign on the kernel permits replacing a minimizing matrix by its absolute value; averaging over coordinate permutations then yields a nonzero invariant positive semidefinite $`K=EKE`$ with
 
@@ -75,27 +75,27 @@ Thus $`\|K_C\|_F^2=O(|C|/b)`$.
 |C|\le\exp\bigl(d(H(\rho)-H_c+o(1))\bigr).
 ```
 
-Indeed $`\operatorname{tr}K_C=|C|`$ and $`\operatorname{rank}K_C\le\operatorname{rank}P`$. Cauchy--Schwarz on its eigenvalues gives $`|C|^2\le\operatorname{rank}P\,\|K_C\|_F^2`$, proving the estimate.
+Indeed $`\mathrm{tr}K_C=|C|`$ and $`\mathrm{rank}K_C\le\mathrm{rank}P`$. Cauchy--Schwarz on its eigenvalues gives $`|C|^2\le\mathrm{rank}P\,\|K_C\|_F^2`$, proving the estimate.
 
 ## A finite packing inequality
 
 Let $`R(x)`$ be a compactly supported, piecewise-constant positive semidefinite matrix function on the line, with finitely many pieces. Suppose
 
 ```math
-S=\int R(x)\,dx,\qquad \operatorname{tr}S=1,
+S=\int R(x)\,dx,\qquad \mathrm{tr}S=1,
 ```
 
 and define inverse powers on the range of $`S`$, as zero on its kernel. Put
 
 ```math
-L=\iint |x-y|\,\operatorname{tr}\bigl(R(x)S^{-1/2}R(y)S^{-1/2}\bigr)\,dx\,dy.
+L=\iint |x-y|\,\mathrm{tr}\bigl(R(x)S^{-1/2}R(y)S^{-1/2}\bigr)\,dx\,dy.
 ```
 
 If $`L\le2(1-\epsilon)`$ for $`0<\epsilon<1`$, then for every positive definite trace-one matrix $`W`$ of the same size and every $`0<s\le1`$,
 
 ```math
 \Delta_d\le \frac{(2d)^d}{d!}\epsilon^{-1-1/s}M_s^{d/s},\qquad
-M_s=\int\operatorname{tr}(R(x)^{1+s}W^{-s})\,dx,
+M_s=\int\mathrm{tr}(R(x)^{1+s}W^{-s})\,dx,
 ```
 
 where $`\Delta_d`$ is the supremal translative packing density of the unit $`\ell_1^d`$ ball.
@@ -106,9 +106,9 @@ It is enough to consider a periodic packing of balls of radius $`d`$. Let $`\eta
 \mathbb E_z\sum_u f(u)=\eta\int f(u)\,du.
 ```
 
-At each translation set $`A_u=\bigotimes_iR(u_i)`$, $`T=\sum_u A_u`$, $`E_u=T^{-1/2}A_uT^{-1/2}`$, and $`P_{uv}=\operatorname{tr}(A_uE_v)`$. The operators $`E_v`$ form a pretty-good measurement on the range of $`T`$. The weights are symmetric, nonnegative, and have row sums $`\operatorname{tr}A_u`$.
+At each translation set $`A_u=\bigotimes_iR(u_i)`$, $`T=\sum_u A_u`$, $`E_u=T^{-1/2}A_uT^{-1/2}`$, and $`P_{uv}=\mathrm{tr}(A_uE_v)`$. The operators $`E_v`$ form a pretty-good measurement on the range of $`T`$. The weights are symmetric, nonnegative, and have row sums $`\mathrm{tr}A_u`$.
 
-For each coordinate and threshold $`a`$, put $`C_z=\sum_{u_i\le a}A_u`$ and $`S_a=\int_{x\le a}R(x)\,dx`$. The probability weight crossing the threshold from left to right is $`\operatorname{tr}C_z-\Phi(T,C_z)`$, where $`\Phi(D,C)=\operatorname{tr}(CD^{-1/2}CD^{-1/2})`$. The averaging identity gives $`\mathbb E\operatorname{tr}C_z=\eta\operatorname{tr}S_a`$ and
+For each coordinate and threshold $`a`$, put $`C_z=\sum_{u_i\le a}A_u`$ and $`S_a=\int_{x\le a}R(x)\,dx`$. The probability weight crossing the threshold from left to right is $`\mathrm{tr}C_z-\Phi(T,C_z)`$, where $`\Phi(D,C)=\mathrm{tr}(CD^{-1/2}CD^{-1/2})`$. The averaging identity gives $`\mathbb E\mathrm{tr}C_z=\eta\mathrm{tr}S_a`$ and
 
 ```math
 \mathbb E\Phi(T,C_z)\ge\eta\Phi(S,S_a).
@@ -117,7 +117,7 @@ For each coordinate and threshold $`a`$, put $`C_z=\sum_{u_i\le a}A_u`$ and $`S_
 For the second inequality, use the variational expression
 
 ```math
-F_t(D,C)=\max_X\left(2\operatorname{tr}(X^TC)-\operatorname{tr}(X^TDX)-t\operatorname{tr}(X^TXD)\right)
+F_t(D,C)=\max_X\left(2\mathrm{tr}(X^TC)-\mathrm{tr}(X^TDX)-t\mathrm{tr}(X^TXD)\right)
 ```
 
 and $`\Phi(D,C)=\pi^{-1}\int_0^\infty F_t(D,C)t^{-1/2}\,dt`$. Restricting $`X`$ to act as a fixed matrix in the selected coordinate and as identity in the others makes the three terms average to their counterparts for $`(S,S_a)`$. Maximization and integration prove the inequality. Integrating threshold crossings over $`a`$, adding both orientations, and summing over coordinates yields
@@ -129,20 +129,20 @@ and $`\Phi(D,C)=\pi^{-1}\int_0^\infty F_t(D,C)t^{-1/2}\,dt`$. Restricting $`X`$ 
 Distinct centers are at distance at least $`2d`$, so the expected correct-match mass satisfies
 
 ```math
-\mathbb E_z\sum_u\operatorname{tr}(A_uE_u)\ge\eta(1-L/2)\ge\eta\epsilon.
+\mathbb E_z\sum_u\mathrm{tr}(A_uE_u)\ge\eta(1-L/2)\ge\eta\epsilon.
 ```
 
-For positive semidefinite $`A`$, positive definite $`B`$, and $`0\preceq E\preceq I`$, write $`p=\operatorname{tr}(AE)`$ and $`q=\operatorname{tr}(BE)`$. Expanding in eigenbases of $`A`$ and $`B`$, Cauchy--Schwarz followed by Holder's inequality gives
+For positive semidefinite $`A`$, positive definite $`B`$, and $`0\preceq E\preceq I`$, write $`p=\mathrm{tr}(AE)`$ and $`q=\mathrm{tr}(BE)`$. Expanding in eigenbases of $`A`$ and $`B`$, Cauchy--Schwarz followed by Holder's inequality gives
 
 ```math
-p^{1+s}\le\operatorname{tr}(A^{1+s}B^{-s})q^s.
+p^{1+s}\le\mathrm{tr}(A^{1+s}B^{-s})q^s.
 ```
 
 Apply this with $`A=A_u`$, $`B=W^{\otimes d}`$, and $`E=E_u`$. Sum over $`u`$ and average in $`z`$. The sum of the $`q`$ terms is at most one, while the averaged first factor is $`\eta M_s^d`$. Therefore $`(\eta\epsilon)^{1+s}\le\eta M_s^d`$. Multiplication by the volume of the radius-$`d`$ cross-polytope, $`(2d)^d/d!`$, gives the packing inequality.
 
 ## Integer matrices and interval densities
 
-The certificate uses the 512 integer matrices $`V_i`$ of [conditional.py](../replay/conditional.py), with $`S_i=V_iV_i^T`$, $`T=\sum_iS_i`$, $`g=\operatorname{tr}T^2`$, $`p_i=\operatorname{tr}(S_iT)/g`$, and $`\sigma_i=V_i^TTV_i/(gp_i)`$. Factor $`T=CC^T`$ and set $`U_i=C^TV_i/\sqrt g`$, $`D_i=U_iU_i^T`$. Then $`\operatorname{tr}D_i=p_i`$, $`U_i^TU_i=p_i\sigma_i`$, and $`S=\sum_iD_i=(C^TC)^2/g`$ has trace one.
+The certificate uses the 512 integer matrices $`V_i`$ of [conditional.py](../replay/conditional.py), with $`S_i=V_iV_i^T`$, $`T=\sum_iS_i`$, $`g=\mathrm{tr}T^2`$, $`p_i=\mathrm{tr}(S_iT)/g`$, and $`\sigma_i=V_i^TTV_i/(gp_i)`$. Factor $`T=CC^T`$ and set $`U_i=C^TV_i/\sqrt g`$, $`D_i=U_iU_i^T`$. Then $`\mathrm{tr}D_i=p_i`$, $`U_i^TU_i=p_i\sigma_i`$, and $`S=\sum_iD_i=(C^TC)^2/g`$ has trace one.
 
 Subdivide each cell $`i`$ into $`n_i`$ equal parts, where $`n_i=2048`$ in each of the two end cells, $`64`$ in the next seven cells at either end, and $`8`$ in all other cells. For part $`l`$ define
 
@@ -151,7 +151,7 @@ c_{il}=A_i((l+1/2)/n_i),\qquad
 \ell_{il}=(1-\epsilon)p_i/(n_i c_{il}),
 ```
 
-where $`A_i(t)=\operatorname{tr}(Y_i(t)(T-Y_i(t)))/g`$ and $`Y_i(t)=\sum_{r<i}S_r+tS_i`$. Lay out consecutive intervals of these lengths and put $`R(x)=D_i/(n_i\ell_{il})`$ on the interval for part $`(i,l)`$. The matrix pair distribution defining $`L`$ selects cells $`i,j`$ with weights $`\operatorname{tr}(S_iS_j)/g`$ and independent uniform parameters within the cells. Its probability of crossing the cut at $`i+t`$ from left to right is $`A_i(t)`$. Concavity of $`A_i`$ makes its mean on a part at most $`c_{il}`$. Integrating over cuts gives
+where $`A_i(t)=\mathrm{tr}(Y_i(t)(T-Y_i(t)))/g`$ and $`Y_i(t)=\sum_{r<i}S_r+tS_i`$. Lay out consecutive intervals of these lengths and put $`R(x)=D_i/(n_i\ell_{il})`$ on the interval for part $`(i,l)`$. The matrix pair distribution defining $`L`$ selects cells $`i,j`$ with weights $`\mathrm{tr}(S_iS_j)/g`$ and independent uniform parameters within the cells. Its probability of crossing the cut at $`i+t`$ from left to right is $`A_i(t)`$. Concavity of $`A_i`$ makes its mean on a part at most $`c_{il}`$. Integrating over cuts gives
 
 ```math
 L\le2\sum_{i,l}\ell_{il}c_{il}=2(1-\epsilon).
@@ -162,7 +162,7 @@ With $`W`$ diagonal and $`W_{jj}=S_{jj}`$, the moment in the packing inequality 
 ```math
 M_s=(1-\epsilon)^{-s}m_s,\qquad
 m_s=\sum_i\left(\frac1{n_i}\sum_l c_{il}^s\right)
-\operatorname{tr}(W^{-s}U_i\sigma_i^sU_i^T).
+\mathrm{tr}(W^{-s}U_i\sigma_i^sU_i^T).
 ```
 
 For $`d=j+2`$, put
@@ -194,10 +194,10 @@ The included [exact-arithmetic checker](../replay/averaging.py) factors $`T`$ by
 w_j=x_j^TTx_j/(g h_j).
 ```
 
-The exponents $`s`$ are inverse powers of two. Scalar square roots are rounded upward. For a positive semidefinite two-by-two matrix $`D`$, round $`\sqrt{\det D}`$ upward to $`r`$ and $`\sqrt{\operatorname{tr}D+2r}`$ downward to $`q>0`$, then use $`(D+rI)/q`$ as an upper bound on $`\sqrt D`$. Indeed,
+The exponents $`s`$ are inverse powers of two. Scalar square roots are rounded upward. For a positive semidefinite two-by-two matrix $`D`$, round $`\sqrt{\det D}`$ upward to $`r`$ and $`\sqrt{\mathrm{tr}D+2r}`$ downward to $`q>0`$, then use $`(D+rI)/q`$ as an upper bound on $`\sqrt D`$. Indeed,
 
 ```math
-(D+rI)^2-(\operatorname{tr}D+2r)D=(r^2-\det D)I.
+(D+rI)^2-(\mathrm{tr}D+2r)D=(r^2-\det D)I.
 ```
 
 All arithmetic roundings use a $`10^{-18}`$ grid. The checker obtains the following outward bounds on $`u\ge m_s`$ and on the first gap in the sufficient inequality:

@@ -159,7 +159,7 @@ $`N_{a-s-1}`$. Now use $`\delta x\in\Psi^s I`$ and (2).
 The change of coordinates making all relevant terms of degree $`p`$ is
 
 ```math
-\ell(T)=\sum_{1\le j<p}\frac{(-1)^{j-1}}j T^j,\qquad
+\ell(T)=\sum_{1\le j\lt p}\frac{(-1)^{j-1}}j T^j,\qquad
  h(T)=\frac{\ell(T)^p+p\ell(T)-\ell((1+T)^p-1)}{p\,\ell(T)^p}.
 ```
 

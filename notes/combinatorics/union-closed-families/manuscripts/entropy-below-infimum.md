@@ -12,7 +12,7 @@ regardless of whether Frankl's union-closed sets conjecture holds.
 **Theorem.** Put $`Y(x)=-\log(1-x)`$ and
 ```math
 B_c(r)=Y(r)\int_{Y(r)}^{Y(c)} \frac{1-(1-c)e^v}{v^2}\,dv
- \qquad (0<r<c).
+ \qquad (0\lt r\lt c).
 ```
 Set $`B_c(0)=c`$, the continuous limit. For every such family $`\mathcal F`$ of $`m`$ rows and every probability law $`\nu`$ on it, with **no monotonicity assumption**, if all marginals are at most $`r<c`$ then
 ```math

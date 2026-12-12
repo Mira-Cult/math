@@ -309,7 +309,7 @@ For $`2\le t\le T`$ let $`u`$ be the bitwise OR of $`t`$ independent patterns
 from $`P_J`$. We have for some $`\epsilon>0`$
 ```math
 \begin{aligned}
- \mathbb E[-\log P_J^0(u)] &\ge D_1+\epsilon L &&(2\le t<T),\\
+ \mathbb E[-\log P_J^0(u)] &\ge D_1+\epsilon L &&(2\le t\lt T),\\
  \mathbb E[-\log P_J^0\{z:|z|\ge |u|\}]&\ge D_1+\epsilon L &&(t=T).
  \end{aligned}                                                \tag{14}
 ```

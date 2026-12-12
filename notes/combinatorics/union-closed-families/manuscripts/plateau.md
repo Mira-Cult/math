@@ -48,7 +48,7 @@ s=(a-c)_++\sqrt{D/L}+B_0^{-\theta}.
 Suppose $`s`$ is sufficiently small depending on $`c,\theta`$.
 Choose fixed exponents
 ```math
-2\theta<f<b<h<1.
+2\theta\lt f\lt b\lt h<1.
 ```
 At a stage with parameter $`x>B_0`$, use sample size
 $`\lceil x^f\rceil`$, flagging increment $`x^{-\theta}`$, mark

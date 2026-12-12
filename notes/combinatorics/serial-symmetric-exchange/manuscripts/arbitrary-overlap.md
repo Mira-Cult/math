@@ -115,8 +115,8 @@ Let $`F_c`$ be the complement in $`S`$ of a largest first heavy set, using
 $`F_c=S`$ when none exists. Define $`G_c`$ similarly in the second test.
 The dual closure rule gives
 ```math
- c\in\operatorname{cl}_{N_P}(U+F_c),\qquad
- c\in\operatorname{cl}_{N_Q}(U+G_c).                           \tag{2}
+ c\in\mathrm{cl}_{N_P}(U+F_c),\qquad
+ c\in\mathrm{cl}_{N_Q}(U+G_c).                           \tag{2}
 ```
 When $`F_c\ne S`$ and $`x\in F_c`$, the point $`x`$ lies outside the
 closure of $`S-F_c`$ in $`L^+_P(\{c\})`$. The analogous rule applies
@@ -204,7 +204,7 @@ Fix any $`T`$ for which $`T+x`$ is a basis of $`L`$ for some $`x\in S`$.
 Then $`S+T`$ spans $`L^+(C)`$ since $`C`$ is spanned by $`S`$ there and
 $`S+T`$ spans $`L`$. It follows that
 ```math
- T+\{x_i:i<j\}+A_j
+ T+\{x_i:i\lt j\}+A_j
  \quad\text{spans }L^+(C).                                  \tag{5}
 ```
 For independent uniform representatives $`x_i\in A_i`$, the probability

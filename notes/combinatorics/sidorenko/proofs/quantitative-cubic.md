@@ -44,11 +44,11 @@ of negative eigenvectors $`f_i`$ with eigenvalues $`\lambda_i`$,
 
 ```math
 \sum_i|\lambda_i|^5\le\sum_i|\langle f_i,(T-J)f_i\rangle|^5
- \le\operatorname{tr}|T-J|^5=O(\epsilon^3)
+ \le\mathrm{tr}|T-J|^5=O(\epsilon^3)
 ```
 
 by $`J\ge0`$ as an operator and scalar Jensen in an eigenbasis.
-Hence $`t(H,V)=\operatorname{tr}T^5\ge1-O(M\epsilon^{14/5})`$.
+Hence $`t(H,V)=\mathrm{tr}T^5\ge1-O(M\epsilon^{14/5})`$.
 
 Put $`\sigma=M\epsilon^{1/5},\ \rho=Mq^6`$.
 In particular $`\sigma(1+\log(4/\epsilon^2))^2=O(\rho)`$.

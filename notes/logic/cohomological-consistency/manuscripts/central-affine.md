@@ -248,7 +248,7 @@ the claim.
 Write bars for reduction modulo $`p`$ and put
 
 ```math
-U_1=\bigcap_C \bar P_C^{-1}\operatorname{im}(\bar A_C)
+U_1=\bigcap_C \bar P_C^{-1}\mathrm{im}(\bar A_C)
                     \subset \bar E=E/pE .
 ```
 
@@ -345,9 +345,9 @@ vanish. We only need the cancellation identity (2).
 
 Use the variable spaces $`E`$, $`E_C`$ and maps $`A_C,P_C`$ of the
 raw splitting, now over $`\mathbb F_p`$. Again take
-$`U=\bigcap_C P_C^{-1}\operatorname{im}(A_C)`$ and form $`m,M,Z`$
+$`U=\bigcap_C P_C^{-1}\mathrm{im}(A_C)`$ and form $`m,M,Z`$
 from the raw family. Then $`Z\in U^{\otimes p}`$. Indeed in each
-slot $`P_C`$ maps into $`\operatorname{im}(A_C)`$ even with all other
+slot $`P_C`$ maps into $`\mathrm{im}(A_C)`$ even with all other
 variables fixed at arbitrary labels in the other slots.
 This follows by using their joint table with the full row, at a
 cost of $`p-1+r`$ variables. It holds for $`m`$ by the same argument.
@@ -379,7 +379,7 @@ nonconstant orbit its coefficients sum to zero and $`H_C`$ is
 constant. On a constant tuple $`H_C`$ itself is zero since
 $`pV_i=pW_i=0`$. In particular one may compute this integral using
 a split over the integers of
-$`\widehat z_C^{\otimes p}-\operatorname{diag}_*\widehat z_C`$
+$`\widehat z_C^{\otimes p}-\mathrm{diag}_*\widehat z_C`$
 reduced modulo $`p`$. Such a split exists separately in each row
 by orbit selection and the divisibility of the pure coefficients.
 The previous calculation now gives

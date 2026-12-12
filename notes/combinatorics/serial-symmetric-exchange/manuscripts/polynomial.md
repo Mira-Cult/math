@@ -111,7 +111,7 @@ $`G`$ in place of $`F`$.
 
 For the first path set
 ```math
- W_i=F_{a_i}-\bigcup_{l<i} F_{a_l}\qquad(0\le i\le m).
+ W_i=F_{a_i}-\bigcup_{l\lt i} F_{a_l}\qquad(0\le i\le m).
 ```
 These are the rows reached for the first time at index $`i`$.
 In particular $`W_i`$ misses $`a_1,\ldots,a_i`$. For each $`0\le l\le i`$,

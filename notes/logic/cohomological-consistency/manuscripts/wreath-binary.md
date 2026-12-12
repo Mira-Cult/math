@@ -183,7 +183,7 @@ elements by $`T`$ times a unit. The action on $`L_1/L_2`$ is the one
 just computed, and the remaining nonzero layers are one-dimensional.
 Each $`h-1`$ therefore lowers this filtration.
 
-Put $`K=\operatorname{Fix}_H(P)`$ and let $`\pi:H\to H/Z`$. Restrict the
+Put $`K=\mathrm{Fix}_H(P)`$ and let $`\pi:H\to H/Z`$. Restrict the
 weights to $`K`$. Their mass is still one, by counting orbits modulo
 $`p`$. Take the natural centre of their pushforward on $`\pi(K)`$, and
 choose any preimage $`b\in K`$. By naturality under inclusion, (1) holds

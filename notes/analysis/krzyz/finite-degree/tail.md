@@ -51,7 +51,7 @@ $`|\Psi|=t`$. By differentiating its cotangent partial fractions we get
  |C_j|=\frac1{\sqrt{\lambda_j}}\le1
 ```
 with constants $`C_j`$ on the branch. The $`P_j`$ sum to one. Writing
-$`e_0=\Psi/t`$ yields $`1-\beta=\sum_j P_j(1-\operatorname{Re}(\overline{e_0}C_j))`$,
+$`e_0=\Psi/t`$ yields $`1-\beta=\sum_j P_j(1-\mathrm{Re}(\overline{e_0}C_j))`$,
 a sum of nonnegative terms. On differentiation in $`h_*`$ the derivative
 of $`e_0`$ contributes $`-t|de_0/dh_*|^2\le0`$ since $`|e_0|=1`$.
 Also
@@ -193,7 +193,7 @@ and the exponential has modulus at most one. Thus
 ```math
  Z(t)=i\frac{1+it}{1-it}\int_0^\infty e^{-y}R(t+iy)\,dy.
 ```
-For $`\operatorname{Re}z\ge2`$ one has $`|R(z)|\le20/9`$, by writing the
+For $`\mathrm{Re}z\ge2`$ one has $`|R(z)|\le20/9`$, by writing the
 first factor as $`2/(1+iz)-1`$ and the second as
 $`(z-1)^{-2}-(z+1)^{-2}`$. Truncation at 24 costs at most
 $`(20/9)e^{-24}`$. Divide $`[0,24]`$ into 48 equal panels. At a panel

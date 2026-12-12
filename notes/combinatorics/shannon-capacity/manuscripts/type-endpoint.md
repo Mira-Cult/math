@@ -201,7 +201,7 @@ minimum real rank and take an idempotent positive power $`E=M_z`$,
 which exists by eventual periodicity. Its rank is unchanged by
 minimality. Write $`I`$ for its diagonal ones. Then
 ```math
-      |I|=\operatorname{rank}E,\qquad E[I,I]=\mathrm{Id},
+      |I|=\mathrm{rank}E,\qquad E[I,I]=\mathrm{Id},
                \qquad E=E[:,I]E[I,:].
 ```
 Indeed rank equals trace. An off-diagonal one between two

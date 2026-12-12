@@ -33,7 +33,7 @@ weights on $`\mathcal F(L)`$.
 
 Draw an arc $`p\to q`$ on $`J(L)`$ when some $`z\in L`$ satisfies
 ```math
-z<z\vee q<z\vee p.
+z\lt z\vee q\lt z\vee p.
 ```
 For a nonempty $`D\subseteq J(L)`$ let $`K(D)`$ consist of all joins of
 subsets of $`D`$, including zero. Its joins agree with those of $`L`$.
@@ -66,7 +66,7 @@ Starting at $`a_0=a`$, set $`a_i=a_{i-1}\vee p_i`$ with the same choices.
 Then $`a_i\le c_i`$. If $`q\in D`$ first appears below $`a_i`$ at step $`i`$,
 then
 ```math
-a_{i-1}<a_{i-1}\vee q\le a_{i-1}\vee p_i .
+a_{i-1}\lt a_{i-1}\vee q\le a_{i-1}\vee p_i .
 ```
 Strict inequality on the right is forbidden by the arc hypothesis.
 Equality gives $`p_i\le c_{i-1}`$ since $`q\le x`$ implies $`q\le c`$.
@@ -179,7 +179,7 @@ always suffices at level $`1/2`$. To see this, let $`d=|J(H)|`$ and
 $`\mathcal F=\mathcal F(H)`$. This is a separating family on $`d`$ points
 since distinct join-irreducibles generate distinct filters. Define
 ```math
-\Delta=\sum_{A\in\mathcal F,\;0<|A|<d/2}(d-2|A|).
+\Delta=\sum_{A\in\mathcal F,\;0<|A|\lt d/2}(d-2|A|).
 ```
 If $`\Delta\le\lfloor(d-1)^2/4\rfloor`$, the average set size under
 every increasing probability on $`\mathcal F`$ is at least $`d/2`$.

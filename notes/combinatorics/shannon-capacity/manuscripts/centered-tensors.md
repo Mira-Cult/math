@@ -18,7 +18,7 @@ length](tensor-rank.md#recognizing-the-support-condition) as
 $`k\to\infty`$. The result is a limitation of this rank method.
 It leaves the capacity open.
 
-Use the [fitting minrank $`H_K(G)`$ and geometric rank $`\operatorname{GR}`$](tensor-rank.md)
+Use the [fitting minrank and geometric rank](tensor-rank.md) $`H_K(G)`$ and $`\mathrm{GR}`$
 over an algebraically closed field $`K`$ of arbitrary characteristic.
 Write $`i\sim j`$ for equality or adjacency. For tensors over a
 subfield use its algebraic closure as $`K`$. Logarithms are natural.
@@ -33,12 +33,12 @@ Then
 ```math
  H_K(G)\le
   \left(1+\frac{2\log(2/(1-t/m))}{1-t/m}\right)
-  \operatorname{GR}(T).
+  \mathrm{GR}(T).
  \tag{1}
 ```
 In particular $`t/m\le1/2`$ gives the absolute upper factor $`1+4\log4`$.
 
-**Proof.** Write $`g=\operatorname{GR}(T)`$. Introduce independent
+**Proof.** Write $`g=\mathrm{GR}(T)`$. Introduce independent
 indeterminates $`u_{jz}`$ for $`2\le j\le k`$, $`z\in V(G)`$, and set
 $`x_j(z)=u_{jz}y_z`$. Work temporarily over $`E=\overline{K(u)}`$.
 The common zero set of $`T(e_i,x_2,\ldots,x_k)`$ in $`E^N`$ has
@@ -194,7 +194,7 @@ For each coordinate $`i`$ take weights $`0\le y_{i,v}\le1`$ with
 $`y_{i,v}+y_{i,v'}\le1`$ at adjacent vertices $`v,v'`$ of $`G`$.
 Write $`w(x)=\prod_i y_{i,x_i}`$. We claim
 ```math
- \operatorname{GR}(T)\ \ge\
+ \mathrm{GR}(T)\ \ge\
  \frac{\sum_{x\in A}w(x)}
       {(1+4\log4)\,V_{s-1}(2h)V_s(h)}.                       \tag{6}
 ```
@@ -218,7 +218,7 @@ Let $`G_h`$ on $`S`$ join distinct words with at most $`h`$
 nonconfusable positions. Apply (1) to $`T|_{S^k}`$ and $`G_h`$,
 with $`m=\lfloor2k/3\rfloor`$ and $`t=k-1-m`$. Then
 $`t/m\le1/2`$. Restriction does not increase geometric rank, so
-$`H_K(G_h)\le(1+4\log4)\operatorname{GR}(T)`$.
+$`H_K(G_h)\le(1+4\log4)\mathrm{GR}(T)`$.
 
 For a matrix fitting $`G_h`$, multiply it entrywise by
 ```math

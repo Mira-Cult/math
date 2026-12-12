@@ -217,7 +217,7 @@ W_0=Q,\quad W_{j+1}=(W_j-W_j^2)/2,\quad
 Here
 
 ```math
-Y_j=Q E_j,\qquad E_j=\prod_{s<j}(1-W_s).
+Y_j=Q E_j,\qquad E_j=\prod_{s\lt j}(1-W_s).
 ```
 
 Thus on the row $`X_j=2^{2a-j}x^2 E_j^2`$ with $`x=Q/P`$.

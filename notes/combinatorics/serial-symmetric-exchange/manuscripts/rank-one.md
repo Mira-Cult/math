@@ -73,12 +73,12 @@ pivots.
 To implement the rule without taking square roots, size two can
 be handled by taking a row with $`H_{ij}K_{ij}>0`$ for the first
 column $`j`$, since these products sum to one. For size
-$`n\ge3`$ put $`S=HH^T`$ before scaling and $`T=S-(\operatorname{tr} S/n)I`$.
+$`n\ge3`$ put $`S=HH^T`$ before scaling and $`T=S-(\mathrm{tr} S/n)I`$.
 If $`T=0`$ the invariant is zero and no scaling is needed. Otherwise
 the repeated eigenvalue of $`S`$ is
 ```math
- c=\frac{\operatorname{tr} S}{n}
-   -\frac{\operatorname{tr}(T^3)}{(n-2)\operatorname{tr}(T^2)},
+ c=\frac{\mathrm{tr} S}{n}
+   -\frac{\mathrm{tr}(T^3)}{(n-2)\mathrm{tr}(T^2)},
 ```
 as is seen by using the eigenvalues of $`T`$, one of which is
 $`-(n-1)`$ times the other repeated one. If necessary use $`H^{-T}`$

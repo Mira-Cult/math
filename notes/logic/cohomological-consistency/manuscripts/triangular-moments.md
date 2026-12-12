@@ -255,7 +255,7 @@ coordinates. Write
 
 ```math
 \Lambda=\prod_U O[G_U],\qquad
-   E=\operatorname{im}(O[S]\longrightarrow \Lambda).
+   E=\mathrm{im}(O[S]\longrightarrow \Lambda).
 ```
 
 Use variables $`Z_i=[e_i]-1`$ for cyclic generators of a component
@@ -454,7 +454,7 @@ polynomial of weight at most $`2p`$.
 
 Suppose $`F`$ vanishes on $`T`$. After replacement regard $`\Pi u'`$
 as a free variable in $`\ker B`$. For every fixed point of this
-kernel the remaining expression vanishes on $`S`$ since $`H\in \operatorname{im}B`$ there. Take coordinates on the kernel and
+kernel the remaining expression vanishes on $`S`$ since $`H\in \mathrm{im}B`$ there. Take coordinates on the kernel and
 reduce to exponents below $`p`$. Every coefficient thus vanishes
 on $`S`$, and is a sum of functions on at most $`d`$ primary letters
 times marker polynomials of weight at most $`2qd`$. Mixed

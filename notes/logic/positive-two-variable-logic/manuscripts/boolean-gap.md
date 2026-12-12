@@ -41,7 +41,7 @@ $`x<y`$ the disjunction of
 
 ```math
 \begin{aligned}
- &r(x),\quad r(y),\quad \exists z\,(x<z\land z<y\land r(z)),\\
+ &r(x),\quad r(y),\quad \exists z\,(x\lt z\land z\lt y\land r(z)),\\
  &p(x)\land p(y),\qquad q(x)\land q(y).
 \end{aligned}
 ```
@@ -56,7 +56,7 @@ in the scattered test. Assume they have not settled the answer.
 Use the positive unary test
 
 ```math
-T(x)=\exists y\big(\operatorname{succ}(x,y)\land
+T(x)=\exists y\big(\mathrm{succ}(x,y)\land
  ((p(x)\land q(y))\lor(q(x)\land p(y)))\big).
 ```
 
@@ -70,10 +70,10 @@ $`V,R,V`$ is absent. Outside that run use the positive test
 ```math
 \begin{aligned}
  E(x)={}&r(x)\\
- &{}\lor\exists y\,(x<y\land r(y)\land
-                  \exists x\,(y<x\land V(x)))\\
- &{}\lor\exists y\,(y<x\land r(y)\land
-                  \exists x\,(x<y\land V(x))).
+ &{}\lor\exists y\,(x\lt y\land r(y)\land
+                  \exists x\,(y\lt x\land V(x)))\\
+ &{}\lor\exists y\,(y\lt x\land r(y)\land
+                  \exists x\,(x\lt y\land V(x))).
 \end{aligned}
 ```
 

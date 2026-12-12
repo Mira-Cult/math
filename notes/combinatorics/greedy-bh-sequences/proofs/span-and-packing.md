@@ -33,11 +33,11 @@ The strict exponential saving in the packing density absorbs the polynomial fact
 
 ## A finite-alphabet code estimate
 
-The packing bound comes from a code estimate that turns a positive semidefinite matrix into a small Gram projection. Let $`\mathcal A`$ be a fixed finite alphabet with real coordinates $`x_a`$. On words $`u,v\in\mathcal A^d`$, use the additive distance $`D(u,v)=\sum_i|x_{u_i}-x_{v_i}|`$. Let $`B`$ be a positive semidefinite matrix indexed by the alphabet with $`\operatorname{tr}(B^2)=1`$, and set
+The packing bound comes from a code estimate that turns a positive semidefinite matrix into a small Gram projection. Let $`\mathcal A`$ be a fixed finite alphabet with real coordinates $`x_a`$. On words $`u,v\in\mathcal A^d`$, use the additive distance $`D(u,v)=\sum_i|x_{u_i}-x_{v_i}|`$. Let $`B`$ be a positive semidefinite matrix indexed by the alphabet with $`\mathrm{tr}(B^2)=1`$, and set
 
 ```math
 p_a=(B^2)_{aa},\qquad
-\lambda=\operatorname{spec}(B^2),\qquad
+\lambda=\mathrm{spec}(B^2),\qquad
 L=\sum_{a,b}|x_a-x_b|B_{ab}^2.
 ```
 
@@ -55,7 +55,7 @@ Restrict also to a type class of original words. The two projections commute. On
 \theta K-D\circ K\succeq0,\qquad \theta\le dL+o(d).
 ```
 
-Choose a type on which the diagonal of $`K`$ is positive and normalize it to one. For a code of size $`N`$ on that type, restricting the inequality to the code and taking a Frobenius inner product with $`K`$ shows $`\|K_C\|_F^2=O(N)`$. Its rank is at most $`\operatorname{rank}E`$, while its trace is $`N`$. Cauchy–Schwarz on its eigenvalues gives $`N^2\le\operatorname{rank}(E)\|K_C\|_F^2`$, proving the code bound.
+Choose a type on which the diagonal of $`K`$ is positive and normalize it to one. For a code of size $`N`$ on that type, restricting the inequality to the code and taking a Frobenius inner product with $`K`$ shows $`\|K_C\|_F^2=O(N)`$. Its rank is at most $`\mathrm{rank}E`$, while its trace is $`N`$. Cauchy–Schwarz on its eigenvalues gives $`N^2\le\mathrm{rank}(E)\|K_C\|_F^2`$, proving the code bound.
 
 To pass from words to volume, take disjoint real intervals of lengths $`\ell_a`$ and centers $`x_a`$ with $`L+\max_a\ell_a<2`$. Product boxes of a fixed type give a region whose log-volume per dimension tends to $`H(p)+\sum_a p_a\log\ell_a`$. Rounding points in a packing of radius-$`d`$ balls to their interval centers gives a code of minimum word distance greater than $`Ld`$. Averaging the code count over translations bounds the packing density by
 
@@ -80,7 +80,7 @@ An auxiliary-label refinement improves the exponential rate to
 \limsup_d\Delta_d^{1/d}<2/2.938.
 ```
 
-Each visible alphabet symbol is given a finite-dimensional label space. A positive semidefinite matrix on symbol-label pairs has square $`\rho`$ of trace one. Write $`p_a=\operatorname{tr}\rho_{aa}`$, $`\sigma_a=\rho_{aa}/p_a`$, $`H_c=\sum_a p_a H(\sigma_a)`$, and $`L=\sum_{a,b}d_0(a,b)\|B_{ab}\|_F^2`$. The word bound becomes
+Each visible alphabet symbol is given a finite-dimensional label space. A positive semidefinite matrix on symbol-label pairs has square $`\rho`$ of trace one. Write $`p_a=\mathrm{tr}\rho_{aa}`$, $`\sigma_a=\rho_{aa}/p_a`$, $`H_c=\sum_a p_a H(\sigma_a)`$, and $`L=\sum_{a,b}d_0(a,b)\|B_{ab}\|_F^2`$. The word bound becomes
 
 ```math
 |C|\le\exp\bigl(d(H(\rho)-H_c+o(1))\bigr)
@@ -95,7 +95,7 @@ The explicit 512-cell matrix construction and rational inequalities in [conditio
 \qquad L\le2(1-\epsilon),
 ```
 
-where $`M_s=\int\operatorname{tr}(R(x)^{1+s}W^{-s})\,dx`$. This inequality follows by averaging the pretty-good measurement over translations and applying the trace inequality $`p^{1+s}\le\operatorname{tr}(A^{1+s}B^{-s})q^s`$. The certificate in [averaging.py](../replay/averaging.py) checks the resulting finite rational estimates.
+where $`M_s=\int\mathrm{tr}(R(x)^{1+s}W^{-s})\,dx`$. This inequality follows by averaging the pretty-good measurement over translations and applying the trace inequality $`p^{1+s}\le\mathrm{tr}(A^{1+s}B^{-s})q^s`$. The certificate in [averaging.py](../replay/averaging.py) checks the resulting finite rational estimates.
 
 ## Explicit bounds for all $`h`$
 

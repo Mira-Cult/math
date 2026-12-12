@@ -56,7 +56,7 @@ matroid, they are parallel in the other. Any further simultaneous
 nonloop is independent of at least one of them in the first matroid
 and so is parallel to both in the other.
 
-Interchanging $`P,Q`$ if needed, let $`U=B\cap\operatorname{cl}_P(e)`$
+Interchanging $`P,Q`$ if needed, let $`U=B\cap\mathrm{cl}_P(e)`$
 and $`V=B-U`$, with $`r_Q(V+e)\le2`$. This last bound holds since every
 element of $`V`$ is a nonloop in $`P/e`$, and among these all nonloops in
 $`Q/e`$ lie in one parallel class. A common basis in $`B`$ contains one

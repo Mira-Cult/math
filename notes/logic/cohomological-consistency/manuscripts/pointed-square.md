@@ -242,7 +242,7 @@ size $`1\le s<d`$ put
 
 ```math
 w(s)=\begin{cases}
-                    2,&s<p,\\ 1,&p\le s<d.
+                    2,&s\lt p,\\ 1,&p\le s\lt d.
                   \end{cases}
 ```
 

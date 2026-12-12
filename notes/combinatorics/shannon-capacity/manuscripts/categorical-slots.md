@@ -11,7 +11,7 @@ matrix $`C`$ with diagonal one and
 In particular copies of the same vertex have zero cross entries.
 Define
 ```math
-                  s(K)=\sup_{q,k,C}\frac{q}{\operatorname{rank}C}.
+                  s(K)=\sup_{q,k,C}\frac{q}{\mathrm{rank}C}.
 ```
 A clique gives $`s(K)\ge\omega(K)`$ by the all-ones matrix.
 The supremum is finite, since all copies of any one vertex
@@ -60,7 +60,7 @@ The constant may depend on $`W,\ell,r`$.
 For any direct sums $`U=\bigoplus_a U_a,\ V=\bigoplus_a V_a`$
 of subspaces of the $`d`$-dimensional block spaces, one has
 ```math
-       \operatorname{rank}(W|_U\bmod V)
+       \mathrm{rank}(W|_U\bmod V)
                           \ge (r/\ell)(\dim U-\dim V).           \tag{4}
 ```
 Indeed the block $`a`$ on the diagonal of the restricted and
@@ -103,7 +103,7 @@ We count transcendence degrees in three steps.
   is an arbitrary combination of the columns defining $`U_a`$.
   Requiring the subsequent image under $`W\otimes I_{\ell b}`$
   to lie in $`V\otimes\mathbb F^{\ell b}`$ imposes
-  $`\ell b\operatorname{rank}(W|_U\bmod V)`$ independent linear
+  $`\ell b\mathrm{rank}(W|_U\bmod V)`$ independent linear
   equations on the $`X_a`$. By (4) this saves at least
   $`rb(\dim U-\dim V)`$ parameters. Ranks can be computed
   in the joint purely transcendental field.
@@ -117,7 +117,7 @@ Thus $`M+h\le 2qd^2+M`$, proving the uniform rank estimate.
 
 Fix $`C`$ as in the definition of $`s(K)`$ and write
 $`C_{ab}=v_a u_b`$ with columns $`u_b`$ and rows $`v_a`$ in
-ambient dimension $`c=\operatorname{rank} C`$.
+ambient dimension $`c=\mathrm{rank} C`$.
 Take a block representation $`U_{ia},P_{ia}`$ of $`H\times K`$
 in dimension $`N`$, of block size $`d`$, writing the blocks
 at $`(i,k_a)`$ with repetitions. Fix an auxiliary representation
@@ -246,10 +246,10 @@ a column.
 
 For any such pair of idempotents $`X,Y`$ let $`P=XY`$ and
 $`E=P-YX`$. The common column space
-$`\operatorname{im}X\cap\operatorname{im}Y`$ and the
+$`\mathrm{im}X\cap\mathrm{im}Y`$ and the
 intersection of their row spaces pair in rank at least
 ```math
-                  \operatorname{rank}P-8\eta .                  \tag{7}
+                  \mathrm{rank}P-8\eta .                  \tag{7}
 ```
 Indeed take columns $`Pz`$ for $`Ez=0`$ and rows $`uP`$
 for $`uE=0`$, which are in the indicated intersections.

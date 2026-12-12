@@ -161,7 +161,7 @@ with omission probabilities $`v_{it}`$.
 The relative entropy of the actual union law to $`Q_t`$ is bounded
 by
 ```math
-D(\operatorname{law}(Y_t)\Vert Q_t)\le t C+(t-1)I=:D_t .
+D(\mathrm{law}(Y_t)\Vert Q_t)\le t C+(t-1)I=:D_t .
 ```
 Indeed retain $`R`$ and all input patterns. The shared bits on $`R`$
 cost their divergence from the product law. Each of the $`t`$

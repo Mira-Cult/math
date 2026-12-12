@@ -254,14 +254,14 @@ If the $`1/4`$ branch attains the maximum there, use that branch at $`q`$
 for the upper bound on the minimum, and take expectations. Otherwise
 write $`T=\sum_{i\in H}q_i`$ and $`g(z)=D/(1-z)-1`$. Then
 $`\alpha(q)\le q_j+.058-Tg(q_j)`$. We have
-$`\operatorname{Cov}(T,q_j)\ge-\operatorname{Var}(q_j)`$ by the constant sum
+$`\mathrm{Cov}(T,q_j)\ge-\mathrm{Var}(q_j)`$ by the constant sum
 and pairwise nonpositive covariances. Since $`T\ge0`$, the tangent bound
 for convex $`g`$ gives
 ```math
 \mathbb E_n[Tg(q_j)]\ge \mathbb E_n[T]g(p_j)
  -\frac{D w^2}{4(1-p_j)^2},
 ```
-using $`\operatorname{Var}(q_j)\le w^2/4`$. This proves (9) as $`p_j<.41`$.
+using $`\mathrm{Var}(q_j)\le w^2/4`$. This proves (9) as $`p_j<.41`$.
 The case of empty $`J`$ is immediate.
 
 The left side of (6) averaged with weights $`d_i=q_i+.058`$ equals the

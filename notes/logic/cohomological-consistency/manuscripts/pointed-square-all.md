@@ -5,7 +5,7 @@ $`P=p^2`$, with all singletons and any additional subgroup cosets of
 arity at most $`r`$. Put $`d=\lceil r/2\rceil`$ and suppose
 
 ```math
-p<d<P .
+p\lt d\lt P .
 ```
 
 Let $`M`$ be any abelian coefficient group and $`u\in M`$ the specified
@@ -317,7 +317,7 @@ proves (4).
 ### Iteration
 
 On each row write $`B_i^p=B_i+p(B_i^p-B_i)/p`$. Thus (1) gives,
-for $`\operatorname{cost}(f)\le t`$,
+for $`\mathrm{cost}(f)\le t`$,
 
 ```math
 L((1-A) f)=\sum_\alpha p^{g_\alpha}L(Y_\alpha f)

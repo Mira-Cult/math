@@ -108,7 +108,7 @@ has probability at least $`\alpha>0`$. Apply (3) to this event with
 a small fixed $`\epsilon<\gamma/2`$. Put
 ```math
 B=\{x\cap J:x\in F\},\qquad W=J\cap S,\qquad
- \mu=\operatorname{law}_\sigma(X_J).
+ \mu=\mathrm{law}_\sigma(X_J).
 ```
 If $`G`$ is the union of $`t`$ independent rows of law $`\mu`$, then
 ```math

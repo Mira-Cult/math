@@ -100,7 +100,7 @@ Use the length coordinate $`y=n\theta`$ or its reflection. On each half-gap
 oriented from the minimum of $`s`$ toward a pole, write primes for
 derivatives in that coordinate. Then
 ```math
- 0<s'\le\sqrt2\,s^{3/2},\qquad
+ 0\lt s'\le\sqrt2\,s^{3/2},\qquad
  s s''\ge\tfrac32(s')^2 \tag{3}
 ```
 in the interior. Indeed each summand

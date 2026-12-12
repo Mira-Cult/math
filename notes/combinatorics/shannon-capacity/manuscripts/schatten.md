@@ -9,7 +9,7 @@ the Lovász theta function*, arXiv:2612.15316v1](https://arxiv.org/pdf/2612.1531
 $`1\le p<\infty`$,
 ```math
  O_p(G)=\inf_{S,(Q_i)}\max_{i\in V(G)}
- \frac{\operatorname{Tr}|S|^p}{\operatorname{Tr}|Q_i S Q_i|^p}.
+ \frac{\mathrm{Tr}|S|^p}{\mathrm{Tr}|Q_i S Q_i|^p}.
 ```
 The infimum uses arbitrary finite complex dimension, Hermitian $`S`$ and
 orthogonal projections $`Q_i`$ with nonzero compressions and
@@ -38,9 +38,9 @@ for small exponents and trace estimates for large ones.
 
 In the inequalities we allow zero compressions. On $`C_m`$ for $`m\ge4`$ we show
 ```math
- \sum_i \operatorname{Tr}|Q_i S Q_i|^p\le 2\operatorname{Tr}|S|^p. \tag{1}
+ \sum_i \mathrm{Tr}|Q_i S Q_i|^p\le 2\mathrm{Tr}|S|^p. \tag{1}
 ```
-Write $`U_i=\operatorname{ran}Q_i`$ and let $`P_A`$ project onto
+Write $`U_i=\mathrm{ran}Q_i`$ and let $`P_A`$ project onto
 $`\sum_{i\in A}U_i`$. We abbreviate subsets by their vertex labels.
 
 Both exponent ranges use nonnegative weights $`f_i`$ and an increasing
@@ -76,7 +76,7 @@ Under the conditions of (2), any $`H\ge G_A,G_i`$ satisfies
 ```math
  \log\det H\ge h(A)+f_i.                                      \tag{4}
 ```
-In fact $`W=S(\operatorname{ran}P_A)`$ is orthogonal to $`U_i`$.
+In fact $`W=S(\mathrm{ran}P_A)`$ is orthogonal to $`U_i`$.
 In the splitting $`W\oplus W^\perp`$, the Schur complement of the
 $`W^\perp`$ block of $`H`$ dominates $`G_A|_W`$. To see this, minimize
 the quadratic form on each coset of $`W^\perp`$, using $`H\ge G_A`$
@@ -106,9 +106,9 @@ with $`0<c_p<\infty`$ from the integral at $`x=1`$. This proves (1).
 
 ### Trace argument for $`2\le p<\infty`$
 
-Write $`\|M\|_p^p=\operatorname{Tr}|M|^p`$, and use
+Write $`\|M\|_p^p=\mathrm{Tr}|M|^p`$, and use
 ```math
- h(A)=\operatorname{Tr}(|S|^pP_A),\qquad f_i=\|Q_i S Q_i\|_p^p.
+ h(A)=\mathrm{Tr}(|S|^pP_A),\qquad f_i=\|Q_i S Q_i\|_p^p.
 ```
 For orthogonal projections $`E_j`$ with mutually orthogonal ranges and
 any $`M`$,
@@ -118,20 +118,20 @@ any $`M`$,
 Indeed, diagonalize each compression of $`MM^*`$ and apply scalar
 Jensen to $`x^{p/2}`$ in the spectral measure of each resulting unit
 vector. This bounds each term by
-$`\operatorname{Tr} E_j(MM^*)^{p/2}`$.
+$`\mathrm{Tr} E_j(MM^*)^{p/2}`$.
 
 For (2), let $`R=P_{A\cup\{i\}}-P_A`$, an orthogonal projection.
 Then $`Q_i S Q_i=Q_i S R Q_i`$, since $`Q_i S P_A=0`$.
 Thus
 ```math
- f_i\le\|S R\|_p^p\le\operatorname{Tr}|S|^p R=h(A\cup\{i\})-h(A),
+ f_i\le\|S R\|_p^p\le\mathrm{Tr}|S|^p R=h(A\cup\{i\})-h(A),
 ```
 using the preceding Jensen estimate on the adjoint.
 
 For (3), put $`T=P_{01}+P_{12}-P_1`$, so $`T\ge Q_0,Q_2`$.
 For $`i=0,2`$, write $`Q_i=T^{1/p}V_i`$ with $`V_i`$ contractions.
 Take powers of $`T`$ to be zero on its kernel. We have
-$`U_i\subseteq\operatorname{ran} T`$ and
+$`U_i\subseteq\mathrm{ran} T`$ and
 $`T^{-1/2} Q_i T^{-1/2}\le I`$ by $`T\ge Q_i`$, so
 $`T^{-1/2}Q_i`$ is contractive. For a unit $`u\in U_i`$ we have
 $`\langle u,T^{-2/p}u\rangle\le\langle u,T^{-1}u\rangle^{2/p}\le1`$
@@ -143,7 +143,7 @@ $`Q_i S Q_i=Q_i E_i S T^{1/p}V_i`$ for $`i=0,2`$,
 ```math
  f_0+f_2\le \sum_{i=0,2}\|E_i S T^{1/p}\|_p^p
        \le \|S T^{1/p}\|_p^p
-       \le \operatorname{Tr}|S|^p T
+       \le \mathrm{Tr}|S|^p T
        =h(01)+h(12)-h(1).
 ```
 Together with $`h(1)\ge f_1`$, this proves (3). The cycle argument
@@ -153,12 +153,12 @@ Here are details for the last norm inequality. On $`0\le\Re z\le1`$
 let $`A(z)=|S|^{pz/2}T^{z/2}`$ with powers zero on kernels.
 Its operator norm on the first boundary is at most one and its
 Hilbert–Schmidt norm on the second is at most
-$`M=(\operatorname{Tr}|S|^p T)^{1/2}`$.
+$`M=(\mathrm{Tr}|S|^p T)^{1/2}`$.
 At $`s=2/p`$, let $`W B`$ be the polar decomposition of $`A(s)`$
 normalized to unit Schatten $`p`$-norm, omitting the trivial zero case.
 Apply the three-lines inequality to the bounded analytic function
 ```math
- \operatorname{Tr}\big(B^{p(1-z/2)}W^* A(z)\big).
+ \mathrm{Tr}\big(B^{p(1-z/2)}W^* A(z)\big).
 ```
 Its boundary moduli are at most $`1`$ and $`M`$, by trace/operator
 duality and Hilbert–Schmidt Cauchy–Schwarz. At $`s`$ it equals
@@ -173,7 +173,7 @@ $`\delta,\varepsilon\downarrow0`$.
 For any graph and any independent set $`I`$, successive applications
 of (2) give
 ```math
- \sum_{i\in I}\operatorname{Tr}|Q_i S Q_i|^p\le\operatorname{Tr}|S|^p, \tag{5}
+ \sum_{i\in I}\mathrm{Tr}|Q_i S Q_i|^p\le\mathrm{Tr}|S|^p, \tag{5}
 ```
 using the same integral for small $`p`$.
 Thus $`\alpha(G)\le O_p(G)`$. Tensoring feasible families gives
@@ -183,8 +183,8 @@ so every compression has trace of its $`p`$th absolute power at least one.
 For each $`i\in V(G)`$ let $`R_i`$ project onto the span of all ranges
 in its fiber. The $`R_i`$ satisfy the nonedge condition for $`G`$
 and the original projections in the fiber represent $`H`$ for the form
-$`R_i S R_i`$. Thus $`\operatorname{Tr}|R_i S R_i|^p\ge O_p(H)`$ for
-each $`i`$, so $`\operatorname{Tr}|S|^p\ge O_p(G)O_p(H)`$.
+$`R_i S R_i`$. Thus $`\mathrm{Tr}|R_i S R_i|^p\ge O_p(H)`$ for
+each $`i`$, so $`\mathrm{Tr}|S|^p\ge O_p(G)O_p(H)`$.
 This proves multiplicativity and hence $`\Theta(G)\le O_p(G)`$.
 
 For cycles (1) gives $`O_p(C_m)\ge m/2`$. Conversely take $`S=I_m`$
@@ -198,7 +198,7 @@ five independent fibers. Let $`R_j`$ project onto the span of each
 group, allowing the zero projection. Apply (5) in the fiber over $`j`$
 with the form $`R_j S R_j`$, which preserves its compressions and
 nonedge conditions. The sum over that fiber is at most
-$`\operatorname{Tr}|R_j S R_j|^p`$. Moreover $`R_j S R_k=0`$ for
+$`\mathrm{Tr}|R_j S R_j|^p`$. Moreover $`R_j S R_k=0`$ for
 nonadjacent distinct $`j,k`$ in the pentagon. Applying (1) there shows
 that (1) extends to $`G`$, including all its induced subgraphs.
 
@@ -227,7 +227,7 @@ $`S`$-orthogonal to the span of ranges with $`y_i=1/2`$.
 Apply the extension of (1) to the form compressed to that span, then
 (5) to that span and the individual ranges with $`y_i=1`$. This gives
 ```math
- \sum_i y_i\operatorname{Tr}|Q_i S Q_i|^p\le\operatorname{Tr}|S|^p,
+ \sum_i y_i\mathrm{Tr}|Q_i S Q_i|^p\le\mathrm{Tr}|S|^p,
 ```
 so $`O_p(G)\ge\sum_i y_i`$. Conversely use the cliques of positive
 weight $`w_C`$ in the constructed cover as a basis, let $`S`$ have
@@ -260,7 +260,7 @@ $`A\subseteq V(G)^n`$, extend the projections by zero outside $`A`$.
 Iterating the weighted inequality gives
 ```math
  \sum_{x\in A}\left(\prod_{j=1}^n w_{x_j}\right)
- \operatorname{Tr}|Q_x S Q_x|^p\le\operatorname{Tr}|S|^p.
+ \mathrm{Tr}|Q_x S Q_x|^p\le\mathrm{Tr}|S|^p.
 ```
 Indeed, group by first letter as in the multiplicativity proof and
 apply induction inside each group with its compressed form. The weight
@@ -327,5 +327,5 @@ As $`PSP=S`$, nonedges give zero cross terms and each compression has
 single nonzero eigenvalue $`25/11`$. Consequently
 ```math
  O_p(G)\le 22(11/10)^p<25
- \quad\text{for }0<p<\frac{\log(25/22)}{\log(11/10)}.
+ \quad\text{for }0\lt p<\frac{\log(25/22)}{\log(11/10)}.
 ```

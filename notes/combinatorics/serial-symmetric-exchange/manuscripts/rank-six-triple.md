@@ -140,7 +140,7 @@ a circuit.
 Every $`D\in\mathcal C`$ chooses one $`b_i`$ from each $`B_i`$. If $`(X,D)`$
 is nonserial, then
 ```math
- x_i\in\operatorname{cl}_P(D-b_i)\qquad(i=1,2,3).
+ x_i\in\mathrm{cl}_P(D-b_i)\qquad(i=1,2,3).
 ```
 Indeed otherwise $`D-b_i+x_i`$ is a common basis of $`P,Q`$. Start with
 either of the other two rows and its corresponding column, then

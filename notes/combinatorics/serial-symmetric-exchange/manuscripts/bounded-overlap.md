@@ -157,7 +157,7 @@ there is no weak arc $`c_i\to c_j`$ between them for $`i\ge j`$.
 For each $`1\le i\le k+1`$ choose
 ```math
  x_i\in (G_{c_{i-1}}\cap F_{c_i})-
- \left(\bigcup_{j<i}F_{c_j}\ \cup\ \bigcup_{j\ge i}G_{c_j}\right).
+ \left(\bigcup_{j\lt i}F_{c_j}\ \cup\ \bigcup_{j\ge i}G_{c_j}\right).
 ```
 Such a row exists since each excluded support costs less than
 $`\epsilon s`$ rows by the absence of backward weak arcs, and the

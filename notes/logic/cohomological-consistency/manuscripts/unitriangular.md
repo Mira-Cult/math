@@ -46,7 +46,7 @@ Write $`n=\sum_t b_t p^t`$ in base $`p`$. On a set of size $`p^t`$, identified
 with $`\mathbb F_p^t`$, take the group of permutations
 
 ```math
-u_a\longmapsto u_a+f_a(u_0,\ldots,u_{a-1}),\qquad 0\le a<t ,
+u_a\longmapsto u_a+f_a(u_0,\ldots,u_{a-1}),\qquad 0\le a\lt t ,
 ```
 
 where the $`f_a`$ are arbitrary functions. This triangular form is preserved

@@ -36,12 +36,12 @@ tuple of their $`i`$th rows, allowing in addition an independent uniform
 label from a finite set, chosen independently for each $`i`$. For a real
 function $`f`$ of this array put
 ```math
-D_i=\mathbb E\operatorname{Var}(f\mid X_j,\ j\ne i),\quad
+D_i=\mathbb E\mathrm{Var}(f\mid X_j,\ j\ne i),\quad
 N_d=\frac{q^d-1}{q-1},\quad \rho_d=\frac{1}{N_d-1}\quad(d\ge2).
 ```
 We claim
 ```math
-\operatorname{Var}(f)\le C_m\sum_{i=1}^m D_i,
+\mathrm{Var}(f)\le C_m\sum_{i=1}^m D_i,
 \qquad C_m=\prod_{d=2}^m(1-\rho_d)^{-1}.
 ```
 These constants are bounded by a finite $`C`$ depending only on $`q`$,
@@ -65,9 +65,9 @@ $`S=\sum_i\|g_i\|_2^2`$,
 \left\|\sum_i g_i\right\|_2^2\le (1+(m-1)\rho_m)S,
 \qquad
 S=\mathbb E\left[(f-\mathbb Ef)\sum_i g_i\right]
-\le\sqrt{\operatorname{Var}(f)}\left\|\sum_i g_i\right\|_2.
+\le\sqrt{\mathrm{Var}(f)}\left\|\sum_i g_i\right\|_2.
 ```
-Hence $`S\le (1+(m-1)\rho_m)\operatorname{Var}(f)`$.
+Hence $`S\le (1+(m-1)\rho_m)\mathrm{Var}(f)`$.
 
 Given $`X_i`$, project each basis modulo its fixed row. The remaining rows
 form $`s`$ independent uniform ordered bases in dimension $`m-1`$, with extra
@@ -77,9 +77,9 @@ is bijective on each remaining row tuple once sections of the quotient
 maps are fixed. Applying induction to the conditional law (with the
 enlarged labels), averaging over $`i`$, and using total variance gives
 ```math
-\operatorname{Var}(f)
+\mathrm{Var}(f)
 \le C_{m-1}\frac{m-1}{m}\sum_j D_j
-  +\frac{1+(m-1)\rho_m}{m}\operatorname{Var}(f).
+  +\frac{1+(m-1)\rho_m}{m}\mathrm{Var}(f).
 ```
 This proves the estimate, starting from equality for $`m=1`$.
 
@@ -203,7 +203,7 @@ $`n`$. Each rectangular block has rank at least $`k-d`$ with probability at
 least $`1-O_q(q^{-d})`$ for $`0\le d\le k`$, by considering the first $`k-d`$
 columns of a $`k`$ by $`k`$ submatrix and using $`c_k/c_d`$. On these events
 the product rank inequality gives
-$`\operatorname{rank} Z\ge 2(k-d)-l\ge k-2d-1`$. Likewise
+$`\mathrm{rank} Z\ge 2(k-d)-l\ge k-2d-1`$. Likewise
 $`SP^{-1}R`$ of size $`l`$ has the same invariance in its size and rank
 at least $`k-2d\ge l-2d-1`$ on the same events.
 

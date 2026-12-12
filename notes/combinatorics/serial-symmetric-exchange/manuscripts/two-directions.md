@@ -12,7 +12,7 @@ by sets $`U_P,U_Q`$ of auxiliary elements with
 For each column $`c`$ suppose one can designate a test, say $`P`$,
 and a set $`D_c\subseteq S`$, $`|D_c|\le L`$, with
 ```math
- c\in\operatorname{cl}_{P^S}(U_P+D_c).
+ c\in\mathrm{cl}_{P^S}(U_P+D_c).
 ```
 For a column designated $`Q`$ the analogous condition uses $`Q,U_Q`$.
 In representations normalized at $`A`$ this allows the columns to
@@ -35,7 +35,7 @@ steps as $`s`$ grows. We build on the [sparse case](either.md).
 Reduce each $`D_c`$ to an inclusion-minimal set. Thus, for example,
 if $`c`$ has type $`P`$ then for every $`x\in D_c`$,
 ```math
- x\in\operatorname{cl}_{P^S}(U_P+c+(D_c-x)).                 \tag{1}
+ x\in\mathrm{cl}_{P^S}(U_P+c+(D_c-x)).                 \tag{1}
 ```
 This follows by exchange in the closure operator.
 
@@ -64,7 +64,7 @@ tests. In each projection $`T`$ is a spanning circuit. Call a column
 $`c`$ available when $`c\in B-Y`$ and $`D_c\cap X=\varnothing`$.
 For such a column of type $`P`$, put $`D=D_c\cap T`$. Then
 ```math
- c\in\operatorname{cl}_{N_P}(U_P+D).
+ c\in\mathrm{cl}_{N_P}(U_P+D).
 ```
 
 Suppose an available column has both of its partitions nontrivial
@@ -177,7 +177,7 @@ selected at $`x`$ has $`D_c`$ meeting $`I_i`$. Since the $`I_i`$ are
 disjoint, each such column costs at most $`L`$ incidences at this
 row. The total loss is at most
 ```math
- 2h^2L\le 2hs/(K^3W)<Nh/(2W).
+ 2h^2L\le 2hs/(K^3W)\lt Nh/(2W).
 ```
 For some run the set $`R'`$ of surviving rows has size at least
 $`h/(2W)\ge s/(4LK^3W^2)>4k+d`$.
@@ -228,9 +228,9 @@ put
 Since $`S`$ is a basis, $`N^*`$ has rank $`|V_P|+1\le d+1`$.
 For any $`D\subseteq S`$ duality gives
 ```math
- c\in\operatorname{cl}_N(V_P+D)
+ c\in\mathrm{cl}_N(V_P+D)
  \quad\Longleftrightarrow\quad
- c\notin\operatorname{cl}_{N^*}(S-D).
+ c\notin\mathrm{cl}_{N^*}(S-D).
 ```
 
 Begin with $`D=\varnothing`$. While $`c`$ lies in the dual closure

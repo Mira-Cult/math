@@ -157,7 +157,7 @@ The term with $`\binom e2`$ cancels the leading correction for
 class 0. For the other classes the correction is $`O(z/d)`$.
 
 **Class 0.** We show
-$`\operatorname{Var}_A X_0=O(z^2/n)`$.
+$`\mathrm{Var}_A X_0=O(z^2/n)`$.
 For two independent assignments conditioned to be in class 0,
 let $`J`$ be the size of the overlap between their sets of
 $`e`$ colors. Let $`J_*`$ denote the overlap for two independent
@@ -165,7 +165,7 @@ uniform $`e`$-subsets. Conditioning on $`A`$ in the latter case
 gives $`\mathbb E a_{2e-J_*}=a_e^2`$, so
 
 ```math
-\operatorname{Var}_A X_0
+\mathrm{Var}_A X_0
  =P_0^2 p^{-2e}
    \big(\mathbb E a_{2e-J}-\mathbb E a_{2e-J_*}\big).
 ```
@@ -234,7 +234,7 @@ the same rank bound to $`j+2`$ edges. After the normalization
 $`p^{-2e}`$, this gives
 
 ```math
-\operatorname{Var}_A X_1
+\mathrm{Var}_A X_1
  \lesssim n^{-2}p^{-2}
  \left((np)^{-1}+\sum_{j=2}^{e-1} z^{j/2}\right)
  \lesssim z^2/n .
@@ -267,7 +267,7 @@ $`n^{-(j-k+1)/2}`$. This proves the claimed bound also when
 $`j=k\ge1`$ by the internal count alone. Consequently
 
 ```math
-\operatorname{Var}_A X_2
+\mathrm{Var}_A X_2
  \lesssim n^{-2}p^{-4}
      \sum_{j=1}^{e-2} n^{-(j+1)/2}p^{-j}
  \lesssim z^2/d .

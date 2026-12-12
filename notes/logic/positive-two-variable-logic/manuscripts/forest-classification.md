@@ -158,8 +158,8 @@ specified left and right chains independently by conjunction. For
 instance, two letters $`c,d`$ in order to its left are tested by
 
 ```math
-\exists y\bigl(y<x\land d(y)\land
-                   \exists x\,(x<y\land c(x))\bigr),
+\exists y\bigl(y\lt x\land d(y)\land
+                   \exists x\,(x\lt y\land c(x))\bigr),
 ```
 
 where letter tests are exact and the inner $`x`$ is local to the

@@ -68,7 +68,7 @@ If $`K_*`$ had a short secant in $`W`$, choose disjoint small closed balls aroun
 
 For each $`j`$, choose $`\dim_HN_j<\sigma_j<1`$ and set $`\epsilon_j=2^{-j-2}`$. Apply [Orponen--Shmerkin--Wang, Corollary 2.18](https://doi.org/10.1007/s00039-024-00660-3); the [accessible arXiv v1 locator](https://arxiv.org/abs/2209.00348v1#page=13) gives the technical statement with Frostman exponent one, exponent $`\sigma_j`$, error $`\epsilon_j`$, and a common large constant for the ball bounds and reciprocal separation. Its threshold $`\tau_j>0`$ for tube mass does not depend on tube width. Since neither measure charges a line, for every $`j`$ we can choose a width $`\delta_j`$ so all $`\delta_j`$-tubes have mass below $`\tau_j`$. Otherwise a sequence of tubes of widths tending to zero with uniformly positive mass would have center lines converging to a line of positive mass.
 
-The corollary gives Borel relations $`G_j\subseteq\operatorname{supp}\mu\times\operatorname{supp}\nu`$ with product measure at least $`1-\epsilon_j`$, and constants $`C_j`$, such that for every $`x\in\operatorname{supp}\mu`$ and every radius-$`r`$ tube $`T`$ about a line through $`x`$,
+The corollary gives Borel relations $`G_j\subseteq\mathrm{supp}\mu\times\mathrm{supp}\nu`$ with product measure at least $`1-\epsilon_j`$, and constants $`C_j`$, such that for every $`x\in\mathrm{supp}\mu`$ and every radius-$`r`$ tube $`T`$ about a line through $`x`$,
 
 ```math
 \nu(T\cap(G_j)_x)\leq C_jr^{\sigma_j}.

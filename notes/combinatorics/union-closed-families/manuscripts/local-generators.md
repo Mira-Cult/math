@@ -161,7 +161,7 @@ inclusion-minimal members $`J`$ of $`\mathcal J`$, each class consisting
 of all copies with $`M\cap A=J`$. To bound its contribution, average over
 these copies the value $`Q(|J|,w(J))`$, using $`P(w(J))`$ instead if
 ```math
-|J|=1,\qquad 3\le |M|<k.
+|J|=1,\qquad 3\le |M|\lt k.
 ```
 This gives a lower bound on the receipt. Indeed if $`i`$ is a parent of
 the corresponding vertex $`j`$ then $`M`$ has size $`|A_j|`$ between three

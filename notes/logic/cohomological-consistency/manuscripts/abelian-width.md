@@ -91,7 +91,7 @@ Telescope the identity
 
 ```math
 0\ne\chi(c)-1
-   =\sum_C (\chi(q_C(x))-1)\prod_{B<C}\chi(q_B(x))
+   =\sum_C (\chi(q_C(x))-1)\prod_{B\lt C}\chi(q_B(x))
 ```
 
 in an arbitrary row order. The difference factor vanishes on the legal row and

@@ -63,7 +63,7 @@ obtained by pairing with $`f_i`$. For a cyclic coordinate choose $`Q_i`$
 by the prescription
 
 ```math
-Q_i(t^d)=B_i(t^p,t^{d-p})\quad(p<d<q+p),
+Q_i(t^d)=B_i(t^p,t^{d-p})\quad(p\lt d\lt q+p),
 ```
 
 using evaluation on the lifted cyclic algebra on the left and old

@@ -32,7 +32,7 @@ rank at most two give
 W=1+s f\otimes g,
  \qquad \mathbb E f=\mathbb E g=0,
  \quad\mathbb E f^2=\mathbb E g^2=1,
- \quad 0<s\le1,
+ \quad 0\lt s\le1,
  \quad x=s^4.
  \tag{2}
 ```

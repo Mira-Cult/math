@@ -76,7 +76,7 @@ states with $`t`$ remaining positions per side that are feasible and have more
 than a $`\gamma(t)=\gamma_0+t^{-1/4}`$ fraction of neighbors missing at some
 vertex in that interval. Define
 ```math
- S=\sum_{T\le t<m^\delta} t^H F_t,\qquad
+ S=\sum_{T\le t\lt m^\delta} t^H F_t,\qquad
  \Phi_{\rm dir}=m^{1/8}\sum_{m^\delta\le t\le m} t^K F_t .
 ```
 Here $`T`$ is a sufficiently large fixed integer. Let $`\Phi`$ be the sum of
@@ -158,15 +158,15 @@ shared endpoint. Available moves at such a state are identical in parent and
 child, as all $`t`$ remaining labels are in the child. Thus $`\mathbb E F'_t=F_t`$
 and
 ```math
- \operatorname{Var} F'_t\le\frac{2t}{\theta m}F_t
+ \mathrm{Var} F'_t\le\frac{2t}{\theta m}F_t
 ```
 by subset averaging. We have $`\mathbb E S'\le1+m^{-b}`$, and by the triangle
 inequality on centered functions and Cauchy–Schwarz,
 ```math
- \operatorname{Var} S'
+ \mathrm{Var} S'
  \le \frac{2}{\theta m}
- \left(\sum_{T\le t<l^\delta}t^H F_t\right)
- \left(\sum_{T\le t<l^\delta}t^{H+1}\right)
+ \left(\sum_{T\le t\lt l^\delta}t^H F_t\right)
+ \left(\sum_{T\le t\lt l^\delta}t^{H+1}\right)
  =O(m^{-1+\delta(H+2)})=o(m^{-2b}).
 ```
 So $`S'\le 1+3m^{-b}/2`$ with probability $`1-o(1)`$. Also

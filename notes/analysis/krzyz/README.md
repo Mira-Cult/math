@@ -53,7 +53,7 @@ After scaling the boundary angle by $`n`$, the atomic phase is encoded by a
 periodic meromorphic function $`Y`$ and the map $`Q(z)=z-Y(z)`$. The map has a
 holomorphic inverse $`X`$ in the upper half-plane. Its boundary height is
 positive on a union of intervals, one interval for each atom. If
-$`\rho=\operatorname{Re}X'`$, a contour computation turns the coefficient
+$`\rho=\mathrm{Re}X'`$, a contour computation turns the coefficient
 into a cosine moment of $`\rho`$.
 
 Each interval also has an inverse branch across a slit. The one-atom model
@@ -77,7 +77,7 @@ complete argument.
 ### An arithmetic proof of the Abel estimate
 
 For $`R=1+\pi/2`$, let $`X_*`$ be the relevant inverse of
-$`X\mapsto X+\cot(X/2)`$, and let $`p(t)=\operatorname{Re}\sin X_*(t)`$,
+$`X\mapsto X+\cot(X/2)`$, and let $`p(t)=\mathrm{Re}\sin X_*(t)`$,
 extended oddly and periodically. For $`t\ge R`$, let $`\xi(t)`$ be the other
 real inverse and put $`s(t)=\sin\xi(t)`$. The estimate used in the paper is
 

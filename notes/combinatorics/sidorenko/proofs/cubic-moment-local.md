@@ -132,14 +132,14 @@ on $`A_t^c`$ is then at least $`-1-\sum_i|U(u,y_i)|`$, since $`W`$
 is nonnegative. Hence
 
 ```math
-N\le tZ+|B_t|+\sum_{i<j}|L_t(y_i,y_j)|.
+N\le tZ+|B_t|+\sum_{i\lt j}|L_t(y_i,y_j)|.
 ```
 
 By the layer-cake identity with level $`2tZ`$, and $`N\le1`$,
 
 ```math
 \mathbb E N^3\le96\,\mathbb E\int_0^{1/(2Z)}
- Z\left(B_t^2+\sum_{i<j}L_t(y_i,y_j)^2\right)\,dt .
+ Z\left(B_t^2+\sum_{i\lt j}L_t(y_i,y_j)^2\right)\,dt .
  \tag{4}
 ```
 
@@ -266,8 +266,8 @@ Pointwise the sum of terms of degree at least three is bounded below
 by
 
 ```math
--\sum_{i<j<k}N_i N_j N_k
- -\sum_i\ \sum_{\substack{j<k\\i\notin\{j,k\}}}N_i P_j P_k .
+-\sum_{i\lt j\lt k}N_i N_j N_k
+ -\sum_i\ \sum_{\substack{j\lt k\\i\notin\{j,k\}}}N_i P_j P_k .
  \tag{8}
 ```
 

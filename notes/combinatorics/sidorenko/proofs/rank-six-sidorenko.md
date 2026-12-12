@@ -58,9 +58,9 @@ $`C((a,b),(c,d))=W(a,d)W(c,b)`$.
 Multiplying the terms around a cycle gives
 
 ```math
-\operatorname{tr}T^5=t(H,W),\quad
- \operatorname{tr}T^3=m,\quad
- \operatorname{tr}T^4=\mathbb E\prod_{I\in\binom{[4]}3}D_Y(Y_I)
+\mathrm{tr}T^5=t(H,W),\quad
+ \mathrm{tr}T^3=m,\quad
+ \mathrm{tr}T^4=\mathbb E\prod_{I\in\binom{[4]}3}D_Y(Y_I)
  \le \rho m,
  \tag{1}
 ```
@@ -198,7 +198,7 @@ as $`c,d\le1`$. This proves (D).
 We establish
 
 ```math
-\operatorname{tr}T^4\le
+\mathrm{tr}T^4\le
  1+6x+4x^{3/2}+12c_0+w^{4/3}+\tfrac{604}{81}xw^{1/3},
  \quad c_0=\|T1-1\|_{L^2(\pi)}^2.
  \tag{2}
@@ -238,7 +238,7 @@ on Y. Relative to constant and centered functions its blocks are
 The integral of three distinct centered factors in (1) is therefore
 
 ```math
-b_3=3c_0+\mathbb E_d\operatorname{tr} F_d^3,\qquad
+b_3=3c_0+\mathbb E_d\mathrm{tr} F_d^3,\qquad
  c_0=\mathbb E_d\langle v_d,F_dv_d\rangle
      =\|(WW^*W)-1\|_{L^2(\pi)}^2 .
  \tag{4}
@@ -248,21 +248,21 @@ The last equality follows by integrating $`U(X,b)L_Y(d,b)`$ in b.
 Multiplying the three F kernels gives
 
 ```math
-\mathbb E_d\operatorname{tr} F_d^3
+\mathbb E_d\mathrm{tr} F_d^3
  =\mathbb E D_X(X_1,X_2,X_3)L_{12}L_{23}L_{31}
  \le x^{3/2}+\ell_X(a_X+2x),
  \tag{5}
 ```
 
 where $`L_{ij}=L_X(X_i,X_j)`$. The constant term is
-$`\operatorname{tr}L_X^3\le x^{3/2}`$. For $`S_X`$, Hölder gives the
+$`\mathrm{tr}L_X^3\le x^{3/2}`$. For $`S_X`$, Hölder gives the
 factor $`\ell_X`$, and the triangle integral of three $`|L|^{3/2}`$'s
 is at most $`(\mathbb E |L|^3)^{3/2}`$ by two-factor Hölder in each
 variable. Use $`\mathbb E |L|^3\le a_X+2x`$ since $`L\ge-1`$.
 
 Expanding (1), the single terms vanish and each pair gives x by
 integrating the nonshared variables. Thus
-$`\operatorname{tr}T^4\le1+6x+4b_3+\ell_Y^4`$.
+$`\mathrm{tr}T^4\le1+6x+4b_3+\ell_Y^4`$.
 By $`\ell_X\le\ell_Y`$ and (3), writing $`z=\ell_Y^3\le w`$,
 
 ```math
@@ -305,7 +305,7 @@ and both marginals are unchanged. On the common orthogonal complement
 of the first block and the first $`j-1`$ such vectors the Rayleigh
 quotient of T is at most $`s_j(1+s_j)`$, proving (6).
 
-Suppose $`\operatorname{tr}T^5<1`$. Write $`n>0`$ for the fifth root
+Suppose $`\mathrm{tr}T^5<1`$. Write $`n>0`$ for the fifth root
 of the sum of the fifth powers of all negative eigenvalue magnitudes.
 Put
 
@@ -322,8 +322,8 @@ power sum and let V be one minus any lower bound on their fifth power
 sum. We then have
 
 ```math
-u<V,\qquad
- \rho^4+n^4 A\le\operatorname{tr}T^4\le\rho m
+u\lt V,\qquad
+ \rho^4+n^4 A\le\mathrm{tr}T^4\le\rho m
  =\rho^4+\rho\beta n^3,\qquad
  \delta\le\beta/A,\qquad n^5=\delta^5/(1-u\delta^5).
  \tag{7}

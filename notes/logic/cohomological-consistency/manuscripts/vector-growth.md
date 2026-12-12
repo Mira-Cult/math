@@ -185,7 +185,7 @@ spanned by the following two families.
 
 ```math
 (\partial_1\varphi)(0,0,X)=H'(X)+cX^{p-1},
-   \qquad H(0)=0,\quad\deg H<p.
+   \qquad H(0)=0,\quad\deg H\lt p.
 ```
 
   Prescribe

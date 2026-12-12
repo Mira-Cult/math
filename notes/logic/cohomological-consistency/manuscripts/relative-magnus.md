@@ -73,7 +73,7 @@ The maps commute with pullback by every arrow.
 Write $`U_t=A_t^*`$ and take the commutative algebra
 
 ```math
-R_t=\operatorname{Sym}_k(U_t)/(u^q:u\in U_t),
+R_t=\mathrm{Sym}_k(U_t)/(u^q:u\in U_t),
 ```
 
 writing $`X_u`$ for the linear element for $`u\in U_t`$.

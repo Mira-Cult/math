@@ -50,7 +50,7 @@ Use the uniform reference measure on $`s\in\{0,1/D_i,\ldots,(D_i-1)/D_i\}`$.
 For a pair of label $`j`$ the signal has the following density on this space,
 ```math
 \ell_0(s)=1,\quad
- \ell_1(s)=\ell_2(s)=1-\rho+\rho\frac{1_{s<b}}b,\quad
+ \ell_1(s)=\ell_2(s)=1-\rho+\rho\frac{1_{s\lt b}}b,\quad
  \ell_3(s)=1-\rho+\rho\frac{1_{s\ge b}}{1-b}.
 ```
 For a constant signal all four densities are $`1`$. In either case the

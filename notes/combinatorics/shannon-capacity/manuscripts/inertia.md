@@ -45,7 +45,7 @@ These are independent sets of the cycle. The unique edge disjoint
 from $`A_j`$ is $`\{j-2,j-1\}`$, so all $`A_j`$ are distinct.
 For each $`k`$-element set $`B`$ of positions and each $`j`$, define
 ```math
- w_{B,j}(x)=\operatorname{sgn}(x)
+ w_{B,j}(x)=\mathrm{sgn}(x)
    (\mathbf1_{x(B)=A_j}-\mathbf1_{x(B)=A_{j+2}}),
 ```
 taking the value zero for words with a repeated symbol. Use any fixed
@@ -87,12 +87,12 @@ It vanishes at every distinct adjacent pair in the strong power.
 Expand it as a sum of outer products of vectors $`w`$ built from the
 above vectors and standard basis elements in the remaining positions.
 
-For an inertia certificate, $`\operatorname{Tr}(F L)=0`$. Some nonzero
+For an inertia certificate, $`\mathrm{Tr}(F L)=0`$. Some nonzero
 $`w`$ must have nonzero projection onto the nonnegative spectral space
 of $`F`$, since otherwise all $`w^* F w`$ would be strictly negative.
 For a fitting matrix, first divide each row by its diagonal entry,
 which preserves both rank and coordinate permutation symmetry. Now
-$`\operatorname{Tr}(M L)=\operatorname{Tr} L>0`$, so some
+$`\mathrm{Tr}(M L)=\mathrm{Tr} L>0`$, so some
 $`M w\ne0`$. In each case the space of interest, either the
 nonnegative spectral space of $`F`$ or the range of $`M`$, is invariant
 under coordinate permutations. It contains a unit vector $`v`$
@@ -104,7 +104,7 @@ nonzero image of $`w`$ retains its sign changes.
 ## Dimension forced by alternating vectors
 
 Let $`P`$ project orthogonally onto that invariant space and let
-$`r=\operatorname{rank} P`$. For every positive semidefinite trace-one
+$`r=\mathrm{rank} P`$. For every positive semidefinite trace-one
 matrix $`\sigma`$ of size $`q`$, with eigenvalues
 $`s_1\ge\cdots\ge s_q`$,
 ```math

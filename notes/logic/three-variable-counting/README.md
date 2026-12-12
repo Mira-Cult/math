@@ -6,7 +6,7 @@ This note settles the adjacent-order formula-size problem uniformly over all thr
 
 ## Result and exact model
 
-For each integer `N >= 1`, let $`A_N=([0,N],<,\operatorname{succ},\min=0,\max=N)`$, where the successor relation means $`\operatorname{succ}(a,b)`$ iff $`b=a+1`$. Thus $`A_N`$ has $`N+1`$ elements. Formulas use the constants `min`, `max`, equality, strict order, and successor. The fragment $`C^3`$ uses only three variable symbols, reused under quantification. Its counting quantifiers have positive integer thresholds. Each threshold is at most $`t`$. Ordinary universal quantification is the threshold-one universal quantifier.
+For each integer `N >= 1`, let $`A_N=([0,N],<,\mathrm{succ},\min=0,\max=N)`$, where the successor relation means $`\mathrm{succ}(a,b)`$ iff $`b=a+1`$. Thus $`A_N`$ has $`N+1`$ elements. Formulas use the constants `min`, `max`, equality, strict order, and successor. The fragment $`C^3`$ uses only three variable symbols, reused under quantification. Its counting quantifiers have positive integer thresholds. Each threshold is at most $`t`$. Ordinary universal quantification is the threshold-one universal quantifier.
 
 Formula size is defined recursively. Every atom costs one. Negation and each quantifier also cost one. Conjunction and disjunction cost the sum of their operands. The numeral in a counting threshold is not charged. Define $`s_3(n,t)`$ as the minimum such sentence size among sentences that have different truth values on $`A_n`$ and $`A_{n+1}`$.
 
@@ -42,8 +42,8 @@ The published paper of Fournier and Turán prints a `+k-1` margin in its separat
 Here is a witness. Consider $`A_4`$ and $`A_3`$, and the formula
 
 ```math
-\exists z\bigl((\min<z)\wedge(z<\max)\wedge
-\neg\operatorname{succ}(\min,z)\wedge\neg\operatorname{succ}(z,\max)\bigr).
+\exists z\bigl((\min\lt z)\wedge(z<\max)\wedge
+\neg\mathrm{succ}(\min,z)\wedge\neg\mathrm{succ}(z,\max)\bigr).
 ```
 
 It is true in $`A_4`$, with witness `z=2`, and false in $`A_3`$, where each interior point is adjacent to an endpoint. In the child interpretation families for the existential quantifier, the satisfying side has the chosen witness `z=2` in $`A_4`$, while the other side contains every value of `z` in $`A_3`$. Set the child cutoffs for `{min,z}` and `{z,max}` to `1`, and all other child cutoffs to `0`. This separates every child pair: `z=0` and `z=3` differ in order type from `z=2`. The case `z=1` differs in its distance from `min`. The case `z=2` differs in its distance from `max`.

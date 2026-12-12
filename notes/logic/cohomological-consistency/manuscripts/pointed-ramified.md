@@ -11,7 +11,7 @@ For a finite abelian group of exponent $`P`$, take arity-$`r`$ addition,
 singletons and any other subgroup cosets of arity at most $`r`$. Throughout, $`3\le r\le 2P`$.
 
 **Theorem.** With $`p`$-torsion-free abelian coefficients and mass of finite
-[$`p`$-height](pointed.md) $`h`$, the least pointed width equals $`r+t`$
+[p-height](pointed.md) $`h`$, the least pointed width equals $`r+t`$
 for the minimum $`t`$ in (3) below. The upper bound uses just local
 legality and the empty pin. The lower bound works for any mass in
 $`p^hM`$, including with torsion.
@@ -293,7 +293,7 @@ ordinary falling factorials and drop orders whose factorials
 are divisible by $`p^{v+1}`$. Thus it suffices to have
 
 ```math
-\Delta_v\ge 2p-\frac{2}{v+1}\quad(0\le v<e),\qquad
+\Delta_v\ge 2p-\frac{2}{v+1}\quad(0\le v\lt e),\qquad
          \Delta_e\ge2p.                                         \tag{9}
 ```
 

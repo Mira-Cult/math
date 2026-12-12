@@ -33,7 +33,7 @@ As integer-valued functions,
 
 ```math
 x_i-\eta_i=(1-2\eta_i)(x_i\oplus\eta_i),\qquad
- \bigoplus_{j=1}^s\ell_j=\sum_{j=1}^s\ell_j\prod_{h<j}(1-2\ell_h).
+ \bigoplus_{j=1}^s\ell_j=\sum_{j=1}^s\ell_j\prod_{h\lt j}(1-2\ell_h).
 ```
 
 Every change is thus a sum of products of a primitive violation bit, at most $`d-1`$

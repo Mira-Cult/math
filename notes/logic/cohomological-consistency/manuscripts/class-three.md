@@ -16,11 +16,11 @@ block in any coarsening by sums. For now allow all these decompositions.
 Only finitely many will be needed.
 
 Choose an integral matrix $`A\equiv I\bmod 2`$ of trace one, for example
-$`\operatorname{diag}(1,1,1,1,1,-1,-1,-1,-1)`$. Put
+$`\mathrm{diag}(1,1,1,1,1,-1,-1,-1,-1)`$. Put
 
 ```math
-m(e)=\operatorname{tr}(Ae),\qquad
- M(e,f)=\operatorname{tr}(A(ef+fe))/2 .
+m(e)=\mathrm{tr}(Ae),\qquad
+ M(e,f)=\mathrm{tr}(A(ef+fe))/2 .
 ```
 
 The latter is integral by cyclicity of trace modulo two. For every

@@ -24,7 +24,7 @@ is one.
 **Proposition.** Suppose that whenever $`w(X,Y)\ne0`$ and $`X'`$ is
 obtained from $`X`$ by a single replacement,
 ```math
- \operatorname{Re}\big(w(X',Y)/w(X,Y)\big)\ge0.
+ \mathrm{Re}\big(w(X',Y)/w(X,Y)\big)\ge0.
 ```
 Then every feasible pair can be made a cut in a full serial symmetric
 exchange, with the order of $`A`$ arbitrarily prescribed subject to $`X`$
@@ -35,7 +35,7 @@ $`Y`$. In particular all these conclusions hold if all weights are real
 and nonnegative.
 
 Indeed, write
-$`p_\pi=\operatorname{sgn}(\pi)\prod_i H_{i,\pi(i)}/\det H`$.
+$`p_\pi=\mathrm{sgn}(\pi)\prod_i H_{i,\pi(i)}/\det H`$.
 Permutation expansion gives $`w(X,Y)=\sum_{\pi(X)=Y}p_\pi`$, since moving
 $`X,Y`$ to the front contributes the displayed sign. For each $`a\notin X`$,
 ```math
@@ -64,7 +64,7 @@ entry equals the new weight divided by the current weight. To check
 signs, let $`M=[I\mid H]`$ and assign to the ordered pair of complementary
 sets $`(C,D)`$ the number
 ```math
- f(C,D)=\operatorname{sgn}(C,D)\det M_C\det M_D,
+ f(C,D)=\mathrm{sgn}(C,D)\det M_C\det M_D,
 ```
 where the sign is for concatenation in the global order $`A,B`$. This
 does not depend on the chosen orders within $`C,D`$. Order $`C,D`$ by starting from $`A,B`$
@@ -98,7 +98,7 @@ entrywise. Hence the following bounds apply.
    [BMS-R, Theorem 1.2](../references.md#prescribed-and-composite-exchanges).
 2. If $`\sum_{d\in D}|R_{yd}|\le L`$ for each $`y\in Y`$ at every feasible
    state, then $`t\ge 2n/(3+L)`$. Indeed the negative parts of the real
-   entries $`\operatorname{Re} R_{yd}`$ in each such row sum to at most
+   entries $`\mathrm{Re} R_{yd}`$ in each such row sum to at most
    $`(L-1)/2`$. A sufficient hypothesis is that each $`J`$, after
    state-dependent row and column scalings by nonzero scalars, has
    spectral condition number at most $`L`$. The scalings leave $`R`$
@@ -140,7 +140,7 @@ $`x,y`$ by testing the unperturbed two-by-two minors. Translate the values
 of $`\pi`$ to make $`\pi(0)=0`$. Then $`x\cdot\pi x=1`$ for $`x\ne0`$, so
 $`L=(x\cdot\pi y)_{x,y\ne0}`$ over $`\mathbb F_2`$ has
 $`L+L^T=I+\mathbf1\mathbf1^T`$. The latter has rank $`n-2`$, whereas
-$`\operatorname{rank} L\le m`$ and $`n-2>2m`$.
+$`\mathrm{rank} L\le m`$ and $`n-2>2m`$.
 
 The matroids are neither binary nor split. Contract all identity columns
 except those indexed by $`0,e_1,e_2,e_3`$, and keep just those four

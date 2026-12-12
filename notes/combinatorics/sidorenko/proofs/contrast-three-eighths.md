@@ -27,7 +27,7 @@ Put $`P`$ equal to the constant projection and $`Z=T-P`$.
 Equation (1) of the one-third proof gives
 
 ```math
-t(H,W)\ge1+5x+\operatorname{tr}Z^5 .
+t(H,W)\ge1+5x+\mathrm{tr}Z^5 .
  \tag{2}
 ```
 
@@ -83,8 +83,8 @@ we have $`B^*B\le C NK^2N`$ in operator order. Thus
 
 ```math
 \|B\|_{S_4}^4
- \le C^2\operatorname{tr}\big((NK^2N)^2\big)
- \le C^3\operatorname{tr}(NK^4N)
+ \le C^2\mathrm{tr}\big((NK^2N)^2\big)
+ \le C^3\mathrm{tr}(NK^4N)
  = C^3\int_E ab\,d\pi .
 ```
 
@@ -96,7 +96,7 @@ Taking fourth roots and adding $`2\epsilon`$ gives $`t`$ as an
 upper bound by (3), proving (4).
 
 Consider the 32 cyclically read words of length five in $`D,E`$
-in the expansion of $`\operatorname{tr}Z^5`$, with each letter
+in the expansion of $`\mathrm{tr}Z^5`$, with each letter
 specifying one rung. Of the 16 words with at least three letters
 $`E`$, five have exactly one $`DD`$ edge, and the other eleven
 have none. Thus by Schatten Hölder the sum of their absolute

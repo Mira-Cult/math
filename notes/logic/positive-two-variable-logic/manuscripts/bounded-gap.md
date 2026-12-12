@@ -127,7 +127,7 @@ in a fixed factor and the base word in a variable one. Use these words
 as the list in that proof. Set
 
 ```math
-\ell=2\operatorname{lcm}_i |u_i|,\qquad
+\ell=2\mathrm{lcm}_i |u_i|,\qquad
  c=1+\ell |M_Y|^3,\qquad B=16(s+1)c,
  \qquad d=4B,\quad M=10d,\quad R=10M+\ell ,
 ```

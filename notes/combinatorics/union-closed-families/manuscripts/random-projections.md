@@ -18,7 +18,7 @@ $`\log|F|-H(X)=o(n)`$, $`p_i\le c+o(1)`$ uniformly, and a positive
 fraction of the points having $`p_i\ge u`$ for some fixed $`u>0`$,
 there is a constant $`k>0`$ such that
 ```math
-\liminf f(x)\ge k x^3 \qquad (0<x\le1).                  \tag{1}
+\liminf f(x)\ge k x^3 \qquad (0\lt x\le1).                  \tag{1}
 ```
 The same lower bound holds with probability tending to one for
 $`C(S_x)/n`$, reducing $`k`$ if needed. In particular this applies

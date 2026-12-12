@@ -65,7 +65,7 @@ ordered blocks $`B`$ of $`k`$ coordinates, let $`J`$ be their
 union and reveal all the labels on $`J^c`$. Then
 ```math
   \frac1n\sum_B \mathbb E\,
-       \operatorname{dist}_1\big(
+       \mathrm{dist}_1\big(
           \mathcal L(X_B\mid \ell_{J^c}),\mathcal P_k\big)
                     \longrightarrow0 .                            \tag{A}
 ```
@@ -263,7 +263,7 @@ each pair. Hence the rank is $`1+6+6+8=21`$.
 
 ### A bilinear variation
 
-Write $`E=\operatorname{span}\{e_A,e_B,e_C\}`$ and
+Write $`E=\mathrm{span}\{e_A,e_B,e_C\}`$ and
 $`W=E+\mathbb R c`$. For each $`z`$ as displayed above we
 will use a symmetric matrix $`F`$ with diagonal $`z`$ and zeros
 on edges, and a matrix $`D'`$ vanishing both on edges and on

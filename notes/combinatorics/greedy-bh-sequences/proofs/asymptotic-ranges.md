@@ -116,7 +116,7 @@ Thus for $`h=o(j^{2/3})`$ the denominator $`L_j(h)`$ can be replaced by $`j^{2h}
 The proof refines the uniform witness count at the smaller scale $`h/j`$. A vector counted by the asymmetric budget $`P(w)\le h,\ N(w)\le h-1`$ has a highest occupied coordinate. Its location, after the rescaling $`U_i=\exp(-2(h/j)(j-i))`$, converges to a uniform variable on $`[0,1]`$. Conditioning on that last coordinate makes its sign asymptotically balanced. A coupling compares the two conditional signed sums, and a fourth-root fractional moment bounds the total weight of chronological witnesses. The limiting profile estimate is
 
 ```math
-2\eta\sum_{r<i}a_r^2\le M^2\bigl(1/2+\log(u/M)\bigr),
+2\eta\sum_{r\lt i}a_r^2\le M^2\bigl(1/2+\log(u/M)\bigr),
 \qquad \eta=h/j,
 ```
 
@@ -171,7 +171,7 @@ There is also a bound uniform in all orders and relative scales:
 Along every sequence with $`h/j\to\lambda\in(0,\infty)`$, the limsup is at most $`0.3298505807`$. If $`h/j\to0`$, use the sparse one-third theorem. If $`h/j\to\infty`$, the uniform $`1/(e^2-1)`$ theorem makes the normalized ratio tend to zero. It remains to handle compact positive $`h/j`$ ranges. The signed-geometric limit gives $`S=\sum_i x_iZ_i`$ with independent $`\Pr(Z_i=z)=rq^{|z|}`$, and $`x_i\le r^i`$. Weight chronological witnesses by $`\sqrt{u/g_{j+1}}`$ and condition on the first nonzero reversed coordinate. The resulting witness sum is bounded by a geometric series whose terms are controlled by a one-variable function of the second moment of the remaining coordinates. A rational subdivision of $`q`$ and the coordinate scale reduces this to finitely many inequalities. The exact checker [all_ratios.py](../replay/all_ratios.py) gives the stated maximum. Combining compact and endpoint ranges proves the uniform strict bound. In particular, for all sufficiently large $`j`$ and every $`h\ge2`$,
 
 ```math
-\gamma_{j+1}(h)<L_j(h)\min\left(\frac{h}{3j},0.157\right).
+\gamma_{j+1}(h)\lt L_j(h)\min\left(\frac{h}{3j},0.157\right).
 ```
 
 The elementary fixed-order estimate, valid for every $`h\ge3`$, is
@@ -249,7 +249,7 @@ The pointwise sparse-order theorem has a limsup at both scales and gives the wea
 For $`h=2`$, let $`a_n=1+\gamma_{n-1}(2)`$ and $`F(x)=\#\{n:a_n\le x\}`$. Define
 
 ```math
-\theta=2\int_{0<u<v<1}\frac{du\,dv}{1+v^3-u^3},\qquad
+\theta=2\int_{0\lt u\lt v<1}\frac{du\,dv}{1+v^3-u^3},\qquad
 0.79894<\theta<0.799.
 ```
 

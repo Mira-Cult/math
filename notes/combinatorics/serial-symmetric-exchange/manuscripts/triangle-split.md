@@ -65,7 +65,7 @@ points of $`H`$ obeys all bounds, as claimed.
 
 On either side call a basis full, a basis modulo $`H`$ low, and an
 independent set one below full size which spans upon adjoining $`H`$
-a middle set. Write $`f(I)=\operatorname{cl}(I)\cap H`$ for a middle
+a middle set. Write $`f(I)=\mathrm{cl}(I)\cap H`$ for a middle
 set, using closure in the indicated input minor. This forbidden
 set has size at most one. We sometimes write $`f(I)=a`$ for the
 singleton $`\{a\}`$. In particular on $`T`$ every independent
@@ -160,8 +160,8 @@ sets of $`R,J`$ respectively and avoided by $`K,L`$ respectively.
 In a symmetric exchange of $`h`$ between $`K+a,L+b`$ its mate must
 be some $`g\in L`$, since $`L+h`$ is dependent. Thus $`L-g+h`$ and
 $`K-h+g`$ are middle, compatible with $`J,R`$ respectively. Choose
-$`y\in L-g`$ outside $`\operatorname{cl}(K)`$ and $`x\in K-h`$ outside
-$`\operatorname{cl}(L)`$. The latter exists since $`T`$ spans. The
+$`y\in L-g`$ outside $`\mathrm{cl}(K)`$ and $`x\in K-h`$ outside
+$`\mathrm{cl}(L)`$. The latter exists since $`T`$ spans. The
 former exists because $`T-g`$ spans by the defect bound, with
 $`t=2`$ impossible in this case since $`T`$ would be an independent
 pair. Use the ordinary exchanges
@@ -191,10 +191,10 @@ Finally if no distinct $`p,q`$ as above exist, $`K,L`$ both forbid
 the same $`p`$. If the forbidden sets of $`R,J`$ are contained in a
 single $`\{c\}`$ with $`c\ne p`$, exchange $`R,J`$ modulo $`p`$, then
 $`K,L`$ modulo $`c`$ with $`h`$ last. Otherwise $`R,J`$ forbid distinct
-singletons. Choose $`j\in J`$ outside $`\operatorname{cl}(R)`$ such
+singletons. Choose $`j\in J`$ outside $`\mathrm{cl}(R)`$ such
 that $`J-j`$ is low. Indeed the point forbidden by $`J`$ is spanned
 by its fundamental circuit support on $`J`$, so some member $`j`$
-of that support lies outside $`\operatorname{cl}(R)`$. Replacing $`j`$
+of that support lies outside $`\mathrm{cl}(R)`$. Replacing $`j`$
 by the forbidden point preserves the span, which extends by
 another point of $`H`$. Exchange $`R,J`$ modulo $`p`$ with $`j`$ last.
 If its mate is $`i`$, do all but this last step, leaving
@@ -261,7 +261,7 @@ most two points.
 
 For $`t\ge3`$ and any $`d\in H`$, at least two active $`w`$ have $`a_w\ne d`$.
 Indeed all inactive elements together with the active ones having
-$`a_w=d`$ lie in $`\operatorname{cl}(K+d)`$. Its intersection with
+$`a_w=d`$ lie in $`\mathrm{cl}(K+d)`$. Its intersection with
 $`T`$ has size at most $`2t-4`$ since it has rank at most $`t-1`$.
 Indeed use the defect bound if its size is at least two.
 Subtracting $`|K|=t-2`$ from this intersection bound gives the assertion. For $`t=2`$ the two

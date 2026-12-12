@@ -112,7 +112,7 @@ of $`X,O`$ given $`R`$. For a fixed realization $`R_0,D_0`$ of these
 sets, the relevant mutual information is bounded above by
 ```math
 \sum_{i\in D_0}\left[
- h(p_i)-H(X_i\mid O,X_{D_0\cap\{j:j<i\}},R=R_0)\right].
+ h(p_i)-H(X_i\mid O,X_{D_0\cap\{j:j\lt i\}},R=R_0)\right].
 ```
 Indeed use subadditivity for the entropy before observing $`O`$,
 and the chain rule afterwards, noting that $`X_{R_0}`$ is known

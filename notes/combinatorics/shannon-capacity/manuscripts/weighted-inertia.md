@@ -58,9 +58,9 @@ by $`V(G)`$. Assume
 ```math
            A_i B_j=0\quad\text{for distinct nonadjacent }i,j .
 ```
-Write $`\|X\|_2^2=\operatorname{Tr}X^*X`$ and define
+Write $`\|X\|_2^2=\mathrm{Tr}X^*X`$ and define
 ```math
- L(G)=\sup\frac{\sum_{i,j}\operatorname{Tr}A_i B_j}
+ L(G)=\sup\frac{\sum_{i,j}\mathrm{Tr}A_i B_j}
        {\big(\sum_i\|A_i\|_2^2\sum_j\|B_j\|_2^2\big)^{1/2}}
 ```
 over families with nonzero denominator. This lies between the clique
@@ -84,12 +84,12 @@ involution $`S`$. Assume
 ```
 Put
 ```math
- t=\sum_i\|A_i\|_2^2,\qquad v=\sum_i\operatorname{Tr} A_i A_{i+1},
- \qquad z_l=\sum_i\operatorname{Tr} A_i B_{i+l}.
+ t=\sum_i\|A_i\|_2^2,\qquad v=\sum_i\mathrm{Tr} A_i A_{i+1},
+ \qquad z_l=\sum_i\mathrm{Tr} A_i B_{i+l}.
 ```
 Conjugating by $`S`$ gives $`z_{-1}=z_1`$, and
 ```math
- z_1-v=-\tfrac12\sum_i\operatorname{Tr}(A_i-B_i)(A_{i+1}-B_{i+1})
+ z_1-v=-\tfrac12\sum_i\mathrm{Tr}(A_i-B_i)(A_{i+1}-B_{i+1})
        \le\tfrac12\sum_i\|A_i-B_i\|_2^2=t-z_0.
 ```
 We also have $`v+z_1\le t`$. Indeed let $`P_i`$ project onto the
@@ -99,7 +99,7 @@ the range of $`A_{i+1}`$. Hence
 ```math
 \begin{aligned}
  v+z_1
- &=\sum_i\Re\operatorname{Tr}\big(
+ &=\sum_i\Re\mathrm{Tr}\big(
         A_i R_i A_{i+1}P_{i+1}
         +A_i Q_i B_{i+1}P_{i+1}\big)\\
  &\le \tfrac12\sum_i\big(
@@ -111,13 +111,13 @@ The inequality is Hilbert–Schmidt Cauchy–Schwarz on the two products,
 and the last equality uses $`\|R_i A_i\|_2=\|Q_i B_i\|_2`$.
 Thus
 ```math
- \sum_{i,j}\operatorname{Tr} A_i B_j=z_0+2z_1\le 2t.          \tag{4}
+ \sum_{i,j}\mathrm{Tr} A_i B_j=z_0+2z_1\le 2t.          \tag{4}
 ```
 
 For two nonzero families on the cycle, scale them separately
 so that $`\sum_i\|A_i\|_2^2=\sum_i\|B_i\|_2^2=1`$. Apply (4)
 to $`A_i\oplus B_i`$ with the involution swapping the summands.
-This gives $`2\sum_{i,j}\operatorname{Tr}A_i B_j\le4`$, so the
+This gives $`2\sum_{i,j}\mathrm{Tr}A_i B_j\le4`$, so the
 edge lower bound is attained for $`q\ge4`$.
 
 ## Comparing differently normalized families
@@ -130,8 +130,8 @@ same nonedge condition, without any relation by conjugation, put
 ```
 We claim
 ```math
-             \sum_{i,j}\operatorname{Tr} A_i B_j
-                          \le L(G)\operatorname{Tr}XY.            \tag{5}
+             \sum_{i,j}\mathrm{Tr} A_i B_j
+                          \le L(G)\mathrm{Tr}XY.            \tag{5}
 ```
 All inverse powers below are taken to be zero on the kernel.
 Set $`L_i=X^{-1/2}A_i X^{-1/2}`$, $`K_j=Y^{-1/2}B_j Y^{-1/2}`$.
@@ -156,20 +156,20 @@ unitary. Define
 ```
 These are positive semidefinite and
 ```math
- \operatorname{Tr}C_i D_j=\operatorname{Tr} L_i V K_j V^*
-                         =\operatorname{Tr} A_i B_j.
+ \mathrm{Tr}C_i D_j=\mathrm{Tr} L_i V K_j V^*
+                         =\mathrm{Tr} A_i B_j.
 ```
 In particular $`C_iD_j=0`$ on nonedges, since a zero trace of a
 product of positive semidefinite matrices forces their ranges to
 be orthogonal. Write $`W=U|V|U^*=|V^*|`$, supported on the range
 of $`X`$. By the contraction just proved,
 ```math
- \sum_i\operatorname{Tr} C_i^2
-  =\operatorname{Tr} W\Phi(W)
-  \le \operatorname{Tr}W^2
-  =\operatorname{Tr}XY .
+ \sum_i\mathrm{Tr} C_i^2
+  =\mathrm{Tr} W\Phi(W)
+  \le \mathrm{Tr}W^2
+  =\mathrm{Tr}XY .
 ```
-The same bound holds for $`\sum_j\operatorname{Tr}D_j^2`$ by
+The same bound holds for $`\sum_j\mathrm{Tr}D_j^2`$ by
 using $`|V|`$ on the range of $`Y`$. Using the definition
 of $`L(G)`$ for $`C_i,D_j`$ now proves (5), also when one family is
 zero since the left side then vanishes.
@@ -180,7 +180,7 @@ Take families on $`G\boxtimes J`$ satisfying the nonedge condition.
 For each pair of vertices $`u,v`$ of $`J`$, apply (5) on $`G`$ to
 $`(A_{iu})_i,(B_{jv})_j`$. This gives
 ```math
- \sum_{i,j}\operatorname{Tr} A_{iu} B_{jv}\le L(G)\operatorname{Tr} X_uY_v,
+ \sum_{i,j}\mathrm{Tr} A_{iu} B_{jv}\le L(G)\mathrm{Tr} X_uY_v,
  \quad X_u=\left(\sum_i A_{iu}^2\right)^{1/2},\quad
  Y_v=\left(\sum_j B_{jv}^2\right)^{1/2}.
 ```
@@ -188,8 +188,8 @@ At distinct nonadjacent $`u,v`$, every range on the first side is
 orthogonal to every range on the second, so $`X_uY_v=0`$. Summing over
 $`u,v`$ and applying (5) on $`J`$, we obtain
 ```math
- \sum_{i,u,j,v}\operatorname{Tr} A_{iu} B_{jv}
- \le L(G)L(J)\operatorname{Tr}
+ \sum_{i,u,j,v}\mathrm{Tr} A_{iu} B_{jv}
+ \le L(G)L(J)\mathrm{Tr}
        \left(\sum_{i,u} A_{iu}^2\right)^{1/2}
        \left(\sum_{j,v} B_{jv}^2\right)^{1/2}.
 ```
@@ -210,20 +210,20 @@ is invertible and its positive count equals the nonnegative count
 $`r`$ of $`F`$. Minimize $`\|T(F+\varepsilon I)T\|_1`$ over positive
 definite block diagonal $`T`$ with determinant one, using the trace
 norm. The objective is at least the trace
-$`\varepsilon\operatorname{Tr}T^2`$, so a minimum exists by compactness
+$`\varepsilon\mathrm{Tr}T^2`$, so a minimum exists by compactness
 of the sublevel sets. Normalize the minimizing congruence by a
 positive scalar to a Hermitian matrix $`H`$ of trace norm one, and
-write $`D=|H|`$, $`S=\operatorname{sign}(H)`$.
+write $`D=|H|`$, $`S=\mathrm{sign}(H)`$.
 For any block diagonal Hermitian $`L`$ of trace zero,
 ```math
-  1\le\|e^{tL}H e^{tL}\|_1\le\operatorname{Tr} e^{2tL} D
+  1\le\|e^{tL}H e^{tL}\|_1\le\mathrm{Tr} e^{2tL} D
        \qquad(t\in\mathbb R).
 ```
 The first inequality follows from minimality by using the positive
 factor of $`e^{tL}T`$ in its polar decomposition. The second follows
 by splitting $`H`$ into its two signed parts and applying the triangle
 inequality. Differentiating the right side at zero gives
-$`\operatorname{Tr}LD=0`$, so every diagonal block of $`D`$ is
+$`\mathrm{Tr}LD=0`$, so every diagonal block of $`D`$ is
 $`I_{k_w}/M`$.
 
 Let $`E_w`$ project onto the block for $`w`$, and put
@@ -234,11 +234,11 @@ Each family sums to $`D`$. At nonedges $`E_w H E_v=0`$, so
 $`A_w B_v=0`$. Moreover $`A_w^2=A_w/M`$ by the balanced diagonal,
 and similarly $`B_w^2=B_w/M`$. Thus (5) gives
 ```math
-                   \operatorname{Tr}D^2\le L(G)\operatorname{Tr}(D/M)=L(G)/M .
+                   \mathrm{Tr}D^2\le L(G)\mathrm{Tr}(D/M)=L(G)/M .
 ```
 The positive eigenspace of $`H`$ has dimension $`r`$ by the
 congruence law, and carries at least half of the trace of $`D`$
-since $`\operatorname{Tr}H>0`$. Hence $`1/4\le r\operatorname{Tr}D^2`$
+since $`\mathrm{Tr}H>0`$. Hence $`1/4\le r\mathrm{Tr}D^2`$
 by Cauchy–Schwarz. This proves (6) for the nonnegative count.
 Negating the original matrix proves it for the other sign. Together
 with (3) this proves (2), even for products of cycles of different

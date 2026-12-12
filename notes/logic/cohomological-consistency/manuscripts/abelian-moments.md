@@ -52,7 +52,7 @@ and its image
 
 ```math
 \Lambda=\prod_{\mathcal U}O[G_{\mathcal U}],\qquad
-     E=\operatorname{im}(O[S]\longrightarrow\Lambda).
+     E=\mathrm{im}(O[S]\longrightarrow\Lambda).
 ```
 
 The map uses the indicated quotient readings, so $`E`$ is a unital

@@ -43,7 +43,7 @@ For compact partial two-point sets, the classical Marstrand bound gives Hausdorf
 ## References
 
 - V. J. Baston and F. A. Bostock, [*On a theorem of Larman*](https://doi.org/10.1112/jlms/s2-5.4.715), *J. London Math. Soc.* (2) 5 (1972), 715–718.
-- K. Bouhjar, J. J. Dijkstra, and R. D. Mauldin, [*No $`n`$-point set is $`\sigma`$-compact*](https://doi.org/10.1090/S0002-9939-00-05869-X), *Proc. Amer. Math. Soc.* 129 (2001), 621–622.
+- K. Bouhjar, J. J. Dijkstra, and R. D. Mauldin, [*No n-point set is σ-compact*](https://doi.org/10.1090/S0002-9939-00-05869-X), *Proc. Amer. Math. Soc.* 129 (2001), 621–622.
 - J. J. Dijkstra, [*Generic partial two-point sets are extendable*](https://doi.org/10.4153/CMB-1999-005-1), *Canad. Math. Bull.* 42 (1999), 46–51.
 - J. J. Dijkstra and J. van Mill, [*On sets that meet every hyperplane in n-space in at most n points*](https://doi.org/10.1112/S0024609301008979), *Bull. London Math. Soc.* 34 (2002), 361–368.
 - J. J. Dijkstra, K. Kunen, and J. van Mill, [*Hausdorff measures and two point set extensions*](https://doi.org/10.4064/fm-157-1-43-60), *Fund. Math.* 157 (1998), 43–60, Proposition 2.10 and p. 53.

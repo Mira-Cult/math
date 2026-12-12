@@ -68,7 +68,7 @@ Thus the regularized Schrijver number has the same exponential rate as the Lová
 
 ### Tests at prescribed letter frequencies
 
-[Completely positive tests on types](manuscripts/type-tests.md) gives the sharp odd-cycle threshold for equality between the Lovász exponent and the fractional clique-cover exponent on empirical types. For $`m\ge3`$, put $`c_k=\cos(\pi/k)`$, $`a_k=c_k^k/(1+c_k^k)` and $`g_b(a)=b((1+1/b)^a-1)`$. Then
+[Completely positive tests on types](manuscripts/type-tests.md) gives the sharp odd-cycle threshold for equality between the Lovász exponent and the fractional clique-cover exponent on empirical types. For $`m\ge3`$, put $`c_k=\cos(\pi/k)`$, $`a_k=c_k^k/(1+c_k^k)`$ and $`g_b(a)=b((1+1/b)^a-1)`$. Then
 
 ```math
 \tau_2=2,\qquad

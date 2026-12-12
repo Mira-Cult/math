@@ -93,7 +93,7 @@ rank $`d/2+o(d)`$. Indeed
 ```math
    \begin{bmatrix}P_a\\P_b\end{bmatrix}
       T_{ab}\begin{bmatrix}P_a&P_b\end{bmatrix}
-           =\operatorname{diag}(P_a,P_b)
+           =\mathrm{diag}(P_a,P_b)
 ```
 gives a rank sum at most $`d+o(d)`$, and $`T_{ab}=P_a+P_b`$
 gives the reverse inequality.

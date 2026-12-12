@@ -134,7 +134,7 @@ now denote the ranks on this reduced pool.
 Suppose some $`c\in V`$ has the following property in **both** tests.
 In the first test, for every $`D\subseteq S`$ with $`|D|\le\lambda s`$,
 ```math
- c\notin \operatorname{cl}_{N_P}(U+D),
+ c\notin \mathrm{cl}_{N_P}(U+D),
 ```
 and similarly in the second. Equivalently $`c`$ lies in the closure of
 $`S-D`$ in $`L_{P,c}`$ for every such $`D`$, and likewise in $`L_{Q,c}`$.
@@ -210,8 +210,8 @@ The two charge requirements hold since
  \le \rho^h(e+2h\zeta).
 ```
 This proves (2) in the splitting case. In the other case every column
-$`c`$ lies in $`\operatorname{cl}_{N_P}(U+D_c)`$ or
-$`\operatorname{cl}_{N_Q}(U+D_c)`$ for some $`|D_c|\le\lambda s`$.
+$`c`$ lies in $`\mathrm{cl}_{N_P}(U+D_c)`$ or
+$`\mathrm{cl}_{N_Q}(U+D_c)`$ for some $`|D_c|\le\lambda s`$.
 The [small-support argument](cleanup.md) finishes a full path in this case.
 
 ## Deterministic operations in the recursion

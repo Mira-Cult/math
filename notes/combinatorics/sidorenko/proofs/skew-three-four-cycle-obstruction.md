@@ -9,7 +9,7 @@ of order $`2^{4038}`$, under the uniform law with every degree one,
 such that
 
 ```math
-1<t(H,V)<c(V)^5 .
+1\lt t(H,V)\lt c(V)^5 .
  \tag{1}
 ```
 
@@ -68,7 +68,7 @@ Up to absolute error at most $`2^{-58}`$, the density of either source
 is therefore the expectation over the matchings of
 
 ```math
-\prod_L \left(1+\prod_{e\in L}\operatorname{sign}(e)\right),
+\prod_L \left(1+\prod_{e\in L}\mathrm{sign}(e)\right),
  \tag{3}
 ```
 
@@ -101,7 +101,7 @@ indices, sharing the diagonal matchings at each rung.
 Consequently the averages of (3) for $`C_4,H`$ respectively are
 
 ```math
-c_0=1+\langle1,B1\rangle,\qquad h_0=\operatorname{tr}(J+B)^5.
+c_0=1+\langle1,B1\rangle,\qquad h_0=\mathrm{tr}(J+B)^5.
  \tag{4}
 ```
 
@@ -132,7 +132,7 @@ F\Lambda\Lambda^* X=\frac1{216}A(X+\Delta X)^{\mathsf T}A.
 Its image is contained in the four-dimensional space
 $`\mathcal V=\{X:X=\Pi X\Pi\}`$ for
 $`\Pi=I-\mathbf1\mathbf1^{\mathsf T}/3`$.
-On this space $`A X^{\mathsf T}A=3(X-\operatorname{tr}(X)\Pi)`$,
+On this space $`A X^{\mathsf T}A=3(X-\mathrm{tr}(X)\Pi)`$,
 as is seen in an orthonormal basis of the two-dimensional plane
 where $`A`$ is $`\sqrt3`$ times a quarter turn.
 
@@ -140,8 +140,8 @@ In units of $`1/216`$ the eigenvalues on $`\mathcal V`$ are
 
 * $`3`$ on $`A`$, since its diagonal and trace vanish,
 * $`-5`$ on $`\Pi`$, since $`\Pi(\Delta\Pi)\Pi=2\Pi/3`$,
-* $`4`$ on $`X=\Pi\operatorname{diag}(z)\Pi`$ for $`\sum z_i=0`$.
-  Here $`\Delta X=\operatorname{diag}(z)/3`$, so this is a
+* $`4`$ on $`X=\Pi\mathrm{diag}(z)\Pi`$ for $`\sum z_i=0`$.
+  Here $`\Delta X=\mathrm{diag}(z)/3`$, so this is a
   two-dimensional traceless space and $`\Pi(\Delta X)\Pi=X/3`$.
 
 These exhaust the space. The eigenvalue $`3/216=\tau`$ of $`B`$
@@ -210,6 +210,6 @@ $`\rho`$ satisfies $`\rho\ge\langle1,R1\rangle=c(V)`$.
 The fifth trace equals $`t(H,V)`$, so this example gives
 
 ```math
-\operatorname{tr}R^5<\rho^5,\qquad
- \rho\operatorname{tr}R^5<\rho^6\le\operatorname{tr}R^6 .
+\mathrm{tr}R^5<\rho^5,\qquad
+ \rho\mathrm{tr}R^5<\rho^6\le\mathrm{tr}R^6 .
 ```

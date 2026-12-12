@@ -73,8 +73,8 @@ Use the following shift, measured in periods $`p`$.
 \sigma_r(x)=
  \begin{cases}
   0&x\le C_r,\\
-  b_r&C_r<x\le T_r,\\
-  b_r+1&T_r<x\le N-r,\\
+  b_r&C_r\lt x\le T_r,\\
+  b_r+1&T_r\lt x\le N-r,\\
   k&x>N-r.
  \end{cases}
 ```

@@ -189,8 +189,8 @@ all local orders by induction on the number of moves.
 For a remaining configuration check subsets $`I+U`$ in $`S`$ with both
 $`I,U`$ nonempty. Their ranks in the two restrictions are
 ```math
- |I|+\operatorname{rank}D[R-I,U],\qquad
- |I|+\operatorname{rank}G[R-I,U].
+ |I|+\mathrm{rank}D[R-I,U],\qquad
+ |I|+\mathrm{rank}G[R-I,U].
 ```
 When $`|I|=|U|\ge2`$ and the two matrix ranks are one, this is a
 balanced cut of connectivity two, already settled. A defect below

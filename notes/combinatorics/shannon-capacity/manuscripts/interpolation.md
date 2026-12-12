@@ -16,7 +16,7 @@ independence number.
 
 For a nonempty finite simple graph $`F`$, let $`X`$ be a real
 positive semidefinite matrix of trace one with zeros on edges,
-and put $`M=\operatorname{Tr}(JX)`$, where $`J`$ is all ones.
+and put $`M=\mathrm{Tr}(JX)`$, where $`J`$ is all ones.
 Call a Hermitian matrix $`W`$ admissible if it is positive
 semidefinite with unit diagonal and its entries on distinct
 nonadjacent pairs are real and nonpositive. For $`0\le d\le1`$
@@ -28,7 +28,7 @@ take any Hermitian $`K`$ satisfying
 Use counting measure and omit factors with exponent zero.
 Our **global tests** require
 ```math
-                       \operatorname{Tr}(KX)\le M^d             \tag{2}
+                       \mathrm{Tr}(KX)\le M^d             \tag{2}
 ```
 for every such triple with $`K`$ positive semidefinite on
 $`{\bf1}^\perp`$. This last condition means $`z^*Kz\ge0`$
@@ -40,7 +40,7 @@ $`{\bf1}_C^\top W{\bf1}_C\le|C|=M`$. At $`d=0`$, taking
 $`K=W=I-\epsilon(e_ie_j^\top+e_je_i^\top)`$ for a distinct
 nonadjacent pair and $`0<\epsilon\le1`$ forces $`X_{ij}\ge0`$.
 Thus (2) includes entrywise nonnegativity. Conversely this
-nonnegativity gives $`\operatorname{Tr}(WX)\le1`$ for all
+nonnegativity gives $`\mathrm{Tr}(WX)\le1`$ for all
 admissible $`W`$. Write $`L(F)`$ for the maximum under all
 global tests. Then
 ```math
@@ -174,7 +174,7 @@ At $`d=1/2`$ take $`\delta=\Delta/(4Nt^2)`$. We have
 since replacing $`z`$ by $`|z|`$ increases the adjacency form
 by at most $`1-u`$. Indeed this is the sum over all ordered
 pairs of the nonnegative differences
-$`|z_i z_j|-\operatorname{Re}(\overline z_i z_j)`$.
+$`|z_i z_j|-\mathrm{Re}(\overline z_i z_j)`$.
 Thus $`g-1-2C\ge 2\gamma-(ct+1)(1-u)`$.
 Using $`|C|\le t`$, the difference of the squares in (4)
 is at least
@@ -195,8 +195,8 @@ $`Z=\sum_i v_i v_i^*`$ call $`\sum_i\|v_i\|_1^2`$ the cost of
 the displayed decomposition, denoted here by $`B_Z`$. By (1)
 and Hölder,
 ```math
-      \operatorname{Tr}(K Z)\le B_Z^d
-                               \operatorname{Tr}(W Z)^{1-d}.     \tag{5}
+      \mathrm{Tr}(K Z)\le B_Z^d
+                               \mathrm{Tr}(W Z)^{1-d}.     \tag{5}
 ```
 A completely positive matrix has a decomposition with cost
 equal to its objective, by taking nonnegative vectors. Costs
@@ -246,7 +246,7 @@ $`\{x:\sum_i g(x_i)\ge\beta n\}`$ used in that proof.
 Put $`w=a^{\otimes n}`$ restricted to $`\mathcal A_n`$ and
 $`\pi=w^\top w`$, bounded below by a positive constant.
 Use a hat for restriction to $`\mathcal A_n`$, and a tilde
-for restriction followed by congruence by $`\operatorname{diag}(w)`$
+for restriction followed by congruence by $`\mathrm{diag}(w)`$
 and division by $`\pi`$. Extend by zero as necessary. The
 candidate is $`X=\widetilde U_n`$, of objective
 ```math
@@ -275,7 +275,7 @@ $`O(n r^{n-1})`$. Indeed telescope each difference in (6)
 into $`n`$ positive semidefinite tensor products with one
 $`\Phi_j-T_{j+1}`$ factor of bounded cost, and all other
 factors $`\Phi_j,T_{j+1}`$. Here use one-letter costs after
-scaling by $`\operatorname{diag}(a)`$. These ordinary factors
+scaling by $`\mathrm{diag}(a)`$. These ordinary factors
 have cost at most $`r`$ by complete positivity and their
 eigenvalues on $`a`$, except possibly $`\Phi_0`$. For this factor
 the paired decomposition with $`\Psi_0`$ gives cost
@@ -284,9 +284,9 @@ cost before division by the bounded-below trace factor $`\pi`$.
 
 The other two terms in (6) are completely positive with combined
 scaled objective at most $`M`$. Equation (5) and
-$`\operatorname{Tr}(WX)\le1`$ now give, uniformly in the tests,
+$`\mathrm{Tr}(WX)\le1`$ now give, uniformly in the tests,
 ```math
-    \operatorname{Tr}(KX)/M^d\le (1+O(nr^{n-1}/M))^d
+    \mathrm{Tr}(KX)/M^d\le (1+O(nr^{n-1}/M))^d
                            \le 1+d e^{-c_1 n}                   \tag{8}
 ```
 for some $`c_1>0`$ and all large $`n`$, taking $`\epsilon`$
@@ -298,7 +298,7 @@ We need a second bound with equality at one. It must account for
 the restriction to $`\mathcal A_n`$, which can change row sums.
 For a symmetric matrix $`D`$ on this set put
 ```math
-     \mathcal D(D)=\operatorname{diag}((Dw)_i/w_i).
+     \mathcal D(D)=\mathrm{diag}((Dw)_i/w_i).
 ```
 Let $`A=\widehat{\Phi_k^{[n]}}`$, $`Y=\widehat Y_n`$.
 We have
@@ -337,7 +337,7 @@ Also $`Y-\mathcal D(Y)`$ annihilates $`w`$.
 Hence for $`b=C_0(r/\lambda)^n`$ with $`C_0`$ sufficiently
 large and $`n`$ large we have
 ```math
-  b<b_k,\qquad
+  b\lt b_k,\qquad
   Y-\mathcal D(Y)\preceq b(\mathcal D(A)-A),\qquad
   E=b\mathcal D(A)+\mathcal D(Y)\succeq0.
 ```
@@ -356,7 +356,7 @@ scaled trace and $`O(r^n)`$ by (9). The scaled $`Z`$ has
 objective $`M-m_E`$ and pairing with $`W`$ at most one. Applying
 (5) to both gives
 ```math
-       \operatorname{Tr}(KX)/M^d\le
+       \mathrm{Tr}(KX)/M^d\le
             \frac{(M-m_E)^d+m_E}{M^d}.                              \tag{10}
 ```
 Fix $`0<D<1`$ with $`r<(\lambda e^{-\epsilon})^D`$.
@@ -369,7 +369,7 @@ by (7).
 Use (8) up to $`D`$ and interpolate (10) linearly between
 $`D`$ and one. We obtain
 ```math
-      \operatorname{Tr}(KX)\le M^d(1+\eta_n d(1-d))
+      \mathrm{Tr}(KX)\le M^d(1+\eta_n d(1-d))
 ```
 with a uniform $`\eta_n>0`$ decaying exponentially.
 Take any trace-one nonnegative diagonal matrix $`X_0`$, which
@@ -398,10 +398,10 @@ the same congruence on any number of coordinates with no
 restriction or trace division. For a product of positive
 semidefinite one-letter factors $`U_i`$ use the bound
 ```math
- \operatorname{Tr}\left(K\bigotimes_i\widetilde U_i\right)
-    \le \operatorname{Tr}\left(W_T\bigotimes_{i\in T}\widetilde U_i\right)
+ \mathrm{Tr}\left(K\bigotimes_i\widetilde U_i\right)
+    \le \mathrm{Tr}\left(W_T\bigotimes_{i\in T}\widetilde U_i\right)
          \prod_{i\in S} B_{\widetilde U_i}^d
-                          \operatorname{Tr}(\widetilde U_i)^{1-d}.
+                          \mathrm{Tr}(\widetilde U_i)^{1-d}.
                                                                \tag{11}
 ```
 Indeed for each rank-one choice on $`S`$ apply the defining
@@ -418,7 +418,7 @@ entrywise nonnegative with unit diagonal and zeros on graph
 edges, so after replacement and scaling we have a Schrijver
 candidate. The same comparison bounds each one-letter scaled
 trace by one. The terminal trace
-$`v=\operatorname{Tr}(\widetilde\Phi_k)`$ is strictly smaller
+$`v=\mathrm{Tr}(\widetilde\Phi_k)`$ is strictly smaller
 than one since $`\Phi_k=(1-h_k)R+h_k B`$ and every
 $`\lambda a_i^2<1`$ by the strict condition on singletons.
 
@@ -427,7 +427,7 @@ Split $`Y_n`$ in (6) into the telescoped products used for
 After division by $`\lambda^{nd}`$ the sum of bounds is convex
 in $`d`$ for fixed split and $`W_T`$, being a nonnegative sum of
 exponentials. Ignore zero terms. At zero it equals
-$`\operatorname{Tr}((I_S\otimes W_T)X)\le1`$, since we retain
+$`\mathrm{Tr}((I_S\otimes W_T)X)\le1`$, since we retain
 the actual pairing in (11). At $`D`$ the residual terms together
 contribute at most $`O(n(r/\lambda)^{nD})`$, since their
 ordinary factors have cost at most $`r`$ and each product has
@@ -457,12 +457,12 @@ The proof is uniform in the split and all test data.
 Suppose $`X`$ is not completely positive. Separation from the
 [closed cone](contractions.md#statement) gives a real symmetric
 matrix $`Q`$ with $`y^\top Qy\ge0`$ for all $`y\ge0`$ and
-$`\operatorname{Tr}(QX)<0`$. For any $`\epsilon>0`$, choose
+$`\mathrm{Tr}(QX)<0`$. For any $`\epsilon>0`$, choose
 $`\delta>0`$ small enough that $`K=J-\delta Q`$ has nonnegative
 entries and $`K\succeq-\epsilon I`$. Then
 ```math
       z^*Kz\le |z|^\top K|z|\le\|z\|_1^2,\qquad
-                    \operatorname{Tr}(KX)>M .
+                    \mathrm{Tr}(KX)>M .
 ```
 Since $`\|z\|_1^2\le N\|z\|_2^2`$, the scaled matrix
 $`N^{d-1}K`$ satisfies (1) with $`W=I`$ and still has minimum

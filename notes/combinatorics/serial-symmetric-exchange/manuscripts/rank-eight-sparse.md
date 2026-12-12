@@ -2,7 +2,7 @@
 
 **Theorem.** Let $`A,B`$ be disjoint bases in a finite matroid $`M`$.
 Suppose $`F\subseteq A`$ has size two, $`C\subseteq B`$ has size four and
-$`F\subseteq\operatorname{cl}_M(C)`$. Choose $`G\subset C`$ with $`|G|=2`$
+$`F\subseteq\mathrm{cl}_M(C)`$. Choose $`G\subset C`$ with $`|G|=2`$
 such that $`A-F+G,B-G+F`$ are bases. Such a choice exists by the
 [prescribed pair theorem of Kotlar and Ziv](../references.md#prescribed-and-composite-exchanges),
 since a possible pair of partners must be contained in $`C`$.

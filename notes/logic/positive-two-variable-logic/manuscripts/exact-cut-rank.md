@@ -42,7 +42,7 @@ $`\le y`$. At the starts take a contradiction or a tautology,
 respectively. In the first move extend $`\theta`$ to
 
 ```math
-\exists z\,(z<w\land\theta(z)\land D_{x+1}(z)),
+\exists z\,(z\lt w\land\theta(z)\land D_{x+1}(z)),
  \qquad D_i(z)=\bigwedge_{p\in a_i}p(z).
 ```
 

@@ -26,7 +26,7 @@ four-cycles of this new graph projecting to $`C`$. Define
 
 ```math
 \Phi_C=\prod_{L\in\mathcal L(C)}
-          \left(1+\prod_{e\in L}\operatorname{sign}(e)\right).
+          \left(1+\prod_{e\in L}\mathrm{sign}(e)\right).
 ```
 
 With any nonnegative type kernel $`w`$ of mean one, put
@@ -96,7 +96,7 @@ Functions on $`\pi`$-null states can be set to zero. Then
 
 ```math
 T=\sum_{k=0}^d\frac1{k!}\Lambda_k^* F_k\Lambda_k,\qquad
- Z=\operatorname{tr}T^5,\qquad
+ Z=\mathrm{tr}T^5,\qquad
  \langle1,T1\rangle_\pi=\sum_{k=0}^d\frac{\tau_k}{k!},
  \quad \tau_k=\|M_k\|_{S_4}^4.
  \tag{2}
@@ -126,15 +126,15 @@ Assume now $`w=1`$. For $`k\ge1`$ let
 ```math
 c_k=\max_{a,b}
  \left\|\mathbb E\!\left[
-   \operatorname{vec}(P_k)\operatorname{vec}(P_k)^{\mathsf T}
+   \mathrm{vec}(P_k)\mathrm{vec}(P_k)^{\mathsf T}
                              \mid a,b\right]\right\|_{\rm op}.
 ```
 
-Here $`\operatorname{vec}`$ lists the entries in any fixed order
+Here $`\mathrm{vec}`$ lists the entries in any fixed order
 and the second moment is uncentered. Write
 
 ```math
-\mathcal K=\{k\ge1:\operatorname{rank}(M_k)\ge2\},\qquad
+\mathcal K=\{k\ge1:\mathrm{rank}(M_k)\ge2\},\qquad
  D=\sum_{k\in\mathcal K} c_k^2/k!,\quad
  \tau_*=\sum_{k\in\mathcal K}\tau_k/k!,\quad
  \tau=\sum_{k\ge1}\tau_k/k!.
@@ -166,8 +166,8 @@ equation (3), applies to arbitrary rectangular $`M_k`$ with the
 stated measures. It gives
 
 ```math
-\operatorname{tr}(F_k)_-^5
- =\sum_{i<j}(s_i(M_k)s_j(M_k))^5
+\mathrm{tr}(F_k)_-^5
+ =\sum_{i\lt j}(s_i(M_k)s_j(M_k))^5
  \le\frac{\tau_k^{5/2}}{3\sqrt3}.
 ```
 

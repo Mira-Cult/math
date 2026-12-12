@@ -36,7 +36,7 @@ $`\max_i p_i\ge c`$ for any such law.
 **Theorem.** Suppose $`H(\mu)>0`$ and $`p_i\le v<1/2`$ whenever
 $`\lambda_i>0`$, for some $`0<v<1/2`$. Define
 ```math
-\gamma=\inf_{0<x\le v}\left(2-\frac{h(x)}{x\log(1/x)}\right),
+\gamma=\inf_{0\lt x\le v}\left(2-\frac{h(x)}{x\log(1/x)}\right),
  \qquad C=4/\gamma ,
 ```
 with $`h`$ binary entropy. If $`K\le1/(16C^2)`$, then $`\mu`$ transfers
@@ -206,20 +206,20 @@ J\ge \mathbb E[-\log P(X\ge T)]
 The probability inside the expectation is evaluated for fixed $`T`$.
 By subadditivity of conditional entropy,
 ```math
-I(Y;T)\ge\sum_i I(Y_i;T_i)-\operatorname{TC}(T)
- \ge \sum_i r_i\log(1/q_i)-\operatorname{TC}(T),             \tag{4}
+I(Y;T)\ge\sum_i I(Y_i;T_i)-\mathrm{TC}(T)
+ \ge \sum_i r_i\log(1/q_i)-\mathrm{TC}(T),             \tag{4}
 ```
-where $`\operatorname{TC}(Z)=\sum_i H(Z_i)-H(Z)`$, and similarly for
+where $`\mathrm{TC}(Z)=\sum_i H(Z_i)-H(Z)`$, and similarly for
 $`T`$. The last inequality uses the sure inclusion when $`T_i=1`$.
 
-We have $`\operatorname{TC}(T)\le2\operatorname{TC}(Z)`$ by data
+We have $`\mathrm{TC}(T)\le2\mathrm{TC}(Z)`$ by data
 processing on the independent pair $`(Z,Z')`$, since total correlation
 is divergence from the product of the marginals. In any fixed order,
 ```math
 \begin{aligned}
- \operatorname{TC}(Z)
- &=\sum_i I(Z_i;Z_{<i})
- \le\sum_i a_i I(X_i;Z_{<i})
+ \mathrm{TC}(Z)
+ &=\sum_i I(Z_i;Z_{\lt i})
+ \le\sum_i a_i I(X_i;Z_{\lt i})
  \le C\sum_i\lambda_i I(X_i;Z)\\
  &\le CK I(X;Z)\le C^2 K\sum_i\lambda_i h(p_i)
  \le 2 C^2 K L_* .

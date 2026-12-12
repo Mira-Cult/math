@@ -98,7 +98,7 @@ constitute a full audit of the source papers.
   Lemma 7.2 (principal extension criterion) and Proposition 7.3
   (comparison with $`k`$-base-orderability).
 - **DW.** Guoli Ding and Haidong Wu,
-  [Characterizing binary matroids with no $`P_9`$-minor](https://arxiv.org/pdf/1410.0954v1),
+  [Characterizing binary matroids with no P₉-minor](https://arxiv.org/pdf/1410.0954v1),
   Figures 1 and 2, the starfish construction and Theorem 1.2 on
   pp. 3–4. The [binary proof](manuscripts/binary-last.md) uses this
   classification only for the excluded minor case. Its computation

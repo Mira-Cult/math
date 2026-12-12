@@ -124,7 +124,7 @@ $`F_j^*-F_j`$ there, since the lower tensors agree on all functions of
 that one block, including products. Its shuffle sums vanish by the Magnus
 quasi-shuffle identity and agreement of all lower degrees.
 
-Choose a linear retraction $`Q:\operatorname{im}P_t\to V`$ and precompose
+Choose a linear retraction $`Q:\mathrm{im}P_t\to V`$ and precompose
 $`\Delta`$ in every slot with $`Q P_t R_t`$. This gives an ordinary primitive
 on the full function space. By the modular leading-term construction
 in the class bound, prepend a word realizing this tensor in degree $`j`$

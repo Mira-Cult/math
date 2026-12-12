@@ -149,7 +149,7 @@ $`Z`$ on $`[0,1]`$ with mean $`v`$ satisfying $`|v-q|\le2\delta`$ we have
 ```math
 \mathbb E h(Z_1\cdots Z_t)-\mathbb E h(Z)
    + b_t(1-v^t)-\log(1+(e^{b_t}-1)s)\ge 2\gamma
- \quad (2\le t<T).
+ \quad (2\le t\lt T).
 ```
 At $`t=T`$ require instead
 ```math
@@ -175,7 +175,7 @@ Writing $`|u|`$ for the number of ones in a pattern, we claim
 ```math
 \begin{aligned}
  D_t&:=\mathbb E_{S,\,u\sim Q_{S,t}}[-\log P_S(u)]
-                  \ge D_1+\gamma k && (2\le t<T),\\
+                  \ge D_1+\gamma k && (2\le t\lt T),\\
  D_T^*&:=\mathbb E_{S,\,u\sim Q_{S,T}}
        [-\log P_S(\{z:|z|\ge|u|\})]\ge D_1+\gamma k .
  \end{aligned} \tag{6}
@@ -288,7 +288,7 @@ with a fixed upper bound $`c+\delta<1/2`$. It supplies a probability
 vector $`u`$ on all points such that $`Y=\sum_i u_i X_i`$ satisfies
 ```math
 0\le a-\mathbb E Y\le\epsilon,\qquad
- \operatorname{Var}(Y)=O_c(\epsilon).
+ \mathrm{Var}(Y)=O_c(\epsilon).
 ```
 The mass of $`u`$ outside $`V`$ is at most $`\epsilon/\delta`$. Renormalizing
 its restriction to $`V`$ gives a vector $`w`$ whose weighted average differs

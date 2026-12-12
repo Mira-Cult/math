@@ -74,7 +74,7 @@ For $`i\in L\setminus B`$ write $`p_i^*=\Pr(i\in Y\mid W,X=x)`$, and
 let $`\lambda_i=1`$ if $`p_i^*>.705`$, zero otherwise. Set $`\lambda_i=0`$
 and $`p_i^*=0`$ outside $`L\setminus B`$. Define
 ```math
-D(p)=\sup_{0<t\le2^{14}}[\log t+b-bt(1-p)].
+D(p)=\sup_{0\lt t\le2^{14}}[\log t+b-bt(1-p)].
 ```
 It agrees with $`-\log(1-p)`$ until $`1-p=2^{-14}`$ and continues
 linearly. In particular $`1<D(p)\le16`$ when $`p>.705`$.

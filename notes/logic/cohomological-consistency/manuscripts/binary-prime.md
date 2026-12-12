@@ -541,7 +541,7 @@ map
 A projected solution $`y`$ lifts exactly when
 
 ```math
-v(y)=[D(y)]=0\quad\text{in }V=W/\operatorname{im}\Delta .
+v(y)=[D(y)]=0\quad\text{in }V=W/\mathrm{im}\Delta .
 ```
 
 
@@ -580,7 +580,7 @@ lemma therefore gives a measure supported at $`v=0`$ retaining any
 fixed requested degrees.
 
 Choose a linear map $`\tau:W\to\bigoplus_i N_i`$ such that
-$`\Delta\tau`$ is the identity on $`\operatorname{im}\Delta`$.
+$`\Delta\tau`$ is the identity on $`\mathrm{im}\Delta`$.
 Use the passive old labels to read their original increments $`z`$
 and put
 

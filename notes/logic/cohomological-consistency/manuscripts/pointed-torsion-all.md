@@ -20,7 +20,7 @@ T_h=\min\{d(m-1)+b:m\ge1,\ b\ge0,\
 ```math
 t=\begin{cases}
   \max(T_h,p^\delta-1),&e\le a,\\
-  \max(T_h,p^\delta+d-2),&a<e<a+h,\\
+  \max(T_h,p^\delta+d-2),&a\lt e\lt a+h,\\
   T_h,&e\ge a+h.
  \end{cases}
 ```

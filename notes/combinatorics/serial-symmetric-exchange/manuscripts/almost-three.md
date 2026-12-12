@@ -8,7 +8,7 @@ in $`A`$ in $`M,M^*`$ respectively.
 **Theorem.** Suppose that after omitting at most three rows, the
 remaining rows can be ordered $`x_1,\ldots,x_m`$ so that
 ```math
- P_{x_i}\cap Q_{x_j}=\varnothing\qquad(i<j).
+ P_{x_i}\cap Q_{x_j}=\varnothing\qquad(i\lt j).
 ```
 There is a [full exchange](../README.md#the-open-problem).
 The hypothesis can be checked and the orderings constructed in

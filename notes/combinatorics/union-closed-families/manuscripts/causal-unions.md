@@ -67,7 +67,7 @@ the construction bounds the effect of exceptional labels.
 Choose a sufficiently small $`\epsilon>0`$ with
 ```math
 2(1-2\epsilon)(1-\epsilon)>a+4\epsilon,
- \qquad 1+4\epsilon<a.
+ \qquad 1+4\epsilon\lt a.
 ```
 This is possible since $`1<a<2`$. Fix $`0<p<2-1/(2r)`$.
 We next choose small constants $`\eta,\alpha,\delta>0`$, in that order.

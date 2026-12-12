@@ -23,7 +23,7 @@ compares the local definitions with the source formulations.
 finite alphabet admits a single program that maintains membership under
 single-slot edits. Given a $`d`$-state DFA, each unary update uses at most
 $`d-1`$ existential variables. The answer update is quantifier-free. The
-theorem `UnaryDyn.no_aa` answers the [original no-$`aa`$ question](../../unary-existential-no-aa/README.md)
+theorem `UnaryDyn.no_aa` answers the [original no-aa question](../../unary-existential-no-aa/README.md)
 using the three-state [automaton](Regular/Avoid.lean) with two witnesses.
 
 ```lean

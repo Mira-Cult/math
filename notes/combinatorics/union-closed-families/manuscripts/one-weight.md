@@ -17,7 +17,7 @@ v(t)=\frac{1-c}{1-t},\qquad f(t)=1-\frac{G_\beta(v(t))}{v(t)},
 Define
 ```math
 B(r)=Y(r)\int_{Y(r)}^{Y(c)}\frac{f(1-e^{-u})}{u^2}\,du
- \quad(0<r<c)
+ \quad(0\lt r\lt c)
 ```
 and use $`B(0)=f(0)`$, the continuous limit, and $`B(r)=0`$ for $`r\ge c`$.
 
@@ -100,7 +100,7 @@ Hence $`z'(r)<0`$, as $`(1-r)Y(r)z'(r)=z(r)Y(r)+f'(r)`$.
 The function decreases from infinity to zero. Indeed
 $`-f'(u)\ge A_0/(1-u)`$ and $`Y(u)\le u/(1-u)`$ give
 ```math
-z(r)\ge A_0\log(c/r)\ge M(1+\log(1/r))\quad(0<r\le3c/4).        \tag{3}
+z(r)\ge A_0\log(c/r)\ge M(1+\log(1/r))\quad(0\lt r\le3c/4).        \tag{3}
 ```
 
 Define
@@ -303,7 +303,7 @@ gives (1) for the original family and completes the proof.
 Write
 ```math
 r(T)=\log|\{x\cap T:x\in F\}|,\qquad
- g(y)=y(1+\log(L/y))\quad(0<y\le L),\qquad g(0)=0.
+ g(y)=y(1+\log(L/y))\quad(0\lt y\le L),\qquad g(0)=0.
 ```
 There is a choice of $`w`$ satisfying the entropy inequality (1) and
 simultaneously for all $`T\subseteq V`$

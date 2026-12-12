@@ -10,7 +10,7 @@ if for every window letter $`a`$ the indices $`i`$ for which $`a\notin S_i`$
 form an interval, possibly empty. Equivalently,
 
 ```math
-S_j\subseteq S_i\cup S_k\quad (i<j<k).
+S_j\subseteq S_i\cup S_k\quad (i\lt j\lt k).
 ```
 
 

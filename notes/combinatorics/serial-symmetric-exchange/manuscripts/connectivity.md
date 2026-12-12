@@ -76,13 +76,13 @@ for small sides.
 
 For a subset $`S`$ with indices $`I,J`$ in the two blocks, we have
 ```math
- 2r_M(S)-|S|=\operatorname{rank}D[I^c,J]
-                    +\operatorname{rank}D'[I,J^c].
+ 2r_M(S)-|S|=\mathrm{rank}D[I^c,J]
+                    +\mathrm{rank}D'[I,J^c].
 ```
 Indeed projecting off the occupied identity columns gives
-$`r_M(S)=|I|+\operatorname{rank}D[I^c,J]`$. In the dual representation
+$`r_M(S)=|I|+\mathrm{rank}D[I^c,J]`$. In the dual representation
 $`[I_n\mid D']`$ the same calculation gives
-$`r_{M^*}(E-S)=n-|I|+\operatorname{rank}D'[I,J^c]`$, and duality
+$`r_{M^*}(E-S)=n-|I|+\mathrm{rank}D'[I,J^c]`$, and duality
 gives $`r_{M^*}(E-S)=n-|S|+r_M(S)`$.
 
 Suppose both sides have size at least $`t/100`$. Choose the one of
@@ -139,7 +139,7 @@ Start with a rank-$`k`$ matroid $`N`$ on the union $`E`$ of two disjoint bases $
 with $`k>0`$. For $`t\ge1`$, take a new set $`F`$ partitioned into two $`t`$-sets
 $`F_A,F_B`$. Form
 ```math
- Q=\operatorname{Trunc}_{k+t}\bigl(N^*\oplus U_{2t,2t}\bigr),
+ Q=\mathrm{Trunc}_{k+t}\bigl(N^*\oplus U_{2t,2t}\bigr),
  \qquad M=Q^*,
 ```
 with the free summand on $`F`$. Truncation keeps exactly the old independent sets
@@ -175,7 +175,7 @@ holds with $`d(M^*)`$ in place of $`d(M)`$ by duality.
 For a two-sided version, apply the construction to $`M^*`$ and take the dual of
 the outcome, using $`s\ge1`$ new labels per block. The result
 ```math
- P=\operatorname{Trunc}_{k+t+s}\bigl(M\oplus U_{2s,2s}\bigr)
+ P=\mathrm{Trunc}_{k+t+s}\bigl(M\oplus U_{2s,2s}\bigr)
 ```
 still encodes exactly the original instance. We have $`g(P)\ge t+1`$ because
 every set of at most $`t`$ elements stays independent, and $`g(P^*)\ge s+1`$ by the

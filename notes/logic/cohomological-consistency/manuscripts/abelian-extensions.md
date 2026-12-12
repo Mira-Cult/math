@@ -194,7 +194,7 @@ For an $`F`$-valued correction $`h`$ on $`F^3`$ and a centered distribution
 on $`F`$, write
 
 ```math
-(\partial_1 h)(0,0,t)=H'(t)+c t^{p-1},\qquad H(0)=0,\quad\deg H<p
+(\partial_1 h)(0,0,t)=H'(t)+c t^{p-1},\qquad H(0)=0,\quad\deg H\lt p
 ```
 
 in reduced polynomial coordinates, and set

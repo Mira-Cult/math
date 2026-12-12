@@ -218,7 +218,7 @@ Let
 
 ```math
 A=\prod_{i\in I}\mathbb F_p[C],\qquad
- E=\operatorname{im}(\mathbb F_p[S]\longrightarrow A)
+ E=\mathrm{im}(\mathbb F_p[S]\longrightarrow A)
 ```
 
 by projection to each variable, so $`E`$ is a unital subalgebra.

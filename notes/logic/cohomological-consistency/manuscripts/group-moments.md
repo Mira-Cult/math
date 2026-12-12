@@ -10,7 +10,7 @@ nonsolvable quotients and the [two-subgroup coordinates](unitriangular.md).
 ## Statement
 
 Let $`A_i`$ be nonempty finite sets of size at most $`n`$ and
-$`H\le\prod_i\operatorname{Sym}(A_i)`$ the solution set of subgroup
+$`H\le\prod_i\mathrm{Sym}(A_i)`$ the solution set of subgroup
 constraints of arity at most $`r\ge1`$. Throughout, the index set is finite,
 $`H_C`$ denotes projection on a subset $`C`$, and $`d\ge1`$. Fix any
 $`v\in\prod_i A_i`$. We use either a field or an arbitrary abelian
@@ -18,7 +18,7 @@ coefficient group killed by $`p^e`$ for a prime $`p`$ and $`e\ge1`$.
 
 **Lemma.** In the field case put $`M=V=K`$ and use the usual pairing
 into $`K`$. Otherwise write $`M`$ for the coefficient group and take tests
-in $`V=\operatorname{Hom}_{\mathbb Z}(M,N)`$ for any abelian group $`N`$,
+in $`V=\mathrm{Hom}_{\mathbb Z}(M,N)`$ for any abelian group $`N`$,
 paired by evaluation into $`N`$. Suppose compatible $`M`$-tables of
 arbitrary common mass on the true projections $`H_C`$ are given through
 width $`b`$. If
@@ -190,7 +190,7 @@ coordinates.
 
 ## The prime-power group argument
 
-Consider the $`p`$-group $`P\le\prod_i\operatorname{Sym}(A_i)`$ defined by
+Consider the $`p`$-group $`P\le\prod_i\mathrm{Sym}(A_i)`$ defined by
 subgroup constraints of arity at most $`r`$, with $`|A_i|\le n`$. We use
 the [truncated representation](unitriangular.md#a-truncated-permutation-representation),
 with each coordinate conjugated into the displayed Sylow group after padding

@@ -64,7 +64,7 @@ The general sharp profile and the half threshold remain open.
 
 In fact the logarithm of the family size in (3) can be replaced by
 ```math
-H^\uparrow(\mu)=\max_{\xi\succeq\mu}H(\xi),\qquad \mu=\operatorname{law}(X),
+H^\uparrow(\mu)=\max_{\xi\succeq\mu}H(\xi),\qquad \mu=\mathrm{law}(X),
 ```
 where the laws in the maximum are on $`\mathcal F`$. To see this, mix
 maximizing output laws over the lists, including the choice of $`K`$.

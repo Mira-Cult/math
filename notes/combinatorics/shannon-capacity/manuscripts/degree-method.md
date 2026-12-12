@@ -31,7 +31,7 @@ $`V=\mathbb Z/7`$ and the $`U_{ji}`$ are arbitrary finite-dimensional
 spaces, including zero spaces. Write $`T_{i_1,\ldots,i_k}`$
 for its block on the indicated summands, and put
 ```math
- T_i=T_{i,\ldots,i},\qquad g_i=\operatorname{GR}(T_i),\qquad
+ T_i=T_{i,\ldots,i},\qquad g_i=\mathrm{GR}(T_i),\qquad
  G=\sum_i g_i .
 ```
 
@@ -45,7 +45,7 @@ $`i_1=i`$,
 ```
 Then
 ```math
-       \operatorname{GR}(T)\ \ge\
+       \mathrm{GR}(T)\ \ge\
           \left(\frac12-\frac{4}{\log_2 M}\right)G .               \tag{2}
 ```
 For instance, if each nonzero block separates at most one pair
@@ -83,7 +83,7 @@ Let $`W`$ be a largest irreducible component of the common zero
 set of the equations $`T(\,\cdot\,,x_2,\ldots,x_k)=0`$ after
 substitution, and $`d=\dim W`$. Then
 ```math
-                       G-d\le\operatorname{GR}(T).                \tag{4}
+                       G-d\le\mathrm{GR}(T).                \tag{4}
 ```
 Indeed, take a largest component of the original zero set in the
 space of all $`x`$ and multiply it by the $`G`$-dimensional space
@@ -210,7 +210,7 @@ coordinates the letter tuples of all nonzero entries satisfy
 (1) for the same $`M>256`$. The distinguished leg and weights
 may vary between coordinates. Then
 ```math
- \operatorname{GR}(T)\ge
+ \mathrm{GR}(T)\ge
        \left(\frac12-\frac4{\log_2 M}\right)^r
        \frac{|I|}{7^{n-r}} .
 ```
@@ -247,7 +247,7 @@ subset of $`C_7^{\boxtimes n}`$. Fix an integer $`M>256`$, put
 $`b=1/2-4/\log_2 M`$, and write $`D=\lceil20 M k^{3/2}\rceil`$.
 Then
 ```math
-     \operatorname{GR}(T)\ \ge\ 7^n b^n 7^{-D}.                 \tag{7}
+     \mathrm{GR}(T)\ \ge\ 7^n b^n 7^{-D}.                 \tag{7}
 ```
 In particular, if $`k=o(n^{2/3})`$, one can take $`M\to\infty`$
 slowly enough that $`D=o(n)`$. The lower exponential rate is then
@@ -346,7 +346,7 @@ $`S\subseteq V(C_7^{\boxtimes n})`$, let $`U`$ be the product of the
 current factors restricted to $`S^a`$. We show by induction on
 $`a\ge2`$ that
 ```math
-                 \operatorname{GR}(U)\ \ge\ b^n 7^{-D}|S|.    \tag{9}
+                 \mathrm{GR}(U)\ \ge\ b^n 7^{-D}|S|.    \tag{9}
 ```
 We only use the product test on the full word alphabet to select
 $`P`$ as above, even if the rank estimate is needed on a subset.
@@ -373,9 +373,9 @@ against $`x`$, obtaining a tensor $`U_x`$ on $`P`$ with entries
 in $`K(x)`$, and let $`r`$ be its geometric rank over
 $`\overline{K(x)}`$. Then
 ```math
-               \operatorname{GR}(U)\ge r+\operatorname{codim} W .
+               \mathrm{GR}(U)\ge r+\mathrm{codim} W .
 ```
-Indeed $`\operatorname{trdeg}_K K(x)=\dim W`$. The further
+Indeed $`\mathrm{trdeg}_K K(x)=\dim W`$. The further
 transcendence degree contributed by $`y`$ is at most
 $`(|P|-1)|S|-r`$, since $`y`$ belongs to the zero set of $`U_x`$.
 The total is the dimension of the chosen component, proving the
@@ -390,7 +390,7 @@ $`W`$, since the corresponding polynomials vanish at its generic point.
 Restrict the other legs also to $`J`$, which cannot increase
 geometric rank. The resulting tensor is the product for the
 coarser partition restricted to $`J`$, so induction gives
-$`\operatorname{codim} W\ge b^n 7^{-D}|J|`$.
+$`\mathrm{codim} W\ge b^n 7^{-D}|J|`$.
 Adding proves (9), and the discrete partition with the full
 alphabet gives (7).
 

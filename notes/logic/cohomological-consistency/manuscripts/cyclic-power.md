@@ -12,7 +12,7 @@ system of locally legal tables of arbitrary mass at width
 ```
 
 In particular this holds for tables on true projections. We use the
-[characteristic-$`p`$ argument](cyclic-moments.md) and the
+[characteristic-p argument](cyclic-moments.md) and the
 [Smith approximation](vector-power.md#simultaneous-approximation).
 The coefficients of the input tables need no lifting.
 
@@ -218,7 +218,7 @@ $`(h+2)L\le2hL`$.
 
 ## The precision estimate
 
-In $`\Lambda=\prod_{i\in I} O[C]`$ set $`E=\operatorname{im}(O[S]\to \Lambda)`$, using the projections to the variables. Assume $`I`$
+In $`\Lambda=\prod_{i\in I} O[C]`$ set $`E=\mathrm{im}(O[S]\to \Lambda)`$, using the projections to the variables. Assume $`I`$
 nonempty. Write $`X=([x_i])_i`$ as in the field argument. We
 prove for every $`h\ge1`$ that
 
@@ -325,7 +325,7 @@ $`J_{w_h}+p^h A`$. To check the budget in the same approximation
 proof, one has
 
 ```math
-w_j+w_{h-j}=w_h-(r+L)\qquad(1\le j<h).
+w_j+w_{h-j}=w_h-(r+L)\qquad(1\le j\lt h).
 ```
 
 In the two-precision case, at most $`m-2`$ other unary factors and

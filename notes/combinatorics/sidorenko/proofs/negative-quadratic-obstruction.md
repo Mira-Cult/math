@@ -35,7 +35,7 @@ The right side is positive. In particular, along any sequence
 of such violations with $`x\downarrow0`$,
 
 ```math
-\operatorname{tr}B_-^5\ge(5-o(1))x.
+\mathrm{tr}B_-^5\ge(5-o(1))x.
  \tag{2}
 ```
 
@@ -44,13 +44,13 @@ the unrestricted inequality for $`H_0`$.
 
 ## Proof
 
-The five-rung identity gives $`t(H,W)=\operatorname{tr}T^5`$.
+The five-rung identity gives $`t(H,W)=\mathrm{tr}T^5`$.
 The four-cycle identity gives
 $`\langle\mathbf1,T\mathbf1\rangle_\pi=1+x`$.
 Since $`T`$ has a nonnegative symmetric kernel, its Perron
 eigenvalue $`\rho`$ is at least $`1+x`$. Let
 $`\lambda_i^-`$ be its negative eigenvalue magnitudes. If
-$`\operatorname{tr}T^5<1`$, then
+$`\mathrm{tr}T^5<1`$, then
 
 ```math
 \sum_i(\lambda_i^-)^5

@@ -101,7 +101,7 @@ on one-based positions with the new $`p,k,N,M`$ and
 
 ```math
 b_r=2\lfloor r/J\rfloor,\qquad C_r=L-2c-cr,\qquad
- T_r=L+D-2c-c(r\bmod J),\qquad 0\le r<R.
+ T_r=L+D-2c-c(r\bmod J),\qquad 0\le r\lt R.
 ```
 
 In particular
@@ -158,7 +158,7 @@ Consequently the positive rank is greater than
 $`R=t\lfloor D/(4c)\rfloor=\Omega_s(t^{s+1})`$. Take
 $`t=\lfloor(q-7)/7\rfloor`$ for all sufficiently large $`q`$.
 
-Here again we can require [minimum ordinary rank exactly $`q`$](binary-lower.md#exact-ordinary-rank)
+Here again we can require [minimum ordinary rank exactly q](binary-lower.md#exact-ordinary-rank)
 by also imposing length at least $`2q-1`$. The witness words exceed this
 length for large $`q`$, and $`n<2q-1`$ so the one-letter test with full
 labels applies unchanged.

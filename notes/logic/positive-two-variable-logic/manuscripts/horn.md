@@ -91,7 +91,7 @@ formal words $`a,b`$ with
 ```
 
 where $`\preceq`$ compares bits at equal length. Use the
-[rank bounds on $`H`$](separation.md#approximating-ordinary-rank-equivalence).
+[rank bounds on H](separation.md#approximating-ordinary-rank-equivalence).
 Then
 
 ```math

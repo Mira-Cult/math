@@ -12,7 +12,7 @@ Identify points with identical incidence lists before checking the hypotheses.
 Write $`d_i=|A_i|`$ after this identification. Suppose
 ```math
 \begin{aligned}
- |A_i\cap A_j|&<d_i/2 &&(i\ne j),\\
+ |A_i\cap A_j|&\lt d_i/2 &&(i\ne j),\\
  |\{i:p\in A_i\}|&\le4 &&(\text{every point }p).
  \end{aligned}
 ```

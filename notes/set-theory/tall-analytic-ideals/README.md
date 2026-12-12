@@ -20,10 +20,10 @@ The complete proof is in the self-contained paper, available as the [PDF](paper/
 The formal proof uses local definitions of ideals and the Ramsey property. Its strongest endpoint is [**TallIdeal.noTallAnalyticRamsey**](lean/Ideal.lean#L29), which states
 ```math
 \neg\exists \mathcal I\subseteq\mathcal P(\omega)\
-\bigl(\operatorname{Law}(\mathcal I)\wedge
-\operatorname{Tall}(\mathcal I)\wedge
-\operatorname{Analytic}(\operatorname{codes}(\mathcal I))\wedge
-\operatorname{Ramsey}(\mathcal I)\bigr).
+\bigl(\mathrm{Law}(\mathcal I)\wedge
+\mathrm{Tall}(\mathcal I)\wedge
+\mathrm{Analytic}(\mathrm{codes}(\mathcal I))\wedge
+\mathrm{Ramsey}(\mathcal I)\bigr).
 ```
 Here `Law I` means that $`\mathcal I`$ is proper, closed under subsets and finite unions, and contains every finite set. `Tall I` says that every infinite set has an infinite subset in $`\mathcal I`$. `codes I` is the set of binary sequences whose decoded subsets belong to $`\mathcal I`$. `Ramsey I` quantifies over every positive set and every two-coloring of increasing pairs, and asks for a positive homogeneous subset.
 
@@ -39,7 +39,7 @@ The direct Borel consequence is [**TallIdeal.noTallBorelRamsey**](lean/Ideal.lea
 ```
 It also requires the code set $`\{x\in2^\omega:\{n:x(n)=1\}\in\mathcal I\}`$ to be Borel in the product topology. In that endpoint, a coloring is defined on all unordered pairs of each positive set. The local type `Pairs X` is the set of two-element subsets of `X`. The equivalence between this formulation and increasing-pair colorings is proved in [Ideal/Pairs.lean](lean/Ideal/Pairs.lean#L28). In full, the coloring quantifiers are
 ```math
-\forall X\notin\mathcal I\ \forall c:\operatorname{Pairs}(X)\to\{0,1\}\ \exists Y\subseteq X\ \exists b\in\{0,1\}\ \bigl(Y\notin\mathcal I\wedge\forall p\in\operatorname{Pairs}(X)\ ((p\subseteq Y)\to c(p)=b)\bigr).
+\forall X\notin\mathcal I\ \forall c:\mathrm{Pairs}(X)\to\{0,1\}\ \exists Y\subseteq X\ \exists b\in\{0,1\}\ \bigl(Y\notin\mathcal I\wedge\forall p\in\mathrm{Pairs}(X)\ ((p\subseteq Y)\to c(p)=b)\bigr).
 ```
 
 The original question is Question 6.1 of Hrušák, Meza-Alcántara, Thümmel, and Uzcátegui, and it is restated as Definition 1.1 and Question 1.2 by Pelayo Gómez. The formalization makes the conventions explicit through `Law`, `Tall`, `Ramsey`, and `Pairs`. A check of Mathlib and [Google DeepMind’s Formal Conjectures at the inspected public revision](https://github.com/google-deepmind/formal-conjectures/tree/9c07ad104a66d835e6318480010d5c17f940adec) found no exact statement of this ideal theorem, so the development uses these local definitions.
@@ -60,8 +60,8 @@ For exact versions, imports, and replay commands, see the [Lean project guide](l
 
 The supporting note gives three related arguments.
 
-- [$`P^+`$ extension obstruction and countable intersections](supporting-results.md#p-plus-extensions-and-countable-intersections) proves that a tall analytic $`q^+`$ ideal has no proper $`P^+`$ extension. It follows that no countable nonempty intersection of tall $`F_\sigma`$ ideals is Ramsey.
-- [Alternate $`\Pi^0_4`$ proof](supporting-results.md#an-alternate-finite-entry-proof) gives a separate proof for tall $`G_{\delta\sigma\delta}`$ ideals using finite entries in rows. The analytic theorem already implies its conclusion.
+- [P⁺ extension obstruction and countable intersections](supporting-results.md#p-plus-extensions-and-countable-intersections) proves that a tall analytic $`q^+`$ ideal has no proper $`P^+`$ extension. It follows that no countable nonempty intersection of tall $`F_\sigma`$ ideals is Ramsey.
+- [Alternate Π⁰₄ proof](supporting-results.md#an-alternate-finite-entry-proof) gives a separate proof for tall $`G_{\delta\sigma\delta}`$ ideals using finite entries in rows. The analytic theorem already implies its conclusion.
 - The [hereditary Borel formula](supporting-results.md#a-hereditary-borel-formula) is a classical consequence of Dyck’s separation theorem. The main analytic obstruction does not use it.
 
 ## Literature and scope

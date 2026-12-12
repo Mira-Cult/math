@@ -142,7 +142,7 @@ Fix $`W`$ and $`x`$. Encode $`Y`$ by the indicators $`U_e=1_{e\subseteq S}`$ ove
 distinct edges $`e`$ meeting $`L`$. They determine $`Y`$ by admissibility. In any fixed
 order, let
 ```math
-v_e=H(U_e\mid(U_d)_{d<e},W,X=x).
+v_e=H(U_e\mid(U_d)_{d\lt e},W,X=x).
 ```
 The projection $`\pi_i(Y)`$ determines every indicator for an edge avoiding $`i`$.
 Thus the chain rule gives

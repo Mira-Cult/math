@@ -4,7 +4,7 @@ The [companion paper](../paper/paper.tex) proves eventual quasipolynomiality for
 
 ## A determinant bound on the periods
 
-Let $`\Lambda(n)=\operatorname{lcm}(1,\ldots,n)`$. Let $`B_d`$ be the largest absolute determinant of a binary square matrix of size at most $`d`$, with $`B_0=1`$. Define
+Let $`\Lambda(n)=\mathrm{lcm}(1,\ldots,n)`$. Let $`B_d`$ be the largest absolute determinant of a binary square matrix of size at most $`d`$, with $`B_0=1`$. Define
 
 ```math
 P_2=1,\qquad P_k=P_{k-1}\Lambda(k!)\Lambda(B_{k-1})\quad(k\ge3).
@@ -19,7 +19,7 @@ For every fixed $`k\ge2`$, the terms through $`\gamma_k`$ and their successive E
 The proof supplies an alternative effective induction. Suppose the preceding terms and digits are already polynomial and affine on a progression of modulus $`P`$. The integer relations among the preceding places have a triangular basis $`K`$. Dividing its first $`k-2`$ rows by $`h`$ gives an invertible limiting matrix. The lower growth bound $`\gamma_k\ge h^{k-1}/k!`$ and safe upper bound $`\gamma_k\le h\gamma_{k-1}+1`$ show that the greedy trial lies in a fixed interval
 
 ```math
-\gamma_{k-1}<x\le h\gamma_{k-1}+1,\qquad (M+1)x>h\gamma_{k-1},
+\gamma_{k-1}\lt x\le h\gamma_{k-1}+1,\qquad (M+1)x>h\gamma_{k-1},
 ```
 
 with $`M=k!`$. Every relevant collision then has multiplier at most $`M`$ and a carry vector $`n`$ in a finite box. These bounds depend effectively on the inductive affine data.
@@ -89,7 +89,7 @@ The construction records at each stage a nonsingular system of tight collision r
 
 and the product of the integer slacks at one stage is bounded by $`d^d d!U_d`$. This keeps the total set of possible paths and affine coefficients within $`\exp(O(k^2\log k))`$. Signs of all relevant affine comparisons stabilize by $`H=2D^4`$ with $`D=W^{8k}`$. Every true greedy path is among the enumerated systems, while the exact collision tests discard inadmissible paths. Sorting the remaining paths by their eventual digit order produces the required list. The same scan below $`H`$ finds the earliest onset of any term.
 
-There is a minimum list containing exactly one row for every genuine digit tuple. If $`N_k`$ denotes the number of distinct affine digit tuples for the prefix, then at least $`N_k`$ explicit labels are needed: a finite label agreeing infinitely often with a given affine tuple must agree identically. Conversely, take one copy of each genuine tuple and test its integrality class. If $`b_E`$ is the least common denominator of the slopes in tuple $`E`$, its integral orders form one congruence class modulo $`b_E`$. On this class the tuple gives an admissible prefix, and ordering the labels by their digit vectors produces a minimum list. Its period is exactly $`\operatorname{lcm}_E b_E`$. This minimum-list construction enumerates the common period and may take doubly exponential time. The efficient first-match list is not claimed to be minimum.
+There is a minimum list containing exactly one row for every genuine digit tuple. If $`N_k`$ denotes the number of distinct affine digit tuples for the prefix, then at least $`N_k`$ explicit labels are needed: a finite label agreeing infinitely often with a given affine tuple must agree identically. Conversely, take one copy of each genuine tuple and test its integrality class. If $`b_E`$ is the least common denominator of the slopes in tuple $`E`$, its integral orders form one congruence class modulo $`b_E`$. On this class the tuple gives an admissible prefix, and ordering the labels by their digit vectors produces a minimum list. Its period is exactly $`\mathrm{lcm}_E b_E`$. This minimum-list construction enumerates the common period and may take doubly exponential time. The efficient first-match list is not claimed to be minimum.
 
 ## Lower bounds on the number of labels
 

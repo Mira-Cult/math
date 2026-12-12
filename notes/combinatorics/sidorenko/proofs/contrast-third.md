@@ -29,8 +29,8 @@ Thus $`e_1=x`$. Expanding the trace with the constant projection $`P`$
 gives
 
 ```math
-t(H,W)=1+5x+5(e_2+x^2+e_3+xe_2+e_4)+\operatorname{tr}Z^5
- \ge1+5x+\operatorname{tr}Z^5 .
+t(H,W)=1+5x+5(e_2+x^2+e_3+xe_2+e_4)+\mathrm{tr}Z^5
+ \ge1+5x+\mathrm{tr}Z^5 .
  \tag{1}
 ```
 
@@ -81,7 +81,7 @@ and $`M_F`$ denote multiplication by $`F`$. Thus
 $`\|K\|_{S_4}=\epsilon^2`$ and $`K^4`$ has diagonal $`ab`$.
 For $`I=D,E`$ put $`G_I=W1_I,\ V_I=M_{\sqrt{G_I}}|K|^{1/2}`$.
 The blocks of $`T_c`$ identify up to zeros with
-$`V_I(\operatorname{sgn}K)V_J^*`$, so their $`S_4`$ norms are at
+$`V_I(\mathrm{sgn}K)V_J^*`$, so their $`S_4`$ norms are at
 most $`\|V_I\|_{S_8}\|V_J\|_{S_8}`$ by Schatten Hölder.
 We have
 
@@ -122,7 +122,7 @@ most $`5ds^4`$. For a word with exactly one $`E`$, cyclically
 write its trace as
 
 ```math
-\operatorname{tr} Z_{DD}^3 Z_{DE} Z_{ED}.
+\mathrm{tr} Z_{DD}^3 Z_{DE} Z_{ED}.
 ```
 
 Replacing the first three factors by $`T_{DD}`$ costs at most
@@ -152,7 +152,7 @@ $`\sqrt d(\sqrt d+\sqrt C\,\epsilon^3)\le10\epsilon^2`$.
 Counting all five rotations of the one-$`E`$ word yields
 
 ```math
-\frac{-\operatorname{tr}Z^5}{x}\le
+\frac{-\mathrm{tr}Z^5}{x}\le
  \sum_{k=2}^5\binom5k A^{5-k}B^k r^{k-2}
  +35A^4r^2+105A^3Br^3+100A^3 .
  \tag{4}

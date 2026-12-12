@@ -28,14 +28,14 @@ $`V\times V`$ with nonzero diagonal and zeros whenever $`x\not\sim y`$.
 Use $`K=\overline{\mathbb F}`$, the algebraic closure.
 We show that (1) implies
 ```math
-  H_K(G)\ \le\ \operatorname{GR}_K(T)
-            \ \le\ \operatorname{pr}_{\mathbb F}(T)
-            \ \le\ \operatorname{sr}_{\mathbb F}(T).            \tag{2}
+  H_K(G)\ \le\ \mathrm{GR}_K(T)
+            \ \le\ \mathrm{pr}_{\mathbb F}(T)
+            \ \le\ \mathrm{sr}_{\mathbb F}(T).            \tag{2}
 ```
-Here $`\operatorname{GR}`$ is geometric rank. Partition rank
-$`\operatorname{pr}`$ is the minimum number of summands, each a
+Here $`\mathrm{GR}`$ is geometric rank. Partition rank
+$`\mathrm{pr}`$ is the minimum number of summands, each a
 product across some nontrivial bipartition of the legs. Slice rank
-$`\operatorname{sr}`$ requires one part of each bipartition to be a
+$`\mathrm{sr}`$ requires one part of each bipartition to be a
 singleton. In particular (2) applies with no field-size restriction,
 with the lower bound taken over the algebraic closure.
 
@@ -108,9 +108,9 @@ rank cannot increase under coordinate restrictions. In fact one
 may leave the leg being restricted free, in which case the
 restriction discards some equations. We use the formula
 ```math
- \operatorname{GR}_K(T)
- =\min_t\bigl(t+\operatorname{codim}\{x:
-       \operatorname{rank}M(x)=t\}\bigr),\quad
+ \mathrm{GR}_K(T)
+ =\min_t\bigl(t+\mathrm{codim}\{x:
+       \mathrm{rank}M(x)=t\}\bigr),\quad
  M(x)_{ij}=T(e_i,e_j,x_3,\ldots,x_k),                          \tag{3}
 ```
 where $`x=(x_3,\ldots,x_k)`$ and empty strata are omitted. This is
@@ -132,7 +132,7 @@ further by the subset
 ```
 The dimension of a finite union of locally closed sets is their
 maximum dimension. Thus some nonempty refined stratum $`W`$ gives
-$`\operatorname{GR}_K(T)=t+\operatorname{codim}W`$.
+$`\mathrm{GR}_K(T)=t+\mathrm{codim}W`$.
 Choosing any $`x\in W`$, the submatrix $`M(x)[I,I]`$ fits $`G[I]`$
 since the first two legs are forced. Its rank is at most $`t`$.
 
@@ -143,12 +143,12 @@ tensor has entries
  U(j,i_3,\ldots,i_k)=T(j,j,i_3,\ldots,i_k),\quad j\in J .
 ```
 Its zero set with the first leg free contains $`W`$, by the
-definition of $`J`$. Consequently $`\operatorname{GR}_K(U)\le
-\operatorname{codim}W`$. Restrict every remaining leg to $`J`$.
+definition of $`J`$. Consequently $`\mathrm{GR}_K(U)\le
+\mathrm{codim}W`$. Restrict every remaining leg to $`J`$.
 Geometric rank does not increase, and the new tensor satisfies (1)
 for $`G[J]`$ by the merging rule and induced-subgraph restriction.
 Induction gives a fitting matrix on $`J`$ of rank at most
-$`\operatorname{codim}W`$. Combining the two fitting matrices by
+$`\mathrm{codim}W`$. Combining the two fitting matrices by
 block diagonal sum, omitting empty parts, proves (2).
 
 ## Consequences for arbitrary orders and fields
@@ -179,7 +179,7 @@ scalar extension gives the reverse.
 
 Conversely any fitting matrix $`L`$ over $`\mathbb F`$ lifts to the
 tensor $`L_{i_1 i_2}\prod_{j=3}^k\mathbf1_{i_j=i_2}`$ satisfying
-(1) and having slice rank at most $`\operatorname{rank}L`$ by a
+(1) and having slice rank at most $`\mathrm{rank}L`$ by a
 rank factorization. Thus for **any** choice of orders $`k_n\ge2`$
 the minima of all three ranks in (2) over tensors satisfying (1)
 on $`G^{\boxtimes n}`$ have limiting $`n`$th roots
@@ -202,7 +202,7 @@ field, partitioned into row blocks $`i\in I`$ and column blocks
 $`j\in J`$, with $`T_{ij}=0`$ when $`(i,j)\notin E`$.
 Write $`r_i`$ for the rank of the entire row block $`i`$,
 $`s_j`$ for the rank of the entire column block $`j`$, and
-$`r=\operatorname{rank}T`$.
+$`r=\mathrm{rank}T`$.
 
 **Lemma.** There is a list of $`r`$ bicliques in which row $`i`$
 occurs $`r_i`$ times and column $`j`$ occurs at least $`s_j`$
@@ -266,7 +266,7 @@ Suppose $`I=J`$, with every diagonal pair allowed. For a matrix
 on $`I^n\times I^n`$ supported by $`E^{\times n}`$, with every
 diagonal block of rank at least $`d`$, we obtain
 ```math
-       \operatorname{rank}T\ge d\left(\sum_i(a_i+b_i)\right)^n .
+       \mathrm{rank}T\ge d\left(\sum_i(a_i+b_i)\right)^n .
 ```
 Indeed, fix one fresh coordinate at a time on the row side or
 the column side, using (4) to lower bound the rank before the
@@ -341,7 +341,7 @@ diagonally to every independent set of $`G_1\boxtimes\cdots\boxtimes G_n`$.
 This assumption concerns just this product. There is a subset $`D`$
 of at most $`\binom k2-1`$ positions such that
 ```math
- \operatorname{GR}_K(T)\ \ge\
+ \mathrm{GR}_K(T)\ \ge\
    \alpha\left(\mathop{\boxtimes}_{j\in D}G_j\right)
      H_K\left(\mathop{\boxtimes}_{j\notin D} G_j\right),        \tag{6}
 ```
@@ -396,7 +396,7 @@ Monotonicity and (2) now give (6).
 For $`G_j=C_7`$ put $`d=\min\{n,\binom k2-1\}`$. Using an
 independent set of size three in each discarded position gives
 ```math
-  \operatorname{GR}_K(T)\ge
+  \mathrm{GR}_K(T)\ge
      3^{|D|}(7/2)^{n-|D|}\ge 3^d(7/2)^{n-d}.
 ```
 In particular $`k=o(\sqrt n)`$ suffices for a lower exponential

@@ -16,13 +16,13 @@ Call $`i<k`$ eligible if
 
 ```math
 S_t\setminus(S_i\cup S_k)\ne\varnothing
-                         \qquad(i<t<k).
+                         \qquad(i\lt t\lt k).
 ```
 
 Consider the following condition on the list.
 
 ```math
-\text{For every eligible }i<k\text{ and }i<j<k,\qquad
+\text{For every eligible }i\lt k\text{ and }i\lt j\lt k,\qquad
           S_i\subseteq S_j\quad\text{or}\quad S_k\subseteq S_j.       \tag{*}
 ```
 
@@ -51,8 +51,8 @@ Assume $`(*)`$. For every eligible $`i<k`$ there is a split $`i\le s<k`$
 such that
 
 ```math
-S_i\subseteq S_j\quad(i<j\le s),\qquad
-       S_k\subseteq S_j\quad(s<j<k).
+S_i\subseteq S_j\quad(i\lt j\le s),\qquad
+       S_k\subseteq S_j\quad(s\lt j\lt k).
 ```
 
 Otherwise there exist $`i<j\le l<k`$ with
@@ -111,7 +111,7 @@ Take eligible $`i<k`$ and $`i<j<k`$ violating $`(*)`$. Choose
 
 ```math
 a\in S_i\setminus S_j,\qquad c\in S_k\setminus S_j,
-     \qquad d_t\in S_t\setminus(S_i\cup S_k)\quad(i<t<k).
+     \qquad d_t\in S_t\setminus(S_i\cup S_k)\quad(i\lt t\lt k).
 ```
 
 Use the binary construction for [arbitrary shapes](pt-shapes.md#arbitrary-shapes),

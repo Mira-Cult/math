@@ -216,7 +216,7 @@ Taking the expectation of $`B`$ is equivalent to replacing each occurrence of $`
 
 ## Exact computation
 
-The data in `verify_psd.cpp` have denominator $`10^8`$. The program uses outward-rounded intervals with scale $`2^{45}`$ and signed 128-bit intermediates. Multiplicands in fixed-point operations are bounded in magnitude by $`2^{60}`$. Logarithms use the expansion of $`2\operatorname{arctanh}((x-1)/(x+1))`$ after reducing to $`[1,2]`$. The omitted terms after degree $`31`$ are bounded by $`2(1/3)^{33}/(33(1-1/9))<2^{-45}`$. Square roots in lower bounds use an integer floor. Floating point proposes interior values $`t,y_0`$ only, and exact inequalities check those proposed witnesses. Thus the proof uses no correctness assumption on a numerical optimizer.
+The data in `verify_psd.cpp` have denominator $`10^8`$. The program uses outward-rounded intervals with scale $`2^{45}`$ and signed 128-bit intermediates. Multiplicands in fixed-point operations are bounded in magnitude by $`2^{60}`$. Logarithms use the expansion of $`2\mathrm{arctanh}((x-1)/(x+1))`$ after reducing to $`[1,2]`$. The omitted terms after degree $`31`$ are bounded by $`2(1/3)^{33}/(33(1-1/9))<2^{-45}`$. Square roots in lower bounds use an integer floor. Floating point proposes interior values $`t,y_0`$ only, and exact inequalities check those proposed witnesses. Thus the proof uses no correctness assumption on a numerical optimizer.
 
 See the [reproduction instructions](../code/README.md) for the two checks.
 

@@ -396,7 +396,7 @@ This function is increasing in both arguments. Set
 a=p(1-q)^K,\qquad
  b=\frac{1-p}{3}\left[
  \mathbb E(3-C)_++\frac{Kq(r-1)}2(1-q)^{K-1}\right],
- \qquad C\sim\operatorname{Bin}(K,q).
+ \qquad C\sim\mathrm{Bin}(K,q).
 ```
 We claim
 ```math
@@ -441,7 +441,7 @@ without replacement, independently of $`Z`$ and the order. Among
 these choose the edge with the most predecessors of $`i`$, breaking
 ties uniformly. Write $`J`$ for that count and $`w_j=\Pr(J=j)`$.
 By disjointness of the petals, conditional on priority $`t`$ we
-maximize $`K`$ independent $`\operatorname{Bin}(r-1,t)`$ variables.
+maximize $`K`$ independent $`\mathrm{Bin}(r-1,t)`$ variables.
 Hence
 ```math
 \sum_{d=0}^j w_d=\int_0^1\left(
@@ -472,7 +472,7 @@ R_l=\sum_{j=0}^{r-1}w_j\sum_{s=0}^j P_{ljs}
 ```
 the chain rule and the mean activation assumption yield
 ```math
-L\le \tfrac12\left(R_r+\max_{0\le l<r} R_l\right)            \tag{11}
+L\le \tfrac12\left(R_r+\max_{0\le l\lt r} R_l\right)            \tag{11}
 ```
 whenever $`R_r\le\max_{l<r}R_l`$. To specify the predictors compactly
 use positive weights $`d_l`$ from the [exact check](../code/verify-linear-entropy.py)

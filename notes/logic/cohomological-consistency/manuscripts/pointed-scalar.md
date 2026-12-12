@@ -4,7 +4,7 @@
 take $`x_1+\cdots+x_{r-1}=x_r`$ and all singletons for $`r\ge3`$.
 One may add arbitrary subgroup cosets of arity at most $`r`$. Fix
 an abelian coefficient group $`M`$ and an element $`u`$ of finite
-[$`p`$-height](pointed.md) $`h`$, that is, $`u\in p^hM\setminus p^{h+1}M`$. Use
+[p-height](pointed.md) $`h`$, that is, $`u\in p^hM\setminus p^{h+1}M`$. Use
 the [iterated test](fixed-point.md) requiring for each pin a compatible family of
 $`M`$-tables concentrated with weight $`u`$ on that pin.
 
@@ -13,7 +13,7 @@ $`r+t`$, where
 
 ```math
 t=\begin{cases}
- \min\{d(m-1)+b:m\ge1,\ b\ge0,\ m+v_p((m+b)!)\ge h+1\},&d<p,\\
+ \min\{d(m-1)+b:m\ge1,\ b\ge0,\ m+v_p((m+b)!)\ge h+1\},&d\lt p,\\
  (p-1)h,&d=p .
  \end{cases}                                                     \tag{1}
 ```
@@ -148,7 +148,7 @@ $`p\mid a`$ and $`F_a\equiv a\bmod\pi`$.
 Set $`N=(p-1)h+1`$. Order the rows and telescope
 
 ```math
-F_c=\sum_C x^{\sum_{D<C} q_D} F_{q_C}.
+F_c=\sum_C x^{\sum_{D\lt C} q_D} F_{q_C}.
 ```
 
 Modulo $`\pi^N`$ each prefactor is a sum of functions on at most
@@ -312,7 +312,7 @@ This proves the induction.
 Let $`W=\bigoplus_{j=0}^J W_j`$. In the group algebra over the field,
 some element of coefficient sum one kills $`W`$. Otherwise the
 coefficient sum vanishes on the kernel of the action map to
-$`\operatorname{End}(W)`$, so descends to a nonzero trivial quotient
+$`\mathrm{End}(W)`$, so descends to a nonzero trivial quotient
 of its image. This is impossible since under left multiplication
 the space of endomorphisms is a direct sum of copies of $`W`$.
 
@@ -495,7 +495,7 @@ the same bound for $`d<p`$. For $`d=p`$ and $`m+b>0`$ use instead
 
 ```math
 m+v_p((m+b)!)\le\frac{pm+b-1}{p-1}
-        \le\frac{d+t-2}{p-1}<h+1.
+        \le\frac{d+t-2}{p-1}\lt h+1.
 ```
 
 

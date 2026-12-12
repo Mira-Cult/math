@@ -156,7 +156,7 @@ degree-$`j`$ tensor evaluated on $`j`$ functions on $`\Omega`$. Thus
 
 ```math
 F_j(f_1,\ldots,f_j)=\sum_{\omega_1,\ldots,\omega_j}
- [X_{\omega_1}\cdots X_{\omega_j}]\operatorname{Mag}(W)
+ [X_{\omega_1}\cdots X_{\omega_j}]\mathrm{Mag}(W)
  \prod_{i=1}^j f_i(\omega_i).
 ```
 

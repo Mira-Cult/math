@@ -2,7 +2,7 @@
 
 Work on one lifted row group $`Y`$ with the Teichmüller parameters $`t_j`$,
 weights $`w_j`$ and chart coordinates $`X_j`$ of [the graded calculation](graded-derivatives.md). Put
-$`N_j=\operatorname{ord} X_j`$, using the order of its cyclic factor.
+$`N_j=\mathrm{ord} X_j`$, using the order of its cyclic factor.
 Here $`q=p^2`$ and $`p`$ is sufficiently large. Let $`z`$ be a mass-zero
 $`O=\mathbb Z_p`$ measure on $`Y`$ with the field and precision-two matches
 of [the graded calculation](graded-derivatives.md), and the extra condition that low polynomials of

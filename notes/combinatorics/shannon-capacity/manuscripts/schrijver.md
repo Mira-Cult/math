@@ -17,7 +17,7 @@ letters are equal or adjacent. For positive vertex weights $`w_i`$
 write $`r_i=\sqrt{w_i}`$ and set
 ```math
  \vartheta(G,w)=\max\{r^\top Xr:X\succeq0,\quad
-       \operatorname{Tr}X=1,\quad X_{ij}=0\ (\{i,j\}\in E)\}.
+       \mathrm{Tr}X=1,\quad X_{ij}=0\ (\{i,j\}\in E)\}.
 ```
 Matrices are real symmetric. Add $`X_{ij}\ge0`$ for all entries
 to define $`\vartheta'(G,w)`$. With unit weights these are the
@@ -162,7 +162,7 @@ the reverse inequality.
 
 Choose maximizing $`x`$ and let $`\lambda=w^\top x`$.
 On the support of $`x`$, apply (2) with $`P=aa^\top`$.
-With $`D=\operatorname{diag}(d)`$ as in the reverse inequality,
+With $`D=\mathrm{diag}(d)`$ as in the reverse inequality,
 ```math
         X_n=D^{\otimes n}B_nD^{\otimes n}
 ```

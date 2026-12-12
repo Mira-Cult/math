@@ -87,7 +87,7 @@ zero on the axes. On each cyclic site of order $`q`$ pair $`f_i`$ as a bilinear 
 augmentation ideals of $`F[C_q]`$. On a lifted label set
 
 ```math
-Q_i(t^n)=D_i(t^b,t^{n-b})\qquad (b<n<q+b),
+Q_i(t^n)=D_i(t^b,t^{n-b})\qquad (b\lt n\lt q+b),
 ```
 
 and set the other coefficients to zero. On small sites take $`Q_i=0`$. Then
@@ -316,7 +316,7 @@ the individual orders. Transfer the coefficient of every such
 monomial with $`\sum w_j\alpha_j<L`$ modulo $`p^K`$ whenever
 
 ```math
-p^{K-1}\alpha_j<N_j\quad\text{for all }j.
+p^{K-1}\alpha_j\lt N_j\quad\text{for all }j.
 ```
 
 The constant term agrees exactly by mass. Each other $`K`$ required

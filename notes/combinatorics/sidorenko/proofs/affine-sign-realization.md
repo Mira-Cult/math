@@ -34,7 +34,7 @@ and signs $`\xi_e\in\{-1,1\}`$ on $`B`$,
 All vertex variables are independent. The error is uniform in the
 active subset and prescribed signs.
 
-Write $`\chi(s)=(-1)^{\operatorname{Tr}(s)}`$ for the additive character
+Write $`\chi(s)=(-1)^{\mathrm{Tr}(s)}`$ for the additive character
 from the absolute trace on $`\mathbb F_q`$. A point variable is
 $`X=(u,v,r,\epsilon)`$, and a face variable is
 $`Y=(w_0,w_1,w_2,\omega)`$, with three field elements and a fair sign

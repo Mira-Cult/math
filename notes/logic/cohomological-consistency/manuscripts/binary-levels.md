@@ -33,7 +33,7 @@ in this table.
  s=0 &1+\mathbf1_{\{h=0\}}\\
  s\ge1,\quad h=0 &\infty\\
  s\ge1,\quad 1\le h\le s &p^{s-h}+\mathbf1_{\{t\ge s+2\}}\\
- s\ge1,\quad s<h<\infty &1+\mathbf1_{\{t\ge 2h-s+2\}}\\
+ s\ge1,\quad s\lt h<\infty &1+\mathbf1_{\{t\ge 2h-s+2\}}\\
  s\ge1,\quad h=\infty &1 .
  \end{array}
 ```
@@ -118,7 +118,7 @@ Thus at a point of valuation $`a<j-k`$ the orbit size is $`p^{j-k-a}`$
 before projection and $`p^{j-k-a-1}`$ afterwards. Each nonfixed orbit
 therefore contributes zero to the pushed weights. This works for every
 $`u`$ in $`P`$. Since all the fixed subgroups are linearly ordered, the
-pushed weights are supported in the image of $`\operatorname{Fix}(P)`$.
+pushed weights are supported in the image of $`\mathrm{Fix}(P)`$.
 By induction their prescribed centre belongs to this image. Choose
 any fixed lift and undo the translation.
 

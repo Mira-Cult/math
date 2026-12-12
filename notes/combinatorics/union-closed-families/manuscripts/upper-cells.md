@@ -9,7 +9,7 @@ natural logarithms. Put $`c`$ for the [abundance infimum](nonattainment.md),
 $`\beta`$ for the [universal distribution](random-families.md), and
 ```math
 m=\sum_{t\ge2}t\beta_t,\qquad
- R(u)=\sum_{t\ge2}\beta_t\frac{1-(1-u)^t}{u}\qquad(0<u<1).
+ R(u)=\sum_{t\ge2}\beta_t\frac{1-(1-u)^t}{u}\qquad(0\lt u<1).
 ```
 Thus $`2\le m\le1/c`$ and $`R(u)\uparrow m`$ as $`u\downarrow0`$ by
 monotone convergence. This note gives a necessary condition for
@@ -57,7 +57,7 @@ its support. Put
  I_z&=D(\rho_z\Vert P),&
  J_z&=\min_{\sigma\succeq\rho_z}D(\sigma\Vert P),\\
  d_z&=I_z-\min_{\substack{\sigma\succeq\rho_z\\
-                        \operatorname{supp}\sigma\subseteq B_z}}
+                        \mathrm{supp}\sigma\subseteq B_z}}
                          D(\sigma\Vert P).
  \end{aligned}
 ```
@@ -239,7 +239,7 @@ and $`f=\Pr(Z\in T\mid X)`$. For $`0<u\le1/2`$ we have
  &\le 2u^2 p+D+u\sqrt{2pD}\le 2D+3u^2p.
  \end{aligned}
 ```
-Indeed the first term is at most $`u^2\operatorname{Var}_\nu(f)/(1-up)`$
+Indeed the first term is at most $`u^2\mathrm{Var}_\nu(f)/(1-up)`$
 by the same density calculation as before. For the second use
 Cauchy--Schwarz on the negative part of the log likelihood ratio
 and $`x\log^2x\le2(x\log x-x+1)`$ for $`0<x\le1`$. The latter follows

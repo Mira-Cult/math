@@ -31,7 +31,7 @@ Let $`\mathcal P`$ consist of the two-sided periodic sequences given by the
 $`w_i`$ and all their shifts. Put
 
 ```math
-\ell=\operatorname{lcm}_i |w_i|,\quad
+\ell=\mathrm{lcm}_i |w_i|,\quad
 c=1+\ell\, |M_X|^{1+|\mathcal P|}|M_Y|^3,\quad
 B=16c,\quad d=4B,\quad M=10d,\quad R=10M+\ell.
 ```

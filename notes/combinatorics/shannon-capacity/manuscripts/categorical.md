@@ -220,7 +220,7 @@ $`D_r(t)=\sum_{j=0}^{r-1}(t-1)^j`$.
 Suppose $`H`$ has (L) with $`p`$ at $`t=T(H)\ge2`$.
 For each $`r\ge2`$ write
 ```math
- z_j=\frac{(t-1)^{r-1-j}}{D_r(t)}\quad(0\le j<r),
+ z_j=\frac{(t-1)^{r-1-j}}{D_r(t)}\quad(0\le j\lt r),
  \qquad q=z_{r-1},\qquad T=t+q .
 ```
 Then $`M_r(H)`$ has (L) at its value $`T`$, with probability
@@ -242,8 +242,8 @@ Write
 ```math
 \begin{gathered}
  S=A_*\cap B_*^\perp,\qquad R=B_*\cap A_*^\perp,\\
- S_i=S\cap\bigcap_{j<r} A_{ij},\qquad
- R_i=R\cap\bigcap_{j<r} B_{ij},\\
+ S_i=S\cap\bigcap_{j\lt r} A_{ij},\qquad
+ R_i=R\cap\bigcap_{j\lt r} B_{ij},\\
  \Delta=L_*-\sum_i p_i(\dim S_i+\dim R_i).
 \end{gathered}
 ```

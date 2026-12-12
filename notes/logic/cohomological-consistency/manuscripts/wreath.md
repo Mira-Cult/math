@@ -16,12 +16,12 @@ Otherwise
  \lambda_R&=
  \begin{cases}
  1& sr=2,\ p\text{ odd},\\
- 2& 3\le sr<p,\ pR\ne p^2R,\\
+ 2& 3\le sr\lt p,\ pR\ne p^2R,\\
  p&\text{otherwise},
  \end{cases}\\[4pt]
  \omega_R&=
  \begin{cases}
- r& sr=2\ \text{or}\ (sr<p,\ pR\ne p^2R),\\
+ r& sr=2\ \text{or}\ (sr\lt p,\ pR\ne p^2R),\\
  r+p-1&\text{otherwise}.
  \end{cases}
  \end{aligned}
@@ -124,7 +124,7 @@ Its value is the same design weight regardless of the endpoint.
 This proves the saturated laws. The same laws over $`\mathbb Z[1/p]`$
 hold for uniform tables on legal stars, by extending to both
 endpoints simultaneously. Combine the two systems by the
-[additive maps into $`R`$](abelian-width.md#transfer-to-the-given-template).
+[additive maps into R](abelian-width.md#transfer-to-the-given-template).
 The inconsistent charge total excludes a solution.
 
 ## The carry

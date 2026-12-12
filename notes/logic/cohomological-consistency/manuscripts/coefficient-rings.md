@@ -185,7 +185,7 @@ $`\square`$
 ## Additive version of the moment argument
 
 For clarity we give all changes needed in the [field proof](moments.md).
-Use tests $`F_C:S_C\to\operatorname{Hom}_{\mathbb Z}(M,N)`$ for arbitrary
+Use tests $`F_C:S_C\to\mathrm{Hom}_{\mathbb Z}(M,N)`$ for arbitrary
 abelian groups $`N`$. An identity means $`\sum_C F_C(s_C)=0`$ as maps for
 each $`s\in S`$, and its pairing is $`\sum_{C,u}F_C(u)(\lambda_C(u))`$ in
 $`N`$. The vanishing criterion is sufficient. Take $`N`$ to be the quotient
@@ -232,7 +232,7 @@ $`H`$ of the [moment argument](moments.md#maltsev-case), which has
 subgroup constraints of arity at most $`r`$. This allows the
 [prime-power permutation-action bound](group-moments.md#statement).
 Its tests on the orbit at $`v`$ act by evaluation in
-$`\operatorname{Hom}_{\mathbb Z}(M,N)`$, exactly as required.
+$`\mathrm{Hom}_{\mathbb Z}(M,N)`$, exactly as required.
 The translation subgroup $`G`$ above only serves the case where all
 required primes act invertibly.
 
@@ -269,7 +269,7 @@ permutation-action assertion in the Mal'tsev case.
 
 ## Integral certificates for permutation actions
 
-Let $`H\le\prod_i\operatorname{Sym}(A_i)`$, $`|A_i|\le n`$, and fix
+Let $`H\le\prod_i\mathrm{Sym}(A_i)`$, $`|A_i|\le n`$, and fix
 $`v\in\prod_i A_i`$. For $`C`$ a scope write $`H_C`$ for the projection.
 We show that if
 
@@ -296,7 +296,7 @@ on the ambient product, and a local function uses only basis terms on
 its own scope. The pairing of each basis term is independent of the
 containing scope by compatibility.
 
-Put $`N=\operatorname{lcm}(1,\ldots,n^d)`$. We first give a certificate
+Put $`N=\mathrm{lcm}(1,\ldots,n^d)`$. We first give a certificate
 for $`NF`$ of width $`2d`$. On rational functions on $`H`$, let $`Q_C`$ average
 over right multiplication by $`K_C=\ker(H\to H_C)`$. These commuting
 idempotents have image the functions read on $`H_C`$. Indeed products
@@ -394,7 +394,7 @@ functional $`\ell:V\to\mathbb F_p`$ with $`\ell(v_0)=1`$.
 Use the rational measure
 
 ```math
-p^a\operatorname{Unif}\{x_u=(u\cdot z)v_0:\ z\in\mathbb F_p^{a+1}\}
+p^a\mathrm{Unif}\{x_u=(u\cdot z)v_0:\ z\in\mathbb F_p^{a+1}\}
  +(1-p^a)\delta_0 .
 ```
 

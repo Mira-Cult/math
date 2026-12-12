@@ -135,7 +135,7 @@ therefore costs at most $`11L`$ rows. This proves (2).
 On $`T`$ draw an arc $`x\to y`$ between distinct rows when $`x\in G_y`$.
 Consider a directed path $`x_1,\ldots,x_m`$ on distinct rows, $`m<k`$, satisfying
 ```math
- x_j\notin F_{x_a}\cup G_{x_a}\qquad (a<j).
+ x_j\notin F_{x_a}\cup G_{x_a}\qquad (a\lt j).
 ```
 Thus the designated pivots in this order work, as does any subsequence
 of them. For every unused column $`c`$ at the state before pivoting

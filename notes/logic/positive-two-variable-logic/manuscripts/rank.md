@@ -43,7 +43,7 @@ is defined by the unary guard
 
 
 ```math
-\big(\exists y\,(y<x\land H_i(y))\big)\land
+\big(\exists y\,(y\lt x\land H_i(y))\big)\land
 \big(\forall y\,(y\le x\ \longrightarrow\ \neg H_{i+1}(y))\big).
 ```
 
@@ -83,7 +83,7 @@ $`B\ge2r+1`$. Relate $`x`$ in $`u`$ to $`y`$ in $`v`$ at level $`r`$ when
 
 ```math
 x\le y\le x+N,\qquad u_x\subseteq v_y,\qquad
-y>x\Rightarrow x>L_r,\qquad y<x+N\Rightarrow x<H_r.
+y>x\Rightarrow x>L_r,\qquad y\lt x+N\Rightarrow x\lt H_r.
 ```
 
 

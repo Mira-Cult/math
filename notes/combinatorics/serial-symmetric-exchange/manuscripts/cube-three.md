@@ -182,7 +182,7 @@ one endpoint and the three middle vertices. This leaves the boundary
 triangulation unchanged. We choose a new center value $`d\in E`$.
 
 Write $`u=e_p-e_q`$ for the bottom vector. In the three-dimensional
-quotient of $`E`$ by $`\operatorname{span}(u,w)`$, the
+quotient of $`E`$ by $`\mathrm{span}(u,w)`$, the
 [color check](#checking-the-color-argument) gives a vector $`t`$
 outside the nonnegative cone of the three middle vectors for
 every chain on this face. For opposite parities of $`p,q`$ this uses
@@ -305,7 +305,7 @@ With $`j`$ ranging over the remaining three indices the map
 ```math
  z\longmapsto(w_k z_j-w_j z_k)_j
 ```
-has kernel $`\operatorname{span}(e_p-e_q,w)`$ in $`E`$. Indeed, after
+has kernel $`\mathrm{span}(e_p-e_q,w)`$ in $`E`$. Indeed, after
 subtracting a multiple of $`w`$, any kernel vector is supported on
 $`p,q`$ and has coordinate sum zero.
 
@@ -1177,9 +1177,9 @@ For a matrix example over any field take
 with row labels $`X,F`$, column labels $`Y,V`$, and $`D,B`$ nonsingular.
 If $`LB^{-1}W=0`$, the two marker contractions both give $`[I\mid D]`$
 by eliminating the residual columns. Also
-$`\operatorname{rank}L+\operatorname{rank}W\le3`$, so
-$`r_M(Z)=3+\operatorname{rank}L`$ or
-$`r_{M^*}(Z)=3+\operatorname{rank}W`$ is at most four.
+$`\mathrm{rank}L+\mathrm{rank}W\le3`$, so
+$`r_M(Z)=3+\mathrm{rank}L`$ or
+$`r_{M^*}(Z)=3+\mathrm{rank}W`$ is at most four.
 Consequently any full exchange on the marker matrix lifts with
 at most one marker step replaced.
 

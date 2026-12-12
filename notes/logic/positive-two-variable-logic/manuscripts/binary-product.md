@@ -130,8 +130,8 @@ $`f_r(x)=x+\sigma_r(x)`$, where
 \sigma_r(x)=
  \begin{cases}
  0 & x\le C_r,\\
- 4r & C_r<x\le L+1,\\
- 4r+1 & L+1<x\le N-r,\\
+ 4r & C_r\lt x\le L+1,\\
+ 4r+1 & L+1\lt x\le N-r,\\
  2h-3 & x>N-r .
  \end{cases}
 ```

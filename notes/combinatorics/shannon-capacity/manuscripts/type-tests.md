@@ -44,7 +44,7 @@ normalized log optima converge to $`f_\vartheta(p)`$.
 The same holds at $`t=\lfloor\delta n\rfloor`$ for some
 $`0<\delta\le1`$ if and only if
 ```math
-        f_\vartheta(p)<f_\kappa(p)
+        f_\vartheta(p)\lt f_\kappa(p)
                  \quad\text{or}\quad f_\alpha(p)=f_\vartheta(p).
                                                                     \tag{1}
 ```

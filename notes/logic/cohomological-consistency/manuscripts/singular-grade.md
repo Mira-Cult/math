@@ -8,7 +8,7 @@ $`N_j`$ for the orders of chart generators, and $`w_j\in\{1,p\}`$
 for their weights. Put $`|a|=\sum_j w_j a_j`$ and
 
 ```math
-A=F[t_j]/(t_j^{N_j}),\qquad A_d=\operatorname{span}_F\{t^a:|a|=d\}
+A=F[t_j]/(t_j^{N_j}),\qquad A_d=\mathrm{span}_F\{t^a:|a|=d\}
 ```
 
 for its homogeneous parts. Let $`\Phi`$ be the linear functional on
@@ -66,7 +66,7 @@ row and the row table $`\theta_C`$ whose top projection is the
 first $`D(z_C)`$. Indeed the definition of those tables uses the
 same first residual subtracted on both sides, and the difference
 displayed in 3 is tested against the corresponding split tensors.
-By property 1 the [grade-$`q`$ matches](divided-power.md) of $`D(z_C)`$ modulo
+By property 1 the [grade-q matches](divided-power.md) of $`D(z_C)`$ modulo
 $`p`$ on every coefficient, and modulo $`p^2`$ on coefficients with
 all $`a_j<N_j/p`$, then give $`\langle B,\theta\rangle=0`$ modulo
 $`p^2`$. Using property 2 in the Hasse argument on this new
@@ -265,7 +265,7 @@ $`d`$ then uses the observation
 
 ```math
 \widehat\chi_{i,\delta}(Z_{x,d})
-                       \qquad (0<d<q).                           \tag{7}
+                       \qquad (0\lt d\lt q).                           \tag{7}
 ```
 
 For the terms multiplied by $`p`$, the marker orders $`|\delta|`$

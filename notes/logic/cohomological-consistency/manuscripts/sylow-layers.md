@@ -12,8 +12,8 @@ r-1+\max\bigl(\{1\}\cup\{I_p(n):p\mid \textstyle\prod_i |A_i|\}\bigr),
  \qquad
  I_p(n)=
  \begin{cases}
-   1& n<p^3,\\
-   p& p^3\le n<p^4,\\
+   1& n\lt p^3,\\
+   p& p^3\le n\lt p^4,\\
    L_p(n)& n\ge p^4 .
  \end{cases}
 ```
@@ -282,7 +282,7 @@ at width $`r+p-1`$, taking a surviving extension of the pin to the
 whole block for that result.
 
 For $`n<p^3`$ every restricted sort has order at most $`p^2`$. Use
-the [order-$`p^2`$ argument](abelian-extensions.md#the-order-p2-case-at-arbitrary-arity)
+the [order-p² argument](abelian-extensions.md#the-order-p2-case-at-arbitrary-arity)
 on individual variables with the witness at the specified block.
 All row tables and unary marginals are available at width $`r`$ in
 blocks. On a pinned variable the top is identically zero after

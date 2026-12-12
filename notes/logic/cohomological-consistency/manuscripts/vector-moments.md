@@ -60,7 +60,7 @@ trivial space. Write
 
 ```math
 A=\prod_U\mathbb F_p[W_U],\qquad
- E=\operatorname{im}\big(\mathbb F_p[S]\longrightarrow A\big).
+ E=\mathrm{im}\big(\mathbb F_p[S]\longrightarrow A\big).
 ```
 
 Here the map is induced by the coordinate projections. The group

@@ -26,8 +26,8 @@ With $`\Sigma`$ the full alphabet, define spaces
 
 ```math
 \begin{aligned}
- V_i &= \operatorname{span}\{\lambda M_x:x\in\Sigma^*\mathcal B^i\},\\
- W_i &= \operatorname{span}\{M_y\gamma:y\in\mathcal B^i\Sigma^*\}.
+ V_i &= \mathrm{span}\{\lambda M_x:x\in\Sigma^*\mathcal B^i\},\\
+ W_i &= \mathrm{span}\{M_y\gamma:y\in\mathcal B^i\Sigma^*\}.
 \end{aligned}
 ```
 
@@ -57,7 +57,7 @@ V_n (M_u-M_v) W_n=0 .
 Thus arbitrary middle replacement between $`n`$ passes preserves
 acceptance, for every nonempty $`A`$ and arbitrary context.
 
-Apply the [relation $`H_{n,\Sigma}`$](separation.md#approximating-ordinary-rank-equivalence).
+Apply the [relation](separation.md#approximating-ordinary-rank-equivalence) $`H_{n,\Sigma}`$.
 Every pair in this relation preserves acceptance in every
 common context. In its first alternative this follows by
 induction on proper subalphabets and successive changes of

@@ -112,7 +112,7 @@ A positive loss requirement is at most $`e`$ and has $`0<j_w<k`$.
 If $`j_z=1`$ then $`J_z=\{M_i\}\subseteq J_w`$ for all such $`w`$, so the
 deletion cannot be available. Hence
 ```math
-j_z=1\quad\Longrightarrow\quad |\mathcal D_z|<e,\qquad
+j_z=1\quad\Longrightarrow\quad |\mathcal D_z|\lt e,\qquad
  \delta_z\ge\delta_i+2b_*-1. \tag{1}
 ```
 No minimizer has $`j_z=1`$, since then $`b_z\ge2b_*`$ and $`b_*\ge1`$.
@@ -468,7 +468,7 @@ entropy. Put
 ```
 Fix a coordinate order. For any law $`Z`$ on $`\mathcal F`$ put
 ```math
-q_y=\Pr(Z_y=0\mid Z_{<y}),\qquad
+q_y=\Pr(Z_y=0\mid Z_{\lt y}),\qquad
  h_y(Z)=\mathbb E h(q_y),\qquad
  M(Z)=\sum_y \Pr(Z_y=0)h_y(Z),
 ```

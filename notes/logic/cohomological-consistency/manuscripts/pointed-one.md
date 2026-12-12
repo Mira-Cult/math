@@ -24,7 +24,7 @@ t=\begin{cases}
 
 
 The upper bounds use only locally legal compatible tables. The
-[case $`e>a`$](#coefficient-precision-above-a) and coefficients
+[case e > a](#coefficient-precision-above-a) and coefficients
 without $`p`$-torsion are treated at the end.
 
 ## Upper bounds

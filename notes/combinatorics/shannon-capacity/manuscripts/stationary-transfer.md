@@ -836,9 +836,9 @@ and nesting they are contained in the balls at depth $`h`$
 and obey every local constraint. If $`y_t\ge0`$ are arbitrary
 vectors of kind $`j`$, then
 ```math
- \left\|\left(\prod_{t<h}y_t\right)^{1/h}\right\|_{K_j}
+ \left\|\left(\prod_{t\lt h}y_t\right)^{1/h}\right\|_{K_j}
  \le (M/m)^{1/h}
-                  \left(\prod_{t<h}\|y_t\|_{K_{j,t+1}}\right)^{1/h}.
+                  \left(\prod_{t\lt h}\|y_t\|_{K_{j,t+1}}\right)^{1/h}.
 ```
 After normalizing the vectors on the right, this just replaces
 the factor in $`K_{j,h}`$ by the all-$`m`$ vector in $`K_{j,0}`$.

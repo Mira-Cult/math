@@ -21,7 +21,7 @@ H(X)=L-o(L),\qquad \max_i\Pr(i\in X)\le c+o(1).
 ```
 The next two conclusions still hold when the maximum marginal condition is relaxed to
 ```math
-\sum_{i:\Pr(i\in X)>c+\delta} H(X_i\mid X_{<i})=o(L)
+\sum_{i:\Pr(i\in X)>c+\delta} H(X_i\mid X_{\lt i})=o(L)
  \quad\text{for every fixed }\delta>0                                \tag{1}
 ```
 in a fixed order of the ground set, allowed to vary with $`\mathcal F`$. Here $`X_i`$
@@ -349,7 +349,7 @@ contradiction.
 
 For any fixed label order take
 ```math
-P(x)=\{i\notin x:\exists y\in\mathcal F,\ y_{<i}=x_{<i},\ i\in y\}.
+P(x)=\{i\notin x:\exists y\in\mathcal F,\ y_{\lt i}=x_{\lt i},\ i\in y\}.
 ```
 Union of a witness with a row missing $`i`$ proves
 $`P(x)\setminus y\subseteq P(x\cup y)`$. A prefix admitting a one uses a zero

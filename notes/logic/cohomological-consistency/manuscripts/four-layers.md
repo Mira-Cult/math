@@ -278,7 +278,7 @@ orbit to one member and dividing pure coefficients by $`p`$. Project $`\Xi`$
 in all slots to $`C`$, giving $`\Xi'_C`$. We require a local split
 
 ```math
-N\Xi_C=Z_C=\beta_C^{\otimes p}-\operatorname{diag}_*\beta_C .
+N\Xi_C=Z_C=\beta_C^{\otimes p}-\mathrm{diag}_*\beta_C .
 ```
 
 For any tuple of local observations with total cost at most $`H`$

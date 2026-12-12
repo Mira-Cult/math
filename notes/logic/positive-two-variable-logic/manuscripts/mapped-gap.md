@@ -24,7 +24,7 @@ formulas against the output bits, using ordinary negation in the
 automaton construction.
 
 Suppose $`f(X)\subseteq X`$, $`f(Y)\subseteq Y`$, and
-$`W\cap\operatorname{im}(f)`$ is **bounded**, meaning contained in
+$`W\cap\mathrm{im}(f)`$ is **bounded**, meaning contained in
 some fixed expression $`v_1^*\cdots v_l^*`$. Then separation is decidable.
 Indeed apply the [recursion on bounded expressions](bounded-gap.md#covering-the-unclassified-words)
 to such an expression $`D`$ with the original $`X,Y`$. At any stage
@@ -43,7 +43,7 @@ Test the regular language
 f^{-1}(A\cup(C\cap X))
 ```
 
-for [membership in $`\mathcal C`$](successor-membership.md).
+for [membership in 𝒞](successor-membership.md).
 It separates the inputs as sets. If a separator $`S\in\mathcal C`$
 exists, replacing $`X`$ inside the expression by $`S`$ gives the
 same language. Indeed agreement holds throughout the image of
@@ -56,7 +56,7 @@ positive map is idempotent since it retains precisely the runs of
 ones of length at least two. Let $`Y`$ consist of words with output
 in $`0^*`$ and $`X`$ of those with some output one beyond position
 two. Then $`Y`$ is downward closed, $`X`$ upward closed and
-$`W\cap\operatorname{im}(f)=11\,0^*`$. Yet $`W`$ contains
+$`W\cap\mathrm{im}(f)=11\,0^*`$. Yet $`W`$ contains
 $`110(00+10)^*`$ where $`+`$ denotes union. The first input contains
 $`111\Sigma^*`$ and the second contains $`(00+10)^*`$. No monotone
 letter substitution works here, since the identity has unbounded
@@ -82,7 +82,7 @@ Thus $`a(w)\le b(w)`$ in the Boolean cube.
 
 **Condition.** There are a bounded expression $`D`$ and languages
 $`K_u\in\mathcal C_r`$ for $`u\in\{0,1\}^t`$, that is, positive
-two-variable order tests on [windows of radius $`r`$](horn.md),
+two-variable order tests on [windows of radius r](horn.md),
 with the following properties.
 
 1. $`K_u\subseteq K_v`$ for $`u\le v`$.
@@ -161,7 +161,7 @@ For one map preserving both inputs take $`K_0=\varnothing`$ and
 $`K_1=\Sigma^*`$. Then the only exception needed is for
 $`f(w)\in W`$. In fact the hypothesis of the one-map argument can
 itself be tested by the [path theorem](escape.md).
-Use an automaton for $`W\cap\operatorname{im}(f)`$ with a single tape
+Use an automaton for $`W\cap\mathrm{im}(f)`$ with a single tape
 emitting singleton sets of its letters and no counters. The failure
 of universal avoidance means precisely boundedness.
 

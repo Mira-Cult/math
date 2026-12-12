@@ -203,7 +203,7 @@ F_0=A,\qquad F_1=A-X+Y,\qquad F_2=A-W+Z,\qquad
 F_3=A-(X+W)+(Y+Z).
 ```
 Select $`S\subseteq D-(X+W)`$. Require
-$`\operatorname{cl}_N(F_i-S)=\operatorname{cl}_N(F_j-S)`$
+$`\mathrm{cl}_N(F_i-S)=\mathrm{cl}_N(F_j-S)`$
 for the following choices.
 
 | Matroid $`N`$ | Pairs $`(i,j)`$ |

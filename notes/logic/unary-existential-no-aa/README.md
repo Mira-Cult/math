@@ -64,9 +64,9 @@ When the slot is occupied by `a`, it can contribute one pair on each side; when 
 Store a unary relation $`R_{\ast}`$ and bit $`p`$, and decode the right-neighbor flag by $`R(x)=(p\land R_{\ast}(x))\lor(\neg p\land\neg R_{\ast}(x))`$. Store and decode the left-hand flag symmetrically. Write $`n=R(x)`$, $`m=R(i)`$, and set
 
 ```math
-E_a(x,i)=\exists y\,(x<y\land y<i\land A_{\mathrm{new}}(y)),
+E_a(x,i)=\exists y\,(x\lt y\land y\lt i\land A_{\mathrm{new}}(y)),
 \qquad
-E_b(x,i)=\exists y\,(x<y\land y<i\land B_{\mathrm{new}}(y)).
+E_b(x,i)=\exists y\,(x\lt y\land y\lt i\land B_{\mathrm{new}}(y)).
 ```
 
 The interval excludes $`i`$, so either version of the input gives the same interval test. Here is the complete right-hand update; for the left-hand update reverse the order and use its own flag and polarity bit.
@@ -89,12 +89,12 @@ For $`d=1,2`$, use the following existential formulas. The distinctness conditio
 \begin{aligned}
 \mathrm{Down}_d(x)
 &=\exists y_1\cdots y_d\,
-  \left[\bigwedge_{h=1}^d(x<y_h\land T(y_h))
-  \land\bigwedge_{h<j} y_h\ne y_j\right],\\
+  \left[\bigwedge_{h=1}^d(x\lt y_h\land T(y_h))
+  \land\bigwedge_{h\lt j} y_h\ne y_j\right],\\
 \mathrm{Up}_d(x)
 &=\exists y_1\cdots y_d\,
-  \left[\bigwedge_{h=1}^d(y_h<x\land\neg T(y_h))
-  \land\bigwedge_{h<j} y_h\ne y_j\right].
+  \left[\bigwedge_{h=1}^d(y_h\lt x\land\neg T(y_h))
+  \land\bigwedge_{h\lt j} y_h\ne y_j\right].
 \end{aligned}
 ```
 

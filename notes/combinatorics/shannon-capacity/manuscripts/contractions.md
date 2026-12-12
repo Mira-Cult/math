@@ -104,7 +104,7 @@ on a linear number of coordinates.
 There is also an exact conclusion for the first test. Suppose a
 theta optimizer is entrywise nonnegative. On its positive diagonal
 support write it as
-$`\operatorname{diag}(a)B\operatorname{diag}(a)`$
+$`\mathrm{diag}(a)B\mathrm{diag}(a)`$
 with $`a>0`$ and $`B`$ of unit diagonal. If
 ```math
        \lambda\sum_{i\in S}a_i^2<1
@@ -140,7 +140,7 @@ bound $`\lambda^n`$ used above.
 
 Restrict an optimizer with positive diagonal support $`V`$
 to this support, since the omitted rows are zero. Factor it as
-$`\operatorname{diag}(a)B\operatorname{diag}(a)`$, with
+$`\mathrm{diag}(a)B\mathrm{diag}(a)`$, with
 $`a>0`$ a unit vector and $`B`$ of unit diagonal. We allow
 either sign off the diagonal. Varying $`a`$ over all real
 unit vectors preserves feasibility, so $`Ba=\lambda a`$ and
@@ -379,7 +379,7 @@ For the truncated test,
 ```math
        \langle Q,N\rangle\le
           \xi\left(\sum_i\sqrt{\ell_i Q_{ii}}\right)^2
-                  \le\xi\left(\sum_i\ell_i\right)\operatorname{Tr} Q .
+                  \le\xi\left(\sum_i\ell_i\right)\mathrm{Tr} Q .
 ```
 Since $`\langle Q,U\rangle\ge0`$, this proves (8).
 
@@ -672,7 +672,7 @@ $`z=\cos(\pi/q)`$ and
 The cosine difference formula gives positive semidefiniteness,
 and the only zeros are the edges. The matrix $`B/q`$ is
 Schrijver feasible of value $`\lambda`$. The correlation
-$`Q=I+\operatorname{Adj}(C_q)/(2z)`$ has Fourier eigenvalues
+$`Q=I+\mathrm{Adj}(C_q)/(2z)`$ has Fourier eigenvalues
 $`1+\cos(2\pi j/q)/z`$ and row sum $`q/\lambda`$. Thus
 $`\lambda Q\succeq J`$ gives the matching theta dual.
 

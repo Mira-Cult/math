@@ -6,7 +6,7 @@ permitted rows. Suppose that in $`Q`$ we can add an auxiliary element
 $`p`$ with support containing $`S`$ at the basis $`A`$. For every column
 $`c\in B`$, require that for some $`D_c\subseteq S`$ of size at most $`q`$,
 ```math
- c\in\operatorname{cl}_Q\big((A-S)+p+D_c\big).               \tag{1}
+ c\in\mathrm{cl}_Q\big((A-S)+p+D_c\big).               \tag{1}
 ```
 Closures involving $`p`$ use the extension. We impose no corresponding
 condition in $`P`$.
@@ -44,7 +44,7 @@ Maintain the following properties, initially with $`R=S`$.
   basis. In particular the set of moved columns is unchanged on
   these alternative paths. All paths use only permitted rows.
 * For each fresh $`c`$ we have
-  $`c\in\operatorname{cl}_Q(C+p+D_c)`$ for some $`D_c\subseteq R`$
+  $`c\in\mathrm{cl}_Q(C+p+D_c)`$ for some $`D_c\subseteq R`$
   of size at most $`q`$.
 
 In the second property every path is from the original pair, with
@@ -64,7 +64,7 @@ than $`p`$ stay unavailable on $`R'`$ in their respective tests, since
 their fundamental circuits in those tests have not changed. We
 need the invariants only if $`R'`$ is nonempty.
 
-**Case 1.** Suppose $`c\in\operatorname{cl}_Q(C+D)`$. Then
+**Case 1.** Suppose $`c\in\mathrm{cl}_Q(C+D)`$. Then
 $`i\in D`$ and $`Q`$ gives the same flat on $`C+D`$ and $`C'`$ by basis
 exchange. The new displacement $`i`$ is therefore unavailable on
 $`R'`$ in $`Q`$, and the support of $`p`$ still contains $`R'`$ in $`Q`$.
@@ -88,12 +88,12 @@ displacement $`i`$ in $`Q`$ therefore contains $`R'`$, by the fundamental
 circuit of $`c`$ before the pivot. Since $`C+D+c`$ is contained
 in $`C'+i`$ we have
 ```math
- p\in\operatorname{cl}_Q(C'+i).
+ p\in\mathrm{cl}_Q(C'+i).
 ```
-Moreover $`i\notin\operatorname{cl}_Q(C')`$ since $`R'`$ is nonempty
+Moreover $`i\notin\mathrm{cl}_Q(C')`$ since $`R'`$ is nonempty
 and $`i`$ has full support there.
 
-If $`p\in\operatorname{cl}_Q(C')`$, use $`i`$ as new reference.
+If $`p\in\mathrm{cl}_Q(C')`$, use $`i`$ as new reference.
 This always applies for $`i\notin D`$, since then $`D\subseteq C'`$.
 The old $`p`$ is unavailable on $`R'`$ in $`Q`$. For each $`z\in R'`$
 in the first support of $`i`$ at $`H'`$ the required $`H'-z+i`$ is
@@ -145,7 +145,7 @@ $`c`$ can replace $`z`$ after $`p`$ replaces $`y`$.
 Apply the preceding step with column $`c`$ at $`\widehat H`$, again
 preferring a partner outside $`\widehat D=D_c-y`$. If $`y\in D_c`$
 then $`|\widehat D|\le q-1`$. If $`y\notin D_c`$ then
-$`c\in\operatorname{cl}_Q(\widehat C+\widehat D)`$, so the first
+$`c\in\mathrm{cl}_Q(\widehat C+\widehat D)`$, so the first
 case applies. Either way this step removes at most $`q`$ rows of
 $`\widehat R`$. Including $`y`$ the entire operation costs at most
 $`q+1`$ rows.
@@ -183,7 +183,7 @@ and dualize. This gives a rank-two matroid $`L`$ in which no element
 of $`S`$ is a loop, since $`S+p`$ was a spanning circuit. The dual
 rank formula gives
 ```math
- c\in\operatorname{cl}_{Q/(A-S)}(p+D)
+ c\in\mathrm{cl}_{Q/(A-S)}(p+D)
  \quad\Longleftrightarrow\quad r_L(S-D)\le1.
 ```
 Indeed $`p+D`$ has rank $`\min(s,1+|D|)`$ before dualizing. Thus

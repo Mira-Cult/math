@@ -133,7 +133,7 @@ the long factors. Use raw chunks of length in $`[B,2B)`$. Permitted
 cuts in a center chunk have the same residue modulo $`\ell`$ and
 equal prefix products in its recognizing monoid. These are precisely
 the one-input requirements with trivial product tests on leaves.
-Use the [alphabet $`\Lambda(T)`$](bounded-separation.md#permitted-expansions-of-the-upper-row)
+Use the [alphabet Λ(T)](bounded-separation.md#permitted-expansions-of-the-upper-row)
 of all length-$`(2h+1)`$ factors of expanded pairs of successive raw
 chunks starting at the center of a member of $`T`$, with these cuts
 and multiplicity. All pairs fit since $`R>4B`$. We have

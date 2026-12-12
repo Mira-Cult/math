@@ -5,9 +5,9 @@ last case of a nontrivial call every column $`c\in V`$ has an assigned
 test $`P`$ or $`Q`$ and, in that test, an inclusion-minimal set $`D_c`$ with
 ```math
  D_c\subseteq S,\qquad |D_c|\le\lambda s,\qquad
- c\in\operatorname{cl}_{N_P}(U+D_c)
+ c\in\mathrm{cl}_{N_P}(U+D_c)
  \quad\text{or respectively}\quad
- c\in\operatorname{cl}_{N_Q}(U+D_c).
+ c\in\mathrm{cl}_{N_Q}(U+D_c).
 ```
 We call this the original assignment. Here $`s=|S|\ge b^{3200}`$,
 $`p\le d`$ and every proper flat of $`L_P|S`$ and $`L_Q|S`$ has at most
@@ -259,9 +259,9 @@ internal arcs in either and
 For each $`c\in C`$ choose one test in which the following inclusion holds,
 where $`Z_P=Y_i+F_Q`$ and $`Z_Q=Y_i+F_P`$ have size at most $`2d+k`$,
 ```math
- c\in\operatorname{cl}_{N_P}(U+(S-R_0)+Z_P)
+ c\in\mathrm{cl}_{N_P}(U+(S-R_0)+Z_P)
  \quad\text{or}\quad
- c\in\operatorname{cl}_{N_Q}(U+(S-R_0)+Z_Q). \tag{2}
+ c\in\mathrm{cl}_{N_Q}(U+(S-R_0)+Z_Q). \tag{2}
 ```
 Both hold if $`c\in Y_i`$. For a current type $`P`$ column, if $`D'_c`$
 misses $`R_0`$ then $`c`$ is a loop of $`N_P^i/(S_i-R_0)`$ by the support
@@ -305,7 +305,7 @@ and has its original exception set meeting $`R'`$. Thus all were given
 the $`Q`$ inclusion in (2). Since they span $`c`$ in $`N_Q/(U+(S-H))`$
 and $`R'\subseteq H`$, we have
 ```math
- c\in\operatorname{cl}_{N_Q}(U+(S-R')+Z_Q).
+ c\in\mathrm{cl}_{N_Q}(U+(S-R')+Z_Q).
 ```
 Put $`c`$ in $`V_Q`$. Treat originally $`Q`$ columns symmetrically. The
 resulting partition of $`V`$ gives

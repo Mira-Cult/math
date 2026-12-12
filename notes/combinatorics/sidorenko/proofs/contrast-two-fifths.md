@@ -125,7 +125,7 @@ $`10\epsilon\sqrt L=10\epsilon^4/\delta`$. This proves (2).
 
 ## The five factors
 
-As in (A2) it suffices to bound $`-\operatorname{tr}Z^5`$.
+As in (A2) it suffices to bound $`-\mathrm{tr}Z^5`$.
 For the terms with at least three rungs in $`D`$, use the path
 estimate (A6)–(A7). That proof uses (1) and
 $`\|T+P\|_{\rm op}\le21/10`$, which holds since
@@ -181,7 +181,7 @@ For the other eleven words every edge has a rung in $`E`$,
 so each product difference costs at most $`5pt^4`$.
 
 To bound the contribution of all the retained $`S`$-products
-from below, subtract from $`\operatorname{tr}S^5`$ the sixteen
+from below, subtract from $`\mathrm{tr}S^5`$ the sixteen
 words with at least three letters $`D`$. Each subtracted word
 has absolute trace at most $`2\sqrt{Cd}(2\epsilon)^4`$.
 Indeed $`\|M_{1_D}S\|_{S_2}\le2\sqrt{Cd}`$ since each row and

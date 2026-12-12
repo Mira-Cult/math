@@ -73,7 +73,7 @@ as $`T b`$. Extend $`K\cap T`$ to a Sylow $`q`$-subgroup $`Q`$ of $`K`$.
 It is also Sylow in $`H`$. Thus
 
 ```math
-H\cap\prod_i\operatorname{pr}_i Q=Q
+H\cap\prod_i\mathrm{pr}_i Q=Q
 ```
 
 by maximality, as the product on the left is a $`q`$-group.

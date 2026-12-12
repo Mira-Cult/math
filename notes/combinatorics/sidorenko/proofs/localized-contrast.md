@@ -46,7 +46,7 @@ On $`L^2(\pi)`$ define the self-adjoint operator $`T`$ with kernel
 $`W(u,v')W(u',v)`$ between $`(u,v)`$ and $`(u',v')`$. Then
 
 ```math
-t(H,W)=\operatorname{tr}T^5,\qquad
+t(H,W)=\mathrm{tr}T^5,\qquad
  \langle 1,T1\rangle=1+x,\qquad T=P+S+T_c ,
 ```
 
@@ -73,7 +73,7 @@ summands use $`U`$ or its adjoint between them.
 We prove
 
 ```math
-\operatorname{tr} T_c^5\ge-141 C^{24/5}\epsilon^{10}.
+\mathrm{tr} T_c^5\ge-141 C^{24/5}\epsilon^{10}.
  \tag{3}
 ```
 
@@ -118,17 +118,17 @@ $`L2^k`$ on the corresponding rectangle gives
 
 These imply (4) since $`C\ge1`$.
 
-Write $`A=|K|^{1/2}`$ and $`J=\operatorname{sgn} K`$, so $`K=AJA`$.
+Write $`A=|K|^{1/2}`$ and $`J=\mathrm{sgn} K`$, so $`K=AJA`$.
 For $`0\le F\le W`$ put $`R_F=A M_F A`$. The operator with kernel
 $`K`$ on the law $`F\,d\mu\,d\nu`$ has fifth trace
-$`\operatorname{tr}(R_F J)^5`$ by cycling factors. We have
+$`\mathrm{tr}(R_F J)^5`$ by cycling factors. We have
 $`0\le R_F\le C|K|`$, hence $`\|R_F\|_{S_4}\le C\epsilon^2`$.
 In addition, with $`G=W1_{D^c}`$,
 
 ```math
 \|R_G\|_{\rm op}^4
  =\|M_{\sqrt G}|K|M_{\sqrt G}\|_{\rm op}^4
- \le C^3\operatorname{tr}(M_{\sqrt G}K^4M_{\sqrt G})
+ \le C^3\mathrm{tr}(M_{\sqrt G}K^4M_{\sqrt G})
  = C^3\int_{D^c}ab\,d\pi .
 ```
 
@@ -146,7 +146,7 @@ $`3 C^{4/5}\epsilon^2`$ by (4), and the other four have $`S_4`$
 norm at most $`C\epsilon^2`$. Thus
 
 ```math
-|\operatorname{tr}T_c^5-\operatorname{tr}B^5|
+|\mathrm{tr}T_c^5-\mathrm{tr}B^5|
  \le 15 C^{24/5}\epsilon^{10}.
  \tag{5}
 ```
@@ -165,8 +165,8 @@ most $`2C`$. Thus, writing $`s=C\epsilon^2`$ and $`z=14C^{-1/5}`$,
 \|B'-B\|_{S_4}\le\|B'-B\|_{S_2}\le2C\pi(D)\le zs .
 ```
 
-It follows that $`\operatorname{tr}B^5\ge-9zs^5`$.
-For $`z\ge1/9`$ use $`|\operatorname{tr}B^5|\le s^5`$.
+It follows that $`\mathrm{tr}B^5\ge-9zs^5`$.
+For $`z\ge1/9`$ use $`|\mathrm{tr}B^5|\le s^5`$.
 Otherwise telescope against $`B'`$, bounding the difference by
 $`5z(1+z)^4s^5\le9zs^5`$. Combining with (5) proves (3).
 
@@ -178,7 +178,7 @@ Whenever $`\|Z\|_{\rm op}\le y`$, the block expansion gives
 
 ```math
 \begin{aligned}
- \operatorname{tr}T^5-y^5-\operatorname{tr} Z^5
+ \mathrm{tr}T^5-y^5-\mathrm{tr} Z^5
  &=5\langle d,(yI+Z)(y^2I+Z^2)d\rangle\\
  &\quad+5\|d\|^2\langle d,(yI+Z)d\rangle\ge0 .
  \end{aligned}

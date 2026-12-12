@@ -8,8 +8,8 @@ $`p\le n`$ let
 L_p(n)=\max\{p^j:j\ge0,\ p^{j+1}\le n\},\qquad
  I_p(n)=
  \begin{cases}
-  1 & n<p^3,\\
-  p & p^3\le n<p^4,\\
+  1 & n\lt p^3,\\
+  p & p^3\le n\lt p^4,\\
   L_p(n) & p^4\le n .
  \end{cases}
 ```
@@ -300,7 +300,7 @@ and changing rows as just described, gives a self-bridge at $`\delta`$
 whose trace contains all pairs realized by that path. Compose these
 bridges, one path per pair of $`\tau_x`$. Every trace is reflexive so the
 resulting self-bridge $`T`$ has trace containing $`\tau_x`$. Put
-$`\nu=\operatorname{pr}_{1,2}T`$. This is a compatible $`\delta`$-saturated
+$`\nu=\mathrm{pr}_{1,2}T`$. This is a compatible $`\delta`$-saturated
 relation strictly larger than $`\delta`$.
 
 For a term matrix with parameters from $`K_x`$ and the two column tuples

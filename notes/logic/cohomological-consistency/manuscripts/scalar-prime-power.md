@@ -95,8 +95,8 @@ $`R_v`$, $`P`$ is a sum of terms
 
 ```math
 p^h\tau(\ell(x))^b G(x),\quad
-    0\le h<v,\quad 1\le b<Q,\qquad
-    w(b)-1+|\operatorname{supp}G|
+    0\le h\lt v,\quad 1\le b\lt Q,\qquad
+    w(b)-1+|\mathrm{supp}G|
                     \le h(p-1)+g_{h+1}(T),                   \tag{4}
 ```
 

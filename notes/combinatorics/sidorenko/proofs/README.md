@@ -47,7 +47,7 @@ These are restrictions on a specified expansion, not an unrestricted lower bound
 - [Weighted square extensions](tilted-square.md). Bounds row-pair quantities under weighted laws and derives operator consequences.
 - [Two laws for extending a square](square-extension.md). Provides two entropy constructions that feed the stronger density exponents.
 - [A global density bound with exponent sixteen](exponent-sixteen.md). Proves $`t(H_0,G)\ge (\mathbb E G)^{16}`$ for nonnegative rectangular kernels under the stated finite-moment hypotheses.
-- [Four entropy constructions with exponent $`110/7`$](exponent-110-over-seven.md). Combines four source laws to obtain a density bound stronger than the preceding exponent-sixteen result.
+- [Four entropy constructions with exponent 110/7](exponent-110-over-seven.md). Combines four source laws to obtain a density bound stronger than the preceding exponent-sixteen result.
 - [Four-cycle comparison for square-free biregular hosts](c4-free-biregular-comparison.md). A trace comparison gives the Sidorenko bound for the specified finite biregular hosts with no four-cycle.
 - [Random unions of Latin-square colors](random-latin-four-cycle.md). Proves a four-cycle comparison uniformly over the Latin-square family in the theorem.
 
@@ -58,16 +58,16 @@ All moment estimates in this section concern mean-one biregular kernels near the
 - [A cubic-moment neighborhood](cubic-moment-local.md). Gives $`t(H_0,W)\ge 1+(5-o(1))x`$ as $`\mathbb E W^3\to1`$, for arbitrary rank and contrast.
 - [Extension to bounded third moment](bounded-cubic-moment.md). Gives the same leading coefficient as $`x\to0`$ under each fixed upper bound on $`\mathbb E W^3`$.
 - [Quantitative cubic estimate](quantitative-cubic.md). Supplies the initial explicit error rate for the local leading-coefficient bound.
-- [Quantitative cubic estimate with exponent $`1/15`$](quantitative-cubic-15.md). Sharpens one quantitative input used by later moment estimates.
-- [The $`M`$-dependent cubic estimate](rootM2.md). Gives a moment-dependent tail estimate used by the subcubic hierarchy.
+- [Quantitative cubic estimate with exponent 1/15](quantitative-cubic-15.md). Sharpens one quantitative input used by later moment estimates.
+- [The M-dependent cubic estimate](rootM2.md). Gives a moment-dependent tail estimate used by the subcubic hierarchy.
 - [A subcubic range from two local normalizations](fourteen.md). Covers each fixed $`0<\delta<1/14`$ under $`\mathbb E W^{3-\delta}\le M_0`$.
 - [Local normalization below a subcubic threshold](subcubic-moment-local.md). Establishes the first arbitrary-rank subcubic-moment range while permitting an infinite third moment.
 - [The one-sixth subcubic range](subcubic-moment-sixth.md). Proves the leading coefficient five for each fixed $`0<\delta<1/6`$.
 - [Exceptional-row control below two elevenths](subcubic-moment-two-elevenths.md). Extends the previous range to $`0<\delta<2/11`$.
-- [A moment bound above $`11/4`$](subcubic-moment-quarter.md). Covers each fixed $`0<\delta<1/4`$ with an explicit error exponent.
-- [A subcubic range including moment $`14/5`$](subcubic-moment-34-167.md). Covers each fixed $`0<\delta<34/167`$.
+- [A moment bound above 11/4](subcubic-moment-quarter.md). Covers each fixed $`0<\delta<1/4`$ with an explicit error exponent.
+- [A subcubic range including moment 14/5](subcubic-moment-34-167.md). Covers each fixed $`0<\delta<34/167`$.
 - [A larger subcubic range](subcubic-moment-31.md). Covers each fixed $`0<\delta<1/31`$ in the corresponding bounded-moment setting.
-- [The strongest moment range above $`41/15`$](subcubic-moment-four-fifteenths.md). Covers each fixed $`0<\delta<4/15`$. Equivalently, after interpolation from mean one, it applies whenever a fixed $`p>41/15`$ moment is bounded.
+- [The strongest moment range above 41/15](subcubic-moment-four-fifteenths.md). Covers each fixed $`0<\delta<4/15`$. Equivalently, after interpolation from mean one, it applies whenever a fixed $`p>41/15`$ moment is bounded.
 - [A bounded ten-thirds-moment estimate](moment-local-ten-thirds.md). Gives a small-four-cycle-excess condition at fixed moment order $`10/3`$ without a rank or contrast hypothesis.
 
 ## Contrast, transitivity and rank-specific results

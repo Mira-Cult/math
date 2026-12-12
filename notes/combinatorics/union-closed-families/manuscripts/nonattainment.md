@@ -155,27 +155,27 @@ over $`i`$.
 Put $`Y=\sum_i w_i X_i`$. By conditioning on $`X_i`$, the frequency in
 brackets in (1) is
 ```math
-p_j-\theta t\operatorname{Cov}(Y,X_j)
+p_j-\theta t\mathrm{Cov}(Y,X_j)
 ```
 for each point $`j`$. To lower all these frequencies simultaneously,
 choose $`w`$ minimizing
 ```math
-\sum_i w_i(a-p_i)+\tfrac12\theta t\operatorname{Var}(Y)
+\sum_i w_i(a-p_i)+\tfrac12\theta t\mathrm{Var}(Y)
 ```
 on the compact probability simplex. Differentiating along the segment
 from a minimizer to its $`j`$-th vertex gives
 ```math
-a-p_j+\theta t\operatorname{Cov}(Y,X_j)
- \ \ge\ a-\mathbb E Y+\theta t\operatorname{Var}(Y)
- \ \ge\ \theta t\operatorname{Var}(Y).
+a-p_j+\theta t\mathrm{Cov}(Y,X_j)
+ \ \ge\ a-\mathbb E Y+\theta t\mathrm{Var}(Y)
+ \ \ge\ \theta t\mathrm{Var}(Y).
 ```
-Thus $`a-c\ge a-\mathbb E Y+\theta t\operatorname{Var}(Y)`$ by (1).
+Thus $`a-c\ge a-\mathbb E Y+\theta t\mathrm{Var}(Y)`$ by (1).
 
 If $`c<1/2`$ and a
 sequence of families containing the empty row has abundances converging
 to $`c`$, fix any $`p`$ strictly between $`c`$ and $`1/2`$. For all sufficiently
 late terms use the minimizing $`w`$ above. The stronger estimate
-$`a-c\ge a-\mathbb E Y+\theta t\operatorname{Var}(Y)`$ forces $`Y`$ to
+$`a-c\ge a-\mathbb E Y+\theta t\mathrm{Var}(Y)`$ forces $`Y`$ to
 converge to $`c`$ in mean square.
 
 

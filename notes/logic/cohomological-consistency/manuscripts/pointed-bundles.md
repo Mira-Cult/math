@@ -63,7 +63,7 @@ $`p^{j+1}`$. On the row the identity
 
 ```math
 Y_j=Q E_j(Q),\qquad
- E_j=\prod_{s<j}(1-W_s^{p-1})
+ E_j=\prod_{s\lt j}(1-W_s^{p-1})
 ```
 
 shows that $`X_j`$ has valuation at least $`a+(p-1)(a-j)`$.

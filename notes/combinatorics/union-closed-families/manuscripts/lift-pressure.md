@@ -160,7 +160,7 @@ $`F`$ we have $`J=I`$ by [the one-input entropy calculation](#finite-powers).
 ```math
 v(s)=\frac q{q+s},\qquad A(s)=1-\frac{G(v(s))}{v(s)},\qquad
  \kappa=\frac{s_0+\epsilon}{A(s_0)}
- \quad\left(0<s_0\le\frac q{2(m-1)}\right).
+ \quad\left(0\lt s_0\le\frac q{2(m-1)}\right).
 ```
 There is a probability vector $`w`$ on the ground such that, with
 $`W=w\cdot X`$,
@@ -306,7 +306,7 @@ to $`U`$ gives $`\mathbb E_U W\ge c`$. For $`d<t<c`$ let $`g(t)`$ be
 the least possible $`1-H(\sigma)/L`$ under $`\mathbb E_\sigma W\le t`$.
 It is attained at the exponential tilt $`\mu_s(x)\propto e^{-s w\cdot x}`$
 with $`\mathbb E_{\mu_s}W=t`$. Indeed the mean decreases from
-$`\mathbb E_U W`$ to $`d`$ with derivative $`-\operatorname{Var}_{\mu_s}W<0`$,
+$`\mathbb E_U W`$ to $`d`$ with derivative $`-\mathrm{Var}_{\mu_s}W<0`$,
 and nonnegative relative entropy gives optimality. Writing
 ```math
 g(t)=\frac{-st-\log\mathbb E_U e^{-sW}}L
@@ -352,7 +352,7 @@ of the joint law from the original independent law. Apply (6) again
 and discard $`J\ge0`$ to obtain (9). In particular taking $`k=1`$ gives,
 for $`b=\mathbb E_U W<1`$,
 ```math
-\operatorname{Var}_U W\le
+\mathrm{Var}_U W\le
  (1-b)\left(b-c+\frac{\kappa}{L}Y(b)\right).
 ```
 
@@ -476,7 +476,7 @@ Near $`c`$ all $`P`$-frequencies are below one half. Apply this bound
 to $`P(\cdot\mid X_i=0)`$ for each $`i`$, with relative entropy at most
 $`Y(a)`$. Multiplying by $`w_i P(X_i=0)`$ and summing gives
 ```math
-\operatorname{Var}_P W
+\mathrm{Var}_P W
  \le(1-\mathbb E_P W)(\mathbb E_P W-c+\epsilon+2Y(a)/H)
  =O_c(\epsilon),
 ```

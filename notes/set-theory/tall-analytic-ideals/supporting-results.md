@@ -27,9 +27,9 @@ Then $`(A_n)`$ is decreasing and belongs to $`U`$. This construction does not re
 
 For each $`n`$, choose $`f(n)>n`$ such that $`Z\setminus[0,f(n))\subseteq A_n`$. Recursively choose cut points
 ```math
-0=t_0<t_1<t_2<\cdots
+0=t_0\lt t_1\lt t_2<\cdots
 \quad\text{with}\quad
-t_{i+2}>\max\{f(n):n<t_{i+1}\}.
+t_{i+2}>\max\{f(n):n\lt t_{i+1}\}.
 ```
 Take the union of the intervals $`[t_i,t_{i+1})`$ with even index, and also the union with odd index. Their intersections with $`Z`$ cover $`Z`$, so one of the two unions is $`\mathcal J`$-positive. Call it $`Y`$. Its nonempty intersections with the selected intervals form a partition into finite blocks.
 
@@ -41,7 +41,7 @@ This proves failure of $`q^+`$ on the positive set $`Y`$. It also gives a colori
 
 **Proof.** Every tall analytic ideal contains a compact hereditary tall family. Grebík and Vidnyánszky prove the closed tall-family extraction in Theorem 0.1 of their paper, and the construction used in the main paper above gives its hereditary compact closure. If $`\mathcal I`$ had a proper $`P^+`$ extension $`\mathcal J`$, the proposition with $`X=\omega`$ would produce a partition of a positive set into finite blocks with no positive selector. This contradicts $`q^+`$. ∎
 
-Every proper $`F_\sigma`$ ideal is $`P^+`$. One proof uses Mazur’s representation of an $`F_\sigma`$ ideal as $`\operatorname{Fin}(\varphi)=\{A:\varphi(A)<\infty\}`$ for a lower semicontinuous submeasure $`\varphi`$. Given decreasing positive sets $`X_n`$, choose a finite $`F_n\subseteq X_n`$ with $`\varphi(F_n)\geq n`$. Then $`F=\bigcup_nF_n`$ is almost contained in each $`X_n`$ and $`\varphi(F)=\infty`$, so $`F`$ is a positive pseudointersection. Hrušák, Meza-Alcántara, Thümmel, and Uzcátegui record this as Lemma 3.3 and use the same submeasure proof.
+Every proper $`F_\sigma`$ ideal is $`P^+`$. One proof uses Mazur’s representation of an $`F_\sigma`$ ideal as $`\mathrm{Fin}(\varphi)=\{A:\varphi(A)<\infty\}`$ for a lower semicontinuous submeasure $`\varphi`$. Given decreasing positive sets $`X_n`$, choose a finite $`F_n\subseteq X_n`$ with $`\varphi(F_n)\geq n`$. Then $`F=\bigcup_nF_n`$ is almost contained in each $`X_n`$ and $`\varphi(F)=\infty`$, so $`F`$ is a positive pseudointersection. Hrušák, Meza-Alcántara, Thümmel, and Uzcátegui record this as Lemma 3.3 and use the same submeasure proof.
 
 It follows that no tall analytic $`q^+`$ ideal has a proper $`F_\sigma`$ extension. In particular, let $`\mathcal I=\bigcap_{n\in\omega}\mathcal I_n`$ be a nonempty countable intersection of tall $`F_\sigma`$ ideals. The intersection is a proper Borel ideal and is tall: recursively thin any infinite set to an infinite subset in $`\mathcal I_n`$ at stage $`n`$, then take an infinite pseudointersection of the resulting decreasing sequence. If $`\mathcal I`$ were Ramsey, it would be $`q^+`$, while any factor $`\mathcal I_0`$ would be a proper $`F_\sigma`$ $`P^+`$ extension. This is impossible. Thus no countable nonempty intersection of tall $`F_\sigma`$ ideals is Ramsey. Pelayo Gómez’s 2026 version records the finite-intersection $`F_\sigma`$ case in Remark 3.2. This extension argument handles the countable intersection case.
 

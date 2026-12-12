@@ -42,7 +42,7 @@ After translating by a solution write $`S`$ for the solution subspace.
 For $`|U|\le d`$ put $`W_U=\prod_{i\in U}V_i`$ and take
 
 ```math
-\Lambda=\prod_U O[W_U],\qquad E=\operatorname{im}
+\Lambda=\prod_U O[W_U],\qquad E=\mathrm{im}
                 (O[S]\longrightarrow\Lambda).
 ```
 
@@ -78,7 +78,7 @@ satisfies
 
 ```math
 y_i\in J_{w_j}+p^j A_{w_j}
-                   \qquad(1\le j<h,\ j\le a_i).                 \tag{2}
+                   \qquad(1\le j\lt h,\ j\le a_i).                 \tag{2}
 ```
 
 Indeed the corresponding coordinate form on $`\Lambda_0`$ extends
@@ -93,7 +93,7 @@ For $`0<a_i<h`$ use (2) to choose $`z_i\in A_{w_{a_i}}`$ with
 $`y_i-p^{a_i} z_i\in J_{w_{a_i}}`$. Take $`z_i=y_i`$ if $`a_i=0`$. Set
 
 ```math
-R=1+\sum_{a_i<h}p^{a_i} z_i v_i,\qquad
+R=1+\sum_{a_i\lt h}p^{a_i} z_i v_i,\qquad
        T=X-R=\sum_i t_i v_i .
 ```
 

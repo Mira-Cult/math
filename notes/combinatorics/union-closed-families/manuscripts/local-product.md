@@ -165,14 +165,14 @@ the sets avoid $`j`$. Their availabilities are independent with
 probabilities at least $`\theta^t`$, and two available ones force $`K_i=0`$.
 Thus
 ```math
-\kappa_i\le t\Pr(\operatorname{Bin}(M-1,\theta^t)\le1).
+\kappa_i\le t\Pr(\mathrm{Bin}(M-1,\theta^t)\le1).
 ```
 It suffices for this upper bound to be at most $`2(1-1/M)`$. In
 particular one may take
 ```math
 M=1+\big\lceil 2\theta^{-t}\ln(2t)\big\rceil .
 ```
-Indeed for $`X\sim\operatorname{Bin}(M-1,\theta^t)`$ we have
+Indeed for $`X\sim\mathrm{Bin}(M-1,\theta^t)`$ we have
 $`\Pr(X\le1)\le2\mathbb E 2^{-X}=2(1-\theta^t/2)^{M-1}\le1/t`$.
 
 To ensure these $`M`$ points it suffices to have some distribution on
@@ -444,7 +444,7 @@ across the eight steps $`f\ne E`$. Their probabilities sum to at most
 X=q^9+9(1-q)q^8,
 ```
 since, given $`A\cup\{i\}\subseteq S`$, the number of active edges
-through $`i`$ stochastically dominates $`\operatorname{Bin}(9,1/4)`$ by
+through $`i`$ stochastically dominates $`\mathrm{Bin}(9,1/4)`$ by
 the disjoint pair tests. If $`A=E\setminus\{i\}`$ all eight sole-edge
 events are impossible, so use zero instead of $`X`$.
 

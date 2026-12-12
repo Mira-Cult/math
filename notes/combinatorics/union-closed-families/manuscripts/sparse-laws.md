@@ -203,11 +203,11 @@ with strict inequality if $`\mathbb E h(x)>0`$ and $`x`$ is nonconstant. The ent
 
 ### Low variance
 
-Write $`V=\operatorname{Var}x`$, $`\rho=V/(qr)`$ and $`e=\mathbb E h(x)`$. First,
+Write $`V=\mathrm{Var}x`$, $`\rho=V/(qr)`$ and $`e=\mathbb E h(x)`$. First,
 ```math
 1-\frac{e}{h(q)}\ \ge\ \frac{\log(q/r)}{(2q-1)h(q)} V\ \ge\ .82\rho. \tag{3}
 ```
-Indeed the Bernoulli divergence $`D(u\|q)`$ is at least $`C(u-q)^2`$ for $`C=\log(q/r)/(2q-1)`$. Their difference has derivative $`\log(u/(1-u))-C(2u-1)`$ and is symmetric about $`1/2`$. On $`(1/2,1)`$ the ratio $`\log(u/(1-u))/(2u-1)`$ increases strictly by the series for $`\operatorname{arctanh}`$. Hence the difference is minimized at $`u=q,r`$, where it vanishes. Average to get the first inequality. For the second use $`h(q)\le r(1+\log(1/r))`$, $`q/(2q-1)\ge1+r`$ and $`(1+r)\log(q/r)\ge\log(1/r)`$, the last by $`-\log q\le r/q`$ and $`\log(1/r)\ge\log100>4.6`$. Now $`4.6/5.6>.82`$.
+Indeed the Bernoulli divergence $`D(u\|q)`$ is at least $`C(u-q)^2`$ for $`C=\log(q/r)/(2q-1)`$. Their difference has derivative $`\log(u/(1-u))-C(2u-1)`$ and is symmetric about $`1/2`$. On $`(1/2,1)`$ the ratio $`\log(u/(1-u))/(2u-1)`$ increases strictly by the series for $`\mathrm{arctanh}`$. Hence the difference is minimized at $`u=q,r`$, where it vanishes. Average to get the first inequality. For the second use $`h(q)\le r(1+\log(1/r))`$, $`q/(2q-1)\ge1+r`$ and $`(1+r)\log(q/r)\ge\log(1/r)`$, the last by $`-\log q\le r/q`$ and $`\log(1/r)\ge\log100>4.6`$. Now $`4.6/5.6>.82`$.
 
 For $`0<\rho\le .21`$, the entropy series about $`1/2`$, with all nonconstant terms of $`\log 2-h(w)`$ even powers of $`w-1/2`$ with positive coefficients, gives
 ```math
@@ -217,7 +217,7 @@ Put $`M=M(x,y)`$ and $`M_0=M(q,q)`$. We have $`\mathbb E(M-M_0)^2\le4V`$ because
 ```math
 \begin{aligned}
  4\mathbb E(MZ-1/2)^2
- &=4\mathbb E M^2\operatorname{Var} Z+4q^{2k-2}\mathbb E(M-M_0)^2\\
+ &=4\mathbb E M^2\mathrm{Var} Z+4q^{2k-2}\mathbb E(M-M_0)^2\\
  &\le q^{-4}\left[\left(1+\frac{\rho r}{q}\right)^{k-1}-1+4\rho q r\right]\\
  &\le \rho(.99)^{-4}\left[\frac{2^{.21}-1}{.21}+.04\right]<.82\rho .
  \end{aligned}

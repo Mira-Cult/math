@@ -149,7 +149,7 @@ Writing $`a=a(A)`$, one always has
 \frac{L_2(A)}{L_1(A)}\ge
  \begin{cases}
  2c(1-a)/(1-c)&0\le a\le c,\\
- \displaystyle\frac{2(2u-1)}{1/c-2(1-u)},\quad u=c/a & c<a<2c,
+ \displaystyle\frac{2(2u-1)}{1/c-2(1-u)},\quad u=c/a & c\lt a<2c,
  \end{cases}                                             \tag{4}
 ```
 when $`L_1(A)>0`$ and $`a<2c`$. The [frequency bound](pair-frequency.md)

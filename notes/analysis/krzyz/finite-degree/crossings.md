@@ -27,7 +27,7 @@ before the last scalar inequality in the proof of (4). Use instead
  \qquad w=e^{-21\lambda/50},\qquad \lambda\ge0.
 ```
 To check this put $`t=(1-w)/(1+w)`$, so
-$`\lambda=(100/21)\operatorname{arctanh}t\ge(100/63)t(3+t^2)`$.
+$`\lambda=(100/21)\mathrm{arctanh}t\ge(100/63)t(3+t^2)`$.
 Define $`R(t)=\sum_{j=0}^4 c_j(1-t)^j(1+t)^{4-j}`$. The polynomial
 ```math
  Q(t)=R(t)^2\big(63^2+100^2t^2(3+t^2)^2\big)-63000^2(1+t)^8

@@ -55,7 +55,7 @@ T=\frac{1}{Ep^2}C.
 The cyclic five-rung formula and the square formula give
 
 ```math
-t(H,W)=\operatorname{tr}T^5,\qquad
+t(H,W)=\mathrm{tr}T^5,\qquad
  t(C_4,W)=\langle\mathbf1,T\mathbf1\rangle_\pi
          =\frac{D}{Ep^2}.
 ```
@@ -63,7 +63,7 @@ t(H,W)=\operatorname{tr}T^5,\qquad
 Thus (1) is equivalent to
 
 ```math
-\operatorname{tr}C^5\ge D^5.
+\mathrm{tr}C^5\ge D^5.
  \tag{3}
 ```
 
@@ -72,7 +72,7 @@ Thus (1) is equivalent to
 Interchange sides so that $`d\ge e`$. If $`e=1`$, the host is a
 disjoint union of row stars. Each block of $`C`$ is the all-ones
 matrix of order $`d`$, so
-$`\operatorname{tr}C^5=(E/d)d^5\ge d^5=D^5`$.
+$`\mathrm{tr}C^5=(E/d)d^5\ge d^5=D^5`$.
 
 Assume $`d\ge e\ge2`$ and put $`k=n_X=E/d`$. Let $`B`$ also denote
 the $`n_X\times n_Y`$ biadjacency matrix, with singular values

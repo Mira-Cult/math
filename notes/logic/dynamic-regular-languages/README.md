@@ -26,7 +26,7 @@ polynomial predicate bound is for this restricted syntax and is not a
 predicate-count improvement over Hesse's unrestricted DynFO construction.
 
 See the [paper (PDF)](paper/paper.pdf) and [editable source](paper/paper.tex).
-The earlier public note on [a direct program for avoiding adjacent $`aa`$](../unary-existential-no-aa/README.md)
+The earlier public note on [a direct program for avoiding adjacent aa](../unary-existential-no-aa/README.md)
 gives a specialized construction. The current note extends the result to all
 regular languages and covers the witness bound, program size, a simultaneous
 write variant, the Lean formalization, and the algebraic conjecture.

@@ -10,7 +10,7 @@ set $`B'\subseteq B`$ of at most $`a`$ columns there is a rank-preserving
 extension of $`Q`$ by auxiliary elements $`U_0`$ with
 ```math
  r_{Q/(A-S_0)}(U_0)\le d,\qquad
- c\in\operatorname{cl}_Q((A-S_0)+U_0+D_c)
+ c\in\mathrm{cl}_Q((A-S_0)+U_0+D_c)
  \quad(c\in B'),
 ```
 where $`D_c\subseteq S_0`$, $`|D_c|\le q`$. The extension and the
@@ -84,7 +84,7 @@ the last property.
 Stop if $`k`$ steps are reached. Until then the pool has at least
 $`m/2`$ rows since the total cost in any run is at most
 ```math
- k+k^2\eta m\le (k+k^2)\eta m<m/2.
+ k+k^2\eta m\le (k+k^2)\eta m\lt m/2.
 ```
 
 ## When all partners are displaced
@@ -135,7 +135,7 @@ $`e`$ at $`H`$ in $`Q`$ contains $`x_j`$ and none of the later choices.
 All columns of $`H`$ and the possible fresh $`e`$ are in $`B_j`$,
 whereas the other labels are rows of $`A`$. Thus
 ```math
- x_j\in\operatorname{cl}_Q\big((A-W)+\{x_1,\ldots,x_{j-1}\}
+ x_j\in\mathrm{cl}_Q\big((A-W)+\{x_1,\ldots,x_{j-1}\}
                                     +B_j\big).
 ```
 Induction gives the assertion.

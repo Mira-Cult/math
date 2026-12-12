@@ -79,7 +79,7 @@ and the specified conditional mark law. Denote this joint law by $`\pi`$.
 Consequently
 
 ```math
-Z_n=\operatorname{tr}T^n,\qquad T=P+B,\qquad
+Z_n=\mathrm{tr}T^n,\qquad T=P+B,\qquad
  B(s,t)=\sum_{\alpha\ne\varnothing}
  z_\alpha(s)z_\alpha(t)m_\alpha(a_s,b_t)m_\alpha(a_t,b_s)
 ```
@@ -107,8 +107,8 @@ $`s_i s_j`$, and vanishes on their orthogonal complement.
 For $`t_i=s_i^4/\tau_\alpha`$ and $`q=\sum_i t_i^2`$,
 
 ```math
-\frac{\operatorname{tr}(F_\alpha)_-^5}{\tau_\alpha^{5/2}}
- =\sum_{i<j}(t_i t_j)^{5/4}
+\frac{\mathrm{tr}(F_\alpha)_-^5}{\tau_\alpha^{5/2}}
+ =\sum_{i\lt j}(t_i t_j)^{5/4}
  \le \tfrac12\sqrt{(1-q)
   \left((\sum_i t_i^{3/2})^2-\sum_i t_i^3\right)}
  \le \tfrac12(1-q)\sqrt q\le\frac1{3\sqrt3}.
@@ -139,8 +139,8 @@ Hölder with exponents $`8/3,8/5`$,
 ```
 
 Since $`T\ge-\Lambda^*F_-\Lambda`$, min–max bounds
-$`\operatorname{tr}T_-^5`$ above by
-$`\operatorname{tr}(\Lambda^*F_-\Lambda)^5`$.
+$`\mathrm{tr}T_-^5`$ above by
+$`\mathrm{tr}(\Lambda^*F_-\Lambda)^5`$.
 In an orthonormal eigenbasis $`e_i`$ of the latter compression before
 taking its fifth power, scalar Jensen gives
 
@@ -154,12 +154,12 @@ Summing, taking the trace cyclically, and applying (3)–(4) gives
 
 ```math
 \begin{aligned}
- \operatorname{tr}T_-^5
+ \mathrm{tr}T_-^5
  &\le \|\Lambda\|_{\rm op}^{8}
-       \operatorname{tr}(F_-^5\Lambda\Lambda^*)\\
+       \mathrm{tr}(F_-^5\Lambda\Lambda^*)\\
  &\le \|\Lambda\|_{\rm op}^{8}
        \sum_\alpha \tau_\alpha^{-3/2}
-       \operatorname{tr}(F_\alpha)_-^5
+       \mathrm{tr}(F_\alpha)_-^5
  \le \frac{(d\tau)^{5/2}}{3\sqrt3}.
  \end{aligned}
 ```

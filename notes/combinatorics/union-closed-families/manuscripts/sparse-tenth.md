@@ -3,7 +3,7 @@
 [Back to the collection overview](../README.md)
 
 
-This extends the [analytic bound for $`r\le1/100`$](sparse-laws.md)
+This extends the [analytic bound for r ≤ 1/100](sparse-laws.md)
 by constructing dependent unions. The [integer verifier](../code/README.md#sparse-entropy-bound)
 covers the finite inequalities. The unrestricted threshold in
 Frankl's union-closed sets conjecture remains open.
@@ -256,7 +256,7 @@ forecasts,
 \begin{aligned}
  A(c+\textstyle\sum_i b_i)\ \ge\ &
  A(c)+\sum_i[A(c+b_i)-A(c)]\\
- &-\sum_{i<j}[A(b_i)+A(b_j)-A(b_i+b_j)].
+ &-\sum_{i\lt j}[A(b_i)+A(b_j)-A(b_i+b_j)].
  \end{aligned}
 ```
 Indeed $`A(a)=a+\sum_{n\ge1}(1-e^{-na})/[n(n+1)]`$ by integration. Apply the
@@ -296,7 +296,7 @@ values it verifies
 \begin{gathered}
 F(s;x_1,x_2,x_3)\ge P_a(x_1,x_2,x_3)
  :=a_0+a_1\sum_i x_i+a_2\sum_i h_i+\\
- a_3\sum_{i<j}x_ix_j+a_4\sum_{i\ne j}x_i h_j+a_5\sum_{i<j}h_i h_j .
+ a_3\sum_{i\lt j}x_ix_j+a_4\sum_{i\ne j}x_i h_j+a_5\sum_{i\lt j}h_i h_j .
 \end{gathered} \tag{8}
 ```
 The forecast grids are justified below. Between consecutive values interpolate
@@ -319,8 +319,8 @@ expressions for $`G`$ and $`\mathbb E P_a`$.
 Since $`d\le d_0`$, this overlaps the preceding range. Write $`\delta_i=x_i-t`$,
 $`D_i=D(x_i\Vert t)`$ and put
 ```math
-P_*=a\sum_i D_i+b\sum_{i<j}\delta_i\delta_j+
- c\sum_{i\ne j}D_i\delta_j+f\sum_{i<j}D_iD_j .
+P_*=a\sum_i D_i+b\sum_{i\lt j}\delta_i\delta_j+
+ c\sum_{i\ne j}D_i\delta_j+f\sum_{i\lt j}D_iD_j .
 ```
 The coefficients depend only on $`l`$.
 
@@ -395,7 +395,7 @@ by the two endpoint checks and the monotonicity of $`L,U`$ there. For $`U`$ this
 that each forecast exceeds $`1/2`$. On the cube,
 ```math
 D_i\ge\frac{\delta_i^2}{2a_*(1-a_*)},\qquad
- \sum_{i<j}\delta_i\delta_j\ge-\tfrac12\sum_i\delta_i^2 .
+ \sum_{i\lt j}\delta_i\delta_j\ge-\tfrac12\sum_i\delta_i^2 .
 ```
 Consequently $`P_*\ge0`$ by the checked inequality $`a+2c(a_*-t)>b a_*(1-a_*)`$. A
 node triple is skipped only if every adjacent box lies in this cube.
@@ -473,7 +473,7 @@ $`.415`$ gives $`J>.65`$ everywhere, since $`J(.415)>.656`$ and $`-.002<J'(.415)
 Also $`J'(.42)>0`$.
 
 The function $`V(u)=\log((2-u)/u)/(1-u)`$ decreases on $`(0,1)`$ by the power series
-for $`\operatorname{arctanh}(1-u)`$. Integrating $`-F_W'(u)=W(1-u)V(u)/C`$ from $`x^2`$
+for $`\mathrm{arctanh}(1-u)`$. Integrating $`-F_W'(u)=W(1-u)V(u)/C`$ from $`x^2`$
 to $`x`$ gives
 ```math
 T(x)\le (W/C)\,x(1-x)(1+x/2)V(x^2).
@@ -525,7 +525,7 @@ Intervals have integer endpoints in units $`2^{-45}`$, rounded outward. Fixed-po
 products use signed 128-bit intermediates with checked endpoint magnitudes below
 $`2^{60}`$. A sum of six such bounds fits signed 64 bits, and the node allowances
 are at most one. Logarithms use powers of two to reduce to $`[1,2]`$, then the
-series $`2\operatorname{arctanh}((x-1)/(x+1))`$ through degree 31, with tail at
+series $`2\mathrm{arctanh}((x-1)/(x+1))`$ through degree 31, with tail at
 most $`2(1/3)^{33}/(33(1-1/9))<2^{-45}`$. For $`\exp(-x)`$ on $`[0,2]`$, halve the
 argument, use the degree-17 series with error at most $`1/18!<2^{-45}`$, then
 square the resulting interval.

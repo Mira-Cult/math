@@ -21,7 +21,7 @@ F_3=123,\qquad F_4=1345,\qquad F_5=243.
 The graph $`H`$ joins a point to each face in whose boundary it occurs. It has twelve vertices and twenty edges. For finite simple graphs, write
 
 ```math
-t(J,G)=\frac{\operatorname{hom}(J,G)}{|V(G)|^{|V(J)|}},\qquad
+t(J,G)=\frac{\mathrm{hom}(J,G)}{|V(G)|^{|V(J)|}},\qquad
 p(G)=t(K_2,G)=\frac{2|E(G)|}{|V(G)|^2},
 ```
 
@@ -86,7 +86,6 @@ The remaining pages give complete proofs of scoped sufficient conditions and obs
 
 The complete theorem statements and proof links are grouped in the [proof collection](proofs/README.md). Computations are exact finite checks, not evidence for a universal inequality. The scripts use the Python standard library only. They do not replace the analytic proofs.
 
-<a id="references-and-reproducibility"></a>
 ## References and reproducibility
 
 The external baseline is Sidorenko's homomorphism-density inequality and its standard graphon formulation. The citations give versioned sources and theorem locators. The [code guide](code/README.md) records commands, input assumptions, expected finite outputs and the limits of each checker. No third-party code is redistributed in this note.
