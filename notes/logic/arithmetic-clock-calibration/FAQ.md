@@ -38,7 +38,9 @@ The external input is a proposed descending stream of numbers. The reader querie
 
 ### Didn't Girard's System F already turn proofs into terminating programs?
 
-Yes. System F already strongly normalizes, and its representable number functions are exactly the provably total number functions of second-order arithmetic. We do not claim that proof extraction or strong normalization is new. Our different theorem selects a member of a fixed family of history trees and proves the converse at the **same source level**, yielding exact suprema and sharp changes of level. A System F or System Fω presentation could in principle be analyzed in this way; normalization or representability alone does not supply those comparisons. See Girard, Lafont and Taylor, [*Proofs and Types*, chapters 14–15](https://paultaylor.eu/stable/Proofs%2BTypes), and Towsner, [*Proofs that Modify Proofs*](https://arxiv.org/abs/2403.17922v1), for a different route via operations on deductions.
+Yes. System F already strongly normalizes, and it represents exactly the provably total numerical functions of second-order arithmetic. See Girard, Lafont and Taylor, [*Proofs & Types*, chapters 14–15](https://paultaylor.eu/stable/Proofs%2BTypes).
+
+The further question is **which arithmetic proves that a given history order is well-founded?** The compiler picks a grade and width before any reply; those two numbers alone determine the clock’s launch state. Each fixed-width grade-one history order has a Z₃ presentation, but the single primitive-recursive history order that lets the first move choose the width has a canonical well-foundedness sentence first provable in Z₄. The upper and lower bounds give that exact threshold. Running the proof interpreter or appealing to strong normalization does not yield it. One could seek the same calibration via System F or Fω; that would require the corresponding comparison theorems.
 
 ### What does BM4 give, and have we proved equality with it?
 

@@ -138,14 +138,26 @@ derivable in $Z_\omega$. Its prefix of blocks $0$ through $m$ has
 a presentation first provable at level $m+4$.
 \end{theorem}
 
-System F already gives strong normalization and a representation
-of the provably total numerical functions of second-order arithmetic
-\cite[Chs.~14--15]{girard}. Our claim is not that proofs can be
-compiled into terminating programs. A reader is compiled together
-with a bound in a fixed family whose transition rules do not inspect
-the derivation. The converse identifies how much well-ordering
-strength that family measures. Normalization and numerical
-representability alone do not give those matching comparisons.
+\paragraph{What normalization does not calibrate.}
+System F already strongly normalizes and represents exactly the provably
+total numerical functions of second-order arithmetic
+\cite[Chs.~14--15]{girard}. Normalization says that the reduction tree
+of a typed term is well-founded. Taking its rank, or encoding its
+evaluator as another program, does not by itself identify which
+arithmetic can prove well-foundedness for a family of such trees.
+
+Here the compiler selects a grade and width before any reply. The
+launch state of the bounding game is determined by those two numbers
+alone. The upper bound embeds the possible query histories in that
+game; the converse gives well-foundedness proofs for the fixed-width
+games at the same arithmetic level. For example, each fixed-width
+grade-one history order has a $Z_3$ presentation. Allow the first move
+to choose the width, and the resulting single primitive-recursive order
+$U_1$ has a canonical well-foundedness sentence first provable in $Z_4$.
+That threshold gives a concrete lower bound on the arithmetic needed,
+not simply a proof that runs terminate. A calibration via System F or
+$F_\omega$ could in principle prove analogous comparisons, but would
+need these additional upper and lower arguments.
 
 Gentzen's $\varepsilon_0$ analysis gives the first-order reference
 point \cite{gentzen}; Goodstein descent is a concrete example
