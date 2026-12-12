@@ -218,18 +218,33 @@ class AtlasTest(unittest.TestCase):
                 self.assertNotIn((q, r), expected)
                 expected[q, r] = w, {"-1":"L", "1":"R"}[d], n, {"-":"-", "PRE":"BEEP"}[event]
             self.assertEqual(len(expected), spec["arms"])
-            states = {q for q, _ in expected}
+            states = {q for q, _ in expected} | {v[2] for v in expected.values()}
+            start = str(spec["start"])
+            event_states = [q for (q, _), v in expected.items() if v[-1] != "-"]
+            order = list(dict.fromkeys([start, *event_states, *sorted(states, key=int)]))
+            display = {q: str(i) for i, q in enumerate(order)}
             inks = sorted({r for _, r in expected} | {v[0] for v in expected.values()}, key=int)
             for is_preview, suffix in [(False, ""), (True, "-preview")]:
                 with self.subTest(machine=spec["id"], preview=is_preview):
                     pic = ET.parse(ROOT/"atlas"/(spec["id"]+suffix+".svg")).getroot()
-                    selected = {"22", "25"} if is_preview else states
+                    shown = order[:1+len(set(event_states) - {start})] if is_preview else order
+                    selected = set(shown)
+                    row_labels = [t.text for t in pic.findall(SVG+"text")
+                                  if t.get("font-size") == "14" and t.get("text-anchor") == "middle"]
+                    self.assertEqual(row_labels, [str(i) for i in range(len(shown))])
+                    column_labels = [t.text for t in pic.findall(SVG+"text")
+                                     if t.get("font-size") == "11" and t.get("class") == "heading"
+                                     and t.get("text-anchor") == "middle"]
+                    self.assertEqual(column_labels, [str(i) for i in range(len(inks))])
                     got, vacant = {}, set()
                     for node in pic.findall(SVG+"g"):
                         if "data-state" in node.attrib:
                             q, r = (node.get("data-state"), node.get("data-read"))
                             self.assertNotIn((q, r), got)
                             got[q, r] = tuple(node.get("data-"+k) for k in ("write", "move", "to", "event"))
+                            w, move, dest, _ = got[q, r]
+                            self.assertEqual([t.text for t in node.findall(SVG+"text")],
+                                             [str(inks.index(w)), move, display[dest]])
                         elif "data-undefined-state" in node.attrib:
                             vacant.add((node.get("data-undefined-state"), node.get("data-undefined-read")))
                     self.assertEqual(got, {k:v for k,v in expected.items() if k[0] in selected})
@@ -237,6 +252,10 @@ class AtlasTest(unittest.TestCase):
                     self.assertEqual([(q,r) for (q,r), v in got.items() if v[-1] != "-"], [("25","6")])
                     texts = {n.text for n in pic.iter(SVG+"text")}
                     self.assertIn("PRE0", texts)
+                    self.assertIn("START 0 · HEAD 0 · All-zero start tape", texts)
+                    self.assertIn("MARKED TRANSITIONS  /  PRE0 at state 1", texts)
+                    self.assertTrue({f"{i}→{q}" for i, q in enumerate(order)} <=
+                                    {token for t in texts if t for token in t.split()})
                     self.assertTrue({f"{i}→{ink}" for i, ink in enumerate(inks)} <= texts)
                     keys = [n for n in pic.findall(SVG+"rect") if n.get("data-symbol-use") == "key"]
                     self.assertEqual([n.get("data-tape-symbol") for n in keys], inks)

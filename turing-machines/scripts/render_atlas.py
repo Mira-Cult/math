@@ -8,6 +8,7 @@ from itertools import islice
 import json
 from pathlib import Path
 import re
+from textwrap import wrap
 
 ROOT = Path(__file__).resolve().parent.parent
 DIRECTORY = ROOT / "atlas"
@@ -183,13 +184,18 @@ def render(spec, machine, preview=False):
     sparse = "inks" in meta
     symbols = meta.get("inks", ("0", "1"))
     palette = dict(zip(symbols, PALETTE))
+    if sparse:
+        # Number the preview's start/marked rows first, so the full atlas
+        # and preview share one consecutive numbering. Do not change raw IDs.
+        states = list(dict.fromkeys([meta["start"], *(q for q, _ in marks), *states]))
+    state_labels = {q: str(i) for i, q in enumerate(states)} if sparse else {}
 
     def ink_label(ink):
         return str(symbols.index(ink)) if sparse else ink
 
     def display_state(state):
         # The diagram uses numbers, but source state IDs remain in the SVG data.
-        return state[1:] if spec["syntax"] == "marked-q" else state
+        return state_labels.get(state, state[1:] if spec["syntax"] == "marked-q" else state)
     # A destination-based observer can be shown by its designated state
     # without displaying its matching arms as separately marked transitions.
     designated = spec.get("highlight_state")
@@ -222,7 +228,11 @@ def render(spec, machine, preview=False):
     if designated is not None:
         keys = [("BEEP", [])]
     table_bottom = top+header+largest*row_h
-    height = table_bottom + 86 + 22*len(keys)
+    state_key = []
+    if sparse:
+        state_key = wrap("   ".join(f"{display_state(q)}→{q}" for q in states),
+                         width=(width-2*pad-99)//7, break_long_words=False)
+    height = table_bottom + 86 + 22*len(keys) + 18*len(state_key)
     title = f"{spec['title']} · {len(states)} states"
     legend = "Event symbols describe the observer, not tape writes."
     initial = "Encoded positive input" if spec["id"] == "collatz12" else "All-zero start tape"
@@ -231,7 +241,7 @@ def render(spec, machine, preview=False):
     if sparse:
         if meta["blank"] != "0":
             initial = f"Blank start tape (display symbol {ink_label(meta['blank'])})"
-        symbol_help = " Tape symbols are numbered consecutively for display; the footer maps them to the literal source IDs. "
+        symbol_help = " States and tape symbols are numbered consecutively for display; the footer maps them to the literal source IDs. "
         legend = "PRE0 is the marked transition. A gray dash is an undefined arm."
     if designated is not None:
         legend = f"Highlighted state {designated} is the beep state. A beep occurs on entry."
@@ -257,8 +267,8 @@ def render(spec, machine, preview=False):
         svg.append(f'<rect data-tape-symbol="{bit}" data-symbol-use="{use}" '
                    f'x="{x-size//2}" y="{y-size//2}" width="{size}" height="{size}" '
                    f'fill="{fill}" stroke="#293747" stroke-width="1.25" '
-                   f'role="img" aria-label="{use.capitalize()} symbol {bit}">'
-                   f'<title>{use.capitalize()} symbol {bit}</title></rect>')
+                   f'role="img" aria-label="{use.capitalize()} symbol {ink_label(bit)}">'
+                   f'<title>{use.capitalize()} symbol {ink_label(bit)}</title></rect>')
 
     def marker(x, y, event, legend=False):
         fill = "none" if event == "BIT0" else MARKS[event]
@@ -331,7 +341,7 @@ def render(spec, machine, preview=False):
                 svg.append('<g '+ ' '.join(f'data-{k}="{v}"' for k,v in attrs.items())+'>')
                 if event != "-":
                     svg.append(f'<rect x="{xx+2}" y="{y+2}" width="{arm_width-4}" height="{row_h-4}" rx="4" fill="{TINT[event]}" stroke="{MARKS[event]}"/>')
-                    svg.append(f'<title>{event}: state {display_state(q)} reads {r}</title>')
+                    svg.append(f'<title>{event}: state {display_state(q)} reads {ink_label(r)}</title>')
                     marker(xx+(6 if sparse else 13), baseline-4, event)
                 tape_symbol(xx+centers[0], baseline-4, w, "write", 12 if sparse else (14 if preview else 11))
                 if sparse:
@@ -362,7 +372,7 @@ def render(spec, machine, preview=False):
         txt(pad+22, y, "PRE0" if sparse and kind == "BEEP" else kind, 12, "heading")
         txt(pad+92, y, details, 12, "muted")
         svg.append('</g>')
-    symbol_y = height-53
+    symbol_y = height-53-18*len(state_key)
     txt(pad, symbol_y+4, "TAPE SYMBOLS", 11, "heading muted")
     if sparse:
         for i, ink in enumerate(symbols):
@@ -374,6 +384,10 @@ def render(spec, machine, preview=False):
         txt(pad+112, symbol_y+4, "0", 12)
         tape_symbol(pad+146, symbol_y, "1", "key", 12)
         txt(pad+158, symbol_y+4, "1", 12)
+    if state_key:
+        txt(pad, symbol_y+22, "STATE IDS", 11, "heading muted")
+        for i, line in enumerate(state_key):
+            txt(pad+103, symbol_y+22+18*i, line, 11)
     txt(pad, height-28, legend, 12, "heading muted")
     txt(pad, height-9, brief, 11, "muted")
     svg.append("</svg>")
