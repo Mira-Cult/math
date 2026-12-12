@@ -21,6 +21,14 @@ and rendering checks at publication checkpoints rather than repeating them after
 every intermediate change. Follow the assigned publication workflow; do not open
 a public PR merely because the skill was discovered.
 
+For an authorized publication PR, locate the checkout by its remote, fetch
+the target branch and work in an isolated checkout. Look for an existing PR
+for the same work first. Publish an initial recoverable commit and open the
+draft PR before dividing the work. Give each contributor its URL, precise
+scope and source revision. One coordinated collection can share a PR and an
+integration owner. Push additive commits, recheck the remote head and leave
+the PR for review unless explicitly asked to merge.
+
 ## Establish scope before rewriting
 
 Read the repository instructions, relevant problem contract, claim records,
@@ -44,6 +52,15 @@ Build a private source-to-public crosswalk: claim, source revision and location,
 public statement/proof location, dependencies, evidence and known gaps. Retain
 the internal originals and review records. Do not publish private discussions,
 credentials or unrelated material simply because it appears nearby.
+
+For a collection, reconcile the requested inventory against that crosswalk
+twice, before drafting and at the final head. Include conventional proofs
+and partial results within scope, even when another result has a much larger
+formal development. Make each entry reachable from the repository index.
+Link earlier accounts in both directions where a new result extends them.
+Where a paper is appropriate, keep its editable source and a checked PDF
+together. Let the note supply orientation, verification and any results
+outside the paper.
 
 ## Choose a mathematical unit, not a historical unit
 
@@ -102,12 +119,30 @@ and reusable source beyond a paper's chosen thesis.
 
 ### Guide readers to the Lean theorems
 
-If a result has a Lean formalization, add a short **What Lean proves** guide
-near the result. For each top-level claim, give its plain mathematical
-statement and link the exact theorem identifier, preferably to the declaration.
-Name the hypotheses, object or input binding, and any important gap between
-the informal result and the checked statement. Link the build procedure
-separately; a passing build is not a statement of the theorem.
+If a result has a Lean formalization, put a **Reader’s guide to the Lean
+formalization** near the result. Highlight the main fully qualified theorem
+in bold and link to its declaration. Translate its quantifiers, hypotheses
+and conclusion into the language of the paper. Walk from the definitions
+through the decisive lemmas to that theorem. Distinguish each checked
+direction, any external hypotheses and any parts proved only on paper.
+
+Check the original question and search for existing statements in Mathlib
+and relevant collections such as Google DeepMind's Formal Conjectures.
+Look at pending changes as well as the default branch. Link the exact
+statement at a pinned revision, identify its status and compare conventions,
+scope and equality cases. Prefer an existing faithful statement. Where useful,
+prove a wrapper or an equivalence and preserve the source license. Never
+import an assumed answer as a premise. If a search finds no match, cite the
+published formulation and explain the local definition. Bound any claim
+about the search by the sources actually checked.
+
+Keep problem-specific code beside the note. Extract a shared library when
+several proofs use the same interface and can share its toolchain. Include
+the toolchain, dependency lockfile and exact build and axiom-check commands.
+Check the public package from clean sources, including any wrappers outside
+the default build. Inspect the printed types and axioms of the advertised
+theorems. Record any extra kernel or independent checks separately and
+identify exactly what they covered.
 
 For an independence result, distinguish truth in the intended model from
 non-derivability in the object theory. In a beeper writeup, lead with (1) Lean
