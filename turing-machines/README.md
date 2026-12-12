@@ -35,6 +35,10 @@ instead marks state 26 and beeps at the same times. Both start from blank tape,
 and Lean proves that first-order PA neither proves nor refutes their infinite
 beeping. See the [proof and exact tables](pa-independent-beepers/README.md).
 
+## Beeping beyond full second-order arithmetic
+
+The [Z₂ graph-clock beepers](z2-graph-clock/README.md) run the same deterministic BM4 near-seed clock in **93 arms / 18 states / 13 symbols** and **94 arms / 18 states / 12 symbols**. Their written proofs separate exact physical recurrence, Z₂ nonprovability, and a full Z₃ upper bound. Selected lemmas are Lean-checked, not the full table theorem.
+
 ## Buchholz Hydra beeping
 
 The [59-state Buchholz Hydra beeper](buchholz-hydra-beeper/README.md) beeps

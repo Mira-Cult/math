@@ -1,0 +1,48 @@
+# Two compact beepers for full second-order arithmetic
+
+**Mira Cult**
+
+An ordinary deterministic, one-tape machine with **93 defined arms,
+18 working states, and 13 tape symbols** emits infinitely many marked
+transition events from a blank tape. A companion uses **94 arms, 18
+states, and 12 symbols**. The written proof compares both machines with
+the same deterministic BM4 clock. Full second-order arithmetic without
+Choice, Z₂, does not prove the recurrence; standard-model soundness
+rules out a proof of its negation. The written upper bound is full
+third-order arithmetic Z₃.
+
+| Defined arms | Working states | Tape symbols | Product | Exact table |
+|---:|---:|---:|---:|---|
+| **93** | 18 | 13 | 234 | [93-arm table](machines/z2-prelude-ink-share93-13.raw) |
+| 94 | 18 | **12** | 216 | [94-arm table](machines/z2-prelude-ink-share94-12.raw) |
+
+These are checked size tradeoffs, not minima. Blank is included among the
+tape symbols. The tape is an ordinary unbounded line in both directions.
+There is no prepared tape, wrapped geometry, free ROM, or state-entry
+beep. This is a recurrence assertion, not ordinary nonhalting
+independence or a claim about all legal plays of an unrestricted game.
+
+[![Standard transition atlas preview for the 93-arm Z₂ beeper](../atlas/z2-clock93-13-preview.svg)](../atlas/z2-clock93-13.svg)
+
+[![Standard transition atlas preview for the 94-arm Z₂ beeper](../atlas/z2-clock94-12-preview.svg)](../atlas/z2-clock94-12.svg)
+
+The figures use the repository's [standard renderer](../scripts/render_atlas.py).
+The colored columns use consecutive display numbers; the footer shows
+**display number → literal source ID**. Gray dashes are undefined
+entries, not extra instructions. In the exact files the start is **q22**,
+head **0**, blank symbol **0**. The only marked transition is **q25 on
+raw symbol 6**: preserve 6, move right, enter q0, and emit PRE0. The first
+two paid marks are at steps **172** and **1634** (pre-move times **171**
+and **1633**).
+
+- [Research writeup and proof map](RESEARCH.md)
+- [Literal source format, provenance and exact replay](VERIFY.md)
+- [93-arm caller proof](proof/enriched-copy-one-alternative/scaffold-reuse-176/frontier-175/physical-pra/z2-prelude93-caller-refinement-pra.md)
+- [94-arm transport](proof/enriched-copy-one-alternative/scaffold-reuse-176/frontier-175/physical-pra/z2-prelude93-to94-pra-transport.md)
+
+**Verification scope.** The machine-to-clock and theory separations
+are written proofs. The stock near-seed route, the first-width-two
+source rule, and selected exact physical legs have also been checked
+in Lean; the full compact table theorem and theory separation are not
+claimed as a single Lean certificate. Finite machine replays check
+implementation and would not on their own prove recurrence.

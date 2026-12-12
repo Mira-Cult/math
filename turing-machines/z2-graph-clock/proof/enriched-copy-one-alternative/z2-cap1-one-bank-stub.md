@@ -1,0 +1,11 @@
+# Constant third-column, single growing bank
+
+Keep the exact fixed-cap1 X/R rewrite and mark at first canonical width two, not during rebuild. The stage finally has the same retained ##X R^H as prior D3,H, so first width two is equivalent to empty via H+2 final moves. The 189-arm chart is unchanged.
+
+Far-parent F_H = ##X R^H #XXR. First rewrite p=0,b=2,m=0 gives ##X R^H #XX #X R^H XX. New last has H Rs, all pointing to its immediate predecessor (column2), whose incidence payload is empty. Each of its next H rewrites takes p=2,b=1, removes exactly one R and copies no donor or R. Two pops then hit width two. Total exactly H+3, elementary. This removes the calibrated lower regardless of how bootstrap phases work.
+
+Near-parent N_H = ##X R^H #XRX. First rewrite p=1,b=1,m=0 yields ##X R^H #XX R^H. From then until width two, column2's payload starts XX: L>2 leaves it untouched, and L=2 either pops (first width-two) or takes p=0, dropping only the last R and copying empty pivot payload. Consequently no forward history segment from N_H visits any original D3,J>0 before width2. H=2 takes 19 actual source steps to width2 versus far 5. Other than disallowing that specific direct calibration, no lower claim.
+
+Near-parent does have a bare-Z3 paper upper. In z2-bm4-211-z3-direct-paper-upper.md §3 start with p<a<b and all H ordinary row relations p→a and a→b. Adjoin one fresh bound c>b, preserve all old rows by initial-segment invariance, and use p,a,b as the exact column labels. The three numeric columns 0^H,1^H,(2,0,…,0) encode N_H; all required edges are present. Apply §4 exact usual least-bound descent, uniformly H. This does not need exact original seed visitation.
+
+On paid scope: keep the existing evaluator, detector, and the two-R bank increment/prologue as-is. The direct constant-writer swap on cold-reuse189 could remove at most nine existing copy/cold keys: 9/29,25/29,1/29,46/2,46/3,1/35,46/0,24/29 plus the old writer exit from q24/0 (if even that header arm is replaced). Paying zero replacements would still not meet ten-arm reduction. This is a bound only for that selected block, not for all implementations. Work on this architecture needs an additional genuine layout change and independent lower; do not promote cheaper unenforced seeds.
