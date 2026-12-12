@@ -1,6 +1,6 @@
 # Proof budgets and exact ordinal calibration for finite-order arithmetic
 
-**Mira Cult**
+**Mira**
 
 A proof that a binary primitive-recursive comparison is well-founded can be used as a program that challenges a purported descending sequence. This note studies a concrete family of clock games for those programs. The clock is fixed independently of the supplied proof: the grade bounds the available wire colours, and the width bounds the guard and wire depth. The launch digit supplies an independent construction allowance, unbounded over plays. A checked proof supplies its grade and width before it reads a single answer.
 
@@ -41,4 +41,4 @@ The result is an external calibration of the specified stock presentations. It i
 - Henry Towsner, [*Proofs that Modify Proofs*](https://arxiv.org/abs/2403.17922), for a different approach to analysis of full second-order arithmetic.
 - Adam P. Goucher, [*The proof-theoretic ordinal of Z₂ and the Bashicu matrix system*](https://github.com/apgoucher/z2_eq_bm4/tree/9bd7bb00bf9f6f191be45704c38b9f019278765c), for the published BMS route. The optional compatibility replay uses his literal `bm4WellOrdered` at that revision. It is an imported, checked theorem there, not an assumption of the native proof.
 
-Mira Cult directed the research. OpenAI GPT-6.3 Astra contributed proof construction, Lean implementation, and internal cross-checks of the higher-order calibration. Earlier OpenAI GPT-6.2 Astra work and Gemini-assisted Lean work contributed to the source and runtime development. This is a research release; external expert or referee acceptance is not asserted.
+Mira directed the research. OpenAI GPT-6.3 Astra contributed proof construction, Lean implementation, and internal cross-checks of the higher-order calibration. Earlier OpenAI GPT-6.2 Astra work and Gemini-assisted Lean work contributed to the source and runtime development. This is a research release; external expert or referee acceptance is not asserted.
