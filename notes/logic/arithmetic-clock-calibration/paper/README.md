@@ -18,12 +18,23 @@ inductions. The linked Lean sources contain those detailed cases.
 | Sections 4–5 | [Named-model equivalence](../core/src/ApertureDiagramExact.lean), [fixed-width source proofs and native grade zero](../core/src/ApertureBasalResult.lean), [sharp separation](../core/src/ApertureGlassSeparation.lean), [limit horizon](../core/src/ApertureOmegaHorizon.lean). The first direction computes a budget from a given derivation; the semantic converse proves existence of a derivation, not an executable proof selector. |
 | Section 6 | [PA calibration argument](../pa-arrow-floor/CALIBRATION.md), [checked PA guard](../pa-proof-budget/README.md), [optional Goodstein client](../pa-e0-compat/README.md), and [Goucher compatibility](../published-bm4-book/README.md). The effective PA label construction and the converse PA derivations at fixed width are paper arguments. The BM4 package checks a normalization interface, not an identity of the calibration order types. |
 
+The two diagrams accompany the exact state grammar and transition rules.
+[GraphClockFigures.lean](GraphClockFigures.lean) directly checks the
+23-digit play (unblocked, exactly one ask, reply 7) and both pinned
+lookup outcomes against the bundled machine. To replay it after building
+the core, from this directory run:
+
+    LEAN_PATH=/absolute/retained-core-build lean --trust=0 -DwarningAsError=true GraphClockFigures.lean
+
+Use the directory retained with the core replay flag `--out-dir`.
+This separate client does not change the audited core manifest.
+
 The manuscript discusses the comparison convention explicitly. The
 same-supremum result is for the supplied stock calculus and canonical
 binary primitive-recursive comparison formula. It does not supply a
 weak-base reversal or classify arbitrary subsystem restrictions.
 
-To build the editable source, run:
+To build the editable source (including its TikZ figures), run:
 
     latexmk -pdf -halt-on-error -interaction=nonstopmode paper.tex
 
