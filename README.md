@@ -4,6 +4,9 @@ An index of results and proof drafts publicly released in this repository.
 Each entry states its scope and verification status; publication does not
 by itself imply formal verification or external referee acceptance.
 
+[Licensing and attribution](LICENSE.md): MIT for original Lean source and
+CC BY 4.0 for original writing and figures, with third-party notices retained.
+
 ## Analysis, set theory and geometry
 
 - **[Krzyż’s conjecture: the sharp 2/e bound](notes/analysis/krzyz/README.md)**. If a holomorphic function on the unit disk is zero-free and bounded in modulus by 1, every nonconstant Taylor coefficient has modulus at most 2/e. The Lean proof gives the sharp bound in every order and classifies all equality cases. [Paper (PDF)](notes/analysis/krzyz/paper/paper.pdf) · [Lean guide](notes/analysis/krzyz/README.md#readers-guide-to-the-lean-formalization)

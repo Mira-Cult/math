@@ -1,5 +1,8 @@
 # Shared Lean libraries
 
+Original Lean code is [MIT-licensed](../LICENSES/MIT.txt). Third-party
+notices and dependencies keep their own terms; see [the scope](../LICENSE.md).
+
 The [Buchholz Hydra beeper](../turing-machines/buchholz-hydra-beeper/README.md)
 is the first consumer of this shared library layout. The machine sources and its
 proof entry point live in its own package, not in these libraries.

@@ -40,6 +40,9 @@ There are three useful ways to read the conclusion.
   The [adapter](benchmark/KrzyzConjecture.lean) proves its exact theorem
   header under Lean 4.35.0. See the [source comparison](../README.md#readers-guide-to-the-lean-formalization)
   and the [Apache license](benchmark/LICENSE) for the adapted header.
+  For a separate [MIT-licensed usage example](examples/Reuse.lean) that does
+  not import the adapter, run `lake env lean --trust=0 -R examples examples/Reuse.lean`
+  after the main build.
 
 ## How the proof fits together
 

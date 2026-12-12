@@ -12,8 +12,9 @@ The complete earlier Collatz attribution text is retained in the
 [family attribution](collatz/ATTRIBUTION.md). New machine families carry their
 own provenance and attribution inside their package.
 
-## License choice
+## Licenses
 
-No repository-wide license has been selected. Public availability is not
-an additional license grant. A root license choice remains with the
-repository owner; no third-party source is relicensed by this notice.
+See the [public repository license policy](../LICENSE.md). Original Lean
+source is MIT, and original writing and figures are CC BY 4.0. Machine
+tables and other code are not covered by these defaults. Third-party
+materials keep their existing terms and credits.
