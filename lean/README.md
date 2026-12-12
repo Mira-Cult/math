@@ -16,3 +16,12 @@ repository root, `sh turing-machines/buchholz-hydra-beeper/lean/build.sh`
 builds the full dependency closure, checks the literal machines, and audits
 the endpoint theorems' axioms. To reuse a library, use its directory as a
 local Lake dependency; do not copy its modules into a problem package.
+
+## Problem-specific Lean 4.35.0 projects
+
+Each project pins Mathlib locally. Run its build and audit commands from its own directory.
+
+- [Krzyż’s coefficient conjecture](../notes/analysis/krzyz/lean/README.md)
+- [ℤ-Ramsey ultrafilters](../notes/set-theory/z-ramsey-ultrafilters/lean/README.md)
+- [Tall analytic ideals](../notes/set-theory/tall-analytic-ideals/lean/README.md)
+- [Dynamic regular languages](../notes/logic/dynamic-regular-languages/lean/README.md)

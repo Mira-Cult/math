@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+\setlist{nosep,leftmargin=2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\Pos}{\mathcal I^{+}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Baire}{\omega^\omega}
+\newcommand{\Cantor}{2^\omega}
+\newcommand{\smallset}{\mathcal I}
+\newcommand{\substar}{\subseteq^{*}}
+
+\title{No Tall Analytic Ideal Has the Positive Ramsey Property}
+\author{Mira}
+\date{12 December 2026}
+
+\hypersetup{pdftitle={No tall analytic ideal has the positive Ramsey property},pdfauthor={Mira}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove in ZFC that no proper tall analytic ideal on $\omega$ has the hereditary positive Ramsey property. Thus every proper tall analytic ideal $\mathcal I$ admits an $\mathcal I$-positive set $X$ and a two-coloring of $[X]^2$ with no $\mathcal I$-positive homogeneous subset. In particular, no tall Borel ideal has this property. Analyticity gives a continuous space of witnesses for the small sets. From this presentation we build ultrafilter towers whose levelwise small unions remain small, then use category arguments to construct a finitely branching system in which every infinite path has small output. The Ramsey property would produce a positive path, giving a contradiction. The proof assumes no regularity hypothesis on the coideal.
+\end{abstract}
+
+\section{The question and the result}
+
+An ideal $\mathcal I$ on $\omega$ is a family of subsets of $\omega$ closed under subsets and finite unions. Throughout, ideals are proper and contain every finite set. We identify $\Pow(\omega)$ with Cantor space $\Cantor$ by characteristic functions. An ideal is \emph{tall} if every infinite $A\subseteq\omega$ has an infinite subset in $\mathcal I$. Write
+\[
+\mathcal I^{+}=\Pow(\omega)\setminus\mathcal I.
+\]
+The positive Ramsey property is
+\[
+\mathcal I^{+}\longrightarrow(\mathcal I^{+})^{2}_{2}.
+\]
+By definition, this means that for every $X\in\mathcal I^{+}$ and every coloring $c:[X]^2\to\{0,1\}$, there is a set $Y\subseteq X$ with $Y\in\mathcal I^{+}$ such that $c$ is constant on $[Y]^2$. The quantifier over all positive $X$ is part of the property. The ordinary Ramsey property, which asks only for $X=\omega$, is weaker.
+
+Hru\v{s}\'ak, Meza-Alc\'antara, Th\"ummel, and Uzc\'ategui asked whether there is a tall Borel ideal with this positive Ramsey property in Question 6.1 of \cite{HMTU}. Pelayo G\'omez restated the question in Definition 1.1 and Question 1.2 of \cite{Pelayo}. At that time the established boundary included the nonexistence of tall $F_\sigma$ Ramsey ideals and tall analytic $P$-ideals, together with a tall coanalytic Ramsey ideal in ZFC. The latter example is given in Theorem 4.8 of \cite{HMTU}, and Remark 4.9 there asks whether it can be Borel. The theorem below excludes the entire analytic class. It therefore answers the Borel question and places the known coanalytic example strictly beyond this analytic obstruction.
+
+\begin{theorem}\label{thm:main}
+Let $\mathcal I$ be a proper tall analytic ideal on $\omega$ containing $\Fin$. Then $\mathcal I$ does not have the positive Ramsey property. Equivalently, there are $X\in\mathcal I^{+}$ and a coloring $c:[X]^2\to\{0,1\}$ such that every $c$-homogeneous $Y\subseteq X$ belongs to $\mathcal I$.
+\end{theorem}
+
+The proof is by contradiction. We assume the positive Ramsey property and build a tree of finite histories. Each infinite path in this tree has an output in $\mathcal I$. A second construction, using the Ramsey property twice, produces a path whose output is positive.
+
+The descriptive hypothesis is used through a closed witness representation. Choose a closed set
+\[
+W\subseteq\Cantor\times\Baire
+\quad\text{such that}\quad
+\mathcal I=\{Z\subseteq\omega:\exists y\in\Baire\ (Z,y)\in W\}.
+\]
+Such a representation exists for every analytic subset of Cantor space. The proof will use only this representation, tallness, and the ideal laws.
+
+\section{A compact hereditary tall family}
+
+We first extract a compact family inside the ideal. This is the closed tall family construction used in Greb\'ik and Vidny\'anszky's proof of Theorem 0.1 in \cite{GV}; we include the details needed here.
+
+\begin{lemma}\label{lem:compact}
+There is a compact hereditary tall family $\mathcal K\subseteq\mathcal I$. Here hereditary means closed under taking subsets.
+\end{lemma}
+
+\begin{proof}
+For every $(Z,y)\in W$ with $Z$ infinite, choose an infinite subset $B\subseteq Z$ whose increasing enumeration $b:\omega\to\omega$ satisfies $b(n)\geq y(n)$ for every $n$. This is possible by choosing $b(n)$ successively above the previous term and above $y(n)$. Let $\mathcal B$ be the family of all sets obtained this way. It is tall: if $A$ is infinite, tallness of $\mathcal I$ gives an infinite $Z\subseteq A$ in $\mathcal I$, and a witness $y$ with $(Z,y)\in W$. The construction gives $B\in\mathcal B$ with $B\subseteq A$. Also $\mathcal B\subseteq\mathcal I$ by heredity of the ideal.
+
+Let $K_0$ be the closure of $\mathcal B$ in $\Cantor$. We claim $K_0\subseteq\mathcal I$. Suppose $B_i\in\mathcal B$ converges to $B\in K_0$. If $B$ is finite, then $B\in\mathcal I$. If $B$ is infinite, let $b$ be its increasing enumeration. For each $n$, the $n$th elements of $B_i$ eventually equal $b(n)$. Choose witnesses $(Z_i,y_i)\in W$ used to construct $B_i$. Then $y_i(n)\leq b(n)$ eventually for each $n$. A diagonal subsequence makes every coordinate of $y_i$ eventually constant, so $y_i$ converges in $\Baire$. Compactness of $\Cantor$ gives a further subsequence on which $Z_i$ converges to some $Z$. Closedness of $W$ gives $(Z,y)\in W$ for the limit witness $y$. Since $B_i\subseteq Z_i$ and inclusion is closed in $\Cantor\times\Cantor$, we have $B\subseteq Z$. Thus $B\in\mathcal I$.
+
+Now take the hereditary closure
+\[
+\mathcal K=\{C\subseteq\omega:\exists B\in K_0,\ C\subseteq B\}.
+\]
+The relation $C\subseteq B$ is closed, so $\mathcal K$ is a compact projection of a closed subset of the compact space $K_0\times\Cantor$. It is hereditary and is contained in $\mathcal I$. It remains tall because it contains $\mathcal B$.
+\end{proof}
+
+\section{Ultrafilter towers and small unions}
+
+For a free ultrafilter $U$ disjoint from $\mathcal I$, we will find a decreasing sequence of $U$-large sets that controls countable unions.
+
+\begin{lemma}\label{lem:tower}
+Assume that $\mathcal I$ has the positive Ramsey property. Let $U$ be an ultrafilter on $\omega$ such that $U\cap\mathcal I=\varnothing$, and let $R\in U$. There is a decreasing sequence $(A_\ell)_{\ell\in\omega}$ in $U$ with
+\[
+A_\ell\subseteq R\setminus[0,\ell)
+\]
+such that whenever $B_\ell\in\mathcal I$ and $B_\ell\subseteq A_\ell$ for every $\ell$, then $\bigcup_\ell B_\ell\in\mathcal I$.
+\end{lemma}
+
+\begin{proof}
+Use $\mathcal K$ from Lemma \ref{lem:compact}. Consider the tree $S_0$ of finite increasing sequences whose ranges belong to $\mathcal K$, including the empty sequence. For a node $s$, let
+\[
+D_s=\{m>\max(s):s\cup\{m\}\text{ is a node}\},
+\]
+where $\max(\varnothing)=-1$. We thin $S_0$ transfinitely. Given $S_\alpha$, let $S_{\alpha+1}$ consist of nodes whose set of immediate successors in $S_\alpha$ belongs to $U$. At a limit stage take intersections. Since the tree is countable, this process stabilizes at a countable stage.
+
+The root survives. Otherwise each removed node has a rank, the stage at which it was removed. For a node of rank $\alpha$, $U$-many successors are either outside $\mathcal K$ or have smaller rank. Recursively choose an increasing sequence $(b_i)$ so that each new term satisfies the successor requirements for every removed node supported by the previously chosen terms. At each stage there are only finitely many such nodes, so the required intersection belongs to $U$. Tallness of $\mathcal K$ gives an infinite subset of $\{b_i:i\in\omega\}$ in $\mathcal K$. All of its finite initial segments belong to $\mathcal K$ by heredity. Their ranks would strictly decrease along the branch, an impossibility. Thus the root remains.
+
+Keep only the nodes reachable from the root in the stabilized tree, obtaining a tree $T$ with $D_s\in U$ for each $s\in T$. Every infinite branch belongs to $\mathcal K$: its finite initial segments belong to the closed family $\mathcal K$, and they converge in $\Cantor$ to the branch.
+
+Define
+\[
+A_\ell=(R\setminus[0,\ell))\cap
+\bigcap\{D_s:s\in T,\ s\subseteq[0,\ell]\}.
+\]
+The intersection is finite because there are only finitely many subsets of $[0,\ell]$. Hence $A_\ell\in U$, and the sequence is decreasing.
+
+Suppose $Z$ is a positive pseudointersection of $(A_\ell)$, so $Z\subseteq^* A_\ell$ for every $\ell$. Remove its finitely many points outside $D_\varnothing$. For each $p\in Z$, choose $f(p)>p$ such that every $q\in Z$ above $f(p)$ belongs to $A_p$. Color $\{p,q\}$, for $p<q$ in $Z$, according to whether $q>f(p)$. A positive homogeneous set cannot have the other color, since above a fixed $p$ there are only finitely many $q\leq f(p)$. A homogeneous set of the first color starts in $D_\varnothing$ and, after a finite initial segment $s$ ending at $p$, has its next point in $A_p\subseteq D_s$. It is an infinite branch of $T$, so it belongs to $\mathcal K\subseteq\mathcal I$, contradicting positivity. Thus every positive pseudointersection of $(A_\ell)$ is impossible.
+
+Finally, suppose $B_\ell\in\mathcal I$, $B_\ell\subseteq A_\ell$, and $B=\bigcup_\ell B_\ell$ is positive. Make the pieces disjoint by setting
+\[
+C_\ell=B_\ell\setminus\bigcup_{h<\ell}B_h.
+\]
+They still belong to $\mathcal I$ and partition $B$. Color pairs from $B$ according to whether their points lie in the same $C_\ell$. The positive Ramsey property gives a positive homogeneous set $H$. It cannot be contained in one finite cell, so it meets each cell at most once. For a fixed $\ell$, all pieces $B_h$ with $h\geq\ell$ lie in $A_\ell$, because the sequence is decreasing. The selector $H$ has at most one point in each of the finitely many earlier cells. Thus $H\subseteq^*A_\ell$ for every $\ell$, which contradicts the preceding paragraph.
+\end{proof}
+
+The construction of the tree and the sequence $(A_\ell)$ uses only compactness, heredity, and tallness of $\mathcal K$. The positive Ramsey property is used only in the final paragraph to prove the countable-small-union clause. The tree construction will also be used in a later corollary without assuming the Ramsey property.
+
+\section{Two category facts}
+
+For a finite sequence $s\in\omega^{<\omega}$, define
+\[
+L_s=\{X\subseteq\omega:\exists (Z,y)\in W,\ X\subseteq Z
+\text{ and }s\text{ is an initial segment of }y\}.
+\]
+Then $L_\varnothing=\mathcal I$, each $L_s$ is hereditary, and
+\[
+L_s=\bigcup_{d\in\omega}L_{s^\frown d}.
+\]
+The following facts turn this witness representation into a transition in the construction.
+
+\begin{fact}\label{fact:baire}
+Let $M$ be a metric space and $g:M\to\Cantor$ continuous. For every finite sequence $s$, the inverse image $g^{-1}(L_s)$ has the Baire property.
+\end{fact}
+
+\begin{proof}
+Put $E_t=g^{-1}(L_t)$. We recall a useful category observation that remains valid when $M$ is nonseparable. If a set is meager in each member of a pairwise disjoint family of nonempty open sets with dense union, then it is meager in the whole space. Indeed, on each member cover it by countably many relatively nowhere dense sets and take the union of the $n$th pieces over the family. Each such union is nowhere dense, and the complement of the open union is nowhere dense.
+
+For any set $E$ that is nonmeager on an open set, there is a nonempty open subregion on which $E$ is nonmeager in every nonempty open subset. To see this, take a maximal disjoint family of nonempty open sets on which $E$ is meager. If their union were dense in the given open set, the category observation would make $E$ meager there. An open set outside the closure of their union has the required property.
+
+Suppose $E_s$ is nonmeager on an open region. Pass to a subregion $V$ where it is everywhere nonmeager. The region $V$ is Baire, since an open subset meager in itself would make $E_s$ meager there. In any nonempty open subset of a region tagged by a prefix $t$, the countable union $E_t=\bigcup_d E_{t^\frown d}$ implies that some child $E_{t^\frown d}$ is nonmeager there. Refine to a smaller open region on which that child is everywhere nonmeager. Maximal disjoint families of these tagged regions give, at each level, a dense open union of pairwise disjoint regions. Choose $x$ in the intersection of these dense open unions. It determines nested prefixes $t_n$ extending $s$, with $|t_n|=|s|+n$, and $x\in\overline{E_{t_n}}$ for every $n$.
+
+Choose $x_n\in E_{t_n}$ with $x_n\to x$. For each $n$, a witness $(Z_n,y_n)\in W$ satisfies $g(x_n)\subseteq Z_n$ and $y_n$ extends $t_n$. The witnesses $y_n$ converge to the infinite sequence given by the nested prefixes. By compactness of $\Cantor$, pass to a subsequence on which $Z_n$ converges to $Z$. Continuity of $g$, closedness of $W$, and closedness of the inclusion relation give $(Z,y)\in W$ and $g(x)\subseteq Z$. Hence $x\in E_s$. This proves that $E_s$ is comeager on $V$.
+
+Every nonempty open set therefore contains a nonempty open subset on which $E_s$ is meager or comeager. Take a maximal disjoint family of such subsets. Its union is dense. On the regions where $E_s$ is comeager, it agrees with their union modulo a meager set, and the category observation handles the regions where it is meager. Thus $E_s$ differs from an open set by a meager set.
+\end{proof}
+
+\begin{fact}\label{fact:sections}
+Let $X=\prod_{\ell\in\omega}X_\ell$, where each $X_\ell$ is a discrete partially ordered set with a least element, and give $X$ the product topology and coordinatewise order. Let $Y$ be a nonempty Baire space. Suppose $P\subseteq X\times Y$ has the Baire property, is downward closed in its $X$ coordinate, and
+\[
+P_y=\{x\in X:(x,y)\in P\}
+\quad\text{is comeager in }X\quad\text{for every }y\in Y.
+\]
+Then $P$ is comeager in $X\times Y$. A finite product is included by adding singleton factors. Every prefix cylinder in $X$ is itself a product of discrete factors, with fixed coordinates replaced by singletons.
+\end{fact}
+
+\begin{proof}
+Assume toward a contradiction that $Q=(X\times Y)\setminus P$ is nonmeager. Since $P$ has the Baire property, there are a nonempty basic cylinder $[p]$ in $X$ and a nonempty open set $V\subseteq Y$ such that $Q$ is comeager in $[p]\times V$. Choose dense open sets $G_n$ in this rectangle with $\bigcap_nG_n\subseteq Q$.
+
+For each finite history $h$ of natural numbers, recursively make a pairwise disjoint family of nonempty open subsets of $V$ with dense union, tagging each member $W'$ by a finite prefix $b$ extending $p$. At history $\varnothing$ take $V$ tagged by $p$. If a region at a history of length $n$ is tagged by $b$, refine it to regions at the history obtained by appending $k$ so that each new tag first extends $b$ by $k$ least elements and then extends farther, and
+\[
+[b']\times W''\subseteq G_n.
+\]
+The union of the new regions is dense in the old region. Indeed, in any nonempty open subregion, first prescribe the $k$ least values after $b$, then use density and openness of $G_n$ to find a rectangle. A maximal disjoint family of such rectangles has dense union.
+
+There are countably many finite histories. The Baire theorem gives $y\in V$ in the dense open union at every history. Disjointness determines a unique tag $b_h$ at each history, and tags extend one another along histories.
+
+For this $y$, each $P_y$ is comeager. Choose dense open sets $H_n$ in $[p]$ with $\bigcap_n H_n\subseteq P_y$. We build upper and lower prefixes $a,b$ with $b\leq a$ coordinatewise while keeping their lengths equal. At stage $n$, extend the upper prefix to a cylinder contained in $H_n$. Choose $k$ large enough that the first $k$ new entries after the lower prefix cover every remaining coordinate of this upper prefix. Follow the tag at the corresponding child history. The new lower tag extends the old one by those least entries and then by further entries. Extend the upper prefix through the same length, using the lower entries after the upper prefix ends. The coordinatewise inequality is preserved, and their common length increases. Fusion gives streams $x,z\in X$ with $z\leq x$, $x\in\bigcap_nH_n\subseteq P_y$, and $(z,y)\in G_n$ for every $n$. Thus $(z,y)\in Q$. Downward closure gives $(z,y)\in P$, a contradiction.
+\end{proof}
+
+\section{A tree whose paths are small}
+
+A \emph{row over} a tower $(A_\ell)$ is a sequence $x=(x_\ell)$ such that $x_\ell\in\mathcal I$ and $x_\ell\subseteq A_\ell$. Its union is
+\[
+u(x)=\bigcup_{\ell}x_\ell.
+\]
+Lemma \ref{lem:tower} implies $u(x)\in\mathcal I$. The row space
+\[
+\mathcal P(A)=\prod_{\ell\in\omega}\{B\subseteq A_\ell:B\in\mathcal I\}
+\]
+has discrete factors ordered by inclusion. Countable products of discrete spaces are completely metrizable in the first-disagreement metric, even when the factors are uncountable. Their cylinders are clopen and Baire. We view a cylinder as a product with its fixed coordinates replaced by singleton factors, so Fact \ref{fact:sections} applies with the induced coordinatewise order. A cylinder fixes finitely many entries. The union map to $\Cantor$ is continuous: since $A_\ell\subseteq\omega\setminus[0,\ell)$, membership of $m$ in the union is determined by the finitely many entries with $\ell\leq m$. The use of countable rows resembles the product method for ideal limit points in Section 4 of Kwela \cite{Kwela}. No result from that paper is used.
+
+We construct states $(D,R,s,C)$. Here $D$ is a finite set of outputs, $R$ is a reservoir above $D$, $s$ is a witness prefix of length $|D|$, and $C$ is a nonempty cylinder in a finite product of row spaces. Write $u(x)$ for the union of the entries in all rows at $x$. The invariant is
+\begin{equation}\label{eq:invariant}
+\{x\in C:D\cup F\cup u(x)\in L_s\}
+\text{ is comeager in }C
+\quad\text{for every }F\in\mathcal I,\ F\subseteq R.
+\end{equation}
+The root state has $D=s=\varnothing$, $R=\omega$, and no rows. Its cylinder is a singleton and the invariant holds because $L_\varnothing=\mathcal I$.
+
+\begin{lemma}\label{lem:transition}
+Assume the positive Ramsey property. From every state satisfying \eqref{eq:invariant}, there is a finite family of offered updates whose reservoirs cover $R$ modulo $\mathcal I$. Each offered reservoir $A$ is a subset of $R$, is positive, and for every $a\in A$ gives a next state with output set $D\cup\{a\}$ and reservoir $A\cap(a,\infty)$ satisfying the invariant.
+\end{lemma}
+
+\begin{proof}
+Fix an ultrafilter $U$ with $R\in U$ and $U\cap\mathcal I=\varnothing$. Apply Lemma \ref{lem:tower} to obtain a tower $(A_\ell)$ inside $R$. Add a new row over this tower. For every row $y$, its union $u(y)$ belongs to $\mathcal I$ and is contained in $R$. Therefore the invariant at $F=u(y)$ says that the section in the old row variable is comeager in $C$ for the relation
+\[
+P=\{(x,y):D\cup u(x)\cup u(y)\in L_s\}.
+\]
+This relation has the Baire property by Fact \ref{fact:baire}, since the union map is continuous. It is downward closed in the old row variable because $L_s$ is hereditary. Fact \ref{fact:sections} shows that $P$ is comeager in the product.
+
+Since $L_s=\bigcup_d L_{s^\frown d}$, one child relation is nonmeager. It has the Baire property by Fact \ref{fact:baire}, so it is comeager on some nonempty subcylinder $C'$. Choose a coordinate $r$ of the new row not fixed by $C'$. Omit that coordinate from the row and retain the rest of the cylinder. Use $A_r$ as the offered reservoir. For any proposed output $a\in A_r$ and any small $F\subseteq A_r\cap(a,\infty)$, fix the omitted coordinate to $\{a\}\cup F$. This is a small subset of $A_r$, so the corresponding open slice of $C'$ is nonempty and homeomorphic to the updated cylinder. On that slice the child relation gives \eqref{eq:invariant} with output $D\cup\{a\}$, reservoir $A_r\cap(a,\infty)$, and prefix $s^\frown d$. Thus every $a\in A_r$ gives a next state, as required.
+
+Let $\mathcal A$ be the family of reservoirs obtained from all ultrafilters $U$ containing $R$ and disjoint from $\mathcal I$. Some finite subfamily covers $R$ modulo $\mathcal I$. Otherwise every finite remainder $R\setminus\bigcup F$, for $F\subseteq\mathcal A$ finite, is positive. Together with the complements of all members of $\mathcal I$ and the complements of all sets in $\mathcal A$, these sets have the finite intersection property. Extend the resulting filter to an ultrafilter $U$. It contains $R$, is disjoint from $\mathcal I$, and avoids every offered reservoir. The preceding construction for this $U$ produces a reservoir in $U$, a contradiction.
+
+Keep the finite covering family. If $a$ belongs to one of its reservoirs $A$, append $a$ to $D$ and replace the reservoir by $A\cap(a,\infty)$. The invariant for the next state follows by slicing the chosen child relation as above at $\{a\}\cup F$, which is small whenever $F$ is small. This proves the claim.
+\end{proof}
+
+Every node now has finitely many offered reservoirs, and each choice of an integer in one reservoir determines a child. There are only countably many finite histories. Along any infinite path let $D_n$ be the output set after $n$ steps and let $s_n$ be its witness prefix. The invariant with $F=\varnothing$ gives a point in the comeager set of row choices, so $D_n\in L_{s_n}$. Choose witnesses $(Z_n,y_n)\in W$ with $D_n\subseteq Z_n$ and $y_n$ extending $s_n$. Since the prefixes $s_n$ extend one another and have length $n$, the witnesses $y_n$ converge. A subsequence of $Z_n$ converges in $\Cantor$. Its limit $(Z,y)$ lies in $W$, and $Z$ contains every output made along the path. Thus the path output belongs to $\mathcal I$.
+
+\section{The Ramsey property supplies a positive path}
+
+We finish the contradiction by selecting one path whose output is positive. Enumerate the reservoirs at all nodes and all offered reservoirs as $(B_h)_{h\in\omega}$. For $p\in\omega$, let
+\[
+v_p=(\mathbf 1_{p\in B_h})_{h\in\omega}\in 2^\omega.
+\]
+Color $p<q$ according to whether $v_p\leq_{\mathrm{lex}}v_q$, counting equality as the nondecreasing color. The positive Ramsey property gives a positive homogeneous set $H$.
+
+Along the increasing enumeration of $H$, the vectors $v_p$ are monotone in one lexicographic direction. For each coordinate $h$, its membership bit in $B_h$ eventually stabilizes. This follows by induction over $h$: after the earlier bits have stabilized, lexicographic monotonicity makes the $h$th bit monotone on a tail. Consequently, $H$ either almost lies in or is almost disjoint from each reservoir $B_h$.
+
+At a state with current reservoir $R$ such that $H\subseteq^*R$, the finite offered family covers $R$ modulo $\mathcal I$. At least one offered reservoir $A$ must satisfy $H\subseteq^*A$. Otherwise each offered $A$ meets $H$ only finitely, by the decision property. The finite cover would then imply that $H$ is contained modulo a finite set in an $\mathcal I$-small remainder of $R$, contradicting $H\in\mathcal I^+$. Choose one such option and a cutoff beyond which all points of $H$ lie in its reservoir.
+
+There are finitely many histories whose output values are all at most any fixed $b$, because the output increases strictly and each state has only finitely many offered choices. Choose $g(b)>b$ bounding the cutoffs assigned to all such $H$-good states. Apply the Ramsey property to $H$ with the coloring that assigns the first color to $p<q$ when $q>g(p)$. A positive homogeneous subset $Y\subseteq H$ has this first color: the other color would put every later point below the fixed bound $g(p)$ for a fixed $p\in Y$, leaving only finitely many possible points.
+
+Trim finitely many initial points so the first point of $Y$ lies in the root's selected reservoir. Starting at the root, use successive elements of $Y$ as outputs. At a state whose last output is $p$, the next point $q$ exceeds $g(p)$, so it lies in the selected offered reservoir. The path can therefore continue forever, and its output is $Y$, which is positive. This contradicts the smallness of every path output proved above. The contradiction proves Theorem \ref{thm:main}.
+\qed
+
+\section{Consequences and limits}
+
+Every Borel subset of Cantor space is analytic. Theorem \ref{thm:main} therefore answers the original Borel existence question negatively. It also applies to all tall analytic ideals, including all tall analytic $P$-ideals and tall $F_\sigma$ ideals. The latter two classes had already been excluded in \cite{HMTU}. The present argument uses neither the special structure of a $P$-ideal nor an $F_\sigma$ presentation.
+
+The coanalytic example of \cite[Theorem 4.8]{HMTU} is consistent with this theorem because coanalyticity does not imply analyticity. The proof makes no assertion about tall coanalytic ideals in general. It also concerns the hereditary positive property, which quantifies over every positive set. It does not identify that property with the weaker ordinary property that tests colorings only on $\omega$.
+
+The argument assumes no definability of $\mathcal I^+$. It uses analyticity only to obtain the closed witness set $W$ for the ideal itself. The category facts are stated in a form that tolerates nonseparable row spaces. They are what allow the proof to pass from rowwise comeagerness to a simultaneous extension.
+
+\section*{Acknowledgment}
+Mira guided this work. OpenAI's GPT-6 models in Codex developed the
+mathematical arguments and the Lean formalization. GPT-6 Luna drafted the paper.
+
+\begin{thebibliography}{9}
+\bibitem{HMTU}
+M. Hru\v{s}\'ak, D. Meza-Alc\'antara, E. Th\"ummel, and C. Uzc\'ategui,
+\emph{Ramsey type properties of ideals},
+Annals of Pure and Applied Logic \textbf{168} (2017), 2022--2049.
+Question 6.1, Theorem 4.8, and Remark 4.9.
+\href{https://doi.org/10.1016/j.apal.2017.06.001}{doi:10.1016/j.apal.2017.06.001}.
+
+\bibitem{Pelayo}
+J. de Jes\'us Pelayo G\'omez,
+\emph{Reductions and necessary conditions for tall Borel Ramsey ideals},
+arXiv:2607.12099v1 [math.LO], 2026.
+Definition 1.1, Question 1.2, and the discussion in Section 1.
+\href{https://arxiv.org/abs/2607.12099v1}{arXiv:2607.12099v1}.
+
+\bibitem{GV}
+J. Greb\'ik and Z. Vidny\'anszky,
+\emph{Tall $F_\sigma$ subideals of tall analytic ideals},
+Proceedings of the American Mathematical Society \textbf{151} (2023), 4043--4046.
+Theorem 0.1 and its proof on page 2 of the versioned preprint.
+\href{https://doi.org/10.1090/proc/16415}{doi:10.1090/proc/16415};
+\href{https://arxiv.org/abs/2009.13686v1}{arXiv:2009.13686v1}.
+
+\bibitem{Kwela}
+A. Kwela,
+\emph{On Farah ideals and beyond},
+arXiv:2611.03432v1 [math.LO], 2026, Section 4.
+\href{https://arxiv.org/abs/2611.03432v1}{arXiv:2611.03432v1}.
+\end{thebibliography}
+
+\end{document}

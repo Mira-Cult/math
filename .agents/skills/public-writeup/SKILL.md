@@ -21,13 +21,26 @@ and rendering checks at publication checkpoints rather than repeating them after
 every intermediate change. Follow the assigned publication workflow; do not open
 a public PR merely because the skill was discovered.
 
-For an authorized publication PR, locate the checkout by its remote, fetch
-the target branch and work in an isolated checkout. Look for an existing PR
-for the same work first. Publish an initial recoverable commit and open the
-draft PR before dividing the work. Give each contributor its URL, precise
-scope and source revision. One coordinated collection can share a PR and an
-integration owner. Push additive commits, recheck the remote head and leave
-the PR for review unless explicitly asked to merge.
+For a release from `Mira-Cult/math-wip`, stage changes there first. Reuse
+the research PRs for their source changes and an agreed private PR for a
+coordinated edition. Locate both checkouts by remote, fetch the current
+branches and keep the work isolated. Verify the private PR, then give each
+contributor its URL, scope and full source revision. Keep one integration
+owner for the collection.
+
+Stage every public change in math-wip, including the index, guide pages,
+papers, Lean code, scripts and edits to this skill. Keep the public edition
+of this skill outside math-wip’s active skills directory. Preserve canonical
+proofs and private provenance. Reference unchanged sources by path and
+immutable revision. Keep generated PDFs out of math-wip and build them from
+the staged TeX. Check the resulting edition locally before publication.
+
+Only once the private sources are finalized, reuse or open the authorized
+public PR. Export just the reviewed files from the pinned private commits.
+Check the diff against the current public base, push without rewriting
+history, and verify the published head. Apply any subsequent correction in
+math-wip first, then rebuild, check and export the affected files again.
+Leave both PRs for review unless the user authorizes integration.
 
 ## Establish scope before rewriting
 
@@ -61,6 +74,19 @@ Link earlier accounts in both directions where a new result extends them.
 Where a paper is appropriate, keep its editable source and a checked PDF
 together. Let the note supply orientation, verification and any results
 outside the paper.
+
+## Check prior work for each result
+
+Before public release, search separately for each main theorem and material
+side result. Check equivalent formulations, earlier special cases, related
+models, recent preprints and revisions, withdrawals, and public certificates.
+Compare the quantifiers, normalization and numerical bounds against primary
+sources. Record versions, theorem or page locators, scope of the search and
+unresolved comparisons in the private references or handoff. Cite prior work
+where the reader encounters the result, including in the editable paper.
+Distinguish a previously claimed proof from later assessments, and a formal
+statement from a verified proof. A search that finds no match cannot establish
+priority. Carry corrections through private staging, then rebuild the release.
 
 ## Choose a mathematical unit, not a historical unit
 

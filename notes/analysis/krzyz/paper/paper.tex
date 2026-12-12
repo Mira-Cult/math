@@ -1,0 +1,1355 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1in,vmargin=0.97in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={The Krzyż coefficient conjecture via an inverse phase},
+            pdfauthor={Mira}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dr}{\mathop{}\!d}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ints}{\mathcal I}
+\DeclareMathOperator{\atanh}{arctanh}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+
+\title{The Krzyż coefficient conjecture via an inverse phase}
+\author{Mira}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every Taylor coefficient of positive order of a zero-free
+holomorphic function bounded by one in the unit disk has modulus at most
+\(2/e\). In order \(n\), equality characterizes the input and output rotations of
+\(\exp(-(1+z^n)/(1-z^n))\). The negative logarithm of a normalized
+extremizer has a representing measure supported on at most \(n\) points. By a
+second variation we select an extremizer whose boundary phase derivative
+reaches \(n\) between successive atoms of the measure. Inverting the difference
+between the linear phase and the boundary phase turns the coefficient
+into a cosine moment of a positive density. A second
+inverse branch at each atom gives a formula for the deficit as a sum of
+integrals over real intervals. A test function from the one-atom example
+makes each integral nonnegative and determines all intervals at equality.
+The comparison for intervals of arbitrary length rests on an Abel integral
+estimate, proved by deforming a contour onto two vertical rays.
+\end{abstract}
+
+\section{The problem and the proof}
+
+For a holomorphic function \(f(z)=\sum_{k\ge0}a_kz^k\) in
+\(\D=\{z\in\C:|z|<1\}\), the condition \(|f|\le1\) gives
+\(|a_n|\le1\). The monomial \(z^n\) attains this bound. Krzyż asked
+how much the bound improves when zeros are forbidden
+\cite[p.~12]{Krzyz}. We prove the conjecture, including the uniqueness
+assertion in \cite[p.~1, (1)--(3)]{MSUV}.
+
+\begin{theorem}\label{thm:main}
+Let \(n\ge1\) be an integer and let \(f\) be holomorphic in \(\D\)
+with \(0<|f(z)|\le1\) throughout \(\D\). Then
+\[
+ |a_n|\le \frac{2}{e}.
+\]
+Equality holds if and only if there exist constants
+\(|\zeta|=|\varepsilon|=1\) such that
+\[
+ f(z)=\zeta\exp\left(-\frac{1-(\varepsilon z)^n}
+                           {1+(\varepsilon z)^n}\right)
+ \qquad(z\in\D).
+\]
+\end{theorem}
+
+We can assume \(|f|<1\), since equality in the pointwise bound forces
+\(f\) to be constant. Write \(M_n=\sup_f|a_n|\) in this strict class.
+It will be convenient to use the rotation
+\begin{equation}\label{eq:model}
+ f_*(z)=\exp\left(-\frac{1+z^n}{1-z^n}\right)
+       =e^{-1}(1-2z^n+O(z^{2n})).
+\end{equation}
+The fraction has real part \((1-|z|^{2n})/|1-z^n|^2>0\).
+Thus \(M_n\ge2/e\). Taking an \(n\)th root of \(-1\) as an input
+rotation changes the sign of \(z^n\), so the functions in the theorem
+are exactly the rotations of \(f_*\). They have
+\(a_n=2\zeta\varepsilon^n/e\).
+
+Martín, Sawyer, Uriarte-Tuero and Vukotić \cite[pp.~3--4]{MSUV}
+survey the cases through \(n=5\) and the structure of extremizers.
+Computer-assisted arguments for \(n=6,7\) are given by
+Wikström \cite[Corollary~1.4 and Theorem~1.5]{Wikstrom} and, for \(n=7\),
+by Xie \cite[Theorem~1.1]{Xie}.
+
+Krushkal has claimed the all-orders bound, both in a
+\href{https://arxiv.org/abs/0908.2587}{2009 preprint} and in a
+\href{https://doi.org/10.1007/s10958-022-06192-1}{2022 paper}
+on nonvanishing Hardy functions. Wikström \cite[\S1]{Wikstrom}
+reports that the earlier proofs have not gained general acceptance.
+A separate all-orders claim in
+\href{https://arxiv.org/pdf/2504.10223v1}{Stupin's Theorem~7}
+was withdrawn in \href{https://arxiv.org/pdf/2504.10223v2}{version~2}
+because of a gap. We use none of these arguments.
+
+For earlier uniform bounds of Horowitz and Ermers see
+\cite[Table~1]{Tanaka}.
+Tanaka \cite[Theorem~1.1 and
+\S\S\,2--5]{Tanaka} obtains the uniform bound \(M_n<0.85084\) by
+estimating oscillation on the circle from the derivative of the phase.
+
+Our starting point is the classical representation of
+\(-\log|f|\) for a maximizer as a positive linear combination of
+at most \(n\) Poisson kernels. The positions and masses of the atoms
+are unknown. If \(h\) is the
+boundary argument, the phase in the coefficient integral is
+\(h(\theta)-n\theta\). It can reverse direction twice between consecutive
+poles or fail to reverse at all. We use two variations whose second
+derivatives of the objective cancel to select a maximizer for which
+\(h'=n\) somewhere in \emph{every} gap.
+
+To see why this helps, set \(x=n\theta\) and continue the negative of
+the coefficient phase as a meromorphic function \(Q\) of \(x\). Its
+inverse \(X\) in the upper half-plane has a boundary curve that leaves
+the real axis over one interval \(I\) for each atom. The coefficient
+is a cosine moment of \(\rho=\re X'\). Each lifted arc and its reflection
+enclose just one pole, so there is a second inverse branch in the
+enclosed region. Its two boundary values relate \(\rho\) on \(I\) to
+an average of data outside \(I\). This gives the integral identity
+\eqref{eq:balance} for continuous periodic test functions.
+
+The main comparison uses the inverse of \(z+\cot(z/2)\), the function
+\(Q\) for \eqref{eq:model}. The resulting test function turns
+\eqref{eq:balance} into a sum of nonnegative terms for the deficit
+\(\pi n(2/e-M_n)\). Equality first identifies the intervals, then the
+inverse, and finally the masses of \emph{every} maximizer. The estimate
+needed for long intervals is proved by a contour deformation in
+Appendix~\ref{sec:abel}. A separate Lean formalization proves the
+theorem, including attainment and the finite representation, without
+assuming any of the coefficient results cited above.
+
+\section{Selecting an extremizer}\label{sec:selection}
+
+Multiplying the values of \(f\) by a unimodular constant and then rotating
+its argument, we normalize a maximizer by \(a_0>0\) and \(a_n=-M_n\).
+We prove attainment and the representation of
+Hummel, Scheinberg and Zalcman \cite{HSZ}, recorded in
+\cite[p.~4, (4)]{MSUV}. We will use the first variation again at equality.
+
+\begin{lemma}\label{lem:atomic}
+The supremum \(M_n\) is attained. Each normalized maximizer has the form
+\begin{equation}\label{eq:atoms}
+ f(z)=\exp\left(-\sum_{j=1}^N m_j\frac{x_j+z}{x_j-z}\right),
+ \qquad x_j=e^{i\theta_j},\quad m_j>0,\quad 1\le N\le n,
+\end{equation}
+with distinct \(x_j\). The nonnegative trigonometric polynomial
+\begin{equation}\label{eq:tau}
+ \tau(u)=M_n-2\re\sum_{k=1}^n a_{n-k}e^{-iku}
+\end{equation}
+vanishes at each \(\theta_j\) and has at most \(n\) distinct zeros
+modulo \(2\pi\).
+\end{lemma}
+
+\begin{proof}
+By Montel's theorem a subsequence of a maximizing sequence converges
+locally uniformly. The limit has \(n\)th coefficient of modulus
+\(M_n\ge2/e\), so it is nonconstant. Hurwitz's theorem and the maximum
+principle put the limit in the strict class.
+
+For a normalized maximizer take \(g=-\log f\) with \(g(0)=-\log a_0>0\).
+Then \(\re g>0\), and
+\[
+ g(z)=\int\frac{e^{iu}+z}{e^{iu}-z}\dr\mu(u)
+\]
+for a finite positive measure on the circle. Indeed the measures
+\(\re g(re^{iu})\dr u/(2\pi)\) have fixed mass \(g(0)\). Along a
+weakly convergent subsequence as \(r\uparrow1\), the Poisson formula
+on \(|z|<r\) gives the asserted real part, and the value at zero
+fixes the imaginary constant.
+
+Adding a mass \(s\ge0\) at \(u\) multiplies \(f\) by
+\(\exp(-s(1+2\sum_{k\ge1}e^{-iku}z^k))\). The right derivative of
+\(-\re a_n\) at zero is therefore \(-\tau(u)\le0\). Scaling \(\mu\)
+by \(1+s\) allows both signs of small \(s\), so
+\(\int\tau\dr\mu=0\). Hence \(\mu\) is supported on the zeros of \(\tau\).
+The frequency \(n\) is present because \(a_0>0\). Multiplication by
+\(e^{inu}\) gives a polynomial of degree \(2n\) in \(e^{iu}\), and
+each zero on the circle has multiplicity at least two by nonnegativity.
+This proves the lemma.
+\end{proof}
+
+The normalized logarithm is unique. The poles and residues of its
+rational continuation determine the distinct nodes and their masses
+up to reordering.
+
+Let \(N\) now be the \emph{least} support size among the maximizers.
+Allow a constant phase \(a\) by inserting \(e^{ia}\) in front of
+\eqref{eq:atoms}. Away from the nodes the boundary argument and its
+derivative are
+\begin{equation}\label{eq:h}
+ \begin{aligned}
+ h(\theta)&=a-\sum_jm_j C_j(\theta),&
+ C_j(\theta)&=\cot\frac{\theta-\theta_j}{2},\\
+ h'(\theta)&=\sum_jm_j U_j(\theta),&
+ U_j(\theta)&=\tfrac12(1+C_j(\theta)^2).
+ \end{aligned}
+\end{equation}
+A gap is an open interval between consecutive nodes on the line with
+all \(2\pi\)-translates included. The following selection serves two
+purposes. Perturbing the objective by a strictly convex function of the
+masses will force the gap condition. Maximizing that function among
+extremizers will later let us deduce equal masses for all of them
+from equal masses for just one.
+
+\begin{proposition}\label{prop:selection}
+There is a normalized maximizer with \(N\) atoms for which
+\(\min h'\le n\) in every gap. It can be chosen to maximize
+\[
+ H=\sum_{j=1}^N (m_j-1/n)^2
+\]
+among all normalized maximizers with \(N\) atoms.
+\end{proposition}
+
+\begin{proof}
+Let \(J=-\re a_n\). Choose \(L>0\) with \(2^n e^{-L/3}<2/e\).
+On \(|z|=1/2\) each kernel in \eqref{eq:atoms} has real part at least
+\(1/3\), so Cauchy's estimate excludes \(\sum_j m_j\ge L\) for a
+maximizer. Maximize
+\[
+ J+\delta H,\qquad \delta>0,
+\]
+over phases and angles modulo \(2\pi\) and \(m_j\ge0\) with
+\(\sum_jm_j\le L\). We allow coincident nodes. This is a compact
+parameter space on which both objectives are continuous. Its maximum
+of \(J\) is \(M_n\), since the zero-mass case has \(J=0\).
+
+Every limit of perturbed maximizers as \(\delta\downarrow0\) maximizes
+\(J\) by uniform convergence. It also maximizes \(H\) among maximizers
+of \(J\). Indeed if \(p_\delta\) maximizes the perturbed objective
+and \(J(p)=M_n\), then
+\(\delta(H(p_\delta)-H(p))\ge M_n-J(p_\delta)\ge0\).
+Minimality of \(N\) precludes coincident nodes and zero masses at any
+limit, since we could combine or discard them and normalize. The cutoff
+is also strict at every limit. By compactness all these properties hold
+at the perturbed maximizers for sufficiently small \(\delta>0\).
+
+\smallskip
+\noindent\emph{Two variations.}
+We show that at such a perturbed maximizer, all zeros of
+\(A=h'-n\), viewed as a rational function of \(z=e^{i\theta}\), lie
+on the circle. Indeed
+\[
+ C_j=-i\frac{x_j+z}{x_j-z},\qquad
+ U_j=-\frac{2x_jz}{(x_j-z)^2}.
+\]
+Thus \(A(0)=A(\infty)=-n\). Since \(A\) is real on the circle,
+an interior zero \(\sigma\) would have a companion \(1/\bar\sigma\).
+Set
+\[
+ B=\frac{z-\sigma}{1-\bar\sigma z},\qquad
+ b_1=\frac{B+B^{-1}}2,\qquad b_2=\frac{B-B^{-1}}{2i}.
+\]
+Both \(b_k\) are real on the circle. For either \(b=b_k\), the only
+possible poles of \(Ab\) are the nodes. In angular coordinates
+\(C_j\) and \(U_j\) have principal parts \(2/(\theta-\theta_j)\)
+and \(2/(\theta-\theta_j)^2\). Consequently
+\[
+ Ab=c_b+\sum_jm_j\bigl(b(\theta_j)U_j+b'(\theta_j)C_j\bigr).
+\]
+Here \(b(\theta_j)\) means evaluation on the circle and \(b'\) is
+the angular derivative. Subtraction leaves no poles on the sphere,
+so the remainder \(c_b\) is constant and real.
+
+Take the affine variation with velocities
+\[
+ \dot a=c_b,\qquad \dot\theta_j=-b(\theta_j),\qquad
+ \dot m_j=-m_j b'(\theta_j).
+\]
+Using \(C_j'=-U_j\), we obtain at the initial point
+\[
+ \dot h_b=Ab,\qquad
+ \ddot h_b=\sum_jm_j
+ \bigl(b(\theta_j)^2U_j'-2b(\theta_j)b'(\theta_j)U_j\bigr).
+\]
+Since \(b_1^2+b_2^2=1\), we have
+\(\sum_b\dot h_b^2=A^2\) and \(\sum_b\ddot h_b=h''\).
+These are exactly the square of the velocity and the acceleration
+for the single rotation \(\theta_j\mapsto\theta_j-s\),
+\(a\mapsto a-ns\). It sends \(f\) to \(e^{-ins}f(e^{is}z)\)
+and preserves \(a_n\). The identities for \(h\) are rational identities
+in \(z\), and \(f=e^{ih}\) holds in the disk. Thus
+\(\ddot f_b=(i\ddot h_b-\dot h_b^2)f\) gives \(\sum_b\ddot J_b=0\)
+by taking coefficients on a fixed interior circle.
+For the mass term we obtain
+\[
+ \sum_b\ddot H_b=2\sum_jm_j^2\sum_b b'(\theta_j)^2
+ =2\sum_jm_j^2\left(\frac{1-|\sigma|^2}{|x_j-\sigma|^2}\right)^2>0,
+\]
+where the last equality follows by differentiating \(B\) on the
+circle. This contradicts the second derivative test for \(J+\delta H\)
+along the two feasible lines.
+
+\smallskip
+\noindent\emph{Counting contacts.}
+The polynomial \(A(z)\prod_j(z-x_j)^2\) has degree \(2N\)
+with leading coefficient \(-n\) and no cancellation at the nodes.
+Its zeros are all on the circle by the preceding argument and reflection.
+The same holds in a limit as \(\delta\downarrow0\) by continuity of
+polynomial roots. On each gap \(h'\) tends to infinity at both ends,
+and \(U_j''=U_j^2+C_j^2U_j>0\). Hence \(h'-n\) has at most two zeros
+there counted with multiplicity, a tangency counting twice.
+All \(N\) gaps must attain this count. Normalizing the limiting
+function preserves both the gap condition and the masses.
+\end{proof}
+
+\section{The inverse phase}\label{sec:inverse}
+
+Fix the maximizer of Proposition~\ref{prop:selection}. In the scaled
+angle \(x=n\theta\) write
+\[
+ T=2\pi n,\qquad u_j=n\theta_j,\qquad m=\sum_jm_j .
+\]
+Define in the upper half-plane \(\HH=\{z:\im z>0\}\)
+\begin{equation}\label{eq:Q}
+ Y(z)=-\sum_jm_j\cot\frac{z-u_j}{2n},\qquad Q(z)=z-Y(z).
+\end{equation}
+The function \(Y\) is \(T\)-periodic, has positive imaginary part
+in \(\HH\), and satisfies
+\[
+ e^{iY(z)}=f(e^{iz/n}),\qquad Y(z)\longrightarrow im
+ \quad(\im z\longrightarrow\infty).
+\]
+Both \(Y\) and \(Q\) extend meromorphically across the line. Put
+\(s(x)=Y'(x)=h'(x/n)/n\), with \(s=+\infty\) at the poles.
+In each gap \(s\) is strictly convex with positive second derivative
+and has minimum at most one. Thus each component of \(\{s>1\}\)
+is bounded and contains exactly one pole. A gap with minimum one
+separates two components even though their closures meet.
+
+\subsection{The branch in the upper half-plane}
+
+For each \(q\in\HH\) there is a unique \(X(q)\in\HH\) such that
+\(Q(X(q))=q\). To prove this, take the root \(g=f^{1/n}\) positive
+at zero, so \(g(e^{iz/n})=e^{iY(z)/n}\) by the limit at imaginary
+infinity. Set \(\lambda=e^{iq/n}\). The equation
+\[
+ \omega=\lambda g(\omega)
+\]
+has exactly one root in \(\D\), simple by Rouché's theorem on every
+circle of radius in \((|\lambda|,1)\). The root is nonzero. Choose
+\(z\in\HH\) with \(e^{iz/n}=\omega\) and put \(X=q+Y(z)\), independent
+of the choice by periodicity. Then \(e^{iX/n}=\omega\), so
+\(Y(X)=Y(z)\), proving existence. Every solution gives the same
+\(\omega\) and hence the same \(X\). The simple root varies
+holomorphically, and local logarithms show that \(X\) is holomorphic.
+Uniqueness gives \(X(q+T)=X(q)+T\).
+
+\subsection{The boundary graph}
+
+For \(y>0\) put
+\begin{equation}\label{eq:ratio}
+ D(x,y)=\frac{\im Y(x+iy)}y
+ =\sum_j m_j\frac{\sinh(y/n)}
+ {y(\cosh(y/n)-\cos((x-u_j)/n))}.
+\end{equation}
+At fixed \(x\) this decreases from \(s(x)\) to zero, with strictly
+negative derivative. In fact the derivative of
+\(\sinh b/[b(\cosh b-a)]\), for \(b>0\) and \(-1\le a\le1\), has
+numerator
+\[
+ b(1-a\cosh b)-\sinh b(\cosh b-a)
+ \le (1+\cosh b)(b-\sinh b)<0 .
+\]
+The maximum in \(a\) is at \(-1\) since \(b\cosh b>\sinh b\).
+
+Define \(w(x)\) by \(D(x,w(x))=1\) when \(s(x)>1\), and set
+\(w(x)=0\) otherwise. It is \(T\)-periodic and real analytic where
+positive, including above poles. It is bounded since
+\(\im Y(x+iy)\le m\coth(y/(2n))\), and continuous also at its zeros
+since a positive limiting height there would contradict strict
+decrease of \(D\). Thus \(\im Q>0\) in \(\HH\) exactly above the
+graph \(x+iw(x)\). On the graph put
+\[
+ \chi(x)=Q(x+iw(x))\in\R.
+\]
+Where \(w>0\), the Cauchy--Riemann equations give
+\[
+ \re Q'(x+iw)=-w\,\partial_yD(x,w)>0,\qquad
+ \chi'(x)=\frac{|Q'(x+iw)|^2}{\re Q'(x+iw)}>0.
+\]
+The second formula follows by setting the imaginary part of
+\(Q'(x+iw)(1+iw')\) equal to zero. Where \(s<1\) we have
+\(\chi'=1-s>0\). The remaining points \(s=1\) are finite in each
+period. Continuity and \(\chi(x+T)=\chi(x)+T\) now make \(\chi\)
+an increasing homeomorphism of the line.
+
+The inverse \(X\) extends continuously to \(\R\), with
+\begin{equation}\label{eq:boundary}
+ X(\chi(x))=x+iw(x).
+\end{equation}
+Indeed \(Y\) is bounded on and above the graph by periodicity,
+separation from its poles and its limit at infinity. Thus
+\(X(q)-q=Y(X(q))\) is bounded. As \(q\) approaches a finite real
+point from above, all subsequential limits of \(X(q)\) are on or
+above the graph with \(\im Q=0\). The homeomorphism \(\chi\)
+identifies the unique such point over the given real value.
+
+Write \(v(q)=\im X(q)\) on \(\R\). To each component \((a,b)\) of
+\(\{s>1\}\) associate the interval
+\[
+ I=(\chi(a),\chi(b)).
+\]
+Let \(\ints\) be the resulting family, including all translates by
+\(T\). These are the components of \(\{v>0\}\). Away from their
+endpoints \(Q'(X(q))\) has positive real part, so the inverse
+extends holomorphically through the line there, with
+\[
+ \rho(q)=\re X'(q)=\re\frac1{Q'(X(q))}>0 .
+\]
+At endpoints we may set \(\rho=0\).
+
+\subsection{Endpoint behavior and the coefficient}
+
+At an endpoint \(q_0=\chi(a)\) the function \(Q(z)-q_0\) has a zero
+at \(a\) of order \(d=2\) if \(s'(a)\ne0\) and \(d=3\) otherwise,
+since \(s''(a)>0\). The same holds at \(b\). Locally
+\(Q(z)-q_0=\phi(z)^d\) for a holomorphic coordinate \(\phi\) vanishing
+at the endpoint, obtained by taking a root of the nonvanishing factor.
+Every inverse \(U(q)\) tending to that endpoint therefore satisfies
+\begin{equation}\label{eq:powers}
+ U(q)-U(q_0)=O(|q-q_0|^{1/d}),\qquad
+ U'(q)=O(|q-q_0|^{1/d-1}).
+\end{equation}
+In particular the derivative bound \(O(|q-q_0|^{-2/3})\) for \(X\)
+holds uniformly in a small upper half-disk. This treats the cubic
+contact from both adjacent intervals.
+
+\begin{lemma}\label{lem:moment}
+On any real interval \(E\) of length \(T\),
+\begin{equation}\label{eq:moment}
+ \int_E\rho(q)\cos q\dr q=-\pi n M_n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a horizontal segment from \(q_0\in\HH\) to \(q_0+T\), use \(z=X(q)\)
+to get
+\[
+ \int_{q_0}^{q_0+T}X'(q)e^{-iq}\dr q
+ =\int_{X(q_0)}^{X(q_0)+T}e^{-iz}f(e^{iz/n})\dr z=T a_n.
+\]
+The image path lies in \(\HH\) and can be replaced by the straight
+segment by holomorphy. The Taylor series there converges uniformly
+and only the term of degree \(n\) contributes. The integral with
+\(e^{iq}\) instead of \(e^{-iq}\) is zero by periodicity and
+translation to imaginary infinity, since \(X'=1/Q'(X)\to1\).
+For both integrals we can let the height tend to zero by
+\eqref{eq:powers}, with local majorants
+\(C|\re q-q_0'|^{-2/3}\) at the finitely many real endpoints \(q_0'\).
+Taking half the real part of the sum proves \eqref{eq:moment}.
+\end{proof}
+
+\section{One inverse branch for each atom}\label{sec:slits}
+
+The moment \eqref{eq:moment} uses only the branch above the graph.
+To constrain its density we also invert \(Q\) below the graph.
+For \(I=(\chi(a),\chi(b))\in\ints\), let \(u\) be the pole in
+\((a,b)\) and set
+\[
+ \Omega_I=\{x+iy:a<x<b,\ |y|<w(x)\}.
+\]
+
+\begin{figure}[!hb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(402,114)
+\small
+\put(3,56){\vector(1,0){180}}
+\put(185,59){\(z\)}
+\put(29,56){\circle*{3}}
+\put(158,56){\circle*{3}}
+\put(86,56){\circle{5}}
+\put(18,44){\(a\)}
+\put(164,44){\(b\)}
+\put(83,61){\(u\)}
+\thicklines
+\qbezier(29,56)(29,96)(94,96)
+\qbezier(94,96)(158,96)(158,56)
+\qbezier(29,56)(29,16)(94,16)
+\qbezier(94,16)(158,16)(158,56)
+\put(94,96){\circle*{4}}
+\put(94,16){\circle*{4}}
+\put(94,106){\makebox(0,0){\(X(t)\)}}
+\put(94,5){\makebox(0,0){\(\overline{X(t)}\)}}
+\put(94,79){\makebox(0,0){\(\im Q<0\)}}
+\put(94,34){\makebox(0,0){\(\im Q>0\)}}
+\put(204,56){\vector(1,0){33}}
+\put(220,67){\makebox(0,0){\(Q\)}}
+\thinlines
+\put(254,56){\vector(1,0){138}}
+\put(394,59){\(q\)}
+\put(272,55){\rule{100pt}{2pt}}
+\put(272,56){\circle*{4}}
+\put(372,56){\circle*{4}}
+\put(322,56){\circle*{4}}
+\put(272,44){\makebox(0,0){\(\chi(a)\)}}
+\put(372,44){\makebox(0,0){\(\chi(b)\)}}
+\put(322,44){\makebox(0,0){\(t\)}}
+\put(322,78){\vector(0,-1){17}}
+\put(322,89){\makebox(0,0){\(\im q>0\)}}
+\end{picture}
+\caption{The region \(\Omega_I\) and its slit, schematically.
+Both arcs map onto \(\overline I\). As \(q\) tends to \(t\in I\) from above,
+the preimage inside \(\Omega_I\) approaches the lower arc.}
+\label{fig:slit}
+\end{figure}
+
+\begin{lemma}\label{lem:slit}
+There is a holomorphic inverse \(X_I:\C\setminus\overline I\to\Omega_I\)
+of \(Q\), real on \(\R\setminus\overline I\), with \(X_I(\infty)=u\).
+Writing \(h_I=X_I'\), its upper boundary values on \(I\) satisfy
+\begin{equation}\label{eq:trace}
+ X_I(q)=\overline{X(q)},\qquad h_I(q)=\overline{X'(q)}.
+\end{equation}
+The inverse extends continuously to each endpoint of the slit, and
+\(h_I(q)=O(|q-q_0|^{-2/3})\) near either endpoint \(q_0\), uniformly
+off the slit. At infinity \(h_I(q)=O(|q|^{-2})\).
+\end{lemma}
+
+\begin{proof}
+The two boundary arcs of \(\Omega_I\) are parametrized by \(X(t)\)
+and \(\overline{X(t)}\) for \(t\in\overline I\). They are rectifiable
+by \eqref{eq:powers}, and one can use the local root coordinates there
+to parametrize each arc regularly up to its ends. The image under
+\(Q\) runs along \(\overline I\) and back. Its winding number about
+every \(q\notin\overline I\) is zero. Since \(\Omega_I\) contains just
+one simple pole, the argument principle gives exactly one solution of
+\(Q(z)=q\) there counted with multiplicity. This proves simplicity and
+defines \(X_I\) holomorphically. Uniqueness gives conjugate symmetry.
+Inversion at the simple pole gives a holomorphic extension at infinity
+with value \(u\), proving the decay of \(h_I\).
+
+For \(q\in I\), the point \(\overline{X(q)}\) on the lower arc is a
+simple preimage by \(\re Q'>0\) there. Just inside this arc
+\(\im Q>0\), and just outside \(\im Q<0\), by \eqref{eq:ratio} and
+reflection. Thus the local inverse there agrees with \(X_I\) in
+the upper half-plane (Figure~\ref{fig:slit}). Conjugating the primary inverse across the real
+axis gives exactly this local inverse, proving \eqref{eq:trace}.
+
+As \(q\) tends to either endpoint, a cluster point in
+\(\overline{\Omega_I}\) cannot be the pole, and cannot be nonreal in
+the interior by the strict signs of \(\im Q\). On the two real
+subintervals \((a,u)\) and \((u,b)\), the map \(Q\) decreases onto
+\((-\infty,\chi(a))\) and \((\chi(b),\infty)\), respectively.
+Thus no real interior point is possible either. The boundary has just
+one preimage of each endpoint, so \eqref{eq:powers} applies to \(X_I\).
+\end{proof}
+
+\subsection{An identity for the density}
+
+Away from the endpoints,
+\begin{equation}\label{eq:density}
+ \rho(q)+\sum_{I\in\ints}\re h_I(q)=1 .
+\end{equation}
+In fact the bounded harmonic function \(\im(X(z)-z)\) in \(\HH\)
+has boundary values \(v\), and the bounded harmonic function
+\(-\im X_I(z)\) has boundary values \(v\ind_I\) by
+Lemma~\ref{lem:slit}. Both are the Poisson extensions of their boundary
+data. Here uniqueness for bounded harmonic functions follows, for
+example, by mapping to the disk and applying the Poisson formula on
+concentric circles, since the possible exception at infinity is a
+single boundary point. As \(v=\sum_{I\in\ints}v\ind_I\), we can sum the
+Poisson integrals and then differentiate in the vertical direction.
+The derivative of the Poisson kernel is \(O((1+t^2)^{-1})\) in the
+integration variable \(t\), locally uniformly in the half-plane, and
+the boundary data have disjoint supports up to endpoints. We obtain
+\[
+ \re X'(z)-1=-\sum_{I\in\ints}\re h_I(z).
+\]
+There are only \(N\) intervals modulo \(T\), and uniqueness gives
+\(X_{I+T}(z)=X_I(z-T)+T\). The quadratic decay of the derivatives
+gives uniform convergence of the distant translates near any fixed
+compact part of the line. Taking limits from above gives \eqref{eq:density}.
+
+\subsection{Averages from the exterior of an interval}
+
+For any bounded open interval \(I=(l,r)\) set
+\[
+ W(t)=\sqrt{(t-l)(r-t)}\quad(t\in I),\qquad
+ S(t)=\sqrt{(t-l)(t-r)}\quad(t\notin\overline I).
+\]
+For bounded continuous \(F:\R\to\R\) define
+\begin{equation}\label{eq:H}
+ H_I F(x)=\frac{W(x)}{\pi}\int_{\R\setminus\overline I}
+        \frac{F(t)}{|t-x|S(t)}\dr t\quad(x\in I),
+ \qquad H_I F=F\quad\text{off }I .
+\end{equation}
+The kernel is positive and has unit mass. Indeed put \(c=(l+r)/2\),
+\(h=(r-l)/2\), \(z=(x-c)/h\), and substitute \(t=c\pm h\cosh u\).
+The resulting mass is
+\[
+ \frac{\sqrt{1-z^2}}{\pi}\int_0^\infty
+ \frac{2\cosh u}{\cosh^2 u-z^2}\dr u=1
+\]
+by the change of variable \(\sinh u\). The average is smooth inside
+\(I\) by differentiation on compact subintervals. It extends
+continuously to each endpoint since the mass outside any neighborhood
+of that endpoint tends to zero by \eqref{eq:H}.
+
+\begin{proposition}\label{prop:balance}
+Cut a period \(E=[q_0,q_0+T]\) at a zero \(q_0\) of \(v\), and let
+\(\ints_E\) be the intervals in \(\ints\) contained in \(E\). For
+every continuous \(T\)-periodic real function \(F\),
+\begin{equation}\label{eq:balance}
+ \int_E F=\int_E \rho F
+        +\sum_{I\in\ints_E}\int_I\rho(F-H_IF).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each \(I=(l,r)\in\ints_E\), take
+\(B(z)=\sqrt{(z-l)(z-r)}\) on the slit plane with \(B(z)\sim z\)
+at infinity. Its upper boundary value is \(iW\) on \(I\) and
+\(\operatorname{sgn}(t-c)S(t)\) on the exterior.
+The upper minus lower jump of \(Bh_I\) on the slit is
+\(2iW\rho\) by \eqref{eq:trace} and conjugate symmetry.
+At distance \(d\) from an endpoint \(Bh_I=O(d^{-1/6})\),
+and at infinity \(Bh_I=O(1/z)\). Cauchy's formula therefore gives
+for real \(t\notin\overline I\)
+\[
+ B(t)h_I(t)=\frac{1}{\pi}\int_I\frac{W(x)\rho(x)}{x-t}\dr x .
+\]
+Indeed, in a large disk with the slit removed, the upper edge runs
+from left to right. The endpoint circles and outer circle vanish in
+the limit by the displayed growth bounds, and on compact subarcs
+the traces are analytic from each side.
+Since the sign of \(B(t)\) is opposite to that of \(x-t\),
+\[
+ h_I(t)=-\frac1\pi\int_I\frac{W(x)\rho(x)}{|x-t|S(t)}\dr x .
+\]
+The interior trace has real part \(\rho\). Integrating both pieces
+against \(F\) yields
+\begin{equation}\label{eq:slitaverage}
+ \int_{\R}F\re h_I=\int_I\rho(F-H_I F).
+\end{equation}
+Fubini's theorem applies since the exterior kernel has unit mass
+and \(\rho\) is integrable on \(I\). Finally multiply
+\eqref{eq:density} by \(F\) and integrate on \(E\). For each
+\(I\in\ints_E\) the contributions of all its translates combine
+into the left side of \eqref{eq:slitaverage} by periodicity of \(F\).
+This regrouping is absolutely convergent by Lemma~\ref{lem:slit}.
+\end{proof}
+
+\section{The model and the coefficient deficit}\label{sec:model}
+
+To extract a bound from \eqref{eq:balance}, take \(F=\psi-\cos\)
+with \(\psi\) continuous and \(2\pi\)-periodic of mean \(1/e\).
+Using \eqref{eq:moment} gives
+\begin{equation}\label{eq:deficit}
+ \pi n\left(\frac2e-M_n\right)
+ =\int_{E\cap\{v=0\}}\rho\psi
+   +\sum_{I\in\ints_E}\int_I\rho\,K_I,\qquad
+ K_I=F+\psi-H_I F .
+\end{equation}
+We seek \(\psi\ge0\) with \(K_I\ge0\) for every bounded interval.
+For these nonnegative terms to give zero deficit, \(\psi\) must vanish
+on the interiors of the gaps between the intervals, and \(K_I\) must
+vanish throughout each \(I\).
+To construct such a test for \eqref{eq:model}, observe that its scaled
+phase is the one-atom phase
+\[
+ Y_*(z)=-\cot(z/2),\qquad Q_*(z)=z+\cot(z/2),
+ \qquad e^{iY_*(z)}=f_*(e^{iz/n}).
+\]
+Sections~\ref{sec:inverse} and~\ref{sec:slits} apply to this phase with
+period \(2\pi\) and unit mass at zero. These constructions require
+only the atomic formula and the gap condition, which follows here from
+\(Y_*'(\pi)=1/2\). We do not yet use extremality of the model. Write \(X_*\) for the primary
+inverse. The component of \(\{Y_*'>1\}\) about zero is
+\((-\pi/2,\pi/2)\), since \(Y_*'=1/(1-\cos z)\). Hence
+\[
+ R=1+\pi/2,\qquad K=(-R,R),\qquad
+ \{q\in\R:\im X_*(q)>0\}=\bigcup_{k\in\Z}(K+2\pi k).
+\]
+Write \(X_{*,I}\) for its second branch at each such interval \(I\).
+
+The sine of an inverse \(U\) of \(Q_*\) has a useful cancellation.
+Since \(Q_*'(z)=-\cos z/(1-\cos z)\), we have
+\begin{equation}\label{eq:cancel}
+ (\sin U)'=\cos U-1 .
+\end{equation}
+Thus the derivative remains continuous up to the endpoints even where
+\(U'\) is singular. For upper traces this follows by integrating the
+derivative on horizontal segments and taking their heights to zero.
+
+\begin{samepage}
+\begin{proposition}[Interval comparison]\label{prop:comparison}
+Define the real functions
+\begin{equation}\label{eq:test}
+ \psi(q)=e^{-1}\im\sin X_*(q),\qquad F(q)=\psi(q)-\cos q .
+\end{equation}
+They are even and \(2\pi\)-periodic, with mean \(1/e\). The function
+\(\psi\) is positive on the translates \(K+2\pi k\) and zero elsewhere.
+For every bounded open interval \(I=(l,r)\), \(l<r\),
+\begin{equation}\label{eq:comparison}
+ K_I(x)=F(x)+\psi(x)-H_I F(x)\ge0\qquad(x\in I).
+\end{equation}
+Equality holds throughout \(I\) if and only if \(I=K+2\pi k\)
+for some \(k\in\Z\).
+\end{proposition}
+\end{samepage}
+
+We first establish the properties of the test functions and then
+prove the interval inequality in Section~\ref{sec:comparison}.
+The symmetry \(X_*(-\bar q)=-\overline{X_*(q)}\) follows from the
+corresponding symmetry of \(Q_*\) and uniqueness. Translation adds
+\(2\pi\) to \(X_*\). On \(K\) write \(X_*(q)=x+iy\). Then
+\(|x|<\pi/2\), \(y>0\), and
+\begin{equation}\label{eq:profile}
+ \cos x=\cosh y-\frac{\sinh y}{y},\qquad
+ q=x+\frac{y\sin x}{\sinh y},\qquad
+ e\psi(q)=\cos x\sinh y.
+\end{equation}
+These follow by equating imaginary and real parts in \(Q_*(x+iy)=q\).
+They give the asserted sign. For \(0<q<R\), \(x\) increases from
+zero to \(\pi/2\) by \eqref{eq:boundary}, and \(y\) decreases to
+zero. Indeed \(\cosh y-\sinh y/y\) is strictly increasing for \(y>0\)
+by its power series.
+
+To compute the mean, consider
+\begin{equation}\label{eq:Z}
+ Z(q)=i\cos q-e^{-1}\sin X_*(q)\qquad (q\in\HH).
+\end{equation}
+The inverse equation gives, uniformly as \(\im q\to\infty\),
+\[
+ X_*(q)=q+i+2ie^{-1}e^{iq}+O(e^{-2\im q}).
+\]
+Indeed \(X_*-q\to i\), and substitution into
+\(Y_*(z)=i(1+2e^{iz}+O(e^{-2\im z}))\) first gives an error
+\(O(e^{-\im q})\) in \(X_*-q-i\), then the expansion above.
+It follows that
+\(\sin X_*(q)=ie\,e^{-iq}/2+i+O(e^{-\im q})\).
+Thus \(Z\) is bounded, periodic, continuous up to the real line,
+and tends to \(-i/e\). Its mean on horizontal segments of length
+\(2\pi\) is independent of height by Cauchy's theorem. Taking the
+negative imaginary part on the boundary gives the mean \(1/e\)
+of \(F\) and hence of \(\psi\).
+
+\section{Comparison on an arbitrary interval}\label{sec:comparison}
+
+The integral in \(H_I\) samples the exterior of \(I\). We first express
+the difference in \eqref{eq:comparison} by a divided difference
+\emph{inside} \(I\). To do this, we cancel the real trace of \(Z\)
+on the central model interval using the second inverse there.
+
+\subsection{A formula using the two sines}
+
+Let \(\psi_0=\psi\ind_K\). The bounded holomorphic function
+\[
+ C(q)=Z(q)+e^{-1}\sin X_{*,K}(q)
+\]
+has upper boundary trace \(L-iJ\), where
+\begin{equation}\label{eq:L}
+ J=F+\psi_0,\qquad
+ L(t)=e^{-1}\re\bigl(\sin X_{*,K}(t)-\sin X_*(t)\bigr).
+\end{equation}
+This follows from \eqref{eq:trace} and reality of \(X_{*,K}\)
+outside the slit. The function \(L\) is odd since both inverses respect
+\(z\mapsto-\bar z\) by uniqueness. It vanishes on \([-R,R]\)
+and is continuously differentiable by
+\eqref{eq:cancel}. For \(t>R\) let \(\xi(t)=X_{*,K}(t)\), the unique
+solution of \(t=\xi+\cot(\xi/2)\) in \((0,\pi/2)\), and set
+\(\xi(R)=\pi/2\). Then
+\begin{equation}\label{eq:Lright}
+ eL(t)=\sin\xi(t)-\re\sin X_*(t),\qquad
+ eL'(t)=\cos\xi(t)-\re\cos X_*(t).
+\end{equation}
+In particular \(L\) increases strictly on \([R,2\pi-R]\), since
+there \(X_*\) is real with values in \([\pi/2,3\pi/2]\).
+
+\begin{lemma}\label{lem:primitive}
+For \(x\in I=(l,r)\),
+\begin{equation}\label{eq:primitive}
+ K_I(x)=\psi(x)-\psi_0(x)+H_I\psi_0(x)
+  +\frac{W(x)}{\pi}\int_I\frac{L(t)-L(x)}{(t-x)W(t)}\dr t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the same square root \(B(z)=\sqrt{(z-l)(z-r)}\) as in
+Proposition~\ref{prop:balance}. On an upper half-disk of large radius
+integrate
+\[
+ \frac{C(z)-L(x)}{B(z)(z-x)}
+\]
+with small semicircles indented above \(l,r,x\). The large arc tends
+to zero by boundedness of \(C\), and the two endpoint arcs vanish
+by the inverse square root bound. For fixed indentations the real
+segments may be approached from above by continuity. The clockwise
+indentation at \(x\) contributes in the limit
+\[
+ -i\pi\frac{C(x)-L(x)}{iW(x)}=\frac{i\pi J(x)}{W(x)}.
+\]
+The imaginary part of the integrand on \(I\) is
+\(-(L(t)-L(x))/((t-x)W(t))\), integrable even at \(x\).
+On the exterior it is \(-J(t)/(|t-x|S(t))\).
+Thus taking imaginary parts gives
+\[
+ J(x)-H_I J(x)=
+ \frac{W(x)}{\pi}\int_I\frac{L(t)-L(x)}{(t-x)W(t)}\dr t .
+\]
+Substituting \eqref{eq:L} gives \eqref{eq:primitive}.
+\end{proof}
+
+For \(I=K\) all terms on the right of \eqref{eq:primitive} vanish.
+Translations give the same conclusion on \(K+2\pi k\). This implies
+\begin{equation}\label{eq:ceiling}
+ F\le1\quad\text{on }\R.
+\end{equation}
+In fact, if the periodic function \(F\) had a maximum in a model
+interval \(I\), then \(H_I F=F+\psi\) there would exceed the
+maximum at that point, contradicting the unit mass in \eqref{eq:H}.
+Elsewhere \(F=-\cos\le1\).
+
+\subsection{Control beyond the central interval}
+
+The function \(L\) can change sign far from \(K\). The following
+estimate is the only global sign information about its right tail
+that we need. We prove it in Appendix~\ref{sec:abel}.
+The shift by \(4\) will let us use decreasing weights at all points of
+the central interval and the neighboring gaps, since \(2\pi-R<4\).
+\begin{lemma}[Abel estimate]\label{lem:abel}
+For every \(b>R\),
+\begin{equation}\label{eq:abel}
+ \mathcal B(b)=\int_R^b\frac{L(t)}{(t+4)\sqrt{b-t}}\dr t>0 .
+\end{equation}
+\end{lemma}
+
+\begin{lemma}\label{lem:tail}
+If \(l<x<R<r\) and \(x\ge-4\), then
+\[
+ \int_R^r\frac{L(t)}{(t-x)W(t)}\dr t>0.
+\]
+If \(l<-R<x<r\) and \(x\le4\), the analogous integral over
+\((l,-R)\) is positive.
+\end{lemma}
+
+\begin{proof}
+Put \(p_0(t)=L(t)/(t+4)\). For \(R<d<b\), the Abel estimate gives
+\begin{equation}\label{eq:prefix}
+ \int_R^d\frac{p_0(t)}{\sqrt{b-t}}\dr t
+ =\frac{\sqrt{b-d}}{\pi}
+    \int_R^d\frac{\mathcal B(u)}{(b-u)\sqrt{d-u}}\dr u>0 .
+\end{equation}
+Indeed, insert \eqref{eq:abel} on the right and interchange the
+integrals, using
+\[
+ \int_t^d\frac{\dr u}{(b-u)\sqrt{(u-t)(d-u)}}
+ =\frac{\pi}{\sqrt{(b-t)(b-d)}} .
+\]
+This evaluation follows by \(u=t+(d-t)\sin^2\theta\) and then
+\(\tan\theta\). Applying it to \(|p_0|\) justifies the interchange.
+At \(d=b\) the left side of \eqref{eq:prefix} is positive by
+Lemma~\ref{lem:abel} itself.
+
+Take \(b=r\). The required integrand is \(p_0(t)/\sqrt{r-t}\)
+multiplied by
+\[
+ A(t)=\frac{t+4}{(t-x)\sqrt{t-l}}.
+\]
+This is positive and decreasing on \([R,r]\), since
+\(A'/A=1/(t+4)-1/(t-x)-1/(2(t-l))<0\).
+Integrating by parts against the positive primitive in
+\eqref{eq:prefix} proves the result. Reflection \(t\mapsto-t\)
+and oddness of \(L\) prove the left-tail assertion.
+\end{proof}
+
+\subsection{Points of positive model height}
+
+Both \(F\) and \(\psi\) are even and \(2\pi\)-periodic. Thus translating
+the point and the interval together by \(2\pi k\), or reflecting
+both in the origin, preserves \(K_I(x)\) with the corresponding
+change of interval. Suppose first \(x\in I\cap K\). In
+\eqref{eq:primitive}, the first difference vanishes and \(L(x)=0\).
+The integral over each nonempty component of \(I\setminus[-R,R]\)
+is strictly positive by Lemma~\ref{lem:tail} and \(|x|<R<4\). If \(I\) omits a portion of \(K\) of positive length,
+then \(H_I\psi_0(x)>0\). Thus \(K_I(x)\ge0\), strictly unless \(I=K\).
+The same holds on each translated interval in its own coordinates.
+Continuity gives nonnegativity at all model endpoints inside \(I\).
+
+\subsection{Points in the gaps}
+
+The remaining argument localizes any putative negative minimum close
+to an endpoint of \(I\). By \eqref{eq:H}, \(K_I\) extends continuously
+to \(\overline I\) with endpoint values \(\psi\ge0\). A negative
+minimum would therefore occur at a point \(x\in I\) in an open gap
+between model intervals. By symmetry arrange \(R<x\le\pi\). At
+\(\pi\) the minimum cannot be negative by \eqref{eq:ceiling}.
+Thus \(R<x<\pi\). Since \(F=-\cos\) and \(\psi=0\) near \(x\),
+\[
+ H_I F(x)>-\cos x,\qquad (H_I F)'(x)=\sin x .
+\]
+Let \(a=x-l\) and \(b=r-x\). The logarithmic derivative in \(x\) of
+the kernel in \eqref{eq:H} is
+\[
+ \frac{1}{2a}-\frac{1}{2b}+\frac{1}{t-x},
+\]
+of modulus at most \((1/a+1/b)/2\) on the exterior. Applying this
+bound to \(H_I(1-F)\) and using \eqref{eq:ceiling} gives
+\[
+ \sin x\le \tfrac12(1/a+1/b)(1-H_I F(x))
+     <\frac{1+\cos x}{\min(a,b)} .
+\]
+Consequently
+\[
+ \min(a,b)<\cot(x/2)\le\cot(R/2)<3/10 .
+\]
+For the last bound, \(R/2=\pi/4+1/2\) and
+\(\tan(1/2)\ge1/2+(1/2)^3/3>7/13\), by integrating
+\(\tan'=1+\tan^2\).
+
+If \(b<3/10\) keep the coordinates. Otherwise reflect the point and
+interval by \(t\mapsto 2\pi-t\). Denoting the resulting point and
+interval again by \(x\) and \((l,r)\), we have
+\begin{equation}\label{eq:gap}
+ R<x<2\pi-R<4,\qquad x<r<x+3/10.
+\end{equation}
+We claim \(L\) is nondecreasing on \([-R,r]\). We have already shown
+this up to \(2\pi-R\). For
+\(2\pi-R\le q\le2\pi-R+3/10\) put \(q'=2\pi-q\). The height \(y\)
+in \eqref{eq:profile} at \(q'\in[R-3/10,R]\) is less than one.
+Indeed, at height one the corresponding positive phase value is
+\[
+ \arccos(e^{-1})+\frac{\sqrt{1-e^{-2}}}{\sinh 1}
+ <5/4+1<R-3/10 .
+\]
+Here the height at zero exceeds one by \eqref{eq:profile}, and
+\(\cos(5/4)\le1-(5/4)^2/2+(5/4)^4/24<1/3<e^{-1}\).
+Hence by symmetry and \eqref{eq:profile}
+\[
+ 1-\re\cos X_*(q)\ge 1-e^{-1}\cosh1=(1-e^{-2})/2>3/7 .
+\]
+Also \(\xi(q)<9/10\) since
+\(9/10+\cot(9/20)<9/10+20/9<\pi<q\) and \(Q_*\) decreases on
+\((0,\pi/2)\). Thus \(1-\cos\xi(q)<81/200<3/7\), proving \(L'(q)>0\)
+by \eqref{eq:Lright}.
+
+Now apply \eqref{eq:primitive} in the coordinates \eqref{eq:gap}.
+The terms outside the integral are nonnegative. The divided difference
+on \(I\cap[-R,r]\) is nonnegative by the monotonicity just proved.
+If \(l<-R\), then on \((l,-R)\) the part with numerator \(-L(x)\)
+is positive since \(L(x)>0\) and \(t-x<0\). The part with numerator
+\(L(t)\) integrates to a positive number by Lemma~\ref{lem:tail}
+since \(x<4\). This rules out a negative minimum.
+
+Finally, an interval meeting no open model interval lies in a single
+closed gap. We can translate that gap to \([R,2\pi-R]\). There \(L\)
+is strictly increasing and \eqref{eq:primitive} is strictly positive.
+Together with the strictness on the open model intervals, this proves
+Proposition~\ref{prop:comparison}.
+
+\section{The bound and all equality cases}\label{sec:equality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:comparison} makes every term on the right of
+\eqref{eq:deficit} nonnegative. Hence \(M_n\le2/e\), and
+\eqref{eq:model} forces equality. We next identify the selected
+maximizer and then remove the selection.
+
+\smallskip
+\noindent\emph{Coincidence of intervals.}
+Since \(\rho>0\) and \(K_I\) is continuous inside \(I\), each
+\(K_I\) must vanish throughout \(I\). Every interval of \(\ints\)
+is therefore a model interval \(K+2\pi k\). No model interval can
+be missing. Its interior would lie in \(\{v=0\}\) with
+\(\rho\psi>0\), contradicting the first term of \eqref{eq:deficit}
+by periodicity. Thus the positive sets of \(v\) and \(\im X_*\)
+on the line coincide, and \(N=n\) since there are \(n\) model
+intervals per period \(T\).
+
+\smallskip
+\noindent\emph{Coincidence of heights.}
+Put \(D=X-X_*\), a bounded holomorphic function on \(\HH\) continuous
+up to the real line. If the periodic function \(u=\im D|_{\R}\)
+has a positive maximum \(m_0\), it occurs at a point \(x\) in a
+common interval \(I\). Consider
+\[
+ B_I=D-X_I+X_{*,I}.
+\]
+This is bounded and holomorphic in \(\HH\). Its boundary imaginary
+part is \(u+u\ind_I\) by \eqref{eq:trace}, so the Poisson formula
+gives \(\im B_I\le2m_0\) in \(\HH\), with equality at \(x\) on
+the boundary. On \(I\), \(B_I=D-\overline D\) is purely imaginary.
+Schwarz reflection therefore extends its imaginary part evenly
+across the interval. The point \(x\) becomes an interior maximum,
+forcing constancy by the strong maximum principle. This contradicts
+\(\im B_I\le m_0\) on the exterior of \(I\). Applying the same
+argument to \(-D\), with the signs of the two slit branches reversed,
+shows \(u=0\).
+
+It follows by the Poisson formula that \(D\) is a real constant.
+At imaginary infinity \(X(q)-q\to im\) and \(X_*(q)-q\to i\).
+Thus the real constant equals \(i(m-1)\), forcing \(m=1\) and then \(D=0\). The inverse equations then give \(Y=Y_*\)
+on the open image of \(X\), hence throughout \(\HH\).
+The selected function is \(f_*\). In particular each mass is \(1/n\),
+since the residues of \(Y\) and \(Y_*\) at their common poles are
+\(-2nm_j\) and \(-2\), respectively.
+
+\smallskip
+\noindent\emph{Removing the selection.}
+Every normalized maximizer has \(n\) atoms by minimality of \(N\)
+and Lemma~\ref{lem:atomic}. The selected one maximizes the
+nonnegative function \(H\) and has \(H=0\). Thus every such maximizer
+has masses \(1/n\), giving \(a_0=e^{-1}\). Averaging
+\eqref{eq:tau} at \(2\pi j/n\), \(0\le j<n\), now gives
+\(M_n-2a_0=0\). Nonnegativity forces these \(n\) points to be
+zeros. By Lemma~\ref{lem:atomic} they exhaust the zeros and give
+the full support. Finally,
+\[
+ \frac1n\sum_{x^n=1}\frac{x+z}{x-z}
+ =1+2\sum_{k\ge1}z^{kn}=\frac{1+z^n}{1-z^n}.
+\]
+Every normalized maximizer is therefore \(f_*\). Undoing the two
+rotations gives precisely the functions in the theorem, whose
+coefficients were computed after \eqref{eq:model}.
+\end{proof}
+
+\appendix
+\section{The Abel estimate}\label{sec:abel}
+
+We prove Lemma~\ref{lem:abel}. In this appendix write \(X=X_*\) and
+put
+\[
+ p(t)=\re\sin X(t),\qquad s(t)=\sin\xi(t)\quad(t\ge R),
+\]
+using \(p\) also on the whole line. Thus \(p\) is odd and
+\(2\pi\)-periodic. By \eqref{eq:Lright} it suffices to show
+\begin{equation}\label{eq:abelJ}
+ J(b)=\int_R^b(s(t)-p(t))k_b(t)\dr t>0,\qquad
+ k_b(t)=\frac{b+4}{(t+4)\sqrt{b-t}}\qquad(b>R).
+\end{equation}
+The factor \(b+4\) ensures a uniform bound on the integral along
+the vertical ray from \(b\). We first bound the contribution from
+the positive function \(s\). For large \(b\) we estimate the
+oscillatory term \(p\) by moving its integral onto two rays. All
+decimals below denote rational numbers.
+
+\subsection{The positive contribution}
+
+On \((R,\pi)\) we have \(s>p\) by \eqref{eq:Lright} and the strict
+increase of \(L\) there. On \([\pi,2\pi]\) we have \(s>0\ge p\)
+by oddness, periodicity and the sign of
+\(p(t)=\sin(\re X(t))\cosh(\im X(t))\) on \([0,\pi]\).
+This proves \eqref{eq:abelJ} for \(R<b\le2\pi\).
+
+For all \(t\ge R\) we claim
+\begin{equation}\label{eq:slower}
+ s(t)\ge\frac2t+\frac2{t^3}.
+\end{equation}
+Indeed \(s=2/(t-\xi+\tan(\xi/2))\), and
+\[
+ t\bigl(\xi-\tan(\xi/2)\bigr)=\xi^2+2\xi\cot\xi-1\ge1 .
+\]
+The expression \(\xi^2+2\xi\cot\xi-1\) tends to one as \(\xi\downarrow0\)
+and has derivative \(2\cot\xi(1-\xi\cot\xi)\ge0\) on \((0,\pi/2]\).
+It follows that \(s\ge2/(t-1/t)\), proving \eqref{eq:slower}.
+
+For \(b\ge2\pi\), set
+\[
+ A(b)=\int_\pi^b\frac2t k_b(t)\dr t .
+\]
+We will use
+\begin{equation}\label{eq:Jlower}
+ J(b)>0.14+A(b)-\int_\pi^b p(t)k_b(t)\dr t .
+\end{equation}
+To see this, on \([R,\pi]\) substitute \(t=Q_*(x)\), where
+\(x=X(t)\) runs from \(\pi/2\) to \(\pi\). Then
+\[
+ \int_R^\pi p(t)\dr t
+ =\bigl[-\cos x-\log(1-\cos x)\bigr]_{\pi/2}^{\pi}=1-\log2 .
+\]
+Writing \(b+4=(b-t)+(t+4)\) gives \(k_b(t)\ge2/\sqrt{t+4}\).
+On \([R,\pi]\) first use \(s-p\ge0\) to replace \(k_b\) by
+\(2/\sqrt{\pi+4}\). Next apply \eqref{eq:slower} on both sides of
+\(\pi\), keeping the correction \(2/t^3\) through \(2\pi\).
+It follows that
+\begin{align*}
+ &\int_R^\pi(s(t)-p(t))k_b(t)\dr t
+  +\int_\pi^b(s(t)-2/t)k_b(t)\dr t\\
+ &\quad\ge
+ \frac{2}{\sqrt{\pi+4}}\left(2\log\frac{\pi}{R}-1+\log2\right)
+ +\frac{2}{\sqrt{2\pi+4}}\left(\frac1{R^2}-\frac1{4\pi^2}\right)
+ >0.14 .
+\end{align*}
+This proves \eqref{eq:Jlower}.
+
+Put \(u=\sqrt{1-\pi/b}\). Partial fractions and the substitution
+\(\sqrt{b-t}\) give
+\begin{equation}\label{eq:A}
+ A(b)=(b+4)\left(
+ \frac{\atanh u}{\sqrt b}
+ -\frac{\atanh\sqrt{(b-\pi)/(b+4)}}{\sqrt{b+4}}\right).
+\end{equation}
+The function \(A\) is increasing. In fact, splitting \(b+4\) as
+above gives the alternative formula
+\[
+ A(b)=\frac{4\atanh u}{\sqrt b}
+        +\int_\pi^b\frac{2\sqrt{b-t}}{t(t+4)}\dr t .
+\]
+The derivative of the integral is at least
+\(2\atanh u/((b+4)\sqrt b)\), by replacing \(1/(t+4)\) by
+\(1/(b+4)\) after differentiation. This differentiation is valid
+since the upper endpoint term vanishes and the differentiated
+singularity is of order \(-1/2\) (equivalently, integrate the
+derivative first and use Fubini's theorem). Hence
+\[
+ A'(b)\ge\frac{2}{b\sqrt{b-\pi}}
+ \left(1-\frac4{b+4}u\atanh u\right)>0.
+\]
+Indeed \(\atanh u\le u/\sqrt{1-u^2}\) by differentiation, and
+\(4\sqrt{b/\pi}/(b+4)\le1/\sqrt\pi\). We will use the bounds
+\begin{equation}\label{eq:Avalues}
+ A(2\pi)>1.6,\qquad A(7.5)>1.76.
+\end{equation}
+
+\subsection{A holomorphic function with prescribed real part}
+
+We need a holomorphic function with boundary real part \(p\) that
+decays at imaginary infinity. By the expansion following \eqref{eq:Z},
+\[
+ V(q)=\sin X(q)-ie\cos q-i
+\]
+has these properties and is \(O(e^{-\im q})\) there. With \(C_1=\cosh 1\)
+we show for \(t\in\R\), \(y\ge0\) that
+\begin{equation}\label{eq:Vbounds}
+ \begin{aligned}
+ |V(t+iy)|&\le C_1 e^{-y}+(e-1-C_1)e^{-2y},\\
+ V(\pi+iy)&\in i\R,\qquad \im V(\pi+iy)\ge C_1 e^{-y}.
+ \end{aligned}
+\end{equation}
+
+Use disk coordinates \(z=e^{iq}\) and put
+\[
+ w(z)=e^{iX(q)},\qquad v_1(z)=iV(q).
+\]
+Periodicity makes these single valued. Both extend holomorphically
+at zero with value zero and continuously to the closed disk.
+By \eqref{eq:cancel}, \(V'=\cos X-1+ie\sin q\). Thus
+\[
+ (zv_1(z))'=iV(q)+V'(q)=w(z)+ez,\qquad
+ v_1(z)=\frac{ez}{2}+\int_0^1w(tz)\dr t .
+\]
+The inverse equation is \(w=z\exp(-(1+w)/(1-w))\), whence
+\[
+ T_0(|w(z)|)\le|z|,\qquad
+ T_0(u)=u\exp\left(\frac{1-u}{1+u}\right)
+\]
+because \(\re((1+w)/(1-w))\ge(1-|w|)/(1+|w|)\) in the disk.
+The function \(T_0\) increases strictly from zero to one on
+\([0,1]\), since \(1-2u/(1+u)^2>0\). On the negative radius,
+\(w(-r)\) is real by symmetry and nonpositive by the inverse
+equation. Equality holds in the preceding estimate there, so by
+continuity
+\[
+ |w(z)|\le U(r)=T_0^{-1}(r)=-w(-r)\qquad(|z|=r\le1).
+\]
+
+The quotient \(U(r)/r\), extended by continuity at zero, is
+increasing and convex. Indeed,
+\[
+ \frac{\dr}{\dr r}\frac{U(r)}r
+ =\frac{2\exp(2(U-1)/(1+U))}{1+U^2},
+\]
+and the logarithmic derivative of the right side with respect to
+\(U\) is \(4/(1+U)^2-2U/(1+U^2)\ge0\) for \(0\le U\le1\).
+The same monotonicity and convexity hold for
+\[
+ \frac{-v_1(-r)}r=\frac e2+\int_0^1t\,\frac{U(rt)}{rt}\dr t .
+\]
+Its endpoint values are \(C_1\) at zero, since \(U'(0)=1/e\),
+and \(e-1\) at one, since \(X(\pi)=\pi\). The integral formula
+for \(v_1\), followed by the chord bound for this convex function,
+therefore gives
+\[
+ |v_1(z)|\le -v_1(-r),\qquad
+ C_1 r\le -v_1(-r)\le C_1 r+(e-1-C_1)r^2 .
+\]
+Taking \(r=e^{-y}\) proves \eqref{eq:Vbounds}.
+
+\subsection{The range from \texorpdfstring{\(2\pi\)}{2 pi} to 7.5}
+
+Two real-variable bounds suffice here. First,
+\(p(t)\ge(e/2)\sin t\) on \([0,\pi]\). Indeed \(w\) maps the upper
+half of the disk into itself. It has \(w'(0)=1/e>0\), and a real
+value of \(w\) in the disk forces \(z\) real by the inverse equation.
+Now take imaginary parts in the integral formula for \(v_1(e^{it})\)
+and use \(p(t)=\im v_1(e^{it})\).
+
+Second, \(p'(t)\le3/2\) on \([0,\pi]\). For \(0\le t\le R\) use
+\eqref{eq:profile}, with \(\sinh y/y=1\) at zero, to get
+\[
+ \frac{\sinh y}{y}\le
+ 1+\frac12\left(\cosh y-\frac{\sinh y}{y}\right)
+ =1+\frac{\cos x}{2}.
+\]
+Indeed the coefficient of \(y^{2j}\) for \(j\ge1\) on the left
+is \(1/(2j+1)!\) and on the right \(j/(2j+1)!\).
+Thus \(\cosh y\le1+3\cos x/2\le5/2\) and
+\(p'=\re\cos X-1\le3/2\) by \eqref{eq:cancel}. On \([R,\pi]\),
+\(X\) is real and the same bound follows immediately.
+
+By oddness and periodicity, \(\int_\pi^{2\pi}(-p)\ge e\).
+For \(2\pi\le b\le7.5\),
+maximizing the denominator on \( -4\le t\le b\) gives
+\[
+ (t+4)\sqrt{b-t}\le 2(b+4)^{3/2}/(3\sqrt3).
+\] On \([2\pi,b]\) use
+\(p(t)\le3(t-2\pi)/2\). This gives
+\[
+ -\int_\pi^b p(t)k_b(t)\dr t
+ \ge\frac{3\sqrt3\,e}{2\sqrt{b+4}}
+    -\frac{2(b+4)(b-2\pi)^{3/2}}{2\pi+4}
+ >2-3.1 .
+\]
+Here the second term uses
+\(\int_{2\pi}^b(t-2\pi)/\sqrt{b-t}\dr t=4(b-2\pi)^{3/2}/3\).
+Equations \eqref{eq:Jlower} and \eqref{eq:Avalues} and monotonicity
+of \(A\) prove \(J(b)>0\) on this range.
+
+\subsection{The two vertical rays}
+
+Suppose \(b\ge7.5\). Continue \(k_b(q)\) from \((\pi,b)\) into
+\(\HH\) using the square root positive on that interval. The
+contour identity is
+\begin{equation}\label{eq:rays}
+ \int_\pi^b V(t)k_b(t)\dr t
+  = i\int_0^\infty V(\pi+iy)k_b(\pi+iy)\dr y
+    -i\int_0^\infty V(b+iy)k_b(b+iy)\dr y .
+\end{equation}
+Integrate on a rectangle with vertical sides at \(\pi,b\). The top
+edge vanishes at large height by \eqref{eq:Vbounds}. We can lower
+the bottom edge to the real line by continuity and the integrable
+majorant \(O(|q-b|^{-1/2})\) at \(b\). The pole at \(-4\) lies
+outside the rectangle.
+
+We need a lower bound for the negative real part of
+\eqref{eq:rays}. On the ray from \(b\), \(|k_b(b+iy)|\le y^{-1/2}\).
+Thus the absolute contribution is at most
+\begin{equation}\label{eq:cost}
+ \int_0^\infty\frac{C_1e^{-y}+(e-1-C_1)e^{-2y}}{\sqrt y}\dr y
+ =\sqrt\pi\left(C_1+\frac{e-1-C_1}{\sqrt2}\right)<2.96 .
+\end{equation}
+
+On the ray from \(\pi\) the integrand in the negative real part is
+\(\im V(\pi+iy)\,\re k_b(\pi+iy)\) by \eqref{eq:Vbounds}. Put
+\(h=\pi+4\), \(D=b-\pi\), \(u=y/h\), \(w_0=y/D\) and
+\(\alpha=\tfrac12\arctan w_0\). We have \(D\ge h/4\), so convexity
+of the tangent gives \(u\ge w_0/4\ge\tan(\alpha/2)\). Hence
+\[
+ \begin{aligned}
+ h\sqrt D\,\re\frac{1}{(h+iy)\sqrt{D-iy}}
+ &=\frac{\cos\alpha+u\sin\alpha}
+         {(1+u^2)(1+w_0^2)^{1/4}}\\
+ &\ge\frac{1}{(1+u^2)(1+w_0^2)^{1/4}}
+ \ge 1-u^2-w_0^2/4 .
+ \end{aligned}
+\]
+For the last step, the two factors of the reciprocal product lie
+in \([0,1]\) and their deficits from one are at most \(u^2\) and
+\(w_0^2/4\). In particular the real part is positive, so
+\eqref{eq:Vbounds} bounds the contribution from \(\pi\) below by
+\begin{equation}\label{eq:gain}
+ \frac{(b+4)C_1}{h\sqrt D}
+ \left(1-\frac2{h^2}-\frac{1}{2D^2}\right)
+ \ge\frac{2C_1}{\sqrt h}
+ \left(1-\frac2{h^2}-\frac{1}{2(7.5-\pi)^2}\right)>1.07 .
+\end{equation}
+Here we used \(\int_0^\infty y^2e^{-y}\dr y=2\) and
+\(b+4=D+h\ge2\sqrt{Dh}\).
+Since \(\re V(t)=p(t)\), combining \eqref{eq:Jlower},
+\eqref{eq:Avalues} and \eqref{eq:rays}--\eqref{eq:gain} gives
+\[
+ J(b)>0.14+1.76+1.07-2.96=0.01 .
+\]
+This completes the proof of Lemma~\ref{lem:abel}.
+
+\subsection{Numerical inequalities}
+
+For clarity, the rational enclosures used above can be obtained as
+follows. Use \(3.14159<\pi<3.14160\) and \(2.71828<e<2.71829\),
+from the seven- and eight-term alternating sums in
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\) and the exponential series
+through \(1/12!\) with remainder less than \(2/13!\), respectively.
+For \(0\le u<1\) use
+\[
+ 0\le\atanh u-\sum_{j=0}^{19}\frac{u^{2j+1}}{2j+1}
+ \le\frac{u^{41}}{41(1-u^2)},\qquad
+ \log x=2\atanh\frac{x-1}{x+1}\quad(x\ge1).
+\]
+The remainder follows by summing a geometric majorant. In
+\eqref{eq:A} these bounds give
+\[
+ \begin{aligned}
+ A(2\pi)&>10.28(0.8813/2.5067-0.6225/3.2067)>1.6,\\
+ A(7.5)&>11.5(1.0016/2.7387-0.7180/3.3911)>1.76 .
+ \end{aligned}
+\]
+For the correction in \eqref{eq:Jlower} use the upper bound for
+\(R\), lower bounds for \(\pi\) in the two parentheses and upper
+bounds in both square roots. The two terms then exceed \(0.0704\)
+and \(0.0785\), respectively. For the short range both estimates are
+weakest at \(b=7.5\), where the gain exceeds \(2.08\) and the cost
+is below \(3.01\). In \eqref{eq:cost} and \eqref{eq:gain} bound
+\(C_1=(e+1/e)/2\) by substituting the indicated endpoints in each
+term, giving an upper bound of \(2.955\) and a lower bound of
+\(1.079\), respectively. In all these substitutions one may round the square roots
+outwards to multiples of \(10^{-12}\) by squaring the endpoints.
+
+\section*{Acknowledgment}
+Mira guided the work. OpenAI's GPT-6 models in Codex developed the mathematical arguments,
+the code and the Lean formalization. GPT-6.3 Astra drafted this paper.
+
+\begin{thebibliography}{9}
+
+\bibitem{HSZ}
+J.~A. Hummel, S.~Scheinberg and L.~Zalcman,
+\href{https://doi.org/10.1007/BF02813302}{A coefficient problem for
+bounded nonvanishing functions}, \emph{J. Analyse Math.}
+\textbf{31} (1977), 169--190.
+
+\bibitem{Krzyz}
+J.~Krzyż, \href{https://publications.mfo.de/bitstream/handle/mfo/2643/Report_01_06.pdf?isAllowed=y&sequence=1\#page=12}{A coefficient problem for bounded non-vanishing functions},
+in \emph{Funktionentheorie}, Mathematisches Forschungsinstitut
+Oberwolfach, Report 06/2001, p.~12. Restatement of the problem from
+\emph{Ann. Polon. Math.} \textbf{20} (1967--68), p.~314.
+
+\bibitem{MSUV}
+M.~J. Martín, E.~T. Sawyer, I.~Uriarte-Tuero and D.~Vukotić,
+\href{https://doi.org/10.1016/j.aim.2014.12.031}{The Krzyż conjecture
+revisited}, \emph{Adv. Math.} \textbf{273} (2015), 716--745.
+Page and equation references are to
+\href{https://arxiv.org/pdf/1311.7668v3}{arXiv:1311.7668v3}.
+
+\bibitem{Tanaka}
+T.~Tanaka, A kernel-verified uniform bound of 0.85084 for the
+Krzyż coefficient problem,
+\href{https://hexagonmath.org/pdf/2612.00913v1}{Hexagon 2612.00913v1}
+(2026).
+
+\bibitem{Wikstrom}
+F.~Wikström, A computer-assisted proof of Krzyż's conjecture for the
+sixth coefficient,
+\href{https://arxiv.org/pdf/2610.15206v2}{arXiv:2610.15206v2} (2026).
+
+\bibitem{Xie}
+X.~Xie, Krzyż's conjecture for the seventh coefficient,
+\href{https://arxiv.org/pdf/2611.00397v1}{arXiv:2611.00397v1} (2026).
+
+\end{thebibliography}
+\end{document}

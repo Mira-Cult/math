@@ -1,0 +1,469 @@
+# A connected weakening missing a unary value
+
+This is the structural step of the [width argument](taylor-bound.md).
+We adapt the synchronized paths in
+[Peng–Wu, Proposition 5.2](../references.md#pw26) and the reductions in
+[Zhuk, §§2–3](../references.md#zhuk24), cited as Z. We allow an
+unlinked conclusion so that the input need not satisfy the
+irreducibility hypothesis of Z Theorem 41. We use the strong
+subuniverse results from Z §2 as external theorems. Below we give the
+arguments for the needed parts of §3, where one must track which
+domains have cycle consistency.
+
+## Statement
+
+Use finite nonempty domains with a common special idempotent weak
+near-unanimity operation $`w`$ of arity $`s\ge3`$, meaning that
+$`f_a(b)=w(b,a,\ldots,a)`$ is idempotent as a unary function for each
+$`a`$. Use the single-operation signature. An instance has compatible
+relations on nonempty scopes of distinct variables, called rows. We
+ignore isolated variables. A relation is subdirect when it projects onto each domain.
+A path alternates variables with rows incident at the two adjacent
+variables. A step relates pairs in the corresponding binary projection.
+Cycle consistency means all rows are subdirect and every closed path
+can return from any starting value to that same value.
+
+A weakening uses a subset of the variables and compatible rows each
+implied by one old row on a subset of its scope. A row at a coordinate
+has a **fork** relating entries interchangeable in some pair of tuples
+agreeing elsewhere. The row is rectangular when this interchange is
+allowed in every tuple, at every coordinate. Two rows are adjacent if
+at a shared variable their forks admit a bridge with reflexive trace,
+as defined below.
+
+**Lemma.** If a cycle-consistent instance is unsatisfiable, it has a
+weakening $`J`$ which omits some value at some variable among its
+solutions over the original domains. Its rows have no dummy arguments,
+are rectangular with irreducible forks, and form a connected graph
+under adjacency. Moreover $`J`$ is crucial in some nonempty strong box.
+In particular each row has a missing tuple repairable separately at
+any one position.
+
+We call such a weakening with linear forks a certificate. The proof
+will give this stronger conclusion. A certificate of a weakening is one for the
+initial instance. We use connectedness under adjacency throughout.
+The original-domain incidence graph is connected on the participating
+variables, but paths need not connect all the values of a variable.
+
+<a id="bridges"></a>
+
+## Terminology from Z §§2.1–2.2
+
+A congruence $`\delta`$ is a compatible equivalence relation. Saturation
+under $`\delta`$ means closure under replacing an entry by a congruent
+one. A proper congruence is **irreducible** when any intersection of
+strictly larger compatible binary relations saturated under it still
+strictly contains it. Write $`\delta^*`$ for their intersection.
+
+A bridge from $`\delta`$ to $`\epsilon`$ is a compatible four-place relation
+on two pairs. Its two projections strictly contain the respective
+congruences. It is saturated under them in the respective positions.
+In each tuple, membership of the first pair in $`\delta`$ is equivalent to
+membership of the last pair in $`\epsilon`$. Its trace consists of
+$`(u,v)`$ with $`(u,u,v,v)`$ in the bridge.
+Compose bridges by identifying the middle pair. The two projections on
+that pair are compatible relations strictly containing and saturated
+under the middle congruence. By irreducibility in Zhuk's sense their
+intersection still strictly contains it. Hence both outer projections
+remain strict, and the other properties persist. Traces compose by
+ordinary relational composition, since saturation allows any middle
+congruent pair to be replaced by a diagonal one.
+
+A self-bridge with reflexive trace is always available by identifying
+the two pairs modulo the congruence. Bridges may be reversed.
+
+An irreducible $`\delta`$ is linear when $`\delta^*`$ is a congruence and
+there is one compatible relation on quadruples within its classes
+that, modulo $`\delta`$ on each class, is $`x_1-x_2=x_3-x_4`$ in vector
+space coordinates over a common prime field. Other irreducible
+congruences are called PC. A bridge between irreducible congruences
+forces the same type at each end by Z Lemma 8.
+
+Here is the notation for a strong restriction $`C\ll^A B`$. It is a
+possibly empty chain of the following nonempty proper subuniverse
+cuts inside $`A`$, going from $`B`$ down to $`C`$. We write $`C\ll A`$ for
+the full upper domain. In a box every coordinate is restricted in
+this way.
+
+* A binary absorbing cut (BA) uses a binary term whose output lies in
+  the subset whenever either input does. A central cut uses a subset
+  $`C`$ absorbing by a term of arbitrary arity when all but at most one
+  input belong to $`C`$, and satisfying the additional separation
+  condition of Z §2.2. For $`a\notin C`$, the pair $`(a,a)`$ must be
+  absent from the subalgebra generated by
+  $`(\{a\}\times C)\cup(C\times\{a\})`$. These cuts concern
+  subuniverses. Centrality of a congruence in the width argument
+  concerns the term condition.
+* A cut of type S contains a nonempty proper subuniverse of the
+  current upper domain which is both binary absorbing and central
+  in that domain. Absence of such a subset is
+  called S-freeness.
+* A dividing cut $`C<^A_{T(\sigma)}B`$ uses an irreducible congruence
+  $`\sigma`$ of $`A`$ with $`B^2\subseteq\sigma^*`$ and with $`B/\sigma`$
+  free of proper binary absorbing and central subuniverses. It
+  intersects $`B`$ with a $`\sigma`$-class. Its type is linear or PC
+  according to $`\sigma`$. We call the nonempty intersection of any
+  collection of dividing cuts from the same upper domain an MD
+  restriction, allowing the upper domain itself. It gives a strong
+  restriction by Z Lemma 23.
+
+## Cruciality
+
+One-consistency in a nonempty box $`U`$ means that every row restricted
+to it projects onto every corresponding $`U_x`$. Cruciality means
+unsatisfiability inside $`U`$, no dummy arguments, and solvability in
+$`U`$ upon replacing any one row $`c`$ by all its strictly weaker
+compatible consequences on its scope or subscopes. Strictness always
+uses the original full domains. The resulting assignment is a
+critical witness for $`c`$. Its restriction violates $`c`$ but has a
+repair at every individual coordinate by the consequence projecting
+that coordinate away. Any weakening lacking $`c`$ is satisfied by this
+assignment. Here rows are identified up to scope permutation and
+deletion of dummies. A crucial weakening retaining all the old rows
+must coincide with the old instance, since any extra implied row is
+redundant.
+
+## Incompatible cuts
+
+Suppose $`R`$ is a subdirect compatible relation on the original sorts and
+$`L\ll R`$ a strong subuniverse. A list of single-coordinate strong cuts at $`i`$
+has the form $`C_i<_{T_i(\sigma_i)}^{D_i} B_i\ll D_i`$, with
+$`L\subseteq p_i^{-1}(B_i)`$. Indices may repeat. Suppose the list gives an
+inclusion-minimal incompatibility on $`L`$, of length at least two. The cuts on
+$`L`$ obtained by intersecting $`p_i^{-1}(C_i)`$ with $`L`$ are proper and nonempty,
+by minimality, and are of the same types with pulled-back congruences, by Z
+Lemmas 14(bt) and 20(t). Z Theorem 21, with ambient algebra $`R`$ and every
+upper subuniverse equal to $`L`$, applies. In particular the types must all
+coincide, none is S, and the length is two in the central or PC case. In
+either dividing case each pair of cut congruences has a bridge with trace
+containing the original two-coordinate projection of $`R`$. Indeed in the linear
+case Theorem 21(l) supplies a bridge between the pulled-back congruences whose
+trace contains the diagonal of $`R`$, and in the PC case Theorem 21(pc) gives
+equal pullbacks. Project the bridge to the corresponding coordinates, to
+obtain the desired bridge. Saturation and reflection descend
+because the two congruences are pullbacks under surjections, and
+strictness descends for the same reason. If $`i=j`$ the trace contains
+the diagonal.
+
+## Tree restrictions (Z Lemmas 35–37)
+
+To obtain a crucial weakening in a prescribed unsatisfiable box, delete dummy
+coordinates, replace a noncritical row by all its strictly weaker compatible
+consequences on subscopes, and repeat. Use one representative for each
+distinct row after deleting dummies. This terminates because the multiset of
+ranks in the finite partial order of compatible consequences decreases. Every
+path in a weakening may be read with parent rows instead, shrinking its
+endpoint relation. Cycle consistency therefore passes to every weakening.
+
+For any initial box of compatible unary subsets, repeatedly delete values
+lacking a supporting tuple of a row within the current box. All sets remain
+compatible. The terminal box is the greatest one-consistent restriction inside
+the initial box, and each of its coordinates is the root projection of a
+finite tree of copies of original rows with variables restricted to their
+initial subsets. This follows by unrolling synchronous pruning rounds. At a
+variable $`x`$, add a separate copy of every incident row with root $`x`$, and at
+each of its other positions attach a fresh tree expressing survival of the
+preceding round. Include the preceding tree at $`x`$ as well. One-consistency of
+the full instance makes the tree's original solution set subdirect via
+successive extension at one shared variable. So if the initial subsets are
+strong and the terminal sets nonempty, those sets are strong by Z Corollary
+18(r1). For a nonempty box surviving pruning we thus have a connected rooted
+tree for each root domain. We call this greatest one-consistent restriction
+the hull.
+
+Let $`U\ll D`$ be one-consistent, and impose a single proper BA, central, or PC
+cut $`B`$ at $`z`$. We show that no rooted tree above loses all its solutions. Its
+solution sets over $`D`$ and over $`U`$ are respectively subdirect over those
+domains. For BA, combine, using the binary absorbing term, one $`U`$-solution
+for each copy of $`z`$ realizing $`B`$ there. Once in $`B`$ a coordinate stays there
+under combination. For central or PC cuts, assume a minimal infeasible set of
+copies. It has at least two members by subdirectness over $`U`$. Apply the
+incompatible-cuts observation with $`R`$ the original tree solutions and
+$`L=R\cap\prod U_i\ll R`$ by Z Corollary 18(r). There are exactly two copies.
+They can simultaneously realize a common fixed $`b\in B`$ in an original-domain
+solution by cycle consistency on the path between them and extension along
+off-path branches. Starting from $`D`$ with those two domains already lowered to
+$`U_z`$, lower the other domains one strong step at a time to $`U`$. At the first
+failure of the pair of cuts to $`B`$, the two cuts and this last strong step
+form a minimal incompatibility of length three. Indeed either copy alone is
+feasible even on $`U`$, and both were feasible before that step. The prior
+restricted relation is strong by Z Corollary 18(r). This contradicts the
+central or PC length bound.
+
+Consequently the hull $`V`$ after the cut is nonempty, proper, and strong. For
+BA and central cuts $`V_x`$ is either $`U_x`$ or of the same cut type therein. In
+the tree over $`U`$ the intersection of the preimages of $`B`$ over all copies is
+absorbing with the same term, binary for BA. In the central case the
+intersection is central as well. A tuple outside it fails at some copy, so a
+failure of central separation of that tuple would project to a failure at this
+copy for $`B`$. Project the restricted solution relation onto the root using Z
+Lemma 14(fs) on the subdirect tree solution algebra over $`U`$.
+
+<a id="within-row"></a>
+
+## Rectangularity and homogeneity (Z Lemmas 31–33, 38)
+
+For a one-consistent strong box $`U`$ with S-free coordinates, let $`W_i`$ be the
+intersection inside $`U_i`$ of all dividing classes through $`a_i\in U_i`$. In
+this minimal MD box through $`a`$, every occupied row projects onto the entire
+box at each incidence. By Z Corollary 18(m1) the projection is an intersection
+of dividing classes inside $`U_x`$, since $`U_x`$ is S-free. Each such class that
+meets the minimal MD box through $`a_x`$ contains that entire box.
+
+Suppose instead a row $`R`$ has no tuple in such an MD box $`W`$, and has a
+critical witness $`a\in W`$. To prove rectangularity at $`i`$, consider $`R`$ as a
+binary subdirect relation between $`D_i`$ and the projection $`D'`$ to all the
+other variables. The upper subsets $`U_i`$ and $`D'\cap\prod_{j\ne i}U_j`$ are
+strong and support a tuple of $`R`$. The lower subsets $`W_i`$ and
+$`D'\cap\prod_{j\ne i}W_j`$ are MD restrictions therein by Z Corollary 18(r,m),
+and nonempty by the single-coordinate repair of $`a`$. A strictly larger
+rectangular closure would be a compatible strict weakening of $`R`$, hence
+contain $`a`$. Z Lemma 24 would then give a tuple of $`R`$ in $`W`$, impossible. The
+closure is compatible because alternating binary compositions of the relation
+and its converse give its increasing rectangular closure on the two factors.
+
+For any rectangular crucial row at any box, its fork $`\gamma_i`$ is an
+irreducible congruence. Reflexivity uses full subdirectness, transitivity
+follows from rectangularity, and compatibility follows by projection. If a
+family of strictly larger compatible binary relations stable under $`\gamma_i`$
+had intersection $`\gamma_i`$, weakening the row by allowing an $`i`$-entry change
+along each one would give strict weakenings with intersection exactly the row.
+Indeed the possible old entries at fixed complementary tuple form a single
+$`\gamma_i`$-class whenever nonempty. This contradicts cruciality. For distinct
+$`i,j`$, the relation on pairs $`(u_i,v_i,u_j,v_j)`$ of two row tuples agreeing
+off those positions is a bridge between the two forks. Rectangularity gives
+saturation and reflection, and repairs of the critical witness separately at
+$`i`$ and $`j`$ give a pair outside the two forks. The trace contains the binary
+projection. Z Lemma 8 applied in either direction now shows that all incidence
+forks of this row are linear or all are PC. An adjacency chain now gives a
+bridge between any specified incidences
+at its ends. Cross rows with these bridges and change rows at adjacent
+variables using the reflexive traces. The resulting trace contains
+all pairs realized by the corresponding path.
+
+## Single-cut bridge (the part of Z Lemma 39 needed here)
+
+Let $`I`$ have subdirect original solution set $`R`$. A row $`c`$ is rectangular
+with an irreducible fork $`\gamma`$ at $`x`$. Its type is linear or PC. Suppose
+$`I`$ has a solution on $`U\ll D`$ but none in the box $`V`$ obtained by one proper
+dividing, BA, or central cut $`B`$ at $`z`$. In the BA or central case suppose
+$`\gamma`$ linear. Weakening $`c`$ restores a solution in $`V`$. We show that the
+absorbing cases are impossible, and the dividing case has the same type as
+$`\gamma`$ and a bridge from its congruence $`\xi`$ to $`\gamma`$ with trace
+containing $`R(z,x)`$.
+
+Replace $`x`$ at this occurrence by a fresh $`x'`$ and add $`\gamma^*(x,x')`$ in the
+notation of Z §2.1. Let $`P`$ be the enlarged solution relation on full domains.
+It is subdirect since each original solution extends diagonally. Write $`P^W`$
+for restrictions to a box $`W`$ on the old variables, leaving $`x'`$ free. The
+projection $`S=P^V(x')`$ is nonempty, since the split relation projected back to
+the old scope strictly weakens $`c`$. Strictness follows from a pair in
+$`\gamma^*\setminus\gamma`$ and subdirectness of the original row. Moreover $`S`$
+is $`\gamma`$-saturated by rectangularity and saturation of $`\gamma^*`$.
+
+Choose a componentwise minimal $`W`$ among $`U\ll W\ll D`$ such that $`R^W(x)`$
+meets $`S`$, using the ambient strong-chain notation of Z. This exists by
+subdirectness. If $`W=U`$, take $`y=z`$, $`G=B`$, $`W'=V`$. Otherwise choose any
+single step $`G<W_y`$ towards $`U_y`$ in one of the witnessing chains, and write
+$`W'`$ for the resulting box. In both cases $`R^{W'}(x)\cap S=\emptyset`$.
+
+The cut $`G`$ has the same type as $`B`$. For dividing cuts with congruences
+$`\xi,\nu`$ respectively there is a bridge $`\xi\to\nu`$ whose trace contains
+$`R(z,y)`$. This is immediate if $`W=U`$. Otherwise consider the subdirect
+relation on two separate copies
+
+```math
+T=\{(p,r)\in P\times R:p_{x'}\mathrel\gamma r_x\}.
+```
+
+Restrict to $`p\in P^U`$, $`r\in R^W`$, obtaining a strong subuniverse by Z
+Corollary 18(r). The cuts $`p_z\in B`$ and $`r_y\in G`$ are incompatible by
+$`R^{W'}(x)\cap S=\emptyset`$ and saturation. The first alone is possible by the
+defining property of $`W`$, and the second alone by taking a diagonal extension
+of an original $`U`$-solution, as $`U\subseteq W'`$ when $`W\ne U`$. The
+incompatible-cuts observation gives the assertion.
+
+The nonempty saturated set $`F=S\cap(R^W(x)\circ\gamma)`$ is strong by Z
+Corollary 18(r1) applied to $`T`$ with $`p\in P^V,r\in R^W`$. Choose a
+$`\gamma`$-block $`E`$ inside it with $`\{E\}\ll D_x/\gamma`$, by Z Corollary 15(f)
+and repeated use of Lemma 13. The lifted block is strong by Corollary 16(f).
+
+Inside $`P`$ take the strong subuniverse
+
+```math
+L=\{p\in P^W:p_{x'}\in E\},\qquad L'=\{p\in L:p_y\in G\}.
+```
+
+Some $`p\in L`$ has $`p_x\in E`$ by extending an original $`W`$-solution through
+$`E`$. Also $`L'\ne\emptyset`$ by $`E\subseteq S`$ and $`V\subseteq W'`$. But
+$`p\in L'`$ cannot have $`p_x\in E`$. Otherwise its two entries agree modulo
+$`\gamma`$, giving an original $`W'`$-solution through $`E\subseteq S`$.
+
+If $`G`$ is BA or central, $`L'`$ absorbs $`L`$ by the term for $`G`$. Consequently
+the proper nonempty subset $`L'(x)/\gamma`$ absorbs $`L(x)/\gamma`$. Both lie in
+the same $`\gamma^*/\gamma`$-block since $`\gamma`$ is linear and $`x'`$ lies in
+$`E`$. This is impossible. In the abelian coordinates of Z §2.2 the WNU
+preserves the parallelogram relation, so is affine. Idempotence and the WNU
+identities make every coefficient the same invertible scalar $`1/s`$ over the
+prime field, where $`s`$ is the arity. A term operation is therefore scalar
+affine with coefficients summing to one. Some argument has nonzero
+coefficient. Fixing all others in the proposed absorber gives an injective map
+of the finite set $`L(x)/\gamma`$ into that proper subset.
+
+Finally let $`G`$ be dividing. Lift the chain down to $`\{E\}`$ in $`D_x/\gamma`$ to
+a strong chain $`D_x=Z_0>\dots>Z_m=E`$ by Z Lemma 14(bt). Let $`j`$ be the first
+step at which $`L'(x)`$ no longer meets $`Z_j`$. Inside
+$`L\cap\{p:p_x\in Z_{j-1}\}`$, strong by Z Lemma 20(i), the two cuts $`p_y\in G`$
+and $`p_x\in Z_j`$ are minimally incompatible. Hence the latter is dividing of
+the same type and uses a congruence $`\lambda\supseteq\gamma`$ pulled from the
+quotient chain. There is a bridge $`\nu\to\lambda`$ whose trace contains
+$`P(y,x)`$, hence $`R(y,x)`$. If $`\lambda\supsetneq\gamma`$, then
+$`\lambda\supseteq\gamma^*`$ by irreducibility. Every tuple in the upper set
+already has $`p_x\mathrel{\gamma^*}p_{x'}`$ with $`p_{x'}\in E\subseteq Z_j`$,
+forcing $`p_x\in Z_j`$ and contradicting incompatibility. Thus $`\lambda=\gamma`$.
+Compose the bridges to obtain trace containing $`R(z,x)`$ as claimed.
+
+## Simultaneous absorbing cuts (Z Corollary 40)
+
+If every row is linear, the original solution set subdirect, and $`I`$ has a
+solution on $`U`$ but is crucial on a simultaneous BA or central reduction $`V`$,
+lower coordinates one at a time until the first failure of solvability.
+Weakening any row restores a solution even in $`V`$. This contradicts the
+single-cut argument.
+
+## Induction for the lemma
+
+We prove the following stronger alternative. If $`I`$ is crucial in
+a one-consistent nonempty strong box $`U\ll D`$, either there is a
+certificate, or $`I`$ itself is connected under adjacency, rectangular
+with linear forks, and has a subdirect solution set on $`D`$. This
+implies the lemma by the crucial weakening procedure on the full
+domains, since $`D\ll D`$ is reflexive.
+
+Assume there is no certificate. Induct on $`\sum_x|U_x|`$. At least
+one $`U_x`$ is nonsingleton by one-consistency and unsatisfiability in
+$`U`$. Every weakening used below inherits cycle consistency.
+
+### Absorption and rectangularity
+
+If some $`U_x`$ has a proper binary absorbing or central subuniverse, the tree
+restriction argument gives a strictly smaller, nonempty, one-consistent
+$`V\le_T U`$ for that same type $`T\in\{\mathrm{BA},\mathrm C\}`$. Every weakening
+having a solution in $`U`$ must then have one in $`V`$. Otherwise weaken that
+instance further to a crucial one in $`V`$ by crucial weakening. Its
+$`V`$-restriction is still one-consistent and its $`U`$-restriction solvable. It
+admits no certificate, so induction gives a linear-type instance with
+subdirect solution set on the original domains. The simultaneous absorbing-cut
+argument excludes even one linear row being crucial there in $`V`$, a
+contradiction. Consequently all the critical witnesses can be replaced by
+witnesses in $`V`$. Now $`I`$ is itself crucial in $`V`$ and induction applies.
+
+In the remaining case all $`U_x`$ are free of proper binary absorbing and
+central subuniverses, hence S-free in Z's terminology. By Z Lemma 13 some
+$`U_z`$ has a dividing congruence $`\delta`$ on $`D_z`$. This means its blocks cut
+$`U_z`$ into more than one part, with the additional properties in Z §2.2, p.11.
+Its type is linear or PC.
+
+For a row $`c`$, take a critical witness $`a`$ and restrict each $`U_x`$ to the
+intersection of all its dividing classes through $`a_x`$, keeping $`U_x`$ when
+there are none. This is the minimal MD restriction containing $`a_x`$, strict at
+least at $`z`$, and strong by Z Lemma 23. If every row is occupied, the minimal
+MD argument gives one-consistency. Weaken to make the instance crucial there.
+The row $`c`$ is retained by the witness $`a`$, hence is rectangular by induction.
+If a row is empty, it must be $`c`$. As a one-row instance it is crucial in this
+restriction by $`a`$, so the empty-row argument gives rectangularity. This
+proves rectangularity for every row. Write $`\gamma_{c,x}`$ for each incidence
+fork.
+
+### Any nonempty root-class hull gives paths to its retained rows
+
+Fix a $`\delta`$-block $`B`$ intersecting $`U_z`$ and let $`H`$ be the greatest
+one-consistent restriction within $`U`$ with $`z`$ restricted to $`B\cap U_z`$.
+Suppose $`H`$ is nonempty. It is strong by the tree construction and strictly
+smaller than $`U`$. Weaken $`I`$ to an instance $`F`$ crucial in $`H`$. Induction says
+$`F`$ is connected, linear and solution-subdirect on the original $`D`$. If $`F=I`$
+we are done. Otherwise $`F`$ has a solution in $`U`$ by the critical-witness
+observation.
+
+For each participating $`y`$ of $`F`$, attach to $`y`$ a fresh tree-covering of $`I`$
+from that construction that realizes $`H_y`$ when all its variables use $`U`$ and
+every copy of $`z`$ uses $`B`$. Trees meet the core $`F`$ only in their roots.
+Denote this enlarged instance by $`E`$. Its solution set on $`D`$ is subdirect,
+since every root value extends into each tree by one-consistency, and a value
+at a tree vertex can be extended first in the tree, then in the core and the
+other trees. Likewise $`E`$ has a solution on $`U`$ before the extra restrictions
+to $`B`$. Imposing them on every copy of $`z`$ destroys all such solutions, since
+a core solution would be in $`H`$. Weakening any core row restores a solution
+under all those restrictions by cruciality of $`F`$ in $`H`$.
+
+Choose a minimal subset of the copies giving this failure, and let $`t`$ be one
+of them. The box $`U`$ on the enlarged instance, with all the chosen
+restrictions except that at $`t`$, is strong, solvable, and rendered unsolvable
+by the one dividing restriction at $`t`$. Take $`y`$ to be the root of the
+attached tree containing $`t`$, allowing $`y=t`$ when $`t`$ belongs to the core.
+Choose a core row $`d`$ containing $`y`$. This row is linear, and its weakening
+restores a solution, so the single-cut bridge argument gives that $`\delta`$ is
+linear and a bridge from $`\delta`$ to $`\gamma_{d,y}`$ with trace containing the
+projection of the original-domain solutions of $`E`$ on $`t,y`$. This projection
+contains the pairs realized by the simple path in the attached tree, since its
+witnesses extend along the off-path branches, through the subdirect core, and
+through the other trees. At $`t=y`$ use the diagonal. Extend this bridge via
+adjacency in $`F`$. We get, for *every* incidence of every retained row, a
+bridge from $`\delta`$ with trace containing all pairs realized by some path in
+$`I`$ from $`z`$ to that incidence.
+
+If $`\delta`$ were PC, the tree argument would provide a nonempty hull by
+cutting at any one of its dividing classes. The preceding argument either
+concludes the proof with $`I=F`$ or contradicts PC type. We may therefore assume
+$`\delta`$ is linear.
+
+### Carried classes and synchronization
+
+Call a dividing congruence $`\sigma`$ for $`U_x`$ carried if some bridge from
+$`\delta`$ to $`\sigma`$ has trace containing all realized pairs of a path in $`I`$
+from $`z`$ to $`x`$. In particular $`\delta`$ is carried, by the trivial
+self-bridge. For any row $`c`$ with critical witness $`a`$, let $`W_x`$ be the
+intersection in $`U_x`$ of every carried class containing $`a_x`$. Thus $`a\in W`$.
+
+If $`c`$ is empty in $`W`$, choose a minimal incompatible family of the carried
+restrictions on $`c`$. By the incompatible-cuts argument they all have one type
+$`T`$. In the box $`V`$ given by these restrictions alone inside $`U`$, the single
+row $`c`$ is crucial by $`a`$, and $`V\le_{\mathrm{M}T}U`$. We already know all its
+forks are irreducible and the row is rectangular. Remove one selected
+restriction, say a class of $`\sigma`$ at $`x`$. The enlarged box is strong and
+solvable for $`c`$. Restoring that restriction is a proper dividing cut of the
+same type by Z Lemma 20(t), and weakening $`c`$ restores a solution. Apply the
+single-cut bridge argument to the single-row instance with its subdirect
+original solutions. For each incidence $`i`$ this gives a bridge from $`\sigma`$
+to $`\gamma_{c,i}`$ with trace containing the $`x,i`$ projection of $`c`$. Compose
+with the carrying bridge to $`\sigma`$, and extend the carrying path along $`c`$.
+
+Otherwise every row is occupied in $`W`$, using $`a`$ for all other rows. We claim
+$`W`$ is one-consistent. For a row $`R`$ and coordinate $`x`$, impose $`W`$ at the
+other coordinates and keep $`U_x`$ at $`x`$. Its projection to $`x`$ is nonempty and
+is an intersection of dividing classes within $`U_x`$ by Z Corollary 18(m1),
+using one-consistency in $`U`$ and S-freeness of $`U_x`$. If some $`v\in W_x`$ is
+excluded, one such divisor $`\lambda`$ has a block containing the projection but
+excluding $`v`$. Add the incompatible $`\lambda`$-class of $`v`$ at $`x`$ to the other
+coordinates' restrictions. A minimal incompatible family contains this new
+class and some carried class at another coordinate. The preceding bridge
+argument makes $`\lambda`$ carried by composing the witness path and the step in
+$`R`$. Since the row is occupied in $`W`$, its $`W`$-tuple has $`x`$-entry both in the
+projection and in $`W_x`$. But $`W_x`$ lies in a single $`\lambda`$-block,
+contradicting the choice of $`v`$.
+
+Hence $`W`$ is contained in the root-class hull $`H`$ through $`a_z`$. The witness
+$`a`$ remains critical for $`c`$ there, so every weakening crucial in $`H`$ retains
+$`c`$. The nonempty-hull argument now supplies the required bridge and path to
+each of its incidences.
+
+Finally, for two rows sharing $`x`$, reverse the first obtained bridge and
+compose it with the second through $`\delta`$. The trace contains the endpoint
+relation of the reversed first path followed by the second. This closed path
+at $`x`$ realizes every diagonal pair by cycle consistency. Thus the rows are
+adjacent. Cruciality forces the incidence graph to be connected, since
+otherwise one unsatisfiable component in $`U`$ would persist on weakening a row
+in any other component. Therefore $`I`$ is connected in Z's sense. Each fork is
+linear by the bridge from the linear $`\delta`$ and Z Lemma 8. If the
+original-domain solution set is not subdirect, then $`J=I`$ itself is a
+certificate, a contradiction. This completes the induction.
