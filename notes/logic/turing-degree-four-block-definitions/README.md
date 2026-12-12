@@ -8,7 +8,7 @@ The Turing degrees are equivalence classes of subsets of the natural numbers und
 
 **Theorem.** Every arithmetical Turing degree is a parameter-free singleton in $`\mathcal D`$ definable by a $`\Pi_4`$ formula, and also by a $`\Sigma_4`$ formula. From any valid index for a computable binary approximation to a $`\Delta^0_2`$ representative, one can compute the syntax of both definitions uniformly.
 
-In particular this holds for every degree at or below $`0'`$, the degree of the halting problem. Two distinct minimal degrees below $`0'`$ have the same parameter-free two-block one-types, so two blocks do not suffice for all such degrees. The optimal uniform **bound on block count** is therefore either three or four; no three-block construction is asserted here.
+In particular this holds for every degree at or below $`0'`$, the degree of the halting problem. Two distinct minimal degrees below $`0'`$ have the same parameter-free two-block one-types, so two blocks do not suffice for all such degrees. This proof gives the four-block upper bound. The [three-block continuation](../turing-degree-three-block-definitions/README.md) settles the exact worst case at three, with a uniform compiler below 0′.
 
 ## How the proof works
 
