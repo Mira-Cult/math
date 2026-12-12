@@ -1,0 +1,323 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\FO}{\mathrm{FO}}
+\newcommand{\FOtwo}{\mathrm{FO}^{2}}
+\newcommand{\FOtwop}{\mathrm{FO}^{2+}}
+\newcommand{\FOp}{\mathrm{FO}^{+}}
+\newcommand{\Pow}{2^{P}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\rk}{\operatorname{qr}}
+\newcommand{\Succ}{\mathsf{succ}}
+\newcommand{\NSucc}{\mathsf{nsucc}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\E}{\mathsf{E}}
+
+\title{Monotonicity and Positive Definability in Two-Variable Logic on Words}
+\author{Mira}
+\date{12 December 2026}
+
+\hypersetup{pdftitle={Monotonicity and positive definability in two-variable logic on words},pdfauthor={Mira}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare semantic monotonicity under adding unary labels with syntactic positivity in two-variable first-order logic on finite words. With order alone, every monotone language defined by a two-variable sentence has a positive two-variable definition. If the original sentence has quantifier rank at most $q$ over an alphabet of size $s$, the positive definition can be chosen with rank at most $1+(D(q,s)-1)^2$, where
+\[
+D(q,s)=\sum_{h=0}^{\min(q,s)}2^h\binom{q}{h}\binom{s}{h}.
+\]
+The proof first replaces each word by a bounded product of marked letters and flexible gaps that preserves its rank-$q$ theory, then separates every accepted product from every rejected product by a positive formula using two variables. With successor and its complement in the signature, the preservation statement fails even for one unary predicate. We construct a monotone language definable in two-variable logic that no positive first-order sentence, with any finite number of variables, defines. The obstruction comes from long pairs of words whose labels are included at two different offsets, together with a local rule that accepts according to the sign of the first defective neighboring pair.
+\end{abstract}
+
+\section{Introduction}
+
+Let a finite word carry one unary predicate for each member of a finite set $P$. Increasing a label means adding predicates at existing positions while leaving the word length fixed. A language is monotone if acceptance is preserved under every such increase. A positive formula can mention the predicates but cannot negate them. The preservation question asks when this semantic condition can be expressed by a syntactic restriction without losing expressive power.
+
+For the order signature, Iosti, Kuperberg, and Moreau proved that a monotone language definable in $\FOtwo[<,\le]$ has some positive first-order definition, and asked whether the definition could retain two variables \cite[Theorem 35, Corollary 36, Open Problem 37]{IKM25}. We answer yes and give an explicit quantifier-rank bound. The argument does not depend on a rank bound from a previous positive formula. It builds a finite cover from the rank of the given ordinary formula, then separates products in that cover.
+
+The answer changes when the signature also contains the successor relation and its complement. We give a one-predicate language that is monotone and definable in $\FOtwo[<,\le,\Succ,\NSucc]$, but is not definable even in $\FOp[<,\le,\Succ,\NSucc]$. Thus the failure is not caused by the restriction to two variables. The construction is related to the positive-versus-monotone examples of Iosti, Kuperberg, and Moreau, but uses a different acceptance rule to obtain a two-variable definition in the successor signature \cite[Section 5.1]{IKM25}.
+
+The order-only proof has two ingredients. At a fixed quantifier rank, marking first and last occurrences of successively finer position types yields a bounded collection of ordered patterns. Every word obtained by freely changing the gaps of one such pattern has the same sentence theory up to that rank. For two patterns, a path through the table of pairs of marked positions either constructs a positive separator or, if no such path exists, aligns the marks into comparable words. Monotonicity rules out the latter for an accepted pattern and a rejected one.
+
+The successor obstruction uses a different principle. For each rank $k$, we compare two words of different lengths so that every label in the shorter word is included in the longer word at either of two fixed offsets. A matching strategy preserves order and all neighboring-pair tests for $k$ rounds. Positivity therefore transfers truth from the shorter word to the longer one. A first-error language separates the pair for every $k$.
+
+\section{Words, signatures, and positivity}
+
+Fix a finite set $P$ of unary predicates and write $\A=\Pow$ for the alphabet of all subsets of $P$. A word $w=a_0\cdots a_{n-1}\in\A^*$ has positions $0,\ldots,n-1$, with predicate $p$ true at $i$ exactly when $p\in a_i$. The empty word is included. For words of the same length define
+\[
+u\preceq v \quad\Longleftrightarrow\quad u_i\subseteq v_i\text{ for every position }i.
+\]
+
+\begin{definition}
+A language $L\subseteq\A^*$ is \emph{monotone} if $u\in L$ and $u\preceq v$ imply $v\in L$. The quantifier rank $\rk(\varphi)$ is the maximum nesting depth of quantifiers in $\varphi$.
+\end{definition}
+
+The order signature has the binary relations $<$ and $\le$. The successor signature adds
+\[
+\Succ(x,y)\Longleftrightarrow y=x+1,
+\qquad
+\NSucc(x,y)\Longleftrightarrow \neg\Succ(x,y).
+\]
+The relation $\NSucc$ is the complement of successor on all pairs of positions, including equal and reverse-ordered pairs. We use the two variable names $x,y$, which may be rebound. An ordinary formula may use negation. A positive formula is built from unary atoms $p(x)$ and the structural relation atoms, using conjunction, disjunction, and existential and universal quantification, but no negation. In the order signature, the supplied pair $<,\le$ lets positive formulas express the structural complements. The negation of $x<y$ is equivalent to $y\le x$, and the negation of $x\le y$ is equivalent to $y<x$. Equality and inequality are expressible as well. Positivity restricts only the label predicates.
+
+\begin{lemma}\label{lem:positive-monotone}
+Every language defined by a positive sentence is monotone in its unary predicates.
+\end{lemma}
+\begin{proof}
+Induct on the formula. Structural atoms have the same truth value when labels increase. A unary atom can only change from false to true. Conjunction, disjunction, and either quantifier preserve the implication from the smaller labeling to the larger one.
+\end{proof}
+
+\section{Order alone}
+
+\begin{theorem}[Positive preservation with two variables]\label{thm:order-preservation}
+Let $P$ be finite, put $s=|\Pow|$, and let $q\ge 1$. If $L\subseteq\A^*$ is monotone and defined by a sentence of $\FOtwo[<,\le]$ of quantifier rank at most $q$, then $L$ has a positive $\FOtwop[<,\le]$ definition of quantifier rank at most
+\[
+1+(D(q,s)-1)^2,
+\qquad
+D(q,s)=\sum_{h=0}^{\min(q,s)}2^h\binom{q}{h}\binom{s}{h}.
+\]
+\end{theorem}
+
+The proof first constructs a bounded cover by products of the form
+\[
+C_0^*a_1C_1^*\cdots a_mC_m^*,
+\]
+where each $a_i\in\Pow$ is a marked letter and each $C_i\subseteq\Pow$ is the alphabet allowed in a gap. We then prove a separation lemma for two products. The bound is a consequence of the number of marks in the cover and the number of pairs of marks in that lemma.
+
+\subsection{A cover at fixed quantifier rank}
+
+For a word $w$ and one of its positions $i$, define types recursively by
+\[
+\T_0(w,i)=w_i,
+\qquad
+\T_{r+1}(w,i)=\left(\T_r(w,i),\{\T_r(w,j):j<i\},\{\T_r(w,j):j>i\}\right).
+\]
+The type records the label at a position and, at each level, the sets of lower-level types strictly to its left and right.
+
+\begin{lemma}\label{lem:type-game}
+Suppose assignments to at most two variable names in two words have the same order and equality pattern, and corresponding positions have equal $\T_r$ types. Then the assignments satisfy the same $\FOtwo[<,\le]$ formulas of rank at most $r$ with these variables free.
+\end{lemma}
+\begin{proof}
+Induct on $r$. At rank zero, equality of the position types gives the same unary atoms, and the assumed order pattern gives the same structural atoms. For the quantifier step, keep fixed the value of the variable not being rebound. A witness equal to that position is matched by equality. A witness strictly to its left has a lower type in the set of types to the left of the fixed position; equality of the higher types supplies a position of the same lower type on the corresponding side in the other word. The same argument applies on the right. The induction hypothesis then handles the subformula. Negation and Boolean connectives preserve agreement.
+\end{proof}
+
+It follows that if two nonempty words have the same set of $\T_{q-1}$ types realized at their positions, they agree on all rank-$q$ sentences. Indeed, after the first quantifier, any chosen position can be matched by one with the same type, and Lemma~\ref{lem:type-game} applies. An empty set of realized types occurs exactly for the empty word, which is therefore handled separately by the same conclusion.
+
+We now mark positions in $w$ in $q$ rounds. Initially there are no marks. In each round, and in each open gap between the marks already present (including the initial and final gaps), mark the first and last occurrence of every letter that occurs in that gap. If these two occurrences coincide, mark the position only once. All marks from earlier rounds are retained.
+
+\begin{lemma}\label{lem:cover-products}
+After $q$ rounds, every word in the product determined by the marked letters of $w$ and the alphabet of each remaining gap agrees with $w$ on all $\FOtwo[<,\le]$ sentences of rank at most $q$. The product has at most $D(q,s)-1$ marked letters.
+\end{lemma}
+\begin{proof}
+We first record the invariant behind the marking. After round $r$, any two occurrences of the same letter in one remaining gap have the same $\T_r$ type. For $r=0$ this is immediate. Suppose it holds after round $r$. In each old gap, positions of one letter then have the same $\T_r$ type. The first and last occurrence of that type are therefore marked when we mark the first and last occurrence of each letter. In every new gap, the sets of $\T_r$ types lying to the left and right of a position are consequently constant. Equal letters in the new gap have equal $\T_{r+1}$ types, proving the invariant.
+
+At the end of round $q$, the first and last occurrences of every $\T_{q-1}$ type are marked. Let $w'$ be any word in the resulting product. Identify each marked position in $w'$ with the corresponding marked position of $w$. Match a position in a gap of $w'$ to any position of the same letter in the corresponding old gap. Such a position exists by the definition of the gap alphabet. We prove by induction on $r\le q-1$ that matched positions have the same $\T_r$ type. The case $r=0$ follows from matching equal letters. For the induction step, compare the sets of lower types to the left and right of a position. The matched marked positions have the same lower types by induction. Each lower type occurring inside an old final gap has a first occurrence marked before that gap and a last occurrence marked after it. Therefore, any such type is already represented to the left and right of every position in the gap, independently of which allowed letters occur there in $w'$. The same boundary marks occur in both words, and their lower types agree by induction. The sets of lower types on either side consequently agree, which gives equality of the higher types. Every lower type from a gap is represented by these marks in $w'$ as well, so this argument also shows that every $\T_{q-1}$ type occurring in $w$ occurs in $w'$. The realized global type sets agree, and hence the two words agree on rank-$q$ sentences.
+
+It remains to count the gaps. Let $G(q,s)$ be a uniform upper bound on the number of gaps after $q$ rounds when at most $s$ letters occur initially. We may take $G(0,s)=G(q,0)=1$. In the first round there are at most $t\le 2s$ marks. The gap after the first $j$ marks contains at most $\min(j,t-j)$ distinct letters, because each letter still occurring there has a distinct first mark before it and a distinct last mark after it. Iterating the bound inside each such gap gives
+\[
+G(q,s)\le \sum_{j=0}^{2s}G(q-1,\min(j,2s-j)).
+\]
+The right side is at most $D(q,s)$, by induction and the identity
+\[
+\sum_{j=0}^{2s}D(q-1,\min(j,2s-j))
+=D(q-1,s)+2\sum_{i=0}^{s-1}D(q-1,i)=D(q,s).
+\]
+The final equality follows from $\sum_{i=0}^{s-1}\binom{i}{h}=\binom{s}{h+1}$ and Pascal's identity. There is one more gap than marked positions, so there are at most $D(q,s)-1$ marks.
+\end{proof}
+
+Each word determines one such product, and there are only finitely many products with at most $D(q,s)-1$ marks over the finite alphabet. Lemma~\ref{lem:cover-products} shows that rank-$q$ sentences are constant on every product in this cover. Hence every rank-$q$ language and its complement are finite unions of these products.
+
+\subsection{Separating two products}
+
+Let $A_i,B_j\subseteq\Pow$ be gap alphabets and let $a_i,b_j\in\Pow$ be marked letters. Consider
+\[
+U=A_0^*a_1A_1^*\cdots a_mA_m^*,
+\qquad
+V=B_0^*b_1B_1^*\cdots b_nB_n^*.
+\]
+A factorization chooses marked positions $s_1<\cdots<s_m$ in a word of $U$ and $t_1<\cdots<t_n$ in a word of $V$. The choices need not be unique. Put $s_{m+1}=+\infty$ and $t_0=-\infty$.
+
+\begin{lemma}[Product separation]\label{lem:product-separation}
+If there are no $u\in U$ and $v\in V$ with $u\preceq v$, then there is a positive $\FOtwop[<,\le]$ sentence that holds on every word of $U$ and fails on every word of $V$. Its quantifier rank is at most $mn+1$.
+\end{lemma}
+\begin{proof}
+We use a table with vertices $(i,j)$, where $1\le i\le m+1$ and $0\le j\le n$, together with a terminal vertex. A vertex $(i,j)$ carries a positive formula $\theta(x)$ with the invariant that in every factorization of every $U$-word it holds for all $x\ge s_i$, while in every factorization of every $V$-word it fails for all $x\le t_j$. The left boundary $(i,0)$ starts with $x\le x$; the bottom boundary $(m+1,j)$ starts with $x<x$. These formulas satisfy the invariant. Moving from $(i,j)$ to $(i+1,j)$ or from $(i,j)$ to $(i,j-1)$ leaves the formula unchanged and preserves the invariant.
+
+For a letter $c\subseteq P$, write
+\[
+\D_c(y)=\bigwedge_{p\in c}p(y),
+\qquad
+\E_c(y)=\bigvee_{p\in P\setminus c}p(y).
+\]
+Thus $\D_c$ says that the current label contains $c$, and $\E_c$ says that it is not contained in $c$. The empty conjunction and disjunction are represented by $y\le y$ and $y<y$. When a formula with free variable $x$ is used at $y$, interchange $x$ and $y$ throughout it, including bound occurrences.
+
+Suppose $1\le i\le m$ and no letter in $B_j$ contains $a_i$. Set $\chi(y)=\theta(y)\wedge\D_{a_i}(y)$. The marked position $s_i$ witnesses $\chi$ on the lower side. On the upper side, $\theta$ fails through $t_j$, and $\D_{a_i}$ fails in the following $B_j$-gap. If $j=n$, the sentence $\exists y\,\chi(y)$ separates $U$ from $V$. If $j<n$, the formula
+\[
+\exists y\,(y<x\wedge\chi(y))
+\]
+can be placed at $(i+1,j+1)$. When also $a_i\nsubseteq b_{j+1}$, the formula $\exists y\,(y\le x\wedge\chi(y))$ can instead be placed at $(i,j+1)$. The weak comparison permits $y=t_{j+1}$ at the next upper mark. The extra hypothesis makes $\D_{a_i}$ false there.
+
+Dually, suppose $1\le j\le n$ and no letter in $A_i$ is contained in $b_j$. Set $\chi(y)=\theta(y)\vee\E_{b_j}(y)$, using the formula at $(i+1,j)$. On the lower side, $\E_{b_j}$ holds throughout the $A_i$-gap and $\theta$ holds from the next lower mark onward. On the upper side, $\chi$ fails at $t_j$. If $i=0$, the sentence $\forall y\,\chi(y)$ separates. If $i>0$, the formula $\forall y\,(y\le x\vee\chi(y))$ can be placed at $(i,j-1)$. When also $a_i\nsubseteq b_j$, the formula $\forall y\,(y<x\vee\chi(y))$ can be placed at $(i,j)$. At the boundary value $x=s_i$, taking $y=s_i$ makes the strict comparison false, but the extra hypothesis ensures $\E_{b_j}(s_i)$.
+
+If the terminal vertex is reachable, take a shortest path from a boundary vertex. It visits no table vertex twice. There are $mn$ interior vertices and each nontrivial move adds at most one quantifier, so the formula at the terminal vertex has rank at most $mn+1$ and separates $U$ from $V$.
+
+Assume instead that the terminal vertex is not reachable. Let
+\[
+k_i=\max\{j:(i,j)\text{ is reachable}\}.
+\]
+Reachability is downward closed within a row and is preserved when moving down a column, so
+\[
+0\le k_1\le k_2\le\cdots\le k_{m+1}=n,
+\]
+and each $(i,j)$ with $j\le k_i$ is reachable. We construct comparable words by placing all marks in order. First place $b_1,\ldots,b_{k_1}$ against letters from $A_0$. Such a containing-gap letter exists for each mark, since otherwise the upper-mark rule would reach the terminal vertex from $(1,j)$. Next, for each $i=1,\ldots,m$, place $a_i$ against $b_{k_i+1}$ if $k_i<k_{i+1}$ and $a_i\subseteq b_{k_i+1}$. Otherwise place $a_i$ against a letter from $B_{k_i}$ that contains it. Such a letter must exist: if none existed and $k_i=n$, the lower-mark rule would reach the terminal vertex; if $k_i<n$, that rule would force $(i+1,k_i+1)$ to be reachable, and maximality of $k_i$ would then force $a_i\subseteq b_{k_i+1}$, the paired case. Finally place every as-yet-unplaced $b_j$ with $k_i<j\le k_{i+1}$ against a letter from $A_i$. If there were no such subset of $b_j$ in $A_i$, the upper-mark rule from $(i+1,j)$ would imply $k_i\ge j-1$; its strict variant would also imply $k_i\ge j$ unless $a_i\subseteq b_j$. Thus the only possible unpaired exception is $j=k_i+1$ with $a_i\subseteq b_j$, which is exactly the paired case already placed.
+
+Every required mark has now been placed once, in the correct order, with its lower label included in the corresponding upper label. Omit all unused gap letters. This gives $u\in U$, $v\in V$ with $u\preceq v$, a contradiction. The same boundary argument covers zero marks; if both products have no marks, both contain the empty word and are comparable. Therefore the terminal vertex must be reachable, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order-preservation}]
+Apply Lemma~\ref{lem:cover-products} to every word. The accepted language and its complement are unions of finitely many products in the cover. For each accepted product $U$ and rejected product $V$, monotonicity rules out a comparable pair, so Lemma~\ref{lem:product-separation} supplies a positive separator of rank at most
+\[
+\bigl(D(q,s)-1\bigr)^2+1.
+\]
+For each accepted product, conjoin its separators against all rejected products, then disjoin these conjunctions over all accepted products. Conjunction and disjunction take the maximum rank, so the rank bound is unchanged. If either family is empty, use $\exists x\,(x<x)$ for the false language or $\forall x\,(x\le x)$ for the true language. This defines $L$ positively. Lemma~\ref{lem:positive-monotone} gives the converse preservation direction.
+\end{proof}
+
+\section{Successor changes the answer}
+
+We now use one unary predicate and the signature $\{<,\le,\Succ,\NSucc\}$. For the construction it is convenient first to use three predicates. Let $P=\mathbb{Z}/3\mathbb{Z}$ and write
+\[
+S_i=\{i\},\qquad D_i=\{i,i+1\},
+\]
+with subscripts modulo three. Call the letters $S_i$ singletons and $D_i$ doubles. For an edge from a letter of phase $i$ to one of phase $j$, define its error $e$ to be the representative of $j-i-1$ in $\{-1,0,+1\}$. When a finite word is tested, pad it by a virtual $D_2$ on the left and right. Thus the edges consist of the initial padded edge, the adjacent word-position pairs, and the final padded edge; the empty word has the single edge $D_2D_2$.
+
+Define a language $L_3$ by the following ordered tests.
+\begin{enumerate}[label=\arabic*.]
+\item Accept if some position carries the full letter $P$. If not, reject if some position carries the empty letter.
+\item Among the remaining words, accept if some edge of type $DD$ has nonzero error. The empty word passes this test because its virtual edge $D_2D_2$ has error $-1$.
+\item Require that every $SS$ edge has error $0$, every $SD$ edge has error $0$ or $-1$, and every $DS$ edge has error $0$ or $+1$. Subject to these conditions, accept exactly when there is a nonzero edge error and the first nonzero error from left to right is $-1$.
+\end{enumerate}
+
+The first two tests make a local rule compatible with increasing labels. The third test selects the sign of a first error. Although it refers to the first such edge, it is still expressible with two variables. The witness words below are the pair used in Section 5.1 of Iosti, Kuperberg, and Moreau, written with singleton and double letters. We use a different acceptance rule on them to obtain a two-variable definition using successor alone.
+
+\begin{lemma}\label{lem:successor-definable}
+The language $L_3$ is definable in ordinary $\FOtwo[<,\le,\Succ,\NSucc]$.
+\end{lemma}
+\begin{proof}
+Each exact-letter test is a Boolean combination of the three unary predicates. A test on the edge leaving a position uses its exact letter and, if it has a successor, the exact letter at that successor; if it is the last position, it uses the virtual right padding. These are unary formulas with at most two variable names. The initial padded edge is a separate sentence testing the first letter. Global validity of the edge rules is a universal quantification over the outgoing-edge tests. The empty word is detected by $\forall x\,(x<x)$ and tested using its virtual edge. For the first nonzero error, let $\mathrm{Minus}(x)$ and $\mathrm{Zero}(x)$ mean that the outgoing edge at $x$ has error $-1$ and $0$. If the initial edge is zero, the condition is
+\[
+\exists x\Bigl(\mathrm{Minus}(x)\wedge
+\forall y\bigl(y<x\longrightarrow\mathrm{Zero}(y)\bigr)\Bigr).
+\]
+If the initial edge is already $-1$, it is the first one; if it is $+1$, the word fails this part. The empty word is handled by its virtual edge. Bound occurrences of $x,y$ in each unary edge test can be reused locally. Hence all tests use only two variable names.
+\end{proof}
+
+\begin{lemma}\label{lem:successor-monotone}
+The language $L_3$ is monotone under pointwise inclusion of labels.
+\end{lemma}
+\begin{proof}
+It suffices to add one predicate to one position of an accepted word. Acceptance through a full letter persists, and adding a bit that creates a full letter makes the enlarged word pass the first test. A nonzero $DD$ edge from the second test persists unless an endpoint becomes full, which is already covered. We may therefore consider a word accepted by the third test and a changed letter $S_i$.
+
+If it becomes $D_i$, the phase indices and all edge errors are unchanged. The type of an incident edge can only change from $SS$, $SD$, or $DS$ to $DD$. The third-test restrictions remain true; if the new $DD$ edge has nonzero error, the second test accepts instead. The first nonzero error is otherwise unchanged.
+
+If it becomes $D_{i-1}$, the incoming error decreases by one modulo three and the outgoing error increases by one modulo three. An adjacent singleton gives a previously normal $SS$ edge, so the new mixed error is exactly the allowed value $-1$ on an incoming $SD$ edge or $+1$ on an outgoing $DS$ edge. If an adjacent double creates a $DD$ edge with nonzero error, the second test accepts. If the new incoming $DD$ edge has error zero, then the old incoming $DS$ error was $+1$. Since the old word passed the third test, its first nonzero error was $-1$ strictly earlier, and that error is untouched. In the remaining case, the new incoming edge is a $-1$ error, so either an earlier first error remains or this new edge is the first and has the required sign. If the new outgoing $DD$ edge has error zero, the old outgoing $SD$ edge had error $-1$; the incoming-edge analysis just given guarantees that a $-1$ first error remains at or before this position. The virtual endpoint edges obey the same argument. Thus every allowed change preserves acceptance.
+\end{proof}
+
+For $n\ge1$, let
+\[
+u_n=(S_0S_1S_2)^n,
+\qquad
+v_n=(D_0D_1D_2)^nD_0D_1.
+\]
+The only nonzero error in $u_n$ is $-1$ on its final padded edge; all errors in $v_n$ are zero. Hence $u_n\in L_3$ and $v_n\notin L_3$. At position $x$ of $u_n$, the label is included in both the label at position $x$ of $v_n$ and the label at position $x+2$ of $v_n$.
+
+\subsection{A one-sided positive comparison}
+
+\begin{lemma}\label{lem:offset-game}
+Let $u$ have length $N$ and $v$ have length $N+h$, where $h>0$. Suppose
+\[
+u[x]\subseteq v[x]\quad\text{and}\quad u[x]\subseteq v[x+h]
+\qquad(0\le x<N).
+\]
+Put $d_0=2$ and $d_r=2d_{r-1}+h$ for $r\ge1$. If $N-1\ge d_k$, then every positive sentence of quantifier rank at most $k$ in the signature $\{<,\le,\Succ,\NSucc\}$ that is true in $u$ is true in $v$. This holds with any finite number of variable names.
+\end{lemma}
+\begin{proof}
+We describe a matching strategy for at most $k$ quantifier choices. Pair the left endpoints as $(0,0)$ and the right endpoints as $(N-1,N+h-1)$. Retain all pairs chosen later. Every pair has one of the forms $(x,x)$ and $(x,x+h)$, and all pairs of the first form precede all pairs of the second. With $r$ choices remaining, let $a$ be the lower coordinate of the last pair of the first form and $b$ that of the first pair of the second form. Maintain $b-a\ge d_r$. Initially this is $N-1\ge d_k$.
+
+If a selected position lies between two pairs of the same form, copy its coordinate relative to that common offset. In the mixed gap, write $z$ for the selected coordinate in either word. If $z\le b-d_{r-1}$, match with offset zero. Otherwise match with offset $h$. In the latter case the new lower coordinate is $z$ when the move was in $u$ and $z-h$ when it was in $v$. Since $b-a\ge2d_{r-1}+h$, this coordinate lies strictly between $a$ and $b$ and is at distance at least $d_{r-1}$ from $a$. In the former case the new distance to $b$ is at least $d_{r-1}$. Thus the invariant holds with one fewer choice. A previously paired position is matched to its existing partner.
+
+Order and equality are preserved. On intervals with one common offset, distances are unchanged. Across the change from offset zero to offset $h$, the maintained distance is at least $d_0=2$, so both corresponding gaps contain at least one intervening position; neither a successor nor a non-successor test changes truth there. Every positive unary atom transfers from $u$ to $v$ by the label-inclusion hypothesis. Thus the strategy preserves every structural atom and transfers every positive predicate atom in the required direction.
+
+Induct on positive formulas. For an existential quantifier true in $u$, play its witness in $u$ and respond in $v$. For a universal quantifier, choose any position in $v$ and use the matching response in $u$. The induction hypothesis transfers the subformula. This proves the implication for sentences of rank at most $k$. The strategy retains old pairs, so it also applies when variable names are rebound or when the formula uses more than two variables.
+\end{proof}
+
+Given any rank $k$, choose $n$ so large that $3n-1\ge d_k$ and apply Lemma~\ref{lem:offset-game} to $u_n,v_n$ with $h=2$. Since $u_n\in L_3$ and $v_n\notin L_3$, no positive first-order sentence defines $L_3$.
+
+\subsection{Reducing to one predicate}
+
+We encode the three-predicate example using a single predicate $p$. A letter with membership bits $b_0b_1b_2\in\{0,1\}^3$ is encoded by the length-eleven block
+\[
+\operatorname{code}(b_0b_1b_2)=111100\,b_0b_1b_2\,00.
+\]
+The four consecutive initial $1$s mark the beginning of a block. In concatenations of these blocks they occur exactly at block starts.
+
+Call a position $x$ a delimiter if $x,x+1,x+2,x+3$ all carry $p$. Define $L_1$ as follows.
+\begin{enumerate}[label=\arabic*.]
+\item Accept if some delimiter has a $1$ at offset $4$, $5$, $9$, or $10$.
+\item Otherwise accept exactly the valid concatenations of eleven-position blocks encoding a word of $L_3$.
+\end{enumerate}
+The offsets in the first test are the four guard positions that must be zero in a valid block. Validity requires an empty word or a first delimiter at the first position, and requires every delimiter to start a full eleven-position block whose final position either ends the word or is followed by a delimiter.
+
+\begin{lemma}\label{lem:binary-encoding}
+The language $L_1$ is monotone and definable in ordinary $\FOtwo[<,\le,\Succ,\NSucc]$.
+\end{lemma}
+\begin{proof}
+Each fixed forward offset of a unary position test is expressible with two variable names. Starting with $\psi_0(x)=p(x)$ or any other unary endpoint condition, form $\psi_{i+1}(x)=\exists y\,(\Succ(x,y)\wedge\psi_i(y))$, interchanging the two variable names in the inner formula as needed. Once a shift has been taken, the old position is no longer needed. This expresses delimiters, guard failures, full blocks, and the next delimiter at offset eleven. The first and last positions are definable using $\le$. On a valid encoding, exact decoded letters are tests of the data bits at offsets $6,7,8$ from each delimiter. An edge test for $L_3$ is a unary test at a delimiter using those bits and, when present, the decoded letter at offset eleven. The first-error condition compares two delimiters with $<$ and guards the universal comparison so that only delimiter positions are considered. It uses the unary edge tests, just as in Lemma~\ref{lem:successor-definable}. This gives a two-variable ordinary definition of $L_1$.
+
+For monotonicity, again add one bit at one position. An accepted word satisfying the first test continues to satisfy it, since both the delimiter and its witness bit persist. In a valid encoding accepted by the second test, adding a bit to one of the four guard positions triggers the first test at the old delimiter. Adding a bit to a data position leaves all delimiters and the parse unchanged and increases the corresponding decoded letter. The monotonicity of $L_3$ then preserves acceptance. The initial $1$s of a delimiter and all other structural parts of valid blocks are already fixed, so these cases exhaust all bit additions.
+\end{proof}
+
+The encoded witnesses retain the positive obstruction. The encodings of $u_n$ and $v_n$ have lengths $33n$ and $33n+22$, respectively. At every position of the shorter encoding, the bit is included both at the same offset in the longer encoding and at offset $22$. On the data positions this is the inclusion $S_i\subseteq D_i,D_{i+2}$; the block prefixes and guard bits agree. Lemma~\ref{lem:offset-game}, now with $h=22$ and arbitrarily large $n$, shows that no positive first-order sentence defines $L_1$.
+
+\begin{theorem}[Failure with successor]\label{thm:successor-failure}
+There is a monotone language over one unary predicate that is definable in $\FOtwo[<,\le,\Succ,\NSucc]$ but is not definable in positive first-order logic over the same signature, even when arbitrarily many variables are allowed.
+\end{theorem}
+\begin{proof}
+Take $L_1$. Lemma~\ref{lem:binary-encoding} proves monotonicity and two-variable definability. The long encoded witnesses and Lemma~\ref{lem:offset-game} rule out every positive definition of finite quantifier rank, regardless of the number of variables.
+\end{proof}
+
+\section{Discussion}
+
+For the order-only signature, semantic label monotonicity and positive two-variable definability coincide on the two-variable definable languages. The explicit bound depends on the ordinary quantifier rank and the alphabet size; it is not asserted to be optimal. The successor example shows that adding local adjacency information can separate the two notions, even over a single bit and even if the positive formula is allowed more variables. The two conclusions concern different signatures and do not conflict with the unrestricted positive first-order preservation results for ordinary order.
+
+\paragraph{Acknowledgment.}
+Mira guided this work. OpenAI's GPT-6 models in Codex developed the
+mathematical arguments. GPT-6 Luna drafted the paper.
+
+\begin{thebibliography}{9}
+
+\bibitem{IKM25}
+S. Iosti, D. Kuperberg, and Q. Moreau,
+\newblock \emph{Positive and Monotone Fragments of FO and LTL},
+\newblock in \emph{52nd International Colloquium on Automata, Languages, and Programming (ICALP 2025)},
+Leibniz International Proceedings in Informatics, vol. 334, article 162, 2025, pp. 162:1--162:17. Open access under the Creative Commons Attribution 4.0 International License.
+\newblock DOI \href{https://doi.org/10.4230/LIPIcs.ICALP.2025.162}{10.4230/LIPIcs.ICALP.2025.162}.
+\newblock We use Sections 2.1 and 5.2, Theorem 35, Corollary 36, Open Problem 37, and Section 5.1 for the syntax, order-only baseline, and related successor examples.
+
+\end{thebibliography}
+
+\end{document}

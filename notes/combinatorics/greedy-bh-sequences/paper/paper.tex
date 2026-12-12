@@ -1,0 +1,472 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\pos}{pos}
+\DeclareMathOperator{\negc}{neg}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\gam}{\gamma}
+
+\title{Fixed-index quasipolynomials and period growth in the greedy $B_h$ sequence}
+\author{Mira}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each fixed positive index $k$, let $\gamma_k(h)$ be the $k$th positive term of the greedy $B_h$ sequence, with repetitions allowed in sums and with zero adjoined first. We prove that $\gamma_k(h)$ is an effectively computable eventual quasipolynomial in the order $h$. Every constituent has degree exactly $k-1$, with leading coefficient between $1/k!$ and $1$. We also prove that the periods cannot be made uniform in the index. If the first $k$ terms are polynomial on a single progression of modulus $P$, then
+\[
+P\geq \left(\frac{2}{V_{k-1}}\right)^{1/(k-1)}=(1+o(1))\frac{k}{4e},
+\qquad V_j=\frac{\binom{2j}{j}}{j!}.
+\]
+Consequently no fixed progression makes every term in an infinite tail polynomial, even when each term is allowed its own starting order. A least-common-multiple argument further gives $\limsup_{k\to\infty} Q_k/k\geq 1/e$ for cumulative periods $Q_k$, and $\max_{j\leq k}p_j\geq \log_4 k-O(1)$ for least eventual periods $p_j$.
+\end{abstract}
+
+\section{Introduction}
+
+A finite set $A$ of nonnegative integers is a $B_h$ set if equality between two sums of $h$ elements of $A$ forces equality of the multisets of summands. Repetitions are allowed. For each integer $h\geq2$, set $\gamma_0(h)=0$, $\gamma_1(h)=1$, and recursively let $\gamma_k(h)$ be the least integer greater than $\gamma_{k-1}(h)$ for which
+\[
+\{\gamma_0(h),\gamma_1(h),\ldots,\gamma_k(h)\}
+\]
+is a $B_h$ set. We suppress $h$ when it is fixed.
+
+\begin{definition}
+A function $f:\N\to\Z$ is a quasipolynomial of period $m$ if there are polynomials $f_0,\ldots,f_{m-1}\in\Q[h]$ such that $f(h)=f_{h\bmod m}(h)$. It is an eventual quasipolynomial if this identity holds for all sufficiently large $h$. The least eventual quasiperiod is the least positive integer that is a period in such a representation.
+\end{definition}
+
+The first few terms show the dependence on $h$ one may expect. The identities $\gamma_2(h)=h+1$ and $\gamma_3(h)=h^2+h+1$ are classical \cite[Section 4, p.~6]{OBryant}. Nathanson and O'Bryant give
+\[
+\gamma_4(h)=h^2\left\lfloor\frac{h+3}{2}\right\rfloor+
+\left\lfloor\frac{3h+2}{2}\right\rfloor
+\quad\cite[Theorem 1, p.~2]{NathansonOBryant}.
+\]
+Thus $\gamma_4$ is a quasipolynomial of period two. In 2025, O'Bryant recorded a period-six conjectural formula for $\gamma_5$ and asked whether all fixed terms eventually have formulas of this kind. At that time quasi-polynomiality was known only for the first four terms, and he expressed doubt that it persists at every index \cite[Section 4, p.~6]{OBryant}. The fifth-term formula, including its exceptional value at $h=4$, is proved separately in the \href{../../greedy-bh-fifth-term/README.md}{fifth-term account}. The theorem below addresses existence at every fixed index rather than computing the constituents.
+
+Here we prove eventual quasipolynomiality at every fixed index. The proof reduces the greedy choice to a one-parameter family in parametric Presburger arithmetic. The key point is that, on a bounded range of candidates, a collision can involve only a bounded number of copies of the new term. This makes the collision test linear in the candidate, with the order $h$ as its sole parameter. A selection theorem of Bogart, Goodrick, and Woods then gives an eventual quasipolynomial choice \cite[Theorem 1.15, Property 3]{BGW}. We include the reduction and an elementary digit argument that explains its effectivity.
+
+The theorem does not compute the least quasiperiod or the constituent polynomials at a general index. Its period-growth consequence shows why this limitation matters. No single modulus works for all terms in an infinite tail. The lower bound arises from a restriction on consecutive ratios of leading coefficients, together with a volume estimate for the next coefficient.
+
+\begin{theorem}[Fixed-index theorem]\label{thm:main}
+For every fixed integer $k\geq1$, there exist effectively computable integers $m\geq1$ and $h_0\geq2$, and polynomials $f_0,\ldots,f_{m-1}\in\Q[h]$, such that
+\[
+\gamma_k(h)=f_{h\bmod m}(h)\qquad(h\geq h_0).
+\]
+Every constituent has degree $k-1$ and leading coefficient in $[1/k!,1]$. No uniformity in $k$ is asserted.
+\end{theorem}
+
+\begin{theorem}[Period growth]\label{thm:period}
+Let $p_j$ be the least eventual quasiperiod of $\gamma_j$, and put $Q_k=\lcm(p_1,\ldots,p_k)$. If $\gamma_1,\ldots,\gamma_k$ are each polynomial on one progression $h\equiv r\pmod P$, then for $k\geq2$
+\[
+P\geq \left(\frac{2}{V_{k-1}}\right)^{1/(k-1)},
+\qquad V_j=\frac{\binom{2j}{j}}{j!}.
+\]
+In particular,
+\[
+\limsup_{k\to\infty}\frac{Q_k}{k}\geq\frac1e,
+\qquad
+\max_{1\leq j\leq k}p_j\geq \log_4 k-O(1).
+\]
+There is no fixed arithmetic progression on which every term in an infinite tail is eventually polynomial, even if the starting order may depend on the term.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main} is given in Sections~\ref{sec:collision}--\ref{sec:fixed}. Sections~\ref{sec:leading} and \ref{sec:volume} identify the limiting optimization governing leading coefficients. Section~\ref{sec:periods} uses it to prove Theorem~\ref{thm:period}.
+
+\section{The collision criterion and growth bounds}\label{sec:collision}
+
+For $z=(z_1,\ldots,z_d)\in\Z^d$, write
+\[
+\pos(z)=\sum_{i=1}^d\max(z_i,0),\qquad
+\negc(z)=\pos(-z).
+\]
+These are the total positive and negative costs of a signed relation.
+
+\begin{lemma}[Signed collision criterion]\label{lem:collision}
+Let $k\geq2$, write $g=(\gamma_1,\ldots,\gamma_{k-1})$ and $G=\gamma_{k-1}$. If $x>G$, then adjoining $x$ to $\{0,\gamma_1,\ldots,\gamma_{k-1}\}$ fails to preserve the $B_h$ property if and only if there are an integer $r$ and $d\in\Z^{k-1}$ with
+\begin{equation}\label{eq:collision}
+1\leq r\leq h,\qquad d\cdot g=rx,\qquad \pos(d)\leq h,\qquad \negc(d)\leq h-r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose two distinct $h$-term sums collide after $x$ is adjoined. Cancel common summands. If the two sides contain the same number of copies of $x$, the remaining equality contradicts the old $B_h$ property. Otherwise orient the equality so one side has $r>0$ more copies of $x$. Move the old terms to the other side and collect coefficients of $\gamma_1,\ldots,\gamma_{k-1}$. The resulting vector $d$ satisfies $d\cdot g=rx$. Its positive cost is at most the number of old summands on one side, hence at most $h$, while its negative cost is at most the number on the side with the extra $r$ copies, hence at most $h-r$.
+
+Conversely, a vector satisfying \eqref{eq:collision} gives an equality between the positive terms represented by $d$ and $r$ copies of $x$ together with the negative terms. Pad both sides with zeros to obtain exactly $h$ summands. The multisets differ because one side contains $x$ and the other does not.
+\end{proof}
+
+\begin{lemma}[Growth bounds and bounded multiplicity]\label{lem:growth}
+For every $k\geq1$ and $h\geq2$,
+\begin{equation}\label{eq:growth}
+\frac{h^{k-1}}{k!}\leq\gamma_k(h)\leq1+h+\cdots+h^{k-1}<2h^{k-1}.
+\end{equation}
+Moreover, in any witness \eqref{eq:collision} for a trial $x$ satisfying
+\begin{equation}\label{eq:trialrange}
+x>\gamma_{k-1},\qquad k!x\geq h^{k-1},\qquad x\leq h\gamma_{k-1}+1,
+\end{equation}
+one has $r<2k!$.
+\end{lemma}
+
+\begin{proof}
+An admissible set $\{0,\gamma_1,\ldots,\gamma_k\}$ has $\binom{h+k}{k}$ distinct multisets of $h$ elements. Their sums lie in $[0,h\gamma_k]$, so
+\[
+h\gamma_k+1\geq\binom{h+k}{k}
+=\frac{(h+1)\cdots(h+k)}{k!}\geq1+\frac{h^k}{k!}.
+\]
+This proves the lower bound. For the upper bound, $x=h\gamma_{k-1}+1$ is safe. A collision using different numbers of $x$ would make a positive multiple of $x$ equal a sum of at most $h$ old terms, whose value is at most $h\gamma_{k-1}$. Equal numbers of $x$ reduce to a collision among the old terms. Thus $\gamma_k\leq h\gamma_{k-1}+1$, and iteration from $\gamma_1=1$ gives \eqref{eq:growth}.
+
+For a witness in the range \eqref{eq:trialrange},
+\[
+rx=d\cdot g\leq \pos(d)G\leq hG<2h^{k-1}.
+\]
+Together with $x\geq h^{k-1}/k!$, this gives $r<2k!$.
+\end{proof}
+
+\section{Eventual quasipolynomiality at a fixed index}\label{sec:fixed}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proceed by induction on $k$. The case $k=1$ is constant. Assume the result through $k-1$, and fix one residue class of a common eventual modulus on which the preceding terms are rational polynomials in $h$. Restrict $h$ to this class and take it sufficiently large that these polynomial formulas hold.
+
+For the next term, it is enough to examine candidates in \eqref{eq:trialrange}. Lemma~\ref{lem:growth} shows that this range contains $\gamma_k(h)$. In it, Lemma~\ref{lem:collision} has only the finitely many multipliers $1\leq r<2k!$. The inequalities on $d$ can be written as a finite disjunction over sign patterns. On each sign pattern, the budgets $\pos(d)\leq h$ and $\negc(d)\leq h-r$ are ordinary linear inequalities. Since each preceding $\gamma_i(h)$ is a fixed rational polynomial, the equation
+\[
+d\cdot g(h)=rx
+\]
+is linear in the variables $(d,x)$ with polynomial coefficients in the single parameter $h$. The restrictions on $x$ in \eqref{eq:trialrange} have the same form.
+
+Define $S_h$ to consist of the integers $x$ in \eqref{eq:trialrange} for which no witness \eqref{eq:collision} exists and for which every smaller integer in the range has a witness. The counting estimate applies to any admissible candidate, so every safe $x>G$ satisfies the lower bound in \eqref{eq:trialrange}; the safe-trial estimate gives its upper bound. Thus $S_h$ is the singleton $\{\gamma_k(h)\}$ for all sufficiently large $h$. Its definition uses Boolean operations, integer quantifiers, addition, inequalities, and coefficients that are polynomials in $h$. After writing $h=Mt+r_0$ on the chosen residue class, $S_{Mt+r_0}$ is a parametric Presburger family in the sense of Bogart, Goodrick, and Woods \cite[Definition 1.3]{BGW}.
+
+The selection conclusion in Bogart, Goodrick, and Woods \cite[Theorem 1.15, Property 3]{BGW} gives an eventually quasipolynomial choice from each nonempty fiber. Since the fibers here are singletons, that choice equals $\gamma_k(Mt+r_0)$. Combining the finitely many preceding residue classes gives an eventual quasipolynomial for $\gamma_k(h)$.
+
+\subsection{Why the construction is effective}
+
+The preceding reduction uses finitely many polynomial inequalities and a fixed finite range of multipliers. We describe how to turn it into ordinary Presburger arithmetic with explicit finite bounds. This also shows why the modulus and threshold can be computed in principle.
+
+In the trial range, $x<2h^{k-1}\leq h^k$. Write its unique base-$h$ expansion
+\[
+x=x_0+x_1h+\cdots+x_{k-1}h^{k-1},\qquad 0\leq x_i<h.
+\]
+Each coefficient $d_i$ in a witness lies in $[-h,h]$. After clearing the constant denominators in the preceding polynomials, every comparison in the finite collision test or in the range conditions reduces to a sign test on
+\begin{equation}\label{eq:polytest}
+V=\sum_{i=0}^{m} A_i(u)h^i,
+\end{equation}
+where $u$ is a tuple of bounded integer variables, each $A_i$ is an integral affine function of $u$, and $|A_i(u)|\leq Ch$ for a computable constant $C\geq 1$. A strict comparison reduces to a weak comparison by integrality.
+
+For $V\geq0$, introduce nonnegative base-$h$ digits for a slack $s=V$:
+\[
+s=y_0+y_1h+\cdots+y_mh^m,
+\qquad 0\leq y_i<h\ (i<m),\qquad 0\leq y_m\leq 2Ch.
+\]
+The bound $|V|\leq2Ch^{m+1}$ guarantees that such digits exist exactly when $V\geq0$. Set $B_i=A_i-y_i$ for this test and $B_i=A_i$ for a direct
+test of $V=0$. In either case $|B_i|\le C'h$ with $C'=3C$.
+The required equality $\sum_i B_i h^i=0$ is equivalent to the carry equations
+\begin{equation}\label{eq:carries}
+B_i+c_{i-1}=hc_i\quad(0\leq i\leq m),\qquad c_{-1}=c_m=0.
+\end{equation}
+The carries are bounded integers. Reduce the equality modulo $h$, divide by $h$, and repeat. For $h\geq2$, induction gives $|c_i|\le C'+2C'/h\le 2C'$. Conversely, multiplying \eqref{eq:carries} by $h^i$ and summing recovers the equality. Disjoining over the finitely many carry tuples makes all remaining tests ordinary linear arithmetic in $h$, the digits, and the signed coefficients.
+
+Order the tuples $(x_0,\ldots,x_{k-1})$ by the value they represent, comparing from the highest digit. The condition that the chosen tuple is least is expressible by excluding any smaller tuple satisfying the same finite tests. Projecting onto a digit gives a graph with a unique output for each sufficiently large $h$ in the residue class.
+
+To eliminate an existential variable, put the Boolean combination of
+linear inequalities and congruences in disjunctive normal form. Negated
+congruences become finite lists of allowed residues. In each conjunction
+write the variable as $Lz+s$ for each residue $0\le s<L$, where $L$
+is a common multiple of the moduli. Congruences no longer involve $z$.
+Inequalities give upper and lower bounds on $z$ by rounding rational
+affine expressions. Split the remaining variables by residues modulo
+the denominators so that rounding becomes affine. Existence requires
+exactly that every lower bound be at most every upper bound, a vacuous
+condition if one side is absent. Clear denominators and continue.
+Negation handles universal quantifiers.
+
+The remaining graph in $(h,x_i)$ may still have congruences.
+In each conjunction split the \emph{output} digit as $x_i=Lz+s$
+by the same rule, now using a common multiple of the remaining moduli.
+Refine the progression of $h$ to fix all congruences and all rounding
+residues. The inequalities in $h$ alone have eventually constant truth
+values, and every pair of affine bounds has an eventually fixed order.
+On this progression each conjunction is eventually empty or gives an
+interval of integers $z$ with affine endpoints. The digit bounds give
+both endpoints. Functionality forces a nonempty interval to consist of
+one integer. Totality ensures a surviving conjunction, and all survivors
+give the same rational-affine value of $x_i$ for large $h$. The residue
+splits and the last crossings of the affine bounds are computable.
+Reassembling the digits gives a quasipolynomial for $x$ and computes its modulus and threshold. This is a bounded one-parameter version of the reductions in Section 4 of \cite{BGW}.
+
+\subsection{Exact degree and leading coefficients}
+
+The counting and safe-trial estimates in Lemma~\ref{lem:growth} give, on every residue class,
+\[
+\frac{1}{k!}\leq\liminf_{h\to\infty}\frac{\gamma_k(h)}{h^{k-1}}
+\leq\limsup_{h\to\infty}\frac{\gamma_k(h)}{h^{k-1}}\leq1.
+\]
+Since each constituent is a polynomial, its degree is exactly $k-1$, and its leading coefficient belongs to $[1/k!,1]$. This completes the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}
+The degree statement does not identify the leading coefficient. Different residue classes may have different leading coefficients. Nor does the theorem imply a common period as the index grows.
+\end{remark}
+
+\section{The limiting rule for leading coefficients}\label{sec:leading}
+
+We describe a finite-dimensional problem governing the leading coefficient at one index. It will be used to compare consecutive coefficient ratios.
+
+Fix $k\geq3$, set $d=k-2$, and choose a progression on which $\gamma_1,\ldots,\gamma_{k-1}$ are polynomials. Write $c_j>0$ for the leading coefficient of $\gamma_j$ and set
+\[
+a_j=\frac{c_{j+1}}{c_j}\quad(1\leq j\leq d),\qquad
+c=c_{k-1},\qquad
+\mathcal Q=\prod_{j=1}^d[0,a_j].
+\]
+After a finite refinement, successive Euclidean expansions of the preceding terms have digits affine in $h$. Indeed, if both places in a division are polynomial and their degrees differ by one, their quotient is rational-affine in $h$ plus $O(1/h)$. Refine the progression to fix the fractional part of its affine part. The floor is then eventually affine, including when that fractional part is zero, and the next remainder remains polynomial. Iterating gives affine digits for every relation. In particular, for each $1\leq j\leq d$, we may write
+\[
+\gamma_{j+1}=\sum_{i=1}^j f_{ij}(h)\gamma_i,
+\qquad f_{ij}(h)=h b_{ij}+O(1),\qquad b_{jj}=a_j.
+\]
+The coefficients $f_{ij}$ are integer-valued on the progression. Assemble these relations into an integer matrix $K$ with $d$ columns. Column $j$ has entries $-f_{1j},\ldots,-f_{jj},1$ in rows $1$ through $j+1$ and zeros below. Its columns form a basis for the integer kernel of $(\gamma_1,\ldots,\gamma_{d+1})$. The first $d$ rows of $K$ equal $hL+O(1)$, where $L$ is upper triangular with diagonal entries $-a_1,\ldots,-a_d$. In particular,
+\[
+|\det L|=\prod_{j=1}^d a_j=c.
+\]
+
+\begin{proposition}[Leading-coefficient rule]\label{prop:leading}
+Let $c_k$ be the leading coefficient of $\gamma_k$ on a further progression. Then $c_k=c\tau$, where $\tau$ is the minimum $u$ for which
+\[
+\frac1{k!}\leq u\leq1,\qquad y\in\mathcal Q,
+\]
+and, for every integer $1\leq m\leq k!$ and $n\in\Z^d$,
+\begin{equation}\label{eq:limit-test}
+\pos(my+Ln)+mu\geq1\quad\text{or}\quad
+\negc(my+Ln)\geq1.
+\end{equation}
+Only finitely many $n$ need to be tested, with a bound computable from $L$ and $\mathcal Q$.
+\end{proposition}
+
+\begin{proof}
+Take the canonical Euclidean expansion of $\gamma_k$ in the preceding terms. Its lower $d$ digits are nonnegative and bounded above by the corresponding ratios of consecutive places. After refinement, divide these digits and the top digit by $h$. They have limits $y\in\mathcal Q$ and $u=c_k/c$. The counting bound gives $u\geq1/k!$, and the safe trial gives $u\leq1$.
+
+Every integer representation of $m\gamma_k$ in the previous places is $mD+Kn$ for an integer vector $n$, where $D$ is the canonical digit vector. Dividing its lower coordinates by $h$ gives $my+Ln$ in the limit, while the top coordinate tends to $mu$. If both inequalities in \eqref{eq:limit-test} failed strictly, the positive and negative costs would eventually satisfy the collision budgets $h$ and $h-m$. This contradicts admissibility of $\gamma_k$. Thus the actual leading data satisfy \eqref{eq:limit-test}.
+
+For the converse, take any feasible $(y,u)$. Choose fixed integers $A,B>0$ and use the trial digits
+\[
+w_i=\lfloor hy_i\rfloor-A\quad(1\leq i\leq d),\qquad
+w_{d+1}=\lceil hu\rceil+B.
+\]
+Their evaluation $x=w\cdot(\gamma_1,\ldots,\gamma_{d+1})$ is $cu h^{k-1}+O(h^{k-2})$, so $x>\gamma_{k-1}$ for large $h$. A collision multiplier satisfies $m\leq k!$ for large $h$: the ratio $h\gamma_{k-1}/x$ tends to $1/u\leq k!$, so it is eventually less than $k!+1$. The lower $d$ coordinates of the collision representation are bounded in absolute value by $h$. Since $w/h\to(y,u)$ and the first $d$ rows of $K/h$ tend to the invertible matrix $L$, this confines $n$ to a fixed finite set depending on $L$ and $\mathcal Q$, but not on $A,B$, once $h$ is large for the chosen constants.
+
+For every pair in this finite set, feasibility gives one of the two inequalities in \eqref{eq:limit-test}. If the negative-cost inequality holds, taking $A$ sufficiently large makes the actual negative cost exceed $h-m$. Otherwise the positive-cost inequality holds, and taking $B$ sufficiently large makes the actual positive cost exceed $h$. The finite set was chosen independently of these constants, so one fixed choice of $A,B$ works for all pairs. The trial is therefore admissible. Its leading coefficient is $cu$, so the least admissible value has leading coefficient at most $cu$. Together with the necessary condition for the actual leading data, this proves the minimization rule.
+
+If both costs are below one, every coordinate of $my+Ln$ lies in $(-1,1)$. Since $L$ is invertible and $y$ ranges over a compact box, only finitely many $n$ can violate \eqref{eq:limit-test}. The feasible set is a finite union of closed polyhedra in a compact set, so the minimum is attained.
+\end{proof}
+
+\section{Volume bounds for leading coefficients}\label{sec:volume}
+
+The period argument needs an upper bound on $c_k$ that decays rapidly with $k$. Set
+\[
+V_j=\frac{\binom{2j}{j}}{j!}\qquad(j\geq1).
+\]
+
+\begin{proposition}\label{prop:volumebounds}
+For every fixed $k\geq2$, every leading coefficient $c_k$ of a constituent of $\gamma_k$ satisfies
+\begin{equation}\label{eq:coefficient-volume}
+\frac{V_{k-1}}{2^{k-1}}\leq c_k\leq\frac{V_{k-1}}2.
+\end{equation}
+In particular, $\log c_k=-k\log k+O(k)$ uniformly over the constituents as $k\to\infty$.
+\end{proposition}
+
+\begin{proof}
+For $k=2$, $\gamma_2=h+1$, so $c_2=1=V_1/2$. Assume $k\geq3$ and put $j=k-1$, $g=(\gamma_1,\ldots,\gamma_j)$, and $G=\gamma_j$. The elementary bounds give $hG/\gamma_k<2k!$. For sufficiently large $h$, put $b=\lfloor(h-2k!)/2\rfloor$. Consider all $z\in\Z^j$ with $\pos(z),\negc(z)\leq b$. The residues $z\cdot g\pmod{\gamma_k}$ are distinct. Indeed, if two were equal, their difference would give a nonzero $v$ with $\pos(v),\negc(v)\leq2b$ and $v\cdot g=m\gamma_k$. If $m=0$, this contradicts the old $B_h$ property. Otherwise change sign so $m>0$. Then $m\leq2bG/\gamma_k<2k!$, while $\pos(v)\leq h$ and $\negc(v)\leq h-m$. This contradicts admissibility of $\gamma_k$ by Lemma~\ref{lem:collision}.
+
+The region $\{z\in\R^j:\pos(z),\negc(z)\leq1\}$ has volume
+\[
+\sum_{i=0}^j\binom ji\frac{1}{i!(j-i)!}=V_j.
+\]
+This follows by splitting into orthants and multiplying the volumes of the positive and negative simplices. Counting integer points in those orthants gives $V_jb^j+O_j(b^{j-1})$ vectors. Their residues modulo $\gamma_k$ are distinct, so division by $h^j$ and passage to the limit yield $c_k\geq V_j/2^j$.
+
+For the upper bound use Proposition~\ref{prop:leading}. Let $d=k-2$, let $c=c_{k-1}$, and define
+\[
+W_d(t)=\sum_{i=0}^d\binom di\frac{(1-t)^i}{i!(d-i)!},\qquad 0\leq t\leq1.
+\]
+This is the volume of $\{z\in\R^d:\pos(z)\leq1-t,\ \negc(z)\leq1\}$. Integrating termwise gives
+\begin{equation}\label{eq:W-integral}
+\int_0^1W_d(t)\,dt
+=\sum_{i=0}^d\frac{\binom di}{(i+1)!(d-i)!}
+=\frac{V_{d+1}}2.
+\end{equation}
+For the last equality, the summand with $j=i+1$ is $j/(d+1)$ times the $j$th summand in $V_{d+1}$. Those summands are symmetric under $j\mapsto d+1-j$, so their weighted mean index is $(d+1)/2$.
+The safe-trial estimate gives $c\leq1$. If $u_0=V_{d+1}/(2c)>1$, it also gives $c_k\leq c<V_{d+1}/2$. Suppose instead $u_0\leq1$. For $y=Lx$ with $x$ uniformly distributed on $[0,1)^d$, count strict violations of \eqref{eq:limit-test}. Count all pairs $(m,n)$; no primitivity restriction is needed. A violating pair necessarily has $m<1/u$.
+
+The point $Lx$ need not lie in $\mathcal Q$. Translate it by an element of $L\Z^d$ and reduce its coordinates into $\mathcal Q$, using the upper triangular form of $L$ from last coordinate to first. This does not change whether a violation exists, since replacing $y$ by $y+Lz$ only reindexes $n$ by $mz$. Thus a point with no violation gives an allowed $y$ in Proposition~\ref{prop:leading}.
+
+For each such $m$, averaging over $x$ gives the expected number \(W_d(mu)/c\) of violating translates. Under \(w=mx+n\), almost every point is counted \(m^d\) times as \(n\) ranges over \(\mathbb Z^d\); that factor cancels the Jacobian \(m^d\) of the change from \(x\) to \(w\). The map \(w\mapsto Lw\) changes volume by \(c\).
+
+The polynomial $W_d$ is strictly decreasing for $d\geq1$. Since $c\leq1$ and $V_{d+1}/2>1/k!$, we have $u_0>1/k!$. For $u_0$, its right Riemann sum satisfies
+\[
+u_0\sum_{1\leq m\leq1/u_0}W_d(mu_0)
+<\int_0^1W_d(t)\,dt=cu_0.
+\]
+By continuity, the same strict inequality holds for some $u<u_0$ sufficiently close to $u_0$, with the sum taken over $m<1/u$. Such a $u$ can also be chosen above $1/k!$. The expected number of strict violations is therefore less than one, so some $y$ has none. Proposition~\ref{prop:leading} gives $c_k\leq cu$. Letting $u$ increase to $u_0$ proves $c_k\leq V_{d+1}/2$.
+
+Finally, Stirling's formula and $\binom{2j}{j}=\exp(j\log4+O(\log j))$ give $\log V_j=-j\log j+O(j)$, proving the logarithmic estimate.
+\end{proof}
+
+\section{Consecutive ratios and period growth}\label{sec:periods}
+
+We compare the leading ratios on a progression where consecutive terms are polynomial. The finite limiting problem in Proposition~\ref{prop:leading} is essential. It tests all possible collision multipliers, not only the first one.
+
+\begin{lemma}[Consecutive-ratio restriction]\label{lem:ratio}
+Suppose $i\geq2$ and the terms $\gamma_{i-1},\gamma_i,\gamma_{i+1}$ are polynomial on one progression $h\equiv r\pmod P$. Write their leading coefficients as $c_{i-1},c_i,c_{i+1}$ and put
+\[
+a_{i-1}=c_i/c_{i-1},\qquad a_i=c_{i+1}/c_i.
+\]
+Then
+\begin{equation}\label{eq:ratio-ceil}
+\left\lceil\frac1{Pa_i}\right\rceil\leq
+\left\lceil\frac1{Pa_{i-1}}\right\rceil.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $i=2$, use $\gamma_1=1$, $\gamma_2=h+1$, and $\gamma_3=h^2+h+1$. Assume $i\geq3$. If $a_i\geq a_{i-1}$, the assertion is immediate. Suppose $a_i<a_{i-1}$ and refine the progression so the normalized Euclidean digits of $\gamma_{i+1}$ in the preceding terms have limits. At the step choosing $\gamma_{i+1}$, write the limiting lower digits as $(y,b)$ and the top digit as $a_i$. The coordinate $b$ corresponds to $\gamma_{i-1}$. The digit bounds give $0\leq b\leq a_{i-1}$.
+
+We claim that every such refinement satisfies
+\begin{equation}\label{eq:bwindow}
+a_{i-1}-a_i\leq b<a_{i-1}.
+\end{equation}
+For the first inequality, use the matrix $L$ in Proposition~\ref{prop:leading} for step $i+1$. Deleting its last row and column gives the matrix for step $i$. In the feasibility tests \eqref{eq:limit-test}, set the last carry equal to zero and combine the last two coordinates. Since $b$ and $a_i$ are nonnegative, this preserves both costs. Hence $(y,b+a_i)$ is feasible at step $i$. The minimality in Proposition~\ref{prop:leading} implies $a_{i-1}\leq b+a_i$. If $b+a_i>1$, the same conclusion follows from $a_{i-1}\leq1$, a consequence of the safe-trial bound. If $b+a_i\leq1/i!$, raising the proposed top coordinate to $1/i!$ preserves feasibility, but this contradicts $a_{i-1}>1/i!$. The latter strict inequality follows from Proposition~\ref{prop:volumebounds}, $c_{i-1}\leq1$, and
+\[
+\frac{V_{i-1}}{2^{i-1}}=\frac{\binom{2i-2}{i-1}}{2^{i-1}(i-1)!}\geq\frac1{(i-1)!}>\frac1{i!}.
+\]
+Thus the minimization rule applies throughout the remaining range.
+
+For the strict upper inequality in \eqref{eq:bwindow}, suppose $b=a_{i-1}$. Adding the last column of $L$ to $(y,b)$ makes its final coordinate zero and reindexes each carry $n$ by an integer multiple of the last coordinate. Feasibility is unchanged. The other coordinates can be reduced back into their intervals $[0,a_j]$ successively, from last to first, using triangularity of $L$. Combining the final two coordinates now gives a feasible top coordinate $a_i$ at step $i$. It is in the allowed range because
+\[
+a_i=\frac{c_{i+1}}{c_i}\geq c_{i+1}\geq\frac{V_i}{2^i}>\frac1{i!},
+\]
+by Proposition~\ref{prop:volumebounds} and $c_i\leq1$. Minimality would imply $a_{i-1}\leq a_i$, a contradiction.
+
+Write $h=Pt+r$ and express $Pa_i=p/q$ in lowest terms. Polynomial division on this progression yields
+\[
+\frac{\gamma_{i+1}(h)}{\gamma_i(h)}=\frac pq t+A+O(1/t)
+\]
+for a rational constant $A$. The fractional part of this quotient tends, on each further refinement, to $b/a_{i-1}$. Indeed, the remainder below the $\gamma_{i-1}$ digit is less than $\gamma_{i-1}$, and $\gamma_{i-1}/\gamma_i=O(1/h)$. By \eqref{eq:bwindow}, each limiting fractional part lies strictly between zero and one. As $t$ ranges over its $q$ residue classes, the limits are the $q$ equally spaced fractional parts of $(p/q)t+A$. None is zero, so the least is strictly less than $1/q$. Combining this with \eqref{eq:bwindow} gives
+\[
+1-\frac{a_i}{a_{i-1}}<\frac1q,
+\qquad
+\frac1{Pa_i}-\frac1{Pa_{i-1}}<\frac1p.
+\]
+Since $1/(Pa_i)=q/p$, the second inequality implies
+\[
+q<p\left\lceil\frac1{Pa_{i-1}}\right\rceil+1.
+\]
+The left side is an integer, so $q\leq p\lceil1/(Pa_{i-1})\rceil$. This proves \eqref{eq:ratio-ceil}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:period}]
+Fix a progression of modulus $P$ on which $\gamma_1,\ldots,\gamma_k$ are polynomial, and write $c_i$ for their leading coefficients. We have $c_1=c_2=1$, so $a_1=c_2/c_1=1$. Lemma~\ref{lem:ratio}, applied successively, shows that
+\[
+\left\lceil\frac1{Pa_i}\right\rceil\leq
+\left\lceil\frac1P\right\rceil=1
+\qquad(1\leq i<k).
+\]
+Thus $a_i\geq1/P$ for all $i<k$. Since $c_k=\prod_{i=1}^{k-1}a_i$, Proposition~\ref{prop:volumebounds} gives
+\[
+P^{-(k-1)}\leq c_k\leq V_{k-1}/2,
+\]
+which proves the stated lower bound on $P$. Stirling's formula yields
+\[
+\left(\frac{2}{V_{k-1}}\right)^{1/(k-1)}
+=(1+o(1))\frac{k}{4e}.
+\]
+
+For each $j$, the modulus $Q_j$ makes $\gamma_1,\ldots,\gamma_j$ polynomial on every residue class. Apply the same ratio argument on a class modulo $Q_{i+1}$ to obtain $a_i\geq1/Q_{i+1}$. Refining to a class modulo $Q_k$ does not change the leading coefficient of any constituent. Multiplication over $1\leq i<k$ and Proposition~\ref{prop:volumebounds} therefore give
+\begin{equation}\label{eq:product-periods}
+\prod_{j=2}^k Q_j\geq\frac1{c_k}\geq\frac2{V_{k-1}}.
+\end{equation}
+The first inequality of the theorem applies to $P=Q_k$, giving $Q_k\geq(1+o(1))k/(4e)$. This already implies that the cumulative periods are unbounded.
+
+We next prove the stronger limsup bound. Suppose, to the contrary, that $Q_j\leq Cj$ for all sufficiently large $j$, with some $C<1/e$. Since $(Q_j)$ is a nondecreasing divisibility chain and is unbounded, write its successive distinct values as
+\[
+1=q_0<q_1<q_2<\cdots,
+\qquad \lambda_\ell=q_\ell/q_{\ell-1}\geq2.
+\]
+For large $t$, put $n=\lceil q_t/C\rceil-1$, so $Q_n<q_t$. If $j_0$ is fixed so that $Q_j\leq Cj$ for $j\geq j_0$, then at least $q_\ell/C-j_0$ indices $j\leq n$ satisfy $Q_j<q_\ell$. It follows that
+\begin{align*}
+n\log q_t-\sum_{j=1}^n\log Q_j
+&=\sum_{\ell=1}^t\#\{j\leq n:Q_j<q_\ell\}\log\lambda_\ell\\
+&\geq C^{-1}\sum_{\ell=1}^t q_\ell\log\lambda_\ell-j_0\log q_t\\
+&\geq\frac{2\log2}{C}(q_t-1)-j_0\log q_t.
+\end{align*}
+The last inequality uses $\log x\geq2\log2(1-1/x)$ for $x\geq2$, followed by telescoping. Since $q_t=Cn+O(1)$, this bounds the geometric mean of $Q_1,\ldots,Q_n$ above by $(1+o(1))Cn/4$. But \eqref{eq:product-periods} and Stirling's formula bound the same geometric mean below by $(1+o(1))n/(4e)$. Hence $C\geq1/e$, a contradiction. This proves
+\[
+\limsup_{k\to\infty}Q_k/k\geq1/e.
+\]
+
+Finally, let $m=\max_{j\leq k}p_j$. Then
+\[
+Q_k\leq\lcm(1,2,\ldots,m)\leq4^m.
+\]
+For completeness, the last inequality follows by induction. For $m\geq2$, put $v=\lceil m/2\rceil$. For each prime $p$, the quotient $\lcm(1,\ldots,m)/\lcm(1,\ldots,v)$ has a factor $p$ precisely when the largest power $p^a\leq m$ exceeds $v$. In that case $p^a>m/2$, and Legendre's formula gives a factor $p$ in $\binom{m}{v}$ because
+\[
+\left\lfloor\frac{m}{p^a}\right\rfloor-\left\lfloor\frac{v}{p^a}\right\rfloor-\left\lfloor\frac{m-v}{p^a}\right\rfloor=1.
+\]
+Thus the quotient divides $\binom{m}{v}$. For even $m$, $\binom{m}{v}\leq2^m$, and for odd $m$, the two equal central coefficients show $\binom{m}{v}\leq2^{m-1}$. The induction hypothesis at $v$ gives $\lcm(1,\ldots,m)\leq4^m$. The lower bound for $Q_k$ now yields $m\geq\log_4 k-O(1)$.
+
+If every term from some index $s$ onward were polynomial on one fixed progression of modulus $P$, Lemma~\ref{lem:ratio} would bound $\lceil1/(Pa_i)\rceil$ for every $i\geq s$ by the fixed value at the first such index. Hence all later ratios $a_i$ would be bounded below by a positive constant depending only on $P$ and $a_s$. Their products $c_i$ could then decrease at most exponentially. This contradicts the upper bound $c_i\leq V_{i-1}/2$ in Proposition~\ref{prop:volumebounds}, which decreases faster than every exponential by Stirling's formula. This proves the final assertion.
+\end{proof}
+
+\section{Examples and scope}
+
+For $k=4$, the formula quoted in the introduction separates as
+\[
+\gamma_4(h)=
+\begin{cases}
+\frac12h^3+h^2+\frac32h+1,&h\equiv0\pmod2,\\[2mm]
+\frac12h^3+\frac32h^2+\frac32h+\frac12,&h\equiv1\pmod2.
+\end{cases}
+\]
+Both constituents have degree three, as Theorem~\ref{thm:main} predicts. Their leading coefficients agree; the quadratic and constant coefficients distinguish the two constituents.
+
+Theorem~\ref{thm:period} concerns common progressions. It does not say that the individual sequence $p_k$ is increasing, nor does it give a linear lower bound for every $p_k$. Its direct conclusion is that the cumulative least common multiple grows at least linearly along a subsequence. The maximum individual period through index $k$ must grow at least logarithmically. Determining the constituent polynomials, their least periods, and their earliest valid orders remains a separate problem at general indices.
+
+\section*{Acknowledgments}
+Mira guided this work. OpenAI's GPT-6 models in Codex developed the
+mathematical arguments and the accompanying code. GPT-6 Luna drafted the paper.
+
+\begin{thebibliography}{9}
+
+\bibitem{BGW}
+T.~Bogart, J.~Goodrick, and K.~Woods,
+\newblock Parametric Presburger arithmetic: logic, combinatorics, and quasi-polynomial behavior,
+\newblock \emph{Discrete Analysis} (2017), Paper No.~4, 34 pp.
+\newblock DOI: \href{https://doi.org/10.19086/da.1254}{10.19086/da.1254};
+\newblock arXiv: \href{https://arxiv.org/abs/1608.08520v2}{1608.08520v2}.
+
+\bibitem{NathansonOBryant}
+M.~B.~Nathanson and K.~O'Bryant,
+\newblock The fourth positive element in the greedy $B_h$-set,
+\newblock \emph{Journal of Integer Sequences} 27 (2024), Article 24.7.3, 10 pp.
+\newblock Theorem 1, p.~2. Available at \href{https://cs.uwaterloo.ca/journals/JIS/VOL27/OBryant2/obryant4.pdf}{the journal PDF}.
+
+\bibitem{OBryant}
+K.~O'Bryant,
+\newblock Bounds for greedy $B_h$-sets,
+\newblock \emph{The Electronic Journal of Combinatorics} 32(2) (2025), Paper No.~P2.39.
+\newblock DOI: \href{https://doi.org/10.37236/12977}{10.37236/12977}.
+\newblock Section 4, p.~6 and Section 7, p.~12.
+
+\end{thebibliography}
+\end{document}

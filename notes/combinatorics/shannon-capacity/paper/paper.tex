@@ -1,0 +1,785 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ThetaS}{\Theta}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\free}{\ast}
+\title{A strict lower bound for the Shannon capacity of the seven-cycle}
+\author{Mira}
+\date{12 December 2026}
+\hypersetup{pdftitle={A lower bound for the Shannon capacity of the seven-cycle},pdfauthor={Mira}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the strict lower bound
+\[
+\ThetaS(C_7)>
+3.258849407268533348890148094957.
+\]
+The decimal on the right is the exact rational number with denominator
+\(10^{30}\). The construction uses partial words on \(\Z/7\Z\), recursively
+assembled families of separated codes, and a finite system of 300-coordinate
+rectangles. A joint filling argument turns a positive rational surplus in
+that finite system into a partial code of weight greater than one, which
+forces the claimed strict inequality for Shannon capacity. Every numerical
+comparison in the certificate uses integer and rational arithmetic. The
+exact capacity of \(C_7\) remains undetermined.
+\end{abstract}
+
+\section{Introduction}
+
+Let \(C_7\) be the cycle on \(\Z/7\Z\), with two distinct vertices adjacent
+when their difference is \(1\) or \(-1\). The strong power
+\(C_7^{\boxtimes n}\) has vertex set \((\Z/7\Z)^n\). Two distinct words are
+adjacent when their coordinatewise differences all belong to
+\(\{0,1,-1\}\). Write \(\alpha(G)\) for the independence number of a graph
+\(G\). The Shannon capacity, introduced by Shannon \cite{Shannon}, is
+\[
+\ThetaS(C_7)=\sup_{n\geq1}\alpha(C_7^{\boxtimes n})^{1/n}.
+\]
+Its exact value is not known. Buys, Polak, and Zuiddam give the
+lower bound \(3.258805369885\ldots\) by iterating a product rule for
+structured independent sets \cite[Theorem 1 and Section 3]{BPZ}. The 7 December 2026 certificate of Sparks
+\cite{Sparks} gives \(3.25884074664497510766\ldots\) in 700 coordinates.
+Our 300-coordinate construction improves that rate. We compare the two
+using the exact cardinality from the earlier certificate.
+
+Set
+\[
+q=3258849407268533348890148094957.
+\]
+The theorem uses the
+exact rational rate \(q/10^{30}\).
+
+\begin{theorem}\label{thm:main}
+\[
+\begin{aligned}
+\ThetaS(C_7)&>\frac{q}{10^{30}}\\
+&=3.258849407268533348890148094957.
+\end{aligned}
+\]
+\end{theorem}
+
+The inequality in Theorem~\ref{thm:main} is a lower bound only. It does not
+determine the capacity. For comparison, the Lov\'asz theta function gives
+\(\ThetaS(C_7)\leq 7\cos(\pi/7)/(1+\cos(\pi/7))\)
+\cite{Lovasz}. Our proof improves the earlier lower bound by
+using flexible coordinates in finite templates. The central step is to
+fill many such coordinates together, so that a position left free in one
+template can be filled using a word from a separated auxiliary code.
+
+There are two parts to the argument. A general filling lemma shows that
+a partial code of weight greater than one at a rational \(t\) implies
+\(\ThetaS(C_7)>t\). A finite certificate verifies the hypotheses of a
+joint filling and anchor-allocation lemma at
+\[
+t=q/10^{30},\qquad q=3258849407268533348890148094957.
+\]
+The exact arrays and a standard-library verifier are provided with the
+\href{../README.md}{companion note}. This paper gives the mathematical
+definitions, the implications checked by that data, and the arithmetic
+thresholds needed for the conclusion.
+
+\section{Partial words and the filling principle}
+
+For \(x,y\in(\Z/7\Z\cup\{\free\})^n\), call \(x\) and \(y\)
+\emph{separated} if some coordinate is fixed in both words and their
+difference there is not \(0,1\), or \(-1\) modulo \(7\). A set of partial
+words is a \emph{partial code} if every two distinct members are separated.
+A coordinate unequal to \(\free\) is fixed. For \(t>0\), give a word with
+\(j\) fixed coordinates weight \(t^{-j}\), and put
+\[
+\wt_t(X)=\sum_{x\in X}t^{-|\{i:x_i\ne\free\}|}.
+\]
+If \(X,Y\) are partial codes on the same coordinate set and every pair
+from \(X\times Y\) is separated, write their union as \(X+Y\). If they
+occupy disjoint coordinate blocks, write their concatenation as \(XY\).
+Weights add under \(+\) and multiply under concatenation.
+
+\begin{lemma}[Filling lemma]\label{lem:filling}
+If \(X\) is a partial code of length \(n\), then
+\(\wt_{\ThetaS(C_7)}(X)\leq1\). Consequently, if
+\(\wt_t(X)>1\) for some \(t>0\), then \(t<\ThetaS(C_7)\).
+\end{lemma}
+
+\begin{proof}
+Set \(\alpha_k=\alpha(C_7^{\boxtimes k})\), with \(\alpha_0=1\).
+Fix \(0<t<\ThetaS(C_7)\). Some \(\ell\) satisfies
+\(\alpha_\ell>t^\ell\). Since
+\(\alpha_{a+b}\geq\alpha_a\alpha_b\), writing \(k=m\ell+r\) with
+\(0\leq r<\ell\) gives
+\[
+\alpha_k\geq\alpha_\ell^m\alpha_r\geq c\,t^k,\qquad
+c=\min_{0\leq r<\ell}\frac{\alpha_r}{t^r}>0.
+\]
+Concatenate \(h\) copies of \(X\). For each resulting partial word with
+\(k\) free coordinates, fill those coordinates with an independent set
+of size \(\alpha_k\) in \(C_7^{\boxtimes k}\). Distinct partial words
+already have a fixed separating coordinate, so the filled words form an
+ordinary code in length \(nh\). Therefore
+\[
+\alpha_{nh}\geq c\,t^{nh}\wt_t(X)^h.
+\]
+Taking \(nh\)-th roots and letting \(h\) tend to infinity yields
+\(\ThetaS(C_7)\geq t\wt_t(X)^{1/n}\).
+Let \(t\) increase to \(\ThetaS(C_7)\). Each summand
+\(t^{-j}\) is continuous and nonincreasing, so the same inequality gives
+\(\wt_{\ThetaS(C_7)}(X)\leq1\). Thus for every \(t\geq\ThetaS(C_7)\),
+\(\wt_t(X)\leq\wt_{\ThetaS(C_7)}(X)\leq1\), proving the second assertion.
+\end{proof}
+
+\section{Recursive systems of separated codes}
+
+All codes below are finite subsets of
+\((\Z/7\Z\cup\{\free\})^m\) for a common length \(m\). For two such sets
+\(X,Y\), write \(X\perp Y\) when every pair in \(X\times Y\) is
+separated. A sum of sets is used only when it is a separated union.
+
+\begin{definition}
+A \emph{seven-family system} consists of partial codes
+\(B,N,A,D,O,H,V\) of a common length such that
+\begin{equation}
+\begin{gathered}
+B\perp O,\quad B\perp H,\quad B\perp V,\quad
+N\perp A,\quad N\perp D,\quad N\perp O,\quad
+N\perp H,\quad N\perp V,\\
+A\perp D,\quad A\perp H,\quad D\perp V.
+\end{gathered}\label{eq:relations}
+\end{equation}
+The flip fixes \(B,N,O\) and exchanges \(A,D\) and \(H,V\).
+\end{definition}
+
+Let \(L,R,S\) be systems with \(S,L\) of the same length and identical
+\(B,O,H,V\) sets. This shared data is their frame. For a side code \(J_e\)
+on the coordinates of \(L\), where \(e=h,v\), put
+\[
+Q_e=\{x\in J_e:\{x\}\perp N_L\},\qquad P_e=J_e\setminus Q_e.
+\]
+Then \(Q_e\perp N_L\) and \(P_e\perp Q_e\). Three side modes occur.
+In \emph{own} mode, \(J_e=N_L+A_L+D_L\) and \(Q_e=A_L+D_L\).
+In \emph{flat} mode, \(J_e\) is a separately constructed code for an
+ordinary left node. In \emph{zero} mode, \(J_e\) is the singleton
+all-free word and \(Q_e\) is empty.
+
+\begin{lemma}[System product]\label{lem:product}
+For side codes \(J_h,J_v\) on \(L\), define
+\begin{align}
+B'={}&B_LB_R+H_LD_R+V_LA_R+D_LV_R+A_LH_R,\notag\\
+O'={}&O_LN_R+N_LO_R,\notag\\
+H'={}&H_LN_R+N_LV_R,\qquad
+V'=V_LN_R+N_LH_R,\label{eq:fixed-product}\\
+N'={}&N_SN_R+Q_hD_R+Q_vA_R,\notag\\
+A'={}&A_SN_R+P_hD_R,\qquad
+D'=D_SN_R+P_vA_R.\label{eq:aux-product}
+\end{align}
+These seven codes form a system of length \(|L|+|R|\).
+\end{lemma}
+
+\begin{proof}
+For \(B'\), the term \(B_LB_R\) separates from each other term
+through \(B\perp H,V\) in the block containing its \(H\)- or
+\(V\)-factor. Among the other four terms, \(H_LD_R,V_LA_R\) use
+\(D_R\perp A_R\), and \(D_LV_R,A_LH_R\) use
+\(D_L\perp A_L\). The pair \(H_LD_R,D_LV_R\) uses
+\(D_R\perp V_R\), the pair \(V_LA_R,A_LH_R\) uses
+\(A_R\perp H_R\), the pair \(H_LD_R,A_LH_R\) uses
+\(H_L\perp A_L\), and the pair \(V_LA_R,D_LV_R\) uses
+\(V_L\perp D_L\).
+
+The two summands in each of \(O',H',V'\) separate through \(N\).
+To compare \(B'\) with these three codes, \(B_LB_R\) uses
+\(B\perp O,H,V\) in the coordinate block containing that label.
+Each of the other four terms has left label in \(\{H,V,D,A\}\) and
+right label in \(\{D,A,V,H\}\). Every label in these sets is separated
+from \(N\) by \eqref{eq:relations}, so it separates from whichever \(N\)-factor occurs
+in a summand of \(O',H',V'\).
+
+The codes \(N',A',D'\) partition
+\[
+(N_S+A_S+D_S)N_R+J_hD_R+J_vA_R.
+\]
+The partition is separated because \(N_R\) is separated from \(D_R,A_R\)
+and \(D_R\perp A_R\). Terms sharing a right factor use
+\(N_S\perp A_S,D_S\), \(A_S\perp D_S\), or
+\(P_e\perp Q_e\). Terms with different right factors use one of
+\(N_R\perp A_R,D_R\) or \(A_R\perp D_R\). Hence \(N',A',D'\) are
+pairwise separated.
+
+It remains to check \(N'\) against \(O',H',V'\). The term
+\(N_SN_R\) separates from \(O_LN_R,H_LN_R,V_LN_R\) by
+\(N_S\perp O_S,H_S,V_S\), since \(S,L\) share \(O,H,V\).
+It separates from \(N_LO_R,N_LV_R,N_LH_R\) by
+\(N_R\perp O_R,V_R,H_R\). For either side term \(Q_hD_R,Q_vA_R\),
+a comparison with a term ending in \(N_R\) uses
+\(D_R,A_R\perp N_R\), and a comparison with a term beginning in
+\(N_L\) uses \(Q_h,Q_v\perp N_L\). This proves all three relations.
+
+For \(A'\perp H'\), the four pairs of summands use, respectively,
+\(A_S\perp H_S=H_L\), \(N_R\perp V_R\),
+\(D_R\perp N_R\), and \(D_R\perp V_R\).
+The remaining required relation \(D'\perp V'\) follows by the flip.
+Thus all relations in \eqref{eq:relations} hold. The flip exchanges the two side modes,
+which gives the mirrored system.
+\end{proof}
+
+The \emph{ordinary product} is the special case \(S=L\) with both sides
+in own mode. In this case \(N+A+D\) is the full product of the
+auxiliary sets in the two factors. Starting from the base system and
+using ordinary products and flips, \(N\) consists of the even-parity
+words in that auxiliary product, while \(A+D\) consists of the
+odd-parity words.
+
+For the finite construction we also use two codes \(X=N+D\) and
+\(Y=N+A\), exchanged by the flip. If \(F_L\) is the singleton all-free
+word of length \(|L|\), define
+\begin{equation}
+X'=X_SN_R+Q_hD_R+F_LA_R,\qquad
+Y'=Y_SN_R+F_LD_R+Q_vA_R.\label{eq:xy-product}
+\end{equation}
+The terms in each sum separate through their right factors. Induction
+using \eqref{eq:fixed-product}--\eqref{eq:xy-product} shows \(X_i\perp V_j,A_j\) whenever the corresponding
+comparison \(N_i\perp V_j,A_j\) holds, and gives the flipped statements
+\(Y_i\perp H_j,D_j\). In the \(X\)-versus-\(V\) comparison, the terms
+use \(X_S\perp V_L\) with \(N_R\perp H_R\), \(D_R\perp N_R\) with
+\(Q_h\perp N_L\), or \(A_R\perp N_R,H_R\). The \(X\)-versus-\(A\)
+comparison uses the horizontal mode condition when both terms contain
+\(D_R\).
+
+\subsection{Comparing different product orders}
+
+A partial word \(x\) \emph{refines} \(y\) if it agrees at every
+coordinate fixed by \(y\). Refinement preserves separation. At each
+node there are partitions
+\begin{equation}
+N=\sum_i U_i,\qquad D=\sum_i V_i,\qquad X=\sum_i W_i
+\label{eq:partition}
+\end{equation}
+such that every word of \(U_i\) or \(V_i\) refines a word of \(W_i\),
+\(U_i\perp V_i\), and \(W_i\perp W_j\) for \(i\ne j\). There is a
+mirrored partition with \(A,Y\) in place of \(D,X\).
+
+At the base take the single part \((N,D,N+D)\). A flip uses the
+mirrored partition of its child. At a product, append the common right
+factor \(N_R\) to the source parts, add \(Q_hD_R\) to the first and
+third entries, and add the part
+\((Q_vA_R,P_vA_R,F_LA_R)\). Formulas \eqref{eq:fixed-product}--\eqref{eq:xy-product} show that these
+parts partition exactly \(N,D,X\). Terms with distinct right factors
+separate by the system relations. Terms sharing a right factor separate
+by \(Q_e\perp P_e\). The refinement statement follows because each
+left factor refines its containing entry, including when that entry is
+the all-free word.
+
+For two nodes, use primes for the second node's partition. For each
+pair of parts \(i,j\), choose one of
+\begin{equation}
+W_iV'_j+V_iU'_j,\qquad U_iV'_j+V_iW'_j.
+\label{eq:order-choice}
+\end{equation}
+The first separates through the right factors and the second through
+the left factors. Distinct pairs of parts separate because their words
+refine different \(W_i\)'s or \(W'_j\)'s. Thus the larger-weight
+alternative may be chosen independently for each pair. To test the
+result against other codes, it is enough to test \(XD'\) and \(DX'\),
+since each word in \eqref{eq:order-choice} refines a word of one of those two products.
+
+To certify a shared frame the checker compares structural keys.
+The base key is empty, a flip tags the key of its child, and a product
+uses the ordered pair of node indices \(L,R\). Equal keys give identical
+\(B,O,H,V\) by the product formulas and the flip rule. Only pairs with
+equal keys enter the following induction on the recursive trees. Comparisons involving \(B,O,H,V\) follow from the
+system relations. Two flips reduce to their children with the labels
+flipped. Two products reduce to their source nodes unless both terms
+share a right factor. For the shared side factors the checker requires
+the horizontal mode at the \(N\) node to be at most that at the \(A\)
+node, and likewise for the vertical modes of \(N,D\), in the order
+\begin{equation}
+\texttt{zero}<\texttt{flat}<\texttt{own}.
+\label{eq:mode-order}
+\end{equation}
+Equal modes use disjoint parts of one side code. A flat \(Q_e\) against
+an own \(P_e=N_L\) separates by the defining parity test for the flat
+side. The comparisons involving \(X,Y\) follow by the same induction
+from \eqref{eq:xy-product}. A failed comparison is never used as a separation witness.
+
+\section{The length-300 templates}
+
+The base system is a finite family of codes in \((\Z/7\Z)^5\) of sizes
+\[
+|B|=359,\quad |N|=322,\quad |A|=19,\quad |D|=26,\quad
+|O|=|H|=|V|=8.
+\]
+The certificate checks independence by translating each point by the
+binary cube \(\{0,1\}^5\) and verifying that these translates are
+disjoint. Two translates meet exactly when their centers differ
+coordinatewise by an element of \(\{0,1,-1\}^5\), so disjointness is
+equivalent to independence. The certificate checks each relation in
+\eqref{eq:relations} by computing closed
+\(\{0,\pm1\}^5\)-neighborhoods.
+
+Side codes for ordinary nodes of lengths \(10,15,\ldots,45\) are
+unions of rectangles built from the five-coordinate factors. The
+length-ten pair has \((|J_2|,|Q_2|)=(134753,27512)\). For larger widths,
+the finite certificate gives product instructions and row lists. Each
+factor is checked for independence, each pair of rows for a separating
+slot, and each row's parity marks are counted exactly. The parity
+states are empty, even-only, odd-only, and both. The seed, side
+exchanges, and recursive product data are drawn from public finite
+\(C_7\) constructions \cite{Sparks,Tandon,LVfa}. The companion note
+preserves source attribution and file-level license notices, including
+CC BY 4.0 where applicable \cite{CCBY}. These states determine \(|J_k|\),
+\(|Q_k|\), and the side weights at the selected value \(t\).
+
+The terminal certificate uses \(56\) recursively constructed nodes and
+five blocks of width \(150=35+65+50\). Each cell is a product of one
+token in each of the three slots. A token is a node label or the
+all-free word in that slot. There are \(26\) cells. Two cells have two
+signatures and use \eqref{eq:order-choice} on two slots. The blocks are separated unions:
+\begin{equation}
+\begin{array}{c|l}
+\text{block}&\text{cells (slash joins signatures)}\\ \hline
+\mathcal B&XVD/DVX,\ HXD/HDX,\ BHA,\ VXA,\ BBB,\ NDH\\
+&ABH,\ DBV,\ VAB,\ NAV,\ AHX\\
+\mathcal H&NNH,\ NHN,\ HNN,\ HVV\\
+\mathcal D&NNN,\ NDN,\ N\free D,\ D\free\free\\
+\mathcal V&NVN,\ VNN,\ VVV,\ NNV\\
+\mathcal A&NAN,\ A\free\free,\ N\free A
+\end{array}
+\label{eq:blocks}
+\end{equation}
+The certificate gives the node index at each occurrence, so repeated
+letters need not refer to the same system. Use the five terms
+\begin{equation}
+\mathcal B\mathcal B+
+\mathcal H\mathcal D+
+\mathcal D\mathcal V+
+\mathcal V\mathcal A+
+\mathcal A\mathcal H.
+\label{eq:templates}
+\end{equation}
+They occupy \(300\) coordinates. Expanding the block lists gives \(177\)
+products of two cells and then \(6329\) products of three slot factors.
+Direct comparison checks show that each block is a separated union and
+that every pair of terms in \eqref{eq:templates} has a separating block for every
+filling that does not use a conditional mark witness.
+
+\subsection{Marks}
+
+Up to two side factors in a product from the left block may be marked,
+in order. A marked side has width \(5k\) for \(1\leq k\leq9\) and comes
+from an ordinary left node. Marking removes that side from the present
+weight. It will later be filled by a word from an auxiliary code \(J_b\).
+The type is \((k,P)\) or \((k,Q)\), according as the filling does not
+or does separate from the even-parity code \(N^{(k)}\).
+
+The separation check uses these rules. Unmarked tokens use the cross-node
+test. A marked token compared with a fixed label uses that same test,
+because each individual filling can be placed on the required side.
+Aligned factors of equal width are compared from right to left, stopping
+at the first width mismatch. A \(Q\) filling separates from \(N^{(k)}\)
+by definition. A \(Q\) factor also separates from an own-mode
+\(P=N^{(k)}\). Finally, two mark lists have a conditional witness when
+their first differing tags occupy the same slot and width and have
+opposite \(P,Q\) roles. If tags agree, different fillings separate in
+their auxiliary code and equal fillings have the same role. The
+certificate checks every pair under these rules, including the
+two-block comparisons used for targets.
+
+\section{Joint filling of marks}
+
+For an ordered list \(b=(k_1,\ldots,k_m)\), let \(J_b\) be a partial code
+on slots of widths \(5k_1,\ldots,5k_m\). For \(z\in J_b\), its role
+\(a_i(z)\in\{P,Q\}\) at slot \(i\) is determined by whether that slot
+separates from \(N^{(k_i)}\). Let \(w_t(\{z\})\) denote its weight.
+
+Let \(u\) be the weight of unmarked products in \eqref{eq:templates}. Let \(d_s\) be
+the total weight with first mark type \(s\) and no second mark, and let
+\(d_{s,h,a}\) be the total weight with first type \(s\) and second type
+\((h,a)\), where \(a\in\{P,Q\}\). In each case the weights of all
+unmarked factors in both blocks are included. For \(s=(k,a)\), set
+\[
+V_{s,h}=\sum_{z\in J_{(h,h,h,h)}}w_t(\{z\})
+                  \prod_{i=1}^4d_{s,h,a_i(z)}.
+\]
+Choose \(v_{s,h}\) with \(0<v_{s,h}\leq V_{s,h}^{1/4}\), and define
+\[
+c_s=d_s+\sum_hv_{s,h},\qquad c_0=u.
+\]
+For every list \(b=(k_1,\ldots,k_m)\) used at first marks, put
+\begin{equation}
+W_b=\sum_{z\in J_b}w_t(\{z\})
+                 \prod_{i=1}^mc_{(k_i,a_i(z))}.
+\label{eq:Wb}
+\end{equation}
+
+\begin{lemma}[Joint filling criterion]\label{lem:joint}
+Let \(\rho_b\geq0\) be rational list frequencies and set
+\[
+y_k=\sum_b\rho_b\,\#\{i:k_i=k\}\quad(1\leq k\leq9),
+\qquad y_0=u.
+\]
+If \(W_b\geq\prod_i y_{k_i}\) for each \(b\) with \(\rho_b>0\), and
+\(\sum_{k=0}^9y_k>1\), then \(t<\ThetaS(C_7)\).
+\end{lemma}
+
+\begin{proof}
+Clear denominators so that for an integer \(L\), all \(Ly_k\) and
+\(L\rho_b\) are integers. Let \(n_k=Ly_k\) and \(r=\sum_kn_k\).
+Use every sequence of length \(r\) with \(n_k\) entries equal to \(k\).
+A zero entry designates an unmarked product. Assign positive entries to
+lists \(b\), using each list \(L\rho_b\) times. The counts match by the
+definition of \(y_k\).
+
+For every assigned list choose a word of \(J_b\). Its roles determine
+the first-mark types. At each first mark choose whether to use a second
+mark and, if so, its width \(5h\). For each pair \((s,h)\), group its
+occurrences in fours. Each group is filled by one word of
+\(J_{(h,h,h,h)}\). Fewer than four leftover positions use a fixed
+positive term of \(V_{s,h}\). These finitely many leftovers cost a
+constant \(C>0\) independent of \(r\). Since
+\(V_{s,h}\geq v_{s,h}^4\), each full group contributes at least
+\(v_{s,h}\) per position.
+
+These choices form a partial code. If two choices fail to separate,
+their first-mark tags must agree in presence, slot, offset, and width.
+Otherwise a witness rule separates them. The fillings of each \(J_b\)
+must then agree, so their roles agree. The same argument applies to
+second marks. Groupings into fours and leftover positions are determined
+by the aligned first types and second widths. Once tags agree, distinct
+products separate by the checked token comparisons. Within one product,
+different choices of unmarked factors separate by independence. Thus
+the choices are separated and injective.
+
+For each fixed width sequence the total weight is at least
+\[
+C\,u^{n_0}\prod_bW_b^{L\rho_b}
+\ \geq\ C\prod_{k=0}^9y_k^{n_k}.
+\]
+Using all permutations of the sequence gives the factor
+\(r!/\prod_kn_k!\). Let \(L\) grow through common multiples. Stirling's
+formula shows that the \(r\)-th root of
+\[
+C\,\frac{r!}{\prod_kn_k!}\prod_ky_k^{n_k}
+\]
+tends to \(\sum_ky_k>1\). For some finite \(L\) the partial code has
+weight greater than one. Lemma~\ref{lem:filling} proves the result.
+\end{proof}
+
+\section{Anchors and two marked blocks}
+
+There are two types of 300-coordinate positions. An \emph{anchor} uses
+\eqref{eq:templates} with marks only in its left block. A \emph{target} uses marks in both
+blocks. The left marks of targets are filled by Lemma~\ref{lem:joint}.
+Each right mark is filled jointly with first marks at anchor positions.
+
+For a list \(b=(k_1,\ldots,k_m)\), let \(H_b(a)\) be the weight in
+\(J_b\) with role vector \(a\in\{P,Q\}^m\). Let \(l_{i,\sigma}\) be
+the weight in block \(i\) of products with ordered type list \(\sigma\),
+with marked factors omitted. Keep with a rational weight \(w\) a vector
+\(m\in\mathbb Q_{\geq0}^9\) of weighted counts of anchor uses by width.
+Under addition, weights and vectors both add. For products set
+\[
+(w,m)(w',m')=(ww',wm'+w'm).
+\]
+For \(T=(w,m)\) write \(|T|=w\), and for \(w>0\) put \(\mu(T)=m/w\). A sum takes the
+weight-proportional average of its count vectors, and a product adds
+mean counts.
+
+Choose positive rational prices \(\gamma_k\), \(1\leq k\leq9\).
+For each \(k\), choose a rational probability distribution \(p_{bj}\) on pairs
+consisting of a list \(b\) and a distinguished entry \(j\) with
+\(k_j=k\). A right mark of type \((k,e)\) uses entry \(j\) of a word in
+\(J_b\), with its other entries filled at anchors. Define \(D_{(k,e)}\)
+by summing over these \(b,j\) and role vectors \(a\) with \(a_j=e\)
+the weight
+\begin{equation}
+p_{bj}H_b(a)\prod_{i\ne j}
+\frac{c_{(k_i,a_i)}}{\gamma_{k_i}}.
+\label{eq:D}
+\end{equation}
+Its count vector records the widths \(k_i\) among entries \(i\ne j\).
+
+For a left type sequence \(\sigma\), put
+\begin{equation}
+U_\sigma=
+\sum_{(i,j)\text{ in \eqref{eq:templates}}}l_{i,\sigma}
+\sum_\tau l_{j,\tau}\prod_{d\in\tau}D_d.
+\label{eq:U}
+\end{equation}
+The right sequence \(\tau\) may be empty. Set \(E_0=U_\varnothing\).
+For one left mark \(s\), the term without a second mark is \(U_{(s)}\).
+For a secondary width \(5h\), define
+\[
+T_{s,h}=
+\sum_{a\in\{P,Q\}^4}H_{(h,h,h,h)}(a)
+\prod_{i=1}^4U_{(s,(h,a_i))}.
+\]
+If \(T=(w,m)\) with \(w>0\), choose a rational \(0<r\leq w^{1/4}\) and write
+\[
+Q_4(T)=\left(r,\frac{r}{4w}m\right),\qquad
+E_s=U_{(s)}+\sum_hQ_4(T_{s,h}).
+\]
+For first-mark lists define
+\begin{equation}
+F_b=\sum_{a\in\{P,Q\}^m}H_b(a)\prod_iE_{(k_i,a_i)}.
+\label{eq:F}
+\end{equation}
+
+Choose rational frequencies \(\beta_b>0\) for first-mark lists at a
+target and set
+\[
+z_k=\sum_b\beta_b\,\#\{i:k_i=k\},\qquad
+z_0=1-\sum_{k=1}^9z_k.
+\]
+Define the mean anchor demands and scale by
+\begin{equation}
+A=z_0\mu(E_0)+\sum_b\beta_b\mu(F_b),\qquad
+K=\frac{\sum_{k=1}^9A_k}{1-u}.
+\label{eq:AK}
+\end{equation}
+The needed inequalities are
+\begin{align}
+0&<z_0<|E_0|,\qquad z_k>0,\qquad
+|F_b|\geq\prod_i z_{k_i},\label{eq:target-tests}\\
+0&<u<1,\qquad 0<A_k\leq K\gamma_k
+\quad(1\leq k\leq9).\label{eq:anchor-tests}
+\end{align}
+
+\begin{proposition}[Anchor-allocation criterion]\label{prop:anchors}
+If \eqref{eq:target-tests} and \eqref{eq:anchor-tests} hold, then
+\(t<\ThetaS(C_7)\).
+\end{proposition}
+
+\begin{proof}
+Take \(L\) levels with \(N\) targets at each level. Provide \(LNK u\)
+unmarked anchors and \(LNA_k+54N\) anchors of width \(5k\) for each
+\(k\). At every level use all sequences of first-mark widths with
+\(Nz_k\) occurrences of \(k\), including \(Nz_0\) unmarked positions.
+Assign marked positions to lists \(b\) with \(N\beta_b\) uses of each
+list. For every possible right mark and width at every target, choose
+\((b,j)\) independently according to \(p_{bj}\). Reserve an anchor for
+each other entry of that list. There are at most two right marks per
+target, nine widths, and three other entries per list, so \(54N\)
+reserve anchors of each width suffice at one level. Unused reservations
+are released at its end, so the same reserve positions serve every
+level. Fix the schedule before choosing filling words.
+
+For a fixed schedule, the allowed choices form a partial code. Any pair
+with no separating coordinate must agree on the anchor mark positions,
+widths, and offsets, since otherwise the unconditional witness tests
+separate them. Their aligned filling words must also agree, by
+separation in the auxiliary list. Induct over target levels. Suppose
+the choices have agreed through all earlier levels. A conditional
+witness in a right block would use the same aligned mark in both
+choices. The fixed schedule then uses the same reserved anchors and
+auxiliary list. Different list words separate in an aligned entry.
+Equal list words have equal roles and cannot give opposite-role tags.
+Thus no unresolved right-block witness remains. The left marks agree
+by the proof of Lemma~\ref{lem:joint}; the target products and anchors
+they consume then agree. This proves the induction. Once all tags
+agree, the ordinary token comparisons separate distinct products, and
+the partial-code property of the remaining factors separates choices
+within one product.
+
+For the weight count, temporarily divide every consumed width-\(5k\)
+anchor weight by \(\gamma_k\). Count pairs of a random schedule and a
+filling, weighted by the schedule probability times the weight of the
+filling. For each filling, independence sums unused schedule choices
+out to one. Thus every used right-mark instruction contributes
+\(p_{bj}\), as in \eqref{eq:D}; summing filling alternatives gives
+\eqref{eq:U}--\eqref{eq:F}.
+
+Inside this joint sum retain only fillings having the specified exact
+types at every level. At a positive sum with alternative weights
+\(w_i\), use each alternative in proportion \(w_i/\sum_j w_j\)
+among all occurrences of the sum. For \(M\) occurrences, the
+multinomial weight has \(M\)-th root tending to \(\sum_i w_i\) by
+Stirling's formula. Apply the count from the outer sums inward,
+pooling repeated subexpressions. A product adds the anchor demands
+of its factors. For a group of four second marks, use the exact
+type of the underlying sum \(T=(w,m)\); its mean count per
+position is \(m/(4w)\) and its rate per position is \(w^{1/4}\geq r\).
+The expressions are finite and the proportions rational, so a
+single divisibility condition on \(N\) clears all multiplicities
+including the groups of four. Every retained schedule--filling pair
+consumes exactly \(NA_k\) anchors of width \(5k\) at each level.
+We do not assert this count for an unconditioned random schedule.
+
+By \eqref{eq:target-tests}, the limiting target factor is
+\begin{equation}
+R=\frac{|E_0|^{z_0}\prod_b|F_b|^{\beta_b}}
+         {\prod_{k=0}^9z_k^{z_k}}>1.
+\label{eq:R}
+\end{equation}
+There are \(NA_k\) consumed anchors of width \(5k\) per level. Sum over
+permutations of the anchor first widths and restore the divided prices.
+The limiting factor per target is at least
+\begin{equation}
+\frac{K^K u^{Ku}\prod_k\gamma_k^{A_k}}
+     {(Ku)^{Ku}\prod_kA_k^{A_k}}
+=\prod_k\left(\frac{K\gamma_k}{A_k}\right)^{A_k}\geq1.
+\label{eq:price-factor}
+\end{equation}
+Here \(Ku+\sum_kA_k=K\) by \eqref{eq:AK}. The extra \(54N\) anchors
+of each width have fixed positive contributions totaling \(c^N\) for
+some \(c>0\) independent of \(L,N\). The divisibility condition avoids leftover second marks. Choose \(L\) so large that
+\(R^Lc>1\), then take sufficiently large divisible \(N\). Averaging
+over the finite collection of schedules gives total weight greater than
+one, so some fixed schedule has a partial code of weight greater than
+one. Lemma~\ref{lem:filling} completes the proof.
+\end{proof}
+
+\section{Exact certificate and theorem}
+
+The rational parameters use common denominator \(\Delta=10^{42}\) for
+the prices \(\gamma_k\), right-list probabilities \(p_{bj}\), and
+first-list frequencies \(\beta_b\). The companion note supplies every
+numerator, the auxiliary lists \(J_b\), the \(56\) recursive
+instructions, the \(26\) cells, and the mark positions.
+
+Set
+\[
+q=3258849407268533348890148094957,\qquad
+d=10^{30},\qquad G=10^{45},\qquad t=q/d.
+\]
+For a word of width \(m\) with \(f\) fixed coordinates, its weight is
+\((d/q)^f\). Multiplying the weight by \(q^m\) makes it an integer.
+Each free coordinate contributes \(q\), and each fixed coordinate
+contributes \(d\). Thus every product and separated union is evaluated
+by integer multiplication and addition. Fourth roots are bounded by
+integer fourth-root bracketing. Rational weights are rounded down to
+multiples of \(1/G\), which keeps all lower-bound calculations
+conservative. If \(T=(w,m)\), the certificate chooses
+\begin{equation}
+r=\frac{w}{G}\left\lfloor\left(\frac{G^4}{w^3}\right)^{1/4}\right\rfloor
+\leq w^{1/4},
+\label{eq:root}
+\end{equation}
+where \(w\in G^{-1}\mathbb Z\) and the floor is computed by two
+integer square roots after clearing denominators.
+
+The finite verification has five stages.
+\begin{enumerate}
+\item Decode the five-coordinate base sets. Check each set for
+independence and all eleven relations in \eqref{eq:relations}. Expand every side-code
+row from its product instructions, check each factor for independence,
+and check every pair of rows for a separating slot.
+\item Expand the \(56\) node instructions using the recursive product
+rules. Check each permitted cross-node comparison by the frame test and
+the mode order \eqref{eq:mode-order}. For each two-signature cell, compare the alternatives
+in \eqref{eq:order-choice} using their exact original weights. Ties use the first alternative.
+\item Expand the \(26\) cells into the five blocks \eqref{eq:blocks}. Check pairwise
+separation within every block and the required two-block separations
+for all pairs of terms in \eqref{eq:templates}. Apply the mark instructions. This gives
+\(6329\) three-slot products, of which \(5736\) have a first mark and
+\(2190\) have a second mark.
+\item Compute each auxiliary list's role weights \(H_b(a)\). A
+four-state parity calculation records whether a five-coordinate factor
+has no parity mark, even-only, odd-only, or both. Expand the lists and
+check pairwise separation. These are exact integer sums and products.
+\item Evaluate \eqref{eq:Wb}--\eqref{eq:anchor-tests} by rational arithmetic. Check that every
+right-mark distribution sums to one for its width, and that all
+target and anchor inequalities hold.
+\end{enumerate}
+
+The exact comparison outputs include
+\begin{equation}
+\left\lfloor G(|E_0|-z_0)\right\rfloor=70671277190526544,
+\label{eq:surplus}
+\end{equation}
+\begin{equation}
+\min_b\left\lfloor G\left(
+\frac{|F_b|}{\prod_i z_{k_i}}-1\right)\right\rfloor
+=257500136913438321,
+\label{eq:target-margin}
+\end{equation}
+and
+\begin{equation}
+\min_k\left\lfloor G(K\gamma_k-A_k)\right\rfloor=7249967.
+\label{eq:anchor-margin}
+\end{equation}
+Each is positive. They certify strict surplus for unmarked targets,
+every first-list inequality, and every anchor-supply inequality.
+The verifier also reconstructs an independent-set size from its
+upstream certificate inputs. This validates a data dependency. The
+capacity conclusion follows from the separation proof and asymptotic
+counting argument above.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The positive margins establish \eqref{eq:target-tests} and
+\eqref{eq:anchor-tests} at \(t=q/10^{30}\). Proposition~\ref{prop:anchors}
+gives \(t<\ThetaS(C_7)\). The displayed decimal is exactly \(q/10^{30}\),
+so this is the claimed strict rational inequality.
+\end{proof}
+
+\section{Limits of the result}
+
+The theorem gives a strict lower bound for the capacity of \(C_7\).
+It does not give an upper bound valid for every strong power, and it does
+not determine whether a finite power attains the capacity. The exact
+value remains open.
+
+\section*{Acknowledgement}
+
+Mira guided this work. OpenAI's GPT-6 models in Codex developed the
+mathematical arguments and the accompanying code. GPT-6 Luna drafted the paper.
+
+\raggedright
+\begin{thebibliography}{9}
+\bibitem{BPZ}
+P. Buys, S. Polak, and J. Zuiddam,
+\newblock \emph{Lean-verified lower bounds for the Shannon capacity of odd cycles},
+\newblock arXiv:2607.29681v1, 2026.
+\newblock \url{https://arxiv.org/abs/2607.29681}.
+
+\bibitem{Lovasz}
+L. Lovasz,
+\newblock \emph{On the Shannon capacity of a graph},
+\newblock \emph{IEEE Transactions on Information Theory},
+vol. 25, no. 1, pp. 1--7, 1979.
+\newblock \url{https://doi.org/10.1109/TIT.1979.1055985}.
+
+\bibitem{Shannon}
+C. E. Shannon,
+\newblock \emph{The zero error capacity of a noisy channel},
+\newblock \emph{IRE Transactions on Information Theory},
+vol. 2, no. 3, pp. 8--19, 1956.
+\newblock \url{https://doi.org/10.1109/TIT.1956.1056798}.
+
+\bibitem{Sparks}
+Z. Sparks, \emph{Conditional physical fragmentation}.
+Construction and certificate for the seven-cycle, 7 December 2026.
+Project repository:
+\url{https://github.com/zpsparks2026/falsifai-c7-shannon-capacity}.
+The companion note records the exact input revision, attribution,
+and file-specific license information.
+
+\bibitem{Tandon}
+R. Tandon,
+\newblock \emph{Strengthening recursive constructions for zero-error Shannon capacity},
+\newblock arXiv:2608.30273v1, 2026.
+\newblock \url{https://arxiv.org/abs/2608.30273}.
+
+\bibitem{LVfa}
+LVfa,
+\newblock \emph{A 700-coordinate lower bound for the Shannon capacity of the seven-cycle},
+\newblock certificate and construction notes, 28 November 2026.
+\newblock \url{https://github.com/LVfa/c7-shannon-capacity}.
+
+\bibitem{CCBY}
+Creative Commons,
+\newblock \emph{Attribution 4.0 International (CC BY 4.0)}.
+\newblock \url{https://creativecommons.org/licenses/by/4.0/}.
+The companion note identifies the input contributions using this license.
+\end{thebibliography}
+
+\end{document}

@@ -39,6 +39,8 @@ EVENTS = {
     "np-vendor267-ingress": ("0", {"105/1": "FLAG"}),
     "np-vendor270-selected-raw": ("0", {"1/0": "STATE", "1/1": "STATE"}),
     "np-vendor277-parent": ("0", {"1/0": "STATE", "1/1": "STATE"}),
+    "z2-clock93-13": ("22", {"25/6": "BEEP"}),
+    "z2-clock94-12": ("22", {"25/6": "BEEP"}),
 }
 
 
@@ -75,8 +77,9 @@ class AtlasTest(unittest.TestCase):
                 self.assertNotIn(name, seen)
                 seen.add(name)
                 self.assertEqual((ROOT/name).read_bytes(), src)
-        self.assertEqual(seen, {str(f.relative_to(ROOT)) for f in ROOT.rglob("*.tm")})
-        self.assertEqual((len(seen), len(hashes)), (36,26))
+        sparse = {s["source"] for s in CAT["machines"] if s["syntax"] == "sparse-marked"}
+        self.assertEqual(seen, {str(f.relative_to(ROOT)) for f in ROOT.rglob("*.tm")} | sparse)
+        self.assertEqual((len(seen), len(hashes)), (38,28))
         self.assertEqual({s["id"] for s in CAT["machines"]}, set(EVENTS))
 
     def test_observer_examples(self):
@@ -121,6 +124,8 @@ class AtlasTest(unittest.TestCase):
 
     def test_display_and_metadata(self):
         for spec in CAT["machines"]:
+            if spec["syntax"] == "sparse-marked":
+                continue
             key = spec["id"]
             initial, event = EVENTS[key]
             exp = literal(ROOT/spec["source"])
@@ -202,6 +207,41 @@ class AtlasTest(unittest.TestCase):
                     self.assertEqual(cells, {t:v for t,v in exp.items()
                                             if not is_preview or t[0] in subset})
 
+    def test_sparse_cells_and_holes(self):
+        for spec in CAT["machines"]:
+            if spec["syntax"] != "sparse-marked":
+                continue
+            src = (ROOT/spec["source"]).read_text(encoding="utf-8").splitlines()
+            expected = {}
+            for line in src:
+                q, r, w, d, n, event = line.split()
+                self.assertNotIn((q, r), expected)
+                expected[q, r] = w, {"-1":"L", "1":"R"}[d], n, {"-":"-", "PRE":"BEEP"}[event]
+            self.assertEqual(len(expected), spec["arms"])
+            states = {q for q, _ in expected}
+            inks = sorted({r for _, r in expected} | {v[0] for v in expected.values()}, key=int)
+            for is_preview, suffix in [(False, ""), (True, "-preview")]:
+                with self.subTest(machine=spec["id"], preview=is_preview):
+                    pic = ET.parse(ROOT/"atlas"/(spec["id"]+suffix+".svg")).getroot()
+                    selected = {"22", "25"} if is_preview else states
+                    got, vacant = {}, set()
+                    for node in pic.findall(SVG+"g"):
+                        if "data-state" in node.attrib:
+                            q, r = (node.get("data-state"), node.get("data-read"))
+                            self.assertNotIn((q, r), got)
+                            got[q, r] = tuple(node.get("data-"+k) for k in ("write", "move", "to", "event"))
+                        elif "data-undefined-state" in node.attrib:
+                            vacant.add((node.get("data-undefined-state"), node.get("data-undefined-read")))
+                    self.assertEqual(got, {k:v for k,v in expected.items() if k[0] in selected})
+                    self.assertEqual(vacant, {(q,r) for q in selected for r in inks} - set(got))
+                    self.assertEqual([(q,r) for (q,r), v in got.items() if v[-1] != "-"], [("25","6")])
+                    texts = {n.text for n in pic.iter(SVG+"text")}
+                    self.assertIn("PRE0", texts)
+                    self.assertTrue({f"{i}→{ink}" for i, ink in enumerate(inks)} <= texts)
+                    keys = [n for n in pic.findall(SVG+"rect") if n.get("data-symbol-use") == "key"]
+                    self.assertEqual([n.get("data-tape-symbol") for n in keys], inks)
+                    self.assertEqual(len({n.get("fill") for n in keys}), len(inks))
+
     def test_clickable_machine_figures(self):
         cases = {
             "collatz/evaluator12": [("collatz12", True)],
@@ -213,6 +253,7 @@ class AtlasTest(unittest.TestCase):
             "pa-independent-beepers/machines/M27": [("pa27", True)],
             "pa-independent-beepers/machines/M28": [("pa28", True)],
             "pa-soundness-236": [("pa236", False)],
+            "z2-graph-clock": [("z2-clock93-13", False), ("z2-clock94-12", False)],
             "p-equals-np-285": [("pnp285", False)],
             "np-equals-conp/beeper266": [("npconp266", False)],
             "np-equals-conp/beeper284": [("npconp284", False)],

@@ -1,0 +1,788 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\UDyn}{\mathrm{UDyn}}
+\newcommand{\REG}{\mathrm{REG}}
+\newcommand{\rank}{\rho}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+
+\title{Unary Existential Maintenance of Regular Languages}
+\author{Mira}
+\date{12 December 2026}
+
+\hypersetup{pdftitle={Unary Existential Maintenance of Regular Languages},pdfauthor={Mira}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider words stored in a finite ordered row of slots, where each edit
+replaces the content of one slot by a letter or the empty symbol. For every
+complete deterministic automaton with $d$ states, we construct a uniform
+unary-auxiliary dynamic program whose answer update is quantifier-free and
+whose unary updates use at most $d-1$ existential variables. A refinement
+uses only one existential variable per unary update formula, independently of
+$d$. The proof counts rank-drop markers modulo $d+1$ to recover the rank of
+each open-interval transformation from one marked position. We also give a
+polynomial bound on the auxiliary vocabulary, prove that two simultaneous
+writes defeat unary existential maintenance of the language containing
+$aa$, and show that the language avoiding $aa$ is outside the standard
+$\Sigma_2 * \mathbf G$ recognition class. Together, the last result and the
+maintenance construction refute the upper inclusion and the specific
+nonmembership prediction in Conjecture 37 of Barloy, Tschirbs, Vortmeier, and
+Zeume.
+\end{abstract}
+
+\section{Introduction}
+
+Dynamic descriptive complexity asks whether a property can be maintained
+under a sequence of changes by updating a logical auxiliary structure after
+each change. Hesse proved that all regular languages admit unary-auxiliary
+DynFO maintenance \cite[Theorem 2.8]{Hesse}. Gelade, Marquardt, and Schwentick
+proved that all regular languages admit quantifier-free updates when binary
+auxiliary relations are allowed \cite[Theorem 3.2]{GMS}. Barloy's 2024 thesis
+proved that every regular language is in unary-auxiliary UDyn-$\Sigma_2$
+\cite[Theorem 7.37]{BarloyThesis} and UDyn-FO$^2$
+\cite[Theorem 7.42]{BarloyThesis}; the latter restricts formulas to two
+quantified-variable names while allowing arbitrary quantifier patterns.
+Barloy, Tschirbs, Vortmeier, and Zeume later gave an algebraic reformulation
+of the UDyn-$\Sigma_2$ result \cite[Theorem 1]{BTVZ}. They also characterized
+the regular languages maintainable with quantifier-free unary updates as
+exactly those whose syntactic monoid is a group
+\cite[Theorem 2]{BTVZ}. Their Example 4 gives a unary existential program
+for the language of words containing $aa$.
+
+The thesis leaves the UDyn-$\Sigma_1$ characterization open
+\cite[Section 7.3.4]{BarloyThesis}, as does BTVZ26 in Section 6. We answer
+that question by proving that every regular language does. The new resource
+bound is more restrictive than the earlier all-regular unary-FO and
+UDyn-FO$^2$ results: each unary update formula has only one existentially
+bound variable, and the answer update is quantifier-free. The construction
+first gives an explicit bound of $d-1$ existential variables per unary update
+for an automaton with $d$ states. A second construction reduces this to one
+variable per unary update formula, regardless of the number of states. The
+one-variable result is optimal as a fragment bound. Group languages admit
+quantifier-free updates by the cited characterization, whereas no regular
+language whose syntactic monoid is not a group admits quantifier-free unary
+updates.
+
+The rank-based construction stores, at each slot, the letter transformation
+and the longest feasible strict prefix and suffix at each rank threshold.
+For an open interval, its transformation can be recovered by determining
+how many times the image of the state set drops in size. The initial
+construction witnesses these drops in order, using at most $d-1$ variables.
+The refinement counts the locations of rank-drop markers modulo $d+1$.
+A residue identifies the first relevant marker with one existential
+variable, and finite tables recover the full transformation from its rank
+and endpoint labels.
+
+We also give two scope and algebraic results. First, the one-witness program
+has a polynomial-size unary vocabulary and polynomial-length update
+matrices. Hesse's earlier general DynFO construction uses an alphabet-size
+plus state-count-squared unary schema \cite[Theorem 2.8]{Hesse}; our count is
+for the more restricted one-witness syntax and is not a predicate-count
+improvement over unrestricted DynFO. Second, a simultaneous operation that
+writes $a$ at two positions cannot maintain the language containing $aa$
+with unary existential updates. Prior work on complex changes establishes
+different lower bounds: for example, Schwentick, Vortmeier, and Zeume's
+Theorem 7.6 uses a different regular language, a parameter-free replacement
+operation, and nullary auxiliary data \cite{SVZ}. Datta et al. study
+polylogarithmic batch changes using $O(\log\log n)$ iterations of
+first-order updates, a different resource regime \cite{Batch}. Finally,
+the language avoiding $aa$ is maintainable in the single-edit model but is not in the
+class $\Sigma_2 * \mathbf G$ under the standard all-context syntactic order.
+This disproves the upper inclusion in Conjecture 37 of \cite{BTVZ}. That
+conjecture separately predicts the nonmaintainability of the language
+avoiding $aa$. BTVZ26 already note that its nonmembership in $\Sigma_2 *
+\mathbf G$ can be checked with MeSCaL \cite[footnote 5]{MeSCaL}; the
+bounded-deletion argument below supplies a direct proof. We distinguish the
+standard all-context order from the wording in Section 5.1 of the cited
+paper below.
+
+\section{The single-slot model}
+
+Fix a finite alphabet $\Sigma$ and a linearly ordered domain
+$[n]=\{1,\ldots,n\}$. A slot contains a letter of $\Sigma$ or $\eps$.
+The represented word is the sequence of letters at nonempty slots, in
+increasing order. Initially every slot contains $\eps$. An edit at $i$
+replaces its contents by a specified letter or by $\eps$. Thus insertion,
+overwrite, erasure, and erasure of an already empty slot are all permitted.
+
+A program has a fixed finite vocabulary of unary auxiliary relations and one
+nullary answer relation. It is chosen independently of $n$ and of the edit
+history. All auxiliary relations are updated simultaneously. A unary update
+formula has the output position $x$ and edited position $i$ as free variables,
+followed by an existential block and a quantifier-free matrix. The matrix may
+use negation, strict order, and old auxiliary bits. The operation symbol is
+chosen with the update formula. Our construction uses constant initialization.
+The answer update is quantifier-free and reads the old unary state at the
+edited position.
+
+This is a restriction of the model in \cite[Section 2.1]{BTVZ}, which also
+permits formulas to read the current input. We store the current letter
+transformation in the unary state and do not need any additional input query.
+The finite program and all its formulas are fixed before the domain size is
+chosen. Correctness is required after every finite sequence of edits.
+
+\section{Rank summaries and the \texorpdfstring{$d-1$}{d-1} construction}
+
+Let $M=(Q,\Sigma,\delta,q_0,F)$ be a complete deterministic finite
+automaton with $d=|Q|\geq 1$. Write $w_x:Q\to Q$ for the transition map of
+the current letter at slot $x$, and put $w_x=\id$ when the slot is empty.
+For maps $f,g:Q\to Q$, use the left-to-right convention
+\[
+(fg)(q)=g(f(q)).
+\]
+For a map $f$, define its rank by
+\[
+\rank(f)=|f(Q)|.
+\]
+Composition on either side cannot increase rank.
+
+For $x$ in the domain and $1\leq r\leq d$, consider only seeds $f$ with
+$\rank(f)\geq r$. Define $R_{r,f}(x)$ to be the product of the longest
+prefix of slots strictly right of $x$ for which $\rank(fv)\geq r$.
+Define $L_{r,f}(x)$ to be the product of the longest suffix of slots
+strictly left of $x$ for which $\rank(vf)\geq r$. Empty segments are allowed.
+If the feasible segment is the whole strict side, its product is stored.
+Write $R_r=R_{r,\id}$ and $L_r=L_{r,\id}$. In particular, $L_1(x)$ and
+$R_1(x)$ evaluate the entire strict prefix and suffix. There are finitely
+many possible values of the complete label
+\[
+Z(x)=\bigl(w_x,(L_{r,f}(x))_{r,f},(R_{r,f}(x))_{r,f}\bigr),
+\]
+because $Q$ is fixed and finite.
+
+\subsection{Ordered witnesses for rank drops}
+
+Fix two positions $a<b$ and let
+\[
+P(a,b)=w_{a+1}\cdots w_{b-1}
+\]
+be the transformation of the open interval. Starting from the identity at
+the cut after $a$, scan positions to the right. The rank begins at $d$ and
+can only decrease. Let
+\[
+r_0=d>r_1>\cdots>r_m\geq 1
+\]
+be the successive distinct ranks attained by the scan, with the initial rank
+included. The list is determined by the label at $a$, since
+\[
+r\text{ is attained}\quad\Longleftrightarrow\quad \rank(R_r(a))=r.
+\]
+Indeed, the longest prefix that remains at rank at least $r$ ends at a
+product of rank exactly $r$ whenever the scan reaches rank $r$.
+
+For $2\leq r\leq d$, mark a position $p$ by
+\[
+B_r(p)\quad\Longleftrightarrow\quad
+\rank(L_r(p)w_p)<r.
+\]
+When the scan from $a$ currently has rank $r$, this marker is false before
+the next rank drop and true at the position where the rank first falls
+below $r$. To see this, let $u$ be the product scanned from $a$ to just
+before $p$, with $\rank(u)=r$. The suffix defining $L_r(p)$ contains this
+interval. Its product is $vu$ for some $v$, and the rank condition forces
+$(vu)(Q)=u(Q)$ because the image of $vu$ is contained in that of $u$ and
+both have size $r$. Hence applying $w_p$ to either image gives the same
+threshold test.
+
+For $1\leq t\leq d-1$, define $E_t(a,b)$ by a finite disjunction over
+possible rank lists and the formula
+\[
+\exists p_1\cdots p_t\;
+\left(
+a<p_1<\cdots<p_t<b
+\ \land\
+\bigwedge_{j=1}^{t}B_{r_{j-1}}(p_j)
+\right).
+\]
+The rank list is read from $Z(a)$, so this is a finite combination of
+existential formulas with quantifier-free guards. Put $E_0(a,b)=\mathsf{true}$.
+
+\begin{lemma}[Witness count]
+For each $t$, $E_t(a,b)$ holds if and only if at least $t$ rank drops occur
+strictly before $b$ in the scan from $a$.
+\end{lemma}
+
+\begin{proof}
+Let $s_j$ be the position of the $j$-th actual rank drop, with $s_0=a$.
+The markers $B_{r_{j-1}}$ are false between $s_{j-1}$ and $s_j$ and true
+at $s_j$. Thus the first $t$ drop positions witness $E_t$ whenever they
+lie before $b$.
+
+Conversely, suppose $p_1<\cdots<p_t$ witness $E_t$. Inductively
+$s_j\leq p_j$. If $s_{j-1}\leq p_{j-1}<p_j<s_j$, then the scan still has
+rank $r_{j-1}$ at $p_j$, where the corresponding marker is false. This
+contradicts the witness condition. Thus the tuple cannot use a marker at
+the wrong rank to claim an early drop. The largest $t$ for which $E_t$ holds
+therefore determines $\rank(P(a,b))$.
+\end{proof}
+
+\subsection{Recovering the interval transformation}
+
+Rank alone does not determine a transformation. Let $u=P(a,b)$ and suppose
+its rank is $r$. Since $u$ itself is a feasible suffix in the definition of
+$L_r(b)$, the product $h=L_r(b)$ has the form $vu$. The image $h(Q)$ is
+contained in $u(Q)$. Both sets have size $r$, so
+\[
+h(Q)=u(Q).
+\]
+Define
+\[
+z=
+\begin{cases}
+\id,&\rank(hw_b)<r,\\
+w_b R_{r,hw_b}(b),&\rank(hw_b)\geq r.
+\end{cases}
+\]
+This is the longest extension at and after $b$ that preserves rank $r$ when
+started from the image $u(Q)$. Consequently $R_r(a)=uz$ and $\rank(uz)=r$.
+The restriction of $z$ to $u(Q)$ is injective. For each $q\in Q$, the unique
+$s\in u(Q)$ satisfying $z(s)=R_r(a)(q)$ is $u(q)$. A finite lookup from
+$Z(a)$, $Z(b)$, and the truth values of the $E_t(a,b)$ therefore recovers
+the full map $u$.
+
+\subsection{Splicing the summaries at an edit}
+
+Suppose the edit at $i$ writes the transition map $A$, with $A=\id$ for
+erasure. For $x<i$, let $u=P(x,i)$. The new right summaries satisfy
+\[
+R'_{r,f}(x)=
+\begin{cases}
+R_{r,f}(x),&\rank(fu)<r,\\
+u,&\rank(fu)\geq r\text{ and }\rank(fuA)<r,\\
+uA R_{r,fuA}(i),&\rank(fuA)\geq r.
+\end{cases}
+\]
+The first case says the old cutoff occurs before the edit. In the second
+case the edit creates the new cutoff. In the third case, the remaining
+feasible segment lies in the unchanged strict suffix of $i$. For $x\geq i$,
+right summaries do not change.
+
+For $x>i$, let $u=P(i,x)$. The symmetric left update is
+\[
+L'_{r,f}(x)=
+\begin{cases}
+L_{r,f}(x),&\rank(uf)<r,\\
+u,&\rank(uf)\geq r\text{ and }\rank(Auf)<r,\\
+L_{r,Auf}(i)Au,&\rank(Auf)\geq r.
+\end{cases}
+\]
+For $x\leq i$, left summaries do not change. The letter map at $i$ is
+replaced by $A$.
+
+\subsection{Compilation into existential formulas}
+
+For each position $x$, the new logical label is a finite function
+\[
+Z'(x)=D\bigl(Z(x),Z(i),\operatorname{cmp}(x,i),A,
+E_1(a,b),\ldots,E_{d-1}(a,b)\bigr),
+\]
+where $a,b$ are $x,i$ in increasing order. At $x=i$ all interval-test
+inputs are set to false. The finite map $D$ combines interval recovery and
+the splice rules. Extend it arbitrarily on inconsistent codes.
+
+Store the arguments of $D$ as fixed-length unary bits at each position.
+The invariant says that applying $D$ to these stored fields gives the
+current logical label $Z(x)$. An update reads the old fields only.
+In particular it decodes $Z(x)$ and $Z(i)$ from the previous fields
+while computing the new test bits in parallel.
+Their initialization codes the identity transition everywhere. At an edit,
+the two old labels, comparison, and operation are copied into the argument
+fields by quantifier-free updates. Each test bit $E_t$ is updated by its own
+existential formula with $t$ witnesses. Both orientations of the interval
+are included inside the matrix. No existential test is placed under a
+negation. The finite decoder may use the stored test bits in either polarity
+when deriving the next logical label. Thus every unary update has at most
+$d-1$ existential variables.
+
+The answer bit is updated by testing, from the old label at $i$,
+\[
+\bigl(L_1(i) A R_1(i)\bigr)(q_0)\in F.
+\]
+This is quantifier-free and is exactly the transition of the automaton on the
+new compressed word. All summaries are correct initially on the empty word.
+Induction over edits proves the invariant and the answer.
+
+\begin{theorem}[The $d-1$ bound]
+For every complete DFA with $d\geq1$ states, membership in its language is
+maintainable in the single-slot model by a fixed finite unary vocabulary.
+Each unary update formula has at most $d-1$ existential variables, and the
+answer update is quantifier-free.
+\end{theorem}
+
+\section{One existential witness}
+
+The preceding proof assigns one update predicate to each test $E_t$. A
+different encoding replaces the ordered rank-drop tuple by prefix residues.
+For $2\leq r\leq d$, retain the marker
+\[
+B_r(p)\quad\Longleftrightarrow\quad
+\rank(L_r(p)w_p)<r,
+\]
+and store at position $x$ the residue
+\[
+C_r(x)=\#\{p\leq x:B_r(p)\}\pmod{d+1}.
+\]
+
+\subsection{One-witness interval tests}
+
+Fix a cut immediately after $a$. For a seed transformation $f$ with
+$\rank(f)\geq r$, let $\tau_a(f)$ be the first position $p>a$ such that
+\[
+\rank(fw_{a+1}\cdots w_p)<r,
+\]
+or $\infty$ if there is no such position. The seed transformations needed
+for this cut are the products of suffixes ending at $a$ whose rank is at
+least $r$, including the empty suffix. Their images are nested by inclusion.
+Since their ranks lie between $r$ and $d$, they have at most $d-r+1$
+distinct images. The labels at $a$ represent them by
+\[
+\id,\qquad L_{\ell,w_a}(a)w_a\quad(r\leq\ell\leq\rho(w_a)),
+\]
+with duplicate images discarded. Indeed, a nonempty suffix ending at $a$
+with product $v w_a$ and rank $\ell$ is extended by
+$L_{\ell,w_a}(a)w_a$ while preserving rank $\ell$. Its image is contained
+in the image of $v w_a$, so the two images are equal.
+
+The failure times and ties in this finite seed list are computable from the
+label at $a$. For any two seeds $f,g$ of rank at least $r$,
+\[
+\begin{aligned}
+\tau_a(f)<\infty&\quad\Longleftrightarrow\quad
+  \rank(fR_1(a))<r,\\
+\tau_a(f)<\tau_a(g)&\quad\Longleftrightarrow\quad
+  \rank(fR_{r,g}(a))<r.
+\end{aligned}
+\]
+Here $R_{r,g}(a)$ is the longest tail prefix that keeps $g$ at rank at least
+$r$, or the full strict right side if $g$ never fails. Thus it ends just
+before $g$'s first failure when that failure is finite. The second test asks
+whether $f$ has already failed by that point. Pairwise comparisons, including
+ties, and hence the number of distinct seed failure times, are finite
+lookups on $Z(a)$.
+
+Put $T=\tau_a(\id)$. If $T=\infty$, every prefix of the tail has rank at
+least $r$. If $T<\infty$, the distinct failure times of the seed family in
+$(a,T]$ are exactly the marked positions in that interval. Every seed fails
+no later than $T$, because its image is contained in $Q$. Conversely, a
+marker before $T$ must be witnessed by a segment starting at or before $a$.
+Otherwise the unseeded scan from $a$ would already have fallen below rank
+$r$. Let $k$ be the number of distinct failure times up to and including
+$T$. Then
+\[
+1\leq k\leq d-r+1,
+\]
+and the $k$-th marker after $a$ is the position $T$.
+
+For $a<b$, the interval rank is below $r$ exactly when one marked position
+in $(a,b)$ has residue $C_r(a)+k$:
+\[
+\rank(P(a,b))<r
+\quad\Longleftrightarrow\quad
+\exists p\;
+\left(
+a<p<b\ \land\ B_r(p)\
+\land\ C_r(p)\equiv C_r(a)+k\pmod{d+1}
+\right),
+\]
+where the test includes the finite guard $T<\infty$. Indeed, before $T$ fewer
+than $k$ markers occur, while at $T$ the $k$-th occurs. Since
+$k\leq d-r+1<d+1$, modular wraparound cannot produce a premature witness.
+A witness after $T$ is harmless because the interval has already crossed the
+first failure. This is a single-existential test. The tests for all thresholds
+$2,\ldots,d$ determine the interval rank, after which the finite image
+recovery from the previous section determines the full transformation.
+
+\subsection{Updating residues}
+
+Consider a write of $A$ at position $i$. Fix a threshold $r$ and set
+$T=\tau_i(\id)$ for the unchanged strict tail after $i$. For a possible
+failure seed $f$ formed by a suffix ending before $i$, define
+\[
+\sigma_H(f)=
+\begin{cases}
+i,&\rank(fH)<r,\\
+\tau_i(fH),&\rank(fH)\geq r,
+\end{cases}
+\]
+where $H$ is either the old map at $i$ or the new map $A$. Let $N_H(x)$
+count distinct values $\sigma_H(f)$ that are at most $x$ and strictly
+before $T$. If $T=\infty$, the second condition means simply finite.
+There are at most $d-r+1$ distinct prefix-suffix images among these seeds.
+They are represented by $\id$ and the maps $L_{\ell}(i)$ for
+$r\leq\ell\leq d$, with duplicate images removed. Indeed, a suffix product
+of rank $\ell$ is extended by $L_\ell(i)$ without changing its image. This
+finite list is available from the label at $i$.
+The possible mark at $T$ and all later marks are determined by the
+unchanged tail. Therefore, for $x\geq i$, the marker count changes by
+$N_A(x)-N_{w_i}(x)$, and earlier counts do not change:
+\[
+C'_r(x)=
+\begin{cases}
+C_r(x),&x<i,\\
+C_r(x)+N_A(x)-N_{w_i}(x)\pmod{d+1},&x\geq i.
+\end{cases}
+\]
+
+The seed family is finite and its failure times and ties can be compared
+from the labels at $i$. For $x>i$, whether $\tau_i(g)\leq x$ is determined
+by the exact test
+\[
+\tau_i(g)\leq x\quad\Longleftrightarrow\quad
+\rank\bigl(gP(i,x)w_x\bigr)<r.
+\]
+The open interval product $P(i,x)$ is recovered by the one-witness tests,
+and $w_x$ is part of the endpoint label. At $x=i$, no strict-tail failure
+time is at most $x$, so only the direct failure at $i$ can contribute.
+Consequently each residue update is a finite Boolean function of the
+endpoint labels, the operation, and the same interval-test bits. The
+residues are decoded quantifier-free from the stored arguments, including the test bits. Only
+the threshold-test bits themselves require an existential quantifier, and
+each uses one variable.
+
+\begin{theorem}[One-witness theorem]
+For every finite alphabet and every regular language over that alphabet,
+there is one fixed finite unary-auxiliary dynamic program for single-slot
+writes and erasures such that each unary update formula has at most one
+existentially quantified variable. Its answer formula is quantifier-free.
+\end{theorem}
+
+For $d=1$ no threshold tests are needed. The construction is uniform over
+domain size and edit history for each fixed automaton.
+
+\subsection{Sharpness of the witness bound}
+
+Barloy, Tschirbs, Vortmeier, and Zeume characterize the regular languages
+maintainable with quantifier-free updates and unary auxiliary relations:
+these are exactly the languages whose syntactic monoid is a group
+\cite[Theorem 2]{BTVZ}; the same boundary appears in Barloy's thesis
+\cite[Theorem 7.32]{BarloyThesis}. Thus group languages need zero bound
+variables per update formula. Every other regular language requires at least
+one, and the theorem above supplies one. This establishes the exact least
+maximum number of existentially bound variables per unary update formula.
+It does not classify nonregular languages.
+
+\section{Polynomial program size}
+
+The one-witness description appears to store a summary for every seed map
+$f:Q\to Q$. The seeded summaries can instead be reconstructed from the
+unseeded ones. Write $R_s(x)=R_{s,\id}(x)$ and $L_s(x)=L_{s,\id}(x)$.
+
+\begin{lemma}[Reconstruction]
+For every $r,f,x$ with $\rank(f)\geq r$,
+\[
+R_{r,f}(x)=R_s(x)
+\quad\text{for the least }s\text{ such that }\rank(fR_s(x))\geq r.
+\]
+The symmetric statement holds for $L_{r,f}(x)$, using the least $s$ such
+that $\rank(L_s(x)f)\geq r$.
+\end{lemma}
+
+\begin{proof}
+Let $v$ be the product of the longest prefix feasible with seed $f$, and
+let $j=\rank(v)$. If a strictly longer prefix had product $vu$ of the same
+rank $j$, then $u$ would be injective on $v(Q)$. It would therefore also be
+injective on $(fv)(Q)\subseteq v(Q)$, so that longer prefix would still be
+feasible with seed $f$. This contradicts maximality. Thus $v$ is exactly
+the unseeded longest prefix that keeps rank at least $j$, namely $R_j(x)$.
+As $s$ increases, the feasible prefix defining $R_s(x)$ can only shorten.
+The least $s$ for which $\rank(fR_s(x))\geq r$ therefore chooses the longest
+feasible unseeded prefix. The suffix statement follows by reversing the
+argument and using equality of images when a suffix is extended without
+dropping rank.
+\end{proof}
+
+The physical encoding stores two compressed labels, the write map, the
+comparison, and $d-1$ interval-test bits. Each label stores one letter map
+and $2d$ unseeded left and right maps, for $2d+1$ maps total. A map
+$Q\to Q$ uses $d\lceil\log_2 d\rceil$ bits. The two labels and write map
+therefore use $(4d+3)d\lceil\log_2d\rceil$ bits. The two labels store
+$2(d-1)$ residues modulo $d+1$, using at most
+$2(d-1)\lceil\log_2(d+1)\rceil$ bits. The remaining fields use $d+1$ bits.
+Hence the number of unary predicates is at most
+\[
+(4d+3)d\lceil\log_2 d\rceil+
+2(d-1)\lceil\log_2(d+1)\rceil+d+1,
+\]
+which is $O(d^2\log(d+1))$.
+
+The finite decoder also has polynomial-size quantifier-free matrices in
+$d$. Map composition and image membership are computed by parallel equality
+tests and balanced disjunctions. Ranks and counts of image bits use
+carry-save addition. Selecting the least feasible rank uses parallel
+feasibility and smaller-index tests. The restricted inverse in image
+recovery is computed by testing each candidate preimage in parallel.
+Each update uses a constant number of these stages, each with Boolean
+circuits of polynomial size and logarithmic depth. Unfolding the circuits
+gives polynomial-size formulas. The sole quantified position in a threshold
+test remains outside the quantifier-free matrix.
+
+\section{The Conjecture 37 upper inclusion}
+
+We state the ordered-monoid convention because it affects the formulation.
+An ordered monoid $(M,\leq)$ has an order compatible with multiplication.
+It recognizes a language by a monoid morphism and an upward-closed
+accepting set. We use the standard all-context syntactic precongruence
+\[
+[u]\leq[v]\quad\Longleftrightarrow\quad
+\forall x,y\in\Sigma^*,\quad xuy\in L\Longrightarrow xvy\in L.
+\]
+Place and Zeitoun give this convention in their definition of the syntactic
+ordered monoid \cite[Section 2.1, p.~7]{PZ}. Barloy et al., Section 5.1,
+describe the automaton order using the phrase “for some” before a continuation
+transformation. We do not identify that wording with the all-context order.
+The nonmembership result below is stated directly for the standard
+$\Sigma_2 * \mathbf G$ recognition class described in Appendix D.1 of the
+full version of \cite{BTVZ}.
+
+Here $\Sigma_2$ denotes the positive variety of ordered monoids whose
+principal upward fibers are definable by static $\Sigma_2[<]$ sentences.
+Such a sentence has a block of existentially quantified positions followed
+by a block of universally quantified positions and a quantifier-free matrix.
+The group factor $\mathbf G$ is a finite group with equality order. The
+semidirect product $M*G$ has elements $(m,g)$ and multiplication
+\[
+(m,g)(m',g')=(m+g\cdot m',gg'),
+\]
+where $G$ acts on $M$ by order-preserving monoid endomorphisms. Its
+componentwise order is used. The class $\Sigma_2*\mathbf G$ consists of the
+ordered monoids dividing such products, and the languages they recognize.
+
+\begin{lemma}[Bounded deletion]
+For each finite ordered monoid $M$ in $\Sigma_2$, there is a constant $k$
+such that every finite sequence of elements of $M$ has a set of at most
+$k$ protected positions with this property: deleting any selection of the
+other positions changes the product $m$ to a product $m'$ with $m\leq m'$.
+\end{lemma}
+
+\begin{proof}
+For each $m\in M$, the language of sequences over alphabet $M$ whose product
+lies in the principal upset $\uparrow m$ is recognized by the product
+morphism and is definable by a static $\Sigma_2[<]$ sentence. Fix such a
+sentence
+\[
+\exists x_1\cdots x_e\ \forall y_1\cdots y_u\ \varphi.
+\]
+If the original sequence has product $m$, the sentence accepts it. Protect
+the at most $e$ positions assigned to its existential variables. After
+deleting any subset of the remaining positions, every assignment to the
+universal variables in the shortened sequence lifts to the corresponding
+positions of the original sequence. The embedding preserves order, equality,
+and labels. The original witnesses remain available, so the sentence still
+holds. The shortened product lies in $\uparrow m$. Taking the maximum of
+these existential block sizes over the finite monoid gives $k$.
+\end{proof}
+
+\begin{theorem}
+The language
+\[
+L_{\mathrm{no}\,aa}=\{a,b\}^*\setminus \{a,b\}^*aa\{a,b\}^*
+\]
+is not in $\Sigma_2 * \mathbf G$.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $L_{\mathrm{no}\,aa}$ is recognized by $M*G$, with
+$M\in\Sigma_2$ and $G$ a finite group. Ordered division can be removed
+for this argument. Lift the images of the letters to the recognizing
+submonoid of the product and take the upward closure of its accepting set
+in the full product. Its intersection with the submonoid is the original
+accepting set.
+
+Write the images of $a,b$ as $(x_a,g_a)$ and $(x_b,g_b)$. Let $k$ be the
+bounded-deletion constant for $M$, and let $e>0$ be the order of $g_b$.
+The word
+\[
+w=a(b^e a)^{k+1}
+\]
+avoids $aa$. For a word with letter images $(x_j,g_j)$, the first coordinate
+of its product is the product in $M$ of the annotated sequence
+\[
+x_1,\quad g_1\cdot x_2,\quad
+(g_1g_2)\cdot x_3,\quad\ldots,\quad
+(g_1\cdots g_{n-1})\cdot x_n,
+\]
+and the second coordinate is $g_1\cdots g_n$.
+
+Apply bounded deletion to the annotated sequence of $w$. At most $k$ entries
+are protected, while $w$ has $k+1$ disjoint blocks of $b^e$. At least one
+entire block has no protected entry. Delete all entries in that block and
+keep every other position. The group product is unchanged because
+$g_b^e=1$. Prefix group products after the deleted block are therefore
+unchanged, so every surviving annotation is the same as before deletion.
+The first-coordinate product can only increase in the order on $M$.
+Consequently the pair in $M*G$ increases, and upward acceptance forces the
+shorter word to be accepted. But deleting the block leaves two adjacent
+$a$'s. This contradicts recognition of $L_{\mathrm{no}\,aa}$.
+\end{proof}
+
+The main theorem places $L_{\mathrm{no}\,aa}$ in $\mathcal V$, while the
+preceding theorem excludes it from $\Sigma_2*\mathbf G$. Thus the upper
+inclusion $\mathcal V\subseteq\Sigma_2*\mathbf G$ in Conjecture 37 is false.
+The last sentence of that conjecture, stated after Lemma 36, separately
+predicts $L_{\mathrm{no}\,aa}\notin\mathcal V$; this prediction is false.
+The lower inclusion $\mathbf J*\mathbf G\subsetneq\mathcal V$ is a separate
+part of the conjecture and remains true. The main theorem gives
+$\mathcal V=\mathrm{REG}$; BTVZ26 already prove the strict lower inclusion in
+Lemma 36 and establish strictness with their example $\Sigma^*aa\Sigma^*$.
+
+Earlier in Section 6, immediately before Lemma 36, BTVZ26 ask the unnumbered
+open question of which regular languages admit unary existential
+maintenance. The main theorem answers it for the stated single-edit model:
+every regular language does.
+
+\section{Two writes in one update}
+
+The main construction processes one edit at a time. The next result changes
+the operation set. In addition to ordinary single-slot edits, permit one
+simultaneous operation that writes $a$ at two designated positions $x<y$.
+The update formulas have those two positions as parameters.
+
+\begin{proposition}
+In this expanded model, no dynamic program with unary auxiliary relations
+and existential-prenex updates maintains the language
+$\{a,b\}^*aa\{a,b\}^*$.
+\end{proposition}
+
+\begin{proof}
+Suppose an answer update for the simultaneous operation has $k$ existential
+variables. Starting from the empty row, fill every slot with $b$ using
+ordinary edits. This fixes a state of the program. Color each position by
+the truth values of all its old unary auxiliary predicates. The number of
+colors, denoted $|C|$, is fixed independently of the domain size.
+
+For each $y\geq2$, record its color and the set of color sequences of length
+at most $k$ that occur as subsequences strictly to its right. There are at
+most
+\[
+|C|\,2^{\sum_{j=0}^{k}|C|^j}
+\]
+such records. For a sufficiently large domain, two positions $2\leq y<y'$
+have the same record. Put $x=y-1$.
+
+Writing $a$ at $x$ and $y$ produces a word containing $aa$. Choose witnesses
+for the successful answer update. Keep every witness at or before $x$ fixed,
+send $y$ to $y'$, and send the distinct witness positions strictly after $y$
+to positions strictly after $y'$ with the same colors in the same order.
+Such a subsequence exists because the records at $y$ and $y'$ agree.
+Repeated witness variables are sent to the same position. There are no
+positions strictly between $x$ and $y$.
+
+This map preserves equality and order among the parameters and witnesses,
+their old unary colors, and their new input letters. The quantifier-free
+matrix of the answer formula therefore remains true. Hence the program also
+accepts after writing $a$ at $x$ and $y'$. In that word the two new $a$'s are
+separated by at least one $b$, and every other letter is $b$, so the word
+does not contain $aa$. This contradicts correctness.
+\end{proof}
+
+\section{Discussion}
+
+The regular-language question in Section 6 of \cite{BTVZ} is answered at
+its stated scope. For every fixed finite alphabet, the regular languages
+maintainable with unary existential updates under single-slot writes are
+exactly all regular languages. Our program uses negation in its quantifier-free
+matrices. The proof does not give the corresponding result for positive-only
+updates, for arbitrary nonregular languages, or for two simultaneous writes.
+Barloy's thesis also left this unary-existential characterization open
+\cite[Section 7.3.4]{BarloyThesis}; its all-regular UDyn-FO$^2$ theorem is an
+earlier result in a broader update-formula syntax.
+
+The formalization and the finite replay are complementary evidence. The
+Lean companion proves the ordered-marker $d-1$ theorem and the one-witness
+theorem, as well as the no-$aa$ nonmembership statement for the standard
+ordered semidirect-product class. The two-write proposition and the
+polynomial formula-size bound have conventional proofs here. Bounded finite
+replay checks specific encodings but is not used in any proof.
+
+\section*{Acknowledgments}
+
+Mira guided this work. OpenAI's GPT-6 models in Codex developed the
+mathematical arguments and the Lean formalization. GPT-6 Luna drafted the paper.
+
+\begin{thebibliography}{8}
+\bibitem{BTVZ}
+C. Barloy, F. Tschirbs, N. Vortmeier, and T. Zeume,
+\emph{Algebraic Characterizations of Classes of Regular Languages in DynFO},
+in \emph{43rd International Symposium on Theoretical Aspects of Computer
+Science (STACS 2026)}, LIPIcs 364, article 9 (2026).
+\href{https://doi.org/10.4230/LIPIcs.STACS.2026.9}
+{doi:10.4230/LIPIcs.STACS.2026.9}.
+Full version, arXiv:2601.18429v1,
+\href{https://arxiv.org/abs/2601.18429v1}{arxiv.org/abs/2601.18429v1}.
+The published article is licensed CC BY 4.0.
+
+\bibitem{Hesse}
+W. Hesse,
+\emph{Dynamic Computational Complexity},
+Ph.D. thesis, University of Massachusetts Amherst (2003), Theorem 2.8,
+pp. 30--31.
+\href{https://citeseerx.ist.psu.edu/document?doi=7a57192d801944e502a6bc09184fc26a1b73edd0&repid=rep1&type=pdf}
+{PDF}.
+
+\bibitem{GMS}
+W. Gelade, M. Marquardt, and T. Schwentick,
+\emph{The dynamic complexity of formal languages},
+\emph{ACM Transactions on Computational Logic} 13(3) (2012), article 23,
+Theorem 3.2.
+\href{https://doi.org/10.1145/2287718.2287719}
+{doi:10.1145/2287718.2287719}.
+
+\bibitem{BarloyThesis}
+C. Barloy,
+\emph{On the complexity of regular languages},
+Ph.D. thesis, Universit\'e de Lille (2024), Chapter 7.3, Theorems 7.32,
+7.37, and 7.42, and Section 7.3.4.
+\href{https://pepite-depot.univ-lille.fr/LIBRE/EDMADIS/2024/2024ULILB012.pdf}
+{PDF}.
+
+\bibitem{PZ}
+T. Place and M. Zeitoun,
+\emph{All about unambiguous polynomial closure},
+\emph{TheoretiCS} 2 (2023), article 11.
+\href{https://doi.org/10.46298/theoretics.23.11}
+{doi:10.46298/theoretics.23.11}.
+
+\bibitem{SVZ}
+T. Schwentick, N. Vortmeier, and T. Zeume,
+\emph{Dynamic complexity under definable changes},
+in \emph{20th International Conference on Database Theory (ICDT 2017)},
+LIPIcs 68, article 19 (2017).
+\href{https://doi.org/10.4230/LIPIcs.ICDT.2017.19}
+{doi:10.4230/LIPIcs.ICDT.2017.19}.
+The full version, arXiv:1701.02494, contains Theorem 7.6.
+
+\bibitem{Batch}
+S. Datta, A. Khan, A. Mukherjee, F. Tschirbs, N. Vortmeier, and T. Zeume,
+\emph{Query maintenance under batch changes with small-depth circuits},
+full version of an MFCS 2024 paper, arXiv:2407.20031 (2024).
+\href{https://arxiv.org/abs/2407.20031}{arxiv.org/abs/2407.20031}.
+
+\bibitem{MeSCaL}
+T. Place and M. Zeitoun,
+\emph{A first taste of MeSCaL, a tool for solving membership problems for
+regular languages}, in \emph{29th International Conference on Implementation
+and Application of Automata (CIAA 2025)}, Lecture Notes in Computer Science
+15981, pp. 281--298 (2025).
+\href{https://doi.org/10.1007/978-3-032-02602-6_20}
+{doi:10.1007/978-3-032-02602-6\_20}.
+\end{thebibliography}
+
+\end{document}

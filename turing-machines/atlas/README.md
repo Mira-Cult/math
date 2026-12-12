@@ -1,7 +1,8 @@
 # Turing machine transition atlases
 
-Every full SVG shows the literal transition for each state and each possible
-read symbol. Open an atlas to zoom. Each **READ 0** and **READ 1** group
+Every full SVG shows each defined transition at its state and read symbol.
+Sparse tables also show undefined cells as dashes. Open an atlas to zoom.
+Each **READ** symbol group
 has separate **WRITE**, **MOVE**, and **NEXT** columns. A colored shape marks
 an event on the relevant arm; the footer legend identifies the shape and its
 event, including distinct shapes and colors for **BIT0** and **BIT1**. For a
@@ -12,7 +13,9 @@ an execution or a proof.
 The read headers and write cells use a white square for tape symbol `0` and a
 black square for tape symbol `1`. State and destination labels follow each source, except that the Buchholz
 Hydra atlases show numbers without the source’s `q` prefix.
-Colored event marks belong to the observer, not to the tape alphabet.
+For multicolor tables, use the color and consecutive display number together;
+the footer maps display numbers to literal source IDs. Colored event marks
+belong to the observer, not to the tape alphabet.
 
 ## Featured machines
 
@@ -20,6 +23,7 @@ Colored event marks belong to the observer, not to the tape alphabet.
 | --- | --- | --- |
 | [Collatz](../collatz/README.md) | [12-state evaluator](collatz12.svg) · [16-state cycle detector](collatz16.svg) · [17-state beeper](collatz17.svg) | The first two halt on reaching Z. The third beeps on either exit from O. |
 | [PA-independent beeping](../pa-independent-beepers/README.md) | [Stair26](pa26.svg) · [27-state companion](pa26-state27.svg) | Stair26 marks state 11 on read 0; its companion highlights only state 26, and beeps upon entry. |
+| [Z₂ graph clock](../z2-graph-clock/README.md) | [93 arms / 13 symbols](z2-clock93-13.svg) · [94 arms / 12 symbols](z2-clock94-12.svg) | The literal q25/read6 transition emits PRE0. |
 | [Buchholz Hydra beeping](../buchholz-hydra-beeper/README.md) | [59-state beeper](buchholz59.svg) · [60-state reference](buchholz60.svg) | Only state 3 reading 0 beeps. |
 | [PA soundness](../pa-soundness-236/README.md) | [M236](pa236.svg) | Four transitions emit bits for a separate ω-observer. |
 | [P versus NP](../p-equals-np-285/README.md) | [285 states](pnp285.svg) | One marked transition. |
@@ -55,8 +59,7 @@ without asserting an entry or exit observation convention.
 ## Exact sources and regeneration
 
 The [source catalogue](catalogue.json) pins each source, its SHA-256 and its
-byte-identical aliases. All 25 distinct public literal tables are represented
-once; ten additional paths are byte-identical copies. Each glyph is rendered directly from its pinned literal and observer convention.
+byte-identical aliases. Each registered literal table is represented once; listed aliases are byte-identical copies. Each glyph is rendered directly from its pinned literal and observer convention.
 
 From the repository root, with Python 3 and no third-party dependencies:
 

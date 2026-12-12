@@ -21,6 +21,27 @@ and rendering checks at publication checkpoints rather than repeating them after
 every intermediate change. Follow the assigned publication workflow; do not open
 a public PR merely because the skill was discovered.
 
+For a release from `Mira-Cult/math-wip`, stage changes there first. Reuse
+the research PRs for their source changes and an agreed private PR for a
+coordinated edition. Locate both checkouts by remote, fetch the current
+branches and keep the work isolated. Verify the private PR, then give each
+contributor its URL, scope and full source revision. Keep one integration
+owner for the collection.
+
+Stage every public change in math-wip, including the index, guide pages,
+papers, Lean code, scripts and edits to this skill. Keep the public edition
+of this skill outside math-wip’s active skills directory. Preserve canonical
+proofs and private provenance. Reference unchanged sources by path and
+immutable revision. Keep generated PDFs out of math-wip and build them from
+the staged TeX. Check the resulting edition locally before publication.
+
+Only once the private sources are finalized, reuse or open the authorized
+public PR. Export just the reviewed files from the pinned private commits.
+Check the diff against the current public base, push without rewriting
+history, and verify the published head. Apply any subsequent correction in
+math-wip first, then rebuild, check and export the affected files again.
+Leave both PRs for review unless the user authorizes integration.
+
 ## Establish scope before rewriting
 
 Read the repository instructions, relevant problem contract, claim records,
@@ -44,6 +65,28 @@ Build a private source-to-public crosswalk: claim, source revision and location,
 public statement/proof location, dependencies, evidence and known gaps. Retain
 the internal originals and review records. Do not publish private discussions,
 credentials or unrelated material simply because it appears nearby.
+
+For a collection, reconcile the requested inventory against that crosswalk
+twice, before drafting and at the final head. Include conventional proofs
+and partial results within scope, even when another result has a much larger
+formal development. Make each entry reachable from the repository index.
+Link earlier accounts in both directions where a new result extends them.
+Where a paper is appropriate, keep its editable source and a checked PDF
+together. Let the note supply orientation, verification and any results
+outside the paper.
+
+## Check prior work for each result
+
+Before public release, search separately for each main theorem and material
+side result. Check equivalent formulations, earlier special cases, related
+models, recent preprints and revisions, withdrawals, and public certificates.
+Compare the quantifiers, normalization and numerical bounds against primary
+sources. Record versions, theorem or page locators, scope of the search and
+unresolved comparisons in the private references or handoff. Cite prior work
+where the reader encounters the result, including in the editable paper.
+Distinguish a previously claimed proof from later assessments, and a formal
+statement from a verified proof. A search that finds no match cannot establish
+priority. Carry corrections through private staging, then rebuild the release.
 
 ## Choose a mathematical unit, not a historical unit
 
@@ -102,12 +145,30 @@ and reusable source beyond a paper's chosen thesis.
 
 ### Guide readers to the Lean theorems
 
-If a result has a Lean formalization, add a short **What Lean proves** guide
-near the result. For each top-level claim, give its plain mathematical
-statement and link the exact theorem identifier, preferably to the declaration.
-Name the hypotheses, object or input binding, and any important gap between
-the informal result and the checked statement. Link the build procedure
-separately; a passing build is not a statement of the theorem.
+If a result has a Lean formalization, put a **Reader’s guide to the Lean
+formalization** near the result. Highlight the main fully qualified theorem
+in bold and link to its declaration. Translate its quantifiers, hypotheses
+and conclusion into the language of the paper. Walk from the definitions
+through the decisive lemmas to that theorem. Distinguish each checked
+direction, any external hypotheses and any parts proved only on paper.
+
+Check the original question and search for existing statements in Mathlib
+and relevant collections such as Google DeepMind's Formal Conjectures.
+Look at pending changes as well as the default branch. Link the exact
+statement at a pinned revision, identify its status and compare conventions,
+scope and equality cases. Prefer an existing faithful statement. Where useful,
+prove a wrapper or an equivalence and preserve the source license. Never
+import an assumed answer as a premise. If a search finds no match, cite the
+published formulation and explain the local definition. Bound any claim
+about the search by the sources actually checked.
+
+Keep problem-specific code beside the note. Extract a shared library when
+several proofs use the same interface and can share its toolchain. Include
+the toolchain, dependency lockfile and exact build and axiom-check commands.
+Check the public package from clean sources, including any wrappers outside
+the default build. Inspect the printed types and axioms of the advertised
+theorems. Record any extra kernel or independent checks separately and
+identify exactly what they covered.
 
 For an independence result, distinguish truth in the intended model from
 non-derivability in the object theory. In a beeper writeup, lead with (1) Lean
@@ -196,6 +257,18 @@ and protected inline math can avoid Markdown/TeX interactions; verify them
 rather than assuming a delimiter conversion is enough. Renderer behavior can
 change. Fix unsupported macros and inspect again. A clean error count alone
 does not show that every intended formula and adjacent word survived.
+
+Check both the number and the content of the rendered formulas. Wait for
+the math renderer to finish and inspect error banners inside it. In the
+December 2026 GitHub checks, `\operatorname` triggered a macro error,
+a literal less-than sign before a letter could truncate a display, and
+formulas inside link labels could disappear. Where appropriate use
+`\mathrm` for upright labels, `\lt` in displays, and plain link text with
+the formula outside the link. GitHub also skipped indented math fences
+in lists and stacked some displays with `\tag` vertically. Use unindented
+display fences and put the equation number in ordinary text inside the
+display when needed. Compare the result with the source. Check the shape
+of numbered equations visually even when all symbols are present.
 
 Publish on the repository's permitted branch/PR workflow without overwriting
 active work. Preserve source history. Check the published revision, links and

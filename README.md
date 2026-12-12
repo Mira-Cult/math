@@ -4,6 +4,16 @@ An index of results and proof drafts publicly released in this repository.
 Each entry states its scope and verification status; publication does not
 by itself imply formal verification or external referee acceptance.
 
+## Analysis, set theory and geometry
+
+- **[Krzyż’s conjecture: the sharp 2/e bound](notes/analysis/krzyz/README.md)**. If a holomorphic function on the unit disk is zero-free and bounded in modulus by 1, every nonconstant Taylor coefficient has modulus at most 2/e. The Lean proof gives the sharp bound in every order and classifies all equality cases. [Paper (PDF)](notes/analysis/krzyz/paper/paper.pdf) · [Lean guide](notes/analysis/krzyz/README.md#readers-guide-to-the-lean-formalization)
+
+- **[Borel two-point sets](notes/geometry/borel-two-point-sets/README.md)**. A Borel subset of the plane that meets every line in exactly two points cannot have σ-finite one-dimensional Hausdorff measure. Whether a Borel two-point set exists is still open. [Paper (PDF)](notes/geometry/borel-two-point-sets/paper/paper.pdf)
+
+- **[No tall analytic ideal is Ramsey](notes/set-theory/tall-analytic-ideals/README.md)**. Every tall analytic ideal on ℕ, including every tall Borel ideal, has a positive set whose pairs admit a two-coloring with no positive homogeneous subset. The theorem is formalized in Lean. [Paper (PDF)](notes/set-theory/tall-analytic-ideals/paper/paper.pdf) · [Lean guide](notes/set-theory/tall-analytic-ideals/README.md#readers-guide-to-the-lean-formalization)
+
+- **[Every nonprincipal ℤ-Ramsey ultrafilter is selective](notes/set-theory/z-ramsey-ultrafilters/README.md)**. Such an ultrafilter contains a set on which distinct unordered pairs have distinct distances. In particular it is selective and hence a P-point. The Lean theorem assumes the ultrafilter exists. [Paper (PDF)](notes/set-theory/z-ramsey-ultrafilters/paper/paper.pdf) · [Lean guide](notes/set-theory/z-ramsey-ultrafilters/README.md#readers-guide-to-the-lean-formalization)
+
 ## Prime arrays and lattice reductions
 
 | Result | Exact scope | Sources and verification |
@@ -27,6 +37,18 @@ all-odd-order square theorem.
 - **[Integer-polynomial golfing](notes/number-theory/integer-polynomial-golf/README.md):** a complete 1,520-character Python generator for a 3,779-variable integer quartic. Its rational-witness projection defines the integers **conditional on the explicitly retained upstream arithmetic premises**. Includes readable source, proofs, scoped model reviews, reproducible algebraic checks, and a paste-friendly version. Not an independent proof of those premises or a minimality claim.
 
 ## Counting and combinatorics
+
+- **[Planar graph classes in the NPA hierarchy](notes/combinatorics/planar-npa/README.md)**. At each level, the quantum NPA graph class equals the boundary-planar part of the classical Lasserre graph class, using full cyclic rotation of the boundary labels. This answers the graph-class question, not equality of the semidefinite programs. [Paper (PDF)](notes/combinatorics/planar-npa/paper/paper.pdf)
+
+- **[Union-closed families: above 40.10002%](notes/combinatorics/union-closed-families/README.md)**. In every finite union-closed family with nonempty union, some element belongs to strictly more than 40.10002% of its sets. The 50% conjecture remains open. [Paper (PDF)](notes/combinatorics/union-closed-families/paper/paper.pdf)
+
+- **[A higher lower bound for the Shannon capacity of the seven-cycle](notes/combinatorics/shannon-capacity/README.md)**. A 300-coordinate construction proves that the capacity of the seven-cycle is strictly greater than 3.258849407268533348890148094957. Its exact value remains open. [Paper (PDF)](notes/combinatorics/shannon-capacity/paper/paper.pdf)
+
+- **[Greedy Bₕ sequences: exact eventual degree at every fixed index](notes/combinatorics/greedy-bh-sequences/README.md)**. For each fixed k, the kth positive term is eventually a polynomial in h on each residue class of a suitable modulus, and every constituent has degree k−1. The least such eventual periods are unbounded as k varies. [Paper (PDF)](notes/combinatorics/greedy-bh-sequences/paper/paper.pdf)
+
+- **[Gabow’s serial exchange conjecture at branch-width at most three](notes/combinatorics/serial-symmetric-exchange/README.md)**. Any two bases of a finite matroid of branch-width at most three admit a complete sequence of symmetric exchanges, with any chosen basis occurrence going last. The unrestricted conjecture remains open. [Paper (PDF)](notes/combinatorics/serial-symmetric-exchange/paper/paper.pdf)
+
+- **[A 12-vertex counterexample to Sidorenko’s conjecture](notes/combinatorics/sidorenko/README.md)**. A bipartite graph with 12 vertices and 20 edges violates Sidorenko’s inequality in an explicitly constructed regular simple host. It improves the size of the earlier counterexample; the minimum is still open. [Paper (PDF)](notes/combinatorics/sidorenko/paper/paper.pdf)
 
 | Result | Exact scope | Sources and verification |
 | --- | --- | --- |
@@ -57,6 +79,7 @@ all-odd-order square theorem.
 | Ordinary halting and consistency: ZFC254 and PA238 | End-to-end Coq proofs tie blank-tape halting to contradiction derivations in the respective formal theories. | [Machine references and proof status](turing-machines/README.md#ordinary-halting-and-consistency). |
 | Six-state Stair unary halter | Halts on every unary input; PA proves that unary totality implies its own consistency. If PA is consistent, it does not prove unary totality. | [Exact machine and Lean proof](turing-machines/stair-unary-halter/README.md). |
 | Small beepers independent of PA | Stair26 marks a transition in 26 states; its 27-state companion marks a state. Lean proves infinite beeping from blank tape and first-order PA independence for both. | [Written proof, exact tables and Lean sources](turing-machines/pa-independent-beepers/README.md). |
+| Compact Z₂ graph-clock beepers | Blank-tape recurrence with 93 arms / 18 states / 13 symbols or 94 / 18 / 12. Written Z₂ nonprovability and full Z₃ upper proofs. | [Exact tables, standard atlases, and research writeup](turing-machines/z2-graph-clock/README.md). Selected Lean lemmas, not an end-to-end kernel certificate. |
 | 59-state Buchholz Hydra beeper | Infinitely many marked transitions from blank tape. The corresponding arithmetic sentence is independent of Π¹₁-CA + BI. | [Exact machines, atlases and Lean proof](turing-machines/buchholz-hydra-beeper/README.md) · [Shared Lean libraries](lean/README.md). |
 | 236-state binary PA soundness machine | Its full blank-start output satisfies a fixed guarded, addressed finite-game ω-observer exactly when every first-order PA theorem is true in the standard natural numbers. | [Machine, observer and proof guide](turing-machines/pa-soundness-236/README.md), [complete Lean/source packet](turing-machines/pa-soundness-236/formalization/lean/PASoundness/PAtoCompactEndToEndProofTranslation.lean), and [verification limits](turing-machines/pa-soundness-236/VERIFICATION.md). Separate strategies for all finite games; no computability requirement, halting test, or claim that PA proves its own soundness. |
 | 285-state binary P versus NP beeper | From a blank tape, emits finitely many designated transition events exactly when P = NP, and infinitely many exactly when P ≠ NP. The machine never halts. | [Machine and Lean-source release](turing-machines/p-equals-np-285/README.md), [interface audit](turing-machines/p-equals-np-285/INTERFACE.md), and [verification status](turing-machines/p-equals-np-285/VERIFICATION.md). Includes the 286-state whole-state companion. Upstream kernel/axiom checks passed as reported; scoped nonauthor automated source review and independent finite replay passed. No complete independent Lean rebuild claimed. |
@@ -79,7 +102,17 @@ and the [30-polygon construction](tilings/collatz-30/ATTRIBUTION.md).
 
 ## Logic and complexity
 
-- **[Four-block definitions in the Turing degrees](notes/logic/turing-degree-four-block-definitions/README.md):** Every arithmetical Turing degree has a parameter-free Π₄ and Σ₄ singleton definition in the full pure order. A computable compiler takes a Δ⁰₂ index to either definition. The optimal bound for all degrees at or below 0′ remains three or four; the writeup is not formally verified.
+- **[Proof budgets and exact ordinal calibration for finite-order arithmetic](notes/logic/arithmetic-clock-calibration/README.md):** One explicit family of clocks calibrates the provable well-orders of full finite-order arithmetic from Z₂ to Zω, with sharp separation sentences and a primitive-recursive order of the exact limit type. [Lean sources and replay](notes/logic/arithmetic-clock-calibration/core/README.md). The PA/ε₀ anchor separates the paper argument from the verified operational and notation checks. [Paper (PDF)](notes/logic/arithmetic-clock-calibration/paper/graph-clocks-for-finite-order-arithmetic.pdf)
+
+- **[Positive two-variable logic: from NL to undecidability](notes/logic/positive-two-variable-logic/README.md)**. With order alone, every predicate-monotone two-variable sentence on finite words has a predicate-positive two-variable equivalent. For two NFAs and a fixed predicate set, positive nonseparability is NL-complete with order alone. Adding successor makes positive separation undecidable, even with just one letter predicate. [Paper (PDF)](notes/logic/positive-two-variable-logic/paper/paper.pdf)
+
+- **[Sharp prime-field width for cohomological consistency](notes/logic/cohomological-consistency/README.md)**. For Taylor templates on a domain of at least two elements and with an arity bound of at least three, the paper determines the exact worst-case width when the prime-field witnesses may differ but use the same surviving partial maps. The optimal general integer width remains open. [Paper (PDF)](notes/logic/cohomological-consistency/paper/paper.pdf)
+
+- **[Optimal formula size for distinguishing adjacent finite orders](notes/logic/three-variable-counting/README.md)**. To distinguish linear orders of sizes n+1 and n+2, three-variable counting logic with order, successor, endpoints, and thresholds at most t needs formula size between √(n/t) and 56√(n/t), uniformly for 1 ≤ t ≤ n under the stated size convention. [Paper (PDF)](notes/logic/three-variable-counting/paper/paper.pdf)
+
+- **[One existential witness maintains any regular language](notes/logic/dynamic-regular-languages/README.md)**. After writing or erasing one slot in a word, every regular language can be maintained with unary auxiliary predicates, one existential witness per unary update formula, and a quantifier-free answer update. The theorem is formalized in Lean. [Paper (PDF)](notes/logic/dynamic-regular-languages/paper/paper.pdf) · [Lean guide](notes/logic/dynamic-regular-languages/README.md#readers-guide-to-the-lean-formalization)
+
+- **[Three quantifier blocks for Turing degrees](notes/logic/turing-degree-three-block-definitions/README.md)**. An effective compiler defines every degree at or below 0′ using three parameter-free quantifier blocks in the full order. Two distinct low degrees agree on every two-block test, so three is optimal in the worst case. The upper bound extends to all hyperarithmetic degrees. [Earlier four-block proof](notes/logic/turing-degree-four-block-definitions/README.md).
 
 - **[Power-of-two counting captures uniform TC⁰](notes/logic/power-of-two-counting/README.md):** On every finite linear order, ordinary truncated multiplication is definable using only order and a unary power-of-two cardinality test nested at most three deep. This gives DLOGTIME-uniform TC⁰ capture on nonempty ordered words. [Paper (PDF)](notes/logic/power-of-two-counting/paper/power-of-two-counting.pdf). Depth one is impossible; depth two remains open.
 
@@ -90,6 +123,8 @@ and the [30-polygon construction](tilings/collatz-30/ATTRIBUTION.md).
 - [Theories K: a formal substitution catalogue](notes/set-theory/theories-k-substitution-catalogue.md) (2026-10-23 definitions draft). Precise first-order schemas, with established results distinguished from research reductions and outstanding proof obligations; no new full equivalence is claimed as formally verified.
 
 ## Nonassociative algebra
+
+- **[Exact census of centrally nilpotent loops of order 24](notes/nonassociative-algebra/nilpotent-loops-order-24/README.md)**. There are 3,403,607,706,035,071,755,872,769,704,415,660,764,414 isomorphism classes of centrally nilpotent loops of order 24. The paper includes center-specific counts and a replayable exact counting program. [Paper (PDF)](notes/nonassociative-algebra/nilpotent-loops-order-24/paper/paper.pdf)
 
 - **[Bol-loop research](notes/finite-simple-bol-loops/README.md):** one workspace for the simple-loop classification, Burnside and Hall–Sylow questions, and graph and analytic applications. The [claim catalogue](notes/finite-simple-bol-loops/CLAIMS.md) links each result to its proof and review scope.
 

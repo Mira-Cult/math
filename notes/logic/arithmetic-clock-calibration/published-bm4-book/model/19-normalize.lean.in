@@ -1,0 +1,1269 @@
+/-! ### 4. The 6-Family Uniform Progress & BM4-Descent Preservation Theorem -/
+
+/-- One atomic progress round (1 or 2 runtime steps) from any `BookInv k w` state either:
+- arrives at the original pre-First observer, or
+- reaches a new `BookInv k w'` state with either strict BM4 descent `Strict w'.snap.matrix w.snap.matrix`
+  or equal BM4 matrix and strictly decreasing `adminPhase k.rows w'.rt`. -/
+theorem step_progress_preserves {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {w : NormWorld}
+    (hinv : BookInv k w) :
+    (∃ n s1 res, Steps k.rows a w.rt n s1 ∧ step k.rows a s1 = .ok (.observed res) ∧ ObserverSound a) ∨
+    (∃ (n : Nat) (w' : NormWorld), 1 ≤ n ∧ Steps k.rows a w.rt n w'.rt ∧ BookInv k w' ∧
+      (Strict w'.snap.matrix w.snap.matrix ∨
+        (w'.snap.matrix = w.snap.matrix ∧ adminPhase k.rows w'.rt < adminPhase k.rows w.rt))) := by
+  obtain ⟨harch, pc, env, row, ns, ss, hlive⟩ := hinv
+  have hrow_mem : row ∈ k.rows := List.mem_of_getElem? hlive.rowAt
+  have hready := book_local_ready k row hrow_mem
+  have hshape := book_row_shapes k row hrow_mem
+  have hne_boot : (pc == k.rows.length + 2) = false := beq_false_of_ne (by have := hlive.pcLt; omega)
+  cases row with
+  | arithmetic ar =>
+    obtain ⟨plan, hchk⟩ := book_arithmetic_check k hlive.rowAt
+    simp only [Z2LexicalClosedBookEmitPA.Row.check, Bool.and_eq_true] at hchk
+    rcases hchk with ⟨⟨hΓ_sc, _⟩, hhead_chk⟩
+    cases hhead : ar.head with
+    | compare x y eqPC nePC =>
+      obtain ⟨w', hstep, hmat, hadm, hinv'⟩ := step_compare_preserves harch hlive hhead
+      exact .inr ⟨1, w', Nat.le_refl 1, .cons hstep .nil, hinv', .inr ⟨hmat, hadm⟩⟩
+    | impossibleNe e =>
+      simp only [hhead, Bool.and_eq_true, List.isEmpty_iff] at hhead_chk
+      have hfr0 : ar.frame = [] := hhead_chk.1.1.1
+      have hbad : rowView (.arithmetic ar) = .fixed [] := by
+        simp [rowView, Z2LexicalClosedBookTyped.rowView, view, hfr0]
+      exact absurd hbad hlive.frameNonempty
+    | transport x y body valIdx calIdx =>
+      rcases step_transport_preserves harch hlive hhead with
+        ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstrict, hinv2⟩
+      · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+      · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstrict⟩
+    | challenge e i =>
+      simp only [hhead, Bool.and_eq_true] at hhead_chk
+      rcases hhead_chk with ⟨⟨hgd_beq, he_sc⟩, hislot⟩
+      have hgd_eq : ar.guard = e.guard := test_beq_eq hgd_beq
+      have hne_val : evalTm ns e.terms.1 ≠ evalTm ns e.terms.2 := by
+        have hgh := hlive.arithGuard ar rfl
+        rw [hgd_eq] at hgh
+        have h1 := e.holds (fun j => ns.getD j 0) hgh
+        rw [evalPA_eq_evalTm, evalPA_eq_evalTm] at h1
+        exact h1
+      have hi_at : ar.frame[i]? = some (.proof e.formula) := pa_slot_eq_some hislot
+      obtain ⟨ref, info, _, harch_r, _, hm_r⟩ := call_slot_props hlive rfl hi_at
+      have he_sc' : e.formula.scopedB ⟨ns.length, ss.length⟩ = true :=
+        formula_scopedB_mono hlive.scopeNum hlive.scopeSet he_sc
+      simp only [Z2LexicalClosedBookEmitPA.NeBasis.formula, Formula.scopedB, Bool.and_eq_true] at he_sc'
+      have ht1 : e.terms.1.scoped ⟨ns.length, 0⟩ = true := tm_scoped_mono (d1 := ⟨ns.length, ss.length⟩) (d2 := ⟨ns.length, 0⟩) (Nat.le_refl _) he_sc'.1
+      have ht2 : e.terms.2.scoped ⟨ns.length, 0⟩ = true := tm_scoped_mono (d1 := ⟨ns.length, ss.length⟩) (d2 := ⟨ns.length, 0⟩) (Nat.le_refl _) he_sc'.2
+      have htp_eq : info.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+          some (.atom (.eqN (numeralTm (evalTm ns e.terms.1)) (numeralTm (evalTm ns e.terms.2)))) := by
+        simpa [CellMatchesTag, tag, Z2LexicalClosedBookEmitPA.NeBasis.formula, value,
+          resolveProtoExact, normFormula, normTm_zero_eq_numeral ht1, normTm_zero_eq_numeral ht2] using hm_r
+      have hnum_eq := eqN_eq_of_arch harch harch_r htp_eq
+      have hval_eq : evalTm ns e.terms.1 = evalTm ns e.terms.2 := by
+        have hinj : ∀ {m n : Nat}, numeralTm m = numeralTm n → m = n := by
+          intro m; induction m with
+          | zero => intro n hn; cases n <;> first | rfl | cases hn
+          | succ m ih => intro n hn; cases n with
+            | zero => cases hn
+            | succ n => exact congrArg Nat.succ (ih (Tm.succ.inj hn))
+        exact hinj hnum_eq
+      exact absurd hval_eq hne_val
+    | saveEq e bodyPC afterPC =>
+      simp only [hhead, Bool.and_eq_true, decide_eq_true_eq] at hhead_chk
+      rcases hhead_chk with ⟨⟨⟨⟨⟨hgr_pos, hgd_beq⟩, he_sc⟩, hbody_link⟩, hafter_link⟩, _⟩
+      have hgd_eq : ar.guard = e.guard := test_beq_eq hgd_beq
+      have heq_val : evalTm ns e.terms.1 = evalTm ns e.terms.2 := by
+        have hgh := hlive.arithGuard ar rfl
+        rw [hgd_eq] at hgh
+        have h1 := e.holds (fun j => ns.getD j 0) hgh
+        rw [evalPA_eq_evalTm, evalPA_eq_evalTm] at h1
+        exact h1
+      have he_sc' : e.formula.scopedB ⟨ns.length, ss.length⟩ = true :=
+        formula_scopedB_mono hlive.scopeNum hlive.scopeSet he_sc
+      simp only [Z2LexicalClosedBookEmitPA.EqBasis.formula, Formula.scopedB, Bool.and_eq_true] at he_sc'
+      have ht1 : e.terms.1.scoped ⟨ns.length, 0⟩ = true := tm_scoped_mono (d1 := ⟨ns.length, ss.length⟩) (d2 := ⟨ns.length, 0⟩) (Nat.le_refl _) he_sc'.1
+      have ht2 : e.terms.2.scoped ⟨ns.length, 0⟩ = true := tm_scoped_mono (d1 := ⟨ns.length, ss.length⟩) (d2 := ⟨ns.length, 0⟩) (Nat.le_refl _) he_sc'.2
+      have hnorm_eq : normTm 0 ns e.terms.1 = normTm 0 ns e.terms.2 := by
+        rw [normTm_zero_eq_numeral ht1, normTm_zero_eq_numeral ht2, heq_val]
+      obtain ⟨_, _, qB, hqB_at, hqB_sc, _, hqB_fr, hqB_gr, hqB_gd⟩ :=
+        book_arithmetic_link k hbody_link
+      obtain ⟨_, _, qA, hqA_at, hqA_sc, _, hqA_fr, hqA_gr, hqA_gd⟩ :=
+        book_arithmetic_link k hafter_link
+      have hqB_lt : bodyPC < k.rows.length := (List.getElem?_eq_some_iff.mp hqB_at).1
+      have hqA_lt : afterPC < k.rows.length := (List.getElem?_eq_some_iff.mp hqA_at).1
+      obtain ⟨tagOpt, hptag, hproof_tag, _⟩ := portTag_exact (target := .proof e.formula) hlive.numsOk hlive.setsOk he_sc
+        hlive.scopeNum hlive.scopeSet
+      obtain ⟨ht_eq, hfm_sc⟩ := hproof_tag e.formula rfl
+      let pNew := value e.formula
+      let tp := resolveProtoExact ns ss pNew
+      have hqA_v : rowView (.arithmetic qA) = .fixed (.ordinary pNew :: ar.frame.map tag) := by
+        simp [rowView, Z2LexicalClosedBookTyped.rowView, view, hqA_fr, pNew, tag]
+      have htp_width : tp.width ≤ bookBound k.rows a := by
+        rw [resolveProtoExact_width]
+        exact bookBound_ge_tagWidth (List.mem_of_getElem? hqA_at) hqA_v List.mem_cons_self a
+      obtain ⟨w', hdoSave, hstrict, hinv'⟩ := step_doSave_preserves harch hlive rfl
+        ar.origin.path bodyPC none 0 [] [] tagOpt afterPC none tp pNew 0 rfl hgr_pos
+        (by simp [tp, pNew, Z2LexicalClosedBookEmitPA.EqBasis.formula, value, resolveProtoExact])
+        (fun t1 t2 h12 => by
+          simp only [tp, pNew, Z2LexicalClosedBookEmitPA.EqBasis.formula, value, resolveProtoExact,
+            normFormula, ResolvedProto.atom.injEq, NormFormula.eqN.injEq] at h12
+          rw [← h12.1, ← h12.2]; exact hnorm_eq)
+        (fun _ _ hbad => by simp [tp, pNew, Z2LexicalClosedBookEmitPA.EqBasis.formula, value, resolveProtoExact, normFormula] at hbad)
+        htp_width
+        (fun _ => ⟨⟨protoToFm pNew, ns, ss⟩, ht_eq, resolveInterface_protoToFm_eq_resProtoInfo ns ss pNew, hfm_sc⟩)
+        rfl (fun _ hi => by cases hi)
+        ⟨.arithmetic qB, [], some qB.guard, hqB_lt, hqB_at,
+          by simp [rowView, Z2LexicalClosedBookTyped.rowView, view, hqB_fr], hqB_gr,
+          (fun ar' har' => by cases har'; rfl),
+          (fun g hg => by
+            cases hg; refine ⟨fun hne => absurd rfl hne, ?_⟩
+            rw [hqB_gd, ← hgd_eq]; exact hlive.arithGuard ar rfl),
+          by simp [ClosureContract, tp, pNew, Z2LexicalClosedBookEmitPA.EqBasis.formula, value, resolveProtoExact, normFormula]⟩
+        ⟨.arithmetic qA, tag (.proof e.formula) :: ar.frame.map tag, hqA_lt, hqA_at,
+          by change qA.scope.num ≤ ar.scope.num; rw [hqA_sc]; exact Nat.le_refl _,
+          by change qA.scope.set ≤ ar.scope.set; rw [hqA_sc]; exact Nat.le_refl _,
+          (fun hmk => by
+            rcases hmk with ⟨op, fr, bo, hmem⟩
+            rcases List.mem_cons.mp hmem with hbad | htail
+            · simp [tag] at hbad
+            · obtain ⟨pt, hpt, hpt_eq⟩ := List.mem_map.mp htail
+              cases pt with
+              | proof _ | kont _ => simp [tag] at hpt_eq
+              | marker _ _ _ => exact absurd trivial (hshape _ hpt)),
+          by simp [rowView, Z2LexicalClosedBookTyped.rowView, view, hqA_fr], by simp,
+          by change qA.grade ≤ ar.grade - 1; rw [hqA_gr]; exact Nat.le_refl _,
+          (fun ar' har' => by cases har'; rw [hqA_gd, ← hgd_eq]; exact hlive.arithGuard ar rfl),
+          rfl⟩
+      have hstep : step k.rows a w.rt = .ok (.step w'.rt) := by
+        unfold step
+        rw [hlive.focusRun]
+        simp only [hne_boot, Bool.false_eq_true, ↓reduceIte, hlive.rowAt, stepRow, hhead,
+          hptag, Bind.bind, Except.bind]
+        exact hdoSave
+      exact .inr ⟨1, w', Nat.le_refl 1, .cons hstep .nil, hinv', .inl hstrict⟩
+    | ordinary qh =>
+      have hres := step_doQuantHead_preserves (origin := ar.origin.path) (qh := qh)
+        harch hlive rfl hshape hΓ_sc
+        (by simp [stepRow, hhead])
+        (fun f saved caps body after hqh => by
+          rw [hhead, hqh] at hhead_chk
+          cases hsel : caps.mapM (fun j => ar.frame[j]?) with
+          | none => simp [hsel] at hhead_chk
+          | some ps =>
+            simp only [hsel, Bool.and_eq_true, decide_eq_true_eq] at hhead_chk
+            rcases hhead_chk with ⟨⟨⟨⟨hs_lt, _⟩, hf_sc⟩, hb_link⟩, ha_link⟩
+            obtain ⟨_, _, qB, hqB_at, hqB_sc, _, hqB_fr, hqB_gr, hqB_gd⟩ :=
+              book_arithmetic_link k hb_link
+            obtain ⟨_, _, qA, hqA_at, hqA_sc, _, hqA_fr, hqA_gr, hqA_gd⟩ :=
+              book_arithmetic_link k ha_link
+            have hcaps_lt : ∀ i ∈ caps, i < ar.frame.length := by
+              intro i hi
+              obtain ⟨idx, hidx, rfl⟩ := List.mem_iff_getElem.mp hi
+              exact (selectPorts_exact hsel).2 idx hidx |>.1
+            have hf_gd : f.formal ≠ none → ar.guard = .absent :=
+              book_pa_save_guard_formal k hrow_mem (hhead.trans (congrArg _ hqh))
+            exact ⟨hs_lt, hf_sc, hcaps_lt, ps, hsel,
+              ⟨.arithmetic qB, (List.getElem?_eq_some_iff.mp hqB_at).1, hqB_at,
+                by change qB.scope.num ≤ _; rw [hqB_sc]; exact Nat.le_refl _,
+                by change qB.scope.set ≤ _; rw [hqB_sc]; exact Nat.le_refl _,
+                by simp [rowView, Z2LexicalClosedBookTyped.rowView, view, hqB_fr],
+                hqB_gr,
+                fun ar' har' => by
+                  cases har'; rw [hqB_gd]
+                  exact ⟨hf_gd, hlive.arithGuard ar rfl⟩⟩,
+              ⟨.arithmetic qA, (List.getElem?_eq_some_iff.mp hqA_at).1, hqA_at,
+                by change qA.scope.num ≤ _; rw [hqA_sc]; exact Nat.le_refl _,
+                by change qA.scope.set ≤ _; rw [hqA_sc]; exact Nat.le_refl _,
+                by simp [rowView, Z2LexicalClosedBookTyped.rowView, view, hqA_fr],
+                by change qA.grade ≤ _; rw [hqA_gr]; exact Nat.le_refl _,
+                fun ar' har' => by cases har'; rw [hqA_gd]; exact hlive.arithGuard ar rfl⟩⟩)
+        (fun inv callee args hqh => by
+          rw [hhead, hqh] at hhead_chk
+          simp only [Bool.and_eq_true] at hhead_chk
+          rcases hhead_chk with ⟨⟨⟨hall, harg_sc⟩, hslot⟩, hargt⟩
+          have hadm : inv.admissible := by
+            cases inv with
+            | unit f => cases f <;> simp [Z2LexicalClosedBookEmitInd.allowed, Z2LexicalClosedBookEmitQuant.Invocation.admissible] at hall ⊢
+            | all _ _ _ _ | absurd => trivial
+          exact ⟨hadm, harg_sc, pa_slot_eq_some hslot, argTypes_exact hargt⟩)
+      rcases hres with ⟨rt1, res, h1, h2, hsound⟩ | ⟨w', h1, hstr, hinv'⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+      · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+      · exact .inr ⟨1, w', Nat.le_refl 1, .cons h1 .nil, hinv', .inl hstr⟩
+      · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+  | previous prow =>
+    obtain ⟨links, hlinks, _, hall_links⟩ := book_previous_links k hlive.rowAt
+    cases prow with
+    | induction ir =>
+      cases hview_ir : ir.view with
+      | delivery =>
+        cases hhead : ir.head with
+        | ordinary _ | pairApply _ _ _ _ _ | batch _ _ _ _ _ _ =>
+          simp [LocalReady, Z2LexicalClosedBookRowReady.IndMixedReady, IndReady, hview_ir, hhead] at hready
+        | deliver nTm headIdx baseTm =>
+          simp only [LocalReady, Z2LexicalClosedBookRowReady.IndMixedReady, IndReady, hview_ir, hhead] at hready
+          rcases hready with ⟨_, rfl, _, _⟩
+          have hfr := hlive.frameOK
+          have hrv : rowView (.previous (.induction ir)) = .delivery := by
+            simp [rowView, Z2LexicalClosedBookTyped.rowView, Z2LexicalClosedBookCoverage.frame, hview_ir]
+          rw [hrv] at hfr
+          obtain ⟨_, headRef, headInfo, baseRef, baseInfo, hhead_r, hbase_r,
+            hhead_arch, hbase_arch, hhead_anc, hbase_anc, hhead_tp, hbase_tp⟩ := hfr
+          have hstep1 : stepRow w.rt env (.previous (.induction ir)) =
+              .ok (.step ⟨{ w.rt.kernel with focus := .invoke headRef [.ref baseRef] },
+                w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+            simp [stepRow, hhead, doCall, hhead_r, hbase_r, Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+          have hargsOK := invokeArgsOK_k harch hhead_arch hhead_tp hbase_arch hbase_anc hbase_tp
+          rcases step_doCall_preserves harch hlive hstep1 hhead_arch hhead_anc hargsOK with
+            ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+          · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+          · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+      | fixed Γ =>
+        have hrv : rowView (.previous (.induction ir)) = .fixed (Γ.map tag) := by
+          simp [rowView, Z2LexicalClosedBookTyped.rowView, Z2LexicalClosedBookCoverage.frame, hview_ir, view]
+        cases hhead : ir.head with
+        | deliver _ _ _ =>
+          simp [LocalReady, Z2LexicalClosedBookRowReady.IndMixedReady, IndReady, hview_ir, hhead] at hready
+        | batch nTm c b s properPC deliverPC =>
+          obtain ⟨w', hstep, hstr, hinv'⟩ := step_batch_preserves harch hlive hhead hready
+          exact .inr ⟨1, w', Nat.le_refl 1, .cons hstep .nil, hinv', .inl hstr⟩
+        | pairApply a0 b0 pIdx fIdx kIdx =>
+          simp only [LocalReady, Z2LexicalClosedBookRowReady.IndMixedReady, IndReady, hview_ir, hhead] at hready
+          rcases hready with ⟨_, hp_at, hargt⟩
+          have hargs_eq := argTypes_exact hargt
+          simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+          obtain ⟨pRef, pInfo, hp_r, hp_arch, hp_anc, hp_m⟩ := call_slot_props hlive hrv hp_at
+          obtain ⟨fRef, fInfo, hf_r, hf_arch, hf_anc, hf_m⟩ := call_slot_props hlive hrv hargs_eq.1
+          obtain ⟨kRef, kInfo, hk_r, hk_arch, hk_anc, hk_m⟩ := call_slot_props hlive hrv hargs_eq.2
+          have hstep1 : stepRow w.rt env (.previous (.induction ir)) =
+              .ok (.step ⟨{ w.rt.kernel with focus := .invoke pRef [.ref fRef, .ref kRef] },
+                w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+            simp [stepRow, hhead, doCall, hp_r, hf_r, hk_r, Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+          have hp_tp : pInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+              some (.p (resolveProtoExact ns ss (value (.imp a0 (.neg b0)))) .bot) := by
+            simpa [CellMatchesTag, tag, value, Z2LexicalPropositionalCompiler.pair, resolveProtoExact] using hp_m
+          have hf_tp : fInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+              some (resolveProtoExact ns ss (value (.imp a0 (.neg b0)))) := hf_m
+          have hk_tp : kInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.k .bot) := by
+            simpa [CellMatchesTag, tag, value, resolveProtoExact] using hk_m
+          have hargsOK := invokeArgsOK_p harch hp_arch hp_tp hf_arch hk_arch hf_anc hk_anc hf_tp hk_tp
+          rcases step_doCall_preserves harch hlive hstep1 hp_arch hp_anc hargsOK with
+            ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+          · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+          · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+        | ordinary qh =>
+          have hres := step_doQuantHead_preserves (origin := ir.origin.path) (qh := qh)
+            harch hlive hrv (hshape Γ hview_ir)
+            (by cases qh <;> (simp only [LocalReady, Z2LexicalClosedBookRowReady.IndMixedReady, IndReady, hview_ir, hhead] at hready; exact hready.1))
+            (by simp [stepRow, hhead])
+            (fun f saved caps body after hqh => by
+              subst hqh
+              simp only [LocalReady, Z2LexicalClosedBookRowReady.IndMixedReady, IndReady, hview_ir, hhead] at hready
+              rcases hready with ⟨_, hs_lt, hf_sc, hcaps_lt⟩
+              simp only [expectedLinks, Z2LexicalClosedBookCoverage.indLinks,
+                Z2LexicalClosedBookCoverage.quantSaveLinks, hview_ir, hhead,
+                Bind.bind, Option.bind, Pure.pure] at hlinks
+              cases hsel : Z2LexicalClosedBookCoverage.selectPorts Γ caps with
+              | none => simp [hsel] at hlinks
+              | some capPorts =>
+                simp only [hsel, Option.some.injEq] at hlinks; subst links
+                obtain ⟨_, br, hbr_at, hbr_m⟩ := hall_links _ List.mem_cons_self
+                obtain ⟨_, arow, ha_at, ha_m⟩ := hall_links _ (List.mem_cons_of_mem _ List.mem_cons_self)
+                obtain ⟨hbr_scn, hbr_scs, hbr_v, hbr_gr⟩ := targetMatches_props hbr_m
+                obtain ⟨ha_scn, ha_scs, ha_v, ha_gr⟩ := targetMatches_props ha_m
+                exact ⟨hs_lt, hf_sc, hcaps_lt, capPorts, rfl,
+                  ⟨br, (List.getElem?_eq_some_iff.mp hbr_at).1, hbr_at, hbr_scn, hbr_scs, hbr_v, hbr_gr,
+                    fun ar' har' => by
+                      rw [har'] at hbr_at
+                      have hga := book_previous_link_pa_guard k hrow_mem
+                        (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hhead]) hbr_at
+                      rw [hga]; exact ⟨fun _ => rfl, trivial⟩⟩,
+                  ⟨arow, (List.getElem?_eq_some_iff.mp ha_at).1, ha_at, ha_scn, ha_scs, ha_v,
+                    Nat.le_of_eq ha_gr, fun ar' har' => by
+                      rw [har'] at ha_at
+                      have hga := book_previous_link_pa_guard k hrow_mem
+                        (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links, hhead]) ha_at
+                      rw [hga]; trivial⟩⟩)
+            (fun inv callee args hqh => by
+              subst hqh
+              simp only [LocalReady, Z2LexicalClosedBookRowReady.IndMixedReady, IndReady, hview_ir, hhead] at hready
+              rcases hready with ⟨_, hall, harg_sc, hcal_at, hargt⟩
+              have hadm : inv.admissible := by
+                cases inv with
+                | unit f => cases f <;> simp [Z2LexicalClosedBookEmitInd.allowed, Z2LexicalClosedBookEmitQuant.Invocation.admissible] at hall ⊢
+                | all _ _ _ _ | absurd => trivial
+              exact ⟨hadm, harg_sc, hcal_at, argTypes_exact hargt⟩)
+          rcases hres with ⟨rt1, res, h1, h2, hsound⟩ | ⟨w', h1, hstr, hinv'⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+          · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+          · exact .inr ⟨1, w', Nat.le_refl 1, .cons h1 .nil, hinv', .inl hstr⟩
+          · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+    | previous qprow =>
+      cases qprow with
+      | quantified qr =>
+        simp only [LocalReady, Z2LexicalClosedBookRowReady.IndMixedReady,
+          Z2LexicalClosedBookRowReady.QuantMixedReady, QuantReady] at hready
+        rcases hready with ⟨hpaid, hcalEx, hscOK, hcaps_ok⟩
+        simp only [Z2LexicalClosedBookEmitQuant.Row.scopeOK, Bool.and_eq_true] at hscOK
+        have hres := step_doQuantHead_preserves harch hlive rfl hshape hscOK.1 rfl
+          (fun f saved caps body after hqh => by
+            unfold Z2LexicalClosedBookEmitQuant.Row.paid at hpaid
+            rw [hqh] at hpaid hscOK hcaps_ok
+            simp only [expectedLinks, Z2LexicalClosedBookCoverage.quantLinks,
+              Z2LexicalClosedBookCoverage.quantSaveLinks, hqh, Bind.bind, Option.bind, Pure.pure] at hlinks
+            cases hsel : Z2LexicalClosedBookCoverage.selectPorts qr.frame caps with
+            | none => simp [hsel] at hlinks
+            | some capPorts =>
+              simp only [hsel, Option.some.injEq] at hlinks; subst links
+              obtain ⟨_, br, hbr_at, hbr_m⟩ := hall_links _ List.mem_cons_self
+              obtain ⟨_, arow, ha_at, ha_m⟩ := hall_links _ (List.mem_cons_of_mem _ List.mem_cons_self)
+              obtain ⟨hbr_scn, hbr_scs, hbr_v, hbr_gr⟩ := targetMatches_props hbr_m
+              obtain ⟨ha_scn, ha_scs, ha_v, ha_gr⟩ := targetMatches_props ha_m
+              exact ⟨hpaid, hscOK.2, hcaps_ok, capPorts, rfl,
+                ⟨br, (List.getElem?_eq_some_iff.mp hbr_at).1, hbr_at, hbr_scn, hbr_scs, hbr_v, hbr_gr,
+                  fun ar' har' => by
+                    rw [har'] at hbr_at
+                    have hga := book_previous_link_pa_guard k hrow_mem
+                      (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                        Z2LexicalClosedBookEmitQuant.MixedRow.links, hqh]) hbr_at
+                    rw [hga]; exact ⟨fun _ => rfl, trivial⟩⟩,
+                ⟨arow, (List.getElem?_eq_some_iff.mp ha_at).1, ha_at, ha_scn, ha_scs, ha_v,
+                  Nat.le_of_eq ha_gr, fun ar' har' => by
+                    rw [har'] at ha_at
+                    have hga := book_previous_link_pa_guard k hrow_mem
+                      (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                        Z2LexicalClosedBookEmitQuant.MixedRow.links, hqh]) ha_at
+                    rw [hga]; trivial⟩⟩)
+          (fun inv callee args hqh => by
+            unfold Z2LexicalClosedBookEmitQuant.Row.callExact at hcalEx
+            rw [hqh] at hcalEx hscOK
+            exact ⟨hcalEx.1, hscOK.2, hcalEx.2.1, hcalEx.2.2⟩)
+        rcases hres with ⟨rt1, res, h1, h2, hsound⟩ | ⟨w', h1, hstr, hinv'⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+        · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+        · exact .inr ⟨1, w', Nat.le_refl 1, .cons h1 .nil, hinv', .inl hstr⟩
+        · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+      | previous lprow =>
+        cases lprow with
+        | logical lr =>
+          simp only [LocalReady, Z2LexicalClosedBookRowReady.IndMixedReady,
+            Z2LexicalClosedBookRowReady.QuantMixedReady,
+            Z2LexicalClosedBookRowReady.LogicalMixedReady, LogicalReady] at hready
+          rcases hready with ⟨hgrFits, hΓ_sc, hop_ready⟩
+          have hrv : rowView (.previous (.previous (.previous (.logical lr)))) =
+              .fixed (lr.typed.Γ.map .ordinary) := rfl
+          have hframe := hlive.frameOK
+          rw [hrv] at hframe
+          cases hop : lr.typed.op with
+          | savePick _ _ _ _ _ _ => rw [hop] at hop_ready; cases hop_ready
+          | absurd f hf =>
+            have hlt : f < lr.typed.Γ.length := (List.getElem?_eq_some_iff.mp hf).1
+            obtain ⟨fRef, fInfo, _, hf_arch, _, hf_m⟩ := hframe f (by simp; exact hlt)
+            have h1 := List.getElem?_eq_getElem hlt; rw [hf, Option.some.injEq] at h1
+            have hbot : fInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some .bot := by
+              simpa [CellMatchesTag, ← h1, resolveProtoExact] using hf_m
+            exact False.elim (proto_ne_bot_of_arch harch hf_arch hbot)
+          | j1 f x a0 hf hx =>
+            have hflt : f < lr.typed.Γ.length := (List.getElem?_eq_some_iff.mp hf).1
+            have hxlt : x < lr.typed.Γ.length := (List.getElem?_eq_some_iff.mp hx).1
+            obtain ⟨fRef, fInfo, hf_r, hf_arch, hf_anc, hf_m⟩ := hframe f (by simp; exact hflt)
+            obtain ⟨xRef, xInfo, hx_r, hx_arch, hx_anc, hx_m⟩ := hframe x (by simp; exact hxlt)
+            have h1 := List.getElem?_eq_getElem hflt; rw [hf, Option.some.injEq] at h1
+            have h2 := List.getElem?_eq_getElem hxlt; rw [hx, Option.some.injEq] at h2
+            have hf_tp : fInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                some (.k (resolveProtoExact ns ss a0)) := by
+              simpa [CellMatchesTag, ← h1, resolveProtoExact] using hf_m
+            have hx_tp : xInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                some (resolveProtoExact ns ss a0) := by
+              simpa [CellMatchesTag, ← h2] using hx_m
+            have hstep1 : stepRow w.rt env (.previous (.previous (.previous (.logical lr)))) =
+                .ok (.step ⟨{ w.rt.kernel with focus := .invoke fRef [.ref xRef] },
+                  w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+              simp [stepRow, hop, doCall, hf_r, hx_r, Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+            have hargsOK := invokeArgsOK_k harch hf_arch hf_tp hx_arch hx_anc hx_tp
+            rcases step_doCall_preserves harch hlive hstep1 hf_arch hf_anc hargsOK with
+              ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+            · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+            · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+          | j2 f x kIdx a0 b0 hf hx hk =>
+            have hflt : f < lr.typed.Γ.length := (List.getElem?_eq_some_iff.mp hf).1
+            have hxlt : x < lr.typed.Γ.length := (List.getElem?_eq_some_iff.mp hx).1
+            have hklt : kIdx < lr.typed.Γ.length := (List.getElem?_eq_some_iff.mp hk).1
+            obtain ⟨fRef, fInfo, hf_r, hf_arch, hf_anc, hf_m⟩ := hframe f (by simp; exact hflt)
+            obtain ⟨xRef, xInfo, hx_r, hx_arch, hx_anc, hx_m⟩ := hframe x (by simp; exact hxlt)
+            obtain ⟨kRef, kInfo, hk_r, hk_arch, hk_anc, hk_m⟩ := hframe kIdx (by simp; exact hklt)
+            have h1 := List.getElem?_eq_getElem hflt; rw [hf, Option.some.injEq] at h1
+            have h2 := List.getElem?_eq_getElem hxlt; rw [hx, Option.some.injEq] at h2
+            have h3 := List.getElem?_eq_getElem hklt; rw [hk, Option.some.injEq] at h3
+            have hf_tp : fInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                some (.p (resolveProtoExact ns ss a0) (resolveProtoExact ns ss b0)) := by
+              simpa [CellMatchesTag, ← h1, resolveProtoExact] using hf_m
+            have hx_tp : xInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                some (resolveProtoExact ns ss a0) := by
+              simpa [CellMatchesTag, ← h2] using hx_m
+            have hk_tp : kInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                some (.k (resolveProtoExact ns ss b0)) := by
+              simpa [CellMatchesTag, ← h3, resolveProtoExact] using hk_m
+            have hstep1 : stepRow w.rt env (.previous (.previous (.previous (.logical lr)))) =
+                .ok (.step ⟨{ w.rt.kernel with focus := .invoke fRef [.ref xRef, .ref kRef] },
+                  w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+              simp [stepRow, hop, doCall, hf_r, hx_r, hk_r, Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+            have hargsOK := invokeArgsOK_p harch hf_arch hf_tp hx_arch hk_arch hx_anc hk_anc hx_tp hk_tp
+            rcases step_doCall_preserves harch hlive hstep1 hf_arch hf_anc hargsOK with
+              ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+            · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+            · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+          | save1 a0 bodyPC afterPC =>
+            rw [hop] at hop_ready
+            cases hsav : lr.saved with
+            | none => simp [expectedLinks, Z2LexicalClosedBookCoverage.logicalLinks, Z2LexicalPropositionalBook.TRow.targets, hop, hsav] at hlinks
+            | some saved =>
+              unfold Z2LexicalClosedBookEmitLogical.Row.gradeFits at hgrFits
+              rw [hsav] at hgrFits
+              simp only [expectedLinks, Z2LexicalClosedBookCoverage.logicalLinks,
+                Z2LexicalPropositionalBook.TRow.targets, hop, hsav, Option.some.injEq] at hlinks
+              subst links
+              obtain ⟨_, br, hbr_at, hbr_m⟩ := hall_links _ List.mem_cons_self
+              obtain ⟨_, arow, ha_at, ha_m⟩ := hall_links _ (List.mem_cons_of_mem _ List.mem_cons_self)
+              obtain ⟨hbr_scn, hbr_scs, hbr_v, hbr_gr⟩ := targetMatches_props hbr_m
+              obtain ⟨ha_scn, ha_scs, ha_v, ha_gr⟩ := targetMatches_props ha_m
+              let pNew : Proto := .k a0
+              let tp := resolveProtoExact ns ss pNew
+              let fm1 := protoToFm (.k a0)
+              let tagOpt : Option Interface := if fm1.scoped ⟨ns.length, ss.length⟩ then some ⟨fm1, ns, ss⟩ else none
+              have htp_width : tp.width ≤ bookBound k.rows a := by
+                rw [resolveProtoExact_width]
+                exact bookBound_ge_tagWidth (List.mem_of_getElem? ha_at) (by simpa [pNew] using ha_v) List.mem_cons_self a
+              obtain ⟨w', hdoSave, hstr, hinv'⟩ := step_doSave_preserves harch hlive hrv
+                lr.typed.site bodyPC none 1 (List.range lr.typed.Γ.length) (lr.typed.Γ.map .ordinary)
+                tagOpt afterPC none tp pNew saved rfl hgrFits
+                (by simp [tp, pNew, resolveProtoExact])
+                (fun _ _ hbad => by simp [tp, pNew, resolveProtoExact] at hbad)
+                (fun _ _ hbad => by simp [tp, pNew, resolveProtoExact] at hbad)
+                htp_width
+                (fun hneK => absurd rfl (hneK (resolveProtoExact ns ss a0)))
+                (by simp)
+                (fun i hi => by
+                  have hlt : i < lr.typed.Γ.length := by simpa using hi
+                  exact ⟨by simp; omega, by simp⟩)
+                ⟨br, .ordinary a0 :: lr.typed.Γ.map .ordinary, rowGuard? br,
+                  (List.getElem?_eq_some_iff.mp hbr_at).1, hbr_at,
+                  by simpa using hbr_v, hbr_gr,
+                  (fun ar' har' => by rw [har']; rfl),
+                  (fun g hg => by
+                    cases hbr0 : br with
+                    | previous _ => rw [hbr0] at hg; cases hg
+                    | arithmetic ar' =>
+                      rw [hbr0] at hg; cases hg
+                      rw [hbr0] at hbr_at
+                      have hga := book_previous_link_pa_guard k hrow_mem
+                        (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                          Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                          Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                          Z2LexicalPropositionalBook.TRow.targets, hop]) hbr_at
+                      rw [hga]; exact ⟨fun _ => rfl, trivial⟩),
+                  ⟨rfl, rfl, Nat.le_trans hbr_scn hlive.scopeNum, Nat.le_trans hbr_scs hlive.scopeSet,
+                    (fun hmk => by rcases hmk with ⟨_, _, _, hm⟩; simp at hm), a0, rfl, rfl⟩⟩
+                ⟨arow, .ordinary pNew :: lr.typed.Γ.map .ordinary,
+                  (List.getElem?_eq_some_iff.mp ha_at).1, ha_at, ha_scn, ha_scs,
+                  (fun hmk => by rcases hmk with ⟨_, _, _, hm⟩; simp at hm),
+                  by simpa [pNew] using ha_v, by simp, Nat.le_of_eq ha_gr,
+                  (fun ar' har' => by
+                    rw [har'] at ha_at
+                    have hga := book_previous_link_pa_guard k hrow_mem
+                      (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                        Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                        Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                        Z2LexicalPropositionalBook.TRow.targets, hop]) ha_at
+                    rw [hga]; trivial),
+                  rfl⟩
+              have hstep : step k.rows a w.rt = .ok (.step w'.rt) := by
+                unfold step
+                rw [hlive.focusRun]
+                simp only [hne_boot, Bool.false_eq_true, ↓reduceIte, hlive.rowAt, stepRow, hop,
+                  hlive.numsOk, hlive.setsOk, Bind.bind, Except.bind, Pure.pure, Except.pure]
+                exact hdoSave
+              exact .inr ⟨1, w', Nat.le_refl 1, .cons hstep .nil, hinv', .inl hstr⟩
+          | save2 a0 b0 bodyPC afterPC =>
+            rw [hop] at hop_ready
+            cases hsav : lr.saved with
+            | none => simp [expectedLinks, Z2LexicalClosedBookCoverage.logicalLinks, Z2LexicalPropositionalBook.TRow.targets, hop, hsav] at hlinks
+            | some saved =>
+              unfold Z2LexicalClosedBookEmitLogical.Row.gradeFits at hgrFits
+              rw [hsav] at hgrFits
+              simp only [expectedLinks, Z2LexicalClosedBookCoverage.logicalLinks,
+                Z2LexicalPropositionalBook.TRow.targets, hop, hsav, Option.some.injEq] at hlinks
+              subst links
+              obtain ⟨_, br, hbr_at, hbr_m⟩ := hall_links _ List.mem_cons_self
+              obtain ⟨_, arow, ha_at, ha_m⟩ := hall_links _ (List.mem_cons_of_mem _ List.mem_cons_self)
+              obtain ⟨hbr_scn, hbr_scs, hbr_v, hbr_gr⟩ := targetMatches_props hbr_m
+              obtain ⟨ha_scn, ha_scs, ha_v, ha_gr⟩ := targetMatches_props ha_m
+              let pNew : Proto := .p a0 b0
+              let tp := resolveProtoExact ns ss pNew
+              have hp_sc : protoScoped ⟨ns.length, ss.length⟩ pNew = true := by
+                simp only [pNew, protoScoped, Bool.and_eq_true]
+                exact ⟨protoScoped_mono hlive.scopeNum hlive.scopeSet hop_ready.1,
+                  protoScoped_mono hlive.scopeNum hlive.scopeSet hop_ready.2⟩
+              have hfm_sc : (protoToFm (.p a0 b0)).scoped ⟨ns.length, ss.length⟩ = true := by
+                rw [scoped_protoToFm]; exact hp_sc
+              let tagOpt : Option Interface := some ⟨protoToFm pNew, ns, ss⟩
+              have htp_width : tp.width ≤ bookBound k.rows a := by
+                rw [resolveProtoExact_width]
+                exact bookBound_ge_tagWidth (List.mem_of_getElem? ha_at) (by simpa [pNew] using ha_v) List.mem_cons_self a
+              obtain ⟨w', hdoSave, hstr, hinv'⟩ := step_doSave_preserves harch hlive hrv
+                lr.typed.site bodyPC none 2 (List.range lr.typed.Γ.length) (lr.typed.Γ.map .ordinary)
+                tagOpt afterPC none tp pNew saved rfl hgrFits
+                (by simp [tp, pNew, resolveProtoExact])
+                (fun _ _ hbad => by simp [tp, pNew, resolveProtoExact] at hbad)
+                (fun _ _ hbad => by simp [tp, pNew, resolveProtoExact] at hbad)
+                htp_width
+                (fun _ => ⟨⟨protoToFm pNew, ns, ss⟩, rfl, resolveInterface_protoToFm_eq_resProtoInfo ns ss pNew, hfm_sc⟩)
+                (by simp)
+                (fun i hi => by
+                  have hlt : i < lr.typed.Γ.length := by simpa using hi
+                  exact ⟨by simp; omega, by simp⟩)
+                ⟨br, .ordinary a0 :: .ordinary (.k b0) :: lr.typed.Γ.map .ordinary, rowGuard? br,
+                  (List.getElem?_eq_some_iff.mp hbr_at).1, hbr_at,
+                  by simpa using hbr_v, hbr_gr,
+                  (fun ar' har' => by rw [har']; rfl),
+                  (fun g hg => by
+                    cases hbr0 : br with
+                    | previous _ => rw [hbr0] at hg; cases hg
+                    | arithmetic ar' =>
+                      rw [hbr0] at hg; cases hg
+                      rw [hbr0] at hbr_at
+                      have hga := book_previous_link_pa_guard k hrow_mem
+                        (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                          Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                          Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                          Z2LexicalPropositionalBook.TRow.targets, hop]) hbr_at
+                      rw [hga]; exact ⟨fun _ => rfl, trivial⟩),
+                  ⟨rfl, rfl, Nat.le_trans hbr_scn hlive.scopeNum, Nat.le_trans hbr_scs hlive.scopeSet,
+                    (fun hmk => by rcases hmk with ⟨_, _, _, hm⟩; simp at hm), a0, b0, rfl, rfl, rfl⟩⟩
+                ⟨arow, .ordinary pNew :: lr.typed.Γ.map .ordinary,
+                  (List.getElem?_eq_some_iff.mp ha_at).1, ha_at, ha_scn, ha_scs,
+                  (fun hmk => by rcases hmk with ⟨_, _, _, hm⟩; simp at hm),
+                  by simpa [pNew] using ha_v, by simp, Nat.le_of_eq ha_gr,
+                  (fun ar' har' => by
+                    rw [har'] at ha_at
+                    have hga := book_previous_link_pa_guard k hrow_mem
+                      (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                        Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                        Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                        Z2LexicalPropositionalBook.TRow.targets, hop]) ha_at
+                    rw [hga]; trivial),
+                  rfl⟩
+              have hstep : step k.rows a w.rt = .ok (.step w'.rt) := by
+                unfold step
+                rw [hlive.focusRun]
+                simp only [hne_boot, Bool.false_eq_true, ↓reduceIte, hlive.rowAt, stepRow, hop,
+                  hlive.numsOk, hlive.setsOk, hfm_sc, ↓reduceIte,
+                  Bind.bind, Except.bind, Pure.pure, Except.pure]
+                exact hdoSave
+              exact .inr ⟨1, w', Nat.le_refl 1, .cons hstep .nil, hinv', .inl hstr⟩
+        | previous cprow =>
+          cases cprow with
+          | comprehension cr =>
+            simp only [LocalReady, Z2LexicalClosedBookRowReady.IndMixedReady,
+              Z2LexicalClosedBookRowReady.QuantMixedReady,
+              Z2LexicalClosedBookRowReady.LogicalMixedReady,
+              Z2LexicalClosedBookRowReady.CompMixedReady] at hready
+            cases hhead : cr.head with
+            | fresh frame body afterPC =>
+              obtain ⟨w', hstep, hstr, hinv'⟩ := step_fresh_preserves harch hlive hhead hready
+              exact .inr ⟨1, w', Nat.le_refl 1, .cons hstep .nil, hinv', .inl hstr⟩
+            | pack ownerIdx nTm payloadIdx afterPC =>
+              obtain ⟨w', hstep, hstr, hinv'⟩ := step_pack_preserves harch hlive hhead hready
+              exact .inr ⟨1, w', Nat.le_refl 1, .cons hstep .nil, hinv', .inl hstr⟩
+            | openPack ownerIdx tokenIdx nTm callerIdx fwd =>
+              rcases step_open_preserves harch hlive hhead hready with
+                ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+              · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+              · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+            | save target saved caps formal bodyPC afterPC =>
+              obtain ⟨hcr_sc, hhd_r⟩ := hready
+              rw [hhead] at hhd_r
+              rcases hhd_r with ⟨hsaved_lt, ht_sc, ⟨refAr, hrefAr, ins, hins, hins_len⟩, hcaps_lt⟩
+              obtain ⟨hform_eq, hnot_eqN, hall_mark⟩ := hshape target saved caps formal bodyPC afterPC hhead
+              simp only [expectedLinks, Z2LexicalClosedBookCoverage.compLinks, hhead,
+                hins, Bind.bind, Option.bind, Pure.pure] at hlinks
+              cases hsel : Z2LexicalClosedBookCoverage.selectPorts cr.frame caps with
+              | none => simp [hsel] at hlinks
+              | some capPorts =>
+                simp only [hsel, Option.some.injEq] at hlinks; subst links
+                obtain ⟨_, br, hbr_at, hbr_m⟩ := hall_links _ List.mem_cons_self
+                obtain ⟨_, arow, ha_at, ha_m⟩ := hall_links _ (List.mem_cons_of_mem _ List.mem_cons_self)
+                obtain ⟨hbr_scn, hbr_scs, hbr_v, hbr_gr⟩ := targetMatches_props hbr_m
+                obtain ⟨ha_scn, ha_scs, ha_v, ha_gr⟩ := targetMatches_props ha_m
+                obtain ⟨hcap_len, hcap_get⟩ := selectPorts_exact hsel
+                have hcap_sc : ∀ pt ∈ capPorts, portScoped ⟨ns.length, ss.length⟩ pt = true := by
+                  intro pt hpt
+                  obtain ⟨idx, hidx, rfl⟩ := List.mem_iff_getElem.mp hpt
+                  obtain ⟨hlt, hget⟩ := hcap_get idx (by omega)
+                  rw [hget]
+                  have h1 := (List.all_eq_true.mp hcr_sc) _ (List.getElem_mem hlt)
+                  exact portScoped_mono hlive.scopeNum hlive.scopeSet h1
+                have hbn_num : formal = some .num → (rowScope br).num ≤ ns.length + 1 := by
+                  intro hfn; rw [hfn] at hbr_scn; simp [Depth.enter] at hbr_scn
+                  have hscn : cr.scope.num ≤ ns.length := hlive.scopeNum; omega
+                have hbn_notNum : formal ≠ some .num → (rowScope br).num ≤ ns.length := by
+                  intro hfn
+                  cases hf0 : formal with
+                  | none => rw [hf0] at hbr_scn; exact Nat.le_trans hbr_scn hlive.scopeNum
+                  | some s =>
+                    cases s with
+                    | num => exact absurd hf0 hfn
+                    | set => rw [hf0] at hbr_scn; exact Nat.le_trans hbr_scn hlive.scopeNum
+                have hbs_set : formal = some .set → (rowScope br).set ≤ ss.length + 1 := by
+                  intro hfs; rw [hfs] at hbr_scs; simp [Depth.enter] at hbr_scs
+                  have hscs : cr.scope.set ≤ ss.length := hlive.scopeSet; omega
+                have hbs_notSet : formal ≠ some .set → (rowScope br).set ≤ ss.length := by
+                  intro hfs
+                  cases hf0 : formal with
+                  | none => rw [hf0] at hbr_scs; exact Nat.le_trans hbr_scs hlive.scopeSet
+                  | some s =>
+                    cases s with
+                    | set => exact absurd hf0 hfs
+                    | num => rw [hf0] at hbr_scs; exact Nat.le_trans hbr_scs hlive.scopeSet
+                have hcap_mark_in_frame : ∀ op fr bo, Tag.marker op fr bo ∈ capPorts.map tag →
+                    ∃ i ∈ caps, cr.frame[i]? = some (.marker op fr bo) := by
+                  intro op fr bo hm
+                  obtain ⟨pt, hpt, hpt_eq⟩ := List.mem_map.mp hm
+                  obtain ⟨idx, hidx, rfl⟩ := List.mem_iff_getElem.mp hpt
+                  obtain ⟨hlt, hget⟩ := hcap_get idx (by omega)
+                  rw [hget] at hpt_eq
+                  cases hpt0 : cr.frame[caps[idx]'(by omega)]'hlt with
+                  | proof _ | kont _ => rw [hpt0] at hpt_eq; simp [tag] at hpt_eq
+                  | marker op0 fr0 bo0 =>
+                    rw [hpt0] at hpt_eq; simp only [tag, Tag.marker.injEq] at hpt_eq
+                    rcases hpt_eq with ⟨rfl, rfl, rfl⟩
+                    refine ⟨caps[idx]'(by omega), List.getElem_mem (by omega), ?_⟩
+                    rw [List.getElem?_eq_getElem hlt, hpt0]
+                have hmk_none : formal = none →
+                    (∃ op fr bo, .marker op fr bo ∈ capPorts.map tag) → (rowScope br).num = ns.length := by
+                  intro hfn ⟨op, fr, bo, hm⟩
+                  obtain ⟨idx, _, hget⟩ := hcap_mark_in_frame op fr bo hm
+                  have hns_eq := hlive.markerNumExact (cr.frame.map tag) rfl
+                    ⟨op, fr, bo, List.mem_map.mpr ⟨_, List.mem_of_getElem? hget, rfl⟩⟩
+                  have hbr_mk : ∃ op' fr' bo', .marker op' fr' bo' ∈
+                      (ins ++ formal.elim capPorts (fun s => capPorts.map (Z2LexicalClosedBookEmitQuant.weakenPort s))).map tag := by
+                    refine ⟨op, fr, bo, ?_⟩
+                    rw [hfn]; simp only [Option.elim, List.map_append, List.mem_append]; exact .inr hm
+                  have hsc_eq := targetMatches_scope_eq_of_marker hbr_m hbr_v hbr_mk
+                  rw [hsc_eq, hfn]; exact hns_eq.symm
+                have hmk_allNum : formal = some .num →
+                    (∀ op fr bo, .marker op fr bo ∈ capPorts.map tag → ns.length = (capturedDepth fr).num) ∧
+                    ((∃ op fr bo, .marker op fr bo ∈ capPorts.map tag) → (rowScope br).num = ns.length + 1) := by
+                  intro hfn
+                  have ht_all : ∃ b0, target = .proof (.all .num b0) := by
+                    cases target with
+                    | kont _ | marker _ _ _ => rw [hfn] at hform_eq; simp [expectedFormal] at hform_eq
+                    | proof f0 =>
+                      cases f0 with
+                      | all s1 body1 =>
+                        rw [hfn] at hform_eq; simp [expectedFormal] at hform_eq
+                        cases hform_eq; exact ⟨body1, rfl⟩
+                      | _ => rw [hfn] at hform_eq; simp [expectedFormal] at hform_eq
+                  obtain ⟨b0, ht_all⟩ := ht_all
+                  refine ⟨fun op fr bo hm => ?_, fun hmk => by
+                    rcases hmk with ⟨op, fr, bo, hm⟩
+                    obtain ⟨idx, _, hget⟩ := hcap_mark_in_frame op fr bo hm
+                    have hns_eq : ns.length = cr.scope.num := hlive.markerNumExact (cr.frame.map tag) rfl
+                      ⟨op, fr, bo, List.mem_map.mpr ⟨_, List.mem_of_getElem? hget, rfl⟩⟩
+                    have hbr_mk : ∃ op' fr' bo', .marker op' fr' bo' ∈
+                        (ins ++ formal.elim capPorts (fun s => capPorts.map (Z2LexicalClosedBookEmitQuant.weakenPort s))).map tag := by
+                      refine ⟨op, fr, bo, ?_⟩
+                      rw [hfn]; simp only [Option.elim, List.map_append, map_tag_weakenPort, List.mem_append]
+                      exact .inr (List.mem_map.mpr ⟨.marker op fr bo, hm, rfl⟩)
+                    have hsc_eq := targetMatches_scope_eq_of_marker hbr_m hbr_v hbr_mk
+                    rw [hsc_eq, hfn]; change cr.scope.num + 1 = ns.length + 1; omega⟩
+                  · obtain ⟨idx, hidx, hget⟩ := hcap_mark_in_frame op fr bo hm
+                    have h1 := (hall_mark .num b0 ht_all idx hidx op fr bo hget).2
+                    have hns_eq : ns.length = cr.scope.num := hlive.markerNumExact (cr.frame.map tag) rfl
+                      ⟨op, fr, bo, List.mem_map.mpr ⟨_, List.mem_of_getElem? hget, rfl⟩⟩
+                    rw [hns_eq]; exact h1
+                have hmk_allSet : formal = some .set →
+                    ∀ t ∈ capPorts.map tag, ∀ op fr bo, t ≠ .marker op fr bo := by
+                  intro hfs t ht op fr bo heq
+                  subst heq
+                  have ht_all : ∃ b0, target = .proof (.all .set b0) := by
+                    cases target with
+                    | kont _ | marker _ _ _ => rw [hfs] at hform_eq; simp [expectedFormal] at hform_eq
+                    | proof f0 =>
+                      cases f0 with
+                      | all s1 body1 =>
+                        rw [hfs] at hform_eq; simp [expectedFormal] at hform_eq
+                        cases hform_eq; exact ⟨body1, rfl⟩
+                      | _ => rw [hfs] at hform_eq; simp [expectedFormal] at hform_eq
+                  obtain ⟨b0, ht_all⟩ := ht_all
+                  obtain ⟨idx, hidx, hget⟩ := hcap_mark_in_frame op fr bo ht
+                  have hbad := (hall_mark .set b0 ht_all idx hidx op fr bo hget).1
+                  cases hbad
+                obtain ⟨pNew, hpNew, hcc⟩ := closureContract_of_portSave
+                  hins hform_eq hins_len hbn_num hbn_notNum hbs_set hbs_notSet
+                  hmk_none hmk_allNum hmk_allSet hcap_sc
+                obtain ⟨hneBot, heqN, hneMem⟩ := portSave_proto_props hins hpNew
+                  (fun t1 t2 hbad => absurd hbad (hnot_eqN t1 t2))
+                obtain ⟨tagOpt, hptag, hproof_tag, _⟩ := portTag_exact hlive.numsOk hlive.setsOk ht_sc
+                  hlive.scopeNum hlive.scopeSet
+                let tp := resolveProtoExact ns ss pNew
+                have htp_width : tp.width ≤ bookBound k.rows a := by
+                  rw [resolveProtoExact_width]
+                  exact bookBound_ge_tagWidth (List.mem_of_getElem? ha_at)
+                    (by simpa [view, hpNew] using ha_v) List.mem_cons_self a
+                have htagOpt : (∀ a', tp ≠ .k a') → ∃ t, tagOpt = some t ∧
+                    resolveInterface t = (resProtoInfo tp).res ∧ t.body.scoped t.depth = true := by
+                  intro hneK
+                  cases target with
+                  | marker _ _ _ => simp [properInputs] at hins
+                  | kont f0 =>
+                    simp only [tag, Tag.ordinary.injEq] at hpNew; subst pNew
+                    exact absurd rfl (hneK (resolveProtoExact ns ss (value f0)))
+                  | proof f0 =>
+                    simp only [tag, Tag.ordinary.injEq] at hpNew; subst pNew
+                    obtain ⟨ht_eq, hfm_sc⟩ := hproof_tag f0 rfl
+                    exact ⟨⟨protoToFm (value f0), ns, ss⟩, ht_eq,
+                      resolveInterface_protoToFm_eq_resProtoInfo ns ss (value f0), hfm_sc⟩
+                let bodyGuard : Option Z2LexicalSignedBook.Test :=
+                  match br with | .arithmetic ar => some ar.guard | .previous _ => none
+                obtain ⟨w', hdoSave, hstr, hinv'⟩ := step_doSave_preserves harch hlive rfl
+                  cr.origin.path bodyPC formal refAr caps (capPorts.map tag) tagOpt afterPC none
+                  tp pNew saved rfl hsaved_lt hneBot heqN hneMem htp_width htagOpt
+                  (by simp [hcap_len])
+                  (fun i hi => by
+                    obtain ⟨hlt, hget⟩ := hcap_get i hi
+                    exact ⟨by simp; exact hlt, by simp only [List.getElem_map, hget]⟩)
+                  ⟨br, _, bodyGuard, (List.getElem?_eq_some_iff.mp hbr_at).1, hbr_at, hbr_v, hbr_gr,
+                    (fun ar' har' => by dsimp only [bodyGuard]; rw [har']),
+                    (fun g hg => by
+                      cases hbr0 : br with
+                      | previous _ => dsimp only [bodyGuard] at hg; rw [hbr0] at hg; cases hg
+                      | arithmetic ar' =>
+                        dsimp only [bodyGuard] at hg; rw [hbr0] at hg; cases hg
+                        rw [hbr0] at hbr_at
+                        have hga := book_previous_link_pa_guard k hrow_mem
+                          (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                            Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                            Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                            Z2LexicalClosedBookEmitComp.MixedRow.links, hhead]) hbr_at
+                        rw [hga]; exact ⟨fun _ => rfl, trivial⟩),
+                    hcc⟩
+                  ⟨arow, tag target :: cr.frame.map tag,
+                    (List.getElem?_eq_some_iff.mp ha_at).1, ha_at, ha_scn, ha_scs,
+                    (fun hmk => by
+                      have hsc_eq := targetMatches_scope_eq_of_marker ha_m (by simpa [view] using ha_v) hmk
+                      rw [hsc_eq]; rfl),
+                    by simpa [view] using ha_v, by simp,
+                    Nat.le_of_eq ha_gr,
+                    (fun ar' har' => by
+                      rw [har'] at ha_at
+                      have hga := book_previous_link_pa_guard k hrow_mem
+                        (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                          Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                          Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                          Z2LexicalClosedBookEmitComp.MixedRow.links, hhead]) ha_at
+                      rw [hga]; trivial),
+                    by rw [hpNew]⟩
+                have hstep : step k.rows a w.rt = .ok (.step w'.rt) := by
+                  unfold step
+                  rw [hlive.focusRun]
+                  simp only [hne_boot, Bool.false_eq_true, ↓reduceIte, hlive.rowAt, stepRow, hhead,
+                    hrefAr, hptag, Bind.bind, Except.bind]
+                  exact hdoSave
+                exact .inr ⟨1, w', Nat.le_refl 1, .cons hstep .nil, hinv', .inl hstr⟩
+            | call callee argOpt args =>
+              obtain ⟨hcr_sc, hhd_r⟩ := hready
+              rw [hhead] at hhd_r
+              rcases hhd_r with ⟨rfl, f0, hcal_at, hargs_eq⟩ | ⟨rfl, a0, b0, hcal_at, hargs_eq⟩ |
+                ⟨rfl, a0, hcal_at, hargs_eq⟩ | ⟨s0, f0, arg0, rfl, hsame, harg_sc, hcal_at, hargs_eq⟩
+              · cases args with
+                | nil => simp at hargs_eq
+                | cons i0 rest =>
+                  cases rest with
+                  | cons _ _ => simp at hargs_eq
+                  | nil =>
+                    simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+                    obtain ⟨calRef, calInfo, hcal_r, hcal_arch, hcal_anc, hcal_m⟩ := call_slot_props hlive rfl hcal_at
+                    obtain ⟨r0, info0, hr0, harch0, hanc0, hm0⟩ := call_slot_props hlive rfl hargs_eq
+                    have hstep1 : stepRow w.rt env (.previous (.previous (.previous (.previous (.comprehension cr))))) =
+                        .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.ref r0] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+                      simp [stepRow, hhead, doCall, hcal_r, hr0, Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+                    have hargsOK := invokeArgsOK_k harch hcal_arch hcal_m harch0 hanc0 hm0
+                    rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with
+                      ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+                    · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+                    · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+              · cases args with
+                | nil => simp at hargs_eq
+                | cons i0 rest =>
+                  cases rest with
+                  | nil => simp at hargs_eq
+                  | cons i1 rest2 =>
+                    cases rest2 with
+                    | cons _ _ => simp at hargs_eq
+                    | nil =>
+                      simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+                      obtain ⟨calRef, calInfo, hcal_r, hcal_arch, hcal_anc, hcal_m⟩ := call_slot_props hlive rfl hcal_at
+                      obtain ⟨r0, info0, hr0, harch0, hanc0, hm0⟩ := call_slot_props hlive rfl hargs_eq.1
+                      obtain ⟨r1, info1, hr1, harch1, hanc1, hm1⟩ := call_slot_props hlive rfl hargs_eq.2
+                      have hstep1 : stepRow w.rt env (.previous (.previous (.previous (.previous (.comprehension cr))))) =
+                          .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.ref r0, .ref r1] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+                        simp [stepRow, hhead, doCall, hcal_r, hr0, hr1, Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+                      have hargsOK := invokeArgsOK_p harch hcal_arch hcal_m harch0 harch1 hanc0 hanc1 hm0 hm1
+                      rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with
+                        ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+                      · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+                      · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+              · cases args with
+                | nil => simp at hargs_eq
+                | cons i0 rest =>
+                  cases rest with
+                  | nil => simp at hargs_eq
+                  | cons i1 rest2 =>
+                    cases rest2 with
+                    | cons _ _ => simp at hargs_eq
+                    | nil =>
+                      simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+                      obtain ⟨calRef, calInfo, hcal_r, hcal_arch, hcal_anc, hcal_m⟩ := call_slot_props hlive rfl hcal_at
+                      obtain ⟨r0, info0, hr0, harch0, hanc0, hm0⟩ := call_slot_props hlive rfl hargs_eq.1
+                      obtain ⟨r1, info1, hr1, harch1, hanc1, hm1⟩ := call_slot_props hlive rfl hargs_eq.2
+                      have hstep1 : stepRow w.rt env (.previous (.previous (.previous (.previous (.comprehension cr))))) =
+                          .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.ref r0, .ref r1] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+                        simp [stepRow, hhead, doCall, hcal_r, hr0, hr1, Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+                      have hargsOK := invokeArgsOK_p harch hcal_arch hcal_m harch0 harch1 hanc0 hanc1 hm0 hm1
+                      rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with
+                        ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+                      · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+                      · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+              · cases args with
+                | nil => simp at hargs_eq
+                | cons i1 rest =>
+                  cases rest with
+                  | cons _ _ => simp at hargs_eq
+                  | nil =>
+                    simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+                    obtain ⟨calRef, calInfo, hcal_r, hcal_arch, hcal_anc, hcal_m⟩ := call_slot_props hlive rfl hcal_at
+                    obtain ⟨r1, info1, hr1, harch1, hanc1, hm1⟩ := call_slot_props hlive rfl hargs_eq
+                    have hf0_sc : f0.scopedB (cr.scope.enter s0) = true :=
+                      (List.all_eq_true.mp hcr_sc) _ (List.mem_of_getElem? hcal_at)
+                    cases arg0 with
+                    | num t0 =>
+                      cases hsame
+                      have ht0_sc : t0.scoped ⟨ns.length, 0⟩ = true :=
+                        tm_scoped_mono hlive.scopeNum harg_sc
+                      have hf0_ns : f0.scopedB ⟨ns.length + 1, ss.length⟩ = true :=
+                        formula_scopedB_mono (by simp [Depth.enter, Arg.ty]; have hscn : cr.scope.num ≤ ns.length := hlive.scopeNum; omega) hlive.scopeSet hf0_sc
+                      let v := evalTm ns t0
+                      have hstep1 : stepRow w.rt env (.previous (.previous (.previous (.previous (.comprehension cr))))) =
+                          .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.num v, .ref r1] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+                        simp [stepRow, hhead, doCall, evalArgIn, evalTmIn, hlive.numsOk, hcal_r, hr1, v,
+                          Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+                      have hm1' : info1.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                          some (.k ((normFormula 1 0 ns ss f0).openNum v 0).toResolvedProto) := by
+                        simp only [CellMatchesTag, tag, resolveProtoExact] at hm1
+                        rw [hm1, resolveProtoExact_instantiate_num ht0_sc hf0_ns,
+                          resolveProtoExact_value, ← normFormula_openNum]
+                      have hargsOK := invokeArgsOK_allNum harch hcal_arch hcal_m harch1 hanc1 hm1'
+                      rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with
+                        ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+                      · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+                      · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+                    | set idx0 =>
+                      cases hsame
+                      have hidx_lt : idx0 < ss.length := by
+                        simp [Arg.scoped] at harg_sc; have hscs : cr.scope.set ≤ ss.length := hlive.scopeSet; omega
+                      have hlay_len : ss.length = w.rt.layout.sets.length :=
+                        Z2LexicalClosedBookNormState.readSets_length hlive.setsOk
+                      have hidx_lay : idx0 < w.rt.layout.sets.length := by omega
+                      have hslot_get : w.rt.layout.setSlot idx0 = some (w.rt.layout.sets[idx0]'hidx_lay) :=
+                        List.getElem?_eq_getElem hidx_lay
+                      have hset_eval : Z2LexicalProofKernel.evalSet env (.slot (w.rt.layout.sets[idx0]'hidx_lay)) =
+                          .ok (ss[idx0]'hidx_lt) := by
+                        have hms := hlive.setsOk
+                        unfold readSets at hms
+                        have hmapM_get : ∀ {α β ε : Type} {f : α → Except ε β} {xs : List α} {ys : List β},
+                            xs.mapM f = .ok ys → ∀ (i : Nat) (hi : i < xs.length),
+                            ∃ hy : i < ys.length, f (xs[i]'hi) = .ok (ys[i]'hy) := by
+                          intro α β ε f xs
+                          induction xs with
+                          | nil => intro ys _ i hi; cases hi
+                          | cons x xs ih =>
+                            intro ys h i hi
+                            rw [List.mapM_cons] at h
+                            cases hfx : f x with
+                            | error e => simp [hfx, Bind.bind, Except.bind] at h
+                            | ok y =>
+                              cases hfxs : xs.mapM f with
+                              | error e => simp [hfx, hfxs, Bind.bind, Except.bind] at h
+                              | ok ys' =>
+                                simp only [hfx, hfxs, Bind.bind, Except.bind, Pure.pure, Except.pure,
+                                  Except.ok.injEq] at h
+                                subst ys
+                                cases i with
+                                | zero => exact ⟨by simp, hfx⟩
+                                | succ j =>
+                                  obtain ⟨hy, heq⟩ := ih hfxs j (by simp at hi; omega)
+                                  exact ⟨by simp; omega, heq⟩
+                        obtain ⟨_, heq⟩ := hmapM_get hms idx0 hidx_lay
+                        exact heq
+                      let nm := ss[idx0]'hidx_lt
+                      have hstep1 : stepRow w.rt env (.previous (.previous (.previous (.previous (.comprehension cr))))) =
+                          .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.set nm, .ref r1] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+                        simp [stepRow, hhead, doCall, evalArgIn, hslot_get, hset_eval, hcal_r, hr1, nm,
+                          Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+                      have hf0_ns : f0.scopedB ⟨ns.length, ss.length + 1⟩ = true :=
+                        formula_scopedB_mono hlive.scopeNum (by simp [Depth.enter, Arg.ty]; have hscs : cr.scope.set ≤ ss.length := hlive.scopeSet; omega) hf0_sc
+                      have hm1' : info1.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                          some (.k ((normFormula 0 1 ns ss f0).openSet nm 0).toResolvedProto) := by
+                        simp only [CellMatchesTag, tag, resolveProtoExact] at hm1
+                        rw [hm1, resolveProtoExact_instantiate_set (List.getElem?_eq_getElem hidx_lt) hf0_ns,
+                          resolveProtoExact_value, ← normFormula_openSet]
+                      have hnm_val := hlive.setsKnown nm (List.getElem_mem hidx_lt)
+                      have hargsOK := invokeArgsOK_allSet harch hcal_arch hcal_m hnm_val harch1 hanc1 hm1'
+                      rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with
+                        ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+                      · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+                      · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+          | original cr =>
+            simp only [LocalReady, Z2LexicalClosedBookRowReady.IndMixedReady,
+              Z2LexicalClosedBookRowReady.QuantMixedReady,
+              Z2LexicalClosedBookRowReady.LogicalMixedReady,
+              Z2LexicalClosedBookRowReady.CompMixedReady, CoreReady] at hready
+            rcases hready with hpend | ⟨hfr_sc, hhd_r⟩
+            · exact absurd hpend (book_core_not_pending k hrow_mem)
+            · cases hhead : cr.head with
+              | pendingLeaf _ _ => rw [hhead] at hhd_r; cases hhd_r
+              | impossibleNe _ =>
+                rw [hhead] at hhd_r
+                have hbad : rowView (.previous (.previous (.previous (.previous (.original cr))))) = .fixed [] := by
+                  simp [rowView, Z2LexicalClosedBookTyped.rowView, Z2LexicalClosedBookCoverage.frame, view, hhd_r.1]
+                exact absurd hbad hlive.frameNonempty
+              | call callee args =>
+                rw [hhead] at hhd_r
+                rcases hhd_r with ⟨f0, hcal_at, hargs_eq⟩ | ⟨a0, b0, hcal_at, hargs_eq⟩
+                · cases args with
+                  | nil => simp at hargs_eq
+                  | cons i0 rest =>
+                    cases rest with
+                    | cons _ _ => simp at hargs_eq
+                    | nil =>
+                      simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+                      obtain ⟨calRef, calInfo, hcal_r, hcal_arch, hcal_anc, hcal_m⟩ := call_slot_props hlive rfl hcal_at
+                      obtain ⟨r0, info0, hr0, harch0, hanc0, hm0⟩ := call_slot_props hlive rfl hargs_eq
+                      have hstep1 : stepRow w.rt env (.previous (.previous (.previous (.previous (.original cr))))) =
+                          .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.ref r0] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+                        simp [stepRow, hhead, doCall, hcal_r, hr0, Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+                      have hargsOK := invokeArgsOK_k harch hcal_arch hcal_m harch0 hanc0 hm0
+                      rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with
+                        ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+                      · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+                      · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+                · cases args with
+                  | nil => simp at hargs_eq
+                  | cons i0 rest =>
+                    cases rest with
+                    | nil => simp at hargs_eq
+                    | cons i1 rest2 =>
+                      cases rest2 with
+                      | cons _ _ => simp at hargs_eq
+                      | nil =>
+                        simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+                        obtain ⟨calRef, calInfo, hcal_r, hcal_arch, hcal_anc, hcal_m⟩ := call_slot_props hlive rfl hcal_at
+                        obtain ⟨r0, info0, hr0, harch0, hanc0, hm0⟩ := call_slot_props hlive rfl hargs_eq.1
+                        obtain ⟨r1, info1, hr1, harch1, hanc1, hm1⟩ := call_slot_props hlive rfl hargs_eq.2
+                        have hstep1 : stepRow w.rt env (.previous (.previous (.previous (.previous (.original cr))))) =
+                            .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.ref r0, .ref r1] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+                          simp [stepRow, hhead, doCall, hcal_r, hr0, hr1, Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+                        have hargsOK := invokeArgsOK_p harch hcal_arch hcal_m harch0 harch1 hanc0 hanc1 hm0 hm1
+                        rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with
+                          ⟨rt1, res, h1, h2, hsound⟩ | ⟨rt1, w2, h1, h2, hstr, hinv2⟩
+                        · exact .inl ⟨1, rt1, res, .cons h1 .nil, h2, hsound⟩
+                        · exact .inr ⟨2, w2, by omega, .cons h1 (.cons h2 .nil), hinv2, .inl hstr⟩
+              | save target saved caps formal bodyPC afterEdge =>
+                rw [hhead] at hhd_r
+                rcases hhd_r with ⟨hsaved_lt, ht_sc, ⟨refAr, hrefAr, ins, hins, hins_len⟩, hcaps_lt, _⟩
+                obtain ⟨hnoMark, _, hcore_sv⟩ := hshape
+                obtain ⟨hform_eq, hcore_eqN, ⟨restSlots, hafter_head⟩⟩ :=
+                  hcore_sv target saved caps formal bodyPC afterEdge hhead
+                have hafter_ne : afterEdge.slots ≠ [] := by rw [hafter_head]; simp
+                simp only [expectedLinks, Z2LexicalClosedBookCoverage.coreLinks, hhead,
+                  hins, Bind.bind, Option.bind, Pure.pure] at hlinks
+                cases hsel : Z2LexicalClosedBookCoverage.selectPorts cr.frame caps with
+                | none => simp [hsel] at hlinks
+                | some capPorts =>
+                  simp only [hsel] at hlinks
+                  cases hasel : Z2LexicalClosedBookCoverage.selectPorts (target :: cr.frame) afterEdge.slots with
+                  | none => simp [hasel] at hlinks
+                  | some afterPorts =>
+                    simp only [hasel, Option.some.injEq] at hlinks; subst links
+                    obtain ⟨_, br, hbr_at, hbr_m⟩ := hall_links _ List.mem_cons_self
+                    obtain ⟨_, arow, ha_at, ha_m⟩ := hall_links _ (List.mem_cons_of_mem _ List.mem_cons_self)
+                    obtain ⟨hbr_scn, hbr_scs, hbr_v, hbr_gr⟩ := targetMatches_props hbr_m
+                    obtain ⟨ha_scn, ha_scs, ha_v, ha_gr⟩ := targetMatches_props ha_m
+                    obtain ⟨hcap_len, hcap_get⟩ := selectPorts_exact hsel
+                    obtain ⟨haft_len, haft_get⟩ := selectPorts_exact hasel
+                    have hcap_noMark : ∀ t ∈ capPorts.map tag, ∀ op fr bo, t ≠ .marker op fr bo := by
+                      intro t ht op fr bo heq
+                      obtain ⟨pt, hpt_mem, hpt_eq⟩ := List.mem_map.mp ht
+                      obtain ⟨idx, hidx, rfl⟩ := List.mem_iff_getElem.mp hpt_mem
+                      obtain ⟨hlt, hget⟩ := hcap_get idx (by omega)
+                      rw [hget] at hpt_eq
+                      have hnm := hnoMark _ (List.getElem_mem hlt)
+                      cases hpt : cr.frame[caps[idx]'(by omega)]'hlt with
+                      | proof _ | kont _ => rw [hpt] at hpt_eq; simp [tag] at hpt_eq; rw [← hpt_eq] at heq; cases heq
+                      | marker _ _ _ => rw [hpt] at hnm; exact hnm trivial
+                    have hcap_sc : ∀ pt ∈ capPorts, portScoped ⟨ns.length, ss.length⟩ pt = true := by
+                      intro pt hpt
+                      obtain ⟨idx, hidx, rfl⟩ := List.mem_iff_getElem.mp hpt
+                      obtain ⟨hlt, hget⟩ := hcap_get idx (by omega)
+                      rw [hget]
+                      have h1 := (List.all_eq_true.mp hfr_sc) _ (List.getElem_mem hlt)
+                      exact portScoped_mono hlive.scopeNum hlive.scopeSet h1
+                    have hbn_num : formal = some .num → (rowScope br).num ≤ ns.length + 1 := by
+                      intro hfn; rw [hfn] at hbr_scn; simp [Depth.enter] at hbr_scn
+                      have hscn : cr.origin.depth.num ≤ ns.length := hlive.scopeNum; omega
+                    have hbn_notNum : formal ≠ some .num → (rowScope br).num ≤ ns.length := by
+                      intro hfn
+                      cases hf0 : formal with
+                      | none => rw [hf0] at hbr_scn; exact Nat.le_trans hbr_scn hlive.scopeNum
+                      | some s =>
+                        cases s with
+                        | num => exact absurd hf0 hfn
+                        | set => rw [hf0] at hbr_scn; exact Nat.le_trans hbr_scn hlive.scopeNum
+                    have hbs_set : formal = some .set → (rowScope br).set ≤ ss.length + 1 := by
+                      intro hfs; rw [hfs] at hbr_scs; simp [Depth.enter] at hbr_scs
+                      have hscs : cr.origin.depth.set ≤ ss.length := hlive.scopeSet; omega
+                    have hbs_notSet : formal ≠ some .set → (rowScope br).set ≤ ss.length := by
+                      intro hfs
+                      cases hf0 : formal with
+                      | none => rw [hf0] at hbr_scs; exact Nat.le_trans hbr_scs hlive.scopeSet
+                      | some s =>
+                        cases s with
+                        | set => exact absurd hf0 hfs
+                        | num => rw [hf0] at hbr_scs; exact Nat.le_trans hbr_scs hlive.scopeSet
+                    obtain ⟨pNew, hpNew, hcc⟩ := closureContract_of_portSave
+                      hins hform_eq hins_len hbn_num hbn_notNum hbs_set hbs_notSet
+                      (fun _ ⟨op, fr, bo, hm⟩ => absurd rfl (hcap_noMark _ hm op fr bo))
+                      (fun _ => ⟨fun op fr bo hm => absurd rfl (hcap_noMark _ hm op fr bo),
+                        fun ⟨op, fr, bo, hm⟩ => absurd rfl (hcap_noMark _ hm op fr bo)⟩)
+                      (fun _ => hcap_noMark)
+                      hcap_sc
+                    obtain ⟨hneBot, heqN, hneMem⟩ := portSave_proto_props hins hpNew
+                      (fun t1 t2 h12 => by rw [hcore_eqN t1 t2 h12])
+                    obtain ⟨tagOpt, hptag, hproof_tag, _⟩ := portTag_exact hlive.numsOk hlive.setsOk ht_sc
+                      hlive.scopeNum hlive.scopeSet
+                    let tp := resolveProtoExact ns ss pNew
+                    have htp_width : tp.width ≤ bookBound k.rows a := by
+                      rw [resolveProtoExact_width]
+                      have h0_lt : 0 < afterEdge.slots.length := by rw [hafter_head]; simp
+                      have ha0_eq : afterPorts[0]'(by omega) = target := by
+                        obtain ⟨_, hget0⟩ := haft_get 0 h0_lt
+                        simp [hget0, hafter_head]
+                      have hap_cons : ∃ tl, afterPorts = target :: tl := by
+                        cases hap : afterPorts with
+                        | nil => rw [hap] at haft_len; rw [hafter_head] at haft_len; cases haft_len
+                        | cons p0 tl =>
+                          simp only [hap, List.getElem_cons_zero] at ha0_eq
+                          subst p0; exact ⟨tl, rfl⟩
+                      obtain ⟨tl, htl⟩ := hap_cons
+                      exact bookBound_ge_tagWidth (List.mem_of_getElem? ha_at)
+                        (by simpa [view, htl, hpNew] using ha_v) List.mem_cons_self a
+                    let bodyGuard : Option Z2LexicalSignedBook.Test :=
+                      match br with | .arithmetic ar => some ar.guard | .previous _ => none
+                    have htagOpt : (∀ a', tp ≠ .k a') → ∃ t, tagOpt = some t ∧
+                        resolveInterface t = (resProtoInfo tp).res ∧ t.body.scoped t.depth = true := by
+                      intro hneK
+                      cases target with
+                      | marker _ _ _ => simp [properInputs] at hins
+                      | kont f0 =>
+                        simp only [tag, Tag.ordinary.injEq] at hpNew; subst pNew
+                        exact absurd rfl (hneK (resolveProtoExact ns ss (value f0)))
+                      | proof f0 =>
+                        simp only [tag, Tag.ordinary.injEq] at hpNew; subst pNew
+                        obtain ⟨ht_eq, hfm_sc⟩ := hproof_tag f0 rfl
+                        exact ⟨⟨protoToFm (value f0), ns, ss⟩, ht_eq,
+                          resolveInterface_protoToFm_eq_resProtoInfo ns ss (value f0), hfm_sc⟩
+                    obtain ⟨w', hdoSave, hstr, hinv'⟩ := step_doSave_preserves harch hlive rfl
+                      cr.origin.path bodyPC formal refAr caps (capPorts.map tag) tagOpt
+                      afterEdge.pc (some afterEdge.slots) tp pNew saved rfl hsaved_lt
+                      hneBot heqN hneMem htp_width htagOpt
+                      (by simp [hcap_len])
+                      (fun i hi => by
+                        obtain ⟨hlt, hget⟩ := hcap_get i hi
+                        exact ⟨by simp; exact hlt, by simp only [List.getElem_map, hget]⟩)
+                      ⟨br, _, bodyGuard, (List.getElem?_eq_some_iff.mp hbr_at).1, hbr_at, hbr_v, hbr_gr,
+                        (fun ar' har' => by dsimp only [bodyGuard]; rw [har']),
+                        (fun g hg => by
+                          cases hbr0 : br with
+                          | previous _ => dsimp only [bodyGuard] at hg; rw [hbr0] at hg; cases hg
+                          | arithmetic ar' =>
+                            dsimp only [bodyGuard] at hg; rw [hbr0] at hg; cases hg
+                            rw [hbr0] at hbr_at
+                            have hga := book_previous_link_pa_guard k hrow_mem
+                              (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                                Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                                Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                                Z2LexicalClosedBookEmitComp.MixedRow.links, hhead]) hbr_at
+                            rw [hga]; exact ⟨fun _ => rfl, trivial⟩),
+                        hcc⟩
+                      ⟨arow, afterPorts.map tag,
+                        (List.getElem?_eq_some_iff.mp ha_at).1, ha_at, ha_scn, ha_scs,
+                        (fun hmk => by
+                          have hsc_eq := targetMatches_scope_eq_of_marker ha_m ha_v hmk
+                          rw [hsc_eq]; rfl),
+                        ha_v,
+                        (by intro hnil; apply hafter_ne
+                            have := congrArg List.length hnil
+                            simp [haft_len] at this
+                            exact this),
+                        Nat.le_of_eq ha_gr,
+                        (fun ar' har' => by
+                          rw [har'] at ha_at
+                          have hga := book_previous_link_pa_guard k hrow_mem
+                            (by simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                              Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                              Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                              Z2LexicalClosedBookEmitComp.MixedRow.links, hhead]) ha_at
+                          rw [hga]; trivial),
+                        ⟨by simp [haft_len], fun i hi => by
+                          obtain ⟨hlt, hget⟩ := haft_get i hi
+                          cases hs0 : afterEdge.slots[i]'hi with
+                          | zero =>
+                            left; refine ⟨rfl, ?_⟩
+                            simp only [List.getElem_map, hget, hs0, List.getElem_cons_zero, hpNew]
+                          | succ j =>
+                            right
+                            have hj : j < cr.frame.length := by simp [hs0] at hlt; omega
+                            refine ⟨j, by simp; exact hj, rfl, ?_⟩
+                            simp only [List.getElem_map, hget, hs0, List.getElem_cons_succ]⟩⟩
+                    have hstep : step k.rows a w.rt = .ok (.step w'.rt) := by
+                      unfold step
+                      rw [hlive.focusRun]
+                      simp only [hne_boot, Bool.false_eq_true, ↓reduceIte, hlive.rowAt, stepRow, hhead,
+                        hrefAr, hptag, Bind.bind, Except.bind]
+                      exact hdoSave
+                    exact .inr ⟨1, w', Nat.le_refl 1, .cons hstep .nil, hinv', .inl hstr⟩
+
+/-! ### 5. Uniform BM4-Backed Normalization (`normalize_total_book` and `normalize_total`) -/
+
+private theorem steps_append {rows : List MixedRow} {goal : Fm} {s1 s2 s3 : RTState} {m n : Nat}
+    (h1 : Steps rows goal s1 m s2) (h2 : Steps rows goal s2 n s3) :
+    Steps rows goal s1 (m + n) s3 := by
+  induction h1 with
+  | nil => simpa using h2
+  | cons hs _ ih =>
+    rw [Nat.succ_add]
+    exact .cons hs (ih h2)
+
+/-- Convert a `ReachesObserver` witness into an exact `runFuel` execution witness. -/
+theorem runFuel_of_reachesObserver {rows : List MixedRow} {goal : Fm} {s0 : RTState}
+    (h : ReachesObserver rows goal s0) :
+    ∃ n res, runFuel rows goal (n + 1) s0 = .ok (n, res) := by
+  obtain ⟨n, s1, res, hsteps, hobs⟩ := h
+  induction hsteps with
+  | nil =>
+    exact ⟨0, res, by simp [runFuel, hobs, Bind.bind, Except.bind, Pure.pure, Except.pure]⟩
+  | cons hstep _ ih =>
+    rename_i sA sB sC m
+    obtain ⟨n', res', hr⟩ := ih hobs
+    refine ⟨n' + 1, res', ?_⟩
+    unfold runFuel
+    simp only [hstep, Bind.bind, Except.bind, Pure.pure, Except.pure]
+    rw [hr]
+
+private theorem reaches_of_bookInv {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {m : Z2LexicalBM4Shadow.Matrix}
+    (hacc : Acc Strict m) :
+    ∀ (ph : Nat) (w : NormWorld),
+      w.snap.matrix = m →
+      adminPhase k.rows w.rt = ph →
+      BookInv k w →
+      ReachesObserver k.rows a w.rt ∧ ObserverSound a := by
+  induction hacc with
+  | intro m _ ihMat =>
+    intro ph
+    induction ph using Nat.strongRecOn with
+    | ind ph ihPh =>
+      intro w hmat hph hinv
+      rcases step_progress_preserves hinv with
+        ⟨n, s1, res, hsteps, hobs, hsound⟩ | ⟨n, w', _, hsteps, hinv', hdesc⟩
+      · exact ⟨⟨n, s1, res, hsteps, hobs⟩, hsound⟩
+      · have ⟨hreach', hsound⟩ : ReachesObserver k.rows a w'.rt ∧ ObserverSound a := by
+          rcases hdesc with hstrict | ⟨hmatEq, hphLt⟩
+          · rw [hmat] at hstrict
+            exact ihMat w'.snap.matrix hstrict (adminPhase k.rows w'.rt) w' rfl rfl hinv'
+          · rw [hph] at hphLt
+            exact ihPh (adminPhase k.rows w'.rt) hphLt w' (hmatEq.trans hmat) rfl hinv'
+        obtain ⟨n2, s2, res2, hsteps2, hobs2⟩ := hreach'
+        exact ⟨⟨n + n2, s2, res2, steps_append hsteps hsteps2, hobs2⟩, hsound⟩
+
+/-- Uniform BM4-backed normalization AND observer soundness for every accepted closed Z₂ `Book`. -/
+theorem normalize_total_book_sound {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    (k : Book (Z2LexicalClosedBookEntry.ofChecked p a h))
+    (hacc : Acc Strict (initial (bookBound k.rows a)).matrix) :
+    ReachesObserver k.rows a (bootEmpty k.rows) ∧ ObserverSound a := by
+  obtain ⟨w0, hboot, hstrict0, hinv0⟩ := boot_establishes_inv k
+  have hacc0 : Acc Strict w0.snap.matrix := hacc.inv hstrict0
+  obtain ⟨⟨n, s1, res, hsteps, hobs⟩, hsound⟩ :=
+    reaches_of_bookInv hacc0 (adminPhase k.rows w0.rt) w0 rfl rfl hinv0
+  have hstep0 : step k.rows a (bootEmpty k.rows) = .ok (.step w0.rt) := by
+    unfold step
+    simp only [bootEmpty, beq_self_eq_true, ↓reduceIte]
+    exact hboot
+  exact ⟨⟨n + 1, s1, res, .cons hstep0 hsteps, hobs⟩, hsound⟩
+
+/-- Uniform BM4-backed normalization for every accepted closed Z₂ `Book`:
+starting from the actual empty `bootEmpty k.rows` (no preloaded archive or synthetic observer),
+execution terminates at the original pre-First observer with a verified proof payload. -/
+theorem normalize_total_book {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    (k : Book (Z2LexicalClosedBookEntry.ofChecked p a h))
+    (hacc : Acc Strict (initial (bookBound k.rows a)).matrix) :
+    ReachesObserver k.rows a (bootEmpty k.rows) :=
+  (normalize_total_book_sound k hacc).1
+
+/-- Headline uniform normalization theorem for bare Z₂:
+every checked closed bare `Z2Source` proof `p` of `a` compiles (via Phase 1 `compile_total`)
+to an accepted `Book` `k` whose executable Book runtime starting from `bootEmpty k.rows`
+reaches the original pre-First observer in finitely many steps (conditional only on BM4
+well-foundedness `Acc Strict` of the book's initial BM4 matrix). -/
+theorem normalize_total (p : Pf) (a : Fm)
+    (h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩)
+    (hacc : ∀ (k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)),
+      Acc Strict (initial (bookBound k.rows a)).matrix) :
+    ∃ k : Book (Z2LexicalClosedBookEntry.ofChecked p a h),
+      Z2LexicalClosedBookCoveragePA.compile (Z2LexicalClosedBookEntry.ofChecked p a h) = some k ∧
+      ReachesObserver k.rows a (bootEmpty k.rows) ∧
+      ∃ n res, runFuel k.rows a (n + 1) (bootEmpty k.rows) = .ok (n, res) := by
+  obtain ⟨k, hcomp⟩ := Z2LexicalClosedBookCompileTotal.compile_total p a h
+  have hreach := normalize_total_book k (hacc k)
+  exact ⟨k, hcomp, hreach, runFuel_of_reachesObserver hreach⟩
+
+/-- Consistency of full bare second-order arithmetic `Z2Source`, proved directly from
+BM4-backed Book normalization (conditional only on BM4 well-foundedness `Acc Strict`). -/
+theorem z2_consistent_of_bm4_acc (p : Pf)
+    (h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [.bot]⟩)
+    (hacc : ∀ (k : Book (Z2LexicalClosedBookEntry.ofChecked p .bot h)),
+      Acc Strict (initial (bookBound k.rows .bot)).matrix) :
+    False := by
+  obtain ⟨k, _⟩ := Z2LexicalClosedBookCompileTotal.compile_total p .bot h
+  exact (normalize_total_book_sound k (hacc k)).2.1 rfl
+
+/-- Numerical extraction / arithmetical soundness for every closed equation proved in bare `Z2Source`,
+derived directly from BM4-backed Book normalization (conditional only on `Acc Strict`). -/
+theorem z2_closed_eqN_sound_of_bm4_acc (p : Pf) (t1 t2 : Tm)
+    (h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [.eqN t1 t2]⟩)
+    (hacc : ∀ (k : Book (Z2LexicalClosedBookEntry.ofChecked p (.eqN t1 t2) h)),
+      Acc Strict (initial (bookBound k.rows (.eqN t1 t2))).matrix) :
+    evalTm [] t1 = evalTm [] t2 := by
+  obtain ⟨k, _⟩ := Z2LexicalClosedBookCompileTotal.compile_total p (.eqN t1 t2) h
+  exact (normalize_total_book_sound k (hacc k)).2.2 t1 t2 rfl
+
+#print axioms step_progress_preserves
+#print axioms normalize_total_book
+#print axioms normalize_total
+#print axioms z2_consistent_of_bm4_acc
+#print axioms z2_closed_eqN_sound_of_bm4_acc
+
+end Z2LexicalClosedBookNormalize

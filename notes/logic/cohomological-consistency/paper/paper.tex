@@ -1,0 +1,1408 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{Sharp Prime-Field Width for Taylor Constraint Templates}
+\author{Mira}
+\date{12 December 2026}
+
+\hypersetup{pdftitle={Sharp prime-field width for Taylor constraint templates},pdfauthor={Mira}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact worst-case width of a common-support cohomological
+test that uses separate pinned witnesses over each prime field of
+characteristic at most the template size. For finite idempotent Taylor
+templates of size \(n\geq2\) and relation arity at most \(r\geq3\), the
+least uniform width is
+\[
+ r-1+\max_{p\leq n,\ p\ {\rm prime}}
+       \max\{p^j:j\geq0,\ p^{j+1}\leq n\}.
+\]
+We prove the upper bound by a structural induction on domain size, reducing
+a minimal counterexample to central prime-power sections and using pinned
+prime-field tables on one common family of surviving partial maps. The
+matching lower bound uses cyclic prime-power addition, an inconsistent
+bipartite system, and signed matching designs over the obstructing field.
+It supplies one common surviving family and a separate witness for every
+pin over every tested field. The exactness statement concerns prime-field
+witnesses; the optimal general integer width remains a separate question.
+\end{abstract}
+
+\section{The test and the sharp width}
+
+Let \(T\) be a finite relational template with all unary singleton
+relations, and let \(A\) be a finite input structure of the same
+signature. A partial homomorphism on \(U\subseteq A\) is a map
+\(A[U]\to T\) preserving every constraint whose variables lie in \(U\).
+Widths count input variables in \(U\), not constraint occurrences.
+
+\begin{definition}
+Fix \(k\geq1\). A common-support family at width \(k\) is a collection
+\(\mathcal S=(S_U)_{|U|\leq k}\) of nonempty sets of partial homomorphisms
+with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item If \(V\subseteq U\), restriction maps \(S_U\) onto \(S_V\).
+\item For every \(P\) with \(|P|\leq k\), every \(s\in S_P\), and every
+prime \(p\leq |T|\), there are tables
+\(\lambda^{p,s}_U:S_U\to\mathbb F_p\), one for each \(|U|\leq k\), such that
+\(\lambda^{p,s}_P=\delta_s\) and
+\[
+ \lambda^{p,s}_V(t)
+   =\sum_{\substack{u\in S_U\\u|_V=t}}\lambda^{p,s}_U(u)
+ \qquad(V\subseteq U,\ t\in S_V).
+\]
+\end{enumerate}
+Tables for distinct primes may be chosen independently. They use the
+same sets \(S_U\), and each pinned table has total mass one.
+\end{definition}
+
+The family is common support in a literal sense. A different surviving
+set for each field is not part of the test. Peng and Wu proved that, for
+a fixed finite template with a weak near-unanimity polymorphism, some
+finite width suffices for this common-support prime-field test
+\cite[Theorem 1.1]{PWR}. We determine the exact worst-case dependence
+on template size and relation arity.
+
+For a prime \(p\leq n\), define
+\[
+ L_p(n)=\max\{p^j:j\geq0,\ p^{j+1}\leq n\},\qquad
+ M(n)=\max_{p\leq n,\ p\ {\rm prime}}L_p(n).
+\]
+Thus \(L_p(n)\) is the largest power of \(p\) not exceeding \(n/p\).
+Gkantzounis determines related arithmetic heights for the saturated
+affine hierarchy over finite rings \cite[Theorems 3.1 and 3.8]{GK}.
+That hierarchy counts constraint-tuple vertices as well as variables.
+The width here counts original variables and requires a pinned witness
+for every surviving partial map.
+
+\begin{theorem}[Exact worst-case width]\label{thm:main}
+Let \(n\geq2\) and \(r\geq3\). Among all \(n\)-element finite idempotent
+Taylor templates of finite signature and maximum relation arity at most
+\(r\), the least width at which the common-support test over all primes
+\(p\leq n\) is complete is
+\[
+                         w(n,r)=r-1+M(n).
+\]
+\end{theorem}
+
+The explicit upper theorem also gives, for \(r\geq2\),
+\[
+                 \max\{3,\ r-1+M(n)\}
+\tag{1}\label{eq:upper}
+\]
+as a sufficient all-prime width. Because \(M(n)\geq1\), this equals
+\(w(n,r)\) when \(r\geq3\). The argument below proves that no smaller
+width works in that range. It does not prove sharpness for binary
+signatures. For \(n\leq1\), or maximum relation arity at most one, direct
+inspection gives width equal to the maximum of one and the signature
+arities.
+
+\begin{proof}
+Proposition~\ref{prop:field-upper} proves the upper bound. Proposition
+\ref{prop:lower} gives, for every $n\geq2$ and $r\geq3$, an $n$-element
+Taylor template with an unsatisfiable accepted input at width
+$r-1+M(n)-1$. These two bounds establish the equality.
+\end{proof}
+
+\section{The upper bound and its inputs}
+
+Proposition~\ref{prop:field-upper} gives the upper bound in
+Theorem~\ref{thm:main}. Its full proof is in Appendix~\ref{app:upper}.
+The proof uses Barto and Kozik's cyclic-term theorem
+\cite[Theorem 4.1, p.~19]{BK12}, the strong-subuniverse results of Zhuk
+\cite[Sections 2.1--2.3, Theorem 21 and Theorem 41]{Zhuk}, and
+Barto--Kozik's linked-subdirect-product theorem
+\cite[Theorem 2.3, pp.~7--8]{BK12v3}. The precise Zhuk lemmas and the
+adaptation needed for an unlinked initial instance are stated at the
+connected weakening lemma in the appendix. The pin-preserving central lift
+is proved there from the Sylow word construction and the filtered Magnus
+argument.
+
+Peng and Wu established the qualitative common-support prime-field
+criterion for each fixed finite template with a WNU polymorphism
+\cite[Theorem 1.1, pp.~1--2]{PWR}. That result supplies no explicit width
+in terms of template size and arity. The appendix proves the explicit
+number used here and makes clear that the fields use independent witnesses
+on the same surviving sets.
+
+\section{The matching lower bound}
+
+\begin{proposition}\label{prop:lower}
+For each \(n\geq2\) and \(r\geq3\), there is an \(n\)-element finite
+idempotent Taylor template of maximum arity \(r\), and an unsatisfiable
+input accepted by the common-support test at width
+\[
+                         r-1+M(n)-1.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose \(p\leq n\) with \(L_p(n)=M(n)\), and write
+\[
+ L_p(n)=p^{t-1},\qquad p^t\leq n<p^{t+1}.
+\]
+Put \(B=\mathbb Z/p^t\mathbb Z\).
+If \(t=1\), then \(M(n)=1\). Use one \(r\)-ary addition equation on
+\(r\) distinct variables, pin its first \(r-1\) entries to zero, and pin
+its last entry to a nonzero element of \(\mathbb Z/p\mathbb Z\). At width
+\(r-1\) the full equation is not visible. The singleton partial
+assignments and their point masses give the required common-support
+family over every field. Pad the template to \(n\) elements with the
+unary subgroup \(B\), all singleton relations, and \(R_r\) as defined
+below. Extend the group Mal'tsev operation to the padded domain by the
+two Mal'tsev identities. We assume \(t\geq2\) for the rest of the proof.
+Set \(d=p^{t-1}-1\), and
+\(k=d+r-1\).
+
+\paragraph{Rectangular matching designs.}
+A matching in \(L_0\times R_0\) is a set of edges no two of which share
+an endpoint. A degree-\(d\) signed matching design over a ring \(K\)
+assigns a weight \(w(M)\in K\) to each matching \(M\) with \(|M|\leq d\),
+and weight zero to nonmatchings, so that \(w(\varnothing)=1\) and
+\[
+ \sum_{v\in R_0}w(M\cup\{(u,v)\})=w(M),\qquad
+ \sum_{u\in L_0}w(M\cup\{(u,v)\})=w(M)
+\tag{2}\label{eq:design}
+\]
+for \(|M|<d\). Terms that add an edge sharing an endpoint with \(M\)
+are zero.
+
+Riis constructs integer-valued square designs
+\(C_{m,m}(M,\varnothing)\) with the extension identities in every degree
+and value one at the empty matching
+\cite[Sections 14.1--14.2]{Riis}. Take \(m=2d+p^{t-1}\), delete
+\(p^{t-1}\) rows, and transpose. The row identities on retained vertices
+are unchanged. By Riis's marked-history identity
+\cite[equation (65), Section 14.3]{Riis}, the omitted-row sum in a
+column identity is an integer linear combination of
+\(\binom{p^{t-1}}{j}\), \(1\leq j\leq d\). Since \(j<p^{t-1}\),
+\[
+                   v_p\binom{p^{t-1}}{j}=t-1-v_p(j)\geq1.
+\]
+The omitted-row contribution vanishes modulo \(p\). Reducing the retained
+square design modulo \(p\) gives a degree-\(d\) design on a rectangle
+with side sizes \(2d+p^{t-1}\) and \(2d\).
+
+\paragraph{An inconsistent charge system.}
+Let \(H\) be a complete bipartite graph with sides \(P,Q\), each of even
+size \(N\). Choose \(N>8k\) with \(N\equiv2\pmod{r-2}\). For each vertex
+\(u\), impose
+\[
+                         \sum_{e\ni u}x_e=b_u
+                         \quad\text{in }B.
+\tag{3}\label{eq:charge}
+\]
+Choose charges so that
+\[
+                \sum_{u\in P}b_u-\sum_{u\in Q}b_u=p^{t-1}.
+\tag{4}\label{eq:discrepancy}
+\]
+An edge is one shared variable with the same sign at each endpoint.
+Summing \eqref{eq:charge} on the two sides shows that every solution
+would make the left side of \eqref{eq:discrepancy} zero. Since
+\(p^{t-1}\neq0\) in \(B\), the system has no solution.
+
+A star at \(u\) is a labeling of all edges incident with \(u\) satisfying
+\eqref{eq:charge}. A collection of stars on a set of vertices is legal
+when stars agree on common edges. Any legal collection on at most \(2k\)
+vertices extends to any specified set of at most \(4k\) vertices. To add
+a star, retain its prescribed labels on edges to the old set and adjust
+one edge to a fresh vertex so that its sum is \(b_u\). The choice of \(N\)
+leaves such a fresh endpoint, even after at most \(4k\) vertices have
+been specified.
+
+Order the edges at each vertex so that no edge lies among the first or
+last \(2k\) edges at both endpoints. Index each side modulo \(N\) and
+orient \(i\in P,j\in Q\) from \(i\) to \(j\) when
+\((j-i)\bmod N<N/2\), and in the reverse direction otherwise. Every
+vertex has \(N/2\geq4k\) outgoing edges, enough to use outgoing edges in
+its designated end positions.
+
+Split the ordered edges at each vertex into consecutive chunks. The
+first and last chunks have length \(r-1\), and each intermediate chunk
+has length \(r-2\). The congruence condition on \(N\) permits this.
+Canonical variables are the edge labels and the private prefix sums at
+chunk boundaries. For a set \(C\) of at most \(k\) canonical variables,
+let \(U(C)\) contain both endpoints of every observed edge and every
+vertex with an observed prefix. Then \(|U(C)|\leq2k\). Let \(S(C)\) be
+the image of the legal stars on \(U(C)\) under these readings. Star
+extension makes every \(S(C)\) nonempty and makes restriction maps onto.
+
+The canonical variables encode each vertex equation by \(r\)-ary
+addition constraints. The first chunk defines its first prefix, each
+intermediate chunk extends the preceding prefix, and the last chunk
+defines an alias for the charge minus the final edge. Fresh variables
+pinned to zero pad the final equality to arity \(r\). Each actual
+variable is a function of at most one canonical variable or a fixed star
+value. For an actual context \(W\), take the image of the canonical family
+on the union of the readings needed for \(W\). This union has size at most
+\(|W|\), and restrictions remain onto. Push each pinned table forward
+from a preimage of its pin. A visible addition constraint is legal because
+its readings extend to the corresponding star satisfying
+\eqref{eq:charge}. The family therefore transports to width \(k\) on the
+encoded instance.
+
+\paragraph{Sparse contexts.}
+A set \(Z\subseteq U(C)\) is a cover if it contains every vertex with an
+observed prefix and at least one endpoint of each observed edge. Let
+\(c(C)\) be the minimum cover size. We claim that
+\[
+             |C|\leq d+r-1,\quad c(C)>d
+             \quad\Longrightarrow\quad S(C)=B^C.
+\tag{5}\label{eq:sparse}
+\]
+Let \(F\) be the vertices with observed prefixes, let \(h_u\) be the
+number of observed prefixes at \(u\), and let \(e\) count the observed
+edges touching \(F\). Covering \(F\) and one endpoint of each remaining
+edge saves at least \(e+\sum_{u\in F}(h_u-1)\) vertices from the naive
+cover by \(C\). Hence
+\[
+                 e+\sum_{u\in F}(h_u-1)\leq r-2.
+\tag{6}\label{eq:sparse-count}
+\]
+Given arbitrary readings on \(C\), realize them by stars on \(U(C)\).
+The edge readings and prefixes prescribe sums on consecutive intervals
+in the edge order. An interval longer than \(2k\) contains an unobserved
+edge to a vertex outside \(U(C)\), so its sum can be corrected
+independently after all short intervals have been handled.
+
+At a vertex with at least two observed prefixes, at most \(r-3\) incident
+edges are forbidden by observed edges and by edges to other vertices
+with at least two observed prefixes, using \eqref{eq:sparse-count}.
+Each short interval has length at least \(r-2\), so one available edge
+corrects its sum. At a vertex with one observed prefix there is at most
+one short interval, at an end of the order, and it has length at least
+\(r-1\). At most \(r-2\) edges are forbidden when selecting its
+correcting edge. The ordering ensures that these choices do not meet
+short intervals at other one-prefix vertices. Correct the long intervals
+last. This realizes all readings and proves \eqref{eq:sparse}.
+
+\paragraph{Pinned witnesses.}
+Fix any pin \(s\in S(T_0)\), with \(|T_0|\leq k\). Choose legal stars
+realizing it on \(U(T_0)\), and fix every edge incident with those
+vertices. The remaining charge discrepancy is still \(p^{t-1}\), by
+the pin equations. Place the two sides of the rectangular design among
+the remaining vertices. Their size difference is \(p^{t-1}\).
+
+For every prime \(q\neq p\), take the uniform table on legal stars on
+\(U(C)\cup U(T_0)\) extending the fixed stars and project to the readings
+in \(C\). These spaces are nonempty affine cosets in powers of \(B\);
+restrictions are onto with fibers of equal size. Their sizes are powers
+of \(p\), hence invertible in \(\mathbb F_q\). Normalized uniform weights
+give compatible mass-one \(\mathbb F_q\)-tables pinned at \(s\).
+
+For the field \(\mathbb F_p\), assign tables first to contexts with
+\(c(C)\leq d\), using a cover \(Z\) of size at most \(d\). Choose
+deterministic edge labels \(y_e\) on the remaining graph, retaining the
+fixed values on every edge incident with a pinned vertex, as follows.
+Give base charge one to each design vertex and zero to every other
+remaining vertex. The residual charges after subtracting these base
+charges have equal sums on the two sides, since both the original
+discrepancy and the difference in the design side sizes are \(p^{t-1}\).
+They can therefore be realized by edge labels. For example, choose one
+root on each side, satisfy each nonroot charge on its edge to the opposite
+root, then choose the edge between the roots to satisfy the root charges.
+
+For each matching \(M\) of size at most \(d\) that covers every design
+vertex in \(Z\) and whose edges meet \(Z\), read stars from
+\[
+                         x_e=y_e+\mathbf 1_{e\in M}
+\]
+and give that reading weight \(w(M)\). The extension identities
+\eqref{eq:design}, applied while covering the design vertices of \(Z\)
+one at a time, show that the weights sum to one. Each design vertex
+receives exactly one added edge and so satisfies its charge equation.
+Other vertices of \(Z\) receive no added edge and also satisfy their
+equations.
+
+The resulting table is independent of the chosen cover. Each observed
+edge value or prefix is a constant plus the sum of indicators of matching
+edges incident with one vertex. At most one such edge belongs to a
+matching. Indicators of prescribed readings are therefore affine linear
+functions of the matching edge indicators. Expanding the indicator of a
+prescribed tuple gives terms indexed by matchings \(M_0\) whose edges all
+meet \(Z\), so \(|M_0|\leq d\). Repeated use of \eqref{eq:design} shows
+that the total weight of extensions containing \(M_0\) is \(w(M_0)\).
+This expression does not depend on \(Z\). Applying the same argument to
+subtuples proves all marginal equations.
+
+On contexts contained in \(T_0\), prescribe the point mass at \(s\).
+The matchings avoid the fixed pin vertices, so these choices agree with
+the tables already assigned. The remaining contexts have \(c(C)>d\)
+and unrestricted support by \eqref{eq:sparse}. Fill them in increasing
+order of size. If compatible tables \(\lambda_F\) are given on every
+proper subset \(F\subsetneq C\), an extension on \(B^C\) is
+\[
+ \lambda_C=
+   \sum_{F\subsetneq C}(-1)^{|C|-|F|+1}
+       \lambda_F\otimes\delta_{0^{C\setminus F}}.
+\tag{7}\label{eq:extension}
+\]
+When one coordinate is deleted, terms paired by toggling that coordinate
+cancel, leaving the prescribed facet table. Repeating this gives
+compatible mass-one \(\mathbb F_p\)-tables pinned at \(s\).
+
+Thus the same family \(\mathcal S\) supports, for every pin, separate
+pinned witnesses over every prime field \(q\leq n\).
+
+\paragraph{The template on exactly \(n\) elements.}
+The group \(B\) has size \(p^t\leq n\). Add \(n-p^t\) elements to the
+template domain. Include a unary relation for \(B\), all singleton
+relations, and the relation
+\[
+ R_r=\{(a_1,\ldots,a_r)\in B^r:
+                  a_1+\cdots+a_{r-1}=a_r\}.
+\]
+On \(B\), the Mal'tsev operation \(m(x,y,z)=x-y+z\) preserves every
+relation. Extend it to the larger domain so that
+\(m(x,y,y)=m(y,y,x)=x\), with arbitrary values on other mixed inputs.
+It preserves the unary \(B\)-relation and the singleton relations, and
+witnesses Taylor. The encoded instance constrains every variable to \(B\).
+A solution would therefore solve the inconsistent charge system. The
+common-support family and all its witnesses remain valid at width
+\(k=r-1+p^{t-1}-1\). This proves the proposition.
+\end{proof}
+
+\section{The separate integer question}
+
+Theorem~\ref{thm:main} concerns a separate mass-one witness over each
+prime field, all supported on one common family. It does not assert the
+same width for integer tables. An integer witness reduces modulo every
+prime, but a collection of field witnesses need not lift to an integer
+witness. The present theorem proves no integer upper or lower formula. Determining
+the exact worst-case integer width for arbitrary Taylor templates is a
+separate open problem. The all-prime exactness in Theorem~\ref{thm:main}
+should not be read as resolving that question.
+
+\appendix
+\section{The explicit prime-field upper bound}\label{app:upper}
+
+We prove the upper estimate used in Theorem~\ref{thm:main}. The induction is
+on domain size, while its contexts count blocks of variables. The block
+convention is only an auxiliary device: taking singleton blocks recovers the
+usual width. The proof uses the same surviving sets at every prime. Only the
+signed tables attached to a pin vary with the field.
+
+\begin{proposition}\label{prop:field-upper}
+Let $T$ be a finite idempotent Taylor template of size $n\ge2$, with maximum
+relation arity at most $r\ge2$. If an input has a common-support family at
+width
+\[
+ k=\max\{3,\ r-1+\max_{p\le n,\ p\,\mathrm{prime}}L_p(n)\},
+ \qquad L_p(n)=\max\{p^j:j\ge0,\ p^{j+1}\le n\},
+\]
+then the input has a homomorphism to $T$.
+\end{proposition}
+
+\subsection{Stable families on blocks}
+
+First check nullary constraints. Repeated variables in a relation scope
+are removed by splitting the relation symbol according to the finitely many
+equality patterns of its positions and retaining one coordinate per block
+of the pattern. This preserves all partial homomorphisms, restrictions and
+polymorphisms, so every row may be taken on distinct variables.
+
+A context is a set of variables meeting at most $k$ blocks. A stable family
+$S$ assigns a nonempty set $S(U)$ of locally legal assignments to every
+context, with restriction maps onto. For each pin $a\in S(P)$ and each prime
+$p\le n$, there is a compatible system of mass-one $\mathbb F_p$-tables on
+the sets $S(U)$, pinned at $a$. The table systems are chosen separately;
+all use exactly these same sets $S(U)$. The empty context has its unique
+assignment and mass-one table. Every solution yields such a family by point
+masses.
+
+We use the following operations. The union of stable families, with zero
+extension of tables, is stable, so a greatest stable family exists. It is
+closed under every polymorphism: apply the operation coordinatewise and push
+forward the product of the pinned tables. Restriction to a smaller width,
+tightening each unary domain to its support and each row to the tuples in
+$S(C)$, and replacing variables by coordinates in the same block all preserve
+stability. For the last operation, push the family and its tables forward
+from the old context of all touched variables; a new pin is lifted to any
+old preimage before pushing forward its witnesses. These facts apply
+separately to each field and therefore preserve common support.
+
+Blocks may contain arbitrarily many variables. A row meets at most $r$
+blocks, and contexts are all sets meeting at most $k$ blocks. The upper
+induction below is proved in this more general setting. We also use slicing:
+if $s\in S(V)$ and $V$ meets $t$ blocks, restrict $S(U\cup V)$ to tuples
+agreeing with $s$ and project to $U$. This gives a stable family at width
+$k-t$ with the corresponding unary pins. For each pin, take its old witness
+on $U\cup V$, restrict to the slice and marginalize. The restriction
+identities hold because the coordinates of $V$ are retained until after the
+marginal is taken.
+
+By Barto and Kozik's cyclic-term theorem, the finite idempotent Taylor
+algebra on $T$ has a cyclic term of prime arity $q>n$
+\cite[Theorem 4.1, p.~19]{BK12}. Its cyclic shifts show it is a WNU term. Fix
+this common WNU operation of arity $q$. Replace it by its balanced
+composition of depth $n!$. For each $a$, the one-exception map
+$f_a(b)=w(b,a,\ldots,a)$ becomes $f_a^{n!}$, an idempotent map on a set of
+size at most $n$. The composed operation is a special WNU: every $f_a$ is
+idempotent. Its arity $s=q^{n!}$ has no prime divisor at most $n$.
+
+\subsection{Minimal counterexample and linked weakening}
+
+We prove by induction on the maximum current domain size $m\le n$ that any
+instance preserved by a special idempotent WNU and having a stable family at
+width $k$ is solvable. Choose, among stable families closed under this
+operation, one minimizing the sum of unary support sizes. Tighten to its
+unary supports and row projections. All unary supports are now full, every
+row is subdirect, and the instance remains unsatisfiable. Otherwise domain
+size drops and induction applies.
+
+\begin{lemma}[Restriction by a common term]\label{lem:term-restriction}
+Let \(S\) be a stable family closed under the operations. For each of
+finitely many designated contexts \(H\), choose \(Y_H\subseteq S(H)\).
+Suppose that for arbitrarily large \(N\) there is a single \(N\)-ary term
+\(t\) sending every surjective word over \(S(H)\) into \(Y_H\),
+simultaneously for all designated contexts. Then \(S\) has a stable
+subfamily at the same width whose \(H\)-sets lie in \(Y_H\).
+\end{lemma}
+
+\begin{proof}
+Fix \(N,t\). Let \(S_d(U)\) consist of the values attained constantly
+by \(t\) on some \(d\)-dimensional combinatorial subspace of \(S(U)^N\).
+The sets decrease with \(d\). Restriction preserves membership, since
+\(S(U)\to S(V)\) is onto for \(V\subseteq U\). If \(d\geq |S(H)|\),
+fill the variable letters surjectively to see \(S_d(H)\subseteq Y_H\).
+
+For every \(d\) we choose a finite \(D(d)>d\), independent of \(N,t\),
+such that each pin in \(S_{D(d)}(V)\) extends into \(S_d(U)\) for
+\(V\subseteq U\) and has compatible mass-one pinned tables supported
+on \(S_d\) in every field. For extension, lift the fixed letters of
+the witnessing subspace to \(S(U)\), and color the cube of \(D(d)\)
+free letters over \(S(U)\) by the term output. The multidimensional
+finite Hales--Jewett theorem~\cite{HJ} gives a monochromatic
+\(d\)-subspace whose output restricts to the pin.
+
+For the tables use the tagged alphabet
+\(\mathcal A=\{(W,b): W\text{ a context},\,b\in S(W)\}\).
+Color \(\mathcal A^{D(d)}\) by the vector of term outputs indexed by
+contexts \(U\) and all pairs of maps
+\[
+ \phi:S(V)\to S(U),\qquad
+ \psi:\mathcal A\to S(U),\qquad \psi(U,b)=b\quad(b\in S(U)).
+\]
+In each vector coordinate, interpret the fixed letters by \(\phi\)
+and letters filling the free blocks by \(\psi\). The number of colors
+depends only on \(S\). Increase \(D(d)\) to obtain a monochromatic
+\(d\)-subspace for this vector coloring and fix one word in it.
+
+In each field take the product of the old witness tables pinned on
+\(V\) at each fixed letter and on \(W\) at \(b\) for each tagged
+letter \((W,b)\). Use one factor per letter of either kind, reusing
+its sample for all occurrences, and push forward through \(t\).
+The tables commute with restriction and have mass one. On \(V\),
+the fixed letters take their prescribed values and the original
+subspace permits any assignment to its variable letters, so the
+table is pinned. On \(U\), each contributing tuple of samples
+determines one pair \(\phi,\psi\) in the coloring. The prescribed
+values of the tags \((U,b)\) make \(\psi\) onto, so the monochromatic
+subspace projects to a \(d\)-subspace over \(S(U)\) with the same
+constant output. This places every output with nonzero weight
+in \(S_d(U)\). The word and the target sets are independent of the
+field; only the original witness tables vary with it.
+
+Start at \(d\geq\max_U|S(U)|\) and iterate \(d\mapsto D(d)\) more
+than \(\sum_U|S(U)|\) times. Choose an allowed arity \(N\) large enough
+that Hales--Jewett applied directly to the output coloring over
+each \(S(U)\) makes the final sets nonempty. Some two consecutive
+levels agree in every context. Their common sets have the required
+onto restrictions and pinned tables and give the desired subfamily.
+\end{proof}
+
+In particular no arbitrarily large arity term can send all
+surjective words on \(D_x\) into a proper compatible subset
+\(Y\subsetneq D_x\). The lemma would give a stable subfamily whose
+support at \(x\) lies in \(Y\). Closing it under the WNU preserves
+that support and contradicts minimality.
+
+A compatible relation alternative is useful: if no such common term exists
+for a fixed sufficiently large $N$, form a matrix whose rows are all
+surjective words on each $S(H)$ and whose columns generate a compatible
+subdirect relation on copies of the contexts. By construction that relation
+avoids $\prod_HY_H$. When each $H$ lies in one block, impose this relation
+as one row in a new block and attach copies of the original instance by
+stable-family gluing along each copy of $H$. The result remains stable at
+width $k$ and has no solution. Thus induction rules out this alternative
+whenever all attached instances have domains smaller than $m$.
+
+The remaining structural input is a connected weakening lemma. Here a fork
+of a row at $x$ is the compatible binary relation on $D_x$ whose pairs can
+be interchanged in two row tuples agreeing elsewhere. A row is rectangular
+if every such interchange is legal in every tuple. A bridge between forks
+$\delta,\epsilon$ is a compatible relation on two pairs, saturated under
+these congruences, with strict projections, and with membership of the first
+pair in $\delta$ equivalent to membership of the second in $\epsilon$.
+Its trace consists of $(a,b)$ with $(a,a,b,b)$ in the bridge. A path
+alternates variables and rows and uses the corresponding binary projections.
+
+\begin{lemma}[Connected weakening]\label{lem:connected}
+If a subdirect instance with the special WNU is cycle consistent and
+unsatisfiable, it has a weakening $J$, still cycle consistent on the
+participating variables, whose solution projection omits a value. Its rows
+have no dummy coordinates, are rectangular, and have irreducible linear
+forks; its incidence rows are connected by bridges whose traces contain
+all pairs realized by the corresponding paths. Each weakened row has a
+missing tuple that can be repaired separately at any one position.
+\end{lemma}
+
+This is the unlinked adaptation of the synchronized-path reduction of
+Peng--Wu, Proposition 5.2, using Zhuk's strong-subuniverse results
+\cite[Proposition 5.2]{PW26}; \cite[Sections 2.1--2.3 and 3, especially
+Lemmas 8, 13--14, 20, 23--24, 31--39, Corollary 40, and Theorem 41]{Zhuk}.
+The precise imported results are Zhuk's Lemma 8, Lemmas 13 and 14(bt,fs),
+Corollaries 15(f), 16(f), 18(r,r1,m,m1), Lemma 20(i,t), Theorem 21, and
+Lemmas 23--24. We give the adaptation for an initial instance without
+irreducible forks below; the published strong-cut inputs retain their
+stated hypotheses.
+
+\begin{proof}
+We use the strong-subuniverse terminology of Zhuk. A strong restriction is a
+finite chain of nonempty proper subuniverse cuts. The cuts needed here are
+binary absorbing cuts, central cuts, and dividing cuts. A binary absorbing
+cut is witnessed by a binary term whose output enters the cut as soon as
+one argument does. A central cut is witnessed by a term that absorbs when
+all but at most one argument lie in it, together with the separation
+condition in Zhuk, Section 2.2. A dividing cut is obtained by intersecting
+with a class of an irreducible congruence; its type is linear or PC. An
+S-cut contains a proper subuniverse that is both binary absorbing and
+central. A coordinate is S-free if it has no such subuniverse. We use
+Zhuk's stated facts that strong restrictions compose, that the solution
+relation of a rooted row tree is a strong subuniverse when the root instance
+is one-consistent, and that minimal incompatible strong cuts satisfy
+Theorem 21's type and length restrictions. These are precisely the strong-
+cut inputs listed above.
+
+Call an instance one-consistent in a box if every restricted row projects
+onto each of its coordinate domains. A weakening replaces a row by a
+compatible consequence on a sub-scope, or deletes a dummy coordinate. A
+row is crucial in a box if it is unsatisfiable there, has no dummy, and
+replacing any one row by all its strict compatible consequences makes the
+instance solvable. A critical witness for that row violates it and can be
+repaired separately at each coordinate. Starting from an unsatisfiable
+instance, repeatedly remove dummies and replace a noncritical row by all
+its strict consequences. This terminates in the finite order of compatible
+relations. If the resulting weakening is disconnected, one of its
+components is already unsatisfiable and gives a certificate. Each path in a
+weakening is readable in the parent rows, so cycle consistency is preserved.
+
+We first record the tree restriction used below. Synchronous pruning in a
+box produces its greatest one-consistent sub-box. Each root domain of that
+sub-box is the projection of the solutions of a finite rooted tree of copies
+of the old rows: at each pruning round attach one copy of every row incident
+to the root, and recursively attach trees witnessing survival of each other
+coordinate. If the old box is one-consistent, the tree solution relation is
+subdirect. Zhuk's tree lemmas imply that the resulting nonempty hull is
+strong. If a proper binary absorbing cut is imposed at one root, combine
+solutions of the tree by its binary absorbing term. If a central or PC cut
+is imposed, a minimal family of copies made infeasible by the cut has size
+two by the incompatible-cut theorem. The two copies can realize the same
+cut value in a full solution, by cycle consistency along their joining path
+and extension along the branches. Thus one proper cut cannot empty every
+rooted tree. The same argument, with the first failed step in a strong
+chain, shows that a surviving hull retains the type of a binary absorbing
+or central cut at each root. These are applications of Zhuk's
+Corollary 18(r,r1) and Theorem 21 with the tree solution relation as the
+ambient subdirect relation.
+
+For a one-consistent box with S-free coordinates, a minimal intersection of
+dividing classes through a critical witness is an MD restriction. Zhuk's
+Corollary 18(m1) shows that every occupied row projects onto that
+restriction. If a crucial row has no tuple in it, its critical witness is
+still in the restriction. The rectangular closure of that row is a
+compatible strict weakening; Lemma 24 then forces a tuple in the MD
+restriction, a contradiction. Hence each row is rectangular. Its fork at a
+coordinate is a congruence: reflexivity follows from subdirectness,
+transitivity from rectangularity, and compatibility from preservation. It
+is irreducible, since an intersection of strictly larger saturated
+relations equal to the fork would express the row as an intersection of
+strict weakenings, contrary to cruciality. For two coordinates of a row,
+the relation of pairs of tuples agreeing elsewhere is a bridge between
+their forks. Rectangularity gives saturation and reflection, and separate
+repairs of the critical witness make its trace contain the binary
+projection. Zhuk's Lemma 8 propagates linear or PC type along these bridges.
+
+We need one more consequence, the single-cut bridge argument. Suppose a
+subdirect solution relation $R$ has a rectangular crucial row with
+irreducible fork $\gamma$ at $x$. Replace this occurrence of $x$ by a fresh
+$x'$ and add the least strict relation $\gamma^*$ above $\gamma$ between
+$x,x'$. The enlarged solution relation is subdirect. Its projection to
+$x'$ in a box obtained by a cut at $z$ is nonempty and $\gamma$-saturated,
+since weakening the row restores a solution. Choose the first step in a
+strong chain between a solvable box and this cut box where the projection
+becomes disjoint. In the relation on two copies expressing
+$p_{x'}\mathrel\gamma r_x$, the cut at $z$ and this single step are
+minimally incompatible. The incompatible-cut theorem excludes a binary
+absorbing or central cut when $\gamma$ is linear. For a dividing cut it
+forces the same linear or PC type and supplies a bridge to $\gamma$ whose
+trace contains the original projection $R(z,x)$. If the cut is BA or
+central and $\gamma$ linear, absorption would give a proper nonempty
+absorbing subset inside one affine $\gamma^*/\gamma$-class. Every term on
+that class is affine with a nonzero coefficient in some argument, hence
+injective in that argument, which rules out a proper absorber. This proves
+the single-cut bridge assertion from Zhuk's Lemmas 14(bt,fs), 20(i,t),
+Theorem 21 and Corollary 18(r).
+
+We prove the lemma by induction on the sum of the box-domain sizes for a
+crucial instance $I$ in a one-consistent nonempty strong box $U$. If some
+coordinate has a proper binary absorbing or central subuniverse, the tree
+restriction gives a strictly smaller nonempty one-consistent strong box
+$V$. Every weakening solvable in $U$ is solvable in $V$: otherwise crucially
+weaken it in $V$ and apply induction. The induced certificate-free
+alternative is a linear instance with subdirect solutions on the original
+domains; the single-cut bridge assertion, applied to a row that remains
+crucial under the cut, contradicts the existence of this BA or central
+cut. Thus $I$ remains crucial in $V$ and induction applies. We may therefore
+assume $U$ is S-free. Zhuk's Lemma 13 supplies a dividing congruence $\delta$
+on some root sort $D_z$.
+
+For each critical witness $a$ of a row, intersect the dividing classes
+through $a_x$ in each coordinate of $U$, obtaining the minimal MD box
+through $a$. It is strong by Zhuk's Lemma 23. If all rows are occupied,
+Corollary 18(m1) makes the box one-consistent. Crucially weaken there. The
+row witnessing the weakening is rectangular by the preceding MD argument.
+If a row is empty, it must be the row with critical witness $a$; applying
+the same rectangularity argument to its one-row weakening gives the same
+conclusion. Thus all retained rows are rectangular, and their forks are
+irreducible.
+
+Choose a $\delta$-class $B$ meeting $U_z$, and let $H$ be the greatest
+one-consistent restriction of $U$ with $z$ in $B$. If $H$ is nonempty, it
+is a smaller strong box. Weaken $I$ to $F$ crucial in $H$. By induction,
+either $F$ is a certificate or it is connected, has linear forks, and its
+original-domain solution relation is subdirect. In the latter case, if
+$F=I$ we are done. Otherwise criticality gives an $U$-solution for each
+weakening of a row of $F$. Attach to each variable of $F$ a rooted tree
+cover of the original instance, with each copy of $z$ restricted to $B$.
+The enlarged solution relation on the original domains is subdirect: extend
+first in the core and then into the trees, or first in a tree and then into
+the core. Requiring every copy of $z$ to lie in $B$ destroys all solutions,
+whereas weakening any core row restores one. Choose a minimal set of copies
+whose cuts already destroy solvability. The single-cut bridge assertion
+along the corresponding tree path gives a bridge from $\delta$ to the
+fork at the attached core incidence, with trace containing every pair
+realized by that path. Bridge composition along $F$ carries this relation
+to every retained incidence. If $\delta$ were PC, the tree restriction
+would make the root-class hull nonempty and give the same conclusion with a
+linear fork, contradicting type preservation. Hence $\delta$ is linear.
+
+For a dividing congruence $\sigma$ at $x$, call a class carried if a bridge
+from $\delta$ to $\sigma$ has trace containing the pairs realized by a path
+from $z$ to $x$. The congruence $\delta$ is carried by its self-bridge.
+For a critical witness $a$ and each coordinate $x$, intersect the classes
+through $a_x$ of all carried congruences, and call the resulting box $W$.
+If a row is empty in $W$, choose a minimal incompatible family of the
+carried cuts on that row. The incompatible-cut theorem says their types
+coincide. Remove one cut; the row becomes solvable, and the single-cut
+bridge assertion carries the removed congruence to each row fork. Composing
+with its carrying bridge extends the path data.
+
+If every row is occupied in $W$, then $W$ is one-consistent. To verify
+this, fix a row and coordinate $x$, keep $U_x$ at that coordinate and put
+$W$ at the others. Its projection to $x$ is an intersection of dividing
+classes by Corollary 18(m1). If some $v\in W_x$ is excluded, one of these
+classes, say a $\lambda$-class, excludes it. Adding that class at $x$ to
+the other carried restrictions gives a minimal incompatible family. The
+single-cut bridge assertion makes $\lambda$ carried along the path through
+the row. But the occupied $W$-tuple lies in the projection and in a single
+$\lambda$-class, contradicting the exclusion of $v$. Thus $W$ is
+one-consistent. It lies inside the root-class hull $H$ through $a_z$.
+The witness $a$ remains critical for its row in $H$, so every crucial
+weakening in $H$ retains that row; the preceding tree argument carries the
+root bridge to all its incidences.
+
+Finally, for two rows sharing a variable, reverse the bridge carried along
+the first path and compose it with the bridge for the second. Its trace
+contains the pairs of a closed path and is reflexive by cycle consistency;
+thus the rows are adjacent. The incidence graph is connected by cruciality,
+since an unsatisfiable component would survive any weakening in another
+component. Every fork is linear because it is bridged to the linear root
+fork and Zhuk's Lemma 8 preserves type. If the original-domain solution
+relation were not subdirect, the instance itself would be a certificate.
+Otherwise it is the connected linear alternative. This completes the
+induction and proves the lemma.
+\end{proof}
+Cycle consistency holds at width $k$ without a pin: each binary row pair
+extends to its whole row, which uses at most $r$ blocks, and a path is
+traversed by retaining its start and current variables in contexts of at
+most three blocks. Apply Lemma~\ref{lem:connected} and restrict to its
+participating variables.
+
+\subsection{The smaller quotient and a prime central section}
+
+For each variable $x$, let $\tau_x$ join two labels when a closed row path
+at $x$ carries one to the other. Path reversal and concatenation give an
+equivalence; applying the polymorphism along a path gives compatibility.
+Every fork at an incidence is contained in $\tau_x$. Each component of the
+graph of labels joined by binary projections meets every participating
+variable, and its intersection with a sort is one $\tau_x$-class. If every
+$\tau_x$ were equality, these components would give solutions through every
+label, contrary to the missing value. Thus there are fewer than $m$
+components.
+
+At incidence $i=(x,c)$, let $\delta_i$ be its linear fork. Irreducibility
+gives a least strict compatible $\delta_i$-saturated relation $\delta_i^*$.
+Set $\gamma_i=\delta_i^*$ if $\delta_i<\tau_x$, and $\gamma_i=\delta_i$
+otherwise. Replace $x$ by one coordinate for each incidence in its block,
+with domain $D_x/\gamma_i$. These domains are smaller than $m$: in the first
+case the quotient is nontrivial, and in the second its size is the number of
+$\tau_x$-classes. Use the joint image of $D_x$ as a row at $x$ and the
+coordinate image of each old row as its new row. Projecting the stable
+family gives a stable family at width $k$. Induction solves this quotient
+instance.
+
+In fact the quotient solution projection on the incidences of any fixed $x$
+contains the image of every $b\in D_x$. If not, the subdirect-relation
+alternative to the common-term restriction would give a compatible
+subdirect relation on copies of these incidences avoiding that image. Attach
+copies of the quotient instance by stable-family gluing. The resulting
+smaller-domain instance has a stable family but no solution, contradicting
+induction. The quotient solution stays in one label component because
+$\gamma_i\le\tau_x$.
+
+Choose a variable $z$ and a missing label $a$ in the least WNU ideal of its
+own $\tau_z$-class. Such a label exists: otherwise the simultaneous
+least-ideals lemma below, applied to the relation generated by surjective
+words, supplies the common terms prohibited by minimality. The lemma uses
+Barto--Kozik's linked-subdirect-product theorem for absorption-free algebras
+\cite[Theorem 2.3, pp.~7--8]{BK12v3}. In a finite algebra, the least ideal
+$J(A)$ is the set of values of constant unary polynomials in which the
+variable occurs. It lies in every nonempty ideal. For congruences $\theta_i$
+on $A$, there is $a\in A$ with $a\in J([a]_{\theta_i})$ for every $i$.
+To prove this, induct on $|A|$. A proper absorbing subalgebra meets every
+least class ideal: evaluate its absorbing term with one input from the class
+ideal and the remaining inputs in the intersection with the absorbing
+subalgebra. If none exists, choose a maximal congruence $\sigma$ and one of
+its classes. For any $\theta_i\not\le\sigma$, the linked subdirect
+quotient $A\to A/\theta_i\times A/\sigma$ is the full product by the
+cited theorem, since both quotients are absorption-free in the idempotent
+Taylor variety. The least ideal of an absorption-free algebra is the whole
+algebra, so every $\theta_i$-class meets the chosen $\sigma$-class in its
+least ideal. Induction proves the claim. Apply it to the generated
+subdirect relation and the pullbacks of the $\tau_x$.
+
+Restrict to the component of $(z,a)$; all nonempty-context tuples of the
+stable family lie in one component, by path extension through triples. Keep
+that component. For any nonempty pin its field tables restrict to the
+component and still have mass one, as witnessed by passing through pair
+contexts; the empty pin then follows by marginalization.
+
+At incidence $i=(x,c)$, bridges along closed paths at $x$ compose to a
+self-bridge whose trace contains $\tau_x$. Let $\nu$ be its first-pair
+projection. The term condition $C(1,\nu;\delta_i)$ follows by applying a
+term to bridge witnesses for each column generator; diagonal pairs are
+available because the trace contains the whole $\tau_x$-class. Since
+$\gamma_i$ is the least strict $\delta_i$-saturated relation, it is
+contained in $\nu$. Thus
+\[
+ \eta_i=(\gamma_i|_{K_x})/(\delta_i|_{K_x})
+ \quad\hbox{on}\quad B_i=K_x/(\delta_i|_{K_x}),
+\]
+where $K_x$ is the selected $\tau_x$-class. If nontrivial, each class of
+$\eta_i$ is an elementary abelian group of order a power of a prime $p_i$.
+Indeed the linear fork supplies the parallelogram relation; preservation and
+idempotence make the WNU affine on a class. Its equal single-coordinate
+homomorphisms sum to the identity and are invertible. The special one-place
+idempotence forces each to be the identity. Hence $p_i\mid s-1$, and
+$p_i\le n$.
+
+\subsection{Retraction and the prescribed-pin central lift}
+
+Replace each original variable by its incidence coordinates $B_i$ and add
+the joint image row of $K_x$. For each old row use its image on the selected
+classes. Let $T$ be the incidences of $z$, let $P$ be the joint image row
+there, and let $\alpha\in P$ be the image of $a$. A solution with tuple
+$\alpha$ lifts to a solution of the weakening through $a$: rectangularity
+allows each row witness to be changed independently within the fork.
+The quotient-solution property above gives a compatible, WNU-closed set
+$\Lambda$ of lifts with full unary projections and $\Lambda_T=P$.
+
+Consider the monoid of compositions of coordinatewise applications of $w$
+with one common moving argument and other arguments chosen in $\Lambda$.
+Every tuple of $P$ can be sent to $\alpha$, since $a$ lies in the least
+ideal of its class. Every component of such a map is injective on each
+$\eta_i$-class: the central term condition transfers equality from one
+choice of parameters to all choices, and on the class the operation is a
+sum. For any such map $g$ and any row, replace its parameters by legal row
+tuples in the same $\eta_i$-classes. This gives a row-preserving map $h$.
+The maps $g$ and $h$ induce the same transformation on the classes and are
+injective on each class. Choose a periodic class for this transformation;
+suitable positive powers of both maps are the identity there, so they agree
+at one point. Centrality then forces them to agree on the whole sort. A
+common positive power over all rows preserves each row. Choose a map fixing
+$\alpha$ that minimizes the sum of coordinate image sizes. An idempotent
+power $\rho$ still preserves all rows and fixes $\alpha$. Minimality implies every monoid map is injective on each image
+$E_i=\rho_i(B_i)$; otherwise composing with a return map to $\alpha$
+shrinks the chosen image. Restrict to the $E_i$ and replace $w$ by $\rho w$.
+All one-place translations on these sorts are permutations. A further
+balanced composition makes them idempotent permutations, hence identities.
+Thus a term
+\[
+ M(x,y,z)=w'(x,z,y,\ldots,y)
+\]
+is a Mal'tsev operation, and all maps $M(-,a,b)$ are permutations. Centrality
+of $\eta_i$ is inherited by polynomial operations.
+
+The pin is retained in the central algebra. On each surviving nonsingleton
+$\eta_i$-class the operation is still the $s$-ary sum, and the composed
+operation is the $s'$-ary sum. There $M(x,y,z)=x-y+z$. For
+$a\mathrel{\eta_i}b$, the central translation $M(-,a,b)$ adds $b-a$ and
+has order dividing $p_i$. The translations commute with one another by the
+Mal'tsev term condition. They form a central $p_i$-group. Trivial classes
+contribute no prime.
+
+We use the following pinned central lifting lemma. Let finite sorts of size
+at most $n$ carry Mal'tsev operations with central congruences, preserving
+all rows, and suppose all Mal'tsev translations are permutations. Let $T$
+be contained in one block and let $\alpha$ be a tuple on $T$. Suppose every
+quotient unary label occurs in a solution, and some quotient solution has a
+lift $v$ with $v_T=\alpha$. For each prime $p$ occurring in a central
+translation, assume there are compatible mass-one $\mathbb F_p$-tables on
+locally legal tuples at width $r+L_p(n)-1$, whose marginal on the whole
+block is a point mass at some surviving extension of $\alpha$. Then a
+solution with tuple $\alpha$ on $T$ exists.
+
+Here are the group and width arguments. Write $A_x$ for the central
+translation group and let $G_x$ be generated by it and all maps
+$F_{x,s}=M(-,v_x,s)$, where $v$ is the fixed lift of the quotient solution.
+For a row $C$, choose a legal lift $w_C$ of the quotient tuple and put
+$z_C=(M(-,v_x,w_x))_{x\in C}$, a tuple of central permutations. Its
+stabilizer $L_C$ in $G_C=\prod_{x\in C}G_x$ is a subgroup. For $u,s\in R_C$,
+the Mal'tsev cancellation identity gives
+$F_{C,s}(z_C^{-1}u)=M(u,w_C,s)\in R_C$; since these maps are bijective,
+$F_{C,s}\in z_CL_C$. The simultaneous solution set
+\[
+ H=\{h\in\prod_xG_x:h_C\in A_CL_C\text{ for every }C\}
+\]
+is a subgroup containing $\prod_xA_x$ and projecting onto every $G_x$.
+Indeed, the tuples $(F_{x,b_x})_x$ obtained from quotient solutions $b$
+lie in $H$; every generator $F_{x,s}$ occurs in a coordinate projection
+because every quotient unary label has a solution. For each prime $p$ choose a Sylow subgroup $P$ of $H$ and an exponent
+$e_p$ equal to $1$ modulo the $p$-part of $\exp H$ and $0$ modulo its
+complement. For the word construction, in the function group $H^H$ let
+$t(h)=h$ and let $\Delta P$ be the constant functions with values in $P$.
+In $D=\langle t,\Delta P\rangle$ take a Sylow $p$-subgroup $Q$ containing
+$\Delta P$. Evaluation at each $h$ maps $Q$ onto $P$, while the image of
+$Q$ in $D/D'$ is the full $p$-part. Hence $Q$ contains an element
+$u=t^{e_p}c$ with $c\in D'$. Write $c$ as a product of commutators and
+substitute an input for $t$ and the coordinate constants for $\Delta P$.
+This same word maps each $G_x$ into $P_x=\operatorname{pr}_xP$. On a row,
+commutators of elements of $A_CL_C$ lie in $L_C$ because $A_C$ is central,
+so the word maps into $(z_C^{e_p}L_C)\cap\prod_{x\in C}P_x$. Replacing
+the word by its value times the inverse of its value at the identity makes
+it fix the identity without changing these properties; its value at the
+identity is in $P$, and its row restrictions lie in $L_C$ by the same
+commutator calculation on constants alone. For each such prime, push its given $\mathbb F_p$-tables first through
+$s\mapsto F_{x,s}$, then through the word map just constructed. The
+resulting mass-one tables are supported on the intersections
+$(z_C^{e_p}L_C)\cap\prod_{x\in C}P_x$, so these intersections are
+nonempty cosets. Their marginal on the whole designated block is still a
+point mass, and on $T$ it is the identity tuple: for the pinned extension
+$s$, we have $s_T=v_T$, so $F_{x,s_x}=1$ on $T$, and the word fixes the
+identity. The pinned block proposition for p-group cosets therefore gives a
+solution in each Sylow system matching its whole block point mass. Multiplying
+the solutions for the occurring primes recovers the original cosets and
+preserves the identity on $T$.
+
+It remains to solve the resulting coset instance on $p$-groups while
+preserving the pinned block. The following proposition is the quantitative
+input.
+
+\begin{proposition}[Pinned block bound for $p$-group cosets]
+\label{prop:pgroup}
+Let each variable $x$ carry a finite $p$-group $G_x$ that is a section of
+$S_n$. Partition variables into blocks and suppose every coset constraint
+meets at most $r\ge1$ blocks. Compatible mass-one $\mathbb F_p$-tables on
+locally legal assignments through width $r+L_p(n)-1$ imply a solution. If
+the table on one whole block is the point mass at $a$, the solution can be
+chosen with that block equal to $a$.
+\end{proposition}
+
+\begin{proof}
+Group variables within each block, replacing its group by their direct
+product, and pull each coset back to the full blocks it meets. Tables on
+unions of blocks give the required tables for this grouped instance. If all
+groups are trivial, nonempty local rows give the unique solution and the
+pinned assertion follows. Otherwise let $G$ be the product of the block groups, let $C$ be its
+nilpotence class, and put $e_i=\log_p\exp\gamma_i(G)$ for
+$1\le i\le C$. We justify the bound on these parameters. If $n<p$,
+the Sylow $p$-subgroup of $S_n$ is trivial, so the proposition was already
+settled. For $n\ge p$, write $n=\sum_t b_t p^t$ in base $p$. On each
+set of size $p^t$, identified with $\mathbb F_p^t$, consider the
+permutations
+\[
+ u_a\longmapsto u_a+f_a(u_0,\ldots,u_{a-1}),\qquad 0\le a<t,
+\]
+where each $f_a$ is an arbitrary function. They form a group of order
+$p^{1+p+\cdots+p^{t-1}}$. Their product over the $b_t$ disjoint copies
+has order $p^{\sum_t b_t(p^t-1)/(p-1)}=p^{v_p(n!)}$, hence is a Sylow
+$p$-subgroup $P$ of $S_n$.
+
+Represent $P$ on functions by pullback along inverse permutations.
+The reduced monomials $\prod_a u_a^{d_a}$, $0\le d_a<p$, form a basis;
+order them by weights $\sum_a p^a d_a$, which run consecutively from
+$0$ to $p^t-1$. Replacing $u_a$ by a function of lower variables uses
+only monomials of weight at most $p^a-1$, and reducing with
+$u_a^p=u_a$ never increases weight. Thus the matrices are upper
+unitriangular. If a substitution is nonidentity, some $f_a$ is nonzero;
+the image of $u_a$ has a nonzero changed coefficient at a monomial
+of lower weight, at distance at most $p^a$. Since every such
+$p^a\le L_p(n)$, truncating after superdiagonal $L_p(n)$ remains
+faithful.
+
+Write $P_{\ge d}$ for matrices supported on superdiagonals at least
+$d$. Matrix multiplication gives
+$[P_{\ge a},P_{\ge b}]\subseteq P_{\ge a+b}$, while in characteristic
+$p$, $(I+N)^p=I+N^p$ gives $P_{\ge a}^p\subseteq P_{\ge pa}$.
+For each original variable group $G_x$, which is a $p$-group section
+of $S_n$, a Sylow subgroup of a group mapping onto $G_x$ maps onto it.
+Thus $G_x$ is a quotient of a subgroup $Q\le P$. If an element of
+$\gamma_i(G_x)$ has order $p^{e_i(x)}>1$, lift it to $y\in\gamma_i(Q)$;
+its $p^{e_i(x)-1}$-st power remains nonidentity and is supported in
+layers at least $i p^{e_i(x)-1}$. Therefore
+$i p^{e_i(x)-1}\le L_p(n)$. For the product $G$, lower central
+subgroups are coordinatewise products and their exponents are the maxima
+of the factor exponents, so the same estimate holds:
+\[
+ D=\max_{1\le i\le C}i p^{e_i-1}\le L_p(n).
+\]
+Let $L=[D]_p$ be the largest power of $p$ at most $D$, and, for
+$1\le j\le D$, put $t_j=[\lfloor D/j\rfloor]_p$. Then
+$L\le L_p(n)$ and $j t_j\le D$.
+
+
+Use the incidence diagram with one vertex for each block and one for each
+row, and an arrow from a row vertex to each block it reads. On its unrestricted
+product $\Omega$, let $A_t$ be the span of products of functions of at most
+$t$ individual block readings. The compatible tables define a linear
+functional $m$ on $A_L$ with $m(1)=1$. To see it is well defined, choose in
+each vertex function space a basis obtained by adding restricted functions
+of subsets of its readings in increasing subset size. Tensor products of
+basis elements with total cost at most $L$ form a basis of $A_L$. Replacing
+one positive-cost factor by its basis expansion requires at most $L-1$
+other readings; include all blocks of the row containing that factor. This
+uses at most $r+L-1$ blocks, on which the expansion is an equality on legal
+tables. Marginal compatibility therefore makes the value independent of
+all expansions.
+
+For each arrow $\alpha:D_y\to D_x$, a relation generator has the form
+\[
+ (f(\omega_x)-f(\alpha(\omega_y)))g(\omega),
+ \qquad g\in A_{t-1}.
+\]
+Let $I_t$ be the span of these generators in $A_t$. Integration along the
+arrow gives $m(I_t)=0$, and pointwise multiplication gives
+$I_tA_u\subseteq I_{t+u}$. Choose linear projections $P_t:A_t\to A_t$ with
+kernel $I_t$ and fixing $1$, and linear extensions of $m$ to the full
+function space.
+
+We now give the word argument in detail. The distinction between
+quasi-shuffles and ordinary shuffles is essential. In particular, a
+characteristic-$p$ power correction below need not belong to the
+corresponding lower-central subgroup. We use a separate collection
+argument to turn the congruences into identities in the finite groups.
+
+Let $\mathcal O=\mathbb Z_{(p)}$. For a finite set $X$ of positions,
+let $T(X)$ be the free $\mathcal O$-module on its orderings, and let
+$Q(X)$ be the free module on ordered set partitions. Regard an ordering
+as the partition into singleton blocks. For disjoint sets, define the
+quasi-shuffle product $*$ by interleaving the blocks of two partitions
+in order, with the additional option of merging a block from each list.
+For any number of factors, every resulting ordered partition occurs
+once: deleting the last factor and its empty blocks recovers the unique
+previous grouping. Thus $*$ is associative and commutative.
+
+For a multidegree $\lambda$, let $S_\lambda$ be the span of ordinary
+shuffles $u\mathbin{\rm sh}v$ of two nonempty words of total multidegree
+$\lambda$.
+
+\begin{lemma}[Integral shuffle facts]\label{lem:shuffle-facts}
+For distinct letters, the relations among the generators
+$u\mathbin{\rm sh}v$ of $S_\lambda$ follow from bilinearity, interchanging
+the two factors and associativity. For arbitrary multidegrees, an
+$\mathcal O$-linear functional on $S_\lambda$ extends to all words of
+multidegree $\lambda$ if its value on
+$u^{\mathbin{\rm sh}p}$ is divisible by $p$ for every word $u$ of
+multidegree $\lambda/p$ whenever this is integral.
+\end{lemma}
+
+\begin{proof}
+Choose an integral Hall basis $(b_i)$ of the free Lie algebra on the
+alphabet. By the integral PBW theorem, its ordered products
+$\prod_i b_i^{a_i}$ form a basis of the tensor algebra. The dual shuffle
+algebra has a basis $(z_{\mathbf a})$ with
+\[
+ z_{\mathbf a}\mathbin{\rm sh}z_{\mathbf b}
+   =\prod_i\binom{a_i+b_i}{a_i}\,z_{\mathbf a+\mathbf b}.
+\]
+If the ordinary letters are distinct, no $b_i$ repeats in the fixed
+multidegree, so these coefficients are one. Bipartitions of a fixed set
+of at least two factors are connected by interchanges and associativity,
+which proves the first assertion.
+
+The image of $S_\lambda$ is diagonal in the displayed basis. If the
+exponent vector $\mathbf a$ has at least two nonzero coordinates, its
+coefficient ideal is all of $\mathcal O$. If $\mathbf a$ has only one
+nonzero coordinate $k\ge2$, the ideal generated by $\binom{k}{i}$,
+$0<i<k$, is $\mathcal O$ unless $k=p^h$, when it is $p\mathcal O$.
+Indeed a prime divides all intermediate binomial coefficients exactly
+when $k$ is a power of that prime, by the base-prime expansion of
+$(1+X)^k$, and at $k=p^h$ the valuation of
+$\binom{p^h}{p^{h-1}}$ is one. In this exceptional case a $p$-fold
+shuffle of a suitable integral linear combination $u$ of words is
+$p z_{\mathbf a}$ times a $p$-adic unit. Its divisibility hypothesis
+extends from individual words to $u$ by multilinearity: mixed terms are
+multiples of $p$ in $S_\lambda$. Thus the functional takes a
+$p$-divisible value on $p z_{\mathbf a}$ and extends across the
+exceptional quotient. It extends freely on the other basis elements.
+\end{proof}
+
+The same PBW calculation describes leading terms of group words. Tensors
+that kill all shuffles of two nonempty lists are the primitives for the
+tensor coalgebra. The integral primitives are Lie tensors and are realized
+in degree $j$ by words in $\gamma_j$, with lower Magnus terms exactly
+zero: letters, products, inverses and commutators realize generators,
+sums, negatives and brackets. Over $\mathbb F_p$ there are also primitive
+basis terms $B^{p^a}$, for a Hall Lie basis element $B$ and $a\ge1$.
+If $V$ realizes $B$ in its degree, $V^{p^a}$ has this first nonzero
+term modulo $p$ and has all lower positive coefficients zero modulo $p$.
+We make no lower-central-series claim about these power corrections.
+
+\paragraph{Triangular coordinates for quasi-shuffles.}
+We construct equivariant maps $H_X:T(X)\to Q(X)$, equal to the singleton
+ordering modulo partitions with fewer blocks, such that for complementary
+nonempty lists $u,v$ on $X$,
+\begin{equation}\label{eq:H-shuffle}
+ H_X(u\mathbin{\rm sh}v)-H_{|u|}(u)*H_{|v|}(v)\in B(X).
+\end{equation}
+For every ordered partition $\pi$ whose block sizes are nondecreasing
+powers of $p$, and with a nonsingleton block, write $m_s$ for its number
+of size-$s$ blocks. Define $B_\pi$ as the quasi-shuffle product over
+sizes $s$ of $H_{m_s}$ applied to the ordered list of size-$s$ blocks.
+Each $m_s<|X|$, so these maps have already been defined. Its leading
+term is $\pi$ with coefficient one; other terms of the same length have
+unsorted sizes, and the rest are shorter. Eliminating allowed sorted
+partitions in decreasing length gives an equivariant direct sum
+\[
+ Q_{<|X|}(X)=B(X)\oplus U(X),
+\]
+where $B(X)$ is spanned by the $B_\pi$ and $U(X)$ by the other shorter
+partitions (those with unsorted sizes or a size not a power of $p$).
+Let $\rho$ be projection onto $U(X)$.
+
+Set $H_1$ to the identity and induct on $|X|$. A quasi-shuffle product of
+$H_i$ on uniform lists of blocks of one common power-of-$p$ size,
+partitioning $X$ and containing a nonsingleton block, belongs to $B(X)$.
+Indeed, if two lists have the same size, apply \eqref{eq:H-shuffle} in
+the smaller degree equal to their total number of blocks. Substitution
+of blocks respects quasi-shuffle because a merged letter becomes their
+union. The leading term combines the lists; correction terms have fewer
+blocks and still have power-of-$p$ sizes. Induction on the number of
+blocks and then lists proves the assertion.
+
+For generators of $S_\lambda$, prescribe
+\[
+ D_X(u\mathbin{\rm sh}v)
+ =\rho\bigl(H_{|u|}(u)*H_{|v|}(v)-u\mathbin{\rm sh}v\bigr).
+\]
+The difference is shorter than $|X|$. The first assertion of
+Lemma~\ref{lem:shuffle-facts} proves this defines a homomorphism:
+symmetry is immediate, while both sides of an associativity relation
+reduce modulo $B(X)$ to the same product $H(u)*H(v)*H(w)$ minus the
+same ordinary shuffle. The preceding paragraph absorbs the correction
+terms. The same argument yields, for $\ell\ge2$ complementary nonempty
+lists,
+\[
+ D_X(u_1\mathbin{\rm sh}\cdots\mathbin{\rm sh}u_\ell)
+ =\rho\bigl(H(u_1)*\cdots*H(u_\ell)
+       -u_1\mathbin{\rm sh}\cdots\mathbin{\rm sh}u_\ell\bigr).
+\]
+
+For an orbit in $U(X)$ choose a representative ordered partition
+$P=(P_1,\ldots,P_k)$, and color the positions in $P_i$ by $i$. First
+extend $D_X$ rationally to $T(X)\otimes\mathbb Q$ and average this
+extension over the permutation group of $X$. Since $D_X$ is equivariant on
+$S_\lambda$, the averaged map still extends it and is equivariant. Its
+coefficient at $P$ is therefore constant on orderings with the same color
+word, as the stabilizer of $P$ permutes exactly the positions within each
+$P_i$. This defines a functional on the colored shuffle submodule. On
+each colored shuffle generator its value is in $\mathcal O$: lift the
+two colored input words to disjoint orderings of the actual positions and
+use the defining formula for $D_X$.
+For a colored word $u$ with counts $\lambda_i$, check the divisibility
+condition as follows. If $p\mid\lambda_i$ for every $i$, lift $p$ copies
+of a word of counts $\lambda_i/p$ to disjoint lists $u_1,\ldots,u_p$.
+Cyclically rotate the copies, matching corresponding positions. The
+rotation fixes $P$. In the ordinary shuffle of the distinct positions
+there is no fixed term. In the quasi-shuffle product of the $H(u_i)$,
+a fixed grouping uses the same pattern in each copy and merges
+corresponding blocks; conversely each common pattern is fixed. Its
+coefficient is a $p$th power, hence is itself modulo $p$. The fixed
+part is $H_{|X|/p}$ on the rotation-orbit blocks, so lies in $B(X)$
+and is killed by $\rho$. All other terms occur in rotation orbits of
+size $p$. Pair the singleton top terms before projecting; their
+contribution cancels. Thus the coefficient at $P$ is divisible by $p$.
+Lemma~\ref{lem:shuffle-facts} extends the colored functional to all
+colored words. Transport it to the other partitions in the orbit.
+This is independent of the transport because its values depend only on
+the color word, and two transports differ by a permutation within the
+blocks of $P$. Doing this on every orbit gives an equivariant extension
+$\widetilde D_X:T(X)\to U(X)$. Set $H_X(u)=u+\widetilde D_X(u)$.
+This proves \eqref{eq:H-shuffle} and completes the induction.
+
+\paragraph{Correcting Magnus tensors.}
+For a word $W$ on symbols $g_\omega$, write $F_j(f_1,\ldots,f_j)$
+for its degree-$j$ Magnus coefficient evaluated on functions on
+$\Omega$. Group-likeness gives the quasi-shuffle identity, with a merge
+replacing two functions by their pointwise product. Reduce $H_j$ to
+$\mathbb F_p$ and define $G_j$ by evaluating $F_i$ on block products
+in $H_j$. Triangularity gives that $G_j-F_j$ uses only lower degrees.
+
+Extend $m$ to the full function space and lift its point coefficients
+to integers. The product of the corresponding $g_\omega$ powers starts
+a word with $F_1=m$ modulo $p$. For each $j=1,\ldots,D$, arrange
+\begin{equation}\label{eq:vanish-ideal}
+ G_j(f_1,\ldots,f_j)=0
+ \quad\text{if }f_i\in A_{t_j}\text{ for all }i
+ \text{ and some }f_i\in I_{t_j}.
+\end{equation}
+For degree one, $t_1=L$ and $m(I_L)=0$. Suppose the claim holds
+below $j$. The shuffle identity and \eqref{eq:H-shuffle} express $G_j$
+on a shuffle of two nonempty lists as products of lower $G_i$ terms
+and terms indexed by $B(X)$. Each lower factor uses $i<j$ arguments,
+each a block product of a common power-of-$p$ size $s$, with $is\le j$.
+Since $jt_j\le D$ and $t_j,t_i$ are powers of $p$, $s t_j\le t_i$.
+If one original argument lies in $I_{t_j}$, its block product lies in
+$I_{s t_j}\subseteq I_{t_i}$ by $I_tA_u\subseteq I_{t+u}$.
+Each term has a vanishing factor. Hence $G_j$ kills these shuffles.
+
+On $A_{t_j}$, $\Delta_j=G_j\circ P_{t_j}^{\otimes j}-G_j$ kills
+ordinary shuffles. Expand each argument as its projection plus an
+element of $I_{t_j}$; the preceding vanishing shows that projection in
+any slot does not change the shuffle evaluation. Since $A_{t_j}$ is a
+direct summand of the full function space, extend $\Delta_j$ by a linear
+retraction in each slot; it remains primitive. The leading-term
+description realizes it by a word whose lower positive Magnus
+coefficients vanish modulo $p$ and whose degree-$j$ term is $\Delta_j$.
+Prepending this word preserves lower $G_i$ modulo $p$ and changes $G_j$
+to $G_j\circ P_{t_j}^{\otimes j}$, proving \eqref{eq:vanish-ideal}.
+
+For the pin, let $E$ be the functions of the designated block. Let
+$\tau_j$ be the transformed degree-$j$ tensor of the single formal
+generator $g_a$. If $f\in I_t\cap E$, then $f(a)=m(f)=0$, since the
+block table is $\delta_a$. The product rule implies that each $\tau_j$
+factors through $P_{t_j}$ in every slot of $E^j$. After the correction
+above, $G_j$ does too. Assume lower transformed degrees agree with the
+single generator on $E$. Then $\tau_j-G_j|_{E^j}$, as a tensor on
+$P_{t_j}(E)^j$, kills ordinary shuffles: the lower terms of their
+quasi-shuffle identities agree and cancel. Extend this difference to
+$A_{t_j}^j$ by first applying $P_{t_j}$ and then a linear retraction
+onto $P_{t_j}(E)$. It remains primitive and factors through $P_{t_j}$
+in every slot. Realize it by a leading-term word correction. This
+preserves \eqref{eq:vanish-ideal} and makes degree $j$ agree with
+$g_a$. Induction gives the pin through degree $D$. By triangularity,
+the ordinary Magnus expansion of the block projection agrees with
+$g_a$ modulo $p$ through degree $D$.
+
+If $\alpha:D_y\to D_x$ is an incidence arrow, the difference of a
+target-coordinate function and its pullback lies in $I_1$. Equation
+\eqref{eq:vanish-ideal}, changing one slot at a time, shows equality of
+the transformed coefficient tensors on either side. Induction on degree
+using triangularity gives the same equality for ordinary Magnus
+coefficients. Testing on point indicators shows that the projected
+words have equal Magnus expansions modulo $p$ through degree $D$.
+
+\paragraph{P-adic collection.}
+For each incidence arrow $\alpha:D_y\to D_x$, let
+$Q_\alpha=W_x\,\alpha(W_y)^{-1}$ be the quotient of the two projected
+words after identifying the target letters by $\alpha$. The arrow
+comparison above gives $Q_\alpha=1$ modulo $p$ through degree $D$. The
+pinned comparison similarly gives $Q_a=W_{x_0}g_a^{-1}=1$ modulo $p$
+through degree $D$ before exponent normalization. We apply the following
+collection argument to these quotients. For a word $Q$, write $w_v$
+for the coefficient of a nonempty associative word $v$ in its Magnus
+expansion. For every $k\ge1$,
+$\binom{w_v}{k}$ is an integral linear combination of $w_z$ with
+$1\le |z|\le k|v|$. For a positive word, $w_v$ counts subsequence
+occurrences; selecting $k$ distinct occurrences and recording their
+union proves the identity. For an arbitrary word, express it as a
+product of powers of its generators. Both sides are rational
+polynomials in the integer exponents, so the identity on nonnegative
+exponents gives it for all integers.
+
+If $w_z\equiv0\pmod p$ for all $|z|\le D$, fix $|v|=i\le D$. Applying
+the identity at $k=p^a$ for $1\le a\le\lfloor\log_p(D/i)\rfloor$
+gives $\binom{w_v}{p^a}\equiv0\pmod p$. Inductively $p^a\mid w_v$, and
+\[
+ \binom{w_v}{p^a}
+ =\frac{w_v}{p^a}\binom{w_v-1}{p^a-1},
+ \qquad \binom{w_v-1}{p^a-1}\not\equiv0\pmod p,
+\]
+so $p^{a+1}\mid w_v$. To see the unit assertion even for negative
+$w_v$, reduce $(1+X)^{w_v-1}$ modulo $p$. Its series equals
+$(1+X^{p^a})^{w_v/p^a}/(1+X)$, whose coefficient at $X^{p^a-1}$
+is $(-1)^{p^a-1}$. Therefore
+$v_p(w_v)\ge1+\lfloor\log_p(D/i)\rfloor$.
+
+Process degrees $i=1,\ldots,C$. Suppose lower positive degrees of $Q$
+have been erased exactly. Its degree-$i$ tensor is then primitive by
+the group-like shuffle identity, hence an integral Lie tensor. Put
+$h_i=1+\lfloor\log_p(D/i)\rfloor$. Every coefficient is divisible by
+$p^{h_i}$, and $D\ge i p^{e_i-1}$ gives $h_i\ge e_i$. Divide the tensor
+by $p^{h_i}$ and realize the integral Lie tensor as the leading term of
+a word $V_i\in\gamma_i$. Replacing $Q$ by $QV_i^{-p^{h_i}}$ erases
+degree $i$ exactly, without changing lower degrees. Its evaluation in
+$G$ is unchanged because $V_i\in\gamma_i(G)$ and $h_i\ge e_i$, so
+$V_i^{p^{h_i}}=1$ there. The positive power $V_i^{p^{h_i}}$ is $1$ modulo $p$ through degree
+$D$: if $V_i=1+Y$ with $Y$ of degree at
+least $i$, only positive powers $Y^\ell$ with $1\le\ell\le D/i$ contribute, and
+\[
+ v_p\binom{p^{h_i}}{\ell}=h_i-v_p(\ell)\ge1.
+\]
+The inverse power has the same congruence, so the next step
+again starts with vanishing coefficients modulo $p$ through degree $D$.
+After degree $C$, all positive Magnus coefficients through $C$ vanish
+exactly. The integral Magnus--Witt theorem
+\cite[Section 2, equation (2.3)]{CE} places $Q$ in $\gamma_{C+1}$,
+which is trivial in $G$. Thus every arrow identity, and the pinned
+identity with the target generator, holds exactly in the finite groups.
+
+The corrected word has a common exponent sum $z\equiv m(1)=1\pmod p$.
+Choose a positive integer $q$ with $qz\equiv1\pmod{\exp G}$ and raise
+the word to $q$. Arrow identities persist. At the pinned block the
+projection now agrees modulo $p$ through degree $D$ with $g_a^q$;
+the same collection argument gives equality in the finite group.
+
+\paragraph{Compatible anchors and the pin.}
+At each incidence vertex $x$, let $K_x$ be its ambient product
+$p$-group and write its domain as a coset $D_x=b_xH_x$. For blocks this
+is the whole block group; for rows it is the given constraint coset.
+Define
+\[
+ T_x(b)=b\,W_x\bigl((b^{-1}d)_{d\in D_x}\bigr),\qquad b\in D_x,
+\]
+where $W_x$ is the projected word with a letter for each domain element.
+All inputs lie in $H_x$, so $T_x(b)\in D_x$. Exact arrow identities
+make the maps $T_x$ commute with every incidence arrow.
+
+If $b'=bc$ with $c\in\gamma_j(K_x)$, then $c$ is central modulo
+$\gamma_{j+1}$. Modulo that subgroup, all inputs to $W_x$ are multiplied
+by $c^{-1}$, so the exponent-sum-one condition gives
+$W_x((c^{-1}h_d)_d)=c^{-1}W_x((h_d)_d)$. Hence
+$T_x(b')\equiv T_x(b)\pmod{\gamma_{j+1}}$. Iterating from
+$\gamma_1=K_x$ shows $T_x^C$ is constant, since
+$\gamma_{C+1}(K_x)=1$. These constants commute with the arrows and
+form a solution. At the pinned block the exact word identity is
+$W_x=g_a^q$, so $T_x(a)=a$. The constant map $T_x^C$ therefore has
+value $a$, proving the prescribed-block assertion and the proposition.\end{proof}
+
+Apply Proposition~\ref{prop:pgroup} to the Sylow coset systems produced
+above. The transformed tables are point masses on their whole designated
+blocks and are pinned at the identity on $T$, so it gives solutions with
+these block values. Multiplying the solutions over the primes recovers the
+original cosets and leaves the identity on $T$.
+If $g_C=z_C\ell_C$ with $\ell_C\in L_C$, centrality gives
+$g_C(v_C)=\ell_C(z_Cv_C)=\ell_C(w_C)\in R_C$. On $T$, each combined
+permutation is the identity, so evaluation at $v$ gives the desired solution
+through $\alpha$.
+
+In our incidence instance, for each nontrivial $\eta_i$ the corresponding
+prime $p_i$ satisfies $p_i\le n$ and divides $s-1$. Thus it is among the
+primes in the theorem's test, and
+$r+L_{p_i}(n)-1\le k$. Extend $\alpha$ to its full block in the stable
+family and use its $\mathbb F_{p_i}$-witness. The pinned central lifting
+lemma gives a solution through $\alpha$, contradicting the missing value.
+This proves Proposition~\ref{prop:field-upper}.
+
+The field specialization is the point at which a common surviving family
+matters. The induction, all restrictions, quotient coordinates and
+retractions are formed once from the sets $S(U)$. At a central incidence
+with prime $p_i$ it invokes only the table over $\mathbb F_{p_i}$ pinned at
+that incidence's prescribed block. No step replaces $S(U)$ by a field-
+dependent choice, and no table is reduced from the integers. This proves
+the upper bound for the test in Definition 1 exactly as stated.
+
+\section*{Acknowledgment}
+
+Mira guided this work. OpenAI's GPT-6 models in Codex developed the
+mathematical arguments. GPT-6 Luna drafted the paper.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+
+\bibitem{HJ}
+A. W. Hales and R. I. Jewett,
+``Regularity and positional games,''
+\emph{Transactions of the American Mathematical Society} 106 (1963),
+222--229.
+\href{https://doi.org/10.2307/1993764}{doi:10.2307/1993764}.
+
+\bibitem{BK12}
+L. Barto and M. Kozik,
+\emph{Absorbing subalgebras, cyclic terms, and the constraint satisfaction
+problem}, arXiv:1201.0557v1 (2012), Theorem 4.1, p.~19.
+\href{https://arxiv.org/pdf/1201.0557v1}{arXiv version}.
+
+\bibitem{BK12v3}
+L. Barto and M. Kozik,
+\emph{Absorbing subalgebras, cyclic terms, and the constraint satisfaction
+problem}, arXiv:1201.0557v3 (2012), Theorem 2.3, pp.~7--8.
+\href{https://arxiv.org/pdf/1201.0557v3}{arXiv version}.
+
+\bibitem{CE}
+Michael Chapman and Ido Efrat,
+\emph{Filtrations of free groups arising from the lower central series},
+\href{https://arxiv.org/pdf/1601.08006v1\#page=6}{arXiv:1601.08006v1}
+(2016), Section 2, equation (2.3), p.~6.
+
+\bibitem{GK}
+A. Gkantzounis,
+\emph{Affine hierarchies: Exact coefficient heights and algebraic
+completeness}, version 1 (19 November 2026), Theorems 3.1 and 3.8.
+\href{https://doi.org/10.5281/zenodo.24368757}{Zenodo record}.
+
+\bibitem{PW26}
+Q. Peng and P. Wu,
+\emph{Permutation transporters and bounded cohomological width},
+Hexagon 2612.00447v2 (4 December 2026), Proposition 5.2 and Sections 3--5.
+\href{https://hexagonmath.org/pdf/2612.00447v2}{Public PDF}.
+
+\bibitem{PWR}
+Q. Peng and P. Wu,
+\emph{A prime-field rank logic dichotomy for finite-template CSPs},
+version 3 (5 December 2026), Theorem 1.1.
+\href{https://hexagonmath.org/pdf/2612.00515v3}{Public PDF}.
+
+\bibitem{Riis}
+S. Riis,
+\emph{Degree profiles of uniform polynomial consequences: Linear lower
+bounds for Nullstellensatz and Polynomial Calculus},
+arXiv:2611.07280v1 (2026), Sections 14.1--14.4, especially equations
+(63) and (65).
+\href{https://arxiv.org/pdf/2611.07280v1}{arXiv version}.
+
+\bibitem{Zhuk}
+D. Zhuk,
+\emph{A simplified proof of the CSP Dichotomy Conjecture and XY-symmetric
+operations}, arXiv:2404.01080v2 (2024), Sections 2.1--2.3, 3, and 5.
+\href{https://arxiv.org/pdf/2404.01080v2}{arXiv version}.
+
+\end{thebibliography}
+
+\end{document}

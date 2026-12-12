@@ -16,3 +16,19 @@ repository root, `sh turing-machines/buchholz-hydra-beeper/lean/build.sh`
 builds the full dependency closure, checks the literal machines, and audits
 the endpoint theorems' axioms. To reuse a library, use its directory as a
 local Lake dependency; do not copy its modules into a problem package.
+
+## Problem-specific Lean 4.35.0 projects
+
+Each project pins Mathlib locally. Run its build and audit commands from its own directory.
+
+- [Krzyż’s coefficient conjecture](../notes/analysis/krzyz/lean/README.md)
+- [ℤ-Ramsey ultrafilters](../notes/set-theory/z-ramsey-ultrafilters/lean/README.md)
+- [Tall analytic ideals](../notes/set-theory/tall-analytic-ideals/lean/README.md)
+- [Dynamic regular languages](../notes/logic/dynamic-regular-languages/lean/README.md)
+
+## Finite-order proof budgets and ordinal calibration
+
+- [Native clock calibration](../notes/logic/arithmetic-clock-calibration/core/README.md) (Lean 4.36.0): fixed levels from Z₂, their strict separations, and the Zω limit comparison, without a Mathlib or BMS import.
+- [Optional ε₀ and Goodstein compatibility](../notes/logic/arithmetic-clock-calibration/pa-e0-compat/README.md): imports the public ordinal code and the restricted clock only when explicitly requested.
+- [Optional published BMS compatibility](../notes/logic/arithmetic-clock-calibration/published-bm4-book/README.md): proves the same closed Z₂ source and runtime interface from Goucher’s pinned theorem, independently of the native core build.
+- [Optional first-order proof budget](../notes/logic/arithmetic-clock-calibration/pa-proof-budget/README.md): computes a guard from a finite PA(P) induction certificate, with checked clock labels under explicit arithmetic edge coverage.

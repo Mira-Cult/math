@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\cl}{cl}
+\newcommand{\E}{\mathrel{\mathsf E}}
+\newcommand{\low}{\mathsf{low}}
+\newcommand{\midpart}{\mathsf{mid}}
+\newcommand{\full}{\mathsf{full}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\ib}{\iota}
+
+\title{Prescribing the Last Exchange at Branch-Width Three}
+\author{Mira}
+\date{12 December 2026}
+
+\hypersetup{pdftitle={Prescribing the last exchange at branch-width three},pdfauthor={Mira}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every pair of bases of a finite matroid of branch-width at most three admits a serial symmetric-exchange ordering in which any prescribed occurrence is exchanged last. The theorem applies to arbitrary matroids, without a representation hypothesis. Its proof roots a branch decomposition at the prescribed occurrence, reduces a minimal counterexample until every nontrivial displayed cut has connectivity two, and then inducts through the branches. The induction combines local reversals by tracking rank-interaction profiles across the two-dimensional boundary of each cut. Two-marker replacements, projections, and a balanced-join lemma handle the cases in which a direct reversal is unavailable. This proves the two-block case of Gabow's cyclic-window conjecture throughout branch-width three.
+\end{abstract}
+
+\section{Introduction}
+
+A symmetric basis exchange replaces one element of a basis by an element of a second basis and makes the reverse replacement in the second basis, with both resulting sets still bases. A \emph{serial symmetric exchange} performs such replacements one at a time, using every element of the two bases once. The conjecture is historically attributed to Gabow's 1976 decomposition paper \cite{Gabow}. Kotlar and Ziv say that it is posed there implicitly and give equivalent cyclic-window and full serial-exchange formulations \cite[\S 1, Conjectures 1.1--1.2]{KZ}. The cyclic-window formulation is restated as Conjecture 1.14 by Akrami, Liu, Raj, and V\'egh \cite{ALRV}.
+
+For a matroid $M$, a branch decomposition is a subcubic tree whose leaves are indexed by $E(M)$. An edge displaying $X,E-X$ has connectivity $\lambda(X)=r(X)+r(E-X)-r(M)$. We use the convention
+\[
+ \operatorname{bw}(M)=1+\min_{\mathcal T}\max_{e\in E(\mathcal T)}\lambda_e,
+\]
+so branch-width at most three means every displayed cut has connectivity at most two.
+
+We prove the conjecture for matroids of branch-width at most three, with the additional freedom to place any chosen occurrence at the last exchange. The proof is purely matroidal. In particular, it does not require representability over any field.
+
+\begin{samepage}
+\begin{theorem}[Prescribed-last exchange at branch-width three]\label{thm:main}
+Let $M$ be a finite matroid of rank $r$ and branch-width at most three, and let $A,B$ be bases of $M$. Replace each element in $A\cap B$ by two labeled parallel copies, one for each occurrence, to form a matroid $\widetilde M$ with corresponding disjoint bases $\widetilde A,\widetilde B$; if $A\cap B=\varnothing$, take $\widetilde M=M$ and $\widetilde A=A,\widetilde B=B$. For any specified occurrence $h\in\widetilde A\sqcup\widetilde B$, there are orderings
+\[
+ \widetilde A=(a_1,\ldots,a_r),\qquad \widetilde B=(b_1,\ldots,b_r)
+\]
+with $h\in\{a_r,b_r\}$ such that, for every $k=0,\ldots,r$, both
+\[
+ A_k=(\widetilde A-\{a_1,\ldots,a_k\})\cup\{b_1,\ldots,b_k\},\qquad
+ B_k=(\widetilde B-\{b_1,\ldots,b_k\})\cup\{a_1,\ldots,a_k\}
+\]
+are bases of $\widetilde M$.
+\end{theorem}
+\end{samepage}
+
+The parallel-copy convention preserves the branch-width bound. In a branch decomposition, replace the leaf for a shared element by a cherry whose two leaves are the copies. Every old cut has the same connectivity. Each new singleton-leaf cut has connectivity one, and the cut separating the cherry from the rest has connectivity at most one (it has connectivity zero when the original element was a coloop). Deleting elements outside $A\cup B$ also preserves the bound. These reductions let us assume during the proof that the ground set is the disjoint union of the two bases.
+
+The theorem is exactly the two-block cyclic-window assertion. For an index $k$, the two displayed sets $A_k,B_k$ are the windows crossing the two block boundaries with $k$ entries transferred. Conversely, every cyclic window of length $r$ in the concatenation of the two ordered bases is one of these sets. Choosing $h$ last therefore gives an ordering for which a prescribed occurrence belongs to the final exchange. Reversing the order and interchanging the bases also puts a prescribed occurrence first.
+
+Kotlar and Ziv established the pair case of their prescribed-subset conjecture \cite[Theorem 3.3]{KZ}. B\'erczi, M\'atrav\"olgyi, and Schwarcz proved the unrestricted conjecture for regular matroids \cite[Theorem 1.2]{BMSR} and prescribed the last exchange for graphic matroids \cite[Theorem 4.3 and Remark 4.4]{BMSR}. The result here concerns arbitrary matroids of branch-width at most three and allows any prescribed occurrence last.
+
+\section{Reduction to a tight branch decomposition}
+
+For a set $X$ of a matroid $M$, write $r(X)=\rk_M(X)$ and
+\[
+ d(X)=2r(X)-|X|.
+\]
+When the ground set is partitioned into two disjoint bases $A,B$, both $A\cap X$ and $B\cap X$ are independent. Consequently $d(X)\geq 0$. For $Y=E-X$, the connectivity of the cut is
+\[
+ \lambda(X)=r(X)+r(Y)-r(E),
+\]
+and the defects satisfy
+\begin{equation}\label{eq:defect-sum}
+ d(X)+d(Y)=2\lambda(X).
+\end{equation}
+Duality preserves complementary basis pairs and their exchanges. It also preserves branch-width.
+
+\begin{lemma}[Small ranks and defect reductions]\label{lem:reductions}
+Suppose $E=A\sqcup B$ is a disjoint union of bases and $h$ is a prescribed occurrence. A counterexample of minimum ground-set size has rank at least four and satisfies
+\[
+ d(X)\geq 2\qquad (2\leq |X|\leq |E|-2).
+\]
+\end{lemma}
+
+\begin{proof}
+Ranks one and two follow from symmetric basis exchange. In rank three, there are two disjoint symmetric exchanges between $A$ and $B$. Indeed, every element of either basis has a symmetric partner in the other. First choose a symmetric pair not containing $h$, then choose a symmetric pair containing $h$ and disjoint from the first. If $h$ has at least two partners, one avoids the partner used by the first pair. If $h$ has a unique partner, choose the first pair using a different element of the other basis. Exchange the pair not containing $h$ first and the pair containing $h$ last. The state after the first exchange is the complement of the state obtained by the final exchange alone, so both bases persist at the middle state. This gives the full exchange with $h$ last.
+
+Now consider $X$ with $2\leq |X|\leq |E|-2$. If $d(X)=0$, both $A\cap X$ and $B\cap X$ have size $r(X)$ and are bases of $M|X$; their complements are bases of $M/X$. The restriction and contraction have smaller ground sets. Exchange the two restricted bases and the two contracted bases separately, placing the part containing $h$ last. At every state, a basis of $M|X$ joined to a basis of $M/X$ is a basis of $M$. This lifts the two smaller exchanges to a full exchange of $A,B$.
+
+If $d(X)=1$, then $|X|=2s-1$ for $s=r(X)$, so $3\leq |X|\leq 2r-3$. By duality we may put $h$ in $Y=E-X$. Rename the bases if necessary and write
+\[
+ A=P\sqcup R,\qquad B=Q\sqcup U,\qquad |P|=s,\quad |Q|=s-1,
+\]
+where $P,Q\subseteq X$. Choose $p\in P$ such that $Q+p$ is a basis of $M|X$. The smaller minor
+\[
+ N=(M/Q)|(Y+p)
+\]
+has complementary bases $R+p$ and $U$. Take a full exchange in $N$ with $h$ last. Every state $(J+p,K)$ in that exchange lifts to $(P+J,Q+K)$ in $M$; the reversed state lifts with the basis labels interchanged. This follows because $Q+K$ is a basis by contraction and $J$ is a basis of $M/X$.
+
+There is one step in the exchange of $N$ that uses $p$. Write it as
+\[
+ (J+p,K)\longrightarrow(J+u,K-u+p),
+\]
+where $u\in K$. Both $J$ and $K-u$ are bases of $M/X$. In the smaller rank-$s$ minor
+\[
+ L=(M/(K-u))|(X+u),
+\]
+the complementary bases are $P$ and $Q+u$. Exchange these in $L$ with $u$ last. Until the last step, a state $(V,W+u)$ lifts, with the fixed outside parts, to $(V+J,W+K)$ in $M$. The last step has the form
+\[
+ (Q+f,P-f+u)\longrightarrow(Q+u,P),\qquad f\in P,
+\]
+and its lift is exactly the state after the $p$-exchange in $N$. This substitutes an exchange through $X$ for the step using $p$, preserves the order of all elements of $Y$, and keeps $h$ last even when $u=h$. The minors $N,L$ have ranks between two and $r-1$, so minimality applies. Hence defect one cannot occur in a minimal counterexample.
+\end{proof}
+
+Let a branch decomposition be a subcubic tree with leaves indexed by $E$, where each edge displays a cut $X,E-X$. Branch-width at most three means that every displayed cut has $\lambda(X)\leq 2$. In a minimal counterexample, Lemma~\ref{lem:reductions} and \eqref{eq:defect-sum} imply
+\begin{equation}\label{eq:tight-cuts}
+ \lambda(X)=2,\qquad d(X)=d(E-X)=2
+\end{equation}
+whenever both sides of the cut have at least two elements. In particular, each such side has even cardinality. There are no loops or coloops, since every element lies in exactly one of the disjoint bases. There are no parallel pairs or triangles: a dependent pair would have defect zero and a dependent triple would have defect at most one. Equation~\eqref{eq:defect-sum} also shows that every partition into two sets of size at least two has connectivity at least two, so the matroid is 3-connected.
+
+Every leaf has a leaf partner at its adjacent internal vertex. Otherwise the two other components at that vertex would each have at least two leaves and hence even size by \eqref{eq:tight-cuts}, although their total size is odd. Root the decomposition at the pair containing $h$. A branch is a subtree away from that root pair containing at least two leaves. Every branch is either a pair or has two child branches. The prescribed occurrence $h$ lies outside each branch.
+
+\section{Rank interaction across a cut}
+
+For disjoint sets $X,Y$, define their interaction by
+\[
+ \ib(X,Y)=r(X)+r(Y)-r(X\cup Y).
+\]
+It is nonnegative and monotone in each argument. We use the following saturation property.
+
+\begin{lemma}[Saturation]\label{lem:saturation}
+If $X\subseteq X'$ and $\ib(X,Y)=\ib(X',Y)$, then
+\[
+ \ib(X,Z)=\ib(X',Z)\qquad\text{for every }Z\subseteq Y.
+\]
+\end{lemma}
+
+\begin{proof}
+The equality says that the rank increase $r(X')-r(X)$ is unchanged after adjoining $Y$. By submodularity, this rank increase is nonincreasing as elements are adjoined. It must therefore have the same value after adjoining any intermediate subset $Z\subseteq Y$.
+\end{proof}
+
+Fix a displayed cut $T,S=E-T$. By \eqref{eq:tight-cuts},
+\[
+ r(T)+r(S)-r(E)=2.
+\]
+A \emph{full part} in $T$ is a basis of $M|T$; a \emph{low part} is a basis of $M/S$; a \emph{middle part} is an independent set of size $r(T)-1$ spanning together with $S$. Thus its interaction with $S$ is one. More generally, any subset $X\subseteq T$ with $\ib(X,S)=1$ is a \emph{point} of the cut; every middle part is a point. The \emph{profile} of a point $X$ is the function $Z\mapsto\ib(X,Z)$ on subsets $Z\subseteq S$. A basis across the cut has one of the following forms:
+\begin{enumerate}
+\item a full part on one side and a low part on the other; or
+\item middle parts $X\subseteq T$, $Y\subseteq S$ with $\ib(X,Y)=0$.
+\end{enumerate}
+These conditions are necessary and sufficient by the rank formula. For a point $X\subseteq T$, its \emph{blockers} are the points $Y\subseteq S$ with $\ib(X,Y)=1$; saying that $X$ avoids $Y$ means $\ib(X,Y)=0$. For any $Z\subseteq S$, monotonicity gives $\ib(X,Z)\in\{0,1\}$. If $\ib(T,Z)=0$ or $2$, then $\ib(X,Z)=0$ or $1$, respectively; the remaining profile values are precisely its interactions with points of $S$. Thus the blocker set records the profile, with saturation used to compare profiles after replacing a side by a point.
+
+A branch $T$ is \emph{balanced} if the two initial bases have the same number of elements in $T$. Its two parts are then middle. Otherwise one part is full and the other low. The difference in the two part sizes is two, so the smaller part is low and the larger full. The imbalance
+\[
+ \delta(T)=\frac{|A\cap T|-|B\cap T|}{2}
+\]
+belongs to $\{-1,0,1\}$ and adds over the two children of a branch.
+
+\subsection{Replacing one side by two markers}
+
+We will repeatedly use a smaller matroid obtained by replacing a side of a cut with two markers.
+
+\begin{lemma}[Two-marker replacement]\label{lem:markers}
+Suppose $T,S$ is a displayed cut of connectivity two and $S=X\sqcup Y$, where $X,Y$ are points of the cut whose blocker sets are disjoint. There is a matroid on $T\cup\{x,y\}$, with $x,y$ independent markers representing $X,Y$, such that:
+\begin{enumerate}
+\item its branch-width is at most three;
+\item a subset of $T$ extends to a basis with neither marker exactly when it is full, with $x$ exactly when it is middle and avoids $X$, and with both markers exactly when it is low.
+\end{enumerate}
+The construction is symmetric in the two sides of the displayed cut. If instead one point $X\subseteq S$ is fixed, the projection $(M/X)|T$ has as its bases exactly the middle parts of $T$ that avoid $X$.
+\end{lemma}
+
+\begin{proof}
+For $D\subseteq T$ and $J\subseteq\{x,y\}$, let $S_J$ be the union of the parts represented by the markers in $J$, and define
+\begin{equation}\label{eq:marker-rank}
+ r'(D\cup J)=r(D)+|J|-\ib(D,S_J).
+\end{equation}
+For fixed $J$, this is the rank function of contraction by $S_J$, shifted by $|J|$. The marginal rank of $x$ over $D$ is $1-\ib(D,X)$, which is zero or one and decreases as $D$ grows. The marginal rank of $y$ after $x$ is
+\[
+ 1-\bigl(\ib(D,S)-\ib(D,X)\bigr).
+\]
+The bracket is nondecreasing as $D$ grows by submodularity and lies between zero and one, since at $D=T$ it is $\ib(T,S)-\ib(T,X)=1$. Thus this marginal also is zero or one and decreases. The same argument applies to $y$ alone. The only additional submodularity condition, for adding both markers, is
+\[
+ \ib(D,X)+\ib(D,Y)\leq \ib(D,S).
+\]
+A failure would make $D$ a point seeing both $X$ and $Y$, contrary to the disjointness of their blocker sets. Thus \eqref{eq:marker-rank} is an integer polymatroid rank with unit increments, hence a matroid rank function. Since $\ib(T,S)=2$, the new matroid has rank $r(T)$.
+
+The basis tests follow directly from \eqref{eq:marker-rank}. With one marker, a basis must have size $r(T)-1$ and interaction zero with the represented point. With both markers, it must have size $r(T)-2$ and interaction zero with $S$, which is exactly the low condition. The no-marker case is the restriction basis test.
+
+Replace the subtree for $S$ in the branch decomposition by the cherry $x,y$. Every surviving cut has the same connectivity as the corresponding original cut, since for $D\subseteq T$ and $F\subseteq T$ on opposite sides,
+\[
+ \ib'(D,F+J)=\ib(D,F+S_J).
+\]
+The new cut separating the two markers has connectivity two; the cuts separating one marker have connectivity one. Thus the width bound is preserved. Finally, contracting $X$ and restricting to $T$ gives rank $r(T)-1$ on $T$; its bases are precisely the middle sets with zero interaction with $X$.
+\end{proof}
+
+At a vertex with three branch sides $S,D,W$, each pair has interaction one by \eqref{eq:tight-cuts}; put $T=D\cup W$. A point on one side is \emph{ordinary at the junction} if it avoids both other whole sides. Write
+\[
+ d_D(Z)=\ib(D,Z),\qquad d_W(Z)=\ib(W,Z)\qquad(Z\subseteq S).
+\]
+We record the rank rules used to combine local orders.
+
+\begin{lemma}[Junction rules]\label{lem:junction}
+At such a junction:
+\begin{enumerate}
+\item A low part in $D$ together with a full part in $W$ forms a middle part of $T$ with profile $d_W$. A middle part in $D$ together with a low part in $W$ is low in $T$ when the middle part avoids $S$; with a full part in $W$ it is full in $T$ when the middle part avoids $W$. The symmetric statements hold after interchanging $D,W$.
+\item If $X$ is an ordinary point in $D$ and $Y$ is a middle part in $W$, then $X+Y$ is a point in $T$, and is middle when $X$ is middle. With $X$ fixed, disjoint blocker sets for two choices of $Y$ remain disjoint after adding $X$.
+\item If $X,Y$ are ordinary points in $D,W$, respectively, every point of $S$ seeing $X+Y$ is ordinary.
+\item If a point $Z$ of $S$ sees $D$, every point of $T$ seen by $Z$ has profile $d_D$ or $d_W$. If a point of $S$ sees both $D$ and $W$, then the interactions of $S,D$ with subsets of $W$ agree, and those of $S,W$ with subsets of $D$ agree.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The first assertion follows by comparing sizes and ranks modulo the neighboring sides. For the second, $\ib(X,Y)=0$ and the rank identity
+\begin{equation}\label{eq:rank-identity}
+ \ib(X+Y,S)=\ib(X,S)+\ib(Y,X+S)-\ib(Y,X)
+\end{equation}
+show that the interaction is at most one. Also
+\[
+ \ib(X+W,S)=\ib(W,S)+\ib(X,W+S)-\ib(X,W)=2.
+\]
+Replacing $W$ by the middle part $Y$ lowers the rank by one, so the interaction is at least one. A common blocker $Z$ for $X+Y$ and $X+Y'$ would make $X+Z$ a point opposite $W$ seen by both $Y,Y'$, which proves preservation of blocker disjointness.
+
+For the third assertion, suppose $Z\subseteq S$ sees $D$. Then
+\[
+ \ib(D+Z,W)=\ib(D,W)+\ib(Z,D+W)-\ib(Z,D)=1.
+\]
+Saturation gives $\ib(Y,D+Z)=\ib(Y,D)=0$, and $\ib(X,Z)=0$. Thus $Z$ does not see $X+Y$. The case where $Z$ sees $W$ is symmetric.
+
+For the fourth assertion, write a point $X\subseteq T$ as $X_D+X_W$. If either part sees $S$, saturation gives one of the profiles $d_D,d_W$. Otherwise, if $Z$ sees $X$, then $X_W$ sees $X_D+Z$. The displayed identity and saturation imply $\ib(X_W,D)=1$, then $\ib(D+X_W,S)=1$, so the profile of $X$ is $d_D$; interchanging $D,W$ gives the other case. If $Z$ sees both $D,W$, then $\ib(W,D+Z)=1$ and saturation makes $S,D$ agree on subsets of $W$. The other equality follows symmetrically.
+\end{proof}
+
+\section{Local orders and the balanced-join lemma}
+
+A \emph{local swap} in a branch exchanges one label from each of its two current parts. A \emph{transfer} exchanges a label of the branch with a label in its exterior. Every label is used once. A transfer in a branch is always paired with the opposite transfer in the exterior order; the cut criterion above then verifies that the two global sets remain bases.
+
+For a balanced branch, a \emph{transfer order} starts by transferring a label from the first part to the second, performs local swaps, and ends by transferring a label of the original second part back. Between the two transfers the first part is low and the second full. Reversing the local order gives the opposite orientation.
+
+We also use a \emph{division} of a balanced-branch reversal. It is a local reversal split at a state where both parts are middle. The prefix, if nonempty, starts with a transfer from the second part to the first and ends with a transfer back. The suffix, if nonempty, has the reverse orientation. Between the two transfers of either piece, the part gaining a label is full and the other low. Either piece may be empty. The parts at the division are a pair of points. Several divisions may come from different local orders. We say their blockers are disjoint in each coordinate if the blocker sets of their first parts are pairwise disjoint and the same holds for their second parts.
+
+For an unbalanced branch write $K,L$ for its low and full parts. An \emph{end-transfer order} has two consecutive transfers from $L$ to the $K$ side at its end; either order of these two final transfers is allowed. Before them the parts are low and full, between them both parts are middle, and after them they are full and low. A \emph{start-transfer order avoiding $(X,Y)$} begins with one transfer from $L$ to the $K$ side and has a second such transfer at its end. Between the two transfers the parts are middle, with the $K$-side part avoiding $X$ and the $L$-side part avoiding $Y$.
+
+\begin{lemma}[Balanced join]\label{lem:balanced-join}
+Let $T=D\cup W$ be a balanced branch whose two children $D,W$ are balanced and each admit a transfer order. Then $T$ admits a transfer order. The two initial parts of $T$ have different profiles on its exterior.
+\end{lemma}
+
+\begin{proof}
+Write $S=E-T$, and let $P,Q$ be the initial parts in $T$, with $P_D,P_W$ and $Q_D,Q_W$ their child parts. The pairwise interactions of $S,D,W$ are one. For $Z\subseteq S$ put $d_D(Z)=\ib(D,Z)$ and $d_W(Z)=\ib(W,Z)$. Saturation and the rank identity show that if a child part of $P$ sees $S$, then the profile of $P$ is $d_D$ or $d_W$; the same holds if it sees the other child. These statements also hold for $Q$.
+
+First suppose $I,J$ are exterior middle parts each compatible with
+both $P,Q$. Opposite child transfers give a direct reversal when
+$d_D(I)=d_W(J)=0$ or $d_W(I)=d_D(J)=0$: in the intermediate state
+each full child must avoid the exterior part on its side.
+If neither assignment works, the two signatures $(d_D,d_W)(I)$ and
+$(d_D,d_W)(J)$ either share a $1$ in one coordinate or are
+$(1,1),(0,0)$ in some order.
+
+In the shared-$1$ case, assume $d_W(I)=d_W(J)=1$ by symmetry.
+Neither $P_D$ nor $Q_D$ sees $W$: otherwise the rank identity gives
+interaction one between its union with $W$ and $S$, and saturation
+makes its parent profile $d_W$, contrary to compatibility with $I$.
+Neither $P_W$ nor $Q_W$ sees $S$, for the same profile reason. Now
+\[
+ \ib(D,W+I)=\ib(D,W)+\ib(T,I)-\ib(W,I)=1=\ib(D,W),
+\]
+and likewise with $J$. Reverse $P_D,Q_D$ after contracting $W$.
+Each intermediate part avoids $W$ and hence, by saturation, avoids
+$W+I$ and $W+J$. With the $W$ parts fixed, the basis tests stay valid.
+Then reverse $P_W,Q_W$ after contracting $S$. Each intermediate
+$W$ part avoids $S$, and the fixed $D$ parts avoid its union with either
+exterior part by the same saturation equality. Thus both reversals lift.
+The only signature pair not covered by these direct reversals is
+$(1,1),(0,0)$.
+
+We next construct a transfer order in $T$. If the profiles of $P,Q$ are both $d_D$ (or both $d_W$), exchange the exterior after contracting that child and insert the direct reversal at the initial state. The exceptional signature pair cannot occur there, since its $(1,1)$ part would block the shared profile. Otherwise, to begin a transfer in child $D$, holding $W$ fixed requires
+\[
+ \ib(P_W,S)=0,\qquad \ib(Q_W,D)=0.
+\]
+The first condition gives the low test on the side with a low part in $D$; the second gives the full test on the other side. For the ending transfer interchange $P_W,Q_W$. At least one child can be held at the beginning: the two parts $P_D,P_W$ cannot both see $S$, since $P$ is middle, and the two parts $Q_D,Q_W$ cannot both see the opposite child, since that would make $Q_D,Q_W$ interact. The same argument applies at the end. If different children can be held at the two ends, perform their transfer orders in succession and pair the final transfer of the first with the initial transfer of the second. If the same child $W$ is the only possible held child at both ends, the other child $D$ fails both holding tests. The two failures either give the same parent profile $d_D$ or $d_W$ on both sides, or one of $P_D,Q_D$ sees both $S$ and $W$. In the first two cases the profiles of $P,Q$ agree, a case already handled. In the last case, the rank identity and saturation give, for every $Y\subseteq W$,
+\[
+ \ib(Y,S)=\ib(Y,P_D)=\ib(Y,D).
+\]
+Reverse $W$ after contracting $S$ during the transfer interval in $D$. The holding tests now hold throughout. This completes the transfer construction.
+
+It remains to prove that the profiles of $P,Q$ differ. Suppose they agree. In $(M/P)|S$, the exterior has a full exchange with $h$ last by minimality; every state consists of middle parts compatible with both $P,Q$. If a direct reversal is possible at any state before the final step, insert it there. If none is possible, then at every state one exterior part has values $(1,1)$ under $(d_D,d_W)$ and the other has $(0,0)$. The final state reverses the initial exterior parts, so some swap changes both values. At that swap, adjoining the incoming label makes the corresponding exterior part full: if it did not, its span and both interactions would remain unchanged. Removing the outgoing label leaves a low part, since a positive interaction with $T$ would, by saturation with the consecutive middle parts, force the same pair of values before and after the swap. Split the swap into two transfers and use the transfer order just constructed to reverse $P,Q$ between them. If the swap uses $h$, choose the orientation that leaves $h$ for the later transfer. The resulting global order contradicts minimality. Thus the profiles of $P,Q$ are distinct.
+\end{proof}
+
+\section{Induction on branches}
+
+We work in a smallest counterexample and prove the following two assertions up the pair-rooted tree. All smaller matroids used below are covered by minimality; a marker replacement is used only when it replaces at least four elements by two.
+
+\begin{enumerate}
+\item Every balanced branch has a transfer order. For either naming of its two parts, it has three divisions with blockers disjoint in each coordinate; a balanced pair has two such divisions.
+\item Every unbalanced branch has an end-transfer order. If its exterior has at least four labels, then for any two choices $(X,Y)$ that partition its exterior into points and whose blocker sets are disjoint in each coordinate, at least one choice has a start-transfer order avoiding that pair. When the branch is a pair, three choices suffice in place of two.
+\end{enumerate}
+
+All inductions are on proper child branches. The two-element cuts at the root pairing are harmless, since they have connectivity at most two.
+
+\subsection{Elementary branches}
+
+A balanced pair has its transfer order with no internal swaps. Its two divisions are obtained by taking an empty prefix or an empty suffix. No point opposite the pair sees both labels. In a balanced four-element branch, all singletons are low and all triples are full, since there are no triangles. One internal swap gives a transfer order. The empty prefix and the two choices that exchange a fixed first-part label with either second-part label give three divisions. In each coordinate, any two resulting parts share one label and hence have disjoint blocker sets: a common blocker would make the two added labels dependent with the shared label, contradicting that the corresponding triple is full.
+
+In an unbalanced pair, transfer the two labels in either order. A prescribed choice fails only when both exterior points block the same one of the two labels, so at most two choices with disjoint blocker sets fail. In an unbalanced four-element branch, choose the first transferred label $w$ from the full part $L$. The three possibilities for $K+w$ have pairwise disjoint blocker sets, and so do the three possibilities for $L-w$. At most one choice is ruled out by each prescribed point, so one of the three labels works. Make the second transfer immediately and complete the last local swap. An end-transfer order is obtained by placing this local swap first and the two transfers at the end. These constructions establish both assertions in the elementary cases.
+
+\subsection{Unbalanced parent branches}
+\label{sec:unbalanced}
+
+Let $T=W\cup D$ be an unbalanced branch of size at least six, with $W$ unbalanced and $D$ balanced. Write $K=K_W+P$ and $L=L_W+Q$ for its low and full parts, and let $S$ be its exterior.
+
+\paragraph{Two final transfers.}
+First suppose no point of $W$ sees both $D$ and $S$. Replace the exterior $D\cup S$ of $W$ by two markers for these points and exchange $K_W$ with the two markers against $L_W$, prescribing the marker for $S$ last. This is a smaller matroid because $|D\cup S|\geq4$. Perform the local swaps before the first marker moves with $D$ fixed. Pair the transfer for the marker representing $D$ with the first transfer of a transfer order in $D$. While the remaining swaps occur, $D$ is low on the $K$ side and full on the $L$ side, and the middle parts in $W$ avoid $S,D$ on their respective sides. The cut tests therefore keep the two parts of $T$ low and full. At the end there are two transfers, one using the partner $w\in L_W$ of the marker for $S$ and one using the final transfer $z$ in $D$. At that point $K+w+z$ is full and $L-w-z$ is low. Either transfer can be first: for a low set $R$ with $R+w+z$ full, the parts $R+w,R+z$ are middle and have disjoint blocker sets, since a common blocker would make $R+w+z$ interact by at least two with a point that raises its rank by only one. Apply this to both $K$ and $L-w-z$. This also gives the required disjointness in each coordinate.
+
+If some point of $W$ sees both $D,S$, the junction rules make the profiles of $W,S$ agree on $D$. The initial parts $P,Q$ avoid $S,W$ respectively and are ordinary. Reverse them in the projection of $D$ by $W$. During this reversal both parts avoid $W$ and hence $S$, so $T$ remains low and full. Now use the end-transfer order in $W$ with $D$ fixed. Every middle part of $W$ combines with the ordinary part of $D$ to give a middle part of $T$. This proves the end-transfer assertion in the second case as well.
+
+\paragraph{A first transfer with prescribed avoidance.}
+Fix one of the required choices $X,Y$ of points partitioning $S$. If their blocker sets are disjoint, replace $S$ by two markers and exchange $K+x+y$ with $L$, prescribing $y$ first. Removing the markers gives a start-transfer order, with the $K$-side middle part avoiding $X$ and the $L$-side middle part avoiding $Y$. If $X,Y$ have the same profile, it is enough to find an active $w\in L$ for which $K+w,L-w$ are middle and both avoid $X$. Transfer $w$ first and then exchange in $(M/X)|T$, prescribing $w$ last. If that last step would exchange $w$ with $z$, transfer $z$ instead. This yields the required order.
+
+Suppose the preceding two tests fail for each of two choices. If a choice is ordinary at the junction, meaning both of its points avoid $D,W$, use the divisions in $D$. For each division with middle parts $P',Q'$, prescribe on the exterior of $W$ the points $X+P'$ and $Y+Q'$. The junction rules preserve blocker disjointness. Use two choices if $W$ has at least four labels and three if $W$ is a pair; in the latter case $D$ has at least four labels. An inductive start-transfer order in $W$ now supplies the parent order. A nonempty prefix of the division in $D$ begins with the first transfer in $T$ and ends by pairing its final transfer with the first transfer in $W$. For an empty prefix, the first transfer in $W$ serves directly. During the interval between the transfers in $W$, its prescribed avoidance tests give exactly the tests on $T$; the middle parts combine with $P',Q'$ and the ordinary bases represented by $X,Y$. For the suffix, pair its initial transfer with the second transfer in $W$ and its final transfer with the second transfer in $T$. If the suffix is empty, the second transfer in $W$ serves directly. The junction rules give the full and low tests at the two joins. This proves the required start-transfer property when an ordinary choice is present.
+
+It remains to handle two choices that each have a common blocker and whose points see one of $D,W$. By the junction rules, a common blocker has profile $d_D$ or $d_W$, and it forces both points of that choice to see the corresponding child. Disjointness in each coordinate then gives one choice seeing $D$ and avoiding $W$ in both coordinates, and the other seeing $W$ and avoiding $D$ in both. The two points of either choice have the same profile; their blockers are exactly the points of profile $d_D$ or $d_W$, respectively.
+
+Use the end-transfer order already proved, with its two final transfers $w,z$. The four parts $K+w,L-w,K+z,L-z$ are middle. If either pair avoids one of the two choices, the projection construction above applies. Otherwise the profiles in each pair are $d_D,d_W$ in some order, and the orders are opposite for the two choices. No point of $S$ sees both $D,W$, since that would see both $K+w,K+z$. Replace $T$ by two markers for $K+w,L-w$ and prescribe $h$ first in the exchange on $S$. For either marker order, reverse one of the two local orders on $T$, starting with its consecutive transfers. Pair these transfers with the marker partners. Between the transfers assign the profiles $d_D,d_W$ in the order required by the two markers; then the exterior parts held fixed at each intermediate state satisfy the middle tests. Before and after the interval the full and low tests hold. This lifts the exterior exchange and completes the induction step.
+
+\subsection{Balanced parent with two balanced children}
+
+Let $T=D\cup W$ be balanced with two balanced children. The balanced-join lemma gives a transfer order and distinct profiles for the initial parts of $T$. We claim the child parts of the initial parent parts are ordinary at the junction. If some child part were nonordinary, the rank rules would force its parent part to have profile $d_D$ or $d_W$. If the two parent parts shared a blocker, the junction rules would force their profiles to be $d_D,d_W$ in some order; the blocker would then see both children. Saturation would force the nonordinary child part to induce both profiles on its parent part, a contradiction. Thus the two parent parts have disjoint blocker sets. Replace $T$ by two markers for these parent parts and prescribe $h$ last in the resulting smaller matroid on $S$ and the markers. Separate marker moves lift by the transfer order; a direct marker swap lifts by the direct reversal from the balanced-join lemma. At least one parent part has profile $d_D$ or $d_W$, so compatibility excludes a $(1,1)$ exterior signature at the swap. The resulting full exchange contradicts minimality. Hence the child parts are ordinary.
+
+For a branch of size at least six, choose a child $D$ with at least four labels. Use its three divisions. The prefix of a chosen division is the parent prefix, with $W$ stationary. At the division, the two parts of $D$ combine with the ordinary stationary parts of $W$; the junction rules show that the resulting blocker sets are disjoint in each coordinate. For the suffix, perform the suffix of $D$ and then a transfer order in $W$ in the same orientation, pairing the last transfer of the former with the first of the latter. If the suffix of $D$ is empty, use the transfer order in $W$ directly. During a child's transfer interval the other child is held at its initial or reversed partition with ordinary parts, so every full and low test is preserved. The balanced-join transfer order and these three divisions prove the balanced-branch assertion here.
+
+\subsection{Balanced parent with two unbalanced children}
+
+Now let $T=W\cup U$ be balanced, with $W$ full on the first side and $U$ full on the second. Write $S$ for the exterior, and let $d_W,d_U$ be the profiles of the whole children on $S$.
+
+\paragraph{Direct reversal and transfer order.}
+We first reverse $T$ with two fixed exterior middle parts $I,J$ that are compatible with both initial parts. These parts are ordinary. Choose names so that $U$ has at least four labels. Use the two end-transfer orders in $W$ with their final transfers in either order. For each choice, prescribe on the exterior of $U$ the points obtained by adjoining $I,J$ to the middle parts between the final transfers in $W$. These choices have blocker sets disjoint in each coordinate because $I,J$ are ordinary. An inductive start-transfer order in $U$, paired with the transfers in $W$, reverses $T$; the two avoidance tests are precisely the basis tests at the junction. If $d_W=d_U$, project the exterior by $W$ and prescribe $h$ last. Its exchange can be lifted after the direct reversal, so the profiles must differ.
+
+It follows that no point of either child sees both its neighbor and $S$, since this would make $d_W=d_U$ by saturation. Replace the exterior of $W$ by markers representing $U,S$, prescribing the marker for $S$ first; replace the exterior of $U$ by markers representing $W,S$, prescribing the marker for $S$ last. Transfer the first label of $W$ alone, perform its intermediate local swaps and any initial swaps in $U$, and pair the second transfer of $W$ with the first of $U$. The middle parts in each child avoid the two sides represented by the markers. The junction rules therefore preserve the low and full tests of $T$. Perform the intervening swaps in $U$ and any remaining swaps in $W$, then finish with the second transfer in $U$. This is a transfer order in $T$.
+
+If the initial parent parts had disjoint blocker sets, replace $T$ by two markers for them and prescribe $h$ last in the resulting smaller matroid on $S$ and the markers. Separate marker moves lift by the transfer order just constructed; a direct marker swap lifts by the direct reversal. This contradicts minimality. Thus the two distinct profiles $d_W,d_U$ have a common blocker on $S$. The junction rules now imply that every point in either child is ordinary.
+
+\paragraph{Three divisions.}
+Choose either naming of the two parent parts, and call the child full on the first side $W$. Let $K,L$ be the low and full parts in $U$. By the end-transfer assertion choose $w\in L$ with $K+w,L-w$ middle. Transfer $w$ first, then exchange these two parts in the projection of $U$ by $W$, prescribing $w$ last. Since all points of $U$ are ordinary, the projected exchange lifts. Omit its last swap and transfer the partner of $w$ instead. We have an order in $U$ that starts and ends with transfers, with ordinary middle parts between them.
+
+For each of the two end-transfer orders in $W$, make a division of $T$ by transferring $w$ and then the first of the two consecutive transfers in $W$. Between these steps the first parent side is full and the second low. At the division, the two parent parts are unions of ordinary middle parts in $U,W$. Begin the suffix by the second transfer in $W$, then perform the remaining local swaps in $W$ and the intervening swaps in $U$, and finish with the last transfer in $U$. The ordinary parts ensure the full and low tests throughout. The two resulting divisions have blockers disjoint in each coordinate because their $W$ parts do and their $U$ parts are fixed and ordinary. A third division is the empty-prefix transfer order of $T$; its initial parts have profiles $d_W,d_U$, while the first two divisions see only ordinary points of $S$. This supplies three divisions and completes the induction.
+
+\section{The root and conclusion}
+
+The root pair consists of $h$ and a second label $z$. If the pair is split between the two bases, the opposite branch is balanced. Use its transfer order, pairing the first transfer with the label other than $h$ and the final transfer with $h$. The cut tests show that the two global parts remain bases; this gives $h$ last.
+
+Suppose instead that $h,z$ lie in the same initial basis, say $A$. The opposite branch has imbalance one and splits into a balanced child $D$ and an unbalanced child $U$. Write
+\[
+ A=K+P+h+z,\qquad B=L+Q,
+\]
+where $K,L$ are the low and full parts in $U$, and $P,Q$ are the parts in $D$. Let $P',Q'$ denote the middle parts at one of the three divisions of $D$. On the exterior of $U$, prescribe the choices
+\[
+ (P'+z,\ Q'+h).
+\]
+The labels $h,z$ are ordinary at this junction: if either met one of the neighboring sides, adjoining it to that side would give a cut of defect one, contrary to Lemma~\ref{lem:reductions}. Hence the choices have blockers disjoint in each coordinate. If $U$ has at least four labels, two of the choices suffice for its start-transfer assertion. If $U$ is a pair, use all three; then $D$ has at least four labels and supplies the three divisions.
+
+Use the start-transfer order in $U$ for one of these choices. If the prefix in $D$ is nonempty, begin it by pairing its first transfer, from the $Q$ side to the $P$ side, with the exchange of $h$; pair its final transfer with the first transfer in $U$. If the prefix is empty, pair $h$ directly with the first transfer in $U$. The avoidance tests in $U$ apply between its two transfers. Pair the second transfer in $U$ with the initial transfer of a nonempty suffix in $D$, then pair the final transfer of that suffix with $z$. If the suffix is empty, pair the second transfer in $U$ directly with $z$. At each join, the parts in $D$ and $U$ satisfy the full and low tests from Lemma~\ref{lem:junction}; any remaining local swaps in $U$ can be completed after the exterior has reversed. This constructs a full exchange starting with $h$.
+
+For any specified occurrence, an order starting with that occurrence is equivalent to one ending with it: reverse the sequence and interchange the two basis labels. Thus a hypothetical minimal counterexample to the prescribed-last assertion would also fail to admit an order starting with $h$. The root constructions above give either an order with $h$ last or with $h$ first, a contradiction. Theorem~\ref{thm:main} follows.
+
+\begin{corollary}
+For every finite matroid of branch-width at most three, every pair of bases has an ordering in two blocks such that every cyclic window of length equal to the rank is a basis. Any prescribed occurrence can be placed in the final exchange, and by reversal in the first exchange.
+\end{corollary}
+
+\begin{proof}
+At each $k$, the cyclic windows crossing the two block boundaries are exactly $A_k$ and $B_k$. Theorem~\ref{thm:main} says both are bases for all $k$.
+\end{proof}
+
+The proof is existential and applies at the stated branch-width bound for arbitrary finite matroids. It uses no finite search or representation-specific argument.
+
+\section*{Acknowledgment}
+Mira guided this work. OpenAI's GPT-6 models in Codex developed the
+mathematical arguments. GPT-6 Luna drafted the paper.
+
+\begin{thebibliography}{9}
+
+\bibitem{Gabow}
+H. N. Gabow,
+\newblock Decomposing symmetric exchanges in matroid bases,
+\newblock \emph{Mathematical Programming} 10 (1976), 271--276,
+\newblock doi: \href{https://doi.org/10.1007/BF01580672}{10.1007/BF01580672}.
+
+\bibitem{KZ}
+D. Kotlar and R. Ziv,
+\newblock On serial symmetric exchanges of matroid bases,
+\newblock \emph{Journal of Graph Theory} 73 (2013), no.~3, 296--304.
+\newblock Preprint version: arXiv:1110.1826v3 (2012),
+\newblock \url{https://arxiv.org/abs/1110.1826}.
+
+\bibitem{BMSR}
+K. B\'erczi, B. M\'atrav\"olgyi, and T. Schwarcz,
+\newblock Reconfiguration of basis pairs in regular matroids,
+\newblock \emph{Journal of Combinatorial Theory, Series B} 177 (2026), 105--142,
+\newblock doi: \href{https://doi.org/10.1016/j.jctb.2025.10.009}{10.1016/j.jctb.2025.10.009}.
+
+\bibitem{ALRV}
+H. Akrami, S. Liu, R. Raj, and L. A. V\'egh,
+\newblock Matroids are equitable,
+\newblock \emph{Combinatorica} 46 (2026), article 22,
+\newblock doi: \href{https://doi.org/10.1007/s00493-026-00217-y}{10.1007/s00493-026-00217-y}.
+
+\end{thebibliography}
+
+\end{document}
