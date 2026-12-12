@@ -50,7 +50,7 @@ We have **not** identified the native level-two ordinal with Goucher's literal B
 
 ### Does it recover the usual PA benchmark?
 
-The arrow-only machine disables seal and replay, not higher simple function types. Its epsilon-zero calibration uses a uniform PA transfinite-induction proof with a fresh predicate. The [PA argument](pa-arrow-floor/CALIBRATION.md) and [checked guard client](pa-proof-budget/README.md) distinguish the paper-level effective recoding and converse from the formal guard calculation and conditional checked label theorem. The [Goodstein example](pa-e0-compat/README.md) ties the codes to a familiar descent; it does not say PA proves uniform Goodstein termination.
+The arrow-only machine disables seal and replay, not higher simple function types. Its epsilon-zero calibration uses a uniform PA transfinite-induction proof with a fresh predicate. The [PA argument](pa-arrow-floor/CALIBRATION.md) and [checked guard client](pa-proof-budget/README.md) distinguish the paper-level effective recoding and converse from the formal guard calculation and conditional checked label theorem. The separate [exact PA(P) spectrum](pa-vector-interval/README.md) proves that the presented primitive-recursive orders on all of ℕ have precisely the types [ω, ε₀). It gives an executable constructor from a CNF to a comparator and a finite TI certificate, but not an algorithm for the exact type of an arbitrary presented order. The [Goodstein example](pa-e0-compat/README.md) ties the codes to a familiar descent; it does not say PA proves uniform Goodstein termination.
 
 ## What would strengthen the result?
 

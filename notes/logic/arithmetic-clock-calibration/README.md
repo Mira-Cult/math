@@ -17,7 +17,7 @@ The **upper bound** places each proved order into one fixed clock. The **lower b
 - [FAQ: System F, BM4, Gentzen reduction, and the scope of the bounds](FAQ.md)
 - [Lean source, theorem entry points and reproduction](core/README.md)
 - [PA and the ε₀ anchor](pa-arrow-floor/CALIBRATION.md) · [Optional public ε₀ and Goodstein check](pa-e0-compat/README.md)
-- [Checked guard from a first-order induction certificate](pa-proof-budget/README.md)
+- [Checked guard from a first-order induction certificate](pa-proof-budget/README.md) · [Exact PA(P) spectrum: [ω, ε₀)](pa-vector-interval/README.md)
 - [Optional Goucher/BMS normalization proof](published-bm4-book/README.md) · [Verification and scope](RELEASE-CHECK.md)
 
 ## What is calibrated?
@@ -34,7 +34,7 @@ For a clock with grade $k-2$ and width $d$, take its tree of finite possible run
 
 ## Relation to standard examples
 
-The arrow-only restriction, which still permits higher simple types, has a separate ε₀ analysis. The paper proof uses a uniform first-order transfinite-induction convention; the Lean files check the restricted operational rules and an embedding of standard ε₀ notation cuts. A separate certified source upper computes a guard from a fresh-predicate induction certificate and, under a stated arithmetic edge-coverage hypothesis, gives decreasing clock labels. The effective replay construction and the converse PA proofs for fixed blocks remain part of the paper calibration. The Goodstein client illustrates a standard ordinal descent on those codes. It does not assert that PA proves uniform Goodstein termination.
+The arrow-only restriction, which still permits higher simple types, has a separate ε₀ analysis. The paper proof uses a uniform first-order transfinite-induction convention; the Lean files check the restricted operational rules and an embedding of standard ε₀ notation cuts. A separate certified source upper computes a guard from a fresh-predicate induction certificate and, under a stated arithmetic edge-coverage hypothesis, gives decreasing clock labels. The effective replay construction and the converse PA proofs for fixed blocks remain part of the paper calibration. Separately, the [checked PA(P) spectrum](pa-vector-interval/README.md) gives exactly the types [ω, ε₀) for strict primitive-recursive orders on all of ℕ with a standard-agreeing arithmetic formula and a finite fresh-predicate TI proof. It constructs a comparator and certificate from any infinite CNF below ε₀. Its upper direction uses classical label minimization, not a procedure to recover exact rank from a proof. The Goodstein client illustrates a standard ordinal descent on those codes. It does not assert that PA proves uniform Goodstein termination.
 
 At $Z_2$ the native proof of the grade-zero calibration uses no BMS. A separate compatibility package imports Goucher's published BMS well-order theorem to prove the closed-source and evaluator-arrival propositions of a two-sorted normalization interface. Those propositions concern the Book evaluator, not the native ordinal checker. Neither the BMS adapter nor Mathlib is needed for the native core. The package does not identify individual BMS and native moves or equate the two published conventions for well-order presentations.
 
