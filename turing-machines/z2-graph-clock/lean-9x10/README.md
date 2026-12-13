@@ -206,3 +206,7 @@ Use `bash check.sh /path/to/z2_eq_bm4 107` (optionally `CHECK_NATIVE=1`). The [w
 ### 161-arm, five-symbol chart
 
 Run `bash check.sh /path/to/z2_eq_bm4 161` (optionally `CHECK_NATIVE=1`). The [written proof](../ordinary-34x5/PROOF.md) explains the guarded transport, blank seam, and excluded silent rays.
+
+### Two-cell lowering to two, three and four symbols
+
+Select profile 152 for [51×3](../ordinary-51x3/PROOF.md), 162 for [41×4](../ordinary-41x4/PROOF.md), or 275 for [138×2](../ordinary-138x2/PROOF.md). They share the machine-independent two-cell transport proof in [Z2TwoCells](src/Z2TwoCells.lean). Profile 275 applies it twice. With `CHECK_NATIVE=1`, each profile checks the exact source and output wires locally and replays from blank.

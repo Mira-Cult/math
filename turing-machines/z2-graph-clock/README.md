@@ -17,6 +17,9 @@ defined transition, including paid startup. Blank counts as a symbol.
 | 20 | 6 | 116 | Ordinary line | [20×6](ordinary-20x6/README.md) | Lean: recurrence and defined execution |
 | 19 | 6 | 107 | Ordinary line | [19×6](ordinary-19x6/README.md) | Lean: recurrence and defined execution |
 | 34 | 5 | 161 | Ordinary line | [34×5](ordinary-34x5/README.md) | Lean: recurrence and defined execution |
+| 51 | 3 | 152 | Ordinary line | [51×3](ordinary-51x3/README.md) | Lean: recurrence and defined execution |
+| 41 | 4 | 162 | Ordinary line | [41×4](ordinary-41x4/README.md) | Lean: recurrence and defined execution |
+| 138 | 2 | 275 | Ordinary line | [138×2](ordinary-138x2/README.md) | Lean: recurrence and defined execution |
 | 18 | 12 | 94 | Ordinary line | [94-arm table](machines/z2-prelude-ink-share94-12.raw) | Written: Z₂ separation and Z₃ upper bound |
 | 23 | 7 | 114 | Ordinary line | [23×7](ordinary-114/README.md) | Lean: recurrence and defined execution |
 | 18 | 13 | 93 | Ordinary line | [93-arm table](machines/z2-prelude-ink-share93-13.raw) | Written: Z₂ separation and Z₃ upper bound |
@@ -136,3 +139,5 @@ The [116-arm 20×6 chart](ordinary-20x6/README.md) keeps one ordinary, unwrapped
 The [32-state wrapped beeper](wrapped-six-symbol/README.md) has **139 defined arms and six tape symbols** on an infinite two-lane tape. It starts blank and marks one transition. The package includes the exact table, a standard rendering, a written transport argument and reproducible replays. It is a separate geometry, not a replacement for the ordinary-tape charts above.
 
 The [161-arm 34×5 chart](ordinary-34x5/README.md) trades more states for a five-symbol alphabet. Lean checks recurrence and defined execution; the result does not claim minimality or exact Z₂ nonprovability.
+
+The two-cell compiler gives [41×4](ordinary-41x4/README.md), [51×3](ordinary-51x3/README.md), and [138×2](ordinary-138x2/README.md) variants. They use less tape alphabet, without a claim of fewer states than the higher-alphabet charts.
