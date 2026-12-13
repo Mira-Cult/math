@@ -19,8 +19,9 @@ case "$PROFILE" in
   148) WIRE=Z2Pair38x4_148Wire; PAIR=38x4 ;;
   152) WIRE=Z2Pair51x3_152Wire; PAIR=51x3 ;;
   162) WIRE=Z2Pair41x4_162Wire; PAIR=41x4 ;;
+  257) WIRE=Z2Pair129x2_257Wire; PAIR=129x2 ;;
   275) WIRE=Z2Pair138x2_275Wire; PAIR=138x2 ;;
-  *) echo "profile must be 81, 82, 83, 92, 95, 100, 107, 116, 148, 149, 152, 161, 162, or 275" >&2; exit 2 ;;
+  *) echo "profile must be 81, 82, 83, 92, 95, 100, 107, 116, 148, 149, 152, 161, 162, 257, or 275" >&2; exit 2 ;;
 esac
 
 LEAN="${LEAN_RC1:-$(command -v lean)}"
@@ -59,6 +60,9 @@ done < "$HERE/$PROFILE.order"
 (cd "$HERE/src"; "$LEAN" "${flags[@]}" --run "$WIRE.lean" new) > "$OUT/$PROFILE.raw"
 if [[ -n "${PAIR:-}" ]]; then
   (cd "$HERE/src"; "$LEAN" "${flags[@]}" --run "$WIRE.lean" source) > "$OUT/source.raw"
+fi
+if [[ "$PROFILE" == 257 ]]; then
+  (cd "$HERE/src"; "$LEAN" "${flags[@]}" --run "$WIRE.lean" original) > "$OUT/original.raw"
 fi
 (cd "$OUT"; sha256sum -c "$HERE/$PROFILE.raw.sha256")
 if [[ "${CHECK_NATIVE:-0}" == 1 ]]; then
