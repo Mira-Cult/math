@@ -4,6 +4,13 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 UP="$(cd "${1:?path to apgoucher/z2_eq_bm4 with mathlib cache}" && pwd)"
+PROFILE="${2:-82}"
+case "$PROFILE" in
+  81) WIRE=Z2Entry81Wire ;;
+  82) WIRE=Z2Orphan82Wire ;;
+  *) echo "profile must be 81 or 82" >&2; exit 2 ;;
+esac
+
 LEAN="${LEAN_RC1:-$(command -v lean)}"
 LEAN="$(cd "$(dirname "$LEAN")" && pwd)/$(basename "$LEAN")"
 (cd "$UP"; "$LEAN" --version | grep -F 62eed1db4d67)
@@ -36,11 +43,11 @@ while read -r unit; do
   else
     compile "$HERE/src" "$unit"
   fi
-done < "$HERE/82.order"
-(cd "$HERE/src"; "$LEAN" "${flags[@]}" --run Z2Orphan82Wire.lean new) > "$OUT/82.raw"
-(cd "$OUT"; sha256sum -c "$HERE/82.raw.sha256")
+done < "$HERE/$PROFILE.order"
+(cd "$HERE/src"; "$LEAN" "${flags[@]}" --run "$WIRE.lean" new) > "$OUT/$PROFILE.raw"
+(cd "$OUT"; sha256sum -c "$HERE/$PROFILE.raw.sha256")
 if [[ "${CHECK_NATIVE:-0}" == 1 ]]; then
-  (cd "$HERE/src"; "$LEAN" "${flags[@]}" --run Z2Orphan82Wire.lean ghost) > "$OUT/shadow.raw"
-  racket "$HERE/check82.rkt" "$OUT/82.raw" "$OUT/shadow.raw"
+  (cd "$HERE/src"; "$LEAN" "${flags[@]}" --run "$WIRE.lean" ghost) > "$OUT/shadow.raw"
+  racket "$HERE/check$PROFILE.rkt" "$OUT/$PROFILE.raw" "$OUT/shadow.raw"
 fi
-echo "VERIFIED 82: $OUT/82.raw"
+echo "VERIFIED $PROFILE: $OUT/$PROFILE.raw"
