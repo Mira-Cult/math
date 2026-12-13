@@ -15,10 +15,12 @@ case "$PROFILE" in
   116) WIRE=Z2CreditSix116Wire ;;
   107) WIRE=Z2CreditSix107Wire ;;
   161) WIRE=Z2CrownFive161Wire ;;
+  149) WIRE=Z2Pair50x3_149Wire; PAIR=50x3 ;;
+  148) WIRE=Z2Pair38x4_148Wire; PAIR=38x4 ;;
   152) WIRE=Z2Pair51x3_152Wire; PAIR=51x3 ;;
   162) WIRE=Z2Pair41x4_162Wire; PAIR=41x4 ;;
   275) WIRE=Z2Pair138x2_275Wire; PAIR=138x2 ;;
-  *) echo "profile must be 81, 82, 83, 92, 95, 100, 107, 116, 152, 161, 162, or 275" >&2; exit 2 ;;
+  *) echo "profile must be 81, 82, 83, 92, 95, 100, 107, 116, 148, 149, 152, 161, 162, or 275" >&2; exit 2 ;;
 esac
 
 LEAN="${LEAN_RC1:-$(command -v lean)}"

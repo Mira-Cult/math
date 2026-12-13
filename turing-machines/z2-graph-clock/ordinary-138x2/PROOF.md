@@ -122,7 +122,7 @@ The [serializer](../lean-9x10/src/Z2Pair138x2_275Wire.lean) emits both literal t
 * Physical SHA-256: `3176e0eec26b98620adec6043b9938e4f0b9763760aaa76b81a243a4b161b342`
 
 Omit `CHECK_NATIVE=1` if Racket is unavailable. The second-layer
-[independent replay](check-binary.rkt) checks 152 × 4 local windows
+[independent replay](check.rkt) checks 152 × 4 local windows
 (both neighboring digits are free). Counts by duration 2/3/4/5:
 76, 56, 20, 0. Removing any single key breaks this local contract, **not**
 necessarily the blank run. PRE deletion, an extra startup PRE and a
