@@ -15,7 +15,10 @@ case "$PROFILE" in
   116) WIRE=Z2CreditSix116Wire ;;
   107) WIRE=Z2CreditSix107Wire ;;
   161) WIRE=Z2CrownFive161Wire ;;
-  *) echo "profile must be 81, 82, 83, 92, 95, 100, 107, 116, or 161" >&2; exit 2 ;;
+  152) WIRE=Z2Pair51x3_152Wire; PAIR=51x3 ;;
+  162) WIRE=Z2Pair41x4_162Wire; PAIR=41x4 ;;
+  275) WIRE=Z2Pair138x2_275Wire; PAIR=138x2 ;;
+  *) echo "profile must be 81, 82, 83, 92, 95, 100, 107, 116, 152, 161, 162, or 275" >&2; exit 2 ;;
 esac
 
 LEAN="${LEAN_RC1:-$(command -v lean)}"
@@ -52,9 +55,18 @@ while read -r unit; do
   fi
 done < "$HERE/$PROFILE.order"
 (cd "$HERE/src"; "$LEAN" "${flags[@]}" --run "$WIRE.lean" new) > "$OUT/$PROFILE.raw"
+if [[ -n "${PAIR:-}" ]]; then
+  (cd "$HERE/src"; "$LEAN" "${flags[@]}" --run "$WIRE.lean" source) > "$OUT/source.raw"
+fi
 (cd "$OUT"; sha256sum -c "$HERE/$PROFILE.raw.sha256")
 if [[ "${CHECK_NATIVE:-0}" == 1 ]]; then
-  (cd "$HERE/src"; "$LEAN" "${flags[@]}" --run "$WIRE.lean" ghost) > "$OUT/shadow.raw"
-  racket "$HERE/check$PROFILE.rkt" "$OUT/$PROFILE.raw" "$OUT/shadow.raw"
+  if [[ -n "${PAIR:-}" ]]; then
+    P="$HERE/../ordinary-$PAIR"
+    (cd "$P"; sha256sum -c SHA256SUMS)
+    racket "$P/check.rkt" "$OUT/source.raw" "$OUT/$PROFILE.raw" "$P/spec.rktd"
+  else
+    (cd "$HERE/src"; "$LEAN" "${flags[@]}" --run "$WIRE.lean" ghost) > "$OUT/shadow.raw"
+    racket "$HERE/check$PROFILE.rkt" "$OUT/$PROFILE.raw" "$OUT/shadow.raw"
+  fi
 fi
 echo "VERIFIED $PROFILE: $OUT/$PROFILE.raw"
