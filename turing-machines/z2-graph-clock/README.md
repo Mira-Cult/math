@@ -57,7 +57,7 @@ and ten tape symbols. Lean checks its exact blank-start recurrence and
 proves that every executed instruction is defined. Its exact Z₂
 nonprovability proof is in progress.
 
-[Written proof](ordinary-9x10/PROOF.md) · [Shared Lean build](lean-9x10/README.md)
+[Written proof and Lean build](lean-9x10/README.md)
 
 [![Standard atlas preview for the 82-arm beeper](../atlas/z2-clock9x10-preview.svg)](../atlas/z2-clock9x10.svg)
 
