@@ -1,7 +1,7 @@
-import Z2Redeem83Bridge
+import Z2Orphan82Bridge
 
-namespace Z2Redeem83Suffix
-open Z2RegularTransport Z2Redeem83Bridge
+namespace Z2Orphan82Suffix
+open Z2RegularTransport Z2Orphan82Bridge
 
 /-- The only suffix types are blank, required X, and free suffix. -/
 private theorem localGuard : ∀ k ∈ [1,7,8], ∀ e ∈ grammar k,
@@ -25,6 +25,6 @@ theorem dividerThenX {w : Word} (ok : Accept grammar 8 w) (i : Nat) :
   have x := (localGuard _ (live (i+1)) _ (step (i+1))).2.2.2 next
   exact ⟨paint,Prod.ext x.1 x.2⟩
 
-end Z2Redeem83Suffix
-#print axioms Z2Redeem83Suffix.dividerThenX
+end Z2Orphan82Suffix
+#print axioms Z2Orphan82Suffix.dividerThenX
 

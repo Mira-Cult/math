@@ -52,14 +52,14 @@ implementation and would not on their own prove recurrence.
 
 ## Ordinary tape: nine states and ten symbols
 
-The [83-arm beeper](ordinary-83-9x10/README.md) has nine working states
+The [82-arm beeper](ordinary-9x10/README.md) has nine working states
 and ten tape symbols. Lean checks its exact blank-start recurrence and
 proves that every executed instruction is defined. Its exact Z₂
 nonprovability proof is in progress.
 
-[Written proof](FRONTIER-9X10.md) · [Shared Lean build](lean-9x10/README.md)
+[Written proof and Lean build](lean-9x10/README.md)
 
-[![Standard atlas preview for the 83-arm beeper](../atlas/z2-clock83-9x10-preview.svg)](../atlas/z2-clock83-9x10.svg)
+[![Standard atlas preview for the 82-arm beeper](../atlas/z2-clock9x10-preview.svg)](../atlas/z2-clock9x10.svg)
 
 ## Ordinary tape: ten states and ten symbols
 

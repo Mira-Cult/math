@@ -48,37 +48,27 @@ def main():
     cli.add_argument('--ticks', type=int, default=5_317_668)
     ticks = cli.parse_args().ticks
 
-    assert ticks >= 127
-    physical, logical = table("palette83.raw"), table("logical-reference.raw")
-    assert len(physical) == 83
-    assert [k for k, v in physical.items() if v[3]] == [(6, 7)]
-    assert physical[6, 7] == (7, 1, 8, True)
+
+    assert ticks >= 83
+    physical, logical = table("palette82.raw"), table("logical-reference.raw")
+    assert len(physical) == 82
+    assert [k for k, v in physical.items() if v[3]] == [(0, 7)]
+    assert physical[0, 7] == (7, 1, 8, True)
     p, g = Run(physical), Run(logical)
-    p.advance(75)
+    p.advance(31)
     g.advance(83)
-    assert (p.q, p.h, p.tape, p.marks) == (2, 1, dict(enumerate([7, 7, 3, 9], -1)), [])
+    g.used.clear()
+    assert (p.q, p.h, p.tape, p.marks) == (2, 3, dict(enumerate([7,3,2,7,7,3,9], -2)), [])
     assert (g.q, g.h, g.tape, g.marks) == (111, 1, dict(enumerate([7,7,1,9], -1)), [])
     while p.t < ticks:
-        assert p.step() == g.step() and p.h == g.h
-        if p.t == 127:
-            assert (p.q, p.h, p.tape) == (1, 9, dict(enumerate([7, 7, 3, 2, 2, 7, 3, 3, 2, 2], -1)))
-    if ticks > 1345:
-        assert p.marks[:2] == [(77, 6, -1, 7), (1345, 6, -1, 7)]
+        assert p.step() == g.step() and p.h == g.h+2 and p.h >= 1
+        if p.t == 83:
+            assert (p.q, p.h, p.tape) == (1, 11, dict(enumerate([7,3,2,7,7,3,2,2,7,3,3,2,2], -2)))
+    assert [p.tape.get(i,0) for i in range(-2,1)] == [7,3,2]
+    if ticks > 1301:
+        assert p.marks[:2] == [(33,0,1,7),(1301,0,1,7)]
     if ticks >= 5_317_668:
-        assert len(p.used) == 83
-    arm = (8, 5)
-    blocked = Run({k:v for k,v in physical.items() if k!=arm})
-    blocked.advance(2)
-    try:
-        blocked.step()
-    except KeyError:
-        pass
-    else:
-        raise ValueError("deleting paid starter did not block")
-    wrong = Run({**physical, arm: (*physical[arm][:3], True)})
-    wrong.advance(75)
-    assert wrong.tape == dict(enumerate([7, 7, 3, 9], -1))
-    assert wrong.marks and wrong.marks[0][0] == 2
+        assert len(p.used) == 82 and len(g.used) == 113
     print("paid prefix", ticks, "arms seen", len(p.used), "first marks", p.marks[:2])
 
 
