@@ -225,3 +225,13 @@ Select profile 238 for the [120×2 chart](../ordinary-120x2/PROOF.md).
 It reuses the 250 profile's [four-digit frame](src/Z2ClearCross.lean)
 but checks a different chart and new macro durations directly from the
 10×9/83 theorem. Profiles 250, 257 and 275 remain independent options.
+
+### Direct three-bit binary clocks
+
+Select profile 200-101 for the [101×2 clock](../ordinary-101x2/PROOF.md)
+or 200-100 for the [100×2 clock](../ordinary-100x2/PROOF.md).
+The suffix names the number of states, since both clocks have 200 paid
+keys. Each profile imports the 12×8/92 source recurrence directly and
+uses [Z2BinaryBlock](src/Z2BinaryBlock.lean) to preserve every step on
+a width-three block. Neither profile assumes an intermediate machine
+or the other binary chart. The earlier binary shapes stay separate.
