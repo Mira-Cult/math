@@ -214,3 +214,9 @@ Select profile 152 for [51×3](../ordinary-51x3/PROOF.md), 162 for [41×4](../or
 Additional compact layouts use profile 149 for [50×3](../ordinary-50x3/PROOF.md), profile 148 for [38×4](../ordinary-38x4/PROOF.md). The same local checks verify every defined source arm, including the entire blank startup. These are distinct dimensions, not replacements.
 
 Select profile 257 for the [129×2 chart](../ordinary-129x2/PROOF.md). Its intermediate [51×3/150](src/Z2Pair51x3_150.lean) is distinct from the 152-arm source of profile 275. The chained theorem relates both complete tape encodings to the 83-arm clock. This profile checks all three serialized tables.
+
+Select profile 250 for the [126×2 chart](../ordinary-126x2/PROOF.md).
+This proof aligns the four-bit update directly to the 10×9/83 source.
+[ClearCross](src/Z2ClearCross.lean) checks that every step outside the
+current block preserves both possible digits and has identical silent
+control flow. The earlier binary profiles 257 and 275 remain separate.
