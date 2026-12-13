@@ -19,6 +19,8 @@ defined transition, including paid startup. Blank counts as a symbol.
 | 34 | 5 | 161 | Ordinary line | [34×5](ordinary-34x5/README.md) | Lean: recurrence and defined execution |
 | 51 | 3 | 152 | Ordinary line | [51×3](ordinary-51x3/README.md) | Lean: recurrence and defined execution |
 | 41 | 4 | 162 | Ordinary line | [41×4](ordinary-41x4/README.md) | Lean: recurrence and defined execution |
+| 50 | 3 | 149 | Ordinary line | [50×3](ordinary-50x3/README.md) | Lean: recurrence and defined execution |
+| 38 | 4 | 148 | Ordinary line | [38×4](ordinary-38x4/README.md) | Lean: recurrence and defined execution |
 | 138 | 2 | 275 | Ordinary line | [138×2](ordinary-138x2/README.md) | Lean: recurrence and defined execution |
 | 18 | 12 | 94 | Ordinary line | [94-arm table](machines/z2-prelude-ink-share94-12.raw) | Written: Z₂ separation and Z₃ upper bound |
 | 23 | 7 | 114 | Ordinary line | [23×7](ordinary-114/README.md) | Lean: recurrence and defined execution |

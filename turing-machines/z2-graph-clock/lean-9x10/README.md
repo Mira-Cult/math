@@ -210,3 +210,5 @@ Run `bash check.sh /path/to/z2_eq_bm4 161` (optionally `CHECK_NATIVE=1`). The [w
 ### Two-cell lowering to two, three and four symbols
 
 Select profile 152 for [51×3](../ordinary-51x3/PROOF.md), 162 for [41×4](../ordinary-41x4/PROOF.md), or 275 for [138×2](../ordinary-138x2/PROOF.md). They share the machine-independent two-cell transport proof in [Z2TwoCells](src/Z2TwoCells.lean). Profile 275 applies it twice. With `CHECK_NATIVE=1`, each profile checks the exact source and output wires locally and replays from blank.
+
+Additional compact layouts use profile 149 for [50×3](../ordinary-50x3/PROOF.md), profile 148 for [38×4](../ordinary-38x4/PROOF.md). The same local checks verify every defined source arm, including the entire blank startup. These are distinct dimensions, not replacements.
