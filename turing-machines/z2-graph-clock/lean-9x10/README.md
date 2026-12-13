@@ -220,3 +220,8 @@ This proof aligns the four-bit update directly to the 10×9/83 source.
 [ClearCross](src/Z2ClearCross.lean) checks that every step outside the
 current block preserves both possible digits and has identical silent
 control flow. The earlier binary profiles 257 and 275 remain separate.
+
+Select profile 238 for the [120×2 chart](../ordinary-120x2/PROOF.md).
+It reuses the 250 profile's [four-digit frame](src/Z2ClearCross.lean)
+but checks a different chart and new macro durations directly from the
+10×9/83 theorem. Profiles 250, 257 and 275 remain independent options.
