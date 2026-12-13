@@ -13,6 +13,7 @@ defined transition, including paid startup. Blank counts as a symbol.
 | 10 | 10 | 81 | Ordinary line | [10×10](ordinary-10x10/README.md) | Lean: recurrence and defined execution |
 | 12 | 8 | 92 | Ordinary line | [12×8](ordinary-12x8/README.md) | Lean: recurrence and defined execution |
 | 15 | 7 | 100 | Ordinary line | [15×7](ordinary-15x7/README.md) | Lean: recurrence and defined execution |
+| 14 | 7 | 95 | Ordinary line | [14×7](ordinary-14x7/README.md) | Lean: recurrence and defined execution |
 | 18 | 12 | 94 | Ordinary line | [94-arm table](machines/z2-prelude-ink-share94-12.raw) | Written: Z₂ separation and Z₃ upper bound |
 | 23 | 7 | 114 | Ordinary line | [23×7](ordinary-114/README.md) | Lean: recurrence and defined execution |
 | 18 | 13 | 93 | Ordinary line | [93-arm table](machines/z2-prelude-ink-share93-13.raw) | Written: Z₂ separation and Z₃ upper bound |
@@ -106,6 +107,10 @@ The [92-arm beeper](ordinary-12x8/README.md) keeps only eight symbols. Lean chec
 [![Standard atlas preview for the eight-symbol beeper](../atlas/z2-clock12x8-preview.svg)](../atlas/z2-clock12x8.svg)
 
 ## Ordinary tape: seven symbols
+
+The [95-arm 14×7 beeper](ordinary-14x7/README.md) improves both state and arm count at seven symbols. Its 64 paid startup moves include one arm not used by the continuing clock. Lean checks recurrence and defined execution; exact Z₂ nonprovability remains open.
+
+[![Standard transition table preview](../atlas/z2-clock14x7-preview.svg)](../atlas/z2-clock14x7.svg)
 
 The [100-arm 15×7 variant](ordinary-15x7/README.md) uses only 15 states. The first 23 steps use only arms shared with the ongoing clock. Lean checks its exact recurrence and defined execution; Z₂ nonprovability for this chart remains open.
 
