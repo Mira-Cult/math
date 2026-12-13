@@ -186,3 +186,7 @@ physical steps it exercises all 82 paid rows and all 196 internal rows
 negative controls alter an active cell, reverse the marked move into
 padding, suppress the event without changing the tape, or remove the
 initial paid arm. None of these finite comparisons replaces the proof.
+
+### 100-arm, seven-symbol chart
+
+Use `bash check.sh /path/to/z2_eq_bm4 100` (optionally `CHECK_NATIVE=1`). See the [written proof](../ordinary-15x7/PROOF.md) for its 23-move startup and all-time transport.
