@@ -42,7 +42,7 @@ The [Z₂ graph-clock beepers](z2-graph-clock/README.md) run the same determinis
 
 The [82-arm beeper](z2-graph-clock/ordinary-9x10/README.md) uses **nine states and ten symbols**, with Lean-checked blank-start recurrence.
 
-The [90-arm 10×9 variant](z2-graph-clock/ordinary-10x9/README.md) uses one fewer tape symbol. Lean checks recurrence directly from the blank start.
+The [83-arm 10×9 variant](z2-graph-clock/ordinary-10x9/README.md) uses one fewer tape symbol. Lean checks recurrence directly from the blank start.
 
 The [81-arm 10×10 variant](z2-graph-clock/ordinary-10x10/README.md) uses 10 states and 10 symbols. Its exact blank-start recurrence passes Lean; the Z₂ nonprovability formalization is open.
 

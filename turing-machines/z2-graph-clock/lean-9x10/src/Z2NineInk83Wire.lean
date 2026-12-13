@@ -1,4 +1,4 @@
-import Z2NineInk90Final
+import Z2NineInk83Final
 open TMLib.Sparse
 private def rowText (e : Entry) : String :=
   let move := match e.arm.dir with | .left => "-1" | .right => "1"
@@ -10,7 +10,7 @@ private def rowText (e : Entry) : String :=
   String.intercalate " " [toString e.state,toString e.read,toString e.arm.write,move,next,event]
 def main (args : List String) : IO Unit := do
   let rows ← match args with
-    | ["new"] => pure Z2NineInk90Bridge.targetRows
+    | ["new"] => pure Z2NineInk83Bridge.targetRows
     | ["ghost"] => pure Z2DirectStockCold.rows
     | _ => throw (IO.userError "choose new or ghost")
   for e in rows do

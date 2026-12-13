@@ -73,7 +73,7 @@ is a separate open formalization, not a claim of this release.
 
 ## Ordinary tape: ten states and nine symbols
 
-The [90-arm beeper](ordinary-10x9/README.md) trades arms for one fewer tape symbol. Lean checks the exact blank-start recurrence and defined execution. Its startup uses only transitions shared with the running core.
+The [83-arm beeper](ordinary-10x9/README.md) trades arms for one fewer tape symbol. Lean checks the exact blank-start recurrence and defined execution. It pays for its entire 17-step startup, including three startup-only transitions.
 
 [![Standard atlas preview for the nine-symbol beeper](../atlas/z2-clock10x9-preview.svg)](../atlas/z2-clock10x9.svg)
 

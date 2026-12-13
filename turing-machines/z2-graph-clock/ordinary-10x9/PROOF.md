@@ -1,33 +1,37 @@
-# Blank-start recurrence for the nine-symbol chart
+# Blank-start recurrence for the 83-arm nine-symbol table
 
-The machine uses the same fixed-copy-one graph clock and direct-stock
-logical table as the 81-arm chart. The source iteration preserves the
-canonical graph encoding and is silent up to its first width-two fence.
-Near-seed termination makes this fence finite. Its finite paid block
-emits a mark and installs the next height. Inducting on the number of
-requested marks gives recurrence and defined execution of the logical
-table. The reference is included as `logical-reference.raw`.
+The running core is a paired-ray implementation of the fixed-copy-one
+graph clock and its direct-stock logical table. The source iteration
+preserves the canonical graph encoding and is silent until its first
+width-two fence. Near-seed termination makes each such fence finite.
+The finite, paid fence block marks one transition and installs the
+next height. Inducting on the number of requested marks gives recurrence
+and defined execution of the logical table, included as
+`logical-reference.raw`.
 
-The physical table is not initialized off tape. From state 0 on blank
-tape, its first 157 transitions are silent. The exact configuration at
-tick 157 is state 3, head at 1, tape `8822` at cells −1 through 2 and
-blank elsewhere. At logical tick 83 the configuration is state 111, head
-at 1, tape `7719` in the same cells and blank elsewhere. No head
-translation or ignored tape padding is needed. The two tapes are related
-by a position-sensitive symbol relation, not by equality of ink numbers.
+The physical run starts in state 0 with no tape prewritten. Its three
+startup-only arms are (0,0) → (6,R,8), (8,6) → (6,L,0), and
+(6,6) → (6,R,3). They execute respectively at ticks {0,3}, {2,4,10},
+and {6}. These slots are not available to the running core. The checked
+predicate `exactNursery` proves that these are their only occurrences.
 
-The paired-ray invariant checks the action and emitted event at the
-current head for each reachable pair of logical and physical roles and
-symbols. Moving takes the next pair from one ray and adds the written pair
-to the other; reversals swap the roles of the rays. A suffix condition
-tracks required divider neighbors. The checked startup trace establishes
-this invariant, and the checked successor rules preserve it on each paid
-step. Thus physical step `157+n` and logical step `83+n` agree on head
-position and the emitted event word. The logical recurrence gives
-infinitely many PRE0 events on the actual blank-start physical run.
+At physical tick 17 the run is silent so far, with state 7, head at 1,
+and tape `4473` in cells −1 through 2. At logical tick 83 it is likewise
+silent so far, with state 111, head at 1, and tape `7719` in the same
+cells. Both tapes are blank elsewhere. This is a relational alignment,
+not equality of the symbol numbers; it needs no translation or padding.
 
-Lean checks these statements as `Z2NineInk90Final.aligned` and
-`Z2NineInk90Final.recurrenceAndPaid`. Compile the 90 profile in the
-[shared Lean package](../lean-9x10/README.md). The finite native replay
-is a regression, not the unbounded proof. No Z₂ nonprovability theorem
-is asserted here.
+The paired-ray invariant checks the paid action and emitted event of
+each admitted head pair and role. Moving transfers the next pair from
+one ray to the head and prepends the written pair to the other.
+Reversals exchange the rays' roles. A suffix guard tracks the required
+neighbors of a divider. The checked seam establishes the invariant
+and the checked closure preserves it for each paid logical step.
+Thus physical tick `17+n` and logical tick `83+n` agree in head position
+and emitted event sequence. The recurrence of the logical table gives
+infinitely many PRE0 events on the physical blank run.
+
+Lean names these conclusions `Z2NineInk83Final.aligned` and
+`Z2NineInk83Final.recurrenceAndPaid`. Select profile 83 in the
+[shared build](../lean-9x10/README.md). This is a recurrence proof,
+not a claim of a Z₂ nonprovability theorem or of optimality.

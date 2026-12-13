@@ -1,19 +1,19 @@
-import Z2NineInk90Bridge
+import Z2NineInk83Bridge
 
-namespace Z2NineInk90Suffix
-open Z2RegularTransport Z2NineInk90Bridge
+namespace Z2NineInk83Suffix
+open Z2RegularTransport Z2NineInk83Bridge
 
 /-- The only suffix types are blank, required X, and free suffix. -/
 private theorem localGuard : ∀ k ∈ [1,7,8], ∀ e ∈ grammar k,
     e.tail ∈ [1,7,8] ∧ e.src ≠ 5 ∧
-    (e.src = 2 → e.dst = 3 ∧ e.tail = 7) ∧
-    (k = 7 → e.src = 1 ∧ e.dst = 7) := by decide
+    (e.src = 2 → e.dst = 6 ∧ e.tail = 7) ∧
+    (k = 7 → e.src = 1 ∧ e.dst = 1) := by decide
 
 /-- In any admitted right suffix, at every offset, a logical divider
-    is painted 3 and is followed by X painted 7, never an unrelated
-    LAST painted 7. This says nothing about the *body* before LAST. -/
+    is painted 6 and is followed by X painted 1, never an unrelated
+    LAST painted 1. This says nothing about the *body* before LAST. -/
 theorem dividerThenX {w : Word} (ok : Accept grammar 8 w) (i : Nat) :
-    (w i).1 ≠ 5 ∧ ((w i).1 = 2 → (w i).2 = 3 ∧ w (i+1) = (1,7)) := by
+    (w i).1 ≠ 5 ∧ ((w i).1 = 2 → (w i).2 = 6 ∧ w (i+1) = (1,1)) := by
   obtain ⟨s,h,step⟩ := ok
   have live (n : Nat) : s n ∈ [1,7,8] := by
     induction n with
@@ -25,5 +25,5 @@ theorem dividerThenX {w : Word} (ok : Accept grammar 8 w) (i : Nat) :
   have x := (localGuard _ (live (i+1)) _ (step (i+1))).2.2.2 next
   exact ⟨paint,Prod.ext x.1 x.2⟩
 
-end Z2NineInk90Suffix
-#print axioms Z2NineInk90Suffix.dividerThenX
+end Z2NineInk83Suffix
+#print axioms Z2NineInk83Suffix.dividerThenX
