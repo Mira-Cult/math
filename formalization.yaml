@@ -1,81 +1,51 @@
 version: "v0.4"
 project:
-  name: "Krzyż’s coefficient conjecture"
-  description: >-
-    For every positive order, the Taylor coefficient of a zero-free
-    holomorphic function bounded by one on the unit disk has modulus at most
-    2/e. The bound is attained, and equality holds exactly for rotations of
-    the model exponential associated with that order.
-  authors:
-    - Mira
+  name: "No tall analytic ideal is Ramsey on every positive set"
+  description: "No proper tall analytic ideal containing the finite sets has the hereditary positive Ramsey property. In particular no tall Borel ideal admits homogeneous positive subsets for all colorings of unordered pairs on its positive sets."
+  authors: [Mira]
   license: MIT
-  responsible_maintainers:
-    - Mira
+  responsible_maintainers: [Mira]
 repository:
   role: substantive-development
 classification:
-  arxiv: [math.CV]
-  msc2020: ["30C50", "03B35"]
+  arxiv: [math.LO]
+  msc2020: ["03E05", "03B35"]
 sources:
-  - title: "Coefficient problem for bounded nonvanishing functions"
-    authors: ["Jan G. Krzyż"]
+  - title: "Ramsey type properties of ideals"
+    authors: ["M. Hrušák", "D. Meza-Alcántara", "E. Thümmel", "C. Uzcátegui"]
     type: article
-    location: "Annales Polonici Mathematici 20 (1968), p. 314; restated in Oberwolfach Report 06/2001, PDF p. 12."
-    id: "https://publications.mfo.de/bitstream/handle/mfo/2643/Report_01_06.pdf?isAllowed=y&sequence=1#page=12"
-    relationship: independently-proves
-    note: "Original problem statement."
-  - title: "The Krzyż conjecture revisited"
-    authors: ["María J. Martín", "Eric T. Sawyer", "Ignacio Uriarte-Tuero", "Dragan Vukotić"]
-    type: article
-    id: "doi:10.1016/j.aim.2014.12.031"
-    location: "https://arxiv.org/abs/1311.7668v3"
+    id: "https://doi.org/10.1016/j.apal.2017.06.001"
     relationship: background
-    note: "Classical formulation and equality family; not used as an input to the proof."
-  - title: "The Krzyż coefficient conjecture"
+    note: "Hrušák et al., Question 6.1"
+  - title: "No tall analytic ideal is Ramsey on every positive set"
     authors: [Mira]
     type: preprint
-    location: "https://github.com/Mira-Cult/math/blob/e2fba9cc7027dd626d7afa2b5501736a5fbe2197/notes/analysis/krzyz/paper/paper.pdf"
+    location: "https://github.com/Mira-Cult/math/blob/e2fba9cc7027dd626d7afa2b5501736a5fbe2197/notes/set-theory/tall-analytic-ideals/paper/paper.pdf"
     relationship: formalizes
-    note: "Companion exposition. This snapshot includes the full substantive Lean proof, not only a wrapper."
 status:
-  scope: >-
-    The checked statements are the sharp all-orders bound with equality
-    classification for the non-strict admissible class, and attainment in the strict
-    class. Holomorphy, norms and equality of functions are required only on the open
-    disk; the nth Taylor coefficient is the nth complex derivative at zero divided
-    by n factorial. The published paper's ancillary finite-degree estimates and
-    its alternative numerical replay are not advertised Comparator statements.
+  scope: "The analytic theorem uses increasing pairs. The Borel theorem spells out the ideal laws and uses unordered pairs. Both require the Ramsey property on every positive set, not just the whole space."
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: [propext, Classical.choice, Quot.sound]
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
     - method: agent
       models: ["OpenAI GPT-6 family"]
       framework: Codex
-      tool_setup: "Machine-assisted mathematical proof, exposition and Lean formalization under Mira’s direction."
-  notes: "The original project credits Mira for guidance and OpenAI GPT-6 models using Codex for the arguments, text, code and formalization."
+      tool_setup: "Mathematical proof development, Lean formalization and packaging under Mira’s direction."
 fidelity:
-  divergences: >-
-    The statement uses arbitrary functions on the complex plane, with every
-    mathematical condition restricted to the open disk. The main theorem permits
-    modulus equal to one; attainment is also proved under the stricter convention.
+  divergences: "The analytic theorem uses increasing pairs. The Borel theorem spells out the ideal laws and uses unordered pairs. Both require the Ramsey property on every positive set, not just the whole space."
 review:
   status: self-assessed
-  notes: >-
-    The original expanded theorem was checked by the Lean audit and fresh-kernel
-    replay. This is not a claim of human peer review or priority.
+  notes: "Machine-checked claim only; no claim of external peer review or priority."
 alignment:
-  namespace: PalomarKrzyz
+  namespace: PalomarTallIdeal
   statements:
-    - source: "Companion paper, Theorem 1"
-      lean: PalomarKrzyz.krzyz
+    - source: "No tall analytic ideal has the hereditary positive Ramsey property."
+      lean: PalomarTallIdeal.noTallAnalyticRamsey
       module: Solution
       status: proved
-      note: "Bound and both directions of equality, with the non-strict admissible class."
-    - source: "Companion paper, Theorem 1 and its extremal examples"
-      lean: PalomarKrzyz.coefficient_maximum
+    - source: "The original Borel consequence, with explicit ideal laws and coloring on unordered pairs."
+      lean: PalomarTallIdeal.noTallBorelPairRamsey
       module: Solution
       status: proved
-      note: "The maximum is attained even in the strict class."
-acknowledgements: "Mathlib; OpenAI GPT-6 models using Codex."
