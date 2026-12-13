@@ -48,7 +48,7 @@ The [83-arm 10×9 variant](z2-graph-clock/ordinary-10x9/README.md) uses one fewe
 
 The [81-arm 10×10 variant](z2-graph-clock/ordinary-10x10/README.md) uses 10 states and 10 symbols. Its exact blank-start recurrence passes Lean; the Z₂ nonprovability formalization is open.
 
-The [114-arm ordinary variant](z2-graph-clock/ordinary-114/README.md) uses 23 states and seven symbols, with a checked Lean recurrence and a written refinement.
+The [114-arm ordinary variant](z2-graph-clock/ordinary-114/README.md) uses 23 states and seven symbols, with a checked Lean recurrence and a written refinement. The [15×7 variant](z2-graph-clock/ordinary-15x7/README.md) uses 100 arms, with exact Lean-checked recurrence and no startup-only arms.
 
 The [six-symbol wrapped variant](z2-graph-clock/wrapped-six-symbol/README.md) has **139 arms and 32 states**. Its second tape lane stores a tag in place of one symbol. This is a separate tape geometry.
 
