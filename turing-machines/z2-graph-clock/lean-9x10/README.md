@@ -190,3 +190,7 @@ initial paid arm. None of these finite comparisons replaces the proof.
 ### 100-arm, seven-symbol chart
 
 Use `bash check.sh /path/to/z2_eq_bm4 100` (optionally `CHECK_NATIVE=1`). See the [written proof](../ordinary-15x7/PROOF.md) for its 23-move startup and all-time transport.
+
+### 95-arm, seven-symbol chart
+
+Use `bash check.sh /path/to/z2_eq_bm4 95` (optionally `CHECK_NATIVE=1`). See the [written proof](../ordinary-14x7/PROOF.md) for its exact startup and all-time transport.
