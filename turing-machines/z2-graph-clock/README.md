@@ -50,6 +50,16 @@ claimed as a single Lean certificate. Finite machine replays check
 implementation and would not on their own prove recurrence.
 
 
+## Ordinary tape: ten states and ten symbols
+
+The [97-arm ordinary beeper](ordinary-97-10x10/README.md) has 10 working
+states and 10 symbols. Its blank-start recurrence and paid execution pass
+Lean kernel checking. The package includes a written refinement, exact
+tables, and the standard atlas. Z₂ nonprovability for this exact chart
+is a separate open formalization, not a claim of this release.
+
+[![Standard transition atlas preview for the 10-state beeper](../atlas/z2-clock97-10-preview.svg)](../atlas/z2-clock97-10.svg)
+
 ## Ordinary tape: seven symbols
 
 The [114-arm ordinary beeper](ordinary-114/README.md) has 23 working states and seven symbols. The package includes the exact table, standard rendering, and a written proof of the machine refinement. Lean checks blank-start recurrence and paid execution; the exact chart's Lean proof of Z₂ nonprovability remains open.
