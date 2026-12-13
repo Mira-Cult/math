@@ -2,7 +2,9 @@
 
 Rows are states; columns are read symbols. Each cell gives the symbol written, direction, and next numeric state. A dash is undefined. ★ marks PRE0.
 
-| State | 0 | 0R12 | 0R25 |
+| State | 0 | 1 |
+| --- | --- | --- |
+| 0 | 0R12 | 0R25 |
 | 1 | 0R30 | 1R35 |
 | 2 | 1L43 | 0L48 |
 | 3 | 0R52 | 0R55 |
