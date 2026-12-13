@@ -8,8 +8,8 @@ shows how the machine can use q16 both to finish a repair and to beep,
 without ever confusing the two jobs.
 
 **Only beep:** state 16 reading 1, write 1, move right, enter state 1.
-The first two marks are at ticks 443 and 6389 before the moves.
+The first two marks are at ticks 457 and 6553 before the moves.
 
-[Raw table](palette200.raw) · [Numeric notation](TABLE.md) · [Written proof](PROOF.md) · [Lean build](../lean-9x10/README.md)
+[Raw table](palette198.raw) · [Numeric notation](TABLE.md) · [Written proof](PROOF.md) · [Lean build](../lean-9x10/README.md)
 
 [![Standard transition table preview](../../atlas/z2-clock100x2-preview.svg)](../../atlas/z2-clock100x2.svg)

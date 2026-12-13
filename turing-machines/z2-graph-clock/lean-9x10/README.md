@@ -229,9 +229,9 @@ but checks a different chart and new macro durations directly from the
 ### Direct three-bit binary clocks
 
 Select profile 200-101 for the [101×2 clock](../ordinary-101x2/PROOF.md)
-or 200-100 for the [100×2 clock](../ordinary-100x2/PROOF.md).
-The suffix names the number of states, since both clocks have 200 paid
-keys. Each profile imports the 12×8/92 source recurrence directly and
+or 198 for the [100×2 clock](../ordinary-100x2/PROOF.md).
+The 101-state chart has 200 paid keys; the 100-state chart has 198.
+Each profile imports the 12×8/92 source recurrence directly and
 uses [Z2BinaryBlock](src/Z2BinaryBlock.lean) to preserve every step on
 a width-three block. Neither profile assumes an intermediate machine
 or the other binary chart. The earlier binary shapes stay separate.
