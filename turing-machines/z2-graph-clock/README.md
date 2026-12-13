@@ -21,6 +21,7 @@ defined transition, including paid startup. Blank counts as a symbol.
 | 41 | 4 | 162 | Ordinary line | [41×4](ordinary-41x4/README.md) | Lean: recurrence and defined execution |
 | 50 | 3 | 149 | Ordinary line | [50×3](ordinary-50x3/README.md) | Lean: recurrence and defined execution |
 | 38 | 4 | 148 | Ordinary line | [38×4](ordinary-38x4/README.md) | Lean: recurrence and defined execution |
+| 120 | 2 | 238 | Ordinary line | [120×2](ordinary-120x2/README.md) | Lean: recurrence and defined execution |
 | 126 | 2 | 250 | Ordinary line | [126×2](ordinary-126x2/README.md) | Lean: recurrence and defined execution |
 | 129 | 2 | 257 | Ordinary line | [129×2](ordinary-129x2/README.md) | Lean: recurrence and defined execution |
 | 138 | 2 | 275 | Ordinary line | [138×2](ordinary-138x2/README.md) | Lean: recurrence and defined execution |
@@ -144,4 +145,4 @@ The [32-state wrapped beeper](wrapped-six-symbol/README.md) has **139 defined ar
 
 The [161-arm 34×5 chart](ordinary-34x5/README.md) trades more states for a five-symbol alphabet. Lean checks recurrence and defined execution; the result does not claim minimality or exact Z₂ nonprovability.
 
-The two-cell compiler gives [41×4](ordinary-41x4/README.md), [51×3](ordinary-51x3/README.md), [138×2](ordinary-138x2/README.md), and [129×2](ordinary-129x2/README.md) variants. A direct four-cell lowering yields [126×2](ordinary-126x2/README.md) without relying on an intermediate chart. They use less tape alphabet, without a claim of fewer states than the higher-alphabet charts.
+The two-cell compiler gives [41×4](ordinary-41x4/README.md), [51×3](ordinary-51x3/README.md), [138×2](ordinary-138x2/README.md), and [129×2](ordinary-129x2/README.md) variants. A direct four-cell lowering yields [126×2](ordinary-126x2/README.md) without relying on an intermediate chart. Retiming those blocks yields [120×2](ordinary-120x2/README.md). They use less tape alphabet, without a claim of fewer states than the higher-alphabet charts.
