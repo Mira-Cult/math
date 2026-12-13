@@ -1,7 +1,7 @@
-# Rebuild the 83-arm proof
+# Rebuild the 82-arm proof
 
 This folder contains the complete local Lean source closure for the
-83-arm 9×10 beeper. It rebuilds the machine and required BM4 modules
+82-arm 9×10 beeper. It rebuilds the machine and required BM4 modules
 into a fresh temporary directory. It does not read math-wip or a prior
 machine build.
 
@@ -20,7 +20,7 @@ source and emitted-table hashes. Lean is run with trust zero and
 warnings as errors. The script records three legacy tactic-style linter
 settings; these do not change the proof logic.
 
-The result is `Z2Redeem83Final.recurrenceAndPaid`: this literal chart
+The result is `Z2Orphan82Final.recurrenceAndPaid`: this literal chart
 beeps infinitely often from blank and has a defined instruction at every
 time. The separate Z₂ nonprovability theorem is still open.
 

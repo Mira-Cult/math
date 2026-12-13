@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lean 4.33.0-rc1. Rebuild the 83-arm proof. Never loads a previous
+# Lean 4.33.0-rc1. Rebuild the 82-arm proof. Never loads a previous
 # machine olean. Mathlib and its package cache are external prerequisites.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -36,11 +36,11 @@ while read -r unit; do
   else
     compile "$HERE/src" "$unit"
   fi
-done < "$HERE/83.order"
+done < "$HERE/82.order"
 wire() {
   local key="$1" name="$2"
   (cd "$HERE/src"; "$LEAN" "${flags[@]}" --run "$name.lean" new) > "$OUT/$key.raw"
   (cd "$OUT"; sha256sum -c "$HERE/$key.raw.sha256")
   echo "VERIFIED $key: $OUT/$key.raw"
 }
-wire 83 Z2Redeem83Wire
+wire 82 Z2Orphan82Wire

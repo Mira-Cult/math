@@ -40,7 +40,7 @@ beeping. See the [proof and exact tables](pa-independent-beepers/README.md).
 The [Z₂ graph-clock beepers](z2-graph-clock/README.md) run the same deterministic BM4 near-seed clock in **93 arms / 18 states / 13 symbols** and **94 arms / 18 states / 12 symbols**. Their written proofs separate exact physical recurrence, Z₂ nonprovability, and a full Z₃ upper bound. Selected lemmas are Lean-checked, not the full table theorem.
 
 
-The [83-arm beeper](z2-graph-clock/ordinary-83-9x10/README.md) uses **nine states and ten symbols**, with Lean-checked blank-start recurrence.
+The [82-arm beeper](z2-graph-clock/ordinary-9x10/README.md) uses **nine states and ten symbols**, with Lean-checked blank-start recurrence.
 
 The [97-arm 10×10 variant](z2-graph-clock/ordinary-97-10x10/README.md) uses 10 states and 10 symbols. Its exact blank-start recurrence passes Lean; the Z₂ nonprovability formalization is open.
 
