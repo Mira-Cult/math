@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lean 4.33.0-rc1. Rebuild the current 82-arm chart. Never loads a previous
+# Lean 4.33.0-rc1. Rebuild one compact graph-clock chart. Never loads a previous
 # machine olean. Mathlib and its package cache are external prerequisites.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -8,7 +8,8 @@ PROFILE="${2:-82}"
 case "$PROFILE" in
   81) WIRE=Z2Entry81Wire ;;
   82) WIRE=Z2Orphan82Wire ;;
-  *) echo "profile must be 81 or 82" >&2; exit 2 ;;
+  83) WIRE=Z2NineInk83Wire ;;
+  *) echo "profile must be 81, 82, or 83" >&2; exit 2 ;;
 esac
 
 LEAN="${LEAN_RC1:-$(command -v lean)}"
