@@ -1,7 +1,7 @@
-import Z2Triple100x2_200Core
+import Z2Triple100x2_198Core
 import Z2EightInk92Final
 
-namespace Z2Triple100x2_200
+namespace Z2Triple100x2_198
 open TMLib.Sparse TMLib.Stream Z2BinaryBlock
 
 /-- The stand-alone compiler witness uses the exact inherited 92 source rows. -/
@@ -19,8 +19,8 @@ theorem aligned (n : Nat) : ∃ t, 3*n ≤ t ∧ t ≤ 11*n ∧
 theorem recurrenceAndPaid : PRE0Recurs V ∧ ∀ n, Paid raw (V.run n) :=
   recurrence coding tiled Z2EightInk92Final.recurrenceAndPaid
 
-end Z2Triple100x2_200
-#print axioms Z2Triple100x2_200.chart
-#print axioms Z2Triple100x2_200.tiled
-#print axioms Z2Triple100x2_200.aligned
-#print axioms Z2Triple100x2_200.recurrenceAndPaid
+end Z2Triple100x2_198
+#print axioms Z2Triple100x2_198.chart
+#print axioms Z2Triple100x2_198.tiled
+#print axioms Z2Triple100x2_198.aligned
+#print axioms Z2Triple100x2_198.recurrenceAndPaid

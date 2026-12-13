@@ -1,7 +1,7 @@
 import Z2BinaryBlock
 
 
-namespace Z2Triple100x2_200
+namespace Z2Triple100x2_198
 open TMLib.Sparse TMLib.Stream Z2BinaryBlock
 
 def code : Nat → Int → Nat
@@ -36,13 +36,13 @@ def duration (q x : Nat) : Nat :=
   | 12 => 3
   | 13 => 5
   | 14 => 3
-  | 15 => 5
+  | 15 => 7
   | 16 => 5
   | 17 => 5
   | 18 => 3
-  | 19 => 5
+  | 19 => 3
   | 20 => 5
-  | 21 => 3
+  | 21 => 5
   | 23 => 5
   | 24 => 3
   | 25 => 3
@@ -54,7 +54,7 @@ def duration (q x : Nat) : Nat :=
   | 32 => 5
   | 33 => 7
   | 34 => 7
-  | 35 => 5
+  | 35 => 7
   | 36 => 7
   | 37 => 3
   | 38 => 7
@@ -66,8 +66,8 @@ def duration (q x : Nat) : Nat :=
   | 44 => 7
   | 45 => 5
   | 46 => 5
-  | 47 => 3
-  | 48 => 3
+  | 47 => 5
+  | 48 => 7
   | 49 => 5
   | 50 => 5
   | 51 => 5
@@ -87,8 +87,8 @@ def duration (q x : Nat) : Nat :=
   | 65 => 5
   | 66 => 3
   | 67 => 5
-  | 68 => 3
-  | 69 => 3
+  | 68 => 5
+  | 69 => 7
   | 70 => 3
   | 71 => 5
   | 72 => 7
@@ -217,22 +217,22 @@ def rows : List Entry := [
   ⟨0,1,⟨0,.right,.work 25,none⟩⟩,
   ⟨1,0,⟨0,.right,.work 30,none⟩⟩,
   ⟨1,1,⟨1,.right,.work 35,none⟩⟩,
-  ⟨2,0,⟨1,.left,.work 46,none⟩⟩,
-  ⟨2,1,⟨0,.left,.work 43,none⟩⟩,
-  ⟨3,0,⟨0,.right,.work 54,none⟩⟩,
-  ⟨3,1,⟨0,.right,.work 57,none⟩⟩,
-  ⟨4,0,⟨0,.left,.work 65,none⟩⟩,
-  ⟨4,1,⟨0,.left,.work 69,none⟩⟩,
-  ⟨5,0,⟨0,.right,.work 64,none⟩⟩,
-  ⟨5,1,⟨1,.right,.work 77,none⟩⟩,
+  ⟨2,0,⟨1,.left,.work 43,none⟩⟩,
+  ⟨2,1,⟨0,.left,.work 48,none⟩⟩,
+  ⟨3,0,⟨0,.right,.work 52,none⟩⟩,
+  ⟨3,1,⟨0,.right,.work 55,none⟩⟩,
+  ⟨4,0,⟨0,.left,.work 62,none⟩⟩,
+  ⟨4,1,⟨0,.left,.work 66,none⟩⟩,
+  ⟨5,0,⟨0,.right,.work 73,none⟩⟩,
+  ⟨5,1,⟨1,.right,.work 78,none⟩⟩,
   ⟨6,0,⟨1,.left,.work 80,none⟩⟩,
-  ⟨6,1,⟨0,.left,.work 83,none⟩⟩,
-  ⟨7,0,⟨0,.right,.work 85,none⟩⟩,
-  ⟨7,1,⟨1,.right,.work 87,none⟩⟩,
-  ⟨8,0,⟨1,.left,.work 89,none⟩⟩,
-  ⟨8,1,⟨0,.left,.work 92,none⟩⟩,
-  ⟨9,0,⟨1,.right,.work 48,none⟩⟩,
-  ⟨9,1,⟨1,.right,.work 61,none⟩⟩,
+  ⟨6,1,⟨0,.left,.work 76,none⟩⟩,
+  ⟨7,0,⟨0,.right,.work 83,none⟩⟩,
+  ⟨7,1,⟨1,.right,.work 86,none⟩⟩,
+  ⟨8,0,⟨1,.left,.work 90,none⟩⟩,
+  ⟨8,1,⟨0,.left,.work 90,none⟩⟩,
+  ⟨9,0,⟨1,.right,.work 45,none⟩⟩,
+  ⟨9,1,⟨1,.right,.work 59,none⟩⟩,
   ⟨10,0,⟨0,.right,.work 93,none⟩⟩,
   ⟨10,1,⟨1,.right,.work 95,none⟩⟩,
   ⟨11,0,⟨0,.right,.work 17,none⟩⟩,
@@ -250,9 +250,9 @@ def rows : List Entry := [
   ⟨17,0,⟨0,.right,.work 16,none⟩⟩,
   ⟨17,1,⟨1,.right,.work 98,none⟩⟩,
   ⟨18,0,⟨1,.right,.work 17,none⟩⟩,
-  ⟨18,1,⟨0,.left,.work 52,none⟩⟩,
+  ⟨18,1,⟨0,.right,.work 1,none⟩⟩,
   ⟨19,0,⟨0,.left,.work 18,none⟩⟩,
-  ⟨19,1,⟨1,.left,.work 75,none⟩⟩,
+  ⟨19,1,⟨1,.left,.work 37,none⟩⟩,
   ⟨20,0,⟨1,.left,.work 24,none⟩⟩,
   ⟨20,1,⟨1,.left,.work 29,none⟩⟩,
   ⟨21,0,⟨0,.left,.work 0,none⟩⟩,
@@ -260,9 +260,9 @@ def rows : List Entry := [
   ⟨22,0,⟨0,.left,.work 21,none⟩⟩,
   ⟨22,1,⟨1,.left,.work 21,none⟩⟩,
   ⟨23,0,⟨0,.left,.work 22,none⟩⟩,
-  ⟨23,1,⟨1,.left,.work 41,none⟩⟩,
+  ⟨23,1,⟨1,.left,.work 40,none⟩⟩,
   ⟨24,0,⟨1,.left,.work 23,none⟩⟩,
-  ⟨24,1,⟨0,.left,.work 37,none⟩⟩,
+  ⟨24,1,⟨0,.left,.work 88,none⟩⟩,
   ⟨25,0,⟨0,.right,.work 26,none⟩⟩,
   ⟨25,1,⟨0,.right,.work 27,none⟩⟩,
   ⟨26,0,⟨0,.right,.work 10,none⟩⟩,
@@ -270,146 +270,144 @@ def rows : List Entry := [
   ⟨27,0,⟨0,.right,.work 11,none⟩⟩,
   ⟨27,1,⟨0,.left,.work 29,none⟩⟩,
   ⟨28,0,⟨1,.left,.work 22,none⟩⟩,
-  ⟨28,1,⟨0,.left,.work 68,none⟩⟩,
+  ⟨28,1,⟨0,.left,.work 65,none⟩⟩,
   ⟨29,0,⟨0,.left,.work 28,none⟩⟩,
   ⟨29,1,⟨1,.right,.work 27,none⟩⟩,
   ⟨30,0,⟨0,.right,.work 31,none⟩⟩,
   ⟨30,1,⟨1,.right,.work 34,none⟩⟩,
   ⟨31,0,⟨1,.right,.work 33,none⟩⟩,
-  ⟨31,1,⟨0,.left,.work 45,none⟩⟩,
+  ⟨31,1,⟨1,.left,.work 35,none⟩⟩,
   ⟨32,0,⟨0,.right,.work 2,none⟩⟩,
   ⟨32,1,⟨1,.right,.work 2,none⟩⟩,
   ⟨33,0,⟨0,.right,.work 32,none⟩⟩,
   ⟨33,1,⟨1,.right,.work 32,none⟩⟩,
   ⟨34,0,⟨0,.right,.work 7,none⟩⟩,
-  ⟨34,1,⟨1,.left,.work 43,none⟩⟩,
+  ⟨34,1,⟨1,.left,.work 42,none⟩⟩,
   ⟨35,0,⟨1,.right,.work 36,none⟩⟩,
-  ⟨35,1,⟨0,.right,.work 39,none⟩⟩,
+  ⟨35,1,⟨0,.right,.work 38,none⟩⟩,
   ⟨36,0,⟨1,.right,.work 1,none⟩⟩,
-  ⟨36,1,⟨0,.left,.work 38,none⟩⟩,
-  ⟨37,0,⟨1,.left,.work 41,none⟩⟩,
+  ⟨36,1,⟨0,.left,.work 19,none⟩⟩,
+  ⟨37,0,⟨0,.left,.work 8,none⟩⟩,
   ⟨37,1,⟨1,.left,.work 22,none⟩⟩,
-  ⟨38,0,⟨1,.left,.work 8,none⟩⟩,
-  ⟨38,1,⟨1,.left,.work 37,none⟩⟩,
-  ⟨39,0,⟨1,.right,.work 7,none⟩⟩,
-  ⟨39,1,⟨0,.left,.work 24,none⟩⟩,
-  ⟨40,0,⟨0,.left,.work 1,none⟩⟩,
-  ⟨40,1,⟨1,.left,.work 1,none⟩⟩,
-  ⟨41,0,⟨0,.left,.work 40,none⟩⟩,
-  ⟨41,1,⟨1,.left,.work 40,none⟩⟩,
-  ⟨42,0,⟨0,.left,.work 2,none⟩⟩,
-  ⟨42,1,⟨1,.right,.work 52,none⟩⟩,
-  ⟨43,0,⟨1,.left,.work 51,none⟩⟩,
-  ⟨43,1,⟨1,.left,.work 42,none⟩⟩,
-  ⟨44,0,⟨0,.left,.work 8,none⟩⟩,
-  ⟨44,1,⟨0,.right,.work 36,none⟩⟩,
-  ⟨45,0,⟨1,.left,.work 44,none⟩⟩,
-  ⟨45,1,⟨0,.right,.work 1,none⟩⟩,
-  ⟨46,0,⟨1,.left,.work 9,none⟩⟩,
-  ⟨46,1,⟨1,.left,.work 49,none⟩⟩,
-  ⟨47,0,⟨1,.right,.work 9,none⟩⟩,
-  ⟨47,1,⟨1,.right,.work 5,none⟩⟩,
-  ⟨48,0,⟨0,.right,.work 78,none⟩⟩,
-  ⟨48,1,⟨1,.right,.work 47,none⟩⟩,
-  ⟨49,0,⟨0,.right,.work 50,none⟩⟩,
-  ⟨49,1,⟨1,.right,.work 53,none⟩⟩,
-  ⟨50,0,⟨0,.right,.work 59,none⟩⟩,
-  ⟨50,1,⟨1,.right,.work 45,none⟩⟩,
-  ⟨51,0,⟨0,.right,.work 44,none⟩⟩,
-  ⟨51,1,⟨1,.left,.work 2,none⟩⟩,
-  ⟨52,0,⟨0,.left,.work 41,none⟩⟩,
-  ⟨52,1,⟨0,.left,.work 51,none⟩⟩,
-  ⟨53,0,⟨1,.right,.work 59,none⟩⟩,
-  ⟨53,1,⟨1,.right,.work 13,none⟩⟩,
-  ⟨54,0,⟨1,.right,.work 55,none⟩⟩,
-  ⟨54,1,⟨0,.right,.work 56,none⟩⟩,
-  ⟨55,0,⟨1,.right,.work 0,none⟩⟩,
-  ⟨55,1,⟨1,.left,.work 79,none⟩⟩,
-  ⟨56,0,⟨0,.right,.work 0,none⟩⟩,
-  ⟨56,1,⟨1,.left,.work 64,none⟩⟩,
-  ⟨57,0,⟨1,.right,.work 58,none⟩⟩,
-  ⟨57,1,⟨0,.right,.work 59,none⟩⟩,
-  ⟨58,0,⟨0,.right,.work 5,none⟩⟩,
-  ⟨58,1,⟨0,.right,.work 7,none⟩⟩,
-  ⟨59,0,⟨1,.right,.work 63,none⟩⟩,
-  ⟨59,1,⟨1,.left,.work 61,none⟩⟩,
-  ⟨60,0,⟨0,.left,.work 79,none⟩⟩,
-  ⟨60,1,⟨0,.right,.work 9,none⟩⟩,
-  ⟨61,0,⟨1,.right,.work 60,none⟩⟩,
-  ⟨61,1,⟨0,.right,.work 60,none⟩⟩,
-  ⟨62,0,⟨0,.right,.work 4,none⟩⟩,
-  ⟨62,1,⟨1,.right,.work 4,none⟩⟩,
-  ⟨63,0,⟨0,.right,.work 62,none⟩⟩,
-  ⟨63,1,⟨1,.right,.work 62,none⟩⟩,
-  ⟨64,0,⟨1,.right,.work 13,none⟩⟩,
-  ⟨64,1,⟨1,.right,.work 76,none⟩⟩,
-  ⟨65,0,⟨0,.left,.work 66,none⟩⟩,
-  ⟨65,1,⟨0,.left,.work 49,none⟩⟩,
-  ⟨66,0,⟨0,.left,.work 68,none⟩⟩,
-  ⟨66,1,⟨0,.right,.work 53,none⟩⟩,
-  ⟨67,0,⟨0,.left,.work 10,none⟩⟩,
-  ⟨67,1,⟨1,.left,.work 10,none⟩⟩,
-  ⟨68,0,⟨0,.left,.work 67,none⟩⟩,
-  ⟨68,1,⟨1,.left,.work 67,none⟩⟩,
-  ⟨69,0,⟨0,.left,.work 70,none⟩⟩,
-  ⟨69,1,⟨1,.left,.work 71,none⟩⟩,
-  ⟨70,0,⟨0,.left,.work 74,none⟩⟩,
-  ⟨70,1,⟨1,.right,.work 30,none⟩⟩,
-  ⟨71,0,⟨0,.left,.work 4,none⟩⟩,
-  ⟨71,1,⟨0,.right,.work 72,none⟩⟩,
-  ⟨72,0,⟨0,.right,.work 47,none⟩⟩,
-  ⟨72,1,⟨0,.left,.work 71,none⟩⟩,
-  ⟨73,0,⟨0,.left,.work 11,none⟩⟩,
-  ⟨73,1,⟨1,.left,.work 11,none⟩⟩,
-  ⟨74,0,⟨0,.left,.work 73,none⟩⟩,
-  ⟨74,1,⟨1,.left,.work 73,none⟩⟩,
+  ⟨38,0,⟨1,.right,.work 7,none⟩⟩,
+  ⟨38,1,⟨0,.left,.work 24,none⟩⟩,
+  ⟨39,0,⟨0,.left,.work 1,none⟩⟩,
+  ⟨39,1,⟨1,.left,.work 1,none⟩⟩,
+  ⟨40,0,⟨0,.left,.work 39,none⟩⟩,
+  ⟨40,1,⟨1,.left,.work 39,none⟩⟩,
+  ⟨41,0,⟨0,.left,.work 2,none⟩⟩,
+  ⟨41,1,⟨0,.right,.work 76,none⟩⟩,
+  ⟨42,0,⟨1,.right,.work 13,none⟩⟩,
+  ⟨42,1,⟨1,.left,.work 41,none⟩⟩,
+  ⟨43,0,⟨1,.left,.work 9,none⟩⟩,
+  ⟨43,1,⟨1,.left,.work 46,none⟩⟩,
+  ⟨44,0,⟨1,.right,.work 9,none⟩⟩,
+  ⟨44,1,⟨1,.right,.work 5,none⟩⟩,
+  ⟨45,0,⟨0,.right,.work 79,none⟩⟩,
+  ⟨45,1,⟨1,.right,.work 44,none⟩⟩,
+  ⟨46,0,⟨0,.right,.work 47,none⟩⟩,
+  ⟨46,1,⟨1,.right,.work 50,none⟩⟩,
+  ⟨47,0,⟨0,.right,.work 57,none⟩⟩,
+  ⟨47,1,⟨1,.right,.work 18,none⟩⟩,
+  ⟨48,0,⟨1,.left,.work 49,none⟩⟩,
+  ⟨48,1,⟨0,.left,.work 49,none⟩⟩,
+  ⟨49,0,⟨0,.right,.work 51,none⟩⟩,
+  ⟨49,1,⟨1,.left,.work 2,none⟩⟩,
+  ⟨50,0,⟨1,.right,.work 57,none⟩⟩,
+  ⟨50,1,⟨1,.right,.work 13,none⟩⟩,
+  ⟨51,0,⟨1,.left,.work 41,none⟩⟩,
+  ⟨51,1,⟨0,.right,.work 36,none⟩⟩,
+  ⟨52,0,⟨1,.right,.work 53,none⟩⟩,
+  ⟨52,1,⟨0,.right,.work 54,none⟩⟩,
+  ⟨53,0,⟨1,.right,.work 0,none⟩⟩,
+  ⟨53,1,⟨1,.left,.work 69,none⟩⟩,
+  ⟨54,0,⟨0,.right,.work 0,none⟩⟩,
+  ⟨54,1,⟨1,.left,.work 42,none⟩⟩,
+  ⟨55,0,⟨1,.right,.work 56,none⟩⟩,
+  ⟨55,1,⟨0,.right,.work 57,none⟩⟩,
+  ⟨56,0,⟨0,.right,.work 5,none⟩⟩,
+  ⟨56,1,⟨0,.right,.work 7,none⟩⟩,
+  ⟨57,0,⟨1,.right,.work 61,none⟩⟩,
+  ⟨57,1,⟨1,.left,.work 59,none⟩⟩,
+  ⟨58,0,⟨0,.left,.work 69,none⟩⟩,
+  ⟨58,1,⟨0,.right,.work 9,none⟩⟩,
+  ⟨59,0,⟨1,.right,.work 58,none⟩⟩,
+  ⟨59,1,⟨0,.right,.work 58,none⟩⟩,
+  ⟨60,0,⟨0,.right,.work 4,none⟩⟩,
+  ⟨60,1,⟨1,.right,.work 4,none⟩⟩,
+  ⟨61,0,⟨0,.right,.work 60,none⟩⟩,
+  ⟨61,1,⟨1,.right,.work 60,none⟩⟩,
+  ⟨62,0,⟨0,.left,.work 63,none⟩⟩,
+  ⟨62,1,⟨0,.left,.work 46,none⟩⟩,
+  ⟨63,0,⟨0,.left,.work 65,none⟩⟩,
+  ⟨63,1,⟨0,.right,.work 50,none⟩⟩,
+  ⟨64,0,⟨0,.left,.work 10,none⟩⟩,
+  ⟨64,1,⟨1,.left,.work 10,none⟩⟩,
+  ⟨65,0,⟨0,.left,.work 64,none⟩⟩,
+  ⟨65,1,⟨1,.left,.work 64,none⟩⟩,
+  ⟨66,0,⟨0,.left,.work 67,none⟩⟩,
+  ⟨66,1,⟨1,.left,.work 68,none⟩⟩,
+  ⟨67,0,⟨0,.left,.work 72,none⟩⟩,
+  ⟨67,1,⟨1,.right,.work 30,none⟩⟩,
+  ⟨68,0,⟨0,.left,.work 4,none⟩⟩,
+  ⟨68,1,⟨0,.right,.work 70,none⟩⟩,
+  ⟨69,0,⟨0,.left,.work 68,none⟩⟩,
+  ⟨69,1,⟨0,.right,.work 44,none⟩⟩,
+  ⟨70,0,⟨0,.right,.work 44,none⟩⟩,
+  ⟨70,1,⟨0,.right,.work 58,none⟩⟩,
+  ⟨71,0,⟨0,.left,.work 11,none⟩⟩,
+  ⟨71,1,⟨1,.left,.work 11,none⟩⟩,
+  ⟨72,0,⟨0,.left,.work 71,none⟩⟩,
+  ⟨72,1,⟨1,.left,.work 71,none⟩⟩,
+  ⟨73,0,⟨0,.right,.work 74,none⟩⟩,
+  ⟨73,1,⟨1,.right,.work 77,none⟩⟩,
+  ⟨74,0,⟨0,.left,.work 76,none⟩⟩,
+  ⟨74,1,⟨1,.left,.work 42,none⟩⟩,
   ⟨75,0,⟨1,.left,.work 6,none⟩⟩,
   ⟨75,1,⟨1,.right,.work 80,none⟩⟩,
-  ⟨76,0,⟨1,.right,.work 5,none⟩⟩,
-  ⟨76,1,⟨1,.left,.work 77,none⟩⟩,
-  ⟨77,0,⟨1,.right,.work 78,none⟩⟩,
-  ⟨77,1,⟨0,.right,.work 78,none⟩⟩,
-  ⟨78,0,⟨1,.left,.work 79,none⟩⟩,
-  ⟨78,1,⟨0,.right,.work 5,none⟩⟩,
-  ⟨79,0,⟨0,.left,.work 71,none⟩⟩,
-  ⟨79,1,⟨0,.right,.work 47,none⟩⟩,
+  ⟨76,0,⟨1,.left,.work 75,none⟩⟩,
+  ⟨76,1,⟨1,.left,.work 82,none⟩⟩,
+  ⟨77,0,⟨1,.right,.work 5,none⟩⟩,
+  ⟨77,1,⟨1,.left,.work 78,none⟩⟩,
+  ⟨78,0,⟨1,.right,.work 79,none⟩⟩,
+  ⟨78,1,⟨0,.right,.work 79,none⟩⟩,
+  ⟨79,0,⟨1,.left,.work 69,none⟩⟩,
+  ⟨79,1,⟨0,.right,.work 5,none⟩⟩,
   ⟨80,0,⟨1,.left,.work 81,none⟩⟩,
-  ⟨80,1,⟨0,.left,.work 82,none⟩⟩,
-  ⟨81,0,⟨0,.left,.work 6,none⟩⟩,
+  ⟨80,1,⟨0,.left,.work 81,none⟩⟩,
+  ⟨81,0,⟨1,.right,.work 42,none⟩⟩,
   ⟨81,1,⟨1,.left,.work 6,none⟩⟩,
-  ⟨82,0,⟨1,.right,.work 64,none⟩⟩,
-  ⟨82,1,⟨1,.left,.work 6,none⟩⟩,
-  ⟨83,0,⟨1,.left,.work 75,none⟩⟩,
-  ⟨83,1,⟨1,.left,.work 84,none⟩⟩,
-  ⟨84,0,⟨0,.left,.work 6,none⟩⟩,
-  ⟨84,1,⟨0,.right,.work 64,none⟩⟩,
-  ⟨85,0,⟨1,.right,.work 86,none⟩⟩,
-  ⟨85,1,⟨1,.right,.work 39,none⟩⟩,
-  ⟨86,0,⟨0,.left,.work 36,none⟩⟩,
-  ⟨86,1,⟨0,.left,.work 18,none⟩⟩,
-  ⟨87,0,⟨1,.right,.work 88,none⟩⟩,
-  ⟨87,1,⟨0,.right,.work 88,none⟩⟩,
-  ⟨88,0,⟨1,.right,.work 7,none⟩⟩,
-  ⟨88,1,⟨0,.right,.work 7,none⟩⟩,
-  ⟨89,0,⟨1,.left,.work 90,none⟩⟩,
-  ⟨89,1,⟨0,.left,.work 91,none⟩⟩,
-  ⟨90,0,⟨1,.right,.work 35,none⟩⟩,
-  ⟨90,1,⟨1,.left,.work 8,none⟩⟩,
-  ⟨91,0,⟨0,.right,.work 64,none⟩⟩,
+  ⟨82,0,⟨0,.left,.work 6,none⟩⟩,
+  ⟨82,1,⟨0,.right,.work 73,none⟩⟩,
+  ⟨83,0,⟨1,.right,.work 84,none⟩⟩,
+  ⟨83,1,⟨1,.right,.work 38,none⟩⟩,
+  ⟨84,0,⟨0,.left,.work 84,none⟩⟩,
+  ⟨84,1,⟨0,.left,.work 85,none⟩⟩,
+  ⟨85,0,⟨1,.left,.work 8,none⟩⟩,
+  ⟨85,1,⟨0,.left,.work 89,none⟩⟩,
+  ⟨86,0,⟨1,.right,.work 87,none⟩⟩,
+  ⟨86,1,⟨0,.right,.work 87,none⟩⟩,
+  ⟨87,0,⟨1,.right,.work 7,none⟩⟩,
+  ⟨87,1,⟨0,.right,.work 7,none⟩⟩,
+  ⟨88,0,⟨1,.left,.work 40,none⟩⟩,
+  ⟨89,0,⟨0,.left,.work 40,none⟩⟩,
+  ⟨90,0,⟨1,.left,.work 91,none⟩⟩,
+  ⟨90,1,⟨1,.left,.work 92,none⟩⟩,
+  ⟨91,0,⟨1,.right,.work 35,none⟩⟩,
   ⟨91,1,⟨1,.left,.work 8,none⟩⟩,
-  ⟨92,0,⟨1,.left,.work 90,none⟩⟩,
-  ⟨92,1,⟨1,.left,.work 44,none⟩⟩,
+  ⟨92,0,⟨0,.right,.work 50,none⟩⟩,
+  ⟨92,1,⟨0,.right,.work 84,none⟩⟩,
   ⟨93,0,⟨0,.right,.work 94,none⟩⟩,
-  ⟨93,1,⟨0,.right,.work 55,none⟩⟩,
+  ⟨93,1,⟨0,.right,.work 53,none⟩⟩,
   ⟨94,0,⟨1,.right,.work 7,none⟩⟩,
-  ⟨94,1,⟨0,.left,.work 65,none⟩⟩,
+  ⟨94,1,⟨0,.left,.work 62,none⟩⟩,
   ⟨95,0,⟨1,.right,.work 96,none⟩⟩,
   ⟨95,1,⟨0,.right,.work 97,none⟩⟩,
   ⟨96,0,⟨0,.left,.work 25,none⟩⟩,
   ⟨96,1,⟨0,.right,.work 10,none⟩⟩,
   ⟨97,0,⟨1,.right,.work 11,none⟩⟩,
   ⟨97,1,⟨0,.left,.work 29,none⟩⟩,
-  ⟨98,0,⟨0,.left,.work 67,none⟩⟩,
+  ⟨98,0,⟨0,.left,.work 64,none⟩⟩,
   ⟨98,1,⟨1,.right,.work 10,none⟩⟩,
   ⟨99,0,⟨1,.right,.work 97,none⟩⟩,
   ⟨99,1,⟨1,.right,.work 98,none⟩⟩
@@ -425,7 +423,7 @@ def localDest : Destination → Bool
 set_option maxRecDepth 16000
 set_option maxHeartbeats 32000000
 
-theorem chart : UniqueKeys rows ∧ rows.length = 200 ∧
+theorem chart : UniqueKeys rows ∧ rows.length = 198 ∧
     (rows.flatMap fun e=>[e.read,e.arm.write]).eraseDups.length = 2 ∧
     (rows.map Entry.state).eraseDups.length = 100 ∧
     ((rows.filter (fun e=>e.arm.pre.isSome)).map (fun e=>(e.state,e.read,e.arm))) =
@@ -527,6 +525,6 @@ private theorem batch22 : Checks ((parent.drop 88).take 4) raw layout := by
 theorem folded : Checks parent raw layout := by
   exact combine batch0 (combine batch1 (combine batch2 (combine batch3 (combine batch4 (combine batch5 (combine batch6 (combine batch7 (combine batch8 (combine batch9 (combine batch10 (combine batch11 (combine batch12 (combine batch13 (combine batch14 (combine batch15 (combine batch16 (combine batch17 (combine batch18 (combine batch19 (combine batch20 (combine batch21 batch22)))))))))))))))))))))
 
-end Z2Triple100x2_200
-#print axioms Z2Triple100x2_200.chart
-#print axioms Z2Triple100x2_200.folded
+end Z2Triple100x2_198
+#print axioms Z2Triple100x2_198.chart
+#print axioms Z2Triple100x2_198.folded

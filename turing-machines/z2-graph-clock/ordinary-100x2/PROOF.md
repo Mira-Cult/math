@@ -1,11 +1,11 @@
-# Three-cell clock: 100 states, 2 symbols, 200 paid arms
+# Three-cell clock: 100 states, 2 symbols, 198 paid arms
 
 **Claim.** On an unwrapped two-way tape, start in q0 at position 0
 with all cells 0. Every step has a defined left or right move. The
 machine emits infinitely many 0s. Its only marked instruction is
-**(16,1) → 1 R 1**, with PRE0 before the move. All 200 keys are defined.
+**(16,1) → 1 R 1**, with PRE0 before the move. 198 keys are defined; (88,1) and (89,1) are the only holes.
 
-[Z2Triple100x2_200.recurrenceAndPaid](../lean-9x10/src/Z2Triple100x2_200.lean)
+[Z2Triple100x2_198.recurrenceAndPaid](../lean-9x10/src/Z2Triple100x2_198.lean)
 proves `PRE0Recurs V ∧ ∀ n, Paid raw (V.run n)` for this literal chart
 in the [sparse semantics](../lean-9x10/src/TMLib/Sparse.lean).
 This is the deterministic cap-one graph clock. The theorem does not
@@ -61,18 +61,18 @@ This compilation starts from eight letters, so every possible three-bit
 word has a meaning. The decoder reads the first two bits, writing a
 tentative bit each time. The third bit identifies the source instruction
 and determines whether to emit. If the move is against the scan, the
-return path repairs both earlier bits and exits after five moves. If
+return path normally repairs both earlier bits and exits after five moves. If
 the move continues with the scan, the decoder can exit at once, revisit
 the middle bit, or revisit both. That costs three, five or seven moves
 before the next block. Crossing to its opposite end, when required,
 costs two additional silent moves.
 
 The compiler can deliberately revisit a bit or temporarily complement
-it to let two repair paths share a state. 10 such choices yield
-177 controls and 271 keys before packing. Two obligations sharing a
+it to let two repair paths share a state. Thirteen scratch adjustments and two extra returns on source keys (1,7) and (6,0) yield
+185 controls and 279 keys before packing. Two obligations sharing a
 physical key must agree on write, direction, event and the destination
-after packing. The result uses 100 controls and 200 keys. Among the 92
-source instructions, 42, 29, 19 and 2 take 3, 5, 7 and 9 moves respectively.
+after packing. The result uses 100 controls and 198 keys. Among the 92
+source instructions, 38, 29, 23 and 2 take 3, 5, 7 and 9 moves respectively.
 This is a checked construction, not an optimality claim.
 
 ## Why it works on every step
@@ -100,11 +100,11 @@ This is a checked construction, not an optimality claim.
    event word. This guard is stronger than the finite neighboring-letter
    test used to propose the allocation.
 
-3. **All instructions.** The [literal core](../lean-9x10/src/Z2Triple100x2_200Core.lean)
+3. **All instructions.** The [literal core](../lean-9x10/src/Z2Triple100x2_198Core.lean)
    checks each of the 92 rows using its declared duration. The small
    batches bound replay memory, not the mathematical domain. The proof
    `folded` joins them and `tiled` transfers the result to the source.
-   `chart` checks the 200 distinct keys, full state and bit counts,
+   `chart` checks the 198 distinct keys, full state and bit counts,
    legal moving destinations and unique mark. It uses no axioms;
    `folded` and `tiled` use only propext.
 
@@ -125,29 +125,29 @@ From this folder, with [Goucher's development](https://github.com/apgoucher/z2_e
 git clone https://github.com/apgoucher/z2_eq_bm4.git /path/to/z2_eq_bm4
 git -C /path/to/z2_eq_bm4 checkout --detach 9bd7bb00bf9f6f191be45704c38b9f019278765c
 (cd /path/to/z2_eq_bm4 && lake exe cache get)
-CHECK_NATIVE=1 bash ../lean-9x10/check.sh /path/to/z2_eq_bm4 200-100
+CHECK_NATIVE=1 bash ../lean-9x10/check.sh /path/to/z2_eq_bm4 198
 ```
 
 The script checks the source digests and builds 23 BM4 units and 158 local
 units in a fresh object directory with Lean 4.33.0-rc1 (62eed1db4d67),
 `--trust=0` and warnings as errors. It uses only the specified package
 cache; named legacy modules have tactic-style linter exceptions.
-The [serializer](../lean-9x10/src/Z2Triple100x2_200Wire.lean) checks
+The [serializer](../lean-9x10/src/Z2Triple100x2_198Wire.lean) checks
 both tables against these SHA-256 digests:
 
 * Source: `11418c1bb85c8f596fff85efb9562970e81a0103f40f40af8aede25504657192`
-* Binary: `d99c5ff0217f81bd5b4b1b34429c0b20cf584429c84e47cae2687aabc702c50e`
+* Binary: `6c62a619512e6ccd21e14e51ead88169c8cd5f8b8a67cccb8b14d16cdc7e8562`
 
 Omit `CHECK_NATIVE=1` to skip the separate [Racket replay](check.rkt).
 It checks 92 × 8 neighboring words, exhaustive for this codebook.
-Every paid key has a local witness. All 200 single-key deletions,
+Every paid key has a local witness. All 198 single-key deletions,
 a reversed move, an extra startup PRE and loss of the mark fail this
 local contract. This does not prove every key necessary for the blank
 trajectory alone.
 
-In the finite blank comparison, 5,317,668 source moves take 24,597,632
+In the finite blank comparison, 5,317,668 source moves take 24,723,968
 physical moves and end at q5, head 15,102. Zero-based triples
-(source tick, physical tick, physical head) are (83,443,−1) and
-(1351,6389,−1). It visits all 92 source keys and 198 binary keys.
-The other two, (68,0) and (74,0), remain charged. The unbounded
+(source tick, physical tick, physical head) are (83,457,−1) and
+(1351,6553,−1). It visits all 92 source keys and 196 binary keys.
+The other two, (65,0) and (72,0), remain charged. The unbounded
 claim follows from the proof above, not from this finite run.
