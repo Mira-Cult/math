@@ -15,7 +15,7 @@ defined transition, including paid startup. Blank counts as a symbol.
 | 15 | 7 | 100 | Ordinary line | [15×7](ordinary-15x7/README.md) | Lean: recurrence and defined execution |
 | 14 | 7 | 95 | Ordinary line | [14×7](ordinary-14x7/README.md) | Lean: recurrence and defined execution |
 | 20 | 6 | 116 | Ordinary line | [20×6](ordinary-20x6/README.md) | Lean: recurrence and defined execution |
-| 19 | 6 | 108 | Ordinary line | [19×6](ordinary-19x6/README.md) | Lean: recurrence and defined execution |
+| 19 | 6 | 107 | Ordinary line | [19×6](ordinary-19x6/README.md) | Lean: recurrence and defined execution |
 | 18 | 12 | 94 | Ordinary line | [94-arm table](machines/z2-prelude-ink-share94-12.raw) | Written: Z₂ separation and Z₃ upper bound |
 | 23 | 7 | 114 | Ordinary line | [23×7](ordinary-114/README.md) | Lean: recurrence and defined execution |
 | 18 | 13 | 93 | Ordinary line | [93-arm table](machines/z2-prelude-ink-share93-13.raw) | Written: Z₂ separation and Z₃ upper bound |
@@ -122,7 +122,7 @@ The [114-arm ordinary beeper](ordinary-114/README.md) has 23 working states and 
 
 ## Ordinary tape: six symbols
 
-The [108-arm 19×6 chart](ordinary-19x6/README.md) reduces the six-symbol ordinary-tape construction by one state and eight arms. Lean checks its exact blank-start recurrence and defined execution.
+The [107-arm 19×6 chart](ordinary-19x6/README.md) reduces the six-symbol ordinary-tape construction by one state and nine arms. Lean checks its exact blank-start recurrence and defined execution.
 
 [![Standard transition table preview](../atlas/z2-clock19x6-preview.svg)](../atlas/z2-clock19x6.svg)
 
