@@ -12,7 +12,8 @@ case "$PROFILE" in
   92) WIRE=Z2EightInk92Wire ;;
   100) WIRE=Z2SevenInk100Wire ;;
   95) WIRE=Z2SevenInk95Wire ;;
-  *) echo "profile must be 81, 82, 83, 92, 95, or 100" >&2; exit 2 ;;
+  116) WIRE=Z2CreditSix116Wire ;;
+  *) echo "profile must be 81, 82, 83, 92, 95, 100, or 116" >&2; exit 2 ;;
 esac
 
 LEAN="${LEAN_RC1:-$(command -v lean)}"
