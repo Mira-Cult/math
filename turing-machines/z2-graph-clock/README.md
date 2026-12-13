@@ -2,6 +2,27 @@
 
 **Mira Cult**
 
+The charts below start from blank tape. Each row is a different
+machine shape; none is claimed minimal. The arm counts include every
+defined transition, including paid startup. Blank counts as a symbol.
+
+| States | Symbols | Arms | Tape | Exact chart | Proof status |
+|---:|---:|---:|---|---|---|
+| 9 | 10 | 82 | Ordinary line | [9×10](ordinary-9x10/README.md) | Lean: recurrence and defined execution |
+| 10 | 9 | 83 | Ordinary line | [10×9](ordinary-10x9/README.md) | Lean: recurrence and defined execution |
+| 10 | 10 | 81 | Ordinary line | [10×10](ordinary-10x10/README.md) | Lean: recurrence and defined execution |
+| 12 | 8 | 92 | Ordinary line | [12×8](ordinary-12x8/README.md) | Lean: recurrence and defined execution |
+| 18 | 12 | 94 | Ordinary line | [94-arm table](machines/z2-prelude-ink-share94-12.raw) | Written: Z₂ separation and Z₃ upper bound |
+| 23 | 7 | 114 | Ordinary line | [23×7](ordinary-114/README.md) | Lean: recurrence and defined execution |
+| 18 | 13 | 93 | Ordinary line | [93-arm table](machines/z2-prelude-ink-share93-13.raw) | Written: Z₂ separation and Z₃ upper bound |
+| 32 | 6 | 139 | Wrapped two-lane tape | [32×6](wrapped-six-symbol/README.md) | Written refinement and finite replay |
+
+The written Z₂ separation below applies to the exact 93- and 94-arm
+charts. Do not read it as a Lean nonprovability proof for the compact
+variants: their exact Z₂ nonprovability remains open.
+
+## Original ordinary-tape charts: 93 and 94 arms
+
 An ordinary deterministic, one-tape machine with **93 defined arms,
 18 working states, and 13 tape symbols** emits infinitely many marked
 transition events from a blank tape. A companion uses **94 arms, 18
@@ -77,10 +98,16 @@ The [83-arm beeper](ordinary-10x9/README.md) trades arms for one fewer tape symb
 
 [![Standard atlas preview for the nine-symbol beeper](../atlas/z2-clock10x9-preview.svg)](../atlas/z2-clock10x9.svg)
 
+## Ordinary tape: twelve states and eight symbols
+
+The [92-arm beeper](ordinary-12x8/README.md) keeps only eight symbols. Lean checks the exact blank-start recurrence and proves the two leftover startup cells are permanently out of reach.
+
+[![Standard atlas preview for the eight-symbol beeper](../atlas/z2-clock12x8-preview.svg)](../atlas/z2-clock12x8.svg)
+
 ## Ordinary tape: seven symbols
 
 The [114-arm ordinary beeper](ordinary-114/README.md) has 23 working states and seven symbols. The package includes the exact table, standard rendering, and a written proof of the machine refinement. Lean checks blank-start recurrence and paid execution; the exact chart's Lean proof of Z₂ nonprovability remains open.
 
 ## Wrapped tape: six symbols
 
-The [32-state wrapped beeper](wrapped-six-symbol/README.md) has **139 defined arms and six tape symbols** on an infinite two-lane tape. It starts blank and marks one transition. The package includes the exact table, a standard rendering, a written transport argument and reproducible replays. It is a separate geometry, not a replacement for either ordinary-tape table above.
+The [32-state wrapped beeper](wrapped-six-symbol/README.md) has **139 defined arms and six tape symbols** on an infinite two-lane tape. It starts blank and marks one transition. The package includes the exact table, a standard rendering, a written transport argument and reproducible replays. It is a separate geometry, not a replacement for the ordinary-tape charts above.
