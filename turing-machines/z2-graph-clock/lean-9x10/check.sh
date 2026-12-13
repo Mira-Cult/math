@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
-# Lean 4.33.0-rc1. Build one profile or the union. Never loads a previous
+# Lean 4.33.0-rc1. Rebuild the 83-arm proof. Never loads a previous
 # machine olean. Mathlib and its package cache are external prerequisites.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 UP="$(cd "${1:?path to apgoucher/z2_eq_bm4 with mathlib cache}" && pwd)"
-CASE="${2:-all}"
-case "$CASE" in 83|86|87|all) ;; *) echo 'profile must be 83, 86, 87 or all' >&2;exit 2;; esac
 LEAN="${LEAN_RC1:-$(command -v lean)}"
 LEAN="$(cd "$(dirname "$LEAN")" && pwd)/$(basename "$LEAN")"
 (cd "$UP"; "$LEAN" --version | grep -F 62eed1db4d67)
@@ -38,13 +36,11 @@ while read -r unit; do
   else
     compile "$HERE/src" "$unit"
   fi
-done < "$HERE/$CASE.order"
+done < "$HERE/83.order"
 wire() {
   local key="$1" name="$2"
   (cd "$HERE/src"; "$LEAN" "${flags[@]}" --run "$name.lean" new) > "$OUT/$key.raw"
   (cd "$OUT"; sha256sum -c "$HERE/$key.raw.sha256")
   echo "VERIFIED $key: $OUT/$key.raw"
 }
-if [ "$CASE" = 83 ] || [ "$CASE" = all ]; then wire 83 Z2Redeem83Wire; fi
-if [ "$CASE" = 86 ] || [ "$CASE" = all ]; then wire 86 Z2Divide86Wire; fi
-if [ "$CASE" = 87 ] || [ "$CASE" = all ]; then wire 87 Z2Divide19Wire; fi
+wire 83 Z2Redeem83Wire

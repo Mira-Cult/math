@@ -52,17 +52,12 @@ implementation and would not on their own prove recurrence.
 
 ## Ordinary tape: nine states and ten symbols
 
-| Defined arms | Working states | Symbols | Exact package |
-|---:|---:|---:|---|
-| **83** | 9 | 10 | [Direct-stock variant](ordinary-83-9x10/README.md) |
-| 86 | 9 | 10 | [Stock-repaint variant](ordinary-86-9x10/README.md) |
+The [83-arm beeper](ordinary-83-9x10/README.md) has nine working states
+and ten tape symbols. Lean checks its exact blank-start recurrence and
+proves that every executed instruction is defined. Its exact Z₂
+nonprovability proof is in progress.
 
-[Shared written proof and formalization scope](FRONTIER-9X10.md).
-
-Lean checks blank-start recurrence and that all executed instructions are
-defined for both literal charts. The 83-arm version shortens a silent
-stock phase and has a new timing proof; it is not a recoloring of the
-86-arm chart. Their exact Z₂ nonprovability proofs are in progress.
+[Written proof](FRONTIER-9X10.md) · [Shared Lean build](lean-9x10/README.md)
 
 [![Standard atlas preview for the 83-arm beeper](../atlas/z2-clock83-9x10-preview.svg)](../atlas/z2-clock83-9x10.svg)
 

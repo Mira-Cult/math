@@ -1,33 +1,29 @@
-# Rebuild the 9×10 proofs
+# Rebuild the 83-arm proof
 
-This folder contains the shared Lean source closure for the 83-arm and
-86-arm releases and their 87-arm predecessor. It rebuilds all local
-machine modules and the needed BM4 source modules into a fresh temporary
-directory. It does not read the private repository or earlier machine
-build artifacts.
+This folder contains the complete local Lean source closure for the
+83-arm 9×10 beeper. It rebuilds the machine and required BM4 modules
+into a fresh temporary directory. It does not read math-wip or a prior
+machine build.
 
-Prerequisites: Lean 4.33.0-rc1 (the included `lean-toolchain`), Git,
-Bash, and the package cache for the pinned public BM4 project.
+Use Bash, Git, Lean 4.33.0-rc1 (the included `lean-toolchain`), and
+the package cache from the pinned public BM4 project:
 
 ```sh
 git clone https://github.com/apgoucher/z2_eq_bm4.git
 git -C z2_eq_bm4 checkout --detach 9bd7bb00bf9f6f191be45704c38b9f019278765c
 (cd z2_eq_bm4 && lake exe cache get)
-bash check.sh ./z2_eq_bm4 83   # or 86, 87, all
+bash check.sh ./z2_eq_bm4
 ```
 
-Pass the absolute BM4 checkout path if building from another directory.
-If needed, set `LEAN_RC1` to the matching Lean binary. The script verifies
-source and emitted-table hashes, not an executable hash. Its Lean invocations
-use trust zero and treat warnings as errors. See the script for three
-legacy tactic-style linter settings, which do not change the logic.
+If needed, set `LEAN_RC1` to the matching Lean binary. The script checks
+source and emitted-table hashes. Lean is run with trust zero and
+warnings as errors. The script records three legacy tactic-style linter
+settings; these do not change the proof logic.
 
-For the two release charts, the final theorems are
-`Z2Redeem83Final.recurrenceAndPaid` and `Z2Divide86Final.recurrenceAndPaid`.
-Each proves actual infinite marked recurrence and a defined instruction at
-every time on the literal blank start. Neither is a Z₂ nonprovability theorem.
+The result is `Z2Redeem83Final.recurrenceAndPaid`: this literal chart
+beeps infinitely often from blank and has a defined instruction at every
+time. The separate Z₂ nonprovability theorem is still open.
 
-The external BM4 project is Andrew Goucher's
-[proof and source](https://github.com/apgoucher/z2_eq_bm4/tree/9bd7bb00bf9f6f191be45704c38b9f019278765c).
-The pinned dependency manifest uses Mathlib revision
+The external BM4 proof is [Andrew Goucher's pinned source](https://github.com/apgoucher/z2_eq_bm4/tree/9bd7bb00bf9f6f191be45704c38b9f019278765c);
+its dependency manifest uses Mathlib revision
 `eba3d887fc52c98627f4b81507c0efc3096e91b9`.

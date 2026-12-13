@@ -1,10 +1,8 @@
-# Shared proof for the 9×10 beepers
+# Proof outline for the 9×10 beeper
 
-The two releases use an ordinary head on an unbounded tape, with one marked
-transition. They have separate literal tables and separate blank-start
-certificates. The 83-arm chart is smaller on arms at the same state and
-symbol counts. The 86-arm chart is retained because its logical program
-has the earlier timing.
+The 83-arm release uses one head on an ordinary unbounded tape,
+with a single marked transition. Its exact blank-start recurrence and
+definedness are verified in Lean.
 
 ## Shared argument for recurrence
 
@@ -22,23 +20,21 @@ finite prefixes. The refinement also accounts for every transition of
 the infinite blank run. It does not assert all-play termination for an
 arbitrary infinitely branching scheduler.
 
-Both charts use the same finite ribbon proof rule. A role names a logical
+The chart uses a finite ribbon proof rule. A role names a logical
 control, a physical control, arrival direction and the grammar types on
 both sides of the head. After a read, remove its front edge; reversal
 exchanges the exposed and retained ray types. The new write must prepend
 a valid edge to the retained ray, and the exposed ray must be admitted
 by the successor's front type. This preserves the tape relation even
-outside a tested prefix. In each chart the hot closure and the exact
-blank-to-typed seam are proved separately. Induction from the seam gives
-agreement on all emitted marks for that chart's matching logical
-program, not equality of ticks between the 83- and 86-arm machines.
+outside a tested prefix. The hot closure and the exact blank-to-typed seam are proved separately.
+Induction from the seam gives agreement on all emitted marks with the
+matching logical program.
 
 The 83-arm program changes the stock proof before applying that rule.
 Its burn-only and refund-only scans distinguish operations that previously
 shared a pivot marker. The reservation can therefore be erased directly;
 the new graph-to-physical proofs establish that doing so returns to the
-same canonical source boundary. See the [83-arm proof](ordinary-83-9x10/PROOF.md)
-and the [86-arm proof](ordinary-86-9x10/PROOF.md).
+same canonical source boundary. See the [83-arm proof](ordinary-83-9x10/PROOF.md).
 
 ## Separate object-theory claim
 
