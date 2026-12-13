@@ -1,7 +1,7 @@
-import Z2CreditSix108Bridge
+import Z2CreditSix107Bridge
 
-namespace Z2CreditSix108Suffix
-open Z2RegularTransport Z2CreditSix108Bridge
+namespace Z2CreditSix107Suffix
+open Z2RegularTransport Z2CreditSix107Bridge
 
 /-- The only suffix types are blank, required X, and free suffix. -/
 private theorem localGuard : ∀ k ∈ [1,7,8], ∀ e ∈ grammar k,
@@ -25,5 +25,5 @@ theorem dividerThenX {w : Word} (ok : Accept grammar 8 w) (i : Nat) :
   have x := (localGuard _ (live (i+1)) _ (step (i+1))).2.2.2 next
   exact ⟨paint,Prod.ext x.1 x.2⟩
 
-end Z2CreditSix108Suffix
-#print axioms Z2CreditSix108Suffix.dividerThenX
+end Z2CreditSix107Suffix
+#print axioms Z2CreditSix107Suffix.dividerThenX

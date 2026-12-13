@@ -199,6 +199,6 @@ Use `bash check.sh /path/to/z2_eq_bm4 95` (optionally `CHECK_NATIVE=1`). See the
 
 Use `bash check.sh /path/to/z2_eq_bm4 116` (optionally `CHECK_NATIVE=1`). The [written proof](../ordinary-20x6/PROOF.md) explains the clean startup and the credit-only ray projection.
 
-### 108-arm, six-symbol chart
+### 107-arm, six-symbol chart
 
-Use `bash check.sh /path/to/z2_eq_bm4 108` (optionally `CHECK_NATIVE=1`). The [written proof](../ordinary-19x6/PROOF.md) explains the startup and credit-ray projection.
+Use `bash check.sh /path/to/z2_eq_bm4 107` (optionally `CHECK_NATIVE=1`). The [written proof](../ordinary-19x6/PROOF.md) explains the startup and credit-ray projection.
