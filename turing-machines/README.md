@@ -40,6 +40,8 @@ beeping. See the [proof and exact tables](pa-independent-beepers/README.md).
 The [Z₂ graph-clock beepers](z2-graph-clock/README.md) run the same deterministic BM4 near-seed clock in **93 arms / 18 states / 13 symbols** and **94 arms / 18 states / 12 symbols**. Their written proofs separate exact physical recurrence, Z₂ nonprovability, and a full Z₃ upper bound. Selected lemmas are Lean-checked, not the full table theorem.
 
 
+The [114-arm ordinary variant](z2-graph-clock/ordinary-114/README.md) uses 23 states and seven symbols, with a checked Lean recurrence and a written refinement.
+
 The [six-symbol wrapped variant](z2-graph-clock/wrapped-six-symbol/README.md) has **139 arms and 32 states**. Its second tape lane stores a tag in place of one symbol. This is a separate tape geometry.
 
 ## Buchholz Hydra beeping

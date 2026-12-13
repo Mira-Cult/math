@@ -50,6 +50,10 @@ claimed as a single Lean certificate. Finite machine replays check
 implementation and would not on their own prove recurrence.
 
 
+## Ordinary tape: seven symbols
+
+The [114-arm ordinary beeper](ordinary-114/README.md) has 23 working states and seven symbols. The package includes the exact table, standard rendering, and a written proof of the machine refinement. Lean checks blank-start recurrence and paid execution; the exact chart's Lean proof of Z₂ nonprovability remains open.
+
 ## Wrapped tape: six symbols
 
 The [32-state wrapped beeper](wrapped-six-symbol/README.md) has **139 defined arms and six tape symbols** on an infinite two-lane tape. It starts blank and marks one transition. The package includes the exact table, a standard rendering, a written transport argument and reproducible replays. It is a separate geometry, not a replacement for either ordinary-tape table above.
