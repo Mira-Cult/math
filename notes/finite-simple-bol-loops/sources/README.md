@@ -8,6 +8,9 @@ Complete classification proof sources and dependencies for the current synchroni
 
 ## Factor Permutation
 
+- [0146: Prime-field PSL₂-square canonical socles](../claims/0146.md), with all three overgroup and inversion proof components.
+
+
 | Source | Claim family |
 |---|---|
 | [Proper A5 residuals as codes and cochains](factor-permutation/a5-metabelian-residual-normal-form.md) | [0086](../CLAIMS.md) |

@@ -14,6 +14,9 @@
 
 ## Normal layers exchanged by marked inversion
 
+- [0146: All prime-field PSL₂-square canonical socles](claims/0146.md). Two loop classes at each prime p ≥ 5, except at six explicit primes. [Proof and table](manuscripts/0146-psl2-prime-square-socle.md).
+
+
 - [0136: Uniform fibers on exchanged normal layers](manuscripts/0136-exchanged-normal-layers.md). A proper paired layer forces at least two projected translations per stabilizer coset. For even fiber size, the projected stabilizer shares a prime with that size, at either quotient parity.
 
 ## Higher-rotation crossed cores

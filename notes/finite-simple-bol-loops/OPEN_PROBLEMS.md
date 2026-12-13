@@ -2,6 +2,9 @@
 
 ## Current remaining classification boundary
 
+[0146](claims/0146.md) resolves the entire canonical socle PSL₂(p)² for primes p≥5. The semilinear square-socle cases over general nonprime fields are not resolved by this theorem; PSL₂(8)² has its separate [classification](claims/0144.md).
+
+
 The [latest six result families](README.md#latest-classification-advances-17-november-2026) supersede older open-family descriptions below. In odd characteristic, the socle-containing even-dimensional PSL/PSU canonical branch remains open in dimensions at least six. Other symplectic and orthogonal full actions, surviving natural alternating/symmetric loop operations, and general extension and isomorphism classification remain open. The larger-even-field symplectic exclusions concern their stated actual stabilizers, not every field or action.
 
 The global many-factor factorization-source coverage is unverified; earlier global acceptances were withdrawn. Local corrected arguments and direct geometric exclusions retain their separate scopes. The odd-kernel orbit theorem, elementary-lift reconstruction and factor-swapping affine exhaustion have scoped model reviews. [0138](manuscripts/0138-affine-square-operations.md) removes the inversion hypothesis in dimension two for q ≥ 4 and in dimension three for every q, in the stated affine-square groups. Higher-rank factor-preserving cases remain open beyond the specific exclusions. No source-boundary date is an assertion that all its contents are accepted.
