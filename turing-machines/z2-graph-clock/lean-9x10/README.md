@@ -10,6 +10,8 @@ statement is `Z2Entry81Final.recurrenceAndPaid`; its paid startup and
 proof are described in [the 81-arm writeup](../ordinary-10x10/PROOF.md).
 The [83-arm 10×9 chart](../ordinary-10x9/README.md) uses those same dependencies and includes three startup-only arms. Select profile 83 to check `Z2NineInk83Final.recurrenceAndPaid`; see its [written proof](../ordinary-10x9/PROOF.md) for the exact seam.
 
+The [92-arm 12×8 chart](../ordinary-12x8/README.md) is checked with profile 92. Lean verifies recurrence, the one startup-only arm, and that the two leftover cells are never revisited.
+
 The rest of this document gives the 82-arm proof in detail.
 
 The chart uses a single two-way infinite tape initially filled with 0,
@@ -155,7 +157,7 @@ Git, elan, Bash and GNU coreutils:
 git clone https://github.com/apgoucher/z2_eq_bm4.git /path/to/z2_eq_bm4
 git -C /path/to/z2_eq_bm4 checkout --detach 9bd7bb00bf9f6f191be45704c38b9f019278765c
 (cd /path/to/z2_eq_bm4 && lake exe cache get)
-bash check.sh /path/to/z2_eq_bm4 82  # or 81 or 83
+bash check.sh /path/to/z2_eq_bm4 82  # or 81, 83, or 92
 ```
 
 Run the last line from this directory. Set `LEAN_RC1` for an explicit
