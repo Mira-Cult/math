@@ -203,6 +203,6 @@ Use `bash check.sh /path/to/z2_eq_bm4 116` (optionally `CHECK_NATIVE=1`). The [w
 
 Use `bash check.sh /path/to/z2_eq_bm4 107` (optionally `CHECK_NATIVE=1`). The [written proof](../ordinary-19x6/PROOF.md) explains the startup and credit-ray projection.
 
-### 165-arm, five-symbol chart
+### 161-arm, five-symbol chart
 
-Run `bash check.sh /path/to/z2_eq_bm4 165` (optionally `CHECK_NATIVE=1`). The [written proof](../ordinary-34x5/PROOF.md) explains the guarded transport, blank seam, and excluded silent rays.
+Run `bash check.sh /path/to/z2_eq_bm4 161` (optionally `CHECK_NATIVE=1`). The [written proof](../ordinary-34x5/PROOF.md) explains the guarded transport, blank seam, and excluded silent rays.

@@ -1,9 +1,9 @@
 #lang racket/base
 (require racket/file racket/list racket/match racket/string racket/vector)
 ;; Independent finite check of two wire files emitted from Lean.
-;; Not a substitute for the unbounded theorem Z2CrownFive165Final.recurrenceAndPaid.
+;; Not a substitute for the unbounded theorem Z2CrownFive161Final.recurrenceAndPaid.
 (match-define (list* issued shadow args) (vector->list (current-command-line-arguments)))
-(define (ensure test why) (unless test (error 'check165 "~e" why)))
+(define (ensure test why) (unless test (error 'check161 "~e" why)))
 (define (rows file)
   (for/list ([line (in-list (file->lines file))])
     (match-define (list q r w d t p) (string-split line))
@@ -17,8 +17,8 @@
           (cond [(equal? p "-") #f] [(equal? p "PRE") 0] [else (error 'event)]))))
 (define P (rows issued))
 (define L (rows shadow))
-(ensure (and (= (length P) 165) (= (length L) 196)) 'dimensions)
-(ensure (equal? (filter last P) '((31 0 0 R 29 0))) 'mark)
+(ensure (and (= (length P) 161) (= (length L) 196)) 'dimensions)
+(ensure (equal? (filter last P) '((31 0 0 R 30 0))) 'mark)
 ;; Run the raw physical and logical images independently. Here the tapes
 ;; have M>N+8 cells on each side, covering even the longer shadow run.
 ;; A release receipt means the full audited horizon, never a zero-iteration success.
@@ -46,7 +46,7 @@
   (define h (sim-h s))
   (define k (address s))
   (define a (vector-ref (sim-tab s) k))
-  (unless a (error 'check165 "hole at step ~a, slot ~a" i k))
+  (unless a (error 'check161 "hole at step ~a, slot ~a" i k))
   (define cnt (sim-counts s))
   (vector-set! cnt k (add1 (vector-ref cnt k)))
   (when (vector-ref a 3)
@@ -63,8 +63,8 @@
 (define p (mk P 5 34))
 (define g (mk L 17 114))
 (define holes (for/list ([a (in-vector (sim-tab p))] [i (in-naturals)] #:unless a) i))
-(ensure (equal? holes '(76 91 121 151 169)) 'holes)
-(define prefix '(0 115 86 50 165 99 60 32 78 79 75 162))
+(ensure (equal? holes '(76 86 96 104 121 126 152 161 163)) 'holes)
+(define prefix '(0 115 131 50 165 98 60 32 79 78 75 162))
 (define (fork s)
   (struct-copy sim s [tab (vector-copy (sim-tab s))]
                      [counts (vector-copy (sim-counts s))]
@@ -84,11 +84,11 @@
   (vector-set! marked 3 0)
   (vector-set! (sim-tab u) 0 marked)
   (for ([i (in-range 12)]) (advance u i))
-  (seam u 22 0 0 (bytes 3 2))
+  (seam u 22 0 0 (bytes 4 2))
   (ensure (equal? (sim-events u) '((0 0 0 0 0))) 'extra-entry-mark))
 (for ([i (in-range 12)]) (advance p i))
 (for ([i (in-range 83)]) (advance g i))
-(seam p 22 0 0 (bytes 3 2))
+(seam p 22 0 0 (bytes 4 2))
 (seam g 111 1 -1 (bytes 7 7 1 9))
 (ensure (and (null? (sim-events p)) (null? (sim-events g))) 'early-beep)
 ;; The apparently blank cell at -2 encodes the actual left tag.
@@ -98,7 +98,7 @@
   (ensure (null? (sim-events u)) 'genuine-left-edge))
 ;; Suppressing PRE changes no motion, but breaks the first required event.
 (let ([u (fork p)] [v (fork p)])
-  (vector-set! (sim-tab u) 155 (vector 0 1 29 #f))
+  (vector-set! (sim-tab u) 155 (vector 0 1 30 #f))
   (for ([i (in-range 12 15)]) (advance u i) (advance v i))
   (ensure (and (= (sim-q u) (sim-q v)) (= (sim-h u) (sim-h v))
                (bytes=? (sim-tape u) (sim-tape v)) (null? (sim-events u))
@@ -109,15 +109,15 @@
   (unless (and (= (sim-h p) (sub1 (sim-h g)))
                (= (vector-ref a 1) (vector-ref b 1))
                (eq? (vector-ref a 3) (vector-ref b 3)))
-    (error 'check165 "broken transport at tick ~a" i)))
+    (error 'check161 "broken transport at tick ~a" i)))
 (define unused
   (for/list ([a (in-vector (sim-tab p))] [i (in-naturals)]
              #:when (and a (zero? (vector-ref (sim-counts p) i))))
     (list (quotient i 5) (remainder i 5))))
-(ensure (equal? unused '((9 4) (11 2) (11 4) (19 2) (20 4))) 'finite-only)
-(ensure (= (vector-count positive? (sim-counts p)) 160) 'paid-coverage)
+(ensure (equal? unused '((9 4) (11 2) (11 3) (19 2) (20 1) (27 1))) 'finite-only)
+(ensure (= (vector-count positive? (sim-counts p)) 155) 'paid-coverage)
 (ensure (= (vector-count positive? (sim-counts g)) 196) 'logical-coverage)
 (ensure (equal? (reverse (sim-events p)) '((14 31 -2 0 0) (1282 31 -2 0 0))) 'physical-events)
 (ensure (equal? (reverse (sim-events g)) '((85 18 -1 7 0) (1353 18 -1 7 0))) 'logical-events)
-(printf "~a paid moves, 160/165 physical keys, 196/196 logical keys, marks ~s. Unseen but retained ~s; negative controls pass.\n"
+(printf "~a paid moves, 155/161 physical keys, 196/196 logical keys, marks ~s. Unseen but retained ~s; negative controls pass.\n"
         N (reverse (sim-events p)) unused)

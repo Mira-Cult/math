@@ -1,21 +1,21 @@
-import Z2CrownFive165Bridge
+import Z2CrownFive161Bridge
 import Z2DirectStockCompleteGrow
 
-namespace Z2CrownFive165Final
+namespace Z2CrownFive161Final
 open Z2RibbonProjection Z2RibbonTrap
-open TMLib.Sparse TMLib.Stream Z2RegularTransport Z2WarmExact Z2CrownFive165Bridge
+open TMLib.Sparse TMLib.Stream Z2RegularTransport Z2WarmExact Z2CrownFive161Bridge
 
 abbrev old := system Z2DirectStockCold.raw 0
 abbrev V := system target 0
 
 private def coldLogical : List (Int × Nat) := [(0,7),(1,1),(2,3),(3,2),(4,1),(3,5),(2,3),(1,7),(0,9),(-1,1),(0,2),(-1,7),(0,7),(1,5),(2,3),(3,5),(4,1),(5,2),(6,1),(5,2),(4,1),(3,5),(2,3),(1,5),(0,0),(1,0),(0,7),(1,1),(2,14),(3,5),(4,1),(5,2),(6,1),(7,3),(6,1),(5,2),(4,1),(3,5),(2,3),(3,7),(4,1),(5,7),(6,1),(7,3),(8,0),(7,9),(6,7),(5,9),(4,1),(5,7),(6,4),(5,2),(6,4),(7,5),(6,4),(5,2),(4,1),(3,0),(4,1),(5,2),(6,4),(7,0),(6,1),(5,5),(4,7),(3,7),(4,0),(5,5),(6,1),(7,1),(6,1),(5,5),(4,1),(5,7),(6,1),(7,1),(8,0),(7,0),(6,0),(5,0),(4,0),(3,0),(2,9)]
-private def coldIssued : List (Int × Nat) := [(0,1),(-1,4),(0,0),(1,4),(0,3),(-1,2),(-2,0),(-1,0),(0,3),(1,2),(2,0),(1,2)]
+private def coldIssued : List (Int × Nat) := [(0,1),(-1,3),(0,0),(1,3),(0,4),(-1,2),(-2,0),(-1,0),(0,4),(1,2),(2,0),(1,2)]
 private def writeAll (L : List (Int×Nat)) := L.foldl (fun t e => patch t e.1 e.2) (fun _ : Int => (0:Nat))
 def start (tag one endMark : Nat) (x : Int) :=
   if x = -1 ∨ x=0 then tag else if x=1 then one else if x=2 then endMark else 0
 
 def bare (x : Int) := start 7 1 9 (x+1)
-def livePaint (x : Int) := start 0 3 2 (x+1)
+def livePaint (x : Int) := start 0 4 2 (x+1)
 
 set_option maxRecDepth 20000
 set_option maxHeartbeats 18000000
@@ -178,7 +178,7 @@ theorem recurrenceAndPaid : PRE0Recurs V ∧ ∀ n, Paid target (V.run n) := by
     intro n
     exact run_live_of_later target 0 (by omega : n≤12+n) (shared n).1.head.2
 
-end Z2CrownFive165Final
-#print axioms Z2CrownFive165Final.safeOrigin
-#print axioms Z2CrownFive165Final.aligned
-#print axioms Z2CrownFive165Final.recurrenceAndPaid
+end Z2CrownFive161Final
+#print axioms Z2CrownFive161Final.safeOrigin
+#print axioms Z2CrownFive161Final.aligned
+#print axioms Z2CrownFive161Final.recurrenceAndPaid

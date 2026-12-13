@@ -1,4 +1,4 @@
-# The 165-arm 34-state, 5-symbol beeper: blank-start theorem
+# The 161-arm 34-state, 5-symbol beeper: blank-start theorem
 
 The chart uses a single two-way infinite tape initially filled with 0,
 starts in state 0 at position 0, and moves left or right at every paid step.
@@ -11,7 +11,7 @@ and for every natural number k it emits a (k+1)-st event, whose value is zero.
 
 | Paid arms | Sole marked transition (read → write, move, next) | Exact Lean endpoint | Extra startup arms |
 | ---: | --- | --- | --- |
-| 165 | (31,0) → 0 R 29 | [Z2CrownFive165Final.recurrenceAndPaid](../lean-9x10/src/Z2CrownFive165Final.lean) | 0 |
+| 161 | (31,0) → 0 R 30 | [Z2CrownFive161Final.recurrenceAndPaid](../lean-9x10/src/Z2CrownFive161Final.lean) | 0 |
 
 The statement is `PRE0Recurs V ∧ ∀ n, Paid target (V.run n)`.
 [Paid and PRE0Recurs](../lean-9x10/src/TMLib/Sparse.lean) refer to actual events and
@@ -57,7 +57,7 @@ Each epoch contains at least one move, so the resulting defined prefixes
 are arbitrarily long. Compose with the checked logical startup. This proves
 both recurrence and absence of an undefined logical step.
 
-**3. Why the 165-arm chart can skip a round trip.** Here state numbers are
+**3. Why the 161-arm chart can skip a round trip.** Here state numbers are
 logical roles, not the physical row numbers in the table. The end cell E carries a reservation 9. A direct way to distinguish
 refund from burn would be to write 10 temporarily at E, return to pivot p,
 change 7 there to 8, cross the stock eastward again and clear the
@@ -85,17 +85,17 @@ pairs (logical letter, physical ink). Acceptance means there is a path
 for **every** offset of that ray extending to infinity. Neither machine
 consults the types while running.
 
-The [grammar and placement](../lean-9x10/src/Z2CrownFive165Bridge.lean) have 46
+The [grammar and placement](../lean-9x10/src/Z2CrownFive161Bridge.lean) have 46
 types and 83 oriented roles. These are the useful distinctions:
 
 * **Stock.** The ordinary left ray (0) has no 4. Type 43 records a
   crown of 3s and 4s. An interior 4 writes ink 2 in this encoding;
-  a bottom 4 writes 0 and returns to type 0. A bottom 7 writes 4 and
+  a bottom 4 writes 0 and returns to type 0. A bottom 7 writes 1 and
   likewise returns to type 0. This separates the end of the run from
   an ordinary 4 without a sixth ink.
 * **Pending 6.** Types 10, 11 and 13 omit the letter 6.
-  Type 33 can continue on a 6 painted 4 or cross a distinguished 6
-  painted 1 into type 10. Type 34 runs back to an 8. Types 35–38
+  Type 33 can continue on a 6 painted 3 or cross a distinguished 6
+  painted 0 into type 10. Type 34 runs back to an 8. Types 35–38
   re-use the structure of a copy but turn through that distinguished
   6 instead of going straight to the 8. These are local grammar
   conditions; no test looks ahead to guess which occurrence is last.
@@ -104,7 +104,7 @@ types and 83 oriented roles. These are the useful distinctions:
   paid strip, or cross into the unpaid class. The same rewind need
   not distinguish an old 2, a pending 16 and a boundary 8 at once.
   Types 30–32 are credit-only copies of 10, 11 and 9 that omit 6
-  and 12. At the logical 3/8 turn (physical 8/0), the exposed type
+  and 12. At the logical 3/8 turn (physical 8/4), the exposed type
   30 has to be admitted at 10. This need not be literal edge inclusion.
   The map P sends (30,31,32) to (10,11,9) respectively and fixes
   every other type. `creditLaw` checks that every edge (x,y,t)
@@ -112,9 +112,9 @@ types and 83 oriented roles. These are the useful distinctions:
   sequence of types proves acceptance of the very same paired ray
   after erasing credit annotations. See [erase](../lean-9x10/src/Z2RibbonProjection.lean).
 * **Suffix.** A divider in type 8 must be painted 2 and immediately
-  followed by an X painted 3, never an unrelated LAST. This holds at
-  every offset by [dividerThenX](../lean-9x10/src/Z2CrownFive165Suffix.lean).
-  The distinction matters because elsewhere LAST can also be painted 3.
+  followed by an X painted 4, never an unrelated LAST. This holds at
+  every offset by [dividerThenX](../lean-9x10/src/Z2CrownFive161Suffix.lean).
+  The distinction matters because elsewhere LAST can also be painted 4.
 
 **5. Ruling out silent rightward escapes.** A local rule table must
 not discard a case simply because one long run didn't visit it. Here
@@ -129,7 +129,7 @@ is
 ```
 
 Type 44 starts with (5,2) and exposes type 8. Type 45 starts with
-(2,4) or (3,4) and exposes type 33. For each listed pair, inspect
+(2,4) or (3,3) and exposes type 33. For each listed pair, inspect
 **every** first edge from its type. Either the source instruction is
 absent, or it is silent, moves right and enters another listed pair
 that accepts the exposed tail. This is `sealedTraps`. In the second
@@ -140,7 +140,7 @@ occur along the independently proved paid source run.
 If the source ever had such a ray, induction would keep it inside the
 list forever with constant emitted prefix. Taking the next event beyond
 that prefix contradicts source recurrence. This is
-[excludes](../lean-9x10/src/Z2RibbonTrap.lean); [safeOrigin](../lean-9x10/src/Z2CrownFive165Final.lean)
+[excludes](../lean-9x10/src/Z2RibbonTrap.lean); [safeOrigin](../lean-9x10/src/Z2CrownFive161Final.lean)
 transports a hypothetical witness through the one-cell translation.
 The argument does **not** assume recurrence of the physical machine.
 It would be unsound for a general program known only to run forever
@@ -153,7 +153,7 @@ Every other case has a physical action with the same direction and
 event. For a forward move expose the front tail; for a turn expose the
 back ray. The written pair is pushed onto the new back ray. The finite
 `closure` check and [guardedForward](../lean-9x10/src/Z2RibbonTrap.lean) prove the
-infinite invariant is preserved. All 165 physical keys have a
+infinite invariant is preserved. All 161 physical keys have a
 checked non-retired logical owner (`owners`); this need not imply
 that every key occurs on the blank run.
 
@@ -162,12 +162,12 @@ steps from q0 on all zeros use exactly the following state/read keys
 in order. They are already included in the continuing chart:
 
 ```
-(0,0) (23,0) (17,1) (10,0) (33,0) (19,4)
-(12,0) (6,2) (15,3) (15,4) (15,0) (32,2)
+(0,0) (23,0) (26,1) (10,0) (33,0) (19,3)
+(12,0) (6,2) (15,4) (15,3) (15,0) (32,2)
 ```
 
-Only (15,1), (18,1), (24,1), (30,1), (33,4) are absent in the entire
-34-by-5 rectangle. There is no bootstrap instruction in a missing slot,
+Only (15,1), (17,1), (19,1), (20,4), (24,1), (25,1), (30,2),
+(32,1), (32,3) are absent in the entire 34-by-5 rectangle. There is no bootstrap instruction in a missing slot,
 prepared input or extra exterior marker.
 
 At logical tick 83 the silent prefix ends in state 111 at cell 1.
@@ -178,22 +178,41 @@ head and tape one cell left:
 | --- | ---: | ---: | ---: | ---: |
 | Physical cell | −2 | −1 | 0 | 1 |
 | Logical letter | 7 | 7 | 1 | 9 |
-| Physical ink | 0 | 0 | 3 | 2 |
+| Physical ink | 0 | 0 | 4 | 2 |
 
 Every other cell is zero on both tapes. In particular the two live
-7s now look like blank cells. Type 0 looking left admits (1,3),
+7s now look like blank cells. Type 0 looking left admits (1,4),
 (7,0), (7,0) and then (0,0) forever; type 2 to the right admits
 (9,2) and continues in the blank type 1. These two infinite witnesses
-prove [seam](../lean-9x10/src/Z2CrownFive165Final.lean).
+prove [seam](../lean-9x10/src/Z2CrownFive161Final.lean).
 
 **7. All later outputs.** Induction now gives
-[shared and aligned](../lean-9x10/src/Z2CrownFive165Final.lean): for every n, the two
+[shared and aligned](../lean-9x10/src/Z2CrownFive161Final.lean): for every n, the two
 event words at logical time 83+n and physical time 12+n agree and
 the physical head is exactly one cell left of the logical head. All
 logical outputs are after the silent prefix. Each has a corresponding
 physical output, with a one-time offset of 71 ticks. Arbitrarily long
 physical prefixes end in a running state, so no earlier missing
 instruction or halt is possible. This proves both conclusions.
+
+## Repricing the previous five-ink assignment
+
+The logical rows, 83 oriented roles, 46 grammar types, first-edge
+language, projection and nine trap clauses are unchanged. The search
+changes the emitted state assignment and the physical ink on grammar
+edges together. Each of the 338 retained typed cases requires a
+specific write, direction, successor and event. Two owners may share
+a physical (state, read) key only when all four effects agree.
+
+Compare the two partitions of the same 338 cases by paid key. The
+common refinement has 200 nonempty blocks. Splitting the old 165
+blocks to that refinement costs 35, then coalescing saves 39, leaving
+161. These are counts of unit changes, not claims that the compiler
+performs them greedily. For example, four cases at the previous
+(18,3) and four at (33,3) now all issue (24,4) → 1 R 24 without an
+event. They cover suffix X in both the unrestricted and required-X
+roles. No startup key or trap was newly removed. This was a bounded
+search, not a global lower bound.
 
 ## Verification from source
 
@@ -207,7 +226,7 @@ Git, elan, Bash and GNU coreutils:
 git clone https://github.com/apgoucher/z2_eq_bm4.git /path/to/z2_eq_bm4
 git -C /path/to/z2_eq_bm4 checkout --detach 9bd7bb00bf9f6f191be45704c38b9f019278765c
 (cd /path/to/z2_eq_bm4 && lake exe cache get)
-bash ../lean-9x10/check.sh /path/to/z2_eq_bm4 165
+bash ../lean-9x10/check.sh /path/to/z2_eq_bm4 161
 ```
 
 Run the last line from this directory. Set `LEAN_RC1` for an explicit
@@ -230,9 +249,9 @@ external ordinal comparison or every ancillary development.
 For an optional independent finite replay, set `CHECK_NATIVE=1` when
 running `check.sh` with Racket available. This extra check executes the
 two tables serialized from Lean, not a separate model. In 5,317,668
-physical steps it exercises 160 of the 165 paid keys and all 196
+physical steps it exercises 155 of the 161 paid keys and all 196
 logical keys including the two startups. The unobserved keys (9,4),
-(11,2), (11,4), (19,2), (20,4) remain charged. The physical marks
+(11,2), (11,3), (19,2), (20,1), (27,1) remain charged. The physical marks
 at 14 and 1282 correspond to logical marks at 85 and 1353. Negative
 controls delete each startup instruction at its first use, insert a
 spurious early mark while leaving the seam unchanged, repaint the
