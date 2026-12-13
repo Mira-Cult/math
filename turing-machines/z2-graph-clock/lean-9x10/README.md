@@ -1,4 +1,4 @@
-# Rebuild the 9×10 and 10×10 graph-clock beepers
+# Rebuild the compact graph-clock beepers
 
 ## Choose a chart
 
@@ -8,6 +8,8 @@ direct-stock clock and 152 dependency units. Choose 82 (the default) or
 81 as the second argument to the build. The 81-arm chart’s exact
 statement is `Z2Entry81Final.recurrenceAndPaid`; its paid startup and
 proof are described in [the 81-arm writeup](../ordinary-10x10/PROOF.md).
+The [90-arm 10×9 chart](../ordinary-10x9/README.md) uses those same dependencies and no extra startup arm. Select profile 90 to check `Z2NineInk90Final.recurrenceAndPaid`; see its [written proof](../ordinary-10x9/PROOF.md) for the exact seam.
+
 The rest of this document gives the 82-arm proof in detail.
 
 The chart uses a single two-way infinite tape initially filled with 0,
@@ -153,7 +155,7 @@ Git, elan, Bash and GNU coreutils:
 git clone https://github.com/apgoucher/z2_eq_bm4.git /path/to/z2_eq_bm4
 git -C /path/to/z2_eq_bm4 checkout --detach 9bd7bb00bf9f6f191be45704c38b9f019278765c
 (cd /path/to/z2_eq_bm4 && lake exe cache get)
-bash check.sh /path/to/z2_eq_bm4 82  # or 81
+bash check.sh /path/to/z2_eq_bm4 82  # or 81 or 90
 ```
 
 Run the last line from this directory. Set `LEAN_RC1` for an explicit
