@@ -47,41 +47,32 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--ticks', type=int, default=5_317_668)
     ticks = cli.parse_args().ticks
-    assert ticks >= 79
-    physical, logical = table('palette97.raw'), table('logical-reference.raw')
-    assert len(physical) == 97
-    assert {(q, x) for q in range(10) for x in range(10)} - physical.keys() == {(0, 7), (3, 6), (7, 9)}
-    assert [k for k, v in physical.items() if v[3]] == [(0, 9)]
-    assert physical[0, 9] == (9, 1, 3, True)
+
+
+
+    assert ticks >= 146
+    physical, logical = table("palette81.raw"), table("logical-reference.raw")
+    assert len(physical) == 81
+    assert [k for k, v in physical.items() if v[3]] == [(6, 3)]
+    assert physical[6, 3] == (3, 1, 8, True)
+    assert physical[0, 0] == (3, 1, 8, False)
     p, g = Run(physical), Run(logical)
-    p.advance(27)
+    p.advance(146)
     g.advance(83)
-    assert (p.q, p.h, p.tape, p.marks) == (1, 1, {-1: 9, 0: 9, 1: 6, 2: 2}, [])
-    assert (g.q, g.h, g.tape, g.marks) == (111, 1, {-1: 7, 0: 7, 1: 1, 2: 9}, [])
+    g.used.clear()
+    assert (p.q, p.h, p.tape, p.marks) == (2, 2, dict(enumerate([3,3,1,2])), [])
+    assert (g.q, g.h, g.tape, g.marks) == (111, 1, dict(enumerate([7,7,1,9], -1)), [])
     while p.t < ticks:
-        assert p.step() == g.step() and p.h == g.h
-        if p.t == 79:
-            assert (p.q, p.h) == (9, 9)
-            assert p.tape == dict(enumerate([9, 9, 6, 8, 8, 9, 6, 6, 8, 8], -1))
-    if ticks >= 1490:
-        assert p.marks[:2] == [(29, 0, -1, 9), (1487, 0, -1, 9)]
+        assert p.step() == g.step() and p.h == g.h+1 and p.q != 0
     if ticks >= 5_317_668:
-        assert len(p.used) == 97
-    blocked = Run({k: v for k, v in physical.items() if k != (3, 0)})
-    blocked.advance(7)
-    try:
-        blocked.step()
-    except KeyError:
-        pass
-    else:
-        raise ValueError("deleting the startup arm did not block")
-    bad_rows = dict(physical)
-    bad_rows[3, 0] = (*physical[3, 0][:3], True)
-    bad = Run(bad_rows)
-    bad.advance(27)
-    assert (bad.q, bad.h, bad.tape) == (1, 1, {-1: 9, 0: 9, 1: 6, 2: 2})
-    assert bad.marks == [(7, 3, 3, 0)]
-    print("paid prefix", ticks, "arms seen", len(p.used), "marked rows", p.marks)
+        assert len(p.used) == 81 and len(g.used) == 113
+    if ticks > 1416:
+        assert p.marks[:2] == [(148,6,0,3),(1416,6,0,3)]
+    assert all(k[0] != 0 or k == (0,0) for k in p.used)
+    bad = Run({**physical, (0,0): (3, 1, 8, True)})
+    bad.advance(146)
+    assert (bad.q,bad.h,bad.tape,bad.marks) == (2,2,dict(enumerate([3,3,1,2])),[(0,0,0,0)])
+    print("paid prefix", ticks, "arms seen", len(p.used), "first marks", p.marks[:2])
 
 
 if __name__ == '__main__':

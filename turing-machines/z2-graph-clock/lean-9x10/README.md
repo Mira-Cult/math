@@ -1,4 +1,14 @@
-# The 82-arm 9-state, 10-symbol beeper: blank-start theorem
+# Rebuild the 9×10 and 10×10 graph-clock beepers
+
+## Choose a chart
+
+The [82-arm 9×10 chart](../ordinary-9x10/README.md) and
+[81-arm 10×10 chart](../ordinary-10x10/README.md) share the same verified
+direct-stock clock and 152 dependency units. Choose 82 (the default) or
+81 as the second argument to the build. The 81-arm chart’s exact
+statement is `Z2Entry81Final.recurrenceAndPaid`; its paid startup and
+proof are described in [the 81-arm writeup](../ordinary-10x10/PROOF.md).
+The rest of this document gives the 82-arm proof in detail.
 
 The chart uses a single two-way infinite tape initially filled with 0,
 starts in state 0 at position 0, and moves left or right at every paid step.
@@ -143,7 +153,7 @@ Git, elan, Bash and GNU coreutils:
 git clone https://github.com/apgoucher/z2_eq_bm4.git /path/to/z2_eq_bm4
 git -C /path/to/z2_eq_bm4 checkout --detach 9bd7bb00bf9f6f191be45704c38b9f019278765c
 (cd /path/to/z2_eq_bm4 && lake exe cache get)
-bash check.sh /path/to/z2_eq_bm4
+bash check.sh /path/to/z2_eq_bm4 82  # or 81
 ```
 
 Run the last line from this directory. Set `LEAN_RC1` for an explicit

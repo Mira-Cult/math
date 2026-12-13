@@ -63,13 +63,13 @@ nonprovability proof is in progress.
 
 ## Ordinary tape: ten states and ten symbols
 
-The [97-arm ordinary beeper](ordinary-97-10x10/README.md) has 10 working
+The [81-arm ordinary beeper](ordinary-10x10/README.md) has 10 working
 states and 10 symbols. Its blank-start recurrence and paid execution pass
 Lean kernel checking. The package includes a written refinement, exact
 tables, and the standard atlas. Z₂ nonprovability for this exact chart
 is a separate open formalization, not a claim of this release.
 
-[![Standard transition atlas preview for the 10-state beeper](../atlas/z2-clock97-10-preview.svg)](../atlas/z2-clock97-10.svg)
+[![Standard transition atlas preview for the 10-state beeper](../atlas/z2-clock10x10-preview.svg)](../atlas/z2-clock10x10.svg)
 
 ## Ordinary tape: seven symbols
 
