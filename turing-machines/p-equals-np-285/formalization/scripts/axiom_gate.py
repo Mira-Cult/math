@@ -17,7 +17,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
-ROOT_NAMES = ("Shared", "ComplexityBridge", "PNP", "NPCONP", "MachineBindings")
+ROOT_NAMES = ("PNP285", "Shared", "ComplexityBridge", "PNP", "NPCONP", "MachineBindings")
 ALLOWED = ("propext", "Classical.choice", "Quot.sound")
 NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
 
@@ -52,8 +52,8 @@ def modules() -> list[str]:
             if not all(NAME.fullmatch(part) for part in parts):
                 raise RuntimeError(f"invalid Lean module path: {path}")
             found.add(".".join(parts))
-    if not found or "Shared" not in found:
-        raise RuntimeError("no Shared root module found")
+    if "PNP285" not in found:
+        raise RuntimeError("no PNP285 root module found")
     return sorted(found)
 
 
@@ -107,11 +107,13 @@ def run() -> None:
     project_modules = modules()
     # Explicit module targets ensure unindexed project sources are built and audited.
     subprocess.run(["lake", "build", *[f"+{name}" for name in project_modules]], check=True)
-    lean_path = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], text=True).strip()
     with tempfile.TemporaryDirectory(prefix="math-axiom-gate-", dir=os.environ.get("TMPDIR")) as tmp:
         temp = Path(tmp)
         env = os.environ.copy()
-        env["LEAN_PATH"] = str(temp) + os.pathsep + lean_path
+        # The probe is an unregistered temporary module. Lake resolves all
+        # registered imports with its module-specific artifact map: a bare
+        # LEAN_PATH cannot distinguish two libraries exporting Shared.*.
+        env["LEAN_PATH"] = os.pathsep.join(filter(None, (str(temp), env.get("LEAN_PATH"))))
         if args.self_test:
             external = temp / "ExternalProbe.lean"
             external.write_text("namespace ExternalProbe\naxiom hiddenAxiom : True\nend ExternalProbe\n", encoding="utf-8")
@@ -132,7 +134,7 @@ end AxiomGateProbe
             subprocess.run(["lean", "--root", str(temp), "-o", str(probe.with_suffix(".olean")), str(probe)], env=env, check=True)
             negative = temp / "negative.lean"
             negative.write_text(gate_source(project_modules + ["AxiomGateProbe"], ("AxiomGateProbe",)), encoding="utf-8")
-            result = subprocess.run(["lean", str(negative)], env=env, text=True, capture_output=True)
+            result = subprocess.run(["lake", "lean", str(negative)], env=env, text=True, capture_output=True)
             output = result.stdout + result.stderr
             expected = ("AxiomGateProbe.invented", "ExternalProbe.hiddenAxiom", "sorryAx",
                         "AxiomGateProbe.nativeProof._native", "Lean.ofReduceBool")
@@ -141,7 +143,7 @@ end AxiomGateProbe
             print("axiom gate rejected local and imported custom axioms, sorryAx, native_decide, and Lean.ofReduceBool", flush=True)
         gate = temp / "gate.lean"
         gate.write_text(gate_source(project_modules), encoding="utf-8")
-        subprocess.run(["lean", str(gate)], env=env, check=True)
+        subprocess.run(["lake", "lean", str(gate)], env=env, check=True)
 
 
 if __name__ == "__main__":

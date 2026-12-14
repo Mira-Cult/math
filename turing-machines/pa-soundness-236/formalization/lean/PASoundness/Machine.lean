@@ -1,91 +1,64 @@
 import PASoundness.Refinement
-import Shared.Beeping.Machines
+import TMLib.Stream
 
 /-!
-Ordered binary observations on the pinned ordinary machine hardware.
-The copied `Shared.Beeping` definitions retain their original scalar flag;
-the new finite label vector observes the same configurations and does not
-inspect proofs, formulas, or arbitrary tape predicates.
+The machine observer is the shared tmlib static transition-word observer,
+specialized to single optional binary labels. The physical machine and
+the source-side interpretation are unchanged.
 -/
 namespace PASoundness
 
 open Shared.Beeping Shared.Beeping.Machines
 
-/-- Exactly two static optional-bit labels per physical state. `none` is
-silence; a present bit is emitted on exit through that row. -/
-abbrev BitLabels (n : Nat) := Vector (Option Bool × Option Bool) n
+export TMLib.Stream (BitLabels)
 
-def BitLabels.at {n : Nat} (labels : BitLabels n) (q : Fin n) (read : Bool) : Option Bool :=
-  if read then labels[q].2 else labels[q].1
+namespace BitLabels
+export TMLib.Stream.TransitionLabels («at» ofFn at_ofFn)
+end BitLabels
 
-def BitLabels.ofFn {n : Nat} (f : Fin n → Bool → Option Bool) : BitLabels n :=
-  Vector.ofFn fun q => (f q false, f q true)
+abbrev machineWordSystem {n : Nat} (M : Machine n) (labels : BitLabels n) :
+    WordEventSystem (Config n) Bool :=
+  TMLib.Stream.machineWordSystem M labels
 
-@[simp] theorem BitLabels.at_ofFn {n : Nat} (f : Fin n → Bool → Option Bool)
-    (q : Fin n) (read : Bool) : (BitLabels.ofFn f).at q read = f q read := by
-  cases read <;> simp [BitLabels.ofFn, BitLabels.at]
+export TMLib.Stream
+  (machineWordSystem_run machineWordSystem_event machineWordSystem_physicalBits
+   machineWordSystem_finite_support)
 
-def machineWordSystem {n : Nat} (M : Machine n) (labels : BitLabels n) :
-    WordEventSystem (Config n) Bool where
-  initial := M.initial
-  step := fun c => ((M.step c).1, (labels.at c.state (c.tape c.head)).toList)
-
-/-- The label map cannot alter the ordinary machine's execution. -/
-theorem machineWordSystem_run {n : Nat} (M : Machine n) (labels : BitLabels n) (t : Nat) :
-    (machineWordSystem M labels).run t = M.system.run t := by
-  induction t with
-  | zero => rfl
-  | succ t ih =>
-    rw [WordEventSystem.run_succ, EventSystem.run_succ, ih]
-    rfl
-
-theorem machineWordSystem_event {n : Nat} (M : Machine n) (labels : BitLabels n) (t : Nat) :
-    ((machineWordSystem M labels).step ((machineWordSystem M labels).run t)).2 =
-      (labels.at (M.system.run t).state
-        ((M.system.run t).tape (M.system.run t).head)).toList := by
-  rw [machineWordSystem_run]
-  rfl
-
-/-- Physical singleton legality is proved separately from flattened-word
-equality. Arbitrary abstract transition words need not satisfy this guard. -/
-theorem machineWordSystem_physicalBits {n : Nat} (M : Machine n) (labels : BitLabels n) :
-    (machineWordSystem M labels).PhysicalBits := by
-  intro t
-  rw [machineWordSystem_event]
-  cases labels.at (M.system.run t).state ((M.system.run t).tape (M.system.run t).head) <;>
-    simp
-
-theorem machineWordSystem_finite_support {n : Nat} (M : Machine n)
-    (labels : BitLabels n) (t : Nat) :
-    ∃ touched : List Int, ∀ pos, pos ∉ touched →
-      ((machineWordSystem M labels).run t).tape pos = M.blank := by
-  rw [machineWordSystem_run]
-  exact M.run_finite_support t
-
-/-- A reusable conditional certificate. No instance for PA926 is declared:
-its source/compiler/loader/row correspondence remains a separate obligation. -/
-structure ImplementationCertificate {S : Type} (source : WordEventSystem S Bool)
-    {n : Nat} (M : Machine n) where
-  labels : BitLabels n
-  simulation : SegmentSimulation source (machineWordSystem M labels)
+/-- Reuse tmlib's conditional implementation certificate at the binary
+observer. This declaration does not supply a source/compiler correspondence. -/
+abbrev ImplementationCertificate {S : Type} (source : WordEventSystem S Bool)
+    {n : Nat} (M : Machine n) :=
+  TMLib.Stream.ImplementationCertificate source M
 
 namespace ImplementationCertificate
 
+export TMLib.Stream.ImplementationCertificate
+  (mk)
+
 variable {S : Type} {source : WordEventSystem S Bool} {n : Nat} {M : Machine n}
 
+abbrev labels (cert : ImplementationCertificate source M) : BitLabels n :=
+  TMLib.Stream.ImplementationCertificate.labels cert
+
+abbrev simulation (cert : ImplementationCertificate source M) :
+    WordSegmentSimulation source (machineWordSystem M cert.labels) :=
+  TMLib.Stream.ImplementationCertificate.simulation cert
+
 theorem sameOutput (cert : ImplementationCertificate source M) :
-    SameOutput source (machineWordSystem M cert.labels) := cert.simulation.sameOutput
+    SameOutput source (machineWordSystem M cert.labels) :=
+  TMLib.Stream.ImplementationCertificate.sameOutput cert
 
 theorem completeOutput_iff (cert : ImplementationCertificate source M) :
     source.CompleteOutput ↔ (machineWordSystem M cert.labels).CompleteOutput :=
-  cert.simulation.completeOutput_iff
+  TMLib.Stream.ImplementationCertificate.completeOutput_iff cert
 
 theorem emitsAtPosition_iff (cert : ImplementationCertificate source M) (k : Nat) (b : Bool) :
     source.EmitsAtPosition k b ↔ (machineWordSystem M cert.labels).EmitsAtPosition k b :=
-  cert.simulation.toRefinement.emitsAtPosition_iff k b
+  TMLib.Stream.ImplementationCertificate.emitsAtPosition_iff cert k b
 
 theorem physicalBits (cert : ImplementationCertificate source M) :
-    (machineWordSystem M cert.labels).PhysicalBits := machineWordSystem_physicalBits _ _
+    (machineWordSystem M cert.labels).PhysicalBits :=
+  TMLib.Stream.ImplementationCertificate.atMostOnePerStep cert
 
 end ImplementationCertificate
 
@@ -108,12 +81,12 @@ theorem zeros_emit_first_zero :
   refine ⟨[], rfl, 1, [], ?_⟩
   rfl
 
-theorem silent_prefix (t : Nat) : (machineWordSystem drift silent).prefixWord t = [] := by
+theorem silent_prefix (t : Nat) : (machineWordSystem drift silent).emittedPrefix t = [] := by
   induction t with
   | zero => rfl
   | succ t ih =>
-    rw [WordEventSystem.prefix_succ, ih]
-    simp [machineWordSystem, silent, BitLabels.at_ofFn]
+    rw [TMLib.Stream.WordEventSystem.emittedPrefix_succ, ih]
+    rw [machineWordSystem_event]; simp [silent]
 
 theorem silent_has_no_position (k : Nat) (b : Bool) :
     ¬ (machineWordSystem drift silent).EmitsAtPosition k b := by
@@ -131,20 +104,20 @@ theorem dropped_event_map_rejected :
     zeros_emit_first_zero)
 
 theorem ones_prefix_excludes_zero (t : Nat) :
-    false ∉ (machineWordSystem drift ones).prefixWord t := by
+    false ∉ (machineWordSystem drift ones).emittedPrefix t := by
   induction t with
   | zero => simp
   | succ t ih =>
-    rw [WordEventSystem.prefix_succ]
+    rw [TMLib.Stream.WordEventSystem.emittedPrefix_succ]
     simp only [List.mem_append, not_or]
     constructor
     · exact ih
-    · simp [machineWordSystem, ones]
+    · rw [machineWordSystem_event]; simp [ones]
 
 theorem ones_never_emit_zero (k : Nat) :
     ¬ (machineWordSystem drift ones).EmitsAtPosition k false := by
   rintro ⟨pre, _, t, suffix, h⟩
-  have hz : false ∈ (machineWordSystem drift ones).prefixWord t := by
+  have hz : false ∈ (machineWordSystem drift ones).emittedPrefix t := by
     rw [h]
     simp
   exact ones_prefix_excludes_zero t hz

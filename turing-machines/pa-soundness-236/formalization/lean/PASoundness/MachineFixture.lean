@@ -137,7 +137,7 @@ theorem duration_positive (b : Bool) (c : Config 6) : 0 < duration b c := by
 
 /-- This local certificate is assembled from the seven literal row proofs.
 Its relation records the entire tape, state, and head at each checkpoint. -/
-def simulation : SegmentSimulation source physical :=
+def simulation : WordSegmentSimulation source physical :=
   SegmentSimulation.ofBlocks (fun b c => c = ready b) 2 (ready false)
     startup_block rfl duration (fun b c _ => duration_positive b c)
     (by
@@ -176,7 +176,7 @@ theorem source_prefix_length (n : Nat) : (source.prefixWord n).length = n := by
 
 theorem source_emits (k : Nat) : source.EmitsAtPosition k (source.run k) := by
   refine ⟨source.prefixWord k, source_prefix_length k, k+1, [], ?_⟩
-  rw [WordEventSystem.prefix_succ]
+  rw [TMLib.Stream.WordEventSystem.emittedPrefix_succ]
   simp only [List.append_nil]
   rfl
 

@@ -40,30 +40,73 @@ def parse_table(name):
     return rows
 
 
+def check_blob(path, entry):
+    data = path.read_bytes()
+    check(len(data) == entry['size'], str(path) + ': length')
+    check(hashlib.sha256(data).hexdigest() == entry['sha256'], str(path) + ': SHA-256')
+    check(git_blob(data) == entry['git_blob'], str(path) + ': Git blob')
+
+
+TMLIB_URL = 'https://github.com/Mira-Cult/tmlib.git'
+TMLIB_REV = 'c95b19f49915812159e52bd22a59fa802c627908'
+SHARED_MODULES = {
+    'formalization/lean/Shared/Beeping/Events.lean': 'Shared/Beeping/Events.lean',
+    'formalization/lean/Shared/Beeping/Machines.lean': 'Shared/Beeping/Machines.lean',
+}
+
+
 def check_manifest():
     manifest = json.loads((ROOT / 'SOURCE-MANIFEST.json').read_text())
+    adaptations = json.loads((ROOT / 'TMLIB-MIGRATION.json').read_text())
+    check(adaptations['dependency'] == {'url': TMLIB_URL, 'rev': TMLIB_REV},
+          'migration dependency pin')
+    edits = {e['path']: e for e in adaptations['files']}
+    check(len(edits) == len(adaptations['files']), 'duplicate adapted manifest path')
+    check({p for p, e in edits.items() if e['kind'] == 'dependency_module'} ==
+          set(SHARED_MODULES), 'relocated shared modules')
+
     paths = set()
+    checked_upstream = checked_edits = 0
+    dependency = ROOT / 'formalization/lean/.lake/packages/tmlib'
     for entry in manifest['files']:
         p = entry['path']
         check(p not in paths and '..' not in Path(p).parts, 'manifest path')
         paths.add(p)
-        data = (ROOT / p).read_bytes()
-        check(len(data) == entry['size'], p + ': length')
-        check(hashlib.sha256(data).hexdigest() == entry['sha256'], p + ': SHA-256')
-        check(git_blob(data) == entry['git_blob'], p + ': Git blob')
-    print(f"Verified {len(paths)} byte-identical upstream files")
+        if p not in edits:
+            check_blob(ROOT / p, entry)
+            checked_upstream += 1
+            continue
+        check(p.startswith('formalization/lean/'), 'adapted proof scope')
+        adapted = edits[p]
+        if adapted['kind'] == 'dependency_module':
+            check(adapted['module_path'] == SHARED_MODULES[p], 'shared module path')
+            check(not (ROOT / p).exists(), p + ': duplicate vendored source')
+            if dependency.is_dir():
+                check_blob(dependency / adapted['module_path'], adapted)
+        else:
+            check(adapted['kind'] == 'updated_source', 'migration entry kind')
+            check_blob(ROOT / p, adapted)
+        checked_edits += 1
+
+    check(edits.keys() <= paths, 'adapter paths absent from upstream ledger')
+    print(f'Verified {checked_upstream} byte-identical upstream files and '
+          f'{checked_edits} explicitly recorded Lean adaptations')
+    if not dependency.is_dir():
+        print('Dependency source hashes are checked after Lake fetches tmlib')
 
 
 def check_lean_closure():
     lean = ROOT / 'formalization/lean'
-    files = list(lean.rglob('*.lean'))
+    files = [p for p in lean.rglob('*.lean') if '.lake' not in p.relative_to(lean).parts]
     imports = includes = 0
     for p in files:
         source = p.read_text()
         for module in re.findall(r'^import\s+([\w.]+)', source, re.M):
-            if module.split('.')[0] in ('PASoundness', 'Shared'):
+            if module.split('.')[0] == 'PASoundness':
                 check((lean / (module.replace('.', '/') + '.lean')).is_file(), str(p) + ': missing ' + module)
                 imports += 1
+            elif module.startswith(('Shared.', 'TMLib.')):
+                check(module == 'TMLib.Stream', str(p) + ': unlisted shared import ' + module)
         for line in source.splitlines():
             if not re.match(r'^def \w+ : String := include_str ', line):
                 continue
@@ -73,8 +116,11 @@ def check_lean_closure():
     check(includes == 4, 'unexpected include_str inventory')
     check((lean / 'lean-toolchain').read_text().strip() == 'leanprover/lean4:v4.33.1', 'Lean toolchain')
     lock = json.loads((lean / 'lake-manifest.json').read_text())
-    check(len(lock['packages']) == 9, 'dependency count')
+    check(len(lock['packages']) == 10, 'dependency count')
     check(next(x['rev'] for x in lock['packages'] if x['name'] == 'mathlib') == '0df444a360eaa60ab8c11dca51a86af692955474', 'mathlib pin')
+    tmlib = next(x for x in lock['packages'] if x['name'] == 'tmlib')
+    check(tmlib['type'] == 'git' and tmlib['url'] == TMLIB_URL and
+          tmlib['rev'] == TMLIB_REV and tmlib['inputRev'] == TMLIB_REV, 'tmlib pin')
     check(all(re.fullmatch('[0-9a-f]{40}', x['rev']) for x in lock['packages']), 'unpinned package')
     print(f'Local import/include closure: {len(files)} Lean modules, {imports} local imports, {includes} literal includes')
 

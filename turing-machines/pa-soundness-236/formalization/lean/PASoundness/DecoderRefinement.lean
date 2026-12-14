@@ -28,7 +28,7 @@ theorem sameOutput_receipt_transfer {S T : Type} {source : WordEventSystem S Boo
   have hp : source.OutputPrefix (source.prefixWord n) := ⟨n, [], by simp⟩
   obtain ⟨m, suffix, hm⟩ := (h _).mp hp
   refine ⟨m, ?_⟩
-  change (a, b) ∈ (feedBits {} (target.prefixWord m)).numbers.records
+  change (a, b) ∈ (feedBits {} (target.emittedPrefix m)).numbers.records
   rw [hm, feedBits_append]
   exact feedBits_records_mono _ suffix (a, b) hr
 
@@ -39,7 +39,7 @@ theorem sameOutput_error_transfer {S T : Type} {source : WordEventSystem S Bool}
   have hp : source.OutputPrefix (source.prefixWord n) := ⟨n, [], by simp⟩
   obtain ⟨m, suffix, hm⟩ := (h _).mp hp
   refine ⟨m, ?_⟩
-  change (feedBits {} (target.prefixWord m)).numbers.failed = true
+  change (feedBits {} (target.emittedPrefix m)).numbers.failed = true
   rw [hm, feedBits_append, feedBits_failed _ _ hr]
   exact hr
 
@@ -111,7 +111,7 @@ theorem online_sameReceipts_word {C : Type} (M : WordEventSystem C Bool)
     rfl
 
 theorem physical_observer_preserved {S T : Type} {source : WordEventSystem S Bool}
-    {target : WordEventSystem T Bool} (r : SegmentSimulation source target)
+    {target : WordEventSystem T Bool} (r : WordSegmentSimulation source target)
     (htarget : target.PhysicalBits) (view : ZeroView) :
     SoundnessAcceptance view (wordDecodedEvents source) ↔
       SoundnessAcceptance view (decodedEvents (eventTrace target)) :=
