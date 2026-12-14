@@ -22,7 +22,7 @@ def slab(L,S,t,u,shrink):
    if x==X:continue
    for w in (l,r):
     if min(x,X)<w<max(x,X):ys.append(y+(Y-y)*(w-x)/(X-x))
-  assert ys
+  if not ys:raise AssertionError('empty slab intersection')
   end=min(ys);target=max(ys)
   ranges=sorted((z-b,z+b) for a,z in pts if a-b<=l and a+b>=r)
   for lo,hi in ranges:
@@ -32,7 +32,8 @@ def slab(L,S,t,u,shrink):
   if end<target:return False
  return True
 def check(o):
- L=F(o['cap']);S=marks(o);eps=F(o['erosion']);assert L>2 and 0<eps<1 and len(S)==o['marks']
+ L=F(o['cap']);S=marks(o);eps=F(o['erosion'])
+ if not (L>2 and 0<eps<1 and len(S)==o['marks']):raise AssertionError('invalid rack parameters')
  # By full D4 symmetry of square and entire mark inventory, it suffices to test orientations [0,pi/4]; 5/12>tan(pi/8) since (17/12)^2>2.
  cap=F(5,12);todo=[(F(0),cap,0)];records=[];maxdep=o['depth']
  while todo:
@@ -40,6 +41,6 @@ def check(o):
   if slab(L,S,t,u,eps):records.append((t,u,d));continue
   if d>=maxdep:return {'status':'UNRESOLVED','t':str(t),'u':str(u),'passed':len(records)}
   mid=(t+u)/2;todo.extend([(mid,u,d+1),(t,mid,d+1)])
- assert sum(b-a for a,b,d in records)==cap
+ if sum(b-a for a,b,d in records)!=cap:raise AssertionError('incomplete angular cover')
  return {'status':'STRICT_STABBING','marks':len(S),'rows':len(records),'max_depth':max(d for a,b,d in records),'erosion':str(eps)}
 if __name__=='__main__':print(check(json.load(open(sys.argv[1]))))
