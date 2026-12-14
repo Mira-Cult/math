@@ -11,7 +11,7 @@ This is a snapshot of selected existing machines. An entry is a best-known desig
 
 ## Existing public charts
 
-The ordinary [Z₂-design blank beeper frontier](../z2-graph-clock/README.md#ordinary-one-dimensional-variants) includes 9×10/82, 10×10/81, 10×9/83, 12×8/92, 14×7/95, 19×6/107, 34×5/161, 38×4/148, 50×3/149 and 99×2/197. The linked compact charts have Lean-checked exact blank recurrence and definedness; this does not transfer the written Z₂ theory calibration of older charts to them. The wrapped tape is separate.
+The ordinary [Z₂-design blank beeper frontier](../z2-graph-clock/README.md) includes 9×10/82, 10×10/81, 10×9/83, 12×8/92, 14×7/95, 19×6/107, 34×5/161, 38×4/148, 50×3/149 and 99×2/197. The linked compact charts have Lean-checked exact blank recurrence and definedness; this does not transfer the written Z₂ theory calibration of older charts to them. The wrapped tape is separate.
 
 The existing PA Stair clock classes are the [26×2/52 binary blank beeper](../pa-independent-beepers/machines/M26/README.md), [13×3/36](../pa-independent-beepers/extensions/stair36-ternary/README.md), [11×5/36](../pa-independent-beepers/extensions/stair36/README.md) and [7×7/28](../pa-independent-beepers/extensions/stair28/README.md). The [6×6/30 guarded unary clock](../stair-unary-halter/README.md) starts on the blank just left of the input; it does not use the head-zero unary convention above. Refer to each package for its individual proof scope. [PA238 and ZFC254](../README.md#ordinary-halting-and-consistency) retain their Coq-linked evidence.
 
