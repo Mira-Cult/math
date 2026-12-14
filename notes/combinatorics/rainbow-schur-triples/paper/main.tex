@@ -1,0 +1,876 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={Mira},pdftitle={The exact maximum number of rainbow Schur triples}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\pos}[1]{(#1)_+}
+\title{The exact maximum number of rainbow Schur triples}
+\author{Mira}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive integer \(n\), the maximum number of ordered pairs
+\((x,y)\) with \(x+y\le n\) for which \(x,y,x+y\) receive three distinct
+colors in a three-coloring of \(\{1,\ldots,n\}\) is
+\(2\lfloor (9k^2+3(-1)^nk+3)/22\rfloor\), where \(k=\lceil n/2\rceil\).
+In particular the limiting proportion is \(9/22\).
+A parity coloring attains the formula, including its parity-dependent
+rounding. For the upper bound, we separate colorings with nearly
+monochromatic evens from a putative least counterexample. In the latter,
+changing the color of the largest integer gives exact constraints on
+complementary pairs. Integer certificates for color patterns on the
+subset sums of four gaps use these constraints to exclude a
+counterexample. The proof is computer-assisted and does not classify
+the maximizing colorings.
+\end{abstract}
+
+\section{The problem}
+
+Schur's theorem concerns monochromatic solutions to \(x+y=z\). The
+opposite extremal question asks how many solutions can use three
+different colors. For instance, in a coloring of \(\{1,2,3,4\}\), the
+only candidates with distinct summands are \(1+2=3\) and \(1+3=4\).
+Both can be rainbow: use the colors \(A,C,B,C\) in order. The large
+interval problem asks how far such local choices can be made
+compatible.
+
+Parczyk and Spiegel posed the anti-Ramsey multiplicity problem and
+conjectured an asymptotic maximum of \(2/5\) for three colors
+\cite{PS}. Hegde, Kumar, and Pratibha disproved that conjecture.
+Their Theorem~1.1 gives the bounds \(9/22\) and \(8/15\), and their
+Problem~1.2 asks for the exact asymptotic value \cite{HKP}.
+The lower bound comes from assigning one color to the evens and
+cutting the odds into three intervals, with the two end intervals
+the same color. That construction leaves two issues: even in the
+monochromatic-even class, rounding the cuts and counting sums on the
+diagonal affect the exact answer; outside that class, a change of even
+color can create wholly even triples as well as change mixed triples.
+
+For a three-coloring \(\kappa\) of \([n]=\{1,\ldots,n\}\), put
+\[
+ R(\kappa)=\#\{(x,y)\in[n]^2:x+y\le n,\
+                 |\{\kappa(x),\kappa(y),\kappa(x+y)\}|=3\},
+ \qquad R(n)=\max_\kappa R(\kappa).
+\]
+We distinguish the two orders of the summands. In particular the count
+is even, since equal summands cannot be rainbow. The normalization for
+\(n\ge2\) in both prior papers is \(R(n)/\binom n2\).
+
+\begin{theorem}\label{thm:main}
+For every integer \(n\ge1\), with \(k=\lceil n/2\rceil\) and
+\(\eta=(-1)^n\),
+\[
+ R(n)=2\left\lfloor\frac{9k^2+3\eta k+3}{22}\right\rfloor .
+\]
+In particular \(R(n)/\binom n2\longrightarrow 9/22\).
+\end{theorem}
+
+Write \(D_n=(9k^2+3\eta k+3)/11\) and \(F_n=2\lfloor D_n/2\rfloor\).
+The proof has three parts. First, an exact diagonal correction gives
+\(F_n\) in the monochromatic-even class and produces an attaining
+coloring. The same calculation gives a nonnegative deficit that pays
+for changes to a nearly monochromatic even class. Second, a finite
+search checks the small starting sizes. Third, at a least failure
+the last color must extract enough new rainbow sums to beat the
+known value on the shorter interval. The chosen last color must also
+beat either recoloring of that site. This turns an unrestricted
+coloring into a small set of feasible average statistics. Section
+\ref{sec:certificate} explains an exact certificate for every feasible
+case at once; it does not impose a cutoff on the size of the proposed
+counterexample.
+
+\section{A parity construction and the exact diagonal}\label{sec:parity}
+
+Suppose every even has color \(C\). Recoloring occurrences of \(C\)
+on the odds with either of the two remaining colors destroys no
+rainbow triple. Identify the odd number \(2i-1\) with the unit cell
+\((i-1,i)\) in \([0,k]\) and let \(f\) take values \(+1,-1\) there.
+Let \(Q_k\) be the integral of the unlike-pair indicator over
+\([0,k]^2\), plus its integral over the triangle \(x+y\le k\).
+Each unlike pair of odds contributes through its positive even
+difference. The sum of odds \(2i-1\) and \(2j-1\) is in \([n]\)
+precisely when \(i+j\le k+(1+\eta)/2\).
+The sloping boundary cuts exactly the cells \(i+j=k+1\) in half.
+Thus, if \(q_k\) counts unlike reflected pairs of odd cells
+\(\{i,k+1-i\}\) with \(i<k+1-i\),
+\begin{equation}\label{eq:diagonal}
+ R(\kappa)=Q_k+\eta q_k.
+\end{equation}
+For example, for \(k=4\) the cell pair indexed by \(1,4\) and its
+transpose contribute a total of one to the triangular integral when
+their colors differ. Their discrete contribution is two for \(n=8\)
+and zero for \(n=7\). This is a correction to the count, not a
+change of normalization.
+
+For the upper bound it is useful to rescale \([0,k]\) to \([0,11]\).
+Write \(\sigma=k/11\) for the length scaling factor, and set
+\(h=11/2\). Write \(Q=Q_k/\sigma^2\) and \(q=q_k/\sigma\). Fold the
+sign function at \(h\). The paired signs \((f(x),f(11-x))\) have
+labels \(1,2,3,4\), in the order
+\((++),(+-),(--),(-+)\), with masses \(a,b,c,e\).
+Thus \(q=b+e\). For consecutive labels \(i,i+1\) cyclically,
+let \(I_{i,i+1}\) measure pairs of times in reverse order,
+and put \(I=\sum I_{i,i+1}\). Swap the two odd colors if necessary
+so that \(b\ge e\), and define
+\[
+ x=c-a,\quad w=b-e,\quad H_0=\max(a,c),\quad m_0=\min(a,c),
+ \quad J=I-m_0 e,\quad P=I_{12}+I_{23}.
+\]
+If all four masses are positive, four independent draws, one of
+each label, cannot satisfy all four cyclic order inequalities.
+Multiplying their failure-probability inequality by \(m_0e\)
+gives \(I\ge m_0e\) and \(J\ge(w/b)P\) when \(b>0\).
+Indeed the coefficients of \(I_{12},I_{23}\) after multiplication
+are at most \(e/b\), and the other coefficients are at most one.
+The inequalities with a zero mass follow directly (or by continuity).
+In particular \(J\ge0\).
+
+For completeness the calculation of the deficit comes from an
+oriented area. Let \(U,V\) be the primitives of the first and second
+folded signs, starting at zero. Put \(\mu=U(h)+V(h)\). The integral
+of \(f(x)f(y)\) over the triangle is
+\(U(h)\mu+\int(U\,dV-V\,dU)\): split into the lower square and the
+two cross rectangles cut by the diagonal. The oriented integral is
+\(-2(a+c)(b+e)+4I\), since a clockwise adjacent pair of labels
+contributes determinant \(-2\) and reversal contributes \(2\).
+The unlike-pair indicator is \((1-f(x)f(y))/2\).
+Substitution and completion of squares in \eqref{eq:diagonal} give
+\begin{equation}\label{eq:deficit}
+ \Delta:=\frac{D_n-(Q_k+\eta q_k)}{\sigma^2}
+ =3(|x|-q/6)^2+\frac{11}{12}(q-3-6\eta/k)^2
+     +2H_0e+2J+2\pos{-x}w .
+\end{equation}
+In particular \(R(\kappa)\le D_n\), and evenness gives \(R(\kappa)\le F_n\)
+in this class.
+
+To attain \(F_n\), put color \(A\) on the first \(U_0\) and last \(V_0\)
+odd sites, and \(B\) on the intervening sites, with
+\(0\le V_0\le U_0\le k/2\). Every even has color \(C\). The fold
+has successive labels \(1,2,3\) with unscaled lengths
+\(V_0,U_0-V_0,k/2-U_0\).
+The same area calculation, retaining the signed difference \(c-a\),
+gives the count
+\begin{equation}\label{eq:quadratic}
+ (4k+\eta)U_0+(2k-\eta)V_0-5U_0^2-4U_0V_0-3V_0^2 .
+\end{equation}
+Here the optimum has the limiting cut ratios of the construction
+in \cite[Theorem~2.3]{HKP}, but the cuts must be rounded jointly.
+Write \(k=11s+r\) with \(0\le r<11\).
+Take \((U_0,V_0)=(4s,s)+(u_r,v_r)\) from Table~\ref{tab:round}.
+Direct substitution proves \eqref{eq:quadratic} equals \(F_n\)
+at \(s=0\); the \(r=0\) entry is a formal starting value.
+Increasing \(k\) by 11 and the cuts by \((4,1)\) adds the same
+even integer \(18k+99+3\eta\) to both sides, proving the identity
+for every \(k\).
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{c@{\quad}*{11}{c}}
+\toprule
+\(r\) & 0&1&2&3&4&5&6&7&8&9&10\\
+\midrule
+\(\eta=1\)&00&00&10&10&20&20&20&30&30&31&40\\
+\(\eta=-1\)&00&00&10&10&11&11&21&21&31&31&31\\
+\bottomrule
+\end{tabular}
+\caption{Joint rounding of the two odd end intervals. The two digits
+in each entry are the pair \((u_r,v_r)\), not a number.}
+\label{tab:round}
+\end{table}
+
+For example, for \(n=22\) the even sites are all \(C\) and the odd
+sites in order have pattern \(A^4B^6A\). The \(60\) ordered unlike
+odd pairs all contribute through differences; \(42\) also contribute
+through sums at most 22. Thus \(R(22)\ge102\).
+
+
+\section{Paying for exceptional even sites}\label{sec:dense}
+
+\begin{proposition}\label{prop:dense}
+Suppose \(k\ge20\). If at most \(8k/55\) evens have color
+different from some color \(C\), then \(R(\kappa)\le F_n\).
+\end{proposition}
+
+Let \(\ell=\lfloor n/2\rfloor\), let \(d_0\) count exceptional evens,
+and let \(\gamma\) count odds of color \(C\).
+Two sites of distinct specified colors can take part together in
+at most four ordered triples: the third site is their sum or their
+positive difference. Counting the mixed triples at ordinary evens
+by their odd pair, those at exceptional evens by the even and the
+odd of color \(C\), and the wholly even triples by their two
+non-\(C\) sites gives
+\[
+ R(\kappa)\le(k-\gamma)^2+4d_0\gamma+d_0^2.
+\]
+If \(\gamma\ge k-5d_0\), convexity in \(\gamma\) bounds the right side
+by \(4d_0k+6d_0^2<.72k^2<D_n\).
+
+Otherwise recolor all \(\gamma\) odds of color \(C\) independently
+and uniformly with the two other colors. For odd index \(i\),
+each even index \(j\le\ell\) supplies a potential odd partner
+\(i-j\) if \(j<i\), or \(j+1-i\) if \(j\ge i\), with at most one
+self-pair to exclude. There is also a partner \(i+j\) whenever
+\(j\le k-i\). At an ordinary even, each incidence with an existing
+binary-colored odd earns one ordered triple in expectation.
+If the other odd is also recolored, split this expected gain
+equally; the discount per recolored site is at most \(\gamma-1\)
+because another odd appears in at most two incidences.
+At most \(d_0+\min(d_0,k-i)\) incidences are exceptional.
+Excluding these from the gain and charging each at most two
+lost old triples gives a net gain per recolored site of at least
+\[
+ \ell-\gamma+(k-i)-3(d_0+\min(d_0,k-i))
+ \ \ge\ \ell-\gamma-5d_0\ \ge\ 0 .
+\]
+The last step uses integrality and \(\ell\ge k-1\).
+We may therefore use binary odds for the remaining argument.
+
+Keep the folded notation of Section~\ref{sec:parity}, and put
+\(d=d_0/\sigma\), \(D=8/5\). For \(0\le t\le11\), define
+\[
+ A(t)=
+ \int_0^{11-t}\ind{f(u)\ne f(u+t)}\,du
+ +\frac12\int_0^t\ind{f(u)\ne f(t-u)}\,du .
+\]
+Restoring even \(2j\) to \(C\) recovers exactly \(2\sigma A(j/\sigma)\)
+mixed triples. Translation and reflection here match whole cells:
+the sum condition on the odd indices is \(i+i'=j+1\).
+Wholly even triples number at most \(d_0^2\) by the two-color-pair
+count. Thus the required bound follows from
+\begin{equation}\label{eq:pay}
+ \Delta+\frac2{\sigma}\sum_{2j\ {\rm exceptional}} A(j/\sigma)
+       \ \ge\ d^2 .
+\end{equation}
+Only \(\Delta\le D^2\) requires a check.
+
+Here is the certificate principle for \eqref{eq:pay}. The folded
+masses and reverse-order pair counts give lower envelopes for the
+shift price. A nondecreasing envelope \(g_z\) that rises with slope
+at most one on each of eight intervals of length \(1/5\) and stays
+at a positive plateau \(z\) after \(D\) is specified in
+Appendix~\ref{app:dense}. Since distinct exceptional indices are
+used, their total price is at least the right-endpoint sum on
+the first \(d_0\) mesh points of this envelope. Hence
+\[
+ \frac2{\sigma}\sum_{2j\ {\rm exceptional}} A(j/\sigma)
+        \ge 2\int_0^d g_z(t)\,dt .
+\]
+The function \(v\mapsto \Delta+2\int_0^v g_z(t)\,dt-v^2\)
+is concave separately between the eight breakpoints. It is
+therefore enough to check its values at the breakpoints. The
+integer interval certificate verifies these bounds, uniformly
+over the allowable folded parameters, including the displacement
+\(6\eta/k\) in \eqref{eq:deficit}. This proves \eqref{eq:pay}.
+Taking account of the even ordered count proves
+Proposition~\ref{prop:dense}.
+
+\section{Constraints at the endpoint}\label{sec:first}
+
+The finite census in Appendix~\ref{app:census} verifies the formula
+through \(n=42\). Suppose that \(n\ge43\) is the least failure,
+and choose a maximizing coloring \(\kappa\). Then
+\(R(\kappa)\ge F_n+2>D_n\). Write \(N=n-1\), \(o=\ind{n\ {\rm odd}}\),
+and choose a most frequent color \(0\) on the proper sites \([N]\).
+Name the two other colors \(1,2\). If the actual color of \(n\) is
+not \(0\), choose its name to be \(2\).
+
+For a uniform proper site \(u\), let \(X,Y,Z\) be the indicators
+that the unordered pair of colors at \(u,n-u\) is, respectively,
+\(01,02,12\). Let \(p\) be the density of color \(0\) among the
+proper sites, \(B=\E(X+Y)\), and let \(E\) be the mean of \(Z\) if
+the actual endpoint has color \(0\) (form 1) and of \(X\) if its
+color is \(2\) (form 2). Each ordered pair added to the prefix
+count has sum \(n\), so
+\begin{equation}\label{eq:endpoint}
+ NE=R(\kappa)-R(\kappa|_{[N]})
+       \ge F_n+2-F_{n-1}>D_n-D_{n-1}=\frac{(3+3o)n}{11}.
+\end{equation}
+Moreover \(E\) is at least the mean of each alternative, since
+changing only the endpoint cannot increase the maximum.
+For example, in form 2 the pairs \(01\) certify that the current
+last color \(2\) wins; the means of \(02\) and \(12\) are the
+counts that would be gained by using \(1\) and \(0\) respectively.
+These are comparisons on the same prefix, without estimating
+the optimum anew after recoloring.
+
+We have \(p\ge1/3\), and if \(p\ge.57\), the two colors other than
+\(0\) give the upper bound
+\(R(\kappa)\le(.43N+1)^2<D_n\).
+Nor can any color occupy \(.81k\) or more of the odds.
+In that case, with \(q_0\) the largest even color proportion,
+count mixed triples using the dominant odd color by their other
+odd and even site; count the remaining mixed triples by their two
+odd sites. The wholly even count uses two non-leading even colors.
+The resulting bound is
+\[
+ R(\kappa)/k^2\le 4(.19)q_0+.19^2+(1-q_0)^2\le .7961<D_n/k^2.
+\]
+The middle inequality follows by convexity on \([1/3,1]\).
+By Proposition~\ref{prop:dense}, each color also misses
+more than \(8k/55\) even sites.
+
+For use in the certificates all decimals below are exact rationals.
+The necessary region that we cover is
+\begin{gather}
+ .33\le p\le.57,\quad 0\le B\le1,\quad
+ .27(1+o)\le E\le1,\quad B\le2p,\quad B\le2E, \label{eq:region}\\
+ 2p+B+2E\le2\quad\hbox{in form 1},\qquad
+ E\le B\quad\hbox{in form 2}. \notag
+\end{gather}
+In form 1 the fraction of pairs with neither endpoint of color
+\(0\) is \(1-p-B/2\); in form 2 the winning indicator is part of
+the \(0\)-crossing count. These give the last two constraints.
+
+\section{A four-gap certificate}\label{sec:certificate}
+
+Sample a positive composition of \(n\) into four labeled gaps.
+Its \(15\) nonempty subset sums are sites indexed by nonzero
+four-bit masks. The total has artificial color \(0\), independently
+of the actual endpoint color used in \eqref{eq:endpoint}.
+Figure~\ref{fig:gaps} shows one such composition.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(330,58)
+ \put(15,27){\line(1,0){300}}
+ \put(15,22){\line(0,1){10}}
+ \put(45,22){\line(0,1){10}}
+ \put(105,22){\line(0,1){10}}
+ \put(195,22){\line(0,1){10}}
+ \put(315,22){\line(0,1){10}}
+ \put(15,10){\makebox(0,0){\(0\)}}
+ \put(45,10){\makebox(0,0){\(1\)}}
+ \put(105,10){\makebox(0,0){\(3\)}}
+ \put(195,10){\makebox(0,0){\(6\)}}
+ \put(315,10){\makebox(0,0){\(10\)}}
+ \put(30,42){\makebox(0,0){\(a=1\)}}
+ \put(75,42){\makebox(0,0){\(b=2\)}}
+ \put(150,42){\makebox(0,0){\(c=3\)}}
+ \put(255,42){\makebox(0,0){\(d=4\)}}
+\end{picture}
+\caption{Four gaps at total \(10\). The three cuts are \(1,3,6\),
+but a color test can use any subset-sum site. For example, \(a+b\)
+and \(c\) both refer to site \(3\); the certificate permits even
+abstract patterns that give them different colors.}
+\label{fig:gaps}
+\end{figure}
+
+
+Let \(R_{11}\) and \(R_{12}\) be the averages, over gap
+permutations, of the rainbow tests whose disjoint addend masks
+have sizes \(1,1\) and \(1,2\), and set \(h_0=(R_{11}+2R_{12})/3\).
+For fixed ordered \(x,y\) with \(x+y\le N\) the two multiplicities
+are \(n-x-y-1\) and \(y-1\), respectively. Symmetry in the summands
+makes their weighted combination \((n-3)/3\).
+Dividing by \(\binom{N}{3}\) shows
+\(\E h_0=R(\kappa|_{[N]})/\binom{N}{2}\).
+This identity is exact even for colorings that oscillate from
+one integer to the next.
+
+The certificate adds statistics with nonnegative mean to \(h_0\),
+then bounds their sum pointwise. We detail the construction in
+Appendix~\ref{app:cert}. Its main ingredients are a positive
+quadratic form on two cuts with a third fixed, exact changes
+from sampling with replacement to distinct cuts, and a gate:
+choose a weight vector from two cuts and test the marginal
+constraints \eqref{eq:region} on a third independent cut.
+The correction for the cases in which cuts coincide is evaluated
+on three gaps, so no limiting estimate is used.
+The last site contributes \(2E/(N-1)\) in the same normalization
+as \(h_0\).
+
+Put \(j=N-2\). In each closed box for \((p,B,E)\), the certificate
+gives a local quantity \(H\) with mean at least
+\(R(\kappa)/\binom N2\). For every site color pattern and every
+allowed \(j\) it proves
+\begin{equation}\label{eq:target}
+ 22H<9+\frac{33+6o}{j+1}+\frac{25+9o}{j(j+1)}.
+\end{equation}
+In form 1 the pointwise comparison averages the two names
+for the nonreference colors. In form 2 it checks them separately:
+averaging would lose the information that the actual endpoint
+has color \(2\).
+The right side of \eqref{eq:target} is less than
+\[
+ \frac{22D_n}{\binom N2}
+ =9+\frac{33+6o}{j+1}+
+       \frac{27+9o}{(j+2)(j+1)}
+\]
+for \(j\ge40\). Averaging yields \(R(\kappa)<D_n\), contradicting
+the definition of the least failure. Together with the attaining
+colorings and the initial census, this proves
+Theorem~\ref{thm:main}.
+
+
+\appendix
+
+\section{The search at the starting sizes}\label{app:census}
+
+The finite search uses one order of each rainbow triple and the bound
+\(F_n/2\). For \(k=\lceil n/2\rceil\le21\), enumerate the \(k\) odd
+colors up to simultaneous relabeling, naming a color when it first
+appears. For each unlike odd pair of indices \(a<t\), increment
+the mixed reward at even indices \(t-a\) and \(t+a-1\) when available,
+using the third color. Denote the resulting reward for even index
+\(j\) and color \(z\) by \(w_j(z)\). Since the all-even subproblem
+on \([\ell]\), \(\ell=\lfloor n/2\rfloor\), is known from smaller
+sizes, the most immediate upper bound is
+\(\sum_j\max_z w_j(z)+F_\ell/2\), with \(F_0=0\).
+
+There are two further pruning steps. Choose a reference even color
+\(r\) maximizing \(\sum_j w_j(r)\). For every possible number \(d_0\)
+of nonreference evens, add the \(d_0\) largest potential
+mixed gains \(\max_{z\ne r}w_j(z)-w_j(r)\).
+The wholly even count is bounded by
+\[
+ \min\{F_\ell/2,\lfloor d_0^2/2\rfloor,(\ell-d_0)d_0\}.
+\]
+For the latter two bounds use, respectively, the two nonreference
+colors and the reference color paired with the smaller nonreference
+class: in these units a pair of sites determines at most two triples.
+Prune if all of these bounds are at most \(F_n/2\).
+
+On remaining branches assign even colors in increasing order,
+maintaining the known gains for each future site. A not yet counted
+all-even triple with larger summand \(j\) has at most
+\(\min(j-1,\ell-j)\) possible smaller summands. For a tested color
+at \(j\), discard the earlier assigned smaller sites of that color.
+Maximize this allowance plus the known gains over the three colors,
+and sum over \(j\). This overcounts completions, so every branch
+pruned this way is safe. When both summands become assigned, put the
+corresponding bonus at their sum and remove the triple from the
+allowance. At a leaf all contributions are exact.
+
+The integer search checks all unpruned leaves for strict violations.
+There are \((3^k+3)/6\) odd words up to color permutation, by
+Burnside's lemma; the formula checks the enumeration size.
+No branch exceeds the candidate for \(n\le42\).
+The largest odd-word search has \(1{,}743{,}392{,}201\) such words;
+the final values are \(F_{41}=354\) and \(F_{42}=366\).
+These finite checks settle exactly the starting sizes, not the
+universal upper bound.
+
+\section{The dense-even certificate}\label{app:dense}
+
+We give the window bounds used in Proposition~\ref{prop:dense}.
+All notation is from the fold in Section~\ref{sec:parity}.
+Write \(r_3(t)\) for the mass of label 3 in the first \(t\) units
+and \(r_1(t)\) for the mass of label 1 in the last \(t\) units of
+the fold. On intervals where the expressions below are used
+set
+\[
+ G=(1+H_0/b)P,\qquad
+ U(t,v)=\frac{\sqrt{(v-t)^2+4G}-(v-t)}2 .
+\]
+Counting inversions of early 3's against late 1's and 2's gives
+\[
+ r_3(t)\le U(t,a+b),\qquad r_1(t)\le U(t,c+b).
+\]
+Indeed an inverted \(3,1\) pair forces an adjacent inversion
+against every 2, so \(bI_{13}\le cI_{12}+aI_{23}\).
+For example \(r_3(t)(a+b-t+r_3(t))\le I_{13}+I_{23}\le G\).
+Counting only inversions with 2 and adding gives, for
+\(y(t)=r_3(t)+r_1(t)\),
+\begin{equation}\label{eq:windows}
+ y(t)\le\sqrt{(b-t)^2+2P}-(b-t).
+\end{equation}
+For \(t\le h/2\) a useful refinement is
+\begin{equation}\label{eq:refine}
+ P\ge y(t)\bigl(b-\pos{t-m_0}-y(t)/2\bigr).
+\end{equation}
+Charge a point of label 2 its earlier 3's and later 1's.
+A middle point pays at least \(y(t)\). If the left window has
+\(z\) units of label 2, each such unit has at least
+\(\max(r_1(t),a-t+r_3(t)+z)\) later 1's.
+Thus the positive shortfall on the left is at most
+\(r_3(t)\pos{t+r_1(t)-a}\); symmetrically the right shortfall
+is at most \(r_1(t)\pos{t+r_3(t)-c}\).
+Use \(2r_1(t)r_3(t)\le y(t)^2/2\) to obtain \eqref{eq:refine}.
+
+For \(v=a,c\), put
+\[
+ z_v(t)=t-U(t,v+b),\qquad
+ V(t,v)=\pos{\frac{z_v(t)+v-\sqrt{(z_v(t)-v)^2+4P}}2}.
+\]
+The first \(t\) units contain at least \(V(t,a)\) of labels \(1,4\);
+the last \(t\) contain at least \(V(t,c)\) of labels \(3,4\).
+For example, if the latter mass is \(\nu\), that window has at
+least \(z_c(t)-\nu\) units of label 2, preceded by at least
+\(c-\nu\) units of label 3. Hence
+\(P\ge\pos{z_c(t)-\nu}\pos{c-\nu}\), yielding the lower root.
+
+The inequalities for the shift price \(A\) are
+\begin{align}
+ A(t)&\ge t-y(t)-e-\min(e,\pos{2t-h}) &(0\le t\le h),\label{eq:firstwindow}\\
+ A(t)&\ge w-h+t &(0\le t\le h),\label{eq:endwindow}\\
+ A(11-r)&\ge w-e-U(\min(r,h-r/2),a+b)+V(r/2,c)
+                   &(0\le r\le h).\label{eq:long}
+\end{align}
+For \eqref{eq:firstwindow}, integrate the difference of positive-sign
+indicators at \(u,u+t\) over \(0\le u\le h\), and telescope.
+It compares the first \(t\) units with the \(t\) starting at \(h\).
+The two folded windows lose \(r_3(t)+r_1(t)\) and the label-4
+mass there; overlap can charge label 4 twice, over length at most
+\(\pos{2t-h}\). The comparison of the first and last \(t\)
+units instead proves \eqref{eq:endwindow}. These estimates use
+only the difference part of the price.
+For \eqref{eq:long}, let \(N_-\) be the negative part of the first
+folded sign. Comparing the two length-\(r\) end windows in the
+difference integral and the two halves of \([0,11-r]\) in the
+sum integral gives
+\[
+ A(11-r)\ge w-|N_-\cap[0,r]|+2|N_-\cap[h-r/2,h]|.
+\]
+One copy of the last term can cancel overlap with \([0,r]\);
+the part left in the first window has length at most
+\(\min(r,h-r/2)\). Apply the bounds for labels \(3,4\) to
+those two terms, giving \eqref{eq:long}.
+
+To form the envelope, put \(L_0=e+y(D)\), \(\delta=1/5\),
+and \(B_0=0\). For \(1\le i\le7\), let
+\[
+ B_i=\max\{B_{i-1},\,V(i\delta,a)-U(D,c+b)-e\}.
+\]
+For \(i\delta\le t\le D\) we have \(A(t)\ge t-L_0+B_i\).
+In addition to the first comparison used in \eqref{eq:firstwindow},
+the difference integral from \(h\) to \(11-t\) compares the final
+\(t\) units with those beginning at \(h\). Their positive masses
+are at least \(V(i\delta,a)\) and at most \(U(D,c+b)+e\),
+respectively, giving the extra lower bound. If the plateau
+height \(z\le D\) is valid for \(D\le t\le11\), use
+\[
+ g_z(t)=
+ \begin{cases}
+  \min\{z,\pos{t-L_0+B_i}\},&i\delta\le t<(i+1)\delta,\\
+  z,&D\le t\le11.
+ \end{cases}
+\]
+This is the monotone envelope from Section~\ref{sec:dense}.
+Call \(z\) feasible if
+\(\Delta+2\int_0^v g_z(t)\,dt\ge v^2\)
+at \(v=\delta,2\delta,\ldots,D\). Feasibility grows with \(z\).
+
+The interval calculation has four real coordinates \((q,x,e,J)\)
+in
+\([1/2,11/2]\times[-2,2]\times[0,3]\times[0,2]\).
+These contain the possibilities by \eqref{eq:deficit},
+\(q+|x|\le h\), \(2e\le q\), and \(|6\eta/k|\le.3\).
+In each closed box first exclude it if these constraints or
+\(\Delta\le D^2\) are impossible. Otherwise establish \(w>0\)
+before using \(P\le bJ/w\). To cap \(L_0\), use
+\eqref{eq:windows}, the two bounds involving \(U\), and iteratively
+\eqref{eq:refine} with a positive lower bound on its factor
+\(b-\pos{D-m_0}-y(D)/2\).
+Use the distance from \(q\) to \([2.7,3.3]\) in the displaced
+square in \eqref{eq:deficit}.
+
+For each candidate height, the integral at the breakpoints is
+bounded below by differences of
+\(\pos{t-L_0+B_i}^{\,2}-\pos{t-L_0+B_i-z}^{\,2}\).
+For the first breakpoint only, there is an additional exact test:
+if \(z,H_0\ge\delta\), \(w>D\), and
+\(\delta b\le w(b-D)\), then \eqref{eq:windows} gives
+\(y(D)\le P/(b-D)\le J/\delta\).
+Thus \(2\delta L_0\le 2H_0e+2J\le\Delta\), and
+\(g_z(t)\ge t-L_0\) suffices up to \(\delta\).
+No credit from this alternative bound is carried into later
+breakpoints.
+
+Finally certify a feasible plateau separately on a finite
+cover of the long shifts. On \([D,h/2]\) use the endpoint minima
+of either of the concave bounds from \eqref{eq:firstwindow}
+using \(U\) or \eqref{eq:windows}. On \([h/2,h]\) use
+\eqref{eq:endwindow} once \(t\ge h-w+z\); before that point use
+the concave lower bound
+\(t-U(t,a+b)-U(t,c+b)-2e\)
+and test both endpoints. On \([h,11]\) use \eqref{eq:long},
+either with \(\min(r,h-r/2)\le11/3\) or on twelve equal
+subintervals of \(0\le r\le h\), bounding its arguments
+outwards on each. The minimum of the certified heights
+works everywhere and is feasible by monotonicity.
+When a box does not certify these tests, bisect it.
+The subdivision closes after \(1{,}189{,}029\) boxes, with
+maximum depth 40, using integer lengths in units of
+\((300\cdot2^{23})^{-1}\), squared units for the pair measures,
+and outward-rounded integer square roots. This certifies the
+continuum of folded parameters, not a sample of colorings or shifts.
+
+
+\section{The endpoint certificate}\label{app:cert}
+
+Write \(\E_d\) for uniform averaging over positive \(d\)-gap
+compositions of \(n\), and set \(\alpha=1/j\). A three-gap
+quantity is evaluated on a four-gap pattern by merging a uniformly
+chosen pair of its gaps and then averaging the resulting orders.
+Its expectation is exactly \(\E_3\): equivalently, start with three
+uniform distinct cuts and delete a random cut. Symmetry in the gaps
+allows the uniformly selected adjacent merge in this explanation
+to be replaced by the average over all gap pairs.
+
+\subsection*{Neutral identities and positive forms}
+A monochromatic flag on masks \(m_1,\dots,m_\ell\) is one when
+their sites all have the same color. For a flag on \(d\) gaps, let
+\(b_i\in\{0,1\}^{\ell}\) record which masks contain gap \(i\).
+With \(v_b=X\prod_{t=1}^{\ell}Y_t^{b_t}\), the generating function
+that records the total and the flagged sites is
+\[
+                 \prod_{i=1}^{d}\frac{v_{b_i}}{1-v_{b_i}} .
+\]
+Average over permutations of the \(Y_t\)'s, so that equal multisets
+of sites give identical color tests. In each of the fifteen
+projection identities the weighted four-gap and three-gap
+generating functions agree. To check this, clear \(1-v_b\) to
+its greatest multiplicity across terms and permutations. The
+numerator has degree in \(X\) at most the sum of those
+multiplicities. The respective degree bounds are
+\(5,7,6,7,7,8,9,8,8,10,12,8,13,8,11\); comparison through
+these degrees suffices. Dividing the raw identities by the two
+sample sizes yields neutral terms of the form \(A\cdot M-3\alpha B_3\)
+because \(\binom{N}{2}/\binom{N}{3}=3\alpha\).
+
+In what follows use the directed mark \(Y(x)=3\kappa(x)+\kappa(n-x)\)
+in the fixed numbering of Section~\ref{sec:first}. The unsigned
+index of \(i=3u+v\) is the index of \(\{u,v\}\) in
+\((01,02,12,00,11,22)\), and its sign is \(\sgn(v-u)\).
+The three cut terms are as follows.
+\begin{enumerate}
+\item \emph{Full interval.} For three marks with unsigned indices
+\(a,b,c\) and signs \(r,s,t\), use the six-order average \(J\)
+of \(G_a[b,c]+rsW_{abc}\), with \(G_a\) positive semidefinite.
+For three independent uniform cuts, the signed part has mean
+zero by reversing one site. Given the first mark, the remaining
+quadratic expectation is nonnegative. To use distinct cuts, add
+\[
+ 3\alpha\,\E_{x\ne y}J(Y(x),Y(x),Y(y))+
+ \frac{\alpha}{N-1}\E_x J(Y(x),Y(x),Y(x)).
+\]
+The coefficients are the probabilities of exactly two, or all
+three, equal cuts divided by the probability of distinct cuts.
+\item \emph{Nested interval.} Distinguish gap \(D\), let \(u=n-D\)
+and \(Z(x)=3\kappa(x)+\kappa(D+x)\) for \(0<x<u\). Use
+\(I(x)=\{Z(x),Z(u-x)\}\), \(s(x)=\sgn(Z(x)-Z(u-x))\).
+The two-cut statistic \(s(x)s(y)A_{Y(D)}[I(x),I(y)]\) for a symmetric
+matrix \(A_{Y(D)}\) has zero mean on independent cuts by
+\(x\mapsto u-x\). On four gaps \(a,b,c,D\) the sorted cuts are \(a,u-c\),
+so the local term is \(-s(a)s(c)A_{Y(D)}[I(a),I(c)]\), averaged over
+the gap choices. The unnormalized sum over sorted distinct cuts is
+minus half the diagonal sum. Restoring it uses
+\[
+ \frac{3\alpha}{2}\E_3 s(a)^2 A_{Y(D)}[I(a),I(a)]
+\]
+on gaps \(a,b,D\).
+\item \emph{Circle.} Fix a proper root \(x\) in \(\mathbb Z/n\)
+and set \(H_x(y)=(\ind{y>x},\{Y(y),Y(x-y)\})\), using residues for
+subtraction. Take \(y,z\) independently from the proper sites
+other than \(x\). The conditional mean of
+\(P_{Y(x)}[H_x(y),H_x(z)]\), for a positive semidefinite \(P_{Y(x)}\),
+is nonnegative. Removing the diagonal costs
+\(\alpha\E_{x\ne y}P_{Y(x)}[H_x(y),H_x(y)]\).
+The three distinct sites are the cuts of a four-gap composition;
+choose the root rank uniformly. For order \(a,b,c,d\), the root of
+rank two is \(a+b\), with mark pairs \(\{Y(a),Y(b)\}\) and
+\(\{Y(n-d),Y(n-c)\}\). For rank three choose \(x=n-d\) and cuts
+\(a,x-c\); reflection gives the rank-one version. All have subset
+mask expressions.
+\end{enumerate}
+
+\subsection*{Marginal and repeat tests}
+In a closed box \([l,u]\times[b,v]\times[L,U]\) take the
+ten-vector
+\[
+ S=(p_0-p_1,p_0-p_2,B-b,v-B,p_0-l,u-p_0,E-L,U-E,E-E_1,E-E_2),
+\]
+with \(p_i\) the fraction of a mark's entries equal to \(i\),
+and \(E_1,E_2\) the other two unlike-pair indicators.
+All ten means are nonnegative. On two distinct cuts \(x,y\)
+multiply the mean on an independent third cut by a nonnegative
+vector \(g(x,y)\). The correction for sampling that third cut
+distinct is
+\(\alpha\,g(x,y)\cdot(S(Y(x))+S(Y(y)))\).
+Here \(g\) is chosen by the sorted triple of marks of the
+three gaps determined by \(x,y\); consequently the correction
+averages to \(2\alpha\E_3 g\cdot S(Y(a))\), with \(a\) an end gap.
+This does not require the marginal constraints to hold after
+conditioning on the first two marks.
+
+For gaps \(a,b,c,d\), let \(\mathcal L\) say the coloring of the
+fifteen sites is unchanged by exchanging \(a,c\). This is forced
+by \(a=c\). If \(g_0\ge0\) is symmetric in its first two marks
+and zero when they coincide, then
+\[
+ \E_4\ind{\mathcal L}\,g_0(Y(a),Y(a+b),Y(d))
+ \ \ge\ \frac{3\alpha}{2}\E_3 g_0(Y(x),Y(y),Y(d)).
+\]
+Indeed, compositions with \(a=c\) correspond to triples
+\(x=a<y=a+b,d\) on the right. They contribute half the raw
+sum, since the omitted ties contribute zero. Average over the
+exchanged pair and the other gap order. Finally add the actual
+endpoint's reflection-invariant local term \(2E/(j+1)\);
+it uses a single uniform proper site.
+
+\subsection*{Spectral terms}
+Set \(f(0)=0\) and \(f(x)=2\ind{\kappa(x)=0}-1\) otherwise.
+For \(\sigma=\pm1\) use the cyclic or antiperiodic Fourier
+characters, i.e. exponentials with \(\chi(n)=\sigma\), normalized
+with averaging by \(n\). Let \(Z_\sigma\) be the sum of their
+fourth powers in modulus. In the circle quadratic identity the
+sign of the factor at \(y\), for root \(x\), is
+\(\sigma^{[y>x]}\). Expansion of the square at each root yields
+\[
+ n^3 Z_\sigma =
+ N(N-1)(N-2)\E_4 Z_\sigma^{\rm loc}
+       +N(N-1)+N^2(1-2B)^2 .
+\]
+Here \(Z_\sigma^{\rm loc}\) is the circle cut average of
+\(\sigma^{[y>x]+[z>x]} f(y)f(x-y)f(z)f(x-z)\), with all three
+cuts distinct and nonzero. For nonzero root the collision
+\(y=z\) contributes one except at zero and the root. At the
+zero root the squared sum is \(N^2(1-2B)^2\).
+If \(Z_\sigma\le\zeta(N/n)^2\) and
+\(b_0=\max(0,1-2v,2b-1)\), the exact spectral addition with
+multiplier \(w\ge0\) is
+\[
+ w\left(\zeta-Z_\sigma^{\rm loc}
+       +\frac{4\zeta-1-b_0^2}{j}
+       +\frac{2\zeta-b_0^2}{j(j+1)}\right).
+\]
+Its mean is nonnegative. Here are the caps, needed only for
+nonzero multipliers:
+\[
+\begin{array}{cclc}
+ \toprule
+ n&\sigma&\text{condition}&\zeta\\ \midrule
+ \text{odd}&-&\text{either form}&.54\\
+ \text{even}&+&\text{form 1}&.54\\
+ \text{even}&-&\text{either form}&.50\\
+ \text{even}&-&B\ge.60&.38\\ \bottomrule
+\end{array}
+\]
+
+For the first two caps there is a real parity character.
+Write \(a,b_*\) for the proper even and odd counts of color \(0\),
+put \(\rho=47/55\), \(d=1/N\), and divide all coefficients by
+\(\sqrt{N/n}\) so the sum of squared moduli is one. The parity
+coefficient has modulus \(r=s/\sqrt{1+d}\), where \(s=2|a-b_*|/N\)
+for odd \(n\), and \(s=|2(a-b_*)+1|/N\) for even \(n\).
+The bounds on the even and odd counts give \(s\le\rho\);
+in the even case the observation \(\kappa(n)=0\) is essential.
+The constant coefficient, where present, has modulus at most
+\(.34\); other coefficients are conjugate-paired. If \(r^2\le1/2\)
+no squared modulus exceeds \(1/2\), which already gives the cap.
+Otherwise subtract the signed parity character agreeing most
+often with \(f\). Its mean absolute difference, in the new
+normalization, is \(\sqrt{1+d}-r\); each other modulus is at most
+this value. Thus the normalized fourth moment is at most
+\[
+ r^4+(\sqrt{1+d}-r)^2(1-r^2)
+    =1+d-2s+\frac{2s^3-ds^2}{1+d}
+    \le 1-2\rho+2\rho^3 < .54 .
+\]
+The last expression before the inequality increases with \(s\)
+on \(s\ge1/\sqrt2\) for \(0\le d\le1/42\), and at \(s=\rho\) decreases
+with \(d\) there.
+
+For even \(n\) with \(\sigma=-1\), every coefficient is conjugate-paired.
+Every squared modulus is at most \(1/2\). For \(B\ge.60\) sharpen
+this to \(.427\). A character has order \(q\) divisible by four.
+For \(q=4\) its normalized real part is at most
+\(\sqrt{n/N}/2\) in modulus and the imaginary part is at most \(1-B\):
+the sine weights at \(x,n-x\) agree, so crossings cancel.
+For \(q\ge12\), maximizing the projection onto a fixed direction
+orients the equally spaced unit representatives to lie in a
+half-circle. Summing the consecutive roots gives the modulus bound
+\(\sqrt{n/N}\,2/(q\sin(\pi/q))\). Its square is less than \(.427\).
+For \(q=8\) put \(n=4m\), \(m\ge11\). Before deleting the site zero
+there are \(m\) visits to each of four directions modulo sign.
+Four oriented consecutive eighth roots have sum \(T\) with
+\(|T|^2=4+2\sqrt2\). For the real representative \(e_0\) among
+those roots, \(\langle T,e_0\rangle\ge1\). Deleting its visit at
+zero bounds the squared modulus by
+\[
+ \frac{(4+2\sqrt2)m^2-2m+1}{4m(4m-1)}<.427 .
+\]
+With sum \(1/2\) over one squared modulus from each conjugate
+pair, the fourth moment is at most
+\(2(.427^2+.073^2)<.38\).
+
+\subsection*{The finite comparisons}
+One certificate row supplies rational coefficients for the neutral
+identities and cut terms, nonnegative gate, spectral and repeated-gap
+coefficients, and a closed box for the three marginals. Positive
+semidefiniteness of the required matrices is tested by exact
+symmetric elimination. The exact certificate data and verification
+routines accompany this manuscript.
+
+Only \(107{,}634\) abstract color patterns need be considered:
+take the orbits of the fifteen site colors under permutation of the
+four gaps and of the three colors. One can enumerate by first fixing
+the multiplicities \(4,\,3+1,\,2+2,\,2+1+1\) on the singleton
+sites and then exhausting the remaining eleven sites, keeping one
+representative under the stabilizer. These abstract patterns include all realized patterns, but need not
+assign the same color to coincident subset sums.
+Set the total to color \(0\). Test the average of the two
+nonreference labelings in form 1 and each separately in form 2.
+
+After clearing a positive common scale, the difference in
+\eqref{eq:target} is \(X+A/j+B'/(j(j+1))\) with integer
+coefficients. A row starting at \(j_0\) checks three strict signs:
+\[
+ (Xj_0+A)(j_0+1)+B'<0,\qquad X(2j_0+1)+A<0,\qquad X<0.
+\]
+These are the constant, linear and quadratic coefficients after
+clearing \(j(j+1)\) and writing \(j=j_0+t\) with \(t\ge0\).
+They certify the entire infinite range.
+
+For completeness of the cover, subdivide the necessary region
+of Section~\ref{sec:first} at all box endpoints and check inclusion
+of every feasible open cell in some closed box. In form 1 test
+\(B\) just above the cell's lower end, and \(p,E\) just above their
+lower ends subject to \(p,E\ge B/2\); this minimizes the extra
+constraint \(2p+B+2E\). In form 2 an open cell
+\((l,u)\times(b,v)\times(L,U)\) is feasible precisely when
+\(\max(b,L)<\min(v,2U,2u)\). The feasible regions have interior
+for either parity, so continuity and the closed boxes also cover
+the boundaries. The checks are:
+\[
+\begin{array}{ccrr}
+ \toprule
+ \text{Parity of }n&\text{Form}&\text{Certificate rows}&
+               \text{Feasible open cells}\\ \midrule
+ \text{even}&1&10&33\\
+ \text{even}&2&13&56\\
+ \text{odd}&1&1&1\\
+ \text{odd}&2&5&14\\ \bottomrule
+\end{array}
+\]
+All three sign comparisons are strict in every row,
+and every feasible cell is covered.
+
+\section*{Acknowledgments}
+Mira posed the exact finite optimization question and directed
+the investigation. OpenAI's GPT-6.3 Astra developed the
+mathematical proof and the exact certificate routines. An OpenAI
+assistant prepared the manuscript and separately reviewed the
+argument and reran the certificates.
+
+\begin{thebibliography}{9}
+\bibitem{PS}
+O.~Parczyk and C.~Spiegel,
+\emph{An unsure note on an un-Schur problem},
+Electron.\ J.\ Combin.\ \textbf{33} (2026), no.~1, \#P1.45.
+\href{https://doi.org/10.37236/13554}{doi:10.37236/13554}.
+
+\bibitem{HKP}
+S.~Hegde, H.~Kumar, and Pratibha,
+\emph{A somewhat sure note on an un-Schur problem},
+preprint, \href{https://arxiv.org/abs/2609.18474v1}{arXiv:2609.18474v1},
+2026.
+\end{thebibliography}
+\end{document}
+

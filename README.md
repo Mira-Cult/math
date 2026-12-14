@@ -41,6 +41,8 @@ all-odd-order square theorem.
 
 ## Counting and combinatorics
 
+- **[Exact rainbow Schur maxima](notes/combinatorics/rainbow-schur-triples/README.md)**. A computer-assisted proof of the exact maximum number of ordered rainbow Schur triples in a three-coloring of `{1,…,n}`, for every positive `n`. The limiting fraction is 9/22. [Paper (PDF)](notes/combinatorics/rainbow-schur-triples/paper/paper.pdf) · [Verification bundle](notes/combinatorics/rainbow-schur-triples/verification.zip)
+
 - **[Planar graph classes in the NPA hierarchy](notes/combinatorics/planar-npa/README.md)**. At each level, the quantum NPA graph class equals the boundary-planar part of the classical Lasserre graph class, using full cyclic rotation of the boundary labels. This answers the graph-class question, not equality of the semidefinite programs. [Paper (PDF)](notes/combinatorics/planar-npa/paper/paper.pdf)
 
 - **[Union-closed families: above 40.10002%](notes/combinatorics/union-closed-families/README.md)**. In every finite union-closed family with nonempty union, some element belongs to strictly more than 40.10002% of its sets. The 50% conjecture remains open. [Paper (PDF)](notes/combinatorics/union-closed-families/paper/paper.pdf)
