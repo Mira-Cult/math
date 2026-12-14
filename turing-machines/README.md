@@ -9,6 +9,8 @@ grouped into families.
 and its distinct proof companions. Each full SVG is zoomable and shows both
 read choices for all states.
 
+[Machine catalogue v1](catalogue-v1/README.md) indexes published weight classes and adds exact Laver and Z₂-design charts, with their evidence limits.
+
 ## Ordinary halting and consistency
 
 These machines start on a blank binary tape. Their claims concern **ordinary
