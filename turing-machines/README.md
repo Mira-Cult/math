@@ -23,7 +23,7 @@ halting**, not a beep or a condition on an infinite output stream.
 
 ## Unary halting and PA consistency
 
-The [original Stair unary halter](stair-unary-halter/README.md) has six states,
+The [original Stair unary halter](pa-independent-beepers/stair-unary-halter/README.md) has six states,
 six symbols, and 30 defined transitions. Lean proves that it halts on every
 unary input, including empty, and verifies a PA derivation of “unary totality
 implies Con(PA).” This is a different claim from blank-tape nonhalting or

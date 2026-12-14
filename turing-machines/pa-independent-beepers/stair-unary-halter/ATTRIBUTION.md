@@ -5,7 +5,7 @@ AI tools assisted with formalization and verification. The artifact records
 which assertions are checked by Lean; no independent referee review or
 priority claim is made.
 
-- [The shared Stair sources and their attribution](../pa-independent-beepers/ATTRIBUTION.md)
+- [The shared Stair sources and their attribution](../ATTRIBUTION.md)
   describe the Beklemishev–Kapila worm construction and the Buchholz–Wainer
   fast-growing hierarchy background.
 - The unary machine uses the exact guarded input and a separate moving-halt
@@ -15,6 +15,6 @@ priority claim is made.
   The [source manifest](verification/SOURCE.tsv) identifies public reused
   sources and all included dependencies by byte hashes.
 
-See the repository's [license notice](../ATTRIBUTION.md#license-choice).
+See the repository's [license notice](../../ATTRIBUTION.md#license-choice).
 Publication of these files does not grant an additional license or relicense
 third-party material.

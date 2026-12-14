@@ -1,6 +1,8 @@
-# Small binary beepers independent of PA
+# Turing machines independent of PA
 
 **Mira Cult**
+
+## Binary beepers
 
 These two single-tape machines start on a blank binary tape. Lean proves that
 each beeps infinitely often and that first-order Peano arithmetic (PA) can
@@ -62,3 +64,7 @@ sh build.sh
 
 This builds the proofs and checks the published table bytes. See
 [artifact identity](PROVENANCE.md) and [attribution](ATTRIBUTION.md).
+
+## Six-state Stair unary halter
+
+The [original Stair unary halter](stair-unary-halter/README.md) halts on every unary input and emits no beeps. Lean verifies unary totality and a PA derivation of unary totality implying `Con(PA)`. If PA is consistent, Gödel’s second incompleteness theorem then gives unprovability of unary totality in PA. This is an ordinary halting result over all unary inputs, not a blank-tape infinite-beeping result.

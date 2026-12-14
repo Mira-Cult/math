@@ -173,7 +173,7 @@ def cold_build(lean, jobs, strict_deps, staged, sources, artifacts):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--repo-root", type=Path, default=PACKAGE.parents[1],
+    p.add_argument("--repo-root", type=Path, default=PACKAGE.parents[2],
                    help="root of the public math checkout; needed files are pinned")
     p.add_argument("--source-mode", choices=("vendor", "public"), default="vendor",
                    help="resolve the 42 public rows from vendored bytes (default) or public checkout")
