@@ -4,10 +4,7 @@ For this section write $U_d$ for the uniform law on the $N_d$ simple
 $d$-regular boards on the two prescribed labelled shores, $W(A)=\operatorname{per}A$,
 $m_d=\mathbb E_{U_d}W$, and $\widehat U_d(A)=W(A)U_d(A)/m_d$ for the
 perfect-matching-biased law. Write $t_d=\|U_d-\widehat U_d\|_{\rm TV}$
-and $V_d=n!(d/n)^n$. These probability spaces are used only to count:
-the sampling algorithm never needs a uniform-board or a permanent-counting oracle.
-We shall prove a constant-factor lower bound, rather than a power-of-$n$
-lower bound which would change the running-time exponent.
+and $V_d=n!(d/n)^n$. We use these laws only for counting. The algorithm needs neither a uniform-board oracle nor a permanent-counting oracle. A loss of a power of $n$ in this lower bound would change the running-time exponent.
 
 \begin{proposition}[Constant-loss count lower]\label{prop:count-lower}
 For an absolute $c_*>0$ and all sufficiently large $n$,
@@ -16,7 +13,9 @@ For an absolute $c_*>0$ and all sufficiently large $n$,
 \]
 \end{proposition}
 
-\paragraph{Killing a marked incidence.}
+We count paths that delete one matching at a time. In the middle range of degrees we discard mass at each step to keep the surviving board law dominated by the uniform law. If a constant mass survives and no path carries too much mass, there must be many paths. We then count the ways to complete each retained path at both ends.
+
+\paragraph{Thinning a marked incidence.}
 Counting incidences $(A,M)$ with $A$ a $d$-board and $M$ one of its
 matchings gives $N_d m_d=N_{d-1}m_{n-d+1}$, by deleting $M$.
 At $A$ choose a uniform matching $M$, put $T=A-M$, and retain the step
@@ -30,8 +29,7 @@ dominated pointwise by the uniform incidence. Its $T$ marginal is
 therefore bounded by $U_{d-1}(T)W(K_{n,n}-T)/m_{n-d+1}$.
 The second factor discards at most $t_{n-d+1}$ and restores domination
 by $U_{d-1}$. Each particular matching transition now has probability
-at most $1/m_d$. We need the following three estimates:
-for fixed large $c$, with $D_0=\lfloor n^{1/10}\rfloor$ and
+at most $1/m_d$. To bound the total mass discarded, we split the degrees into three ranges. We will show that for fixed large $c$, with $D_0=\lfloor n^{1/10}\rfloor$ and
 $R=\lceil\sqrt n\,\ell^{B_0}\rceil$ for a sufficiently large fixed $B_0$,
 \[
  \sum_{c<d\le D_0}t_d\le C/c+o(1),\qquad
@@ -236,13 +234,13 @@ endpoint marginals of the surviving measure are dominated by their
 respective uniform laws. No independence of the endpoints is asserted.
 
 \paragraph{Why neither endpoint loses a power of $n$.}
-Let $F(G)$ be the number of ordered $c$-factorizations of a $c$-board,
+Let $F(G)$ count ordered $c$-factorizations of a $c$-board,
 let $R_c$ be the number of $c$-row Latin rectangles, and set
 $\mu_c=R_c/N_c=\mathbb E_{U_c}F$. Drawing $c$ independent uniform
 perfect matchings conditional on disjointness and forgetting their order
 gives exactly the density $F/\mu_c$ with respect to $U_c$. For fixed
 $c\ge3$, this law and $U_c$ are mutually contiguous:
-the graph-restricted sum of $c$ one-factors on prescribed labeled shores has this contiguity by Greenhill, Kim and Wormald \cite[proof of Corollary~1.1, equation~(1)]{GKW}. It is the perfect-matching contiguity in their proof, not their result on Hamilton cycles, that is used here.
+Greenhill, Kim and Wormald establish this for the graph-restricted sum of $c$ one-factors on prescribed labeled shores \cite[proof of Corollary~1.1, equation~(1)]{GKW}. It is the perfect-matching contiguity in their proof, not their result on Hamilton cycles, that is used here.
 Consequently for any $\varepsilon>0$ some $\delta>0$ satisfies
 $U_c(F<\delta\mu_c)<\varepsilon$ eventually. Otherwise choose a
 subsequence with $U_c(F<\mu_c/j)\ge\varepsilon$. The tilted masses

@@ -9,11 +9,11 @@ For a feasible zero-one board of side $s\le n$, an exact uniform
 perfect matching costs $P(n)=\widetilde O(n^{21})$ expected bit operations.
 \end{lemma}
 \begin{proof}
-We specify the bit-accounting adapter of the finite-table correction in
-\cite[Sec.~6]{GLMP}.  The clock below is deliberately conservative.  Use
-the lazy single-edge Jerrum--Sinclair--Vigoda chain on perfect and
+We adapt the finite-table correction in \cite[Sec.~6]{GLMP} to count bit operations. First we run a chain for a bounded time, rounding its transition probabilities so that the output law can later be recovered exactly. We make the approximation error small enough that a rare correction branch can restore uniformity even though it enumerates the entire output space.
+
+Use the lazy single-edge Jerrum--Sinclair--Vigoda chain on perfect and
 near-perfect matchings of the positive completion of the board.
-From perfect, propose removing a uniform matched edge; from near-perfect,
+From a perfect matching, propose removing a uniform matched edge. From a near-perfect matching,
 choose a uniform vertex for the corresponding plug or swap.  Use one-half
 laziness and Metropolis acceptance.  Factor-two accurate hole weights
 give inverse gap at most $1000s^6$ for $s\ge2$: the cross-flow bound
@@ -119,23 +119,33 @@ The total expected fair-bit work, including all proposals and their
 rejections and the one-time preparation, is $\widetilde O(n^{25})$.
 \end{proposition}
 \begin{proof}
-We detail the interfaces that could otherwise conceal a further power
-of $n$.  There are $O(n)$ feasible ordinary matching factors per history,
+There are two costs to bound separately, the number of unweighted matching calls and the arithmetic between calls. There are $O(n)$ feasible ordinary matching factors per history,
 each of side at most $n$. For each designated fill of the balanced
 lookahead block, use the free row and column sets of each color $k$,
 with $v_k$ the size of its own pin set and $s_k=n-v_k\ge n/2$.
-In the current free matching $F$ of size $s_c$, the number of assigned
-edges free for the later color $k$ is $s_c-2v_k+h_k(F)$, where $h_k(F)$
-counts assignments from the owner-$k$ domains to the owner-$k$ images.
-The sets are disjoint and $\sum_{k>c}h_k(F)\le n$. Thus the weight is a
-known rational times
+For the fill of color $j$, let $B$ be its unweighted mask and let $F$
+be a uniform perfect matching of $B$. For $k>j$ put $a_k=1-1/s_k$ and
+$b_k=s_j-2v_k$. Since the owner sets are disjoint on each shore,
+$|X_j\cap X_k|=|Y_j\cap Y_k|=s_j-v_k$, so $l_k=\max(0,b_k)$ in
+Section~\ref{sec:lookahead-cubic}. Let $h_k(F)$ count assignments from
+owner-$k$ domains to owner-$k$ images. By inclusion--exclusion the
+number of edges of $F$ in $R_k$ is $m'_k=b_k+h_k(F)$.
+
+We use a second normalization for the same weighted draw,
 \[
- \psi(F)=\prod_{k>c}(1-1/s_k)^{h_k(F)}\in[e^{-4},1]
+ \widetilde\psi(F)=\prod_{k>j}a_k^{h_k(F)}
+                 =\psi(F)\prod_{k>j}a_k^{l_k-b_k}.
 \]
-for large $n$. Rejection from an unweighted uniform matching has constant
-expected cost. Its weighted normalizer is its known rational times
-$\per(B)\E\psi(F)$. An independent exact $\E\psi(F)$-coin uses one
-unweighted matching and one rational flip. The unbalanced fallback is
+The multiplier relating the two coins is fixed before drawing $F$.
+Since $0\le h_k(F)\le v_k$, $\sum_k v_k=n$ and $s_k\ge n/2$,
+we have $\widetilde\psi(F)\in[e^{-4},1]$ for large $n$.
+Rejection from a uniform matching therefore takes a constant expected
+number of attempts. The corresponding weighted normalizer is
+\[
+ P_j=\per(B)\left(\prod_{k>j}a_k^{b_k}\right)\E\widetilde\psi(F).
+\]
+An independent exact $\E\widetilde\psi(F)$-coin uses one unweighted
+matching and one rational flip. The unbalanced fallback is
 unweighted.  For each of the at most two cubic factors, write the capped
 mark mass as $A\per(T)\theta_T$ with $A=n$,
 $\theta_T=\E_M\min(1,2^{\#\text{cycles}(T-M)}/A)\ge1/A$.

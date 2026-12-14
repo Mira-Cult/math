@@ -19,16 +19,23 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We calibrate the trees of possible execution traces of a family of
-small-step machines, graded by the order of arithmetic. A proof of well-foundedness of a
-primitive-recursive order compiles to a first-failure reader with a
-fixed guard width before any reply. Conversely, each fixed-width
-history order is provably well-founded at the corresponding sort
-ceiling. This identifies the exact order spectrum at every finite
-level $k\ge2$ of the calculus and in their union. Choosing the
-width gives a sentence first provable one sort higher; a single
-limit order escapes every finite level. An arrow-only restriction
-recovers the $\varepsilon_0$ scale of Peano arithmetic.
+For each finite $k\ge2$ we characterize the order types of
+primitive-recursive strict linear orders on all of $\N$ whose
+canonical no-descending-graph sentence is provable in the
+$k$-sort calculus of finite-order arithmetic. They form exactly
+$[\omega,\alpha_k)$. To define $\alpha_k$, we take a family of
+small-step machines called clocks, fix their grade at $k-2$ and
+take the supremum of their execution tree ranks over finite widths.
+A proof determines a clock of fixed width before any replies arrive.
+Its rank bounds the tree of queries needed to find the first
+failed comparison in a proposed descent. Conversely, the calculus proves
+well-foundedness of each fixed-width history order at grade $k-2$.
+Allowing the first move to choose the width gives a single
+history order whose well-foundedness first becomes provable with
+one more sort. For the union of the finite levels the interval ends
+at $\sup_k\alpha_k$, the type of one explicit order beyond the
+reach of every finite level. An arrow-only restriction recovers
+the $\varepsilon_0$ scale of Peano arithmetic.
 \end{abstract}
 
 \section{The calibration problem}
@@ -37,17 +44,17 @@ smaller than the previous one. For ordinary $<$, the opening
 number $a_0=n$ guarantees a failed comparison within $n+2$
 replies. Every play ends, but there is no finite cap before the
 opening number. The tree of possible queries has rank $\omega$:
-the branches starting at $0,1,2,\ldots$ have increasing finite
-ranks.
+after the reply $n$ the remaining tree has rank $n+1$, since
+even after reaching $0$ we must ask once more.
 
-Now replace $<$ by a computable comparison and give the reader a
-proof that no infinite descent exists. What can the proof tell us
-about the possible queries \emph{before it sees the first reply}?
-We seek one game, with rules fixed independently of the proof,
-and a compiler that chooses a finite instance of it. To tell whether
-its bound is sharp, go the other way: prove the game's own history
-orders in the same arithmetic. A bound without this converse
-could badly overestimate the theory.
+Now give the reader a primitive-recursive comparison and a proof
+that no infinite descent exists. Before the reader sees the first
+reply, can we extract from the proof a bound on the rank of its
+query tree? We seek a single set of game rules and a compiler
+that chooses the game's parameters from the proof. To see how closely the
+games measure the strength of the theory, we also ask whether the
+same arithmetic can prove that the games' own history orders are
+well-founded.
 
 A clock is a game on \emph{execution states}: a current box with
 captured values and a stack of pending instructions. A digit selects a
@@ -113,6 +120,15 @@ Different codes of the same external order type can have different
 provability properties. The supremum convention is a standard way
 to define a proof-theoretic ordinal \cite[Section 3]{walsh}.
 
+The clock has two natural-number parameters. Its \emph{grade}
+$g$ bounds the wire colours and its \emph{width} $d$ sets the
+depth of fresh guards and wires. Neither parameter limits the
+first digit, which sets a separate allowance for building the
+program. The \emph{full} tree records every transition. The
+\emph{prompt} tree keeps just the launch, build, wire and ask
+instructions, which are the ones that can use the digit.
+Section~\ref{sec:game} gives the rules.
+
 \begin{theorem}[Calibration]\label{thm:cal}
 For the uniform game of grade $g$ and width $d$, let $G_{g,d}$ be its
 history tree. Put
@@ -171,6 +187,12 @@ His derivation and comparison formula already determine a seed before
 the first reply, and he uses Henkin completeness in the converse.
 The execution rules here are uniform in the finite sort ceiling.
 
+We give the machine rules in full and sketch the proofs of the
+bounds. The upper bound follows a proof through compilation to a
+clock. The lower bound starts with the clock and interprets its
+rules in an arbitrary model of the calculus. The key comparison
+in Section~\ref{sec:lower} uses both directions in succession.
+
 \section{Execution states and history trees}\label{sec:game}
 \paragraph{Execution states.}
 Fix the largest colour $g$ and fresh-guard width $d$. A state $[x\mid K]$
@@ -195,8 +217,12 @@ natural, $b\in\{0,1\}$, $r\in\{+,-\}$.
 
 \paragraph{Links.}
 A link $m$ is $S_s$ or $L_p m$, where the pin $p$ is a colour or $*$.
-Write $m^r_c(i)$ for lookup at colour $c$ and age $i$. An undefined
-result propagates through the equations.
+A link translates addresses. Write $m^r_c(i)$ for the new age of
+an address of colour $c$ and age $i$ in direction $r$. A shift
+$S_s$ adds or removes $s$ slots. A lift $L_p$ reserves age zero
+for colour $p$ (for every colour if $p=*$) and applies the old
+link to the remaining slots. An undefined result propagates
+through the equations.
 \[
 \begin{array}{ll}
  S_s^+{}_c(i)=i+s,& S_s^-{}_c(i)=i-s\quad(i\ge s),\\
@@ -249,8 +275,9 @@ the upper address has a candidate image but the lower one does not.}
 
 \paragraph{Digit rules.}
 In Table~\ref{tab:machine}, an entry $(y;J)$ means $[y\mid JK]$;
-the default is $\bot$. Unused digits are ignored. Index pools from
-zero and write $U L$ for entrywise wrapping. Build at $p=0$ picks
+the default is $\bot$. Every step consumes one digit $a$, even
+if the instruction ignores its value. Number the pool entries
+from zero and write $U L$ for entrywise wrapping. Build at $p=0$ picks
 $L_{a\bmod|L|}$; at $p=q+1$, let $j=a\bmod5$ and $i=\lfloor a/5\rfloor$.
 Write $D=\op{build}(q,L)$ inside those rows. An invalid pick blocks.
 {\small
@@ -358,11 +385,15 @@ the adjacent values. Return $i$ on failure; otherwise pass its
 realization to the refuter. An earlier continuation may already
 return an element of $R$. No membership oracle is required.
 
-The cached reader satisfies a demand for entry $i$ by extending
-the saved prefix through $i$, or reusing an earlier answer. A reported
-failure at $m$ demands entries through $m+1$. Check each new adjacency
-on arrival. Thus the reader consumes exactly $i+2$ replies when its
-first failure is at $i$.
+The interpreter need only find \emph{some} element of $R$. To
+find the \emph{least} one, the reader stores a prefix of the stream.
+When asked for entry $i$, it reuses the saved answer or extends the
+prefix through $i$, checking each new adjacency as it arrives and
+stopping at the first failure. Even if the interpreter reports a
+failure at $m$ without reading both endpoints, the reader demands
+the prefix through $m+1$. Since $m\in R$, this suffices to expose
+the first failure. If that failure is at $i$, the reader consumes
+exactly $i+2$ replies.
 
 The intermediate types and the erased reader terms have grammars
 \[
@@ -371,8 +402,11 @@ The intermediate types and the erased reader terms have grammars
  t&::=x\mid\lambda x.t\mid t\,t\mid z\mid q(t).
 \end{aligned}
 \]
-An indexed operand above grade zero is a body under a lower-grade
-binder. Substitution recurses on smaller syntax, except when a
+Here $o$ is the ground type, $X_i$ a grade-zero variable and
+$\forall_j$ a binder of grade $j$. In $F_i^{j+1}[A]_j$ the head
+has grade $j+1$ and the operand has grade $j$. For $j>0$, $A$
+gives the body of that operand under a fresh binder of grade $j-1$.
+Substitution recurses on smaller syntax, except when a
 substituted head creates an application, where it recurses at lower
 grade. Indexed operations on values erase; stability and transport
 methods supplied for set arguments remain. Such methods take the
@@ -403,16 +437,28 @@ hereditary substitutions. The bound is on the guard, not runtime.
 
 \begin{example}
 Put $0$ above the positive naturals in their usual order. On
-$(3,2,1,2)$ the reader rejects the third edge after four requests.
-At an element of rank $\beta$ its subtree has rank $1+\beta$:
-a minimum still needs one reply to reject. Taking the supremum
-of the successors at the first request gives the type of the
-original infinite order, here $\omega+1$.
+$(3,2,1,2)$ the reader accepts $2<3$ and $1<2$, then rejects
+$2<1$. This counts four questions, leaving aside the internal
+steps of the reader. After an
+opening reply of $0$ the player can choose any positive integer,
+so the remaining query tree has rank $\omega$. Allowing that
+opening move raises the root rank to $\omega+1$.
 \end{example}
 
+In general, after a valid descent ending at an element of rank
+$\beta$, the remaining query tree has rank $1+\beta$. Indeed, a
+failed comparison contributes $1$ even at a minimum, and a
+successful one reaches an element of some rank $\gamma<\beta$.
+Thus the induction step takes the supremum of $1$ and all
+$(1+\gamma)+1$ for $\gamma<\beta$. At the first request the
+supremum of $(1+\beta)+1$ over all positions of an infinite order
+of type $\xi$ is $1+\xi=\xi$. This is why bounding the reader
+bounds the order type itself.
+
 \section{The lower bound: proofs of the history orders}\label{sec:lower}
-For each fixed $g,d$ we obtain a proof of the \emph{literal} history
-comparison $e_{g,d}$ in $Z_{g+2}$. Consider an arbitrary Henkin model
+For each fixed $g,d$ let $e_{g,d}$ be the literal program comparing
+histories. We seek a $Z_{g+2}$ proof of $\WO(e_{g,d})$. To obtain
+one by completeness, consider an arbitrary Henkin model of $Z_{g+2}$
 and an alleged descending graph with range $D$. No invalid code
 belongs to $D$: the least invalid number in $D$ would have a smaller
 invalid predecessor. At a valid prefix $w$ let $D_w$ contain the
@@ -421,12 +467,19 @@ points of $D$ extending $w$, including $w$ itself. A defect is
  D_w\ne\varnothing \quad\land\quad
  \forall u\in D_w\ \exists v\in D_w\ (v<_{\rm KB}u).
 \]
-Choose the least occupied next digit by internal number induction.
-Every range predecessor within the parent cone of a point in that
-first child remains in the child. The defect propagates to that
-child, without any external selection of an infinite path.
+In other words, the range meets the cone of extensions of $w$ but has no
+least element there. Since $w$ is greatest in its cone, some
+strict extension of $w$ must belong to $D_w$. By internal number
+induction choose the least next digit among these extensions.
+If $u$ lies in this first occupied child cone and $v\in D_w$ is
+smaller than $u$, then $v$ cannot be $w$ or lie in a later child.
+An earlier child would contradict the choice of digit. Thus $v$
+lies in the same child as $u$, so that child inherits the defect.
 
-Use safety to rule out defects at every matching prefix. At depth
+This implication lets us reason backwards. If no child cone is
+defective, neither is the parent. We can therefore use safety to
+exclude defects at every matching prefix without selecting an
+external infinite path. At depth
 zero check tags; at the next depth require safe calls on safe actual
 arguments under safe residual continuations, and safe openings under
 fresh slots. Transport reindexes the captured ages and preserves
@@ -445,7 +498,12 @@ source proof back by Section~\ref{sec:upper}, obtaining a guard $b$:
   \rk G^{\mathrm{full}}_{g,d}<\mathrm{ot}(e_{g,d})
                          \le\rk G^{\mathrm{prompt}}_{g,b}.
 \]
-The guard comes from recompilation, not from a same-guard simulation. Together with the upper bound for every presentation, this proves
+The width $b$ comes from recompiling the proof and may differ
+from $d$. At each width, erasing the intervening deterministic
+steps cannot increase the rank. The displayed inequalities give
+the reverse comparison after taking suprema over widths. They
+also put a presented order strictly above each full tree rank.
+Together with the upper bound for every presentation, this proves
 the equality of suprema in Theorem~\ref{thm:cal}.
 
 To realize any infinite type below the supremum, cut a larger
@@ -458,32 +516,50 @@ descends in the old order. Externally the row maps give exactly
 the desired type on all of $\N$.
 
 \section{All widths and the finite-grade limit}
-To prove $\WO(U_{k-2})$, the model must handle a width given by the
-first digit, rather than one external width. The extra sort of
+For each fixed width we unfolded the safety conditions into a
+finite list of formulas. In the game for $U_{k-2}$ the player
+chooses the width with the first digit. In a nonstandard model
+the chosen width may itself be nonstandard, so no fixed external
+list suffices. The extra sort of
 $Z_{k+1}$ stores a depth-indexed safety table of packed lower
-environments. Internal induction uses the actual width, including
-nonstandard values. This replaces the former external unfolding.
-The width-choice tree has rank $\alpha_k$; its rooted history order
-has larger type. A $Z_k$ proof would compile to a fixed clock
-below $\alpha_k$, a contradiction.
+environments. Internal induction now runs up to the chosen width.
+This proves $\WO(U_{k-2})$ in $Z_{k+1}$.
+
+To see why the extra sort is necessary, recall that each fixed
+tree rank is strictly below $\alpha_k$. Taking the supremum of
+their successors therefore still gives $\alpha_k$, the rank of
+the width-choice tree. Its empty history is a last point, so its
+history order has strictly larger type. A $Z_k$ proof would
+compile to a fixed clock below $\alpha_k$, a contradiction.
 
 For $U_\omega$, order $(r,x)$ first by $r$, then by $U_{r+1}$.
-There is no final point. For the exact prefix through $m$,
-recode $(r,x)$ for $r\ge m$ as $(m,\langle r-m,x\rangle)$.
-The $m$th block already exceeds $\alpha_{m+3}$; a proof at level
-$m+4$ covers the finite bank of comparisons. To bound a prefix
-of the sum, keep its comparisons and reuse $U_1$ on all later
-blocks. Internally a putative descent reaches a least occupied
-block, then stays there by induction. Comprehension projects a
-descending graph for one of the finitely many available
-comparators, even when the block index is nonstandard. Thus every
-prefix has type below $\alpha_\omega$. Their types are cofinal
-there, so the sum has type exactly $\alpha_\omega$; every finite
-source ceiling is too small to prove its $\WO$ sentence.
+There is no final point. The block types alone give a lower
+bound of $\alpha_\omega$, since block $m$ exceeds $\alpha_{m+3}$.
+For the upper bound we must control the finite sums of blocks.
+An ordered sum can exceed the supremum of its individual terms.
+
+Fix $m$. Keep the comparisons through block $m$ and reuse $U_1$
+on all later blocks. This leaves only finitely many comparisons,
+each provably well-founded at level $m+4$. Internally a putative
+descent reaches a least occupied block, then stays there by
+induction. Comprehension projects a descending graph for one of
+the available comparisons, even when the block index is nonstandard.
+Thus the modified sum has a proof at level $m+4$.
+
+To present just the prefix through $m$ on all of $\N$, leave
+$(r,x)$ unchanged for $r<m$ and recode $(r,x)$ for $r\ge m$ as
+$(m,\langle r-m,x\rangle)$. This bijection onto the prefix lets
+us pull back the comparison and its well-foundedness proof.
+The last block alone rules out a proof at level $m+3$.
+Consequently every finite prefix has type below $\alpha_\omega$.
+Their types are cofinal there, so the sum has type exactly
+$\alpha_\omega$. A proof in $Z_\omega$ would belong to some
+finite level, where this type exceeds the calibration bound.
 
 \section{The first-order floor and BM4}
-Replace seal and replay by an invalid pick: their digits are
-consumed and the play blocks. Arrow calls and finite iteration
+At positive build allowance, replace the seal and replay choices
+($j=3,4$ in Table~\ref{tab:machine}) by an invalid pick. Their
+digits are consumed and the play blocks. Arrow calls and finite iteration
 remain, including higher simple types. The first-order convention
 is one uniform $\mathrm{PA}(P)$ proof of
 \[
@@ -561,6 +637,7 @@ Mira directed the research. OpenAI GPT-6.3 Astra contributed
 proof development, formalization, and drafting. Earlier OpenAI
 GPT-6.2 Astra work and Gemini-assisted formalization contributed
 to the source and runtime development.
+GPT-6.3 Astra reviewed and revised the exposition.
 
 \begin{thebibliography}{9}
 \bibitem{girard} Jean-Yves Girard, Yves Lafont, and Paul Taylor,

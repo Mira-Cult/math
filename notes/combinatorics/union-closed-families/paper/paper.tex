@@ -38,22 +38,26 @@
 \maketitle
 
 \begin{abstract}
-Every finite union-closed family with nonempty union has an element in strictly more than $0.4010002$ of its members. The proof is computer-assisted. For a random set whose coordinates each have omission probability $599/1000$, we compare two unions by resampling a pair of sets conditional on their union and on auxiliary signals. A local entropy inequality for this experiment is proved in two ranges. At small conditional entropy all four recombinations of the two pairs are used together. At larger conditional entropy a signal about the pair's coordinate pattern is tuned to the two conditional omission forecasts. Analytic reductions leave finite families of inequalities, which are certified by directed integer interval arithmetic. The sharp $1/2$ conjecture remains open.
+Every finite union-closed family of distinct finite sets with nonempty union has an element in strictly more than $0.4010002$ of its members. We prove this by a computer-assisted entropy argument. For a random set in which each point has omission probability $599/1000$, we draw two independent copies and record their union and a randomized signal at each point. We then resample the pair given this record. A weighted average of the entropies of the original union and a union formed from one set of each pair exceeds the input entropy whenever the latter is positive. To prove this gain, we analyze all four ways to recombine the pairs at points of low conditional entropy. At points of high conditional entropy, we adjust the signal strength to the two omission probabilities given the previously revealed coordinates. Directed integer interval arithmetic certifies the resulting finite inequalities. The sharp $1/2$ conjecture remains open.
 \end{abstract}
 
 \section{Introduction}
 
-A family of sets is union-closed if it contains the union of every two of its members. The union-closed sets conjecture asks whether every finite union-closed family with nonempty union has an element in at least half of its members. Bruhn and Schaudt give a survey and history \cite[Section 3.1]{BruhnSchaudt}. With $\varnothing$ allowed, the conjectured endpoint is at least $1/2$. For a family $\F$ omitting $\varnothing$, the equivalent endpoint is strict abundance greater than $1/2$: if an element occurs $k$ times among $N$ sets, then $k/(N+1)\geq1/2$ after adjoining $\varnothing$ exactly when $k/N>1/2$. We use the abundance
+If a finite family of distinct finite sets contains the union of every two of its members and has nonempty union, must some element belong to at least half its members? This is the union-closed sets conjecture. Bruhn and Schaudt give a survey and history \cite[Section 3.1]{BruhnSchaudt}. Write
 \[
- a(\F)=\max_{x\in\bigcup\F}\frac{|\{A\in\F:x\in A\}|}{|\F|}.
+ a(\F)=\max_{x\in\bigcup\F}\frac{|\{A\in\F:x\in A\}|}{|\F|}
 \]
-In the convention with $\varnothing$ adjoined, the conjecture asserts $a(\F)\geq 1/2$.
+for the \emph{abundance} of such a family $\F$. We prove $a(\F)>0.4010002$.
 
-Gilmer proved the first constant lower bound, $a(\F)\geq0.01$, by converting the problem to an entropy inequality for independent random sets \cite[Theorems 1 and 2]{Gilmer}. Sawin sharpened this method to $(3-\sqrt5)/2$ and described a further coupling idea \cite[Theorems 1 and 2]{Sawin}. Chase and Lovett independently established the same entropy threshold and showed its sharpness for approximately union-closed systems \cite[Corollary 3.2 and Theorem 1.3]{ChaseLovett}. Recent preprints report successive universal bounds: Costa and Sadhu give $0.3828852549667978$ \cite[Theorem 1.2]{CostaSadhu}, Peng gives $>0.384521$ \cite[Theorem 1.1]{Peng}, and Astronage gives $>0.3850905$ \cite[Theorem 1.1]{Astronage}. Yang and Zhang report $>0.38880$ \cite[Theorem 1.1]{YangZhang}. Their argument combines independent unions, common-trace unions, and unions from conditionally resampled pairs, with an exact signed entropy identity \cite[Sections 4--5]{YangZhang}. Our proof also uses pair resampling on a common record, but the local inequality here uses a signal, a second pair with the same union, and all four cross-unions. Jahangiri's tilted-pivot argument gives a finite-size improvement of the golden-ratio bound that vanishes asymptotically \cite[Theorem 9 and Corollary 10]{Jahangiri}.
+The empty set is allowed. For families containing it the conjectured bound is $a(\F)\geq1/2$, with equality for the power set of any nonempty finite set. For families omitting it the equivalent conjecture is $a(\F)>1/2$. Indeed, adjoining $\varnothing$ to $N$ sets leaves each incidence count $k$ unchanged, and $k/(N+1)\geq1/2$ exactly when $k/N>1/2$.
 
-Here a second pair is sampled conditionally on a common record containing the union of the first pair. We add a randomized signal about whether a coordinate is omitted by neither, one, or both members of the pair. The signal strength depends on the conditional omission forecasts. At low entropy the proof uses all four ways to choose one set from each pair. At intermediate entropy the resulting conditional independence supplies a nonnegative square, while the signal improves the entropy comparison in the remaining range. This gives a strict improvement beyond the preceding universal bounds without resolving the half-frequency endpoint.
+Gilmer proved the first constant lower bound, $a(\F)\geq0.01$, by converting the problem to an entropy inequality for independent random sets \cite[Theorems 1 and 2]{Gilmer}. Sawin sharpened this method to $(3-\sqrt5)/2$ and described a further coupling idea \cite[Theorems 1 and 2]{Sawin}. Chase and Lovett independently established the same entropy threshold and showed its sharpness for approximately union-closed systems \cite[Corollary 3.2 and Theorem 1.3]{ChaseLovett}. Recent preprints report stronger universal bounds. Costa and Sadhu give $0.3828852549667978$ \cite[Theorem 1.2]{CostaSadhu}, Peng gives $>0.384521$ \cite[Theorem 1.1]{Peng}, and Astronage gives $>0.3850905$ \cite[Theorem 1.1]{Astronage}. Yang and Zhang report $>0.38880$ \cite[Theorem 1.1]{YangZhang}. Their argument combines independent unions, common-trace unions, and unions from conditionally resampled pairs, with an exact signed entropy identity \cite[Sections 4--5]{YangZhang}. Jahangiri's tilted-pivot argument gives a finite-size improvement of the golden-ratio bound that vanishes asymptotically \cite[Theorem 9 and Corollary 10]{Jahangiri}.
 
-Write $h(t)=-t\log t-(1-t)\log(1-t)$ for binary entropy, with natural logarithms and the continuous endpoint convention. For probability vectors $P,Q$, write $D(P\Vert Q)=\sum_j P_j\log(P_j/Q_j)$ for relative entropy, and $d(a\Vert b)$ for its binary version. All random variables below have finite range. For a random set $X$ on a finite ground set, write $X_i=1$ when coordinate $i$ is present.
+To see how entropy can force a frequent element, choose a member of $\F$ uniformly. Its entropy is $\log|\F|$, the largest possible for any random member. By union-closure, taking a union of two samples cannot increase this entropy, however the samples are coupled. Thus it would suffice to show that low point frequencies force an entropy gain for some coupling. Our inequality gives such a gain on average over two choices of coupling. It requires equal omission probabilities, so the last step of the proof explains how to equalize them while retaining almost all the input entropy.
+
+We start with two independent samples and record their union. At a point in the union the record leaves a question open. Does the point belong to just one sample or to both? We add a randomized signal about this distinction, then draw a second pair from the conditional law given the whole record. We compare the original union with a cross-union formed by taking one set from each pair. At low conditional entropy we exploit the joint behavior of all four cross-unions. At intermediate entropy, conditional independence of the pairs given the record yields a nonnegative square. At high entropy, we also vary the strength of the signal with the two conditional omission probabilities.
+
+We write $\cH$ for Shannon entropy and $h(t)=-t\log t-(1-t)\log(1-t)$ for binary entropy, with natural logarithms and the continuous endpoint convention. For probability vectors $P,Q$, write $D(P\Vert Q)=\sum_j P_j\log(P_j/Q_j)$ for relative entropy, and $d(a\Vert b)$ for its binary version. All random variables below have finite range. For a random set $X$ on a finite ground set, write $X_i=1$ when coordinate $i$ is present.
 
 \section{The entropy inequality}
 
@@ -72,7 +76,7 @@ There is a coordinatewise signal construction and a conditional resampling law, 
 \end{equation}
 \end{theorem}
 
-The signal parameters are given by finite rational tables in the accompanying certificate source. The proof below reduces their required properties to explicit scalar inequalities and specifies the exact finite checks. No numerical optimization is part of the logical verification.
+The accompanying certificate programs specify how to choose the rational signal parameters. The proof below reduces their required properties to explicit scalar inequalities and specifies the exact finite checks. No numerical optimization is part of the logical verification.
 
 \begin{theorem}[Frequency consequence]\label{thm:frequency}
 Every finite union-closed family $\F$ of distinct finite sets with nonempty union satisfies
@@ -83,32 +87,32 @@ Every finite union-closed family $\F$ of distinct finite sets with nonempty unio
 
 \subsection{The common record and coordinate contributions}
 
-Fix an order on the ground set. Take independent $A,B\sim X$ and reveal their coordinates in this order. At coordinate $i$, let $F_1$ and $F_2$ denote the histories of $A$ and $B$ before $i$, and write
+Fix an order on the ground set. Take independent $A,B\sim X$ and reveal their coordinates in this order. At coordinate $i$, let $F_A$ and $F_B$ denote the histories of $A$ and $B$ before $i$, and write
 \[
- x=\Prb[A_i=0\mid F_1],\qquad y=\Prb[B_i=0\mid F_2].
+ x=\Prb[A_i=0\mid F_A],\qquad y=\Prb[B_i=0\mid F_B].
 \]
 The forecasts $x,y$ are independent and identically distributed, with $\E x=q$. Set
 \[
  e_i=\E h(x),\qquad
  \pi(x,y)=\bigl(xy,x(1-y),(1-x)y,(1-x)(1-y)\bigr).
 \]
-Label the four omission patterns of a pair by $0,1,2,3$ in the displayed order. Conditional on the two histories, the pair label has law $\pi(x,y)$.
+Labels $0,1,2,3$ mean that the coordinate is omitted by both sets, by the first alone, by the second alone, or by neither, respectively. Conditional on the two histories, the pair label has law $\pi(x,y)$.
 
-If $e_i<57/100$, take a constant signal at coordinate $i$. Otherwise let $D_i=2^{40}$ and use the uniform reference measure on
+If $e_i<57/100$, take a constant signal $M_i$ on a space of size $D_i=1$, with all four densities equal to $1$. Otherwise let $D_i=2^{40}$ and use the uniform reference measure on
 \[
  \mathcal S_i=\{0,1/D_i,\ldots,(D_i-1)/D_i\}.
 \]
-For each forecast rectangle the certificate specifies rational $b\in(0,1)$ and $\rho\in[0,1]$ with $D_i b$ and $8\rho$ integral. Given pair label $j$, the signal $M_i$ has density
+The certificate partitions the square of possible forecasts $(x,y)$ into rectangles and specifies, symmetrically in $x,y$, rational $b\in(0,1)$ and $\rho\in[0,1]$ with $D_i b$ and $8\rho$ integral. Given pair label $j$, the signal $M_i$ has density
 \begin{equation}\label{eq:signal}
  \ell_0(s)=1,\qquad
  \ell_1(s)=\ell_2(s)=1-\rho+\rho\frac{\one_{s<b}}{b},\qquad
  \ell_3(s)=1-\rho+\rho\frac{\one_{s\ge b}}{1-b}.
 \end{equation}
-The integral conditions make each density have mean one for the uniform reference measure. Signals at different coordinates are generated independently conditional on $A,B$.
+For label $0$ the signal is uniform. For the other labels, with probability $1-\rho$ we draw uniformly from the whole grid. With probability $\rho$ we draw uniformly below $b$ for labels $1,2$ and at or above $b$ for label $3$. The integrality of $D_i b$ makes the two parts of the grid have the prescribed proportions. Signals at different coordinates are generated independently conditional on $A,B$.
 
 Put $M=(M_i)_i$ and $Z=(G,M)$. Conditional on $Z$, sample $(C,D)$ independently of $(A,B)$ with the conditional law of $(A,B)$ given $Z$. Thus both pairs have the original independent-pair marginal, and their unions agree. Let $U=A\cup C$. By exchangeability within either pair, each of the four cross-unions $A\cup C,A\cup D,B\cup C,B\cup D$ has the law of $U$.
 
-At coordinate $i$, let $S_1,S_2$ be the two pair labels and let $F$ collect the four histories. The shared union forces $(S_1,S_2)$ to be $(0,0)$ or to have both entries nonzero. Define
+At coordinate $i$, let $S_1,S_2$ be the two pair labels and write $F_1=(F_A,F_B)$ and $F_2=(F_C,F_D)$ for their respective pairs of histories. Put $F=(F_1,F_2)$. The shared union forces $(S_1,S_2)$ to be $(0,0)$ or to have both entries nonzero. Define
 \[
  p_{st}=\Prb(S_1=0,S_2=0\mid F)+\Prb(S_1=s,S_2=t\mid F),\qquad 1\leq s,t\leq2,
 \]
@@ -118,7 +122,7 @@ L_i&=\frac14\E\sum_{s,t=1}^2 h(p_{st}),\\
  R_i&=4e_i+2\cH(M_i\mid A,B)-\log D_i-\cH(S_1,S_2,M_i\mid F).
 \label{eq:local-LR}
 \end{align}
-For each of the four cross-unions, $p_{st}$ is its conditional omission probability. Revealing the four histories can only reduce conditional entropy, so the chain rule gives
+For example, $A\cup D$ omits $i$ exactly when the two labels are $(0,0)$ or $(1,2)$, so its conditional omission probability is $p_{12}$. The other three choices give the other three entries of $p$. Revealing the four histories can only reduce conditional entropy, so the chain rule gives
 \begin{equation}\label{eq:HU-local}
  \cH(U)\geq\sum_i L_i.
 \end{equation}
@@ -140,7 +144,7 @@ It remains to prove, for every coordinate,
 
 \subsection{A cross-entropy comparison}
 
-We record the general comparison used when $e_i\geq7/20$. Suppress the coordinate index. The second pair has its own two forecasts $x',y'$, independent and identically distributed as $x,y$. Let $z=z(x,y)\in(0,\infty)^4$ and $f=f(x,y)\in\mathbb R$ be symmetric functions chosen from the certificate data. Write $w=z(x',y')$ and $f'=f(x',y')$. The signal densities associated with the two forecast pairs are $\ell_j,\ell'_k$. Let $\alpha=5/16$, and for $p=(p_{st})_{s,t=1}^2\in[0,1]^4$ define
+We record the general comparison used when $e_i\geq7/20$. Suppress the coordinate index. The second pair has forecasts $(x',y')$ with the same joint law as $(x,y)$. Within each pair the forecasts are independent. Between pairs we have independence conditional on $Z$, and the forecasts can be dependent unconditionally. Let $z=z(x,y)\in(0,\infty)^4$ and $f=f(x,y)\in\mathbb R$ be chosen from the certificate data, with the symmetry convention for the labels specified in Section~\ref{sec:adaptive}. Write $w=z(x',y')$ and $f'=f(x',y')$. The signal densities associated with the two forecast pairs are $\ell_j,\ell'_k$. Let $\alpha=5/16$, and for $p=(p_{st})_{s,t=1}^2\in[0,1]^4$ define
 \[
  K_*(p)=\prod_{s,t}p_{st}^{\alpha},\qquad
  K_{jk}(p)=\prod_{s,t}
@@ -164,7 +168,7 @@ If \eqref{eq:N-condition} holds for every pair of forecast values, then
 \end{lemma}
 
 \begin{proof}
-Fix the four histories $F$. The summands in \eqref{eq:N-condition} before averaging over the signal, divided by $D_i$, give a subprobability measure on the joint space of $(S_1,S_2,M_i)$. For the actual conditional law, the four probabilities $p_{st}$ above are the marginals that occur in the orientation factors. The log-sum inequality bounds its entropy by the cross-entropy against this subprobability measure. The products $K_*$ and $K_{jk}$ contribute $L/(4/5)$. The two weight vectors contribute $-2\E[\pi\cdot\log z]$. The signal densities and uniform reference measure contribute $2\cH(M_i\mid A,B)-\log D_i$, because
+Fix the four histories $F$. The summands in \eqref{eq:N-condition} before averaging over the signal, divided by $D_i$, give a subprobability measure on the joint space of $(S_1,S_2,M_i)$. Use the actual conditional omission probabilities $p_{st}$ in the products. On the support of the conditional law, both signal densities are positive and each binary factor assigns positive probability to the observed outcome. The log-sum inequality bounds its entropy by the cross-entropy against this subprobability measure. After averaging over $F$, the products $K_*$ and $K_{jk}$ contribute $4\alpha L=L/(4/5)$, since each binary factor contributes $\alpha$ times its binary entropy. The two weight vectors contribute $-2\E[\pi\cdot\log z]$. The signal densities and uniform reference measure contribute $2\cH(M_i\mid A,B)-\log D_i$, because
 \[
  \E\log\ell_{S_1}(M_i)=\log D_i-\cH(M_i\mid A,B),
 \]
@@ -187,13 +191,15 @@ Here $T=1$ means that the common union omits the coordinate. With $F$ the four h
 \[
  \tau(x,y)=\frac{(x(1-y),(1-x)y,(1-x)(1-y))}{1-xy}.
 \]
-Let $P$ be the conditional distribution of $(S_1,S_2)$ given $F,T=0$. For any trial probability vector $\widetilde\tau(x,y)$ on these three labels whose support contains that of $\tau$, write $\widetilde Q=\widetilde\tau(x,y)\otimes\widetilde\tau(x',y')$. The entropy decomposition and conditioning on each pair's own histories give
+Here and below we may choose conditional vectors arbitrarily on events of zero conditioning mass. In particular the value of $\tau$ at $xy=1$ is immaterial. Let $P$ be the conditional distribution of $(S_1,S_2)$ given $F,T=0$. For any trial probability vector $\widetilde\tau(x,y)$ on these three labels whose support contains that of $\tau$, write $\widetilde Q=\widetilde\tau(x,y)\otimes\widetilde\tau(x',y')$. The entropy decomposition and conditioning on each pair's own histories give
 \begin{equation}\label{eq:tilted-identity}
  R=2u-\cH(T\mid F)+\E w\D(P\Vert\widetilde Q)-2\E(1-xy)\D(\tau\Vert\widetilde\tau).
 \end{equation}
 Indeed $\cH(S_r\mid F_r)$ averages to $2e$ for each pair, and $\cH(T\mid F_r)$ averages to $u$. Expanding the divergence against $\tau\otimes\tau'$ first gives \eqref{eq:tilted-identity} with $\widetilde\tau=\tau$. Replacing each one-pair reference by $\widetilde\tau$ changes the averaged cross-entropy by $2\E(1-xy)\D(\tau\Vert\widetilde\tau)$.
 
 \subsection{Four disjoint increments}
+
+Each of the four omission events contains the common event $T=1$. Outside that event they are disjoint, since a nonzero pair of labels can specify at most one cross-union omitting the point. The next lemma separates the entropy of the common event from the contribution of these four disjoint events.
 
 For a probability vector $r=(r_1,\ldots,r_n)$ write $H(r)=-\sum_i r_i\log r_i$ and define
 \[
@@ -238,7 +244,7 @@ At an interior stationary point, differentiating with respect to the $a_i$ gives
  =\frac{w-a_i}{t+a_i}
  =\frac{\delta u_i}{P}.
 \]
-Thus $u_i+P/u_i=y+1-P/\delta$ for every $i$. If $u_i\ne u_j$, subtracting these equalities gives $u_i u_j=P$, impossible because $n\geq3$ and all the other $u_k$ lie strictly between $0$ and $1$. Hence all $u_i=u=(n-1)/n$. At this stationary point, homogeneity of the displayed logarithmic expression gives
+Thus $u_i+P/u_i=y+1-P/\delta$ for every $i$. If $u_i\ne u_j$, subtracting these equalities gives $u_i u_j=P$, impossible because $n\geq3$ and all the other $u_k$ lie strictly between $0$ and $1$. Hence all $u_i=u=(n-1)/n$. At this stationary point, expanding $D-tD_t-\sum_i a_iD_{a_i}=D$ gives
 \[
  \exp(D)=\frac{d w^{n-2}}{\prod_i(w-a_i)}
  =\frac{\delta(1+\delta)^{n-2}(1+\delta+y)}{(\delta+u)^n}.
@@ -256,6 +262,8 @@ For $F$ fixed, put $c=P(\{1,2\}^2)$ and let $r$ be the conditional distribution 
 \end{equation}
 
 \subsection{An entropy product estimate}
+
+We now combine the last term in \eqref{eq:L-lower-low} with the divergence in \eqref{eq:tilted-identity}. The first inequality below removes the unknown joint law $P$. The second separates the two pairs, so conditional independence will turn the resulting product into a square.
 
 For a trial prior write $t=\widetilde\tau_1+\widetilde\tau_2$ and $s=(\widetilde\tau_1,\widetilde\tau_2)/t$. Let $t',s'$ be the corresponding quantities for the second pair, set $b=tt'$, and put $m=s\otimes s'$. Define
 \[
@@ -309,7 +317,7 @@ For the product inequality \eqref{eq:K-product}, expand $(1-z)^{3/2}$. Its coeff
 \]
 where the inequality is Cauchy--Schwarz for the positive semidefinite kernel.
 
-It remains to prove log-concavity of
+The bound on $C(s,s')$ involves the midpoint of $v(s)$ and $v(s')$. Likewise, $-\log(tt')$ is the midpoint of $-2\log t$ and $-2\log t'$. To obtain the geometric mean in \eqref{eq:K-product}, it therefore suffices to prove log-concavity of
 \[
  F(u,v)=-\log\left((1-e^{-u})^{3/2}+e^{-3u/2}\left(\frac{5+e^{-v}}6\right)^3\right),\quad u>0,\ v\geq0.
 \]
@@ -424,7 +432,7 @@ Define
 \[
  D_0(x)=2xh(x)-h(x^2)=(1-x)^2\log(1-x)+(1-x^2)\log(1+x).
 \]
-Expanding $h$ gives the kernel identity
+Expanding $h$ gives the kernel identity of Peng \cite[Section 2.1, (4)]{Peng}
 \[
  xh(y)+yh(x)-h(xy)=\sum_{k\geq2}\frac{(x-x^k)(y-y^k)}{k(k-1)}.
 \]
@@ -448,14 +456,14 @@ After squaring, the desired comparison is
 \]
 The second derivative of the left side is $(1+2r)(-2\ell-1+3r)/r<0$, so it is enough to check $r=0.1$ and $r=0.5$.
 
-For $x>0.9$,
+For $0.9<x<1$,
 \[
  \frac{D_0(x)}{1-x^2}
  =\log(1+x)+\frac{1-x}{1+x}\log(1-x)
  \leq\log2-\frac{1+\log10}{2}(1-x)
  \leq x^2\log2.
 \]
-If $x\geq y$, then $m=x(1-y)/(1-xy)\leq x$, and hence
+If $1>x\geq y$, then $m=x(1-y)/(1-xy)\leq x$, and hence
 \[
  (1-xy)f_0(m)\geq(1-y)f_0(x).
 \]
@@ -464,7 +472,7 @@ When $x\geq y>0.9$, the left side is at least twice the right side because the s
  \frac{1-2xy/(1+x)}{(1-xy)^2}
  \geq\frac{1-2(0.81)/(1.9)}{(1-0.81)^2}>4.
 \]
-Also $f_0(x)/(1-x)$ is increasing, so $(1-y)f_0(x)\geq(1-x)f_0(y)$. It follows, by symmetrizing the cases where one or both forecasts exceed $0.9$, that
+The ratio estimate uses monotonicity in $x$ and in $xy$ for $0\leq xy\leq x<1$. The resulting bounds on $(1-xy)f_0(m)$ extend to $x=1$ by continuity. Also $f_0(x)/(1-x)$ is increasing for $x<1$, so $(1-y)f_0(x)\geq(1-x)f_0(y)$. It follows, by symmetrizing the cases where one or both forecasts exceed $0.9$, that
 \[
  \E(1-xy)f_0(m)\geq2(1-q)\sqrt{\frac{8}{3\log2}}S.
 \]
@@ -521,9 +529,14 @@ Suppose $10^{-3}\leq e\leq7/20$. The exact certificate source specifies a grid o
 \[
  0\leq\sigma(x)\leq0.9h(x)+0.1x.
 \]
-It suffices to check these inequalities at grid nodes because the right side is concave. Thus $b_0=\E\sigma(x)\in[0,0.39]$. Select the certificate plane whose interval contains $b_0$. Use the selected plane's nonnegative rational parameter $\lambda$ in every cell. The trial prior $\widetilde\tau=(ts,t(1-s),1-t)$ is constant on each cell, but may vary between cells. Swap the first two labels when the first forecast-cell index is smaller than the second, with a fixed rule at grid nodes. This makes the construction symmetric.
+It suffices to check these inequalities at grid nodes because the right side is concave. Thus $b_0=\E\sigma(x)\in[0,0.39]$. Select the certificate plane whose interval contains $b_0$. Use the selected plane's nonnegative rational parameter $\lambda$ in every cell. In this calculation $s$ denotes the first entry of the orientation vector $(s,1-s)$, and $f(t,s)$ abbreviates $f(t,(s,1-s))$. The trial prior $\widetilde\tau=(ts,t(1-s),1-t)$ is constant on each cell, but may vary between cells. Swap labels $1$ and $2$ when the first forecast-cell index is smaller than the second, with a fixed rule at grid nodes. This uses the same rule for both pairs.
 
-Expanding \eqref{eq:local-P} gives $L+\kappa R\geq\E J(x,y)$, where
+To see where $\lambda$ enters, put $a=\E(1-xy)f(t,s)$. Completing the square gives
+\[
+ \frac{a^2}{4(1-q^2)}\geq \lambda a-(1-q^2)\lambda^2
+ =\E(1-xy)\bigl[\lambda f(t,s)-\lambda^2\bigr].
+\]
+Using this bound in \eqref{eq:local-P} and expanding the divergence gives $L+\kappa R\geq\E J(x,y)$, where
 \begin{align*}
  J(x,y)={}&2\kappa\left(h(x)+h(y)+x(1-y)\log\widetilde\tau_1
  +(1-x)y\log\widetilde\tau_2+(1-x)(1-y)\log\widetilde\tau_3\right)\\
@@ -562,9 +575,9 @@ The very-small range was just proved. On the remaining range the statement follo
 
 \section{The range with adaptive signal parameters}\label{sec:adaptive}
 
-It remains to prove \eqref{eq:local-target} for $7/20\leq e_i\leq h(q)$. Concavity of $h$ gives $e_i\leq h(q)<0.67342$. The certificate treats this interval by rational planes and a finite rectangular cover of the forecast square.
+It remains to prove \eqref{eq:local-target} for $7/20\leq e_i\leq h(q)$. Concavity of $h$ gives $e_i\leq h(q)<0.67342$. By Lemma~\ref{lem:crossentropy}, we need weights that do two things. They must make $\E J_z$ large enough, and they must satisfy \eqref{eq:N-condition} for every pair of forecast values. We first construct a lower bound $B$ whose expectation is easy to estimate. We then rescale the weights on each rectangle of the forecast square to ensure $J_z\geq B$ and check \eqref{eq:N-condition} for the rescaled weights.
 
-For one entropy interval $[e_-,e_+]$, let $W,V$ be continuous piecewise-linear functions on $[0,1]$ with zero endpoints, with knots and values supplied by the certificate. Let $Q$ be piecewise linear on the same partition, also zero at the endpoints, with knot values
+Choose an entropy interval $[e_-,e_+]$ containing $e=e_i$, using the interval that agrees with the signal rule at a shared endpoint. Let $W,V$ be continuous piecewise-linear functions on $[0,1]$ with zero endpoints, with knots and values supplied by the certificate. Let $Q$ be piecewise linear on the same partition, also zero at the endpoints, with knot values
 \[
  Q(a)=\min\{e_-V(a),e_+V(a)\}.
 \]
@@ -582,7 +595,7 @@ Because $Q(x)\leq eV(x)$ for every $e\in[e_-,e_+]$, independence and $\E x=q$, $
 \]
 The certificate checks $a_5\leq0$ and that the right side is at least $9e/5+10^{-6}$ at both endpoints of the entropy interval. It is concave in $e$, so the bound holds throughout.
 
-Partition the forecast square into rectangles using a grid that includes every knot. For each rectangle $I$, the certificate gives a positive rational vector $z_I$, a rational $f_I$, and, when $D=2^{40}$, integral values of $Db_I$ and $8\rho_I$. The functions are made symmetric by transposing the first two entries of $z_I$ when the forecast cells are reversed, and by leaving $f_I,b_I,\rho_I$ unchanged. At grid points a fixed incident-cell rule is used for both forecasts. This defines the symmetric functions required in \eqref{eq:N-condition}.
+Partition the forecast square into rectangles using a grid that includes every knot. For each rectangle $I$, the certificate gives a positive rational vector $z_I$, a rational $f_I$, and, when $D_i=2^{40}$, integral values of $D_i b_I$ and $8\rho_I$. The functions are made symmetric by exchanging the entries of $z_I$ indexed by labels $1$ and $2$ when the forecast cells are reversed, and by leaving $f_I,b_I,\rho_I$ unchanged. At grid points a fixed incident-cell rule is used for both forecasts. This defines the symmetric functions required in \eqref{eq:N-condition}.
 
 For every cell $I$ the program finds a lower bound $d_I$ for $J_{z_I}-B$ at its four corners. This is enough on all of $I$. Indeed, on a grid interval all terms are affine in $x$ apart from the coefficient of $h(x)$, which is
 \[
@@ -612,7 +625,7 @@ where
  \Phi=h(t)+(1-t)H(m)+t\log A+(1-t)\sum_{j=0}^4m_j\log b_j
  -\frac5{16}\sum_{i=1}^4h(u_i).
 \]
-Here $H(m)=-\sum_jm_j\log m_j$. For fixed $p$, the variational formula for log-sum maximizes over the six masses. For fixed masses, the maximizer in each $p_i$ is $u_i$. Continuity gives \eqref{eq:Phi} at the boundary.
+Here $\Delta_4$ is the simplex of probability vectors on $\{0,1,2,3,4\}$ and $H(m)=-\sum_jm_j\log m_j$. For fixed $p$, the variational formula for log-sum maximizes over the six masses. For fixed masses, the maximizer in each $p_i$ is $u_i$. Continuity gives \eqref{eq:Phi} at the boundary.
 
 Take a positive rational trial probability vector $m^*$ and a rational $t^*\in(0,1)$, and set $u_i^*=t^*+(1-t^*)m_i^*$. Data processing for relative entropy applied to the logical OR of the event of mass $t$ and the event of mass $(1-t)m_i$ gives
 \[
@@ -629,7 +642,11 @@ This follows from concavity of $2H(m)-\sum_{i=1}^4h(m_i)$. To check concavity, i
 \]
 Cauchy--Schwarz and $\sum_i v_i=0$ prove the Hessian inequality.
 
-Writing each $-h(u_i)$ as its cross-entropy against $u_i^*$ plus $d(u_i\Vert u_i^*)$, substituting the preceding bound, and using $16H(m)+10D(m\Vert m^*)\leq-16\sum_jm_j\log m_j^*$ gives
+To eliminate $m$, write
+\[
+ -h(u_i)=u_i\log u_i^*+(1-u_i)\log(1-u_i^*)+d(u_i\Vert u_i^*).
+\]
+Substitute the preceding divergence bound and use $16H(m)+10D(m\Vert m^*)\leq-16\sum_jm_j\log m_j^*$. The remaining dependence on $m$ is through a weighted average. Bounding it by the largest summand gives
 \begin{equation}\label{eq:Phi-bound}
  16\Phi(t,m)\leq tL_A+(1-t)L_B-4h(t),
 \end{equation}
@@ -649,15 +666,15 @@ for every pair of forecast cells. Homogeneity then proves \eqref{eq:N-condition}
 
 \subsection{The exact finite checks}
 
-The two C++17 certificate programs contain all rational grids, knots, coefficients, trial vectors, signal parameters, and subdivision rules. In the low-entropy range, one checks $17$ coefficient planes and all $6{,}786$ unordered forecast-cell pairs per plane. Each plane also verifies the four endpoint values of the integrated lower bound. In the adaptive range, the three entropy blocks check respectively $1{,}431$, $2{,}211$, and $2{,}278$ forecast cells and $1{,}024{,}596$, $2{,}445{,}366$, and $2{,}595{,}781$ unordered cell pairs with repetition, for $6{,}065{,}743$ pair checks altogether.
+The two C++17 certificate programs include the rational grids, knots, coefficients and subdivision rules, and generate the trial vectors and signal parameters. In the low-entropy range, one checks $17$ coefficient planes and all $6{,}786$ unordered forecast-cell pairs per plane. Each plane also verifies the four endpoint values of the integrated lower bound. In the adaptive range, the three entropy blocks check respectively $1{,}431$, $2{,}211$, and $2{,}278$ forecast cells and $1{,}024{,}596$, $2{,}445{,}366$, and $2{,}595{,}781$ unordered cell pairs with repetition, for $6{,}065{,}743$ pair checks altogether.
 
-The tabulated grids and plane coefficients use integer multiples of $10^{-8}$. The low-entropy program uses outward-rounded intervals at scale $2^{45}$ and signed 128-bit intermediates. The adaptive program uses scale $2^{40}$ for generated trial weights and signal thresholds, with signed 128-bit intermediates. Its feature values are in hundredths. In both programs, logarithms are bounded by the series
+The tabulated grids and plane coefficients use integer multiples of $10^{-8}$. The low-entropy program uses outward-rounded intervals at scale $2^{45}$ and signed 128-bit intermediates. The adaptive program uses scale $2^{40}$ for generated trial weights and signal thresholds, with signed 128-bit intermediates. The values $f_I$ are in hundredths. In both programs, logarithms are bounded by the series
 \[
  \log x=2\sum_{j=0}^m\frac{v^{2j+1}}{2j+1}+\epsilon_m,
  \quad v=\frac{x-1}{x+1},\quad
  0\leq\epsilon_m\leq\frac{2v^{2m+3}}{(2m+3)(1-v^2)},
 \]
-after reduction to $[1,2]$. The adaptive checker takes $m=15$, for tail less than $2^{-40}$, and uses a rational table with a cubic residual bound for frequent logarithms. The low-entropy checker takes $m=31$, for tail less than $2^{-45}$, and bounds square roots by integer floors. Floating-point calculations only propose trial values. All inequalities deciding the result are checked by directed integer bounds, so no assumption about an optimizer's accuracy enters the proof. The companion research note gives the source files and exact replay instructions.
+after reduction to $[1,2]$. The adaptive checker takes $m=15$, for tail less than $2^{-40}$, and uses a rational table with a cubic residual bound for frequent logarithms. The low-entropy checker also sums through degree $31$ ($m=15$), with tail less than $2^{-45}$, and bounds square roots by integer floors. Floating-point calculations only propose trial values. All inequalities deciding the result are checked by directed integer bounds, so no assumption about an optimizer's accuracy enters the proof. The companion research note gives the source files and exact replay instructions.
 
 The corner reductions above are the analytic part of the certification. The integer checks establish only the stated finite scalar inequalities. Together with the derivations of \eqref{eq:B-adaptive}--\eqref{eq:Phi-bound}, they prove \eqref{eq:local-target} for $e_i\geq7/20$. The certificate does not enumerate union-closed families.
 
@@ -687,6 +704,8 @@ Let $r=1{,}800{,}000/1{,}800{,}001$ and let $X$ equal a uniformly chosen row of 
 \[
  q_i\geq1-r b=\frac{599}{1000}=q.
 \]
+We must turn the inequalities $q_i\geq q$ into equalities without losing the strict entropy gain. We do this by adding random bits shared across many rows. Sharing keeps the cost of the extra bits fixed as the number of rows grows, while repeating each coordinate lets us recover the rows with high probability.
+
 For integers $m,k\geq1$, take independent copies $X_1,\ldots,X_m$ of $X$. Independently choose bits $B_{ij}$ with omission probability $q/q_i$, for $1\leq i\leq n$ and $1\leq j\leq k$, and use these same bits for all $m$ rows. Define
 \[
  Y_{\ell i j}=X_{\ell i}\vee B_{ij}.
@@ -718,6 +737,7 @@ The result gives a universal lower bound strictly above $0.4010002$. It leaves t
 
 Mira guided this work. OpenAI's GPT-6 models in Codex developed the
 mathematical arguments and the accompanying code. GPT-6 Luna drafted the paper.
+GPT-6.3 Astra reviewed and revised the exposition.
 
 \begin{thebibliography}{12}
 

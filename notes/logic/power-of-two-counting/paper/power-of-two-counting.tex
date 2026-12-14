@@ -21,22 +21,32 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let \(C_E x\,\varphi\) hold if the set defined by \(\varphi\) has
-power-of-two cardinality. On finite linear orders, we define the ternary
-relation \(ab=c\) by a single first-order formula with at most three nested
-occurrences of \(C_E\), without enlarging the order. It follows that
-\(\FO_{\le}(C_E)\) captures DLOGTIME-uniform \(\TC\) on finite ordered
-words, answering a question of Hella, Kontinen, and Luosto. The key
-operation shifts a binary integer by counting a union of disjoint
-dyadic intervals. The largest in-domain weight is handled separately
-so that the construction works up to the last element of the order.
+The quantifier \(C_E\) tests whether a definable set has power-of-two
+cardinality. On every nonempty finite linear order, a single first-order
+formula using only order and at most three nested occurrences of \(C_E\)
+defines ordinary multiplication \(ab=c\) within that order. It follows
+that \(\FO_{\le}(C_E)\) captures DLOGTIME-uniform \(\TC\) on nonempty
+finite ordered words, answering a question of Hella, Kontinen, and Luosto.
+We multiply small digits at depth two, then shift the digit products
+into place by counting disjoint intervals, one for each set bit.
+Adding the largest available power of two separately when needed
+keeps the construction inside the original order.
 \end{abstract}
 
 \section{Statement}
+Does first-order logic on nonempty finite ordered words capture
+DLOGTIME-uniform
+\(\TC\) if its only extra quantifier asks whether a set has power-of-two
+size? Hella, Kontinen, and Luosto pose this question in
+\cite[Section~6]{hkl}. The key arithmetic problem is to define
+multiplication on the positions of a word. Number the positions
+\([n]=\{0,\ldots,n-1\}\) in order. We want \(ab=c\) as an equality
+of integers, so if \(ab\geq n\) no position \(c\) should qualify.
+
 Let \(E=\{2^i:i\geq 0\}\). The quantifier \(C_E x\,\varphi\)
-tests the cardinality of the set of elements satisfying \(\varphi\),
-with all other variables treated as parameters. The empty set fails
-the test. We write \([n]=\{0,\ldots,n-1\}\), with its standard order.
+holds when the number of elements satisfying \(\varphi\) belongs
+to \(E\), with all other variables treated as parameters. The empty
+set fails the test.
 The depth of a formula means its maximum nesting of \(C_E\) alone,
 after all abbreviations have been expanded. Ordinary first-order
 quantifiers do not add to this depth.
@@ -48,32 +58,43 @@ In particular, on nonempty finite ordered words,
 \(\FO_{\le}(C_E)\) captures DLOGTIME-uniform \(\TC\).
 \end{theorem}
 
-Hella, Kontinen, and Luosto ask this capture question in
-\cite[Section~6]{hkl}. They give equicardinality for this quantifier
+Hella, Kontinen, and Luosto give equicardinality for this quantifier
 and a partial-multiplication construction for suitable counting
-quantifiers. We use equicardinality with explicit depth bookkeeping,
-then give a small-product relation using separated intervals and
-congruences. The new step is the shift relation in Section~\ref{s:shift},
-which removes the need to enlarge the order.
+quantifiers. We first show how to compare two set sizes at the cost
+of one counting layer. At depth two we can then multiply small numbers
+using disjoint intervals and congruences. We choose a base in which
+five digits suffice for every position and each pair of digits has
+a product in this small range.
+
+The remaining difficulty is to shift each digit product into place.
+A shifted bit of weight \(p\) contributes exactly the length of
+\([p,2p)\), and these intervals are disjoint for distinct powers of two.
+Among the powers in the order, only the largest can have an interval
+extending past the end. The new step is the shift relation in
+Section~\ref{s:shift}, which handles that weight separately. A single
+further counting layer then suffices without enlarging the order.
 
 \section{Equicardinality at one counting layer}\label{s:eq}
-Use \(\Eq(A,B)\) for a formula comparing the cardinalities of two
-unary definable sets. We first exhibit a macro that adds at most one
-layer to the depth of the two input predicates. Set expressions in
-the proof are substitutions of unary formulas, never quantification
-over arbitrary sets.
+For unary definable sets \(A,B\), we construct a formula
+\(\Eq(A,B)\) for \(|A|=|B|\) whose depth is at most one more than the
+larger of the two predicate depths. For small sets we can pad both
+sets equally until a power-of-two test distinguishes unequal sizes.
+To leave room for this padding, we partition the order and sum the
+counts in the pieces. All set expressions below abbreviate unary
+formulas.
 
 For \(n\geq4\), find the largest power-sized prefix and suffix,
 each of size \(4P\). They are definable by testing prefixes and
 suffixes with \(C_E\) and maximizing under inclusion.
 They cover \([n]\), since \(4P\leq n<8P\).
-An interval of size \(2^d\) splits into equal halves at the unique cut
-with both sides of power-of-two size: two positive powers can sum
-to a power only when equal. Split the prefix and suffix twice in
+An interval of size \(2^d\) with \(d\geq1\) has a unique cut
+giving two power-of-two sizes, since two powers of two can sum to
+a power of two only when equal. Split the prefix and suffix twice in
 this way. The four prefix quarters and the four suffix quarters
 after removing the prefix are disjoint pieces of size at most \(P\).
 All cuts use ordinary endpoint witnesses and parallel \(C_E\) tests.
-The first quarter and its immediate successor represent \(0,\ldots,P\).
+The first prefix quarter consists of \(0,\ldots,P-1\), and the
+next element represents \(P\).
 
 For sets \(A,B\) of size at most \(P\), let \(W\) be the
 complement of their union. Compare the truth values of the two power
@@ -90,9 +111,12 @@ To add these eight counts, use quotient and remainder in base \(P\),
 with a remainder \(r<P\) and at most one carry at each of the eight
 steps. Small addition \(i+j=k\leq P\) compares \([i,k)\) and
 \([0,j)\) with the small-set test, requiring \(i\leq k\).
-For a carry from \(r+s\) to \(r'\), require \(r+t=P\) and
-\(t+r'=s\). The two lists of carries have the same number of ones
-by a fixed Boolean condition; their final remainders must agree.
+Start at \(r=0\). For a new count \(s\), choose the next remainder
+\(r'<P\). Without a carry require \(r+s=r'\). With a carry require
+\(r+t=P\) and \(t+r'=s\) for some \(t\). Thus the number of carries
+is the quotient of the total by \(P\). Require equal final remainders
+and use a fixed Boolean condition on the two lists of eight carry
+bits to require equal quotients.
 This works also for \(P=1\) and when a set is the whole domain.
 For \(n\leq3\), enumerate the four possible cardinalities with
 ordinary first-order formulas. This proves the claimed depth bound.
@@ -109,9 +133,14 @@ has depth two and says \(p=2^i<n\). In particular \(p=1\)
 corresponds to \(i=0\).
 
 \section{A small product at depth two}\label{s:small}
-We use an auxiliary relation \(D(x,y,z)\). It is sound for
-\(z=xy\) on every order but initially only complete with sufficient
-space. The zero-factor cases are immediate, so take \(x,y>0\).
+To count \(xy\), we would like to lay out \(y\) disjoint intervals
+of length \(x\). Choosing their starts as \(0,x,2x,\ldots\) would
+itself require a way to recognize multiples of \(x\). Instead we
+use starts that are easy to recognize but may leave gaps. The
+resulting relation \(D(x,y,z)\) always implies \(z=xy\), and the
+space needed for the gaps determines when the converse holds.
+
+The zero-factor cases are immediate, so take \(x,y>0\).
 Let \(p\) be the least in-domain power of two at least \(x\), if
 there is one. The allowed starts are \(0\), the powers of two at
 least \(p\), and sums of two distinct such powers. Select the starts
@@ -124,9 +153,12 @@ All these starts are distinct multiples of \(p\), so the intervals
 are disjoint. A successful test gives \(z=xy\). Membership in
 the start or interval set uses only first-order operations,
 \(P_2\), and truncated addition in parallel. The added layer
-for \(\Eq\) makes the depth at most two. If \(t\) bit positions
-starting at \(p\) fit and \(1+t(t+1)/2\geq y\), there are
-at least \(y\) starts no larger than \(p(2^t-1)\). Thus the
+for \(\Eq\) makes the depth at most two.
+
+To count starts, take \(t\) consecutive
+bit positions with weights \(p,2p,\ldots,2^{t-1}p\). Choosing zero,
+one or two of them gives \(1+t+\binom{t}{2}=1+t(t+1)/2\) distinct
+starts no larger than \(p(2^t-1)\). Thus the
 test succeeds for a true product (with its arguments in the
 domain) if
 \[
@@ -135,6 +167,11 @@ domain) if
 \]
 The first inequality also ensures that the \(t\) positions used here
 fit.
+
+To limit the number of intervals needed, we check the product
+modulo several small integers. In division by \(m\), we use the
+quotient as the interval length and \(m\) as the number of intervals.
+Thus even a large quotient requires only \(m\) starts.
 
 Define \(\Res(x,m,u)\), for \(m\geq2\), by \(u<m\) and
 existence of \(v,w\) with \(D(v,m,w)\) and \(w+u=x\).
@@ -149,13 +186,13 @@ first two residues using \(D\), and require the residue of that
 product to equal the residue of \(c\). Once again check zero
 factors separately. Every arithmetic call is in ordinary
 first-order scope, so \(\Mul\) has depth at most two.
-Since \(w<2^e\), we have \(|ab-c|<2^{2e}\), and the tests force
-\(ab=c\) by
+The tests make \(ab-c\) divisible by every \(m\) from \(2\) to
+\(K\), hence by their least common multiple. Since \(w<2^e\),
 \[
- \operatorname{lcm}(1,\ldots,K)\ \geq\ 2^{K-1}.
+ |ab-c|<2^{2e}<2^{K-1}\leq\operatorname{lcm}(1,\ldots,K).
 \]
-The latter is the standard consequence of Farhi's identity
-\cite[Theorem~1]{farhi}: \(\operatorname{lcm}(1,\ldots,K)\) is
+Thus \(ab-c=0\). The last inequality follows from Farhi's identity
+\cite[Theorem~1]{farhi}, which gives \(\operatorname{lcm}(1,\ldots,K)\) as
 \(K\) times the least common multiple of the binomial coefficients
 in row \(K-1\); the largest coefficient is at least \(2^{K-1}/K\).
 
@@ -181,7 +218,9 @@ Consequently every required witness fits and all true tests succeed.
 \end{proof}
 
 \section{Counting a binary shift}\label{s:shift}
-On the guarded range \(0\leq q<B^2\), define \(\Bit(q,j)\) by
+Keep \(n,h,k,B\) as in Lemma~\ref{lem:small}. For \(0\leq q<B^2\),
+bit \(j\) of \(q\) is set precisely when the quotient on division by
+\(2^j\) is odd. Accordingly, define \(\Bit(q,j)\) by
 the existence of \(p,t,r,y\) with
 \[
  \Pow(j,p),\quad t>0\text{ odd},\quad r<p,\quad
@@ -192,10 +231,16 @@ formula is sound by division with remainder. If bit \(j\) is set,
 all witnesses, including \(p\), are at most \(q\); Lemma~\ref{lem:small}
 then proves completeness. The depth is two.
 
-To define \(\Sh(q,e,z)\) on the same input range, require that every
-set bit \(j\) of \(q\) has a represented index \(e+j\) and a represented
-target weight \(2^{e+j}\). Let \(P=2^h\) be the largest in-domain
-power. Call a weight selected if it is the target of some set bit.
+We want \(\Sh(q,e,z)\) to express \(z=q2^e\) for the same range
+of \(q\). For example, take \(n=81921\) and shift \(5=1+4\) left
+by \(14\) places. The two weights become \(16384\) and \(65536\).
+We can count the first using \([16384,32768)\), but the second
+interval would run past the end of the order. Adding \(65536\)
+directly to the count gives \(81920\), the last position.
+
+In general, require that for every set bit \(j\) of \(q\), the order
+contains both the index \(e+j\) and the target weight \(2^{e+j}\).
+Let \(P=2^h\) be the largest in-domain power. Call a weight selected if it is the target of some set bit.
 For each selected \(p<P\), use the interval \([p,2p)\), located
 using \(\Add(p,p,2p)\). These intervals are disjoint and contained
 in \([1,P)\). By \(\Eq\), require their union to have size exactly
@@ -266,13 +311,16 @@ Presburger arithmetic with a power-of-two predicate, a decidable
 theory \cite{benedikt}. A depth-one definition of exact multiplication
 would define multiplication on the natural numbers by existentially
 choosing a containing \(n\), contradicting undecidability.
-The distinction between depth two and three remains open here.
+In our construction the third layer enters only when we count
+the union of intervals for a shift. Whether exact multiplication
+can be defined at depth two remains open here.
 
 \paragraph{Acknowledgment.}
 OpenAI models assisted in developing the proof, drafting the
 exposition, and checking the argument, under Mira's guidance.
 The proof was separately checked by a nonauthor automated reviewer;
 no formal verification or external referee review is claimed.
+GPT-6.3 Astra reviewed and revised the exposition.
 A companion \href{https://github.com/Mira-Cult/math/tree/main/notes/logic/power-of-two-counting}{research writeup}
 is available in the public mathematics repository.
 
@@ -301,7 +349,7 @@ ACM Transactions on Computational Logic 6 (2005), 634--671.
 \href{https://arxiv.org/abs/cs/0211022}{arXiv:cs/0211022}.
 
 \bibitem{benedikt}
-M. Benedikt, C.-H. Chistikov, and A. Mansutti,
+M. Benedikt, D. Chistikov, and A. Mansutti,
 \emph{The complexity of Presburger arithmetic with power or powers},
 ICALP 2023, Article 112.
 \href{https://doi.org/10.4230/LIPIcs.ICALP.2023.112}{doi:10.4230/LIPIcs.ICALP.2023.112}.

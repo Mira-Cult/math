@@ -19,8 +19,8 @@ scope recorded in the research writeup.
 
 ## Build the paper
 
-The published 13-page PDF was compiled from the accompanying, unchanged LaTeX
-source with Tectonic using cached resources. With Tectonic installed, run:
+The PDF was compiled from the accompanying LaTeX source with Tectonic.
+To rebuild it, run the following commands.
 
 ```sh
 mkdir -p .build

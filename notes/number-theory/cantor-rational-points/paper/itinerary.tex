@@ -22,6 +22,13 @@ of zero is one). Initially $h=n$, $b(n)=q$ and $W_n=0$.
 Write $m_{>P_0}$ for the factor of $m$ that remains on removing all
 prime powers based at primes $\le P_0$.
 
+We call $h$ the lag of the observation $W_h$. Decreasing the lag
+along a chain of divisors can only increase $d(h)$ by an integer
+factor. We choose the chain to control which prime powers can be
+lost from $b(h)$ at a large increase. The relevant quantity for
+each prime power is the part of its order supported on primes
+above $P_0$.
+
 \begin{lemma}[The denominator itinerary]\label{lem:itinerary}
 There is a deterministic rule depending only on $q,T,\eta,P_0$ for
 choosing a chain $n=h_0>\cdots>h_J=h_*$ of divisors, with
@@ -80,6 +87,12 @@ has kernel $G_u$. At the terminal $q=b\,d(h_*)$ is fixed and the
 kernel of $3^{h_*}-1$ on $G_q$ is $G_b$.
 \end{proof}
 
+Counting each small step separately could cost order $\eta\log T$
+per step, and there may be order $1/\eta$ such steps. Instead we
+record when each of the first $O(\eta\log T+1)$ digit positions
+first belongs to a nonconstant cycle. This allows us to bound the entropy of
+all the small observations together.
+
 \begin{lemma}[A joint entropy bound for the small observations]\label{lem:small-traces}
 Fix a nonempty label of Lemma~\ref{lem:itinerary}, and let $X$ be
 uniform on all its points. Write $W_i=W_{h_i}(X)$.
@@ -99,7 +112,7 @@ series sums to $Z_i$ without any carry. These trits are unique:
 $Z_i\in(0,1)$ has denominator prime to $3$, hence is not a triadic
 endpoint.
 
-For a small step let $U_i$ be the public upper bin endpoint, taken
+For a small step let $U_i$ be the upper endpoint of its labeled bin, taken
 $\le2T^{2\eta}$. Given $W_{i-1}$, the first
 $M_i=\lceil 2\log_3 U_i\rceil+3$ trits specify $W_i$,
 \emph{without} being given $u_i$. In fact the torus difference of
@@ -128,7 +141,7 @@ $h_{i-1}$-cycle they recover all the bits: a nonzero difference
 fixes both endpoints, after which one integrates around the cycle.
 At a site $t<M_i$ of a small observation, its trit is known if
 $F_i(t)$ holds. It is also known if $F_{i-1}(t+h_i)$ fails, because
-then the target bit is recovered and the source bit is prepaid.
+then the target bit is recovered and the source bit is recorded in $E$.
 The remaining event
 $F_{i-1}(t+h_i)\setminus F_i(t)$ is known given $E,W_{i-1}$:
 the first event is read from the old difference cycle and the

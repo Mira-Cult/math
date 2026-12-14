@@ -41,16 +41,18 @@ We determine the number of isomorphism classes of finite centrally nilpotent loo
 \[
 3\,403\,607\,706\,035\,071\,755\,872\,769\,704\,415\,660\,764\,414.
 \]
-The count is obtained by encoding marked central extensions with normalized functions, applying Burnside's lemma to the resulting affine actions, and cancelling multiplicities with flags in the central $2$-torsion. Two successive extensions reduce the largest calculations to quotients of order at most six. The remaining fixed-point counts are exact finite computations over prime-power residue rings. We also isolate the cyclic full-center cases of orders four and eight, which are absent from the elementary-torsion strata used in an earlier order-$24$ count. The accompanying program uses only Python's standard library and arbitrary-precision integer arithmetic.
+We first count loops with a distinguished central subgroup. A loop can admit several inequivalent choices of subgroup, so we count nested chains of such subgroups with alternating signs to cancel the extra choices. For the two largest counts, we express the loop as a succession of two central extensions. This lets us start from loops of order at most six and evaluate Burnside's fixed-point sums by exact linear algebra over prime-power residue rings. We also count loops with cyclic center of order four or eight, the two cases missing from an earlier count for centers of order at least three. The accompanying program uses only Python's standard library and arbitrary-precision integer arithmetic.
 \end{abstract}
 
 \section{Introduction}
 
-A loop is a set with an identity in which every left and right translation is a bijection. An element $z$ is central if it commutes with every element and lies in all three nuclei, so that
+How many centrally nilpotent loops of order $24$ are there up to isomorphism? We count isomorphism classes throughout, even when two distinct classes are isotopic.
+
+A loop $L$ is a set with an identity in which every left and right translation is a bijection. An element $z$ is central if it commutes with every element and lies in all three nuclei, so that
 \[
 zx=xz,\qquad z(xy)=(zx)y,\qquad (xz)y=x(zy),\qquad (xy)z=x(yz)
 \]
-for all $x,y$. The center is an abelian normal subloop, so its order divides $|L|$. Write $\zeta_0(L)=\{1\}$ and define $\zeta_{i+1}(L)/\zeta_i(L)=Z(L/\zeta_i(L))$. A finite loop is centrally nilpotent when $\zeta_c(L)=L$ for some $c$. We count loops up to isomorphism, not isotopy.
+for all $x,y$. The center $Z(L)$ is an abelian normal subloop, so its order divides $|L|$. Write $\zeta_0(L)=\{1\}$ and define $\zeta_{i+1}(L)/\zeta_i(L)=Z(L/\zeta_i(L))$. A finite loop is centrally nilpotent when $\zeta_c(L)=L$ for some $c$.
 
 Daly and Vojt\v{e}chovsk\'y developed a cocycle and cohomology method for enumerating centrally nilpotent loops. Their enumeration covers every order below $24$ and gives $2,623,755$ classes at order $12$ [DV09, Theorem 2.1 and \S9.3, Table 2]. Iftikhar and Nagy later formulated central-extension isomorphism as an affine action on normalized functions and reported a count for several elementary-torsion strata at order $24$ [IN26, Theorem 4.8 and \S8, Table 2]. Their convention is
 \[
@@ -58,25 +60,25 @@ Z_p(L)=\{z\in Z(L):pz=0\},
 \]
 where the center is written additively. In particular, $Z_2(L)$ is the subgroup killed by two, rather than the full $2$-primary component of $Z(L)$.
 
-This distinction leaves two cases outside the reported union. A loop with full center $C_4$ or $C_8$ has $|Z_2(L)|=2$ and $|Z_3(L)|=1$. Such loops exist. For example, let $F=C_3$, let $A=C_8$, and let $\theta(1,2)=1$ with all other values zero. The central extension on $F\times A$ has operation
+The reported union consists of the loops with $|Z_2(L)|=4$ or $8$, or with $|Z_3(L)|=3$. Among loops with center of order at least three, two cases lie outside this union. A loop with full center $C_4$ or $C_8$ has $|Z_2(L)|=2$ and $|Z_3(L)|=1$. Such loops exist. For example, let $F=C_3$, let $A=C_8$, and let $\theta(1,2)=1$ with all other values zero. The central extension on $F\times A$ has operation
 \[
 (i,a)(j,b)=(i+j\bmod 3,\ a+b+\mathbf{1}_{i=1,\,j=2}\bmod 8).
 \]
 The kernel $A$ is central. Elements above either nonidentity element of $C_3$ fail to commute with an element in the opposite fiber, so the full center is exactly $C_8$. Its quotient by the center is $C_3$, making the loop centrally nilpotent. Thus the elementary-torsion union in [IN26, Table 2] does not exhaust all full centers of order at least three, although its stated stratum counts and their sum remain a valid count of that union. Iftikhar and Nagy note this limitation for cyclic centers of orders four and eight in [IN26, \S8, final remark (3)].
 
-Our main result supplies the full count.
+The largest remaining case has center $C_2$. Even this smallest possible center leads to a large computation. The quotient has order $12$, so a direct enumeration by central extensions must consider the $2,623,755$ quotient classes above. We count the extensions together, without first constructing a list of those quotients.
 
 \begin{theorem}\label{thm:main}
 The number of isomorphism classes of finite centrally nilpotent loops of order $24$ is
 \[
 N_{24}=3\,403\,607\,706\,035\,071\,755\,872\,769\,704\,415\,660\,764\,414.
 \]
-Among these classes, the numbers whose full center is isomorphic to $C_2$, $C_4$, $C_6$, and $C_8$, respectively, are
+The counts for four choices of the full center $Z(L)$ are as follows.
 \begin{align*}
-3\,403\,607\,706\,035\,071\,753\,554\,129\,208\,298\,847\,823\,007,&\\
-1\,374\,392\,942\,559,&\\
-39\,800,&\\
-14.&
+Z(L)\cong C_2 &\qquad 3\,403\,607\,706\,035\,071\,753\,554\,129\,208\,298\,847\,823\,007,\\
+Z(L)\cong C_4 &\qquad 1\,374\,392\,942\,559,\\
+Z(L)\cong C_6 &\qquad 39\,800,\\
+Z(L)\cong C_8 &\qquad 14.
 \end{align*}
 The number with full center of order at least three is
 \[
@@ -103,7 +105,7 @@ For every $f\in C(J,A)$, the operation
 \[
 (x,u)(y,v)=(xy,u+v+f(x,y))
 \]
-defines a loop $J_f$ with central subgroup $\{1\}\times A$ and quotient $J$. Every central extension of $A$ by $J$ is isomorphic to one of these extensions by an isomorphism carrying its kernel to $\{1\}\times A$.
+defines a loop $J_f$ with central subgroup $\{1\}\times A$ and quotient $J$. Every central extension with kernel $A$ and quotient $J$ is isomorphic to one of these extensions by an isomorphism carrying its kernel to $\{1\}\times A$.
 \end{lemma}
 
 \begin{proof}
@@ -117,10 +119,10 @@ If the quotient $J$ in Lemma~\ref{lem:extensions} is centrally nilpotent, then s
 \end{lemma}
 
 \begin{proof}
-Let $1=\zeta_0(J)\leq\cdots\leq\zeta_c(J)=J$ be a central series. The preimages of these subloops in $J_f$, preceded by the central kernel $A$, form a central series in $J_f$. For the quotient assertion, map a central series through the quotient homomorphism. Each image factor is central in the corresponding quotient, and repeated terms can be removed.
+Let $1=\zeta_0(J)\leq\cdots\leq\zeta_c(J)=J$ be a central series. The preimage of $\zeta_0(J)$ is the central kernel $A$. Prepending the trivial subloop to the sequence of preimages therefore gives a central series in $J_f$. Each term of a central series lies in the corresponding term of the upper central series, by induction. For the quotient assertion, map a central series through the quotient homomorphism. Each image factor is central in the corresponding quotient, and repeated terms can be removed.
 \end{proof}
 
-Suppose a specified family of subgroups of $A$ is also marked, and let $H\leq\Aut(A)$ be the subgroup preserving those marks. The marked extension isomorphisms are exactly
+Marking the kernel means that isomorphisms must carry it onto the kernel of the target extension. They need not fix its elements individually. Suppose a specified family of subgroups of $A$ is also marked, and let $H\leq\Aut(A)$ be the subgroup preserving those marks. A marked isomorphism induces automorphisms $a$ of the quotient and $b$ of the kernel. Writing the image of $(x,0)$ as $(a(x),t(x))$ and using $(x,u)=(x,0)(1,u)$ gives the form
 \[
 (x,u)\longmapsto (a(x),b(u)+t(x)),\qquad
 a\in\Aut(J),\ b\in H,\ t\in T(J,A).
@@ -137,7 +139,7 @@ Burnside's lemma gives the number of such orbits as
 \sum_{a\in\Aut(J)}\sum_{b\in H}\sum_{t\in T(J,A)}
 |\Fix_{C(J,A)}(a,b,t)|.
 \]
-For fixed $a$ and $b$, the sum over $t$ is a finite cokernel order. Define
+For fixed $a$ and $b$, the average over $t$ is the order of a finite cokernel. Define
 \[
 \Phi_{a,b}:C(J,A)\times T(J,A)\longrightarrow C(J,A),\qquad
 \Phi_{a,b}(f,t)=b f+\delta t-f\circ(a,a).
@@ -150,6 +152,8 @@ Then
 Indeed the sum on the left before division is $|\ker\Phi_{a,b}|$, and the domain has size $|C(J,A)||T(J,A)|$. Formula \eqref{eq:coker} applies to non-elementary kernels as well as elementary ones.
 
 \section{Removing central-subgroup multiplicities}
+
+A loop can have several central subgroups of order two. The marked count records one class for each orbit of these subgroups under $\Aut(L)$, so knowing the number of subgroups alone does not tell us how to recover the unmarked count.
 
 Let
 \[
@@ -168,10 +172,10 @@ The number $R_r^e$ is the number of isomorphism classes of centrally nilpotent l
 \end{lemma}
 
 \begin{proof}
-Fix one loop $L$ and let an automorphism act on the flags in $V(L)$. If $\dim V(L)>r$, append the full space $V(L)$ to a flag whose first dimension is $r$ whenever it is not already the last term. Appending is an equivariant pairing of flags of opposite signs in \eqref{eq:R}. If $\dim V(L)=r$, the only unpaired flag is the one-term flag $V(L)$. If $\dim V(L)<r$, there are no flags in the sum. The same pairing descends to isomorphism classes of marked flags because it commutes with every automorphism of $L$.
+Fix a loop $L$ satisfying the condition on $W(L)$. Its contribution to each $M_D^e$ is the number of $\Aut(L)$-orbits of flags of dimensions $D$. If $\dim V(L)>r$, append the full space $V(L)$ to a flag whose first dimension is $r$ whenever it is not already the last term. Deleting the last term reverses this operation. The resulting pairs have opposite signs in \eqref{eq:R}. If $\dim V(L)=r$, the only unpaired flag is the one-term flag $V(L)$. If $\dim V(L)<r$, there are no flags in the sum. The same pairing descends to isomorphism classes of marked flags because it commutes with every automorphism of $L$.
 \end{proof}
 
-Every nontrivial centrally nilpotent loop has nontrivial center. Its center is an abelian group whose order divides $24$, so it has either nontrivial $2$-torsion or nontrivial $3$-torsion. The two cases are combined without overlap by
+Every centrally nilpotent loop of order $24$ has nontrivial center. Its center is an abelian group whose order divides $24$, so it has either nontrivial $2$-torsion or nontrivial $3$-torsion. The two cases are combined without overlap by
 \begin{equation}\label{eq:total}
 N_{24}=P+\sum_{r=1}^{3}(R_r^0-R_r^1).
 \end{equation}
@@ -185,9 +189,9 @@ A=C_2^{d_\ell}\times C_3^e
 \]
 with its standard flag of dimensions $D$ in the first factor and, when $e=1$, the marked order-three factor. Sum the marked orbit count from \eqref{eq:coker} over the nilpotent quotient isomorphism types $J$ with $|J|=24/|A|$. The quotient orders in these terms are at most six.
 
-Every flag of dimension sequence $D$ in an elementary abelian group is conjugate to the standard flag by an automorphism, as is seen by extending an adapted basis. The order-three factor is canonical when it is present. Thus these fixed marked kernels cover all flags counted by $M_D^e$.
+Every flag of dimension sequence $D$ in an elementary abelian group is conjugate to the standard flag by an automorphism, as is seen by extending an adapted basis. The order-three factor is canonical when it is present. Thus these fixed marked kernels cover all flags counted by $M_D^e$. The largest subspace in the flag need not be all of $V(L)$. Together with the order-three factor when marked, it determines the kernel, so distinct quotient types give disjoint counts.
 
-The auxiliary nilpotent bases needed are the trivial loop, the loops of prime order, the two loops of order four, and the three loops of order six. The order-four loops are the two central extensions of $C_2$ by $C_2$, both groups. For order six, every nilpotent loop has a central subgroup of order two or three. With kernel $C_3$ and quotient $C_2$, every normalized function satisfies the cocycle identity: the only triple of nonidentity quotient elements is $(1,1,1)$, and the same term occurs on both sides. The resulting group is abelian and hence is $C_6$, which also has a central subgroup of order two. Thus every order-six loop is represented among the sixteen normalized functions with kernel $C_2$ and quotient $C_3$. The code tests all identity-fixing permutations of their six points and retains three isomorphism types in total. Every automorphism group used in the later orbit averages is also computed by testing all permutations that fix the identity and preserve the multiplication table and marked subgroups. Thus no unlisted quotient type or automorphism enters the finite sums.
+The auxiliary nilpotent bases needed are the trivial loop, $C_2$ and $C_3$, the two groups of order four, and three centrally nilpotent loops of order six. Indeed, at prime order a nontrivial center must be the whole loop. The centrally nilpotent loops of order four are the two central extensions of $C_2$ by $C_2$, both groups. For order six, every nilpotent loop has a central subgroup of order two or three. With kernel $C_3$ and quotient $C_2$, every normalized function satisfies the cocycle identity. Indeed, if $w$ is the nonidentity element of $C_2$, the only triple of nonidentity quotient elements is $(w,w,w)$, and the same term occurs on both sides. The resulting group is abelian and hence is $C_6$, which also has a central subgroup of order two. Thus every centrally nilpotent loop of order six is represented among the sixteen normalized functions with kernel $C_2$ and quotient $C_3$. The code tests all identity-fixing permutations of their six points and retains three isomorphism types in total. For each small base and each primary kernel factor, we obtain the required automorphisms by testing all identity-fixing permutations for preservation of the multiplication table and the marks. Thus no unlisted quotient type or automorphism enters the finite sums.
 
 To evaluate \eqref{eq:coker}, split $A$ into its primary components. For a primary factor $A=\prod_i C_{q_i}$, with $q_i=p^{s_i}$ and $q=p^{\max_i s_i}$, write the coordinate equations of $\Phi_{a,b}$ over $\Z/q$. For each ordered pair of nonidentity elements $x,y\in J$ and each target coordinate $i$, the equation is
 \begin{equation}\label{eq:matrix}
@@ -199,19 +203,19 @@ The program computes the order of this cokernel by exact pivoting. In the remain
 
 \subsection{Two successive extensions}
 
-For $M_{(1)}^0$ and $P$, mark a central kernel $C_p$ with $p=2$ and $p=3$, respectively, and set $F=L/C_p$. Then $|F|=12$ or $8$. We count all such marked extensions while ensuring that each nilpotent quotient type $F$ contributes once. For each $F$, use a flag in $V(F)$, an order-three subgroup in $W(F)$ when present, or both. The flag-only marks have signs $(-1)^{\ell(D)-1}$, the order-three mark has sign $+1$, and the joint mark has sign $(-1)^{\ell(D)}$. The total weight is
+For $M_{(1)}^0$ and $P$, mark a central kernel $C_p$ with $p=2$ and $p=3$, respectively, and set $F=L/C_p$. Then $|F|=12$ or $8$. We now add marks on $F$. The aim is to count each isomorphism class of $(L,C_p)$ once after these additional marks are forgotten. On $F$ choose a flag in $V(F)$, an order-three subgroup in $W(F)$ when present, or both. The flag-only marks have signs $(-1)^{\ell(D)-1}$, the order-three mark has sign $+1$, and the joint mark has sign $(-1)^{\ell(D)}$. The total weight is
 \[
 \one_{V(F)\ne0}+\one_{W(F)\ne0}
 -\one_{V(F)\ne0}\one_{W(F)\ne0}=1,
 \]
 since $F$ is nontrivial and centrally nilpotent. In this nested count the acting automorphisms of $F$ may be only those induced by automorphisms of $L$ preserving the first kernel. The flag toggle remains valid for that subgroup because it commutes with every automorphism of $F$.
 
-If $B$ is the product of the largest flagged subspace and the order-three mark when present, then $J=F/B$ has order at most six. First write $F=J_\theta$ as an extension by $B$, then write $L=F_f$ as an extension by $C_p$. For fixed standard marks, a group element acting on the two successive extensions has the form
+Let $B$ be the product of the marked subgroups in $F$, using only the largest subspace if there is a flag and including the order-three subgroup whenever it is marked. Then $J=F/B$ has order at most six. First write $F=J_\theta$ as an extension by $B$, then write $L=F_f$ as an extension by $C_p$. Although the multiplication on $F$ depends on $\theta$, its underlying set $J\times B$ and identity are fixed. We can therefore use a single group of permutations to act on the pairs $(\theta,f)$. With the marks in standard position, these permutations have the form
 \[
 g(x,v)=(a(x),b(v)+t(x)),\qquad
 (X,u)\longmapsto (g(X),\lambda u+s(X)),
 \]
-where $a\in\Aut(J)$, $b$ preserves the marks in $B$, $t\in T(J,B)$, $\lambda\in\F_p^\times$, and $s:F\to C_p$ vanishes at the identity. These are exactly the marked isomorphisms, by applying the extension criterion twice. The normalized function $\theta$ for the lower extension and the function $f$ for the upper extension transform by \eqref{eq:affine} at each stage.
+where $a\in\Aut(J)$, $b$ belongs to the stabilizer $H\leq\Aut(B)$ of the marks, $t\in T(J,B)$, $\lambda\in\F_p^\times$, and $s:F\to C_p$ vanishes at the identity. These are exactly the marked isomorphisms, by applying the extension criterion twice. The normalized function $\theta$ for the lower extension and the function $f$ for the upper extension transform by \eqref{eq:affine} at each stage.
 
 For fixed $a,b,t$, the lower fixed-function condition is
 \begin{equation}\label{eq:lowerfixed}
@@ -227,7 +231,7 @@ On a cycle $((X_i,Y_i))_{i=0}^{d-1}$ of length $d$ in the ordered nonidentity pa
 \[
 \sum_{i=0}^{d-1}\lambda^{d-1-i}\delta s(X_i,Y_i)=0
 \]
-and no solutions otherwise. Let $c$ be the number of cycles of the latter kind and let $r$ be the rank of their conditions in the $|F|-1$ free values of $s$. The number of pairs $(s,f)$ divided by the number $p^{|F|-1}$ of choices of $s$ is
+and no solutions otherwise. Let $c$ be the number of cycles of the latter kind and let $r$ be the rank of their conditions in the $|F|-1$ free values of $s$. There are $p^{|F|-1-r}$ choices of $s$ satisfying all the conditions, each allowing $p^c$ choices of $f$. Thus the number of pairs $(s,f)$ divided by the number $p^{|F|-1}$ of choices of $s$ is
 \begin{equation}\label{eq:cycleterm}
 p^{c-r}.
 \end{equation}
@@ -239,31 +243,38 @@ is Burnside's formula for the two marked extensions. The code uses binary row re
 
 \subsection{The order-six base for the \texorpdfstring{$C_2$}{C2} kernel}
 
-The only large branch in the two-extension calculation has $p=2$, $B=C_2$, and $|J|=6$. The code uses a closed fixed-point calculation here. Write $h=|\Hom(J,C_2)|$. Directly testing the $2^5=32$ normalized maps gives $h\in\{1,2\}$. For each nonidentity $a\in\Aut(J)$, the same finite test shows that $a$ is an involution with fixed points $1,z$, where $z^2=1$, and that a homomorphism $J\to C_2$ vanishing at $z$ is zero.
+The only large branch in the two-extension calculation has $p=2$, $B=C_2$, and $|J|=6$. The identity permutation alone fixes all $2^{25}$ lower functions. We avoid processing them one at a time by expressing the upper fixed-point count in terms of homomorphisms to $C_2$. Write $h=|\Hom(J,C_2)|$. Directly testing the $2^5=32$ normalized maps gives $h\in\{1,2\}$. For each nonidentity $a\in\Aut(J)$, the same finite test shows that $a$ is an involution with fixed points $1,z$, where $z^2=1$, and that a homomorphism $J\to C_2$ vanishing at $z$ is zero.
 
-Let $g$ be an involution of a loop $F$ of order twelve and let $K$ be its fixed subloop, of size $k$. The permutation $(X,Y)\mapsto(g(X),g(Y))$ on the $121$ ordered pairs of nonidentity elements has
+Let $g$ be an automorphism of a loop $F$ of order twelve with $g^2=\mathrm{id}$ and let $K$ be its fixed subloop, of size $k$. The permutation $(X,Y)\mapsto(g(X),g(Y))$ on the $121$ ordered pairs of nonidentity elements has
 \begin{equation}\label{eq:cycles}
 c=\frac{121+(k-1)^2}{2}
 \end{equation}
-cycles. Put $m=(12-k)/2$, the number of two-cycles on the nonidentity elements. On fixed ordered pairs, \eqref{eq:upperfixed} says that $s|_K$ is a homomorphism. On two-cycles it says that $s+s\circ g$ is a homomorphism on $F$ vanishing on $K$. For each such pair of homomorphisms there are $2^m$ functions $s$. Dividing by the $2^{11}$ possible normalized functions yields the averaged contribution
+cycles. Put $m=(12-k)/2$, the number of two-cycles on the nonidentity elements. On fixed ordered pairs, \eqref{eq:upperfixed} says that $s|_K$ is a homomorphism. On a two-cycle, adding the two equations eliminates $f$ and gives the homomorphism equation for $\chi=s+s\circ g$. This equation also holds on fixed pairs since $\chi$ vanishes on $K$. Moreover, $\chi\circ g=\chi$.
+
+Conversely, prescribe a homomorphism on $K$ for $s|_K$ and a $g$-invariant homomorphism $\chi:F\to C_2$ vanishing on $K$. On each two-cycle of elements, choose $s(X)$ freely and put $s(g(X))=s(X)+\chi(X)$. Invariance makes the two equations on this cycle consistent. This gives $2^m$ choices of $s$, each allowing two choices of the initial value of $f$ on each of the $c$ cycles of pairs. Dividing by the $2^{11}$ possible normalized functions $s$ yields the averaged contribution
 \begin{equation}\label{eq:involution}
 2^{c-11+m}\,|\Hom(K,C_2)|\,
 \bigl|\{\chi\in\Hom(F,C_2):\chi|_K=0,\ \chi\circ g=\chi\}\bigr|.
 \end{equation}
 The invariance condition is automatic in the cases below.
 
-When $a$ is the identity on $J$, the fixed lower translations $t$ are exactly the $h$ homomorphisms. Every normalized lower function $\theta$ is fixed, giving $h2^{25}$ lower fixed pairs. For $t=0$, the homomorphisms $F\to C_2$ killing $B$ number $h$. Those restricting identically to $B$ have the form $(x,v)\mapsto v+\ell(x)$ and occur precisely when $\theta=\delta\ell$. There are $32/h$ such coboundaries, each contributing $h$ further homomorphisms. Summing \eqref{eq:involution} over $\theta$ gives
+\paragraph{The identity on $J$.}
+When $a$ is the identity on $J$, the fixed lower translations $t$ are exactly the $h$ homomorphisms. Every normalized lower function $\theta$ is fixed, giving $h2^{25}$ lower fixed pairs. For $t=0$, we have $g=\mathrm{id}$, so \eqref{eq:involution} reduces to $2^{110}|\Hom(F,C_2)|$. The homomorphisms $F\to C_2$ killing $B$ number $h$. Those restricting identically to $B$ have the form $(x,v)\mapsto v+\ell(x)$ and occur precisely when $\theta=\delta\ell$. There are $32/h$ such coboundaries, each contributing $h$ further homomorphisms. Summing \eqref{eq:involution} over $\theta$ gives
 \[
 2^{110}h\left(2^{25}+\frac{32}{h}\right).
 \]
-For each nonzero homomorphism $t:J\to C_2$, the fixed subloop has size six, so $k=6$, $m=3$, and $c=73$. Its homomorphisms to $C_2$ number one, except when the restriction of $\theta$ to the $C_3$ subgroup is a coboundary, when the number is two. Four of the sixteen normalized restrictions are coboundaries, so $2^{23}$ of the $2^{25}$ functions $\theta$ give the second case. The aggregate contribution from nonzero $t$ is
+
+For each nonzero homomorphism $t:J\to C_2$, the fixed subloop $K$ is the preimage of $\ker t\cong C_3$. It has size six, so $k=6$, $m=3$, and $c=73$. The homomorphisms on $F$ vanishing on $K$ factor through $F/K\cong C_2$, so there are two and both are invariant. Applying the preceding coboundary test to $K$ gives one homomorphism $K\to C_2$ unless $\theta$ restricted to $(\ker t)^2$ is a coboundary, in which case there are two. Four of the sixteen normalized restrictions are coboundaries, so $2^{23}$ of the $2^{25}$ functions $\theta$ give the second case. The aggregate contribution from nonzero $t$ is
 \[
 (h-1)2^{66}(2^{25}+2^{23}).
 \]
 
-Now let $a$ be nonidentity. A fixed lower function forces $t+t\circ a$ to be a homomorphism vanishing at $z$, hence zero. There are four choices of $t$ for each value of $t(z)$. The action on the $25$ ordered nonidentity pairs has one fixed pair $(z,z)$ and twelve two-cycles. The fixed-pair equation is consistent because $t(z^2)=0$. The two-cycle equations are consistent because $t\circ a=t$, so each of these thirteen cycles has two choices for its initial value. Thus each such $t$ admits exactly $2^{13}$ fixed functions $\theta$.
+\paragraph{Nonidentity automorphisms of $J$.}
+If $a$ is nonidentity and $g$ fixes $\theta$, then $g^2$ acts by translation by $t+t\circ a$. By \eqref{eq:lowerfixed}, $t+t\circ a$ must be a homomorphism. It vanishes at $z$, hence is zero. Thus $g^2=\mathrm{id}$ and $t$ is constant on each of the two transpositions of $a$. There are four choices of $t$ for each value of $t(z)$. The action on the $25$ ordered nonidentity pairs has one fixed pair $(z,z)$ and twelve two-cycles. The fixed-pair equation is consistent because $t(z^2)=0$. The two-cycle equations are consistent because $t\circ a=t$, so each of these thirteen cycles has two choices for its initial value. Thus each such $t$ admits exactly $2^{13}$ fixed functions $\theta$.
 
-If $t(z)=0$, then $K$ has size four, $m=4$, and $c=65$. Depending on $\theta(z,z)$, $K$ is $C_2^2$ or $C_4$. The average of $|\Hom(K,C_2)|$ over these two possibilities is three. No nonzero homomorphism $F\to C_2$ vanishes on $K$. Thus the contribution per such $\theta$ in \eqref{eq:involution} is $3\cdot2^{58}$. If $t(z)=1$, then $K=B$ has size two, $m=5$, and $c=61$. There are $h$ homomorphisms on $F$ vanishing on $B$, and two on $K$, giving $h2^{56}$ per such $\theta$. Summing the four choices of $t$ in each case gives, for each nonidentity $a$,
+If $t(z)=0$, then $K$ has size four, $m=4$, and $c=65$. Depending on $\theta(z,z)$, $K$ is $C_2^2$ or $C_4$. The average of $|\Hom(K,C_2)|$ over these two possibilities is three. A homomorphism on $F$ vanishing on $K$ factors through $J$ and vanishes at $z$, so it is zero. Since the bit $\theta(z,z)$ is free, the two cases occur equally often. Thus the mean contribution in \eqref{eq:involution} over the fixed functions $\theta$ is $3\cdot2^{58}$.
+
+If $t(z)=1$, then $K=B$ has size two, $m=5$, and $c=61$. The $h$ homomorphisms on $F$ vanishing on $B$ come from $J$. All are invariant, since $a$ fixes the zero homomorphism and there is at most one other. There are two homomorphisms on $K$, giving $h2^{56}$ per such $\theta$. Summing the four choices of $t$ in each case gives, for each nonidentity $a$,
 \[
 2^{15}\bigl(3\cdot2^{58}+h2^{56}\bigr).
 \]
@@ -282,7 +293,7 @@ $C_3$ & \ensuremath{139} & \ensuremath{2\,318\,640\,494\,101\,035\,419\,767}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The first quotient count agrees with the order-twelve baseline of [DV09, \S9.3, Table 2]. The quotient counts use flag cancellation on the lower loop before applying the extension orbit calculation.
+The first quotient count agrees with the order-twelve baseline of [DV09, \S9.3, Table 2]. The middle column counts the lower extensions alone, with the same signed sum over marks as in the last column.
 
 The one-extension calculations and the successive-extension counts give the following marked-flag counts. A string such as $12$ denotes the dimension sequence $(1,2)$.
 \begin{center}
@@ -304,12 +315,13 @@ $123$ & \ensuremath{13} & \ensuremath{1}\\
 Applying \eqref{eq:R} gives
 \begin{align*}
 R_1^0&=\ensuremath{3\,403\,607\,706\,035\,071\,753\,554\,129\,209\,673\,240\,805\,381},&
-R_2^0&=\ensuremath{641\,384\,579\,065},& R_3^0&=4,\\
-R_1^1&=\ensuremath{39\,801},& R_2^1&=1,& R_3^1&=1.
+R_1^1&=\ensuremath{39\,801},\\
+R_2^0&=\ensuremath{641\,384\,579\,065},& R_2^1&=1,\\
+R_3^0&=4,& R_3^1&=1.
 \end{align*}
 Together with $P=2,318,640,494,101,035,419,767$, formula \eqref{eq:total} yields the total in Theorem~\ref{thm:main}.
 
-For the exact full-center subcounts, let $U^e$ count a marked central $C_4$, let $T^e$ count a marked central $C_4$ inside a marked central $C_4\times C_2$, and let $Y^e$ count a marked central $C_8$. These terms use \eqref{eq:coker} with the indicated non-elementary kernels. Their values are
+It remains to distinguish the cyclic $2$-primary centers. Each of $C_2$, $C_4$ and $C_8$ has just one element of order two, so all three give $\dim V(L)=1$. Keeping the same convention for $e$, let $U^e$ count a marked central $C_4$, let $T^e$ count a marked central $C_4$ inside a marked central $C_4\times C_2$, and let $Y^e$ count a marked central $C_8$. These terms use \eqref{eq:coker} with the indicated non-elementary kernels, including a factor $C_3$ when $e=1$. Their values are
 \begin{center}
 \begin{tabular}{crrr}
 \toprule
@@ -320,12 +332,14 @@ $1$ & \ensuremath{2} & \ensuremath{1} & \ensuremath{1}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The $2$-primary part of a center in a loop of order $24$ has order at most eight. If it is $C_4\times C_2$, the marked larger subgroup in $T^e$ is forced. Its automorphism group is transitive on cyclic order-four subgroups: for any generator $(u,v)$ of one, the images $(u,v)$ and $(0,1)$ of the standard generators generate $C_4\times C_2$. Thus $A^e=U^e-T^e$ counts exactly those loops whose $2$-primary center is cyclic of order at least four, subject to the condition $e$ on the $3$-part. Also, $Y^e$ counts those with $2$-primary center $C_8$.
+The $2$-primary part of the center has order at most eight. If it contains a cyclic subgroup of order four, it is $C_4$, $C_8$ or $C_4\times C_2$. In the last case the larger mark in $T^e$ is forced, so each orbit of marked $C_4$ subgroups contributes equally to $U^e$ and $T^e$. To use a standard mark in this calculation, observe that $\Aut(C_4\times C_2)$ acts transitively on cyclic order-four subgroups. For any generator $(u,v)$ of one, $u$ is odd, so $(u,v)$ and $(0,1)$ generate $C_4\times C_2$ and can serve as the images of the standard generators.
+
+In each of $C_4$ and $C_8$ the subgroup of order four is unique. Thus $A^e=U^e-T^e$ counts exactly those loops whose $2$-primary center is cyclic of order at least four, subject to the condition $e$ on the $3$-part. Also, $Y^e$ counts those with $2$-primary center $C_8$.
 
 It follows that the exact center counts are
 \begin{align*}
-\#\{Z(L)\cong C_2\}&=R_1^0-R_1^1-A^0+A^1
-=\ensuremath{3\,403\,607\,706\,035\,071\,753\,554\,129\,208\,298\,847\,823\,007},\\
+\#\{Z(L)\cong C_2\}&=R_1^0-R_1^1-A^0+A^1\\
+&=\ensuremath{3\,403\,607\,706\,035\,071\,753\,554\,129\,208\,298\,847\,823\,007},\\
 \#\{Z(L)\cong C_4\}&=A^0-A^1-Y^0+Y^1
 =\ensuremath{1\,374\,392\,942\,559},\\
 \#\{Z(L)\cong C_6\}&=R_1^1-A^1=39800,\\
@@ -338,11 +352,12 @@ P+(R_2^0-R_2^1)+(R_3^0-R_3^1)
 \]
 This is the reported Table 2 sum. The $2$-primary part of the center has order dividing eight. If it is not cyclic, its subgroup of elements killed by two has order at least four, so it lies in one of the $|Z_2|=4$ or $|Z_2|=8$ strata. If the center has a nontrivial $3$-part, it lies in the $|Z_3|=3$ stratum. For loops whose center has order at least three, the only remaining full-center cases are therefore $C_4$ and $C_8$. Adding their counts gives $2,318,640,496,116,812,941,407$ loops with full center of order at least three.
 
-All calculations use permutations of quotient sets of size at most eight, normalized functions on the stated finite quotient loops, cycle decomposition, and exact row reduction over $\F_2$, $\F_3$, or $\Z/p^s\Z$. No floating-point calculation or random sampling is used. The code's divisibility assertions check each orbit average where it is formed, and its output gives the signed inclusion-exclusion sums.
+The exhaustive permutation searches for automorphisms use tables of order at most eight. On the intermediate quotients of orders twelve and eight we use the induced permutations $g$ described above. The remaining calculations use normalized functions, cycle decomposition, and exact row reduction over $\F_2$, $\F_3$, or $\Z/p^s\Z$. No floating-point calculation or random sampling is used. The code's divisibility assertions check each orbit average where it is formed, and its output gives the signed inclusion-exclusion sums.
 
 \section*{Acknowledgment}
 Mira guided this work. OpenAI's GPT-6 models in Codex developed the
 mathematical arguments and the accompanying code. GPT-6 Luna drafted the paper.
+GPT-6.3 Astra reviewed and revised the exposition.
 
 \begin{thebibliography}{9}
 \small
