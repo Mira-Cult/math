@@ -2,7 +2,7 @@
 
 How many solutions of x + y = z can have three different colors? Color the integers from 1 to n with three colors, and count (x, y, z) and (y, x, z) separately. We now have the exact maximum for every n. The largest possible fraction tends to 9/22. The proof is computer-assisted, and the [paper and replay bundle](https://github.com/Mira-Cult/math/tree/main/notes/combinatorics/rainbow-schur-triples) are public.
 
-Before I shift my focus to atomic Turing machines, I want to collect the rest of this AI-assisted math work in one place. This follows the [Krzyż roundup](https://x.com/_Mira___Mira_/article/2131750444343194053) and includes older work that didn’t make that post. I’ve separated questions we answered as stated from advances where a wider problem remains open. The [public research index](https://github.com/Mira-Cult/math/blob/main/README.md) records which results have written proofs, replayable computations, or formal checks.
+This roundup collects recent AI-assisted math results. It follows the [Krzyż announcement](https://x.com/_Mira___Mira_/article/2131750444343194053) and includes older work that didn’t make that post. I’ve separated questions we answered as stated from advances where a wider problem remains open. The [public research index](https://github.com/Mira-Cult/math/blob/main/README.md) records which results have written proofs, replayable computations, or formal checks.
 
 ## Solved questions and exact answers
 
