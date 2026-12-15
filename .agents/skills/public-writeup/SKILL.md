@@ -1,6 +1,6 @@
 ---
 name: public-writeup
-description: Turn mathematical research into coherent public Markdown writeups and research workspaces, with precise results, complete proof dependencies, meaningful open problems, references, stable claim identifiers, and checked rendering. Use for an assigned public-publication or mirroring pass in Mira-Cult/math, not for intermediate math-wip research, a formal journal-paper workflow, or a verbatim internal archive.
+description: Turn mathematical research into coherent public Markdown writeups and research workspaces, with precise results, complete proof dependencies, meaningful open problems, references, stable claim identifiers, reader-facing announcements, and checked rendering. Use for an assigned public-publication or mirroring pass in Mira-Cult/math, not for intermediate math-wip research, a formal journal-paper workflow, or a verbatim internal archive.
 ---
 
 # Public research writeups
@@ -202,6 +202,82 @@ the programme. Separate subproblems when their answers differ. “Contribute a
 reference,” “review our work” and routine maintenance are contribution routes,
 not mathematical open problems. Put reference invitations beside the public
 bibliography or in brief contribution guidance.
+
+## Write the announcement
+
+An announcement is the reader-facing list of results, not a second proof
+catalogue or a diary of how the release was assembled. Start with at most a
+short orientation paragraph. Leave private projects, future plans, agent roles,
+and release logistics out of the public copy.
+
+### Title and result count
+
+Choose **one to three highlights** that absolutely belong in the title: the
+strongest, clearest results supported by the release. Name them concretely,
+then use the form **“[highlights], and N other math results”** for a roundup.
+Count distinct results from the reconciled release inventory, then subtract
+the highlighted results. Two separately stated theorems in one bullet can
+count as two; a proof, PDF, replay, Lean formalization, or new proof of the
+same listed theorem is evidence, not another result. Recount after editorial
+changes. If there are no other results, omit the suffix.
+
+List the highlights as ordinary entries in the appropriate sections. They can
+lead those sections, but do not repeat them in a separate headline essay or
+upgrade a limited theorem to an unrestricted one for the title.
+
+### Use the same sections across roundups
+
+Use these headings in this order; omit a section when empty.
+
+1. **Solved questions and exact answers.** Fully supported answers to the
+   questions as stated, exact thresholds, algorithms with their proved bounds,
+   and sharp results for the explicitly named model.
+2. **Scoped advances and proof drafts.** Restricted theorems advancing a wider
+   question, conditional claims, finite computations, and incomplete proofs as
+   applicable. State precisely what is proved, the material assumption or gap,
+   and what remains open. Do not demote a complete result just because it is
+   presented as a Markdown writeup rather than a PDF.
+3. **Small machines.** Abstract machine tables, recurrence, termination and
+   independence results. State the input model and what is actually checked.
+   Do not mix in unrelated device projects or future development plans.
+
+Within each section, put the most important and most complete results first.
+Lead with fully supported answers and strong, reviewable evidence rather than
+sorting by date, paper count, research lane, or how recently files were added.
+When importance and completeness diverge, retain the right scope and put the
+strongest release-ready result first. Group related entries where that helps
+readers. Do not add a catch-all based on which batch an entry came from or
+whether it once lacked public links.
+
+Use a short bold result name, then one or two sentences stating what changed
+with the relevant hypotheses, quantitative bound and evidence. Credit prior
+attainment or an earlier theorem where it changes what is new. Distinguish
+a completed proof from a proof draft, a computer-assisted proof from sampled
+tests, and a Lean theorem from an informal proof or a replay.
+
+### Links and final review
+
+- Give every entry its own **reader-facing public GitHub page**. Also give the
+  **matching paper link** when a paper exists, plus a separate proof or replay
+  link when useful. Do not link raw TeX in the announcement; preserve it in
+  the repository. Prefer a direct result page over a merge PR, a generic
+  directory index or a private research link.
+- If an entry has no public page, stage and publish an authorized standalone
+  writeup with its proof or clearly scoped evidence before announcing it.
+  A good Markdown research note is sufficient; do not create empty stubs or
+  invent a PDF. If an exact public source is not cleared, leave the item out
+  of the announcement until it is. An older version can be labeled historical
+  but cannot substantiate a new bound.
+- At the final head, reconcile counts and verify links as a signed-out reader.
+  Check that the landing page, PDF and public evidence support the stated
+  version, exact claim and byline. Treat a 404, a draft-only link or a redirect
+  to a different version as a release blocker for that entry, not as evidence
+  of a failed submission. Copy canonical links from the actual public pages.
+- Check the intended medium as well as GitHub: a long-form post can keep the
+  full list in one article. Check the preview for list breaks, links, math
+  and title clipping; do not assume Markdown paste preserves links. Preparing
+  an announcement, opening a PR, and posting externally are separate actions;
+  do not post publicly without authorization for that action.
 
 ## Claim IDs and provenance
 
