@@ -1,6 +1,6 @@
 # Rainbow Schur and a math research roundup
 
-The headline is the [exact ordered rainbow Schur maximum for every n](../../combinatorics/rainbow-schur-triples/README.md), with limiting fraction 9/22. Its paper and verification bundle were published previously. The [announcement](ANNOUNCEMENT.md) distinguishes solved questions, scoped advances, older public work, and machine constructions.
+The [announcement](ANNOUNCEMENT.md) lists solved questions, scoped advances, earlier public work, and abstract machine constructions. It begins with the previously published [exact ordered rainbow Schur maximum](../../combinatorics/rainbow-schur-triples/README.md). This release includes fifteen companion papers and ten additional proof writeups.
 
 ## Papers
 
@@ -33,4 +33,19 @@ Each TeX source is standalone and can be compiled with two passes of `pdflatex -
 - **Other Python controls** run with Python 3.12; the oval extension control also requires SymPy. Run the three finite-field trace controls separately. The Paige checker defaults to q=2,3,4,5 and can emit the equations with `--emit 2`. The finite-field, StraTT, and Bol examples are paper controls, not formal verification.
 - **JavaScript controls** use Node.js 24. Run each included `finite-controls.js` with `node`; for zero-free permanents run `node check.js` beside `compile.js`.
 
-Links to older work lead to its existing public pages. Selected work-in-progress advances summarized in the announcement do not all have a standalone paper here.
+Links to earlier work lead to its existing public pages.
+
+## Additional proof writeups
+
+These are standalone Markdown research notes with written proofs, not additional PDF papers or Lean formalizations. Each page states its scope and links to the underlying arguments.
+
+- [Deterministic delta-matroid intersection](writeups/delta-matroid-intersection/README.md)
+- [Online dot-product kernel complexity](writeups/online-dot-product-kernels/README.md)
+- [When Horn proof sketches become hard to complete](writeups/horn-proof-sketches/README.md)
+- [Permanent approximation under a spectral promise](writeups/fractional-spectral-permanent/README.md)
+- [An alternative method for permanents with small cut rank](writeups/cut-rank-permanent/README.md)
+- [Illuminating real prismatoids](writeups/real-prismatoid-illumination/README.md)
+- [Optimizing a shape through a polygonal passage](writeups/polygonal-passage-optimization/README.md)
+- [Exact dimension despite self-affine overlaps](writeups/self-affine-exact-overlaps/README.md)
+- [Finite identity bases for loops](writeups/finite-loop-identity-bases/README.md)
+- [Independence of premise in constructive set theory](writeups/czf-independence-of-premise/README.md)
