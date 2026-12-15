@@ -19,6 +19,8 @@ CC BY 4.0 for original writing and figures, with third-party notices retained.
 
 ## Prime arrays and lattice reductions
 
+- **[Prescribed prime gaps: coverings and signed estimates](notes/number-theory/prescribed-prime-gaps/README.md):** subexponential endpoint-safe covers and a uniform primorial gap prefix; cofactor/cutoff transfer, arbitrary-modulus root counts, rough-endpoint localization and a precise absolute-marking obstruction; exact Erdős equivalences and certified witnesses through 180. Complete conventional proofs and scoped nonauthor model reviews. Signed endpoint cancellation remains open; no prime-gap resolution or priority claim.
+
 | Result | Exact scope | Sources and verification |
 | --- | --- | --- |
 | **Sude's First Theorem** | For every positive odd n, exactly the first n² odd primes can be arranged, each once, in an n × n square with prime sums in every row, column and both main diagonals. | [Paper (PDF)](notes/sudes-first-conjecture/paper/sude-prime-sum-squares.pdf), [paper source](notes/sudes-first-conjecture/paper/README.md), [research writeup](notes/sudes-first-conjecture/research-writeup.md), [resolution and proof](notes/sudes-first-conjecture/resolution.md), [complete public replay packet](notes/sudes-first-conjecture/packet/README.md), and [internal nonauthor review](notes/sudes-first-conjecture/proof-source/problems/prime-line-sums/reviews/sude-all-odd-independent-review.md). A conventional computer-assisted theorem with explicit analytic imports and independently reproduced exact checks; no end-to-end formalization or external referee acceptance claimed. |
