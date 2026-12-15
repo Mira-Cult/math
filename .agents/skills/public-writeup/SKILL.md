@@ -241,8 +241,13 @@ Use these headings in this order; omit a section when empty.
    independence results. State the input model and what is actually checked.
    Do not mix in unrelated device projects or future development plans.
 
-Group related entries together within a section. Do not add a catch-all based
-on which batch an entry came from or whether it once lacked public links.
+Within each section, put the most important and most complete results first.
+Lead with fully supported answers and strong, reviewable evidence rather than
+sorting by date, paper count, research lane, or how recently files were added.
+When importance and completeness diverge, retain the right scope and put the
+strongest release-ready result first. Group related entries where that helps
+readers. Do not add a catch-all based on which batch an entry came from or
+whether it once lacked public links.
 
 Use a short bold result name, then one or two sentences stating what changed
 with the relevant hypotheses, quantitative bound and evidence. Credit prior
