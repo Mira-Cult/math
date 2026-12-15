@@ -1,0 +1,2543 @@
+/-! Vertical slice for signed `Open` (`EmitComp.Head.openPack`) in the optional
+`Z2LexicalClosedBookRuntime`.
+
+Reuses:
+- `Z2LexicalScope.open_exact`, `opened_guard`, `caller_retained`, `payload_relocated`
+- `Z2LexicalTypedUnpackPorts.interface_view`
+- `Z2LexicalLiveViewSeparation.exact_view_comparison` (with `f := normFm 0`)
+- `Z2LexicalClosedBookWidePaid.wide_open_paid` (`Z2LexicalCanonicalPaidGeometry.canonicalOpen`)
+
+Proves:
+1. `interfaceCompat_view_iff`: bidirectional transport & separation of `interfaceCompat`
+   under the actual `viewAt s b` renaming via `Z2LexicalLiveViewSeparation.exact_view_comparison`
+   with `f := normFm 0` (preserving formula structure and exact pre-copy nominal separation,
+   without `stripTags`).
+2. `old_after_open`: live-name bound preservation across `copyView` — every pre-copy
+   name `Old s x` maps under `(viewAt s b).name` to a strictly bounded name `Old g.opened`.
+3. `lookupMeta_moved_retained` and `lookupMeta_moved_relocated`: exact validity of
+   retained and copied `ClosureMeta` serials under `copyView`.
+4. `book_open_paid`: unified Book-level `Open` theorem deriving the exact kernel step,
+   `scopeGuard`, unchanged caller + caller metadata, relocated payload + renamed interface
+   + bidirectional `interfaceCompat` transport + live-name bound + copied payload metadata,
+   and strict BM4 `unpack` payment certificate.
+5. `captured_comp_open_paid`: instantiation on the real accepted captured-comprehension
+   Book for `∀ m. ∃ X. ∀ n. (n ∈ X ↔ n = m)` at its emitted `openPack` row (`pc = 98`). -/
+
+namespace Z2LexicalClosedBookOpenPaid
+
+open Z2Source
+open Z2LexicalProofKernel
+open Z2LexicalScope
+open Z2LexicalTypedUnpackPorts
+open Z2LexicalLiveViewSeparation
+open Z2LexicalBM4Shadow
+open Z2LexicalBM4UnpackTransport
+open Z2LexicalClosedBookRuntime
+open Z2LexicalClosedBookBM4
+open Z2LexicalClosedBookWidePaid
+open Z2LexicalClosedBookEntry (closedDepth ofChecked)
+
+/-! ### 1. Exact bidirectional `interfaceCompat` transport and live-name bound -/
+
+/-- Exact bidirectional separation of `normInterface` under `viewAt s b`,
+directly instantiating `Z2LexicalLiveViewSeparation.exact_view_comparison` with `f := normFm 0`. -/
+theorem normInterface_view_iff (s : State) (b : Nat) (a t : Interface)
+    (ha : ∀ x ∈ a.names, Old s x) (ht : ∀ x ∈ t.names, Old s x) :
+    normInterface ((viewAt s b).tag a) = normInterface ((viewAt s b).tag t) ↔
+      normInterface a = normInterface t :=
+  exact_view_comparison (f := normFm 0) s b a t ha ht
+
+/-- Exact bidirectional transport and nominal separation of `interfaceCompat` under
+the actual copy view `viewAt s b`, reusing `Z2LexicalLiveViewSeparation.viewAt_name_inj`.
+Preserves formula structure and every read live `Name` without erasing read names or using `stripTags`. -/
+theorem interfaceCompat_view_iff (s : State) (b : Nat) (a t : Interface)
+    (ha : ∀ x ∈ a.names, Old s x) (ht : ∀ x ∈ t.names, Old s x) :
+    interfaceCompat ((viewAt s b).tag a) ((viewAt s b).tag t) = true ↔
+      interfaceCompat a t = true := by
+  simp only [interfaceCompat, beq_iff_eq, resolveInterface_view]
+  constructor
+  · intro h
+    exact ResolvedFm.mapNames_inj
+      (fun x y hx hy heq => viewAt_name_inj hx hy heq)
+      (fun x hx => ha x (resolveFm_mentions_mem hx))
+      (fun x hx => ht x (resolveFm_mentions_mem hx))
+      h
+  · intro h
+    rw [h]
+
+/-- Every renamed target `(i, j) ∈ (viewAt s b).renamedNames` satisfies
+`j < s.nextSerial + s.cursor`. -/
+theorem target_lt_nextSerial_after {s : State} {b i j : Nat}
+    (hb : s.cursor ≤ s.directory.length)
+    (h : (i, j) ∈ (viewAt s b).renamedNames) :
+    j < s.nextSerial + s.cursor := by
+  change (i, j) ∈ List.filterMap _ (((s.directory.take s.cursor).drop b).zipIdx b) at h
+  obtain ⟨⟨e, l⟩, hl, hm⟩ := List.mem_filterMap.mp h
+  obtain ⟨k, hk⟩ := List.mem_iff_getElem?.mp hl
+  rw [List.getElem?_zipIdx] at hk
+  cases he : ((s.directory.take s.cursor).drop b)[k]? with
+  | none => simp [he] at hk
+  | some e' =>
+    have hlt : k < ((s.directory.take s.cursor).drop b).length :=
+      (List.getElem?_eq_some_iff.mp he).1
+    have hlen : ((s.directory.take s.cursor).drop b).length = s.cursor - b := by
+      simp [Nat.min_eq_left hb]
+    have hpair : (e', b + k) = (e, l) := by simpa [he] using hk
+    cases hpair
+    cases hv : e.value <;> simp [hv] at hm
+    case marker nm rec =>
+      cases nm <;> simp at hm
+      case owned ii =>
+        obtain ⟨rfl, rfl⟩ := hm
+        omega
+
+/-- Live-name bound preservation across `Open`: every pre-copy name `Old s x`
+is mapped by `g.view.name` to a live bounded name `Old g.opened (g.view.name x)`. -/
+theorem old_after_open {s : State} {tok caller : Ref} (g : OpenGuard s tok caller)
+    {x : Name} (hx : Old s x) : Old g.opened (g.view.name x) := by
+  cases x with
+  | empty => trivial
+  | driver => trivial
+  | owned i =>
+    change i < s.nextSerial at hx
+    simp only [View.name, OpenGuard.view]
+    cases hf : (viewAt s g.marker.pos).renamedNames.find? (fun p => p.1 == i) with
+    | none =>
+      change i < s.nextSerial + s.cursor
+      omega
+    | some p =>
+      have hmem : p ∈ (viewAt s g.marker.pos).renamedNames := List.mem_of_find?_eq_some hf
+      have hlt := target_lt_nextSerial_after g.bounded hmem
+      simpa [OpenGuard.opened, OpenGuard.view, copyView, viewAt, Old] using hlt
+
+/-- Live-name bound preservation for unchanged pre-copy names (e.g. retained caller). -/
+theorem old_retained_after_open {s : State} {tok caller : Ref} (g : OpenGuard s tok caller)
+    {x : Name} (hx : Old s x) : Old g.opened x := by
+  cases x with
+  | empty => trivial
+  | driver => trivial
+  | owned i =>
+    change i < s.nextSerial at hx
+    change i < s.nextSerial + s.cursor
+    omega
+
+/-! ### 2. Exact `ClosureMeta` preservation and relocation under `copyView` -/
+
+/-- The copied metadata list produced by `stepRow` at `.openPack`. -/
+def movedMetasOf (s : RTState) (w : View) : List ClosureMeta :=
+  ((s.kernel.directory.take s.kernel.cursor).drop w.base).zipIdx w.base
+    |>.filterMap fun (e, i) =>
+      (lookupMeta s.metas e.serial).map fun m => { m with serial := w.serialBase + i }
+
+private theorem find?_append_right_of_none {α : Type} (p : α → Bool) {xs ys : List α}
+    (h : xs.find? p = none) : (xs ++ ys).find? p = ys.find? p := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [List.find?] at h
+    cases hpx : p x with
+    | true => simp [hpx] at h
+    | false =>
+      simp only [hpx] at h
+      simp [List.cons_append, hpx, ih h]
+
+private theorem find?_filterMap_none {α β : Type} (f : α → Option β) (p : β → Bool)
+    (xs : List α) (h : ∀ a ∈ xs, ∀ b, f a = some b → p b = false) :
+    (xs.filterMap f).find? p = none := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [List.filterMap]
+    cases hx : f x with
+    | none => exact ih (fun a ha => h a (List.mem_cons_of_mem _ ha))
+    | some b =>
+      have hpb : p b = false := h x List.mem_cons_self b hx
+      simp [List.find?, hpb, ih (fun a ha => h a (List.mem_cons_of_mem _ ha))]
+
+/-- Every retained reference with serial `< s.kernel.nextSerial` (in particular, the
+unchanged `caller`) keeps its exact `ClosureMeta` unchanged after `Open`. -/
+theorem lookupMeta_moved_retained (s : RTState) (b : Nat) {serial : Nat}
+    (hlow : serial < s.kernel.nextSerial) :
+    lookupMeta (movedMetasOf s (viewAt s.kernel b) ++ s.metas) serial =
+      lookupMeta s.metas serial := by
+  unfold lookupMeta
+  apply find?_append_right_of_none
+  unfold movedMetasOf
+  apply find?_filterMap_none
+  intro ⟨e, i⟩ _ m' hm'
+  cases hlm : lookupMeta s.metas e.serial with
+  | none => simp [hlm] at hm'
+  | some m =>
+    simp only [hlm, Option.map_some, Option.some.injEq] at hm'
+    subst hm'
+    have hne : s.kernel.nextSerial + i ≠ serial := by omega
+    exact beq_false_of_ne hne
+
+private theorem mem_zipIdx_drop_take {α : Type} {xs : List α} {cursor b pos : Nat} {e : α}
+    (hb : cursor ≤ xs.length) (hlo : b ≤ pos) (hhi : pos < cursor) (hget : xs[pos]? = some e) :
+    (e, pos) ∈ ((xs.take cursor).drop b).zipIdx b := by
+  have hlen : ((xs.take cursor).drop b).length = cursor - b := by
+    simp [Nat.min_eq_left hb]
+  have hidx : pos - b < ((xs.take cursor).drop b).length := by omega
+  have hget' : ((xs.take cursor).drop b)[pos - b]? = some e := by
+    rw [List.getElem?_drop, List.getElem?_take]
+    have h1 : b + (pos - b) = pos := by omega
+    rw [h1, if_pos hhi]
+    exact hget
+  rw [List.mem_iff_getElem]
+  refine ⟨pos - b, by simp [hlen]; omega, ?_⟩
+  rw [List.getElem_zipIdx]
+  have h2 : b + (pos - b) = pos := by omega
+  have he : ((xs.take cursor).drop b)[pos - b] = e :=
+    Option.some.inj ((List.getElem?_eq_getElem hidx).symm.trans hget')
+  simp [he, h2]
+
+private theorem zipIdx_unique_snd {α : Type} (xs : List α) (base : Nat) :
+    ∀ {p1 p2 : α × Nat}, p1 ∈ xs.zipIdx base → p2 ∈ xs.zipIdx base → p1.2 = p2.2 → p1 = p2 := by
+  induction xs generalizing base with
+  | nil => intro _ _ h; cases h
+  | cons x xs ih =>
+    intro p1 p2 h1 h2 heq
+    simp only [List.zipIdx, List.mem_cons] at h1 h2
+    have hge : ∀ {p : α × Nat}, p ∈ xs.zipIdx (base + 1) → base + 1 ≤ p.2 := by
+      intro p hp
+      obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hp
+      rw [List.getElem_zipIdx]; omega
+    rcases h1 with rfl | h1' <;> rcases h2 with rfl | h2'
+    · rfl
+    · have := hge h2'; dsimp only at heq; omega
+    · have := hge h1'; dsimp only at heq; omega
+    · exact ih (base + 1) h1' h2' heq
+
+private theorem find?_filterMap_unique {α β : Type} (f : α → Option β) (p : β → Bool)
+    (xs : List α) {a : α} {b : β} (ha : a ∈ xs) (hfa : f a = some b) (hpb : p b = true)
+    (huniq : ∀ a' ∈ xs, ∀ b', f a' = some b' → p b' = true → b' = b) :
+    (xs.filterMap f).find? p = some b := by
+  induction xs with
+  | nil => cases ha
+  | cons x xs ih =>
+    simp only [List.filterMap]
+    cases hx : f x with
+    | none =>
+      rcases List.mem_cons.mp ha with rfl | ha'
+      · rw [hx] at hfa; cases hfa
+      · exact ih ha' (fun a' ha'' => huniq a' (List.mem_cons_of_mem _ ha''))
+    | some bx =>
+      simp only [List.find?]
+      cases hpbx : p bx with
+      | true =>
+        have := huniq x List.mem_cons_self bx hx hpbx
+        simp [this]
+      | false =>
+        rcases List.mem_cons.mp ha with rfl | ha'
+        · rw [hx] at hfa; obtain rfl := Option.some.inj hfa
+          rw [hpb] at hpbx; cases hpbx
+        · exact ih ha' (fun a' ha'' => huniq a' (List.mem_cons_of_mem _ ha''))
+
+/-- Every relocated closure `r` in `[b, s.kernel.cursor)` receives a valid copied
+`ClosureMeta` at its new serial `(viewAt s.kernel b).serialBase + r.pos` with the
+exact same `bodyLayout`. -/
+theorem lookupMeta_moved_relocated (s : RTState) (b : Nat) {r : Ref} {e : Entry} {m : ClosureMeta}
+    (hb : s.kernel.cursor ≤ s.kernel.directory.length)
+    (hlo : b ≤ r.pos)
+    (hread : Z2LexicalProofKernel.read s.kernel r = .ok e)
+    (hmeta : lookupMeta s.metas e.serial = some m) :
+    let w := viewAt s.kernel b
+    lookupMeta (movedMetasOf s w ++ s.metas) (w.ref r).serial =
+      some { m with serial := (w.ref r).serial } := by
+  obtain ⟨hhi, hget, _⟩ := fetch_iff.mp hread
+  let w := viewAt s.kernel b
+  have href_ser : (w.ref r).serial = w.serialBase + r.pos := by
+    simp [w, View.ref, viewAt, hlo, hhi]
+  have hmem : (e, r.pos) ∈ ((s.kernel.directory.take s.kernel.cursor).drop b).zipIdx b :=
+    mem_zipIdx_drop_take hb hlo hhi hget
+  have hfound : (movedMetasOf s w).find? (·.serial == w.serialBase + r.pos) =
+      some { m with serial := w.serialBase + r.pos } := by
+    unfold movedMetasOf
+    apply find?_filterMap_unique _ _ _ hmem (by simp [hmeta]) (by simp)
+    intro ⟨e', i'⟩ hmem' m' hm' hbeq
+    cases hlm : lookupMeta s.metas e'.serial with
+    | none => simp [hlm] at hm'
+    | some m0 =>
+      simp only [hlm, Option.map_some, Option.some.injEq] at hm'
+      subst hm'
+      simp only [beq_iff_eq] at hbeq
+      have hi_eq : i' = r.pos := by omega
+      have hpair := zipIdx_unique_snd _ b hmem' hmem hi_eq
+      obtain ⟨rfl, rfl⟩ := Prod.mk.inj hpair
+      rw [hmeta] at hlm
+      obtain rfl := Option.some.inj hlm
+      rfl
+  dsimp only [w]
+  unfold lookupMeta
+  rw [href_ser, List.find?_append, hfound]
+  rfl
+
+/-- All metadata serials in `movedMetasOf s w ++ s.metas` stay strictly below the
+new `nextSerial = s.kernel.nextSerial + s.kernel.cursor`. -/
+theorem metas_bounded_after_open {s : RTState} {tok caller : Ref}
+    (g : OpenGuard s.kernel tok caller)
+    (hbound : ∀ m ∈ s.metas, m.serial < s.kernel.nextSerial) :
+    ∀ m ∈ movedMetasOf s g.view ++ s.metas, m.serial < g.opened.nextSerial := by
+  intro m hm
+  rcases List.mem_append.mp hm with hnew | hold
+  · unfold movedMetasOf at hnew
+    obtain ⟨⟨e, i⟩, hmem, hmap⟩ := List.mem_filterMap.mp hnew
+    cases hlm : lookupMeta s.metas e.serial with
+    | none => simp [hlm] at hmap
+    | some m0 =>
+      simp only [hlm, Option.map_some, Option.some.injEq] at hmap
+      subst hmap
+      obtain ⟨k, hk, hpair⟩ := List.mem_iff_getElem.mp hmem
+      rw [List.getElem_zipIdx] at hpair
+      have hi_eq : g.view.base + k = i := congrArg Prod.snd hpair
+      have hlen : ((s.kernel.directory.take s.kernel.cursor).drop g.view.base).length =
+          s.kernel.cursor - g.view.base := by
+        simp [Nat.min_eq_left g.bounded]
+      have hk' : k < s.kernel.cursor - g.view.base := by simpa [hlen] using hk
+      have hbc : g.view.base < s.kernel.cursor :=
+        Nat.lt_trans g.markOlder (fetch_iff.mp g.tokenRead).1
+      change g.view.serialBase + i < s.kernel.nextSerial + s.kernel.cursor
+      simp only [OpenGuard.view, viewAt] at hk' hi_eq hbc ⊢
+      omega
+  · have := hbound m hold
+    change m.serial < s.kernel.nextSerial + s.kernel.cursor
+    omega
+
+end Z2LexicalClosedBookOpenPaid
+
+
+/-! Vertical slice for indexed `Batch` (`EmitInd.Head.batch` + `EmitInd.Head.deliver`)
+in the optional `Z2LexicalClosedBookRuntime`, covering both `count = 0` and `count = n + 1`.
+
+Reuses:
+- `Z2LexicalScope.batch_scope`, `batch_stock`, `read_after_reserve`
+- `Z2LexicalClosedBookWidePaid.wide_batch_zero_paid`, `wide_batch_pos_paid`
+
+Proves:
+1. `batch_read_old`, `batch_activeEnv`: preservation of all pre-existing readable refs
+   and live `Env` across `reserveBatch`.
+2. `batch_head_readable` and `batch_telescope`: exact ordered closure telescope for
+   arbitrary `count : Nat` (0 and `n + 1`), including serials, positions, authors,
+   captures (`.num (count - 1 - j) :: .ref prev_j :: oldCaps`), and `ClosureMeta` validity.
+3. `book_batch_paid`: unified vertical-slice theorem from `PreBatchInv rows s snap`
+   deriving the exact Book `Batch` step, `scopeGuard`, `batch_stock`, full ordered
+   telescope & metadata, the immediate `Deliver` call (`invoke headRef [.ref baseRef]`),
+   and a genuine strict BM4 `runBatch` payment certificate at both `0` and `n + 1`.
+4. `subsetInd_batch_zero_and_pos_paid`: instantiation on the actual emitted `EmitInd.emit`
+   rows for both `count = 0` and `count = 2`. -/
+
+namespace Z2LexicalClosedBookBatchPaid
+
+open Z2Source
+open Z2LexicalProofKernel
+open Z2LexicalScope
+open Z2LexicalBM4Shadow
+open Z2LexicalBM4ReserveTransport
+open Z2LexicalCanonicalPaidGeometry
+open Z2LexicalClosedBookRuntime
+open Z2LexicalClosedBookBM4
+open Z2LexicalClosedBookWidePaid
+
+/-! ### 1. Directory, readability, and `activeEnv` preservation across `reserveBatch` -/
+
+theorem read_after_set_cursor_full {s : State} {r : Ref} {e : Entry}
+    (hc : s.cursor ≤ s.directory.length)
+    (hr : Z2LexicalProofKernel.read s r = .ok e) :
+    Z2LexicalProofKernel.read { s with cursor := s.directory.length } r = .ok e := by
+  obtain ⟨hlt, hget, hser⟩ := fetch_iff.mp hr
+  exact fetch_iff.mpr ⟨Nat.lt_of_lt_of_le hlt hc, hget, hser⟩
+
+theorem batch_read_old (body : BlockId) (ar : Nat) (cap : Env) (o : Site)
+    (count : Nat) (s : State) (prev : Ref)
+    (hc : s.cursor ≤ s.directory.length)
+    {r : Ref} {e : Entry} (hr : Z2LexicalProofKernel.read s r = .ok e) :
+    Z2LexicalProofKernel.read (reserveBatch body ar cap o count s prev).1 r = .ok e := by
+  induction count generalizing s prev with
+  | zero => exact read_after_set_cursor_full hc hr
+  | succ n ih =>
+    let q := Record.closure ⟨body, ar, .num n :: .ref prev :: cap, none⟩
+    let st := reserve s (o ++ [n]) q
+    have hc' : st.1.cursor ≤ st.1.directory.length := by
+      simp [st, reserve]
+    have hr' : Z2LexicalProofKernel.read st.1 r = .ok e :=
+      read_after_reserve hc hr
+    exact ih st.1 st.2 hc' hr'
+
+theorem knownName_after_set_cursor_full {s : State} {nm : Name}
+    (hk : knownName s nm = true) :
+    knownName { s with cursor := s.directory.length } nm = true := by
+  cases nm with
+  | empty | driver => rfl
+  | owned i =>
+    simp only [knownName, List.any_eq_true] at hk ⊢
+    obtain ⟨e, he, htest⟩ := hk
+    refine ⟨e, ?_, htest⟩
+    rw [List.take_of_length_le (Nat.le_refl _)]
+    exact List.mem_of_mem_take he
+
+theorem knownName_after_reserve {s : State} {o : Site} {q : Record} {nm : Name}
+    (hk : knownName s nm = true) :
+    knownName (reserve s o q).1 nm = true := by
+  cases nm with
+  | empty | driver => rfl
+  | owned i =>
+    simp only [knownName, List.any_eq_true] at hk ⊢
+    obtain ⟨e, he, htest⟩ := hk
+    refine ⟨e, ?_, htest⟩
+    have hmem : e ∈ s.directory := List.mem_of_mem_take he
+    change e ∈ (s.directory ++ [({ serial := s.nextSerial, authored := o, value := q } : Entry)]).take (s.directory.length + 1)
+    rw [List.take_of_length_le (by simp)]
+    exact List.mem_append_left _ hmem
+
+theorem batch_knownName (body : BlockId) (ar : Nat) (cap : Env) (o : Site)
+    (count : Nat) (s : State) (prev : Ref)
+    (hc : s.cursor ≤ s.directory.length)
+    {nm : Name} (hk : knownName s nm = true) :
+    knownName (reserveBatch body ar cap o count s prev).1 nm = true := by
+  induction count generalizing s prev with
+  | zero => exact knownName_after_set_cursor_full hk
+  | succ n ih =>
+    let q := Record.closure ⟨body, ar, .num n :: .ref prev :: cap, none⟩
+    let st := reserve s (o ++ [n]) q
+    have hc' : st.1.cursor ≤ st.1.directory.length := by simp [st, reserve]
+    exact ih st.1 st.2 hc' (knownName_after_reserve hk)
+
+theorem batch_activeEnv (body : BlockId) (ar : Nat) (cap : Env) (o : Site)
+    (count : Nat) (s : State) (prev : Ref)
+    (hc : s.cursor ≤ s.directory.length)
+    {env : Env} (ha : activeEnv s env = true) :
+    activeEnv (reserveBatch body ar cap o count s prev).1 env = true := by
+  apply List.all_eq_true.mpr
+  intro v hv
+  have hvv := List.all_eq_true.mp ha v hv
+  cases v with
+  | num _ => rfl
+  | set nm => exact batch_knownName body ar cap o count s prev hc hvv
+  | ref r =>
+    simp only [activeValue] at hvv ⊢
+    cases hr : Z2LexicalProofKernel.read s r with
+    | error _ => simp [hr] at hvv
+    | ok e =>
+      have hr' := batch_read_old body ar cap o count s prev hc hr
+      simp [hr']
+
+theorem batch_head_readable (body : BlockId) (ar : Nat) (cap : Env) (o : Site)
+    (count : Nat) (s : State) (prev : Ref)
+    (hc : s.cursor ≤ s.directory.length)
+    {ePrev : Entry} (hp : Z2LexicalProofKernel.read s prev = .ok ePrev) :
+    ∃ eHead, Z2LexicalProofKernel.read (reserveBatch body ar cap o count s prev).1
+      (reserveBatch body ar cap o count s prev).2 = .ok eHead := by
+  induction count generalizing s prev ePrev with
+  | zero => exact ⟨ePrev, read_after_set_cursor_full hc hp⟩
+  | succ n ih =>
+    let q := Record.closure ⟨body, ar, .num n :: .ref prev :: cap, none⟩
+    let st := reserve s (o ++ [n]) q
+    have hc' : st.1.cursor ≤ st.1.directory.length := by simp [st, reserve]
+    exact ih st.1 st.2 hc' (Z2LexicalCPS.reserve_exact s (o ++ [n]) q)
+
+/-! ### 2. Ordered telescope & `ClosureMeta` theorems for `reserveBatch` -/
+
+/-- The `j`-th newly reserved reference in `reserveBatch` (`j < count`). -/
+def batchRef (s : State) (j : Nat) : Ref :=
+  ⟨s.directory.length + j, s.nextSerial + j⟩
+
+/-- The predecessor reference captured by closure `j` in the telescope (`prev` at `j = 0`,
+and `batchRef s (j - 1)` for `j > 0`). -/
+def batchPrevRef (s : State) (prev : Ref) : Nat → Ref
+  | 0 => prev
+  | j + 1 => batchRef s j
+
+/-- Exact ordered closure telescope for `reserveBatch`:
+- When `count = 0`: `headRef = prev`.
+- When `count = n + 1`: `headRef = batchRef s n`, and for every `j < count`,
+  `batchRef s j` is readable in the output state with exact authored site `o ++ [count - 1 - j]`,
+  body `body`, arity `ar`, tag `none`, and captures `.num (count - 1 - j) :: .ref (batchPrevRef s prev j) :: cap`. -/
+theorem batch_telescope (body : BlockId) (ar : Nat) (cap : Env) (o : Site)
+    (count : Nat) (s : State) (prev : Ref)
+    (hc : s.cursor ≤ s.directory.length) :
+    (count = 0 → (reserveBatch body ar cap o count s prev).2 = prev) ∧
+    (∀ n, count = n + 1 → (reserveBatch body ar cap o count s prev).2 = batchRef s n) ∧
+    (∀ j, j < count →
+      Z2LexicalProofKernel.read (reserveBatch body ar cap o count s prev).1 (batchRef s j) =
+        .ok ⟨s.nextSerial + j, o ++ [count - 1 - j],
+          .closure ⟨body, ar, .num (count - 1 - j) :: .ref (batchPrevRef s prev j) :: cap, none⟩⟩) := by
+  induction count generalizing s prev with
+  | zero =>
+    exact ⟨fun _ => rfl, (fun _ h => nomatch h), (fun _ hj => absurd hj (Nat.not_lt_zero _))⟩
+  | succ n ih =>
+    let q := Record.closure ⟨body, ar, .num n :: .ref prev :: cap, none⟩
+    let st := reserve s (o ++ [n]) q
+    have hc' : st.1.cursor ≤ st.1.directory.length := by simp [st, reserve]
+    have hdir : st.1.directory.length = s.directory.length + 1 := by simp [st, reserve]
+    have hser : st.1.nextSerial = s.nextSerial + 1 := rfl
+    have hst2 : st.2 = batchRef s 0 := by simp [st, reserve, batchRef]
+    obtain ⟨ih0, ihS, ihRead⟩ := ih st.1 st.2 hc'
+    refine ⟨(fun h => nomatch h), ?_, ?_⟩
+    · intro m hm
+      have hmn : m = n := Nat.succ.inj hm.symm
+      subst hmn
+      cases m with
+      | zero =>
+        change (reserveBatch body ar cap o 0 st.1 st.2).2 = batchRef s 0
+        rw [ih0 rfl, hst2]
+      | succ k =>
+        have hstep := ihS k rfl
+        have hbr : batchRef st.1 k = batchRef s (k + 1) := by
+          simp [batchRef, hdir, hser]; constructor <;> omega
+        simpa [reserveBatch, st, hbr] using hstep
+    · intro j hj
+      cases j with
+      | zero =>
+        have hnew := Z2LexicalCPS.reserve_exact s (o ++ [n]) q
+        have hkeep := batch_read_old body ar cap o n st.1 st.2 hc' hnew
+        simpa [reserveBatch, st, hst2, batchRef, batchPrevRef, q] using hkeep
+      | succ j' =>
+        have hj' : j' < n := by omega
+        have hrec := ihRead j' hj'
+        have hbr : batchRef st.1 j' = batchRef s (j' + 1) := by
+          simp [batchRef, hdir, hser]; constructor <;> omega
+        have hpr : batchPrevRef st.1 st.2 j' = batchPrevRef s prev (j' + 1) := by
+          cases j' with
+          | zero => simp [batchPrevRef, hst2]
+          | succ k => simp [batchPrevRef, batchRef, hdir, hser]; constructor <;> omega
+        have hsub : n - 1 - j' = n + 1 - 1 - (j' + 1) := by omega
+        have hser' : st.1.nextSerial + j' = s.nextSerial + (j' + 1) := by
+          rw [hser]; omega
+        simpa [reserveBatch, st, hbr, hpr, hsub, hser'] using hrec
+
+/-- The metadata entries pushed by `stepRow` at `.batch`. -/
+def batchMetas (baseSerial count outerNums setsLen : Nat) : List ClosureMeta :=
+  (List.range count).map fun j => ⟨baseSerial + j, batchBodyLayout outerNums setsLen⟩
+
+private theorem find?_map_range_hit (baseSerial count outerNums setsLen j : Nat) (hj : j < count) :
+    (batchMetas baseSerial count outerNums setsLen).find? (·.serial == baseSerial + j) =
+      some ⟨baseSerial + j, batchBodyLayout outerNums setsLen⟩ := by
+  suffices h : ∀ (xs : List Nat), j ∈ xs →
+      (xs.map fun k => (⟨baseSerial + k, batchBodyLayout outerNums setsLen⟩ : ClosureMeta)).find?
+        (·.serial == baseSerial + j) =
+      some ⟨baseSerial + j, batchBodyLayout outerNums setsLen⟩ by
+    exact h (List.range count) (List.mem_range.mpr hj)
+  intro xs hmem
+  induction xs with
+  | nil => cases hmem
+  | cons x xs ih =>
+    simp only [List.map_cons, List.find?]
+    by_cases hx : x = j
+    · subst hx; simp
+    · have hne : (baseSerial + x == baseSerial + j) = false := by
+        apply beq_false_of_ne; omega
+      simp only [hne]
+      rcases List.mem_cons.mp hmem with rfl | htail
+      · exact False.elim (hx rfl)
+      · exact ih htail
+
+private theorem find?_map_range_miss (baseSerial count outerNums setsLen ser : Nat)
+    (hlow : ser < baseSerial) :
+    (batchMetas baseSerial count outerNums setsLen).find? (·.serial == ser) = none := by
+  suffices h : ∀ (xs : List Nat),
+      (xs.map fun k => (⟨baseSerial + k, batchBodyLayout outerNums setsLen⟩ : ClosureMeta)).find?
+        (·.serial == ser) = none from h (List.range count)
+  intro xs
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    have hne : (baseSerial + x == ser) = false := by
+      apply beq_false_of_ne; omega
+    simp [List.map_cons, hne, ih]
+
+theorem lookupMeta_batch_new (baseSerial count outerNums setsLen j : Nat)
+    (metas : List ClosureMeta) (hj : j < count) :
+    lookupMeta (batchMetas baseSerial count outerNums setsLen ++ metas) (baseSerial + j) =
+      some ⟨baseSerial + j, batchBodyLayout outerNums setsLen⟩ := by
+  unfold lookupMeta
+  rw [List.find?_append, find?_map_range_hit baseSerial count outerNums setsLen j hj]
+  rfl
+
+theorem lookupMeta_batch_old (baseSerial count outerNums setsLen ser : Nat)
+    (metas : List ClosureMeta) (hlow : ser < baseSerial) :
+    lookupMeta (batchMetas baseSerial count outerNums setsLen ++ metas) ser =
+      lookupMeta metas ser := by
+  unfold lookupMeta
+  rw [List.find?_append, find?_map_range_miss baseSerial count outerNums setsLen ser hlow]
+  rfl
+
+theorem metas_bounded_after_batch {baseSerial count outerNums setsLen : Nat}
+    {metas : List ClosureMeta}
+    (hbound : ∀ m ∈ metas, m.serial < baseSerial) :
+    ∀ m ∈ batchMetas baseSerial count outerNums setsLen ++ metas, m.serial < baseSerial + count := by
+  intro m hm
+  rcases List.mem_append.mp hm with hnew | hold
+  · obtain ⟨j, hj, rfl⟩ := List.mem_map.mp hnew
+    have hlt := List.mem_range.mp hj
+    dsimp only; omega
+  · have := hbound m hold; omega
+
+end Z2LexicalClosedBookBatchPaid
+
+
+/-! Reusable semantic (`NormFormula`, `ResolvedProto`), runtime (`Layout`, `doSave`,
+`doCall`, `doInvoke`, `openPack`, `copyView`), and BM4 geometric (`bm4_call`,
+`bm4_open`, `bm4_batch`) lemmas backing the uniform normalization invariant `BookInv`. -/
+
+namespace Z2LexicalClosedBookNormGeom
+
+open Z2Source
+open Z2LexicalProofKernel
+open Z2LexicalScope
+open Z2LexicalBM4Shadow
+open Z2LexicalBM4ShadowTotal
+open Z2LexicalBM4PeelInvariant
+open Z2LexicalBM4CallTransport
+open Z2LexicalBM4ReserveTransport
+open Z2LexicalBM4WideReserve
+open Z2LexicalBM4UnpackTransport
+open Z2LexicalCanonicalPaidGeometry
+open Z2LexicalCanonicalBootWorld
+open Z2LexicalOrdinaryPaidStepAdapter (Prefix)
+open Z2LexicalPropositionalCompiler (Proto value)
+open Z2LexicalSignedBook (Port rank arrow)
+open Z2LexicalClosedBookRuntime
+open Z2LexicalClosedBookBM4
+open Z2LexicalClosedBookWidePaid
+open Z2LexicalClosedBookTyped
+open Z2LexicalClosedBookOpenPaid
+open Z2LexicalClosedBookBatchPaid
+
+/-! ### 1. Exact `NormFormula` and `ResolvedProto` semantics -/
+
+/-- Exact normalized `Formula` (for atoms under `Proto.atom`):
+normalizes outer numeric terms via `normTm` and resolves free set indices to live
+`Name`s via `resolveSetSlot`, while preserving all formula structure and rank. -/
+inductive NormFormula where
+  | bot
+  | truth
+  | eqN (a b : Tm)
+  | mem (t : Tm) (s : Sum Nat (Option Name))
+  | neg (a : NormFormula)
+  | imp (a b : NormFormula)
+  | and (a b : NormFormula)
+  | or (a b : NormFormula)
+  | iff (a b : NormFormula)
+  | all (s : Ty) (a : NormFormula)
+  | ex (s : Ty) (a : NormFormula)
+  deriving DecidableEq, Repr
+
+def NormFormula.rank : NormFormula → Nat
+  | .bot | .eqN .. | .mem .. => 0
+  | .truth => arrow 0 0
+  | .neg a => arrow a.rank 0
+  | .imp a b => arrow a.rank b.rank
+  | .and a b => arrow (arrow a.rank (arrow b.rank 0)) 0
+  | .or a b => arrow (arrow a.rank 0) (arrow (arrow b.rank 0) 0)
+  | .iff a b => arrow (arrow (arrow a.rank b.rank) (arrow (arrow b.rank a.rank) 0)) 0
+  | .all _ a => a.rank + 2
+  | .ex _ a => arrow (arrow a.rank 0 + 2) 0
+
+def NormFormula.mapNames (f : Name → Name) : NormFormula → NormFormula
+  | .bot => .bot
+  | .truth => .truth
+  | .eqN a b => .eqN a b
+  | .mem t s => .mem t (match s with | .inl i => .inl i | .inr o => .inr (o.map f))
+  | .neg a => .neg (a.mapNames f)
+  | .imp a b => .imp (a.mapNames f) (b.mapNames f)
+  | .and a b => .and (a.mapNames f) (b.mapNames f)
+  | .or a b => .or (a.mapNames f) (b.mapNames f)
+  | .iff a b => .iff (a.mapNames f) (b.mapNames f)
+  | .all s a => .all s (a.mapNames f)
+  | .ex s a => .ex s (a.mapNames f)
+
+def NormFormula.toResolvedFm : NormFormula → ResolvedFm
+  | .bot => .bot
+  | .truth => .p .bot .bot
+  | .eqN a b => .eqN a b
+  | .mem t s => .mem t s
+  | .neg a => .p a.toResolvedFm .bot
+  | .imp a b => rImp a.toResolvedFm b.toResolvedFm
+  | .and a b => rPair a.toResolvedFm b.toResolvedFm
+  | .or a b => rEither a.toResolvedFm b.toResolvedFm
+  | .iff a b => rPair (rImp a.toResolvedFm b.toResolvedFm) (rImp b.toResolvedFm a.toResolvedFm)
+  | .all s a => .all s a.toResolvedFm
+  | .ex s a => .ex s a.toResolvedFm
+
+def normFormula (nd sd : Nat) (ns : List Nat) (ss : List Name) : Formula → NormFormula
+  | .bot => .bot
+  | .truth => .truth
+  | .eqN a b => .eqN (normTm nd ns a) (normTm nd ns b)
+  | .mem t x => .mem (normTm nd ns t) (resolveSetSlot sd ss x)
+  | .neg a => .neg (normFormula nd sd ns ss a)
+  | .imp a b => .imp (normFormula nd sd ns ss a) (normFormula nd sd ns ss b)
+  | .and a b => .and (normFormula nd sd ns ss a) (normFormula nd sd ns ss b)
+  | .or a b => .or (normFormula nd sd ns ss a) (normFormula nd sd ns ss b)
+  | .iff a b => .iff (normFormula nd sd ns ss a) (normFormula nd sd ns ss b)
+  | .all .num a => .all .num (normFormula (nd + 1) sd ns ss a)
+  | .all .set a => .all .set (normFormula nd (sd + 1) ns ss a)
+  | .ex .num a => .ex .num (normFormula (nd + 1) sd ns ss a)
+  | .ex .set a => .ex .set (normFormula nd (sd + 1) ns ss a)
+
+/-- Exact semantic type of a `Proto` at live scalars `(ns, ss)`:
+distinguishes continuations `.k` from binary closures `.p` and atoms `.atom`. -/
+inductive ResolvedProto where
+  | bot
+  | atom (f : NormFormula)
+  | k (a : ResolvedProto)
+  | p (a b : ResolvedProto)
+  deriving DecidableEq, Repr
+
+def ResolvedProto.width : ResolvedProto → Nat
+  | .bot => 0
+  | .atom f => f.rank
+  | .k a => a.width + 1
+  | .p a b => arrow a.width b.width
+
+def ResolvedProto.mapNames (f : Name → Name) : ResolvedProto → ResolvedProto
+  | .bot => .bot
+  | .atom a => .atom (a.mapNames f)
+  | .k a => .k (a.mapNames f)
+  | .p a b => .p (a.mapNames f) (b.mapNames f)
+
+def resolveProtoExact (ns : List Nat) (ss : List Name) : Proto → ResolvedProto
+  | .bot => .bot
+  | .atom f => .atom (normFormula 0 0 ns ss f)
+  | .k a => .k (resolveProtoExact ns ss a)
+  | .p a b => .p (resolveProtoExact ns ss a) (resolveProtoExact ns ss b)
+
+theorem normFormula_rank (nd sd : Nat) (ns : List Nat) (ss : List Name) (f : Formula) :
+    (normFormula nd sd ns ss f).rank = rank f := by
+  induction f generalizing nd sd with
+  | bot | truth | eqN _ _ | mem _ _ => rfl
+  | neg a ih => simp [normFormula, NormFormula.rank, rank, ih]
+  | imp a b iha ihb => simp [normFormula, NormFormula.rank, rank, iha, ihb]
+  | and a b iha ihb => simp [normFormula, NormFormula.rank, rank, iha, ihb]
+  | or a b iha ihb => simp [normFormula, NormFormula.rank, rank, iha, ihb]
+  | iff a b iha ihb => simp [normFormula, NormFormula.rank, rank, iha, ihb]
+  | all s a ih => cases s <;> simp [normFormula, NormFormula.rank, rank, ih]
+  | ex s a ih => cases s <;> simp [normFormula, NormFormula.rank, rank, ih]
+
+theorem resolveProtoExact_width (ns : List Nat) (ss : List Name) (p : Proto) :
+    (resolveProtoExact ns ss p).width = Z2LexicalClosedBookEmitLogical.protoWidth p := by
+  induction p with
+  | bot => rfl
+  | atom f => exact normFormula_rank 0 0 ns ss f
+  | k a ih => simp [resolveProtoExact, ResolvedProto.width, Z2LexicalClosedBookEmitLogical.protoWidth, ih]
+  | p a b iha ihb => simp [resolveProtoExact, ResolvedProto.width, Z2LexicalClosedBookEmitLogical.protoWidth, iha, ihb]
+
+theorem protoWidth_eq_of_resolveProtoExact {ns1 ns2 : List Nat} {ss1 ss2 : List Name} {p1 p2 : Proto}
+    (h : resolveProtoExact ns1 ss1 p1 = resolveProtoExact ns2 ss2 p2) :
+    Z2LexicalClosedBookEmitLogical.protoWidth p1 = Z2LexicalClosedBookEmitLogical.protoWidth p2 := by
+  rw [← resolveProtoExact_width ns1 ss1 p1, ← resolveProtoExact_width ns2 ss2 p2, h]
+
+theorem normFormula_toResolvedFm (nd sd : Nat) (ns : List Nat) (ss : List Name) (f : Formula) :
+    (normFormula nd sd ns ss f).toResolvedFm = resolveFm sd ss (normFm nd ns (toFm f)) := by
+  induction f generalizing nd sd with
+  | bot => rfl
+  | truth => rfl
+  | eqN _ _ => rfl
+  | mem _ _ => rfl
+  | neg a ih => simp [normFormula, NormFormula.toResolvedFm, toFm, normFm, resolveFm, ih]
+  | imp a b iha ihb => simp [normFormula, NormFormula.toResolvedFm, toFm, Fm.imp, normFm, resolveFm, rImp, iha, ihb]
+  | and a b iha ihb => simp [normFormula, NormFormula.toResolvedFm, toFm, normFm, resolveFm, iha, ihb]
+  | or a b iha ihb => simp [normFormula, NormFormula.toResolvedFm, toFm, normFm, resolveFm, iha, ihb]
+  | iff a b iha ihb =>
+    simp [normFormula, NormFormula.toResolvedFm, toFm, Fm.iff, Fm.imp, normFm, resolveFm, rImp, iha, ihb]
+  | all s a ih => cases s <;> simp [normFormula, NormFormula.toResolvedFm, toFm, normFm, resolveFm, ih]
+  | ex s a ih => cases s <;> simp [normFormula, NormFormula.toResolvedFm, toFm, normFm, resolveFm, ih]
+
+theorem normFormula_mapNames (f : Name → Name) (nd sd : Nat) (ns : List Nat) (ss : List Name) (a : Formula) :
+    normFormula nd sd ns (ss.map f) a = (normFormula nd sd ns ss a).mapNames f := by
+  induction a generalizing nd sd with
+  | bot | truth | eqN _ _ => rfl
+  | mem t x =>
+    simp only [normFormula, NormFormula.mapNames, resolveSetSlot]
+    split <;> simp
+  | neg a ih => simp [normFormula, NormFormula.mapNames, ih]
+  | imp a b iha ihb => simp [normFormula, NormFormula.mapNames, iha, ihb]
+  | and a b iha ihb => simp [normFormula, NormFormula.mapNames, iha, ihb]
+  | or a b iha ihb => simp [normFormula, NormFormula.mapNames, iha, ihb]
+  | iff a b iha ihb => simp [normFormula, NormFormula.mapNames, iha, ihb]
+  | all s a ih => cases s <;> simp [normFormula, NormFormula.mapNames, ih]
+  | ex s a ih => cases s <;> simp [normFormula, NormFormula.mapNames, ih]
+
+theorem resolveProtoExact_mapNames (f : Name → Name) (ns : List Nat) (ss : List Name) (p : Proto) :
+    resolveProtoExact ns (ss.map f) p = (resolveProtoExact ns ss p).mapNames f := by
+  induction p with
+  | bot => rfl
+  | atom a => simp [resolveProtoExact, ResolvedProto.mapNames, normFormula_mapNames]
+  | k a ih => simp [resolveProtoExact, ResolvedProto.mapNames, ih]
+  | p a b iha ihb => simp [resolveProtoExact, ResolvedProto.mapNames, iha, ihb]
+
+private theorem list_map_id_on {α : Type} {f : α → α} {xs : List α} (h : ∀ x ∈ xs, f x = x) :
+    xs.map f = xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp [h x List.mem_cons_self, ih (fun y hy => h y (List.mem_cons_of_mem _ hy))]
+
+theorem normFormula_mapNames_id (f : Name → Name) (nd sd : Nat) (ns : List Nat) (ss : List Name)
+    (a : Formula) (hid : ∀ x ∈ ss, f x = x) :
+    (normFormula nd sd ns ss a).mapNames f = normFormula nd sd ns ss a := by
+  rw [← normFormula_mapNames, list_map_id_on hid]
+
+theorem resolveProtoExact_mapNames_id (f : Name → Name) (ns : List Nat) (ss : List Name) (p : Proto)
+    (hid : ∀ x ∈ ss, f x = x) :
+    (resolveProtoExact ns ss p).mapNames f = resolveProtoExact ns ss p := by
+  rw [← resolveProtoExact_mapNames, list_map_id_on hid]
+
+/-- Helper: `ResolvedProto` determines `resolveInterface` of `protoToFm` (finer equivalence). -/
+structure ResProtoInfo where
+  res : ResolvedFm
+  isBot : Bool
+  asNeg : Option ResolvedFm
+  asDoubleNeg : Option ResolvedFm
+  asHalfPair : Option (ResolvedFm × ResolvedFm)
+
+def resProtoInfo : ResolvedProto → ResProtoInfo
+  | .bot => ⟨.bot, true, none, none, none⟩
+  | .atom f => ⟨f.toResolvedFm, false, none, none, none⟩
+  | .k a =>
+    let ia := resProtoInfo a
+    ⟨.p ia.res .bot, false, none, none, none⟩
+  | .p a b =>
+    let ia := resProtoInfo a
+    let ib := resProtoInfo b
+    let res : ResolvedFm :=
+      if ib.isBot then
+        match ia.asHalfPair with
+        | some (fa, fb) => rPair fa fb
+        | none => .p ia.res .bot
+      else
+        match ia.asNeg, ib.asDoubleNeg with
+        | some fa, some fb => rEither fa fb
+        | _, _ => rImp ia.res ib.res
+    let asNeg := if ib.isBot then some ia.res else none
+    let asDoubleNeg := if ib.isBot then ia.asNeg else none
+    let asHalfPair := ib.asNeg.map fun fb => (ia.res, fb)
+    ⟨res, false, asNeg, asDoubleNeg, asHalfPair⟩
+
+theorem normFormula_toResolvedFm_mapNames (f : Name → Name) (nf : NormFormula) :
+    (nf.mapNames f).toResolvedFm = nf.toResolvedFm.mapNames f := by
+  induction nf with
+  | bot | truth | eqN _ _ => rfl
+  | mem t s => cases s <;> rfl
+  | neg a ih => simp [NormFormula.mapNames, NormFormula.toResolvedFm, ResolvedFm.mapNames, ih]
+  | imp a b iha ihb =>
+    simp [NormFormula.mapNames, NormFormula.toResolvedFm, rImp, rEither, ResolvedFm.mapNames, iha, ihb]
+  | and a b iha ihb =>
+    simp [NormFormula.mapNames, NormFormula.toResolvedFm, rPair, ResolvedFm.mapNames, iha, ihb]
+  | or a b iha ihb =>
+    simp [NormFormula.mapNames, NormFormula.toResolvedFm, rEither, ResolvedFm.mapNames, iha, ihb]
+  | iff a b iha ihb =>
+    simp [NormFormula.mapNames, NormFormula.toResolvedFm, rPair, rImp, rEither, ResolvedFm.mapNames, iha, ihb]
+  | all s a ih => simp [NormFormula.mapNames, NormFormula.toResolvedFm, ResolvedFm.mapNames, ih]
+  | ex s a ih => simp [NormFormula.mapNames, NormFormula.toResolvedFm, ResolvedFm.mapNames, ih]
+
+theorem resProtoInfo_mapNames (f : Name → Name) (tp : ResolvedProto) :
+    (resProtoInfo (tp.mapNames f)).res = (resProtoInfo tp).res.mapNames f := by
+  suffices h : ∀ q : ResolvedProto,
+      (resProtoInfo (q.mapNames f)).res = (resProtoInfo q).res.mapNames f ∧
+      (resProtoInfo (q.mapNames f)).isBot = (resProtoInfo q).isBot ∧
+      (resProtoInfo (q.mapNames f)).asNeg = (resProtoInfo q).asNeg.map (ResolvedFm.mapNames f) ∧
+      (resProtoInfo (q.mapNames f)).asDoubleNeg = (resProtoInfo q).asDoubleNeg.map (ResolvedFm.mapNames f) ∧
+      (resProtoInfo (q.mapNames f)).asHalfPair =
+        (resProtoInfo q).asHalfPair.map fun pr => (pr.1.mapNames f, pr.2.mapNames f) from (h tp).1
+  intro q
+  induction q with
+  | bot => simp [ResolvedProto.mapNames, resProtoInfo, ResolvedFm.mapNames]
+  | atom a => simp [ResolvedProto.mapNames, resProtoInfo, normFormula_toResolvedFm_mapNames]
+  | k a ih => simp [ResolvedProto.mapNames, resProtoInfo, ResolvedFm.mapNames, ih.1]
+  | p a b iha ihb =>
+    obtain ⟨hfa, _, hna, _, hpa⟩ := iha
+    obtain ⟨hfb, hbb, hnb, hdb, _⟩ := ihb
+    simp only [ResolvedProto.mapNames, resProtoInfo, hbb]
+    refine ⟨?_, trivial, ?_, ?_, ?_⟩
+    · cases (resProtoInfo b).isBot
+      · simp only [Bool.false_eq_true, ↓reduceIte, hna, hdb]
+        cases (resProtoInfo a).asNeg <;> cases (resProtoInfo b).asDoubleNeg <;>
+          simp [rImp, rEither, ResolvedFm.mapNames, hfa, hfb]
+      · simp only [↓reduceIte, hpa]
+        cases (resProtoInfo a).asHalfPair <;> simp [rPair, ResolvedFm.mapNames, hfa]
+    · cases (resProtoInfo b).isBot <;> simp [hfa]
+    · cases (resProtoInfo b).isBot <;> simp [hna]
+    · rw [hnb]; cases (resProtoInfo b).asNeg <;> simp [hfa]
+
+theorem resolveInterface_protoToFm_eq_resProtoInfo (ns : List Nat) (ss : List Name) (p : Proto) :
+    resolveInterface ⟨protoToFm p, ns, ss⟩ = (resProtoInfo (resolveProtoExact ns ss p)).res := by
+  let R (fm : Fm) : ResolvedFm := resolveFm 0 ss (normFm 0 ns fm)
+  suffices h : ∀ q : Proto,
+      R (protoInfo q).fm = (resProtoInfo (resolveProtoExact ns ss q)).res ∧
+      (protoInfo q).isBot = (resProtoInfo (resolveProtoExact ns ss q)).isBot ∧
+      (protoInfo q).asNeg.map R = (resProtoInfo (resolveProtoExact ns ss q)).asNeg ∧
+      (protoInfo q).asDoubleNeg.map R = (resProtoInfo (resolveProtoExact ns ss q)).asDoubleNeg ∧
+      (protoInfo q).asHalfPair.map (fun pr => (R pr.1, R pr.2)) =
+        (resProtoInfo (resolveProtoExact ns ss q)).asHalfPair by
+    exact (h p).1
+  intro q
+  induction q with
+  | bot => simp [R, protoInfo, resolveProtoExact, resProtoInfo, normFm, resolveFm]
+  | atom f =>
+    simp [R, protoInfo, resolveProtoExact, resProtoInfo, normFormula_toResolvedFm]
+  | k a ih =>
+    simp [R, protoInfo, resolveProtoExact, resProtoInfo, normFm, resolveFm, ih.1]
+  | p a b iha ihb =>
+    obtain ⟨hfa, _, hna, _, hpa⟩ := iha
+    obtain ⟨hfb, hbb, hnb, hdb, _⟩ := ihb
+    simp only [protoInfo, resolveProtoExact, resProtoInfo, hbb]
+    refine ⟨?_, trivial, ?_, ?_, ?_⟩
+    · cases (resProtoInfo (resolveProtoExact ns ss b)).isBot
+      · simp only [Bool.false_eq_true, ↓reduceIte]
+        rw [← hna, ← hdb]
+        cases (protoInfo a).asNeg <;> cases (protoInfo b).asDoubleNeg <;>
+          simp [R, Fm.imp, normFm, resolveFm, rImp, rEither, hfa, hfb]
+      · simp only [↓reduceIte]
+        rw [← hpa]
+        cases (protoInfo a).asHalfPair <;>
+          simp [R, normFm, resolveFm, rPair, hfa]
+    · cases (resProtoInfo (resolveProtoExact ns ss b)).isBot <;> simp [hfa]
+    · cases (resProtoInfo (resolveProtoExact ns ss b)).isBot <;> simp [hna]
+    · rw [← hnb]
+      cases (protoInfo b).asNeg <;> simp [hfa]
+
+/-- Equal `ResolvedProto` implies equal `resolveInterface` (hence `interfaceCompat = true`). -/
+theorem resolveInterface_eq_of_resolveProtoExact {ns1 ns2 : List Nat} {ss1 ss2 : List Name} {p1 p2 : Proto}
+    (h : resolveProtoExact ns1 ss1 p1 = resolveProtoExact ns2 ss2 p2) :
+    resolveInterface ⟨protoToFm p1, ns1, ss1⟩ = resolveInterface ⟨protoToFm p2, ns2, ss2⟩ := by
+  rw [resolveInterface_protoToFm_eq_resProtoInfo, resolveInterface_protoToFm_eq_resProtoInfo, h]
+
+/-! ### 2. `evalTm`, `normTm`, `normFormula`, and `resolveProtoExact` under take / weaken / subst -/
+
+theorem tm_scoped_mono {d1 d2 : Depth} {t : Tm} (h : t.scoped d1 = true) (hle : d1.num ≤ d2.num) :
+    t.scoped d2 = true := by
+  induction t with
+  | zero => rfl
+  | var i =>
+    simp only [Tm.scoped, decide_eq_true_eq] at h ⊢
+    omega
+  | succ a ih => exact ih h
+  | add a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at h ⊢
+    exact ⟨iha h.1, ihb h.2⟩
+  | mul a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at h ⊢
+    exact ⟨iha h.1, ihb h.2⟩
+
+theorem formula_scopedB_mono {d1 d2 : Depth} {f : Formula} (h : f.scopedB d1 = true)
+    (hn : d1.num ≤ d2.num) (hs : d1.set ≤ d2.set) : f.scopedB d2 = true := by
+  induction f generalizing d1 d2 with
+  | bot | truth => rfl
+  | eqN a b =>
+    simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at h ⊢
+    exact ⟨tm_scoped_mono h.1 hn, tm_scoped_mono h.2 hn⟩
+  | mem t x =>
+    simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+    exact ⟨tm_scoped_mono h.1 hn, by omega⟩
+  | neg a ih => exact ih h hn hs
+  | imp a b iha ihb | and a b iha ihb | or a b iha ihb | iff a b iha ihb =>
+    simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at h ⊢
+    exact ⟨iha h.1 hn hs, ihb h.2 hn hs⟩
+  | all ty a ih | ex ty a ih =>
+    cases ty with
+    | num => exact ih h (Nat.succ_le_succ hn) hs
+    | set => exact ih h hn (Nat.succ_le_succ hs)
+
+theorem protoScoped_mono {d1 d2 : Depth} {p : Proto} (h : protoScoped d1 p = true)
+    (hn : d1.num ≤ d2.num) (hs : d1.set ≤ d2.set) : protoScoped d2 p = true := by
+  induction p with
+  | bot => rfl
+  | atom f => exact formula_scopedB_mono h hn hs
+  | k a ih => exact ih h
+  | p a b iha ihb =>
+    simp only [protoScoped, Bool.and_eq_true] at h ⊢
+    exact ⟨iha h.1, ihb h.2⟩
+
+theorem evalTm_take {ns : List Nat} {n : Nat} {t : Tm} (ht : t.scoped ⟨n, 0⟩ = true) :
+    evalTm (ns.take n) t = evalTm ns t := by
+  induction t with
+  | zero => rfl
+  | var i =>
+    have hi : i < n := of_decide_eq_true ht
+    simp [evalTm, List.getElem?_take_of_lt hi]
+  | succ a ih => exact congrArg Nat.succ (ih ht)
+  | add a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at ht
+    simp [evalTm, iha ht.1, ihb ht.2]
+  | mul a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at ht
+    simp [evalTm, iha ht.1, ihb ht.2]
+
+theorem evalTm_take_depth {ns : List Nat} {d : Depth} {t : Tm} (ht : t.scoped d = true) :
+    evalTm (ns.take d.num) t = evalTm ns t :=
+  evalTm_take (tm_scoped_mono ht (Nat.le_refl _))
+
+theorem evalClosedUnder_zero_eq_evalTm {ns : List Nat} {t : Tm} (ht : t.scoped ⟨ns.length, 0⟩ = true) :
+    evalClosedUnder 0 ns t = some (evalTm ns t) := by
+  induction t with
+  | zero => rfl
+  | var i =>
+    have hi : i < ns.length := of_decide_eq_true ht
+    simp only [evalClosedUnder, evalTm, Nat.not_lt_zero, ↓reduceIte, Nat.sub_zero,
+      List.getElem?_eq_getElem hi, Option.getD_some]
+  | succ a ih => simp [evalClosedUnder, evalTm, ih ht]
+  | add a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at ht
+    simp [evalClosedUnder, evalTm, iha ht.1, ihb ht.2]
+  | mul a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at ht
+    simp [evalClosedUnder, evalTm, iha ht.1, ihb ht.2]
+
+theorem normTm_zero_eq_numeral {ns : List Nat} {t : Tm} (ht : t.scoped ⟨ns.length, 0⟩ = true) :
+    normTm 0 ns t = numeralTm (evalTm ns t) := by
+  unfold normTm
+  rw [evalClosedUnder_zero_eq_evalTm ht]
+
+theorem evalClosedUnder_take {nd n : Nat} {ns : List Nat} {t : Tm}
+    (ht : t.scoped ⟨n + nd, 0⟩ = true) :
+    evalClosedUnder nd (ns.take n) t = evalClosedUnder nd ns t := by
+  induction t with
+  | zero => rfl
+  | var i =>
+    have hi : i < n + nd := of_decide_eq_true ht
+    simp only [evalClosedUnder]
+    split
+    · rfl
+    · rw [List.getElem?_take_of_lt (by omega)]
+  | succ a ih => simp [evalClosedUnder, ih ht]
+  | add a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at ht
+    simp [evalClosedUnder, iha ht.1, ihb ht.2]
+  | mul a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at ht
+    simp [evalClosedUnder, iha ht.1, ihb ht.2]
+
+theorem normTm_take {nd n : Nat} {ns : List Nat} {t : Tm}
+    (ht : t.scoped ⟨n + nd, 0⟩ = true) :
+    normTm nd (ns.take n) t = normTm nd ns t := by
+  induction t with
+  | zero => rfl
+  | var i => simp [normTm, evalClosedUnder_take ht]
+  | succ a ih => simp [normTm, evalClosedUnder_take ht, ih ht]
+  | add a b iha ihb =>
+    have ht' := ht
+    simp only [Tm.scoped, Bool.and_eq_true] at ht
+    simp [normTm, evalClosedUnder_take ht', iha ht.1, ihb ht.2]
+  | mul a b iha ihb =>
+    have ht' := ht
+    simp only [Tm.scoped, Bool.and_eq_true] at ht
+    simp [normTm, evalClosedUnder_take ht', iha ht.1, ihb ht.2]
+
+theorem normFormula_take {nd sd n s : Nat} {ns : List Nat} {ss : List Name} {f : Formula}
+    (hf : f.scopedB ⟨n + nd, s + sd⟩ = true) :
+    normFormula nd sd (ns.take n) (ss.take s) f = normFormula nd sd ns ss f := by
+  induction f generalizing nd sd with
+  | bot | truth => rfl
+  | eqN a b =>
+    simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at hf
+    simp [normFormula, normTm_take (tm_scoped_mono hf.1 (Nat.le_refl _)),
+      normTm_take (tm_scoped_mono hf.2 (Nat.le_refl _))]
+  | mem t x =>
+    simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true, decide_eq_true_eq] at hf
+    simp only [normFormula, normTm_take (tm_scoped_mono hf.1 (Nat.le_refl _)), resolveSetSlot]
+    split
+    · rfl
+    · rw [List.getElem?_take_of_lt (by omega)]
+  | neg a ih => exact congrArg NormFormula.neg (ih hf)
+  | imp a b iha ihb =>
+    simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at hf
+    simp [normFormula, iha hf.1, ihb hf.2]
+  | and a b iha ihb =>
+    simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at hf
+    simp [normFormula, iha hf.1, ihb hf.2]
+  | or a b iha ihb =>
+    simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at hf
+    simp [normFormula, iha hf.1, ihb hf.2]
+  | iff a b iha ihb =>
+    simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at hf
+    simp [normFormula, iha hf.1, ihb hf.2]
+  | all ty a ih =>
+    cases ty with
+    | num =>
+      have hf' : a.scopedB ⟨n + (nd + 1), s + sd⟩ = true := by
+        simpa [Z2LexicalHilbertIngress.Formula.scopedB, Depth.enter, Nat.add_assoc] using hf
+      exact congrArg (NormFormula.all .num) (ih hf')
+    | set =>
+      have hf' : a.scopedB ⟨n + nd, s + (sd + 1)⟩ = true := by
+        simpa [Z2LexicalHilbertIngress.Formula.scopedB, Depth.enter, Nat.add_assoc] using hf
+      exact congrArg (NormFormula.all .set) (ih hf')
+  | ex ty a ih =>
+    cases ty with
+    | num =>
+      have hf' : a.scopedB ⟨n + (nd + 1), s + sd⟩ = true := by
+        simpa [Z2LexicalHilbertIngress.Formula.scopedB, Depth.enter, Nat.add_assoc] using hf
+      exact congrArg (NormFormula.ex .num) (ih hf')
+    | set =>
+      have hf' : a.scopedB ⟨n + nd, s + (sd + 1)⟩ = true := by
+        simpa [Z2LexicalHilbertIngress.Formula.scopedB, Depth.enter, Nat.add_assoc] using hf
+      exact congrArg (NormFormula.ex .set) (ih hf')
+
+theorem resolveProtoExact_take {d : Depth} {ns : List Nat} {ss : List Name} {p : Proto}
+    (hp : protoScoped d p = true) :
+    resolveProtoExact (ns.take d.num) (ss.take d.set) p = resolveProtoExact ns ss p := by
+  induction p with
+  | bot => rfl
+  | atom f =>
+    simp only [resolveProtoExact]
+    exact congrArg ResolvedProto.atom (normFormula_take (by simpa [protoScoped] using hp))
+  | k a ih => exact congrArg ResolvedProto.k (ih hp)
+  | p a b iha ihb =>
+    simp only [protoScoped, Bool.and_eq_true] at hp
+    simp [resolveProtoExact, iha hp.1, ihb hp.2]
+
+/-- General lifted substitution theorem for `normFormula` and `resolveProtoExact`. -/
+private def liftSetN : Nat → Subst → Subst
+  | 0, s => s
+  | sd + 1, s => (liftSetN sd s).lift .set
+
+private def liftSubstN : Nat → Nat → Subst → Subst
+  | 0, sd, s => liftSetN sd s
+  | nd + 1, sd, s => (liftSubstN nd sd s).lift .num
+
+private theorem subst_lift_comm (s : Subst) :
+    (s.lift .num).lift .set = (s.lift .set).lift .num := by
+  cases s with
+  | mk nf sf =>
+    simp only [Subst.lift]
+
+private theorem liftSubstN_lift_set (nd sd : Nat) (s : Subst) :
+    (liftSubstN nd sd s).lift .set = liftSubstN nd (sd + 1) s := by
+  induction nd with
+  | zero => rfl
+  | succ nd ih =>
+    simp only [liftSubstN]
+    rw [subst_lift_comm, ih]
+
+private theorem evalClosedUnder_rename_succ (nd : Nat) (ns : List Nat) (t : Tm) :
+    evalClosedUnder (nd + 1) ns (t.rename (· + 1)) = evalClosedUnder nd ns t := by
+  induction t with
+  | zero => rfl
+  | var i =>
+    simp only [Tm.rename, evalClosedUnder]
+    by_cases h : i < nd
+    · have h' : i + 1 < nd + 1 := by omega
+      simp [h, h']
+    · have h' : ¬ (i + 1 < nd + 1) := by omega
+      have hsub : i + 1 - (nd + 1) = i - nd := by omega
+      simp [h, h', hsub]
+  | succ a ih => simp [Tm.rename, evalClosedUnder, ih]
+  | add a b iha ihb => simp [Tm.rename, evalClosedUnder, iha, ihb]
+  | mul a b iha ihb => simp [Tm.rename, evalClosedUnder, iha, ihb]
+
+private theorem evalClosedUnder_subst_eq {nd : Nat} {ns1 ns2 : List Nat} {f : Nat → Tm}
+    (hf_lt : ∀ i < nd, f i = .var i)
+    (hf_ge : ∀ i, nd ≤ i → evalClosedUnder nd ns1 (f i) = ns2[i - nd]?)
+    (t : Tm) :
+    evalClosedUnder nd ns1 (t.subst f) = evalClosedUnder nd ns2 t := by
+  induction t with
+  | zero => rfl
+  | var i =>
+    simp only [Tm.subst, evalClosedUnder]
+    by_cases h : i < nd
+    · rw [hf_lt i h]; simp [evalClosedUnder, h]
+    · simp only [h, ↓reduceIte]
+      exact hf_ge i (Nat.le_of_not_lt h)
+  | succ a ih => simp [Tm.subst, evalClosedUnder, ih]
+  | add a b iha ihb => simp [Tm.subst, evalClosedUnder, iha, ihb]
+  | mul a b iha ihb => simp [Tm.subst, evalClosedUnder, iha, ihb]
+
+private theorem normTm_subst_eq {nd : Nat} {ns1 ns2 : List Nat} {f : Nat → Tm}
+    (hf_lt : ∀ i < nd, f i = .var i)
+    (hf_ge : ∀ i, nd ≤ i → evalClosedUnder nd ns1 (f i) = ns2[i - nd]?)
+    {t : Tm} (ht : t.scoped ⟨ns2.length + nd, 0⟩ = true) :
+    normTm nd ns1 (t.subst f) = normTm nd ns2 t := by
+  induction t with
+  | zero => rfl
+  | var i =>
+    have he := evalClosedUnder_subst_eq hf_lt hf_ge (.var i)
+    unfold normTm
+    rw [he]
+    cases h : evalClosedUnder nd ns2 (.var i) with
+    | some v => rfl
+    | none =>
+      by_cases hi : i < nd
+      · simp [Tm.subst, hf_lt i hi]
+      · have hsc : i < ns2.length + nd := of_decide_eq_true ht
+        have hlt : i - nd < ns2.length := by omega
+        simp [evalClosedUnder, hi, List.getElem?_eq_getElem hlt] at h
+  | succ a ih =>
+    have he := evalClosedUnder_subst_eq hf_lt hf_ge (.succ a)
+    unfold normTm
+    rw [he]
+    cases evalClosedUnder nd ns2 (.succ a) with
+    | some v => rfl
+    | none => simp [Tm.subst, ih ht]
+  | add a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at ht
+    have he := evalClosedUnder_subst_eq hf_lt hf_ge (.add a b)
+    unfold normTm
+    rw [he]
+    cases evalClosedUnder nd ns2 (.add a b) with
+    | some v => rfl
+    | none => simp [Tm.subst, iha ht.1, ihb ht.2]
+  | mul a b iha ihb =>
+    simp only [Tm.scoped, Bool.and_eq_true] at ht
+    have he := evalClosedUnder_subst_eq hf_lt hf_ge (.mul a b)
+    unfold normTm
+    rw [he]
+    cases evalClosedUnder nd ns2 (.mul a b) with
+    | some v => rfl
+    | none => simp [Tm.subst, iha ht.1, ihb ht.2]
+
+private theorem liftSubstN_num_lt (nd sd : Nat) (s : Subst) :
+    ∀ i < nd, (liftSubstN nd sd s).num i = .var i := by
+  induction nd with
+  | zero => intro i hi; omega
+  | succ nd ih =>
+    intro i hi
+    cases i with
+    | zero => rfl
+    | succ j =>
+      simp only [liftSubstN, Subst.lift]
+      rw [ih j (by omega)]
+      rfl
+
+private theorem liftSubstN_num_ge {ns1 ns2 : List Nat} {s : Subst}
+    (hs : ∀ i, evalClosedUnder 0 ns1 (s.num i) = ns2[i]?) :
+    ∀ nd sd i, nd ≤ i → evalClosedUnder nd ns1 ((liftSubstN nd sd s).num i) = ns2[i - nd]? := by
+  intro nd
+  induction nd with
+  | zero =>
+    intro sd i _
+    have hnum : (liftSubstN 0 sd s).num = s.num := by
+      induction sd with
+      | zero => rfl
+      | succ sd ih => exact ih
+    rw [hnum, Nat.sub_zero]
+    exact hs i
+  | succ nd ih =>
+    intro sd i hi
+    cases i with
+    | zero => omega
+    | succ j =>
+      simp only [liftSubstN, Subst.lift]
+      rw [evalClosedUnder_rename_succ]
+      have hsub : j + 1 - (nd + 1) = j - nd := by omega
+      rw [hsub]
+      exact ih sd j (by omega)
+
+private theorem liftSubstN_set_spec {ss1 ss2 : List Name} {s : Subst}
+    (hs : ∀ i, ss1[s.set i]? = ss2[i]?) :
+    ∀ nd sd i, resolveSetSlot sd ss1 ((liftSubstN nd sd s).set i) = resolveSetSlot sd ss2 i := by
+  intro nd sd
+  induction sd generalizing nd with
+  | zero =>
+    have hset : (liftSubstN nd 0 s).set = s.set := by
+      induction nd with
+      | zero => rfl
+      | succ nd ih => exact ih
+    intro i
+    simp [hset, resolveSetSlot, hs i]
+  | succ sd ih =>
+    rw [← liftSubstN_lift_set]
+    intro i
+    cases i with
+    | zero => simp [Subst.lift, resolveSetSlot]
+    | succ j =>
+      simp only [Subst.lift, resolveSetSlot]
+      have h1 := ih nd j
+      simp only [resolveSetSlot] at h1
+      by_cases hj : j < sd
+      · have hlt : (liftSubstN nd sd s).set j < sd := by
+          split at h1
+          · assumption
+          · simp at h1
+        have hlt' : (liftSubstN nd sd s).set j + 1 < sd + 1 := by omega
+        have hj' : j + 1 < sd + 1 := by omega
+        simp only [hlt, hj, ↓reduceIte] at h1
+        have heq := Sum.inl.inj h1
+        simp [hj', heq]
+      · have hge : ¬ ((liftSubstN nd sd s).set j < sd) := by
+          intro hlt
+          simp [hlt, hj] at h1
+        have hge' : ¬ ((liftSubstN nd sd s).set j + 1 < sd + 1) := by omega
+        have hj' : ¬ (j + 1 < sd + 1) := by omega
+        simp only [hge, hj, ↓reduceIte] at h1
+        have heq := Sum.inr.inj h1
+        have hsub1 : (liftSubstN nd sd s).set j + 1 - (sd + 1) = (liftSubstN nd sd s).set j - sd := by omega
+        have hsub2 : j + 1 - (sd + 1) = j - sd := by omega
+        simp [hge', hj', hsub1, hsub2, heq]
+
+theorem normFormula_subst_eq {ns1 ns2 : List Nat} {ss1 ss2 : List Name} {s : Subst}
+    (hnum : ∀ i, evalClosedUnder 0 ns1 (s.num i) = ns2[i]?)
+    (hset : ∀ i, ss1[s.set i]? = ss2[i]?) :
+    ∀ nd sd (f : Formula), f.scopedB ⟨ns2.length + nd, ss2.length + sd⟩ = true →
+      normFormula nd sd ns1 ss1 (f.subst (liftSubstN nd sd s)) = normFormula nd sd ns2 ss2 f := by
+  intro nd sd f
+  induction f generalizing nd sd with
+  | bot | truth => intro _; rfl
+  | eqN a b =>
+    intro hf
+    simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at hf
+    simp only [Z2LexicalHilbertIngress.Formula.subst, normFormula]
+    rw [normTm_subst_eq (liftSubstN_num_lt nd sd s) (liftSubstN_num_ge hnum nd sd)
+          (tm_scoped_mono hf.1 (Nat.le_refl _)),
+        normTm_subst_eq (liftSubstN_num_lt nd sd s) (liftSubstN_num_ge hnum nd sd)
+          (tm_scoped_mono hf.2 (Nat.le_refl _))]
+  | mem t x =>
+    intro hf
+    simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at hf
+    simp only [Z2LexicalHilbertIngress.Formula.subst, normFormula]
+    rw [normTm_subst_eq (liftSubstN_num_lt nd sd s) (liftSubstN_num_ge hnum nd sd)
+          (tm_scoped_mono hf.1 (Nat.le_refl _)),
+        liftSubstN_set_spec hset nd sd x]
+  | neg a ih => intro hf; exact congrArg NormFormula.neg (ih nd sd hf)
+  | imp a b iha ihb =>
+    intro hf; simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at hf
+    simp [Z2LexicalHilbertIngress.Formula.subst, normFormula, iha nd sd hf.1, ihb nd sd hf.2]
+  | and a b iha ihb =>
+    intro hf; simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at hf
+    simp [Z2LexicalHilbertIngress.Formula.subst, normFormula, iha nd sd hf.1, ihb nd sd hf.2]
+  | or a b iha ihb =>
+    intro hf; simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at hf
+    simp [Z2LexicalHilbertIngress.Formula.subst, normFormula, iha nd sd hf.1, ihb nd sd hf.2]
+  | iff a b iha ihb =>
+    intro hf; simp only [Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at hf
+    simp [Z2LexicalHilbertIngress.Formula.subst, normFormula, iha nd sd hf.1, ihb nd sd hf.2]
+  | all ty a ih =>
+    intro hf
+    cases ty with
+    | num =>
+      have hf' : a.scopedB ⟨ns2.length + (nd + 1), ss2.length + sd⟩ = true := by
+        simpa [Z2LexicalHilbertIngress.Formula.scopedB, Depth.enter, Nat.add_assoc] using hf
+      exact congrArg (NormFormula.all .num) (ih (nd + 1) sd hf')
+    | set =>
+      have hf' : a.scopedB ⟨ns2.length + nd, ss2.length + (sd + 1)⟩ = true := by
+        simpa [Z2LexicalHilbertIngress.Formula.scopedB, Depth.enter, Nat.add_assoc] using hf
+      simp only [Z2LexicalHilbertIngress.Formula.subst, normFormula, liftSubstN_lift_set]
+      exact congrArg (NormFormula.all .set) (ih nd (sd + 1) hf')
+  | ex ty a ih =>
+    intro hf
+    cases ty with
+    | num =>
+      have hf' : a.scopedB ⟨ns2.length + (nd + 1), ss2.length + sd⟩ = true := by
+        simpa [Z2LexicalHilbertIngress.Formula.scopedB, Depth.enter, Nat.add_assoc] using hf
+      exact congrArg (NormFormula.ex .num) (ih (nd + 1) sd hf')
+    | set =>
+      have hf' : a.scopedB ⟨ns2.length + nd, ss2.length + (sd + 1)⟩ = true := by
+        simpa [Z2LexicalHilbertIngress.Formula.scopedB, Depth.enter, Nat.add_assoc] using hf
+      simp only [Z2LexicalHilbertIngress.Formula.subst, normFormula, liftSubstN_lift_set]
+      exact congrArg (NormFormula.ex .set) (ih nd (sd + 1) hf')
+
+theorem resolveProtoExact_subst_eq {ns1 ns2 : List Nat} {ss1 ss2 : List Name} {s : Subst}
+    (hnum : ∀ i, evalClosedUnder 0 ns1 (s.num i) = ns2[i]?)
+    (hset : ∀ i, ss1[s.set i]? = ss2[i]?)
+    {p : Proto} (hp : protoScoped ⟨ns2.length, ss2.length⟩ p = true) :
+    resolveProtoExact ns1 ss1 (protoSubst s p) = resolveProtoExact ns2 ss2 p := by
+  induction p with
+  | bot => rfl
+  | atom f =>
+    simp only [protoSubst, resolveProtoExact]
+    exact congrArg ResolvedProto.atom
+      (normFormula_subst_eq hnum hset 0 0 f (by simpa [protoScoped] using hp))
+  | k a ih => exact congrArg ResolvedProto.k (ih hp)
+  | p a b iha ihb =>
+    simp only [protoScoped, Bool.and_eq_true] at hp
+    simp [protoSubst, resolveProtoExact, iha hp.1, ihb hp.2]
+
+theorem resolveProtoExact_weaken_num {v : Nat} {ns : List Nat} {ss : List Name} {p : Proto}
+    (hp : protoScoped ⟨ns.length, ss.length⟩ p = true) :
+    resolveProtoExact (v :: ns) ss (protoSubst (Subst.shift .num) p) = resolveProtoExact ns ss p :=
+  resolveProtoExact_subst_eq (fun _ => rfl) (fun _ => rfl) hp
+
+theorem resolveProtoExact_weaken_set {nm : Name} {ns : List Nat} {ss : List Name} {p : Proto}
+    (hp : protoScoped ⟨ns.length, ss.length⟩ p = true) :
+    resolveProtoExact ns (nm :: ss) (protoSubst (Subst.shift .set) p) = resolveProtoExact ns ss p :=
+  resolveProtoExact_subst_eq (fun _ => rfl) (fun _ => rfl) hp
+
+theorem resolveProtoExact_instantiate_num {ns : List Nat} {ss : List Name} {t : Tm} {a : Formula}
+    (ht : t.scoped ⟨ns.length, 0⟩ = true)
+    (ha : a.scopedB ⟨ns.length + 1, ss.length⟩ = true) :
+    resolveProtoExact ns ss (value (a.instantiate (.num t))) =
+      resolveProtoExact (evalTm ns t :: ns) ss (value a) := by
+  rw [Z2LexicalHilbertIngress.Formula.instantiate, value_subst]
+  apply resolveProtoExact_subst_eq _ (fun _ => rfl)
+  · exact protoScoped_value ⟨ns.length + 1, ss.length⟩ a ▸ ha
+  · intro i
+    cases i with
+    | zero => exact evalClosedUnder_zero_eq_evalTm ht
+    | succ j => rfl
+
+theorem resolveProtoExact_instantiate_set {ns : List Nat} {ss : List Name} {x : Nat} {nm : Name} {a : Formula}
+    (hx : ss[x]? = some nm)
+    (ha : a.scopedB ⟨ns.length, ss.length + 1⟩ = true) :
+    resolveProtoExact ns ss (value (a.instantiate (.set x))) =
+      resolveProtoExact ns (nm :: ss) (value a) := by
+  rw [Z2LexicalHilbertIngress.Formula.instantiate, value_subst]
+  apply resolveProtoExact_subst_eq (fun _ => rfl) _
+  · exact protoScoped_value ⟨ns.length, ss.length + 1⟩ a ▸ ha
+  · intro i
+    cases i with
+    | zero => exact hx
+    | succ j => rfl
+
+/-- Opening a bound numeric variable `0` inside `NormFormula` (for `∀ .num` invocation). -/
+def NormFormula.openNum (v : Nat) (nd : Nat) : NormFormula → NormFormula
+  | .bot => .bot
+  | .truth => .truth
+  | .eqN a b => .eqN (normTm nd [v] a) (normTm nd [v] b)
+  | .mem t s => .mem (normTm nd [v] t) s
+  | .neg a => .neg (a.openNum v nd)
+  | .imp a b => .imp (a.openNum v nd) (b.openNum v nd)
+  | .and a b => .and (a.openNum v nd) (b.openNum v nd)
+  | .or a b => .or (a.openNum v nd) (b.openNum v nd)
+  | .iff a b => .iff (a.openNum v nd) (b.openNum v nd)
+  | .all .num a => .all .num (a.openNum v (nd + 1))
+  | .all .set a => .all .set (a.openNum v nd)
+  | .ex .num a => .ex .num (a.openNum v (nd + 1))
+  | .ex .set a => .ex .set (a.openNum v nd)
+
+/-- Opening a bound set variable `0` inside `NormFormula` (for `∀ .set` invocation). -/
+def NormFormula.openSet (nm : Name) (sd : Nat) : NormFormula → NormFormula
+  | .bot => .bot
+  | .truth => .truth
+  | .eqN a b => .eqN a b
+  | .mem t (.inl i) =>
+    if i < sd then .mem t (.inl i)
+    else if i = sd then .mem t (.inr (some nm))
+    else .mem t (.inl (i - 1))
+  | .mem t (.inr o) => .mem t (.inr o)
+  | .neg a => .neg (a.openSet nm sd)
+  | .imp a b => .imp (a.openSet nm sd) (b.openSet nm sd)
+  | .and a b => .and (a.openSet nm sd) (b.openSet nm sd)
+  | .or a b => .or (a.openSet nm sd) (b.openSet nm sd)
+  | .iff a b => .iff (a.openSet nm sd) (b.openSet nm sd)
+  | .all .num a => .all .num (a.openSet nm sd)
+  | .all .set a => .all .set (a.openSet nm (sd + 1))
+  | .ex .num a => .ex .num (a.openSet nm sd)
+  | .ex .set a => .ex .set (a.openSet nm (sd + 1))
+
+private theorem evalClosedUnder_openNum_step (v nd : Nat) (ns : List Nat) (t : Tm) :
+    evalClosedUnder nd [v] (normTm (nd + 1) ns t) = evalClosedUnder nd (v :: ns) t := by
+  induction t with
+  | zero => rfl
+  | var i =>
+    simp only [normTm, evalClosedUnder]
+    by_cases h1 : i < nd + 1
+    · simp only [h1, ↓reduceIte, evalClosedUnder]
+      by_cases h2 : i < nd
+      · simp [h2]
+      · have hi : i = nd := by omega
+        subst hi
+        simp
+    · have h2 : ¬ (i < nd) := by omega
+      have hsub : i - (nd + 1) = (i - nd) - 1 := by omega
+      have hpos : i - nd = (i - (nd + 1)) + 1 := by omega
+      simp only [h1, h2, ↓reduceIte]
+      rw [hpos, List.getElem?_cons_succ]
+      cases ns[i - (nd + 1)]? with
+      | none => simp [evalClosedUnder, h2, show ¬ (i - nd < 1) by omega]
+      | some w =>
+        have hnum : ∀ k, evalClosedUnder nd [v] (numeralTm k) = some k := by
+          intro k; induction k with | zero => rfl | succ k ih => simp [numeralTm, evalClosedUnder, ih]
+        exact hnum w
+  | succ a ih =>
+    simp only [normTm]
+    cases h : evalClosedUnder (nd + 1) ns (.succ a) with
+    | some w =>
+      have hnum : ∀ k, evalClosedUnder nd [v] (numeralTm k) = some k := by
+        intro k; induction k with | zero => rfl | succ k ih' => simp [numeralTm, evalClosedUnder, ih']
+      have ha : ∃ wa, evalClosedUnder (nd + 1) ns a = some wa ∧ w = wa + 1 := by
+        cases h' : evalClosedUnder (nd + 1) ns a with
+        | none => simp [evalClosedUnder, h'] at h
+        | some wa => simp [evalClosedUnder, h'] at h; exact ⟨wa, rfl, h.symm⟩
+      obtain ⟨wa, hwa, rfl⟩ := ha
+      have hwa' : normTm (nd + 1) ns a = numeralTm wa := by unfold normTm; rw [hwa]
+      rw [hnum, evalClosedUnder, ← ih, hwa', hnum]; rfl
+    | none => simp [evalClosedUnder, ih]
+  | add a b iha ihb =>
+    simp only [normTm]
+    cases h : evalClosedUnder (nd + 1) ns (.add a b) with
+    | some w =>
+      have hnum : ∀ k, evalClosedUnder nd [v] (numeralTm k) = some k := by
+        intro k; induction k with | zero => rfl | succ k ih' => simp [numeralTm, evalClosedUnder, ih']
+      cases ha : evalClosedUnder (nd + 1) ns a with
+      | none => simp [evalClosedUnder, ha] at h
+      | some wa =>
+        cases hb : evalClosedUnder (nd + 1) ns b with
+        | none => simp [evalClosedUnder, ha, hb] at h
+        | some wb =>
+          simp [evalClosedUnder, ha, hb] at h; subst h
+          have h1 : normTm (nd + 1) ns a = numeralTm wa := by unfold normTm; rw [ha]
+          have h2 : normTm (nd + 1) ns b = numeralTm wb := by unfold normTm; rw [hb]
+          rw [hnum, evalClosedUnder, ← iha, ← ihb, h1, h2, hnum, hnum]; rfl
+    | none => simp [evalClosedUnder, iha, ihb]
+  | mul a b iha ihb =>
+    simp only [normTm]
+    cases h : evalClosedUnder (nd + 1) ns (.mul a b) with
+    | some w =>
+      have hnum : ∀ k, evalClosedUnder nd [v] (numeralTm k) = some k := by
+        intro k; induction k with | zero => rfl | succ k ih' => simp [numeralTm, evalClosedUnder, ih']
+      cases ha : evalClosedUnder (nd + 1) ns a with
+      | none => simp [evalClosedUnder, ha] at h
+      | some wa =>
+        cases hb : evalClosedUnder (nd + 1) ns b with
+        | none => simp [evalClosedUnder, ha, hb] at h
+        | some wb =>
+          simp [evalClosedUnder, ha, hb] at h; subst h
+          have h1 : normTm (nd + 1) ns a = numeralTm wa := by unfold normTm; rw [ha]
+          have h2 : normTm (nd + 1) ns b = numeralTm wb := by unfold normTm; rw [hb]
+          rw [hnum, evalClosedUnder, ← iha, ← ihb, h1, h2, hnum, hnum]; rfl
+    | none => simp [evalClosedUnder, iha, ihb]
+
+private theorem normTm_openNum_step (v nd : Nat) (ns : List Nat) (t : Tm) :
+    normTm nd [v] (normTm (nd + 1) ns t) = normTm nd (v :: ns) t := by
+  have hnum : ∀ k, evalClosedUnder nd [v] (numeralTm k) = some k := by
+    intro k; induction k with | zero => rfl | succ k ih => simp [numeralTm, evalClosedUnder, ih]
+  induction t with
+  | zero => rfl
+  | var i =>
+    have he := evalClosedUnder_openNum_step v nd ns (.var i)
+    cases h2 : evalClosedUnder nd (v :: ns) (.var i) with
+    | some w =>
+      rw [h2] at he
+      unfold normTm
+      rw [he, h2]
+    | none =>
+      have h1 : evalClosedUnder (nd + 1) ns (.var i) = none := by
+        cases hc : evalClosedUnder (nd + 1) ns (.var i) with
+        | none => rfl
+        | some w =>
+          have hnt : normTm (nd + 1) ns (.var i) = numeralTm w := by unfold normTm; rw [hc]
+          rw [hnt, hnum] at he; rw [h2] at he; cases he
+      have hnt : normTm (nd + 1) ns (.var i) = .var i := by unfold normTm; rw [h1]
+      rw [hnt] at he ⊢
+      unfold normTm
+      rw [he, h2]
+  | succ a ih =>
+    have he := evalClosedUnder_openNum_step v nd ns (.succ a)
+    cases h2 : evalClosedUnder nd (v :: ns) (.succ a) with
+    | some w =>
+      rw [h2] at he
+      unfold normTm
+      rw [he, h2]
+    | none =>
+      have h1 : evalClosedUnder (nd + 1) ns (.succ a) = none := by
+        cases hc : evalClosedUnder (nd + 1) ns (.succ a) with
+        | none => rfl
+        | some w =>
+          have hnt : normTm (nd + 1) ns (.succ a) = numeralTm w := by unfold normTm; rw [hc]
+          rw [hnt, hnum] at he; rw [h2] at he; cases he
+      have hnt : normTm (nd + 1) ns (.succ a) = .succ (normTm (nd + 1) ns a) := by
+        rw [normTm.eq_3, h1]
+      rw [hnt] at he ⊢
+      unfold normTm
+      rw [he, h2]
+      exact congrArg Tm.succ ih
+  | add a b iha ihb =>
+    have he := evalClosedUnder_openNum_step v nd ns (.add a b)
+    cases h2 : evalClosedUnder nd (v :: ns) (.add a b) with
+    | some w =>
+      rw [h2] at he
+      unfold normTm
+      rw [he, h2]
+    | none =>
+      have h1 : evalClosedUnder (nd + 1) ns (.add a b) = none := by
+        cases hc : evalClosedUnder (nd + 1) ns (.add a b) with
+        | none => rfl
+        | some w =>
+          have hnt : normTm (nd + 1) ns (.add a b) = numeralTm w := by unfold normTm; rw [hc]
+          rw [hnt, hnum] at he; rw [h2] at he; cases he
+      have hnt : normTm (nd + 1) ns (.add a b) = .add (normTm (nd + 1) ns a) (normTm (nd + 1) ns b) := by
+        rw [normTm.eq_4, h1]
+      rw [hnt] at he ⊢
+      unfold normTm
+      rw [he, h2]
+      simp [iha, ihb]
+  | mul a b iha ihb =>
+    have he := evalClosedUnder_openNum_step v nd ns (.mul a b)
+    cases h2 : evalClosedUnder nd (v :: ns) (.mul a b) with
+    | some w =>
+      rw [h2] at he
+      unfold normTm
+      rw [he, h2]
+    | none =>
+      have h1 : evalClosedUnder (nd + 1) ns (.mul a b) = none := by
+        cases hc : evalClosedUnder (nd + 1) ns (.mul a b) with
+        | none => rfl
+        | some w =>
+          have hnt : normTm (nd + 1) ns (.mul a b) = numeralTm w := by unfold normTm; rw [hc]
+          rw [hnt, hnum] at he; rw [h2] at he; cases he
+      have hnt : normTm (nd + 1) ns (.mul a b) = .mul (normTm (nd + 1) ns a) (normTm (nd + 1) ns b) := by
+        rw [normTm.eq_5, h1]
+      rw [hnt] at he ⊢
+      unfold normTm
+      rw [he, h2]
+      simp [iha, ihb]
+
+theorem normFormula_openNum (v nd sd : Nat) (ns : List Nat) (ss : List Name) (f : Formula) :
+    (normFormula (nd + 1) sd ns ss f).openNum v nd = normFormula nd sd (v :: ns) ss f := by
+  induction f generalizing nd sd with
+  | bot | truth => rfl
+  | eqN a b => simp [normFormula, NormFormula.openNum, normTm_openNum_step]
+  | mem t x => simp [normFormula, NormFormula.openNum, normTm_openNum_step]
+  | neg a ih => simp [normFormula, NormFormula.openNum, ih]
+  | imp a b iha ihb => simp [normFormula, NormFormula.openNum, iha, ihb]
+  | and a b iha ihb => simp [normFormula, NormFormula.openNum, iha, ihb]
+  | or a b iha ihb => simp [normFormula, NormFormula.openNum, iha, ihb]
+  | iff a b iha ihb => simp [normFormula, NormFormula.openNum, iha, ihb]
+  | all ty a ih => cases ty <;> simp [normFormula, NormFormula.openNum, ih]
+  | ex ty a ih => cases ty <;> simp [normFormula, NormFormula.openNum, ih]
+
+theorem normFormula_openSet (nm : Name) (nd sd : Nat) (ns : List Nat) (ss : List Name) (f : Formula) :
+    (normFormula nd (sd + 1) ns ss f).openSet nm sd = normFormula nd sd ns (nm :: ss) f := by
+  induction f generalizing nd sd with
+  | bot | truth | eqN _ _ => rfl
+  | mem t x =>
+    simp only [normFormula, resolveSetSlot]
+    by_cases h1 : x < sd + 1
+    · simp only [h1, ↓reduceIte, NormFormula.openSet]
+      by_cases h2 : x < sd
+      · simp [h2]
+      · have hx : x = sd := by omega
+        subst hx
+        simp
+    · have h2 : ¬ (x < sd) := by omega
+      have hpos : x - sd = (x - (sd + 1)) + 1 := by omega
+      simp [h1, h2, NormFormula.openSet, hpos]
+  | neg a ih => simp [normFormula, NormFormula.openSet, ih]
+  | imp a b iha ihb => simp [normFormula, NormFormula.openSet, iha, ihb]
+  | and a b iha ihb => simp [normFormula, NormFormula.openSet, iha, ihb]
+  | or a b iha ihb => simp [normFormula, NormFormula.openSet, iha, ihb]
+  | iff a b iha ihb => simp [normFormula, NormFormula.openSet, iha, ihb]
+  | all ty a ih => cases ty <;> simp [normFormula, NormFormula.openSet, ih]
+  | ex ty a ih => cases ty <;> simp [normFormula, NormFormula.openSet, ih]
+
+/-- Compile a `NormFormula` into its `ResolvedProto` (`value` semantics). -/
+def NormFormula.toResolvedProto : NormFormula → ResolvedProto
+  | .bot => .bot
+  | .truth => .p .bot .bot
+  | .imp a b => .p a.toResolvedProto b.toResolvedProto
+  | .neg a => .p a.toResolvedProto .bot
+  | .and a b => .p (.p a.toResolvedProto (.p b.toResolvedProto .bot)) .bot
+  | .or a b => .p (.p a.toResolvedProto .bot) (.p (.p b.toResolvedProto .bot) .bot)
+  | .iff a b =>
+    .p (.p (.p a.toResolvedProto b.toResolvedProto) (.p (.p b.toResolvedProto a.toResolvedProto) .bot)) .bot
+  | f => .atom f
+
+theorem resolveProtoExact_value (ns : List Nat) (ss : List Name) (f : Formula) :
+    resolveProtoExact ns ss (value f) = (normFormula 0 0 ns ss f).toResolvedProto := by
+  induction f with
+  | bot | truth | eqN _ _ | mem _ _ => rfl
+  | all s _ | ex s _ => cases s <;> rfl
+  | neg a ih => simp [value, resolveProtoExact, normFormula, NormFormula.toResolvedProto, ih]
+  | imp a b iha ihb => simp [value, resolveProtoExact, normFormula, NormFormula.toResolvedProto, iha, ihb]
+  | and a b iha ihb =>
+    simp [value, Z2LexicalPropositionalCompiler.pair, resolveProtoExact, normFormula,
+      NormFormula.toResolvedProto, iha, ihb]
+  | or a b iha ihb =>
+    simp [value, Z2LexicalPropositionalCompiler.either, resolveProtoExact, normFormula,
+      NormFormula.toResolvedProto, iha, ihb]
+  | iff a b iha ihb =>
+    simp [value, Z2LexicalPropositionalCompiler.pair, resolveProtoExact, normFormula,
+      NormFormula.toResolvedProto, iha, ihb]
+
+/-! ### 3. `Layout` and Runtime execution helpers -/
+
+theorem evalAll_map_slot_refs {env : Env} {lay : Layout} {caps : List Nat} {rs : List Ref}
+    (h : caps.mapM (readRefSlot env lay) = .ok rs) :
+    ∃ idxs, caps.mapM (fun i => (lay.refSlot i).elim (Except.error Error.badArgument) Except.ok) = .ok idxs ∧
+      evalAll env (idxs.map Expr.slot) = .ok (rs.map Value.ref) := by
+  induction caps generalizing rs with
+  | nil =>
+    simp only [List.mapM_nil, Pure.pure, Except.pure, Except.ok.injEq] at h
+    subst h
+    exact ⟨[], rfl, rfl⟩
+  | cons i is ih =>
+    rw [List.mapM_cons] at h
+    cases hi : readRefSlot env lay i with
+    | error e => simp [hi, Bind.bind, Except.bind] at h
+    | ok r =>
+      cases his : is.mapM (readRefSlot env lay) with
+      | error e => simp [hi, his, Bind.bind, Except.bind] at h
+      | ok rs' =>
+        simp only [hi, his, Bind.bind, Except.bind, Pure.pure, Except.pure, Except.ok.injEq] at h
+        subst rs
+        unfold readRefSlot at hi
+        cases hslot : lay.refSlot i with
+        | none => simp [hslot] at hi
+        | some idx =>
+          simp only [hslot] at hi
+          unfold evalRef at hi
+          cases hev : eval env (.slot idx) with
+          | error e => simp [hev, Bind.bind, Except.bind] at hi
+          | ok v =>
+            cases v with
+            | num _ | set _ => simp [hev, Bind.bind, Except.bind] at hi
+            | ref r0 =>
+              simp only [hev, Bind.bind, Except.bind, Pure.pure, Except.pure, Except.ok.injEq] at hi
+              subst r0
+              obtain ⟨idxs', hidxs', hev'⟩ := ih his
+              refine ⟨idx :: idxs', ?_, ?_⟩
+              · rw [List.mapM_cons, hslot, hidxs']; rfl
+              · unfold evalAll at hev' ⊢
+                rw [List.map_cons, List.mapM_cons, hev, hev']; rfl
+
+theorem evalAll_append {env : Env} {e1 e2 : List Expr} {v1 v2 : Env}
+    (h1 : evalAll env e1 = .ok v1) (h2 : evalAll env e2 = .ok v2) :
+    evalAll env (e1 ++ e2) = .ok (v1 ++ v2) := by
+  induction e1 generalizing v1 with
+  | nil =>
+    unfold evalAll at h1
+    simp only [List.mapM_nil, Pure.pure, Except.pure, Except.ok.injEq] at h1
+    subst h1; exact h2
+  | cons x xs ih =>
+    unfold evalAll at h1 ⊢
+    rw [List.cons_append, List.mapM_cons]
+    rw [List.mapM_cons] at h1
+    cases hx : eval env x with
+    | error e => simp [hx, Bind.bind, Except.bind] at h1
+    | ok vx =>
+      cases hxs : xs.mapM (eval env) with
+      | error e => simp [hx, hxs, Bind.bind, Except.bind] at h1
+      | ok vxs =>
+        simp only [hx, hxs, Bind.bind, Except.bind, Pure.pure, Except.pure, Except.ok.injEq] at h1
+        subst v1
+        have hrec := ih hxs
+        unfold evalAll at hrec
+        simp only [hrec, Bind.bind, Except.bind, Pure.pure, Except.pure, List.cons_append]
+
+theorem evalAll_nums {env : Env} {lay : Layout} {ns : List Nat}
+    (h : readNums env lay = .ok ns) :
+    evalAll env (lay.nums.map Expr.slot) = .ok (ns.map Value.num) := by
+  unfold readNums at h
+  generalize lay.nums = idxs at h ⊢
+  induction idxs generalizing ns with
+  | nil =>
+    simp only [List.mapM_nil, Pure.pure, Except.pure, Except.ok.injEq] at h
+    subst h; rfl
+  | cons idx rest ih =>
+    rw [List.mapM_cons] at h
+    cases hx : evalNum env (.slot idx) with
+    | error e => simp [hx, Bind.bind, Except.bind] at h
+    | ok n =>
+      cases hrest : rest.mapM (fun i => evalNum env (.slot i)) with
+      | error e => simp [hx, hrest, Bind.bind, Except.bind] at h
+      | ok ns' =>
+        simp only [hx, hrest, Bind.bind, Except.bind, Pure.pure, Except.pure, Except.ok.injEq] at h
+        subst ns
+        unfold evalNum at hx
+        cases hev : eval env (.slot idx) with
+        | error e => simp [hev, Bind.bind, Except.bind] at hx
+        | ok v =>
+          cases v with
+          | ref _ | set _ => simp [hev, Bind.bind, Except.bind] at hx
+          | num n0 =>
+            simp only [hev, Bind.bind, Except.bind, Pure.pure, Except.pure, Except.ok.injEq] at hx
+            subst n0
+            have hrec := ih hrest
+            unfold evalAll at hrec ⊢
+            rw [List.map_cons, List.mapM_cons, hev, hrec]; rfl
+
+theorem evalAll_sets {env : Env} {lay : Layout} {ss : List Name}
+    (h : readSets env lay = .ok ss) :
+    evalAll env (lay.sets.map Expr.slot) = .ok (ss.map Value.set) := by
+  unfold readSets at h
+  generalize lay.sets = idxs at h ⊢
+  induction idxs generalizing ss with
+  | nil =>
+    simp only [List.mapM_nil, Pure.pure, Except.pure, Except.ok.injEq] at h
+    subst h; rfl
+  | cons idx rest ih =>
+    rw [List.mapM_cons] at h
+    cases hx : evalSet env (.slot idx) with
+    | error e => simp [hx, Bind.bind, Except.bind] at h
+    | ok nm =>
+      cases hrest : rest.mapM (fun i => evalSet env (.slot i)) with
+      | error e => simp [hx, hrest, Bind.bind, Except.bind] at h
+      | ok ss' =>
+        simp only [hx, hrest, Bind.bind, Except.bind, Pure.pure, Except.pure, Except.ok.injEq] at h
+        subst ss
+        unfold evalSet at hx
+        cases hev : eval env (.slot idx) with
+        | error e => simp [hev, Bind.bind, Except.bind] at hx
+        | ok v =>
+          cases v with
+          | ref _ | num _ => simp [hev, Bind.bind, Except.bind] at hx
+          | set nm0 =>
+            simp only [hev, Bind.bind, Except.bind, Pure.pure, Except.pure, Except.ok.injEq] at hx
+            subst nm0
+            have hrec := ih hrest
+            unfold evalAll at hrec ⊢
+            rw [List.map_cons, List.mapM_cons, hev, hrec]; rfl
+
+theorem readNums_shift_cons {v : Value} {env : Env} {lay : Layout} {ns : List Nat}
+    (h : readNums env lay = .ok ns) :
+    readNums (v :: env) ⟨lay.refs, lay.nums.map (· + 1), lay.sets⟩ = .ok ns := by
+  unfold readNums at h ⊢
+  generalize lay.nums = idxs at h ⊢
+  induction idxs generalizing ns with
+  | nil => exact h
+  | cons idx rest ih =>
+    rw [List.mapM_cons] at h
+    cases hx : evalNum env (.slot idx) with
+    | error e => simp [hx, Bind.bind, Except.bind] at h
+    | ok n =>
+      cases hrest : rest.mapM (fun i => evalNum env (.slot i)) with
+      | error e => simp [hx, hrest, Bind.bind, Except.bind] at h
+      | ok ns' =>
+        simp only [hx, hrest, Bind.bind, Except.bind, Pure.pure, Except.pure, Except.ok.injEq] at h
+        subst ns
+        simp only [List.map_cons, List.mapM_cons]
+        have hx' : evalNum (v :: env) (.slot (idx + 1)) = .ok n := hx
+        rw [hx', ih hrest]; rfl
+
+theorem readSets_shift_cons {v : Value} {env : Env} {lay : Layout} {ss : List Name}
+    (h : readSets env lay = .ok ss) :
+    readSets (v :: env) ⟨lay.refs, lay.nums, lay.sets.map (· + 1)⟩ = .ok ss := by
+  unfold readSets at h ⊢
+  generalize lay.sets = idxs at h ⊢
+  induction idxs generalizing ss with
+  | nil => exact h
+  | cons idx rest ih =>
+    rw [List.mapM_cons] at h
+    cases hx : evalSet env (.slot idx) with
+    | error e => simp [hx, Bind.bind, Except.bind] at h
+    | ok nm =>
+      cases hrest : rest.mapM (fun i => evalSet env (.slot i)) with
+      | error e => simp [hx, hrest, Bind.bind, Except.bind] at h
+      | ok ss' =>
+        simp only [hx, hrest, Bind.bind, Except.bind, Pure.pure, Except.pure, Except.ok.injEq] at h
+        subst ss
+        simp only [List.map_cons, List.mapM_cons]
+        have hx' : evalSet (v :: env) (.slot (idx + 1)) = .ok nm := hx
+        rw [hx', ih hrest]; rfl
+
+theorem readRefSlot_mkBodyLayout_none {rs : List Ref} {ns : List Nat} {ss : List Name}
+    {inputRefs capRefs i : Nat} (hlen : rs.length = inputRefs + capRefs) (hi : i < rs.length) :
+    readRefSlot (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set)
+      (mkBodyLayout none inputRefs capRefs ns.length ss.length) i = .ok rs[i] := by
+  have hi' : i < inputRefs + capRefs := by omega
+  simp only [readRefSlot, Layout.refSlot, mkBodyLayout, List.getElem?_range hi',
+    evalRef, eval, List.append_assoc]
+  rw [List.getElem?_append_left (by simp; omega), List.getElem?_map, List.getElem?_eq_getElem hi]
+  rfl
+
+theorem readRefSlot_mkBodyLayout_formal {s : Ty} {v : Value} {rs : List Ref} {ns : List Nat} {ss : List Name}
+    {inputRefs capRefs i : Nat} (hlen : rs.length = inputRefs + capRefs) (hi : i < rs.length) :
+    readRefSlot (v :: (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set))
+      (mkBodyLayout (some s) inputRefs capRefs ns.length ss.length) i = .ok rs[i] := by
+  have hi' : i < inputRefs + capRefs := by omega
+  cases s <;>
+  · simp only [readRefSlot, Layout.refSlot, mkBodyLayout, List.getElem?_map, List.getElem?_range hi',
+      Option.map_some, evalRef, eval, List.getElem?_cons_succ, List.append_assoc]
+    rw [List.getElem?_append_left (by simp; omega), List.getElem?_map, List.getElem?_eq_getElem hi]
+    rfl
+
+private theorem list_range_succ_map_add (k b : Nat) :
+    (List.range (k + 1)).map (· + b) = b :: (List.range k).map (· + (b + 1)) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [List.range_succ, List.map_append, ih, List.range_succ, List.map_append]
+    simp only [List.map_singleton, List.cons_append]
+    have hadd : k + 1 + b = k + (b + 1) := by omega
+    rw [hadd]
+
+private theorem mapM_evalNum_range (base : Nat) (pre : Env) (ns : List Nat) (post : Env)
+    (hlen : pre.length = base) :
+    ((List.range ns.length).map (· + base)).mapM (fun i => evalNum (pre ++ ns.map Value.num ++ post) (.slot i)) =
+      .ok ns := by
+  induction ns generalizing pre base with
+  | nil => rfl
+  | cons n ns ih =>
+    simp only [List.length_cons, list_range_succ_map_add, List.mapM_cons]
+    have h0 : evalNum (pre ++ (n :: ns).map Value.num ++ post) (.slot base) = .ok n := by
+      simp only [evalNum, eval, List.map_cons, List.append_assoc]
+      rw [List.getElem?_append_right (by omega), hlen, Nat.sub_self]
+      rfl
+    have hrest : ((List.range ns.length).map (· + (base + 1))).mapM
+        (fun i => evalNum (pre ++ (n :: ns).map Value.num ++ post) (.slot i)) = .ok ns := by
+      have happ : pre ++ (n :: ns).map Value.num ++ post =
+          (pre ++ [Value.num n]) ++ ns.map Value.num ++ post := by simp [List.append_assoc]
+      rw [happ]
+      exact ih (base + 1) (pre ++ [Value.num n]) (by simp [hlen])
+    rw [h0, hrest]; rfl
+
+private theorem mapM_evalSet_range (base : Nat) (pre : Env) (ss : List Name) (post : Env)
+    (hlen : pre.length = base) :
+    ((List.range ss.length).map (· + base)).mapM (fun i => evalSet (pre ++ ss.map Value.set ++ post) (.slot i)) =
+      .ok ss := by
+  induction ss generalizing pre base with
+  | nil => rfl
+  | cons nm ss ih =>
+    simp only [List.length_cons, list_range_succ_map_add, List.mapM_cons]
+    have h0 : evalSet (pre ++ (nm :: ss).map Value.set ++ post) (.slot base) = .ok nm := by
+      simp only [evalSet, eval, List.map_cons, List.append_assoc]
+      rw [List.getElem?_append_right (by omega), hlen, Nat.sub_self]
+      rfl
+    have hrest : ((List.range ss.length).map (· + (base + 1))).mapM
+        (fun i => evalSet (pre ++ (nm :: ss).map Value.set ++ post) (.slot i)) = .ok ss := by
+      have happ : pre ++ (nm :: ss).map Value.set ++ post =
+          (pre ++ [Value.set nm]) ++ ss.map Value.set ++ post := by simp [List.append_assoc]
+      rw [happ]
+      exact ih (base + 1) (pre ++ [Value.set nm]) (by simp [hlen])
+    rw [h0, hrest]; rfl
+
+theorem readNums_mkBodyLayout_none {rs : List Ref} {ns : List Nat} {ss : List Name}
+    {inputRefs capRefs : Nat} (hlen : rs.length = inputRefs + capRefs) :
+    readNums (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set)
+      (mkBodyLayout none inputRefs capRefs ns.length ss.length) = .ok ns := by
+  unfold readNums mkBodyLayout
+  exact mapM_evalNum_range (inputRefs + capRefs) (rs.map Value.ref) ns (ss.map Value.set) (by simp [hlen])
+
+theorem readSets_mkBodyLayout_none {rs : List Ref} {ns : List Nat} {ss : List Name}
+    {inputRefs capRefs : Nat} (hlen : rs.length = inputRefs + capRefs) :
+    readSets (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set)
+      (mkBodyLayout none inputRefs capRefs ns.length ss.length) = .ok ss := by
+  unfold readSets mkBodyLayout
+  dsimp only
+  have h1 : (List.range ss.length).map (fun x => x + (inputRefs + capRefs) + ns.length) =
+      (List.range ss.length).map (fun x => x + (inputRefs + capRefs + ns.length)) := by
+    apply List.map_congr_left; intro x _; omega
+  rw [h1]
+  have happ : rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set =
+      (rs.map Value.ref ++ ns.map Value.num) ++ ss.map Value.set ++ [] := by simp
+  rw [happ]
+  exact mapM_evalSet_range (inputRefs + capRefs + ns.length) (rs.map Value.ref ++ ns.map Value.num) ss []
+    (by simp [hlen])
+
+theorem readNums_mkBodyLayout_num {v : Nat} {rs : List Ref} {ns : List Nat} {ss : List Name}
+    {inputRefs capRefs : Nat} (hlen : rs.length = inputRefs + capRefs) :
+    readNums (Value.num v :: (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set))
+      (mkBodyLayout (some .num) inputRefs capRefs ns.length ss.length) = .ok (v :: ns) := by
+  unfold readNums mkBodyLayout
+  dsimp only
+  simp only [List.mapM_cons]
+  have h0 : evalNum (Value.num v :: (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set)) (.slot 0) = .ok v := rfl
+  have h1 : (List.range ns.length).map (fun x => x + 1 + (inputRefs + capRefs)) =
+      (List.range ns.length).map (fun x => x + (1 + (inputRefs + capRefs))) := by
+    apply List.map_congr_left; intro x _; omega
+  rw [h0, h1]
+  have happ : Value.num v :: (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set) =
+      (Value.num v :: rs.map Value.ref) ++ ns.map Value.num ++ ss.map Value.set := by simp
+  rw [happ, mapM_evalNum_range (1 + (inputRefs + capRefs)) (Value.num v :: rs.map Value.ref) ns (ss.map Value.set)
+    (by simp [hlen]; omega)]
+  rfl
+
+theorem readSets_mkBodyLayout_num {v : Nat} {rs : List Ref} {ns : List Nat} {ss : List Name}
+    {inputRefs capRefs : Nat} (hlen : rs.length = inputRefs + capRefs) :
+    readSets (Value.num v :: (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set))
+      (mkBodyLayout (some .num) inputRefs capRefs ns.length ss.length) = .ok ss := by
+  unfold readSets mkBodyLayout
+  dsimp only
+  have h1 : (List.range ss.length).map (fun x => x + 1 + (inputRefs + capRefs) + ns.length) =
+      (List.range ss.length).map (fun x => x + (1 + (inputRefs + capRefs) + ns.length)) := by
+    apply List.map_congr_left; intro x _; omega
+  rw [h1]
+  have happ : Value.num v :: (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set) =
+      (Value.num v :: (rs.map Value.ref ++ ns.map Value.num)) ++ ss.map Value.set ++ [] := by simp
+  rw [happ]
+  exact mapM_evalSet_range (1 + (inputRefs + capRefs) + ns.length)
+    (Value.num v :: (rs.map Value.ref ++ ns.map Value.num)) ss [] (by simp [hlen]; omega)
+
+theorem readNums_mkBodyLayout_set {nm : Name} {rs : List Ref} {ns : List Nat} {ss : List Name}
+    {inputRefs capRefs : Nat} (hlen : rs.length = inputRefs + capRefs) :
+    readNums (Value.set nm :: (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set))
+      (mkBodyLayout (some .set) inputRefs capRefs ns.length ss.length) = .ok ns := by
+  unfold readNums mkBodyLayout
+  dsimp only
+  have h1 : (List.range ns.length).map (fun x => x + 1 + (inputRefs + capRefs)) =
+      (List.range ns.length).map (fun x => x + (1 + (inputRefs + capRefs))) := by
+    apply List.map_congr_left; intro x _; omega
+  rw [h1]
+  have happ : Value.set nm :: (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set) =
+      (Value.set nm :: rs.map Value.ref) ++ ns.map Value.num ++ ss.map Value.set := by simp
+  rw [happ]
+  exact mapM_evalNum_range (1 + (inputRefs + capRefs)) (Value.set nm :: rs.map Value.ref) ns (ss.map Value.set)
+    (by simp [hlen]; omega)
+
+theorem readSets_mkBodyLayout_set {nm : Name} {rs : List Ref} {ns : List Nat} {ss : List Name}
+    {inputRefs capRefs : Nat} (hlen : rs.length = inputRefs + capRefs) :
+    readSets (Value.set nm :: (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set))
+      (mkBodyLayout (some .set) inputRefs capRefs ns.length ss.length) = .ok (nm :: ss) := by
+  unfold readSets mkBodyLayout
+  dsimp only
+  simp only [List.mapM_cons]
+  have h0 : evalSet (Value.set nm :: (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set)) (.slot 0) = .ok nm := rfl
+  have h1 : (List.range ss.length).map (fun x => x + 1 + (inputRefs + capRefs) + ns.length) =
+      (List.range ss.length).map (fun x => x + (1 + (inputRefs + capRefs) + ns.length)) := by
+    apply List.map_congr_left; intro x _; omega
+  rw [h0, h1]
+  have happ : Value.set nm :: (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set) =
+      (Value.set nm :: (rs.map Value.ref ++ ns.map Value.num)) ++ ss.map Value.set ++ [] := by simp
+  rw [happ, mapM_evalSet_range (1 + (inputRefs + capRefs) + ns.length)
+    (Value.set nm :: (rs.map Value.ref ++ ns.map Value.num)) ss [] (by simp [hlen]; omega)]
+  rfl
+
+theorem readNums_batchBodyLayout (tokRef prevRef stepRef : Ref) (idx : Nat) (ns : List Nat) (ss : List Name) :
+    readNums (Value.ref tokRef :: Value.num idx :: Value.ref prevRef :: Value.ref stepRef ::
+        (ns.map Value.num ++ ss.map Value.set))
+      (batchBodyLayout ns.length ss.length) = .ok (idx :: ns) := by
+  unfold readNums batchBodyLayout
+  simp only [List.mapM_cons]
+  have h0 : evalNum (Value.ref tokRef :: Value.num idx :: Value.ref prevRef :: Value.ref stepRef ::
+      (ns.map Value.num ++ ss.map Value.set)) (.slot 1) = .ok idx := rfl
+  rw [h0]
+  have happ : Value.ref tokRef :: Value.num idx :: Value.ref prevRef :: Value.ref stepRef ::
+      (ns.map Value.num ++ ss.map Value.set) =
+      [Value.ref tokRef, Value.num idx, Value.ref prevRef, Value.ref stepRef] ++ ns.map Value.num ++ ss.map Value.set := by
+    simp
+  rw [happ, mapM_evalNum_range 4 [Value.ref tokRef, Value.num idx, Value.ref prevRef, Value.ref stepRef]
+    ns (ss.map Value.set) rfl]
+  rfl
+
+theorem readSets_batchBodyLayout (tokRef prevRef stepRef : Ref) (idx : Nat) (ns : List Nat) (ss : List Name) :
+    readSets (Value.ref tokRef :: Value.num idx :: Value.ref prevRef :: Value.ref stepRef ::
+        (ns.map Value.num ++ ss.map Value.set))
+      (batchBodyLayout ns.length ss.length) = .ok ss := by
+  unfold readSets batchBodyLayout
+  dsimp only
+  have h1 : (List.range ss.length).map (fun x => x + 4 + ns.length) =
+      (List.range ss.length).map (fun x => x + (4 + ns.length)) := by
+    apply List.map_congr_left; intro x _; omega
+  rw [h1]
+  have happ : Value.ref tokRef :: Value.num idx :: Value.ref prevRef :: Value.ref stepRef ::
+      (ns.map Value.num ++ ss.map Value.set) =
+      ([Value.ref tokRef, Value.num idx, Value.ref prevRef, Value.ref stepRef] ++ ns.map Value.num) ++
+        ss.map Value.set ++ [] := by simp
+  rw [happ]
+  exact mapM_evalSet_range (4 + ns.length)
+    ([Value.ref tokRef, Value.num idx, Value.ref prevRef, Value.ref stepRef] ++ ns.map Value.num)
+    ss [] (by simp; omega)
+
+/-- Unify the `openValue` fast path and the `interfaceCompat` fallback at `EmitComp.Head.openPack`:
+whenever the semantic preconditions hold, `stepRow` produces the exact same `copyView` state. -/
+theorem stepRow_openPack_exact {s : RTState} {env : Env} {cr : Z2LexicalClosedBookEmitComp.Row}
+    {owner tokIdx calIdx : Nat} {nTm : Tm} {fwd : Z2LexicalClosedBookEmitComp.OpenForward}
+    {tok cal mRef payRef : Ref} {qE mE payE calE : Entry} {ownerNm : Name}
+    {rec : Recipe} {n : Nat} {tag gotTag : Interface}
+    (hhead : cr.head = .openPack owner tokIdx nTm calIdx fwd)
+    (htokSlot : readRefSlot env s.layout tokIdx = .ok tok)
+    (hcalSlot : readRefSlot env s.layout calIdx = .ok cal)
+    (hguard : scopeGuard s.kernel = true)
+    (htokRead : Z2LexicalProofKernel.read s.kernel tok = .ok qE)
+    (htokVal : qE.value = .packed mRef n payRef tag)
+    (hmRead : Z2LexicalProofKernel.read s.kernel mRef = .ok mE)
+    (hmVal : mE.value = .marker ownerNm rec)
+    (hpayRead : Z2LexicalProofKernel.read s.kernel payRef = .ok payE)
+    (hcalRead : Z2LexicalProofKernel.read s.kernel cal = .ok calE)
+    (hcalRole : (∃ q, calE.value = .closure q) ∨ (∃ t, calE.value = .terminal t))
+    (hmLt : mRef.pos < tok.pos)
+    (hpLt : payRef.pos < tok.pos)
+    (hpub : publicInterface s.kernel payE.value = some gotTag)
+    (hcompat : interfaceCompat gotTag tag = true)
+    (htagEq : tag = rec.atNum n)
+    (hcalNew : ∃ e, Z2LexicalProofKernel.read (copyView s.kernel (viewAt s.kernel mRef.pos) tok) cal = .ok e)
+    (hmovNew : ∃ e, Z2LexicalProofKernel.read (copyView s.kernel (viewAt s.kernel mRef.pos) tok)
+        ((viewAt s.kernel mRef.pos).ref payRef) = .ok e) :
+    let w := viewAt s.kernel mRef.pos
+    let k' := { copyView s.kernel w tok with focus := .invoke cal [.ref (w.ref payRef)] }
+    stepRow s env (.previous (.previous (.previous (.previous (.comprehension cr))))) =
+      .ok (.step ⟨k', s.layout, movedMetasOf s w ++ s.metas, s.transports⟩) := by
+  let w := viewAt s.kernel mRef.pos
+  let k' := { copyView s.kernel w tok with focus := .invoke cal [.ref (w.ref payRef)] }
+  obtain ⟨eCal, heCal⟩ := hcalNew
+  obtain ⟨eMov, heMov⟩ := hmovNew
+  simp only [stepRow, hhead, htokSlot, hcalSlot, Bind.bind, Except.bind, Pure.pure, Except.pure]
+  cases ho : openValue s.kernel tok cal with
+  | ok res =>
+    unfold openValue at ho
+    rcases hcalRole with ⟨q, hq⟩ | ⟨t, ht⟩
+    · simp only [hguard, ↓reduceIte, htokRead, htokVal, hmRead, hmVal,
+        hpayRead, hcalRead, hq, hmLt, hpLt, Bind.bind, Except.bind, Pure.pure, Except.pure] at ho
+      split at ho
+      · simp only [heCal, heMov] at ho
+        split at ho
+        · simp only [Except.ok.injEq] at ho
+          subst ho
+          simp [htokRead, htokVal, movedMetasOf]
+        · cases ho
+      · cases ho
+    · simp only [hguard, ↓reduceIte, htokRead, htokVal, hmRead, hmVal,
+        hpayRead, hcalRead, ht, hmLt, hpLt, Bind.bind, Except.bind, Pure.pure, Except.pure] at ho
+      split at ho
+      · simp only [heCal, heMov] at ho
+        split at ho
+        · simp only [Except.ok.injEq] at ho
+          subst ho
+          simp [htokRead, htokVal, movedMetasOf]
+        · cases ho
+      · cases ho
+  | error err =>
+    subst htagEq
+    rcases hcalRole with ⟨q, hq⟩ | ⟨t, ht⟩
+    · simp only [hguard, ↓reduceIte, htokRead, htokVal, hmRead, hmVal,
+        hpayRead, hcalRead, hq, hmLt, hpLt, hpub, hcompat, beq_self_eq_true,
+        decide_true, Bool.and_self, heCal, heMov]
+      rfl
+    · simp only [hguard, ↓reduceIte, htokRead, htokVal, hmRead, hmVal,
+        hpayRead, hcalRead, ht, hmLt, hpLt, hpub, hcompat, beq_self_eq_true,
+        decide_true, Bool.and_self, heCal, heMov]
+      rfl
+
+/-! ### 4. Scope / Read / Active / KnownName transport across `copyView` -/
+
+theorem copyView_read_old {s : State} {b : Nat} {tok r : Ref} {e : Entry}
+    (hc : s.cursor ≤ s.directory.length)
+    (hb : b ≤ tok.pos) (htok : tok.pos < s.cursor)
+    (hr : Z2LexicalProofKernel.read s r = .ok e) :
+    Z2LexicalProofKernel.read (copyView s (viewAt s b) tok) r = .ok e := by
+  obtain ⟨hrlt, hget, hser⟩ := fetch_iff.mp hr
+  have hcur : (copyView s (viewAt s b) tok).cursor = s.cursor + (tok.pos - b) := by
+    simp [copyView, viewAt, View.ref, hb, htok]
+  have hpre_len : (s.directory.take s.cursor).length = s.cursor := by
+    simp [Nat.min_eq_left hc]
+  apply fetch_iff.mpr
+  refine ⟨by rw [hcur]; omega, ?_, hser⟩
+  change (s.directory.take s.cursor ++ _)[r.pos]? = some e
+  rw [List.getElem?_append_left (by omega), List.getElem?_take_of_lt hrlt]
+  exact hget
+
+theorem copyView_read_moved {s : State} {b : Nat} {tok r : Ref} {e : Entry}
+    (hc : s.cursor ≤ s.directory.length)
+    (hb : b ≤ tok.pos) (htok : tok.pos < s.cursor)
+    (hlo : b ≤ r.pos) (hhi : r.pos < tok.pos)
+    (hr : Z2LexicalProofKernel.read s r = .ok e) :
+    let w := viewAt s b
+    Z2LexicalProofKernel.read (copyView s w tok) (w.ref r) =
+      .ok ⟨s.nextSerial + r.pos, e.authored, w.record e.value⟩ := by
+  obtain ⟨hrlt, hget, _⟩ := fetch_iff.mp hr
+  have hcur : (copyView s (viewAt s b) tok).cursor = s.cursor + (tok.pos - b) := by
+    simp [copyView, viewAt, View.ref, hb, htok]
+  have hwpos : ((viewAt s b).ref r).pos = s.cursor + (r.pos - b) := by
+    simp [viewAt, View.ref, hlo, hrlt]
+  have hwser : ((viewAt s b).ref r).serial = s.nextSerial + r.pos := by
+    simp [viewAt, View.ref, hlo, hrlt]
+  have hpre_len : (s.directory.take s.cursor).length = s.cursor := by
+    simp [Nat.min_eq_left hc]
+  apply fetch_iff.mpr
+  refine ⟨by rw [hcur, hwpos]; omega, ?_, hwser⟩
+  change (s.directory.take s.cursor ++ _)[((viewAt s b).ref r).pos]? = some _
+  rw [hwpos, List.getElem?_append_right (by omega), hpre_len, Nat.add_sub_cancel_left]
+  rw [List.getElem?_map, List.getElem?_zipIdx, List.getElem?_drop]
+  have hbase : (viewAt s b).base = b := rfl
+  have hserb : (viewAt s b).serialBase = s.nextSerial := rfl
+  rw [hbase, List.getElem?_take_of_lt (by omega)]
+  have hidx : b + (r.pos - b) = r.pos := by omega
+  rw [hidx, hget, hserb]
+  rfl
+
+theorem copyView_scopeGuard {s : State} {b : Nat} {tok : Ref}
+    (hguard : scopeGuard s = true) (hb : b ≤ tok.pos) (htok : tok.pos < s.cursor) :
+    scopeGuard (copyView s (viewAt s b) tok) = true := by
+  have hcur : s.cursor ≤ s.directory.length := of_decide_eq_true (Bool.and_eq_true_iff.mp hguard).1
+  have hsafe : directoryRefsOK s = true := (Bool.and_eq_true_iff.mp hguard).2
+  have hdir := copy_scope s b tok hcur hsafe
+  have hlen : (copyView s (viewAt s b) tok).cursor ≤ (copyView s (viewAt s b) tok).directory.length := by
+    have hcur_eq : (copyView s (viewAt s b) tok).cursor = s.cursor + (tok.pos - b) := by
+      simp [copyView, viewAt, View.ref, hb, htok]
+    have hpre_len : (s.directory.take s.cursor).length = s.cursor := by simp [Nat.min_eq_left hcur]
+    have hbase : (viewAt s b).base = b := rfl
+    rw [hcur_eq]
+    simp only [copyView, List.length_append, hpre_len, List.length_map, List.length_zipIdx,
+      List.length_drop, hbase]
+    omega
+  exact Bool.and_eq_true_iff.mpr ⟨decide_eq_true hlen, hdir⟩
+
+theorem knownName_after_copyView_old {s : State} {b : Nat} {tok : Ref} {nm : Name}
+    (hc : s.cursor ≤ s.directory.length)
+    (hb : b ≤ tok.pos) (htok : tok.pos < s.cursor)
+    (hk : knownName s nm = true) :
+    knownName (copyView s (viewAt s b) tok) nm = true := by
+  cases nm with
+  | empty | driver => rfl
+  | owned ser =>
+    simp only [knownName, List.any_eq_true] at hk ⊢
+    obtain ⟨e, he, htest⟩ := hk
+    refine ⟨e, ?_, htest⟩
+    have hcur : (copyView s (viewAt s b) tok).cursor = s.cursor + (tok.pos - b) := by
+      simp [copyView, viewAt, View.ref, hb, htok]
+    have hpre_len : (s.directory.take s.cursor).length = s.cursor := by simp [Nat.min_eq_left hc]
+    change e ∈ (s.directory.take s.cursor ++ _).take (copyView s (viewAt s b) tok).cursor
+    rw [hcur, List.take_append, List.take_of_length_le (by omega)]
+    exact List.mem_append_left _ he
+
+/-! ### 5. Standalone BM4 Geometry Wrappers -/
+
+theorem validChain_prefix {s : Snap} {H tip d d' : Nat}
+    (h : validChain s H tip (List.range d) = true) (hle : d' ≤ d) :
+    validChain s H tip (List.range d') = true := by
+  simp only [validChain, Bool.and_eq_true_iff, List.all_eq_true, List.mem_range] at h ⊢
+  refine ⟨fun i hi => h.1 i (by omega), ?_⟩
+  intro pair hpair j hj
+  obtain ⟨i, k⟩ := pair
+  obtain ⟨_, hk, hidx⟩ := List.mem_zipIdx hpair
+  have hik : i = k := by simpa using hidx
+  have hj_lt : j < d' := List.mem_range.mp (List.mem_of_mem_drop hj)
+  obtain ⟨u, hu, hget⟩ := List.mem_iff_getElem.mp hj
+  have hdrop := @List.getElem_drop Nat (List.range d') (k + 1) u hu
+  rw [hget] at hdrop
+  have hj_eq : j = k + 1 + u := by simpa using hdrop
+  have hpair_big : (i, k) ∈ (List.range d).zipIdx := by
+    rw [List.mk_mem_zipIdx_iff_getElem?]
+    simp [hik, show k < d by omega]
+  have hj_big : j ∈ (List.range d).drop (k + 1) := by
+    refine List.mem_iff_getElem.mpr ⟨u, by simp; omega, ?_⟩
+    rw [List.getElem_drop]; simp [hj_eq]
+  exact h.2 (i, k) hpair_big j hj_big
+
+/-- Standalone BM4 `Call` step wrapper (independent of `World c`). -/
+theorem bm4_call {s : Snap} {height H row col grade : Nat}
+    (v : s.valid = true) (seeded : FromSeed height s.matrix)
+    (edge : ancestor s.matrix row col s.active = true)
+    (colLt : col < s.active)
+    (held : validChain s H col (List.range grade) = true) :
+    ∃ c : {c : Cert // Accepted s (.call row col grade) c},
+      Strict c.val.after.matrix s.matrix ∧
+      c.val.after.valid = true ∧
+      FromSeed height c.val.after.matrix ∧
+      Prefix s c.val.after ∧
+      validChain c.val.after H c.val.after.active (List.range grade) = true ∧
+      (∀ r i, r < row → ancestor s.matrix r i s.active = true →
+        ancestor c.val.after.matrix r i c.val.after.active = true) ∧
+      (∀ r i, ancestor s.matrix r i col = true →
+        ancestor c.val.after.matrix r i c.val.after.active = true) := by
+  obtain ⟨word, _⟩ := ordinary_call_certify_total (grade := grade) v edge
+  have newValid : word.val.after.valid = true := by
+    have eq := word.property.route
+    cases hx : expose s row col with
+    | none => simp [build, hx, Bind.bind, Option.bind] at eq
+    | some ex =>
+      cases hv : (ex.ready.expandAt (grade + 2) ex.ready.active).valid <;>
+        simp [build, hx, Z2LexicalBM4Shadow.require, hv, Bind.bind, Option.bind] at eq
+      rw [← eq]; exact hv
+  have tr := word.property.transport
+  simp only [fitsOp, Bool.and_eq_true_iff, decide_eq_true_eq] at tr
+  have above_rows : ∀ {u : Snap} {r i : Nat}, u.valid = true → rows u.matrix ≤ r → parent u.matrix r i = none := by
+    intro u r i ok outside
+    have hv := Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ok).1
+    obtain ⟨h, rect⟩ := rect_of_rectangular (Bool.and_eq_true_iff.mp hv.1).1
+    have hact := of_decide_eq_true hv.2
+    have ht : rows u.matrix = h := head_len_of_rect rect (by omega)
+    cases e : parent u.matrix r i with
+    | none => rfl
+    | some x => have := parent_row_bounded rect e; omega
+  have keep : Prefix s word.val.after := by
+    have hk := tr.1.1.2
+    simp only [keptPrefix, List.all_eq_true, Bool.and_eq_true_iff, decide_eq_true_eq, List.mem_range] at hk
+    refine Prefix.ofParents (Nat.le_of_eq tr.1.1.1.symm) (fun i hi => (hk i hi).1.symm) ?_
+    intro r i hi
+    by_cases h : r < max (rows s.matrix) (rows word.val.after.matrix)
+    · exact (hk i hi).2 r h
+    · rw [above_rows v (by omega), above_rows newValid (by omega)]
+  have incoming : ∀ r i, r < row → ancestor s.matrix r i s.active = true →
+      ancestor word.val.after.matrix r i word.val.after.active = true := by
+    intro r i low e
+    have lt := Z2LexicalPublicPack.ancestor_row_lt v e
+    have hh := tr.1.2
+    simp only [incomingBelow, List.all_eq_true, List.mem_range] at hh
+    exact hh r (by omega) i (List.contains_iff_mem.mp e)
+  have carried : ∀ r i, ancestor s.matrix r i col = true →
+      ancestor word.val.after.matrix r i word.val.after.active = true := by
+    intro r i e
+    have lt := Z2LexicalPublicPack.ancestor_row_lt v e
+    have hh := tr.2
+    simp only [capturedAt, List.all_eq_true, List.mem_range] at hh
+    exact hh r lt i (List.contains_iff_mem.mp e)
+  have running : validChain word.val.after H word.val.after.active (List.range grade) = true := by
+    simp only [validChain, Bool.and_eq_true_iff, List.all_eq_true] at held ⊢
+    refine ⟨fun i hi => carried H i (held.1 i hi), ?_⟩
+    intro pair hp j hj
+    have mem := List.mem_of_mem_drop hj
+    have hj_lt : j < col := (ancestor_gap (held.1 j mem)).1
+    exact keep.earlier H pair.1 j (Nat.lt_trans hj_lt colLt) (held.2 pair hp j hj)
+  exact ⟨word, accepted_strict word.property, newValid, word.property.fromSeed seeded,
+    keep, running, incoming, carried⟩
+
+/-- Standalone BM4 `Open` step wrapper: preserves old `Prefix`, relocates all copied cells,
+and preserves `validChain` for every copied cell when `g ≤ markerCol` (since `copyCol i = i` for `i < markerCol`). -/
+theorem bm4_open {s : Snap} {height H r marker token callerRow caller payloadRow payload : Nat}
+    (v : s.valid = true) (seeded : FromSeed height s.matrix)
+    (live : ancestor s.matrix r marker s.active = true)
+    (registered : ancestor s.matrix r marker token = true)
+    (before : token < s.active)
+    (low : callerRow < r)
+    (callerLive : ancestor s.matrix callerRow caller s.active = true)
+    (payloadLive : ancestor s.matrix payloadRow payload token = true) :
+    let m := openingMove s marker token
+    ∃ c : {c : Cert // Accepted s (.unpack r marker token 0) c},
+      Strict c.val.after.matrix s.matrix ∧
+      c.val.after.valid = true ∧
+      FromSeed height c.val.after.matrix ∧
+      c.val.after.active = m.newActive ∧
+      Prefix s c.val.after ∧
+      (∀ i < s.active, c.val.after.labels[m.copyCol i]? = s.labels[i]?) ∧
+      (∀ k i j, j < s.active → ancestor s.matrix k i j = true →
+        ancestor c.val.after.matrix k (m.copyCol i) (m.copyCol j) = true) ∧
+      (∀ j g, j < s.active → g ≤ marker → validChain s H j (List.range g) = true →
+        validChain c.val.after H (m.copyCol j) (List.range g) = true) ∧
+      (ancestor c.val.after.matrix callerRow caller c.val.after.active = true ∧
+        c.val.after.labels[caller]? = s.labels[caller]?) ∧
+      (ancestor c.val.after.matrix payloadRow (m.copyCol payload) c.val.after.active = true ∧
+        c.val.after.labels[m.copyCol payload]? = s.labels[payload]?) := by
+  obtain ⟨c, _, hact, _, links, hcal, hpay, hval, _, hseed, _⟩ :=
+    canonicalOpen (g := 0) v seeded live registered before low callerLive payloadLive
+  have hm_lt_tok : marker < token := (ancestor_gap registered).1
+  have hm_le_act : marker ≤ s.active := Nat.le_of_lt (ancestor_gap live).1
+  have hgrows : s.active ≤ c.val.after.active := by rw [hact]; omega
+  have hpre : Prefix s c.val.after :=
+    Prefix.ofParents hgrows (fun i hi => (links.oldLabels i hi).symm) links.oldParents
+  have hchain : ∀ j g, j < s.active → g ≤ marker → validChain s H j (List.range g) = true →
+      validChain c.val.after H ((openingMove s marker token).copyCol j) (List.range g) = true := by
+    intro j g hj hg hch
+    simp only [validChain, Bool.and_eq_true_iff, List.all_eq_true, List.mem_range] at hch ⊢
+    refine ⟨?_, ?_⟩
+    · intro i hi
+      have hmv := links.movedEdges H i j hj (hch.1 i hi)
+      rw [openingMove.before_pivot (by omega : i < marker)] at hmv
+      exact hmv
+    · intro pair hp k hk
+      obtain ⟨i, idx⟩ := pair
+      obtain ⟨_, hidx_lt, heq_i⟩ := List.mem_zipIdx hp
+      have hi_lt : i < g := by simp at hidx_lt heq_i; omega
+      have hk_lt : k < g := List.mem_range.mp (List.mem_of_mem_drop hk)
+      have hmv := links.movedEdges H i k (by omega) (hch.2 (i, idx) hp k hk)
+      rw [openingMove.before_pivot (by omega : i < marker),
+          openingMove.before_pivot (by omega : k < marker)] at hmv
+      exact hmv
+  exact ⟨c, accepted_strict c.property, hval, hseed, links.atToken, hpre,
+    fun i hi => (links.movedLabels i hi).symm,
+    links.movedEdges, hchain,
+    ⟨hcal.1, hcal.2.1⟩, hpay⟩
+
+/-- Standalone BM4 `Batch` step wrapper (for arbitrary `count : Nat`, both `0` and `n + 1`). -/
+theorem bm4_batch {s : Snap} {height H count cbRow baseAddr : Nat}
+    (v : s.valid = true) (seeded : FromSeed height s.matrix)
+    (cbLow : cbRow < H)
+    (chain2 : validChain s H s.active (List.range 2) = true) :
+    let slots := reserveSlots s 1 count 0
+    ∃ (c : {c : Cert // Accepted s (.reserve H 1 count 0 0) c}) (out : Snap),
+      Strict out.matrix s.matrix ∧
+      out.valid = true ∧
+      FromSeed height out.matrix ∧
+      slots.length = count ∧
+      out.active = c.val.after.active ∧
+      Prefix s out ∧
+      validChain out H out.active (List.range 1) = true ∧
+      (∀ j (hj : j < count),
+        slots[j]'(by simp [slots, reserveSlots]; exact hj) < out.active ∧
+        out.labels[slots[j]'(by simp [slots, reserveSlots]; exact hj)]? = some (baseAddr + j) ∧
+        validChain out H (slots[j]'(by simp [slots, reserveSlots]; exact hj)) (List.range 1) = true) ∧
+      (∀ k i, k < H → ancestor s.matrix k i s.active = true →
+        ancestor out.matrix k i out.active = true ∧
+        ∀ j (hj : j < count),
+          ancestor out.matrix k i (slots[j]'(by simp [slots, reserveSlots]; exact hj)) = true) ∧
+      (∀ j (hj : j < count) k, k < H →
+        ancestor out.matrix k (slots[j]'(by simp [slots, reserveSlots]; exact hj)) out.active = true ∧
+        ∀ m (hm : m < count), j < m →
+          ancestor out.matrix k
+            (slots[j]'(by simp [slots, reserveSlots]; exact hj))
+            (slots[m]'(by simp [slots, reserveSlots]; exact hm)) = true) := by
+  let slots := reserveSlots s 1 count 0
+  let ws : List Write := slots.zipIdx.map fun (sl, j) => ⟨cbRow, sl, baseAddr + j⟩
+  have hlive : ancestor s.matrix H 1 s.active = true := by
+    have h1 := (Bool.and_eq_true_iff.mp chain2).1
+    exact List.all_eq_true.mp h1 1 (List.mem_range.mpr (by omega))
+  have hs_gt1 : 1 < s.active := (ancestor_gap hlive).1
+  have hissued : ws.map Write.slot = reserveSlots s 1 count (max 0 0) := by
+    have hmap : ∀ (xs : List Nat) (k : Nat),
+        ((xs.zipIdx k).map fun (sl, j) => (⟨cbRow, sl, baseAddr + j⟩ : Write)).map Write.slot = xs := by
+      intro xs; induction xs with
+      | nil => intro _; rfl
+      | cons x xs ih => intro k; simp [List.zipIdx, ih]
+    exact hmap slots 0
+  have hrowsLow : ∀ w ∈ ws, w.row < H := by
+    intro w hw; obtain ⟨⟨sl, j⟩, _, rfl⟩ := List.mem_map.mp hw; exact cbLow
+  obtain ⟨c, out, _, _, _, hwrites, geo, houtVal, houtAct, _, hpath, hne, hseed⟩ :=
+    canonicalBatch (f := 0) (L := 0) v hlive seeded hissued hrowsLow
+  have hstrict : Strict out.matrix s.matrix :=
+    ⟨c.val.word ++ List.replicate count 0, (fun h => by rw [h] at hne; cases hne), hpath⟩
+  have hslots_len : slots.length = count := by simp [slots, reserveSlots]
+  have hslots_ge : ∀ j (hj : j < count), s.active ≤ slots[j]'(by omega) ∧
+      slots[j]'(by omega) < c.val.after.active := by
+    intro j hj
+    have hstep : 0 < s.active - 1 := by omega
+    have hget : slots[j]'(by omega) = tip s 1 j := by
+      simp [slots, reserveSlots]
+    rw [hget, geo.active]
+    have hmax : max 0 0 = 0 := rfl
+    rw [hmax, Nat.zero_add]
+    simp only [tip]
+    have h1 : j * (s.active - 1) < count * (s.active - 1) := Nat.mul_lt_mul_of_pos_right hj hstep
+    omega
+  have hws_lt : ∀ w ∈ ws, w.slot < c.val.after.active := by
+    intro w hw
+    obtain ⟨⟨sl, j⟩, hmem, rfl⟩ := List.mem_map.mp hw
+    obtain ⟨_, hj_lt, hsl_eq⟩ := List.mem_zipIdx hmem
+    have hjc : j < count := by simp [hslots_len] at hj_lt; omega
+    have hsl : sl = slots[j]'(by omega) := by simpa using hsl_eq
+    exact hsl ▸ (hslots_ge j hjc).2
+  have hws_nodup : (ws.map Write.slot).Nodup := by
+    rw [hissued]
+    have hmax : max 0 0 = 0 := rfl
+    rw [hmax]
+    unfold reserveSlots
+    have hstep : 0 < s.active - 1 := by omega
+    have hinj : ∀ x y, tip s 1 (0 + x) = tip s 1 (0 + y) → x = y := by
+      intro x y hxy
+      simp only [tip, Nat.zero_add] at hxy
+      have hmul : x * (s.active - 1) = y * (s.active - 1) := by omega
+      exact Nat.eq_of_mul_eq_mul_right hstep hmul
+    have hmap_nd : ∀ (xs : List Nat), xs.Nodup → (xs.map (fun j => tip s 1 (0 + j))).Nodup := by
+      intro xs hnd
+      induction xs with
+      | nil => exact List.nodup_nil
+      | cons x xs ih =>
+        rw [List.nodup_cons] at hnd
+        rw [List.map_cons, List.nodup_cons]
+        refine ⟨?_, ih hnd.2⟩
+        intro hmem
+        obtain ⟨y, hy, hxy⟩ := List.mem_map.mp hmem
+        exact hnd.1 (hinj y x hxy ▸ hy)
+    exact hmap_nd (List.range count) List.nodup_range
+  -- Clean writes transport with `(ws.map Write.slot).Nodup`!
+  have hwt : ∀ {a b : Snap} {us : List Write}, a.valid = true → Writes a us b →
+      (∀ w ∈ us, w.slot < a.active) → (us.map Write.slot).Nodup →
+      b.active = a.active ∧
+      (∀ i < a.active, (∀ w ∈ us, w.slot ≠ i) → b.labels[i]? = a.labels[i]?) ∧
+      (∀ k i j, j ≤ a.active → ancestor a.matrix k i j = true → ancestor b.matrix k i j = true) ∧
+      (∀ w ∈ us, b.labels[w.slot]? = some w.address) := by
+    intro a b us va hw
+    induction hw with
+    | nil =>
+      intro _ _
+      exact ⟨rfl, fun _ _ _ => rfl, fun _ _ _ _ he => he, fun _ hw => nomatch hw⟩
+    | @cons s0 t0 w0 us0 c0 acc0 _ v0' rest0 ih =>
+      intro hlt hnd
+      have tr0 := acc0.transport
+      simp only [Write.op, fitsOp, installKeeps, Bool.and_eq_true_iff, decide_eq_true_eq,
+        List.all_eq_true, List.mem_range] at tr0
+      have hact0 : c0.after.active = s0.active := tr0.1.1.1
+      have hlab0 : c0.after.labels[w0.slot]? = some w0.address := tr0.1.2
+      have hlab_oth : ∀ j < s0.active, j ≠ w0.slot → c0.after.labels[j]? = s0.labels[j]? := by
+        intro j hj hne
+        have h1 := (tr0.2 j (by omega)).1
+        simp only [Bool.or_eq_true, decide_eq_true_eq] at h1
+        rcases h1 with heq | hsame
+        · exact False.elim (hne heq)
+        · exact hsame.symm
+      rw [List.map_cons, List.nodup_cons] at hnd
+      obtain ⟨hact_t, hlab_t, he_t, hset_t⟩ := ih v0'
+        (fun w' hw' => hact0.symm ▸ hlt w' (List.mem_cons_of_mem _ hw')) hnd.2
+      refine ⟨hact_t.trans hact0, ?_, ?_, ?_⟩
+      · intro i hi hdisj
+        exact (hlab_t i (hact0.symm ▸ hi) (fun w' hw' => hdisj w' (List.mem_cons_of_mem _ hw'))).trans
+          (hlab_oth i hi (Ne.symm (hdisj w0 List.mem_cons_self)))
+      · intro k i j hj he
+        exact he_t k i j (hact0.symm ▸ hj) (install_preserves_earlier_edge va acc0 hj he)
+      · intro w' hw'
+        rcases List.mem_cons.mp hw' with heq_w | htail
+        · subst heq_w
+          have hdisj : ∀ u ∈ us0, u.slot ≠ w'.slot := by
+            intro u hu heq
+            exact hnd.1 (List.mem_map.mpr ⟨u, hu, heq⟩)
+          exact (hlab_t w'.slot (hact0.symm ▸ hlt w' List.mem_cons_self) hdisj).trans hlab0
+        · exact hset_t w' htail
+  obtain ⟨_, hlab_old, hedge_out, hlab_ws⟩ := hwt geo.valid hwrites hws_lt hws_nodup
+  have tr := c.property.transport
+  simp only [fitsOp, Bool.and_eq_true_iff, decide_eq_true_eq, List.all_eq_true] at tr
+  have hgrows : s.active ≤ c.val.after.active := tr.1.1.1.2
+  have hkeep := tr.1.1.1.1
+  have hpre_c : Prefix s c.val.after := by
+    have above_rows : ∀ {u : Snap} {r i : Nat}, u.valid = true → rows u.matrix ≤ r → parent u.matrix r i = none := by
+      intro u r i ok outside
+      have hv := Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ok).1
+      obtain ⟨h, rect⟩ := rect_of_rectangular (Bool.and_eq_true_iff.mp hv.1).1
+      have hact := of_decide_eq_true hv.2
+      have ht : rows u.matrix = h := head_len_of_rect rect (by omega)
+      cases e : parent u.matrix r i with
+      | none => rfl
+      | some x => have := parent_row_bounded rect e; omega
+    simp only [keptPrefix, List.all_eq_true, Bool.and_eq_true_iff, decide_eq_true_eq, List.mem_range] at hkeep
+    refine Prefix.ofParents hgrows (fun i hi => (hkeep i hi).1.symm) ?_
+    intro r i hi
+    by_cases h : r < max (rows s.matrix) (rows c.val.after.matrix)
+    · exact (hkeep i hi).2 r h
+    · rw [above_rows v (by omega), above_rows geo.valid (by omega)]
+  have hpre_out : Prefix s out := by
+    refine ⟨houtAct ▸ hgrows, ?_, ?_⟩
+    · intro i hi
+      have hdisj : ∀ w ∈ ws, w.slot ≠ i := by
+        intro w hw heq
+        obtain ⟨⟨sl, j⟩, hmem, rfl⟩ := List.mem_map.mp hw
+        obtain ⟨_, hj_lt, hsl_eq⟩ := List.mem_zipIdx hmem
+        have hjc : j < count := by simp [hslots_len] at hj_lt; omega
+        have hsl : sl = slots[j]'(by omega) := by simpa using hsl_eq
+        have hge := (hslots_ge j hjc).1
+        dsimp only at heq
+        omega
+      exact (hlab_old i (Nat.lt_of_lt_of_le hi hgrows) hdisj).trans (hpre_c.labels i hi)
+    · intro r i tip htip he
+      exact hedge_out r i tip (Nat.le_of_lt (Nat.lt_of_lt_of_le htip hgrows)) (hpre_c.earlier r i tip htip he)
+  -- Fuel chain (List.range 1 = [0]) for `out.active` and every `slots[j]`
+  have hlast : (List.range 2).getLast? = some 1 := rfl
+  have hfuel := (Bool.and_eq_true_iff.mp (reserveFuelOK_of_accepted v c.property hlast chain2)).2
+  have hfuel_tip : ∀ tip ∈ c.val.after.active :: c.val.reserved,
+      ancestor c.val.after.matrix H 0 tip = true := by
+    intro tip htip
+    have hch := List.all_eq_true.mp hfuel tip htip
+    have h0 := (Bool.and_eq_true_iff.mp hch).1
+    exact List.all_eq_true.mp h0 0 (by decide)
+  have hrun_out : validChain out H out.active (List.range 1) = true := by
+    have h0 := hedge_out H 0 c.val.after.active (Nat.le_refl _) (hfuel_tip _ List.mem_cons_self)
+    rw [← houtAct] at h0
+    simp [validChain, h0]
+  have hc_slots : c.val.reserved = slots := by simpa [slots] using geo.slots
+  refine ⟨c, out, hstrict, houtVal, hseed, hslots_len, houtAct, hpre_out, hrun_out, ?_, ?_, ?_⟩
+  · intro j hj
+    have hmem_res : slots[j]'(by omega) ∈ c.val.reserved := by
+      rw [hc_slots]; exact List.getElem_mem _
+    have hlt := (hslots_ge j hj).2
+    have hmem_ws : (⟨cbRow, slots[j]'(by omega), baseAddr + j⟩ : Write) ∈ ws := by
+      apply List.mem_map.mpr
+      refine ⟨(slots[j]'(by omega), j), ?_, rfl⟩
+      rw [List.mk_mem_zipIdx_iff_getElem?]
+      simp [List.getElem?_eq_getElem (by omega : j < slots.length)]
+    have h0 := hedge_out H 0 (slots[j]'(by omega)) (Nat.le_of_lt hlt)
+      (hfuel_tip _ (List.mem_cons_of_mem _ hmem_res))
+    have hch0 : validChain out H (slots[j]'(by omega)) (List.range 1) = true := by
+      simp [validChain, h0]
+    exact ⟨houtAct ▸ hlt, hlab_ws _ hmem_ws, hch0⟩
+  · intro k i hk hedge
+    have hrow_lt := Z2LexicalPublicPack.ancestor_row_lt v hedge
+    have hinc_tip : ∀ tip ∈ c.val.after.active :: c.val.reserved,
+        ancestor c.val.after.matrix k i tip = true := by
+      intro tip htip
+      have h1 := (tr.1.2 tip htip).1
+      simp only [incomingBelow, List.all_eq_true, List.mem_range] at h1
+      exact h1 k (Nat.lt_min.mpr ⟨hk, hrow_lt⟩) i (List.contains_iff_mem.mp hedge)
+    refine ⟨houtAct ▸ hedge_out k i c.val.after.active (Nat.le_refl _)
+              (hinc_tip _ List.mem_cons_self), ?_⟩
+    intro j hj
+    have hmem_res : slots[j]'(by omega) ∈ c.val.reserved := by
+      rw [hc_slots]; exact List.getElem_mem _
+    exact hedge_out k i (slots[j]'(by omega)) (Nat.le_of_lt (hslots_ge j hj).2)
+      (hinc_tip _ (List.mem_cons_of_mem _ hmem_res))
+  · intro j hj k hk
+    have hmem_zip : (slots[j]'(by omega), j) ∈ c.val.reserved.zipIdx := by
+      rw [hc_slots, List.mk_mem_zipIdx_iff_getElem?]
+      simp [List.getElem?_eq_getElem (by omega : j < slots.length)]
+    have hord := tr.2 (slots[j]'(by omega), j) hmem_zip
+    refine ⟨?_, ?_⟩
+    · have h1 := hord c.val.after.active List.mem_cons_self k (List.mem_range.mpr hk)
+      exact houtAct ▸ hedge_out k (slots[j]'(by omega)) c.val.after.active (Nat.le_refl _) h1
+    · intro m hm hjm
+      have hm_drop : slots[m]'(by omega) ∈ c.val.reserved.drop (j + 1) := by
+        rw [hc_slots]
+        refine List.mem_iff_getElem.mpr ⟨m - (j + 1), by simp [hslots_len]; omega, ?_⟩
+        rw [List.getElem_drop]
+        congr 1; omega
+      have h1 := hord (slots[m]'(by omega)) (List.mem_cons_of_mem _ hm_drop) k (List.mem_range.mpr hk)
+      exact hedge_out k (slots[j]'(by omega)) (slots[m]'(by omega))
+        (Nat.le_of_lt (hslots_ge m hm).2) h1
+
+end Z2LexicalClosedBookNormGeom
+
+

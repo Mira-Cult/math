@@ -1,0 +1,1872 @@
+/-! Uniform reachable-state invariant `BookInv` and reusable paid step-preservation
+lemmas (`boot_establishes_inv`, `step_doSave_preserves`, `step_invoke_preserves`,
+`step_fresh_preserves`, `step_pack_preserves`, `step_open_preserves`,
+`step_batch_preserves`, `step_compare_preserves`) for every accepted closed Z₂ Book. -/
+
+namespace Z2LexicalClosedBookNormState
+
+open Z2Source
+open Z2LexicalProofKernel
+open Z2LexicalScope
+open Z2LexicalLiveViewSeparation (Old)
+open Z2LexicalBM4Shadow
+open Z2LexicalBM4CallTransport
+open Z2LexicalBM4ReserveTransport
+open Z2LexicalBM4UnpackTransport
+open Z2LexicalCanonicalBootWorld
+open Z2LexicalOrdinaryPaidStepAdapter (Prefix)
+open Z2LexicalPropositionalCompiler (Proto value)
+open Z2LexicalSignedBook (rank arrow)
+open Z2LexicalClosedBookCoverage (Tag View tag view)
+open Z2LexicalClosedBookCoveragePA (Book)
+open Z2LexicalClosedBookEmitComp (capturedDepth)
+open Z2LexicalClosedBookEmitPA (guardHolds)
+open Z2LexicalClosedBookRuntime
+open Z2LexicalClosedBookBM4
+open Z2LexicalClosedBookWidePaid
+open Z2LexicalClosedBookTyped
+open Z2LexicalClosedBookOpenPaid
+open Z2LexicalClosedBookBatchPaid
+open Z2LexicalClosedBookRowReady
+open Z2LexicalClosedBookNormGeom
+
+/-! ### 1. Kernel directory serial uniqueness (`DirSerialsOK`) -/
+
+/-- Exact kernel directory serial discipline:
+1. Every entry serial is strictly below `nextSerial`.
+2. Distinct directory positions carry distinct serials.
+3. Every marker entry owns `.owned e.serial`. -/
+structure DirSerialsOK (s : State) : Prop where
+  serialLt : ∀ (i : Nat) (e : Entry), s.directory[i]? = some e → e.serial < s.nextSerial
+  serialInj : ∀ (i j : Nat) (e1 e2 : Entry), s.directory[i]? = some e1 → s.directory[j]? = some e2 →
+    e1.serial = e2.serial → i = j
+  markerOwned : ∀ (i : Nat) (e : Entry) (owner : Name) (rec : Recipe), s.directory[i]? = some e →
+    e.value = .marker owner rec → owner = .owned e.serial
+
+theorem dirSerialsOK_reserve {s : State} (h : DirSerialsOK s) (o : Site) (q : Record)
+    (hm : ∀ owner rec, q = .marker owner rec → owner = .owned s.nextSerial) :
+    DirSerialsOK (reserve s o q).1 where
+  serialLt := by
+    intro i e he
+    change (s.directory ++ [⟨s.nextSerial, o, q⟩])[i]? = some e at he
+    by_cases hlt : i < s.directory.length
+    · rw [List.getElem?_append_left hlt] at he
+      have := h.serialLt i e he
+      change e.serial < s.nextSerial + 1; omega
+    · rw [List.getElem?_append_right (Nat.le_of_not_lt hlt)] at he
+      by_cases heq : i = s.directory.length
+      · subst heq; simp at he; subst he; change s.nextSerial < s.nextSerial + 1; omega
+      · rw [List.getElem?_eq_none (by simp; omega)] at he; cases he
+  serialInj := by
+    intro i j e1 e2 h1 h2 hser
+    change (s.directory ++ [⟨s.nextSerial, o, q⟩])[i]? = some e1 at h1
+    change (s.directory ++ [⟨s.nextSerial, o, q⟩])[j]? = some e2 at h2
+    by_cases hi : i < s.directory.length <;> by_cases hj : j < s.directory.length
+    · rw [List.getElem?_append_left hi] at h1
+      rw [List.getElem?_append_left hj] at h2
+      exact h.serialInj i j e1 e2 h1 h2 hser
+    · rw [List.getElem?_append_left hi] at h1
+      rw [List.getElem?_append_right (Nat.le_of_not_lt hj)] at h2
+      by_cases hje : j = s.directory.length
+      · subst hje; simp at h2; subst h2
+        have := h.serialLt i e1 h1; dsimp only at hser; omega
+      · rw [List.getElem?_eq_none (by simp; omega)] at h2; cases h2
+    · rw [List.getElem?_append_right (Nat.le_of_not_lt hi)] at h1
+      rw [List.getElem?_append_left hj] at h2
+      by_cases hie : i = s.directory.length
+      · subst hie; simp at h1; subst h1
+        have := h.serialLt j e2 h2; dsimp only at hser; omega
+      · rw [List.getElem?_eq_none (by simp; omega)] at h1; cases h1
+    · rw [List.getElem?_append_right (Nat.le_of_not_lt hi)] at h1
+      rw [List.getElem?_append_right (Nat.le_of_not_lt hj)] at h2
+      by_cases hie : i = s.directory.length
+      · by_cases hje : j = s.directory.length
+        · omega
+        · rw [List.getElem?_eq_none (by simp; omega)] at h2; cases h2
+      · rw [List.getElem?_eq_none (by simp; omega)] at h1; cases h1
+  markerOwned := by
+    intro i e owner rec he hv
+    change (s.directory ++ [⟨s.nextSerial, o, q⟩])[i]? = some e at he
+    by_cases hi : i < s.directory.length
+    · rw [List.getElem?_append_left hi] at he
+      exact h.markerOwned i e owner rec he hv
+    · rw [List.getElem?_append_right (Nat.le_of_not_lt hi)] at he
+      by_cases hie : i = s.directory.length
+      · subst hie; simp at he; subst he
+        exact hm owner rec hv
+      · rw [List.getElem?_eq_none (by simp; omega)] at he; cases he
+
+theorem dirSerialsOK_reserveBatch (body : BlockId) (ar : Nat) (cap : Env) (o : Site) :
+    ∀ count s prev, DirSerialsOK s → DirSerialsOK (reserveBatch body ar cap o count s prev).1
+  | 0, _, _, h => ⟨h.serialLt, h.serialInj, h.markerOwned⟩
+  | n + 1, _, _, h =>
+    dirSerialsOK_reserveBatch body ar cap o n _ _
+      (dirSerialsOK_reserve h _ _ (fun _ _ hq => nomatch hq))
+
+/-- Any marker at `pos < b` keeps its exact `Name.owned e.serial` unchanged under `(viewAt s b).name`. -/
+theorem viewAt_name_earlier {s : State} (hd : DirSerialsOK s) (hc : s.cursor ≤ s.directory.length)
+    {b pos : Nat} {e : Entry} (hlo : pos < b) (hget : s.directory[pos]? = some e) :
+    (viewAt s b).name (.owned e.serial) = .owned e.serial := by
+  simp only [View.name]
+  suffices hnone : (viewAt s b).renamedNames.find? (fun p => p.1 == e.serial) = none by
+    simp [hnone]
+  apply List.find?_eq_none.mpr
+  intro ⟨i, j⟩ hmem
+  change (i, j) ∈ List.filterMap _ (((s.directory.take s.cursor).drop b).zipIdx b) at hmem
+  obtain ⟨⟨e', l⟩, hl, hm⟩ := List.mem_filterMap.mp hmem
+  obtain ⟨_, hk, hpair⟩ := List.mem_zipIdx hl
+  have hpre_len : (s.directory.take s.cursor).length = s.cursor := by simp [Nat.min_eq_left hc]
+  have hlt : l < s.cursor := by
+    simp only [List.length_drop, hpre_len] at hk; omega
+  have hle : b ≤ l := by omega
+  have he'_get : s.directory[l]? = some e' := by
+    have h1 : ((s.directory.take s.cursor).drop b)[l - b]? = some e' := by
+      have := List.getElem?_eq_getElem (by simp only [List.length_drop, hpre_len]; omega :
+        l - b < ((s.directory.take s.cursor).drop b).length)
+      rw [hpair]; exact this
+    rw [List.getElem?_drop, List.getElem?_take_of_lt (by omega)] at h1
+    have hidx : b + (l - b) = l := by omega
+    rwa [hidx] at h1
+  cases hv : e'.value <;> simp [hv] at hm
+  case marker nm rec =>
+    cases nm <;> simp at hm
+    case owned ii =>
+      obtain ⟨rfl, rfl⟩ := hm
+      have hown := hd.markerOwned l e' (.owned ii) rec he'_get hv
+      have hser : ii = e'.serial := Name.owned.inj hown
+      intro heq
+      have hbeq : ii = e.serial := beq_iff_eq.mp heq
+      have hpos_eq := hd.serialInj l pos e' e he'_get hget (hser.symm.trans hbeq)
+      omega
+
+/-- Any marker at `b ≤ pos < s.cursor` gets renamed to `.owned (s.nextSerial + pos)`. -/
+theorem viewAt_name_inBlock {s : State} (hd : DirSerialsOK s) (hc : s.cursor ≤ s.directory.length)
+    {b pos : Nat} {e : Entry} {owner : Name} {rec : Recipe}
+    (hlo : b ≤ pos) (hhi : pos < s.cursor) (hget : s.directory[pos]? = some e)
+    (hval : e.value = .marker owner rec) :
+    (viewAt s b).name owner = .owned (s.nextSerial + pos) := by
+  have hown := hd.markerOwned pos e owner rec hget hval
+  subst hown
+  simp only [View.name]
+  suffices hsome : (viewAt s b).renamedNames.find? (fun p => p.1 == e.serial) =
+      some (e.serial, s.nextSerial + pos) by
+    simp [hsome]
+  have hpre_len : (s.directory.take s.cursor).length = s.cursor := by simp [Nat.min_eq_left hc]
+  have hmem_zip : (e, pos) ∈ ((s.directory.take s.cursor).drop b).zipIdx b := by
+    rw [List.mem_iff_getElem]
+    refine ⟨pos - b, by simp [hpre_len]; omega, ?_⟩
+    rw [List.getElem_zipIdx]
+    have hidx : b + (pos - b) = pos := by omega
+    have hget' : ((s.directory.take s.cursor).drop b)[pos - b]? = some e := by
+      rw [List.getElem?_drop, List.getElem?_take_of_lt (by omega), hidx]; exact hget
+    have heq : ((s.directory.take s.cursor).drop b)[pos - b]'(by simp [hpre_len]; omega) = e :=
+      Option.some.inj ((List.getElem?_eq_getElem _).symm.trans hget')
+    simp [heq, hidx]
+  have hmem_rn : (e.serial, s.nextSerial + pos) ∈ (viewAt s b).renamedNames := by
+    change (e.serial, s.nextSerial + pos) ∈ List.filterMap _ _
+    apply List.mem_filterMap.mpr
+    refine ⟨(e, pos), hmem_zip, ?_⟩
+    simp [hval]
+  cases hf : (viewAt s b).renamedNames.find? (fun p => p.1 == e.serial) with
+  | none =>
+    have hbad := List.find?_eq_none.mp hf (e.serial, s.nextSerial + pos) hmem_rn
+    simp at hbad
+  | some pr =>
+    have hmem_pr := List.mem_of_find?_eq_some hf
+    have hbeq : (pr.1 == e.serial) = true :=
+      List.find?_some (p := fun p : Nat × Nat => p.1 == e.serial) hf
+    have hpr1 : pr.1 = e.serial := beq_iff_eq.mp hbeq
+    change pr ∈ List.filterMap _ _ at hmem_pr
+    obtain ⟨⟨e', l⟩, hl, hm⟩ := List.mem_filterMap.mp hmem_pr
+    obtain ⟨_, hk, hpair⟩ := List.mem_zipIdx hl
+    have hlt : l < s.cursor := by simp only [List.length_drop, hpre_len] at hk; omega
+    have hle : b ≤ l := by omega
+    have he'_get : s.directory[l]? = some e' := by
+      have h1 : ((s.directory.take s.cursor).drop b)[l - b]? = some e' := by
+        have := List.getElem?_eq_getElem (by simp only [List.length_drop, hpre_len]; omega :
+          l - b < ((s.directory.take s.cursor).drop b).length)
+        rw [hpair]; exact this
+      rw [List.getElem?_drop, List.getElem?_take_of_lt (by omega)] at h1
+      have hidx : b + (l - b) = l := by omega
+      rwa [hidx] at h1
+    cases hv : e'.value <;> simp [hv] at hm
+    case marker nm rec' =>
+      cases nm <;> simp at hm
+      case owned ii =>
+        subst hm
+        have hown' := hd.markerOwned l e' (.owned ii) rec' he'_get hv
+        have hser' : ii = e'.serial := Name.owned.inj hown'
+        dsimp only at hpr1
+        have hl_eq : l = pos := hd.serialInj l pos e' e he'_get hget (hser'.symm.trans hpr1)
+        subst hl_eq
+        simp [hpr1]
+
+theorem dirSerialsOK_copyView {s : State} (hd : DirSerialsOK s) (hc : s.cursor ≤ s.directory.length)
+    (b : Nat) (tok : Ref) :
+    DirSerialsOK (copyView s (viewAt s b) tok) := by
+  have hpre_len : (s.directory.take s.cursor).length = s.cursor := by simp [Nat.min_eq_left hc]
+  have hget_copy : ∀ i e, (copyView s (viewAt s b) tok).directory[i]? = some e →
+      (i < s.cursor ∧ s.directory[i]? = some e) ∨
+      (s.cursor ≤ i ∧ b + (i - s.cursor) < s.cursor ∧
+        ∃ e0, s.directory[b + (i - s.cursor)]? = some e0 ∧
+          e = ⟨s.nextSerial + (b + (i - s.cursor)), e0.authored, (viewAt s b).record e0.value⟩) := by
+    intro i e he
+    change (s.directory.take s.cursor ++ _)[i]? = some e at he
+    by_cases hlt : i < s.cursor
+    · rw [List.getElem?_append_left (by omega), List.getElem?_take_of_lt hlt] at he
+      exact .inl ⟨hlt, he⟩
+    · rw [List.getElem?_append_right (by omega), hpre_len] at he
+      rw [List.getElem?_map, List.getElem?_zipIdx, List.getElem?_drop] at he
+      have hbase : (viewAt s b).base = b := rfl
+      have hsb : (viewAt s b).serialBase = s.nextSerial := rfl
+      rw [hbase, hsb] at he
+      by_cases hidx : b + (i - s.cursor) < s.cursor
+      · rw [List.getElem?_take_of_lt hidx] at he
+        cases he0 : s.directory[b + (i - s.cursor)]? with
+        | none => simp [he0] at he
+        | some e0 =>
+          simp only [he0, Option.map_some, Option.some.injEq] at he
+          exact .inr ⟨Nat.le_of_not_lt hlt, hidx, e0, rfl, he.symm⟩
+      · rw [List.getElem?_take_eq_none (Nat.le_of_not_lt hidx)] at he; cases he
+  refine ⟨?_, ?_, ?_⟩
+  · intro i e he
+    rcases hget_copy i e he with ⟨_, h0⟩ | ⟨_, hidx, _, _, rfl⟩
+    · have := hd.serialLt i e h0
+      change e.serial < s.nextSerial + s.cursor; omega
+    · change s.nextSerial + (b + (i - s.cursor)) < s.nextSerial + s.cursor; omega
+  · intro i j e1 e2 h1 h2 hser
+    rcases hget_copy i e1 h1 with ⟨hi, h01⟩ | ⟨hi, hidx1, _, _, rfl⟩ <;>
+    rcases hget_copy j e2 h2 with ⟨hj, h02⟩ | ⟨hj, hidx2, _, _, rfl⟩
+    · exact hd.serialInj i j e1 e2 h01 h02 hser
+    · have := hd.serialLt i e1 h01; dsimp only at hser; omega
+    · have := hd.serialLt j e2 h02; dsimp only at hser; omega
+    · dsimp only at hser; omega
+  · intro i e owner rec he hv
+    rcases hget_copy i e he with ⟨_, h0⟩ | ⟨hi, hidx, e0, h0, rfl⟩
+    · exact hd.markerOwned i e owner rec h0 hv
+    · cases hv0 : e0.value <;> simp [View.record, hv0] at hv
+      case marker nm0 rec0 =>
+        obtain ⟨rfl, rfl⟩ := hv
+        exact viewAt_name_inBlock hd hc (by omega) hidx h0 hv0
+
+/-! ### 2. `NameValidBefore`, `mentions`, `CellKind`, `CellInfo`, `NormWorld`, and `BookInv` -/
+
+/-- A set `Name` is known, old, and if `.owned ser` then backed by a marker entry strictly before `bound`. -/
+def NameValidBefore (k : State) (bound : Nat) (nm : Name) : Prop :=
+  knownName k nm = true ∧ Old k nm ∧
+  ∀ ser, nm = .owned ser → ∃ m' me rec, m'.pos < bound ∧ m'.serial = ser ∧
+    Z2LexicalProofKernel.read k m' = .ok me ∧ me.value = .marker (.owned ser) rec
+
+theorem NameValidBefore.mono_bound {k : State} {b1 b2 : Nat} {nm : Name}
+    (h : NameValidBefore k b1 nm) (hle : b1 ≤ b2) : NameValidBefore k b2 nm :=
+  ⟨h.1, h.2.1, fun ser hser => by
+    obtain ⟨m', me, rec, hlt, hmser, hread, hval⟩ := h.2.2 ser hser
+    exact ⟨m', me, rec, Nat.lt_of_lt_of_le hlt hle, hmser, hread, hval⟩⟩
+
+def normFormulaMentions : NormFormula → Name → Prop
+  | .bot | .truth | .eqN _ _ => fun _ => False
+  | .mem _ (.inl _) | .mem _ (.inr none) => fun _ => False
+  | .mem _ (.inr (some x)) => fun nm => nm = x
+  | .neg a => normFormulaMentions a
+  | .imp a b | .and a b | .or a b | .iff a b => fun nm => normFormulaMentions a nm ∨ normFormulaMentions b nm
+  | .all _ a | .ex _ a => normFormulaMentions a
+
+def protoMentions : ResolvedProto → Name → Prop
+  | .bot => fun _ => False
+  | .atom f => normFormulaMentions f
+  | .k a => protoMentions a
+  | .p a b => fun nm => protoMentions a nm ∨ protoMentions b nm
+
+theorem normFormula_mapNames_id_of_mentions {f : Name → Name} {nf : NormFormula}
+    (h : ∀ nm, normFormulaMentions nf nm → f nm = nm) : nf.mapNames f = nf := by
+  induction nf with
+  | bot | truth | eqN _ _ => rfl
+  | mem t s =>
+    cases s with
+    | inl _ => rfl
+    | inr o =>
+      cases o with
+      | none => rfl
+      | some x => simp [NormFormula.mapNames, h x rfl]
+  | neg a ih => simp [NormFormula.mapNames, ih h]
+  | imp a b iha ihb =>
+    simp [NormFormula.mapNames, iha (fun x hx => h x (.inl hx)), ihb (fun x hx => h x (.inr hx))]
+  | and a b iha ihb =>
+    simp [NormFormula.mapNames, iha (fun x hx => h x (.inl hx)), ihb (fun x hx => h x (.inr hx))]
+  | or a b iha ihb =>
+    simp [NormFormula.mapNames, iha (fun x hx => h x (.inl hx)), ihb (fun x hx => h x (.inr hx))]
+  | iff a b iha ihb =>
+    simp [NormFormula.mapNames, iha (fun x hx => h x (.inl hx)), ihb (fun x hx => h x (.inr hx))]
+  | all ty a ih => simp [NormFormula.mapNames, ih h]
+  | ex ty a ih => simp [NormFormula.mapNames, ih h]
+
+theorem proto_mapNames_id_of_mentions {f : Name → Name} {tp : ResolvedProto}
+    (h : ∀ nm, protoMentions tp nm → f nm = nm) : tp.mapNames f = tp := by
+  induction tp with
+  | bot => rfl
+  | atom nf => simp [ResolvedProto.mapNames, normFormula_mapNames_id_of_mentions h]
+  | k a ih => simp [ResolvedProto.mapNames, ih h]
+  | p a b iha ihb =>
+    simp [ResolvedProto.mapNames, iha (fun x hx => h x (.inl hx)), ihb (fun x hx => h x (.inr hx))]
+
+theorem normFormulaMentions_of_normFormula {nd sd : Nat} {ns : List Nat} {ss : List Name}
+    {f : Formula} {nm : Name} (h : normFormulaMentions (normFormula nd sd ns ss f) nm) : nm ∈ ss := by
+  induction f generalizing nd sd with
+  | bot | truth | eqN _ _ => cases h
+  | mem t x =>
+    simp only [normFormula, resolveSetSlot] at h
+    by_cases hx : x < sd
+    · simp [hx, normFormulaMentions] at h
+    · simp only [hx, ↓reduceIte] at h
+      cases hg : ss[x - sd]? with
+      | none => simp [hg, normFormulaMentions] at h
+      | some y =>
+        simp only [hg, normFormulaMentions] at h
+        subst h
+        exact List.mem_of_getElem? hg
+  | neg a ih => exact ih h
+  | imp a b iha ihb => rcases h with h | h; exact iha h; exact ihb h
+  | and a b iha ihb => rcases h with h | h; exact iha h; exact ihb h
+  | or a b iha ihb => rcases h with h | h; exact iha h; exact ihb h
+  | iff a b iha ihb => rcases h with h | h; exact iha h; exact ihb h
+  | all ty a ih => cases ty <;> exact ih h
+  | ex ty a ih => cases ty <;> exact ih h
+
+theorem protoMentions_of_resolveProtoExact {ns : List Nat} {ss : List Name}
+    {p : Proto} {nm : Name} (h : protoMentions (resolveProtoExact ns ss p) nm) : nm ∈ ss := by
+  induction p with
+  | bot => cases h
+  | atom f => exact normFormulaMentions_of_normFormula h
+  | k a ih => exact ih h
+  | p a b iha ihb => rcases h with h | h; exact iha h; exact ihb h
+
+theorem normFormula_rank_mapNames (f : Name → Name) (nf : NormFormula) :
+    (nf.mapNames f).rank = nf.rank := by
+  induction nf with
+  | bot | truth | eqN _ _ => rfl
+  | mem t s => cases s with | inl _ => rfl | inr o => cases o <;> rfl
+  | neg a ih => simp [NormFormula.mapNames, NormFormula.rank, ih]
+  | imp a b iha ihb => simp [NormFormula.mapNames, NormFormula.rank, iha, ihb]
+  | and a b iha ihb => simp [NormFormula.mapNames, NormFormula.rank, iha, ihb]
+  | or a b iha ihb => simp [NormFormula.mapNames, NormFormula.rank, iha, ihb]
+  | iff a b iha ihb => simp [NormFormula.mapNames, NormFormula.rank, iha, ihb]
+  | all ty a ih => simp [NormFormula.mapNames, NormFormula.rank, ih]
+  | ex ty a ih => simp [NormFormula.mapNames, NormFormula.rank, ih]
+
+theorem proto_width_mapNames (f : Name → Name) (tp : ResolvedProto) :
+    (tp.mapNames f).width = tp.width := by
+  induction tp with
+  | bot => rfl
+  | atom nf => simp [ResolvedProto.mapNames, ResolvedProto.width, normFormula_rank_mapNames]
+  | k a ih => simp [ResolvedProto.mapNames, ResolvedProto.width, ih]
+  | p a b iha ihb => simp [ResolvedProto.mapNames, ResolvedProto.width, iha, ihb]
+
+theorem normFormula_toResolvedProto_ne_k (nf : NormFormula) (a : ResolvedProto) :
+    nf.toResolvedProto ≠ .k a := by
+  cases nf <;> simp [NormFormula.toResolvedProto]
+
+theorem resolveProtoExact_value_ne_k (ns : List Nat) (ss : List Name) (f : Formula) (a : ResolvedProto) :
+    resolveProtoExact ns ss (value f) ≠ .k a := by
+  rw [resolveProtoExact_value]
+  exact normFormula_toResolvedProto_ne_k _ a
+
+theorem normFormula_openNum_mapNames (f : Name → Name) (v nd : Nat) (nf : NormFormula) :
+    (nf.mapNames f).openNum v nd = (nf.openNum v nd).mapNames f := by
+  induction nf generalizing nd with
+  | bot | truth | eqN _ _ => rfl
+  | mem t s => cases s with | inl _ => rfl | inr o => cases o <;> rfl
+  | neg a ih => simp [NormFormula.mapNames, NormFormula.openNum, ih]
+  | imp a b iha ihb => simp [NormFormula.mapNames, NormFormula.openNum, iha, ihb]
+  | and a b iha ihb => simp [NormFormula.mapNames, NormFormula.openNum, iha, ihb]
+  | or a b iha ihb => simp [NormFormula.mapNames, NormFormula.openNum, iha, ihb]
+  | iff a b iha ihb => simp [NormFormula.mapNames, NormFormula.openNum, iha, ihb]
+  | all ty a ih => cases ty <;> simp [NormFormula.mapNames, NormFormula.openNum, ih]
+  | ex ty a ih => cases ty <;> simp [NormFormula.mapNames, NormFormula.openNum, ih]
+
+theorem normFormula_toResolvedProto_mapNames (f : Name → Name) (nf : NormFormula) :
+    (nf.mapNames f).toResolvedProto = nf.toResolvedProto.mapNames f := by
+  induction nf with
+  | bot | truth | eqN _ _ => rfl
+  | mem t s => cases s with | inl _ => rfl | inr o => cases o <;> rfl
+  | neg a ih => simp [NormFormula.mapNames, NormFormula.toResolvedProto, ResolvedProto.mapNames, ih]
+  | imp a b iha ihb => simp [NormFormula.mapNames, NormFormula.toResolvedProto, ResolvedProto.mapNames, iha, ihb]
+  | and a b iha ihb => simp [NormFormula.mapNames, NormFormula.toResolvedProto, ResolvedProto.mapNames, iha, ihb]
+  | or a b iha ihb => simp [NormFormula.mapNames, NormFormula.toResolvedProto, ResolvedProto.mapNames, iha, ihb]
+  | iff a b iha ihb => simp [NormFormula.mapNames, NormFormula.toResolvedProto, ResolvedProto.mapNames, iha, ihb]
+  | all ty a _ => simp [NormFormula.mapNames, NormFormula.toResolvedProto, ResolvedProto.mapNames]
+  | ex ty a _ => simp [NormFormula.mapNames, NormFormula.toResolvedProto, ResolvedProto.mapNames]
+
+theorem normFormula_openSet_mapNames (f : Name → Name) (nm : Name) (sd : Nat) (nf : NormFormula) :
+    (nf.mapNames f).openSet (f nm) sd = (nf.openSet nm sd).mapNames f := by
+  induction nf generalizing sd with
+  | bot | truth | eqN _ _ => rfl
+  | mem t s =>
+    cases s with
+    | inl x =>
+      simp only [NormFormula.mapNames, NormFormula.openSet]
+      by_cases h1 : x < sd
+      · simp [h1, NormFormula.mapNames]
+      · by_cases h2 : x = sd
+        · simp [h2, NormFormula.mapNames]
+        · simp [h1, h2, NormFormula.mapNames]
+    | inr o => cases o <;> rfl
+  | neg a ih => simp [NormFormula.mapNames, NormFormula.openSet, ih]
+  | imp a b iha ihb => simp [NormFormula.mapNames, NormFormula.openSet, iha, ihb]
+  | and a b iha ihb => simp [NormFormula.mapNames, NormFormula.openSet, iha, ihb]
+  | or a b iha ihb => simp [NormFormula.mapNames, NormFormula.openSet, iha, ihb]
+  | iff a b iha ihb => simp [NormFormula.mapNames, NormFormula.openSet, iha, ihb]
+  | all ty a ih => cases ty <;> simp [NormFormula.mapNames, NormFormula.openSet, ih]
+  | ex ty a ih => cases ty <;> simp [NormFormula.mapNames, NormFormula.openSet, ih]
+
+/-- Weakening a `Tag` by a scalar sort (matching `EmitQuant.weakenPort`). -/
+def weakenTag (s : Ty) : Tag → Tag
+  | .ordinary p => .ordinary (protoSubst (Subst.shift s) p)
+  | .marker p f a => .marker p f a
+
+theorem tag_weakenPort (s : Ty) (p : Port) :
+    tag (Z2LexicalClosedBookEmitQuant.weakenPort s p) = weakenTag s (tag p) := by
+  cases p with
+  | proof a => simp [Z2LexicalClosedBookEmitQuant.weakenPort, tag, weakenTag,
+      Z2LexicalHilbertIngress.Formula.weaken, value_subst]
+  | kont a => simp [Z2LexicalClosedBookEmitQuant.weakenPort, tag, weakenTag, protoSubst,
+      Z2LexicalHilbertIngress.Formula.weaken, value_subst]
+  | marker _ _ _ => rfl
+
+/-- Semantic classification of every reachable archived `Ref`. -/
+inductive CellKind where
+  | observer
+  | closure
+      (tp : ResolvedProto)
+      (bodyPC : Nat)
+      (formal : Option Ty)
+      (arity : Nat)
+      (capRefs : List Ref)
+      (capTags : List Tag)
+      (nums : List Nat)
+      (sets : List Name)
+      (bodyScope : Depth)
+      (bodyTags : List Tag)
+      (bodyGuard : Option Z2LexicalSignedBook.Test)
+      (isBatchCb : Bool)
+      (batchIdx : Nat)
+      (batchPrev : Ref)
+      (batchStep : Ref)
+  | marker
+      (owner : Name)
+      (originPath : List Nat)
+      (frame : List Ty)
+      (body : Formula)
+      (nums : List Nat)
+      (sets : List Name)
+  | packed
+      (markerRef : Ref)
+      (n : Nat)
+      (payloadRef : Ref)
+      (owner : Name)
+      (originPath : List Nat)
+      (frame : List Ty)
+      (body : Formula)
+      (mNums : List Nat)
+      (mSets : List Name)
+
+/-- Archived cell metadata: logical kind + BM4 placement `(row, col, grade)`. -/
+structure CellInfo where
+  kind : CellKind
+  row : Nat
+  col : Nat
+  grade : Nat
+
+abbrev Archive := Ref → Option CellInfo
+
+def extendArchive (a : Archive) (r : Ref) (c : CellInfo) : Archive :=
+  fun x => if x = r then some c else a x
+
+/-- Paired runtime + BM4 board + logical archive. -/
+structure NormWorld where
+  rt : RTState
+  snap : Snap
+  archive : Archive
+
+/-- Extract the exact `ResolvedProto` of an ordinary cell (`.observer`, `.closure`, or `.packed`). -/
+def CellKind.proto? (goal : Formula) : CellKind → Option ResolvedProto
+  | .observer => some (resolveProtoExact [] [] (.k (value goal)))
+  | .closure tp .. => some tp
+  | .packed _ n _ owner .. => some (.atom (.mem (numeralTm n) (.inr (some owner))))
+  | .marker .. => none
+
+/-- Exact typing relation between an archived cell `info` and a live slot `t : Tag` at `(ns, ss)`. -/
+def CellMatchesTag (goal : Formula) (info : CellInfo) (t : Tag) (ns : List Nat) (ss : List Name) : Prop :=
+  match t with
+  | .ordinary p =>
+    info.kind.proto? goal = some (resolveProtoExact ns ss p)
+  | .marker path frame body =>
+    ∃ owner mNums mSets,
+      info.kind = .marker owner path frame body mNums mSets ∧
+      (ns = mNums ∨ ∃ v, ns = v :: mNums) ∧
+      ss = owner :: mSets
+
+/-- Exact body contract relating a non-batch closure's semantic type `tp` to its
+`(formal, arity, bodyScope, bodyTags, capTags, nums, sets)`. -/
+def ClosureContract (tp : ResolvedProto) (formal : Option Ty) (arity : Nat)
+    (bodyScope : Depth) (bodyTags capTags : List Tag) (nums : List Nat) (sets : List Name) : Prop :=
+  match tp with
+  | .k a =>
+    formal = none ∧ arity = 1 ∧
+    bodyScope.num ≤ nums.length ∧ bodyScope.set ≤ sets.length ∧
+    ((∃ path frame b, .marker path frame b ∈ capTags) → bodyScope.num = nums.length) ∧
+    ∃ pIn, bodyTags = .ordinary pIn :: capTags ∧ resolveProtoExact nums sets pIn = a
+  | .p a b =>
+    formal = none ∧ arity = 2 ∧
+    bodyScope.num ≤ nums.length ∧ bodyScope.set ≤ sets.length ∧
+    ((∃ path frame b, .marker path frame b ∈ capTags) → bodyScope.num = nums.length) ∧
+    ∃ p1 p2, bodyTags = .ordinary p1 :: .ordinary (.k p2) :: capTags ∧
+      resolveProtoExact nums sets p1 = a ∧ resolveProtoExact nums sets p2 = b
+  | .atom (.all .num nf) =>
+    formal = some .num ∧ arity = 2 ∧
+    bodyScope.num ≤ nums.length + 1 ∧ bodyScope.set ≤ sets.length ∧
+    (∀ p, .ordinary p ∈ capTags → protoScoped ⟨nums.length, sets.length⟩ p = true) ∧
+    (∀ path frame b, .marker path frame b ∈ capTags → nums.length = (capturedDepth frame).num) ∧
+    ((∃ path frame b, .marker path frame b ∈ capTags) → bodyScope.num = nums.length + 1) ∧
+    ∃ fBody, bodyTags = .ordinary (.k (value fBody)) :: capTags.map (weakenTag .num) ∧
+      normFormula 1 0 nums sets fBody = nf
+  | .atom (.all .set nf) =>
+    formal = some .set ∧ arity = 2 ∧
+    bodyScope.num ≤ nums.length ∧ bodyScope.set ≤ sets.length + 1 ∧
+    (∀ t ∈ capTags, ∀ path frame b, t ≠ .marker path frame b) ∧
+    (∀ p, .ordinary p ∈ capTags → protoScoped ⟨nums.length, sets.length⟩ p = true) ∧
+    ∃ fBody, bodyTags = .ordinary (.k (value fBody)) :: capTags.map (weakenTag .set) ∧
+      normFormula 0 1 nums sets fBody = nf
+  | .atom (.ex s nf) =>
+    formal = none ∧ arity = 2 ∧
+    bodyScope.num ≤ nums.length ∧ bodyScope.set ≤ sets.length ∧
+    ((∃ path frame b, .marker path frame b ∈ capTags) → bodyScope.num = nums.length) ∧
+    ∃ fAll, bodyTags = .ordinary (.atom (.all s fAll)) :: .ordinary (.k .bot) :: capTags ∧
+      normFormula 0 0 nums sets (.all s fAll) = .all s (.neg nf)
+  | .atom (.eqN _ _) =>
+    formal = none ∧ arity = 0
+  | _ => False
+
+/-- Soundness & geometric invariant on a single archived cell `(r, info)`. -/
+def CellInv {p : Pf} {a : Fm} {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    (k : Book (Z2LexicalClosedBookEntry.ofChecked p a h))
+    (w : NormWorld) (r : Ref) (info : CellInfo) : Prop :=
+  let V := bookBound k.rows a
+  let H := V + 1
+  let goal := (Z2LexicalClosedBookEntry.ofChecked p a h).goal
+  r.pos < w.rt.kernel.cursor ∧
+  info.row ≤ V ∧
+  info.col < w.snap.active ∧
+  info.grade ≤ V ∧
+  validChain w.snap H info.col (List.range info.grade) = true ∧
+  (∀ tp, info.kind.proto? goal = some tp → ∀ nm, protoMentions tp nm → NameValidBefore w.rt.kernel r.pos nm) ∧
+  match info.kind with
+  | .observer =>
+    r = ⟨0, 0⟩ ∧
+    info.row = rank goal + 1 ∧
+    info.col = V + 1 ∧
+    info.grade = 2 ∧
+    Z2LexicalProofKernel.read w.rt.kernel r =
+      .ok ⟨0, bootOrigin, .closure ⟨k.rows.length, 1, [], none⟩⟩ ∧
+    lookupMeta w.rt.metas 0 = some ⟨0, mkBodyLayout none 1 0 0 0⟩
+  | .closure tp bodyPC formal arity capRefs capTags nums sets bodyScope bodyTags bodyGuard
+      isBatchCb batchIdx batchPrev batchStep =>
+    tp ≠ .bot ∧
+    (∀ t1 t2, tp = .atom (.eqN t1 t2) → t1 = t2) ∧
+    (∀ t s, tp ≠ .atom (.mem t s)) ∧
+    info.row = tp.width ∧
+    V + 2 ≤ info.col ∧
+    bodyPC < k.rows.length ∧
+    (∃ br, k.rows[bodyPC]? = some br ∧
+      rowScope br = bodyScope ∧
+      rowView br = .fixed bodyTags ∧
+      rowGrade br = info.grade ∧
+      (∀ ar, br = .arithmetic ar → bodyGuard = some ar.guard)) ∧
+    (∃ e q, Z2LexicalProofKernel.read w.rt.kernel r = .ok e ∧
+      e.value = .closure q ∧
+      q.body = bodyPC ∧ q.arity = arity ∧
+      ((∀ a', tp ≠ .k a') →
+        ∃ t, q.tag = some t ∧
+          resolveInterface t = (resProtoInfo tp).res ∧
+          t.body.scoped t.depth = true) ∧
+      lookupMeta w.rt.metas e.serial =
+        some ⟨e.serial, if isBatchCb then batchBodyLayout nums.length sets.length
+          else mkBodyLayout formal (arity - formal.isSome.toNat) capRefs.length nums.length sets.length⟩ ∧
+      (∀ nm ∈ sets, NameValidBefore w.rt.kernel r.pos nm) ∧
+      (∀ g, bodyGuard = some g → ((formal ≠ none ∨ isBatchCb = true) → g = .absent) ∧ guardHolds (fun i => nums.getD i 0) g) ∧
+      if isBatchCb then
+        formal = none ∧ arity = 1 ∧ 1 ≤ sets.length ∧
+        q.captures = Value.num batchIdx :: Value.ref batchPrev :: Value.ref batchStep ::
+          (nums.map Value.num ++ sets.map Value.set) ∧
+        tp = .k (.atom (.mem (numeralTm batchIdx) (.inr sets[0]?))) ∧
+        bodyScope.num ≤ nums.length + 1 ∧ bodyScope.set ≤ sets.length ∧
+        bodyTags = [tag (.proof (Z2LexicalClosedBookEmitInd.tok (.var 0))),
+          tag Z2LexicalClosedBookEmitInd.step,
+          tag (.kont (Z2LexicalClosedBookEmitInd.tok (.succ (.var 0))))] ∧
+        (∃ prevInfo, w.archive batchPrev = some prevInfo ∧
+          batchPrev.pos < r.pos ∧
+          ancestor w.snap.matrix prevInfo.row prevInfo.col info.col = true ∧
+          prevInfo.kind.proto? goal =
+            some (.k (.atom (.mem (numeralTm (batchIdx + 1)) (.inr sets[0]?))))) ∧
+        (∃ stepInfo, w.archive batchStep = some stepInfo ∧
+          batchStep.pos < r.pos ∧
+          ancestor w.snap.matrix stepInfo.row stepInfo.col info.col = true ∧
+          stepInfo.kind.proto? goal =
+            some (resolveProtoExact (batchIdx :: nums) sets (value Z2LexicalClosedBookEmitInd.steps)))
+      else
+        q.captures = capRefs.map Value.ref ++ nums.map Value.num ++ sets.map Value.set ∧
+        ClosureContract tp formal arity bodyScope bodyTags capTags nums sets ∧
+        ∃ hlen : capRefs.length = capTags.length,
+          ∀ i (hi : i < capRefs.length),
+            ∃ ci, w.archive (capRefs[i]'hi) = some ci ∧
+              (capRefs[i]'hi).pos < r.pos ∧
+              ancestor w.snap.matrix ci.row ci.col info.col = true ∧
+              CellMatchesTag goal ci (capTags[i]'(hlen ▸ hi)) nums sets)
+  | .marker owner originPath frame body nums sets =>
+    info.row = rank body + 2 ∧
+    V + 2 ≤ info.col ∧
+    info.grade = 0 ∧
+    owner = .owned r.serial ∧
+    nums.length = (capturedDepth frame).num ∧
+    sets.length = (capturedDepth frame).set ∧
+    body.scopedB ⟨nums.length + 1, sets.length⟩ = true ∧
+    Z2LexicalProofKernel.read w.rt.kernel r =
+      .ok ⟨r.serial, originPath, .marker owner ⟨originPath, protoToFm (value body), nums, sets⟩⟩ ∧
+    (∀ nm ∈ sets, NameValidBefore w.rt.kernel r.pos nm)
+  | .packed markerRef n payloadRef owner originPath frame body mNums mSets =>
+    info.row = 0 ∧
+    V + 2 ≤ info.col ∧
+    info.grade = 0 ∧
+    markerRef.pos < r.pos ∧
+    payloadRef.pos < r.pos ∧
+    (∃ mInfo, w.archive markerRef = some mInfo ∧
+      mInfo.kind = .marker owner originPath frame body mNums mSets ∧
+      ancestor w.snap.matrix mInfo.row mInfo.col info.col = true) ∧
+    (∃ pInfo, w.archive payloadRef = some pInfo ∧
+      ancestor w.snap.matrix pInfo.row pInfo.col info.col = true ∧
+      pInfo.kind.proto? goal = some (resolveProtoExact (n :: mNums) mSets (value body))) ∧
+    (∃ e, Z2LexicalProofKernel.read w.rt.kernel r = .ok e ∧
+      e.value = .packed markerRef n payloadRef
+        ((⟨originPath, protoToFm (value body), mNums, mSets⟩ : Recipe).atNum n))
+
+/-- Global archive & board invariant (independent of whether focus is `.run` or `.invoke`). -/
+structure ArchiveInv {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    (k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)) (w : NormWorld) : Prop where
+  guard : scopeGuard w.rt.kernel = true
+  dirSerials : DirSerialsOK w.rt.kernel
+  metasBounded : ∀ m ∈ w.rt.metas, m.serial < w.rt.kernel.nextSerial
+  snapValid : w.snap.valid = true
+  seeded : FromSeed (bookBound k.rows a + 3) w.snap.matrix
+  activeMin : bookBound k.rows a + 2 ≤ w.snap.active
+  colMono : ∀ r1 r2 i1 i2, w.archive r1 = some i1 → w.archive r2 = some i2 →
+    r1.pos < r2.pos → i1.col < i2.col
+  cells : ∀ r info, w.archive r = some info → CellInv k w r info
+
+theorem ArchiveInv.cursorLe {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)} {w : NormWorld}
+    (harch : ArchiveInv k w) : w.rt.kernel.cursor ≤ w.rt.kernel.directory.length := by
+  have hsg := harch.guard
+  simp only [scopeGuard, Bool.and_eq_true, decide_eq_true_eq] at hsg
+  exact hsg.1
+
+/-- Live `.run pc env` focus invariant at explicit `(pc, env, row, ns, ss)`. -/
+structure LiveInvAt {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    (k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)) (w : NormWorld)
+    (pc : Nat) (env : Env) (row : MixedRow) (ns : List Nat) (ss : List Name) : Prop where
+  pcLt : pc < k.rows.length
+  rowAt : k.rows[pc]? = some row
+  focusRun : w.rt.kernel.focus = .run pc env
+  envActive : activeEnv w.rt.kernel env = true
+  numsOk : readNums env w.rt.layout = .ok ns
+  setsOk : readSets env w.rt.layout = .ok ss
+  setsKnown : ∀ nm ∈ ss, NameValidBefore w.rt.kernel w.rt.kernel.cursor nm
+  scopeNum : (rowScope row).num ≤ ns.length
+  scopeSet : (rowScope row).set ≤ ss.length
+  running : validChain w.snap (bookBound k.rows a + 1) w.snap.active (List.range (rowGrade row)) = true
+  arithGuard : ∀ ar, row = .arithmetic ar → guardHolds (fun i => ns.getD i 0) ar.guard
+  frameNonempty : rowView row ≠ .fixed []
+  markerNumExact :
+    ∀ ts, rowView row = .fixed ts →
+      (∃ path frame body, .marker path frame body ∈ ts) → ns.length = (rowScope row).num
+  frameOK :
+    match rowView row with
+    | .fixed ts =>
+      ∀ i (hi : i < ts.length),
+        ∃ ref info, readRefSlot env w.rt.layout i = .ok ref ∧
+          w.archive ref = some info ∧
+          ancestor w.snap.matrix info.row info.col w.snap.active = true ∧
+          CellMatchesTag (Z2LexicalClosedBookEntry.ofChecked p a h).goal info (ts[i]'hi) ns ss
+    | .delivery =>
+      1 ≤ ss.length ∧
+      ∃ headRef headInfo baseRef baseInfo,
+        readRefSlot env w.rt.layout 0 = .ok headRef ∧
+        readRefSlot env w.rt.layout 2 = .ok baseRef ∧
+        w.archive headRef = some headInfo ∧
+        w.archive baseRef = some baseInfo ∧
+        ancestor w.snap.matrix headInfo.row headInfo.col w.snap.active = true ∧
+        ancestor w.snap.matrix baseInfo.row baseInfo.col w.snap.active = true ∧
+        headInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+          some (.k (.atom (.mem .zero (.inr ss[0]?)))) ∧
+        baseInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+          some (.atom (.mem .zero (.inr ss[0]?)))
+
+def LiveInv {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    (k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)) (w : NormWorld) : Prop :=
+  ∃ pc env row ns ss, LiveInvAt k w pc env row ns ss
+
+/-- Full uniform reachable-state invariant for the Book normalization machine. -/
+structure BookInv {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    (k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)) (w : NormWorld) : Prop where
+  arch : ArchiveInv k w
+  live : LiveInv k w
+
+/-! ### 3. Static arithmetic guard lemmas, kernel/archive monotonicity, and Boot -/
+
+theorem evalPA_eq_evalTm (ns : List Nat) (t : Tm) :
+    Z2LexicalClosedBookEmitPA.eval (fun i => ns.getD i 0) t = evalTm ns t := by
+  induction t with
+  | zero => rfl
+  | var i => simp [Z2LexicalClosedBookEmitPA.eval, evalTm]
+  | succ x ih => rw [Z2LexicalClosedBookEmitPA.eval, evalTm, ih]
+  | add x y ihx ihy => rw [Z2LexicalClosedBookEmitPA.eval, evalTm, ihx, ihy]
+  | mul x y ihx ihy => rw [Z2LexicalClosedBookEmitPA.eval, evalTm, ihx, ihy]
+
+private theorem emitPA_save_guard_wrap (o : Z2LexicalClosedBookEmitCore.Origin) (d : Depth)
+    (pc g : Nat) (a : Formula) (saved : Nat) (body : List Z2LexicalClosedBookEmitPA.Row)
+    (hbody : ∀ ar ∈ body, ∀ f s caps b aft, ar.head = .ordinary (.save f s caps b aft) →
+      f.formal ≠ none → ar.guard = .absent) :
+    ∀ ar ∈ Z2LexicalClosedBookEmitPA.wrap o d pc g a saved body,
+      ∀ f s caps b aft, ar.head = .ordinary (.save f s caps b aft) →
+        f.formal ≠ none → ar.guard = .absent := by
+  intro ar har f s caps b aft hhead hform
+  simp only [Z2LexicalClosedBookEmitPA.wrap, List.mem_append, List.mem_cons, List.not_mem_nil,
+    or_false] at har
+  rcases har with (rfl | hmem) | rfl
+  · rfl
+  · exact hbody ar hmem f s caps b aft hhead hform
+  · rfl
+
+private theorem emitPA_save_guard_formal (o : Z2LexicalClosedBookEmitCore.Origin) (d : Depth)
+    (pc g : Nat) (plan : Z2LexicalClosedBookEmitPA.Plan) :
+    ∀ ar ∈ Z2LexicalClosedBookEmitPA.emit o d pc g plan,
+      ∀ f saved caps body after, ar.head = .ordinary (.save f saved caps body after) →
+        f.formal ≠ none → ar.guard = .absent := by
+  have hpos : ∀ o d pc g e ar, ar ∈ Z2LexicalClosedBookEmitPA.positiveEq o d pc g e →
+      ∀ f s caps b a, ar.head = .ordinary (.save f s caps b a) → f.formal ≠ none → ar.guard = .absent := by
+    intro o d pc g e ar har f s caps b a hhead _
+    simp only [Z2LexicalClosedBookEmitPA.positiveEq, List.mem_cons, List.not_mem_nil, or_false] at har
+    rcases har with rfl | rfl | rfl <;> cases hhead
+  have hunary : ∀ o d pc g e ar, ar ∈ Z2LexicalClosedBookEmitPA.unaryEq o d pc g e →
+      ∀ f s caps b a, ar.head = .ordinary (.save f s caps b a) → f.formal ≠ none → ar.guard = .absent :=
+    fun o d pc g e => emitPA_save_guard_wrap o d pc g _ _ _ (hpos o (d.enter .num) (pc + 1) 1 e)
+  have hbin : ∀ o d pc g e ar, ar ∈ Z2LexicalClosedBookEmitPA.binaryEq o d pc g e →
+      ∀ f s caps b a, ar.head = .ordinary (.save f s caps b a) → f.formal ≠ none → ar.guard = .absent :=
+    fun o d pc g e => emitPA_save_guard_wrap o d pc g _ _ _ (hunary o (d.enter .num) (pc + 1) 2 e)
+  cases plan with
+  | arithmetic law =>
+    cases law with
+    | addZero => exact hunary o d pc g _
+    | mulZero => exact hunary o d pc g _
+    | addSucc => exact hbin o d pc g _
+    | mulSucc => exact hbin o d pc g _
+    | succNotZero =>
+      apply emitPA_save_guard_wrap
+      intro ar har f s caps b a hhead hform
+      simp only [Z2LexicalClosedBookEmitPA.nonzeroRows, List.mem_cons, List.not_mem_nil, or_false] at har
+      rcases har with rfl | rfl | rfl <;> (try cases hhead) <;> rfl
+    | succInjective =>
+      apply emitPA_save_guard_wrap
+      apply emitPA_save_guard_wrap
+      intro ar har f s caps b a hhead hform
+      simp only [Z2LexicalClosedBookEmitPA.injectiveRows, List.mem_cons, List.not_mem_nil, or_false] at har
+      rcases har with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> (try cases hhead) <;> rfl
+  | subst x y body =>
+    intro ar har f s caps b a hhead hform
+    simp only [Z2LexicalClosedBookEmitPA.emit, Z2LexicalClosedBookEmitPA.substitutionRows,
+      Z2LexicalClosedBookEmitPA.mk, Z2LexicalClosedBookEmitPA.save,
+      List.mem_cons, List.not_mem_nil, or_false] at har
+    rcases har with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      (try cases hhead) <;> first | rfl | (simp [Z2LexicalClosedBookEmitQuant.Form.formal] at hform)
+
+private theorem mapM_opt_mem {α β : Type} {f : α → Option β} {xs : List α} {ys : List β}
+    (h : xs.mapM f = some ys) {y : β} (hy : y ∈ ys) : ∃ x ∈ xs, f x = some y := by
+  induction xs generalizing ys with
+  | nil =>
+    simp only [List.mapM_nil, Pure.pure, Option.some.injEq] at h
+    subst ys; cases hy
+  | cons x xs ih =>
+    rw [List.mapM_cons] at h
+    cases hx : f x with
+    | none => simp [hx, Bind.bind, Option.bind] at h
+    | some y0 =>
+      cases hxs : xs.mapM f with
+      | none => simp [hx, hxs, Bind.bind, Option.bind] at h
+      | some ys' =>
+        simp only [hx, hxs, Bind.bind, Option.bind, Pure.pure, Option.some.injEq] at h
+        subst ys
+        rcases List.mem_cons.mp hy with rfl | hy'
+        · exact ⟨x, List.mem_cons_self, hx⟩
+        · obtain ⟨x', hx', hfx'⟩ := ih hxs hy'
+          exact ⟨x', List.mem_cons_of_mem _ hx', hfx'⟩
+
+/-- Any `.arithmetic` row in an accepted `Book` whose head is `.ordinary (.save f ...)` with
+a non-`none` formal parameter has `guard = .absent`. -/
+theorem book_pa_save_guard_formal {p : Pf} {b : Z2LexicalClosedBookEntry.Plan p} (k : Book b)
+    {ar : Z2LexicalClosedBookEmitPA.Row} (hmem : Z2LexicalClosedBookEmitPA.MixedRow.arithmetic ar ∈ k.rows)
+    {f : Z2LexicalClosedBookEmitQuant.Form} {saved : Nat} {caps : List Nat} {body after : Nat}
+    (hhead : ar.head = .ordinary (.save f saved caps body after))
+    (hform : f.formal ≠ none) : ar.guard = .absent := by
+  have hemit := k.emitted
+  unfold Z2LexicalClosedBookEmitPA.compile at hemit
+  cases hind : Z2LexicalClosedBookEmitInd.compile b with
+  | none => simp [hind, Option.bind] at hemit
+  | some rs =>
+    simp only [hind, Option.bind] at hemit
+    unfold Z2LexicalClosedBookEmitPA.materialize at hemit
+    simp only [Bind.bind, Option.bind] at hemit
+    split at hemit
+    · cases hemit
+    · rename_i chunks hmap
+      simp only [Pure.pure, Option.some.injEq] at hemit
+      rw [← hemit] at hmem
+      obtain ⟨ch, hch_mem, har_ch⟩ := List.mem_flatten.mp hmem
+      obtain ⟨⟨r, patch⟩, _, hstep⟩ := mapM_opt_mem hmap hch_mem
+      cases patch with
+      | none =>
+        dsimp only at hstep
+        split at hstep
+        · cases hstep
+        · simp only [Pure.pure, Option.some.injEq] at hstep
+          subst ch
+          simp at har_ch
+      | some q =>
+        dsimp only at hstep
+        split at hstep
+        · cases hstep
+        · simp only [Pure.pure, Option.some.injEq] at hstep
+          subst ch
+          obtain ⟨ar0, har0, heq⟩ := List.mem_map.mp har_ch
+          cases heq
+          exact emitPA_save_guard_formal _ _ _ _ q.plan ar har0 f saved caps body after hhead hform
+
+private theorem emitPA_span_eq_length (o : Z2LexicalClosedBookEmitCore.Origin) (d : Depth)
+    (pc g : Nat) (plan : Z2LexicalClosedBookEmitPA.Plan) :
+    (Z2LexicalClosedBookEmitPA.emit o d pc g plan).length = plan.span := by
+  cases plan with
+  | arithmetic law => cases law <;> rfl
+  | subst _ _ _ => rfl
+
+private theorem emitPA_first_guard (o : Z2LexicalClosedBookEmitCore.Origin) (d : Depth)
+    (pc g : Nat) (plan : Z2LexicalClosedBookEmitPA.Plan) :
+    ∀ ar, (Z2LexicalClosedBookEmitPA.emit o d pc g plan)[0]? = some ar → ar.guard = .absent := by
+  cases plan with
+  | arithmetic law => cases law <;> (intro ar h; cases h; rfl)
+  | subst _ _ _ => intro ar h; cases h; rfl
+
+private theorem relocate_mem_snd {tab : List (Nat × Nat)} {x y : Nat}
+    (h : Z2LexicalClosedBookEmitAll.relocate tab x = some y) : y ∈ tab.map Prod.snd := by
+  unfold Z2LexicalClosedBookEmitAll.relocate Z2LexicalClosedBookEmitLogical.relocate at h
+  cases hf : tab.find? (fun p => p.1 == x) with
+  | none => rw [hf] at h; cases h
+  | some pr =>
+    rw [hf] at h
+    cases h
+    exact List.mem_map.mpr ⟨pr, List.mem_of_find?_eq_some hf, rfl⟩
+
+private theorem relocate_prior_links {tab : List (Nat × Nat)} {r r' : Z2LexicalClosedBookEmitPA.Prior}
+    (h : Z2LexicalClosedBookEmitPA.retained tab r = some r') :
+    ∀ t ∈ r'.links, t ∈ tab.map Prod.snd := by
+  cases r with
+  | induction ir =>
+    unfold Z2LexicalClosedBookEmitPA.retained at h
+    simp only [Bind.bind, Option.bind] at h
+    cases hpc : Z2LexicalClosedBookEmitAll.relocate tab ir.pc with
+    | none => simp [hpc] at h
+    | some pc' =>
+      simp only [hpc] at h
+      cases hh : ir.head with
+      | ordinary oh =>
+        simp only [hh] at h
+        cases oh with
+        | save f g cs b a =>
+          cases hb : Z2LexicalClosedBookEmitAll.relocate tab b with
+          | none => simp [hb] at h
+          | some b' =>
+            cases ha : Z2LexicalClosedBookEmitAll.relocate tab a with
+            | none => simp [hb, ha] at h
+            | some a' =>
+              simp only [hb, ha, Pure.pure, Option.some.injEq] at h
+              subst r'
+              intro t ht
+              simp only [Z2LexicalClosedBookEmitInd.MixedRow.links, List.mem_cons, List.not_mem_nil, or_false] at ht
+              rcases ht with rfl | rfl
+              · exact relocate_mem_snd hb
+              · exact relocate_mem_snd ha
+        | call _ _ _ =>
+          simp only [Pure.pure, Option.some.injEq] at h
+          subst r'
+          intro t ht; simp [Z2LexicalClosedBookEmitInd.MixedRow.links] at ht
+      | batch n c b s cb e =>
+        simp only [hh] at h
+        cases hcb : Z2LexicalClosedBookEmitAll.relocate tab cb with
+        | none => simp [hcb] at h
+        | some cb' =>
+          cases he : Z2LexicalClosedBookEmitAll.relocate tab e with
+          | none => simp [hcb, he] at h
+          | some e' =>
+            simp only [hcb, he, Pure.pure, Option.some.injEq] at h
+            subst r'
+            intro t ht
+            simp only [Z2LexicalClosedBookEmitInd.MixedRow.links, List.mem_cons, List.not_mem_nil, or_false] at ht
+            rcases ht with rfl | rfl
+            · exact relocate_mem_snd hcb
+            · exact relocate_mem_snd he
+      | pairApply _ _ _ _ _ | deliver _ _ _ =>
+        simp only [hh, Pure.pure, Option.some.injEq] at h
+        subst r'
+        intro t ht; simp [Z2LexicalClosedBookEmitInd.MixedRow.links] at ht
+  | previous qr =>
+    unfold Z2LexicalClosedBookEmitPA.retained at h
+    cases h1 : Z2LexicalClosedBookEmitAll.retained tab qr with
+    | none => simp [h1] at h
+    | some qr' =>
+      simp only [h1, Functor.map, Option.map_some, Option.some.injEq] at h
+      subst r'
+      cases qr with
+      | quantified q =>
+        unfold Z2LexicalClosedBookEmitAll.retained at h1
+        simp only [Bind.bind, Option.bind] at h1
+        cases hpc : Z2LexicalClosedBookEmitAll.relocate tab q.pc with
+        | none => simp [hpc] at h1
+        | some pc' =>
+          simp only [hpc] at h1
+          cases hh : q.head with
+          | save f s cs b a =>
+            simp only [hh] at h1
+            cases hb : Z2LexicalClosedBookEmitAll.relocate tab b with
+            | none => simp [hb] at h1
+            | some b' =>
+              cases ha : Z2LexicalClosedBookEmitAll.relocate tab a with
+              | none => simp [hb, ha] at h1
+              | some a' =>
+                simp only [hb, ha, Pure.pure, Option.some.injEq] at h1
+                subst qr'
+                intro t ht
+                simp only [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                  Z2LexicalClosedBookEmitQuant.MixedRow.links, List.mem_cons, List.not_mem_nil, or_false] at ht
+                rcases ht with rfl | rfl
+                · exact relocate_mem_snd hb
+                · exact relocate_mem_snd ha
+          | call _ _ _ =>
+            simp only [hh, Pure.pure, Option.some.injEq] at h1
+            subst qr'
+            intro t ht
+            simp [Z2LexicalClosedBookEmitInd.MixedRow.links, Z2LexicalClosedBookEmitQuant.MixedRow.links] at ht
+      | previous lr =>
+        unfold Z2LexicalClosedBookEmitAll.retained at h1
+        cases h2 : Z2LexicalClosedBookEmitQuant.retained tab lr with
+        | none => simp [h2] at h1
+        | some lr' =>
+          simp only [h2, Functor.map, Option.map_some, Option.some.injEq] at h1
+          subst qr'
+          cases lr with
+          | logical l =>
+            unfold Z2LexicalClosedBookEmitQuant.retained at h2
+            simp only [Bind.bind, Option.bind] at h2
+            cases hpc : Z2LexicalClosedBookEmitAll.relocate tab l.pc with
+            | none => simp [hpc] at h2
+            | some pc' =>
+              simp only [hpc] at h2
+              cases hop : l.typed.op with
+              | save1 a b c =>
+                simp only [hop] at h2
+                cases hb : Z2LexicalClosedBookEmitAll.relocate tab b with
+                | none => simp [hb] at h2
+                | some b' =>
+                  cases hc : Z2LexicalClosedBookEmitAll.relocate tab c with
+                  | none => simp [hb, hc] at h2
+                  | some c' =>
+                    simp only [hb, hc, Pure.pure, Option.some.injEq] at h2
+                    subst lr'
+                    intro t ht
+                    simp only [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                      Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                      Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                      Z2LexicalPropositionalBook.TRow.targets,
+                      List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] at ht
+                    rcases ht with rfl | rfl
+                    · exact relocate_mem_snd hb
+                    · exact relocate_mem_snd hc
+              | save2 a b c d =>
+                simp only [hop] at h2
+                cases hc : Z2LexicalClosedBookEmitAll.relocate tab c with
+                | none => simp [hc] at h2
+                | some c' =>
+                  cases hd : Z2LexicalClosedBookEmitAll.relocate tab d with
+                  | none => simp [hc, hd] at h2
+                  | some d' =>
+                    simp only [hc, hd, Pure.pure, Option.some.injEq] at h2
+                    subst lr'
+                    intro t ht
+                    simp only [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                      Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                      Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                      Z2LexicalPropositionalBook.TRow.targets,
+                      List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] at ht
+                    rcases ht with rfl | rfl
+                    · exact relocate_mem_snd hc
+                    · exact relocate_mem_snd hd
+              | savePick a caps ix hix b c =>
+                simp only [hop] at h2
+                cases hb : Z2LexicalClosedBookEmitAll.relocate tab b with
+                | none => simp [hb] at h2
+                | some b' =>
+                  cases hc : Z2LexicalClosedBookEmitAll.relocate tab c with
+                  | none => simp [hb, hc] at h2
+                  | some c' =>
+                    simp only [hb, hc, Pure.pure, Option.some.injEq] at h2
+                    subst lr'
+                    intro t ht
+                    simp only [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                      Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                      Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                      Z2LexicalPropositionalBook.TRow.targets,
+                      List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] at ht
+                    rcases ht with rfl | rfl
+                    · exact relocate_mem_snd hb
+                    · exact relocate_mem_snd hc
+              | absurd _ _ | j1 _ _ _ _ _ | j2 _ _ _ _ _ _ _ _ =>
+                simp only [hop, Pure.pure, Option.some.injEq] at h2
+                subst lr'
+                intro t ht
+                simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                  Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                  Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                  Z2LexicalPropositionalBook.TRow.targets] at ht
+          | previous cm =>
+            unfold Z2LexicalClosedBookEmitQuant.retained at h2
+            cases h3 : Z2LexicalClosedBookEmitLogical.retained tab cm with
+            | none => simp [h3] at h2
+            | some cm' =>
+              simp only [h3, Functor.map, Option.map_some, Option.some.injEq] at h2
+              subst lr'
+              unfold Z2LexicalClosedBookEmitLogical.retained at h3
+              simp only [Bind.bind, Option.bind] at h3
+              cases hpc : Z2LexicalClosedBookEmitAll.relocate tab cm.pc with
+              | none => simp [hpc] at h3
+              | some pc' =>
+                simp only [hpc] at h3
+                cases cm with
+                | original cr =>
+                  cases hh : cr.head with
+                  | save target saved caps formal body after =>
+                    simp only [hh] at h3
+                    cases hb : Z2LexicalClosedBookEmitAll.relocate tab body with
+                    | none => simp [hb] at h3
+                    | some b' =>
+                      cases ha : Z2LexicalClosedBookEmitAll.relocate tab after.pc with
+                      | none => simp [hb, ha] at h3
+                      | some a' =>
+                        simp only [hb, ha, Pure.pure, Option.some.injEq] at h3
+                        subst cm'
+                        intro t ht
+                        simp only [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                          Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                          Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                          Z2LexicalClosedBookEmitComp.MixedRow.links,
+                          List.mem_cons, List.not_mem_nil, or_false] at ht
+                        rcases ht with rfl | rfl
+                        · exact relocate_mem_snd hb
+                        · exact relocate_mem_snd ha
+                  | call _ _ | impossibleNe _ | pendingLeaf _ _ =>
+                    simp only [hh, Pure.pure, Option.some.injEq] at h3
+                    subst cm'
+                    intro t ht
+                    simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                      Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                      Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                      Z2LexicalClosedBookEmitComp.MixedRow.links] at ht
+                | comprehension cr =>
+                  cases hh : cr.head with
+                  | fresh f b a =>
+                    simp only [hh] at h3
+                    cases ha : Z2LexicalClosedBookEmitAll.relocate tab a with
+                    | none => simp [ha] at h3
+                    | some a' =>
+                      simp only [ha, Pure.pure, Option.some.injEq] at h3
+                      subst cm'
+                      intro t ht
+                      simp only [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                        Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                        Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                        Z2LexicalClosedBookEmitComp.MixedRow.links,
+                        List.mem_cons, List.not_mem_nil, or_false] at ht
+                      subst ht; exact relocate_mem_snd ha
+                  | save target g cs f b a =>
+                    simp only [hh] at h3
+                    cases hb : Z2LexicalClosedBookEmitAll.relocate tab b with
+                    | none => simp [hb] at h3
+                    | some b' =>
+                      cases ha : Z2LexicalClosedBookEmitAll.relocate tab a with
+                      | none => simp [hb, ha] at h3
+                      | some a' =>
+                        simp only [hb, ha, Pure.pure, Option.some.injEq] at h3
+                        subst cm'
+                        intro t ht
+                        simp only [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                          Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                          Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                          Z2LexicalClosedBookEmitComp.MixedRow.links,
+                          List.mem_cons, List.not_mem_nil, or_false] at ht
+                        rcases ht with rfl | rfl
+                        · exact relocate_mem_snd hb
+                        · exact relocate_mem_snd ha
+                  | pack m n p a =>
+                    simp only [hh] at h3
+                    cases ha : Z2LexicalClosedBookEmitAll.relocate tab a with
+                    | none => simp [ha] at h3
+                    | some a' =>
+                      simp only [ha, Pure.pure, Option.some.injEq] at h3
+                      subst cm'
+                      intro t ht
+                      simp only [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                        Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                        Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                        Z2LexicalClosedBookEmitComp.MixedRow.links,
+                        List.mem_cons, List.not_mem_nil, or_false] at ht
+                      subst ht; exact relocate_mem_snd ha
+                  | openPack _ _ _ _ _ | call _ _ _ =>
+                    simp only [hh, Pure.pure, Option.some.injEq] at h3
+                    subst cm'
+                    intro t ht
+                    simp [Z2LexicalClosedBookEmitInd.MixedRow.links,
+                      Z2LexicalClosedBookEmitQuant.MixedRow.links,
+                      Z2LexicalClosedBookEmitLogical.MixedRow.links,
+                      Z2LexicalClosedBookEmitComp.MixedRow.links] at ht
+
+private def paChunkStep (pcMap : List (Nat × Nat))
+    (rp : Z2LexicalClosedBookEmitPA.Prior × Option Z2LexicalClosedBookEmitPA.Patch) :
+    Option (List MixedRow) :=
+  match rp.2 with
+  | none => do return [.previous (← Z2LexicalClosedBookEmitPA.retained pcMap rp.1)]
+  | some q => do return (q.rows (← Z2LexicalClosedBookEmitPA.relocate pcMap rp.1.pc)).map .arithmetic
+
+private theorem materialize_chunk_starts_guard (pcMap : List (Nat × Nat)) :
+    ∀ (base : Nat) (xs : List (Z2LexicalClosedBookEmitPA.Prior × Option Z2LexicalClosedBookEmitPA.Patch))
+      (chunks : List (List MixedRow)),
+      xs.mapM (paChunkStep pcMap) = some chunks →
+      ∀ target ∈ (Z2LexicalClosedBookEmitPA.positions base xs).map Prod.snd,
+        base ≤ target ∧
+        ∀ ar, chunks.flatten[target - base]? = some (.arithmetic ar) → ar.guard = .absent := by
+  intro base xs
+  induction xs generalizing base with
+  | nil =>
+    intro chunks _ target ht
+    simp [Z2LexicalClosedBookEmitPA.positions] at ht
+  | cons hd rest ih =>
+    obtain ⟨r, patch⟩ := hd
+    intro chunks hmap target ht
+    rw [List.mapM_cons] at hmap
+    simp only [Bind.bind, Option.bind] at hmap
+    cases h1 : paChunkStep pcMap (r, patch) with
+    | none => simp [h1] at hmap
+    | some ch =>
+      cases h2 : rest.mapM (paChunkStep pcMap) with
+      | none => simp [h1, h2] at hmap
+      | some chs =>
+        simp only [h1, h2, Pure.pure, Option.some.injEq] at hmap
+        subst chunks
+        have hch_len : ch.length = Z2LexicalClosedBookEmitPA.span patch := by
+          cases patch with
+          | none =>
+            simp only [paChunkStep, Bind.bind, Option.bind] at h1
+            cases hr : Z2LexicalClosedBookEmitPA.retained pcMap r with
+            | none => simp [hr] at h1
+            | some r' => simp only [hr, Pure.pure, Option.some.injEq] at h1; subst ch; rfl
+          | some q =>
+            simp only [paChunkStep, Bind.bind, Option.bind] at h1
+            cases hr : Z2LexicalClosedBookEmitPA.relocate pcMap r.pc with
+            | none => simp [hr] at h1
+            | some pc0 =>
+              simp only [hr, Pure.pure, Option.some.injEq] at h1; subst ch
+              simp [Z2LexicalClosedBookEmitPA.Patch.rows, Z2LexicalClosedBookEmitPA.span,
+                emitPA_span_eq_length]
+        simp only [Z2LexicalClosedBookEmitPA.positions, List.map_cons, List.mem_cons] at ht
+        rcases ht with rfl | hrest
+        · refine ⟨Nat.le_refl _, ?_⟩
+          intro ar har
+          rw [Nat.sub_self, List.flatten_cons] at har
+          cases patch with
+          | none =>
+            simp only [paChunkStep, Bind.bind, Option.bind] at h1
+            cases hr : Z2LexicalClosedBookEmitPA.retained pcMap r with
+            | none => simp [hr] at h1
+            | some r' => simp only [hr, Pure.pure, Option.some.injEq] at h1; subst ch; simp at har
+          | some q =>
+            simp only [paChunkStep, Bind.bind, Option.bind] at h1
+            cases hr : Z2LexicalClosedBookEmitPA.relocate pcMap r.pc with
+            | none => simp [hr] at h1
+            | some pc0 =>
+              simp only [hr, Pure.pure, Option.some.injEq] at h1; subst ch
+              have hpos : 0 < ((q.rows pc0).map Z2LexicalClosedBookEmitPA.MixedRow.arithmetic).length := by
+                rw [List.length_map, Z2LexicalClosedBookEmitPA.Patch.rows, emitPA_span_eq_length]
+                cases q.plan with
+                | arithmetic law => cases law <;> decide
+                | subst _ _ _ => simp [Z2LexicalClosedBookEmitPA.Plan.span]
+              rw [List.getElem?_append_left hpos, List.getElem?_map] at har
+              cases h0 : (q.rows pc0)[0]? with
+              | none => rw [h0] at har; cases har
+              | some ar0 =>
+                rw [h0] at har
+                cases har
+                exact emitPA_first_guard _ _ _ _ q.plan ar h0
+        · obtain ⟨hle, hguard⟩ := ih (base + Z2LexicalClosedBookEmitPA.span patch) chs h2 target hrest
+          refine ⟨by omega, ?_⟩
+          intro ar har
+          rw [List.flatten_cons, List.getElem?_append_right (by omega), hch_len] at har
+          have hidx : target - base - Z2LexicalClosedBookEmitPA.span patch =
+              target - (base + Z2LexicalClosedBookEmitPA.span patch) := by omega
+          rw [hidx] at har
+          exact hguard ar har
+
+/-- Any link target of a `.previous` row in an accepted `Book` that lands on an `.arithmetic` row
+lands on the entry row of an arithmetic block, so its `guard` is `.absent`. -/
+theorem book_previous_link_pa_guard {p : Pf} {b : Z2LexicalClosedBookEntry.Plan p} (k : Book b)
+    {pr : Z2LexicalClosedBookEmitPA.Prior} (hmem : Z2LexicalClosedBookEmitPA.MixedRow.previous pr ∈ k.rows)
+    {target : Nat} (ht : target ∈ pr.links)
+    {ar : Z2LexicalClosedBookEmitPA.Row} (hget : k.rows[target]? = some (.arithmetic ar)) :
+    ar.guard = .absent := by
+  have hemit := k.emitted
+  unfold Z2LexicalClosedBookEmitPA.compile at hemit
+  cases hind : Z2LexicalClosedBookEmitInd.compile b with
+  | none => simp [hind, Option.bind] at hemit
+  | some rs =>
+    simp only [hind, Option.bind] at hemit
+    unfold Z2LexicalClosedBookEmitPA.materialize at hemit
+    simp only [Bind.bind, Option.bind] at hemit
+    split at hemit
+    · cases hemit
+    · rename_i chunks hmap
+      simp only [Pure.pure, Option.some.injEq] at hemit
+      rw [← hemit] at hmem hget
+      obtain ⟨ch, hch_mem, hpr_ch⟩ := List.mem_flatten.mp hmem
+      obtain ⟨⟨r0, patch⟩, _, hstep⟩ := mapM_opt_mem hmap hch_mem
+      have htarget_mem : target ∈ (Z2LexicalClosedBookEmitPA.positions 0
+          (rs.map fun r => (r, Z2LexicalClosedBookEmitPA.inspect r))).map Prod.snd := by
+        cases patch with
+        | none =>
+          dsimp only at hstep
+          split at hstep
+          · cases hstep
+          · rename_i r' hret
+            simp only [Pure.pure, Option.some.injEq] at hstep
+            subst ch
+            simp only [List.mem_singleton] at hpr_ch
+            cases hpr_ch
+            exact relocate_prior_links hret target ht
+        | some q =>
+          dsimp only at hstep
+          split at hstep
+          · cases hstep
+          · simp only [Pure.pure, Option.some.injEq] at hstep
+            subst ch
+            obtain ⟨_, _, hbad⟩ := List.mem_map.mp hpr_ch
+            cases hbad
+      have hmap' : (rs.map fun r => (r, Z2LexicalClosedBookEmitPA.inspect r)).mapM
+          (paChunkStep (Z2LexicalClosedBookEmitPA.positions 0
+            (rs.map fun r => (r, Z2LexicalClosedBookEmitPA.inspect r)))) = some chunks := hmap
+      have hguard := (materialize_chunk_starts_guard _ 0 _ chunks hmap' target htarget_mem).2 ar
+      simpa using hguard hget
+
+/-! ### 4. `validChain`, kernel, and archive monotonicity helpers -/
+
+theorem validChain_of_prefix {s t : Snap} {H j g : Nat}
+    (hpre : Prefix s t) (hj : j < s.active)
+    (hvc : validChain s H j (List.range g) = true) :
+    validChain t H j (List.range g) = true := by
+  simp only [validChain, Bool.and_eq_true_iff, List.all_eq_true] at hvc ⊢
+  refine ⟨fun i hi => hpre.earlier H i j hj (hvc.1 i hi), ?_⟩
+  intro pair hp k hk
+  have hk_lt : k < j := (Z2LexicalBM4ShadowTotal.ancestor_gap (hvc.1 k (List.mem_of_mem_drop hk))).1
+  exact hpre.earlier H pair.1 k (Nat.lt_trans hk_lt hj) (hvc.2 pair hp k hk)
+
+theorem validChain_range_mono {s : Snap} {H col g1 g2 : Nat}
+    (hle : g1 ≤ g2) (h : validChain s H col (List.range g2) = true) :
+    validChain s H col (List.range g1) = true := by
+  simp only [validChain, Bool.and_eq_true_iff, List.all_eq_true, List.mem_range] at h ⊢
+  refine ⟨fun i hi => h.1 i (Nat.lt_of_lt_of_le hi hle), ?_⟩
+  intro pair hp k hk
+  obtain ⟨i, idx⟩ := pair
+  obtain ⟨_, hidx_lt, hval⟩ := List.mem_zipIdx hp
+  simp only [List.length_range, List.getElem_range, Nat.zero_add] at hidx_lt hval
+  have hi_eq : i = idx := by omega
+  have hmem_k := List.mem_of_mem_drop hk
+  have hk_lt : k < g1 := List.mem_range.mp hmem_k
+  have hk_gt : idx < k := by
+    obtain ⟨j, hj_lt, hj_eq⟩ := List.mem_iff_getElem.mp hk
+    simp only [List.getElem_drop, List.getElem_range] at hj_eq
+    omega
+  have hp2 : (i, idx) ∈ (List.range g2).zipIdx := by
+    rw [List.mem_iff_getElem]
+    exact ⟨idx, by simp; omega, by simp [hi_eq]⟩
+  have hk2 : k ∈ (List.range g2).drop (idx + 1) := by
+    rw [List.mem_iff_getElem]
+    refine ⟨k - (idx + 1), by simp; omega, ?_⟩
+    simp only [List.getElem_drop, List.getElem_range]
+    omega
+  exact h.2 (i, idx) hp2 k hk2
+
+theorem activeEnv_nil (k : State) : activeEnv k [] = true := rfl
+
+theorem activeEnv_cons (k : State) (v : Value) (vs : Env) :
+    activeEnv k (v :: vs) = (activeValue k v && activeEnv k vs) := by
+  simp [activeEnv]
+
+theorem activeEnv_append (k : State) (xs ys : Env) :
+    activeEnv k (xs ++ ys) = (activeEnv k xs && activeEnv k ys) := by
+  simp [activeEnv, List.all_append]
+
+theorem activeValue_ref_of_read {k : State} {r : Ref} {e : Entry}
+    (h : Z2LexicalProofKernel.read k r = .ok e) : activeValue k (.ref r) = true := by
+  simp only [activeValue]
+  rw [h]
+
+theorem activeValue_set_of_known {k : State} {nm : Name} (h : knownName k nm = true) :
+    activeValue k (.set nm) = true := h
+
+theorem read_reserve_old {s : State} {o : Site} {q : Record} {r : Ref} {e : Entry}
+    (hc : s.cursor ≤ s.directory.length)
+    (hr : Z2LexicalProofKernel.read s r = .ok e) :
+    Z2LexicalProofKernel.read (reserve s o q).1 r = .ok e :=
+  Z2LexicalScope.read_after_reserve hc hr
+
+theorem read_reserve_new (s : State) (o : Site) (q : Record) :
+    Z2LexicalProofKernel.read (reserve s o q).1 (reserve s o q).2 =
+      .ok ⟨s.nextSerial, o, q⟩ := by
+  unfold Z2LexicalProofKernel.read reserve
+  simp
+
+theorem knownName_reserve_old {s : State} (hc : s.cursor ≤ s.directory.length)
+    (o : Site) (q : Record) {nm : Name} (h : knownName s nm = true) :
+    knownName (reserve s o q).1 nm = true := by
+  cases nm with
+  | empty | driver => rfl
+  | owned ser =>
+    simp only [knownName, List.any_eq_true] at h ⊢
+    obtain ⟨e, he_mem, he_ok⟩ := h
+    refine ⟨e, ?_, he_ok⟩
+    obtain ⟨i, hi_lt, hi_eq⟩ := List.mem_iff_getElem.mp he_mem
+    have hlen : (s.directory.take s.cursor).length = s.cursor := by simp [Nat.min_eq_left hc]
+    have hi_cur : i < s.cursor := by omega
+    have hget : s.directory[i]? = some e := by
+      rw [← hi_eq]; simp [List.getElem?_eq_getElem (by omega : i < s.directory.length)]
+    have hmem_dir : e ∈ s.directory := List.mem_of_getElem? hget
+    change e ∈ (s.directory ++ [(⟨s.nextSerial, o, q⟩ : Entry)]).take (s.directory.length + 1)
+    rw [List.take_of_length_le (by simp)]
+    exact List.mem_append_left _ hmem_dir
+
+theorem knownName_reserve_new_marker (s : State) (o : Site) (rec : Recipe) :
+    knownName (reserve s o (.marker (.owned s.nextSerial) rec)).1 (.owned s.nextSerial) = true := by
+  simp only [knownName, reserve, List.any_eq_true]
+  refine ⟨(⟨s.nextSerial, o, .marker (.owned s.nextSerial) rec⟩ : Entry), ?_, by simp⟩
+  rw [List.take_of_length_le (by simp)]
+  exact List.mem_append_right _ List.mem_cons_self
+
+theorem activeValue_reserve {s : State} (hc : s.cursor ≤ s.directory.length)
+    (o : Site) (q : Record) {v : Value} (h : activeValue s v = true) :
+    activeValue (reserve s o q).1 v = true := by
+  cases v with
+  | num _ => rfl
+  | set nm => exact knownName_reserve_old hc o q h
+  | ref r =>
+    simp only [activeValue] at h ⊢
+    cases hr : Z2LexicalProofKernel.read s r with
+    | error _ => simp [hr] at h
+    | ok e => rw [read_reserve_old hc hr]
+
+theorem activeEnv_reserve {s : State} (hc : s.cursor ≤ s.directory.length)
+    (o : Site) (q : Record) {env : Env} (h : activeEnv s env = true) :
+    activeEnv (reserve s o q).1 env = true := by
+  simp only [activeEnv, List.all_eq_true] at h ⊢
+  intro v hv
+  exact activeValue_reserve hc o q (h v hv)
+
+theorem scopeGuard_cursor_le {s : State} (hg : scopeGuard s = true) :
+    s.cursor ≤ s.directory.length := by
+  simp only [scopeGuard, Bool.and_eq_true, decide_eq_true_eq] at hg
+  exact hg.1
+
+theorem scopeGuard_reserve {s : State} (hg : scopeGuard s = true)
+    (o : Site) (q : Record)
+    (hq : ∀ r ∈ q.references, ∃ e, Z2LexicalProofKernel.read s r = .ok e) :
+    scopeGuard (reserve s o q).1 = true := by
+  simp only [scopeGuard, Bool.and_eq_true, decide_eq_true_eq] at hg ⊢
+  exact ⟨by simp [reserve], Z2LexicalScope.reserve_scope s o q hg.2 hg.1 hq⟩
+
+theorem NameValidBefore.after_reserve {s : State} (hc : s.cursor ≤ s.directory.length)
+    (o : Site) (q : Record) {bound : Nat} {nm : Name}
+    (h : NameValidBefore s bound nm) : NameValidBefore (reserve s o q).1 bound nm := by
+  refine ⟨knownName_reserve_old hc o q h.1, ?_, ?_⟩
+  · cases nm with
+    | empty | driver => trivial
+    | owned i =>
+      have hi : i < s.nextSerial := h.2.1
+      change i < s.nextSerial + 1; omega
+  · intro ser hser
+    obtain ⟨m', me, rec, hlt, hmser, hread, hval⟩ := h.2.2 ser hser
+    exact ⟨m', me, rec, hlt, hmser, read_reserve_old hc hread, hval⟩
+
+theorem NameValidBefore.after_reserve_new_marker (s : State) (o : Site) (rec : Recipe) :
+    NameValidBefore (reserve s o (.marker (.owned s.nextSerial) rec)).1
+      (reserve s o (.marker (.owned s.nextSerial) rec)).1.cursor (.owned s.nextSerial) := by
+  refine ⟨knownName_reserve_new_marker s o rec, ?_, ?_⟩
+  · change s.nextSerial < s.nextSerial + 1; omega
+  · intro ser hser
+    cases Name.owned.inj hser
+    refine ⟨(reserve s o (.marker (.owned s.nextSerial) rec)).2,
+      ⟨s.nextSerial, o, .marker (.owned s.nextSerial) rec⟩, rec, ?_, rfl,
+      read_reserve_new s o _, rfl⟩
+    simp [reserve]
+
+theorem lookupMeta_cons_ne {ms : List ClosureMeta} {m : ClosureMeta} {ser : Nat}
+    (hne : m.serial ≠ ser) :
+    lookupMeta (m :: ms) ser = lookupMeta ms ser := by
+  simp [lookupMeta, beq_false_of_ne hne]
+
+theorem lookupMeta_cons_eq (ms : List ClosureMeta) (m : ClosureMeta) :
+    lookupMeta (m :: ms) m.serial = some m := by
+  simp [lookupMeta]
+
+/-- Uniform preservation of `CellInv` for an existing archived cell `(r, info)` across any
+monotonic extension of `(kernel, metas, snap, archive)` (covers `doSave`, `Fresh`, `Pack`,
+`Batch`, and old cells in `Open`). -/
+theorem cellInv_mono_ext {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {w w' : NormWorld} {r : Ref} {info : CellInfo}
+    (hcur : w.rt.kernel.cursor ≤ w'.rt.kernel.cursor)
+    (hser_le : w.rt.kernel.nextSerial ≤ w'.rt.kernel.nextSerial)
+    (hact_le : w.snap.active ≤ w'.snap.active)
+    (hread : ∀ x e, x.pos < w.rt.kernel.cursor →
+      Z2LexicalProofKernel.read w.rt.kernel x = .ok e →
+      Z2LexicalProofKernel.read w'.rt.kernel x = .ok e)
+    (hknown : ∀ nm, knownName w.rt.kernel nm = true → knownName w'.rt.kernel nm = true)
+    (hmeta : ∀ ser m, ser < w.rt.kernel.nextSerial →
+      lookupMeta w.rt.metas ser = some m → lookupMeta w'.rt.metas ser = some m)
+    (hdir : DirSerialsOK w.rt.kernel)
+    (hanc : ∀ row i j, j < w.snap.active →
+      ancestor w.snap.matrix row i j = true → ancestor w'.snap.matrix row i j = true)
+    (hchain : ∀ j g, j < w.snap.active →
+      validChain w.snap (bookBound k.rows a + 1) j (List.range g) = true →
+      validChain w'.snap (bookBound k.rows a + 1) j (List.range g) = true)
+    (harch : ∀ x c, w.archive x = some c → w'.archive x = some c)
+    (hcell : CellInv k w r info) :
+    CellInv k w' r info := by
+  have hnv : ∀ bound nm, bound ≤ w.rt.kernel.cursor →
+      NameValidBefore w.rt.kernel bound nm → NameValidBefore w'.rt.kernel bound nm := by
+    intro bound nm hb hnm
+    refine ⟨hknown nm hnm.1, ?_, ?_⟩
+    · cases nm with
+      | empty | driver => trivial
+      | owned i => exact Nat.lt_of_lt_of_le hnm.2.1 hser_le
+    · intro ser hser
+      obtain ⟨m', me, rec, hlt, hmser, hr', hv'⟩ := hnm.2.2 ser hser
+      exact ⟨m', me, rec, hlt, hmser, hread m' me (Nat.lt_of_lt_of_le hlt hb) hr', hv'⟩
+  have hser_of_read : ∀ x e, Z2LexicalProofKernel.read w.rt.kernel x = .ok e →
+      e.serial < w.rt.kernel.nextSerial := by
+    intro x e hr
+    obtain ⟨_, hget, _⟩ := Z2LexicalScope.fetch_iff.mp hr
+    exact hdir.serialLt x.pos e hget
+  rcases hcell with ⟨hpos, hrow, hcol, hgrade, hvc, hment, hbody⟩
+  refine ⟨Nat.lt_of_lt_of_le hpos hcur, hrow, Nat.lt_of_lt_of_le hcol hact_le, hgrade,
+    hchain info.col info.grade hcol hvc,
+    fun tp htp nm hnm => hnv r.pos nm (Nat.le_of_lt hpos) (hment tp htp nm hnm), ?_⟩
+  cases hk : info.kind with
+  | observer =>
+    rw [hk] at hbody
+    rcases hbody with ⟨hr0, hro, hco, hgo, hread0, hmeta0⟩
+    have h0ser : 0 < w.rt.kernel.nextSerial := hser_of_read r _ hread0
+    exact ⟨hr0, hro, hco, hgo, hread r _ hpos hread0, hmeta 0 _ h0ser hmeta0⟩
+  | closure tp bodyPC formal arity capRefs capTags nums sets bodyScope bodyTags bodyGuard
+      isBatchCb batchIdx batchPrev batchStep =>
+    rw [hk] at hbody
+    rcases hbody with ⟨hneBot, heqN, hneMem, hrowEq, hcolMin, hpcLt, hbr,
+      e, q, hre, hval, hqb, hqa, htag, hlm, hsets, hguard, hrest⟩
+    refine ⟨hneBot, heqN, hneMem, hrowEq, hcolMin, hpcLt, hbr,
+      e, q, hread r e hpos hre, hval, hqb, hqa, htag,
+      hmeta e.serial _ (hser_of_read r e hre) hlm,
+      fun nm hnm => hnv r.pos nm (Nat.le_of_lt hpos) (hsets nm hnm), hguard, ?_⟩
+    cases isBatchCb with
+    | true =>
+      simp only [↓reduceIte] at hrest ⊢
+      rcases hrest with ⟨hf, ha, hss, hcaps, htp, hbn, hbs, hbt,
+        ⟨pInfo, hpArch, hpPos, hpAnc, hpTp⟩,
+        ⟨sInfo, hsArch, hsPos, hsAnc, hsTp⟩⟩
+      exact ⟨hf, ha, hss, hcaps, htp, hbn, hbs, hbt,
+        ⟨pInfo, harch _ _ hpArch, hpPos, hanc _ _ _ hcol hpAnc, hpTp⟩,
+        ⟨sInfo, harch _ _ hsArch, hsPos, hanc _ _ _ hcol hsAnc, hsTp⟩⟩
+    | false =>
+      simp only [Bool.false_eq_true, ↓reduceIte] at hrest ⊢
+      rcases hrest with ⟨hcaps, hcc, hlen, hcapAll⟩
+      refine ⟨hcaps, hcc, hlen, fun i hi => ?_⟩
+      obtain ⟨ci, hciArch, hciPos, hciAnc, hciMatch⟩ := hcapAll i hi
+      exact ⟨ci, harch _ _ hciArch, hciPos, hanc _ _ _ hcol hciAnc, hciMatch⟩
+  | marker owner originPath frame body nums sets =>
+    rw [hk] at hbody
+    rcases hbody with ⟨hrowEq, hcolMin, hgr, hown, hnl, hsl, hsc, hre, hsets⟩
+    exact ⟨hrowEq, hcolMin, hgr, hown, hnl, hsl, hsc, hread r _ hpos hre,
+      fun nm hnm => hnv r.pos nm (Nat.le_of_lt hpos) (hsets nm hnm)⟩
+  | packed markerRef n payloadRef owner originPath frame body mNums mSets =>
+    rw [hk] at hbody
+    rcases hbody with ⟨hrowEq, hcolMin, hgr, hmPos, hpPos,
+      ⟨mInfo, hmArch, hmKind, hmAnc⟩,
+      ⟨pInfo, hpArch, hpAnc, hpTp⟩,
+      ⟨e, hre, hval⟩⟩
+    exact ⟨hrowEq, hcolMin, hgr, hmPos, hpPos,
+      ⟨mInfo, harch _ _ hmArch, hmKind, hanc _ _ _ hcol hmAnc⟩,
+      ⟨pInfo, harch _ _ hpArch, hanc _ _ _ hcol hpAnc, hpTp⟩,
+      ⟨e, hread r e hpos hre, hval⟩⟩
+
+/-! ### 5. Boot establishes `BookInv` from actual empty `bootEmpty` + `initial V` -/
+
+theorem boot_establishes_inv {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    (k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)) :
+    ∃ w0 : NormWorld,
+      stepBoot k.rows (bootEmpty k.rows) = .ok (.step w0.rt) ∧
+      Strict w0.snap.matrix (initial (bookBound k.rows a)).matrix ∧
+      BookInv k w0 := by
+  let V := bookBound k.rows a
+  let goal := (Z2LexicalClosedBookEntry.ofChecked p a h).goal
+  have h2 : 2 ≤ V := bookBound_ge_two k.rows a
+  have hobs : rank goal + 1 ≤ V := by
+    have := bookBound_ge_observer k.rows a
+    have hgoalEq : (Z2LexicalHilbertIngressTotal.compileCheckedClosed p a h).1.oldGoal = a :=
+      (Z2LexicalHilbertIngressTotal.compileCheckedClosed p a h).2.2
+    simpa [V, goal, Z2LexicalClosedBookEntry.ofChecked, Z2LexicalClosedBookEntry.Plan.goal, hgoalEq] using this
+  obtain ⟨s1, bg, hstep, hstrict, hval, hseed, _, hrun, hobsChain⟩ :=
+    wide_boot_paid k.rows V (rank goal + 1) h2 hobs
+  obtain ⟨r0, hr0, hscope0, hview0, hguard0⟩ := book_entry_row k
+  have h0lt : 0 < k.rows.length := book_nonempty k
+  have hr0_mem : r0 ∈ k.rows := List.mem_of_getElem? hr0
+  have hgrade0 : rowGrade r0 ≤ V := bookBound_ge_rowGrade hr0_mem a
+  let obsInfo : CellInfo := ⟨.observer, rank goal + 1, V + 1, 2⟩
+  let arch0 : Archive := fun r => if r = ⟨0, 0⟩ then some obsInfo else none
+  let w0 : NormWorld := ⟨s1, bg.install.val.after, arch0⟩
+  have hs1_eq : s1 =
+      ⟨⟨[⟨0, bootOrigin, .closure ⟨k.rows.length, 1, [], none⟩⟩], 1, 1, false,
+          .run 0 [.ref ⟨0, 0⟩]⟩,
+       ⟨[0], [], []⟩,
+       [⟨0, mkBodyLayout none 1 0 0 0⟩],
+       []⟩ := by
+    simp only [stepBoot, bootEmpty, reserve, List.nil_append, List.length_nil, Nat.zero_add,
+      Pure.pure, Except.pure, Except.ok.injEq, RTOutcome.step.injEq] at hstep
+    exact hstep.symm
+  have hdir0 : DirSerialsOK s1.kernel := by
+    rw [hs1_eq]
+    refine ⟨?_, ?_, ?_⟩
+    · intro i e he
+      cases i with
+      | zero => simp at he; subst he; exact Nat.zero_lt_one
+      | succ j => simp at he
+    · intro i j e1 e2 h1 h2 _
+      cases i with
+      | zero =>
+        cases j with
+        | zero => rfl
+        | succ _ => simp at h2
+      | succ _ => simp at h1
+    · intro i e owner rec he hv
+      cases i with
+      | zero => simp at he; subst he; cases hv
+      | succ _ => simp at he
+  have harchInv : ArchiveInv k w0 := by
+    refine ⟨?_, hdir0, ?_, hval, hseed, ?_, ?_, ?_⟩
+    · dsimp only [w0]; rw [hs1_eq]; rfl
+    · intro m hm
+      dsimp only [w0] at hm ⊢
+      rw [hs1_eq] at hm ⊢
+      simp only [List.mem_singleton] at hm
+      subst hm
+      exact Nat.zero_lt_one
+    · change V + 2 ≤ bg.install.val.after.active
+      rw [bg.activeInstalled]
+      exact Nat.le_refl _
+    · intro r1 r2 i1 i2 h1 h2 hlt
+      dsimp only [w0, arch0] at h1 h2
+      split at h1
+      · rename_i hr1
+        split at h2
+        · rename_i hr2
+          rw [hr1, hr2] at hlt; omega
+        · cases h2
+      · cases h1
+    · intro r info hinfo
+      dsimp only [w0, arch0] at hinfo
+      split at hinfo
+      · rename_i hrEq
+        cases hinfo
+        subst hrEq
+        refine ⟨?_, hobs, ?_, h2, ?_, ?_, ?_⟩
+        · dsimp only [w0]; rw [hs1_eq]; exact Nat.zero_lt_one
+        · change V + 1 < bg.install.val.after.active
+          rw [bg.activeInstalled]; omega
+        · exact hobsChain
+        · intro tp htp nm hnm
+          dsimp only [obsInfo, CellKind.proto?] at htp
+          cases htp
+          have := protoMentions_of_resolveProtoExact hnm
+          cases this
+        · refine ⟨rfl, rfl, rfl, rfl, ?_, ?_⟩
+          · dsimp only [w0]; rw [hs1_eq]; rfl
+          · dsimp only [w0]; rw [hs1_eq]; rfl
+      · cases hinfo
+  have hliveInv : LiveInvAt k w0 0 [.ref ⟨0, 0⟩] r0 [] [] := by
+    refine ⟨h0lt, hr0, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · dsimp only [w0]; rw [hs1_eq]
+    · dsimp only [w0]; rw [hs1_eq]; rfl
+    · dsimp only [w0]; rw [hs1_eq]; rfl
+    · dsimp only [w0]; rw [hs1_eq]; rfl
+    · intro nm hnm; cases hnm
+    · rw [hscope0]; exact Nat.le_refl _
+    · rw [hscope0]; exact Nat.le_refl _
+    · change validChain bg.install.val.after (V + 1) bg.install.val.after.active (List.range (rowGrade r0)) = true
+      rw [bg.activeInstalled]
+      exact validChain_range_mono hgrade0 hrun
+    · intro ar har
+      have := hguard0 ar har
+      rw [this]; trivial
+    · rw [hview0]; simp
+    · intro ts hts ⟨_, _, _, hm⟩
+      rw [hview0] at hts; cases hts; simp at hm
+    · rw [hview0]
+      intro i hi
+      simp only [List.length_singleton] at hi
+      have hi0 : i = 0 := by omega
+      subst hi0
+      refine ⟨⟨0, 0⟩, obsInfo, ?_, ?_, ?_, ?_⟩
+      · dsimp only [w0]; rw [hs1_eq]; rfl
+      · simp [w0, arch0]
+      · change ancestor bg.install.val.after.matrix (rank goal + 1) (V + 1) bg.install.val.after.active = true
+        rw [bg.activeInstalled]
+        exact bg.observerEdge
+      · rfl
+  exact ⟨w0, hstep, hstrict, ⟨harchInv, 0, [.ref ⟨0, 0⟩], r0, [], [], hliveInv⟩⟩
+
+/-! ### 6. Core typing/layout helpers for the 7 reusable step lemmas -/
+
+theorem mapM_length_except {α β : Type} {f : α → Except Error β} {xs : List α} {ys : List β}
+    (h : xs.mapM f = .ok ys) : ys.length = xs.length := by
+  induction xs generalizing ys with
+  | nil =>
+    simp only [List.mapM_nil, Pure.pure, Except.pure, Except.ok.injEq] at h
+    subst ys; rfl
+  | cons x xs ih =>
+    rw [List.mapM_cons] at h
+    cases hx : f x with
+    | error _ => simp [hx, Bind.bind, Except.bind] at h
+    | ok y =>
+      cases hxs : xs.mapM f with
+      | error _ => simp [hx, hxs, Bind.bind, Except.bind] at h
+      | ok ys' =>
+        simp only [hx, hxs, Bind.bind, Except.bind, Pure.pure, Except.pure, Except.ok.injEq] at h
+        subst ys; simp [ih hxs]
+
+theorem readNums_length {env : Env} {lay : Layout} {ns : List Nat}
+    (h : readNums env lay = .ok ns) : ns.length = lay.nums.length :=
+  mapM_length_except h
+
+theorem readSets_length {env : Env} {lay : Layout} {ss : List Name}
+    (h : readSets env lay = .ok ss) : ss.length = lay.sets.length :=
+  mapM_length_except h
+
+theorem normFormula_openNum_rank (v nd : Nat) (nf : NormFormula) :
+    (nf.openNum v nd).rank = nf.rank := by
+  induction nf generalizing nd with
+  | bot | truth | eqN _ _ | mem _ _ => rfl
+  | neg a ih => simp [NormFormula.openNum, NormFormula.rank, ih]
+  | imp a b iha ihb => simp [NormFormula.openNum, NormFormula.rank, iha, ihb]
+  | and a b iha ihb => simp [NormFormula.openNum, NormFormula.rank, iha, ihb]
+  | or a b iha ihb => simp [NormFormula.openNum, NormFormula.rank, iha, ihb]
+  | iff a b iha ihb => simp [NormFormula.openNum, NormFormula.rank, iha, ihb]
+  | all ty a ih => cases ty <;> simp [NormFormula.openNum, NormFormula.rank, ih]
+  | ex ty a ih => cases ty <;> simp [NormFormula.openNum, NormFormula.rank, ih]
+
+theorem normFormula_openSet_rank (nm : Name) (sd : Nat) (nf : NormFormula) :
+    (nf.openSet nm sd).rank = nf.rank := by
+  induction nf generalizing sd with
+  | bot | truth | eqN _ _ => rfl
+  | mem t s =>
+    cases s with
+    | inl x =>
+      simp only [NormFormula.openSet]
+      by_cases h1 : x < sd
+      · simp [h1, NormFormula.rank]
+      · by_cases h2 : x = sd <;> simp [h1, h2, NormFormula.rank]
+    | inr _ => rfl
+  | neg a ih => simp [NormFormula.openSet, NormFormula.rank, ih]
+  | imp a b iha ihb => simp [NormFormula.openSet, NormFormula.rank, iha, ihb]
+  | and a b iha ihb => simp [NormFormula.openSet, NormFormula.rank, iha, ihb]
+  | or a b iha ihb => simp [NormFormula.openSet, NormFormula.rank, iha, ihb]
+  | iff a b iha ihb => simp [NormFormula.openSet, NormFormula.rank, iha, ihb]
+  | all ty a ih => cases ty <;> simp [NormFormula.openSet, NormFormula.rank, ih]
+  | ex ty a ih => cases ty <;> simp [NormFormula.openSet, NormFormula.rank, ih]
+
+theorem normFormula_toResolvedProto_width (nf : NormFormula) :
+    nf.toResolvedProto.width = nf.rank := by
+  induction nf with
+  | bot | truth | eqN _ _ | mem _ _ | all _ _ | ex _ _ => rfl
+  | neg a ih => simp [NormFormula.toResolvedProto, ResolvedProto.width, NormFormula.rank, ih]
+  | imp a b iha ihb => simp [NormFormula.toResolvedProto, ResolvedProto.width, NormFormula.rank, iha, ihb]
+  | and a b iha ihb => simp [NormFormula.toResolvedProto, ResolvedProto.width, NormFormula.rank, iha, ihb]
+  | or a b iha ihb => simp [NormFormula.toResolvedProto, ResolvedProto.width, NormFormula.rank, iha, ihb]
+  | iff a b iha ihb => simp [NormFormula.toResolvedProto, ResolvedProto.width, NormFormula.rank, iha, ihb]
+
+theorem cellMatchesTag_weaken_num {goal : Formula} {info : CellInfo} {t : Tag}
+    {ns : List Nat} {ss : List Name} (v : Nat)
+    (hsc : ∀ p, t = .ordinary p → protoScoped ⟨ns.length, ss.length⟩ p = true)
+    (hmark : ∀ path frame body owner mNums mSets,
+      t = .marker path frame body →
+      info.kind = .marker owner path frame body mNums mSets →
+      ns.length = mNums.length)
+    (h : CellMatchesTag goal info t ns ss) :
+    CellMatchesTag goal info (weakenTag .num t) (v :: ns) ss := by
+  cases t with
+  | ordinary p =>
+    simp only [weakenTag, CellMatchesTag] at h ⊢
+    rw [resolveProtoExact_weaken_num (hsc p rfl)]
+    exact h
+  | marker path frame body =>
+    simp only [weakenTag, CellMatchesTag] at h ⊢
+    obtain ⟨owner, mNums, mSets, hk, hns, hss⟩ := h
+    have hlen := hmark path frame body owner mNums mSets rfl hk
+    rcases hns with hsame | ⟨v0, hcons⟩
+    · subst hsame; exact ⟨owner, ns, mSets, hk, .inr ⟨v, rfl⟩, hss⟩
+    · rw [hcons] at hlen; simp at hlen
+
+theorem cellMatchesTag_weaken_set {goal : Formula} {info : CellInfo} {t : Tag}
+    {ns : List Nat} {ss : List Name} (nm : Name)
+    (hsc : ∀ p, t = .ordinary p → protoScoped ⟨ns.length, ss.length⟩ p = true)
+    (h : CellMatchesTag goal info t ns ss)
+    (hnotMarker : ∀ path frame body, t ≠ .marker path frame body) :
+    CellMatchesTag goal info (weakenTag .set t) ns (nm :: ss) := by
+  cases t with
+  | ordinary p =>
+    simp only [weakenTag, CellMatchesTag] at h ⊢
+    rw [resolveProtoExact_weaken_set (hsc p rfl)]
+    exact h
+  | marker path frame body => exact absurd rfl (hnotMarker path frame body)
+
+theorem cell_row_eq_of_proto? {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {w : NormWorld} {r : Ref} {info : CellInfo} {tp : ResolvedProto}
+    (hc : CellInv k w r info)
+    (hp : info.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some tp) :
+    info.row = tp.width := by
+  rcases hc with ⟨_, _, _, _, _, _, hbody⟩
+  cases hk : info.kind with
+  | observer =>
+    rw [hk] at hp hbody
+    simp only [CellKind.proto?, Option.some.injEq] at hp
+    subst hp
+    have hwid : (resolveProtoExact [] [] (value (Z2LexicalClosedBookEntry.ofChecked p a h).goal).k).width =
+        rank (Z2LexicalClosedBookEntry.ofChecked p a h).goal + 1 := by
+      rw [resolveProtoExact_width]
+      simp [Z2LexicalClosedBookEmitLogical.protoWidth, protoWidth_value]
+    rw [hwid, hbody.2.1]
+  | closure tp0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
+    rw [hk] at hp hbody
+    simp only [CellKind.proto?, Option.some.injEq] at hp
+    subst hp
+    exact hbody.2.2.2.1
+  | marker _ _ _ _ _ _ =>
+    rw [hk] at hp; cases hp
+  | packed _ _ _ _ _ _ _ _ _ =>
+    rw [hk] at hp hbody
+    simp only [CellKind.proto?, Option.some.injEq] at hp
+    subst hp
+    exact hbody.1
+
+theorem cell_readable_of_cellInv {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {w : NormWorld} {r : Ref} {info : CellInfo}
+    (hc : CellInv k w r info) :
+    ∃ e, Z2LexicalProofKernel.read w.rt.kernel r = .ok e := by
+  rcases hc with ⟨_, _, _, _, _, _, hbody⟩
+  cases hk : info.kind with
+  | observer => rw [hk] at hbody; exact ⟨_, hbody.2.2.2.2.1⟩
+  | closure _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
+    rw [hk] at hbody; obtain ⟨e, _, hr, _⟩ := hbody.2.2.2.2.2.2.2; exact ⟨e, hr⟩
+  | marker _ _ _ _ _ _ => rw [hk] at hbody; exact ⟨_, hbody.2.2.2.2.2.2.2.1⟩
+  | packed _ _ _ _ _ _ _ _ _ =>
+    rw [hk] at hbody; obtain ⟨e, hr, _⟩ := hbody.2.2.2.2.2.2.2; exact ⟨e, hr⟩
+
+/-- Any archived cell whose `proto?` is a non-`.k` `ResolvedProto` `tp` has a well-scoped
+`publicInterface` whose `resolveInterface` equals `(resProtoInfo tp).res`. -/
+theorem publicInterface_of_cellInv {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {w : NormWorld} {r : Ref} {info : CellInfo} {tp : ResolvedProto}
+    (harch : ArchiveInv k w)
+    (hget : w.archive r = some info)
+    (hp : info.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some tp)
+    (hneK : ∀ a', tp ≠ .k a') :
+    ∃ e ptag, Z2LexicalProofKernel.read w.rt.kernel r = .ok e ∧
+      publicInterface w.rt.kernel e.value = some ptag ∧
+      resolveInterface ptag = (resProtoInfo tp).res ∧
+      ptag.body.scoped ptag.depth = true := by
+  have hc := harch.cells r info hget
+  rcases hc with ⟨_, _, _, _, _, _, hbody⟩
+  cases hk : info.kind with
+  | observer =>
+    rw [hk] at hp
+    simp only [CellKind.proto?, Option.some.injEq] at hp
+    exact absurd hp.symm (hneK _)
+  | closure tp0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
+    rw [hk] at hp hbody
+    simp only [CellKind.proto?, Option.some.injEq] at hp
+    subst hp
+    obtain ⟨e, q, hre, hval, _, _, htag, _⟩ := hbody.2.2.2.2.2.2.2
+    obtain ⟨t, hqt, hres, hsc⟩ := htag hneK
+    refine ⟨e, t, hre, ?_, hres, hsc⟩
+    rw [hval]; exact hqt
+  | marker _ _ _ _ _ _ =>
+    rw [hk] at hp; cases hp
+  | packed markerRef n payloadRef owner originPath frame body mNums mSets =>
+    rw [hk] at hp hbody
+    simp only [CellKind.proto?, Option.some.injEq] at hp
+    subst hp
+    obtain ⟨_, _, _, _, _, ⟨mInfo, hmArch, hmKind, _⟩, _, ⟨e, hre, hval⟩⟩ := hbody
+    have hmc := harch.cells markerRef mInfo hmArch
+    rcases hmc with ⟨_, _, _, _, _, _, hmBody⟩
+    rw [hmKind] at hmBody
+    have hmRead := hmBody.2.2.2.2.2.2.2.1
+    refine ⟨e, ⟨.mem (.var 0) 0, [n], [owner]⟩, hre, ?_, rfl, rfl⟩
+    rw [hval]; simp [publicInterface, hmRead]
+
+theorem activeEnv_of_refs_nums_sets {k : State} {rs : List Ref} {ns : List Nat} {ss : List Name}
+    (hrs : ∀ r ∈ rs, ∃ e, Z2LexicalProofKernel.read k r = .ok e)
+    (hss : ∀ nm ∈ ss, knownName k nm = true) :
+    activeEnv k (rs.map Value.ref ++ ns.map Value.num ++ ss.map Value.set) = true := by
+  rw [activeEnv_append, activeEnv_append, Bool.and_eq_true, Bool.and_eq_true]
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · rw [activeEnv, List.all_eq_true]
+    intro v hv
+    obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hv
+    obtain ⟨e, he⟩ := hrs r hr
+    exact activeValue_ref_of_read he
+  · rw [activeEnv, List.all_eq_true]
+    intro v hv
+    obtain ⟨n, _, rfl⟩ := List.mem_map.mp hv
+    rfl
+  · rw [activeEnv, List.all_eq_true]
+    intro v hv
+    obtain ⟨nm, hnm, rfl⟩ := List.mem_map.mp hv
+    exact hss nm hnm
+

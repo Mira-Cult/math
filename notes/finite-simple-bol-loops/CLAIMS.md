@@ -1,5 +1,123 @@
 # Research claim catalogue
 
+<a id="odd-order-native-hall-and-sylow-subloops"></a>
+
+## Universal embedding at odd order
+
+[Every finite odd left Bol loop embeds as an actual subloop of a finite simple non-Moufang left Bol loop of odd order](odd-universal-embedding/README.md). The embedding preserves multiplication. The linked package includes both proof stages, the simplicity criterion, separate AI proof-review records, and finite replays. No claim is made about even orders, uniqueness of the host, or the general classification.
+
+## Equivariant embeddings and isotope counts
+
+- [0141: Equivariant universal odd Bol embedding](claims/0141.md). [Proof](odd-universal-embedding/manuscripts/equivariant-universal-simple-odd-bol-hosts-and-their-entire-midpoint-action.md).
+- [0142: Every positive integer is an oriented isotope-class size](claims/0142.md). [Proof](odd-universal-embedding/manuscripts/every-positive-integer-is-a-complete-isotopy-class-count-of-a-finite-simple-odd-bol-loop.md).
+
+## Odd amalgamation
+
+- [0139: Two order-81 groups that cannot be glued over nine points](claims/0139.md). [Self-contained proof and exact scope](manuscripts/0139-odd-bol-amalgamation-obstruction.md). Individual embedding into simple odd loops is compatible with failure of a common odd host for the specified identification.
+- [0140: Strong wreath amalgams and sharp compatible group minima](claims/0140.md). [Alternating realization](manuscripts/0140-odd-even-wreath-amalgams.md) · [Sharp minimum](manuscripts/0140-compatible-wreath-amalgam-minimum.md).
+
+## Arbitrary normal cuts
+
+- [0146: All prime-field PSL₂-square canonical socles](claims/0146.md). Two loop classes at each prime p ≥ 5, except at six explicit primes. [Proof and table](manuscripts/0146-psl2-prime-square-socle.md).
+- [0147: A nonproduct simple Bol loop from Sp₆(2)](claims/0147.md). A loop of order 1,451,520 outside both the exact-factorization and Bruck isotope routes. [Proof](manuscripts/0147-nonproduct-paired-symplectic.md) · [GAP certificate](sources/code/verify_paired_sp6_nonproduct.g).
+
+
+- [0143: Prime overlap at every proper normal cut](claims/0143.md). The orbit size and projected stabilizer order share a prime, even for a cut not stabilized by inversion. [Proof](manuscripts/0143-normal-subgroup-prime-overlap.md).
+- [0144: Exactly two Bol loops with canonical socle PSL₂(8)²](claims/0144.md). Their orders are 504 and 1512. [Classification proof](manuscripts/0144-psl2-eight-square-socle.md) · [Odd-outer reduction](manuscripts/0144-odd-outer-square-socles.md).
+- [0145: Exactly three Bol loops with canonical socle A₅ × A₅](claims/0145.md). One has order 60 and two have order 120. [Classification proof](manuscripts/0145-a5-square-canonical-socle.md) · [GAP certificate](sources/code/verify_a5_square_outer.g).
+
+## Normal layers exchanged by marked inversion
+
+- [0136: Uniform fibers on exchanged normal layers](manuscripts/0136-exchanged-normal-layers.md). A proper paired layer forces at least two projected translations per stabilizer coset. For even fiber size, the projected stabilizer shares a prime with that size, at either quotient parity.
+
+## Higher-rotation crossed cores
+
+- [0137: Actual stabilizer restrictions for one-packet crossed cores](odd-prime-pair/manuscripts/0137-crossed-actual-stabilizer.md). In the normalized class-two, entirely Hall-moving elementary Frattini profile, a negative upper direction with zero first-axis label must be central; its lower label is injective. With abelian physical axes and the stated actual index and top-action hypotheses, at most $`2k+1`$ shared upper dimensions remain at rotation order $`p^k`$.
+
+## Burnside and Hall–Sylow questions
+
+- [0124: Infinite two-generator Bol loops at every odd prime exponent](bol-burnside/two-generators.md). The explicit loops are residually finite; at exponent three they show that the free right Bol loop on at least two generators is infinite.
+- [0125: Matched translation groups at exponent three are locally finite](bol-burnside/matched-translations.md). Every finitely generated subgroup is a finite 3-group. Two individual matched translations generate at most 27 elements, sharply. [Review and finite checks for both Burnside results](bol-burnside/verification.md).
+- [0114: Native Hall and Sylow failure in odd-order Bol loops](odd-bol-hall/README.md). A solvable loop of order 63 has no order-nine subloop. For each odd prime, full Sylow existence fails in an explicit family; a comparison isotope has subloops of the missing order. [Independent reviews and reproducibility](odd-bol-hall/REPRODUCE.md).
+- [0126: An exact commuting-lift obstruction](odd-bol-hall/commuting-lifts.md). In the tilted Heisenberg family, each ordered independent quotient pair admits commuting native lifts precisely on one tilt hyperplane; at each nonzero tilt at least a fraction 1/*r* in every nonzero determinant class admits none. The proof and review distinguish native multiplication from commutation of permutations.
+
+## Nonabelian radicals over the projective quotient
+
+- [0122: Fixed-order multiplicity](projective-radicals/proofs/multiplicity.md). For every $`s\ge21`$, at least $`3^{s^3/4}`$ pairwise nonisotopic simple proper exponent-six loops have order $`20\cdot3^{119+38s}`$. Their faithful left groups have quotient PSL₂(19) and radicals of the same derived rank, $`19s`$.
+- [0123: An optimal universal group host inside one radical](projective-radicals/proofs/universal-group-host.md). Every group of class at most two and exponent dividing three, of order at most $`3^k`$, embeds in a single native left-group radical; its logarithmic size is of order $`k^2`$, optimal even among arbitrary group hosts. This is not a native-subloop assertion. [Separate reviews and four programs](projective-radicals/verification.md).
+
+### Provisional extensions of the projective construction
+
+[Local algebras, radical universality and bounded-order associators](provisional/local-algebras/README.md) records author proofs and finite checks awaiting independent mathematical review. It uses manuscript-local labels, with no new allocation of permanent claim IDs.
+
+## Native right nuclei
+
+- [0119: All odd groups as whole right nuclei](right-nuclei/proofs/all-odd-groups.md), with additional [abelian families and two-element commutation tests](right-nuclei/README.md).
+- [0120: Which nuclear translations lie in the left group?](right-nuclei/proofs/central-intersection.md) Exactly any prescribed subgroup of the center of the target right nucleus.
+- [0121: All subgroups of one odd group as right nuclei on a common marked group](right-nuclei/proofs/one-marked-group.md). The point stabilizer varies; the native copy of the given odd group does not. [Six scoped reviews and programs](right-nuclei/verification.md).
+
+## Two-prime simple loops with extraspecial cores
+
+- [0117: A nonaxial extraspecial construction](extraspecial-cores/extraspecial-odd-bol-construction.md) gives infinitely many degrees at every admissible odd prime pair.
+- [0118: Axial blocks and mixed multiplicity](extraspecial-cores/axial-cotangent-extraspecial-multiplicity.md) give unboundedly many same-order isotypes, distinct even up to isotopy. [Separate proof reviews and checks](extraspecial-cores/verification.md).
+
+## Simple loops of odd two-prime order
+
+Setting $`f=\mathrm{ord}_q(p)`$, the [two-prime workspace](odd-prime-pair/README.md) sharpens the earlier threshold. [Verification and provenance](odd-prime-pair/VERIFICATION.md).
+
+- [0127: Least exponent and complete first-degree census](odd-prime-pair/manuscripts/all-core-prime-pair-minimum.md). Some order occurs exactly when $`p`$ divides $`q-1`$. The least exponent is $`1+\mathrm{lcm}(p,f)`$, with an [explicit census](odd-prime-pair/manuscripts/two-weight-exhaustion-at-the-first-odd-prime-pair-degree.md) at equality.
+- [0128: Gap immediately after the minimum](odd-prime-pair/manuscripts/second-odd-prime-pair-degree-gap.md). For every admissible pair the next exponent is impossible; [the case $`p\mid f`$](odd-prime-pair/manuscripts/second-degree-gap-with-p-dividing-f.md) completes the exclusion.
+- [0129: Elementary-core ternary order-nine census](odd-prime-pair/manuscripts/ternary-top-nine-elementary-core-classification.md). A [construction](odd-prime-pair/manuscripts/third-degree-ternary-order-nine-top-construction.md) and exact count at order $`3^{f+3}q`$ with elementary abelian core and order-nine rotation. For $`q=19`$ this gives 15 types in this class.
+- [0130: Limits on higher cyclic rotation groups](odd-prime-pair/manuscripts/elementary-higher-top-mixed-weight-lower-bound.md). The earlier both-weight necessity for elementary cores is superseded by [0135](odd-prime-pair/manuscripts/0135-higher-cyclic-abelian-cores.md), which excludes those elementary cores outright. A [separate bound](odd-prime-pair/manuscripts/no-saturated-higher-odd-prime-pair-top.md) for $`p\mid f`$ does not require an elementary core.
+
+- [0131: Frattini quotient crowding](odd-prime-pair/manuscripts/0131-frattini-quotient-crowding.md). Projecting the marked folder gives an exact uniform multiplicity, not necessarily a quotient loop; a fixed-central single axial packet per side is excluded.
+- [0132: Multiplicity-one axial packets with fixed Frattini subgroup](odd-prime-pair/manuscripts/0132-fixed-frattini-multiplicity-one.md). Even Frobenius degree rules out the stated nonabelian purely axial branch. For odd degree, the reciprocal-packet constraint applies.
+- [0133: Repeated axial packets and physical central phases](odd-prime-pair/manuscripts/0133-fixed-frattini-repeated-packets.md). A rounded isotropy bound holds without top semisimplicity. Exact phase formulas constrain collisions at zero and nonzero top; the all-even residual remains open.
+- [0134: Exact two-type census at the prime-top family orders](odd-prime-pair/manuscripts/0134-prime-top-two-types.md). At $`qp^{2p+2}`$ with $`\mathrm{ord}_q(p)=p`$, there are exactly two ordinary isomorphism types of finite simple proper left Bol loops. The order 85,293 case is included.
+
+- [0135: Sharp minimum orders for abelian cores with higher cyclic rotation](odd-prime-pair/manuscripts/0135-higher-cyclic-abelian-cores.md). In the reciprocal two-axis model with cyclic top of order $`p^k`$ for $`k\ge2`$, the least abelian-core exponent is $`kd+k`$ with $`d=\mathrm{lcm}(p^k,\mathrm{ord}_q(p))`$, except for ternary order nine, where it is $`d+3`$. Elementary cores are excluded outside that exception.
+
+### Provisional: higher cyclic rotations
+
+The [higher-rotation notes](odd-prime-pair/README.md#provisional-higher-rotation-results) collect two proposed isomorphism censuses at the sharp abelian minimum and a nonabelian fixed-Frattini exclusion. They do not allocate permanent claim IDs pending independent audit.
+
+## Odd-order obstructions and prime cubes
+
+- [0115: Odd-order bounds and the least odd simple example](odd-degree/README.md). Odd cube-free orders have a normal series in the original loop with abelian factors of order prime or prime-square. For two-prime orders *p*ᵃ*q*, nonassociative simplicity requires *q* > *p* and *a* ≥ *p* + 1; at equality existence is characterized by the order of *p* modulo *q*. Two additional exclusions give the sharp odd minimum 1053, attained by Nagy’s earlier construction. No uniqueness claim.
+- [0116: All Bol loops of prime-cube order](odd-degree/manuscripts/all-bol-loops-of-prime-cube-order.md). A classification up to isomorphism and isotopy for every prime *p* ≥ 5, including the centerless branches. A [general normal form](odd-degree/manuscripts/abelian-bruck-fibers-as-alternating-algebras.md) handles every finite odd Bol loop with abelian associated Bruck loop. [Separate proof checks](odd-degree/verification.md).
+
+## Latest classification advances, 17 November 2026
+
+The latest synchronized proofs extend full-socle exclusions to every exceptional Lie-type family, every characteristic-two linear or unitary family, PSL₄(q) and PSU₄(q) over all fields, and Sp₂ₘ(2) for all m≥3. These are conditional research theorems retaining the exact canonical, classification and embedding inputs of their sources.
+
+- [0094: Exceptional full multiplication socles: completing E₆ and E₇](manuscripts/0094-exceptional-full-socle-completion.md).
+- [0095: No characteristic-two linear or unitary full multiplication socle](manuscripts/0095-characteristic-two-linear-unitary-full-socles.md).
+- [0096: All-field dimension-four linear and unitary full-socle exclusions](manuscripts/0096-rank-four-full-socles.md).
+- [0097: Binary symplectic full socles and direct geometric action obstructions](manuscripts/0097-binary-symplectic-full-socles-and-actions.md).
+- [0099: Operation classification for factor-swapping affine squares](manuscripts/0099-affine-square-factor-exchange.md).
+- [0138: Affine-square operation classification in dimensions two and three](manuscripts/0138-affine-square-operations.md). Exact group-level classification, with seven classes for ASL₃(2)² and twelve for ASL₃(3)².
+- [0098: Stabilizer orbits above an odd normal kernel](manuscripts/0098-odd-kernel-stabilizer-orbits.md).
+
+- [0100: Matched natural matrix radicals over centerless special linear squares](manuscripts/0100-matched-tensor-radicals.md): all finite fields, natural rank at least three and the ordinary matched swap; binary rank three separately proved.
+- [0101: Odd normal layers and the kernel of the action on blocks](manuscripts/0101-odd-kernel-block-action.md): under faithful irreducibility the kernel has trivial solvable radical; the cohomological stabilizer statement requires a stable complement.
+- [0102: Canonical elementary descent when the faithful left group has nontrivial solvable radical](manuscripts/0102-canonical-elementary-descent.md): complete recognition and loop-isomorphism orbits on admissible quotient, module and cochain data. This is not a structural enumeration of the quotients or the radical-free branch.
+- [0103: Radical-free canonical groups in simple-factor coordinates](manuscripts/0103-radical-free-socle-coordinates.md): recognition and ordinary isomorphism on admissible data; cycle transport tests actual mark products and evaluates every normal cut, including cuts not preserved by inversion.
+- [0104: Twisted stabilizer actions over abelian quotients](manuscripts/0104-twisted-stabilizer-derangements.md): the size of the subgroup of doubles divides every twisted stabilizer orbit, and a non-self-inverse quotient element forces a same-order derangement in the same fiber as any stabilizer lift.
+- [0105: Proper stabilizer projections on a nilpotent transitive socle](manuscripts/0105-nilpotent-socle-stabilizer-projections.md): for every simple type and every transitive nilpotent permutation image on at least two socle factors, the actual stabilizer intersections project nontrivially and properly at every coordinate. No whole-top surjection, regular action or bound on the outer kernel is assumed.
+- [0106: No nilpotent transitive group on an even-field PSL₂ socle](manuscripts/0106-nilpotent-transitive-even-field-psl2.md): all fields of size at least four and all ranks of at least two, with no field-kernel bound or regularity assumption. The four-element-field endpoint has a separate exact mathematical audit.
+- [0107: Odd outer order forbids nilpotent transitive socle actions](manuscripts/0107-odd-outer-nilpotent-socles.md): a color-module argument and a principal block of the actual marked operator apply even when the local subgroup's inner class moves under field automorphisms.
+- [0108: Ordinary factor-preserving tensor layers](manuscripts/0108-ordinary-tensor-idealizers.md): the faithful square-matrix extension of the reciprocal-center product of two special linear groups is impossible over odd fields in natural rank at least three for ordinary fixed-factor inversion. Odd and even residual proofs have separate mathematical audits.
+- [0109: Nilpotent transitive actions are 2-groups](manuscripts/0109-nilpotent-socle-actions-are-two-groups.md): for a whole power of one nonabelian simple group, every nilpotent transitive factor action has 2-power order and degree. Separate signed marks fix all sites or pair all sites; the surviving 2-group cases are not classified.
+- [0110: No nilpotent transitive action on an entire alternating socle power](manuscripts/0110-nilpotent-transitive-alternating-socles.md): this excludes all alternating degrees at least five and all numbers of factors at least two, without a regularity or whole-quotient surjection assumption. The degree-six proof uses the full exceptional automorphism group; degree five has a separate proof.
+- [0111: No nilpotent transitive action on an entire PSL₂(q) socle power](manuscripts/0111-nilpotent-transitive-projective-line-socles.md): the odd-field proof uses an actual common Sylow group and slope-word lift. With the separately proved even-field case this covers all field sizes at least four and all multiplicities at least two.
+- [0112: A finite simple left Bol loop of exponent six](manuscripts/0112-elementary-radical-example.md): one explicit loop of order $`20\cdot3^{119}`$ with elementary radical of dimension 236 and quotient $`\mathrm{PSL}_2(19)`$ in its canonical left group. The [two verifiers and scoped AI audit](sources/elementary-psl2-19/README.md) cover the fixed construction, not the unrestricted classification.
+- [0113: An infinite nested chain of simple left Bol loops of exponent six](manuscripts/0113-infinite-augmentation-chain.md): the loop in 0112 embeds into a strict chain with orders $`20\cdot3^{119+19n}`$ and left groups $`(C_3)^{236+38n}\rtimes\mathrm{PSL}_2(19)`$. The countable locally finite union is simple and proper. The [chain programs and audit](sources/augmentation-chain/README.md) cover the induction, not uniqueness at a fixed order.
+
+The binary quadratic-refinement action also has an operation theorem: its only possible loop is the 120-element Paige loop, not a new proper Bol loop. Odd normal kernels now have an exact stabilizer-orbit and multiplicity theorem. The elementary-layer lift parameterization and factor-swapping affine-square exhaustion now have scoped model mathematical reviews. [0138](manuscripts/0138-affine-square-operations.md) removes the inversion hypothesis in dimension two for q ≥ 4 and in dimension three for every q, in the stated affine-square groups. Higher-rank factor-preserving cases remain open beyond the specific exclusions.
+
+**The unrestricted classification remains open.** In particular, the old many-factor symplectic source dispatch remains globally unverified and its earlier aggregate acceptances remain withdrawn. The new direct geometric proofs do not retroactively repair that induction. The [publication record](PUBLICATION-2026-11-17-LATEST.md) gives the exact source boundary and verification limits.
+
+
 Mira Cult's programme is to classify finite simple Bol loops up to isomorphism. The unrestricted classification remains open. [Results](RESULTS.md) gives the mathematical overview; [open problems](OPEN_PROBLEMS.md) identifies work to do.
 
 ## Reading the IDs
@@ -22,7 +140,7 @@ A four-digit ID identifies a **mathematical claim or closely connected claim fam
 | [0005](claims/0005.md) | Wreath-Socle Simple Exact-Factorization Family, Universal LMlt Evenness, and Cross-Family Isotopy Separation | proved; reviewed |
 | [0006](claims/0006.md) | Principal Isotopy-Orbit Theorem for Centerless Exponent-2 Left Bol Loops and Complete 4-Loop N_96^op Isotopy Census | proved; reviewed |
 | [0007](claims/0007.md) | Twisted Involution Obstruction Theory and Infinite Non-Abelian Simple and Almost-Simple LMlt(Q) Exclusions | proved; unreviewed |
-| [0008](claims/0008.md) | Unconditional Almost-Simplicity of the Full Multiplication Group Mlt(Q) | proved; unreviewed |
+| [0008](claims/0008.md) | Unconditional Almost-Simplicity of the Full Multiplication Group Mlt(Q) | proved; reviewed |
 | [0009](claims/0009.md) | 0323/S1 Orbital Displacement Exclusions for Infinite Rank >= 3 Almost-Simple Families and Hurwitz-Paige Moufang Collapse on F_2-Quadrics | proved; unreviewed |
 | [0010](claims/0010.md) | Residual Classification Frontier for 0323, Surviving Primitive LMlt(Q) Regimes, and Rank >= 4 Frontier for 0323/S1 | open; unreviewed |
 | [0011](claims/0011.md) | Universal Prime-Power Order Nonexistence, Minimum Order ∣Q∣ >= 24, and Unconditional Uniqueness of Q_24 | proved; unreviewed |
@@ -106,11 +224,27 @@ Numbered expositions are linked where available. Other links identify supporting
 | [0080](claims/0080.md) | Non-scalar fusion and two-rate matrix mixing | [Statement, proof and scope](analytic-2026-11-16/manuscripts/bol-nonscalar-intertwiners.md) |
 | [0081](claims/0081.md) | Action-compatible local conductor transfer | [Statement, proof and scope](analytic-2026-11-16/manuscripts/bol-action-compatible-transfer.md) |
 
+| [0082](claims/0082.md) | Odd simple Bol loops have alternating full multiplication group | [Scope and complete proof links](manuscripts/0082-odd-alternating-full-group.md) |
+| [0083](claims/0083.md) | Solvable left multiplication: full action and exclusions | [Scope and complete proof links](manuscripts/0083-solvable-left-full-action.md) |
+| [0084](claims/0084.md) | Paired alternating and other simple-group models | [Scope and complete proof links](manuscripts/0084-paired-simple-classifications.md) |
+| [0085](claims/0085.md) | Exclusion of the specified two-N Bruck branch | [Scope and complete proof links](manuscripts/0085-two-n-bruck-exclusion.md) |
+| [0086](claims/0086.md) | Frobenius models and proper-coordinate residuals | [Scope and complete proof links](manuscripts/0086-frobenius-and-stable-actions.md) |
+
+| [0087](claims/0087.md) | Alternating full socles force the natural action | [Statement, proof and scope](manuscripts/0087-alternating-natural-full-action.md) |
+| [0088](claims/0088.md) | No sporadic full multiplication socle | [Statement, proof and scope](manuscripts/0088-sporadic-full-socle-exclusion.md) |
+| [0089](claims/0089.md) | Rank-one and odd-dimensional classical full socles | [Statement, proof and scope](manuscripts/0089-classical-full-socle-exclusions.md) |
+| [0090](claims/0090.md) | Exceptional full multiplication socle exclusions | [Statement, proof and scope](manuscripts/0090-exceptional-full-socle-exclusions.md) |
+| [0091](claims/0091.md) | Original-mark collision lifting and canonical center constraints | [Statement, proof and scope](manuscripts/0091-original-mark-collision-tools.md) |
+
+| [0092](claims/0092.md) | Graph-native Bruck/Moufang loops and associative subloops | [Statements and proof](graph-loops/README.md) |
+
+| [0093](claims/0093.md) | Central Bruck decomposition and intrinsic reconstruction decks | [Statements and proof](loop-decomposition/README.md) |
+
 ## Scope and maintenance
 
 This catalogue covers all seventeen original claim records and every manuscript currently released in this public workspace. It does not claim that unpublished source work has been exhaustively audited. A compound manuscript can contain lemmas, examples and conjectures beyond its headline family: its hypotheses and section labels control their status. A material new theorem should get a new ID rather than being hidden under0010; an alternative proof of the same result retains its ID. Corrections retain IDs and state which conclusion changed.
 
-The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). New IDs start at 0082.
+The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). The next unallocated public claim number is 0148.
 
 
 ## Manuscript-local QR labels, no permanent numeric allocation
@@ -126,3 +260,13 @@ The local record distinguishes complete written proofs from finite executable
 corroboration and links independent model review addenda accepting the pinned
 scientific revision within their stated scopes. It states the operation model and the absence of a
 demonstrated general Bol-specific efficiency advantage.
+
+
+## Charged analytic transport: local labels
+
+The [charged analytic transport record](claims/charged-analytic-transport.md) indexes the completed finite-dynamical collective construction, stable separated cocycle recovery, separate mixed-heat boundary reconstruction and their scoped obstructions. It includes the preceding Fourier/charged-sewing dependencies. These manuscript-local labels allocate no permanent numeric IDs and do not change the open classification claim. [Results, proofs and remaining interfaces](analytic-transport/README.md).
+
+
+### Finite-field incidence and coverage
+
+[Finite-field counting](analytic-2026-11-16/manuscripts/bol-collective-incidence.md) gives, for every $`h\ge8`$, all seven values at one parameter pair on every 37-point spread input; a matched-rank aligned family fails on a suitable such set. The exact degree, collision and normalized counting formulas and their limits are in the proof. [Independent AI review and two reproducible checks](analytic-2026-11-16/evidence/bol-collective-incidence-review.md).

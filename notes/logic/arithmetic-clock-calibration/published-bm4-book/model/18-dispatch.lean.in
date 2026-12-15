@@ -1,0 +1,1840 @@
+/-! # Uniform BM4-Backed Normalization for All Checked Bare Z₂ Proofs
+
+This module closes the 6-family dispatcher over `Z2LexicalClosedBookNormState` and proves
+uniform BM4-backed normalization for every checked closed bare `Z2Source` proof:
+
+1. `step_progress_preserves`: every `BookInv k w` state in any accepted `Book` either
+   arrives at the original pre-First observer within 2 runtime steps, or advances within
+   2 runtime steps to `BookInv k w'` with either strict BM4 descent
+   `Strict w'.snap.matrix w.snap.matrix` or equal BM4 matrix and strictly decreasing
+   finite administrative phase `adminPhase k.rows w'.rt < adminPhase k.rows w.rt`.
+2. `normalize_total_book`: given `Acc Strict (initial (bookBound k.rows a)).matrix`,
+   every accepted `Book` executes from actual empty `bootEmpty k.rows` to the original
+   pre-First observer (`ReachesObserver k.rows a (bootEmpty k.rows)` and exact `runFuel`
+   witness).
+3. `normalize_total`: composing Phase 1 (`Z2LexicalClosedBookCompileTotal.compile_total`)
+   with `normalize_total_book` yields a compiled accepted `Book` and finite observer arrival
+   for every checked closed bare Z₂ derivation `Z2Source.infer closedDepth p = some ⟨[], [a]⟩`.
+-/
+
+namespace Z2LexicalClosedBookNormalize
+
+open Z2Source
+open Z2LexicalProofKernel (Name Ref Value Expr Closure Recipe Entry Record Focus State Error
+  Site Env Interface read reserve activeEnv scopeGuard)
+open Z2LexicalBM4Shadow (ancestor)
+open Z2LexicalCanonicalBootWorld (initial)
+open Z2LexicalClosedBookCoverage (Tag View Link tag view expectedLinks properInputs)
+open Z2LexicalClosedBookCoveragePA (Book indexPA)
+open Z2LexicalClosedBookEmitPA (MixedRow guardHolds)
+open Z2LexicalClosedBookEmitComp (portScoped capturedDepth)
+open Z2LexicalClosedBookRuntime (Layout ClosureMeta TransportRecord RTState Observed RTOutcome
+  readRefSlot readNums readSets evalTm evalTmIn evalArgIn portRefArity protoToFm portTag
+  publicInterface doSave doCall doInvoke doQuantHead stepRow stepBoot step bootEmpty
+  runFuel Steps ReachesObserver protoScoped protoScoped_value scoped_toFm scoped_protoToFm
+  resolveInterface resolveInterface_protoToFm_value_quote numeralTm normTm)
+open Z2LexicalClosedBookTyped (rowScope rowView rowGrade bookBound bookBound_ge_two
+  bookBound_ge_rowGrade bookBound_ge_tagWidth book_nonempty book_pc_exact
+  book_previous_links book_arithmetic_check)
+open Z2LexicalClosedBookBM4 (Strict strict_trans adminPhase)
+open Z2LexicalClosedBookRowReady (CoreReady CompReady LogicalReady QuantReady IndReady LocalReady
+  book_arithmetic_link book_local_ready)
+open Z2LexicalClosedBookNormGeom (NormFormula ResolvedProto normFormula resolveProtoExact
+  resProtoInfo resolveProtoExact_width resolveProtoExact_value
+  resolveInterface_protoToFm_eq_resProtoInfo normTm_zero_eq_numeral
+  resolveProtoExact_instantiate_num resolveProtoExact_instantiate_set
+  normFormula_openNum normFormula_openSet)
+open Z2LexicalClosedBookNormState (NormWorld CellKind CellInfo ClosureContract CellMatchesTag
+  CellInv ArchiveInv LiveInvAt LiveInv BookInv InvokeArgsOK ObserverSound
+  evalPA_eq_evalTm book_pa_save_guard_formal book_previous_link_pa_guard
+  boot_establishes_inv cell_readable_of_cellInv cell_row_eq_of_proto?
+  step_compare_preserves step_doSave_preserves step_invoke_preserves
+  targetMatches_props targetMatches_scope_eq_of_marker
+  step_fresh_preserves step_pack_preserves step_batch_preserves step_open_preserves)
+open Z2LexicalPropositionalCompiler (Proto value)
+open Z2LexicalHilbertIngress (Formula)
+
+/-! ### 1. Static compiler-shape lemmas extracted from `k.emitted` -/
+
+private theorem mapM_opt_mem {α β : Type} {f : α → Option β} {xs : List α} {ys : List β}
+    (h : xs.mapM f = some ys) {y : β} (hy : y ∈ ys) : ∃ x ∈ xs, f x = some y := by
+  induction xs generalizing ys with
+  | nil =>
+    simp only [List.mapM_nil, Pure.pure, Option.some.injEq] at h
+    subst ys; cases hy
+  | cons x xs ih =>
+    rw [List.mapM_cons] at h
+    cases hx : f x with
+    | none => simp [hx, Bind.bind, Option.bind] at h
+    | some y0 =>
+      cases hxs : xs.mapM f with
+      | none => simp [hx, hxs, Bind.bind, Option.bind] at h
+      | some ys' =>
+        simp only [hx, hxs, Bind.bind, Option.bind, Pure.pure, Option.some.injEq] at h
+        subst ys
+        rcases List.mem_cons.mp hy with rfl | hy'
+        · exact ⟨x, List.mem_cons_self, hx⟩
+        · obtain ⟨x', hx', hfx'⟩ := ih hxs hy'
+          exact ⟨x', List.mem_cons_of_mem _ hx', hfx'⟩
+
+private def isMarkerPort : Z2LexicalSignedBook.Port → Prop
+  | .marker _ _ _ => True
+  | _ => False
+
+private def expectedFormal : Z2LexicalSignedBook.Port → Option Ty
+  | .proof (.all s _) => some s
+  | _ => none
+
+private def CoreSaveShape (cr : Z2LexicalClosedBookEmitCore.Row) : Prop :=
+  (∀ p ∈ cr.frame, ¬ isMarkerPort p) ∧
+  (cr.phase = .pending → ∃ l info, cr.head = .pendingLeaf l info) ∧
+  (∀ target saved caps formal body after,
+    cr.head = .save target saved caps formal body after →
+    formal = expectedFormal target ∧
+    (∀ t1 t2, target = .proof (.eqN t1 t2) → t1 = t2) ∧
+    ∃ rest, after.slots = 0 :: rest)
+
+private theorem coreSaveShape_emitRows (r : Z2LexicalClosedBookEmitCore.Recipe) (base grade : Nat) :
+    ∀ cr ∈ Z2LexicalClosedBookEmitCore.emitRows base grade r, CoreSaveShape cr := by
+  induction r generalizing base grade with
+  | refl s t =>
+    intro cr hcr
+    simp only [Z2LexicalClosedBookEmitCore.emitRows, List.mem_cons, List.not_mem_nil, or_false] at hcr
+    rcases hcr with rfl | rfl | rfl
+    · refine ⟨(fun p hp => by simp at hp; subst hp; intro h; exact h),
+        (fun h => nomatch h), fun target saved caps formal body after hh => ?_⟩
+      cases hh
+      exact ⟨rfl, (fun _ _ h => by cases h; rfl), ⟨[1], rfl⟩⟩
+    · exact ⟨(fun p hp => by cases hp), (fun h => nomatch h), (fun _ _ _ _ _ _ hh => nomatch hh)⟩
+    · exact ⟨(fun p hp => by simp at hp; rcases hp with rfl | rfl <;> (intro h; exact h)),
+        (fun h => nomatch h), (fun _ _ _ _ _ _ hh => nomatch hh)⟩
+  | residual s l a info =>
+    intro cr hcr
+    simp only [Z2LexicalClosedBookEmitCore.emitRows, List.mem_singleton] at hcr
+    subst hcr
+    exact ⟨(fun p hp => by simp at hp; subst hp; intro h; exact h),
+      (fun _ => ⟨l, info, rfl⟩), (fun _ _ _ _ _ _ hh => nomatch hh)⟩
+  | mp s a b x f ihx ihf =>
+    intro cr hcr
+    simp only [Z2LexicalClosedBookEmitCore.emitRows, List.mem_append, List.mem_cons,
+      List.not_mem_nil, or_false] at hcr
+    rcases hcr with ((rfl | rfl | rfl) | hx) | hf
+    · refine ⟨(fun p hp => by simp at hp; subst hp; intro h; exact h),
+        (fun h => nomatch h), fun target saved caps formal body after hh => ?_⟩
+      cases hh
+      exact ⟨rfl, (fun _ _ h => nomatch h), ⟨[], rfl⟩⟩
+    · refine ⟨(fun p hp => by simp at hp; rcases hp with rfl | rfl <;> (intro h; exact h)),
+        (fun h => nomatch h), fun target saved caps formal body after hh => ?_⟩
+      cases hh
+      exact ⟨rfl, (fun _ _ h => nomatch h), ⟨[], rfl⟩⟩
+    · exact ⟨(fun p hp => by simp at hp; rcases hp with rfl | rfl | rfl <;> (intro h; exact h)),
+        (fun h => nomatch h), (fun _ _ _ _ _ _ hh => nomatch hh)⟩
+    · exact ihx _ _ cr hx
+    · exact ihf _ _ cr hf
+  | gen s ty a c ih =>
+    intro cr hcr
+    simp only [Z2LexicalClosedBookEmitCore.emitRows, List.mem_append, List.mem_cons,
+      List.not_mem_nil, or_false] at hcr
+    rcases hcr with (rfl | hc) | rfl
+    · refine ⟨(fun p hp => by simp at hp; subst hp; intro h; exact h),
+        (fun h => nomatch h), fun target saved caps formal body after hh => ?_⟩
+      cases hh
+      exact ⟨rfl, (fun _ _ h => nomatch h), ⟨[1], rfl⟩⟩
+    · exact ih _ _ cr hc
+    · exact ⟨(fun p hp => by simp at hp; rcases hp with rfl | rfl <;> (intro h; exact h)),
+        (fun h => nomatch h), (fun _ _ _ _ _ _ hh => nomatch hh)⟩
+
+private theorem coreSaveShape_relocate (rows : List Z2LexicalClosedBookEmitCore.Row)
+    (cr : Z2LexicalClosedBookEmitCore.Row) (pc : Nat) (h : CoreSaveShape cr) :
+    CoreSaveShape { cr with pc := pc, head := Z2LexicalClosedBookEmitComp.relocateHead rows cr.head } := by
+  refine ⟨h.1, ?_, fun target saved caps formal body after hh => ?_⟩
+  · intro hph
+    obtain ⟨l, info, hh⟩ := h.2.1 hph
+    exact ⟨l, info, by simp [hh, Z2LexicalClosedBookEmitComp.relocateHead]⟩
+  · cases hhd : cr.head with
+    | save t s c f b a =>
+      simp only [hhd, Z2LexicalClosedBookEmitComp.relocateHead, Z2LexicalClosedBookEmitCore.Head.save.injEq] at hh
+      rcases hh with ⟨rfl, rfl, rfl, rfl, _, rfl⟩
+      exact h.2.2 t s c f b a hhd
+    | call _ _ | impossibleNe _ | pendingLeaf _ _ =>
+      simp [hhd, Z2LexicalClosedBookEmitComp.relocateHead] at hh
+
+private def CompSaveShape (cr : Z2LexicalClosedBookEmitComp.Row) : Prop :=
+  ∀ target saved caps formal body after,
+    cr.head = .save target saved caps formal body after →
+    formal = expectedFormal target ∧
+    (∀ t1 t2, target ≠ .proof (.eqN t1 t2)) ∧
+    (∀ s b, target = .proof (.all s b) →
+      ∀ i ∈ caps, ∀ op fr bo, cr.frame[i]? = some (.marker op fr bo) →
+        s = .num ∧ cr.scope.num = (capturedDepth fr).num)
+
+private theorem compSaveShape_coreRows (src : Z2LexicalClosedBookEmitCore.Origin) (d : Depth)
+    (base grade : Nat) (frame : List Ty) (b : Formula) (hd : d = capturedDepth frame) :
+    ∀ cr ∈ Z2LexicalClosedBookEmitComp.coreRows src d base grade frame b, CompSaveShape cr := by
+  intro cr hcr target saved caps formal body after hh
+  simp only [Z2LexicalClosedBookEmitComp.coreRows, List.mem_cons, List.not_mem_nil, or_false] at hcr
+  rcases hcr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · cases hh
+  · cases hh
+    refine ⟨rfl, (fun _ _ h => nomatch h), ?_⟩
+    intro s _ hq i hi op fr bo hget
+    cases hq
+    simp at hi; subst hi
+    simp only [List.getElem?_cons_zero, Option.some.injEq, Z2LexicalSignedBook.Port.marker.injEq] at hget
+    rcases hget with ⟨_, rfl, _⟩
+    exact ⟨rfl, by simp [Depth.enter, hd]⟩
+  · cases hh; exact ⟨rfl, (fun _ _ h => nomatch h), (fun _ _ h => nomatch h)⟩
+  · cases hh
+  · cases hh; exact ⟨rfl, (fun _ _ h => nomatch h), (fun _ _ h => nomatch h)⟩
+  · cases hh
+  · cases hh
+  · cases hh; exact ⟨rfl, (fun _ _ h => nomatch h), (fun _ _ h => nomatch h)⟩
+  · cases hh; exact ⟨rfl, (fun _ _ h => nomatch h), (fun _ _ h => nomatch h)⟩
+  · cases hh
+  · cases hh
+  · cases hh
+  · cases hh; exact ⟨rfl, (fun _ _ h => nomatch h), (fun _ _ h => nomatch h)⟩
+  · cases hh; exact ⟨rfl, (fun _ _ h => nomatch h), (fun _ _ h => nomatch h)⟩
+  · cases hh
+  · cases hh
+  · cases hh
+
+private def PlanDepthOK (d : Depth) : Z2LexicalClosedBookEmitComp.Plan → Prop
+  | .core frame _ => d = capturedDepth frame
+  | .parameter ty c => PlanDepthOK (d.enter ty) c
+
+private theorem planDepthOK_close (d : Depth) (frame : List Ty) (b : Formula)
+    (hd : frame.foldl Depth.enter d = capturedDepth frame) :
+    PlanDepthOK d (Z2LexicalClosedBookEmitComp.close (.core frame b) frame) := by
+  have hcomm : ∀ (d0 : Depth) (s : Ty) (ss : List Ty),
+      (ss.foldl Depth.enter d0).enter s = ss.foldl Depth.enter (d0.enter s) := by
+    intro d0 s ss
+    induction ss generalizing d0 with
+    | nil => rfl
+    | cons x xs ih =>
+      simp only [List.foldl_cons]
+      have h1 : (d0.enter x).enter s = (d0.enter s).enter x := by
+        cases d0; cases x <;> cases s <;> simp [Depth.enter]
+      rw [ih (d0.enter x), h1]
+  suffices h : ∀ (ss : List Ty) (p : Z2LexicalClosedBookEmitComp.Plan) (d0 : Depth),
+      PlanDepthOK (ss.foldl Depth.enter d0) p →
+      PlanDepthOK d0 (Z2LexicalClosedBookEmitComp.close p ss) from
+    h frame (.core frame b) d hd
+  intro ss
+  induction ss with
+  | nil => intro p d0 hp; exact hp
+  | cons s rest ih =>
+    intro p d0 hp
+    simp only [Z2LexicalClosedBookEmitComp.close]
+    apply ih (.parameter s p) d0
+    change PlanDepthOK ((rest.foldl Depth.enter d0).enter s) p
+    rw [hcomm d0 s rest]
+    exact hp
+
+private theorem compSaveShape_emitRows (p : Z2LexicalClosedBookEmitComp.Plan)
+    (src : Z2LexicalClosedBookEmitCore.Origin) (d : Depth) (base grade axis : Nat)
+    (hd : PlanDepthOK d p) :
+    ∀ cr ∈ Z2LexicalClosedBookEmitComp.emitRows src d base grade axis p, CompSaveShape cr := by
+  induction p generalizing d base grade axis with
+  | core frame b => exact compSaveShape_coreRows src d base grade frame b hd
+  | parameter ty c ih =>
+    intro cr hcr
+    simp only [Z2LexicalClosedBookEmitComp.emitRows, List.mem_append, List.mem_cons,
+      List.not_mem_nil, or_false] at hcr
+    rcases hcr with (rfl | hc) | rfl
+    · intro target saved caps formal body after hh
+      cases hh
+      exact ⟨rfl, (fun _ _ h => nomatch h), (fun _ _ _ _ hi => by simp at hi)⟩
+    · exact ih _ _ _ _ hd cr hc
+    · intro _ _ _ _ _ _ hh; cases hh
+
+private theorem quantRows_no_marker {Γ : List Z2LexicalSignedBook.Port}
+    (w : Z2LexicalClosedBookEmitQuant.Word Γ) (hΓ : ∀ p ∈ Γ, ¬ isMarkerPort p)
+    (o : Z2LexicalClosedBookEmitCore.Origin) (site : List Nat) (d : Depth) (pc grade : Nat) :
+    ∀ qr ∈ Z2LexicalClosedBookEmitQuant.rows o w site d pc grade,
+      ∀ p ∈ qr.frame, ¬ isMarkerPort p := by
+  induction w generalizing site d pc grade with
+  | call _ _ _ _ =>
+    intro qr hqr
+    simp only [Z2LexicalClosedBookEmitQuant.rows, List.mem_singleton] at hqr
+    subst hqr; exact hΓ
+  | save f cp body after ihb iha =>
+    rename_i Γ0 Δ0
+    intro qr hqr
+    simp only [Z2LexicalClosedBookEmitQuant.rows, List.mem_cons, List.mem_append] at hqr
+    rcases hqr with (rfl | hb) | ha
+    · exact hΓ
+    · apply ihb _ _ _ _ _ qr hb
+      intro p hp
+      rcases List.mem_append.mp hp with hin | hcap
+      · cases f <;> simp [Z2LexicalClosedBookEmitQuant.Form.inputs] at hin <;>
+          first
+            | (subst hin; intro h; exact h)
+            | (rcases hin with rfl | rfl <;> (intro h; exact h))
+      · have hΔ : ∀ q ∈ Δ0, ¬ isMarkerPort q := by
+          intro q hq
+          have hex := cp.exact
+          have hmem : some q ∈ Δ0.map some := List.mem_map.mpr ⟨q, hq, rfl⟩
+          rw [← hex] at hmem
+          obtain ⟨idx, _, hget⟩ := List.mem_map.mp hmem
+          exact hΓ q (List.mem_of_getElem? hget)
+        unfold Z2LexicalClosedBookEmitQuant.Form.captured at hcap
+        cases hf : f.formal with
+        | none => rw [hf] at hcap; exact hΔ p hcap
+        | some s =>
+          rw [hf] at hcap
+          obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hcap
+          cases q with
+          | proof _ | kont _ => intro h; exact h
+          | marker _ _ _ => exact absurd trivial (hΔ _ hq)
+    · apply iha _ _ _ _ _ qr ha
+      intro p hp
+      rcases List.mem_cons.mp hp with rfl | htail
+      · cases f <;> (intro h; exact h)
+      · exact hΓ p htail
+
+private theorem indRows_no_marker (o : Z2LexicalClosedBookEmitCore.Origin) (pc d : Nat) :
+    ∀ ir ∈ Z2LexicalClosedBookEmitInd.emit o pc d,
+      ∀ Γ, ir.view = .fixed Γ → ∀ p ∈ Γ, ¬ isMarkerPort p := by
+  intro ir hir Γ hview p hp
+  cases p with
+  | proof _ | kont _ => intro h; exact h
+  | marker _ _ _ =>
+    simp only [Z2LexicalClosedBookEmitInd.emit, List.mem_cons, List.not_mem_nil, or_false] at hir
+    rcases hir with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      (cases hview <;> simp [Z2LexicalClosedBookEmitInd.base, Z2LexicalClosedBookEmitInd.step] at hp)
+
+private theorem paWrap_no_marker (o : Z2LexicalClosedBookEmitCore.Origin) (d : Depth)
+    (pc g : Nat) (a : Formula) (saved : Nat) (body : List Z2LexicalClosedBookEmitPA.Row)
+    (hbody : ∀ ar ∈ body, ∀ p ∈ ar.frame, ¬ isMarkerPort p) :
+    ∀ ar ∈ Z2LexicalClosedBookEmitPA.wrap o d pc g a saved body,
+      ∀ p ∈ ar.frame, ¬ isMarkerPort p := by
+  intro ar har p hp
+  simp only [Z2LexicalClosedBookEmitPA.wrap, List.mem_append, List.mem_cons,
+    List.not_mem_nil, or_false] at har
+  rcases har with (rfl | hb) | rfl
+  · simp [Z2LexicalClosedBookEmitPA.mk] at hp; subst hp; intro h; exact h
+  · exact hbody ar hb p hp
+  · simp [Z2LexicalClosedBookEmitPA.mk] at hp; rcases hp with rfl | rfl <;> (intro h; exact h)
+
+private theorem paEmit_no_marker (o : Z2LexicalClosedBookEmitCore.Origin) (d : Depth)
+    (pc g : Nat) (plan : Z2LexicalClosedBookEmitPA.Plan) :
+    ∀ ar ∈ Z2LexicalClosedBookEmitPA.emit o d pc g plan,
+      ∀ p ∈ ar.frame, ¬ isMarkerPort p := by
+  have hpos : ∀ o d pc g e ar, ar ∈ Z2LexicalClosedBookEmitPA.positiveEq o d pc g e →
+      ∀ p ∈ ar.frame, ¬ isMarkerPort p := by
+    intro o d pc g e ar har p hp
+    simp only [Z2LexicalClosedBookEmitPA.positiveEq, List.mem_cons, List.not_mem_nil, or_false] at har
+    rcases har with rfl | rfl | rfl
+    · simp [Z2LexicalClosedBookEmitPA.mk] at hp; subst hp; intro h; exact h
+    · simp [Z2LexicalClosedBookEmitPA.mk] at hp
+    · simp [Z2LexicalClosedBookEmitPA.mk] at hp; rcases hp with rfl | rfl <;> (intro h; exact h)
+  have hunary : ∀ o d pc g e ar, ar ∈ Z2LexicalClosedBookEmitPA.unaryEq o d pc g e →
+      ∀ p ∈ ar.frame, ¬ isMarkerPort p :=
+    fun o d pc g e => paWrap_no_marker o d pc g _ _ _ (hpos o (d.enter .num) (pc + 1) 1 e)
+  have hbin : ∀ o d pc g e ar, ar ∈ Z2LexicalClosedBookEmitPA.binaryEq o d pc g e →
+      ∀ p ∈ ar.frame, ¬ isMarkerPort p :=
+    fun o d pc g e => paWrap_no_marker o d pc g _ _ _ (hunary o (d.enter .num) (pc + 1) 2 e)
+  cases plan with
+  | arithmetic law =>
+    cases law with
+    | addZero => exact hunary o d pc g _
+    | mulZero => exact hunary o d pc g _
+    | addSucc => exact hbin o d pc g _
+    | mulSucc => exact hbin o d pc g _
+    | succNotZero =>
+      apply paWrap_no_marker
+      intro ar har p hp
+      simp only [Z2LexicalClosedBookEmitPA.nonzeroRows, List.mem_cons, List.not_mem_nil, or_false] at har
+      rcases har with rfl | rfl | rfl
+      · simp [Z2LexicalClosedBookEmitPA.mk] at hp; subst hp; intro h; exact h
+      · simp [Z2LexicalClosedBookEmitPA.mk] at hp; rcases hp with rfl | rfl <;> (intro h; exact h)
+      · simp [Z2LexicalClosedBookEmitPA.mk] at hp; rcases hp with rfl | rfl <;> (intro h; exact h)
+    | succInjective =>
+      apply paWrap_no_marker
+      apply paWrap_no_marker
+      intro ar har p hp
+      cases p with
+      | proof _ | kont _ => intro h; exact h
+      | marker _ _ _ =>
+        simp only [Z2LexicalClosedBookEmitPA.injectiveRows, List.mem_cons, List.not_mem_nil, or_false] at har
+        rcases har with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+          simp [Z2LexicalClosedBookEmitPA.mk] at hp
+  | subst x y body =>
+    intro ar har p hp
+    cases p with
+    | proof _ | kont _ => intro h; exact h
+    | marker _ _ _ =>
+      simp only [Z2LexicalClosedBookEmitPA.emit, Z2LexicalClosedBookEmitPA.substitutionRows,
+        List.mem_cons, List.not_mem_nil, or_false] at har
+      rcases har with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+        simp [Z2LexicalClosedBookEmitPA.mk, Z2LexicalClosedBookEmitPA.save] at hp
+
+private def RowShapes : MixedRow → Prop
+  | .previous (.previous (.previous (.previous (.original cr)))) => CoreSaveShape cr
+  | .previous (.previous (.previous (.previous (.comprehension cr)))) => CompSaveShape cr
+  | .previous (.previous (.previous (.logical _))) => True
+  | .previous (.previous (.quantified qr)) => ∀ p ∈ qr.frame, ¬ isMarkerPort p
+  | .previous (.induction ir) => ∀ Γ, ir.view = .fixed Γ → ∀ p ∈ Γ, ¬ isMarkerPort p
+  | .arithmetic ar => ∀ p ∈ ar.frame, ¬ isMarkerPort p
+
+private theorem rowShapes_comp_retained {ps : List (Nat × Nat)}
+    {r r' : Z2LexicalClosedBookEmitComp.MixedRow}
+    (h : RowShapes (.previous (.previous (.previous (.previous r)))))
+    (hret : Z2LexicalClosedBookEmitLogical.retained ps r = some r') :
+    RowShapes (.previous (.previous (.previous (.previous r')))) := by
+  unfold Z2LexicalClosedBookEmitLogical.retained at hret
+  cases hpc : Z2LexicalClosedBookEmitLogical.relocate ps r.pc with
+  | none => simp [hpc, Bind.bind, Option.bind] at hret
+  | some pc' =>
+    simp only [hpc, Bind.bind, Option.bind] at hret
+    cases r with
+    | original cr =>
+      cases hh : cr.head with
+      | save t s c f body after =>
+        simp only [hh] at hret
+        cases hb : Z2LexicalClosedBookEmitLogical.relocate ps body with
+        | none => simp [hb] at hret
+        | some b' =>
+          cases ha : Z2LexicalClosedBookEmitLogical.relocate ps after.pc with
+          | none => simp [hb, ha] at hret
+          | some a' =>
+            simp only [hb, ha, Pure.pure, Option.some.injEq] at hret; subst r'
+            refine ⟨h.1, (fun hph => by obtain ⟨_, _, hbad⟩ := h.2.1 hph; rw [hh] at hbad; cases hbad),
+              fun target saved caps formal body0 after0 hq => ?_⟩
+            cases hq; exact h.2.2 t s c f body after hh
+      | call _ _ | impossibleNe _ | pendingLeaf _ _ =>
+        simp only [hh, Pure.pure, Option.some.injEq] at hret; subst r'
+        exact ⟨h.1, (fun hph => by obtain ⟨l, info, hl⟩ := h.2.1 hph; rw [hh] at hl; exact ⟨l, info, hl⟩),
+          (fun _ _ _ _ _ _ hq => by cases hq)⟩
+    | comprehension cr =>
+      cases hh : cr.head with
+      | save t s c f body after =>
+        simp only [hh] at hret
+        cases hb : Z2LexicalClosedBookEmitLogical.relocate ps body with
+        | none => simp [hb] at hret
+        | some b' =>
+          cases ha : Z2LexicalClosedBookEmitLogical.relocate ps after with
+          | none => simp [hb, ha] at hret
+          | some a' =>
+            simp only [hb, ha, Pure.pure, Option.some.injEq] at hret; subst r'
+            intro target saved caps formal body0 after0 hq
+            cases hq; exact h t s c f body after hh
+      | fresh _ _ after | pack _ _ _ after =>
+        simp only [hh] at hret
+        cases ha : Z2LexicalClosedBookEmitLogical.relocate ps after with
+        | none => simp [ha] at hret
+        | some a' =>
+          simp only [ha, Pure.pure, Option.some.injEq] at hret; subst r'
+          intro _ _ _ _ _ _ hq; cases hq
+      | openPack _ _ _ _ _ | call _ _ _ =>
+        simp only [hh, Pure.pure, Option.some.injEq] at hret; subst r'
+        intro _ _ _ _ _ _ hq; cases hq
+
+private theorem rowShapes_logical_retained {tab : List (Nat × Nat)}
+    {r r' : Z2LexicalClosedBookEmitLogical.MixedRow}
+    (h : RowShapes (.previous (.previous (.previous r))))
+    (hret : Z2LexicalClosedBookEmitQuant.retained tab r = some r') :
+    RowShapes (.previous (.previous (.previous r'))) := by
+  cases r with
+  | previous q =>
+    simp only [Z2LexicalClosedBookEmitQuant.retained, Functor.map, Option.map] at hret
+    cases hr : Z2LexicalClosedBookEmitLogical.retained tab q with
+    | none => simp [hr] at hret
+    | some q' =>
+      simp only [hr, Option.some.injEq] at hret; subst r'
+      exact rowShapes_comp_retained h hr
+  | logical lr =>
+    unfold Z2LexicalClosedBookEmitQuant.retained at hret
+    cases hpc : Z2LexicalClosedBookEmitQuant.relocate tab lr.pc with
+    | none => simp [hpc, Bind.bind, Option.bind] at hret
+    | some pc' =>
+      simp only [hpc, Bind.bind, Option.bind] at hret
+      cases hop : lr.typed.op with
+      | save1 _ b c =>
+        simp only [hop] at hret
+        cases hb : Z2LexicalClosedBookEmitQuant.relocate tab b with
+        | none => simp [hb] at hret
+        | some b' =>
+          cases hc : Z2LexicalClosedBookEmitQuant.relocate tab c with
+          | none => simp [hb, hc] at hret
+          | some c' =>
+            simp only [hb, hc, Pure.pure, Option.some.injEq] at hret; subst r'; trivial
+      | save2 _ _ b c =>
+        simp only [hop] at hret
+        cases hb : Z2LexicalClosedBookEmitQuant.relocate tab b with
+        | none => simp [hb] at hret
+        | some b' =>
+          cases hc : Z2LexicalClosedBookEmitQuant.relocate tab c with
+          | none => simp [hb, hc] at hret
+          | some c' =>
+            simp only [hb, hc, Pure.pure, Option.some.injEq] at hret; subst r'; trivial
+      | savePick _ _ _ _ b c =>
+        simp only [hop] at hret
+        cases hb : Z2LexicalClosedBookEmitQuant.relocate tab b with
+        | none => simp [hb] at hret
+        | some b' =>
+          cases hc : Z2LexicalClosedBookEmitQuant.relocate tab c with
+          | none => simp [hb, hc] at hret
+          | some c' =>
+            simp only [hb, hc, Pure.pure, Option.some.injEq] at hret; subst r'; trivial
+      | absurd _ _ | j1 _ _ _ _ _ | j2 _ _ _ _ _ _ _ _ =>
+        simp only [hop, Pure.pure, Option.some.injEq] at hret; subst r'; trivial
+
+private theorem rowShapes_quant_retained {tab : List (Nat × Nat)}
+    {r r' : Z2LexicalClosedBookEmitQuant.MixedRow}
+    (h : RowShapes (.previous (.previous r)))
+    (hret : Z2LexicalClosedBookEmitAll.retained tab r = some r') :
+    RowShapes (.previous (.previous r')) := by
+  cases r with
+  | previous q =>
+    simp only [Z2LexicalClosedBookEmitAll.retained, Functor.map, Option.map] at hret
+    cases hr : Z2LexicalClosedBookEmitQuant.retained tab q with
+    | none => simp [hr] at hret
+    | some q' =>
+      simp only [hr, Option.some.injEq] at hret; subst r'
+      exact rowShapes_logical_retained h hr
+  | quantified qr =>
+    unfold Z2LexicalClosedBookEmitAll.retained at hret
+    cases hpc : Z2LexicalClosedBookEmitAll.relocate tab qr.pc with
+    | none => simp [hpc, Bind.bind, Option.bind] at hret
+    | some pc' =>
+      simp only [hpc, Bind.bind, Option.bind] at hret
+      cases hh : qr.head with
+      | call _ _ _ => simp only [hh, Pure.pure, Option.some.injEq] at hret; subst r'; exact h
+      | save _ _ _ b a =>
+        simp only [hh] at hret
+        cases hb : Z2LexicalClosedBookEmitAll.relocate tab b with
+        | none => simp [hb] at hret
+        | some b' =>
+          cases ha : Z2LexicalClosedBookEmitAll.relocate tab a with
+          | none => simp [hb, ha] at hret
+          | some a' =>
+            simp only [hb, ha, Pure.pure, Option.some.injEq] at hret; subst r'; exact h
+
+private theorem rowShapes_ind_retained {tab : List (Nat × Nat)}
+    {r r' : Z2LexicalClosedBookEmitInd.MixedRow}
+    (h : RowShapes (.previous r))
+    (hret : Z2LexicalClosedBookEmitPA.retained tab r = some r') :
+    RowShapes (.previous r') := by
+  cases r with
+  | previous q =>
+    simp only [Z2LexicalClosedBookEmitPA.retained, Functor.map, Option.map] at hret
+    cases hr : Z2LexicalClosedBookEmitAll.retained tab q with
+    | none => simp [hr] at hret
+    | some q' =>
+      simp only [hr, Option.some.injEq] at hret; subst r'
+      exact rowShapes_quant_retained h hr
+  | induction ir =>
+    unfold Z2LexicalClosedBookEmitPA.retained at hret
+    cases hpc : Z2LexicalClosedBookEmitPA.relocate tab ir.pc with
+    | none => simp [hpc, Bind.bind, Option.bind] at hret
+    | some pc' =>
+      simp only [hpc, Bind.bind, Option.bind] at hret
+      cases hh : ir.head with
+      | pairApply _ _ _ _ _ | deliver _ _ _ =>
+        simp only [hh, Pure.pure, Option.some.injEq] at hret; subst r'; exact h
+      | batch _ _ _ _ cb e =>
+        simp only [hh] at hret
+        cases hcb : Z2LexicalClosedBookEmitPA.relocate tab cb with
+        | none => simp [hcb] at hret
+        | some cb' =>
+          cases he : Z2LexicalClosedBookEmitPA.relocate tab e with
+          | none => simp [hcb, he] at hret
+          | some e' =>
+            simp only [hcb, he, Pure.pure, Option.some.injEq] at hret; subst r'; exact h
+      | ordinary oh =>
+        simp only [hh] at hret
+        cases oh with
+        | call _ _ _ => simp only [Pure.pure, Option.some.injEq] at hret; subst r'; exact h
+        | save _ _ _ b a =>
+          cases hb : Z2LexicalClosedBookEmitPA.relocate tab b with
+          | none => simp [hb] at hret
+          | some b' =>
+            cases ha : Z2LexicalClosedBookEmitPA.relocate tab a with
+            | none => simp [hb, ha] at hret
+            | some a' =>
+              simp only [hb, ha, Pure.pure, Option.some.injEq] at hret; subst r'; exact h
+
+private theorem book_row_shapes {p : Pf} {b : Z2LexicalClosedBookEntry.Plan p} (k : Book b) :
+    ∀ r ∈ k.rows, RowShapes r := by
+  have hemit := k.emitted
+  simp only [Z2LexicalClosedBookEmitPA.compile, Z2LexicalClosedBookEmitInd.compile,
+    Z2LexicalClosedBookEmitAll.compile, Z2LexicalClosedBookEmitQuant.compile,
+    Z2LexicalClosedBookEmitLogical.compile, Z2LexicalClosedBookEmitComp.compile,
+    Z2LexicalClosedBookEmitCore.compile, Z2LexicalClosedBookEmitCore.Core.rows,
+    Bind.bind, Option.bind, Pure.pure] at hemit
+  cases hq : Z2LexicalClosedBookEmitCore.quote Z2LexicalClosedBookEntry.closedDepth [] b.wire with
+  | none => simp [hq] at hemit
+  | some rec0 =>
+    simp only [hq] at hemit
+    let rs0 := Z2LexicalClosedBookEmitCore.emitRows 0 rec0.bound rec0
+    have h0 : ∀ cr ∈ rs0, CoreSaveShape cr := coreSaveShape_emitRows rec0 0 rec0.bound
+    let rs1 := Z2LexicalClosedBookEmitComp.materialize rs0
+    have h1 : ∀ r ∈ rs1, RowShapes (.previous (.previous (.previous (.previous r)))) := by
+      intro r hr
+      simp only [rs1, Z2LexicalClosedBookEmitComp.materialize, List.mem_flatMap] at hr
+      obtain ⟨cr0, hcr0_mem, hr_in⟩ := hr
+      cases hsel : Z2LexicalClosedBookEmitComp.select cr0 with
+      | none =>
+        simp only [hsel, List.mem_singleton] at hr_in; subst r
+        exact coreSaveShape_relocate rs0 cr0 _ (h0 cr0 hcr0_mem)
+      | some plan =>
+        simp only [hsel] at hr_in
+        obtain ⟨c', hc'_mem, rfl⟩ := List.mem_map.mp hr_in
+        have hpd : PlanDepthOK Z2LexicalClosedBookEntry.closedDepth plan := by
+          cases hhd : cr0.head <;> simp [Z2LexicalClosedBookEmitComp.select, hhd] at hsel
+          case pendingLeaf l s =>
+            cases l <;> simp at hsel
+            case compClosed fr bo =>
+              rcases hsel with ⟨_, rfl⟩
+              exact planDepthOK_close Z2LexicalClosedBookEntry.closedDepth fr bo rfl
+        exact compSaveShape_emitRows plan cr0.origin Z2LexicalClosedBookEntry.closedDepth _ _ 0 hpd c' hc'_mem
+    cases h2m : Z2LexicalClosedBookEmitLogical.materialize rs1 with
+    | none => simp [rs1, rs0, h2m] at hemit
+    | some rs2 =>
+      have h2m' : Z2LexicalClosedBookEmitLogical.materialize
+          (Z2LexicalClosedBookEmitComp.materialize (Z2LexicalClosedBookEmitCore.emitRows 0 rec0.bound rec0)) = some rs2 := h2m
+      simp only [h2m'] at hemit
+      have h2 : ∀ r ∈ rs2, RowShapes (.previous (.previous (.previous r))) := by
+        unfold Z2LexicalClosedBookEmitLogical.materialize at h2m
+        simp only [Bind.bind, Option.bind] at h2m
+        split at h2m
+        · cases h2m
+        · rename_i chunks hm2
+          simp only [Pure.pure, Option.some.injEq] at h2m; subst rs2
+          intro r hr
+          obtain ⟨ch, hch_mem, hr_ch⟩ := List.mem_flatten.mp hr
+          obtain ⟨⟨r1, p1⟩, hr1p_mem, hr1_eq⟩ := mapM_opt_mem hm2 hch_mem
+          obtain ⟨r1', hr1'_mem, hr1'_pair⟩ := List.mem_map.mp hr1p_mem
+          injection hr1'_pair with hr1_eq' hp1_eq
+          subst r1'; subst p1
+          cases hsel : Z2LexicalClosedBookEmitLogical.select r1 with
+          | none =>
+            simp only [hsel] at hr1_eq
+            split at hr1_eq
+            · cases hr1_eq
+            · rename_i r1'' hret
+              simp only [Pure.pure, Option.some.injEq] at hr1_eq
+              subst ch; simp only [List.mem_singleton] at hr_ch; subst r
+              exact rowShapes_comp_retained (h1 r1 hr1'_mem) hret
+          | some patch =>
+            simp only [hsel] at hr1_eq
+            split at hr1_eq
+            · cases hr1_eq
+            · simp only [Pure.pure, Option.some.injEq] at hr1_eq; subst ch
+              obtain ⟨_, _, rfl⟩ := List.mem_map.mp hr_ch; trivial
+      cases h3m : Z2LexicalClosedBookEmitQuant.materialize rs2 with
+      | none => simp [h3m] at hemit
+      | some rs3 =>
+        simp only [h3m] at hemit
+        have h3 : ∀ r ∈ rs3, RowShapes (.previous (.previous r)) := by
+          unfold Z2LexicalClosedBookEmitQuant.materialize at h3m
+          simp only [Bind.bind, Option.bind] at h3m
+          split at h3m
+          · cases h3m
+          · rename_i chunks hm3
+            simp only [Pure.pure, Option.some.injEq] at h3m; subst rs3
+            intro r hr
+            obtain ⟨ch, hch_mem, hr_ch⟩ := List.mem_flatten.mp hr
+            obtain ⟨⟨r2, p2⟩, hr2p_mem, hr2_eq⟩ := mapM_opt_mem hm3 hch_mem
+            obtain ⟨r2', hr2'_mem, hr2'_pair⟩ := List.mem_map.mp hr2p_mem
+            injection hr2'_pair with hr2_eq' hp2_eq
+            subst r2'; subst p2
+            cases hsel : Z2LexicalClosedBookEmitQuant.inspect r2 with
+            | none =>
+              simp only [hsel] at hr2_eq
+              split at hr2_eq
+              · cases hr2_eq
+              · rename_i r2'' hret
+                simp only [Pure.pure, Option.some.injEq] at hr2_eq
+                subst ch; simp only [List.mem_singleton] at hr_ch; subst r
+                exact rowShapes_logical_retained (h2 r2 hr2'_mem) hret
+            | some patch =>
+              simp only [hsel] at hr2_eq
+              split at hr2_eq
+              · cases hr2_eq
+              · simp only [Pure.pure, Option.some.injEq] at hr2_eq; subst ch
+                obtain ⟨q', hq'_mem, rfl⟩ := List.mem_map.mp hr_ch
+                exact quantRows_no_marker patch.plan.word
+                  (fun pt hpt => by simp at hpt; subst hpt; intro hm; exact hm)
+                  _ _ _ _ _ q' hq'_mem
+        cases h4m : Z2LexicalClosedBookEmitAll.materialize rs3 with
+        | none => simp [h4m] at hemit
+        | some rs4 =>
+          simp only [h4m] at hemit
+          have h4 : ∀ r ∈ rs4, RowShapes (.previous (.previous r)) := by
+            unfold Z2LexicalClosedBookEmitAll.materialize at h4m
+            simp only [Bind.bind, Option.bind] at h4m
+            split at h4m
+            · cases h4m
+            · rename_i chunks hm4
+              simp only [Pure.pure, Option.some.injEq] at h4m; subst rs4
+              intro r hr
+              obtain ⟨ch, hch_mem, hr_ch⟩ := List.mem_flatten.mp hr
+              obtain ⟨⟨r3, p3⟩, hr3p_mem, hr3_eq⟩ := mapM_opt_mem hm4 hch_mem
+              obtain ⟨r3', hr3'_mem, hr3'_pair⟩ := List.mem_map.mp hr3p_mem
+              injection hr3'_pair with hr3_eq' hp3_eq
+              subst r3'; subst p3
+              unfold Z2LexicalClosedBookEmitAll.realize at hr3_eq
+              cases hsel : Z2LexicalClosedBookEmitAll.inspect r3 with
+              | none =>
+                simp only [hsel, Bind.bind, Option.bind] at hr3_eq
+                split at hr3_eq
+                · cases hr3_eq
+                · rename_i r3'' hret
+                  simp only [Pure.pure, Option.some.injEq] at hr3_eq
+                  subst ch; simp only [List.mem_singleton] at hr_ch; subst r
+                  exact rowShapes_quant_retained (h3 r3 hr3'_mem) hret
+              | some patch =>
+                simp only [hsel, Bind.bind, Option.bind] at hr3_eq
+                split at hr3_eq
+                · cases hr3_eq
+                · simp only [Pure.pure, Option.some.injEq] at hr3_eq; subst ch
+                  obtain ⟨q', hq'_mem, rfl⟩ := List.mem_map.mp hr_ch
+                  exact quantRows_no_marker patch.plan.word
+                    (fun pt hpt => by simp at hpt; subst hpt; intro hm; exact hm)
+                    _ _ _ _ _ q' hq'_mem
+          cases h5m : Z2LexicalClosedBookEmitInd.materialize rs4 with
+          | none => simp [h5m] at hemit
+          | some rs5 =>
+            simp only [h5m] at hemit
+            have h5 : ∀ r ∈ rs5, RowShapes (.previous r) := by
+              unfold Z2LexicalClosedBookEmitInd.materialize at h5m
+              simp only [Bind.bind, Option.bind] at h5m
+              split at h5m
+              · cases h5m
+              · rename_i chunks hm5
+                simp only [Pure.pure, Option.some.injEq] at h5m; subst rs5
+                intro r hr
+                obtain ⟨ch, hch_mem, hr_ch⟩ := List.mem_flatten.mp hr
+                obtain ⟨⟨r4, p4⟩, hr4p_mem, hr4_eq⟩ := mapM_opt_mem hm5 hch_mem
+                obtain ⟨r4', hr4'_mem, hr4'_pair⟩ := List.mem_map.mp hr4p_mem
+                injection hr4'_pair with hr4_eq' hp4_eq
+                subst r4'; subst p4
+                cases hsel : Z2LexicalClosedBookEmitInd.inspect r4 with
+                | none =>
+                  simp only [hsel] at hr4_eq
+                  split at hr4_eq
+                  · cases hr4_eq
+                  · rename_i r4'' hret
+                    simp only [Pure.pure, Option.some.injEq] at hr4_eq
+                    subst ch; simp only [List.mem_singleton] at hr_ch; subst r
+                    exact rowShapes_quant_retained (h4 r4 hr4'_mem) hret
+                | some patch =>
+                  simp only [hsel] at hr4_eq
+                  split at hr4_eq
+                  · cases hr4_eq
+                  · simp only [Pure.pure, Option.some.injEq] at hr4_eq; subst ch
+                    obtain ⟨ir', hir'_mem, rfl⟩ := List.mem_map.mp hr_ch
+                    exact indRows_no_marker _ _ _ ir' hir'_mem
+            unfold Z2LexicalClosedBookEmitPA.materialize at hemit
+            simp only [Bind.bind, Option.bind] at hemit
+            split at hemit
+            · cases hemit
+            · rename_i chunks hm6
+              simp only [Pure.pure, Option.some.injEq] at hemit
+              intro r hr
+              rw [← hemit] at hr
+              obtain ⟨ch, hch_mem, hr_ch⟩ := List.mem_flatten.mp hr
+              obtain ⟨⟨r5, p5⟩, hr5p_mem, hr5_eq⟩ := mapM_opt_mem hm6 hch_mem
+              obtain ⟨r5', hr5'_mem, hr5'_pair⟩ := List.mem_map.mp hr5p_mem
+              injection hr5'_pair with hr5_eq' hp5_eq
+              subst r5'; subst p5
+              cases hsel : Z2LexicalClosedBookEmitPA.inspect r5 with
+              | none =>
+                simp only [hsel] at hr5_eq
+                split at hr5_eq
+                · cases hr5_eq
+                · rename_i r5'' hret
+                  simp only [Pure.pure, Option.some.injEq] at hr5_eq
+                  subst ch; simp only [List.mem_singleton] at hr_ch; subst r
+                  exact rowShapes_ind_retained (h5 r5 hr5'_mem) hret
+              | some patch =>
+                simp only [hsel] at hr5_eq
+                split at hr5_eq
+                · cases hr5_eq
+                · simp only [Pure.pure, Option.some.injEq] at hr5_eq; subst ch
+                  obtain ⟨ar', har'_mem, rfl⟩ := List.mem_map.mp hr_ch
+                  exact paEmit_no_marker _ _ _ _ patch.plan ar' har'_mem
+
+private theorem book_core_not_pending {p : Pf} {b : Z2LexicalClosedBookEntry.Plan p} (k : Book b)
+    {cr : Z2LexicalClosedBookEmitCore.Row}
+    (hmem : MixedRow.previous (.previous (.previous (.previous (.original cr)))) ∈ k.rows) :
+    cr.phase ≠ .pending := by
+  intro hph
+  obtain ⟨l, info, hh⟩ := (book_row_shapes k _ hmem).2.1 hph
+  obtain ⟨pc, hpc, hget⟩ := List.mem_iff_getElem.mp hmem
+  have hget? : k.rows[pc]? = some (.previous (.previous (.previous (.previous (.original cr))))) := by
+    rw [List.getElem?_eq_getElem hpc, hget]
+  obtain ⟨_, hlinks, _, _⟩ := book_previous_links k hget?
+  simp [expectedLinks, Z2LexicalClosedBookCoverage.coreLinks, hh] at hlinks
+
+/-! ### 2. Depth monotonicity, `portTag`, `InvokeArgsOK`, and `ClosureContract` builders -/
+
+private theorem tm_scoped_mono {d1 d2 : Depth} (hn : d1.num ≤ d2.num)
+    {t : Tm} (ht : t.scoped d1 = true) : t.scoped d2 = true := by
+  induction t with
+  | zero => rfl
+  | var i => simp [Tm.scoped] at ht ⊢; omega
+  | succ x ih => exact ih ht
+  | add x y ihx ihy | mul x y ihx ihy =>
+    simp only [Tm.scoped, Bool.and_eq_true] at ht ⊢
+    exact ⟨ihx ht.1, ihy ht.2⟩
+
+private theorem formula_scopedB_mono {d1 d2 : Depth} (hn : d1.num ≤ d2.num) (hs : d1.set ≤ d2.set)
+    {f : Formula} (hf : f.scopedB d1 = true) : f.scopedB d2 = true := by
+  induction f generalizing d1 d2 with
+  | bot | truth => rfl
+  | eqN a b =>
+    simp only [Formula.scopedB, Bool.and_eq_true] at hf ⊢
+    exact ⟨tm_scoped_mono hn hf.1, tm_scoped_mono hn hf.2⟩
+  | mem a x =>
+    simp only [Formula.scopedB, Bool.and_eq_true, decide_eq_true_eq] at hf ⊢
+    exact ⟨tm_scoped_mono hn hf.1, by omega⟩
+  | neg a ih => exact ih hn hs hf
+  | imp a b iha ihb | and a b iha ihb | or a b iha ihb | iff a b iha ihb =>
+    simp only [Formula.scopedB, Bool.and_eq_true] at hf ⊢
+    exact ⟨iha hn hs hf.1, ihb hn hs hf.2⟩
+  | all s a ih | ex s a ih =>
+    cases s with
+    | num => exact ih (by cases d1; cases d2; simp [Depth.enter] at hn ⊢; omega) (by cases d1; cases d2; simp [Depth.enter] at hs ⊢; omega) hf
+    | set => exact ih (by cases d1; cases d2; simp [Depth.enter] at hn ⊢; omega) (by cases d1; cases d2; simp [Depth.enter] at hs ⊢; omega) hf
+
+private theorem protoScoped_mono {d1 d2 : Depth} (hn : d1.num ≤ d2.num) (hs : d1.set ≤ d2.set)
+    {p : Proto} (hp : protoScoped d1 p = true) : protoScoped d2 p = true := by
+  induction p with
+  | bot => rfl
+  | atom f => exact formula_scopedB_mono hn hs hp
+  | k a ih => exact ih hp
+  | p a b iha ihb =>
+    simp only [protoScoped, Bool.and_eq_true] at hp ⊢
+    exact ⟨iha hp.1, ihb hp.2⟩
+
+private theorem portTag_exact {env : Env} {lay : Layout} {ns : List Nat} {ss : List Name}
+    (hnums : readNums env lay = .ok ns) (hsets : readSets env lay = .ok ss)
+    {target : Z2LexicalSignedBook.Port} {d : Depth}
+    (hsc : portScoped d target = true) (hn : d.num ≤ ns.length) (hs : d.set ≤ ss.length) :
+    ∃ tagOpt, portTag env lay target = .ok tagOpt ∧
+      (∀ f, target = .proof f →
+        tagOpt = some ⟨protoToFm (value f), ns, ss⟩ ∧
+        (protoToFm (value f)).scoped ⟨ns.length, ss.length⟩ = true) ∧
+      (∀ a, target = .kont a → tagOpt = none) := by
+  cases target with
+  | marker _ _ _ =>
+    exact ⟨none, rfl, (fun _ h => nomatch h), (fun _ h => nomatch h)⟩
+  | kont a =>
+    exact ⟨none, rfl, (fun _ h => nomatch h), (fun _ _ => rfl)⟩
+  | proof f =>
+    have hf : f.scopedB d = true := hsc
+    have hf' : f.scopedB ⟨ns.length, ss.length⟩ = true := formula_scopedB_mono hn hs hf
+    have hfm_sc : (protoToFm (value f)).scoped ⟨ns.length, ss.length⟩ = true := by
+      rw [scoped_protoToFm, protoScoped_value]; exact hf'
+    refine ⟨some ⟨protoToFm (value f), ns, ss⟩, ?_, fun f' h => by cases h; exact ⟨rfl, hfm_sc⟩,
+      fun _ h => by cases h⟩
+    simp [portTag, hnums, hsets, hfm_sc, Bind.bind, Except.bind, Pure.pure, Except.pure]
+
+private theorem proto_ne_bot_of_arch {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)} {w : NormWorld}
+    (harch : ArchiveInv k w) {r : Ref} {info : CellInfo}
+    (hr : w.archive r = some info)
+    (hbot : info.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some .bot) : False := by
+  have hc := harch.cells r info hr
+  rcases hc with ⟨_, _, _, _, _, _, hbody⟩
+  cases hk : info.kind with
+  | observer => rw [hk] at hbot; cases hbot
+  | marker _ _ _ _ _ _ => rw [hk] at hbot; cases hbot
+  | packed _ _ _ _ _ _ _ _ _ => rw [hk] at hbot; cases hbot
+  | closure tp _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
+    rw [hk] at hbot hbody
+    simp only [CellKind.proto?, Option.some.injEq] at hbot
+    exact hbody.1 hbot
+
+private theorem eqN_eq_of_arch {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)} {w : NormWorld}
+    (harch : ArchiveInv k w) {r : Ref} {info : CellInfo} {t1 t2 : Tm}
+    (hr : w.archive r = some info)
+    (heqN : info.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.atom (.eqN t1 t2))) :
+    t1 = t2 := by
+  have hc := harch.cells r info hr
+  rcases hc with ⟨_, _, _, _, _, _, hbody⟩
+  cases hk : info.kind with
+  | observer => rw [hk] at heqN; cases heqN
+  | marker _ _ _ _ _ _ => rw [hk] at heqN; cases heqN
+  | packed _ _ _ _ _ _ _ _ _ => rw [hk] at heqN; cases heqN
+  | closure tp _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
+    rw [hk] at heqN hbody
+    simp only [CellKind.proto?, Option.some.injEq] at heqN
+    exact hbody.2.1 t1 t2 heqN
+
+private theorem invokeArgsOK_k {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)} {w : NormWorld}
+    (harch : ArchiveInv k w) {calRef r0 : Ref} {calInfo i0 : CellInfo} {b : ResolvedProto}
+    (hcal_arch : w.archive calRef = some calInfo)
+    (hcal_tp : calInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.k b))
+    (hi0_arch : w.archive r0 = some i0)
+    (hi0_anc : ancestor w.snap.matrix i0.row i0.col w.snap.active = true)
+    (hi0_tp : i0.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some b) :
+    InvokeArgsOK k w calInfo [.ref r0] := by
+  unfold InvokeArgsOK
+  cases hck : calInfo.kind with
+  | marker _ _ _ _ _ _ => rw [hck] at hcal_tp; cases hcal_tp
+  | packed _ _ _ _ _ _ _ _ _ => rw [hck] at hcal_tp; cases hcal_tp
+  | observer =>
+    rw [hck] at hcal_tp
+    simp only [CellKind.proto?, Option.some.injEq] at hcal_tp
+    have hinner := ResolvedProto.k.inj hcal_tp
+    exact ⟨r0, i0, rfl, hi0_arch, by rw [hi0_tp, ← hinner]⟩
+  | closure tpC _ _ _ _ _ _ setsC _ _ _ isBatchCbC batchIdxC _ _ =>
+    rw [hck] at hcal_tp
+    simp only [CellKind.proto?, Option.some.injEq] at hcal_tp
+    cases isBatchCbC with
+    | true =>
+      have hc := harch.cells calRef calInfo hcal_arch
+      rcases hc with ⟨_, _, _, _, _, _, hcb⟩
+      rw [hck] at hcb
+      have htp_cb := hcb.2.2.2.2.2.2.2.choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2.1
+      have hinner : b = .atom (.mem (numeralTm batchIdxC) (.inr setsC[0]?)) :=
+        ResolvedProto.k.inj (hcal_tp.symm.trans htp_cb)
+      exact ⟨r0, i0, rfl, hi0_arch, hi0_anc, by rw [hi0_tp, hinner]⟩
+    | false =>
+      rw [hcal_tp]
+      exact ⟨r0, i0, rfl, hi0_arch, hi0_anc, hi0_tp⟩
+
+private theorem invokeArgsOK_p {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)} {w : NormWorld}
+    (harch : ArchiveInv k w) {calRef r0 r1 : Ref} {calInfo i0 i1 : CellInfo} {b1 b2 : ResolvedProto}
+    (hcal_arch : w.archive calRef = some calInfo)
+    (hcal_tp : calInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.p b1 b2))
+    (hi0_arch : w.archive r0 = some i0) (hi1_arch : w.archive r1 = some i1)
+    (hi0_anc : ancestor w.snap.matrix i0.row i0.col w.snap.active = true)
+    (hi1_anc : ancestor w.snap.matrix i1.row i1.col w.snap.active = true)
+    (hi0_tp : i0.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some b1)
+    (hi1_tp : i1.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.k b2)) :
+    InvokeArgsOK k w calInfo [.ref r0, .ref r1] := by
+  unfold InvokeArgsOK
+  cases hck : calInfo.kind with
+  | observer | marker _ _ _ _ _ _ | packed _ _ _ _ _ _ _ _ _ => rw [hck] at hcal_tp; cases hcal_tp
+  | closure tpC _ _ _ _ _ _ _ _ _ _ isBatchCbC _ _ _ =>
+    rw [hck] at hcal_tp
+    simp only [CellKind.proto?, Option.some.injEq] at hcal_tp
+    cases isBatchCbC with
+    | true =>
+      have hc := harch.cells calRef calInfo hcal_arch
+      rcases hc with ⟨_, _, _, _, _, _, hcb⟩
+      rw [hck] at hcb
+      have htp_cb := hcb.2.2.2.2.2.2.2.choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2.1
+      rw [hcal_tp] at htp_cb; cases htp_cb
+    | false =>
+      rw [hcal_tp]
+      exact ⟨r0, i0, r1, i1, rfl, hi0_arch, hi1_arch, hi0_anc, hi1_anc, hi0_tp, hi1_tp⟩
+
+private theorem invokeArgsOK_allNum {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)} {w : NormWorld}
+    (harch : ArchiveInv k w) {calRef r1 : Ref} {calInfo i1 : CellInfo} {nf : NormFormula} {v : Nat}
+    (hcal_arch : w.archive calRef = some calInfo)
+    (hcal_tp : calInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.atom (.all .num nf)))
+    (hi1_arch : w.archive r1 = some i1)
+    (hi1_anc : ancestor w.snap.matrix i1.row i1.col w.snap.active = true)
+    (hi1_tp : i1.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.k (nf.openNum v 0).toResolvedProto)) :
+    InvokeArgsOK k w calInfo [.num v, .ref r1] := by
+  unfold InvokeArgsOK
+  cases hck : calInfo.kind with
+  | observer | marker _ _ _ _ _ _ | packed _ _ _ _ _ _ _ _ _ => rw [hck] at hcal_tp; cases hcal_tp
+  | closure tpC _ _ _ _ _ _ _ _ _ _ isBatchCbC _ _ _ =>
+    rw [hck] at hcal_tp
+    simp only [CellKind.proto?, Option.some.injEq] at hcal_tp
+    cases isBatchCbC with
+    | true =>
+      have hc := harch.cells calRef calInfo hcal_arch
+      rcases hc with ⟨_, _, _, _, _, _, hcb⟩
+      rw [hck] at hcb
+      have htp_cb := hcb.2.2.2.2.2.2.2.choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2.1
+      rw [hcal_tp] at htp_cb; cases htp_cb
+    | false =>
+      rw [hcal_tp]
+      exact ⟨v, r1, i1, rfl, hi1_arch, hi1_anc, hi1_tp⟩
+
+private theorem invokeArgsOK_allSet {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)} {w : NormWorld}
+    (harch : ArchiveInv k w) {calRef r1 : Ref} {calInfo i1 : CellInfo} {nf : NormFormula} {nm : Name}
+    (hcal_arch : w.archive calRef = some calInfo)
+    (hcal_tp : calInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.atom (.all .set nf)))
+    (hnm : Z2LexicalClosedBookNormState.NameValidBefore w.rt.kernel w.rt.kernel.cursor nm)
+    (hi1_arch : w.archive r1 = some i1)
+    (hi1_anc : ancestor w.snap.matrix i1.row i1.col w.snap.active = true)
+    (hi1_tp : i1.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.k (nf.openSet nm 0).toResolvedProto)) :
+    InvokeArgsOK k w calInfo [.set nm, .ref r1] := by
+  unfold InvokeArgsOK
+  cases hck : calInfo.kind with
+  | observer | marker _ _ _ _ _ _ | packed _ _ _ _ _ _ _ _ _ => rw [hck] at hcal_tp; cases hcal_tp
+  | closure tpC _ _ _ _ _ _ _ _ _ _ isBatchCbC _ _ _ =>
+    rw [hck] at hcal_tp
+    simp only [CellKind.proto?, Option.some.injEq] at hcal_tp
+    cases isBatchCbC with
+    | true =>
+      have hc := harch.cells calRef calInfo hcal_arch
+      rcases hc with ⟨_, _, _, _, _, _, hcb⟩
+      rw [hck] at hcb
+      have htp_cb := hcb.2.2.2.2.2.2.2.choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2.1
+      rw [hcal_tp] at htp_cb; cases htp_cb
+    | false =>
+      rw [hcal_tp]
+      exact ⟨nm, r1, i1, rfl, hnm, hi1_arch, hi1_anc, hi1_tp⟩
+
+private theorem invokeArgsOK_ex {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)} {w : NormWorld}
+    (harch : ArchiveInv k w) {calRef r0 r1 : Ref} {calInfo i0 i1 : CellInfo} {s : Ty} {nf : NormFormula}
+    (hcal_arch : w.archive calRef = some calInfo)
+    (hcal_tp : calInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.atom (.ex s nf)))
+    (hi0_arch : w.archive r0 = some i0) (hi1_arch : w.archive r1 = some i1)
+    (hi0_anc : ancestor w.snap.matrix i0.row i0.col w.snap.active = true)
+    (hi1_anc : ancestor w.snap.matrix i1.row i1.col w.snap.active = true)
+    (hi0_tp : i0.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.atom (.all s (.neg nf))))
+    (hi1_tp : i1.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.k .bot)) :
+    InvokeArgsOK k w calInfo [.ref r0, .ref r1] := by
+  unfold InvokeArgsOK
+  cases hck : calInfo.kind with
+  | observer | marker _ _ _ _ _ _ | packed _ _ _ _ _ _ _ _ _ => rw [hck] at hcal_tp; cases hcal_tp
+  | closure tpC _ _ _ _ _ _ _ _ _ _ isBatchCbC _ _ _ =>
+    rw [hck] at hcal_tp
+    simp only [CellKind.proto?, Option.some.injEq] at hcal_tp
+    cases isBatchCbC with
+    | true =>
+      have hc := harch.cells calRef calInfo hcal_arch
+      rcases hc with ⟨_, _, _, _, _, _, hcb⟩
+      rw [hck] at hcb
+      have htp_cb := hcb.2.2.2.2.2.2.2.choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2.1
+      rw [hcal_tp] at htp_cb; cases htp_cb
+    | false =>
+      rw [hcal_tp]
+      exact ⟨r0, i0, r1, i1, rfl, hi0_arch, hi1_arch, hi0_anc, hi1_anc, hi0_tp, hi1_tp⟩
+
+/-- Execute a 1-step `doCall` transition followed immediately by `step_invoke_preserves`. -/
+private theorem step_doCall_preserves {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {w : NormWorld} {pc : Nat} {env : Env} {row : MixedRow} {ns : List Nat} {ss : List Name}
+    (harch : ArchiveInv k w)
+    (hlive : LiveInvAt k w pc env row ns ss)
+    {callee : Ref} {calleeInfo : CellInfo} {vals : Env}
+    (hstep1_row : stepRow w.rt env row =
+      .ok (.step ⟨{ w.rt.kernel with focus := .invoke callee vals }, w.rt.layout, w.rt.metas, w.rt.transports⟩))
+    (hcal_arch : w.archive callee = some calleeInfo)
+    (hcal_anc : ancestor w.snap.matrix calleeInfo.row calleeInfo.col w.snap.active = true)
+    (hargs : InvokeArgsOK k w calleeInfo vals) :
+    (∃ rt1 res,
+      step k.rows a w.rt = .ok (.step rt1) ∧
+      step k.rows a rt1 = .ok (.observed res) ∧
+      ObserverSound a) ∨
+    (∃ (rt1 : RTState) (w2 : NormWorld),
+      step k.rows a w.rt = .ok (.step rt1) ∧
+      step k.rows a rt1 = .ok (.step w2.rt) ∧
+      Strict w2.snap.matrix w.snap.matrix ∧
+      BookInv k w2) := by
+  let rt1 : RTState := ⟨{ w.rt.kernel with focus := .invoke callee vals }, w.rt.layout, w.rt.metas, w.rt.transports⟩
+  have hstep1 : step k.rows a w.rt = .ok (.step rt1) := by
+    have hne : (pc == k.rows.length + 2) = false := beq_false_of_ne (by have := hlive.pcLt; omega)
+    unfold step
+    rw [hlive.focusRun]
+    simp only [hne, Bool.false_eq_true, ↓reduceIte, hlive.rowAt]
+    exact hstep1_row
+  have hstep2_eq : step k.rows a rt1 = doInvoke k.rows a w.rt callee vals := by
+    unfold step doInvoke
+    rfl
+  rcases step_invoke_preserves harch hcal_arch hcal_anc hargs with
+    ⟨res, hobs, hsound⟩ | ⟨w2, hinv, hstrict, hinv2⟩
+  · left; exact ⟨rt1, res, hstep1, hstep2_eq.trans hobs, hsound⟩
+  · right; exact ⟨rt1, w2, hstep1, hstep2_eq.trans hinv, hstrict, hinv2⟩
+
+private def rowGuard? : MixedRow → Option Z2LexicalSignedBook.Test
+  | .arithmetic ar => some ar.guard
+  | .previous _ => none
+
+private theorem tm_beq_eq {x y : Tm} (h : (x == y) = true) : x = y := by
+  induction x generalizing y with
+  | zero => cases y <;> first | rfl | cases h
+  | var i =>
+    cases y with
+    | var j => exact congrArg Tm.var (beq_iff_eq.mp h)
+    | _ => cases h
+  | succ a ih =>
+    cases y with
+    | succ b => exact congrArg Tm.succ (ih h)
+    | _ => cases h
+  | add a b iha ihb =>
+    cases y with
+    | add c d =>
+      change (a == c && b == d) = true at h
+      simp only [Bool.and_eq_true] at h
+      rw [iha h.1, ihb h.2]
+    | _ => cases h
+  | mul a b iha ihb =>
+    cases y with
+    | mul c d =>
+      change (a == c && b == d) = true at h
+      simp only [Bool.and_eq_true] at h
+      rw [iha h.1, ihb h.2]
+    | _ => cases h
+
+private theorem test_beq_eq {t1 t2 : Z2LexicalSignedBook.Test} (h : (t1 == t2) = true) : t1 = t2 := by
+  cases t1 <;> cases t2
+  · rfl
+  · cases h
+  · cases h
+  · cases h
+  · change (_ == _ && _ == _) = true at h
+    simp only [Bool.and_eq_true] at h
+    rw [tm_beq_eq h.1, tm_beq_eq h.2]
+  · cases h
+  · cases h
+  · cases h
+  · change (_ == _ && _ == _) = true at h
+    simp only [Bool.and_eq_true] at h
+    rw [tm_beq_eq h.1, tm_beq_eq h.2]
+
+private theorem ty_beq_eq {a b : Ty} (h : (a == b) = true) : a = b := by
+  cases a <;> cases b <;> first | rfl | cases h
+
+private theorem list_ty_beq_eq {a b : List Ty} (h : (a == b) = true) : a = b := by
+  induction a generalizing b with
+  | nil => cases b <;> first | rfl | cases h
+  | cons x xs ih =>
+    cases b with
+    | nil => cases h
+    | cons y ys =>
+      change (x == y && xs == ys) = true at h
+      simp only [Bool.and_eq_true] at h
+      rw [ty_beq_eq h.1, ih h.2]
+
+private theorem port_beq_eq {a b : Z2LexicalSignedBook.Port} (h : (a == b) = true) : a = b := by
+  cases a <;> cases b <;> simp [BEq.beq, Z2LexicalSignedBook.instBEqPort.beq] at h ⊢
+  · exact (Z2LexicalPropositionalCompiler.formula_beq _ _).mp h
+  · exact (Z2LexicalPropositionalCompiler.formula_beq _ _).mp h
+  · exact ⟨beq_iff_eq.mp h.1, list_ty_beq_eq h.2.1, (Z2LexicalPropositionalCompiler.formula_beq _ _).mp h.2.2⟩
+
+private theorem opt_port_beq_eq {a b : Option Z2LexicalSignedBook.Port} (h : (a == b) = true) : a = b := by
+  cases a <;> cases b <;> first | rfl | cases h | exact congrArg some (port_beq_eq h)
+
+private theorem pa_slot_eq_some {ar : Z2LexicalClosedBookEmitPA.Row} {i : Nat}
+    {pt : Z2LexicalSignedBook.Port} (h : ar.slot i pt = true) : ar.frame[i]? = some pt :=
+  opt_port_beq_eq h
+
+/-- Helper: `stepRow` for `EmitPA.Head.transport` + immediate `step_invoke_preserves`. -/
+private theorem step_transport_preserves {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {w : NormWorld} {pc : Nat} {env : Env} {ar : Z2LexicalClosedBookEmitPA.Row}
+    {ns : List Nat} {ss : List Name}
+    {x y : Tm} {body : Formula} {valIdx calIdx : Nat}
+    (harch : ArchiveInv k w)
+    (hlive : LiveInvAt k w pc env (.arithmetic ar) ns ss)
+    (hhead : ar.head = .transport x y body valIdx calIdx) :
+    (∃ rt1 res,
+      step k.rows a w.rt = .ok (.step rt1) ∧
+      step k.rows a rt1 = .ok (.observed res) ∧
+      ObserverSound a) ∨
+    (∃ (rt1 : RTState) (w2 : NormWorld),
+      step k.rows a w.rt = .ok (.step rt1) ∧
+      step k.rows a rt1 = .ok (.step w2.rt) ∧
+      Strict w2.snap.matrix w.snap.matrix ∧
+      BookInv k w2) := by
+  obtain ⟨plan, hchk⟩ := book_arithmetic_check k hlive.rowAt
+  simp only [Z2LexicalClosedBookEmitPA.Row.check, hhead, Bool.and_eq_true] at hchk
+  rcases hchk with ⟨⟨_, _⟩, ⟨⟨⟨⟨⟨hx_sc, hy_sc⟩, hbody_sc⟩, hgd_beq⟩, hval_slot⟩, hcal_slot⟩⟩
+  have hgd_eq : ar.guard = .equal x y := test_beq_eq hgd_beq
+  have heq_xy : evalTm ns x = evalTm ns y := by
+    have hgh := hlive.arithGuard ar rfl
+    rw [hgd_eq] at hgh
+    simp only [guardHolds] at hgh
+    rw [evalPA_eq_evalTm, evalPA_eq_evalTm] at hgh
+    exact hgh
+  have hval_at : ar.frame[valIdx]? = some (.proof (.imp (body.instantiate (.num x)) (body.instantiate (.num x)))) :=
+    pa_slot_eq_some hval_slot
+  have hcal_at : ar.frame[calIdx]? = some (.kont (.imp (body.instantiate (.num x)) (body.instantiate (.num y)))) :=
+    pa_slot_eq_some hcal_slot
+  have hval_lt : valIdx < ar.frame.length := (List.getElem?_eq_some_iff.mp hval_at).1
+  have hcal_lt : calIdx < ar.frame.length := (List.getElem?_eq_some_iff.mp hcal_at).1
+  have hframe := hlive.frameOK
+  change ∀ i (hi : i < (ar.frame.map tag).length), _ at hframe
+  obtain ⟨valRef, valInfo, hval_r, hval_arch, hval_anc, hval_m⟩ := hframe valIdx (by simp; exact hval_lt)
+  obtain ⟨calRef, calInfo, hcal_r, hcal_arch, hcal_anc, hcal_m⟩ := hframe calIdx (by simp; exact hcal_lt)
+  have hval_tag : (ar.frame.map tag)[valIdx]'(by simp; exact hval_lt) =
+      .ordinary (value (.imp (body.instantiate (.num x)) (body.instantiate (.num x)))) := by
+    have h1 := List.getElem?_eq_getElem hval_lt; rw [hval_at, Option.some.injEq] at h1; simp [← h1, tag]
+  have hcal_tag : (ar.frame.map tag)[calIdx]'(by simp; exact hcal_lt) =
+      .ordinary (.k (value (.imp (body.instantiate (.num x)) (body.instantiate (.num y))))) := by
+    have h1 := List.getElem?_eq_getElem hcal_lt; rw [hcal_at, Option.some.injEq] at h1; simp [← h1, tag]
+  rw [hval_tag] at hval_m
+  rw [hcal_tag] at hcal_m
+  -- Transport `resolveProtoExact` along `evalTm ns x = evalTm ns y`
+  have hx_ns : x.scoped ⟨ns.length, 0⟩ = true :=
+    tm_scoped_mono hlive.scopeNum hx_sc
+  have hy_ns : y.scoped ⟨ns.length, 0⟩ = true :=
+    tm_scoped_mono hlive.scopeNum hy_sc
+  have hbody_ns : body.scopedB ⟨ns.length + 1, ss.length⟩ = true :=
+    formula_scopedB_mono (by simp [Depth.enter]; have hscn : ar.scope.num ≤ ns.length := hlive.scopeNum; omega) hlive.scopeSet hbody_sc
+  have hinst_eq : resolveProtoExact ns ss (value (body.instantiate (.num x))) =
+      resolveProtoExact ns ss (value (body.instantiate (.num y))) := by
+    rw [resolveProtoExact_instantiate_num hx_ns hbody_ns,
+      resolveProtoExact_instantiate_num hy_ns hbody_ns, heq_xy]
+  have hval_tp : valInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+      some (resolveProtoExact ns ss (value (.imp (body.instantiate (.num x)) (body.instantiate (.num y))))) := by
+    simp only [CellMatchesTag, value, resolveProtoExact] at hval_m ⊢
+    rw [hval_m, hinst_eq]
+  have hcal_tp : calInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+      some (.k (resolveProtoExact ns ss (value (.imp (body.instantiate (.num x)) (body.instantiate (.num y)))))) :=
+    hcal_m
+  obtain ⟨eVal, hval_kread⟩ := cell_readable_of_cellInv (harch.cells valRef valInfo hval_arch)
+  let trec : TransportRecord :=
+    ⟨ar.pc, ar.origin.path, x, y, Z2LexicalClosedBookRuntime.toFm body, ns, ss,
+      evalTm ns x, evalTm ns y, valRef, calRef⟩
+  let rt1 : RTState :=
+    ⟨{ w.rt.kernel with focus := .invoke calRef [.ref valRef] }, w.rt.layout, w.rt.metas, trec :: w.rt.transports⟩
+  have hstep1 : step k.rows a w.rt = .ok (.step rt1) := by
+    have hne : (pc == k.rows.length + 2) = false := beq_false_of_ne (by have := hlive.pcLt; omega)
+    have hbeq : (evalTm ns x == evalTm ns y) = true := beq_iff_eq.mpr heq_xy
+    unfold step
+    rw [hlive.focusRun]
+    simp only [hne, Bool.false_eq_true, ↓reduceIte, hlive.rowAt, stepRow, hhead,
+      hlive.numsOk, hlive.setsOk, hbeq, hval_r, hcal_r, hval_kread,
+      Bind.bind, Except.bind, Pure.pure, Except.pure, ↓reduceIte]
+    rfl
+  let w1 : NormWorld := ⟨rt1, w.snap, w.archive⟩
+  have harch1 : ArchiveInv k w1 := by
+    refine ⟨harch.guard, ⟨harch.dirSerials.serialLt, harch.dirSerials.serialInj, harch.dirSerials.markerOwned⟩,
+      harch.metasBounded, harch.snapValid, harch.seeded, harch.activeMin, harch.colMono, ?_⟩
+    intro r info hinfo
+    exact Z2LexicalClosedBookNormState.cellInv_mono_ext (w := w) (w' := w1)
+      (Nat.le_refl _) (Nat.le_refl _) (Nat.le_refl _)
+      (fun _ _ _ hr => hr) (fun _ hn => hn) (fun _ _ _ hm => hm)
+      harch.dirSerials (fun _ _ _ _ ha => ha) (fun _ _ _ hvc => hvc) (fun _ _ ha => ha)
+      (harch.cells r info hinfo)
+  have hargs1 : InvokeArgsOK k w1 calInfo [.ref valRef] :=
+    invokeArgsOK_k harch1 hcal_arch hcal_tp hval_arch hval_anc hval_tp
+  rcases step_invoke_preserves harch1 hcal_arch hcal_anc hargs1 with
+    ⟨res, hobs, hsound⟩ | ⟨w2, hinv, hstrict, hinv2⟩
+  · left; exact ⟨rt1, res, hstep1, hobs, hsound⟩
+  · right; exact ⟨rt1, w2, hstep1, hinv, hstrict, hinv2⟩
+
+private theorem map_tag_weakenPort (s : Ty) (ps : List Z2LexicalSignedBook.Port) :
+    (ps.map (Z2LexicalClosedBookEmitQuant.weakenPort s)).map tag =
+      (ps.map tag).map (Z2LexicalClosedBookNormState.weakenTag s) := by
+  induction ps with
+  | nil => rfl
+  | cons p ps ih =>
+    simp only [List.map_cons, ih]
+    cases p <;> simp [Z2LexicalClosedBookEmitQuant.weakenPort, tag,
+      Z2LexicalClosedBookNormState.weakenTag, Z2LexicalHilbertIngress.Formula.weaken,
+      Z2LexicalClosedBookRuntime.value_subst, Z2LexicalClosedBookRuntime.protoSubst]
+
+private theorem portScoped_mono {d1 d2 : Depth} (hn : d1.num ≤ d2.num) (hs : d1.set ≤ d2.set)
+    {p : Z2LexicalSignedBook.Port} (hp : portScoped d1 p = true) : portScoped d2 p = true := by
+  cases p with
+  | proof f | kont f => exact formula_scopedB_mono hn hs hp
+  | marker _ _ _ => exact hp
+
+/-- Uniform builder of `ClosureContract` for any `Port` accepted by `properInputs`. -/
+private theorem closureContract_of_portSave
+    {target : Z2LexicalSignedBook.Port} {ins : List Z2LexicalSignedBook.Port}
+    {formal : Option Ty} {refArity : Nat} {bodyScope : Depth}
+    {capPorts : List Z2LexicalSignedBook.Port}
+    {ns : List Nat} {ss : List Name}
+    (hins : properInputs target = some ins)
+    (hform : formal = expectedFormal target)
+    (hins_len : ins.length = refArity)
+    (hbn_num : formal = some .num → bodyScope.num ≤ ns.length + 1)
+    (hbn_notNum : formal ≠ some .num → bodyScope.num ≤ ns.length)
+    (hbs_set : formal = some .set → bodyScope.set ≤ ss.length + 1)
+    (hbs_notSet : formal ≠ some .set → bodyScope.set ≤ ss.length)
+    (hmk_none : formal = none →
+      (∃ op fr bo, .marker op fr bo ∈ capPorts.map tag) → bodyScope.num = ns.length)
+    (hmk_allNum : formal = some .num →
+      (∀ op fr bo, .marker op fr bo ∈ capPorts.map tag → ns.length = (capturedDepth fr).num) ∧
+      ((∃ op fr bo, .marker op fr bo ∈ capPorts.map tag) → bodyScope.num = ns.length + 1))
+    (hmk_allSet : formal = some .set →
+      ∀ t ∈ capPorts.map tag, ∀ op fr bo, t ≠ .marker op fr bo)
+    (hcap_sc : ∀ p ∈ capPorts, portScoped ⟨ns.length, ss.length⟩ p = true) :
+    ∃ pNew, tag target = .ordinary pNew ∧
+      ClosureContract (resolveProtoExact ns ss pNew) formal (refArity + formal.isSome.toNat)
+        bodyScope
+        ((ins ++ formal.elim capPorts (fun s => capPorts.map (Z2LexicalClosedBookEmitQuant.weakenPort s))).map tag)
+        (capPorts.map tag) ns ss := by
+  have hcap_ord_sc : ∀ p, Tag.ordinary p ∈ capPorts.map tag →
+      protoScoped ⟨ns.length, ss.length⟩ p = true := by
+    intro pr hpr
+    obtain ⟨pt, hpt_mem, hpt_eq⟩ := List.mem_map.mp hpr
+    have hpt_sc := hcap_sc pt hpt_mem
+    cases pt with
+    | proof f =>
+      simp only [tag, Tag.ordinary.injEq] at hpt_eq; subst pr
+      rw [protoScoped_value]; exact hpt_sc
+    | kont f =>
+      simp only [tag, Tag.ordinary.injEq] at hpt_eq; subst pr
+      change protoScoped _ (value f) = true
+      rw [protoScoped_value]; exact hpt_sc
+    | marker _ _ _ => simp [tag] at hpt_eq
+  cases target with
+  | marker _ _ _ => simp [properInputs] at hins
+  | kont f =>
+    simp only [properInputs, Option.some.injEq] at hins; subst ins
+    simp only [expectedFormal] at hform; subst formal
+    simp only [List.length_singleton] at hins_len; subst refArity
+    refine ⟨.k (value f), rfl, rfl, rfl, hbn_notNum (by simp), hbs_notSet (by simp), hmk_none rfl,
+      value f, by simp [tag], rfl⟩
+  | proof f =>
+    cases f with
+    | bot | truth | mem _ _ | and _ _ | or _ _ => simp [properInputs] at hins
+    | eqN t1 t2 =>
+      simp only [properInputs, Option.some.injEq] at hins; subst ins
+      simp only [expectedFormal] at hform; subst formal
+      simp only [List.length_nil] at hins_len; subst refArity
+      exact ⟨value (.eqN t1 t2), rfl, rfl, rfl⟩
+    | imp a b =>
+      simp only [properInputs, Option.some.injEq] at hins; subst ins
+      simp only [expectedFormal] at hform; subst formal
+      simp only [List.length_cons, List.length_nil] at hins_len; subst refArity
+      refine ⟨value (.imp a b), rfl, rfl, rfl, hbn_notNum (by simp), hbs_notSet (by simp), hmk_none rfl,
+        value a, value b, by simp [tag], rfl, rfl⟩
+    | neg a =>
+      simp only [properInputs, Option.some.injEq] at hins; subst ins
+      simp only [expectedFormal] at hform; subst formal
+      simp only [List.length_cons, List.length_nil] at hins_len; subst refArity
+      refine ⟨value (.neg a), rfl, rfl, rfl, hbn_notNum (by simp), hbs_notSet (by simp), hmk_none rfl,
+        value a, .bot, by simp [tag, value], rfl, rfl⟩
+    | iff a b =>
+      simp only [properInputs, Option.some.injEq] at hins; subst ins
+      simp only [expectedFormal] at hform; subst formal
+      simp only [List.length_cons, List.length_nil] at hins_len; subst refArity
+      refine ⟨value (.iff a b), rfl, rfl, rfl, hbn_notNum (by simp), hbs_notSet (by simp), hmk_none rfl,
+        value (.imp (.imp a b) (.neg (.imp b a))), .bot, by simp [tag, value], rfl, rfl⟩
+    | ex s a =>
+      simp only [properInputs, Option.some.injEq] at hins; subst ins
+      simp only [expectedFormal] at hform; subst formal
+      simp only [List.length_cons, List.length_nil] at hins_len; subst refArity
+      cases s <;>
+        exact ⟨value (.ex _ a), rfl, rfl, rfl, hbn_notNum (by simp), hbs_notSet (by simp), hmk_none rfl,
+          .neg a, by simp [tag, value], rfl⟩
+    | all s a =>
+      simp only [properInputs, Option.some.injEq] at hins; subst ins
+      simp only [expectedFormal] at hform; subst formal
+      simp only [List.length_singleton] at hins_len; subst refArity
+      cases s with
+      | num =>
+        obtain ⟨hmk1, hmk2⟩ := hmk_allNum rfl
+        refine ⟨value (.all .num a), rfl, rfl, rfl, hbn_num rfl, hbs_notSet (by simp), hcap_ord_sc,
+          hmk1, hmk2, a, ?_, rfl⟩
+        simp only [Option.elim, List.map_append, map_tag_weakenPort]; rfl
+      | set =>
+        refine ⟨value (.all .set a), rfl, rfl, rfl, hbn_notNum (by simp), hbs_set rfl, hmk_allSet rfl,
+          hcap_ord_sc, a, ?_, rfl⟩
+        simp only [Option.elim, List.map_append, map_tag_weakenPort]; rfl
+
+private theorem portSave_proto_props
+    {target : Z2LexicalSignedBook.Port} {ins : List Z2LexicalSignedBook.Port}
+    {pNew : Proto} {ns : List Nat} {ss : List Name}
+    (hins : properInputs target = some ins)
+    (hpNew : tag target = .ordinary pNew)
+    (heqN : ∀ t1 t2, target = .proof (.eqN t1 t2) →
+      normTm 0 ns t1 = normTm 0 ns t2) :
+    resolveProtoExact ns ss pNew ≠ .bot ∧
+    (∀ t1 t2, resolveProtoExact ns ss pNew = .atom (.eqN t1 t2) → t1 = t2) ∧
+    (∀ t s, resolveProtoExact ns ss pNew ≠ .atom (.mem t s)) := by
+  cases target with
+  | marker _ _ _ => simp [properInputs] at hins
+  | kont f =>
+    simp only [tag, Tag.ordinary.injEq] at hpNew; subst pNew
+    exact ⟨by simp [resolveProtoExact], (fun _ _ h => nomatch h), (fun _ _ h => nomatch h)⟩
+  | proof f =>
+    simp only [tag, Tag.ordinary.injEq] at hpNew; subst pNew
+    cases f with
+    | bot | truth | mem _ _ | and _ _ | or _ _ => simp [properInputs] at hins
+    | eqN a b =>
+      refine ⟨by simp [value, resolveProtoExact], ?_, (fun _ _ h => by simp [value, resolveProtoExact, normFormula] at h)⟩
+      intro t1 t2 h
+      simp only [value, resolveProtoExact, normFormula, ResolvedProto.atom.injEq,
+        NormFormula.eqN.injEq] at h
+      rw [← h.1, ← h.2]; exact heqN a b rfl
+    | imp _ _ | neg _ | iff _ _ =>
+      refine ⟨by simp [value, Z2LexicalPropositionalCompiler.pair, resolveProtoExact],
+        fun _ _ h => by simp [value, Z2LexicalPropositionalCompiler.pair, resolveProtoExact] at h,
+        fun _ _ h => by simp [value, Z2LexicalPropositionalCompiler.pair, resolveProtoExact] at h⟩
+    | ex s _ | all s _ =>
+      cases s <;>
+      refine ⟨by simp [value, resolveProtoExact],
+        fun _ _ h => by simp [value, resolveProtoExact, normFormula] at h,
+        fun _ _ h => by simp [value, resolveProtoExact, normFormula] at h⟩
+
+private theorem selectPorts_exact {Γ : List Z2LexicalSignedBook.Port} {ix : List Nat}
+    {ps : List Z2LexicalSignedBook.Port}
+    (h : Z2LexicalClosedBookCoverage.selectPorts Γ ix = some ps) :
+    ∃ hlen : ps.length = ix.length,
+    ∀ i (hi : i < ix.length),
+      ∃ hlt : ix[i]'hi < Γ.length, ps[i]'(hlen.symm ▸ hi) = Γ[ix[i]'hi]'hlt := by
+  induction ix generalizing ps with
+  | nil =>
+    simp only [Z2LexicalClosedBookCoverage.selectPorts, List.mapM_nil, Pure.pure,
+      Option.some.injEq] at h
+    subst ps; exact ⟨rfl, fun _ hi => by cases hi⟩
+  | cons idx rest ih =>
+    simp only [Z2LexicalClosedBookCoverage.selectPorts, List.mapM_cons,
+      Bind.bind, Option.bind, Pure.pure] at h
+    cases hget : Γ[idx]? with
+    | none => simp [hget] at h
+    | some p0 =>
+      cases hrest : rest.mapM (fun i => Γ[i]?) with
+      | none => simp [hget, hrest] at h
+      | some ps' =>
+        simp only [hget, hrest, Option.some.injEq] at h; subst ps
+        obtain ⟨hlen, hall⟩ := ih hrest
+        refine ⟨by simp [hlen], fun i hi => ?_⟩
+        cases i with
+        | zero =>
+          have hlt := (List.getElem?_eq_some_iff.mp hget).1
+          have h1 := List.getElem?_eq_getElem hlt
+          rw [hget, Option.some.injEq] at h1
+          exact ⟨hlt, h1⟩
+        | succ j =>
+          obtain ⟨hlt, heq⟩ := hall j (by simp at hi; omega)
+          exact ⟨hlt, by simpa using heq⟩
+
+private theorem list_opt_port_beq_eq {a b : List (Option Z2LexicalSignedBook.Port)}
+    (h : (a == b) = true) : a = b := by
+  induction a generalizing b with
+  | nil => cases b <;> first | rfl | cases h
+  | cons x xs ih =>
+    cases b with
+    | nil => cases h
+    | cons y ys =>
+      change (x == y && xs == ys) = true at h
+      simp only [Bool.and_eq_true] at h
+      rw [opt_port_beq_eq h.1, ih h.2]
+
+private theorem argTypes_exact {Γ : List Z2LexicalSignedBook.Port} {args : List Nat}
+    {want : List Z2LexicalSignedBook.Port}
+    (h : Z2LexicalClosedBookEmitInd.argTypes Γ args want = true) :
+    args.map (fun i => Γ[i]?) = want.map some :=
+  list_opt_port_beq_eq h
+
+private theorem call_slot_props {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {w : NormWorld} {pc : Nat} {env : Env} {row : MixedRow} {ns : List Nat} {ss : List Name}
+    {Γ : List Z2LexicalSignedBook.Port}
+    (hlive : LiveInvAt k w pc env row ns ss)
+    (hview : rowView row = .fixed (Γ.map tag))
+    {idx : Nat} {pt : Z2LexicalSignedBook.Port}
+    (hat : Γ[idx]? = some pt) :
+    ∃ ref info,
+      readRefSlot env w.rt.layout idx = .ok ref ∧
+      w.archive ref = some info ∧
+      ancestor w.snap.matrix info.row info.col w.snap.active = true ∧
+      CellMatchesTag (Z2LexicalClosedBookEntry.ofChecked p a h).goal info (tag pt) ns ss := by
+  have hlt : idx < Γ.length := (List.getElem?_eq_some_iff.mp hat).1
+  have hframe := hlive.frameOK
+  rw [hview] at hframe
+  obtain ⟨ref, info, hr, ha, hanc, hm⟩ := hframe idx (by simp; exact hlt)
+  have h1 := List.getElem?_eq_getElem hlt
+  rw [hat, Option.some.injEq] at h1
+  refine ⟨ref, info, hr, ha, hanc, ?_⟩
+  simpa [← h1] using hm
+
+/-! ### 3. Unified handler for `Z2LexicalClosedBookEmitQuant.Head` (Quant / Ind / PA) -/
+
+private theorem form_properInputs (f : Z2LexicalClosedBookEmitQuant.Form) :
+    properInputs f.port = some f.inputs := by
+  cases f <;> rfl
+
+private theorem form_expectedFormal (f : Z2LexicalClosedBookEmitQuant.Form) :
+    f.formal = expectedFormal f.port := by
+  cases f <;> rfl
+
+private theorem step_doQuantHead_preserves {p : Pf} {a : Fm}
+    {h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩}
+    {k : Book (Z2LexicalClosedBookEntry.ofChecked p a h)}
+    {w : NormWorld} {pc : Nat} {env : Env} {row : MixedRow} {ns : List Nat} {ss : List Name}
+    {Γ : List Z2LexicalSignedBook.Port} {origin : Site} {qh : Z2LexicalClosedBookEmitQuant.Head}
+    (harch : ArchiveInv k w)
+    (hlive : LiveInvAt k w pc env row ns ss)
+    (hview : rowView row = .fixed (Γ.map tag))
+    (hnoMark : ∀ pt ∈ Γ, ¬ isMarkerPort pt)
+    (hΓsc : Γ.all (portScoped (rowScope row)) = true)
+    (hstep_row : stepRow w.rt env row = doQuantHead w.rt env origin qh)
+    (hsave : ∀ f saved caps body after, qh = .save f saved caps body after →
+      saved < rowGrade row ∧
+      portScoped (rowScope row) f.port = true ∧
+      (∀ i ∈ caps, i < Γ.length) ∧
+      ∃ capPorts, Z2LexicalClosedBookCoverage.selectPorts Γ caps = some capPorts ∧
+      (∃ br, body < k.rows.length ∧ k.rows[body]? = some br ∧
+        (rowScope br).num ≤ (f.formal.elim (rowScope row) (rowScope row).enter).num ∧
+        (rowScope br).set ≤ (f.formal.elim (rowScope row) (rowScope row).enter).set ∧
+        rowView br = .fixed ((f.inputs ++ f.captured capPorts).map tag) ∧
+        rowGrade br = saved ∧
+        (∀ ar, br = .arithmetic ar → (f.formal ≠ none → ar.guard = .absent) ∧
+          guardHolds (fun i => ns.getD i 0) ar.guard)) ∧
+      (∃ arow, after < k.rows.length ∧ k.rows[after]? = some arow ∧
+        (rowScope arow).num ≤ (rowScope row).num ∧
+        (rowScope arow).set ≤ (rowScope row).set ∧
+        rowView arow = .fixed (tag f.port :: Γ.map tag) ∧
+        rowGrade arow ≤ rowGrade row - 1 ∧
+        (∀ ar, arow = .arithmetic ar → guardHolds (fun i => ns.getD i 0) ar.guard)))
+    (hcall : ∀ inv callee args, qh = .call inv callee args →
+      inv.admissible ∧
+      inv.arg.all (fun arg => arg.scoped (rowScope row)) = true ∧
+      Γ[callee]? = some inv.target ∧
+      args.map (fun i => Γ[i]?) = inv.arguments.map some) :
+    (∃ rt1 res,
+      step k.rows a w.rt = .ok (.step rt1) ∧
+      step k.rows a rt1 = .ok (.observed res) ∧
+      ObserverSound a) ∨
+    (∃ w' : NormWorld,
+      step k.rows a w.rt = .ok (.step w'.rt) ∧
+      Strict w'.snap.matrix w.snap.matrix ∧
+      BookInv k w') ∨
+    (∃ (rt1 : RTState) (w2 : NormWorld),
+      step k.rows a w.rt = .ok (.step rt1) ∧
+      step k.rows a rt1 = .ok (.step w2.rt) ∧
+      Strict w2.snap.matrix w.snap.matrix ∧
+      BookInv k w2) := by
+  have hne_boot : (pc == k.rows.length + 2) = false := beq_false_of_ne (by have := hlive.pcLt; omega)
+  cases hqh : qh with
+  | save f saved caps body after =>
+    obtain ⟨hsaved_lt, hf_sc, hcaps_lt, capPorts, hsel,
+      ⟨br, hbr_lt, hbr_at, hbr_scn, hbr_scs, hbr_view, hbr_gr, hbr_gd⟩,
+      ⟨arow, ha_lt, ha_at, ha_scn, ha_scs, ha_view, ha_gr, ha_gd⟩⟩ :=
+      hsave f saved caps body after hqh
+    obtain ⟨hcap_len, hcap_get⟩ := selectPorts_exact hsel
+    have hcap_noMark : ∀ t ∈ capPorts.map tag, ∀ op fr bo, t ≠ .marker op fr bo := by
+      intro t ht op fr bo heq
+      obtain ⟨pt, hpt_mem, hpt_eq⟩ := List.mem_map.mp ht
+      obtain ⟨idx, hidx, rfl⟩ := List.mem_iff_getElem.mp hpt_mem
+      obtain ⟨hlt, hget⟩ := hcap_get idx (by omega)
+      rw [hget] at hpt_eq
+      have hnm := hnoMark _ (List.getElem_mem hlt)
+      cases hpt : Γ[caps[idx]'(by omega)]'hlt with
+      | proof _ => rw [hpt] at hpt_eq; simp [tag] at hpt_eq; rw [← hpt_eq] at heq; cases heq
+      | kont _ => rw [hpt] at hpt_eq; simp [tag] at hpt_eq; rw [← hpt_eq] at heq; cases heq
+      | marker _ _ _ => rw [hpt] at hnm; exact hnm trivial
+    have hcap_sc : ∀ pt ∈ capPorts, portScoped ⟨ns.length, ss.length⟩ pt = true := by
+      intro pt hpt
+      obtain ⟨idx, hidx, rfl⟩ := List.mem_iff_getElem.mp hpt
+      obtain ⟨hlt, hget⟩ := hcap_get idx (by omega)
+      rw [hget]
+      have h1 := (List.all_eq_true.mp hΓsc) _ (List.getElem_mem hlt)
+      exact portScoped_mono hlive.scopeNum hlive.scopeSet h1
+    have hbn_num : f.formal = some .num → (rowScope br).num ≤ ns.length + 1 := by
+      intro hfn; rw [hfn] at hbr_scn; simp [Depth.enter] at hbr_scn; have := hlive.scopeNum; omega
+    have hbn_notNum : f.formal ≠ some .num → (rowScope br).num ≤ ns.length := by
+      intro hfn
+      cases hf0 : f.formal with
+      | none => rw [hf0] at hbr_scn; exact Nat.le_trans hbr_scn hlive.scopeNum
+      | some s =>
+        cases s with
+        | num => exact absurd hf0 hfn
+        | set => rw [hf0] at hbr_scn; exact Nat.le_trans hbr_scn hlive.scopeNum
+    have hbs_set : f.formal = some .set → (rowScope br).set ≤ ss.length + 1 := by
+      intro hfs; rw [hfs] at hbr_scs; simp [Depth.enter] at hbr_scs; have := hlive.scopeSet; omega
+    have hbs_notSet : f.formal ≠ some .set → (rowScope br).set ≤ ss.length := by
+      intro hfs
+      cases hf0 : f.formal with
+      | none => rw [hf0] at hbr_scs; exact Nat.le_trans hbr_scs hlive.scopeSet
+      | some s =>
+        cases s with
+        | set => exact absurd hf0 hfs
+        | num => rw [hf0] at hbr_scs; exact Nat.le_trans hbr_scs hlive.scopeSet
+    obtain ⟨pNew, hpNew, hcc⟩ := closureContract_of_portSave
+      (target := f.port) (ins := f.inputs) (formal := f.formal) (refArity := f.inputs.length)
+      (bodyScope := rowScope br) (capPorts := capPorts) (ns := ns) (ss := ss)
+      (form_properInputs f) (form_expectedFormal f) rfl
+      hbn_num hbn_notNum hbs_set hbs_notSet
+      (fun _ hmk => by rcases hmk with ⟨op, fr, bo, hm⟩; exact absurd rfl (hcap_noMark _ hm op fr bo))
+      (fun _ => ⟨fun op fr bo hm => absurd rfl (hcap_noMark _ hm op fr bo),
+        fun hmk => by rcases hmk with ⟨op, fr, bo, hm⟩; exact absurd rfl (hcap_noMark _ hm op fr bo)⟩)
+      (fun _ => hcap_noMark)
+      hcap_sc
+    have hnot_eqN : ∀ t1 t2, f.port ≠ .proof (.eqN t1 t2) := by
+      intro t1 t2 hbad; cases f <;> cases hbad
+    obtain ⟨hneBot, heqN, hneMem⟩ := portSave_proto_props (form_properInputs f) hpNew
+      (fun t1 t2 hbad => absurd hbad (hnot_eqN t1 t2))
+    obtain ⟨tagOpt, hptag, hproof_tag, hkont_tag⟩ := portTag_exact hlive.numsOk hlive.setsOk hf_sc
+      hlive.scopeNum hlive.scopeSet
+    let tp := resolveProtoExact ns ss pNew
+    have htp_width : tp.width ≤ bookBound k.rows a := by
+      rw [resolveProtoExact_width]
+      exact bookBound_ge_tagWidth (List.mem_of_getElem? ha_at) ha_view (by rw [hpNew]; exact List.mem_cons_self) a
+    have htagOpt : (∀ a', tp ≠ .k a') → ∃ t, tagOpt = some t ∧
+        resolveInterface t = (resProtoInfo tp).res ∧ t.body.scoped t.depth = true := by
+      intro hneK
+      cases f with
+      | k f0 =>
+        simp only [Z2LexicalClosedBookEmitQuant.Form.port, tag, Tag.ordinary.injEq] at hpNew
+        subst pNew
+        exact absurd rfl (hneK (resolveProtoExact ns ss (value f0)))
+      | fn a0 b0 | neg a0 | ex _ a0 | all _ a0 =>
+        obtain ⟨ht_eq, hfm_sc⟩ := hproof_tag _ rfl
+        simp only [Z2LexicalClosedBookEmitQuant.Form.port, tag, Tag.ordinary.injEq] at hpNew
+        subst pNew
+        exact ⟨⟨protoToFm _, ns, ss⟩, ht_eq, resolveInterface_protoToFm_eq_resProtoInfo ns ss _, hfm_sc⟩
+    let bodyGuard : Option Z2LexicalSignedBook.Test :=
+      match br with | .arithmetic ar => some ar.guard | .previous _ => none
+    have hbr_view_eq : rowView br = .fixed
+        ((f.inputs ++ f.formal.elim capPorts (fun s => capPorts.map (Z2LexicalClosedBookEmitQuant.weakenPort s))).map tag) := by
+      cases hf : f.formal <;> simpa [Z2LexicalClosedBookEmitQuant.Form.captured, hf] using hbr_view
+    obtain ⟨w', hdoSave, hstrict, hinv'⟩ := step_doSave_preserves harch hlive hview
+      origin body f.formal f.inputs.length caps (capPorts.map tag) tagOpt after none
+      tp pNew saved rfl hsaved_lt hneBot heqN hneMem htp_width htagOpt
+      (by simp [hcap_len])
+      (fun i hi => by
+        obtain ⟨hlt, hget⟩ := hcap_get i hi
+        refine ⟨by simp; exact hlt, ?_⟩
+        simp only [List.getElem_map, hget])
+      ⟨br, _, bodyGuard, hbr_lt, hbr_at, hbr_view_eq, hbr_gr,
+        (fun ar har => by dsimp only [bodyGuard]; rw [har]),
+        (fun g hg => by
+          cases hbr0 : br with
+          | previous _ => dsimp only [bodyGuard] at hg; rw [hbr0] at hg; cases hg
+          | arithmetic ar =>
+            dsimp only [bodyGuard] at hg; rw [hbr0] at hg; cases hg
+            exact hbr_gd ar hbr0),
+        hcc⟩
+      ⟨arow, tag f.port :: Γ.map tag, ha_lt, ha_at, ha_scn, ha_scs,
+        (fun hmk => by
+          rcases hmk with ⟨op, fr, bo, hmem⟩
+          rcases List.mem_cons.mp hmem with hbad | htail
+          · rw [hpNew] at hbad; cases hbad
+          · obtain ⟨pt, hpt, hpt_eq⟩ := List.mem_map.mp htail
+            cases pt with
+            | proof _ | kont _ => simp [tag] at hpt_eq
+            | marker _ _ _ => exact absurd trivial (hnoMark _ hpt)),
+        ha_view, by simp, ha_gr, ha_gd, by rw [hpNew]⟩
+    have hstep : step k.rows a w.rt = .ok (.step w'.rt) := by
+      unfold step
+      rw [hlive.focusRun]
+      simp only [hne_boot, Bool.false_eq_true, ↓reduceIte, hlive.rowAt, hstep_row, hqh, doQuantHead,
+        hptag, Bind.bind, Except.bind]
+      exact hdoSave
+    exact .inr (.inl ⟨w', hstep, hstrict, hinv'⟩)
+  | call inv callee args =>
+    obtain ⟨hadm, harg_sc, hcal_at, hargs_eq⟩ := hcall inv callee args hqh
+    obtain ⟨calRef, calInfo, hcal_r, hcal_arch, hcal_anc, hcal_m⟩ :=
+      call_slot_props hlive hview hcal_at
+    cases inv with
+    | absurd =>
+      have hbot : calInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some .bot := by
+        simpa [CellMatchesTag, Z2LexicalClosedBookEmitQuant.Invocation.target, tag, value, resolveProtoExact] using hcal_m
+      exact False.elim (proto_ne_bot_of_arch harch hcal_arch hbot)
+    | unit f =>
+      cases f with
+      | all _ _ => cases hadm
+      | k f0 =>
+        cases args with
+        | nil => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs] at hargs_eq
+        | cons i0 rest =>
+          cases rest with
+          | cons _ _ => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs] at hargs_eq
+          | nil =>
+            simp only [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs,
+              List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+            obtain ⟨r0, info0, hr0, harch0, hanc0, hm0⟩ := call_slot_props hlive hview hargs_eq
+            have hstep1 : stepRow w.rt env row =
+                .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.ref r0] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+              rw [hstep_row, hqh]
+              simp [doQuantHead, Z2LexicalClosedBookEmitQuant.Invocation.arg, doCall, hcal_r, hr0,
+                Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+            have hargsOK := invokeArgsOK_k harch hcal_arch hcal_m harch0 hanc0 hm0
+            rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with h1 | h2
+            · exact .inl h1
+            · exact .inr (.inr h2)
+      | fn a0 b0 =>
+        cases args with
+        | nil => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs] at hargs_eq
+        | cons i0 rest =>
+          cases rest with
+          | nil => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs] at hargs_eq
+          | cons i1 rest2 =>
+            cases rest2 with
+            | cons _ _ => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs] at hargs_eq
+            | nil =>
+              simp only [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs,
+                List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+              obtain ⟨r0, info0, hr0, harch0, hanc0, hm0⟩ := call_slot_props hlive hview hargs_eq.1
+              obtain ⟨r1, info1, hr1, harch1, hanc1, hm1⟩ := call_slot_props hlive hview hargs_eq.2
+              have hstep1 : stepRow w.rt env row =
+                  .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.ref r0, .ref r1] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+                rw [hstep_row, hqh]
+                simp [doQuantHead, Z2LexicalClosedBookEmitQuant.Invocation.arg, doCall, hcal_r, hr0, hr1,
+                  Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+              have hargsOK := invokeArgsOK_p harch hcal_arch hcal_m harch0 harch1 hanc0 hanc1 hm0 hm1
+              rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with h1 | h2
+              · exact .inl h1
+              · exact .inr (.inr h2)
+      | neg a0 =>
+        cases args with
+        | nil => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs] at hargs_eq
+        | cons i0 rest =>
+          cases rest with
+          | nil => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs] at hargs_eq
+          | cons i1 rest2 =>
+            cases rest2 with
+            | cons _ _ => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs] at hargs_eq
+            | nil =>
+              simp only [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs,
+                List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+              obtain ⟨r0, info0, hr0, harch0, hanc0, hm0⟩ := call_slot_props hlive hview hargs_eq.1
+              obtain ⟨r1, info1, hr1, harch1, hanc1, hm1⟩ := call_slot_props hlive hview hargs_eq.2
+              have hstep1 : stepRow w.rt env row =
+                  .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.ref r0, .ref r1] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+                rw [hstep_row, hqh]
+                simp [doQuantHead, Z2LexicalClosedBookEmitQuant.Invocation.arg, doCall, hcal_r, hr0, hr1,
+                  Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+              have hargsOK := invokeArgsOK_p harch hcal_arch hcal_m harch0 harch1 hanc0 hanc1 hm0 hm1
+              rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with h1 | h2
+              · exact .inl h1
+              · exact .inr (.inr h2)
+      | ex s0 a0 =>
+        cases args with
+        | nil => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs] at hargs_eq
+        | cons i0 rest =>
+          cases rest with
+          | nil => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs] at hargs_eq
+          | cons i1 rest2 =>
+            cases rest2 with
+            | cons _ _ => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs] at hargs_eq
+            | nil =>
+              simp only [Z2LexicalClosedBookEmitQuant.Invocation.arguments, Z2LexicalClosedBookEmitQuant.Form.inputs,
+                List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+              obtain ⟨r0, info0, hr0, harch0, hanc0, hm0⟩ := call_slot_props hlive hview hargs_eq.1
+              obtain ⟨r1, info1, hr1, harch1, hanc1, hm1⟩ := call_slot_props hlive hview hargs_eq.2
+              have hstep1 : stepRow w.rt env row =
+                  .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.ref r0, .ref r1] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+                rw [hstep_row, hqh]
+                simp [doQuantHead, Z2LexicalClosedBookEmitQuant.Invocation.arg, doCall, hcal_r, hr0, hr1,
+                  Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+              have hm1' : info1.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal = some (.k .bot) := by
+                simpa [CellMatchesTag, tag, value, resolveProtoExact] using hm1
+              have hargsOK : InvokeArgsOK k w calInfo [.ref r0, .ref r1] := by
+                cases s0 with
+                | num =>
+                  have hcal_tp' : calInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                      some (.atom (.ex .num (normFormula 1 0 ns ss a0))) := by
+                    simpa [CellMatchesTag, Z2LexicalClosedBookEmitQuant.Invocation.target,
+                      Z2LexicalClosedBookEmitQuant.Form.port, tag, value, resolveProtoExact, normFormula] using hcal_m
+                  have hm0' : info0.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                      some (.atom (.all .num (.neg (normFormula 1 0 ns ss a0)))) := by
+                    simpa [CellMatchesTag, tag, value, resolveProtoExact, normFormula] using hm0
+                  exact invokeArgsOK_ex harch hcal_arch hcal_tp' harch0 harch1 hanc0 hanc1 hm0' hm1'
+                | set =>
+                  have hcal_tp' : calInfo.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                      some (.atom (.ex .set (normFormula 0 1 ns ss a0))) := by
+                    simpa [CellMatchesTag, Z2LexicalClosedBookEmitQuant.Invocation.target,
+                      Z2LexicalClosedBookEmitQuant.Form.port, tag, value, resolveProtoExact, normFormula] using hcal_m
+                  have hm0' : info0.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                      some (.atom (.all .set (.neg (normFormula 0 1 ns ss a0)))) := by
+                    simpa [CellMatchesTag, tag, value, resolveProtoExact, normFormula] using hm0
+                  exact invokeArgsOK_ex harch hcal_arch hcal_tp' harch0 harch1 hanc0 hanc1 hm0' hm1'
+              rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with h1 | h2
+              · exact .inl h1
+              · exact .inr (.inr h2)
+    | all s0 f0 arg0 hsame =>
+      cases args with
+      | nil => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments] at hargs_eq
+      | cons i1 rest =>
+        cases rest with
+        | cons _ _ => simp [Z2LexicalClosedBookEmitQuant.Invocation.arguments] at hargs_eq
+        | nil =>
+          simp only [Z2LexicalClosedBookEmitQuant.Invocation.arguments,
+            List.map_cons, List.map_nil, List.cons.injEq, and_true] at hargs_eq
+          obtain ⟨r1, info1, hr1, harch1, hanc1, hm1⟩ := call_slot_props hlive hview hargs_eq
+          have hf0_sc : f0.scopedB ((rowScope row).enter s0) = true := by
+            have h1 := (List.all_eq_true.mp hΓsc) _ (List.mem_of_getElem? hcal_at)
+            exact h1
+          cases arg0 with
+          | num t0 =>
+            cases hsame
+            have ht0_sc : t0.scoped ⟨ns.length, 0⟩ = true := by
+              simp [Z2LexicalClosedBookEmitQuant.Invocation.arg, Arg.scoped] at harg_sc
+              exact tm_scoped_mono hlive.scopeNum harg_sc
+            have hf0_ns : f0.scopedB ⟨ns.length + 1, ss.length⟩ = true :=
+              formula_scopedB_mono (by simp [Depth.enter, Arg.ty]; have := hlive.scopeNum; omega) hlive.scopeSet hf0_sc
+            let v := evalTm ns t0
+            have hstep1 : stepRow w.rt env row =
+                .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.num v, .ref r1] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+              rw [hstep_row, hqh]
+              simp [doQuantHead, Z2LexicalClosedBookEmitQuant.Invocation.arg, doCall,
+                evalArgIn, evalTmIn, hlive.numsOk, hcal_r, hr1, v,
+                Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+            have hm1' : info1.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                some (.k ((normFormula 1 0 ns ss f0).openNum v 0).toResolvedProto) := by
+              simp only [CellMatchesTag, tag, resolveProtoExact] at hm1
+              rw [hm1, resolveProtoExact_instantiate_num ht0_sc hf0_ns,
+                resolveProtoExact_value, ← normFormula_openNum]
+            have hargsOK := invokeArgsOK_allNum harch hcal_arch hcal_m harch1 hanc1 hm1'
+            rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with h1 | h2
+            · exact .inl h1
+            · exact .inr (.inr h2)
+          | set idx0 =>
+            cases hsame
+            have hidx_lt : idx0 < ss.length := by
+              simp [Z2LexicalClosedBookEmitQuant.Invocation.arg, Arg.scoped] at harg_sc
+              have := hlive.scopeSet; omega
+            have hlay_len : ss.length = w.rt.layout.sets.length :=
+              Z2LexicalClosedBookNormState.readSets_length hlive.setsOk
+            have hidx_lay : idx0 < w.rt.layout.sets.length := by omega
+            have hslot_get : w.rt.layout.setSlot idx0 = some (w.rt.layout.sets[idx0]'hidx_lay) :=
+              List.getElem?_eq_getElem hidx_lay
+            have hset_eval : Z2LexicalProofKernel.evalSet env (.slot (w.rt.layout.sets[idx0]'hidx_lay)) =
+                .ok (ss[idx0]'hidx_lt) := by
+              have hms := hlive.setsOk
+              unfold readSets at hms
+              have hmapM_get : ∀ {α β ε : Type} {f : α → Except ε β} {xs : List α} {ys : List β},
+                  xs.mapM f = .ok ys → ∀ (i : Nat) (hi : i < xs.length),
+                  ∃ hy : i < ys.length, f (xs[i]'hi) = .ok (ys[i]'hy) := by
+                intro α β ε f xs
+                induction xs with
+                | nil => intro ys _ i hi; cases hi
+                | cons x xs ih =>
+                  intro ys h i hi
+                  rw [List.mapM_cons] at h
+                  cases hfx : f x with
+                  | error e => simp [hfx, Bind.bind, Except.bind] at h
+                  | ok y =>
+                    cases hfxs : xs.mapM f with
+                    | error e => simp [hfx, hfxs, Bind.bind, Except.bind] at h
+                    | ok ys' =>
+                      simp only [hfx, hfxs, Bind.bind, Except.bind, Pure.pure, Except.pure,
+                        Except.ok.injEq] at h
+                      subst ys
+                      cases i with
+                      | zero => exact ⟨by simp, hfx⟩
+                      | succ j =>
+                        obtain ⟨hy, heq⟩ := ih hfxs j (by simp at hi; omega)
+                        exact ⟨by simp; omega, heq⟩
+              obtain ⟨hy, heq⟩ := hmapM_get hms idx0 hidx_lay
+              exact heq
+            let nm := ss[idx0]'hidx_lt
+            have hstep1 : stepRow w.rt env row =
+                .ok (.step ⟨{ w.rt.kernel with focus := .invoke calRef [.set nm, .ref r1] }, w.rt.layout, w.rt.metas, w.rt.transports⟩) := by
+              rw [hstep_row, hqh]
+              simp [doQuantHead, Z2LexicalClosedBookEmitQuant.Invocation.arg, doCall,
+                evalArgIn, hslot_get, hset_eval, hcal_r, hr1, nm,
+                Bind.bind, Except.bind, Pure.pure, Except.pure, Functor.map, Except.map]
+            have hf0_ns : f0.scopedB ⟨ns.length, ss.length + 1⟩ = true :=
+              formula_scopedB_mono hlive.scopeNum (by simp [Depth.enter, Arg.ty]; have := hlive.scopeSet; omega) hf0_sc
+            have hm1' : info1.kind.proto? (Z2LexicalClosedBookEntry.ofChecked p a h).goal =
+                some (.k ((normFormula 0 1 ns ss f0).openSet nm 0).toResolvedProto) := by
+              simp only [CellMatchesTag, tag, resolveProtoExact] at hm1
+              rw [hm1, resolveProtoExact_instantiate_set (List.getElem?_eq_getElem hidx_lt) hf0_ns,
+                resolveProtoExact_value, ← normFormula_openSet]
+            have hnm_val := hlive.setsKnown nm (List.getElem_mem hidx_lt)
+            have hargsOK := invokeArgsOK_allSet harch hcal_arch hcal_m hnm_val harch1 hanc1 hm1'
+            rcases step_doCall_preserves harch hlive hstep1 hcal_arch hcal_anc hargsOK with h1 | h2
+            · exact .inl h1
+            · exact .inr (.inr h2)
+

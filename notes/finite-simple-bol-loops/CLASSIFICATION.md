@@ -1,5 +1,32 @@
 # Classification coverage index
 
+## Current remaining classification boundary
+
+- [0146: All prime-field PSL₂-square canonical socles](claims/0146.md). Two loop classes at each prime p ≥ 5, except at six explicit primes. [Proof and table](manuscripts/0146-psl2-prime-square-socle.md).
+- [0147: A nonproduct simple Bol loop from Sp₆(2)](claims/0147.md). A loop of order 1,451,520 outside both the exact-factorization and Bruck isotope routes. [Proof](manuscripts/0147-nonproduct-paired-symplectic.md) · [GAP certificate](sources/code/verify_paired_sp6_nonproduct.g).
+
+
+The [latest six result families](README.md#latest-classification-advances-17-november-2026) supersede older open-family descriptions below. In odd characteristic, the socle-containing even-dimensional PSL/PSU canonical branch remains open in dimensions at least six. Other symplectic and orthogonal full actions, surviving natural alternating/symmetric loop operations, and general extension and isomorphism classification remain open. The larger-even-field symplectic exclusions concern their stated actual stabilizers, not every field or action.
+
+The global many-factor factorization-source coverage is unverified; earlier global acceptances were withdrawn. Local corrected arguments and direct geometric exclusions retain their separate scopes. The odd-kernel orbit theorem, elementary-lift reconstruction and factor-swapping affine exhaustion have scoped model reviews. [0138](manuscripts/0138-affine-square-operations.md) removes the inversion hypothesis in dimension two for q ≥ 4 and in dimension three for every q, in the stated affine-square groups. Higher-rank factor-preserving cases remain open beyond the specific exclusions. No source-boundary date is an assertion that all its contents are accepted.
+
+
+**Central extension family, separate from full-socle exclusions:** [0093](loop-decomposition/README.md) gives intrinsic direct-factor types for finite prime-exponent Bruck loops with central trilinear associators. It does not classify arbitrary extensions or nonassociative simple loops. [0092](graph-loops/README.md) gives graph-native construction and recovery, not simple-loop exhaustion.
+
+## Current full-multiplication-socle coverage
+
+This table concerns M=Mlt(L), not the canonical G used in older parameterization tables. Every “excluded” or “reduced” label is conditional on the linked source inputs and recorded review scope.
+
+| Soc(M) family | Completed result | Remaining boundary |
+| --- | --- | --- |
+| Alternating | [Natural A_m/S_m action, m=|L|≥24](manuscripts/0087-alternating-natural-full-action.md), no solvable-G assumption | Operations and existence not classified |
+| All 26 sporadic groups | [Excluded](manuscripts/0088-sporadic-full-socle-exclusion.md) | Not a statement about arbitrary sporadic sections or the earlier paired construction |
+| PSL₂; odd-dimensional PSL and PSU | [Excluded for the stated simple parameters](manuscripts/0089-classical-full-socle-exclusions.md) | No general even-dimensional conclusion |
+| Suzuki, small Ree, G₂, F₄, E₈, ³D₄, even-characteristic E₇, large Ree and Tits | [Excluded for the exact parameter ranges](manuscripts/0090-exceptional-full-socle-exclusions.md) | E₆/²E₆, odd-characteristic E₇ and remaining classical families stay open |
+
+The earlier canonical-group tables remain useful but are not a disjoint partition of these full-group families. Their historical pending PSL₂ and odd-dimensional residual labels are superseded by this table; their distinct extension/operation questions are not automatically settled.
+
+
 This is the family-by-family index of **what has been classified, what has only been reduced, and what remains open** in the finite simple Bol-loop programme. It complements the [results overview](RESULTS.md), [claim catalogue](CLAIMS.md) and [open-problems board](OPEN_PROBLEMS.md).
 
 **The unrestricted classification remains open. In particular, “all A₅-based loops are classified” is not a conclusion of the current work.** A theorem about an exact canonical group does not classify every group with the same socle, composition factors or quotient.
@@ -50,6 +77,7 @@ These are narrower exact canonical groups with prescribed swap inversion, not cl
 | Family and hypotheses | Status and output | Proof / remaining scope |
 | --- | --- | --- |
 | Entire canonical group G=PSL₂(q)ⁿ, q a prime power ≥4, no prescribed inversion | **Classified in scope, with counts.** Paired paths; the field-dependent counts are in the theorem | [0026](manuscripts/0026-psl2-power-classification.md). Larger canonical overgroups are not included |
+| Entire canonical socle A₅ × A₅ | **Classified in scope.** Exactly three proper Bol isotypes of orders 60, 120 and 120; all factor-permuting canonical groups are excluded. | [0145](claims/0145.md) |
 | G=A₅²ᴬ×PSL₂(7)²ᴮ, A,B≥1, with the stated paired inversion | **Classified in scope.** Path lengths, binary/ternary matrices, connectivity criterion and exact equivalence | [0028–0030](manuscripts/0028-0030-mixed-paired-classification.md) |
 | Arbitrary mixed simple socles, inversion and overgroups | **Open.** Mixed path constructions and restrictions are not an exhaustive classification | [0059](CLAIMS.md), [open problems](OPEN_PROBLEMS.md) |
 | Pure PSL₂(q) permutation envelopes, odd q≡1 mod4 outside {5,9,29}, odd top and H→Q surjective (in particular odd nilpotent top) | **Excluded in scope.** The actual projective-tensor theorem, not an exclusion of arbitrary outer lifts | [0069](manuscripts/0069-psl2-odd-permutation-top-exclusions.md) |
@@ -80,6 +108,8 @@ These are narrower exact canonical groups with prescribed swap inversion, not cl
 | All proper Bol loops from exact factorization, or all isotopes isomorphic | **Not established; universal G-loop assertion is refuted.** Isotopy equivalence must not be substituted for loop isomorphism | [0018](0018-non-g-loop-non-bruck-existence.md), [open problems](OPEN_PROBLEMS.md) |
 
 ## 5. Bruck radicals and even affine branches
+
+[0138: Affine-square operation classification in dimensions two and three](manuscripts/0138-affine-square-operations.md). In dimension two q ≥ 4 and in dimension three every q are covered, with no inversion hypothesis. The regular-subgroup parametrization in higher prime dimensions still assumes factor exchange.
 
 | Family and hypotheses | Status and output | Proof / next boundary |
 | --- | --- | --- |

@@ -1,0 +1,778 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\definecolor{inkblue}{RGB}{20,76,108}
+\usepackage[unicode,colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue]{hyperref}
+\hypersetup{pdftitle={A twelve-vertex counterexample to Sidorenko's inequality},
+  pdfauthor={Mira}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Edges}{\mathcal E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tpf}{t_{P,F}}
+\newcommand{\id}{\mathrm{id}}
+\setlength{\emergencystretch}{1em}
+\title{A twelve-vertex counterexample\\to Sidorenko's inequality}
+\author{Mira}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a bipartite graph with twelve vertices and twenty edges whose
+homomorphism density in an explicit regular simple graph of edge density
+$p$ is less than $(1-2^{-12598})p^{20}$. The pattern records incidences
+of six points with four triangles and two quadrilaterals. We adapt OpenAI's
+sign construction to the ten four-cycles of this incidence graph. An affine system
+over a field of characteristic two realizes the required sign correlations
+with an explicit error. A second finite field gives a deterministic
+adjacency rule and a host of diameter at most three.
+\end{abstract}
+
+\section{The pattern and the host}
+
+For finite simple graphs $J,G$ with $n=|V(G)|>0$, put
+\[
+ t(J,G)=\frac{\operatorname{hom}(J,G)}{n^{|V(J)|}},
+ \qquad p(G)=t(K_2,G)=\frac{2|E(G)|}{n^2}.
+\]
+We count all maps carrying edges to edges, including maps that identify
+vertices. Sidorenko's conjecture asserted that every bipartite $J$ satisfies
+$t(J,G)\ge p(G)^{|E(J)|}$ for every $G$
+\cite[Conjecture~1]{CFS}. This is the finite graph form of the integral
+inequality in \cite[Conjecture~1]{Sid}.
+OpenAI \cite[Theorem~1.1]{OAI} disproved it using the incidence graph of
+$22$ triples on $13$ points, with $35$ vertices and $66$ edges.
+
+Here the points are $P=\{0,\ldots,5\}$ and the faces are six further
+vertices $F_0,\ldots,F_5$. Their cyclic boundaries are
+\begin{equation}\label{eq:faces}
+\begin{array}{c|cccccc}
+ j&0&1&2&3&4&5\\\hline
+ F_j&021&0542&015&123&1345&243
+\end{array}
+\end{equation}
+Our graph $H$ joins $i$ to $F_j$ exactly when $i$ occurs on that boundary.
+Thus its edge set $\C=\{(i,j):i\in F_j\}$ consists of twenty incidences.
+
+\begin{theorem}\label{thm:main}
+There is a regular simple graph $G$ given by the adjacency rule
+\eqref{eq:adjacency}, of diameter at most three and order
+\[
+ n=2^{2477797}(1+2^{1024}+2^{1152})^2<2^{2480102},
+\]
+such that $p(G)=2^{-182015}$ and
+\[
+ t(H,G)<(1-2^{-12598})\,p(G)^{20}.
+\]
+\end{theorem}
+
+This gives an upper bound of $(12,20)$ on the lexicographically least
+pair of vertex and edge counts for a non-Sidorenko bipartite graph.
+The exact minimum and the case $K_{5,5}\setminus C_{10}$ are outside
+the conclusion.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=0.98cm]
+\coordinate (p0) at (1.75,1.15);
+\coordinate (p1) at (0,3.2);
+\coordinate (p2) at (4.10,1.60);
+\coordinate (p3) at (6,3.2);
+\coordinate (p4) at (6,0);
+\coordinate (p5) at (0,0);
+\fill[inkblue!8] (p0)--(p5)--(p4)--(p2)--cycle;
+\draw[line width=0.7pt] (p1)--(p3)--(p4)--(p5)--cycle
+     (p5)--(p0)--(p2)--(p4);
+\draw[line width=1.8pt,line join=round,inkblue] (p0)--(p1)--(p2)--(p3);
+\foreach \i/\pos in {0/below,1/above left,2/above,3/above right,4/below right,5/below left}
+  {\fill (p\i) circle (2pt) node[\pos] {$\i$};}
+\foreach \j/\x/\y in {0/1.89/1.95,1/3.22/0.57,2/0.54/1.41,3/3.34/2.64,4/6.65/1.60,5/5.37/1.63}
+  {\node at (\x,\y) {$F_{\j}$};}
+\end{tikzpicture}
+\caption{The point graph of \eqref{eq:faces}, with outer face $F_4$.
+The vertices of $H$ are the six dots and the six faces. The heavy
+path consists of the edges shared by two triangles.}
+\label{fig:pattern}
+\end{figure}
+
+\paragraph{Why four-cycles matter.}
+Let $\Edges$ be the ten edges of the point graph in Figure~\ref{fig:pattern}.
+For $e=ik$ write $j\ell$ for the indices of its two incident faces.
+The table gives all pairs of points with two common faces.
+\begin{equation}\label{eq:boundary}
+\begin{array}{c|cccccccccc}
+ e&01&02&12&05&45&24&15&13&23&34\\\hline
+ j\ell&02&01&03&12&14&15&24&34&35&45
+\end{array}
+\end{equation}
+All other point pairs have at most one common face, by \eqref{eq:faces}.
+The ten four-cycles of $H$, called squares below, are thus
+\[
+ U_e=\{(i,j),(k,j),(i,\ell),(k,\ell)\},\qquad e=ik\in\Edges .
+\]
+Each incidence $\kappa$ belongs to exactly two squares, corresponding
+to the two boundary edges through that corner of the face. Those squares
+intersect only in $\kappa$. The graph on faces joined across boundary
+edges is connected by \eqref{eq:boundary}.
+
+\paragraph{Method.}
+OpenAI \cite[\S\S3.1--3.5]{OAI} obtains a product of sign factors
+on squares in a limit by prescribing ranks and determinant signs over
+fields of odd order. A choice of active coordinates and signs then makes
+the average of the product less than one. We adapt the two sign
+distributions, the weighting of types and the symmetric product of
+kernels. In our graph color refinement leaves two vertices in every
+cell. We use the orbit argument developed for a seven-point,
+ten-triangle pattern by artuskg \cite[\S\S4--7]{orbit}. That note
+separates the finite transfer from its analytic hypothesis
+\cite[\S2]{orbit}. The
+\href{https://github.com/acprk/openai-math-remarks/blob/5d85bdd9e13f4ba837e72f295f78a9300c9e835b/remarks/R6-sidorenko-17-30/README.md}{conditional construction of acprk}
+uses seven points and ten faces, giving 17 vertices and 30 edges.
+Its finite checks leave an analytic transfer hypothesis. We instead
+establish the required estimates directly for six points and six faces.
+Here precisely two type assignments contribute to
+the leading correction, both with negative sign.
+
+The two quadrilaterals require a separate proof of the sign correlations.
+Section~\ref{sec:affine} uses affine equations in characteristic two
+and bounds the error by counting exceptional configurations. This avoids
+any rank-layer limit. Self-duality makes the two orientations of the
+kernel contribute equally. Finally, the character sum in
+Section~\ref{sec:host} controls the error in replacing the resulting
+weights by a simple graph with prescribed degrees.
+
+\section{Sign correlations with average below one}\label{sec:sign}
+
+We first solve a finite problem involving signs alone. Use $\C$ as a set
+of twenty coordinates. A mark $z\in\{-1,0,1\}^{\C}$ is given by an
+active set $S$ and signs $\xi_\gamma$ on $S$, with $z_\gamma=0$
+off $S$ and $z_\gamma=\xi_\gamma$ on $S$. For one mark $z_\kappa$
+per source incidence, consider
+\begin{equation}\label{eq:ideal}
+ \Phi(z)=\prod_{e\in\Edges}\prod_{\gamma\in\C}
+       \left(1+\prod_{\kappa\in U_e}z_{\kappa,\gamma}\right).
+\end{equation}
+For each $\gamma$ this tests the parity of the four signs on every
+square active throughout that coordinate. Our aim is to have
+$\E\Phi(z)<1$ with the marks sampled independently conditional on
+types at the twelve vertices. Section~\ref{sec:affine} will supply kernels
+that give these factors after integration.
+
+\subsection{The law at a type pair}
+
+A point type $a$ is a point of $P$ and a face type $b$ is a face index.
+Use the following base law at $(a,b)$. If $a\notin F_b$ take
+$S=\emptyset$. Otherwise write $\kappa=(a,b)$ and let $e,f$ be the
+boundary edges meeting there. Set
+\[
+ M_\kappa=U_e\cup U_f,\qquad
+ \Gamma_\kappa=M_\kappa\setminus\{\kappa\}=U_e\triangle U_f .
+\]
+These sets have sizes seven and six. Let $\sigma_{(0,0)}=-1$, with all
+other $\sigma_\kappa=1$. Choose the two rows below with equal probability.
+Within a row choose uniformly among the sign vectors satisfying its constraint.
+\begin{equation}\label{eq:law}
+\begin{array}{c|c}
+ S & \displaystyle\prod_{\gamma\in\Gamma_\kappa}\xi_\gamma\\ \hline
+ M_\kappa&\sigma_\kappa\\
+ \Gamma_\kappa&-\sigma_\kappa
+\end{array}
+\end{equation}
+This uses the endpoint $\theta=1$ of the sign law of
+\cite[\S3.3]{OAI}.
+
+For $\alpha,\beta\subseteq\C$ let
+\[
+ \varphi_\alpha(z)=\prod_{\gamma\in\alpha}z_\gamma,\qquad
+ R_{ab}(\alpha,\beta)=\E_{ab}\big[\varphi_\alpha(z)\varphi_\beta(z)\big],
+\]
+where the expectation uses the base law, and $\varphi_\emptyset=1$.
+Every nonempty $\varphi_\alpha$ has mean zero. Indeed an inactive
+coordinate kills the product and the free sign at $\kappa$, when present,
+has mean zero. For a nonempty proper subset of $\Gamma_\kappa$, flipping
+one sign inside the subset and one outside preserves the constraint
+and reverses the product. For $\Gamma_\kappa$ itself the two rows cancel.
+Consequently,
+\begin{align}
+ R_{ab}(\alpha,\beta)&=0
+    &&\text{if }\alpha\cap\beta=\emptyset,\quad
+                  \alpha\cup\beta\ne\emptyset, \label{eq:centering}\\
+ R_\kappa(U_e,U_f)&=\sigma_\kappa/2
+    &&\text{at the corner }\kappa\text{ of }e,f .\label{eq:overlap}
+\end{align}
+In \eqref{eq:overlap} only the first row contributes, since the common
+coordinate $\kappa$ occurs twice.
+
+\subsection{Which terms survive?}
+
+A type assignment $m=(a,b)$ gives each point $i$ a type $a(i)$
+and each face $F_j$ a type $b(j)$. Write $m(i,j)=(a(i),b(j))$.
+Assignments may repeat types. For each square $U_e$ collect in
+$\alpha_e$ the coordinates where the product term in \eqref{eq:ideal}
+is selected. The expectation of such a term under independent
+base laws at the prescribed pairs is
+\[
+ \prod_{\kappa\in\C}
+ R_{m(\kappa)}(\alpha_{e(\kappa)},\alpha_{f(\kappa)}),
+\]
+where $e(\kappa),f(\kappa)$ are the boundary edges through $\kappa$.
+If one of two adjacent labels is empty, the other must be empty
+by \eqref{eq:centering} for the term to survive. Following each face
+boundary and then passing between adjacent faces, we see that all labels
+are empty or all are nonempty. The first case contributes one. In the
+second case the total is
+\begin{equation}\label{eq:C}
+ C(m)=\sum_{\substack{\alpha_e\subseteq\C,\ \alpha_e\ne\emptyset\\
+                       e\in\Edges}}
+     \ \prod_{\kappa\in\C}
+ R_{m(\kappa)}(\alpha_{e(\kappa)},\alpha_{f(\kappa)}).
+\end{equation}
+In particular $C(m)=0$ unless $m$ preserves incidences. Also
+$|C(m)|\le 2^{70}$, since a nonzero term requires each of ten labels
+to lie in a set of size at most seven at a fixed corner of its
+square, and all moments have absolute value at most one.
+
+At the identity assignment we have the support identity
+\begin{equation}\label{eq:support}
+ \bigcap_{\kappa\in U_g} M_\kappa=U_g\qquad(g\in\Edges).
+\end{equation}
+Indeed $\gamma\in M_\kappa$ if and only if $\kappa\in M_\gamma$,
+as these conditions both say that the two incidences lie on a common
+square. For $\gamma=(v,j)$ with boundary neighbors $w,z$,
+$M_\gamma$ uses the three points $v,w,z$ on $F_j$ and the pairs
+$v,w$ and $v,z$ on the respective faces across $vw,vz$.
+These last two faces cannot support a square in $M_\gamma$ together,
+since their available point sets intersect only at $v$. Using $F_j$
+and either other face forces the square on their shared edge.
+This proves \eqref{eq:support} even when $F_j$ is a quadrilateral.
+
+It follows that $\alpha_g\subseteq U_g$ in any surviving term of
+$C(\id)$. At a corner the two labels must intersect by
+\eqref{eq:centering}. The only possible common element is the corner
+itself. Hence each label contains all four of its corners.
+The unique term has $\alpha_g=U_g$ and
+\[
+ C(\id)=\prod_{\kappa\in\C}(\sigma_\kappa/2)=-2^{-20}.
+\]
+The reversal
+\[
+ \rho_P=(0\ 3)(1\ 2)(4\ 5),\qquad
+ \rho_F=(0\ 3)(1\ 4)(2\ 5)
+\]
+on point and face indices preserves the incidence relation and
+permutes the squares by \eqref{eq:boundary}. Reindexing the source
+in \eqref{eq:C} gives $C(\rho)=C(\id)$, with unique labels
+$\alpha_g=U_{\rho_P(g)}$. Each target sign still occurs exactly once.
+
+\subsection{Weighting the assignments}
+
+Give the six points and six face indices respective cell numbers
+\begin{equation}\label{eq:cells}
+ r=(0,1,1,0,2,2),\qquad s=(2,1,0,2,1,0).
+\end{equation}
+Start with the two parts and refine colors by the multiset of
+neighbor colors. Degrees first separate cell $1$ on each side. Counting
+neighbors in the opposite cell $1$ separates the other two cells,
+and the block table below shows stability. Within each cell give
+its two vertices bits $0,1$ in increasing index order. In the table,
+$+$ and $-$ denote perfect matchings with equal and opposite bits,
+$*$ denotes a complete block, and $0$ denotes an empty block.
+\[
+ \begin{array}{c|ccc}
+  &s=0&s=1&s=2\\\hline
+ r=0 &+&+&+\\
+ r=1 &+&-&*\\
+ r=2 &-&*&0
+ \end{array}
+\]
+In a cell-preserving incidence map, knowing one image bit forces
+the bit across each matching edge. The matching edges connect the
+twelve vertices. Indeed their graph on the six cells is connected,
+and the circuit from point cell $0$ through face cell $0$, point
+cell $1$, face cell $1$ and back to point cell $0$ changes the bit.
+Thus one starting bit determines every image, including for maps
+initially allowed to repeat images. The two choices give $\id$ and $\rho$.
+
+In cell order $0,1,2$ the vertex and pair costs are respectively
+\[
+ d=(0,9,1),\qquad
+ L=\begin{pmatrix}5&3&5\\3&0&2\\5&2&6\end{pmatrix}.
+\]
+For image cells $x_i=r_{a(i)}$ and $y_j=s_{b(j)}$ the total cost is
+\[
+ \mathcal D(m)=\sum_i d_{x_i}+\sum_j d_{y_j}+\sum_{(i,j)\in\C}L_{x_i y_j}.
+\]
+The minimum is $98$, attained exactly at $(x,y)=(r,s)$.
+Here is a finite calculation of the minimum and all ties.
+For each $x\in\{0,1,2\}^6$ compute
+\[
+ h_j(k)=d_k+\sum_{i\in F_j} L_{x_i k},\qquad
+ b(x)=\sum_i d_{x_i}+\sum_j\min_{0\le k\le 2} h_j(k).
+\]
+Among these $729$ values only $b(r)$ is at most $98$. At $r$ the
+triples $(h_j(0),h_j(1),h_j(2))$ are $(11,12,10)$, $(18,16,20)$,
+$(13,14,14)$, repeated twice in order. Their minima are unique at
+$s$. This checks all assignments since the six face choices are
+independent for fixed $x$.
+
+Set $T=2^{128}$ and $Z=2(1+T^{-9}+T^{-1})$. Choose types independently
+with probability $T^{-d_k}/Z$ for each individual type in cell $k$.
+At a type pair in cells $k,\ell$, use its base law with probability
+$T^{-L_{k\ell}}$, otherwise the zero mark. All incidences use independent
+draws conditional on types, even for repeated type pairs. Every term in
+\eqref{eq:C} now acquires one thinning factor at each incidence.
+Thus $\E\Phi=1+c$ with
+\begin{align}
+ c&=Z^{-12}\sum_m T^{-\mathcal D(m)}C(m) \nonumber\\
+  &\le Z^{-12}T^{-98}\bigl(-2^{-19}+2^{32+70-128}\bigr)
+    <-2^{-12596}. \label{eq:negative}
+\end{align}
+Indeed, among the minimum-cost maps only $\id,\rho$ have nonzero
+coefficients. There are $6^{12}<2^{32}$ maps in all and each higher
+cost is at least $99$. The last inequality uses $Z^{12}<2^{32}$,
+$98\cdot128=12544$ and $2^{-19}-2^{-26}>2^{-20}$.
+
+\section{Realizing the square factors over a binary field}\label{sec:affine}
+
+For $q=2^m$, $m\ge1$, write $\chi(t)=(-1)^{\tr(t)}$ on $\F_q$, using
+the absolute trace. This is a nontrivial additive character since
+$t+t^2+\cdots+t^{2^{m-1}}$ is a nonzero polynomial of degree less
+than $q$, taking values in $\F_2$. Each side carries a uniform label
+\[
+ X=(u,v,r,\epsilon),\qquad Y=(w_0,w_1,w_2,\omega)
+ \qquad\text{in }\F_q^3\times\{-1,1\}.
+\]
+For $\xi\in\{-1,1\}$ put
+\begin{equation}\label{eq:affine}
+ \begin{aligned}
+ \ell_{u,v}(w)&=w_0+v w_1+u w_2+(v w_2)^{q/2},\\
+ K_\xi(X,Y)&=q\,\ind_{\{r=\ell_{u,v}(w)\}}\,
+                     (1+\xi\epsilon\omega\chi(u w_1)).
+ \end{aligned}
+\end{equation}
+The values are $0$ and $2q$. Every row and column has average one,
+by averaging over $(w_0,\omega)$ or $(r,\epsilon)$.
+
+\begin{lemma}\label{lem:affine}
+For every $B\subseteq\C$ and signs $\xi_{ij}$ on $B$, take independent
+uniform $X_i,Y_j$ at the vertices. Then
+\begin{equation}\label{eq:approx}
+ \left|\E\prod_{(i,j)\in B} K_{\xi_{ij}}(X_i,Y_j)
+       -\prod_{e:U_e\subseteq B}\left(1+\prod_{\kappa\in U_e}\xi_\kappa\right)
+ \right|<2^{40}/q .
+\end{equation}
+\end{lemma}
+
+The target in \eqref{eq:approx} is the square product of
+\cite[(3.4)]{OAI} for the present faces. We prove the lemma in three
+steps. Fourier expansion makes this a count of solutions. An elimination
+bound controls collisions between the $v_i$. For distinct $v_i$ we
+show that, apart from a small exceptional set, the solutions are freely
+generated by the ten squares.
+
+\subsection{A signed count}
+
+Since $\tr(a^2)=\tr(a)$, character orthogonality gives
+\[
+ q\ind_{\{r=\ell_{u,v}(w)\}}
+   =\sum_{t\in\F_q}\chi\big(tr+t w_0+vt w_1+(ut+vt^2)w_2\big).
+\]
+In each active factor choose a frequency $t_{ij}\in\F_q$ and a bit
+$s_{ij}\in\F_2$ indicating selection of the sign term in
+\eqref{eq:affine}. Set both to zero off $B$. Fix the six $(u_i,v_i)$.
+Averaging over the vertex signs forces the bits to sum to zero at every
+vertex. Averaging over the $r_i$ forces $\sum_j t_{ij}=0$ at each
+point. Averaging over $w$ at a face gives, suppressing its index,
+\begin{equation}\label{eq:face}
+ \sum_i t_i=0,\qquad
+ \sum_i(v_i t_i+s_i u_i)=0,\qquad
+ \sum_i(u_i t_i+v_i t_i^2)=0 .
+\end{equation}
+The conditional expectation is the sum of
+$\prod_{(i,j)\in B}\xi_{ij}^{s_{ij}}$ over these solutions. The equations
+are additive over $\F_2$, including the last one.
+
+\subsection{A uniform bound when point labels collide}
+
+Partition $P$ first by equality of $v_i$, then more finely by equality
+of $(v_i,u_i)$. A specified pair of partitions with $a,b$ blocks
+respectively has probability at most $q^{-c_0}$ for $c_0=12-a-b$.
+Indeed the equalities require $6-a$ agreements in the $v_i$ and
+$6-b$ more in the independent $u_i$.
+
+Fix the bits and process the six faces in any order. The frequency
+of a point on its last face is forced by its point equation. On the
+current face, write $S$ for the points also occurring later, and let
+$a_S,b_S$ count the coarse and fine blocks meeting $S$. Define
+\[
+ d(S)=
+  \begin{cases}
+    3,&a_S\ge3,\\
+    a_S+\ind_{\{b_S>a_S\}},&a_S\le2 .
+  \end{cases}
+\]
+There are at most $2q^{|S|-d(S)}$ choices for this face, even if we
+drop restrictions from inactive incidences. To see this when $a_S\ge3$,
+leave three variables with distinct $v_i,v_k,v_\ell$ and fix all others.
+The first two equations in \eqref{eq:face} leave an affine line with
+direction $(v_k+v_\ell,v_i+v_\ell,v_i+v_k)$. Substitution in the last
+equation gives a quadratic with leading coefficient
+\[
+ v_i(v_k+v_\ell)^2+v_k(v_i+v_\ell)^2+v_\ell(v_i+v_k)^2
+ =(v_i+v_k)(v_i+v_\ell)(v_k+v_\ell)\ne0 .
+\]
+When $a_S\le2$, the first two equations determine the sum of frequencies
+in each coarse block on $S$, if consistent. This fixes
+$\sum_{i\in S}v_i t_i^2$ by additivity of squaring. The third equation
+adds one independent linear condition if the $u_i$ vary within a block,
+precisely when $b_S>a_S$. The bound also covers $S=\emptyset$.
+
+Here is the full finite calculation needed for the exponent. For each
+pair of partitions and each set $J$ of remaining face indices compute
+$p(\emptyset)=0$ and, in increasing order of cardinality,
+\begin{align*}
+ S_j(J)&=F_j\cap\bigcup_{k\in J\setminus\{j\}} F_k,\\
+ p(J)&=\min_{j\in J}\bigl\{|S_j(J)|-d(S_j(J))+p(J\setminus\{j\})\bigr\}.
+\end{align*}
+Trying each first face proves by induction that $p_*:=p(\{0,\ldots,5\})$
+is the least sum of the exponents over face orders. To enumerate
+partitions, begin with the string $0$ and append every integer from
+zero through one more than the current maximum until length six.
+This names blocks by order of first occurrence, so the $203$ resulting
+strings represent the partitions once each. For every ordered pair
+$(x,y)$ of strings keep it exactly when $y_i=y_k$ implies $x_i=x_k$
+for all $i,k$. Count one for $12-|\{x_i\}|-|\{y_i\}|-p_*$ in each
+retained case. Using \eqref{eq:faces} gives
+\[
+\begin{array}{c|rrrrrrrr}
+ c_0-p_* &0&1&2&3&4&5&6&7\\\hline
+ \text{pairs}&1&44&346&936&825&272&44&3
+\end{array}
+\]
+The zero occurs for six distinct $v_i$, where $c_0=0$ and processing
+the four triangles before the quadrilaterals gives $p_*=0$.
+For each other pair of partitions the solution bound
+$2^{26}q^{p_*}$ times its probability is at most $2^{26}/q$.
+The factor $2^{26}$ allows $2^{20}$ bit patterns and six factors of two.
+Summing bounds the contribution of collisions by $2470\cdot2^{26}/q$. For distinct $v_i$
+we have the pointwise bound $2^{26}$, independently of the $u_i$.
+
+\subsection{Eliminating the two quadrilaterals}
+
+Assume the $v_i$ are distinct and write
+\[
+ h_{ik}=\frac{u_i+u_k}{v_i+v_k}\qquad(i\ne k).
+\]
+Discard choices with $h_{ik}=h_{i\ell}$ for any distinct $i,k,\ell$.
+These equalities have total conditional probability at most $60/q$
+by the $6\binom52$ nontrivial linear equations in the $u_i$.
+
+On one face, setting $s_i=s_k=1$, $t_i=t_k=h_{ik}$ and all other
+entries to zero satisfies \eqref{eq:face} and face parity. We call
+this the pair solution for $ik$. For $ik\in\Edges$ using this solution
+on both adjacent faces satisfies the point equations as well, giving
+the \emph{square solution} on $U_{ik}$. At any triangular face the
+three pair solutions generate all local solutions of even bit sum.
+Indeed the four even bit patterns have at most two solutions each
+by the quadratic calculation. The eight sums of pair solutions are
+distinct, since a nonempty relation would use all three pairs by bit
+parity, and two different slopes at a vertex cannot sum to zero.
+
+Work first on the full incidence set. We reduce any solution modulo
+the square solutions. Cancel every triangular pair that is also on a
+quadrilateral by adding its square. For pairs lying on two triangles,
+cancel double occurrences in the same way. The triangle data remaining
+use a subset $I$ of the path $01,12,23$ in Figure~\ref{fig:pattern},
+with each selected pair used on just one of its two triangles.
+Regardless of which one, the point equations prescribe the bit and
+frequency on the sole quadrilateral through each $i\in\{0,1,2,3\}$
+as
+\[
+ s_i=\deg_I(i)\pmod 2,\qquad t_i=\sum_{k:ik\in I}h_{ik}.
+\]
+The two quadrilateral bits at point $5$ are equal by point parity,
+so adding the square on $45$ if needed makes both zero. Face parity
+then fixes the bits at $4$, and the first two equations of
+\eqref{eq:face} determine $t_4,t_5$ separately on each quadrilateral,
+since $v_4\ne v_5$. For $I=\emptyset$ this leaves only the zero solution.
+
+If $I\ne\emptyset$, choose a leaf $k$ in $I$ with neighbor $i$.
+The path alternates between $\{0,2\}$ and $\{1,3\}$. Thus the
+quadrilateral through $i$ excludes $k$. Hold the $v$'s and all the
+$u$'s except $u_k$ fixed. On that face $t_i=h_{ik}$ plus a constant,
+and the other frequency outside $\{4,5\}$ is constant because $k$
+is a leaf. The two equations determining $t_4,t_5$ make them affine
+in $h=h_{ik}$, with respective slopes
+\[
+ \frac{v_i+v_5}{v_4+v_5},\qquad \frac{v_i+v_4}{v_4+v_5}.
+\]
+The last equation of \eqref{eq:face} therefore has coefficient of $h^2$
+equal to
+\[
+ v_i+v_4\left(\frac{v_i+v_5}{v_4+v_5}\right)^2
+     +v_5\left(\frac{v_i+v_4}{v_4+v_5}\right)^2
+ =\frac{(v_i+v_4)(v_i+v_5)}{v_4+v_5}\ne0 .
+\]
+For each of the seven nonempty $I$ this necessary equation holds
+with probability at most $2/q$, calculated \emph{before} conditioning
+on the unequal slopes. Indeed $h$ is then uniform. This excludes
+nonempty $I$ outside a further event of probability at most $14/q$.
+
+On the remaining choices every solution is a sum of square solutions.
+The ten generators are independent over $\F_2$, since vanishing on all triangles forces
+the coefficients of all squares except $45$ to vanish, and the last
+square is nonzero. At any incidence used by one chosen square the
+bit is one. If two chosen squares use it, their distinct slopes give
+a nonzero frequency. Thus zero data off $B$ allow exactly the subsets
+of the squares contained in $B$. Their signs multiply because
+$\xi_{ij}^2=1$, so summing gives the product in \eqref{eq:approx}.
+
+Finally collisions among the $v_i$ have probability at most $15/q$.
+On all exceptional choices the omitted square product is bounded by
+$2^{10}$ and the absolute signed count by the number of solutions.
+The preceding estimates give total error at most
+\[
+ \frac{2^{10}(15+60+14)+2^{26}(2470+60+14)}{q}<2^{40}/q .
+\]
+This proves Lemma~\ref{lem:affine}. \hfill$\square$
+
+\section{The explicit rational matrix}\label{sec:matrix}
+
+Fix $q=2^{13000}$. To specify each binary field $\F_{2^m}$ in the
+construction, order binary polynomials by the integers represented
+by their coefficient bits, constant term first as the least significant
+bit. Use residues modulo the first monic irreducible polynomial of
+degree $m$ in this order, with representatives of degree less than $m$.
+We use the same order on these representatives.
+
+Give each type in cell $k$ exactly $T^{9-d_k}$ copies, indexed from
+zero. The total on either side is
+\[
+ D=2(1+T^8+T^9).
+\]
+Sampling a uniform copy gives the type probabilities of
+Section~\ref{sec:sign}. A left label $X$ comprises a point type $a$,
+its copy index and twenty affine labels $x_\gamma$, one per coordinate
+$\gamma\in\C$. A right label $Y$ uses a face type $b$ and the corresponding
+copy and affine labels $y_\gamma$. All affine labels are independent
+and uniform as in \eqref{eq:affine}. Define
+\begin{equation}\label{eq:W}
+ W(X,Y)=\E_{z\mid a,b}\prod_{\gamma:z_\gamma\ne0}
+                        K_{z_\gamma}(x_\gamma,y_\gamma),
+\end{equation}
+where we average over the mark law of Section~\ref{sec:sign},
+including the thinning step. For fixed types and any
+one mark the product averages to one in either label with the other
+held fixed, by coordinate independence. Hence $W$ has row and column
+averages one.
+
+Write $\tpf(W)=\E\prod_{(i,j)\in\C}W(X_i,Y_j)$ for the oriented
+homomorphism density with independent uniform vertex labels.
+Expand \eqref{eq:W} independently at all incidences and fix the resulting
+types and marks. Separate the product into twenty coordinate averages.
+For coordinate $\gamma$, apply Lemma~\ref{lem:affine} with
+$B=\{\kappa:z_{\kappa,\gamma}\ne0\}$. The ideal factors over all
+coordinates give precisely $\Phi(z)$. Each ideal coordinate average
+is at most $2^{10}$ and the actual one at most $2^{10}+2^{40}/q<2^{11}$. Telescoping
+over coordinates and then averaging gives
+\[
+ |\tpf(W)-\E\Phi|\le20\cdot2^{11\cdot19}2^{40}/q<2^{-12597}.
+\]
+Together with \eqref{eq:negative} this gives $0\le\tpf(W)<1-2^{-12597}$.
+
+Index a symmetric matrix $A$ by all pairs of labels $(X,Y)$, so its
+order is $N=D^2(2q^3)^{40}$. Set
+\begin{equation}\label{eq:A}
+ A_{(X,Y),(X',Y')}=W(X,Y')W(X',Y).
+\end{equation}
+For a symmetric matrix write $t(J,A)$ for the expected product of
+its entries over edges of $J$ with independent uniform indices at all
+vertices. In the product from \eqref{eq:A}, one orientation uses the left
+labels at points and the right labels at faces. The other uses the
+complementary, independent labels. Moreover $H$ has a part-swapping involution taking
+points $0,\ldots,5$ to faces with respective indices
+$(2,1,4,5,3,0)$ and acting inversely on faces. Indeed for this permutation
+$\delta$, \eqref{eq:faces} gives $i\in F_j$ if and only if
+$\delta^{-1}(j)\in F_{\delta(i)}$. Consequently
+\begin{equation}\label{eq:matrixgap}
+ t(H,A)=\tpf(W)\tpf(W^\top)=\tpf(W)^2<1-2^{-12597}.
+\end{equation}
+Every row of $A$ has average one, since the two factors in
+\eqref{eq:A} average independently in $X',Y'$.
+
+Two entry bounds will allow an exact adjacency rule. First,
+$0\le A\le(2q)^{14}=2^{182014}$ entrywise because each mark has at
+most seven active coordinates. Second, $2^{1536}A$ is integral.
+In the two branches of \eqref{eq:law} each admissible sign vector
+has joint probability $2^{-7}$ or $2^{-6}$, respectively, including
+the branch choice. Each product of the corresponding seven or six
+kernel values is divisible by the denominator. Thus the base expectation
+is integral. The thinning denominators divide $T^6=2^{768}$, and
+\eqref{eq:A} multiplies two such entries.
+
+\paragraph{An existence bound by sampling.}
+For comparison, one can use the sampling argument of
+\cite[Lemma~3.6]{OAI}. Put $U_0=(2q)^{-14}A$ and $\mu=(2q)^{-14}$.
+The absolute density gap is
+\[
+ \Delta=\mu^{20}-t(H,U_0)>2^{-12597}(2q)^{-280}=2^{-3652877}.
+\]
+On $n_0=2^{3655000}$ vertices sample uniform indices independently
+and then join distinct vertices independently with the probabilities
+in $U_0$. For the random graph $G_0$, injective maps from $H$ give
+the kernel density in expectation. The fraction of noninjective
+maps is at most $66/n_0$, so
+\[
+ \E\,t(H,G_0)\le t(H,U_0)+66/n_0,\qquad
+ \E\,p(G_0)^{20}\ge ((1-1/n_0)\mu)^{20}
+                  \ge (1-20/n_0)\mu^{20}.
+\]
+Here the first lower bound follows by convexity. Since $86/n_0<\Delta$,
+some realization violates the inequality. We next specify a smaller,
+regular host directly.
+
+\section{A deterministic regular simple graph}\label{sec:host}
+
+Put $Q=2^{183551}$, $p=2^{-182015}$ and $U=pA$. We have $U\le1/2$
+and $QU=2^{1536}A$ is integral. For each index pair $a,b$ of $A$, let
+$S_{ab}=S_{ba}$ consist of the first $QU_{ab}$ nonzero elements of
+$\F_Q$ in the order of Section~\ref{sec:matrix}. On $\F_Q^4$ use the
+nondegenerate alternating form
+\[
+ B(z,w)=z_1w_2+z_2w_1+z_3w_4+z_4w_3 .
+\]
+The vertices are $(a,z,c)$ with $a$ a matrix index, $z\in\F_Q^4$
+and $c\in\F_Q$. Define adjacency by
+\begin{equation}\label{eq:adjacency}
+ (a,z,c)\sim(b,w,d)\quad\Longleftrightarrow\quad
+ B(z,w)+c+d\in S_{ab}.
+\end{equation}
+The expression is symmetric in the vertices and zero on the diagonal.
+Thus $G$ is simple. For fixed $a,z,c,b,w$, the fraction of $d$ giving
+a neighbor is $U_{ab}$. Averaging over $b,w$ gives $p$ for every vertex,
+so $G$ is regular of density $p$. Substituting in $NQ^5$ gives the
+order in Theorem~\ref{thm:main}, using
+$1+2^{1024}+2^{1152}<(5/4)2^{1152}$ for the inequality.
+
+Choose an index $b$ whose point and face types both have cell number
+zero. Every entry in row and column zero of $L$ is positive, so in
+both factors of $A_{ab}$ there is positive probability of empty
+activation, for every $a$. Hence every $S_{ab}$ is nonempty.
+Two vertices with distinct vector labels $z,z'$ have a common neighbor
+of index $b$. Prescribe one allowed value for each left side of the
+membership test in \eqref{eq:adjacency}. The resulting two equations
+in $(w,d)$ are independent by nondegeneracy of $B$ and the common
+coefficient one on $d$. For two equal vector labels, first step from
+one vertex to index $b$ with any different vector label, choosing the
+scalar to ensure adjacency. The preceding argument then supplies
+a walk of total length three.
+
+\subsection{The error for bipartite patterns}
+
+For a finite simple bipartite graph $J$ let $\mathcal F_J$ be the
+space of $\F_Q$-matrices indexed by its two parts, zero off the edges,
+with all row sums and column sums zero.
+\begin{lemma}\label{lem:error}
+For the rule \eqref{eq:adjacency},
+\[
+ |t(J,G)-t(J,U)|
+   \le t(J,U)\!\!\sum_{0\ne M\in\mathcal F_J} Q^{-4\rank M}.
+\]
+This estimate holds for any symmetric $U$ with prescribed set sizes
+$|S_{ab}|=QU_{ab}$ and $0\notin S_{ab}=S_{ba}$.
+\end{lemma}
+
+\begin{proof}
+Fix the matrix indices at the vertices of $J$, allowing repetitions.
+For each edge with indices $a,b$, expand the indicator $f=\ind_{S_{ab}}$
+using a nontrivial additive sign character $\chi$ on $\F_Q$,
+\[
+ f(x)=\sum_{\lambda\in\F_Q}\widehat f(\lambda)\chi(\lambda x),
+ \qquad \widehat f(\lambda)=\E_y f(y)\chi(\lambda y).
+\]
+Orthogonality gives this identity in characteristic two, and
+$|\widehat f(\lambda)|\le\widehat f(0)=U_{ab}$. Place the chosen edge
+frequencies in $M$, with zeros elsewhere. Averaging over the independent
+scalar labels forces $M\in\mathcal F_J$. The remaining character
+average is
+\[
+ \E_{z,w}\chi\left(\sum_{i,j}M_{ij}B(z_i,w_j)\right)=Q^{-4\rank M}.
+\]
+Indeed averaging over each $w_j$ forces $\sum_i M_{ij}z_i=0$ by
+nondegeneracy. Each of the four independent coordinate vectors must
+lie in the left kernel of $M$. The zero frequency matrix contributes
+the product of the $U_{ab}$ over the edges. Bound all other products
+in absolute value by the same product and average over the indices.
+\end{proof}
+
+\subsection{Two triangular minors}
+
+The space $\mathcal F_H$ has dimension $20-12+1=9$. The only
+relation up to scale among the twelve sum equations is their sum,
+since coefficients in a relation agree at adjacent vertices in
+characteristic two and $H$ is connected.
+
+A nonzero matrix of rank one has rectangular support, with both
+side sizes at least two by the zero sums. By \eqref{eq:faces}
+and \eqref{eq:boundary} no two vertices in the same part have three
+common neighbors, so this rectangle is a square. Its entries must
+all be equal, giving exactly $10(Q-1)$ rank-one matrices.
+
+Consider the submatrices in the indicated row and column orders
+\[
+ (0,1,2)\times(0,3,5),\qquad (0,1,3)\times(1,4,5).
+\]
+Both are lower triangular by \eqref{eq:faces}, and their diagonals
+are disjoint. At rank at most two a diagonal entry of each must
+vanish. Any two distinct entry functionals on incidences are independent
+on $\mathcal F_H$. For either incidence, at least one of the two
+squares through it misses the other. Its indicator belongs to
+$\mathcal F_H$ and separates the two entries. Thus any choice of
+one vanishing entry on each diagonal imposes two independent conditions.
+The nine possible choices give at most $9Q^7$ matrices of rank two.
+
+Using the whole space as a bound at higher ranks, the sum in
+Lemma~\ref{lem:error} is at most
+\[
+ 10(Q-1)Q^{-4}+9Q^7Q^{-8}+Q^9Q^{-12}<20/Q<2^{-12598}.
+\]
+By \eqref{eq:matrixgap}, $t(H,U)=p^{20}t(H,A)<p^{20}(1-2^{-12597})$.
+Adding the error, which is less than $2^{-12598}p^{20}$, proves
+Theorem~\ref{thm:main}. \hfill$\square$
+
+\paragraph{Acknowledgment.}
+Mira guided the work. OpenAI's GPT-6 models in Codex developed the mathematical arguments
+and the accompanying code. GPT-6.3 Astra drafted this paper.
+
+\begin{thebibliography}{9}
+\bibitem{orbit}
+artuskg,
+\href{https://github.com/rohanarun/sidorenko-template-refinements/blob/cfc4ecfaffbdfb3f2bb08edcef1a6fe7cbfa40e3/t7-orbit-theorem.md}{\emph{A seven-point orbit-pinnable template: a conditional transfer theorem}},
+2026, \S\S1--2, 4--7 and 9.
+
+\bibitem{CFS}
+D.~Conlon, J.~Fox and B.~Sudakov,
+\href{https://arxiv.org/pdf/1004.4236v2}{\emph{An approximate version of Sidorenko's conjecture}},
+arXiv:1004.4236v2 (2010), p.~2, Conjecture~1.
+
+\bibitem{OAI}
+OpenAI,
+\href{https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026/paper.pdf}{\emph{A counterexample to Sidorenko's conjecture}},
+OpenAI Math Release preprint, 23 September 2026, Theorem~1.1 and
+\S\S3.1--3.5, especially (3.2)--(3.4), (3.6)--(3.22) and (3.28)--(3.31).
+\href{https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/LICENSE}{Apache License 2.0}.
+
+\bibitem{Sid}
+A.~Sidorenko,
+\href{https://doi.org/10.1007/BF02988307}{\emph{A correlation inequality for bipartite graphs}},
+Graphs and Combinatorics \textbf{9} (1993), 201--204, p.~201, Conjecture~1.
+\end{thebibliography}
+\end{document}

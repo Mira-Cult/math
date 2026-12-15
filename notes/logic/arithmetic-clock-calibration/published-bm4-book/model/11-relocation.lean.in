@@ -1,0 +1,1964 @@
+/-! Reusable PC-contiguity, variable-length expansion, relocation, and
+source-footprint lemmas for the six closed-Book materialization passes. -/
+
+namespace Z2LexicalClosedBookRelocate
+
+def offset {α : Type _} (span : α → Nat) (rs : List α) (i : Nat) : Nat :=
+  ((rs.take i).map span).sum
+
+@[simp] theorem offset_zero {α : Type _} (span : α → Nat) (rs : List α) :
+    offset span rs 0 = 0 := rfl
+
+theorem offset_length {α : Type _} (span : α → Nat) (rs : List α) :
+    offset span rs rs.length = (rs.map span).sum := by
+  simp [offset]
+
+theorem sum_append (xs ys : List Nat) : (xs ++ ys).sum = xs.sum + ys.sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp [ih, Nat.add_assoc]
+
+theorem offset_succ {α : Type _} (span : α → Nat) (rs : List α) (i : Nat) (hi : i < rs.length) :
+    offset span rs (i + 1) = offset span rs i + span rs[i] := by
+  unfold offset
+  rw [List.take_add_one, List.getElem?_eq_getElem hi, Option.toList_some,
+      List.map_append, List.map_singleton, sum_append]
+  simp
+
+theorem offset_mono {α : Type _} (span : α → Nat) (rs : List α) {i j : Nat}
+    (hij : i ≤ j) : offset span rs i ≤ offset span rs j := by
+  induction j with
+  | zero =>
+    have : i = 0 := by omega
+    subst this; exact Nat.le_refl _
+  | succ j ih =>
+    by_cases h : i ≤ j
+    · by_cases hj : j < rs.length
+      · rw [offset_succ span rs j hj]
+        exact Nat.le_trans (ih h) (Nat.le_add_right _ _)
+      · have heq : rs.take (j + 1) = rs.take j := by
+          rw [List.take_of_length_le (by omega), List.take_of_length_le (by omega)]
+        simpa [offset, heq] using ih h
+    · have : i = j + 1 := by omega
+      subst this; exact Nat.le_refl _
+
+theorem offset_add_span_le {α : Type _} (span : α → Nat) (rs : List α) {i j : Nat}
+    (hi : i < rs.length) (hij : i < j) :
+    offset span rs i + span rs[i] ≤ offset span rs j := by
+  rw [← offset_succ span rs i hi]
+  exact offset_mono span rs hij
+
+theorem offset_lt_of_lt {α : Type _} (span : α → Nat) (rs : List α)
+    (hpos : ∀ r ∈ rs, 1 ≤ span r) {i j : Nat}
+    (hi : i < rs.length) (hij : i < j) :
+    offset span rs i < offset span rs j := by
+  have h1 : 1 ≤ span rs[i] := hpos rs[i] (List.getElem_mem hi)
+  have h2 := offset_add_span_le span rs hi hij
+  omega
+
+                                                                   
+                                                                                 
+                         
+                                                                                    
+                                                                      
+                                   
+                          
+
+                                                                   
+                                                                        
+                                                       
+                                               
+                                               
+                       
+            
+
+theorem getPC_lt_length {α : Type _} (getPC : α → Nat) (rs : List α)
+    (hpcs : rs.map getPC = List.range rs.length) {r : α} (hr : r ∈ rs) :
+    getPC r < rs.length :=
+  (mem_eq_getElem getPC rs hpcs hr).1
+
+/-- Generic association-list builder matching `starts` / `positions` across all passes. -/
+def genPositions {α β : Type _} (getPC : α → Nat) (span : β → Nat) (base : Nat) :
+    List (α × β) → List (Nat × Nat)
+  | [] => []
+  | (r, p) :: rs => (getPC r, base) :: genPositions getPC span (base + span p) rs
+
+private theorem find?_genPositions_aux {α β : Type _} (getPC : α → Nat) (span : β → Nat)
+    (f : α → β) :
+    ∀ (rs : List α) (start base i : Nat),
+      rs.map getPC = List.range' start rs.length →
+      i < rs.length →
+      (genPositions getPC span base (rs.map fun r => (r, f r))).find? (fun e => e.1 == start + i) =
+        some (start + i, base + offset (fun r => span (f r)) rs i) := by
+  intro rs
+  induction rs with
+  | nil => intro start base i _ hi; cases hi
+  | cons r rs ih =>
+    intro start base i hpcs hi
+    simp only [List.map_cons, List.length_cons, List.range'_succ] at hpcs
+    have hr : getPC r = start := List.cons.inj hpcs |>.1
+    have hrs : rs.map getPC = List.range' (start + 1) rs.length := List.cons.inj hpcs |>.2
+    cases i with
+    | zero =>
+      simp [genPositions, hr, offset]
+    | succ i =>
+      have hne : (getPC r == start + (i + 1)) = false := by
+        rw [hr]; simp
+      simp only [List.map_cons, genPositions, List.find?_cons, hne]
+      have hstep := ih (start + 1) (base + span (f r)) i hrs (by simp at hi; omega)
+      have hidx : start + 1 + i = start + (i + 1) := by omega
+      rw [hidx] at hstep
+      rw [hstep]
+      congr 2
+      simp only [offset, List.take_succ_cons, List.map_cons, List.sum_cons]
+      omega
+
+theorem relocate_genPositions {α β : Type _} (getPC : α → Nat) (span : β → Nat)
+    (f : α → β) (rs : List α) (base i : Nat)
+    (hpcs : rs.map getPC = List.range rs.length) (hi : i < rs.length) :
+    Z2LexicalClosedBookEmitLogical.relocate
+      (genPositions getPC span base (rs.map fun r => (r, f r))) i =
+      some (base + offset (fun r => span (f r)) rs i) := by
+  unfold Z2LexicalClosedBookEmitLogical.relocate
+  have hpcs' : rs.map getPC = List.range' 0 rs.length := by
+    simpa [List.range_eq_range'] using hpcs
+  have h := find?_genPositions_aux getPC span f rs 0 base i hpcs' hi
+  simp only [Nat.zero_add] at h
+  simp [h]
+
+/-- `EmitComp.relocate` equals `offset EmitComp.span` on contiguous-PC CoreRow lists. -/
+private theorem foldl_relocate_aux (span : Z2LexicalClosedBookEmitCore.Row → Nat) :
+    ∀ (rs : List Z2LexicalClosedBookEmitCore.Row) (start acc i : Nat),
+      rs.map Z2LexicalClosedBookEmitCore.Row.pc = List.range' start rs.length →
+      start ≤ i →
+      rs.foldl (fun n r => if r.pc < i then n + span r else n) acc =
+        acc + offset span rs (i - start) := by
+  intro rs
+  induction rs with
+  | nil =>
+    intro start acc i _ _
+    simp [offset]
+  | cons r rs ih =>
+    intro start acc i hpcs hle
+    simp only [List.map_cons, List.length_cons, List.range'_succ] at hpcs
+    have hr : r.pc = start := (List.cons.inj hpcs).1
+    have hrs : rs.map Z2LexicalClosedBookEmitCore.Row.pc = List.range' (start + 1) rs.length :=
+      (List.cons.inj hpcs).2
+    by_cases hlt : start < i
+    · simp only [List.foldl_cons, hr, hlt, ↓reduceIte]
+      rw [ih (start + 1) (acc + span r) i hrs (by omega)]
+      have hsub : i - start = (i - (start + 1)) + 1 := by omega
+      rw [hsub]
+      simp only [offset, List.take_succ_cons, List.map_cons, List.sum_cons]
+      omega
+    · have heq : i = start := by omega
+      subst heq
+      have hzero : ∀ (xs : List Z2LexicalClosedBookEmitCore.Row) (st a : Nat),
+          xs.map Z2LexicalClosedBookEmitCore.Row.pc = List.range' st xs.length →
+          i ≤ st →
+          xs.foldl (fun n q => if q.pc < i then n + span q else n) a = a := by
+        intro xs
+        induction xs with
+        | nil => intro _ a _ _; rfl
+        | cons q qs ihq =>
+          intro st a hq hle'
+          simp only [List.map_cons, List.length_cons, List.range'_succ] at hq
+          have hqpc : q.pc = st := (List.cons.inj hq).1
+          have hnot : ¬ (q.pc < i) := by omega
+          simp only [List.foldl_cons, hnot, ↓reduceIte]
+          exact ihq (st + 1) a (List.cons.inj hq).2 (by omega)
+      have hnot : ¬ (r.pc < i) := by omega
+      simp only [List.foldl_cons, hnot, ↓reduceIte, Nat.sub_self, offset_zero, Nat.add_zero]
+      exact hzero rs (i + 1) acc hrs (by omega)
+
+theorem comp_relocate_eq_offset (rs : List Z2LexicalClosedBookEmitCore.Row) (i : Nat)
+    (hpcs : rs.map Z2LexicalClosedBookEmitCore.Row.pc = List.range rs.length) :
+    Z2LexicalClosedBookEmitComp.relocate rs i =
+      offset Z2LexicalClosedBookEmitComp.span rs i := by
+  unfold Z2LexicalClosedBookEmitComp.relocate
+  have hpcs' : rs.map Z2LexicalClosedBookEmitCore.Row.pc = List.range' 0 rs.length := by
+    simpa [List.range_eq_range'] using hpcs
+  have h := foldl_relocate_aux Z2LexicalClosedBookEmitComp.span rs 0 0 i hpcs' (Nat.zero_le _)
+  simpa using h
+
+/-- List expansion lemmas for `flatMap` and `mapM` + `flatten`. -/
+theorem mapM_some_of_forall {α β : Type _} (f : α → Option β) (xs : List α)
+    (h : ∀ x ∈ xs, ∃ y, f x = some y) :
+    ∃ ys, xs.mapM f = some ys ∧ ∃ (hlen : ys.length = xs.length),
+      ∀ (i : Nat) (hi : i < xs.length), f xs[i] = some (ys[i]'(hlen ▸ hi)) := by
+  induction xs with
+  | nil =>
+    exact ⟨[], rfl, rfl, fun i hi => by cases hi⟩
+  | cons x xs ih =>
+    obtain ⟨y, hy⟩ := h x List.mem_cons_self
+    obtain ⟨ys, hys, hlen, hget⟩ := ih (fun a ha => h a (List.mem_cons_of_mem _ ha))
+    refine ⟨y :: ys, ?_, by simp [hlen], ?_⟩
+    · rw [List.mapM_cons, hy, hys]; rfl
+    · intro i hi
+      cases i with
+      | zero => exact hy
+      | succ i => exact hget i (by simp at hi; omega)
+
+private theorem flatten_map_pcs_aux {α β : Type _} (getPC' : β → Nat) (span : α → Nat) :
+    ∀ (xs : List α) (yss : List (List β)) (base : Nat) (hlen : yss.length = xs.length),
+      (∀ (i : Nat) (hi : i < xs.length),
+        (yss[i]'(hlen ▸ hi)).length = span xs[i] ∧
+        (yss[i]'(hlen ▸ hi)).map getPC' = List.range' (base + offset span xs i) (span xs[i])) →
+      yss.flatten.length = (xs.map span).sum ∧
+      yss.flatten.map getPC' = List.range' base (xs.map span).sum := by
+  intro xs
+  induction xs with
+  | nil =>
+    intro yss base hlen _
+    cases yss with
+    | nil => simp
+    | cons _ _ => simp at hlen
+  | cons x xs ih =>
+    intro yss base hlen hspec
+    cases yss with
+    | nil => simp at hlen
+    | cons ys yss =>
+      have h0 := hspec 0 (by simp)
+      simp only [List.getElem_cons_zero, offset_zero, Nat.add_zero] at h0
+      have hrest := ih yss (base + span x) (by simp at hlen; exact hlen) (fun i hi => by
+        have h' := hspec (i + 1) (by simp; omega)
+        simp only [List.getElem_cons_succ] at h'
+        have hoff : base + offset span (x :: xs) (i + 1) = (base + span x) + offset span xs i := by
+          simp only [offset, List.take_succ_cons, List.map_cons, List.sum_cons]
+          omega
+        rw [hoff] at h'
+        exact h')
+      constructor
+      · simp [h0.1, hrest.1]
+      · simp only [List.flatten_cons, List.map_append, h0.2, hrest.2, List.map_cons, List.sum_cons]
+        have ha := @List.range'_append base (span x) (xs.map span).sum 1
+        simp only [Nat.one_mul] at ha
+        exact ha
+
+theorem flatten_pcs {α β : Type _} (getPC' : β → Nat) (span : α → Nat)
+    (xs : List α) (yss : List (List β))
+    (hlen : yss.length = xs.length)
+    (hspec : ∀ (i : Nat) (hi : i < xs.length),
+      (yss[i]'(hlen ▸ hi)).length = span xs[i] ∧
+      (yss[i]'(hlen ▸ hi)).map getPC' = List.range' (offset span xs i) (span xs[i])) :
+    yss.flatten.length = (xs.map span).sum ∧
+    yss.flatten.map getPC' = List.range yss.flatten.length := by
+  have h := flatten_map_pcs_aux getPC' span xs yss 0 hlen (by simpa using hspec)
+  exact ⟨h.1, by rw [h.2, h.1, List.range_eq_range']⟩
+
+private theorem flatten_getElem_aux {α β : Type _} (span : α → Nat) :
+    ∀ (xs : List α) (yss : List (List β)) (hlen : yss.length = xs.length),
+      (∀ (i : Nat) (hi : i < xs.length), (yss[i]'(hlen ▸ hi)).length = span xs[i]) →
+      ∀ (i : Nat) (hi : i < xs.length) (j : Nat), j < span xs[i] →
+        yss.flatten[offset span xs i + j]? = (yss[i]'(hlen ▸ hi))[j]? := by
+  intro xs
+  induction xs with
+  | nil => intro yss _ _ i hi _ _; cases hi
+  | cons x xs ih =>
+    intro yss hlen hspan i hi j hj
+    cases yss with
+    | nil => simp at hlen
+    | cons ys yss =>
+      have h0 : ys.length = span x := hspan 0 (by simp)
+      cases i with
+      | zero =>
+        simp only [offset_zero, Nat.zero_add, List.flatten_cons, List.getElem_cons_zero]
+        rw [List.getElem?_append_left (by simp at hj; omega)]
+      | succ i =>
+        have hoff : offset span (x :: xs) (i + 1) = span x + offset span xs i := by
+          simp only [offset, List.take_succ_cons, List.map_cons, List.sum_cons]
+        simp only [hoff, List.flatten_cons, List.getElem_cons_succ]
+        rw [Nat.add_assoc, List.getElem?_append_right (by omega), h0, Nat.add_sub_cancel_left]
+        exact ih yss (by simp at hlen; exact hlen)
+          (fun k hk => hspan (k + 1) (by simp; omega)) i (by simp at hi; omega) j hj
+
+theorem flatten_getElem? {α β : Type _} (span : α → Nat)
+    (xs : List α) (yss : List (List β))
+    (hlen : yss.length = xs.length)
+    (hspan : ∀ (i : Nat) (hi : i < xs.length), (yss[i]'(hlen ▸ hi)).length = span xs[i])
+    (i : Nat) (hi : i < xs.length) (j : Nat) (hj : j < span xs[i]) :
+    yss.flatten[offset span xs i + j]? = (yss[i]'(hlen ▸ hi))[j]? :=
+  flatten_getElem_aux span xs yss hlen hspan i hi j hj
+
+theorem flatten_getElem?_zero {α β : Type _} (span : α → Nat)
+    (xs : List α) (yss : List (List β))
+    (hlen : yss.length = xs.length)
+    (hspan : ∀ (i : Nat) (hi : i < xs.length), (yss[i]'(hlen ▸ hi)).length = span xs[i])
+    (i : Nat) (hi : i < xs.length) (hpos : 0 < span xs[i]) :
+    yss.flatten[offset span xs i]? = (yss[i]'(hlen ▸ hi))[0]? := by
+  simpa using flatten_getElem? span xs yss hlen hspan i hi 0 hpos
+
+theorem mem_flatten_iff_getElem {β : Type _} (yss : List (List β)) (y : β) :
+    y ∈ yss.flatten ↔ ∃ (i : Nat) (hi : i < yss.length), y ∈ yss[i] := by
+  rw [List.mem_flatten]
+  constructor
+  · rintro ⟨ys, hys, hy⟩
+    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hys
+    exact ⟨i, hi, hy⟩
+  · rintro ⟨i, hi, hy⟩
+    exact ⟨yss[i], List.getElem_mem hi, hy⟩
+
+/-- HashSet foldl insertion characterization for `footprint`. -/
+theorem foldl_insert_contains {α : Type _} (f : α → List Nat) (rs : List α)
+    (s : Std.HashSet (List Nat)) (path : List Nat) :
+    (rs.foldl (fun acc r => acc.insert (f r)) s).contains path = true ↔
+      s.contains path = true ∨ ∃ r ∈ rs, f r = path := by
+  induction rs generalizing s with
+  | nil => simp
+  | cons r rs ih =>
+    rw [List.foldl_cons, ih]
+    rw [Std.HashSet.contains_insert]
+    simp only [Bool.or_eq_true, beq_iff_eq, List.mem_cons]
+    constructor
+    · rintro ((rfl | hs) | ⟨q, hq, rfl⟩)
+      · exact Or.inr ⟨r, Or.inl rfl, rfl⟩
+      · exact Or.inl hs
+      · exact Or.inr ⟨q, Or.inr hq, rfl⟩
+    · rintro (hs | ⟨q, rfl | hq, rfl⟩)
+      · exact Or.inl (Or.inr hs)
+      · exact Or.inl (Or.inl rfl)
+      · exact Or.inr ⟨q, hq, rfl⟩
+
+theorem footprint_of_covers (w : Z2LexicalClosedBookCoveragePA.Wire) (d : Z2Source.Depth)
+    (pre : List Nat) (seen : Std.HashSet (List Nat))
+    (h : ∀ trail d' sub,
+      Z2LexicalClosedBookCoverage.atSource w d trail = some (d', sub) →
+      seen.contains (pre ++ trail) = true) :
+    Z2LexicalClosedBookCoveragePA.footprint w pre seen = true := by
+  induction w generalizing d pre with
+  | ax l =>
+    simpa [Z2LexicalClosedBookCoveragePA.footprint] using
+      h [] d (.ax l) rfl
+  | mp x f ihx ihf =>
+    simp only [Z2LexicalClosedBookCoveragePA.footprint, Bool.and_eq_true]
+    refine ⟨⟨?_, ?_⟩, ?_⟩
+    · simpa using h [] d (.mp x f) rfl
+    · exact ihx d (pre ++ [0]) fun trail d' sub hat => by
+        simpa [List.append_assoc] using h (0 :: trail) d' sub hat
+    · exact ihf d (pre ++ [1]) fun trail d' sub hat => by
+        simpa [List.append_assoc] using h (1 :: trail) d' sub hat
+  | gen s c ih =>
+    simp only [Z2LexicalClosedBookCoveragePA.footprint, Bool.and_eq_true]
+    refine ⟨?_, ?_⟩
+    · simpa using h [] d (.gen s c) rfl
+    · exact ih (d.enter s) (pre ++ [0]) fun trail d' sub hat => by
+        simpa [List.append_assoc] using h (0 :: trail) d' sub hat
+
+end Z2LexicalClosedBookRelocate
+
+
+
+/-! Structural invariants of the core emitter `Z2LexicalClosedBookEmitCore`:
+PC contiguity, exact source origin, source-occurrence coverage, unique origin
+paths for pending leaves, exact residual grade bounds, and exact forward
+core links. -/
+
+namespace Z2LexicalClosedBookCoreInv
+
+open Z2Source
+open Z2LexicalClosedBookEmitCore
+open Z2LexicalClosedBookCoverage (atSource matchesAuthor coreLinks Link view child scope origin frame site)
+
+theorem recipe_size_pos (q : Recipe) : 1 ≤ q.size := by
+  cases q <;> simp [Recipe.size] <;> omega
+
+                                                                      
+                                                               
+              
+           
+                                                               
+                                   
+               
+                           
+             
+                     
+              
+                                                    
+                                   
+                
+                           
+                  
+             
+                                           
+                                    
+                
+                                             
+                                          
+                  
+                                                             
+                       
+                                 
+             
+
+                                                             
+                                                                        
+                 
+
+                                                            
+                                               
+                                         
+                                                      
+              
+                                                  
+                                                             
+                                                      
+                                                      
+
+/-- Every emitted core row has a source address under `path`. -/
+theorem emitted_origin_atSource {w : Wire} {d : Depth} {path : Site} {q : Recipe}
+    (hq : quote d path w = some q) (base grade : Nat) {r : Row}
+    (hr : r ∈ emitRows base grade q) :
+    ∃ trail sub, r.origin.path = path ++ trail ∧
+      atSource w d trail = some (r.origin.depth, sub) ∧
+      (r.phase = .pending →
+        ∃ l goal, sub = .ax l ∧
+          r.head = .pendingLeaf l (Z2LexicalSignedBook.emit r.origin.depth r.origin.path l) ∧
+          r.frame = [.kont goal] ∧
+          (Z2LexicalHilbertIngress.Proof.ax l).infer r.origin.depth = some goal) ∧
+      (r.phase ≠ .pending → matchesAuthor (.core r.phase) sub = true) := by
+  induction w generalizing d path q base grade r with
+  | ax l =>
+    cases hi : (Z2LexicalHilbertIngress.Proof.ax l).infer d with
+    | none => simp [quote, hi] at hq
+    | some a =>
+      simp [quote, hi] at hq
+      subst q
+      cases l with
+      | eqRefl t =>
+        simp only [quoteLeaf, emitRows, List.mem_cons, List.not_mem_nil, or_false] at hr
+        rcases hr with rfl | rfl | rfl
+        · exact ⟨[], .ax (.eqRefl t), by simp, rfl, (fun h => by cases h), fun _ => rfl⟩
+        · exact ⟨[], .ax (.eqRefl t), by simp, rfl, (fun h => by cases h), fun _ => rfl⟩
+        · exact ⟨[], .ax (.eqRefl t), by simp, rfl, (fun h => by cases h), fun _ => rfl⟩
+      | _ =>
+        simp only [quoteLeaf, emitRows, List.mem_singleton] at hr
+        subst r
+        refine ⟨[], .ax _, by simp, rfl, ?_, fun h => False.elim (h rfl)⟩
+        intro _
+        exact ⟨_, a, rfl, rfl, rfl, hi⟩
+  | gen s c ih =>
+    cases hc : quote (d.enter s) (path ++ [0]) c with
+    | none => simp [quote, hc] at hq
+    | some cr =>
+      simp [quote, hc] at hq
+      subst q
+      simp only [emitRows, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+      rcases hr with (rfl | hchild) | rfl
+      · exact ⟨[], .gen s c, by simp, rfl, (fun h => by cases h), fun _ => rfl⟩
+      · obtain ⟨trail, sub, hp, hat, hpend, hnon⟩ := ih hc (base + 1) cr.bound hchild
+        exact ⟨0 :: trail, sub, by simpa [List.append_assoc] using hp, hat, hpend, hnon⟩
+      · exact ⟨[], .gen s c, by simp, rfl, (fun h => by cases h), fun _ => rfl⟩
+  | mp x f ihx ihf =>
+    cases hx : quote d (path ++ [0]) x with
+    | none => simp [quote, hx] at hq
+    | some xr =>
+      cases hf : quote d (path ++ [1]) f with
+      | none => simp [quote, hx, hf] at hq
+      | some fr =>
+        cases hg : fr.goal <;> simp [quote, hx, hf, hg] at hq
+        case imp a b =>
+          rcases hq with ⟨_, rfl⟩
+          simp only [emitRows, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+          rcases hr with ((rfl | rfl | rfl) | harg) | hfn
+          · exact ⟨[], .mp x f, by simp, rfl, (fun h => by cases h), fun _ => rfl⟩
+          · exact ⟨[], .mp x f, by simp, rfl, (fun h => by cases h), fun _ => rfl⟩
+          · exact ⟨[], .mp x f, by simp, rfl, (fun h => by cases h), fun _ => rfl⟩
+          · obtain ⟨trail, sub, hp, hat, hpend, hnon⟩ := ihx hx (base + 3) xr.bound harg
+            exact ⟨0 :: trail, sub, by simpa [List.append_assoc] using hp, hat, hpend, hnon⟩
+          · obtain ⟨trail, sub, hp, hat, hpend, hnon⟩ := ihf hf (base + 3 + xr.size) (grade - 1) hfn
+            exact ⟨1 :: trail, sub, by simpa [List.append_assoc] using hp, hat, hpend, hnon⟩
+
+/-- Pending leaves retain the full `Recipe.bound` (including signed section cap). -/
+theorem emitted_pending_bound {q : Recipe} {base grade : Nat}
+    (enough : q.bound ≤ grade) {r : Row} (hr : r ∈ emitRows base grade q)
+    {l : Leaf} {s} (hhead : r.head = .pendingLeaf l s) :
+    ∃ goal, r.phase = .pending ∧ r.frame = [.kont goal] ∧
+      max (Z2LexicalSignedBook.rank goal + 1) ((s.map (·.cap)).getD 0) ≤ r.grade := by
+  induction q generalizing base grade r with
+  | refl =>
+    simp only [emitRows, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with rfl | rfl | rfl <;> cases hhead
+  | residual src ll goal info =>
+    simp only [emitRows, List.mem_singleton] at hr
+    subst r
+    cases hhead
+    exact ⟨goal, rfl, rfl, enough⟩
+  | mp src a b x f ihx ihf =>
+    simp only [emitRows, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with ((rfl | rfl | rfl) | harg) | hfn
+    · cases hhead
+    · cases hhead
+    · cases hhead
+    · exact ihx (Nat.le_refl _) harg hhead
+    · apply ihf _ hfn hhead
+      simp only [Recipe.bound] at enough
+      omega
+  | gen src ty a c ih =>
+    simp only [emitRows, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with (rfl | hc) | rfl
+    · cases hhead
+    · exact ih (Nat.le_refl _) hc hhead
+    · cases hhead
+
+/-- Every source occurrence in `w` is covered by some emitted core row. -/
+theorem emitted_covers {w : Wire} {d : Depth} {path : Site} {q : Recipe}
+    (hq : quote d path w = some q) (base grade : Nat)
+    {trail : List Nat} {d' : Depth} {sub : Wire}
+    (hat : atSource w d trail = some (d', sub)) :
+    ∃ r ∈ emitRows base grade q, r.origin.path = path ++ trail := by
+  induction w generalizing d path q base grade trail with
+  | ax l =>
+    cases trail with
+    | nil =>
+      obtain ⟨r, hr0, _, horig, _, _⟩ := emitted_head_entry q base grade
+      have hmem : r ∈ emitRows base grade q := List.mem_of_getElem? hr0
+      refine ⟨r, hmem, ?_⟩
+      rw [horig, quote_author hq]
+      simp
+    | cons _ _ => simp [atSource] at hat
+  | gen s c ih =>
+    cases hc : quote (d.enter s) (path ++ [0]) c with
+    | none => simp [quote, hc] at hq
+    | some cr =>
+      simp [quote, hc] at hq
+      subst q
+      cases trail with
+      | nil =>
+        refine ⟨⟨base, ⟨d, path⟩, .genSave, [.kont (.all s cr.goal)], grade,
+            .save (.proof (.all s cr.goal)) cr.bound [] (some s) (base + 1) ⟨base + 1 + cr.size, [0, 1]⟩⟩,
+          ?_, by simp⟩
+        simp [emitRows]
+      | cons i rest =>
+        cases i with
+        | zero =>
+          obtain ⟨r, hmem, hp⟩ := ih hc (base + 1) cr.bound hat
+          refine ⟨r, ?_, by simpa [List.append_assoc] using hp⟩
+          simp [emitRows, hmem]
+        | succ _ => simp [atSource] at hat
+  | mp x f ihx ihf =>
+    cases hx : quote d (path ++ [0]) x with
+    | none => simp [quote, hx] at hq
+    | some xr =>
+      cases hf : quote d (path ++ [1]) f with
+      | none => simp [quote, hx, hf] at hq
+      | some fr =>
+        cases hg : fr.goal <;> simp [quote, hx, hf, hg] at hq
+        case imp a b =>
+          rcases hq with ⟨_, rfl⟩
+          cases trail with
+          | nil =>
+            refine ⟨⟨base, ⟨d, path⟩, .mpSaveFunction, [.kont b], grade,
+                .save (.kont (.imp a b)) (xr.bound + 1) [0] none (base + 1) ⟨base + 3 + xr.size, [0]⟩⟩,
+              ?_, by simp⟩
+            simp [emitRows]
+          | cons i rest =>
+            cases i with
+            | zero =>
+              obtain ⟨r, hmem, hp⟩ := ihx hx (base + 3) xr.bound hat
+              refine ⟨r, ?_, by simpa [List.append_assoc] using hp⟩
+              simp [emitRows, hmem]
+            | succ j =>
+              cases j with
+              | zero =>
+                obtain ⟨r, hmem, hp⟩ := ihf hf (base + 3 + xr.size) (grade - 1) hat
+                refine ⟨r, ?_, by simpa [List.append_assoc] using hp⟩
+                simp [emitRows, hmem]
+              | succ _ => simp [atSource] at hat
+
+/-- Distinct pending rows in `emitRows` have distinct `origin.path`. -/
+theorem emitted_pending_unique_path {w : Wire} {d : Depth} {path : Site} {q : Recipe}
+    (hq : quote d path w = some q) (base grade : Nat)
+    {r₁ r₂ : Row} (h₁ : r₁ ∈ emitRows base grade q) (h₂ : r₂ ∈ emitRows base grade q)
+    (p₁ : r₁.phase = .pending) (p₂ : r₂.phase = .pending)
+    (heq : r₁.origin.path = r₂.origin.path) : r₁.pc = r₂.pc := by
+  induction w generalizing d path q base grade r₁ r₂ with
+  | ax l =>
+    cases hi : (Z2LexicalHilbertIngress.Proof.ax l).infer d with
+    | none => simp [quote, hi] at hq
+    | some a =>
+      simp [quote, hi] at hq
+      subst q
+      cases l with
+      | eqRefl t =>
+        simp only [quoteLeaf, emitRows, List.mem_cons, List.not_mem_nil, or_false] at h₁
+        rcases h₁ with rfl | rfl | rfl <;> cases p₁
+      | _ =>
+        simp only [quoteLeaf, emitRows, List.mem_singleton] at h₁ h₂
+        subst r₁; subst r₂; rfl
+  | gen s c ih =>
+    cases hc : quote (d.enter s) (path ++ [0]) c with
+    | none => simp [quote, hc] at hq
+    | some cr =>
+      simp [quote, hc] at hq
+      subst q
+      simp only [emitRows, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at h₁ h₂
+      rcases h₁ with (rfl | h₁) | rfl
+      · cases p₁
+      · rcases h₂ with (rfl | h₂) | rfl
+        · cases p₂
+        · exact ih hc (base + 1) cr.bound h₁ h₂ p₁ p₂ heq
+        · cases p₂
+      · cases p₁
+  | mp x f ihx ihf =>
+    cases hx : quote d (path ++ [0]) x with
+    | none => simp [quote, hx] at hq
+    | some xr =>
+      cases hf : quote d (path ++ [1]) f with
+      | none => simp [quote, hx, hf] at hq
+      | some fr =>
+        cases hg : fr.goal <;> simp [quote, hx, hf, hg] at hq
+        case imp a b =>
+          rcases hq with ⟨_, rfl⟩
+          simp only [emitRows, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at h₁ h₂
+          rcases h₁ with ((rfl | rfl | rfl) | h₁) | h₁
+          · cases p₁
+          · cases p₁
+          · cases p₁
+          · rcases h₂ with ((rfl | rfl | rfl) | h₂) | h₂
+            · cases p₂
+            · cases p₂
+            · cases p₂
+            · exact ihx hx (base + 3) xr.bound h₁ h₂ p₁ p₂ heq
+            · obtain ⟨t₁, _, hp₁, _, _, _⟩ := emitted_origin_atSource hx (base + 3) xr.bound h₁
+              obtain ⟨t₂, _, hp₂, _, _, _⟩ := emitted_origin_atSource hf (base + 3 + xr.size) (grade - 1) h₂
+              rw [hp₁, hp₂, List.append_assoc, List.append_assoc] at heq
+              have hcons := List.append_cancel_left heq
+              simp at hcons
+          · rcases h₂ with ((rfl | rfl | rfl) | h₂) | h₂
+            · cases p₂
+            · cases p₂
+            · cases p₂
+            · obtain ⟨t₁, _, hp₁, _, _, _⟩ := emitted_origin_atSource hf (base + 3 + xr.size) (grade - 1) h₁
+              obtain ⟨t₂, _, hp₂, _, _, _⟩ := emitted_origin_atSource hx (base + 3) xr.bound h₂
+              rw [hp₁, hp₂, List.append_assoc, List.append_assoc] at heq
+              have hcons := List.append_cancel_left heq
+              simp at hcons
+            · exact ihf hf (base + 3 + xr.size) (grade - 1) h₁ h₂ p₁ p₂ heq
+
+/-- Helper: `Link.matches` on a wrapped `CoreRow`. -/
+private theorem matches_original (e : Link) (r : Row)
+    (hpc : r.pc = e.pc) (hscope : r.origin.depth = e.scope)
+    (horig : r.origin = e.origin) (hframe : view r.frame = e.frame)
+    (hgrade : r.grade = e.grade) (hsite : e.codeSite = none) :
+    e.matches (.previous (.previous (.previous (.original r)))) = true := by
+  simp [Link.matches, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+    Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc,
+    Z2LexicalClosedBookEmitComp.MixedRow.pc, scope, origin, frame,
+    Z2LexicalClosedBookCoverage.grade, hpc, horig, hframe, hgrade, hsite]
+  exact Or.inl (by rw [← horig, hscope])
+
+/-- Helper: indexing into `xs ++ ys` when `k ≥ xs.length`. -/
+private theorem getElem?_append_shift {α : Type _} (xs ys : List α) (k : Nat)
+    (hk : xs.length ≤ k) : (xs ++ ys)[k]? = ys[k - xs.length]? :=
+  List.getElem?_append_right hk
+
+/-- Every non-pending row emitted by `emitRows` has valid forward `coreLinks`
+pointing to matching rows inside the same `emitRows` slice. -/
+theorem emitted_coreLinks {w : Wire} {d : Depth} {path : Site} {q : Recipe}
+    (hq : quote d path w = some q) (base grade : Nat)
+    {r : Row} (hr : r ∈ emitRows base grade q) (hnon : r.phase ≠ .pending) :
+    ∃ es, coreLinks r = some es ∧
+      es.map Link.pc = (Z2LexicalClosedBookEmitComp.MixedRow.original r).links ∧
+      ∀ e ∈ es, r.pc < e.pc ∧ base ≤ e.pc ∧ e.pc < base + q.size ∧
+        ((emitRows base grade q)[e.pc - base]?).any
+          (fun q' => e.matches (.previous (.previous (.previous (.original q'))))) = true := by
+  induction w generalizing d path q base grade r with
+  | ax l =>
+    cases hi : (Z2LexicalHilbertIngress.Proof.ax l).infer d with
+    | none => simp [quote, hi] at hq
+    | some a =>
+      simp [quote, hi] at hq
+      subst q
+      cases l with
+      | eqRefl t =>
+        simp only [quoteLeaf, emitRows, List.mem_cons, List.not_mem_nil, or_false] at hr
+        rcases hr with rfl | rfl | rfl
+        · refine ⟨[⟨base + 1, d, ⟨d, path⟩, view [], 0, none⟩,
+                   ⟨base + 2, d, ⟨d, path⟩, view [.proof (.eqN t t), .kont (.eqN t t)], grade - 1, none⟩],
+                  ?_, rfl, ?_⟩
+          · rfl
+          · intro e he
+            simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+            rcases he with rfl | rfl
+            · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [quoteLeaf, Recipe.size]; omega, ?_⟩
+              have hsub : base + 1 - base = 1 := by omega
+              dsimp only [emitRows, quoteLeaf]
+              rw [hsub]
+              exact matches_original _ _ rfl rfl rfl rfl rfl rfl
+            · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [quoteLeaf, Recipe.size]; omega, ?_⟩
+              have hsub : base + 2 - base = 2 := by omega
+              dsimp only [emitRows, quoteLeaf]
+              rw [hsub]
+              exact matches_original _ _ rfl rfl rfl rfl rfl rfl
+        · exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+        · exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+      | _ =>
+        simp only [quoteLeaf, emitRows, List.mem_singleton] at hr
+        subst r
+        exact False.elim (hnon rfl)
+  | gen s c ih =>
+    cases hc : quote (d.enter s) (path ++ [0]) c with
+    | none => simp [quote, hc] at hq
+    | some cr =>
+      simp [quote, hc] at hq
+      subst q
+      simp only [emitRows, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+      rcases hr with (rfl | hchild) | rfl
+      · have hcrpos : 1 ≤ cr.size := recipe_size_pos cr
+        refine ⟨[⟨base + 1, d.enter s, child ⟨d, path⟩ 0 (some s), view [.kont cr.goal], cr.bound, none⟩,
+                 ⟨base + 1 + cr.size, d, ⟨d, path⟩, view [.proof (.all s cr.goal), .kont (.all s cr.goal)], grade - 1, none⟩],
+                ?_, rfl, ?_⟩
+        · rfl
+        · intro e he
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+          rcases he with rfl | rfl
+          · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Recipe.size]; omega, ?_⟩
+            have hsub : base + 1 - base = 1 := by omega
+            obtain ⟨r0, hr0, hpc0, horig0, hframe0, hgrade0⟩ := emitted_head_entry cr (base + 1) cr.bound
+            have hauth := quote_author hc
+            rw [emitRows, List.append_assoc, hsub]
+            simp only [List.cons_append, List.nil_append, List.getElem?_cons_succ]
+            rw [List.getElem?_append_left (by rw [emitted_length]; omega)]
+            rw [hr0]
+            exact matches_original _ _ hpc0 (by rw [horig0, hauth]) (by rw [horig0, hauth]; rfl)
+              (by rw [hframe0]) hgrade0 rfl
+          · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Recipe.size]; omega, ?_⟩
+            have hsub : base + 1 + cr.size - base = 1 + cr.size := by omega
+            rw [emitRows, hsub]
+            rw [getElem?_append_shift _ _ _ (by simp [emitted_length]; omega)]
+            have hzero : 1 + cr.size - ([Row.mk base ⟨d, path⟩ .genSave [.kont (.all s cr.goal)] grade
+                (.save (.proof (.all s cr.goal)) cr.bound [] (some s) (base + 1) ⟨base + 1 + cr.size, [0, 1]⟩)] ++
+                emitRows (base + 1) cr.bound cr).length = 0 := by
+              simp [emitted_length]; omega
+            rw [hzero]
+            exact matches_original _ _ rfl rfl rfl rfl rfl rfl
+      · obtain ⟨es, hcl, hmap, hall⟩ := ih hc (base + 1) cr.bound hchild hnon
+        refine ⟨es, hcl, hmap, ?_⟩
+        intro e he
+        obtain ⟨hlt, hge, hlt2, hany⟩ := hall e he
+        refine ⟨hlt, by omega, by simp [Recipe.size]; omega, ?_⟩
+        rw [emitRows, List.append_assoc]
+        simp only [List.cons_append, List.nil_append]
+        have hidx : e.pc - base = (e.pc - (base + 1)) + 1 := by omega
+        rw [hidx, List.getElem?_cons_succ]
+        rw [List.getElem?_append_left (by rw [emitted_length]; omega)]
+        exact hany
+      · exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  | mp x f ihx ihf =>
+    cases hx : quote d (path ++ [0]) x with
+    | none => simp [quote, hx] at hq
+    | some xr =>
+      cases hf : quote d (path ++ [1]) f with
+      | none => simp [quote, hx, hf] at hq
+      | some fr =>
+        cases hg : fr.goal <;> simp [quote, hx, hf, hg] at hq
+        case imp a b =>
+          rcases hq with ⟨hxgoal, rfl⟩
+          have hxpos : 1 ≤ xr.size := recipe_size_pos xr
+          have hfpos : 1 ≤ fr.size := recipe_size_pos fr
+          have hxgeq : xr.goal = a := (Z2LexicalPropositionalCompiler.formula_beq xr.goal a).mp hxgoal
+          simp only [emitRows, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+          rcases hr with ((rfl | rfl | rfl) | harg) | hfn
+          · refine ⟨[⟨base + 1, d, ⟨d, path⟩, view [.proof (.imp a b), .kont b], xr.bound + 1, none⟩,
+                     ⟨base + 3 + xr.size, d, child ⟨d, path⟩ 1, view [.kont (.imp a b)], grade - 1, none⟩],
+                    ?_, rfl, ?_⟩
+            · rfl
+            · intro e he
+              simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+              rcases he with rfl | rfl
+              · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Recipe.size]; omega, ?_⟩
+                have hsub : base + 1 - base = 1 := by omega
+                rw [emitRows, hsub]
+                exact matches_original _ _ rfl rfl rfl rfl rfl rfl
+              · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Recipe.size]; omega, ?_⟩
+                have hsub : base + 3 + xr.size - base = 3 + xr.size := by omega
+                obtain ⟨r0, hr0, hpc0, horig0, hframe0, hgrade0⟩ := emitted_head_entry fr (base + 3 + xr.size) (grade - 1)
+                have hauth := quote_author hf
+                rw [emitRows, hsub]
+                rw [getElem?_append_shift _ _ _ (by simp [emitted_length]; omega)]
+                simp only [List.length_append, List.length_cons, List.length_nil, emitted_length]
+                have hzero : 3 + xr.size - (0 + 1 + 1 + 1 + xr.size) = 0 := by omega
+                rw [hzero, hr0]
+                exact matches_original _ _ hpc0 (by rw [horig0, hauth]) (by rw [horig0, hauth]; rfl)
+                  (by rw [hframe0, hg]) hgrade0 rfl
+          · refine ⟨[⟨base + 2, d, ⟨d, path⟩, view [.proof a, .proof (.imp a b), .kont b], 0, none⟩,
+                     ⟨base + 3, d, child ⟨d, path⟩ 0, view [.kont a], xr.bound, none⟩],
+                    ?_, rfl, ?_⟩
+            · rfl
+            · intro e he
+              simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+              rcases he with rfl | rfl
+              · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Recipe.size]; omega, ?_⟩
+                have hsub : base + 2 - base = 2 := by omega
+                rw [emitRows, hsub]
+                exact matches_original _ _ rfl rfl rfl rfl rfl rfl
+              · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Recipe.size]; omega, ?_⟩
+                have hsub : base + 3 - base = 3 := by omega
+                obtain ⟨r0, hr0, hpc0, horig0, hframe0, hgrade0⟩ := emitted_head_entry xr (base + 3) xr.bound
+                have hauth := quote_author hx
+                rw [emitRows, List.append_assoc, hsub]
+                simp only [List.cons_append, List.nil_append, List.getElem?_cons_succ]
+                rw [List.getElem?_append_left (by rw [emitted_length]; omega)]
+                rw [hr0]
+                exact matches_original _ _ hpc0 (by rw [horig0, hauth]) (by rw [horig0, hauth]; rfl)
+                  (by rw [hframe0, hxgeq]) hgrade0 rfl
+          · exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+          · obtain ⟨es, hcl, hmap, hall⟩ := ihx hx (base + 3) xr.bound harg hnon
+            refine ⟨es, hcl, hmap, ?_⟩
+            intro e he
+            obtain ⟨hlt, hge, hlt2, hany⟩ := hall e he
+            refine ⟨hlt, by omega, by simp [Recipe.size]; omega, ?_⟩
+            rw [emitRows, List.append_assoc]
+            simp only [List.cons_append, List.nil_append]
+            have hidx : e.pc - base = (e.pc - (base + 3)) + 3 := by omega
+            rw [hidx, List.getElem?_cons_succ, List.getElem?_cons_succ, List.getElem?_cons_succ]
+            rw [List.getElem?_append_left (by rw [emitted_length]; omega)]
+            exact hany
+          · obtain ⟨es, hcl, hmap, hall⟩ := ihf hf (base + 3 + xr.size) (grade - 1) hfn hnon
+            refine ⟨es, hcl, hmap, ?_⟩
+            intro e he
+            obtain ⟨hlt, hge, hlt2, hany⟩ := hall e he
+            refine ⟨hlt, by omega, by simp [Recipe.size]; omega, ?_⟩
+            rw [emitRows]
+            rw [getElem?_append_shift _ _ _ (by simp [emitted_length]; omega)]
+            simp only [List.length_append, List.length_cons, List.length_nil, emitted_length]
+            have hidx : e.pc - base - (0 + 1 + 1 + 1 + xr.size) =
+                e.pc - (base + 3 + xr.size) := by omega
+            rw [hidx]
+            exact hany
+
+end Z2LexicalClosedBookCoreInv
+
+
+
+/-! Local patch-completeness, PC-contiguity, entry-matching, and internal-link
+theorems for the five pre-PA emitters: Comp, Logical, Quant, All, and Ind. -/
+
+namespace Z2LexicalClosedBookPatchInv
+
+open Z2Source
+open Z2LexicalClosedBookCoverage (Link view scope origin frame site sealedEntry
+  compLinks logicalLinks quantLinks indLinks expectedLinks)
+
+/-! ### Section 1: Comprehension (`EmitComp`) -/
+
+section Comp
+open Z2LexicalClosedBookEmitComp
+
+private theorem rank_comp_formula (b : Formula) :
+    Z2LexicalSignedBook.rank b.comp = max (Z2LexicalSignedBook.rank b) 1 + 11 := by
+  simp only [Z2LexicalHilbertIngress.Formula.comp, Z2LexicalSignedBook.rank,
+    Z2LexicalSignedBook.arrow, Z2LexicalSignedBook.rank_weaken]
+  omega
+
+private theorem close_bound_le (p : Plan) (frame : List Ty) (r0 : Nat)
+    (hr : Z2LexicalSignedBook.rank p.goal = r0) :
+    (close p frame).bound ≤ p.bound + frame.length * (r0 + 5) + frame.length * (frame.length - 1) := by
+  induction frame generalizing p r0 with
+  | nil => simp [close]
+  | cons s ss ih =>
+    have hgoal : Z2LexicalSignedBook.rank (Plan.parameter s p).goal = r0 + 2 := by
+      simp [Plan.goal, Z2LexicalSignedBook.rank, hr]
+    have hstep := ih (.parameter s p) (r0 + 2) hgoal
+    have hpb : (Plan.parameter s p).bound = p.bound + r0 + 5 := by
+      simp [Plan.bound, hr]
+    simp only [close, List.length_cons] at hstep ⊢
+    rw [hpb] at hstep
+    have hmul1 : (ss.length + 1) * (r0 + 5) = ss.length * (r0 + 5) + (r0 + 5) :=
+      Nat.succ_mul ss.length (r0 + 5)
+    have hmul2 : ss.length * (r0 + 2 + 5) = ss.length * (r0 + 5) + 2 * ss.length := by
+      rw [show r0 + 2 + 5 = (r0 + 5) + 2 by omega, Nat.mul_add, Nat.mul_comm ss.length 2]
+    have hmul3 : (ss.length + 1) * ss.length = ss.length * (ss.length - 1) + 2 * ss.length := by
+      cases ss.length with
+      | zero => simp
+      | succ k =>
+        simp only [Nat.add_sub_cancel]
+        rw [Nat.succ_mul (k + 1) (k + 1), Nat.mul_succ (k + 1) k]
+        omega
+    rw [hmul2] at hstep
+    rw [hmul1]
+    simp only [Nat.add_sub_cancel]
+    rw [hmul3]
+    omega
+
+theorem comp_bound_le_cap (frame : List Ty) (b : Formula) :
+    (Plan.ofLeaf frame b).bound ≤
+      Z2LexicalSignedBook.compCap (Z2LexicalSignedBook.rank b) frame.length := by
+  unfold Plan.ofLeaf Z2LexicalSignedBook.compCap
+  have h := close_bound_le (.core frame b) frame (max (Z2LexicalSignedBook.rank b) 1 + 11)
+    (rank_comp_formula b)
+  simp only [Plan.bound] at h
+  have h16 : max (Z2LexicalSignedBook.rank b) 1 + 11 + 5 =
+      max (Z2LexicalSignedBook.rank b) 1 + 16 := by omega
+  rw [h16] at h
+  omega
+
+theorem comp_plan_size_pos (p : Plan) : 1 ≤ p.size := by
+  cases p <;> simp [Plan.size] <;> omega
+
+theorem comp_emit_pcs (p : Plan) (src : Origin) (d : Depth) (base grade axis : Nat) :
+    (emitRows src d base grade axis p).map Row.pc = List.range' base p.size := by
+  induction p generalizing d base grade axis with
+  | core f b =>
+    simp [emitRows, coreRows, Plan.size, List.range', Nat.add_assoc]
+  | parameter ty c ih =>
+    simp only [emitRows, List.map_append, List.map_cons, List.map_nil, ih, Plan.size]
+    change (List.range' base 1 ++ List.range' (base + 1) c.size) ++ [base + 1 + c.size] =
+      List.range' base (2 + c.size)
+    have q := @List.range'_append base 1 c.size 1
+    have r := (@List.range'_concat 1 base (1 + c.size)).symm
+    simp only [Nat.one_mul] at q r
+    rw [q]
+    rw [show 2 + c.size = (1 + c.size) + 1 by omega]
+    simpa only [← Nat.add_assoc] using r
+
+theorem comp_emit_origin (p : Plan) (src : Origin) (d : Depth) (base grade axis : Nat)
+    {r : Row} (hr : r ∈ emitRows src d base grade axis p) :
+    r.origin = src := by
+  induction p generalizing d base grade axis r with
+  | core f b =>
+    simp only [emitRows, coreRows, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+      rfl | rfl | rfl | rfl | rfl <;> rfl
+  | parameter ty c ih =>
+    simp only [emitRows, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with (rfl | hc) | rfl
+    · rfl
+    · exact ih _ _ _ _ hc
+    · rfl
+
+theorem comp_select_complete (r : CoreRow) (frame : List Ty) (b : Formula) (goal : Formula)
+    (hhead : r.head = .pendingLeaf (.compClosed frame b)
+      (Z2LexicalSignedBook.emit r.origin.depth r.origin.path (.compClosed frame b)))
+    (hinfer : (Z2LexicalHilbertIngress.Proof.ax (.compClosed frame b)).infer r.origin.depth = some goal)
+    (hphase : r.phase = .pending) (hframe : r.frame = [.kont goal])
+    (hgrade : max (Z2LexicalSignedBook.rank goal + 1)
+      (((Z2LexicalSignedBook.emit r.origin.depth r.origin.path (.compClosed frame b)).map (·.cap)).getD 0) ≤ r.grade) :
+    select r = some (Plan.ofLeaf frame b) := by
+  have hgoal : goal = (Plan.ofLeaf frame b).goal := by
+    rw [leaf_goal]
+    have hinf := hinfer
+    simp only [Z2LexicalHilbertIngress.Proof.infer, Z2LexicalHilbertIngress.Leaf.formula,
+      Bind.bind, Option.bind] at hinf
+    split at hinf
+    · cases hinf
+    · rename_i a ha
+      split at ha
+      · have heq := Option.some.inj ha
+        dsimp only at hinf
+        split at hinf
+        · exact ((Option.some.inj hinf).symm.trans heq.symm)
+        · cases hinf
+      · cases ha
+  subst hgoal
+  have hemit : Z2LexicalSignedBook.emit r.origin.depth r.origin.path (.compClosed frame b) =
+      some ⟨r.origin.path, (Plan.ofLeaf frame b).goal,
+        Z2LexicalSignedBook.compCap (Z2LexicalSignedBook.rank b) frame.length,
+        [0, 2], Z2LexicalSignedBook.compRows r.origin.path frame b⟩ := by
+    simp [Z2LexicalSignedBook.emit, hinfer]
+  rw [hemit] at hgrade
+  simp only [Option.map_some, Option.getD_some] at hgrade
+  have hbound : (Plan.ofLeaf frame b).bound ≤ r.grade :=
+    Nat.le_trans (comp_bound_le_cap frame b) (Nat.le_trans (Nat.le_max_right _ _) hgrade)
+  simp [select, hhead, hinfer, hphase, hframe, hbound]
+
+private theorem sealFree_scopedB (frame : List Ty) (a : Formula)
+    (h : a.scopedB (frame.foldl Depth.enter ⟨0, 0⟩) = true) :
+    (Z2LexicalHilbertIngress.Formula.sealFree frame a).scopedB ⟨0, 0⟩ = true := by
+  induction frame generalizing a with
+  | nil => exact h
+  | cons s ss ih =>
+    apply ih (.all s a)
+    have hfold : ∀ (xs : List Ty) (d : Depth),
+        (xs.foldl Depth.enter d).enter s = xs.foldl Depth.enter (d.enter s) := by
+      intro xs
+      induction xs with
+      | nil => intro d; rfl
+      | cons t ts iht =>
+        intro d
+        simp only [List.foldl_cons]
+        have hcomm : (d.enter t).enter s = (d.enter s).enter t := by
+          cases d; cases t <;> cases s <;> rfl
+        rw [iht, hcomm]
+    have hstep : a.scopedB ((ss.foldl Depth.enter ⟨0, 0⟩).enter s) = true := by
+      rw [hfold]; exact h
+    simpa [Z2LexicalHilbertIngress.Formula.scopedB] using hstep
+
+private theorem comp_body_scoped (frame : List Ty) (b : Formula)
+    (h : b.scopedB ((frame.foldl Depth.enter ⟨0, 0⟩).enter .num) = true) :
+    b.comp.scopedB (frame.foldl Depth.enter ⟨0, 0⟩) = true := by
+  have hw := Z2LexicalHilbertIngressTotal.weakenScope
+    ((frame.foldl Depth.enter ⟨0, 0⟩).enter .num) .set b h
+  have hcomm : ((frame.foldl Depth.enter ⟨0, 0⟩).enter .num).enter .set =
+      ((frame.foldl Depth.enter ⟨0, 0⟩).enter .set).enter .num := by
+    cases frame.foldl Depth.enter ⟨0, 0⟩; rfl
+  rw [hcomm] at hw
+  simp only [Z2LexicalHilbertIngress.Formula.comp, Z2LexicalHilbertIngress.Formula.scopedB,
+    Tm.scoped, Bool.and_eq_true]
+  cases hfold : frame.foldl Depth.enter ⟨0, 0⟩ with
+  | mk num set =>
+    rw [hfold] at hw
+    simp [Depth.enter] at hw ⊢
+    exact hw
+
+theorem comp_head_entry (p : Plan) (src : Origin) (base grade : Nat) :
+    ∃ q, (emitRows src closedDepth base grade 0 p)[0]? = some q ∧
+      q.pc = base ∧ q.origin = src ∧ q.scope = closedDepth ∧
+      q.frame = [.kont p.goal] ∧ q.grade = grade ∧
+      (q.role == .parameterSave 0 || q.role == .freshSet) = true := by
+  cases p with
+  | core f b => exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  | parameter ty c => exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem comp_head_matches_link (frame : List Ty) (b : Formula) (src : Origin) (base grade : Nat)
+    (e : Link)
+    (hinfer : (Z2LexicalHilbertIngress.Proof.ax (.compClosed frame b)).infer src.depth =
+      some (Plan.ofLeaf frame b).goal)
+    (hpc : e.pc = base) (hscope : e.scope = src.depth) (horig : e.origin = src)
+    (hframe : e.frame = view [.kont (Plan.ofLeaf frame b).goal])
+    (hgrade : e.grade = grade) (hsite : e.codeSite = none) :
+    ∃ q, (emitRows src closedDepth base grade 0 (Plan.ofLeaf frame b))[0]? = some q ∧
+      e.matches (.previous (.previous (.previous (.comprehension q)))) = true := by
+  obtain ⟨q, hq0, hqpc, hqorig, hqsc, hqfr, hqgr, hqrole⟩ :=
+    comp_head_entry (Plan.ofLeaf frame b) src base grade
+  have hbsc : b.scopedB ((frame.foldl Depth.enter ⟨0, 0⟩).enter .num) = true := by
+    have hinf := hinfer
+    simp only [Z2LexicalHilbertIngress.Proof.infer, Z2LexicalHilbertIngress.Leaf.formula,
+      Bind.bind, Option.bind] at hinf
+    split at hinf
+    · cases hinf
+    · rename_i a ha
+      split at ha
+      · assumption
+      · cases ha
+  have hgsc : (Plan.ofLeaf frame b).goal.scopedB ⟨0, 0⟩ = true := by
+    rw [leaf_goal]
+    exact sealFree_scopedB frame b.comp (comp_body_scoped frame b hbsc)
+  refine ⟨q, hq0, ?_⟩
+  simp only [Link.matches, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+    Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc,
+    Z2LexicalClosedBookEmitComp.MixedRow.pc, sealedEntry, scope, origin,
+    Z2LexicalClosedBookCoverage.frame, Z2LexicalClosedBookCoverage.grade,
+    hqpc, hqorig, hqsc, hqfr, hqgr, hqrole, hpc, hscope, horig, hframe, hgrade, hsite,
+    closedDepth, hgsc]
+  simp
+  exact Or.inr ⟨by decide, by cases src.depth; simp [BEq.beq, Z2Source.instBEqDepth.beq]⟩
+
+private theorem matches_comp (e : Link) (r : Row)
+    (hpc : r.pc = e.pc) (hscope : r.scope = e.scope)
+    (horig : r.origin = e.origin) (hframe : view r.frame = e.frame)
+    (hgrade : r.grade = e.grade) (hsite : e.codeSite = none) :
+    e.matches (.previous (.previous (.previous (.comprehension r)))) = true := by
+  simp [Link.matches, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+    Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc,
+    Z2LexicalClosedBookEmitComp.MixedRow.pc, scope, origin,
+    Z2LexicalClosedBookCoverage.frame, Z2LexicalClosedBookCoverage.grade,
+    hpc, hscope, horig, hframe, hgrade, hsite]
+
+private theorem weaken_comp_eq (b : Formula) :
+    Z2LexicalClosedBookEmitQuant.weakenPort .set (.kont b.comp) = .kont (b.comp.weaken .set) := rfl
+
+private theorem weaken_marker_eq (p : List Nat) (f : List Ty) (b : Formula) (s : Ty) :
+    Z2LexicalClosedBookEmitQuant.weakenPort s (.marker p f b) = .marker p f b := rfl
+
+/-- Every row of `EmitComp.emitRows` has valid forward `compLinks` within the patch. -/
+theorem comp_internal_links (p : Plan) (src : Origin) (d : Depth) (base grade axis : Nat)
+    {r : Row} (hr : r ∈ emitRows src d base grade axis p) :
+    ∃ es, compLinks r = some es ∧
+      es.map Link.pc = (MixedRow.comprehension r).links ∧
+      ∀ e ∈ es, r.pc < e.pc ∧ base ≤ e.pc ∧ e.pc < base + p.size ∧
+        ((emitRows src d base grade axis p)[e.pc - base]?).any
+          (fun q' => e.matches (.previous (.previous (.previous (.comprehension q'))))) = true := by
+  induction p generalizing d base grade axis r with
+  | core f b =>
+    simp only [emitRows, coreRows, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+      rfl | rfl | rfl | rfl | rfl
+    · -- 0: freshSet -> 1
+      refine ⟨[⟨base + 1, d.enter .set, src,
+          view [.marker src.path f b, .kont (b.comp.weaken .set)], grade - 1, none⟩],
+        rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_singleton] at he; subst e
+      refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+      have hsub : base + 1 - base = 1 := by omega
+      dsimp only [emitRows, coreRows]; rw [hsub]
+      exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+    · -- 1: graphSave -> 2, 12
+      refine ⟨_, rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 2 - base = 2 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 12 - base = 12 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+    · -- 2: eliminateSave -> 3, 4
+      refine ⟨_, rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 3 - base = 3 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 4 - base = 4 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+    · -- 3: eliminateOpen -> []
+      exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+    · -- 4: introduceSave -> 5, 7
+      refine ⟨_, rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 5 - base = 5 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 7 - base = 7 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+    · -- 5: introducePack -> 6
+      refine ⟨_, rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_singleton] at he; subst e
+      refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+      have hsub : base + 6 - base = 6 := by omega
+      dsimp only [emitRows, coreRows]; rw [hsub]
+      exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+    · -- 6: introduceReturn -> []
+      exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+    · -- 7: pairSave -> 8, 11
+      refine ⟨_, rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 8 - base = 8 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 11 - base = 11 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+    · -- 8: pairHandlerSave -> 9, 10
+      refine ⟨_, rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 9 - base = 9 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 10 - base = 10 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+    · -- 9: pairHandlerCall -> []
+      exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+    · -- 10: pairApply -> []
+      exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+    · -- 11: pairReturn -> []
+      exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+    · -- 12: witnessSave -> 13, 16
+      refine ⟨_, rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 13 - base = 13 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 16 - base = 16 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+    · -- 13: witnessHandlerSave -> 14, 15
+      refine ⟨_, rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 14 - base = 14 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 15 - base = 15 := by omega
+        dsimp only [emitRows, coreRows]; rw [hsub]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+    · -- 14: witnessHandlerCall -> []
+      exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+    · -- 15: witnessApply -> []
+      exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+    · -- 16: witnessReturn -> []
+      exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  | parameter ty c ih =>
+    have hcpos : 1 ≤ c.size := comp_plan_size_pos c
+    simp only [emitRows, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with (rfl | hc) | rfl
+    · refine ⟨[⟨base + 1, d.enter ty, src, view [.kont c.goal], c.bound, none⟩,
+               ⟨base + 1 + c.size, d, src, view [.proof (.all ty c.goal), .kont (.all ty c.goal)], grade - 1, none⟩],
+              rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 1 - base = 1 := by omega
+        have hhead : ∃ q0, (emitRows src (d.enter ty) (base + 1) c.bound (axis + 1) c)[0]? = some q0 ∧
+            q0.pc = base + 1 ∧ q0.origin = src ∧ q0.scope = d.enter ty ∧
+            q0.frame = [.kont c.goal] ∧ q0.grade = c.bound := by
+          cases c <;> exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl⟩
+        obtain ⟨q0, hq0, hqpc, hqorig, hqsc, hqfr, hqgr⟩ := hhead
+        rw [emitRows, List.append_assoc, hsub]
+        simp only [List.cons_append, List.nil_append, List.getElem?_cons_succ]
+        rw [List.getElem?_append_left (by rw [emitted_length]; omega), hq0]
+        exact matches_comp _ _ hqpc hqsc hqorig (by rw [hqfr]) hqgr rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Plan.size]; omega, ?_⟩
+        have hsub : base + 1 + c.size - base = 1 + c.size := by omega
+        rw [emitRows, hsub, List.getElem?_append_right (by simp [emitted_length]; omega)]
+        simp only [List.length_append, List.length_cons, List.length_nil, emitted_length]
+        have hzero : 1 + c.size - (0 + 1 + c.size) = 0 := by omega
+        rw [hzero]
+        exact matches_comp _ _ rfl rfl rfl rfl rfl rfl
+    · obtain ⟨es, hcl, hmap, hall⟩ := ih (d.enter ty) (base + 1) c.bound (axis + 1) hc
+      refine ⟨es, hcl, hmap, ?_⟩
+      intro e he
+      obtain ⟨hlt, hge, hlt2, hany⟩ := hall e he
+      refine ⟨hlt, by omega, by simp [Plan.size]; omega, ?_⟩
+      rw [emitRows, List.append_assoc]
+      simp only [List.cons_append, List.nil_append]
+      have hidx : e.pc - base = (e.pc - (base + 1)) + 1 := by omega
+      rw [hidx, List.getElem?_cons_succ]
+      rw [List.getElem?_append_left (by rw [emitted_length]; omega)]
+      exact hany
+    · exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+
+end Comp
+
+/-! ### Section 2: Logical (`EmitLogical`) -/
+
+section Logical
+open Z2LexicalClosedBookEmitLogical
+
+theorem wordRows_length_indep {Γ : List TP} {w : Word} (q : Checked Γ w)
+    (s₁ s₂ : Site) (p₁ p₂ : Nat) :
+    (Z2LexicalPropositionalBook.wordRows q s₁ p₁).length =
+    (Z2LexicalPropositionalBook.wordRows q s₂ p₂).length := by
+  induction q generalizing s₁ s₂ p₁ p₂ with
+  | absurd | j1 | j2 => rfl
+  | s1 tail body ihT ihB =>
+    simp only [Z2LexicalPropositionalBook.wordRows, List.length_cons, List.length_append]
+    rw [ihB (s₁ ++ [0]) (s₂ ++ [0]) (p₁ + 1) (p₂ + 1),
+        ihT (s₁ ++ [1]) (s₂ ++ [1])]
+  | s2 tail body ihT ihB =>
+    simp only [Z2LexicalPropositionalBook.wordRows, List.length_cons, List.length_append]
+    rw [ihB (s₁ ++ [0]) (s₂ ++ [0]) (p₁ + 1) (p₂ + 1),
+        ihT (s₁ ++ [1]) (s₂ ++ [1])]
+
+theorem wordRows_length_pos {Γ : List TP} {w : Word} (q : Checked Γ w) (s : Site) (p : Nat) :
+    1 ≤ (Z2LexicalPropositionalBook.wordRows q s p).length := by
+  cases q <;> simp [Z2LexicalPropositionalBook.wordRows]
+
+theorem logical_emit_pcs {Γ : List TP} {w : Word} (q : Checked Γ w)
+    (src : Origin) (site : Site) (pc g : Nat) :
+    (emit src q site pc g).map Row.pc =
+      List.range' pc (Z2LexicalPropositionalBook.wordRows q site pc).length := by
+  induction q generalizing site pc g with
+  | absurd | j1 | j2 => rfl
+  | s1 tail body ihT ihB =>
+    simp only [emit, Z2LexicalPropositionalBook.wordRows, List.map_cons, List.map_append,
+      List.length_cons, List.length_append]
+    rw [ihB, ihT]
+    let l := (Z2LexicalPropositionalBook.wordRows body (site ++ [0]) (pc + 1)).length
+    let r := (Z2LexicalPropositionalBook.wordRows tail (site ++ [1]) (pc + 1 + l)).length
+    have h1 := @List.range'_append pc 1 l 1
+    have h2 := @List.range'_append pc (1 + l) r 1
+    simp only [Nat.one_mul] at h1 h2
+    have hgoal : (pc :: List.range' (pc + 1) l) ++ List.range' (pc + 1 + l) r =
+        (List.range' pc 1 ++ List.range' (pc + 1) l) ++ List.range' (pc + 1 + l) r := by
+      simp [List.range']
+    rw [hgoal, h1]
+    have heq : pc + (1 + l) = pc + 1 + l := by omega
+    rw [heq] at h2
+    rw [h2]
+    congr 1; dsimp only [l, r]; omega
+  | s2 tail body ihT ihB =>
+    simp only [emit, Z2LexicalPropositionalBook.wordRows, List.map_cons, List.map_append,
+      List.length_cons, List.length_append]
+    rw [ihB, ihT]
+    let l := (Z2LexicalPropositionalBook.wordRows body (site ++ [0]) (pc + 1)).length
+    let r := (Z2LexicalPropositionalBook.wordRows tail (site ++ [1]) (pc + 1 + l)).length
+    have h1 := @List.range'_append pc 1 l 1
+    have h2 := @List.range'_append pc (1 + l) r 1
+    simp only [Nat.one_mul] at h1 h2
+    have hgoal : (pc :: List.range' (pc + 1) l) ++ List.range' (pc + 1 + l) r =
+        (List.range' pc 1 ++ List.range' (pc + 1) l) ++ List.range' (pc + 1 + l) r := by
+      simp [List.range']
+    rw [hgoal, h1]
+    have heq : pc + (1 + l) = pc + 1 + l := by omega
+    rw [heq] at h2
+    rw [h2]
+    congr 1; dsimp only [l, r]; omega
+
+theorem logical_emit_origin {Γ : List TP} {w : Word} (q : Checked Γ w)
+    (src : Origin) (site : Site) (pc g : Nat) {r : Row} (hr : r ∈ emit src q site pc g) :
+    r.origin = src := by
+  induction q generalizing site pc g r with
+  | absurd | j1 | j2 =>
+    simp only [emit, List.mem_singleton] at hr; subst r; rfl
+  | s1 tail body ihT ihB =>
+    simp only [emit, List.mem_cons, List.mem_append] at hr
+    rcases hr with (rfl | hb) | ht
+    · rfl
+    · exact ihB _ _ _ hb
+    · exact ihT _ _ _ ht
+  | s2 tail body ihT ihB =>
+    simp only [emit, List.mem_cons, List.mem_append] at hr
+    rcases hr with (rfl | hb) | ht
+    · rfl
+    · exact ihB _ _ _ hb
+    · exact ihT _ _ _ ht
+
+theorem logical_emit_head {Γ : List TP} {w : Word} (q : Checked Γ w)
+    (src : Origin) (site : Site) (pc g : Nat) :
+    ∃ r, (emit src q site pc g)[0]? = some r ∧
+      r.pc = pc ∧ r.origin = src ∧ r.typed.site = site ∧ r.typed.Γ = Γ ∧ r.grade = g := by
+  cases q <;> exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+private theorem matches_logical (e : Link) (r : Row)
+    (hpc : r.pc = e.pc) (hscope : r.origin.depth = e.scope)
+    (horig : r.origin = e.origin) (hframe : .fixed (r.typed.Γ.map .ordinary) = e.frame)
+    (hgrade : r.grade = e.grade)
+    (hsite : e.codeSite.all (fun expected => r.typed.site == expected) = true) :
+    e.matches (.previous (.previous (.logical r))) = true := by
+  simp [Link.matches, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+    Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc,
+    scope, origin, Z2LexicalClosedBookCoverage.frame, Z2LexicalClosedBookCoverage.grade,
+    site, hpc, horig, hframe, hgrade]
+  exact ⟨Or.inl (by rw [← horig, hscope]), by simpa using hsite⟩
+
+theorem logical_internal_links {Γ : List TP} {w : Word} (q : Checked Γ w)
+    (src : Origin) (st : Site) (pc g : Nat)
+    {r : Row} (hr : r ∈ emit src q st pc g) :
+    ∃ es, logicalLinks r = some es ∧
+      es.map Link.pc = (MixedRow.logical r).links ∧
+      ∀ e ∈ es, r.pc < e.pc ∧ pc ≤ e.pc ∧
+        e.pc < pc + (Z2LexicalPropositionalBook.wordRows q st pc).length ∧
+        ((emit src q st pc g)[e.pc - pc]?).any
+          (fun q' => e.matches (.previous (.previous (.logical q')))) = true := by
+  induction q generalizing st pc g r with
+  | absurd | j1 | j2 =>
+    simp only [emit, List.mem_singleton] at hr; subst r
+    exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  | @s1 Γ body after a tail saved ihT ihB =>
+    let l := (Z2LexicalPropositionalBook.wordRows saved (st ++ [0]) (pc + 1)).length
+    let m := (Z2LexicalPropositionalBook.wordRows tail (st ++ [1]) (pc + 1 + l)).length
+    have hlpos : 1 ≤ l := wordRows_length_pos saved _ _
+    have hmpos : 1 ≤ m := wordRows_length_pos tail _ _
+    simp only [emit, List.mem_cons, List.mem_append] at hr
+    rcases hr with (rfl | hb) | ht
+    · refine ⟨[⟨pc + 1, src.depth, src, .fixed ((a :: Γ).map .ordinary), demand body, some (st ++ [0])⟩,
+               ⟨pc + 1 + l, src.depth, src, .fixed ((.k a :: Γ).map .ordinary), g - 1, some (st ++ [1])⟩],
+              rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega,
+          by simp only [Z2LexicalPropositionalBook.wordRows, List.length_cons, List.length_append]; dsimp only [l, m] at hmpos ⊢; omega, ?_⟩
+        have hsub : pc + 1 - pc = 1 := by omega
+        obtain ⟨q0, hq0, hqpc, hqorig, hqst, hqG, hqgr⟩ :=
+          logical_emit_head saved src (st ++ [0]) (pc + 1) (demand body)
+        dsimp only [emit]; rw [List.cons_append, hsub, List.getElem?_cons_succ]
+        rw [List.getElem?_append_left (by rw [emit_length]; omega), hq0]
+        exact matches_logical _ _ hqpc (by rw [hqorig]) hqorig (by rw [hqG]) hqgr (by simp [hqst])
+      · refine ⟨by dsimp; omega, by dsimp; omega,
+          by simp only [Z2LexicalPropositionalBook.wordRows, List.length_cons, List.length_append]; dsimp only [l, m] at hmpos ⊢; omega, ?_⟩
+        have hsub : pc + 1 + l - pc = l + 1 := by omega
+        obtain ⟨q0, hq0, hqpc, hqorig, hqst, hqG, hqgr⟩ :=
+          logical_emit_head tail src (st ++ [1]) (pc + 1 + l) (g - 1)
+        dsimp only [emit]; rw [List.cons_append, hsub, List.getElem?_cons_succ]
+        rw [List.getElem?_append_right (by rw [emit_length]; exact Nat.le_refl _)]
+        rw [emit_length, Nat.sub_self, hq0]
+        exact matches_logical _ _ hqpc (by rw [hqorig]) hqorig (by rw [hqG]) hqgr (by simp [hqst])
+    · obtain ⟨es, hll, hmap, hall⟩ := ihB (st ++ [0]) (pc + 1) (demand body) hb
+      refine ⟨es, hll, hmap, ?_⟩
+      intro e he
+      obtain ⟨hlt, hge, hlt2, hany⟩ := hall e he
+      refine ⟨hlt, by omega,
+        by simp only [Z2LexicalPropositionalBook.wordRows, List.length_cons, List.length_append]; omega, ?_⟩
+      have hidx : e.pc - pc = (e.pc - (pc + 1)) + 1 := by omega
+      dsimp only [emit]; rw [List.cons_append, hidx, List.getElem?_cons_succ]
+      rw [List.getElem?_append_left (by rw [emit_length]; omega)]
+      exact hany
+    · obtain ⟨es, hll, hmap, hall⟩ := ihT (st ++ [1]) (pc + 1 + l) (g - 1) ht
+      refine ⟨es, hll, hmap, ?_⟩
+      intro e he
+      obtain ⟨hlt, hge, hlt2, hany⟩ := hall e he
+      refine ⟨hlt, by omega,
+        by simp only [Z2LexicalPropositionalBook.wordRows, List.length_cons, List.length_append]; dsimp only [l, m] at hlt2 ⊢; omega, ?_⟩
+      have hidx : e.pc - pc = (e.pc - (pc + 1 + l) + l) + 1 := by omega
+      dsimp only [emit]; rw [List.cons_append, hidx, List.getElem?_cons_succ]
+      rw [List.getElem?_append_right (by rw [emit_length]; omega)]
+      rw [emit_length, Nat.add_sub_cancel]
+      exact hany
+  | @s2 Γ body after a b tail saved ihT ihB =>
+    let l := (Z2LexicalPropositionalBook.wordRows saved (st ++ [0]) (pc + 1)).length
+    let m := (Z2LexicalPropositionalBook.wordRows tail (st ++ [1]) (pc + 1 + l)).length
+    have hlpos : 1 ≤ l := wordRows_length_pos saved _ _
+    have hmpos : 1 ≤ m := wordRows_length_pos tail _ _
+    simp only [emit, List.mem_cons, List.mem_append] at hr
+    rcases hr with (rfl | hb) | ht
+    · refine ⟨[⟨pc + 1, src.depth, src, .fixed ((a :: .k b :: Γ).map .ordinary), demand body, some (st ++ [0])⟩,
+               ⟨pc + 1 + l, src.depth, src, .fixed ((.p a b :: Γ).map .ordinary), g - 1, some (st ++ [1])⟩],
+              rfl, rfl, ?_⟩
+      intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl
+      · refine ⟨by dsimp; omega, by dsimp; omega,
+          by simp only [Z2LexicalPropositionalBook.wordRows, List.length_cons, List.length_append]; dsimp only [l, m] at hmpos ⊢; omega, ?_⟩
+        have hsub : pc + 1 - pc = 1 := by omega
+        obtain ⟨q0, hq0, hqpc, hqorig, hqst, hqG, hqgr⟩ :=
+          logical_emit_head saved src (st ++ [0]) (pc + 1) (demand body)
+        dsimp only [emit]; rw [List.cons_append, hsub, List.getElem?_cons_succ]
+        rw [List.getElem?_append_left (by rw [emit_length]; omega), hq0]
+        exact matches_logical _ _ hqpc (by rw [hqorig]) hqorig (by rw [hqG]) hqgr (by simp [hqst])
+      · refine ⟨by dsimp; omega, by dsimp; omega,
+          by simp only [Z2LexicalPropositionalBook.wordRows, List.length_cons, List.length_append]; dsimp only [l, m] at hmpos ⊢; omega, ?_⟩
+        have hsub : pc + 1 + l - pc = l + 1 := by omega
+        obtain ⟨q0, hq0, hqpc, hqorig, hqst, hqG, hqgr⟩ :=
+          logical_emit_head tail src (st ++ [1]) (pc + 1 + l) (g - 1)
+        dsimp only [emit]; rw [List.cons_append, hsub, List.getElem?_cons_succ]
+        rw [List.getElem?_append_right (by rw [emit_length]; exact Nat.le_refl _)]
+        rw [emit_length, Nat.sub_self, hq0]
+        exact matches_logical _ _ hqpc (by rw [hqorig]) hqorig (by rw [hqG]) hqgr (by simp [hqst])
+    · obtain ⟨es, hll, hmap, hall⟩ := ihB (st ++ [0]) (pc + 1) (demand body) hb
+      refine ⟨es, hll, hmap, ?_⟩
+      intro e he
+      obtain ⟨hlt, hge, hlt2, hany⟩ := hall e he
+      refine ⟨hlt, by omega,
+        by simp only [Z2LexicalPropositionalBook.wordRows, List.length_cons, List.length_append]; omega, ?_⟩
+      have hidx : e.pc - pc = (e.pc - (pc + 1)) + 1 := by omega
+      dsimp only [emit]; rw [List.cons_append, hidx, List.getElem?_cons_succ]
+      rw [List.getElem?_append_left (by rw [emit_length]; omega)]
+      exact hany
+    · obtain ⟨es, hll, hmap, hall⟩ := ihT (st ++ [1]) (pc + 1 + l) (g - 1) ht
+      refine ⟨es, hll, hmap, ?_⟩
+      intro e he
+      obtain ⟨hlt, hge, hlt2, hany⟩ := hall e he
+      refine ⟨hlt, by omega,
+        by simp only [Z2LexicalPropositionalBook.wordRows, List.length_cons, List.length_append]; dsimp only [l, m] at hlt2 ⊢; omega, ?_⟩
+      have hidx : e.pc - pc = (e.pc - (pc + 1 + l) + l) + 1 := by omega
+      dsimp only [emit]; rw [List.cons_append, hidx, List.getElem?_cons_succ]
+      rw [List.getElem?_append_right (by rw [emit_length]; omega)]
+      rw [emit_length, Nat.add_sub_cancel]
+      exact hany
+
+theorem logical_demand_le_rank (d : Depth) (l : Leaf)
+    (c : Z2LexicalPropositionalCompiler.LeafCode d l)
+    (hc : Z2LexicalPropositionalCompiler.leafCode d l = some c) :
+    demand c.raw ≤ Z2LexicalSignedBook.rank c.goal + 1 := by
+  cases l <;> simp [Z2LexicalPropositionalCompiler.leafCode] at hc <;> subst c <;>
+    simp [demand, Z2LexicalPropositionalCompiler.Words.distribution,
+      Z2LexicalPropositionalCompiler.Words.weakening,
+      Z2LexicalPropositionalCompiler.Words.caseAnalysis,
+      Z2LexicalPropositionalCompiler.Words.identity,
+      Z2LexicalPropositionalCompiler.Words.falseElim,
+      Z2LexicalPropositionalCompiler.Words.negElim,
+      Z2LexicalPropositionalCompiler.Words.andIntro,
+      Z2LexicalPropositionalCompiler.Words.projection,
+      Z2LexicalPropositionalCompiler.Words.injection,
+      Z2LexicalPropositionalCompiler.Words.orElim,
+      Z2LexicalSignedBook.rank, Z2LexicalSignedBook.arrow] <;> omega
+
+theorem logical_select_complete (r : Z2LexicalClosedBookEmitCore.Row) (l : Leaf) (s) (goal : Formula)
+    (hclass : Z2LexicalClosedBookCoverage.classify l = .logical)
+    (hhead : r.head = .pendingLeaf l s)
+    (hinfer : (Z2LexicalHilbertIngress.Proof.ax l).infer r.origin.depth = some goal)
+    (hphase : r.phase = .pending) (hframe : r.frame = [.kont goal])
+    (hgrade : Z2LexicalSignedBook.rank goal + 1 ≤ r.grade) :
+    ∃ p, select (.original r) = some p ∧ p.src = r.origin ∧ p.leaf = l ∧ p.grade = r.grade := by
+  have hsup : Z2LexicalPropositionalCompiler.supportedLeaf l = true := by
+    cases l <;> simp [Z2LexicalClosedBookCoverage.classify,
+      Z2LexicalPropositionalCompiler.supportedLeaf] at hclass ⊢
+  rw [← Z2LexicalPropositionalCompiler.leafCode_supported r.origin.depth l] at hsup
+  obtain ⟨c, hc⟩ := Option.isSome_iff_exists.mp hsup
+  have hgoal : c.goal = goal := by
+    have hinf := hinfer
+    simp only [Z2LexicalHilbertIngress.Proof.infer, c.exactLeaf, Bind.bind, Option.bind] at hinf
+    split at hinf <;> simp at hinf
+    exact hinf
+  subst hgoal
+  have hdem : demand c.raw ≤ r.grade :=
+    Nat.le_trans (logical_demand_le_rank r.origin.depth l c hc) hgrade
+  refine ⟨⟨r.origin, l, c, r.grade, hdem⟩, ?_, rfl, rfl, rfl⟩
+  simp [select, hhead, hc, hinfer, hphase, hframe, hdem]
+
+end Logical
+
+/-! ### Section 3: Quantifiers (`EmitQuant` and `EmitAll`) -/
+
+section Quant
+open Z2LexicalClosedBookEmitQuant
+
+theorem quant_word_size_pos {Γ : List Port} (w : Word Γ) : 1 ≤ w.size := by
+  cases w <;> simp [Word.size] <;> omega
+
+theorem quant_rows_pcs {Γ : List Port} (w : Word Γ) (o : Origin) (st : List Nat)
+    (d : Depth) (pc grade : Nat) :
+    (rows o w st d pc grade).map Row.pc = List.range' pc w.size := by
+  induction w generalizing st d pc grade with
+  | call => rfl
+  | save f caps p q ihp ihq =>
+    simp only [rows, List.map_cons, List.map_append, Word.size]
+    rw [ihp, ihq]
+    have h1 := @List.range'_append pc 1 p.size 1
+    have h2 := @List.range'_append pc (1 + p.size) q.size 1
+    simp only [Nat.one_mul] at h1 h2
+    change (List.range' pc 1 ++ List.range' (pc + 1) p.size) ++
+      List.range' (pc + 1 + p.size) q.size = List.range' pc (1 + p.size + q.size)
+    rw [h1]
+    have heq : pc + (1 + p.size) = pc + 1 + p.size := by omega
+    rw [← heq, h2]
+
+theorem quant_rows_origin {Γ : List Port} (w : Word Γ) (o : Origin) (st : List Nat)
+    (d : Depth) (pc grade : Nat) {r : Row} (hr : r ∈ rows o w st d pc grade) :
+    r.author = o := by
+  induction w generalizing st d pc grade r with
+  | call => simp only [rows, List.mem_singleton] at hr; subst r; rfl
+  | save f caps p q ihp ihq =>
+    simp only [rows, List.mem_cons, List.mem_append] at hr
+    rcases hr with (rfl | hp) | hq
+    · rfl
+    · exact ihp _ _ _ _ hp
+    · exact ihq _ _ _ _ hq
+
+theorem quant_rows_head {Γ : List Port} (w : Word Γ) (o : Origin) (st : List Nat)
+    (d : Depth) (pc grade : Nat) :
+    ∃ r, (rows o w st d pc grade)[0]? = some r ∧
+      r.pc = pc ∧ r.author = o ∧ r.site = st ∧ r.scope = d ∧ r.frame = Γ ∧ r.grade = grade := by
+  cases w <;> exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+private theorem selectPorts_slots {Γ Δ : List Port} (cs : Slots Γ Δ) :
+    Z2LexicalClosedBookCoverage.selectPorts Γ cs.erasure = some Δ := by
+  induction cs with
+  | nil => rfl
+  | cons a _ ih =>
+    unfold Z2LexicalClosedBookCoverage.selectPorts at ih ⊢
+    simp [Slots.erasure, a.exactAt, ih]
+
+private theorem matches_quant (e : Link) (r : Row)
+    (hpc : r.pc = e.pc) (hscope : r.scope = e.scope)
+    (horig : r.author = e.origin) (hframe : view r.frame = e.frame)
+    (hgrade : r.grade = e.grade)
+    (hsite : e.codeSite.all (fun expected => r.site == expected) = true) :
+    e.matches (.previous (.quantified r)) = true := by
+  simp [Link.matches, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+    Z2LexicalClosedBookEmitQuant.MixedRow.pc,
+    scope, origin, Z2LexicalClosedBookCoverage.frame, Z2LexicalClosedBookCoverage.grade,
+    site, hpc, hscope, horig, hframe, hgrade]
+  simpa using hsite
+
+theorem quant_internal_links {Γ : List Port} (w : Word Γ) (o : Origin) (st : List Nat)
+    (d : Depth) (pc grade : Nat) {r : Row} (hr : r ∈ rows o w st d pc grade) :
+    ∃ es, quantLinks r = some es ∧
+      es.map Link.pc = (MixedRow.quantified r).links ∧
+      ∀ e ∈ es, r.pc < e.pc ∧ pc ≤ e.pc ∧ e.pc < pc + w.size ∧
+        ((rows o w st d pc grade)[e.pc - pc]?).any
+          (fun q' => e.matches (.previous (.quantified q'))) = true := by
+  induction w generalizing st d pc grade r with
+  | call =>
+    simp only [rows, List.mem_singleton] at hr; subst r
+    exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  | @save Γ Δ f caps p q ihp ihq =>
+    have hppos : 1 ≤ p.size := quant_word_size_pos p
+    have hqpos : 1 ≤ q.size := quant_word_size_pos q
+    simp only [rows, List.mem_cons, List.mem_append] at hr
+    rcases hr with (rfl | hp) | hq
+    · refine ⟨[⟨pc + 1, f.formal.elim d d.enter, o, view (f.inputs ++ f.captured Δ), p.need, some (st ++ [0])⟩,
+               ⟨pc + 1 + p.size, d, o, view (f.port :: Γ), grade - 1, some (st ++ [1])⟩],
+              ?_, rfl, ?_⟩
+      · simp [quantLinks, Z2LexicalClosedBookCoverage.quantSaveLinks, selectPorts_slots]
+      · intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+        rcases he with rfl | rfl
+        · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Word.size]; omega, ?_⟩
+          have hsub : pc + 1 - pc = 1 := by omega
+          obtain ⟨q0, hq0, hqpc, hqorig, hqst, hqsc, hqfr, hqgr⟩ :=
+            quant_rows_head p o (st ++ [0]) (f.formal.elim d d.enter) (pc + 1) p.need
+          dsimp only [rows]; rw [List.cons_append, hsub, List.getElem?_cons_succ]
+          rw [List.getElem?_append_left (by rw [rows_length]; omega), hq0]
+          exact matches_quant _ _ hqpc hqsc hqorig (by rw [hqfr]) hqgr (by simp [hqst])
+        · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp [Word.size]; omega, ?_⟩
+          have hsub : pc + 1 + p.size - pc = p.size + 1 := by omega
+          obtain ⟨q0, hq0, hqpc, hqorig, hqst, hqsc, hqfr, hqgr⟩ :=
+            quant_rows_head q o (st ++ [1]) d (pc + 1 + p.size) (grade - 1)
+          dsimp only [rows]; rw [List.cons_append, hsub, List.getElem?_cons_succ]
+          rw [List.getElem?_append_right (by rw [rows_length]; exact Nat.le_refl _)]
+          rw [rows_length, Nat.sub_self, hq0]
+          exact matches_quant _ _ hqpc hqsc hqorig (by rw [hqfr]) hqgr (by simp [hqst])
+    · obtain ⟨es, hql, hmap, hall⟩ := ihp (st ++ [0]) (f.formal.elim d d.enter) (pc + 1) p.need hp
+      refine ⟨es, hql, hmap, ?_⟩
+      intro e he
+      obtain ⟨hlt, hge, hlt2, hany⟩ := hall e he
+      refine ⟨hlt, by omega, by simp [Word.size]; omega, ?_⟩
+      have hidx : e.pc - pc = (e.pc - (pc + 1)) + 1 := by omega
+      dsimp only [rows]; rw [List.cons_append, hidx, List.getElem?_cons_succ]
+      rw [List.getElem?_append_left (by rw [rows_length]; omega)]
+      exact hany
+    · obtain ⟨es, hql, hmap, hall⟩ := ihq (st ++ [1]) d (pc + 1 + p.size) (grade - 1) hq
+      refine ⟨es, hql, hmap, ?_⟩
+      intro e he
+      obtain ⟨hlt, hge, hlt2, hany⟩ := hall e he
+      refine ⟨hlt, by omega, by simp [Word.size]; omega, ?_⟩
+      have hidx : e.pc - pc = (e.pc - (pc + 1 + p.size) + p.size) + 1 := by omega
+      dsimp only [rows]; rw [List.cons_append, hidx, List.getElem?_cons_succ]
+      rw [List.getElem?_append_right (by rw [rows_length]; omega)]
+      rw [rows_length, Nat.add_sub_cancel]
+      exact hany
+
+theorem quant_plan_need_le_rank (p : Plan) :
+    p.word.need ≤ Z2LexicalSignedBook.rank p.goal + 1 := by
+  cases p with
+  | dist s a b =>
+    have hneed : (Plan.dist s a b).word.need = 5 := rfl
+    rw [hneed]
+    simp [Plan.goal, Z2LexicalSignedBook.rank, Z2LexicalSignedBook.arrow]
+    try omega
+  | intro w a =>
+    have hneed : (Plan.intro w a).word.need = 3 := rfl
+    rw [hneed]
+    simp [Plan.goal, Z2LexicalSignedBook.rank, Z2LexicalSignedBook.arrow]
+    try omega
+  | elim s a b =>
+    have hneed : (Plan.elim s a b).word.need = 5 := rfl
+    rw [hneed]
+    simp [Plan.goal, Z2LexicalSignedBook.rank, Z2LexicalSignedBook.arrow]
+    try omega
+
+private theorem call_width_eq {Γ : List Port} (w : Word Γ)
+    (h : match w with | .call .. => True | _ => False) :
+    w.width = frameWidth Γ := by
+  cases w <;> simp_all [Word.width]
+
+private theorem call_checkedScope_eq {Γ : List Port} (w : Word Γ) (d : Depth)
+    (h : match w with | .call i .. => i.arg.all (·.scoped d) = true | _ => False) :
+    w.checkedScope d = Γ.all (Z2LexicalClosedBookEmitComp.portScoped d) := by
+  cases w <;> simp_all [Word.checkedScope]
+
+theorem quant_plan_width_le_cap (p : Plan) : p.word.width ≤ p.cap := by
+  cases p with
+  | dist s a b =>
+    dsimp only [Plan.word, Plan.cap, dist]
+    simp only [Word.width]
+    repeat' rw [call_width_eq _ trivial]
+    simp only [frameWidth, Plan.goal, Form.port, Form.inputs, Form.captured, Form.formal, weakenPort,
+      List.map, List.foldl, List.cons_append, List.nil_append]
+    repeat' apply Nat.max_le.mpr; constructor
+    all_goals
+      simp [Z2LexicalSignedBook.Port.width, Z2LexicalSignedBook.rank, Z2LexicalSignedBook.arrow]
+      try omega
+  | intro w a =>
+    dsimp only [Plan.word, Plan.cap, introEx]
+    simp only [Word.width]
+    repeat' rw [call_width_eq _ trivial]
+    simp only [frameWidth, Plan.goal, Form.port, Form.inputs, Form.captured, Form.formal,
+      List.map, List.foldl, List.cons_append, List.nil_append]
+    repeat' apply Nat.max_le.mpr; constructor
+    all_goals
+      simp [Z2LexicalSignedBook.Port.width, Z2LexicalSignedBook.rank, Z2LexicalSignedBook.arrow]
+      try omega
+  | elim s a b =>
+    dsimp only [Plan.word, Plan.cap, elimEx]
+    simp only [Word.width]
+    repeat' rw [call_width_eq _ trivial]
+    simp only [frameWidth, Plan.goal, Form.port, Form.inputs, Form.captured, Form.formal, weakenPort,
+      List.map, List.foldl, List.cons_append, List.nil_append]
+    repeat' apply Nat.max_le.mpr; constructor
+    all_goals
+      simp [Z2LexicalSignedBook.Port.width, Z2LexicalSignedBook.rank, Z2LexicalSignedBook.arrow]
+      try omega
+
+theorem quant_plan_scope (d : Depth) (p : Plan)
+    (h : (Z2LexicalHilbertIngress.Proof.ax p.leaf).infer d = some p.goal) :
+    p.word.checkedScope d = true := by
+  have sc := Z2LexicalHilbertIngressTotal.inferScope d
+    (Z2LexicalHilbertIngress.Proof.ax p.leaf) p.goal h
+  cases p with
+  | dist s a b =>
+    simp only [Plan.goal, Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at sc
+    have ha : a.scopedB (d.enter s) = true := sc.2.1
+    have hb : b.scopedB (d.enter s) = true := sc.2.2
+    have hw1 := Z2LexicalHilbertIngressTotal.weakenScope d s (.all s (.imp a b))
+      (by simp [Z2LexicalHilbertIngress.Formula.scopedB, ha, hb])
+    have hw2 := Z2LexicalHilbertIngressTotal.weakenScope d s (.all s a)
+      (by simp [Z2LexicalHilbertIngress.Formula.scopedB, ha])
+    have hfresh : (match s with | .num => Arg.num (.var 0) | .set => Arg.set 0).scoped (d.enter s) = true := by
+      cases s <;> simp [Arg.scoped, Tm.scoped, Depth.enter]
+    dsimp only [Plan.word, dist]
+    simp only [Word.checkedScope]
+    repeat' first | rw [call_checkedScope_eq _ _ rfl] | rw [call_checkedScope_eq _ _ (by simpa [Invocation.arg] using! hfresh)]
+    simp [ret, Word.checkedScope, Invocation.arg, Plan.goal, Form.inputs, Form.port, Form.captured, Form.formal,
+      weakenPort, Z2LexicalClosedBookEmitComp.portScoped, Z2LexicalHilbertIngress.Formula.scopedB,
+      ha, hb, hw1, hw2]
+  | intro w a =>
+    by_cases ok : (w.scoped d && a.scopedB (d.enter w.ty)) = true
+    · have hw := (Bool.and_eq_true _ _).mp ok
+      have ha := Z2LexicalHilbertIngressTotal.instantiateScope d w a hw.1 hw.2
+      dsimp only [Plan.word, introEx]
+      simp only [Word.checkedScope]
+      repeat' first | rw [call_checkedScope_eq _ _ rfl] | rw [call_checkedScope_eq _ _ (by simpa [Invocation.arg] using! hw.1)]
+      simp [ret, Word.checkedScope, Invocation.arg, Plan.goal, Form.inputs, Form.port, Form.captured, Form.formal,
+        Z2LexicalClosedBookEmitComp.portScoped, Z2LexicalHilbertIngress.Formula.scopedB,
+        hw.2, ha]
+    · simp only [Plan.leaf, Z2LexicalHilbertIngress.Proof.infer,
+        Z2LexicalHilbertIngress.Leaf.formula, ok] at h
+      cases h
+  | elim s a b =>
+    simp only [Plan.goal, Z2LexicalHilbertIngress.Formula.scopedB, Bool.and_eq_true] at sc
+    have ha : a.scopedB (d.enter s) = true := sc.1.1
+    have hb : b.scopedB d = true := sc.2.2
+    have hbw : (b.weaken s).scopedB (d.enter s) = true :=
+      Z2LexicalHilbertIngressTotal.weakenScope d s b hb
+    have hhw : (Z2LexicalHilbertIngress.Formula.all s (.imp a (b.weaken s))).scopedB d = true := by
+      simp [Z2LexicalHilbertIngress.Formula.scopedB, ha, hbw]
+    have hhw' := Z2LexicalHilbertIngressTotal.weakenScope d s _ hhw
+    have hfresh : (match s with | .num => Arg.num (.var 0) | .set => Arg.set 0).scoped (d.enter s) = true := by
+      cases s <;> simp [Arg.scoped, Tm.scoped, Depth.enter]
+    dsimp only [Plan.word, elimEx]
+    simp only [Word.checkedScope]
+    repeat' first | rw [call_checkedScope_eq _ _ rfl] | rw [call_checkedScope_eq _ _ (by simpa [Invocation.arg] using! hfresh)]
+    simp [ret, Word.checkedScope, Plan.goal, Form.inputs, Form.port, Form.captured, Form.formal, Invocation.arg,
+      weakenPort, Z2LexicalClosedBookEmitComp.portScoped, Z2LexicalHilbertIngress.Formula.scopedB,
+      ha, hb, hbw, hhw']
+
+theorem quant_select_complete (r : CoreRow) (l : Leaf) (s) (p : Plan) (goal : F)
+    (hplan : ofLeaf l = some p)
+    (hhead : r.head = .pendingLeaf l s)
+    (hinfer : (Z2LexicalHilbertIngress.Proof.ax l).infer r.origin.depth = some goal)
+    (hphase : r.phase = .pending) (hframe : r.frame = [.kont goal])
+    (hgrade : Z2LexicalSignedBook.rank goal + 1 ≤ r.grade) :
+    ∃ q, select r = some q ∧ q.original = r ∧ q.plan = p := by
+  have hl := ofLeaf_exact hplan
+  subst hl
+  have hgoal : goal = p.goal := by
+    cases p with
+    | dist s a b =>
+      simp [Plan.leaf, Z2LexicalHilbertIngress.Proof.infer,
+        Z2LexicalHilbertIngress.Leaf.formula, Bind.bind, Option.bind] at hinfer
+      exact hinfer.2.symm
+    | intro w a =>
+      by_cases ok : (w.scoped r.origin.depth && a.scopedB (r.origin.depth.enter w.ty)) = true
+      · simp [Plan.leaf, Z2LexicalHilbertIngress.Proof.infer,
+          Z2LexicalHilbertIngress.Leaf.formula, Bind.bind, Option.bind, ok] at hinfer
+        exact hinfer.2.symm
+      · simp [Plan.leaf, Z2LexicalHilbertIngress.Proof.infer,
+          Z2LexicalHilbertIngress.Leaf.formula, Bind.bind, Option.bind, ok] at hinfer
+    | elim s a b =>
+      simp [Plan.leaf, Z2LexicalHilbertIngress.Proof.infer,
+        Z2LexicalHilbertIngress.Leaf.formula, Bind.bind, Option.bind] at hinfer
+      exact hinfer.2.symm
+  subst hgoal
+  have hneed : p.word.need ≤ r.grade := Nat.le_trans (quant_plan_need_le_rank p) hgrade
+  have hsc : p.word.checkedScope r.origin.depth = true := quant_plan_scope r.origin.depth p hinfer
+  have hcap : p.word.width ≤ p.cap := quant_plan_width_le_cap p
+  refine ⟨⟨r, p, hneed, hsc, hcap⟩, ?_, rfl, rfl⟩
+  simp [select, hhead, hplan, hinfer, hphase, hframe, hneed, hsc, hcap]
+
+theorem all_plan_fuel_le_rank (p : Z2LexicalClosedBookEmitAll.Plan) :
+    p.fuel ≤ Z2LexicalSignedBook.rank p.goal + 1 := by
+  cases p <;>
+    simp [Z2LexicalClosedBookEmitAll.Plan.fuel, Z2LexicalClosedBookEmitAll.Plan.goal,
+      Z2LexicalSignedBook.rank, Z2LexicalSignedBook.arrow] <;> omega
+
+theorem all_select_complete (r : CoreRow) (l : Leaf) (s) (p : Z2LexicalClosedBookEmitAll.Plan)
+    (goal : F)
+    (hplan : Z2LexicalClosedBookEmitAll.ofLeaf l = some p)
+    (hhead : r.head = .pendingLeaf l s)
+    (hinfer : (Z2LexicalHilbertIngress.Proof.ax l).infer r.origin.depth = some goal)
+    (hphase : r.phase = .pending) (hframe : r.frame = [.kont goal])
+    (hgrade : Z2LexicalSignedBook.rank goal + 1 ≤ r.grade) :
+    ∃ q, Z2LexicalClosedBookEmitAll.select r = some q ∧ q.original = r ∧ q.plan = p := by
+  have hl := Z2LexicalClosedBookEmitAll.ofLeaf_exact hplan
+  subst hl
+  have hgoal : goal = p.goal := by
+    cases p with
+    | spec w a =>
+      by_cases ok : (w.scoped r.origin.depth && a.scopedB (r.origin.depth.enter w.ty)) = true
+      · simp [Z2LexicalClosedBookEmitAll.Plan.leaf, Z2LexicalHilbertIngress.Proof.infer,
+          Z2LexicalHilbertIngress.Leaf.formula, Bind.bind, Option.bind, ok] at hinfer
+        exact hinfer.2.symm
+      · simp [Z2LexicalClosedBookEmitAll.Plan.leaf, Z2LexicalHilbertIngress.Proof.infer,
+          Z2LexicalHilbertIngress.Leaf.formula, Bind.bind, Option.bind, ok] at hinfer
+    | vac s a =>
+      simp [Z2LexicalClosedBookEmitAll.Plan.leaf, Z2LexicalHilbertIngress.Proof.infer,
+        Z2LexicalHilbertIngress.Leaf.formula, Bind.bind, Option.bind] at hinfer
+      exact hinfer.2.symm
+  subst hgoal
+  exact Z2LexicalClosedBookEmitAll.select_complete r p s hhead hinfer hphase hframe
+    (Nat.le_trans (all_plan_fuel_le_rank p) hgrade)
+
+end Quant
+
+/-! ### Section 4: Subset Induction (`EmitInd`) -/
+
+section Ind
+open Z2LexicalClosedBookEmitInd
+
+theorem ind_emit_pcs (o : Origin) (pc g : Nat) :
+    (emit o pc g).map Row.pc = List.range' pc 17 := by
+  simp [emit, List.range', Nat.add_assoc]
+
+theorem ind_emit_origin (o : Origin) (pc g : Nat) {r : Row} (hr : r ∈ emit o pc g) :
+    r.origin = o := by
+  simp only [emit, List.mem_cons, List.not_mem_nil, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl <;> rfl
+
+theorem ind_emit_head (o : Origin) (pc g : Nat) :
+    ∃ r, (emit o pc g)[0]? = some r ∧
+      r.pc = pc ∧ r.origin = o ∧ r.scope = o.depth ∧
+      r.view = .fixed [.kont goal] ∧ r.grade = g :=
+  ⟨_, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem ind_select_complete (r : CoreRow) (g : F)
+    (hhead : r.head = .pendingLeaf .subsetInd
+      (Z2LexicalSignedBook.emit r.origin.depth r.origin.path .subsetInd))
+    (hinfer : (Z2LexicalHilbertIngress.Proof.ax .subsetInd).infer r.origin.depth = some g)
+    (hphase : r.phase = .pending) (hframe : r.frame = [.kont g])
+    (hgrade : max (Z2LexicalSignedBook.rank g + 1)
+      (((Z2LexicalSignedBook.emit r.origin.depth r.origin.path .subsetInd).map (·.cap)).getD 0) ≤ r.grade) :
+    ∃ p, select r = some p ∧ p.original = r := by
+  have hg : g = goal := by
+    have h1 := goal_checked r.origin.depth
+    rw [h1] at hinfer
+    exact (Option.some.inj hinfer).symm
+  subst hg
+  have hemit : Z2LexicalSignedBook.emit r.origin.depth r.origin.path .subsetInd =
+      some ⟨r.origin.path, goal, 20, [0], Z2LexicalSignedBook.indRows⟩ := by
+    simp [Z2LexicalSignedBook.emit, goal_checked]
+  rw [hemit] at hgrade
+  simp only [Option.map_some, Option.getD_some] at hgrade
+  have h20 : 20 ≤ r.grade := Nat.le_trans (Nat.le_max_right _ _) hgrade
+  have hval : valid r.origin r.grade = true := check_uniform r.origin r.grade 0 h20
+  refine ⟨⟨r, h20, hval⟩, ?_, rfl⟩
+  simp [select, hhead, hphase, hframe, h20, hval]
+
+private theorem matches_ind (e : Link) (r : Row)
+    (hpc : r.pc = e.pc) (hscope : r.scope = e.scope)
+    (horig : r.origin = e.origin)
+    (hframe : (match r.view with | .fixed Γ => view Γ | .delivery => .delivery) = e.frame)
+    (hgrade : r.grade = e.grade) (hsite : e.codeSite = none) :
+    e.matches (.induction r) = true := by
+  cases hv : r.view <;>
+    simp [Link.matches, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+      scope, origin, Z2LexicalClosedBookCoverage.frame, Z2LexicalClosedBookCoverage.grade,
+      hpc, hscope, horig, hgrade, hsite, hv] at hframe ⊢ <;>
+    exact hframe
+
+theorem ind_internal_links (o : Origin) (pc g : Nat) {r : Row} (hr : r ∈ emit o pc g) :
+    ∃ es, indLinks r = some es ∧
+      es.map Link.pc = (MixedRow.induction r).links ∧
+      ∀ e ∈ es, r.pc < e.pc ∧ pc ≤ e.pc ∧ e.pc < pc + 17 ∧
+        ((emit o pc g)[e.pc - pc]?).any (fun q' => e.matches (.induction q')) = true := by
+  simp only [emit, List.mem_cons, List.not_mem_nil, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl
+  · -- 0 -> 1, 16
+    refine ⟨_, rfl, rfl, ?_⟩
+    intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+    rcases he with rfl | rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 1 - pc = 1 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 16 - pc = 16 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+  · -- 1 -> 2, 15
+    refine ⟨_, rfl, rfl, ?_⟩
+    intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+    rcases he with rfl | rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 2 - pc = 2 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 15 - pc = 15 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+  · -- 2 -> 3, 12
+    refine ⟨_, rfl, rfl, ?_⟩
+    intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+    rcases he with rfl | rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 3 - pc = 3 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 12 - pc = 12 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+  · -- 3 -> 4, 11
+    refine ⟨_, rfl, rfl, ?_⟩
+    intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+    rcases he with rfl | rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 4 - pc = 4 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 11 - pc = 11 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+  · -- 4 -> 5, 10
+    refine ⟨_, rfl, rfl, ?_⟩
+    intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+    rcases he with rfl | rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 5 - pc = 5 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 10 - pc = 10 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+  · -- 5 (batch) -> 6, 9
+    refine ⟨_, rfl, rfl, ?_⟩
+    intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+    rcases he with rfl | rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 6 - pc = 6 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 9 - pc = 9 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+  · -- 6 -> 7, 8
+    refine ⟨_, rfl, rfl, ?_⟩
+    intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+    rcases he with rfl | rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 7 - pc = 7 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 8 - pc = 8 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+  · -- 7 -> []
+    exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  · -- 8 -> []
+    exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  · -- 9 (deliver) -> []
+    exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  · -- 10 -> []
+    exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  · -- 11 -> []
+    exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  · -- 12 -> 13, 14
+    refine ⟨_, rfl, rfl, ?_⟩
+    intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+    rcases he with rfl | rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 13 - pc = 13 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+    · refine ⟨by dsimp; omega, by dsimp; omega, by dsimp; omega, ?_⟩
+      have hsub : pc + 14 - pc = 14 := by omega
+      dsimp only [emit]; rw [hsub]; exact matches_ind _ _ rfl rfl rfl rfl rfl rfl
+  · -- 13 -> []
+    exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  · -- 14 -> []
+    exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  · -- 15 -> []
+    exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+  · -- 16 -> []
+    exact ⟨[], rfl, rfl, fun _ h => by cases h⟩
+
+end Ind
+
+end Z2LexicalClosedBookPatchInv
+
+
+

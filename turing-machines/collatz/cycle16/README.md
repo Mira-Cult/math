@@ -1,5 +1,11 @@
 # 16-state binary Collatz cycle detector
 
+From a blank tape, this 16-state binary machine halts exactly when a
+nontrivial positive Collatz cycle exists. Lean certifies this equivalence.
+An unbounded, nonperiodic orbit is outside the claim.
+
+[Exact table](collatz-cycle16.tm) · [Lean theorem](proofs/SixteenMain.lean)
+
 These machines use one two-way infinite tape indexed by the integers, symbols
 `0` and `1`, and blank `0`. Every transition writes a bit, moves one cell
 left or right, and enters its next state. `Z` alone halts. The state counts
@@ -49,6 +55,12 @@ candidate rounds finish. It explicitly excludes the shortcut cycle {1,2}
 and the ordinary cycle {1,4,2}; shortcut 4 is proved nonperiodic.
 An unbounded nonperiodic trajectory is outside this cycle-detection claim.
 
+
+## Transition atlas
+
+[Open the full transition table (SVG)](../../atlas/collatz16.svg). The complete table below highlights the stop instruction.
+
+[![Collatz cycle detector with the halt arm highlighted](../../atlas/collatz16.svg)](../../atlas/collatz16.svg)
 
 ## Verification and source identity
 

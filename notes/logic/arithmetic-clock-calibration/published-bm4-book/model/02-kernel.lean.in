@@ -1,0 +1,1955 @@
+/-! Finite lexical state for the selected proof-facing CPS calculus.
+This module has no physical matrix state and no semantic values/functions.
+Raw operations are partial on raw data. In particular a proof interface
+label is not a metatheorem saying the corresponding formula is true. -/
+
+namespace Z2LexicalProofKernel
+
+open Z2Source (Fm Depth)
+
+abbrev Site := List Nat
+abbrev BlockId := Nat
+
+/-- Logical identities. Finite physical placements are a separate relation. -/
+inductive Name where
+  | empty
+  | driver
+  | owned (serial : Nat)
+  deriving DecidableEq, Repr
+
+/-- The current position and the specific lifetime occupying it. -/
+structure Ref where
+  pos : Nat
+  serial : Nat
+  deriving DecidableEq, Repr
+
+inductive Value where
+  | num (n : Nat)
+  | set (name : Name)
+  | ref (address : Ref)
+  deriving DecidableEq, Repr
+
+inductive Kind where
+  | num | set | ref
+  deriving DecidableEq, Repr
+
+def Value.kind : Value → Kind
+  | .num _ => .num
+  | .set _ => .set
+  | .ref _ => .ref
+
+/-- The finite formula together with its exact sorted, ordered assignment.
+There is no interpretation or truth query on the formula in this type. -/
+structure Interface where
+  body : Fm
+  numbers : List Nat
+  names : List Name
+  deriving DecidableEq, Repr
+
+def Interface.depth (t : Interface) : Depth :=
+  ⟨t.numbers.length,t.names.length⟩
+
+structure Recipe where
+  source : Site
+  matrix : Fm
+  numbers : List Nat
+  names : List Name
+  deriving DecidableEq, Repr
+
+def Recipe.atNum (r : Recipe) (n : Nat) : Interface :=
+  ⟨r.matrix,n :: r.numbers,r.names⟩
+
+inductive Expr where
+  | slot (i : Nat)
+  | num (n : Nat)
+  | empty
+  | driver
+  | succ (a : Expr)
+  | add (a b : Expr)
+  | mul (a b : Expr)
+  deriving Repr
+
+abbrev Env := List Value
+
+inductive Error where
+  | badBlock | badEnvironment | badArgument | wrongPhase
+  | staleReference | badScope | wrongMarker | wrongPayload
+  | unissuedFirst | outsideClosedProtocol
+  deriving DecidableEq, Repr
+
+def eval (e : Env) : Expr → Except Error Value
+  | .slot i => (e[i]?).elim (.error .badArgument) .ok
+  | .num n => .ok (.num n)
+  | .empty => .ok (.set .empty)
+  | .driver => .ok (.set .driver)
+  | .succ a => do
+      let .num n ← eval e a | throw .badArgument
+      return .num (n+1)
+  | .add a b => do
+      let .num m ← eval e a | throw .badArgument
+      let .num n ← eval e b | throw .badArgument
+      return .num (m+n)
+  | .mul a b => do
+      let .num m ← eval e a | throw .badArgument
+      let .num n ← eval e b | throw .badArgument
+      return .num (m*n)
+
+def evalAll (e : Env) (xs : List Expr) : Except Error Env := xs.mapM (eval e)
+
+def evalNum (e : Env) (x : Expr) : Except Error Nat := do
+  let .num n ← eval e x | throw .badArgument
+  return n
+
+def evalSet (e : Env) (x : Expr) : Except Error Name := do
+  let .set n ← eval e x | throw .badArgument
+  return n
+
+def evalRef (e : Env) (x : Expr) : Except Error Ref := do
+  let .ref a ← eval e x | throw .badArgument
+  return a
+
+structure QuotedInterface where
+  body : Fm
+  nums : List Expr
+  sets : List Expr
+  deriving Repr
+
+def QuotedInterface.instantiate (q : QuotedInterface) (e : Env) :
+    Except Error Interface := do
+  let ns ← q.nums.mapM (evalNum e)
+  let ss ← q.sets.mapM (evalSet e)
+  let t : Interface := ⟨q.body,ns,ss⟩
+  unless t.body.scoped t.depth do throw .badScope
+  return t
+
+/-- Finite authored source blocks. All body references are into the same
+immutable program; a semantic body function is never inspected. -/
+inductive Code where
+  | call (callee : Expr) (args : List Expr)
+  | save (body : BlockId) (arity : Nat) (captures : List Expr)
+      (tag : Option QuotedInterface) (after : BlockId)
+  | batch (count : Expr) (body : BlockId) (arity : Nat) (previous : Expr) (captures : List Expr)
+      (after : BlockId)
+  | newSet (matrix : QuotedInterface) (after : BlockId)
+  | pack (marker numeral payload : Expr) (after : BlockId)
+  | openPack (actualToken actualCaller : Expr)
+  | first0 (after : BlockId)
+  | nextSentinel
+  deriving Repr
+
+structure Block where
+  origin : Site
+  arguments : List Kind
+  code : Code
+  deriving Repr
+
+abbrev Program := List Block
+
+structure Closure where
+  body : BlockId
+  arity : Nat
+  captures : Env
+  tag : Option Interface
+  deriving Repr
+
+/-- The only callable records are closure or terminal. A positive token is
+not an ordinary callable, and cannot stand for an already existing marker. -/
+inductive Record where
+  | closure (body : Closure)
+  | marker (name : Name) (recipe : Recipe)
+  | packed (marker : Ref) (n : Nat) (payload : Ref) (tag : Interface)
+  | terminal (tag : Interface)
+  | initialReceipt
+  deriving Repr
+
+def Record.interface : Record → Option Interface
+  | .closure q => q.tag
+  | .packed _ _ _ t => some t
+  | _ => none
+
+structure Entry where
+  serial : Nat
+  authored : Site
+  value : Record
+  deriving Repr
+
+inductive Focus where
+  | run (pc : BlockId) (env : Env)
+  | invoke (callee : Ref) (args : Env)
+  deriving Repr
+
+structure State where
+  directory : List Entry
+  cursor : Nat
+  nextSerial : Nat
+  firstPending : Bool
+  focus : Focus
+  deriving Repr
+
+structure Result where
+  receiver : Ref
+  receiverOrigin : Site
+  payload : Ref
+  payloadOrigin : Site
+  tag : Interface
+  deriving DecidableEq, Repr
+
+inductive Outcome where
+  | step (state : State)
+  | done (result : Result)
+  deriving Repr
+
+def read (s : State) (r : Ref) : Except Error Entry :=
+  if r.pos < s.cursor then
+    match s.directory[r.pos]? with
+    | some e => if r.serial = e.serial then .ok e else .error .staleReference
+    | none => .error .staleReference
+  else .error .staleReference
+
+def knownName (s : State) : Name → Bool
+  | .empty | .driver => true
+  | .owned i => (s.directory.take s.cursor).any (fun k =>
+      match k.value with | .marker (.owned j) _ => i == j | _ => false)
+
+def activeValue (s : State) : Value → Bool
+  | .num _ => true
+  | .set n => knownName s n
+  | .ref r => match read s r with | .ok _ => true | .error _ => false
+
+def activeEnv (s : State) (e : Env) : Bool := e.all (activeValue s)
+
+/-- Every stored reference carried by a record. The marker's own nominal
+name is not a reference to a proof record. -/
+def Record.references : Record → List Ref
+  | .closure q => q.captures.filterMap (fun | .ref r => some r | _ => none)
+  | .packed m _ a _ => [m,a]
+  | _ => []
+
+def readableBefore (s : State) (pos : Nat) (r : Ref) : Bool :=
+  match read {s with cursor := pos} r with | .ok _ => true | .error _ => false
+
+/-- Includes the complete directory, not just the active cursor prefix.
+Ordinary allocation can put a later cursor beyond previously dormant
+entries; Open may discard them, but must never repair a stale reference
+by relabelling it. This guard is specifically about proof references and
+their exact lifetimes; the full supported nominal/compiler invariant is
+a separate proof obligation. -/
+def directoryRefsOK (s : State) : Bool :=
+  s.directory.zipIdx.all (fun (e,i) => e.value.references.all (readableBefore s i))
+
+def scopeGuard (s : State) : Bool :=
+  decide (s.cursor ≤ s.directory.length) && directoryRefsOK s
+
+def reserve (s : State) (origin : Site) (q : Record) : State × Ref :=
+  let r : Ref := ⟨s.directory.length,s.nextSerial⟩
+  ({s with
+    directory := s.directory ++ [⟨r.serial,origin,q⟩]
+    cursor := r.pos+1
+    nextSerial := s.nextSerial+1}, r)
+
+def enter (p : Program) (s : State) (pc : BlockId) (e : Env) :
+    Except Error Outcome := do
+  let some b := p[pc]? | throw .badBlock
+  unless e.map Value.kind = b.arguments do throw .badEnvironment
+  unless activeEnv s e do throw .badScope
+  return .step {s with focus := .run pc e}
+
+/-- Keep the whole old prefix, append a renamed view of [base,cursor), and
+put the new active cut at the moved token, not at the end of that view. -/
+structure View where
+  base : Nat
+  cursor : Nat
+  serialBase : Nat
+  renamedNames : List (Nat × Nat)
+  deriving Repr
+
+def View.ref (w : View) (r : Ref) : Ref :=
+  if w.base ≤ r.pos && r.pos < w.cursor then
+    ⟨w.cursor + (r.pos-w.base), w.serialBase+r.pos⟩
+  else r
+
+def View.name (w : View) : Name → Name
+  | .owned i => .owned ((w.renamedNames.find? (fun x => x.1 == i)).map Prod.snd |>.getD i)
+  | a => a
+
+def View.value (w : View) : Value → Value
+  | .ref r => .ref (w.ref r)
+  | .set n => .set (w.name n)
+  | .num n => .num n
+
+def View.tag (w : View) (t : Interface) : Interface :=
+  {t with names := t.names.map w.name}
+
+def View.recipe (w : View) (r : Recipe) : Recipe :=
+  {r with names := r.names.map w.name}
+
+def View.record (w : View) : Record → Record
+  | .closure a => .closure {a with captures := a.captures.map w.value, tag := a.tag.map w.tag}
+  | .marker n r => .marker (w.name n) (w.recipe r)
+  | .packed k n r t => .packed (w.ref k) n (w.ref r) (w.tag t)
+  | .terminal t => .terminal (w.tag t)
+  | .initialReceipt => .initialReceipt
+
+def viewAt (s : State) (b : Nat) : View :=
+  let seg := ((s.directory.take s.cursor).drop b).zipIdx b
+  let ns := seg.filterMap (fun (e,i) => match e.value with
+    | .marker (.owned j) _ => some (j,s.nextSerial+i)
+    | _ => none)
+  ⟨b,s.cursor,s.nextSerial,ns⟩
+
+def copyView (s : State) (w : View) (token : Ref) : State :=
+  let old := s.directory.take s.cursor
+  let copied := ((old.drop w.base).zipIdx w.base).map (fun (e,i) =>
+    ⟨w.serialBase+i,e.authored,w.record e.value⟩)
+  {s with
+    directory := old ++ copied
+    cursor := (w.ref token).pos
+    nextSerial := w.serialBase+w.cursor}
+
+def openValue (s : State) (token caller : Ref) : Except Error Outcome := do
+  unless scopeGuard s do throw .badScope
+  let q ← read s token
+  let .packed marker n payload tag := q.value | throw .wrongPayload
+  let m ← read s marker
+  let .marker _ recipe := m.value | throw .wrongMarker
+  let got ← read s payload
+  let saved ← read s caller
+  match saved.value with
+  | .closure _ | .terminal _ => pure ()
+  | _ => throw .wrongPhase
+  unless marker.pos < token.pos && payload.pos < token.pos do throw .badScope
+  unless got.value.interface = some tag ∧ tag = recipe.atNum n do throw .wrongPayload
+  let w := viewAt s marker.pos
+  let new := copyView s w token
+  let moved := w.ref payload
+  -- The saved caller is deliberately *not* forwarded along w.ref.
+  let _ ← read new caller
+  let _ ← read new moved
+  return .step {new with focus := .invoke caller [.ref moved]}
+
+/-- One fixed-layout callback per position: current number, actual preceding
+continuation, unchanged captured roles. The returned head is one reference;
+the full telescope lives only in the ordered directory. -/
+def reserveBatch (body : BlockId) (arity : Nat) (old : Env) (origin : Site) :
+    Nat → State → Ref → State × Ref
+  | 0,s,previous => ({s with cursor := s.directory.length},previous)
+  | n+1,s,previous =>
+      let q : Closure := ⟨body,arity,.num n :: .ref previous :: old,none⟩
+      let (s',r) := reserve s (origin ++ [n]) (.closure q)
+      reserveBatch body arity old origin n s' r
+
+
+def invoke (p : Program) (s : State) (callee : Ref) (args : Env) : Except Error Outcome := do
+  let f ← read s callee
+  match f.value with
+  | .closure q =>
+      unless args.length = q.arity do throw .badArgument
+      enter p s q.body (args ++ q.captures)
+  | .terminal tag =>
+      let [.ref x] := args | throw .badArgument
+      let h ← read s x
+      unless h.value.interface = some tag do throw .wrongPayload
+      return .done ⟨callee,f.authored,x,h.authored,tag⟩
+  | _ => throw .wrongPhase
+
+def run (p : Program) (s : State) (b : Block) (e : Env) : Except Error Outcome := do
+  match b.code with
+  | .call f a =>
+      return .step {s with focus := .invoke (← evalRef e f) (← evalAll e a)}
+  | .save body ar cap tag tail =>
+      let cs ← evalAll e cap
+      unless activeEnv s cs do throw .badScope
+      let t ← tag.mapM (fun q => q.instantiate e)
+      let (s',r) := reserve s b.origin (.closure ⟨body,ar,cs,t⟩)
+      enter p s' tail (.ref r :: e)
+  | .batch count body ar prior cap tail =>
+      let n ← evalNum e count
+      let cs ← evalAll e cap
+      unless activeEnv s cs do throw .badScope
+      let prev ← evalRef e prior
+      let previous ← read s prev
+      match previous.value with
+      | .closure _ | .terminal _ => pure ()
+      | _ => throw .wrongPhase
+      let (s',k) := reserveBatch body ar cs b.origin n s prev
+      enter p s' tail (.ref k :: e)
+  | .newSet f tail =>
+      let ns ← f.nums.mapM (evalNum e)
+      let ss ← f.sets.mapM (evalSet e)
+      unless ss.all (knownName s) do throw .badScope
+      unless f.body.scoped ⟨ns.length+1,ss.length⟩ do throw .badScope
+      let n := Name.owned s.nextSerial
+      let (s',m) := reserve s b.origin (.marker n ⟨b.origin,f.body,ns,ss⟩)
+      enter p s' tail (.set n :: .ref m :: e)
+  | .pack mx nx px tail =>
+      let m ← evalRef e mx
+      let n ← evalNum e nx
+      let a ← evalRef e px
+      let hm ← read s m
+      let ha ← read s a
+      let .marker _ r := hm.value | throw .wrongMarker
+      let t := r.atNum n
+      unless ha.value.interface = some t do throw .wrongPayload
+      let (s',z) := reserve s b.origin (.packed m n a t)
+      enter p s' tail (.ref z :: e)
+  | .openPack u k => openValue s (← evalRef e u) (← evalRef e k)
+  | .first0 tail =>
+      unless s.firstPending do throw .unissuedFirst
+      let (s',x) := reserve {s with firstPending := false} b.origin .initialReceipt
+      enter p s' tail (.num 0 :: .ref x :: e)
+  | .nextSentinel => throw .outsideClosedProtocol
+
+def coreNext (p : Program) (s : State) : Except Error Outcome := do
+  match s.focus with
+  | .invoke k a => invoke p s k a
+  | .run i env =>
+      let some b := p[i]? | throw .badBlock
+      unless env.map Value.kind = b.arguments do throw .badEnvironment
+      unless activeEnv s env do throw .badScope
+      run p s b env
+
+/-- Empty source environment; the caller is the unique old observer record.
+An optional initial First shell is a fact about source linkage, not a real
+arrival manufactured by the compiler. -/
+def start (p : Program) (pc : BlockId) (continuation : Site) (tag : Interface)
+    (useShell : Bool) : Except Error Outcome := do
+  unless tag.body.scoped ⟨0,0⟩ && tag.numbers.isEmpty && tag.names.isEmpty do throw .badScope
+  let k : Ref := ⟨0,0⟩
+  let s : State := ⟨[⟨0,continuation,.terminal tag⟩],1,1,useShell,.invoke k []⟩
+  enter p s pc [.ref k]
+
+end Z2LexicalProofKernel
+
+
+
+/-! Checked entrances and explicit proof obligations for the independent
+lexical core. No unconditional source compiler or BM4 simulation is
+declared here: ClosedSimulation exposes both remaining obligations. -/
+
+namespace Z2LexicalCPS
+
+open Z2LexicalProofKernel
+
+def introState (pc : BlockId) (origin : Site) (tag : Interface) (useShell : Bool) : State :=
+  ⟨[⟨0,origin,.terminal tag⟩],1,1,useShell,.run pc [.ref ⟨0,0⟩]⟩
+
+structure Entrance (p : Program) (pc : BlockId) (tag : Interface) : Type where
+  block : Block
+  atEntry : p[pc]? = some block
+  argumentShape : block.arguments = [.ref]
+  closed : tag.body.scoped ⟨0,0⟩ = true
+  numericClosed : tag.numbers = []
+  nominalClosed : tag.names = []
+
+theorem start_exact {p : Program} {pc : BlockId} {tag : Interface}
+    (h : Entrance p pc tag) (origin : Site) (useShell : Bool) :
+    start p pc origin tag useShell = .ok (.step (introState pc origin tag useShell)) := by
+  simp [start,enter,introState,h.closed,h.numericClosed,h.nominalClosed,
+    h.atEntry,h.argumentShape,activeEnv,activeValue,Z2LexicalProofKernel.read,Value.kind,Bind.bind,Except.bind,Pure.pure,Except.pure]
+
+theorem intro_observer (pc : BlockId) (origin : Site) (tag : Interface) (useShell : Bool) :
+    read (introState pc origin tag useShell) ⟨0,0⟩ =
+      .ok ⟨0,origin,.terminal tag⟩ := rfl
+
+theorem read_outside (s : State) (r : Ref) (h : s.cursor ≤ r.pos) :
+    read s r = .error .staleReference := by
+  simp [Z2LexicalProofKernel.read, Nat.not_lt.mpr h]
+
+theorem reserve_exact (s : State) (origin : Site) (x : Record) :
+    read (reserve s origin x).1 (reserve s origin x).2 =
+      .ok ⟨s.nextSerial,origin,x⟩ := by
+  simp [reserve,Z2LexicalProofKernel.read]
+
+/-- Source evidence for actually entering this body, not unrelated code
+with the same apparent return type. Does not assert reduction succeeds. -/
+structure ClosureEntry (p : Program) (s : State) (receiver : Ref) (args : Env) where
+  issued : Entry
+  closure : Closure
+  owns : read s receiver = .ok issued
+  stored : issued.value = .closure closure
+  arity : args.length = closure.arity
+  block : Block
+  occurrence : p[closure.body]? = some block
+  exactEnv : (args ++ closure.captures).map Value.kind = block.arguments
+  active : activeEnv s (args ++ closure.captures) = true
+
+theorem closure_progress {p : Program} {s : State} {k : Ref} {args : Env}
+    (q : ClosureEntry p s k args) :
+    invoke p s k args = .ok (.step {s with focus := .run q.closure.body (args ++ q.closure.captures)}) := by
+  simp [invoke,enter,q.owns,q.stored,q.arity,q.occurrence,q.exactEnv,q.active,Bind.bind,Except.bind,Pure.pure,Except.pure]
+
+/-- Two reference lifetimes and the concrete payload, not a guessed
+representative of the same packet type. -/
+structure TerminalEntry (s : State) (k x : Ref) where
+  caller : Entry
+  actual : Entry
+  tag : Interface
+  saved : read s k = .ok caller
+  reply : read s x = .ok actual
+  stop : caller.value = .terminal tag
+  body : actual.value.interface = some tag
+
+theorem terminal_exact {p : Program} {s : State} {k x : Ref} (q : TerminalEntry s k x) :
+    invoke p s k [.ref x] = .ok (.done ⟨k,q.caller.authored,x,q.actual.authored,q.tag⟩) := by
+  simp [invoke,q.saved,q.reply,q.stop,q.body,Bind.bind,Except.bind,Pure.pure,Except.pure]
+
+structure TailCall (p : Program) (s : State) (pc : BlockId) (e : Env) where
+  block : Block
+  code : p[pc]? = some block
+  exactEnv : e.map Value.kind = block.arguments
+  active : activeEnv s e = true
+  operator : Expr
+  operands : List Expr
+  selects : block.code = .call operator operands
+  callee : Ref
+  args : Env
+  head : evalRef e operator = .ok callee
+  arguments : evalAll e operands = .ok args
+
+theorem tailCall_progress {p : Program} {s : State} {pc : BlockId} {e : Env}
+    (f : s.focus = .run pc e) (q : TailCall p s pc e) :
+    coreNext p s = .ok (.step {s with focus := .invoke q.callee q.args}) := by
+  simp [coreNext,f,q.code,q.exactEnv,q.active,run,q.selects,q.head,q.arguments,Bind.bind,Except.bind,Pure.pure,Except.pure]
+
+/-- Finite visible successful reductions. A rejected or waiting action
+is not a clock step and is not an observer receipt. -/
+inductive Finishes (p : Program) : State → Result → Prop where
+  | here {s r} : coreNext p s = .ok (.done r) → Finishes p s r
+  | later {s t r} : coreNext p s = .ok (.step t) → Finishes p t r → Finishes p s r
+
+/-- Proof boundary for the complete translated compiler image. A later
+proof must construct ready, transport and observer from the checked
+source and independently constructed local geometry; not from a known
+completed computation. The order is an explicit external premise. -/
+structure ClosedSimulation (p : Program) (R : Type) (below : R → R → Prop)
+    (expected : Result → Prop) where
+  invariant : State → R → Prop
+  ready : ∀ s a, invariant s a → ∃ out, coreNext p s = .ok out
+  transport : ∀ s a t, invariant s a → coreNext p s = .ok (.step t) →
+    ∃ b, below b a ∧ invariant t b
+  observer : ∀ s a r, invariant s a → coreNext p s = .ok (.done r) → expected r
+
+theorem closed_callback {p : Program} {R : Type} {below : R → R → Prop}
+    {expected : Result → Prop} (C : ClosedSimulation p R below expected)
+    (wf : WellFounded below) (s : State) (a : R) (h : C.invariant s a) :
+    ∃ r, Finishes p s r ∧ expected r := by
+  induction a using wf.induction generalizing s with
+  | h a ih =>
+      obtain ⟨out,ho⟩ := C.ready s a h
+      cases out with
+      | done r => exact ⟨r,.here ho,C.observer s a r h ho⟩
+      | step t =>
+          obtain ⟨b,hlt,ht⟩ := C.transport s a t h ho
+          obtain ⟨r,run,ok⟩ := ih b hlt t ht
+          exact ⟨r,.later ho run,ok⟩
+
+/-- Dispatch is a logical lookup, not another paid primary macro. Open
+already leaves an invoke focus; the final Apply is still a distinct step. -/
+def dispatchPhase (s : State) : Nat :=
+  match s.focus with | .run _ _ => 1 | .invoke _ _ => 0
+
+def ShadowLt {R : Type} (raw : R → R → Prop) :=
+  Prod.Lex raw (fun a b : Nat => a < b)
+
+theorem shadow_wf {R : Type} {raw : R → R → Prop} (h : WellFounded raw) :
+    WellFounded (ShadowLt raw) :=
+  ⟨fun (a,b) => Prod.lexAccessible (h.apply a) Nat.lt_wfRel.wf.apply b⟩
+
+theorem tailCall_same_shadow {R : Type} {raw : R → R → Prop}
+    {p : Program} {s : State} {pc : BlockId} {e : Env}
+    (f : s.focus = .run pc e) (q : TailCall p s pc e) (a : R) :
+    ShadowLt raw
+      (a,dispatchPhase {s with focus := .invoke q.callee q.args})
+      (a,dispatchPhase s) := by
+  apply Prod.Lex.right a
+  simp [dispatchPhase,f]
+
+/-- If the requested observation is the paid raw arrival, retain its
+separate strict certificate. A logical terminal result alone cannot supply it. -/
+structure ChargedClosedSimulation (p : Program) (R : Type) (below : R → R → Prop)
+    (expected : Result → Prop) extends ClosedSimulation p R below expected where
+  terminalCharge : ∀ s a r, invariant s a → coreNext p s = .ok (.done r) →
+    ∃ b, below b a
+
+inductive PaidFinish (p : Program) {R : Type} (below : R → R → Prop) :
+    State → R → Result → R → Prop where
+  | arrived {s a r b} : coreNext p s = .ok (.done r) → below b a → PaidFinish p below s a r b
+  | advance {s a t c r b} : coreNext p s = .ok (.step t) → below c a →
+      PaidFinish p below t c r b → PaidFinish p below s a r b
+
+theorem initialized_paid_callback {p : Program} {pc : BlockId} {tag : Interface}
+    {R : Type} {below : R → R → Prop} {expected : Result → Prop}
+    (E : Entrance p pc tag) (origin : Site) (useShell : Bool)
+    (C : ChargedClosedSimulation p R below expected)
+    (wf : WellFounded below) (a : R)
+    (h : C.invariant (introState pc origin tag useShell) a) :
+    start p pc origin tag useShell = .ok (.step (introState pc origin tag useShell)) ∧
+      ∃ r b, PaidFinish p below (introState pc origin tag useShell) a r b ∧ expected r := by
+  refine ⟨start_exact E origin useShell,?_⟩
+  have supported : ∀ s a, C.invariant s a → ∃ r b, PaidFinish p below s a r b ∧ expected r := by
+    intro s a hh
+    induction a using wf.induction generalizing s with
+    | h a ih =>
+        obtain ⟨out,ho⟩ := C.ready s a hh
+        cases out with
+        | done r =>
+            obtain ⟨b,hb⟩ := C.terminalCharge s a r hh ho
+            exact ⟨r,b,.arrived ho hb,C.observer s a r hh ho⟩
+        | step t =>
+            obtain ⟨c,hc,ht⟩ := C.transport s a t hh ho
+            obtain ⟨r,b,fin,ok⟩ := ih c hc t ht
+            exact ⟨r,b,.advance ho hc fin,ok⟩
+  exact supported _ a h
+
+
+
+
+
+
+
+
+
+
+
+end Z2LexicalCPS
+
+
+
+/-! Exact local Open proof for the independent finite lexical directory.
+The old caller is retained; the payload is read in its transported view.
+These lemmas do not assume a primary physical relocation procedure. -/
+namespace Z2LexicalScope
+open Z2LexicalProofKernel
+
+private abbrev fetch := Z2LexicalProofKernel.read
+
+theorem fetch_iff {s : State} {r : Ref} {e : Entry} :
+    fetch s r = .ok e ↔
+      r.pos < s.cursor ∧ s.directory[r.pos]? = some e ∧ r.serial = e.serial := by
+  unfold fetch Z2LexicalProofKernel.read
+  by_cases hp : r.pos < s.cursor
+  · cases hi : s.directory[r.pos]? with
+    | none => simp [hp]
+    | some a =>
+        by_cases hs : r.serial = a.serial
+        · simp [hp,hs]
+          intro he
+          simp [←he]
+        · simp [hp,hs]
+          intro he
+          simpa only [←he] using hs
+  · simp [hp]
+
+/-- Boolean guard reflects hereditary exact reference validity because
+each stored edge targets a strictly earlier index and the correct old serial. -/
+theorem directoryRefs_iff (s : State) :
+    directoryRefsOK s = true ↔
+      ∀ j e, s.directory[j]? = some e → ∀ r ∈ e.value.references,
+        ∃ target, fetch {s with cursor := j} r = .ok target := by
+  constructor
+  · intro hh j e hj r hr
+    have got : (e,j) ∈ s.directory.zipIdx := by
+      apply List.mem_of_getElem? (i:=j)
+      simp [List.getElem?_zipIdx,hj]
+    have allRefs := (List.all_eq_true.mp hh) (e,j) got
+    have h := (List.all_eq_true.mp allRefs) r hr
+    unfold readableBefore at h
+    split at h <;> rename_i x eq
+    · exact ⟨x,eq⟩
+    · contradiction
+  · intro h
+    unfold directoryRefsOK
+    apply List.all_eq_true.mpr
+    intro pair hp
+    rcases pair with ⟨e,j⟩
+    obtain ⟨i,hi⟩ := List.getElem?_of_mem hp
+    simp [List.getElem?_zipIdx] at hi
+    cases he : s.directory[i]? with
+    | none => simp [he] at hi
+    | some x =>
+        have eq : x = e ∧ i = j := by simpa [he] using hi
+        rcases eq with ⟨rfl,rfl⟩
+        apply List.all_eq_true.mpr
+        intro r hr
+        obtain ⟨a,ha⟩ := h i x he r hr
+        simp [readableBefore,ha]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+private theorem view_inside {s : State} {b : Nat} {r : Ref}
+    (h₁ : b ≤ r.pos) (h₂ : r.pos < s.cursor) :
+    (viewAt s b).ref r = ⟨s.cursor+(r.pos-b),s.nextSerial+r.pos⟩ := by
+  simp [viewAt,View.ref,h₁,h₂]
+
+private theorem view_older {s : State} {b : Nat} {r : Ref} (h : r.pos < b) :
+    (viewAt s b).ref r = r := by
+  simp [viewAt,View.ref,Nat.not_le.mpr h]
+
+private theorem appendLook {s : State} {b : Nat} {tok ref : Ref} {e : Entry}
+    (wc : s.cursor ≤ s.directory.length) (tb : b ≤ tok.pos) (tc : tok.pos < s.cursor)
+    (atOld : fetch s ref = .ok e) :
+    fetch (copyView s (viewAt s b) tok) ref = .ok e := by
+  obtain ⟨pc,hi,hs⟩ := fetch_iff.mp atOld
+  have len : (s.directory.take s.cursor).length = s.cursor := by
+    simp [List.length_take,Nat.min_eq_left wc]
+  apply fetch_iff.mpr
+  refine ⟨?_,?_,hs⟩
+  · simp only [copyView,view_inside tb tc]
+    omega
+  · simp only [copyView]
+    rw [List.getElem?_append_left (len.symm ▸ pc), List.getElem?_take_of_lt pc, hi]
+
+private theorem copyLook {s : State} {b : Nat} {tok ref : Ref} {e : Entry}
+    (wc : s.cursor ≤ s.directory.length) (tb : b ≤ tok.pos) (tc : tok.pos < s.cursor)
+    (br : b ≤ ref.pos) (rt : ref.pos < tok.pos)
+    (atOld : fetch s ref = .ok e) :
+    fetch (copyView s (viewAt s b) tok) ((viewAt s b).ref ref) =
+      .ok ⟨s.nextSerial+ref.pos,e.authored,(viewAt s b).record e.value⟩ := by
+  obtain ⟨pc,hi,_⟩ := fetch_iff.mp atOld
+  have len : (s.directory.take s.cursor).length = s.cursor := by
+    simp [List.length_take,Nat.min_eq_left wc]
+  rw [view_inside br pc]
+  apply fetch_iff.mpr
+  refine ⟨?_,?_,rfl⟩
+  · simp only [copyView,view_inside tb tc]
+    omega
+  · change getElem? ((s.directory.take s.cursor) ++
+        (((s.directory.take s.cursor).drop b).zipIdx b).map (fun (e,i) =>
+           (⟨s.nextSerial+i,e.authored,(viewAt s b).record e.value⟩ : Entry)))
+        (s.cursor+(ref.pos-b)) = _
+    have off : s.cursor ≤ s.cursor+(ref.pos-b) := by omega
+    rw [List.getElem?_append_right (len.symm ▸ off),len]
+    have sub : s.cursor+(ref.pos-b)-s.cursor = ref.pos-b := by omega
+    have reidx : b+(ref.pos-b) = ref.pos := by omega
+    rw [sub,List.getElem?_map,List.getElem?_zipIdx,List.getElem?_drop,reidx,
+      List.getElem?_take_of_lt pc,hi]
+    rfl
+
+private theorem valueRefs_view (w : View) (vs : Env) :
+    (vs.map w.value).filterMap (fun | .ref r => some r | _ => none) =
+      (vs.filterMap (fun | .ref r => some r | _ => none)).map w.ref := by
+  induction vs with
+  | nil => rfl
+  | cons x xs ih =>
+      cases x <;> simp [View.value,ih]
+
+theorem recordRefs_view (w : View) (e : Record) :
+    (w.record e).references = e.references.map w.ref := by
+  cases e with
+  | closure q => exact valueRefs_view w q.captures
+  | marker _ _ | packed _ _ _ _ | terminal _ | initialReceipt => rfl
+
+private theorem lookup_same {s t : State} (dir : s.directory = t.directory)
+    (cursor : s.cursor = t.cursor) (r : Ref) : fetch s r = fetch t r := by
+  simp only [fetch,Z2LexicalProofKernel.read,dir,cursor]
+
+/-- A constructive lexical copy preserves exact reference validity on
+the entire resulting directory, including declarations beyond the new cut. -/
+theorem copy_scope (s : State) (b : Nat) (tok : Ref)
+    (wc : s.cursor ≤ s.directory.length)
+    (safe : directoryRefsOK s = true) :
+    directoryRefsOK (copyView s (viewAt s b) tok) = true := by
+  apply (directoryRefs_iff _).mpr
+  intro j e hj r hr
+  let pre := s.directory.take s.cursor
+  let w := viewAt s b
+  let copied := ((pre.drop b).zipIdx b).map (fun (x,i) =>
+    (⟨s.nextSerial+i,x.authored,w.record x.value⟩ : Entry))
+  have len : pre.length = s.cursor := by simp [pre,List.length_take,Nat.min_eq_left wc]
+  change (pre ++ copied)[j]? = some e at hj
+  have scope := (directoryRefs_iff s).mp safe
+  by_cases before : j < s.cursor
+  · rw [List.getElem?_append_left (len.symm ▸ before)] at hj
+    change (s.directory.take s.cursor)[j]? = some e at hj
+    rw [List.getElem?_take_of_lt before] at hj
+    obtain ⟨v,hv⟩ := scope j e hj r hr
+    obtain ⟨rj,atR,idR⟩ := fetch_iff.mp hv
+    have rc : r.pos < s.cursor := Nat.lt_trans rj before
+    refine ⟨v,fetch_iff.mpr ⟨rj,?_,idR⟩⟩
+    change (pre ++ copied)[r.pos]? = some v
+    rw [List.getElem?_append_left (len.symm ▸ rc)]
+    exact (List.getElem?_take_of_lt rc).trans atR
+  · have ge : s.cursor ≤ j := Nat.le_of_not_lt before
+    let z := b+(j-s.cursor)
+    rw [List.getElem?_append_right (len.symm ▸ ge),len] at hj
+    change (((pre.drop b).zipIdx b).map (fun (x,i) =>
+      (⟨s.nextSerial+i,x.authored,w.record x.value⟩ : Entry)))[j-s.cursor]? = some e at hj
+    rw [List.getElem?_map,List.getElem?_zipIdx,List.getElem?_drop] at hj
+    change (pre[z]?.map (fun x => (x,z))).map (fun (x,i) =>
+      (⟨s.nextSerial+i,x.authored,w.record x.value⟩ : Entry)) = some e at hj
+    cases hpre : pre[z]? with
+    | none => simp [hpre] at hj
+    | some a =>
+        have zh : z < s.cursor := by
+          change (s.directory.take s.cursor)[z]? = some a at hpre
+          by_cases h : z < s.cursor
+          · exact h
+          · rw [List.getElem?_take_eq_none (Nat.le_of_not_lt h)] at hpre
+            cases hpre
+        have hz : s.directory[z]? = some a := (List.getElem?_take_of_lt zh).symm.trans hpre
+        simp [hpre] at hj
+        subst e
+        change r ∈ (w.record a.value).references at hr
+        rw [recordRefs_view] at hr
+        obtain ⟨ref,hmem,rfl⟩ := List.mem_map.mp hr
+        obtain ⟨v,hv⟩ := scope z a hz ref hmem
+        obtain ⟨rv,hrv,hid⟩ := fetch_iff.mp hv
+        have rc : ref.pos < s.cursor := Nat.lt_trans rv zh
+        have liveOld : fetch s ref = .ok v := fetch_iff.mpr ⟨rc,hrv,hid⟩
+        rcases Nat.lt_or_ge ref.pos b with older | later
+        · have eqw : w.ref ref = ref := view_older older
+          rw [eqw]
+          have le : ref.pos < j := Nat.lt_of_lt_of_le rc ge
+          refine ⟨v,fetch_iff.mpr ⟨le,?_,hid⟩⟩
+          change (pre ++ copied)[ref.pos]? = some v
+          rw [List.getElem?_append_left (len.symm ▸ rc)]
+          exact (List.getElem?_take_of_lt rc).trans hrv
+        · let token' : Ref := ⟨z,a.serial⟩
+          have bz : b ≤ z := by dsimp [z]; omega
+          have hcopy := copyLook (tok:=token') wc bz zh later rv liveOld
+          have moved : (copyView s (viewAt s b) token').cursor = j := by
+            simp only [copyView,view_inside (r:=token') bz zh]
+            change s.cursor+(z-b) = j
+            dsimp [z]
+            omega
+          refine ⟨⟨s.nextSerial+ref.pos,v.authored,(viewAt s b).record v.value⟩,?_⟩
+          exact (lookup_same (s:={copyView s (viewAt s b) tok with cursor:=j})
+            (t:=copyView s (viewAt s b) token') rfl moved.symm (w.ref ref)).trans hcopy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/-- The actual supplied Open producer site and caller. No post-step
+readability or outcome equation is a premise. -/
+structure OpenGuard (s : State) (tok caller : Ref) where
+  checked : scopeGuard s = true
+  bounded : s.cursor ≤ s.directory.length
+  tokenEntry : Entry
+  marker : Ref
+  n : Nat
+  payload : Ref
+  tag : Interface
+  tokenRead : fetch s tok = .ok tokenEntry
+  tokenRole : tokenEntry.value = .packed marker n payload tag
+  markerEntry : Entry
+  name : Name
+  recipe : Recipe
+  markerRead : fetch s marker = .ok markerEntry
+  markerRole : markerEntry.value = .marker name recipe
+  payloadEntry : Entry
+  payloadRead : fetch s payload = .ok payloadEntry
+  payloadRole : payloadEntry.value.interface = some tag
+  recipeRole : tag = recipe.atNum n
+  callerEntry : Entry
+  callerRead : fetch s caller = .ok callerEntry
+  callerRole : (∃ q, callerEntry.value = .closure q) ∨
+    (∃ t, callerEntry.value = .terminal t)
+  markOlder : marker.pos < tok.pos
+  payloadOlder : payload.pos < tok.pos
+
+def OpenGuard.view {s : State} {tok caller : Ref} (g : OpenGuard s tok caller) : View :=
+  viewAt s g.marker.pos
+
+def OpenGuard.opened {s : State} {tok caller : Ref} (g : OpenGuard s tok caller) : State :=
+  {copyView s g.view tok with focus := .invoke caller [.ref (g.view.ref g.payload)]}
+
+theorem caller_retained {s : State} {tok caller : Ref} (g : OpenGuard s tok caller) :
+    fetch g.opened caller = .ok g.callerEntry := by
+  have tc := (fetch_iff.mp g.tokenRead).1
+  exact appendLook g.bounded (Nat.le_of_lt g.markOlder) tc g.callerRead
+
+theorem payload_relocated {s : State} {tok caller : Ref} (g : OpenGuard s tok caller) :
+    ∃ e, fetch g.opened (g.view.ref g.payload) = .ok e ∧
+      e.authored = g.payloadEntry.authored ∧
+      e.value = if g.payload.pos < g.marker.pos then g.payloadEntry.value
+        else g.view.record g.payloadEntry.value := by
+  have tc := (fetch_iff.mp g.tokenRead).1
+  rcases Nat.lt_or_ge g.payload.pos g.marker.pos with older|inside
+  · have ht : g.view.ref g.payload = g.payload := view_older (s:=s) older
+    refine ⟨g.payloadEntry,?_,rfl,by simp [older]⟩
+    rw [ht]
+    exact appendLook g.bounded (Nat.le_of_lt g.markOlder) tc g.payloadRead
+  · refine ⟨_,copyLook g.bounded (Nat.le_of_lt g.markOlder) tc inside g.payloadOlder g.payloadRead,rfl,?_⟩
+    simp [Nat.not_lt.mpr inside,OpenGuard.view]
+
+theorem open_exact {s : State} {tok caller : Ref} (g : OpenGuard s tok caller) :
+    openValue s tok caller = .ok (.step g.opened) := by
+  obtain ⟨e,he,_,_⟩ := payload_relocated g
+  have hc := caller_retained g
+  change Z2LexicalProofKernel.read (copyView s (viewAt s g.marker.pos) tok) caller =
+    .ok g.callerEntry at hc
+  change Z2LexicalProofKernel.read (copyView s (viewAt s g.marker.pos) tok)
+    ((viewAt s g.marker.pos).ref g.payload) = .ok e at he
+  rcases g.callerRole with ⟨q,hcall⟩ | ⟨t,hcall⟩
+  all_goals
+    simp [openValue,g.checked,g.tokenRead,g.tokenRole,g.markerRead,g.markerRole,g.payloadRead,
+      g.callerRead,hcall,g.markOlder,g.payloadOlder,g.payloadRole,g.recipeRole,hc,he,
+      OpenGuard.view,OpenGuard.opened,Bind.bind,Except.bind,Pure.pure,Except.pure]
+
+
+/-- The body contains only lexical accesses and apart constants:
+renaming acts on the environment and result, not on a semantic function. -/
+theorem eval_view (w : View) (env : Env) (x : Expr) :
+    eval (env.map w.value) x = (eval env x).map w.value := by
+  induction x with
+  | slot i =>
+      simp only [eval,List.getElem?_map]
+      cases env[i]? <;> rfl
+  | num _ | empty | driver => rfl
+  | succ a ih =>
+      simp only [eval,ih]
+      cases ha : eval env a with
+      | error _ => rfl
+      | ok x => cases x <;> rfl
+  | add a b ia ib =>
+      simp only [eval,ia,ib]
+      cases ea : eval env a with
+      | error _ => rfl
+      | ok x =>
+          cases x with
+          | num _ =>
+              cases eb : eval env b with
+              | error _ => rfl
+              | ok y => cases y <;> rfl
+          | set _ | ref _ => rfl
+  | mul a b ia ib =>
+      simp only [eval,ia,ib]
+      cases ea : eval env a with
+      | error _ => rfl
+      | ok x =>
+          cases x with
+          | num _ =>
+              cases eb : eval env b with
+              | error _ => rfl
+              | ok y => cases y <;> rfl
+          | set _ | ref _ => rfl
+
+theorem recipe_view (w : View) (q : Recipe) (n : Nat) :
+    (w.recipe q).atNum n = w.tag (q.atNum n) := rfl
+
+theorem batch_stock (body : BlockId) (arity : Nat) (cap : Env) (origin : Site)
+    (n : Nat) (s : State) (prior : Ref) :
+    let t := (reserveBatch body arity cap origin n s prior).1
+    t.directory.length = s.directory.length+n ∧ t.cursor = t.directory.length ∧
+      t.nextSerial = s.nextSerial+n := by
+  induction n generalizing s prior with
+  | zero => simp [reserveBatch]
+  | succ n ih =>
+      simp only [reserveBatch]
+      have h := ih (reserve s (origin ++ [n]) (.closure
+        ⟨body,arity,.num n :: .ref prior :: cap,none⟩)).1
+        (reserve s (origin ++ [n]) (.closure
+        ⟨body,arity,.num n :: .ref prior :: cap,none⟩)).2
+      simpa [reserve,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using h
+
+theorem opened_scope {s : State} {tok caller : Ref} (g : OpenGuard s tok caller) :
+    directoryRefsOK g.opened = true := by
+  have safe : directoryRefsOK s = true := (Bool.and_eq_true_iff.mp g.checked).2
+  exact copy_scope s g.marker.pos tok g.bounded safe
+
+theorem intro_scope (pc : BlockId) (origin : Site) (tag : Interface) (useShell : Bool) :
+    scopeGuard (Z2LexicalCPS.introState pc origin tag useShell) = true := rfl
+
+theorem opened_guard {s : State} {tok caller : Ref} (g : OpenGuard s tok caller) :
+    scopeGuard g.opened = true := by
+  have c := (fetch_iff.mp g.tokenRead).1
+  have b := Nat.le_of_lt g.markOlder
+  have bound : g.opened.cursor ≤ g.opened.directory.length := by
+    change ((viewAt s g.marker.pos).ref tok).pos ≤ _
+    rw [view_inside (s:=s) (r:=tok) b c]
+    simp only [OpenGuard.opened,OpenGuard.view,copyView,
+      List.length_append,List.length_take,Nat.min_eq_left g.bounded,
+      List.length_map,List.length_zipIdx,List.length_drop,viewAt]
+    omega
+  simp [scopeGuard,bound,opened_scope g]
+
+theorem read_after_reserve {s : State} {origin : Site} {x : Record} {r : Ref} {v : Entry}
+    (h : s.cursor ≤ s.directory.length) (known : fetch s r = .ok v) :
+    fetch (reserve s origin x).1 r = .ok v := by
+  obtain ⟨rc,rv,ri⟩ := fetch_iff.mp known
+  have rl := Nat.lt_of_lt_of_le rc h
+  apply fetch_iff.mpr
+  refine ⟨by change r.pos < s.directory.length+1; omega,?_,ri⟩
+  change (s.directory ++ [⟨s.nextSerial,origin,x⟩])[r.pos]? = some v
+  rwa [List.getElem?_append_left rl]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end Z2LexicalScope
+
+
+
+
+/-! The local actual MP wrapper. The checked source rule and literal CPS
+role layout are linked; the eventual behavior of arbitrary separately
+quoted producer closures, and the physical shadow for each invocation,
+remain separate obligations. No proof is selected by equality of its tag. -/
+namespace Z2LexicalMP
+
+open Z2LexicalProofKernel Z2LexicalCPS Z2LexicalScope
+open Z2LexicalHilbertIngress (Proof Formula)
+
+structure SourceMP (d : Z2Source.Depth) (p : Proof) where
+  argument : Proof
+  function : Proof
+  input : Formula
+  output : Formula
+  exactSource : p = .mp argument function
+  inputProof : argument.infer d = some input
+  functionProof : function.infer d = some (.imp input output)
+
+def checkSource (d : Z2Source.Depth) (p : Proof) : Option (SourceMP d p) :=
+  match p with
+  | .mp x f =>
+      match hx : x.infer d, hf : f.infer d with
+      | some a, some (.imp b c) =>
+          if same : a = b then some ⟨x,f,a,c,rfl,hx,by rw [same]; exact hf⟩ else none
+      | _,_ => none
+  | _ => none
+
+private theorem num_reflect (a : Z2Source.Tm) : (a == a) = true := by
+  induction a with
+  | zero => rfl
+  | var i => exact beq_self_eq_true i
+  | succ _ ih => exact ih
+  | add a b ha hb | mul a b ha hb =>
+      change ((a == a) && (b == b)) = true
+      simp [ha,hb]
+
+private theorem sort_reflect (s : Z2Source.Ty) : (s == s) = true := by cases s <;> rfl
+private theorem wire_reflect (a : Formula) : (a == a) = true := by
+  induction a with
+  | bot | truth => rfl
+  | eqN a b =>
+      change ((a == a) && (b == b)) = true
+      simp [num_reflect]
+  | mem a i =>
+      change ((a == a) && (i == i)) = true
+      simp [num_reflect]
+  | neg _ ih => exact ih
+  | imp a b ha hb | and a b ha hb | or a b ha hb | iff a b ha hb =>
+      change ((a == a) && (b == b)) = true
+      simp [ha,hb]
+  | all s a ha | ex s a ha =>
+      change ((s == s) && (a == a)) = true
+      simp [sort_reflect,ha]
+
+theorem checkSource_exact {d : Z2Source.Depth} {p : Proof} (q : SourceMP d p) :
+    p.infer d = some q.output := by
+  apply (congrArg (Proof.infer d) q.exactSource).trans
+  simp [Proof.infer,q.inputProof,q.functionProof,wire_reflect]
+
+/-- Appended literal source roles: Save F, call source F, Save X in the
+actual F receiver, call source X, and the actual X receiver tail call. -/
+structure Layout where
+  source : Site
+  base : Nat
+  deriving Repr
+
+def Layout.entry (l : Layout) : BlockId := l.base
+def Layout.callF (l : Layout) : BlockId := l.base+1
+def Layout.fRet (l : Layout) : BlockId := l.base+2
+def Layout.callX (l : Layout) : BlockId := l.base+3
+def Layout.xRet (l : Layout) : BlockId := l.base+4
+
+def Layout.entryBlock (l : Layout) : Block :=
+  ⟨l.source ++ [2,0],[.ref,.ref,.ref],.save l.fRet 1 [.slot 0,.slot 2] none l.callF⟩
+def Layout.callFBlock (l : Layout) : Block :=
+  ⟨l.source ++ [2,1],[.ref,.ref,.ref,.ref],.call (.slot 2) [.slot 0]⟩
+def Layout.fRetBlock (l : Layout) : Block :=
+  ⟨l.source ++ [2,2],[.ref,.ref,.ref],.save l.xRet 1 [.slot 0,.slot 1] none l.callX⟩
+def Layout.callXBlock (l : Layout) : Block :=
+  ⟨l.source ++ [2,3],[.ref,.ref,.ref,.ref],.call (.slot 3) [.slot 0]⟩
+def Layout.xRetBlock (l : Layout) : Block :=
+  ⟨l.source ++ [2,4],[.ref,.ref,.ref],.call (.slot 1) [.slot 0,.slot 2]⟩
+
+def Layout.blocks (l : Layout) : List Block :=
+  [l.entryBlock,l.callFBlock,l.fRetBlock,l.callXBlock,l.xRetBlock]
+
+structure AtLayout (p : Program) (l : Layout) : Prop where
+  entry : p[l.entry]? = some l.entryBlock
+  callF : p[l.callF]? = some l.callFBlock
+  fRet : p[l.fRet]? = some l.fRetBlock
+  callX : p[l.callX]? = some l.callXBlock
+  xRet : p[l.xRet]? = some l.xRetBlock
+
+def appendLayout (pre : Program) (source : Site) : Program :=
+  pre ++ (⟨source,pre.length⟩ : Layout).blocks
+
+theorem appended_exact (pre : Program) (source : Site) :
+    AtLayout (appendLayout pre source) ⟨source,pre.length⟩ := by
+  constructor <;>
+    simp [appendLayout,Layout.blocks,Layout.entry,Layout.callF,Layout.fRet,Layout.callX,
+      Layout.xRet,Nat.le_add_right]
+
+/-- The wire fixes the complete symbolic formulas and original children.
+Those are preserved even when their projections into Fm coincide. -/
+structure CompiledMP (d : Z2Source.Depth) (wire : Proof) (pre : Program) (path : Site) where
+  input : SourceMP d wire
+  exactBody : AtLayout (appendLayout pre path) ⟨path,pre.length⟩
+
+def compileMP (d : Z2Source.Depth) (wire : Proof) (pre : Program) (path : Site) :
+    Option (CompiledMP d wire pre path) :=
+  (checkSource d wire).map fun q => ⟨q,appended_exact pre path⟩
+
+/-- Did not invoke k yet. Stop with the exact current invocation, which is
+a separate primary Call if an independently paid shadow is requested. -/
+inductive Steps (p : Program) : State → State → Prop where
+  | done (s) : Steps p s s
+  | next {s t u} : coreNext p s = .ok (.step t) → Steps p t u → Steps p s u
+
+abbrev live (s : State) (r : Ref) : Prop :=
+  ∃ e, Z2LexicalProofKernel.read s r = .ok e
+
+private theorem activeRef {s : State} {r : Ref} (h : live s r) :
+    activeValue s (.ref r) = true := by
+  obtain ⟨e,he⟩ := h
+  simp [activeValue,he]
+
+private theorem reserve_old {s : State} {x : Record} {site : Site} {r : Ref}
+    (bound : s.cursor ≤ s.directory.length) (h : live s r) :
+    live (reserve s site x).1 r := by
+  obtain ⟨e,he⟩ := h
+  exact ⟨e,read_after_reserve bound he⟩
+
+private theorem reserve_new (s : State) (site : Site) (x : Record) :
+    live (reserve s site x).1 (reserve s site x).2 :=
+  ⟨_,reserve_exact s site x⟩
+
+def fSlot (l : Layout) (s : State) (k pX : Ref) : State × Ref :=
+  reserve s l.entryBlock.origin (.closure ⟨l.fRet,1,[.ref k,.ref pX],none⟩)
+
+def xSlot (l : Layout) (s : State) (f k : Ref) : State × Ref :=
+  reserve s l.fRetBlock.origin (.closure ⟨l.xRet,1,[.ref f,.ref k],none⟩)
+
+theorem start_routes_function {p : Program} {l : Layout} (L : AtLayout p l)
+    (s : State) (k pF pX : Ref) (h : s.focus = .run l.entry [.ref k,.ref pF,.ref pX])
+    (bound : s.cursor ≤ s.directory.length) (K : live s k) (F : live s pF) (X : live s pX) :
+    Steps p s {(fSlot l s k pX).1 with focus := .invoke pF [.ref (fSlot l s k pX).2]} := by
+  let v := fSlot l s k pX
+  have new := activeRef (reserve_new s l.entryBlock.origin
+    (.closure ⟨l.fRet,1,[.ref k,.ref pX],none⟩))
+  have hk := activeRef (reserve_old (site:=l.entryBlock.origin)
+    (x:=.closure ⟨l.fRet,1,[.ref k,.ref pX],none⟩) bound K)
+  have hf := activeRef (reserve_old (site:=l.entryBlock.origin)
+    (x:=.closure ⟨l.fRet,1,[.ref k,.ref pX],none⟩) bound F)
+  have hx := activeRef (reserve_old (site:=l.entryBlock.origin)
+    (x:=.closure ⟨l.fRet,1,[.ref k,.ref pX],none⟩) bound X)
+  have ae : activeEnv v.1 [.ref v.2,.ref k,.ref pF,.ref pX] = true := by
+    change activeEnv (reserve s l.entryBlock.origin
+      (.closure ⟨l.fRet,1,[.ref k,.ref pX],none⟩)).1 _ = true
+    simp [activeEnv,v,fSlot,new,hk,hf,hx]
+  have step1 : coreNext p s =
+      .ok (.step {v.1 with focus := .run l.callF [.ref v.2,.ref k,.ref pF,.ref pX]}) := by
+    have go : coreNext p s = enter p v.1 l.callF [.ref v.2,.ref k,.ref pF,.ref pX] := by
+      simp [coreNext,h,L.entry,run,Layout.entryBlock,evalAll,eval,
+        activeEnv,activeRef K,activeRef F,activeRef X,Value.kind,
+        v,fSlot,Bind.bind,Except.bind,Pure.pure,Except.pure]
+    rw [go]
+    simp [enter,L.callF,Layout.callFBlock,Value.kind,ae,Bind.bind,Except.bind,Pure.pure,Except.pure]
+  let t := {v.1 with focus := .run l.callF [.ref v.2,.ref k,.ref pF,.ref pX]}
+  have atT : activeEnv t [.ref v.2,.ref k,.ref pF,.ref pX] = true := ae
+  have step2 : coreNext p t = .ok (.step {v.1 with focus := .invoke pF [.ref v.2]}) := by
+    have focus : t.focus = .run l.callF [.ref v.2,.ref k,.ref pF,.ref pX] := rfl
+    simp [coreNext,focus,L.callF,Layout.callFBlock,run,evalRef,evalAll,eval,atT,
+      Value.kind,Bind.bind,Except.bind,Pure.pure,Except.pure]
+    exact ⟨rfl,rfl,rfl,rfl⟩
+  exact .next step1 (.next step2 (.done _))
+
+private theorem enter_fRet {p : Program} {l : Layout} (L : AtLayout p l)
+    (s : State) (rf f k pX : Ref) (e : Entry)
+    (owned : Z2LexicalProofKernel.read s rf = .ok e)
+    (stored : e.value = .closure ⟨l.fRet,1,[.ref k,.ref pX],none⟩)
+    (h : s.focus = .invoke rf [.ref f])
+    (F : live s f) (K : live s k) (X : live s pX) :
+    coreNext p s = .ok (.step {s with focus := .run l.fRet [.ref f,.ref k,.ref pX]}) := by
+  simp [coreNext,h,invoke,owned,stored,enter,L.fRet,Layout.fRetBlock,Value.kind,
+    activeEnv,activeRef F,activeRef K,activeRef X,Bind.bind,Except.bind,Pure.pure,Except.pure]
+
+/-- This lemma applies to *each* compatible real entry into this same
+authored closure, with its actual current f. It has no once-only claim.
+Each successful invocation funds and installs its own X receiver. -/
+theorem function_return_routes_argument {p : Program} {l : Layout} (L : AtLayout p l)
+    (s : State) (rf f k pX : Ref) (e : Entry)
+    (owned : Z2LexicalProofKernel.read s rf = .ok e)
+    (stored : e.value = .closure ⟨l.fRet,1,[.ref k,.ref pX],none⟩)
+    (h : s.focus = .invoke rf [.ref f])
+    (bound : s.cursor ≤ s.directory.length) (F : live s f) (K : live s k) (X : live s pX) :
+    Steps p s {(xSlot l s f k).1 with focus := .invoke pX [.ref (xSlot l s f k).2]} := by
+  let t := {s with focus := .run l.fRet [.ref f,.ref k,.ref pX]}
+  let v := xSlot l s f k
+  have h0 : coreNext p s = .ok (.step t) := enter_fRet L s rf f k pX e owned stored h F K X
+  have cur : t.focus = .run l.fRet [.ref f,.ref k,.ref pX] := rfl
+  have bef : activeEnv t [.ref f,.ref k,.ref pX] = true := by
+    change activeEnv s [.ref f,.ref k,.ref pX] = true
+    simp [activeEnv,activeRef F,activeRef K,activeRef X]
+  have caps : activeEnv t [.ref f,.ref k] = true := by
+    change activeEnv s [.ref f,.ref k] = true
+    simp [activeEnv,activeRef F,activeRef K]
+  let xrec : Record := .closure ⟨l.xRet,1,[.ref f,.ref k],none⟩
+  have ax := activeRef (reserve_new s l.fRetBlock.origin xrec)
+  have af := activeRef (reserve_old (site:=l.fRetBlock.origin) (x:=xrec) bound F)
+  have ak := activeRef (reserve_old (site:=l.fRetBlock.origin) (x:=xrec) bound K)
+  have ap := activeRef (reserve_old (site:=l.fRetBlock.origin) (x:=xrec) bound X)
+  have ae : activeEnv v.1 [.ref v.2,.ref f,.ref k,.ref pX] = true := by
+    change activeEnv (reserve s l.fRetBlock.origin xrec).1
+      [.ref (reserve s l.fRetBlock.origin xrec).2,.ref f,.ref k,.ref pX] = true
+    simp [activeEnv,ax,af,ak,ap]
+  have h1 : coreNext p t =
+      .ok (.step {v.1 with focus := .run l.callX [.ref v.2,.ref f,.ref k,.ref pX]}) := by
+    have go : coreNext p t = enter p v.1 l.callX [.ref v.2,.ref f,.ref k,.ref pX] := by
+      simp [coreNext,cur,L.fRet,run,Layout.fRetBlock,evalAll,eval,bef,caps,Value.kind,
+        Bind.bind,Except.bind,Pure.pure,Except.pure]
+      rfl
+    rw [go]
+    simp [enter,L.callX,Layout.callXBlock,Value.kind,ae,Bind.bind,Except.bind,Pure.pure,Except.pure]
+  let u := {v.1 with focus := .run l.callX [.ref v.2,.ref f,.ref k,.ref pX]}
+  have focus : u.focus = .run l.callX [.ref v.2,.ref f,.ref k,.ref pX] := rfl
+  have post : activeEnv u [.ref v.2,.ref f,.ref k,.ref pX] = true := ae
+  have h2 : coreNext p u = .ok (.step {v.1 with focus := .invoke pX [.ref v.2]}) := by
+    simp [coreNext,focus,L.callX,Layout.callXBlock,run,evalRef,evalAll,eval,post,
+      Value.kind,Bind.bind,Except.bind,Pure.pure,Except.pure]
+    exact ⟨rfl,rfl,rfl,rfl⟩
+  exact .next h0 (.next h1 (.next h2 (.done _)))
+
+theorem argument_return_tails_actual_function {p : Program} {l : Layout} (L : AtLayout p l)
+    (s : State) (rx x f k : Ref) (e : Entry)
+    (owned : Z2LexicalProofKernel.read s rx = .ok e)
+    (stored : e.value = .closure ⟨l.xRet,1,[.ref f,.ref k],none⟩)
+    (h : s.focus = .invoke rx [.ref x]) (X : live s x) (F : live s f) (K : live s k) :
+    Steps p s {s with focus := .invoke f [.ref x,.ref k]} := by
+  let t := {s with focus := .run l.xRet [.ref x,.ref f,.ref k]}
+  have h0 : coreNext p s = .ok (.step t) := by
+    simp [coreNext,h,invoke,owned,stored,enter,L.xRet,Layout.xRetBlock,Value.kind,
+      activeEnv,activeRef X,activeRef F,activeRef K,Bind.bind,Except.bind,Pure.pure,Except.pure,t]
+  have foc : t.focus = .run l.xRet [.ref x,.ref f,.ref k] := rfl
+  have active : activeEnv t [.ref x,.ref f,.ref k] = true := by
+    change activeEnv s [.ref x,.ref f,.ref k] = true
+    simp [activeEnv,activeRef X,activeRef F,activeRef K]
+  have h1 : coreNext p t = .ok (.step {s with focus := .invoke f [.ref x,.ref k]}) := by
+    simp [coreNext,foc,L.xRet,Layout.xRetBlock,run,evalRef,evalAll,eval,active,
+      Value.kind,Bind.bind,Except.bind,Pure.pure,Except.pure]
+    exact ⟨rfl,rfl,rfl,rfl⟩
+  exact .next h0 (.next h1 (.done _))
+
+theorem Steps.append {p : Program} {s t u : State} (a : Steps p s t) (b : Steps p t u) :
+    Steps p s u := by
+  induction a with
+  | done => exact b
+  | next h _ ih => exact .next h (ih b)
+
+/-- A later authentic invocation of the same immutable F receiver can
+issue a fresh X receiver. If both invocations extend the directory, the
+two new slots cannot be confused; actual reentry evidence is not invented
+by re-running a previously finished state. -/
+theorem separate_returns {l : Layout} {s t : State} {f₀ f₁ k : Ref}
+    (later : s.directory.length < t.directory.length) :
+    (xSlot l s f₀ k).2 ≠ (xSlot l t f₁ k).2 := by
+  intro same
+  have eq := congrArg Ref.pos same
+  change s.directory.length = t.directory.length at eq
+  exact (Nat.ne_of_lt later) eq
+
+
+end Z2LexicalMP
+
+
+
+/-! A finite, independently typed compiler for the actual checked Hilbert
+propositional wire. Leaf command words mirror primary source pin fd800eccc…
+(OpenCommandLeaves blob f1f3290…). They are checked for arbitrary symbolic
+formula parameters. Intermediate closures are finite data, not callback
+functions. No reflection, Set operation, or BM4 rank oracle is run here. -/
+namespace Z2LexicalPropositionalCompiler
+open Z2LexicalProofKernel Z2LexicalCPS
+open Z2LexicalHilbertIngress (Formula Leaf Proof)
+
+inductive Proto where
+  | bot
+  | atom (a : Formula)
+  | k (a : Proto)
+  | p (a b : Proto)
+  deriving DecidableEq, Repr
+
+def pair (a b : Proto) : Proto := .p (.p a (.p b .bot)) .bot
+
+def either (a b : Proto) : Proto := .p (.p a .bot) (.p (.p b .bot) .bot)
+
+def value : Formula → Proto
+  | .bot => .bot
+  | .truth => .p .bot .bot
+  | .imp a b => .p (value a) (value b)
+  | .neg a => .p (value a) .bot
+  | .and a b => pair (value a) (value b)
+  | .or a b => either (value a) (value b)
+  | .iff a b => pair (.p (value a) (value b)) (.p (value b) (value a))
+  | a => .atom a
+
+inductive Word where
+  | absurd (i : Nat)
+  | j1 (i j : Nat)
+  | j2 (i j k : Nat)
+  | s1 (body after : Word)
+  | s2 (body after : Word)
+  deriving DecidableEq, Repr
+
+inductive Checked : List Proto → Word → Type where
+  | absurd {Γ i} (h : Γ[i]? = some .bot) : Checked Γ (.absurd i)
+  | j1 {Γ i j a} (h : Γ[i]? = some (.k a)) (x : Γ[j]? = some a) :
+      Checked Γ (.j1 i j)
+  | j2 {Γ i j l a b} (h : Γ[i]? = some (.p a b)) (x : Γ[j]? = some a)
+      (k : Γ[l]? = some (.k b)) : Checked Γ (.j2 i j l)
+  | s1 {Γ body after a} (tail : Checked (.k a :: Γ) after)
+      (saved : Checked (a :: Γ) body) : Checked Γ (.s1 body after)
+  | s2 {Γ body after a b} (tail : Checked (.p a b :: Γ) after)
+      (saved : Checked (a :: .k b :: Γ) body) : Checked Γ (.s2 body after)
+
+namespace Words
+
+def identity : Word := .s2 (.j1 1 0) (.j1 1 0)
+def weakening : Word := .s2 (.s2 (.j1 1 2) (.j1 2 0)) (.j1 1 0)
+def distribution : Word :=
+  .s2 (.s2 (.s2
+    (.s1 (.s1 (.j2 1 0 3) (.j2 4 2 0)) (.j2 5 1 0))
+    (.j1 2 0)) (.j1 2 0)) (.j1 1 0)
+def falseElim : Word := .s2 (.absurd 0) (.j1 1 0)
+def negElim : Word :=
+  .s2 (.s2 (.s1 (.absurd 0) (.j2 1 3 0)) (.j1 2 0)) (.j1 1 0)
+def caseAnalysis : Word :=
+  .s2 (.s2 (.s2 (.j2 4 0 3) (.j2 1 0 2)) (.j1 2 0)) (.j1 1 0)
+def andIntro : Word :=
+  .s2 (.s2 (.s2 (.s1 (.j2 0 3 2) (.j2 1 5 0)) (.j1 2 0)) (.j1 2 0)) (.j1 1 0)
+def projection (left : Bool) : Word :=
+  .s2 (.s1 (.absurd 0) (.s2 (.s2 (.j1 6 (if left then 2 else 0)) (.j1 2 0))
+    (.j2 2 0 1))) (.j1 1 0)
+def injection (left : Bool) : Word :=
+  .s2 (.s2 (.s2 (.j2 (if left then 2 else 0) 4 1) (.j1 2 0)) (.j1 2 0)) (.j1 1 0)
+def orElim : Word :=
+  .s2 (.s2 (.s2 (.s2 (.j2 6 0 3) (.s2 (.j2 5 0 4)
+    (.s1 (.absurd 0) (.s1 (.j2 0 2 1) (.j2 4 3 0))))) (.j1 2 0)) (.j1 2 0)) (.j1 1 0)
+
+end Words
+
+structure LeafCode (d : Z2Source.Depth) (l : Leaf) where
+  goal : Formula
+  raw : Word
+  exactLeaf : l.formula d = some goal
+  typed : Checked [.k (value goal)] raw
+  rootBody : Word
+  exactRoot : raw = .s2 rootBody (.j1 1 0)
+
+local macro "certify_word" : tactic =>
+  `(tactic| repeat' first
+    | apply Checked.s1
+    | apply Checked.s2
+    | exact Checked.j2 rfl rfl rfl
+    | exact Checked.j1 rfl rfl
+    | exact Checked.absurd rfl)
+
+set_option maxHeartbeats 2500000 in
+def leafCode (d : Z2Source.Depth) (l : Leaf) : Option (LeafCode d l) := by
+  cases l with
+  | distribution => exact some ⟨_,Words.distribution,rfl,by certify_word,_,rfl⟩
+  | selfImplication | weakening => exact some ⟨_,Words.weakening,rfl,by certify_word,_,rfl⟩
+  | caseAnalysis => exact some ⟨_,Words.caseAnalysis,rfl,by certify_word,_,rfl⟩
+  | truthIntro | negIntro => exact some ⟨_,Words.identity,rfl,by certify_word,_,rfl⟩
+  | falseElim => exact some ⟨_,Words.falseElim,rfl,by certify_word,_,rfl⟩
+  | negElim => exact some ⟨_,Words.negElim,rfl,by certify_word,_,rfl⟩
+  | andIntro | iffIntro => exact some ⟨_,Words.andIntro,rfl,by certify_word,_,rfl⟩
+  | andLeft | iffLeft => exact some ⟨_,Words.projection true,rfl,by certify_word,_,rfl⟩
+  | andRight | iffRight => exact some ⟨_,Words.projection false,rfl,by certify_word,_,rfl⟩
+  | orLeft => exact some ⟨_,Words.injection true,rfl,by certify_word,_,rfl⟩
+  | orRight => exact some ⟨_,Words.injection false,rfl,by certify_word,_,rfl⟩
+  | orElim => exact some ⟨_,Words.orElim,rfl,by certify_word,_,rfl⟩
+  | _ => exact none
+
+def supportedLeaf : Leaf → Bool
+  | .distribution .. | .selfImplication .. | .weakening .. | .caseAnalysis ..
+  | .truthIntro | .falseElim .. | .negIntro .. | .negElim ..
+  | .andIntro .. | .andLeft .. | .andRight ..
+  | .orLeft .. | .orRight .. | .orElim ..
+  | .iffIntro .. | .iffLeft .. | .iffRight .. => true
+  | _ => false
+
+theorem leafCode_supported (d : Z2Source.Depth) (l : Leaf) :
+    (leafCode d l).isSome = supportedLeaf l := by
+  cases l <;> rfl
+
+private theorem tm_beq (a b : Z2Source.Tm) : (a == b) = true ↔ a = b := by
+  induction a generalizing b <;> cases b <;>
+    simp_all [BEq.beq,Z2Source.instBEqTm.beq]
+
+private theorem sort_beq (a b : Z2Source.Ty) : (a == b) = true ↔ a = b := by
+  cases a <;> cases b <;> decide
+
+theorem formula_beq (a b : Formula) : (a == b) = true ↔ a = b := by
+  change Z2LexicalHilbertIngress.instBEqFormula.beq a b = true ↔ a = b
+  induction a generalizing b <;> cases b <;>
+    rw [Z2LexicalHilbertIngress.instBEqFormula.beq.eq_1] <;>
+    simp_all [Formula.ctorIdx,tm_beq,sort_beq]
+
+/-- An indexed quotation carries the literal wire tree and exact interface.
+No inhabitant can select a different producer at an equal-printed goal. -/
+inductive Quote (d : Z2Source.Depth) : Proof → Formula → Type where
+  | leaf {l : Leaf} (c : LeafCode d l) (s : c.goal.scopedB d = true) :
+      Quote d (.ax l) c.goal
+  | app {x f : Proof} {a b : Formula}
+      (arg : Quote d x a) (fn : Quote d f (.imp a b)) : Quote d (.mp x f) b
+
+def quote (d : Z2Source.Depth) : (p : Proof) → Option (Σ a, Quote d p a)
+  | .ax l => do
+      let c ← leafCode d l
+      if s : c.goal.scopedB d = true then return ⟨c.goal,.leaf c s⟩ else none
+  | .mp x f => do
+      let ⟨a,hx⟩ ← quote d x
+      let ⟨.imp b c,hf⟩ ← quote d f | none
+      if same : a = b then
+        return ⟨c,.app hx (same.symm ▸ hf)⟩
+      else none
+  | .gen .. => none
+
+def supported : Proof → Bool
+  | .ax l => supportedLeaf l
+  | .mp x f => supported x && supported f
+  | .gen .. => false
+
+theorem Quote.exact {d p a} (q : Quote d p a) : p.infer d = some a := by
+  induction q with
+  | leaf c hs => simp [Proof.infer,c.exactLeaf,hs]
+  | @app x f a b qx qf hx hf => simp [Proof.infer,hx,hf,formula_beq]
+
+theorem quote_available (d : Z2Source.Depth) (p : Proof) (a : Formula)
+    (ok : supported p = true) (src : p.infer d = some a) :
+    ∃ q : Quote d p a, quote d p = some ⟨a,q⟩ := by
+  induction p generalizing a with
+  | ax l =>
+    obtain ⟨c,hc⟩ : ∃ c, leafCode d l = some c := by
+      change supportedLeaf l = true at ok
+      rw [←leafCode_supported d l] at ok
+      exact Option.isSome_iff_exists.mp ok
+    by_cases h : c.goal.scopedB d = true
+    · have ha : c.goal = a := by simpa [Proof.infer,c.exactLeaf,h] using src
+      subst a
+      exact ⟨.leaf c h,by simp [quote,hc,h]⟩
+    · simp [Proof.infer,c.exactLeaf,h] at src
+  | mp x f ihx ihf =>
+    simp only [supported,Bool.and_eq_true] at ok
+    cases hx : x.infer d with
+    | none => simp [Proof.infer,hx] at src
+    | some input =>
+      cases hf : f.infer d with
+      | none => simp [Proof.infer,hx,hf] at src
+      | some ft =>
+        cases ft <;> simp [Proof.infer,hx,hf] at src
+        case imp dom out =>
+          obtain ⟨same,rfl⟩ := src
+          have e : input = dom := (formula_beq input dom).mp same
+          subst dom
+          obtain ⟨qx,ex⟩ := ihx input ok.1 hx
+          obtain ⟨qf,ef⟩ := ihf (.imp input out) ok.2 hf
+          exact ⟨.app qx qf,by simp [quote,ex,ef]⟩
+  | gen => simp [supported] at ok
+
+
+/-- Tags in the raw evaluator are operational shape checks only. The exact
+wire Formula (including atom identity, primitive imp versus or-neg, and the
+source proof occurrence) is carried by Quote and the typed authored rows. -/
+def Proto.rawTag : Proto → Z2Source.Fm
+  | .bot => .bot
+  | .atom _ => .eqN .zero .zero
+  | .k a => .neg a.rawTag
+  | .p a b => .and a.rawTag b.rawTag
+
+theorem Proto.rawTag_closed (a : Proto) : a.rawTag.scoped ⟨0,0⟩ = true := by
+  induction a <;> simp_all [Proto.rawTag,Z2Source.Fm.scoped,Z2Source.Tm.scoped]
+
+def Proto.interface (a : Proto) : Interface := ⟨a.rawTag,[],[]⟩
+def Proto.quoted (a : Proto) : QuotedInterface := ⟨a.rawTag,[],[]⟩
+
+def frame (n : Nat) : List Kind := List.replicate n .ref
+def slots (n : Nat) : List Expr := (List.range n).map .slot
+
+structure SavedRole where
+  protocol : Proto
+  body : BlockId
+  arity : Nat
+  occurrence : Site
+  deriving Repr
+
+structure Plan where
+  blocks : Program := []
+  leafSaves : List (BlockId × SavedRole) := []
+
+def Plan.append (a b : Plan) : Plan := ⟨a.blocks ++ b.blocks,a.leafSaves ++ b.leafSaves⟩
+
+private def command (path : Site) (Γ : List Proto) (k : Code) : Plan :=
+  ⟨[⟨path,frame Γ.length,k⟩],[]⟩
+
+private def saveWord (path : Site) (Γ : List Proto) (τ : Proto) (arity start : Nat)
+    (body after : Plan) : Plan :=
+  let next := start + 1 + body.blocks.length
+  let head := ⟨path,frame Γ.length,
+    .save (start + 1) arity (slots Γ.length) (some τ.quoted) next⟩
+  ⟨head :: body.blocks ++ after.blocks,
+    (start,⟨τ,start+1,arity,path⟩) :: body.leafSaves ++ after.leafSaves⟩
+
+/-- Structural compilation of the already certified slot word.
+Address arithmetic is explicit preorder. Only checked Save and Call can
+appear; every leaf-generated value has the checked protocol in its origin row. -/
+def renderWord : {Γ : List Proto} → {w : Word} → Checked Γ w → Site → BlockId → Plan
+  | Γ,_,.absurd (i:=i) _,path,_ => command path Γ (.call (.slot i) [])
+  | Γ,_,.j1 (i:=i) (j:=j) _ _,path,_ =>
+      command path Γ (.call (.slot i) [.slot j])
+  | Γ,_,.j2 (i:=i) (j:=j) (l:=l) _ _ _,path,_ =>
+      command path Γ (.call (.slot i) [.slot j,.slot l])
+  | Γ,_,.s1 (a:=a) tail saved,path,start =>
+      let left := renderWord saved (path ++ [0]) (start+1)
+      let right := renderWord tail (path ++ [1]) (start+1+left.blocks.length)
+      saveWord path Γ (.k a) 1 start left right
+  | Γ,_,.s2 (a:=a) (b:=b) tail saved,path,start =>
+      let left := renderWord saved (path ++ [0]) (start+1)
+      let right := renderWord tail (path ++ [1]) (start+1+left.blocks.length)
+      saveWord path Γ (.p a b) 2 start left right
+
+theorem renderWord_entry {Γ w} (c : Checked Γ w) (s : Site) (i : Nat) :
+    ((renderWord c s i).blocks[0]?).map (·.arguments) = some (frame Γ.length) := by
+  cases c <;> simp [renderWord,command,saveWord]
+
+structure Dormant where
+  source : Site
+  entry : BlockId
+  priorCaptures : List Nat
+  result : Formula
+  deriving Repr
+
+structure Layout where
+  plan : Plan := {}
+  producers : List Dormant := []
+
+/-- Source proof positions are actual left (original minor) and right
+(original major). All dormant producer closures are created by runtime
+Save. No preinstalled pF/pX or fabricated result records. -/
+def layout : {d : Z2Source.Depth} → {p : Proof} → {a : Formula} →
+    Quote d p a → Site → Layout → Layout
+  | _,_,_,.leaf leaf _,s,pre => 
+      let pc := pre.plan.blocks.length
+      let q := renderWord leaf.typed (s ++ [3]) pc
+      ⟨pre.plan.append q,pre.producers ++ [⟨s,pc,[],leaf.goal⟩]⟩
+  | _,_,_,.app (b:=b) x f,s,pre =>
+      let minor := layout x (s ++ [0]) pre
+      let major := layout f (s ++ [1]) minor
+      let pc := major.plan.blocks.length
+      let wrapper : Z2LexicalMP.Layout := ⟨s,pc⟩
+      let pF := major.producers.length-1
+      let pX := minor.producers.length-1
+      ⟨major.plan.append ⟨wrapper.blocks,[]⟩,
+        major.producers ++ [⟨s,pc,[pF,pX],b⟩]⟩
+
+theorem layout_last {d p a} (q : Quote d p a) (s : Site) (pre : Layout) :
+    ∃ h, (layout q s pre).producers.getLast? = some h ∧ h.source = s ∧ h.result = a := by
+  cases q <;> simp [layout]
+
+private def bootstrap (base size : Nat) (plans : List Dormant) : Program :=
+  plans.zipIdx.map (fun (q,i) =>
+    let cps := q.priorCaptures.map fun j => Expr.slot (i-1-j)
+    ⟨q.source ++ [4],frame (i+1),.save q.entry 1 cps none (base+i+1)⟩) ++
+  [⟨[5],frame (size+1),.call (.slot 0) [.slot size]⟩]
+
+structure Compiled (d : Z2Source.Depth) (p : Proof) where
+  goal : Formula
+  source : Quote d p goal
+  authentic : quote d p = some ⟨goal,source⟩
+
+def compile (d : Z2Source.Depth) (p : Proof) : Option (Compiled d p) :=
+  match h : quote d p with
+  | none => none
+  | some ⟨a,q⟩ => some ⟨a,q,h⟩
+
+theorem compile_available (d : Z2Source.Depth) (p : Proof) (a : Formula)
+    (ok : supported p = true) (src : p.infer d = some a) :
+    ∃ q : Compiled d p, compile d p = some q ∧ q.goal = a := by
+  obtain ⟨q,h⟩ := quote_available d p a ok src
+  refine ⟨⟨a,q,h⟩,?_,rfl⟩
+  unfold compile
+  split
+  · rename_i h0
+    rw [h] at h0
+    contradiction
+  · rename_i b q' h'
+    have same : (⟨b,q'⟩ : Σ b, Quote d p b) = ⟨a,q⟩ :=
+      Option.some.inj (h'.symm.trans h)
+    cases same
+    rfl
+
+theorem Compiled.exact {d p} (c : Compiled d p) : p.infer d = some c.goal := c.source.exact
+
+def Compiled.layout {d p} (c : Compiled d p) : Layout :=
+  Z2LexicalPropositionalCompiler.layout c.source [] {}
+
+def Compiled.program {d p} (c : Compiled d p) : Program :=
+  let l := c.layout
+  l.plan.blocks ++ bootstrap l.plan.blocks.length l.producers.length l.producers
+
+def Compiled.entry {d p} (c : Compiled d p) : Nat := c.layout.plan.blocks.length
+
+/-- Exact observer boundary for this fragment. No proof/value packet is
+present at ingress: all producers and continuations must be installed by the
+compiled program. Arbitrary scopes remain supported at quotation, but this
+execution initializer is the closed form. -/
+def Compiled.initial {p : Proof} (c : Compiled ⟨0,0⟩ p) (caller : Site) : State :=
+  introState c.entry caller (value c.goal).interface false
+
+private def bootstrap_first (base : Nat) (producers : List Dormant) :
+    { b : Block // (bootstrap base producers.length producers)[0]? = some b ∧ b.arguments = [.ref] } := by
+  cases producers <;> exact ⟨_,rfl,rfl⟩
+
+def Compiled.entrance {p : Proof} (c : Compiled ⟨0,0⟩ p) :
+    Entrance c.program c.entry (value c.goal).interface := by
+  let l := c.layout
+  let row := bootstrap_first c.entry l.producers
+  exact ⟨row.val,by
+    change (l.plan.blocks ++ bootstrap c.entry l.producers.length l.producers)[l.plan.blocks.length]? = some row.val
+    rw [List.getElem?_append_right (Nat.le_refl _),Nat.sub_self]
+    exact row.property.1,
+    row.property.2,(value c.goal).rawTag_closed,rfl,rfl⟩
+
+theorem Compiled.checkedInitial {p : Proof} (c : Compiled ⟨0,0⟩ p) (caller : Site) :
+    start c.program c.entry caller (value c.goal).interface false = .ok (.step (c.initial caller)) :=
+  start_exact c.entrance caller false
+
+inductive Track (p : Program) : State → List State → State → Prop where
+  | zero (s : State) : Track p s [] s
+  | more {s t u ss} (h : coreNext p s = .ok (.step t)) (rest : Track p t ss u) :
+      Track p s (s::ss) u
+
+structure Arrived (p : Program) (s : State) where
+  final : State
+  prior : List State
+  result : Result
+  trace : Track p s prior final
+  rawExit : coreNext p final = .ok (.done result)
+
+def checkedRun (p : Program) : Nat → (s : State) → Option (Arrived p s)
+  | 0,_ => none
+  | n+1,s =>
+      match eq : coreNext p s with
+      | .error _ => none
+      | .ok (.done r) => some ⟨s,[],r,.zero s,eq⟩
+      | .ok (.step t) => do
+          let q ← checkedRun p n t
+          return ⟨q.final,s::q.prior,q.result,.more eq q.trace,q.rawExit⟩
+
+
+def authoredLeaf : List Nat → Proof → Option Leaf
+  | [],.ax a => some a
+  | 0::p,.mp x _ => authoredLeaf p x
+  | 1::p,.mp _ f => authoredLeaf p f
+  | _,_ => none
+
+deriving instance DecidableEq for Expr, QuotedInterface, Code, Recipe, Closure, Record, Entry
+
+/-- An actual source-selected Save, not an externally installed packet.
+The exact full captured frame is present at birth. -/
+structure Allocation (program : Program) (s : State) (pc : BlockId) (role : SavedRole) where
+  output : State
+  exactStep : coreNext program s = .ok (.step output)
+  oldArgs : Env
+  exactFocus : s.focus = .run pc oldArgs
+  block : Block
+  blockAt : program[pc]? = some block
+  exactOrigin : block.origin = role.occurrence
+  next : BlockId
+  exactCode : block.code = .save role.body role.arity (slots oldArgs.length)
+    (some role.protocol.quoted) next
+  atBirth : read output ⟨s.directory.length,s.nextSerial⟩ =
+    .ok ⟨s.nextSerial,role.occurrence,
+      .closure ⟨role.body,role.arity,oldArgs,some role.protocol.interface⟩⟩
+
+def Allocation.slot {p s i role} (_r : Allocation p s i role) : Ref :=
+  ⟨s.directory.length,s.nextSerial⟩
+
+def Allocation.born {p s i role} (r : Allocation p s i role) : Entry :=
+  ⟨s.nextSerial,role.occurrence,
+    .closure ⟨role.body,role.arity,r.oldArgs,some role.protocol.interface⟩⟩
+
+/-- A claimed result must match the actual observer and a live closure
+introduced by an executed local leaf Save. The complete typed protocol and
+exact old source occurrence are checked independently of the raw tag. -/
+structure Readback {p : Proof} (c : Compiled ⟨0,0⟩ p) (caller : Site) where
+  execution : Arrived c.program (c.initial caller)
+  observer : execution.result.receiver = ⟨0,0⟩
+  exactCaller : execution.result.receiverOrigin = caller
+  citedSave : BlockId
+  issued : SavedRole
+  exactRole : (c.layout.plan.leafSaves.lookup citedSave) = some issued
+  exactProtocol : issued.protocol = value c.goal
+  originalLeaf : Leaf
+  originalLeafAt : authoredLeaf (issued.occurrence.takeWhile (· < 2)) p = some originalLeaf
+  actualBirth : State
+  birthPresent : actualBirth ∈ execution.prior
+  actualAllocation : Allocation c.program actualBirth citedSave issued
+  payloadID : execution.result.payload = actualAllocation.slot
+  stillHeld : read execution.final execution.result.payload = .ok actualAllocation.born
+
+def certifyAllocation (p : Program) (s : State) (pc : BlockId) (args : Env)
+    (role : SavedRole) (f : s.focus = .run pc args) :
+    Option (Allocation p s pc role) :=
+  match atPc : p[pc]? with
+  | none => none
+  | some b =>
+    if origin : b.origin = role.occurrence then
+      match b.code with
+      | .save _ _ _ _ tail =>
+        if word : b.code = .save role.body role.arity (slots args.length)
+            (some role.protocol.quoted) tail then
+          match core : coreNext p s with
+          | .ok (.step t) =>
+            match found : read t ⟨s.directory.length,s.nextSerial⟩ with
+            | .ok e =>
+              let req : Entry := ⟨s.nextSerial,role.occurrence,
+                .closure ⟨role.body,role.arity,args,some role.protocol.interface⟩⟩
+              if equal : e = req then
+                some ⟨t,core,args,f,b,atPc,origin,tail,word,by simpa [req,equal] using found⟩
+              else none
+            | _ => none
+          | _ => none
+        else none
+      | _ => none
+    else none
+
+private def certifyBirth {p : Proof} (c : Compiled ⟨0,0⟩ p) (caller : Site)
+    (run : Arrived c.program (c.initial caller))
+    (obs : run.result.receiver = ⟨0,0⟩) (calleeOrigin : run.result.receiverOrigin = caller)
+    (s : State) (mem : s ∈ run.prior) : Option (Readback c caller) :=
+  match f : s.focus with
+  | .invoke .. => none
+  | .run pc e =>
+    match mark : c.layout.plan.leafSaves.lookup pc with
+    | none => none
+    | some issued =>
+      if same : issued.protocol = value c.goal then
+        match old : authoredLeaf (issued.occurrence.takeWhile (· < 2)) p with
+        | none => none
+        | some leaf =>
+          match certifyAllocation c.program s pc e issued f with
+          | none => none
+          | some birth =>
+            if pid : run.result.payload = birth.slot then
+              match found : read run.final run.result.payload with
+              | .error _ => none
+              | .ok r =>
+                if good : r = birth.born then
+                  some ⟨run,obs,calleeOrigin,pc,issued,mark,same,leaf,old,s,mem,birth,pid,by simpa [good] using found⟩
+                else none
+            else none
+      else none
+
+def readback {p : Proof} (c : Compiled ⟨0,0⟩ p) (caller : Site)
+    (run : Arrived c.program (c.initial caller)) : Option (Readback c caller) := do
+  if obs : run.result.receiver = ⟨0,0⟩ then
+    if old : run.result.receiverOrigin = caller then
+      run.prior.attach.findSome? (fun s => certifyBirth c caller run obs old s.val s.property)
+    else none
+  else none
+
+def checkClosed (p : Proof) (caller : Site) (fuel : Nat) :
+    Option (Σ c : Compiled ⟨0,0⟩ p, Readback c caller) := do
+  let c ← compile ⟨0,0⟩ p
+  let run ← checkedRun c.program fuel (c.initial caller)
+  return ⟨c,←readback c caller run⟩
+
+theorem Readback.exactSource {p : Proof} {c : Compiled ⟨0,0⟩ p} {caller : Site}
+    (_q : Readback c caller) : p.infer ⟨0,0⟩ = some c.goal := c.exact
+
+
+
+
+
+
+
+
+
+
+
+/-- The actual principal Save/return port of a verified primitive leaf.
+Both code entries are pinned to the supplied ordered ambient program. -/
+structure LeafPort (p : Program) (pc : BlockId) (q : Proto) where
+  origin : Site
+  next : BlockId
+  atSave : p[pc]? = some ⟨origin,[.ref],.save (pc+1) 2 [.slot 0] (some q.quoted) next⟩
+  atReturn : p[next]? = some ⟨origin ++ [1],[.ref,.ref],.call (.slot 1) [.slot 0]⟩
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+private theorem active_of_read {s : State} {r : Ref} {e : Entry}
+    (h : read s r = .ok e) : activeValue s (.ref r) = true := by simp [activeValue,h]
+
+/-- Actual local evaluation for every selected primitive, with any exact
+previous caller. Returns to its pending original invoke, without consuming
+it. The continuation need not be terminal, one-shot or newly installed.
+The result is the newly allocated lexical closure with its complete actual
+capture, not a chosen equal-typed term. -/
+theorem LeafPort.exposes {p pc τ} (port : LeafPort p pc τ)
+    (s : State) (k : Ref) (oldEntry : Entry)
+    (start : s.focus = .run pc [.ref k])
+    (live : read s k = .ok oldEntry) (bound : s.cursor ≤ s.directory.length) :
+    ∃ u, Z2LexicalMP.Steps p s u ∧
+      u.focus = .invoke k [.ref ⟨s.directory.length,s.nextSerial⟩] ∧
+      read u k = .ok oldEntry ∧
+      read u ⟨s.directory.length,s.nextSerial⟩ =
+        .ok ⟨s.nextSerial,port.origin,.closure ⟨pc+1,2,[.ref k],some τ.interface⟩⟩ := by
+  let recd : Record := .closure ⟨pc+1,2,[.ref k],some τ.interface⟩
+  let v := reserve s port.origin recd
+  let ready := {v.1 with focus := .run port.next [.ref v.2,.ref k]}
+  let next := {v.1 with focus := .invoke k [.ref v.2]}
+  have old := Z2LexicalScope.read_after_reserve (origin:=port.origin) (x:=recd) bound live
+  have new := reserve_exact s port.origin recd
+  have newActive := active_of_read new
+  have oldActive := active_of_read old
+  have env : activeEnv v.1 [.ref v.2,.ref k] = true := by
+    simp [activeEnv,v,newActive,oldActive]
+  have quoted : τ.quoted.instantiate [.ref k] = .ok τ.interface := by
+    simp [Proto.quoted,Proto.interface,QuotedInterface.instantiate,Interface.depth,τ.rawTag_closed,
+      Bind.bind,Except.bind,Pure.pure,Except.pure]
+  have first : coreNext p s = .ok (.step ready) := by
+    simp [coreNext,start,port.atSave,run,activeEnv,active_of_read live,evalAll,eval,quoted,
+      Value.kind,Bind.bind,Except.bind,Pure.pure,Except.pure]
+    change enter p v.1 port.next [.ref v.2,.ref k] = .ok (.step ready)
+    simp [enter,port.atReturn,env,ready,Value.kind,Bind.bind,Except.bind,Pure.pure,Except.pure]
+  have second : coreNext p ready = .ok (.step next) := by
+    have atReady : activeEnv ready [.ref v.2,.ref k] = true := env
+    have atFocus : ready.focus = .run port.next [.ref v.2,.ref k] := rfl
+    simp [coreNext,atFocus,port.atReturn,run,evalRef,evalAll,eval,Value.kind,atReady,
+      Bind.bind,Except.bind,Pure.pure,Except.pure]
+    rfl
+  exact ⟨next,.next first (.next second (.done _)),rfl,old,new⟩
+
+
+
+
+
+
+end Z2LexicalPropositionalCompiler
+
+
+

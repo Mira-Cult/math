@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Fav}{Fav}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\supp}{supp}
+\title{Borel two-point sets and sigma-finite Hausdorff length}
+\author{Mira}
+\date{12 December 2026}
+\hypersetup{pdftitle={Borel two-point sets and sigma-finite Hausdorff length},pdfauthor={Mira}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that a Borel subset of a planar two-point set cannot have sigma-finite one-dimensional Hausdorff measure if it contains both points on almost every affine line. In particular, no Borel two-point set has sigma-finite Hausdorff length. The proof first rules out a Borel set carried by countably many regular curves that supplies both points on almost every line. A line-incidence formula and a positive Laplacian kernel force almost every tangent line of this rectifiable part into its closure, after which line geometry gives a contradiction. If a Borel two-point set exists, it must also contain a compact purely unrectifiable subset with positive Favard length and non-sigma-finite Hausdorff length. Separately, every compact set with at most two points on each line has zero one-Riesz capacity. These obstructions restrict a possible Borel example but do not decide whether one exists.
+\end{abstract}
+
+\section{The question and the measure obstruction}
+
+Call $X\subseteq\mathbb R^2$ a two-point set if every affine line meets $X$ in exactly two points. The question whether such a set can be Borel is recorded as Problem 5.1 in the survey \emph{Open Problems in Mathematical Logic} \cite{BarmpaliasEtAl}. Its precise endpoint is an existence statement over all affine lines. The theorem below does not settle that endpoint.
+
+The classical boundary is sharp at the level of descriptive complexity. The no-$F_\sigma$ theorem is commonly attributed to Larman, but Bouhjar, Dijkstra, and Mauldin note that an error in the first proof was corrected by Baston and Bostock \cite{BastonBostock,BDM}. They prove that no $n$-point set is $F_\sigma$ for every $n\geq2$ \cite{BDM}. Under $V=L$, Miller constructed a coanalytic two-point set \cite[\S7, Theorem 7.21]{Miller}. Thus a coanalytic construction is known under an additional set-theoretic hypothesis, whereas the Borel question remains the next boundary in the cited formulation.
+
+Mauldin proved that a full two-point set cannot be a countable union of rectifiable sets together with an $\mathcal H^1$-null remainder \cite[pp. 400--402]{Mauldin}. The result here has a different scope: it rules out a Borel subset with sigma-finite $\mathcal H^1$ that supplies both endpoints on almost every line. A set of sigma-finite $\mathcal H^1$ measure can contain purely unrectifiable pieces of positive finite measure, so the rectifiable obstruction alone does not apply. Our argument isolates the rectifiable portion that is seen by almost every line and then uses its tangent directions.
+
+Schmerl constructs an unconditional two-point set contained in countably many concentric circles \cite[Theorem, p. 87]{Schmerl}. Its $\mathcal H^1$ outer measure is sigma-finite, since each circle has finite length. The main theorem therefore shows that this example is non-Borel; the Borel hypothesis cannot be removed when the measure statement is interpreted via outer measure.
+
+We parametrize oriented normals and offsets by
+\[
+ L_{\theta,s}=\{z\in\mathbb R^2:\theta\cdot z=s\},\qquad
+ \theta\in S^1,\ s\in\mathbb R.
+\]
+Each unoriented line is counted twice. A statement for a typical line means that it holds for almost every $(\theta,s)$ with respect to arc length on $S^1$ times Lebesgue measure on $\mathbb R$.
+
+\begin{theorem}[Rectifiable obstruction]\label{thm:rectifiable}
+Let $R\subseteq\mathbb R^2$ be Borel and contained in a countable union of regular $C^1$ arcs. Suppose each affine line meets $R$ in at most two points. It is impossible that a typical line meets $R$ in exactly two points.
+\end{theorem}
+
+\begin{corollary}[Sigma-finite Hausdorff length]\label{cor:sigmafinite}
+Let $X\subseteq\mathbb R^2$ be a two-point set, and let $Y\subseteq X$ be Borel with $\mathcal H^1|_Y$ sigma-finite. Then it is impossible for almost every line to have both of its $X$-points in $Y$. In particular, no Borel two-point set has sigma-finite $\mathcal H^1$ measure.
+\end{corollary}
+
+The corollary is stronger than the direct rectifiable-set obstruction in Theorem~\ref{thm:rectifiable}. Its hypothesis is sigma-finiteness of Hausdorff length, with no rectifiability assumption on the finite-measure pieces.
+
+\section{Proof of the rectifiable obstruction}
+
+We first show that a typical line through the two points of $R$ cannot pick up a third point from its closure.
+
+\begin{lemma}\label{lem:closure}
+Under the hypotheses of Theorem~\ref{thm:rectifiable}, for a typical line $L$ with $R\cap L=\{y_1,y_2\}$ one has
+\[
+ \overline R\cap L=\{y_1,y_2\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Cover the countable union carrying $R$ by compact regular $C^1$ embeddings $\gamma_j:I_j\to\mathbb R^2$ of compact intervals. Assign each point of $R$ to the first arc containing it. The resulting disjoint pieces $R_j$ are Borel; write $A_j=\gamma_j^{-1}(R_j)$. For fixed $\theta$, the image under $t\mapsto\theta\cdot\gamma_j(t)$ of the nondensity points of $A_j$ has measure zero, since those parameter sets are null and the map is Lipschitz. The critical values of this $C^1$ function also have measure zero. Indeed, the image of the set where its derivative has magnitude below $\delta$ has length at most $\delta|I_j|$. Taking a countable union shows that for almost every $(\theta,s)$ each point of $R\cap L_{\theta,s}$ is represented by a density point of its assigned parameter set and the line crosses the corresponding arc transversely.
+
+Fix such a line and suppose $p\in(\overline R\cap L)\setminus R$. Around the parameters representing $y_1$ and $y_2$, choose disjoint arc neighborhoods whose closures avoid $p$. The unoriented direction in $\mathbb{RP}^1$ from $p$ to a point on either arc is a $C^1$ local diffeomorphism of the arc parameter, because the intersection with $L$ is transverse. The images of the assigned parameter sets therefore have density one at the direction of $L$. Their intersection contains a compact set $A$ of positive length in a common direction interval.
+
+Choose $p_k\in R$ with $p_k\to p$; for large $k$ these points are outside both arc neighborhoods. For each of the two arcs, use the direction from $p_k$ as coordinate and compare it with the direction from $p$. On a compact interval containing $A$, the resulting maps $h_{i,k}$ converge to the identity in $C^1$. In particular,
+\[
+ |h_{i,k}(A)|\geq(1-o(1))|A|,\qquad i=1,2.
+\]
+Both images lie in a common neighborhood of $A$ whose length tends to $|A|$. They must intersect for all sufficiently large $k$. An intersection gives two distinct points of $R$, one on each arc, on a line through $p_k\in R$. That line then contains at least three points of $R$, a contradiction.
+\end{proof}
+
+The next identity counts points of $R$ on lines by integrating along the assigned arcs. Let $\tau(x)$ denote the unit tangent of the assigned arc at $x$. For every nonnegative Borel function $g$ and every $\theta\in S^1$, one-dimensional change of variables gives
+\begin{equation}\label{eq:incidence}
+ \int_R g(\theta\cdot x)|\theta\cdot\tau(x)|\,d\mathcal H^1(x)
+ =\int_{\mathbb R}g(s)\#(R\cap L_{\theta,s})\,ds.
+\end{equation}
+To see this, apply the one-dimensional area formula to each assigned parameter set and sum. Critical values have measure zero, and at critical parameters the integrand on the left vanishes. The measure $\mu=\mathcal H^1|_R$ is sigma-finite because the arc cover is countable.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rectifiable}]
+Suppose instead that a typical line meets $R$ in exactly two points. Let $\psi\geq0$ be smooth with compact support disjoint from $\overline R$, and define
+\[
+ g_\theta(s)=\int_{L_{\theta,s}}\Delta\psi(z)\,d\mathcal H^1(z).
+\]
+For each $\theta$, Fubini's theorem gives $\int g_\theta(s)\,ds=0$ and
+$\int|g_\theta(s)|\,ds\leq\int|\Delta\psi|$. Since every line meets $R$ at most twice, the following integrals are absolutely convergent. Apply \eqref{eq:incidence}, use the typical multiplicity two, and then use $\int g_\theta=0$ to obtain
+\begin{equation}\label{eq:zero}
+ 0=\int_R\left(\int_{S^1}|\theta\cdot\tau(x)|
+      g_\theta(\theta\cdot x)\,d\theta\right)d\mu(x).
+\end{equation}
+
+Fix $x\in R$ and use coordinates $z=x+u\tau(x)+v\tau(x)^\perp$. Put $f(u,v)=\psi(z)$. Integrating first over lines through $x$ and then in polar coordinates about $x$ yields
+\begin{equation}\label{eq:polar}
+ \int_{S^1}|\theta\cdot\tau(x)|g_\theta(\theta\cdot x)\,d\theta
+ =2\int_{\mathbb R^2}\frac{|v|}{u^2+v^2}\Delta f(u,v)\,du\,dv.
+\end{equation}
+Each point other than $x$ is counted by the two unit normals perpendicular to its displacement from $x$. The line-coordinate Jacobian contributes $1/|z-x|$, and the tangent weight contributes $|v|/|z-x|$.
+
+The kernel $k(u,v)=|v|/(u^2+v^2)$ is harmonic on each open half-plane $v>0$ and $v<0$. It vanishes on the horizontal boundary away from the origin, and its outward normal derivative there is $-1/u^2$ on each side. Since $f$ vanishes near the origin and outside a compact set, Green's identity on the two half-planes gives
+\begin{equation}\label{eq:green}
+ 2\int_{\mathbb R^2}k\,\Delta f\,du\,dv
+ =4\int_{\mathbb R}\frac{\psi(x+u\tau(x))}{u^2}\,du\geq0.
+\end{equation}
+One may truncate by small and large semicircles outside the support of $f$, so the circular boundary terms vanish.
+
+Equations \eqref{eq:zero}--\eqref{eq:green} imply that for each such test function, its integral on the tangent line vanishes for $\mu$-almost every $x$. Take a countable family of nonnegative test functions supported in rational disks compactly contained in $\mathbb R^2\setminus\overline R$, and intersect the corresponding full-measure sets. Their positive sets cover that open complement. It follows that
+\[
+ x+\mathbb R\tau(x)\subseteq\overline R
+ \quad\text{for }\mu\text{-almost every }x\in R.
+\]
+
+There cannot be three distinct complete lines in $\overline R$. A typical line meets three fixed distinct lines in three distinct points, except for a null set of directions and offsets. This would contradict Lemma~\ref{lem:closure}. Hence $\mu$-almost every point of $R$ lies on one of at most two fixed lines. Each such line contains at most two points of $R$, so $\mu(R)=0$.
+
+Choose $\theta$ for which the typical multiplicity is two for almost every offset, and take a nonzero nonnegative compactly supported function $g$ in \eqref{eq:incidence}. The left side is zero because $\mu(R)=0$, whereas the right side equals $2\int g(s)\,ds>0$. This contradiction proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sigmafinite}]
+Write $Y$ as a countable union of Borel sets of finite $\mathcal H^1$ measure. On each finite-measure piece, the rectifiable decomposition theorem writes it, up to an $\mathcal H^1$-null set, as a countably rectifiable part and a purely $1$-unrectifiable part. The Besicovitch--Federer projection theorem says that each purely unrectifiable finite-measure part has zero-length projection for almost every direction \cite[Theorem 10.8]{Lang}. Taking countable unions, the union of all the purely unrectifiable remainders is missed by almost every line. The null pieces are also missed by almost every line. If almost every line had both of its $X$-points in $Y$, almost every line would therefore meet the Borel set $R=Y\cap\bigcup_j\Gamma_j$ in exactly two points, where the $\Gamma_j$ are the countably many regular $C^1$ arcs covering the rectifiable parts up to null sets. This contradicts Theorem~\ref{thm:rectifiable}.
+
+For a Borel two-point set $X$ of sigma-finite $\mathcal H^1$ measure, take $Y=X$. Every line then has both of its points in $Y$, so the preceding conclusion rules out such an $X$.
+\end{proof}
+
+\section{A compact subset forced by a Borel witness}
+
+Write
+\[
+ \Fav(K)=\int_{S^1}|\{\theta\cdot x:x\in K\}|\,d\theta
+\]
+for the Favard length of a compact set $K$, with $d\theta$ arc length. The next theorem is conditional on existence of a Borel two-point set.
+
+\begin{theorem}\label{thm:favard}
+If a Borel two-point set $X$ exists, it contains a compact purely $1$-unrectifiable set $K$ such that
+\[
+ 0<\Fav(K)<\infty,
+ \qquad \mathcal H^1|_K\text{ is not sigma-finite}.
+\]
+\end{theorem}
+
+\begin{proof}
+Give the line parameter space the probability measure
+\[
+ d\lambda(\theta,s)=(4\pi)^{-1}e^{-|s|}\,d\theta\,ds.
+\]
+Its null sets are exactly those of $d\theta\,ds$. Order pairs of points lexicographically and denote the two $X$-points on $L_{\theta,s}$ by $p_1(\theta,s),p_2(\theta,s)$. The relation defining these points is Borel and its projection to the line parameter space is one-to-one and onto. By the Lusin--Souslin theorem the endpoint maps are Borel; see Kechris \cite[Theorem 15.1]{Kechris}. Define
+\[
+ \eta=(p_1)_\#\lambda+(p_2)_\#\lambda.
+\]
+This is a finite Borel measure of total mass two, concentrated on $X$, and for every Borel $B\subseteq X$,
+\begin{equation}\label{eq:eta}
+ \eta(B)=\int\#(B\cap L_{\theta,s})\,d\lambda(\theta,s).
+\end{equation}
+
+Among countable unions of compact regular $C^1$ arcs, choose a sequence whose intersections with $X$ have $\eta$-mass tending to the supremum, and let $D$ be their union. Then $D$ is still a countable union of such arcs and attains the supremum. Put $P=X\setminus D$. For every compact regular $C^1$ arc $\Gamma$, maximality gives $\eta(P\cap\Gamma)=0$. This implies $\mathcal H^1(P\cap\Gamma)=0$: if the intersection had positive length, some subarc would have a positive-length parameter set on which a coordinate projection is bi-Lipschitz. For all directions in an open neighborhood of that coordinate direction, its projected subset would have positive length. Formula \eqref{eq:eta} would then give positive $\eta(P\cap\Gamma)$.
+
+By the $C^1$ characterization of countably rectifiable sets, $P$ is purely $1$-unrectifiable \cite[Proposition 10.4]{Lang}. If $\eta(P)=0$, then \eqref{eq:eta} says that almost every line has both $X$-points in the Borel set $X\cap D$. This contradicts Theorem~\ref{thm:rectifiable}. Thus $\eta(P)>0$.
+
+Finite Borel measures on the plane are inner regular, so choose a compact set $K\subseteq P$ with $\eta(K)>0$. It is purely $1$-unrectifiable and each line meets it in at most two points. The line family meeting $K$ is closed, since a convergent sequence of such lines has intersection points with a convergent subsequence in compact $K$. Its measure in $(\theta,s)$-space equals $\Fav(K)$ by Fubini. This measure is positive because \eqref{eq:eta} and $\eta(K)>0$ force the incidence family to have positive $\lambda$-measure. It is finite because $K$ is bounded.
+
+If $\mathcal H^1|_K$ were sigma-finite, write $K$ as a countable union of finite-measure pieces. Each piece is purely unrectifiable, so the Besicovitch--Federer theorem gives zero projected length for almost every direction. A countable union still has zero projection length for almost every direction, which would give $\Fav(K)=0$. This contradiction proves the last assertion.
+\end{proof}
+
+The result gives a necessary structure of any hypothetical Borel witness. It does not construct such a compact set independently and does not imply that a compact partial two-point set extends to a Borel two-point set.
+
+Dijkstra, Kunen, and van Mill prove the circle case: a measurable subset of a circle contained in a two-point set has zero arc length \cite[Proposition 2.10, p. 52]{DKM}. They conjecture that every $\sigma$-compact subset of a two-point set has zero $\mathcal H^1$ measure \cite[p. 53]{DKM}. Since the set $K$ above is compact and its $\mathcal H^1$ measure is not sigma-finite, its existence would refute that conjecture. This implication is conditional on a Borel witness; it does not settle the conjecture unconditionally.
+
+\section{A critical Riesz capacity bound}
+
+\begin{definition}
+For a nonempty compact $K\subseteq\mathbb R^2$, its $1$-Riesz capacity is
+\[
+ \operatorname{Cap}_1(K)=\left(\inf_\mu\iint |x-y|^{-1}\,d\mu(x)d\mu(y)\right)^{-1},
+\]
+where the infimum ranges over Borel probability measures supported on $K$, and $1/\infty=0$.
+\end{definition}
+
+Pokrovskii records the known dimension baseline: Sierpi\'nski's at-most-two-per-line example has inner Hausdorff dimension at most one \cite[Eq. (6), p. 1232]{Pokrovskii}; the same Marstrand argument gives $\dim_{\mathrm H}K\leq1$ for compact sets with no collinear triple. The theorem below adds zero $1$-Riesz capacity at this critical dimension. The dimension bound alone does not imply the capacity conclusion.
+
+\begin{theorem}\label{thm:capacity}
+If a nonempty compact set $K\subseteq\mathbb R^2$ has at most two points on every affine line, then $\operatorname{Cap}_1(K)=0$.
+\end{theorem}
+
+\begin{proof}
+Fix $r>0$. Compactness and the absence of collinear triples imply that there is $\delta_r>0$ such that no strip
+\[
+ T_{\theta,s,\delta}=\{x\in K:|\theta\cdot x-s|\leq\delta\},
+ \qquad 0<\delta<\delta_r,
+\]
+contains three points whose pairwise distances are all at least $r$. Otherwise take widths tending to zero, pass to convergent subsequences of the normals, offsets, and three points in $K$, and obtain three distinct collinear points.
+
+Take $R\geq1$ with $K\subseteq\overline B(0,R)$, a probability measure $\mu$ on $K$, and $0<\delta<\min(1,\delta_r)$. Put
+\[
+ g(\theta,s)=\frac{\mu(T_{\theta,s,\delta})}{2\delta}.
+\]
+For each $\theta$, the function $g(\theta,\cdot)$ integrates to one and is supported in an interval of length $2R+2$. Cauchy--Schwarz and integration in $\theta$ give
+\begin{equation}\label{eq:lower}
+ \int_{S^1}\int_{\mathbb R}g(\theta,s)^2\,ds\,d\theta
+ \geq\frac{\pi}{R+1}.
+\end{equation}
+
+Every nonempty strip $T=T_{\theta,s,\delta}$ is covered by at most two open balls of radius $r$ centered in $T$. Choose one center and, if necessary, a second point outside its ball. A third point outside both balls would have pairwise distances at least $r$, contrary to the choice of $\delta_r$. Partition the strip into at most two Borel pieces by assigning overlaps to the first ball. Each piece has diameter at most $2r$. If the pieces have masses $a,b$, then
+\[
+ \mu(T)^2=(a+b)^2\leq2(a^2+b^2)
+ \leq2\iint {\bf1}_T(x){\bf1}_T(y){\bf1}_{\{|x-y|\leq2r\}}\,d\mu(x)d\mu(y).
+\]
+For distinct $x,y$, the offsets $s$ for which both points lie in the strip have length at most $2\delta$, and such offsets are possible only when $|\theta\cdot(x-y)|\leq2\delta$. The arc length of normals satisfying this inequality is at most $4\pi\delta/|x-y|$. Dividing the pointwise inequality by $4\delta^2$, integrating, and using Tonelli yields
+\begin{equation}\label{eq:upper}
+ \int_{S^1}\int_{\mathbb R}g(\theta,s)^2\,ds\,d\theta
+ \leq4\pi\iint_{|x-y|\leq2r}|x-y|^{-1}\,d\mu(x)d\mu(y).
+\end{equation}
+The diagonal is covered by the infinite value of the kernel.
+
+If $\mu$ has finite $1$-energy, it has no atoms. Dominated convergence then makes the right side of \eqref{eq:upper} tend to zero as $r\downarrow0$, contradicting the fixed positive lower bound \eqref{eq:lower}. Thus every probability on $K$ has infinite $1$-energy, which is exactly $\operatorname{Cap}_1(K)=0$.
+\end{proof}
+
+The capacity theorem applies in particular to the compact set in Theorem~\ref{thm:favard}. It does not rule out that set: positive Favard length and zero one-Riesz capacity are compatible with the arguments above.
+
+\section*{Acknowledgments}
+Mira guided this work. OpenAI's GPT-6 models in Codex developed the
+mathematical arguments. GPT-6 Luna drafted the paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{BarmpaliasEtAl}
+G. Barmpalias, S. Gao, J. He, T. Kihara, A. Nies, T. Slaman, C.-M. Tran, D. Turetsky, P. Welch, L. Yu, and H. Zhang,
+\emph{Open Problems in Mathematical Logic}, version 2, 31 August 2026, \S5, Problem 5.1.
+\newblock \url{https://arxiv.org/abs/2608.26628v2}.
+
+\bibitem{BastonBostock}
+V. J. Baston and F. A. Bostock,
+\emph{On a theorem of Larman},
+J. London Math. Soc. (2) \textbf{5} (1972), 715--718.
+\newblock \href{https://doi.org/10.1112/jlms/s2-5.4.715}{doi:10.1112/jlms/s2-5.4.715}.
+
+\bibitem{BDM}
+K. Bouhjar, J. J. Dijkstra, and R. D. Mauldin,
+\emph{No $n$-point set is $\sigma$-compact},
+Proc. Amer. Math. Soc. \textbf{129} (2001), 621--622, especially p. 621.
+\newblock \href{https://doi.org/10.1090/S0002-9939-00-05869-X}{doi:10.1090/S0002-9939-00-05869-X}.
+
+\bibitem{DKM}
+J. J. Dijkstra, K. Kunen, and J. van Mill,
+\emph{Hausdorff measures and two point set extensions},
+Fund. Math. \textbf{157} (1998), 43--60, Proposition 2.10 and p. 53.
+\newblock \href{https://doi.org/10.4064/fm-157-1-43-60}{doi:10.4064/fm-157-1-43-60}.
+
+\bibitem{Kechris}
+A. S. Kechris,
+\emph{Classical Descriptive Set Theory},
+Graduate Texts in Mathematics 156, Springer, 1995.
+\newblock \href{https://doi.org/10.1007/978-1-4612-4190-4}{doi:10.1007/978-1-4612-4190-4}.
+
+\bibitem{Lang}
+U. Lang,
+\emph{Notes on Rectifiability}, version 15 December 2023, Proposition 10.4 and Theorem 10.8.
+\newblock \url{https://people.math.ethz.ch/~lang/rect_notes.pdf}.
+
+\bibitem{Larman}
+D. G. Larman,
+\emph{A problem of incidence},
+J. London Math. Soc. (2) \textbf{43} (1968), 407--409.
+\newblock \href{https://doi.org/10.1112/jlms/s1-43.1.407}{doi:10.1112/jlms/s1-43.1.407}.
+
+\bibitem{Mauldin}
+R. D. Mauldin,
+\emph{On sets which meet each line in exactly two points},
+Bull. London Math. Soc. \textbf{30} (1998), 397--403.
+\newblock \href{https://doi.org/10.1112/S0024609397004268}{doi:10.1112/S0024609397004268}.
+
+\bibitem{Pokrovskii}
+V. I. Pokrovskii,
+\emph{Conditions for subharmonicity and subharmonic extensions of functions},
+Sbornik: Mathematics \textbf{208}:8 (2017), 1225--1245, Eq. (6), p. 1232.
+\newblock \href{https://doi.org/10.1070/SM8918}{doi:10.1070/SM8918}.
+
+\bibitem{Schmerl}
+J. H. Schmerl,
+\emph{Some 2-point sets},
+Fund. Math. \textbf{208} (2010), 87--91, Theorem, p. 87.
+\newblock \href{https://doi.org/10.4064/fm208-1-6}{doi:10.4064/fm208-1-6}.
+
+\bibitem{Miller}
+A. W. Miller,
+\emph{Infinite combinatorics and definability},
+Ann. Pure Appl. Logic \textbf{41} (1989), 179--203, \S7, Theorem 7.21.
+\newblock Author's version: \url{https://people.math.wisc.edu/~awmille1/res/infcomb.pdf}.
+
+\end{thebibliography}
+\end{document}

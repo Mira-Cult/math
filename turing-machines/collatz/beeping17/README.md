@@ -16,6 +16,15 @@ conjecture. It has an ordinary mathematical proof and finite regression checks;
 it is not Lean- or Rocq-certified. No minimality, priority, or record claim is
 made. The public files here suffice to read the proof and reproduce the checks.
 
+[Machine model and statement](#statement-and-machine-model) · [Proof](#proof-of-the-global-theorem) · [Finite checks](#reproduce-the-finite-checks)
+
+## Transition atlas
+
+The complete table shows all 17 states. Both exits from O beep.
+Click the image to open the zoomable SVG.
+
+[![Full 17-state Collatz beeper table with both exits from O highlighted](../../atlas/collatz17.svg)](../../atlas/collatz17.svg)
+
 ## Statement and machine model
 
 Let the ordinary positive Collatz map be
