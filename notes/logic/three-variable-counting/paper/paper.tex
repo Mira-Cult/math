@@ -21,17 +21,17 @@
 \maketitle
 
 \begin{abstract}
-Let $s_3(n,t)$ be the least size of a sentence using three reusable variable symbols and counting thresholds at most $t$ that distinguishes the finite orders on $n+1$ and $n+2$ points. With the recursive size that charges one for each atom, negation, and quantifier, and charges the sum of the operands for conjunction and disjunction, we prove
+Let $s_3(n,t)$ be the minimum size of a sentence that distinguishes linear orders on $n+1$ and $n+2$ points using three reusable variable symbols and counting thresholds at most $t$. The language includes equality, strict order, successor and both endpoint constants. We count each occurrence of an atom, negation or quantifier once, with no extra charge for conjunction, disjunction or threshold numerals. We prove
 \[
   \sqrt{n/t}\le s_3(n,t)\le 56\sqrt{n/t}
   \qquad (n\ge 1,\ 1\le t\le n).
 \]
-The lower bound assigns truncated-distance cutoffs to pairs of variables and endpoints. A counting quantifier of threshold $k$ transfers a determining table with the cutoff $d_{au}+d_{ub}+k$. The upper bound builds a threshold formula for long distances, then uses one recursively reused subformula to force a pair of points to remain $D$ apart while checking both endpoints of the order. Thus the formula size is determined uniformly by the ratio $n/t$ throughout the stated joint range. The result sharpens the earlier lower bound $\sqrt n/t$ and upper bound $O(n/t)$ for counting rank at most $t$. A seminar abstract had separately announced an $O(\sqrt n)$ first-order upper bound. Its proof and size convention are not available in that announcement, and no priority claim is made here.
+This determines the order of growth uniformly in both parameters, sharpening the earlier lower bound $\sqrt n/t$ and upper bound $O(n/t)$ for counting rank at most $t$. For the lower bound we show that a sentence of size $L$ cannot distinguish orders whose endpoint distances both exceed $tL^2$. The key to the upper bound is to test a distance of about $\sqrt{nt}$ just once in the formula tree. At each recursive step a universal quantifier lets us check both sides of a point with a single occurrence of the preceding formula. A seminar abstract had separately announced an $O(\sqrt n)$ first-order upper bound. Its proof and size convention are not available in that announcement, and no priority claim is made here.
 \end{abstract}
 
 \section{Introduction}
 
-Formula size measures the length of a formula as a tree, so repeated subformulas are charged at every occurrence. On a finite linear order, three variable symbols can be reused under quantification. The resulting succinctness problem asks how short a sentence can be while distinguishing two orders of adjacent sizes.
+How short can a sentence be if it must distinguish two linear orders of consecutive sizes? How does the answer change when a single quantifier can count up to $t$? One way to measure a long interval is to count off groups of $t$ points from one end. With three variable symbols we can instead check both sides of an interior point. The difficulty is that formula size counts every occurrence of a subformula in the syntax tree. Copying the same test for the left and right sides at each step would double its contribution at every level.
 
 We use the language with constants $\min,\max$, strict order $<$, equality, and the successor relation $\operatorname{succ}$. For an integer $N\ge 1$, let
 \[
@@ -51,9 +51,9 @@ For every pair of integers $n,t$ with $n\ge1$ and $1\le t\le n$,
 The constant $56$ is an explicit bound for the construction below. In particular, $s_3(n,t)=\Theta(\sqrt{n/t})$ with constants independent of both parameters.
 \end{theorem}
 
-The lower bound is a direct cutoff argument. For each pair among the currently free variables and the two endpoints, a cutoff records the distance below which that pair must agree exactly. Passing through a quantifier requires a margin of $k$ beyond the sum of the two cutoffs incident to the quantified variable. The resulting endpoint cutoff grows at most quadratically in formula size, with coefficient $t$.
+For the lower bound, we record a cutoff for each pair of free variables or endpoints. Distances up to the cutoff are recorded exactly. Larger distances are indistinguishable for that pair. Binding a variable with a threshold-$k$ quantifier may increase the cutoff for a surviving pair to the sum of its two cutoffs to the bound variable plus $k$. With only three variables, at most one pair of variables survives this operation. This limits the cutoff between the endpoints to $tL^2$ for a sentence of size $L$.
 
-For the upper bound, a formula $H_k(a,b)$ expresses that $b$ lies at least $k$ positions after $a$. A second formula expresses that two points are exactly $D$ apart. The recursive relation $R_i$ asks for such a pair while forcing the second point to have room for $i$ further steps of size $D$ in both directions. Its defining formula contains only one occurrence of $R_{i-1}$, so its size grows linearly in $i$. The two-sided endpoint check is the source of the square-root scale.
+For the upper bound, we first build a test for exact distance $D$ at cost $O(1+D/t)$. Each recursive step then requires room for one more step of length $D$ on each side of a point. A universally quantified variable selects which side to check, so the preceding formula occurs only once. This adds a constant cost per step. Balancing the initial cost against the $O(n/D)$ steps explains the choice $D=\lfloor\sqrt{nt}\rfloor$.
 
 \section{Cutoff types and the lower bound}
 
@@ -74,11 +74,15 @@ Then both $\exists^{\ge k}u\,\psi$ and $\forall^{\ge k}u\,\psi$ are determined b
 \end{lemma}
 
 \begin{proof}
-Take two assignments $\alpha,\beta$ of the same $d'$-type to the old symbols $P=V\cup\{\min,\max\}$. In each order mark, for every $a\in P$, all positions $\alpha(a)+j$ with $-d_{au}\le j\le d_{au}$ that lie in the order. Make the corresponding marks $\beta(a)+j$ in the other order. The endpoint pair in the $d'$-type ensures that the same offsets are valid at the boundaries.
+Take two assignments $\alpha,\beta$ of the same $d'$-type to the old symbols $P=V\cup\{\min,\max\}$. We partition each order into singletons and gaps so that corresponding parts agree both on the truth of $\psi$ and on their sizes truncated at $k$.
 
-The marks have the same order and coincidences in the two orders. For marks based at the same symbol this is immediate. For marks based at distinct symbols $a,b$, if the base distance is at most $d'_{ab}$, the $d'$-type determines it exactly, so the offset positions agree. Otherwise both base distances exceed $d'_{ab}\ge d_{au}+d_{ub}+k$. Offsets of magnitude at most $d_{au}$ and $d_{ub}$ therefore leave the two marks in the same order with at least $k$ unmarked elements between them. It follows that corresponding gaps between consecutive distinct marks have equal sizes when the size is below $k$, and both contain at least $k$ points otherwise.
+For each $a\in P$ and integer $j$ with $-d_{au}\le j\le d_{au}$, put a label $(a,j)$ at $\alpha(a)+j$ in the first order and at $\beta(a)+j$ in the second. For now allow positions outside the orders. Two labels based at the same symbol have the same signed difference in both orders. For distinct bases $a,b$ the same holds if the base distance is at most $d'_{ab}$, since the $d'$-type then determines the signed base difference exactly. Otherwise the base distances both exceed $d'_{ab}\ge d_{au}+d_{ub}+k$. The offsets can reduce these distances by at most $d_{au}+d_{ub}$, so the labels occur in the same order and are at least $k+1$ positions apart on both sides.
 
-A marked singleton or an open gap has a corresponding part on the other side. For any choice of the quantified value $u$ in corresponding parts, the order relations and truncated distances from $u$ to each old variable agree at the child cutoffs. Pairs of old variables already agree because $d'_{ab}\ge d_{ab}$. Thus the resulting assignments have the same $d$-type, and $\psi$ has a constant truth value on each part, with matching values in corresponding parts. If some satisfying part has at least $k$ points, the satisfying count is at least $k$ in both orders. If no satisfying part has that many points, corresponding satisfying parts have equal sizes below $k$, so the total satisfying counts are equal. This proves the existential threshold case. Applying the same argument to falsifying values proves the universal threshold case, whose truth means that fewer than $k$ values falsify $\psi$.
+Thus the labels have the same order and coincidences. Comparing with $(\min,0)$ and $(\max,0)$ shows that discarding positions outside the orders removes exactly the same labels on both sides. Mark the remaining labelled positions. Between consecutive distinct marks, the number of unmarked points is one less than the distance between the marks. Hence corresponding gaps have equal sizes below $k$ or both contain at least $k$ points.
+
+Choose a value for $u$ in each of two corresponding nonempty parts. At a marked position the labels specify exactly which old symbols are within their respective cutoffs of $u$ and at what signed offsets. In an open gap every such distance exceeds its cutoff. The order relations to the old symbols are fixed in each part because every old symbol carries its own zero-offset label. Pairs of old symbols already agree because $d'_{ab}\ge d_{ab}$. Thus the resulting assignments have the same $d$-type, and $\psi$ has a constant truth value on each part, with matching values in corresponding parts.
+
+If some satisfying part has at least $k$ points, the satisfying count is at least $k$ in both orders. If no satisfying part has that many points, corresponding satisfying parts have equal sizes below $k$, so the total satisfying counts are equal. This proves the existential threshold case. Applying the same argument to falsifying values proves the universal threshold case, whose truth means that fewer than $k$ values falsify $\psi$.
 \end{proof}
 
 \begin{remark}\label{rem:oldcutoff}
@@ -103,7 +107,7 @@ Every formula $\varphi$ of size $L$ with counting thresholds at most $t$ has a d
 \end{lemma}
 
 \begin{proof}
-We induct on the syntax tree. For an atomic formula, assign cutoff $1$ to the pair of distinct argument symbols and zero to other pairs. The order type and the distinction between distance $1$ and distance at least $2$ determine equality, strict order, and successor. The inequalities \eqref{eq:cost} hold for $L=1$. Negation keeps the table.
+We induct on the syntax tree. For an atomic formula, assign cutoff $1$ to the pair of argument symbols if they are distinct, and zero to all other pairs. The order type and the distinction between distance $1$ and distance at least $2$ determine equality, strict order, and successor. The inequalities \eqref{eq:cost} hold for $L=1$. Negation keeps the table.
 
 For a conjunction or disjunction, extend the two child tables by zero entries for any newly present free variables and take their entrywise maximum. The sum $C$ is at most the sum of the child sums, while $B$ and $E$ are at most the larger child values. Since the connective size is the sum of the child sizes, \eqref{eq:cost} follows.
 
@@ -132,7 +136,7 @@ Fix $n\ge t\ge1$ and put
  q=\left\lfloor\frac{n-1}{2D}\right\rfloor,\qquad
  r=n-1-2qD.
 \end{equation}
-Then $D\ge1$ and $0\le r<2D$. Only the variable symbols $x,y,z$ are used. In a formula template with arguments $a,b$, the bound symbol is the third variable symbol. Every recursive expansion is capture-avoiding.
+Then $D\ge1$ and $0\le r<2D$. Only the variable symbols $x,y,z$ are used. In a formula template with two distinct variable arguments $a,b$, use the third variable symbol for the next quantifier. If an argument is an endpoint constant, choose any variable symbol distinct from the variable arguments. Every recursive expansion is capture-avoiding.
 
 For $k\ge0$, let $H_k(a,b)$ express that $b-a\ge k$. Define
 \[
@@ -154,7 +158,9 @@ For $D\ge1$, define
  \vee
  \bigl(H_D(b,a)\wedge\neg H_{D+1}(b,a)\bigr).
 \end{equation}
-It holds exactly when $|a-b|=D$. Let $\Int(a)$ abbreviate $(\min<a)\wedge(a<\max)$. Define
+It holds exactly when $|a-b|=D$. Let $\Int(a)$ abbreviate $(\min<a)\wedge(a<\max)$.
+
+The recursive formula keeps two points $x,y$ at distance $D$ while restricting the possible positions of $y$. To take one step, we need to test the old $x$ and both points at distance $D$ from $y$. We use three values of $z$ to select these tests. The value $z=x$ remembers the old $x$, while $\min$ and $\max$ select the left and right witnesses. In each case we can now rebind $x$ to name the witness. Define
 \begin{align}
  R_0(x,y):={}&\Int(x)\wedge(y<\max)\wedge H_{r+1}(\min,y)\wedge\Dist_D(x,y),\label{eq:R0}\\
  R_{i+1}(x,y):={}&\Int(x)\wedge\forall z\Bigl(
@@ -184,7 +190,13 @@ For all $i\ge0$ and $a,b\in\A_N$,
 \end{lemma}
 
 \begin{proof}
-For $i=0$, this is exactly the meaning of \eqref{eq:R0}. Assume it for $i$. Write $a$ for the value of the outer $x$ and $b$ for the value of $y$ in \eqref{eq:Rrec}. Since $a$ is interior, the three values $z=a,\min,\max$ are distinct. For every other value of $z$, the negated guard is true. At $z=a$, the inner witness must equal $a$. Applying the induction hypothesis to $R_i(b,a)$ shows that $b$ is interior, $a\in I_i(N)$, and $|a-b|=D$. At $z=\min$, the inner witness must be the unique point $b-D$, and at $z=\max$ it must be $b+D$. Both witnesses satisfy $R_i(b,\cdot)$ exactly when $b-D,b+D\in I_i(N)$. Together these endpoint conditions are equivalent to $b\in I_{i+1}(N)$. Conversely, if $a$ is interior, $b\in I_{i+1}(N)$, and $|a-b|=D$, then $b$ is interior and $a$ is one of $b-D,b+D$, both in $I_i(N)$. Thus the witnesses $a$, $b-D$, and $b+D$ meet the three selector cases, and all other $z$ satisfy the guard disjunct. This proves the induction step.
+For $i=0$, this is exactly the meaning of \eqref{eq:R0}. Assume the result for $i$. Write $a$ for the value of the outer $x$ and $b$ for the value of $y$ in \eqref{eq:Rrec}.
+
+Suppose $R_{i+1}(a,b)$ holds. Since $a$ is interior, the three values $z=a,\min,\max$ are distinct. For every other value of $z$, the negated guard is true. For each of the three selected values, an inner witness $w$ must satisfy $R_i(b,w)$. By induction, $b$ is interior, $w\in I_i(N)$ and $|b-w|=D$. In particular, $w$ is itself interior.
+
+At $z=a$, neither endpoint test applies, so $w=a$ and $|a-b|=D$. At $z=\min$ or $z=\max$, the alternative $w=z$ is impossible because $w$ is interior. Thus $z=\min$ forces $w<b$ and hence $w=b-D$, while $z=\max$ forces $w>b$ and hence $w=b+D$. We conclude that $b-D,b+D\in I_i(N)$. Together these endpoint conditions are equivalent to $b\in I_{i+1}(N)$.
+
+Conversely, if $a$ is interior, $b\in I_{i+1}(N)$, and $|a-b|=D$, then $b$ is interior and $a$ is one of $b-D,b+D$, both in $I_i(N)$. Thus the witnesses $a$, $b-D$, and $b+D$ meet the three selector cases, and all other $z$ satisfy the guard disjunct. This proves the induction step.
 \end{proof}
 
 If $q\ge1$, use the sentence $\exists x\exists y\,R_q(x,y)$. By Lemma~\ref{lem:R}, it holds in $\A_N$ exactly when $I_q(N)$ is nonempty. For the forward implication this follows directly from the lemma. Conversely, if $b\in I_q(N)$, then $a=b-D$ is interior and $|a-b|=D$. From \eqref{eq:parameters},
@@ -223,12 +235,13 @@ When $q\ge1$, \eqref{eq:exactsize} is at most $31+25X\le56X$. When $q=0$, the in
 
 \section{Scope and comparison}
 
-The threshold placement in the previous lower bound matters. Theorem 16 of Fournier and Tur\'an states $\size{\varphi}\ge \sqrt n/t$, with the factor $t$ outside the square root. Proposition 15 gives an $O(n/t)$ construction using two variables \cite{FT26}. Here the exact adjacent-order minimum in the same endpoint convention is between $\sqrt{n/t}$ and $56\sqrt{n/t}$, with $t$ inside the square root. The two expressions agree at $t=1$ and differ by a factor of $\sqrt t$ as the threshold grows. Thus the present bound closes the joint gap over $1\le t\le n$. It is not a claim about the unresolved comparison of all variable counts or other logical fragments.
+Theorem 16 of Fournier and Tur\'an gives the lower bound $\size{\varphi}\ge \sqrt n/t$, with $t$ outside the square root. Proposition 15 gives an $O(n/t)$ construction using two variables \cite{FT26}. Our lower bound $\sqrt{n/t}$ agrees with theirs at $t=1$ and improves it by a factor of $\sqrt t$ as $t$ grows. In the recursive construction, the third variable selects among witnesses. Together the bounds give order $\sqrt n$ for fixed $t$ and constant size when $t$ is proportional to $n$, with a uniform estimate throughout the intervening range.
 
-The quantifier-rank argument and the formula-size game in \cite{FT26} address related but different questions. The present proofs need only the linear order's pairwise distances and the exact syntax-tree size defined above. The upper sentence also separates adjacent orders only. The proof does not assert a matching minimum for arbitrary pairs $\A_n,\A_m$.
+The quantifier-rank argument and the formula-size game in \cite{FT26} address related questions. Our proofs use only pairwise distances in a linear order and the syntax-tree size defined above. In both cases of the construction the sentence holds in $\A_N$ exactly when $N\ge n+1$. The minimum studied in Theorem~\ref{thm:main} concerns the adjacent pair $\A_n,\A_{n+1}$. We leave aside the minimum for arbitrary pairs $\A_n,\A_m$ and the comparison across other variable counts and logical fragments.
 
 \paragraph{Acknowledgment.} Mira guided this work. OpenAI's GPT-6 models in Codex developed the
 mathematical arguments. GPT-6 Luna drafted the paper.
+GPT-6.3 Astra reviewed and revised the exposition.
 
 \begin{thebibliography}{9}
 \bibitem{FT26}

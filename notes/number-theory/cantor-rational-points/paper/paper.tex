@@ -23,7 +23,30 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let \(C\) be the middle-third Cantor set. For every \(\varepsilon>0\), we bound the number of distinct rational points of \(C\) of reduced denominator at most \(T\) by \(O_\varepsilon(T^{\log_3 2+\varepsilon})\). This is the counting bound conjectured by Broderick, Fishman, and Reich. We decompose the denominator of a purely periodic point by descending through divisors of its period. At each large step, additive estimates on rational grids count the high-entropy part of the new denominator, and the entropy missing from the other components pays for naming their primes. The resulting local bounds multiply at the original denominator scale. We also show that the count is at least a constant times \(T^{\log_3 2}\log T\exp((\log\log T)^\rho)\) for any fixed \(0<\rho<(32\sqrt e/15)\log_3 2\) and all sufficiently large \(T\). The same gain holds within each fixed-prefix cylinder of depth up to any fixed fraction of \(\log_3 T\), after scaling by its Cantor mass. The lower bound uses common periods built from primes whose predecessors have only small prime factors, and rules out every fixed power of \(\log T\) as a correction to \(T^{\log_3 2}\).
+Let \(N_C(T)\) count the distinct rational points of the middle-third
+Cantor set \(C\) with denominator at most \(T\) in lowest terms, and
+put \(\kappa=\log_3 2\). For every \(\varepsilon>0\) we prove the bound
+\(N_C(T)\ll_\varepsilon T^{\kappa+\varepsilon}\) conjectured by
+Broderick, Fishman, and Reich. We also show that for each fixed
+\(0<\rho<(32\sqrt e/15)\kappa\) and all sufficiently large \(T\),
+\[
+ N_C(T)\gg_\rho T^\kappa\log T\,\exp\big((\log\log T)^\rho\big).
+\]
+Thus no fixed power of \(\log T\) suffices as a correction to
+\(T^\kappa\) in the upper bound. For each fixed \(0<\theta<1\), the same lower bound,
+multiplied by \(2^{-d}\) and with a constant also depending on
+\(\theta\), holds uniformly among points with any prescribed
+\(d\le\theta\lfloor\log_3 T\rfloor\) initial Cantor digits.
+
+For the upper bound we compare a purely periodic point with its
+iterates under tripling at successive divisors of its period. This
+splits the reduced denominator into factors. At each large step,
+additive and entropy estimates jointly bound the number of choices
+for the new factor and the corresponding displacement of the point.
+For the lower bound we choose primes \(p\) for which \(p-1\) has
+only small prime factors. These primes divide \(3^n-1\) along a
+common progression of word lengths \(n\). We then count repeating
+words that cancel several of these primes simultaneously.
 \end{abstract}
 \input{introduction}
 \input{itinerary}
@@ -37,6 +60,7 @@ Let \(C\) be the middle-third Cantor set. For every \(\varepsilon>0\), we bound 
 OpenAI's GPT-6.2 Astra carried out the mathematical discovery and proof
 development reported here and wrote the manuscript. The human author
 directed the research and its presentation.
+GPT-6.3 Astra reviewed and revised the exposition.
 \begingroup
 \small
 \bibliographystyle{abbrv}

@@ -19,13 +19,15 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We give three bounds for the ordinary deck of a finite simple graph, the multiset of its unlabeled one-vertex deletions. First, an $n$-card deck, $n\ge3$, has at most $(n!)^{2/(n-2)}\sim n^2/e^2$ nonisomorphic parents. The proof applies a projection inequality to the edge bits of all labeled parents. This answers the polynomial preimage question of Hemaspaandra, Hemaspaandra, Spakowski and Watanabe and, by their theorem, places recognition of legitimate decks in the counting class $\LWPP$. Second, for all sufficiently large $n$, every $n$-vertex graph is within $O(\log n)$ edge edits of a graph uniquely determined by its deck. Third, for independent edge probabilities in $[\beta,1-\beta]$ with $\beta n/\log n\to\infty$, with probability at least $1-\exp(-c\beta n^2)$ every graph within $c\beta n^2$ edits of the sample is uniquely determined by its deck, for an absolute $c>0$. These two distance bounds follow from a structural constraint: a graph not determined by its deck must have linearly many disjoint pairs of vertices whose neighborhoods differ at only $O(\log n)$ other vertices.
+The ordinary deck of a finite simple graph is the multiset of its unlabeled one-vertex deletions. At most $(n!)^{2/(n-2)}\sim n^2/e^2$ nonisomorphic graphs have the same $n$-card deck, for $n\ge3$. We prove this by counting labeled graphs and using the fact that each edge survives exactly $n-2$ deletions. This answers the polynomial preimage question of Hemaspaandra, Hemaspaandra, Spakowski and Watanabe and, by their theorem, places recognition of legitimate decks in the counting class $\LWPP$.
+
+For all sufficiently large $n$, any $n$-vertex graph that is not uniquely determined by its deck has linearly many disjoint pairs of vertices whose neighborhoods differ at only $O(\log n)$ other vertices. We use one such pair to show that $O(\log n)$ edge edits suffice to make any graph of this order reconstructible. The full collection of disjoint pairs yields a robustness bound. Suppose edges occur independently with probabilities in $[\beta,1-\beta]$ and $\beta n/\log n\to\infty$. For an absolute $c>0$ and all sufficiently large $n$, with probability at least $1-\exp(-c\beta n^2)$ every graph within $c\beta n^2$ edits of the sample is reconstructible.
 \end{abstract}
 
 \section{The size and location of the ambiguity}
-The \emph{vertex deck} of a finite simple undirected graph $G$ is the multiset of isomorphism types of the graphs $G-v$ for $v\in V(G)$. A graph with deck $D$ is called a \emph{parent} of $D$; the deck is \emph{legitimate} if it has a parent. Write $p(D)$ for the number of nonisomorphic parents. The Reconstruction Conjecture asks whether $p(D)=1$ for every legitimate deck of order at least three.
+The \emph{vertex deck} of a finite simple undirected graph $G$ is the multiset of isomorphism types of the graphs $G-v$ for $v\in V(G)$. Each deletion contributes one \emph{card}, so a graph of order $n$ has $n$ cards, counted with multiplicity. A graph with deck $D$ is a \emph{parent} of $D$. A deck is \emph{legitimate} if it has a parent, and a graph is \emph{reconstructible} if its deck determines it up to isomorphism. Write $p(D)$ for the number of nonisomorphic parents. The Reconstruction Conjecture asks whether $p(D)=1$ for every legitimate deck of order at least three.
 
-Two quantitative questions survive even if we cannot decide uniqueness. How many different graphs could one deck describe? And where in the space of graphs could a failure of uniqueness occur? They call for different uses of the missing labels. For the first, it suffices to count complete labeled graphs from the supports of their deletions. For the second, we need a structural reason why the deck cannot distinguish a graph: many pairs of vertices must have nearly the same adjacency to all the others.
+Two quantitative questions survive even if we cannot decide uniqueness. How many different graphs could one deck describe? And where in the space of graphs could a failure of uniqueness occur? To count parents we give each parent all possible labelings. The resulting sets of labeled graphs are disjoint, yet deleting any fixed label gives exactly the same set of labeled cards from each parent. To locate possible counterexamples we look within a single graph. We show that failure of reconstruction forces many disjoint pairs of vertices to have nearly identical neighborhoods.
 
 We measure the distance between two graphs on the same vertex set by the number of unordered pairs on which their edge bits differ. The two metric assertions point in different directions. From an \emph{arbitrary} graph a small, chosen change suffices to reach a reconstructible graph. Around a \emph{random} graph, with high probability even an adversary who has seen the sample cannot reach a nonreconstructible graph without many changes. Neither statement supplies a nonreconstructible graph. Asilis, Chen, Hansen and Teng~\cite{acht} put the first distance question explicitly in their outlook and studied the second in semi-random models.
 
@@ -40,9 +42,11 @@ p(D)\le (n!)^{2/(n-2)}=(1+o(1))\,n^2/e^2 .
 More precisely, if $b(D)$ is the number of graphs on $[n-1]$ whose unlabeled type is a card of $D$, then $p(D)\le b(D)^{2/(n-2)}$.
 \end{theorem}
 
-The distinction between $p(D)$ and $b(D)$ is useful. The former counts \emph{unlabeled parents}; the latter counts \emph{labeled cards}, ignoring repetitions of a card type. Given a single parent, every one of those $b(D)$ cards can be seen at any designated hole simply by relabeling the parent. Thus a large card family forces \emph{each} parent to have many labeled representatives. The proof compares this lower bound with the number of full graphs the card family can support.
+The distinction between $p(D)$ and $b(D)$ is useful. The former counts \emph{unlabeled parents}; the latter counts \emph{labeled cards}, ignoring repetitions of a card type. Given a single parent, every one of those $b(D)$ cards can be seen by deleting any prescribed label after a suitable relabeling of the parent. Thus a large card family forces \emph{each} parent to have many labeled representatives. The proof compares this lower bound with the number of full graphs the card family can support.
 
-\section{Proof of the bound}
+For example, take the deck of a graph with one edge and $14$ isolated vertices. Each labeled card on $15$ vertices is either edgeless or has one edge, so $b(D)=1+\binom{15}{2}=106$. Since $106^2<2^{14}$, Theorem~\ref{thm:main} gives $p(D)<2$. Legitimacy then forces uniqueness.
+
+\section{Counting by projections}
 We recall the finite form of Shearer's inequality~\cite{shearer}; compare the uniform-cover method for hereditary hypergraph families of Bollob\'as and Thomason~\cite{bt}. For a set of words $U$ on finitely many coordinates, write $P_A(U)$ for the set of restrictions of its words to a set $A$ of coordinates.
 \begin{lemma}\label{lem:proj}
 If $U$ is finite and nonempty, and each coordinate belongs to at least $r$ of the sets $A_1,\ldots,A_m$, then
@@ -52,7 +56,7 @@ If $U$ is finite and nonempty, and each coordinate belongs to at least $r$ of th
 where the product counts each projection separately.
 \end{lemma}
 \begin{proof}
-Let $X$ be uniform on $U$. Order the coordinates and write $X_{<j}$ for those preceding $j$. In the chain rule for $H(X_{A_i})$, the term for $j\in A_i$ is conditioned only on the earlier coordinates in $A_i$. Since conditioning reduces entropy,
+Let $X$ be uniform on $U$ and write $H$ for Shannon entropy in bits. Order the coordinates and write $X_{<j}$ for those preceding $j$. In the chain rule for $H(X_{A_i})$, the term for $j\in A_i$ is conditioned only on the earlier coordinates in $A_i$. Since conditioning reduces entropy,
 \[
 \sum_i H(X_{A_i})\ \ge\ \sum_i\sum_{j\in A_i}H(X_j\mid X_{<j})
 \ \ge\ r H(X).
@@ -61,7 +65,9 @@ Use $H(X)=\log_2|U|$ and $H(X_{A_i})\le\log_2|P_{A_i}(U)|$, and exponentiate.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Work on the common vertex set $[n]$. For each parent isomorphism class $G$ let $O_G$ be its set of labeled representatives. Put $U=\bigcup_G O_G$; the union is disjoint. Write $\pi_i$ for restriction to $[n]\setminus\{i\}$, that is, deletion of the label $i$ without changing the surviving labels. For each $G$ and $i$, $\pi_i(O_G)$ is exactly the set of all labeled copies, on this fixed surviving set, of the card types in $D$. Indeed, for any one such copy, choose a vertex of $G$ whose deletion has that type, label the remaining vertices by an isomorphism to the copy, and give the omitted vertex label $i$. It follows that
+Work on the common vertex set $[n]$. For each parent isomorphism class $G$ let $O_G$ be its set of labeled representatives. Put $U=\bigcup_G O_G$; the union is disjoint. Write $\pi_i$ for restriction to $[n]\setminus\{i\}$, that is, deletion of the label $i$ without changing the surviving labels.
+
+For each $G$ and $i$, $\pi_i(O_G)$ is exactly the set of all labeled copies, on this fixed surviving set, of the card types in $D$. Indeed, for any one such copy, choose a vertex of $G$ whose deletion has that type, label the remaining vertices by an isomorphism to the copy, and give the omitted vertex label $i$. We can choose this labeling separately for each card. No identification of vertices across cards is needed. It follows that
 \[
    |O_G|\ge b(D),\qquad |U|\ge p(D)b(D),\qquad |\pi_i(U)|=b(D).
 \]
@@ -74,7 +80,7 @@ Division proves the bound in terms of $b(D)$. Any parent has at most $n!$ labele
 \end{proof}
 
 \section{Recognizing legitimate decks}
-The language \Leg{} consists of the encoded sequences of graphs which form an ordinary vertex deck. It is a decision problem, not the problem of constructing or counting the parents. The counting class $\LWPP$ admits a gap function that is zero on no-instances and has one specified nonzero, polynomial-time computable value, depending only on the input length, on yes-instances~\cite{hhsw}.
+The decision problem \Leg{} asks whether an encoded sequence of graphs forms an ordinary vertex deck, disregarding order and vertex names. A language belongs to $\LWPP$ if a nondeterministic polynomial-time machine has the following property. The number of accepting paths minus the number of rejecting paths is zero on no-instances. On yes-instances this difference equals a prescribed nonzero value computable in polynomial time from the input length alone~\cite{hhsw}.
 
 \begin{corollary}
 \Leg{} belongs to $\LWPP$. In particular, it is not NP-Turing-hard unless NP is low for PP.
@@ -83,12 +89,13 @@ The language \Leg{} consists of the encoded sequences of graphs which form an or
 For $n\ge6$, $1\cdot2\cdot3\le n$ and the remaining $n-3$ factors in $n!$ are at most $n$, giving $n!\le n^{n-2}$. Theorem~\ref{thm:main} gives $p(D)\le n^2$. For $3\le n\le5$, the one-card bound $2^{n-1}$ is at most $n^2$. There are at most two parent classes at order two and only one at orders one and zero, if admitted. Thus the single polynomial $q(n)=(n+1)^2$ works at all orders. The assertions now follow directly from Hemaspaandra et al.~\cite[Cor.~4.9--4.10]{hhsw}.
 \end{proof}
 
-Membership in $\LWPP$ does not provide a deterministic polynomial-time recognition algorithm. The graph bound counts parents without exhibiting them. It leaves open even whether $p(D)$ is bounded by an absolute constant.
+Membership in $\LWPP$ does not provide a deterministic polynomial-time recognition algorithm. Our upper bound on the number of parents gives no procedure for finding them. It leaves open even whether $p(D)$ is bounded by an absolute constant.
 
 \input{matching}
 \input{edits}
 
 \paragraph{Acknowledgment.} Under Mira's guidance, OpenAI's GPT Astra 6.2 found the proofs and drafted this paper. The arguments were also checked independently with AI assistance.
+GPT-6.3 Astra reviewed and revised the exposition.
 
 \begin{thebibliography}{9}
 \bibitem{acht} J. Asilis, X. Chen, D. Hansen and S.-H. Teng,

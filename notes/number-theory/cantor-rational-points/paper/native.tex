@@ -3,7 +3,11 @@
 Put $e(x)=\exp(2\pi i x)$, and write $G_q=(q^{-1}\mathbb Z)/\mathbb Z$
 for the subgroup of order $q$ of $\mathbb R/\mathbb Z$. We construct one
 test, depending on a height bound $S$ but not on $q$, to be used on every
-$G_q$ with $q\le S$. All logarithms without a subscript are natural.
+$G_q$ with $q\le S$. The test assigns a weight $D_S(q)$ to each
+grid. The next section bounds mixed sumsets on that grid in terms
+of this weight. When several grids are embedded in a common one,
+we can then sum the weights over the possible least common multiples
+of their moduli.
 
 \begin{proposition}\label{prop:detector}
 For all sufficiently large real $S$, put $t=\log S$ and
@@ -77,12 +81,18 @@ but no relation between their offsets or their witnesses. In particular
 further restrictions on each fiber are allowed. A sum of single signed
 copies of such sets, with either sign on each, is up to translation a
 subset of the sum in \eqref{eq:native-mixed}: fix one element in each
-nonempty set and subtract it. The proof has three steps.
+nonempty set and subtract it. The proof first controls the effective size of a convolution
+after multiplying its inputs by bounded integers. We then remove
+these multipliers. Finally we show that a convolution of nearly
+maximal effective size gives a common cover for all the fibers.
 
 \subsection*{A common frequency multiplier}
 For a probability $\omega$ on a finite circle grid write
 $\widehat\omega(a)=\sum_z \omega(z)e(az)$ and
-$E(\omega)=(\sum_z\omega(z)^2)^{-1}$. Reflection is written
+$E(\omega)=(\sum_z\omega(z)^2)^{-1}$. We call $E(\omega)$ the effective size of $\omega$.
+It is the reciprocal of the probability that two independent samples
+coincide, and equals the support size for a uniform law.
+Reflection is written
 $\widetilde\omega$ and convolution is taken with counting measure.
 We first allow an arbitrary fixed number $r$ of input laws $\pi_i$,
 one per independently centered fiber, and set
@@ -193,6 +203,12 @@ Neither concentration of the full supports nor a factorization of their
 uniform sumset law has been inferred.
 
 \subsection*{From effective size to full sumsets}
+A bound on effective size alone allows many points of very small
+mass. To control the whole support, we use the freedom to add
+another fiber. If many translates of a concentrated part of a
+near-maximizing law were disjoint, averaging over their centers
+would increase the effective size beyond the available bound.
+
 Suppose \eqref{eq:native-mixed} fails for a fixed $m,\sigma$ with
 no admissible thresholds. There is then a sequence of violations with
 $S\to\infty$ and $p\to\infty$ (only $S\to\infty$ in the terminal

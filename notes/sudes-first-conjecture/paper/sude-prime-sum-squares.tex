@@ -21,26 +21,28 @@
 \maketitle
 
 \begin{abstract}
-Sude's square problem asks whether the first \(n^2\) odd primes can be arranged
-in an \(n\times n\) square so that every row, every column and both main diagonals
-have prime sums, with each prime used exactly once. We follow the large-order
-construction through three stages. First, choose prime targets for the row
-and column sums with the correct total: nearby prime choices leave a small
-error, which a reserved set of choices corrects exactly. Second, place the
-prescribed entries, reserving pairs whose swaps transfer amounts between line
-sums; an integer-flow argument selects swaps that attain the targets. Third,
-use reserved rectangle swaps to make both diagonal sums equal to a common
-prime without changing any row or column sum. We prove the combinatorial steps
-as they arise, explain the bounds they require, and state the quantitative
-prime-supply and placement results used to meet those bounds. Together with
-exact certificates for the 1,000 odd orders below 2000, the cited construction
-results give the all-odd conclusion under the specified analytic and finite inputs.
+For every positive odd integer \(n\), the first \(n^2\) odd primes can be
+arranged in an \(n\times n\) square, each used exactly once, so that every
+row, every column and both main diagonals have prime sums. We explain how
+this follows from exact certificates for the 1,000 odd orders below 2000
+and a construction for odd \(n\ge2001\) that uses fifteen stated analytic
+inputs. The construction chooses prime targets near the mean row sum,
+reserving enough choices to make their total equal the sum of all entries.
+It then places disjoint pairs of entries so that swapping them transfers
+even amounts between rows or between columns. An integer flow selects the
+swaps that attain the targets. Finally, switches at the corners of reserved
+rectangles bring both diagonal sums to a common prime while preserving
+every row and column sum. We prove the combinatorial steps and cite the
+quantitative prime-supply and placement results that make them possible.
 \end{abstract}
 
 \section{The square we want to build}\label{sec:problem}
 
-Let \(n\) be a positive integer, the number of rows and columns of the square;
-we call \(n\) its \emph{order}. Let \(p_j\) be the \(j\)th prime, with
+For which positive integers \(n\) can we arrange the first \(n^2\) odd primes
+in an \(n\times n\) square so that every row, every column and both main
+diagonals have prime sums?
+
+We call \(n\) the \emph{order} of the square. Let \(p_j\) be the \(j\)th prime, with
 \(p_1=2\), and set
 \[
  P_n=\{p_2,p_3,\ldots,p_{n^2+1}\}.
@@ -60,28 +62,29 @@ for its main-diagonal and antidiagonal sums. We require all \(2n+2\) of these
 labelled sums to be prime. They may repeat. At \(n=1\), all four labels refer
 to the entry 3.
 
-Odd order is necessary: when \(n\ge2\) is even, every row sum is even and
-at least \(3n>2\). At order 3 there is, for example, the square
+Even orders are impossible. When \(n\ge2\) is even, every row sum is even
+and at least \(3n>2\). Under the hypotheses of Theorem~\ref{thm:allodd}, every
+odd order works. At order 3 there is, for example, the square
 \[
  \begin{pmatrix}7&5&19\\13&11&29\\17&3&23\end{pmatrix}.
 \]
 Its row sums are \(31,53,43\), its column sums are \(37,19,71\), and its diagonal
-sums are \(41,47\). These use exactly the first nine odd primes.
+sums are \(41,47\). The square uses exactly the first nine odd primes.
 
-The construction below concerns a fixed odd order \(n\ge2001\). We first choose
-the prime sums we want. We then prepare one arrangement with enough reserved
-swaps to attain those sums, and finally use a different family of swaps for
-the diagonals. All estimates refer to this same arrangement. The smaller odd
-orders are handled by the finite certificates in Section~\ref{sec:allorders}.
+Even here a rearrangement of the rows can spoil a diagonal.
+Interchanging the first two rows preserves primality of all row and column
+sums but makes the antidiagonal sum \(51=3\cdot17\). The construction for
+a fixed odd \(n\ge2001\) therefore plans the final diagonal adjustments
+before filling the square. We choose prime row and column sums, reserve
+separate sets of cells for the different swaps, and complete one arrangement
+on which we can perform them all. Section~\ref{sec:allorders} handles the
+smaller odd orders by finite certificates.
 
-We prove the elementary selection, switching and routing arguments in this
-paper. The large prime-supply estimates and the joint placement and completion
-bounds are used as quantitative results of the supporting construction
-\cite[Sections 3--4]{Companion}, with the published analytic inputs collected
-in Appendix~\ref{app:inputs}. Their role is stated where each is needed.
-Thus the walkthrough explains how the supplied objects produce a square,
-without treating the long quantitative estimates as consequences of the
-short combinatorial lemmas alone.
+We prove the elementary selection, switching and routing arguments here.
+For the prime supplies and the simultaneous placement and completion bounds,
+we state what each step needs and cite the quantitative results of
+\cite[Sections 3--4]{Companion}. Appendix~\ref{app:inputs} lists the
+published analytic inputs to those results.
 
 \section{First choose the prime sums}\label{sec:targets}
 
@@ -119,9 +122,9 @@ If \(\ell_i\equiv u_i\pmod h\) at every position, the chosen sum also satisfies
 \(V\equiv\sum_i\ell_i\pmod h\).
 \end{lemma}
 \begin{proof}
-Start with discrepancy zero. When the discrepancy of the choices already made
-from their prescribed mean is nonnegative, choose the next lower value;
-otherwise choose the upper value. If the old discrepancy lies in \([0,D]\),
+After \(k\) choices, let the discrepancy be their sum minus \(ky\).
+It starts at zero. Choose the next lower value if the discrepancy is
+nonnegative and the upper value otherwise. If the old discrepancy lies in \([0,D]\),
 adding \(\ell_i-y\in[-D,0]\) keeps it in \([-D,D]\). If it lies in \([-D,0)\),
 adding \(u_i-y\in[0,D]\) does the same. Induction proves the error bound. The
 congruence is unchanged by either choice at each position.
@@ -132,11 +135,10 @@ At each of the remaining \(s=n-m\) positions, suppose we have two odd primes
 \(a_j\), and put \(L=\sum_j a_j\). Replacing selected lower choices by their
 upper choices adds a subset sum of the gaps \(g_j\).
 
-Both groups of positions offer a lower and an upper prime. Their roles differ:
-the first \(m\) choices are made greedily to keep their sum \(V\) close to
-\(my\), while the other \(s\) choices are reserved until \(V\) is known and
-then used to correct the total exactly. The reserved pairs need not individually
-straddle \(y\); it is their combined gap coverage that matters.
+Unlike a greedy bracket, a reserved pair need not straddle \(y\). What
+matters is whether the subset sums cover every possible correction once
+the greedy sum \(V\) is known. The greedy error is at most \(D\), so the
+required correction lies within \(D\) of \(sy-L\).
 
 \begin{lemma}[Exact total from a correction interval]\label{lem:exact-targets}
 Let \(T=ny\) be an integer and \(m+s=n\). Suppose the \(m\) positions of
@@ -196,10 +198,11 @@ unit class, supply a lower and upper prime bracket in that same class.
 Lemma~\ref{lem:brackets} then preserves the required total residue while
 keeping the greedily chosen sum within \(D\) of \(my\).
 
-\subsection{Build a correction interval rather than assume one}
+\subsection{Building the correction interval}
 
-We next explain the two requirements in Lemma~\ref{lem:exact-targets}: gap
-coverage and enough room around the desired residual.
+Lemma~\ref{lem:exact-targets} asks how many multiples of \(h\) we can cover
+without gaps and where the resulting interval lies relative to \(sy-L\).
+We treat these questions in turn.
 
 \begin{lemma}[Extending subset-sum coverage]\label{lem:grid}
 Suppose subset sums of some nonnegative gaps include
@@ -267,9 +270,10 @@ construction. We will now see exactly where a bound on \(D\) is needed.
 
 \section{Reserve the swaps before filling the square}\label{sec:reserve}
 
-The targets have been chosen. We must now arrange the \emph{distinct entries}
-of \(P_n\) so that enough adjustments remain available. Unlike target choices,
-physical pairs cannot reuse an entry or a cell.
+Choosing the target sums leaves the whole pool \(P_n\) available. We now
+need a second set of subset sums, this time formed from differences between
+entries of the square. Each pair must have its own two primes and its own
+two cells, since we must be able to swap any selection of the pairs at once.
 
 \subsection{A row transfer we can perform}
 
@@ -297,11 +301,17 @@ other reserved objects in the full square.
 
 More generally, suppose a reservoir's pair gaps are \(2w_1,\ldots,2w_k\), and
 subset sums of the \(w_j\) contain every integer from 0 through \(W\). Begin
-with the smaller entries in one row, and swap a subset of total weight
-\(K=\lfloor W/2\rfloor\). From this \emph{centered orientation}, choosing any
-other subset allows changes \(2(z-K)\), \(0\le z\le W\). In particular it
-allows every even change between \(-2K\) and \(2K\). This explains both the
-centering step and the division by 2 in the eventual flow calculation.
+with the smaller entries in the first row, and swap a subset of total weight
+\(K=\lfloor W/2\rfloor\). This gives the \emph{centered orientation}.
+To reach the orientation for a subset of weight \(z\), undo the swaps
+belonging only to the first subset and perform those belonging only to
+the second. The first row sum changes by \(2(z-K)\). As \(z\) runs from 0 to \(W\),
+this includes every even change between \(-2K\) and \(2K\).
+
+In the six-entry example, the weights are \(1,2,3\), so \(W=6\) and \(K=3\).
+The displayed orientation has just the third pair reversed. To increase the
+first row sum by 4, we need \(z=5\). Keeping the third pair reversed
+and swapping 7 with 11 does exactly this.
 
 \subsection{Reserve a different kind of swap for the diagonals}\label{subsec:rectangles}
 
@@ -451,13 +461,12 @@ prime gaps to meet both this placement bound and the capacity bounds below.
 
 \subsection{Fill the remaining cells and measure the same square}
 
-We now install the selected primes in their designated cells. Here
-\emph{install} means place the pairs and rectangles with exactly the switching
-effects just proved. Row reservoirs, column reservoirs and diagonal rectangles
-have pairwise disjoint supports. Ordinary row and column reservoirs avoid
-both diagonals. The ordinary row and column reservoirs are centered before
-we measure discrepancies. The diagonal families retain the specified
-orientations and adjustment intervals of Section~\ref{subsec:rectangles}.
+Place the selected primes in the reserved cells. The row reservoirs,
+column reservoirs and diagonal rectangles have pairwise disjoint supports.
+The row and column reservoirs avoid both diagonals. We center them
+\emph{before} measuring any discrepancy, since centering itself changes
+line sums. The rectangles retain the orientations and adjustment intervals
+of Section~\ref{subsec:rectangles}.
 
 If \(k\) distinct pool entries occupy \(k\) distinct cells, the remaining
 \(n^2-k\) entries can always be bijected with the remaining cells. This proves
@@ -496,7 +505,7 @@ For each row, define the amount it must \emph{give away}, in units of 2, by
 \[
  b_i^R=\frac{R_i(A_0)-t_i}{2}.
 \]
-A negative value means the row must receive that amount instead. These demands
+If \(b_i^R<0\), the row must receive \(-b_i^R\) units. These demands
 are integers: an odd number of odd entries has odd sum, as does the target.
 They sum to zero because \(\sum_iR_i(A_0)=\sum_it_i=T\). Define \(b_j^C\)
 for the columns in the same way. From \eqref{eq:targets} and
@@ -515,6 +524,13 @@ such transfer for \(|f_e|\le c_e\), call \(c_e\) its capacity. Disjoint supports
 allow edge choices to be performed together. Thus we seek a flow satisfying
 \(\operatorname{div}f(i)=b_i^R\), where divergence is outgoing minus incoming
 flow. The net row change is then \(-2b_i^R=t_i-R_i(A_0)\).
+
+For instance, orient the edge of the six-entry example from the first
+row to the second. The swap that adds 4 to the first row represents
+\(f_e=-2\) on this edge of capacity 3. To determine whether the available
+edges suffice, consider any group of rows. Swaps within the group leave
+its total unchanged, so the entire surplus or deficit must pass through
+edges crossing its boundary.
 
 \begin{lemma}[Integral routing criterion]\label{lem:flow}
 Let a finite graph have integer capacities \(c_e\ge0\) and integer demands
@@ -545,7 +561,7 @@ source and sink arcs are therefore saturated. Subtract the opposite arc flows
 on each original edge to obtain the signed flow required.
 \end{proof}
 
-\subsection{A readable capacity test}
+\subsection{Bounding every cut by expansion}
 
 The cut condition need not be checked separately for every possible demand
 vector. Suppose every edge has capacity at least \(C\), every demand has
@@ -594,10 +610,10 @@ were installed together before any routing took place.
 
 \section{Finish both diagonals together}\label{sec:diagonals}
 
-Prime rows and columns do not force prime diagonals. For example, swapping
-the first two rows of the small square in Section~\ref{sec:problem} leaves all
-row and column sums prime but gives diagonal sums 41 and \(51=3\cdot17\).
-We therefore use the rectangles deliberately left untouched in \(A_2\).
+Recall the row interchange in Section~\ref{sec:problem}. The two diagonal
+sums became 41 and \(51=3\cdot17\), even though every row and column sum
+remained prime. In \(A_2\) we still have the untouched rectangles for
+adjusting the two diagonal sums.
 
 Put \(d_+=D_+(A_0)\) and \(d_-=D_-(A_0)\). The two reserved families allow
 every even change in \([\ell_+,u_+]\) and \([\ell_-,u_-]\), respectively.
@@ -657,22 +673,25 @@ the target is one common prime and the proof of joint reachability is the same.
 
 \section{Where the quantitative bounds enter}\label{sec:ranges}
 
-For our fixed odd \(n\), the walkthrough has reduced the construction to
-concrete requirements. We need prime target choices meeting the correction
-interval and position budget; distinct pool entries in a joint installation
-of row reservoirs, column reservoirs and diagonal rectangles; a completion
-with the reference bounds \eqref{eq:baseline}; enough cut capacity for
-\eqref{eq:capacity}; and a prime in the diagonal overlap \eqref{eq:overlap}.
-The proved steps then act on the single reference arrangement in sequence:
+For our fixed odd \(n\ge2001\), the construction acts on a single
+reference arrangement in three steps.
 \[
- A_0\ \longrightarrow\ A_1\ \longrightarrow\ A_2\ \longrightarrow\ A_3,
+ A_0\ \xrightarrow{\text{rows}}\ A_1
+ \xrightarrow{\text{columns}}\ A_2
+ \xrightarrow{\text{both diagonals}}\ A_3.
 \]
-where the arrows finish the rows, then the columns, then both diagonals.
+Sections~\ref{sec:targets}--\ref{sec:diagonals} show how the estimates
+fit together. The greedy and reserved choices must fill \(n\) positions
+and the correction interval must suffice to reach the exact total. The three families of switches
+must use distinct entries and disjoint cells in a completion satisfying
+\eqref{eq:baseline}. Its error \(E\) and the target radius \(D\) together
+determine the capacity needed in \eqref{eq:capacity}. Finally, the diagonal
+intervals of this same completion must have a prime in their overlap
+\eqref{eq:overlap}.
 
-The supporting construction \cite[Sections 3--4]{Companion} establishes these
-requirements in three ranges, using the analytic inputs in
-Appendix~\ref{app:inputs}. The following are cited quantitative construction
-results, not new estimates derived here from prime density alone.
+The supporting construction \cite[Sections 3--4]{Companion} establishes
+these bounds in three ranges using the analytic inputs in
+Appendix~\ref{app:inputs}. We summarize the results for each range.
 
 \paragraph{Lower range: odd \(2001\le n\le19483\).}
 The proof uses nine certified descriptions of finite prime prefixes and 21
@@ -702,13 +721,6 @@ estimates give fresh pairs and the necessary adjustment ranges, and its
 completion estimates retain the diagonal rectangles. The capacity and joint
 diagonal arguments then apply at every larger order, not just at a finite
 list of tested values.
-
-The exact estimates and range-specific installations reside in the cited
-construction source. The proofs in Sections~\ref{sec:targets}--\ref{sec:diagonals}
-explain how their bounds are consumed: target radius and reference error
-control the demands, reservoir capacity solves them, and diagonal reachability
-completes the square. Neither distinctness of the entries nor preservation of
-already completed lines is left implicit in this assembly.
 
 \section{Add the finite orders}\label{sec:allorders}
 
@@ -744,13 +756,13 @@ successive endpoints are 2000, 19484 and 35734, all even. Each construction
 uses the same pool and the same required lines, so no odd order is omitted.
 \end{proof}
 
-The result is an existence construction. It makes no claim of a small running
-time at arbitrary order or of optimal thresholds for its separate methods.
-Requiring every wrapped diagonal or higher-dimensional line would introduce
-additional constraints; those do not follow just by repeating the final
-rectangle step. For the present square, the construction succeeds because
-it separates the tasks while preserving precisely what the next task needs:
-correct total, available disjoint switches, and the completed line sums.
+For large orders, the exact total makes the row and column discrepancies
+balance. The disjoint pairs let us correct those discrepancies without
+touching the diagonals, and the rectangle switches then preserve every
+sum already attained. Requiring every wrapped diagonal or higher-dimensional
+line would introduce additional constraints that the final rectangle step
+alone does not address. We make no claim of a small running time at arbitrary
+order or of optimal thresholds for the separate methods.
 
 \appendix
 \section{Analytic inputs used in the quantitative construction}\label{app:inputs}
@@ -783,7 +795,7 @@ explicit formula, zero counts, finite-height zero information and zero-free
 region used for the larger intervals. Their stated domains and conductor
 conditions are retained. These bounds supply prime brackets, pair candidates
 and diagonal targets through interval differences such as \eqref{eq:stock}.
-\item \textbf{Upper bounds for excluded progressions.} Montgomery and Vaughan's
+\item \textbf{Excluded progressions.} Montgomery and Vaughan's
 Brun--Titchmarsh inequality, Theorem 2, equation (1.10), states for positive
 \(x,y\), positive coprime integers \(k,a\), and \(y>k\), that
 \[
@@ -808,6 +820,7 @@ formalization and computational certificates, and preparing the LaTeX source.
 The cited analytic theorems are due to their named authors. These assistance
 roles do not replace the mathematical arguments, cited construction results,
 or exact computations on which the conclusions depend.
+GPT-6.3 Astra reviewed and revised the exposition.
 
 \begin{thebibliography}{9}
 \bibitem{RS62}

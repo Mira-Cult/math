@@ -15,8 +15,7 @@ The previous estimates supply two quite different inequalities:
 \begin{equation}\label{gate:hyp-v2}
  \mathbb E_{R_s}\log z\ge0\quad(\text{every }s),\qquad H/N=O(1).
 \end{equation}
-The procedure below does not evaluate either expectation or know $N$.
-It also works with a larger $H/N$. Fix a known integer $M\ge2$
+The mean bound will guarantee a final correction of bounded size. The ratio $H/N$ controls the expected number of restarts. The procedure needs neither the mean nor $N$ as input, and it also works with a larger $H/N$. Fix a known integer $M\ge2$
 with $\log z\le M$ on every reverse history; no corresponding
 pointwise lower bound on $\log z$ is needed. For our proposal a
 polynomial $M$ suffices. For example, conditional on the public word
@@ -55,6 +54,11 @@ $g_j(s)$-coin. Define $q_s=\mathbb E_{R_s}(1/T)$ only for the proof.
 Then $\sum_s q_s\le1$, $\mathbb E_{R_s}z=Hq_s$, and
 $0<f_j(s)\le\min(m_j,Hq_s)$. Jensen also gives $Hq_s\ge1$.
 
+The first test alone leaves a bias, since $f_j(s)$ can depend on $s$.
+We will use the $r_i$ tests to make the mass at each level a difference
+of successive products. The last level must supply the remaining product,
+so we first show that $f_J(s)$ is bounded away from zero.
+
 For $v\ge2$ and $t\le v$ we have
 \[
  \frac{e^t}{1+e^t/v}\ge \frac{1+t}{3}.
@@ -89,7 +93,7 @@ stage have $O((j+1)^2)$ bits. Implement barrier powers by sequential
 rational coins; the geometrically summable stage costs bound auxiliary
 bit work. Thus a final test, if invoked, costs $O(m(W+\log^2(2M)))$.
 
-Before the uniform level prior, the output mass at level $j<J$ is
+Conditional on choosing level $j<J$, the output mass at $s$ is
 \[
  (f_j/H)\prod_{i\le j}r_i
      =(u/H)(1-r_j)\prod_{i<j}r_i.
@@ -153,8 +157,7 @@ additional factor $J(T_3)=A\per(T_3)\theta$, where $A=n$ suffices and
 $\theta=\mathbb E_M\min(1,2^{K(M)}/A)\ge1/A$ for uniform $M$ on
 the cubic board. The relevant $K(M)$ is found by following degree-two
 cycles. There are only a bounded number of these latter coin factors.
-Neither the (possibly very large) individual number of cycles nor a
-sum over all perfect matchings is computed to obtain $\theta$.
+To flip a $\theta$-coin, it suffices to follow the cycles of one sampled complement and flip a rational coin. This coin requires no sum over perfect matchings.
 
 For each ordinary permanent factor draw an independent uniform
 matching called its anchor. Traverse the left vertices in a fixed
@@ -191,6 +194,8 @@ retains the original anchor law: replace each local factor by its
 displayed biased version, independently. Purely deterministic
 ratios can of course be sampled without anchors.
 
+It remains to turn an unbiased estimator of $T$ into a coin with a
+nonlinear bias. The size-biased law lets us do so by a race.
 Let $l=\mathbb E\min(1,Y/a)$ and $h=\mathbb E\min(1,a/Y^*)$.
 Then $Th=al$. The second-moment bound gives
 $l\ge(8e)^{-1}\min(1,T/a)$ by Paley--Zygmund. Thus $l+h\ge(8e)^{-1}$

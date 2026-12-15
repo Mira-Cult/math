@@ -16,18 +16,24 @@ at most $D+12k$ edits, all incident to at most two vertices. Such an
 edited graph can be constructed in polynomial time from $G$.
 \end{theorem}
 
-The aim is not just to create twins. We make a twin whose place in an
-actual card can be recognized among \emph{all} possible reconstructions.
-Call vertices twins if they have identical neighborhoods outside the pair;
-their mutual adjacency is unrestricted.
+Call vertices \emph{twins} if they have identical neighborhoods outside
+the pair, regardless of their mutual adjacency. A near-twin pair is
+cheap to turn into twins. The difficulty comes when we delete one twin.
+Why must every parent restore a twin, and which vertex of the card
+must it copy?
+
+We answer the first question by arranging that deleting the twin
+strictly decreases the number of twin pairs. For the second we adjust
+the common neighborhood so that the degree information in the deck
+rules out every other vertex of the card.
 
 \begin{lemma}\label{edit:twins}
 If $n\ge3$ and $2\binom n2<2^{n-2}$, the total number of unordered twin pairs of an
 $n$-vertex graph is determined by its ordinary deck.
 \end{lemma}
 \begin{proof}
-Let $s(u,v)$ be the number of vertices outside $\{u,v\}$ adjacent to exactly
-one of $u,v$. Form the homogeneous polynomial
+Write $s(u,v)=d_G(u,v)$ for the number of distinguishers of $u,v$.
+Form the homogeneous polynomial
 \[
  F_G(X,Y)=\sum_{\{u,v\}} X^{s(u,v)}Y^{n-2-s(u,v)} .
 \]
@@ -38,8 +44,8 @@ by $a(X-Y)^{n-2}$: in coordinates $X-Y,Y$ the differential operator is
 just differentiation in the second coordinate. Moreover $a$ is an integer,
 as seen from the leading coefficient. If $a\ne0$ the coefficient
 $\ell^1$-norm of the difference is at least $2^{n-2}$, whereas the sum
-of the two coefficient masses is $2\binom n2$. So $F_G$, in particular
-its $Y^{n-2}$ coefficient, is fixed.
+of the two coefficient masses is $2\binom n2$. Thus the deck fixes $F_G$. Its $Y^{n-2}$ coefficient counts exactly
+the pairs with $s(u,v)=0$, that is, the twin pairs.
 \end{proof}
 
 Here is a second ordinary-deck test on a specific card $J$. The total
@@ -51,8 +57,10 @@ neighborhood $S\subseteq V(J)$, then
 \begin{equation}\label{edit:exposure}
  Q_G(z)-Q_J(z)=z^r+(z-1)\sum_{w\in S}z^{\deg_J(w)} .
 \end{equation}
-Thus both $|S|$ and its neighbor counts in each degree class of $J$ are
-prescribed, without matching any vertices across cards.
+Indeed, the new vertex contributes $z^r$ and each neighbor's degree
+increases by one. Thus the deck prescribes both $|S|$ and the number
+of vertices of $S$ in each degree class of $J$. We call the sum on
+the right the \emph{exposure sum} of $S$.
 
 \begin{proof}[Proof of Theorem~\ref{edit:cover}]
 If every pair has $s(u,x)>D$, Theorem~\ref{geo:matching} already gives
@@ -63,11 +71,12 @@ $X$. Retain their mutual bit $e$. Choosing a new common neighborhood
 $N$ costs $2|N\mathbin{\triangle}N_0|$ further edits. Call the resulting
 graph $P$ and consider $J=P-x$. Put $c=|N|$, $b_w=\mathbf 1_{\{w\in N\}}$.
 
-We shall choose $N$ so that the only possible center of a copy of the
-missing twin row on $J$ is $u$. More precisely, a clone of $v$ in $J$
-joins every neighbor of $v$ in $J$ and joins $v$ itself according to
-a bit $f$. For every $v\in X$ and $f\in\{0,1\}$ we will rule out
-its clone by the required degree $c+e$ or by~\eqref{edit:exposure}.
+To \emph{clone} a vertex $v$ of $J$, add a vertex adjacent to precisely
+the neighbors of $v$ and, if a bit $f$ is one, to $v$ itself. Call $v$
+the center of the clone. We recover $P$ by cloning $u$ with $f=e$.
+We choose $N$ so that for every rival center $v\in X$ and either
+$f\in\{0,1\}$, the clone has the wrong degree or the wrong exposure
+sum in~\eqref{edit:exposure}. The required degree is $c+e$.
 
 First suppose that the number $s$ of distinct $a_w$ is less than $2k$.
 Forbid the at most $3s$ values $a_w,a_w+1,a_w+2$. Choose $c$ in
@@ -88,17 +97,22 @@ rival's exposure sum is
  (e-b_v)z^c+(b_v-f)z^{a_v+b_v}
  +\sum_{w\in X\setminus\{v\}}(b_w-A_X(v,w))z^{a_w+b_w},
 \]
-where $A_X(v,w)$ is the adjacency bit. Fix $f$, $b_v$, and $c$. Changing
-$b_w$ from zero to one for $w\in W\setminus\{v\}$ increments the varying
-sum by $z^{a_w+1}$ if $A_X(v,w)=0$, and by $z^{a_w}$ otherwise.
-These monomials have distinct exponents, so their subset sums are all
-different. Among patterns with the fixed triple, at most one can give
-zero difference. The total $c$ has at most $k+1$ possible values;
-conditioning on it is essential since it depends on the pattern.
-Across all rivals, at most $4(n-2)(k+1)<n^2\le2^k$ patterns are ruled
-out. Take any of the others.
+where $A_X(v,w)$ is the adjacency bit. The first two terms account
+for $u$ and $v$ respectively. In the last sum the summand for each
+$w\in W\setminus\{v\}$ increases by $z^{a_w+1}$ if $A_X(v,w)=0$,
+and by $z^{a_w}$ otherwise, when $b_w$ changes from zero to one.
+The separation of the degrees makes these monomials distinct. Hence
+different subsets of $W\setminus\{v\}$ give different last sums.
 
-To verify the certificate against an arbitrary parent, first observe that
+The first two terms depend on $f$, $b_v$ and $c$, and $c$ itself
+depends on the pattern. For this rival, group the choices of pattern
+and bit $f$ by the triple $(f,b_v,c)$. Within
+each group the first two terms are fixed, so at most one pattern can
+make the difference zero. There are two choices each for $f$ and
+$b_v$, and at most $k+1$ for $c$. Across all rivals, at most
+$4(n-2)(k+1)<n^2\le2^k$ patterns are ruled out. Take any of the others.
+
+It remains to prove that every parent must add a clone. First,
 $u$ has no twin in $J$. Such a twin $v\in X$ would be interchangeable
 with $u$ by an automorphism of $J$, so its clone with $f=e$ would pass
 both tests. Every twin pair of $J$ therefore lies in $X$. Its two
@@ -154,19 +168,22 @@ probabilities,
 Fix a matching $M$ of $m$ unordered vertex pairs (not necessarily graph
 edges). For each $\{u,v\}\in M$ and each $w$ outside the $2m$ endpoints,
 compare the bits $uw$ and $vw$. Let $L_M$ count the disagreements in
-these $K$ comparisons. The comparisons use disjoint pairs of edge
-coordinates, so are independent. If the two edge probabilities are
+these $K$ comparisons. Restricting $w$ to vertices outside the matching
+ensures that each edge coordinate occurs in at most one comparison.
+Thus the comparisons are independent, and each edit changes $L_M$ by
+at most one. If the two edge probabilities are
 $p,t$, the mismatch probability $p(1-t)+(1-p)t$ is at least $q$,
 by minimizing at the four corners of $[\beta,1-\beta]^2$. Thus
 $L_M(G)$ stochastically dominates $\operatorname{Bin}(K,q)$.
 
-Each edit changes $L_M$ by at most one. If $H\in B_b(G)$ fails
+If $H\in B_b(G)$ fails
 reconstruction, Theorem~\ref{geo:matching} gives it some matching
 $M$ of $m$ pairs, each with at most $D$ distinguishing vertices.
-Consequently $L_M(H)\le mD$ and $L_M(G)\le b+mD$. Union-bounding
-the fixed-matching probabilities over the $A$ possible $M$ proves
-\eqref{edit:tail}. In particular, $M$ need not have been selected
-independently of the sampled graph.
+Consequently $L_M(H)\le mD$ and $L_M(G)\le b+mD$. It therefore suffices
+to take a union bound over matchings, even though the edits may depend
+on the sampled graph. There are $A$ matchings, since ordering $2m$
+distinct endpoints counts each matching $2^m m!$ times. Applying the
+fixed-matching bound to each gives \eqref{edit:tail}.
 
 For the stated orders, $K\ge0.003n^2$, $q\ge\beta$ and
 $\ln A\le2m\ln n$. When $\beta n/\log n\to\infty$, eventually
@@ -185,6 +202,8 @@ sampled independently of the graph, with edits then unrestricted
 within that support~\cite[Lem.~13, Thm.~15]{acht}. Their structural
 event controls asymmetry and distinctness of induced subgraphs missing
 any fixed number of vertices; their work also yields three-card
-reconstruction for the sampled graph. Theorem~\ref{edit:ball} asserts
-ordinary full-deck reconstruction, not these stronger properties:
-indeed at most $n-2$ edits can make any designated pair twins.
+reconstruction for the sampled graph. Theorem~\ref{edit:ball} guarantees
+ordinary full-deck reconstruction. It makes no claim of three-card
+reconstruction or of asymmetry throughout the ball.
+Indeed, at most $n-2$ edits can make any designated pair twins,
+and exchanging them then gives a nontrivial automorphism.

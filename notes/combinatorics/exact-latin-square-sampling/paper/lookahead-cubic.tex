@@ -23,7 +23,7 @@ need not be independent.
 
 \subsection{Lookahead in a marked block}
 
-Choose an auxiliary matching $M$ first. Partition its domain sites among
+The auxiliary matching $M$ marks one edge in each column. Its edges may belong to different rows of the block. We call the row containing a marked edge its owner, and use the term physical color for a row that will appear in the square. Choose $M$ first. Partition its domain sites among
 the $b$ distinct physical colors, with owner counts $(v_1,\ldots,v_b)$
 distributed proportionally to $\prod_j(n-v_j)!/v_j!$ on $\sum v_j=n$;
 conditional on counts use the uniform assignment. For a raw block, choose
@@ -48,7 +48,7 @@ rows. At color $j$, its $v_j$ owned edges are fixed; write $X_j,Y_j$
 for the free domain and range, $s_j=n-v_j$, and $R_j=X_j\times Y_j$.
 In this box forbid preceding physical edges and the other reserved mark
 edges. If $\min_j s_j<n/2$, take uniform matching fills in these masks.
-Otherwise assign the rational weight
+Otherwise the block is \emph{balanced}. A cell used now becomes unavailable in every later free box containing it. To account for these lost choices, assign the rational weight
 \[
  \phi_j(F)=\prod_{e\in F}\prod_{\substack{k>j\\ e\in R_k}}(1-1/s_k)
 \]
@@ -153,7 +153,7 @@ the exact $-\mu_b(S)$.
 
 \subsection{One more term in the composition normalizer}
 
-We record the precision needed to sum \eqref{eq:v2-lambda}. For every
+The correction $1/(2b)$ in \eqref{eq:v2-lambda} matters because the sum of $1/b$ grows with $D$. We therefore need the coefficient of $1/b$ in the log normalizer for growing $b$. For every
 fixed $b\ge3$ one has $Z_b/(n!)^b=O_b(\sqrt n\,\beta_b^n)$.
 Indeed with $p_j=v_j/n$ the exponential rate in \eqref{eq:v2-Zb}
 is $\sum_j[(1-p_j)\log(1-p_j)-p_j\log p_j]$, uniquely maximized
@@ -253,6 +253,8 @@ factorization $z$ beginning with $M$ is exactly
 \end{equation}
 The expected number of uniform-matching calls is at most $A$. Use this
 procedure for the final three rows.
+
+Equation~\eqref{eq:v2-cap-cubic} separates two costs. The factor $J(G)$ depends on the entire three-row board. The excess factor $\max(1,C(M)/A)$ depends only on the last two rows. We handle the latter first.
 
 For the additional \emph{pair head}, draw a first uniform permutation and
 a relative derangement $\pi$ with weight

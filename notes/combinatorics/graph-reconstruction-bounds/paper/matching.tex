@@ -1,17 +1,19 @@
 \section{Linearly many pairs with logarithmic neighborhood discrepancy}
 \label{geo:section}
 
-For two distinct vertices $u,v$ of a finite simple graph $G$, let
+We now ask what a graph must look like if it shares its deck with a
+nonisomorphic graph. For distinct vertices $u,v$ of $G$, call a third
+vertex a \emph{distinguisher} if it is adjacent to exactly one of them.
+Write
 \[
  d_G(u,v)=\bigl|\{w\notin\{u,v\}:\text{$w$ is adjacent to exactly one of $u,v$}\}\bigr|.
 \]
 Thus $d_G(u,v)$ counts the entries on which their adjacency rows disagree
-after the two endpoint positions have been removed. It is not a graph
-distance. Write $H_D(G)$ for the graph on $V(G)$ in which $uv$ is an
-edge if and only if $d_G(u,v)\le D$; this says nothing about whether
-$uv$ is an edge of $G$. The ordinary deck is the multiset of unlabelled
-graphs $G-v$, with one occurrence for each vertex. Nonreconstructible
-means that some nonisomorphic graph has the same ordinary deck.
+after the two endpoint positions have been removed. This discrepancy
+does not measure the length of a shortest path. For a threshold $D$ we call $u,v$ \emph{near-twins} if
+$d_G(u,v)\le D$. Let $H_D(G)$ be the graph on $V(G)$ whose edges
+are the near-twin pairs. Such a pair may be adjacent or nonadjacent
+in $G$.
 
 \begin{theorem}[A linear matching of near-twins]\label{geo:matching}
 Let $G$ be a nonreconstructible graph of order $n\ge 2^{20}$ and put
@@ -20,13 +22,20 @@ than $n/160$ vertices. In particular, every inclusion-maximal matching
 of $H_D(G)$ has more than $n/320$ edges.
 \end{theorem}
 
-The conclusion concerns distinct \emph{endpoints} in one parent. It does
-not say that the sets of vertices distinguishing the matched pairs are
-disjoint, or that a surviving mate can be identified on an individual
-card. The proof proceeds by contraposition. A small cover leaves a large
-set of mutually distinct exterior rows. Sampling exposes enough of their
-differences to obtain landmarks. The difficulty is to count all placements
-of those landmarks without paying for every permutation of the cover.
+The pairs have disjoint endpoints, but their sets of distinguishers
+may overlap. Nor need we be able to recognize a surviving mate on a
+card. In Section~\ref{edit:toward} a single near-twin pair will suffice
+to construct a reconstructible graph nearby. In Section~\ref{edit:random}
+we will use the entire matching to rule out counterexamples near a
+random graph.
+
+We argue by contraposition. Outside a small vertex cover of $H_D(G)$,
+each pair has many distinguishers in $G$. A small sample of vertices
+can therefore distinguish every such pair. We include the cover itself
+alongside the sample as landmarks, so that every remaining vertex is
+uniquely identified by its adjacencies to the landmarks. We cannot
+assume that the deck singles out this particular placement. We first
+show how to work with all placements at once, then bound their number.
 
 \subsection{A landmark criterion requiring no distinguished copy}
 
@@ -56,17 +65,23 @@ then the ordinary deck determines $G$ up to isomorphism.
 \end{lemma}
 
 \begin{proof}
-In an arbitrary host $X$ of order $n$, fix one induced injection
-$j:F\to X$. Read the exterior words relative to $j$. Discard positions
-with a word absent from the target $G$. Every remaining position has a
-unique target vertex as its name, though several positions in $X$ may
-receive the same name. Define a conflict graph $C_j$ on these positions:
-two conflict if their names coincide, or if the names are distinct and
-their adjacency in $G$ disagrees with the adjacency of the positions
-in $X$. An independent set therefore gives a set $S$ of distinct target
-names and exactly one induced injection of $G[L\cup S]$ extending $j$.
-Conversely, each such injection gives one independent set in the
-conflict graph of its own root placement.
+We count how far each placement of the landmarks can be extended.
+Fix an induced injection $j:F\to X$ into an arbitrary host $X$ of order
+$n$. For each vertex outside $j(L)$, read its word relative to the
+ordered landmarks $j(L)$. Discard the vertex if its word does not occur
+outside $L$ in $G$. Otherwise give it the name of the unique vertex of
+$G$ with that exterior word. Several vertices of $X$ may receive the
+same name.
+
+Form a conflict graph $C_j$ on the retained vertices. Two vertices
+conflict if they have the same name or if their adjacency in $X$
+differs from that of their distinct names in $G$. An independent set
+has distinct names, say those in $S$. Sending each name in $S$ to its
+bearer in the set extends $j$ to an induced injection of $G[L\cup S]$.
+The words ensure the correct adjacencies to the landmarks, and the
+absence of conflicts ensures the correct adjacencies within $S$.
+Conversely, the image of $S$ under any such extension is independent
+in $C_j$.
 
 Put $I(C;z)=\sum_{A\text{ independent in }C}z^{|A|}$ and
 $P_X(z)=\sum_j I(C_j;z)$, summing over \emph{all} induced placements
@@ -84,11 +99,15 @@ the same deck as $G$ would satisfy
  P_G(z)-P_X(z)=|\operatorname{Aut}(G)|z^N.
 \]
 
-Set $b=1+\sqrt2$, $a=2+\sqrt2$. For every graph $C$ on $m$ vertices,
+We evaluate at a negative argument so that the monomial on the right
+grows faster in $N$ than the contribution of any one placement on the
+left. Set $b=1+\sqrt2$, $a=2+\sqrt2$. For every graph $C$ on $m$ vertices,
 $|I(C;-a)|\le b^m$. For a union of isolated vertices and isolated edges,
 use multiplicativity and the factors $1-a=-b$ and $1-2a=-b^2$. Otherwise
 split independent sets according to inclusion of a vertex of degree
-$d\ge2$. Induction bounds the result by $b^{m-1}+a b^{m-d-1}\le b^m$,
+$d\ge2$. Excluding the vertex leaves $m-1$ vertices. Including it contributes a
+factor $-a$ and removes the vertex and all $d$ neighbors. Induction
+therefore bounds the absolute value by $b^{m-1}+a b^{m-d-1}\le b^m$,
 since $b^2+a\le b^3$. This includes the empty graph as the base case.
 Consequently $|P_X(-a)|\le c_X(F)b^N$ and likewise for $G$. Since
 $c_X(F)=c_G(F)$, the displayed polynomial difference would force
@@ -102,7 +121,13 @@ comparison proof; its location was not provided in any card.
 
 \subsection{Keeping the cover anonymous}
 
-We use one external group-theoretic input. A permutation's support is
+For a landmark set $T$, each possible image of $T$ supports at most
+$|\operatorname{Aut}(G[T])|$ ordered placements. The denominator in
+\eqref{geo:criterion} lets us discount symmetries that extend to $G$.
+This matters because vertices of the cover may be interchangeable
+even when the vertices outside it are easy to distinguish.
+
+A permutation's support is
 the set of points it moves. By Kempe, Pyber and Shalev
 \cite[Theorem~A(2)]{KPS2007}, a permutation group on $t\ge2$ points
 in which every nonidentity element has support of size at least
@@ -127,11 +152,14 @@ distinguishers in $G[T]$. Then
 \end{lemma}
 
 \begin{proof}
-The subgroup $A$ preserving $U$ and $W_0$ separately as sets has index
+The subgroup $A$ of $\operatorname{Aut}(G[T])$ preserving $U$ and $W_0$ separately as sets has index
 at most $3^t$: count the possible images of the three-part coloring of
 $T$. Its elements permute $B_T$ and permute the classes of $U$, since
 equality of words on the setwise preserved $W_0$ detects the full
-partition. For each class $C$ create $|C|$ formal positions
+partition.
+
+We want to ignore permutations within a class but still count every
+vertex of a class that moves to another class. For each class $C$ create $|C|$ formal positions
 $(C,1),\dots,(C,|C|)$. Act on $B_T$ as on actual vertices and on these
 new positions by $(C,i)\mapsto(gC,i)$. This is an action on exactly $t$
 points. It does not assume that $g$ respects any numbering of the
