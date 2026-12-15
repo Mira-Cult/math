@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "model": "one head, two-way infinite tape, deterministic",
+  "initial_state": "A",
+  "head_initial_position": 0,
+  "blank": 0,
+  "unary_input": "n contiguous ones at positions 0 through n-1; all other positions blank",
+  "arm_convention": "All defined rows, including explicit moving halt Z; --- is undefined.",
+  "mark_convention": "Mark on execution of the designated defined arm, not merely arrival in a state.",
+  "entries": [
+    {
+      "id": "laver-relay-16x5-76",
+      "family": "Laver",
+      "abi": "blank_marked",
+      "states": 16,
+      "symbols": 5,
+      "arms": 76,
+      "mark": "I/0",
+      "exit": null,
+      "loader": "4RO1RH4RB3RH4LA_2LF1RB2RB3RB4RB_3LF1RC2RC3RC4RC_2RJ1LD2LD3LD4LF_0LD---1RE3RJ4RG_3RO1LF2LF3LF4LA_3LL1RG2RG3RG0LH_0RN1LI0LH0LM2RH_0LL1RI4LD3LF---_3LP2LD2RJ0LH4LL_0LM1RK2RK3RK0LI_0RE2RO2LL3LL4RE_---1LM0LP4LP4LD_0RN1RN1RN3RC4RK_2LL1RO2RO3RO4RK_---1LP2LP3LP4LL",
+      "evidence": "Lean-checked reduction: blank-run recurrence iff unbounded first-row Laver periods; pure Zermelo recurrence nonprovability in the checked presentation. No claim of actual recurrence or ZFC independence.",
+      "replay": {
+        "moves": 1000000,
+        "marks_paid": [
+          223,
+          34048
+        ],
+        "arm_coverage_at": 9085
+      }
+    },
+    {
+      "id": "laver-unary-15x4-58",
+      "family": "Laver",
+      "abi": "unary_positive_with_empty_base",
+      "states": 15,
+      "symbols": 4,
+      "arms": 58,
+      "exit": "A/0",
+      "loader": "1RZ2LC2RA0LN_0LB1LB1RB2LI_0LJ3RG2LC3LD_3LN3LD2LO1LD_0RA0LL2LD2LD_2RE2RI1LA3RF_0RB3RG1RE1LK_1LD------3LJ_1LH1LM1LJ1LH_1LI2LA1LJ1LJ_1RL3RG0RK1RM_2RE1RF3LL2RL_2LC3RM1LE0RG_3RM1LC1LN1LN_0RK2LO1LN2LO",
+      "evidence": "Empty input halts after one paid move. For n>0 halts iff threshold E[2^(n+1)] exists. Positive-unary totality is unprovable in the checked pure Zermelo presentation; actual totality not asserted."
+    },
+    {
+      "id": "laver-unary-15x4-59",
+      "family": "Laver",
+      "abi": "unary_positive_with_empty_base",
+      "states": 15,
+      "symbols": 4,
+      "arms": 59,
+      "exit": "A/0",
+      "classification": "runtime-evidence companion; not the compact winner",
+      "loader": "1RZ2LC2RA0LN_0LB1LB1RB2LI_0LJ3RG2LC3LD_3LN3LD2LO1LD_0RA0LL2LD2LD_2RE2RI3LF3RF_0RB3RG1RE1LK_1LD---2LC3LJ_1LH1LM1LJ1LH_1LI2LA1LJ1LJ_1RL3RG0RK1RM_2RE1RF3LL2RL_2LC3RM1LE0RG_3RM1LC1LN1LN_0RK2LO1LN2LO",
+      "evidence": "Same input and halting-criterion scope as the /58 chart, with a distinct runtime witness."
+    },
+    {
+      "id": "laver-seed-two-16x4-59",
+      "family": "Laver",
+      "abi": "blank_threshold_e8",
+      "states": 16,
+      "symbols": 4,
+      "arms": 59,
+      "exit": "P/0",
+      "loader": "1LM---------_0LB1LB1RB2LI_0LJ3RG2LC3LD_3LN3LD2LO1LD_0RP0LL2LD2LD_2RE2RI1LP3RF_0RB3RG1RE1LK_1LD------3LJ_1LH1LM1LJ1LH_1LI2LP1LJ1LJ_1RL3RG0RK1RM_2RE1RF3LL2RL_2LC3RM1LE0RG_3RM1LC1LN1LN_0RK2LO1LN2LO_1RZ2LC2RP0LN",
+      "evidence": "Lean-checked exact mount into the /58 unary worker. Blank halts iff E[8] exists; then through-Halt time is strictly greater than 2^((e−4)*2^e/8)+30 where e=E[8]. Does not assert that E[8] exists."
+    },
+    {
+      "id": "z2-direct86-9x10-86",
+      "abi": "unary_with_blank_base",
+      "states": 9,
+      "symbols": 10,
+      "arms": 86,
+      "evidence": "Blank case halts in exactly 1,285 paid moves (independently replayed). Lean verifies the author prefix through entry to the worker in 6n+17 moves on unary n; that number is not the total running time.",
+      "family": "Z2 graph clock",
+      "loader": "1LD3RA------9RA4RA2RA7RF1RA2RE_0LH2RB2LE5LB5LI3RB9RB2RG7RB---_6RH2RC6LC3LC0RC6RC3RC7LG8RC3LI_7RI8LD6LD1LD5LD4RF4RE4RF2RG4LD_2RC3RE6LE1LE5LE4RF9RF7RE1RD9RE_1RG3RF1LB1LD2RE4RF2RF---1RD0LB_5LD8RA2RA3RA5RC7RB5RH7RZ0RD2RG_5LI2RH9LC0LH0RH6RH3RH0LH4RH9RH_4LI2LB1LI6LI8LI3RG5LI7RG4RH9LI",
+      "exit": "G/7"
+    },
+    {
+      "id": "z2-seed184-11x10-104",
+      "abi": "blank_seed184",
+      "states": 11,
+      "symbols": 10,
+      "arms": 104,
+      "evidence": "Lean-checked exact blank-start transfer to the worker, with 35,016 paid moves of mount overhead. This is not a total running-time estimate.",
+      "setup": {
+        "row": "C/9",
+        "arm": "3LI",
+        "paid_first": 35016,
+        "semantic": "seed-ready, not Halt"
+      },
+      "family": "Z2 graph clock",
+      "loader": "2LK1RA1RA------0LK9LA7RA---7RH_0LH2RB2LE5LB5LI3RB9RB2RG7RB5LK_6RH2RC6LC3LC0RC6RC3RC7LG8RC3LI_7RI8LD6LD1LD5LD4RF4RE4RF2RG4LD_2RC3RE6LE1LE5LE4RF9RF7RE1RD9RE_1RG3RF1LB1LD2RE4RF2RF6LJ1RD0LB_5LD8RJ2RJ3RJ5RC7RB5RH7RZ0RD2RG_5LI2RH9LC0LH0RH6RH3RH0LH4RH9RH_4LI2LB1LI6LI8LI3RG5LI7RG4RH9LI_1LD3RJ6RA---9RJ4RJ2RJ7RF1RJ2RE_0RJ1LK7LK2RA3RA4RA5RA6RA------",
+      "exit": "G/7"
+    },
+    {
+      "id": "z2-seed184-12x10-103",
+      "abi": "blank_seed184",
+      "states": 12,
+      "symbols": 10,
+      "arms": 103,
+      "evidence": "Independently replayed seed-184 mount in 35,262 paid moves. Checked compiled mount/tail terms were inspected; the archived source as packaged has not been rebuilt cleanly. This is the fewer-arms tradeoff.",
+      "family": "Z2 graph clock",
+      "loader": "0RL1LA7LA2RK3RK4RK5RK6RK------_0LH2RB2LE5LB5LI3RB9RB2RG7RB6LF_6RH2RC6LC3LC0RC6RC3RC7LG8RC3LI_7RI8LD6LD1LD5LD4RF4RE4RF2RG4LD_2RC3RE6LE1LE5LE4RF9RF7RE1RD9RE_1RG3RF1LB1LD2RE4RF2RF2RA1RD0LB_5LD8RJ2RJ3RJ5RC7RB5RH7RZ0RD2RG_5LI2RH9LC0LH0RH6RH3RH0LH4RH9RH_4LI2LB1LI6LI8LI3RG5LI7RG4RH9LI_1LD3RJ------9RJ4RJ2RJ7RF1RJ2RE_1LA1RK---------1LA---7RK------_9RF3RJ---------------0RL------",
+      "exit": "G/7"
+    }
+  ]
+}

@@ -9,6 +9,8 @@ grouped into families.
 and its distinct proof companions. Each full SVG is zoomable and shows both
 read choices for all states.
 
+[Machine catalogue v1](catalogue-v1/README.md) indexes published weight classes and adds exact Laver and Z₂-design charts, with their evidence limits.
+
 ## Ordinary halting and consistency
 
 These machines start on a blank binary tape. Their claims concern **ordinary
@@ -21,7 +23,7 @@ halting**, not a beep or a condition on an infinite output stream.
 
 ## Unary halting and PA consistency
 
-The [original Stair unary halter](stair-unary-halter/README.md) has six states,
+The [original Stair unary halter](pa-independent-beepers/stair-unary-halter/README.md) has six states,
 six symbols, and 30 defined transitions. Lean proves that it halts on every
 unary input, including empty, and verifies a PA derivation of “unary totality
 implies Con(PA).” This is a different claim from blank-tape nonhalting or

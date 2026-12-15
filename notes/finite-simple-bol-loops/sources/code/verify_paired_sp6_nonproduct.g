@@ -1,4 +1,4 @@
-# GAP 4.15.1, run: gap -q -b problems/0323-finite-simple-non-moufang-bol-loops/code/verify_paired_sp6_nonproduct.g
+# GAP 4.15.1, run: gap -q -b notes/finite-simple-bol-loops/sources/code/verify_paired_sp6_nonproduct.g
 # ATLAS S6(2) version 2.0, 28-point standard generators, updated 2004-11-16:
 # https://brauer.maths.qmul.ac.uk/Atlas/clas/S62/gap/S62G1-p28B0.g1
 # SHA256 29ab4b3a7d106d23d2479d626560c490a30f7dc8dfbd6a453bfd079ab7f98608

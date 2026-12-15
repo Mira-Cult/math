@@ -3,6 +3,7 @@
 ## Current remaining classification boundary
 
 - [0146: All prime-field PSL₂-square canonical socles](claims/0146.md). Two loop classes at each prime p ≥ 5, except at six explicit primes. [Proof and table](manuscripts/0146-psl2-prime-square-socle.md).
+- [0147: A nonproduct simple Bol loop from Sp₆(2)](claims/0147.md). A loop of order 1,451,520 outside both the exact-factorization and Bruck isotope routes. [Proof](manuscripts/0147-nonproduct-paired-symplectic.md) · [GAP certificate](sources/code/verify_paired_sp6_nonproduct.g).
 
 
 The [latest six result families](README.md#latest-classification-advances-17-november-2026) supersede older open-family descriptions below. In odd characteristic, the socle-containing even-dimensional PSL/PSU canonical branch remains open in dimensions at least six. Other symplectic and orthogonal full actions, surviving natural alternating/symmetric loop operations, and general extension and isomorphism classification remain open. The larger-even-field symplectic exclusions concern their stated actual stabilizers, not every field or action.

@@ -19,6 +19,7 @@
 ## Arbitrary normal cuts
 
 - [0146: All prime-field PSL₂-square canonical socles](claims/0146.md). Two loop classes at each prime p ≥ 5, except at six explicit primes. [Proof and table](manuscripts/0146-psl2-prime-square-socle.md).
+- [0147: A nonproduct simple Bol loop from Sp₆(2)](claims/0147.md). A loop of order 1,451,520 outside both the exact-factorization and Bruck isotope routes. [Proof](manuscripts/0147-nonproduct-paired-symplectic.md) · [GAP certificate](sources/code/verify_paired_sp6_nonproduct.g).
 
 
 - [0143: Prime overlap at every proper normal cut](claims/0143.md). The orbit size and projected stabilizer order share a prime, even for a cut not stabilized by inversion. [Proof](manuscripts/0143-normal-subgroup-prime-overlap.md).
@@ -243,7 +244,7 @@ Numbered expositions are linked where available. Other links identify supporting
 
 This catalogue covers all seventeen original claim records and every manuscript currently released in this public workspace. It does not claim that unpublished source work has been exhaustively audited. A compound manuscript can contain lemmas, examples and conjectures beyond its headline family: its hypotheses and section labels control their status. A material new theorem should get a new ID rather than being hidden under0010; an alternative proof of the same result retains its ID. Corrections retain IDs and state which conclusion changed.
 
-The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). The next unallocated public claim number is 0146.
+The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). The next unallocated public claim number is 0148.
 
 
 ## Manuscript-local QR labels, no permanent numeric allocation
