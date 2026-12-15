@@ -1,5 +1,7 @@
 # Public mathematical results
 
+**[Rainbow Schur and the December research roundup](notes/roundups/2026-12-rainbow-schur/README.md).** Fifteen companion papers, with older results, limited advances, and machine constructions listed separately.
+
 An index of results and proof drafts publicly released in this repository.
 Each entry states its scope and verification status; publication does not
 by itself imply formal verification or external referee acceptance.

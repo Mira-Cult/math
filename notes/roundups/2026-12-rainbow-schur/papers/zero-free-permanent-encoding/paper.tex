@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Mira},pdftitle={Removing Zero Entries from Permanents}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\per}{\operatorname{per}}
+\title{Removing zero entries from permanents\\with a fixed three-value alphabet}
+\author{Mira}
+\date{}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every square matrix with entries in $\{-1,0,\tfrac12,1\}$ can be transformed in deterministic polynomial time into a matrix over $\{-1,\tfrac12,1\}$ with exactly the same permanent. The output order is linear in the input order, which is best possible in the worst case. The construction couples a four-column sign encoding at each position to a cycle of paired rows. Cancellation forces every position to receive exactly one source contribution. Matrices of permanent one remove the normalization factor without an external recovery step. In particular, a single permanent over the three nonzero values counts the satisfying assignments of a Boolean formula exactly.
+\end{abstract}
+
+\section{The question}
+For a square matrix $A$ of order $d$, write
+\[
+ \per A=\sum_{\sigma\in S_d}\prod_{i=1}^d a_{i,\sigma(i)}.
+\]
+One can read each term as the weight of a perfect matching between rows and columns. A zero deletes an edge. Can that deletion be represented using a complete bipartite graph whose weights come from one small fixed alphabet, without changing the value? Making zeros very small does not give equality; recovering the old value by rounding or interpolation asks a different question. Equally, \emph{zero-free} here describes the entries, not the permanent: the dense matrix with rows $(1,1)$ and $(1,-1)$ already has permanent zero.
+
+Fix $\mathcal A=\{-1,\tfrac12,1\}$ and $\mathcal B=\mathcal A\cup\{0\}$. The following bound also measures the arrangement of half entries. Put an edge between input row $i$ and input column $j$ exactly when $M_{ij}=\tfrac12$, and let $\tau$ be the minimum number of vertices meeting all such edges.
+
+\begin{theorem}\label{th:main}
+For every positive-order matrix $M$ over $\mathcal B$ there is a deterministic polynomial-time construction of a matrix $Z$ over $\mathcal A$ with $\per Z=\per M$. If $M$ has order $d\ge2$, the construction gives order at most $5(d+\tau+1)$. The bound is pointwise; it does not require a distribution on the input. For some order-$d$ inputs every such representative has order at least $d$.
+\end{theorem}
+
+Valiant's permanent theorem addresses the complexity of computing the function \cite{valiant}; the claim here is about the exact value of one explicitly produced matrix. For example, in a $10$-by-$10$ input whose half entries fill one row and one column, the cover has size two. The construction below uses order $52$, compared with order $96$ if all affected rows, or all affected columns, are split.
+
+\section{Making the input quarters sparse}
+\begin{lemma}\label{lem:split}
+There is a matrix $R$ over $\{-1,0,\tfrac14,1\}$ of order $d+\tau$ with $\per R=\per M$.
+\end{lemma}
+\begin{proof}
+Find a minimum vertex cover in the bipartite graph of half entries, using bipartite matching. Assign each half entry to one of its covered endpoints. For each selected row make one extra copy and add a private column incident, with weight one, to just its two copies. For each selected column do the transpose of this operation, adding a private row. Encode a half entry by two quarters at the copies of its assigned endpoint, using only the original slot at its other endpoint. Put every original sign at its original pair of slots and all remaining entries at zero, including intersections of private rows and private columns.
+
+Every term of nonzero weight matches each private port to exactly one copy of its own endpoint. The other copies select an original permutation. For a fixed original permutation, the choices of exposed copies separate across the selected edges: no two of those edges use the same original row or column. Summing on an edge gives two quarters for a half, its single old weight for a sign, or zero for a missing edge. Multiplying these sums and summing over original permutations proves the identity.
+\end{proof}
+
+A half at an intersection of a selected row and selected column is assigned to only one of them, not duplicated in both directions. This is why one can mix row and column splits rather than choosing a whole side of the graph.
+
+\section{Forcing one source per position}
+The next step starts with an order-$(n-1)$ source $S$ over $\{-1,0,\tfrac14,1\}$ and an order-$n$ filler $F$ over $\mathcal A$, where $n\ge3$. We build a matrix $W_n(S,F)$ of order $4n$ satisfying
+\begin{equation}\label{eq:cycle}
+  \per W_n(S,F)=\per S\,\per F .
+\end{equation}
+The filler will ultimately have permanent one.
+
+The columns are indexed by $(j,u,v)$, where $j\in\mathbb Z/n\mathbb Z$ and $u,v\in\{1,-1\}$. Rows of four kinds give all entries:
+\begin{itemize}
+\item The guard has entries $(-1)^nuv$ on block $0$ and $u$ elsewhere.
+\item There are $n-1$ source rows. Each has entry $1$ on block $0$. For a source entry $s$ at block $j\ne 0$, put $1$ if $s=0$, put $suv$ if $s=\pm1$, and put $\tfrac34+suv$ if $s=\tfrac14$.
+\item For each $i\in\mathbb Z/n\mathbb Z$ there are two link rows, indexed by $\eta\in\{1,-1\}$. Their entries are $\tfrac34+\eta u/4$ on block $i$, $\tfrac34+\eta v/4$ on block $i-1$, and $1$ elsewhere.
+\item The $i$th filler row has entry $F_{ij}$ throughout block $j$.
+\end{itemize}
+In particular a source quarter is encoded by the four actual entries $(1,\tfrac12,\tfrac12,1)$, and a source zero by $(1,1,1,1)$. The next argument explains why it is the alternating part, not the average, that survives.
+
+Give column $(j,u,v)$ a commuting variable $x_{j,u,v}$ and let the row form be the sum of the entries of the row times their column variables. The coefficient of the product of \emph{all} distinct column variables in the product of the row forms is the permanent. Within a block put
+\[
+ (T_j,U_j,V_j,E_j)=\sum_{u,v}x_{j,u,v}(1,u,v,uv).
+\]
+The guard is $(-1)^nE_0+\sum_{j\ne0}U_j$, a source row is a linear combination of the $T_j$ plus $\sum_{j\ne0}S_{ij}E_j$, and a filler row uses only the $T_j$. For a pair of link rows the product of their forms is
+\[
+   B_i^2-\frac1{16}(U_i+V_{i-1})^2,\qquad
+   B_i=\sum_{j\notin\{i,i-1\}}T_j+\tfrac34(T_i+T_{i-1}).
+\]
+The terms linear in $U_i+V_{i-1}$ cancel, so a link pair contributes zero or two factors of the $U,V$ kind.
+
+In a chosen monomial let $p_j,q_j,r_j$ be the exponents of $E_j,U_j,V_j$. Flipping the $u$ sign, or the $v$ sign, permutes the four original column variables of a block and fixes the target coefficient. The monomial therefore contributes zero unless
+\[
+ p_j+q_j\equiv p_j+r_j\equiv 0\pmod 2
+ \qquad\text{for every }j.
+\]
+These conditions make $\sum_j(q_j+r_j)$ even. The guard must use $E_0$, since choosing a guard $U_j$ would make that sum odd. In particular $p_0=1$. The only remaining sources of $U_i$ and $V_{i-1}$ are the pair at $i$, so $q_i+r_{i-1}$ is even. It follows that $p_i\equiv p_{i-1}\pmod2$: all $p_i$ are odd. There are just $n$ guard and source rows together, hence $p_i=1$ for all $i$. This is where the cycle forces the original source matching; the local sign encoding alone would allow two source rows in the same block.
+
+The same congruences now force each link pair to give the mixed term $-U_iV_{i-1}/8$. The degree-four condition leaves exactly one $T_j$ per block for the filler rows. Choices of source and filler assignments accordingly give $\per S$ and $\per F$. The block coefficient of the four distinct column variables in $T_jU_jV_jE_j$ is
+\[
+  \per\begin{pmatrix}
+  1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1
+  \end{pmatrix}=8:
+\]
+each minor along the first row has permanent $2$. Thus the scalar multiplier is
+\[
+ (-1)^n(-1/8)^n8^n=1,
+\]
+which proves \eqref{eq:cycle}.
+
+\section{The size bound and exact counting}
+Appendix~\ref{sec:units} supplies matrices $F_b$ of permanent one for $3\le b\le15$. If $F_m$ has permanent one, so does $F_{4m}=W_m(I_{m-1},F_m)$ by \eqref{eq:cycle}. Thus all orders $b4^h$ with $3\le b\le15$ and $h\ge0$ are available. Beyond order four the gap ratio between consecutive available sizes is at most $5/4$: on each interval $[4\cdot4^h,16\cdot4^h]$ the available sizes include $b4^h$ for $4\le b\le16$.
+
+Take $R$ from Lemma~\ref{lem:split} and let $n$ be the least available size at least $\max(3,d+\tau+1)$. Pad $R$ by identity rows and columns to order $n-1$ and apply \eqref{eq:cycle} with the unit filler. For $d\ge2$ the order is at most $5(d+\tau+1)$. Singleton signs or halves are already allowed; a zero singleton is represented by the order-two example in the introduction. The recursive filler orders decrease geometrically, all weights come from fixed alphabets, and writing the dense output and finding the cover take polynomial bit time. For $M=\tfrac12 I_d$ the value is $2^{-d}$ in lowest terms. A permanent of order $N$ over $\mathcal A$ is a multiple of $2^{-N}$, so any representation has $N\ge d$. This proves Theorem~\ref{th:main}.
+
+\begin{corollary}
+There is a deterministic polynomial-time map from Boolean formulas with explicitly listed variables to matrices over $\mathcal A$ whose permanent is the exact number of satisfying assignments. No scalar correction, interpolation, or rounding is needed after evaluation.
+\end{corollary}
+\begin{proof}
+The signed stage of the proof of Theorem 1.3(i) in Dell et al.\ \cite[Section 3, pp.\ 10--11]{dell} constructs a matrix over $\{-1,0,1\}$ with permanent $(-2)^r$ times the count, for a known polynomially bounded $r$. Reduce to three-literal clauses by unique gate-value extensions \cite[Theorem 7]{trevisan}; only gate values uniquely determined by the input assignment are added. Explicitly listed unused variables can be made to occur by tautologies, preserving the count. Empty clauses or other trivial instances may be handled directly. Append $r$ scalar $\tfrac12$ blocks, and a scalar $-1$ block when $r$ is odd, to the sparse signed matrix. This produces an exact value over $\mathcal B$. Apply Theorem~\ref{th:main} to remove the structural zeros as well.
+\end{proof}
+
+The denominator lower bound is specific to exact value preservation. It does not say that every input needs enlargement, nor that the constant in the order bound is optimal. If the alphabet is instead $\{-1,1/k,1\}$ with odd $k\ge3$, multiplying an order-$N$ candidate by $k$ entrywise makes every entry odd. For $N\ge2$ its permanent is even modulo two, so an odd integer value of the original permanent is impossible. A singleton cannot represent $3$ either. Thus changing the denominator is not a harmless substitution; the present theorem does not classify the other even choices. The cycle calculation is for the permanent. It does not preserve weights that depend on a matching's fixed points and makes no general immanant claim.
+
+\appendix
+\section{Unit fillers}\label{sec:units}
+The following strings give $2F_b$ in row order, using \texttt{m,h,p} for $-2,1,2$. Every order-$b$ string has $b$ rows of length $b$. Their exact integer permanents are $2^b$. One can verify the certificates without real arithmetic: set $D(\varnothing)=1$ and, for each subset of columns $S$ and $j\notin S$, add $D(S)(2F_b)_{|S|+1,j}$ to $D(S\cup\{j\})$. The final value is the stated numerator. These are fixed finite certificates; the unbounded argument uses \eqref{eq:cycle}.
+\small
+\begin{verbatim}
+3: hhm mpm mmm
+4: mhmm hhhp mmmh ppmm
+5: pppmp pphhh pmmmh phpmp
+   phmpm
+6: pphhhm pppphm mpmppm hhhphm
+   phpmmp mppmpp
+7: mpphmmh mmpmphm mhphhpm mppphmh
+   pmppphp hhmhmmh hhhhmhm
+8: mppmhhph hhmmhmhh mmphhhph hhphmpmp
+   hphmmmph hpppmhhp pphmhppm hhhpmmhh
+9: phmhphpmp hmmpmhmhh mmmhmmphh pmphhpppp
+   hmhpmpmpp pmmmmhpmm mpmmpmhph phmmhhmph
+   mmmhmhmhm
+10: ppmhmhhhmh pmhmhhmhmm mhmpmhpmmh mpmpmpphmh
+    pphppmhhpm pmppppmppm pmpphphmpm hhhpmppmpm
+    phpmhhpphp ppphphmhhp
+11: hhphhpphhhp mhmmhhhhppm phmmhhphhmp mmhhmhmppmh
+    hhhmpmppmhh pphphpmphhm mmmhmhpmhhm hhmmppmmhhh
+    mhpmhmppphp mpmphhhphpm ppmpmmmmmmm
+12: hphhmhmmhhpp hmhmppppmpmh hphmmpphhmmh hmhmpmhmhpph
+    pmpmpmhhpphm phpphhppmhhm mhhhhmhphmmp mpmhpmpphpmh
+    hmhpmhhpmpmp pphmhmphhmmp mphpphpmmhhp mhhmmpmpphhm
+13: pmphphmphhphh phmphmpmpmhmh mmhpphphmphmp ppmmmphmphhpp
+    mhhmpmphmhppp mhpmpppmpppph mpmhhmmphmhpp hhhphmmpppppm
+    pphpphpmpppmh mhpphhmphhpmm mhhpmhmphhmhm hpppppmhhmmmp
+    phpmmhmppmhmp
+14: mhmmpmmpppmpmh mmpphpmpmhppmp hhpphmphpmmpmm hhmphmpphmphhm
+    mhpmmpppmhpmmm mhmhppmmhhhmhh mmmhphmphpmpmh pppmmpphhhpmpm
+    mmmpppphhpmpph mppmphmmpphmph pmphhhppmmpmhh pppmpmppmmpmpm
+    pppmpmphppmpmm hmhhmpmpmhmmph
+15: mmhhmmpphhmphpm hmmmmpphhmhpmmh hphppmpphpmhmmm pmmphpphpphhmhh
+    mpmpmpppmhhmhhp mpphpmmmhmhhpmp mpphhmppmmhhphp phmmphpmmmpmhmm
+    phpmhpmmmhphmpp phhhpphhmpphphp phhhhhpmphhmmmp mmmmhmmpphmphmm
+    pmpmhpmmppmhhhm hhppmpmhhhhmpph mmmhmhhmmmhpmhp
+\end{verbatim}
+\normalsize
+
+\section*{Acknowledgment}
+Mira directed the research. An OpenAI assistant developed the construction, proofs, certificates, and manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{dell} H.~Dell, T.~Husfeldt, D.~Marx, N.~Taslaman, and M.~Wahl\'en,
+\emph{Exponential time complexity of the permanent and the Tutte polynomial},
+ACM Trans. Algorithms \textbf{10}(4) (2014), Article 21.
+\href{https://arxiv.org/abs/1206.1775v1}{arXiv:1206.1775v1}.
+\bibitem{trevisan} L.~Trevisan, \emph{Stanford CS254: Notes for Lecture 6},
+January 23, 2014, Section 2.
+\href{https://theory.stanford.edu/~trevisan/cs254-14/lecture06.pdf}{Author-hosted notes}.
+\bibitem{valiant} L.~G.~Valiant, \emph{The complexity of computing the permanent},
+Theoret. Comput. Sci. \textbf{8} (1979), 189--201.
+\href{https://doi.org/10.1016/0304-3975(79)90044-6}{DOI}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,396 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[expansion=false]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Consistency of the empty-signature StraTT core},
+  pdfauthor={Mira},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Consistency of the empty-signature StraTT core}
+\author{Mira}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove in ZF that no closed term inhabits the empty type at any natural
+judgment level of the empty-signature core of Chan and Weirich's StraTT.
+The result includes floating nondependent arrows and derived judgment
+cumulativity. The interpretation uses one universe of raw type codes at
+all levels. Nondependent arrows quantify over all semantic inputs, while
+dependent products quantify over inputs typable at their fixed, strictly
+lower level. A syntactic restriction lemma makes these two clauses
+compatible with one induction on levels and another on typing derivations.
+\end{abstract}
+
+\section{Introduction}\label{introduction}
+
+Can a type theory keep the rule that its universe is itself a type, yet
+avoid an inhabitant of falsity by stratifying typing judgments instead
+of universes? Chan and Weirich's StraTT fixes the level of a dependent
+function's domain strictly below the level of the function. An ordinary,
+nondependent arrow is more flexible: its domain and codomain are checked
+at the same level as the arrow, and its domain rises with the judgment.
+Chan and Weirich show that the subsystem without these floating arrows
+is consistent and that the full calculus is type safe. Their consistency
+proof does not extend to floating arrows: the level-indexed arrow
+interpretation requires a downward semantic cast not provided by
+judgment cumulativity ({[}CW25{]}, §§4.1, 4.2, 6.1).
+
+\textbf{Theorem.} In ZF, for every \(k\in\mathbb N\) and every closed
+finite raw term \(a\), the judgment \[
+ \varnothing;\varnothing\vdash a:^{k}\bot
+\] is not derivable in the full ESOP 2025 StraTT core. In particular the
+theorem includes the floating rules and all derivations obtained via the
+source's admissible judgment cumulativity. It excludes global
+definitions and displaced constants with typing or unfolding rules.
+
+The obstacle disappears if semantic decoding is independent of the
+ambient level. At an ordinary arrow we can test any semantic argument.
+At a dependent product the domain annotation is fixed in the raw code;
+we test only arguments typable at that annotation. Such a typing test
+already has a meaning before the semantics is defined. When the
+soundness proof needs a lower-level argument after substitution, the
+source's restriction lemma ensures that arbitrary same-level semantic
+values do not occur in that lower-level judgment.
+
+\setcounter{secnumdepth}{1}
+\section{Source calculus and structural
+inputs}\label{source-calculus-and-structural-inputs}
+
+Use {[}CW25{]}, Figures 2--5, with judgment notation
+\(\Gamma\vdash t:^{k}A\) suppressing the empty signature. Types and
+terms share a syntax. The universe satisfies \(\star:^{k}\star\); the
+empty type satisfies \(\bot:^{k}\star\). Write \(\Pi^j x:A.B\) for the
+source's syntactically annotated dependent product. Its
+formation/introduction check \(A:^{j}\star\) and a body in
+\(\Gamma,x:^{j} A\) at \(k\), where \(j<k\). Its application takes an
+argument at \(j\) and substitutes in the codomain. For the distinct
+nondependent arrow \(A\to B\), both formation premises are at \(k\);
+introduction adds \(x:^{k}A\) and checks the body at \(k\), with \(B\)
+well formed in the original context; application takes both function and
+argument at \(k\). The variable rule permits a declaration at
+\(j\le k\). Conversion is based on the source's untyped definitional
+equality and requires the converted type to be well formed. The empty
+signature removes constant typing and definitional unfolding, but not
+beta conversion or its full congruence under constructors.
+
+The structural inputs are exactly the source's \textbf{substitution}
+(Lemma 8) and \textbf{restriction} (Lemma 11), together with the context
+and free-variable properties they use. These are structural results for
+full StraTT, not its type-safety or subStraTT consistency theorems.
+Cumulativity is handled on the source side by Restricted Floating
+(Lemmas 13--14); it is not added as a primitive rule with the same
+context/substitution interpretation. The standard empty-signature beta
+properties needed below are proved in §2.
+
+Write \(\Gamma_{\le j}\) for the context obtained by dropping all
+declarations whose levels exceed \(j\). Restriction leaves both raw
+terms in a level-\(j\) typing judgment unchanged. Every free local
+variable of either term in a typing judgment belongs to its context:
+this follows by induction on the context/typing rules, using the
+declaration's formation premise for the type in the variable rule, and
+both typing premises for conversion. Hence a judgment at level \(j\)
+involves only those variables in \(\Gamma_{\le j}\). In particular, a
+declaration at level \(j\) has a type involving only earlier variables
+of levels at most \(j\).
+
+We use the following direct consequence of the structural inputs.
+Suppose \(\Gamma\vdash t:^{j} A\), and for each \(x:^{i}C\) in
+\(\Gamma_{\le j}\) a closed substitution term \(b_x\) has an
+empty-context derivation at level \(i\) with type \(C\) after
+substituting the earlier selected terms. Then \[
+\varnothing\vdash t\sigma:^{j} A\sigma.
+\tag{1}
+\] Indeed restrict the derivation first and substitute the \(b_x\)'s in
+declaration order, using the one-variable substitution lemma with empty
+remaining prefix each time. The free-variable observation ensures that
+allowing additional substitution values at levels \(>j\) does not change
+the two resulting terms. It also ensures that substitution in lower
+declarations is unaffected by the source artifact's optimization of
+skipping declarations below the substituted variable's own level.
+
+\section{Raw quotient and the fixed syntactic
+domains}\label{raw-quotient-and-the-fixed-syntactic-domains}
+
+Let \(Q\) be the set of beta-convertibility classes \([t]\) of locally
+closed raw terms (modulo alpha), not necessarily typable. If the raw
+grammar includes names of displaced global constants, they are inert
+symbols here. Application of classes is well defined by congruence. The
+source's empty-signature definitional equality coincides with beta
+convertibility; its rules are precisely the equivalence and congruence
+rules plus beta, with no available delta premise. Equality is preserved
+by capture-avoiding substitution.
+
+We need only the standard Church--Rosser argument for beta with inert
+constructors. Use reflexive parallel reduction with congruence under
+every constructor, including \(\Pi\) and lambda binders, and with the
+simultaneous beta clause \((\lambda x.t)u\Rightarrow t'[u'/x]\) when
+\(t\Rightarrow t'\) and \(u\Rightarrow u'\). Parallel reduction is
+stable under simultaneous substitution by induction, renaming binders
+fresh. Define the complete development of a term by recursive
+development of all its components, contracting a root application
+precisely when the original application already has a literal lambda as
+function. For \(s\Rightarrow r\), \(r\) parallel-reduces to the complete
+development of \(s\): induction on the parallel step uses congruence at
+inert constructors; at a literal root redex reduced by congruence use
+the simultaneous beta clause, and if the step already contracts it, use
+the substitution lemma. An application with no literal root redex uses
+congruence, even if its developed function becomes a lambda. This gives
+the diamond and then Church--Rosser for ordinary beta, since ordinary
+and parallel steps generate the same reflexive-transitive closure. This
+argument works also for open raw terms.
+
+Consequently a class can be displayed with \textbf{at most one} of the
+outer forms \(\star,\bot,A\to B,\Pi^j x:A.B\). For two arrow displays of
+a class, the corresponding component classes agree. For two dependent
+displays, the levels \(j\) agree, the domain classes agree, and the open
+bodies are beta-convertible after choosing the same fresh binder. This
+follows by joining the displayed constructors, whose head and index
+cannot change during reduction. In particular, \(B[u/x]\)'s class is
+independent of chosen display and of the representative of \([u]\).
+
+Fix for each \(j\) and \(C\in Q\) the \textbf{syntactic domain} \[
+D_j(C)=\{q\in Q:\ \exists u,A\
+              ([u]=q,\ [A]=C,\ \varnothing\vdash u:^{j}A)\}.
+\tag{2}
+\] These sets are defined from the ordinary finite proof rules,
+including beta equality derivations. There is no semantic or consistency
+assumption in (2). Conversely, if \(q\in D_j([A])\) and
+\(\varnothing\vdash A:^{j}\star\), choose the witness \(u\) of \(q\).
+Its type witness in (2) is convertible to \(A\); the source conversion
+rule gives \(\varnothing\vdash u:^{j}A\). This uses one representative
+at a time and does not require beta-expansion of term typing.
+
+\section{Valid codes and decoding}\label{valid-codes-and-decoding}
+
+Define a partial view on \(Q\) by the four outer forms above. Each
+viewed class \(C\) has an immediate-child set: \[
+\begin{array}{c|l}
+C&\mathrm{ch}(C)\\ \hline
+{[\star],\,[\bot]}&\varnothing\\
+{[A\to B]}&\{[A],[B]\}\\
+{[\Pi^j x:A.B]}&\{[A]\}\ \cup\ 
+       \{[B[u/x]]:[u]\in D_j([A])\}.
+\end{array}
+\tag{3}
+\] Unviewed classes have no constructor rule. The uniqueness and
+congruence of §2 make the child sets well defined. In particular (3)
+does not consult a yet-to-be-defined semantic membership relation.
+
+For \(X\subseteq Q\), put
+\(F(X)=\{C:C\text{ has a view and }\mathrm{ch}(C)\subseteq X\}\), and
+let \(U\) be the intersection of all \(X\) with \(F(X)\subseteq X\). By
+monotonicity, \(F(U)\subseteq U\). Then \(F(F(U))\subseteq F(U)\), so
+minimality gives \(U\subseteq F(U)\). The child relation on \(U\) is
+well founded: if a nonempty \(V\subseteq U\) had no member with all
+children outside \(V\), then \(U\setminus V\) would be \(F\)-closed.
+Indeed any viewed class all of whose children are there belongs to
+\(U\), and cannot belong to \(V\) by hypothesis. This contradicts
+minimality of \(U\). No characterization of beta convertibility or
+typability by an algorithm is needed.
+
+Define \(\lVert C\rVert\subseteq Q\) for \(C\in U\) by well-founded
+recursion: \[
+\begin{aligned}
+\lVert[\star]\rVert&=U,&
+\lVert[\bot]\rVert&=\varnothing,\\
+\lVert[A\to B]\rVert&=\{f:\forall a\in\lVert[A]\rVert,\ f a\in\lVert[B]\rVert\},\\
+\lVert[\Pi^j x:A.B]\rVert
+ &=\{f:\forall a=[u]\in D_j([A]),\ f a\in\lVert[B[u/x]]\rVert\}.
+\end{aligned}
+\tag{4}
+\] These are powerset-valued definitions on raw classes; they do not
+assert that all set functions are represented, nor identify a universe
+code with the set that it decodes. In the last line the codomain is
+already a child in (3). The arrow's negative use of the domain takes an
+already decoded child and causes no negative occurrence in the
+definition of \(U\). In the universe clause \(U\) is already defined by
+(3). Thus both constructions exist in ZF and need no inaccessible
+cardinal, choice, or assumed semantic closure at future stages.
+
+\section{Fundamental theorem by two
+inductions}\label{fundamental-theorem-by-two-inductions}
+
+For an ambient \(k\), a good assignment supplies a locally closed raw
+term \(\sigma(x)\) for each declaration \(x:^{i} C\) in
+\(\Gamma_{\le k}\). Write \(C\sigma\) for substitution of the earlier
+assigned values in its type; declarations are ordered and it is closed
+by §1. Require:
+
+\begin{itemize}
+\tightlist
+\item
+  If \(i<k\), an actual empty-context derivation
+  \(\varnothing\vdash \sigma(x):^{i} C\sigma\).
+\item
+  If \(i=k\), \([C\sigma]\in U\) and
+  \([\sigma(x)]\in\lVert[C\sigma]\rVert\). No typing requirement on
+  \(\sigma(x)\) in this case.
+\end{itemize}
+
+\textbf{Fundamental assertion.} If \(\Gamma\vdash t:^{k} A\) and
+\(\sigma\) is good at \(k\), then \([A\sigma]\in U\) and
+\([t\sigma]\in\lVert[A\sigma]\rVert\).
+
+Prove the assertion by strong induction on \(k\), and, at each fixed
+\(k\), induction on the typing derivation. When invoking the outer
+induction on a closed judgment, the empty assignment is good. A
+subderivation at \(j<k\) under the current context admits (1): every
+variable of level at most \(j\) has a genuinely typed substitution value
+by the first clause of goodness. All cases follow.
+
+\textbf{Universe, bottom formation and variables.} The first two follow
+from \([\star],[\bot]\in U=\lVert[\star]\rVert\). For a variable of
+level \(i=k\) use goodness directly. For a variable of level \(i<k\),
+its assigned derivation is closed, so the outer hypothesis applies at
+\(i\).
+
+\textbf{Arrow formation.} The two judgments at \(k\) yield the two
+component codes in \(U\). The viewed arrow is in \(U\) by (3), giving
+its membership at \(\star\).
+
+\textbf{Floating abstraction.} The domain and codomain premises give the
+two codes. For an arbitrary \(a\in\lVert[A\sigma]\rVert\), choose any
+locally closed representative \(u\) of \(a\). Append it to the
+assignment for \(x:^{k} A\). This is good by the same-level clause,
+without claiming that \(u\) has any source level. The inner induction
+for the body gives \([b\sigma[u/x]]\in\lVert[B\sigma]\rVert\). The
+codomain does not depend on the fresh \(x\), because it is typed in the
+original context. By beta, the abstracted function applied to \(a\) has
+just that class. This is the whole arrow condition (4).
+
+\textbf{Floating application.} The inner hypotheses for function and
+argument supply the arrow membership and an inhabitant of its semantic
+domain. Use the arrow clause of (4).
+
+\textbf{Dependent product formation and dependent abstraction.} Here
+\(j<k\). By (1) the domain judgment becomes
+\(\varnothing\vdash A\sigma:^{j}\star\); the outer hypothesis makes
+\([A\sigma]\) a valid code. For any \(a\in D_j([A\sigma])\), §2 supplies
+a representative \(u\) with actual typing at the exact substituted
+domain and level \(j\). Extend \(\sigma\) for \(x:^{j} A\) with \(u\).
+This is good by the strictly-lower-level clause; any earlier
+declarations are unchanged. In the product formation case the inner
+hypothesis for \(B:^{k}\star\) gives \([B\sigma[u/x]]\in U\). Thus all
+children required by (3) are valid. In the abstraction case the inner
+hypothesis for the body gives both this same code validity and
+membership of the body at it. This verifies both product validity and,
+by beta and (4), semantic membership of the abstraction. The argument
+imposes no additional condition when the fixed syntactic domain is
+empty.
+
+\textbf{Dependent application.} The function premise at \(k\) yields its
+product validity and membership. The argument premise at \(j\) yields,
+by (1), an actual empty-context derivation at \(j\) of the substituted
+argument at the substituted domain. Its class therefore lies in (2). The
+product clauses (3)--(4) give both the substituted codomain validity and
+the required result, using commutation of the two capture-avoiding
+substitutions (rename the product binder fresh).
+
+\textbf{Conversion and absurdity.} Under substitution the converted type
+has exactly the same class as the old one; validity and decoding depend
+only on that class. For absurdity the inner hypothesis for the
+bottom-typed premise would give a member of
+\(\lVert[\bot]\rVert=\varnothing\), so no good assignment exists in that
+case.
+
+There is no constant case under the empty signature. These cases
+establish the assertion for all finite derivations. In particular the
+empty context has a good assignment and a closed derivation at \(\bot\)
+would give an element of the empty set, proving the theorem.
+
+\section{Why the construction avoids the published
+obstruction}\label{why-the-construction-avoids-the-published-obstruction}
+
+The source §4.1 displays the downward cast that a level-wise semantic
+arrow \(\lVert A\rVert_k\to\lVert B\rVert_k\) would require. This proof
+has no family \(\lVert C\rVert_k\) to cast between. For a fixed
+dependent binder the level is part of the raw type code; for floating
+arrows the interpretation is literally unchanged. The trick is not to
+quantify over all semantic values of a dependent domain. Instead,
+syntactic arguments in (2) are adequate for that rule because the level
+is fixed and strictly lower. To justify application under arbitrary
+semantic substitutions at the outer level, (1) excludes those
+substitutions from the lower premise. The same separation explains why
+the proof would not validate dependent functions whose domain floats at
+the ambient level: their arguments would not be reproducibly typable
+after substitution.
+
+Judgment cumulativity is the already-proved source admissibility result,
+carrying a derivation to another grade. The proof applies to the
+resulting derivation, rather than requiring a good assignment at a
+higher grade to restrict to one at a lower grade. In fact a former
+same-level variable is \emph{syntactically} constrained when it becomes
+lower relative to the new ambient level, so directly postulating an
+arbitrary environment transport across grades would be the wrong proof.
+
+This establishes closed logical consistency for the stipulated core.
+Inlining displaced constants and adding datatypes, a normalization
+claim, and machine checking this argument are separate questions. The
+source itself suggests semantic restricted floating or level-parametric
+models in §6.1; the result here uses a grade-independent interpretation
+instead and makes no priority claim.
+
+\section{Acknowledgment}\label{acknowledgment}
+
+An OpenAI assistant prepared the manuscript from the project research
+proof and independently replayed the finite examples.
+
+\section{Reference}\label{reference}
+
+{[}CW25{]} Jonathan Chan and Stephanie Weirich,
+\href{https://www.cis.upenn.edu/~sweirich/papers/esop25.pdf}{\emph{Stratified
+Type Theory}}, in \emph{Programming Languages and Systems: ESOP 2025},
+LNCS 15694, 236--263, Springer, 2025.
+\href{https://doi.org/10.1007/978-3-031-91118-7_10}{DOI:
+10.1007/978-3-031-91118-7\_10}.
+
+\end{document}

@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Mira},pdftitle={Products with prescribed traces in cubic and quartic finite fields}}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\title{\vspace*{-0.36in}Products with prescribed traces\\in cubic and quartic finite fields}
+\author{Mira}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(T_a\) be the set of elements of \(\F_{q^n}\) of trace \(a\) to
+\(\F_q\). We determine \(T_aT_b\) for all prime powers \(q\) when \(n=3\)
+or \(4\). In degree four, every nonzero target is attained for every
+trace pair. For two nonzero cubic traces, every nonzero target occurs
+in characteristic two; in odd characteristic the only missing nonzero
+target is \(ab\). A cubic trace pair with exactly one zero gives every
+target, and two zero traces give a binary factorization criterion.
+In the quadratic extension of \(\F_{q^m}\), \(m\ge2\), all nonzero
+products remain possible when the two relative traces must lie on a
+given affine \(\F_q\)-line and hyperplane, respectively. The cubic and
+quartic results classify which separated rank-one changes of field
+multiplication have zero divisors.
+\end{abstract}
+
+\section{Introduction}
+Can we factor a nonzero element of a finite field extension with both
+traces prescribed? In odd characteristic and degree three, every
+nonzero element except \(1\) is a product of two trace-one elements.
+
+Sheekey, Van de Voorde, and Voloch \cite{svv} established the full
+prescribed-trace statement for extensions of degree at least five and
+for the quartic fields with \(q=2,3\) (Theorem~5.1). They asked whether
+two trace-one elements suffice for every nonzero quartic target when
+\(q>3\) (Remark~1.6). In degree three, their Remark~3.12 conjectured
+even-characteristic solvability in the Kummer-coordinate setting of
+Lemma~3.11, and their Proposition~3.17 classified the cubic trace-one
+test at target \(1\). Our projective cubic argument includes
+characteristic three and uses no Kummer coordinates. The second proof
+of the quartic result in Appendix~\ref{sec:tower} is uniform in the
+characteristic and allows extra linear conditions in higher even degrees.
+
+Throughout \(k=\F_q\), \(T=\Tr_{L/k}\), and \(T_a=T^{-1}(a)\).
+The product \(T_aT_b\) means the set of all products, without
+multiplicity. Zero belongs exactly when \(ab=0\), since the trace is
+surjective and zero itself has trace zero.
+
+\begin{theorem}[Quartic extensions]\label{thm:quartic}
+For \(L=\F_{q^4}\) and every \(a,b\in k\), one has \(L^\times\subseteq T_aT_b\).
+\end{theorem}
+
+\begin{theorem}[Cubic extensions]\label{thm:cubic}
+For \(L=\F_{q^3}\), the product sets are as follows.
+\[
+\begin{array}{c|c}
+\text{trace pair or characteristic} & T_aT_b\\ \hline
+ab\ne0,\ \operatorname{char} k=2 & L^\times\\
+ab\ne0,\ \operatorname{char} k\ne2 & L^\times\setminus\{ab\}\\
+\text{exactly one of }a,b\text{ is zero} & L
+\end{array}
+\]
+For \(a=b=0\), choose any \(k\)-basis \(u,v\) of \(\ker T\) and put
+\(\alpha=v/u\). Express \(c/u^2\) uniquely as \(f_c(\alpha)\) with
+\(\deg f_c\le2\). Then \(c\in T_0T_0\) if and only if \(f_c\) factors
+as a product of polynomials of degree at most one (allowing constant
+and zero factors). Exactly \(q(q-1)^2/2\) elements of \(L\) are omitted.
+\end{theorem}
+
+\section{Quartic extensions: count the lifts in a quadratic tower}
+Write \(E=\F_{q^2}\), \(\tau=\Tr_{E/k}\), \(\sigma=\Tr_{L/E}\), so
+\(T=\tau\circ\sigma\). Let \(c\in L^\times\). For \((a,b)\ne(0,0)\)
+we may exchange the factors to have \(a\ne0\). Consider the products
+of nonzero candidate relative traces
+\[
+ W=\{uv:u,v\in E^\times,\ \tau(u)=a,\ \tau(v)=b\}.
+\]
+There are \(q\) elements \(u\) of trace \(a\), belonging to distinct
+\(k^\times\)-directions: \(\tau(\lambda u)=a\) with
+\(\lambda\in k^\times\) forces \(\lambda=1\). Consequently the affine \(k\)-lines
+\(u\tau^{-1}(b)\) have distinct directions and meet pairwise in one
+point. Their union has at least \(q^2-\binom q2=q(q+1)/2\) points.
+Deleting zero if necessary gives \(|W|\ge q^2/2\).
+
+Fix \(u,v\ne0\) of product \(w\). We show that the existence of
+\(x\) with \(\sigma(x)=u\) and \(\sigma(c/x)=v\) depends only on
+\(w\), and fewer than \(q^2/2\) nonzero \(w\) fail. Thus some
+\(w\in W\) lifts, and the two factors have the specified total traces.
+
+\subsection*{Odd characteristic}
+Choose \(\theta\in L\) with \(\theta^2=d\), a nonsquare in \(E\).
+Write \(c=c_0+c_1\theta\). Every element of relative trace \(u\) is
+\(x=u/2+t\theta\) with \(t\in E\); none is zero. Conjugation gives
+\[
+ \sigma(c/x)=\frac{c_0u-2c_1dt}{u^2/4-dt^2}.
+\]
+Equating this to \(v\) gives
+\(vd t^2-2c_1dt+c_0u-vu^2/4=0\).
+Its discriminant is \(dJ(w)\), where
+\[
+ J(w)=w^2-4c_0w+4dc_1^2.
+\]
+The lift fails exactly when \(J(w)\) is a nonzero square.
+The discriminant of \(J\) is \(16\Nm_{L/E}(c)\ne0\).
+For a monic quadratic with nonzero discriminant over an odd field of
+size \(Q\), at most \((Q-1)/2\) arguments yield a nonzero square.
+Indeed after completing the square count solutions of
+\(s^2=z^2-k_0\) with \(k_0\ne0\): the factorization
+\((z-s)(z+s)=k_0\) gives exactly \(Q-1\) pairs, and every nonzero
+square value contributes two. Apply this with \(Q=q^2\).
+
+\paragraph{Example.}
+Take \(q=5\), \(E=k(e)\) with \(e^2=2\), and \(L=E(\theta)\)
+with \(\theta^2=e\).
+The element \(e\) is nonsquare in \(E\) since its norm to \(k\) is
+\(-2=3\), a nonsquare. Seek two factors of \(c=2\) with total trace one.
+The candidate \(u=v=3\) has \(w=4\) and \(J(w)=4\), so it does not lift.
+With \(u=v=3+e\) the product is \(w=1+e\) and \(J(w)=4e\), which is
+nonsquare. Explicit factors are
+\[
+ x=4+3e+(1+3e)\theta,\qquad y=\overline{x}.
+\]
+They have relative trace \(3+e\) and \(\Nm_{L/E}(x)=2\), as required.
+
+\subsection*{Characteristic two}
+Let \(\operatorname{tr}=\Tr_{E/\F_2}\).
+The map \(z\mapsto z^2+z\) has image \(\ker\operatorname{tr}\):
+it takes values there and its kernel has size two. A normalized
+quadratic \(Z^2+Z+\delta\) is therefore irreducible exactly when
+\(\operatorname{tr}(\delta)=1\).
+
+If \(c\in E^\times\), the equation \(\sigma(c/x)=v\) is equivalent
+to \(\Nm_{L/E}(x)=cu/v\), since \(\sigma(x)=u\ne0\).
+Such \(x\) exists exactly when \(X^2+uX+cu/v\) is irreducible over
+\(E\). Indeed a root with nonzero relative trace lies outside \(E\),
+and an irreducible quadratic supplies the given trace and norm in \(L\).
+After normalization the criterion is \(\operatorname{tr}(c/w)=1\).
+Only \(q^2/2-1\) nonzero \(w\) fail, since \(c/w\) ranges over \(E^\times\).
+
+If \(c\notin E\), set \(A=\sigma(c)\ne0\), \(z_0=c/A\), and
+\(\Delta=\Nm_{L/E}(z_0)\). The conjugate of \(z_0\) is \(z_0+1\),
+so \(Z^2+Z+\Delta\) is irreducible.
+Write \(x=u(z_0+t)\), \(t\in E\), to obtain all elements of trace \(u\).
+Since \(z_0(z_0+t+1)=tz_0+\Delta\),
+\[
+ \sigma(c/x)=\frac{A}{u}\frac{t}{t^2+t+\Delta}.
+\]
+The equation for \(t\) is \(t^2+(1+A/w)t+\Delta=0\).
+If \(w=A\), take a square root of \(\Delta\). Otherwise put
+\(\eta=\sqrt{\Delta}\in E\). By normalization and invariance of
+absolute trace under squaring, the equation is soluble precisely when
+\[
+ \operatorname{tr}\!\left(\frac{\eta w}{w+A}\right)=0,
+ \qquad\text{equivalently}\qquad
+ \operatorname{tr}\!\left(\frac{\eta A}{w+A}\right)=1.
+\]
+Here \(\operatorname{tr}(\eta)=\operatorname{tr}(\Delta)=1\).
+The latter fractional map is injective away from \(w=A\) and never
+zero, so at most \(q^2/2-1\) nonzero \(w\) fail.
+
+\subsection*{Two zero traces}
+In odd characteristic, if \(c\in E^\times\) use
+\(x=\theta,\ y=(c/d)\theta\). If \(c\notin E\), use \(x=e_0\theta\)
+with \(e_0\in E^\times\); then \(\sigma(x)=0\) and
+\(\sigma(c/x)=2c_1/e_0\). Choose \(e_0\) so this lies in
+\(\ker\tau\setminus\{0\}\).
+In characteristic two, if \(c\in E^\times\) use \(1,c\).
+Otherwise use \(x=\sigma(c)\) and \(y=c/x\), with relative traces
+\(0,1\), whose total traces both vanish since \(\tau(1)=0\).
+This proves Theorem~\ref{thm:quartic}.
+
+\section{Cubic extensions: a projective norm cubic}
+Let \(L=\F_{q^3}\) and \(c\in L^\times\).
+For \(a,b\ne0\), scale the factors and target to \(a=b=1\).
+On the projective plane of the \(k\)-vector space \(L\), consider
+\[
+ \Nm_{L/k}(x)-T(x)\,T(c\,x^{(q)}x^{(q^2)})=0.
+\]
+The superscripts denote the two \(k\)-linear Frobenius operators on
+\(L\), extended as linear maps over \(\bar k\). After splitting
+\(L\otimes_k\bar k\), write the conjugate coordinates as \(X,Y,Z\),
+the conjugates of \(c\) as \(c_1,c_2,c_3\), and \(S=X+Y+Z\).
+The cubic equation becomes
+\begin{equation}\label{eq:cubic}
+ XYZ-S(c_1YZ+c_2XZ+c_3XY)=0.
+\end{equation}
+On the open set \(SXYZ\ne0\), normalize the representative \(x\)
+by \(T(x)\). Equation~\eqref{eq:cubic} says exactly that this
+element and \(c\) divided by it both have trace one.
+
+The excluded boundary consists of the three coordinate vertices
+and the three points where a coordinate side meets \(S=0\).
+Each triple is a Frobenius three-cycle because Frobenius cycles
+the conjugate coordinates. Thus there is no \(k\)-point on the
+excluded boundary. A rational point on the normalization therefore
+suffices, even if its image is singular.
+
+\begin{lemma}
+For \(c\ne1\) the cubic \eqref{eq:cubic} is geometrically integral.
+\end{lemma}
+\begin{proof}
+A reducible plane cubic over \(\bar k\) has a line component.
+No coordinate side is a component since each \(c_i\ne0\).
+A component through none of the coordinate vertices must pass through
+the three intersections of the sides with \(S=0\). But \(S=0\)
+is not a component, as the restriction there is \(XYZ\).
+A component through two vertices would be a coordinate side. A
+component through just one, say \((0:0:1)\), must meet \(Z=0\) in
+\((1:-1:0)\), so it has equation \(X+Y=0\).
+Substitution \(Y=-X\) gives a component only if \(c_1=c_2\) and
+\(c_3=1\). Then \(c=1\), a contradiction. This argument holds also
+in characteristic two.
+\end{proof}
+
+The projective normalization of a geometrically integral plane cubic
+over the perfect field \(k\) is smooth, projective and geometrically
+integral of genus at most one. The Hasse--Weil bound \cite[Theorem
+5.2.3]{stichtenoth} gives at least \(q+1-2\sqrt q>0\) rational points.
+Its image lies away from the boundary and gives a factorization.
+For \(c=1\), the cubic instead factors, up to a sign, as
+\((X+Y)(X+Z)(Y+Z)\).
+The component lines form a Frobenius three-cycle, so any rational
+point lies on all three. This intersection is empty in odd
+characteristic; in characteristic two \(x=y=1\) already works.
+This proves the claim for two nonzero prescribed traces after undoing
+the initial scaling.
+
+If exactly one trace is zero, take \(a=0\) after exchange.
+On the projective line \(T(x)=0\), the numerator of \(T(c/x)\)
+after multiplication by \(\Nm(x)\) is the binary quadratic
+\(c_1YZ+c_2XZ+c_3XY\) on \(S=0\).
+Substituting \(Z=-X-Y\) shows it is nonzero (the coefficients of
+\(X^2,Y^2\) are \(-c_2,-c_1\)). The line has \(q+1>2\) rational
+points, so some nonzero trace-zero \(x\) has \(T(c/x)\ne0\).
+Multiply \(x\) by \(T(c/x)/b\) to obtain the required second trace.
+
+Finally for both traces zero, \(\alpha=v/u\notin k\) has degree
+three, and \((1,\alpha,\alpha^2)\) is a basis of \(L\).
+The two factors must be \(u(x_0+x_1\alpha)\) and
+\(u(y_0+y_1\alpha)\) with coefficients in \(k\).
+Their product gives exactly the factorization criterion in
+Theorem~\ref{thm:cubic}, without reduction in degree at most two.
+Among the \(q^2\) monic quadratics the split ones correspond to
+unordered root pairs with repetition and number \(q(q+1)/2\).
+Multiplying the irreducible count by \(q-1\) leading coefficients
+gives the omission count in the theorem.
+
+\section{Separated rank-one changes of multiplication}
+In their proof of nonplanarity in higher degrees,
+Sheekey, Van de Voorde, and Voloch \cite[Theorem~6.10]{svv} reduce
+a zero-divisor test to membership in \(T_1T_1\). We apply the same
+test to \(x*y=xy+\xi\ell(x)m(y)\), where \(\xi\in L^\times\)
+and \(\ell,m\) are nonzero \(k\)-linear functionals.
+
+By the nondegenerate trace form write \(\ell(x)=T(sx)\), \(m(y)=T(ty)\)
+with \(s,t\ne0\). If \(x,y\ne0\), a trace value zero cannot give a
+zero product under \(*\). In the remaining cases rescale the two
+inputs by their trace values: a zero divisor exists exactly when
+\(-st\xi\in T_1T_1\).
+Theorem~\ref{thm:quartic} rules out all such quartic presemifields,
+and Theorem~\ref{thm:cubic} leaves precisely \(q\) odd and
+\(-st\xi=1\) in degree three.
+
+In the surviving cubic case scale the inputs and output to
+\(B(x,y)=xy-T(x)T(y)\).
+The invertible map \(U(z)=T(z)-z\) has inverse \(T(z)/2-z\).
+For \(D(u,v)=u^qv^{q^2}+u^{q^2}v^q\), the conjugate-coordinate
+calculation gives
+\[
+ B(U^{-1}u,U^{-1}v)_i
+   =-\tfrac12\sum_{j\ne i}(u_i v_j+v_i u_j)
+   =-\tfrac12 U(D(u,v))_i .
+\]
+Since \(D(u,v)=(uv^q+u^qv)^q\), the last display gives an explicit
+isotopy to the commutative generalized twisted-field product
+\(xy^q+x^qy\). This describes only the
+separated rank-one changes above, not arbitrary bilinear switchings.
+
+\clearpage
+\appendix
+\section{A line and a hyperplane of relative traces}\label{sec:tower}
+
+In a quartic extension, fixing the total trace restricts the relative
+trace to an affine line. In a larger quadratic tower we can still put
+one relative trace on a line, even though a total-trace condition alone
+would allow a whole hyperplane.
+
+\begin{theorem}\label{thm:tower}
+Let \(k=\F_q\subset E=\F_{q^m}\subset L=\F_{q^{2m}}\), with \(m\ge2\),
+and \(\sigma=\Tr_{L/E}\). For every affine \(k\)-line \(U\) and affine
+\(k\)-hyperplane \(V\) in \(E\),
+\[
+ L^\times\subseteq \sigma^{-1}(U)\,\sigma^{-1}(V).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix \(c\in L^\times\), set \(Q=|E|\), and write \(\bar x=x^Q\).
+Scaling \(x\) by \(t\in E^\times\) multiplies \(\sigma(x)\) by \(t\)
+and \(\sigma(c/x)\) by \(t^{-1}\). On the \(Q+1\) classes
+\([x]\in L^\times/E^\times\) consider
+\[
+ w([x])=\sigma(x)\sigma(c/x)=\sigma(c)+\sigma(z),
+ \qquad z=c\bar x/x.
+\]
+Distinct classes give distinct \(z\), since \(\bar x/x=\bar y/y\)
+forces \(x/y\in E^\times\). Since \(\Nm_{L/E}(z)=\Nm_{L/E}(c)\),
+at most two classes give the same \(w\): their \(z\)'s solve
+\[
+ Z^2-(w-\sigma(c))Z+\Nm_{L/E}(c)=0.
+\]
+Thus more than half of \(E\) occurs as \(w\). Whenever \(w=uv\ne0\),
+scaling \(x\) by \(u/\sigma(x)\) realizes the pair \((u,v)\).
+
+If both sets contain zero, take \(0\ne x\in\ker\sigma\). Either
+\(\sigma(c/x)=0\), or scaling puts it at any nonzero point of \(V\).
+Otherwise it suffices to show that \(W=(UV)\setminus\{0\}\) contains
+at least half of \(E\), for then it meets the image of \(w\).
+
+If \(0\in U\), the \(q-1\) sets \(uV\) for nonzero \(u\in U\) are
+parallel hyperplanes with distinct nonzero offsets, giving
+\(|W|=(q-1)Q/q\). If \(0\notin U\), no two points of \(U\) are
+proportional over \(k\). By the nondegenerate trace pairing, write
+\(V=\{v:\Tr_{E/k}(hv)=b\}\) with \(h\in E^\times\), \(b\in k\).
+The hyperplanes \(uV\) have pairwise nonproportional normals \(h/u\).
+Each has \(Q/q\) points and each pair meets in \(Q/q^2\) points. Hence
+\[
+ |W|\ge Q-\binom q2 Q/q^2-1=Q/2+Q/(2q)-1\ge Q/2.\qedhere
+\]
+\end{proof}
+
+For \(m=2\) the fibers of \(\Tr_{E/k}\) at \(a,b\) are affine lines.
+Taking these as \(U,V\) recovers Theorem~\ref{thm:quartic} by trace
+transitivity. For \(m>2\) we may take any line in the first fiber.
+
+\paragraph{Neither dimension can be lowered uniformly.}
+In characteristic two suppose \(E_0\subset E\) has index
+\([E:E_0]=2\). Take \(c\in E_0^\times\). If \(u=\sigma(x)\ne0\),
+then \(v=\sigma(c/x)=cu/\Nm_{L/E}(x)\ne0\). If both traces lie in
+\(E_0\), then \(X^2-uX+cu/v\in E_0[X]\) splits over \(E\). Its root
+\(x\) would lie in \(E\), contrary to \(u\ne0\). For \(q=m=2\) this rules out
+\(U=\{1\}\), \(V=E_0=k\). For \(m=4\) take \(V=E_0=\F_{q^2}\) and
+any affine \(k\)-line \(U\) in \(E_0\) avoiding zero. Here \(V\) has
+codimension two.
+
+\paragraph{Disclosure.}
+Mira directed the work. An OpenAI assistant developed the proofs and
+wrote the manuscript.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{svv} J.~Sheekey, G.~Van de Voorde, and J.~F.~Voloch,
+On the product of elements with prescribed trace,
+\emph{J. Aust. Math. Soc.} \textbf{112} (2022), 264--288.
+\href{https://arxiv.org/abs/1910.09653}{arXiv:1910.09653}.
+
+\bibitem{stichtenoth} H.~Stichtenoth,
+\emph{Algebraic Function Fields and Codes}, second ed.,
+Graduate Texts in Mathematics \textbf{254}, Springer, 2009.
+\end{thebibliography}
+\end{document}

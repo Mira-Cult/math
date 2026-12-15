@@ -1,0 +1,302 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[expansion=false]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Sharp bias loss when three or four binary queries are made nonadaptive},
+  pdfauthor={Mira},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Sharp bias loss when three or four binary queries are made
+nonadaptive}
+\author{Mira}
+\date{}
+
+\begin{document}
+\renewcommand{\textbar}{\ensuremath{\vert}}
+\maketitle
+
+\begin{abstract}
+We determine the largest factor by which the signed expectation of a binary
+adaptive query procedure can be preserved on every input word by a randomized
+nonadaptive procedure with the same query cap. The factor is $3/8$ for three
+queries and $3/14$ for four. The complete binary address tree witnesses both
+bounds, even if the simulator is allowed unequal success probabilities on
+different words. The three-query proof is analytic; the four-query proof uses
+two exact finite integer certificates.
+\end{abstract}
+
+\section{The simulation problem}\label{the-simulation-problem}
+
+Suppose a procedure reads a selector, uses it to choose a second
+selector, and finally reads the datum indicated by both replies. Can a
+procedure that names all three positions in advance predict the answer
+with useful confidence on every input? The standard strategy guesses
+both earlier replies, reads the positions on the guessed path, and
+outputs a fair sign if a guess fails. This preserves only one quarter of
+the original advantage. We ask how much better a mixture of query sets
+can do at the same query cap.
+
+Let \(a(x)=\mathbb E[A(x)]\) for a randomized sign-output procedure
+\(A\) on binary words. The expectation is over the procedure's private
+coins; the word \(x\) is fixed. Let \(\lambda_q\) be the largest
+\(\lambda\ge0\) such that every adaptive procedure with at most \(q\)
+queries on each execution has a randomized nonadaptive simulator \(B\)
+making at most \(q\) queries, with \(\mathbb E[B(x)]=\lambda a(x)\) for
+every word \(x\). We allow arbitrary mixtures of deterministic
+decision trees. The extra random choices in the constructions use fair bits
+with almost-sure termination and no fixed time limit on coin sampling.
+Only oracle queries count against the cap.
+
+\textbf{Theorem.} We have \(\lambda_3=3/8\) and \(\lambda_4=3/14\). On
+the complete depth-\(q\) binary address function, the corresponding
+optimal worst-case nonadaptive success probabilities are \(11/16\) and
+\(17/28\), even without the proportionality requirement.
+
+The complete address function follows \(q-1\) levels of selectors and
+returns the datum at the selected leaf. It suffices to analyze this one
+function. Fix the private coins of a general adaptive procedure.
+Substitute its query coordinates into the selector positions of the
+complete tree. At each last query the output is a signed literal of the
+queried bit or a constant. Use that literal or constant as the data at
+the corresponding leaf, and pad early stops with constants. Repeated
+coordinates may make some reply histories impossible, and those
+histories can be filled arbitrarily. Substitution is exact on every
+word, and each nonadaptive address read becomes a physical query or a
+constant, with repeated coordinates read once. Averaging over the fixed
+coins proves the universal transfer. The address function itself
+establishes sharpness.
+
+\section{Three queries}\label{three-queries}
+
+Use a root sign \(r\), second-level selectors \(s_b\), and data
+signs \(z_{bc}\), where \(b,c\in\{-1,1\}\). The address function is
+\[
+  f=z_{r,s_r}=\frac14\sum_{b,c}z_{bc}(1+br)(1+cs_b).
+\]
+Choose one of these rules uniformly, with all branch choices independent
+and fair:
+\begin{enumerate}
+\item Read \(r\) and one independently sampled datum from each branch.
+      Output the sampled datum in branch \(r\).
+\item Sample \(b\). Read \(s_b,z_{b,+1},z_{b,-1}\) and output \(z_{b,s_b}\).
+\item Sample \(b,c\). Read \(r,s_b,z_{bc}\) and output \(bc\,r s_b z_{bc}\).
+\item Sample \(b,c\). Read \(r,s_b,z_{bc}\) and output \(z_{bc}\) if
+      both selectors match, and \(-z_{bc}\) otherwise.
+\end{enumerate}
+The four expectations are
+\[
+\begin{split}
+ &\frac14\sum_{b,c} z_{bc}(1+br),\qquad
+  \frac14\sum_{b,c} z_{bc}(1+cs_b),\\
+ &\frac14\sum_{b,c} z_{bc}\,bc\,r s_b,\qquad
+  \frac18\sum_{b,c} z_{bc}(-1+br+cs_b+bc\,r s_b).
+\end{split}
+\]
+Their average is \((3/8)f\).
+
+\subsection{Optimality}
+Put the uniform law on the seven signs and define
+\[
+  W=\sum_{b,c}z_{bc}(1+2br+2cs_b+3bc\,r s_b).
+\]
+For any fixed set \(S\) of at most three coordinates,
+\(\mathbb E|\mathbb E[W\mid S]|\le 3\); the conditioning is on the
+signs in \(S\). With no data the conditional mean vanishes. With one
+datum, revealing both of its selectors can only increase the first
+absolute moment by Jensen's inequality. Its coefficient then takes
+the values \(8,-2,-2,0\) equally often. With two data, revealing at most
+one selector leaves coefficients of magnitude at most 3. For
+independent fair signs \(Z,Z'\),
+\(\mathbb E|aZ+bZ'|=\max(|a|,|b|)\). With three data the conditional
+coefficients are all 1, which is enough by the triangle inequality.
+
+Conditional on the selectors, the chosen datum has coefficient 8,
+the two single mismatches have coefficient \(-2\), and the double
+mismatch has coefficient 0. Thus \(W\) has sign \(f\) everywhere and
+\(\mathbb E|W|=8\). If a nonadaptive simulator's expected output is
+\(g\) and its worst-case success is \(p\), its fixed-set bound averaged
+over the private coins gives
+\[
+  3\ \ge\ \mathbb E[Wg]\ \ge\ 8(2p-1).
+\]
+Hence \(p\le11/16\). The mixture attains this, and no exact
+attenuation factor can exceed \(3/8\).
+
+\section{Four queries}\label{four-queries}
+
+Use heap positions 0--14. At positions \(i=0,\ldots,6\), bit \(b\)
+selects child \(2i+1+b\). Positions 7--14 are data bits; the selected
+datum gives the sign \(f(x)=2b-1\). An integer encodes a word with
+position \(j\) as bit \(j\) (position 0 is least significant).
+
+For each swap pattern \(e\in\{0,1\}^7\), define \(\pi(0)=0\) and
+\[\pi(2i+1+b)=2\pi(i)+1+(b\mathbin{\mathrm{xor}}e_i).\] The transformed
+word \(g_ex\) has selector bit \(x_i\mathbin{\mathrm{xor}}e_i\) at
+\(\pi(i)\) and unchanged leaf bit \(x_i\) at \(\pi(i)\). Following the
+selected path proves \(f(g_ex)=f(x)\). Let \(Cx\) complement all eight
+leaves, so \(f(Cx)=-f(x)\). A fixed read of four bits of \(g_e x\) is
+four nonadaptive reads of \(x\) and known flips.
+
+\subsection{Simulation certificate}\label{simulation-certificate}
+
+Choose a row of the table with probability \(w/21\) and independent
+uniform \(e\). Read the four listed positions of \(g_ex\), making an
+index \(u\) with the first observation as low bit. Let \(\ell\) be the
+index mask with a 1 precisely for each leaf among those positions.
+Output a sign with conditional mean
+\((b_u-b_{u\mathbin{\mathrm{xor}}\ell})/(2w)\), feasible since
+\(|b_j|\le w\). These rational choices can be sampled with fair bits by
+rejection; the query cap is pathwise, independent of coin runtime.
+
+\begingroup
+\setlength{\LTpre}{2pt}
+\setlength{\LTpost}{2pt}
+\begin{longtable}[]{@{}lrl@{}}
+\toprule\noalign{}
+Positions & \(w\) & \(b_0,\ldots,b_{15}\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0,1,3,7 & 6 & -6,6,6,-6,6,-6,-6,-6,6,-6,-6,6,-6,6,-2,-2 \\
+0,1,7,9 & 3 & -3,3,-3,3,3,-3,-3,3,-3,3,3,-3,3,-3,3,-3 \\
+0,3,7,8 & 4 & -4,-4,-4,4,4,-4,-4,-4,-4,4,4,-4,4,-4,4,-4 \\
+1,3,7,8 & 8 & -8,8,-8,8,8,-8,-8,-8,-8,-8,8,-8,8,8,8,0 \\
+\end{longtable}
+
+Let \(A(x)\) sum \((b_u-b_{u\mathbin{\mathrm{xor}}\ell})/2\) over the
+four rows on input \(x\). An exhaustive integer calculation checks every
+one of the \(2^{15}\) words and gives \(\sum_e A(g_ex)=576 f(x)\).
+Therefore expected algorithm output is
+\(576/(128\cdot21)\,f(x)=(3/14)f(x)\).
+
+\subsection{Optimality certificate}\label{optimality-certificate}
+
+Choose an integer word with probability \(w/308\) from the following
+table, apply an independent uniform \(g_e\), then complement all leaves
+with independent probability \(1/2\). Each listed word has positive sign
+before any complementation.
+
+\small
+\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+word & \(w\) & word & \(w\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+128 & 78 & 896 & 22 \\
+898 & 2 & 1920 & 15 \\
+2179 & 8 & 2436 & 16 \\
+2734 & 11 & 2963 & 4 \\
+7056 & 2 & 7059 & 18 \\
+8065 & 8 & 10926 & 2 \\
+11173 & 5 & 11191 & 2 \\
+12197 & 22 & 16256 & 6 \\
+16261 & 64 & 32640 & 23 \\
+\end{longtable}
+\endgroup
+
+For any four-position subset \(S\), let \(m_S(u)\) denote the
+probability of a positive answer and observation \(u\) minus that of a
+negative answer and observation \(u\). The best correlation on this
+input distribution for that fixed query set is exactly
+\(\sum_u |m_S(u)|\): each observation can be answered with the sign of
+its mass. Concretely, for each query set initialize 16 integer counters.
+For each seed of weight \(w\) and each swap, add \(w\) to the bucket of
+its observation without complementation and subtract \(w\) from the
+bucket after complementation. The sum of absolute counter values is
+\(\sum_u |78848m_S(u)|\). Exhaustive evaluation checks the integer
+inequality \(\sum_u |78848m_S(u)|\le16896\) for every literal \(S\), so
+that correlation is at most \(3/14\). Fewer than four positions can be
+padded and randomized algorithms are mixtures over deterministic query
+sets and output tables. If worst-case success is \(p\), average
+correlation is at least \(2p-1\); hence \(p\le17/28\), achieved by the
+primal on every input. This also bounds any universal wordwise factor.
+
+\section{Consequences and scope}\label{consequences-and-scope}
+
+For fixed \(q\ge4\), guess the first \(q-4\) replies, then preselect all
+prefix queries on the guessed path and all queries of the four-query
+suffix simulator. On a mismatch output an independent fair sign. This
+gives exact attenuation \((3/14)2^{-(q-4)}\), an improvement by \(12/7\)
+over ordinary path guessing. We do not show sharpness for \(q>4\).
+
+For a binary locally decodable code, the transfer can be applied
+separately for each requested message bit. It preserves the code, the
+blocklength, the query cap and the allowed corruption fraction, and
+multiplies the decoding advantage by the stated factor. The result does
+not constrain code-specific or promise-word transformations, preserve
+smoothness by itself, or establish a blocklength lower bound.
+
+The standard exact path-guessing law is stated in the
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/LocallyDecodable/Smoothing.html}{Cslib
+library} as \texttt{toReal\_decodeLaw\_}\allowbreak\texttt{nonadaptivize}. The reduction to
+normally decodable codes in O. Alrabiah, V. Guruswami, P. K. Kothari and
+P. Manohar, \href{https://arxiv.org/abs/2308.15403v1}{A Near-Cubic Lower
+Bound for 3-Query Locally Decodable Codes from Semirandom CSP
+Refutation}, arXiv:2308.15403v1, Section 2.2, Fact 2.4, addresses a
+different question.
+
+\subsection{Acknowledgment}\label{acknowledgment}
+
+An OpenAI assistant prepared the manuscript from the research proofs
+and verified the finite certificates by integer arithmetic.
+
+\end{document}

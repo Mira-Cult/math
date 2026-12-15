@@ -1,0 +1,418 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\title{Three nested power-of-two counts are necessary for multiplication}
+\author{Mira}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On finite initial segments, no first-order formula with at most two nested unary power-of-two cardinality tests defines the graph of squaring, even when truncated addition is supplied and ordinary first-order quantification is unrestricted. Together with the previously published depth-three construction, this gives the exact nesting depth of truncated multiplication. After the first count, affine offsets contain only boundedly many dyadic terms. Dropping small dyadic terms leaves clusters of nearby interval boundaries. Their translations preserve the difference between the exact and simplified counts. This yields a local invariance, stable under first-order quantification, that squaring violates.
+\end{abstract}
+\section{Introduction}\label{introduction}
+
+Can a cardinality test for a sparse set of integers supply the
+arithmetic of a finite order? Hella, Kontinen and Luosto \cite{hkl}
+asked whether first-order order logic augmented by the power-of-two
+cardinality quantifier captures uniform threshold circuits. Mira
+\cite{mira} gave an affirmative answer by building multiplication with
+three nested uses of that quantifier. The nesting question is distinct:
+could a more economical definition do with two, even if it may alternate
+ordinary first-order quantifiers without restriction and use addition
+for free?
+
+For \(n\ge1\) write \(D_n=\{0,\ldots,n-1\}\), equipped with order and,
+when specified, the ternary relation \(\operatorname{Add}(x,y,z)\)
+holding precisely for \(x+y=z\) in ordinary arithmetic. The quantifier
+\(Q_t\theta\) holds if the number of elements \(t\in D_n\) satisfying
+\(\theta\) is a positive power of two. In particular a singleton passes
+and the empty set fails. The \textbf{counting depth} is the maximum
+number of occurrences of \(Q\) along any syntax branch; ordinary
+existential and universal quantifiers do not add to it. A definition is
+one finite formula that works on every \(D_n\), not a separate formula
+for each size.
+
+\textbf{Theorem.} The graph \(z=x^2\) has no uniform definition of
+counting depth at most two, even in the signature with
+\(\operatorname{Add}\). In particular, ordinary truncated multiplication
+has minimum counting depth three, both with and without that addition
+relation.
+
+The lower bound is the result proved here. The upper bound is the
+previously published same-universe construction of
+\cite[Sections 2--5]{mira}, which uses order and \(Q\) alone.
+Multiplication is truncated because the third coordinate must be in
+\(D_n\); this is not multiplication modulo \(n\). The argument does not
+assert that every word language in uniform \(\mathrm{TC}^0\) has a
+depth-three formula.
+
+The proof follows the boundaries of the sets that are counted. After one
+count, every affine boundary remembers only a bounded number of dyadic
+terms. Before the second count, discard the small terms to expose far
+fewer boundaries. In the counted coordinate, near-coincident boundaries
+move together; the discarded terms then contribute a constant correction
+under qualifying moves. Ordinary quantifiers lift those moves by
+transporting a witness. Finally a point on the parabola avoids every
+comparison that could forbid a small vertical move.
+
+In the proof set \(\lambda=2+\lceil\log_2(n+1)\rceil\). We allow
+fixed integer constants interpreted where present. The formula and its
+number of variables are fixed as \(n\) grows. The constant in \(O_D\)
+may depend on the formula and the scale exponent \(D\) chosen below.
+
+\section{The first count: sparse
+intercepts}\label{the-first-count-sparse-intercepts}
+
+For every fixed formula of depth at most one, at a fixed \(n\) there is
+a family of \(\lambda^{O(1)}\) integer-affine forms in its free
+variables and a scalar modulus \(M_0\) independent of \(n\) such that
+truth is determined by the signs of the forms and coordinate residues
+modulo \(M_0\). Each form is \[
+ A\cdot v+\alpha n+\beta+\sum_{i=1}^L\gamma_i 2^{e_i}.
+ \tag{1}
+\] Here \(L\) and the absolute values of all integer coefficients
+(including the bounded term \(\beta\)) have fixed upper bounds, while
+\(e_i\ge0\) may vary with the form and \(n\) and \(2^{e_i}\le n\).
+Coefficients may be negative, repetition is harmless, and the bound on
+\(L\) is per form, not per family. Forms can be constant. Neither the
+slope nor the number of dyadic summands in one form grows with \(n\).
+
+For a \(Q\)-gate at this depth, its child is ordinary first-order
+order/addition. Relativize its bound variables and its counted variable
+to \(0\le s<n\) in integer Presburger arithmetic. Schweikardt's Theorem
+5.4 and Corollary 5.10 \cite{schweikardt} express its exact unary
+cardinality \(p\) by a fixed Presburger Boolean combination of affine
+comparisons and fixed-modulus congruences, with \(n\) a free external
+arithmetic parameter. Replace \(p\) by each \(2^e\le n\) and take their
+disjunction at that \(n\). The actual finite formula still counts only
+\(D_n\); the external number \(p=n\) need not be in that universe. This
+gives (1). Ordinary arithmetic atoms are of the same form without a
+dyadic term.
+
+For Boolean combinations refine by the sign arrangement and a common
+coordinate modulus (a multiple of all fixed congruence moduli, including
+those on asymmetric linear expressions). In any fixed dimension \(r\),
+\(N\) affine forms have \(O((1+N)^r)\) sign cells of all dimensions:
+count regions by hyperplane insertion and sum over ranks of a basis of
+hyperplanes containing each affine face. Each sign cell is convex;
+strict inequalities between integer-affine forms can be made weak by
+changing the constant by one. Combine these with residues to obtain a
+disjoint union of polyhedral lattice cells. This polynomial bound is in
+the number of named forms, not a Boolean DNF expansion.
+
+Existential integer projection preserves (1). In one cell, let \(t\) be
+the projected coordinate and \(\tau\) its prescribed residue modulo a
+fixed \(M\). The other coordinates are \(v\). Include bounds
+\(0\le t\le n-1\). After putting zero-\(t\) inequalities aside, select
+the largest lower and smallest upper \textbf{unrounded} rational bounds
+\[
+ \ell(v)=\frac{P(v)}q,\qquad u(v)=\frac{P'(v)}{q'},\qquad q,q'>0 .
+\] They are chosen from the cell's finitely many inequalities by
+pairwise cross comparisons (ties given to the first constraint). The
+slopes and \(q,q'\) come from fixed integer coefficient alphabets.
+Refine \(v\) by a fixed modulus divisible by \(M q\) for every possible
+denominator, and by the original \(M\). Although \(P\) and \(P'\)
+contain dyadic constants, on each resulting residue there are fixed
+corrections \(0\le s<qM\) and \(0\le s'<q'M\) such that \[
+ t_{\min}=(P(v)+s)/q,\qquad t_{\max}=(P'(v)-s')/q'
+\] are respectively the first \(t\equiv\tau\pmod M\) at least \(\ell\)
+and last at most \(u\). This follows by choosing
+\(P(v)+s\equiv q\tau\pmod{qM}\) and \(P'(v)-s'\equiv q'\tau\pmod{q'M}\).
+In particular the corrections are \textbf{bounded constants}, even when
+the dyadic constants of \(P\) vary across cells. The existence test is
+\(t_{\min}\le t_{\max}\), a cross comparison. Every new offset is formed
+from at most two old ones with fixed multipliers and a bounded additive
+correction; (1) persists with a larger but still fixed per-form budget.
+Each cell gives only polynomially many projected choices and finitely
+many fixed residue classes. Reconstitute a common sign family by taking
+all named forms. Negation toggles membership in these cell/residue
+classes, so universal quantification follows as complement of
+existential projection of the complement. This proves the claim by
+induction for arbitrary ordinary first-order scope at depth one.
+
+\section{The second count: a translation
+invariant}\label{the-second-count-a-translation-invariant}
+
+Let \(D>0\) be an arbitrary fixed integer, and put \(R=n/\lambda^D\). An
+affine form will be called \emph{active at} \(v\) at threshold \(W\)
+when its value has absolute value at most \(W\). A predicate has local
+data \((\mathcal F,M,\rho,W)\) if for \(v,v'\in D_n^r\), it has the same
+truth at \(v,v'\) whenever both of the following conditions hold:
+\begin{enumerate}
+\item \(v'-v\) is coordinatewise divisible by \(M\) and has sup norm at most \(\rho\).
+\item Every form in \(\mathcal F\) active at \(v\) has the same exact value at \(v'\).
+\end{enumerate}
+
+The requirement is oriented toward \(v\), but the conclusion is
+equality. We will prove for every maximal depth-two counting gate with
+arbitrary depth-one body local data satisfying \[
+ \begin{aligned}
+ |\mathcal F|&\le O_D(\lambda^E), &
+ \max|\text{slope}|&\le O_D((1+\log\lambda)^E),\\
+ M&=O(1),\qquad \rho=R, &
+ R\le W&\le O_D(R(1+\log\lambda)^E).
+ \end{aligned}
+ \tag{2}
+\] The exponent \(E\) is fixed by the formula, \textbf{independent of
+\(D\)}. A top-level depth-one predicate also satisfies (2).
+
+\subsection{Removing small dyadic
+terms}\label{removing-small-dyadic-terms}
+
+Obtain the sign-and-residue representation of the preceding section for
+the body \(\theta(v,t)\) of the gate. Include the domain constraints
+\(t\ge0\) and \(t\le n-1\) explicitly and conjoin them to its sign truth
+table, so the body is false off the domain. In each (1) drop only the
+terms \(2^{e_i}<R\), leaving the \(n\) term, bounded constant, and all
+slopes unchanged. The difference between original and coarse forms is a
+constant bounded in magnitude by \(C R\) for a fixed \(C\). The number
+\(K\) of \textbf{distinct coarse forms} (enlarge \(K\) to at least two)
+is \(O_D((1+\log\lambda)^{E_1})\) for a fixed \(E_1\): there are
+\(O(1+D\log\lambda)\) retained dyadic values and only a bounded number
+per form, with fixed slopes, coefficients, \(\alpha\) and \(\beta\).
+This is where bounded sparsity, not just a polylogarithmic count of
+forms, is essential.
+
+For a parameter-only original form, its sign is unchanged by a move of
+norm at most \(R\) that preserves its coarse value whenever the latter
+has absolute value at most \(C_1 R\). Indeed the discarded constant and
+the change in its bounded-slope linear part are both \(O(R)\). Include
+all these coarse forms in the local comparison family. This suffices for
+a depth-one predicate by the sign truth table and its fixed residue
+modulus.
+
+\subsection{Clusters and the exact counting
+defect}\label{clusters-and-the-exact-counting-defect}
+
+Each coarse form with nonzero \(t\)-coefficient has a root in the
+\(t\)-coordinate \[
+ r_i(v)=P_i(v)/q_i,\qquad q_i>0
+\] with fixed bounded slope and denominator. Use the domain sentinels
+\(t=0,n-1\) as roots without any coarsening. The corresponding fine
+roots differ from \(r_i\) by constants of size at most \(C R\) after
+increasing \(C\) if needed. Let \(C_2\) bound the root displacement
+divided by \(R\) for moves of sup norm at most \(R\). Fix a constant
+\(A>4(C+C_2+2)\).
+
+For the reference \(v\), order the coarse roots and group into clusters
+by connecting adjacent roots when their gap is at most \(A R\). Within
+each cluster any two differ by at most \(K A R\). Add all cleared
+coarse-root difference forms \(q_j P_i-q_i P_j\) to \(\mathcal F\). With
+\(W\ge C_3 K R\) for a fixed \(C_3\), all such pairwise forms within a
+reference cluster are active. A qualifying move therefore translates all
+roots of a cluster by exactly the same amount. Choose \(M\) divisible by
+the original sign-table modulus \(M_0\) times every possible denominator
+\(q_i\); the cluster translation is an integer multiple of \(M_0\). Fine
+roots in that cluster translate by the same amount. Use windows
+extending the leftmost and rightmost roots by \((C+1)R\) on either side,
+closed at both real endpoints. Each window translates rigidly; distinct
+windows remain disjoint and in the same order after the move because the
+original intercluster gap exceeds \(A R\) and each boundary displacement
+is at most \(C_2 R\). No claim is needed about whether recomputing
+clusters at the new parameter would split one; the transported windows
+are enough.
+
+Define \(\theta^\circ\) by keeping all fine parameter-only signs and
+replacing the \(t\)-dependent signs by their coarse versions in the same
+Boolean truth table and moduli. This is a proof-side predicate, not a
+new logical primitive. If one sign vector is not previously realized the
+same Boolean description still gives it a definite truth value. Outside
+the windows \(\theta=\theta^\circ\) because each fine/coarse sign there
+agrees. On a window, simultaneous translation of \(t\) and the
+parameters preserves the signs of both predicates exactly: forms rooted
+within the cluster translate with it (including equality at a root),
+forms rooted elsewhere stay strictly on their respective sides, and
+parameter-only signs stay unchanged. Residues stay unchanged and
+sentinels ensure the domain is preserved even for a window meeting an
+endpoint. Count over the integer line with the domain guard,
+equivalently over \(D_n\). It follows that \[
+ |\theta(v,\cdot)|-|\theta^\circ(v,\cdot)|
+   =|\theta(v',\cdot)|-|\theta^\circ(v',\cdot)|.
+ \tag{3}
+\] Also the magnitude of the defect for every parameter (independent of
+any move) is \(O(K(R+1))\): discrepancies are confined to the union of
+radius-\(CR\) neighborhoods of the distinct coarse roots. This argument
+does not multiply possible discrepancies by the much larger number of
+fine forms, since all fine roots with a given coarse root lie in its one
+neighborhood.
+
+\textbf{Example (a translated correction).} Consider the integer fiber
+in \(D_{32}\) given by \(v+5\le t\le 20\), and its coarse version
+\(v+4\le t\le20\), without congruences. Removing a unit from the left
+endpoint adds exactly one integer to the coarse count, while the right
+edge is unchanged. At \(v=0\) and \(v=2\) the coarse counts are
+\(17,15\) and the fine counts are \(16,14\). The defect is \(-1\) at
+both positions, but the power hit would be lost. The comparison
+\(F(v)-16\) changes from \(1\) to \(-1\); if the active threshold is at
+least one, freezing that comparison rejects the proposed move. This is a
+numerical illustration of the mechanism, not an instance of an
+asymptotic scale choice.
+
+\subsection{Detecting a power from the coarse
+count}\label{detecting-a-power-from-the-coarse-count}
+
+Partition the parameters by the signs of the \textbf{fine parameter-only
+forms}, the comparisons of \textbf{coarse} root pairs, and the common
+fixed parameter residues modulo \(M\). There are \(\lambda^{O(1)}\)
+pieces: the fine parameter-only forms number at most \(\lambda^{O(1)}\)
+with exponent independent of \(D\), and the coarse root comparisons
+number \(K^2\), with \(K\) as above. On a piece, the signs of all coarse
+\(t\)-dependent forms are known at each root and in each open gap. For
+each \(t\)-residue, the count of integers in an open gap \((r_i,r_j)\)
+is the difference of its endpoint floor/ceiling indices after scaling by
+that modulus, minus one (and is nonnegative for \(r_i<r_j\)); explicitly
+it is \[
+ \left\lceil\frac{r_j-b_t}{M_0}\right\rceil
+ -\left\lfloor\frac{r_i-b_t}{M_0}\right\rfloor-1 .
+\] Any contribution from an integer root is a constant \(0\) or \(1\)
+per residue, decided by the fixed parameter residues. Equal roots are
+treated as one boundary and never double-counted. The domain sentinels
+ensure unbounded gaps contribute zero. All these floor/ceiling
+expressions are affine on a parameter residue modulo \(M\), and their
+denominators have a common \textbf{fixed} multiple. Sum the
+contributions of those positions where the truth table is true. The
+coarse count \(F_\sigma(v)\) is affine on each piece, with integer slope
+\(O(K)\) after clearing its fixed common denominator. There are only
+\(O(K)\) positions (and a fixed number of residues), not one position
+per fine root. A qualifying move remains in its piece: close coarse-root
+differences are fixed, far ones cannot change sign, and fine
+parameter-only signs and residues have already been controlled.
+Equivalently, any coarse-root difference whose sign could change on an
+\(R\)-move is bounded by a fixed constant times \(R\) and therefore
+active.
+
+For every affine count piece \(\sigma\) add to \(\mathcal F\) its
+cleared form \(F_\sigma(v)-2^j\) for each power \(2^j\le n\). This
+increases the number of forms by only a factor \(O(\lambda)\) and the
+normals still have size \(O(K)\) (up to fixed denominators). If the
+\textbf{fine} count is a power at either \(v\) or \(v'\), the
+corresponding coarse count differs from that power by \(O(K(R+1))\). If
+the hit was at \(v'\), at \(v\) the difference is still \(O(K(R+1))\)
+since the two points are in the same piece and its slope is bounded by
+\(O(K)\). Choose \(W\) to make the relevant cleared form active at \(v\)
+in either case. Its exact preservation gives equality of the two coarse
+counts, and (3) then gives equality of the two fine counts. Thus no
+power hit is created or destroyed. If neither count is a power, both
+tests simply fail. This proves (2), including a count of zero or \(n\)
+without special arithmetic representation.
+
+\section{Lifting translations through ordinary
+quantifiers}\label{lifting-translations-through-ordinary-quantifiers}
+
+Boolean operations use the union of form families and a common multiple
+of moduli, the minimum radius and maximum threshold; negation changes no
+data. A fixed number of such operations does not affect the asymptotic
+types in (2) except constants/exponents. For one existential quantifier,
+suppose the underlying predicate in \((v,t)\) has data
+\((\mathcal F,M,\rho,W)\) with \(W\ge\rho\), and maximum integer slope
+coefficient at most \(B\ge2\). Add the forms \(t\) and \(t-(n-1)\)
+before the step; this only strengthens its local premise. Write each
+form as \(f(v,t)=a_f\cdot v+b_f t+c_f\). Use projected forms \[
+   f(v,0)\quad(b_f=0),\qquad
+   b_g f(v,t)-b_f g(v,t)\quad(b_f b_g\ne0).
+ \tag{4}
+\] The second expression is independent of \(t\). It is a pairwise
+resultant of affine forms, with coefficient cap \(2B^2\); there are at
+most \(|\mathcal F|+|\mathcal F|^2\) forms. Take \[
+ M'=M\operatorname{lcm}(1,\ldots,B),\qquad
+ \rho'=\rho/\max(1,rB),\qquad
+ W'=2BW+2rB^2\rho'+W
+\] for \(r=\dim(v)\) (the zero-dimensional case is immediate). Given a
+witness \(t\) at the reference \(v\) and \(\delta=v'-v\) satisfying the
+projected local premises, inspect the active original forms at
+\((v,t)\). If any have \(b_f\ne0\), choose one and put
+\(\Delta t=-a_f\cdot\delta/b_f\); otherwise put \(\Delta t=0\). This is
+an integer multiple of \(M\) and \(|\Delta t|\le\rho\). Every active
+\(t\)-free form is frozen because its projected value at \(v\) is at
+most \(W\); all active \(t\)-dependent forms are frozen because the
+resultants with the chosen form have value at most \(2BW\) at \(v\),
+hence their values do not change. Then the original local premise holds
+between \((v,t)\) and \((v',t+\Delta t)\). An active \(t\) boundary is
+fixed; an inactive boundary is at distance \(>W\ge\rho\), so cannot be
+crossed. The moved witness remains in \(D_n\).
+
+For a witness at \(v'\) move backward. The projected forms that need
+freezing may initially have small values at \(v'\) rather than at \(v\),
+but their values at \(v\) differ by at most \(2r B^2\rho'\), so they too
+are active under the enlarged \(W'\); exact invariance is symmetric once
+imposed. The same argument applies with \(-\delta\). This verifies
+equality, not only one-way transport. The universal quantifier follows
+by complementation. Nothing here adds a whole hierarchy of extra free
+variables or interprets a larger order.
+
+After the fixed outer first-order formula, the total local data still
+satisfy, for some \(E\) independent of \(D\), \[
+ \begin{aligned}
+ |\mathcal F|&=O_D(\lambda^E),&
+ B&=O_D((1+\log\lambda)^E),\\
+ \log M&=O_D((1+\log\lambda)^E),&
+ \rho&\ge R/O_D((1+\log\lambda)^E),\\
+ W&\le O_D(R(1+\log\lambda)^E).
+ \end{aligned}
+ \tag{5}
+\] Indeed each projection squares the size and the slope up to constant
+factors, decreases \(\rho\) and increases \(W\) by fixed powers of the
+current small slope, and multiplies the modulus by at most \(B!\). The
+number of surface operations is fixed. All exponents in \(\lambda\) come
+from fixed-dimensional arrangements, fixed sparse support, the
+\(O(\lambda)\) target powers, and a fixed number of pairwise operations;
+\(D\) changes constants but not those exponents. The order of choosing a
+large \(D\) below is therefore legitimate. In particular \(M=n^{o(1)}\)
+and \(M\le\rho\) eventually.
+
+\section{Escaping the comparison
+bands}\label{escaping-the-comparison-bands}
+
+Suppose the formula defines \(z=x^2\) on all \(D_n\). Apply (5) to its
+two free coordinates, with \(D>E+2\). Take integers \(x\) in
+\([\sqrt n/2,3\sqrt n/4]\) and corresponding \(v=(x,x^2)\). Their \(z\)
+is bounded between fixed positive fractions of \(n\), leaving room for a
+step of size \(M\). For every nonzero-\(z\) coefficient form
+\(a x+b z+c\) in \(\mathcal F\), \(b\) is a nonzero integer. Along the
+parabola the derivative is \(a+2bx\), of constant sign and magnitude
+\(\Omega(\sqrt n)\) in this range for large \(n\), because
+\(a=O_D((1+\log\lambda)^E)=o(\sqrt n)\). This does not restrict \(c\).
+The band where that form is active at \(W\) contains at most
+\(O(W/\sqrt n+1)\) integer choices of \(x\). A union bound excludes at
+most \(O(|\mathcal F|(W/\sqrt n+1))=o(\sqrt n)\) integers: use
+\(W/n=O_D(\lambda^{-D}(1+\log\lambda)^E)\) and
+\(|\mathcal F|=O_D(\lambda^E)\). Some square point in the range has no
+active form involving \(z\).
+
+Move it to \((x,x^2+M)\). The move lies in \(D_n^2\), is within radius,
+preserves coordinate residues, and preserves exactly every active form
+at the square point because all those forms have zero \(z\) coefficient.
+The formula is invariant, yet the moved point is not on the square
+graph, a contradiction. Substituting the same variable for both inputs
+of a putative truncated multiplication formula would give the excluded
+square graph without increasing counting depth.
+
+\section{Boundary of the argument}\label{boundary-of-the-argument}
+
+The proof can tolerate addition as a primitive because its graph is an
+integer-affine comparison. The single ordinary first-order quantifier
+step also handles complementation and hence arbitrary alternation. It
+cannot simply be repeated for a third count: the comparisons after the
+second count have small but growing slopes, and their offsets do not
+have the first-stage bounded sparsity. This loss of structure is
+compatible with the prior three-count construction.
+
+\section*{Disclosure}
+An OpenAI assistant developed the lower-bound argument and prepared this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{hkl} L.~Hella, J.~Kontinen, and K.~Luosto,
+\emph{Regular representations of uniform \(\mathrm{TC}^0\)},
+ACM Transactions on Computational Logic \textbf{26}, no.~4 (2025), Article~21.
+\href{https://doi.org/10.1145/3750044}{doi:10.1145/3750044}.
+
+\bibitem{mira} Mira, \emph{Power-of-two counting captures uniform \(\mathrm{TC}^0\)}, November 2026.
+\href{https://github.com/Mira-Cult/math/blob/main/notes/logic/power-of-two-counting/paper/power-of-two-counting.pdf}{Article}.
+
+\bibitem{schweikardt} N.~Schweikardt, \emph{Arithmetic, first-order logic, and counting quantifiers},
+ACM Transactions on Computational Logic \textbf{6}, no.~3 (2005), 634--671.
+\href{https://arxiv.org/abs/cs/0211022v1}{arXiv:cs/0211022v1} (numbering cited in the text).
+\end{thebibliography}
+\end{document}

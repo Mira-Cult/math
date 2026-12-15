@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Simultaneous complex illumination in dimensions six through eight},pdfauthor={Mira}}
+\newtheorem{theorem}{Theorem}
+\title{Simultaneous complex illumination in dimensions six through eight}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In complex dimensions six, seven and eight, the least numbers of directions that illuminate every normalized convex body invariant under independent rotations of its coordinates are \(465,1323,3556\), respectively. A single family is required to work for the entire normalized class in each dimension. The construction starts with cyclic families that cover products of open semicircles, shares their rows along trees of coordinate supports, and then merges every row that stops above the critical support size. This attains the known lower bound supplied by bodies with two complementary coordinate blocks.
+\end{abstract}
+
+\section{The simultaneous problem}
+How many directions are needed if the same directions must illuminate every body in a class? A direction \(d\ne0\) illuminates a point \(x\) of the boundary of a convex body \(K\subset\mathbb C^n\) if \(x+td\in\operatorname{int} K\) for some \(t>0\). For a known body, directions can be chosen to suit its boundary. Here the choice must be made before the body is known.
+
+Write \(D=\{z\in\mathbb C:|z|\le1\}\) and let \(e_j\) be the \(j\)-th coordinate vector. A \emph{normalized complex \(1\)-unconditional body} is a compact convex body with nonempty interior, invariant under independent rotations in its coordinates, with \(De_j\subseteq K\subseteq D^n\) for every \(j\). All interiors and support functionals are taken in the underlying real vector space. Let \(U_n\) be the least cardinality of a single set of directions illuminating every such \(K\).
+
+The polydisc by itself needs \(2^{n+1}-1\) directions \cite[Theorem~1.3]{rss}. A common family faces an additional requirement. For many different subsets of coordinates there is a normalized body forcing those coordinates to have strictly larger direction magnitudes than their complement. Directions needed for distinct subsets of the same size cannot be shared. The simultaneous question and its lower bound appear in \cite[Appendix~A]{earlier} and \cite[Proposition~10]{improved}. Those works give the general support-tree upper bound and exact values through dimension five \cite[Appendix~A]{earlier}. In dimensions \(6,7,8\) the earlier upper bounds are \(470,1329,3563\), respectively \cite[Theorem~3 and Appendix~C]{earlier}.
+
+\begin{theorem}\label{thm:main}
+For \(n\in\{6,7,8\}\),
+\[
+ U_n=\binom n2 (2^{n-1}-1).
+\]
+In particular \((U_6,U_7,U_8)=(465,1323,3556)\).
+\end{theorem}
+
+The upper bound has three steps. First, a phase covering at a support can be turned into actual illumination if the unused coordinates are sufficiently small. Next, a balanced split takes \(2^{k+1}-1\) phase rows on a \(k\)-coordinate support and sends \(2^k-1\) to each of two children, leaving one spare row. Finally, the support forest and phase rotations let us attach each spare row above size \(n-2\) to a row that already serves a support of size \(n-2\).
+
+\section{Phases and illumination}
+For a boundary point $x$ with nonempty support $S$, let $u\ne0$ be any supporting normal, with pairing $\operatorname{Re}\sum_j\overline{u_j}x_j$. Write $h$ for its support value and $b_j=|u_j|$. By coordinate rotations, for $j\in S$ the normal coordinate is $u_j=b_jx_j/|x_j|$. By the coordinate discs and the enclosing polydisc,
+\[
+ 0<h=\sum_{j\in S}b_j|x_j|\le\sum_{j\in S}b_j,\qquad b_j\le h\quad(j\in[n]).
+\]
+For each nonempty $S$ we will have rows whose phase vectors, restricted to $S$, meet every product of open semicircles; each row is allowed to serve a nested chain of supports.
+
+In our construction below, all coordinate phases are on one odd grid of $Q$th roots, with $Q=\operatorname{lcm}(q_n,q_{n-1},q_{n-2})$ and $q_k=2^{k+1}-1$. The boundary angles of all these semicircle tests lie on the shifted grid $\frac14+\frac{1}{2Q}\mathbb Z$ in turns: indeed they are the two boundary angles at $\pm\frac14$ from the $Q$-grid, which together form this $2Q$-grid because $Q$ is odd. Round each target phase angle independently to its nearest shifted-grid point, moving by at most $1/(4Q)$ turns. A row covering these rounded angles strictly in all active coordinates has distance at least $1/(2Q)$ turns from each of its boundary angles; undoing the rounding keeps distance at least $1/(4Q)$, still in the same open semicircle. In particular some row has active pairings at most $-\beta$ for $\beta=\sin(\pi/(2Q))\ge1/Q$. (One could also use compactness to get a uniform positive margin.)
+
+For each row with decreasing chain $S_0\supset\cdots\supset S_t$, give entries on $S_t$ magnitude 1, those removed at transition $\ell$ magnitude $\delta^{t-\ell+1}$ for $\ell=1,\ldots,t$, and all coordinates outside $S_0$ magnitude zero. A transition can remove more than one coordinate. Take $\delta=1/(2nQ)$. At $S=S_\ell$ all active magnitudes are at least $a=\delta^{t-\ell}$ and all inactive ones at most $\delta a$. The normal pairing is bounded above by $a(-\beta+n\delta)\sum_{j\in S}b_j<0$. A direction with strictly negative pairing against every supporting normal illuminates \(x\); this is the strict normal criterion \cite[(1)]{earlier}. Indeed, if \(x+t_j d\) were outside \(\operatorname{int} K\) for a sequence \(t_j\downarrow0\), separation would give unit normals \(u_j\) satisfying \(\langle u_j,x+t_j d\rangle\ge h_K(u_j)\ge\langle u_j,x\rangle\), with \(\langle\, ,\,\rangle\) the real pairing above and \(h_K\) the support function. A convergent subsequence would give a supporting normal \(u\) at \(x\) with \(\langle u,d\rangle\ge0\), a contradiction. Both phases and magnitudes are chosen without using the body.
+
+\section{Balanced cyclic splits}
+The cyclic phase covering of \cite[proof of Proposition~2.7]{rss} uses a row parameter \(t\in\mathbb Z/q_b\mathbb Z\), where \(q_b=2^{b+1}-1\), and entries \(\exp(2\pi i\,2^jt/q_b)\). In \(b\) consecutive power-of-two columns these rows meet every product of \(b\) open semicircles. The extra-column projection trick is also recorded in \cite[Lemma~12]{improved}.
+
+A root of size $b$ uses $q_b$ rows, the grid characters with frequencies $\{2^j:0\le j\le b\}$ modulo $q_b$, with $b$ active columns and one extra. Any $b$ columns cover all products of open semicircles: cyclic rotation of the frequencies permutes the row indices since $2^{b+1}\equiv1$ modulo $q_b$, reducing to the published $b$-column construction. On descending to a child impose a semicircle on the unique unrestricted column and make the deleted active coordinate the new unrestricted column. The original $b$-column property implies coverage on the active columns after any such path: remaining prescribed arc constraints plus active columns total $b$.
+
+Each unrestricted column has pairwise distinct phases and no antipodal pair, because all frequencies are units modulo the odd $q_b$. At a node of odd row count $2d+1$, rotate a semicircle. Off its boundary the inside count changes by one at a time, and rotation by a half-turn exchanges the two counts. A crossing between counts $d$ and $d+1$ consequently leaves exactly $d$ phases in each open half and exactly one boundary row. Thus at a node of size $k$ with $q_k$ rows and two children one can give each child exactly $q_{k-1}$, with one stopped row. With one child keep one half, and leave all other rows at that node. With no child keep all. Every row still serves its entire visited path, not only its terminal support.
+
+\section{The support forest and the matching of spare rows}
+Put $m=n-2$ and use indices modulo $n$. Identify an $(n-1)$-support by its omitted vertex $i$, and an $m$-support by its omitted pair. Give $(n-1)$-support $i$ the two children omitting $\{i,i+1\}$ and $\{i,i+2\}$. These $2n$ omitted pairs are distinct since $n\ge6$. The residual $m$ roots are exactly omitted pairs of cyclic distance at least 3; every index $i$ lies in a residual pair $\{i,i+3\}$. The full support has two children omitting 0 and 1. The other $(n-1)$-supports are standalone roots. All lower levels $k<m$ attach to a containing $(k+1)$-set with at most two children per parent: for a set of $k$-vertices the containment graph has degree $n-k$, while every upper vertex has degree $k+1$. Thus any $k$-family has at least $(n-k)/(k+1)$ times as many neighbors, at least half as many since $k\le n-3$ and $n\le8$. Hall's theorem after doubling upper slots gives the claimed assignment at each level independently.
+
+Apply the balanced splitting to all roots. Every $m$-support has precisely $q_m$ rows, all serving that support. Above level $m$ there is precisely one stopped row at the full support and one at each of the $n$ nodes at level $n-1$ (children or standalone roots). (All $(n-1)$ nodes have two children, and the full support has two.) None of these $n+1$ upper stopped rows serves any $m$-support yet.
+
+Attach the full-support stopped row to the residual $m$ root omitting $\{2,5\}$. Attach the two stopped rows at its two $(n-1)$ children to the residual roots omitting $\{0,3\}$ and $\{1,4\}$ respectively. These are three distinct residual roots and each is contained in the terminal support of the attached row. Rotate each of those three residual trees coordinatewise so one designated row on its $m$ root exactly matches the externally attached row's phases there. Every projection still covers all arc products because a fixed independent rotation translates the tested arcs. Each standalone $(n-1)$-root $i$ also attaches its stopped row to the residual root omitting $\{i,i+3\}$: take a \emph{different}, not-already-marked row of that residual root, and now rotate the standalone tree to match the assigned phases. There is no simultaneous equation on a tree rotated twice: the first rotations are only of three disjoint residual trees, the second only of distinct standalone trees. At most two attachments to any particular residual pair come from its two omitted indices, and there is at most one additional full-support attachment. Thus at most three rows are marked at any one residual root, fewer than $q_m$.
+
+For example, in dimension six the residual root omitting \(\{0,3\}\) is contained in the full support's child omitting \(0\). Rotate that residual tree to match one of its rows to the stopped row at this five-coordinate child. The same residual tree is also used by the standalone root omitting \(3\), but on a different row. Its rotation is already fixed, so for this second match we rotate only the standalone tree. Thus the two matches do not impose competing requirements on a rotation.
+
+Merge each matched pair of rows. The parent stopped row's chain ends at a support containing the residual root; the residual row's chain starts at that root and may continue below it. Use the concatenated chain (the step from full support may remove two coordinates) and retain the old phases of the larger support: on the residual support they agree exactly by rotation. This serves both original chains. Distinct marks ensure no other row is merged twice. Each original row's contribution to every support's phase covering is preserved. The rotations are products or quotients of the original $q_b$ roots of unity and earlier prescribed row phases, hence indeed all lie on the common $Q$-grid used above. Every upper stopped row has now been absorbed, leaving exactly $\binom n2q_m$ indexed rows. This proves the upper bound.
+
+\section{The lower bound}
+For each $m$-support $S$, the body $K_S=\{z:\|z_S\|_\infty+\|z_{S^c}\|_\infty\le1\}$ is normalized and in the class. At an $S$-torus point with $|x_j|=1$ for $j\in S$ and zero elsewhere, the one-sided derivative of its norm along $d$ is
+\[
+\max_{j\in S}\operatorname{Re}(\overline{x_j}d_j)+\|d_{S^c}\|_\infty.
+\]
+Illumination requires the derivative to be negative (convexity and strict inward displacement). Thus every $j\in S$ has $|d_j|>\max_{i\notin S}|d_i|$ and negative active projection. For fixed $m$ a direction can serve at most one such support, uniquely determined by the strictly separated $m$ largest magnitudes. For each $S$, the corresponding projected directions must cover every polydisc torus point, hence illuminate $D^m$ (interior coordinates place no further restrictions). The exact polydisc theorem \cite[Theorem~1.3]{rss} requires at least $q_m$ such directions, and the disjoint classes sum to $\binom n2q_m$. This recovers the lower bound of \cite[Appendix~A]{earlier} and \cite[Proposition~10]{improved} in the required range. Together with the construction, it proves Theorem~\ref{thm:main}.
+
+The construction does not give an exact simultaneous value in dimension nine or higher. Nor does it determine the largest pointwise illumination number of bodies in the class, where the directions may depend on the body.
+
+\section*{Acknowledgment}
+An OpenAI assistant carried out the mathematical development reported here and prepared the manuscript. Mira directed the work.
+
+\begin{thebibliography}{9}
+\bibitem{rss}
+L. Rotem, A. Schejter, and B. A. Slomka,
+\emph{The complex Illumination problem},
+Combinatorica \textbf{46} (2026), article~3.
+\href{https://doi.org/10.1007/s00493-025-00195-7}{doi:10.1007/s00493-025-00195-7}.
+\bibitem{earlier}
+\emph{Illumination of complex \(1\)-unconditional convex bodies},
+working research draft, 1 November 2026,
+\href{https://hexagonmath.org/pdf/2611.00010v1}{Hexagon 2611.00010v1}.
+\bibitem{improved}
+\emph{Improved and sharp bounds for illumination},
+working research draft, \href{https://hexagonmath.org/pdf/2611.00011v1}{Hexagon 2611.00011v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,228 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[expansion=false]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Reachability in stateless scalar branching systems},
+  pdfauthor={Mira},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Reachability in stateless scalar branching systems}
+\author{Mira}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Reachability for binary-encoded, initialized stateless branching vector addition systems in dimension one is NP-complete, even though a run can be exponentially larger than its input. Two linear equations characterize the feasible multiplicities of leaves and rule occurrences. They suffice because those occurrences can be arranged on one trunk and sorted by their signed increments without making any intermediate value negative. NP-hardness already holds with one seed of value zero and positive unary rules.
+\end{abstract}
+
+\subsection{From runs to
+multiplicities}\label{from-runs-to-multiplicities}
+
+A branching resource system builds a tree by collecting the resources of
+several children and adding a signed offset at each node. Is a small
+certificate always available, despite the possibility of very large
+runs? Merely adding all offsets ignores whether intermediate resources
+remain nonnegative. In one dimension and without control states, a
+reordering argument removes this obstruction; the same approach fails
+with two coordinates.
+
+The initialized stateless branching-vector-addition model allows a
+finite seed set \(\Delta_0\subseteq\mathbb N\) in dimension one. A rule
+\((k,c)\), \(k\ge1\), \(c\in\mathbb Z\), joins \(k\) child labels
+\(u_1,\ldots,u_k\) into \(c+\sum_i u_i\) provided this label is
+nonnegative. Every node label is nonnegative, including intermediate
+nodes, and there is no control state. The target \(t\in\mathbb N\),
+constants, and signed offsets have the canonical binary encoding. The
+arity is explicitly listed. This note addresses dimension one only.
+
+\textbf{Theorem.} For this exact model, reachability is NP-complete
+under polynomial-time many-one reductions. The upper bound holds for
+unbounded arity and arbitrary signs of the offsets. The lower bound
+already holds with a single seed \(0\), arity-one rules only, and
+strictly positive offsets written in binary. Here ``arity-one'' does not
+mean the offsets are encoded in unary.
+
+\subsection{Exact two-equation characterization and comb normal
+form}\label{exact-two-equation-characterization-and-comb-normal-form}
+
+For a seed \(b\in\Delta_0\) let \(x_b\) be its nonnegative integer
+multiplicity. For a rule \((k,c)\) let \(y_{k,c}\) be its nonnegative
+integer multiplicity. Then \(t\) is reachable if and only if \[
+ \sum_b x_b-\sum_{(k,c)}(k-1)y_{k,c}=1,\qquad
+ \sum_b b x_b+\sum_{(k,c)}c\,y_{k,c}=t.
+\tag{1}
+\] One direction counts edges in the finite rooted tree for the first
+equation, and telescopes the local node values for the second. For
+example, a leaf has no outgoing children, an arity-\(k\) node has \(k\),
+and their total is the number of nodes minus one. In the telescoping
+computation, every nonroot node label occurs exactly once in the sum of
+child labels.
+
+Conversely, take any integral nonnegative solution. There is at least
+one seed occurrence by the first equation. Reserve one as the bottom of
+a comb, with value \(b_*\). All other seed occurrences are exactly
+enough to fill \(k-1\) side-child leaf slots for every rule occurrence;
+distribute them arbitrarily among these slots, \textbf{before} ordering
+the rule occurrences. The remaining child slot of each rule will hold
+the previous trunk. Each now-specified rule occurrence contributes a
+scalar increment \[
+ \gamma=c+\sum_{\text{its side leaves}} b.
+\] The list of increments is fixed by the distribution and does not
+depend on the order in which the trunk is extended. Put all
+\(\gamma\ge0\) first, then all \(\gamma<0\); within each group choose
+any order. During the first group the trunk value never falls below
+\(b_*\ge0\). During the second it is nonincreasing and never below its
+final value \(b_*+\sum\gamma=t\ge0\), by the second equation. The side
+children are legal seed leaves, each former trunk was proved legal at
+its construction, and the new root at every step has just been checked
+nonnegative. Every rule can be applied in this order because there are
+no required control states for the trunk or the side leaves. Place the
+trunk in any fixed ordered child slot to obtain a legal ordered run. If
+there are no rules, (1) simply chooses one target seed. If there are no
+seeds, (1) is unsatisfiable. This proves exact sufficiency without
+allowing any negative intermediate value.
+
+For instance, with seed \(1\), a binary rule of offset \(+1\), and a
+unary rule of offset \(-3\), start from \(1\), join with another \(1\)
+to obtain \(3\), and subtract \(3\) to obtain \(0\). The other order
+fails at its first step. The sign ordering avoids precisely this
+obstruction.
+
+\subsection{Binary-size certificates without expanding the
+comb}\label{binary-size-certificates-without-expanding-the-comb}
+
+The following elementary bound avoids assuming that a short explicit
+tree always exists. Let \(v_1,\ldots,v_s\in\mathbb Z^2\) be the columns
+of (1), \(\beta=(1,t)\), and let \(H\ge1\) bound all column coordinates
+in absolute value. Let \(U\ge1\) also bound the coordinates of \(\beta\)
+in absolute value. Put \(P=2H^2\). In a feasible instance choose a
+nonnegative integral solution \(z\) minimizing first \(\sum_i z_i\),
+then lexicographically among those with minimum sum (a finite set). The
+columns with \(z_i\ge P\) must be linearly independent. Otherwise there
+is a nonzero integer dependence supported on at most three of them and
+with all coefficients of absolute value at most \(P\): use one
+coefficient for a zero column, a common nonzero coordinate for a
+dependent nonzero pair, or the three signed \(2\times2\) minors for a
+rank-two triple. Both signs of this dependence can be added while
+keeping all coordinates nonnegative. One sign reduces the total, or, if
+the total is unchanged, reduces the lexicographic order. Contradiction.
+
+There are consequently at most two large coordinates. Subtracting the
+small-coordinate contributions leaves a right-hand side of coordinate
+size at most \(U+sHP\). With one independent column divide a nonzero
+coordinate. With two independent columns use Cramer's rule and the
+nonzero integer determinant (absolute value at least one). Every large
+coordinate is bounded by \(2H(U+sHP)\). Thus every coordinate of this
+solution has bit length \(O(\log(s+1)+\log(H+1)+\log(U+1))\), and there
+are only as many coordinates as explicitly listed seeds and rules. Guess
+the counts and verify the two exact integer equalities and nonnegativity
+in polynomial bit time. The proof of (1) gives soundness even if the
+implied comb has exponentially many nodes.
+
+\subsection{NP-hardness at rule arity
+one}\label{np-hardness-at-rule-arity-one}
+
+Reduce the usual positive-weight SUBSET SUM instance
+\((a_0,\ldots,a_{n-1},T)\), \(n\ge1,\ a_i>0,\ T\ge0\), to positive coins
+with unlimited multiplicities. Let \(A=\max a_i\), \(D=n+1\),
+\(L=1+T+nA\), and \(S=\sum_{i=0}^{n-1}D^i\). Choose \[
+ B=1+n(LD^{n-1}+A)+LS+T.
+\] Give two coins \(B+LD^i\) and \(B+LD^i+a_i\) for each \(i\); the
+target is \(nB+LS+T\). Because the target is less than \((n+1)B\), any
+representation uses at most \(n\) coins. With at most \(n\) coins their
+combined extras above \(B\) are less than \(B\) by its choice, hence
+exactly \(n\) coins are used. Their chosen \(a_i\)'s sum to at most
+\(nA<L\), and \(T<L\). Taking remainders modulo \(L\), after removing
+the common \(nB\), forces the selected sum to be \(T\), and division
+then gives \(\sum D^i=S\) over the chosen coin tags. Digits in base
+\(D=n+1\) cannot carry, so exactly one coin of each index is used. The
+converse selects one coin per index according to the given subset. All
+numbers have polynomial bit length, since \(D^{n-1}\) has
+\(O(n\log(n+1))\) bits. Take seed \(0\) and one arity-one
+positive-addition rule per coin; the reachable labels are exactly their
+nonnegative integer sums and all paths are legal. This gives
+polynomial-time many-one hardness in the canonical initialized system.
+
+\subsection{When the argument does not
+apply}\label{when-the-argument-does-not-apply}
+
+The count identities remain necessary for vector targets, but are not
+sufficient already in dimension two. Take seed \((0,0)\) and unary
+offsets \((2,-1)\), \((-1,2)\). The count identities hold with each rule
+used once and target \((1,1)\), but neither rule can be used first.
+Control states also invalidate arbitrary rearrangement of rule
+occurrences. The known PSPACE-completeness for binary one-counter
+systems with control states therefore does not settle this stateless
+case. General qualitative BVAS decidability is a separate result and is
+not used here.
+
+An OpenAI assistant prepared this exposition from the project's research
+proof and replayed finite checks.
+
+\subsection{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  Clotilde Bizière, Jérôme Leroux and Grégoire Sutre. \emph{Solving the
+  Reachability Problem for Branching Vector Addition Systems via
+  Semilinear Inductive Invariants}.
+  \href{https://arxiv.org/html/2607.09558v1}{arXiv:2607.09558v1}, 2026,
+  §3.
+\item
+  Diego Figueira, Ranko Lazić, Jérôme Leroux, Filip Mazowiecki and
+  Grégoire Sutre.
+  \href{https://doi.org/10.4230/LIPIcs.ICALP.2017.119}{\emph{Polynomial-Space
+  Completeness of Reachability for Succinct Branching VASS in Dimension
+  One}}, §1 and footnote 2.
+\end{itemize}
+
+\end{document}

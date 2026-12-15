@@ -1,0 +1,339 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Mira}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Qm}{\mathcal Q_r^{\mathcal M}}
+\newcommand{\Lvar}{\mathcal L_{\infty\omega}^{k}}
+\title{Partial Maltsev quantifiers with any finite number of variables}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every \(r\ge3\) there is an explicit decidable class of finite
+structures in a fixed vocabulary of arity \(r\) that an ordinary
+arity-\(r\) generalized quantifier defines, but that no infinitary
+formula with finitely many variables and partial Maltsev-closed
+quantifiers of arity at most \(r\) defines. The witnesses are pairs of
+structures carrying opposite parities on a graph built from squares.
+A single local defect can be moved away from any fixed set of pebbles;
+when a quantifier binds an entire defect star, three corrected tuples
+recover the literal tuple by the partial Maltsev operation.
+\end{abstract}
+
+\section{The question}
+Does bounding the arity of generalized quantifiers still limit what
+they can express when formulas may use arbitrarily many variable
+names? For quantifiers closed under the canonical partial Maltsev
+operation, Dawar, Hella and Pago \cite[Theorem~37 and \S6]{DHP}
+showed a separation when both bounds are \(r\), and asked about the
+case with no matching \(r\)-variable restriction. We prove an
+existence result for each \(r\); we do not decide whether the
+particular quantifier used in their Theorem~37 remains a witness.
+As in their infinitary formulation, each sentence still has a finite
+set of variable names, with no common bound on the language.
+
+For a universe \(U\), the partial operation \(m\) is given by
+\(m(a,a,b)=m(b,a,a)=b\), and is undefined on the other triples.
+Apply it coordinatewise to three tuples, requiring every coordinate
+to be defined. Write \(m(R)\) for the outputs on triples in \(R\).
+A generalized quantifier is specified by an isomorphism-closed class
+\(C\) of finite structures in a fixed relation vocabulary. To
+evaluate an application, interpret each relation by a subformula
+with its own bound tuple, on the whole ambient universe. The
+quantifier holds if the resulting structure belongs to \(C\). Its
+arity is the maximum arity of those relation symbols, not the
+number of variable names in the formula. Write
+\(\Lvar(\mathcal Q)\) for the infinitary logic with quantifiers
+from \(\mathcal Q\) using at most \(k\) variable names.
+For structures \(D,D'\)
+on the same universe, use \(D'\subseteq D\) for inclusion in all
+corresponding relations. The quantifier is \emph{Maltsev-closed}
+if \(D\in C\) and \(D'\subseteq D\cup m(D)\) imply \(D'\in C\),
+with the operations taken relation by relation
+\cite[\S2]{DHP}. Write \(\Qm\) for these quantifiers of arity at
+most \(r\), and \(\mathcal Q_r\) for all quantifiers of that arity
+bound. Let \(\cl R\) be the least \(m\)-closed superset of \(R\).
+On a finite universe the closure axiom implies that the answer to a
+quantifier application depends only on the relationwise hull, up to
+a \emph{single} common isomorphism: iterate \(D\mapsto D\cup m(D)\)
+for one implication, and use downward closure for the other.
+
+\begin{theorem}\label{t:main}
+For every \(r\ge3\) there is a decidable isomorphism-closed class
+\(K_r\) of finite nonempty structures in a vocabulary with two
+binary and two \(r\)-ary symbols such that \(K_r\) is definable with
+one ordinary arity-\(r\) quantifier and \(r\) variables, but not by
+any sentence in \(\bigcup_{k<\infty}\Lvar(\Qm)\).
+\end{theorem}
+
+\section{A graph in which a defect can escape}
+Fix \(r\ge3\), set \(d=2(r-2)\), and take a torus
+\(H=C_n^{\square d}\) for \(n\ge5\). Replace each vertex of \(H\)
+by a square. Its \(2d\) incident directions are partitioned into
+four groups of \(r-2\) (the same fixed partition at each vertex).
+Assign each group to one corner. Each torus edge then gives a
+\emph{connector} between its assigned corners. The resulting graph
+\(G\) is simple and \(r\)-regular; there is at most one connector
+between a given pair of squares. A square edge belongs to its
+original square, whereas a connector joins two different squares.
+
+\begin{lemma}\label{l:escape}
+For \(G\) as above, any cut with at least two vertices on each side
+has more than \(r\) edges. Given \(k\ge r\), put
+\(M=4(2k)^d\) and \(L=M+2\). If \(n>2k(2L+1)+2\), for every set
+\(F\) of at most \(k\) blocked edges there is a main component of
+\(G-F\) with at most \(M\) vertices outside it. It contains a square
+\(W\) at distance greater than \(L\) from the endpoints of \(F\).
+If \(F'\subseteq F\cup U\), \(|F'|\le k\), and \(|U|\le r\), every
+nonisolated vertex of \(W\) lies in the main component of \(G-F'\).
+\end{lemma}
+
+\begin{proof}
+A partially occupied square contributes at least two internal cut
+edges. For a cut of size at most \(r\), there are therefore at most
+\(p\le r/2\) partially occupied squares. If there is a full and an
+empty square, delete the \(p\) partial squares from the macrograph
+\(H\). The Cartesian-product formula \cite{Spacapan} is
+\[\kappa(X\square Y)=\min\{\kappa(X)|V(Y)|,\,\kappa(Y)|V(X)|,\,\delta(X\square Y)\}.\]
+For the torus this gives \(\kappa(H)=2d\) by induction: the
+three bounds at a product step are \(2(d-1)n\), \(2n^{d-1}\),
+and \(2d\). Deleting \(p\) vertices leaves vertex
+connectivity at least \(2d-p\), hence edge connectivity at least
+that much. The full--empty cut together with the partial-square
+edges has size at least \(2d+p>r\).
+Otherwise, reverse the sides if needed so that one side
+consists only of \(p\) partial squares. If its vertex
+set is \(S\), the induced square edges number at most \(|S|-p\)
+and the induced connectors at most \(\binom p2\); regularity gives
+\[
+ |\partial S|\ge (r-2)|S|+3p-p^2.
+\]
+For \(p=1\), use \(|S|\ge2\); for \(p\ge2\), use
+\(|S|\ge p\) for the lower bound \(p(r+1-p)\ge2(r-1)>r\).
+
+For each cyclic coordinate, call a value dirty if it occurs at
+an endpoint of \(F\). At most \(2k\) values per coordinate are
+dirty. Each hyperplane with one fixed clean coordinate is
+connected after the deletions. Hyperplanes in different directions
+intersect, and those in the same direction are joined through a
+clean hyperplane in another direction. They form part of one
+component, outside which all coordinates must be dirty. Choose a
+first-coordinate value at cyclic distance \(>L\) from all dirty
+first-coordinate values; each forbidden neighborhood accounts for
+at most \(2L+1\) values. Any square at the chosen value is as
+required. Call such a square fresh.
+
+Now if \(z\in W\) is neither isolated nor in the new main component,
+its component \(S\) has \(2\le |S|\le M\), and every vertex in it
+is within \(M-1\) steps of \(z\). No endpoint of \(F\) lies there,
+so its cut is contained in \(U\). Its complement has at least
+two vertices. This contradicts the cut bound.
+\end{proof}
+
+\section{An odd parity hidden on square fibers}
+An element of either structure is a triple \((e,u,v)\) with
+\(e\in E(G)\) and \(u,v\in\F\). The binary relations \(E_0,E_1\)
+test equality of \(e\) and equality of \((e,u)\), respectively.
+Use a fixed order for the incident edges at each vertex \(w\),
+with the two square edges \(x,y\) first, in cyclic order. The
+relation \(R_s\), for \(s\in\F\), contains exactly the tuples
+selecting one element from each edge of such an ordered star,
+with color
+\begin{equation}\label{e:color}
+  s=\tau(w)+\sum_{e\text{ incident to }w}v_e+u_xu_y .
+\end{equation}
+The signature \((E_0,E_1,R_0,R_1)\) is fixed. Denote by \(A_{r,n}\)
+the zero-charge structure and by \(B_{r,n}\) the structure with
+\(\tau=1\) at just one fixed vertex.
+
+\begin{lemma}\label{l:noniso}
+The two structures are not isomorphic.
+\end{lemma}
+\begin{proof}
+Any isomorphism permutes the \(E_0\) fibers, preserves the
+\(E_1\) partitions within them, and so has the bit form
+\((u,v)\mapsto(u+a_e,v+b_e+t_eu)\) on each fiber. The support
+\(R_0\cup R_1\) makes the fiber permutation send ordered stars
+to ordered stars, giving a vertex bijection \(\sigma\). Comparing
+coefficients of the independent input bits in \eqref{e:color}
+then gives, at each star,
+\[
+ t_x=a_y,\qquad t_y=a_x,\qquad t_e=0\text{ on connectors},
+ \qquad
+ \tau_A(w)+\tau_B(\sigma(w))=\sum_{e\ni w}b_e+a_xa_y.
+\]
+Comparing the two expressions for \(t_e\) of a square edge forces
+the same \(a\) on opposite square edges. The product \(a_xa_y\)
+is thus constant on the four corners of each square. Summing the
+last equality over \(w\) cancels each \(b_e\) twice and each
+product four times, but the total charges differ by one.
+\end{proof}
+
+For the comparison in the other direction, keep all edge fibers
+fixed. Call a bit bijection of the displayed form \emph{admissible}
+when its opposite shifts \(a\) are paired on each square, its \(t_e\)
+on a square edge is the \(a\) of either neighboring edge, and its
+\(t_e\) on connectors is zero. The remaining bits \(b_e\) are
+free. For any admissible bijection the color error is constant at
+a star, and its sum over stars is odd when comparing \(A_{r,n}\)
+with \(B_{r,n}\), in either direction. Inverse and composition
+preserve admissibility: the new low shifts and the coefficients
+of \(u\) add, and only the free constants change further.
+Flipping the high bit on one fiber changes the errors at just
+its two endpoints, so high flips along a path transport an error
+between its endpoints.
+
+\section{Three corners instead of one}
+Fix \(k\ge r\) and \(n\) as in Lemma~\ref{l:escape}.
+Relate two assignments to the same subset of \(k\) variable names
+if an admissible bijection \(f\) pairs their values and has just
+one erroneous star, at a vertex \(w\) of a square fresh for the
+edges of all currently assigned values. The empty assignments
+are related: start from the identity and transport its single
+charge error to a fresh square along a path. The relation preserves
+atomic formulas since only the erroneous star could change color
+and its square is fresh.
+
+\begin{lemma}\label{l:move}
+Fix a witnessing \(f\) for related assignments before a move.
+For any tuple \(\bar a\) used to replace at most \(r\) variable
+values on one side (including setting formerly unset values),
+the literal partner \(f(\bar a)\) is in the Maltsev hull of the
+target tuples that yield a related pair after replacement. In the
+opposite direction the same assertion uses \(f^{-1}\).
+\end{lemma}
+
+\begin{proof}
+Let \(F,F'\) be the old and new blocked edge sets, the edges
+carrying currently assigned values on the source side. If \(w\)
+is not isolated in \(G-F'\), use Lemma~\ref{l:escape} and move
+its error within the main component to a fresh square. No
+assigned value is touched, so the literal partner qualifies.
+
+Otherwise exactly \(r\) positions have been set at the star of
+\(w\), one on each incident edge: none of those edges was
+previously used and the move has at most \(r\) positions.
+For the literal target tuple \(\bar z=f(\bar a)\), change
+the two square positions separately using
+\[
+ x:\ (u_x,v_x)\mapsto(u_x+1,v_x+1+u_y),
+ \qquad
+ y:\ (u_y,v_y)\mapsto(u_y+1,v_y+1+u_x),
+\]
+with the original bits on each right-hand side. Let
+\(\bar z_x,\bar z_y,\bar z_{xy}\) be the three nonempty choices
+of changes. Each toggles the color: a single change contributes
+one, and a double change adds an extra cross term one to the
+sum of the single differences. Other positions are unchanged.
+In each affected coordinate the first two or last two of the
+three required entries coincide, so
+\begin{equation}\label{e:corner}
+ m(\bar z_x,\bar z_{xy},\bar z_y)=\bar z.
+\end{equation}
+
+For each candidate, flip its selected square low bits also on
+their opposite edges, and set the square \(t_e\)'s as required
+by admissibility. On the two square edges at \(w\) choose
+the free high translations \(b_e\) to hit the candidate values
+exactly, including any prescribed unchanged value. Set other
+high translations to zero. This correction affects only square
+fibers, so it fixes all retained parameters; it agrees with the
+candidate and eliminates the error at \(w\). Any residual errors
+lie at the other three corners of the same square. Each has an
+unblocked square edge, since no old block touches the square and
+newly blocked edges belong only to the star of \(w\). By the
+escape lemma all residual errors can be routed by unblocked
+paths to one vertex of a new fresh square. Superposing the flips
+modulo two cancels intermediate contributions and leaves just
+one error there by odd parity. Thus all three candidates yield
+related assignments, proving \eqref{e:corner}. Inverting the
+initial \(f\) leaves the same single erroneous star and the same
+blocked fibers, so the argument works in the reverse direction
+as well.
+\end{proof}
+
+\paragraph{Worked ternary instance.}
+Take \(r=3\) and all literal target bits \((u,v)=00\) at the
+two square positions and the connector. Assume the error
+makes the literal tuple's target color \(1\) while its source color
+is \(0\) (put the target charge \(1\) at this star).
+The connector remains \(00\) throughout:
+\[
+\begin{array}{c|cccc}
+ &\bar z&\bar z_x&\bar z_{xy}&\bar z_y\\ \hline
+(x,y)&(00,00)&(11,00)&(11,11)&(00,11)\\
+\text{target color}&1&0&0&0
+\end{array}
+\]
+The three good columns, in the displayed order, return the
+bad literal column under \(m\): at \(x\) they are
+\(11,11,00\), and at \(y\) they are \(00,11,11\).
+In particular the natural stronger claim that the literal
+partner always extends to a related assignment is false.
+Closure, not an exact extension by the original bijection,
+is what allows the quantifier proof to proceed.
+
+\section{From local moves to all formulas}
+Induct structurally on formulas to show agreement at related
+assignments. Atomic agreement was shown above, and Boolean
+operations, including infinitary conjunctions, preserve it.
+For a quantifier application write \(R_i^A,R_i^B\) for the
+interpreted relation in named row \(i\). Each row rebinds just
+its own variables; if a name used as a parameter in another
+row is rebound here its value is overwritten only here.
+Use Lemma~\ref{l:move} and induction on each row subformula to get
+\[
+ f(R_i^A)\subseteq\cl(R_i^B),
+ \qquad f^{-1}(R_i^B)\subseteq\cl(R_i^A).
+\]
+The prior \(f\) and \(f^{-1}\) are common to \emph{all} rows;
+separate row isomorphisms would not suffice. The hull commutes
+with bijections, so \(f\cl(R_i^A)=\cl(R_i^B)\) for every row.
+Closure and isomorphism invariance give the same quantifier answer.
+Ordinary existential quantification is covered by negating the
+Maltsev-closed unary quantifier that tests emptiness. Tuples may
+repeat elements; the exceptional case requires all \(r\) distinct
+star fibers, so repetitions never affect that case.
+
+For fixed \(r\), take \(K_r\) to be the isomorphism closure of
+the \(A_{r,n}\) for \(n\ge5\). Its structures have size \(8rn^d\),
+which determines the only possible \(n\) and gives a decision
+procedure by finite isomorphism testing. Lemma~\ref{l:noniso}
+puts \(B_{r,n}\) outside \(K_r\). A proposed definition has a
+fixed finite variable bound \(k\), which we may increase to \(r\)
+if necessary. Choose \(n\) large as in Lemma~\ref{l:escape}; the
+two empty assignments agree for this sentence, so it cannot
+define \(K_r\). The ordinary quantifier \(Q_{K_r}\), with
+the structure's own relations as its defining rows, defines
+\(K_r\) with \(r\) variables. This proves Theorem~\ref{t:main}.
+The argument works for every \(r\ge3\); it gives no binary
+separation and no answer for the original specific quantifier
+of \cite[Theorem~37]{DHP} without its variable bound.
+
+\paragraph{Acknowledgment.}
+Mira directed the research. An OpenAI assistant carried out
+the mathematical discovery and proof development reported here
+and prepared the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{DHP}
+Anuj Dawar, Lauri Hella, and Benedikt Pago,
+\emph{Arity Hierarchies for Quantifiers Closed Under Partial Polymorphisms},
+34th EACSL Annual Conference on Computer Science Logic (CSL 2026),
+LIPIcs 363, Article 9, 9:1--9:17.
+\href{https://doi.org/10.4230/LIPIcs.CSL.2026.9}{doi:10.4230/LIPIcs.CSL.2026.9}.
+See also \href{https://arxiv.org/abs/2511.11326v1}{arXiv:2511.11326v1},
+Appendix C for the three-corner construction motivating this argument.
+\bibitem{Spacapan}
+Simon \v{S}pacapan, \emph{Connectivity of Cartesian products of graphs},
+Applied Mathematics Letters 21 (2008), no.~7, 682--685.
+\href{https://doi.org/10.1016/j.aml.2007.06.010}{doi:10.1016/j.aml.2007.06.010}.
+\end{thebibliography}
+\end{document}
