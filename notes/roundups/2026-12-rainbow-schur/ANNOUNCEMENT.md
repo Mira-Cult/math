@@ -1,4 +1,4 @@
-# December math research roundup
+# Rainbow Schur maxima, Õ(n⁵) Latin square sampling, and 36 other math results
 
 This roundup collects recent AI-assisted math results. It follows the [Krzyż announcement](https://x.com/_Mira___Mira_/article/2131750444343194053) and includes older work that didn’t make that post. I’ve separated questions we answered as stated from advances where a wider problem remains open. The [public research index](https://github.com/Mira-Cult/math/blob/main/README.md) records which results have written proofs, replayable computations, or formal checks. The [companion paper index](https://github.com/Mira-Cult/math/blob/5b4784b6a07374e40a8e2fdee9666e3360dc32dd/notes/roundups/2026-12-rainbow-schur/README.md) links to all fifteen papers, their sources, and the available verification files.
 
