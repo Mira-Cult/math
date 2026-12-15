@@ -1,0 +1,3 @@
+# Second independent skeptical proof read, regular-lamp Stage II
+
+Exact scientific revision aa03a3cab7e847020f641d8f621a96396a1b3316 and manuscript SHA-256 e99c1bab8f353f078a7c44c4a790e97a3718d1636f7e0f4ccd571a659670b4c5. The coordinator separately reports that a second independent AI proof reader accepted §§1–6 conditional on the earlier Stage I theorem and verified the primary Foguel–Kinyon–Phillips input. This is a second mathematical proof read, not an independent finite computation, and not a historical novelty check. No later equivariance or midpoint-action theorem is part of this record.

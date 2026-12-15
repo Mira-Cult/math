@@ -1,5 +1,11 @@
 # 12-state binary Collatz evaluator
 
+On a correctly encoded positive input, this 12-state binary machine halts
+exactly when the ordinary Collatz orbit reaches 1. Lean certifies the
+equivalence for the literal table; it does not prove the Collatz conjecture.
+
+[Exact table](collatz12.tm) · [Lean theorem](proofs/TwelveMain.lean)
+
 These machines use one two-way infinite tape indexed by the integers, symbols
 `0` and `1`, and blank `0`. Every transition writes a bit, moves one cell
 left or right, and enters its next state. `Z` alone halts. The state counts
@@ -42,6 +48,12 @@ Here `uit` iterates the ordinary Collatz map U(n)=n/2 for even n and 3n+1
 for odd n. Thus this machine's universal positive-input termination is
 equivalent to the ordinary Collatz conjecture. The conjecture is not asserted.
 
+
+## Transition atlas
+
+[Open the full transition table (SVG)](../../atlas/collatz12.svg). The complete table below highlights the stop instruction.
+
+[![Collatz input evaluator with the halt arm highlighted](../../atlas/collatz12.svg)](../../atlas/collatz12.svg)
 
 ## Verification and source identity
 

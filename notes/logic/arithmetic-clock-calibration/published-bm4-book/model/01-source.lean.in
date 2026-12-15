@@ -1,0 +1,2534 @@
+import Z2BM4.Source.Foundation.BMS.WellFoundedness
+import Lean
+import Std
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 3000
+
+
+/-! # A choice-free two-sorted Gentzen source for full second-order arithmetic
+
+Raw syntax uses separate de Bruijn axes for numbers and sets. The scope checker
+and recursive proof checker are finite. Object-theory axioms below are syntax
+constructors, not Lean axioms. There is no choice rule, comprehension witness
+extractor, or claim of cut elimination in this file.
+-/
+
+namespace Z2Source
+
+inductive Ty where
+  | num | set
+  deriving DecidableEq, BEq, Repr
+
+structure Depth where
+  num : Nat
+  set : Nat
+  deriving DecidableEq, BEq, Repr
+
+def Depth.enter (d : Depth) : Ty → Depth
+  | .num => ⟨d.num + 1, d.set⟩
+  | .set => ⟨d.num, d.set + 1⟩
+
+inductive Tm where
+  | zero
+  | var (i : Nat)
+  | succ (a : Tm)
+  | add (a b : Tm)
+  | mul (a b : Tm)
+  deriving DecidableEq, BEq, Repr
+
+def Tm.scoped (d : Depth) : Tm → Bool
+  | .zero => true
+  | .var i => decide (i < d.num)
+  | .succ a => a.scoped d
+  | .add a b | .mul a b => a.scoped d && b.scoped d
+
+def Tm.rename (l : Nat → Nat) : Tm → Tm
+  | .zero => .zero
+  | .var i => .var (l i)
+  | .succ a => .succ (a.rename l)
+  | .add a b => .add (a.rename l) (b.rename l)
+  | .mul a b => .mul (a.rename l) (b.rename l)
+
+def Tm.subst (l : Nat → Tm) : Tm → Tm
+  | .zero => .zero
+  | .var i => l i
+  | .succ a => .succ (a.subst l)
+  | .add a b => .add (a.subst l) (b.subst l)
+  | .mul a b => .mul (a.subst l) (b.subst l)
+
+inductive Arg where
+  | num (t : Tm)
+  | set (i : Nat)
+  deriving DecidableEq, BEq, Repr
+
+def Arg.ty : Arg → Ty
+  | .num _ => .num
+  | .set _ => .set
+
+def Arg.scoped (d : Depth) : Arg → Bool
+  | .num t => t.scoped d
+  | .set i => decide (i < d.set)
+
+inductive Fm where
+  | bot
+  | eqN (a b : Tm)
+  | eqS (a b : Nat)
+  | mem (a : Tm) (s : Nat)
+  | neg (a : Fm)
+  | and (a b : Fm)
+  | or (a b : Fm)
+  | all (ty : Ty) (a : Fm)
+  | ex (ty : Ty) (a : Fm)
+  deriving DecidableEq, BEq, Repr
+
+def Fm.imp (a b : Fm) : Fm := .or (.neg a) b
+
+def Fm.iff (a b : Fm) : Fm := .and (a.imp b) (b.imp a)
+
+def Fm.scoped (d : Depth) : Fm → Bool
+  | .bot => true
+  | .eqN a b => a.scoped d && b.scoped d
+  | .eqS a b => decide (a < d.set) && decide (b < d.set)
+  | .mem a i => a.scoped d && decide (i < d.set)
+  | .neg a => a.scoped d
+  | .and a b | .or a b => a.scoped d && b.scoped d
+  | .all ty a | .ex ty a => a.scoped (d.enter ty)
+
+structure Subst where
+  num : Nat → Tm
+  set : Nat → Nat
+
+def Subst.identity : Subst := ⟨Tm.var, id⟩
+
+def Subst.lift (s : Subst) : Ty → Subst
+  | .num => ⟨(fun | 0 => .var 0 | i+1 => (s.num i).rename (· + 1)), s.set⟩
+  | .set => ⟨s.num, (fun | 0 => 0 | i+1 => s.set i + 1)⟩
+
+def Subst.shift : Ty → Subst
+  | .num => ⟨fun i => .var (i+1), id⟩
+  | .set => ⟨Tm.var, (· + 1)⟩
+
+def Subst.openArg : Arg → Subst
+  | .num t => ⟨(fun | 0 => t | i+1 => .var i), id⟩
+  | .set j => ⟨Tm.var, (fun | 0 => j | i+1 => i)⟩
+
+def Fm.subst (s : Subst) : Fm → Fm
+  | .bot => .bot
+  | .eqN a b => .eqN (a.subst s.num) (b.subst s.num)
+  | .eqS a b => .eqS (s.set a) (s.set b)
+  | .mem a i => .mem (a.subst s.num) (s.set i)
+  | .neg a => .neg (a.subst s)
+  | .and a b => .and (a.subst s) (b.subst s)
+  | .or a b => .or (a.subst s) (b.subst s)
+  | .all ty a => .all ty (a.subst (s.lift ty))
+  | .ex ty a => .ex ty (a.subst (s.lift ty))
+
+def Fm.weaken (a : Fm) (ty : Ty) : Fm := a.subst (Subst.shift ty)
+
+def Fm.instantiate (body : Fm) (arg : Arg) : Fm :=
+  body.subst (Subst.openArg arg)
+
+/-- Optional definable first-order relation; no independent order axiom. -/
+def Fm.lt (a b : Tm) : Fm :=
+  .ex .num (.eqN (.add (a.rename (· + 1)) (.succ (.var 0))) (b.rename (· + 1)))
+
+abbrev ScopedTm (d : Depth) := { t : Tm // t.scoped d = true }
+abbrev ScopedFm (d : Depth) := { a : Fm // a.scoped d = true }
+
+inductive PA where
+  | succNotZero | succInjective
+  | addZero | addSucc | mulZero | mulSucc
+  deriving DecidableEq, BEq, Repr
+
+def PA.formula : PA → Fm
+  | .succNotZero => .all .num (.neg (.eqN (.succ (.var 0)) .zero))
+  | .succInjective =>
+      .all .num (.all .num
+        ((Fm.eqN (.succ (.var 1)) (.succ (.var 0))).imp
+          (.eqN (.var 1) (.var 0))))
+  | .addZero => .all .num (.eqN (.add (.var 0) .zero) (.var 0))
+  | .addSucc => .all .num (.all .num
+      (.eqN (.add (.var 1) (.succ (.var 0))) (.succ (.add (.var 1) (.var 0)))))
+  | .mulZero => .all .num (.eqN (.mul (.var 0) .zero) .zero)
+  | .mulSucc => .all .num (.all .num
+      (.eqN (.mul (.var 1) (.succ (.var 0)))
+        (.add (.mul (.var 1) (.var 0)) (.var 1))))
+
+def Arg.eq : Arg → Arg → Option Fm
+  | .num x, .num y => some (.eqN x y)
+  | .set x, .set y => some (.eqS x y)
+  | _, _ => none
+
+def Fm.extensionality (x y : Nat) : Fm :=
+  (Fm.all .num (Fm.iff (.mem (.var 0) x) (.mem (.var 0) y))).imp (.eqS x y)
+
+/-- body has the induction variable at number-axis 0. Opening the base
+    removes that axis entry; the step changes only entry 0, within the binder. -/
+def Fm.induction (body : Fm) : Fm :=
+  let b0 := body.instantiate (.num .zero)
+  let bS := body.subst ⟨(fun | 0 => .succ (.var 0) | i+1 => .var (i+1)), id⟩
+  (Fm.and b0 (.all .num (body.imp bS))).imp (.all .num body)
+
+/-- body has the tested number at 0 and cannot mention the new output set.
+    Opening the new real existential shifts the already held real parameters. -/
+def Fm.comprehension (body : Fm) : Fm :=
+  .ex .set (.all .num (Fm.iff (.mem (.var 0) 0) (body.weaken .set)))
+
+inductive Ax where
+  | pa (a : PA)
+  | eqRefl (a : Arg)
+  | eqSubst (a b : Arg) (body : Fm)
+  | ext (x y : Nat)
+  | ind (body : Fm)
+  | comp (body : Fm)
+  deriving DecidableEq, BEq, Repr
+
+private def require (b : Bool) : Option Unit := if b then some () else none
+
+/-- A mark constructs exactly its instance, rather than accepting a claimed
+    conclusion. Leibniz substitution covers function/relation congruence on
+    either sort, including membership on each of its two argument axes. -/
+def Ax.formula (d : Depth) : Ax → Option Fm
+  | .pa a => some a.formula
+  | .eqRefl a => do
+      require (a.scoped d)
+      a.eq a
+  | .eqSubst a b body => do
+      let ab ← a.eq b
+      require (a.scoped d && b.scoped d && body.scoped (d.enter a.ty))
+      pure (ab.imp ((body.instantiate a).imp (body.instantiate b)))
+  | .ext x y => do
+      require (decide (x < d.set) && decide (y < d.set))
+      pure (Fm.extensionality x y)
+  | .ind body => do
+      require (body.scoped (d.enter .num))
+      pure body.induction
+  | .comp body => do
+      require (body.scoped (d.enter .num))
+      pure body.comprehension
+
+structure Seq where
+  left : List Fm
+  right : List Fm
+  deriving DecidableEq, BEq, Repr
+
+def Seq.scoped (d : Depth) (s : Seq) : Bool :=
+  s.left.all (Fm.scoped d) && s.right.all (Fm.scoped d)
+
+def Seq.weaken (s : Seq) (ty : Ty) : Seq :=
+  ⟨s.left.map (fun f => f.weaken ty), s.right.map (fun f => f.weaken ty)⟩
+
+inductive Pf where
+  | ident (a : Fm)
+  | ax (a : Ax)
+  | botL
+  | cut (a : Fm) (p q : Pf)
+  | wkL (a : Fm) (p : Pf)
+  | wkR (a : Fm) (p : Pf)
+  | ctrL (p : Pf)
+  | ctrR (p : Pf)
+  | swapL (i : Nat) (p : Pf)
+  | swapR (i : Nat) (p : Pf)
+  | negL (p : Pf)
+  | negR (p : Pf)
+  | andL (p : Pf)
+  | andR (p q : Pf)
+  | orL (p q : Pf)
+  | orR (p : Pf)
+  | allL (arg : Arg) (body : Fm) (p : Pf)
+  | allR (ty : Ty) (body : Fm) (ctx : Seq) (p : Pf)
+  | exL (ty : Ty) (body : Fm) (ctx : Seq) (p : Pf)
+  | exR (arg : Arg) (body : Fm) (p : Pf)
+  deriving Repr
+
+private def swapAdj {α : Type} : Nat → List α → Option (List α)
+  | 0, a::b::rest => some (b::a::rest)
+  | i+1, a::rest => (swapAdj i rest).map (a :: ·)
+  | _, _ => none
+
+private def scopedResult (d : Depth) (s : Seq) : Option Seq := do
+  require (s.scoped d)
+  pure s
+
+/-- Head-focused presentation of ordinary multiple-succedent LK.
+    Explicit exchange is adjacent; ∧R and ∨L share contexts.
+    Eigenrules take the outer context and verify its literal weakening. -/
+def infer (d : Depth) : Pf → Option Seq
+  | .ident a => scopedResult d ⟨[a], [a]⟩
+  | .ax mark => do
+      let a ← mark.formula d
+      scopedResult d ⟨[], [a]⟩
+  | .botL => some ⟨[.bot], []⟩
+  | .cut a p q => do
+      let s ← infer d p
+      let t ← infer d q
+      let x::xs := s.right | none
+      let y::ys := t.left | none
+      require (decide (x = a) && decide (y = a))
+      scopedResult d ⟨s.left ++ ys, xs ++ t.right⟩
+  | .wkL a p => do
+      let s ← infer d p
+      scopedResult d ⟨a::s.left, s.right⟩
+  | .wkR a p => do
+      let s ← infer d p
+      scopedResult d ⟨s.left, a::s.right⟩
+  | .ctrL p => do
+      let s ← infer d p
+      let a::b::rest := s.left | none
+      require (decide (a = b))
+      scopedResult d ⟨a::rest, s.right⟩
+  | .ctrR p => do
+      let s ← infer d p
+      let a::b::rest := s.right | none
+      require (decide (a = b))
+      scopedResult d ⟨s.left, a::rest⟩
+  | .swapL i p => do
+      let s ← infer d p
+      let l ← swapAdj i s.left
+      scopedResult d ⟨l, s.right⟩
+  | .swapR i p => do
+      let s ← infer d p
+      let r ← swapAdj i s.right
+      scopedResult d ⟨s.left, r⟩
+  | .negL p => do
+      let s ← infer d p
+      let a::rest := s.right | none
+      scopedResult d ⟨.neg a::s.left, rest⟩
+  | .negR p => do
+      let s ← infer d p
+      let a::rest := s.left | none
+      scopedResult d ⟨rest, .neg a::s.right⟩
+  | .andL p => do
+      let s ← infer d p
+      let a::b::rest := s.left | none
+      scopedResult d ⟨.and a b::rest, s.right⟩
+  | .andR p q => do
+      let s ← infer d p
+      let t ← infer d q
+      let a::sr := s.right | none
+      let b::tr := t.right | none
+      require (decide (s.left = t.left) && decide (sr = tr))
+      scopedResult d ⟨s.left, .and a b::sr⟩
+  | .orL p q => do
+      let s ← infer d p
+      let t ← infer d q
+      let a::sl := s.left | none
+      let b::tl := t.left | none
+      require (decide (sl = tl) && decide (s.right = t.right))
+      scopedResult d ⟨.or a b::sl, s.right⟩
+  | .orR p => do
+      let s ← infer d p
+      let a::b::rest := s.right | none
+      scopedResult d ⟨s.left, .or a b::rest⟩
+  | .allL arg body p => do
+      let s ← infer d p
+      let a::rest := s.left | none
+      require (arg.scoped d && body.scoped (d.enter arg.ty) &&
+               decide (a = body.instantiate arg))
+      scopedResult d ⟨.all arg.ty body::rest, s.right⟩
+  | .allR ty body ctx p => do
+      require (ctx.scoped d && body.scoped (d.enter ty))
+      let s ← infer (d.enter ty) p
+      let u := ctx.weaken ty
+      require (decide (s = ⟨u.left, body::u.right⟩))
+      scopedResult d ⟨ctx.left, .all ty body::ctx.right⟩
+  | .exL ty body ctx p => do
+      require (ctx.scoped d && body.scoped (d.enter ty))
+      let s ← infer (d.enter ty) p
+      let u := ctx.weaken ty
+      require (decide (s = ⟨body::u.left, u.right⟩))
+      scopedResult d ⟨.ex ty body::ctx.left, ctx.right⟩
+  | .exR arg body p => do
+      let s ← infer d p
+      let a::rest := s.right | none
+      require (arg.scoped d && body.scoped (d.enter arg.ty) &&
+               decide (a = body.instantiate arg))
+      scopedResult d ⟨s.left, .ex arg.ty body::rest⟩
+
+def check (d : Depth) (p : Pf) (s : Seq) : Bool :=
+  decide (infer d p = some s)
+
+def Derives (d : Depth) (s : Seq) : Prop := ∃ p : Pf, infer d p = some s
+
+abbrev Checked (d : Depth) (s : Seq) :=
+  { p : Pf // infer d p = some s }
+
+def Theorem (a : Fm) : Prop := Derives ⟨0,0⟩ ⟨[],[a]⟩
+
+end Z2Source
+
+/-! Native kernel fixtures. These are object-source syntax checks, not claims
+    that their proof rules constitute metatheoretic axioms of Lean. -/
+
+/-! A finite, checked Hilbert wire for the lexical proof-facing ingress.
+The wire retains the frozen two axes. It is not a native primary
+HilbertDerivation, and its proof replay does not run either engine. -/
+namespace Z2LexicalHilbertIngress
+open Z2Source
+
+inductive Formula where
+  | bot | truth
+  | eqN (a b : Tm)
+  | mem (a : Tm) (x : Nat)
+  | neg (a : Formula)
+  | imp (a b : Formula)
+  | and (a b : Formula)
+  | or (a b : Formula)
+  | iff (a b : Formula)
+  | all (s : Ty) (a : Formula)
+  | ex (s : Ty) (a : Formula)
+  deriving DecidableEq, BEq, Repr
+
+namespace Formula
+def scopedB (d : Depth) : Formula → Bool
+  | .bot | .truth => true
+  | .eqN a b => a.scoped d && b.scoped d
+  | .mem a x => a.scoped d && decide (x < d.set)
+  | .neg a => a.scopedB d
+  | .imp a b | .and a b | .or a b | .iff a b => a.scopedB d && b.scopedB d
+  | .all s a | .ex s a => a.scopedB (d.enter s)
+
+def subst (s : Subst) : Formula → Formula
+  | .bot => .bot
+  | .truth => .truth
+  | .eqN a b => .eqN (a.subst s.num) (b.subst s.num)
+  | .mem a x => .mem (a.subst s.num) (s.set x)
+  | .neg a => .neg (a.subst s)
+  | .imp a b => .imp (a.subst s) (b.subst s)
+  | .and a b => .and (a.subst s) (b.subst s)
+  | .or a b => .or (a.subst s) (b.subst s)
+  | .iff a b => .iff (a.subst s) (b.subst s)
+  | .all t a => .all t (a.subst (s.lift t))
+  | .ex t a => .ex t (a.subst (s.lift t))
+
+def weaken (t : Ty) (a : Formula) : Formula := a.subst (Subst.shift t)
+def instantiate (w : Arg) (a : Formula) : Formula := a.subst (Subst.openArg w)
+
+def pointEq (x y : Nat) : Formula :=
+  .all .num (.iff (.mem (.var 0) x) (.mem (.var 0) y))
+
+def quote : Z2Source.Fm → Formula
+  | .bot => .bot
+  | .eqN a b => .eqN a b
+  | .eqS x y => pointEq x y
+  | .mem a x => .mem a x
+  | .neg a => .neg (quote a)
+  | .and a b => .and (quote a) (quote b)
+  | .or a b => .or (quote a) (quote b)
+  | .all s a => .all s (quote a)
+  | .ex s a => .ex s (quote a)
+
+def comp (a : Formula) : Formula :=
+  .ex .set (.all .num (.iff (.mem (.var 0) 0) (a.weaken .set)))
+
+def sealFree : List Ty → Formula → Formula
+  | [], a => a
+  | t :: ts, a => sealFree ts (.all t a)
+
+def alternatives : List Formula → Formula
+  | [] => .bot
+  | a :: as => .or a (alternatives as)
+
+def discharge : List Formula → Formula → Formula
+  | [], a => a
+  | g :: gs, a => discharge gs (.imp g a)
+end Formula
+
+abbrev F := Formula
+
+private def depthOf (xs : List Ty) : Depth := xs.foldl Depth.enter ⟨0,0⟩
+private def frameOf (d : Depth) : List Ty := List.replicate d.num .num ++ List.replicate d.set .set
+
+inductive Leaf where
+  | distribution (a b c : F)
+  | selfImplication (a : F)
+  | weakening (a b : F)
+  | caseAnalysis (a c : F)
+  | truthIntro
+  | falseElim (a : F)
+  | negIntro (a : F)
+  | negElim (a : F)
+  | andIntro (a b : F)
+  | andLeft (a b : F)
+  | andRight (a b : F)
+  | orLeft (a b : F)
+  | orRight (a b : F)
+  | orElim (a b c : F)
+  | iffIntro (a b : F)
+  | iffLeft (a b : F)
+  | iffRight (a b : F)
+  | allSpec (arg : Arg) (body : F)
+  | allDist (ty : Ty) (a b : F)
+  | allVacuous (ty : Ty) (a : F)
+  | exIntro (arg : Arg) (body : F)
+  | exElim (ty : Ty) (body conclusion : F)
+  | eqRefl (t : Tm)
+  | eqSubst (a b : Tm) (body : F)
+  | pa (law : PA)
+  | compClosed (frame : List Ty) (body : F)
+  | subsetInd
+  deriving Repr
+
+private def injective : F :=
+  .all .num (.all .num (.imp
+    (.eqN (.succ (.var 1)) (.succ (.var 0))) (.eqN (.var 1) (.var 0))))
+
+private def indHead : F :=
+  .all .set (.imp (.and (.mem .zero 0)
+    (.all .num (.imp (.mem (.var 0) 0) (.mem (.succ (.var 0)) 0))))
+    (.all .num (.mem (.var 0) 0)))
+
+def Leaf.formula (d : Depth) : Leaf → Option F
+  | .distribution a b c => some (.imp (.imp a (.imp b c)) (.imp (.imp a b) (.imp a c)))
+  | .selfImplication a => some (.imp a (.imp a a))
+  | .weakening a b => some (.imp a (.imp b a))
+  | .caseAnalysis a c => some (.imp (.imp a c) (.imp (.imp (.neg a) c) c))
+  | .truthIntro => some .truth
+  | .falseElim a => some (.imp .bot a)
+  | .negIntro a => some (.imp (.imp a .bot) (.neg a))
+  | .negElim a => some (.imp a (.imp (.neg a) .bot))
+  | .andIntro a b => some (.imp a (.imp b (.and a b)))
+  | .andLeft a b => some (.imp (.and a b) a)
+  | .andRight a b => some (.imp (.and a b) b)
+  | .orLeft a b => some (.imp a (.or a b))
+  | .orRight a b => some (.imp b (.or a b))
+  | .orElim a b c => some (.imp (.imp a c) (.imp (.imp b c) (.imp (.or a b) c)))
+  | .iffIntro a b => some (.imp (.imp a b) (.imp (.imp b a) (.iff a b)))
+  | .iffLeft a b => some (.imp (.iff a b) (.imp a b))
+  | .iffRight a b => some (.imp (.iff a b) (.imp b a))
+  | .allSpec w a =>
+      if w.scoped d && a.scopedB (d.enter w.ty) then
+        some (.imp (.all w.ty a) (a.instantiate w))
+      else none
+  | .allDist s a b => some (.imp (.all s (.imp a b)) (.imp (.all s a) (.all s b)))
+  | .allVacuous s a => some (.imp a (.all s (a.weaken s)))
+  | .exIntro w a =>
+      if w.scoped d && a.scopedB (d.enter w.ty) then
+        some (.imp (a.instantiate w) (.ex w.ty a))
+      else none
+  | .exElim s a b =>
+      some (.imp (.all s (.imp a (b.weaken s))) (.imp (.ex s a) b))
+  | .eqRefl t => some (.eqN t t)
+  | .eqSubst a b c =>
+      if a.scoped d && b.scoped d && c.scopedB (d.enter .num) then
+        some (.imp (.eqN a b) (.imp (c.instantiate (.num a)) (c.instantiate (.num b))))
+      else none
+  | .pa .succInjective => some injective
+  | .pa law => some (Formula.quote law.formula)
+  | .compClosed frame a =>
+      if a.scopedB ((depthOf frame).enter .num) then some (Formula.sealFree frame a.comp) else none
+  | .subsetInd => some indHead
+
+inductive Proof where
+  | ax (a : Leaf)
+  | mp (argument function : Proof)
+  | gen (sort : Ty) (body : Proof)
+  deriving Repr
+
+def Proof.infer (d : Depth) : Proof → Option F
+  | .ax a => do
+      let f ← a.formula d
+      if f.scopedB d then some f else none
+  | .mp x f => do
+      let a ← x.infer d
+      let .imp b c ← f.infer d | none
+      if a == b then some c else none
+  | .gen s p => return .all s (← p.infer (d.enter s))
+
+private def ax (a : Leaf) : Proof := .ax a
+private def ap (f x : Proof) : Proof := .mp x f
+
+private def reflImp (a : F) : Proof :=
+  ap (ap (ax (.distribution a (.imp a a) a))
+    (ax (.weakening a (.imp a a)))) (ax (.selfImplication a))
+
+private def lift (Γ : List F) (a : F) (p : Proof) : Proof :=
+  match Γ with
+  | [] => p
+  | b :: bs => lift bs (.imp b a) (ap (ax (.weakening a b)) p)
+
+private def applyAt (Γ : List F) (a b : F) (f x : Proof) : Proof :=
+  match Γ with
+  | [] => ap f x
+  | h :: hs =>
+    let df := lift hs
+      (.imp (.imp h (.imp a b)) (.imp (.imp h a) (.imp h b)))
+      (ax (.distribution h a b))
+    applyAt hs (.imp h a) (.imp h b)
+      (applyAt hs (.imp h (.imp a b)) (.imp (.imp h a) (.imp h b)) df f) x
+
+structure Local where
+  left : List F
+  right : F
+  proof : Proof
+  deriving Repr
+
+private def closed (Γ : List F) (a : F) (p : Proof) : Local := ⟨Γ,a,lift Γ a p⟩
+private def fromAx (d : Depth) (Γ : List F) (a : Leaf) : Option Local :=
+  (a.formula d).map (fun f => closed Γ f (ax a))
+private def nab (f x : Local) : Option Local := do
+  let .imp a b := f.right | none
+  if f.left == x.left && a == x.right then
+    some ⟨f.left,b,applyAt f.left a b f.proof x.proof⟩
+  else none
+
+private def localVar : (Γ : List F) → Nat → Option Local
+  | [], _ => none
+  | g :: gs, 0 => some ⟨g :: gs, g, lift gs (.imp g g) (reflImp g)⟩
+  | g :: gs, j+1 => do
+      let p ← localVar gs j
+      let w := lift gs (.imp p.right (.imp g p.right)) (ax (.weakening p.right g))
+      return ⟨g :: gs,p.right,applyAt gs p.right (.imp g p.right) w p.proof⟩
+
+private def lam (p : Local) : Option Local :=
+  match p.left with
+  | [] => none
+  | a :: Γ => some ⟨Γ,.imp a p.right,p.proof⟩
+
+private def feed (p : Local) (Γ : List F) (args : List Local) : Option Local := do
+  if args.map Local.right != p.left then none else
+    args.reverse.foldlM nab (closed Γ (Formula.discharge p.left p.right) p.proof)
+
+private def mapped (p : Local) (Γ : List F) (is : List Nat) : Option Local := do
+  feed p Γ (← is.mapM (localVar Γ))
+
+private def same (p : Local) (Γ : List F) (a : F) : Option Local :=
+  if p.left == Γ && p.right == a then some p else none
+
+private def leftOr (d : Depth) (p : Local) (b : F) : Option Local :=
+  fromAx d p.left (.orLeft p.right b) >>= (nab · p)
+private def rightOr (d : Depth) (a : F) (p : Local) : Option Local :=
+  fromAx d p.left (.orRight a p.right) >>= (nab · p)
+private def pair (d : Depth) (p q : Local) : Option Local := do
+  let f ← fromAx d p.left (.andIntro p.right q.right)
+  nab (← nab f p) q
+private def proj (d : Depth) (first : Bool) (p : Local) : Option Local := do
+  let .and a b := p.right | none
+  let h ← fromAx d p.left (if first then .andLeft a b else .andRight a b)
+  nab h p
+private def absurd (d : Depth) (p : Local) (a : F) : Option Local := do
+  nab (← fromAx d p.left (.falseElim a)) p
+private def contra (d : Depth) (pos neg : Local) : Option Local := do
+  nab (← nab (← fromAx d pos.left (.negElim pos.right)) pos) neg
+
+private def byOr (d : Depth) (q p r : Local) : Option Local := do
+  let .or a b := q.right | none
+  let f ← fromAx d q.left (.orElim a b p.right)
+  nab (← nab (← nab f (← lam p)) (← lam r)) q
+
+private def byClass (d : Depth) (a : F) (p q : Local) : Option Local := do
+  let _ :: Γ := p.left | none
+  let f ← fromAx d Γ (.caseAnalysis a p.right)
+  nab (← nab f (← lam p)) (← lam q)
+
+private def inject (d : Depth) (p : Local) : (rs : List F) → Nat → Option Local
+  | [], _ => none
+  | a :: as, 0 => do
+      let p ← same p p.left a
+      leftOr d p (Formula.alternatives as)
+  | a :: as, j+1 => do
+      let q ← inject d p as j
+      rightOr d a q
+
+private def mapRight (d : Depth) (q : Local) (out : List F) :
+    (src : List F) → List Nat → Option Local
+  | [], [] => absurd d q (Formula.alternatives out)
+  | a :: as, i :: is => do
+      let h ← localVar (a :: q.left) 0
+      let l ← inject d h out i
+      let t ← localVar (Formula.alternatives as :: q.left) 0
+      let r ← mapRight d t out as is
+      byOr d q l r
+  | _, _ => none
+
+private def slots (n : Nat) (start : Nat := 0) := (List.range n).map (· + start)
+
+/-- Discharge the literal weakened local hypotheses under a real generalization.
+No chosen model inhabitant; the older context is kept outside the new sort. -/
+private def genUnder (d : Depth) (s : Ty) (Γ : List F) (p : Local) : Option Local := do
+  if p.left != Γ.map (Formula.weaken s) then none else
+    let start := closed Γ (.all s (Formula.discharge p.left p.right)) (.gen s p.proof)
+    let out ← (List.range Γ.length).reverse.foldlM (fun h j => do
+      let .all _ (.imp a b) := h.right | none
+      let x ← localVar Γ j
+      let allX ← nab (← fromAx d Γ (.allVacuous s x.right)) x
+      nab (← nab (← fromAx d Γ (.allDist s a b)) h) allX) start
+    same out Γ (.all s p.right)
+
+private def spec (d : Depth) (w : Arg) (p : Local) : Option Local := do
+  let .all s b := p.right | none
+  if s != w.ty then none else nab (← fromAx d p.left (.allSpec w b)) p
+
+private def emitEx (d : Depth) (w : Arg) (b : F) (p : Local) : Option Local :=
+  fromAx d p.left (.exIntro w b) >>= (nab · p)
+
+private def receiveEx (d : Depth) (s : Ty) (b result : F) (q h : Local) : Option Local := do
+  let f ← fromAx d q.left (.exElim s b result)
+  nab (← nab f h) q
+
+private def implRaw (d : Depth) (p : Local) : Option Local := do
+  let .imp a b := p.right | none
+  let Γ := p.left
+  let f ← mapped p (a :: Γ) (slots Γ.length 1)
+  let left ← rightOr d (.neg a) (← nab f (← localVar (a :: Γ) 0))
+  let right ← leftOr d (← localVar (.neg a :: Γ) 0) b
+  byClass d a left right
+
+-- The two dialect bridges never manufacture an equality proof or a Set argument.
+private def rawImp (d : Depth) (p : Local) : Option Local := do
+  let .or (.neg a) b := p.right | none
+  let Γ := a :: p.left
+  let o ← mapped p Γ (slots p.left.length 1)
+  let le := .neg a :: Γ
+  let l ← absurd d (← contra d (← localVar le 1) (← localVar le 0)) b
+  let r ← localVar (b :: Γ) 0
+  lam (← byOr d o l r)
+
+private def iffDir (d : Depth) (forward : Bool) (q : Local) : Option Local := do
+  let .iff a b := q.right | none
+  let f ← fromAx d q.left (if forward then .iffLeft a b else .iffRight a b)
+  nab f q
+
+private def iffMake (d : Depth) (p q : Local) : Option Local := do
+  let .imp a b := p.right | none
+  let f ← fromAx d p.left (.iffIntro a b)
+  nab (← nab f p) q
+
+private def rawIffToNative (d : Depth) (q : Local) : Option Local := do
+  let l ← rawImp d (← proj d true q)
+  let r ← rawImp d (← proj d false q)
+  iffMake d l r
+
+private def nativeIffToRaw (d : Depth) (q : Local) : Option Local := do
+  pair d (← implRaw d (← iffDir d true q)) (← implRaw d (← iffDir d false q))
+
+private def rawIff (a b : F) : F := .and (.or (.neg a) b) (.or (.neg b) a)
+
+private def iffWire (d : Depth) (forward : Bool) (a b : F) : Option Local := do
+  let p := if forward then rawIff a b else .iff a b
+  let x ← localVar [p] 0
+  let out := if forward then rawIffToNative d x else nativeIffToRaw d x
+  lam (← out)
+
+private def allMap (d : Depth) (ty : Ty) (Γ : List F) (wire : Local) : Option Local := do
+  let .imp a b := wire.right | none
+  let all ← genUnder d ty Γ wire
+  nab (← fromAx d Γ (.allDist ty a b)) all
+
+private def freshArg : Ty → Arg
+  | .num => .num (.var 0)
+  | .set => .set 0
+
+private def exMap (d : Depth) (ty : Ty) (Γ : List F) (wire : Local) : Option Local := do
+  let .imp a b := wire.right | none
+  let T := Formula.ex ty b
+  let .ex _ bw := T.weaken ty | none
+  let wi := freshArg ty
+  let pΓ := a :: Γ.map (Formula.weaken ty)
+  let w ← mapped wire pΓ (slots Γ.length 1)
+  let x ← localVar pΓ 0
+  let z ← emitEx (d.enter ty) wi bw (← nab w x)
+  let g ← genUnder d ty Γ (← lam z)
+  let eΓ := Formula.ex ty a :: Γ
+  let g ← mapped g eΓ (slots Γ.length 1)
+  lam (← receiveEx d ty a T (← localVar eΓ 0) g)
+
+private def frameArgs : (ts : List Ty) → Depth → List Arg
+  | [], _ => []
+  | .num :: ts, d => Arg.num (.var d.num) :: frameArgs ts (d.enter .num)
+  | .set :: ts, d => Arg.set d.set :: frameArgs ts (d.enter .set)
+
+private def compAt (d : Depth) (body : F) : Option Local := do
+  let frame := frameOf d
+  let v ← fromAx d [] (.compClosed frame body)
+  let h ← (frameArgs frame ⟨0,0⟩).reverse.foldlM (fun p a => spec d a p) v
+  same h [] body.comp
+
+private def compRaw (d : Depth) (body : F) : Option Local := do
+  let b ← compAt d body
+  let dY := d.enter .set
+  let term ← iffWire (dY.enter .num) false (.mem (.var 0) 0) (body.weaken .set)
+  let w ← allMap dY .num [] term
+  let x ← exMap d .set [] w
+  nab x b
+
+private def succSub : Subst :=
+  ⟨fun | 0 => .succ (.var 0) | i+1 => .var (i+1), id⟩
+
+/-- The full old motive is not the primary induction leaf. Supply a fresh
+actual comprehension for the motive, then use the literal subset law. -/
+private def indRaw (d : Depth) (body : F) : Option Local := do
+  let C ← compAt d body
+  let p0 := body.instantiate (.num .zero)
+  let step := Formula.all .num (.or (.neg body) (body.subst succSub))
+  let prem := Formula.and p0 step
+  let out := Formula.all .num body
+  let dY := d.enter .set
+  let dI := dY.enter .num
+  let .ex _ g := body.comp | none
+  let Γ := [g,prem.weaken .set]
+  let graph ← localVar Γ 0
+  let known ← localVar Γ 1
+  let base ← proj dY true known
+  let bY ← nab (← iffDir dY false (← spec dY (.num .zero) graph)) base
+  let yi := Formula.mem (.var 0) 0
+  let childΓ := Γ.map (Formula.weaken .num)
+  let stepΓ := yi :: childΓ
+  let graphI ← localVar stepΓ 1
+  let knownI ← localVar stepΓ 2
+  let stepI ← rawImp dI (← spec dI (.num (.var 0)) (← proj dI false knownI))
+  let iB ← nab (← iffDir dI true (← spec dI (.num (.var 0)) graphI)) (← localVar stepΓ 0)
+  let sB ← nab stepI iB
+  let sY ← nab (← iffDir dI false
+    (← spec dI (.num (.succ (.var 0))) graphI)) sB
+  let pStep ← genUnder dY .num Γ (← lam sY)
+  let subset ← spec dY (.set 0) (← fromAx dY Γ .subsetInd)
+  let allY ← nab subset (← pair dY bY pStep)
+  let pt ← iffDir dI true (← spec dI (.num (.var 0)) (← localVar childΓ 0))
+  let allB ← nab (← allMap dY .num Γ pt) allY
+  let wire ← genUnder d .set [prem] (← lam allB)
+  let e ← mapped C [prem] []
+  implRaw d (← lam (← receiveEx d .set g out e wire))
+
+private structure Both where
+  forward : Local
+  backward : Local
+
+private def sameBoth (Γ : List F) (a b : F) : Option Both :=
+  if a == b then some ⟨closed Γ (.imp a a) (reflImp a),closed Γ (.imp a a) (reflImp a)⟩
+  else none
+
+private def negMap (d : Depth) (z : Local) : Option Local := do
+  let .imp b a := z.right | none
+  let Γ := .neg a :: z.left
+  let pΓ := b :: Γ
+  let neg ← localVar pΓ 1
+  let t ← mapped z pΓ (slots z.left.length 2)
+  let pos ← nab t (← localVar pΓ 0)
+  let cancel ← lam (← contra d pos neg)
+  lam (← nab (← fromAx d Γ (.negIntro b)) cancel)
+
+private def andMap (d : Depth) (l r : Local) : Option Local := do
+  let .imp a _ := l.right | none
+  let .imp b _ := r.right | none
+  let Γ := .and a b :: l.left
+  let p ← localVar Γ 0
+  let l ← mapped l Γ (slots l.left.length 1)
+  let r ← mapped r Γ (slots r.left.length 1)
+  let x ← nab l (← proj d true p)
+  let y ← nab r (← proj d false p)
+  lam (← pair d x y)
+
+private def orMap (d : Depth) (l r : Local) : Option Local := do
+  let .imp a a' := l.right | none
+  let .imp b b' := r.right | none
+  let Γ := .or a b :: l.left
+  let aΓ := a :: Γ
+  let bΓ := b :: Γ
+  let le ← mapped l aΓ (slots l.left.length 2)
+  let ri ← mapped r bΓ (slots r.left.length 2)
+  let x ← leftOr d (← nab le (← localVar aΓ 0)) b'
+  let y ← rightOr d a' (← nab ri (← localVar bΓ 0))
+  lam (← byOr d (← localVar Γ 0) x y)
+
+private def impMap (l r : Local) : Option Local := do
+  let .imp a' a := l.right | none
+  let .imp b _ := r.right | none
+  let Γ := a' :: .imp a b :: l.left
+  let le ← mapped l Γ (slots l.left.length 2)
+  let ri ← mapped r Γ (slots r.left.length 2)
+  let x ← nab le (← localVar Γ 0)
+  let y ← nab (← localVar Γ 1) x
+  lam (← lam (← nab ri y))
+
+private def iffMap (d : Depth) (l r : Both) : Option Local := do
+  let .imp a _ := l.forward.right | none
+  let .imp b _ := r.forward.right | none
+  let Γ := .iff a b :: l.forward.left
+  let f ← impMap l.backward r.forward
+  let h ← impMap r.backward l.forward
+  let f ← mapped f Γ (slots f.left.length 1)
+  let h ← mapped h Γ (slots h.left.length 1)
+  let v ← localVar Γ 0
+  let p ← nab f (← iffDir d true v)
+  let q ← nab h (← iffDir d false v)
+  lam (← iffMake d p q)
+
+private def shiftSetIndex (ty : Ty) (i : Nat) : Nat :=
+  if ty == .set then i+1 else i
+
+/-- Predicate congruence tracks the formal distinguished input slot, not
+whether two expressions become equal after specialization. -/
+private def pointCongr (d : Depth) (x y z : Nat) (s t : Subst) : (a : F) → Option Both
+  | .bot => sameBoth [Formula.pointEq x y] .bot .bot
+  | .truth => sameBoth [Formula.pointEq x y] .truth .truth
+  | .eqN a b => sameBoth [Formula.pointEq x y]
+      ((Formula.eqN a b).subst s) ((Formula.eqN a b).subst t)
+  | .mem n j => do
+      let E := Formula.pointEq x y
+      if j == z then
+        let p ← spec d (.num (n.subst s.num)) (← localVar [E] 0)
+        return ⟨← iffDir d true p, ← iffDir d false p⟩
+      else
+        sameBoth [E] ((Formula.mem n j).subst s) ((Formula.mem n j).subst t)
+  | .neg a => do
+      let l ← pointCongr d x y z s t a
+      return ⟨← negMap d l.backward, ← negMap d l.forward⟩
+  | .imp a b => do
+      let l ← pointCongr d x y z s t a
+      let r ← pointCongr d x y z s t b
+      return ⟨← impMap l.backward r.forward, ← impMap l.forward r.backward⟩
+  | .and a b => do
+      let l ← pointCongr d x y z s t a
+      let r ← pointCongr d x y z s t b
+      return ⟨← andMap d l.forward r.forward, ← andMap d l.backward r.backward⟩
+  | .or a b => do
+      let l ← pointCongr d x y z s t a
+      let r ← pointCongr d x y z s t b
+      return ⟨← orMap d l.forward r.forward, ← orMap d l.backward r.backward⟩
+  | .iff a b => do
+      let l ← pointCongr d x y z s t a
+      let r ← pointCongr d x y z s t b
+      return ⟨← iffMap d l r, ← iffMap d ⟨l.backward,l.forward⟩ ⟨r.backward,r.forward⟩⟩
+  | .all ty a => do
+      let h ← pointCongr (d.enter ty) (shiftSetIndex ty x) (shiftSetIndex ty y)
+        (shiftSetIndex ty z) (s.lift ty) (t.lift ty) a
+      let Γ := [Formula.pointEq x y]
+      return ⟨← allMap d ty Γ h.forward, ← allMap d ty Γ h.backward⟩
+  | .ex ty a => do
+      let h ← pointCongr (d.enter ty) (shiftSetIndex ty x) (shiftSetIndex ty y)
+        (shiftSetIndex ty z) (s.lift ty) (t.lift ty) a
+      let Γ := [Formula.pointEq x y]
+      return ⟨← exMap d ty Γ h.forward, ← exMap d ty Γ h.backward⟩
+
+private def setSubstRaw (d : Depth) (x y : Nat) (a : F) : Option Local := do
+  let p ← pointCongr d x y 0 (Subst.openArg (.set x)) (Subst.openArg (.set y)) a
+  let l ← same p.forward [Formula.pointEq x y]
+    (.imp (a.instantiate (.set x)) (a.instantiate (.set y)))
+  implRaw d (← lam (← implRaw d l))
+
+private def qleft (s : Seq) := s.left.map Formula.quote
+private def qright (s : Seq) := s.right.map Formula.quote
+private def goal (s : Seq) := Formula.discharge (qleft s) (Formula.alternatives (qright s))
+
+structure Work where
+  source : Seq
+  lowered : Local
+
+private def swapIdx (i j : Nat) :=
+  if i == j then i+1 else if i+1 == j then i else j
+
+private def lowerAx (d : Depth) (mark : Ax) : Option Local := do
+  match mark with
+  | .eqRefl (.num t) => fromAx d [] (.eqRefl t)
+  | .eqRefl (.set x) =>
+      let a := Formula.mem (.var 0) x
+      let f ← fromAx (d.enter .num) [] (.iffIntro a a)
+      let r := closed [] (.imp a a) (reflImp a)
+      genUnder d .num [] (← nab (← nab f r) r)
+  | .pa .succInjective =>
+      let a := Formula.eqN (.succ (.var 1)) (.succ (.var 0))
+      let b := Formula.eqN (.var 1) (.var 0)
+      let law ← fromAx d [] (.pa .succInjective)
+      let d1 := d.enter .num
+      let d2 := d1.enter .num
+      let law1 ← fromAx d1 [] (.pa .succInjective)
+      let first ← spec d1 (.num (.var 0)) law1
+      let law2 ← fromAx d2 [] (.pa .succInjective)
+      let first2 ← spec d2 (.num (.var 1)) law2
+      let second ← spec d2 (.num (.var 0)) first2
+      if second.right != .imp a b || law.right != injective ||
+         first.right != .all .num (.imp a b) then none else
+        genUnder d .num [] (← genUnder d1 .num [] (← implRaw d2 second))
+  | .pa law => fromAx d [] (.pa law)
+  | .eqSubst (.num a) (.num b) c =>
+      let Γ := [Formula.eqN a b]
+      let h ← fromAx d Γ (.eqSubst a b (Formula.quote c))
+      let h ← nab h (← localVar Γ 0)
+      implRaw d (← lam (← implRaw d h))
+  | .eqSubst (.set x) (.set y) body => setSubstRaw d x y (Formula.quote body)
+  | .ext x y =>
+      let g ← iffWire (d.enter .num) true (.mem (.var 0) x) (.mem (.var 0) y)
+      implRaw d (← allMap d .num [] g)
+  | .comp body => compRaw d (Formula.quote body)
+  | .ind body => indRaw d (Formula.quote body)
+  | _ => none
+
+/-- Structural conversion of an already checked source occurrence. The final
+wire is replayed independently at exactly its translated ordered panel. -/
+def lower (d : Depth) (p : Pf) : Option Work := do
+  let s ← Z2Source.infer d p
+  let Γ := qleft s
+  let rs := qright s
+  let aOut := Formula.alternatives rs
+  let run ← (match p with
+    | .ident _ => do inject d (← localVar Γ 0) rs 0
+    | .botL => do localVar Γ 0
+    | .ax m => do inject d (← lowerAx d m) rs 0
+    | .wkL _ p => do
+        let x ← lower d p
+        mapped x.lowered Γ (slots x.source.left.length 1)
+    | .ctrL p => do
+        let x ← lower d p
+        mapped x.lowered Γ (0 :: slots Γ.length)
+    | .swapL i p => do
+        let x ← lower d p
+        mapped x.lowered Γ ((List.range Γ.length).map (swapIdx i))
+    | .wkR _ p => do
+        let x ← lower d p
+        mapRight d x.lowered rs (qright x.source) (slots x.source.right.length 1)
+    | .ctrR p => do
+        let x ← lower d p
+        mapRight d x.lowered rs (qright x.source) (0 :: slots rs.length)
+    | .swapR i p => do
+        let x ← lower d p
+        mapRight d x.lowered rs (qright x.source) ((List.range rs.length).map (swapIdx i))
+    | .cut a p q => do
+        let l ← lower d p
+        let r ← lower d q
+        let n := l.source.left.length
+        let lt := (qright l.source).drop 1
+        let rt := qright r.source
+        let left ← mapped l.lowered Γ (slots n)
+        let arg := Formula.quote a
+        let hit ← mapped r.lowered (arg :: Γ)
+          (0 :: slots (r.source.left.length - 1) (n+1))
+        let hit ← mapRight d hit rs rt (slots rt.length lt.length)
+        let tail ← localVar (Formula.alternatives lt :: Γ) 0
+        let tail ← mapRight d tail rs lt (slots lt.length)
+        byOr d left hit tail
+    | .negL p => do
+        let x ← lower d p
+        let a :: _ := qright x.source | none
+        let q ← mapped x.lowered Γ (slots x.source.left.length 1)
+        let pos ← localVar (a :: Γ) 0
+        let neg ← localVar (a :: Γ) 1
+        let left ← absurd d (← contra d pos neg) aOut
+        let right ← localVar (aOut :: Γ) 0
+        byOr d q left right
+    | .negR p => do
+        let x ← lower d p
+        let a :: _ := qleft x.source | none
+        let left ← rightOr d (.neg a) x.lowered
+        let right ← leftOr d (← localVar (.neg a :: Γ) 0) x.lowered.right
+        byClass d a left right
+    | .andL p => do
+        let x ← lower d p
+        let conj ← localVar Γ 0
+        let a ← proj d true conj
+        let b ← proj d false conj
+        let ts ← (slots (Γ.length-1) 1).mapM (localVar Γ)
+        feed x.lowered Γ (a :: b :: ts)
+    | .andR p q => do
+        let x ← lower d p
+        let y ← lower d q
+        let a :: dt := qright x.source | none
+        let b :: _ := qright y.source | none
+        let tail := Formula.alternatives dt
+        let r ← mapped y.lowered (a :: Γ) (slots Γ.length 1)
+        let posΓ := b :: a :: Γ
+        let ab ← pair d (← localVar posΓ 1) (← localVar posΓ 0)
+        let hit ← leftOr d ab tail
+        let miss ← rightOr d (.and a b) (← localVar (tail :: a :: Γ) 0)
+        let yes ← byOr d r hit miss
+        let no ← rightOr d (.and a b) (← localVar (tail :: Γ) 0)
+        byOr d x.lowered yes no
+    | .orL p q => do
+        let x ← lower d p
+        let y ← lower d q
+        let a :: _ := qleft x.source | none
+        let b :: _ := qleft y.source | none
+        let sel ← localVar Γ 0
+        let l ← mapped x.lowered (a :: Γ) (0 :: slots (Γ.length-1) 2)
+        let r ← mapped y.lowered (b :: Γ) (0 :: slots (Γ.length-1) 2)
+        byOr d sel l r
+    | .orR p => do
+        let x ← lower d p
+        let a :: b :: dt := qright x.source | none
+        let tail := Formula.alternatives dt
+        let l ← leftOr d (← leftOr d (← localVar (a::Γ) 0) b) tail
+        let q ← localVar (Formula.or b tail :: Γ) 0
+        let r ← leftOr d (← rightOr d a (← localVar (b :: q.left) 0)) tail
+        let t ← rightOr d (.or a b) (← localVar (tail :: q.left) 0)
+        byOr d x.lowered l (← byOr d q r t)
+    | .allL w _ p => do
+        let x ← lower d p
+        let h ← spec d w (← localVar Γ 0)
+        let ts ← (slots (Γ.length-1) 1).mapM (localVar Γ)
+        feed x.lowered Γ (h :: ts)
+    | .exR w body p => do
+        let x ← lower d p
+        let a :: tail := qright x.source | none
+        let ex := Formula.ex w.ty (Formula.quote body)
+        let l ← leftOr d (← emitEx d w (Formula.quote body) (← localVar (a::Γ) 0))
+          (Formula.alternatives tail)
+        let r ← rightOr d ex (← localVar (Formula.alternatives tail :: Γ) 0)
+        byOr d x.lowered l r
+    | .allR ty body _ p => do
+        let dd := d.enter ty
+        let x ← lower dd p
+        let a :: _ := qright x.source | none
+        let _ :: tail := rs | none
+        let tail := Formula.alternatives tail
+        let pos ← rightOr d (.all ty (Formula.quote body)) (← localVar (tail :: Γ) 0)
+        let old := .neg tail :: Γ
+        let properΓ := old.map (Formula.weaken ty)
+        let q ← mapped x.lowered properΓ (slots Γ.length 1)
+        let yes ← localVar (a :: properΓ) 0
+        let noΓ := tail.weaken ty :: properΓ
+        let no ← absurd dd (← contra dd (← localVar noΓ 0) (← localVar noΓ 1)) a
+        let h ← byOr dd q yes no
+        let g ← genUnder d ty old h
+        byClass d tail pos (← leftOr d g tail)
+    | .exL ty body _ p => do
+        let x ← lower (d.enter ty) p
+        let q ← localVar Γ 0
+        let h ← genUnder d ty (Γ.drop 1) (← lam x.lowered)
+        let h ← mapped h Γ (slots (Γ.length-1) 1)
+        receiveEx d ty (Formula.quote body) aOut q h)
+  let h ← same run Γ aOut
+  return ⟨s,h⟩
+termination_by structural p
+
+inductive Hop where
+  | only | left | right
+  deriving DecidableEq, BEq, Repr
+
+inductive Origin where
+  | ident | botL | cut | wkL | wkR | ctrL | ctrR | swapL (i : Nat) | swapR (i : Nat)
+  | negL | negR | andL | andR | orL | orR
+  | allL (w : Arg) | allR (s : Ty) | exL (s : Ty) | exR (w : Arg)
+  | ax (mark : Ax)
+  deriving DecidableEq, BEq, Repr
+
+structure AtSource where
+  path : List Hop
+  frame : List Ty
+  origin : Origin
+  deriving DecidableEq, BEq, Repr
+
+/-- The actual entered mixed frame is retained alongside the two-axis wire.
+Endpoints and edited positions are not used to guess source addresses. -/
+def origins (frame : List Ty) (path : List Hop) : Pf → List AtSource
+  | .ident _ => [⟨path,frame,.ident⟩]
+  | .ax a => [⟨path,frame,.ax a⟩]
+  | .botL => [⟨path,frame,.botL⟩]
+  | .cut _ p q => ⟨path,frame,.cut⟩ :: origins frame (path++[.left]) p ++ origins frame (path++[.right]) q
+  | .wkL _ p => ⟨path,frame,.wkL⟩ :: origins frame (path++[.only]) p
+  | .wkR _ p => ⟨path,frame,.wkR⟩ :: origins frame (path++[.only]) p
+  | .ctrL p => ⟨path,frame,.ctrL⟩ :: origins frame (path++[.only]) p
+  | .ctrR p => ⟨path,frame,.ctrR⟩ :: origins frame (path++[.only]) p
+  | .swapL i p => ⟨path,frame,.swapL i⟩ :: origins frame (path++[.only]) p
+  | .swapR i p => ⟨path,frame,.swapR i⟩ :: origins frame (path++[.only]) p
+  | .negL p => ⟨path,frame,.negL⟩ :: origins frame (path++[.only]) p
+  | .negR p => ⟨path,frame,.negR⟩ :: origins frame (path++[.only]) p
+  | .andL p => ⟨path,frame,.andL⟩ :: origins frame (path++[.only]) p
+  | .andR p q => ⟨path,frame,.andR⟩ :: origins frame (path++[.left]) p ++ origins frame (path++[.right]) q
+  | .orL p q => ⟨path,frame,.orL⟩ :: origins frame (path++[.left]) p ++ origins frame (path++[.right]) q
+  | .orR p => ⟨path,frame,.orR⟩ :: origins frame (path++[.only]) p
+  | .allL w _ p => ⟨path,frame,.allL w⟩ :: origins frame (path++[.only]) p
+  | .allR s _ _ p => ⟨path,frame,.allR s⟩ :: origins (s::frame) (path++[.only]) p
+  | .exL s _ _ p => ⟨path,frame,.exL s⟩ :: origins (s::frame) (path++[.only]) p
+  | .exR w _ p => ⟨path,frame,.exR w⟩ :: origins frame (path++[.only]) p
+
+inductive Refusal where
+  | invalidSource
+  | wrongMode
+  | frontier (src : AtSource)
+  | lowering
+  | targetReplay
+  deriving DecidableEq, BEq, Repr
+
+private def supportedAx : Ax → Bool
+  | .pa _ | .eqRefl _ | .eqSubst (.num _) (.num _) _ | .eqSubst (.set _) (.set _) _
+  | .ext _ _ | .comp _ | .ind _ => true
+  | _ => false
+
+private def frontier (s : AtSource) : Bool :=
+  match s.origin with
+  | .ax a => !supportedAx a
+  | _ => false
+
+structure Accepted (d : Depth) (p : Pf) where
+  old : Seq
+  oldValid : Z2Source.infer d p = some old
+  sourceFrame : List Ty
+  exactFrame : depthOf sourceFrame = d
+  image : Work
+  exactImage : lower d p = some image
+  newValid : image.lowered.proof.infer d = some (goal old)
+
+def Accepted.newProof {d : Depth} {p : Pf} (e : Accepted d p) : Proof :=
+  e.image.lowered.proof
+
+def Accepted.roleTrace {d : Depth} {p : Pf} (e : Accepted d p) : List AtSource :=
+  origins e.sourceFrame [] p
+
+private def runFor (d : Depth) (frame : List Ty) (hf : depthOf frame = d) (p : Pf) :
+    Except Refusal (Accepted d p) := do
+  match he : Z2Source.infer d p with
+  | none => throw .invalidSource
+  | some s =>
+      if let some a := (origins frame [] p).find? frontier then throw (.frontier a)
+      match hl : lower d p with
+      | none => throw .lowering
+      | some x =>
+          if ht : x.lowered.proof.infer d = some (goal s) then
+            return ⟨s,he,frame,hf,x,hl,ht⟩
+          else throw .targetReplay
+
+/-- Enter an explicitly authenticated old mixed frame. At closed ingress
+there is only the empty frame. -/
+def runAt (frame : List Ty) (p : Pf) : Except Refusal (Accepted (depthOf frame) p) :=
+  runFor (depthOf frame) frame rfl p
+
+def run (d : Depth) (p : Pf) : Except Refusal (Accepted d p) := do
+  let frame := frameOf d
+  if h : depthOf frame = d then runFor d frame h p else throw .wrongMode
+
+private def closeFold (a : Z2Source.Fm) (p : Proof) : Option Proof := do
+  let f := Formula.quote a
+  let pr := Local.mk [] (.or f .bot) p
+  let px ← localVar [f] 0
+  let bx ← localVar [.bot] 0
+  let bot ← absurd ⟨0,0⟩ bx f
+  let q ← byOr ⟨0,0⟩ pr px bot
+  return q.proof
+
+structure Closed (p : Pf) where
+  oldGoal : Z2Source.Fm
+  oldValid : Z2Source.infer ⟨0,0⟩ p = some ⟨[],[oldGoal]⟩
+  entered : Accepted ⟨0,0⟩ p
+  exactFold : entered.old = ⟨[],[oldGoal]⟩
+  newProof : Proof
+  exactClosing : closeFold oldGoal entered.newProof = some newProof
+  newValid : newProof.infer ⟨0,0⟩ = some (Formula.quote oldGoal)
+
+def Closed.roleTrace {p : Pf} (c : Closed p) : List AtSource := c.entered.roleTrace
+
+def runClosed (p : Pf) : Except Refusal (Closed p) := do
+  match hs : Z2Source.infer ⟨0,0⟩ p with
+  | none => throw .invalidSource
+  | some ⟨[],[a]⟩ =>
+      let x ← runAt [] p
+      if hm : x.old = ⟨[],[a]⟩ then
+        match hc : closeFold a x.newProof with
+        | none => throw .lowering
+        | some q =>
+            if hz : q.infer ⟨0,0⟩ = some (Formula.quote a) then
+              return ⟨a,hs,x,hm,q,hc,hz⟩
+            else throw .targetReplay
+      else throw .targetReplay
+  | some _ => throw .wrongMode
+
+
+end Z2LexicalHilbertIngress
+
+
+
+
+/-! A small independent SignedBook checkpoint. Comp and subset-Ind are their
+signed/delivery collars, not entire primary producers. EqSubst is its exact
+seven-row symbolic section. No raw dispatch or physical readiness is
+asserted here. -/
+
+namespace Z2LexicalSignedBook
+
+open Z2Source
+abbrev Formula := Z2LexicalHilbertIngress.Formula
+abbrev Leaf := Z2LexicalHilbertIngress.Leaf
+abbrev Site := List Nat
+
+/-- Primary nominal rows, not old formula degree or physical fuel. -/
+def arrow (r s : Nat) : Nat := max r (s + 1) + 1
+
+def rank : Formula → Nat
+  | .bot | .eqN .. | .mem .. => 0
+  | .truth => arrow 0 0
+  | .neg a => arrow (rank a) 0
+  | .imp a b => arrow (rank a) (rank b)
+  | .and a b => arrow (arrow (rank a) (arrow (rank b) 0)) 0
+  | .or a b => arrow (arrow (rank a) 0) (arrow (arrow (rank b) 0) 0)
+  | .iff a b => arrow (arrow (arrow (rank a) (rank b)) (arrow (arrow (rank b) (rank a)) 0)) 0
+  | .all _ a => rank a + 2
+  | .ex _ a => arrow (arrow (rank a) 0 + 2) 0
+
+@[simp] theorem rank_subst (s : Subst) (a : Formula) :
+    rank (a.subst s) = rank a := by
+  induction a generalizing s <;> simp [rank, Z2LexicalHilbertIngress.Formula.subst, *]
+
+@[simp] theorem rank_weaken (s : Ty) (a : Formula) :
+    rank (a.weaken s) = rank a := rank_subst _ _
+
+@[simp] theorem rank_instantiate (w : Arg) (a : Formula) :
+    rank (a.instantiate w) = rank a := rank_subst _ _
+
+/-- Closed primary producer's common Comp threshold after the literal m
+parameter closures. Frame order is retained separately in the marker. -/
+def compCap (r m : Nat) : Nat := r + 20 + m * (max r 1 + 16) + m * (m - 1)
+
+def linkedCap (sourceWidth : Nat) (result : Formula) : Nat :=
+  max sourceWidth (max (rank result + 1) 2)
+
+theorem linked_observer_fits (sourceWidth : Nat) (result : Formula) :
+    rank result + 1 ≤ linkedCap sourceWidth result ∧
+    2 ≤ linkedCap sourceWidth result ∧
+    sourceWidth ≤ linkedCap sourceWidth result := by
+  unfold linkedCap
+  omega
+
+inductive Port where
+  | proof (a : Formula)
+  | kont (a : Formula)
+  | marker (owner : Site) (frame : List Ty) (body : Formula)
+  deriving DecidableEq, BEq, Repr
+
+def Port.width : Port → Nat
+  | .proof a => rank a
+  | .kont a => rank a + 1
+  | .marker _ _ a => rank a + 2
+
+inductive Param where
+  | unit | number (n : Tm) | disequality (x y : Tm)
+  deriving DecidableEq, BEq, Repr
+
+inductive Test where
+  | absent | equal (x y : Tm) | unequal (x y : Tm)
+  deriving DecidableEq, BEq, Repr
+
+/-- In a Call the ordered operand syntax and particular guard cast are both
+kept. A generated Open forward is not an authored proper child. -/
+inductive Op where
+  | call (target : Nat) (param : Param) (args : List Nat) (cast : Test := .absent)
+  | save (target : Port) (saved : Nat) (caps : List Nat) (body after : Nat)
+  | chooseNum (x y : Tm) (equal unequal : Nat)
+  | pack (owner : Nat) (n : Tm) (payload after : Nat)
+  | openPack (owner : Nat) (n : Tm) (token caller : Nat) (forward : Nat)
+  | batch (n : Tm) (previous base step : Nat) (body exit : Nat)
+  | indExit (n : Tm) (head baseOffset : Nat) -- base is actual n + 1, see exitFrame
+  deriving DecidableEq, BEq, Repr
+
+structure Row where
+  frame : List Port
+  grade : Nat
+  op : Op
+  guard : Test := .absent
+  deriving DecidableEq, BEq, Repr
+
+structure Section where
+  site : Site
+  endpoint : Formula
+  cap : Nat
+  entries : List Nat
+  rows : List Row
+  deriving DecidableEq, BEq, Repr
+
+def packedFieldSlots : List Nat := [2,0]
+
+def compRows (site : Site) (frame : List Ty) (body : Formula) : List Row :=
+  let d := body.weaken .set
+  let n := Tm.var 0
+  let m : Formula := .mem n 0
+  let owner := Port.marker site frame body
+  [⟨[.proof d,.kont m,owner],1,.pack 2 n 0 1,.absent⟩,
+   ⟨[.proof m,.proof d,.kont m,owner],0,.call 2 .unit [0],.absent⟩,
+   ⟨[.proof m,.kont d,owner],0,.openPack 2 n 0 1 3,.absent⟩,
+   ⟨[.kont d,.proof d],0,.call 0 .unit [1],.absent⟩]
+
+def eqRows (x y : Tm) (body : Formula) : List Row :=
+  let a := body.instantiate (.num x)
+  let b := body.instantiate (.num y)
+  let e : Formula := .eqN x y
+  let q : Formula := .imp a b
+  let f : Formula := .imp e q
+  let idA : Formula := .imp a a
+  let plus := Test.equal x y
+  let minus := Test.unequal x y
+  [⟨[.kont f],rank body + 16,.save (.proof f) 1 [] 1 6,.absent⟩,
+   ⟨[.proof e,.kont q],1,.chooseNum x y 2 5,.absent⟩,
+   ⟨[.proof e,.kont q],1,.save (.proof idA) 0 [] 3 4,plus⟩,
+   ⟨[.proof a,.kont a],0,.call 1 .unit [0],plus⟩,
+   ⟨[.proof idA,.proof e,.kont q],0,.call 2 .unit [0] plus,plus⟩,
+   ⟨[.proof e,.kont q],1,.call 0 (.disequality x y) [],minus⟩,
+   ⟨[.proof f,.kont f],rank body + 15,.call 1 .unit [0],.absent⟩]
+
+def token (t : Tm) : Formula := .mem t 0
+def stepAt (t : Tm) : Formula := .imp (token t) (token (.succ t))
+def steps : Formula := .all .num (stepAt (.var 0))
+
+/-- n and the template's i have distinct source roles; the per-instance
+parameter assignment and the precise dependent endpoint may vary at run time. -/
+def indRows : List Row :=
+  let n := Tm.var 0
+  let i := Tm.var 1
+  let kNext := Port.kont (token (.succ i))
+  let a := Port.proof (token i)
+  let step := Port.proof steps
+  let ctl := Port.kont (stepAt i)
+  [⟨[.kont (token n),.proof (token .zero),step],2,.batch n 0 1 2 1 4,.absent⟩,
+   ⟨[a,step,kNext],1,.save ctl 0 [0,2] 2 3,.absent⟩,
+   ⟨[.proof (stepAt i),a,kNext],0,.call 0 .unit [1,2],.absent⟩,
+   ⟨[ctl,a,step,kNext],0,.call 2 (.number i) [0],.absent⟩,
+   ⟨[.kont (token .zero),.proof (token .zero)],1,.indExit n 0 1,.absent⟩]
+
+def num : Nat → Tm
+  | 0 => .zero
+  | n + 1 => .succ (num n)
+
+def kAt (n : Nat) : Port := .kont (token (num n))
+
+/-- Actual post-initializer frame, not the fixed two-slot delivery view. -/
+def exitFrame (n : Nat) : List Port :=
+  (List.range n).map kAt ++ [kAt n,.proof (token .zero),.proof steps]
+
+theorem exitFrame_base (n : Nat) :
+    (exitFrame n)[n+1]? = some (.proof (token .zero)) := by
+  rw [exitFrame, List.getElem?_append_right]
+  · simp
+  · simp
+
+theorem exitFrame_head (n : Nat) : (exitFrame n)[0]? = some (kAt 0) := by
+  cases n with
+  | zero => rfl
+  | succ n =>
+    rw [exitFrame, List.getElem?_append_left]
+    · simp
+    · simp
+
+theorem zero_preserves_original_caller :
+    exitFrame 0 = [kAt 0,.proof (token .zero),.proof steps] := rfl
+
+def Row.frameFits (v : Nat) (r : Row) : Prop :=
+  ∀ p ∈ r.frame, p.width ≤ v
+
+private theorem compRows_fits (site : Site) (frame : List Ty) (body : Formula)
+    (r : Row) (h : r ∈ compRows site frame body) :
+    r.frameFits (compCap (rank body) frame.length) := by
+  simp [compRows] at h
+  rcases h with (rfl | rfl | rfl | rfl) <;>
+    simp [Row.frameFits, Port.width, rank] <;> unfold compCap <;> omega
+
+private theorem eqRows_fits (x y : Tm) (body : Formula) (r : Row)
+    (h : r ∈ eqRows x y body) : r.frameFits (rank body + 16) := by
+  simp [eqRows] at h
+  rcases h with (rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;>
+    simp [Row.frameFits, Port.width, rank, arrow] <;> omega
+
+private theorem indRows_fits (r : Row) (h : r ∈ indRows) : r.frameFits 20 := by
+  simp [indRows] at h
+  rcases h with (rfl | rfl | rfl | rfl | rfl) <;>
+    simp [Row.frameFits, Port.width, token, stepAt, steps, rank, arrow]
+
+/-- This admission uses the actual frozen checked leaf, not a claim that
+some old proof exists at the same endpoint. -/
+def emit (d : Depth) (site : Site) (leaf : Leaf) : Option Section := do
+  let endpoint ← (Z2LexicalHilbertIngress.Proof.ax leaf).infer d
+  match leaf with
+  | .compClosed frame body =>
+      return ⟨site,endpoint,compCap (rank body) frame.length,[0,2],compRows site frame body⟩
+  | .eqSubst x y body =>
+      return ⟨site,endpoint,rank body + 16,[0],eqRows x y body⟩
+  | .subsetInd => return ⟨site,endpoint,20,[0],indRows⟩
+  | _ => none
+
+def check (d : Depth) (site : Site) (leaf : Leaf) (claimed : Section) : Bool :=
+  decide (emit d site leaf = some claimed)
+
+theorem check_exact {d : Depth} {site : Site} {leaf : Leaf} {s : Section} :
+    check d site leaf s = true ↔ emit d site leaf = some s := by simp [check]
+
+theorem emitted_cap {d : Depth} {site : Site} {leaf : Leaf} {s : Section}
+    (h : emit d site leaf = some s) : ∀ r ∈ s.rows, r.frameFits s.cap := by
+  cases hi : (Z2LexicalHilbertIngress.Proof.ax leaf).infer d with
+  | none => simp [emit, hi] at h
+  | some a =>
+      cases leaf <;> simp [emit, hi] at h
+      · subst s; exact eqRows_fits _ _ _
+      · subst s; exact compRows_fits _ _ _
+      · subst s; exact indRows_fits
+
+def Op.slots : Op → List Nat
+  | .call k _ ps _ => k :: ps
+  | .save _ _ cs _ _ => cs
+  | .chooseNum .. => []
+  | .pack owner _ payload _ => [owner,payload]
+  | .openPack owner _ token caller _ => [owner,token,caller]
+  | .batch _ previous base step _ _ => [previous,base,step]
+  | .indExit _ head _ => [head]
+
+def Row.slotsFit (r : Row) : Prop :=
+  ∀ i ∈ r.op.slots, i < r.frame.length
+
+private theorem compRows_slots (site : Site) (frame : List Ty) (body : Formula)
+    (r : Row) (h : r ∈ compRows site frame body) : r.slotsFit := by
+  simp [compRows] at h
+  rcases h with (rfl | rfl | rfl | rfl) <;> simp [Row.slotsFit, Op.slots]
+
+private theorem eqRows_slots (x y : Tm) (body : Formula) (r : Row)
+    (h : r ∈ eqRows x y body) : r.slotsFit := by
+  simp [eqRows] at h
+  rcases h with (rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;> simp [Row.slotsFit, Op.slots]
+
+private theorem indRows_slots (r : Row) (h : r ∈ indRows) : r.slotsFit := by
+  simp [indRows] at h
+  rcases h with (rfl | rfl | rfl | rfl | rfl) <;> simp [Row.slotsFit, Op.slots]
+
+theorem emitted_operand_bounds {d : Depth} {site : Site} {leaf : Leaf} {s : Section}
+    (h : emit d site leaf = some s) : ∀ r ∈ s.rows, r.slotsFit := by
+  cases hi : (Z2LexicalHilbertIngress.Proof.ax leaf).infer d with
+  | none => simp [emit, hi] at h
+  | some a =>
+      cases leaf <;> simp [emit, hi] at h
+      · subst s; exact eqRows_slots _ _ _
+      · subst s; exact compRows_slots _ _ _
+      · subst s; exact indRows_slots
+
+/-- Scope-checked entry from two literal old axiom classes. This attaches a
+normalized leaf section, NOT the old-proof raw/native dialect adapters. Full
+old Ind is not silently identified with the subset-Ind template. -/
+def emitOldLeaf (d : Depth) (site : Site) (pf : Pf) : Option Section := do
+  let .ax ax := pf | none
+  let _ ← Z2Source.infer d pf
+  match ax with
+  | .comp body =>
+      let frame : List Ty := List.replicate d.num .num ++ List.replicate d.set .set
+      emit d site (.compClosed frame (Z2LexicalHilbertIngress.Formula.quote body))
+  | .eqSubst (.num x) (.num y) body =>
+      emit d site (.eqSubst x y (Z2LexicalHilbertIngress.Formula.quote body))
+  | _ => none
+
+
+end Z2LexicalSignedBook
+
+
+namespace Z2LexicalHilbertIngressTotal
+open Lean Z2Source Z2LexicalHilbertIngress
+abbrev F := Z2LexicalHilbertIngress.Formula
+abbrev P := Z2LexicalHilbertIngress.Proof
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+def compSub (s t : Subst) : Subst :=
+  ⟨fun i => (s.num i).subst t.num, fun i => t.set (s.set i)⟩
+
+private theorem eqSub {s t : Subst}
+    (hn : ∀ i, s.num i = t.num i) (hs : ∀ i, s.set i = t.set i) : s = t := by
+  cases s
+  cases t
+  congr
+  · exact funext hn
+  · exact funext hs
+
+private theorem tmRenameOpen (a : Tm) (s : Subst) :
+    (a.rename (·+1)).subst (s.lift .num).num = (a.subst s.num).rename (·+1) := by
+  induction a <;> simp_all [Tm.rename,Tm.subst,Subst.lift]
+
+private theorem compLift (s t : Subst) (ty : Ty) :
+    compSub (s.lift ty) (t.lift ty) = (compSub s t).lift ty := by
+  cases ty with
+  | num =>
+    apply eqSub
+    · intro i
+      cases i with
+      | zero => rfl
+      | succ j => exact tmRenameOpen (s.num j) t
+    · intro i
+      rfl
+  | set =>
+    apply eqSub
+    · intro i; rfl
+    · intro i
+      cases i <;> rfl
+
+private theorem compTm (a : Tm) (s t : Subst) :
+    (a.subst s.num).subst t.num = a.subst (compSub s t).num := by
+  induction a <;> simp_all [Tm.subst,compSub]
+
+theorem formulaSubCompose (a : F) (s t : Subst) :
+    (a.subst s).subst t = a.subst (compSub s t) := by
+  induction a generalizing s t
+  case all ty a ih =>
+    simp only [Formula.subst]
+    rw [ih,compLift]
+  case ex ty a ih =>
+    simp only [Formula.subst]
+    rw [ih,compLift]
+  all_goals simp_all [Formula.subst,compTm,compSub]
+
+private theorem tmSubIdent (a : Tm) : a.subst Tm.var = a := by
+  induction a <;> simp_all [Tm.subst]
+
+private theorem liftId (ty : Ty) : (Subst.identity.lift ty) = Subst.identity := by
+  cases ty <;> apply eqSub <;> intro i <;> cases i <;> rfl
+
+theorem formulaSubIdent (a : F) : a.subst Subst.identity = a := by
+  induction a
+  case all ty a ih => simp only [Formula.subst,liftId,ih]
+  case ex ty a ih => simp only [Formula.subst,liftId,ih]
+  all_goals simp_all [Formula.subst,Subst.identity,tmSubIdent]
+
+theorem freshOpenShift (ty : Ty) (a : F) :
+    (a.subst ((Subst.shift ty).lift ty)).instantiate (Z2LexicalHilbertIngress.freshArg ty) = a := by
+  unfold Formula.instantiate
+  rw [formulaSubCompose]
+  have eq : compSub ((Subst.shift ty).lift ty) (Subst.openArg (Z2LexicalHilbertIngress.freshArg ty)) =
+      Subst.identity := by
+    cases ty <;> apply eqSub <;> intro i <;> cases i <;> rfl
+  rw [eq,formulaSubIdent]
+
+end Z2LexicalHilbertIngressTotal
+
+
+
+/-! An isolated closed-book entry: checked old singleton and exact closed
+wire, selected source-owned collars, and the actual typed boot/observer
+interface. This exports a static At shape, not an installed heap or execution. -/
+
+namespace Z2LexicalClosedBookEntry
+
+open Z2Source
+abbrev Formula := Z2LexicalHilbertIngress.Formula
+abbrev Wire := Z2LexicalHilbertIngress.Proof
+abbrev Leaf := Z2LexicalHilbertIngress.Leaf
+abbrev Site := Z2LexicalSignedBook.Site
+abbrev Section := Z2LexicalSignedBook.Section
+
+def closedDepth : Depth := ⟨0,0⟩
+
+inductive Covered where
+  | refl (site : Site) (depth : Depth) (term : Tm)
+  | signed (depth : Depth) (sec : Section)
+  deriving Repr
+
+inductive ClaimClass where
+  | refl | signed | residual
+  deriving DecidableEq, BEq, Repr
+
+/-- One leaf of the exact normalized wire. Residual is explicit and cannot
+be mistaken for installed executable code. -/
+structure LeafAt where
+  site : Site
+  depth : Depth
+  leaf : Leaf
+  cover : Option Covered
+  deriving Repr
+
+def LeafAt.classify (x : LeafAt) : ClaimClass :=
+  match x.cover with
+  | some (.refl ..) => .refl
+  | some (.signed ..) => .signed
+  | none => .residual
+
+def leafAt (d : Depth) (site : Site) (leaf : Leaf) : LeafAt :=
+  let found : Option Covered :=
+    match leaf with
+    | .eqRefl t =>
+      if (Z2LexicalHilbertIngress.Proof.ax leaf).infer d == some (.eqN t t) then
+        some (.refl site d t)
+      else none
+    | _ => (Z2LexicalSignedBook.emit d site leaf).map (.signed d)
+  ⟨site,d,leaf,found⟩
+
+/-- The path alphabet is literal: MP argument=0, function=1, Gen child=0.
+Following an actual value at runtime is not part of this traversal. -/
+def traceLeaves (d : Depth) (site : Site) : Wire → List LeafAt
+  | .ax leaf => [leafAt d site leaf]
+  | .mp x f => traceLeaves d (site ++ [0]) x ++ traceLeaves d (site ++ [1]) f
+  | .gen s body => traceLeaves (d.enter s) (site ++ [0]) body
+
+def sectionWidth : Covered → Nat
+  | .refl .. => 1
+  | .signed _ sec => sec.cap
+
+def admittedWidth (xs : List LeafAt) : Nat :=
+  xs.foldr (fun x n => max n ((x.cover.map sectionWidth).getD 0)) 0
+
+theorem admittedWidth_covers {xs : List LeafAt} {x : LeafAt}
+    (h : x ∈ xs) : ((x.cover.map sectionWidth).getD 0) ≤ admittedWidth xs := by
+  induction xs with
+  | nil => simp at h
+  | cons y ys ih =>
+      change _ ≤ max (admittedWidth ys) ((y.cover.map sectionWidth).getD 0)
+      rcases List.mem_cons.mp h with rfl | h
+      · exact Nat.le_max_right ..
+      · exact Nat.le_trans (ih h) (Nat.le_max_left ..)
+
+/-- Width for the verified entry and the manifested collars; compiling
+every residual producer would additionally require its full source bound. -/
+def entryWidth (goal : Formula) (manifest : List LeafAt) : Nat :=
+  Z2LexicalSignedBook.linkedCap (admittedWidth manifest) goal
+
+inductive Port where
+  | proof (a : Formula)
+  | kont (a : Formula)
+  | protectedReceipt (nameIndex scalarIndex : Nat)
+  deriving DecidableEq, BEq, Repr
+
+def Port.width : Port → Nat
+  | .proof a => Z2LexicalSignedBook.rank a
+  | .kont a => Z2LexicalSignedBook.rank a + 1
+  | .protectedReceipt .. => 0
+
+inductive Role where
+  | bootSave | observeBeforeFirst | dormantNext | impossibleNext | sourceAfter
+  deriving DecidableEq, BEq, Repr
+
+/-- First and Next below are the literal otherwise-dormant primary stub.
+They are not executed by the proof-return observation. Next has the constant
+False relation; its body has no legal input. -/
+inductive Head where
+  | save (target : Port) (saved : Nat) (captures : List Nat) (body after : Nat)
+  | firstProtected (nameIndex after : Nat)
+  | nextFalse (nameIndex token after : Nat)
+  | absurdNextParameter
+  | closedWireHandoff
+  deriving DecidableEq, BEq, Repr
+
+structure EntryRow where
+  role : Role
+  frame : List Port
+  grade : Nat
+  head : Head
+  deriving DecidableEq, BEq, Repr
+
+/-- The primary protected name is the name at index zero. This is a
+symbolic name index, not an address of a preinstalled receipt. -/
+def protectedIndex : Nat := 0
+
+def bootRows (cap : Nat) (goal : Formula) : List EntryRow :=
+  [⟨.bootSave,[],cap+1,.save (.kont goal) 2 [] 1 4⟩,
+   ⟨.observeBeforeFirst,[.proof goal],2,.firstProtected protectedIndex 2⟩,
+   ⟨.dormantNext,[.protectedReceipt protectedIndex 0,.proof goal],1,.nextFalse protectedIndex 0 3⟩,
+   -- Hypothetical legal Next branch has two receipts; its parameter is false.
+   ⟨.impossibleNext,[.protectedReceipt protectedIndex 0,.protectedReceipt protectedIndex 1,.proof goal],0,
+      .absurdNextParameter⟩,
+   ⟨.sourceAfter,[.kont goal],cap,.closedWireHandoff⟩]
+
+structure Plan (p : Pf) where
+  closed : Z2LexicalHilbertIngress.Closed p
+
+def Plan.goal {p : Pf} (b : Plan p) : Formula :=
+  Z2LexicalHilbertIngress.Formula.quote b.closed.oldGoal
+
+def Plan.wire {p : Pf} (b : Plan p) : Wire := b.closed.newProof
+
+theorem Plan.exactWire {p : Pf} (b : Plan p) :
+    b.wire.infer closedDepth = some b.goal := b.closed.newValid
+
+def Plan.manifest {p : Pf} (b : Plan p) : List LeafAt := traceLeaves closedDepth [] b.wire
+
+def Plan.cap {p : Pf} (b : Plan p) : Nat := entryWidth b.goal b.manifest
+
+def Plan.rows {p : Pf} (b : Plan p) : List EntryRow := bootRows b.cap b.goal
+
+def Plan.residual {p : Pf} (b : Plan p) : List LeafAt :=
+  b.manifest.filter (fun x => x.classify == .residual)
+
+structure FrameClaim where
+  role : Role
+  frame : List Port
+  grade : Nat
+  deriving DecidableEq, BEq, Repr
+
+def EntryRow.claim (r : EntryRow) : FrameClaim := ⟨r.role,r.frame,r.grade⟩
+
+/-- Static At shape only: this judgment does not inhabit a physical At. -/
+def AtShape {p : Pf} (b : Plan p) (pc : Nat) (c : FrameClaim) : Prop :=
+  (b.rows[pc]?).map EntryRow.claim = some c
+
+def checkAt {p : Pf} (b : Plan p) (pc : Nat) (c : FrameClaim) : Bool :=
+  decide ((b.rows[pc]?).map EntryRow.claim = some c)
+
+theorem checkAt_exact {p : Pf} {b : Plan p} {pc : Nat} {c : FrameClaim} :
+    checkAt b pc c = true ↔ AtShape b pc c := by simp [checkAt, AtShape]
+
+theorem AtShape.boot {p : Pf} (b : Plan p) :
+    AtShape b 0 ⟨.bootSave,[],b.cap+1⟩ := rfl
+
+theorem AtShape.observer {p : Pf} (b : Plan p) :
+    AtShape b 1 ⟨.observeBeforeFirst,[.proof b.goal],2⟩ := rfl
+
+theorem AtShape.after {p : Pf} (b : Plan p) :
+    AtShape b 4 ⟨.sourceAfter,[.kont b.goal],b.cap⟩ := rfl
+
+theorem Plan.boot_fit {p : Pf} (b : Plan p) :
+    (Port.kont b.goal).width ≤ b.cap ∧ 2 ≤ b.cap := by
+  have h := Z2LexicalSignedBook.linked_observer_fits (admittedWidth b.manifest) b.goal
+  exact ⟨h.1,h.2.1⟩
+
+theorem Plan.manifest_fit {p : Pf} (b : Plan p) {x : LeafAt} (h : x ∈ b.manifest) :
+    ((x.cover.map sectionWidth).getD 0) ≤ b.cap :=
+  Nat.le_trans (admittedWidth_covers h)
+    (Z2LexicalSignedBook.linked_observer_fits _ _).2.2
+
+theorem Plan.frame_fit {p : Pf} (b : Plan p) {r : EntryRow} (h : r ∈ b.rows) :
+    ∀ x ∈ r.frame, x.width ≤ b.cap := by
+  have hk : Z2LexicalSignedBook.rank b.goal + 1 ≤ b.cap := b.boot_fit.1
+  have hr : Z2LexicalSignedBook.rank b.goal ≤ b.cap :=
+    Nat.le_trans (Nat.le_succ _) hk
+  simp [Plan.rows, bootRows] at h
+  rcases h with (rfl | rfl | rfl | rfl | rfl) <;> simp [Port.width, hr, hk]
+
+/-- Exact local direct reflexivity leaf section, not the surrounding singleton
+fold/dialect adapter. Negative parameter t≠t is impossible by reflexivity. -/
+inductive ReflHead where
+  | saveEqv (body after : Nat)
+  | absurdDisequality (term : Tm)
+  | returnTo (caller : Nat) (args : List Nat)
+  deriving DecidableEq, BEq, Repr
+
+structure ReflRow where
+  frame : List Port
+  grade : Nat
+  head : ReflHead
+  deriving DecidableEq, BEq, Repr
+
+def reflRows (t : Tm) : List ReflRow :=
+  let e : Formula := .eqN t t
+  [⟨[.kont e],1,.saveEqv 1 2⟩,
+   ⟨[],0,.absurdDisequality t⟩,
+   ⟨[.proof e,.kont e],0,.returnTo 1 [0]⟩]
+
+theorem reflRows_fit (t : Tm) (r : ReflRow) (h : r ∈ reflRows t) :
+    ∀ v ∈ r.frame, v.width ≤ 1 := by
+  simp [reflRows] at h
+  rcases h with (rfl | rfl | rfl) <;>
+    simp [Port.width, Z2LexicalSignedBook.rank]
+
+/-- A static observer check consumes no actual primary First reply. -/
+def mayObserve {p : Pf} (b : Plan p) (pc : Nat) (c : FrameClaim) : Bool :=
+  checkAt b pc c && (b.rows[pc]?).map EntryRow.head == some (.firstProtected protectedIndex 2)
+
+theorem observer_shape_checked {p : Pf} (b : Plan p) :
+    mayObserve b 1 ⟨.observeBeforeFirst,[.proof b.goal],2⟩ = true := by
+  change (checkAt b 1 ⟨.observeBeforeFirst,[.proof b.goal],2⟩ && true) = true
+  simp only [Bool.and_true]
+  exact checkAt_exact.mpr (AtShape.observer b)
+
+
+end Z2LexicalClosedBookEntry
+
+
+
+
+/-! Finite inline producer core for the actual normalized Hilbert wire.
+The wire has ax/mp/gen only. Unsupported leaf bodies are explicit residuals
+not executable commands. All rows are symbolic, no placement is asserted. -/
+
+namespace Z2LexicalClosedBookEmitCore
+
+open Z2Source
+abbrev Formula := Z2LexicalHilbertIngress.Formula
+abbrev Leaf := Z2LexicalHilbertIngress.Leaf
+abbrev Wire := Z2LexicalHilbertIngress.Proof
+abbrev Port := Z2LexicalSignedBook.Port
+abbrev Site := List Nat
+abbrev SignedSection := Z2LexicalSignedBook.Section
+
+structure Origin where
+  depth : Depth
+  path : Site
+  deriving DecidableEq, BEq, Repr
+
+inductive Recipe where
+  | refl (src : Origin) (term : Tm)
+  | residual (src : Origin) (leaf : Leaf) (goal : Formula)
+      (signed : Option SignedSection)
+  | mp (src : Origin) (input result : Formula) (arg fn : Recipe)
+  | gen (src : Origin) (sort : Ty) (body : Formula) (child : Recipe)
+  deriving Repr
+
+def Recipe.goal : Recipe → Formula
+  | .refl _ t => .eqN t t
+  | .residual _ _ g _ => g
+  | .mp _ _ b _ _ => b
+  | .gen _ s a _ => .all s a
+
+def Recipe.erase : Recipe → Wire
+  | .refl _ t => .ax (.eqRefl t)
+  | .residual _ l _ _ => .ax l
+  | .mp _ _ _ arg fn => .mp arg.erase fn.erase
+  | .gen _ s _ child => .gen s child.erase
+
+def Recipe.author : Recipe → Origin
+  | .refl s _ | .residual s .. | .mp s .. | .gen s .. => s
+
+/-- A cap for the emitted rows, not for omitted residual implementations. -/
+def Recipe.bound : Recipe → Nat
+  | .refl .. => 1
+  | .residual _ _ g k =>
+      max (Z2LexicalSignedBook.rank g + 1) ((k.map (·.cap)).getD 0)
+  | .mp _ a b x f =>
+      x.bound + f.bound + Z2LexicalSignedBook.rank a +
+        Z2LexicalSignedBook.rank (.imp a b) + 4
+  | .gen _ _ a c => c.bound + Z2LexicalSignedBook.rank a + 5
+
+/-- Recover the actual source constructor and stamp its exact normalized
+occurrence. Gen pushes the literal sort; both MP branches retain distinct PC
+paths. The location of a residual is not guessed from its formula. -/
+def quoteLeaf (d : Depth) (path : Site) (leaf : Leaf) (goal : Formula) : Recipe :=
+  match leaf with
+  | .eqRefl t => .refl ⟨d,path⟩ t
+  | _ => .residual ⟨d,path⟩ leaf goal (Z2LexicalSignedBook.emit d path leaf)
+
+theorem quoteLeaf_erase (d : Depth) (path : Site) (leaf : Leaf) (a : Formula) :
+    (quoteLeaf d path leaf a).erase = .ax leaf := by
+  cases leaf <;> rfl
+
+theorem quoteLeaf_goal (d : Depth) (path : Site) (leaf : Leaf) (a : Formula)
+    (h : (Z2LexicalHilbertIngress.Proof.ax leaf).infer d = some a) :
+    (quoteLeaf d path leaf a).goal = a := by
+  cases leaf <;> try rfl
+  case eqRefl t =>
+    have exactGoal : (Z2LexicalHilbertIngress.Formula.eqN t t) = a :=
+      (by simpa [Z2LexicalHilbertIngress.Proof.infer,
+        Z2LexicalHilbertIngress.Leaf.formula, Bind.bind, Option.bind] using h :
+        (Z2LexicalHilbertIngress.Formula.scopedB d (.eqN t t) = true ∧
+          Z2LexicalHilbertIngress.Formula.eqN t t = a)).2
+    exact exactGoal
+
+def quote (d : Depth) (path : Site) : Wire → Option Recipe
+  | .ax l => ((Z2LexicalHilbertIngress.Proof.ax l).infer d).map (quoteLeaf d path l)
+  | .mp x f => do
+    let arg ← quote d (path ++ [0]) x
+    let fn ← quote d (path ++ [1]) f
+    let .imp a b := fn.goal | none
+    if arg.goal == a then some (.mp ⟨d,path⟩ a b arg fn) else none
+  | .gen s c => do
+    let child ← quote (d.enter s) (path ++ [0]) c
+    return .gen ⟨d,path⟩ s child.goal child
+
+def Recipe.leafManifest : Recipe → List (Origin × Leaf)
+  | .refl s t => [(s,.eqRefl t)]
+  | .residual s l _ _ => [(s,l)]
+  | .mp _ _ _ x f => x.leafManifest ++ f.leafManifest
+  | .gen _ _ _ c => c.leafManifest
+
+def wireManifest (d : Depth) (path : Site) : Wire → List (Origin × Leaf)
+  | .ax l => [(⟨d,path⟩,l)]
+  | .mp x f => wireManifest d (path ++ [0]) x ++ wireManifest d (path ++ [1]) f
+  | .gen s c => wireManifest (d.enter s) (path ++ [0]) c
+
+theorem quoteLeaf_manifest (d : Depth) (path : Site) (l : Leaf) (a : Formula) :
+    (quoteLeaf d path l a).leafManifest = [(⟨d,path⟩,l)] := by
+  cases l <;> rfl
+
+/-- Successful inference of the actual normalized source yields a finite
+core, with exact endpoint and literal wire erasure. Residuals are part of
+the core, not a failure of source quotation. -/
+theorem quote_complete (d : Depth) (path : Site) (p : Wire) (a : Formula)
+    (h : p.infer d = some a) :
+    ∃ r, quote d path p = some r ∧ r.goal = a ∧ r.erase = p ∧
+      r.leafManifest = wireManifest d path p := by
+  induction p generalizing d path a with
+  | ax leaf =>
+    exact ⟨quoteLeaf d path leaf a, by simp [quote,h],
+      quoteLeaf_goal d path leaf a h, quoteLeaf_erase d path leaf a,
+      quoteLeaf_manifest d path leaf a⟩
+  | gen s c ih =>
+    cases hc : c.infer (d.enter s) with
+    | none => simp [Z2LexicalHilbertIngress.Proof.infer,hc,Bind.bind,Option.bind] at h
+    | some g =>
+      obtain ⟨r,qr,gr,er,mr⟩ := ih (d.enter s) (path ++ [0]) g hc
+      have ha : Z2LexicalHilbertIngress.Formula.all s g = a := by
+        simpa [Z2LexicalHilbertIngress.Proof.infer,hc,Bind.bind,Option.bind] using h
+      exact ⟨.gen ⟨d,path⟩ s r.goal r, by simp [quote,qr],
+        by
+          change Z2LexicalHilbertIngress.Formula.all s r.goal = a
+          rw [gr,ha], by simp [Recipe.erase,er], mr⟩
+  | mp x f ihx ihf =>
+    cases hx : x.infer d with
+    | none => simp [Z2LexicalHilbertIngress.Proof.infer,hx,Bind.bind,Option.bind] at h
+    | some xg =>
+      cases hf : f.infer d with
+      | none => simp [Z2LexicalHilbertIngress.Proof.infer,hx,hf,Bind.bind,Option.bind] at h
+      | some fg =>
+        cases fg <;> simp [Z2LexicalHilbertIngress.Proof.infer,hx,hf,Bind.bind,Option.bind] at h
+        case imp u v =>
+          by_cases same : xg == u
+          · have hv : v = a := by simpa [same] using h
+            obtain ⟨ar,qa,ga,ea,ma⟩ := ihx d (path ++ [0]) xg hx
+            obtain ⟨fn,qf,gf,ef,mf⟩ := ihf d (path ++ [1]) (.imp u v) hf
+            exact ⟨.mp ⟨d,path⟩ u v ar fn,
+              by simp [quote,qa,qf,ga,gf,same], hv,
+              by simp [Recipe.erase,ea,ef],
+              by simp [Recipe.leafManifest,wireManifest,ma,mf]⟩
+          · simp [same] at h
+
+inductive Phase where
+  | reflSave | impossibleRefl | reflReturn
+  | mpSaveFunction | mpSaveArgument | mpApply
+  | genSave | genReturn
+  | sourceHyp | pending
+  deriving DecidableEq, BEq, Repr
+
+/-- An explicit view of a proper region; for an authored after/child view,
+the retained caller is selected by position, not by a matching type. -/
+structure Edge where
+  pc : Nat
+  slots : List Nat
+  deriving DecidableEq, BEq, Repr
+
+inductive Head where
+  | save (target : Port) (saved : Nat) (caps : List Nat)
+      (formal : Option Ty) (body : Nat) (after : Edge)
+  | call (target : Nat) (args : List Nat)
+  | impossibleNe (t : Tm)
+  | pendingLeaf (leaf : Leaf) (signed : Option SignedSection)
+  deriving Repr
+
+structure Row where
+  pc : Nat
+  origin : Origin
+  phase : Phase
+  frame : List Port
+  grade : Nat
+  head : Head
+  deriving Repr
+
+def Recipe.size : Recipe → Nat
+  | .refl .. => 3
+  | .residual .. => 1
+  | .mp _ _ _ x f => 3 + x.size + f.size
+  | .gen _ _ _ c => 2 + c.size
+
+/-- Inline layout. A child's producer view is the actual caller role;
+physical ambient suffixes are not claimed to have disappeared. -/
+def emitRows (base grade : Nat) : Recipe → List Row
+  | .refl s t =>
+    let e : Formula := .eqN t t
+    [⟨base,s,.reflSave,[.kont e],grade,
+        .save (.proof e) 0 [] none (base+1) ⟨base+2,[0,1]⟩⟩,
+     ⟨base+1,s,.impossibleRefl,[],0,.impossibleNe t⟩,
+     ⟨base+2,s,.reflReturn,[.proof e,.kont e],grade-1,.call 1 [0]⟩]
+  | .residual s l a info =>
+    [⟨base,s,.pending,[.kont a],grade,.pendingLeaf l info⟩]
+  | .mp s a b x f =>
+    let t : Formula := .imp a b
+    let argStart := base+3
+    let fnStart := argStart+x.size
+    [⟨base,s,.mpSaveFunction,[.kont b],grade,
+        .save (.kont t) (x.bound+1) [0] none (base+1) ⟨fnStart,[0]⟩⟩,
+     ⟨base+1,s,.mpSaveArgument,[.proof t,.kont b],x.bound+1,
+        .save (.kont a) 0 [0,1] none (base+2) ⟨argStart,[0]⟩⟩,
+     ⟨base+2,s,.mpApply,[.proof a,.proof t,.kont b],0,.call 1 [0,2]⟩]
+       ++ emitRows argStart x.bound x ++ emitRows fnStart (grade-1) f
+  | .gen s ty a c =>
+    let u : Formula := .all ty a
+    let after := base+1+c.size
+    [⟨base,s,.genSave,[.kont u],grade,
+       .save (.proof u) c.bound [] (some ty) (base+1) ⟨after,[0,1]⟩⟩]
+      ++ emitRows (base+1) c.bound c
+      ++ [⟨after,s,.genReturn,[.proof u,.kont u],grade-1,.call 1 [0]⟩]
+
+theorem emitted_length (r : Recipe) (base grade : Nat) :
+    (emitRows base grade r).length = r.size := by
+  induction r generalizing base grade <;> simp [emitRows, Recipe.size, *] <;> omega
+
+theorem emitted_entry (r : Recipe) (base grade : Nat) :
+    ((emitRows base grade r).head?).map
+      (fun row => (row.pc,row.frame,row.grade)) =
+      some (base,[Z2LexicalSignedBook.Port.kont r.goal],grade) := by
+  cases r <;> simp [emitRows, Recipe.goal]
+
+theorem emitted_pcs (r : Recipe) (base grade : Nat) :
+    (emitRows base grade r).map Row.pc = List.range' base r.size := by
+  induction r generalizing base grade with
+  | refl => rfl
+  | residual => rfl
+  | mp s a b x f ix jf =>
+    simp only [emitRows, List.map_append, List.map_cons, List.map_nil,
+      ix, jf, Recipe.size]
+    change (List.range' base 3 ++ List.range' (base+3) x.size) ++
+      List.range' (base+3+x.size) f.size = List.range' base (3+x.size+f.size)
+    have q := @List.range'_append base 3 x.size 1
+    have r := @List.range'_append base (3+x.size) f.size 1
+    simp only [Nat.one_mul] at q r
+    rw [q]
+    simpa only [Nat.add_assoc] using r
+  | gen s ty a c ih =>
+    simp only [emitRows, List.map_append, List.map_cons, List.map_nil, ih, Recipe.size]
+    change (List.range' base 1 ++ List.range' (base+1) c.size) ++
+      [base+1+c.size] = List.range' base (2+c.size)
+    have q := @List.range'_append base 1 c.size 1
+    have r := (@List.range'_concat 1 base (1+c.size)).symm
+    simp only [Nat.one_mul] at q r
+    rw [q]
+    rw [show 2 + c.size = (1 + c.size) + 1 by omega]
+    simpa only [← Nat.add_assoc] using r
+
+/-- An explicit hypothesis router for a separately supplied proof panel.
+It is NOT a fictional constructor of the normalized Hilbert wire. Its
+actual proof operand lies in the tail of the caller-first input frame. -/
+def hyp (s : Origin) (base grade : Nat) (older : List Port) (pos : Nat) : Option Row :=
+  match older[pos]? with
+  | some (.proof a) =>
+    some ⟨base,s,.sourceHyp,.kont a :: older,grade,.call 0 [pos+1]⟩
+  | _ => none
+
+def Row.isResidual (r : Row) : Bool := r.phase == .pending
+
+structure Core (p : Pf) where
+  plan : Z2LexicalClosedBookEntry.Plan p
+  recipe : Recipe
+
+def Core.rows {p : Pf} (b : Core p) : List Row :=
+  emitRows 0 b.recipe.bound b.recipe
+
+def Core.residual {p : Pf} (b : Core p) : List Row :=
+  b.rows.filter Row.isResidual
+
+def Core.oldManifest {p : Pf} (b : Core p) : List Z2LexicalHilbertIngress.AtSource :=
+  b.plan.closed.roleTrace
+
+def Core.wireManifest {p : Pf} (b : Core p) : List (Origin × Leaf) :=
+  b.recipe.leafManifest
+
+def compile {p : Pf} (b : Z2LexicalClosedBookEntry.Plan p) : Option (Core p) := do
+  let r ← quote Z2LexicalClosedBookEntry.closedDepth [] b.wire
+  return ⟨b,r⟩
+
+theorem compile_complete {p : Pf} (b : Z2LexicalClosedBookEntry.Plan p) :
+    ∃ c, compile b = some c ∧ c.recipe.erase = b.wire ∧ c.recipe.goal = b.goal ∧
+      c.wireManifest = wireManifest Z2LexicalClosedBookEntry.closedDepth [] b.wire := by
+  obtain ⟨r,hq,hg,he,hm⟩ := quote_complete _ [] b.wire b.goal b.exactWire
+  exact ⟨⟨b,r⟩,by simp [compile,hq],he,hg,hm⟩
+
+
+end Z2LexicalClosedBookEmitCore
+
+
+
+
+/-! Exact finite native descriptors for the normalized Comp leaf. This
+replaces its actual residual row in the partial core, relocating source
+edges without promoting any other residuals. No physical dispatch or
+renaming of actual generated records is asserted. -/
+
+namespace Z2LexicalClosedBookEmitComp
+
+open Z2Source
+abbrev Formula := Z2LexicalHilbertIngress.Formula
+abbrev Leaf := Z2LexicalHilbertIngress.Leaf
+abbrev Port := Z2LexicalSignedBook.Port
+abbrev Origin := Z2LexicalClosedBookEmitCore.Origin
+abbrev CoreRow := Z2LexicalClosedBookEmitCore.Row
+abbrev CorePlan := Z2LexicalClosedBookEmitCore.Core
+abbrev ClosedPlan := Z2LexicalClosedBookEntry.Plan
+
+def closedDepth : Depth := ⟨0,0⟩
+
+inductive Plan where
+  | core (frame : List Ty) (body : Formula)
+  | parameter (sort : Ty) (proper : Plan)
+  deriving Repr
+
+def Plan.goal : Plan → Formula
+  | .core _ b => b.comp
+  | .parameter s c => .all s c.goal
+
+def Plan.bound : Plan → Nat
+  | .core _ b => Z2LexicalSignedBook.rank b + 20
+  | .parameter _ c => c.bound + Z2LexicalSignedBook.rank c.goal + 5
+
+def Plan.size : Plan → Nat
+  | .core .. => 17
+  | .parameter _ c => 2 + c.size
+
+def close (p : Plan) : List Ty → Plan
+  | [] => p
+  | s :: ss => close (.parameter s p) ss
+
+theorem close_goal (p : Plan) (frame : List Ty) :
+    (close p frame).goal = Z2LexicalHilbertIngress.Formula.sealFree frame p.goal := by
+  induction frame generalizing p with
+  | nil => rfl
+  | cons s ss ih =>
+      exact ih (.parameter s p)
+
+theorem close_size (p : Plan) (frame : List Ty) :
+    (close p frame).size = p.size + 2*frame.length := by
+  induction frame generalizing p with
+  | nil => simp [close]
+  | cons s ss ih =>
+      simp only [close, List.length_cons, ih, Plan.size]
+      omega
+
+def Plan.ofLeaf (frame : List Ty) (body : Formula) : Plan :=
+  close (.core frame body) frame
+
+theorem leaf_goal (frame : List Ty) (body : Formula) :
+    (Plan.ofLeaf frame body).goal =
+      Z2LexicalHilbertIngress.Formula.sealFree frame body.comp :=
+  close_goal _ _
+
+structure OpenForward where
+  frame : List Port
+  grade : Nat
+  callee : Nat
+  args : List Nat
+  deriving DecidableEq, BEq, Repr
+
+inductive Head where
+  | fresh (frame : List Ty) (body : Formula) (after : Nat)
+  | save (target : Port) (grade : Nat) (caps : List Nat)
+      (formal : Option Ty) (body after : Nat)
+  | call (callee : Nat) (arg : Option Arg) (args : List Nat)
+  | pack (owner : Nat) (n : Tm) (payload after : Nat)
+  | openPack (owner : Nat) (token : Nat) (n : Tm) (caller : Nat)
+      (forward : OpenForward)
+  deriving DecidableEq, BEq, Repr
+
+inductive Role where
+  | parameterSave (axis : Nat)
+  | parameterReturn (axis : Nat)
+  | freshSet | graphSave
+  | eliminateSave | eliminateOpen
+  | introduceSave | introducePack | introduceReturn
+  | pairSave | pairHandlerSave | pairHandlerCall | pairApply | pairReturn
+  | witnessSave | witnessHandlerSave | witnessHandlerCall | witnessApply | witnessReturn
+  deriving DecidableEq, BEq, Repr
+
+structure Row where
+  pc : Nat
+  origin : Origin
+  role : Role
+  scope : Depth
+  grade : Nat
+  frame : List Port
+  head : Head
+  deriving DecidableEq, BEq, Repr
+
+def graph (b : Formula) : Formula :=
+  .all .num (.iff (.mem (.var 0) 0) (b.weaken .set))
+
+/-- Formula at the actual formal test site: Set0 is the new output name.
+The tested numeral remains Num0, and older Set slots have shifted. -/
+def testType (body : Formula) : Formula := body.weaken .set
+
+/-- Exact seventeen authored rows of the unclosed Comp leaf. Scope data is
+separate from proof refs. The generated Open forwarding call is a typed phase
+descriptor, not counted again as an authored proper successor. -/
+def coreRows (src : Origin) (d : Depth) (base grade : Nat)
+    (frame : List Ty) (b : Formula) : List Row :=
+  let yy := d.enter .set
+  let yn := yy.enter .num
+  let n := Tm.var 0
+  let m : Port := .marker src.path frame b
+  let u : Formula := .mem n 0
+  let a : Formula := .imp u (testType b)
+  let c : Formula := .imp (testType b) u
+  let nc : Formula := .neg c
+  let f : Formula := .imp a nc
+  let j : Formula := .iff u (testType b)
+  let gy := graph b
+  let ng : Formula := .neg gy
+  let uu : Formula := (.all .set (.neg gy) : Formula).weaken .set
+  let e := b.comp
+  let ey := e.weaken .set
+  let kk : Formula := .bot
+  let rr (i : Nat) (role : Role) (sc : Depth) (g : Nat)
+      (ps : List Port) (op : Head) :=
+    Row.mk (base+i) src role sc g ps op
+  [rr 0 .freshSet d grade [.kont e] (.fresh frame b (base+1)),
+   rr 1 .graphSave yy (grade-1) [m,.kont ey]
+     (.save (.proof gy) 5 [0] (some .num) (base+2) (base+12)),
+   rr 2 .eliminateSave yn 5 [.kont j,m]
+     (.save (.proof a) 0 [1] none (base+3) (base+4)),
+   rr 3 .eliminateOpen yn 0 [.proof u,.kont (testType b),m]
+     (.openPack 2 0 n 1 ⟨[.kont (testType b),.proof (testType b)],0,0,[1]⟩),
+   rr 4 .introduceSave yn 4 [.proof a,.kont j,m]
+     (.save (.proof c) 1 [2] none (base+5) (base+7)),
+   rr 5 .introducePack yn 1 [.proof (testType b),.kont u,m]
+     (.pack 2 n 0 (base+6)),
+   rr 6 .introduceReturn yn 0 [.proof u,.proof (testType b),.kont u,m] (.call 2 none [0]),
+   rr 7 .pairSave yn 3 [.proof c,.proof a,.kont j,m]
+     (.save (.proof j) 1 [1,0] none (base+8) (base+11)),
+   rr 8 .pairHandlerSave yn 1 [.proof f,.kont kk,.proof a,.proof c]
+     (.save (.kont nc) 0 [3,1] none (base+9) (base+10)),
+   rr 9 .pairHandlerCall yn 0 [.proof nc,.proof c,.kont kk] (.call 0 none [1,2]),
+   rr 10 .pairApply yn 0 [.kont nc,.proof f,.kont kk,.proof a,.proof c] (.call 1 none [3,0]),
+   rr 11 .pairReturn yn 2 [.proof j,.proof c,.proof a,.kont j,m] (.call 3 none [0]),
+   rr 12 .witnessSave yy (grade-2) [.proof gy,m,.kont ey]
+     (.save (.proof ey) 1 [0] none (base+13) (base+16)),
+   rr 13 .witnessHandlerSave yy 1 [.proof uu,.kont kk,.proof gy]
+     (.save (.kont ng) 0 [2,1] none (base+14) (base+15)),
+   rr 14 .witnessHandlerCall yy 0 [.proof ng,.proof gy,.kont kk] (.call 0 none [1,2]),
+   rr 15 .witnessApply yy 0 [.kont ng,.proof uu,.kont kk,.proof gy]
+     (.call 1 (some (.set 0)) [0]),
+   rr 16 .witnessReturn yy (grade-3) [.proof ey,.proof gy,m,.kont ey] (.call 3 none [0])]
+
+/-- Emission of the exact closed parameter telescope. Earlier bodies remain
+formal and are entered only at the genuine ordered scalar arguments. -/
+def emitRows (src : Origin) (d : Depth) (base grade axis : Nat) : Plan → List Row
+  | .core f b => coreRows src d base grade f b
+  | .parameter ty c =>
+    let u : Formula := .all ty c.goal
+    let exit := base+1+c.size
+    [⟨base,src,.parameterSave axis,d,grade,[.kont u],
+       .save (.proof u) c.bound [] (some ty) (base+1) exit⟩]
+       ++ emitRows src (d.enter ty) (base+1) c.bound (axis+1) c
+       ++ [⟨exit,src,.parameterReturn axis,d,grade-1,[.proof u,.kont u],.call 1 none [0]⟩]
+
+theorem emitted_length (p : Plan) (src : Origin) (d : Depth) (base grade axis : Nat) :
+    (emitRows src d base grade axis p).length = p.size := by
+  induction p generalizing d base grade axis with
+  | core => rfl
+  | parameter s c ih =>
+      simp [emitRows, Plan.size, ih]
+      omega
+
+/-- The published signed Pack/Open collar's types are the very same data
+used by the full Comp core. This certifies old-role attachment, not placement. -/
+theorem signed_types (src : Origin) (d : Depth) (base grade : Nat)
+    (frame : List Ty) (b : Formula) :
+    ((coreRows src d base grade frame b)[3]?).map Row.frame =
+      ((Z2LexicalSignedBook.compRows src.path frame b)[2]?).map Z2LexicalSignedBook.Row.frame ∧
+    ((coreRows src d base grade frame b)[5]?).map Row.frame =
+      ((Z2LexicalSignedBook.compRows src.path frame b)[0]?).map Z2LexicalSignedBook.Row.frame ∧
+    ((coreRows src d base grade frame b)[6]?).map Row.frame =
+      ((Z2LexicalSignedBook.compRows src.path frame b)[1]?).map Z2LexicalSignedBook.Row.frame := by
+  exact ⟨rfl,rfl,rfl⟩
+
+/-- Replace only an actual checked normalized CompClose residual at the
+right caller frame and within the declared source grade. -/
+def select (r : CoreRow) : Option Plan :=
+  match r.head with
+  | .pendingLeaf (.compClosed frame b) _ =>
+    let p := Plan.ofLeaf frame b
+    if (Z2LexicalHilbertIngress.Proof.ax (.compClosed frame b)).infer r.origin.depth =
+          some p.goal ∧
+        r.phase = .pending ∧ r.frame = [.kont p.goal] ∧
+        p.bound ≤ r.grade then some p else none
+  | _ => none
+
+theorem select_exact {r : CoreRow} {p : Plan} (h : select r = some p) :
+    ∃ frame body signed,
+      r.head = .pendingLeaf (.compClosed frame body) signed ∧
+      p = Plan.ofLeaf frame body ∧
+      (Z2LexicalHilbertIngress.Proof.ax (.compClosed frame body)).infer r.origin.depth =
+        some p.goal ∧
+      r.phase = .pending ∧ r.frame = [.kont p.goal] ∧ p.bound ≤ r.grade := by
+  cases hh : r.head with
+  | save => simp [select,hh] at h
+  | call => simp [select,hh] at h
+  | impossibleNe => simp [select,hh] at h
+  | pendingLeaf l s =>
+    cases l <;> try (simp [select,hh] at h)
+    case compClosed f b =>
+      by_cases ok :
+        (Z2LexicalHilbertIngress.Proof.ax (.compClosed f b)).infer r.origin.depth =
+          some (Plan.ofLeaf f b).goal ∧
+        r.phase = .pending ∧ r.frame = [.kont (Plan.ofLeaf f b).goal] ∧
+        (Plan.ofLeaf f b).bound ≤ r.grade
+      · simp [ok] at h
+        subst p
+        exact ⟨f,b,s,rfl,rfl,ok⟩
+      · simp [ok] at h
+
+theorem emitted_entry (p : Plan) (src : Origin) (d : Depth) (base grade axis : Nat) :
+    ((emitRows src d base grade axis p).head?).map (fun r => (r.pc,r.frame,r.grade)) =
+      some (base,[Z2LexicalSignedBook.Port.kont p.goal],grade) := by
+  cases p <;> rfl
+
+def capturedDepth (frame : List Ty) : Depth :=
+  frame.foldl Depth.enter closedDepth
+
+def portScoped (d : Depth) : Port → Bool
+  | .proof f | .kont f => f.scopedB d
+  | .marker _ frame b => b.scopedB ((capturedDepth frame).enter .num)
+
+def Row.scoped (r : Row) : Bool := r.frame.all (portScoped r.scope)
+
+def span (r : CoreRow) : Nat := (select r).elim 1 Plan.size
+
+/-- Weighted prefix offset. Only static PC links are relocated. Ordinary
+call targets and proof captures are exact slot positions and are untouched. -/
+def relocate (rows : List CoreRow) (pc : Nat) : Nat :=
+  rows.foldl (fun n r => if r.pc < pc then n + span r else n) 0
+
+def relocateHead (rows : List CoreRow) :
+    Z2LexicalClosedBookEmitCore.Head → Z2LexicalClosedBookEmitCore.Head
+  | .save t saved caps s body after =>
+    .save t saved caps s (relocate rows body) ⟨relocate rows after.pc,after.slots⟩
+  | h => h
+
+inductive MixedRow where
+  | original (r : CoreRow)
+  | comprehension (r : Row)
+  deriving Repr
+
+def materialize (rows : List CoreRow) : List MixedRow :=
+  rows.flatMap (fun r =>
+    let pc := relocate rows r.pc
+    match select r with
+    | some p => (emitRows r.origin closedDepth pc r.grade 0 p).map .comprehension
+    | none => [.original {r with pc := pc, head := relocateHead rows r.head}])
+
+def MixedRow.pc : MixedRow → Nat
+  | .original r => r.pc
+  | .comprehension r => r.pc
+
+def MixedRow.isResidual : MixedRow → Bool
+  | .original r => r.isResidual
+  | .comprehension _ => false
+
+def MixedRow.isComp : MixedRow → Bool
+  | .original _ => false
+  | .comprehension _ => true
+
+def MixedRow.links : MixedRow → List Nat
+  | .original r =>
+    match r.head with
+    | .save _ _ _ _ body after => [body,after.pc]
+    | _ => []
+  | .comprehension r =>
+    match r.head with
+    | .save _ _ _ _ body after => [body,after]
+    | .fresh _ _ after | .pack _ _ _ after => [after]
+    | _ => []
+
+def checkedLinks (rs : List MixedRow) : Bool :=
+  rs.all (fun r => r.links.all (fun q => decide (r.pc < q ∧ q < rs.length)))
+
+theorem materialize_one_length (r : CoreRow) (src : Origin) (pc : Nat) :
+    (match select r with
+      | none => [MixedRow.original r]
+      | some p => (emitRows src closedDepth pc r.grade 0 p).map MixedRow.comprehension).length
+    = span r := by
+  cases h : select r <;> simp [span,h,emitted_length]
+
+def compile {p : Pf} (b : ClosedPlan p) : Option (List MixedRow) := do
+  let c ← Z2LexicalClosedBookEmitCore.compile b
+  return materialize c.rows
+
+
+end Z2LexicalClosedBookEmitComp
+
+
+
+

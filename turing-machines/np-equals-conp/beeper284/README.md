@@ -23,6 +23,17 @@ coNP. No finite quiet observation establishes NP = coNP.
 
 [Attribution and license status](ATTRIBUTION.md).
 
+## Transition atlas
+
+[Open the full transition table (SVG)](../../atlas/npconp284.svg). The preview highlights the start row and the rows carrying observer events.
+
+[![284-state NP versus coNP beeper with the marked arm highlighted](../../atlas/npconp284-preview.svg)](../../atlas/npconp284.svg)
+
+### 285-state companion
+
+[Open the full companion atlas](../../atlas/npconp285.svg).
+
+
 ## What it searches for
 
 The machine enumerates candidates for an NP verifier of the complement of

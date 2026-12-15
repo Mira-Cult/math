@@ -1,0 +1,1667 @@
+/-! All-input compiler totality and whole-Book checker acceptance theorem:
+for every checked closed derivation in bare Z₂, `Z2LexicalClosedBookCoveragePA.compile`
+succeeds and returns a certified `Book` with exact PCs, zero residuals, exact
+source origins, valid forward links, verified arithmetic directories, and full
+source-occurrence coverage. This theorem does not depend on BMS. -/
+
+namespace Z2LexicalClosedBookCompileTotal
+
+open Z2Source
+open Z2LexicalClosedBookRelocate
+open Z2LexicalClosedBookCoreInv
+open Z2LexicalClosedBookPatchInv
+open Z2LexicalClosedBookRetain
+open Z2LexicalClosedBookCoverage (Link atSource origin scope frame site sealedEntry
+  family exactOrigin matchesAuthor expectedLinks classify view)
+
+private theorem classify_of_supportedLeaf {l : Leaf}
+    (h : Z2LexicalPropositionalCompiler.supportedLeaf l = true) : classify l = .logical := by
+  cases l <;> simp [Z2LexicalPropositionalCompiler.supportedLeaf, classify] at h ⊢
+
+/-! ### Pass 0: Core emission (`EmitCore`) -/
+
+private def afterCore (l : Leaf) : Bool := classify l != .refl
+
+private theorem pending_not_refl {w : Wire} {d : Depth} {path : Z2LexicalClosedBookEmitCore.Site}
+    {q : Z2LexicalClosedBookEmitCore.Recipe} (hq : Z2LexicalClosedBookEmitCore.quote d path w = some q)
+    (base grade : Nat) {r : Z2LexicalClosedBookEmitCore.Row}
+    (hr : r ∈ Z2LexicalClosedBookEmitCore.emitRows base grade q)
+    {t : Tm} {s} (hh : r.head = .pendingLeaf (.eqRefl t) s) : False := by
+  induction w generalizing d path q base grade r with
+  | ax l =>
+    cases hi : (Z2LexicalHilbertIngress.Proof.ax l).infer d with
+    | none => simp [Z2LexicalClosedBookEmitCore.quote, hi] at hq
+    | some a =>
+      simp [Z2LexicalClosedBookEmitCore.quote, hi] at hq
+      subst q
+      cases l with
+      | eqRefl u =>
+        simp only [Z2LexicalClosedBookEmitCore.quoteLeaf, Z2LexicalClosedBookEmitCore.emitRows,
+          List.mem_cons, List.not_mem_nil, or_false] at hr
+        rcases hr with rfl | rfl | rfl <;> cases hh
+      | _ =>
+        simp only [Z2LexicalClosedBookEmitCore.quoteLeaf, Z2LexicalClosedBookEmitCore.emitRows,
+          List.mem_singleton] at hr
+        subst r; cases hh
+  | gen s0 c ih =>
+    cases hc : Z2LexicalClosedBookEmitCore.quote (d.enter s0) (path ++ [0]) c with
+    | none => simp [Z2LexicalClosedBookEmitCore.quote, hc] at hq
+    | some cr =>
+      simp [Z2LexicalClosedBookEmitCore.quote, hc] at hq
+      subst q
+      simp only [Z2LexicalClosedBookEmitCore.emitRows, List.mem_append, List.mem_cons,
+        List.not_mem_nil, or_false] at hr
+      rcases hr with (rfl | hchild) | rfl
+      · cases hh
+      · exact ih hc _ _ hchild hh
+      · cases hh
+  | mp x f ihx ihf =>
+    cases hx : Z2LexicalClosedBookEmitCore.quote d (path ++ [0]) x with
+    | none => simp [Z2LexicalClosedBookEmitCore.quote, hx] at hq
+    | some xr =>
+      cases hf : Z2LexicalClosedBookEmitCore.quote d (path ++ [1]) f with
+      | none => simp [Z2LexicalClosedBookEmitCore.quote, hx, hf] at hq
+      | some fr =>
+        cases hg : fr.goal <;> simp [Z2LexicalClosedBookEmitCore.quote, hx, hf, hg] at hq
+        case imp a b =>
+          rcases hq with ⟨_, rfl⟩
+          simp only [Z2LexicalClosedBookEmitCore.emitRows, List.mem_append, List.mem_cons,
+            List.not_mem_nil, or_false] at hr
+          rcases hr with ((rfl | rfl | rfl) | harg) | hfn
+          · cases hh
+          · cases hh
+          · cases hh
+          · exact ihx hx _ _ harg hh
+          · exact ihf hf _ _ hfn hh
+
+private theorem pass0_core {p : Pf} (b : Z2LexicalClosedBookEntry.Plan p) :
+    ∃ c, Z2LexicalClosedBookEmitCore.compile b = some c ∧
+      PreInv b.wire afterCore (c.rows.map liftCore) := by
+  obtain ⟨c, hcomp, herase, hgoal, _⟩ := Z2LexicalClosedBookEmitCore.compile_complete b
+  cases hq : Z2LexicalClosedBookEmitCore.quote Z2LexicalClosedBookEntry.closedDepth [] b.wire with
+  | none => simp [Z2LexicalClosedBookEmitCore.compile, hq] at hcomp
+  | some q =>
+    have hc : c = ⟨b, q⟩ := by
+      simp [Z2LexicalClosedBookEmitCore.compile, hq] at hcomp
+      exact hcomp.symm
+    subst hc
+    refine ⟨⟨b, q⟩, hcomp, ?_⟩
+    have hlen : (Z2LexicalClosedBookEmitCore.emitRows 0 q.bound q).length = q.size :=
+      Z2LexicalClosedBookEmitCore.emitted_length q 0 q.bound
+    have hpos : 1 ≤ q.size := recipe_size_pos q
+    have hpcs_core : (Z2LexicalClosedBookEmitCore.emitRows 0 q.bound q).map
+        Z2LexicalClosedBookEmitCore.Row.pc = List.range q.size := by
+      rw [Z2LexicalClosedBookEmitCore.emitted_pcs, List.range_eq_range']
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · cases hrows : Z2LexicalClosedBookEmitCore.emitRows 0 q.bound q with
+      | nil => simp [hrows] at hlen; omega
+      | cons _ _ => simp [Z2LexicalClosedBookEmitCore.Core.rows, hrows]
+    · simp only [Z2LexicalClosedBookEmitCore.Core.rows, List.map_map, List.length_map, hlen]
+      simpa [Function.comp_def, liftCore, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+        Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc,
+        Z2LexicalClosedBookEmitComp.MixedRow.pc] using hpcs_core
+    · intro trail d' sub hat
+      obtain ⟨r, hr, hpath⟩ := emitted_covers hq 0 q.bound hat
+      exact ⟨liftCore r, List.mem_map.mpr ⟨r, hr, rfl⟩, by simpa [liftCore, origin] using hpath⟩
+    · intro r₁ r₂ h₁ h₂ hp₁ hp₂ hpath
+      obtain ⟨a₁, ha₁, heq₁⟩ := List.mem_map.mp h₁
+      obtain ⟨a₂, ha₂, heq₂⟩ := List.mem_map.mp h₂
+      have e₁ : a₁ = r₁ := by cases heq₁; rfl
+      have e₂ : a₂ = r₂ := by cases heq₂; rfl
+      subst e₁; subst e₂
+      exact emitted_pending_unique_path hq 0 q.bound ha₁ ha₂ hp₁ hp₂ hpath
+    · intro r hr
+      obtain ⟨c0, hc0, rfl⟩ := List.mem_map.mp hr
+      dsimp only [liftCore]
+      obtain ⟨trail, sub, hpath, hat, hpend, hnon⟩ := emitted_origin_atSource hq 0 q.bound hc0
+      simp only [List.nil_append] at hpath
+      split
+      · rename_i hph
+        obtain ⟨l, goal, rfl, hhead, hframe, hinfer⟩ := hpend hph
+        obtain ⟨goal', _, hframe', hbound⟩ := emitted_pending_bound (Nat.le_refl q.bound) hc0 hhead
+        have hg : goal' = goal := by rw [hframe] at hframe'; cases hframe'; rfl
+        subst goal'
+        have hnot_refl : afterCore l = true := by
+          cases hl : l with
+          | eqRefl t =>
+            subst hl
+            exact False.elim (pending_not_refl hq 0 q.bound hc0 hhead)
+          | _ => rfl
+        exact ⟨l, goal, hnot_refl, by rwa [hpath], hhead, hframe, hinfer, hbound⟩
+      · rename_i hph
+        have hm := hnon hph
+        have hat' : atSource b.wire ⟨0, 0⟩ trail = some (c0.origin.depth, sub) := hat
+        have hex : exactOrigin b.wire (liftCore c0) = true := by
+          simp [exactOrigin, liftCore, origin, family, hpath, hat', hm]
+        obtain ⟨es, hcl, hmap, hall⟩ := emitted_coreLinks hq 0 q.bound hc0 hph
+        have hres : (liftCore c0).residual = false := by
+          simp only [liftCore, Z2LexicalClosedBookEmitInd.MixedRow.residual,
+            Z2LexicalClosedBookEmitQuant.MixedRow.residual,
+            Z2LexicalClosedBookEmitLogical.MixedRow.residual,
+            Z2LexicalClosedBookEmitComp.MixedRow.isResidual,
+            Z2LexicalClosedBookEmitCore.Row.isResidual]
+          cases hp : c0.phase <;> first | exact False.elim (hph hp) | rfl
+        refine ⟨hres, hex, es, hcl, hmap, ?_⟩
+        intro e he
+        obtain ⟨hlt, _, hlt_sz, hany⟩ := hall e he
+        refine ⟨hlt, by simp [Z2LexicalClosedBookEmitCore.Core.rows, hlen]; omega, ?_⟩
+        rw [Z2LexicalClosedBookEmitCore.Core.rows, List.getElem?_map]
+        simpa [Option.any_map, liftCore] using hany
+
+/-! ### Pass 1: Comprehension (`EmitComp`) -/
+
+private def afterComp (l : Leaf) : Bool := afterCore l && (classify l != .comp)
+
+private theorem pass1_comp {p : Pf} (b : Z2LexicalClosedBookEntry.Plan p) :
+    ∃ rs, Z2LexicalClosedBookEmitComp.compile b = some rs ∧
+      PreInv b.wire afterComp (rs.map liftComp) := by
+  obtain ⟨c, hcore, hinv⟩ := pass0_core b
+  refine ⟨Z2LexicalClosedBookEmitComp.materialize c.rows,
+    by simp [Z2LexicalClosedBookEmitComp.compile, hcore], ?_⟩
+  have hpcs_core : c.rows.map Z2LexicalClosedBookEmitCore.Row.pc = List.range c.rows.length := by
+    have h := hinv.pcs
+    simp only [List.map_map, List.length_map] at h
+    exact h
+  have hrel_eq : ∀ i, Z2LexicalClosedBookEmitComp.relocate c.rows i =
+      offset Z2LexicalClosedBookEmitComp.span c.rows i :=
+    fun i => comp_relocate_eq_offset c.rows i hpcs_core
+  let spanCov : CovRow → Nat := fun
+    | .previous (.previous (.previous (.original r))) => Z2LexicalClosedBookEmitComp.span r
+    | _ => 1
+  have hspan_eq : ∀ i, offset spanCov (c.rows.map liftCore) i =
+      offset Z2LexicalClosedBookEmitComp.span c.rows i := by
+    intro i; simp [offset, ← List.map_take, List.map_map, Function.comp_def, spanCov, liftCore]
+  have hpos : ∀ r ∈ c.rows.map liftCore, 1 ≤ spanCov r := by
+    intro r hr
+    obtain ⟨c0, _, rfl⟩ := List.mem_map.mp hr
+    dsimp only [spanCov, liftCore, Z2LexicalClosedBookEmitComp.span]
+    cases Z2LexicalClosedBookEmitComp.select c0 with
+    | none => exact Nat.le_refl 1
+    | some p => exact comp_plan_size_pos p
+  let chunk : Z2LexicalClosedBookEmitCore.Row → List CovRow := fun r =>
+    let pc := Z2LexicalClosedBookEmitComp.relocate c.rows r.pc
+    match Z2LexicalClosedBookEmitComp.select r with
+    | some pl => (Z2LexicalClosedBookEmitComp.emitRows r.origin Z2LexicalClosedBookEmitComp.closedDepth pc r.grade 0 pl).map
+        (fun q => liftComp (.comprehension q))
+    | none => [liftCore {r with pc := pc, head := Z2LexicalClosedBookEmitComp.relocateHead c.rows r.head}]
+  let yss : List (List CovRow) := c.rows.map chunk
+  have hflat : (Z2LexicalClosedBookEmitComp.materialize c.rows).map liftComp = yss.flatten := by
+    unfold Z2LexicalClosedBookEmitComp.materialize
+    rw [List.map_flatMap, List.flatMap_def]
+    congr 1; congr 1; funext r
+    cases hsel : Z2LexicalClosedBookEmitComp.select r <;>
+      simp [chunk, hsel, liftComp, liftCore, List.map_map, Function.comp_def]
+  rw [hflat]
+  apply preInv_step hinv spanCov hpos yss (by simp [yss])
+  intro i hi
+  have hi' : i < c.rows.length := by simpa using hi
+  have hpc_i : c.rows[i].pc = i := getPC_eq_index Z2LexicalClosedBookEmitCore.Row.pc c.rows hpcs_core i hi'
+  have hys_i : yss[i]'(by simp [yss]; exact hi') = chunk c.rows[i] := by simp [yss]
+  have hrel_i : Z2LexicalClosedBookEmitComp.relocate c.rows c.rows[i].pc =
+      offset spanCov (c.rows.map liftCore) i := by
+    rw [hpc_i, hrel_eq, hspan_eq]
+  have hrow_i := hinv.rowsOK (liftCore c.rows[i]) (List.mem_map.mpr ⟨c.rows[i], List.getElem_mem hi', rfl⟩)
+  dsimp only [liftCore] at hrow_i
+  cases hsel : Z2LexicalClosedBookEmitComp.select c.rows[i] with
+  | none =>
+    have hsp : Z2LexicalClosedBookEmitComp.span c.rows[i] = 1 := by
+      simp [Z2LexicalClosedBookEmitComp.span, hsel]
+    have hspan_i : spanCov (c.rows.map liftCore)[i] = 1 := by simp [spanCov, liftCore, hsp]
+    have hpend_no_save : c.rows[i].phase = .pending →
+        ∀ t saved caps formal body after, c.rows[i].head ≠ .save t saved caps formal body after := by
+      intro hp; simp only [hp, ↓reduceIte] at hrow_i
+      obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow_i
+      intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+    have hrel_all : ∀ k, Z2LexicalClosedBookEmitComp.relocate c.rows k =
+        offset spanCov (c.rows.map liftCore) k := fun k => (hrel_eq k).trans (hspan_eq k).symm
+    have hchunk_eq : chunk c.rows[i] =
+        [liftCore (Z2LexicalClosedBookEmitCore.Row.mk
+          (offset spanCov (c.rows.map liftCore) c.rows[i].pc) c.rows[i].origin c.rows[i].phase
+          c.rows[i].frame c.rows[i].grade (Z2LexicalClosedBookEmitComp.relocateHead c.rows c.rows[i].head))] := by
+      simp [chunk, hsel, hrel_all]
+    refine ⟨by rw [hys_i, hchunk_eq, hspan_i]; rfl,
+      by rw [hys_i, hchunk_eq, hspan_i]; simp [liftCore, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+        Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc,
+        Z2LexicalClosedBookEmitComp.MixedRow.pc, hpc_i],
+      ⟨_, by rw [hys_i, hchunk_eq]; exact List.mem_singleton_self _, by simp [liftCore, origin]⟩,
+      Or.inl ⟨_, by rw [hys_i, hchunk_eq], by simpa using comp_retained_reloc _ hrel_all c.rows[i] hpend_no_save, ?_⟩⟩
+    intro c' hc' hph'
+    have heq_c' : c' = Z2LexicalClosedBookEmitCore.Row.mk
+        (offset spanCov (c.rows.map liftCore) c.rows[i].pc) c.rows[i].origin c.rows[i].phase
+        c.rows[i].frame c.rows[i].grade (Z2LexicalClosedBookEmitComp.relocateHead c.rows c.rows[i].head) := by
+      cases hc'; rfl
+    subst heq_c'
+    have hph : c.rows[i].phase = .pending := hph'
+    simp only [hph, ↓reduceIte] at hrow_i
+    obtain ⟨l, goal, hall_l, hat, hhead, hframe, hinfer, hgrade⟩ := hrow_i
+    have hnot_comp : afterComp l = true := by
+      simp only [afterComp, hall_l, Bool.true_and]
+      cases hl : l with
+      | compClosed fr body =>
+        subst hl
+        have hcomp_sel := comp_select_complete c.rows[i] fr body goal hhead hinfer hph hframe hgrade
+        rw [hcomp_sel] at hsel; cases hsel
+      | _ => rfl
+    exact ⟨l, goal, hnot_comp, hat, by simp [hhead, Z2LexicalClosedBookEmitComp.relocateHead],
+      hframe, hinfer, hgrade⟩
+  | some pl =>
+    have hsp : Z2LexicalClosedBookEmitComp.span c.rows[i] = pl.size := by
+      simp [Z2LexicalClosedBookEmitComp.span, hsel]
+    obtain ⟨fr, body, signed, hhead, rfl, hinfer, hph, hframe, _⟩ :=
+      Z2LexicalClosedBookEmitComp.select_exact hsel
+    simp only [hph, ↓reduceIte] at hrow_i
+    obtain ⟨l0, goal0, _, hat, hhead0, _, _, _⟩ := hrow_i
+    rw [hhead] at hhead0
+    have hl0 : l0 = .compClosed fr body := (Z2LexicalClosedBookEmitCore.Head.pendingLeaf.inj hhead0).1.symm
+    subst hl0
+    have hlen_p := Z2LexicalClosedBookEmitComp.emitted_length (Z2LexicalClosedBookEmitComp.Plan.ofLeaf fr body)
+      c.rows[i].origin Z2LexicalClosedBookEmitComp.closedDepth (offset spanCov (c.rows.map liftCore) i) c.rows[i].grade 0
+    have hspan_i : spanCov (c.rows.map liftCore)[i] = (Z2LexicalClosedBookEmitComp.Plan.ofLeaf fr body).size := by
+      simp [spanCov, liftCore, hsp]
+    have hchunk_eq : chunk c.rows[i] =
+        (Z2LexicalClosedBookEmitComp.emitRows c.rows[i].origin Z2LexicalClosedBookEmitComp.closedDepth
+          (offset spanCov (c.rows.map liftCore) i) c.rows[i].grade 0
+          (Z2LexicalClosedBookEmitComp.Plan.ofLeaf fr body)).map (fun q => liftComp (.comprehension q)) := by
+      simp [chunk, hsel, hrel_i]
+    refine ⟨by rw [hys_i, hchunk_eq, hspan_i, List.length_map, hlen_p], ?_, ?_, Or.inr ⟨?_, ?_⟩⟩
+    · rw [hys_i, hchunk_eq, hspan_i]
+      simp only [List.map_map, Function.comp_def, liftComp,
+        Z2LexicalClosedBookEmitInd.MixedRow.pc, Z2LexicalClosedBookEmitQuant.MixedRow.pc,
+        Z2LexicalClosedBookEmitLogical.MixedRow.pc, Z2LexicalClosedBookEmitComp.MixedRow.pc]
+      exact comp_emit_pcs _ _ _ _ _ _
+    · obtain ⟨q0, hq0, _, hqorig, _, _, _, _⟩ :=
+        comp_head_entry (Z2LexicalClosedBookEmitComp.Plan.ofLeaf fr body) c.rows[i].origin
+          (offset spanCov (c.rows.map liftCore) i) c.rows[i].grade
+      refine ⟨liftComp (.comprehension q0), ?_, by simp [liftComp, liftCore, origin, hqorig]⟩
+      rw [hys_i, hchunk_eq]
+      exact List.mem_map.mpr ⟨q0, List.mem_of_getElem? hq0, rfl⟩
+    · intro q hq
+      rw [hys_i, hchunk_eq] at hq
+      obtain ⟨r0, hr0, rfl⟩ := List.mem_map.mp hq
+      have horig0 := comp_emit_origin _ _ _ _ _ _ hr0
+      have hex : exactOrigin b.wire (liftComp (.comprehension r0)) = true := by
+        simp [exactOrigin, liftComp, origin, family, horig0, hat, matchesAuthor, classify]; rfl
+      obtain ⟨es, hcl, hmap, hall⟩ := comp_internal_links _ _ _ _ _ _ hr0
+      refine ⟨(fun _ h => by cases h), rfl, hex, es, hcl, hmap, ?_⟩
+      intro e he
+      obtain ⟨hlt, hge, hlt_end, hany⟩ := hall e he
+      refine ⟨hlt, hge, by rw [hspan_i]; exact hlt_end, ?_⟩
+      rw [hys_i, hchunk_eq, List.getElem?_map]
+      simpa [Option.any_map, liftComp] using hany
+    · intro e hm
+      simp only [List.getElem_map, Link.matches, liftCore, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+        Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc,
+        Z2LexicalClosedBookEmitComp.MixedRow.pc, scope, origin, frame,
+        Z2LexicalClosedBookCoverage.grade, site, sealedEntry, Bool.and_eq_true, Bool.or_eq_true,
+        Bool.false_and, beq_iff_eq, decide_eq_true_eq] at hm
+      obtain ⟨⟨⟨hepc, hesc⟩, heorig, hefr, hegr⟩, hesite⟩ := hm
+      have hesc' : c.rows[i].origin.depth = e.scope := by simpa using hesc
+      have hsite_none : e.codeSite = none := by
+        cases hcs : e.codeSite with
+        | none => rfl
+        | some s => simp [hcs] at hesite
+      obtain ⟨q0, hq0, hmq0⟩ := comp_head_matches_link fr body c.rows[i].origin
+        (offset spanCov (c.rows.map liftCore) i) c.rows[i].grade
+        (relocLink (offset spanCov (c.rows.map liftCore)) e) hinfer
+        (by simp [relocLink, ← hepc, hpc_i]) hesc'.symm heorig.symm
+        (by dsimp only [relocLink]; rw [← hefr, hframe]) hegr.symm hsite_none
+      rw [hys_i, hchunk_eq, List.getElem?_map, hq0]
+      exact hmq0
+
+/-! ### Pass 2: Logical (`EmitLogical`) -/
+
+private def afterLogical (l : Leaf) : Bool := afterComp l && (classify l != .logical)
+
+private theorem logical_starts_eq (base : Nat)
+    (ps : List (Z2LexicalClosedBookEmitComp.MixedRow × Option Z2LexicalClosedBookEmitLogical.Patch)) :
+    Z2LexicalClosedBookEmitLogical.starts base ps =
+      genPositions Z2LexicalClosedBookEmitComp.MixedRow.pc Z2LexicalClosedBookEmitLogical.patchWidth base ps := by
+  induction ps generalizing base with
+  | nil => rfl
+  | cons rp ps ih =>
+    rcases rp with ⟨r, p⟩
+    simp [Z2LexicalClosedBookEmitLogical.starts, genPositions, ih]
+
+private theorem pass2_logical {p : Pf} (b : Z2LexicalClosedBookEntry.Plan p) :
+    ∃ rs, Z2LexicalClosedBookEmitLogical.compile b = some rs ∧
+      PreInv b.wire afterLogical (rs.map liftLogical) := by
+  obtain ⟨rows, hcomp, hinv⟩ := pass1_comp b
+  have hpcs_in : rows.map Z2LexicalClosedBookEmitComp.MixedRow.pc = List.range rows.length := by
+    have h := hinv.pcs; simp only [List.map_map, List.length_map] at h; exact h
+  let ps := rows.map fun r => (r, Z2LexicalClosedBookEmitLogical.select r)
+  let tab := Z2LexicalClosedBookEmitLogical.starts 0 ps
+  let spanIn : Z2LexicalClosedBookEmitComp.MixedRow → Nat :=
+    fun r => Z2LexicalClosedBookEmitLogical.patchWidth (Z2LexicalClosedBookEmitLogical.select r)
+  let spanCov : CovRow → Nat := fun
+    | .previous (.previous (.previous r)) => spanIn r
+    | _ => 1
+  have hspan_eq : ∀ i, offset spanCov (rows.map liftComp) i = offset spanIn rows i := by
+    intro i; simp [offset, ← List.map_take, List.map_map, Function.comp_def, spanCov, liftComp]
+  have htab : ∀ i < rows.length,
+      Z2LexicalClosedBookEmitLogical.relocate tab i = some (offset spanIn rows i) := by
+    intro i hi
+    have h := relocate_genPositions Z2LexicalClosedBookEmitComp.MixedRow.pc
+      Z2LexicalClosedBookEmitLogical.patchWidth Z2LexicalClosedBookEmitLogical.select rows 0 i hpcs_in hi
+    simpa [tab, ps, logical_starts_eq, spanIn] using h
+  let stepFn : (Z2LexicalClosedBookEmitComp.MixedRow × Option Z2LexicalClosedBookEmitLogical.Patch) →
+      Option (List Z2LexicalClosedBookEmitLogical.MixedRow) := fun (r, p) => do
+    match p with
+    | none => return [.previous (← Z2LexicalClosedBookEmitLogical.retained tab r)]
+    | some patch => return (patch.rows (← Z2LexicalClosedBookEmitLogical.relocate tab r.pc)).map .logical
+  have hmapM : ∀ rp ∈ ps, ∃ ys, stepFn rp = some ys := by
+    intro rp hrp
+    obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hrp
+    have hpc : r.pc < rows.length := getPC_lt_length _ rows hpcs_in hr
+    cases hsel : Z2LexicalClosedBookEmitLogical.select r with
+    | none =>
+      have hlinks : ∀ q ∈ r.links, q < rows.length := by
+        have h := hinv.links_lt (List.mem_map.mpr ⟨r, hr, rfl⟩)
+        simpa [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.links,
+          Z2LexicalClosedBookEmitQuant.MixedRow.links,
+          Z2LexicalClosedBookEmitLogical.MixedRow.links] using h
+      have hpend : ∀ c, r = .original c → c.phase = .pending →
+          ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+        intro c hc hph
+        have hrow := hinv.rowsOK (liftComp r) (List.mem_map.mpr ⟨r, hr, rfl⟩)
+        rw [hc] at hrow; simp only [liftComp, hph, ↓reduceIte] at hrow
+        obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow
+        intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+      obtain ⟨r', hr', _⟩ := logical_retained_reloc htab r hpc hlinks hpend
+      exact ⟨[.previous r'], by simp [stepFn, hr']⟩
+    | some patch =>
+      exact ⟨(patch.rows (offset spanIn rows r.pc)).map .logical,
+        by simp [stepFn, htab r.pc hpc]⟩
+  obtain ⟨yss_raw, hyss_eq, hlen_yss, hget_yss⟩ := mapM_some_of_forall stepFn ps hmapM
+  have hmat : Z2LexicalClosedBookEmitLogical.materialize rows = some yss_raw.flatten := by
+    unfold Z2LexicalClosedBookEmitLogical.materialize
+    change (ps.mapM stepFn).bind (fun r => some r.flatten) = some yss_raw.flatten
+    rw [hyss_eq]; rfl
+  refine ⟨yss_raw.flatten, by simp [Z2LexicalClosedBookEmitLogical.compile, hcomp, hmat], ?_⟩
+  have hpos : ∀ r ∈ rows.map liftComp, 1 ≤ spanCov r := by
+    intro r hr
+    obtain ⟨r0, _, rfl⟩ := List.mem_map.mp hr
+    dsimp only [spanCov, spanIn, liftComp, Z2LexicalClosedBookEmitLogical.patchWidth]
+    cases Z2LexicalClosedBookEmitLogical.select r0 with
+    | none => exact Nat.le_refl 1
+    | some patch => exact wordRows_length_pos patch.quote.typed patch.src.path 0
+  let yss : List (List CovRow) := yss_raw.map (List.map liftLogical)
+  have hflat : yss_raw.flatten.map liftLogical = yss.flatten := by
+    simp [yss, List.map_flatten]
+  rw [hflat]
+  apply preInv_step hinv spanCov hpos yss (by simp [yss, hlen_yss, ps])
+  intro i hi
+  have hi' : i < rows.length := by simpa using hi
+  have hpc_i : rows[i].pc = i := getPC_eq_index _ rows hpcs_in i hi'
+  have hstep_i := hget_yss i (by simp [ps]; exact hi')
+  simp only [ps, List.getElem_map] at hstep_i
+  have hrow_i := hinv.rowsOK (liftComp rows[i]) (List.mem_map.mpr ⟨rows[i], List.getElem_mem hi', rfl⟩)
+  cases hsel : Z2LexicalClosedBookEmitLogical.select rows[i] with
+  | none =>
+    have hsp : spanIn rows[i] = 1 := by simp [spanIn, hsel, Z2LexicalClosedBookEmitLogical.patchWidth]
+    have hlinks : ∀ q ∈ rows[i].links, q < rows.length := by
+      have h := hinv.links_lt (List.mem_map.mpr ⟨rows[i], List.getElem_mem hi', rfl⟩)
+      simpa [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.links,
+        Z2LexicalClosedBookEmitQuant.MixedRow.links,
+        Z2LexicalClosedBookEmitLogical.MixedRow.links] using h
+    have hpend : ∀ c, rows[i] = .original c → c.phase = .pending →
+        ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+      intro c hc hph
+      rw [hc] at hrow_i; simp only [liftComp, hph, ↓reduceIte] at hrow_i
+      obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow_i
+      intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+    obtain ⟨r', hr', hrel⟩ := logical_retained_reloc htab rows[i] (by omega) hlinks hpend
+    have hy_eq : yss_raw[i]'(by rw [hlen_yss]; simp [ps]; exact hi') = [.previous r'] := by
+      simp [stepFn, hsel, hr'] at hstep_i; exact hstep_i.symm
+    have hys_i : yss[i]'(by simp [yss, hlen_yss, ps]; exact hi') = [liftComp r'] := by
+      simp [yss, hy_eq, liftLogical, liftComp]
+    have hrel' : RelocRow (offset spanCov (rows.map liftComp)) (liftComp rows[i]) (liftComp r') := by
+      have hfn : offset spanCov (rows.map liftComp) = offset spanIn rows := funext hspan_eq
+      rw [hfn]; exact hrel
+    have hpc_r' : (liftComp r').pc = offset spanCov (rows.map liftComp) i := by
+      rw [hrel'.pc_eq]; simpa [liftComp, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+        Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc] using congrArg _ hpc_i
+    have horig_r' : (origin (liftComp r')).path = (origin (liftComp rows[i])).path := by
+      rw [hrel'.origin_eq]
+    have hspan_i : spanCov (rows.map liftComp)[i] = 1 := by simp [spanCov, liftComp, hsp]
+    refine ⟨by rw [hys_i, hspan_i]; rfl,
+      by rw [hys_i, hspan_i]; simp [hpc_r'],
+      ⟨liftComp r', by rw [hys_i]; exact List.mem_singleton_self _, by simpa using horig_r'⟩,
+      Or.inl ⟨liftComp r', hys_i, by simpa using hrel', ?_⟩⟩
+    intro c' hc' hph'
+    obtain ⟨c, hc, _, horig_eq, hph_eq, hfr_eq, hgr_eq, hhd_eq⟩ := hrel'.pending_back c' hc'
+    have hph : c.phase = .pending := hph_eq ▸ hph'
+    rw [hc] at hrow_i
+    simp only [liftCore, hph, ↓reduceIte] at hrow_i
+    obtain ⟨l, goal, hall_l, hat, hhead, hframe, hinfer, hgrade⟩ := hrow_i
+    have hnot_log : afterLogical l = true := by
+      simp only [afterLogical, hall_l, Bool.true_and]
+      cases hcl : classify l with
+      | logical =>
+        have hro : rows[i] = .original c := by
+          generalize hx : rows[i] = x at hc
+          cases hc; rfl
+        obtain ⟨p0, hp0, _, _, _⟩ := logical_select_complete c l _ goal hcl hhead hinfer hph hframe
+          (Nat.le_trans (Nat.le_max_left _ _) hgrade)
+        rw [hro, hp0] at hsel; cases hsel
+      | _ => rfl
+    exact ⟨l, goal, hnot_log, by rwa [horig_eq], (hhd_eq hph').trans (by rwa [horig_eq]),
+      hfr_eq.trans hframe, by rwa [horig_eq], by rw [horig_eq, hgr_eq]; exact hgrade⟩
+  | some patch =>
+    have hsp : spanIn rows[i] = (Z2LexicalPropositionalBook.wordRows patch.quote.typed patch.src.path 0).length := by
+      simp [spanIn, hsel, Z2LexicalClosedBookEmitLogical.patchWidth]
+    have hlen_indep := wordRows_length_indep patch.quote.typed patch.src.path patch.src.path
+      (offset spanIn rows i) 0
+    have hy_eq : yss_raw[i]'(by rw [hlen_yss]; simp [ps]; exact hi') =
+        (patch.rows (offset spanIn rows i)).map .logical := by
+      simp only [stepFn, hsel] at hstep_i
+      rw [hpc_i, htab i hi'] at hstep_i
+      simp at hstep_i; exact hstep_i.symm
+    have hys_i : yss[i]'(by simp [yss, hlen_yss, ps]; exact hi') =
+        (patch.rows (offset spanIn rows i)).map (fun q => liftLogical (.logical q)) := by
+      simp [yss, hy_eq, List.map_map, Function.comp_def]
+    cases hri : rows[i] with
+    | comprehension _ => simp [Z2LexicalClosedBookEmitLogical.select, hri] at hsel
+    | original c =>
+      rw [hri] at hsel hrow_i
+      obtain ⟨⟨signed, hhead⟩, hsrc, hinfer, hph, hframe, hgr⟩ :=
+        Z2LexicalClosedBookEmitLogical.select_exact hsel
+      simp only [liftComp, hph, ↓reduceIte] at hrow_i
+      obtain ⟨l0, goal0, _, hat, hhead0, _, _, _⟩ := hrow_i
+      rw [hhead] at hhead0
+      have hl0 : l0 = patch.leaf := (Z2LexicalClosedBookEmitCore.Head.pendingLeaf.inj hhead0).1.symm
+      subst hl0
+      have hclass_log : classify patch.leaf = .logical := by
+        have hsup := Z2LexicalPropositionalCompiler.leafCode_supported c.origin.depth patch.leaf
+        have hsome : (Z2LexicalPropositionalCompiler.leafCode c.origin.depth patch.leaf).isSome = true := by
+          cases hlc : Z2LexicalPropositionalCompiler.leafCode c.origin.depth patch.leaf with
+          | none => simp [Z2LexicalClosedBookEmitLogical.select, hhead, hlc] at hsel
+          | some _ => rfl
+        rw [hsome] at hsup
+        exact classify_of_supportedLeaf hsup.symm
+      simp only [hys_i, List.getElem_map, spanCov, liftComp, hsp, hspan_eq]
+      refine ⟨by rw [List.length_map, Z2LexicalClosedBookEmitLogical.Patch.rows,
+            Z2LexicalClosedBookEmitLogical.emit_length, hlen_indep],
+        ?_, ?_, Or.inr ⟨?_, ?_⟩⟩
+      · simp only [Z2LexicalClosedBookEmitLogical.Patch.rows, List.map_map, Function.comp_def,
+          liftLogical, Z2LexicalClosedBookEmitInd.MixedRow.pc, Z2LexicalClosedBookEmitQuant.MixedRow.pc,
+          Z2LexicalClosedBookEmitLogical.MixedRow.pc]
+        rw [logical_emit_pcs, hlen_indep]
+      · obtain ⟨q0, hq0, _, hqorig, _, _, _⟩ :=
+          logical_emit_head patch.quote.typed patch.src patch.src.path (offset spanIn rows i) patch.grade
+        refine ⟨liftLogical (.logical q0),
+          List.mem_map.mpr ⟨q0, List.mem_of_getElem? hq0, rfl⟩,
+          by change q0.origin.path = (origin (liftComp rows[i])).path; rw [hri, hqorig, hsrc]; rfl⟩
+      · intro q hq
+        obtain ⟨r0, hr0, rfl⟩ := List.mem_map.mp hq
+        have horig0 := logical_emit_origin _ _ _ _ _ hr0
+        have hex : exactOrigin b.wire (liftLogical (.logical r0)) = true := by
+          simp [exactOrigin, liftLogical, origin, family, horig0, hsrc, hat, matchesAuthor, hclass_log]; rfl
+        obtain ⟨es, hll, hmap, hall⟩ := logical_internal_links _ _ _ _ _ hr0
+        refine ⟨(fun _ h => by cases h), rfl, hex, es, hll, hmap, ?_⟩
+        intro e he
+        obtain ⟨hlt, hge, hlt_end, hany⟩ := hall e he
+        refine ⟨hlt, hge, by rw [← hlen_indep]; exact hlt_end, ?_⟩
+        rw [List.getElem?_map]
+        simpa [Option.any_map, liftLogical] using! hany
+      · intro e hm
+        simp only [Link.matches, hri, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+          Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc,
+          Z2LexicalClosedBookEmitComp.MixedRow.pc, scope, origin, frame,
+          Z2LexicalClosedBookCoverage.grade, site, sealedEntry, Bool.and_eq_true, Bool.or_eq_true,
+          Bool.false_and, beq_iff_eq, decide_eq_true_eq] at hm
+        obtain ⟨⟨⟨hepc, hesc⟩, heorig, hefr, hegr⟩, hesite⟩ := hm
+        have hesc' : c.origin.depth = e.scope := by simpa using hesc
+        have hsite_none : e.codeSite = none := by
+          cases hcs : e.codeSite with
+          | none => rfl
+          | some s => simp [hcs] at hesite
+        obtain ⟨q0, hq0, hqpc, hqorig, _, hqG, hqgr⟩ :=
+          logical_emit_head patch.quote.typed patch.src patch.src.path (offset spanIn rows i) patch.grade
+        unfold Z2LexicalClosedBookEmitLogical.Patch.rows
+        rw [List.getElem?_map, hq0]
+        simp [Option.any_some, Link.matches, relocLink, liftLogical,
+          Z2LexicalClosedBookEmitInd.MixedRow.pc, Z2LexicalClosedBookEmitQuant.MixedRow.pc,
+          Z2LexicalClosedBookEmitLogical.MixedRow.pc, scope, origin, frame,
+          Z2LexicalClosedBookCoverage.grade, site, hqpc, hqorig, hsrc, hqG, hqgr, hgr,
+          ← hepc, ← hesc', ← heorig, ← hefr, hframe, ← hegr, hsite_none, view,
+          Z2LexicalClosedBookCoverage.tag]
+        have hcpc : c.pc = i := by rw [← hpc_i, hri]; rfl
+        rw [hcpc]; exact (hspan_eq i).symm
+
+/-! ### Pass 3: Quantifiers (`EmitQuant`: allDist, exIntro, exElim) -/
+
+private def isQuant1 : Leaf → Bool
+  | .allDist .. | .exIntro .. | .exElim .. => true
+  | _ => false
+
+private def afterQuant (l : Leaf) : Bool := afterLogical l && !isQuant1 l
+
+private theorem quant_positions_eq (base : Nat)
+    (ps : List (Z2LexicalClosedBookEmitLogical.MixedRow × Option Z2LexicalClosedBookEmitQuant.Patch)) :
+    Z2LexicalClosedBookEmitQuant.positions base ps =
+      genPositions Z2LexicalClosedBookEmitLogical.MixedRow.pc Z2LexicalClosedBookEmitQuant.width base ps := by
+  induction ps generalizing base with
+  | nil => rfl
+  | cons rp ps ih =>
+    rcases rp with ⟨r, p⟩
+    simp [Z2LexicalClosedBookEmitQuant.positions, genPositions, ih]
+
+private theorem pass3_quant {p : Pf} (b : Z2LexicalClosedBookEntry.Plan p) :
+    ∃ rs, Z2LexicalClosedBookEmitQuant.compile b = some rs ∧
+      PreInv b.wire afterQuant (rs.map liftQuant) := by
+  obtain ⟨rows, hlog, hinv⟩ := pass2_logical b
+  have hpcs_in : rows.map Z2LexicalClosedBookEmitLogical.MixedRow.pc = List.range rows.length := by
+    have h := hinv.pcs; simp only [List.map_map, List.length_map] at h; exact h
+  let ps := rows.map fun r => (r, Z2LexicalClosedBookEmitQuant.inspect r)
+  let tab := Z2LexicalClosedBookEmitQuant.positions 0 ps
+  let spanIn : Z2LexicalClosedBookEmitLogical.MixedRow → Nat :=
+    fun r => Z2LexicalClosedBookEmitQuant.width (Z2LexicalClosedBookEmitQuant.inspect r)
+  let spanCov : CovRow → Nat := fun
+    | .previous (.previous r) => spanIn r
+    | _ => 1
+  have hspan_eq : ∀ i, offset spanCov (rows.map liftLogical) i = offset spanIn rows i := by
+    intro i; simp [offset, ← List.map_take, List.map_map, Function.comp_def, spanCov, liftLogical]
+  have htab : ∀ i < rows.length,
+      Z2LexicalClosedBookEmitLogical.relocate tab i = some (offset spanIn rows i) := by
+    intro i hi
+    have h := relocate_genPositions Z2LexicalClosedBookEmitLogical.MixedRow.pc
+      Z2LexicalClosedBookEmitQuant.width Z2LexicalClosedBookEmitQuant.inspect rows 0 i hpcs_in hi
+    simpa [tab, ps, quant_positions_eq, spanIn] using h
+  let stepFn : (Z2LexicalClosedBookEmitLogical.MixedRow × Option Z2LexicalClosedBookEmitQuant.Patch) →
+      Option (List Z2LexicalClosedBookEmitQuant.MixedRow) := fun (r, p) => do
+    match p with
+    | none => return [.previous (← Z2LexicalClosedBookEmitQuant.retained tab r)]
+    | some q => return (q.rows (← Z2LexicalClosedBookEmitQuant.relocate tab r.pc)).map .quantified
+  have hmapM : ∀ rp ∈ ps, ∃ ys, stepFn rp = some ys := by
+    intro rp hrp
+    obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hrp
+    have hpc : r.pc < rows.length := getPC_lt_length _ rows hpcs_in hr
+    cases hsel : Z2LexicalClosedBookEmitQuant.inspect r with
+    | none =>
+      have hlinks : ∀ q ∈ r.links, q < rows.length := by
+        have h := hinv.links_lt (List.mem_map.mpr ⟨r, hr, rfl⟩)
+        simpa [liftLogical, Z2LexicalClosedBookEmitInd.MixedRow.links,
+          Z2LexicalClosedBookEmitQuant.MixedRow.links] using h
+      have hpend : ∀ c, r = .previous (.original c) → c.phase = .pending →
+          ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+        intro c hc hph
+        have hrow := hinv.rowsOK (liftLogical r) (List.mem_map.mpr ⟨r, hr, rfl⟩)
+        rw [hc] at hrow; simp only [liftLogical, hph, ↓reduceIte] at hrow
+        obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow
+        intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+      obtain ⟨r', hr', _⟩ := quant_retained_reloc htab r hpc hlinks hpend
+      exact ⟨[.previous r'], by simp [stepFn, hr']⟩
+    | some q =>
+      exact ⟨(q.rows (offset spanIn rows r.pc)).map .quantified,
+        by simp [stepFn, Z2LexicalClosedBookEmitQuant.relocate, htab r.pc hpc]⟩
+  obtain ⟨yss_raw, hyss_eq, hlen_yss, hget_yss⟩ := mapM_some_of_forall stepFn ps hmapM
+  have hmat : Z2LexicalClosedBookEmitQuant.materialize rows = some yss_raw.flatten := by
+    unfold Z2LexicalClosedBookEmitQuant.materialize
+    change (ps.mapM stepFn).bind (fun r => some r.flatten) = some yss_raw.flatten
+    rw [hyss_eq]; rfl
+  refine ⟨yss_raw.flatten, by simp [Z2LexicalClosedBookEmitQuant.compile, hlog, hmat], ?_⟩
+  have hpos : ∀ r ∈ rows.map liftLogical, 1 ≤ spanCov r := by
+    intro r hr
+    obtain ⟨r0, _, rfl⟩ := List.mem_map.mp hr
+    dsimp only [spanCov, spanIn, liftLogical, Z2LexicalClosedBookEmitQuant.width]
+    cases Z2LexicalClosedBookEmitQuant.inspect r0 with
+    | none => exact Nat.le_refl 1
+    | some q => exact quant_word_size_pos q.plan.word
+  let yss : List (List CovRow) := yss_raw.map (List.map liftQuant)
+  have hflat : yss_raw.flatten.map liftQuant = yss.flatten := by
+    simp [yss, List.map_flatten]
+  rw [hflat]
+  apply preInv_step hinv spanCov hpos yss (by simp [yss, hlen_yss, ps])
+  intro i hi
+  have hi' : i < rows.length := by simpa using hi
+  have hpc_i : rows[i].pc = i := getPC_eq_index _ rows hpcs_in i hi'
+  have hstep_i := hget_yss i (by simp [ps]; exact hi')
+  simp only [ps, List.getElem_map] at hstep_i
+  have hrow_i := hinv.rowsOK (liftLogical rows[i]) (List.mem_map.mpr ⟨rows[i], List.getElem_mem hi', rfl⟩)
+  cases hsel : Z2LexicalClosedBookEmitQuant.inspect rows[i] with
+  | none =>
+    have hsp : spanIn rows[i] = 1 := by simp [spanIn, hsel, Z2LexicalClosedBookEmitQuant.width]
+    have hlinks : ∀ q ∈ rows[i].links, q < rows.length := by
+      have h := hinv.links_lt (List.mem_map.mpr ⟨rows[i], List.getElem_mem hi', rfl⟩)
+      simpa [liftLogical, Z2LexicalClosedBookEmitInd.MixedRow.links,
+        Z2LexicalClosedBookEmitQuant.MixedRow.links] using h
+    have hpend : ∀ c, rows[i] = .previous (.original c) → c.phase = .pending →
+        ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+      intro c hc hph
+      rw [hc] at hrow_i; simp only [liftLogical, hph, ↓reduceIte] at hrow_i
+      obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow_i
+      intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+    obtain ⟨r', hr', hrel⟩ := quant_retained_reloc htab rows[i] (by omega) hlinks hpend
+    have hy_eq : yss_raw[i]'(by rw [hlen_yss]; simp [ps]; exact hi') = [.previous r'] := by
+      simp [stepFn, hsel, hr'] at hstep_i; exact hstep_i.symm
+    have hys_i : yss[i]'(by simp [yss, hlen_yss, ps]; exact hi') = [liftLogical r'] := by
+      simp [yss, hy_eq, liftQuant, liftLogical]
+    have hrel' : RelocRow (offset spanCov (rows.map liftLogical)) (liftLogical rows[i]) (liftLogical r') := by
+      have hfn : offset spanCov (rows.map liftLogical) = offset spanIn rows := funext hspan_eq
+      rw [hfn]; exact hrel
+    have hpc_r' : (liftLogical r').pc = offset spanCov (rows.map liftLogical) i := by
+      rw [hrel'.pc_eq]; simpa [liftLogical, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+        Z2LexicalClosedBookEmitQuant.MixedRow.pc] using congrArg _ hpc_i
+    have horig_r' : (origin (liftLogical r')).path = (origin (liftLogical rows[i])).path := by
+      rw [hrel'.origin_eq]
+    have hspan_i : spanCov (rows.map liftLogical)[i] = 1 := by simp [spanCov, liftLogical, hsp]
+    refine ⟨by rw [hys_i, hspan_i]; rfl,
+      by rw [hys_i, hspan_i]; simp [hpc_r'],
+      ⟨liftLogical r', by rw [hys_i]; exact List.mem_singleton_self _, by simpa using horig_r'⟩,
+      Or.inl ⟨liftLogical r', hys_i, by simpa using hrel', ?_⟩⟩
+    intro c' hc' hph'
+    obtain ⟨c, hc, _, horig_eq, hph_eq, hfr_eq, hgr_eq, hhd_eq⟩ := hrel'.pending_back c' hc'
+    have hph : c.phase = .pending := hph_eq ▸ hph'
+    rw [hc] at hrow_i
+    simp only [liftCore, hph, ↓reduceIte] at hrow_i
+    obtain ⟨l, goal, hall_l, hat, hhead, hframe, hinfer, hgrade⟩ := hrow_i
+    have hnot_q : afterQuant l = true := by
+      simp only [afterQuant, hall_l, Bool.true_and, Bool.not_eq_true']
+      cases hq1 : Z2LexicalClosedBookEmitQuant.ofLeaf l with
+      | none => cases l <;> simp [Z2LexicalClosedBookEmitQuant.ofLeaf, isQuant1] at hq1 ⊢
+      | some pl =>
+        have hro : rows[i] = .previous (.original c) := by
+          generalize hx : rows[i] = x at hc
+          cases hc; rfl
+        obtain ⟨q0, hq0, _, _⟩ := quant_select_complete c l _ pl goal hq1 hhead hinfer hph hframe
+          (Nat.le_trans (Nat.le_max_left _ _) hgrade)
+        rw [hro, Z2LexicalClosedBookEmitQuant.inspect, hq0] at hsel; cases hsel
+    exact ⟨l, goal, hnot_q, by rwa [horig_eq], (hhd_eq hph').trans (by rwa [horig_eq]),
+      hfr_eq.trans hframe, by rwa [horig_eq], by rw [horig_eq, hgr_eq]; exact hgrade⟩
+  | some patch =>
+    have hsp : spanIn rows[i] = patch.plan.word.size := by
+      simp [spanIn, hsel, Z2LexicalClosedBookEmitQuant.width]
+    have hy_eq : yss_raw[i]'(by rw [hlen_yss]; simp [ps]; exact hi') =
+        (patch.rows (offset spanIn rows i)).map .quantified := by
+      simp only [stepFn, hsel, Z2LexicalClosedBookEmitQuant.relocate] at hstep_i
+      rw [hpc_i, htab i hi'] at hstep_i
+      simp at hstep_i; exact hstep_i.symm
+    have hys_i : yss[i]'(by simp [yss, hlen_yss, ps]; exact hi') =
+        (patch.rows (offset spanIn rows i)).map (fun q => liftQuant (.quantified q)) := by
+      simp [yss, hy_eq, List.map_map, Function.comp_def]
+    rcases hri : rows[i] with r1 | _
+    · rcases r1 with c | _
+      · rw [hri] at hsel hrow_i
+        obtain ⟨horig_c, ⟨signed, hhead⟩, hinfer, hph, hframe⟩ :=
+          Z2LexicalClosedBookEmitQuant.select_exact hsel
+        subst horig_c
+        simp only [liftLogical, hph, ↓reduceIte] at hrow_i
+        obtain ⟨l0, goal0, _, hat, hhead0, _, _, _⟩ := hrow_i
+        rw [hhead] at hhead0
+        have hl0 : l0 = patch.plan.leaf := (Z2LexicalClosedBookEmitCore.Head.pendingLeaf.inj hhead0).1.symm
+        subst hl0
+        have hclass_q : classify patch.plan.leaf = .quant := by
+          cases patch.plan <;> rfl
+        simp only [hys_i, List.getElem_map, spanCov, liftLogical, hsp, hspan_eq]
+        refine ⟨by simp [Z2LexicalClosedBookEmitQuant.Patch.rows, Z2LexicalClosedBookEmitQuant.rows_length],
+          ?_, ?_, Or.inr ⟨?_, ?_⟩⟩
+        · simp only [Z2LexicalClosedBookEmitQuant.Patch.rows, List.map_map, Function.comp_def,
+            liftQuant, Z2LexicalClosedBookEmitInd.MixedRow.pc, Z2LexicalClosedBookEmitQuant.MixedRow.pc]
+          exact quant_rows_pcs _ _ _ _ _ _
+        · obtain ⟨q0, hq0, _, hqorig, _, _, _, _⟩ :=
+            quant_rows_head patch.plan.word patch.original.origin patch.original.origin.path
+              patch.original.origin.depth (offset spanIn rows i) patch.original.grade
+          refine ⟨liftQuant (.quantified q0),
+            List.mem_map.mpr ⟨q0, List.mem_of_getElem? hq0, rfl⟩,
+            by simp [liftQuant, origin, hri, hqorig]⟩
+        · intro q hq
+          obtain ⟨r0, hr0, rfl⟩ := List.mem_map.mp hq
+          have horig0 := quant_rows_origin _ _ _ _ _ _ hr0
+          have hex : exactOrigin b.wire (liftQuant (.quantified r0)) = true := by
+            simp [exactOrigin, liftQuant, origin, family, horig0, hat, matchesAuthor, hclass_q]; rfl
+          obtain ⟨es, hql, hmap, hall⟩ := quant_internal_links _ _ _ _ _ _ hr0
+          refine ⟨(fun _ h => by cases h), rfl, hex, es, hql, hmap, ?_⟩
+          intro e he
+          obtain ⟨hlt, hge, hlt_end, hany⟩ := hall e he
+          refine ⟨hlt, hge, hlt_end, ?_⟩
+          rw [List.getElem?_map]
+          simpa [Option.any_map, liftQuant] using! hany
+        · intro e hm
+          simp only [Link.matches, hri, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+            Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc,
+            Z2LexicalClosedBookEmitComp.MixedRow.pc, scope, origin, frame,
+            Z2LexicalClosedBookCoverage.grade, site, sealedEntry, Bool.and_eq_true, Bool.or_eq_true,
+            Bool.false_and, beq_iff_eq, decide_eq_true_eq] at hm
+          obtain ⟨⟨⟨hepc, hesc⟩, heorig, hefr, hegr⟩, hesite⟩ := hm
+          have hesc' : patch.original.origin.depth = e.scope := by simpa using hesc
+          have hsite_none : e.codeSite = none := by
+            cases hcs : e.codeSite with
+            | none => rfl
+            | some s => simp [hcs] at hesite
+          obtain ⟨q0, hq0, hqpc, hqorig, _, hqsc, hqfr, hqgr⟩ :=
+            quant_rows_head patch.plan.word patch.original.origin patch.original.origin.path
+              patch.original.origin.depth (offset spanIn rows i) patch.original.grade
+          unfold Z2LexicalClosedBookEmitQuant.Patch.rows
+          rw [List.getElem?_map, hq0]
+          simp [Option.any_some, Link.matches, relocLink, liftQuant,
+            Z2LexicalClosedBookEmitInd.MixedRow.pc, Z2LexicalClosedBookEmitQuant.MixedRow.pc,
+            scope, origin, frame, Z2LexicalClosedBookCoverage.grade, site,
+            hqpc, hqorig, hqsc, hqfr, hqgr, ← hepc, ← hesc', ← heorig, ← hefr, hframe, ← hegr,
+            hsite_none]
+          have hcpc : patch.original.pc = i := by rw [← hpc_i, hri]; rfl
+          rw [hcpc]; exact (hspan_eq i).symm
+      · simp [Z2LexicalClosedBookEmitQuant.inspect, hri] at hsel
+    · simp [Z2LexicalClosedBookEmitQuant.inspect, hri] at hsel
+
+/-! ### Pass 4: Universal Specialization & Vacuity (`EmitAll`) -/
+
+private def afterAll (l : Leaf) : Bool := afterComp l && (classify l != .logical) && (classify l != .quant)
+
+private theorem all_positions_eq (base : Nat)
+    (ps : List (Z2LexicalClosedBookEmitQuant.MixedRow × Option Z2LexicalClosedBookEmitAll.Patch)) :
+    Z2LexicalClosedBookEmitAll.positions base ps =
+      genPositions Z2LexicalClosedBookEmitQuant.MixedRow.pc Z2LexicalClosedBookEmitAll.span base ps := by
+  induction ps generalizing base with
+  | nil => rfl
+  | cons rp ps ih =>
+    rcases rp with ⟨r, p⟩
+    simp [Z2LexicalClosedBookEmitAll.positions, genPositions, ih]
+
+private theorem pass4_all {p : Pf} (b : Z2LexicalClosedBookEntry.Plan p) :
+    ∃ rs, Z2LexicalClosedBookEmitAll.compile b = some rs ∧
+      PreInv b.wire afterAll (rs.map liftQuant) := by
+  obtain ⟨rows, hquant, hinv⟩ := pass3_quant b
+  have hpcs_in : rows.map Z2LexicalClosedBookEmitQuant.MixedRow.pc = List.range rows.length := by
+    have h := hinv.pcs; simp only [List.map_map, List.length_map] at h; exact h
+  let ps := rows.map fun r => (r, Z2LexicalClosedBookEmitAll.inspect r)
+  let tab := Z2LexicalClosedBookEmitAll.positions 0 ps
+  let spanIn : Z2LexicalClosedBookEmitQuant.MixedRow → Nat :=
+    fun r => Z2LexicalClosedBookEmitAll.span (Z2LexicalClosedBookEmitAll.inspect r)
+  let spanCov : CovRow → Nat := fun
+    | .previous r => spanIn r
+    | _ => 1
+  have hspan_eq : ∀ i, offset spanCov (rows.map liftQuant) i = offset spanIn rows i := by
+    intro i; simp [offset, ← List.map_take, List.map_map, Function.comp_def, spanCov, liftQuant]
+  have htab : ∀ i < rows.length,
+      Z2LexicalClosedBookEmitLogical.relocate tab i = some (offset spanIn rows i) := by
+    intro i hi
+    have h := relocate_genPositions Z2LexicalClosedBookEmitQuant.MixedRow.pc
+      Z2LexicalClosedBookEmitAll.span Z2LexicalClosedBookEmitAll.inspect rows 0 i hpcs_in hi
+    simpa [tab, ps, all_positions_eq, spanIn] using h
+  have hmapM : ∀ rp ∈ ps, ∃ ys, Z2LexicalClosedBookEmitAll.realize tab rp = some ys := by
+    intro rp hrp
+    obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hrp
+    have hpc : r.pc < rows.length := getPC_lt_length _ rows hpcs_in hr
+    cases hsel : Z2LexicalClosedBookEmitAll.inspect r with
+    | none =>
+      have hlinks : ∀ q ∈ r.links, q < rows.length := by
+        have h := hinv.links_lt (List.mem_map.mpr ⟨r, hr, rfl⟩)
+        simpa [liftQuant, Z2LexicalClosedBookEmitInd.MixedRow.links] using h
+      have hpend : ∀ c, r = .previous (.previous (.original c)) → c.phase = .pending →
+          ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+        intro c hc hph
+        have hrow := hinv.rowsOK (liftQuant r) (List.mem_map.mpr ⟨r, hr, rfl⟩)
+        rw [hc] at hrow; simp only [liftQuant, hph, ↓reduceIte] at hrow
+        obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow
+        intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+      obtain ⟨r', hr', _⟩ := all_retained_reloc htab r hpc hlinks hpend
+      exact ⟨[r'], by simp [Z2LexicalClosedBookEmitAll.realize, hr']⟩
+    | some patch =>
+      exact ⟨(patch.rows (offset spanIn rows r.pc)).map .quantified,
+        by simp [Z2LexicalClosedBookEmitAll.realize, Z2LexicalClosedBookEmitAll.relocate, htab r.pc hpc]⟩
+  obtain ⟨yss_raw, hyss_eq, hlen_yss, hget_yss⟩ := mapM_some_of_forall (Z2LexicalClosedBookEmitAll.realize tab) ps hmapM
+  have hmat : Z2LexicalClosedBookEmitAll.materialize rows = some yss_raw.flatten := by
+    unfold Z2LexicalClosedBookEmitAll.materialize
+    change (ps.mapM (Z2LexicalClosedBookEmitAll.realize tab)).bind (fun r => some r.flatten) = some yss_raw.flatten
+    rw [hyss_eq]; rfl
+  refine ⟨yss_raw.flatten, by simp [Z2LexicalClosedBookEmitAll.compile, hquant, hmat], ?_⟩
+  have hpos : ∀ r ∈ rows.map liftQuant, 1 ≤ spanCov r := by
+    intro r hr
+    obtain ⟨r0, _, rfl⟩ := List.mem_map.mp hr
+    dsimp only [spanCov, spanIn, liftQuant, Z2LexicalClosedBookEmitAll.span]
+    cases hsel : Z2LexicalClosedBookEmitAll.inspect r0 with
+    | none => exact Nat.le_refl 1
+    | some q => cases hpl : q.plan <;> simp [hpl, Z2LexicalClosedBookEmitAll.Plan.span]
+  let yss : List (List CovRow) := yss_raw.map (List.map liftQuant)
+  have hflat : yss_raw.flatten.map liftQuant = yss.flatten := by
+    simp [yss, List.map_flatten]
+  rw [hflat]
+  apply preInv_step hinv spanCov hpos yss (by simp [yss, hlen_yss, ps])
+  intro i hi
+  have hi' : i < rows.length := by simpa using hi
+  have hpc_i : rows[i].pc = i := getPC_eq_index _ rows hpcs_in i hi'
+  have hstep_i := hget_yss i (by simp [ps]; exact hi')
+  simp only [ps, List.getElem_map] at hstep_i
+  have hrow_i := hinv.rowsOK (liftQuant rows[i]) (List.mem_map.mpr ⟨rows[i], List.getElem_mem hi', rfl⟩)
+  cases hsel : Z2LexicalClosedBookEmitAll.inspect rows[i] with
+  | none =>
+    have hsp : spanIn rows[i] = 1 := by simp [spanIn, hsel, Z2LexicalClosedBookEmitAll.span]
+    have hlinks : ∀ q ∈ rows[i].links, q < rows.length := by
+      have h := hinv.links_lt (List.mem_map.mpr ⟨rows[i], List.getElem_mem hi', rfl⟩)
+      simpa [liftQuant, Z2LexicalClosedBookEmitInd.MixedRow.links] using h
+    have hpend : ∀ c, rows[i] = .previous (.previous (.original c)) → c.phase = .pending →
+        ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+      intro c hc hph
+      rw [hc] at hrow_i; simp only [liftQuant, hph, ↓reduceIte] at hrow_i
+      obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow_i
+      intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+    obtain ⟨r', hr', hrel⟩ := all_retained_reloc htab rows[i] (by omega) hlinks hpend
+    have hy_eq : yss_raw[i]'(by rw [hlen_yss]; simp [ps]; exact hi') = [r'] := by
+      simp [Z2LexicalClosedBookEmitAll.realize, hsel, hr'] at hstep_i; exact hstep_i.symm
+    have hys_i : yss[i]'(by simp [yss, hlen_yss, ps]; exact hi') = [liftQuant r'] := by
+      simp [yss, hy_eq]
+    have hrel' : RelocRow (offset spanCov (rows.map liftQuant)) (liftQuant rows[i]) (liftQuant r') := by
+      have hfn : offset spanCov (rows.map liftQuant) = offset spanIn rows := funext hspan_eq
+      rw [hfn]; exact hrel
+    have hpc_r' : (liftQuant r').pc = offset spanCov (rows.map liftQuant) i := by
+      rw [hrel'.pc_eq]; simpa [liftQuant, Z2LexicalClosedBookEmitInd.MixedRow.pc] using congrArg _ hpc_i
+    have horig_r' : (origin (liftQuant r')).path = (origin (liftQuant rows[i])).path := by
+      rw [hrel'.origin_eq]
+    have hspan_i : spanCov (rows.map liftQuant)[i] = 1 := by simp [spanCov, liftQuant, hsp]
+    refine ⟨by rw [hys_i, hspan_i]; rfl,
+      by rw [hys_i, hspan_i]; simp [hpc_r'],
+      ⟨liftQuant r', by rw [hys_i]; exact List.mem_singleton_self _, by simpa using horig_r'⟩,
+      Or.inl ⟨liftQuant r', hys_i, by simpa using hrel', ?_⟩⟩
+    intro c' hc' hph'
+    obtain ⟨c, hc, _, horig_eq, hph_eq, hfr_eq, hgr_eq, hhd_eq⟩ := hrel'.pending_back c' hc'
+    have hph : c.phase = .pending := hph_eq ▸ hph'
+    rw [hc] at hrow_i
+    simp only [liftCore, hph, ↓reduceIte] at hrow_i
+    obtain ⟨l, goal, hall_l, hat, hhead, hframe, hinfer, hgrade⟩ := hrow_i
+    have hnot_all : afterAll l = true := by
+      cases hall_of : Z2LexicalClosedBookEmitAll.ofLeaf l with
+      | none =>
+        cases l <;> simp [afterAll, afterQuant, afterLogical, afterComp, afterCore, isQuant1,
+          Z2LexicalClosedBookEmitAll.ofLeaf, classify, bne, BEq.beq,
+          Z2LexicalClosedBookCoverage.instBEqLeafFamily.beq] at hall_l hall_of ⊢
+      | some pl =>
+        have hro : rows[i] = .previous (.previous (.original c)) := by
+          generalize hx : rows[i] = x at hc
+          cases hc; rfl
+        obtain ⟨q0, hq0, _, _⟩ := all_select_complete c l _ pl goal hall_of hhead hinfer hph hframe
+          (Nat.le_trans (Nat.le_max_left _ _) hgrade)
+        rw [hro, Z2LexicalClosedBookEmitAll.inspect, hq0] at hsel; cases hsel
+    exact ⟨l, goal, hnot_all, by rwa [horig_eq], (hhd_eq hph').trans (by rwa [horig_eq]),
+      hfr_eq.trans hframe, by rwa [horig_eq], by rw [horig_eq, hgr_eq]; exact hgrade⟩
+  | some patch =>
+    have hsp : spanIn rows[i] = patch.plan.span := by
+      simp [spanIn, hsel, Z2LexicalClosedBookEmitAll.span]
+    have hwsz : patch.plan.word.size = patch.plan.span := patch.plan.span_exact
+    have hy_eq : yss_raw[i]'(by rw [hlen_yss]; simp [ps]; exact hi') =
+        (patch.rows (offset spanIn rows i)).map .quantified := by
+      simp only [Z2LexicalClosedBookEmitAll.realize, Z2LexicalClosedBookEmitAll.relocate, hsel] at hstep_i
+      rw [hpc_i, htab i hi'] at hstep_i
+      simp at hstep_i; exact hstep_i.symm
+    have hys_i : yss[i]'(by simp [yss, hlen_yss, ps]; exact hi') =
+        (patch.rows (offset spanIn rows i)).map (fun q => liftQuant (.quantified q)) := by
+      simp [yss, hy_eq, List.map_map, Function.comp_def]
+    rcases hri : rows[i] with r1 | _
+    · rcases r1 with r2 | _
+      · rcases r2 with c | _
+        · rw [hri] at hsel hrow_i
+          obtain ⟨horig_c, ⟨signed, hhead⟩, hph, hframe⟩ :=
+            Z2LexicalClosedBookEmitAll.select_exact hsel
+          subst horig_c
+          simp only [liftQuant, hph, ↓reduceIte] at hrow_i
+          obtain ⟨l0, goal0, _, hat, hhead0, _, _, _⟩ := hrow_i
+          rw [hhead] at hhead0
+          have hl0 : l0 = patch.plan.leaf := (Z2LexicalClosedBookEmitCore.Head.pendingLeaf.inj hhead0).1.symm
+          subst hl0
+          have hclass_q : classify patch.plan.leaf = .quant := by
+            cases patch.plan <;> rfl
+          simp only [hys_i, List.getElem_map, spanCov, liftQuant, hsp, hspan_eq]
+          refine ⟨by simp [Z2LexicalClosedBookEmitAll.Patch.length],
+            ?_, ?_, Or.inr ⟨?_, ?_⟩⟩
+          · simp only [Z2LexicalClosedBookEmitAll.Patch.rows, List.map_map, Function.comp_def,
+              Z2LexicalClosedBookEmitInd.MixedRow.pc, Z2LexicalClosedBookEmitQuant.MixedRow.pc]
+            rw [quant_rows_pcs, hwsz]
+          · obtain ⟨q0, hq0, _, hqorig, _, _, _, _⟩ :=
+              quant_rows_head patch.plan.word patch.original.origin patch.original.origin.path
+                patch.original.origin.depth (offset spanIn rows i) patch.original.grade
+            refine ⟨liftQuant (.quantified q0),
+              List.mem_map.mpr ⟨q0, List.mem_of_getElem? hq0, rfl⟩,
+              by simp [liftQuant, origin, hri, hqorig]⟩
+          · intro q hq
+            obtain ⟨r0, hr0, rfl⟩ := List.mem_map.mp hq
+            have horig0 := quant_rows_origin _ _ _ _ _ _ hr0
+            have hex : exactOrigin b.wire (liftQuant (.quantified r0)) = true := by
+              simp [exactOrigin, liftQuant, origin, family, horig0, hat, matchesAuthor, hclass_q]; rfl
+            obtain ⟨es, hql, hmap, hall⟩ := quant_internal_links _ _ _ _ _ _ hr0
+            refine ⟨(fun _ h => by cases h), rfl, hex, es, hql, hmap, ?_⟩
+            intro e he
+            obtain ⟨hlt, hge, hlt_end, hany⟩ := hall e he
+            refine ⟨hlt, hge, by rw [← hwsz]; exact hlt_end, ?_⟩
+            rw [List.getElem?_map]
+            simpa [Option.any_map, liftQuant] using! hany
+          · intro e hm
+            simp only [Link.matches, hri, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+              Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc,
+              Z2LexicalClosedBookEmitComp.MixedRow.pc, scope, origin, frame,
+              Z2LexicalClosedBookCoverage.grade, site, sealedEntry, Bool.and_eq_true, Bool.or_eq_true,
+              Bool.false_and, beq_iff_eq, decide_eq_true_eq] at hm
+            obtain ⟨⟨⟨hepc, hesc⟩, heorig, hefr, hegr⟩, hesite⟩ := hm
+            have hesc' : patch.original.origin.depth = e.scope := by simpa using hesc
+            have hsite_none : e.codeSite = none := by
+              cases hcs : e.codeSite with
+              | none => rfl
+              | some s => simp [hcs] at hesite
+            obtain ⟨q0, hq0, hqpc, hqorig, _, hqsc, hqfr, hqgr⟩ :=
+              quant_rows_head patch.plan.word patch.original.origin patch.original.origin.path
+                patch.original.origin.depth (offset spanIn rows i) patch.original.grade
+            unfold Z2LexicalClosedBookEmitAll.Patch.rows
+            rw [List.getElem?_map, hq0]
+            simp [Option.any_some, Link.matches, relocLink,
+              Z2LexicalClosedBookEmitInd.MixedRow.pc, Z2LexicalClosedBookEmitQuant.MixedRow.pc,
+              scope, origin, frame, Z2LexicalClosedBookCoverage.grade, site,
+              hqpc, hqorig, hqsc, hqfr, hqgr, ← hepc, ← hesc', ← heorig, ← hefr, hframe, ← hegr,
+              hsite_none]
+            have hcpc : patch.original.pc = i := by rw [← hpc_i, hri]; rfl
+            rw [hcpc]; exact (hspan_eq i).symm
+        · simp [Z2LexicalClosedBookEmitAll.inspect, hri] at hsel
+      · simp [Z2LexicalClosedBookEmitAll.inspect, hri] at hsel
+    · simp [Z2LexicalClosedBookEmitAll.inspect, hri] at hsel
+
+/-! ### Pass 5: Subset Induction (`EmitInd`) -/
+
+private theorem ind_positions_eq (base : Nat)
+    (ps : List (Z2LexicalClosedBookEmitQuant.MixedRow × Option Z2LexicalClosedBookEmitInd.Patch)) :
+    Z2LexicalClosedBookEmitInd.positions base ps =
+      genPositions Z2LexicalClosedBookEmitQuant.MixedRow.pc Z2LexicalClosedBookEmitInd.span base ps := by
+  induction ps generalizing base with
+  | nil => rfl
+  | cons rp ps ih =>
+    rcases rp with ⟨r, p⟩
+    simp [Z2LexicalClosedBookEmitInd.positions, genPositions, ih]
+
+private theorem pass5_ind {p : Pf} (b : Z2LexicalClosedBookEntry.Plan p) :
+    ∃ rs, Z2LexicalClosedBookEmitInd.compile b = some rs ∧
+      PreInv b.wire Z2LexicalClosedBookCoveragePA.admittedLeaf rs := by
+  obtain ⟨rows, hall, hinv⟩ := pass4_all b
+  have hpcs_in : rows.map Z2LexicalClosedBookEmitQuant.MixedRow.pc = List.range rows.length := by
+    have h := hinv.pcs; simp only [List.map_map, List.length_map] at h; exact h
+  let ps := rows.map fun r => (r, Z2LexicalClosedBookEmitInd.inspect r)
+  let tab := Z2LexicalClosedBookEmitInd.positions 0 ps
+  let spanIn : Z2LexicalClosedBookEmitQuant.MixedRow → Nat :=
+    fun r => Z2LexicalClosedBookEmitInd.span (Z2LexicalClosedBookEmitInd.inspect r)
+  let spanCov : CovRow → Nat := fun
+    | .previous r => spanIn r
+    | _ => 1
+  have hspan_eq : ∀ i, offset spanCov (rows.map liftQuant) i = offset spanIn rows i := by
+    intro i; simp [offset, ← List.map_take, List.map_map, Function.comp_def, spanCov, liftQuant]
+  have htab : ∀ i < rows.length,
+      Z2LexicalClosedBookEmitLogical.relocate tab i = some (offset spanIn rows i) := by
+    intro i hi
+    have h := relocate_genPositions Z2LexicalClosedBookEmitQuant.MixedRow.pc
+      Z2LexicalClosedBookEmitInd.span Z2LexicalClosedBookEmitInd.inspect rows 0 i hpcs_in hi
+    simpa [tab, ps, ind_positions_eq, spanIn] using h
+  let stepFn : (Z2LexicalClosedBookEmitQuant.MixedRow × Option Z2LexicalClosedBookEmitInd.Patch) →
+      Option (List CovRow) := fun (r, p) => do
+    match p with
+    | none => return [.previous (← Z2LexicalClosedBookEmitAll.retained tab r)]
+    | some patch => return (patch.rows (← Z2LexicalClosedBookEmitAll.relocate tab r.pc)).map .induction
+  have hmapM : ∀ rp ∈ ps, ∃ ys, stepFn rp = some ys := by
+    intro rp hrp
+    obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hrp
+    have hpc : r.pc < rows.length := getPC_lt_length _ rows hpcs_in hr
+    cases hsel : Z2LexicalClosedBookEmitInd.inspect r with
+    | none =>
+      have hlinks : ∀ q ∈ r.links, q < rows.length := by
+        have h := hinv.links_lt (List.mem_map.mpr ⟨r, hr, rfl⟩)
+        simpa [liftQuant, Z2LexicalClosedBookEmitInd.MixedRow.links] using h
+      have hpend : ∀ c, r = .previous (.previous (.original c)) → c.phase = .pending →
+          ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+        intro c hc hph
+        have hrow := hinv.rowsOK (liftQuant r) (List.mem_map.mpr ⟨r, hr, rfl⟩)
+        rw [hc] at hrow; simp only [liftQuant, hph, ↓reduceIte] at hrow
+        obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow
+        intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+      obtain ⟨r', hr', _⟩ := all_retained_reloc htab r hpc hlinks hpend
+      exact ⟨[.previous r'], by simp [stepFn, hr']⟩
+    | some patch =>
+      exact ⟨(patch.rows (offset spanIn rows r.pc)).map .induction,
+        by simp [stepFn, Z2LexicalClosedBookEmitAll.relocate, htab r.pc hpc]⟩
+  obtain ⟨yss, hyss_eq, hlen_yss, hget_yss⟩ := mapM_some_of_forall stepFn ps hmapM
+  have hmat : Z2LexicalClosedBookEmitInd.materialize rows = some yss.flatten := by
+    unfold Z2LexicalClosedBookEmitInd.materialize
+    change (ps.mapM stepFn).bind (fun r => some r.flatten) = some yss.flatten
+    rw [hyss_eq]; rfl
+  refine ⟨yss.flatten, by simp [Z2LexicalClosedBookEmitInd.compile, hall, hmat], ?_⟩
+  have hpos : ∀ r ∈ rows.map liftQuant, 1 ≤ spanCov r := by
+    intro r hr
+    obtain ⟨r0, _, rfl⟩ := List.mem_map.mp hr
+    dsimp only [spanCov, spanIn, liftQuant, Z2LexicalClosedBookEmitInd.span]
+    cases Z2LexicalClosedBookEmitInd.inspect r0 with
+    | none => exact Nat.le_refl 1
+    | some _ => simp
+  apply preInv_step hinv spanCov hpos yss (by simp [hlen_yss, ps])
+  intro i hi
+  have hi' : i < rows.length := by simpa using hi
+  have hpc_i : rows[i].pc = i := getPC_eq_index _ rows hpcs_in i hi'
+  have hstep_i := hget_yss i (by simp [ps]; exact hi')
+  simp only [ps, List.getElem_map] at hstep_i
+  have hrow_i := hinv.rowsOK (liftQuant rows[i]) (List.mem_map.mpr ⟨rows[i], List.getElem_mem hi', rfl⟩)
+  cases hsel : Z2LexicalClosedBookEmitInd.inspect rows[i] with
+  | none =>
+    have hsp : spanIn rows[i] = 1 := by simp [spanIn, hsel, Z2LexicalClosedBookEmitInd.span]
+    have hlinks : ∀ q ∈ rows[i].links, q < rows.length := by
+      have h := hinv.links_lt (List.mem_map.mpr ⟨rows[i], List.getElem_mem hi', rfl⟩)
+      simpa [liftQuant, Z2LexicalClosedBookEmitInd.MixedRow.links] using h
+    have hpend : ∀ c, rows[i] = .previous (.previous (.original c)) → c.phase = .pending →
+        ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+      intro c hc hph
+      rw [hc] at hrow_i; simp only [liftQuant, hph, ↓reduceIte] at hrow_i
+      obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow_i
+      intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+    obtain ⟨r', hr', hrel⟩ := all_retained_reloc htab rows[i] (by omega) hlinks hpend
+    have hys_i : yss[i]'(by rw [hlen_yss]; simp [ps]; exact hi') = [liftQuant r'] := by
+      simp [stepFn, hsel, hr'] at hstep_i; exact hstep_i.symm
+    have hrel' : RelocRow (offset spanCov (rows.map liftQuant)) (liftQuant rows[i]) (liftQuant r') := by
+      have hfn : offset spanCov (rows.map liftQuant) = offset spanIn rows := funext hspan_eq
+      rw [hfn]; exact hrel
+    have hpc_r' : (liftQuant r').pc = offset spanCov (rows.map liftQuant) i := by
+      rw [hrel'.pc_eq]; simpa [liftQuant, Z2LexicalClosedBookEmitInd.MixedRow.pc] using congrArg _ hpc_i
+    have horig_r' : (origin (liftQuant r')).path = (origin (liftQuant rows[i])).path := by
+      rw [hrel'.origin_eq]
+    have hspan_i : spanCov (rows.map liftQuant)[i] = 1 := by simp [spanCov, liftQuant, hsp]
+    refine ⟨by rw [hys_i, hspan_i]; rfl,
+      by rw [hys_i, hspan_i]; simp [hpc_r'],
+      ⟨liftQuant r', by rw [hys_i]; exact List.mem_singleton_self _, by simpa using horig_r'⟩,
+      Or.inl ⟨liftQuant r', hys_i, by simpa using hrel', ?_⟩⟩
+    intro c' hc' hph'
+    obtain ⟨c, hc, _, horig_eq, hph_eq, hfr_eq, hgr_eq, hhd_eq⟩ := hrel'.pending_back c' hc'
+    have hph : c.phase = .pending := hph_eq ▸ hph'
+    rw [hc] at hrow_i
+    simp only [liftCore, hph, ↓reduceIte] at hrow_i
+    obtain ⟨l, goal, hall_l, hat, hhead, hframe, hinfer, hgrade⟩ := hrow_i
+    have hadm : Z2LexicalClosedBookCoveragePA.admittedLeaf l = true := by
+      cases hl : l with
+      | subsetInd =>
+        subst hl
+        have hro : rows[i] = .previous (.previous (.original c)) := by
+          generalize hx : rows[i] = x at hc
+          cases hc; rfl
+        obtain ⟨q0, hq0, _⟩ := ind_select_complete c goal hhead hinfer hph hframe hgrade
+        rw [hro, Z2LexicalClosedBookEmitInd.inspect, hq0] at hsel; cases hsel
+      | _ =>
+        subst hl
+        simp [afterAll, afterComp, afterCore, classify, bne, BEq.beq,
+          Z2LexicalClosedBookCoverage.instBEqLeafFamily.beq,
+          Z2LexicalClosedBookCoveragePA.admittedLeaf, Z2LexicalClosedBookEmitPA.ofLeaf] at hall_l ⊢
+    exact ⟨l, goal, hadm, by rwa [horig_eq], (hhd_eq hph').trans (by rwa [horig_eq]),
+      hfr_eq.trans hframe, by rwa [horig_eq], by rw [horig_eq, hgr_eq]; exact hgrade⟩
+  | some patch =>
+    have hsp : spanIn rows[i] = 17 := by simp [spanIn, hsel, Z2LexicalClosedBookEmitInd.span]
+    have hys_i : yss[i]'(by rw [hlen_yss]; simp [ps]; exact hi') =
+        (patch.rows (offset spanIn rows i)).map .induction := by
+      simp only [stepFn, hsel, Z2LexicalClosedBookEmitAll.relocate] at hstep_i
+      rw [hpc_i, htab i hi'] at hstep_i
+      simp at hstep_i; exact hstep_i.symm
+    rcases hri : rows[i] with r1 | _
+    · rcases r1 with r2 | _
+      · rcases r2 with c | _
+        · rw [hri] at hsel hrow_i
+          obtain ⟨horig_c, hph, hframe, ⟨signed, hhead⟩⟩ :=
+            Z2LexicalClosedBookEmitInd.select_exact hsel
+          subst horig_c
+          simp only [liftQuant, hph, ↓reduceIte] at hrow_i
+          obtain ⟨l0, goal0, _, hat, hhead0, _, _, _⟩ := hrow_i
+          rw [hhead] at hhead0
+          have hl0 : l0 = .subsetInd := (Z2LexicalClosedBookEmitCore.Head.pendingLeaf.inj hhead0).1.symm
+          subst hl0
+          simp only [hys_i, List.getElem_map, spanCov, liftQuant, hsp, hspan_eq]
+          refine ⟨by simp [Z2LexicalClosedBookEmitInd.Patch.rows, Z2LexicalClosedBookEmitInd.emit_length],
+            ?_, ?_, Or.inr ⟨?_, ?_⟩⟩
+          · simp only [Z2LexicalClosedBookEmitInd.Patch.rows, List.map_map, Function.comp_def,
+              Z2LexicalClosedBookEmitInd.MixedRow.pc]
+            exact ind_emit_pcs _ _ _
+          · obtain ⟨q0, hq0, _, hqorig, _, _, _⟩ :=
+              ind_emit_head patch.original.origin (offset spanIn rows i) patch.original.grade
+            refine ⟨.induction q0,
+              List.mem_map.mpr ⟨q0, List.mem_of_getElem? hq0, rfl⟩,
+              by simp [origin, hri, hqorig]⟩
+          · intro q hq
+            obtain ⟨r0, hr0, rfl⟩ := List.mem_map.mp hq
+            have horig0 := ind_emit_origin _ _ _ hr0
+            have hex : exactOrigin b.wire (.induction r0) = true := by
+              simp [exactOrigin, origin, family, horig0, hat, matchesAuthor, classify]; rfl
+            obtain ⟨es, hil, hmap, hall⟩ := ind_internal_links _ _ _ hr0
+            refine ⟨(fun _ h => by cases h), rfl, hex, es, hil, hmap, ?_⟩
+            intro e he
+            obtain ⟨hlt, hge, hlt_end, hany⟩ := hall e he
+            refine ⟨hlt, hge, hlt_end, ?_⟩
+            rw [List.getElem?_map]
+            simpa [Option.any_map] using! hany
+          · intro e hm
+            simp only [Link.matches, hri, Z2LexicalClosedBookEmitInd.MixedRow.pc,
+              Z2LexicalClosedBookEmitQuant.MixedRow.pc, Z2LexicalClosedBookEmitLogical.MixedRow.pc,
+              Z2LexicalClosedBookEmitComp.MixedRow.pc, scope, origin, frame,
+              Z2LexicalClosedBookCoverage.grade, site, sealedEntry, Bool.and_eq_true, Bool.or_eq_true,
+              Bool.false_and, beq_iff_eq, decide_eq_true_eq] at hm
+            obtain ⟨⟨⟨hepc, hesc⟩, heorig, hefr, hegr⟩, hesite⟩ := hm
+            have hesc' : patch.original.origin.depth = e.scope := by simpa using hesc
+            have hsite_none : e.codeSite = none := by
+              cases hcs : e.codeSite with
+              | none => rfl
+              | some s => simp [hcs] at hesite
+            obtain ⟨q0, hq0, hqpc, hqorig, hqsc, hqv, hqgr⟩ :=
+              ind_emit_head patch.original.origin (offset spanIn rows i) patch.original.grade
+            unfold Z2LexicalClosedBookEmitInd.Patch.rows
+            rw [List.getElem?_map, hq0]
+            simp [Option.any_some, Link.matches, relocLink,
+              Z2LexicalClosedBookEmitInd.MixedRow.pc,
+              scope, origin, frame, Z2LexicalClosedBookCoverage.grade, site,
+              hqpc, hqorig, hqsc, hqv, hqgr, ← hepc, ← hesc', ← heorig, ← hefr, hframe, ← hegr,
+              hsite_none]
+            have hcpc : patch.original.pc = i := by rw [← hpc_i, hri]; rfl
+            rw [hcpc]; exact (hspan_eq i).symm
+        · simp [Z2LexicalClosedBookEmitInd.inspect, hri] at hsel
+      · simp [Z2LexicalClosedBookEmitInd.inspect, hri] at hsel
+    · simp [Z2LexicalClosedBookEmitInd.inspect, hri] at hsel
+
+/-! ### Pass 6: Arithmetic (`EmitPA`) and Whole-Book Checker (`CoveragePA`) -/
+
+private theorem pa_positions_eq (base : Nat)
+    (ps : List (CovRow × Option Z2LexicalClosedBookEmitPA.Patch)) :
+    Z2LexicalClosedBookEmitPA.positions base ps =
+      genPositions Z2LexicalClosedBookEmitInd.MixedRow.pc Z2LexicalClosedBookEmitPA.span base ps := by
+  induction ps generalizing base with
+  | nil => rfl
+  | cons rp ps ih =>
+    rcases rp with ⟨r, p⟩
+    simp [Z2LexicalClosedBookEmitPA.positions, genPositions, ih]
+
+private theorem pa_emit_origin (o : Z2LexicalClosedBookEmitCore.Origin) (d : Depth)
+    (pc g : Nat) (p : Z2LexicalClosedBookEmitPA.Plan) {r : Z2LexicalClosedBookEmitPA.Row}
+    (hr : r ∈ Z2LexicalClosedBookEmitPA.emit o d pc g p) : r.origin = o := by
+  cases p with
+  | arithmetic law =>
+    cases law <;>
+      simp only [Z2LexicalClosedBookEmitPA.emit, Z2LexicalClosedBookEmitPA.unaryEq,
+        Z2LexicalClosedBookEmitPA.binaryEq, Z2LexicalClosedBookEmitPA.wrap,
+        Z2LexicalClosedBookEmitPA.positiveEq, Z2LexicalClosedBookEmitPA.nonzeroRows,
+        Z2LexicalClosedBookEmitPA.injectiveRows, Z2LexicalClosedBookEmitPA.mk,
+        List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hr <;>
+      rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+  | subst x y a =>
+    simp only [Z2LexicalClosedBookEmitPA.emit, Z2LexicalClosedBookEmitPA.substitutionRows,
+      Z2LexicalClosedBookEmitPA.mk, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+
+private theorem mem_indexPA_foldl (rs : List Z2LexicalClosedBookCoveragePA.Row)
+    (m0 : Std.HashMap (List Nat) (List Z2LexicalClosedBookEmitPA.Row))
+    (path : List Nat) (q : Z2LexicalClosedBookEmitPA.Row) :
+    q ∈ (rs.foldl (fun m r => match r with
+          | .previous _ => m
+          | .arithmetic x => m.insert x.origin.path (x :: m.getD x.origin.path [])) m0).getD path [] ↔
+      q ∈ m0.getD path [] ∨ (Z2LexicalClosedBookEmitPA.MixedRow.arithmetic q ∈ rs ∧ q.origin.path = path) := by
+  induction rs generalizing m0 with
+  | nil => simp
+  | cons r rs ih =>
+    rw [List.foldl_cons, ih]
+    cases r with
+    | previous r0 =>
+      simp only [List.mem_cons, reduceCtorEq, false_or]
+    | arithmetic x =>
+      simp only [Std.HashMap.getD_insert, List.mem_cons]
+      by_cases hpath : x.origin.path = path
+      · subst hpath
+        simp only [beq_self_eq_true, ↓reduceIte, List.mem_cons, Z2LexicalClosedBookEmitPA.MixedRow.arithmetic.injEq]
+        constructor
+        · rintro ((rfl | hm) | ⟨hmem, hp⟩)
+          · exact Or.inr ⟨Or.inl rfl, rfl⟩
+          · exact Or.inl hm
+          · exact Or.inr ⟨Or.inr hmem, hp⟩
+        · rintro (hm | ⟨rfl | hmem, hp⟩)
+          · exact Or.inl (Or.inr hm)
+          · exact Or.inl (Or.inl rfl)
+          · exact Or.inr ⟨hmem, hp⟩
+      · have hne : (x.origin.path == path) = false := beq_false_of_ne hpath
+        simp only [hne, Bool.false_eq_true, ↓reduceIte, Z2LexicalClosedBookEmitPA.MixedRow.arithmetic.injEq]
+        constructor
+        · rintro (hm | ⟨hmem, hp⟩)
+          · exact Or.inl hm
+          · exact Or.inr ⟨Or.inr hmem, hp⟩
+        · rintro (hm | ⟨rfl | hmem, hp⟩)
+          · exact Or.inl hm
+          · exact False.elim (hpath hp)
+          · exact Or.inr ⟨hmem, hp⟩
+
+private theorem mem_indexPA (rs : List Z2LexicalClosedBookCoveragePA.Row)
+    (path : List Nat) (q : Z2LexicalClosedBookEmitPA.Row) :
+    q ∈ (Z2LexicalClosedBookCoveragePA.indexPA rs).getD path [] ↔
+      Z2LexicalClosedBookEmitPA.MixedRow.arithmetic q ∈ rs ∧ q.origin.path = path := by
+  simpa [Z2LexicalClosedBookCoveragePA.indexPA] using mem_indexPA_foldl rs ∅ path q
+
+private theorem pass6_pa {p : Pf} (b : Z2LexicalClosedBookEntry.Plan p) :
+    ∃ rs, Z2LexicalClosedBookEmitPA.compile b = some rs ∧
+      Z2LexicalClosedBookCoveragePA.checked b.wire rs = true := by
+  obtain ⟨rows, hind, hinv⟩ := pass5_ind b
+  have hpcs_in : rows.map Z2LexicalClosedBookEmitInd.MixedRow.pc = List.range rows.length := hinv.pcs
+  let ps := rows.map fun r => (r, Z2LexicalClosedBookEmitPA.inspect r)
+  let tab := Z2LexicalClosedBookEmitPA.positions 0 ps
+  let spanIn : CovRow → Nat := fun r => Z2LexicalClosedBookEmitPA.span (Z2LexicalClosedBookEmitPA.inspect r)
+  have hpos : ∀ r ∈ rows, 1 ≤ spanIn r := by
+    intro r _
+    dsimp only [spanIn, Z2LexicalClosedBookEmitPA.span]
+    cases hsel : Z2LexicalClosedBookEmitPA.inspect r with
+    | none => exact Nat.le_refl 1
+    | some patch => cases hpl : patch.plan with
+      | arithmetic l => cases l <;> simp [hpl, Z2LexicalClosedBookEmitPA.Plan.span]
+      | subst _ _ _ => simp [hpl, Z2LexicalClosedBookEmitPA.Plan.span]
+  have htab : ∀ i < rows.length,
+      Z2LexicalClosedBookEmitLogical.relocate tab i = some (offset spanIn rows i) := by
+    intro i hi
+    have h := relocate_genPositions Z2LexicalClosedBookEmitInd.MixedRow.pc
+      Z2LexicalClosedBookEmitPA.span Z2LexicalClosedBookEmitPA.inspect rows 0 i hpcs_in hi
+    simpa [tab, ps, pa_positions_eq, spanIn] using h
+  let stepFn : (CovRow × Option Z2LexicalClosedBookEmitPA.Patch) →
+      Option (List Z2LexicalClosedBookCoveragePA.Row) := fun (r, p) => do
+    match p with
+    | none => return [.previous (← Z2LexicalClosedBookEmitPA.retained tab r)]
+    | some q => return (q.rows (← Z2LexicalClosedBookEmitPA.relocate tab r.pc)).map .arithmetic
+  have hmapM : ∀ rp ∈ ps, ∃ ys, stepFn rp = some ys := by
+    intro rp hrp
+    obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hrp
+    have hpc : r.pc < rows.length := getPC_lt_length _ rows hpcs_in hr
+    cases hsel : Z2LexicalClosedBookEmitPA.inspect r with
+    | none =>
+      have hlinks := hinv.links_lt hr
+      have hpend : ∀ c, r = liftCore c → c.phase = .pending →
+          ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+        intro c hc hph
+        have hrow := hinv.rowsOK r hr
+        rw [hc] at hrow; simp only [liftCore, hph, ↓reduceIte] at hrow
+        obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow
+        intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+      obtain ⟨r', hr', _⟩ := pa_retained_reloc htab r hpc hlinks hpend
+      exact ⟨[.previous r'], by simp [stepFn, hr']⟩
+    | some q =>
+      exact ⟨(q.rows (offset spanIn rows r.pc)).map .arithmetic,
+        by simp [stepFn, Z2LexicalClosedBookEmitPA.relocate, Z2LexicalClosedBookEmitAll.relocate, htab r.pc hpc]⟩
+  obtain ⟨yss, hyss_eq, hlen_yss, hget_yss⟩ := mapM_some_of_forall stepFn ps hmapM
+  have hmat : Z2LexicalClosedBookEmitPA.materialize rows = some yss.flatten := by
+    unfold Z2LexicalClosedBookEmitPA.materialize
+    change (ps.mapM stepFn).bind (fun r => some r.flatten) = some yss.flatten
+    rw [hyss_eq]; rfl
+  have hcomp : Z2LexicalClosedBookEmitPA.compile b = some yss.flatten := by
+    simp [Z2LexicalClosedBookEmitPA.compile, hind, hmat]
+  refine ⟨yss.flatten, hcomp, ?_⟩
+  -- Chunk characterization
+  have hchunk : ∀ (i : Nat) (hi : i < rows.length),
+      (yss[i]'(by rw [hlen_yss]; simp [ps]; exact hi)).length = spanIn rows[i] ∧
+      (yss[i]'(by rw [hlen_yss]; simp [ps]; exact hi)).map Z2LexicalClosedBookEmitPA.MixedRow.pc =
+        List.range' (offset spanIn rows i) (spanIn rows[i]) := by
+    intro i hi
+    have hpc_i : rows[i].pc = i := getPC_eq_index _ rows hpcs_in i hi
+    have hstep_i := hget_yss i (by simp [ps]; exact hi)
+    simp only [ps, List.getElem_map] at hstep_i
+    cases hsel : Z2LexicalClosedBookEmitPA.inspect rows[i] with
+    | none =>
+      have hsp : spanIn rows[i] = 1 := by simp [spanIn, hsel, Z2LexicalClosedBookEmitPA.span]
+      have hlinks := hinv.links_lt (List.getElem_mem hi)
+      have hpend : ∀ c, rows[i] = liftCore c → c.phase = .pending →
+          ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+        intro c hc hph
+        have hrow := hinv.rowsOK rows[i] (List.getElem_mem hi)
+        rw [hc] at hrow; simp only [liftCore, hph, ↓reduceIte] at hrow
+        obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow
+        intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+      obtain ⟨r', hr', hrel⟩ := pa_retained_reloc htab rows[i] (by omega) hlinks hpend
+      have hys_i : yss[i]'(by rw [hlen_yss]; simp [ps]; exact hi) = [.previous r'] := by
+        simp [stepFn, hsel, hr'] at hstep_i; exact hstep_i.symm
+      rw [hys_i, hsp]
+      exact ⟨rfl, by simp [Z2LexicalClosedBookEmitPA.MixedRow.pc, hrel.pc_eq, hpc_i]⟩
+    | some patch =>
+      have hsp : spanIn rows[i] = patch.plan.span := by simp [spanIn, hsel, Z2LexicalClosedBookEmitPA.span]
+      have hys_i : yss[i]'(by rw [hlen_yss]; simp [ps]; exact hi) =
+          (patch.rows (offset spanIn rows i)).map .arithmetic := by
+        simp only [stepFn, hsel, Z2LexicalClosedBookEmitPA.relocate, Z2LexicalClosedBookEmitAll.relocate] at hstep_i
+        rw [hpc_i, htab i hi] at hstep_i
+        simp at hstep_i; exact hstep_i.symm
+      rw [hys_i, hsp]
+      refine ⟨by simp [Z2LexicalClosedBookEmitPA.Patch.rows, Z2LexicalClosedBookEmitPA.emitted_length], ?_⟩
+      simp only [Z2LexicalClosedBookEmitPA.Patch.rows, List.map_map, Function.comp_def,
+        Z2LexicalClosedBookEmitPA.MixedRow.pc]
+      exact Z2LexicalClosedBookEmitPA.emitted_pc_interval _ _ _ _ _
+  have hpcs_flat := flatten_pcs Z2LexicalClosedBookEmitPA.MixedRow.pc spanIn rows yss
+    (by simp [hlen_yss, ps]) hchunk
+  have hlen_flat : yss.flatten.length = offset spanIn rows rows.length := by
+    rw [hpcs_flat.1, offset_length]
+  have hnonempty : yss.flatten.isEmpty = false := by
+    cases hrs : rows with
+    | nil => exact False.elim (by simpa [hrs] using hinv.nonempty)
+    | cons r0 rs0 =>
+      have hlen0 : 1 ≤ yss.flatten.length := by
+        rw [hpcs_flat.1, hrs, List.map_cons, List.sum_cons]
+        have := hpos r0 (by rw [hrs]; exact List.mem_cons_self)
+        omega
+      cases hy : yss.flatten with
+      | nil => simp [hy] at hlen0
+      | cons _ _ => rfl
+  -- Now prove `Z2LexicalClosedBookCoveragePA.checked b.wire yss.flatten = true`!
+  unfold Z2LexicalClosedBookCoveragePA.checked
+  simp only [Bool.and_eq_true, Bool.not_eq_true', beq_iff_eq, List.all_eq_true]
+  refine ⟨⟨⟨hnonempty, hpcs_flat.2⟩, ?_⟩, ?_⟩
+  · -- Every row passes `!r.residual && exactOrigin && links`
+    intro r hr
+    obtain ⟨i, hi', hrm⟩ := (mem_flatten_iff_getElem yss r).mp hr
+    have hi : i < rows.length := by rw [hlen_yss] at hi'; simpa [ps] using hi'
+    have hpc_i : rows[i].pc = i := getPC_eq_index _ rows hpcs_in i hi
+    have hstep_i := hget_yss i (by simp [ps]; exact hi)
+    simp only [ps, List.getElem_map] at hstep_i
+    have hrow_i := hinv.rowsOK rows[i] (List.getElem_mem hi)
+    cases hsel : Z2LexicalClosedBookEmitPA.inspect rows[i] with
+    | none =>
+      have hlinks := hinv.links_lt (List.getElem_mem hi)
+      have hpend : ∀ c, rows[i] = liftCore c → c.phase = .pending →
+          ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+        intro c hc hph
+        rw [hc] at hrow_i; simp only [liftCore, hph, ↓reduceIte] at hrow_i
+        obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow_i
+        intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+      obtain ⟨r', hr', hrel⟩ := pa_retained_reloc htab rows[i] (by omega) hlinks hpend
+      have hys_i : yss[i]'hi' = [.previous r'] := by
+        simp [stepFn, hsel, hr'] at hstep_i; exact hstep_i.symm
+      rw [hys_i, List.mem_singleton] at hrm
+      subst hrm
+      -- First prove rows[i] is NOT a pending leaf (all admitted PA leaves were selected!)
+      have hact_i : ActiveRowOK b.wire rows rows[i] := by
+        rcases hri : rows[i] with r1 | r1
+        · rcases r1 with r2 | r2
+          · rcases r2 with r3 | r3
+            · rcases r3 with c | r3
+              · rw [hri] at hrow_i hsel
+                dsimp only at hrow_i
+                split at hrow_i
+                · rename_i hph
+                  obtain ⟨l, goal, hadm, _, hhead, hframe, hinfer, hgrade⟩ := hrow_i
+                  obtain ⟨pl, hpl⟩ := Option.isSome_iff_exists.mp hadm
+                  have hg := Z2LexicalClosedBookEmitPA.CoreBudget.infer_apply_plan hpl hinfer
+                  subst hg
+                  obtain ⟨patch, hpatch, _, _⟩ := Z2LexicalClosedBookEmitPA.certified_arithmetic_pending
+                    c l pl _ hhead hpl hinfer hph hframe (Nat.le_trans (Nat.le_max_left _ _) hgrade)
+                  simp [Z2LexicalClosedBookEmitPA.inspect, hpatch] at hsel
+                · exact hrow_i
+              · simpa [hri] using hrow_i
+            · simpa [hri] using hrow_i
+          · simpa [hri] using hrow_i
+        · simpa [hri] using hrow_i
+      obtain ⟨hres, horig, es, hexp, hmap, hall⟩ := hact_i
+      refine ⟨⟨hrel.residual_eq.trans hres, (hrel.exactOrigin_eq b.wire).trans horig⟩, ?_⟩
+      -- previousLinks
+      dsimp only
+      unfold Z2LexicalClosedBookCoveragePA.previousLinks
+      rw [hrel.expected_eq, hexp]
+      simp only [Option.map_some, Bool.and_eq_true, beq_iff_eq, List.all_eq_true]
+      refine ⟨by rw [List.map_map, hrel.links_eq, ← hmap, List.map_map]; rfl, ?_⟩
+      intro e' he'
+      obtain ⟨e, he, rfl⟩ := List.mem_map.mp he'
+      obtain ⟨hlt, hlt_len, hany⟩ := hall e he
+      have hlt_new : r'.pc < offset spanIn rows e.pc := by
+        rw [hrel.pc_eq]
+        exact offset_lt_of_lt spanIn rows hpos (by omega) hlt
+      have hlt_flat : offset spanIn rows e.pc < yss.flatten.length := by
+        rw [hlen_flat]
+        exact offset_lt_of_lt spanIn rows hpos hlt_len hlt_len
+      refine ⟨decide_eq_true hlt_new, ?_⟩
+      have hpos_e : 0 < spanIn rows[e.pc] := by
+        have := hpos rows[e.pc] (List.getElem_mem hlt_len); omega
+      simp only [relocLink, List.getElem?_toArray]
+      rw [flatten_getElem?_zero spanIn rows yss (by simp [hlen_yss, ps]) (fun k hk => (hchunk k hk).1)
+        e.pc hlt_len hpos_e]
+      have hm_e : e.matches rows[e.pc] = true := by
+        rw [List.getElem?_eq_getElem hlt_len] at hany; simpa using hany
+      have hstep_e := hget_yss e.pc (by simp [ps]; exact hlt_len)
+      simp only [ps, List.getElem_map] at hstep_e
+      have hpc_e : rows[e.pc].pc = e.pc := getPC_eq_index _ rows hpcs_in e.pc hlt_len
+      cases hsel_e : Z2LexicalClosedBookEmitPA.inspect rows[e.pc] with
+      | none =>
+        have hlinks_e := hinv.links_lt (List.getElem_mem hlt_len)
+        have hpend_e : ∀ c, rows[e.pc] = liftCore c → c.phase = .pending →
+            ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+          intro c hc hph
+          have hrow_e := hinv.rowsOK rows[e.pc] (List.getElem_mem hlt_len)
+          rw [hc] at hrow_e; simp only [liftCore, hph, ↓reduceIte] at hrow_e
+          obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow_e
+          intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+        obtain ⟨t', ht', htrel⟩ := pa_retained_reloc htab rows[e.pc] (by omega) hlinks_e hpend_e
+        have hys_e : yss[e.pc]'(by rw [hlen_yss]; simp [ps]; exact hlt_len) = [.previous t'] := by
+          simp [stepFn, hsel_e, ht'] at hstep_e; exact hstep_e.symm
+        rw [hys_e]
+        simpa [Z2LexicalClosedBookCoveragePA.targetMatches] using! htrel.matches_of_matches hm_e
+      | some patch_e =>
+        have hys_e : yss[e.pc]'(by rw [hlen_yss]; simp [ps]; exact hlt_len) =
+            (patch_e.rows (offset spanIn rows e.pc)).map .arithmetic := by
+          simp only [stepFn, hsel_e, Z2LexicalClosedBookEmitPA.relocate, Z2LexicalClosedBookEmitAll.relocate] at hstep_e
+          rw [hpc_e, htab e.pc hlt_len] at hstep_e
+          simp at hstep_e; exact hstep_e.symm
+        rw [hys_e, List.getElem?_map]
+        have hent := Z2LexicalClosedBookEmitPA.emitted_entry patch_e.original.origin
+          patch_e.original.origin.depth (offset spanIn rows e.pc) patch_e.original.grade patch_e.plan
+        cases h0 : (patch_e.rows (offset spanIn rows e.pc))[0]? with
+        | none =>
+          have h0' : (Z2LexicalClosedBookEmitPA.emit patch_e.original.origin patch_e.original.origin.depth
+              (offset spanIn rows e.pc) patch_e.original.grade patch_e.plan)[0]? = none := h0
+          rw [List.head?_eq_getElem?, h0'] at hent; simp at hent
+        | some q0 =>
+          have h0' : (Z2LexicalClosedBookEmitPA.emit patch_e.original.origin patch_e.original.origin.depth
+              (offset spanIn rows e.pc) patch_e.original.grade patch_e.plan)[0]? = some q0 := h0
+          rw [List.head?_eq_getElem?, h0'] at hent; simp at hent
+          obtain ⟨hqorig, hqsc, hqpc, hqfr, hqgr⟩ := hent
+          rcases hre : rows[e.pc] with r1 | _
+          · rcases r1 with r2 | _
+            · rcases r2 with r3 | _
+              · rcases r3 with ce | _
+                · rw [hre] at hsel_e hm_e
+                  obtain ⟨horig_ce, _, _, _, hfr_ce⟩ := Z2LexicalClosedBookEmitPA.select_exact hsel_e
+                  subst horig_ce
+                  obtain ⟨hfront,hesite⟩ := Bool.and_eq_true_iff.mp hm_e
+                  obtain ⟨htwo,hok⟩ := Bool.and_eq_true_iff.mp hfront
+                  obtain ⟨hpc,hsc⟩ := Bool.and_eq_true_iff.mp htwo
+                  have hepc : patch_e.original.pc = e.pc := beq_iff_eq.mp hpc
+                  have hesc' : patch_e.original.origin.depth = e.scope := by
+                    rcases Bool.or_eq_true_iff.mp hsc with d|d
+                    · exact of_decide_eq_true d
+                    · cases (Bool.and_eq_true_iff.mp d).1
+                  have hall : patch_e.original.origin = e.origin ∧
+                      Z2LexicalClosedBookCoverage.view patch_e.original.frame = e.frame ∧
+                      patch_e.original.grade = e.grade := of_decide_eq_true hok
+                  obtain ⟨heorig,hefr,hegr⟩ := hall
+                  change e.codeSite.all (fun expected => (none : Option (List Nat)) == some expected) = true at hesite
+                  have hsite_none : e.codeSite = none := by
+                    cases hcs : e.codeSite with
+                    | none => rfl
+                    | some s => simp [hcs] at hesite
+                  simp [Z2LexicalClosedBookCoveragePA.targetMatches, hqpc, hqsc, hqorig, hqfr, hqgr,
+                    ← hepc, ← hesc', ← heorig, ← hefr, hfr_ce, ← hegr, hsite_none]
+                · simp [Z2LexicalClosedBookEmitPA.inspect, hre] at hsel_e
+              · simp [Z2LexicalClosedBookEmitPA.inspect, hre] at hsel_e
+            · simp [Z2LexicalClosedBookEmitPA.inspect, hre] at hsel_e
+          · simp [Z2LexicalClosedBookEmitPA.inspect, hre] at hsel_e
+    | some patch =>
+      have hys_i : yss[i]'hi' = (patch.rows (offset spanIn rows i)).map .arithmetic := by
+        simp only [stepFn, hsel, Z2LexicalClosedBookEmitPA.relocate, Z2LexicalClosedBookEmitAll.relocate] at hstep_i
+        rw [hpc_i, htab i hi] at hstep_i
+        simp at hstep_i; exact hstep_i.symm
+      rw [hys_i] at hrm
+      obtain ⟨q, hq_in, rfl⟩ := List.mem_map.mp hrm
+      have hq_orig : q.origin = patch.original.origin := pa_emit_origin _ _ _ _ _ hq_in
+      rcases hri : rows[i] with r1 | _
+      · rcases r1 with r2 | _
+        · rcases r2 with r3 | _
+          · rcases r3 with c | _
+            · rw [hri] at hsel hrow_i
+              obtain ⟨horig_c, ⟨signed, hhead⟩, hinfer, hph, hframe⟩ :=
+                Z2LexicalClosedBookEmitPA.select_exact hsel
+              subst horig_c
+              simp only [hph, ↓reduceIte] at hrow_i
+              obtain ⟨l0, goal0, hadm0, hat, hhead0, _, _, _⟩ := hrow_i
+              rw [hhead] at hhead0
+              have hl0 : l0 = patch.plan.leaf := (Z2LexicalClosedBookEmitCore.Head.pendingLeaf.inj hhead0).1.symm
+              subst hl0
+              have hof_leaf : Z2LexicalClosedBookEmitPA.ofLeaf patch.plan.leaf = some patch.plan := by
+                cases patch.plan <;> rfl
+              refine ⟨⟨rfl, ?_⟩, ?_⟩
+              · -- exactOrigin
+                simp [Z2LexicalClosedBookCoveragePA.exactOrigin, hq_orig, hat, hadm0]
+              · -- arithmeticLinks
+                dsimp only
+                unfold Z2LexicalClosedBookCoveragePA.arithmeticLinks
+                rw [hq_orig, hat]
+                dsimp only
+                rw [hof_leaf]
+                simp only [Option.any_some]
+                apply Z2LexicalClosedBookEmitPA.Patch.checked_in_reindexed_directory patch (offset spanIn rows i)
+                  q ((Z2LexicalClosedBookCoveragePA.indexPA yss.flatten).getD patch.original.origin.path []) hq_in
+                intro x
+                rw [mem_indexPA]
+                constructor
+                · intro hx
+                  exact ⟨(mem_flatten_iff_getElem yss _).mpr ⟨i, hi',
+                    by rw [hys_i]; exact List.mem_map.mpr ⟨x, hx, rfl⟩⟩,
+                    by rw [pa_emit_origin _ _ _ _ _ hx]⟩
+                · rintro ⟨hx_mem, hx_path⟩
+                  obtain ⟨j, hj', hxm⟩ := (mem_flatten_iff_getElem yss _).mp hx_mem
+                  have hj : j < rows.length := by rw [hlen_yss] at hj'; simpa [ps] using hj'
+                  have hstep_j := hget_yss j (by simp [ps]; exact hj)
+                  simp only [ps, List.getElem_map] at hstep_j
+                  have hpc_j : rows[j].pc = j := getPC_eq_index _ rows hpcs_in j hj
+                  cases hsel_j : Z2LexicalClosedBookEmitPA.inspect rows[j] with
+                  | none =>
+                    have hlinks_j := hinv.links_lt (List.getElem_mem hj)
+                    have hpend_j : ∀ c0, rows[j] = liftCore c0 → c0.phase = .pending →
+                        ∀ t saved caps formal body after, c0.head ≠ .save t saved caps formal body after := by
+                      intro c0 hc0 hph0
+                      have hrow_j := hinv.rowsOK rows[j] (List.getElem_mem hj)
+                      rw [hc0] at hrow_j; simp only [liftCore, hph0, ↓reduceIte] at hrow_j
+                      obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow_j
+                      intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+                    obtain ⟨r', hr', _⟩ := pa_retained_reloc htab rows[j] (by omega) hlinks_j hpend_j
+                    have hys_j : yss[j]'hj' = [.previous r'] := by
+                      simp [stepFn, hsel_j, hr'] at hstep_j; exact hstep_j.symm
+                    rw [hys_j, List.mem_singleton] at hxm; cases hxm
+                  | some patch_j =>
+                    have hys_j : yss[j]'hj' = (patch_j.rows (offset spanIn rows j)).map .arithmetic := by
+                      simp only [stepFn, hsel_j, Z2LexicalClosedBookEmitPA.relocate, Z2LexicalClosedBookEmitAll.relocate] at hstep_j
+                      rw [hpc_j, htab j hj] at hstep_j
+                      simp at hstep_j; exact hstep_j.symm
+                    rw [hys_j] at hxm
+                    obtain ⟨x', hx'_in, hxeq⟩ := List.mem_map.mp hxm
+                    have : x' = x := by cases hxeq; rfl
+                    subst this
+                    have hx_orig := pa_emit_origin _ _ _ _ _ hx'_in
+                    rcases hrj : rows[j] with r1' | _
+                    · rcases r1' with r2' | _
+                      · rcases r2' with r3' | _
+                        · rcases r3' with cj | _
+                          · rw [hrj] at hsel_j
+                            obtain ⟨horig_cj, _, _, hph_cj, _⟩ :=
+                              Z2LexicalClosedBookEmitPA.select_exact hsel_j
+                            subst horig_cj
+                            have hm_j : liftCore patch_j.original ∈ rows := by
+                              unfold liftCore; rw [← hrj]; exact List.getElem_mem hj
+                            have hm_i : liftCore patch.original ∈ rows := by
+                              unfold liftCore; rw [← hri]; exact List.getElem_mem hi
+                            have heq_pc := hinv.pendingUnique patch_j.original patch.original
+                              hm_j hm_i hph_cj hph (by rw [← hx_orig, hx_path])
+                            have hpc1 : patch_j.original.pc = j := by
+                              have := hpc_j; rw [hrj] at this; exact this
+                            have hpc2 : patch.original.pc = i := by
+                              have := hpc_i; rw [hri] at this; exact this
+                            have hji : j = i := by omega
+                            subst hji
+                            rw [hri] at hrj
+                            have hce : patch_j.original = patch.original := by
+                              injection hrj with h1; injection h1 with h2; injection h2 with h3; injection h3 with h4
+                              exact h4.symm
+                            have hpe : patch_j = patch := by
+                              rw [hce] at hsel_j
+                              rw [hsel] at hsel_j
+                              exact (Option.some.inj hsel_j).symm
+                            subst hpe
+                            exact hx'_in
+                          · simp [Z2LexicalClosedBookEmitPA.inspect, hrj] at hsel_j
+                        · simp [Z2LexicalClosedBookEmitPA.inspect, hrj] at hsel_j
+                      · simp [Z2LexicalClosedBookEmitPA.inspect, hrj] at hsel_j
+                    · simp [Z2LexicalClosedBookEmitPA.inspect, hrj] at hsel_j
+            · simp [Z2LexicalClosedBookEmitPA.inspect, hri] at hsel
+          · simp [Z2LexicalClosedBookEmitPA.inspect, hri] at hsel
+        · simp [Z2LexicalClosedBookEmitPA.inspect, hri] at hsel
+      · simp [Z2LexicalClosedBookEmitPA.inspect, hri] at hsel
+  · -- footprint coverage
+    apply footprint_of_covers b.wire ⟨0, 0⟩ [] _
+    intro trail d' sub hat
+    simp only [List.nil_append]
+    rw [foldl_insert_contains (fun r => (Z2LexicalClosedBookCoveragePA.origin r).path) yss.flatten ∅ trail]
+    right
+    obtain ⟨r0, hr0, hpath0⟩ := hinv.covers trail d' sub hat
+    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hr0
+    have hpc_i : rows[i].pc = i := getPC_eq_index _ rows hpcs_in i hi
+    have hstep_i := hget_yss i (by simp [ps]; exact hi)
+    simp only [ps, List.getElem_map] at hstep_i
+    cases hsel : Z2LexicalClosedBookEmitPA.inspect rows[i] with
+    | none =>
+      have hlinks := hinv.links_lt (List.getElem_mem hi)
+      have hpend : ∀ c, rows[i] = liftCore c → c.phase = .pending →
+          ∀ t saved caps formal body after, c.head ≠ .save t saved caps formal body after := by
+        intro c hc hph
+        have hrow := hinv.rowsOK rows[i] (List.getElem_mem hi)
+        rw [hc] at hrow; simp only [liftCore, hph, ↓reduceIte] at hrow
+        obtain ⟨_, _, _, _, hhd, _, _, _⟩ := hrow
+        intro _ _ _ _ _ _ h; rw [hhd] at h; cases h
+      obtain ⟨r', hr', hrel⟩ := pa_retained_reloc htab rows[i] (by omega) hlinks hpend
+      have hys_i : yss[i]'(by rw [hlen_yss]; simp [ps]; exact hi) = [.previous r'] := by
+        simp [stepFn, hsel, hr'] at hstep_i; exact hstep_i.symm
+      refine ⟨.previous r', (mem_flatten_iff_getElem yss _).mpr
+        ⟨i, by rw [hlen_yss]; simp [ps]; exact hi, by rw [hys_i]; exact List.mem_singleton_self _⟩, ?_⟩
+      simpa [Z2LexicalClosedBookCoveragePA.origin, hrel.origin_eq] using hpath0
+    | some patch =>
+      have hys_i : yss[i]'(by rw [hlen_yss]; simp [ps]; exact hi) =
+          (patch.rows (offset spanIn rows i)).map .arithmetic := by
+        simp only [stepFn, hsel, Z2LexicalClosedBookEmitPA.relocate, Z2LexicalClosedBookEmitAll.relocate] at hstep_i
+        rw [hpc_i, htab i hi] at hstep_i
+        simp at hstep_i; exact hstep_i.symm
+      have hent := Z2LexicalClosedBookEmitPA.emitted_entry patch.original.origin
+        patch.original.origin.depth (offset spanIn rows i) patch.original.grade patch.plan
+      cases h0 : (patch.rows (offset spanIn rows i))[0]? with
+      | none =>
+        have h0' : (Z2LexicalClosedBookEmitPA.emit patch.original.origin patch.original.origin.depth
+            (offset spanIn rows i) patch.original.grade patch.plan)[0]? = none := h0
+        rw [List.head?_eq_getElem?, h0'] at hent; simp at hent
+      | some q0 =>
+        have h0' : (Z2LexicalClosedBookEmitPA.emit patch.original.origin patch.original.origin.depth
+            (offset spanIn rows i) patch.original.grade patch.plan)[0]? = some q0 := h0
+        rw [List.head?_eq_getElem?, h0'] at hent; simp at hent
+        have hq0_orig : q0.origin = patch.original.origin := hent.1
+        rcases hri : rows[i] with r1 | _
+        · rcases r1 with r2 | _
+          · rcases r2 with r3 | _
+            · rcases r3 with c | _
+              · rw [hri] at hsel hpath0
+                obtain ⟨horig_c, _, _, _, _⟩ := Z2LexicalClosedBookEmitPA.select_exact hsel
+                subst horig_c
+                refine ⟨.arithmetic q0, (mem_flatten_iff_getElem yss _).mpr
+                  ⟨i, by rw [hlen_yss]; simp [ps]; exact hi,
+                    by rw [hys_i]; exact List.mem_map.mpr ⟨q0, List.mem_of_getElem? h0, rfl⟩⟩, ?_⟩
+                simpa [Z2LexicalClosedBookCoveragePA.origin, hq0_orig, origin] using hpath0
+              · simp [Z2LexicalClosedBookEmitPA.inspect, hri] at hsel
+            · simp [Z2LexicalClosedBookEmitPA.inspect, hri] at hsel
+          · simp [Z2LexicalClosedBookEmitPA.inspect, hri] at hsel
+        · simp [Z2LexicalClosedBookEmitPA.inspect, hri] at hsel
+
+/-! ### Main All-Input Compiler Theorems -/
+
+/-- For every closed plan (from any checked closed bare Z₂ derivation),
+the whole-Book compiler `Z2LexicalClosedBookCoveragePA.compile` succeeds. -/
+theorem compile_total_plan {p : Pf} (b : Z2LexicalClosedBookEntry.Plan p) :
+    ∃ k, Z2LexicalClosedBookCoveragePA.compile b = some k := by
+  obtain ⟨rs, hemp, hok⟩ := pass6_pa b
+  refine ⟨⟨rs, hemp, hok⟩, ?_⟩
+  unfold Z2LexicalClosedBookCoveragePA.compile
+  split
+  · rename_i hnone; rw [hemp] at hnone; cases hnone
+  · rename_i rs' hrs'
+    have heq : rs' = rs := Option.some.inj (hrs'.symm.trans hemp)
+    subst heq
+    simp [hok]
+
+/-- All-input compiler theorem for every checked closed bare Z₂ derivation. -/
+theorem compile_total (p : Pf) (a : Fm)
+    (h : Z2Source.infer Z2LexicalClosedBookEntry.closedDepth p = some ⟨[], [a]⟩) :
+    ∃ k, Z2LexicalClosedBookCoveragePA.compile
+      (Z2LexicalClosedBookEntry.ofChecked p a h) = some k :=
+  compile_total_plan (Z2LexicalClosedBookEntry.ofChecked p a h)
+
+end Z2LexicalClosedBookCompileTotal
+
+

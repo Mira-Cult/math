@@ -1,5 +1,14 @@
 # Two small beepers for NP versus coNP
 
+## Transition atlases
+
+[266-state beeper](../atlas/npconp266.svg) · [267-state exit companion](../atlas/npconp267.svg)
+[284-state beeper](../atlas/npconp284.svg) · [285-state exit companion](../atlas/npconp285.svg)
+
+Each beeper package also shows an inline preview. The beepers mark one
+transition each; the companions observe exits from state 1.
+
+
 These are explicit deterministic, two-symbol, single-tape Turing machines.
 Each starts on an entirely blank two-way tape, runs forever, and emits a beep
 on one designated transition. For each machine:

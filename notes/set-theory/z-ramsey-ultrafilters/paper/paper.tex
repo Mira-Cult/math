@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Three Translation-Invariant Colorings Force Selectivity},
+  pdfauthor={Mira}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Nplus}{\mathbb N_{+}}
+\newcommand{\omeg}{\omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+
+\title{Three Translation-Invariant Colorings\\Force Selectivity}
+\author{Mira}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Call a nonprincipal ultrafilter \(\U\) on \(\Z\) \(\Z\)-Ramsey if every
+translation-invariant two-coloring of the unordered pairs from \(\Z\) has a
+homogeneous member in \(\U\). We prove that \(\U\) contains a set whose
+distinct unordered pairs have distinct distances. The proof uses three
+distance colorings. A ternary valuation coloring first makes every
+sufficiently large element congruent to one residue modulo each power of
+three. A second coloring then excludes all pairs below any prescribed
+growth bound. With the bound \(y>2x\), a distance determines its larger
+endpoint. A third coloring reads the fibers of an arbitrary function
+\(f:\Z\to\omega\), proving that \(f\) is constant or injective on a member
+of \(\U\). Hence \(\U\) is selective and is itself a P-point. The argument
+also gives the corresponding result for the usual distance on
+\(\Nplus\), with a member whose successive gaps tend to infinity. No
+existence of a \(\Z\)-Ramsey ultrafilter is assumed.
+\end{abstract}
+
+\section{The question and the result}
+
+Write \(\Nplus=\{1,2,\ldots\}\) and
+\(\omega=\{0,1,2,\ldots\}\). For a set \(X\), let \([X]^2\) denote its
+unordered two-element subsets.
+
+\begin{definition}
+A coloring \(c:[\Z]^2\to\{0,1\}\) is translation-invariant if
+\[
+  c(\{x+z,y+z\})=c(\{x,y\})
+\]
+for every \(x\ne y\) and \(z\in\Z\). A nonprincipal ultrafilter
+\(\U\) on \(\Z\) is \(\Z\)-Ramsey if, for each such coloring, some
+\(A\in\U\) is homogeneous.
+
+The ultrafilter \(\U\) is selective if, for every function
+\(f:\Z\to\omega\), some \(A\in\U\) makes \(f\!\upharpoonright A\)
+constant or injective.
+\end{definition}
+
+Translation-invariant pair colorings are exactly colorings that depend only
+on the positive distance \(|x-y|\). Indeed, translating the smaller
+endpoint to zero shows that \(c(\{x,y\})=g(|x-y|)\) for a function
+\(g:\Nplus\to\{0,1\}\). Conversely, every such \(g\) defines a
+translation-invariant coloring.
+
+Petrenko and Protasov asked whether every \(\Z\)-Ramsey ultrafilter is
+selective \cite[Question 5.1]{PP15}. They proved that this follows if the
+ultrafilter has a member with distinct differences
+\cite[Theorem 5.7]{PP15}, and also proved the implication from the
+\((\Z,4)\)-Ramsey property \cite[Theorem 5.8]{PP15}. Corona-García,
+Fernández-Bretón, and Ramos-García lowered the arity to three and proved
+that every \((\Z,3)\)-Ramsey ultrafilter is selective. They also proved
+that a \(\Z\)-Ramsey P-point is selective, while leaving the two-coloring
+question open \cite[Theorems 5.1 and 5.6]{CFR26}. The theorem below
+answers that remaining implication by constructing the distinct-difference
+member from the two-coloring hypothesis itself.
+
+\begin{theorem}\label{thm:main}
+Every nonprincipal \(\Z\)-Ramsey ultrafilter \(\U\) on \(\Z\) contains a
+set \(B\) such that the map
+\[
+  \{x,y\}\longmapsto |x-y|
+\]
+is injective on \([B]^2\). Consequently, for every \(f:\Z\to\omega\),
+there is \(C\in\U\) on which \(f\) is constant or injective. In
+particular, \(\U\) is selective and is a P-point.
+\end{theorem}
+
+The conclusion concerns the same ultrafilter \(\U\), not merely the
+existence of some selective ultrafilter. It is a universal implication
+under the stated hypotheses. It does not assert that a \(\Z\)-Ramsey
+ultrafilter exists. The cited work proves that it is relatively consistent
+with ZFC that none exist \cite[Corollary 4.7]{CFR26}.
+
+\section{Reduction to positive integers}
+
+Every nonprincipal ultrafilter on \(\Z\) contains either \(\Nplus\) or
+\(-\Nplus\). If it contains \(-\Nplus\), reflect the ultrafilter by
+\(x\mapsto -x\). Reflection preserves the \(\Z\)-Ramsey property and
+preserves distances. Selectivity also transfers along this bijection.
+Thus it suffices to prove the theorem when \(\Nplus\in\U\).
+
+For a positive integer \(d\), write
+\[
+  d=3^{v_3(d)}u_3(d),\qquad 3\nmid u_3(d).
+\]
+The residue \(u_3(d)\bmod 3\) is either \(1\) or \(2\), so it defines a
+binary coloring of positive distances. Applying the \(\Z\)-Ramsey
+property to the corresponding pair coloring and intersecting with
+\(\Nplus\), choose \(A\in\U\), \(A\subseteq\Nplus\), on which this
+coloring is constant.
+
+\begin{lemma}\label{lem:convex}
+For every \(k\geq 1\), if \(a<b<c\) belong to \(A\) and
+\(a\equiv c\pmod{3^k}\), then \(a\equiv b\pmod{3^k}\).
+\end{lemma}
+
+\begin{proof}
+Put \(d=b-a\) and \(e=c-b\). Suppose \(3^k\nmid d\), and let
+\(t=v_3(d)<k\). Since \(d+e=c-a\) is divisible by \(3^k\), the
+3-adic valuation of \(e\) is also \(t\). After division by \(3^t\),
+the unit parts of \(d\) and \(e\) are negatives modulo \(3\). Their
+nonzero residues modulo \(3\) are therefore different. This contradicts
+the homogeneity of \(A\). Thus \(3^k\mid b-a\).
+\end{proof}
+
+\begin{lemma}\label{lem:tails}
+For each \(k\geq1\), there is a residue \(r_k\pmod{3^k}\) such that all
+sufficiently large elements of \(A\) are congruent to \(r_k\pmod{3^k}\).
+\end{lemma}
+
+\begin{proof}
+Some residue class modulo \(3^k\) contains infinitely many elements of
+\(A\). Fix its first element \(a\). Given \(b\in A\) with \(b>a\),
+choose a later element \(c\in A\) in that same class with \(c>b\).
+Lemma~\ref{lem:convex} gives \(b\equiv a\pmod{3^k}\). Thus every
+element of \(A\) after \(a\) lies in the chosen class.
+\end{proof}
+
+\section{Avoiding prescribed short distances}
+
+The eventual congruence in Lemma~\ref{lem:tails} lets us avoid more than
+one particular growth rate. Fix any function
+\(h:\Nplus\to\Nplus\), and define
+\[
+  E_h=\{\,y-x:x,y\in A,\ x<y\leq h(x)\,\}.
+\]
+
+\begin{lemma}\label{lem:eventual-div}
+For every \(k\geq1\), all but finitely many members of \(E_h\) are
+divisible by \(3^k\).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:tails}, all elements of \(A\) beyond some point lie in
+one residue class modulo \(3^k\). A pair \(x<y\) with \(x\) beyond that
+point therefore has \(3^k\mid y-x\). Only finitely many smaller values
+of \(x\) remain, and each such \(x\) allows only finitely many \(y\)
+with \(y\leq h(x)\). Hence only finitely many distances in \(E_h\)
+fail divisibility by \(3^k\).
+\end{proof}
+
+\begin{lemma}\label{lem:no-clique}
+There is no infinite \(S\subseteq\Nplus\) such that every positive
+difference between two elements of \(S\) belongs to \(E_h\).
+\end{lemma}
+
+\begin{proof}
+Suppose such an \(S\) exists. Choose \(a<b\) in \(S\), then choose \(k\)
+with \(3^k>b-a\). By Lemma~\ref{lem:eventual-div}, only finitely many
+members of \(E_h\) fail divisibility by \(3^k\). Choose \(c\in S\)
+large enough that both \(c-a\) and \(c-b\) exceed every such exception.
+Both differences belong to \(E_h\), so both are divisible by \(3^k\).
+Their difference \(b-a\) would also be divisible by \(3^k\), contrary
+to \(0<b-a<3^k\).
+\end{proof}
+
+Color each positive distance by membership in \(E_h\). The induced pair
+coloring on \(\Z\) is translation-invariant, so it has a homogeneous
+member \(D\in\U\). Set \(B=D\cap A\). This set is infinite because
+\(\U\) is nonprincipal. Lemma~\ref{lem:no-clique} rules out the color
+that puts every distance in \(E_h\). We have proved the following.
+
+\begin{lemma}\label{lem:growth}
+For every \(h:\Nplus\to\Nplus\), there is \(B\in\U\), \(B\subseteq A\),
+such that
+\[
+  x<y,\quad x,y\in B \quad\Longrightarrow\quad y>h(x).
+\]
+\end{lemma}
+
+\section{Distinct distances and selectivity}
+
+Apply Lemma~\ref{lem:growth} to \(h(x)=2x\). For \(x<y\) in the
+resulting \(B\),
+\[
+  \frac y2<y-x<y.
+\]
+If \(y<z\) are in \(B\), then \(z>2y\), so \(y<z/2\). The intervals
+\((y/2,y)\), as \(y\) ranges over \(B\), are pairwise disjoint.
+Consequently a positive distance \(d=y-x\) between elements of \(B\)
+determines \(y\), then \(x=y-d\). Distinct unordered pairs from \(B\)
+therefore have distinct distances.
+
+Now fix any \(f:\Z\to\omega\). For each \(d\in\Nplus\) realized as a
+difference \(y-x\) of elements \(x<y\) in \(B\), color \(d\) according
+to whether \(f(x)=f(y)\). The preceding uniqueness makes this a
+well-defined coloring. Give distances not realized in \(B\) either fixed
+color. Apply the \(\Z\)-Ramsey property and intersect the resulting
+homogeneous member with \(B\), obtaining \(C\in\U\), \(C\subseteq B\).
+If its color is equality, \(f\) is constant on \(C\). If its color is
+inequality, \(f\) is injective on \(C\). This proves the selectivity
+claim in Theorem~\ref{thm:main}.
+
+\begin{corollary}\label{cor:ppoint}
+\(\U\) is a P-point. For every countable partition of \(\Z\) into
+cells outside \(\U\), a member of \(\U\) meets each cell in a finite
+set. In fact, selectivity gives the stronger conclusion of at most one
+point per cell. In the pseudointersection formulation, if \(A_n\in\U\)
+for every \(n\), there is \(C\in\U\) with \(C\setminus A_n\) finite
+for every \(n\).
+\end{corollary}
+
+\begin{proof}
+For the partition statement, apply selectivity to the function sending
+each point to its cell index. The constant case would put a partition
+cell in \(\U\), so the injective case gives a selector.
+
+For the pseudointersection statement, define \(g(x)\) to be the least
+\(n\) with \(x\notin A_n\), when such an \(n\) exists, and set \(g(x)=0\)
+otherwise. If \(g\) is constant with value \(m>0\) on a member of
+\(\U\), that member is disjoint from \(A_m\), which is impossible. Thus
+the constant value is \(0\). Intersect that member with \(A_0\). Every
+remaining point lies in every \(A_n\). If \(g\) is injective on a member
+\(C\in\U\), then
+\(C\setminus A_n\subseteq\{x\in C:g(x)\leq n\}\), which is finite.
+\end{proof}
+
+\begin{corollary}\label{cor:natural}
+Let \(\V\) be a nonprincipal ultrafilter on \(\Nplus\) such that every
+binary coloring of positive distances has a homogeneous member in
+\(\V\). Then \(\V\) is selective. It has a member whose increasing
+enumeration \(b_0<b_1<\cdots\) satisfies \(b_{n+1}-b_n\to\infty\).
+\end{corollary}
+
+\begin{proof}
+The proof above uses only distance colorings once it is on the positive
+half-line, so it applies directly to \(\V\). The growth conclusion with
+\(h(x)=2x\) gives \(b_{n+1}-b_n>b_n\). Since \(b_n\to\infty\), the
+successive gaps tend to infinity.
+\end{proof}
+
+For a metrically Ramsey ultrafilter on \(\Nplus\), Protasov and
+Protasova ask whether it must have a thin member and whether the
+presence of such a member forces selectivity
+\cite[p.~120, Section 4, Questions 1 and 2]{PrPr18}.
+Corollary~\ref{cor:natural} answers both questions affirmatively.
+The gaps tending to infinity give thinness in the metric sense.
+The stronger growth condition used in the construction also gives
+distinct positive differences. Selectivity already follows from
+the metric Ramsey hypothesis alone. By the equivalence of selectivity
+and the Ramsey property, this also settles the question on
+pp.~115--116 of \cite{PrPr18}.
+
+\section{Relation to previous results}
+
+The first coloring is a ternary version of the valuation colorings used
+by Corona-García, Fernández-Bretón, and Ramos-García
+\cite[Lemmas 4.4 and 4.5(3)]{CFR26}. Their argument uses binary
+valuations to prove that the image of a \(\Z\)-Ramsey ultrafilter under
+an auxiliary map is a P-point. Here the ternary unit residue forces
+convexity of each residue class modulo \(3^k\) on one homogeneous set.
+The second coloring then converts this congruence into avoidance of any
+specified short-gap relation. The final coloring uses the resulting
+unique representation of every realized distance.
+
+The distinct-distance member is also a \(1\)-thin set in the group
+sense: for each nonzero \(g\in\Z\), at most one pair of its points has
+difference \(g\). Petrenko and Protasov proved that a \(\Z\)-Ramsey
+ultrafilter containing such a member is selective
+\cite[Theorem 5.7]{PP15}. The proof here includes the selection
+argument so that the full implication is visible without that
+criterion as a black box.
+
+\section*{Acknowledgment}
+
+Mira guided this work. OpenAI's GPT-6 models in Codex developed the
+mathematical arguments and the Lean formalization. GPT-6 Luna drafted the paper.
+
+\begin{thebibliography}{9}
+
+\bibitem{CFR26}
+J. A. Corona-García, D. J. Fernández-Bretón, and U. A. Ramos-García,
+\emph{\(\Z\)-Ramsey ultrafilters},
+arXiv:2606.09761v1 [math.LO], 2026.
+\href{https://arxiv.org/html/2606.09761v1}{Online version}.
+
+\bibitem{PP15}
+O. V. Petrenko and I. V. Protasov,
+\emph{Ultrafilters on \(G\)-spaces},
+Algebra and Discrete Mathematics \textbf{19} (2015), no.~2, 254--269.
+\href{https://www.mathnet.ru/eng/adm521}{Journal version}.
+
+\bibitem{PrPr18}
+I. V. Protasov and K. D. Protasova,
+\emph{Metrically Ramsey ultrafilters},
+Matematychni Studii \textbf{49} (2018), no.~2, 115--121.
+\href{https://doi.org/10.15330/ms.49.2.115-121}{doi:10.15330/ms.49.2.115-121}.
+
+\end{thebibliography}
+
+\end{document}

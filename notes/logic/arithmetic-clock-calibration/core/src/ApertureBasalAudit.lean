@@ -1,0 +1,32 @@
+import ApertureBasalResult
+
+#print axioms Aperture.Names.Mixed.Basal.showSelection
+#print axioms Aperture.Names.Mixed.Basal.pivot
+#print axioms Aperture.Names.Mixed.Basal.Scope.support
+#print axioms Aperture.Names.Mixed.Basal.stockProof
+#print axioms Aperture.Names.Mixed.Numerics.BasalColours.colour
+#print axioms Aperture.Names.Mixed.Numerics.BasalColours.Machine.wires
+#print axioms Aperture.Names.Mixed.Numerics.BasalColours.Machine.localRules
+#print axioms Aperture.Names.Mixed.Numerics.BasalColours.Machine.checked
+#print axioms Aperture.Names.Mixed.Numerics.BasalColours.Machine.each
+#print axioms Aperture.Graded.Code.decides
+#print axioms Aperture.Graded.Code.historyStrict
+#print axioms Aperture.Tier.Native.Ask.Static.gradeLimit
+#print axioms Aperture.Tier.Native.Ask.Static.fixedAll
+#print axioms Aperture.Levels.Zero.two
+#print axioms Aperture.Levels.Zero.original
+#print axioms Aperture.Levels.Zero.upper
+#print axioms Aperture.Levels.Zero.interleave
+#print axioms Aperture.Levels.Zero.history
+#print axioms Aperture.Levels.Zero.strict
+#print axioms Aperture.Levels.Zero.cuts
+#print axioms Aperture.Levels.Zero.properCap
+#print axioms Aperture.Levels.Zero.proper
+#print axioms Aperture.Levels.Zero.properHistory
+#print axioms Aperture.Levels.Zero.stages
+#print axioms Aperture.Levels.Zero.fullVisible
+#print axioms Aperture.Levels.Zero.charge
+#print axioms Aperture.Levels.Zero.observation
+#print axioms Aperture.Levels.Zero.proofSup
+#print axioms Aperture.Levels.Zero.sameMeasure
+#print axioms Aperture.Levels.Zero.embeds

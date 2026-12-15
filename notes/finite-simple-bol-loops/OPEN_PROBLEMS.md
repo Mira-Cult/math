@@ -1,3 +1,40 @@
+# Open problems
+
+## Current remaining classification boundary
+
+[0146](claims/0146.md) resolves the entire canonical socle PSL₂(p)² for primes p≥5. The semilinear square-socle cases over general nonprime fields are not resolved by this theorem; PSL₂(8)² has its separate [classification](claims/0144.md).
+
+
+The [latest six result families](README.md#latest-classification-advances-17-november-2026) supersede older open-family descriptions below. In odd characteristic, the socle-containing even-dimensional PSL/PSU canonical branch remains open in dimensions at least six. Other symplectic and orthogonal full actions, surviving natural alternating/symmetric loop operations, and general extension and isomorphism classification remain open. The larger-even-field symplectic exclusions concern their stated actual stabilizers, not every field or action.
+
+The global many-factor factorization-source coverage is unverified; earlier global acceptances were withdrawn. Local corrected arguments and direct geometric exclusions retain their separate scopes. The odd-kernel orbit theorem, elementary-lift reconstruction and factor-swapping affine exhaustion have scoped model reviews. [0138](manuscripts/0138-affine-square-operations.md) removes the inversion hypothesis in dimension two for q ≥ 4 and in dimension three for every q, in the stated affine-square groups. Higher-rank factor-preserving cases remain open beyond the specific exclusions. No source-boundary date is an assertion that all its contents are accepted.
+
+
+## Analytic fusion and marking boundaries
+
+The [completed charged-transport checkpoint](analytic-transport/README.md) leaves three distinct interfaces open: continuous-Cartan Felder charged fusion with all zero/carry channels; a heat-compatible fusion pentagon linking the separate heat and difference constructions; and an identification with original Fock traces. Determine which split/inversion/boundary markings may be discarded while retaining stable cocycle recovery. Existing erasure controls prevent simply forgetting all markings. These targets do not imply an arithmetic moonshine correspondence.
+
+## Intrinsic deck alignment and extension gluing
+
+For the [recognized graphical Bruck family](loop-decomposition/README.md), derive compatible domain/output alignments and central intersections from the unaligned abstract-card multiset, or prove parent uniqueness without reconstructing them. This is the remaining reconstruction conjecture, not a consequence of classifying simple factors. A central-amalgamation obstruction defeats naive gluing in a broader family, but has different parent orders; the same-order enlarged-family problem remains open. Extending direct decomposition beyond prime exponent, central associators and trilinearity is a separate target.
+
+## Graph-native extension questions
+
+The [completed graph construction](graph-loops/README.md) leaves unmarked directed/color recovery over finite rings open. Determine the intrinsic data required to recover those richer inputs, or give an explicit obstruction. The ordinary-graph theorem is completed within its established dependencies; its subloop-count invariant deliberately loses information. A wider priority audit is separate from those mathematical conclusions.
+
+## Updated boundary, 17 November 2026
+
+The [completed full-socle checkpoint](PUBLICATION-2026-11-17.md) supersedes earlier pending PSL₂, odd-dimensional linear/unitary, sporadic and F₄ full-socle targets. Its scope is summarized in the [classification index](CLASSIFICATION.md). These closures do not classify operations or every canonical extension.
+
+The current structural targets are:
+
+1. **Remaining full socles:** prove exclusions or construct genuine canonical folders for E₆/²E₆, odd-characteristic E₇, and the remaining even-dimensional linear/unitary, symplectic and orthogonal families. Actual factor orientations, outer extensions and embeddings must be handled; an exact canonical-group exclusion alone does not exhaust them.
+2. **Natural alternating operations:** determine which Bol multiplications can realize the surviving natural A_m/S_m full actions, m≥24, and give construction/exhaustion plus isomorphism criteria. Full-action double transitivity is not an operation classification.
+3. **Radicals and extension/gluing data:** retain the original selected marks and stabilizer when passing to components or quotients. The new odd-kernel collision lemma transports only specified involution collisions, not a complete quotient folder or extension theorem.
+4. **Previously parameterized families:** finish the admissibility/isomorphism-orbit and nonsurjective/outer-action boundaries where those hypotheses remain in the original parameterizations; no claim here declares every A₅-based loop classified.
+
+The [detailed source frontier](sources/foundations/research-frontier.md) preserves earlier proof-stage obligations and exact source scope. Superseded historical passages below do not reopen the completed full-socle families.
+
 # Open problems in the classification of finite simple Bol loops
 
 These are mathematical targets, not a maintenance backlog. Each would close a
@@ -205,3 +242,38 @@ those activities are not themselves open mathematical problems.
 ## Intrinsic and analytic continuation, 2026-11-16
 
 See the [self-contained nonisomorphism writeup](INTRINSIC_NONISOMORPHISM.md) and [public proof, code, review and validation package](analytic-2026-11-16/README.md). Claims 0079–0081 concern explicit reciprocal families, not an unrestricted classification. The package records the exact limitations, remaining analytic questions, and successful complete-checkout integrity checks separately from model mathematical reviews.
+
+
+## Quantum randomization with actual reciprocal defects
+
+The [randomization manuscript](analytic-2026-11-16/manuscripts/bol-quantum-randomization.md)
+provides native-operation obstructions and explicit sparse repairs in the fixed
+nondegenerate F729 family, with even field dimension n at least two. Its
+Section 10 leaves three distinct targets.
+
+1. **Explicit sparsification of the original dense law.** Construct an
+   efficiently certifiable distribution of actual translated defects, with
+   support linear in the register size, that approximates the original dense
+   channel and retains separate constant population and coherence contractions.
+   Theorem C rules out every fixed list of at most 2n generators, while matrix
+   concentration supplies an existence benchmark above the obstruction. The
+   one-call Weyl sampler changes the law and does not settle this question.
+   A solution would give an explicit structured sampler for the original
+   two-rate dynamics.
+2. **One-call reachability at higher conductor.** Determine exactly which
+   Weyl/actor labels can be realized by one actual translated defect over
+   prime-power rings beyond conductor one. Section 5 proves a zero/primitive
+   obstruction to unrestricted reachability; a two-call uniform repair is
+   available. The target is an exact image theorem or a sharp additional
+   obstruction, with the character sector and conductor specified.
+3. **A task with a strict resource benefit from the loop structure.** Find a
+   natural operation restriction or operational task for which the actual loop
+   marking or fused correlations improve a proved resource bound over the
+   matched Weyl/actor control in the same dimension and error norm. Every
+   first-moment repair proved here is reproduced by that control. Monomial
+   ensembles also have a quantitative second-moment obstruction, so any design
+   route must analyze a complete construction including an operation that
+   changes the intrinsic basis.
+
+These targets do not change the unrestricted classification problem or turn
+generic constant-degree quantum expanders into an open problem.

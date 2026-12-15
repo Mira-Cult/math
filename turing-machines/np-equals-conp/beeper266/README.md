@@ -12,6 +12,7 @@ reviews**. It is not a Lean theorem for this table. The separately formalized
 [284-state machine](../beeper284/README.md) does not certify the
 changed 266-state implementation.
 
+
 ## Start here
 
 - [Proof and compression guide](PROOF.md).
@@ -21,6 +22,16 @@ changed 266-state implementation.
 - [Overview of both machines](../README.md).
 
 [Attribution and license status](ATTRIBUTION.md).
+
+## Transition atlas
+
+[Open the full transition table (SVG)](../../atlas/npconp266.svg). The preview highlights the start row and the rows carrying observer events.
+
+[![266-state NP versus coNP beeper with the marked arm highlighted](../../atlas/npconp266-preview.svg)](../../atlas/npconp266.svg)
+
+### 267-state companion
+
+[Open the full companion atlas](../../atlas/npconp267.svg).
 
 ## Exact convention
 
