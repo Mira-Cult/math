@@ -1,0 +1,131 @@
+\subsection{Estimating all hole weights on sparse boards}
+
+The lifted chain mixes quickly, but we have only proved its gap
+bound. The class bound holds for the chain which can slide from
+either end, whose hole weights are more expensive to access.
+We combine the two estimates by running many short trajectories
+of the latter chain from states sampled along one long trajectory
+of the former.
+
+\begin{lemma}\label{lem:sparse}
+On regular boards of side $n$ and degree $d\le\ell^3$ with a
+legal perfect matching given, all the tasks of
+Lemmas~\ref{lem:probes} and~\ref{lem:product} for the general
+schedule take $\widetilde O(n^5)$ expected bit work.
+\end{lemma}
+
+\begin{proof}
+Fix the auxiliary support of Section~\ref{sec:scaffold}. Use the
+clocks $T=\lceil n^3r\ell^5\rceil$ and
+$G=\lceil n^2r\ell^2\rceil$ given there.
+
+\paragraph{Training and validation.}
+At a given level with prescribed weights start the lifted chain
+at $x_0$ and run it for $T$ steps, then record
+$M=64u+1$ states at spacings of $G$ further steps.
+From the matching in each recorded state start a fresh two-sided
+chain of Section~\ref{sec:scaffold} for $G$ steps. Run these
+short trajectories independently given the recorded states.
+Compute the estimate $E_{ab}$ of the general schedule separately on
+each short trajectory, taking it to be zero if either relevant count
+vanishes. Use the median of the $M$ estimates for each pair, with
+a zero median causing an abort or failed test. All other updates and checks
+are unchanged. Sorting by hole pair and ratio suffices to take all
+medians. For a given pair the multiplier $w_{ab}/n^2$ is common, so
+only ratios of polynomially bounded counts need to be compared.
+
+Fix good weights and a pair $a,b$. For an unrounded short trajectory
+started at stationarity the probability of relative error greater
+than $1/200$ in either relevant frequency is at most
+$\epsilon_n=\exp(-\Omega(\ell))$ by Lemma~\ref{lem:visits}
+with $B_{\rm sp}$. Call this event a failure.
+Let $q(z)$ be its probability conditional on starting at the
+projection of lifted state $z$. Write $\widehat\pi$ for the lifted
+stationary law and $\widehat K$ for its unrounded kernel.
+Since the projection has law $\pi$, we have
+$\widehat\pi q\le\epsilon_n$.
+
+Suppose first that the long trajectory starts at stationarity.
+In $L^2(\widehat\pi)$ let $\Pi$ project onto constants and let $D$
+multiply by $\sqrt q$. For $h\ge G$, Lemma~\ref{lem:lifted} and
+laziness give
+\[
+ \|D\widehat K^hD\|
+ \le \|D\Pi D\|+\|\widehat K^h-\Pi\|
+ \le \epsilon_n+\exp(-\Omega(\ell)).
+\]
+Indeed the first norm on the right is $\widehat\pi q$.
+For any $j$ specified short trajectories the probability that all
+fail equals the expected product of the $j$ values of $q$ at their
+starting states. By the Markov property this is the inner product
+of $D\one$ with the result of applying $j-1$ such operators to
+$D\one$, using the successive time differences. Each norm is at
+most $1/16$ for large $n$. A union bound over choices of a majority
+therefore bounds the probability of a bad median by
+\[
+ 2^M(1/16)^{(M-1)/2}\le\delta^{30}.
+\]
+When a majority have both frequencies accurate, the median is
+indeed within a factor $201/199$ of the ideal ratio.
+
+The burn from $x_0$ costs at most $\delta^{20}$ in total variation
+by the lifted gap estimate, since the initial state has probability
+at least $\exp(-O(n\ell))$. Rounding all transitions adds only
+$o(\delta^{30})$ by Lemma~\ref{lem:sptapes}. Hence the same induction
+and union bounds as for the general schedule give probability at
+least $1-\delta^{12}$ of training a strong schedule and likewise
+of validating any strong schedule. The witness test for the first
+bad vector still passes with probability at most $\delta^{12}$.
+By Lemma~\ref{lem:sptapes} the work per level is
+$\widetilde O(n^4)$, including the sorts. There are
+$\widetilde O(n)$ levels.
+
+\paragraph{Conditioning on a witness.}
+The correction needs an exact computation for one test on the
+rounded runs. For the witness pair classify each short trajectory's
+estimate as below, inside or above the closed acceptance interval
+for the supplied successor weight. A zero estimate is below it.
+The median passes exactly when the counts below and above are both
+at most $(M-1)/2$. For every possible recorded state tabulate the
+three probabilities by recursion on the short trajectory, tracking
+its matching, time and the two class counts. Then propagate the
+long trajectory, tracking its lifted state, time and the two counts
+below and above. At each recording time use the three tabulated
+probabilities for the next count update. This gives the witness
+probability exactly. Backward continuation probabilities as in
+Lemma~\ref{lem:correct} allow sampling first the long trajectory
+and classifications conditional on passing, then the short
+trajectories independently conditional on their starts and
+classifications. This recovers the data for every other test.
+All clocks and counters have polynomial range, the state spaces
+have size $\exp(O(n\ell))$, and padding all transitions gives
+dyadic probabilities with polynomial bit length. The expected
+cost of this calculation is $\exp(O(n\ell))$ even with sequential
+scans. Thus the rare branch remains negligible.
+
+\paragraph{Output draws.}
+For Lemmas~\ref{lem:probes} and~\ref{lem:product} use just the lifted
+chain on this support for the output trajectories. Project the
+matching when testing an event or evaluating a score. For the stationary path
+average take the entire inverse image of $\mathcal R$, keeping
+the lifted state between observations. Its stationary law
+projects to the required matching law. The lifted gap gives
+the same mixing, covariance and arbitrary-subset bounds with the
+new clocks. For the exact table propagate the lifted kernel,
+using the same common denominator argument for its polynomially
+many types of proposals and acceptance tests.
+On bad schedules one uses the same prescribed targets as before.
+The exact tables still fit the rare branch bounds.
+
+Each attempt now costs $\widetilde O(n^4)$ expected bit work by
+Lemma~\ref{lem:sptapes}, including scalar evaluations in
+Lemma~\ref{lem:probes}. Each call on good schedules uses
+$\widetilde O(n)$ attempts in expectation, with a polynomial cap
+on every schedule. This and the training and validation bounds
+give $\widetilde O(n^5)$ expected bit work by the proof of
+Lemma~\ref{lem:correct}. Finally the laws in Lemma~\ref{lem:probes}
+are independent of the auxiliary support, as are the means in
+Lemma~\ref{lem:product}. Drawing the support by the same rule
+before either version of a product draw therefore preserves the
+moment and size-bias assertions after averaging.
+\end{proof}

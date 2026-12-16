@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Counting and exact uniform generation of labeled Latin squares},pdfauthor={Mira},pdfsubject={Exact random generation and bipartite perfect matchings}}
+\usepackage{enumitem}
+\setlist{itemsep=.22em,topsep=.4em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\polylog}{polylog}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\inj}{\mathrm{inj}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Tt}{^{\mathsf T}}
+\newcommand{\Jm}{\mathbf J}
+\newcommand{\st}{\colon}
+\title{Counting and exact uniform generation of labeled Latin squares}
+\author{Mira}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an algorithm that returns each labeled Latin square of order $n$ with exactly the same probability. For every $n\ge1$ it terminates almost surely and uses $\widetilde O(n^5)$ expected bit operations. We also prove that the number of labeled squares is
+asymptotic to $(n!)^{3n}\exp(-n/2+5/6)/(n^2)!$. Choosing each row uniformly among legal permutations can bias the result, since the number of choices depends on the rows already filled. We randomize the order of the row labels and mark auxiliary perfect matchings in early blocks of rows. A block that would offer many choices at the end also admits many possible marks at the start. The two effects cancel on average in the log probability ratio for each fixed square. For the last three rows we cap the weight of the first matching and use two early blocks to compensate for the remaining variation. A rejection procedure at several scales turns the resulting mean bound into exact uniformity. We implement the rejection tests by estimating products of permanent ratios and sampling their size biases. No counting oracle is required. Whenever $n-h\to\infty$, choosing each of the first $h$ rows uniformly among the currently legal permutations gives a law within $o(1)$ in total variation of the corresponding rows of a uniform square.
+\end{abstract}
+\section{Introduction}
+Can we sample a labeled Latin square exactly uniformly in expected time polynomial in its order? A Latin square of order $n$ has $n$ rows, $n$ columns and $n$ symbols, and each symbol occurs exactly once in each row and column. All three sets here are identified with $[n]=\{1,\ldots,n\}$. Let $\cL_n$ be the set of these labeled squares. We do not identify relabelings, transposes or isotopes. We fill the rows in a random order and return them in label order.
+
+\begin{theorem}\label{thm:main}
+There is an algorithm using independent fair bits which, for every integer $n\ge1$, terminates almost surely and outputs each square in $\cL_n$ with probability $1/|\cL_n|$. Its total expected number of bit operations, including preparation, failed trials and restarts, is $\widetilde O(n^5)$, where a tilde suppresses fixed powers of $\log(2n)$.
+\end{theorem}
+We measure time in terms of the order $n$. The bound is asymptotic
+and in expectation. The proof gives no practical cutoff for switching
+from rejection with independent permutation rows to the large-order
+algorithm. Kopfov\'a, Kwan, Montgomery and Petrova
+\cite[Introduction and Section~1.4.1]{KKMP} describe the difficulty
+of efficient uniform sampling and recall the classical bounds
+on the count, which leave a factor $\exp(O(n\log^2 n))$.
+The counting result below determines the leading constant.
+
+\begin{theorem}\label{thm:count}
+As $n\to\infty$, the number of labeled Latin squares satisfies
+\[
+              |\cL_n|\sim\frac{(n!)^{3n}}{(n^2)!}\exp(-n/2+5/6).
+\]
+\end{theorem}
+This is the main term of the conjecture of Eberhard, Manners
+and Mrazovi\'c as displayed in Alimohammadi et al.\
+\cite[Section~4.1, p.~21]{ADRS}. We obtain relative error $o(1)$,
+leaving the proposed $O(1/n)$ error open. Mejia
+\cite[Theorem~1.4 and Conjecture~1.5]{Mejia} formulates this
+asymptotic as a question about two complementary halves.
+We compare the halves by joining two random matching sequences
+at a uniform regular board. This also gives an approximation in
+total variation whenever the number of remaining rows tends to infinity
+(Corollary~\ref{cor:half}). For any fixed fraction of the rows
+strictly below one, we also obtain convergence in total variation
+to the uniform Latin rectangle law. For two rows the corresponding
+derangement law was proved by Kopfov\'a et al.\
+\cite[Theorem~1.2]{KKMP}.
+
+DeSalvo's probabilistic divide-and-conquer sampler \cite[Section~5, Algorithm~3]{DeSalvo} also sets aside three final rows. We compensate for their variable completion counts by marking earlier rows. Our construction does not complete arbitrary partial squares or establish rapid mixing of a Latin-square walk such as the chain of Jacobson and Matthews \cite{JM}.
+
+Here is the bias the algorithm must remove. Regard a column--symbol pair as an edge of the complete bipartite graph $K_{n,n}$. A row is a perfect matching, so a square is an ordered factorization into $n$ such matchings. For a board $A$ of allowed edges, write $W(A)=\per A$ for its number of perfect matchings. If we choose uniformly among perfect matchings of the unused board at each step, a particular ordered square has probability $\prod_dW(A_d)^{-1}$, where $A_d$ is its unused $d$-regular board. Consider the board with two rows still to fill. It consists of disjoint even cycles, and on each cycle the next row can take either set of alternating edges. Thus $c$ cycles give $2^c$ choices, ranging from $2$ on one Hamilton cycle to $2^{n/2}$ on disjoint quadrilaterals when $n$ is even. For example, with four rows the first two specified permutations have joint probability $1/(24\cdot9)$. If they leave two quadrilaterals, the probability of a specified completed square is $1/864$. If they leave one eight-cycle, it is $1/432$. A worst-case upper envelope at every individual step is therefore a poor way to remove the bias.
+
+To see why an early matching helps, fix a square $S$ and put its rows in a uniformly random order. The union of its last $b$ rows has the same law as the union of any designated $b$ early rows. Consider the blocks of sizes $4\le b\le D$ used below, where $D=\lfloor n^{1/200}\rfloor$. Suppose a block union has $w$ perfect matchings. As a final block it contributes a factor $1/w$ to the probability of choosing the prescribed next row. As an early block it gives $w$ distinct ways to mark one matching, which may use edges from several rows. Thus the same statistic enters twice, with opposite signs after taking logarithms. Its two expectations cancel even when the blocks are dependent. The algorithm never has to decide whether $S$ is exceptional.
+
+\paragraph{How the proof fits together.}
+Given a proposed square, we can draw a new order and new marks on
+that square alone. This \emph{reverse experiment} never enumerates
+other Latin squares. Sections~\ref{sec:coverage}
+and~\ref{sec:lookahead-cubic} compare the probability of a history
+in reverse with that of generating the same history forward.
+They bound the mean log ratio for \emph{each fixed square}.
+To use that bound we need a common scale comparable to the number
+of squares. Section~\ref{sec:scale} obtains the scale from
+regular-board enumeration. Section~\ref{sec:sharp} uses the
+mean bound and the board estimates of Appendix~\ref{sec:incidence}
+to count the squares. Section~\ref{gate:multi-v2} turns the mean
+bound into exactly equal output probabilities by a sequence of
+randomized acceptance tests.
+
+\paragraph{Implementing the tests.}
+Even a single acceptance test involves many unknown permanents.
+Exact sampling on dense boards has been studied by Huber
+\cite[Theorem~1]{HuberPM}. Here boards of all degrees occur,
+and we also need estimates of their matching counts in both
+directions. We use the annealing framework of Jerrum, Sinclair
+and Vigoda \cite{JSV} and Bez\'akov\'a et al.\ \cite{BSVV}.
+Chen, Vigoda and Yang \cite{CVY} applied coupled flows to the
+unmatched vertices. Chen, Guo, Vigoda and Yang
+\cite[Theorem~1 and Section~8.4]{CGVY} approximate a zero-one
+permanent to relative accuracy $0<\varepsilon<1$ with probability
+at least $3/4$ in $O(n^3\varepsilon^{-2}\log^8(n/\varepsilon))$
+bit operations. We use their two-ended routing and the idea of
+estimating ratios across temperatures. Our tests require an
+unbiased product \emph{and} a draw from its size-biased law.
+The latter weights an outcome in proportion to its value.
+Both laws must be exact even when a preliminary estimate is wrong.
+
+\paragraph{Where the fifth power comes from.}
+On a certified ordinary residual board of degree $d$ above the low-degree cutoff, a single exact matching
+costs $\widetilde O(n^5/d)$ expected bit operations, so the cost
+of choosing the rows sums harmonically. The acceptance tests
+require more samples. Once the history is known, however, its
+residual boards are nested. For $h\le d<2h$ we can record all
+their edges in $O(nh)$ entries. We run the estimates at all
+temperatures together. Each of $\widetilde O(n^4/h)$ steps
+costs $\widetilde O(nh)$ bit operations in expectation, giving
+$\widetilde O(n^5)$ per range of degrees.
+
+Sections~\ref{sec:matching-flow} and~\ref{sec:clock} give the
+matching estimates and exact correction. For the polylogarithmically
+many lowest degrees, Section~\ref{sec:scaffold} combines two chains
+at cost $\widetilde O(n^5)$ per board.
+Section~\ref{sec:batches} gives the simultaneous simulation and bounds
+the probability of having to use a slower general procedure.
+Section~\ref{sec:bit-runtime} assembles the tests and counts the
+work on a fixed number of sequential tapes.
+
+\section{Notation and scale}\label{sec:scale}
+Let $W(A)=\per A$, $N_d$ be the number of simple $d$-regular boards on the two prescribed shores, $U_d$ their uniform law, and $m_d=\E_{U_d}W(A)$. We do not assume that $U_d$ is the union law of $d$ rows in a uniform square. Put
+\[
+ D=\lfloor n^{1/200}\rfloor,\qquad \ell=2+\lceil\log_2(2n)\rceil,
+ \qquad J=\one\one^\mathsf{T}/n,\qquad V_d=n!(d/n)^n.
+\]
+Write $\beta_d=d(1-1/d)^{d-1}$ for $d\ge2$, $\beta_1=1$,
+and $L_d=d!\beta_d^{n-d}$. The degree-sensitive permanent inequality of Gurvits \cite{Gurvits,LS} gives $W(A)\ge L_d$ for every $d$-regular board. The van der Waerden and Br\'egman bounds give $V_d\le W(A)\le(d!)^{n/d}$.
+
+For a prescribed square $S$, let $R_S(w)$ be the probability of history $w$ in the reverse experiment, and let $Q(S,w)$ be the probability of proposing $S$ together with $w$ in a forward trial. On the reverse support put $T=T(S,w)=R_S(w)/Q(S,w)$. For each $S$ the reverse masses sum to one. The forward masses sum to at most one over \emph{all} squares and histories, since a trial may fail.
+
+Our scale is
+\begin{equation}\label{eq:scale}
+ X_n=n^{-1}(n!)^{2n}n^{-n^2}(2\pi n/e)^{n/2},\qquad
+ \prod_{d=1}^n m_d\sim \frac{e^{11/12}}{\sqrt{2\pi}}X_n .
+\end{equation}
+The equivalent in \eqref{eq:scale}, proved in
+Lemma~\ref{lem:midpoint}, agrees with that in
+Theorem~\ref{thm:count} by Stirling's formula, retaining
+$1/(12n)$ in $\log(n!)$. The link between the two is
+Proposition~\ref{prop:mean-cover}, which gives
+\begin{equation}\label{eq:countlb}
+ \sup_{S\in\cL_n}\E_{R_S}\log T\le\sum_{d=1}^n\log m_d+O(1).
+\end{equation}
+A constant loss in this logarithm suffices even for the sharp
+count. It lets us transfer events of vanishing probability from
+the proposal to a uniform square, after counting a typical set
+directly. Neither experiment requires the values of the $m_d$.
+
+\subsection{Local statistics of a regular board}
+For a fixed simple bipartite graph $H$ with $e$ edges, let
+\[
+  \alpha_H=\sum_{v\in V(H)}\binom{\deg_H(v)}2.
+\]
+Here $H$ has $v_L$ distinct labeled vertices on the left shore and $v_R$ on the right. The case of isolated vertices is understood by adjoining their arbitrary distinct labels. Write $\inj(H,A)$ for the number of injective shore-preserving embeddings. A healthy $s$-regular board satisfies $\|A/s-J\|_{2\to2}\le\ell^3/\sqrt{s}$.
+
+The analytic expansion in Proposition~\ref{an:expansion}, obtained from the centered rook representation (cf.\ \cite[Sec.~3]{DW}), expresses $\log W(A)-\log V_s$ on healthy boards as a deterministic fixed sum of normalized finite graph counts, a common correction $\tfrac12(1/s-1/n)$, and an error
+\begin{equation}\label{eq:residual}
+ O\!\left(\ell^{C}/s^2+1/(s\sqrt n)+n^{-5}\right).
+\end{equation}
+The fixed truncation order may be large. For $s\ge D$, choose it so that $n(C_h\ell^{C})^h/s^h$ is $O(n^{-5})$. The templates use two edge weights, $A/s$ and $J$. After deleting the $a$ edges of weight $J$, let $j$ count the remaining factors, including multiplicities. Forest homomorphism counts are determined by the degree. For the other terms, after multiplying by $n^{-a}s^{-j}$, the reference magnitude $n^{-a}s^{-j}(n)_{v_L}(n)_{v_R}(s/n)^e$ is bounded by a constant. Here $(u)_k=u(u-1)\cdots(u-k+1)$.
+
+\subsection{Repeated row colors in a fixed square}
+Fix a labeled square $S$ and color each edge by its row in $S$.
+Let $T_d$ be the union of a uniformly chosen set of $d$ rows.
+We compare its expected log permanent with that of a uniform
+$d$-regular board. The discrepancy we must control comes from
+cycles on which every color repeats.
+
+We first separate the contribution of a single repeated pair of row colors, which is the same for every square. For an injective simple pattern $F$ with $e\ge1$ edges, let $N_F=(n)_{v_L}(n)_{v_R}$ and let $P_j=(d)_j/(n)_j$. An embedding partitions its $e$ edges by equality of their Latin row colors. For a partition $\rho$ let $M_\rho$ be the number of embeddings realizing precisely this partition, $b=|\rho|$, $t=e-b$, and $m_2(\rho)=\sum_{B'\in\rho}\binom{|B'|}{2}$. There are $u=\binom e2-\alpha_F$ disjoint pairs of edges. For a pair of disjoint edges the number of complete-board injections giving them the same color is exactly $N_F/(n-1)$: once their two left endpoints and the first right endpoint are fixed, exactly one of the remaining right endpoints works. An embedding with $b$ distinct colors survives in $T_d$ with probability $P_b$. Start by assigning $P_e$ to every embedding and add $P_{e-1}-P_e$ for each equal-color pair. This accounts exactly for $t=0,1$. Correcting the other embeddings gives
+\begin{align}
+\E\inj(F,T_d)={}&N_F\left[P_e+\frac{u}{n-1}(P_{e-1}-P_e)\right]\nonumber\\
+ &+\sum_{\rho:t\ge2}
+  [P_b-P_e-m_2(\rho)(P_{e-1}-P_e)]M_\rho.\label{eq:partition}
+\end{align}
+Dividing the first line by $N_F(d/n)^e$ gives
+$1-\alpha_F(1/d-1/n)+O_F(d^{-2})$, by expanding the falling
+factorials and using $u=\binom e2-\alpha_F$. The remaining coefficients may have \emph{either} sign; in absolute value they are at most $(2+e^2)P_b$.
+
+Delete the $a$ edges of weight $J$ from a connected mixed template.
+Partition assignments by equality of labels on each shore.
+In each quotient suppress parallel edges, retaining the original
+factor $d^{-j}$ from the $j$ edges of weight $A/d$. This gives
+injective counts of simple graphs with $e\le j$ edges and
+$c\le a+1$ components, since identification never increases the
+number of components. For a forest use its unrestricted count
+$n^c d^e$ and subtract the counts of the nontrivial quotients.
+This recursion terminates since each such quotient has fewer vertices.
+
+For a remaining cyclic $F$, select a simple cycle in one cyclic component. Once its colors are specified, an embedding of that component is determined by the image of a root; each other component contributes at most $n$ choices. For uniform distinct names of the $b$ colors, let $X_W$ count the injective rooted embeddings of the selected cycle with colored word $W$. For a fixed partition with $t\ge2$ this gives
+$M_\rho\le (n)_b n^{c-1}\E X_W$. Thus the sum over $d>D$ of the
+absolute values of its terms in \eqref{eq:partition}, after
+normalization by $n^{-a}d^{-j}$, is at most
+\[
+  C_F n^{c-1-a}\sum_{d>D}d^{b-j}\,\E X_W
+                    \le C_F D^{-1}\E X_W .
+\]
+If the selected cycle contains a singleton color, its expected $X_W$ is bounded by $n/(n-b+1)$: each starting image and the other color names determine the one closing color, if it exists. Hence such terms cost only $o(1)$. Otherwise the word alternates between shores, is proper at each site and every color occurs at least twice. Only finitely many words occur at our fixed cutoff order. This argument works for disconnected patterns and does not replace their statistics by a product of independent cycle counts.
+
+\input{calibration-v2}
+\input{coverage-v2}
+\input{lookahead-cubic}
+\input{count}
+\input{flattening-v2}
+\input{complexity-v2}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For sufficiently large $n$, run the proposal of Sections~\ref{sec:coverage}--\ref{sec:lookahead-cubic} with the multiscale tests of Lemma~\ref{gate:multiscale-v2}, repeating independent trials until one returns a square. Proposition~\ref{prop:mean-cover}, Lemma~\ref{lem:midpoint} and Theorem~\ref{thm:count} give the mean inequality in \eqref{gate:hyp-v2} for the scale used in Proposition~\ref{prop:runtime}, with $H/|\cL_n|=O(\ell)$. The multiscale lemma gives a common strictly positive mass for each target in a trial, so repetition terminates almost surely and is exactly uniform. Proposition~\ref{prop:runtime} implements the tests and bounds the total work. For the finitely many smaller orders, independent uniform permutation rows conditioned on column distinctness give an exact sampler by rejection. The cyclic Latin square shows positive acceptance at every such order.
+\end{proof}
+
+\section*{AI acknowledgment}
+Six instances of OpenAI's GPT-6.2 Astra developed the original construction and proof and wrote the first version. The human role was to specify the problem and guide the research.
+OpenAI models in Codex developed the faster implementation and wrote
+its proof. GPT-6.3 Astra contributed to the mathematics, reviewed
+the arguments and revised the exposition.
+\appendix
+\input{analytic-appendix}
+\input{incidence-v2}
+\input{references}
+\end{document}

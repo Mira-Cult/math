@@ -1,0 +1,102 @@
+\subsection{Simulating the matching chain on sequential tapes}
+
+\begin{lemma}\label{lem:tapes}
+Fix one phase on a board of side $2\le s\le n$. Suppose the positive
+edge activities take a constant number of rational values of
+$\widetilde O(n)$ bits. Let the perfect multiplier be $s^2$ and the
+hole multipliers be $\gamma^{e_{ij}}$ for a positive rational $\gamma$
+of polylogarithmic bit length and integers $\max_{ij}|e_{ij}|=\widetilde O(n)$.
+For $b=64u$ there is a chain using $2b$ independent fair bits per
+transition whose one-step law from every state differs from the
+lazy Metropolis law by $O(s2^{-b})$ in total variation.
+On a fixed number of sequential tapes, setup takes $\widetilde O(n^3)$
+bit operations and $T$ transitions take $\widetilde O(nT)$ additional
+expected bit operations for any polynomial horizon $T$.
+The simulation can report the hole class, counts of edges of each
+type, and the matching at each time within this bound.
+\end{lemma}
+
+\begin{proof}
+Given a uniform $b$-bit integer $U$, set $q=\lfloor 4sU/2^b\rfloor$.
+Hold for $q\ge2s$. Otherwise $q$ names one of the $2s$ vertices.
+In a perfect state propose removing its incident edge.
+In a near-perfect state propose joining the holes if the vertex is
+a hole, and otherwise swapping its mate for the opposite hole.
+For a uniform token on $\{0,\ldots,4s-1\}$ these are exactly the lazy
+proposals, since each matched edge in a perfect state and the pair
+of holes in a near-perfect state can each be selected in two ways.
+For a proposed move of Metropolis acceptance probability $p$, accept
+if a fresh uniform $b$-bit integer is below $\lfloor 2^b p\rfloor$.
+The token bins differ from their ideal probabilities by at most
+$2^{-b}$ each and the acceptance error is at most $2^{-b}$.
+
+The ratio of the proposed mass to the old mass has the form
+\[
+ s^{2a}\gamma^h\,\lambda_{\rm in}/\lambda_{\rm out},
+ \qquad a\in\{-1,0,1\},\quad |h|\le2\max_{ij}|e_{ij}|,
+\]
+with activity one for an absent edge. Thus there are only
+$\widetilde O(n)$ keys. For each, compute the ratio by repeated
+squaring and form the acceptance threshold by integer division,
+using $\widetilde O(n^2)$ bit operations on $\widetilde O(n)$-bit
+integers. Store a short table of the leading
+$\min(b,\lceil 4\log_2(2n)\rceil)$ threshold bits, with a flag for
+certain acceptance. A sequential scan costs $\widetilde O(n)$.
+On equality of these prefixes, recompute the full threshold and
+compare all $b$ bits. For $b$ longer than the prefix this extra
+work is needed with probability at most $(2n)^{-4}$ conditional on
+the proposed move. If the prefix is already complete, equality
+means rejection. Hence this procedure implements the specified
+dyadic coin in $\widetilde O(n)$ expected work.
+
+In particular, for exact probability calculations the rounded kernel
+itself can be tabulated from these integer thresholds and bin sizes.
+Each one-step probability has denominator dividing $2^{2b}$.
+
+The vertex named by the token is known before simulating the chain.
+Its mate and the holes are unknown. To obtain all the data for a move
+from one predetermined read, give each vertex its row or column of
+edge types and hole exponents, called its profile. Store at each
+vertex its identity and profile and, when matched, its mate's identity
+and profile. Keep the two holes with their profiles, the perfect-state
+flag and the edge counts separately. Each record takes
+$\widetilde O(n)$ bits. Reading the token vertex supplies both ends
+of its edge. Together with the holes this suffices to find every
+activity and exponent needed, by scanning a constant number of profiles.
+All profiles to be written are also present, even when the old mate
+becomes a hole. On an accepted move rewrite the affected vertex
+records and update the separate data. On a hold use a fixed dummy
+read. This takes $\widetilde O(n)$ expected local work per step.
+
+To deliver these reads on sequential tapes, generate the tokens in
+advance. For each time store the queried address and its record
+\emph{at the start of the current time interval}. Initialize these
+records by sorting the queries by address, merging with the initial
+matching records and restoring time order. The initial profiles and
+mate records themselves can be assembled by sorting and merging
+the board entries and matching edges by endpoint.
+
+Process an interval recursively, carrying the separate data in time
+order. A singleton executes the move and emits its writes with their
+time and address. Otherwise solve the first half. Sort its writes by
+address and time, and merge the last write at each address into
+\emph{every} query for that address in the second half, leaving
+unwritten records unchanged. This gives exactly the records at the
+start of the second half. Restore time order, solve that half, and
+return both lists of writes. Induction shows that each singleton
+receives the record immediately before its move.
+
+An interval of length $m$ uses $\widetilde O(nm)$ work outside its
+recursive calls. Sequential merge sort needs only a fixed number
+of work tapes. In depth-first order one stack tape holds pending
+second halves and completed first-half write lists in delimited
+blocks, pushing and popping each block by linear scans. Only the
+top frame's data need to move to the work tapes. Thus the bound
+survives summation over the logarithmically many levels.
+The class and edge counts are available at every singleton. To
+recover all matchings, retain just the vertex and mate labels in
+a copy of the write list, include the initial labels at time zero,
+and merge by address and time with the $sT$ queries for the mates
+of the left vertices after each step. Restore time order once more.
+These final sorts also fit the stated bound.
+\end{proof}

@@ -1,0 +1,86 @@
+\subsection{Keeping one hole fixed}\label{sec:lifted}
+
+For a second chain on the sparse support, give each matching a tag
+$t$ specifying a moving shore and a vertex on the opposite shore.
+On a near-perfect matching that vertex must be the hole on its
+shore. Let $\widehat\pi$ have marginal $\pi$ and conditionally
+uniform tag, with two choices on a near-perfect matching and $2n$
+on a perfect one. Write $\widehat\nu$ for its conditional law on
+perfect matchings.
+
+With probability $1/(8n)$ refresh, flipping the moving shore and
+updating the fixed vertex accordingly on a near-perfect matching,
+or drawing an independent uniform tag on a perfect matching.
+All remaining proposals preserve the tag. On a near-perfect matching
+propose each supported slide of the moving hole with probability
+$1/(8r)$, and joining the holes if supported with probability $1/8$.
+On a perfect matching propose deleting the edge at the fixed vertex
+with probability $1/8$. These are unconditional probabilities.
+Use the remaining probability to hold. The proposals are symmetric,
+so Metropolis acceptance for $\widehat\pi$ gives a lazy reversible
+kernel $\widehat K$. With good weights every tagged copy of
+$x_0$ has mass at least $1/(6n\,2^n n!)$, since the anchor
+activities are at least one and all activities are at most two.
+Initialize at $x_0$ with the left shore moving and the first right
+vertex fixed. Lemma~\ref{lem:sptapes} treats the simulation.
+
+\begin{lemma}\label{lem:lifted}
+With good weights, $\widehat K$ has inverse spectral gap $O(n^2r)$.
+\end{lemma}
+\begin{proof}
+Write $\widehat{\mathcal E}$ for its Dirichlet form. For perfect
+$M$ put $g(M)=\E_t f(M,t)$ with uniform tag, and
+$V=\E_{\nu}\Var_t f(M,t)$, where $\nu=\pi_{\mathcal P}$.
+The perfect refresh contribution is
+$\pi(\mathcal P)V/(8n)$, so $V\le24n\widehat{\mathcal E}(f)$.
+
+Use the comparisons of Lemma~\ref{lem:transport}, always opening
+a cycle at the edge of $I$ incident to the fixed vertex and
+sliding only from the moving end until the closing move.
+For a given tag only cycles containing its fixed vertex are eligible.
+For a specified tag and original class $A$, the weight of comparisons
+using any one directed matching move under
+$\pi_A\otimes\nu$, summed over the active components, is at most
+$4\lambda(M)/Z_B$ at either endpoint $M\in B$. Indeed the same
+reconstruction and recoloring apply on the support, and on a cycle
+the tag determines the opening edge given the two inputs. Each
+move occurs at most once per comparison. This bound is
+$O(n^2)$ times the directed lifted flow for joining or deleting,
+and $O(n^2r)$ times that flow for a slide. To see this, the lifted
+endpoint mass is at least $\lambda(M)/(12n^2 Z_B)$ for either
+kind of endpoint, and the flow is the smaller lifted mass times
+the proposal probability.
+
+For perfect $I,F$ drawn independently from $\nu$, tensorization
+as in Lemma~\ref{lem:transport} gives
+\[
+ 2\Var_\nu g\le \E\sum_C (g(I)-g(I^C))^2.
+\]
+On each cycle of length $2q$ choose the left shore to move and
+a uniform one of its $q$ right vertices to fix. Insert
+$f(I,t),f(I^C,t)$ between the two values of $g$, bounding the
+square by three times the sum of the three squares. The expected
+sum of the first squares is at most $2nV$, since the cycles are
+disjoint and each tag has weight at most one. The same bound
+holds for the last squares by flipping $C$ in both inputs.
+For the middle squares use Cauchy--Schwarz along the $q+1$
+matching moves, including deletion and joining. For a specified
+tag the choice probability $1/q$ cancels this length up to a
+factor two. Thus the directed flow bound above gives
+$\Var_\nu g=O(n^2r)\widehat{\mathcal E}(f)$, also bounding
+$\Var_{\widehat\nu}f=\Var_\nu g+V$ at this order.
+
+Finally start with a tagged near-perfect matching drawn with its
+unconditional mass in $\widehat\pi$, and draw $F$ independently
+from $\nu$. Flip the open path to reach $J$, keeping the tag.
+For a given tag at most $n$ original classes are possible, each
+with tagged mass $\pi(A)/2=O(n^{-2})$. Hence the path length
+at most $n$ in Cauchy--Schwarz again costs only a constant after
+summing the directed flow bound over possible starts. The integral
+of $(f(I,t)-f(J,t))^2$ is therefore
+$O(n^2r)\widehat{\mathcal E}(f)$. For each original class and
+tag, $J$ has law $\nu$ by the path exchange involution. Each tag
+receives mass $O(1/n)$, so the arrival measure is bounded by a
+constant times $\widehat\nu$. Centering at $\widehat\nu f$ and
+using the perfect variance estimate proves the claim.
+\end{proof}

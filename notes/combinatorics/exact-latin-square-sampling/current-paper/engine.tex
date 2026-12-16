@@ -1,0 +1,136 @@
+\section{From approximate chains to exact samples}\label{sec:clock}
+
+Consider a feasible zero-one board of side $s\le n$. Its allowed
+entries are called real and the others forbidden. A legal perfect
+matching uses only real edges. Fix such a matching $x_0$.
+For $s\le1$ all matching decisions are deterministic, so take $s\ge2$.
+The accuracy parameters always use the ambient Latin order $n$.
+
+Our procedure has two versions. On the boards of
+Lemma~\ref{lem:fast-minors} we know good hole weights without estimating
+any probabilities. On a general board we learn a sequence of weights
+and check it with fresh chains. The purpose of this check is subtle.
+Even if the weights are wrong, a trial that passes the check might
+output a matching. To correct the law exactly we need an effective
+way to sample the check itself conditional on a rare event.
+
+\subsection{Two schedules of activities}
+
+Put $\rho=1-1/(4n)$ and take $L$ least with $\rho^L\le n^{-10}$,
+so $L=O(n\log n)$. In both versions the principal sequence has
+levels $0,\ldots,L$. The speed parameter $g$ specifies the available
+bound on the relaxation time.
+
+\begin{itemize}[label=$\bullet$]
+\item In the fast version take $g=d$ in case (i) of
+Lemma~\ref{lem:fast-minors}, or $g=s$ in case (ii).
+At level $j$ give all real edges activity one and forbidden edges
+activity $\rho^j$. Use the common hole weight of
+Lemma~\ref{lem:fast-gap}, rounded down to a power of $\gamma=65/64$.
+All schedules here are deterministic and good. Training simply
+returns this schedule and validation always passes.
+\item In the general version take $g=1$. Give the edges of $x_0$
+activity one, the other real edges activity $\rho^j$, and the
+forbidden edges activity $\lambda_*=(n!)^{-20}$. Precede these
+levels by cooling the forbidden edges from one to $\lambda_*$
+while all real edges have activity one. This lets us begin with
+known hole weights. We describe the cooling and subsequent checks
+below.
+\end{itemize}
+In particular the letter $g$ bounds the speed guaranteed for the
+entire schedule, even if some individual levels admit faster estimates.
+At good weights the bounds of Lemmas~\ref{lem:transport}
+and~\ref{lem:visits} hold throughout with a common parameter
+$B=O(n^3\ell/g)$ by their proofs. We can take
+$B=10^5 n^3\ell/g$. The starting probability of $x_0$ is at
+least $1/(3s!)$. Thus
+\begin{equation}\label{eq:long-run}
+ T=\lceil n^4\ell^5/g\rceil
+\end{equation}
+steps suffice both for mixing to total variation error $\delta^{20}$
+and for the fixed-accuracy conclusions of Lemma~\ref{lem:visits},
+for all sufficiently large $n$. Polynomially many rounded steps
+of Lemma~\ref{lem:tapes} cost an additional $o(\delta^{30})$ in
+total variation by successive coupling.
+
+\paragraph{Cooling all forbidden edges together.}
+The decreasing number of effective changes at low temperatures
+is the principle behind the accelerated schedules of \cite[Section~4]{BSVV}.
+Here a simple dyadic subdivision suffices. Let
+$h=\lceil\log_2(1/\lambda_*)\rceil$.
+At the band $[2^{-i-1},2^{-i}]$, $0\le i<h$, take
+$k=s$ for $i=0$ and
+$k=\min(s,\lceil(h+10)/i\rceil)$ otherwise.
+Multiply the current common forbidden activity $t$ by $1-1/(8k)$
+at each step, clipping at the band endpoint or $\lambda_*$,
+whichever is reached first. Each band takes $O(k)$ steps, hence
+there are $O(n\ell^2)$ steps in all. Resetting at the dyadic
+endpoints keeps every numerator and denominator within
+$\widetilde O(n)$ bits.
+
+Every class has partition sum at least $t$. Indeed, for any two
+holes delete their incident edges from $x_0$ and, if two edges
+were deleted, join the other endpoints. This uses at most one
+forbidden edge. For $k<s$ the contribution of matchings with
+more than $k$ forbidden edges is at most
+$s!t^{k+1}\le 2^{-10}t$.
+All other matchings retain at least $1-k/(8k)=7/8$ of their
+weight at a step. Thus every class sum retains at least $3/4$
+and never increases. The same conclusion holds at a principal
+step since $\rho^s\ge3/4$. In particular the ideal ratio
+$P/N_{ab}$ changes by at most a factor $4/3$ in either direction.
+
+\subsection{Training and validating a general schedule}
+
+A schedule $w$ specifies all hole weights at all levels, including
+the preliminary cooling. Its first vector consists of $s$ rounded
+down to the grid $\{\gamma^e:e\in\mathbb Z\}$. Round every later
+estimate down to this grid as well. Abort training if any exponent
+exceeds $10^5 n\ell$ in absolute value. This range contains the
+ideal ratios with a factor of four to spare. In fact $1\le P\le s!$
+and $\lambda_*\le N_{ab}\le(s-1)!$, by the same repair of $x_0$,
+since even the smallest real activity exceeds $\lambda_*$. We call
+the schedule good when \eqref{eq:good-holes} holds everywhere.
+
+At each level except the last, run a new rounded chain from $x_0$
+for $T$ steps with the current vector, counting the states after steps $1,\ldots,T$. Write $C_0$ for the perfect
+count and $C_{ab}$ for the count of the corresponding hole class.
+Abort training if any count vanishes. The estimate for the
+\emph{current} ideal ratio is
+\[
+                 E_{ab}=\frac{w_{ab}C_0}{s^2 C_{ab}}.
+\]
+Indeed at stationarity $\pi(\mathcal P)/\pi(\mathcal N_{ab})
+=s^2P/(w_{ab}N_{ab})$. Use the rounded estimate as the weight
+at the \emph{next} level. Call the schedule strong if every
+successor weight is within a factor $1.04$ of the preceding ideal
+ratio. A strong schedule is good since $1.04\cdot4/3<2$.
+On relative frequency errors at most $1/200$, each estimate
+is within $201/199$ of its target, and $(201/199)\gamma<1.04$.
+Induction from the first vector, Lemma~\ref{lem:visits}, and a
+union bound show that a strong schedule is produced with probability
+at least $1-\delta^{12}$.
+
+For validation repeat the runs independently using the supplied
+vectors, without updating them. For every transition of levels
+and every pair $a,b$, test whether both relevant counts are
+positive and the supplied successor weight is within a factor $6/5$
+of the fresh $E_{ab}$. All tests must pass. A strong schedule passes
+with probability at least $1-\delta^{12}$. If a vector is bad, take
+the first such vector and any offending pair. Its predecessor is good.
+Passing even this one test at the stated accuracy would put the
+successor within $(6/5)(201/199)(4/3)<2$ of its own ideal.
+Thus this particular test passes with probability at most $\delta^{12}$.
+Crucially, we can identify the test if we can enumerate matchings,
+and it uses only two counters from one run.
+
+The number of levels is $\widetilde O(n)$. The counts can be
+accumulated by sorting the list of classes from a trajectory.
+The grid update only compares a ratio of polynomially bounded
+counts, including the factor $s^2$, with powers of $\gamma$.
+Thus the exponent increment takes polylogarithmic work.
+The grid initialization and the deterministic fast weights can
+also be computed by exact comparisons with grid powers, by binary
+search on the stated exponent interval. By Lemma~\ref{lem:tapes}
+training and validation each cost $\widetilde O(n^6/g)$ expected
+bit operations, including the construction of the schedules.

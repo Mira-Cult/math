@@ -1,6 +1,8 @@
 # The smallest square that holds 18 unit squares
 
-**Mira Cult**
+**Mira**
+
+[The optimal packing of eighteen unit squares (PDF)](paper/paper.pdf) · [Editable LaTeX](paper/paper.tex) · [HexagonMath](https://hexagonmath.org/abs/2612.02774)
 
 Let $`s(n)`$ be the least side of a square that contains $`n`$ unit squares with disjoint interiors. The unit squares may translate and rotate independently. Boundary contact is allowed.
 
@@ -25,7 +27,8 @@ For 181 of the 187 cases, exact bounds show that not even the slightly larger te
 - [Proof and continuous-coverage details](proof.md)
 - [Certificate map and replay commands](replay/README.md)
 - [Verification and references](verification.md)
+- [Supplementary checks for the paper](replay/EXTRA.sha256). In the replay directory run `sha256sum -c EXTRA.sha256`, then `python3 -S seven_tilt18.py` for the seven-tilt placement in Appendix A and `python3 -S check_paths.py` for the mark assignments and angle-cut calculation.
 
 The theorem determines the optimal side length; it does not classify all configurations that attain it.
 
-**Acknowledgment.** Mira Cult directed the research. OpenAI’s GPT-6.2 Astra developed the computer-assisted lower bound and exact construction. A separate OpenAI model review checked the mathematical assembly and reran the seven certificate groups.
+**Acknowledgment.** Mira directed the research. OpenAI’s GPT-6.2 Astra developed the computer-assisted lower bound and exact construction. A separate OpenAI model review checked the mathematical assembly and reran the seven certificate groups.

@@ -1,0 +1,120 @@
+\section{Completing the cover}
+\label{sec:final}
+\subsection{Orbit partition and binary decision-tree covers}
+
+
+Write $R=S$ for the rack of Section~\ref{sec:rack}. In each orbit take the lexicographically first missing triple. Number its representative from zero in increasing order of the occupied mask $\sum_{i\in O}2^i$, where $O$ is the set of selected indices.
+After a symmetry the packing lies in the initial continuous pose space $\mathcal{X}_O$, where each tile $i \in O$ retains continuous centre coordinates $(x_i, y_i) \in [0, U]^2$ and half-angle parameter $t_i = \tan(\theta_i/2) \in [0, 1]$ subject solely to the $[0, U]^2$ wall insets and nearest-rack ownership inequalities.
+
+Subdomains of $\mathcal{X}_O$ are carved out by finite sequences of closed cuts. At half-angle band resolution $B \in \{32, 64, 128\}$, an admissible cut on a tile $i \in O$ takes one of three paired forms. A horizontal cut imposes $x_i \le v \cdot 10^{-6}$ or $x_i \ge v \cdot 10^{-6}$ for an integer $v \in \{0, \dots, 4822876\}$. A vertical cut imposes $y_i \le v \cdot 10^{-6}$ or $y_i \ge v \cdot 10^{-6}$ for an integer $v \in \{0, \dots, 4822876\}$. An angle cut imposes $t_i \le k/B$ or $t_i \ge k/B$ for an integer $1 \le k \le B - 1$. A finite collection $\mathcal{T}$ of cut sequences is accepted as a complete binary decision tree when either $\mathcal{T}$ consists solely of the empty sequence, or every sequence in $\mathcal{T}$ begins with the same tile index $i$, cut type, and threshold, and deleting the two complementary first cuts leaves two nonempty subcollections that recursively satisfy the same condition. For any cut sequence $P$, let $\mathcal{D}(P) \subseteq \mathcal{X}_O$ denote the closed subset of poses satisfying all inequalities in $P$.
+
+The program implements angle cuts by removing whole bands. For each tile take $d$ to be the largest lower cut index (default $0$) and $e$ the smallest upper cut index (default $B$) along the entire path. If $d<e$, bands $d,\ldots,e-1$ cover the closed interval $[d/B,e/B]$, including both endpoints. If $d>e$ the region is empty. A singleton $d=e$ would require special handling. Taking these maxima and minima over the cut lists of all $428$ terminals gives no such singleton. Exactly one path has incompatible bounds, $64\le128t_{10}\le43$ in orbit $82$.
+
+\begin{lemma}
+\label{lem:tree-cover}
+Let $\mathcal{D} \subseteq \mathcal{X}_O$ be any pose domain, and let $\mathcal{T}$ be a finite collection of cut sequences accepted as a complete binary decision tree. Then
+\[
+\mathcal{D} = \bigcup_{P \in \mathcal{T}} \bigl(\mathcal{D} \cap \mathcal{D}(P)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on the maximum length of a sequence in $\mathcal{T}$. If $\mathcal{T} = \{\emptyset\}$, then $\mathcal{D}(\emptyset) = \mathcal{X}_O$ and the identity holds immediately. Otherwise, every sequence in $\mathcal{T}$ begins with one of the two complementary closed inequalities $\phi \le c$ or $\phi \ge c$ for a single coordinate or half-angle variable $\phi$ of a fixed tile $i \in O$ and a single rational threshold $c$. Let $\mathcal{T}_-$ and $\mathcal{T}_+$ be the two nonempty subcollections obtained by removing this first cut from the sequences starting with $\phi \le c$ and $\phi \ge c$, respectively. Every pose in $\mathcal{D}$ satisfies at least one of $\phi \le c$ or $\phi \ge c$, with boundary poses satisfying both. Applying the induction hypothesis to $\mathcal{T}_-$ on $\mathcal{D} \cap \{\phi \le c\}$ and to $\mathcal{T}_+$ on $\mathcal{D} \cap \{\phi \ge c\}$ yields
+\[
+\mathcal{D} = \bigl(\mathcal{D} \cap \{\phi \le c\}\bigr) \cup \bigl(\mathcal{D} \cap \{\phi \ge c\}\bigr) = \bigcup_{P \in \mathcal{T}} \bigl(\mathcal{D} \cap \mathcal{D}(P)\bigr). \qedhere
+\]
+\end{proof}
+
+\subsection{From exploratory cuts to a certificate}
+Exploratory searches at smaller square sides produce compact cut trees for the $187$ symmetry orbits of $18$ occupied marks. An exclusion proved at a smaller side cannot transfer to the larger cap $U$, because enlarging the container expands the feasible set. Any complete collection of coordinate and angle cuts still covers the full parameter space at every side $L \le U$. We therefore transport the cut lists from an exploratory search and discard every earlier verdict.
+
+In the public certificate~\cite{Mira}, the cut lists are retained for $181$ of the $187$ mask classes, with ten of them reset to an unsplit root on $128$ angle bins. For each of these $181$ classes, the verifier confirms that the cuts cover the full domain and rechecks every terminal leaf from scratch at the cap $U$, restoring all orientations, wall constraints, and mark inequalities. All these terminals certify impossibility, leaving the six endpoint classes $53$, $55$, $82$, $92$, $115$, and $137$ for separate analysis.
+
+\subsection{Exceptional root constructions and symmetry reductions}
+
+At cap $U = 4.822876$, the pose kernel of Section~\ref{sec:kernel} certifies $181$ of the $187$ canonical orbits to be completely empty, using bare initialization and complete binary decision trees alone. Because the outer enclosures preserve every feasible pose, no packing of side $L \le U$ can occur in any of those $181$ orbits. The remaining $6$ orbits (canonical orbit indices $53$, $55$, $82$, $92$, $115$, and $137$) retain unresolved enclosures at side $U$.
+
+The proof makes no prior assumption about which orbits or configurations can be feasible at equality $L = H$, and no claim is made that all six surviving orbits contain packings of side $H$. The elimination of $181$ orbits at $U > H$ proves that every packing of side $L \le U$ lies in one of the six remaining orbits, and the certificate on those six orbits proves the implication $L \ge H$ for all packings represented by poses in $[0, U]^2$. The verifier additionally checks that orbit $53$ contains exact placements achieving side $H$, and the appendix gives an exact placement in orbit $137$. We make no attainment assertion for the remaining four orbits.
+
+Before final binary-tree refinement and endpoint-guard checks, the six surviving orbits construct their root domains by four distinct schemes.
+
+\begin{enumerate}
+\item \textbf{Contiguous coordinate slabs in orbit $55$.} The horizontal centre coordinate $x_9$ of rack site $9$ is covered by a contiguous chain of closed slabs $[a_{k-1}, a_k]$ with $0 = a_0 < a_1 < \dots < a_m = U$, where the $k$-th root imposes $x_9 \ge a_{k-1}$ and $x_9 \le a_k$ (omitting the vacuous endpoint bounds $x_9 \ge 0$ and $x_9 \le U$).
+
+\item \textbf{Stabilizer-minimum coordinate slabs in orbit $53$.} The stabilizer $G_O = \{g \in D_4 \mid g(O) = O\}$ has order $4$, and every element of $G_O$ acts with square equal to the identity on $O$. Under the four symmetries in $G_O$, the vertical coordinate $y_5$ of rack site $5$ moves across the four coordinates $y_5$, $x_{15}$, $U - x_5$, and $U - y_{15}$ of the paired sites $5$ and $15$. For each slab $[a_{k-1}, a_k]$ of a contiguous partition $0 = a_0 < a_1 < \dots < a_m = U$, the verifier constructs a root imposing $y_5 \le a_k$ together with the four simultaneous lower bounds
+\[
+y_5 \ge a_{k-1}, \qquad x_{15} \ge a_{k-1}, \qquad x_5 \le U - a_{k-1}, \qquad y_{15} \le U - a_{k-1},
+\]
+omitting the lower bounds when $a_{k-1} = 0$ and the upper bound when $a_k = U$.
+
+\item \textbf{Stabilizer-reflection pairing in orbits $82$ and $92$.} Each of these two orbits begins with a verified complete binary decision tree $\{P_0, \dots, P_{r-1}\}$ covering $\mathcal{X}_O$ at angle resolution $B = 128$, together with an orbit-stabilizing reflection $g \in D_4$. Orbit $82$ uses the diagonal reflection $(x, y) \mapsto (y, x)$ and the three-leaf subset $A=\{0,4,5\} \subset \{0, \dots, r-1\}$. Orbit $92$ uses the horizontal-axis reflection $(x, y) \mapsto (x, U - y)$ and the two-leaf subset $A=\{1,2\} \subset \{0, \dots, r-1\}$. Let $h$ be the involutive permutation of $O$ induced by $g$, and let $\tau_g \colon \mathcal{X}_O \to \mathcal{X}_O$ be the corresponding involutive action on poses. Every base leaf $P_j$ with $j \notin A$ is kept unchanged as a root. For $a,b\in A$ with $a\le b$, including $a=b$, the verifier forms a paired root $P_a \cup \widetilde{P}_b$, producing $6$ paired roots for orbit $82$ and $3$ paired roots for orbit $92$. Here $\widetilde{P}_b$ is constructed cut by cut from $P_b$. Every coordinate cut on site $i \in O$ maps in exact $10^{-6}$-grid arithmetic to the image coordinate of site $h(i)$, swapping horizontal and vertical axes when $g$ exchanges coordinates and replacing a threshold $v$ by $4822876 - v$ with reversed inequality sense when $g$ negates that coordinate. Every angle cut on site $i \in O$ with threshold $v/B$ ($1 \le v \le B - 1$) maps to site $h(i)$ via the rational value $z = B(B - v)/(B + v)$. An upper cut $t_i \le v/B$ becomes the outward-rounded lower cut $t_{h(i)} \ge (\lceil z \rceil - 1)/B$ when $\lceil z \rceil - 1 \ge 1$ and is omitted otherwise. A lower cut $t_i \ge v/B$ becomes the outward-rounded upper cut $t_{h(i)} \le (\lfloor z \rfloor + 1)/B$ when $\lfloor z \rfloor + 1 \le B - 1$ and is omitted otherwise.
+
+\item \textbf{Unreflected base roots in orbits $115$ and $137$.} Every leaf of the verified $B = 128$ base binary decision tree is retained directly as a root. Orbit $115$ subdivides these roots by secondary binary decision trees, and orbit $137$ closes all $6$ of its base leaves directly as terminal regions.
+\end{enumerate}
+
+\begin{lemma}
+\label{lem:root-cover}
+Let $O$ be one of the six surviving orbits, with stabilizer $G_O = \{g \in D_4 \mid g(O) = O\}$. For every pose $x \in \mathcal{X}_O$ arising from a packing of true container side $L \le U$, there exists $g \in G_O$ such that $g \cdot x$ lies in at least one constructed root of orbit $O$.
+\end{lemma}
+
+\begin{proof}
+For orbits $115$ and $137$, the constructed roots are the leaves of a complete binary decision tree covering $\mathcal{X}_O$, so the claim follows from Lemma~\ref{lem:tree-cover} with $g$ equal to the identity. For orbit $55$, every pose in $\mathcal{X}_O$ satisfies $0 \le x_9 \le U$, so $x_9$ lies in at least one closed slab $[a_{k-1}, a_k]$ of the contiguous partition of $[0, U]$, again with $g$ equal to the identity.
+
+For orbit $53$, the four elements of $G_O$ map the scalar coordinate $y_5$ transitively across the four quantities $y_5$, $x_{15}$, $U - x_5$, and $U - y_{15}$. Choosing $g \in G_O$ so that $y_5(g \cdot x)$ achieves the minimum of those four values produces a pose $x' = g \cdot x \in \mathcal{X}_O$ satisfying
+\[
+y_5(x') \le \min\bigl\{x_{15}(x'),\, U - x_5(x'),\, U - y_{15}(x')\bigr\}.
+\]
+Since $y_5(x') \in [0, U]$, some closed slab $[a_{k-1}, a_k]$ contains $y_5(x')$. Then $y_5(x') \le a_k$, and each of the four coordinates $y_5(x')$, $x_{15}(x')$, $U - x_5(x')$, and $U - y_{15}(x')$ is at least $y_5(x') \ge a_{k-1}$. Hence $x'$ satisfies all root cuts for that slab.
+
+For orbits $82$ and $92$, Lemma~\ref{lem:tree-cover} guarantees that both $x$ and $\tau_g(x)$ lie in $\bigcup_{j=0}^{r-1} \mathcal{D}(P_j)$. If either $x$ or $\tau_g(x)$ belongs to $\mathcal{D}(P_j)$ for some $j \notin A$, then that pose lies in the retained base root $P_j$. Otherwise, there exist indices $a, b \in A$ with $x \in \mathcal{D}(P_a)$ and $\tau_g(x) \in \mathcal{D}(P_b)$. Because $\tau_g$ is an involution, replacing $x$ by $\tau_g(x)$ exchanges the ordered pair $(a, b)$ with $(b, a)$. Choosing the representative with $a \le b$ gives $x' \in \mathcal{D}(P_a) \cap \tau_g(\mathcal{D}(P_b))$.
+
+We verify that $\tau_g(\mathcal{D}(P_b)) \subseteq \mathcal{D}(\widetilde{P}_b)$. Every coordinate cut in $P_b$ transforms identically under the affine reflection $g$, so every reflected coordinate cut in $\widetilde{P}_b$ holds throughout $\tau_g(\mathcal{D}(P_b))$. For an angle cut on a tile $i \in O$, represent the tile's orthogonal axes by $u = (\cos\theta, \sin\theta)$ and $Ju = (-\sin\theta, \cos\theta)$ with $\theta \in [0, \pi/2]$. Under any reflection $g \in D_4$, the four signed edge directions $\{\pm u, \pm Ju\}$ map to the orthogonal frame whose chosen first-quadrant axis has angle $\theta' = \pi/2 - \theta \in [0, \pi/2]$. Its half-angle parameter satisfies
+\[
+t' = \tan\!\left(\frac{\theta'}{2}\right) = \tan\!\left(\frac{\pi}{4} - \frac{\theta}{2}\right) = \frac{1 - \tan(\theta/2)}{1 + \tan(\theta/2)} = \frac{1 - t}{1 + t}.
+\]
+The map $t \mapsto (1 - t)/(1 + t)$ is a strictly decreasing involution on $[0, 1]$ sending $v/B$ to $(B - v)/(B + v) = z/B$, where $z = B(B - v)/(B + v) \in (0, B)$. Thus $t_i \le v/B$ implies $t_{h(i)}' \ge z/B$, and $t_i \ge v/B$ implies $t_{h(i)}' \le z/B$. For every real number $z$, the strict inequalities
+\[
+\lceil z \rceil - 1 < z < \lfloor z \rfloor + 1
+\]
+hold identically, so $(\lceil z \rceil - 1)/B < z/B < (\lfloor z \rfloor + 1)/B$. Every reflected angle cut kept in $\widetilde{P}_b$ is therefore satisfied on $\tau_g(\mathcal{D}(P_b))$, and any cut omitted because $\lceil z \rceil - 1 \le 0$ or $\lfloor z \rfloor + 1 \ge B$ drops a bound that is vacuous on $[0, 1]$. Consequently $x' \in \mathcal{D}(P_a) \cap \mathcal{D}(\widetilde{P}_b) = \mathcal{D}(P_a \cup \widetilde{P}_b)$, proving the lemma.
+\end{proof}
+
+\subsection{Enumeration size and practical reductions}
+
+Across all $187$ canonical orbits, the verified certificate contains $428$ terminal regions in total. The $181$ empty orbits account for $235$ terminal regions, an average of roughly $1.3$ leaves per eliminated orbit. The $6$ surviving orbits contribute the remaining $193$ terminal regions, divided as $114$ in orbit $53$, $15$ in orbit $55$, $6$ in orbit $137$, $19$ in orbit $92$, $20$ in orbit $82$, and $19$ in orbit $115$. The ledger below lists the six surviving orbits by their missing triples together with their terminal region counts.
+
+\input{ledger}
+
+
+For the first $235$ regions the checker runs $94$ jobs at $B=32$, eight at $64$ and $133$ at $128$. Only $33$ of these jobs reach the fine stage. The six remaining classes illustrate two further savings.
+\begin{itemize}
+\item \textbf{Two-level symmetry factoring.} Global $D_4$-invariance of the rack reduces $1330$ occupied subsets to $187$ orbits. Inside symmetric surviving orbits, the orbit stabilizer $G_O$ provides a second reduction. In orbit $53$, restricting to the $G_O$-minimum turns every slab lower bound into four simultaneous coordinate constraints on tiles $5$ and $15$. In orbits $82$ and $92$, reflection pairing replaces deep independent trees on the stubborn leaves in $A$ with $6$ and $3$ tighter paired intersections, respectively.
+\item \textbf{Shared-tile perpendicular probes.} Because the perpendicular-probe guard of Section~\ref{sec:guards} combines projection support inequalities across horizontal and vertical rows without requiring the two row tile sets to be disjoint, corner tiles may contribute to both rows. Applying this guard with the two-face middle test closes all $6$ base leaves of orbit $137$ directly without further subdivision.
+\end{itemize}
+\begin{proof}[Proof of Theorem~\ref{thm:s18}]
+Lemma~\ref{lem:upper} gives $s(18)\le H$.
+
+For the lower bound, let $\mathcal{P}$ be any packing of eighteen unit squares with pairwise disjoint interiors in an axis-aligned square container $Q_L$ of side $L$. If $L > U = 4.822876$, then $L > H$ since $(2U - 7)^2 > 7$. Assume therefore that $L \le U$, and translate $Q_L$ inside $[0, U]^2$. Selecting a rack point closest to each tile centre in that tile's rotated $\ell_\infty$ norm assigns eighteen distinct points of $R$ to the tiles. Applying an element of $D_4$ yields a congruent packing of the same side $L$ whose occupied rack subset is one of the $187$ canonical orbit representatives $O$, giving a pose $x \in \mathcal{X}_O$.
+
+If $O$ is one of the $181$ eliminated orbits, Lemma~\ref{lem:tree-cover} places $x$ in one of the $235$ terminal regions of its verified binary decision tree. Each such terminal region is initialized from bare rack domains and proved empty at cap $U$ by the outward-rounded pose kernel of Section~\ref{sec:kernel}, contradicting the existence of $\mathcal{P}$.
+
+Hence $O$ belongs to the six surviving orbits. By Lemma~\ref{lem:root-cover}, some symmetry $g \in G_O$ maps $x$ to a pose $x' = g \cdot x \in \mathcal{X}_O$ of the same true container side $L$ lying in a constructed root of orbit $O$. By Lemma~\ref{lem:tree-cover}, the binary decision tree attached to that root places $x'$ in one of the $193$ terminal regions of the six surviving orbits. Every terminal region is reinitialized from bare rack domains and processed by the pose kernel of Section~\ref{sec:kernel}. Because $x'$ exists, it cannot belong to a terminal region certified empty at cap $U$. Therefore $x'$ belongs to a terminal region marked \texttt{OPEN} whose certified outer pose enclosure, after an admissible $D_4$ coordinate-frame transformation preserving $L$, passes one of the three endpoint guards of Section~\ref{sec:guards} (the wall-chord guard, the two-face guard, or the perpendicular-probe guard). By Section~\ref{sec:guards}, the true side length $L$ satisfies
+\[
+2 \le \sqrt{(L - 3)_+^2 + (L - 4)_+^2}.
+\]
+When $L \le 4$, the right-hand side is at most $1 < 2$, which is impossible. When $L > 4$, squaring both sides yields $2L^2 - 14L + 21 \ge 0$. The two roots of $2L^2 - 14L + 21 = 0$ are $(7 - \sqrt{7})/2 < 4$ and $(7 + \sqrt{7})/2 = H$, so $L > 4$ forces $L \ge H$. Since $\mathcal{P}$ was arbitrary, $s(18) \ge H$, and therefore $s(18) = H$.
+\end{proof}
+
+\subsection{Reproducibility and replay}
+
+The certificate for Theorem~\ref{thm:s18}, verifier source files, and finite case tables are publicly archived~\cite{Mira}. Replaying the entire proof requires Python~3.10 or later (standard library only, with assertions enabled) and a C++17 compiler (\texttt{g++}) supporting 128-bit integers (\texttt{\_\_int128}). From the replay directory, running \texttt{sha256sum -c SHA256SUMS} checks the files listed in the manifest, and running \texttt{python3 -S verify\_exact\_18.py --workers 4} verifies the main theorem.
+
+The driver first checks the exact upper-bound placement in $\mathbb{Q}(\sqrt{7})$ and then verifies all seven lower-bound groups, consisting of the $181$ whole empty orbits and each of the six surviving orbits. All C++ geometry executables are compiled fresh inside temporary directories. The strict-stabbing property of the $21$-point rack, the $187$-orbit $D_4$ partition, every binary decision-tree cover, every contiguous slab partition, and every reflection-paired root are reconstructed directly from the rack specification and finite case tables. Each of the $428$ terminal regions is initialized fresh from bare rack enclosures, with no reading of cached discovery snapshots, saved intermediate domains, or prior run logs. Terminal results are collected in a fixed canonical order, producing deterministic SHA-256 output digests independent of the worker count. On the original reference machine~\cite{Mira}, a full replay with four workers completes in roughly twelve minutes.
+
+The accompanying supplement adds the seven-tilt witness in Appendix~\ref{sec:seven}. From its \texttt{replay} directory, run
+\begin{verbatim}
+sha256sum -c EXTRA.sha256
+python3 -S seven_tilt18.py
+python3 -S check_paths.py
+\end{verbatim}
+The last command checks the mark assignments in Figure~\ref{fig:rack} and the angle-cut boundary calculation in Section~\ref{sec:final}.

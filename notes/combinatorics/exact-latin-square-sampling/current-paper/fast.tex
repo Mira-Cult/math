@@ -1,0 +1,173 @@
+\subsection{Faster mixing from permanent minors}
+
+For the boards below, a single common hole weight is accurate
+throughout an interpolation from the complete board. The same
+estimates on minors reduce the weight carried by each move in
+Lemma~\ref{lem:transport}. Both savings matter when many different
+boards occur in one history.
+
+\begin{lemma}\label{lem:fast-minors}
+Let $\Lambda=(\lambda_{ab})$ be an $s$-by-$s$ activity matrix,
+$2\le s\le n$, and $P=\per\Lambda$. Consider either of the following
+cases.
+\begin{enumerate}[label=(\roman*)]
+\item Let $A$ be a zero-one $d$-regular board with $d\ge\ell^3$ and
+$\|A/d-J_s\|_{\rm op}\le1/2$, where $J_s$ has all entries $1/s$.
+Give its edges activity one and its other cells a common activity
+$t\in[0,1]$. Put $r=d+(s-d)t$.
+\item Suppose $0\le\lambda_{ab}\le1$ and all row and column sums
+of the deficits $1-\lambda_{ab}$ are at most $q\le s/100$.
+Put $r=s$. In particular this covers the same interpolation for
+a board missing at most $s/100$ cells in each row and column.
+\end{enumerate}
+Let $N_{ab}$ denote the permanent after deleting row $a$ and column
+$b$, and $N_{ax;bz}$ the permanent after deleting distinct rows
+$a,x$ and distinct columns $b,z$. Uniformly for sufficiently large $n$,
+\[
+ \frac{3P}{4r}\le N_{ab}\le \frac{4P}{3r},\qquad
+ 0<N_{ax;bz}\le\frac{4P}{r^2}.
+\]
+More precisely, $rN_{ab}/P$ equals $1+O(\ell^2/d)$ in (i) and
+$1+O(q/s)$ in (ii). Thus for ordinary uniform deletion in (i) at
+$t=0$, each allowed edge has probability
+$d^{-1}(1+O(\ell^2/d))$.
+\end{lemma}
+
+\begin{proof}
+In both cases $P>0$ by Hall's theorem. For (i) we use an alternating
+cycle switch, allowing the distinguished
+cells to have zero activity. For a set $E$ of at most two disjoint
+cells, let $H_E$ be the permanent after deleting their endpoints.
+Equivalently, sum over permutations $M$ containing $E$, giving each
+the weight $w_E(M)$ obtained by omitting the factors in $E$.
+We compare $H_E$ and $H_{E\cup\{ab\}}$ for $|E|\le1$ and $ab$
+disjoint from $E$.
+
+For every permutation $M$, on the row indices put
+\[
+ U_{xy}=\lambda_{x,M(y)}/r .
+\]
+This matrix is doubly stochastic and
+$\|U-J_s\|_{\rm op}\le(1-t)d/(2r)\le1/2$, since permuting the
+columns preserves the norm. Every positive power has maximum
+entry at most $1/r$. Powers of order at least $m=4\ell$ have
+all entries $1/s+O(2^{-m})$. These estimates apply even if
+some cells of $M$ have activity zero.
+
+Put $h=2m+2$. Between fixed distinct endpoints the total $U$-weight
+of simple paths of length $h-1$ avoiding the row of $E$, if present,
+is $(1+O(\ell^2/r))/s$ when neither endpoint is that row.
+The same holds for simple cycles of length $h$ rooted at a given
+row outside $E$. To see this, for a walk of length $l$ from $u$ to
+$v$, the weight with a specified repetition at gap $i$ is at most
+\[
+ \max_x (U^i)_{xx}\,(U^{l-i})_{uv}.
+\]
+Exclude the prescribed coincidence at the ends of a cycle.
+Both exponents are now positive and one is at least $m$, so the
+bound is $O(1/(sr))$. A specified internal visit to the excluded
+row has the same bound by splitting the walk there. Sum over
+$O(h^2)$ choices.
+
+For $M$ containing $E$ but avoiding $ab$, take such a path
+$v_0=M^{-1}(b),\ldots,v_{h-1}=a$.
+Set $M'(v_i)=M(v_{i+1})$ with indices taken modulo $h$, leaving
+all other assignments unchanged. Then $M'$ contains $E$ and $ab$.
+The reverse switch follows the rooted cycle
+$a,v_{h-2},\ldots,v_0,a$ for $M'$. This bijection pairs the
+following weights exactly.
+\[
+ w_E(M)\prod_{i=0}^{h-2}\lambda_{v_i,M(v_{i+1})}
+ =
+ w_{E\cup\{ab\}}(M')\prod_{i=0}^{h-1}\lambda_{v_i,M(v_i)} .
+\]
+Neither side uses the distinguished factor $\lambda_{ab}$.
+Summing and restoring the path and cycle factors $r^{h-1}$ and
+$r^h$ gives, with $H'=H_{E\cup\{ab\}}$,
+\[
+ H_E-\lambda_{ab}H'=rH'(1+O(\ell^2/r)).
+\]
+In particular $H_E>0$ implies $H'>0$ and
+$H'/H_E=(1+O(\ell^2/r))/r$. Apply this once and then twice.
+
+For (ii) use the minor comparison from the proof of
+Lemma~\ref{lem:v2-weighted-dense}. We give the constants because
+the deficit here can be a fixed fraction of the side. In the
+original matrix or after deleting one row and column, let $a$ be
+the current side and $Z$ the permanent. For $a\ge2$, the minors
+$Z_{ij}$ with fixed deleted row satisfy
+\[
+ Z_{ij}\ge c Z_{ik},\qquad c=1-\frac{q}{a-1-2q}.
+\]
+Indeed, redirect the row using column $j$ to the missing column
+$k$ in a matching counted by $Z_{ik}$. The expected fractional
+loss is at most $q/(a-1-2q)$ by the edge marginal bound in that
+proof. One can first replace zero entries by positive entries
+and then take a limit. Row expansion gives
+\[
+ \frac{c}{a}\le\frac{Z_{ij}}Z\le \frac{1}{c(a-q)} .
+\]
+Here $c\ge 29/30$ since $a\ge2$ and $s\le a+1$.
+For $a=s$ this gives the stated first-order estimate and bounds.
+For $a=s-1$ the upper bound is at most $3/s$, also valid if
+$a=1$ by direct calculation. Applying the two comparisons in
+succession proves the remaining claim.
+\end{proof}
+
+\begin{lemma}\label{lem:fast-gap}
+Under the hypotheses of Lemma~\ref{lem:fast-minors}, a common
+hole weight $r$ is good, as is $r$ rounded down to the nearest
+power of $65/64$. For any good weights, the class bound of
+Lemma~\ref{lem:transport} and the inverse gap bound both hold with
+\[
+ B'_{s,r}=20000s^3(2+\log s)/r
+\]
+in place of $B_s$. When some activities vanish, restrict the
+chain to positive-weight states and reject proposals of zero weight.
+\end{lemma}
+
+\begin{proof}
+The weight assertion follows from the one-pair bounds. The paths
+used in Lemma~\ref{lem:transport} still connect the positive states,
+since they only use edges of the two input matchings.
+We refine the estimate of the total weight of comparisons using
+a fixed directed move. As in that proof, fix the initial class $A$,
+sum $\lambda(I)\lambda(F)/(Z_A P)$ over inputs and selected
+components using the move, and denote the sum by $S$.
+
+For an addition or deletion, with perfect endpoint $M_+$ and
+near-perfect endpoint $M_-$, the preceding encoding gives
+$S\le2\lambda(M_+)/P$. This is at most $6\pi(M_+)$.
+It is also at most $2\lambda(M_-)/P$ since the added activity
+is at most one.
+
+For a slide take either endpoint $M$, with holes $a,c$, and use
+the notation of Lemma~\ref{lem:transport}. After interchanging
+shores if necessary the move uses $ab$ at the other endpoint.
+The removed edges and the remaining matching recover the union
+multiset, and each record has at most two inputs. The three possible
+sets of remaining holes therefore give
+\[
+ S\le \frac{2\lambda(M)\lambda_{ab}}{P Z_A}
+ \begin{cases}
+ \sum_x\lambda_{xc}N_{xb},& A=\mathcal P,\\
+ N_{yb},& A=\mathcal N_{yz},\ c=z,\\
+ \sum_{x\ne y}\lambda_{xc}N_{yx;bz},&
+                A=\mathcal N_{yz},\ c\ne z .
+ \end{cases}
+\]
+In the last case $b\ne z$ because the vertex selected for a slide
+has lost both incident edges in the encoding. The column sum
+is at most $r$. Thus the three entries are at most $2P$, $2P/r$
+and $4P/r$ respectively. Since $Z_A=P$ in the first case and
+$Z_A\ge P/(2r)$ in the others, $S\le16\lambda(M)/P$.
+
+At any near-perfect endpoint this last bound is at most
+$32\lambda(M)/(rN_{ac})\le192s^2\pi(M)/r$. The bound for the
+perfect endpoint also fits this estimate in terms of $\pi(M)$.
+Consequently $S\le768s^3 Q_t/r$ for the directed move $t$.
+The squared-flow sum and centering in Lemma~\ref{lem:transport}
+now give the class bound with constant
+$12\cdot2\cdot768s^3(2+\log s)/r\le B'_{s,r}$.
+Average over classes for the gap.
+\end{proof}

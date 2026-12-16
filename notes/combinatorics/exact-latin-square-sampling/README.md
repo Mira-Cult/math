@@ -8,7 +8,9 @@ A Latin square of order $`n`$ is an $`n\times n`$ array on $`n`$ symbols, with e
 
 **Theorem.** For every positive integer $`n`$, an algorithm using independent fair bits terminates almost surely and returns each labeled Latin square of order $`n`$ with equal probability. Its expected total work is **$`\widetilde O(n^5)`$ bit operations** on a fixed number of sequential tapes, including preparation, failed trials and restarts. The tilde hides fixed powers of $`\log(2n)`$.
 
-[Current paper on HexagonMath](https://hexagonmath.org/abs/2612.02237) (public availability pending). The earlier PDF and code below document the previous result; they are not an implementation or a proof of the new runtime.
+[Counting and exact uniform generation of labeled Latin squares (PDF)](current-paper/paper.pdf) · [Editable LaTeX](current-paper/paper.tex) · [HexagonMath](https://hexagonmath.org/abs/2612.02237)
+
+Theorem 1.2 also gives an asymptotic formula for the number of labeled Latin squares, with relative error tending to zero. To build the paper, run `latexmk -pdf paper.tex` in the [source directory](current-paper). The earlier reference code below does not implement the new runtime bound.
 
 ### Why the algorithm works
 

@@ -1,0 +1,80 @@
+\begin{lemma}\label{lem:aux}
+The polygon, pair, cubic and composition calculations, including the
+sampling of their raw decorations, take $\widetilde O(n^5)$ expected
+bit work in total. This excludes calls to the matching sampler.
+\end{lemma}
+\begin{proof}
+For integer weights draw a uniform integer below their sum by
+rejection of excess binary strings and locate it by cumulative sums.
+The mean number of attempts is below two. We always use fresh bits.
+
+\paragraph{The cubic head.}
+In Lemma~\ref{lem:v2-cubic-moment} each attempt computes a fixed
+number of factorials, their products and one rational acceptance
+probability on $O(n\log n)$-bit integers. Even ordinary arithmetic
+takes $\widetilde O(n^3)$ bit operations. The expected number of
+attempts is $O(\ell)$. Uniform multiset assignments and bijections
+take $\widetilde O(n^2)$ time by successive draws without replacement,
+including the scans to locate the selected labels.
+
+\paragraph{The other decorations.}
+For \eqref{eq:v2-Zb} convolve the coefficients $n!(n-v)!/v!$
+through $b$ layers, retaining sums through $n$ and undoing the
+known scaling at the end. Each layer uses $O(n^2)$ products and
+additions on $O(bn\log n)$-bit integers. For each output index
+one can scan two lists in opposite orders, using the same tables
+to sample the summands backwards. Schoolbook arithmetic costs
+$\widetilde O(n^4\sum_{b\le D}b^3)=O(n^5)$ since $D\le n^{1/200}$.
+For the pair head let $c_{a,j}$ count derangements of $a$ points
+with $j$ cycles. From $c_{0,0}=1$ and zero elsewhere for $a=0,1$,
+use
+\[
+ c_{a,j}=(a-1)(c_{a-1,j}+c_{a-2,j-1})\qquad(a\ge2)
+\]
+with absent indices zero. The last point is inserted after a chosen
+point of a longer cycle or forms a two-cycle with a chosen partner.
+Weight the final counts by $\max(n,2^j)$ and sample backwards by
+these same choices. For a fixed polygon word there are $O(n)$
+possible mark counts. Their terms in $Z_W$ are integers, as is
+also clear by counting the unordered decorations. They use only
+a bounded number of factorials per term. Testing the $n$ possible
+roots by following the word and packing greedily costs at most
+$\widetilde O(n^3)$, even with full board scans. These smaller
+tables, random permutations and collision tests fit the bound.
+\end{proof}
+
+For completeness, masks and initial legal matchings for $O(n)$
+boards can also be prepared in $\widetilde O(n^5)$ work. On each
+board use at most $n$ augmentations, finding each alternating path
+by at most $2n$ breadth-first rounds. Sort edge records by endpoint
+and merge with vertex labels to propagate reachability and store
+predecessors. Even rescanning for each step of path recovery costs
+$\widetilde O(n^3)$ per augmentation. An unsuccessful search certifies
+infeasibility by the alternating path decomposition. Reuse the
+witness for repeated calls on the same board.
+
+The explicit rational factors of a history have total numerator and
+denominator length $\widetilde O(n^2)$ before multiplication.
+Indeed there are $O(n)$ factorials and permutation factors, the
+composition tables contribute $O(n\log n\sum_{b\le D} b)$ bits,
+and the lookahead powers contribute
+$O(n\log n\sum_{b\le D} b^2)$ bits. The powers of two from cycle
+counts and marks also fit this bound. A balanced fill coin at block
+size $b$ requires at most $b$ powers with exponents at most $n$.
+By merging the matching in each shore order with sorted free sets
+for each future box, then using repeated
+squaring with schoolbook products on $O(bn\log n)$ bits, its bias
+can be formed in $\widetilde O(b^3 n^2)$ work from the stored free sets.
+
+Finally, compute a dyadic upper approximation to $X_n$ in
+\eqref{eq:scale}. Replace $\pi$ in that formula by the upper
+partial sum of $4\sum_{j\ge0}(-1)^j/(2j+1)$ ending at $j=2n$,
+and $e$ by $(1+1/n)^n$. Both relative errors are $O(1/n)$,
+so the result lies between $X_n$ and an absolute multiple of $X_n$.
+Compute its square as a rational by binary powering, and round its
+positive square root up to a power of two by comparing numerator and
+shifted denominator. All intermediate integers have
+$\widetilde O(n^2)$ bits, using a product of odd denominators for
+the partial sum. Even schoolbook arithmetic takes
+$\widetilde O(n^4)$ work. Denote the resulting upper approximation by
+$\widehat X_n$.

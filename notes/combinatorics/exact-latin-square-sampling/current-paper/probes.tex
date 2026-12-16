@@ -1,0 +1,113 @@
+\subsection{Matching draws and independent scalar coins}
+
+\begin{lemma}\label{lem:probes}
+Let a feasible board of side $s\le n$ and a legal perfect matching
+$x_0$ be given. With $g$ as in the chosen schedule, each of the
+following tasks takes $\widetilde O(n^6/g)$ expected bit work.
+\begin{enumerate}[label=(\roman*)]
+\item Draw a uniform legal perfect matching, or a perfect matching
+at the final level $L$ with probability proportional to the product
+of its edge activities. For this latter draw restrict to legal
+matchings in the general version, and allow all perfect matchings
+in the fast version.
+\item For a uniform legal perfect matching $M$, let
+$p=\E h(M)\ge1/n$, where $h(M)\in[0,1]$ is rational with numerator
+and denominator of $\widetilde O(n^2)$ bits, computable in
+$\widetilde O(n^4)$ bit work. Draw $K=O(n)$ independent
+Bernoulli variables of parameter $p/2$.
+\item On a cubic board of side $n$ use the general version to draw
+a legal perfect matching $M$ with probability proportional to
+$\min(1,2^{K(M)}/n)$, where $K(M)$ counts cycles of its complement
+in the board.
+\end{enumerate}
+In the final draw of (i), the probability of $x_0$ in the general
+version is $1-O(n^{-9})$ and the probability of legality in the
+fast version is $1-O(n^{-8})$.
+\end{lemma}
+
+\begin{proof}
+For the general version there are at most $\binom{s}{j}j!\le n^j$
+matchings differing from $x_0$ in $j$ edges. Their total weight at
+level $L$ for $j\ge1$ is at most
+$\sum_{j\ge1}(n\rho^L)^j=O(n^{-9})$, while $x_0$ has weight one.
+For the fast version, by Lemma~\ref{lem:fast-minors} each forbidden
+cell $ab$ occurs in the final perfect draw with probability
+$\rho^L N_{ab}/P\le 4n^{-10}/(3g)$. Sum over at most $n^2$ cells.
+Conditional on legality this draw is uniform. Either final event
+can be tested directly, even if its probability is one.
+For $s\le1$ the matching is unique and the scalar coins can be drawn
+directly. Assume $s\ge2$.
+
+Apply Lemma~\ref{lem:correct} once to the whole requested output.
+For the fast version training and validation are trivial.
+For uniform legal matchings, including those needed in (ii) and
+(iii), use principal level zero in the general version and level
+$L$ in the fast version. In either schedule a good vector gives
+stationary probability at least $1/3$ to perfect states. In the
+general version at every principal level the legal perfect weight
+before the class multiplier is at least one, and the total forbidden
+contribution to the perfect sum is at most $s!\lambda_*\le1$.
+Thus at the chosen levels a stationary state is a legal perfect
+matching with probability at least $1/6$.
+
+For the approximate sampler fix the schedule and run independent
+attempts, each starting at $x_0$ and taking $T$ steps as in
+\eqref{eq:long-run}. Retain a legal perfect endpoint, admitting
+also forbidden edges for the final draw in the fast version.
+In (iii) additionally require acceptance with probability
+$\min(1,2^{K(M)}/n)$. Take the first $K$ retained endpoints in order,
+with $K=1$ in (i) and (iii). In (ii) flip an independent coin of
+bias $h(M)/2$ at each retained endpoint. Cap the number of attempts at
+\[
+ R=\begin{cases}
+ \lceil 10000(u+K)\rceil &\text{in (i) and (ii)},\\
+ \lceil 10000nu\rceil &\text{in (iii)}.
+ \end{cases}
+\]
+On exhaustion return $x_0$ or, in (ii), the all-zero word.
+
+For independent stationary draws on a good schedule, retention
+has probability at least $1/6$ in (i) and (ii), and at least
+$1/(6n)$ in (iii). The binomial lower tail gives exhaustion
+probability at most $\delta^{20}$. Conditional on the retention
+indicators the retained matchings are independent with the desired
+law. Now each unrounded endpoint is within $\delta^{20}$ of
+stationarity by \eqref{eq:long-run}. Round transitions as in
+Lemma~\ref{lem:tapes} and auxiliary coins down to multiples of
+$2^{-b}$ with $b=64u$. Coupling over at most $R$ attempts bounds
+the total error by $(R+1)\delta^{20}$ plus a polynomial times
+$2^{-b}$, hence by $\delta^6$. In (iii) the actual retention
+probability on a good schedule is still at least $1/(7n)$, so
+only $O(n)$ attempts are needed in expectation. Each attempt takes
+$\widetilde O(n^5/g)$ expected bit work by Lemma~\ref{lem:tapes},
+including any cycle count, scalar evaluation and integer division
+to round its bias. The cap ensures polynomial expected work even
+on a bad schedule.
+
+The schedule does not affect the target. In (i) the least atom is at
+least $(\rho^L)^s/s!$. This is $\exp(-O(n\log n))$ since $\rho^L$ is within
+a constant factor of $n^{-10}$. In (ii) each word has probability
+at least $(2n)^{-K}$. Halving the bias ensures this even for $p=1$.
+In (iii) each legal matching has probability at least $1/(n\,n!)$.
+All three bounds exceed $\delta^2$ for large $n$.
+
+To tabulate the target enumerate the relevant perfect matchings
+and sum their weights or the exact rational values of $h$. Even a
+product of all individual denominators has $\exp(O(n\ell))$ bits.
+For the approximate law propagate the rounded chain for $T$ steps
+on at most $(1+s^2)s!$ states to obtain one endpoint law. Compute
+its retention probability, including the rounded acceptance in
+(iii), and the binomial probability of fewer than $K$ retentions.
+On the complementary event use the conditional retained law in
+(i) and (iii), or the product of $K$ Bernoulli laws with the
+conditional mean of the rounded bias in (ii). If retention has
+probability zero, use only the fallback. These tables take
+$\exp(O(n\ell))$ bit work, since transition probabilities have
+common dyadic denominators of polynomial bit length and there are
+only $2^K$ words in (ii). This verifies the remaining hypotheses
+of Lemma~\ref{lem:correct}.
+\end{proof}
+
+In (iii) independently orienting each complementary cycle with a
+fair bit now gives exactly \eqref{eq:v2-cap-cubic}. The repeated
+matching attempts share one training step and one correction.

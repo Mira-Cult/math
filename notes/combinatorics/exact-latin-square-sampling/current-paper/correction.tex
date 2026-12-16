@@ -1,0 +1,112 @@
+\subsection{Exact correction at a fixed schedule}
+
+The rare correction of \cite[Sec.~6]{GLMP} uses the law of an
+approximate sampler. Here the number of possible weight schedules
+would make a direct tabulation too costly. We fix the schedule produced
+by training and correct the output \emph{before} averaging over
+schedules. Even at a fixed schedule, a direct recursion for the probability
+that all tests pass would track many counts. We will
+only compute the probability of a single test.
+
+\begin{lemma}[Correction after validation]\label{lem:correct}
+For each trained schedule $w$, let $D_w$ be a target probability
+law on a finite alphabet, with $D_w(x)\ge\delta^2$ at every letter $x$.
+Let $Q_w$ be a fast output law on the same alphabet, using randomness
+independent of validation given $w$. Suppose
+\[
+ \|Q_w-D_w\|_{\rm TV}\le\delta^6
+ \qquad\text{whenever $w$ is good}.
+\]
+Assume the two tables of rational probabilities can be computed in
+$\exp(O(n\ell^c))$ bit operations for some fixed $c<3$.
+Suppose the fast draw takes $\widetilde O(n^6/g)$ expected bit work
+on good schedules and at most polynomial expected work on all schedules.
+
+There is a procedure using $\widetilde O(n^6/g)$ expected bit work
+which returns a draw from $D_w$ conditional on the schedule of the
+successful trial. The distribution of that schedule depends only
+on training and validation, independently of which pair of laws
+$D_w,Q_w$ is used. In particular the procedure gives the exact target
+law when $D_w$ is independent of $w$.
+\end{lemma}
+
+\begin{proof}
+Train afresh in each trial, restarting if training aborts. Fix a
+resulting schedule $w$ and write $\alpha$ for its validation pass
+probability. With probability $1-\delta$ validate and, on success,
+draw from $Q_w$. On failure restart. The contribution to the output
+law of this trial, given $w$, is $(1-\delta)\alpha Q_w$.
+
+With the remaining probability $\delta$, determine whether $w$ is
+good by enumerating the perfect and near-perfect matchings at each
+phase and comparing the exact ideal weights with the supplied ones.
+The activity and grid parameters are rational with polynomial bit
+length. Clearing by a common product of edge denominators gives
+polynomial bit length also for the partition sums. Each phase has
+at most $(1+s^2)s!$ matching states.
+
+If $w$ is good, run validation. On failure draw from $D_w$.
+On success draw from
+\[
+ \frac{D_w-(1-\delta)Q_w}{\delta}.
+\]
+The numerator has total mass $\delta$ and each entry is at least
+$\delta^3-\delta^6$. Adding both branches gives the output mass
+$[\delta+(1-\delta)\alpha]D_w$.
+
+If $w$ is bad, take the first bad vector and one of its offending
+hole pairs in a fixed order. Let $E$ be the event that the
+corresponding test at the preceding good vector passes. Full validation
+implies $E$, and the validation estimate gives
+$\alpha\le\beta:=\Pr(E\mid w)\le\delta^{12}$.
+Compute $\beta$ exactly. Draw $x$ from $D_w$. If $\beta=0$, return
+$x$. Otherwise simulate validation conditional on $E$. If that
+validation passes, discard $x$ and restart with probability
+\[
+ \frac{(1-\delta)\beta Q_w(x)}{\delta D_w(x)}
+ \le \delta^9 .
+\]
+Return $x$ in all other cases. Since the simulated validation passes
+with probability $\alpha/\beta$, the discarded mass at $x$, including
+the probability of the rare branch, is precisely
+$(1-\delta)\alpha Q_w(x)$. The combined output mass is now $\delta D_w$.
+
+To implement the conditional simulation, use the actual rounded
+validator, including its $b=64u$ precision. In the witness phase keep
+the matching, time and just two counters, for perfect states and
+the selected near-perfect class. Mark the terminal states satisfying
+the test. From each augmented state compute the probability of reaching
+a marked terminal state by backward recursion. The initial value is
+$\beta$. To sample the path given $E$, weight each possible next step
+by its transition probability times the continuation value and
+normalize. Positive continuation values suffice along the sampled path.
+The full trajectory recovers all the other class counts in this phase.
+Simulate the remaining phases independently with their supplied
+weights, and apply the complete validation rule. For this argument
+all phases may be generated even if an earlier test fails.
+
+The two counters have polynomial range. Padding each step to its
+fixed bit budget gives a common dyadic denominator of polynomial
+bit length at each time. Thus the recursion and path generation take
+$\exp(O(n\ell))$ expected bit work even with sequential table scans.
+For rational probabilities use common denominators and draw a uniform
+integer by rejection of excess bit strings, in fewer than two attempts
+on average. Even multiplying all denominators of the two output tables
+and using schoolbook arithmetic costs at most a fixed power of their
+total bit length. The rare branch therefore contributes $o(1)$
+expected work per trial since $u=n\ell^3$.
+
+In either case the success probability given $w$ is independent of
+the two output laws. A strong schedule is produced with probability
+at least $1-\delta^{12}$ and passes with probability at least
+$1-\delta^{12}$. Thus the trial succeeds with probability bounded
+below by a positive constant, and the polynomial cost on bad schedules
+is negligible. Independent restarts give almost sure termination
+and the claimed expected work.
+\end{proof}
+
+In particular, suppose a positive statistic of the output has the
+same mean for every schedule, including bad ones. If the procedure
+is also applied with targets tilted by that statistic divided by its
+mean, the resulting mixture is exactly the size bias of the original
+mixture. Both calls use the same distribution of successful schedules.

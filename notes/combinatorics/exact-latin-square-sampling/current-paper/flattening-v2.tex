@@ -1,0 +1,139 @@
+\section{Exact flattening at several scales}\label{gate:multi-v2}
+
+We work first on an arbitrary finite set of $N$ targets. A trial proposes a
+target $s$ and decoration $w$, or returns null. Let $Q(s,w)$ be its
+forward atom, and $R_s(w)$ the atom in a normalized reverse experiment
+at $s$. Both include exactly the stated random labels, marks, and
+sampling choices of the construction; internal runtimes are not part
+of the decoration. We discard forward atoms outside reverse support
+and require $R_s(w)>0\Rightarrow Q(s,w)>0$. Write
+\[
+ T(s,w)=\frac{R_s(w)}{Q(s,w)},\qquad z(s,w)=\frac{H}{T(s,w)} .
+\]
+The deterministic positive rational $H$ is common to all targets.
+For Latin squares the previous estimates allow a rational $H=\Theta(X_n)$ satisfying
+\begin{equation}\label{gate:hyp-v2}
+ \mathbb E_{R_s}\log z\ge0\quad(\text{every }s),\qquad H/N=O(1).
+\end{equation}
+The mean bound will guarantee a final correction of bounded size. The ratio $H/N$ controls the expected number of restarts. The procedure needs neither the mean nor $N$ as input, and it also works with a larger $H/N$. Fix a known integer $M\ge2$
+with $\log z\le M$ on every reverse history; no corresponding
+pointwise lower bound on $\log z$ is needed. For our proposal a
+polynomial $M$ suffices. For example, conditional on the public word
+and order (whose probabilities cancel), the reverse experiment takes
+$O(n)$ matching or coloring marks, each with atom at least
+$1/[(n!)^{O(1)} 2^{O(n)}]$, and $O(n)$ independent binary packing
+choices. A capped cubic coloring atom satisfies this same crude
+bound. Eligible forward probabilities are at most one, and
+$\log H=O(n^2\log n)$. We can use $M=n^4$ for all sufficiently large
+$n$, with no unknown coefficient needed in this choice.
+
+\begin{lemma}[Multiscale exact flattening]\label{gate:multiscale-v2}
+Suppose a forward trial followed by its soft coin of bias $T/(T+a)$,
+and a fresh reverse trial at a prescribed $s$ followed by its soft
+coin of bias $a/(a+T)$, each cost at most $W$ in expectation,
+uniformly for $a=H/2^j$, $0\le j\le\lceil\log_2M\rceil$.
+Assume the mean-log inequality in \eqref{gate:hyp-v2}. There is an
+exactly uniform sampler of expected total cost
+\[
+ O\!\left((W+\log^2(2M))(1+H/N)\log^2(2M)\right)
+\]
+apart from preparing the common inputs. In particular a polynomial
+bound on $M$ does not cost a power of $n$.
+\end{lemma}
+
+\begin{proof}
+Put $J=\lceil\log_2M\rceil$, $m_j=2^j$, $m=m_J$, $u=1/64$, and
+\[
+ f_j(s)=\mathbb E_{R_s}\frac{z}{1+z/m_j},\qquad
+ g_j(s)=f_j(s)/m_j,\qquad r_j(s)=\frac{u}{u+f_j(s)} .
+\]
+On scale $H/m_j$ the soft forward proposal gives exactly $f_j(s)/H$
+mass at $s$; this is the atom identity
+$Q T/(T+a)=R_s/(T+a)$. One fresh soft reverse experiment is a
+$g_j(s)$-coin. Define $q_s=\mathbb E_{R_s}(1/T)$ only for the proof.
+Then $\sum_s q_s\le1$, $\mathbb E_{R_s}z=Hq_s$, and
+$0<f_j(s)\le\min(m_j,Hq_s)$. Jensen also gives $Hq_s\ge1$.
+
+The first test alone leaves a bias, since $f_j(s)$ can depend on $s$.
+We will use the $r_i$ tests to make the mass at each level a difference
+of successive products. The last level must supply the remaining product,
+so we first show that $f_J(s)$ is bounded away from zero.
+
+For $v\ge2$ and $t\le v$ we have
+\[
+ \frac{e^t}{1+e^t/v}\ge \frac{1+t}{3}.
+\]
+When $t\le\log v$ use $e^t/2$ and $e^t\ge1+t$ (a negative right
+side is automatic); otherwise use $v/2\ge(1+t)/3$. Thus
+$f_J(s)\ge1/3$ for every $s$.
+
+Choose $j$ uniformly in $\{0,\ldots,J\}$ and run its soft forward
+proposal. Upon receiving an $s$, require fresh independent $r_i(s)$
+tests to pass for $i=0,\ldots,j-1$, stopping at the first failure.
+For $j<J$ require one more $r_j$ test. For $j=J$ instead require a
+test of bias $u/f_J(s)$. Output $s$ iff all required tests passed.
+
+To implement each $r_i$, repeatedly pick a fair side, try its
+$u/m_i$ or $g_i$ coin, and pass exactly when the $u/m_i$ side wins first. This
+costs $O(m_i)$ coin calls uniformly. The last test requires the
+odds $u/f_J$ of this same race at level $J$. We implement it by
+a nearest-neighbor walk, using the multiplier change of Huber
+\cite[Section~2, Lemma~2, kernel $K_{2,\alpha}$]{Huber}.
+
+Write $r=u/f_J\le3/64$. Start at height $i=1$ with multiplier
+$C=1$ in stage $d=0$. Put $b_d=32\cdot 2^d$ and $a_d=1+2^{-d-2}$.
+Below $b_d$, race the coins $Cu/m$ and $g_J$ as above. Move down
+one on a win by the first and up one otherwise. At zero return
+success. At $b_d$ continue with probability $a_d^{-b_d}$ and
+otherwise return failure. On continuation keep the height,
+multiply $C$ by $a_d$ and advance one stage.
+
+Throughout, $C\le\exp(\sum_{d\ge0}2^{-d-2})<2$.
+The probability of moving down is $Cr/(1+Cr)$, so
+$(Cr)^i$ is a martingale during the walk. Its expectation is
+preserved also at the barrier, taking value zero on failure.
+Each stage has uniformly positive upward drift and takes $O(b_d)$
+steps in expectation, by stopping first at a bounded time and
+using the height bound $b_d$. The continuation probability is at
+most $e^{-6}$. Thus termination is almost sure, and bounded
+convergence gives success probability $r$.
+
+The parameters have $O((d+1)^2)$ bits. Implement continuation by
+at most $b_d$ independent $1/a_d$-coins. Each step costs $O(m)$
+race attempts in expectation. Summing against the probability
+$e^{-6d}$ bounding entry to stage $d$ absorbs both $b_d$ and any
+fixed polynomial in $d+1$. Including rational arithmetic on the
+scale and multiplier, the expected cost of the final test when
+invoked is $O(m(W+\log^2(2M)))$.
+
+Conditional on choosing level $j<J$, the output mass at $s$ is
+\[
+ (f_j/H)\prod_{i\le j}r_i
+     =(u/H)(1-r_j)\prod_{i<j}r_i.
+\]
+At level $J$ it is $(u/H)\prod_{i<J}r_i$. Summing telescopes:
+each target receives $u/[H(J+1)]$, exactly.
+
+It remains to charge expensive tests, not simply multiply by their
+worst-case cost. Let $B=\{s:Hq_s>m^4\}$, a proof-only set of at most
+$H/m^4$ targets. At any level the first-gate mass of $B$ is at most
+$(m/H)|B|\le m^{-3}$. Even running every test thereafter costs
+$O(m(W+\log^2(2M)))$ on these targets. On all other $s$ put
+$K=\log(8m^4)$. Since $(t-K)_+\le e^{t-K}$,
+\[
+ \mathbb E_{R_s}\min(\log z,K)\ge -e^{-K}Hq_s\ge-1/8 .
+\]
+Monotonicity and the scalar inequality applied at
+$\min(\log z,K)$ give $f_i(s)\ge7/24>1/4$ when $m_i\ge\max(2,K)$.
+Then $r_i\le1/17$. Up to the first such $i_0$ the sum of the
+worst-case test costs is $O((W+\log^2(2M))\log(2m))$.
+Thereafter reaching $i$ costs a probability factor at most
+$17^{-(i-i_0)}$; its conditional work grows only as $2^i$.
+This bound includes the final inversion. If there is no $i_0$ then
+$m<K$ and the same cost bound holds. The first-gate masses form a
+subprobability, so these conditional estimates prove the same bound
+per complete trial. Independent restarts have a.s. finite stopping
+time; the mean number is $H(J+1)/(uN)$. Renewal gives the stated
+total expectation even when cost correlates with the success of an
+individual trial.
+\end{proof}

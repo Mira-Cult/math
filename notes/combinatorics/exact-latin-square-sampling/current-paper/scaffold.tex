@@ -1,0 +1,92 @@
+\section{A sparse support for the general schedule}\label{sec:scaffold}
+
+Throughout this section take $n$ sufficiently large. Suppose the real board $A$ has side $n$ and degree
+$d\le\ell^3$. Relabel the columns so that $x_0$ is the identity.
+We can first enlarge the support to a regular expander of
+polylogarithmic degree, allowing a multiplicity two on the overlaps.
+This step avoids having to propose slides to arbitrary vertices.
+
+Take $k=8\ell^3$ independent uniform cyclic shifts of the $n$
+labels. Reject and repeat if any offsets coincide, or if their sum
+$H$ as permutation matrices fails
+\[
+ \tr\bigl((B^{\mathsf T}B)^\ell\bigr)\le 16^{-\ell},
+ \qquad B=H/k-J .
+\]
+The chance of a coincidence is at most $k^2/(2n)$. Each summand
+after subtracting $J$ has mean zero, norm at most one and both
+variance matrices bounded by the identity. Thus rectangular matrix
+Bernstein \cite[Theorem~1.6]{Tropp} gives
+$\Pr(\|B\|_{\rm op}>1/8)\le 2n\exp(-\Omega(k))$.
+Norm at most $1/8$ suffices to pass, and passing implies norm at
+most $1/4$. Exact matrix products by sorting and summing terms
+with common output indices take $\widetilde O(n^3)$ bit work,
+since common denominators keep the entries within $O(\ell\log n)$
+bits. The expected cost of constructing $H$ is therefore
+$\widetilde O(n^3)$. Fix this auxiliary board for the whole call.
+
+Use initial activity matrix $A+H$ with row and column sums $r=d+k$.
+Its normalization differs from $J$ in norm by at most
+$(d+k/4)/r\le1/2$. The first case of Lemma~\ref{lem:fast-minors}
+applies with the same asymptotic estimates. Indeed the proof there
+only changes in replacing $1/r$ by $2/r$ in the maximum entry
+bound on positive powers, and allowing the distinguished activity
+to be at most two. Hence we start with good common weight $r$
+rounded down to the grid. At all levels restrict the states to
+matchings supported on $A+H$.
+
+First reduce all double activities from two to one in steps of
+factor $\rho$, clipping at one. This takes $O(n)$ levels, and each
+class retains at least $\rho^n\ge3/4$ of its weight at a step.
+Then cool the edges of $H$ outside $A$ from one to $\lambda_*$
+as before. To check the band lengths for this cooling, note that
+$(H/k)^m$ has strictly positive entries for $m=2\ell$, since
+its difference from $J$ in norm is at most $4^{-m}$. Thus in the
+directed graph of $H$ there is a simple path of length at most
+$m$ from $b$ to $a$ for every pair $a,b$. Use the edges of this
+path together with the identity off its vertices to leave holes
+$a,b$, taking the trivial path for $a=b$. Every class sum is at
+least $t^m$ at forbidden activity $t$, including during the principal
+schedule with $t=\lambda_*$.
+
+In band $i>0$ use
+\[
+ k_i=\min\bigl(n,m+\lceil(h+10)/i\rceil\bigr),\qquad k_0=n,
+\]
+where $h=\lceil\log_2(1/\lambda_*)\rceil$. If $k_i<n$ the total
+weight of matchings with more than $k_i$ forbidden edges in a
+class is at most $n!t^{k_i+1}\le2^{-10}t^m$. Hence the same step
+factor $1-1/(8k_i)$ works. There are still
+$O(mh+h\log(h+1)+n)=\widetilde O(n)$ levels. At every level each
+class sum lies between $\lambda_*^m$ and $2^n n!$, so allowing grid
+exponents of absolute value up to $10^5 n\ell^2$ suffices.
+The principal schedule and its targets are unchanged, since all
+real edges remain available and the perfect contribution of matchings
+containing a forbidden edge is still at most $n!\lambda_*$.
+
+\paragraph{Proposals on the sparse support.}
+From a perfect state propose each single deletion with probability
+$1/(2n)$. From a near-perfect state propose joining the holes with
+probability $1/4$ if supported, and propose each supported slide with
+probability $1/(8r)$. Unused probability gives a hold. There are at
+most $2r$ slides, so the kernel is lazy. Use Metropolis--Hastings
+acceptance, with each directed flow equal to the minimum of the
+two pre-acceptance flows. In particular the proposals of a joining
+move and its reverse need not be equal.
+
+The class bound of Lemma~\ref{lem:transport} now holds with
+\[
+ B_{\rm sp}=5000n^2r(2+\log n).
+\]
+The same paths are supported, since they only use edges of the
+inputs. For a slide the total weight of comparisons using it is
+at most $24n^2$ times the smaller stationary mass of its endpoints,
+hence at most $192n^2r$ times its directed flow. For a joining
+move or deletion the bounds before the final comparison with
+stationary mass in Lemma~\ref{lem:transport} give at most
+$6\pi(M_+)$ and $12n^2\pi(M_-)$, with $M_+$ the perfect and $M_-$
+the near-perfect endpoint. Both imply the required bound after
+taking the minimum of the two pre-acceptance flows. The same
+squared-flow and centering calculations now give the displayed
+constant. Thus $T=\lceil n^3r\ell^5\rceil$ and
+$G=\lceil n^2r\ell^2\rceil$ suffice in place of the previous clocks.

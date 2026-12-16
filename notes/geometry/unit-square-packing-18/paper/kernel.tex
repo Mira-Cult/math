@@ -1,0 +1,106 @@
+\section{Propagating the geometry of a mask}\label{sec:kernel}
+
+Fix the set of occupied marks, called a \emph{mask}. Even with only $32$ angle intervals per square, enumerating joint choices across eighteen squares would produce $32^{18}$ tuples for a single mask. To avoid joint enumeration, we maintain one polygon per square per interval. Geometric constraints pass between squares in two ways. We can certify a region that a neighbour must occupy, or we can exclude a proposed centre by proving that \emph{every} remaining pose of the neighbour would meet the square placed there. The second test remains effective even when the common occupied region of the neighbour is tiny.
+
+In this section we use the parameter $t$ as argument, writing $u(t)=(1-t^2,2t)/(1+t^2)$ with $t=\tan(\theta/2)$, and let $Q(t)$ denote the closed unit square centred at the origin with axes $u(t)$ and $Ju(t)$. For a compact set $P$ in the plane, write $h_P(n)=\max_{p\in P}n\cdot p$ and $m_P(n)=-h_P(-n)$. With grid denominator $B$ and closed intervals $I_k=[k/B,(k+1)/B]$, each branch stores three families of convex polygons.
+\begin{itemize}
+\item An outer polygon $C_{ik}$ enclosing all possible centres of square $i$ assigned to retained interval $k$ with $t\in I_k$.
+\item A centrally symmetric polygon $E_k\subset\operatorname{int}Q(t)$ valid for every $t\in I_k$.
+\item A polygon $K_i$ contained in the interior of square $i$ in every packing of the branch, across all of its live intervals.
+\end{itemize}
+An empty centre polygon $C_{ik}$ eliminates interval $k$ for square $i$. Shared endpoints between adjacent intervals may appear on both sides. All enclosures developed below govern continuous poses.
+
+\subsection{Starting the propagation}
+
+On the coarse grids $B=32,64,128$, associate to each interval $I_k$ the orthonormal frame at its parameter midpoint. Let $\delta$ denote the angular displacement from this midpoint frame as $t$ varies over $I_k$, and set
+\[
+\rho=\max_{\mathrm{endpoints}}(\cos\delta+|\sin\delta|).
+\]
+Because $|\delta|\leq\pi/4$ throughout $I_k$, this maximum over the endpoints bounds $\cos\delta+|\sin\delta|$ across the entire interval. Every point $z\in K_i$ lies in $p+Q(t)$ and therefore satisfies $a\cdot(p-z)\leq h_{Q(t)}(a)\leq\rho/2$ for every signed midpoint axis $a$. Minimising over $z\in K_i$ yields the necessary inequality
+\begin{equation}\label{eq:pack-own}
+a\cdot p\leq m_{K_i}(a)+\rho/2
+\end{equation}
+for the centre $p$.
+
+To initialise $K_i$, take the diamond of radius $\varepsilon/4$ in the coordinate $\ell^1$ norm centred at the assigned mark, where $\varepsilon$ is the rack erosion. Indeed, for a point $z$ of this diamond about mark $m$, $\|z-m\|_\theta\le\|z-m\|_1\le\varepsilon/4$. By concavity of $(\cos\theta+\sin\theta)/2$, the wall inset in both coordinates is at least the minimum of $(\cos\theta+\sin\theta)/2$ over the two endpoints of $I_k$. For $r=(1-10^{-7})/2$, define the core $E_k$ as the convex hull of the midpoint-frame square of half-side $r/\rho$ and the four points $ra$ as $a$ ranges over the four signed midpoint axes. Every vertex of this hull projects to at most $r$ onto every actual signed axis of $Q(t)$ for $t\in I_k$, which proves the strict inclusion $E_k\subset\operatorname{int}Q(t)$. The stored core and initial diamond retain only lattice points verified to lie inside these sets.
+
+A further initial cut enforces the choice of a nearest mark. Let $m$ be the assigned mark for square $i$ and let $z$ be a competitor mark. Fix one signed axis $a$ of the moving square. The simultaneous strict inequalities
+\[
+(b-a)\cdot p < b\cdot z - a\cdot m
+\qquad (b\in\{u,Ju,-u,-Ju\})
+\]
+place $z$ strictly closer to $p$ than $m$ in the square's own maximum norm. For fixed $p$, each comparison is homogeneous linear in $u$. Every intermediate direction in $I_k$ is a nonnegative linear combination of the two endpoint directions, so checking both endpoints suffices for the whole interval. For $b=a$ the inequality is independent of $p$ and is checked first. When it holds at both endpoints, the remaining three choices of $b$ at the two endpoints supply six half-planes defining an open forbidden region. Ties survive because all inequalities are strict. Competitors at distance at least $\sqrt{2}$ from $m$ may be skipped, since any two interior points of a unit square lie at distance strictly less than $\sqrt{2}$.
+
+\subsection{Passing information between squares}
+
+Each pass begins by reapplying \eqref{eq:pack-own} with the current polygons $K_i$. For every $j\neq i$, we then remove the interior of the Minkowski sum $K_j+E_k$ from $C_{ik}$. Indeed, writing $p=z+e$ with $z\in K_j$ and $e\in E_k$ gives $z=p-e\in p+E_k$ by central symmetry of $E_k$, placing $z$ inside the interiors of both squares. The outward edge normals of $K_j$ and $E_k$ suffice to describe $K_j+E_k$, since every supporting edge of a Minkowski sum arises from an edge in at least one summand. Checking bounding boxes for disjointness avoids unnecessary polygon tests.
+
+After cutting the centre polygons, a point $z$ can be adjoined to $K_i$ whenever
+\[
+n\cdot z \leq h_{E_k}(n)+m_{C_{ik}}(n)
+\quad\text{for every live $k$ and every outward edge normal $n$ of $E_k$.}
+\]
+For every live $k$ and every $p\in C_{ik}$, this implies $n\cdot(z-p)\leq h_{E_k}(n)$ for all outward edge normals $n$ of $E_k$, putting $z$ in $p+E_k$. Convexity permits replacing $K_i$ by the convex hull of the old $K_i$ and the newly certified points. In the implementation, floating-point computation suggests candidate points near the vertices of this intersection and shifted toward its centroid. Each retained lattice point is then verified against every inequality in integer arithmetic. Finding no new point yields no contradiction.
+
+\begin{lemma}\label{lem:pack-pair}
+Fix a candidate centre $p$ in interval $k$ for square $i$ and a neighbour $j$. For each live interval $l$ of $j$, consider the outward edge normals of both $E_k$ and $E_l$. If every such $l$ and normal $n$ satisfies
+\begin{equation}\label{eq:pack-ban}
+n\cdot p < m_{C_{jl}}(n)+h_{E_k}(n)+h_{E_l}(n),
+\end{equation}
+then $p$ is impossible.
+\end{lemma}
+\begin{proof}
+In any packing of the branch, square $j$ has some centre $q\in C_{jl}$ in a live interval $l$. For every outward edge normal $n$ of $E_k$ or $E_l$, inequality \eqref{eq:pack-ban} gives
+\[
+n\cdot(p-q)\leq n\cdot p - m_{C_{jl}}(n) < h_{E_k}(n)+h_{E_l}(n) = h_{E_k+E_l}(n).
+\]
+Since the outward edge normals of $E_k+E_l$ come from its two summands, $p-q$ lies inside $E_k+E_l$. Writing $p-q=e_k+e_l$ with $e_k\in E_k$ and $e_l\in E_l$, central symmetry of $E_k$ puts $-e_k\in E_k$, so $p-e_k=q+e_l$ belongs to both $p+E_k$ and $q+E_l$. The translated cores therefore meet, and hence the interiors of squares $i$ and $j$ meet.
+\end{proof}
+
+The quantifier structure of \eqref{eq:pack-ban} saves computation. We tabulate core support values once in the distinct primitive normal directions. For each neighbour $j$ and each direction $n$, we tabulate the minimum of $m_{C_{jl}}(n)+h_{E_l}(n)$ over all live intervals $l$ of $j$, and separately the minimum over only those live intervals $l$ listing $n$ as an edge normal of $E_l$. For interval $k$, we take the first minimum if $n$ belongs to $E_k$ and the second minimum otherwise, omitting any direction whose minimum is taken over an empty set. Adding $h_{E_k}(n)$ yields a single threshold per direction valid for all remaining choices of the neighbour. The resulting forbidden polygon depends only on $j$ and $k$, so it serves every $i\neq j$ in interval $k$.
+
+\subsection{Following the actual side normals}
+
+A second pair test uses the moving side normals of the squares directly. It runs on pass zero and every fourth pass thereafter, avoiding loss of the square corners when the inscribed cores are small. If the interiors of two unit squares $p+Q(t)$ and $q+Q(t')$ are disjoint, then some signed side normal $a$ of one of them satisfies
+\[
+a\cdot(p-q)\geq h_{Q(t)}(a)+h_{Q(t')}(a).
+\]
+Indeed, $p-q$ lies outside the interior of the Minkowski sum $Q(t)+Q(t')$, and the outward edge normals of that sum come from its two summands.
+
+For a normal supplied by interval $k$, let $a_0$ be its midpoint-frame direction. At each endpoint normal $a$ of $I_k$, require
+\[
+a\cdot p < m_{C_{jl}}(a)+\tfrac{1}{2}a\cdot a_0
++\min_{t'\in\partial I_l}h_{Q(t')}(a),
+\]
+where $\partial I_l$ denotes the two endpoints of $I_l$. The analogous test for a normal supplied by interval $l$ uses the midpoint-frame direction of $l$ and the endpoint supports of $I_k$, while keeping $m_{C_{jl}}(a)$.
+
+\begin{lemma}
+For distinct grid intervals, these strict endpoint tests exclude separation throughout both intervals. For coincident intervals, it suffices to require $a\cdot p<m_{C_{jl}}(a)+a\cdot a_0$ at both endpoints for each signed normal.
+\end{lemma}
+\begin{proof}
+Fix both centres $p,q$ and the orientation of the non-supplying square. When the intervals are distinct, the signs in
+\[
+2h_{Q(t')}(a)=|a\cdot u(t')|+|a\cdot Ju(t')|
+\]
+remain fixed throughout the product of the intervals, allowing zeros only on the boundary. For a fixed normal $a$, the minimum of $h_{Q(t')}(a)$ over the other interval is therefore attained at an endpoint by concavity of the positive sinusoid. For a fixed orientation $t'$, the same fixed signs make $h_{Q(t')}(a)$ homogeneous linear in $a$. Every unit normal $a$ in the supplying interval is a nonnegative linear combination of its two endpoint normals, so the endpoint inequalities imply
+\[
+a\cdot(p-q)<\tfrac{1}{2}a\cdot a_0+h_{Q(t')}(a)
+\]
+across the supplying interval. Because $a$ and $a_0$ are unit vectors, the first term on the right is at most $1/2=h_{Q(t)}(a)$. Interchanging the supplying square treats the remaining four directions.
+
+In a common interval, the signs in $2h_{Q(t')}(a)$ may change. Both squares contain the disc of radius $1/2$, so their combined support satisfies $h_{Q(t)}(a)+h_{Q(t')}(a)\geq 1\geq a\cdot a_0$ for every unit vector $a$. Since $a\cdot a_0$ is homogeneous linear in $a$, the endpoint inequalities interpolate across the interval by nonnegative linear combination as before.
+\end{proof}
+
+In this test as well, the implementation takes minima by direction across live intervals $l$, incorporating the common-interval bound separately. Additional inequalities can only shrink the forbidden region and therefore preserve validity. In both versions of the pair test, after sorting the normal directions cyclically, we may drop the middle constraint of three consecutive constraints whenever its normal is a nonnegative linear combination of the other two and its threshold is at least the same combination of their thresholds. Cross multiplication tests this implication without computing any vertex.
+
+\subsection{Clipping, refinement and termination}
+
+Coordinates are stored in units of $1/D$ with $D=10^6$. For a closed outer cut we use an upper bound on the right-hand side of the $\leq$ inequality, and for an open forbidden intersection we round the right-hand sides of its strict $<$ tests down. Any rational intersection along an edge is enclosed by the four floor and ceiling corners of its coordinate box before taking a convex hull. For example, in lattice units the inequality $2x+3y\leq 5$ cuts the edge from $(0,0)$ to $(4,0)$ at $(5/2,0)$. Keeping $(2,0)$ alone would lose feasible centres. Keeping $(3,0)$ as well adds at most one grid step on this edge.
+
+To remove an open convex forbidden region from a convex polygon, we keep every polygon vertex outside the region or on its boundary. On each edge with one endpoint inside the region and the other outside or on its boundary, we also keep the rounded enclosure of the first exit encountered when moving from the inside endpoint. This rule suffices because the surviving set is a union of closed half-plane clips whose vertices are original polygon vertices or edge crossings. On an edge with both endpoints outside, the entire edge already lies in the retained hull. On an edge with both endpoints inside, convexity keeps the whole edge inside the forbidden region, so no crossing is needed. On a mixed edge, every surviving point lies between the first exit from the inside endpoint and the outside endpoint. One walk around the polygon boundary thus replaces a separate polygon clip for every facet.
+
+Only intervals still live for at least one square are subdivided. Each child interval inherits its parent's centre polygon for every square and then tightens the wall cuts. If $G$ denotes the resulting full grid denominator, the angular deviation from the child midpoint is at most $1/G$, since $|(2\arctan t)'|\leq 2$. Accordingly, $1+1/G$ may replace $\rho$. The child core has half-side $(D-6)/(2(1+1/G))$ in lattice units before rounding its vertices to nearest integers. The rounding error in any unit projection is at most $1/\sqrt{2}$, which stays strictly below the three units of clearance. Midpoint normals are rounded at scale $10^5$, with one extra unit of support in physical coordinates for the scaled normal. This margin covers the normal rounding error because the centre-to-witness distance in a unit square is at most $1/\sqrt{2}$.
+
+The arithmetic bounds that follow are specific to the replay. Stored point coordinates have magnitude at most $10^7$, guaranteed by the input checks, the wall box for new witnesses, and the preservation of integer bounding boxes under clipping. Edge normals have components at most $2\cdot 10^7$, and endpoint normals have components at most $2G^2$ with $G\leq 8192$. Consequently, point projections have magnitude below $3\cdot 10^{15}$, sums of three such bounds remain below $10^{16}$, and normal determinants remain below $4\cdot 10^{16}$. These values and the differences used during clipping fit in signed $64$-bit integers. Products for rational intersections, scaled supports, and cross-multiplied comparisons use signed $128$-bit integers when needed, remaining below $10^{34}$ in magnitude even for the sum of two products of a threshold and a determinant.
+
+By induction, every operation preserves all packings in the branch. A square left with no live interval, or a common point of two certified interior polygons, proves impossibility. Even boundary contact of those polygons suffices. Reaching a pass limit or failing to improve the polygons leaves the case open. The remaining cases require information about the geometry near the critical side length.
