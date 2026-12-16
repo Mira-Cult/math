@@ -12,6 +12,10 @@
 
 [0140](claims/0140.md) determines what happens when the gluing changes or even hosts are allowed: an incompatible identification works strongly in the alternating group, while a compatible one has a sharp minimum strong group order.
 
+## Exact affine sandwich actions
+
+- [0148: Exact affine sandwich actions](claims/0148.md). Every odd linear subgroup of the automorphism group of a finite odd abelian group occurs, together with all translations, in a simple odd host. [Proof and precise amalgamation criteria](manuscripts/0148-odd-affine-sandwich-traces.md).
+
 ## Normal layers exchanged by marked inversion
 
 - [0146: All prime-field PSL₂-square canonical socles](claims/0146.md). Two loop classes at each prime p ≥ 5, except at six explicit primes. [Proof and table](manuscripts/0146-psl2-prime-square-socle.md).
