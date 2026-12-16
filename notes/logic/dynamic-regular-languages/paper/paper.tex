@@ -46,8 +46,10 @@ We also give a polynomial bound on the auxiliary vocabulary. Allowing a
 single operation to write $a$ at two positions makes even the language of
 words containing $aa$ impossible to maintain with unary existential updates.
 For the complementary language of words avoiding $aa$ over $\{a,b\}$,
-we prove nonmembership in the standard
-$\Sigma_2 * \mathbf G$ recognition class. Together, the last result and the
+we prove nonmembership in the standard recognition class
+$\Sigma_2 * \mathbf G$ of languages recognized by divisors of semidirect
+products of $\Sigma_2[<]$-definable ordered monoids with finite groups.
+Together, the last result and the
 maintenance construction refute the upper inclusion and the specific
 nonmembership prediction in Conjecture 37 of Barloy, Tschirbs, Vortmeier, and
 Zeume.
@@ -64,16 +66,16 @@ tests. In this setting, a program for detecting $aa$ does not immediately
 give one for avoiding $aa$, since negating an existential answer formula
 can introduce universal quantifiers.
 
-Hesse proved that all regular languages admit unary-auxiliary
-DynFO maintenance \cite[Theorem 2.8]{Hesse}. Gelade, Marquardt, and Schwentick
-proved that all regular languages admit quantifier-free updates when binary
-auxiliary relations are allowed \cite[Theorem 3.2]{GMS}. Barloy's 2024 thesis
-proved that every regular language is in unary-auxiliary UDyn-$\Sigma_2$
-\cite[Theorem 7.37]{BarloyThesis} and UDyn-FO$^2$
-\cite[Theorem 7.42]{BarloyThesis}; the latter restricts formulas to two
+Hesse proved that all regular languages admit unary-auxiliary dynamic
+first-order (DynFO) maintenance \cite[Theorem 2.8]{Hesse}. Gelade, Marquardt,
+and Schwentick proved that all regular languages admit quantifier-free updates
+when binary auxiliary relations are allowed \cite[Theorem 3.2]{GMS}. Barloy's
+2024 thesis proved that every regular language is in unary-auxiliary
+$\UDyn\Sigma_2$ \cite[Theorem 7.37]{BarloyThesis} and $\UDyn\mathrm{FO}^2$
+\cite[Theorem 7.42]{BarloyThesis}. The latter restricts formulas to two
 quantified-variable names while allowing arbitrary quantifier patterns.
 Barloy, Tschirbs, Vortmeier, and Zeume later gave an algebraic reformulation
-of the UDyn-$\Sigma_2$ result \cite[Theorem 1]{BTVZ}. They also characterized
+of the $\UDyn\Sigma_2$ result \cite[Theorem 1]{BTVZ}. They also characterized
 the regular languages maintainable with quantifier-free unary updates as
 exactly those whose syntactic monoid is a group
 \cite[Theorem 2]{BTVZ}. Their Example 4 gives a unary existential program
@@ -81,7 +83,7 @@ for the language of words containing $aa$.
 
 Which regular languages admit unary existential updates
 ($\UDyn\Sigma_1$)? Barloy's thesis \cite[Section 7.3.4]{BarloyThesis}
-and Section~6 of Barloy et al.'s full paper (BTVZ26) leave this
+and Section~6 of the full version of \cite{BTVZ} leave this
 question open. We show that every regular language admits such updates.
 For an automaton with $d$ states, we first obtain a bound of $d-1$
 existential variables per unary update formula. We then reduce the bound
@@ -118,7 +120,7 @@ The complementary language of words avoiding $aa$ is maintainable in the
 single-edit model but lies outside the class $\Sigma_2 * \mathbf G$ under the standard all-context syntactic order.
 This disproves the upper inclusion in Conjecture 37 of \cite{BTVZ}. That
 conjecture separately predicts the nonmaintainability of the language
-avoiding $aa$. BTVZ26 already note that its nonmembership in $\Sigma_2 *
+avoiding $aa$. Barloy et al.\ already note that its nonmembership in $\Sigma_2 *
 \mathbf G$ can be checked with MeSCaL \cite{MeSCaL} (see \cite[footnote 5]{BTVZ}). The
 bounded-deletion argument below supplies a direct proof. We distinguish the
 standard all-context order from the wording in Section 5.1 of the cited
@@ -190,7 +192,8 @@ Fix two positions $a<b$ and let
 P(a,b)=w_{a+1}\cdots w_{b-1}
 \]
 be the transformation of the open interval. Starting from the identity at
-the cut after $a$, scan positions to the right. The rank begins at $d$ and
+the cut after $a$, scan all positions strictly to the right of $a$ through
+the end of the row. The rank begins at $d$ and
 can only decrease. Let
 \[
 r_0=d>r_1>\cdots>r_m\geq 1
@@ -272,8 +275,8 @@ Since $h(Q)=u(Q)$, the products $hv$ and $uv$ have equal images for
 every continuation $v$. Thus $z$ is the product of the longest extension
 starting at $b$ that preserves rank $r$ when
 started from the image $u(Q)$. Consequently $R_r(a)=uz$ and $\rank(uz)=r$.
-The restriction of $z$ to $u(Q)$ is injective. For each $q\in Q$, the unique
-$s\in u(Q)$ satisfying $z(s)=R_r(a)(q)$ is $u(q)$. A finite lookup from
+The restriction of $z$ to $h(Q)=u(Q)$ is injective. For each $q\in Q$, the unique
+$s\in h(Q)=u(Q)$ satisfying $z(s)=R_r(a)(q)$ is $u(q)$. A finite lookup from
 $Z(a)$, $Z(b)$, and the truth values of the $E_t(a,b)$ therefore recovers
 the full map $u$.
 
@@ -471,12 +474,15 @@ finite list is available from the label at $i$.
 Why count only failures strictly before $T$? Segments starting after $i$
 are unaffected by the edit. Their first mark, if any, is $T$, since any
 earlier mark from such a segment would force the entire scan from $i+1$
-below threshold. Every finite failure $\sigma_H(f)$
-comes from a segment starting at or before $i$. When $T$ is finite,
-all these segments fail by $T$ because $(fH)(Q)\subseteq Q$. Hence a finite $T$
-is the only possible overlap, and the unchanged tail already marks it.
-Counting each earlier failure position once gives exactly the contribution
-that can change. For $x\geq i$ the change is $N_A(x)-N_{w_i}(x)$, so
+below threshold. Every finite failure $\sigma_H(f)$ comes from a segment
+starting at or before $i$, and every segment starting at or before $i$ that
+remains at rank at least $r$ up to $i-1$ first drops below rank $r$ at
+$\sigma_H(f)$ when finite. When $T$ is finite, every segment starting at or
+before $i$ drops below rank $r$ at or before $T$ because $(fH)(Q)\subseteq Q$,
+so $B_r(p)$ is unchanged for every $p>T$. Since the unchanged tail already
+marks $T$, only marks at positions $p\geq i$ strictly before $T$ can change.
+Counting each such failure position once gives exactly the contribution that
+can change. For $x\geq i$ the change is $N_A(x)-N_{w_i}(x)$, so
 \[
 C'_r(x)=
 \begin{cases}
@@ -533,26 +539,31 @@ $f:Q\to Q$. The seeded summaries can instead be reconstructed from the
 unseeded ones. Write $R_s(x)=R_{s,\id}(x)$ and $L_s(x)=L_{s,\id}(x)$.
 
 \begin{lemma}[Reconstruction]
-For every $r,f,x$ with $\rank(f)\geq r$,
+For every $r\in\{1,\ldots,d\}$, every map $f:Q\to Q$ with $\rank(f)\geq r$,
+and every position $x$,
 \[
 R_{r,f}(x)=R_s(x)
-\quad\text{for the least }s\text{ such that }\rank(fR_s(x))\geq r.
+\quad\text{for the least }s\in\{1,\ldots,d\}\text{ such that }\rank(fR_s(x))\geq r.
 \]
-The symmetric statement holds for $L_{r,f}(x)$, using the least $s$ such
-that $\rank(L_s(x)f)\geq r$.
+The symmetric statement holds for $L_{r,f}(x)$, using the least
+$s\in\{1,\ldots,d\}$ such that $\rank(L_s(x)f)\geq r$.
 \end{lemma}
 
 \begin{proof}
+The index $s=d$ is always feasible because $R_d(x)$ has rank $d$ and is
+therefore a bijection on $Q$, giving $\rank(fR_d(x))=\rank(f)\geq r$.
 Let $v$ be the product of the longest prefix feasible with seed $f$, and
-let $j=\rank(v)$. If a strictly longer prefix had product $vu$ of the same
-rank $j$, then $u$ would be injective on $v(Q)$. It would therefore also be
-injective on $(fv)(Q)\subseteq v(Q)$, so that longer prefix would still be
-feasible with seed $f$. This contradicts maximality. Thus $v$ is exactly
-the unseeded longest prefix that keeps rank at least $j$, namely $R_j(x)$.
-As $s$ increases, the feasible prefix defining $R_s(x)$ can only shorten.
-The least $s$ for which $\rank(fR_s(x))\geq r$ therefore chooses the longest
-feasible unseeded prefix. For the suffix statement, extending a suffix with product $v$ to one
-with product $uv$ of the same rank gives $(uv)(Q)=v(Q)$ by inclusion
+let $j=\rank(v)\in\{1,\ldots,d\}$. If a strictly longer prefix had product
+$vu$ of the same rank $j$, then $u$ would be injective on $v(Q)$. It would
+therefore also be injective on $(fv)(Q)\subseteq v(Q)$, so that longer
+prefix would still be feasible with seed $f$. This contradicts maximality.
+Thus $v$ is exactly the unseeded longest prefix that keeps rank at least
+$j$, namely $R_j(x)$. As $s$ increases, the feasible prefix defining
+$R_s(x)$ can only shorten. The least $s\in\{1,\ldots,d\}$ for which
+$\rank(fR_s(x))\geq r$ therefore chooses the longest feasible unseeded
+prefix, which equals $v$. For the suffix statement, $L_d(x)$ is likewise a
+bijection so $s=d$ is feasible, and extending a suffix with product $v$ to
+one with product $uv$ of the same rank gives $(uv)(Q)=v(Q)$ by inclusion
 and equal size. Applying $f$ preserves this equality, so such an extension
 cannot end feasibility. The same least-index argument applies.
 \end{proof}
@@ -571,21 +582,45 @@ Hence the number of unary predicates is at most
 \]
 which is $O(d^2\log(d+1))$.
 
-The finite decoder also has polynomial-size quantifier-free matrices in
-$d$. Map composition and image membership are computed by parallel equality
-tests and balanced disjunctions. Ranks and counts of image bits use
-carry-save addition. Selecting the least feasible rank uses parallel
-feasibility and smaller-index tests. The restricted inverse in image
-recovery is computed by testing each candidate preimage in parallel.
-To count distinct failures, compare all pairs of seeds in parallel.
-Count a qualifying seed only if no earlier seed in the list has the
-same failure time. The decoder needs only the unseeded splice outputs,
-and all thresholds can be processed in parallel. Thus each update uses
-a constant number of stages, each with Boolean circuits of fan-in at
-most two, polynomial size and logarithmic depth. Unfolding from any
-output gives a tree of polynomial size because each level at most doubles
-the number of nodes. The sole quantified position in a threshold
-test remains outside the quantifier-free matrix.
+Each update formula has a quantifier-free matrix of polynomial size in $d$,
+while the program maintains $|\Sigma|+1$ operation-indexed update sets.
+The Boolean circuits for each update operate over the fixed domain of
+$O(d^2\log(d+1))$ stored unary bits at the endpoint positions $x$ and $i$
+(and at the witness position $p$ in a threshold-test update) together with
+the order comparisons among those positions. Map composition and image
+membership use parallel equality tests and balanced disjunctions in depth
+$O(\log(d+1))$. Reconstructing seeded summaries by Lemma~5.1 uses parallel
+feasibility tests over $s\in\{1,\ldots,d\}$ and smaller-index selection in
+depth $O(\log(d+1))$, and the restricted inverse in image recovery tests all
+candidate preimages in parallel in depth $O(\log(d+1))$. To count distinct
+failures, all pairs of seeds are compared in parallel via Lemma~5.1, and a
+qualifying seed is counted only if no earlier seed in the list has the same
+failure time. Ranks and qualifying-seed counts sum at most $d$ indicator
+bits by carry-save reduction down to two $O(\log(d+1))$-bit numbers followed
+by an $O(\log(d+1))$-depth adder, and modulo-$(d+1)$ residue updates then
+finish in $O(\log(d+1))$ depth. The decoder needs only the unseeded splice
+outputs, and all thresholds are processed in parallel. Evaluating the
+decoder in parallel at the endpoint and witness positions therefore uses
+constantly many fan-in-two stages of depth $O(\log(d+1))$ and polynomial
+size in $d$, for total depth $O(\log(d+1))$. Unfolding from any output bit
+yields a formula tree of size $2^{O(\log(d+1))}$, which is polynomial in
+$d$, while the sole existential quantifier in a threshold test remains
+outside the quantifier-free matrix. The answer update evaluates the decoder
+at $i$, composes $L_1(i)AR_1(i)$ at $q_0$, and tests membership in $F$
+within the same depth bound.
+
+\begin{proposition}[Polynomial program size]
+For every complete DFA with $d\geq 1$ states over a finite alphabet
+$\Sigma$, the one-witness dynamic program uses at most
+\[
+(4d+3)d\lceil\log_2 d\rceil+
+2(d-1)\lceil\log_2(d+1)\rceil+d+1
+= O\bigl(d^2\log(d+1)\bigr)
+\]
+unary predicates and $|\Sigma|+1$ operation-indexed update sets, in which
+every quantifier-free update matrix and answer formula has size polynomial
+in $d$.
+\end{proposition}
 
 \section{The Conjecture 37 upper inclusion}
 
@@ -620,33 +655,40 @@ semidirect product $M*G$ has elements $(m,g)$ and multiplication
 \[
 (m,g)(m',g')=(m+g\cdot m',gg'),
 \]
-where $G$ acts on $M$ by order-preserving monoid endomorphisms. Its
-componentwise order is used. The class $\Sigma_2*\mathbf G$ consists of the
-ordered monoids dividing such products, and the languages they recognize.
+where $+$ denotes the possibly noncommutative operation of $M$ and $G$ acts
+on $M$ by order-preserving monoid endomorphisms. Its componentwise order is
+used. The class $\Sigma_2*\mathbf G$ consists of the ordered monoids
+dividing such products, and the languages they recognize.
 
 \begin{lemma}[Bounded deletion]
 For each finite ordered monoid $M$ in $\Sigma_2$, there is a constant $k$
 such that every finite sequence of elements of $M$ has a set of at most
-$k$ protected positions with this property: deleting any selection of the
+$k$ protected positions for which deleting any selection of the
 other positions changes the product $m$ to a product $m'$ with $m\leq m'$.
 \end{lemma}
 
 \begin{proof}
-For each $m\in M$, the language of sequences over alphabet $M$ whose product
-lies in the principal upset $\uparrow m$ is recognized by the product
-morphism and is definable by a static $\Sigma_2[<]$ sentence. Fix such a
+The empty sequence has no positions to delete, so the claim holds trivially
+with no protected positions, and we may assume the sequence is nonempty.
+Since $M\in\Sigma_2$, for each $m\in M$ the language of sequences over $M$
+whose product lies in the principal upset $\uparrow m$ is recognized by the
+product morphism and is definable by a static $\Sigma_2[<]$ sentence. Over
+nonempty sequences, this language is definable by a prenex $\Sigma_2[<]$
 sentence
 \[
-\exists x_1\cdots x_e\ \forall y_1\cdots y_u\ \varphi.
+\exists x_1\cdots x_e\ \forall y_1\cdots y_u\ \varphi
 \]
-If the original sequence has product $m$, the sentence accepts it. Protect
-the at most $e$ positions assigned to its existential variables. After
-deleting any subset of the remaining positions, every assignment to the
-universal variables in the shortened sequence lifts to the corresponding
-positions of the original sequence. The embedding preserves order, equality,
-and labels. The original witnesses remain available, so the sentence still
-holds. The shortened product lies in $\uparrow m$. Taking the maximum of
-these existential block sizes over the finite monoid gives $k$.
+with $e\geq 1$, obtained by adding a dummy existential variable if $e=0$.
+If the given nonempty sequence has product $m$, this sentence accepts it.
+Protect the at most $e$ positions assigned to its existential variables.
+Since $e\geq 1$, at least one position is protected, so deleting any subset
+of the remaining positions leaves a nonempty sequence in which the original
+witnesses remain. Every assignment to the universal variables in the
+shortened sequence lifts along the inclusion of surviving positions, which
+preserves order, equality, and labels on witnesses and universal variables
+alike. The quantifier-free matrix $\varphi$ therefore still holds, so the
+shortened sequence satisfies the sentence and its product lies in
+$\uparrow m$. Maximizing $e$ over the finite monoid $M$ gives $k$.
 \end{proof}
 
 \begin{theorem}
@@ -697,17 +739,18 @@ The main theorem places $L_{\mathrm{no}\,aa}$ in $\mathcal V$, while the
 preceding theorem excludes it from $\Sigma_2*\mathbf G$. Thus the upper
 inclusion $\mathcal V\subseteq\Sigma_2*\mathbf G$ in Conjecture 37 is false.
 The last sentence of that conjecture, stated after Lemma 36, separately
-predicts $L_{\mathrm{no}\,aa}\notin\mathcal V$; this prediction is false.
+predicts $L_{\mathrm{no}\,aa}\notin\mathcal V$, and this prediction is false.
 Let $\mathbf J$ denote the class of finite $\mathcal J$-trivial monoids.
 The lower inclusion $\mathbf J*\mathbf G\subsetneq\mathcal V$ is a separate
 part of the conjecture and remains true. The main theorem gives
-$\mathcal V=\mathrm{REG}$; BTVZ26 already prove the strict lower inclusion in
-Lemma 36 and establish strictness with their example $\Sigma^*aa\Sigma^*$.
+$\mathcal V=\mathrm{REG}$, while Barloy et al.\ \cite{BTVZ} already prove
+the lower inclusion in Lemma 36 and establish strictness with their example
+$\Sigma^*aa\Sigma^*$.
 
-Earlier in Section 6, immediately before Lemma 36, BTVZ26 ask the unnumbered
-open question of which regular languages admit unary existential
-maintenance. The main theorem answers it for the stated single-edit model:
-every regular language does.
+Earlier in Section 6, immediately before Lemma 36, Barloy et al.\ \cite{BTVZ}
+ask the unnumbered open question of which regular languages admit unary
+existential maintenance. The main theorem answers it for the stated
+single-edit model by showing that every regular language does.
 
 \section{Two writes in one update}
 
@@ -763,8 +806,8 @@ For single-slot writes and erasures, the number of states affects the
 size of our program, but one existential witness per unary update always
 suffices. This answers the regular-language question in Section~6 of
 \cite{BTVZ} and in Barloy's thesis \cite[Section 7.3.4]{BarloyThesis}.
-The earlier all-regular UDyn-FO$^2$ theorem in that thesis allows arbitrary
-quantifier patterns.
+The earlier all-regular $\UDyn\mathrm{FO}^2$ theorem in that thesis allows
+arbitrary quantifier patterns.
 
 Our construction uses negation in quantifier-free matrices. It does
 not establish the same result for positive-only updates or classify
@@ -772,18 +815,17 @@ nonregular languages. The two-write obstruction concerns words \emph{containing}
 $aa$. It gives no lower bound for the complementary language, since the
 answer update in that model may itself be existential.
 
-The formalization and the finite replay are complementary evidence. The
-Lean companion proves the ordered-marker $d-1$ theorem and the one-witness
-theorem, as well as the no-$aa$ nonmembership statement for the standard
-ordered semidirect-product class. The two-write proposition and the
-polynomial formula-size bound have conventional proofs here. Bounded finite
-replay checks specific encodings but is not used in any proof.
+The accompanying Lean formalization covers the ordered-marker $d-1$ theorem,
+the one-witness theorem, and the nonmembership of words avoiding $aa$ in
+$\Sigma_2 * \mathbf G$, while the polynomial size bound and two-write
+proposition have conventional proofs here.
 
 \section*{Acknowledgments}
 
 Mira guided this work. OpenAI's GPT-6 models in Codex developed the
 mathematical arguments and the Lean formalization. GPT-6 Luna drafted the paper.
 GPT-6.3 Astra reviewed and revised the exposition.
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{8}
 \bibitem{BTVZ}
@@ -795,7 +837,6 @@ Science (STACS 2026)}, LIPIcs 364, article 9 (2026).
 {doi:10.4230/LIPIcs.STACS.2026.9}.
 Full version, arXiv:2601.18429v1,
 \href{https://arxiv.org/abs/2601.18429v1}{arxiv.org/abs/2601.18429v1}.
-The published article is licensed CC BY 4.0.
 
 \bibitem{Hesse}
 W. Hesse,

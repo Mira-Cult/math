@@ -10,9 +10,9 @@ Their observation about three edits concerns \emph{edge} decks, not vertex
 decks.
 
 \begin{theorem}\label{edit:cover}
-Let $n\ge 2^{20}$, $D=\lceil320\log_2 n\rceil$ and $k=\lceil2\log_2 n\rceil$.
+Let $n\ge 2^{20}$, $\Delta=\lceil320\log_2 n\rceil$ and $k=\lceil2\log_2 n\rceil$.
 Every graph $G$ on $[n]$ can be changed to a member of $\mathcal R_n$ in
-at most $D+12k$ edits, all incident to at most two vertices. Such an
+at most $\Delta+12k$ edits, all incident to at most two vertices. Such an
 edited graph can be constructed in polynomial time from $G$.
 \end{theorem}
 
@@ -32,10 +32,10 @@ If $n\ge3$ and $2\binom n2<2^{n-2}$, the total number of unordered twin pairs of
 $n$-vertex graph is determined by its ordinary deck.
 \end{lemma}
 \begin{proof}
-Write $s(u,v)=d_G(u,v)$ for the number of distinguishers of $u,v$.
+Recall that $d_G(u,v)$ counts the distinguishers of $u,v$ in $G$.
 Form the homogeneous polynomial
 \[
- F_G(X,Y)=\sum_{\{u,v\}} X^{s(u,v)}Y^{n-2-s(u,v)} .
+ F_G(X,Y)=\sum_{\{u,v\}} X^{d_G(u,v)}Y^{n-2-d_G(u,v)} .
 \]
 Deleting a vertex other than $u,v$ removes one distinguisher or one
 nondistinguisher. Thus the sum of $F_J$ over the card occurrences $J$
@@ -45,7 +45,7 @@ just differentiation in the second coordinate. Moreover $a$ is an integer,
 as seen from the leading coefficient. If $a\ne0$ the coefficient
 $\ell^1$-norm of the difference is at least $2^{n-2}$, whereas the sum
 of the two coefficient masses is $2\binom n2$. Thus the deck fixes $F_G$. Its $Y^{n-2}$ coefficient counts exactly
-the pairs with $s(u,v)=0$, that is, the twin pairs.
+the pairs with $d_G(u,v)=0$, that is, the twin pairs.
 \end{proof}
 
 Here is a second ordinary-deck test on a specific card $J$. The total
@@ -63,9 +63,9 @@ of vertices of $S$ in each degree class of $J$. We call the sum on
 the right the \emph{exposure sum} of $S$.
 
 \begin{proof}[Proof of Theorem~\ref{edit:cover}]
-If every pair has $s(u,x)>D$, Theorem~\ref{geo:matching} already gives
-$G\in\mathcal R_n$. Otherwise fix a pair with $s(u,x)\le D$. By editing
-at most $D$ edges at $x$, make $x$ and $u$ twins. Let $X=G-\{u,x\}$,
+If every pair has $d_G(u,x)>\Delta$, Theorem~\ref{geo:matching} already gives
+$G\in\mathcal R_n$. Otherwise fix a pair with $d_G(u,x)\le\Delta$. By editing
+at most $\Delta$ edges at $x$, make $x$ and $u$ twins. Let $X=G-\{u,x\}$,
 write $a_w=\deg_X(w)$, and let $N_0$ be their common neighborhood in
 $X$. Retain their mutual bit $e$. Choosing a new common neighborhood
 $N$ costs $2|N\mathbin{\triangle}N_0|$ further edits. Call the resulting
@@ -104,11 +104,14 @@ and by $z^{a_w}$ otherwise, when $b_w$ changes from zero to one.
 The separation of the degrees makes these monomials distinct. Hence
 different subsets of $W\setminus\{v\}$ give different last sums.
 
-The first two terms depend on $f$, $b_v$ and $c$, and $c$ itself
-depends on the pattern. For this rival, group the choices of pattern
-and bit $f$ by the triple $(f,b_v,c)$. Within
-each group the first two terms are fixed, so at most one pattern can
-make the difference zero. There are two choices each for $f$ and
+The first two terms depend on $f$, $b_v$, and $c$, and $c$ itself
+depends on the pattern. For each rival $v$, group the choices of pattern
+on $W$ and bit $f$ by the triple $(f,b_v,c)$. Within each group the
+first two terms are fixed, so vanishing of the difference determines the
+last sum and hence the bits on $W\setminus\{v\}$. Because the group also
+fixes the coordinate $b_v$ whether or not $v\in W$, the full pattern on
+$W$ is uniquely recovered, and at most one pattern per group can make
+the difference zero. There are two choices for $f$, at most two for
 $b_v$, and at most $k+1$ for $c$. Across all rivals, at most
 $4(n-2)(k+1)<n^2\le2^k$ patterns are ruled out. Take any of the others.
 
@@ -118,8 +121,8 @@ with $u$ by an automorphism of $J$, so its clone with $f=e$ would pass
 both tests. Every twin pair of $J$ therefore lies in $X$. Its two
 vertices see $u$ alike and hence also see $x$ alike in $P$. No old twin
 pair was lost, and $u,x$ are twins. Thus $P$ has strictly more twin pairs
-than $J$. By Lemma~\ref{edit:twins}, so does every parent of the deck
-of $P$. Present any such parent on the same labeled copy of $J$ by
+than $J$. Since $2\binom{n}{2}<2^{n-2}$ for $n\ge2^{20}$, every parent of the deck
+of $P$ also has strictly more twin pairs than $J$ by Lemma~\ref{edit:twins}. Present any such parent on the same labeled copy of $J$ by
 choosing a deletion of that card type. Adding a vertex cannot turn a
 surviving nontwin pair into twins, so the new vertex must itself be
 a twin of some center in $J$. The two tests exclude every center except
@@ -144,7 +147,7 @@ ball, even when the pattern is chosen after seeing the graph. Write
 $B_b(G)=\{H:d(G,H)\le b\}$.
 
 \begin{theorem}\label{edit:ball}
-Let $n\ge2^{20}$, $D=\lceil320\log_2 n\rceil$, and $m=\lceil n/320\rceil$.
+Let $n\ge2^{20}$, $\Delta=\lceil320\log_2 n\rceil$, and $m=\lceil n/320\rceil$.
 Let the edges of $G$ be independent with arbitrary probabilities in
 $[\beta,1-\beta]$, where $0<\beta\le1/2$. Set
 \[
@@ -154,7 +157,7 @@ $[\beta,1-\beta]$, where $0<\beta\le1/2$. Set
 For every integer $b\ge0$,
 \begin{equation}\label{edit:tail}
  \Pr\{B_b(G)\not\subseteq\mathcal R_n\}
- \le \min\{1,\ A\Pr[\operatorname{Bin}(K,q)\le b+mD]\}.
+ \le \min\{1,\ A\Pr[\operatorname{Bin}(K,q)\le b+m\Delta]\}.
 \end{equation}
 In particular, if $\beta=\beta(n)$ satisfies $\beta n/\log n\to\infty$,
 then for all sufficiently large $n$, uniformly over the allowed edge
@@ -178,8 +181,8 @@ $L_M(G)$ stochastically dominates $\operatorname{Bin}(K,q)$.
 
 If $H\in B_b(G)$ fails
 reconstruction, Theorem~\ref{geo:matching} gives it some matching
-$M$ of $m$ pairs, each with at most $D$ distinguishing vertices.
-Consequently $L_M(H)\le mD$ and $L_M(G)\le b+mD$. It therefore suffices
+$M$ of $m$ pairs, each with at most $\Delta$ distinguishing vertices.
+Consequently $L_M(H)\le m\Delta$ and $L_M(G)\le b+m\Delta$. It therefore suffices
 to take a union bound over matchings, even though the edits may depend
 on the sampled graph. There are $A$ matchings, since ordering $2m$
 distinct endpoints counts each matching $2^m m!$ times. Applying the
@@ -187,7 +190,7 @@ fixed-matching bound to each gives \eqref{edit:tail}.
 
 For the stated orders, $K\ge0.003n^2$, $q\ge\beta$ and
 $\ln A\le2m\ln n$. When $\beta n/\log n\to\infty$, eventually
-$mD\le qK/4$ and $\ln A\le qK/16$. If $b\le qK/4$, the
+$m\Delta\le qK/4$ and $\ln A\le qK/16$. If $b\le qK/4$, the
 multiplicative Chernoff bound at half the mean gives a failure
 probability at most $A\exp(-qK/8)\le\exp(-qK/16)$. The specified
 $c$ satisfies both the radius and the exponent bounds.

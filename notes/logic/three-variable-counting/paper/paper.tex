@@ -26,7 +26,7 @@ Let $s_3(n,t)$ be the minimum size of a sentence that distinguishes linear order
   \sqrt{n/t}\le s_3(n,t)\le 56\sqrt{n/t}
   \qquad (n\ge 1,\ 1\le t\le n).
 \]
-This determines the order of growth uniformly in both parameters, sharpening the earlier lower bound $\sqrt n/t$ and upper bound $O(n/t)$ for counting rank at most $t$. For the lower bound we show that a sentence of size $L$ cannot distinguish orders whose endpoint distances both exceed $tL^2$. The key to the upper bound is to test a distance of about $\sqrt{nt}$ just once in the formula tree. At each recursive step a universal quantifier lets us check both sides of a point with a single occurrence of the preceding formula. A seminar abstract had separately announced an $O(\sqrt n)$ first-order upper bound. Its proof and size convention are not available in that announcement, and no priority claim is made here.
+This determines the order of growth uniformly in both parameters, sharpening the earlier lower bound $\sqrt n/t$ and two-variable upper bound $O(n/t)$ for counting thresholds at most $t$. For the lower bound we show that a sentence of size $L$ cannot distinguish orders whose endpoint distances both exceed $tL^2$. The key to the upper bound is to test a distance of about $\sqrt{nt}$ just once in the formula tree. At each recursive step a universal quantifier lets us check both sides of a point with a single occurrence of the preceding formula. A seminar abstract had separately announced an $O(\sqrt n)$ first-order upper bound. Its proof and size convention are not available in that announcement, and no priority claim is made here.
 \end{abstract}
 
 \section{Introduction}
@@ -37,11 +37,11 @@ We use the language with constants $\min,\max$, strict order $<$, equality, and 
 \[
   \A_N=([0,N],<,\operatorname{succ},\min=0,\max=N),
 \]
-where $\operatorname{succ}(a,b)$ means $b=a+1$. In particular, $\A_N$ has $N+1$ elements. A formula belongs to $\Cthree$ if it uses only the variable symbols $x,y,z$, which may be rebound and reused. Its counting quantifiers have positive integer thresholds. The quantifiers $\exists^{\ge k}u\,\varphi$ and $\forall^{\ge k}u\,\varphi$ mean, respectively, that at least $k$ values of $u$ satisfy $\varphi$ and that fewer than $k$ values of $u$ fail $\varphi$. Thus $\forall^{\ge 1}$ is ordinary universal quantification.
+where $\operatorname{succ}(a,b)$ means $b=a+1$. In particular, $\A_N$ has $N+1$ elements. A formula belongs to $\Cthree$ if it uses only the variable symbols $x,y,z$, which may be rebound and reused. Its counting quantifiers have positive integer thresholds. The quantifiers $\exists^{\ge k}u\,\varphi$ and $\forall^{\ge k}u\,\varphi$ mean, respectively, that at least $k$ values of $u$ satisfy $\varphi$ and that fewer than $k$ values of $u$ fail $\varphi$. Thus $\exists^{\ge 1}$ and $\forall^{\ge 1}$ are ordinary existential and universal quantification, written $\exists$ and $\forall$.
 
-We adopt the recursive formula-size measure of Fournier and Tur\'an: atoms have size $1$, negation and each quantifier add $1$, and conjunction and disjunction add the sizes of their two operands. A threshold numeral has no separate cost. The allowed thresholds are bounded by $t$. For integers $n\ge1$ and $1\le t\le n$, define $s_3(n,t)$ as the minimum size of a $\Cthree$ sentence with every counting threshold at most $t$ whose truth values on $\A_n$ and $\A_{n+1}$ differ.
+We adopt the recursive formula-size measure of Fournier and Tur\'an. Atoms have size $1$, negation and each quantifier add $1$, and conjunction and disjunction add the sizes of their two operands. A threshold numeral has no separate cost. The allowed thresholds are bounded by $t$. For integers $n\ge1$ and $1\le t\le n$, define $s_3(n,t)$ as the minimum size of a $\Cthree$ sentence with every counting threshold at most $t$ whose truth values on $\A_n$ and $\A_{n+1}$ differ.
 
-Fournier and Tur\'an prove a lower bound $\sqrt n/t$ for every threshold-$t$ three-variable counting sentence distinguishing $\A_n$ from a larger order, and give a two-variable upper bound of order $n/t$ \cite[Theorem 16 and Proposition 15]{FT26}. In the first-order case $t=1$, Grohe and Schweikardt had established a lower bound of order $\sqrt n$ \cite{GS05}. A University of Helsinki seminar abstract by Hella and Luosto later announced a three-variable first-order formula of size at most $24\sqrt{2m}$ for defining orders longer than $m$ \cite{HL26}. That abstract does not display the formula or proof and does not specify the exact signature and size convention used here. We include it as relevant context, not as a proof dependency or a priority comparison.
+Fournier and Tur\'an prove a lower bound $\sqrt n/t$ for every threshold-$t$ three-variable counting sentence distinguishing $\A_n$ from a larger order, and give a two-variable upper bound of order $n/t$ \cite[Theorem 16 and Proposition 15]{FT26}. In the first-order case $t=1$, Grohe and Schweikardt had established a lower bound of order $\sqrt n$ \cite[Theorem 3.6 and Corollary 3.7]{GS05}. A University of Helsinki seminar abstract by Hella and Luosto later announced a three-variable first-order formula of size at most $24\sqrt{2m}$ for defining orders longer than $m$ \cite{HL26}. That abstract does not display the formula or proof and does not specify the exact signature and size convention used here. We include it as relevant context, not as a proof dependency or a priority comparison.
 
 \begin{theorem}\label{thm:main}
 For every pair of integers $n,t$ with $n\ge1$ and $1\le t\le n$,
@@ -57,7 +57,7 @@ For the upper bound, we first build a test for exact distance $D$ at cost $O(1+D
 
 \section{Cutoff types and the lower bound}
 
-Let $V\subseteq\{x,y,z\}$ be a set of free variable symbols and put $P=V\cup\{\min,\max\}$. A cutoff table on $P$ assigns a nonnegative integer $d_{ab}=d_{ba}$ to every unordered pair of distinct symbols in $P$. Assignments $\alpha$ in $\A_N$ and $\beta$ in $\A_M$ have the same $d$-type if, for every pair $a,b\in P$, the signs of $\alpha(b)-\alpha(a)$ and $\beta(b)-\beta(a)$ agree and
+Let $V\subseteq\{x,y,z\}$ be a set of free variable symbols and put $P=V\cup\{\min,\max\}$. A cutoff table on $P$ assigns a nonnegative integer $d_{ab}=d_{ba}$ to every unordered pair of distinct symbols in $P$. Assignments $\alpha$ in $\A_N$ and $\beta$ in $\A_M$ have the same $d$-type if, for every pair of distinct symbols $a,b\in P$, the differences $\alpha(b)-\alpha(a)$ and $\beta(b)-\beta(a)$ have the same sign (negative, zero, or positive) and
 \[
  \min\{|\alpha(b)-\alpha(a)|,d_{ab}+1\}
  =\min\{|\beta(b)-\beta(a)|,d_{ab}+1\}.
@@ -86,7 +86,8 @@ If some satisfying part has at least $k$ points, the satisfying count is at leas
 \end{proof}
 
 \begin{remark}\label{rem:oldcutoff}
-The margin in \eqref{eq:transfer} is $+k$. Fournier and Tur\'an print $+k-1$ in the separator update of Lemma 24 in their Section 7.3 \cite{FT26}. The accompanying note gives a finite counterexample to that printed local update. The proof here establishes the $+k$ transfer directly and does not use Lemma 24. The counterexample does not refute their Theorem 16.
+The margin in \eqref{eq:transfer} is $+k$, while Fournier and Tur\'an print $+k-1$ in the separator update of Lemma 24 in Section 7.3 of \cite{FT26}. The proof here establishes the $+k$ transfer directly and does not rely on Lemma 24. For a finite witness to the distinction see~\cite{MiraCutoff}.
+It concerns the local update alone and does not refute their Theorem~16.
 \end{remark}
 
 For a table $d$ on $V\cup\{\min,\max\}$, define
@@ -98,7 +99,7 @@ For a table $d$ on $V\cup\{\min,\max\}$, define
 where empty sums and maxima are zero.
 
 \begin{lemma}[Cutoff cost]\label{lem:cost}
-Every formula $\varphi$ of size $L$ with counting thresholds at most $t$ has a determining cutoff table $d$ satisfying
+For every integer $t\ge 1$, every formula $\varphi$ of size $L$ with counting thresholds at most $t$ has a determining cutoff table $d$ satisfying
 \begin{equation}\label{eq:cost}
  C(d)\le tL,\qquad
  B(d)\le \frac{tL(L+1)}2,\qquad
@@ -117,7 +118,7 @@ Now suppose the formula is a quantifier of threshold $k\le t$ applied to a child
  B(d')\le B(d)+C(d)+k,\qquad
  E(d')\le \max\{E(d),2B(d)+k\}.
 \]
-Indeed, the one possible new variable-variable entry adds at most the two child entries incident to $u$ plus $k$. A variable-endpoint entry adds at most one old endpoint entry, one variable-pair entry, and $k$. The endpoint entry uses at most two old variable-endpoint entries and $k$. If $u$ was absent in the child, the zero-extension convention gives the same inequalities. Substituting \eqref{eq:cost} for the child yields
+Indeed, the one possible surviving variable-variable entry is the maximum of its old value and the sum of the two child variable-pair entries incident to $u$ plus $k$, both at most $C(d)+k$. Each variable-endpoint entry is the maximum of its old value and the sum of one child variable-pair entry, one child variable-endpoint entry, and $k$, hence at most $B(d)+C(d)+k$. The endpoint entry is the maximum of $E(d)$ and $d_{\min,u}+d_{u,\max}+k$, hence at most $\max\{E(d),2B(d)+k\}$. If $u$ was absent in the child, the zero-extension convention gives the same inequalities. Substituting \eqref{eq:cost} for the child yields
 \[
  C(d')\le t(L+1),\quad
  B(d')\le \frac{t(L+1)(L+2)}2,\quad
@@ -126,7 +127,7 @@ Indeed, the one possible new variable-variable entry adds at most the two child 
 which is \eqref{eq:cost} for the formula of size $L+1$.
 \end{proof}
 
-For a sentence, the only symbols remaining in the table are $\min$ and $\max$. If $E(d)<n$, the endpoint assignments in $\A_n$ and $\A_{n+1}$ have the same $d$-type: their endpoint distances $n$ and $n+1$ both truncate to $E(d)+1$, and their order agrees. Such a sentence cannot distinguish the two structures. A separating sentence of size $L$ must therefore satisfy $n\le E(d)\le tL^2$, proving the lower bound of Theorem~\ref{thm:main}.
+For a sentence, the only symbols remaining in the table are $\min$ and $\max$. Any two orders $\A_N$ and $\A_M$ with $N,M>E(d)$ have the same $d$-type, because their endpoint distances $N$ and $M$ are both positive and both truncate to $E(d)+1$. Since $E(d)\le tL^2$, no sentence of size $L$ with counting thresholds at most $t$ distinguishes any two orders whose endpoint distances both exceed $tL^2$. In particular, a sentence separating $\A_n$ and $\A_{n+1}$ must satisfy $n\le E(d)\le tL^2$, proving the lower bound of Theorem~\ref{thm:main}.
 
 \section{A matching upper bound}
 
@@ -172,7 +173,7 @@ The recursive formula keeps two points $x,y$ at distance $D$ while restricting t
 To expand \eqref{eq:Rrec} with two distinct argument symbols, use the third
 symbol for the universal selector and rebind the first argument symbol
 as the inner witness. In the displayed formula, the old value of $x$ is
-used only outside the scope of $\exists x$. Expand $R_i(y,x)$ with $y$
+used only outside the scope of $\exists x$. Swapping the arguments in $R_i(y,x)$ places $y$ in the first slot so that the rebound witness $x$ receives the tighter position restriction at depth $i$. Expand $R_i(y,x)$ with $y$
 now the first argument, $x$ the second, and $z$ again available as a
 bound symbol. This rule uses just $x,y,z$ at every depth. There is one syntactic occurrence of $R_i$ in $R_{i+1}$, and each step adds thirteen units under our size convention.
 
@@ -182,7 +183,7 @@ For $i\ge0$ and $N\ge1$, set
 \]
 
 \begin{lemma}\label{lem:R}
-For all $i\ge0$ and $a,b\in\A_N$,
+For all integers $N\ge1$ and $i\ge0$ and all $a,b\in\A_N$,
 \[
  \A_N\models R_i(a,b)\quad\Longleftrightarrow\quad
  a\text{ is interior},\quad b\in I_i(N),\quad |a-b|=D.
@@ -231,7 +232,7 @@ Consequently,
  \left\lceil\frac{D+1}{t}\right\rceil\le X+2,\qquad
  \left\lceil\frac{r+1}{t}\right\rceil\le2X+1.
 \]
-When $q\ge1$, \eqref{eq:exactsize} is at most $31+25X\le56X$. When $q=0$, the inequality $n-1<2D\le2\sqrt{nt}$ gives $n/t<2X+1/t$, so \eqref{eq:exactsize} is at most $12X\le56X$. This proves the upper bound in Theorem~\ref{thm:main}.
+When $q\ge1$, \eqref{eq:exactsize} is at most $31+25X\le56X$. When $q=0$, the inequality $n-1<2D\le2\sqrt{nt}$ gives $(n+1)/t<2X+2/t\le2X+2$, hence $\lceil(n+1)/t\rceil\le2X+3$. By \eqref{eq:exactsize} and $X\ge1$, the sentence size is at most $2+2(2X+3)=8+4X\le12X\le56X$. This proves the upper bound in Theorem~\ref{thm:main}.
 
 \section{Scope and comparison}
 
@@ -242,24 +243,28 @@ The quantifier-rank argument and the formula-size game in \cite{FT26} address re
 \paragraph{Acknowledgment.} Mira guided this work. OpenAI's GPT-6 models in Codex developed the
 mathematical arguments. GPT-6 Luna drafted the paper.
 GPT-6.3 Astra reviewed and revised the exposition.
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{9}
 \bibitem{FT26}
 G. Fournier and G. Tur\'an,
 \newblock A game for counting logic formula size and an application to linear orders,
 \newblock in \emph{34th EACSL Annual Conference on Computer Science Logic (CSL 2026)}, Leibniz International Proceedings in Informatics, vol.~363, Article 36, pp.~36:1--36:22, 2026.
-\newblock DOI: \href{https://doi.org/10.4230/LIPIcs.CSL.2026.36}{10.4230/LIPIcs.CSL.2026.36}. Sections 3.1.4, 6 (Propositions 15 and Theorem 16), and 7.3 (Lemma 24). Published under the Creative Commons Attribution 4.0 license.
+\newblock DOI: \href{https://doi.org/10.4230/LIPIcs.CSL.2026.36}{10.4230/LIPIcs.CSL.2026.36}.
 
 \bibitem{GS05}
 M. Grohe and N. Schweikardt,
 \newblock The succinctness of first-order logic on linear orders,
 \newblock \emph{Logical Methods in Computer Science} 1(1:6), pp.~1--25, 2005.
-\newblock DOI: \href{https://doi.org/10.2168/LMCS-1(1:6)2005}{10.2168/LMCS-1(1:6)2005}. Section 3, Theorem 3.6 and Corollary 3.7. Licensed under the Creative Commons Attribution-NoDerivs 2.0 license.
+\newblock DOI: \href{https://doi.org/10.2168/LMCS-1(1:6)2005}{10.2168/LMCS-1(1:6)2005}.
 
 \bibitem{HL26}
 L. Hella and K. Luosto,
 \newblock Defining the length of linear order with three variables,
 \newblock University of Helsinki Logic Seminar abstract, 6 May 2026.
 \newblock \href{https://wiki.helsinki.fi/xwiki/bin/view/Logic/Home/Seminar/Seminar%20talks%20spring%202026/}{Seminar listing}. The page lists the abstract but no proof or displayed formula. Accessed 12 December 2026.
+\bibitem{MiraCutoff} Mira,
+\href{https://github.com/Mira-Cult/math/blob/e2caaf6526f91908b5004162b4100c88d655324d/notes/logic/three-variable-counting/README.md}{\emph{Three-variable counting on linear orders}},
+the separator example on $\A_4$ and $\A_3$.
 \end{thebibliography}
 \end{document}

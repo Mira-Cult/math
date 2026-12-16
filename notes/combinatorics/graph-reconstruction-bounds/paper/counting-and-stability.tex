@@ -19,9 +19,9 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The ordinary deck of a finite simple graph is the multiset of its unlabeled one-vertex deletions. At most $(n!)^{2/(n-2)}\sim n^2/e^2$ nonisomorphic graphs have the same $n$-card deck, for $n\ge3$. We prove this by counting labeled graphs and using the fact that each edge survives exactly $n-2$ deletions. This answers the polynomial preimage question of Hemaspaandra, Hemaspaandra, Spakowski and Watanabe and, by their theorem, places recognition of legitimate decks in the counting class $\LWPP$.
+The ordinary vertex deck of a finite simple graph is the multiset of its unlabeled one-vertex deletions. For every legitimate $n$-card deck with $n\ge3$, at most $(n!)^{2/(n-2)}=(1+o(1))\,n^2/e^2$ nonisomorphic graphs share that deck. We prove this by applying Shearer's projection inequality to all labeled parents, using that each edge survives exactly $n-2$ deletions. This resolves the polynomial preimage question of Hemaspaandra, Hemaspaandra, Spakowski and Watanabe and, by their theorem, places recognition of legitimate decks in $\LWPP$, a counting class defined by prescribed nonzero acceptance gaps depending only on input length.
 
-For all sufficiently large $n$, any $n$-vertex graph that is not uniquely determined by its deck has linearly many disjoint pairs of vertices whose neighborhoods differ at only $O(\log n)$ other vertices. We use one such pair to show that $O(\log n)$ edge edits suffice to make any graph of this order reconstructible. The full collection of disjoint pairs yields a robustness bound. Suppose edges occur independently with probabilities in $[\beta,1-\beta]$ and $\beta n/\log n\to\infty$. For an absolute $c>0$ and all sufficiently large $n$, with probability at least $1-\exp(-c\beta n^2)$ every graph within $c\beta n^2$ edits of the sample is reconstructible.
+For $n\ge2^{20}$, any nonreconstructible $n$-vertex graph has more than $n/320$ disjoint vertex pairs whose neighborhoods differ on at most $\lceil320\log_2 n\rceil$ other vertices. We prove this by contraposition using a small resolving landmark set, independent-set polynomials evaluated at $-(2+\sqrt{2})$, and a permutation-group motion bound of Kempe, Pyber and Shalev. One pair yields a polynomial-time edit of at most $\lceil320\log_2 n\rceil+12\lceil2\log_2 n\rceil$ edges, incident to at most two vertices, to a reconstructible graph, giving an $O(\log n)$ covering radius for all $n\ge3$. Using the full matching, if edges are independent with probabilities in $[\beta,1-\beta]$ for $0<\beta\le1/2$ and $\beta n/\log n\to\infty$, then for $c=10^{-4}$ and all sufficiently large $n$, uniformly over allowed probabilities, every graph within $\lfloor c\beta n^2\rfloor$ edits of the sample is reconstructible with probability at least $1-\exp(-c\beta n^2)$.
 \end{abstract}
 
 \section{The size and location of the ambiguity}
@@ -39,13 +39,15 @@ For every legitimate deck $D$ of order $n\ge3$,
 \[
 p(D)\le (n!)^{2/(n-2)}=(1+o(1))\,n^2/e^2 .
 \]
-More precisely, if $b(D)$ is the number of graphs on $[n-1]$ whose unlabeled type is a card of $D$, then $p(D)\le b(D)^{2/(n-2)}$.
+More precisely, if $b(D)$ is the number of graphs on $[n-1]=\{1,\dots,n-1\}$ whose unlabeled type is a card of $D$, then $p(D)\le b(D)^{2/(n-2)}$.
 \end{theorem}
 
 The distinction between $p(D)$ and $b(D)$ is useful. The former counts \emph{unlabeled parents}; the latter counts \emph{labeled cards}, ignoring repetitions of a card type. Given a single parent, every one of those $b(D)$ cards can be seen by deleting any prescribed label after a suitable relabeling of the parent. Thus a large card family forces \emph{each} parent to have many labeled representatives. The proof compares this lower bound with the number of full graphs the card family can support.
 
 For example, take the deck of a graph with one edge and $14$ isolated vertices. Each labeled card on $15$ vertices is either edgeless or has one edge, so $b(D)=1+\binom{15}{2}=106$. Since $106^2<2^{14}$, Theorem~\ref{thm:main} gives $p(D)<2$. Legitimacy then forces uniqueness.
 
+\subsection*{Near-twins and metric stability}
+In Section~\ref{geo:section} we prove that for $n\ge2^{20}$ any nonreconstructible $n$-vertex graph contains more than $n/320$ disjoint vertex pairs whose neighborhoods differ on at most $\Delta=\lceil320\log_2 n\rceil$ other vertices (Theorem~\ref{geo:matching}). Section~\ref{edit:toward} uses one pair to construct in polynomial time a reconstructible graph within $\Delta+12\lceil2\log_2 n\rceil$ edits incident to at most two vertices (Theorem~\ref{edit:cover}), giving an $O(\log n)$ covering radius for all $n\ge3$. Section~\ref{edit:random} uses the full matching to show that for independent edge probabilities in $[\beta,1-\beta]$ with $0<\beta\le1/2$ and $\beta n/\log n\to\infty$, for all sufficiently large $n$ and uniformly over the allowed probabilities, an edit ball of radius $\lfloor10^{-4}\beta n^2\rfloor$ stays reconstructible with probability at least $1-\exp(-10^{-4}\beta n^2)$ (Theorem~\ref{edit:ball}). None of these results settles uniqueness or gives a positive lower bound on edit distance.
 \section{Counting by projections}
 We recall the finite form of Shearer's inequality~\cite{shearer}; compare the uniform-cover method for hereditary hypergraph families of Bollob\'as and Thomason~\cite{bt}. For a set of words $U$ on finitely many coordinates, write $P_A(U)$ for the set of restrictions of its words to a set $A$ of coordinates.
 \begin{lemma}\label{lem:proj}
@@ -76,7 +78,7 @@ View $U$ as a set of binary words indexed by the unordered pairs of $[n]$. A pai
  (p(D)b(D))^{n-2}\le |U|^{n-2}
  \le \prod_{i=1}^n |\pi_i(U)| = b(D)^n .
 \]
-Division proves the bound in terms of $b(D)$. Any parent has at most $n!$ labeled representatives, so $b(D)\le n!$. The asymptotic estimate follows from Stirling's formula.
+Since $D$ is legitimate, $b(D)\ge1$, so dividing by $b(D)^{n-2}$ gives $p(D)\le b(D)^{2/(n-2)}$. Any parent $G$ has at most $n!$ labeled representatives, so $b(D)\le|O_G|\le n!$, yielding the first bound. The asymptotic estimate follows from Stirling's formula.
 \end{proof}
 
 \section{Recognizing legitimate decks}
@@ -96,6 +98,7 @@ Membership in $\LWPP$ does not provide a deterministic polynomial-time recogniti
 
 \paragraph{Acknowledgment.} Under Mira's guidance, OpenAI's GPT Astra 6.2 found the proofs and drafted this paper. The arguments were also checked independently with AI assistance.
 GPT-6.3 Astra reviewed and revised the exposition.
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{9}
 \bibitem{acht} J. Asilis, X. Chen, D. Hansen and S.-H. Teng,

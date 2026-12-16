@@ -24,7 +24,7 @@ Baker and Harman~\cite[Theorem~1]{BH1998}, for every sufficiently large
 integer \(x\) there are \(L\gg_\beta x/(\log x)^{C_\beta}\) primes
 in \((x,2x]\) whose predecessors have no prime factor exceeding
 \(x^\beta\), for a fixed \(C_\beta>1\). Take \(\mathcal L\) to be the
-set of these primes and put \(Y=x\). Write
+set of these primes. Write
 \[
  Q=\prod_{p\in\mathcal L}p,\qquad
  R=x^4\prod_{\substack{r\le x^\beta\\r\ {\rm prime}}}
@@ -47,12 +47,12 @@ Separating primes at \(\sqrt z\) gives the claimed bound for \(\pi(z)\).
 \noindent\emph{Many cancelled words at each selected period.}
 Set
 \[
- k=\left\lfloor\frac{Y^\kappa L}{8Y}\right\rfloor,
- \qquad j=\lfloor k\log_3Y\rfloor .
+ k=\lfloor x^{\kappa-1}L/8\rfloor,
+ \qquad j=\lfloor k\log_3 x\rfloor .
 \]
-Since \(Y=x\), we have
-\(k\gg x^\kappa/(\log x)^{C_\beta}\) for large \(x\). Also \(L\le2Y\),
-so \(k\ll x^\kappa\), \(1\le k<L\), and \(j\ll x^\kappa\log x<R\).
+Then \(k\gg_\beta x^\kappa/(\log x)^{C_\beta}\) for sufficiently
+large \(x\). Also \(L\le x\), so \(k\ll x^\kappa\), \(1\le k<L\), and
+\(j\ll x^\kappa\log x<R\).
 
 For each positive multiple \(n\) of \(R\) let
 \[
@@ -91,20 +91,20 @@ For a uniform residue modulo \(Q\), the events \(p\mid X_n\),
 theorem. The probability of exactly \(k\) successes in that model
 is at least
 \[
- \binom Lk(2Y)^{-k}(1-1/Y)^L
-   \gg \left(\frac{L}{2Yk}\right)^k,
+ \binom Lk(2x)^{-k}(1-1/x)^L
+   \gg \left(\frac{L}{2xk}\right)^k,
 \]
-since \(\binom Lk\ge(L/k)^k\) and \(L\le2Y\).
+since \(\binom Lk\ge(L/k)^k\) and \(L\le x\).
 This lower bound is at least \(\exp(-O(x^\kappa\log x))\),
-using \(L/(2Yk)\ge1/(2Y)\). The uniform Fourier error is
+using \(L/(2xk)\ge1/(2x)\). The uniform Fourier error is
 negligible compared with it. It follows that at least
-a constant times \(2^n(L/(2Yk))^k\) Cantor words have exactly
+a constant times \(2^n(L/(2xk))^k\) Cantor words have exactly
 \(k\) selected primes dividing \(X_n\).
 
 Each such word represents the point \(2X_n/(3^n-1)\).
 The common divisor of its displayed numerator and denominator
-is at least \(Y^k\ge3^j\); its actual reduced denominator is
-therefore at most \(3^{n-j}\) and is prime to \(3\).
+is at least \(x^k\ge3^j\), so its reduced denominator is
+at most \(3^{n-j}\) and is prime to \(3\).
 For fixed \(n\) the fractions are distinct because the numerators
 at the common denominator \(3^n-1\) are distinct. Shorter least
 periods cause no duplication at this fixed \(n\), and we do not
@@ -112,8 +112,8 @@ need disjointness across lengths. Indeed, different indices in
 \eqref{eq:normalized-preperiod} correspond to different exact
 denominator valuations at \(3\) after attaching prefixes. Thus
 \[
- F_{n-j}\gg 2^j\left(\frac{L}{2Yk}\right)^k
-      \ge \frac12\left(\frac{Y^\kappa L}{2Yk}\right)^k
+ F_{n-j}\gg 2^j\left(\frac{L}{2xk}\right)^k
+      \ge \frac12\left(\frac{x^{\kappa-1}L}{2k}\right)^k
       \ge \tfrac12\,4^k .
 \]
 The indices \(n-j\) form a progression of positive integers with
@@ -122,13 +122,14 @@ spacing \(R\), starting at \(R-j\).
 \smallskip
 \noindent\emph{Averaging over the progression.}
 For \(M\ge4R\) there are at least \(M/(2R)\) such indices less
-than \(M\). Consequently there is an absolute \(c_1>0\) such that
+than \(M\). Consequently there is a constant \(c_1=c_1(\beta)>0\) such that
 \[
- \frac1M\sum_{m<M}F_m\gg \frac{4^k}{R}
+ \frac1M\sum_{0\le m<M}F_m\gg \frac{4^k}{R}
      \ge\exp\left(c_1\frac{x^\kappa}{(\log x)^{C_\beta}}\right)
 \]
-for large \(x\), because \(\log R=O(x^\beta)\) and \(\beta<\kappa\).
-For each sufficiently large \(M\), take
+for sufficiently large \(x\), because
+\(k\gg_\beta x^\kappa/(\log x)^{C_\beta}\), \(\log R=O(x^\beta)\),
+and \(\beta<\kappa\). For each sufficiently large \(M\), take
 \(x=\lfloor a(\log M)^{1/\beta}\rfloor\) for a sufficiently small
 fixed \(a>0\). The bound \(\log R\ll x^\beta\) ensures \(R\le M^{1/2}\),
 so \(M\ge4R\). The lower bound for the average becomes
@@ -136,8 +137,10 @@ so \(M\ge4R\). The lower bound for the average becomes
  \exp\left(c_2\frac{(\log M)^{\kappa/\beta}}
                         {(\log\log M)^{C_\beta}}\right)
 \]
-up to a constant depending on \(\beta\), with \(c_2>0\). Inserting this in
-the preperiod identity bounds \((N_C(3^M)-P(3^M))/(2^M M)\) from below.
+up to a constant factor depending on \(\beta\), with
+\(c_2=c_2(\beta)>0\). Inserting this in the preperiod identity
+\eqref{eq:normalized-preperiod} bounds
+\((N_C(3^M)-P(3^M))/(2^M M)\) from below.
 
 For arbitrary large \(T\), put \(M=\lfloor\log_3T\rfloor\).
 The numerator \(N_C(T)-P(T)\) counts the points of positive denominator
@@ -156,8 +159,8 @@ and proves the theorem.
 \end{proof}
 
 The argument also shows that the averages
-\(M^{-1}\sum_{m<M}F_m\) tend to infinity, rather than being large
-only along a subsequence. The lower bound does not determine the
+\(M^{-1}\sum_{0\le m<M}F_m\) tend to infinity along the full sequence
+of integers \(M\). The lower bound does not determine the
 optimal subpower factor in \(N_C(T)\).
 
 \begin{proof}[Proof of Theorem~\ref{thm:lower-cylinders}]

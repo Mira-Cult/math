@@ -28,6 +28,7 @@
 \author{Mira}
 \date{12 December 2026}
 
+\hypersetup{pdfauthor={Mira}}
 \begin{document}
 \maketitle
 
@@ -62,7 +63,7 @@ The first three positive terms are polynomials in $h$. The identities $\gamma_2(
 \left\lfloor\frac{3h+2}{2}\right\rfloor
 \quad\cite[Theorem 1, p.~2]{NathansonOBryant}.
 \]
-Thus $\gamma_4$ is a quasipolynomial of period two. In 2025, O'Bryant recorded a period-six conjectural formula for $\gamma_5$ and asked whether all fixed terms eventually have formulas of this kind. At that time quasipolynomiality was known only for the first four terms, and he expressed doubt that it persists at every index \cite[Section 4, pp.~6--7, and Section 7, p.~12]{OBryant}. The fifth-term formula, including its exceptional value at $h=4$, is proved separately in the \href{https://github.com/Mira-Cult/math/blob/7f4b795ce07c9d5318fa052b767281559d46b321/notes/combinatorics/greedy-bh-fifth-term/README.md}{fifth-term account}.
+Thus $\gamma_4$ is a quasipolynomial of period two. In 2025, O'Bryant recorded a period-six conjectural formula for $\gamma_5$ and asked whether all fixed terms eventually have formulas of this kind. At that time quasipolynomiality was known only for the first four terms, and he expressed doubt that it persists at every index \cite[Section 4, pp.~6--7, and Section 7, p.~12]{OBryant}. The fifth-term formula, including its exceptional value at $h=4$, is proved separately in the fifth-term account \cite{FifthTerm}.
 
 Here we prove eventual quasipolynomiality at every fixed index. The proof reduces the greedy choice to a one-parameter family in parametric Presburger arithmetic. The obstacle to linearity is a product $rx$, where both the candidate $x$ and the excess multiplicity $r$ of $x$ in a collision are unknown. We restrict the search to an interval that contains the greedy choice and on which $r$ is bounded in terms of $k$ alone. Testing each possible $r$ separately makes the collision test linear in $x$, with $h$ as its sole parameter. A selection theorem of Bogart, Goodrick, and Woods then gives an eventual quasipolynomial choice \cite[Theorem 1.15, Property 3]{BGW}. We include the reduction and an elementary digit argument that explains its effectivity.
 
@@ -122,7 +123,7 @@ For every $k\geq1$ and $h\geq2$,
 \begin{equation}\label{eq:growth}
 \frac{h^{k-1}}{k!}\leq\gamma_k(h)\leq1+h+\cdots+h^{k-1}<2h^{k-1}.
 \end{equation}
-Moreover, in any witness \eqref{eq:collision} for a trial $x$ satisfying
+Moreover, when $k\geq2$, in any witness \eqref{eq:collision} for a trial $x$ satisfying
 \begin{equation}\label{eq:trialrange}
 x>\gamma_{k-1},\qquad k!x\geq h^{k-1},\qquad x\leq h\gamma_{k-1}+1,
 \end{equation}
@@ -135,9 +136,9 @@ An admissible set $\{0,\gamma_1,\ldots,\gamma_k\}$ has $\binom{h+k}{k}$ distinct
 h\gamma_k+1\geq\binom{h+k}{k}
 =\frac{(h+1)\cdots(h+k)}{k!}\geq1+\frac{h^k}{k!}.
 \]
-This proves the lower bound. For the upper bound, $x=h\gamma_{k-1}+1$ is safe. By \eqref{eq:collision}, a collision using different numbers of copies of $x$ would require $x\leq rx=d\cdot g\leq h\gamma_{k-1}$. Equal numbers of $x$ reduce to a collision among the old terms. Thus $\gamma_k\leq h\gamma_{k-1}+1$, and iteration from $\gamma_1=1$ gives \eqref{eq:growth}.
+This proves the lower bound. For the upper bound, $\gamma_1=1$ satisfies \eqref{eq:growth}. For $k\geq2$, put $g=(\gamma_1,\ldots,\gamma_{k-1})$ and $G=\gamma_{k-1}$. The trial $x=hG+1$ is safe. By \eqref{eq:collision}, a collision using different numbers of copies of $x$ would require $x\leq rx=d\cdot g\leq hG$. Equal numbers of $x$ reduce to a collision among the old terms. Thus $\gamma_k\leq h\gamma_{k-1}+1$, and iteration from $\gamma_1=1$ gives \eqref{eq:growth}.
 
-For a witness in the range \eqref{eq:trialrange},
+For $k\geq2$ and a witness in the range \eqref{eq:trialrange},
 \[
 rx=d\cdot g\leq \pos(d)G\leq hG<2h^{k-1}.
 \]
@@ -155,13 +156,21 @@ d\cdot g(h)=rx
 \]
 is linear in the variables $(d,x)$ with polynomial coefficients in the single parameter $h$. The restrictions on $x$ in \eqref{eq:trialrange} have the same form.
 
-Define $S_h$ to consist of the integers $x$ in \eqref{eq:trialrange} for which no witness \eqref{eq:collision} exists and for which every smaller integer in the range has a witness. The counting estimate excludes every candidate below the lower bound in \eqref{eq:trialrange}. The upper endpoint $hG+1$ is itself admissible, so the least admissible candidate cannot exceed it. Thus $S_h$ is the singleton $\{\gamma_k(h)\}$ for all sufficiently large $h$. Its definition uses Boolean operations, integer quantifiers, addition, inequalities, and coefficients that are polynomials in $h$. After clearing constant denominators and writing $h=Mt+r_0$ on the chosen residue class, $S_{Mt+r_0}$ is a parametric Presburger family in the sense of Bogart, Goodrick, and Woods \cite[Definition 1.3]{BGW}.
+Define $S_h$ to consist of the integers $x$ in \eqref{eq:trialrange} for which no witness \eqref{eq:collision} exists and for which every smaller integer in the range has a witness. The counting estimate excludes every candidate below the lower bound in \eqref{eq:trialrange}. The upper endpoint $h\gamma_{k-1}(h)+1$ is itself admissible, so the least admissible candidate cannot exceed it. Thus $S_h$ is the singleton $\{\gamma_k(h)\}$ for all sufficiently large $h$. Its definition uses Boolean operations, integer quantifiers, addition, inequalities, and coefficients that are polynomials in $h$. After clearing constant denominators and writing $h=Mt+r_0$ on the chosen residue class, $S_{Mt+r_0}$ is a parametric Presburger family in the sense of Bogart, Goodrick, and Woods \cite[Definition 1.3]{BGW}.
 
-The selection conclusion in Bogart, Goodrick, and Woods \cite[Theorem 1.15, Property 3]{BGW} gives an eventually quasipolynomial choice from each nonempty fiber. Since the fibers here are singletons, that choice equals $\gamma_k(Mt+r_0)$. Combining the finitely many preceding residue classes gives an eventual quasipolynomial for $\gamma_k(h)$.
+The selection conclusion in Bogart, Goodrick, and Woods \cite[Theorem 1.15, Property 3]{BGW} gives an eventually quasipolynomial choice from each nonempty fiber. Since the fibers here are singletons, that choice equals $\gamma_k(Mt+r_0)$. Combining the finitely many preceding residue classes gives an eventual quasipolynomial for $\gamma_k(h)$. Subsection~\ref{subsec:effective} gives an elementary base-$h$ elimination showing that a valid modulus and threshold are effectively computable at each induction step.
 
-\subsection{Why the construction is effective}
+Finally, the counting and safe-trial estimates in Lemma~\ref{lem:growth} give, on every residue class,
+\[
+\frac{1}{k!}\leq\liminf_{h\to\infty}\frac{\gamma_k(h)}{h^{k-1}}
+\leq\limsup_{h\to\infty}\frac{\gamma_k(h)}{h^{k-1}}\leq1.
+\]
+Since each constituent is a polynomial, its degree is exactly $k-1$, and its leading coefficient belongs to $[1/k!,1]$.
+\end{proof}
 
-To compute a modulus and a threshold, we first express the candidate in base $h$. The carries in the resulting comparisons range over a fixed finite set. Once we fix the carries, ordinary Presburger arithmetic suffices to determine each digit as an eventual affine function on suitable progressions.
+\subsection{Why the construction is effective}\label{subsec:effective}
+
+In the induction step above, fix a residue class on which $\gamma_1,\ldots,\gamma_{k-1}$ are known rational polynomials. To compute a modulus and a threshold for $\gamma_k$ on this class, we first express the candidate in base $h$. The carries in the resulting comparisons range over a fixed finite set. Once we fix the carries, ordinary Presburger arithmetic suffices to determine each digit as an eventual affine function on suitable progressions.
 
 In the trial range, $x<2h^{k-1}\leq h^k$. Write its unique base-$h$ expansion
 \[
@@ -169,22 +178,22 @@ x=x_0+x_1h+\cdots+x_{k-1}h^{k-1},\qquad 0\leq x_i<h.
 \]
 Each coefficient $d_i$ in a witness lies in $[-h,h]$. After clearing the constant denominators in the preceding polynomials, every comparison in the finite collision test or in the range conditions reduces to a sign test on
 \begin{equation}\label{eq:polytest}
-V=\sum_{i=0}^{m} A_i(u)h^i,
+V=\sum_{i=0}^{D} A_i(u)h^i,
 \end{equation}
-where $u$ is a tuple of bounded integer variables, each $A_i$ is an integral affine function of $u$, and $|A_i(u)|\leq Ch$ for a computable constant $C\geq 1$. A strict comparison reduces to a weak comparison by integrality.
+where each entry of the integer tuple $u$ has absolute value at most $h$, each $A_i$ is an integral affine function of $u$, and $|A_i(u)|\leq Ch$ for a computable constant $C\geq1$. A strict comparison reduces to a weak comparison by integrality.
 
-For $V\geq0$, introduce nonnegative base-$h$ digits for a slack $s=V$:
+For $V\geq0$, write a nonnegative slack $s=V$ in base $h$ as
 \[
-s=y_0+y_1h+\cdots+y_mh^m,
-\qquad 0\leq y_i<h\ (i<m),\qquad 0\leq y_m\leq 2Ch.
+s=y_0+y_1h+\cdots+y_Dh^D,
+\qquad 0\leq y_i<h\ (i<D),\qquad 0\leq y_D\leq 2Ch.
 \]
-The bound $|V|\leq2Ch^{m+1}$ guarantees that such digits exist exactly when $V\geq0$. Set $B_i=A_i-y_i$ for this test and $B_i=A_i$ for a direct
-test of $V=0$. In either case $|B_i|\le C'h$ with $C'=3C$.
+The bound $|V|\leq2Ch^{D+1}$ guarantees that such digits exist exactly when $V\geq0$. Set $B_i=A_i-y_i$ for this test and $B_i=A_i$ for a direct
+test of $V=0$. In either case $|B_i|\leq C'h$ with $C'=3C$.
 The required equality $\sum_i B_i h^i=0$ is equivalent to the carry equations
 \begin{equation}\label{eq:carries}
-B_i+c_{i-1}=hc_i\quad(0\leq i\leq m),\qquad c_{-1}=c_m=0.
+B_i+c_{i-1}=hc_i\quad(0\leq i\leq D),\qquad c_{-1}=c_D=0.
 \end{equation}
-The carries are bounded integers. Reduce the equality modulo $h$, divide by $h$, and repeat. For $h\geq2$, induction gives $|c_i|\le C'+2C'/h\le 2C'$. Conversely, multiplying \eqref{eq:carries} by $h^i$ and summing recovers the equality. Disjoining over the finitely many carry tuples makes all remaining tests ordinary linear arithmetic in $h$, the digits, and the signed coefficients.
+The carries are bounded integers. Reduce the equality modulo $h$, divide by $h$, and repeat. For $h\geq2$, induction gives $|c_i|\leq C'+2C'/h\leq 2C'$. Conversely, multiplying \eqref{eq:carries} by $h^i$ and summing recovers the equality. Disjoining over the finitely many carry tuples makes all remaining tests ordinary linear arithmetic in $h$, the digits, and the signed coefficients.
 
 Order the tuples $(x_0,\ldots,x_{k-1})$ by the value they represent, comparing from the highest digit. The condition that the chosen tuple is least is expressible by excluding any smaller tuple satisfying the same finite tests. Projecting onto a digit gives a graph with a unique output for each sufficiently large $h$ in the residue class.
 
@@ -213,16 +222,6 @@ one integer. Totality ensures a surviving conjunction, and all survivors
 give the same rational-affine value of $x_i$ for large $h$. The residue
 splits and the last crossings of the affine bounds are computable.
 Reassembling the digits gives a quasipolynomial for $x$ and computes its modulus and threshold. This is a bounded one-parameter version of the reductions in Section 4 of \cite{BGW}.
-
-\subsection{Exact degree and leading coefficients}
-
-The counting and safe-trial estimates in Lemma~\ref{lem:growth} give, on every residue class,
-\[
-\frac{1}{k!}\leq\liminf_{h\to\infty}\frac{\gamma_k(h)}{h^{k-1}}
-\leq\limsup_{h\to\infty}\frac{\gamma_k(h)}{h^{k-1}}\leq1.
-\]
-Since each constituent is a polynomial, its degree is exactly $k-1$, and its leading coefficient belongs to $[1/k!,1]$. This completes the proof of Theorem~\ref{thm:main}.
-\end{proof}
 
 \begin{remark}
 The degree statement does not identify the leading coefficient. Different residue classes may have different leading coefficients. Nor does the theorem imply a common period as the index grows.
@@ -271,7 +270,7 @@ For the converse, take any feasible $(y,u)$. For fixed integers $A,B>0$, define 
 w_i=\lfloor hy_i\rfloor-A\quad(1\leq i\leq d),\qquad
 w_{d+1}=\lceil hu\rceil+B.
 \]
-These digits need not be canonical. Their evaluation $x=w\cdot(\gamma_1,\ldots,\gamma_{d+1})$ is $cu h^{k-1}+O(h^{k-2})$, so $x>\gamma_{k-1}$ for large $h$. A collision multiplier satisfies $m\leq k!$ for large $h$: the ratio $h\gamma_{k-1}/x$ tends to $1/u\leq k!$, so it is eventually less than $k!+1$. The lower $d$ coordinates of the collision representation $mw+Kn$ are bounded in absolute value by $h$. Since $w/h\to(y,u)$ and the first $d$ rows of $K/h$ tend to the invertible matrix $L$, this confines $n$ to a fixed finite set depending on $L$ and $\mathcal Q$, but not on $A,B$, once $h$ is large for the chosen constants.
+These digits need not be canonical. Their evaluation $x=w\cdot(\gamma_1,\ldots,\gamma_{d+1})$ is $cu h^{k-1}+O(h^{k-2})$, so $x>\gamma_{k-1}$ for large $h$. A collision multiplier satisfies $m\leq k!$ for large $h$. Indeed, the ratio $h\gamma_{k-1}/x$ tends to $1/u\leq k!$, so it is eventually less than $k!+1$. The lower $d$ coordinates of the collision representation $mw+Kn$ are bounded in absolute value by $h$. Since $w/h\to(y,u)$ and the first $d$ rows of $K/h$ tend to the invertible matrix $L$, this confines $n$ to a fixed finite set depending on $L$ and $\mathcal Q$, but not on $A,B$, once $h$ is large for the chosen constants.
 
 We now choose $A$ and then $B$ to handle equality in \eqref{eq:limit-test}. Over the finite set of pairs $(m,n)$, let $C$ bound the absolute values of the entries of $Kn-h(Ln,0)$ for all sufficiently large $h$. Put $z=my+Ln$.
 
@@ -325,7 +324,7 @@ The safe-trial estimate gives $c\leq1$. If $u_0=V_{d+1}/(2c)>1$, it also gives $
 
 The point $Lx$ need not lie in $\mathcal Q$. Translate it by an element of $L\Z^d$ and reduce its coordinates into $\mathcal Q$, using the upper triangular form of $L$ from last coordinate to first. This does not change whether a violation exists, since replacing $y$ by $y+Lz$ only reindexes $n$ by $mz$. Thus a point with no violation gives an allowed $y$ in Proposition~\ref{prop:leading}.
 
-For each such $m$, averaging over $x$ gives the expected number \(W_d(mu)/c\) of violating translates. Under \(w=mx+n\), almost every point is counted \(m^d\) times as \(n\) ranges over \(\mathbb Z^d\); that factor cancels the Jacobian \(m^d\) of the change from \(x\) to \(w\). The map \(w\mapsto Lw\) changes volume by \(c\).
+For each such $m$, averaging over $x$ gives the expected number $W_d(mu)/c$ of violating translates. Under $w=mx+n$, almost every point is counted $m^d$ times as $n$ ranges over $\Z^d$, and that factor cancels the Jacobian $m^d$ of the change from $x$ to $w$. The map $w\mapsto Lw$ changes volume by $c$.
 
 The polynomial $W_d$ is strictly decreasing for $d\geq1$. Since $c\leq1$ and $V_{d+1}/2>1/k!$, we have $u_0>1/k!$. For $u_0$, its right Riemann sum satisfies
 \[
@@ -354,19 +353,19 @@ Then
 \end{lemma}
 
 \begin{proof}
-For $i=2$, use $\gamma_1=1$, $\gamma_2=h+1$, and $\gamma_3=h^2+h+1$. Assume $i\geq3$. If $a_i\geq a_{i-1}$, the assertion is immediate. Suppose $a_i<a_{i-1}$ and refine the progression so the normalized Euclidean digits of $\gamma_{i+1}$ in the preceding terms have limits. At the step choosing $\gamma_{i+1}$, write the limiting lower digits as $(y,b)$ and the top digit as $a_i$. The coordinate $b$ corresponds to $\gamma_{i-1}$. The digit bounds give $0\leq b\leq a_{i-1}$.
+For $i=2$, use $\gamma_1=1$, $\gamma_2=h+1$, and $\gamma_3=h^2+h+1$. Assume $i\geq3$. If $a_i\geq a_{i-1}$, the assertion is immediate. Suppose $a_i<a_{i-1}$. Consider any subprogression of $h\equiv r\pmod P$ on which $\gamma_1,\ldots,\gamma_{i-2}$ are polynomials and the Euclidean digits through $\gamma_{i+1}$ are eventually affine. On such a subprogression, $a_{i-1}$ and $a_i$ remain unchanged, while the limiting lower digits $(y,b)$ of $\gamma_{i+1}$ and the matrix $L$ may depend on the subprogression. Here $b$ corresponds to $\gamma_{i-1}$, the top digit is $a_i$, and the digit bounds give $0\leq b\leq a_{i-1}$.
 
-We claim that every such refinement satisfies
+We claim that on every such subprogression,
 \begin{equation}\label{eq:bwindow}
 a_{i-1}-a_i\leq b<a_{i-1}.
 \end{equation}
-For the first inequality, use the matrix $L$ in Proposition~\ref{prop:leading} for step $i+1$. Deleting its last row and column gives the matrix for step $i$. In the feasibility tests \eqref{eq:limit-test}, set the last carry equal to zero and combine the last two coordinates. Since $b$ and $a_i$ are nonnegative, this preserves both costs. Hence $(y,b+a_i)$ passes every collision test at step $i$. To apply minimality we must also check the allowed range for the top coordinate. If $b+a_i>1$, $a_{i-1}\leq b+a_i$ follows from $a_{i-1}\leq1$, a consequence of the safe-trial bound. If $b+a_i\leq1/i!$, taking the top coordinate to be $1/i!$ preserves all collision tests, but this contradicts $a_{i-1}>1/i!$. The latter strict inequality follows from Proposition~\ref{prop:volumebounds}, $c_{i-1}\leq1$, and
+For the first inequality, use the matrix $L$ in Proposition~\ref{prop:leading} for step $i+1$. Deleting its last row and column gives the matrix for step $i$. In the feasibility tests \eqref{eq:limit-test}, set the last kernel coordinate $n_{i-1}$ equal to zero and combine the last lower coordinate $b$ with the top coordinate $a_i$. Since $b$ and $a_i$ are nonnegative, this preserves both costs. Hence $(y,b+a_i)$ passes every collision test at step $i$. To apply minimality we must also check the allowed range for the top coordinate. If $b+a_i>1$, $a_{i-1}\leq b+a_i$ follows from $a_{i-1}\leq1$, a consequence of the safe-trial bound. If $b+a_i\leq1/i!$, taking the top coordinate to be $1/i!$ preserves all collision tests, but this contradicts $a_{i-1}>1/i!$. The latter strict inequality follows from Proposition~\ref{prop:volumebounds}, $c_{i-1}\leq1$, and
 \[
 \frac{V_{i-1}}{2^{i-1}}=\frac{\binom{2i-2}{i-1}}{2^{i-1}(i-1)!}\geq\frac1{(i-1)!}>\frac1{i!}.
 \]
 Thus in the remaining range minimality gives $a_{i-1}\leq b+a_i$.
 
-For the strict upper inequality in \eqref{eq:bwindow}, suppose $b=a_{i-1}$. Adding the last column of $L$ to $(y,b)$ makes its final coordinate zero and reindexes the carries $n$ by adding $m$ to the last coordinate for each multiplier $m$. Feasibility is unchanged. The other coordinates can be reduced back into their intervals $[0,a_j]$ successively, from last to first, using triangularity of $L$. Combining the final two coordinates now gives a feasible top coordinate $a_i$ at step $i$. It is in the allowed range because
+For the strict upper inequality in \eqref{eq:bwindow}, suppose $b=a_{i-1}$. Adding the last column of $L$ to $(y,b)$ makes its final coordinate zero and reindexes the kernel vector $n$ by adding $m$ to $n_{i-1}$ for each multiplier $m$. Feasibility is unchanged. The first $i-2$ coordinates can be reduced back into their intervals $[0,a_j]$ successively, from last to first, using the first $i-2$ columns of $L$ and triangularity, leaving the final coordinate zero. Combining the final two coordinates now gives a feasible top coordinate $a_i$ at step $i$. It is in the allowed range because
 \[
 a_i=\frac{c_{i+1}}{c_i}\geq c_{i+1}\geq\frac{V_i}{2^i}>\frac1{i!},
 \]
@@ -374,9 +373,9 @@ by Proposition~\ref{prop:volumebounds} and $c_i\leq1$. Minimality would imply $a
 
 Write $h=Pt+r$ and express $Pa_i=p/q$ in lowest terms. Polynomial division on this progression yields
 \[
-\frac{\gamma_{i+1}(h)}{\gamma_i(h)}=\frac pq t+A+O(1/t)
+\frac{\gamma_{i+1}(h)}{\gamma_i(h)}=\frac pq t+A+R(t)
 \]
-for a rational constant $A$. The fractional part of this quotient tends, on each further refinement, to $b/a_{i-1}$. Indeed, the remainder below the $\gamma_{i-1}$ digit is less than $\gamma_{i-1}$, and $\gamma_{i-1}/\gamma_i=O(1/h)$. By \eqref{eq:bwindow}, each limiting fractional part lies strictly between zero and one. As $t$ ranges over its $q$ residue classes, the limits are the $q$ equally spaced fractional parts of $(p/q)t+A$. None is zero, so the least is strictly less than $1/q$. Combining this with \eqref{eq:bwindow} gives
+for a rational constant $A$ and a rational function $R(t)=O(1/t)$. Fix any residue class $t\equiv t_0\pmod q$. By Theorem~\ref{thm:main}, refine it to a subprogression on which $\gamma_1,\ldots,\gamma_{i-2}$ are polynomials and the Euclidean digits through $\gamma_{i+1}$ are eventually affine. Since the remainder below the $\gamma_{i-1}$ digit is less than $\gamma_{i-1}$ and $\gamma_{i-1}/\gamma_i=O(1/h)$, the fractional part of $\gamma_{i+1}(h)/\gamma_i(h)$ tends along this subprogression to $b/a_{i-1}$. If $(p/q)t_0+A\in\Z$, then $R(t)$ eventually has constant sign or vanishes identically, forcing $b/a_{i-1}\in\{0,1\}$ and contradicting $0<a_{i-1}-a_i\leq b<a_{i-1}$ in \eqref{eq:bwindow}. Hence $(p/q)t_0+A\notin\Z$ for every $t_0$, and the fractional part of $(p/q)t_0+A$ equals $b/a_{i-1}$. As $t_0$ ranges over all $q$ residue classes modulo $q$, these $q$ equally spaced fractional parts omit zero, so the least is strictly less than $1/q$. Combining this with \eqref{eq:bwindow} gives
 \[
 1-\frac{a_i}{a_{i-1}}<\frac1q,
 \qquad
@@ -433,13 +432,13 @@ Finally, let $m=\max_{j\leq k}p_j$. Then
 \[
 Q_k\leq\lcm(1,2,\ldots,m)\leq4^m.
 \]
-For completeness, the last inequality follows by induction. For $m\geq2$, put $v=\lceil m/2\rceil$. For each prime $p$, the quotient $\lcm(1,\ldots,m)/\lcm(1,\ldots,v)$ has a factor $p$ precisely when the largest power $p^a\leq m$ exceeds $v$. In that case $p^a>m/2$, and Legendre's formula gives a factor $p$ in $\binom{m}{v}$ because
+For completeness, the last inequality follows by induction on $m\geq1$, the case $m=1$ being immediate. For $m\geq2$, put $v=\lceil m/2\rceil$. For each prime $p\leq m$, let $p^a\leq m$ be its largest power up to $m$. Since $p^{a-1}\leq m/2\leq v$, the quotient $\lcm(1,\ldots,m)/\lcm(1,\ldots,v)$ is squarefree and divisible by $p$ precisely when $p^a>v$. In that case $p^a>m/2$, and Legendre's formula gives a factor $p$ in $\binom{m}{v}$ because
 \[
 \left\lfloor\frac{m}{p^a}\right\rfloor-\left\lfloor\frac{v}{p^a}\right\rfloor-\left\lfloor\frac{m-v}{p^a}\right\rfloor=1.
 \]
 Thus the quotient divides $\binom{m}{v}$. For even $m$, $\binom{m}{v}\leq2^m$, and for odd $m$, the two equal central coefficients show $\binom{m}{v}\leq2^{m-1}$. The induction hypothesis at $v$ gives $\lcm(1,\ldots,m)\leq4^m$. The lower bound for $Q_k$ now yields $m\geq\log_4 k-O(1)$.
 
-If every term from some index $s$ onward were polynomial on one fixed progression of modulus $P$, Lemma~\ref{lem:ratio} would bound $\lceil1/(Pa_i)\rceil$ for every $i\geq s$ by the fixed value at the first such index. Hence all later ratios $a_i$ would be bounded below by a positive constant depending only on $P$ and $a_s$. Their products $c_i$ could then decrease at most exponentially. This contradicts the upper bound $c_i\leq V_{i-1}/2$ in Proposition~\ref{prop:volumebounds}, which decreases faster than every exponential by Stirling's formula. This proves the final assertion.
+If every term from some index $s\geq1$ onward were polynomial on one fixed progression of modulus $P$, applying Lemma~\ref{lem:ratio} successively for $i\geq s+1$ would bound $\lceil1/(Pa_i)\rceil$ for every $i\geq s$ by $\lceil1/(Pa_s)\rceil$. Hence $a_i\geq 1/(P\lceil1/(Pa_s)\rceil)$ for all $i\geq s$, so $c_j=c_s\prod_{i=s}^{j-1}a_i$ decreases at most exponentially as $j\to\infty$. This contradicts the upper bound $c_j\leq V_{j-1}/2$ in Proposition~\ref{prop:volumebounds}, which decreases faster than every exponential by Stirling's formula. This proves the final assertion.
 \end{proof}
 
 \section{Examples and scope}
@@ -458,8 +457,11 @@ Theorem~\ref{thm:period} concerns common progressions. It does not say that the 
 
 \section*{Acknowledgments}
 Mira guided this work. OpenAI's GPT-6 models in Codex developed the
-mathematical arguments and the accompanying code. GPT-6 Luna drafted the paper.
-GPT-6.3 Astra reviewed and revised the exposition.
+mathematical arguments. GPT-6 Luna drafted the paper, and GPT-6.3 Astra
+reviewed and revised the exposition.
+
+\par\smallskip
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{9}
 
@@ -469,6 +471,11 @@ T.~Bogart, J.~Goodrick, and K.~Woods,
 \newblock \emph{Discrete Analysis} (2017), Paper No.~4, 34 pp.
 \newblock DOI: \href{https://doi.org/10.19086/da.1254}{10.19086/da.1254};
 \newblock arXiv: \href{https://arxiv.org/abs/1608.08520v2}{1608.08520v2}.
+
+\bibitem{FifthTerm}
+Mira,
+\newblock Fifth-term account for the greedy $B_h$ sequence,
+\newblock \href{https://github.com/Mira-Cult/math/blob/7f4b795ce07c9d5318fa052b767281559d46b321/notes/combinatorics/greedy-bh-fifth-term/README.md}{Research note}.
 
 \bibitem{NathansonOBryant}
 M.~B.~Nathanson and K.~O'Bryant,

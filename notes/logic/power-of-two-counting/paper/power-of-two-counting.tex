@@ -18,6 +18,7 @@
 \author{Mira}
 \date{November 2026}
 
+\hypersetup{pdfauthor={Mira}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -25,8 +26,9 @@ The quantifier \(C_E\) tests whether a definable set has power-of-two
 cardinality. On every nonempty finite linear order, a single first-order
 formula using only order and at most three nested occurrences of \(C_E\)
 defines ordinary multiplication \(ab=c\) within that order. It follows
-that \(\FO_{\le}(C_E)\) captures DLOGTIME-uniform \(\TC\) on nonempty
-finite ordered words, answering a question of Hella, Kontinen, and Luosto.
+that first-order logic with linear order and \(C_E\) captures
+DLOGTIME-uniform \(\TC\) on nonempty finite ordered words, answering a
+question of Hella, Kontinen, and Luosto.
 We multiply small digits at depth two, then shift the digit products
 into place by counting disjoint intervals, one for each set bit.
 Adding the largest available power of two separately when needed
@@ -49,7 +51,9 @@ to \(E\), with all other variables treated as parameters. The empty
 set fails the test.
 The depth of a formula means its maximum nesting of \(C_E\) alone,
 after all abbreviations have been expanded. Ordinary first-order
-quantifiers do not add to this depth.
+quantifiers do not add to this depth. Write \(\FO_{\le}(C_E)\) for
+first-order logic with linear order and \(C_E\), together with unary
+letter predicates on ordered words.
 
 \begin{theorem}\label{thm:main}
 There is a formula of depth at most three in \(\FO_{\le}(C_E)\)
@@ -83,10 +87,11 @@ To leave room for this padding, we partition the order and sum the
 counts in the pieces. All set expressions below abbreviate unary
 formulas.
 
-For \(n\geq4\), find the largest power-sized prefix and suffix,
-each of size \(4P\). They are definable by testing prefixes and
-suffixes with \(C_E\) and maximizing under inclusion.
-They cover \([n]\), since \(4P\leq n<8P\).
+For \(n\geq4\), find the largest power-sized inclusive prefix
+\(\{x\leq u\}\) and inclusive suffix \(\{x\geq v\}\), each of size
+\(4P\). They are definable by testing inclusive prefixes and suffixes
+with \(C_E\) and maximizing under inclusion, which also covers the
+case \(n=4P\). They cover \([n]\), since \(4P\leq n<8P\).
 An interval of size \(2^d\) with \(d\geq1\) has a unique cut
 giving two power-of-two sizes, since two powers of two can sum to
 a power of two only when equal. Split the prefix and suffix twice in
@@ -106,17 +111,20 @@ strictly between \(2P\) and \(4P\). This detects inequality.
 Each \(W'\) is specified by the element of \(W\) at which it ends.
 
 For arbitrary sets, compare the intersection with each of the eight
-pieces to a prefix of size \(s\leq P\) by the small-set test.
+pieces to a prefix \([0,s)\) with \(s\leq P\) by the small-set test,
+so both sets have size at most \(P\).
 To add these eight counts, use quotient and remainder in base \(P\),
-with a remainder \(r<P\) and at most one carry at each of the eight
-steps. Small addition \(i+j=k\leq P\) compares \([i,k)\) and
-\([0,j)\) with the small-set test, requiring \(i\leq k\).
-Start at \(r=0\). For a new count \(s\), choose the next remainder
-\(r'<P\). Without a carry require \(r+s=r'\). With a carry require
-\(r+t=P\) and \(t+r'=s\) for some \(t\). Thus the number of carries
-is the quotient of the total by \(P\). Require equal final remainders
-and use a fixed Boolean condition on the two lists of eight carry
-bits to require equal quotients.
+with a running remainder \(r<P\) and at most one carry at each of the
+eight steps. Small addition \(i+j=k\leq P\) requires \(i\leq k\leq P\)
+and \(j\leq P\), and compares \([i,k)\) with \([0,j)\) via the
+small-set test, so both sets again have size at most \(P\).
+Start at \(r=0\). For a new piece count \(s\leq P\), choose the next
+remainder \(r'<P\). Without a carry require \(r+s=r'\). With a carry
+require \(r+t=P\) and \(t+r'=s\) for some \(t\leq P\). Thus every
+small-set comparison keeps both cardinalities at most \(P\), and the
+number of carries is the quotient of the total by \(P\). Require equal
+final remainders and use a fixed Boolean condition on the two lists of
+eight carry bits to require equal quotients.
 This works also for \(P=1\) and when a set is the whole domain.
 For \(n\leq3\), enumerate the four possible cardinalities with
 ordinary first-order formulas. This proves the claimed depth bound.
@@ -144,29 +152,33 @@ The zero-factor cases are immediate, so take \(x,y>0\).
 Let \(p\) be the least in-domain power of two at least \(x\), if
 there is one. The allowed starts are \(0\), the powers of two at
 least \(p\), and sums of two distinct such powers. Select the starts
-up to a cutoff which is itself a start. Compare this set to
-\([0,y)\) by \(\Eq\), require that the cutoff plus \(x-1\) is still
-in the domain, and compare the union of the length-\(x\) intervals
-at the selected starts to \([0,z)\) by \(\Eq\).
+up to a cutoff \(c\) which is itself a start. Compare this set to
+\([0,y)\) by \(\Eq\), require that \(c+(x-1)\) lies in the domain,
+and compare the union of the length-\(x\) intervals at the selected
+starts to \([0,z)\) by \(\Eq\), testing membership of \(v\) in the
+interval at start \(s\) by \(\exists d<x\,\Add(s,d,v)\) so the
+endpoint \(s+x\) is never formed.
 
 All these starts are distinct multiples of \(p\), so the intervals
-are disjoint. A successful test gives \(z=xy\). Membership in
+are disjoint, and every selected interval has size \(x\) even when
+\(c+x=n\). A successful test gives \(z=xy\). Membership in
 the start or interval set uses only first-order operations,
 \(P_2\), and truncated addition in parallel. The added layer
 for \(\Eq\) makes the depth at most two.
 
-To count starts, take \(t\) consecutive
-bit positions with weights \(p,2p,\ldots,2^{t-1}p\). Choosing zero,
-one or two of them gives \(1+t+\binom{t}{2}=1+t(t+1)/2\) distinct
+Fix an integer \(t\geq1\). Consider the \(t\) consecutive bits with
+weights \(p,2p,\ldots,2^{t-1}p\). Choosing zero,
+one, or two of them gives \(1+t+\binom{t}{2}=1+t(t+1)/2\) distinct
 starts no larger than \(p(2^t-1)\). Thus the
 test succeeds for a true product (with its arguments in the
-domain) if
+domain) if there exists \(t\geq1\) with
 \[
  n\ \geq\ p(2^t-1)+x,\qquad 1+t(t+1)/2\geq y.
  \tag{1}\label{eq:space}
 \]
-The first inequality also ensures that the \(t\) positions used here
-fit.
+Since \(t\geq1\) and \(x>0\), the first inequality gives
+\(p\leq p(2^t-1)<n\), so \(p\) and all \(t\) powers used here fit in
+the domain.
 
 To limit the number of intervals needed, we check the product
 modulo several small integers. In division by \(m\), we use the
@@ -205,9 +217,9 @@ when \(ab=c\).
 \begin{proof}
 Soundness was proved above. Here \(k\geq4\) and \(K\leq4k+2\).
 In the true residue calculations and the product of two residues,
-every \(D\) has second argument at most \(K\). Its first argument
-is at most \(2B^2\): the original arguments are below \(B^2\), and
-the residue product is bounded by \((4k+2)^2\leq2B^2\).
+every \(D\) has second argument at most \(K\) and first argument
+below \(2B^2\). The intermediate residue product is at most
+\((4k+2)^2\leq 2B^2<n\), so it also fits in the domain.
 The dyadic ceiling of any positive width is therefore at most
 \(2B^2\). With \(t=2k-2\), the number \(1+t(t+1)/2\) is at least
 \(4k+2\), and the space in \eqref{eq:space} is bounded by
@@ -240,18 +252,18 @@ directly to the count gives \(81920\), the last position.
 
 In general, require that for every set bit \(j\) of \(q\), the order
 contains both the index \(e+j\) and the target weight \(2^{e+j}\).
-Let \(P=2^h\) be the largest in-domain power. Call a weight selected if it is the target of some set bit.
-For each selected \(p<P\), use the interval \([p,2p)\), located
-using \(\Add(p,p,2p)\). These intervals are disjoint and contained
-in \([1,P)\). By \(\Eq\), require their union to have size exactly
-\(s\) by comparing it with \([0,s)\). If \(P\) was selected, require
-\(\Add(s,P,z)\); otherwise require \(s=z\).
+Let \(M=2^h\) be the largest in-domain power. Call a weight selected
+if it is the target of some set bit. For each selected \(p<M\), use
+\([p,2p)\), located via \(\Add(p,p,2p)\). These intervals are disjoint
+subsets of \([1,M)\). By \(\Eq\), require their union to match
+\([0,s)\). If \(M\) was selected, require \(\Add(s,M,z)\), and
+otherwise require \(s=z\).
 
 The separate top term prevents clipping at the endpoint \(n\).
-The size \(s<P\) always fits, including for \(q=0\). If \(q=0\)
+The size \(s<M\) always fits, including for \(q=0\). If \(q=0\)
 the relation gives \(z=0\) for every shift exponent in the domain,
 even if \(2^e\) is not in the domain. If \(q>0\) and the true output
-is in the domain, each target is in the domain; its index is also
+is in the domain, each target is in the domain, and its index is also
 representable. Conversely, if a target is missing, or if the final
 addition would overflow, the formula fails. Hence the relation
 is exactly \(z=q2^e<n\) on the guarded range. Union membership
@@ -289,14 +301,15 @@ and the ordinal positions of each true triple.
 By \cite[Section~2, especially equation~(5)]{hkl}, order,
 multiplication, and H\"artig equicardinality capture DLOGTIME-uniform
 \(\TC\) on nonempty ordered words. Both of the latter relations
-are available in our logic. For the reverse inclusion, in that
-arithmetic logic compare a nonempty set with the prefix ending
-inclusively at \(u\). Its size is a power of two just when
-\(u=2^i-1\) for some \(i\geq0\). This is the usual binary test
-that \(u\) has no zero bit below a one bit, with \(u=0\) permitted.
-Here BIT is definable from the built-in arithmetic
-\cite[Chapter~6]{libkin}. The inclusive prefix also handles a
-power-sized full domain, without representing \(n\) as an element.
+are available in our logic. For the reverse inclusion, truncated
+addition comes from order and H\"artig equicardinality as in
+Section~\ref{s:eq}, so \(\mathrm{BIT}\) is definable from the
+resulting arithmetic \cite[Chapter~6]{libkin}. To express \(C_E\) in
+that logic, compare a set with the inclusive prefix ending at \(u\).
+That prefix is nonempty and has power-of-two size just when
+\(u=2^i-1\) for some \(i\geq0\), meaning \(u\) has no zero bit below
+a one bit, with \(u=0\) permitted. The inclusive prefix also handles
+a power-sized full domain without representing \(n\) as an element.
 This proves both inclusions and Theorem~\ref{thm:main}.
 
 \paragraph{The remaining depth question.}
@@ -317,12 +330,11 @@ can be defined at depth two remains open here.
 
 \paragraph{Acknowledgment.}
 OpenAI models assisted in developing the proof, drafting the
-exposition, and checking the argument, under Mira's guidance.
-The proof was separately checked by a nonauthor automated reviewer;
-no formal verification or external referee review is claimed.
+exposition, and checking the argument under Mira's guidance, and
 GPT-6.3 Astra reviewed and revised the exposition.
-A companion \href{https://github.com/Mira-Cult/math/tree/main/notes/logic/power-of-two-counting}{research writeup}
-is available in the public mathematics repository.
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions. A companion
+research writeup is available in the public mathematics repository
+\cite{companion}.
 
 \begin{thebibliography}{9}
 \bibitem{hkl}
@@ -353,5 +365,10 @@ M. Benedikt, D. Chistikov, and A. Mansutti,
 \emph{The complexity of Presburger arithmetic with power or powers},
 ICALP 2023, Article 112.
 \href{https://doi.org/10.4230/LIPIcs.ICALP.2023.112}{doi:10.4230/LIPIcs.ICALP.2023.112}.
+
+\bibitem{companion}
+Mira,
+\emph{Companion research writeup for power-of-two counting},
+\href{https://github.com/Mira-Cult/math/tree/main/notes/logic/power-of-two-counting}{Research writeup on GitHub}.
 \end{thebibliography}
 \end{document}

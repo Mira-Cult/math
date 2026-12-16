@@ -60,7 +60,7 @@ A partial homomorphism on \(U\subseteq A\) is a map
 \(A[U]\to T\) preserving every constraint whose variables lie in \(U\).
 Widths count input variables in \(U\), not constraint occurrences.
 
-\begin{definition}
+\begin{definition}\label{def:common-support}
 Fix \(k\geq1\). A common-support family at width \(k\) is a collection
 \(\mathcal S=(S_U)_{|U|\leq k}\) of nonempty sets of partial homomorphisms
 with the following properties.
@@ -89,10 +89,14 @@ on \(P\), giving weight one to \(s\) and zero to every competitor.
 Elsewhere the nonzero entries may differ from one field to another.
 
 A polymorphism of \(T\) is an operation on its domain that preserves
-each relation coordinatewise. An idempotent \(m\)-ary polymorphism is
+each relation coordinatewise. An operation \(f\) is idempotent if
+\(f(x,\ldots,x)=x\) for all \(x\). Because \(T\) contains all unary
+singleton relations, every polymorphism of \(T\) is idempotent, and we
+call such a template idempotent. An idempotent \(m\)-ary polymorphism is
 Taylor if for each position \(i\) it satisfies an identity between two
 applications of the operation to lists of \(x\)'s and \(y\)'s that
-differ at position \(i\). A weak near-unanimity (WNU) operation is
+differ at position \(i\). We call \(T\) a Taylor template if it admits a
+Taylor polymorphism. A weak near-unanimity (WNU) operation is
 idempotent and gives the same result wherever a single exceptional
 argument is placed among otherwise equal arguments.
 Peng and Wu proved that, for
@@ -203,9 +207,10 @@ Put \(B=\mathbb Z/p^t\mathbb Z\).
 If \(t=1\), then \(M(n)=1\). Use one \(r\)-ary addition equation on
 \(r\) distinct variables, pin its first \(r-1\) entries to zero, and pin
 its last entry to a nonzero element of \(\mathbb Z/p\mathbb Z\). At width
-\(r-1\) the full equation is not visible. The singleton partial
-assignments and their point masses give the required common-support
-family over every field. Pad the template to \(n\) elements with the
+\(r-1\) the full equation is not visible. The unique partial assignments
+respecting the unary pins form one-element sets \(S_U\), and their point
+masses give the required common-support family over every field. Pad the
+template to \(n\) elements with the
 unary subgroup \(B\), all singleton relations, and \(R_r\) as defined
 below. Extend the group Mal'tsev operation to the padded domain by the
 two Mal'tsev identities. We assume \(t\geq2\) for the rest of the proof.
@@ -236,18 +241,18 @@ are zero.
 Riis constructs integer-valued square designs
 \(C_{m,m}(M,\varnothing)\) with the extension identities in every degree
 and value one at the empty matching
-\cite[Sections 14.1--14.2]{Riis}. Take \(m=2d+p^{t-1}\), delete
-\(p^{t-1}\) rows, and transpose. The row identities on retained vertices
-are unchanged. By Riis's marked-history identity
-\cite[equation (65), Section 14.3]{Riis}, the omitted-row sum in a
-column identity is an integer linear combination of
+\cite[Sections 14.1--14.2]{Riis}. Take \(m=2d+p^{t-1}\) and delete
+\(p^{t-1}\) rows, leaving \(2d\) retained rows and \(2d+p^{t-1}\)
+columns. The row identities on retained rows are unchanged. By Riis's
+marked-history identity \cite[equation (65), Section 14.3]{Riis}, the
+omitted-row sum in a column identity is an integer linear combination of
 \(\binom{p^{t-1}}{j}\), \(1\leq j\leq d\). Since \(j<p^{t-1}\),
 \[
                    v_p\binom{p^{t-1}}{j}=t-1-v_p(j)\geq1.
 \]
-The omitted-row contribution vanishes modulo \(p\). Reducing the retained
-square design modulo \(p\) gives a degree-\(d\) design on a rectangle
-with side sizes \(2d+p^{t-1}\) and \(2d\).
+The omitted-row contribution therefore vanishes modulo \(p\). Reducing
+the retained design modulo \(p\) and transposing gives a degree-\(d\)
+design on a rectangle with side sizes \(2d+p^{t-1}\) and \(2d\).
 
 \paragraph{An inconsistent charge system.}
 Let \(H\) be a complete bipartite graph with sides \(P,Q\), each of even
@@ -343,10 +348,12 @@ with at least two observed prefixes, using \eqref{eq:sparse-count}.
 Each short interval has length at least \(r-2\), so one available edge
 corrects its sum. At a vertex with one observed prefix there is at most
 one short interval, at an end of the order, and it has length at least
-\(r-1\). At most \(r-2\) edges are forbidden when selecting its
-correcting edge. The ordering ensures that these choices do not meet
-short intervals at other one-prefix vertices. Correct the long intervals
-last. This realizes all readings and proves \eqref{eq:sparse}.
+\(r-1\). By \eqref{eq:sparse-count}, at most \(r-2\) of its incident
+edges are forbidden by observed edges and by edges to vertices with at
+least two observed prefixes, leaving an available correcting edge. The
+ordering ensures that edges in these end intervals do not meet short
+intervals at other one-prefix vertices. Correct the long intervals last.
+This realizes all readings and proves \eqref{eq:sparse}.
 
 \paragraph{Pinned witnesses.}
 Fix any pin \(s\in S(T_0)\), with \(|T_0|\leq k\). Choose legal stars
@@ -835,45 +842,64 @@ contains it, so reflection preserves strictness on both outer pairs.
 Traces compose as relations since saturation lets us replace a
 congruent middle pair by a diagonal pair.
 
-\paragraph{The single-cut bridge.}
-We invoke the
-\href{https://github.com/Mira-Cult/math/blob/7f4b795ce07c9d5318fa052b767281559d46b321/notes/logic/cohomological-consistency/manuscripts/connected.md?plain=1\#L244-L324}{single-cut bridge argument}
-in \emph{A connected weakening missing a unary value}, section
-\emph{Single-cut bridge (the part of Z Lemma 39 needed here)}.
-In the same finite special WNU setting, let an instance have subdirect
-solution relation $R$ on $D$ and a rectangular row $c$ with irreducible
-fork $\gamma$ at $x$. Suppose a strong box $U$ admits a solution,
-but a single proper dividing, BA or central cut $B$ at $z$ leaves a
-box $V$ with no solution. Suppose replacing $c$ by all its strict
-compatible consequences restores a solution in $V$. If $\gamma$ is
-linear, the BA and central cases are impossible. For a dividing cut,
-its congruence $\xi$ has the same type as $\gamma$, and there is a
-bridge from $\xi$ to $\gamma$ with trace containing $R(z,x)$.
+\begin{lemma}[Single-cut bridge]\label{lem:single-cut-bridge}
+In the finite special WNU setting, let an instance have subdirect
+solution relation $R$ on the original domains $D$ and a rectangular row
+$c$ with irreducible fork $\gamma$ at $x$. Suppose a strong box $U$
+admits a solution, and let $V$ be obtained from $U$ by replacing $U_z$
+with a single proper dividing, BA, or central cut $B$ at $z$ so that $V$
+admits no solution. Suppose further that replacing $c$ by all its strict
+compatible consequences on its scope or subscopes restores a solution in
+$V$. If $\gamma$ is linear, then $B$ cannot be a BA or central cut. If
+$B$ is a dividing cut with congruence $\xi$, then $\xi$ has the same
+type as $\gamma$, and there is a bridge from $\xi$ to $\gamma$ whose
+trace contains the $(z,x)$-projection $R(z,x)$ of $R$.
+\end{lemma}
 
-We recall why the proof uses two comparisons. Splitting the
-occurrence of $x$ in $c$ into a fresh $x'$ linked by $\gamma^*(x,x')$
-gives a solution relation $P$. The first comparison with the projection
-of $P$ to $x'$ over $V$ identifies an intermediate cut $G$ at $y$,
-possibly $B$ itself. In the dividing case this gives a bridge from
-$\xi$ to the congruence of $G$ with trace containing $R(z,y)$.
-The cited argument selects a strong $\gamma$-class
-$E$ in that projection and an intermediate box $W$ above $U$. It uses
+We take the proof of Lemma~\ref{lem:single-cut-bridge} from
+Mira~\cite{MiraConn}, which adapts the needed portion of Zhuk's
+Lemma~39~\cite{Zhuk}, and record the exact boundary between the local
+setup and the two comparisons supplied there. Splitting the occurrence
+of $x$ in $c$ into a fresh variable $x'$ linked to $x$ by
+$\gamma^*(x,x')$ defines a solution relation $P$ on the original
+coordinates together with $x'$. Because $\gamma$ is the fork of $c$ at
+$x$ and $\gamma^*\supsetneq\gamma$ is $\gamma$-saturated, saturating $c$
+at $x$ under $\gamma^*$ is a strict compatible consequence of $c$. The
+hypothesis on strict consequences therefore yields a tuple $p\in P$ with
+$p_{\rm old}\in V$, where $p_{\rm old}$ denotes the original
+coordinates. By rectangularity of $c$, no such tuple satisfies
+$p_x\mathrel{\gamma} p_{x'}$, because replacing $p_{x'}$ by $p_x$ would
+give a solution of the original instance in $V$. Also, every tuple
+$r\in R$ extends to $P$ by setting $p_{x'}=r_x$, since $\gamma^*$ is
+reflexive.
+
+The external proof in~\cite{MiraConn} supplies two comparisons on $P$.
+First, from the projection of $P$ to $x'$ over $V$, it constructs a
+strong $\gamma$-class $E$ in that projection, an intermediate box $W$
+above $U$, and an intermediate cut $G$ at a coordinate $y$ (possibly $B$
+itself at $z$) of the same type as $B$, such that the sets
 \[
  L=\{p\in P:p_{\rm old}\in W,\ p_{x'}\in E\},\qquad
- L'=\{p\in L:p_y\in G\}.
+ L'=\{p\in L:p_y\in G\}
 \]
-Here $p_{\rm old}$ denotes the old coordinates. Both sets are nonempty,
-but only $L$ realizes $p_x\in E$. For a BA or central cut with linear
-$\gamma$ this would give a proper absorber in $L(x)/\gamma$ inside one
-affine block, impossible since some argument of the absorbing term
-acts injectively there. For a dividing cut, lower $p_x$ along a chain
-lifted from the quotient down to $E$. At the first step disjoint from
-$L'(x)$, incompatibility with $G$ gives a bridge to a congruence
-$\lambda\supseteq\gamma$. Strict containment would imply
-$\lambda\supseteq\gamma^*$, so every tuple before the step would
-already satisfy it because $p_{x'}\in E$ and
-$p_x\mathrel{\gamma^*}p_{x'}$. Thus $\lambda=\gamma$, and composing
-with the first bridge gives the asserted trace.
+are both nonempty, $L$ realizes $p_x\in E$, and $L'$ does not. In the
+dividing case, this first comparison also supplies a bridge from $\xi$
+to the dividing congruence of $G$ whose trace contains $R(z,y)$. Second,
+in the BA and central cases with linear $\gamma$, the proof
+in~\cite{MiraConn} projects $G$ from $L'$ to $L(x)/\gamma$ to obtain a
+proper absorber inside one affine $\gamma^*$-block, contradicting that
+some argument of the absorbing term acts injectively there. In the
+dividing case, lowering $p_x$ along a strong chain lifted from the
+quotient down to $E$ reaches a first step disjoint from $L'(x)$, where
+incompatibility with $G$ supplies a bridge from the congruence of $G$ to
+a dividing congruence $\lambda\supseteq\gamma$ whose trace contains
+$P(y,x)$, and hence $R(y,x)$. Strict containment $\lambda\supsetneq\gamma$
+would force $\lambda\supseteq\gamma^*$ by irreducibility of $\gamma$, so
+every tuple of $L'$ before the step would already satisfy it because
+$p_{x'}\in E$ and $p_x\mathrel{\gamma^*}p_{x'}$. Thus $\lambda=\gamma$,
+and composing the two bridges gives a bridge from $\xi$ to $\gamma$
+whose trace contains $R(z,y)\circ R(y,x)$ and therefore contains
+$R(z,x)$.
 
 \paragraph{Induction on the box.}
 We prove the following stronger alternative for an instance $I$ crucial
@@ -1112,10 +1138,10 @@ trace contains every pair realized by the path. Compose one such
 bridge per pair of $\tau_x$. Since every trace is reflexive, the
 resulting self-bridge has trace containing $\tau_x$.
 
-Let $\nu$ be its first-pair projection. To verify $C(1,\nu;\delta_i)$
-on $K_x$, take a term matrix with parameters in $K_x$ and column
-tuples related entrywise by $\nu\cap K_x^2$. For each column pair
-use a bridge witness in both rows. For a row generator with values
+Let $\nu$ be its first-pair projection. To verify that $\nu$ is central
+over $\delta_i$ on $K_x$, take a term matrix with parameters in $K_x$
+and column tuples related entrywise by $\nu\cap K_x^2$. For each column
+pair use a bridge witness in both rows. For a row generator with values
 $u,v\in K_x$, give $(u,u)$ and $(v,v)$ the same right diagonal pair,
 possible since the trace contains $K_x^2$. Applying the term in the
 bridge now gives the two output rows a common right pair. Thus
@@ -1130,44 +1156,49 @@ the central congruence
  \quad\hbox{on}\quad B_i=K_x/(\delta_i|_{K_x}),
 \]
 where $K_x$ is the selected $\tau_x$-class. Each nonsingleton class of
-$\eta_i$ is an elementary abelian group of order a power of a prime $p_i$.
-Indeed the linear fork supplies the parallelogram relation; preservation and
-idempotence make the WNU affine on a class. Its equal single-coordinate
-homomorphisms sum to the identity and are invertible. The special one-place
-idempotence forces each to be the identity. Hence $p_i\mid s-1$, and
-$p_i\le n$.
+$\eta_i$ is an elementary abelian group of order a power of a prime
+$p_i\le n$, because $|B_i|\le n$. Indeed, the linear fork supplies the
+parallelogram relation, and preservation together with idempotence makes
+the WNU affine on each class. Its $s$ single-coordinate endomorphisms
+are equal by the WNU identity and sum to the identity. Because
+$p_i\le n$, the arity $s$ is not divisible by $p_i$, so this common
+endomorphism is invertible. Special one-place idempotence then forces it
+to be the identity, yielding $p_i\mid s-1$.
 
 \subsection{Retraction and the prescribed-pin central lift}
 
 Replace each original variable by its incidence coordinates $B_i$ and add
 the joint image row of $K_x$. For each old row use its image on the selected
-classes. Let $T$ be the incidences of $z$, let $P$ be the joint image row
-there, and let $\alpha\in P$ be the image of $a$. A solution with tuple
-$\alpha$ lifts to a solution of the weakening through $a$: rectangularity
-allows each row witness to be changed independently within the fork.
-The quotient-solution property above gives a compatible, WNU-closed set
-$\Lambda$ of lifts with full unary projections and $\Lambda_T=P$.
+classes. Let $Z$ be the set of incidences of $z$, let $R_z$ be the joint
+image row there, and let $\alpha\in R_z$ be the image of $a$. A solution
+with tuple $\alpha$ lifts to a solution of the weakening through $a$,
+because rectangularity allows each row witness to be changed
+independently within the fork. The quotient-solution property above
+gives a compatible, WNU-closed set $\Lambda$ of lifts with full unary
+projections and $\Lambda_Z=R_z$.
 
 Consider the monoid of compositions of coordinatewise applications of $w$
 with one common moving argument and other arguments chosen in $\Lambda$.
-Every tuple of $P$ can be sent to $\alpha$, since $a$ lies in the least
+Every tuple of $R_z$ can be sent to $\alpha$, since $a$ lies in the least
 ideal of its class. Every component of such a map is injective on each
-$\eta_i$-class: the central term condition transfers equality from one
-choice of parameters to all choices, and on the class the operation is a
-sum. For any such map $g$ and any row, replace its parameters by legal row
-tuples in the same $\eta_i$-classes. This gives a row-preserving map $h$.
-The maps $g$ and $h$ induce the same transformation on the classes and are
-injective on each class. Choose a periodic class for this transformation;
-suitable positive powers of both maps are the identity there, so they agree
-at one point. Centrality then forces them to agree on the whole sort. A
-common positive power over all rows preserves each row. Choose a map fixing
-$\alpha$ that minimizes the sum of coordinate image sizes. An idempotent
-power $\rho$ still preserves all rows and fixes $\alpha$. Minimality implies every monoid map is injective on each image
-$E_i=\rho_i(B_i)$; otherwise composing with a return map to $\alpha$
-shrinks the chosen image. Restrict to the $E_i$ and replace $w$ by $\rho w$.
-All one-place translations on these sorts are permutations. A further
-balanced composition makes them idempotent permutations, hence identities.
-Thus a term
+$\eta_i$-class, because the central term condition transfers equality
+from one choice of parameters to all choices, and on the class the
+operation is a sum. For any such map $g$ and any row, replace its
+parameters by legal row tuples in the same $\eta_i$-classes. This gives
+a row-preserving map $h$. The maps $g$ and $h$ induce the same
+transformation on the classes and are injective on each class. Choose a
+periodic class for this transformation. Suitable positive powers of both
+maps are the identity there, so they agree at one point. Centrality then
+forces them to agree on the whole sort. A common positive power over all
+rows preserves each row. Choose a map fixing $\alpha$ that minimizes the
+sum of coordinate image sizes. An idempotent power $\rho$ still
+preserves all rows and fixes $\alpha$. Minimality implies every monoid
+map is injective on each image $E_i=\rho_i(B_i)$, because otherwise
+composing with a return map to $\alpha$ shrinks the chosen image.
+Restrict to the $E_i$ and replace $w$ by $\rho w$. All one-place
+translations on these sorts are permutations. A further balanced
+composition makes them idempotent permutations, hence identities. Thus a
+term
 \[
  M(x,y,z)=w'(x,z,y,\ldots,y)
 \]
@@ -1175,23 +1206,33 @@ is a Mal'tsev operation, and all maps $M(-,a,b)$ are permutations. Centrality
 of $\eta_i$ is inherited by polynomial operations.
 
 The pin is retained in the central algebra. On each surviving nonsingleton
-$\eta_i$-class the operation is still the $s$-ary sum, and the composed
-operation is the $s'$-ary sum. There $M(x,y,z)=x-y+z$. For
-$a\mathrel{\eta_i}b$, the central translation $M(-,a,b)$ adds $b-a$ and
-has order dividing $p_i$. The translations commute with one another by the
-Mal'tsev term condition. They form a central $p_i$-group. Trivial classes
-contribute no prime.
+$\eta_i$-class, $\rho_i$ is an idempotent injection into that class and
+hence the identity, so the operation is still the $s$-ary sum and the
+composed operation is the $s'$-ary sum. There $M(x,y,z)=x-y+z$, so for
+$a\mathrel{\eta_i}b$ the central translation $f_{a,b}=M(-,a,b)$ adds
+$b-a$ on the $\eta_i$-class of $a$ and satisfies
+$f_{a,b}^{p_i}(a)=a=f_{a,a}^{p_i}(a)$. By centrality of $\eta_i$ on
+$E_i$, this identity transfers to every element of $E_i$, so $f_{a,b}$
+has order dividing $p_i$ on the whole sort. By the same centrality
+argument, each $f_{a,b}$ commutes with every Mal'tsev translation
+$M(-,c,d)$, so the central translations form a central $p_i$-group.
+Trivial classes contribute no prime. Pushing the stable family and its
+$\mathbb F_p$-tables forward coordinatewise along the row-preserving
+retraction $\rho$ preserves local legality, onto restrictions, and
+marginal compatibility while fixing $\alpha$ on $Z$.
 
-We use the following pinned central lifting lemma. Let finite sorts of size
-at most $n$ carry Mal'tsev operations with central congruences, preserving
-all rows, and suppose all Mal'tsev translations are permutations. Let $T$
-be contained in one block and let $\alpha$ be a tuple on $T$. Suppose every
-quotient unary label occurs in a solution, and some quotient solution has a
-lift $v$ with $v_T=\alpha$. For each prime $p$ occurring in a central
-translation, assume there are compatible mass-one $\mathbb F_p$-tables on
-locally legal tuples at width $r+L_p(n)-1$, whose marginal on the whole
-block is a point mass at some surviving extension of $\alpha$. Then a
-solution with tuple $\alpha$ on $T$ exists.
+\begin{lemma}[Pinned central lift]\label{lem:central-lift}
+Let finite sorts of size at most $n$ carry Mal'tsev operations with
+central congruences, preserving all rows, and suppose all Mal'tsev
+translations are permutations. Let $Z$ be contained in one block and let
+$\alpha$ be a tuple on $Z$. Suppose every quotient unary label occurs in
+a solution, and some quotient solution has a lift $v$ with
+$v_Z=\alpha$. For each prime $p$ occurring in a central translation,
+assume there are compatible mass-one $\mathbb F_p$-tables on locally
+legal tuples at width $r+L_p(n)-1$, whose marginal on the whole block is
+a point mass at some surviving extension of $\alpha$. Then a solution
+with tuple $\alpha$ on $Z$ exists.
+\end{lemma}
 
 Here are the group and width arguments. Write $A_x$ for the central
 translation group and let $G_x$ be generated by it and all maps
@@ -1236,12 +1277,9 @@ $s\mapsto F_{x,s}$, then through the word map just constructed. The
 resulting mass-one tables are supported on the intersections
 $(z_C^{e_p}L_C)\cap\prod_{x\in C}P_x$, so these intersections are
 nonempty cosets. Their marginal on the whole designated block is still a
-point mass, and on $T$ it is the identity tuple: for the pinned extension
-$s$, we have $s_T=v_T$, so $F_{x,s_x}=1$ on $T$, and the word fixes the
-identity. The pinned block proposition for p-group cosets therefore gives a
-solution in each Sylow system matching its whole block point mass. Multiplying
-the solutions for the occurring primes recovers the original cosets and
-preserves the identity on $T$.
+point mass, and on $Z$ it is the identity tuple, since for the pinned
+extension $s$ we have $s_Z=v_Z$, so $F_{x,s_x}=1$ on $Z$, and the word
+fixes the identity.
 
 It remains to solve the resulting coset instance on $p$-groups while
 preserving the pinned block. The following proposition is the quantitative
@@ -1308,7 +1346,6 @@ of the factor exponents, so the same estimate holds:
 Let $L=[D]_p$ be the largest power of $p$ at most $D$, and, for
 $1\le j\le D$, put $t_j=[\lfloor D/j\rfloor]_p$. Then
 $L\le L_p(n)$ and $j t_j\le D$.
-
 
 \paragraph{From tables to a linear functional.}
 Use the incidence diagram with one vertex for each block and one for each
@@ -1660,23 +1697,29 @@ value $a$, proving the prescribed-block assertion and the proposition.
 
 \paragraph{Returning to the central lift.}
 
-Apply Proposition~\ref{prop:pgroup} to the Sylow coset systems produced
-above. The transformed tables are point masses on their whole designated
-blocks and are pinned at the identity on $T$, so it gives solutions with
-these block values. Multiplying the solutions over the primes recovers the
-original cosets and leaves the identity on $T$.
-If $g_C=z_C\ell_C$ with $\ell_C\in L_C$, centrality gives
-$g_C(v_C)=\ell_C(z_Cv_C)=\ell_C(w_C)\in R_C$. On $T$, each combined
-permutation is the identity, so evaluation at $v$ gives the desired solution
-through $\alpha$.
+Because each sort has size at most $n$, each $P_x\le G_x$ acts
+faithfully by permutations on a set of size at most $n$ and is therefore
+a $p$-group section of $S_n$. Applying Proposition~\ref{prop:pgroup} to
+the Sylow coset systems produced above gives a solution in each Sylow
+system matching its whole-block point mass and equal to the identity on
+$Z$. Because every prime dividing the order of $z_C\in A_C$ occurs in a
+central translation and the order of $z_C$ divides $\exp H$, the
+exponents $e_p$ over these occurring primes sum to $1$ modulo the order
+of $z_C$. Centrality of $z_C$ in $G_C$ then lets the solutions over
+these primes multiply in any fixed order into $z_CL_C$ while keeping the
+identity on $Z$. If $g_C=z_C\ell_C$ with $\ell_C\in L_C$, centrality
+gives $g_C(v_C)=\ell_C(z_Cv_C)=\ell_C(w_C)\in R_C$. On $Z$, each
+combined permutation is the identity, so evaluation at $v$ gives the
+desired solution through $\alpha$. This proves Lemma~\ref{lem:central-lift}.
 
-In our incidence instance, for each nontrivial $\eta_i$ the corresponding
-prime $p_i$ satisfies $p_i\le n$ and divides $s-1$. Thus it is among the
-primes in the theorem's test, and
-$r+L_{p_i}(n)-1\le k$. Extend $\alpha$ to its full block in the stable
-family and use its $\mathbb F_{p_i}$-witness. The pinned central lifting
-lemma gives a solution through $\alpha$, contradicting the missing value.
-This proves Proposition~\ref{prop:field-upper}.
+In our incidence instance on the retracted sorts $E_i$, for each
+nontrivial $\eta_i$ the corresponding prime $p_i$ satisfies $p_i\le n$
+and divides $s-1$. Thus it is among the primes in the theorem's test,
+and $r+L_{p_i}(n)-1\le k$. Extend $\alpha$ to its full block in the
+retracted stable family and use its $\mathbb F_{p_i}$-witness.
+Lemma~\ref{lem:central-lift} gives a solution through $\alpha$,
+contradicting the missing value. This proves
+Proposition~\ref{prop:field-upper}.
 
 The field specialization is the point at which a common surviving family
 matters. The induction, all restrictions, quotient coordinates and
@@ -1684,15 +1727,17 @@ retractions are formed once from the sets $S(U)$. At a central incidence
 with prime $p_i$ it invokes only the table over $\mathbb F_{p_i}$ pinned at
 that incidence's prescribed block. No step replaces $S(U)$ by a field-
 dependent choice, and no table is reduced from the integers. This proves
-the upper bound for the test in Definition 1 exactly as stated.
+the upper bound for the test in Definition~\ref{def:common-support}
+exactly as stated.
 
 \section*{Acknowledgment}
 
 Mira guided this work. OpenAI's GPT-6 models in Codex developed the
 mathematical arguments. GPT-6 Luna drafted the paper.
 GPT-6.3 Astra reviewed and revised the exposition.
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \small
 \setlength{\itemsep}{0pt}
 
@@ -1726,6 +1771,12 @@ A. Gkantzounis,
 \emph{Affine hierarchies: Exact coefficient heights and algebraic
 completeness}, version 1 (19 November 2026), Theorems 3.1 and 3.8.
 \href{https://doi.org/10.5281/zenodo.24368757}{Zenodo record}.
+
+\bibitem{MiraConn}
+Mira,
+\emph{A connected weakening missing a unary value},
+section \emph{Single-cut bridge (the part of Z Lemma 39 needed here)},
+\href{https://github.com/Mira-Cult/math/blob/7f4b795ce07c9d5318fa052b767281559d46b321/notes/logic/cohomological-consistency/manuscripts/connected.md?plain=1\#L244-L324}{Proof of the single-cut bridge}.
 
 \bibitem{PW26}
 Q. Peng and P. Wu,
