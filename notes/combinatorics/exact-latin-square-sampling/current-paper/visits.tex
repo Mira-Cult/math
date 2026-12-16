@@ -1,0 +1,55 @@
+\subsection{Counting visits to individual classes}
+
+A hole class can have mass of order $s^{-2}$. Using only the gap to
+estimate its relative frequency would cost a factor of order $s^2$.
+The conditional bound in Lemma~\ref{lem:transport} avoids this loss.
+For the matching algorithms below put $u=n\ell^3$ and $\delta=2^{-u}$.
+
+\begin{lemma}\label{lem:visits}
+Under the hypotheses of Lemma~\ref{lem:transport}, let $N_A$ count
+visits to a class $A$ in $T$ consecutive states of the chain started
+at $x_0$. With $p=\pi(A)$ and $0<\epsilon\le1/2$, we have
+\[
+ \Pr(|N_A-pT|\ge\epsilon pT)
+ \le 2\pi(x_0)^{-1/2}\exp(2-c\epsilon^2 T/B_s)
+\]
+for an absolute $c>0$. For a stationary start omit $\pi(x_0)^{-1/2}$.
+For an arbitrary subset of mass $p>0$ the same bounds hold with
+$B_s/p$ in place of $B_s$.
+In particular, if $s\le n$ and $\pi(x_0)\ge\exp(-O(n\log n))$, then
+$T=n^4\ell^5$ suffices to estimate all class probabilities to relative
+error $1/200$ except with probability at most $\delta^{20}$, for all
+sufficiently large $n$.
+\end{lemma}
+
+\begin{proof}
+Write $B=B_s$ for a class and $B=B_s/p$ for a general subset.
+In either case $pB\ge1$ and $\E_{\pi_A}(f-\pi f)^2\le B\mathcal E(f)$,
+using the gap bound for a general subset. Expanding about $\pi f$ and
+using $\Var_\pi f\le B\mathcal E(f)$ gives, for $0<\eta<1$,
+\[
+ \left|\E_{\pi_A} f^2-\|f\|_{2,\pi}^2\right|
+ \le \eta\|f\|_{2,\pi}^2+(2B/\eta)\mathcal E(f).
+\]
+Take $\eta=\epsilon/8$, $\theta=\pm\eta/(16pB)$ and let $D$ multiply
+by $\exp(\theta\one_A/2)$. For $f=Dh$,
+\[
+ \langle h,DKDh\rangle_\pi
+ =\|h\|_{2,\pi}^2+(1-e^{-\theta})p\,\E_{\pi_A} f^2-\mathcal E(f).
+\]
+Since $2Bp|1-e^{-\theta}|/\eta\le1$, the energy absorbs the error.
+For $\theta>0$ use $\|f\|_{2,\pi}^2\le e^\theta\|h\|_{2,\pi}^2$,
+and for $\theta<0$ reverse that inequality. Laziness makes $DKD$
+positive semidefinite, so its operator norm on $L^2(\pi)$ satisfies
+\[
+ \log\|DKD\|\le p(e^\theta-1)(1+\eta\,\mathrm{sgn}(\theta))
+ \le p\theta+2\eta p|\theta|.
+\]
+If $g$ is the initial density relative to $\pi$, then
+$\E e^{\theta N_A}=\langle g,D(DKD)^{T-1}D\one\rangle_\pi$.
+Cauchy--Schwarz and the exponential Markov inequality with the two
+signs give the asserted tails since $\|g\|_{2,\pi}$ is
+$\pi(x_0)^{-1/2}$ or one, respectively. Finally
+$T/B_s=\Omega(n\ell^4)$ for $s\le n$, enough for a union bound over
+the $1+s^2$ classes.
+\end{proof}

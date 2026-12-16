@@ -1,0 +1,136 @@
+\subsection{Which boards occur in a history?}
+
+The fast estimates need only apply on average over a forward trial
+and, separately, over a fresh reverse experiment at each prescribed
+square. We give an exact test for deciding when to use them. Put
+$d_0=\ell^3$. For a regular board $A$ of side $n$ and degree
+$d\ge d_0$, form $B=A/d-J$ and test
+\begin{equation}\label{eq:regular-test}
+ \tr\bigl((B^{\mathsf T}B)^\ell\bigr)\le 4^{-\ell}.
+\end{equation}
+Passing implies $\|B\|_{\rm op}\le1/2$, and $\|B\|_{\rm op}\le1/4$
+suffices to pass since $n\,16^{-\ell}\le4^{-\ell}$.
+With common denominators the entries throughout these products have
+$O(\ell\log n)$ bits. Ordinary matrix multiplication by sorting
+products by their output indices and summing takes
+$\widetilde O(n^3)$ bit work per test on sequential tapes.
+
+\begin{lemma}\label{lem:typical}
+Consider a single forward trial, counting only boards reached before
+any veto, or a reverse history at any fixed square. Include the boards
+used in its probability ratio when the history is complete. Except
+with probability $O(n^{-10})$, both of the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item The ordinary residual boards, the hosts of the marks, and the
+unions of the physical rows of the marked blocks pass
+\eqref{eq:regular-test} whenever their degree is at least $d_0$.
+\item Every free fill in a masked block has side $s\ge n^{1/10}$
+and at most $s/100$ forbidden cells in each row and column.
+\end{enumerate}
+These estimates are uniform in the reverse target. The forward
+probability bound is unconditional, including trials that later fail.
+\end{lemma}
+
+\begin{proof}
+The whole prefix before ordinary deletions has $O(D^2)$ rows.
+Consequently every regular host in the prefix and the first ordinary
+residual have degree $n-q$ with $q=O(D^2)$. Their centered norm
+is at most $q/(n-q)$ by taking the complement.
+
+\paragraph{Ordinary forward deletions.}
+Start at any such residual, and stop if the centered norm first
+exceeds $1/4$ down to degree $d_0$. At a step from degree $d$ to
+$d-1$, write $M_d$ for the uniform matching removed. The conditional
+drift of the normalized matrix is
+\[
+ \frac{A_d/d-\E[M_d\mid A_d]}{d-1}.
+\]
+Before stopping, Lemma~\ref{lem:fast-minors} bounds each allowed
+entry of the numerator by $O(\ell^2/d^2)$ in absolute value.
+Hence both absolute row and column sums of the drift, and thus its
+operator norm, are $O(\ell^2/d^2)$. The martingale difference has
+norm at most $2/(d-1)$ and vanishes after stopping. The total drift
+down to degree $h\ge d_0$ is $O(\ell^2/h)$ and the sum of squared
+difference bounds is $O(1/h)$. Matrix Azuma on the self-adjoint
+dilation \cite[Theorem~7.1 and Remark~7.3]{Tropp} gives probability
+at most $2n\exp(-\Omega(h))$ of norm at least $1/8$
+for the stopped martingale sum. The initial norm and total drift together
+are less than $1/8$ for large $n$. A union bound over $h$ controls
+the probability of ever stopping.
+
+\paragraph{Free box sizes.}
+In a forward block of size $b\ge b_0$, the weight of a composition
+$(v_1,\ldots,v_b)$ is proportional to $\prod_j(n-v_j)!/v_j!$.
+If $v_j=n-t$ with $t<n^{1/10}$, this product is at most
+\[
+ (n!)^{b-1}\frac{t!}{(n-t)!}
+ \le (n!)^{b-2}\exp(O(n^{1/10}\log n)).
+\]
+There are at most $(n+1)^b=\exp(o(n))$ compositions. In contrast,
+the composition splitting $n$ as evenly as possible among the first
+four colors, with all others zero, has weight
+\[
+ (n!)^{b-2}\exp\bigl(n\log(27/16)+O(\log n)\bigr)
+\]
+by Stirling's formula. Thus the probability of any such small free
+box is exponentially small, before any subsequent veto.
+
+In reverse, conditional on the physical rows in the block, the mark
+is uniform among at least $n!(b/n)^n\ge(b/e)^n$ matchings. A mark
+agreeing with some one of the $b$ rows except at fewer than $n^{1/10}$
+positions has at most $b\sum_{t<n^{1/10}}\binom nt t!=\exp(o(n))$
+possibilities, giving the same conclusion. In either direction the
+previous rows and reserved mark forbid only $O(D^2)$ cells per row
+or column, which is at most $s/100$ on the stated range.
+
+\paragraph{The union of a forward marked block.}
+Take $b\ge d_0$, so the block is masked for sufficiently large $n$.
+Condition on the preceding history, the mark $M$ and its owner sets
+with the stated free box sizes. Then all successive masks are
+feasible, since minimum degree at least half the side suffices for
+a balanced bipartite graph to have a perfect matching. Write $F_j$
+for the free matching in slot $j$, extended by zeros to the full
+board, and put
+\[
+ U_j=\one_{X_j}\one_{Y_j}^{\mathsf T}/s_j,\qquad
+ H_j=\E[F_j\mid F_1,\ldots,F_{j-1}].
+\]
+The block union is $M+\sum_j F_j$. The owner sets are disjoint on
+each shore, so $\|\sum_j(U_j-J)\|_{\rm op}\le3$. Indeed at each
+row exactly one summand has absolute row sum one from the missing
+row. Each other summand has absolute row sum $2v_j/n$, and
+$\sum_jv_j=n$. The column argument is identical.
+
+At most one $s_j$ is below $n/2$. For this summand use
+$\|H_j-U_j\|_{\rm op}\le2$. For all others the entry weights in
+the free box have row and column deficits $O(D^2)$, including
+forbidden cells. In the balanced case each allowed entry loses at
+most $\sum_{k>j}1/s_k\le2b/n$ from its weight one. The unbalanced
+case uses unit weights on allowed cells. By the minor estimate
+in Lemma~\ref{lem:fast-minors}(ii), each entry of $H_j$ in the
+free box is at most $(1+O(D^2/n))/s_j$. Since the row and column
+sums there are one, the absolute row and column sums of $H_j-U_j$
+are $O(D^2/n)$ by summing the positive parts and doubling.
+Consequently
+\[
+ \left\|M+\sum_j H_j-bJ\right\|_{\rm op}
+ \le 1+3+2+O(bD^2/n)=O(1).
+\]
+The differences $F_j-H_j$ have norm at most two. Matrix Azuma gives
+probability at most $2n\exp(-\Omega(b))$ that the norm of their sum
+exceeds $b/8$. Thus the centered norm after division by $b$ is at most
+$1/4$ outside this event. We have used the conditional law of each
+fill, without conditioning on the later rows of the square.
+
+\paragraph{Regular boards in reverse.}
+Conditional on the polygon word, each ordinary residual and each
+physical block union of degree $d$ is the union of a uniform
+$d$-subset of rows of the fixed square. The reverse marks sum out
+to one. Include rows independently at rate $d/n$ before conditioning
+on the size. Each centered permutation summand has norm at most one
+and both variance sums equal $d(1-d/n)I$. Rectangular matrix Bernstein
+\cite[Theorem~1.6]{Tropp} at threshold $d/4$ bounds the failure
+probability by $2n\exp(-\Omega(d))$. Conditioning costs a factor of
+at most $n+1$ since $d$ is a binomial mode. Union bounds over the
+$O(n)$ boards in either direction prove the lemma.
+\end{proof}

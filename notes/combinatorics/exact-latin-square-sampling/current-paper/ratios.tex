@@ -1,0 +1,253 @@
+\subsection{A product of temperature ratios}
+
+Chen et al.\ \cite[Section~3.3]{CGVY} average products of
+estimates across temperatures. We multiply averages, one per
+temperature. This order lets us bias each average separately.
+We need a random estimate of each permanent in the history and a way
+to draw its size-biased version. For a nonnegative random variable $Y$
+of finite positive mean, size bias multiplies its law by $Y/\E Y$.
+For a product of independent nonnegative factors it suffices to bias
+each factor independently.
+
+\begin{lemma}\label{lem:product}
+Let $W$ count the perfect matchings of a feasible board of side
+$s\le n$, with one legal matching $x_0$ given. For either $z=W$ or
+$z=1/W$ we can draw a nonnegative $Y$ with
+\[
+ \E Y=z,\qquad \E Y^2/z^2\le 1+O(1/n),
+\]
+and we can also draw its size-biased version. Each draw costs
+$\widetilde O(n^6/g)$ expected bit operations.
+\end{lemma}
+
+\begin{proof}
+We may assume $s\ge2$. Use $\rho=1-1/(4n)$ and let $L$ be the
+first index with $\rho^L\le n^{-10}$. We compare two ends of the
+cooling schedule by following the statistic $k$ on a set
+$\mathcal R$ of perfect matchings.
+\begin{itemize}[label=$\bullet$]
+\item For the general version ($g=1$), use the second part of
+cooling. Take $\mathcal R$ to be the legal perfect matchings, and
+$k(M)=|M\setminus x_0|$. At the start the weight sum is $W$.
+At the end the matching $x_0$ dominates.
+\item In the fast version ($g=d$ or $g=s$ as in
+Lemma~\ref{lem:fast-minors}), cool only the forbidden edges. Take $\mathcal R$
+to be \emph{all} perfect matchings of the complete board, and $k(M)$
+the number of forbidden edges in $M$. The starting weight sum is
+$s!$. At the end the legal matchings dominate.
+\end{itemize}
+In both cases put
+\[
+ Z_j=\sum_{M\in\mathcal R} \rho^{jk(M)},\qquad
+ \nu_j(M)=\rho^{jk(M)}/Z_j,\qquad \mu_j=\E_{\nu_j} k
+\]
+for $0\le j\le L$. Write $p=\Pr_{\nu_L}(k=0)$, so that
+$pZ_L$ is one in the general version and $W$ in the other.
+For $0\le j<L$ we have
+\[
+ r_j=Z_{j+1}/Z_j=\E_{\nu_j}\rho^k,\qquad
+ r_j^{-1}=\E_{\nu_{j+1}}\rho^{-k}.
+\]
+Thus
+\[
+ p\prod_{j<L}r_j=\frac{pZ_L}{Z_0}
+ =\begin{cases}
+ 1/W &\text{for the general version},\\
+ W/s! &\text{when cooling only forbidden edges}.
+ \end{cases}
+\]
+We handle the known factorial and the terminal $p$ separately.
+To estimate the product of the $r_j$ use the score $F_j=\rho^k$
+under $\nu_j$. For the reciprocal product use $F_j=\rho^{-k}$
+under $\nu_{j+1}$, sampling at the next temperature.
+Both scores lie in $[3/4,4/3]$ since $\rho^s\ge3/4$.
+
+\paragraph{The variance sum.}
+We need a relative variance of order $1/n$ for the product. Averaging
+$n$ observations per level will suffice, even though there are
+$O(n\log n)$ levels, because
+\[
+ \sum_{j<L}\frac{\Var F_j}{(\E F_j)^2}\le\frac13 .
+\]
+For a monotone function $f$ on the integers with adjacent differences
+of magnitude at most $a$, one has
+$\Var f(X)\le a|\operatorname{Cov}(X,f(X))|$.
+Indeed subtract an independent copy $X'$ and bound the squared
+difference of the function values by
+$a|(X-X')(f(X)-f(X'))|$. The product inside the absolute value has
+constant sign. Now
+\[
+\begin{split}
+ -\operatorname{Cov}_{\nu_j}(k,\rho^k)&=r_j(\mu_j-\mu_{j+1}),\\
+ \operatorname{Cov}_{\nu_{j+1}}(k,\rho^{-k})&=r_j^{-1}(\mu_j-\mu_{j+1}).
+\end{split}
+\]
+The first identity gives $\mu_j\ge\mu_{j+1}$. The two difference
+bounds are $1/(4n)$ and $(1-\rho)\rho^{-s}\le1/(3n)$, respectively.
+In either direction the relative variance is therefore at most
+$(\mu_j-\mu_{j+1})/(3n)$. Summing gives the claim since
+$\mu_0-\mu_L\le s\le n$.
+
+\paragraph{A stationary average at one temperature.}
+Fix a good schedule of hole weights. At the temperature required for
+$F_j$, the stationary conditional law on $\mathcal R$ is the desired
+$\nu_j$ or $\nu_{j+1}$. As in Lemma~\ref{lem:probes},
+$\pi(\mathcal R)\ge1/6$ in either version. We use the common
+inverse gap bound $B=O(n^3\ell/g)$ from
+Lemmas~\ref{lem:transport} and~\ref{lem:fast-gap}.
+
+Start at stationarity and observe $n$ states spaced by
+$G=\lceil n^3\ell^2/g\rceil$ transitions, starting at time zero.
+Let $C$ count the observations in $\mathcal R$, with
+$p_0=\pi(\mathcal R)\ge1/6$. Accept the path with probability
+$C/n$. On acceptance use the average $A$ of the $C$ observed scores
+in $\mathcal R$. This weighting cancels the random denominator.
+Indeed, writing $a=\E F_j$ under the required temperature law,
+\[
+ \Pr(\text{accept})=p_0,\qquad
+ \E[A\mid\text{accept}]
+ =\frac{1}{np_0}\E\sum_{i=1}^n\one_{\mathcal R}(X_i)F_j(X_i)=a,
+\]
+where $X_i$ are the observed states and the score is set to zero
+outside $\mathcal R$.
+
+Put $S=\sum_i\one_{\mathcal R}(X_i)(F_j(X_i)-a)$.
+Each summand has mean zero and variance $p_0\Var F_j$.
+The observed chain has transition matrix $K^G$ with nonconstant
+eigenvalues in $[0,1/2]$ for large $n$, since $\exp(-G/B)\le1/2$.
+Thus lag-$h$ covariances are at most $2^{-h}p_0\Var F_j$ in
+absolute value, giving $\E S^2\le3np_0\Var F_j$.
+Also $\Pr(C<np_0/2)\le\exp(-\Omega(n))$ by the proof of
+Lemma~\ref{lem:visits} for an arbitrary subset. It uses only
+reversibility, positive semidefiniteness and the gap bound, so
+applies to $K^G$ with inverse gap at most two. Since scores are bounded,
+\[
+ \Var(A\mid\text{accept})
+ \le\frac{2\E S^2}{(np_0)^2}+\exp(-\Omega(n))
+ \le 36\Var F_j/n+\exp(-\Omega(n)).
+\]
+
+\paragraph{A finite target law.}
+The average $A$ on an accepted stationary path has
+the right mean, but some of its values may have very small probability.
+To give every output the probability floor needed by
+Lemma~\ref{lem:correct}, we round the average and occasionally
+replace it by a uniform grid point. We undo the change in mean
+by an affine transformation.
+
+Round $A$ randomly to its two neighboring points of the grid
+$1/2+i/n^2$, $0\le i\le n^2$, preserving its conditional mean.
+With probability $\eta=n^{-4}$ replace the rounded value by an
+independent uniform grid point. If the resulting value is $V$, report
+\[
+ Y_j=(V-\eta)/(1-\eta).
+\]
+Then $\E(Y_j\mid A)=A$ since the grid has mean one. Its conditional
+variance is $O(n^{-4})$ by the mesh and replacement probability.
+Denote the resulting law by $D_j$. Its outputs lie in $[1/3,2]$,
+each with probability at least $\eta/(n^2+1)$, and
+\[
+ \E_{D_j} Y_j=\E F_j,\qquad
+ \Var_{D_j} Y_j\le 36\Var F_j/n+O(n^{-4}).
+\]
+For a bad schedule define $D_j$ by applying exactly the same reporting
+rule to the constant $\E F_j$ instead of the path average. Both
+moment bounds and the atom bound still hold. Only the rare branch
+needs to identify bad schedules or evaluate $\E F_j$.
+
+\paragraph{Drawing the vector.}
+Use the product of the $D_j$ as the target in Lemma~\ref{lem:correct}.
+In the fast version the schedule is deterministic and validation
+always passes, so correction requires only the two output laws.
+For a size-biased draw use the product of their size biases.
+Each tilt multiplies the atom probabilities by $Y_j/\E F_j\ge1/4$.
+Thus in either version the least atom is at least
+$\exp(-O(n\ell^2))\ge\delta$ for large $n$, since $L=O(n\log n)$.
+
+The approximate sampler proceeds one level at a time. Each attempt
+starts afresh at $x_0$, runs for $T$ steps as in
+\eqref{eq:long-run} and takes the endpoint as the first observation.
+Make the remaining $n-1$ observations at spacing $G$, using at
+most $T$ further steps. Retry unless the $C/n$ test passes.
+Apply the reporting rule and keep $Y_j$. For the tilted version
+keep it only with probability $Y_j/2$, retrying on rejection.
+After $u\ell$ total attempts across all levels, return a fixed
+vector in the output alphabet if any level is incomplete.
+
+To analyze a good schedule, first use exact transition probabilities.
+As in Lemma~\ref{lem:probes}, the first endpoint is within $\delta^{20}$
+in total variation of stationarity. The same bound holds for
+the entire subsequent path by the Markov property.
+Conditioning on acceptance changes the error by at most a constant
+factor since the stationary acceptance probability is at least
+$1/6$ without the tilt and $1/36$ with it. Under a stationary start
+the extra test weights the reported law exactly in proportion to
+$Y_j$. Every attempt completes its level with probability
+bounded below by a positive constant, so binomial domination gives
+exhaustion probability at most $\delta^{20}$. Without the global
+attempt cap the level draws are independent by fresh restarts.
+Coupling to that process and summing the per-level errors gives
+error at most $\delta^{10}$.
+Use Lemma~\ref{lem:tapes} for the transitions and round auxiliary
+coin probabilities down to multiples of $2^{-b}$ with $b=64u$.
+For the uniform grid replacement use $\lfloor(n^2+1)U/2^b\rfloor$
+with a uniform $b$-bit integer $U$. The additional error is at most
+a polynomial times $2^{-b}$, leaving total error at most $\delta^6$.
+
+\paragraph{Computing the exact tables.}
+On a good schedule enumerate the states and compute the exact
+stationary probabilities from their weights. Starting with this
+law, propagate mass for $(n-1)G$ transitions, tracking the state,
+the count $C$ and the sum of observed scores in $\mathcal R$.
+The scores have common denominator $(4n)^s$ in one direction
+and $(4n-1)^s$ in the other, so the sum numerator has $O(n\ell)$
+bits. Weight the final entries by $C/n$, apply the reporting rule
+when $C>0$, then normalize, including the tilt if required.
+The proposal masses and acceptance probabilities have polynomial
+bit length and only polynomially many distinct values by the
+activity and exponent ranges. The product of their common
+denominators clears every kernel entry, including the holding
+probability obtained by subtraction from one. A polynomial power
+of this denominator still has polynomial bit length. The initial weights
+also have a common denominator of polynomial bit length.
+Even allowing a product of denominators over all terminal entries
+for the reporting rule, these tables take $\exp(O(n\ell))$
+bit operations, since the state and counter ranges have that size.
+The approximate law uses rounded transitions with counters for
+visits and attempts and a record of the outputs already obtained.
+There are $\exp(O(n\ell^2))$ possible output prefixes. Padding the
+bounded approximate computation gives common dyadic denominators of
+polynomial bit length. Thus both tables in Lemma~\ref{lem:correct}
+take $\exp(O(n\ell^2))$ bit work even with sequential scans.
+
+For the approximate law the global attempt cap costs
+$\widetilde O(n^5/g)$ transitions. Update the forbidden edge count
+and $k$ from the changed edges. At most $n$ scores per attempt
+need to be accumulated, at $\widetilde O(n^2)$ schoolbook bit cost
+per score. With Lemma~\ref{lem:tapes} this fits $\widetilde O(n^6/g)$.
+The general version pays for training with $g=1$. In the fast version
+training and validation are unnecessary, and the probability $\delta$
+of exact tabulation makes its expected cost negligible in either case.
+
+Each reported value has $O(\log n)$ bits. The product thus has
+$O(n\ell^2)$ bits even without reduction. On every schedule this
+product has mean $\prod_j\E F_j$ and relative second moment at most
+$\exp(12/n+O(L/n^4))$ by the variance sum. Since the mean is
+schedule-independent and Lemma~\ref{lem:correct} uses the same
+schedule law on success in both versions, the tilted draw is the
+size bias also after averaging over schedules.
+
+\paragraph{The last factor.}
+By Lemma~\ref{lem:probes} we can test $k=0$ on an independent
+exact draw from $\nu_L$ to obtain a $p$-coin, with $1-p=O(n^{-8})$.
+To estimate $p\prod_j r_j$ multiply the reported product by this
+coin, whose size bias is identically one. To estimate its reciprocal
+multiply the product of reciprocal estimates by the independent
+waiting time for one success in fresh $p$-coins. Its size bias is
+the waiting time for two successes minus one, by the negative-binomial
+mass formula. The terminal factors have relative second moments
+$1/p$ and $2-p$ respectively. Both are $1+O(n^{-8})$, and both
+versions need only a constant expected number of matching draws.
+Finally apply the deterministic factor $s!$ or $1/s!$ when needed.
+This proves the lemma.
+\end{proof}

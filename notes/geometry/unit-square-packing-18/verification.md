@@ -2,7 +2,7 @@
 
 This is a computer-assisted mathematical proof, not a formalization. In a separate review, all seven lower-bound groups were run from their initial domains using the same exact implementation, and their ordered verdict digests matched. The construction was also rerun: 72 wall inequalities and 153 pair separations. The mathematical review checked the continuous enclosure, finite cover and live-branch arguments. Independent replay of the shared implementation is not an independent implementation of the geometry kernel; no external referee review is claimed.
 
-The public replay includes only the 18-square theorem and its required sources and finite inputs. It makes no claim about other square counts, uniqueness, or having discovered the first layout of this side.
+The public replay covers the 18-square theorem and the supplementary checks described in the [paper](paper/paper.pdf). It makes no claim about other square counts, uniqueness, or having discovered the first layout of this side.
 
 ## References
 

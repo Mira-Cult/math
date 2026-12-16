@@ -1,0 +1,175 @@
+\begin{abstract}
+Let $s(n)$ denote the least side length of a closed square containing $n$ unit squares with pairwise disjoint interiors, where every tile translates and rotates independently and boundary contact is permitted. We prove that $s(18)=H=(7+\sqrt{7})/2=4.822875655532295\ldots$, establishing a computer-assisted unrestricted lower bound matching Pertti H\"am\"al\"ainen's construction. We give two further placements in $\mathbb{Q}(\sqrt{7})$ with six and seven tilted tiles, respectively. For the lower bound, a symmetry-invariant $21$-point rack inside a rational test box of side $U=4.822876>H$ sorts every hypothetical packing of side $L<H$ into $187$ orbits with continuous pose variables. Exact outer enclosures refute $181$ orbits directly, and on the remaining six orbits wall probes and separating faces force $2\le \sqrt{(L-3)_+^2+(L-4)_+^2}$, where $x_+=\max(x,0)$. This inequality closes the search while allowing equality. The full certificate has $428$ terminal regions.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For a positive integer $n$ and a real number $L > 0$, a \emph{packing} of $n$ unit squares in $[0, L]^2$ consists of $n$ congruent closed unit squares $S_1, \dots, S_n \subset [0, L]^2$ whose open interiors $\operatorname{int}(S_1), \dots, \operatorname{int}(S_n)$ are pairwise disjoint. Each unit square $S_i$ is determined independently by a centre $p_i \in \mathbb{R}^2$ and an arbitrary rotation angle $\theta_i \in \mathbb{R}$. No alignment is imposed between distinct tiles or between any tile and the container walls, and boundary contact among tiles or along the boundary of $[0, L]^2$ is freely permitted. Let $s(n)$ denote the minimum side length $L > 0$ admitting a packing of $n$ unit squares in $[0, L]^2$. For any fixed feasible bound $L_0$, the set of admissible pairs of a side $L\in[1,L_0]$ and poses $(p_1, \theta_1, \dots, p_n, \theta_n)$ in $([0, L_0]^2 \times [0, \pi/2])^n$ is closed and bounded (an interior overlap persists under small perturbations), hence compact. Thus the infimum of feasible side lengths is always attained.
+
+Our main result settles the optimal side length for eighteen unit squares without any assumption on orientations or contact patterns.
+
+\begin{theorem}\label{thm:s18}
+Put
+\[
+  H = \frac{7 + \sqrt{7}}{2} = 4.822875655532295\ldots.
+\]
+For every packing of $18$ unit squares with pairwise disjoint interiors inside a closed square of side $L > 0$, with arbitrary independent orientations and arbitrary boundary contacts, one has $L \ge H$. Moreover, there exists a packing of $18$ unit squares in $[0, H]^2$. Consequently,
+\[
+  s(18) = H = \frac{7 + \sqrt{7}}{2}.
+\]
+\end{theorem}
+
+The upper bound $s(18) \le (7 + \sqrt{7})/2$ was already achieved by Pertti H\"{a}m\"{a}l\"{a}inen, as recorded in Friedman's survey \cite[Figure~7]{Friedman}. The primary contribution of Theorem~\ref{thm:s18} is the matching lower bound over all continuous placements and all contact graphs, accompanied by a self-contained algebraic upper-bound witness and a public verification certificate dated November~20, 2026 (UTC) \cite{Mira}. Theorem~\ref{thm:s18} determines the exact value of $s(18)$ and does not classify all optimal configurations. In a separate preprint (December~13, 2026), Viktor Bystrov \cite{Bystrov} reports a Lean~4 formalization and explicitly credits the unrestricted lower bound in~\cite{Mira} for $n = 18$. Our proof predates that formalization and uses no results from \cite{Bystrov}.
+
+\input{history}
+
+\subsection{The equality obstacle and geometric insight}\label{sec:obstacle}
+
+A central difficulty in proving an exact lower bound for $s(18)$ arises from the presence of actual optimal packings at side $H$. To use rational enclosures, we translate any hypothetical packing of side $L < H$ into a slightly larger rational test box $[0, U]^2$ of side
+\[
+  U = 4.822876 > H.
+\]
+Inside $[0, U]^2$, a fixed $21$-point rack invariant under the eight symmetries of the square is certified to place at least one rack point inside the interior of every unit square at every orientation. Selecting for each tile a rack point nearest to its centre in the tile's own rotated maximum norm assigns the $18$ tiles to $18$ distinct rack points, leaving three marks unused. Up to the symmetries of $[0, U]^2$, the $\binom{21}{18} = 1330$ occupied subsets collapse to $187$ orbits, within each of which all $18$ tiles retain continuous centre and angle variables.
+
+A purely refutation-based branch-and-bound search inside $[0, U]^2$ cannot finish this proof. Because genuine packings of side $H$ fit inside $[0, U]^2$ with positive slack $U - H > 0$, every sound outer enclosure over continuous poses in $[0, U]^2$ must preserve every branch containing a neighbourhood of an optimal configuration. In our certificate \cite{Mira}, $181$ of the $187$ orbits are proved empty inside $[0, U]^2$ across $235$ terminal regions.
+
+To close the remaining six orbits, which yield $193$ terminal regions, the proof separates the bounding role of the test box $[0, U]^2$ from the physical containment inside the true unknown square of side $L < H$. The test box restricts poses and supplies the rack, and all lower-bound inequalities are derived strictly with respect to the true walls of the side-$L$ container. Whenever a terminal branch in one of the six surviving orbits cannot be declared empty, one of three geometric terminal guards inspects concrete tiles in that branch. Wall-anchored rows of tiles push a terminal corner $P$ away from one corner of the true container, and reflected rows pull an opposite terminal corner $Q$ away from the opposite corner, with total row counts summing to $3$ along one coordinate axis and $4$ along the other. Projecting onto a positive unit vector $(a, b) \in \mathbb{R}_{>0}^2$ cancels translation offsets and bounds the available projection of $Q - P$ above by $(L - 3)_+ a + (L - 4)_+ b$ (up to swapping the two coordinate axes), where $x_+ = \max(x, 0)$. Simultaneously, two middle tiles spanning the gap from $P$ to $Q$ force that same projection to be at least $2$. By the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:cs}
+  2 \le (L - 3)_+ a + (L - 4)_+ b \le \sqrt{(L - 3)_+^2 + (L - 4)_+^2}.
+\end{equation}
+No number $L \le 4$ satisfies \eqref{eq:cs}. For $L > 4$, squaring gives $2L^2 - 14L + 21 \ge 0$, which forces $L \ge (7 + \sqrt{7})/2 = H$ and contradicts $L < H$.
+
+Inequality~\eqref{eq:cs} also reveals the exact geometry of the optimum. Evaluating the residual displacement vector at $L = H$ yields
+\begin{equation}\label{eq:equality-vector}
+  (H - 3, H - 4) = \left(\frac{1 + \sqrt{7}}{2}, \frac{\sqrt{7} - 1}{2}\right) = 2u,
+\end{equation}
+where
+\[
+  u = \left(\frac{1 + \sqrt{7}}{4}, \frac{\sqrt{7} - 1}{4}\right)
+\]
+is the unit orientation vector of the six tilted squares in our upper-bound witness. The equality vector $(H - 3, H - 4)$ equals twice the witness direction $u$, so its Euclidean norm is exactly $2$ and the Cauchy--Schwarz bound \eqref{eq:cs} becomes tight precisely when $(a, b) = u$ in this ordering of the axes. Because each terminal guard verifies \eqref{eq:cs} uniformly over an entire continuous pose enclosure, a surviving branch can contain an optimal configuration realizing $(H - 3, H - 4) = 2u$ and still prove $L \ge H$.
+
+\section{Exact construction of the upper bound}\label{sec:construction}
+
+Let $e_1 = (1, 0)$ and $e_2 = (0, 1)$ denote the standard orthonormal basis of $\mathbb{R}^2$, and let $J$ denote the positive quarter turn defined by $J(x, y) = (-y, x)$. Define the tilted direction
+\[
+  u = \left(\frac{1 + \sqrt{7}}{4}, \frac{\sqrt{7} - 1}{4}\right),
+  \qquad
+  Ju = \left(\frac{1 - \sqrt{7}}{4}, \frac{1 + \sqrt{7}}{4}\right).
+\]
+Direct expansion gives
+\[
+  \|u\|^2 = \frac{(1 + \sqrt{7})^2 + (\sqrt{7} - 1)^2}{16} = \frac{(8 + 2\sqrt{7}) + (8 - 2\sqrt{7})}{16} = 1,
+\]
+so $\{u, Ju\}$ is a positively oriented orthonormal basis of $\mathbb{R}^2$. For any centre $p \in \mathbb{R}^2$ and any unit vector $w \in \mathbb{R}^2$, let $S(p, w)$ denote the closed unit square
+\[
+  S(p, w) = \{p + \alpha w + \beta Jw \mid \alpha, \beta \in [-1/2, 1/2]\}.
+\]
+Its open interior $\operatorname{int}(S(p, w))$ consists of those points with $\alpha, \beta \in (-1/2, 1/2)$.
+
+\subsection{Projection criteria and exact quadratic arithmetic}\label{sec:proj-arith}
+
+Both containment in $[0, H]^2$ and disjointness of interiors reduce cleanly to linear projections.
+
+\begin{lemma}\label{lem:proj}
+Let $S(p, w)$ be a closed unit square and let $d \in \mathbb{R}^2$ be nonzero. Define the support radius
+\[
+  r(w, d) = \frac{|d \cdot w| + |d \cdot Jw|}{2}.
+\]
+Then the following statements hold.
+\begin{enumerate}
+  \item The image $\{d \cdot x \mid x \in S(p, w)\}$ is the closed interval $[d \cdot p - r(w, d),\, d \cdot p + r(w, d)]$, and every $x \in \operatorname{int}(S(p, w))$ satisfies the strict inequality $|d \cdot (x - p)| < r(w, d)$.
+  \item One has $S(p, w) \subset [0, H]^2$ if and only if
+  \[
+    r(w, e_k) \le e_k \cdot p \le H - r(w, e_k) \qquad \text{for } k \in \{1, 2\}.
+  \]
+  \item If two unit squares $S(p_1, w_1)$ and $S(p_2, w_2)$ admit a nonzero direction $d \in \mathbb{R}^2$ satisfying
+  \[
+    |d \cdot (p_1 - p_2)| \ge r(w_1, d) + r(w_2, d),
+  \]
+  then $\operatorname{int}(S(p_1, w_1)) \cap \operatorname{int}(S(p_2, w_2)) = \emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A point of the square has the form $p+\alpha w+\beta Jw$ with
+$|\alpha|,|\beta|\le 1/2$. Choosing the signs to maximize or minimize the projection gives the two endpoints in (1). Interior points satisfy both coefficient bounds strictly, and at least one coefficient of the projection is nonzero. Applying (1) along the coordinate axes proves (2). In (3) the two open projection intervals are disjoint, so the interiors are disjoint.
+\end{proof}
+Consequently, the support radius $r(w, d)$ takes only two values across all $w \in \{e_1, u\}$ and $d \in \{e_1, e_2, u, Ju\}$. When $d \in \{w, Jw\}$, one has $r(w, d) = 1/2$. When $d$ belongs to the complementary frame, one has
+\[
+  r(w, d) = \frac{1}{2}\left(\frac{1 + \sqrt{7}}{4} + \frac{\sqrt{7} - 1}{4}\right) = \frac{\sqrt{7}}{4}.
+\]
+In particular, the separation threshold $r(w_1, d) + r(w_2, d)$ equals $1$ whenever $w_1 = w_2$ and $d \in \{w_1, Jw_1\}$, and equals $1/2 + \sqrt{7}/4$ whenever $w_1 \neq w_2$ and $d \in \{e_1, e_2, u, Ju\}$.
+
+All tile centres, frame coordinates, support radii, and the container side $H = 7/2 + \sqrt{7}/2$ lie in the real quadratic field $\mathbb{Q}(\sqrt{7}) = \{a + b\sqrt{7} \mid a, b \in \mathbb{Q}\}$. Representing each element by its rational pair $(a, b)$, addition and multiplication are exact rational operations
+\[
+  (a_1, b_1) + (a_2, b_2) = (a_1 + a_2, b_1 + b_2),
+  \qquad
+  (a_1, b_1)(a_2, b_2) = (a_1 a_2 + 7 b_1 b_2,\, a_1 b_2 + b_1 a_2).
+\]
+For the listed frames and trial directions, every inequality in Lemma~\ref{lem:proj} therefore reduces to deciding whether an element $a + b\sqrt{7} \in \mathbb{Q}(\sqrt{7})$ is nonnegative.
+
+\begin{lemma}\label{lem:sign}
+Let $a, b \in \mathbb{Q}$. Then $a + b\sqrt{7} \ge 0$ holds if and only if one of the following three rational conditions is satisfied.
+\begin{enumerate}
+  \item $a \ge 0$ and $b \ge 0$.
+  \item $a > 0$, $b < 0$, and $a^2 \ge 7b^2$.
+  \item $a < 0$, $b > 0$, and $7b^2 \ge a^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For opposite signs compare the two nonnegative magnitudes by squaring. For equal signs or a zero coefficient the conclusion follows directly.
+\end{proof}
+\subsection{The six-tilt witness}\label{sec:witness}
+
+Figure~\ref{fig:pack} and Table~\ref{tab:pack} specify our exact packing of $18$ unit squares in $[0, H]^2$. Twelve tiles are axis-parallel (orientation bit $0$, with identifiers $1, 2, 3, 4, 7, 8, 12, 13, 17, 18, 19, 20$), and six tiles share the tilted frame $\{u, Ju\}$ (orientation bit $1$, with identifiers $5, 6, 9, 11, 14, 15$). The labels follow the coordinate file~\cite{Mira}.
+
+\input{construction}
+\subsection{Worked separation and exact-contact examples}\label{sec:worked}
+
+To illustrate how Lemmas~\ref{lem:proj} and~\ref{lem:sign} operate in exact arithmetic, we first check the mixed-frame pair consisting of the axis-parallel Tile~$8$ and the tilted Tile~$11$. From Table~\ref{tab:pack}, their centres are
+\[
+  p_8 = \left(\frac{3}{2},\, 3 + \frac{\sqrt{7}}{2}\right),
+  \qquad
+  p_{11} = \left(\frac{7}{3} + \frac{\sqrt{7}}{24},\, \frac{17}{8} + \frac{\sqrt{7}}{2}\right),
+\]
+giving the displacement vector
+\[
+  p_8 - p_{11} = \left(-\frac{5}{6} - \frac{\sqrt{7}}{24},\, \frac{7}{8}\right).
+\]
+Because $w_8 = e_1$ and $w_{11} = u$, the required separation threshold along every axis $d \in \{e_1, e_2, u, Ju\}$ is $r(e_1, d) + r(u, d) = 1/2 + \sqrt{7}/4$. Three of the four candidate axes fail to separate this pair.
+
+The absolute projections of $p_8-p_{11}$ onto $e_1,e_2,u$ are respectively $5/6+\sqrt7/24$, $7/8$ and $1/2$. All three fall below the threshold.
+The fourth axis $Ju = ((1 - \sqrt{7})/4,\, (1 + \sqrt{7})/4)$ succeeds. Computing in $\mathbb{Q}(\sqrt{7})$ yields
+\begin{align*}
+  Ju \cdot (p_8 - p_{11})
+  &= \frac{1 - \sqrt{7}}{4}\left(-\frac{5}{6} - \frac{\sqrt{7}}{24}\right) + \frac{1 + \sqrt{7}}{4}\cdot\frac{7}{8} \\
+  &= \frac{-13 + 19\sqrt{7}}{96} + \frac{21 + 21\sqrt{7}}{96}
+   = \frac{1}{12} + \frac{5}{12}\sqrt{7}.
+\end{align*}
+Subtracting the threshold $1/2 + \sqrt{7}/4 = 6/12 + (3/12)\sqrt{7}$ leaves the separation margin
+\[
+  Ju \cdot (p_8 - p_{11}) - \left(\frac{1}{2} + \frac{\sqrt{7}}{4}\right) = -\frac{5}{12} + \frac{1}{6}\sqrt{7}.
+\]
+Here $a = -5/12 < 0$ and $b = 1/6 > 0$ have opposite signs. Applying case~(3) of Lemma~\ref{lem:sign} gives
+\[
+  7b^2 = \frac{7}{36} = \frac{28}{144} > \frac{25}{144} = a^2,
+\]
+certifying that $Ju$ strictly separates Tile~$8$ and Tile~$11$.
+
+
+The four tiles $1,5,11,13$ in Figure~\ref{fig:pack} exhibit the equality in~\eqref{eq:equality-vector}. Substituting their centres gives
+\[
+ u\cdot(p_5-p_1)=u\cdot(p_{13}-p_{11})=\tfrac12+\tfrac{\sqrt7}4,
+ \qquad u\cdot(p_{11}-p_5)=1.
+\]
+Each of the three pairs attains the threshold $r(w_i, u) + r(w_j, u)$ of Lemma~\ref{lem:proj} with zero slack. Tile~$1$ occupies $[0, 1] \times [2, 3]$ with upper-right corner $P = (1, 3)$, supported from the bottom wall by the vertical stack of Tiles~$2$ and $4$. Tile~$13$ occupies $[H - 2, H - 1] \times [H - 1, H]$ with lower-left corner $Q = (H - 2, H - 1)$, flanked on the right by Tile~$18$ in the top-right corner of $[0, H]^2$. Subtracting the two axis-parallel half-widths $u \cdot (1/2, 1/2) = \sqrt{7}/4$ from the sum $u \cdot (p_{13} - p_1) = 2 + \sqrt{7}/2$ gives $u \cdot (Q - P) = 2$, matching $Q - P = (H - 3, H - 4) = 2u$.
+
+\begin{lemma}\label{lem:upper}
+The $18$ unit squares listed in Table~\ref{tab:pack} form a packing in $[0, H]^2$, and hence $s(18) \le H = (7 + \sqrt{7})/2$.
+\end{lemma}
+
+\begin{proof}
+Each of the $18$ tiles in Table~\ref{tab:pack} satisfies the four wall inequalities of Lemma~\ref{lem:proj}(2), amounting to $72$ rational sign tests via Lemma~\ref{lem:sign}. Each of the $\binom{18}{2} = 153$ unordered pairs of distinct tiles satisfies Lemma~\ref{lem:proj}(3) for at least one axis $d \in \{e_1, e_2, u, Ju\}$, likewise certified by Lemma~\ref{lem:sign}. All $72$ wall inequalities and $153$ pairwise separations are checked identically in exact $\mathbb{Q}(\sqrt{7})$ arithmetic by the standalone verification script in \cite{Mira}. Thus all $18$ squares lie in $[0, H]^2$ and have pairwise disjoint interiors.
+\end{proof}

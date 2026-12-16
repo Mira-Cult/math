@@ -1,0 +1,33 @@
+\section{Proposing histories for a fixed square}\label{sec:coverage}
+In this section $S$ is a \emph{fixed} labeled target. Each row is a color on the complete bipartite graph: edge $(i,j)$ has the unique color of the row placing symbol $j$ in column $i$. Write $T_b$ for the union of a uniform $b$-subset of its row colors. A proposal first draws a uniform order of the labeled rows. The reverse experiment on $S$ draws the same kind of order, independently, and then its specified auxiliary marks. Failed or conflicting trials are null outcomes; a step is not conditioned on passing its checks. This distinction determines the normalization.
+
+\begin{lemma}[Marked polygon head]\label{lem:head}
+There exists a polynomial expected-work prefix experiment, of bounded physical length independent of $n$, such that the generic proposal obtained by appending ordinary uniform-matching deletions satisfies on every fixed target
+\begin{equation}\label{eq:generic}
+ \E_{\rm rev}\log T_{\rm gen}
+       \le \sum_{d>D}\log m_d+\sum_{b\le D}\E\log W(T_b)+O(1).
+\end{equation}
+Here $T_{\rm gen}$ is the ratio of the conditional reverse atom to its forward atom, including the marks. The experiment does not evaluate any of the target-dependent expectations in the display.
+\end{lemma}
+\begin{proof}
+Independently of the row order, choose uniformly from the finite list
+of required cyclic words (up to renaming colors), including $1212$
+and the empty word. The empty word uses no rows and no marks,
+with $Z_\varnothing=1$ and $\mathcal P_\varnothing=\varnothing$.
+The word $1212$ represents a four-cycle whose two row colors alternate.
+A nonempty word of length $2l$ using $b$ colors prescribes the first $b$ row slots, one per color. Write $e_j$ for its occurrences of color $j$. The marked objects consist of $m$ vertex-disjoint \emph{rooted, labeled} copies of this polygon together with raw permutations extending them. The total number is
+\[
+  Z_W=(n!)^b\sum_{m=0}^{\lfloor n/l\rfloor}
+   \frac{(n)_{ml}^2}{m!\prod_{j=1}^b(n)_{m e_j}} .
+\]
+Choose $m$ by these exact rational weights. Assign distinct vertices to the ordered copies on each shore and finish each row by a uniform permutation on the unassigned vertices; forget the order of copies. Every decorated object before veto has mass $1/Z_W$. Properness gives $e_j\le l$, hence the vector $(ml,ml,0,\ldots)$ majorizes $(m e_j)_j$. Concavity of $k\mapsto\log(n)_k$ gives $Z_W\le e(n!)^b$. Reject conflicting rows. Within the assigned rows compute a deterministic maximal vertex-disjoint packing $\mathcal P_W$ of realized labeled copies; reject decorations not contained in that packing. There are at most $n$ prospective root images for the fixed oriented word. Each packed copy conflicts with at most $(2l)^2$ others, since prescribing the image at any position determines a walk. Thus $X_W\le[(2l)^2+1]|\mathcal P_W|$.
+
+In reverse, mark each member of $\mathcal P_W$ independently with probability $1/2$. The word has the same prior in both directions, so the prefix ratio is $Z_W/2^{|\mathcal P_W|}$. Each packed copy therefore subtracts $\log 2$ from the log ratio. For all sufficiently large $n$, the fixed prior times its per-copy credit dominates the \emph{sum} of all $O_F(D^{-1})$ charges for that same word. Conditional on the word alone, the reverse marks sum to one, so each ordinary residual outside the prefix is the union of a uniform subset of target rows. We may restore the missing top $b$ degrees at bounded cost, since
+\[
+ b\log(n!)-\sum_{i=0}^{b-1}\E\log W(T_{n-i})
+ \le -n\sum_{i=0}^{b-1}\log(1-i/n)=O(b^2)
+\]
+by the van der Waerden bound. Apply Lemma~\ref{lem:high-scalar}
+to the full sum over $d>D$. Averaging over the word and including
+the packing credits gives \eqref{eq:generic}.
+\end{proof}

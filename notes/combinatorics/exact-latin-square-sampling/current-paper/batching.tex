@@ -1,0 +1,177 @@
+\section{Sharing work across boards and temperatures}\label{sec:batches}
+
+\subsection{Running many temperatures together}
+
+For a fixed history we know all the boards before estimating their
+permanents. We can arrange to read their edge sets just once per
+simultaneous step of many independent trajectories.
+
+\begin{lemma}\label{lem:batching}
+Take $m=O(n)$ boards with legal starting matchings, each using the
+fast schedule with $g\ge h\ge1$. Suppose their real or forbidden
+cells are listed in $e$ records. For nested real edge sets one
+record per distinct edge suffices, giving its first index in
+increasing order of inclusion. Separate lists may use separate
+board identifiers. Independent draws of Lemma~\ref{lem:product},
+one per board in either direction and with or without size bias,
+take expected bit work
+\[
+              \widetilde O\bigl((nm+e)n^4/h\bigr).
+\]
+The same bound applies to one group of coins per board in
+Lemma~\ref{lem:probes}(ii), plus the work of evaluating and rounding
+the scalar biases on $\widetilde O(n)$ matchings per board.
+\end{lemma}
+
+\begin{proof}
+All schedules are deterministic and good. Make the correction
+decisions independently as before. The rare tables still contribute
+negligible expected work. We describe the usual branch, preserving
+the very same rounded laws used to compute those tables.
+
+Assign one trajectory to each board and ratio level. In one round
+run a fresh attempt at every unfinished level, padding to a common
+horizon $H=2\lceil n^4\ell^5/h\rceil$. Each trajectory uses its own $T$ and $G$ and makes no further moves
+once its own attempt ends. Keep the first success
+at each level and its attempt number. Apply the cap $u\ell$ of
+Lemma~\ref{lem:product} to the sum of these numbers on each board,
+using the prescribed fallback if the sum exceeds the cap. One
+may also stop a board if any level has failed $u\ell$ times.
+Indeed, with independent sequences of attempts for the levels,
+this gives exactly the result of processing them in order.
+The success probabilities including the rounded tilt, when used,
+are bounded below by an absolute constant. A union bound on
+geometric tails over the levels and boards gives $O(\log n)$
+expected rounds. For the scalar coins, use one round with a
+trajectory for every attempt up to the cap $R$ in
+Lemma~\ref{lem:probes}(ii), retaining endpoints in the original
+order. Either way there are $\widetilde O(nm)$ trajectories.
+
+\paragraph{Short records.}
+In each trajectory there are only constantly many acceptance
+thresholds. The common hole weight makes the move type and the
+types of the deleted and inserted edges sufficient to determine
+the threshold. Compute these as in Lemma~\ref{lem:tapes} in
+$\widetilde O(n^2)$ work per trajectory. Store just the certainty
+flags and the first $a=\min(b,\lceil 12\log_2(2n)\rceil)$ bits
+for the frequent comparisons. Likewise generate only $a$ leading
+bits of each token integer $U$ unless they leave
+$\lfloor4sU/2^b\rfloor$ undetermined. At most $4s$ prefix intervals
+contain a bin boundary in their interior. Thus when $a<b$ the
+probability of needing the remaining bits is at most $4s2^{-a}$
+for a token and $2^{-a}$ for an acceptance test conditional on
+the proposal. In either case finish the draw exactly if needed.
+Even a scan of all full thresholds, of total length
+$\widetilde O(n^2m)$, has negligible expected cost per test.
+No further rounding occurs.
+
+\paragraph{Reading mates and edge types.}
+Use the interval recursion of Lemma~\ref{lem:tapes} on the common
+time axis, now with addresses consisting of a trajectory and a
+vertex. The token queries are still known in advance. A vertex
+record need only give the mate or indicate a hole. Carry the
+holes, edge counts, observation counters and flags of all trajectories
+forward in time. At a singleton the mate replies and these data
+specify every proposed edge change. Sort the requests for the
+types of both old and new edges by list identifier and cell, merge
+with the static lists and restore trajectory order. For a nested
+list compare the stored first index with the requesting board
+index. Missing cells always have the complementary type. This
+resolves even requests depending on the current holes. Execute
+the transitions and return the time-stamped mate writes to the
+recursion. The lists can be rewound for each singleton.
+
+All these records have polylogarithmic length. Thus the singleton
+scans and sorts cost $\widetilde O(nm+e)$ per time, and processing
+the writes and queries across each depth of the recursion costs
+$\widetilde O(nmH)$ in total. Initialization copies at most $n$
+mate pairs per trajectory. For the scalar coins recover the
+endpoints by merging the final writes with the initial records.
+For the ratios record membership in $\mathcal R$ and the count
+$k$ at each observation.
+As in Lemma~\ref{lem:product}, computing the scores and reporting
+the average costs $\widetilde O(n^3)$ per trajectory, within the
+budget since $h\le n$. This proves the round bound on a fixed
+number of tapes.
+
+Finally a single terminal draw in Lemma~\ref{lem:probes}(i) costs
+only $\widetilde O(n^5/g)$ in expectation in the fast version.
+Stop at the first retained endpoint, respecting the cap. The
+retention probability is bounded below by a constant and there
+is no training or validation cost. The terminal factors of
+Lemma~\ref{lem:product} need only a constant expected number of
+such draws per board, also under size bias. This fits the stated
+bound.
+\end{proof}
+
+In particular, for nested certified regular residuals of degrees
+$h\le d<2h$, with bounded multiplicity per degree, $m=O(h)$ and
+$e\le 2nh$. The lists can be formed by sorting the edges by cell
+and keeping the first occurrence in increasing degree. Summing
+over dyadic $h$ costs $\widetilde O(n^5)$.
+
+\begin{lemma}\label{lem:sparse-batching}
+On one regular board of side $n$ satisfying
+Lemma~\ref{lem:fast-minors}(i) with $d\le D$, either draw of
+Lemma~\ref{lem:product}, in either direction, takes
+$\widetilde O(n^5/d)$ expected bit work.
+\end{lemma}
+
+\begin{proof}
+Run the ratio levels together as above. We can afford to scan
+the $nd$ real edges once per $d$ transitions. Divide the common
+time axis into intervals of length $d$, padding the last one.
+Before simulation fix the token and the outcomes of \emph{all}
+possible acceptance tests for each trajectory and time, using
+the same independent uniform integer for all thresholds of one
+transition. The short prefix argument still applies by a union
+bound over constantly many thresholds. These outcomes allow
+replaying a transition even if the proposed move changes.
+
+Use the mate recursion with the edge type stored at both ends
+of every matched pair. At the start of an interval we therefore
+have the current mate and type for every token query in it.
+Temporarily run the recursion inside the interval assuming every
+edge proposed for insertion is forbidden. Read the type of each
+removed edge from its mate record and maintain these records
+with the assumed types. Save every proposed insertion, even
+on rejection. Check all saved proposals together by sorting
+and merging with the real edge list. If a trajectory has no
+incorrect assumption, keep its writes, observations and final
+counters and holes. Induction on time gives exactly the intended
+moves up to the first incorrect assumption.
+
+For a fixed trajectory, given the true past before a transition,
+at most $2d$ matched vertex tokens can propose a real insertion
+by a slide, since each hole has only $d$ neighbors. The two
+hole tokens may propose joining the holes. Perfect states only
+propose deletions. Thus the probability of a real insertion
+proposal is at most $(2d+2)(1/(4n)+2^{-b})$. This conditions
+only on preceding steps, leaving the token at this time fresh.
+The probability of needing a replay in an interval is therefore
+$O(d^2/n)$, uniformly in its initial state.
+
+For a replay collect the at most $2d+2$ vertices comprising the
+queried vertices, their mates at the start of the interval and
+the initial holes. This set contains both ends of every initial
+pair that it meets. Every move within the interval uses only
+these vertices, by induction, so the initial replies and holes
+give the entire relevant state. Request all pairs across the
+two shores of each such set, merging the requests for all replays
+with the real edge list in one further scan. Run each affected
+trajectory again from the saved initial state using the original
+tokens and acceptance outcomes. Even scanning its whole table
+at each step costs only $\widetilde O(d^3)$ per replay. Replace
+all provisional results for these trajectories before returning
+any writes to the outer recursion.
+
+The provisional runs, list scans and sorting of the ordinary
+requests cost $\widetilde O(nd)$ per interval. There are
+$\widetilde O(n)$ trajectories, so the extra expected cost of
+the replays including their requests is $\widetilde O(d^5)$,
+within this bound since $d\le D\le n^{1/200}$. The outer
+recursion still handles only $\widetilde O(n)$ records per
+time at each depth. Thus $H=\widetilde O(n^4/d)$ steps per
+trajectory cost $\widetilde O(n^5/d)$ in expectation per round.
+The other costs are as in Lemma~\ref{lem:batching}.
+\end{proof}

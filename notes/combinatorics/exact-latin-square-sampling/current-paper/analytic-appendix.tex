@@ -1,0 +1,114 @@
+\section{A finite expansion for a regular permanent}
+\label{an:appendix}
+Throughout we fix a \emph{positive} degree exponent. Constants in this section can depend on that exponent and on a fixed Taylor order, but not on the board. For $d\ge D=\lfloor n^{1/200}\rfloor$ we may take the exponent $a=1/201$ for all sufficiently large $n$. Write $F=A/d$, $J=\mathbf 1\mathbf 1^{\mathsf T}/n$, $B=F-J$, $V_d=n!(d/n)^n$, $\ell=2+\lceil\log_2(2n)\rceil$, $\sigma=\|B\|_{\rm op}$ and $U=\|B\|_F^2=n/d-1$. All transposes in formal identities are transposes, not conjugate transposes. A mixed template is a finite connected bipartite multigraph, with each edge carrying kernel $F$ or $J$. Its value is the product of its kernels summed over every vertex label on its prescribed shore, without any inequalities on labels. Labels at different vertices are free even if their vertices belong to the same shore.
+
+\begin{proposition}\label{an:expansion}
+Fix $a>0$ and $m>0$. Let $n$ be sufficiently large in terms of $a,m$,
+and let $A$ be a simple $d$-regular board on two shores of size $n$.
+If $d\ge n^a$ and $\sigma\le\ell^3/\sqrt d$, there is an explicitly generated fixed rational combination $P_A(z)$ of connected mixed templates times monomials in $z$, approximating the centered log rook polynomial as in (A5). There is another fixed combination $\Psi_A$ of the same kind (without $z$) for which
+\[
+ \log(\operatorname{per} A/V_d)
+ =\Psi_A+\frac{U}{2n}
+ +O_{a,m}\left(n^{-m}+\frac{\ell^{C_{a,m}}}{d^2}
+                           +\frac{1}{d\sqrt n}\right).
+ \tag{A1}
+\]
+In particular the last error is summable $o(1)$ over $d\ge n^a$ if $m>2$. The template lists, coefficients, and exponents depend only on $a,m$.
+\end{proposition}
+
+\paragraph{Rooks, a centered covariance and an absolutely convergent gas.}
+Let $r_j(B)$ be the sum of the permanents of $j$-by-$j$ submatrices, and $R_B(z)=\sum_j r_j(B)z^j$. Classical rook expansion around $J$ gives
+\[
+ \operatorname{per}(F)/\operatorname{per}J
+  =\sum_j\frac{n^j}{(n)_j}r_j(B)=\mathbb E R_B(1/X),
+ \qquad X\sim\operatorname{Gamma}(n+1,\text{rate }n).
+ \tag{A2}
+\]
+Indeed one chooses the rows and columns on which $B$ is used and the other entries all equal $1/n$; the negative moment of $X$ is $n^j/(n)_j$. Put
+\[
+ \Omega=\begin{pmatrix}0&B\\ B^{\mathsf T}&0\end{pmatrix},
+ \qquad \Gamma=z\Omega(I+z\Omega)^{-1},\quad
+ f(w)=(1+w)e^{-w+w^2/2},\quad g(w)=f(w)-1.
+\]
+We use the Gaussian identity in Divoux--Wang
+\cite[Lemma~3.5 and proof of Proposition~3.8, pp.~15--16]{DW}.
+It requires $\|z\Omega\|_{\rm op}<1$, which holds on $|z|\le3/2$
+for sufficiently large $n$. We need only the identity, since their
+permanent asymptotic assumes an entry bound of order $1/n$.
+In our notation the identity reads
+\[
+ R_B(z)=\det(I-z^2B^{\mathsf T}B)^{-1/2}\,
+               Z,\qquad Z=\mathbb E\prod_{i=1}^{2n}f(\xi_i),
+ \quad \mathbb E\xi_i\xi_j=\Gamma_{ij}.                    \tag{A3}
+\]
+The branch at zero is used. For completeness the formal covariance $z\Omega$ in $\mathbb E\prod(1+y_i)$ pairs a subset of lefts and rights, giving precisely the rooks. The contractions of $\sum_i y_i$ with every variable vanish since $\Omega\mathbf1=0$. On introducing $e^{-\sum y_i^2/2}$ against $\prod f(y_i)$, Gaussian square completion gives updated covariance $\Gamma$ and factor $\det(I+z\Omega)^{-1/2}$, as displayed. Wick convergence below justifies the formal operations for the small norms in use.
+
+For $|z|\le 3/2$, $\|\Gamma\|_{\rm op}\le C\sigma$, $\max_{ij}|\Gamma_{ij}|\le C/d$, and both absolute row and column sums are at most $C_a$. To see the last assertion, each nonzero shore block of $\Omega^t$ is an alternating stochastic product of $F,F^{\mathsf T}$ minus $J$; its absolute row sums are at most two. Sum the first $\lceil 8/a\rceil+10$ powers by this fact and the remaining powers by the row-norm bound $\sqrt{n/d}\,\sigma^{t-1}$. For $t\ge2$ an individual entry costs $\sigma^{t-2}/d$ by the two endpoint Euclidean norms.
+
+One may use extra independent circular Gaussian noise in (A3): holomorphic moments are determined by the complex symmetric pseudo-covariance $\Gamma$. Choose a realization with Hermitian covariance $2b I$ where $b>\|\Gamma\|_{\rm op}$ and $b=O(\sigma)$; the real covariance is
+\[
+ \tfrac12\begin{pmatrix}2b I+\Re\Gamma&\Im\Gamma\\
+                    \Im\Gamma&2b I-\Re\Gamma\end{pmatrix}.
+\]
+Its eigenvalues lie in $[b/2,3b/2]$. These bounds remain true when site blocks of the real covariance are Schur multiplied by a positive semidefinite correlation matrix: the Schur map is positive and unital. The representation applies as well to symmetric, nonnormal complex pseudo-covariances. For $\sigma=0$ the relevant identities at the unperturbed matrix follow directly or by continuity.
+
+For a set $S$ of distinct sites write $w(S)$ for the joint cumulant of $g(\xi_i),i\in S$. The moment--cumulant identity gives the \emph{hard-core} partition function $Z=\sum_{\mathcal C}\prod_{S\in\mathcal C}w(S)$ over unordered pairwise disjoint nonempty supports and the empty family. For $v=|S|\ge2$ its activity is exactly
+\[
+ w(S)=\sum_{\tau\ {\rm tree\ on}\ S}\prod_{ij\in\tau}\Gamma_{ij}
+ \int_{[0,1]^{v-1}}\mathbb E\prod_{i\in S} g^{(\deg_\tau i)}(\eta_i)\,du .
+ \tag{A4}
+\]
+In the forest interpolation formula \cite[Theorems~II.1 and III.1]{AR}, let $S_{ij}(u)$ be the minimum parameter on the tree path between $i$ and $j$ (diagonal one); the covariances of $\eta$ are the original site blocks times $S_{ij}(u)$. This matrix is the integral of the component-equivalence matrices in thresholded forests and is therefore a correlation matrix. To prove (A4) for polynomials, the cumulant selects connected Wick pairings. Give the nonloop slot-pairs independent continuous uniform priorities. Mark their unique maximum spanning tree. Conditional on its priorities an omitted nonloop $ij$ must have priority below the minimum on its tree path, giving exactly $S_{ij}(u)$. Loops have factor one. Selecting the incident distinguished slots produces the derivatives at each site; tree neighbors distinguish the incident slots and there is no extra local factorial. Summing and integrating recovers each connected pairing once. For the entire $g$ and its derivatives use Taylor truncation: the absolute power-series majorants at each coordinate are bounded by $C_k e^{C|w|^2}$ at any fixed derivative order. Gaussian exponential integrability follows from the small operator norm for each finite system, uniformly in the weakening; this proves the limit including singular covariance cases.
+
+Gaussian H\"older \cite[Theorem~1(i)]{CDP} applies to the absolute
+derivatives with $p_i=3$ at each site. Indeed the real covariance
+is at most $(3b/2)I$, while each diagonal site block is at least
+$(b/2)I$, even after the forest weakening. Cauchy's estimate at radius $\sqrt{k}$, together with the third-order zero at zero for $g$, gives
+\[
+ |g^{(k)}(w)|\le C^{k+1}\sqrt{k!}\,|w|^{(3-k)_+}e^{C|w|^2}.
+\]
+For $k\le2$ divide by the known zero before applying Cauchy; for $k\ge3$ use $k!k^{-k/2}e^{Ck}\le C'^k\sqrt{k!}$. Gaussian absolute moments at a site give $\|g^{(k)}(\eta_i)\|_{p_i}\le C^{k+1}\sqrt{k!}\,\sigma^{(3-k)_+/2}$. On a tree $\sum_i(3-\deg_\tau i)_+\ge v+2$. Sum labels outward fixing a prescribed root, dropping distinctness for this absolute bound. The row sums cost $C_a^{v-1}$. By Pr\"ufer coding, the sum of $\prod_i\sqrt{k_i!}$ over labeled trees divided by $(v-1)!$ is at most $[\sum_{j\ge0}\sqrt{(j+1)!}/j!]^v$. Thus the rooted total for all $|S|=v$, even with weight $e^{2v}$, is at most $(C_a\sqrt{\sigma})^v\sigma$.
+
+There is a complementary bound for fixed $v$. For $E$ paired edges the sum of slot/valence multiplicities before labels is at most
+\[
+ (2E-1)!!\,[x^{2E}]\left(\sum_{h\ge3}|[w^h]g(w)|x^h\right)^v
+ \le (Cv)^{C(E+1)}
+\]
+by evaluation at $x=\sqrt{E/v}$ and the Gaussian-type series majorant. A rooted spanning tree of the pairing graph costs $C_a^{v-1}$; each of the other $q=E-v+1$ edges costs $C/d$. Always $q\ge2$ and $v\le2(q-1)$, including a singleton whose nonzero Wick degree must be even and at least four.
+
+\paragraph{Finite, enumerable connected truncation.}
+Fix an integer $h$ sufficiently large in terms of $a,m$. Discard supports with more than $8h$ sites using (A4), and on smaller supports discard diagrams with $q\ge h$ using the fixed-site bound and the geometric tail in $E$. The rooted absolute errors, including $e^{2v}$, are at most $C_{a,h}\ell^{C_h}d^{-h}$. The full rooted sum is $o(1)$: for example separate the fixed small supports through $16$ with bound $O_a(d^{-2})$ and the larger tail using (A4). If $\sum_{S\ni i}|w(S)|e^{2|S|}<1/10$, removing a site gives $|Z_U/Z_{U\setminus\{i\}}-1|<1/5$ by induction on $|U|$: group the configurations by the unique support containing $i$ and use the earlier site ratios along its other sites. In particular $Z$ is nonzero and $|\partial\log Z/\partial w(S)|=|Z_{\bar S}/Z|\le e^{|S|}$. Interpolate linearly between exact and truncated activities to bound their log difference by $O_{a,h}(n\ell^{C_h}d^{-h})$.
+
+Next weight each remaining diagram by $u^q$. On $|u|\le d/C_{a,h}$ the rooted weighted sum is still small, by the fixed-site bound and $q<h$. Thus the log of the gas there is $O(n)$ by the same induction. Its terms with total degree in $u$ at least $h$ cost $O_{a,h}(n/d^h)$ at $u=1$. For every retained monomial the support-intersection graph is connected: on setting all other activity indeterminates to zero disconnected groups factor, and their mixed log coefficient vanishes. Repeated occurrences of the same support are counted as overlapping. Enumerate the finite set of slot pairings and site-equality patterns using ordinary Taylor expansion of $\log(1+y)$ to degree $h-1$. Remove inequalities among the surviving labels by partition-lattice M\"obius inversion. The result consists of connected sums with at most $3h$ factors $\Gamma_{ij}$, allowing loops. This is a finite rational construction, not a summation over actual vertex labels by the sampler.
+
+Replace each propagator by its first $M=2h+5$ powers of $z\Omega$. The error matrix has max entry $O(C^M\sigma^{M-1}/d)$ and operator norm $O(C^M\sigma^{M+1})$. For an error edge not a bridge choose a spanning tree avoiding it and use the max entry; for a bridge separate the two rooted sides, whose entry suprema are $O_{a,h}(1)$, and use the operator norm between the two vectors. In either case the free-root factor is at most $2n$ and the total error is $O_{a,h}(n\ell^{C_h}/d^h)$. This is done \emph{after} label inequalities are removed. Expand each power into alternating bipartite paths of $B$ and its transpose and each $B=F-J$; new internal vertices are unrestricted. The determinant half-log has terms $z^{2k}\operatorname{tr}[(B^{\mathsf T}B)^k]/(2k)$ for $1\le k<h$, with tail $O_h(U\sigma^{2h-2})$. These are connected cycles. We have constructed $P_A$ with
+\[
+ \sup_{|z|\le3/2}|\log R_B(z)-P_A(z)|\le C_{a,h} n\ell^{C_h}/d^h .
+ \tag{A5}
+\]
+One may slightly enlarge the fixed disk first when invoking Cauchy at its boundary. Taking a fixed integer $h>(m+5)/a$ large enough for the preceding
+truncations makes this error $O(n^{-m-4})$, since the strict inequality
+absorbs the fixed power of $\ell$.
+
+\paragraph{The real Gamma tilt.}
+For complex zero-sum $B$, $|r_k(B)|\le\|B\|^k r_k(I-J)$: write $k!r_k(B)=\langle u,B^{\otimes k}u\rangle$ for the indicator $u$ of ordered injective $k$-tuples and project on both sides by $(I-J)^{\otimes k}$. Also $\sum_k n^k r_k(I-J)y^k/(n)_k=\operatorname{per}(J+y(I-J))/\operatorname{per}J\le e^{Cny^2}$ for $0\le y\le1/2$: expanding $(1-y)J+yI$ gives $(1-y)^n\sum_{k=0}^n(ny/(1-y))^k/k!$. Hence the signed Gamma mass outside a fixed small band $I$ about one is exponentially small: for $k<cn$ use the Gamma$(n+1-k,n)$ tail after reweighting by $X^{-k}$; for $k\ge cn$ extract $2^{-cn}$ in the tensor bound at $2\|B\|$. Here $\|B\|=o(1)$ and $c>0$ can be chosen smaller than the bandwidth. On real $I$, $R_B(1/x)>0$ by (A3) and zero-freeness connected to $z=0$; the van der Waerden bound $\operatorname{per}F/\operatorname{per}J\ge1$
+for doubly stochastic $F$ \cite[Fact~2.2]{DW} ensures the discarded absolute tail is negligible relatively. Replace $\log R_B(1/x)$ by $P_A(1/x)$ there.
+
+Write $L(x)=P_A(1/x)$. The determinant's quadratic term is $U/(2x^2)$. Its higher terms have size $O(U\sigma^2)$ on a fixed larger band; the gas log is $O_a(n/d^2+n(C_a\sqrt{\sigma})^{17}\sigma)$. Consequently $L(x)=U/(2x^2)+E(x)$ with $\sup_I|E^{(j)}|\le C_{a,h}n\ell^{C_h}/d^2$, $j\le3$, by Cauchy on a smaller fixed band. For formal scalar $s$ let
+\[
+ t=\frac{sP_A'(1/(1-t))}{n(1-t)},\qquad
+ \Phi(s)=n\{\log(1-t)+t\}+sP_A(1/(1-t)).
+\]
+On $|s|\le d/C_{a,h}$ this is a contraction on a fixed small disk in $t$, since $|P_A'|+|P_A''|=O_a(n/d)$ there. $\Phi$ is analytic and bounded by $O(n)$, so evaluating its degree-$(h-1)$ Taylor polynomial about zero at $s=1$ incurs error $O_{a,h}(n/d^h)$. The coefficients are obtained by Lagrange inversion or truncated rational power-series arithmetic: $\Phi'(s)=P_A(1/(1-t(s)))$ and, for $j\ge2$,
+\[
+ [s^j]\Phi=\frac{[y^{j-2}](P_A'(1/(1-y)))^j(1-y)^{-j-1}}{j(j-1)n^{j-1}} .
+\]
+Join $j$ connected graphs by $j-1$ constant $J$ edges, each joining named opposite-shore vertices of consecutive graphs, to implement $n^{1-j}$ exactly without identifying vertices. This constructs $\Psi_A$.
+
+At $s=1$ put $x_* =1-t=1-U/n+O(\ell^{C_h}/d^2)$. Changing rate to $n/x_*$ gives correction, beyond $e^{\Phi(1)}$,
+\[
+ x_*\,\mathbb E[ e^{G(Y)}\mathbf1_{\{x_*Y\in I\}}],\quad
+ Y\sim\operatorname{Gamma}(n+1,n),\quad
+ G(Y)=L(x_*Y)-L(x_*)-x_*L'(x_*)(Y-1).
+\]
+Here $L'(x_*)=n(1-1/x_*)$. On the retained band $|G|\le C(n/d)(Y-1)^2$. Its mean there equals $\tfrac12 x_*^2 L''(x_*)(1/n+2/n^2)+O(1/(d\sqrt n))$ since the centered third absolute moment is $O(n^{-3/2})$. The log moment differs from its mean by $O(1/d^2)$, using $\mathbb E[(Y-1)^4 e^{C(n/d)(Y-1)^2}\mathbf1_{\{x_*Y\in I\}}]\le C/n^2$ from Gaussian tail bounds for the Gamma density \emph{on this band}. Tails of the ordinary moments are exponentially small. Thus $\log x_*=-U/n+O(\ell^{C_h}/d^2)$ and the curvature contributes $3U/(2n)+O(\ell^{C_h}/d^2+1/(d\sqrt n))$. This gives (A1), including the sign of its common correction. One cannot charge an unspecified graph-dependent $O(1/d)$ in a comparison of two path laws requiring $o(1)$ total error.

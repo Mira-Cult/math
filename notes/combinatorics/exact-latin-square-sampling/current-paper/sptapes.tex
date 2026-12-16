@@ -1,0 +1,85 @@
+\subsection{Simulating the two sparse chains}
+
+The support has only $\widetilde O(n)$ cells, but there are still
+$n^2$ hole weights. For the lifted chain we keep the list for the
+frozen label until the next refresh. For the original sparse chain
+we share one scan of all the weights across many trajectories.
+
+\begin{lemma}\label{lem:sptapes}
+At any fixed sparse phase, both kernels admit rounded versions using
+$2b$ fair bits per step, $b=64u$, with one-step total variation error
+$O(n^2r2^{-b})$ uniformly over the states and supplied weights.
+On a fixed number of sequential tapes the following bounds hold.
+\begin{enumerate}[label=(\roman*)]
+\item A run of the lifted kernel $\widehat K$ for $t$ steps costs
+$\widetilde O(n^3+nt)$ expected bit operations. We can report the
+matching, class and edge-type counts at every step within this bound.
+\item Given $64u+1$ starting matchings, independent runs from
+these states of the original sparse chain for $G$ steps each cost
+$\widetilde O(n^4)$ expected bit operations in total, including
+reporting all class labels. Independence here is conditional on
+the starting states.
+\end{enumerate}
+In particular, a lifted run with burn-in $T$ and $64u+1$
+subsequent intervals of length $G$ costs $\widetilde O(n^4)$.
+\end{lemma}
+\begin{proof}
+Use a token space of size $m=16n^2r$. The proposal probabilities
+are integer multiples of $1/m$, including the probability of a
+specified new perfect tag on a refresh. List supported neighbors in
+label order, padding to $r$ with null entries. Each distinct eligible
+slide gets one interval of probability $1/(8r)$. Unused slots,
+including a pivot at a hole, give holds. For a uniform $b$-bit
+integer $U$ use the token $\lfloor mU/2^b\rfloor$. This takes
+$\widetilde O(n)$ bit work since $m$ has logarithmic bit length.
+Round each acceptance probability down to a multiple of $2^{-b}$
+and use a fresh $b$-bit integer. The acceptance ratio uses the
+\emph{unrounded} proposals. The token error is at most $m2^{-b}$
+and the acceptance error at most $2^{-b}$.
+
+The acceptance table of Lemma~\ref{lem:tapes} needs only a change of
+keys. Slides use the ratio of the inserted and removed activities
+times a power of $\gamma$ indexed by the change in hole exponent.
+For a join with activity $\lambda$ and current exponent $e$, the
+ratio before truncation at one is
+\[
+  2n\lambda\gamma^{-e}\quad\text{in the original sparse chain},
+  \qquad n\lambda\gamma^{-e}\quad\text{in the lift}.
+\]
+Indeed the original reverse proposal has probability $1/(2n)$
+against $1/4$ for the join. In the lift both proposals have
+probability $1/8$, but the perfect mass is divided among $2n$
+tags and the near-perfect mass between two orientations.
+Deletions use the reciprocal and refreshes are always accepted.
+Thus there are $\widetilde O(n)$ keys even with the enlarged
+exponent range. Precomputing short threshold prefixes and using
+the full calculation on ties as in Lemma~\ref{lem:tapes} costs
+$\widetilde O(n^3)$ for setup and $\widetilde O(n)$ in expectation
+per decision. The fresh acceptance bits are independent of the key.
+
+In the lift store the entire matching, the sparse support with edge
+types, the current tag and the row or column of exponents indexed
+by the frozen label. All these data fit in $\widetilde O(n)$ bits.
+A slide changes only the opposite hole. Joining the holes and
+deleting the tagged edge both preserve the tag. Thus a constant
+number of scans of these data suffices between refreshes.
+On a refresh, determine the new frozen label and scan the full
+exponent table to load its list, at cost $\widetilde O(n^2)$.
+Do this also at initialization. The refresh probability at each
+step is at most $1/(8n)+m2^{-b}$, so the expected additional cost
+per step is $\widetilde O(n)$.
+
+For the original sparse chain, advance the $64u+1$ trajectories
+one step at a time in parallel on the tapes. Scan each matching
+with the sparse support to determine its proposal. Record the
+current and proposed pairs of holes when present. Sort these
+requests by pair, merge with the full exponent table, then sort
+the answers back into trajectory order. Scan the matchings again
+to perform the acceptance tests and updates. Use independent
+random bits for every trajectory and step. The shared table scan,
+sorts and all local work together cost $\widetilde O(n^2)$ in
+expectation per simultaneous step. Since $G=\widetilde O(n^2)$
+this proves (ii). Both implementations have explicit transition
+probabilities with denominator dividing $2^{2b}$, so the rare
+correction can use their exact rounded laws.
+\end{proof}

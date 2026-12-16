@@ -1,0 +1,198 @@
+\section{Transport between matching classes}\label{sec:matching-flow}
+
+We need estimates of the relative frequencies of many rare events in a
+single run of a matching chain. A spectral gap bound alone can lose a
+factor comparable to the reciprocal of the event probability. We will
+instead control the mean square of a centered function even after
+conditioning on any one of the events.
+
+Give the edges of $K_{s,s}$ positive activities $\lambda_{ab}$, with
+$s\ge2$. Write $\lambda(M)$ for the product on a matching $M$.
+Our states are the perfect matchings, forming a class $\mathcal P$,
+and the near-perfect matchings, grouped into classes $\mathcal N_{ab}$
+by their two unmatched vertices, or \emph{holes}, $a$ on the left
+and $b$ on the right. Put
+\[
+ Z_A=\sum_{M\in A}\lambda(M),\qquad
+ P=Z_{\mathcal P},\qquad N_{ab}=Z_{\mathcal N_{ab}}.
+\]
+For hole weights $w_{ab}>0$, give a perfect state mass $s^2\lambda(M)$
+and a state in $\mathcal N_{ab}$ mass $w_{ab}\lambda(M)$.
+Normalize to get $\pi$, and write $\pi_A$ for its conditional law on
+$A$. Thus $\pi_A(M)=\lambda(M)/Z_A$ there. We call the weights good if
+\begin{equation}\label{eq:good-holes}
+ \frac{P}{2N_{ab}}\le w_{ab}\le\frac{2P}{N_{ab}}
+ \qquad\text{for all }a,b .
+\end{equation}
+With good weights the total mass lies between $3s^2P/2$ and $3s^2P$.
+The multiplier $s^2$ therefore gives $\pi(\mathcal P)\ge1/3$ while
+every class still has probability at least $1/(6s^2)$.
+
+Use the lazy proposals of Jerrum, Sinclair and Vigoda
+\cite[pp.~678--679]{JSV} with the perfect-state multiplier of
+Chen et al.\ \cite[Section~3.1]{CGVY}. We allow either endpoint
+to propose an addition or deletion, doubling its proposal rate
+relative to their convention.
+Hold with probability $1/2$. Otherwise select a uniform vertex.
+In a perfect matching propose deleting its edge. In a near-perfect
+matching, if the selected vertex is a hole, propose joining the holes.
+Otherwise propose replacing its matched edge by the edge joining the
+selected vertex to the hole on the opposite shore. Call this a slide.
+Accept a proposal $M'$ from $M$ with probability
+$\min(1,\pi(M')/\pi(M))$. The proposals are symmetric.
+For the resulting reversible kernel $K$, each directed move
+$t=(M,M')$ between distinct neighbors has flow
+\[
+ Q_t=\pi(M)K(M,M')\ge\frac{\min(\pi(M),\pi(M'))}{4s}.
+\]
+Indeed, a slide has one proposing vertex and a deletion or addition
+has two. Put $\pi f=\E_\pi f$ and
+\[
+ \mathcal E(f)=\langle f,(1-K)f\rangle_\pi
+ =\tfrac12\sum_{t=(M,M')}Q_t(f(M)-f(M'))^2 .
+\]
+
+\begin{lemma}\label{lem:transport}
+With good weights, for every class $A$ and every real function $f$,
+\[
+ \E_{\pi_A}(f-\pi f)^2\le B_s\mathcal E(f),\qquad
+ B_s=5000s^3(1+\lceil\log_2(s+2)\rceil).
+\]
+In particular the inverse spectral gap is at most $B_s$.
+\end{lemma}
+\begin{proof}
+We give the comparison in detail because we will need the load at
+individual moves, including on sparse supports. The path coupling
+is that of Chen, Vigoda and Yang \cite[Lemma~13]{CVY}.
+We use the routing energy and two-ended path of Chen et al.\
+\cite[Sections~5--6, especially Lemmas~6, 26, 30 and~33]{CGVY}
+and a recoloring related to \cite[Lemma~6.2]{BSVV}.
+For perfect pairs, conditioning on the union lets us bound variance
+by flipping one cycle at a time.
+
+\paragraph{The comparisons.}
+Draw $I\sim\pi_A$ and independently $F\sim\nu=\pi_{\mathcal P}$.
+Keep both copies of every common edge in the multiset $D=I\uplus F$.
+If $A$ is a near-perfect class, $D$ has a unique path between the
+original holes. Its edges alternate, with both end edges in $F$.
+Flip this path in $I$ to obtain a perfect matching $J$, leaving all
+other components unchanged. Then $J\sim\nu$. Indeed, exchanging the
+path edges between the two matchings and placing the near-perfect one
+first again is an involution preserving the product of activities.
+We will bound $\E(f(I)-f(J))^2$.
+
+For $A=\mathcal P$, condition on $D$. On every cycle of length at least
+four there are two choices for the alternating assignment of its edges
+to $I,F$. The choices are independent fair bits since all assignments
+have the same product of activities. Doubled edges give no choice.
+Write $I^C$ for $I$ flipped on one such cycle $C$. Centering at the
+common conditional mean gives
+\[
+ \E[(f(I)-f(F))^2\mid D]\le4\Var(f(I)\mid D)
+ \le\sum_C\E[(f(I)-f(I^C))^2\mid D].
+\]
+The second inequality is variance tensorization on independent bits.
+Equivalently, in the orthonormal parity expansion each nonconstant
+coefficient contributes four times its square on the right for each
+bit on which its parity depends. The leftmost term averages to
+$2\Var_\nu f$.
+
+\paragraph{Moving along one component.}
+Order the path from its left hole to its right hole. On a path of
+$2k+1$ edges slide from either end, adding the desired
+end edge and removing its neighboring edge. After $k$ slides join
+the holes. For a cycle first delete a deterministically chosen edge
+of $I$ on it, then apply the same procedure to the remaining odd path.
+The current holes delimit the part still to be filled.
+
+After $j$ slides distribute the unit flow uniformly over the $j+1$
+possible counts of slides from the left. This holds initially. At
+count $i$ with $j<k$ send the fraction $(i+1)/(j+2)$ to a left slide and the
+rest to a right slide. The incoming mass at each count at the next
+layer is then $1/(j+2)$. At $j=k$ send all mass to the closing move.
+A given pair of counts determines the same matching in every order
+of slides. Conversely, the positions of the holes on the ordered path
+identify both counts. Thus each directed move occurs in at most one
+place in this flow. The sum of squared flow amounts in layer $j$ is
+at most $1/(j+1)$. Including a possible opening deletion, the sum
+over the whole flow is at most $1+\sum_{j=0}^k 1/(j+1)\le2+\log s$.
+Telescoping the differences of $f$ against these flow amounts and
+applying Cauchy--Schwarz bounds the squared difference between the
+endpoints by
+\[
+ (2+\log s)\sum_{t=(M,M')\ \mathrm{used}}(f(M)-f(M'))^2 .
+\]
+Each move in the support is counted once, regardless of the number
+of ways of reaching it.
+
+\paragraph{How much weight can use one move?}
+Fix the original class $A$ and a directed move $t$. Sum
+$\lambda(I)\lambda(F)/(Z_A P)$ over pairs and chosen components
+using $t$. For either endpoint $M$ of this move, of class $B$, we
+claim that this sum is at most $4\lambda(M)/Z_B$.
+
+Given $D$ and $t$, a changed edge identifies the component. Off that
+component $I$ agrees with $M$. The path coloring is forced by its
+ends and a cycle has at most two colorings. Thus there are at most
+two inputs for each recovered $D$. For an addition or deletion,
+subtracting the perfect endpoint from $D$ leaves a matching in $A$.
+The sum is at most twice the conditional mass of the perfect endpoint.
+This also bounds it by twice the conditional mass of the near-perfect
+endpoint since $\lambda_{ab}N_{ab}\le P$ by inserting the joining edge.
+
+For a slide, interchange shores if necessary so the left hole moves. At the chosen endpoint
+$M$ let the holes be $a,c$, and let $ab$ be the edge present at the
+other endpoint in place of $a'b$. Here $b$ is the selected vertex.
+Subtract $M$ and one copy of $ab$ from $D$. If $c$ was an original
+hole we are left with a matching $L$. Otherwise $c$ still has degree
+two. Remove one more edge $xc$ there, choosing deterministically
+with $x\ne a$. This is possible since $c$ is on the active simple
+path or cycle. Again the remainder is a matching $L$.
+
+More explicitly, for $A=\mathcal P$ the holes of $L$ are $x,b$.
+For $A=\mathcal N_{yz}$ they are $y,b$ if $c=z$, and $y,x,b,z$
+otherwise. Indeed $b$ has both its edges removed and could not
+have been an original hole. An original left hole $y\ne a$ has
+no remaining edge after subtracting $M$, so any removed edge $xc$ has
+$x\ne y$. These degree
+counts also apply when $y=a$.
+
+For fixed $M,t,A$, the removed edges and $L$ recover $D$. We claim
+that the sum over distinct records $(x,L)$ satisfies
+\[
+ N_{ac}\sum_{x,L}\lambda_{ab}\lambda_{xc}\lambda(L)
+ \le 2P Z_A ,
+\]
+omitting $x$ and its edge factor when $c$ was an original hole.
+Superpose $L$, a matching missing $a,c$, and the removed edge or
+edges. Every vertex has degree two except the original holes of $A$,
+which have degree one. Recolor the resulting path, if present, and
+each cycle touched by a removed edge, alternating deterministically
+to obtain an ordered pair consisting of a perfect matching and a
+matching in $A$. Keep the original
+colors on untouched cycles. The product of activities is unchanged.
+In the output $ab$ is known and there are at most two choices for
+$xc$. After deleting the specified edges the original colors on each
+remaining path segment are forced by the prescribed holes at its
+ends. Doubled edges introduce no ambiguity. Thus the construction
+has at most two preimages, proving the inequality. Multiplying by
+$\lambda(M)$, dividing by $P Z_A$ and allowing the two possible
+inputs for $D$ proves the claim at this endpoint. The argument
+applies separately at the other endpoint.
+
+\paragraph{Conclusion.}
+Since $\pi(B)\ge1/(6s^2)$, the weight using $t$ is at most
+$24s^2\min(\pi(M),\pi(M'))\le96s^3Q_t$. Summing the squared
+differences gives, with $D_s=192s^3(2+\log s)$,
+\[
+ \E(f(I)-f(J))^2\le D_s\mathcal E(f)
+ \quad(A\ne\mathcal P),\qquad
+ 2\Var_\nu f\le D_s\mathcal E(f).
+\]
+Centering first at $\nu f$ gives
+$\E_{\pi_A}(f-\nu f)^2\le3D_s\mathcal E(f)$ for every $A$.
+Averaging over the classes also bounds $(\pi f-\nu f)^2$ by
+$3D_s\mathcal E(f)$. Centering instead at $\pi f$ now costs at
+most $12D_s\mathcal E(f)\le B_s\mathcal E(f)$.
+Averaging once more gives the spectral gap assertion.
+\end{proof}

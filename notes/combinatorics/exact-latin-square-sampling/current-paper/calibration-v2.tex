@@ -1,0 +1,239 @@
+\subsection{Comparing the high-degree means}
+\begin{lemma}\label{lem:high-scalar}
+For the fixed square $S$, there is a finite list $\mathcal W$ of
+proper cyclic words, each using every one of its colors at least twice,
+such that
+\[
+ \sum_{d>D}\left|\E\log W(T_d)-\E_{U_d}\log W\right|
+ \le o(1)+\frac{C}{D}\sum_{w\in\mathcal W}\E X_w .
+\]
+The list and $C$ are independent of $n$ and $S$, and the error is
+uniform in $S$. In particular, the same upper bound holds for
+$\sum_{d>D}(\E\log W(T_d)-\log m_d)$ by Jensen's inequality.
+\end{lemma}
+\begin{proof}
+Both laws give healthy boards with arbitrarily high polynomial
+confidence. For $U_d$ use Tikhomirov--Youssef \cite[Theorem B]{TY}
+up to $n/2$ and on the complement above $n/2$, using the deterministic
+bound $n-d$ on the unnormalized centered norm if $n-d<n^{1/10}$.
+For the lower end take a degree exponent smaller than $1/200$.
+For the rows of a fixed target, first include each permutation
+independently with probability $d/n$. Each centered summand has norm
+at most one, and the two matrix variance sums are both $d(1-d/n)I$.
+Rectangular matrix Bernstein \cite[Theorem~1.6]{Tropp} at threshold
+$\ell^3\sqrt d$ gives failure probability at most $2n\exp(-\Omega(\ell^6))$. Conditioning on
+exactly $d$ rows gives the uniform subset and costs a factor of at most
+$n+1$, since $d$ is a mode of the binomial law. This still gives any
+fixed polynomial failure exponent.
+
+Thus exceptional events are negligible even after summation,
+since $\log W$ and every fixed template are polynomially bounded.
+
+Split at $R=\lceil\sqrt n\,\ell^{B_0}\rceil$ as in
+Appendix~\ref{sec:incidence}. For $D<d<R$, the fixed pattern
+estimate \eqref{eq:inc-pins} there gives
+\[
+ \Pr_{U_d}(F\subset A)=(d/n)^e
+ \{1-\alpha_F/d+O_F(d^{-2}+1/n+(d/n)^3)\}.
+\]
+Its proof works down to $D$ since it needs only a fixed positive
+lower degree exponent and $d\le R$. Compare this with the first
+line of \eqref{eq:partition}. For each cyclic injection left in
+(A1), its normalized leading magnitude is at most one, since
+\[
+ n^{-a}d^{-j}N_F(d/n)^e\le n^{v_L+v_R-e-a}\le n^{c-1-a}\le1 .
+\]
+The errors from the first line sum to
+$O_F(1/D+R/n+R^4/n^3)=o(1)$.
+The remainder in (A1) is summable with sum $o(1)$ for $m=5$.
+Forest terms and the common correction in (A1) cancel.
+The second line of \eqref{eq:partition} gives exactly the charges
+bounded in the preceding subsection, with singleton colors costing
+$o(1)$. This proves the estimate below $R$.
+
+For $d\ge R$ it suffices to compare the quartic trace. Put
+$B=A/d-J$, $\sigma=\|B\|_{2\to2}$, $U=n/d-1$, $g=1/d-1/n$ and
+$\tau_4=\tr((B^{\mathsf T}B)^2)$. On a healthy board and the real
+central Gamma window of (A2), with $z=1/x$, we claim that
+\begin{align*}
+ \log R_B(z)
+ &=z^2 U/2+z^4\tau_4/4+\tfrac23 z^3(n/d^2-3/d+2/n)\\
+ &\qquad-\tfrac32 z^4ng^2+O(n\ell^{C_0}/d^3+n^{-10}).
+\end{align*}
+Only $\tau_4$ depends on the board among the displayed terms.
+
+The determinant in (A3) gives the first two terms with error
+$O(U\sigma^4)$. In the connected expansion of Appendix~\ref{an:appendix},
+the terms of total surplus at least three cost $O(n\ell^{C_0}/d^3+n^{-10})$
+by rooted summation. At surplus two we have either one quartic site
+or two cubic sites. The coefficients of $w^3,w^4$ in $f(w)=(1+w)e^{-w+w^2/2}$ are
+$1/3,-1/4$. At the two cubic sites six pairings have three links
+between the sites and nine have one link and a loop at each site.
+Summing over ordered site pairs and dividing their contribution by two
+gives, together with the quartic term,
+\[
+ -\tfrac34\sum_i\Gamma_{ii}^2
+ +\tfrac13\sum_{i\ne j}\Gamma_{ij}^3
+ +\tfrac12\sum_{i\ne j}\Gamma_{ii}\Gamma_{jj}\Gamma_{ij}.
+\]
+Here $\Omega$ is the symmetric dilation of $B$ with zero diagonal
+blocks and $\Gamma=z\Omega(I+z\Omega)^{-1}$ as in (A3). The diagonal
+of $\Omega^2$ is constant $g$, so $r_i=\Gamma_{ii}+z^2g=O(g\sigma^2)$
+by the even powers in the diagonal blocks. Since $\Gamma\one=0$,
+the last sum before its factor $1/2$ equals
+\[
+ r^{\mathsf T}\Gamma r-\sum_i\Gamma_{ii}^3
+ =O(ng^2\sigma^5+ng^3).
+\]
+This cancellation saves a power of $d$ over absolute summation.
+
+The same-shore blocks of $\Gamma$ start at power two of $\Omega$,
+and the opposite-shore blocks of $\Gamma-z\Omega$ start at power three.
+Since $\|\Omega^k\|_F\le \sigma^{k-1}\sqrt{2U}$, their Frobenius norms
+are respectively $O(\sigma\sqrt{n/d})$ and $O(\sigma^2\sqrt{n/d})$.
+Using the maximum entry bound $O(1/d)$ and Cauchy--Schwarz on the
+difference of cubes therefore gives
+\[
+ \sum_{i\ne j}\Gamma_{ij}^3
+ =2z^3\sum_{i,j}B_{ij}^3+O(n\sigma^2/d^2).
+\]
+Now $\sum_{i,j}B_{ij}^3=n/d^2-3/d+2/n$ and
+$\sum_i\Gamma_{ii}^2=2nz^4g^2+O(ng^2\sigma^2)$.
+This proves the claim since $\sigma^2\le\ell^6/d$.
+
+Choose $B_0>C_0$ sufficiently large. The tails outside the Gamma window
+are negligible. In the central integral with the displayed polynomial
+in the exponent, vary $\tau_4$ from zero to its actual value. The
+derivative of the log integral is $\frac14\E(x^{-4})$ under the
+corresponding normalized weight. Uniformly along this interval the
+mode is $1+O(1/d)$ and the log curvature lies between two negative
+constant multiples of $n$, giving derivative $\frac14+O(1/d+1/\sqrt n)$.
+The derivative error times the bound $\tau_4\le U\sigma^2=O(n\ell^6/d^2)$ is summable $o(1)$ after increasing $B_0$. Thus it is enough to compare $\E\tau_4$.
+
+Only the normalized rooted four-cycle count in $\tau_4$ is not degree determined. For $T_d$ the first line of \eqref{eq:partition} gives
+$(1-1/n)^2[1-4(1/d-1/n)]+O(d^{-2})$. The only proper four-cycle
+word with two or more repetitions is $1212$ up to renaming.
+Its coefficient $P_2-2P_3+P_4$ is the probability of including two
+specified colors and excluding two others. It is at most $P_2$,
+so the second line costs $O(R^{-1})\E X_{1212}$ in total. Under $U_d$ the row-pair resplitting calculation in the dense-strip proof of Appendix~\ref{sec:incidence} gives $n(d-2)(d-1)^2/[d^3(n-2)]$ with error $O(n/d^3+\sqrt n/d^2)$. The latter expression follows on replacing the centered squared codegree sum there by $w_*$ in $\sum_{i\ne j}c_{ij}(c_{ij}-1)/d^4$ and using $\sum_{i<j}c_{ij}=n\binom d2$. The two rational centers differ by $O(d^{-2}+1/(nd)+n^{-2})$. All remaining errors sum to $o(1)$, proving the comparison.
+\end{proof}
+
+\subsection{An explicit factorial scale}
+\begin{lemma}\label{lem:midpoint}
+The product of matching means satisfies
+\[
+ \prod_{d=1}^n m_d\sim \frac{e^{11/12}}{\sqrt{2\pi}}X_n .
+\]
+\end{lemma}
+\begin{proof}
+Deleting a marked matching gives $N_dm_d=N_{d-1}m_{n-d+1}$.
+For $t=\lfloor n/2\rfloor$ and $k=n-t$, complementation gives
+$N_t=N_k$, so telescoping yields
+\[
+ \prod_{d=1}^n m_d=
+ \frac{\prod_{d=t+1}^n m_d\prod_{d=k+1}^n m_d}{N_t}.
+\]
+We therefore need only dense degrees, but terms of order $1/n$
+in each logarithm affect the limiting constant.
+
+\paragraph{Dense matching means.}
+Uniformly for $n/2\le d\le n$, put $U=n/d-1$ and
+$B=A/d-J$. We claim
+\begin{equation}\label{eq:dense-mean-correction}
+ \log(m_d/V_d)=\frac U2+\frac{U^2-U}{6n}+O(n^{-3/2}).
+\end{equation}
+The correction $(U^2-U)/6$ also appears in Mejia's enumeration
+of Latin rectangles \cite[Theorem~1.1]{Mejia}. Here we average
+over uniform regular boards.
+First consider $\tau_4=\tr((B^{\mathsf T}B)^2)$.
+Write $z=d(d-1)/(n-1)$ and $W_{\rm c}=\sum_{i<j}(c_{ij}-z)^2$
+for the centered squared codegree sum in the dense strip of
+Appendix~\ref{sec:incidence}. The diagonal of $BB^{\mathsf T}$
+is $U/n$ and the off-diagonal entries average $-U/[n(n-1)]$.
+The row-pair resplitting estimate there gives
+\[
+ \tau_4=\frac{U^2}{n-1}+\frac{2W_{\rm c}}{d^4},
+ \qquad \E_{U_d}|W_{\rm c}-w_*|=O(nd+\sqrt n\,d^2).
+\]
+Since
+\[
+ \frac{2w_*}{d^4}
+ =\frac{n(d-1)(n-d)(n-d-1)}{d^3(n-1)(n-2)}
+ =\frac{U^2}{n}+O(n^{-2}),
+\]
+we have $\E_{U_d}\tau_4=2U^2/n+O(n^{-3/2})$.
+
+Except with probability $O(n^{-A_0})$ for any prescribed $A_0$,
+$\|B\|_{\rm op}=O(n^{-1/2})$ by \cite[Theorem~B]{TY} on the
+complement when $n-d\ge n^{1/10}$ and by the deterministic bound
+$(n-d)/d$ otherwise. On this event $\tau_4\le U\|B\|_{\rm op}^2=O(1/n)$.
+The quartic expansion in the proof of Lemma~\ref{lem:high-scalar}
+on the central Gamma window reads
+\[
+ \log R_B(1/x)=\frac{U}{2x^2}+C_A(x)+O(\ell^{C_0}/n^2),
+ \qquad
+ C_A(x)=\frac{\tau_4}{4x^4}
+       +\frac{2(U^2-U)}{3nx^3}-\frac{3U^2}{2nx^4}.
+\]
+For $X\sim\operatorname{Gamma}(n+1,n)$ we have
+$\E(X-1)=1/n$, $\E(X-1)^2=1/n+2/n^2$ and
+$\E|X-1|^3=O(n^{-3/2})$ by the fourth moment.
+On a fixed central window about one, $C_A$ and its derivative
+are $O(1/n)$. Thus in (A2) we may replace $\exp C_A(X)$ by
+$1+C_A(1)$ there with integrated error $O(n^{-3/2})$.
+The signed exterior integral is exponentially small by the tensor
+bound in Appendix~\ref{an:appendix}, as are the discarded tails
+of the Taylor moments. Taylor expansion of $\exp(U/(2x^2))$ at one
+therefore gives
+\[
+ \frac{\per A}{V_d}
+ =e^{U/2}\left(1+C_A(1)+\frac{-U+(3U+U^2)/2}{n}
+                   +O(n^{-3/2})\right).
+\]
+On the exceptional event $\per A/V_d\le n^{O(1)}$ by Br\'egman
+and $\tau_4\le U^2$, so we may choose $A_0$ large enough to
+average this formula with the same error. Substituting the mean of
+$\tau_4$ gives $\E C_A(1)=-(U^2+2U)/(3n)+O(n^{-3/2})$.
+Taking the logarithm proves \eqref{eq:dense-mean-correction}.
+
+\paragraph{The midpoint and the constant.}
+Write $\theta=t/n$, $v=\theta(1-\theta)$ and $H_j=\sum_{i=1}^j1/i$.
+At this density Canfield and McKay \cite[Theorem~1(b), (1.1)]{CM}
+give
+\[
+ N_t=\frac{\binom nt^{2n}}{\binom{n^2}{nt}}
+     (1-1/n)^{n-1}\exp(1/2+o(1))
+     =\frac{\binom nt^{2n}}{\binom{n^2}{nt}}\exp(-1/2+o(1)).
+\]
+The $1/n$ terms in \eqref{eq:dense-mean-correction} over the two
+dense products sum by Riemann approximation to
+\[
+ \frac13\int_{1/2}^1(x^{-2}-3x^{-1}+2)\,dx+o(1)
+ =\frac23-\log 2+o(1).
+\]
+Combining with the exact products of $V_d$ gives
+\begin{align*}
+ \log\prod_{d=1}^n m_d
+ &=2n\log(n!)-n^2\log n
+   +\log\binom{n^2}{nt}-n\log\binom nt\\
+ &\quad+\frac n2(2H_n-H_t-H_k-1)
+   +\frac12+\frac23-\log 2+o(1).
+\end{align*}
+Stirling's formula through the reciprocal term and the harmonic
+number expansion yield
+\begin{align*}
+ \log\binom{n^2}{nt}-n\log\binom nt
+ &=\frac n2\log(2\pi n v)-\frac12\log(2\pi n^2v)
+   +\frac{v^{-1}-1}{12}+o(1),\\
+ 2H_n-H_t-H_k
+ &=-\log v+\frac{1-1/(2v)}n+O(n^{-2}).
+\end{align*}
+The terms in $n\log v$ cancel exactly. Since $v=1/4+O(n^{-2})$
+for both parities, the harmonic correction $-1/2$ cancels the
+midpoint contribution $1/2$. Subtracting $\log X_n$ leaves
+\[
+ -\tfrac12\log(2\pi)+\log 2+\tfrac14+\tfrac23-\log 2+o(1)
+ =\tfrac{11}{12}-\tfrac12\log(2\pi)+o(1),
+\]
+as claimed.
+\end{proof}

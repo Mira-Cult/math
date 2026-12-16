@@ -1,0 +1,301 @@
+\section{Counting by splitting a square in half}\label{sec:sharp}
+
+Set $j=\lfloor n/2\rfloor$, $k=n-j$ and
+$M_h=\prod_{d=n-h+1}^n m_d$. The midpoint identity in
+Lemma~\ref{lem:midpoint} says that
+$M_j M_k/N_j=\prod_{d=1}^n m_d$.
+Every ordered square splits uniquely into two ordered rectangles
+of heights $j,k$ with complementary unions of edges.
+We will join two ordinary deletion paths by conditioning their
+unions to be the two sides of a uniform split. We use the following convention throughout.
+A sequence of laws is contiguous with respect to another if every
+sequence of events having vanishing probability under the second
+also has vanishing probability under the first.
+The difficulty is that an exceptional union might support very
+many rectangles on \emph{both} sides.
+
+Write $G_h$ for the law of the ordered rectangle obtained by
+$h$ ordinary uniform matching deletions from the complete board.
+The union of its rows has degree $h$. We first compare this union
+to the uniform board law $U_h$ for a short prefix. We then extend
+the comparison to the midpoint. Finally we use the marked proposal
+to control exceptional unions under the uniform \emph{square} law.
+
+\subsection{A short prefix}
+\input{relabel}
+
+For the main argument take $q=10D^2$, which eventually covers all
+special initial blocks, including the polygon. The short-prefix
+estimates hold for any $q=O(D^2)$ tending to infinity. For $h\le 2q$
+the probability under $G_h$ of every legal ordered rectangle is
+\[
+ (n!)^{-h}\exp\bigl(\tbinom h2+O(h^3/n)\bigr)
+\]
+by Lemma~\ref{lem:v2-weighted-dense}. Thus $G_h$ is pointwise
+within a factor $1+o(1)$ of the uniform rectangle law. In particular
+permuting its rows changes the probabilities by a uniform factor
+$1+o(1)$.
+
+\begin{lemma}\label{lem:short}
+The law of the union under $G_q$ has total variation distance
+$o(1)$ from $U_q$.
+\end{lemma}
+\begin{proof}
+The same statement at a fixed small degree would be problematic.
+We first change the measure on a fixed number of rows, and then
+average the change over their possible locations.
+
+Let $c\ge3$ be a large fixed integer. Write $F_c(A)$ for the
+number of ordered factorizations of a $c$-board, and
+$\mu_c=\E_{U_c} F_c$. The union law of a uniform $c$-row
+rectangle has density $F_c/\mu_c$ relative to $U_c$.
+These two laws are mutually contiguous by Greenhill, Kim and
+Wormald \cite[proof of Corollary~1.1, equation~(1)]{GKW}.
+This is their comparison with the graph-restricted sum of
+independent one-factors on prescribed labeled shores.
+
+Consequently the variable $Z(A)=\mu_c/F_c(A)$, of mean one
+under the rectangle union law, is uniformly integrable there
+as $n\to\infty$. Indeed the event $Z>L$ has probability at most
+$1/L$ under that law, and the integral of $Z$ on the event
+is its probability under $U_c$. If the tail integrals did not
+vanish as $L\to\infty$ in upper limit over $n$, a subsequence
+with growing thresholds would contradict contiguity.
+The same conclusions, with mean $1+o(1)$, hold under $G_c$
+by the uniform multiplicative comparison.
+
+For each $c$-subset $I$ of the $q$ slots let $Z_I$ be $Z$ of
+the union in these slots. Under $G_q$ we claim
+\[
+  \overline Z=\binom qc^{-1}\sum_{|I|=c} Z_I
+       \longrightarrow 1\quad\text{in }L^1 .
+\]
+First truncate each variable at fixed $L$. For disjoint $I,I'$
+the covariance of the truncated variables is $o(1)$ uniformly.
+Indeed we may move them into the first two consecutive blocks at
+cost $o(1)$ in expectations of bounded functions. Conditional on
+the first block, Lemma~\ref{lem:relabel} applies to the second.
+The statistic is unchanged by relabeling the two shores.
+Two independent uniform $c$-subsets intersect with probability
+at most $c^2/q=o(1)$, so the variance of the truncated average
+tends to zero. Uniform integrability of each term, again by row
+permutation, proves the claim on sending $L$ to infinity.
+
+Now start with a uniform $c$-board, order a uniform factorization
+of it and make ordinary deletions from its complement until $q$
+rows have been chosen. Relative to $G_q$ this changes the density
+to $(1+o(1))Z_{[c]}$ uniformly, since the conditional continuation
+is identical. For any event depending only on the final union
+we may replace $Z_{[c]}$ in its integral by $\overline Z$ at
+cost $o(1)$. Indeed the event is invariant under all slot
+permutations, the density ratios for these permutations are
+$1+o(1)$ uniformly, and the terms have bounded means. Thus the
+change of initial law alters the final union law by $o(1)$ in
+total variation.
+
+Let $t_d$ denote the total variation distance from $U_d$ to
+the law with density $W/m_d$ relative to $U_d$. For the modified
+process apply the incidence comparison of Appendix~\ref{sec:incidence} to the unused boards from degree
+$n-c$ to $n-q$. The initial complement is uniform, so the total
+variation distance to uniform at the end is at most
+\[
+ \sum_{i=c}^{q-1}(t_{n-i}+t_{i+1})\le C/c+o(1)
+\]
+by Proposition~\ref{prop:inc-sum}. Indeed the original terminal
+law and the uniform law dominate the same surviving submeasure.
+Complementation preserves uniformity.
+Taking the upper limit in $n$ and then letting $c$ grow proves
+the lemma.
+\end{proof}
+
+\subsection{Ordinary paths to the midpoint}
+
+For $h\in\{j,k\}$ let $g_h(A)$ be the mass assigned by $G_h$
+to union $A$, and $G_h(x)$ its probability of the ordered
+rectangle $x$ itself. We claim that for $x\sim G_h$
+\begin{equation}\label{eq:ordinary-mid}
+ \|g_h-U_h\|_{\rm TV}=o(1),\qquad
+ M_hG_h(x)\longrightarrow 1\quad\text{in probability}.
+\end{equation}
+At time $q$ retain the common part of the residual distribution
+and $U_{n-q}$, losing $o(1)$ mass by Lemma~\ref{lem:short}.
+That is, take the smaller mass at each board and preserve the
+conditional distribution of its past. Continue thinning as in
+Appendix~\ref{sec:incidence}. From degrees $n-q$ down to $n-h$
+the loss is $o(1)$ by Proposition~\ref{prop:inc-sum}, since both
+indices of the errors are at least $q$ and the fixed lower cutoff
+in that proposition may be taken arbitrarily large. The surviving
+law is dominated at every step by the corresponding uniform
+board law. This proves the total variation claim.
+
+For the probability claim write $A_d$ for the unused board of
+degree $d$. The first $q$ factors $W(A_d)/m_d$ have product
+$1+o(1)$ uniformly by the same dense estimate used above.
+On the surviving submeasure the integral of
+\[
+        \sum_{n-h<d\le n-q}|W(A_d)/m_d-1|
+\]
+is at most $2\sum_{n-h<d\le n-q}t_d=o(1)$ by domination.
+Thus with probability tending to one under the original process
+the sum is $o(1)$, whence the product is $1+o(1)$.
+Taking reciprocals gives \eqref{eq:ordinary-mid}.
+
+\paragraph{Joining two paths.}
+Choose $A\sim U_j$. Independently given $A$, draw a path from
+$G_j$ conditional on union $A$ and a path from $G_k$ conditional on
+union $A^c=K_{n,n}-A$. These laws exist since every regular board
+has a factorization. Concatenate the paths. This is a counting
+device, with no efficiency requirement. Denote its law by $R$.
+For $S=(x,y)$ split into the two ordered halves, we have
+\[
+ R(S)=\frac{G_j(x)G_k(y)}{N_j g_j(A)g_k(A^c)} .
+\]
+By \eqref{eq:ordinary-mid} the two marginal path laws under $R$
+have total variation distance $o(1)$ to $G_j,G_k$, respectively.
+Indeed only the mixing law of the union has changed.
+
+Choose $\epsilon_n\downarrow0$ slowly enough that the set
+$\mathcal T_h$ of rectangles $x$ of union $B$ satisfying
+\[
+ |M_h G_h(x)-1|\le\epsilon_n,\qquad
+ |N_j g_h(B)-1|\le\epsilon_n
+\]
+has $G_h$-mass $1-o(1)$ for each height. This follows from
+\eqref{eq:ordinary-mid} since $N_j=N_h$ and
+$\E_{U_h}|N_j g_h-1|=2\|g_h-U_h\|_{\rm TV}$.
+The set $\mathcal T$ of squares with both halves in the
+corresponding sets has $R$-mass $1-o(1)$. Uniformly on $\mathcal T$,
+$R(S)=(1+o(1))N_j/(M_jM_k)$. Hence
+\begin{equation}\label{eq:good-halves}
+ |\mathcal T|=(1+o(1))\frac{M_jM_k}{N_j}
+            =(1+o(1))\prod_{d=1}^n m_d .
+\end{equation}
+In particular this proves the lower bound without using the
+marked proposal.
+
+\subsection{Why exceptional halves contribute negligibly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Let $P$ be the uniform law on labeled squares. Add a reverse
+history at the chosen square, giving the joint law $P_{\rm rev}(S,w)=P(S)R_S(w)$.
+Extend the forward subprobability $Q$ by a failure state.
+By Proposition~\ref{prop:mean-cover} and \eqref{eq:good-halves},
+\[
+ \KL(P_{\rm rev}\,\|\, Q)
+ =\E_{P_{\rm rev}}\log T-\log |\cL_n|=O(1).
+\]
+In particular $P_{\rm rev}$ is contiguous with respect to $Q$. Indeed,
+if $p$ and $v$ are the two probabilities of any event, grouping
+the relative entropy into the event and its complement gives
+$p\log(1/v)\le\KL(P_{\rm rev}\,\|\, Q)+\log 2$.
+This remains true if we apply the same independent random
+relabeling to both experiments.
+
+Read rows in generation order, forgetting their labels. Under
+$P_{\rm rev}$ this is still a uniform square, since the reverse order
+is uniform and the remaining decorations sum to one.
+We show that the first $h$ rows under this law are contiguous
+with respect to $G_h$ for $h=j,k$. First consider just $q$ rows.
+By exchangeability their law equals that at positions
+$q+1,\ldots,2q$, also after independent uniform permutations
+of columns and symbols. In the forward proposal all special
+initial blocks have finished by time $q$. Given any prefix
+reaching that point, the next $q$ draws are ordinary deletions.
+Subsequent failures can only reduce the forward mass of an
+event on this block. Thus after relabeling, by
+Lemma~\ref{lem:relabel}, this mass is at most $1+o(1)$ times
+the $G_q$ probability. Contiguity gives the assertion for the
+first $q$ rows. This use of a later block avoids assuming any
+symmetry of the rule for packing polygons.
+
+Now suppose $G_h(E_n)\to0$. For each $q$-row prefix let $v$
+be the probability of $E_n$ on completing to height $h$ by
+ordinary matching draws. Choose $\eta_n\downarrow0$ slowly
+enough that $G_q(v>\eta_n)\to0$, using $\E_{G_q}v=G_h(E_n)$.
+The same exceptional set of prefixes has vanishing probability
+under $P_{\rm rev}$ by the first step. On all other prefixes the forward
+mass of $E_n$ in total is at most $\eta_n$, since the continuation
+to the midpoint is ordinary. Applying contiguity to the event
+$E_n\cap\{v\le\eta_n\}$ proves the assertion.
+
+Consequently the first $j$ rows lie in $\mathcal T_j$ with
+probability $1-o(1)$ under the uniform square law. By row
+exchangeability the last $k$ rows likewise lie in $\mathcal T_k$.
+Thus \eqref{eq:good-halves} counts a fraction $1-o(1)$ of all
+squares. Lemma~\ref{lem:midpoint} gives the stated equivalent.
+\end{proof}
+
+\begin{corollary}\label{cor:half}
+If $n-h\to\infty$, the first $h$ rows of a uniform square have
+total variation distance $o(1)$ from $G_h$.
+For every fixed $0<\delta<1$ and $h\le (1-\delta)n$, their law
+is also within $o(1)$ in
+total variation of the uniform law on $h$-row Latin rectangles.
+\end{corollary}
+\begin{proof}
+We can now move the cut. Put $j=\min(n-h,D)$ and $k=n-j$.
+Use Lemma~\ref{lem:short} with $q=j$. For $G_j$ the product
+estimate is uniform by the short-prefix calculation. For $G_k$
+the proof of \eqref{eq:ordinary-mid} still applies since every
+index in the sums of errors is at least $j\to\infty$.
+Thus the same two conclusions hold for this $j,k$.
+The identity $M_jM_k/N_j=\prod_d m_d$ holds at every cut by
+telescoping. Construct $R$ and $\mathcal T$ as before.
+By \eqref{eq:good-halves} at this cut and Theorem~\ref{thm:count},
+both $P$ and $R$ give mass $1-o(1)$ to $\mathcal T$ and on
+this set their point probabilities have ratio $1+o(1)$ uniformly.
+Thus their total variation distance is $o(1)$. Take the last
+$k$ rows, use the marginal estimate for $R$ and project to the first $h$
+of those $k$ rows, using exchangeability under $P$.
+
+For the rectangle comparison put $Y=1/(M_h G_h(x))$ for $x\sim G_h$.
+Then $Y\to1$ in probability by the path estimate above, stopping
+at $h$ (for $h\le j$ use the uniform short-prefix bound).
+The density of the uniform rectangle law is $Y/\E Y$.
+It remains to prove uniform integrability. We give the details
+so this comparison does not require an enumeration theorem for
+rectangles.
+
+Let $A$ be the used board after $1\le i\le h$ steps.
+Each particular $i$-regular board has probability at most
+\[
+ \frac{\prod_{b=1}^i(b!)^{n/b}}{\prod_{d=n-i+1}^n V_d}
+ =\exp\{-n\log\tbinom ni+O(n\log^2 n)\}
+\]
+by Br\'egman on its ordered factorizations, van der Waerden on
+each path and Stirling's formula. This is at most
+$\exp(O(n\log^2 n))$ times the probability of the same matrix
+under independent Bernoulli entries of mean $i/n$.
+
+Under this independent law let $s_r$ be the $r$th largest singular
+value of $A-iJ$, with $J$ the all-$1/n$ matrix. Except on a set of
+probability at most $\exp(-K n\log^2 n)$, for any fixed $K$,
+\[
+             s_r^2\le C_K n(1+\log^2 n/r)\qquad(1\le r\le n).
+\]
+Indeed let $L$ be the supremum of
+$|\tr(P^{\mathsf T}(A-iJ)Q)|$ over $n\times r$ contractions $P,Q$
+in operator norm. Taking singular vectors gives $L\ge r s_r$.
+A $1/4$-net of that unit ball has size at most $9^{nr}$ by volume
+comparison. Approximating each factor in turn leaves a net pair
+attaining at least $L/2$. For a fixed pair the coefficient matrix
+$PQ^{\mathsf T}$ has squared Frobenius norm at most $r$, so
+Hoeffding's inequality bounds the probability of exceeding $t$
+in absolute value by $2\exp(-2t^2/r)$. Union bounds over pairs
+and ranks give the display.
+
+Choose $K$ large enough to transfer this estimate to every prefix
+under $G_h$ with total failure probability at most $\exp(-n\log^2 n)$.
+For the remaining board of degree $d=n-i\ge\delta n$ its centered
+normalization is $-(A-iJ)/d$, of norm $O_\delta(\log n/\sqrt n)$
+and quartic trace $\sum_r s_r^4/d^4=O_\delta(1/n)$.
+Hence $\log(W/m_d)=O_\delta(1/n)$ by the quartic and Gamma
+expansions in Lemmas~\ref{lem:high-scalar} and~\ref{lem:midpoint}.
+Indeed the expansion for an individual board needs only the stated
+norm and trace bounds, and \eqref{eq:dense-mean-correction}
+extends to $d\ge\delta n$ by using \cite[Theorem B]{TY} on
+the board itself for $d<n/2$. Thus $Y=\prod_{d>n-h}W(A_d)/m_d$
+is bounded by a constant on this event, whereas everywhere it is
+at most $\exp(O_\delta(n\log n))$ by Br\'egman and van der Waerden.
+This proves $L^1$ convergence and the second assertion.
+\end{proof}

@@ -1,0 +1,161 @@
+\section{The cost of a complete trial}\label{sec:bit-runtime}
+
+\subsection{From products to soft coins}
+
+Fix a supported history. Its ratio $T$ is a known positive rational
+times a product of permanent factors, scalar biases and their
+reciprocals. Here and below each occurrence gets new random bits.
+For a balanced fill, the scalar is $p=\E\psi(F)$ under the uniform
+law on the mask, with $e^{-4}\le p\le1$. For a capped cubic it is
+$p=\theta\ge 1/n$. The raw cubic normalizer contributes
+$Z_3^\star=\ell C_n p_*$, with $p_*\ge 1/n$ for large $n$
+by Lemma~\ref{lem:v2-cubic-moment}. All other factors in the probabilities of marks
+and physical rows are given explicitly in
+Sections~\ref{sec:coverage} and~\ref{sec:lookahead-cubic}.
+There are $O(n)$ ordinary permanent factors, $O(D^2)$ fill biases
+and at most three cubic biases. For each permanent or its reciprocal
+use Lemma~\ref{lem:product}.
+
+For the scalar factors obtain flips of bias $q=p/2$ from
+Lemma~\ref{lem:probes}(ii), except for $p_*$, for which we use
+a single raw count test and a fair bit. Absorb the powers of two into the known
+multiplier. Write $T'_j$ for the number of flips up to and including
+the $j$th success. Take $k=n+2$ for a fill and $k=3$ for a cubic.
+The estimators and their size biases are
+\[
+\begin{array}{c|cc}
+ &\text{estimator}&\text{size-biased estimator}\\\hline
+ 1/q&T'_k/k&(T'_{k+1}-1)/k\\
+ q&(k-1)/(T'_k-1)&(k-1)/T'_{k-1}.
+\end{array}
+\]
+These identities follow by multiplying
+$\Pr(T'_j=t)=\binom{t-1}{j-1}q^j(1-q)^{t-j}$ by the corresponding
+estimator and normalizing. The relative second moments before size
+bias are at most $1+1/k$ and $(k-1)/(k-2)$ respectively. For the
+second bound replace $(T'_k-1)^{-2}$ by
+$1/[(T'_k-1)(T'_k-2)]$ and sum the mass formula.
+In either application the expected number of flips is $O(n)$.
+Draw independent groups of $n$ flips, discarding unused flips at
+the end. The expected number of groups is at most one plus the
+expected number of flips divided by $n$. Each group is requested
+before its own randomness is used, so its unconditional expected
+cost suffices.
+
+Multiplying the independent estimates and the known factor gives a
+nonnegative $Y$ with
+\[
+ \E Y=T,\qquad \E Y^2\le C T^2
+\]
+for an absolute constant $C$. Indeed all but a bounded number of
+relative second moments are $1+O(1/n)$ and the others are bounded.
+Multiplying independent size-biased versions gives $Y^*$, the size
+bias of $Y$, which is positive almost surely.
+
+For a given scale $a$, choose either side with equal probability,
+then try the corresponding coin with success probability
+$\min(1,Y/a)$ or $\min(1,a/Y^*)$. Redraw independently until
+success and return the successful side. Write $l,h$ for the mean
+success probabilities on the respective sides. Size bias gives
+\[
+ Th=\E\min(Y,a)=al,
+\]
+including any mass of $Y$ at zero. By Paley--Zygmund,
+$\Pr(Y\ge T/2)\ge1/(4C)$. Hence
+$l\ge\min(1,T/a)/(8C)$ and $l+h\ge1/(8C)$.
+The number of rounds has bounded expectation uniformly in the history
+and scale, and the two output probabilities are $T/(T+a)$ and $a/(T+a)$.
+
+\subsection{Arithmetic and preparation}
+\input{aux}
+
+\begin{proposition}\label{prop:runtime}
+Including the preparation of the common inputs, the total expected
+bit cost of exact generation is $\widetilde O(n^5)$.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:probes}(i) for uniform matchings and (iii)
+for the capped cubic draw, followed by uniform coloring of the
+complementary cycles. For a balanced fill accept a uniform draw
+with probability $\psi$, repeating independently until success.
+This takes at most $e^4$ attempts in expectation. For each board
+use the following rules, including for estimates on a fixed
+history.
+
+\begin{enumerate}[label=(\roman*)]
+\item At regular degrees below $d_0$ use Lemma~\ref{lem:sparse}.
+All calls, including the cubic draws and the groups of scalar
+coins, take $\widetilde O(n^5)$ in expectation per call. The
+ordinary suffix and the marked blocks each have at most one board
+of each such degree, apart from bounded multiplicities at degree
+three. Thus even the sum fits this bound.
+\item On certified regular boards of degree $d\ge d_0$, a single
+uniform draw costs $\widetilde O(n^5/d)$ by the final paragraph
+of the proof of Lemma~\ref{lem:batching}. For a round of the race,
+batch the permanent estimates on the nested ordinary residuals by
+dyadic degree, as in that lemma. This costs $\widetilde O(n^5)$
+in all. For the $O(D)$ hosts of degree $n-O(D^2)$, list the
+$O(nD^2)$ missing cells per board and apply the same lemma
+individually. This costs $\widetilde O(n^4D^3)$ in total.
+For the marked unions of degrees $d_0\le d\le D$ use
+Lemma~\ref{lem:sparse-batching}, at total cost
+$\widetilde O(n^5)$ by the harmonic sum over degrees.
+\item For a free mask of side $s\ge n^{1/10}$ with at most
+$s/100$ forbidden cells in each row and column, use the fast
+version with $g=s$. It has $O(sD^2)$ forbidden cells.
+A draw, permanent estimate or group of scalar coins therefore costs
+\[
+ \widetilde O\bigl(n^5/s+n^4D^2+n^4\bigr)
+\]
+by Lemma~\ref{lem:batching} with $m=1$. Here we have included
+$\widetilde O(n)$ evaluations of the fill coin. For each,
+forming the rational takes $\widetilde O(n^3)$ work as above, and
+$b$ binary long-division steps on $\widetilde O(n^2)$-bit
+integers give the threshold in $\widetilde O(n^3)$ work.
+There are $O(D^2)$ masks, so the sum fits $\widetilde O(n^5)$.
+\item In all remaining cases use the general algorithm at
+$\widetilde O(n^6)$ per call. Even charging $O(n)$ such boards
+on the exceptional event in Lemma~\ref{lem:typical} adds only
+$o(1)$ to the expected work.
+\end{enumerate}
+
+The raw count test used to estimate $p_*$ also fits, since
+$O(n)$ flips in expectation at $\widetilde O(n^3)$ work each
+suffice per round.
+
+These bounds apply in a forward trial up to a veto and in a fresh
+reverse history at any prescribed square. For the cost of each
+draw condition on the past just before its board is used.
+For a race condition first on the complete history. Each round
+uses fresh randomness. The expected numbers of rounds and of
+groups per scalar are bounded uniformly, so renewal gives the
+same bounds even when costs and successes are correlated. We
+can then average over histories using Lemma~\ref{lem:typical}.
+This order matters since the bound on exceptional boards is
+probabilistic. Testing the boards and finding initial matchings
+are covered even if a trial fails.
+
+For clarity, the products themselves fit this budget. There are
+$O(n)$ estimates of $O(n\ell^2)$ bits each apart from waiting times
+and deterministic factors. Each waiting time $V$ used above or in
+Lemma~\ref{lem:product} has polynomial mean uniformly in the board,
+including in the size-biased constructions. Thus
+$\E\log^2(1+V)=O(\ell^2)$ by Markov's inequality at successive
+powers of two above its mean. Counter updates are also affordable,
+since for a waiting time for $j$ successes of bias $q$,
+$\E[V\log(1+V)]\le(j/q)\log(1+(j+1)/q)$ by size bias and
+Jensen's inequality. With the known factors the unreduced product
+has expected squared bit length $\widetilde O(n^4)$ by
+Cauchy--Schwarz. Ordinary multiplication, comparisons and rational
+coin flips therefore fit the bound. To sample below a positive
+integer denominator use the minimum sufficient number of fair bits,
+repeating on overflow, in fewer than two attempts on average.
+
+Take $H=\ell\widehat X_n$.
+For sufficiently large $n$ this dominates the fixed multiple needed
+for the mean inequality, while $H/|\cL_n|=O(\ell)$.
+Lemma~\ref{gate:multiscale-v2} with $M=n^4$ now adds only logarithmic
+factors. A fixed finite initial range of orders can be handled by
+rejection of independent permutation rows. We obtain no numerical
+cutoff from the asymptotic estimates.
+\end{proof}

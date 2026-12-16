@@ -1,0 +1,48 @@
+\begin{lemma}[Relabeling a short block]\label{lem:relabel}
+Let $B$ be any simple $b$-regular board, with $b,q=O(D^2)$.
+From $K_{n,n}-B$ delete $q$ successive uniform perfect matchings.
+Apply independent uniform permutations of the columns and of the
+symbols to the whole ordered tuple. At each ordered tuple of $q$
+pairwise disjoint perfect matchings the resulting probability is
+$1+o(1)$ times the probability for ordinary uniform deletions
+from $K_{n,n}$, uniformly in $B$ and the tuple.
+\end{lemma}
+
+\begin{proof}
+Fix the tuple, with union $C$. Average over its inverse relabelings.
+The reference law is invariant. For each relabeling avoiding $B$,
+the log ratio of its deletion probability to the reference probability
+is
+\[
+ \sum_{i=0}^{q-1}\bigl((b+i)-i+O((b+q)^2/n)\bigr)=bq+o(1)
+\]
+by Lemma~\ref{lem:v2-weighted-dense} on the two residual boards.
+Conflicting relabelings have probability zero under the depleted law.
+
+Put $m=bq$. Given the inverse column permutation $\pi$, the forbidden
+images of symbol $s$ under the inverse symbol permutation are
+\[
+ F_s=\bigcup_{i\in N_C(s)}N_B(\pi(i)).
+\]
+The forbidden board has maximum degree at most $m$ on both sides,
+by also tracing these two steps backwards. Write
+$\Delta=\sum_s(m-|F_s|)$. Lemma~\ref{lem:v2-weighted-dense}
+on the allowed board gives conditional avoidance probability
+$\exp(-m+\Delta/n+O(m^2/n))$.
+
+Each union deficit is at most the sum of pairwise intersection sizes.
+Two distinct random columns of $B$ have expected intersection
+$b(b-1)/(n-1)$, so $\E\Delta\le n\binom q2 b(b-1)/(n-1)=O(m^2)$.
+Swapping two images of $\pi$ changes at most $2q$ unions, each
+in size by at most $b$. Expose the images in order. Conditional on
+the past, completions for any two choices of the next image are
+paired by transposing these images. Thus each increment of the
+martingale of conditional expectations of $\Delta$ has conditional
+range of length at most $2m$. Applying Hoeffding's lemma at $1/n$
+at each step gives
+\[
+ 0\le\log\E e^{\Delta/n}\le \E\Delta/n+m^2/(2n)=o(1).
+\]
+The avoidance probability is therefore $\exp(-bq+o(1))$,
+canceling the deletion ratio.
+\end{proof}
