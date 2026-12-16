@@ -21,21 +21,21 @@
 \begin{abstract}
 For each finite $k\ge2$ we characterize the order types of
 primitive-recursive strict linear orders on all of $\N$ whose
-canonical no-descending-graph sentence is provable in the
-$k$-sort calculus of finite-order arithmetic. They form exactly
-$[\omega,\alpha_k)$. To define $\alpha_k$, we take a family of
-small-step machines called clocks, fix their grade at $k-2$ and
-take the supremum of their execution tree ranks over finite widths.
-A proof determines a clock of fixed width before any replies arrive.
-Its rank bounds the tree of queries needed to find the first
-failed comparison in a proposed descent. Conversely, the calculus proves
+canonical no-descending-graph sentence is provable in $k$-sort
+finite-order arithmetic. They form exactly $[\omega,\alpha_k)$,
+where $\alpha_k$ is the supremum over finite guard widths $d$ of
+execution-tree ranks for small-step clock machines at colour grade
+$k-2$. Given a proposed descent, a proof compiles before any replies
+arrive into a fixed-width clock whose rank bounds the query tree
+finding the first failed comparison. Conversely, the calculus proves
 well-foundedness of each fixed-width history order at grade $k-2$.
-Allowing the first move to choose the width gives a single
-history order whose well-foundedness first becomes provable with
-one more sort. For the union of the finite levels the interval ends
-at $\sup_k\alpha_k$, the type of one explicit order beyond the
-reach of every finite level. An arrow-only restriction recovers
-the $\varepsilon_0$ scale of Peano arithmetic.
+Choosing the width first yields one primitive-recursive history order
+first provable with one more sort. The finite-level union yields
+$[\omega,\sup_k\alpha_k)$, and one explicit order of type
+$\sup_k\alpha_k$ lies beyond every finite level. Disabling the wire
+branches recovers the $\varepsilon_0$ scale of Peano arithmetic. This
+overview states the machine rules in full and sketches the proofs of
+the bounds.
 \end{abstract}
 
 \section{The calibration problem}
@@ -56,43 +56,12 @@ games measure the strength of the theory, we also ask whether the
 same arithmetic can prove that the games' own history orders are
 well-founded.
 
-A clock is a game on \emph{execution states}: a current box with
-captured values and a stack of pending instructions. A digit selects a
-local rewrite or supplies an answer. One sequence of digits drives one
-execution; the \emph{history tree} collects the finite prefixes of all
-such executions. The state diagram in Figure~\ref{fig:closure} shows
-one step: retain the capture and insert the actual argument.
-
-\begin{figure}[!htb]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,
- box/.style={draw=black!60,rounded corners=2pt,minimum height=6.5mm,minimum width=17mm,fill=black!3},
- active/.style={box,draw=blue!65!black,fill=blue!7},
- captureEdge/.style={-{Latex[length=1.8mm]},thick,draw=black!75},
- arg/.style={-{Latex[length=1.8mm]},thick,draw=blue!65!black}]
- \node[font=\small\bfseries] at (2.45,2.35) {Before: call a closure};
- \node[font=\small\bfseries] at (10.25,2.35) {After: build the body};
- \node[active] (call) at (2.45,1.68) {$\mathsf{call}$};
- \node[box] (cl) at (1.22,.76) {$C(0,[c])$};
- \node[active] (x) at (3.75,.76) {$x$};
- \node[box] (c) at (1.22,-.17) {$c$};
- \draw[captureEdge] (call) -- node[pos=.66,left=2mm,font=\scriptsize] {callee} (cl);
- \draw[arg] (call) -- node[pos=.65,right=2mm,font=\scriptsize] {argument} (x);
- \draw[captureEdge] (cl) -- node[right,font=\scriptsize] {capture} (c);
- \draw[-{Latex[length=2.6mm]},very thick] (5.28,1.24) -- node[above,font=\small] {one move} (7.55,1.24);
- \node[active] (build) at (10.25,1.68) {$\mathsf{build}(0,[x,c])$};
- \node[active] (xr) at (9,.36) {$x$};
- \node[box] (cr) at (11.5,.36) {$c$};
- \draw[arg] (build) -- node[pos=.6,left=2mm,font=\scriptsize] {slot 0} (xr);
- \draw[captureEdge] (build) -- node[pos=.6,right=2mm,font=\scriptsize] {slot 1} (cr);
-\end{tikzpicture}
-\caption{Closure application. In the play in Section~\ref{sec:game},
-$x$ carries the numeral $7$ and $c$ is a guarded atom.
-The drawing omits the pending stack and identity guards. The
-exact step is
-$[x\mid\mathsf{call}(C(0,[c]))K]\to[x\mid\mathsf{build}(0,[x,c])K]$.}
-\label{fig:closure}
-\end{figure}
+A clock is a game on \emph{execution states}, each holding a current
+box with captured values and a stack of pending instructions. A digit
+selects a local rewrite or supplies an answer. One sequence of digits
+drives one execution, and the \emph{history tree} collects the finite
+prefixes of all such executions. Section~\ref{sec:game} defines the
+states and transition rules in full.
 
 Let $Z_k$ have $k$ sorts: numbers, sets of numbers, sets of such
 sets, and so on. Thus $Z_2$ has numbers and their sets; $Z_3$
@@ -131,7 +100,7 @@ Section~\ref{sec:game} gives the rules.
 
 \begin{theorem}[Calibration]\label{thm:cal}
 For the uniform game of grade $g$ and width $d$, let $G_{g,d}$ be its
-history tree. Put
+full history tree. Put
 \[
  \alpha_k=\sup_{d<\omega}\rk G_{k-2,d}\quad(k\ge2),
  \qquad \alpha_\omega=\sup_{2\le k<\omega}\alpha_k.
@@ -187,11 +156,16 @@ His derivation and comparison formula already determine a seed before
 the first reply, and he uses Henkin completeness in the converse.
 The execution rules here are uniform in the finite sort ceiling.
 
-We give the machine rules in full and sketch the proofs of the
-bounds. The upper bound follows a proof through compilation to a
-clock. The lower bound starts with the clock and interprets its
-rules in an arbitrary model of the calculus. The key comparison
-in Section~\ref{sec:lower} uses both directions in succession.
+This paper is an overview of the calibration, presenting the machine
+rules in full and sketching the proofs of the bounds.
+Section~\ref{sec:game} specifies the clocks and history orders.
+Section~\ref{sec:upper} outlines the upper bound by following a proof
+through compilation to a clock. Section~\ref{sec:lower} outlines the
+lower bound by interpreting the clock rules in an arbitrary model of
+the calculus, using both directions in succession to equate the full
+and prompt suprema. The remaining sections treat width choice, the
+finite-grade limit, the first-order floor, and the scope of the
+results.
 
 \section{Execution states and history trees}\label{sec:game}
 \paragraph{Execution states.}
@@ -219,10 +193,12 @@ natural, $b\in\{0,1\}$, $r\in\{+,-\}$.
 A link $m$ is $S_s$ or $L_p m$, where the pin $p$ is a colour or $*$.
 A link translates addresses. Write $m^r_c(i)$ for the new age of
 an address of colour $c$ and age $i$ in direction $r$. A shift
-$S_s$ adds or removes $s$ slots. A lift $L_p$ reserves age zero
-for colour $p$ (for every colour if $p=*$) and applies the old
-link to the remaining slots. An undefined result propagates
-through the equations.
+$S_s$ adds or removes $s$ slots. A lift $L_p$ fixes age zero for
+colour $p$ (for every colour when $p=*$) and leaves age zero
+undefined for every other colour, applying the old link above age
+zero. This keeps forward and reverse links partial inverses and lets
+\eqref{eq:pin} reject unpinned lower colours. An undefined result
+propagates through the equations.
 \[
 \begin{array}{ll}
  S_s^+{}_c(i)=i+s,& S_s^-{}_c(i)=i-s\quad(i\ge s),\\
@@ -315,7 +291,7 @@ $\op{open}$ & $x=G_{h+1,m,r}(y)$ & $y;\op{open}\,\op{tr}(h,L_*m,r)$\\
  & $x=B_{u,z,r}(y)$ & $W(y);\op{open}\,\op{wire}(u,z+1,r)$\\
  & $x=N_{n,1}$ & $W(N_{n,0});\epsilon$\\
 $\op{loop}(n,y)$ & $n=0$ & $x;\epsilon$\\
- & $n=j+1$ & $x;\op{call}(W(y))\,\op{loop}(j,y)$\\
+ & $n=n'+1$ & $x;\op{call}(W(y))\,\op{loop}(n',y)$\\
 $\op{obs}$ & $\tau(W(x))=(0,0,E)$ & $[x\mid\epsilon]$ (discard $K$)\\
  & $\tau(W(x))=(0,0,\op{gate}(f))$ & $x;\op{ask}(f)$\\
 $\op{ask}(f)$ & & $W(N_{a,1});\op{call}(W(f))\,\op{obs}$\\
@@ -333,11 +309,11 @@ For head $\op{wire}(w,z,r)$, the next stack is $K$. The new root is
  \end{cases}
 \end{array}
 \]
-For the hit $H$, block at $c>0,z=0$. Otherwise set $m=S_z$ if $c=0$,
-or $m=L_{c-1}S_{z-1}$ if $c>0$. A reverse hit returns
-$W(\op{tag}_{c,z}(G_{d,m,-}(x)))$. A forward hit requires
-$\tau(W(x))=(c,z,v)$ with $v$ neither an end nor a gate, and returns
-$G_{d,m,+}(v)$.
+For the hit $H_{c,z,r}(x)$, block at $c>0,z=0$. Otherwise set
+$m=S_z$ if $c=0$, or $m=L_{c-1}S_{z-1}$ if $c>0$. A reverse hit
+($r=-$) returns $W(\op{tag}_{c,z}(G_{d,m,-}(x)))$. A forward hit
+($r=+$) requires $\tau(W(x))=(c,z,v)$ with $v$ neither an end nor
+a gate, and returns $G_{d,m,+}(v)$.
 
 \paragraph{One legal play.}
 For $(g,d)=(0,2)$, the 23 digits
@@ -348,9 +324,40 @@ For $(g,d)=(0,2)$, the 23 digits
 feed the atom a closure with allowance zero and one captured atom.
 The resulting request takes reply $7$. The closure then picks
 slot $1$, returning the capture, and observation stops.
-Figure~\ref{fig:closure} shows the closure call within this play.
-Only $7$ is an answer to an ask; every other digit is a construction
-choice or is ignored.
+Figure~\ref{fig:closure} illustrates the closure call within this
+play. Only $7$ is an answer to an ask, and every other digit is a
+construction choice or is ignored.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ box/.style={draw=black!60,rounded corners=2pt,minimum height=6.5mm,minimum width=17mm,fill=black!3},
+ active/.style={box,draw=blue!65!black,fill=blue!7},
+ captureEdge/.style={-{Latex[length=1.8mm]},thick,draw=black!75},
+ arg/.style={-{Latex[length=1.8mm]},thick,draw=blue!65!black}]
+ \node[font=\small\bfseries] at (2.45,2.35) {Before: call a closure};
+ \node[font=\small\bfseries] at (10.25,2.35) {After: build the body};
+ \node[active] (call) at (2.45,1.68) {$\op{call}$};
+ \node[box] (cl) at (1.22,.76) {$C(0,[c])$};
+ \node[active] (x) at (3.75,.76) {$x$};
+ \node[box] (c) at (1.22,-.17) {$c$};
+ \draw[captureEdge] (call) -- node[pos=.66,left=2mm,font=\scriptsize] {callee} (cl);
+ \draw[arg] (call) -- node[pos=.65,right=2mm,font=\scriptsize] {argument} (x);
+ \draw[captureEdge] (cl) -- node[right,font=\scriptsize] {capture} (c);
+ \draw[-{Latex[length=2.6mm]},very thick] (5.28,1.24) -- node[above,font=\small] {one move} (7.55,1.24);
+ \node[active] (build) at (10.25,1.68) {$\op{build}(0,[x,c])$};
+ \node[active] (xr) at (9,.36) {$x$};
+ \node[box] (cr) at (11.5,.36) {$c$};
+ \draw[arg] (build) -- node[pos=.6,left=2mm,font=\scriptsize] {slot 0} (xr);
+ \draw[captureEdge] (build) -- node[pos=.6,right=2mm,font=\scriptsize] {slot 1} (cr);
+\end{tikzpicture}
+\caption{Closure application in Table~\ref{tab:machine} ($\op{call}$
+on $C(p,L)$). In the play above, $x$ carries the numeral $7$ and $c$
+is a guarded atom. The drawing omits the pending stack $K$ and
+identity guards. Writing nonempty pools in brackets, the exact step
+is $[x\mid\op{call}(C(0,[c]))K]\to[x\mid\op{build}(0,[x,c])K]$.}
+\label{fig:closure}
+\end{figure}
 
 \paragraph{Ranks and history orders.}
 The history tree branches on the next digit, not on the operands of
@@ -414,26 +421,27 @@ actual lower-sort object, not the most recent bit read from it.
 In the reader $z:o$ stops, and $q(t)$ uses a digit $a$ to continue as
 $t(\mathrm{Church}(a))$.
 
-The compiler maps abstraction and application to bind and feed;
-a marked specialization uses a seal and type-directed conversion.
-The simulation relates boxes and open closures with the same
-actual arguments and receiver. Call and open reindex the arguments
-by the entry/return links, and tag lookup preserves the predecessor
-slot by \eqref{eq:pin}. Induction on the local rules gives a guided
-clock run of the raw reader with the same trace length and reply
-prefix. The ask-only tree is the numerical first-failure tree,
-not the full physical tree.
+The compiler maps abstraction and application to the closure and
+application build branches ($j=1,2$ in Table~\ref{tab:machine}),
+and compiles marked specialization using the wire and transport
+branches ($j=3,4$). The simulation relates boxes and open closures
+with the same actual arguments and receiver. Call and open reindex
+the arguments by the entry and return links, and tag lookup
+preserves the predecessor slot by \eqref{eq:pin}. Induction on the
+local rules gives a guided clock run of the raw reader with the same
+trace length and reply prefix. The ask-only projection yields the
+numerical first-failure tree, distinct from the full physical tree.
 
-A structural scan computes the initial program, grade and width
-before the first reply. Grade is the greatest specialization
-index, at most $k-2$, including grade zero directly. The width $b$
-satisfies
+A structural scan computes the initial program, grade, and width
+before the first reply. Grade is the greatest specialization index,
+at most $k-2$, including grade zero directly. Let $P$ be the live
+cost that this scan assigns to the entire typed oracle, including
+its continuation and hereditary substitutions, with $24$ for the
+fixed arithmetic library. The compiled guard width $d'$ satisfies
 \[
-   3\max(24,P)+6 \le b \le 3\max(24,8P+35)+6,
+   3\max(24,P)+6 \le d' \le 3\max(24,8P+35)+6.
 \]
-where $24$ is the arithmetic library cost and $P$ is the live
-cost of the entire typed oracle, including its continuation and
-hereditary substitutions. The bound is on the guard, not runtime.
+This inequality bounds guard depth, independent of runtime.
 
 \begin{example}
 Put $0$ above the positive naturals in their usual order. On
@@ -493,12 +501,18 @@ proof, not a constructive inverse compiler.
 The ordinal index of a valid prefix bounds its subtree rank since
 children are earlier in the history order. At the empty word this
 index is strictly below the whole order type. Compile the resulting
-source proof back by Section~\ref{sec:upper}, obtaining a guard $b$:
+source proof back by Section~\ref{sec:upper}, obtaining a grade
+$g'\le g$ and a guard width $d'$. Because $\op{wire}$ selects a
+colour modulo the grade plus one, renaming the colour digit at each
+$\op{wire}$ step sends every valid grade-$g'$ trace to a valid
+grade-$g$ trace with the same states, giving
+$\rk G^{\mathrm{prompt}}_{g',d'}\le\rk G^{\mathrm{prompt}}_{g,d'}$
+and hence
 \[
   \rk G^{\mathrm{full}}_{g,d}<\mathrm{ot}(e_{g,d})
-                         \le\rk G^{\mathrm{prompt}}_{g,b}.
+                         \le\rk G^{\mathrm{prompt}}_{g,d'}.
 \]
-The width $b$ comes from recompiling the proof and may differ
+The width $d'$ comes from recompiling the proof and may differ
 from $d$. At each width, erasing the intervening deterministic
 steps cannot increase the rank. The displayed inequalities give
 the reverse comparison after taking suprema over widths. They
@@ -509,11 +523,13 @@ the equality of suprema in Theorem~\ref{thm:cal}.
 To realize any infinite type below the supremum, cut a larger
 presented order at an initial segment. For a type $\omega a+b<
 \omega^2$ use $a>0$ infinite rows and a $b$-point tail. Otherwise
-shift an initial $\omega^2$ grid by one row to absorb the rejected
-codes at the front in numerical order. Internally a descending
-graph cannot hit the rejected prefix, and on retained points it
-descends in the old order. Externally the row maps give exactly
-the desired type on all of $\N$.
+place the rejected codes at the front in numerical order.
+Internally a descending graph cannot hit the rejected prefix, and
+on retained points it descends in the old order. Externally, an
+infinite rejected set is absorbed into an initial $\omega^2$ grid
+by a one-row shift, and a finite rejected set of size $n$ is
+absorbed into the first $\omega$-row by shifting it by $n$. In
+either case the resulting order on all of $\N$ has the desired type.
 
 \section{All widths and the finite-grade limit}
 For each fixed width we unfolded the safety conditions into a
@@ -532,11 +548,14 @@ the width-choice tree. Its empty history is a last point, so its
 history order has strictly larger type. A $Z_k$ proof would
 compile to a fixed clock below $\alpha_k$, a contradiction.
 
-For $U_\omega$, order $(r,x)$ first by $r$, then by $U_{r+1}$.
-There is no final point. The block types alone give a lower
-bound of $\alpha_\omega$, since block $m$ exceeds $\alpha_{m+3}$.
-For the upper bound we must control the finite sums of blocks.
-An ordered sum can exceed the supremum of its individual terms.
+Fix a primitive-recursive pairing bijection
+$\langle\cdot,\cdot\rangle\colon\N^2\to\N$, and identify $(r,x)$
+with $\langle r,x\rangle$. For $U_\omega$, order $(r,x)$ first by
+$r$, then by $U_{r+1}$. There is no final point. The block types
+alone give a lower bound of $\alpha_\omega$, since block $m$ exceeds
+$\alpha_{m+3}$. For the upper bound we must control the finite sums
+of blocks. An ordered sum can exceed the supremum of its individual
+terms.
 
 Fix $m$. Keep the comparisons through block $m$ and reuse $U_1$
 on all later blocks. This leaves only finitely many comparisons,
@@ -548,19 +567,22 @@ Thus the modified sum has a proof at level $m+4$.
 
 To present just the prefix through $m$ on all of $\N$, leave
 $(r,x)$ unchanged for $r<m$ and recode $(r,x)$ for $r\ge m$ as
-$(m,\langle r-m,x\rangle)$. This bijection onto the prefix lets
-us pull back the comparison and its well-foundedness proof.
-The last block alone rules out a proof at level $m+3$.
-Consequently every finite prefix has type below $\alpha_\omega$.
-Their types are cofinal there, so the sum has type exactly
-$\alpha_\omega$. A proof in $Z_\omega$ would belong to some
-finite level, where this type exceeds the calibration bound.
+$(m,\langle r-m,x\rangle)$. Because the modified sum agrees with
+$U_\omega$ on blocks $0,\ldots,m$, this bijection onto the prefix
+pulls back both the comparison and its level-$m+4$ well-foundedness
+proof. The last block alone rules out a proof at level $m+3$. By the
+level-$m+4$ proof and Theorem~\ref{thm:cal}, this prefix has type
+below $\alpha_{m+4}<\alpha_\omega$. The prefix types are cofinal in
+$\alpha_\omega$, so the sum has type exactly $\alpha_\omega$. A
+proof in $Z_\omega$ would belong to some finite level, where this
+type exceeds the calibration bound.
 
 \section{The first-order floor and BM4}
-At positive build allowance, replace the seal and replay choices
-($j=3,4$ in Table~\ref{tab:machine}) by an invalid pick. Their
-digits are consumed and the play blocks. Arrow calls and finite iteration
-remain, including higher simple types. The first-order convention
+At positive build allowance, replace the wire and transport
+branches ($j=3,4$ in Table~\ref{tab:machine}) by an invalid pick.
+Their digits are consumed and the play blocks. Closure calls and
+finite iteration remain, covering higher simple function types
+with all wire constructors disabled. The first-order convention
 is one uniform $\mathrm{PA}(P)$ proof of
 \[
  [\forall x((\forall y<_e x\,P(y))\to P(x))]\ \to\ \forall x\,P(x),
@@ -628,9 +650,12 @@ The upper scan computes a grade and a width, not an exact rank
 or an optimal resource bill. The reverse proof uses completeness
 to establish derivability, not to compute a general inverse
 compiler. The result gives neither a weak-base reversal nor
-an analysis of every subsystem. At the PA floor, the effective
-recoding and converse fixed-guard derivations are paper arguments,
-separate from the main checked calibration.
+an analysis of every subsystem. At the $\mathrm{PA}(P)$ floor, the
+exact spectrum $[\omega,\varepsilon_0)$ is checked in a separate
+Lean development via Cantor normal forms. The matching
+$\varepsilon_0$ calibration of the wire-free clock, using
+prefix-dependent recoding and fixed-guard derivations, is a paper
+argument outside the main checked calibration.
 
 \paragraph{Acknowledgments.}
 Mira directed the research. OpenAI GPT-6.3 Astra contributed
@@ -638,6 +663,7 @@ proof development, formalization, and drafting. Earlier OpenAI
 GPT-6.2 Astra work and Gemini-assisted formalization contributed
 to the source and runtime development.
 GPT-6.3 Astra reviewed and revised the exposition.
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{9}
 \bibitem{girard} Jean-Yves Girard, Yves Lafont, and Paul Taylor,

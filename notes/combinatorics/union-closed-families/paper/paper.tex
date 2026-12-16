@@ -51,13 +51,15 @@ for the \emph{abundance} of such a family $\F$. We prove $a(\F)>0.4010002$.
 
 The empty set is allowed. For families containing it the conjectured bound is $a(\F)\geq1/2$, with equality for the power set of any nonempty finite set. For families omitting it the equivalent conjecture is $a(\F)>1/2$. Indeed, adjoining $\varnothing$ to $N$ sets leaves each incidence count $k$ unchanged, and $k/(N+1)\geq1/2$ exactly when $k/N>1/2$.
 
-Gilmer proved the first constant lower bound, $a(\F)\geq0.01$, by converting the problem to an entropy inequality for independent random sets \cite[Theorems 1 and 2]{Gilmer}. Sawin sharpened this method to $(3-\sqrt5)/2$ and described a further coupling idea \cite[Theorems 1 and 2]{Sawin}. Chase and Lovett independently established the same entropy threshold and showed its sharpness for approximately union-closed systems \cite[Corollary 3.2 and Theorem 1.3]{ChaseLovett}. Recent preprints report stronger universal bounds. Costa and Sadhu give $0.3828852549667978$ \cite[Theorem 1.2]{CostaSadhu}, Peng gives $>0.384521$ \cite[Theorem 1.1]{Peng}, and Astronage gives $>0.3850905$ \cite[Theorem 1.1]{Astronage}. Yang and Zhang report $>0.38880$ \cite[Theorem 1.1]{YangZhang}. Their argument combines independent unions, common-trace unions, and unions from conditionally resampled pairs, with an exact signed entropy identity \cite[Sections 4--5]{YangZhang}. Jahangiri's tilted-pivot argument gives a finite-size improvement of the golden-ratio bound that vanishes asymptotically \cite[Theorem 9 and Corollary 10]{Jahangiri}.
+Gilmer proved the first constant lower bound, $a(\F)\geq0.01$, by converting the problem to an entropy inequality for independent random sets \cite[Theorems 1 and 2]{Gilmer}. Sawin sharpened this method to $(3-\sqrt5)/2$ and described a further coupling idea \cite[Theorems 1 and 2]{Sawin}. Chase and Lovett independently established the same entropy threshold and showed its sharpness for approximately union-closed systems \cite[Corollary 3.2 and Theorem 1.3]{ChaseLovett}. Recent preprints report stronger universal bounds. Costa and Sadhu give $0.3828852549667978$ \cite[Theorem 1.2]{CostaSadhu}, Peng gives $>0.384521$ \cite[Theorem 1.1]{Peng}, and Astronage gives $>0.3850905$ \cite[Theorem 1.1]{Astronage}. Yang and Zhang report $>0.38880$ \cite[Theorem 1.1]{YangZhang}. Their argument combines independent unions, common-trace unions, and unions from conditionally resampled pairs, with an exact signed entropy identity \cite[Sections 4--5]{YangZhang}. Jahangiri's tilted-pivot argument gives a finite-size improvement of the golden-ratio bound that vanishes asymptotically \cite[Theorem 9 and Corollary 10]{Jahangiri}. Theorem~\ref{thm:frequency} gives $a(\F)>0.4010002$ by an adaptive signal and directed integer interval arithmetic.
+
+Long subsequently obtained the stronger bound $a(\F)>0.40168055558$ under the same hypotheses~\cite[Theorem~1]{Long}. As he explains in Section~1.1, his argument starts from the common record and four cross-unions used here. In one of his two experiments the first pair may be dependent. For a limitation of the coordinatewise comparison with an independent first pair, see~\cite{MiraLimit}.
 
 To see how entropy can force a frequent element, choose a member of $\F$ uniformly. Its entropy is $\log|\F|$, the largest possible for any random member. By union-closure, taking a union of two samples cannot increase this entropy, however the samples are coupled. Thus it would suffice to show that low point frequencies force an entropy gain for some coupling. Our inequality gives such a gain on average over two choices of coupling. It requires equal omission probabilities, so the last step of the proof explains how to equalize them while retaining almost all the input entropy.
 
 We start with two independent samples and record their union. At a point in the union the record leaves a question open. Does the point belong to just one sample or to both? We add a randomized signal about this distinction, then draw a second pair from the conditional law given the whole record. We compare the original union with a cross-union formed by taking one set from each pair. At low conditional entropy we exploit the joint behavior of all four cross-unions. At intermediate entropy, conditional independence of the pairs given the record yields a nonnegative square. At high entropy, we also vary the strength of the signal with the two conditional omission probabilities.
 
-We write $\cH$ for Shannon entropy and $h(t)=-t\log t-(1-t)\log(1-t)$ for binary entropy, with natural logarithms and the continuous endpoint convention. For probability vectors $P,Q$, write $D(P\Vert Q)=\sum_j P_j\log(P_j/Q_j)$ for relative entropy, and $d(a\Vert b)$ for its binary version. All random variables below have finite range. For a random set $X$ on a finite ground set, write $X_i=1$ when coordinate $i$ is present.
+We write $\cH$ for Shannon entropy and $h(t)=-t\log t-(1-t)\log(1-t)$ for binary entropy, with natural logarithms and the continuous endpoint convention. For probability vectors $P,Q$, write $\D(P\Vert Q)=\sum_j P_j\log(P_j/Q_j)$ for relative entropy, and $d(a\Vert b)$ for its binary version. All random variables below have finite range. For a random set $X$ on a finite ground set, write $X_i=1$ when coordinate $i$ is present.
 
 \section{The entropy inequality}
 
@@ -271,6 +273,25 @@ For a trial prior write $t=\widetilde\tau_1+\widetilde\tau_2$ and $s=(\widetilde
  K(t,s;t',s')=-2\log\left((1-b)^{3/2}+b^{3/2}C(s,s')^3\right).
 \]
 
+\begin{lemma}[Simplex divergence inequality]\label{lem:simplex-div}
+For any two probability vectors $r$ and $m$ of the same finite length $n\geq2$,
+\begin{equation}\label{eq:simplex-div}
+ \sum_{i=1}^n d(r_i\Vert m_i)\leq2\D(r\Vert m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $\D(r\Vert m)=\infty$ or $m$ is supported on a single coordinate, then \eqref{eq:simplex-div} holds trivially. Restricting to the support of $m$, we may assume every $m_i\in(0,1)$. The function $F(r)=2H(r)-\sum_{i=1}^n h(r_i)$ is concave on the probability simplex. On the interior, its Hessian in a tangent direction $v$ with $\sum_{i=1}^n v_i=0$ is nonpositive exactly when
+\[
+ \sum_{i=1}^n\frac{v_i^2}{1-r_i}\leq\sum_{i=1}^n\frac{v_i^2}{r_i}.
+\]
+If each $r_i\leq1/2$, this holds termwise. If $r_k>1/2$, then $r_i\leq1-r_k$ for every $i\ne k$, so
+\[
+ \frac{1-2r_i}{1-r_i}\geq\frac{2r_k-1}{r_k},
+\]
+and Cauchy--Schwarz applied to $v_k^2=\bigl(\sum_{i\ne k}v_i\bigr)^2\leq(1-r_k)\sum_{i\ne k}v_i^2/r_i$ proves the Hessian inequality. By continuity on the closed simplex, the tangent inequality $F(r)\leq F(m)+\nabla F(m)\cdot(r-m)$ holds at $m$, and rearranging it yields \eqref{eq:simplex-div}.
+\end{proof}
+
 \begin{lemma}\label{lem:product}
 With $P,c,r$ as above and any trial priors $\widetilde\tau,\widetilde\tau'$, one has
 \begin{equation}\label{eq:product-divergence}
@@ -287,15 +308,7 @@ Grouping the four outcomes in which both labels lie in $\{1,2\}$ in the divergen
 \[
  \D(P\Vert\widetilde Q)\geq d(c\Vert b)+c\D(r\Vert m),
 \]
-where $d$ is binary relative entropy. Set $\bar r_i=(1-r_i)/3$ and $\bar m_i=(1-m_i)/3$. The function $2H(r)-\sum_i h(r_i)$ is concave on a probability simplex. Its Hessian in a tangent direction $v$ is nonpositive exactly when
-\[
- \sum_i\frac{v_i^2}{1-r_i}\leq\sum_i\frac{v_i^2}{r_i}.
-\]
-If each $r_i\leq1/2$ this is termwise. If $r_k>1/2$, then for $i\ne k$,
-\[
- \frac{1-2r_i}{1-r_i}\geq\frac{2r_k-1}{r_k},
-\]
-and Cauchy--Schwarz with $\sum_i v_i=0$ proves the inequality. The tangent inequality at $m$ therefore gives $\D(r\Vert m)\geq3\D(\bar r\Vert\bar m)$. Nonnegativity of relative entropy, applied to the normalized vector with entries proportional to $\bar m_i^{3/2}$, gives
+where $d$ is binary relative entropy. Set $\bar r_i=(1-r_i)/3$ and $\bar m_i=(1-m_i)/3$. Since $\sum_{i=1}^4 d(r_i\Vert m_i)=\D(r\Vert m)+3\D(\bar r\Vert\bar m)$, Lemma~\ref{lem:simplex-div} gives $\D(r\Vert m)\geq3\D(\bar r\Vert\bar m)$. Nonnegativity of relative entropy, applied to the normalized vector with entries proportional to $\bar m_i^{3/2}$, gives
 \[
  H(a)+3\D(a\Vert b)\geq-2\log\sum_i b_i^{3/2}
 \]
@@ -364,7 +377,7 @@ gives
 \[
  d\leq\frac{N}{M},\qquad N=12+6x^2-x^4+5x^6,\quad M=8+4x^3.
 \]
-Here $N\leq23$ and $M\geq8$, so $N/M<3$. Substitution of $N/M$ for $d$ in \eqref{eq:d-bound} reduces it to nonnegativity on $[0,1]$ of
+Here $N\leq23$ and $M\geq8$, so $3/2<d\leq N/M<3$. Because the left side of \eqref{eq:d-bound} has positive derivative $(3-d)/(2(d-1)^3)$ on $(3/2,3)$, substituting $N/M$ for $d$ in \eqref{eq:d-bound} reduces it to nonnegativity on $[0,1]$ of
 \[
  \frac{125x(1+x^2)(N-M)^2-144N^2+216NM}{x}.
 \]
@@ -424,7 +437,7 @@ we have $8b(1-b)/3\geq f_0(m)f_0(m')$. The selection depends only on the forecas
 Add $\kappa$ times \eqref{eq:tilted-identity} with $\widetilde\tau=\tau$. Since $\cH(T\mid F)\leq u$ and $\kappa\geq3/4$, the entropy terms contribute at least $(\kappa+3/4)u$. The remaining terms contribute at least
 $\E[w f_0(m)f_0(m')]/4$ by the binary divergence bound. Applying the conditional independence and Cauchy--Schwarz calculation following \eqref{eq:local-P} with $f_0$ gives
 \begin{equation}\label{eq:single-orientation}
- L+\kappa R\geq \alpha u+\frac{\left(\E(1-xy)f_0(m)\right)^2}{4(1-q^2)},\qquad \alpha=\kappa+3/4=31/20.
+ L+\kappa R\geq \beta u+\frac{\left(\E(1-xy)f_0(m)\right)^2}{4(1-q^2)},\qquad \beta=\kappa+3/4=31/20.
 \end{equation}
 When $e=0$, this inequality follows by taking $\widetilde\tau=\tau$ in \eqref{eq:local-P}. It also implies \eqref{eq:local-low-claim}.
 
@@ -472,13 +485,13 @@ When $x\geq y>0.9$, the left side is at least twice the right side because the s
  \frac{1-2xy/(1+x)}{(1-xy)^2}
  \geq\frac{1-2(0.81)/(1.9)}{(1-0.81)^2}>4.
 \]
-The ratio estimate uses monotonicity in $x$ and in $xy$ for $0\leq xy\leq x<1$. The resulting bounds on $(1-xy)f_0(m)$ extend to $x=1$ by continuity. Also $f_0(x)/(1-x)$ is increasing for $x<1$, so $(1-y)f_0(x)\geq(1-x)f_0(y)$. It follows, by symmetrizing the cases where one or both forecasts exceed $0.9$, that
+For fixed $x<1$, the ratio increases with $xy\in[0,x]$, so we first replace $xy$ by $0.81$ and then use monotonicity in $x>0.9$. The resulting bounds on $(1-xy)f_0(m)$ extend to $x=1$ by continuity. Also $f_0(x)/(1-x)$ is increasing for $x<1$, so $(1-y)f_0(x)\geq(1-x)f_0(y)$. It follows, by symmetrizing the cases where one or both forecasts exceed $0.9$, that
 \[
  \E(1-xy)f_0(m)\geq2(1-q)\sqrt{\frac{8}{3\log2}}S.
 \]
 Combining this with \eqref{eq:kernel-bound} and \eqref{eq:single-orientation} gives
 \begin{equation}\label{eq:low-gap}
- L+\kappa R\geq2\alpha qe-\bigl[\alpha(S+z_0)^2-\eta S^2\bigr],
+ L+\kappa R\geq2\beta qe-\bigl[\beta(S+z_0)^2-\eta S^2\bigr],
  \qquad \eta=\frac{8(1-q)}{3(1+q)\log2}.
 \end{equation}
 
@@ -495,7 +508,7 @@ The slope of $g$ as a function of $w$ is
 \[
  c(r)=\frac{\sqrt{2\log2}(1+r)}{2\sqrt r\log(1/r)}.
 \]
-It decreases up to $r=0.05$, since $\log(1/r)>2(1+r)/(1-r)$ there. On $[0.05,0.1]$ its maximum is at an endpoint and is less than $1$. Since $c(r_0)>4$, the tangent to $g$ at $w(r_0)$ lies above $g$ throughout $[0,0.1]$ and has nonnegative intercept. For $x=1-r>0.9$, the bound $D_0(x)\leq2(\log2)(1-x)$ then gives, after averaging,
+It decreases up to $r=0.05$, since $\log(1/r)>2(1+r)/(1-r)$ there. On $[0.05,0.1]$, the quantity $\log(1/r)-2(1+r)/(1-r)$ changes sign once from positive to negative, so $c(r)$ attains its maximum at an endpoint and is less than $1$. Since $c(r_0)>4$, the tangent to $g$ at $w(r_0)$ lies above $g$ throughout $[0,0.1]$ and has nonnegative intercept. For $x=1-r>0.9$, the bound $D_0(x)\leq2(\log2)(1-x)$ then gives, after averaging,
 \begin{equation}\label{eq:S-bound}
  S\leq B-c(r_0)z_0,
  \qquad B=q\frac{\sqrt{2(\log2)r_0}}{1-r_0}.
@@ -504,14 +517,14 @@ In this averaging, the high-forecast contribution to $\E h(x)$ is $e-z_0$, its c
 
 The numerical bounds
 \[
- 0.963<\eta<0.97,\qquad (\alpha-\eta)c(r_0)>\alpha,
+ 0.963<\eta<0.97,\qquad (\beta-\eta)c(r_0)>\beta,
 \]
-follow from $q=599/1000$, $\alpha=31/20$, $c(r_0)>4$, and $0.693<\log2<0.694$. The bracket in \eqref{eq:low-gap} is increasing in $S$. After using \eqref{eq:S-bound}, it decreases with $z_0\in[0,B/c(r_0)]$, and so is at most $(\alpha-\eta)B^2$. Moreover,
+follow from $q=599/1000$, $\beta=31/20$, $c(r_0)>4$, and $0.693<\log2<0.694$. The bracket in \eqref{eq:low-gap} is increasing in $S$. After using \eqref{eq:S-bound}, it decreases with $z_0\in[0,B/c(r_0)]$, and so is at most $(\beta-\eta)B^2$. Moreover,
 \[
  \frac{B^2}{e}\leq
  \frac{2q\log2}{(1-r_0)(\log(1/r_0)+1-r_0)}<0.087,
 \]
-using $r_0<1/5400$, $8.59<\log5400<8.60$, and $\log2<0.694$. Therefore the bracket is less than $0.0511e$. Since $2\alpha q=1.8569$, we get
+using $r_0<1/5400$, $8.59<\log5400<8.60$, and $\log2<0.694$. Therefore the bracket is less than $0.0511e$. Since $2\beta q=1.8569$, we get
 \[
  L+\kappa R>1.8058e\geq(1+\kappa)e+\min\{0.005e,10^{-6}\}
 \]
@@ -521,7 +534,7 @@ for $0<e\leq10^{-3}$. The endpoint logarithm estimates follow from the series
  \quad v=\frac{x-1}{x+1},\quad
  0\leq\epsilon_m\leq\frac{2v^{2m+3}}{(2m+3)(1-v^2)},
 \]
-after reducing positive inputs by powers of two. This also verifies the endpoint comparisons used above.
+after reducing positive inputs by powers of two into $[1,2]$. This also verifies the endpoint comparisons used above.
 
 \subsection{The remaining low range}
 
@@ -552,7 +565,7 @@ The certificate provides a symmetric function $B(x,y)$ of the form
 \end{align*}
 where $V(x)=\sum_j b_j(\min(x,k_j)-xk_j)$ and all knots $k_j$ are grid nodes. The coefficients are rational. The checker verifies $c_5,d_3\leq0$ and
 \[
- c_3+c_4y+c_5h(y)+d_2\sigma(y)\leq \alpha=31/20
+ c_3+c_4y+c_5h(y)+d_2\sigma(y)\leq \beta=31/20
 \]
 at each grid node. This holds between nodes because the left side is convex there. The curvature inequality $-h''(xy)y^2\leq-h''(x)$ and the preceding coefficient bound show that $J-B$ is separately concave on each cell. Thus checking $J\geq B$ at the four corners proves it throughout each cell.
 
@@ -573,11 +586,11 @@ If $e_i\leq7/20$ and the signal at coordinate $i$ is constant, then \eqref{eq:lo
 The very-small range was just proved. On the remaining range the statement follows from the finite certificate described above. Finally, for $e_i\leq7/20$, $\min\{0.005e_i,10^{-6}\}\geq10^{-6}e_i$.
 \end{proof}
 
-\section{The range with adaptive signal parameters}\label{sec:adaptive}
+\section{The higher-entropy range}\label{sec:adaptive}
 
-It remains to prove \eqref{eq:local-target} for $7/20\leq e_i\leq h(q)$. Concavity of $h$ gives $e_i\leq h(q)<0.67342$. By Lemma~\ref{lem:crossentropy}, we need weights that do two things. They must make $\E J_z$ large enough, and they must satisfy \eqref{eq:N-condition} for every pair of forecast values. We first construct a lower bound $B$ whose expectation is easy to estimate. We then rescale the weights on each rectangle of the forecast square to ensure $J_z\geq B$ and check \eqref{eq:N-condition} for the rescaled weights.
+It remains to prove \eqref{eq:local-target} for $7/20\leq e_i\leq h(q)$. Concavity of $h$ gives $e_i\leq h(q)<0.67342$. The certificate covers $[7/20,h(q)]$ by three contiguous entropy blocks $[e_-,e_+]$ with successive endpoints $0.35$, $0.44$, $0.57$ and $0.67342$, using the constant signal $D_i=1$ below $57/100$ and the adaptive signal $D_i=2^{40}$ from $57/100$ upward, with $57/100$ as a shared block endpoint. By Lemma~\ref{lem:crossentropy}, we need weights that do two things. They must make $\E J_z$ large enough, and they must satisfy \eqref{eq:N-condition} for every pair of forecast values. We first construct a lower bound $B$ whose expectation is easy to estimate. We then rescale the weights on each rectangle of the forecast square to ensure $J_z\geq B$ and check \eqref{eq:N-condition} for the rescaled weights.
 
-Choose an entropy interval $[e_-,e_+]$ containing $e=e_i$, using the interval that agrees with the signal rule at a shared endpoint. Let $W,V$ be continuous piecewise-linear functions on $[0,1]$ with zero endpoints, with knots and values supplied by the certificate. Let $Q$ be piecewise linear on the same partition, also zero at the endpoints, with knot values
+Choose an entropy block $[e_-,e_+]$ containing $e=e_i$, using the block that agrees with the signal rule at a shared endpoint. Let $W,V$ be continuous piecewise-linear functions on $[0,1]$ with zero endpoints, with knots and values supplied by the certificate. Let $Q$ be piecewise linear on the same partition, also zero at the endpoints, with knot values
 \[
  Q(a)=\min\{e_-V(a),e_+V(a)\}.
 \]
@@ -630,23 +643,18 @@ Here $\Delta_4$ is the simplex of probability vectors on $\{0,1,2,3,4\}$ and $H(
 Take a positive rational trial probability vector $m^*$ and a rational $t^*\in(0,1)$, and set $u_i^*=t^*+(1-t^*)m_i^*$. Data processing for relative entropy applied to the logical OR of the event of mass $t$ and the event of mass $(1-t)m_i$ gives
 \[
  \sum_{i=1}^4 d(u_i\Vert u_i^*)
- \leq4d(t\Vert t^*)+2(1-t)D(m\Vert m^*).
+ \leq4d(t\Vert t^*)+2(1-t)\D(m\Vert m^*).
 \]
-For the second term, use
+For the second term, Lemma~\ref{lem:simplex-div} on $\Delta_4$ and nonnegativity of $d(m_0\Vert m_0^*)$ yield
 \[
- \sum_{i=1}^4d(m_i\Vert m_i^*)\leq2D(m\Vert m^*).
+ \sum_{i=1}^4d(m_i\Vert m_i^*)\leq\sum_{i=0}^4d(m_i\Vert m_i^*)\leq2\D(m\Vert m^*).
 \]
-This follows from concavity of $2H(m)-\sum_{i=1}^4h(m_i)$. To check concavity, it suffices to prove that $2H(m)-\sum_{i=0}^4h(m_i)$ is concave and then add the concave term $h(m_0)$. Its Hessian is nonpositive on tangent vectors exactly when $\sum_i v_i^2/(1-m_i)\leq\sum_i v_i^2/m_i$. If each $m_i\leq1/2$ this is termwise. Otherwise, if $m_k>1/2$, for $i\ne k$ we have
-\[
- \frac{1-2m_i}{1-m_i}\geq\frac{2m_k-1}{m_k}.
-\]
-Cauchy--Schwarz and $\sum_i v_i=0$ prove the Hessian inequality.
 
 To eliminate $m$, write
 \[
  -h(u_i)=u_i\log u_i^*+(1-u_i)\log(1-u_i^*)+d(u_i\Vert u_i^*).
 \]
-Substitute the preceding divergence bound and use $16H(m)+10D(m\Vert m^*)\leq-16\sum_jm_j\log m_j^*$. The remaining dependence on $m$ is through a weighted average. Bounding it by the largest summand gives
+Substitute the preceding divergence bound and use $16H(m)+10\D(m\Vert m^*)\leq-16\sum_jm_j\log m_j^*$. The remaining dependence on $m$ is through a weighted average. Bounding it by the largest summand gives
 \begin{equation}\label{eq:Phi-bound}
  16\Phi(t,m)\leq tL_A+(1-t)L_B-4h(t),
 \end{equation}
@@ -662,11 +670,11 @@ The right side of \eqref{eq:Phi-bound} is convex in $t$. The certificate therefo
 \[
  16\log\cN(z_I,z_{I'})\leq10(d_I+d_{I'})
 \]
-for every pair of forecast cells. Homogeneity then proves \eqref{eq:N-condition} for the scaled vectors $z,z'$.
+for every pair of forecast cells. Because $\ell_1=\ell_2$ and $f_I,b_I,\rho_I$ are invariant under cell transposition $I\mapsto I^T$, swapping labels $1$ and $2$ in either pair permutes the coordinates of $p$ in \eqref{eq:N-condition} without changing $\cN$, and swapping the two pairs likewise leaves $\cN$ unchanged. Thus $\cN(z_{I^T},z_{I'})=\cN(z_I,z_{I'})$ and $\cN(z_{I'},z_I)=\cN(z_I,z_{I'})$, with $d_{I^T}=d_I$ by symmetry of $B$ and $J$, so checking unordered pairs (with repetition) of symmetric upper-triangular cells suffices. Homogeneity then proves \eqref{eq:N-condition} for the scaled vectors $z,z'$.
 
 \subsection{The exact finite checks}
 
-The two C++17 certificate programs include the rational grids, knots, coefficients and subdivision rules, and generate the trial vectors and signal parameters. In the low-entropy range, one checks $17$ coefficient planes and all $6{,}786$ unordered forecast-cell pairs per plane. Each plane also verifies the four endpoint values of the integrated lower bound. In the adaptive range, the three entropy blocks check respectively $1{,}431$, $2{,}211$, and $2{,}278$ forecast cells and $1{,}024{,}596$, $2{,}445{,}366$, and $2{,}595{,}781$ unordered cell pairs with repetition, for $6{,}065{,}743$ pair checks altogether.
+The two C++17 certificate programs~\cite{MiraEntropy} include the rational grids, knots, coefficients and subdivision rules, and generate the trial vectors and signal parameters. In the low-entropy range, one checks $17$ coefficient planes and all $6{,}786$ symmetric forecast cells (unordered pairs of one-dimensional grid intervals with repetition) per plane. Each plane also verifies the four endpoint values of the integrated lower bound. In the higher-entropy range $[7/20,h(q)]$, the three entropy blocks check respectively $1{,}431$, $2{,}211$, and $2{,}278$ symmetric forecast cells and $1{,}024{,}596$, $2{,}445{,}366$, and $2{,}595{,}781$ unordered pairs of forecast cells with repetition, for $6{,}065{,}743$ pair-of-cells checks altogether.
 
 The tabulated grids and plane coefficients use integer multiples of $10^{-8}$. The low-entropy program uses outward-rounded intervals at scale $2^{45}$ and signed 128-bit intermediates. The adaptive program uses scale $2^{40}$ for generated trial weights and signal thresholds, with signed 128-bit intermediates. The values $f_I$ are in hundredths. In both programs, logarithms are bounded by the series
 \[
@@ -674,7 +682,12 @@ The tabulated grids and plane coefficients use integer multiples of $10^{-8}$. T
  \quad v=\frac{x-1}{x+1},\quad
  0\leq\epsilon_m\leq\frac{2v^{2m+3}}{(2m+3)(1-v^2)},
 \]
-after reduction to $[1,2]$. The adaptive checker takes $m=15$, for tail less than $2^{-40}$, and uses a rational table with a cubic residual bound for frequent logarithms. The low-entropy checker also sums through degree $31$ ($m=15$), with tail less than $2^{-45}$, and bounds square roots by integer floors. Floating-point calculations only propose trial values. All inequalities deciding the result are checked by directed integer bounds, so no assumption about an optimizer's accuracy enters the proof. The companion research note gives the source files and exact replay instructions.
+after reduction to $[1,2]$. The adaptive checker takes $m=15$, for tail less than $2^{-40}$, and uses a rational table for frequent logarithms. After removing a power of two, write the input as $(1+j/2048)(1+r)$, with $0\le j<2048$ integral and $0\le r<1/2048$.
+The first factor uses the table. For the second, the alternating series gives
+\[
+  0\le \log(1+r)-(r-r^2/2)\le r^3/3<1/(3\cdot2048^3).
+\]
+The checker brackets $r$ between consecutive multiples of $2^{-40}$ and rounds the resulting bounds outwards. The low-entropy checker also sums through degree $31$ ($m=15$), with tail less than $2^{-45}$, and bounds square roots by integer floors. Floating-point calculations only propose trial values. All inequalities deciding the result are checked by directed integer bounds, so no assumption about an optimizer's accuracy enters the proof.
 
 The corner reductions above are the analytic part of the certification. The integer checks establish only the stated finite scalar inequalities. Together with the derivations of \eqref{eq:B-adaptive}--\eqref{eq:Phi-bound}, they prove \eqref{eq:local-target} for $e_i\geq7/20$. The certificate does not enumerate union-closed families.
 
@@ -685,7 +698,6 @@ For $7/20\leq e_i\leq h(q)$, the certificate choices satisfy \eqref{eq:N-conditi
 \begin{proof}
 The rectangle lower bounds give $J_z\geq B$. The integrated certificate gives $\E B\geq9e_i/5+10^{-6}$. Lemma~\ref{lem:crossentropy} now proves the result, since $10^{-6}\geq10^{-6}e_i$.
 \end{proof}
-
 
 \section{Proof of the entropy and frequency theorems}
 
@@ -733,19 +745,26 @@ since $(9/5+10^{-6})r=9/5$. This contradiction gives $a(\F)>b$ for every such fa
 
 \section{Scope and acknowledgments}
 
-The result gives a universal lower bound strictly above $0.4010002$. It leaves the $1/2$ conjecture open. The computer-assisted part is confined to the finite scalar inequalities described in Sections~\ref{sec:low} and~\ref{sec:adaptive}. The entropy identities, reductions to rectangles, and conversion from the entropy inequality to the family statement are proved analytically.
+Theorem~\ref{thm:frequency} establishes the universal lower bound $a(\F)>0.4010002$ via an independent adaptive-signal entropy argument certified by directed integer interval arithmetic. It leaves the $1/2$ conjecture open. The computer-assisted part is confined to the finite scalar inequalities described in Sections~\ref{sec:low} and~\ref{sec:adaptive}. The entropy identities, reductions to rectangles, and conversion from the entropy inequality to the family statement are proved analytically.
 
 Mira guided this work. OpenAI's GPT-6 models in Codex developed the
 mathematical arguments and the accompanying code. GPT-6 Luna drafted the paper.
 GPT-6.3 Astra reviewed and revised the exposition.
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{12}
+
+\bibitem{Astronage}
+A. Astronage,
+\emph{A strict 38.50905 percent frequency bound for union-closed families},
+Hexagon 2612.00374v1 (2026),
+\href{https://hexagonmath.org/pdf/2612.00374v1}{Hexagon:2612.00374v1}.
 
 \bibitem{BruhnSchaudt}
 H. Bruhn and O. Schaudt,
 \emph{The journey of the union-closed sets conjecture},
 Australasian Journal of Combinatorics \textbf{57} (2013), 217--250.
-See also the arXiv version \href{https://arxiv.org/abs/1309.3297v2}{arXiv:1309.3297v2}, Section 3.1.
+See also the arXiv version \href{https://arxiv.org/abs/1309.3297v2}{arXiv:1309.3297v2}.
 
 \bibitem{ChaseLovett}
 Z. Chase and S. Lovett,
@@ -756,8 +775,8 @@ arXiv:2211.11689v1 [math.CO] (2022),
 \bibitem{CostaSadhu}
 S. Costa and A. Sadhu,
 \emph{Beyond Liu's 0.382709 threshold for the union-closed sets conjecture},
-arXiv:2610.02295v1 [math.CO] (2026), Theorem 1.2,
-\href{https://arxiv.org/html/2610.02295v1}{arXiv:2610.02295v1}.
+arXiv:2610.02295v1 [math.CO] (2026),
+\href{https://arxiv.org/abs/2610.02295v1}{arXiv:2610.02295v1}.
 
 \bibitem{Gilmer}
 J. Gilmer,
@@ -765,23 +784,17 @@ J. Gilmer,
 arXiv:2211.09055v2 [math.CO] (2022),
 \href{https://arxiv.org/abs/2211.09055v2}{arXiv:2211.09055}.
 
-\bibitem{Astronage}
-A. Astronage,
-\emph{A strict 38.50905 percent frequency bound for union-closed families},
-Hexagon 2612.00374v1 (2026), Theorem 1.1,
-\href{https://hexagonmath.org/pdf/2612.00374v1}{Hexagon:2612.00374v1}.
-
 \bibitem{Jahangiri}
 S. Jahangiri,
 \emph{A Tilted Entropy Lemma for Union-Closed Families},
-arXiv:2612.17059v1 [math.CO] (2026), Theorem 9 and Corollary 10,
+arXiv:2612.17059v1 [math.CO] (2026),
 \href{https://arxiv.org/abs/2612.17059v1}{arXiv:2612.17059v1}.
 
 \bibitem{Peng}
 X. Peng,
 \emph{Frequent elements in union-closed families via random prefixes and coupled unions},
 Hexagon 2612.00255v1 (2026),
-\href{https://hexagonmath.org/2612.00255v1}{Hexagon:2612.00255v1}.
+\href{https://hexagonmath.org/pdf/2612.00255v1}{Hexagon:2612.00255v1}.
 
 \bibitem{Sawin}
 W. Sawin,
@@ -792,9 +805,16 @@ arXiv:2211.11504v3 [math.CO] (2023),
 \bibitem{YangZhang}
 Y. Yang and Y. Zhang,
 \emph{A frequency bound of $0.3888$ for union-closed families},
-Hexagon 2612.01098v1 (2026), Theorem 1.1 and Section 4.3,
-\href{https://hexagonmath.org/2612.01098v1}{Hexagon:2612.01098v1}.
+Hexagon 2612.01098v1 (2026),
+\href{https://hexagonmath.org/pdf/2612.01098v1}{Hexagon:2612.01098v1}.
 
+\bibitem{Long} C. D. Long,
+\href{https://hexagonmath.org/pdf/2612.01607v1}{\emph{Beyond two fifths in Frankl's union-closed sets conjecture via coupled resampling and ordered entropy projections}},
+Hexagon 2612.01607v1 (2026).
+\bibitem{MiraLimit} Mira,
+\href{https://github.com/Mira-Cult/math/blob/e2caaf6526f91908b5004162b4100c88d655324d/notes/combinatorics/union-closed-families/manuscripts/local-resampling-limit.md}{\emph{A limit of local entropy comparisons for resampled pairs}}.
+\bibitem{MiraEntropy} Mira,
+\href{https://github.com/Mira-Cult/math/tree/e2caaf6526f91908b5004162b4100c88d655324d/notes/combinatorics/union-closed-families/code}{\emph{Union-closed family entropy certificates}}, low-entropy and adaptive checks.
 \end{thebibliography}
 
 \end{document}

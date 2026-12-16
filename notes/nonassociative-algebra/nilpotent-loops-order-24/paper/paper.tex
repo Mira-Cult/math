@@ -41,7 +41,7 @@ We determine the number of isomorphism classes of finite centrally nilpotent loo
 \[
 3\,403\,607\,706\,035\,071\,755\,872\,769\,704\,415\,660\,764\,414.
 \]
-We first count loops with a distinguished central subgroup. A loop can admit several inequivalent choices of subgroup, so we count nested chains of such subgroups with alternating signs to cancel the extra choices. For the two largest counts, we express the loop as a succession of two central extensions. This lets us start from loops of order at most six and evaluate Burnside's fixed-point sums by exact linear algebra over prime-power residue rings. We also count loops with cyclic center of order four or eight, the two cases missing from an earlier count for centers of order at least three. The accompanying program uses only Python's standard library and arbitrary-precision integer arithmetic.
+We first count loops with a distinguished central subgroup. A loop can admit several inequivalent choices of subgroup, so we count nested chains of such subgroups with alternating signs to cancel the extra choices. For the two largest counts, we express the loop as a succession of two central extensions. This lets us start from loops of order at most six and evaluate Burnside's fixed-point sums by exact linear algebra over prime-power residue rings. We also count loops with cyclic center of order four or eight, the two cases outside an earlier count of elementary-torsion strata for centers of order at least three. All displayed counts follow from these finite reductions by exact integer arithmetic.
 \end{abstract}
 
 \section{Introduction}
@@ -54,19 +54,19 @@ zx=xz,\qquad z(xy)=(zx)y,\qquad (xz)y=x(zy),\qquad (xy)z=x(yz)
 \]
 for all $x,y$. The center $Z(L)$ is an abelian normal subloop, so its order divides $|L|$. Write $\zeta_0(L)=\{1\}$ and define $\zeta_{i+1}(L)/\zeta_i(L)=Z(L/\zeta_i(L))$. A finite loop is centrally nilpotent when $\zeta_c(L)=L$ for some $c$.
 
-Daly and Vojt\v{e}chovsk\'y developed a cocycle and cohomology method for enumerating centrally nilpotent loops. Their enumeration covers every order below $24$ and gives $2,623,755$ classes at order $12$ [DV09, Theorem 2.1 and \S9.3, Table 2]. Iftikhar and Nagy later formulated central-extension isomorphism as an affine action on normalized functions and reported a count for several elementary-torsion strata at order $24$ [IN26, Theorem 4.8 and \S8, Table 2]. Their convention is
+Daly and Vojt\v{e}chovsk\'y developed a cocycle and cohomology method for enumerating centrally nilpotent loops. Their enumeration covers every order below $24$ and gives $2\,623\,755$ classes at order $12$ \cite[Theorem 2.1 and \S9.3, Table 2]{DV09}. Iftikhar and Nagy later formulated central-extension isomorphism as an affine action on normalized functions and reported a count for several elementary-torsion strata at order $24$ \cite[Theorem 4.8 and \S8, Table 2]{IN26}. Their convention is
 \[
 Z_p(L)=\{z\in Z(L):pz=0\},
 \]
 where the center is written additively. In particular, $Z_2(L)$ is the subgroup killed by two, rather than the full $2$-primary component of $Z(L)$.
 
-The reported union consists of the loops with $|Z_2(L)|=4$ or $8$, or with $|Z_3(L)|=3$. Among loops with center of order at least three, two cases lie outside this union. A loop with full center $C_4$ or $C_8$ has $|Z_2(L)|=2$ and $|Z_3(L)|=1$. Such loops exist. For example, let $F=C_3$, let $A=C_8$, and let $\theta(1,2)=1$ with all other values zero. The central extension on $F\times A$ has operation
+The reported union consists of the loops with $|Z_2(L)|=4$ or $8$, or with $|Z_3(L)|=3$. Among loops with center of order at least three, two cases lie outside this union. Write $C_n$ for the cyclic group of order $n$. A loop with full center $C_4$ or $C_8$ has $|Z_2(L)|=2$ and $|Z_3(L)|=1$. Such loops exist. For example, let $F=C_3$, let $A=C_8$, and let $\theta(1,2)=1$ with all other values zero. The central extension on $F\times A$ has operation
 \[
-(i,a)(j,b)=(i+j\bmod 3,\ a+b+\mathbf{1}_{i=1,\,j=2}\bmod 8).
+(i,a)(j,b)=(i+j\bmod 3,\ a+b+\one_{i=1,\,j=2}\bmod 8).
 \]
-The kernel $A$ is central. Elements above either nonidentity element of $C_3$ fail to commute with an element in the opposite fiber, so the full center is exactly $C_8$. Its quotient by the center is $C_3$, making the loop centrally nilpotent. Thus the elementary-torsion union in [IN26, Table 2] does not exhaust all full centers of order at least three, although its stated stratum counts and their sum remain a valid count of that union. Iftikhar and Nagy note this limitation for cyclic centers of orders four and eight in [IN26, \S8, final remark (3)].
+The kernel $A$ is central. Elements above either nonidentity element of $C_3$ fail to commute with an element in the opposite fiber, so the full center is exactly $C_8$. Its quotient by the center is $C_3$, making the loop centrally nilpotent. Thus the elementary-torsion union in \cite[Table 2]{IN26} does not exhaust all full centers of order at least three, although its stated stratum counts and their sum remain a valid count of that union. Iftikhar and Nagy note this limitation for cyclic centers of orders four and eight in \cite[\S8, final remark (3)]{IN26}.
 
-The largest remaining case has center $C_2$. Even this smallest possible center leads to a large computation. The quotient has order $12$, so a direct enumeration by central extensions must consider the $2,623,755$ quotient classes above. We count the extensions together, without first constructing a list of those quotients.
+The largest remaining case has center $C_2$. Even this smallest possible center leads to a large computation. The quotient has order $12$, so a direct enumeration by central extensions must consider the $2\,623\,755$ quotient classes above. We count the extensions together, without first constructing a list of those quotients.
 
 \begin{theorem}\label{thm:main}
 The number of isomorphism classes of finite centrally nilpotent loops of order $24$ is
@@ -119,7 +119,7 @@ If the quotient $J$ in Lemma~\ref{lem:extensions} is centrally nilpotent, then s
 \end{lemma}
 
 \begin{proof}
-Let $1=\zeta_0(J)\leq\cdots\leq\zeta_c(J)=J$ be a central series. The preimage of $\zeta_0(J)$ is the central kernel $A$. Prepending the trivial subloop to the sequence of preimages therefore gives a central series in $J_f$. Each term of a central series lies in the corresponding term of the upper central series, by induction. For the quotient assertion, map a central series through the quotient homomorphism. Each image factor is central in the corresponding quotient, and repeated terms can be removed.
+Let $\pi:J_f\to J$ be the quotient homomorphism with central kernel $A$. We show by induction on $i$ that $\pi^{-1}(\zeta_i(J))\leq\zeta_{i+1}(J_f)$. For $i=0$ this is $A\leq Z(J_f)=\zeta_1(J_f)$. Assuming the inclusion for $i$, the induced map $J/\zeta_i(J)\cong J_f/\pi^{-1}(\zeta_i(J))\to J_f/\zeta_{i+1}(J_f)$ is a surjective loop homomorphism and therefore carries central elements into $Z(J_f/\zeta_{i+1}(J_f))=\zeta_{i+2}(J_f)/\zeta_{i+1}(J_f)$. Taking preimages gives $\pi^{-1}(\zeta_{i+1}(J))\leq\zeta_{i+2}(J_f)$. When $\zeta_c(J)=J$, we obtain $J_f=\pi^{-1}(J)\leq\zeta_{c+1}(J_f)$, so $J_f$ is centrally nilpotent. For the second assertion, let $\phi:L\to Q$ be a surjective loop homomorphism. The same induction shows that $\phi(\zeta_i(L))\leq\zeta_i(Q)$ for all $i$, since each induced surjection $L/\zeta_i(L)\to Q/\zeta_i(Q)$ maps $Z(L/\zeta_i(L))$ into $Z(Q/\zeta_i(Q))$. Thus $\zeta_c(L)=L$ implies $\zeta_c(Q)=Q$.
 \end{proof}
 
 Marking the kernel means that isomorphisms must carry it onto the kernel of the target extension. They need not fix its elements individually. Suppose a specified family of subgroups of $A$ is also marked, and let $H\leq\Aut(A)$ be the subgroup preserving those marks. A marked isomorphism induces automorphisms $a$ of the quotient and $b$ of the kernel. Writing the image of $(x,0)$ as $(a(x),t(x))$ and using $(x,u)=(x,0)(1,u)$ gives the form
@@ -131,7 +131,7 @@ Comparing products shows that the induced action on normalized functions is
 \begin{equation}\label{eq:affine}
 f'(a(x),a(y))=b(f(x,y))+\delta t(x,y).
 \end{equation}
-Conversely, every map of this form satisfying \eqref{eq:affine} is a marked loop isomorphism. Hence the orbits of this action are precisely the isomorphism classes of extensions with their kernel and additional marks retained. This is the marked form of the affine orbit description in [IN26, Theorem 4.8].
+Conversely, every map of this form satisfying \eqref{eq:affine} is a marked loop isomorphism. Hence the orbits of this action are precisely the isomorphism classes of extensions with their kernel and additional marks retained. This is the marked form of the affine orbit description in \cite[Theorem 4.8]{IN26}.
 
 Burnside's lemma gives the number of such orbits as
 \[
@@ -155,10 +155,10 @@ Indeed the sum on the left before division is $|\ker\Phi_{a,b}|$, and the domain
 
 A loop can have several central subgroups of order two. The marked count records one class for each orbit of these subgroups under $\Aut(L)$, so knowing the number of subgroups alone does not tell us how to recover the unmarked count.
 
-Let
+For brevity, write
 \[
-V(L)=\{z\in Z(L):2z=0\},\qquad
-W(L)=\{z\in Z(L):3z=0\}.
+V(L)=Z_2(L)=\{z\in Z(L):2z=0\},\qquad
+W(L)=Z_3(L)=\{z\in Z(L):3z=0\}.
 \]
 For a loop of order $24$, $V(L)$ is an $\F_2$-vector space of dimension at most three, while $W(L)$ has order one or three. If $D=(d_1<\cdots<d_\ell)$ is a nonempty increasing sequence from $\{1,2,3\}$, let $M_D^e$ count isomorphism classes of pairs consisting of a centrally nilpotent loop $L$ of order $24$ and a strict flag in $V(L)$ with dimensions $D$. For $e=1$, require $|W(L)|=3$. For $e=0$, allow either value. Let $P$ count the classes with $|W(L)|=3$.
 
@@ -191,31 +191,37 @@ with its standard flag of dimensions $D$ in the first factor and, when $e=1$, th
 
 Every flag of dimension sequence $D$ in an elementary abelian group is conjugate to the standard flag by an automorphism, as is seen by extending an adapted basis. The order-three factor is canonical when it is present. Thus these fixed marked kernels cover all flags counted by $M_D^e$. The largest subspace in the flag need not be all of $V(L)$. Together with the order-three factor when marked, it determines the kernel, so distinct quotient types give disjoint counts.
 
-The auxiliary nilpotent bases needed are the trivial loop, $C_2$ and $C_3$, the two groups of order four, and three centrally nilpotent loops of order six. Indeed, at prime order a nontrivial center must be the whole loop. The centrally nilpotent loops of order four are the two central extensions of $C_2$ by $C_2$, both groups. For order six, every nilpotent loop has a central subgroup of order two or three. With kernel $C_3$ and quotient $C_2$, every normalized function satisfies the cocycle identity. Indeed, if $w$ is the nonidentity element of $C_2$, the only triple of nonidentity quotient elements is $(w,w,w)$, and the same term occurs on both sides. The resulting group is abelian and hence is $C_6$, which also has a central subgroup of order two. Thus every centrally nilpotent loop of order six is represented among the sixteen normalized functions with kernel $C_2$ and quotient $C_3$. The code tests all identity-fixing permutations of their six points and retains three isomorphism types in total. For each small base and each primary kernel factor, we obtain the required automorphisms by testing all identity-fixing permutations for preservation of the multiplication table and the marks. Thus no unlisted quotient type or automorphism enters the finite sums.
+The auxiliary nilpotent bases needed are the trivial loop, $C_2$ and $C_3$, the two groups of order four, and three centrally nilpotent loops of order six. Indeed, at prime order a nontrivial center must be the whole loop. The centrally nilpotent loops of order four are the two central extensions of $C_2$ by $C_2$, both groups. For order six, every nilpotent loop has a central subgroup of order two or three. With kernel $C_3$ and quotient $C_2$, every normalized function satisfies the cocycle identity. Indeed, if $w$ is the nonidentity element of $C_2$, the only triple of nonidentity quotient elements is $(w,w,w)$, and the same term occurs on both sides. The resulting group is abelian and hence is $C_6$, which also has a central subgroup of order two. Thus every centrally nilpotent loop of order six is represented among the sixteen normalized functions $f\in C(C_3,C_2)$. Writing $C_3=\{0,1,2\}$ and recording $(f(1,1),f(1,2),f(2,1),f(2,2))\in\F_2^4$, the four coboundaries $\delta t$ form $\{(0,0,0,0),(0,1,1,1),(1,1,1,0),(1,0,0,1)\}$. Their four cosets are represented by $f_1=(0,0,0,0)$, $f_2=(0,1,1,0)$, $f_3=(0,1,0,0)$, and $(0,0,1,0)$. The inversion $\iota$ of $C_3$ interchanges the last two representatives, leaving three loops $J_1,J_2,J_3$. Here $J_1\cong C_6$ is a group, $J_2$ is commutative and non-associative, and $J_3$ is non-commutative, so they are pairwise non-isomorphic. In both $J_2$ and $J_3$, no element outside the kernel $C_2$ is central, so this central subgroup is characteristic and every automorphism is induced by a marked pair $(a,t)$ with $a\in\Aut(C_3)$ and $f\circ(a,a)-f=\delta t$. Since $\Hom(C_3,C_2)=0$, the identity $a$ gives only the identity automorphism. Taking $a=\iota$ fixes $f_2$ with $t=0$, giving a single nonidentity automorphism of $J_2$. For $f_3$, the difference $f_3\circ(\iota,\iota)-f_3=(0,1,1,0)$ lies outside $\im\delta$, so $\Aut(J_3)$ is trivial. On $C_6$ and $J_2$, the unique nonidentity automorphism is an involution fixing only the identity and the central element $z$ of order two. A homomorphism $J\to C_2$ either vanishes on the central $C_2$ and hence on $J$, or restricts to the identity on $C_2$, which occurs precisely when $f\in\im\delta$. Thus $|\Hom(J,C_2)|=2$ for $C_6$, with the nonzero homomorphism taking value $1\in C_2$ at $z$, and $|\Hom(J,C_2)|=1$ for $J_2$ and $J_3$. For each small base and each primary kernel factor, testing all identity-fixing permutations for preservation of the multiplication table and marks yields the required automorphism groups, so no unlisted quotient type or automorphism enters the finite sums.
 
-To evaluate \eqref{eq:coker}, split $A$ into its primary components. For a primary factor $A=\prod_i C_{q_i}$, with $q_i=p^{s_i}$ and $q=p^{\max_i s_i}$, write the coordinate equations of $\Phi_{a,b}$ over $\Z/q$. For each ordered pair of nonidentity elements $x,y\in J$ and each target coordinate $i$, the equation is
+To evaluate \eqref{eq:coker}, split $A$ into its primary components. Let $A=\prod_{i=1}^r C_{q_i}$ be a primary factor with $q_i=p^{s_i}$ and $q=p^{\max_i s_i}$, so $C_{q_i}=\Z/q_i\Z$. Set $m=(|J|-1)^2 r$ and index the standard basis $e_1,\dots,e_m$ of the free $\Z/q\Z$-module $M=(\Z/q\Z)^m$ by pairs $j=((x,y),i)$ of nonidentity elements $x,y\in J$ and target coordinates $i$, writing $q(j)=q_i$. Let $K\leq M$ be the submodule generated by the vectors $q(j)e_j$. Because each $q(j)$ divides $q$, reducing row $j$ modulo $q(j)$ defines a surjection $\pi:M\to C(J,A)$ with kernel $K$. Similarly lift the coordinates of $f\in C(J,A)$ and $t\in T(J,A)$ to a free $\Z/q\Z$-module $D$ with quotient map $\pi_D:D\to C(J,A)\times T(J,A)$. In coordinate form, $b\in\Aut(A)$ has entries $b_{ik}\in\Z/q_i\Z$ satisfying $q_k b_{ik}\equiv 0\pmod{q_i}$ because the $k$-th generator of $A$ has order $q_k$. Consequently, any lift $\tilde b_{ik}\in\Z/q\Z$ of $b_{ik}\pmod{q_i}$ is divisible by $q_i/q_k$ whenever $q_k<q_i$. Form the matrix of a $\Z/q\Z$-linear map $\widetilde{\Phi}_{a,b}:D\to M$ whose row $j=((x,y),i)$ records the lifted coefficients of $f$ and $t$ in
 \begin{equation}\label{eq:matrix}
-(b f(x,y))_i-f(a(x),a(y))_i+t(xy)_i-t(x)_i-t(y)_i=0\pmod{q_i}.
+(b f(x,y))_i-f(a(x),a(y))_i+t(xy)_i-t(x)_i-t(y)_i \pmod{q_i}.
 \end{equation}
-Appending a column $q_i e_j$ for each target row $j$ imposes its modulus. The resulting matrix presents the cokernel in \eqref{eq:coker}.
+Changing a lifted $k$-th coordinate of $f$ by $q_k$ alters row $j$ by a multiple of $q_k\tilde b_{ik}$, which is divisible by $q_i$, and the remaining terms act within coordinate $i$. Hence $\pi\circ\widetilde{\Phi}_{a,b}=\Phi_{a,b}\circ\pi_D$. Because $\pi_D$ is surjective, $\im\Phi_{a,b}=\pi(\im\widetilde{\Phi}_{a,b})=(\im\widetilde{\Phi}_{a,b}+K)/K$, and therefore
+\[
+\coker\Phi_{a,b}=\frac{C(J,A)}{\im\Phi_{a,b}}\cong\frac{M}{\im\widetilde{\Phi}_{a,b}+K}.
+\]
+Appending the column $q(j)e_j$ for each row $j$ produces a matrix over $\Z/q\Z$ whose column space is $\im\widetilde{\Phi}_{a,b}+K$, presenting $\coker\Phi_{a,b}$.
 
-The program computes the order of this cokernel by exact pivoting. In the remaining matrix it chooses a nonzero entry of least $p$-adic valuation, say $p^v$ times a unit. After normalizing the unit, $p^v$ divides every remaining entry. Row operations clear the pivot column, and column operations clear the pivot row without changing the lower block. The pivot contributes $p^v$ to the cokernel order. The procedure recurses on the lower block, while each zero row contributes $q$. This proves the reduction used in the code, including for kernels such as $C_4$ and $C_8$. The $2$- and $3$-primary cokernel orders multiply because the primary components and their automorphisms split.
+We compute $|\coker\Phi_{a,b}|$ by exact pivoting over $\Z/q\Z$. Row operations act by automorphisms of $M$ and column operations preserve the column space $\im\widetilde{\Phi}_{a,b}+K$. At each step, choose a nonzero entry of least $p$-adic valuation, say $p^v$ times a unit. After scaling by the inverse unit, $p^v$ divides every remaining entry. Row operations clear the pivot column and column operations clear the pivot row without altering the complementary block, splitting off a cyclic summand $(\Z/q\Z)/(p^v\Z/q\Z)$ of order $p^v$. Recursing on the complementary block diagonalizes the matrix, with each remaining zero row contributing a summand $\Z/q\Z$ of order $q$. Multiplying these orders gives $|\coker\Phi_{a,b}|$, including for mixed-modulus kernels. The $2$- and $3$-primary cokernel orders multiply because the primary components and their automorphisms split.
+
+As a worked example with differing moduli, take $A=C_4\times C_2$ ($q_1=4$, $q_2=2$, $q=4$) with marked subgroup $C_4\times\{0\}$ and quotient $J=C_3=\{0,1,2\}$. This is the kernel-quotient pair for $S^0$ in Section~5. The stabilizer $H\leq\Aut(A)$ consists of the four matrices $\bigl(\begin{smallmatrix}\alpha&\beta\\0&1\end{smallmatrix}\bigr)$ with $\alpha\in\{1,3\}$ and $\beta\in\{0,2\}$, where the divisibility condition forces $2\mid\beta$. Order the four nonidentity pairs of $C_3$ as $(1,1),(1,2),(2,1),(2,2)$, so $M=(\Z/4\Z)^8$ has rows $1$--$4$ for $C_4$ and rows $5$--$8$ for $C_2$. For $t\in T(C_3,A)$, the coboundary $\delta t$ sends $t(1)$ and $t(2)$ to the columns $(2,3,3,1)^T$ and $(1,3,3,2)^T$ in $(\Z/4\Z)^4$. Take $a=\mathrm{id}$ and $b=\bigl(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\bigr)$. In \eqref{eq:matrix}, rows $1$--$4$ read $2f_2(x,y)+\delta t_1(x,y)$ and rows $5$--$8$ read $\delta t_2(x,y)$. Appending the modulus columns contributes $4e_j\equiv 0$ on rows $1$--$4$ and $2e_j$ on rows $5$--$8$. Deleting zero columns, the augmented matrix splits into two identical $4\times 6$ diagonal blocks over $\Z/4\Z$, each formed by $(1,3,3,2)^T$, $(2,3,3,1)^T$, and $2I_4$. On one block, pivoting on the entry $1$ in row $1$ reduces the second column to $(0,1,1,1)^T$ while keeping the remaining $2$-multiples inside the span of $2e_2,2e_3,2e_4$. Pivoting on the entry $1$ in row $2$ leaves $2I_2$ on rows $3$ and $4$. The four pivots are $1,1,2,2$, giving order $4$ per block and $|\coker\Phi_{\mathrm{id},b}|=16$. For $b=\mathrm{id}$, the $2I_4$ columns from $f_2$ are absent on rows $1$--$4$, so rows $3$ and $4$ become zero rows contributing $4\cdot 4=16$ while rows $5$--$8$ still have their appended $2e_j$ columns and contribute $4$, yielding $|\coker\Phi_{\mathrm{id},\mathrm{id}}|=64$. The remaining two choices in $H$ for $a=\mathrm{id}$ give $16$ each, and all four choices for the inversion $a\in\Aut(C_3)$ give $8$ each (with $\coker\Phi_{a,b}\cong C_4\times C_2$ when $\beta=2$ by the same pivoting), so the orbit average is $(64+16+16+16+8+8+8+8)/8=18$, recovering $S^0$.
 
 \subsection{Two successive extensions}
 
-For $M_{(1)}^0$ and $P$, mark a central kernel $C_p$ with $p=2$ and $p=3$, respectively, and set $F=L/C_p$. Then $|F|=12$ or $8$. We now add marks on $F$. The aim is to count each isomorphism class of $(L,C_p)$ once after these additional marks are forgotten. On $F$ choose a flag in $V(F)$, an order-three subgroup in $W(F)$ when present, or both. The flag-only marks have signs $(-1)^{\ell(D)-1}$, the order-three mark has sign $+1$, and the joint mark has sign $(-1)^{\ell(D)}$. The total weight is
+For $M_{(1)}^0$ and $P$, mark a central kernel $C_p$ with $p=2$ and $p=3$, respectively, and set $F=L/C_p$. Then $|F|=12$ or $8$. We now add marks on $F$ so that each isomorphism class of $(L,C_p)$ is counted once after these additional marks are forgotten. On $F$ choose a nonempty strict flag in $V(F)$, the order-three subgroup $W(F)$ when nontrivial, or both. The flag-only marks have signs $(-1)^{\ell(D)-1}$, the order-three mark has sign $+1$, and the joint mark has sign $(-1)^{\ell(D)}$. In this nested count the acting automorphisms of $F$ form the subgroup $G\leq\Aut(F)$ induced by automorphisms of $L$ preserving $C_p$. Since $|F|\in\{8,12\}$, the subgroup $W(F)$ has order $1$ or $3$ and is canonical when nontrivial. Applying the toggle of Lemma~\ref{lem:flag} under $G$ to all nonempty flags in $V(F)$ pairs every flag by appending or deleting $V(F)$, leaving only the one-term flag $(V(F))$ when $V(F)\ne0$ and giving signed sum $\one_{V(F)\ne0}$. Combining all three mark types gives total weight
 \[
 \one_{V(F)\ne0}+\one_{W(F)\ne0}
 -\one_{V(F)\ne0}\one_{W(F)\ne0}=1,
 \]
-since $F$ is nontrivial and centrally nilpotent. In this nested count the acting automorphisms of $F$ may be only those induced by automorphisms of $L$ preserving the first kernel. The flag toggle remains valid for that subgroup because it commutes with every automorphism of $F$.
+since $F$ is nontrivial and centrally nilpotent.
 
-Let $B$ be the product of the marked subgroups in $F$, using only the largest subspace if there is a flag and including the order-three subgroup whenever it is marked. Then $J=F/B$ has order at most six. First write $F=J_\theta$ as an extension by $B$, then write $L=F_f$ as an extension by $C_p$. Although the multiplication on $F$ depends on $\theta$, its underlying set $J\times B$ and identity are fixed. We can therefore use a single group of permutations to act on the pairs $(\theta,f)$. With the marks in standard position, these permutations have the form
+Let $B$ be the product of the marked subgroups in $F$, using only the largest subspace if there is a flag and including the order-three subgroup whenever it is marked. Then $J=F/B$ has order at most six. First write $F=J_\theta$ as an extension by $B$, then write $L=F_f$ as an extension by $C_p$. Although the multiplication on $F$ depends on $\theta$, its underlying set $J\times B$ and identity are fixed. With the marks in standard position, consider the permutations of $(J\times B)\times C_p$ of the form
 \[
 g(x,v)=(a(x),b(v)+t(x)),\qquad
 (X,u)\longmapsto (g(X),\lambda u+s(X)),
 \]
-where $a\in\Aut(J)$, $b$ belongs to the stabilizer $H\leq\Aut(B)$ of the marks, $t\in T(J,B)$, $\lambda\in\F_p^\times$, and $s:F\to C_p$ vanishes at the identity. These are exactly the marked isomorphisms, by applying the extension criterion twice. The normalized function $\theta$ for the lower extension and the function $f$ for the upper extension transform by \eqref{eq:affine} at each stage.
+where $a\in\Aut(J)$, $b$ belongs to the stabilizer $H\leq\Aut(B)$ of the marks, $t\in T(J,B)$, $\lambda\in\F_p^\times$, and $s:J\times B\to C_p$ vanishes at the identity. These permutations form a fixed group independent of $\theta$ and $f$. Applying the extension criterion twice shows that they are precisely the marked isomorphisms and act by transport of structure on the loop multiplications parametrized by $(\theta,f)$, transforming $\theta$ and $f$ by \eqref{eq:affine} at each stage. Burnside's lemma therefore applies to this action even though $\delta s$ is computed in $J_\theta$.
 
 For fixed $a,b,t$, the lower fixed-function condition is
 \begin{equation}\label{eq:lowerfixed}
@@ -243,7 +249,7 @@ is Burnside's formula for the two marked extensions. The code uses binary row re
 
 \subsection{The order-six base for the \texorpdfstring{$C_2$}{C2} kernel}
 
-The only large branch in the two-extension calculation has $p=2$, $B=C_2$, and $|J|=6$. The identity permutation alone fixes all $2^{25}$ lower functions. We avoid processing them one at a time by expressing the upper fixed-point count in terms of homomorphisms to $C_2$. Write $h=|\Hom(J,C_2)|$. Directly testing the $2^5=32$ normalized maps gives $h\in\{1,2\}$. For each nonidentity $a\in\Aut(J)$, the same finite test shows that $a$ is an involution with fixed points $1,z$, where $z^2=1$, and that a homomorphism $J\to C_2$ vanishing at $z$ is zero.
+The only large branch in the two-extension calculation has $p=2$, $B=C_2$, and $|J|=6$. The identity permutation alone fixes all $2^{25}$ lower functions. We avoid processing them one at a time by expressing the upper fixed-point count in terms of homomorphisms to $C_2$. Write $h=|\Hom(J,C_2)|$. By the order-six classification earlier in this section, we have $h\in\{1,2\}$, every nonidentity $a\in\Aut(J)$ is an involution fixing only $1$ and the central involution $z$ with $z^2=1$, and any homomorphism $J\to C_2$ vanishing at $z$ is zero.
 
 Let $g$ be an automorphism of a loop $F$ of order twelve with $g^2=\mathrm{id}$ and let $K$ be its fixed subloop, of size $k$. The permutation $(X,Y)\mapsto(g(X),g(Y))$ on the $121$ ordered pairs of nonidentity elements has
 \begin{equation}\label{eq:cycles}
@@ -293,7 +299,7 @@ $C_3$ & \ensuremath{139} & \ensuremath{2\,318\,640\,494\,101\,035\,419\,767}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The first quotient count agrees with the order-twelve baseline of [DV09, \S9.3, Table 2]. The middle column counts the lower extensions alone, with the same signed sum over marks as in the last column.
+The first quotient count agrees with the order-twelve baseline of \cite[\S9.3, Table 2]{DV09}. The middle column counts the lower extensions alone, with the same signed sum over marks as in the last column.
 
 The one-extension calculations and the successive-extension counts give the following marked-flag counts. A string such as $12$ denotes the dimension sequence $(1,2)$.
 \begin{center}
@@ -319,45 +325,46 @@ R_1^1&=\ensuremath{39\,801},\\
 R_2^0&=\ensuremath{641\,384\,579\,065},& R_2^1&=1,\\
 R_3^0&=4,& R_3^1&=1.
 \end{align*}
-Together with $P=2,318,640,494,101,035,419,767$, formula \eqref{eq:total} yields the total in Theorem~\ref{thm:main}.
+Together with $P=2\,318\,640\,494\,101\,035\,419\,767$, formula \eqref{eq:total} yields the total in Theorem~\ref{thm:main}.
 
-It remains to distinguish the cyclic $2$-primary centers. Each of $C_2$, $C_4$ and $C_8$ has just one element of order two, so all three give $\dim V(L)=1$. Keeping the same convention for $e$, let $U^e$ count a marked central $C_4$, let $T^e$ count a marked central $C_4$ inside a marked central $C_4\times C_2$, and let $Y^e$ count a marked central $C_8$. These terms use \eqref{eq:coker} with the indicated non-elementary kernels, including a factor $C_3$ when $e=1$. Their values are
+It remains to distinguish the cyclic $2$-primary centers. Each of $C_2$, $C_4$ and $C_8$ has just one element of order two, so all three give $\dim V(L)=1$. Keeping the same convention for $e$, let $U^e$ count a marked central $C_4$, let $S^e$ count a marked central $C_4$ inside a marked central $C_4\times C_2$, and let $Y^e$ count a marked central $C_8$. These terms use \eqref{eq:coker} with the indicated non-elementary kernels, including a factor $C_3$ when $e=1$, with $S^0=18$ given by the worked example in Section~4. Their values are
 \begin{center}
 \begin{tabular}{crrr}
 \toprule
-$e$ & $U^e$ & $T^e$ & $Y^e$\\
+$e$ & $U^e$ & $S^e$ & $Y^e$\\
 \midrule
 $0$ & \ensuremath{1\,374\,392\,942\,592} & \ensuremath{18} & \ensuremath{15}\\
 $1$ & \ensuremath{2} & \ensuremath{1} & \ensuremath{1}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The $2$-primary part of the center has order at most eight. If it contains a cyclic subgroup of order four, it is $C_4$, $C_8$ or $C_4\times C_2$. In the last case the larger mark in $T^e$ is forced, so each orbit of marked $C_4$ subgroups contributes equally to $U^e$ and $T^e$. To use a standard mark in this calculation, observe that $\Aut(C_4\times C_2)$ acts transitively on cyclic order-four subgroups. For any generator $(u,v)$ of one, $u$ is odd, so $(u,v)$ and $(0,1)$ generate $C_4\times C_2$ and can serve as the images of the standard generators.
+The $2$-primary part of the center has order at most eight. If it contains a cyclic subgroup of order four, it is $C_4$, $C_8$ or $C_4\times C_2$. In the last case the larger mark in $S^e$ is forced, so each orbit of marked $C_4$ subgroups contributes equally to $U^e$ and $S^e$. To use a standard mark in this calculation, observe that $\Aut(C_4\times C_2)$ acts transitively on cyclic order-four subgroups. For any generator $(u,v)$ of one, $u$ is odd, so $(u,v)$ and $(0,1)$ generate $C_4\times C_2$ and can serve as the images of the standard generators.
 
-In each of $C_4$ and $C_8$ the subgroup of order four is unique. Thus $A^e=U^e-T^e$ counts exactly those loops whose $2$-primary center is cyclic of order at least four, subject to the condition $e$ on the $3$-part. Also, $Y^e$ counts those with $2$-primary center $C_8$.
+In each of $C_4$ and $C_8$ the subgroup of order four is unique. Thus $Q^e=U^e-S^e$ counts exactly those loops whose $2$-primary center is cyclic of order at least four, subject to the condition $e$ on the $3$-part. Also, $Y^e$ counts those with $2$-primary center $C_8$.
 
 It follows that the exact center counts are
 \begin{align*}
-\#\{Z(L)\cong C_2\}&=R_1^0-R_1^1-A^0+A^1\\
+\#\{Z(L)\cong C_2\}&=R_1^0-R_1^1-Q^0+Q^1\\
 &=\ensuremath{3\,403\,607\,706\,035\,071\,753\,554\,129\,208\,298\,847\,823\,007},\\
-\#\{Z(L)\cong C_4\}&=A^0-A^1-Y^0+Y^1
+\#\{Z(L)\cong C_4\}&=Q^0-Q^1-Y^0+Y^1
 =\ensuremath{1\,374\,392\,942\,559},\\
-\#\{Z(L)\cong C_6\}&=R_1^1-A^1=39800,\\
+\#\{Z(L)\cong C_6\}&=R_1^1-Q^1=39\,800,\\
 \#\{Z(L)\cong C_8\}&=Y^0-Y^1=14.
 \end{align*}
-The union of the three elementary-torsion strata in [IN26, Table 2] has count
+The union of the three elementary-torsion strata in \cite[Table 2]{IN26} has count
 \[
 P+(R_2^0-R_2^1)+(R_3^0-R_3^1)
-=2,318,640,494,742,419,998,834.
+=2\,318\,640\,494\,742\,419\,998\,834.
 \]
-This is the reported Table 2 sum. The $2$-primary part of the center has order dividing eight. If it is not cyclic, its subgroup of elements killed by two has order at least four, so it lies in one of the $|Z_2|=4$ or $|Z_2|=8$ strata. If the center has a nontrivial $3$-part, it lies in the $|Z_3|=3$ stratum. For loops whose center has order at least three, the only remaining full-center cases are therefore $C_4$ and $C_8$. Adding their counts gives $2,318,640,496,116,812,941,407$ loops with full center of order at least three.
+This is the reported Table 2 sum. The $2$-primary part of the center has order dividing eight. If it is not cyclic, its subgroup of elements killed by two has order at least four, so it lies in one of the $|Z_2|=4$ or $|Z_2|=8$ strata. If the center has a nontrivial $3$-part, it lies in the $|Z_3|=3$ stratum. For loops whose center has order at least three, the only remaining full-center cases are therefore $C_4$ and $C_8$. Adding their counts gives $2\,318\,640\,496\,116\,812\,941\,407$ loops with full center of order at least three.
 
-The exhaustive permutation searches for automorphisms use tables of order at most eight. On the intermediate quotients of orders twelve and eight we use the induced permutations $g$ described above. The remaining calculations use normalized functions, cycle decomposition, and exact row reduction over $\F_2$, $\F_3$, or $\Z/p^s\Z$. No floating-point calculation or random sampling is used. The code's divisibility assertions check each orbit average where it is formed, and its output gives the signed inclusion-exclusion sums.
+Automorphism searches use tables of order at most eight, and quotients of orders twelve and eight use the induced permutations $g$ above. The remaining counts reduce to normalized functions, cycle decompositions, and exact linear algebra over $\F_2$, $\F_3$, and $\Z/p^s\Z$, without floating-point approximation or sampling.
 
 \section*{Acknowledgment}
 Mira guided this work. OpenAI's GPT-6 models in Codex developed the
 mathematical arguments and the accompanying code. GPT-6 Luna drafted the paper.
 GPT-6.3 Astra reviewed and revised the exposition.
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{9}
 \small

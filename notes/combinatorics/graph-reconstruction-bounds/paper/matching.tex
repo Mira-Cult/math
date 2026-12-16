@@ -10,16 +10,16 @@ Write
 \]
 Thus $d_G(u,v)$ counts the entries on which their adjacency rows disagree
 after the two endpoint positions have been removed. This discrepancy
-does not measure the length of a shortest path. For a threshold $D$ we call $u,v$ \emph{near-twins} if
-$d_G(u,v)\le D$. Let $H_D(G)$ be the graph on $V(G)$ whose edges
+does not measure the length of a shortest path. For a threshold $\Delta$ we call $u,v$ \emph{near-twins} if
+$d_G(u,v)\le\Delta$. Let $H_\Delta(G)$ be the graph on $V(G)$ whose edges
 are the near-twin pairs. Such a pair may be adjacent or nonadjacent
 in $G$.
 
 \begin{theorem}[A linear matching of near-twins]\label{geo:matching}
 Let $G$ be a nonreconstructible graph of order $n\ge 2^{20}$ and put
-$D=\lceil320\log_2 n\rceil$. Every vertex cover of $H_D(G)$ has more
+$\Delta=\lceil320\log_2 n\rceil$. Every vertex cover of $H_\Delta(G)$ has more
 than $n/160$ vertices. In particular, every inclusion-maximal matching
-of $H_D(G)$ has more than $n/320$ edges.
+of $H_\Delta(G)$ has more than $n/320$ edges.
 \end{theorem}
 
 The pairs have disjoint endpoints, but their sets of distinguishers
@@ -29,7 +29,7 @@ to construct a reconstructible graph nearby. In Section~\ref{edit:random}
 we will use the entire matching to rule out counterexamples near a
 random graph.
 
-We argue by contraposition. Outside a small vertex cover of $H_D(G)$,
+We argue by contraposition. Outside a small vertex cover of $H_\Delta(G)$,
 each pair has many distinguishers in $G$. A small sample of vertices
 can therefore distinguish every such pair. We include the cover itself
 alongside the sample as landmarks, so that every remaining vertex is
@@ -109,7 +109,7 @@ $d\ge2$. Excluding the vertex leaves $m-1$ vertices. Including it contributes a
 factor $-a$ and removes the vertex and all $d$ neighbors. Induction
 therefore bounds the absolute value by $b^{m-1}+a b^{m-d-1}\le b^m$,
 since $b^2+a\le b^3$. This includes the empty graph as the base case.
-Consequently $|P_X(-a)|\le c_X(F)b^N$ and likewise for $G$. Since
+Each $C_j$ has at most $N$ vertices and $b>1$, so $|I(C_j;-a)|\le b^N$. Consequently $|P_X(-a)|\le c_X(F)b^N$ and likewise for $G$. Since
 $c_X(F)=c_G(F)$, the displayed polynomial difference would force
 \[
  \frac{c_G(F)}{|\operatorname{Aut}(G)|}
@@ -173,8 +173,8 @@ class have equal incidences to every vertex of $B$, including those
 outside $T$. These extensions are distinct. The kernel therefore has
 order at most $|\operatorname{Aut}(G)|$.
 
-A nonidentity element of the image moves some actual $b\in B_T$ to
-$b'\ne b$. Any distinguisher in $B_T$ must move. If a vertex of a class
+A nonidentity element of the image comes from some $g\in A$ moving some actual $b\in B_T$ to
+$b'=g(b)\ne b$. Any distinguisher $w\in B_T$ of $b$ and $b'$ must move, because fixing $w$ would force equal adjacencies to $b$ and $g(b)=b'$. If a vertex of a class
 $C$ distinguishes $b,b'$, then all vertices of $C$ do, and $gC\ne C$:
 otherwise invariance of the incidences to the class would give the same
 bit at $b$ and $b'$. All $|C|$ formal positions of such a class move.
@@ -186,9 +186,9 @@ the order bound), then multiply by the kernel and index estimates.
 \subsection{Sampling the landmarks and closing the count}
 
 \begin{proof}[Proof of Theorem~\ref{geo:matching}]
-Suppose $U$ covers $H_D(G)$ and $u=|U|\le n/160$. Put
+Suppose $U$ covers $H_\Delta(G)$ and $u=|U|\le n/160$. Put
 $\ell=\log_2 n$. Distinct vertices of $B=V(G)\setminus U$ have more
-than $D$ distinguishers in $G$, which may include vertices of $U$.
+than $\Delta$ distinguishers in $G$, which may include vertices of $U$.
 Sample a set $Z$ by including \emph{every} vertex independently with
 probability $1/80$. For each fixed pair in $B$, its number $X$ of sampled
 distinguishers is binomial with mean $\mu\ge4\ell$. Markov's inequality,
@@ -208,8 +208,9 @@ Use $W_0$ as above and take $T=U\cup W_0\cup Z$. Then
 $t=|T|\le2u+13n/1000\le0.0255n<0.026n$. Every two exterior vertices
 are distinguished by $T$, as are all distinct vertices of $B_T$ by at
 least $\ell$ vertices of $T$. Thus the exterior words relative to $T$
-are distinct and Lemma~\ref{geo:virtual} applies, since $\ell\ge\log_2 t$.
-The automorphism bound is immediate also for $t=0,1$.
+are distinct. Since $|B|\ge n-n/160\ge2$, any pair in $B$ has at least
+$\ell\ge20$ distinguishers in $Z$, so $t\ge|Z|\ge2$ and
+Lemma~\ref{geo:virtual} applies because $\ell=\log_2 n\ge\log_2 t$.
 
 Temporarily order $T$ and put $F=G[T]$ with these names. Each choice of
 its image set supports either no induced injection or precisely

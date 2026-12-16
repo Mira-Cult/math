@@ -40,7 +40,7 @@
 \begin{abstract}
 We prove that at every level $k\geq1$ the graph class $\mathcal{P}_k$ of the quantum Navascu\'es--Pironio--Ac\'in (NPA) hierarchy consists exactly of the boundary-planar graphs in the classical Lasserre class $\mathcal{L}_k$. The $k$ input and $k$ output labels may repeat and must appear in the prescribed cyclic order. This answers a question of Kar, Roberson, Seppelt, and Zeman under the full cyclic rotation in their Definition 4.1 and Figure 3. The variant allowing only the transposition mentioned in their Section 2 remains outside our result.
 
-For $k\geq2$ we extract a tree from a classical construction. At most $2k$ vertices are shared across each cut, and at most $3k$ positions are needed to connect the three arms at each branch. We preserve both bounds while changing the tree so that simple closed curves separate its parts in the plane. The order along these curves tells us how to glue the parts by the allowed planar operations, even when more than $k$ vertices must pass between two arms. We also give a direct proof of the known equality at level one.
+For $k\geq2$ we extract a tree from a classical construction. At most $2k$ vertices are shared across each cut, and at most $3k$ positions are needed to connect the three arms at each branch. We preserve both bounds while changing the tree so that simple closed curves separate its parts in the plane. The order along these curves tells us how to glue the parts by the allowed planar operations, even when more than $k$ vertices must pass between two arms. We also give a direct proof of equality at level one.
 \end{abstract}
 
 \section{Introduction}
@@ -59,7 +59,7 @@ For $k\geq2$, we encode the classical construction by a trivalent tree. Each cut
 
 Each cut of the new tree gives a simple closed curve ordering the shared vertices. At a branch we need three lists of length at most $k$, one for each pair of arms. If one list is too long, we use space on both other lists to carry the excess. The key is to do this in the order dictated by the curves, using only the operations defining $\Pk$.
 
-Before treating non-atomic terms, we give a direct construction for atomic boundary-planar graphs. This also records the elementary operations available inside $\mathcal{P}_k$. For $k=1$ a short generator argument suffices. The main tree-and-gluing argument is for $k\geq2$, where the inequalities $2k+2\leq3k$ and the planar medial theorem have the required range.
+Section~\ref{sec:atomic} records the elementary planar operations used later and gives a direct standalone construction for boundary-planar fully labelled atoms. For $k=1$ a short generator argument suffices. The main tree-and-gluing argument is for $k\geq2$, where the inequality $2k+2\leq3k$ holds and the planar medial theorem has the required range.
 
 \section{Bilabelled graphs and the two classes}
 \label{sec:definitions}
@@ -141,11 +141,11 @@ If $k\geq2$ and $G\in\Lk$, then its edge tokens together with $R$ have an admiss
 \end{proposition}
 
 \begin{proof}
-Take an $\Lk$ expression and attach $R$ above its root. Represent a series composition by a trinode with one parent arm and two child arms. Label permutations create no branching. A parallel atomic factor decorates its parent edge. Every final edge came from an edge in a fully labelled atom. Assign each final edge one such source edge, discarding source edges that coalesced with another edge.
+Take an $\Lk$ expression and attach $R$ above its root. Represent a series composition by a trinode with one parent arm and two child arms, and each base atom by a leaf. Label permutations create no branching. A parallel atomic factor decorates its parent edge. Every final edge came from an edge in a fully labelled atom. Assign each final edge one such source edge, discarding source edges that coalesced with another edge.
 
 At a cut through a term port, every final vertex occurring on both sides must be represented in one of the $2k$ label positions at that port. Thus the cut width is at most $2k$. At a series trinode the inputs of the first child, the outputs of the second child, and the positions identified by the composition give three lists of $k$ positions, one for each pair of arms. A vertex in two arms requires at least one interface position. A vertex in all three arms requires at least two distinct interface positions, since one position links only two arms. Counting these interface positions gives $g\leq3k$.
 
-Now replace the assigned source edges in each atomic factor by individual leaves along its decorated tree edge. At an inserted spine cut, a shared final vertex either crosses the original term port or is incident to one of the inserted atom edges. In both cases it is the image of a label at the same port: all endpoints of a parallel atomic factor belong to those port labels. Thus even when both shores contain other factors the width is at most $2k$. A cut isolating one edge has width at most two. At a new trinode with singleton edge arm $F$ and other arms $A,B$,
+Now replace the assigned source edges in each base atom and each parallel atomic factor by individual leaves along the corresponding port edge. At any inserted spine cut, a shared final vertex either crosses the original term port or is incident to an inserted edge at that port. Because every base atom and parallel atomic factor is fully labelled, every such vertex is the image of one of the $2k$ labels at that port. Thus even when both shores contain other factors the width is at most $2k$. A cut isolating one edge has width at most two. At a new trinode with singleton edge arm $F$ and other arms $A,B$,
 \[
   g(A,B,F)=|V(A)\cap V(B)|+|V(F)\cap(V(A)\cup V(B))|
   \leq2k+2\leq3k.
@@ -172,9 +172,9 @@ Otherwise, place every two-arm vertex on its own list and set $r_{ij}=k-n_{ij}$.
 \section{Planar bond trees}
 \label{sec:bond-tree}
 
-We now work with a plane hypergraph, specified by an embedding of its bipartite incidence graph on the sphere. Its tokens are its hyperedges, viewed as distinct objects even if their incident vertex sets agree. At each hypergraph vertex $v$, the embedding gives a cyclic order of its incident tokens. The medial multigraph $M$ has the tokens as vertices. Around each $v$, join the incident tokens in cyclic order by a cycle $C_v$, using a digon when the degree is two. These cycles are edge-disjoint. Draw them alongside the incidences so that each $C_v$ bounds a face of $M$ containing $v$ and its incidence star.
+We now work with a plane hypergraph, specified by an embedding of its bipartite incidence graph on the sphere. Its tokens are its hyperedges, viewed as distinct objects even if their incident vertex sets agree. At each hypergraph vertex $v$, the embedding gives a cyclic order of its incident tokens. The medial multigraph $M$ has the tokens as vertices. Around each vertex $v$ of degree at least two, join its incident tokens in cyclic order by a cycle $C_v$, using a digon when the degree is two. These cycles are edge-disjoint. Draw them alongside the incidences so that each $C_v$ bounds a face of $M$ containing $v$ and its incidence star.
 
-For a token set $D$, define $V(D)$ as before, and use the same cut width and trinode value. A tree is a \emph{bond tree} if, at every tree edge, each shore induces a connected subgraph of $M$.
+For a token set $D$, define $V(D)$ as before, and use the same cut width and trinode value. The \emph{branch-width} of a hypergraph is the minimum, over all trivalent trees with the tokens as leaves, of the maximum cut width $|V(D)\cap V(E)|$. For a multigraph $M$, a \emph{carving} is a trivalent tree with leaf set $V(M)$, its width is the maximum number of edges of $M$ crossing a tree cut, and its \emph{carving-width} is the minimum width over all carvings. A \emph{bond carving} is a carving in which every shore induces a connected subgraph of $M$. Equivalently, a tree on the tokens is a \emph{bond tree} if it is a bond carving of $M$.
 
 \begin{lemma}[Small planar hypergraphs]
 For $k\geq2$, every connected plane hypergraph on at most $2k$ vertices has a tree with edge widths at most $2k$ and trinode values at most $3k$.
@@ -185,7 +185,7 @@ Delete degree-one hypergraph vertices, which affect none of the quantities. One-
 
 If $M$ is 2-connected, a bond carving exists by Seymour--Thomas Theorem 5.1 with a threshold larger than the number of medial edges. Its trinode arms are connected in $M$. If $t$ hypergraph vertices occur in all three arms, the simultaneous planar drawing of the incidence graph and the medial graph gives a minor model of $K_{3,t}$. The three connected medial arms are contracted to one side, while the $t$ common hypergraph vertices remain distinct on the other side. Planarity gives $t\leq2$.
 
-Otherwise, choose an articulation token $h$ of the connected medial graph and let $D_1,\ldots,D_r$ be the components of $M-h$. Each cycle $C_v-h$ is connected, so all incidences of $v$ outside $h$ lie in a single $D_i$. Restrict to $D_i\cup\{h\}$, keeping the vertices incident with $D_i$, and apply induction on the number of tokens. Take a trivalent connector tree with leaves $h$ and $r$ auxiliary leaves. Remove the copy of $h$ from each smaller tree and attach the remaining subtree for $D_i$ in place of auxiliary leaf $i$. At a connector trinode no vertex occurs in all three arms. At a retained trinode inside one $D_i$, every outside occurrence of one of its vertices was represented by $h$ already, so its overlap value does not increase. This proves the lemma.
+Otherwise, choose an articulation token $h$ of the connected medial graph and let $D_1,\ldots,D_r$ be the components of $M-h$. Each cycle $C_v-h$ is connected, so all incidences of $v$ outside $h$ lie in a single $D_i$. Restrict to $D_i\cup\{h\}$, keeping the vertices incident with $D_i$, and apply induction on the number of tokens. Take a trivalent connector tree with leaves $h$ and $r$ auxiliary leaves. Remove the copy of $h$ from each smaller tree and attach the remaining subtree for $D_i$ in place of auxiliary leaf $i$. At a connector trinode no vertex occurs in all three arms. At a retained trinode inside one $D_i$, every outside occurrence of one of its vertices was represented by $h$ already, so its trinode value does not increase. This proves the lemma.
 \end{proof}
 
 \begin{theorem}[Planar bond conversion]
@@ -193,7 +193,7 @@ Let $k\geq2$. If a connected plane hypergraph has at least three tokens, every v
 \end{theorem}
 
 \begin{proof}
-An admissible tree has branch-width at most $2k$. By Seymour--Thomas Theorem 7.2, the carving-width of $M$ is at most $4k$. Their Theorem 5.1, applied to the 2-connected medial graph with unit edge weights and threshold $4k+1$, gives a bond carving with at most $4k$ medial edges in every cut. Every hypergraph vertex shared across a token cut contributes at least two edges of its medial cycle to that cut. The resulting bond tree therefore has widths at most $2k$. It remains to prove the trinode bound. We shall use minimality to restrict which bonds can occur. These restrictions will let us find a branch of the original tree at which to count incidences.
+An admissible tree shows that the hypergraph has branch-width at most $2k$. By Seymour--Thomas Theorem 7.2, the carving-width of $M$ is at most $4k$. Their Theorem 5.1, applied to the 2-connected medial graph with unit edge weights and threshold $4k+1$, gives a bond carving with at most $4k$ medial edges in every cut. Every hypergraph vertex shared across a token cut contributes at least two edges of its medial cycle to that cut. The resulting bond tree therefore has widths at most $2k$. It remains to prove the trinode bound. We shall use minimality to restrict which bonds can occur. These restrictions will let us find a branch of the original tree at which to count incidences.
 
 Suppose to the contrary that there is a counterexample with the fewest tokens. On three tokens every tree cut isolates one token and is a bond, so there are at least four. Let $m$ be the number of hypergraph vertices. We have $m>2k$, since otherwise the preceding bond tree has at most two triple-arm vertices at any trinode by the planar $K_{3,t}$ argument in the small-hypergraph lemma, and is admissible. Fix an admissible tree $T$ for this counterexample.
 
@@ -318,7 +318,7 @@ Consider a component $U$ with no labels and at least one edge. Choose one vertex
 \]
 The old profiles do not increase because $x\in V(e)$. Embed $U$ with $x$ on the outer face and duplicate all its edge tokens. As before, the widths remain at most $2k$, the new singleton cuts have width at most two, and the new duplication trinode has value at most four. The medial is 2-connected, so the bond and gluing theorems yield a $\Pk$ term for $U$ exposing $x$ at one position and blanks at all others. Identify the blanks with $x$ by consecutive perimeter equalities. If $U$ is a single isolated vertex, the perimeter minor identifying all positions already supplies its term.
 
-Let $J_k$ be the edgeless perimeter atom with all $2k$ positions distinct. For any such term for $U$, the sandwich $J_k\cdot U\cdot J_k$ leaves the original vertices of $U$ unlabelled and has $2k$ external blanks. Turn the blanks into $k$ nested pairs of isolated wire vertices in the matching identity order. The result is the identity matching together with the unlabelled component $U$. Series-compose it with the term for $G_{\mathrm{lab}}$ to adjoin $U$ without changing any of the latter's labels. Repeating for each unlabelled component constructs $G$ in $\Pk$.
+Let $J_k$ be the edgeless perimeter atom with all $2k$ positions distinct. Writing $T_U\in\Pk$ for this term representing $U$, the sandwich $J_k\cdot T_U\cdot J_k$ leaves the original vertices of $U$ unlabelled and has $2k$ external blanks. Turn the blanks into $k$ nested pairs of isolated wire vertices in the matching identity order. The result is the identity matching together with the unlabelled component $U$. Series-compose it with the term for $G_{\mathrm{lab}}$ to adjoin $U$ without changing any of the latter's labels. Repeating for each unlabelled component constructs $G$ in $\Pk$.
 
 \begin{theorem}
 For every $k\geq2$, under the full cyclic boundary action,
@@ -334,7 +334,7 @@ The connected construction followed by the component constructions above proves 
 \section{The one-level case}
 \label{sec:k1}
 
-For $k=1$, let $J$ be the edgeless atom on two distinct labelled vertices, $A$ the edge joining them, and $I$ the edgeless one-vertex atom whose input and output coincide. We have $J,A\in\Qcal_1^P$ and $I\in\Qcal_1^S$. Let $L$ be the one-vertex atom with a loop. Then $L=I\odot A\in\Pk$. The factors $L\cdot J$ and $J\cdot L$ add loops to the input and output terminals, respectively. Hence every fully labelled one-level atom belongs to $\Pk$, including all loop patterns. If its labels are distinct, it consists of $J$, optional loops at either terminal, and an optional edge between them. If its labels coincide, it is $I$ or $L$.
+For $k=1$, let $J$ be the edgeless atom on two distinct labelled vertices, $A$ the edge joining them, and $I$ the edgeless one-vertex atom whose input and output coincide. We have $J,A\in\Qcal_1^P$ and $I\in\Qcal_1^S$. Let $L$ be the one-vertex atom with a loop. Then $L=I\odot A\in\Pk$. For any $(1,1)$-bilabelled graph $F$, left series composition $L\cdot F$ adds a loop to the input terminal of $F$, and right series composition $F\cdot L$ adds a loop to the output terminal. Applying these operations to $J$ produces the looped versions $L\cdot J$, $J\cdot L$, and $L\cdot J\cdot L$ of the edgeless atom, and parallel composition with $A$ adds the edge between the two terminals when present. Hence every fully labelled one-level atom belongs to $\Pk$, including all loop patterns. If its labels are distinct, it consists of $J$, optional loops at either terminal, and an optional edge between them. If its labels coincide, it is $I$ or $L$.
 
 Roberson--Seppelt Definition 3.5 describes $\Acal_1$ as the class of all fully labelled atoms, while Figure 4 displays the loopless atoms $J,A,I$. Section 2.2 permits loops. The argument below treats every fully labelled one-level loop pattern, so it applies to either reading of the displayed examples.
 
@@ -351,7 +351,7 @@ when the cyclic action is full rotation of the boundary word $u_1,\ldots,u_k,v_k
 \end{theorem}
 
 \begin{proof}
-For $k\geq2$, combine the reverse inclusion proved in Section~\ref{sec:reverse} with the inclusion of Kar et al. stated in Section~\ref{sec:definitions}. Section~\ref{sec:k1} proves equality when $k=1$.
+For $k\geq2$, combine the reverse inclusion proved in Section~\ref{sec:reverse} with the inclusion of Kar et al. stated in Section~\ref{sec:definitions}. For $k=1$, Section~\ref{sec:k1} proves $\mathcal{L}_1\subseteq\mathcal{P}_1$, which together with the forward inclusion in Section~\ref{sec:definitions} gives $\mathcal{P}_1=\mathcal{L}_1\cap\Planar=\mathcal{L}_1$.
 \end{proof}
 
 For one pair of labels, the boundary condition can be stated in two-terminal form. The labelled vertices lie on a common face, or equivalently an edge joining them can be added while preserving planarity. If the two labels coincide, the condition reduces to ordinary planarity of the underlying graph. These are the $k=1$ cases of Man\v{c}inska--Roberson \cite[Lemma 5.5 and Remark 5.6]{MR}.
@@ -360,34 +360,32 @@ For one pair of labels, the boundary condition can be stated in two-terminal for
 Mira guided this work. OpenAI's GPT-6 models in Codex developed the
 mathematical arguments. GPT-6 Luna drafted the paper.
 GPT-6.3 Astra reviewed and revised the exposition.
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{9}
 
 \bibitem{KRSZ}
 P. N. Kar, D. E. Roberson, T. Seppelt, and P. Zeman,
 \emph{NPA hierarchy for quantum isomorphism and homomorphism indistinguishability},
-\emph{Quantum} 10, 1989 (2026), \url{https://doi.org/10.22331/q-2026-01-28-1989}. Locators refer to arXiv:2407.10635v3, 26 January 2026.
-Theorem 1.1, Definitions 2.1, 3.1, 4.1, and 4.6, Lemmas 4.7--4.8, Section 4.2, Problem 6.1.
+\emph{Quantum} 10, 1989 (2026), \url{https://doi.org/10.22331/q-2026-01-28-1989}. Locators refer to arXiv:2407.10635v3, 26 January 2026,
 \url{https://arxiv.org/abs/2407.10635v3}.
 
 \bibitem{RS}
 D. E. Roberson and T. Seppelt,
 \emph{Lasserre hierarchy for graph isomorphism and homomorphism indistinguishability},
-TheoretiCS \textbf{3} (2024), article 20, 1--42.
-DOI: \url{https://doi.org/10.46298/theoretics.24.20}.
-Section 2.2, Definitions 3.5, 4.1, and 4.10, Lemma 4.16.
+TheoretiCS \textbf{3} (2024), article 20, 1--42,
+\url{https://doi.org/10.46298/theoretics.24.20}.
 
 \bibitem{ST}
 P. D. Seymour and R. Thomas,
 \emph{Call routing and the ratcatcher},
-Combinatorica \textbf{14} (1994), no. 2, 217--241.
-Theorems 5.1 and 7.2. \url{https://web.math.princeton.edu/~pds/papers/ratcatcher/paper.pdf}.
+Combinatorica \textbf{14} (1994), no. 2, 217--241,
+\url{https://web.math.princeton.edu/~pds/papers/ratcatcher/paper.pdf}.
 
 \bibitem{MR}
 L. Man\v{c}inska and D. E. Roberson,
 \emph{Quantum isomorphism is equivalent to equality of homomorphism counts from planar graphs},
-FOCS 2020, pp.~661--672, \url{https://doi.org/10.1109/FOCS46700.2020.00067}. Locators refer to arXiv:1910.06958v2, 19 October 2019.
-Definitions 5.1 and 5.4, Remark 5.2, Lemma 5.5, Remark 5.6, Lemma 5.12.
+FOCS 2020, pp.~661--672, \url{https://doi.org/10.1109/FOCS46700.2020.00067}. Locators refer to arXiv:1910.06958v2, 19 October 2019,
 \url{https://arxiv.org/abs/1910.06958v2}.
 
 \end{thebibliography}

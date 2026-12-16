@@ -104,9 +104,10 @@ open whether $K_{5,5}\setminus C_{10}$ satisfies the inequality.
 \foreach \j/\x/\y in {0/1.89/1.95,1/3.22/0.57,2/0.54/1.41,3/3.34/2.64,4/6.65/1.60,5/5.37/1.63}
   {\node at (\x,\y) {$F_{\j}$};}
 \end{tikzpicture}
-\caption{The point graph of \eqref{eq:faces}, with outer face $F_4$.
-The vertices of $H$ are the six dots and the six faces. The heavy
-path consists of the edges shared by two triangles.}
+\caption{The point graph of \eqref{eq:faces}, with bounded quadrilateral
+$F_1$ shaded and outer quadrilateral $F_4$. The vertices of $H$ are the
+six dots and the six faces. The heavy path consists of the edges shared
+by two triangles.}
 \label{fig:pattern}
 \end{figure}
 
@@ -138,15 +139,14 @@ the average of the product less than one. We adapt the two sign
 distributions, the weighting of types and the symmetric product of
 kernels. In our graph color refinement leaves two vertices in every
 cell. We use the orbit argument developed for a seven-point,
-ten-triangle pattern by artuskg \cite[\S\S4--7]{orbit}. That note
-separates the finite transfer from its analytic hypothesis
-\cite[\S2]{orbit}. The
-\href{https://github.com/acprk/openai-math-remarks/blob/5d85bdd9e13f4ba837e72f295f78a9300c9e835b/remarks/R6-sidorenko-17-30/README.md}{conditional construction of acprk}
-uses seven points and ten faces, giving 17 vertices and 30 edges.
-Its finite checks leave an analytic transfer hypothesis. We instead
-establish the required estimates directly for six points and six faces.
-Here precisely two type assignments contribute to
-the leading correction, both with negative sign.
+ten-triangle pattern by artuskg \cite[\S\S4--7]{orbit}, which separates
+the finite combinatorial transfer from an analytic hypothesis
+\cite[\S2]{orbit}. The conditional construction of acprk \cite{acprk}
+uses seven points and ten faces, giving $17$ vertices and $30$ edges,
+and likewise leaves an analytic transfer hypothesis unproved. We establish
+the required estimates directly for six points and six faces. Here
+precisely two type assignments contribute to the leading correction,
+both with negative sign.
 
 The two quadrilaterals require a separate proof of the sign correlations.
 Section~\ref{sec:affine} uses affine equations in characteristic two
@@ -258,15 +258,22 @@ At the identity assignment we have the support identity
 \begin{equation}\label{eq:support}
  \bigcap_{\kappa\in U_g} M_\kappa=U_g\qquad(g\in\Edges).
 \end{equation}
-Indeed $\gamma\in M_\kappa$ if and only if $\kappa\in M_\gamma$,
-as these conditions both say that the two incidences lie on a common
-square. For $\gamma=(v,j)$ with boundary neighbors $w,z$,
-$M_\gamma$ uses the three points $v,w,z$ on $F_j$ and the pairs
-$v,w$ and $v,z$ on the respective faces across $vw,vz$.
-These last two faces cannot support a square in $M_\gamma$ together,
-since their available point sets intersect only at $v$. Using $F_j$
-and either other face forces the square on their shared edge.
-This proves \eqref{eq:support} even when $F_j$ is a quadrilateral.
+The inclusion $U_g\subseteq\bigcap_{\kappa\in U_g}M_\kappa$ holds by
+definition of $M_\kappa$. For the reverse inclusion, $\gamma\in M_\kappa$
+if and only if $\kappa\in M_\gamma$, as both conditions say that $\gamma$
+and $\kappa$ lie on a common square. Thus $\gamma$ belongs to the
+intersection if and only if $U_g\subseteq M_\gamma$. Write $\gamma=(v,j)$,
+let $w,z$ be the two boundary neighbors of $v$ on $F_j$, and let
+$F_{j_1},F_{j_2}$ be the faces across the edges $vw,vz$. Because the ten
+face pairs in \eqref{eq:boundary} are distinct, no two faces share two
+boundary edges, so $F_{j_1}$ and $F_{j_2}$ are distinct from each other
+and from $F_j$. The set $M_\gamma=U_{vw}\cup U_{vz}$ therefore uses
+$\{v,w,z\}$ on $F_j$, $\{v,w\}$ on $F_{j_1}$ and $\{v,z\}$ on $F_{j_2}$.
+Since $U_g$ consists of two common points on two distinct faces, it cannot
+use $F_{j_1}$ and $F_{j_2}$, whose available point sets intersect only at
+$v$. Hence $U_g$ uses $F_j$ together with $F_{j_1}$ or $F_{j_2}$, forcing
+$U_g$ to be $U_{vw}$ or $U_{vz}$ and giving $\gamma\in U_g$. This proves
+\eqref{eq:support} even when $F_j$ is a quadrilateral.
 
 It follows that $\alpha_g\subseteq U_g$ in any surviving term of
 $C(\id)$. At a corner the two labels must intersect by
@@ -330,11 +337,19 @@ For image cells $x_i=r_{a(i)}$ and $y_j=s_{b(j)}$ the total cost is
 \[
  \mathcal D(m)=\sum_i d_{x_i}+\sum_j d_{y_j}+\sum_{(i,j)\in\C}L_{x_i y_j}.
 \]
-We claim that the minimum cost is $98$, attained exactly at the
-cell lists $(x,y)=(r,s)$. This still allows either image within
-each prescribed cell.
-Here is a finite calculation of the minimum and all ties.
-For each $x\in\{0,1,2\}^6$ compute
+In the weighted sum \eqref{eq:negative} below, each assignment $m$ enters
+with factor $T^{-\mathcal D(m)}$ for a large base $T$. Finding the
+minimum of $\mathcal D$ and confirming that it is attained only on the
+cell pair $(r,s)$ guarantees that every non-cell-preserving assignment
+has integer cost at least one higher and is suppressed by an extra factor
+of $T^{-1}$. That separation lets the two negative terms from $\id$ and
+$\rho$ dominate all remaining assignments.
+
+We claim that the minimum cost is $98$, attained uniquely at the cell
+lists $(x,y)=(r,s)$, which still allows either image within each
+prescribed cell. This minimum and the absence of other minimizers are
+verified by a finite exhaustive calculation in the accompanying
+verification code~\cite{MiraAffine}. For each $x\in\{0,1,2\}^6$ compute
 \[
  h_j(k)=d_k+\sum_{i\in F_j} L_{x_i k},\qquad
  b(x)=\sum_i d_{x_i}+\sum_j\min_{0\le k\le 2} h_j(k).
@@ -459,38 +474,48 @@ $\sum_{i\in S}v_i t_i^2$ by additivity of squaring. The third equation
 adds one independent linear condition if the $u_i$ vary within a block,
 precisely when $b_S>a_S$. The bound also covers $S=\emptyset$.
 
-For a fixed pair of partitions we may choose the face order that
-gives the smallest bound. We need the total exponent of $q$ in
-that bound to be strictly less than $c_0$ whenever two $v_i$ coincide,
-so that the probability of the collision offsets the extra choices
-of frequencies. Set $p(\emptyset)=0$. For nonempty sets $J$
-of remaining face indices, compute in increasing order of cardinality
+For a fixed pair of partitions, every face order gives a valid upper
+bound $2^{26}q^{p}$ on the number of solutions, where the factor $2^{26}$
+allows $2^{20}$ bit patterns and six factors of two. We may therefore
+choose the face order that minimizes the exponent $p$. Because the
+partition pair has probability at most $q^{-c_0}$, its contribution to
+the signed count in Lemma~\ref{lem:affine} has absolute value at most $2^{26}q^{-(c_0-p_*)}$,
+where $p_*$ is the minimum exponent over all face orders. Minimizing the
+exponent for each pair and checking that the minimum saving $c_0-p_*$
+over all collision pairs is at least one ensures that the collision
+probability beats the extra frequency choices by at least $1/q$. That
+bounds the total contribution of all collisions by $O(1/q)$ and reduces
+the main argument to distinct $v_i$.
+
+Set $p(\emptyset)=0$. For nonempty sets $J$ of remaining face indices,
+compute in increasing order of cardinality
 \begin{align*}
  S_j(J)&=F_j\cap\bigcup_{k\in J\setminus\{j\}} F_k,\\
  p(J)&=\min_{j\in J}\bigl\{|S_j(J)|-d(S_j(J))+p(J\setminus\{j\})\bigr\}.
 \end{align*}
 Trying each first face proves by induction that $p_*:=p(\{0,\ldots,5\})$
-is the least sum of the exponents over face orders. To enumerate
+is the least sum of the exponents over all face orders. To enumerate
 partitions, begin with the string $0$ and append every integer from
 zero through one more than the current maximum until length six.
 This names blocks by order of first occurrence, so the $203$ resulting
 strings represent the partitions once each. For every ordered pair
 $(x,y)$ of strings keep it exactly when $y_i=y_k$ implies $x_i=x_k$
-for all $i,k$. Group the retained pairs by the saving
-$c_0-p_*=12-|\{x_i\}|-|\{y_i\}|-p_*$. Using \eqref{eq:faces} gives
+for all $i,k$. Grouping the $2471$ retained pairs by the saving
+$c_0-p_*=12-|\{x_i\}|-|\{y_i\}|-p_*$ using \eqref{eq:faces}, a finite
+exhaustive computation in the accompanying verification code~\cite{MiraAffine} gives
 \[
 \begin{array}{c|rrrrrrrr}
  c_0-p_* &0&1&2&3&4&5&6&7\\\hline
  \text{pairs}&1&44&346&936&825&272&44&3
 \end{array}
 \]
-The zero occurs for six distinct $v_i$, where $c_0=0$ and processing
-the four triangles before the quadrilaterals gives $p_*=0$.
-For each other pair of partitions the solution bound
-$2^{26}q^{p_*}$ times its probability is at most $2^{26}/q$.
-The factor $2^{26}$ allows $2^{20}$ bit patterns and six factors of two.
-Summing bounds the contribution of collisions by $2470\cdot2^{26}/q$. For distinct $v_i$
-we have the pointwise bound $2^{26}$, independently of the $u_i$.
+The single zero occurs for six distinct $v_i$, where $c_0=0$ and
+processing the four triangles before the quadrilaterals gives $p_*=0$.
+For each of the $2470$ remaining pairs we have $c_0-p_*\ge1$, so the
+solution bound $2^{26}q^{p_*}$ times its probability is at most
+$2^{26}/q$. Summing bounds the contribution of collisions by
+$2470\cdot2^{26}/q$. For distinct $v_i$ we have the pointwise bound
+$2^{26}$, independently of the $u_i$.
 
 \subsection{Eliminating the two quadrilaterals}
 
@@ -535,12 +560,13 @@ then fixes the bits at $4$, and the first two equations of
 \eqref{eq:face} determine $t_4,t_5$ separately on each quadrilateral,
 since $v_4\ne v_5$. For $I=\emptyset$ this leaves only the zero solution.
 
-If $I\ne\emptyset$, choose a leaf $k$ in $I$ with neighbor $i$.
-The path alternates between $\{0,2\}$ and $\{1,3\}$. Thus the
-quadrilateral through $i$ excludes $k$. Hold the $v$'s and all the
-$u$'s except $u_k$ fixed. On that face $t_i=h_{ik}$ plus a constant,
-and the other frequency outside $\{4,5\}$ is constant because $k$
-is a leaf. The two equations determining $t_4,t_5$ make them affine
+If $I\ne\emptyset$, fix a leaf $k$ of $I$ depending only on $I$, and let
+$i$ be its neighbor in $I$. The path alternates between $\{0,2\}$ and
+$\{1,3\}$, so the quadrilateral through $i$ excludes $k$. Hold the $v$'s
+and all the $u$'s except $u_k$ fixed. On that quadrilateral $u_k$ does
+not appear in the coefficients of \eqref{eq:face}, $t_i=h_{ik}$ plus a
+constant, and the other frequency outside $\{4,5\}$ is constant because
+$k$ is a leaf. The two equations determining $t_4,t_5$ make them affine
 in $h=h_{ik}$, with respective slopes
 \[
  \frac{v_i+v_5}{v_4+v_5},\qquad \frac{v_i+v_4}{v_4+v_5}.
@@ -626,15 +652,17 @@ order is $N=D^2(2q^3)^{40}$. Set
 \end{equation}
 For a symmetric matrix write $t(J,A)$ for the expected product of
 its entries over edges of $J$ with independent uniform indices at all
-vertices. In the product from \eqref{eq:A}, one orientation uses the left
-labels at points and the right labels at faces. The other uses the
-complementary, independent labels. Moreover $H$ has a part-swapping involution taking
-points $0,\ldots,5$ to faces with respective indices
-$(2,1,4,5,3,0)$ and acting inversely on faces. Indeed for this permutation
-$\delta$, \eqref{eq:faces} gives $i\in F_j$ if and only if
-$\delta^{-1}(j)\in F_{\delta(i)}$. Consequently
+vertices. Write $(X_i,Y_i)$ for the label at point $i$ and $(X'_j,Y'_j)$
+for the label at face $F_j$. In the product from \eqref{eq:A}, one factor
+uses $X_i$ at points and $Y'_j$ at faces, and the other uses the
+independent labels $X'_j$ at faces and $Y_i$ at points. The graph $H$
+has a part-swapping involution $\delta$ taking points $0,\ldots,5$ to
+faces with respective indices $(2,1,4,5,3,0)$ and acting inversely on
+faces, since \eqref{eq:faces} gives $i\in F_j$ if and only if
+$\delta^{-1}(j)\in F_{\delta(i)}$. Reindexing the second factor by
+$\delta$ shows that both factors have expectation $\tpf(W)$, and hence
 \begin{equation}\label{eq:matrixgap}
- t(H,A)=\tpf(W)\tpf(W^\top)=\tpf(W)^2<1-2^{-12597}.
+ t(H,A)=\tpf(W)^2<1-2^{-12597}.
 \end{equation}
 Every row of $A$ has average one, since the two factors in
 \eqref{eq:A} average independently in $X',Y'$.
@@ -713,13 +741,15 @@ For a finite simple bipartite graph $J$ let $\mathcal F_J$ be the
 space of $\F_Q$-matrices indexed by its two parts, zero off the edges,
 with all row sums and column sums zero.
 \begin{lemma}\label{lem:error}
-For the rule \eqref{eq:adjacency},
+Let $Q\ge 2$ be a power of two, and let $U$ be a symmetric nonnegative matrix
+with $QU$ integral and $QU_{ab}\le Q-1$ for all matrix indices $a,b$. If
+$G$ is defined by \eqref{eq:adjacency} using any symmetric sets
+$S_{ab}=S_{ba}\subseteq\F_Q\setminus\{0\}$ of sizes $|S_{ab}|=QU_{ab}$,
+then
 \[
  |t(J,G)-t(J,U)|
    \le t(J,U)\!\!\sum_{0\ne M\in\mathcal F_J} Q^{-4\rank M}.
 \]
-This estimate holds for any symmetric $U$ with prescribed set sizes
-$|S_{ab}|=QU_{ab}$ and $0\notin S_{ab}=S_{ba}$.
 \end{lemma}
 
 \begin{proof}
@@ -755,10 +785,13 @@ at least three contribute at most $Q^9Q^{-12}$ to the sum in
 Lemma~\ref{lem:error}. Only ranks one and two need separate counts.
 
 A nonzero matrix of rank one has rectangular support, with both
-side sizes at least two by the zero sums. By \eqref{eq:faces}
-and \eqref{eq:boundary} no two vertices in the same part have three
-common neighbors, so this rectangle is a square. Its entries must
-all be equal, giving exactly $10(Q-1)$ rank-one matrices.
+side sizes at least two by the zero sums. No two points have three
+common faces by \eqref{eq:faces} and \eqref{eq:boundary}, and the
+part-swapping involution $\delta$ of Section~\ref{sec:matrix} gives the
+same property for any two faces. Thus no two vertices in the same part
+have three common neighbors, so this rectangle is a square. Its entries
+must all be equal in characteristic two, giving exactly $10(Q-1)$
+rank-one matrices.
 
 Consider the submatrices in the indicated row and column orders
 \[
@@ -783,11 +816,19 @@ Adding the error, which is less than $2^{-12598}p^{20}$, proves
 Theorem~\ref{thm:main}. \hfill$\square$
 
 \paragraph{Acknowledgment.}
-Mira guided the work. OpenAI's GPT-6 models in Codex developed the mathematical arguments
-and the accompanying code. GPT-6.3 Astra drafted this paper.
-GPT-6.3 Astra reviewed and revised the exposition.
+Mira guided the work. OpenAI's GPT-6 models developed the mathematical
+arguments and the accompanying verification code, and GPT-6.3 Astra
+drafted, reviewed, and revised this manuscript.
+
+\par\smallskip
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{9}
+\bibitem{acprk}
+acprk,
+\href{https://github.com/acprk/openai-math-remarks/blob/5d85bdd9e13f4ba837e72f295f78a9300c9e835b/remarks/R6-sidorenko-17-30/README.md}{\texttt{remarks/R6-sidorenko-17-30/README.md}},
+in \texttt{acprk/openai-math-remarks}.
+
 \bibitem{orbit}
 artuskg,
 \href{https://github.com/rohanarun/sidorenko-template-refinements/blob/cfc4ecfaffbdfb3f2bb08edcef1a6fe7cbfa40e3/t7-orbit-theorem.md}{\emph{A seven-point orbit-pinnable template: a conditional transfer theorem}},
@@ -809,5 +850,7 @@ OpenAI Math Release preprint, 23 September 2026, Theorem~1.1 and
 A.~Sidorenko,
 \href{https://doi.org/10.1007/BF02988307}{\emph{A correlation inequality for bipartite graphs}},
 Graphs and Combinatorics \textbf{9} (1993), 201--204, p.~201, Conjecture~1.
+
+\bibitem{MiraAffine} Mira, \href{https://github.com/Mira-Cult/math/blob/e2caaf6526f91908b5004162b4100c88d655324d/notes/combinatorics/sidorenko/code/verify_twelve_affine.py}{\emph{Affine penalty and collision checks for the twelve-vertex graph}}.
 \end{thebibliography}
 \end{document}
