@@ -126,6 +126,12 @@ These are narrower exact canonical groups with prescribed swap inversion, not cl
 
 The [simple-diagonal assembly, 0062](CLAIMS.md) and [twisted-wreath restrictions, 0063](CLAIMS.md) retain their conditions. The [open-problems board](OPEN_PROBLEMS.md) records the surviving directions. Associative simple loops (finite simple groups) and nonassociative simple Moufang loops (Paige loops) are classical boundaries, not new results of this project; the remaining target is proper Bol loops.
 
+## Exact affine actions on odd abelian subloops
+
+- [0148: Exact affine sandwich actions](claims/0148.md). Every odd linear subgroup of the automorphism group of a finite odd abelian group occurs, together with all translations, in a simple odd host. [Proof and precise amalgamation criteria](manuscripts/0148-odd-affine-sandwich-traces.md).
+
+This settles which actions occur and gives a simultaneous embedding criterion for the specified wreath inputs. It does not classify all finite simple odd Bol loops or all odd amalgams.
+
 ## Maintenance rule
 
 For every new family-level result, update this index, [CLAIMS.md](CLAIMS.md) and [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md) together. Record exact group/action/section hypotheses, construction versus exhaustion, true isomorphism equivalence, and whether parameter orbits are evaluated. Move a case from open to classified only when the corresponding theorem covers it; preserve superseded narrower results as special cases. A new proposal and an automated review are separate events. The index must never infer a larger solved family merely from a shared label such as “A₅,” “nilpotent,” “Bruck” or “affine.”
