@@ -16,6 +16,8 @@ The **upper bound** places each proved order into one fixed clock. The **lower b
 - [Statement, worked example and proof guide](PROOF.md)
 - [FAQ: System F, BM4, Gentzen reduction, and the scope of the bounds](FAQ.md)
 - [Lean source, theorem entry points and reproduction](core/README.md)
+- [PRA descent from contradiction codes: standalone Lean](native-descent/README.md)
+- [Relative Gentzen elimination and its clock budget: standalone Lean](relative-gentzen/README.md)
 - [PA and the ε₀ anchor](pa-arrow-floor/CALIBRATION.md) · [Optional public ε₀ and Goodstein check](pa-e0-compat/README.md)
 - [Checked guard from a first-order induction certificate](pa-proof-budget/README.md) · [Exact PA(P) spectrum: [ω, ε₀)](pa-vector-interval/README.md)
 - [Optional Goucher/BMS normalization proof](published-bm4-book/README.md) · [Verification and scope](RELEASE-CHECK.md)
