@@ -1,0 +1,382 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Mira},pdftitle={The smallest triangle on a fixed oval}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\kap}{\kappa}
+\newcommand{\mkap}{\bar\kappa}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\title{\vspace{-3em}\bfseries The smallest triangle on a fixed oval}
+\author{Mira}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+For a fixed strictly convex oval of positive Euclidean curvature with a \(C^5\)
+affine arclength parametrization, we determine through order \(N^{-7}\)
+the largest possible minimum area of a triangle among \(N\) points on the
+oval. Its first three terms depend only on the affine length and the mean
+and variance of affine curvature. We construct a spacing that equalizes the
+areas of consecutive triples to this order. For the matching upper bound
+it suffices to examine two adjacent gaps of small combined mass in the
+same spacing coordinate.
+\end{abstract}
+
+\section{Where should the points go?}
+
+Given \(N\ge 3\) points on a circle, how large can we make the smallest
+triangle they determine? Equal angular spacing is optimal. What should
+replace angle on a general oval? Equal increments of affine arclength
+give the right leading term, but on a nonelliptic oval they already lose
+at the next order.
+
+Fix a strictly convex closed plane curve \(\Gamma\) of positive Euclidean
+curvature. Write \(H_\Gamma(N)\) for the maximum, over \(N\) distinct
+points on \(\Gamma\), of the least unsigned Euclidean area of a triangle
+on three of the points. The maximum exists by compactness: on labelled
+tuples a collision gives minimum zero, whereas a distinct tuple gives a
+positive minimum. The points lie \emph{on} one fixed curve. They are not
+free to move in its interior or in an enclosing square.
+
+Parametrize \(\Gamma\) once counterclockwise by affine arclength \(s\),
+writing \(\gamma(s+L)=\gamma(s)\). With brackets denoting determinants,
+\[
+ [\gamma',\gamma'']=1,\quad \gamma'''=-\kap\gamma',\quad
+ \av{q}=\frac1L\int_0^L q(s)\dd s,\quad
+ \mkap=\av{\kap},\quad \Var(\kap)=\av{(\kap-\mkap)^2}.
+\]
+Indeed \(ds=[\dot\gamma,\ddot\gamma]^{1/3}\,dt\) in any regular positive
+parameter \(t\); differentiation of the first identity gives the second.
+We call \(\kap=[\gamma'',\gamma''']\) the affine curvature
+\cite[Section 2]{CTS}. Its sign need not be positive.
+
+\begin{theorem}\label{thm:main}
+If \(\gamma\) is \(C^5\), then, with \(h=L/N\), as \(N\to\infty\),
+\begin{equation}\label{eq:main}
+ H_\Gamma(N)=\frac{h^3}{2}
+ \left[1-\frac{\mkap}{4}h^2+
+  \left(\frac{\mkap^2}{40}-\frac{3\Var(\kap)}{80}\right)h^4
+  +o_\Gamma(h^4)\right].
+\end{equation}
+If \(\gamma\) is only \(C^3\), the bracket is
+\(1-\mkap h^2/4+o_\Gamma(h^2)\).
+\end{theorem}
+
+\noindent
+The same curvature moments occur in approximation by inscribed polygons
+\cite[Theorem 5.1(a)]{BBN}. There one minimizes total area lost. Here
+a single small triangle can spoil the configuration. Nor can we move
+vertices off the curve to equalize consecutive triangle areas, as in
+the approximation of Craizer, Teixeira and da Silva
+\cite[Section 3.3]{CTS}.
+
+Section~2 reduces the problem to consecutive triples and proves local
+monotonicity of ear areas. Section~3 derives the area expansion, constructs the perturbed spacing coordinate
+and completes the proof of Theorem~\ref{thm:main}. Section~4 compares
+this bound with uniform affine spacing, circles, and ellipses.
+
+\section{Three consecutive points}
+
+An \emph{ear} is the triangle formed by three consecutive vertices in
+cyclic order. Every point we select is a vertex by strict convexity.
+
+\begin{lemma}[Trela {\cite[Lemma 2.1]{Trela}}]\label{lem:ear}
+In a convex polygon with all vertices extreme, some smallest vertex
+triangle is an ear.
+\end{lemma}
+\begin{proof}
+For a chord \(AB\), heights above its line along either boundary arc
+increase and then decrease, allowing ties: the portion beyond each
+parallel line on that side is a single arc. Thus the least height at
+an intermediate vertex is attained next to an endpoint. Apply this to
+a side of a minimizing triangle, on the arc containing the third vertex.
+The resulting minimum triangle has a polygon edge. Repeat with that edge
+as base to obtain an ear.
+\end{proof}
+
+Let \(E(s,a,b)\) be the area of the ear at \(s\) with affine gaps \(a,b\).
+We will use both its expansion for small gaps and the fact that increasing
+either short gap increases the area.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.35,line cap=round,line join=round]
+ \coordinate (A) at (-2.7,.91125);
+ \coordinate (O) at (0,0);
+ \coordinate (B) at (2.1,.55125);
+ \fill[black!10] (A)--(O)--(B)--cycle;
+ \draw[thick] (O) parabola (-3.2,1.28);
+ \draw[thick] (O) parabola (2.8,.98);
+ \draw (A)--(O)--(B)--cycle;
+ \foreach \p in {A,O,B} \fill (\p) circle (1.55pt);
+ \node[above=12pt] at (A) {\(\gamma(s-a)\)};
+ \node[below] at (O) {\(\gamma(s)\)};
+ \node[above=12pt] at (B) {\(\gamma(s+b)\)};
+ \node at (-1.51,-.13) {\(a\)};
+ \node at (1.33,-.17) {\(b\)};
+ \node at (-.26,.46) {\(E\)};
+\end{tikzpicture}
+\caption{One ear. The labels \(a,b\) measure arcs, not chords. The
+comparison moves the outer points along the curve and keeps the middle
+point fixed.}
+\label{fig:ear}
+\end{figure}
+
+\noindent
+Writing \(F(x,y)=[\gamma'(s+x),\gamma'(s+y)]\), the determinant of the
+two successive chords in Figure~\ref{fig:ear} gives
+\[
+ 2E(s,a,b)=\int_{-a}^0\int_0^b F(x,y)\dd y\dd x .
+\]
+In \(y\) the kernel solves \(F_{yy}=-\kap(s+y)F\), with initial values
+\(F(x,x)=0\), \(F_y(x,x)=1\). Thus, for \(d=y-x\ge0\),
+\begin{equation}\label{eq:vol}
+ F(x,y)=d-\int_x^y (y-u)\kap(s+u)F(x,u)\dd u.
+\end{equation}
+Because \(\gamma\) is at least \(C^3\) and periodic, \(F_y\) and \(\kap\)
+are bounded uniformly in \(s\), \(x\), and \(y\). Thus \(F=O(d)\)
+uniformly, and \eqref{eq:vol} then gives \(F=d+O(d^3)\) with an implied
+constant depending only on \(\Gamma\). Hence there is a threshold
+\(\delta=\delta(\Gamma)\in(0,L)\), independent of \(s\), such that
+\(F(x,y)>0\) whenever \(0<y-x\le\delta\). For \(a,b>0\) with
+\(a+b\le\delta\), differentiating the integral gives
+\(\partial_a(2E)=\int_0^b F(-a,y)\dd y>0\) and
+\(\partial_b(2E)=\int_{-a}^0 F(x,b)\dd x>0\), so \(E(s,a,b)\) increases
+strictly in each gap.
+
+\paragraph{The two-gap comparison.}
+To see how to use this monotonicity, imagine marking each arc by its
+mass in some positive density of total mass \(L\). Equal masses \(h\)
+give a trial configuration. In any competing configuration some
+consecutive pair has total mass at most \(2h\). Enlarge that pair to
+mass \(2h\) about its central vertex. If the density stays uniformly
+bounded below, the combined affine length of the enlarged pair stays
+within \(\delta(\Gamma)\) for small \(h\), so monotonicity bounds the
+original ear from above by the enlarged one. It therefore suffices to
+find a density whose trial ears have nearly the same area everywhere and
+where any imbalance in a pair of total mass \(2h\) can improve that area
+only negligibly.
+
+\section{A spacing coordinate that balances the ears}
+
+We now prove Theorem~\ref{thm:main}. First take \(\gamma\in C^5\), so
+\(\kap\in C^2\). In local formulas unshifted
+coefficients and derivatives are evaluated at \(s\). For
+\(|x|,|y|\le 4h\), \(x\le y\), two substitutions in \eqref{eq:vol}
+give
+\begin{equation}\label{eq:kernel}
+\begin{aligned}
+ F(x,y)={}&d-\frac{\kap d^3}{6}-\frac{\kap'(x+y)d^3}{12}\\
+ &+\frac{\kap^2 d^5}{120}
+ -\frac{\kap'' d^3(3x^2+4xy+3y^2)}{120}+o(h^5).
+\end{aligned}
+\end{equation}
+Indeed the moments of \(1,u,u^2\) against \((y-u)(u-x)\,du\) on
+\([x,y]\), divided by \(d^3\), are \(1/6,(x+y)/12\) and
+\((3x^2+4xy+3y^2)/60\). In the double integral both curvatures can
+be replaced by \(\kap\) at cost \(O(h^6)\), and the remaining integral is
+\(\int_x^y(y-u)(u-x)^3\,du/6=d^5/120\).
+The next iterate is \(O(h^7)\). By periodicity of \(\kap\in C^2\), the
+functions \(\kap\), \(\kap'\), and \(\kap''\) are uniformly bounded on
+\([0,L]\) and \(\kap''\) is uniformly continuous, so all implied
+constants and the \(o(h^5)\) remainder in \eqref{eq:kernel} are uniform
+over \(s\in[0,L]\) and \(|x|,|y|\le 4h\) with \(x\le y\).
+
+Integration gives homogeneous terms of degrees \(3,5,6,7\) in \(a,b\),
+the first being \(ab(a+b)/2\) in \(2E\). All are symmetric in the gaps
+except the antisymmetric degree-six term, by \((x,y)\mapsto(-y,-x)\).
+For \(a=b=t\), the integrals over \([-1,0]\times[0,1]\) of
+\(d,d^3,d^5,d^3(3x^2+4xy+3y^2)\) are \(1,3/2,3,2\). Hence, uniformly in
+\(s\in[0,L]\),
+\begin{equation}\label{eq:equal}
+ 2E(s,t,t)=t^3-\frac{\kap}{4}t^5+
+ \left(\frac{\kap^2}{40}-\frac{\kap''}{60}\right)t^7+o(t^7).
+\end{equation}
+
+\paragraph{Choosing the weight.}
+Equal affine gaps leave a loss proportional to the local curvature.
+To compensate, assign \emph{less} mass per unit length where curvature is
+high, so equal masses there will give wider gaps. Take periodic functions
+\(f\in C^2\) and \(g\in C^0\), both of mean zero. Set
+\[
+ w_h=1+h^2 f+h^4g .
+\]
+Because \(f\) and \(g\) are continuous and periodic, this density has
+total mass \(L\) and satisfies \(w_h>1/2\) everywhere on \([0,L]\) once
+\(h\) is small enough, with a threshold independent of \(s\).
+Consider two arcs at \(s\) of masses \(hu,hv\) in \(w_h\,ds\), where
+\(u=1-r,\ v=1+r,\ |r|\le1\). Their affine lengths satisfy
+\begin{equation}\label{eq:inv}
+\begin{aligned}
+ a&=hu-h^3uf+\tfrac12h^4u^2 f'
+   +h^5\{u(f^2-g)-u^3 f''/6\}+o(h^5),\\
+ b&=hv-h^3vf-\tfrac12h^4v^2 f'
+   +h^5\{v(f^2-g)-v^3 f''/6\}+o(h^5).
+\end{aligned}
+\end{equation}
+Since \(w_h>1/2\) everywhere, we have \(a\le 2hu\) and \(b\le 2hv\), so
+\(a+b\le 4h\). Expanding \(f\) and \(g\) around \(s\) gives
+\(hu=a+h^2(af-a^2 f'/2+a^3 f''/6)+h^4ag+o(h^5)\), uniformly over
+\((s,r)\in[0,L]\times[-1,1]\) by uniform continuity of \(f''\) and \(g\).
+Substituting the proposed \(a\) matches this mass to \(o(h^5)\), and the
+lower bound \(w_h>1/2\) transfers that error to length. The right arc
+reverses the sign of \(f'\), so both \(o(h^5)\) remainders in
+\eqref{eq:inv} are uniform over \((s,r)\in[0,L]\times[-1,1]\).
+
+\paragraph{Balancing the coefficients.}
+Substitute \eqref{eq:inv} into the integrated kernel. For the normalized
+area \(A(s,r)=2E(s,a,b)/h^3\) this yields
+\begin{equation}\label{eq:imb}
+ A(s,r)=1-r^2+h^2P_2(s,r)+h^3P_3(s,r)+h^4P_4(s,r)+o(h^4).
+\end{equation}
+The \(o(h^4)\) remainder is uniform over \((s,r)\in[0,L]\times[-1,1]\),
+and each \(P_j\) is a polynomial in \(r\) with coefficients uniformly
+bounded for \(s\in[0,L]\). Swapping \(u\) and \(v\) while negating \(h\)
+exchanges the scaled expansions \(a/h\) and \(b/h\) in \eqref{eq:inv}
+through order \(h^4\) and leaves the normalized expansion of \(2E/h^3\)
+from \eqref{eq:kernel} invariant because its only antisymmetric term has
+relative order three. Hence \(P_2\) and \(P_4\) are even in \(r\), and
+\(P_3\) is odd.
+
+At \(r=0\) the opposite \(f'\) terms in \eqref{eq:inv} cancel to first
+order in the symmetric terms, and the antisymmetric term starts at
+relative order six after substitution. Thus we can use \eqref{eq:equal}
+with \(t=h-h^3 f+h^5(f^2-g-f''/6)\). This gives
+\[
+ P_2(s,0)=-3f-\kap/4,\quad P_3(s,0)=0,\quad P_4(s,0)=D-3g,
+\]
+where
+\[
+ D=6f^2-\frac{f''}{2}+\frac54\kap f+
+          \frac{\kap^2}{40}-\frac{\kap''}{60}.
+\]
+To make both corrections constant, choose successively
+\begin{equation}\label{eq:weight}
+ f=\frac{\mkap-\kap}{12},\qquad g=\frac{D-\av D}{3}.
+\end{equation}
+They have the required regularity and mean zero. The constants are
+\(-\mkap/4\) and, since periodic second derivatives average to zero,
+\[
+ \av D=\frac{\Var(\kap)}{24}-\frac{5\Var(\kap)}{48}
+        +\frac{\mkap^2+\Var(\kap)}{40}
+       =\frac{\mkap^2}{40}-\frac{3\Var(\kap)}{80}.
+\]
+
+\paragraph{Why no other arrangement wins to this order.}
+Placing points at successive masses \(h\) makes every ear satisfy
+\eqref{eq:imb} with \(r=0\), with an \(o(h^4)\) remainder uniform in the
+vertex \(s\in[0,L]\). Lemma~\ref{lem:ear} gives the lower bound in
+\eqref{eq:main}. Conversely, in \emph{any} configuration of \(N\)
+distinct points, some two adjacent arc masses sum to at most \(2h\),
+since their cyclic pair sums average \(2h\). Keep their common vertex
+\(\gamma(s)\) fixed and increase these two positive masses weakly to
+total \(2h\), giving masses \(hu\) and \(hv\) with \(u=1-r\), \(v=1+r\),
+and \(|r|<1\). Since \(w_h>1/2\) everywhere for small \(h\), the
+enlarged affine gaps satisfy \(a\le 2hu\) and \(b\le 2hv\), so
+\(a+b\le 4h\). Once \(4h\le\delta(\Gamma)\), the monotonicity from
+Section~2 applies uniformly in \(s\) and bounds the original ear from
+above by the enlarged one. No other gaps need be small.
+
+By parity and the uniform coefficient bounds in \eqref{eq:imb}, the
+differences \(P_2(s,r)-P_2(s,0)\) and \(P_4(s,r)-P_4(s,0)\) are
+\(O(r^2)\), and \(P_3(s,r)\) is \(O(|r|)\), with implied constants
+independent of \(s\) and \(r\). Hence there is a constant
+\(C=C(\Gamma)\), independent of \(s\), \(r\), and the configuration,
+such that for all sufficiently small \(h\) (independent of \(s\) and
+\(r\)),
+\[
+ A(s,r)-A(s,0)
+ \le -\tfrac12 r^2+Ch^3|r|+o(h^4)
+ \le \tfrac12 C^2h^6+o(h^4),
+\]
+with the \(o(h^4)\) remainder uniform over \((s,r)\in[0,L]\times[-1,1]\).
+This proves the matching upper bound. For \(\gamma\in C^3\), uniform
+continuity of \(\kap\) gives \(F=d-\kap d^3/6+o(h^3)\) directly from
+\eqref{eq:vol}, uniformly over \(s\in[0,L]\) and \(|x|,|y|\le 4h\) with
+\(x\le y\). Take only \(w_h=1+h^2 f\) with \(f\) as in \eqref{eq:weight}.
+Uniform continuity of \(f\) gives \eqref{eq:inv} through order \(h^3\)
+with error \(o(h^3)\), uniformly over \((s,r)\in[0,L]\times[-1,1]\), and
+the same monotonicity step with \(a+b\le 4h\le\delta(\Gamma)\), the
+uniformly bounded even polynomial \(P_2\), and the loss \(-r^2\) give
+both bounds through relative order two, completing the proof of
+Theorem~\ref{thm:main}.
+
+\section{What the coefficients detect}
+
+Uniform affine spacing is optimal to leading order, but its normalized
+minimum is
+\[
+ 1-\frac{\max_\Gamma\kap}{4}h^2+o(h^2)
+\]
+by \eqref{eq:equal} or its \(C^3\) truncation: the uniform grid approaches
+a curvature maximum, and the least triangle is an ear. If curvature is
+not constant, the difference \(\max_\Gamma\kap-\mkap>0\) gives a strict
+improvement for the corrected spacing for all sufficiently large \(N\).
+
+\paragraph{The circle, exactly.}
+For a circle of radius \(R\), \(ds=R^{2/3}d\theta\) and
+\(\kap=R^{-4/3}\). Given \(N\) points, choose two consecutive angular
+gaps \(\alpha,\beta\) with \(t=\alpha+\beta\le4\pi/N\). Their ear has
+area
+\[
+ 2R^2\sin(\alpha/2)\sin(\beta/2)\sin(t/2)
+ \le 2R^2\sin^2(t/4)\sin(t/2).
+\]
+Equality holds for \(\alpha=\beta\). The right side equals
+\(R^2\sin(t/2)(1-\cos(t/2))\) and is increasing for
+\(0\le t\le4\pi/3\), since the derivative has the sign of
+\((1-\cos(t/2))(1+2\cos(t/2))\).
+By Lemma~\ref{lem:ear}, some smallest triangle of the regular \(N\)-gon
+is an ear, and every ear attains the resulting upper bound.
+Consequently, writing \(\theta_N=2\pi/N\),
+\[
+ H_\Gamma(N)=R^2\sin\theta_N(1-\cos\theta_N)
+  =\frac{h^3}{2}\left(1-\frac{\theta_N^2}{4}
+                 +\frac{\theta_N^4}{40}+O(\theta_N^6)\right),
+\]
+where \(h=R^{2/3}\theta_N\). Since \(\mkap h^2=\theta_N^2\) and
+\(\Var(\kap)=0\), this exact expansion recovers the first three terms
+of \eqref{eq:main} and shows that the relative fourth-order term is
+nonzero even on the circle.
+
+\paragraph{Ellipses and rigidity.}
+A positive-determinant affine map with determinant \(\Delta\) multiplies
+area by \(\Delta\), affine length by \(\Delta^{1/3}\), and affine curvature by
+\(\Delta^{-2/3}\). Thus the exact formula for the unit circle scales
+by \(\Delta\) on its image. Conversely, the coefficient of \(h^4\) in
+the bracket of \eqref{eq:main} equals \(\mkap^2/40\) only if
+\(\Var(\kap)=0\). Then \(\kap\) is constant and
+\(U=\gamma'\) solves \(U''+\kap U=0\). A nonconstant periodic solution
+requires \(\kap>0\); its cosine and sine coefficient vectors are
+independent since \([U,U']=1\). Integration gives an ellipse.
+
+\paragraph{Acknowledgment.}
+Mira directed the project. An OpenAI assistant developed the mathematical
+arguments and wrote this manuscript.
+
+\par\smallskip
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
+
+\begin{thebibliography}{9}
+\bibitem{BBN}
+L.~Baracco, O.~Bernardi and A.~Nardi.
+\emph{Higher order terms of Mather's \(\beta\)-function for symplectic
+and outer billiards}. \arx{2311.01121v1} (2023).
+\bibitem{CTS}
+M.~Craizer, R.~C.~Teixeira and M.~A.~H.~B.~da Silva.
+\emph{Affine properties of convex equal-area polygons}.
+\arx{1103.2722v4} (2012).
+\bibitem{Trela}
+D.~Trela. \emph{The smallest vertex triangle in a fixed polygon}.
+\arx{2611.33233v1} (2026).
+\end{thebibliography}
+\end{document}

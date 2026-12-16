@@ -1,0 +1,231 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfauthor={Mira},pdftitle={Directed triangles in cyclic tripartite graphs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\N}{N}
+\newcommand{\dif}{\mathbin{\triangle}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Directed triangles in cyclic tripartite graphs\par}
+\vspace{6pt}
+{\large Mira}
+\end{center}
+
+\begin{abstract}
+In an $n$-vertex oriented graph with no directed triangle whose arcs run
+cyclically through three parts, the minimum outdegree $d$ is at most $n/6$,
+with equality precisely for the balanced complete blow-up of the directed
+six-cycle. When $d>0$ and the deficit $s=n-6d$ satisfies $s\le d/100$,
+splitting each part in two yields six blocks of sizes within $13s$ of $d$
+on which the complete directed six-cycle blow-up differs from the given graph by at most $100ns$ arcs. We prove this by comparing
+in-neighborhood profiles against two low-defect representatives. For
+iterated blow-ups of the directed four-cycle, which are directed-triangle-free
+on $n=4^k$ vertices with constant outdegree $(n-1)/3$, a recursive
+color-counting bound shows that every cyclic tripartition retains minimum
+outdegree strictly below $5n/33=n/6-n/66$.
+\end{abstract}
+
+\section{The threshold and the equality case}
+The triangle case of the Caccetta--H\"aggkvist conjecture asks whether minimum
+outdegree at least $n/3$ forces a directed triangle in an oriented graph
+\cite[Conjecture 1.1]{HKN}. What if we can already divide the vertices into
+three parts so that all arcs go forward? We call a vertex partition $(A,B,C)$
+\emph{cyclic} if the only allowed arcs run from $A$ to $B$, from $B$ to $C$,
+and from $C$ to $A$. Arcs may be absent. All graphs here are finite, simple,
+and oriented, with $n\ge1$ vertices, and a triangle means a directed
+three-cycle. Write $d$ for the minimum outdegree, and $\N^+(v)$ and $\N^-(v)$
+for the out- and in-neighborhoods of $v$.
+
+\begin{theorem}\label{thm:exact}
+If a triangle-free graph has a cyclic partition, then $d\le n/6$.
+Equality holds exactly for the complete blow-up below with all six blocks of
+size $d$: every arrow denotes all arcs between the indicated blocks.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center),>=stealth, every node/.style={draw,rounded corners=2pt,minimum width=11mm,minimum height=6mm}]
+\foreach \name/\x/\y/\lbl in {c/0/0/C_0,a/2/0/A_0,b/4/0/B_0,d/4/-1.1/C_1,e/2/-1.1/A_1,f/0/-1.1/B_1}
+   \node (\name) at (\x,\y) {$\lbl$};
+\foreach \x/\y in {c/a,a/b,b/d,d/e,e/f,f/c} \draw[->,semithick] (\x)--(\y);
+\end{tikzpicture}
+\quad
+\begin{minipage}[c]{.49\linewidth}\small
+For $d=2$ the graph has $12$ vertices and $24$ arcs.
+A walk of length three starting in $C_0$ ends in $C_1$, not in $C_0$.
+The same holds with the roles rotated.
+\end{minipage}
+\end{center}
+\begin{proof}
+Suppose $d>0$, since the case $d=0$ is strict. Because $n\ge1$ and every
+vertex has an outneighbor, all three parts are nonempty, and every $a\in A$
+has some $b\in\N^+(a)\subseteq B$. For $a\in A$ let $P(a)=\N^-(a)\subseteq C$.
+If $a\to b$, then $P(a)$ misses $\N^+(b)$, so $|P(a)|\le |C|-d$.
+Counting arcs from $C$ gives $|C|d\le |A|(|C|-d)$. Rotate the names so that
+$B$ is largest. Then
+\[
+ d\le\frac{|A||C|}{|A|+|C|}\le\frac{|A|+|C|}{4}\le\frac n6 .
+\]
+Equality forces all three parts to have size $2d$. The same counts in every
+rotation force every indegree and outdegree to be $d$. Thus $a\to b$ implies
+$P(a)=C\setminus\N^+(b)$. Distinct profiles $P(a)$ require disjoint outneighborhoods
+in $B$, so there are at most two. There cannot be just one, since every
+$c\in C$ sends to exactly half of $A$.
+
+Choose one representative per profile. Their outneighborhoods $B_0,B_1$
+partition $B$, and every vertex of profile $i$ must send exactly to $B_i$.
+The indegrees in $B_i$ give $d$ vertices in the corresponding class $A_i$.
+Every $c\in C$ belongs to exactly one profile, again by its outdegree.
+Calling these profiles $C_0,C_1$ gives the displayed cycle by complementation.
+Conversely, the blow-up is triangle-free and attains the bound.
+\end{proof}
+
+We next show that cyclic tripartite graphs with minimum outdegree close to
+$n/6$ must be close in arc edits to a complete six-cycle blow-up.
+\section{Stability on the same vertex set}
+\begin{theorem}\label{thm:stab}
+Under the hypotheses of Theorem~\ref{thm:exact}, let $d>0$ and $s=n-6d$.
+If $s\le d/100$, splitting each given part in two produces six blocks of
+sizes between $d-13s$ and $d+13s$ for which at most $100ns$ arc additions
+or deletions yield the complete six-cycle blow-up.
+\end{theorem}
+\begin{proof}
+The key is to choose representatives with small defects, not to assume
+individual degrees are close to their averages. The first two inequalities
+in the proof of Theorem~\ref{thm:exact} hold in every rotation. Thus every
+part has size at most $2d+s$, hence at least $2d-s$, and every indegree is
+at most $d+s$. Define
+\[
+ e(a)=d+s-|P(a)|,\qquad E=\sum_{a\in A} e(a)
+ \le (2d+s)(d+s)-(2d-s)d\le 5ds .
+\]
+If $a,a'$ share an outneighbor $b$, their profiles lie in the same set
+$C\setminus\N^+(b)$ of size at most $d+s$. Consequently, the symmetric difference satisfies
+\begin{equation}\label{eq:close}
+ |P(a)\dif P(a')|\le e(a)+e(a').
+\end{equation}
+
+\emph{Representatives.}
+Pick $a_0$ of least defect. If possible, pick $a_1$ of least defect among
+vertices whose outneighborhood misses that of $a_0$.
+Write $B_i=\N^+(a_i)$ and $P_i=P(a_i)$. Assign each $a$ to the first
+$B_i$ it meets by an outgoing arc. This always works because three disjoint
+outneighborhoods of size at least $d$ cannot fit in $B$. In its assigned class
+$A_i$ we have $e(a_i)\le e(a)$, so \eqref{eq:close} gives
+\[
+ \sum_i\sum_{a\in A_i}|P(a)\dif P_i|\le 2E\le 10ds .
+\]
+Every $c$ outside the union of the $P_i$ contributes at least $d$ to this sum,
+so at most $10s$ vertices of $C$ lie outside the union. Since $|C|\ge 2d-s$,
+the union has size at least $2d-11s>d+s$, forcing two representatives. Because
+$|P_0|,|P_1|\le d+s$, their overlap $P_0\cap P_1$ has size at most
+$2(d+s)-(2d-11s)=13s$, each profile $P_i$ has size at least
+$(2d-11s)-(d+s)=d-12s$ (so $e(a_i)\le 13s$), and
+$|P_0\dif P_1|\ge (2d-11s)-13s=2d-24s$.
+
+\emph{Ambiguity and sizes.}
+If $a$ sends to both $B_0$ and $B_1$, then \eqref{eq:close} gives
+$2d-24s\le |P_0\dif P_1|\le 2e(a)+e(a_0)+e(a_1)\le 2e(a)+26s$. Such vertices
+have $e(a)\ge d-25s\ge 3d/4$, so at most $5ds/(3d/4)\le 7s$ vertices of $A$
+are ambiguous. Since $B_0$ and $B_1$ are disjoint subsets of $B$ of size at
+least $d$, at most $s$ vertices of $B$ are unassigned and $|B_i|\le d+s$. A
+nonambiguous $a\in A_i$ sends at least $d-s$ arcs to $B_i$. Counting these
+arcs by indegree gives
+\[
+ |A_i|\le \frac{(d+s)^2}{d-s}+7s\le d+12s,\qquad |A_i|\ge d-13s .
+\]
+Enlarge $B_0,B_1$ arbitrarily to a partition $\widetilde{B}_0,\widetilde{B}_1$
+of $B$, with sizes in $[d,d+2s]$. Set $C_0=P_0$ and $C_1=C\setminus P_0$. Both
+sizes are within $13s$ of $d$, and
+$|C_1\dif P_1|=|P_0\cap P_1|+|C\setminus(P_0\cup P_1)|\le 13s+10s=23s$.
+
+\emph{Edits.}
+For $A_i\to\widetilde{B}_i$, each nonambiguous $a\in A_i$ misses at most $3s$
+desired arcs in $\widetilde{B}_i$ and sends at most $s$ arcs to
+$\widetilde{B}_{1-i}$, and allowing $n$ edits for each of the at most $7s$
+ambiguous vertices gives at most $4s|A|+7ns\le 11ns$ edits in total. For
+$C_i\to A_i$, matching each $P(a)$ to $P_i$ and then to $C_i$ costs at most
+$10ds+23s|A|\le 25ns$. For each $b\in B_i$, its outneighbors lie in
+$C\setminus P_i$, which has size at most $d+13s$. Filling this set and editing
+it to $C_{1-i}$ costs at most
+$13s+|(C\setminus P_i)\dif C_{1-i}|=13s+|P_i\dif C_i|\le 13s+23s=36s$.
+Allowing $n$ edits for each of the at most $s$ unassigned vertices of $B$
+gives at most $36s|B|+ns\le 37ns$ edits for $B\to C$, and the total is at most
+$73ns\le 100ns$.
+\end{proof}
+
+\section{What can a cyclic partition retain?}
+Given any oriented graph $G$, label its vertices by $\chi:V(G)\to\mathbb Z/3\mathbb Z$.
+Keep just the arcs on which the label increases by one. The largest minimum
+outdegree obtainable in this way is
+\[
+ T(G)=\max_\chi\min_{v\in V(G)}
+ \bigl|\{w\in\N^+(v):\chi(w)=\chi(v)+1\}\bigr|.
+\]
+By Theorem~\ref{thm:exact}, $T(G)>n/6$ forces a triangle. One might try to
+apply stability to general triangle-free graphs near the conjectured
+threshold by retaining $n/6-o(n)$ outneighbors at every vertex. Even
+iterated four-cycles prevent this approach. Compare the blow-up examples
+in \cite[\S1]{X}.
+
+Let $D_1$ be the directed four-cycle. To form $D_k$, replace each vertex of
+that cycle by a copy of $D_{k-1}$, keeping all internal arcs and putting all
+arcs from each copy to the next. No triangle can cross copies, since its
+projection would need a directed triangle or two opposite arcs. Induction gives
+$n_k=4^k$ vertices and constant outdegree $(n_k-1)/3$.
+
+\begin{theorem}
+For every $k\ge1$, we have $T(D_k)<5n_k/33=n_k/6-n_k/66$.
+\end{theorem}
+\begin{proof}
+Write $T_k=T(D_k)$. We have $T_1=0$ since four increments of one do not
+sum to zero modulo three. For $k\ge2$ let $m=4^{k-1}$, and let
+$u=(m-1)/3$ be the internal outdegree in each of the four copies.
+Fix a labeling of minimum retained outdegree $t$. We claim
+\begin{equation}\label{eq:rec}
+ 3t\le m+2u+T_{k-1}.
+\end{equation}
+This holds if $t\le u$, since then $3t\le 3u=m-1<m+2u+T_{k-1}$. Otherwise,
+$t>u$, so every vertex retains at least $t-u\ge 1$ outneighbors in the next
+copy. Each of the four copies has its own restricted labeling, color set, and
+color counts, and every color present in a copy must have its successor
+present in the next. Going around the four copies shows that each copy's
+nonempty color set is closed under adding four modulo three, so all three
+colors appear in every copy. For each copy and each color, a vertex of the
+predecessor color in the previous copy forces that color to occur at least
+$t-u$ times in the copy. Hence each color occurs at most $m-2(t-u)$ times in
+every copy.
+
+In any copy, the restricted labeling on that copy leaves some vertex $v$ with
+at most $T_{k-1}$ retained internal outneighbors. Since $v$ can use only one
+color in the next copy, we obtain $t\le T_{k-1}+m-2(t-u)$, proving
+\eqref{eq:rec}. Maximizing over the
+labeling and dividing by $3n_k$ gives
+\[
+ \frac{T_k}{n_k}\le\frac5{36}+\frac1{12}\frac{T_{k-1}}{n_{k-1}}-\frac1{18m}.
+\]
+Since $5/33=5/36+(5/33)/12$, induction proves the strict bound.
+\end{proof}
+
+This is an obstruction to a single partition, not to a recursive argument
+The unrestricted triangle conjecture is not settled here.
+
+\noindent{\small\textit{AI acknowledgment.} An OpenAI assistant contributed to
+the mathematical arguments, checks, and writing.}
+
+\par\smallskip
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
+
+\begin{thebibliography}{9}\small
+\bibitem{HKN} J. Hladk\'y, D. Kr\'al' and S. Norin.
+\href{https://arxiv.org/abs/0908.2791v4}{Counting flags in triangle-free digraphs}.
+\emph{Combinatorica} \textbf{37} (2017), 49--76.
+\bibitem{X} C. Xiang.
+\href{https://hexagonmath.org/2612.00396v1}{Improved out-degree density thresholds
+for the Caccetta--H\"aggkvist conjecture via exact-rational order-6 flag algebra
+certificates}. HexagonMath 2612.00396v1 (2026).
+\end{thebibliography}
+\end{document}
