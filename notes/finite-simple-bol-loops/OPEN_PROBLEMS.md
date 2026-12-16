@@ -277,3 +277,7 @@ Section 10 leaves three distinct targets.
 
 These targets do not change the unrestricted classification problem or turn
 generic constant-degree quantum expanders into an open problem.
+
+### Odd affine sandwich actions
+
+[Claim 0148](claims/0148.md) settles the realizable sandwich actions on a fixed finite odd abelian subloop and the weak-amalgamation criterion for the stated wreath inputs. General strong amalgamation and amalgamation with all three objects simple are not settled by this claim.

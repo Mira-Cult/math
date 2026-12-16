@@ -13,6 +13,8 @@
 
 ## Odd amalgamation
 
+- [0148: Exact affine sandwich actions](claims/0148.md). Every odd linear subgroup of the automorphism group of a finite odd abelian group occurs, together with all translations, in a simple odd host. [Proof and precise amalgamation criteria](manuscripts/0148-odd-affine-sandwich-traces.md).
+
 - [0139: Two order-81 groups that cannot be glued over nine points](claims/0139.md). [Self-contained proof and exact scope](manuscripts/0139-odd-bol-amalgamation-obstruction.md). Individual embedding into simple odd loops is compatible with failure of a common odd host for the specified identification.
 - [0140: Strong wreath amalgams and sharp compatible group minima](claims/0140.md). [Alternating realization](manuscripts/0140-odd-even-wreath-amalgams.md) · [Sharp minimum](manuscripts/0140-compatible-wreath-amalgam-minimum.md).
 
@@ -244,7 +246,7 @@ Numbered expositions are linked where available. Other links identify supporting
 
 This catalogue covers all seventeen original claim records and every manuscript currently released in this public workspace. It does not claim that unpublished source work has been exhaustively audited. A compound manuscript can contain lemmas, examples and conjectures beyond its headline family: its hypotheses and section labels control their status. A material new theorem should get a new ID rather than being hidden under0010; an alternative proof of the same result retains its ID. Corrections retain IDs and state which conclusion changed.
 
-The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). The next unallocated public claim number is 0148.
+The crosswalk is available in [claim-manuscript-map.json](claim-manuscript-map.json). The next unallocated public claim number is 0149.
 
 
 ## Manuscript-local QR labels, no permanent numeric allocation
