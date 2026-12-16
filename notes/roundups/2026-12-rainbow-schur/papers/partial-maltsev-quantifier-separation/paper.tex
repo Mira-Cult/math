@@ -16,15 +16,18 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For every \(r\ge3\) there is an explicit decidable class of finite
-structures in a fixed vocabulary of arity \(r\) that an ordinary
-arity-\(r\) generalized quantifier defines, but that no infinitary
-formula with finitely many variables and partial Maltsev-closed
-quantifiers of arity at most \(r\) defines. The witnesses are pairs of
-structures carrying opposite parities on a graph built from squares.
-A single local defect can be moved away from any fixed set of pebbles;
-when a quantifier binds an entire defect star, three corrected tuples
-recover the literal tuple by the partial Maltsev operation.
+For every \(r\ge 3\), an explicit decidable class \(K_r\) of finite
+nonempty structures over two binary and two \(r\)-ary relations is
+definable by one ordinary arity-\(r\) quantifier with \(r\) variables,
+and is undefinable in infinitary logic with finitely many variables and
+arity-at-most-\(r\) quantifiers closed under the partial Maltsev
+operation \(m(a,a,b)=m(b,a,a)=b\). Pairs of structures carrying
+opposite parities on an \(r\)-regular graph of torus-linked squares
+separate \(K_r\) from its complement. A single local parity error can
+be moved away from any fixed finite set of assigned elements, and when
+a quantifier binds all \(r\) edges at the error, three modified tuples
+recover the literal image under \(m\). The binary case and the specific
+quantifier of Dawar, Hella, and Pago remain open.
 \end{abstract}
 
 \section{The question}
@@ -34,36 +37,40 @@ names? For quantifiers closed under the canonical partial Maltsev
 operation, Dawar, Hella and Pago \cite[Theorem~37 and \S6]{DHP}
 showed a separation when both bounds are \(r\), and asked about the
 case with no matching \(r\)-variable restriction. We prove an
-existence result for each \(r\); we do not decide whether the
-particular quantifier used in their Theorem~37 remains a witness.
-As in their infinitary formulation, each sentence still has a finite
-set of variable names, with no common bound on the language.
+existence result for each \(r\), using a variant of the three-corner
+construction from Appendix~C of the preprint version of \cite{DHP}.
+We do not decide whether the particular quantifier used in their
+Theorem~37 remains a witness. As in their infinitary formulation,
+each sentence still has a finite set of variable names, with no common
+bound on the language.
 
 For a universe \(U\), the partial operation \(m\) is given by
 \(m(a,a,b)=m(b,a,a)=b\), and is undefined on the other triples.
 Apply it coordinatewise to three tuples, requiring every coordinate
 to be defined. Write \(m(R)\) for the outputs on triples in \(R\).
 A generalized quantifier is specified by an isomorphism-closed class
-\(C\) of finite structures in a fixed relation vocabulary. To
-evaluate an application, interpret each relation by a subformula
-with its own bound tuple, on the whole ambient universe. The
-quantifier holds if the resulting structure belongs to \(C\). Its
-arity is the maximum arity of those relation symbols, not the
-number of variable names in the formula. Write
-\(\Lvar(\mathcal Q)\) for the infinitary logic with quantifiers
-from \(\mathcal Q\) using at most \(k\) variable names.
-For structures \(D,D'\)
-on the same universe, use \(D'\subseteq D\) for inclusion in all
-corresponding relations. The quantifier is \emph{Maltsev-closed}
-if \(D\in C\) and \(D'\subseteq D\cup m(D)\) imply \(D'\in C\),
-with the operations taken relation by relation
+\(C\) of finite structures in a fixed relational vocabulary. To
+evaluate an application, interpret each relation symbol of arity
+\(t\) by a subformula with its own tuple of \(t\) distinct bound
+variables, ranging over the whole ambient universe and rebound only
+within that row. The quantifier holds if the resulting structure
+belongs to \(C\). Its arity is the maximum arity of those relation
+symbols, independent of the number of variable names in the formula.
+Write \(\Lvar(\mathcal Q)\) for the infinitary logic built from atomic
+formulas (including equality), negation, infinitary conjunctions, and
+quantifiers from \(\mathcal Q\), using at most \(k\) variable names.
+For structures \(D,D'\) on the same universe, use \(D'\subseteq D\)
+for inclusion in all corresponding relations. The quantifier is
+\emph{Maltsev-closed} if \(D\in C\) and \(D'\subseteq D\cup m(D)\)
+imply \(D'\in C\), with the operations taken relation by relation
 \cite[\S2]{DHP}. Write \(\Qm\) for these quantifiers of arity at
 most \(r\), and \(\mathcal Q_r\) for all quantifiers of that arity
 bound. Let \(\cl R\) be the least \(m\)-closed superset of \(R\).
 On a finite universe the closure axiom implies that the answer to a
 quantifier application depends only on the relationwise hull, up to
-a \emph{single} common isomorphism: iterate \(D\mapsto D\cup m(D)\)
-for one implication, and use downward closure for the other.
+a \emph{single} common isomorphism. Iterating \(D\mapsto D\cup m(D)\)
+gives one implication, and downward closure (taking
+\(D'\subseteq D\)) gives the other.
 
 \begin{theorem}\label{t:main}
 For every \(r\ge3\) there is a decidable isomorphism-closed class
@@ -76,22 +83,27 @@ any sentence in \(\bigcup_{k<\infty}\Lvar(\Qm)\).
 \section{A graph in which a defect can escape}
 Fix \(r\ge3\), set \(d=2(r-2)\), and take a torus
 \(H=C_n^{\square d}\) for \(n\ge5\). Replace each vertex of \(H\)
-by a square. Its \(2d\) incident directions are partitioned into
-four groups of \(r-2\) (the same fixed partition at each vertex).
-Assign each group to one corner. Each torus edge then gives a
-\emph{connector} between its assigned corners. The resulting graph
-\(G\) is simple and \(r\)-regular; there is at most one connector
-between a given pair of squares. A square edge belongs to its
-original square, whereas a connector joins two different squares.
+by a square with corners labeled cyclically \(0,1,2,3\). Order the
+\(2d=4(r-2)\) signed coordinate directions as
+\(+e_1,-e_1,\dots,+e_d,-e_d\), partition them into four consecutive
+blocks of \(r-2\), and assign blocks \(0,1,2,3\) in order to corners
+\(0,1,2,3\) at every square. Each torus edge \(\{v,v+e_i\}\) leaves
+\(v\) in direction \(+e_i\) and \(v+e_i\) in direction \(-e_i\), so
+it gives a \emph{connector} joining the corresponding corners of those
+two adjacent squares. The resulting graph \(G\) is simple and
+\(r\)-regular, with at most one connector between any pair of squares.
+A square edge belongs to its original square, and a connector joins
+two different squares.
 
 \begin{lemma}\label{l:escape}
 For \(G\) as above, any cut with at least two vertices on each side
-has more than \(r\) edges. Given \(k\ge r\), put
-\(M=4(2k)^d\) and \(L=M+2\). If \(n>2k(2L+1)+2\), for every set
-\(F\) of at most \(k\) blocked edges there is a main component of
-\(G-F\) with at most \(M\) vertices outside it. It contains a square
-\(W\) at distance greater than \(L\) from the endpoints of \(F\).
-If \(F'\subseteq F\cup U\), \(|F'|\le k\), and \(|U|\le r\), every
+has more than \(r\) edges. Given \(k\ge r\), put \(M=4(2k)^d\) and
+\(L=M+2\), and assume \(n>2k(2L+1)+2\). For every set \(F\) of at most
+\(k\) blocked edges, \(G-F\) has a unique \emph{main component} with
+at most \(M\) vertices outside it. Call a square \(W\) \emph{fresh}
+for \(F\) if it lies in this component at distance greater than \(L\)
+from every endpoint of \(F\). A fresh square exists, and for every
+\(F'\subseteq F\cup U\) with \(|F'|\le k\) and \(|U|\le r\), every
 nonisolated vertex of \(W\) lies in the main component of \(G-F'\).
 \end{lemma}
 
@@ -102,21 +114,23 @@ edges. For a cut of size at most \(r\), there are therefore at most
 empty square, delete the \(p\) partial squares from the macrograph
 \(H\). The Cartesian-product formula \cite{Spacapan} is
 \[\kappa(X\square Y)=\min\{\kappa(X)|V(Y)|,\,\kappa(Y)|V(X)|,\,\delta(X\square Y)\}.\]
-For the torus this gives \(\kappa(H)=2d\) by induction: the
-three bounds at a product step are \(2(d-1)n\), \(2n^{d-1}\),
-and \(2d\). Deleting \(p\) vertices leaves vertex
-connectivity at least \(2d-p\), hence edge connectivity at least
-that much. The full--empty cut together with the partial-square
-edges has size at least \(2d+p>r\).
-Otherwise, reverse the sides if needed so that one side
-consists only of \(p\) partial squares. If its vertex
-set is \(S\), the induced square edges number at most \(|S|-p\)
-and the induced connectors at most \(\binom p2\); regularity gives
+By induction on \(1\le j\le d\) from \(\kappa(C_n)=2\), we obtain
+\(\kappa(C_n^{\square j})=2j\) because the three bounds at step \(j\)
+are \(2(j-1)n\), \(2n^{j-1}\), and \(2j\), and \(n\ge5\) makes \(2j\)
+smallest. Hence \(\kappa(H)=2d\). Deleting \(p\) vertices leaves
+vertex connectivity at least \(2d-p\), hence edge connectivity at
+least \(2d-p\). The full--empty cut together with the partial-square
+edges has size at least \((2d-p)+2p=2d+p>r\).
+Otherwise, since \(n^d\ge5^{2(r-2)}>r/2\ge p\), not all squares are
+partial, so reversing the sides if needed leaves one side consisting
+only of vertices in the \(p\) partial squares. If its vertex set is
+\(S\), the induced square edges number at most \(|S|-p\) and the
+induced connectors at most \(\binom p2\). Regularity then gives
 \[
  |\partial S|\ge (r-2)|S|+3p-p^2.
 \]
-For \(p=1\), use \(|S|\ge2\); for \(p\ge2\), use
-\(|S|\ge p\) for the lower bound \(p(r+1-p)\ge2(r-1)>r\).
+For \(p=1\) we use \(|S|\ge2\), and for \(p\ge2\) we use
+\(|S|\ge p\) to get the lower bound \(p(r+1-p)\ge2(r-1)>r\).
 
 For each cyclic coordinate, call a value dirty if it occurs at
 an endpoint of \(F\). At most \(2k\) values per coordinate are
@@ -124,26 +138,35 @@ dirty. Each hyperplane with one fixed clean coordinate is
 connected after the deletions. Hyperplanes in different directions
 intersect, and those in the same direction are joined through a
 clean hyperplane in another direction. They form part of one
-component, outside which all coordinates must be dirty. Choose a
-first-coordinate value at cyclic distance \(>L\) from all dirty
-first-coordinate values; each forbidden neighborhood accounts for
-at most \(2L+1\) values. Any square at the chosen value is as
-required. Call such a square fresh.
+component, outside which all coordinates must be dirty, leaving at
+most \(4(2k)^d=M\) vertices outside it. Since \(n>4k\) and \(d\ge2\),
+we have \(4n^d>4(4k)^d\ge4M>2M\), so this component is the unique
+main component. Choose a first-coordinate value at cyclic distance
+greater than \(L\) from all dirty first-coordinate values. Each
+forbidden neighborhood accounts for at most \(2L+1\) values, so such
+a value exists by \(n>2k(2L+1)+2\). Since each step in \(G\) changes
+the first coordinate by at most \(1\), any square at the chosen value
+is fresh for \(F\).
 
 Now if \(z\in W\) is neither isolated nor in the new main component,
-its component \(S\) has \(2\le |S|\le M\), and every vertex in it
-is within \(M-1\) steps of \(z\). No endpoint of \(F\) lies there,
-so its cut is contained in \(U\). Its complement has at least
-two vertices. This contradicts the cut bound.
+its component \(S\) in \(G-F'\) has \(2\le |S|\le M\), and every
+vertex in \(S\) is within \(M-1\) steps of \(z\). No endpoint of
+\(F\) lies in \(S\), so the cut \(\partial S\) is contained in \(U\).
+Its complement has at least \(4n^d-M>2\) vertices. This contradicts
+the cut bound.
 \end{proof}
 
 \section{An odd parity hidden on square fibers}
 An element of either structure is a triple \((e,u,v)\) with
 \(e\in E(G)\) and \(u,v\in\F\). The binary relations \(E_0,E_1\)
 test equality of \(e\) and equality of \((e,u)\), respectively.
-Use a fixed order for the incident edges at each vertex \(w\),
-with the two square edges \(x,y\) first, in cyclic order. The
-relation \(R_s\), for \(s\in\F\), contains exactly the tuples
+At each corner \(j\) of a square, order its incident edges with its
+two square edges \(x,y\) first in the fixed cyclic orientation of the
+template square (the edge to corner \(j-1\) followed by the edge to
+corner \(j+1\) modulo \(4\)), followed by its \(r-2\) connectors in
+the fixed order of their assigned directions. This star ordering is
+uniform and computable from \(n\). The relation \(R_s\), for
+\(s\in\F\), contains exactly the tuples
 selecting one element from each edge of such an ordered star,
 with color
 \begin{equation}\label{e:color}
@@ -178,26 +201,27 @@ product four times, but the total charges differ by one.
 
 For the comparison in the other direction, keep all edge fibers
 fixed. Call a bit bijection of the displayed form \emph{admissible}
-when its opposite shifts \(a\) are paired on each square, its \(t_e\)
-on a square edge is the \(a\) of either neighboring edge, and its
-\(t_e\) on connectors is zero. The remaining bits \(b_e\) are
-free. For any admissible bijection the color error is constant at
-a star, and its sum over stars is odd when comparing \(A_{r,n}\)
-with \(B_{r,n}\), in either direction. Inverse and composition
-preserve admissibility: the new low shifts and the coefficients
-of \(u\) add, and only the free constants change further.
-Flipping the high bit on one fiber changes the errors at just
-its two endpoints, so high flips along a path transport an error
-between its endpoints.
+when its \(u\)-shifts \(a_e\) agree on opposite edges of each square,
+its \(t_e\) on a square edge is the \(u\)-shift of either neighboring
+square edge, and its \(t_e\) on connectors is zero. The remaining
+\(v\)-shifts \(b_e\) are free. For any admissible bijection the color
+error is constant at each star, and its sum over stars is odd when
+comparing \(A_{r,n}\) with \(B_{r,n}\), in either direction.
+Composition preserves admissibility because the \(u\)-shifts \(a_e\)
+and coefficients \(t_e\) add modulo two, and only the free
+\(v\)-shifts \(b_e\) change further. The inverse of an admissible
+bijection keeps the same \(a_e\) and \(t_e\). Flipping the \(v\)-bit
+on one fiber toggles the errors at just its two endpoints, so
+\(v\)-bit flips along a path transport an error between its endpoints.
 
 \section{Three corners instead of one}
 Fix \(k\ge r\) and \(n\) as in Lemma~\ref{l:escape}.
 Relate two assignments to the same subset of \(k\) variable names
 if an admissible bijection \(f\) pairs their values and has just
 one erroneous star, at a vertex \(w\) of a square fresh for the
-edges of all currently assigned values. The empty assignments
-are related: start from the identity and transport its single
-charge error to a fresh square along a path. The relation preserves
+edges of all currently assigned values. The empty assignments are
+related by starting from the identity and transporting its single
+charge error along a path to a fresh square. The relation preserves
 atomic formulas since only the erroneous star could change color
 and its square is fresh.
 
@@ -212,16 +236,20 @@ opposite direction the same assertion uses \(f^{-1}\).
 
 \begin{proof}
 Let \(F,F'\) be the old and new blocked edge sets, the edges
-carrying currently assigned values on the source side. If \(w\)
-is not isolated in \(G-F'\), use Lemma~\ref{l:escape} and move
-its error within the main component to a fresh square. No
-assigned value is touched, so the literal partner qualifies.
+carrying currently assigned values on the source side, and let \(U\)
+be the set of at most \(r\) edges carrying entries of \(\bar a\), so
+\(F'\subseteq F\cup U\). If \(w\) is not isolated in \(G-F'\), use
+Lemma~\ref{l:escape} and compose \(f\) with \(v\)-bit flips along an
+unblocked path in the main component of \(G-F'\) to move its error to
+a square fresh for \(F'\). No edge of \(F'\) is touched, so the
+literal partner qualifies.
 
-Otherwise exactly \(r\) positions have been set at the star of
-\(w\), one on each incident edge: none of those edges was
-previously used and the move has at most \(r\) positions.
-For the literal target tuple \(\bar z=f(\bar a)\), change
-the two square positions separately using
+Otherwise all \(r\) edges incident to \(w\) lie in \(F'\). Since the
+square \(W\) containing \(w\) is fresh for \(F\), none of those edges
+belonged to \(F\), and the move sets at most \(r\) positions, so
+exactly \(r\) positions have been set at the star of \(w\), one on
+each incident edge. For the literal target tuple \(\bar z=f(\bar a)\),
+change the two square positions separately using
 \[
  x:\ (u_x,v_x)\mapsto(u_x+1,v_x+1+u_y),
  \qquad
@@ -229,34 +257,45 @@ the two square positions separately using
 \]
 with the original bits on each right-hand side. Let
 \(\bar z_x,\bar z_y,\bar z_{xy}\) be the three nonempty choices
-of changes. Each toggles the color: a single change contributes
-one, and a double change adds an extra cross term one to the
-sum of the single differences. Other positions are unchanged.
-In each affected coordinate the first two or last two of the
-three required entries coincide, so
+of changes, leaving all connector positions unchanged. Each candidate
+toggles the target color at \(w\), since a single change contributes
+one and a double change adds an extra cross term one to the sum of
+the single differences. In each affected coordinate the first two or
+last two of the three required entries coincide, so
 \begin{equation}\label{e:corner}
  m(\bar z_x,\bar z_{xy},\bar z_y)=\bar z.
 \end{equation}
 
-For each candidate, flip its selected square low bits also on
-their opposite edges, and set the square \(t_e\)'s as required
-by admissibility. On the two square edges at \(w\) choose
-the free high translations \(b_e\) to hit the candidate values
-exactly, including any prescribed unchanged value. Set other
-high translations to zero. This correction affects only square
-fibers, so it fixes all retained parameters; it agrees with the
-candidate and eliminates the error at \(w\). Any residual errors
-lie at the other three corners of the same square. Each has an
-unblocked square edge, since no old block touches the square and
-newly blocked edges belong only to the star of \(w\). By the
-escape lemma all residual errors can be routed by unblocked
-paths to one vertex of a new fresh square. Superposing the flips
-modulo two cancels intermediate contributions and leaves just
-one error there by odd parity. Thus all three candidates yield
-related assignments, proving \eqref{e:corner}. Inverting the
-initial \(f\) leaves the same single erroneous star and the same
-blocked fibers, so the argument works in the reverse direction
-as well.
+For each candidate \(\bar z'\), define a bijection \(g\) on the target
+structure that fixes every fiber outside the four square edges of
+\(W\) pointwise. On the four square edges of \(W\), set the
+\(u\)-shift \(a'_e=1\) on the chosen edges of \(\{x,y\}\) and their
+opposite edges in \(W\) (and \(a'_e=0\) on the other edges of \(W\)),
+set each square \(t'_e\) to the \(u\)-shift \(a'\) of either
+neighboring square edge, choose the free \(v\)-shifts \(b'_x,b'_y\)
+on \(x,y\) so that \(g(\bar z)=\bar z'\) (canceling \(t'_e u_e\) on
+any unchanged square edge), and set \(b'_e=0\) elsewhere. Then \(g\)
+is admissible, so \(g\circ f\) is admissible by closure under
+composition. Since \(g\) acts only on the four square edges of \(W\)
+and no edge of \(W\) lies in \(F\), the map \(g\) fixes all retained
+target parameters and connector entries, so \(g\circ f\) agrees with
+\(f\) on all retained parameters, maps \(\bar a\) to
+\(g(f(\bar a))=\bar z'\), and agrees with \(f\) at every star outside
+\(W\). Because \(g\circ f\) is admissible, its color error at \(w\)
+is constant, and it equals \(0\) since \((g\circ f)(\bar a)=\bar z'\)
+matches the source color of \(\bar a\). Any residual errors of
+\(g\circ f\) therefore lie at the other three corners of \(W\). Each
+of those corners has an unblocked square edge, since no edge of \(F\)
+touches \(W\) and the newly blocked edges belong only to the star of
+\(w\). By Lemma~\ref{l:escape}, all residual errors can be routed by
+unblocked paths in \(G-F'\) to one vertex of a square fresh for
+\(F'\). Superposing the resulting \(v\)-bit flips modulo two yields
+an admissible bijection agreeing with \(g\circ f\) on \(F'\), cancels
+intermediate errors, and leaves just one error at that vertex by odd
+parity. Thus all three candidates yield related assignments, proving
+\eqref{e:corner}. Inverting the initial \(f\) leaves the same single
+erroneous star and the same blocked fibers, so the argument works in
+the reverse direction as well.
 \end{proof}
 
 \paragraph{Worked ternary instance.}
@@ -285,35 +324,39 @@ Induct structurally on formulas to show agreement at related
 assignments. Atomic agreement was shown above, and Boolean
 operations, including infinitary conjunctions, preserve it.
 For a quantifier application write \(R_i^A,R_i^B\) for the
-interpreted relation in named row \(i\). Each row rebinds just
-its own variables; if a name used as a parameter in another
-row is rebound here its value is overwritten only here.
+interpreted relation in named row \(i\). Each row rebinds only its
+own variables, so if a variable name used as a parameter in another
+row is rebound here, its value is overwritten only within this row.
 Use Lemma~\ref{l:move} and induction on each row subformula to get
 \[
  f(R_i^A)\subseteq\cl(R_i^B),
  \qquad f^{-1}(R_i^B)\subseteq\cl(R_i^A).
 \]
-The prior \(f\) and \(f^{-1}\) are common to \emph{all} rows;
-separate row isomorphisms would not suffice. The hull commutes
+The same \(f\) and \(f^{-1}\) serve \emph{all} rows simultaneously,
+as separate row isomorphisms would not suffice. The hull commutes
 with bijections, so \(f\cl(R_i^A)=\cl(R_i^B)\) for every row.
 Closure and isomorphism invariance give the same quantifier answer.
 Ordinary existential quantification is covered by negating the
 Maltsev-closed unary quantifier that tests emptiness. Tuples may
-repeat elements; the exceptional case requires all \(r\) distinct
-star fibers, so repetitions never affect that case.
+repeat elements, and because the exceptional case requires all \(r\)
+distinct star fibers, repetitions never affect that case.
 
 For fixed \(r\), take \(K_r\) to be the isomorphism closure of
 the \(A_{r,n}\) for \(n\ge5\). Its structures have size \(8rn^d\),
-which determines the only possible \(n\) and gives a decision
-procedure by finite isomorphism testing. Lemma~\ref{l:noniso}
+which uniquely determines the only possible \(n\ge5\) from the
+cardinality of an input structure. Because the corner-direction
+assignment of Section~2 and the star edge ordering of Section~3 are
+uniform and computable from \(n\), the structure \(A_{r,n}\) can be
+constructed effectively from \(n\), giving a decision procedure for
+\(K_r\) by finite isomorphism testing. Lemma~\ref{l:noniso}
 puts \(B_{r,n}\) outside \(K_r\). A proposed definition has a
 fixed finite variable bound \(k\), which we may increase to \(r\)
-if necessary. Choose \(n\) large as in Lemma~\ref{l:escape}; the
+if necessary. Choose \(n\) large as in Lemma~\ref{l:escape}. The
 two empty assignments agree for this sentence, so it cannot
 define \(K_r\). The ordinary quantifier \(Q_{K_r}\), with
 the structure's own relations as its defining rows, defines
 \(K_r\) with \(r\) variables. This proves Theorem~\ref{t:main}.
-The argument works for every \(r\ge3\); it gives no binary
+The argument works for every \(r\ge3\). It gives no binary
 separation and no answer for the original specific quantifier
 of \cite[Theorem~37]{DHP} without its variable bound.
 
@@ -321,6 +364,9 @@ of \cite[Theorem~37]{DHP} without its variable bound.
 Mira directed the research. An OpenAI assistant carried out
 the mathematical discovery and proof development reported here
 and prepared the manuscript.
+
+\par\smallskip
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{9}
 \bibitem{DHP}

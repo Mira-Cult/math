@@ -37,9 +37,7 @@
 \usepackage{xcolor}
 \usepackage[margin=1in]{geometry}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% Standard section numbering enabled
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -85,71 +83,99 @@ off the stabilizer. Meanwhile, abstract reconstruction from the tangent
 operations does not supply a numerical convergence bound in their norms.
 
 Our solution keeps the tangent vectors and their bracket representatives
-in \(V\oplus\Lambda^2V\). The auxiliary bracket need not satisfy Jacobi:
-its evaluations transport to the actual Lie envelope, but an analytic
+in \(V\oplus\Lambda^2V\), where \(V\) is the tangent space at the unit.
+The auxiliary bracket need not satisfy the Jacobi identity. Its
+evaluations transport to the actual Lie envelope, and an analytic
 estimate runs directly on the auxiliary space. The same recursion
 therefore gives both the homogeneous coefficients and a bound on their
 tail.
 
-\textbf{Theorem.} Let \(V\) be the tangent space of a finite-dimensional
-real analytic left Bol germ, with binary bracket \(\beta\) and ternary
-bracket \(T\) as specified below. Fix a basis and use its complex
-\(\ell_1\) norms on \(V\) and on \(\Lambda^2 V\) in the induced wedge
-basis. Let \(B,D\) be the largest norms of the values of \(\beta,T\) on
-the corresponding basis inputs, respectively (empty maxima are zero),
-and put \(K=\max(1,2D)\) and \(\lambda=1+2B\). There are homogeneous
-polynomials \(a_j(x,y)\), obtainable by rational operations from
-\(\beta,T\), such that \[
- \sum_{j\ge1} a_j(x,y),\qquad
- \|x\|+\|y\|<\rho:=\frac{1}{4096K\lambda^2},
-\] represents the product germ in exponential-section coordinates. For
-\(S_0=\|x\|+\|y\|\le\rho/2\) and \(\ell\ge0\), the error after degree
-\(\ell\) is at most \(8\lambda\rho(S_0/\rho)^{\ell+1}\). This is an
-analytic representative of the germ, not a bound on the domain of an
-independently given chart.
+\textbf{Theorem.} Let \(V\) be the tangent space at the unit of a
+finite-dimensional real analytic left Bol germ, with binary operation
+\(\beta\) on \(\Lambda^2 V\) and ternary operation \(T\) on
+\(\Lambda^2 V\times V\) as specified below. Fix a real basis of \(V\),
+equip the complexifications \(V_{\mathbb C}\) and
+\(\Lambda^2 V_{\mathbb C}\) with the \(\ell_1\) norms in that basis and
+its induced wedge basis, and extend \(\beta,T\) by
+\(\mathbb C\)-multilinearity. Let \(B,D\) be the largest norms of
+\(\beta,T\) on those basis inputs (with empty maxima equal to zero), and
+set \(K=\max(1,2D)\), \(\lambda=1+2B\), and
+\(\rho=(4096K\lambda^2)^{-1}\). There exist homogeneous polynomials
+\(a_j\) of degree \(j\) on \(V_{\mathbb C}\times V_{\mathbb C}\) with
+values in \(V_{\mathbb C}\), obtained by rational operations from
+\(\beta,T\), such that \(\sum_{j\ge1} a_j(x,y)\) converges absolutely in
+the \(\ell_1\) norm on the open complex domain
+\[
+ \Omega=\{(x,y)\in V_{\mathbb C}\times V_{\mathbb C} : \|x\|+\|y\|<\rho\}
+\]
+to a holomorphic map. Its restriction to real inputs \(x,y\in V\) with
+\(\|x\|+\|y\|<\rho\) is \(V\)-valued and gives an analytic
+representative of the product germ in exponential-section coordinates.
+For all \((x,y)\in\Omega\) with \(S_0=\|x\|+\|y\|\le\rho/2\) and every
+integer \(\ell\ge0\),
+\[
+ \left\|\sum_{j>\ell} a_j(x,y)\right\|\le 8\lambda\rho(S_0/\rho)^{\ell+1}.
+\]
+This radius bounds an analytic representative of the germ and makes no
+claim about the domain of an independently given chart.
 
 The general formal reconstruction and the determination of the other
-Sabinin operations by the two Bol operations are classical {[}MPIS14{]}.
-There is also an all-order formal recursion in general primitive
-operations {[}MPIS17{]}. Nagy's explicit predecessor treats the Bruck
-subclass {[}N02{]}; Figula uses ordinary Campbell--Hausdorff on
-particular nilpotent envelopes, including a non-Bruck instance {[}Fi07,
-§5.1{]}. The point here is a uniform two-operation computation without
-envelope construction and with an explicit convergence estimate.
+Sabinin operations by the two Bol operations are classical
+\cite[\S\S 4.6 and 5.4]{MPIS14}. There is also an all-order formal
+recursion in general primitive operations
+\cite[Proposition 3.9 and Theorem 3.11]{MPIS17}. Nagy's explicit
+predecessor treats the Bruck subclass \cite{N02}, and Figula uses
+ordinary Campbell--Hausdorff on particular nilpotent envelopes,
+including a non-Bruck instance \cite[\S 5.1]{Fi07}. The point here is a
+uniform two-operation computation without envelope construction and with
+an explicit convergence estimate.
 
 \section{Coordinates and the imported
 correspondence}\label{coordinates-and-the-imported-correspondence}
 
-We use left Bol in the convention \(x(y(xz))=(x(yx))z\). The standard
-local Lie-envelope description of a smooth local left Bol loop {[}Va00,
-pp.~393--394; Fi07, §2{]} gives a local group \(G\), its stabilizer
-\(H\) at the unit, and the tangent slice \(V\) in
+We use left Bol in the convention \(x(y(xz))=(x(yx))z\), and denote the
+unit by \(e\). The standard local Lie-envelope description of a smooth
+local left Bol loop \cite[\S 1, pp.~393--394, eq.~(1)]{Va00},
+\cite[\S 2]{Fi07} gives a local group \(G\), its stabilizer \(H\) at
+\(e\), and the tangent slice \(V\) in
 \(\mathfrak g=\mathfrak m\oplus\mathfrak h\), identified with
 \(\mathfrak m\). Here \(\mathfrak h\) is a Lie subalgebra and
 \([[\mathfrak m,\mathfrak m],\mathfrak m]\subseteq\mathfrak m\). The
 section of the left cosets \(G/H\) is locally \(\exp\mathfrak m\). If
 \(\pi:\mathfrak g\to V\) is the projection along \(\mathfrak h\), the
-ordinary tangent Bol operations in this convention are \[
+ordinary tangent Bol operations in this convention are
+\[
  \beta(x\wedge y)=\pi[x,y],\qquad T(x\wedge y,z)=[[x,y],z].
-\] In particular the ternary operation is the whole Lie triple bracket,
-not the stabilizer part of \([x,y]\) acting on \(z\).
+\]
+In particular, the ternary operation is the whole Lie triple bracket,
+not the stabilizer part of \([x,y]\) acting on \(z\). Any local Lie
+envelope \((G,H,\mathfrak m)\) representing the germ yields the same
+tangent operations \(\beta\) and \(T\), as follows from the quadratic
+and cubic coefficients in
+Section~\ref{first-coefficients-and-recovery-of-classical-cases}
+together with polarization and the Lie triple Jacobi identity for \(T\).
 
 Write the coordinate point \(x\) as \(\exp(x)H\). These are analytic
 coordinates for an analytic loop, even if the local Lie-envelope result
-is stated in smooth language: the local flow of the vector field
-\(p\mapsto d_e(R_p)x\), where \(R_p(a)=a\cdot p\), is the action of
-\(\exp(tx)\). This vector field is analytic in \(p,x\), and the time-one
-flow at the unit depends analytically on small \(x\) by the analytic ODE
-theorem. Its differential at \(x=0\) is the tangent identification, so
-the coordinate change is locally invertible analytically. With left
-translations as the section, the product is the \(a\in V\) in the unique
-local factorization \[
-                \exp x\,\exp y=\exp a\,\exp b,\qquad b\in\mathfrak h.
-                                                        \tag{1}
-\] Uniqueness and analytic existence locally also follow from the
-inverse function theorem at \(0\) for the map
-\((a,b)\mapsto\exp a\exp b\). These are facts about germs; no global
-factorization or linear action of all stabilizers on \(V\) is needed.
+is stated in smooth language. Indeed, left multiplication by
+\(\exp(sx)H\) in the loop is given by the left action of \(\exp(sx)\) on
+\(G/H\), so for any \(p\) near \(e\) and small \(s,t\) we have
+\((\exp(sx)H)\cdot(\exp(tx)\cdot p)=\exp((s+t)x)\cdot p\).
+Differentiating in \(s\) at \(s=0\) shows that \(t\mapsto\exp(tx)\cdot p\)
+is the local flow of the vector field \(p\mapsto d_e(R_p)x\), where
+\(R_p(a)=a\cdot p\). This vector field is analytic in \(p,x\), so its
+time-one flow at \(p=e\) gives \(\exp(x)H\) depending analytically on
+small \(x\) by the analytic ODE theorem. Its differential at \(x=0\) is
+\(d_e(R_e)=\mathrm{id}_V\), so the coordinate map is locally invertible
+analytically. With left translations as the section, the product is the
+\(a\in V\) in the unique local factorization
+\[
+ \exp x\,\exp y=\exp a\,\exp b,\qquad b\in\mathfrak h. \tag{1}
+\]
+Uniqueness and analytic existence locally also follow from the inverse
+function theorem at \(0\) for the map \((a,b)\mapsto\exp a\exp b\).
+These are facts about germs, and no global factorization or linear
+action of all stabilizers on \(V\) is needed.
 
 \section{A finite lift without quotient
 computation}\label{a-finite-lift-without-quotient-computation}
@@ -190,52 +216,73 @@ In the ordinary associative free tensor algebra on \(X,Y\), compute \[
 each word in \(Z_j\) of length \(j\), replace the word by its left-comb
 iterated bracket using (2), multiplied by \(1/j\). For a length-one word
 this means the letter itself. Call the result on inputs \(U,V'\in W\)
-\(C_j(U,V')\), and set \(C=\sum_{j\ge1}C_j\), \(R=C-C_1\);
+\(C_j(U,V')\), and set \(C=\sum_{j\ge1}C_j\) and \(R=C-C_1\), where
 \(C_1(U,V')=U+V'\).
 
 Here is why this is a valid representative for evaluation in a Lie
-algebra. Give the free tensor algebra the primitive-letter Hopf
-coproduct. Each homogeneous \(Z_j\) is primitive: the argument of the
-logarithm is group-like, and \(g\otimes g=(g\otimes1)(1\otimes g)\) is a
-product of two commuting factors. Let \(N\) multiply a homogeneous
-element by its degree, and let \(S\) be the antipode. The convolution
-\(D=S*N\) sends a letter to itself and satisfies \(D(wa)=D(w)a-aD(w)\)
-for a nonempty word \(w\) and letter \(a\): expand the coproduct of
-\(wa\), use \(S(a)=-a\), and use \(\sum S(w_{(1)})w_{(2)}=0\). Thus
-\(D\) is the left-comb bracketing, and on a primitive \(Z_j\) it gives
-\(jZ_j\). Consequently the word recipe is a BCH Lie polynomial before
-evaluation in (2). Evaluating a particular bracketed expression in \(W\)
-is well-defined even though different Lie representatives might not
-agree in \(W\); the chosen one always has the correct \(\Phi\)-image.
+algebra. Give the completed free tensor algebra on \(X,Y\) the
+primitive-letter Hopf coproduct, and put \(g=\exp X\exp Y\). Because
+\(g\) is group-like and \(g\otimes g=(g\otimes1)(1\otimes g)\) is a
+product of commuting factors, \(\log g\) and each homogeneous component
+\(Z_j\) are primitive. Let \(N\) multiply each homogeneous element by
+its degree and let \(S\) be the antipode. The convolution
+\(\delta=S*N\) fixes every letter. For a nonempty word \(w\) and a
+letter \(a\), expanding the coproduct of \(wa\) and using
+\(S(w_{(1)}a)=-aS(w_{(1)})\), \(N(w_{(2)}a)=N(w_{(2)})a+w_{(2)}a\), and
+\(\sum S(w_{(1)})w_{(2)}=0\) gives \(\delta(wa)=\delta(w)a-a\delta(w)\).
+Thus \(\delta\) is the left-comb bracketing, and on a primitive \(Z_j\)
+it yields \(jZ_j\). Consequently the word recipe produces a BCH Lie
+polynomial before evaluation in (2). Evaluating this fixed bracketed
+expression in \(W\) is well-defined even though different Lie
+representatives might not agree in \(W\), and the chosen representative
+always has the correct \(\Phi\)-image.
 
-Regard \(x,y\) as \((x,0),(y,0)\). Define \(s_j(x,y)\in W\) by \[
+Regard \(x,y\) as \((x,0),(y,0)\). Define \(s_j(x,y)\in W\) by
+\[
  s_1=x+y,\qquad
  s_j=C_j(x,y)-[\text{degree }j]\,
        R\!\left(P\sum_{i<j}s_i,\ Q\sum_{i<j}s_i\right)
        \quad(j\ge2).                                           \tag{4}
-\] The degree extraction on the right is finite, and \(R\) has no linear
+\]
+The degree extraction on the right is finite, and \(R\) has no linear
 term, so the extracted coefficients use only lower degrees of \(s\). In
-particular (2)--(4) are an exact algorithm with rational coefficients
-using only the two tangent operations and tensor/wedge bookkeeping.
+particular (2)--(4) give an exact algorithm with rational coefficients
+using only the two tangent operations and tensor and wedge bookkeeping.
 
-Identify the range of \(P\) with \(V\) and set \(a_j=P s_j\). Its formal
-correctness is independent of convergence: (4) says \(C(Ps,Qs)=C(x,y)\)
-as formal series. Applying \(\Phi\) gives the ordinary BCH equation for
-(1), so its tangent part is the unique formal expansion of the product
-in (1). Equivalently, uniqueness follows degreewise from the linear term
-\(a+b\) and the fixed complement \(\mathfrak g=V\oplus\mathfrak h\).
+Identify the range of \(P\) with \(V\) and set \(a_j=P s_j\). Formal
+correctness is independent of convergence. Setting
+\(s=\sum_{j\ge1}s_j\), summing (4) over \(j\ge1\) gives
+\(s=C(x,y)-R(Ps,Qs)\), and since \(C_1(Ps,Qs)=Ps+Qs=s\) this says
+\(C(Ps,Qs)=C(x,y)\) as formal series in \(W\). Applying \(\Phi\) gives
+the ordinary BCH equation for (1), because \(\Phi\) intertwines (2)
+with the Lie bracket on \(\mathfrak g\) while mapping \(Ps\) into \(V\)
+and \(Qs\) into \(\mathfrak h\). Its tangent part is therefore the
+unique formal expansion of the product in (1). Equivalently, uniqueness
+follows degreewise from the linear term \(a+b\) and the fixed
+complement \(\mathfrak g=V\oplus\mathfrak h\).
 
 \section{Analytic radius and error
 certificate}\label{analytic-radius-and-error-certificate}
 
-Choose a real basis for \(V\), and put the complex \(\ell_1\) norms on
-the same basis and on the induced wedge basis. Use the sum norm on
-\(W_\mathbb C\). Write \[
+Choose a real basis \(e_1,\dots,e_n\) for \(V\), and form the
+complexifications \(V_{\mathbb C}\), \(\Lambda^2 V_{\mathbb C}\), and
+\(W_{\mathbb C}=V_{\mathbb C}\oplus\Lambda^2 V_{\mathbb C}\). Extend
+\(\beta\), \(T\), \(D_E\), \([\cdot,\cdot]_*\), \(P\), and \(Q\) by
+\(\mathbb C\)-multilinearity. Equip \(V_{\mathbb C}\) with the
+\(\ell_1\) norm in the basis \((e_i)\), equip
+\(\Lambda^2 V_{\mathbb C}\) with the \(\ell_1\) norm in the induced
+wedge basis \((e_i\wedge e_j)_{i<j}\), and equip \(W_{\mathbb C}\) with
+the sum norm \(\|(v,E)\|=\|v\|+\|E\|\). On the real subspaces \(V\),
+\(\Lambda^2 V\), and \(W\), these restrict to the corresponding real
+\(\ell_1\) norms. Write
+\[
  B=\max_{i<j}\|\beta(e_i\wedge e_j)\|,\qquad
  D=\max_{i<j,k}\|T(e_i\wedge e_j,e_k)\|,\qquad
- K=\max(1,2D),\quad \lambda=1+2B ,
-\] where a maximum over an empty set is zero. Triangle inequalities give
-\(\|v\wedge w\|\le\|v\|\|w\|\), \(\|D_EF\|\le2D\|E\|\|F\|\), and hence
+ K=\max(1,2D),\quad \lambda=1+2B,
+\]
+where a maximum over an empty set is zero. Triangle inequalities on
+\(W_{\mathbb C}\) give \(\|v\wedge w\|\le\|v\|\|w\|\),
+\(\|D_EF\|\le2D\|E\|\|F\|\), and hence
 \[
  \|[U,V']_*\|\le K\|U\|\|V'\|,\qquad
  \|PU\|+\|QU\|\le\lambda\|U\|.                                  \tag{5}
@@ -243,56 +290,124 @@ the same basis and on the induced wedge basis. Use the sum norm on
 
 Let \(c_j\) be the sum of absolute values of the word coefficients in
 \(Z_j\). At weight \(t=1/8\) per letter, the formal logarithm and the
-triangle inequality imply \[
+triangle inequality imply
+\[
  \sum_{j\ge1} c_j t^j\le
  \sum_{\ell\ge1}\frac{(e^{2t}-1)^\ell}{\ell}
  =-\log(2-e^{2t})<1.
-\] In particular \(c_j\le 8^j\). Formula (5) gives absolute locally
-uniform convergence of \(C\) for \(8K(\|U\|+\|V'\|)<1\), and for
-\(\sigma=8K(\|U\|+\|V'\|)\) \[
+\]
+In particular \(c_j\le 8^j\). Formula (5) gives absolute locally
+uniform convergence of \(C\) and \(R\) to holomorphic maps on the open
+complex domain \(\{(U,V')\in W_{\mathbb C}\times W_{\mathbb C} :
+8K(\|U\|+\|V'\|)<1\}\), and for \(\sigma=8K(\|U\|+\|V'\|)<1\) we obtain
+\[
  \|R(U,V')\|\le \frac{\sigma^2}{K(1-\sigma)}.                    \tag{6}
-\] It follows directly by summing the norm bounds
+\]
+This follows directly by summing the norm bounds
 \(8^j K^{j-1}(\|U\|+\|V'\|)^j/j\) for \(j\ge2\).
 
-Set \[
+Set
+\[
  R_*=\frac{1}{1024 K\lambda^2},\qquad
- \rho=\frac{R_*}{4}.
-\] On \(\|u\|,\|u'\|\le R_*\), telescoping across the \(j\) slots of
-each degree-\(j\) bracket in \(R(Pu,Qu)-R(Pu',Qu')\) and using (5) gives
-Lipschitz constant at most \[
+ \rho=\frac{R_*}{4},
+\]
+and let \(\overline{B}_{R_*}=\{u\in W_{\mathbb C} : \|u\|\le R_*\}\).
+For \(u\in\overline{B}_{R_*}\), estimate (5) yields
+\(8K(\|Pu\|+\|Qu\|)\le 8K\lambda R_*=(128\lambda)^{-1}<1\), so
+\((Pu,Qu)\) lies in the domain of holomorphy of \(R\). On
+\(\overline{B}_{R_*}\), telescoping across the \(j\) slots of each
+degree-\(j\) bracket in \(R(Pu,Qu)-R(Pu',Qu')\) and using (5) gives
+Lipschitz constant at most
+\[
  8\lambda\sum_{j\ge2}(8K\lambda R_*)^{j-1}
  =\frac{8\lambda(8K\lambda R_*)}{1-8K\lambda R_*}
- \le\frac{8}{127}<\frac18 .
-\] Each telescoping term contributes at most
+ \le\frac{8}{127}<\frac18.
+\]
+Each telescoping term contributes at most
 \(K^{j-1}(\lambda R_*)^{j-1}\lambda\|u-u'\|\) per word before the
 \(1/j\) cancels the number of terms. This proof uses only normed
-bilinearity, not a Lie identity in \(W\).
+bilinearity, not a Lie identity in \(W_{\mathbb C}\).
 
-For \(\|x\|+\|y\|<\rho\), (6) gives \(\|C(x,y)\|<R_*/2\); indeed
-\(\sigma<1/(512\lambda^2)\) so the right side in (6) is less than one
-half of \(\|x\|+\|y\|\) unless these vanish, when the bound is
-immediate. The map \[
-                         u\longmapsto C(x,y)-R(Pu,Qu)
-\] therefore preserves the closed \(R_*\)-ball, since \(R(0,0)=0\), and
-is a contraction there. Iterating from zero gives the unique small
-solution, holomorphic in the two complex input vectors: the iterates are
-holomorphic and converge uniformly on compact subsets of the open input
-ball by the uniform contraction constant. In that ball it has the Taylor
-series (4). The germ of the projection is the product from (1), by the
-analytic ordinary Lie BCH identity near zero, or by equality of the
-formal Taylor series of two analytic germs. Thus \(\rho\) is an explicit
-convergence radius for an analytic representative of the product germ.
-It is not a statement about the size of the original loop chart or about
-global multiplication.
+Define the open complex input domain
+\[
+ \Omega=\{(x,y)\in V_{\mathbb C}\times V_{\mathbb C} : \|x\|+\|y\|<\rho\},
+\]
+embedding \((x,y)\) as \(((x,0),(y,0))\in W_{\mathbb C}\times W_{\mathbb C}\).
+For \((x,y)\in\Omega\), we have \(\sigma=8K(\|x\|+\|y\|)<(512\lambda^2)^{-1}\),
+so (6) gives
+\[
+ \|R(x,y)\|\le\frac{8\sigma}{1-\sigma}(\|x\|+\|y\|)
+ \le\frac{8}{511}(\|x\|+\|y\|)<\frac12(\|x\|+\|y\|)
+\]
+whenever \(\|x\|+\|y\|>0\), and \(R(0,0)=0\). Hence
+\(\|C(x,y)\|\le\frac32(\|x\|+\|y\|)<\frac38 R_*<\frac12 R_*\). Since
+\(R(0,0)=0\) and the Lipschitz constant on \(\overline{B}_{R_*}\) is
+below \(1/8\), we have \(\|R(Pu,Qu)\|<\frac18 R_*\) for all
+\(u\in\overline{B}_{R_*}\), so the map
+\[
+ u\longmapsto C(x,y)-R(Pu,Qu)
+\]
+preserves \(\overline{B}_{R_*}\) and is a contraction there with
+uniform constant \(1/8\). Starting from \(u^{(0)}=0\) and iterating
+\(u^{(m+1)}(x,y)=C(x,y)-R(Pu^{(m)}(x,y),Qu^{(m)}(x,y))\) produces
+holomorphic maps \(u^{(m)}:\Omega\to\overline{B}_{R_*}\) satisfying
+\(\|u^{(m+1)}(x,y)-u^{(m)}(x,y)\|\le 8^{-m}R_*/2\) uniformly on
+\(\Omega\). The iterates therefore converge uniformly on \(\Omega\) to
+the unique fixed point \(s:\Omega\to\overline{B}_{R_*}\), which is
+holomorphic on \(\Omega\). Because \(s(0,0)=0\), expanding the
+holomorphic identity \(s(x,y)=C(x,y)-R(Ps(x,y),Qs(x,y))\) in
+homogeneous degrees at \((0,0)\) reproduces the recursion (4) degree by
+degree, so the homogeneous Taylor expansion of \(s\) at \((0,0)\) is
+\(\sum_{j\ge1}s_j(x,y)\).
 
-For \(S_0=\|x\|+\|y\|\le\rho/2\), applying the one-variable Cauchy
-estimate to \(\tau\mapsto P s(\tau x,\tau y)\) on every circle of radius
-below \(\rho/S_0\) gives the degree-\(j\) bound
-\(\|Ps_j(x,y)\|\le\lambda R_*(S_0/\rho)^j\). The case \(S_0=0\) is
-immediate. Summation gives the truncation bound \[
+To pass to real inputs, observe that \(\beta\), \(T\),
+\([\cdot,\cdot]_*\), \(P\), and \(Q\) have real coefficients in the
+chosen basis and that \(Z_j\) has rational coefficients, so \(C\) and
+\(R\) map real inputs into the real subspace \(W\subset W_{\mathbb C}\).
+Starting from \(u^{(0)}=0\in W\), every iterate \(u^{(m)}(x,y)\) takes
+values in \(W\) for \((x,y)\in\Omega\cap(V\times V)\). Because \(W\) is
+closed in \(W_{\mathbb C}\), the limit \(s(x,y)\) takes values in \(W\)
+on \(\Omega\cap(V\times V)\), and \(Ps\) restricts to a \(V\)-valued
+real analytic map on \(\Omega\cap(V\times V)\). Near \((0,0)\), this
+real analytic germ agrees with the product from (1), either by applying
+\(\Phi\) to \(C(Ps,Qs)=C(x,y)\) to obtain the analytic ordinary Lie BCH
+identity near zero, or by equality of the formal Taylor series of two
+real analytic germs. Thus \(\rho\) is an explicit convergence radius for
+an analytic representative of the product germ. It is not a statement
+about the size of the original loop chart or about global
+multiplication.
+
+Fix \((x,y)\in\Omega\) with \(S_0=\|x\|+\|y\|>0\). Since \(\Omega\) is
+balanced, the slice map \(\tau\mapsto Ps(\tau x,\tau y)\) is holomorphic
+from the disk \(|\tau|<\rho/S_0\) into \((V_{\mathbb C},\|\cdot\|)\),
+and by (5) satisfies \(\|Ps(\tau x,\tau y)\|\le\lambda\|s(\tau x,\tau y)\|\le\lambda R_*\)
+throughout that disk. Its Taylor expansion around \(\tau=0\) is
+\(\sum_{j\ge1}\tau^j Ps_j(x,y)\), which converges at \(\tau=1\) because
+\(\rho/S_0>1\). For any radius \(0<r<\rho/S_0\), the vector-valued
+Cauchy integral formula in \((V_{\mathbb C},\|\cdot\|)\) gives
+\[
+ Ps_j(x,y)=\frac{1}{2\pi}\int_0^{2\pi} r^{-j}e^{-ij\theta}
+   Ps(re^{i\theta}x,re^{i\theta}y)\,d\theta.
+\]
+Passing the \(\ell_1\) norm under the integral sign (equivalently,
+applying the scalar Cauchy integral formula to each basis coordinate and
+summing over the basis before bounding the integrand, avoiding any
+\(\dim V\) factor) yields \(\|Ps_j(x,y)\|\le\lambda R_* r^{-j}\).
+Letting \(r\uparrow\rho/S_0\) gives the degree-\(j\) bound
+\[
+ \|Ps_j(x,y)\|\le\lambda R_*(S_0/\rho)^j\qquad(j\ge1),
+\]
+and the case \(S_0=0\) is immediate. In particular,
+\(\sum_{j\ge1}a_j(x,y)\) converges absolutely in the \(\ell_1\) norm to
+\(Ps(x,y)\) throughout \(\Omega\). For \(S_0\le\rho/2\), summing the
+geometric tail gives the truncation bound
+\[
  \left\|\sum_{j>\ell} Ps_j(x,y)\right\|
-       \le 2\lambda R_* (S_0/\rho)^{\ell+1}\qquad(\ell\ge0).
-\] The recurrence and this bound, for example, give certified
+       \le \sum_{j>\ell}\|Ps_j(x,y)\|
+       \le 2\lambda R_*(S_0/\rho)^{\ell+1}
+       = 8\lambda\rho(S_0/\rho)^{\ell+1}\qquad(\ell\ge0).
+\]
+The recurrence and this bound, for example, give certified
 approximation on the smaller ball for rational coordinate data. No
 asymptotic optimality of the constants or coefficient-generation runtime
 is asserted.
@@ -323,7 +438,8 @@ to the classical one. In the symmetric/Bruck case the involution
 symmetric-space formula to all orders and has \(\beta=0\). For example
 the cubic above then has only the two ternary terms.
 
-The binary term is needed outside that subclass. In
+Outside the associative and symmetric subclasses, neither the binary nor
+the ternary operation suffices on its own. In
 \(\mathfrak{sl}_2(\mathbb R)\), use the usual \(E,F,H\) with
 \([E,F]=H,\ [H,E]=2E,\ [H,F]=-2F\). Take \(V=\langle E,F\rangle\),
 \(\mathfrak h=\langle H+E\rangle\). This is a complementary Lie triple
@@ -332,46 +448,40 @@ construction. Then \(\beta(E,F)=-E\), \(T(E,F,E)=2E\), and
 \(T(E,F,F)=-2F\). For \(x=E,y=F\) the quadratic term is \(-E/2\) and the
 cubic is \(E/12-2F/3\). These homogeneous terms can equivalently be read
 at small \((tE,tF)\). Ordinary BCH for the same binary bracket, a
-two-dimensional Lie bracket, would instead give cubic \(E/12\). The
-example therefore checks a genuinely nonassociative and non-Bruck case,
-rather than only an associative or symmetric control.
+two-dimensional Lie bracket, would instead give cubic \(E/12\). This
+example exhibits a genuinely nonassociative, non-Bruck germ requiring
+both \(\beta\) and \(T\).
 
-\section{Acknowledgment}\label{acknowledgment}
+\section*{Acknowledgment}\label{acknowledgment}
 
-An OpenAI assistant prepared the manuscript from the project research
-proof and independently checked the exact matrix regressions.
+An OpenAI assistant assisted Mira in preparing the manuscript.
 
-\section{References}\label{references}
+\par\smallskip
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
-\begin{itemize}
-\tightlist
-\item
-  {[}Va00{]} A. Vanžurová,
-  \href{https://ftp.gwdg.de/pub/misc/EMIS/proceedings/CDGD2000/pdf/K_Vanzurova.pdf}{\emph{A
-  contribution to local Bol loops}}, \emph{Steps in Differential
-  Geometry} (2000), 393--399, §1, especially pp.~393--394 and equation
-  (1).
-\item
-  {[}Fi07{]} Á. Figula,
-  \href{https://math.unideb.hu/sites/default/files/upload_documents/publicationes2007.pdf}{\emph{3-dimensional
-  Bol loops corresponding to solvable Lie triple systems}}, §2
-  (translation sections and tangent operations) and §5.1 (nilpotent
-  cases).
-\item
-  {[}N02{]} G. P. Nagy,
-  \href{https://doi.org/10.1007/BF02941666}{\emph{The
-  Campbell--Hausdorff series of local analytic Bruck loops}}, \emph{Abh.
-  Math. Sem. Hamburg} 72 (2002), 79--87.
-\item
-  {[}MPIS14{]} J. Mostovoy, J. M. Pérez-Izquierdo and I. P. Shestakov,
-  \href{https://doi.org/10.1007/s13373-013-0049-8}{\emph{Hopf algebras
-  in non-associative Lie theory}}, \emph{Bull. Math. Sci.} 4 (2014),
-  §§4.6 and 5.4.
-\item
-  {[}MPIS17{]} J. Mostovoy, J. M. Pérez-Izquierdo and I. P. Shestakov,
-  \href{https://arxiv.org/html/1605.00953v1}{\emph{A non-associative
-  Baker--Campbell--Hausdorff formula}}, Proposition 3.9 and Theorem
-  3.11.
-\end{itemize}
+\begin{thebibliography}{MPIS17}\label{references}
+\bibitem[Va00]{Va00} A. Vanžurová,
+\href{https://ftp.gwdg.de/pub/misc/EMIS/proceedings/CDGD2000/pdf/K_Vanzurova.pdf}{\emph{A
+contribution to local Bol loops}}, \emph{Steps in Differential Geometry}
+(2000), 393--399.
+
+\bibitem[Fi07]{Fi07} Á. Figula,
+\href{https://math.unideb.hu/sites/default/files/upload_documents/publicationes2007.pdf}{\emph{3-dimensional
+Bol loops corresponding to solvable Lie triple systems}}.
+
+\bibitem[N02]{N02} G. P. Nagy,
+\href{https://doi.org/10.1007/BF02941666}{\emph{The Campbell--Hausdorff
+series of local analytic Bruck loops}}, \emph{Abh. Math. Sem. Hamburg}
+72 (2002), 79--87.
+
+\bibitem[MPIS14]{MPIS14} J. Mostovoy, J. M. Pérez-Izquierdo and I. P.
+Shestakov, \href{https://doi.org/10.1007/s13373-013-0049-8}{\emph{Hopf
+algebras in non-associative Lie theory}}, \emph{Bull. Math. Sci.} 4
+(2014).
+
+\bibitem[MPIS17]{MPIS17} J. Mostovoy, J. M. Pérez-Izquierdo and I. P.
+Shestakov, \href{https://arxiv.org/html/1605.00953v1}{\emph{A
+non-associative Baker--Campbell--Hausdorff formula}}.
+\end{thebibliography}
 
 \end{document}

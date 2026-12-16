@@ -39,7 +39,8 @@
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -61,60 +62,66 @@ two}
 \maketitle
 
 \begin{abstract}
-An auxiliary linear order does not increase first-order expressive power on the class of all finite unary-colored graphs of maximum degree two, provided the sentence is invariant under the choice of order. Arbitrary mixtures of path and cycle components are allowed. A parity argument permits a local swap of matching long corridors in any fixed outside graph. We use these swaps to match a bounded collection of cycle cuts, and then use locality after encoding the components as a hollow tree.
+Over any fixed finite unary-color vocabulary, order-invariant first-order sentences have no more expressive power than ordinary first-order sentences on finite nonempty simple graphs of maximum degree two, allowing arbitrary mixtures of paths, cycles, and isolated vertices. Using constant-depth parity lower bounds, we prove a uniform corridor-swap lemma independent of the outside graph, merge long cycles within first-order-definable regions until their number is bounded in terms of the sentence and the vocabulary, encode the result as a padded hollow tree (an ordered tree keeping only sibling succession and parent links to extreme children), and apply Grange--Segoufin's collapse with Hanf locality.
 \end{abstract}
 
-\subsection{Why cycles matter}\label{why-cycles-matter}
+\section{Why cycles matter}\label{why-cycles-matter}
 
 A linear order supplies a global reference for interpreting a graph. A
 sentence that does not depend on the chosen order may still use that
-reference in its proof of a property. When the graph consists of
-arbitrary colored paths and cycles, a direct reduction to strings must
-remember where a cycle closes and may introduce extra choices visible to
-the formula. The construction below uses order invariance to change the
-graph's presentation before eliminating these choices.
+reference internally. Grange and Segoufin~\cite{GS20} proved that
+order-invariant first-order logic collapses to ordinary first-order
+logic on colored hollow trees. On graph classes of bounded degree,
+Ghasemi and Grange~\cite{GG26} studied the cluster fragment. Passing
+from hollow trees to all colored graphs of maximum degree two for full
+first-order logic requires handling arbitrary mixtures of paths and
+cycles. A direct reduction to strings or tree rows must record where
+each cycle closes without introducing extra cut choices visible to the
+formula. The construction below uses order invariance to normalize the
+cycles before eliminating these choices.
 
-\textbf{Theorem.} Fix a finite unary-color vocabulary. On all finite
-nonempty colored simple graphs of maximum degree two, every first-order
-sentence invariant under the choice of auxiliary linear order has an
-equivalent first-order sentence without that order.
+\begin{theorem}\label{thm:main}
+Fix a finite unary-color vocabulary. On all finite nonempty colored
+simple graphs of maximum degree two, every first-order sentence
+invariant under the choice of auxiliary linear order has an equivalent
+first-order sentence without that order.
+\end{theorem}
 
-A small example illustrates the encoding. A red-blue-red-blue cycle can
-be represented by a row of four corresponding colored vertices. The
-specially colored parent has edges only to the row's ends; the decoder
-joins these ends to restore the cycle. In contrast, an original path is
-placed in a row padded with dummy colors, with no cycle closure. The
-proof must align the local data near cut ends across arbitrarily many
-components. The following swap lemma is the first step.
+To align the local data near cycle cuts across arbitrarily many
+components, we first establish a uniform local swap lemma for matching
+corridors.
 
-\subsection{Matching corridors}\label{matching-corridors}
+\section{Matching corridors}\label{matching-corridors}
 
-\subsubsection{Lemma}\label{lemma}
-
+\begin{lemma}\label{lemma}
 Fix a finite unary-color vocabulary and a quantifier rank \(q\). There
-is \(L_q\), independent of the outside graph and the word of colors,
-with the following property. In a finite simple colored graph
+is \(L_q\ge 2\), independent of the outside graph and the word of
+colors, with the following property. In a finite simple colored graph,
 distinguish two disjoint paths of the same length \(\ell\ge L_q\)
-vertices, named \((i,0),(i,1)\) for \(1\le i\le\ell\). For each \(i\),
-the two vertices carry the same unary colors. Their internal graph
-consists exactly of the two rails, and only the four endpoints can have
-additional neighbors. Specify any fixed graph on the remaining vertices,
-any fixed attachments to the initial two endpoints, and any fixed
-attachments to the final two endpoints. We allow several attachments at
-a port; no extra edge has both endpoints among the four ports in the
-basic statement. Compare the straight graph \(G_0\) with \(G_1\), which
-interchanges the final two attachments and changes nothing else. Then
-the graphs agree on every sentence of rank at most \(q\) which is
-order-invariant on a class containing both. In particular this holds for
-the full degree-at-most-\(d\) class when both graphs belong to it.
+vertices, named \((i,0),(i,1)\) for \(1\le i\le\ell\), so the four
+endpoints \((1,0),(1,1),(\ell,0),(\ell,1)\) are distinct. For each
+\(i\), the two vertices carry the same unary colors. Their internal
+graph consists exactly of the two rails, and only the four endpoints can
+have additional neighbors. Specify any fixed graph on the remaining
+vertices, any fixed attachments to the initial two endpoints, and any
+fixed attachments to the final two endpoints. We allow several
+attachments at a port. In the basic statement, no extra edge has both
+endpoints among the four ports. Compare the straight graph \(G_0\) with
+\(G_1\), which interchanges the final two attachments and changes
+nothing else. Then the graphs agree on every sentence of rank at most
+\(q\) which is order-invariant on a class containing both. In particular
+this holds for the full degree-at-most-\(d\) class when both graphs
+belong to it.
+\end{lemma}
 
-The case with fixed extra endpoint-to-endpoint edges also holds if they
-are treated as part of the attachments and relabeled according to the
-same final-port transposition; the two output graphs must still be valid
-simple graphs in the promised class. The statement concerns matching
-colored corridors, not an arbitrary same-type edge rewire.
+The case with fixed extra endpoint-to-endpoint edges also holds when
+those edges are treated as part of the attachments and relabeled
+according to the same final-port transposition, provided the two output
+graphs remain valid simple graphs in the promised class. The statement
+applies to matching colored corridors and does not claim an arbitrary
+same-type edge rewire.
 
-\subsubsection{Proof}\label{proof}
+\subsection*{Proof}\label{proof}
 
 For bits \(b_1,\ldots,b_{\ell-1}\), let \(X_b\) have edge \[
  \{(i,t),(i+1,t\mathbin{\oplus}b_i)\}\qquad(1\le i<\ell,\ t=0,1)
@@ -177,13 +184,10 @@ order tests, and last flag are constants. Among the finite list of
 type-union sentences one may take a uniform maximum depth and polynomial
 exponent, independently of the prescribed word, including nonuniform
 choices of colors and sentences. The nonuniform constant-depth parity
-lower bound (Furst--Saxe--Sipser,
-\href{https://wiki.epfl.ch/edicpublic/documents/Candidacy\%20exam/Furst\%20Saxe\%20Sipser\%20-\%201984\%20-\%20Parity\%20circuits\%20and\%20the\%20polynomial-time\%20hierarchy.pdf}{1984
-primary paper}; see Håstad's
-\href{https://johanhastad.se/largesmalldepth.pdf}{1986 primary paper}
-for a quantitative version) rules this out for every sufficiently large
-\(\ell-1\). This proves the uniform collision lemma without charging the
-size of \(H\).
+lower bound of Furst, Saxe, and Sipser~\cite{FSS84} (see
+Håstad~\cite{Has86} for a quantitative version) rules this out for every
+sufficiently large \(\ell-1\). This proves the uniform collision lemma
+without charging the size of \(H\).
 
 Now choose opposite-parity \(W_b,W_{b'}\) given by the lemma. Their
 disjoint ordered sums with the same \(H\) are \(Q\)-equivalent: combine
@@ -195,61 +199,84 @@ agree on the original rank-\(q\) sentence. Order invariance on their two
 underlying graph isomorphism classes gives agreement of \(G_0,G_1\), as
 claimed.
 
-\subsection{The degree-two reduction}\label{the-degree-two-reduction}
+\section{The degree-two reduction}\label{the-degree-two-reduction}
 
-\subsubsection{Decoder first, then the two locality
+\subsection{Decoder first, then the two locality
 scales}\label{decoder-first-then-the-two-locality-scales}
 
-Refine the unary labels into a finite alphabet \(\Sigma\) of color
-vectors. It suffices to handle a fixed invariant sentence \(\varphi\) of
-rank \(q\). We use the hollow-tree model of Grange--Segoufin,
-\href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CSL.2020.23}{CSL
-2020, §2.2 and Theorem 1}. A hollow tree is obtained from an ordered
-unranked tree by retaining undirected sibling succession \(E\) and
-retaining the directed parent relation \(S\) only to the first and last
-child of each siblinghood. Its degree is at most four. The source
-theorem eliminates an invariant order on any finite alphabet of such
+Let \(\Sigma\) be the finite alphabet of color vectors (truth
+assignments to the original unary predicates). It suffices to handle a
+fixed order-invariant sentence \(\varphi\) of rank \(q\). We use the
+hollow-tree model of Grange and Segoufin~\cite[§2.2 and Theorem~1]{GS20}.
+A hollow tree is obtained from an ordered unranked tree by retaining
+undirected sibling succession \(E\) and retaining the directed parent
+relation \(S\) only to the first and last child of each siblinghood. Its
+degree is at most four. Grange--Segoufin's collapse
+theorem~\cite[Theorem~1]{GS20} eliminates an invariant linear order on
+any finite alphabet of colored hollow trees.
+
+Keep the original unary predicates alongside \(E\) and \(S\), and add a
+fixed finite set of fresh unary predicates for artificial roles,
+including \(\mathtt{cycleparent}\). Truth assignments to this combined
+unary signature form a finite label alphabet for hollow trees. On
+\textbf{any} finite relational structure in this signature, treat every
+vertex satisfying none of the artificial unary predicates as genuinely
+colored, keeping its original unary colors (so each genuine vertex has a
+well-defined vector in \(\Sigma\)). Decode a graph on the genuinely
+colored vertices by joining two distinct genuinely colored vertices
+\(x\) and \(y\) whenever \(E(x,y)\) holds, \(E(y,x)\) holds, or there is
+a vertex \(z\) satisfying \(\mathtt{cycleparent}(z)\), \(S(z,x)\), and
+\(S(z,y)\). This decoded adjacency is symmetric and irreflexive by
+definition, so the decoded structure is always a simple undirected graph
+over the original unary vocabulary. With an ambient linear order
+present, restrict it to the genuinely colored vertices as the decoded
+order. Over \textbf{all} input relational structures in this signature,
+guard the pullback of \(\varphi\) by the order-free FO assertion that
+the decoded graph is nonempty and has maximum degree at most two,
+outputting false otherwise. This guarded sentence is globally
+order-invariant. Any structure failing the guard evaluates to false
+under every linear order, and on any structure passing the guard every
+ambient linear order merely restricts to a linear order on the same
+valid decoded graph, on which \(\varphi\) is order-invariant. In
+particular the hypothesis holds whether Grange--Segoufin's collapse
+theorem~\cite[Theorem~1]{GS20} is applied with global order invariance
+or relative to colored hollow trees. Applying it yields an ordinary FO
+sentence \(\psi\) equivalent to the guarded pullback on colored hollow
 trees.
 
-Add a fixed set of colors for artificial vertices, including one color
-\(\mathtt{cycleparent}\). Decode a graph by taking the genuinely colored
-vertices, retaining their \(E\)-edges, and also joining any two distinct
-genuinely colored vertices with a common \(S\)-parent of color
-\(\mathtt{cycleparent}\). Make the adjacency symmetric and irreflexive.
-With an ambient order present, use its restriction as the decoded order.
-Over \textbf{all} input relational structures, guard the pullback of
-\(\varphi\) by the order-free FO assertion that the decode is nonempty
-and has degree at most two; otherwise output false. This guarded
-sentence is globally order-invariant, since on every guard-passing
-structure any additional order merely orders the same valid decoded
-graph. In particular the hypothesis is satisfied whether the source
-collapse is used with global invariance or relative to hollow trees. By
-the source theorem the guarded pullback has an ordinary FO equivalent
-\(\psi\) on colored hollow trees.
+A small example illustrates the encoding. A red-blue-red-blue cycle is
+represented by a row of four corresponding colored vertices under a
+\(\mathtt{cycleparent}\) with \(S\)-edges only to the row's two ends.
+The decoder joins those two ends to restore the cycle. An original path
+is placed in a row padded with dummy colors and has no cycle closure.
 
 Fix \(r\ge1\) and \(T\ge1\) giving bounded-degree Hanf threshold
 locality for \(\psi\) on graphs of Gaifman degree at most four (equality
-of counts of rooted \(r\)-types truncated at \(T\) suffices). We use the
-classical finite Hanf threshold lemma, as used in Ghasemi--Grange,
-finite Hanf theorem (Fagin--Stockmeyer--Vardi, Theorem 4.3). The
-neighborhood is the induced rooted relational ball, including the
+of counts of rooted \(r\)-types truncated at \(T\) suffices). We apply
+the finite Hanf threshold theorem~\cite[Theorem~4.3]{FSV95}, as used for
+bounded-degree order-invariant logic by Ghasemi and Grange~\cite{GG26}.
+The neighborhood is the induced rooted relational ball, including the
 \(E,S\) distinctions. Take \[
  \rho=2r+2,\qquad L\ \ge\ \max\{L_q,\,2\rho+4\},
-\] where \(L_q\) is the switch threshold for the original sentence rank
-and colors. A connected component is \textbf{short} if it has at most
-\(L+1\) vertices, \textbf{long} otherwise. Put \(K=|\Sigma|^L\),
-\(C=K(2r+2)\), and choose \(\Theta\ge T+C\). The order of choices is
-important: neither \(\psi\), its alphabet nor the Hanf parameters depend
-on the number of long components or on \(L\).
+\] where \(L_q\ge 2\) is the switch threshold from Lemma~\ref{lemma} for
+the original sentence rank and colors. A connected component is
+\textbf{short} if it has at most \(L+1\) vertices and \textbf{long}
+otherwise. Put \(K=|\Sigma|^L\), \(C=K(2r+2)\), and choose
+\(\Theta\ge T+C\). The order of choices is important because neither
+\(\psi\), its alphabet, nor the Hanf parameters depend on the number of
+long components or on \(L\).
 
-\subsubsection{FO-visible port regions}\label{fo-visible-port-regions}
+\subsection{FO-visible port regions}\label{fo-visible-port-regions}
 
 In the long components an occurrence of a \textbf{port word} \(w\)
 consists of an oriented simple path on \(L+1\) vertices, the first \(L\)
 having the colors of \(w\). The last edge is the port to be cut when
 applying a switch. The last vertex's color is not part of \(w\). This
-definition allows a word to begin at a path endpoint. Construct a finite
-undirected \textbf{type graph} as follows:
+definition allows a word to begin at a path endpoint. Here a simple path
+means a path with no repeated vertices and need not be induced, so every
+cycle of length \(L+2\) contains simple \((L+2)\)-vertex paths.
+Construct a finite undirected \textbf{type graph} by the following
+rules.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -258,12 +285,13 @@ undirected \textbf{type graph} as follows:
   Its vertices are the words \(w\in\Sigma^L\) that occur as ports.
 \item
   Join the two consecutive \(L\)-windows of every oriented simple
-  \(L+2\)-vertex path in a long component. Both windows then have their
-  requisite next vertex.
+  \((L+2)\)-vertex path in a long component. Both windows then have
+  their requisite next vertex.
 \item
   Join \(w\) to its reversal if \(w\) is the middle \(L\) vertices of a
-  simple \(L+2\)-vertex path. Both ends of the middle window have an
-  available outward edge, so both orientations are legal port words.
+  simple \((L+2)\)-vertex path in a long component. Both ends of the
+  middle window have an available outward edge, so both orientations are
+  legal port words.
 \item
   Mark each \(w\) witnessed by a port beginning at a vertex of degree
   one.
@@ -293,40 +321,44 @@ an actual long path if and only if it contains a marked type: any long
 path has a first port beginning at a degree-one endpoint, and a long
 cycle has no degree-one vertex.
 
-\subsubsection{Normalize cycles without losing
+\subsection{Normalize cycles without losing
 footprints}\label{normalize-cycles-without-losing-footprints}
 
-If two different long components share a port word \(w\), apply the
-parity switch to the two disjoint occurrences of its first \(L\)
+If two different long components share a port word \(w\), apply
+Lemma~\ref{lemma} to the two disjoint occurrences of its first \(L\)
 vertices and cut at their \textbf{last} edges to their respective next
-vertices. This is precisely the final attachment switch; the initial
-attachments and all exterior data are kept fixed. Joining two cycles
-this way gives one cycle; joining a cycle and a path gives one path with
+vertices. This is precisely the final attachment switch, keeping the
+initial attachments and all exterior data fixed. Joining two cycles this
+way gives one cycle, and joining a cycle and a path gives one path with
 the original two path endpoints. In both cases the new component
 consists of all vertices of the two old ones and is still long. No
 switch between two paths is needed. The paths used as corridors are
-induced: a long degree-two component has no chord, and its length is
-bigger than the corridor plus one. Its port's next vertex is outside the
-two rails. The hypotheses of the parity switch thus hold.
+induced because a long degree-two component has at least \(L+2\)
+vertices and no chords, and the two corridors lie in distinct components
+with no extra edges among the four ports. Each port's next vertex lies
+outside the two rails. The hypotheses of Lemma~\ref{lemma} thus hold.
 
 Two preservation facts about these mergers are needed.
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Port footprint union.} Every oriented \(L+1\)-vertex subpath
+  \textbf{Port footprint union.} Every oriented \((L+1)\)-vertex subpath
   crossing a new edge, read in the direction from the end of a corridor
   to its new successor, uses at most \(L\) vertices on the corridor
   side, which form a suffix of the matched word. Replace that suffix
   with the equal suffix at the other corridor to get the old oriented
-  subpath with the same colors. Reverse this argument for the opposite
-  traversal, and for old edges replaced by new. A subpath of \(L\) edges
-  cannot cross both switched edges: in the merged component their route
-  through one former cycle traverses its \(n-1\ge L+1\) remaining edges
-  between the cut endpoints; for two cycles both routes have this
-  property. All other subpaths are unaffected. Thus the new component
-  has exactly the union of the old port-word sets. This argument uses
-  the \emph{end} of \(w\), not its midpoint.
+  subpath with the same colors. Because every long cycle has length
+  \(n\ge L+2\), this replaced \((L+1)\)-vertex subpath has no repeated
+  vertices and remains simple on cycles. Reverse this argument for the
+  opposite traversal and for old edges replaced by new. A subpath of
+  \(L\) edges cannot cross both switched edges because in the merged
+  component their route through one former cycle traverses its
+  \(n-1\ge L+1\) remaining edges between the cut endpoints, and for two
+  cycles both routes have this property. All other subpaths are
+  unaffected. Thus the new component has exactly the union of the old
+  port-word sets. This argument relies on cutting at the \emph{end} of
+  \(w\) (the midpoint cut comes only later for the encoding).
 \item
   \textbf{Preservation of the rooted \(\rho\)-type multiset.} A possibly
   changed ball has its center within distance \(\rho\) of one of the
@@ -366,14 +398,23 @@ length at least \(2r+2\) on both sides. Short cycles may instead be
 opened at any chosen edge of a fixed canonical representative of their
 isomorphism type.
 
-\subsubsection{The padded hollow encoding and its
+\subsection{The padded hollow encoding and its
 counts}\label{the-padded-hollow-encoding-and-its-counts}
 
 A finite FO description of the original graph sufficient for \(\varphi\)
-will consist of: - capped counts of each short component isomorphism
-type, at cap \(M\ge2^q\); - counts of rooted \(\rho\)-types of vertices
-\textbf{in long components}, truncated at \(\Theta\); - the FO truth
-values specifying the type graph and its marks.
+records three items.
+
+\begin{itemize}
+\tightlist
+\item
+  Capped counts of each short-component isomorphism type, at cap
+  \(M\ge2^q\).
+\item
+  Counts of rooted \(\rho\)-types of vertices \textbf{in long
+  components}, truncated at \(\Theta\).
+\item
+  The FO truth values specifying the type graph and its marks.
+\end{itemize}
 
 These are finitely many original-language FO tests. For the second
 group, bounded degree makes the rooted \(\rho\)-types finite and
@@ -408,13 +449,18 @@ graph as a colored hollow tree of height two:
   the hollow tree the \(S\)-edges to its two child endpoints record
   exactly the edge that the decoder restores.
 \item
-  On the root's own child row, put the path-parent and cycleparents with
-  \(B\) fresh dummy children before and after each, and \(B\) additional
-  dummy children at the two ends. Give the root and the different kinds
-  of dummy vertices fixed fresh colors. Choose the same ordering of
-  paired cycleparents in the two encodings. Each row uses the source's
-  hollow convention: the parent has an \(S\)-edge only to the endpoints
-  of that entire row.
+  On the root's own child row, put the path-parent and
+  \(\mathtt{cycleparent}\) vertices with \(B\) fresh dummy children
+  before and after each, and \(B\) additional dummy children at the two
+  ends. Assign fixed fresh colors to the root, the path-parent, the
+  \(\mathtt{cycleparent}\) vertices, the top-row dummies (one shared
+  color), and the path-row dummies (one shared color across all inner
+  and outer runs). Using one shared color on the path row ensures that
+  no \(r\)-ball in an inner dummy run detects whether its adjacent
+  component lies at an end of the path row. Choose the same ordering of
+  paired \(\mathtt{cycleparent}\) vertices in the two encodings. Each
+  row follows the hollow-tree convention, with an \(S\)-edge from the
+  parent only to the first and last vertices of that entire row.
 \end{itemize}
 
 The decoder returns exactly the normalized graph: dummy separators break
@@ -439,22 +485,36 @@ Thus all these counts agree exactly, including the case with no long
 components.
 
 \textbf{The remaining dummy centers on the path row and all genuinely
-colored short-component centers.} All true short vertices have matching
-complete short components and uniform dummy surroundings in the path
-row, or matched parent/row copies in a cycle row. Each non-outer dummy
-run on the path row is assigned to its one neighboring path endpoint,
-\(B\) dummies per endpoint. A ball in such a run can see original
-vertices near that endpoint but never another component across the
-padding; nor can it see the path-parent through the outside padding. Its
-type is determined by its distance along the run and the endpoint's
-\(2r+2\)-collar. The short endpoints match exactly. The profile of long
-endpoints and their collars is included in the rooted \(\rho\)-profiles
-of long components (degree one is visible). It agrees after truncation
-at \(\Theta\), hence at \(T\). Each endpoint collar contributes a fixed
-nonnegative integer vector of dummy-type counts; such a sum respects
-agreement after truncation at \(T\). So the dummy counts agree at \(T\).
-Arbitrary ordering or direction of the path components causes no change
-here, because \(E\) is symmetric and the padding is symmetric.
+colored short-component centers.} All genuinely colored short-component
+vertices belong either to matched short cycle rows with matched
+\(\mathtt{cycleparent}\) surroundings or to matched short path
+components (including isolated vertices of degree zero) on the path row.
+Each non-outer \(B\)-dummy run on the path row belongs to its adjacent
+path-component side, giving two runs for an isolated vertex and one run
+per degree-one endpoint for every path component with at least two
+vertices. Because \(B>4r+4>r\) and all path-row dummies share one color,
+an \(r\)-ball centered in a short path component or in either of its two
+flanking \(B\)-dummy runs can see only that short component together with
+uniform path-row dummies extending past its ends. It can reach neither
+another component across the \(2B\)-dummy separation nor the path-parent
+through the outer padding. Since both encodings contain the exact same
+multiset of short components, all genuinely colored short-component
+centers and all \(B\)-dummy runs flanking short path components yield
+exact agreement of \(r\)-type counts. Each remaining non-outer
+\(B\)-dummy run is adjacent to a degree-one endpoint of a long path
+component (which has at least \(L+2>4r+4\) vertices). An \(r\)-ball in
+such a run sees at most \(r\) original vertices into that long path and
+only uniform path-row dummies outward, so its \(r\)-type is determined
+by its distance along the run and the endpoint's rooted \(\rho\)-type
+(degree one and the \((2r+2)\)-collar are visible within radius
+\(\rho\)). The counts of rooted \(\rho\)-types of long degree-one
+endpoints are part of the long-component \(\rho\)-profile and therefore
+agree after truncation at \(\Theta\), hence at \(T\). Each such endpoint
+\(\rho\)-type contributes a fixed nonnegative integer vector of dummy
+\(r\)-type counts, and summing such vectors preserves agreement after
+truncation at \(T\). Arbitrary ordering or orientation of the path
+components leaves all counts unchanged because \(E\) is symmetric and
+all path-row dummy runs have the same color and length \(B\).
 
 \textbf{Genuinely colored long-component centers.} First count their
 \emph{base} \(r\)-types before the cycle cut corrections: on a path, use
@@ -488,48 +548,56 @@ The two hollow encodings now satisfy the Hanf condition for \(\psi\);
 hence the guarded pullback of \(\varphi\) has the same truth on their
 two valid decodes. All earlier graph changes preserved \(\varphi\), so
 the original graphs agree. Taking the finite disjunction of original FO
-signature descriptions with positive truth supplies the required FO
-formula.
+signature descriptions realized by graphs satisfying \(\varphi\)
+supplies the required FO formula.
 
-\subsubsection{Scope and boundary
+\subsection{Scope and boundary
 checks}\label{scope-and-boundary-checks}
 
 The proof permits arbitrarily varying colors, any number of components,
 short cycles, isolated points, and the absence of paths. It does not
 assume an FO choice of cut, direction, ordering or connected-component
-relation. Those choices are for equivalence proofs; the finite signature
-alone gives an order-free sentence. The exact residual use of degree two
-is that all long components are simple rows or cycles, that a single end
-splice merges a cycle with a row, and that the resulting hidden parent
-closure is a hollow tree row. These mechanisms do not automatically
-extend to unbounded branching even at degree three.
+relation. Those choices are used only in the equivalence proof, and the
+finite signature alone gives an order-free sentence. The exact residual
+use of degree two is that all long components are simple rows or
+cycles, that a single end splice merges a cycle with a row, and that the
+resulting hidden parent closure is a hollow tree row. These mechanisms
+do not automatically extend to unbounded branching even at degree three.
 
-\subsection{References and
-acknowledgment}\label{references-and-acknowledgment}
+\section*{Acknowledgments}
 
-\begin{itemize}
-\tightlist
-\item
-  Julien Grange and Luc Segoufin,
-  \href{https://doi.org/10.4230/LIPIcs.CSL.2020.23}{\emph{Order-Invariant
-  First-Order Logic over Hollow Trees}}, CSL 2020, Theorem 1 and §2.2.
-\item
-  Ronald Fagin, Larry Stockmeyer and Moshe Vardi,
-  \href{https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-infcom95.pdf}{\emph{On
-  Monadic NP vs.~Monadic co-NP}}, 1995, Theorem 4.3.
-\item
-  Fatemeh Ghasemi and Julien Grange,
-  \href{https://doi.org/10.4230/LIPIcs.MFCS.2026.71}{\emph{Order-Invariant
-  Cluster First-Order Logic on Graph Classes of Bounded Degree}}, MFCS
-  2026. The result here concerns full first-order logic, not the cluster
-  fragment.
-\item
-  Merrick Furst, James B. Saxe and Michael Sipser, \emph{Parity,
-  Circuits, and the Polynomial-Time Hierarchy}, Mathematical Systems
-  Theory 17 (1984), pp.~13--27.
-\end{itemize}
+An OpenAI assistant drafted this exposition.
 
-An OpenAI assistant prepared this exposition from the project's research
-proof and replayed finite checks.
+\par\smallskip
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
+
+\begin{thebibliography}{9}\label{references-and-acknowledgment}
+
+\bibitem{FSV95}
+Ronald Fagin, Larry Stockmeyer, and Moshe Vardi,
+\href{https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-infcom95.pdf}{\emph{On
+Monadic NP vs.~Monadic co-NP}}, 1995, Theorem~4.3.
+
+\bibitem{FSS84}
+Merrick Furst, James B. Saxe, and Michael Sipser, \emph{Parity,
+Circuits, and the Polynomial-Time Hierarchy}, Mathematical Systems
+Theory 17 (1984), pp.~13--27. \href{https://doi.org/10.1007/BF01744431}{Article}.
+
+\bibitem{GG26}
+Fatemeh Ghasemi and Julien Grange,
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2026.71}{\emph{Order-Invariant
+Cluster First-Order Logic on Graph Classes of Bounded Degree}}, MFCS
+2026.
+
+\bibitem{GS20}
+Julien Grange and Luc Segoufin,
+\href{https://doi.org/10.4230/LIPIcs.CSL.2020.23}{\emph{Order-Invariant
+First-Order Logic over Hollow Trees}}, CSL 2020, Theorem~1 and §2.2.
+
+\bibitem{Has86}
+Johan Håstad,
+\href{https://johanhastad.se/largesmalldepth.pdf}{\emph{Almost Optimal Lower Bounds for Small Depth Circuits}}, 1986.
+
+\end{thebibliography}
 
 \end{document}

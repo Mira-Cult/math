@@ -9,7 +9,7 @@
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[utf8]{inputenc}
-  
+
 \else % if luatex or xetex
   \usepackage{unicode-math} % this also loads fontspec
   \defaultfontfeatures{Scale=MatchLowercase}
@@ -49,7 +49,7 @@
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\newtheorem{theorem}{Theorem}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -77,8 +77,8 @@ adaptive query procedure can be preserved on every input word by a randomized
 nonadaptive procedure with the same query cap. The factor is $3/8$ for three
 queries and $3/14$ for four. The complete binary address tree witnesses both
 bounds, even if the simulator is allowed unequal success probabilities on
-different words. The three-query proof is analytic; the four-query proof uses
-two exact finite integer certificates.
+different words. The three-query proof is analytic, and the four-query proof
+uses two exact finite integer certificates~\cite{MiraTransfer}.
 \end{abstract}
 
 \section{The simulation problem}\label{the-simulation-problem}
@@ -90,36 +90,68 @@ with useful confidence on every input? The standard strategy guesses
 both earlier replies, reads the positions on the guessed path, and
 outputs a fair sign if a guess fails. This preserves only one quarter of
 the original advantage. We ask how much better a mixture of query sets
-can do at the same query cap.
+can do at the same query cap. Applied to each message bit in turn, a
+universal simulator turns any adaptive binary locally decodable code
+decoder into a nonadaptive one on the same code and multiplies its
+decoding advantage by the same factor.
 
-Let \(a(x)=\mathbb E[A(x)]\) for a randomized sign-output procedure
-\(A\) on binary words. The expectation is over the procedure's private
-coins; the word \(x\) is fixed. Let \(\lambda_q\) be the largest
-\(\lambda\ge0\) such that every adaptive procedure with at most \(q\)
-queries on each execution has a randomized nonadaptive simulator \(B\)
-making at most \(q\) queries, with \(\mathbb E[B(x)]=\lambda a(x)\) for
-every word \(x\). We allow arbitrary mixtures of deterministic
-decision trees. The extra random choices in the constructions use fair bits
-with almost-sure termination and no fixed time limit on coin sampling.
-Only oracle queries count against the cap.
+Fix a finite input length \(n\ge 1\). A randomized \(\{-1,1\}\)-valued
+procedure \(A\) on \(\{0,1\}^n\) has signed expectation
+\(a(x)=\mathbb E[A(x)]\) on each fixed word \(x\in\{0,1\}^n\), where
+the expectation is over the procedure's private coins. An adaptive
+\(q\)-query procedure is a probability mixture of deterministic
+decision trees on \(\{0,1\}^n\) that make at most \(q\) coordinate
+queries on every execution path. A nonadaptive \(q\)-query simulator is
+a probability mixture of pairs \((S,h)\) with
+\(S\subseteq\{1,\ldots,n\}\), \(|S|\le q\), and
+\(h\colon\{0,1\}^S\to\{-1,1\}\), so all queried coordinates are chosen
+before reading any input bit. Let \(\lambda_q\) be the largest
+\(\lambda\ge 0\) such that for every \(n\ge 1\) and every adaptive
+\(q\)-query procedure \(A\) on \(\{0,1\}^n\), there exists a
+nonadaptive \(q\)-query simulator \(B\) satisfying
+\(\mathbb E[B(x)]=\lambda a(x)\) for all \(x\in\{0,1\}^n\). The extra
+random choices in the constructions use fair bits with almost-sure
+termination and no fixed time limit on coin sampling. Only oracle
+queries count against the cap.
 
-\textbf{Theorem.} We have \(\lambda_3=3/8\) and \(\lambda_4=3/14\). On
-the complete depth-\(q\) binary address function, the corresponding
-optimal worst-case nonadaptive success probabilities are \(11/16\) and
-\(17/28\), even without the proportionality requirement.
+The complete \(q\)-query binary address function \(f\) acts on
+\(2^q-1\) binary coordinates arranged in a full binary tree with
+\(q-1\) levels of internal selectors and \(2^{q-1}\) leaves. Starting
+at the root, each selector chooses one of its two children, and \(f\)
+returns the sign in \(\{-1,1\}\) associated with the datum at the
+selected leaf.
 
-The complete address function follows \(q-1\) levels of selectors and
-returns the datum at the selected leaf. It suffices to analyze this one
-function. Fix the private coins of a general adaptive procedure.
-Substitute its query coordinates into the selector positions of the
-complete tree. At each last query the output is a signed literal of the
-queried bit or a constant. Use that literal or constant as the data at
-the corresponding leaf, and pad early stops with constants. Repeated
-coordinates may make some reply histories impossible, and those
-histories can be filled arbitrarily. Substitution is exact on every
-word, and each nonadaptive address read becomes a physical query or a
-constant, with repeated coordinates read once. Averaging over the fixed
-coins proves the universal transfer. The address function itself
+\begin{theorem}
+We have \(\lambda_3=3/8\) and \(\lambda_4=3/14\). On the complete
+\(q\)-query binary address function \(f\), the optimal worst-case
+nonadaptive success probability \(\min_x\mathbb P[B(x)=f(x)]\) is
+\(11/16\) for \(q=3\) and \(17/28\) for \(q=4\), even without the
+proportionality requirement.
+\end{theorem}
+
+It suffices to analyze the complete \(q\)-query binary address
+function. Fix the private coins of an adaptive \(q\)-query procedure
+\(A\) on \(\{0,1\}^n\) to obtain a deterministic decision tree \(T\),
+and embed \(T\) into the \(2^q-1\) virtual coordinates of the complete
+tree as follows. At each reachable internal node where \(T\) makes a
+query, place that queried coordinate of \(x\) as the virtual selector.
+At any reachable node where \(T\) stops early with a constant output,
+fill all selectors below it with fixed constants and all leaves below
+it with that constant output. At each reachable leaf after \(q-1\)
+selector replies, \(T\) makes at most one further query, so its output
+is a constant or a signed literal of a single bit of \(x\). Place that
+constant or signed literal at the leaf. Repeated coordinate queries
+along a path can make a reply history impossible under \(T\), meaning
+no word \(x\in\{0,1\}^n\) follows it. Fill every selector and leaf
+position in an impossible history with a fixed constant independent of
+\(x\). Because no input enters an impossible history, the active path
+in the virtual tree reproduces \(T(x)\) identically on every
+\(x\in\{0,1\}^n\). Moreover, every virtual coordinate is either a fixed
+constant or a signed literal of one bit of \(x\). Each virtual read of
+a nonadaptive simulator for \(f\) therefore requires at most one
+physical query to \(x\), with repeated physical coordinates queried
+once and negations applied locally. Averaging over the private coins of
+\(A\) proves the universal transfer. The address function itself
 establishes sharpness.
 
 \section{Three queries}\label{three-queries}
@@ -156,75 +188,105 @@ Put the uniform law on the seven signs and define
   W=\sum_{b,c}z_{bc}(1+2br+2cs_b+3bc\,r s_b).
 \]
 For any fixed set \(S\) of at most three coordinates,
-\(\mathbb E|\mathbb E[W\mid S]|\le 3\); the conditioning is on the
-signs in \(S\). With no data the conditional mean vanishes. With one
-datum, revealing both of its selectors can only increase the first
-absolute moment by Jensen's inequality. Its coefficient then takes
-the values \(8,-2,-2,0\) equally often. With two data, revealing at most
-one selector leaves coefficients of magnitude at most 3. For
-independent fair signs \(Z,Z'\),
-\(\mathbb E|aZ+bZ'|=\max(|a|,|b|)\). With three data the conditional
-coefficients are all 1, which is enough by the triangle inequality.
+\(\mathbb E|\mathbb E[W\mid S]|\le 3\), where the conditioning is on
+the signs in \(S\). Because the data signs are independent, mean zero,
+and independent of the selectors, \(\mathbb E[W\mid S]\) retains only
+the data signs in \(S\), each multiplied by the conditional expectation
+of its selector coefficient given the selectors in \(S\). With no data
+in \(S\) the conditional mean vanishes. With one datum in \(S\),
+revealing both of its selectors can only increase the first absolute
+moment by Jensen's inequality. Its coefficient then takes the values
+\(8,-2,-2,0\) equally often, giving mean absolute value
+\((8+2+2+0)/4=3\). With two data in \(S\), at most one selector lies in
+\(S\). Whether zero or one selector is revealed, each of the two
+conditional coefficients takes values in \(\{-1,1,3\}\) and hence has
+magnitude at most \(3\). For real numbers \(u,v\) and independent fair
+signs \(Z,Z'\), we have \(\mathbb E|uZ+vZ'|=\max(|u|,|v|)\), so the
+conditional first absolute moment is at most \(3\). With three data in
+\(S\), no selector is revealed and all three conditional coefficients
+equal \(1\), which yields \(\mathbb E|\mathbb E[W\mid S]|\le 3\) by the
+triangle inequality.
 
-Conditional on the selectors, the chosen datum has coefficient 8,
-the two single mismatches have coefficient \(-2\), and the double
-mismatch has coefficient 0. Thus \(W\) has sign \(f\) everywhere and
-\(\mathbb E|W|=8\). If a nonadaptive simulator's expected output is
-\(g\) and its worst-case success is \(p\), its fixed-set bound averaged
-over the private coins gives
+Conditional on the selectors, the chosen datum \(f\) has coefficient
+\(8\), the two single mismatches have coefficient \(-2\), and the
+double mismatch has coefficient \(0\). Because the remaining three
+terms contribute at most \(4<8\) in magnitude, we have \(W=|W|f\)
+everywhere, and taking the expectation of \(Wf\) over the independent
+data signs gives \(\mathbb E|W|=\mathbb E[Wf]=8\). For any fixed query
+set \(S\) of size at most \(3\) and deterministic response map \(h\),
+we have
+\(\mathbb E[Wh]=\mathbb E[\mathbb E[W\mid S]\,h]\le \mathbb E|\mathbb E[W\mid S]|\le 3\).
+If a nonadaptive simulator has expected output \(g\) and worst-case
+success probability \(p\), then \(fg\ge 2p-1\) on every input and
+hence \(Wg=|W|fg\ge |W|(2p-1)\). Averaging the fixed-set bound over
+the simulator's private coins yields
 \[
   3\ \ge\ \mathbb E[Wg]\ \ge\ 8(2p-1).
 \]
-Hence \(p\le11/16\). The mixture attains this, and no exact
-attenuation factor can exceed \(3/8\).
+Hence \(p\le11/16\). The four-rule mixture attains \(p=11/16\) on every
+input, and no exact attenuation factor can exceed \(3/8\).
 
 \section{Four queries}\label{four-queries}
 
-Use heap positions 0--14. At positions \(i=0,\ldots,6\), bit \(b\)
-selects child \(2i+1+b\). Positions 7--14 are data bits; the selected
-datum gives the sign \(f(x)=2b-1\). An integer encodes a word with
-position \(j\) as bit \(j\) (position 0 is least significant).
+Use heap positions \(0\)--\(14\) for a word \(x\in\{0,1\}^{15}\). At
+each selector position \(i\in\{0,\ldots,6\}\), bit \(x_i\) selects
+child \(2i+1+x_i\). Positions \(7\)--\(14\) are leaf data bits, and if
+the selected path ends at leaf \(t\in\{7,\ldots,14\}\) then
+\(f(x)=2x_t-1\). An integer \(\sum_{j=0}^{14}x_j 2^j\) encodes \(x\)
+with position \(j\) as bit \(j\) (position \(0\) is least significant).
 
-For each swap pattern \(e\in\{0,1\}^7\), define \(\pi(0)=0\) and
-\[\pi(2i+1+b)=2\pi(i)+1+(b\mathbin{\mathrm{xor}}e_i).\] The transformed
-word \(g_ex\) has selector bit \(x_i\mathbin{\mathrm{xor}}e_i\) at
-\(\pi(i)\) and unchanged leaf bit \(x_i\) at \(\pi(i)\). Following the
-selected path proves \(f(g_ex)=f(x)\). Let \(Cx\) complement all eight
-leaves, so \(f(Cx)=-f(x)\). A fixed read of four bits of \(g_e x\) is
-four nonadaptive reads of \(x\) and known flips.
+For each swap pattern \(e=(e_0,\ldots,e_6)\in\{0,1\}^7\), define
+\(\pi_e\colon\{0,\ldots,14\}\to\{0,\ldots,14\}\) by \(\pi_e(0)=0\) and
+\[
+  \pi_e(2i+1+c)=2\pi_e(i)+1+(c\mathbin{\mathrm{xor}}e_i)
+  \qquad (i=0,\ldots,6,\ c\in\{0,1\}).
+\]
+By induction on tree depth, \(\pi_e\) is a bijection on
+\(\{0,\ldots,14\}\) that maps \(\{0,\ldots,6\}\) onto \(\{0,\ldots,6\}\)
+and \(\{7,\ldots,14\}\) onto \(\{7,\ldots,14\}\). Define the
+transformed word \(g_ex\) by
+\((g_ex)_{\pi_e(i)}=x_i\mathbin{\mathrm{xor}}e_i\) for
+\(i\in\{0,\ldots,6\}\) and \((g_ex)_{\pi_e(i)}=x_i\) for
+\(i\in\{7,\ldots,14\}\). Inductively, the selected path in \(g_ex\) is
+the image under \(\pi_e\) of the selected path in \(x\), so
+\(f(g_ex)=f(x)\). Let \(Cx\) complement all eight leaves, so
+\(f(Cx)=-f(x)\). For fixed \(e\), reading four listed positions of
+\(g_ex\) amounts to four nonadaptive reads of \(x\) together with known
+local bit flips.
 
 \subsection{Simulation certificate}\label{simulation-certificate}
 
-Choose a row of the table with probability \(w/21\) and independent
-uniform \(e\). Read the four listed positions of \(g_ex\), making an
-index \(u\) with the first observation as low bit. Let \(\ell\) be the
-index mask with a 1 precisely for each leaf among those positions.
-Output a sign with conditional mean
-\((b_u-b_{u\mathbin{\mathrm{xor}}\ell})/(2w)\), feasible since
-\(|b_j|\le w\). These rational choices can be sampled with fair bits by
-rejection; the query cap is pathwise, independent of coin runtime.
+Choose a row of the table below with probability \(w/21\) (the row
+weights sum to \(21\)) and an independent uniform \(e\in\{0,1\}^7\).
+For listed positions \(p_0,p_1,p_2,p_3\), read the four bits of
+\(g_ex\), forming the index \(u=\sum_{k=0}^3 (g_ex)_{p_k}2^k\), and set
+\(\ell=\sum_{p_k\ge 7}2^k\). Output a sign in \(\{-1,1\}\) with
+conditional mean \((b_u-b_{u\mathbin{\mathrm{xor}}\ell})/(2w)\), which
+lies in \([-1,1]\) since \(|b_j|\le w\) for every entry in the row.
+These rational choices can be sampled with fair bits by rejection. The
+query cap is pathwise and independent of coin runtime.
 
-\begingroup
-\setlength{\LTpre}{2pt}
-\setlength{\LTpost}{2pt}
-\begin{longtable}[]{@{}lrl@{}}
-\toprule\noalign{}
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
 Positions & \(w\) & \(b_0,\ldots,b_{15}\) \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 0,1,3,7 & 6 & -6,6,6,-6,6,-6,-6,-6,6,-6,-6,6,-6,6,-2,-2 \\
 0,1,7,9 & 3 & -3,3,-3,3,3,-3,-3,3,-3,3,3,-3,3,-3,3,-3 \\
 0,3,7,8 & 4 & -4,-4,-4,4,4,-4,-4,-4,-4,4,4,-4,4,-4,4,-4 \\
 1,3,7,8 & 8 & -8,8,-8,8,8,-8,-8,-8,-8,-8,8,-8,8,8,8,0 \\
-\end{longtable}
+\bottomrule
+\end{tabular}
+\end{center}
 
-Let \(A(x)\) sum \((b_u-b_{u\mathbin{\mathrm{xor}}\ell})/2\) over the
-four rows on input \(x\). An exhaustive integer calculation checks every
-one of the \(2^{15}\) words and gives \(\sum_e A(g_ex)=576 f(x)\).
-Therefore expected algorithm output is
-\(576/(128\cdot21)\,f(x)=(3/14)f(x)\).
+In each row all entries \(b_j\) share one parity, so
+\(T(y)=\sum_{\text{rows}}(b_u-b_{u\mathbin{\mathrm{xor}}\ell})/2\)
+(evaluated on \(y\) with each row's index \(u\) and leaf mask \(\ell\))
+is an integer. In the expectation over rows and swaps, the row weight
+\(w\) cancels between \(w/21\) and \(2w\). Exhaustive integer
+evaluation over all \(2^{15}\) words gives
+\(\sum_{e\in\{0,1\}^7} T(g_ex)=576 f(x)\), yielding expected output
+\(576/(128\cdot 21)\,f(x)=(3/14)f(x)\).
 
 \subsection{Optimality certificate}\label{optimality-certificate}
 
@@ -233,14 +295,12 @@ table, apply an independent uniform \(g_e\), then complement all leaves
 with independent probability \(1/2\). Each listed word has positive sign
 before any complementation.
 
+\begin{center}
 \small
-\begin{longtable}[]{@{}rrrr@{}}
-\toprule\noalign{}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
 word & \(w\) & word & \(w\) \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 128 & 78 & 896 & 22 \\
 898 & 2 & 1920 & 15 \\
 2179 & 8 & 2436 & 16 \\
@@ -250,53 +310,80 @@ word & \(w\) & word & \(w\) \\
 11173 & 5 & 11191 & 2 \\
 12197 & 22 & 16256 & 6 \\
 16261 & 64 & 32640 & 23 \\
-\end{longtable}
-\endgroup
+\bottomrule
+\end{tabular}
+\end{center}
 
-For any four-position subset \(S\), let \(m_S(u)\) denote the
-probability of a positive answer and observation \(u\) minus that of a
-negative answer and observation \(u\). The best correlation on this
-input distribution for that fixed query set is exactly
-\(\sum_u |m_S(u)|\): each observation can be answered with the sign of
-its mass. Concretely, for each query set initialize 16 integer counters.
-For each seed of weight \(w\) and each swap, add \(w\) to the bucket of
-its observation without complementation and subtract \(w\) from the
-bucket after complementation. The sum of absolute counter values is
-\(\sum_u |78848m_S(u)|\). Exhaustive evaluation checks the integer
-inequality \(\sum_u |78848m_S(u)|\le16896\) for every literal \(S\), so
-that correlation is at most \(3/14\). Fewer than four positions can be
-padded and randomized algorithms are mixtures over deterministic query
-sets and output tables. If worst-case success is \(p\), average
-correlation is at least \(2p-1\); hence \(p\le17/28\), achieved by the
-primal on every input. This also bounds any universal wordwise factor.
+For any four-position subset \(S\subseteq\{0,\ldots,14\}\), let
+\(m_S(u)\) denote the probability of a positive answer and observation
+\(u\) minus that of a negative answer and observation \(u\). The best
+correlation on this input distribution for that fixed query set is
+exactly \(\sum_u |m_S(u)|\), attained by answering each observation
+with the sign of \(m_S(u)\). Concretely, for each query set initialize
+16 integer counters to zero. For each of the 18 seeds $x$ of weight \(w\)
+(with weights summing to \(308\)) and each swap \(e\in\{0,1\}^7\), add
+\(w\) to the counter of the observation on \(g_ex\) and subtract \(w\)
+from the counter of the observation on \(Cg_ex\). Since
+\(308\cdot 128\cdot 2=78848\), the sum of absolute counter values
+equals \(\sum_u |78848m_S(u)|\). Exhaustive evaluation checks the
+integer inequality \(\sum_u |78848m_S(u)|\le 16896\) for all
+\(\binom{15}{4}=1365\) four-position subsets \(S\), giving correlation
+at most \(16896/78848=3/14\). Fewer than four positions can be padded,
+and randomized simulators are mixtures over deterministic query sets
+and response maps. If worst-case success probability is \(p\), then
+average correlation is at least \(2p-1\). Hence \(p\le 17/28\), which
+is achieved by the four-query simulator on every input. In particular,
+no exact attenuation factor can exceed \(3/14\).
 
 \section{Consequences and scope}\label{consequences-and-scope}
 
-For fixed \(q\ge4\), guess the first \(q-4\) replies, then preselect all
-prefix queries on the guessed path and all queries of the four-query
-suffix simulator. On a mismatch output an independent fair sign. This
-gives exact attenuation \((3/14)2^{-(q-4)}\), an improvement by \(12/7\)
-over ordinary path guessing. We do not show sharpness for \(q>4\).
+For fixed \(q\ge 4\), first simulate the complete \(q\)-query binary
+address function by guessing the first \(q-4\) selector replies
+uniformly at random, then nonadaptively querying those \(q-4\) prefix
+selectors together with the four positions chosen by the four-query
+simulator on the selected four-query subtree. Output the four-query
+simulator's sign if all \(q-4\) prefix selectors match the guessed
+replies, and output an independent fair sign otherwise. Applying the
+universal transfer of Section~\ref{the-simulation-problem} then handles
+early stops and repeated queries automatically and gives exact
+attenuation \((3/14)2^{-(q-4)}\), an improvement by \(12/7\) over
+ordinary path guessing, which achieves \(2^{-(q-1)}\). We do not show
+sharpness for \(q>4\).
 
 For a binary locally decodable code, the transfer can be applied
 separately for each requested message bit. It preserves the code, the
-blocklength, the query cap and the allowed corruption fraction, and
-multiplies the decoding advantage by the stated factor. The result does
-not constrain code-specific or promise-word transformations, preserve
+blocklength, the query cap, and the allowed corruption fraction, and it
+multiplies the decoding advantage \(p-1/2\) (where \(p\) is the
+recovery probability) by the stated factor. The result does not
+constrain code-specific or promise-word transformations, preserve
 smoothness by itself, or establish a blocklength lower bound.
 
-The standard exact path-guessing law is stated in the
-\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/LocallyDecodable/Smoothing.html}{Cslib
-library} as \texttt{toReal\_decodeLaw\_}\allowbreak\texttt{nonadaptivize}. The reduction to
-normally decodable codes in O. Alrabiah, V. Guruswami, P. K. Kothari and
-P. Manohar, \href{https://arxiv.org/abs/2308.15403v1}{A Near-Cubic Lower
-Bound for 3-Query Locally Decodable Codes from Semirandom CSP
-Refutation}, arXiv:2308.15403v1, Section 2.2, Fact 2.4, addresses a
+The standard exact path-guessing law is stated in the Cslib library as
+\texttt{toReal\_decodeLaw\_}\allowbreak\texttt{nonadaptivize}~\cite{cslib-smoothing}.
+The reduction to normally decodable codes in Alrabiah, Guruswami,
+Kothari, and Manohar~\cite[Section~2.2, Fact~2.4]{agkm2023} addresses a
 different question.
 
-\subsection{Acknowledgment}\label{acknowledgment}
+\subsection*{Acknowledgment}\label{acknowledgment}
 
 An OpenAI assistant prepared the manuscript from the research proofs
 and verified the finite certificates by integer arithmetic.
 
+\par\smallskip
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
+
+\begin{thebibliography}{9}
+\bibitem{agkm2023}
+O.~Alrabiah, V.~Guruswami, P.~K.~Kothari, and P.~Manohar,
+\emph{A Near-Cubic Lower Bound for 3-Query Locally Decodable Codes from
+Semirandom CSP Refutation}, arXiv:2308.15403v1,
+\url{https://arxiv.org/abs/2308.15403v1}.
+
+\bibitem{cslib-smoothing}
+Cslib library,
+\texttt{CslibFrontier/Computability/LocallyDecodable/Smoothing},
+\url{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/LocallyDecodable/Smoothing.html}.
+\bibitem{MiraTransfer} Mira,
+\href{https://github.com/Mira-Cult/math/tree/f07bc756be6b29fcf7aeaeeb779f5cd1e8735c07/notes/roundups/2026-12-rainbow-schur/papers/sharp-nonadaptive-query-transfer/verification}{\emph{Integer verification of the simulation and optimality certificates}}.
+\end{thebibliography}
 \end{document}

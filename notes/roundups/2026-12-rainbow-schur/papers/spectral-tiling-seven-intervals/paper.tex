@@ -16,27 +16,27 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A spectral union of at most seven bounded intervals tiles the real line by translations if its interval lengths are not all commensurate. More generally, the result holds if the rational span of differences between indicator vectors of equal-length subcollections has dimension at most five. We obtain a sharp bound of \(21\) on the least common multiple of effective subset-sum denominators for six positive weights, by a complete cofactor-bounded computation. Specialization transfers this bound to the interval lengths, and rigidity of finite spectral pairs with consecutive integers rules out all remaining spectrum sizes above seven. No condition on the gaps is imposed.
+A spectral union of at most seven bounded intervals tiles the real line up to null sets whenever differences between indicators of equal-length subcollections of its merged intervals span a rational space of dimension at most five. In particular, tiling holds for at most six intervals and for seven with positive lengths not all commensurate, and each spectrum has at most as many cosets modulo its least positive period as merged intervals. Specialization reduces the arithmetic bound to six positive weights, where an exhaustive computation gives the sharp bound \(21\) on the least common multiple of reduced denominators of \(\alpha/L\) over all proper nonzero levels \(\alpha\) whose weight-\(\alpha\) subset indicators span the all-ones vector over \(\mathbb Q\), with \(L\) the total weight. Cyclotomic rigidity of finite spectral pairs with three or four consecutive integers eliminates coset counts from \(12\) through \(21\), and Bell's theorem eliminates counts above the merged interval count through \(11\). No condition on the gaps is imposed.
 \end{abstract}
 
 \section{The seven-interval question}
 A set \(\Omega\subset\mathbb R\) of finite positive measure is spectral if the normalized exponentials with frequencies in some set \(\Lambda\) form an orthonormal basis of \(L^2(\Omega)\). The one-dimensional spectral-to-tiling direction of Fuglede's conjecture asks whether translates of every such set partition the line up to null sets \cite{fuglede}. For finite unions of intervals, Bell's reduction relates this question to the coincidences among subset sums of their lengths and to spectra of finite integer sets \cite{bell}. He proves tiling under a bound of four on the dimension of the full space of rational length relations. We count only relations obtained by equating two subset sums. A bound of five on their rank covers every union of at most six intervals, since each such relation annihilates the length vector.
 
-Choose the representative of \(\Omega\) consisting of pairwise disjoint, nonadjacent half-open intervals \([a_j,b_j)\), merging overlapping or touching components and discarding null ones. Write \(x=(x_1,\ldots,x_n)\) for the resulting positive interval lengths. For \(T\subseteq[n]\) let \(\wgt_T\) denote its indicator vector, and define
+Choose the representative of \(\Omega\) consisting of pairwise disjoint, nonadjacent half-open intervals \([a_j,b_j)\), merging overlapping or touching components and discarding null ones. Write \(x=(x_1,\ldots,x_n)\) for the resulting positive interval lengths. For \(T\subseteq[n]=\{1,\ldots,n\}\) let \(\wgt_T\) denote its indicator vector, and define
 \[
  \rankc(x)=\operatorname{span}_{\mathbb Q}\{\wgt_T-\wgt_U:
                  x\cdot\wgt_T=x\cdot\wgt_U\}.
 \]
-This counts relations coming from actual subset-sum coincidences. It need not count every rational relation: the seven weights \(1,2,4,8,16,32,64\) are commensurate but have no two distinct subsets of the same weight.
+This counts relations coming from actual subset-sum coincidences. It need not count every rational relation. For example, the seven weights \(1,2,4,8,16,32,64\) are commensurate and have no two distinct subsets of the same weight.
 
 \begin{theorem}
-Let \(\Omega\) be spectral and agree up to null sets with a union of at most seven bounded intervals of positive total measure. If \(\dim_{\mathbb Q}\rankc(x)\le5\), then \(\Omega\) tiles the line up to null sets. Each of its spectra has at most \(n\) cosets modulo its least positive period. In particular the conclusion holds when the seven positive lengths are not all rational multiples of one positive number.
+Let \(\Omega\subset\mathbb R\) be spectral and agree up to null sets with a union of at most seven bounded intervals of positive total measure, and let \(x=(x_1,\ldots,x_n)\) be the positive lengths of its merged pairwise disjoint, nonadjacent half-open intervals. If \(\dim_{\mathbb Q}\rankc(x)\le5\), then \(\Omega\) tiles the line up to null sets and each of its spectra has at most \(n\) cosets modulo its least positive period. In particular, the conclusion holds whenever \(n\le6\), and also when \(n=7\) if the seven lengths are not all rational multiples of one positive number.
 \end{theorem}
 
 The proof has two steps. First we compress the length vector while preserving the arithmetic data that bound the number of cosets. Then we apply that bound to the actual integer fibers, not to the compressed vector.
 
 \section{Six weights suffice to control the denominators}
-For any positive weight vector \(x\), put \(L=\sum_i x_i\). Call \(0<\alpha<L\) an effective level if the indicators of the subsets of weight \(\alpha\) span the all-ones vector over \(\mathbb Q\). If \(\wgt=\sum_T\gamma_T\wgt_T\) is such a representation, then \(L=\alpha\sum_T\gamma_T\). Thus \(\alpha/L\) is rational. Let \(K(x)\) be the least common multiple of the reduced denominators of these ratios, with the empty least common multiple equal to \(1\). This is Bell's \(k_0(x)\) \cite[Definition 3.5]{bell}.
+For any positive weight vector \(x\), put \(L=\sum_i x_i\). Call \(0<\alpha<L\) an effective level if the indicators of the subsets of weight \(\alpha\) span the all-ones vector \(\wgt\) over \(\mathbb Q\). If \(\wgt=\sum_T\gamma_T\wgt_T\) is such a representation, then \(L=\alpha\sum_T\gamma_T\). Thus \(\alpha/L\) is rational. Let \(K(x)\) be the least common multiple of the reduced denominators of these ratios, with the empty least common multiple equal to \(1\). This is Bell's \(k_0(x)\) \cite[Definition 3.5]{bell}.
 
 \begin{lemma}
 If \(\dim_{\mathbb Q}\rankc(x)\le r\), there is a positive vector \(y\) of at most \(r+1\) weights whose effective ratios include those of \(x\).
@@ -55,22 +55,21 @@ One may split a positive weight into several positive parts without losing any e
 Every vector of six positive real weights satisfies \(K(x)\le21\), and equality occurs.
 \end{lemma}
 \begin{proof}
-At rank at most four the preceding lemma and Bell's five-weight theorem give \(K(x)\le10\) \cite[Theorem 4.9]{bell}. At rank five take five independent difference rows. They form an integer \(5\times6\) matrix with entries in \(\{-1,0,1\}\), whose real kernel is a line. Its signed maximal minors give a generator. Their absolute values are at most \(5^{5/2}<56\) by Hadamard's inequality. Dividing by their common divisor, and choosing the positive sign, gives a primitive positive generator. Scale and sort \(x\) accordingly: the six weights now lie in \(\{1,\ldots,55\}\).
+At rank at most four the preceding lemma and Bell's five-weight theorem give \(K(x)\le10\) \cite[Theorem 4.9]{bell}. At rank five take five independent difference rows. They form an integer \(5\times6\) matrix with entries in \(\{-1,0,1\}\), whose real kernel is a line. Its signed maximal minors give a generator. Their absolute values are at most \(5^{5/2}<56\) by Hadamard's inequality. Dividing by their common divisor, and choosing the positive sign, gives a primitive positive generator. Scale and sort \(x\) accordingly so that the six weights lie in \(\{1,\ldots,55\}\).
 
-Here is the exhaustive computation on this box. Let \(N\) be the sum of the weights. Enumerate all \(62\) proper nonempty subset masks and group them by their integer level. A level whose masks do not cover all six positions cannot be effective. At a surviving level, test whether adjoining the all-ones row increases matrix rank. The first implementation uses rank over \(\mathbb F_{257}\), which is exact here since every square minor of order at most six in a \(0\)--\(1\) matrix has magnitude at most \(216<257\); a second implementation uses integer elimination. The output for the weight vector is \(N/\gcd(N,\{\alpha:\alpha\text{ effective}\})\). This is the required least common multiple, prime by prime. Complementing subsets preserves effectiveness and the reduced denominator, so testing only levels at most \(N/2\) is also valid. The two programs in the verification supplement visit all \(\binom{60}{6}=50{,}063{,}860\) nondecreasing vectors. The values above ten are exactly \(11,12,13,14,15,16,17,18,21\); Appendix~\ref{app:census} gives counts and implementation details.
+Here is the exhaustive computation on this box. Let \(N\) be the sum of the weights. Enumerate all \(62\) proper nonempty subset masks and group them by their integer level. A level whose masks do not cover all six positions cannot be effective. At each surviving level, test whether adjoining the all-ones row increases the rational matrix rank, which agrees with the rank over \(\mathbb F_{257}\) because every square minor of order at most six in a \(0\)--\(1\) matrix has magnitude at most \(216<257\). The output for the weight vector is \(N/\gcd(N,\{\alpha:\alpha\text{ effective}\})\). This is the required least common multiple, prime by prime. Complementing subsets preserves effectiveness and the reduced denominator, so testing only levels at most \(N/2\) is also valid. Checking all \(\binom{60}{6}=50{,}063{,}860\) nondecreasing vectors in \(\{1,\ldots,55\}\) yields values above ten equal to \(11,12,13,14,15,16,17,18,21\). Appendix~\ref{app:census} gives the counts and pruning details.
 For equality take \(x=(1,2,3,4,5,6)\), writing \(34\) for \(\{3,4\}\), and so on. At level \(7\), the sets \(34,25,16\) partition the coordinates. At level \(9\), the indicators of \(234,135,45,126,36\) with coefficients \((1,1,2,2,1)/3\) sum to \(\wgt\). The ratios \(7/21\) and \(9/21\) have denominators \(3\) and \(7\).
 \end{proof}
 
 \section{The finite fibers force at most seven cosets}
 Fix any spectrum of \(\Omega\). By the periodicity and fiber theorems it has a least positive period \(h^{-1}\), with \(k=L/h\) cosets, represented by a set \(\Gamma\) \cite[Theorems 2.5--2.6 and Lemma 2.8]{bell}. The set \(S=h\Gamma\bmod1\) has no nonzero translation period. Each integer fiber of the half-open representative \(A_z=\{m\in\mathbb Z:z+mh\in\Omega\}\) is spectral with spectrum \(S\) and size \(k\). Its run lengths \(d\), the sizes of its maximal consecutive blocks, satisfy \(K(d)=k\) \cite[Lemma 3.11]{bell}. Each fiber has at most \(n\) runs, since each physical interval contributes an integer interval or the empty set. The divisibility \(k\mid K(x)\) from \cite[Theorem 3.9]{bell} bounds \(k\) by \(21\) under our length hypothesis.
 
-If \(12\le k\le14\) and a fiber has no three consecutive integers, its at most seven runs have sizes one or two. At \(k=12\) the possibilities are six twos or two ones and five twos. In the latter case every odd level uses one of the ones and a fixed number \(j\) of twos. An effective indicator representation would have coefficient sum \(2\) on the one coordinates and \(2j=5\) on the two coordinates, which is impossible. Thus \(K(d)\mid6\) in either case. At \(k=13\), one run has size one and six have size two. Even levels omit the one; for an odd level an effective representation would have coefficient sum \(1\), thus use all six twos, giving only the excluded total level. At \(k=14\) all seven runs have size two and \(K(d)\mid7\). Each contradicts \(K(d)=k\). Thus a triple of consecutive integers exists for \(12\le k\le14\), and also for \(15\le k\le20\) by the bound on the number of runs. Lemma~\ref{lem:run} in Appendix~\ref{app:run} then forces a nontrivial period of \(S\) throughout this range. At \(k=21\), either a fiber contains four consecutive integers, which again forces a period by Lemma~\ref{lem:run}, or all seven runs have size three, for which \(K(d)\mid7\). This eliminates \(12\le k\le21\).
+If \(12\le k\le14\) and a fiber has no three consecutive integers, its at most seven runs have sizes one or two. At \(k=12\) the possibilities are six twos or two ones and five twos. In the latter case every odd level uses one of the ones and a fixed number \(j\) of twos. Summing an effective representation \(\sum_T\gamma_T\wgt_T=\wgt\) over the two unit coordinates gives \(\sum_T\gamma_T=2\), and summing over the five weight-two coordinates gives \(j\sum_T\gamma_T=5\), hence \(2j=5\), which is impossible. Thus \(K(d)\mid6\) in either case. At \(k=13\), one run has size one and six have size two. Even levels omit the unit coordinate, and at an odd level \(2j+1\) summing an effective representation over the unit coordinate gives \(\sum_T\gamma_T=1\), so summing over the six weight-two coordinates forces \(j=6\) and gives only the excluded total level. At \(k=14\) all seven runs have size two and \(K(d)\mid7\). Each contradicts \(K(d)=k\). Thus a triple of consecutive integers exists for \(12\le k\le14\), and also for \(15\le k\le20\) by the bound on the number of runs. Lemma~\ref{lem:run} in Section~\ref{app:run} then forces a nontrivial period of \(S\) throughout this range. At \(k=21\), either a fiber contains four consecutive integers, which again forces a period by Lemma~\ref{lem:run}, or all seven runs have size three, for which \(K(d)\mid7\). This eliminates \(12\le k\le21\).
 
-Finally \(n<k\le11\) would force two consecutive integers and hence a period by Bell's Theorem D(i). Thus \(k\le n\le7\), and Bell's Theorem C provides a common tiling complement. If seven lengths are not commensurate, their coincidence rank cannot be six: six independent integer difference rows would give a one-dimensional rational kernel containing the length vector. This proves the theorem.
+Finally, \(n<k\le11\) forces two consecutive integers in a fiber because it has size \(k\) and at most \(n\) runs, which gives a period by Bell \cite[Theorem D(i)]{bell}. Thus \(k\le n\le7\), and Bell \cite[Theorem C]{bell} provides a common tiling complement. If seven lengths are not commensurate, their coincidence rank cannot be six, because six independent integer difference rows would give a one-dimensional rational kernel containing the length vector. This proves the theorem.
 
 If one fiber of a chosen spectrum has run-length coincidence rank at most five, the identity \(k=K(d)\) alone gives \(k\le21\). Thus that spectrum has at most \(n\) cosets and \(\Omega\) tiles. This leaves open the commensurate seven-interval case of coincidence rank six with more than \(21\) spectrum cosets. The converse direction from tiling to spectrality is not addressed here.
 
-\appendix
 \section{When a short run forces a period}\label{app:run}
 
 The step from a run of three integers to a run of four adds a third
@@ -135,10 +134,13 @@ For \(p\ge5\) dividing \(D\), write
  W=\bigsqcup_{r=0}^{p-1}\zeta_p^r U_r,\qquad U_r\subset\mu_{D/p}.
 \]
 For each \(j\le m\) the moments \(P_j(U_r)\) are equal over \(r\), by
-the same cyclotomic relation since \(p\nmid j\). No \(U_r\) is empty:
-otherwise in each minimal part every occupied coset would sum to zero
+the same cyclotomic relation since \(p\nmid j\). No \(U_r\) is empty.
+Otherwise, in each minimal part every occupied coset would sum to zero
 separately. All edges would then stay inside cosets, confining \(W\) to
 the coset containing \(1\), contrary to the minimality of \(D\).
+In particular, if a prime \(p=k\) divides \(D\), then all \(k\) subsets
+\(U_r\) are singletons with equal first moments, giving the whole regular
+\(k\)-gon. Set this case aside.
 
 \paragraph{Primes not dividing \(k\).}
 If \(p\nmid k\), the \(U_r\) are pairwise disjoint by the ratio test.
@@ -148,16 +150,18 @@ degree. For \(s\) unit roots one has \(e_{s-j}=e_s\overline{e_j}\).
 Thus a singleton is unique and excludes sizes two and three
 (\(e_1\ne0,e_2=0\)), giving at least \(1+4(p-1)\) nodes.
 Without a singleton, a pair, if present, is unique and has \(e_2\ne0\).
-A matching triple is then unique too, since \(e_3=e_2/\overline{e_1}\).
-This gives at least \(2+3+4(p-2)\) nodes if there is a pair; otherwise
-all sizes are at least three.
+If \(e_1=0\), no triple matches it because a triple would force
+\(e_2=e_3\overline{e_1}=0\).
+If \(e_1\ne0\), at most one triple matches it because
+\(e_3=e_2/\overline{e_1}\) fixes its polynomial.
+Thus a pair gives at least \(2+3+4(p-2)\) nodes, and otherwise every
+subset has size at least three.
 
 For \(k\le20\) this leaves no such prime except possibly \(5\).
-If a prime \(p=k\) divides \(D\), the \(k\) singletons have equal
-first moments, giving the whole regular \(k\)-gon. Set this case aside.
-If \(5\nmid k\) and \(5\mid D\), then \(15\le k\le20\) and no other
-prime \(\ge5\) can divide \(D\): none is a proper divisor of such a
-\(k\) except \(5\) itself. The five disjoint subsets would thus lie in
+If \(5\nmid k\) and \(5\mid D\), then \(15\le k\le20\), so
+\(k\in\{16,17,18,19\}\), and no prime \(\ge5\) properly divides \(k\).
+Since the case \(p=k\) has been set aside, no prime \(\ge5\) other than
+\(5\) can divide \(D\). The five disjoint subsets would thus lie in
 \(\mu_{12}\), contradicting \(|W|\ge15\).
 
 For \(k=21\), the only prime not dividing \(k\) still to exclude is
@@ -237,10 +241,12 @@ polygon sizes are coprime with product \(k\), so a disjoint partition of
 common rotational symmetry, hence gives a nonzero period of \(S\).
 \end{proof}
 
-\section{Reproducing the six-weight bound}\label{app:census}
-The finite computation enters only in Lemma~2. It counts weight vectors,
-not interval arrangements or spectral pairs. Here are the complete nonzero
-counts above ten, with and without the condition \(\gcd(x_1,\ldots,x_6)=1\).
+\appendix
+\section{Census and pruning for the six-weight bound}\label{app:census}
+The finite computation~\cite{MiraCensus} enters only in Lemma~2 and counts sorted six-weight
+vectors in \(\{1,\ldots,55\}\). Here are the complete nonzero counts above
+ten, both for primitive vectors with \(\gcd(x_1,\ldots,x_6)=1\) and for all
+sorted vectors in the box.
 \begin{center}
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
@@ -252,7 +258,7 @@ All &62&60&66&105&53&11&11&42&9\\
 \end{tabular}
 \end{center}
 
-Both programs first test a necessary condition. Call a level
+A necessary condition prunes most vectors before any rank test. Call a level
 \emph{covering} if the union of all subsets of that weight contains every
 coordinate. Every effective level is covering. Thus
 \[
@@ -261,31 +267,29 @@ coordinate. Every effective level is covering. Thus
 \]
 A right side at most ten permits skipping all rank tests for that vector.
 
-The program \texttt{check-six-lcm.cpp} enumerates sorted vectors recursively
-and counts only primitive representatives, since scaling does not change
-\(K\). By complementation it tests only levels up to \(N/2\). If the
-largest weight exceeds \(N/2\), none of these levels can cover that
-coordinate. The remaining span tests use arithmetic modulo \(257\).
+Sorted six-tuples in \(\{1,\ldots,55\}\) number
+\(\binom{60}{6}=50{,}063{,}860\) via \(x_j=b_j-j+2\) for
+\(0\le b_1<\cdots<b_6<60\).
+Scaling reduces the search to primitive vectors, and complementation
+restricts levels to at most \(N/2\), where no level can cover a coordinate
+whose weight exceeds \(N/2\).
+At each surviving level, rank modulo \(257\) matches rational rank because
+every \(0\)--\(1\) minor of order at most six has magnitude at most
+\(216<257\).
 
-The program \texttt{crosscheck-six-lcm.cpp} instead enumerates six-element
-subsets \(0\le b_1<\cdots<b_6<60\), setting \(x_j=b_j-j+2\) for
-\(j=1,\ldots,6\). It retains scaled copies, examines both halves of the
-levels and uses integer elimination. Each elimination replaces entries
-bounded by \(B\) by differences of products bounded in magnitude by
-\(2B^2\). Starting at \(1\), at most five updates along a row give an
-upper bound of \(2^{31}\), safely inside signed 64-bit arithmetic.
+\section*{Acknowledgments}
+Mira directed the research. An OpenAI assistant contributed to developing
+the arguments, verification programs, and manuscript.
 
-Compile each source in the verification supplement with a C++20 compiler.
-Both runs should visit \(50{,}063{,}860\) vectors. The two distinct rows
-above reflect the different conventions for scaled copies.
-
-\paragraph{Acknowledgment.}
-Mira directed the research. An OpenAI assistant helped develop the arguments, verification programs and manuscript.
+\par\smallskip
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{9}
 \bibitem{bell} A. O. Bell, \emph{Spectral unions of intervals with few rational relations tile the real line}, \href{https://arxiv.org/abs/2611.00307v1}{\mbox{arXiv:2611.00307v1}}, 2026.
 \bibitem{fs} X.-Y. Fu and Z.-J. Song, \emph{Rational spectra for finite Hadamard pairs and bounded spectral sets on the real line}, \href{https://arxiv.org/abs/2607.19858v1}{\mbox{arXiv:2607.19858v1}}, 2026.
 \bibitem{fuglede} B. Fuglede, \href{https://doi.org/10.1016/0022-1236(74)90072-X}{\emph{Commuting self-adjoint partial differential operators and a group theoretic problem}}, J. Funct. Anal. \textbf{16} (1974), 101--121.
 \bibitem{mann} H. B. Mann, \href{https://doi.org/10.1112/S0025579300005210}{\emph{On linear relations between roots of unity}}, Mathematika \textbf{12} (1965), 107--117.
+\bibitem{MiraCensus} Mira,
+\href{https://github.com/Mira-Cult/math/tree/f07bc756be6b29fcf7aeaeeb779f5cd1e8735c07/notes/roundups/2026-12-rainbow-schur/papers/spectral-tiling-seven-intervals/verification}{\emph{Six-weight census and independent cross-check}}.
 \end{thebibliography}
 \end{document}

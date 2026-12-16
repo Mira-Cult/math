@@ -15,20 +15,29 @@
 {\large Mira\par}
 \end{center}
 \begin{abstract}
-For a generalized dihedral group with nontrivial finite abelian
-rotation group of odd order and generator rank $d$, the Chein double
-needs exactly $d+1$ additional equations over the group in one new
-generator. Requiring the square of that generator to be one
-\emph{explicitly} raises the minimum to $d+2$.
-Two mixed equations handle the first rotation, and each further
-generator costs one equation. The lower bound varies the base map
-and the new element simultaneously.
+For a finite group $G$, the Chein double $M(G,2)=G\sqcup Gu$ is the
+Moufang loop built from $G$ by adjoining a new element $u$ with
+multiplication twisted by inversion. When $G=\operatorname{Dih}(K)$ is a
+generalized dihedral group with nontrivial finite abelian rotation group
+$K$ of odd order and minimum generator number $d$, presenting $M(G,2)$
+over $G$ among Moufang loops in one new generator $u$ requires exactly
+$d+1$ equations. Requiring an equation $w^N=1$ with $N>0$ and $w$
+evaluating in $Gu$ raises the minimum to $d+2$, attained with $u^2=1$.
+For cyclic $K$ of order $m\ge1$, the minimum is $2$ for odd $m$ and $4$
+for even $m$. All counts persist for injective base maps. Upper bounds
+compare squares on the first rotation and share one conjugation equation
+per further generator. Lower bounds vary the base map and $u$ jointly in
+$\mathbb F_p\rtimes\F$ and use central $\F$-extensions in the cyclic
+cases.
 \end{abstract}
 
 \section{Counting equations over a group}
 Once a group is given, how many equations specify its Chein double?
 A \emph{loop} has an identity, and in $xy=z$ any two entries determine
-the third. It is \emph{Moufang} if $(xy)(zx)=(x(yz))x$.
+the third. It is \emph{Moufang} if $(xy)(zx)=(x(yz))x$. Every two
+elements of a Moufang loop generate a group
+\cite[p.~71, corollary to Theorem 5.1]{B}, \cite[Sec.~2]{V}, so powers
+$w^N$ and products $xyx$ are unambiguous.
 For a finite group $G$, take a second copy $Gu=\{gu:g\in G\}$
 and denote the copy of $1$ by $u$. Chein's construction gives a
 Moufang loop $M(G,2)=G\sqcup Gu$ with multiplication
@@ -56,25 +65,28 @@ Let $K$ be finite abelian and write $G=\operatorname{Dih}(K)
 for $k\in K$. Call the elements of $K$ rotations and those of $Ks$
 reflections. Write $d(K)$ for the minimum number of generators of $K$.
 
+\Voj{} gives four square tests over a finite two-generator group
+\cite[Theorem 3.1]{V}. Blok and Gagola give tests on generators and
+their products for general groups \cite[Theorem 2.1]{BG}. Neither prior
+construction gives a lower bound for arbitrary term equations. For odd
+rotations, our shorter lists compare squares instead of specifying them
+individually.
+
 \begin{theorem}\label{thm}
 If $K$ is nontrivial of odd order, then
 $\rho(G)=d(K)+1$. If at least one equation must be $w^N=1$,
 where $N>0$ and the term $w$ evaluates in $Gu$, the minimum is
 $d(K)+2$. The latter is attained with $u^2=1$.
 \end{theorem}
+
+\begin{theorem}\label{thm:cyclic}
+If $K$ is cyclic of order $m\ge1$ and $D_{2m}=\operatorname{Dih}(K)$,
+then $\rho(D_{2m})=2$ for odd $m$ and $\rho(D_{2m})=4$ for even $m$.
+\end{theorem}
 \noindent
-If $K$ is cyclic of order $m\ge1$, write $D_{2m}$ for $G$.
-We also prove $\rho(D_{2m})=2$ for odd $m$ and $4$ for even $m$.
-All counts remain valid if the base map must be injective.
-
-\Voj{} gives four square tests over a finite two-generator group
-\cite[Theorem 3.1]{V}. Blok and Gagola give tests on generators and
-their products for general groups \cite[Theorem 2.1]{BG}.
-Our shorter lists for odd rotations compare squares instead of
-specifying them individually. Neither prior construction gives a
-lower bound for arbitrary term equations.
-
-\newpage
+All counts in Theorems~\ref{thm} and~\ref{thm:cyclic} remain valid if
+the base map must be injective. The case of non-cyclic finite abelian
+$K$ of even order is left open here.
 \section{A lower bound from a family of base maps}
 Let $K$ be nontrivial of odd order and put $d=d(K)$. Our test uses one scalar for the new element and another $d$ scalars
 for the map on $K$.
@@ -91,8 +103,9 @@ padding by identities; powers isolate the primary components by the
 Chinese remainder theorem. Each factor is a quotient, proving equality.
 
 \paragraph{A linear test.}
-Use the group $\mathbb F_p\rtimes C_2$ with multiplication
-$(x,e)(y,f)=(x+(-1)^e y,e+f)$. Fix $\varepsilon\in C_2$.
+Use the group $\mathbb F_p\rtimes\F$ with multiplication
+$(x,e)(y,f)=(x+(-1)^e y,e+f)$, where $\F$ is written additively.
+Fix $\varepsilon\in\F$.
 Let $\lambda:K\to\mathbb F_p$ be a homomorphism and $a\in\mathbb F_p$.
 Test the proposed equations at
 \begin{equation}\label{test}
@@ -100,32 +113,39 @@ Test the proposed equations at
  u\longmapsto (a,\varepsilon).
 \end{equation}
 The first map respects the base group law. On the actual double write
-$i((k s^j)u^b)=b$ and $\chi((k s^j)u^b)=j$ for $j,b\in\{0,1\}$.
-Both are homomorphisms to $C_2$, by the table. The second coordinate
-of any tested term is therefore its $\chi+\varepsilon i$ value,
-independent of $\lambda,a$. Its first coordinate is homogeneous linear
-in these parameters, since every sign in multiplication is fixed.
+$i((k s^j)u^b)=b$ and $\chi((k s^j)u^b)=j$ for $j,b\in\{0,1\}$, viewed
+in $\F$. Both are homomorphisms to $\F$, by the table. For any term $w$
+with value $\bar w$ in $M(G,2)$, the second coordinate of its image
+under \eqref{test} is therefore $\chi(\bar w)+\varepsilon i(\bar w)$,
+independent of $\lambda$ and $a$. Its first coordinate is homogeneous
+linear in these parameters, since every sign in multiplication is fixed.
 This also covers both divisions, as
 $(x,e)^{-1}=(-(-1)^e x,e)$.
 
-Each equation true in the double thus gives at most one linear constraint
-on $d+1$ parameters. But no nonzero choice extends to the double:
-for every $k\in K$, the element $(ks^\varepsilon)u$ must square to one.
-Its test image is
+Every equation true in $M(G,2)$ automatically matches in the second
+coordinate and therefore imposes at most one homogeneous linear
+constraint on the $d+1$ parameters. No nonzero choice extends to the
+double. Indeed, for every $k\in K$, the element $(ks^\varepsilon)u$ must
+square to one, and its test image is
 \[
  (\lambda(k)+(-1)^\varepsilon a,0).
 \]
 As $p$ is odd, taking $k=1$ forces $a=0$ and varying $k$ then forces
 $\lambda=0$. Fewer than $d+1$ equations leave a nonzero solution.
 To keep the base embedded, pair this counterexample with the canonical
-solution in the double itself, using a direct product. Projection to
-the test group still precludes an extension.
+solution in $M(G,2)$ itself inside the direct product. Every equation
+in the list holds in both factors and hence in the product, while
+projection to the test group still precludes an extension.
 
 \paragraph{The price of specifying a power.}
-If the list contains $w^N=1$ with $i(w)=1$, then $N$ is even.
-Choose $\varepsilon=1+\chi(w)$. Now $w$ always maps to a reflection
-in \eqref{test}, so that equation imposes \emph{no} constraint.
-We still need $d+1$ other equations.
+If the list contains $w^N=1$ with $N>0$ and value $\bar w\in Gu$ in
+$M(G,2)$, then $i(\bar w)=1$ and $\bar w$ has order two, so $N$ is even.
+Choose $\varepsilon=1+\chi(\bar w)$. Then the second coordinate of $w$
+in \eqref{test} is $1$, so $w$ maps to a reflection of order two for
+all $\lambda$ and $a$. Thus $w^N=1$ imposes \emph{no} constraint, and
+at least $d+1$ further equations are needed. The direct-product
+argument above preserves $w^N=1$ as well, so the lower bound $d+2$
+also holds for injective base maps.
 
 \paragraph{Example.}
 Take $K=C_3\times C_{15}$ with generators $r,h$ of the two factors.
@@ -140,8 +160,7 @@ All three must vanish. Two further equations cannot suffice: two
 homogeneous linear constraints still admit at least three choices.
 We will see how dropping the explicit square saves one equation.
 
-\newpage
-\section{Two equations for the first rotation}
+\section{Two equations for the first rotation}\label{sec:first}
 Take a rotation $r$ of order $m\ge1$ and put $t=rs$.
 We will first recover the table over $G_1=\langle r,s\rangle$
 when $m$ is odd. Impose
@@ -149,23 +168,24 @@ when $m$ is odd. Impose
  (ru)^2=((su)^2)u^2,\qquad (tu)^2=u^2 .
 \end{equation}
 Both hold in the Chein double. In an arbitrary Moufang target $Q$
-satisfying \eqref{mixed}, use the same letters for the images; their orders may drop.
-Every two elements of a Moufang loop generate a group
-\cite[p.~71, corollary to Theorem 5.1]{B}; see also \cite[Sec.~2]{V}. Thus $xyx$ is unambiguous.
-The difficulty is that $r,s,u$ together need not associate.
+satisfying \eqref{mixed}, use the same letters for the images, noting
+that their orders may drop. Recall that every two elements of a Moufang
+loop generate a group, so $xyx$ is unambiguous. The difficulty is that
+$r,s,u$ together need not associate.
 
 Let $L_x,R_x$ be left and right translations and let $S_x(y)=xyx$.
 Composition acts rightmost first. The left and right Moufang laws
-\cite[Sec.~2, (1)]{V} and their consequence for $S$ read
+$x(y(xz))=(xyx)z$ and $((zx)y)x=z(xyx)$ \cite[Sec.~2, (1)]{V}, together
+with their consequence for $S$, read
 \begin{equation}\label{sand}
  L_xL_yL_x=L_{xyx},\quad R_xR_yR_x=R_{xyx},\quad
  S_xS_yS_x=S_{xyx}.
 \end{equation}
-For the last equality, the defining Moufang law says
-$L_x(a)R_x(b)=S_x(ab)$. Triples of maps with this property compose
+For the last equality, the defining Moufang law $(xa)(bx)=(x(ab))x$
+says $L_x(a)R_x(b)=S_x(ab)$. Triples of maps with this property compose
 componentwise. In the triple product for $x,y,x$, the first two
-entries are the translations by $xyx$; they determine the third since
-every element is a product.
+entries are the translations by $xyx$, and they determine the third
+since every element is a product.
 
 \paragraph{Two descriptions of the square.}
 Set $z=u^2$ and $v=sus$. In the group on $t,u$, the second equation
@@ -206,9 +226,6 @@ The last equality uses only $\langle t,u\rangle$. Comparing with
 \end{equation}
 No restriction on the parity of $m$ has yet been used.
 
-
-\newpage
-\section{Two consequences of odd order}
 \paragraph{Rotations.}
 Assume $m$ odd. By \eqref{inv}, conjugating $z$ by $r^2$ inverts it.
 Repeating $m$ times gives $z=z^{-1}$. Now $z$ commutes with $r^2$,
@@ -235,8 +252,10 @@ The identity $(r^i s)(r^{i-1}s)(r^i s)=r^{i+1}s$ in $G$ and
  \quad(i\ge1).
 \]
 Thus $F_i=A^i F_0$ for $i\ge0$, and $F_m=F_0$ gives $A^m=1$.
-But $F_0$ interchanges $u,u^{-1}$ while $F_1$ fixes both, so $A$
-interchanges them. As $m$ is odd, $u=u^{-1}$.
+Since $F_0(u)=u^{-1}$ and $F_1(u)=u$, the involution $F_0$ exchanges
+$u$ and $u^{-1}$ while $F_1$ fixes both, so $A$ sends $u$ to $u^{-1}$
+and $u^{-1}$ to $u$. Because $A^m=1$ and $m$ is odd, we obtain
+$u=u^{-1}$ (for $m=1$ we already have $F_0=F_1$).
 
 For example, when $m=5$, $r^2$ generates the rotations because
 $(r^2)^3=r$. The reflection calculation then reads
@@ -263,9 +282,10 @@ For $g,h\in G_1$ the right and middle Moufang laws give
 \]
 Thus $(gu)h=(gh^{-1})u$. In $\langle h,gu\rangle$ we have
 $(h(gu))^{-1}=(gu)h^{-1}=(gh)u$, itself an involution or $1$.
-These are exactly the three mixed products. This proves the table over $G_1$, hence the upper bounds
-for all cyclic rotation groups. The extension is unique because
-$G_1,u$ generate its double.
+These are exactly the three mixed products. This proves the table over
+$G_1$, hence the upper bounds in Theorem~\ref{thm:cyclic} for all cyclic
+rotation groups. The extension is unique because $G_1$ and $u$ generate
+its double.
 
 \paragraph{Failure of the pair for even $m$.}
 In the symmetric group on three letters, send $r,s$ both to $(12)$
@@ -273,8 +293,6 @@ and put $u=(23)$. This respects the base relations for even $m$.
 Since $t=1$ and $u^2=1$, both equations in \eqref{mixed} hold, yet $ru$
 is a three-cycle. No extension from the Chein double exists.
 
-
-\newpage
 \section{One equation for every further generator}
 Return to Theorem~\ref{thm}. Choose generators $r_1,\ldots,r_d$ of $K$,
 where $d=d(K)$. Impose \eqref{mixed} with $r=r_1$.
@@ -292,8 +310,9 @@ The permutations $B=S_b$, $C=S_c$ need not be automorphisms of the
 whole target. They do commute: $B^2=C^2=1$ and
 $BCB=S_{bcb}=C$ by \eqref{sand}. Put $x=B(k)$, $y=C(k)$.
 Equation~\eqref{shared} gives $xy=k^{-2}$. The group
-$H=\langle k,x\rangle$ lies in $\langle k,b\rangle$. Since
-$y=x^{-1}k^{-2}$ and $x=k^{-2}y^{-1}$ we also have
+$H=\langle k,x\rangle$ lies in $\langle k,b\rangle$. Working in the
+group $\langle x,y\rangle$, we solve $xy=k^{-2}$ to get
+$y=x^{-1}k^{-2}\in H$ and $x=k^{-2}y^{-1}\in\langle k,y\rangle$, so
 $H=\langle k,y\rangle\subseteq\langle k,c\rangle$.
 On $H$ both maps are ordinary conjugations preserving $H$, since
 they exchange $k,x$ and $k,y$, respectively. Applying $B$ to
@@ -319,11 +338,13 @@ $a^2=k$. Then $kh=aha$. Thus both $b,c$ invert every rotation.
 For $k\in K$, the right Moufang law gives
 $((su)k)u=s(u(ku))=sk^{-1}=ks$. Hence $(ks)u=(su)k$, which
 squares to one because $c$ inverts $k$. Now $u$ inverts every reflection
-too. The table calculation of Section~4 applies to the entire base.
-This proves sufficiency of $2+(d-1)=d+1$ equations. For the restricted
-list take $u^2=(su)^2=1$ and use \eqref{shared} on \emph{all}
-generators: $b,c$ commute as $s^2=1$, so the same proof applies.
-This proves Theorem~\ref{thm}.\hfill$\square$
+too. The table calculation of Section~\ref{sec:first} applies to the
+entire base. This proves sufficiency of $2+(d-1)=d+1$ equations. For
+the restricted list, take $u^2=(su)^2=1$ and impose \eqref{shared} on
+\emph{all} generators $r_1,\ldots,r_d$. In $\langle s,u\rangle$, the
+relations $u^2=(su)^2=s^2=1$ imply that $b=u$ and $c=su$ satisfy
+$b^2=c^2=1$ and commute, so the same proof applies. This proves
+Theorem~\ref{thm}.\hfill$\square$
 
 \paragraph{Example continued.}
 For $C_3\times C_{15}$ the complete list with $t=rs$ is
@@ -336,31 +357,33 @@ equations read $0=-2a$, $2(X-a)=0$ and $-2a=-2Y$. Thus each equation
 detects a separate parameter. The argument above proves sufficiency
 in arbitrary Moufang targets, not just in this test group.
 
-\newpage
 \section{The cyclic boundary}\label{sec:bits}
 Let $K=\langle r\rangle$ have order $m$. We prove the remaining lower
-bounds: two for $m=1$ and four for even $m$.
-Each equation will test at most one bit.
-For $i,j\in\{0,1\}$ and $0\le k<m$, map the elements of $M(G,2)$ to bits:
+bounds for Theorem~\ref{thm:cyclic}, giving two for all odd $m$ (in
+particular $m=1$) and four for even $m$. Each equation will test at most
+one bit. For $i,j\in\{0,1\}$ and $0\le k<m$, map the elements of
+$M(G,2)$ to bits by
 \[
  x=(r^k s^j)u^i\longmapsto X=(i,j,\ell)\in\F^3,\qquad
  \ell=\begin{cases}0&m\text{ odd},\\ k\bmod 2&m\text{ even}.\end{cases}
 \]
-The map is a homomorphism:
-each base coordinate is a character invariant under inversion, and
-the copy bit adds. Similarly $y,z$ map to $Y,Z$. For $Y=(i',j',\ell')$ put
+This map is a homomorphism because each base coordinate is a character
+invariant under inversion and the copy bit adds. Similarly $y$ and $z$
+map to $Y$ and $Z$. For $Y=(i',j',\ell')$ put
 \[
  f(X,Y)=i(ai'+bj'+c\ell')+
  e(ij\ell'+i\ell j'+j\ell i').
 \]
-The parameters $a,b$ are free in $\F$; $c,e$ are free for even $m$
+The parameters $a,b$ are free in $\F$, while $c,e$ are free for even $m$
 and zero otherwise. Put
 \[
  (x,v)(y,w)=(xy,v+w+f(X,Y))
  \quad\text{on }M(G,2)\times\F.
 \]
-This is a loop: $f$ vanishes at either zero argument, and we solve
-for the first coordinate before the second. The base embeds at bit zero.
+This defines a loop because $f$ vanishes whenever either argument is
+zero, and we solve for the first coordinate before the second. The base
+embeds at bit zero, so the counterexample below also applies when the
+base map must be injective.
 
 The cubic term is modeled on code-loop polarization
 \cite[Sec.~1, (3)--(4)]{C}. Expanding gives
@@ -369,24 +392,29 @@ The cubic term is modeled on code-loop polarization
  =e\det(X,Y,Z),
 \]
 since the bilinear terms cancel and the other terms give the six
-permutations. The correction difference in $(xy)(zx)=x((yz)x)$ is
-$\Omega(X+Y,Z,X)+\Omega(X,Y,Z)+\Omega(X,Y+Z,X)=0$
-by alternation and trilinearity. The extension is Moufang.
+permutations. The correction difference in the defining Moufang law
+$(xy)(zx)=(x(yz))x$ is $\Omega(X+Y,Z,X)+\Omega(X,Y,Z)$. By trilinearity
+and alternation this reduces to $\Omega(Y,Z,X)+\Omega(X,Y,Z)=
+2\Omega(X,Y,Z)$, which vanishes because $\F$ has characteristic two.
+The extension is therefore Moufang.
 
 Lift $u$ to $(u,0)$. Every term has an unchanged first coordinate and
 a second coordinate linear in the free parameters, by induction.
-For either division, solve the product equation: the first coordinates
-already determine the arguments of $f$. Each true equation thus imposes
-one homogeneous linear constraint. Fewer equations than free parameters
-leave a nonzero solution. Yet the lifted square of $(r^k s^j)u$ has bit
-$a+bj+c\ell+ej\ell$. For odd $m$ its two values determine $a,b$;
-for even $m$ the four choices of $(j,\ell)$ determine all four
-coefficients. Some required square therefore fails, which rules out
-the universal property and proves the cyclic counts.\hfill$\square$
-
+For either division, solve the product equation, noting that the first
+coordinates already determine the arguments of $f$. Each true equation
+thus imposes one homogeneous linear constraint. Fewer equations than
+free parameters leave a nonzero solution. Yet the lifted square of
+$(r^k s^j)u$ has bit $a+bj+c\ell+ej\ell$. For odd $m$ its two values
+determine $a$ and $b$, and for even $m$ the four choices of $(j,\ell)$
+determine all four coefficients. Some required square therefore fails,
+which rules out the universal property and completes the proof of
+Theorem~\ref{thm:cyclic}.\hfill$\square$
 \smallskip
 \noindent\small\textbf{Acknowledgment.} Mira directed the research.
 OpenAI assistants developed the new arguments and wrote the manuscript.
+
+\par\smallskip
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
 
 \begin{thebibliography}{BG}
 \raggedright\setlength{\itemsep}{2pt}

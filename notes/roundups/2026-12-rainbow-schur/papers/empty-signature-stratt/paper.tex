@@ -87,10 +87,12 @@ judgment cumulativity ({[}CW25{]}, §§4.1, 4.2, 6.1).
 \textbf{Theorem.} In ZF, for every \(k\in\mathbb N\) and every closed
 finite raw term \(a\), the judgment \[
  \varnothing;\varnothing\vdash a:^{k}\bot
-\] is not derivable in the full ESOP 2025 StraTT core. In particular the
-theorem includes the floating rules and all derivations obtained via the
-source's admissible judgment cumulativity. It excludes global
-definitions and displaced constants with typing or unfolding rules.
+\] (with empty global signature and empty local context) is not
+derivable in the empty-signature core of ESOP 2025 StraTT. In
+particular, the theorem includes the floating rules and all derivations
+obtained via the source's admissible judgment cumulativity. It excludes
+global definitions and displaced constants with typing or unfolding
+rules.
 
 The obstacle disappears if semantic decoding is independent of the
 ambient level. At an ordinary arrow we can test any semantic argument.
@@ -106,30 +108,76 @@ values do not occur in that lower-level judgment.
 inputs}\label{source-calculus-and-structural-inputs}
 
 Use {[}CW25{]}, Figures 2--5, with judgment notation
-\(\Gamma\vdash t:^{k}A\) suppressing the empty signature. Types and
-terms share a syntax. The universe satisfies \(\star:^{k}\star\); the
-empty type satisfies \(\bot:^{k}\star\). Write \(\Pi^j x:A.B\) for the
-source's syntactically annotated dependent product. Its
-formation/introduction check \(A:^{j}\star\) and a body in
-\(\Gamma,x:^{j} A\) at \(k\), where \(j<k\). Its application takes an
-argument at \(j\) and substitutes in the codomain. For the distinct
-nondependent arrow \(A\to B\), both formation premises are at \(k\);
-introduction adds \(x:^{k}A\) and checks the body at \(k\), with \(B\)
-well formed in the original context; application takes both function and
-argument at \(k\). The variable rule permits a declaration at
-\(j\le k\). Conversion is based on the source's untyped definitional
-equality and requires the converted type to be well formed. The empty
-signature removes constant typing and definitional unfolding, but not
-beta conversion or its full congruence under constructors.
+\(\Gamma\vdash t:^{k}A\) suppressing the empty global signature. Types
+and terms share a raw syntax containing \(\star\), \(\bot\),
+nondependent arrows \(A\to B\), syntactically annotated dependent
+products \(\Pi^j x:A.B\), untyped abstractions \(\lambda x.b\),
+applications \(f\,a\), variables, and the absurdity eliminator.
+Dependent and floating functions share the same raw lambda and
+application syntax for beta reduction. Contexts \(\Gamma\) are ordered
+lists of declarations \(x:^{i}C\) with distinct variables, where each
+declaration requires \(\Gamma'\vdash C:^{i}\star\) in its preceding
+prefix \(\Gamma'\). The empty signature removes constant typing and
+definitional unfolding. It retains untyped beta conversion and its full
+congruence under constructors. In well-formed contexts \(\Gamma\), the
+eleven typing rules retained in the empty-signature core are the
+following.
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Universe formation.} Derive \(\Gamma\vdash\star:^{k}\star\).
+\item
+  \textbf{Bottom formation.} Derive \(\Gamma\vdash\bot:^{k}\star\).
+\item
+  \textbf{Variable.} Derive \(\Gamma\vdash x:^{k}C\) when \(x:^{i}C\)
+  occurs in \(\Gamma\) with \(i\le k\).
+\item
+  \textbf{Floating arrow formation.} Derive
+  \(\Gamma\vdash A\to B:^{k}\star\) from \(\Gamma\vdash A:^{k}\star\)
+  and \(\Gamma\vdash B:^{k}\star\).
+\item
+  \textbf{Floating abstraction.} Derive
+  \(\Gamma\vdash\lambda x.b:^{k}A\to B\) from
+  \(\Gamma\vdash A:^{k}\star\), \(\Gamma\vdash B:^{k}\star\), and
+  \(\Gamma,x:^{k}A\vdash b:^{k}B\).
+\item
+  \textbf{Floating application.} Derive \(\Gamma\vdash f\,a:^{k}B\) from
+  \(\Gamma\vdash f:^{k}A\to B\) and \(\Gamma\vdash a:^{k}A\).
+\item
+  \textbf{Dependent product formation.} Derive
+  \(\Gamma\vdash\Pi^j x:A.B:^{k}\star\) from
+  \(\Gamma\vdash A:^{j}\star\) and \(\Gamma,x:^{j}A\vdash B:^{k}\star\),
+  where \(j<k\).
+\item
+  \textbf{Dependent abstraction.} Derive
+  \(\Gamma\vdash\lambda x.b:^{k}\Pi^j x:A.B\) from
+  \(\Gamma\vdash A:^{j}\star\) and \(\Gamma,x:^{j}A\vdash b:^{k}B\),
+  where \(j<k\).
+\item
+  \textbf{Dependent application.} Derive
+  \(\Gamma\vdash f\,a:^{k}B[a/x]\) from
+  \(\Gamma\vdash f:^{k}\Pi^j x:A.B\) and \(\Gamma\vdash a:^{j}A\), where
+  \(j<k\).
+\item
+  \textbf{Absurdity elimination.} Derive a term of type \(A\) at level
+  \(k\) from a proof of \(\bot\) at level \(k\) and
+  \(\Gamma\vdash A:^{k}\star\).
+\item
+  \textbf{Conversion.} Derive \(\Gamma\vdash t:^{k}B\) from
+  \(\Gamma\vdash t:^{k}A\), \(\Gamma\vdash B:^{k}\star\), and untyped
+  definitional equality between \(A\) and \(B\).
+\end{enumerate}
 
 The structural inputs are exactly the source's \textbf{substitution}
 (Lemma 8) and \textbf{restriction} (Lemma 11), together with the context
 and free-variable properties they use. These are structural results for
-full StraTT, not its type-safety or subStraTT consistency theorems.
-Cumulativity is handled on the source side by Restricted Floating
-(Lemmas 13--14); it is not added as a primitive rule with the same
-context/substitution interpretation. The standard empty-signature beta
-properties needed below are proved in §2.
+full StraTT and do not rely on its type-safety or subStraTT consistency
+theorems. Cumulativity is handled on the source side by Restricted
+Floating (Lemmas 13--14). It is not added as a primitive rule with the
+same context and substitution interpretation. The standard
+empty-signature beta properties needed below are proved in
+Section~\ref{raw-quotient-and-the-fixed-syntactic-domains}.
 
 Write \(\Gamma_{\le j}\) for the context obtained by dropping all
 declarations whose levels exceed \(j\). Restriction leaves both raw
@@ -146,28 +194,34 @@ We use the following direct consequence of the structural inputs.
 Suppose \(\Gamma\vdash t:^{j} A\), and for each \(x:^{i}C\) in
 \(\Gamma_{\le j}\) a closed substitution term \(b_x\) has an
 empty-context derivation at level \(i\) with type \(C\) after
-substituting the earlier selected terms. Then \[
+substituting the earlier selected terms. Write \(\sigma\) for the
+resulting substitution on \(\Gamma_{\le j}\) (optionally extended with
+arbitrary closed values on declarations of level greater than \(j\)).
+Then
+\begin{equation}\label{eq:subst-restr}
 \varnothing\vdash t\sigma:^{j} A\sigma.
-\tag{1}
-\] Indeed restrict the derivation first and substitute the \(b_x\)'s in
+\end{equation}
+Indeed, restrict the derivation first and substitute the \(b_x\) in
 declaration order, using the one-variable substitution lemma with empty
 remaining prefix each time. The free-variable observation ensures that
-allowing additional substitution values at levels \(>j\) does not change
-the two resulting terms. It also ensures that substitution in lower
-declarations is unaffected by the source artifact's optimization of
-skipping declarations below the substituted variable's own level.
+additional substitution values at levels greater than \(j\) do not
+change the two resulting terms. It also ensures that substituting for a
+variable of level \(i\) leaves declarations at levels strictly below
+\(i\) unchanged, so omitting those lower declarations during context
+substitution has no effect.
 
 \section{Raw quotient and the fixed syntactic
 domains}\label{raw-quotient-and-the-fixed-syntactic-domains}
 
-Let \(Q\) be the set of beta-convertibility classes \([t]\) of locally
-closed raw terms (modulo alpha), not necessarily typable. If the raw
-grammar includes names of displaced global constants, they are inert
-symbols here. Application of classes is well defined by congruence. The
-source's empty-signature definitional equality coincides with beta
-convertibility; its rules are precisely the equivalence and congruence
-rules plus beta, with no available delta premise. Equality is preserved
-by capture-avoiding substitution.
+Let \(Q\) be the set of beta-convertibility classes \([t]\) of closed
+raw terms modulo alpha, meaning raw terms with no free local variables
+and not necessarily typable. Any names of displaced global constants in
+the raw grammar act here as inert symbols. Application of classes is
+well defined by congruence. The source's empty-signature definitional
+equality coincides with beta convertibility, since its rules are
+precisely the equivalence and congruence rules together with beta, with
+no available delta premise. Equality is preserved by capture-avoiding
+substitution.
 
 We need only the standard Church--Rosser argument for beta with inert
 constructors. Use reflexive parallel reduction with congruence under
@@ -197,33 +251,40 @@ follows by joining the displayed constructors, whose head and index
 cannot change during reduction. In particular, \(B[u/x]\)'s class is
 independent of chosen display and of the representative of \([u]\).
 
-Fix for each \(j\) and \(C\in Q\) the \textbf{syntactic domain} \[
+Fix for each \(j\in\mathbb N\) and \(C\in Q\) the \textbf{syntactic
+domain}
+\begin{equation}\label{eq:syn-dom}
 D_j(C)=\{q\in Q:\ \exists u,A\
               ([u]=q,\ [A]=C,\ \varnothing\vdash u:^{j}A)\}.
-\tag{2}
-\] These sets are defined from the ordinary finite proof rules,
-including beta equality derivations. There is no semantic or consistency
-assumption in (2). Conversely, if \(q\in D_j([A])\) and
+\end{equation}
+These sets are defined from the ordinary finite proof rules, including
+beta equality derivations. There is no semantic or consistency
+assumption in~\eqref{eq:syn-dom}. Conversely, if \(q\in D_j([A])\) and
 \(\varnothing\vdash A:^{j}\star\), choose the witness \(u\) of \(q\).
-Its type witness in (2) is convertible to \(A\); the source conversion
-rule gives \(\varnothing\vdash u:^{j}A\). This uses one representative
-at a time and does not require beta-expansion of term typing.
+Its type witness in~\eqref{eq:syn-dom} is convertible to \(A\), so the
+source conversion rule gives \(\varnothing\vdash u:^{j}A\). Moreover,
+\(u\) is closed by the free-variable property of
+Section~\ref{source-calculus-and-structural-inputs}. This uses one
+representative at a time and does not require beta-expansion of term
+typing.
 
 \section{Valid codes and decoding}\label{valid-codes-and-decoding}
 
 Define a partial view on \(Q\) by the four outer forms above. Each
-viewed class \(C\) has an immediate-child set: \[
+viewed class \(C\) has an immediate-child set given by
+\begin{equation}\label{eq:children}
 \begin{array}{c|l}
 C&\mathrm{ch}(C)\\ \hline
 {[\star],\,[\bot]}&\varnothing\\
 {[A\to B]}&\{[A],[B]\}\\
-{[\Pi^j x:A.B]}&\{[A]\}\ \cup\ 
+{[\Pi^j x:A.B]}&\{[A]\}\ \cup\
        \{[B[u/x]]:[u]\in D_j([A])\}.
 \end{array}
-\tag{3}
-\] Unviewed classes have no constructor rule. The uniqueness and
-congruence of §2 make the child sets well defined. In particular (3)
-does not consult a yet-to-be-defined semantic membership relation.
+\end{equation}
+Unviewed classes have no constructor rule. The uniqueness and congruence
+of Section~\ref{raw-quotient-and-the-fixed-syntactic-domains} make the
+child sets well defined. In particular, \eqref{eq:children} does not
+consult a yet-to-be-defined semantic membership relation.
 
 For \(X\subseteq Q\), put
 \(F(X)=\{C:C\text{ has a view and }\mathrm{ch}(C)\subseteq X\}\), and
@@ -231,39 +292,45 @@ let \(U\) be the intersection of all \(X\) with \(F(X)\subseteq X\). By
 monotonicity, \(F(U)\subseteq U\). Then \(F(F(U))\subseteq F(U)\), so
 minimality gives \(U\subseteq F(U)\). The child relation on \(U\) is
 well founded: if a nonempty \(V\subseteq U\) had no member with all
-children outside \(V\), then \(U\setminus V\) would be \(F\)-closed.
+children outside \(V\), then \(U\mathbin{\backslash} V\) would be \(F\)-closed.
 Indeed any viewed class all of whose children are there belongs to
 \(U\), and cannot belong to \(V\) by hypothesis. This contradicts
 minimality of \(U\). No characterization of beta convertibility or
 typability by an algorithm is needed.
 
 Define \(\lVert C\rVert\subseteq Q\) for \(C\in U\) by well-founded
-recursion: \[
+recursion as
+\begin{equation}\label{eq:decode}
 \begin{aligned}
 \lVert[\star]\rVert&=U,&
 \lVert[\bot]\rVert&=\varnothing,\\
-\lVert[A\to B]\rVert&=\{f:\forall a\in\lVert[A]\rVert,\ f a\in\lVert[B]\rVert\},\\
+\lVert[A\to B]\rVert&=\{f\in Q:\forall a\in\lVert[A]\rVert,\ f a\in\lVert[B]\rVert\},\\
 \lVert[\Pi^j x:A.B]\rVert
- &=\{f:\forall a=[u]\in D_j([A]),\ f a\in\lVert[B[u/x]]\rVert\}.
+ &=\{f\in Q:\forall a=[u]\in D_j([A]),\ f a\in\lVert[B[u/x]]\rVert\}.
 \end{aligned}
-\tag{4}
-\] These are powerset-valued definitions on raw classes; they do not
-assert that all set functions are represented, nor identify a universe
+\end{equation}
+These are powerset-valued definitions on raw classes. They do not assert
+that all set functions are represented, nor do they identify a universe
 code with the set that it decodes. In the last line the codomain is
-already a child in (3). The arrow's negative use of the domain takes an
-already decoded child and causes no negative occurrence in the
-definition of \(U\). In the universe clause \(U\) is already defined by
-(3). Thus both constructions exist in ZF and need no inaccessible
-cardinal, choice, or assumed semantic closure at future stages.
+already a child in~\eqref{eq:children}. The arrow's negative use of the
+domain takes an already decoded child and causes no negative occurrence
+in the definition of \(U\). In the universe clause \(U\) is already
+defined by~\eqref{eq:children}. Thus both constructions exist in ZF and
+need no inaccessible cardinal, choice, or assumed semantic closure at
+future stages.
 
 \section{Fundamental theorem by two
 inductions}\label{fundamental-theorem-by-two-inductions}
 
-For an ambient \(k\), a good assignment supplies a locally closed raw
-term \(\sigma(x)\) for each declaration \(x:^{i} C\) in
-\(\Gamma_{\le k}\). Write \(C\sigma\) for substitution of the earlier
-assigned values in its type; declarations are ordered and it is closed
-by §1. Require:
+For an ambient \(k\in\mathbb N\), a good assignment \(\sigma\) for
+\(\Gamma\) at \(k\) supplies a closed raw term \(\sigma(x)\) for each
+declaration \(x:^{i} C\) in \(\Gamma_{\le k}\). Write \(C\sigma\) for
+substitution of the earlier assigned values into \(C\). Because
+declarations are ordered and depend only on earlier variables of levels
+at most \(i\) by Section~\ref{source-calculus-and-structural-inputs},
+\(C\sigma\) is closed and agrees with substituting all of \(\sigma\)
+into \(C\). Require the following two conditions for every \(x:^{i} C\)
+in \(\Gamma_{\le k}\).
 
 \begin{itemize}
 \tightlist
@@ -272,80 +339,146 @@ by §1. Require:
   \(\varnothing\vdash \sigma(x):^{i} C\sigma\).
 \item
   If \(i=k\), \([C\sigma]\in U\) and
-  \([\sigma(x)]\in\lVert[C\sigma]\rVert\). No typing requirement on
-  \(\sigma(x)\) in this case.
+  \([\sigma(x)]\in\lVert[C\sigma]\rVert\), with no typing requirement on
+  \(\sigma(x)\).
 \end{itemize}
 
 \textbf{Fundamental assertion.} If \(\Gamma\vdash t:^{k} A\) and
-\(\sigma\) is good at \(k\), then \([A\sigma]\in U\) and
+\(\sigma\) is good for \(\Gamma\) at \(k\), then \([A\sigma]\in U\) and
 \([t\sigma]\in\lVert[A\sigma]\rVert\).
 
 Prove the assertion by strong induction on \(k\), and, at each fixed
-\(k\), induction on the typing derivation. When invoking the outer
-induction on a closed judgment, the empty assignment is good. A
-subderivation at \(j<k\) under the current context admits (1): every
-variable of level at most \(j\) has a genuinely typed substitution value
-by the first clause of goodness. All cases follow.
+\(k\), by induction on the typing derivation. When invoking the outer
+induction on a closed judgment, the empty assignment is good. By the
+free-variable property of
+Section~\ref{source-calculus-and-structural-inputs}, \(t\sigma\) and
+\(A\sigma\) are closed because \(\sigma\) assigns closed terms to all
+variables in \(\Gamma_{\le k}\). A subderivation at \(j<k\) under
+\(\Gamma\) admits~\eqref{eq:subst-restr}, since every variable of level
+at most \(j\) has a genuinely typed closed substitution value by the
+first clause of goodness. The eleven cases match the eleven retained
+rules of Section~\ref{source-calculus-and-structural-inputs}.
 
-\textbf{Universe, bottom formation and variables.} The first two follow
-from \([\star],[\bot]\in U=\lVert[\star]\rVert\). For a variable of
-level \(i=k\) use goodness directly. For a variable of level \(i<k\),
-its assigned derivation is closed, so the outer hypothesis applies at
-\(i\).
+\textbf{1. Universe formation.} Because
+\(\mathrm{ch}([\star])=\varnothing\subseteq U\), we have
+\([\star]\in F(U)=U=\lVert[\star]\rVert\).
 
-\textbf{Arrow formation.} The two judgments at \(k\) yield the two
-component codes in \(U\). The viewed arrow is in \(U\) by (3), giving
-its membership at \(\star\).
+\textbf{2. Bottom formation.} Because
+\(\mathrm{ch}([\bot])=\varnothing\subseteq U\), we have
+\([\bot]\in F(U)=U=\lVert[\star]\rVert\) and \([\star]\in U\).
 
-\textbf{Floating abstraction.} The domain and codomain premises give the
-two codes. For an arbitrary \(a\in\lVert[A\sigma]\rVert\), choose any
-locally closed representative \(u\) of \(a\). Append it to the
-assignment for \(x:^{k} A\). This is good by the same-level clause,
-without claiming that \(u\) has any source level. The inner induction
-for the body gives \([b\sigma[u/x]]\in\lVert[B\sigma]\rVert\). The
-codomain does not depend on the fresh \(x\), because it is typed in the
-original context. By beta, the abstracted function applied to \(a\) has
-just that class. This is the whole arrow condition (4).
+\textbf{3. Variable.} Suppose \(x:^{i} C\) occurs in \(\Gamma\) with
+\(i\le k\). For \(i=k\), the second clause of goodness directly gives
+\([C\sigma]\in U\) and \([\sigma(x)]\in\lVert[C\sigma]\rVert\). For
+\(i<k\), the first clause gives the closed derivation
+\(\varnothing\vdash \sigma(x):^{i} C\sigma\). Applying the outer
+induction hypothesis at \(i\) with the empty assignment yields
+\([C\sigma]\in U\) and \([\sigma(x)]\in\lVert[C\sigma]\rVert\), which is
+the required conclusion because \(U\) and \(\lVert\cdot\rVert\) do not
+depend on the level.
 
-\textbf{Floating application.} The inner hypotheses for function and
-argument supply the arrow membership and an inhabitant of its semantic
-domain. Use the arrow clause of (4).
+\textbf{4. Floating arrow formation.} The two premises at \(k\) yield
+\([A\sigma]\in U\) and \([B\sigma]\in U\) by the inner induction
+hypothesis. Hence \([A\sigma\to B\sigma]\in F(U)=U=\lVert[\star]\rVert\)
+by~\eqref{eq:children}, together with \([\star]\in U\).
 
-\textbf{Dependent product formation and dependent abstraction.} Here
-\(j<k\). By (1) the domain judgment becomes
-\(\varnothing\vdash A\sigma:^{j}\star\); the outer hypothesis makes
-\([A\sigma]\) a valid code. For any \(a\in D_j([A\sigma])\), §2 supplies
-a representative \(u\) with actual typing at the exact substituted
-domain and level \(j\). Extend \(\sigma\) for \(x:^{j} A\) with \(u\).
-This is good by the strictly-lower-level clause; any earlier
-declarations are unchanged. In the product formation case the inner
-hypothesis for \(B:^{k}\star\) gives \([B\sigma[u/x]]\in U\). Thus all
-children required by (3) are valid. In the abstraction case the inner
-hypothesis for the body gives both this same code validity and
-membership of the body at it. This verifies both product validity and,
-by beta and (4), semantic membership of the abstraction. The argument
-imposes no additional condition when the fixed syntactic domain is
-empty.
+\textbf{5. Floating abstraction.} The domain and codomain premises
+\(\Gamma\vdash A:^{k}\star\) and \(\Gamma\vdash B:^{k}\star\) give
+\([A\sigma]\in U\) and \([B\sigma]\in U\) by the inner induction
+hypothesis, so \([A\sigma\to B\sigma]\in U\) by~\eqref{eq:children}.
+Rename the bound variable \(x\) fresh for \(\Gamma\) if needed. For an
+arbitrary \(a\in\lVert[A\sigma]\rVert\), choose any closed
+representative \(u\) of \(a\) and append \(x\mapsto u\) to \(\sigma\)
+for \(x:^{k} A\). This extended assignment is good at \(k\) by the
+same-level clause, without claiming that \(u\) has any source level. The
+inner induction hypothesis for \(\Gamma,x:^{k} A\vdash b:^{k} B\) gives
+\([(b\sigma)[u/x]]\in\lVert[B\sigma]\rVert\), because every value in
+\(\sigma\) is closed and \(B\) has no free occurrence of the fresh
+variable \(x\) (since \(B\) is typed in \(\Gamma\)). By beta reduction,
+\([(\lambda x.b)\sigma]\,a=[(\lambda x.b\sigma)\,u]=[(b\sigma)[u/x]]\in\lVert[B\sigma]\rVert\).
+Since \(a\in\lVert[A\sigma]\rVert\) was arbitrary,
+\([(\lambda x.b)\sigma]\in\lVert[A\sigma\to B\sigma]\rVert\)
+by~\eqref{eq:decode}.
 
-\textbf{Dependent application.} The function premise at \(k\) yields its
-product validity and membership. The argument premise at \(j\) yields,
-by (1), an actual empty-context derivation at \(j\) of the substituted
-argument at the substituted domain. Its class therefore lies in (2). The
-product clauses (3)--(4) give both the substituted codomain validity and
-the required result, using commutation of the two capture-avoiding
-substitutions (rename the product binder fresh).
+\textbf{6. Floating application.} The inner induction hypothesis for
+\(\Gamma\vdash f:^{k} A\to B\) yields \([A\sigma\to B\sigma]\in U\) and
+\([f\sigma]\in\lVert[A\sigma\to B\sigma]\rVert\). Because \(U=F(U)\),
+\eqref{eq:children} gives \([B\sigma]\in U\). The inner induction
+hypothesis for \(\Gamma\vdash a:^{k} A\) supplies
+\([a\sigma]\in\lVert[A\sigma]\rVert\). The arrow clause
+of~\eqref{eq:decode} then yields
+\([(f\,a)\sigma]=[f\sigma][a\sigma]\in\lVert[B\sigma]\rVert\).
 
-\textbf{Conversion and absurdity.} Under substitution the converted type
-has exactly the same class as the old one; validity and decoding depend
-only on that class. For absurdity the inner hypothesis for the
-bottom-typed premise would give a member of
-\(\lVert[\bot]\rVert=\varnothing\), so no good assignment exists in that
-case.
+\textbf{7. Dependent product formation.} Here \(j<k\).
+By~\eqref{eq:subst-restr}, the domain premise
+\(\Gamma\vdash A:^{j}\star\) gives
+\(\varnothing\vdash A\sigma:^{j}\star\), and the outer induction
+hypothesis at \(j\) makes \([A\sigma]\in U\). Rename \(x\) fresh for
+\(\Gamma\) if needed. For any \(a\in D_j([A\sigma])\),
+Section~\ref{raw-quotient-and-the-fixed-syntactic-domains} supplies a
+closed representative \(u\) with \(\varnothing\vdash u:^{j} A\sigma\).
+Extend \(\sigma\) with \(x\mapsto u\) for \(x:^{j} A\). This is good at
+\(k\) by the strictly-lower-level clause, leaving all earlier
+declarations unchanged. Because every value in \(\sigma\) is closed, the
+inner induction hypothesis for \(\Gamma,x:^{j} A\vdash B:^{k}\star\)
+gives \([(B\sigma)[u/x]]\in U\). Thus all children of
+\([\Pi^j x:A\sigma.B\sigma]\) required by~\eqref{eq:children} lie in
+\(U\), yielding \([\Pi^j x:A\sigma.B\sigma]\in U=\lVert[\star]\rVert\)
+and \([\star]\in U\). This imposes no additional condition when
+\(D_j([A\sigma])\) is empty.
 
-There is no constant case under the empty signature. These cases
-establish the assertion for all finite derivations. In particular the
-empty context has a good assignment and a closed derivation at \(\bot\)
-would give an element of the empty set, proving the theorem.
+\textbf{8. Dependent abstraction.} Here \(j<k\). Exactly as in Case 7,
+the domain premise gives \(\varnothing\vdash A\sigma:^{j}\star\)
+by~\eqref{eq:subst-restr} and \([A\sigma]\in U\) by the outer induction
+hypothesis. Renaming \(x\) fresh for \(\Gamma\), for each
+\(a\in D_j([A\sigma])\) choose a closed representative \(u\) with
+\(\varnothing\vdash u:^{j} A\sigma\) by
+Section~\ref{raw-quotient-and-the-fixed-syntactic-domains} and extend
+\(\sigma\) with \(x\mapsto u\) for \(x:^{j} A\). The inner induction
+hypothesis for \(\Gamma,x:^{j} A\vdash b:^{k} B\) gives both
+\([(B\sigma)[u/x]]\in U\) and
+\([(b\sigma)[u/x]]\in\lVert[(B\sigma)[u/x]]\rVert\). The first
+membership places all children of \([\Pi^j x:A\sigma.B\sigma]\) in
+\(U\), giving \([\Pi^j x:A\sigma.B\sigma]\in U\) by~\eqref{eq:children}
+(again with no additional condition when \(D_j([A\sigma])\) is empty).
+The second membership and beta reduction give
+\([(\lambda x.b)\sigma]\,a=[(\lambda x.b\sigma)\,u]=[(b\sigma)[u/x]]\in\lVert[(B\sigma)[u/x]]\rVert\),
+so \([(\lambda x.b)\sigma]\in\lVert[\Pi^j x:A\sigma.B\sigma]\rVert\)
+by~\eqref{eq:decode}.
+
+\textbf{9. Dependent application.} Here \(j<k\). Rename the product
+binder \(x\) fresh for \(\Gamma\) if needed. The inner induction
+hypothesis for \(\Gamma\vdash f:^{k}\Pi^j x:A.B\) yields
+\([\Pi^j x:A\sigma.B\sigma]\in U\) and
+\([f\sigma]\in\lVert[\Pi^j x:A\sigma.B\sigma]\rVert\). The argument
+premise \(\Gamma\vdash a:^{j} A\) yields
+\(\varnothing\vdash a\sigma:^{j} A\sigma\) by~\eqref{eq:subst-restr}, so
+\([a\sigma]\in D_j([A\sigma])\) by~\eqref{eq:syn-dom}. From
+\eqref{eq:children} and \(U=F(U)\) we obtain
+\([(B\sigma)[a\sigma/x]]\in U\), and from~\eqref{eq:decode} we obtain
+\([(f\,a)\sigma]=[f\sigma][a\sigma]\in\lVert[(B\sigma)[a\sigma/x]]\rVert\).
+Because \(\sigma\) assigns closed terms and \(x\) is fresh for
+\(\Gamma\), the two capture-avoiding substitutions commute and give
+\((B[a/x])\sigma=(B\sigma)[a\sigma/x]\).
+
+\textbf{10. Absurdity elimination.} The inner induction hypothesis for
+the \(\bot\)-typed premise at level \(k\) would yield an element of
+\(\lVert[\bot]\rVert=\varnothing\). Hence no good assignment exists for
+\(\Gamma\) at \(k\), and the assertion holds vacuously.
+
+\textbf{11. Conversion.} The inner induction hypothesis for
+\(\Gamma\vdash t:^{k} A\) yields \([A\sigma]\in U\) and
+\([t\sigma]\in\lVert[A\sigma]\rVert\). Because beta convertibility is
+preserved by capture-avoiding substitution, \([A\sigma]=[B\sigma]\).
+Since validity in \(U\) and decoding \(\lVert\cdot\rVert\) depend only
+on the beta-convertibility class, we obtain \([B\sigma]\in U\) and
+\([t\sigma]\in\lVert[B\sigma]\rVert\).
+
+There is no constant case under the empty signature. These eleven cases
+establish the assertion for all finite derivations. In particular, the
+empty context has a good assignment at every \(k\in\mathbb N\), so a
+closed derivation \(\varnothing\vdash a:^{k}\bot\) would yield an
+element of \(\lVert[\bot]\rVert=\varnothing\), proving the theorem.
 
 \section{Why the construction avoids the published
 obstruction}\label{why-the-construction-avoids-the-published-obstruction}
@@ -353,38 +486,41 @@ obstruction}\label{why-the-construction-avoids-the-published-obstruction}
 The source §4.1 displays the downward cast that a level-wise semantic
 arrow \(\lVert A\rVert_k\to\lVert B\rVert_k\) would require. This proof
 has no family \(\lVert C\rVert_k\) to cast between. For a fixed
-dependent binder the level is part of the raw type code; for floating
-arrows the interpretation is literally unchanged. The trick is not to
-quantify over all semantic values of a dependent domain. Instead,
-syntactic arguments in (2) are adequate for that rule because the level
-is fixed and strictly lower. To justify application under arbitrary
-semantic substitutions at the outer level, (1) excludes those
-substitutions from the lower premise. The same separation explains why
-the proof would not validate dependent functions whose domain floats at
-the ambient level: their arguments would not be reproducibly typable
-after substitution.
+dependent binder the level is part of the raw type code, and for
+floating arrows the interpretation is literally unchanged. For a
+dependent product, syntactic arguments in~\eqref{eq:syn-dom} suffice
+without quantifying over all semantic values of the domain, because the
+domain level is fixed and strictly lower. To justify application under
+arbitrary semantic substitutions at the outer level,
+\eqref{eq:subst-restr} excludes those substitutions from the lower
+premise. The same separation explains why the proof would not validate
+dependent functions whose domain floats at the ambient level, since
+their arguments would not be reproducibly typable after substitution.
 
 Judgment cumulativity is the already-proved source admissibility result,
-carrying a derivation to another grade. The proof applies to the
-resulting derivation, rather than requiring a good assignment at a
-higher grade to restrict to one at a lower grade. In fact a former
-same-level variable is \emph{syntactically} constrained when it becomes
-lower relative to the new ambient level, so directly postulating an
-arbitrary environment transport across grades would be the wrong proof.
+carrying a derivation to another level. The proof applies to the
+resulting derivation without requiring a good assignment at a higher
+level to restrict to one at a lower level. In fact a former same-level
+variable is \emph{syntactically} constrained when it becomes lower
+relative to the new ambient level, so directly postulating an arbitrary
+environment transport across levels would fail.
 
 This establishes closed logical consistency for the stipulated core.
 Inlining displaced constants and adding datatypes, a normalization
 claim, and machine checking this argument are separate questions. The
 source itself suggests semantic restricted floating or level-parametric
-models in §6.1; the result here uses a grade-independent interpretation
-instead and makes no priority claim.
+models in §6.1. The result here uses a level-independent interpretation
+and makes no priority claim.
 
-\section{Acknowledgment}\label{acknowledgment}
+\section*{Acknowledgment}\label{acknowledgment}
 
 An OpenAI assistant prepared the manuscript from the project research
 proof and independently replayed the finite examples.
 
-\section{Reference}\label{reference}
+\par\smallskip
+Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
+
+\section*{Reference}\label{reference}
 
 {[}CW25{]} Jonathan Chan and Stephanie Weirich,
 \href{https://www.cis.upenn.edu/~sweirich/papers/esop25.pdf}{\emph{Stratified
