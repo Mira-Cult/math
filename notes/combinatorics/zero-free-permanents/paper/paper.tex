@@ -1,0 +1,972 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Mira},pdftitle={Counting satisfying assignments with the permanent of a zero-free matrix}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\per}{\operatorname{per}}
+\title{\vspace{-2.6em}Counting satisfying assignments with the\\permanent of a zero-free matrix}
+\author{Mira}
+\date{16 December 2026\vspace{-1.6em}}
+\begin{document}
+\maketitle
+\enlargethispage{0.5\baselineskip}
+\begin{abstract}
+Given a Boolean formula and the binary expansion of any even integer $k\ge2$,
+we construct in deterministic polynomial time a matrix over
+$\{-1,1/k,1\}$ whose permanent is exactly the number of satisfying
+assignments. For odd $k\ge3$ the count three is impossible.
+For even $k$ we also preserve the permanent of any rational matrix
+whose entry denominators divide powers of $k$.
+The output order is linear when $k$ and the finite input alphabet
+are fixed. A cycle of column blocks cancels the contributions of
+missing edges. To obtain the exact scale, we express the required
+coefficients as differences of counts and encode those counts
+inside the matrix.
+\end{abstract}
+
+\section{Which weights suffice?}
+Can we count satisfying assignments with a single permanent if we cannot
+put a zero anywhere in the matrix? We count satisfying assignments of a Boolean formula over an explicit list of variables, including any unused ones. Throughout, $k$ is an integer at least two. For a square rational matrix $M$ of order $d$,
+\[
+  \per M=\sum_{\sigma\in S_d}\prod_{i=1}^d M_{i,\sigma(i)}.
+\]
+Each permutation matches the rows to the columns. A zero forbids an edge
+by killing every term that uses it. With only nonzero entries, every one
+of the $d!$ terms contributes, even when the formula is unsatisfiable.
+
+Cancellation can still give zero. For example,
+$\bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)$
+has permanent $-1+1=0$. The harder test for signs alone is
+$x\lor y$, which has \emph{three} satisfying assignments. In order
+$d\ge2$ a sum of $d!$ signs is even, and a single sign cannot give three.
+
+\begin{table}[!h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}ll@{}}
+\hline
+Allowed output entries & Exact representation of $\#\mathrm{SAT}$ \\
+\hline
+$\{-1,1\}$ & Impossible. The count three is missing.\\
+$\{-1,0,1\}$ & Would imply $\oplus\mathrm P=\mathrm P$ and $\mathrm{NP}=\mathrm{RP}$.\\
+$\{-1,0,\tfrac12,1\}$ & Possible by normalizing a signed reduction \cite{dell}.\\
+$\{-1,\tfrac12,1\}$ & Possible by Theorem~\ref{th:main}.\\
+$\{-1,1/k,1\}$, odd $k\ge3$ & Impossible. Clearing denominators preserves parity.\\
+$\{-1,1/k,1\}$, fixed $k$ with $4\mid k$ & Possible by Theorem~\ref{th:four}.\\
+$\{-1,1/2^a,1\}$, $a\ge1$ & Possible uniformly by Theorem~\ref{th:powers}.\\
+$\{-1,1/k,1\}$, any even $k\ge2$ & One algorithm for all prescribed even $k$ (Theorem~\ref{th:even}).\\
+\hline
+\end{tabular}
+\caption{Each map must produce one positive-order matrix in deterministic
+polynomial time. Its permanent must equal the count.}
+\end{table}
+
+For matrix inputs we preserve the permanent. We start with
+$\{-1,0,1/2,1\}$ at $k=2$. For every even $k\ge2$ we allow
+binary-encoded rationals whose reduced denominators divide powers of $k$.
+
+\paragraph{What does uniformity add?}
+For a \emph{fixed} denominator $k$, the algorithm and its running-time
+bound may depend on $k$. Our \emph{uniform} algorithm takes the
+prescribed denominator as part of the input. For example, if $k=6$,
+the output may use only $-1$, $1/6$ and $1$.
+
+One polynomial bounds the running time for all even $k$.
+If the formula and variable list occupy $n$ bits, the
+bound is polynomial in $n+\lfloor\log_2 k\rfloor+1$ because we give
+$k$ in binary. For example, $k=2^{100}$ takes only $101$ bits.
+A construction that writes $k$ rows would already take exponential
+time in the length of this parameter.
+
+\section{From counting to removing zeros}
+\begin{theorem}\label{th:classification}
+Fix an integer $k\ge2$. A deterministic polynomial-time map from
+Boolean formulas with explicit variable lists to positive-order
+matrices over $\{-1,1/k,1\}$ whose permanents equal the corresponding
+satisfying assignment counts exists exactly when $k$ is even. A single algorithm works for all
+even $k$ in time polynomial in the combined length of the formula,
+the variable list and the binary encoding of $k$.
+\end{theorem}
+
+For a Boolean formula $\varphi$ with an explicit list of variables, let
+$\#\mathrm{SAT}(\varphi)$ count assignments to the whole list, including
+unused variables. Valiant's completeness theorem \cite{valiant} concerns
+the complexity of evaluating the permanent. Here even a known multiplicative
+factor between the permanent and the answer would matter.
+
+\noindent
+Replacing zeros in an order-$d$ matrix over $\{-1,0,1\}$ by $1/k$
+adds at most $d!$ terms of magnitude at most $1/k$ each. For $k>2d!$,
+rounding recovers the old permanent. We need equality before rounding.
+
+\paragraph{Where the half enters.}
+Convert the formula to clauses of at most three literals by introducing
+one variable per gate of a circuit of fan-in at most two, enforcing its truth table and requiring the output
+to be true. Each satisfying assignment extends uniquely
+\cite[Theorem~7]{trevisan}. Include a tautology $x\lor\neg x$ for
+each unused variable. Repeat literals to fill short clauses if needed.
+A constant false formula gives the zero example above, and an empty
+conjunction can be replaced by the tautologies alone (use $[1]$ for
+an empty variable list and a true formula).
+
+The signed stage of Dell et al.\ \cite[\S3, proof of Theorem~1.3(i),
+pp.~10--11]{dell} constructs a matrix $A$ over $\{-1,0,1\}$ with
+$\per A=(-2)^r\#\mathrm{SAT}(\varphi)$ for a known polynomially bounded
+nonnegative integer $r$. A block diagonal permanent is the product of
+the block permanents. Thus the matrix
+\[
+ M=A\oplus\tfrac12 I_r\oplus[(-1)^r]
+ \qquad\text{has}\qquad
+ \per M=(-2)^r2^{-r}(-1)^r\#\mathrm{SAT}(\varphi)=\#\mathrm{SAT}(\varphi)
+\]
+with the middle block omitted for $r=0$. The zeros between blocks are
+essential to this multiplication. We remove them together with the zeros
+inside the blocks. For general even $k$, Theorem~\ref{th:even}
+applied to $A\oplus[(-1)^r]$ with $p=0$ absorbs the divisor $2^r$
+directly. Together with the odd case below this proves
+Theorem~\ref{th:classification}.
+
+Sections~3--5 explain the cancellation mechanism for $k=2$.
+Section~6 gives smaller constructions in special cases and a compact
+way to represent integers. Section~7 combines these ingredients to
+handle arbitrary even $k$ in binary. Section~8 characterizes the attainable rational values and gives lower bounds on the output order.
+
+\begin{theorem}\label{th:main}
+Given any explicit square matrix $M$ of positive order $d$ over
+$\{-1,0,\tfrac12,1\}$, one can construct in deterministic polynomial time
+a positive-order matrix $Z$ over $\mathcal A=\{-1,\tfrac12,1\}$ with
+$\per Z=\per M$. For $d\ge2$ the output order is at most $5(d+\tau+1)$,
+where $\tau$ is the fewest rows and columns together covering all half
+entries. Some inputs require order at least $d$.
+\end{theorem}
+
+\paragraph{Why the other restrictions matter.}
+For any integer matrix, permanent and determinant agree modulo two.
+An exact integer construction would therefore decide parity of
+$\#\mathrm{SAT}$ in polynomial time, giving $\oplus\mathrm P=\mathrm P$
+by count-preserving completeness \cite[Theorems~6--7]{trevisan}.
+Randomized isolation \cite[Theorem~1.1 and Corollary~1.2]{vv} would then
+give $\mathrm{NP}=\mathrm{RP}$, since an isolated solution gives odd
+parity and an unsatisfiable instance always gives even parity.
+
+For odd $k\ge3$, multiplying an order-$N$ matrix over $\{-1,1/k,1\}$
+by $k$ makes all entries odd. For $N\ge2$ the resulting permanent is even,
+whereas $3k^N$ is odd. Order one still misses three. With $k=2$, clearing
+denominators multiplies the count by $2^N$, erasing precisely the parity
+information used in both arguments.
+\section{How four columns hide a zero}
+Give each source column a block of four columns, one for each pair
+of signs $(u,v)$. In the order shown below, a row $(a,b,c,d)$
+should contribute only its alternating part $(a-b-c+d)/4$.
+\[
+\begin{array}{rrrr|c}
+ ++&+-&-+&--&\text{alternating part}\\ \hline
+ 1&1&1&1&0\\
+ 1&1/2&1/2&1&1/4\\
+ 1&-1&-1&1&1
+\end{array}
+\]
+Negating the last row gives $-1$. We now have all the weights needed
+except $1/2$. We first replace each half by two alternatives of weight
+$1/4$. The harder step is to make the permanent itself select the
+alternating part exactly once in every block.
+
+\subsection{Two ways to use a half}
+Consider the following example, in which the first row splits in two
+and the last column is new.
+\[
+ M=\begin{pmatrix}1/2&0\\-1&1\end{pmatrix}
+ \quad\longmapsto\quad
+ R=\begin{pmatrix}1/4&0&1\\-1&1&0\\1/4&0&1\end{pmatrix}.
+\]
+The new column takes either copy of the first row. The remaining copy
+supplies a quarter, so the two matchings have total weight $1/2$.
+The zero in the second column of each copy will become four ones.
+
+\begin{lemma}\label{lem:split}
+For every square matrix $M$ of order $d$ over $\{-1,0,\tfrac12,1\}$ with half-entry cover size $\tau$, one can construct in deterministic polynomial time a matrix $R$ over $\{-1,0,\tfrac14,1\}$ of order $d+\tau$ with $\per R=\per M$.
+\end{lemma}
+\begin{proof}
+Find a minimum vertex cover in the bipartite graph of half entries in deterministic polynomial time, using bipartite matching. Assign each half entry to one of its covered endpoints. For each selected row make one extra copy and add a private column incident, with weight one, to just its two copies. For each selected column do the transpose of this operation, adding a private row. Encode a half entry by two quarters at the copies of its assigned endpoint, using only the original slot at its other endpoint. Put every entry in $\{-1,1\}$ at its original pair of slots and all remaining entries at zero, including intersections of private rows and private columns.
+
+Every term of nonzero weight matches each private row or column to exactly one copy of its own endpoint. The other copies select an original permutation. For a fixed original permutation, the choices of exposed copies separate across the selected edges because no two of those edges use the same original row or column. Summing on an edge gives two quarters for a half, its single original weight for an entry in $\{-1,1\}$, or zero for a missing edge. Multiplying these sums and summing over original permutations proves the identity.
+\end{proof}
+
+A half at an intersection of a selected row and selected column is assigned to only one of them, not duplicated in both directions. This is why one can mix row and column splits rather than choosing a whole side of the graph.
+
+
+\section{Forcing one alternating part per block}\label{sec:cycle}
+The obstruction is that two source rows could both use the same
+block. We add one special block and a row called the guard to start
+an odd parity there. A pair of rows linking each block to the next
+forces all blocks to have the same parity. With as many choices as
+blocks, odd then means exactly one.
+
+Take an order-$(n-1)$ source $S$ over $\{-1,0,\tfrac14,1\}$ indexed by $\{1,\dots,n-1\}$ (identified with the nonzero elements of $\mathbb Z/n\mathbb Z$) and an order-$n$ filler $F$ over $\mathcal A$ indexed by $\mathbb Z/n\mathbb Z$, where $n\ge3$. We build a matrix $W_n(S,F)$ over $\mathcal A$ of order $4n$ satisfying
+\begin{equation}\label{eq:cycle}
+  \per W_n(S,F)=\per S\,\per F .
+\end{equation}
+The filler supplies the fourth row contribution in each block.
+We will choose it to have permanent one.
+
+The columns are indexed by $(j,u,v)$, where $j\in\mathbb Z/n\mathbb Z$ and $u,v\in\{1,-1\}$. Four kinds of rows give all entries.
+\begin{itemize}
+\item The guard has entries $(-1)^nuv$ on block $0$ and $u$ elsewhere.
+\item There are $n-1$ source rows, indexed by $i\in\{1,\dots,n-1\}$. Each has entry $1$ on block $0$. For a nonzero block $j$ with source entry $s=S_{ij}$, put $1$ if $s=0$, put $suv$ if $s=\pm1$, and put $\tfrac34+suv$ if $s=\tfrac14$.
+\item For each $i\in\mathbb Z/n\mathbb Z$ there are two link rows, indexed by $\eta\in\{1,-1\}$. Their entries are $\tfrac34+\eta u/4$ on block $i$, $\tfrac34+\eta v/4$ on block $i-1$, and $1$ elsewhere.
+\item For each $i\in\mathbb Z/n\mathbb Z$, the $i$th filler row has entry $F_{ij}$ throughout block $j$.
+\end{itemize}
+Every entry of $W_n(S,F)$ lies in $\mathcal A$, since both source quarters and link rows use $\tfrac34\pm\tfrac14\in\{\tfrac12,1\}$. In particular, a source quarter has the four entries $(1,\tfrac12,\tfrac12,1)$ for the sign pairs $(1,1)$, $(1,-1)$, $(-1,1)$ and $(-1,-1)$ in that order, and a source zero has $(1,1,1,1)$. The next argument shows why the alternating part survives.
+
+\paragraph{Reading the permanent as a coefficient.}
+Give column $(j,u,v)$ a commuting variable $x_{j,u,v}$ and let the row form be the sum of the entries of the row times their column variables. The coefficient of the product of \emph{all} distinct column variables in the product of the row forms is the permanent. Within a block put
+\[
+ (T_j,U_j,V_j,E_j)=\sum_{u,v}x_{j,u,v}(1,u,v,uv).
+\]
+The guard is $(-1)^nE_0+\sum_{j\ne0}U_j$, a source row is a linear combination of the $T_j$ plus $\sum_{j\ne0}S_{ij}E_j$, and a filler row uses only the $T_j$. For a pair of link rows the product of their forms is
+\[
+   B_i^2-\frac1{16}(U_i+V_{i-1})^2,\qquad
+   B_i=\sum_{j\notin\{i,i-1\}}T_j+\tfrac34(T_i+T_{i-1}).
+\]
+The terms linear in $U_i+V_{i-1}$ cancel, so a link pair contributes zero or two factors of the $U,V$ kind.
+
+\paragraph{Starting the parity at block zero.}
+In a chosen monomial let $t_j,p_j,q_j,r_j$ be the exponents of $T_j,E_j,U_j,V_j$, so every contributing monomial satisfies $t_j+p_j+q_j+r_j=4$ in each block. Flipping the $u$ sign, or the $v$ sign, permutes the four original column variables of a block and fixes the target coefficient. The monomial therefore contributes zero unless
+\[
+ p_j+q_j\equiv p_j+r_j\equiv 0\pmod 2
+ \qquad\text{for every }j.
+\]
+These conditions make $\sum_j(q_j+r_j)$ even. The guard must use $E_0$, since choosing a guard $U_j$ would make that sum odd. In particular $p_0=1$, since no source row contains $E_0$.
+
+\paragraph{Propagating the parity.}
+The only remaining sources of $U_i$ and $V_{i-1}$ are the pair at $i$, so $q_i+r_{i-1}$ is even. It follows that $p_i\equiv p_{i-1}\pmod2$, so all $p_i$ are odd. There are just $n$ guard and source rows together, hence $p_i=1$ for all $i$. This is where the cycle forces the original source matching. The local sign encoding alone would allow two source rows in the same block.
+
+\paragraph{Recovering the scale.}
+The same congruences now force each link pair to give the mixed term $-U_iV_{i-1}/8$, since $q_i$ and $r_{i-1}$ are both odd and satisfy $q_i+r_{i-1}\le 2$. Because the guard and all $n-1$ source rows choose $E$-terms and no link pair chooses $B_i^2$, every $T_j$ factor must come from a filler row. The degree-four condition $t_j+p_j+q_j+r_j=4$ therefore leaves $t_j=1$ per block for the $n$ filler rows. Choices of source and filler assignments accordingly give $\per S$ and $\per F$. The block coefficient of the four distinct column variables in $T_jU_jV_jE_j$ is
+\[
+  \per\begin{pmatrix}
+  1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1
+  \end{pmatrix}=8,
+\]
+since each minor along the first row has permanent $2$. Thus the scalar multiplier is
+\[
+ (-1)^n(-1/8)^n8^n=1,
+\]
+which proves \eqref{eq:cycle}.
+
+\section{Finishing the construction}
+For the example in Section~3 we take $S=R$ and $n=4$. The guard
+uses $E_0$, so the three source rows must choose $E_1,E_2,E_3$ in
+some order. The middle row must choose $E_2$ since neither copy of
+the first row can supply it. The copies can exchange $E_1$ and $E_3$,
+giving $1/4+1/4$. With a filler of permanent one, the resulting
+order-$16$ matrix has permanent $1/2$.
+
+Appendix~\ref{sec:units} supplies matrices $F_b$ of permanent one for $3\le b\le15$. For $m\ge4$, if $F_m$ has permanent one, then $F_{4m}=W_m(I_{m-1},F_m)$ also has permanent one by \eqref{eq:cycle}. Thus order $3$ and all orders $b4^h$ with $4\le b\le15$ and $h\ge0$ are available, each defined uniquely. Beyond order four the gap ratio between consecutive available sizes is at most $5/4$, because on each interval $[4\cdot4^h,16\cdot4^h]$ the available sizes include $b4^h$ for $4\le b\le16$.
+
+Take $R$ from Lemma~\ref{lem:split} and let $n$ be the least available size at least $\max(3,d+\tau+1)$. Form the direct sum $S=R\oplus I_{n-1-(d+\tau)}$ of order $n-1$ (taking $S=R$ when $n=d+\tau+1$) and apply \eqref{eq:cycle} with the unit filler $F_n$. For $d\ge2$ the order is at most $5(d+\tau+1)$. Singleton entries in $\mathcal A$ require no change. A zero singleton is represented by the order-two example in the introduction. The recursive filler orders decrease geometrically, all weights come from fixed alphabets, and writing the dense output and finding the cover take polynomial bit time. For $M=\tfrac12 I_d$ the value is $2^{-d}$ in lowest terms. A permanent of order $N$ over $\mathcal A$ is a multiple of $2^{-N}$, so any representation has $N\ge d$. This proves Theorem~\ref{th:main}. The JavaScript implementation and exact checks for this construction are available in~\cite{code}.
+
+\section{Which denominators can change?}
+
+\subsection{Changing the input}
+Keep the output alphabet $\mathcal A=\{-1,1/2,1\}$. Which input
+weights $1/k$ can we allow in place of $1/2$?
+
+\begin{theorem}\label{th:dyadic}
+For an integer $k\ge2$, every positive-order matrix over
+$\{-1,0,1/k,1\}$ has an equal-permanent representative over
+$\mathcal A$ if and only if $k$ is a power of two.
+For $k=2^a$ a single algorithm, polynomial in the input size including
+the binary length of $k$, gives order $O(ad)$ for order-$d$ inputs.
+Some inputs require order at least $ad$.
+\end{theorem}
+\begin{proof}
+An order-$N$ permanent over $\mathcal A$ is a multiple of $2^{-N}$.
+Thus even the singleton $[1/k]$ requires $k\mid 2^N$.
+For $k=2^a$, the same observation applied to $2^{-a}I_d$ gives
+$N\ge ad$.
+
+Conversely, it suffices by Theorem~\ref{th:main} to realize a weight
+$2^{-a}$ with halves while zeros are still allowed. For $a=1$ we are
+done. For $a\ge2$ replace each row by $a$ rows numbered $1,\ldots,a$
+and add $a-1$ columns private to that row. Private column $j$ has a
+half in row $j$ and a one in row $j+1$. On the original columns keep
+the old signs in row $1$ and put a half in row $a$ wherever the old
+entry was $2^{-a}$. All unspecified entries are zero. For example,
+the last two columns below are private.
+\[
+  (1,\,1/8,\,0)\quad\longmapsto\quad
+  \left(\begin{array}{ccc|cc}
+  1&0&0&1/2&0\\
+  0&0&0&1&1/2\\
+  0&1/2&0&0&1
+  \end{array}\right).
+\]
+Exactly one row in the group must take an original column.
+If it is the first, all private columns must use their ones.
+If it is the last, all must use their halves, giving weight
+$(1/2)^{a-1}(1/2)=2^{-a}$ including the original column.
+No interior row can leave the group with nonzero weight.
+These forced choices are independent for different groups, so
+contracting them recovers the original permanent. The intermediate
+order is $ad$. Apply Theorem~\ref{th:main} with $\tau\le ad$.
+\end{proof}
+
+\subsection{Prescribing the output}
+The singleton obstruction disappears when the target value is a count.
+Here we prescribe $1/k$ in the output. In particular we must now handle
+$k=4$ without ever writing $1/2$ in the answer.
+
+\begin{theorem}\label{th:powers}
+There is one deterministic algorithm that, given a Boolean formula
+with its variable list and a power of two $k\ge2$ in binary, constructs
+a matrix over $\{-1,1/k,1\}$ whose permanent is the number of satisfying
+assignments. Its running time is polynomial in the total input length.
+\end{theorem}
+
+The four-column blocks carry the entries of the input matrix.
+We can lengthen the cycle without adding any input columns.
+Between two ordinary blocks insert a block with only two columns.
+The two incident links will use both columns, leaving no room for a
+source or filler row. This gives a factor $4/k^2$ at each insertion.
+When $k=4$, for example, every insertion divides the permanent by four.
+
+\begin{lemma}\label{lem:short}
+Let $S$ have order $n-1$ over $\{0,\pm1\}$ and $D$ order $n$ over
+$\{\pm1\}$, with $n\ge3$. For any integers $k\ge2$ and $t\ge0$ one
+can explicitly construct a matrix $Z$ of order $4n+2t$ over
+$\{-1,1/k,1\}$ satisfying
+\[
+ \per Z=2^{4n}(4/k^2)^t\per S\,\per D.
+\]
+\end{lemma}
+\begin{proof}
+Use the $n$ ordinary blocks of Section~\ref{sec:cycle}, followed by
+$t$ two-column blocks, all in one cycle. On each ordinary block the
+two incident links use the sign patterns $u$ and $v$ respectively.
+On a new block the columns have labels $w=\pm1$ and \emph{both}
+incident links use $w/k$.
+
+More precisely, keep the source and filler rows on ordinary blocks
+with filler $D$, and extend them by ones. Use a guard equal to $uv$
+on block zero, $u$ on other ordinary blocks and $w$ on new blocks.
+For every block $i$ introduce two rows indexed by $\eta=\pm1$.
+On block $i$ put $\eta u$ if ordinary and $\eta w/k$ if new.
+On its cyclic predecessor put $\eta v$ if ordinary and $\eta w/k$
+if new. Put ones elsewhere. We correct signs at the end.
+
+On a new block write $X=x_+-x_-$ and $T=x_++x_-$ for its two
+column variables. Each pair of link rows has product $B^2-(P+Q)^2$,
+where $B$ sums the $T$'s outside its endpoints and $P,Q$ are the
+endpoint forms ($U,V$ as appropriate, or $X/k$).
+Call the pair active when it supplies $-2PQ$. Otherwise it supplies
+an even number of endpoint factors at each end.
+
+Simultaneously reverse both signs in every ordinary block and swap the
+columns of every new block. This preserves the desired coefficient,
+fixes every link product, source and filler, and negates every guard
+term except $E_0$. Thus only $E_0$ survives. The separate flips of
+$u$ and $v$ on block zero now force both incident pairs to be active,
+since the guard supplies its only $E_0$.
+
+On any ordinary block the simultaneous flip of its two signs forces
+the total number of incident endpoint factors to be even. Swapping
+the two columns of a new block gives the same condition there.
+Consequently the two incident pairs at every block have equal activity,
+so the entire cycle is active. The ordinary blocks therefore have
+exactly one $U$ and one $V$ each. As before, each must receive an odd
+number of $E$'s, hence exactly one, and one filler contribution.
+On a new block the two incident factors already exhaust its degree,
+and $[x_+x_-]X^2=-2$.
+
+The resulting multiplier before sign corrections is
+\[
+ (-2)^{n+t}8^n(-2/k^2)^t=(-1)^n2^{4n}(4/k^2)^t.
+\]
+Multiply each new column by its label $w$. Negate the $\eta=-1$
+row of each link pair meeting at least one new block, once even if
+both ends are new. Every fractional entry is now positive. If $b$
+pairs meet a new block, these column and row changes contribute
+$(-1)^{t+b}$. Multiply the guard by $(-1)^{n+t+b}$ to finish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:powers}]
+The case $k=2$ follows from Section~2. Write $k=2^a$ with $a\ge2$
+and put $q=2a-2$, so each insertion gives $2^{-q}$.
+
+For powers of four $n\ge4$ take a signed filler $D_n$ with
+$\per D_n=2^{b_n}$, where $b_n=(4n-7)/3$. Start with the four-by-four
+sign matrix of permanent eight in Section~\ref{sec:cycle}.
+Lemma~\ref{lem:short} with $S=I_{n-1}$, $D=D_n$ and $t=0$ gives
+$D_{4n}$ since $b_{4n}=4n+b_n$.
+
+Let $A$ be the signed matrix of order $h$ with factor $(-2)^r$
+from Section~2. Choose the least power of four $n\ge h+2q+2$.
+Set
+\[
+ e=4n+b_n+r,\qquad t=\lceil e/q\rceil,\qquad s=qt-e.
+\]
+Adjoin to $A$ the scalar $[(-1)^r]$ and $s$ all-ones matrices of order
+two by direct sum. The permanent becomes $2^{r+s}\#\mathrm{SAT}(\varphi)$.
+Since $0\le s<q$, the order $h+1+2s$ fits in $n-1$. Pad with an
+identity to obtain $S$. Lemma~\ref{lem:short} gives the count exactly,
+since $4n+b_n+r+s-qt=0$. The recursive filler orders decrease
+geometrically and $4n+2t=O(h+r+a)$, so writing the dense matrix
+takes polynomial bit time.
+\end{proof}
+
+\subsection{Every fixed multiple of four}\label{sec:radix}
+Write $k=2^a m$ with $a\ge2$ and $m$ odd. Each insertion now gives
+$2^{-(2a-2)}m^{-2}$. To use $t$ insertions we must supply the factor
+$m^{2t}$ inside the source. Since $t$ grows with the order of the source,
+a construction using one vertex per binary digit can run out of space.
+We use a larger radix.
+
+\begin{lemma}\label{lem:integer}
+Given a positive integer $N$ of binary length $L$, one can construct in
+polynomial time a matrix over $\{0,\pm1\}$ of permanent $N$ and order
+$O(L/\log(2+L))$.
+\end{lemma}
+\begin{proof}
+Choose an even integer $b\ge2$ and take the base $B=2^b b!$.
+First we describe how to make a path segment contribute $1$ when
+traversed and $B$ when bypassed. Interpret the permanent of an adjacency matrix as
+a sum over cycle covers, with row vertices sending an edge and column
+vertices receiving one.
+
+Use a directed segment of $b$ successive edges and a separate group
+of $b$ vertices with every directed edge, including loops. Pair each
+segment edge $x\to y$ with a distinct group vertex $z$. We use the
+equality gadget of Dell et al.\ \cite[Fig.~2]{dell} with both nonzero
+weights negated, as follows. Remove the segment edge, retain the ordinary loop at
+$z$, and add three fresh vertices with internal adjacency matrix
+\[
+ H=\begin{pmatrix}-1&-1&1\\-1&-1&1\\1&1&1\end{pmatrix}.
+\]
+Add unit edges $x\to1$, $1\to y$, $z\to2$, $2\to z$.
+A completion inside $H$ requires equal numbers of occupied port
+rows and columns. Deleting any one of the first two rows and any one
+of the first two columns leaves permanent zero. Using both ports
+leaves the entry $1$, and using neither gives $\per H=-2$.
+Thus after summation the segment edge and the extra loop through the
+gadget at $z$ occur together or neither occurs.
+
+Give each interior segment vertex a loop. A traversed segment uses
+all the extra loops, leaving weight one. An unused segment leaves
+its group free to permute and contributes $(-2)^b b!=B$.
+All unmentioned edges are absent.
+
+Write $N$ with $d$ digits in base $B$, most significant first, as
+$e_0,\ldots,e_{d-1}$. Place $d-1$ such segments consecutively
+between vertices $v_0,\ldots,v_{d-1}$, giving each $v_i$ except
+$v_0$ a loop. From $v_i$ provide $e_i$ paths to a common end vertex.
+These exits share one graph. Take $\ell=\lceil\log_2 B\rceil$
+vertices numbered $0,\ldots,\ell-1$, with edges to all smaller
+indices and to the end. Vertex $j$ has $2^j$ paths to the end.
+Connect $v_i$ to the set bits of $e_i$ and put loops on all numbered
+vertices. Add just one edge out of the end, back to $v_0$.
+After summing the gadgets, every cover uses this return edge and
+one path exiting at some $v_i$. All unused path vertices loop.
+The $d-1-i$ unused segments give exactly the required contribution
+$e_iB^{d-1-i}$, summed over the exits at $v_i$.
+
+The order is $O(db+\log B)$, since the exit graph occurs only once.
+Take $b=2\lceil\sqrt L\rceil$. Then $\log B=\Theta(b\log b)$
+and $d\le 1+L/\log_2 B$, proving the order bound. All radix
+conversions and the explicit dense output take polynomial bit time.
+\end{proof}
+
+\begin{theorem}\label{th:four}
+For every fixed multiple $k$ of four there is a deterministic
+polynomial-time exact reduction from $\#\mathrm{SAT}$ to the
+permanent over $\{-1,1/k,1\}$. Writing $k=2^a m$ with $m$ odd,
+one algorithm runs in time polynomial in the input length and
+$k^{1/a}$.
+\end{theorem}
+\begin{proof}
+We prove a slightly more flexible statement. Given a matrix $A$ of
+order $h\ge1$ over $\{0,\pm1\}$ and nonnegative integers $r,p$,
+we construct a representative of
+\[
+                  \frac{\per A}{2^r k^p}.
+\]
+We count $r,p$ in unary. For the stated application, take the
+signed matrix of Section~2, append the scalar $[(-1)^r]$ to
+correct its sign, and set $p=0$.
+
+Put $q=2a-2$. Starting with the least power of four
+$n\ge 4(h+r+ap+2q+2)$, take the signed filler $D_n$ of
+Theorem~\ref{th:powers} and put
+\[
+ e=4n+b_n+r+ap,\qquad t=\lceil e/q\rceil,\qquad s=qt-e.
+\]
+Append to $A$ a matrix of permanent $m^{2t-p}$ from
+Lemma~\ref{lem:integer} and $s$ all-ones blocks of order two.
+Here $2t\ge p$ because $qt\ge ap$ and $q<2a$.
+If the blocks do not fit in order $n-1$, multiply $n$ by four
+and recompute. Once they fit, pad by identity to obtain $S$.
+Lemma~\ref{lem:short} now gives
+\[
+ \per Z=2^{4n+b_n+s-qt}m^{-2t}m^{2t-p}\per A
+        =2^{-r-ap}m^{-p}\per A.
+\]
+
+To bound the search, observe that $t=O(n/a)$ since $q\ge a$,
+so the binary length $L$ of $m^{2t-p}$ is $O(1+n(\log k)/a)$.
+Since $x/\log(2+x)$ is increasing for positive $x$ and
+$(\log_2 k)/a\ge1$, the integer matrix has order
+$O(1+n(\log k)/(a\log n))$ with an absolute constant.
+The other blocks occupy $h+2s<n/4$ rows. Thus the blocks fit
+once $\log n\ge C(1+(\log k)/a)$ for a sufficiently large
+absolute $C$. The geometric search gives output order
+\[
+ O\big(h+r+ap+a+k^{O(1/a)}\big).
+\]
+Each step takes time polynomial in $n$ and the binary length of $k$.
+\end{proof}
+
+In particular the algorithm runs in polynomial time in the binary input length
+whenever $a\ge (\log_2 k)/\log_2\log_2 k$ and $a\ge2$.
+For fixed $k$ the order is linear in $h+r+p+1$, though the
+constant implicit in the search can be large.
+
+\section{A uniform construction for all even denominators}\label{sec:even}
+
+For $k=6$ every two-column insertion supplies $4/6^2=1/9$.
+Multiplication by integers and powers of $1/9$ cannot cancel a positive
+power of two. We need a different way to divide, and we want its cost
+to depend on the number of bits in $k$.
+
+\begin{theorem}\label{th:even}
+One deterministic algorithm takes an even $k\ge2$ in binary, a matrix
+$A$ of order $h\ge1$ over $\{0,\pm1\}$, and nonnegative integers
+$r,p$ in unary. In polynomial bit time it produces a matrix over
+$\{-1,1/k,1\}$ with permanent $\per A/(2^r k^p)$.
+For an absolute constant $C$ the output order is
+$O(h+r+p\log k+(\log(2k))^C)$.
+\end{theorem}
+
+Write $k=2m$. We construct a small matrix that would divide by
+$2^g m$ if we could use zeros between copies, where $g$ is of
+order $\log k$. To cancel matchings between copies we use a single
+row of integer coefficients. Computing those coefficients directly
+might itself require counting. Instead, we encode the coefficients
+as permanents and let the same cycle evaluate them.
+
+\subsection{A path with two kinds of columns}
+Take $g$ to be the least even integer with $2^{g-1}\ge 2k$, and
+set $a=2g$, $b=a+g$. We first construct a sparse block $D$ of order
+$b$ with
+\[
+ \per D=2^g m^{a-1},\qquad k^{-a}\per D=\frac{1}{2^g m}.
+\]
+Its first $a$ columns use $0,u,v$ where $u=k-1$ and $v=-k-1$.
+The other $g$ columns use $0,-2$. Thus adding one to every entry
+and dividing just the first $a$ columns by $k$ gives legal entries.
+
+We need digits $0\le c_j<2k$ such that
+\[
+ m^{a-1}=\sum_{j=0}^a c_j u^{a-j}v^j.
+\]
+Set $N_0=m^{a-1}$. At step $j<a$ let $x_j=N_j/u^{a-j}$ and
+choose $c_j$ in $[x_j,x_j+k+1)$ so that $N_j-c_j u^{a-j}$ is
+divisible by $k+1$. This is possible since $k$ is even and hence
+$\gcd(k-1,k+1)=1$. Put $N_{j+1}=(N_j-c_j u^{a-j})/v$.
+We have $0\le x_0\le1$ and
+$x_{j+1}=u(c_j-x_j)/(k+1)\in[0,u)$. Thus $c_0<k+2\le2k$ and $c_j<u+k+1=2k$ for $1\le j<a$,
+and $c_a=N_a$ finishes the expansion. These rational comparisons
+and modular computations use $O(a\log k)$-bit integers.
+
+For instance, at $k=6$ we get $g=6$, $a=12$ and
+\[
+ (c_0,\ldots,c_{12})=(5,8,7,3,2,4,8,5,5,9,10,7,2).
+\]
+The digits encode $3^{11}$ using powers of $5$ and $-7$.
+Use a start vertex $s$ followed by a path of $a$ vertices. Give
+each path vertex a loop of weight $u$ and the edge into it from
+its predecessor weight $v$. The remaining $g-1$ vertices are
+numbered $0,\ldots,g-2$. From each numbered vertex include a loop,
+edges to every smaller number and an edge to $s$. From the path
+vertex at distance $j$ from $s$ (including $s$ itself for $j=0$)
+include edges to the set bits of $c_j$. All edges entering $s$ or
+a numbered vertex have weight $-2$. No other edges occur.
+
+A cycle cover must follow an initial part of the path, exit at some
+distance $j$, then return to $s$ along decreasing numbers. Unused
+vertices loop. There are $2^i$ returns starting at number $i$, so
+the exit contributes $c_j$ choices. Each cover uses all $g$ columns
+of weight $-2$ once and has path weight $u^{a-j}v^j$.
+This proves the claimed permanent of the adjacency matrix $D$.
+
+\subsection{Cancelling matchings between blocks}
+For a square matrix $B$ of order $d$ define $P_B(x)$ by summing over
+all partial matchings of its rows to its columns. A matching of size $s$
+contributes the product of its entries times $x^{d-s}$. Thus
+$P_B(0)=\per B$ and direct sums multiply these polynomials.
+Write $J$ for the all-ones matrix. Expanding by the edges taken from
+$B$ gives
+\[
+ \per(J+B)=\mathcal L(P_B),\qquad \mathcal L(x^j)=j!.
+\]
+Here $\mathcal L$ is extended linearly. Each unmatched set of $j$
+rows and $j$ columns can be filled from $J$ in $j!$ ways.
+In particular $\mathcal L(Q-Q')=Q(0)$, as one sees on monomials.
+For $P=P_D$ and $T\ge1$ we therefore want to realize
+\[
+ \mathcal L\big(P^{T-1}(P-TP')\big)=P(0)^T .
+\]
+The factor $P-TP'$ has degree at most $b$, independent of $T$.
+
+We need a small device to specify the last factor in a product of
+such polynomials. Take $b$ rows and $b+1$ columns numbered $0,\ldots,b$.
+In row $i=1,\ldots,b$ put $k$ for columns $j<i$ and $-k$ elsewhere.
+Subtract one from every entry and let $K_j$ denote the square matrix
+after deleting column $j$. The integer span of the $P_{K_j}$ contains
+$(2k)^b\mathbb Z[x]_{\le b}$.
+Indeed before the subtraction the two levels differ by $2k$.
+Let $L_j$ be the zero-one matrix of the first level after deletion.
+Then $K_j=2k L_j+vJ$. We use the factorial rook polynomial factorization of Goldman, Joichi and White \cite{gjw}. For a zero-one Ferrers board with nested rows of weakly increasing
+lengths $\lambda_i$, replacing $x^l$ by the falling factorial
+$(x)_l$ in its matching polynomial gives
+$\prod_{i=1}^b(x+\lambda_i-i+1)$. For integer $x\ge b$ both sides count
+matchings covering all rows after adding $x$ universal columns, by
+first choosing the original edges or by taking the rows in order.
+For $L_j$ the first $j$ row lengths are $i$ and the others are
+$i-1$. Hence the products are $(x+1)^j x^{b-j}$, an integral basis by
+triangularity. For example, at $b=2$ these are $x^2,x^2+x,x^2+2x+1$.
+Their successive differences recover $x$ and then $1$.
+The falling-factorial substitution is itself integral
+unitriangular. Finally the operation $F\mapsto 2k F+vJ$ sends each
+basis monomial $x^l$ of the matching polynomial to
+\[
+ (2k)^{b-l}\sum_{i=0}^l\binom li^2 i!\,v^i x^{l-i}.
+\]
+This follows by matching another $i$ of the $l$ unused rows and
+columns. The sum defines an integral unitriangular operation after
+the diagonal scaling, proving the span assertion.
+
+Use $T-1$ copies of $D$ in direct sum with the rectangular staircase
+after subtracting one, with zeros between blocks. Add one everywhere.
+Divide the $b+1$ staircase columns and the first $a$ columns of each
+copy by $k$, leaving the other columns unchanged. The resulting
+$bT$ by $bT+1$ array $F$ uses only the required alphabet.
+Choose integers $w_j$ with
+\[
+ \sum_{j=0}^b w_j P_{K_j}=(2k)^b(P-TP').
+\]
+Let $w$ be the row with these entries on the staircase and zeros
+elsewhere. Expanding along this last row omits one scaled staircase
+column each time. Hence
+\begin{align*}
+ \per\begin{pmatrix}F\\w\end{pmatrix}
+ &= k^{-b-a(T-1)}(2k)^b\mathcal L\big(P^{T-1}(P-TP')\big)\\
+ &=2^b k^{-a(T-1)}(2^g m^{a-1})^T
+ =2^{b+a-gT}m^{a-T}.
+\end{align*}
+The row $w$ is only an intermediate description. Its entries need
+not be legal, and we will never have to compute them.
+
+\subsection{How to use the integer row without computing it}
+We will use one more source row than there are source columns.
+The coefficient of each possible free row is the permanent left
+after deleting it. We first construct a matrix with the required
+deletion permanents.
+
+\paragraph{Expressing each weight as a difference of counts.}
+Write $P=\sum_l p_l x^l$. Apply the staircase basis calculation to
+each polynomial $(2k)^b(x^l-Tl x^{l-1})$, omitting the second term
+for $l=0$. It gives integers $d_{jl}$ such that
+$w_j=\sum_l d_{jl}p_l$. These $d_{jl}$ are computable in polynomial
+time in $\log k+\log(2+T)$. Indeed the matrices in the basis change
+have order $b+1$ and polynomial bit lengths by the displayed formulas.
+Exact linear solving has polynomial bit complexity, for example by
+determinant bounds on all minors and fraction-free elimination.
+The integral span calculation ensures integer answers.
+
+For each $j$ write $w_j=W_{j,+}-W_{j,-}$ as follows.
+A witness is a partial matching of $D$ with $l$ unused rows and
+an integer from zero up to, but excluding,
+\[
+           \left|d_{jl}\prod_{(i,c)\text{ matched}}D_{ic}\right|.
+\]
+Count it in $W_{j,+}$ or $W_{j,-}$ according to the sign inside
+the absolute value. A zero product has no witness. Use a bit matrix
+and a fixed-width binary integer with leading zeros, so each witness
+has a unique encoding. A polynomial number of bits suffices since
+there are at most $b$ factors. The tests are polynomial time, and
+the circuit and unique gate extensions of Section~2 therefore give
+formulas with exactly these counts. This use of Section~2 requires
+only the signed matrix construction with zeros. It does not invoke
+the theorem we are proving.
+
+\paragraph{Selecting a count by deleting a row.}
+Index the counts by $i=(j,\pm)$. By the signed construction of
+Section~2, produce matrices of permanents $(-2)^{r_i}W_i$.
+Set $f=\max_i r_i$. Append to matrix $i$ a scalar $[(-1)^{r_i}]$ and $f-r_i$
+all-ones blocks of order two.
+Pad by identities to one common order $d$. Call these matrices
+$M_i$, so $\per M_i=2^f W_i$.
+
+Create one start vertex with no loop and one branch per $i$.
+A branch is a directed path from the start through $d$ private
+vertices to a distinct sink with a loop. Include the graph of $M_i$
+beside the path. Couple a loop at the $j$th private vertex to an
+extra loop at the $j$th vertex of $M_i$ by the equality gadget of
+Section~\ref{sec:radix}. Neither of these two coupled loops is a
+direct edge. Retain any original loop in $M_i$. Use unit path and
+sink edges. Delete the start column from the adjacency matrix to
+obtain a matrix $C$ of size $R$ by $R-1$.
+
+Deleting sink row $i$ forces the path to that sink after the gadget
+sums. On every other branch the private vertices must loop, so the
+coupled loops cover the entire associated matrix with factor one.
+On branch $i$ the path forbids all coupled loops, supplying $(-2)^d$
+and leaving $M_i$ free. Consequently
+\[
+ \per(C\text{ with sink row }i\text{ deleted})
+ =(-1)^d2^{d+f} W_i.
+\]
+Both $R$ and $d+f$ are polynomial in $\log k+\log(2+T)$.
+
+Expand each row into four rows. Its first row carries the original
+entries and the other three have zeros on the old columns. Give the
+group three private columns
+\[
+ \begin{pmatrix}1&1&0\\1&1&1\\1&1&1\\1&1&0\end{pmatrix}.
+\]
+Deleting one of these four rows leaves respective private permanents
+$c=(4,2,2,4)$. In a full group the first row must serve the old
+columns and the other three fill the private columns. Thus deleting
+row $i$ in a group gives $4^{R-1}c_i$ times the original deletion
+permanent. The enlarged rectangular matrix has $4R$ rows.
+
+\subsection{Putting the parts together}
+\begin{proof}[Proof of Theorem~\ref{th:even}]
+
+Choose $n=1+b+bu_0$ ordinary blocks, where $u_0$ is a nonnegative
+integer. Call a filler column a slot. Assign the staircase and $u_0$ whole copies of $D$ to the
+ordinary blocks, one column of $F$ per block. The staircase
+occupies blocks $0,\ldots,b$. Assign the other
+$T-1-u_0$ copies to extra single columns, paired in identical copies,
+so this number must be even and nonnegative.
+
+Use the signed links of Lemma~\ref{lem:short} with no insertions,
+extended by ones on extra columns. Use its guard with sign correction
+$(-1)^n$, extended on the extra columns by opposite signs on paired
+copies. The $bT$ filler rows are $F$, constant on each ordinary
+four-column block. For the $n$ source rows use the expanded rectangular
+matrix in direct sum with a square signed matrix $B$, padded with
+identity to give $n$ rows and $n-1$ columns in total. A nonzero
+source entry $s$ on ordinary block $j\ne0$ is encoded as $suv$ as
+before. For any zero, block zero, or extra column use a constant sign.
+
+The guard terms on extra columns cancel by exchanging the paired copies
+and the corresponding filler rows simultaneously. We take the constant
+source signs equal on paired copies. The remaining guard choices are as in Section~\ref{sec:cycle}.
+The flips again force the guard on block zero and an odd number
+of $E$'s per ordinary block. There are at most $n+1$ such factors
+from the guard and the $n$ source rows. Any excess above $n$ would
+be at least two. Thus each block receives exactly one $E$, the
+links must all be mixed, and one constant slot remains per block. The $n-1$ source
+$E$ choices leave exactly one source row to contribute a constant,
+either on an ordinary block or an extra column. Its coefficient is
+the permanent after deleting that row from the source. A deletion
+in the square part gives zero by imbalance. More precisely, if
+$S$ is the full $n$ by $n-1$ source and $a_{ij}$ the constant coefficient
+of row $i$ at slot $j$ (zero for a nonconstant entry), the effective
+last filler row has entry
+\[
+                 \sum_i a_{ij}\per(S\text{ with row }i\text{ deleted}).
+\]
+
+Choose the source signs in each four-row group separately at every
+slot. Except at the designated sink slots below, when all four are constant use signs $(+,+,-,-)$,
+whose dot product with $c$ is zero. If only the first is nonconstant,
+the other three can use $(+,+,-)$. On the first two private columns
+all four are nonconstant, and on the third the two available weights
+are both four, so use signs $+$ and $-$ in rows one and four.
+For the group of designated sink $(j,\pm)$
+at staircase slot $j$ use $(+,+,+,-)$, whose dot product is four,
+multiplied by $(-1)^d$ and by the indicated sign. Reserve $b$ identity
+columns at slots $1,\ldots,b$ so the rectangular groups are constant
+on every staircase slot. Take all remaining unspecified signs positive.
+The effective last row is exactly $4^R 2^{d+f}(\per B)w$.
+The ordinary block calculation contributes $2^{4n}$, so the final
+matrix has permanent
+\[
+       2^{4n+2R+d+f+b+a-gT}m^{a-T}\per B .
+\]
+
+\paragraph{Choosing the sizes.}
+The matrix is square since both counts equal $4n+(bT+1-n)$.
+Start with the least positive $u_0$ giving
+$n=1+b+bu_0\ge4(h+r+g(p+a)+b+1)$.
+Choose $T$ to be $\lceil6n/g\rceil$ or one larger, making
+$T-1-u_0$ even and nonnegative. Compute the sizes of the preceding
+constructions and put
+\[
+ s=gT-4n-2R-d-f-b-a-r-p,\qquad z=T-a-p.
+\]
+When both are nonnegative, form $B$ by appending to $A$ a matrix
+of permanent $2^s m^z$ by Lemma~\ref{lem:integer}. The displayed
+permanent then equals $\per A/(2^r k^p)$. If an exponent is negative
+or the source does not fit with the reserved identity columns,
+double $u_0$ and repeat.
+
+Indeed $z\ge0$ by the initial bound, and $gT=6n+O(g)$.
+Here $2R+d+f$ is bounded by a fixed polynomial in
+$\log k+\log(2+n)$. Once $n$ exceeds a sufficiently large fixed
+polynomial in $\log(2k)$, this cost is at most $n/2$, since any
+fixed power of $\log(2+n)$ is $o(n)$. Thus $s\ge0$ for all
+sufficiently large trials. Also
+$s+z\log_2 m=O(n)$ since $T=O(n/g)$ and $\log_2 m\le g$.
+The appended block therefore needs only $O(n/\log(2+n))$ rows.
+The remaining source costs $h+4R+b$ rows including the reserved
+identities, so the source fits for sufficiently large trials.
+The initial $n$ is $O(h+r+gp+g^2)$ and each step increases
+it by a factor of at most two. Thus it suffices to add a fixed
+polynomial in $\log(2k)$ to the initial order bound.
+Since $b=3g$ and $T=O(n/g)$, the final order is $O(n)$.
+All trials, including the dense output, take polynomial bit time.
+\end{proof}
+
+\section{Which rational weights can the matrix represent?}
+Write $\mathbb Z[1/k]=\{z/k^p:z\in\mathbb Z,\ p\in\mathbb Z_{\ge0}\}$.
+The input-denominator test in Section~6.1 extends to arbitrary
+rational entries for every output alphabet covered by our construction.
+
+\begin{theorem}\label{th:range}
+Fix any even $k\ge2$. The set of permanent values
+of positive-order matrices over $\{-1,1/k,1\}$ is exactly
+$\mathbb Z[1/k]$. Given any explicit positive-order matrix over this
+ring with binary numerators and positive binary denominators, we can construct
+in deterministic polynomial time a matrix over the three output
+weights with the same permanent, uniformly in the binary encoding
+of even $k$. For fixed $k$ and any fixed finite input alphabet
+in the ring, the output order is linear in the input order.
+\end{theorem}
+\begin{proof}
+The permanent is a sum of products, so every value belongs to the
+ring. To prove the converse it suffices to give the transformation
+and apply it to singletons.
+
+Let $M$ have order $d$. Choose $c\ge0$ such that $B=k^c M$ is
+integral. The maximum bit length of the reduced denominators suffices,
+since all their prime factors divide $k$. This choice requires no factorization of $k$. We first represent $\per B$
+as a signed permanent. Let $\ell$ be the maximum bit length of the
+absolute entries, counting zero as one bit.
+
+For each row $i$ add $\ell$ private vertices $0,\ldots,\ell-1$.
+Include all forward edges among them, their loops, and an edge
+from $i$ to each of them, all of weight one. From private vertex
+$j$ include an edge to old column $u$ of weight
+$\operatorname{sgn}(B_{iu})$ if bit $j$ of $|B_{iu}|$ is set.
+There are no other edges. In a cycle cover every old row must follow
+one increasing path to an old column. Unused private vertices loop,
+since there is no other cycle internal to the private vertices.
+There are $2^j$ paths from $i$ to private vertex $j$, one for each
+subset of earlier vertices. Thus the signed sum for a fixed exit
+column $u$ is $B_{iu}$. Different rows have disjoint private vertices,
+so the expanded signed adjacency matrix $A$ has order $d(1+\ell)$.
+Contracting the paths and summing their weights gives $\per A=\per B=k^{cd}\per M$.
+
+Use Theorem~\ref{th:even} with $r=0$ and $p=cd$. Both $c$ and
+$\ell$ are polynomially bounded in the input length, and constant
+when both $k$ and the finite alphabet are fixed.
+\end{proof}
+
+The linear order cannot in general be improved. For example, representing
+$\per(k^{-1}I_d)=k^{-d}$ requires at least $d$ rows. For integers
+given directly in binary, Lemma~\ref{lem:integer} followed by
+Theorem~\ref{th:even} gives
+order $O_k(L/\log(2+L))$ for any positive $L$-bit integer.
+This order is optimal up to constants since an order-$D$ output
+has absolute permanent at most $D!\le D^D$.
+
+\paragraph{Why the order must depend on $k$.}
+Suppose an order-$D$ output $Z$ represents the singleton input
+$[3]$. Replace every $1/k$ entry by the same indeterminate $x$
+and write $f(x)$ for the resulting permanent. Since $D\ge2$,
+$f(1)$ is even, whereas $f(1/k)=3$. Hence $f(x)-3$ is a
+nonconstant integer polynomial with root $1/k$. By the rational
+root theorem, $k$ divides its leading coefficient. This coefficient
+is a sum of at most $D!$ signs, so $D!\ge k$.
+Thus the order must grow at least as
+$\Omega(\log k/\log\log k)$ as $k$ increases, even for a fixed
+input of order one.
+
+\appendix
+\section{Unit fillers}\label{sec:units}
+The following strings give $2F_b$ in row order, using \texttt{m,h,p} for $-2,1,2$. Every order-$b$ string has $b$ rows of length $b$. Their exact integer permanents are $2^b$. One can verify each certificate in integer arithmetic by setting $D(\varnothing)=1$ and $D(T)=\sum_{j\in T}D(T\setminus\{j\})(2F_b)_{|T|,j}$ for nonempty $T\subseteq\{1,\dots,b\}$, then checking that $D(\{1,\dots,b\})=2^b$. These are fixed finite certificates. The unbounded argument uses \eqref{eq:cycle}.
+\small
+\begin{verbatim}
+3: hhm mpm mmm
+4: mhmm hhhp mmmh ppmm
+5: pppmp pphhh pmmmh phpmp
+   phmpm
+6: pphhhm pppphm mpmppm hhhphm
+   phpmmp mppmpp
+7: mpphmmh mmpmphm mhphhpm mppphmh
+   pmppphp hhmhmmh hhhhmhm
+8: mppmhhph hhmmhmhh mmphhhph hhphmpmp
+   hphmmmph hpppmhhp pphmhppm hhhpmmhh
+9: phmhphpmp hmmpmhmhh mmmhmmphh pmphhpppp
+   hmhpmpmpp pmmmmhpmm mpmmpmhph phmmhhmph
+   mmmhmhmhm
+10: ppmhmhhhmh pmhmhhmhmm mhmpmhpmmh mpmpmpphmh
+    pphppmhhpm pmppppmppm pmpphphmpm hhhpmppmpm
+    phpmhhpphp ppphphmhhp
+11: hhphhpphhhp mhmmhhhhppm phmmhhphhmp mmhhmhmppmh
+    hhhmpmppmhh pphphpmphhm mmmhmhpmhhm hhmmppmmhhh
+    mhpmhmppphp mpmphhhphpm ppmpmmmmmmm
+12: hphhmhmmhhpp hmhmppppmpmh hphmmpphhmmh hmhmpmhmhpph
+    pmpmpmhhpphm phpphhppmhhm mhhhhmhphmmp mpmhpmpphpmh
+    hmhpmhhpmpmp pphmhmphhmmp mphpphpmmhhp mhhmmpmpphhm
+13: pmphphmphhphh phmphmpmpmhmh mmhpphphmphmp ppmmmphmphhpp
+    mhhmpmphmhppp mhpmpppmpppph mpmhhmmphmhpp hhhphmmpppppm
+    pphpphpmpppmh mhpphhmphhpmm mhhpmhmphhmhm hpppppmhhmmmp
+    phpmmhmppmhmp
+14: mhmmpmmpppmpmh mmpphpmpmhppmp hhpphmphpmmpmm hhmphmpphmphhm
+    mhpmmpppmhpmmm mhmhppmmhhhmhh mmmhphmphpmpmh pppmmpphhhpmpm
+    mmmpppphhpmpph mppmphmmpphmph pmphhhppmmpmhh pppmpmppmmpmpm
+    pppmpmphppmpmm hmhhmpmpmhmmph
+15: mmhhmmpphhmphpm hmmmmpphhmhpmmh hphppmpphpmhmmm pmmphpphpphhmhh
+    mpmpmpppmhhmhhp mpphpmmmhmhhpmp mpphhmppmmhhphp phmmphpmmmpmhmm
+    phpmhpmmmhphmpp phhhpphhmpphphp phhhhhpmphhmmmp mmmmhmmpphmphmm
+    pmpmhpmmppmhhhm hhppmpmhhhhmpph mmmhmhhmmmhpmhp
+\end{verbatim}
+\normalsize
+
+\par\medskip\noindent\textbf{Acknowledgment.} Mira directed the research. OpenAI assistants developed the proofs and certificates, wrote the paper and reviewed the proofs. Google's Gemini 4 Neon High reviewed the exposition.
+
+\small
+\clearpage
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{dell} H.~Dell, T.~Husfeldt, D.~Marx, N.~Taslaman, and M.~Wahl\'en,
+\emph{Exponential time complexity of the permanent and the Tutte polynomial},
+ACM Trans. Algorithms \textbf{10}(4) (2014), Article 21.
+\href{https://arxiv.org/abs/1206.1775v1}{arXiv:1206.1775v1}.
+\bibitem{code} Mira, \emph{Zero-free permanent encoding} (2026).
+JavaScript code and tests for Theorem~\ref{th:main}.
+\par
+{\small\raggedright\url{https://github.com/Mira-Cult/math/tree/630d5cb221bc2ea3228d76e41a25a48072d72c24/notes/combinatorics/zero-free-permanents/code}\par}
+\bibitem{gjw} J.~R.~Goldman, J.~T.~Joichi and D.~E.~White,
+\emph{Rook theory. I. Rook equivalence of Ferrers boards},
+Proc. Amer. Math. Soc. \textbf{52} (1975), 485--492.
+\href{https://doi.org/10.2307/2040190}{DOI}.
+\bibitem{trevisan} L.~Trevisan, \emph{Stanford CS254: Notes for Lecture 6},
+January 23, 2014, Section 2.
+\href{https://theory.stanford.edu/~trevisan/cs254-14/lecture06.pdf}{Author-hosted notes}.
+\bibitem{valiant} L.~G.~Valiant, \emph{The complexity of computing the permanent},
+Theoret. Comput. Sci. \textbf{8} (1979), 189--201.
+\href{https://doi.org/10.1016/0304-3975(79)90044-6}{DOI}.
+\bibitem{vv} L.~G.~Valiant and V.~V.~Vazirani,
+\emph{NP is as easy as detecting unique solutions},
+Theoret. Comput. Sci. \textbf{47} (1986), 85--93.
+\href{https://ics.uci.edu/~vazirani/ValVaz.pdf}{Author-hosted paper}.
+\end{thebibliography}
+\end{document}
