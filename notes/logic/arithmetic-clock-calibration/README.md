@@ -15,12 +15,21 @@ The **upper bound** places each proved order into one fixed clock. The **lower b
 - [Paper: Graph Clocks for Finite-Order Arithmetic](paper/README.md)
 - [Statement, worked example and proof guide](PROOF.md)
 - [FAQ: System F, BM4, Gentzen reduction, and the scope of the bounds](FAQ.md)
+- [Selected guarded reductions: scope, examples, and a numerical replay](SELECTED-GENTZEN.md)
+- [Lean package: native contradiction-to-descent in PRA](native-descent/README.md) · [Lean package: metered relative Gentzen](relative-gentzen/README.md)
 - [Lean source, theorem entry points and reproduction](core/README.md)
-- [PRA descent from contradiction codes: standalone Lean](native-descent/README.md)
-- [Relative Gentzen elimination and its clock budget: standalone Lean](relative-gentzen/README.md)
 - [PA and the ε₀ anchor](pa-arrow-floor/CALIBRATION.md) · [Optional public ε₀ and Goodstein check](pa-e0-compat/README.md)
 - [Checked guard from a first-order induction certificate](pa-proof-budget/README.md) · [Exact PA(P) spectrum: [ω, ε₀)](pa-vector-interval/README.md)
 - [Optional Goucher/BMS normalization proof](published-bm4-book/README.md) · [Verification and scope](RELEASE-CHECK.md)
+
+## What exactly is proved?
+
+| Result | Exact scope | Evidence and limit |
+| --- | --- | --- |
+| Operational ordinal calibration | For each finite sort ceiling $k\geq2$, the paper matches the supremum over clock widths with the supremum for the stated primitive-recursive well-order presentations. The finite-proof union $Z_\omega$ also has a single exact limit comparator. | [Calibration proof and Lean entry points](PROOF.md). Not a pointwise exact ordinal extractor for arbitrary proofs. |
+| Contradiction to descent in PRA | If the coded Stock proof establishes the literal empty-antecedent sequent $\Rightarrow 0=S0$, the fixed primitive-recursive descent code has $F(n+1,p)<F(n,p)$ in the corresponding native history comparison. The program takes the stage first. The static-union checker selects a finite grade from $p$. | [`rawZ2`, `rawFinite`, `rawUnion`](native-descent/src/ApertureUmbrella.lean) are object-PRA derivations checked by Lean. PRA does not prove well-foundedness of the comparison. |
+| Metered relative Gentzen theorem | From a checked **closed canonical well-ordering proof** and a structural size bound, produce a relative normal proof of the exact ordered sequent, with a funded launch and stock print. Visible replies and the first failed comparison are preserved. | [`Gentzen.Reducer.Mix.Meter.consolidated`](relative-gentzen/src/GentzenSocketConsolidated.lean). Stock print can retain theory-supplier cuts. The theorem does not quantify over arbitrary Stock sequents or reduce every legal schedule. |
+| Selected guarded cases | Fixed guarded proof routes exhibit the difference between a same-sequent endpoint and a route retaining the designated proof use. | [Companion and numerical replay](SELECTED-GENTZEN.md); not new fields of the two Lean theorems, or a proof that arbitrary Stock sources synthesize an admitted guarded run. |
 
 ## What is calibrated?
 

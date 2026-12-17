@@ -52,11 +52,25 @@ We have **not** identified the native level-two ordinal with Goucher's literal B
 
 The arrow-only machine disables seal and replay, not higher simple function types. Its epsilon-zero calibration uses a uniform PA transfinite-induction proof with a fresh predicate. The [PA argument](pa-arrow-floor/CALIBRATION.md) and [checked guard client](pa-proof-budget/README.md) distinguish the paper-level effective recoding and converse from the formal guard calculation and conditional checked label theorem. The separate [exact PA(P) spectrum](pa-vector-interval/README.md) proves that the presented primitive-recursive orders on all of ℕ have precisely the types [ω, ε₀). It gives an executable constructor from a CNF to a comparator and a finite TI certificate, but not an algorithm for the exact type of an arbitrary presented order. The [Goodstein example](pa-e0-compat/README.md) ties the codes to a familiar descent; it does not say PA proves uniform Goodstein termination.
 
+## What did the Gentzen and PRA formalizations prove?
+
+### Can a contradiction be turned into an infinite descent, and in what base?
+
+Yes, in object-language PRA for the checked literal contradiction sequent $\Rightarrow 0=S0$. The primitive-recursive code has stage first: for accepted $p$, PRA proves $F(n+1,p)<F(n,p)$ at every stage in the native comparator. The [Lean declarations](native-descent/src/ApertureUmbrella.lean) cover $Z_2$, each finite ceiling, and the static finite-proof union $Z_\omega$. PRA proves the implication, not the target order's well-foundedness. This is not a translation into Goucher's literal BM4 relation.
+
+### Is it literal cut elimination for every sequent?
+
+These are three distinct claims:
+
+1. The metered theorem in the public Lean package starts with a checked **closed canonical well-ordering proof**. It produces a relative normal proof of the same ordered sequent; theory-supplier cuts can remain when printed in Stock.
+2. The separate enriched guarded endpoint construction is a statement of **existence**: an audited guarded cut tree has an audited literal cut-free tree at the same guarded sequent. This uses different syntax and is not an executable witness exported by the metered package.
+3. A uniform, source-guided local reducer for arbitrary Stock derivations that preserves designated source proof uses and spends a strictly decreasing preassigned budget is stronger than either. We have checked selected cases, not proved this theorem. In one example a 16-edit route and a 34-edit route have the same literal endpoint, but only the 34-edit route opens the required universal proof. [Exact scope and replay](SELECTED-GENTZEN.md).
+
 ## What would strengthen the result?
 
 ### Why doesn't proof/program conversion already bound Gentzen normalization?
 
-A conversion between representations need not preserve **steps**. A cut may move past a context rule that compiles away; a tree proof may copy an occurrence where the program shares code. To transfer the budget, show that each step of a specified reducer advances the compiled execution or decreases a separate well-founded bookkeeping measure. A bound for every allowed reduction strategy would require that accounting for every allowed step. The published result bounds the extracted reader, not a source-to-source cut reducer. A Gentzen theorem would additionally return a derivation of the same sequent in a defined normal form and say what happens to induction and comprehension. Merely redrawing the execution as sequents would not establish it.
+A conversion between representations need not preserve **steps**. A cut may move past a context rule that compiles away; a tree proof may copy an occurrence where the program shares code. To transfer the budget, show that each step of a specified reducer advances the compiled execution or decreases a separate well-founded bookkeeping measure. A bound for every allowed reduction strategy would require that accounting for every allowed step. The calibration bounds the extracted reader, not all cut reductions. The metered theorem proves the transfer for its specified reducer and input class. An all-Stock result still needs source-derived launch/admission and a paid successor for the actual current state, including higher captured returns.
 
 ### Does the calibration identify the weakest theory needed for a proof?
 
