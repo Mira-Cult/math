@@ -2,7 +2,7 @@
 
 **[Download the complete Lean sources](native-pra-descent-lean-4.36.0.tar.gz)** · [Return to the graph-clock calibration](../README.md)
 
-The linked theorem files below are also mirrored for browsing. Build from the extracted archive, which contains their full source dependency closure.
+The linked theorem files are mirrored for browsing. The entry file has added scope comments; its declarations and proof bodies are unchanged. Build from the frozen archive, which contains the exact audited source dependency closure.
 
 This standalone Lean source package accompanies Graph Clocks for Finite-Order
 Arithmetic. It includes the checked primitive-recursive reduction from a
@@ -18,7 +18,7 @@ no extra axiom or hypothesis. The formula proved by PRA has the contradiction
 proof test as its antecedent. Informally, for the fixed primitive-recursive
 program F and every proof number p and stage n, if p checks as a derivation
 of the literal sequent with empty antecedent and succedent 0 = S 0, then
-F(p,n+1) is strictly earlier than F(p,n). The binary program takes stage
+F(n+1,p) is strictly earlier than F(n,p). The binary program takes stage
 first and proof second. Grade g corresponds to g+2 sorts. The union theorem
 computes the finite source grade once from p; there is no object sort
 quantifying over grades.
@@ -40,6 +40,10 @@ This package does not include the separate metered relative Gentzen reducer,
 the optional Foundation adapter, or the alternate-kernel export runs. It does
 not claim a primitive-recursive printer of the whole object-PRA proof tree,
 unrestricted stock cut elimination, or a calibration of every subsystem.
+
+### How to read the Lean conclusion
+
+`Derives plain []` is derivability in the coded object theory PRA with empty extra assumptions. `Q.fixedFor`, `Q.accepts`, and `Q.omegaFor` are antecedent proof-code tests in the respective statements, not Lean-side assumptions of consistency or well-foundedness. The theorem does not invoke the separate relative Gentzen reducer. See the [calibration FAQ at the revised paper](https://github.com/Mira-Cult/math/pull/72).
 
 ## Replay without a private checkout
 

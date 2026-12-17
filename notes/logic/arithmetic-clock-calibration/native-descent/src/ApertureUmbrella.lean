@@ -16,6 +16,15 @@ open Aperture.Graded.PrimitiveDescent
 open Aperture.PRA.Object
 open DescentReview
 
+/-
+Release scope: the roots below are Lean theorems about an object-language
+PRA derivation, as indicated by `Derives plain []`. Their coded antecedent
+recognizes an actual literal contradiction proof (empty antecedent, 0 = S 0).
+The primitive-recursive program takes stage first, then proof code.
+`rawUnion` extracts a finite grade from the proof code. None of these
+declarations asserts well-foundedness inside PRA, a BM4 transfer, or a
+Gentzen cut elimination algorithm.
+-/
 namespace Aperture.Umbrella
 open PRA.Finite.Expr.Native
 

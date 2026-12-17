@@ -40,6 +40,16 @@ theorem settle {w : Bill} {out : Pf}
     obtain ⟨B,r',vs,ws,z,st,f,c,g⟩ := u.typedSplit ok
     exact ⟨B,r',vs,ws,z,st,f,c.live,g⟩
 
+/-
+Release scope: `Target.Input k` is a checked closed canonical well-ordering
+input at a fixed finite ceiling, not an arbitrary sequent. `small` bounds
+the input's structural size. The displayed inequalities bound the padded
+launch dimensions. `Settlement` accounts for the selected operation bill
+and stock print of the staged output at the same claim.
+`Relative` does not ban prescribed theory-supplier cuts from that print.
+This does not export an all-Stock source-guided local reducer or an
+object-PRA proof of Gentzen normalization.
+-/
 theorem consolidated (i : Target.Input k) {n : Nat} (small : sizeOf i.proof ≤ n) :
     let y := staged i.checked
     let p := tiny i n

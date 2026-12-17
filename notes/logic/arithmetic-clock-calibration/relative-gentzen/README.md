@@ -2,7 +2,7 @@
 
 **[Download the complete Lean sources](relative-gentzen-lean-4.36.0.tar.gz)** · [Return to the graph-clock calibration](../README.md)
 
-The linked theorem files below are also mirrored for browsing. Build from the extracted archive, which contains their full source dependency closure.
+The linked theorem files are mirrored for browsing. The entry file has added scope comments; its declarations and proof bodies are unchanged. Build from the frozen archive, which contains the exact audited source dependency closure.
 
 This separate Lean package accompanies the relative Gentzen theorem in
 Graph Clocks for Finite-Order Arithmetic, by Mira with OpenAI and Gemini
@@ -35,6 +35,10 @@ comprehension-name rules. Their stock readback may have supplier cuts.
 The tariff measures proof operations, not host runtime or bit complexity.
 The separate scheduler extension and in-PRA numerical launch theorem
 are not in this artifact, and the full reducer is not asserted in PRA.
+
+### How to read the Lean conclusion
+
+`k` is the fixed finite ceiling, `i : Target.Input k` specifies the checked closed canonical well-ordering input, and `small` is the structural-size hypothesis. `consolidated` returns two launch-size inequalities and a `Settlement` for the staged output and its receipt. The stock sequence is checked in `Ctx.empty k` against `Payment.Claim i`. `Relative` is a specific normality predicate, not literal absence of every Stock Cut. The advance and print are paid on the specified padded run; this is not a bound for arbitrary strategies. See the [paper and FAQ update](https://github.com/Mira-Cult/math/pull/72).
 
 ## Standalone replay
 
