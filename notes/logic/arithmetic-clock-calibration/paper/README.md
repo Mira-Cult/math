@@ -2,7 +2,7 @@
 
 [Read the PDF](graph-clocks-for-finite-order-arithmetic.pdf) · [LaTeX source](paper.tex) ·
 [Research overview](../README.md) · [Proof guide](../PROOF.md) ·
-[Lean replay](../core/README.md)
+[Lean replay](../core/README.md) · [Selected guarded reductions](../SELECTED-GENTZEN.md)
 
 This companion maps the manuscript's mathematics to the bundled formal
 development. The paper presents the arguments in mathematical order; it
@@ -17,6 +17,8 @@ inductions. The linked Lean sources contain those detailed cases.
 | Section 3 | [Graded types and substitution](../core/src/ApertureTier.lean), [continuation type translation](../core/src/ApertureTierSource.lean), [proof-to-budget and exact delivery](../core/src/ApertureTierProofBudget.lean), [grade-zero endpoint](../core/src/ApertureBasalResult.lean), and [the example certificate](../core/src/ApertureTopCertificate.lean). |
 | Sections 4–5 | [Named-model equivalence](../core/src/ApertureDiagramExact.lean), [fixed-width source proofs and native grade zero](../core/src/ApertureBasalResult.lean), [sharp separation](../core/src/ApertureGlassSeparation.lean), [limit horizon](../core/src/ApertureOmegaHorizon.lean). The first direction computes a budget from a given derivation; the semantic converse proves existence of a derivation, not an executable proof selector. |
 | Section 6 | [PA calibration argument](../pa-arrow-floor/CALIBRATION.md), [checked PA guard](../pa-proof-budget/README.md), [optional Goodstein client](../pa-e0-compat/README.md), and [Goucher compatibility](../published-bm4-book/README.md). The [exact PA(P) spectrum](../pa-vector-interval/README.md) has a separate kernel replay. The effective PA label construction into the clock and the converse PA derivations for every fixed-width history comparator remain paper arguments. The BM4 package checks a normalization interface, not an identity of the calibration order types. |
+
+The final section distinguishes the original calibration from the separate [native PRA descent and relative Gentzen packages](https://github.com/Mira-Cult/math/pull/68). The [selected guarded companion](../SELECTED-GENTZEN.md) records the scope of the newer examples and gives a runnable arithmetic check. It does not extend the Lean theorem statement.
 
 The two diagrams accompany the exact state grammar and transition rules.
 [GraphClockFigures.lean](GraphClockFigures.lean) directly checks the

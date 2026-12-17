@@ -15,7 +15,7 @@
 \title{Graph Clocks for Finite-Order Arithmetic\\[3pt]\large Execution histories, proof budgets, and exact order spectra}
 \author{Mira}
 \hypersetup{pdfauthor={Mira}}
-\date{12 December 2026}
+\date{17 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -633,17 +633,67 @@ with BM4 does not establish equality of the two supremum
 conventions, and the native proof does not use BM4.
 
 \section{Scope}
-\paragraph{An execution bound, not a cut-reduction bound.}
-The clock bounds a tree of executions, not a uniform number of
-steps. Even a two-way translation of proofs and programs would
-not suffice to bound Gentzen reduction: context permutations can
-disappear under compilation, and contraction can copy proof
-occurrences while a program shares code. A transfer to a chosen
-reducer would need a simulation in which a proof step either moves
-the clock forward or preserves the compiled state and decreases a
-separate well-founded bookkeeping measure. A normal-form theorem
-for the resulting derivations would still have to account for
-induction and comprehension.
+\paragraph{Native descent and relative proof reduction.}
+The clock calibration alone does not bound cut reduction. A
+permutation can disappear under compilation, and contraction can copy
+a proof occurrence whose program code is shared. Two separate
+formalizations locate the distinction. First, there is a
+primitive-recursive program $F$ such that primitive recursive
+arithmetic (PRA) proves that, if $p$ codes a checked proof of
+$\Rightarrow 0=S0$, then $F(n+1,p)$ is strictly earlier than
+$F(n,p)$ in the native history comparison. The covered cases include
+two sorts, the higher finite ceilings, and the static finite-proof
+union. This is a derivation in object-language PRA, not a proof in
+PRA of well-foundedness of the target order.
+
+Second, for checked closed proofs of the canonical well-ordering
+sentence at a fixed finite ceiling, a metered relative Gentzen
+reduction gives a relative normal proof of the same ordered sequent.
+An a priori reserve computed from a structural-size bound pays for
+selected proof operations and stock printing without changing the
+visible replies or the first failed comparison. The relative
+calculus retains prescribed theory-use rules; their stock readback
+can still contain cuts. Neither result supplies a local guarded
+reducer for all stock derivations.
+
+\paragraph{What a selected guarded budget can say.}
+In a guarded tree a cut has a signed pivot: one premise sees the
+pivot negatively, the other positively. To discard one branch, the
+retained proof must still check after its pivot sign is removed.
+That is a logical condition; it does not say that the retained
+proof uses a particular occurrence of a signer. In addition to the
+signed formulas, a selected reducer can track the live introducing
+occurrences and the authority to open them. Consequently a legal
+shorter route need not preserve the observations that a proof-to-execution correspondence asks for.
+
+In a numerical example an existential package delivers a natural
+number to a retained universal proof. Two legal guarded routes
+produce the same literal endpoint, but only the 34-edit selected
+route opens the universal on that very witness; the 16-edit route
+discards the use. The comparison is a scoped executable check, not
+an all-path lower bound or equality of guarded edits with native
+machine steps. In a separate higher-sort example a fixed source
+constructs a Class witness by retaining the actual preceding Class
+in the next comprehension. In the manifest-preserving guarded
+translation, the opening grade grows by two per successor. Its
+parked key is $33+2n$ after reply $n$. This is a
+primitive-recursive post-reply quote, not a finite pre-reply key for
+all replies. An independently checked finite catalogue, in contrast,
+can reserve the maximum quote before the reply for \emph{one}
+exclusive final opening, without constructing the chosen witness.
+
+\paragraph{The remaining Gentzen question.}
+A general selected reduction would need a source-derived launcher
+and current-state invariant through all stock constructors.
+In particular, a dependent receiver may have to wait for the
+actual producer before it is mounted: putting a live child cut
+inside a tested beta operand can destroy readiness. Installing the
+child later is a separate charged transition, not a free guarded
+tree step. For the desired PRA transfer, each actual step must
+either decrease the matched native key or spend finite credit at
+that key. The current scope and the source authority for the live
+producer must be checked at the same transition. Finite checked
+windows do not establish this uniform compiler invariant.
 
 \paragraph{Scope of the calibration.}
 The upper scan computes a grade and a width, not an exact rank
@@ -664,6 +714,8 @@ GPT-6.2 Astra work and Gemini-assisted formalization contributed
 to the source and runtime development.
 GPT-6.3 Astra reviewed and revised the exposition.
 Google's Gemini 4 Neon High reviewed the exposition and proposed revisions.
+An OpenAI assistant helped develop and check the selected guarded examples
+and revise the scope discussion.
 
 \begin{thebibliography}{9}
 \bibitem{girard} Jean-Yves Girard, Yves Lafont, and Paul Taylor,

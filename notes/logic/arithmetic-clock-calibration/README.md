@@ -15,6 +15,8 @@ The **upper bound** places each proved order into one fixed clock. The **lower b
 - [Paper: Graph Clocks for Finite-Order Arithmetic](paper/README.md)
 - [Statement, worked example and proof guide](PROOF.md)
 - [FAQ: System F, BM4, Gentzen reduction, and the scope of the bounds](FAQ.md)
+- [Selected guarded reductions: scope, examples, and a numerical replay](SELECTED-GENTZEN.md)
+- [Native PRA descent and relative Gentzen formalizations](https://github.com/Mira-Cult/math/pull/68) (separate checked source packages; the latter concerns closed well-ordering proofs)
 - [Lean source, theorem entry points and reproduction](core/README.md)
 - [PA and the ε₀ anchor](pa-arrow-floor/CALIBRATION.md) · [Optional public ε₀ and Goodstein check](pa-e0-compat/README.md)
 - [Checked guard from a first-order induction certificate](pa-proof-budget/README.md) · [Exact PA(P) spectrum: [ω, ε₀)](pa-vector-interval/README.md)
