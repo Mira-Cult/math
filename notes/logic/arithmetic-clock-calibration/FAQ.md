@@ -56,7 +56,7 @@ The arrow-only machine disables seal and replay, not higher simple function type
 
 ### Can a contradiction be turned into an infinite descent, and in what base?
 
-Yes, in object-language PRA for the checked literal contradiction sequent $\Rightarrow 0=S0$. The primitive-recursive code has stage first: for accepted $p$, PRA proves $F(n+1,p)<F(n,p)$ at every stage in the native comparator. The [Lean declarations](https://github.com/Mira-Cult/math/pull/68) cover $Z_2$, each finite ceiling, and the static finite-proof union $Z_\omega$. PRA proves the implication, not the target order's well-foundedness. This is not a translation into Goucher's literal BM4 relation.
+Yes, in object-language PRA for the checked literal contradiction sequent $\Rightarrow 0=S0$. The primitive-recursive code has stage first: for accepted $p$, PRA proves $F(n+1,p)<F(n,p)$ at every stage in the native comparator. The [Lean declarations](native-descent/src/ApertureUmbrella.lean) cover $Z_2$, each finite ceiling, and the static finite-proof union $Z_\omega$. PRA proves the implication, not the target order's well-foundedness. This is not a translation into Goucher's literal BM4 relation.
 
 ### Is it literal cut elimination for every sequent?
 
