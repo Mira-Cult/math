@@ -63,7 +63,7 @@ Yes, in object-language PRA for the checked literal contradiction sequent $\Righ
 These are three distinct claims:
 
 1. The metered theorem in the public Lean package starts with a checked **closed canonical well-ordering proof**. It produces a relative normal proof of the same ordered sequent; theory-supplier cuts can remain when printed in Stock.
-2. The separate enriched guarded endpoint construction is a statement of **existence**: an audited guarded cut tree has an audited literal cut-free tree at the same guarded sequent. This uses different syntax and is not an executable witness exported by the metered package.
+2. The separate [guarded compiler](guarded-cut-free/README.md) is **executable**. It takes any checked Stock derivation at a finite ceiling of at least two sorts, including open and mixed-conclusion sequents, and returns a literal cut-free tree of the exact guarded translation. This covers the static union Zω. The target is enriched, not unchanged Stock, and it does not promise to replay the original evaluator’s queries or compute its budget.
 3. A uniform, source-guided local reducer for arbitrary Stock derivations that preserves designated source proof uses and spends a strictly decreasing preassigned budget is stronger than either. We have checked selected cases, not proved this theorem. In one example a 16-edit route and a 34-edit route have the same literal endpoint, but only the 34-edit route opens the required universal proof. [Exact scope and replay](SELECTED-GENTZEN.md).
 
 ## What would strengthen the result?
