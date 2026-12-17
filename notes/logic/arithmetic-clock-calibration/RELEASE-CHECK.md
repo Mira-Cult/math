@@ -11,6 +11,8 @@ This record separates the mathematical statement, proof evidence, and public che
 | Goucher-backed route to the same Z₂ source/runtime interface | [Separate compatibility result](published-bm4-book/README.md) | Uses the published, checked [`bm4WellOrdered`](https://github.com/apgoucher/z2_eq_bm4/blob/9bd7bb00bf9f6f191be45704c38b9f019278765c/Z2BM4/Equality.lean). Neither the native ordinal theorem nor the public PA anchor depends on this import. |
 | Goodstein example | Separate compatibility result | [Client](pa-e0-compat/README.md) imports the public `E0` order and uses its Lean well-foundedness proof. No proof of uniform Goodstein termination in PA is claimed. |
 
+The standalone [guarded cut-free compiler](guarded-cut-free/README.md) has its own 54-module source manifest and [historical three-kernel receipt](guarded-cut-free/receipt/README.md) for the two exported theorem roots. Those checks concern the exact guarded endpoint, not a budget for the original evaluator.
+
 ## Imports and guarantees
 
 The native exact-calibration endpoints depend on the bundled stock proof calculus, named-model completeness, primitive-recursive coding, the interpretation into the clock and its history recognizer. These are included in the Lean sources rather than taken as unproved literature assumptions. The standard Lean axioms allowed by the proof audit are `propext`, `Classical.choice` and `Quot.sound`. Reproduction, exact tested declarations, hashes and any additional checker coverage are given in [the core replay guide](core/README.md).
