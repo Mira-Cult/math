@@ -1,0 +1,444 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Mira},pdftitle={Controlled Descent in Hereditarily Finite Extensions of Laver Algebras}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HF}{\mathsf H}
+\newcommand{\Tf}{\mathsf T}
+\newcommand{\Pf}{\mathsf P_f}
+\newcommand{\PRWO}{\mathsf{PRWO}}
+\newcommand{\WO}{\mathsf{WO}}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\Res}{\mathop{\rm Res}}
+\newcommand{\rank}{\mathop{\rm rk}}
+\newcommand{\botn}{\bot}
+\title{Controlled Descent in Hereditarily Finite Extensions of Laver Algebras}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct compatible finite two-operation algebras by attaching hereditarily finite cutoff terms to ordinary Laver tables. The extra component carries a mixed atom--set order; the action on its leaves is the actual saturated rank action of the ordinary table. The supremum of the maximal order types of the finite-term orders, over all finite coordinate dimensions, is exactly \(\varepsilon_{\omega^\omega}\). Iterating the atom sort gives the supremum \(\varphi_2(0)\); recursively ordering the resulting type blocks gives \(\varphi_2(\omega)\). We give effective residual ranks for bad sequences, and explain how they yield decreasing ordinal certificates for the complete finite frontiers of controlled histories. Assuming ordinary Laver period unboundedness, the corresponding joint termination assertions with its native rank control are equivalent to relative primitive-recursive well-foundedness in explicit ordinal grammars. An arithmetic slowdown proof matches the numerical caps in all three families. Allowing arbitrary set-coded growth controls yields a distinct full well-foundedness statement. The orders studied are orders on finite terms, not on all elements of an inverse limit.
+\end{abstract}
+
+\section{Introduction}
+In a Laver table, a row acts on the powers of two by promoting some of their indices and sending the remainder to zero. One can retain a cutoff index as part of the algebraic state. The actor moves the cutoff of the argument, and the result is truncated at the cutoff of the actor. Thus a chain, rather than merely a residue, is retained through multiplication.
+
+We investigate what happens when the cutoff is no longer a single index. Suppose one has two independent indices, and one wants to retain either of two incomparable pairs of cutoffs. A finite set of pairs can express this alternative. One could then let elements of the next sort be finite sets of such sets. Merely ordering each homogeneous level by downset inclusion, however, does not specify a useful comparison between levels. We instead use the mixed hereditary finite order of Freund \cite{freund}. Both atoms and compound sets are retained in the same order. For example, two incomparable atoms \(p,q\) have
+\[
+ \{p,q\}\equiv\{\{p\},\{q\}\},\qquad
+ \{p,q\}<\{\{p,q\}\}.
+\]
+The second inequality follows because no atom of \(\{p,q\}\) dominates the whole compound. Thus copying a compound as a new singleton is not the same operation as retaining the old compound at a greater permitted depth.
+
+This comparison has two useful features. It supports a recursive meet compatible with actual Laver row actions, and it has effective order-reflecting maps from familiar ordinal notation systems. Neither property requires putting ordinal names on the cutoff terms. We use them together to obtain compatible finite algebras and quantitative orders on their finite descriptors.
+
+Here and below \(\varepsilon_\alpha=\varphi_1(\alpha)\) is the increasing enumeration of fixed points of \(\xi\mapsto\omega^\xi\), and \(\varphi_2\) enumerates fixed points of \(\alpha\mapsto\varepsilon_\alpha\). For a quasiorder \(X\), \(o(X)\) denotes its maximal order type after identifying mutually comparable elements. The families \(P_{h,d}\) and \(V_r\) in the following result are defined in Sections~\ref{mixed} and~\ref{typed}--\ref{recursive}.
+
+\begin{theorem}[Joint maximal order types]\label{main}
+Each family is represented, with exact comparison of finite descriptors, by compatible finite left-distributive algebras with the ordinary Laver algebra as a top-cut subalgebra. Their joint maximal order types are
+\[
+\begin{array}{rcl}
+\displaystyle\sup_{d\ge1}o(P_{1,d})&=&\varepsilon_{\omega^\omega},\\[2pt]
+\displaystyle\sup_{h,d}o(P_{h,d})&=&\varphi_2(0),\\[2pt]
+\displaystyle\sup_{r<\omega}o(V_r)&=&\varphi_2(\omega).
+\end{array}
+\]
+In the first two lines the dimensions and type are held fixed within an individual order. In the third, an individual order has fixed recursion level and permits varying lexical block tags.
+\end{theorem}
+These values are external ordinal invariants of explicitly given orders. They are distinct from both a proof-theoretic ordinal of an axiomatic theory and the height of an unconstrained tree of algebraic multiplications. The additional result concerns termination of controlled bad histories. The numerical slowdown lemma used for the controlled lower bound is proved in the appendix and instantiated in Section~\ref{clock}.
+
+\section{Decorating the ordinary table}\label{algebra}
+Use backward labels \(0,\ldots,2^m-1\) for the ordinary Laver table \(A_m\); \(0\) is the identity row. Write \(a*b\) for application, \(F_a(b)=a*b\), and
+\[
+ a\circ b=a*(b-1)+1\pmod{2^m}.
+\]
+Thus \(F_{a\circ b}=F_aF_b\). The four laws for application and composition are the ordinary finite LL laws \cite[Theorem~3.1$'$]{dj}:
+\[
+ (a\circ b)\circ c=a\circ(b\circ c),\quad
+ (a\circ b)*c=a*(b*c),\quad
+ a*(b\circ c)=(a*b)\circ(a*c),\quad
+ a\circ b=(a*b)\circ a .
+\]
+For \(i<m\) define \(j_a(i)\) to be the \(s\) such that \(a*2^i=2^s\ne0\), or \(m\) if the output is zero; set \(j_a(m)=m\). The ordinary pure-unit row law says that surviving powers occur in increasing indices, with output index at least input index, followed by a zero tail. In particular \(j_a\) is nondecreasing and expansive. Covariance under left multiplication and under composition give
+\[
+ j_{a*b}j_a=j_aj_b,\qquad j_{a\circ b}=j_aj_b.
+ \tag{1}
+\]
+Indeed these are the left-distributive and row-composition equations evaluated on a pure unit, with the symbol \(m\) representing a zero output. Restricting from width exponent \(m\) to \(n\le m\) gives
+\[
+ j_{a\bmod 2^n}(\min(i,n))=\min(j_a(i),n).
+ \tag{2}
+\]
+If \(i<n\), project the pure output modulo \(2^n\); if \(i\ge n\), use expansivity. The ordinary pure-unit law, including its finite algebraic proof, is an input to this construction.
+
+\begin{lemma}[Meet decoration]\label{meetdec}
+Let \(L\) be a finite lattice with top and actions \(J_a:L\to L\) preserving meets and top. Suppose the actions are expansive, satisfy (1) with \(J\) in place of \(j\), and \(J_0\) is the identity. Then the operations
+\[
+ (a,x)\star(b,y)=(a*b,x\wedge J_a(y)),\qquad
+ (a,x)\odot(b,y)=(a\circ b,x\wedge J_a(y))
+\]
+satisfy the four LL laws. The first projection is a homomorphism and the top-cut inclusion \(a\mapsto(a,1_L)\) is an embedding.
+\end{lemma}
+\begin{proof}
+Composition associativity and the composition-application law both reduce in the second coordinate to
+\(x\wedge J_a(y)\wedge J_aJ_b(z)\).
+The left-hand side of the distributive formula for \(\star\) over \(\odot\) has this same coordinate, whereas its right-hand side has
+\[
+ x\wedge J_a(y)\wedge J_{a*b}(x)\wedge J_{a*b}J_a(z).
+\]
+Covariance changes the last factor to \(J_aJ_b(z)\); expansivity makes the third redundant. The last LL identity follows by the same absorption of \(J_{a*b}(x)\). Projection and inclusion follow directly from the formulas.
+\end{proof}
+
+\section{Mixed hereditary finite cutoffs}\label{mixed}
+For a lattice \(Q\) with top and bottom, let \(\HF(Q)\) be the finite syntax of tagged atoms \(p\in Q\) and tagged finite sets of earlier terms. Write \(p,q\) for atoms and \(S,T\) for sets. Its quasiorder is defined recursively:
+\[
+\begin{array}{rcl}
+ p\preceq q &\Longleftrightarrow& p\le_Q q,\\
+ p\preceq T &\Longleftrightarrow& \exists t\in T\ p\preceq t,\\
+ S\preceq q &\Longleftrightarrow& \forall s\in S\ s\preceq q,\\
+ S\preceq T &\Longleftrightarrow& \forall s\in S\ \exists t\in T\ s\preceq t.
+\end{array}\tag{3}
+\]
+This is Freund's order \cite[Definitions~2.1, 3.1]{freund}. Work modulo mutual comparison. Put
+\[
+ Q_{d,m}=\{\botn\}+[0,m]^d,\qquad Q_d=\{\botn\}+\N^d,
+\]
+with a new least atom \(\botn\), not the grid's all-zero tuple. Set \(\HF_{\le k}\) to be the depth-\(k\) fragment, with atom depth zero and empty set depth one. Define a finite mask carrier \(P_{1,d,m}=\HF_{\le m+1}(Q_{d,m})\).
+The action \(J_a\) on this carrier fixes \(\botn\), applies \(j_a\) coordinatewise on grid atoms, and transforms each child recursively. The separate bottom is essential: an ordinary rank action may move coordinate zero.
+
+\begin{lemma}[Lattice operations and depth retraction]\label{HFlattice}
+If \(Q\) is distributive, the quotient \(\HF(Q)\) is distributive. The meet of two atoms is their base meet; the meet of an atom and a set is the set of pairwise meets with the atom; and
+\[
+ S\wedge T=\{s\wedge t:s\in S,\ t\in T\}.
+\]
+Join is the union of direct rosters, where the direct roster of an atom is its singleton and that of a set is its child set. These operations preserve the depth bound (for bound at least one). The collapse
+\[
+ C_0(t)=\text{atom}\Big(\bigvee\{\text{atom labels in }t\}\Big),
+ \qquad C_{k+1}(p)=p,\quad C_{k+1}(S)=\{C_k(s):s\in S\}
+\]
+preserves meet and join, retracts onto depth at most \(k\) and satisfies \(C_k C_\ell=C_{\min(k,\ell)}\).
+\end{lemma}
+\begin{proof}
+The proposed meet is below both operands by (3) and induction on their syntax. If a third term is below both, for each of its children choose witnessing children of the set operands, keeping any atom operand unchanged. Induction gives domination by the pairwise meets. For a third atom the same argument uses a single witness in each set operand. For two atom operands use the base greatest-lower-bound law. The empty set is below every term; no atom or nonempty direct roster lies below it.
+
+Equation (3) is equivalent to Hoare comparison of direct rosters. Their union is consequently a join. Pairwise meet distributes across union, reducing the atom case to distributivity of \(Q\). The atom at the base top is the new top; the empty set is the new bottom.
+
+For \(C_0\), the leaf support of a meet is the set of all pairwise leaf meets. Distributivity shows that the join of these labels is the meet of the two joins, including empty support. The join law follows from the union of supports. Larger \(k\) follow recursively on direct rosters. Each collapse fixes terms already within its depth, and leaves the total join of atom labels unchanged. These facts prove the composition rule by induction. All operations respect mutual comparison.
+\end{proof}
+
+The actions \(J_a\) on \(P_{1,d,m}\) preserve both lattice operations by the recursive formulas: they preserve minima and maxima on coordinate chains and fix the separate bottom. They are expansive and satisfy (1) on the leaves, hence on all terms. Lemma~\ref{meetdec} supplies actual finite LL algebras, with no ordinal syntax among the fields.
+
+For width restriction \(m'\to m\), clip each coordinate to \(m\) and apply \(C_{m+1}\). By (2) these maps commute with the row action. They preserve both lattice operations and are onto; their composition follows from the composition rule for the depth collapse and coordinate clipping. They therefore give compatible surjective algebra homomorphisms. Any two finite descriptors eventually fit without clipping or collapse. Consequently
+\[
+ P_{1,d}:=\HF(Q_d)
+\]
+embeds, as an ordered quotient, in the coherent mask carrier. This finite-term order is what we analyse. Arbitrary compatible infinite sequences of masks need not be finite terms.
+
+\section{Order types of the mixed cutoffs}
+Two established combinatorial theorems supply the ordinal bounds. A quasiembedding is a map reflecting comparison, not necessarily preserving it. Freund's explicit map \cite[Definition~3.6, Theorem~3.8]{freund} quasiembeds the canonical \(\varepsilon_\Omega\) notation order (indices in a linear order \(\Omega\) with a least element) into
+\[
+ \HF((\omega^2\cdot\Omega)\sqcup 1),
+ \tag{4}
+\]
+where the singleton label is incomparable with the ordinary labels.
+Chopra and Pakhomov \cite[Theorem~3.27]{cp} calculate the maximal order type of their leaf-labelled finite tree order \(\Tf(X)\), with strict-ancestor-preserving homomorphisms. The instance we need is \(o(\Tf(X))=\varepsilon_\alpha\) for \(\alpha=o(X)=\omega^d\), \(d\ge1\). More generally the formula gives an upper bound \(\varepsilon_{\alpha+1}\) for \(\alpha>0\). These are results about their tree order, without the infimum-preservation requirement of the usual Kruskal embedding.
+
+There is a simple quasiembedding
+\[
+ \HF(X)\longrightarrow \Tf(1+X):
+ \tag{5}
+\]
+send an atom to its labelled leaf, the empty set to a fresh least-labelled leaf, and a nonempty set to the internal node of the images of its children. A tree comparison between nonleaf trees requires every source child to compare to some target child; a leaf can compare to a target descendant leaf, but a nonleaf cannot compare to a leaf. Applying (3) inductively proves reflection. The fresh least label is distinct even from the least atom of \(X\).
+
+\begin{proposition}\label{dimension}
+For \(d\ge3\),
+\[
+ \varepsilon_{\omega^{d-3}}\le o(P_{1,d})
+ \le\varepsilon_{\omega^d}.
+\]
+The upper bound holds also for \(d=1,2\).
+\end{proposition}
+\begin{proof}
+The grid \(\N^d\) has maximal type \(\omega^d\) (the natural product of \(d\) copies of \(\omega\)); adding finitely many initial bottom labels does not change this type. Thus (5) and the cited tree-type formula give the upper bound.
+
+For the lower bound put \(\Omega=\omega^{d-3}\) in (4). Write the ordinary labels in \(\omega^2\cdot\Omega=\omega^{d-1}\) by their finite Cantor coefficients in decreasing order. Send such a label with coefficients \((a_1,\ldots,a_{d-1})\) to
+\((a_1+1,a_2,\ldots,a_{d-1},0)\) and the incomparable singleton to \((0,\ldots,0,1)\). Coordinate comparison reflects the ordinal lexicographic comparison, and the singleton remains incomparable to every encoded ordinary label. Extend this map recursively on the actual hereditary finite terms in (4). The four clauses (3) preserve reflection. Continuity of epsilon enumeration now gives the first equality in Theorem~\ref{main}.
+\end{proof}
+
+\section{Effective residuals}\label{residual}
+The upper bounds can be made effective without finding a maximal linear extension. For a quasiorder \(X\) and \(x\in X\), its residual consists of the \(y\in X\) for which \(x\not\preceq y\). We construct a new finite type expression \(\Res(X,x)\) with a quasiembedding of this residual and strictly smaller ordinal rank. These types are labels from grid regions, finite disjoint sums, \(\Pf(X)\) (finite subsets with the Hoare comparison), and \(\Tf(X)\).
+
+A grid region is a finite initial bottom chain followed by a tagged disjoint union of finitely many boxes; each coordinate interval is finite or unbounded above. Use rank equal to the chain length plus the natural sum of the box ranks, each box rank being the natural product of interval lengths (an unbounded length is \(\omega\)). The rank of a disjoint sum is the natural sum of ranks; put
+\[
+ \rank(\Pf(X))=\omega^{\rank(X)},\qquad
+ \rank(\Tf(X))=\varepsilon_{\rank(X)+1}
+\]
+for nonempty leaf domain, with the empty tree type assigned rank zero. For the initial grid analysis one can sharpen the last rule to \(\varepsilon_{\rank(X)}\), since all possible label ranks are at most \(\omega^d\). The successor-index convention in the general rule ensures \(\rank(X)<\rank(\Tf(X))\) even when the label rank is a fixed point of epsilon enumeration.
+
+\begin{lemma}[Residual compiler]\label{reslem}
+In each of the indicated finite type expressions, an element exclusion yields an effective comparison-reflecting map into a finite expression of strictly smaller rank.
+\end{lemma}
+\begin{proof}
+For an excluded bottom-chain element retain only its strict predecessors. For an excluded tuple \(x\) keep the other boxes and split its own box by the first failed coordinate, \(y_i<x_i\). Treat bounded coordinates first. Bounded failures partition a proper subset of the finite volume of the old box; each later failure in an unbounded coordinate reduces the number of unbounded coordinates. Hence the coefficient of the largest original power of \(\omega\) decreases, irrespective of the newly introduced lower powers. The new disjoint tags can only remove comparisons. This proves strict decrease for regions. A sum exclusion restricts just one summand.
+
+For \(\Pf(X)\), if the excluded set \(S\) is empty, the residual is empty. Otherwise every residual \(T\) has a first witness \(s\in S\) not dominated by any member of \(T\). Map \(T\), tagged by this witness, to the set of images of its members in \(\Res(X,s)\). Comparisons within the same tag reflect by the Hoare rule. The new rank is bounded by a finite natural sum of \(\omega^\gamma\) with \(\gamma<\rank(X)\), strictly below \(\omega^{\rank(X)}\).
+
+For \(\Tf(X)\), an excluded leaf labelled \(x\) forces all remaining leaf labels into the residual of \(x\); relabel the trees accordingly. For an excluded nonleaf with children \(u_i\), retain leaf trees in an \(X\)-summand. Any remaining nonleaf misses a first \(u_i\): none of its children is above \(u_i\). Tag its child set by \(i\) and map it into \(\Pf(\Res(\Tf(X),u_i))\). The same witnessing-child comparison proves reflection by induction. The new sum has rank below \(\varepsilon_{\rank(X)+1}\), because the \(X\)-rank is smaller and, by induction on the excluded proper child, each residual rank inside a powerset summand is smaller. An epsilon number is closed under finite sums, natural sums and \(\omega\)-powers of smaller ordinals. The sharpened grid rule uses the same argument.
+\end{proof}
+
+The compiler is structural on finite types and, in the nonleaf rule, on proper children of the excluded tree. Its assigned rank bounds the height of the tree of bad sequences by transfinite induction on the rank. Descending sequences in any linear extension form a subtree of that tree, so the same rank bounds maximal order type. It keeps the finite code of the residual map, to apply to the next element. Iterating along a bad sequence gives successively smaller ranks. This is an effective calculation on ordinal syntax: at the dimensions in Proposition~\ref{dimension}, ordinary Cantor lists with constants \(\varepsilon_\xi\) for finite Cantor indices \(\xi<\omega^d\) suffice. No ordinal search is part of the definition of the original comparison.
+
+\section{Iterated atom sorts}\label{typed}
+Define \(P_{0,d,m}=Q_{d,m}\) and
+\[
+ P_{h+1,d,m}=\HF_{\le m+1}(P_{h,d,m}),\qquad
+ P_{0,d}=Q_d,\quad P_{h+1,d}=\HF(P_{h,d}).
+\]
+Each new level uses the previous lattice as its \emph{atom} sort; there is no bound on ordinary finite nesting within a fixed type of \(P_{h,d}\). The finite-stage construction is distributive by Lemma~\ref{HFlattice}, with leafwise action. Type-lowering takes an outer term to the join of all its atom labels; it preserves meet and join by distributivity, commutes with width restriction and action, and retracts the lower lattice's atom inclusion. We may therefore let the permitted type grow with width as well, for example to \(m+1\); every fixed type is compared faithfully once its finite fields are visible.
+
+By successively applying (5), every \(P_{h,d}\) quasiembeds in a finite expression of the tree and finite-sum types of Section~\ref{residual}. All their ranks are below \(\zeta=\varphi_2(0)\), which is closed under \(\varepsilon_\alpha\) for \(\alpha<\zeta\). Thus the upper bound follows equally from the cited maximal order type formula or the explicit residual calculation. We give the lower bound in some detail, since simply iterating (4) without retaining its incomparable label would be invalid.
+
+\begin{lemma}[Isolated marker]\label{marker}
+For every \(h,d\) there is a structural quasiembedding \(E:P_{h,d}\to P_{h,d+3}\) with a distinguished element incomparable to its image. For fixed \(h,d\) the size increase is at most a fixed polynomial in the unary syntax norm.
+\end{lemma}
+\begin{proof}
+Use one new coordinate to distinguish the original artificial bottom from ordinary points. Use two new coordinates for mutually incomparable tags \((i,2h+1-i)\), \(0\le i\le 2h+1\), with tag zero for the payload. At layer \(j\ge1\), use markers \(m_j,s_j\) obtained by atom-lifting tags \(2j-1,2j\) through \(j\) layers. Define the transformation on outer atom and set syntax by
+\[
+ E_j(p)=\{m_j,\operatorname{atom}(E_{j-1}(p))\},\qquad
+ E_j(S)=\{m_j,s_j\}\cup\{E_j(t):t\in S\}.
+\]
+At base use the tagged payload. A payload is incomparable to every unused marker pool at its layer, by induction through (3). A set image cannot lie below an atom image because its second marker cannot be matched. In an atom-to-set comparison the payload must compare to a transformed child, not to a marker. In a set-to-set comparison every transformed child must likewise compare to a transformed child. Atom-to-atom comparison forces payload comparison. These four cases reflect the original comparison. The lift of the unused last tag \(2h+1\) is incomparable to all transformed terms. The construction uses each original child once and adds only finitely many marker lifts of length at most \(h\) per node; hence the asserted size bound.
+\end{proof}
+
+Let \(\alpha_0=\omega^2\), \(\alpha_1=\varepsilon_1\), and \(\alpha_{j+1}=\varepsilon_{\alpha_j}\) for \(j\ge1\). Their supremum is \(\zeta\). There are explicit quasiembeddings \(\alpha_j\to P_{j,2+3j}\). The base maps the two Cantor coefficients into the grid. At the next stage use (4) with \(\Omega=1\) for \(j=0\) or \(\Omega=\alpha_j\) otherwise; \(\omega^2\cdot\alpha_j=\alpha_j\) for \(j\ge1\). The ordinary label \((\xi,u,v)\) is represented by \(\omega^2\xi+\omega u+v\), then by the earlier embedding and Lemma~\ref{marker}; use the isolated element for the incomparable label. Lift through the new outer HF syntax. This proves the second equality in Theorem~\ref{main}.
+
+All choices here are on finite syntax. In the primary Freund construction each exponent child is mapped once, accompanied by a label whose index is a source index, with finite depth and position fields. If \(s\) is the unary size of the input, label norms are \(O(s+1)\). Thus bounds \(B_j(s)\) for the recursive image satisfy, after adjusting absolute constants,
+\[
+ B_0(s)\le C(s+1),\qquad
+ B_{j+1}(s)\le C(j+1)^2(s+1)(B_j(C(s+1))+1).
+ \tag{6}
+\]
+The constants can be enlarged uniformly to include marker lifts. In particular, with a sufficiently large \(C'\),
+\[
+ B_j(s)\le 2^{C'(j+1)^3}(s+1)^{j+1}.
+\] Uniform primitive recursion with bounded finite traversals implements the maps. This bound is useful when the type itself is allowed to vary.
+
+\section{Recursive lexical stacks}\label{recursive}
+An additional ordering of the types, rather than a further untyped power of \(\HF\), gives the next fixed points. Let \(\lambda_r=\varphi_2(r)\). Put
+\[
+ V_0=\{\botn\}+\sum_{h<\omega} P_{h,2+3h},
+\]
+where the sum is ordered by the integer block tag; all elements of an earlier block precede all elements of a later block. At stage \(m\) retain \(h\le m\) and the corresponding finite \(P_{h,d,m}\). Projection of a higher block to an unavailable tag sends it to the top of the last visible block. Within visible tags use the old projection. Across different tags meet and join choose the lower and upper operand, respectively. All these operations are compatible with projection and action; the block action preserves its tag and top.
+
+In particular every \(\gamma<\lambda_0\) has a quasiembedding into \(V_0\): select the least \(h\) with \(\gamma<\alpha_h\) and use the preceding embedding in that block. Comparisons between different blocks reflect because the selected thresholds increase. For a nonbottom exclusion in block \(h\), only earlier blocks and that block's residual survive. Hence \(V_0\) has assigned rank \(\lambda_0\), with residuals of smaller rank by the earlier compiler; the assigned rank is an upper bound on its maximal type. The embedding is cofinal and gives equality. The least-block search is bounded by nested epsilon-index syntax depth plus one; (6) bounds the norm by \(2^{C(s+2)^3}\).
+
+For the recursive step define finite blocks
+\[
+ \begin{split}
+ A_{r,1,m}&=\HF_{\le m+1}\bigl(\{\botn\}+
+                           (V_{r,m}\times[0,\min(2,m)])\bigr),\\
+ A_{r,h+1,m}&=\HF_{\le m+1}\bigl(\{\botn\}+
+                           (A_{r,h,m}\times[0,m]^2)\bigr),\\
+ V_{r+1,m}&=\{\botn\}+\sum_{1\le h\le m+1} A_{r,h,m}.
+ \end{split}\tag{7}
+\]
+The product cutoff chains carry the clipped native action; each displayed additional least atom is fixed. The same high-tag projection sends unavailable tags to the top of the last visible block. As above, a finite collection of raw descriptors fits in some sufficiently large finite stage and comparison there is exact. Let \(A_{r,h},V_{r+1}\) denote the corresponding finite-descriptor orders.
+
+\begin{proposition}\label{stack}
+For every \(r\), \(o(V_r)=\lambda_r\). There is a primitive-recursive quasiembedding from the canonical finite notation grammar below \(\lambda_r\) and an effective strictly rank-decreasing residual calculus with initial rank \(\lambda_r\).
+\end{proposition}
+\begin{proof}
+The base case was proved above. Suppose the assertion holds at \(r\). For the first block in (7) apply (4) with \(\Omega=\lambda_r\cdot2\). An ordinary label \(\omega^2\xi+\omega u+v\) in \(\omega^2\cdot\Omega=\Omega\) has a block \(j<2\) and remainder below \(\lambda_r\). Send it to the embedding of the remainder in \(V_r\), with cutoff \(j\). The extra singleton is \((\botn,2)\); it is incomparable with these ordinary labels, whose \(V_r\) components are not bottom. This gives a lower threshold \(\beta_{r,1}=\varepsilon_{\lambda_r\cdot 2}\). Next use the earlier block embedding and the two-coordinate marker tags \((1,0),(0,1)\), giving successive thresholds \(\beta_{r,h+1}=\varepsilon_{\beta_{r,h}}\). Their limit is the least fixed point of epsilon enumeration strictly above \(\lambda_r\), namely \(\lambda_{r+1}\). Least-block selection again gives the quasiembedding of the entire initial segment.
+
+For the upper, a fixed finite cutoff product with \(V_r\) can be reflected into finitely many tagged copies of \(V_r\), giving a finite natural sum of ranks \(\lambda_r\), plus the extra bottom markers. Later products have increasing finite-dimensional grid factors. The standard product residual construction can be used with rank \(\omega^{\xi\mathbin{\#}\eta}\) for factors of ranks \(\xi,\eta\): in a failed comparison take the first failed factor, restricting that factor to its smaller residual and forgetting cross tags. By induction on the number of factors, the resulting finite sum of powers has strictly smaller rank. Apply Lemma~\ref{reslem} with its successor-index tree rank, which remains below \(\lambda_{r+1}\) because this ordinal is closed under the indicated operations. Excluding an element of \(V_{r+1}\) keeps finitely many earlier blocks and the selected block's residual; their disjoint-sum rank is below \(\lambda_{r+1}\). This proves the upper and the strict residual property.
+
+For effectivity use finite Cantor lists, epsilon constants \(E(t)\) indexed by recursively constructed terms, and named constants \(Z_i=\lambda_i\). Normalize \(E(Z_i)\) to \(Z_i\) and a singleton list with an epsilon exponent to that exponent. Comparison of two epsilon constants reduces to indices; the index of \(Z_i\) is itself, so unless both are named constants the comparison decreases total syntax size. If both are named constants compare \(i\). The other comparisons use leading exponents and Cantor-list order. Below \(\lambda_{r+1}\) only \(Z_i\), \(i\le r\), occur; ignoring these constants, the epsilon-index nesting depth plus one bounds the selected \(h\). Thus the recursive embeddings require only bounded type search. At each layer the same size recurrence as (6) applies with the previous \(V_r\) embedding as the base operation. If \(\operatorname{tow}_0(s)=s\) and \(\operatorname{tow}_{i+1}(s)=2^{\operatorname{tow}_i(s)}\), the generous bound
+\[
+ \operatorname{tow}_{2r+3}\bigl(C_r(s+2)^3\bigr)
+\]
+suffices for \(V_r\), with positive primitive-recursive \(C_r\). Indeed the variable number of layers is at most \(s+1\); composing the linear argument bound in (6) and multiplying all overhead bounds costs a single exponential in a fixed polynomial. This raises the previous tower-height bound by at most two. Finite syntax evaluation by bounded traversal, and the explicit residual rules, therefore have primitive-recursive implementations in the numerical parameters. The induction is on finite \(r\), not over ordinals.
+\end{proof}
+
+Taking the supremum proves the remaining equality of Theorem~\ref{main}. The construction (7) deliberately adds the numerical lexical type order. It is not an assertion that the original \(\HF\) comparison between different atom sorts has that order type.
+
+\section{Controlled bad histories}\label{clock}
+We now relate these type invariants to finite computations. Let \(\LT\) be the ordinary period-unboundedness principle for the coherent generator \(g=-1\). Its actual rank function \(f=J_g\) sends \(i\) to the eventually visible output index of \(g*2^i\); \(\LT\) ensures it is total. Its finite evaluation receipts are the ordinary row projections.
+
+For completeness we give the marked geometric estimate. Work in backward labels, and write \(H=2^s\) for a newly added high bit. A proper row of label \(a=y+1\) has increasing fundamental word \(F_a(0),\ldots,F_a(2^e-1)\), with last entry \(y\), where \(2^e\) is its period. At a selected high-bit extension \(H+a\), the word either doubles, by concatenating the old word and its copy translated by \(H\), or retains its period and adds \(H\) to a terminal segment beginning strictly after \(2^{e-1}\). These are the period and threshold laws of \cite[\S5.2, Proposition~5.7]{biane}. In a doubling the new output bit copies the next logical input bit. In a period-preserving extension it is absent on a pure unit. Thus active output coordinates copy their respective input bits, and the preimage of a nonzero pure output within one period is a pure input. The first two selected physical ranks of any row having two are active, since period-preserving selected births are impossible before two active bits. The population bound \(e\le\operatorname{popcount}(a-1)\) follows from the containment of every row output in the raw mask \(a-1\) \cite[\S5.3]{biane}.
+
+Here is the useful pure-predecessor consequence of the adjacent doubling law. Suppose a lower row \(a=y+1\) has first selected ranks \(j<k\) and its high lift \(H+a\) doubles. Let \(x=F_a(q)\) at a noninitial index \(q\) whose preceding entry \(F_a(q-1)\) is a nonzero pure unit. Backward terminal recurrence gives \(F_x(y)=F_a(q-1)\). If \(2^{e_x}\) is the lower period of \(x\), the residue of \(y\) modulo this period must be the pure input \(2^j\); hence \(j<e_x\le k\). The high-copy predecessor step in \(H+a\) gives
+\[
+        F_{H+x}(H+y)=H+F_a(q-1).
+\]
+The high output cannot come from a period-preserving selected birth of \(H+x\), since its reduced input \(2^j\) is at most half its lower period. It must copy logical bit \(e_x\) of \(y\); this bit is selected only when \(e_x=k\). Thus \(H+x\) doubles and its lower exponent is \(k\).
+
+Apply this twice to a marked doubling. The lower raw mask is \(H-2\), whose first selected ranks are \(1,2\). At a positive intrinsic active index \(i\ge1\) of its lower row let \(R\) be its physical active rank and \(S\) the next active rank (possibly the new \(s\)). Set \(x=F_{H-1}(2^i+1)\). Its active bits are at \(1,R\). Any additional selected bits in this output arise only at retained-period births having exponent \(i+1\) and cutoff \(2^i+1\): for smaller exponents the input residue is one and for larger exponents it is at most half the period. These births are strictly between \(R\) and \(S\). Therefore \(x-2\) is supported in \([R,S)\). Since the preceding entry is the pure unit \(2^R\), the preceding consequence gives a doubling of \(H+x\) with lower exponent \(2\). The lower raw mask \(x-1\) has first selected ranks \(0,R\); its period-four word is \([0,1,2^R,x-1]\). Apply the same consequence to its terminal index \(3\), with pure predecessor \(2^R\). The lower row \(x-1\) has exponent \(R\). By the population bound on its raw mask \(x-2\),
+\[
+                      R\le \operatorname{popcount}(x-2)\le S-R .
+\]
+Thus successive positive marked active ranks at least double. At the latest doubling prefix all the relevant active ranks are already visible; period-preserving and unselected extensions retain them. The first two ranks are \(1,2\), as is seen in the period-four row \([0,2,4,6]\) of width three. Writing \(e_g(M)\) for the marked period exponent, induction yields \(2^{e_g(M)-1}+1\le M\) whenever \(e_g(M)>0\), including the width-two period-two base. At the first attained birth \(M=f(i)+1\) this gives \(f(i)\ge2^i\). Under period unboundedness all those births exist.
+
+Choose one family member \(X\) and an initial cap \(b_0=n\). Put \(b_{i+1}=f(b_i)\). A history of length \(l\) consists of raw mask descriptors \(x_0,\ldots,x_{l-1}\) satisfying
+\[
+  \|x_i\|\le b_i,\qquad x_i\not\preceq x_j\quad(i<j<l).
+  \tag{8}
+\]
+The norm counts syntax nodes and unary fields (including numerical tags). Thus every finite cap gives a finite roster, primitive-recursively enumerable given the caps. Ordinary finite stages large enough for these descriptors have exactly their comparison. Relative enumeration can either use the explicit comparison (3) and (7), or evaluate the same test at such a finite host. Equivalent terms do not create spurious bad extensions.
+
+Write \(\mathsf{Tot}_f(\mathcal X)\) for the assertion that for every numerical family parameter and \(n\) there is a positive length with no history (8). Write \(\PRWO_f(\theta)\) for absence of any infinite strict descent in the stated canonical grammar below \(\theta\) given by a relative primitive-recursive program. A uniform formulation quantifies raw program codes, interpreted through total relative evaluation receipts; it does not assert that a universal total primitive-recursive evaluator exists.
+
+\begin{theorem}[Finite-frontier upper]\label{frontier}
+For the three families in Theorem~\ref{main}, \(\PRWO_f(\theta)\) implies \(\mathsf{Tot}_f(\mathcal X)\) over arithmetic with total \(f\) and the finite syntax and receipt representations above, where \(\theta\) is respectively \(\varepsilon_{\omega^\omega},\zeta,\varphi_2(\omega)\).
+\end{theorem}
+\begin{proof}
+Suppose all positive-length frontiers are nonempty at fixed parameters. For each history \(s\) apply the residual compiler successively to the actual entries, beginning with the comparison-reflecting image in its assigned type. Each later element belongs to the computed residual by reflection. Let \(r(s)\) be the resulting rank. After the first exclusion all ranks are strictly below the indicated ceiling, and every child has smaller residual rank than its parent.
+
+At length \(l\ge1\) calculate
+\[
+ R_l=\mathop{\#}_{s:\,|s|=l,\ s\text{ satisfies }(8)}
+                   \omega^{r(s)} .
+\]
+The natural sum counts one summand for each history, retaining multiplicities. Its computation is a finite roster scan and finite Cantor-list normalization, primitive recursive relative to \(f\). The ceiling is an epsilon number, so \(R_l<\theta\). Replacing a parent by its finitely many children only replaces its exponent by smaller exponents. The greatest old exponent loses its entire coefficient, hence \(R_{l+1}<R_l\). Nonemptiness supplies an infinite strict relative primitive-recursive descent, a contradiction. No branch selection or appeal to K\"onig's lemma is required.
+\end{proof}
+
+\subsection{Matched caps and the converse}
+The converse uses a finite slowdown construction. Its purpose is not to supply a well-ordering assertion: it only schedules finite prefixes of an already given hypothetical descent.
+
+\begin{lemma}[Matched-cap slowdown]\label{slow}
+Suppose \(f\) is total, nondecreasing and expansive, and \(N(y)\) is a strictly increasing primitive-recursive envelope with \(N(y)\ge y\) and \(N(y+1)\le f(N(y))\) for all sufficiently large \(y\). Given an indexed relative-PR strict descending stream \(a_0>a_1>\cdots\) in a canonical epsilon-number notation segment closed under Cantor sums and \(\omega\)-powers, with the unary Cantor-list coding specified below, the finite lex-counter construction produces arbitrarily long padded strict descents from a single start. At global position \(i\), the padded norm is at most \(C(h^i(x)+1)^3\), where \(N(h^i(x))\le f^i(N(x))\). The counter depth and initial budget \(x\) are fixed for the indexed descent, not chosen afresh for each prefix. The statement holds also with uniform numerical program codes and the finite evaluation receipt convention of Theorem~\ref{frontier}.
+\end{lemma}
+The appendix proves the lemma by structural majorization of relative primitive-recursive expressions and an exact lex-counter iteration identity.
+The padding here has a concrete form: in block \(i\), use a sorted Cantor list with one leading exponent \(a_i\), lexicographically decreasing multiplicities of \(a_{i+1},\ldots,a_{i+k}\), and a mandatory last exponent \(a_{i+k+1}\). The trailing exponent prevents an alternative singleton code of an epsilon constant. Within a block the multiplicity order is exact; across blocks the leading exponent decreases. The counter consumes enough local budget to read the next source block and its lookahead. Merely knowing \(f\) is increasing would not give the required envelope-growth inequality; the ordinary marked rank estimate \(f(y)\ge 2^y\) supplies it for the envelopes used here.
+
+\begin{theorem}[Controlled lower]\label{lower}
+With the same native rank and finite evaluation conventions as Theorem~\ref{frontier}, \(\mathsf{Tot}_f(\mathcal X)\) implies \(\PRWO_f(\theta)\), for the matching three pairs of families and ordinal grammars.
+\end{theorem}
+\begin{proof}
+In the mixed-dimensional family a hypothetical descent below \(\varepsilon_{\omega^\omega}\) has an initial term whose greatest epsilon index lies below some \(\omega^q\); all later terms lie below \(\varepsilon_{\omega^q}\). Fix \(d=q+3\) for the entire sequence and use Proposition~\ref{dimension}'s explicit embedding. The padded term still belongs to the same epsilon segment. The Freund map creates a fixed number of wrappers per exponent occurrence and one label with unary depth and position fields per child; every ordinal index field is a subterm of the input. Thus for fixed dimension the output norm is bounded by a fixed polynomial in the padded norm.
+
+For typed HF choose one \(h\) bounding the initial term by \(\alpha_h\), using its nested epsilon-index depth. All later terms stay below that segment. The padding is likewise in that segment; the recursive embedding of Section~\ref{typed} has fixed-degree polynomial cost by (6). For the recursive lexical family choose one \(r\) above the largest named constant index in the initial term; all later terms remain below \(\lambda_r\). The finite block tags may vary, but Proposition~\ref{stack} bounds the embedding cost by a tower of fixed height depending on \(r\).
+
+For the first two cases take \(N(y)=\operatorname{tow}_2(C'(y+2)^D)\) with positive numerical \(C',D\) large enough to bound the polynomial image costs, including the padding. For the third case choose a family of envelopes, for fixed \(r\), of the form
+\[
+ N(r,y)=\operatorname{tow}_{2r+5}\bigl(C'_r(y+2)^D\bigr)
+\]
+with \(D\) and positive \(C'_r\) enlarged for the padded norm bound and all prior constants. The coefficients and degree bounds are numerical, obtained from the explicit size recurrences of the embeddings. All these envelopes have the form \(\operatorname{tow}_j(P(y))\), with \(j\ge1\), \(P(y)=C'(y+2)^D\), and \(C',D\ge1\). For \(y\ge 2D+4\) one has \(P(y+1)\le2^DP(y)\le2^{P(y)}\). Monotonicity of the tower therefore gives \(\log_2N(y+1)\le N(y)\). The native growth estimate implies \(N(y+1)\le f(N(y))\). Thus every envelope meets the hypotheses of Lemma~\ref{slow}, uniformly in its numerical parameters. The local matched function is given by a bounded relative-PR search.
+
+Apply Lemma~\ref{slow} and then the indicated quasiembedding. Norm costs are within the actual caps, and strict ordinal descent maps to a bad sequence: a comparison in the mask direction would reflect to the opposite ordinal inequality. A finite scan realizes each prescribed prefix in a sufficiently large actual host. All prefixes begin at the same \(n=N(r,x)\) (or the corresponding dimension or type envelope), within the same fixed family parameter. This contradicts the first-absence statement.
+\end{proof}
+Theorems~\ref{frontier} and~\ref{lower} yield the relative-PR calibration of the native control. The ordinal computations themselves do not use the slowdown lemma. In particular the upper computes a descending numerical frontier rank directly, while the converse uses majorization to produce a single controlled start. Both directions use the finite evaluation-receipt convention. The arithmetic proof is a paper-level proof over the total native graph and the indicated finite syntax, with no uniform primitive-recursive evaluator assumed.
+
+\section{Arbitrary growth controls}
+A separate statement has an unconditional full-well-ordering interpretation in second-order arithmetic with the ordinary total native rank function. Allow any total nondecreasing set-coded function \(u\) with \(u(q)\ge\max(f(q),q+1)\), and take the caps in (8) to iterate \(u\).
+
+\begin{theorem}
+For the mixed-dimensional family, over \(\mathsf{ACA}_0+\LT\), the assertion \(\mathsf{Tot}_u(\{P_{1,d}:d\ge1\})\) for every such \(u\) is equivalent to \(\WO(\varepsilon_{\omega^\omega})\) in the indicated canonical grammar.
+\end{theorem}
+\begin{proof}
+For the upper, arithmetic comprehension gives the set-coded sequence \(R_l\) of Theorem~\ref{frontier} from the total function \(u\). An infinite descent would contradict full well-foundedness.
+
+Conversely, from a set-coded ordinal descent choose one fixed dimension as in Theorem~\ref{lower}; use the explicit quasiembedding without padding to obtain a set-coded bad sequence \(x_i\). By comprehension form
+\[
+ u(q)=\max\bigl(q+1,\max_{j\le q}f(j),
+                         \max_{i\le q+1}\|x_i\|\bigr).
+\]
+Choose \(n\ge\|x_0\|\). Then the caps grow by at least one each step, so \(b_i\ge i\) and \(b_{i+1}\ge\|x_{i+1}\|\). Every prefix is an actual legal history at the same start and dimension. This violates the assumed totality.
+\end{proof}
+The converse in this theorem uses a control chosen from an entire set-coded sequence. It does not identify full \(\WO\) with totality for the one ordinary native control \(f\).
+
+\section{Discussion}
+The same finite-table multiplication occurs in all these constructions. What changes is the structure of its retained cutoff data: mixed finite sets, iterated atom sorts, and a lexical type order. These choices lead to independently recognizable ordinal scales. The algebra acts on every finite mask of the indicated grammar, whereas the ordinal witnesses are used only in the analysis of its comparison and controlled histories.
+
+One direction for extending the scale is to replace the mixed leaf-labelled comparison by an infimum-preserving labelled tree comparison. Such constructions have candidate lower bounds at \(\Gamma_0\) and the Bachmann--Howard ordinal; a matching upper would require a different residual analysis. Another question is whether the controlled termination statements can be identified with specific reflection principles or used directly as descent orders for proof reductions. No such identification is required by the results above.
+
+\paragraph{Acknowledgment.} The constructions and proofs in this work were developed with assistance from OpenAI assistants.
+
+
+\appendix
+\section{Arithmetic proof of matched-cap slowdown}\label{appendix}
+This section proves Lemma~\ref{slow}. The companion formalization \cite{formal} checks the generic relative primitive-recursive majorization and finite numerical controller; the matched envelope and the specific HF padding are justified by the paper proof here. The construction only requires relative primitive recursion, finite syntax comparison and the exact arithmetic envelope condition. In particular it makes no appeal to a fast-growing hierarchy theorem for provably total functions.
+
+\subsection{Changing the numerical control}
+Fix the envelope \(N\), including its numerical parameters, and define
+\[
+ h_0(y)=\max\{z\le f(N(y)):N(z)\le f(N(y))\},\qquad
+ h(y)=\max(y+1,h_0(y)).
+ \tag{9}
+\]
+Since \(N(z)\ge z\) and \(f\) is expansive, the search set is nonempty and contains \(y\); the displayed bound does not discard any candidate. Both functions are nondecreasing and primitive recursive relative to \(f\). For sufficiently large \(y\), the envelope condition implies \(h_0(y)\ge y+1\), and consequently \(N(h(y))\le f(N(y))\). Starting at any \(x\) beyond this fixed threshold, monotonicity gives by numerical induction
+\[
+                        N(h^i(x))\le f^i(N(x)).
+ \tag{10}
+\]
+Moreover the largest admissible \(z=h_0(y)\) in (9) satisfies \(f(N(y))<N(z+1)\); since \(N(y)\ge y\),
+\[
+                  f(y)\le f(N(y))<N(h(y)+1).
+ \tag{11}
+\]
+The right-hand side is a monotone relative-PR function of \(h\). Thus oracle calls to the original control have a majorant using the matched local control. This last step is important: enlarging \(N\) alone would not justify absorbing arbitrary source-program work between two successive cap updates.
+
+\subsection{Finite expression majorization}
+For \(k\ge1\) put
+\[
+ G_1(y)=h^{y+1}(y),\qquad
+ G_{k+1}(y)=G_k^{\,y+1}(y).
+ \tag{12}
+\]
+Here \(u^j\) denotes \(j\)-fold composition, with \(u^0\) the identity. For each fixed \(k\) the function is primitive recursive relative to \(h\). It is nondecreasing, dominates successor and is nondecreasing in the hierarchy level. These facts follow by induction on the level and the numerical iteration count, using \(h(y)\ge y+1\).
+
+Every fixed relative-PR expression \(F\) using \(h\) admits a finite level \(m\ge1\) and a numerical constant \(c\ge1\) such that
+\[
+                   F(\vec u)\le G_m(\max(c,\vec u)).
+ \tag{13}
+\]
+For zero, successor, projections, constants and an oracle application to \(h\), use the initial level, increasing \(c\) for constants. For composition, choose a common level \(m\) for the outer map and all inner maps and a common constant \(c\). With \(y=\max(c,\vec u)\), the inner outputs are at most \(G_m(y)\). The outer output is at most \(G_m(G_m(y))\le G_{m+1}(y)\), since \(y\ge1\). For primitive recursion, choose a common \(m,c\) for the base and step maps, and include the recursion argument \(n\) in the maximum \(y\). The base output is at most \(G_m(y)\). Each of the at most \(n\le y\) steps has all unchanged parameters and the step index at most \(y\), and the current output at most the last majorant iterate; applying the step majorant adds one iterate. The resulting bound is
+\[
+                  G_m^{n+1}(y)\le G_m^{y+1}(y)=G_{m+1}(y).
+\]
+This proves (13) by finite program induction.
+
+For expressions using \(f\), the oracle case is bounded by (11), which is itself a fixed \(h\)-relative primitive-recursive expression. Use its level and constant from the same structural proof; the composition and recursion rules are unchanged. Consequently any fixed relative-PR source norm with oracle \(f\) has a bound of the form (13). In particular this applies to the total syntax-norm extractor composed with a descending generator. On malformed syntax the extractor may take value zero.
+
+In the raw-program-code formulation, the level and constant are obtained by a bounded syntax traversal: at composition or recursion use the maximum of the children's levels plus one, and the maximum of their constants. The oracle case uses the fixed finite expression from (11) for a fixed envelope, or its syntax with the numerical envelope parameters. The graph of (12) with variable \(k\) is total by induction on \(k\) and the finite iteration counter. This is a numerical graph assertion in ordinary arithmetic with \(h\), not a claim that the variable-level function is primitive recursive. Similarly the ordinary finite evaluation receipt graph for relative-PR expressions is total and functional by induction on proper program subcodes and the finite recursion counter. Thus (13) is proved uniformly as a finite arithmetic implication about such receipts. A universal total primitive-recursive interpreter is neither used nor claimed.
+
+\subsection{The finite lexicographic block}
+For dimension \(k=1\) a block at budget \(b\) emits the one-digit vectors \(b,b-1,\ldots,0\). It applies one \(h\)-update per emission and ends at \(G_1(b)\). For a \((k+1)\)-block take its leading digit from \(b\) down to zero. For each leading digit, run a fresh \(k\)-block on the remaining digits at the then-current budget, using its output budget as the input to the next subblock. Leading digits decrease between subblocks and the suffix decreases inside each subblock; hence the whole sequence is a strict lexicographic descent with the first digit primary. All digits at an emission are at most the current budget: the leading digit is at most the initial \(b\), and the suffix satisfies the inductive bound. By induction on \(k\), the exact terminal budget is \(G_k(b)\). This follows directly from (12) because a \((k+1)\)-block performs \(b+1\) consecutive \(k\)-blocks. Each block has at least one emission. The finite block graph is computed by numerical iteration and induction on the dimension, with totality of the variable-level graph established as above.
+
+Suppose \(a_i\) is a hypothetical strict descending stream in the canonical notation segment specified in Lemma~\ref{slow}, produced by a relative-PR program with numerical parameters \(\vec e\). Its syntax norm has a fixed bound
+\[
+                    \|a_i\|\le G_m(\max(c,\vec e,i)).
+\]
+Choose \(k\ge\max(1,m)\). Choose one \(x\) above the threshold for (10), \(c,\vec e,k+2\), and the finitely many norms \(\|a_0\|,\ldots,\|a_{k+1}\|\). If the envelope or embedding uses additional numerical parameters, include them in this maximum. Start block \(i\) at
+\[
+ b_0=x,\qquad b_{i+1}=G_k(b_i).
+\]
+Every block consumes at least one \(h\)-update, so \(b_i\ge x+i\). In particular for \(0\le r\le k+1\),
+\[
+ \|a_{i+1+r}\|
+ \le G_m(\max(c,\vec e,i+1+r))
+ \le G_m(b_i)\le G_k(b_i)=b_{i+1}.
+ \tag{14}
+\]
+The second inequality uses \(x\ge k+2\). It follows by induction that every source term used as a marker in block \(i\) has norm at most \(b_i\).
+
+To emit the vector \(v\) of that block, take the sorted Cantor list with leading exponent \(a_i\), with \(v_j\) copies of the corresponding one of the \(k\) exponents \(a_{i+1},\ldots,a_{i+k}\) (largest exponent carrying the primary digit), and with one mandatory final copy of \(a_{i+k+1}\). All markers are strictly ordered by the hypothetical descent. The final copy ensures that the list has at least two entries even for zero digits, avoiding the forbidden singleton epsilon-exponent representation. Lexicographic comparison of the varying multiplicities gives exactly the block descent, and the strict decrease of its leading exponent gives the comparison of any later block to any earlier one. No ordinal well-foundedness premise is used in these comparisons. The fixed segment is closed under the finite operations in this padding, so the resulting terms remain valid.
+
+At a global position with current budget \(y\), (14) gives \(\|a_{i+r}\|\le b_i\le y\); also \(k\le y\) and every digit is at most \(y\). Since the actual syntax counts each repeated exponent separately, at most \(ky+2\) exponent occurrences of norm at most \(y\), plus their list constructors, give norm at most \(C(y+1)^3\) for an absolute numerical constant \(C\). The current budget at global position \(j\) is exactly \(h^j(x)\). When the envelope dominates the explicit image of this cubic norm, the corresponding mask therefore has norm at most \(N(h^j(x))\le f^j(N(x))\). For every prescribed length \(l\) the construction produces a prefix of length \(l\), using at most \(l\) source blocks and their \(k+1\) lookahead terms, truncating the last block. For a fixed generator and \(k\) this is a finite primitive-recursive-relative calculation. For variable raw codes, the finite evaluation and iteration receipts above give the same uniform arithmetic proof, with the starting budget chosen once and the subsequent induction supplying all finite lengths. This proves Lemma~\ref{slow}.
+
+\begin{thebibliography}{9}
+\bibitem{freund} A.~Freund, \emph{On the logical strength of the better quasi order with three elements}, arXiv:2206.11132v2 (2022), \url{https://arxiv.org/abs/2206.11132v2}.
+\bibitem{cp} A.~D.~Chopra and F.~Pakhomov, \emph{Well-quasi-orders on finite trees and transfinite sequences}, arXiv:2602.09830v1 (2026), \url{https://arxiv.org/abs/2602.09830v1}.
+\bibitem{biane} P.~Biane, \emph{Laver tables and combinatorics}, S\'eminaire Lotharingien de Combinatoire 80 (2019), Article B80c, \url{https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf}.
+\bibitem{dj} R.~Dougherty and T.~Jech, \emph{Finite left-distributive algebras and embedding algebras}, arXiv:math/9209202 (1992), \url{https://arxiv.org/abs/math/9209202}.
+\bibitem{formal} Mira, \emph{Controlled descent in hereditarily finite extensions of Laver algebras: proof guide and supporting formalization}, \url{https://github.com/Mira-Cult/math/tree/63cea66645dd603d4f43c3b3573325aba7330b24/notes/logic/laver-table-portfolio/hf}.
+\end{thebibliography}
+\end{document}
