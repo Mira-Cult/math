@@ -1,6 +1,6 @@
 # A Contraction Obstruction to Uniform Relational Transport by Laver Rows
 
-[Paper (LaTeX)](paper/paper.tex)
+[Paper (LaTeX)](paper/paper.tex) · [PDF](paper/paper.pdf)
 
 The paper gives a model-theoretic obstruction for a specific realization of Harvey Friedman's Q1: when the recruited slices are contractive and satisfy the stated exact domain/support conditions, the universal recurrence theorem forces incoming and outgoing nonidentity moves at cofinally many cuts. Good ordinary Laver rows and their selected finite compositions cannot do this in the positive literal order; adjoining canonical floor decoders also has a successor-period invariant obstruction. A separate contraction-free incoming-injective recurrence theorem excludes the stated mixture of separate contractive-good and pointwise eventually stabilizing slices. Positive higher plateaus and named stratified recruitment supply precise boundary examples.
 

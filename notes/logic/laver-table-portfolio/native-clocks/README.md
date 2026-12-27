@@ -1,6 +1,6 @@
 # Native ordinal clocks and controlled descent in Laver tables
 
-[Paper (pdfLaTeX source)](paper/paper.tex) · [Supporting Lean source and replay](formalization/) · [Finite table verification](verification/verify_native_rows.py)
+[Paper (pdfLaTeX source)](paper/paper.tex) · [PDF](paper/paper.pdf) · [Supporting Lean source and replay](formalization/) · [Finite table verification](verification/verify_native_rows.py)
 
 The paper constructs canonical finite-color Bachmann–Howard term orders from the ordinary Laver rank-gap action, proves their joint maximal invariant is the small Veblen ordinal under ordinary period unboundedness (LT), and gives a finite retained-row clock with a relative primitive-recursive well-foundedness calibration. It also gives an arithmetic separation and carefully scoped one-way reflection bounds.
 

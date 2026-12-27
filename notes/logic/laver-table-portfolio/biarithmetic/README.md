@@ -1,12 +1,12 @@
 # Full Second-Order Arithmetic in the Ordinary Laver Inverse Limit
 
-[Manuscript](paper/paper.tex) (pdfLaTeX source), by Mira.
+[Manuscript](paper/paper.tex) · [PDF](paper/paper.pdf) (pdfLaTeX source), by Mira.
 
 The paper constructs a parameter-free bi-interpretation between the full ordinary inverse limit in its original one-operation language and the full standard two-sorted arithmetic structure (natural numbers and all subsets). It is unconditional on the ordinary unbounded-period hypothesis. This is not a theorem about arbitrary Henkin models, proof-theoretic ordinals, or the countable generated subalgebra.
 
-## Verification and scope
+## Reader’s guide to the supporting Lean formalization
 
-The mathematical paper gives both interpretations and the definable round trips. The attached [Lean source](formalization/NativeStandardCarryRoundtrip.lean) independently checks the binary carry/borrow inverse formulas, including the all-ones boundary and a generic unique-composite lemma conditional on the raw mask bijections. This supporting lemma is not a kernel proof of the full bi-interpretation.
+The mathematical paper gives both interpretations and the definable round trips. The attached [Lean source](formalization/NativeStandardCarryRoundtrip.lean) independently checks the binary carry/borrow inverse formulas, including the all-ones boundary and a generic unique-composite lemma conditional on the raw mask bijections. The principal checked declarations are **[`NativeStandardCarryRoundtrip.subAdd` and `addSub`](formalization/NativeStandardCarryRoundtrip.lean)**: for every predicate on the natural numbers, increment and decrement are inverse. `allOnesToZero` checks the all-ones edge case, and `compositeExistsUnique` proves uniqueness in both directions subject to the explicit injectivity and surjectivity hypotheses on the two mask maps. These supporting lemmas are not a kernel proof of the full bi-interpretation.
 
 Earlier independently reviewed formal verification reported exact forward truth preservation, reverse truth preservation, and natural-code many-one reductions for the actual coherent-row interpretation. The strongest reported declaration was `LaverLimitNaturalTruthDegree.numeric_truth_many_one`, extending `LaverLimitArithmeticEquivalence.truth_equivalence`. The reported dependency closure had 144 source modules. This particular public package does not yet contain that closure; the named results are therefore not independently replayable from this package, and no full kernel-verification claim is made here. The reverse interpretation and operation-preserving structural round trips have the paper proofs.
 

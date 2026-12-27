@@ -1,6 +1,6 @@
 # Elementary Left Translations in the Canonical Extension of the Free Left-Distributive Algebra
 
-[Paper (LaTeX)](paper/paper.tex) · [Lean formalization](formalization/)
+[Paper (LaTeX)](paper/paper.tex) · [PDF](paper/paper.pdf) · [Lean formalization](formalization/)
 
 The paper proves elementary left translations in the canonical square-transition direct limit of the one-generator free left-distributive algebra in ZFC. It also gives square-root/range interpolation with explicit finite syntactic bounds, homogeneity of the canonical limit, and a scheduled elementary-translation extension of a countable left-cancellative LD algebra. It addresses the indicated parts of Questions 66–67 of Cramer–Ho–Miller Edwards–Trang ([arXiv:2604.08768](https://arxiv.org/abs/2604.08768)), not their unrelated existential-equivalence question in ZFC.
 

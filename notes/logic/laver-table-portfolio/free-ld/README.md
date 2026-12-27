@@ -1,6 +1,6 @@
 # Free Left-Distributive Subalgebras of the Classical Laver Inverse Limit
 
-[Paper (LaTeX)](paper/paper.tex) · [Lean formalization](formalization/) · [Finite verification](verification/)
+[Paper (LaTeX)](paper/paper.tex) · [PDF](paper/paper.pdf) · [Lean formalization](formalization/) · [Finite verification](verification/)
 
 Under unbounded first-row periods (LT), the written proof constructs a freely generated subalgebra on continuum many generators in the actual ordinary Laver inverse limit, using finite rank traces. It also proves the arithmetic equivalence of LT with unbounded finite canonical high-factor alignment minima, and existential-theory equivalence for nonempty free LD algebras under LT. These statements are distinct from actual rank-into-rank embedding realization or an increase in consistency strength. The antecedents and separate embedding-algebra results are credited in the paper.
 

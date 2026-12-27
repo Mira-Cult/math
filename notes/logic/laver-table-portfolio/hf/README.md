@@ -1,6 +1,6 @@
 # Controlled descent in hereditarily finite extensions of Laver algebras
 
-[Paper (pdfLaTeX source)](paper/paper.tex) · [Supporting generic Lean source](../native-clocks/formalization/README.md)
+[Paper (pdfLaTeX source)](paper/paper.tex) · [PDF](paper/paper.pdf) · [Supporting generic Lean source](../native-clocks/formalization/README.md)
 
 The paper defines actual coherent finite meet-decorated Laver algebras and studies their finite hereditary descriptors. The joint maximal order types are exactly `epsilon_(omega^omega)`, `phi_2(0)`, and `phi_2(omega)` for the mixed-dimensional, iterated-atom-type, and recursive lexical-stack families respectively. These are ordinal invariants of the specified finite-term orders, not proof-theoretic ordinals of named axiomatic systems or of the unrestricted inverse limit.
 

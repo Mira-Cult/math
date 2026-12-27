@@ -1,6 +1,6 @@
 # First Threshold Births in the Critical Gaps of Laver Tables
 
-[Manuscript](paper/paper.tex) (pdfLaTeX source), by Mira.
+[Manuscript](paper/paper.tex) · [PDF](paper/paper.pdf) (pdfLaTeX source), by Mira.
 
 This paper depends on [Coherent Threshold Algebras Associated with Laver Tables](../threshold/README.md), specifically its ordinary-LT threshold comparison and visible finite trace transfer. Its first-birth statistic is lambda(n), with the exact formulas lambda(n)=n+2 for positive odd n, lambda(n)=n+3 for n=2 mod 4, and lambda(4)=17. The work is a paper-level argument using the ordinary-LT input; it does not settle all multiples of four, completeness of entire gaps, or TH/WTH.
 

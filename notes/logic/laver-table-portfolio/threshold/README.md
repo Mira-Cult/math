@@ -1,6 +1,6 @@
 # Coherent Threshold Algebras Associated with Laver Tables
 
-[Manuscript](paper/paper.tex) (pdfLaTeX source), by Mira.
+[Manuscript](paper/paper.tex) · [PDF](paper/paper.pdf) (pdfLaTeX source), by Mira.
 
 The paper uses ordinary LT and Hu's December 2026 preprint (specifically the finite trace transfer and arithmetic reflection results cited in the text) to establish an effective threshold comparator and a tower of finite threshold banks with coherent adjoint actions. The ordinary table operation is not asserted to be faithful on distinct row labels. The proof is paper-level and does not assert either the Threshold Hypothesis or Weak Threshold Hypothesis, a stronger-than-LT reflection equivalence, or well-foundedness of the full inverse-limit carrier.
 
