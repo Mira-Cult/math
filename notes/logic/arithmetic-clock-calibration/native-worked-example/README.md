@@ -2,7 +2,7 @@
 
 This example supplements the [public operational clock guide](../operational-ordinal-analysis/README.md) and the [guarded cut-free compiler](../guarded-cut-free/README.md). It illustrates a concrete finite selected-site proof transformation, not a general theorem pricing every higher-order reduction.
 
-Take the nine-node source proof of \(\forall X (\exists n\,X(n)\to\exists n\,X(n))\). The inner existential-left and outer universal-right sites have distinct original occurrence paths. After repairing the inner site, the retained ancestor is reloaded from the current target tree, not the stale original text. A second example repeats the same proof at two disjoint sites, showing why proof occurrence is not syntax equality. See [the mathematical supplement](paper/paper.tex).
+Take the nine-node source proof of \(\forall X (\exists n\,X(n)\to\exists n\,X(n))\). The inner existential-left and outer universal-right sites have distinct original occurrence paths. After repairing the inner site, the retained ancestor is reloaded from the current target tree, not the stale original text. A second example repeats the same proof at two disjoint sites, showing why proof occurrence is not syntax equality. See [the mathematical supplement](paper/paper.tex) · [PDF](paper/paper.pdf).
 
 ## Reader's guide to the Lean formalization
 

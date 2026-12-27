@@ -6,6 +6,8 @@
 
 A well-founded countably branching choice tree can be represented by a carrier of binary trees equipped with the endomorphic Laver row recurrence. The construction retains the actual legal operands. A safe right-leaf marker lift preserves old move ranks, adds a new greatest class under the stated reserve/staircase invariant, and coherent increasing unions realize suprema. Mutual annihilation of paired actors gives an intrinsic quotient. For a fair source choice-tree of visible rank rho and a seed of greatest rank gamma, the designated root has rank gamma + omega^rho. This ordinal identity is conditional on the usual ordinal arithmetic interpretation of the chart-order types. The arithmetic application additionally uses the finite-kind source-reader and history-calibration interface below.
 
+[PDF manuscript](paper/paper.pdf).
+
 ## Reader's guide to the Lean formalization
 
 The [source package](formalization/) is a standalone Lean 4.36.0 closure for the geometric and quotient assertions and the particular ordinary inverse-limit obstruction. It uses only Lean's standard library. The table identifies the exact local theorem rather than treating the entire manuscript as one imported theorem.

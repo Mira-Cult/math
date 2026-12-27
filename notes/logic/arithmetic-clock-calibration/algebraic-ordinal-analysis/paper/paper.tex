@@ -1,0 +1,850 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=28mm,vmargin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[pdftitle={An Algebraic Ordinal Analysis of Finite-Order Arithmetic},pdfauthor={Mira},colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\leaf}{\bullet}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\ord}{\operatorname{otp}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\WO}{\mathsf{WO}}
+\newcommand{\CN}{\mathsf{CN}}
+\newcommand{\PRA}{\mathsf{PRA}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries An Algebraic Ordinal Analysis\\of Finite-Order Arithmetic}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We associate a left-distributive algebra to a well-founded system of
+countably many choices. Its elements are built from binary trees and its multiplication is a
+specialization of Van Name's endomorphic Laver algebra construction.
+Enlarging a tree carrier by a fresh right-leaf marker adds exactly one
+class to a canonical ordinal quotient. Compatible increasing unions
+of carriers give suprema of these classes. For a reader of visible
+choice rank $\rho$, the rank of the designated element in the algebra
+constructed from a seed of greatest rank $\gamma$ is exactly
+$\gamma+\omega^\rho$. The quotient, defined using multiplication alone,
+admits a computable presentation with one representative for each
+same-chart rank.
+
+Under the stated finite-kind reader calibration
+and history-comparison interface, the construction has rank supremum
+exactly the ordinary well-ordering ordinal of full $\Z_{g+2}$ at grade
+$g$. We distinguish
+this operational calibration from interpretation in the ordinary Laver
+inverse limit. Indeed, a chart of rank $\omega$ has no multiplication
+homomorphism into that inverse limit reflecting its terminal class.
+\end{abstract}
+
+\section{The question}
+A left-distributive multiplication has a particularly useful way of
+expressing substitution: an operation applied to a product acts on both
+of its factors. The classical Laver tables are finite examples, with a
+single generator and the successor recurrence. Their relation to
+embedding algebras and to the free monogenic left-distributive algebra
+is well known\cite[Sec.~3]{DJ}. What sort of well-founded computation can
+such multiplication represent, if we allow its finite structures to
+have a different geometry? Van Name has developed a very general construction
+of Laver tables with several operations and higher arities\cite[Defs.~4.5, 4.8 and Thm.~4.19]{VN}. The binary-tree rule used here is
+exactly a specialization of that construction; our question is how to
+generate a calibrated hierarchy of its carriers from computations, and
+how to recover ordinal codes from the resulting algebra. Van Name also
+develops critical-point quotients and one-critical-point extensions
+\cite[Thm.~2.53 and Sec.~8, especially Thm.~8.7]{VN}. Our construction
+uses a specific compatible right-leaf contraction lift on downward-closed
+binary-tree carriers. The preservation of all old game ranks, the exact
+one-class extension, and the compatible union are the properties needed
+to represent a computation's successive stages.
+
+We distinguish two senses of ``represent''. A structure may permit the
+definition of arithmetic and its classes of predicates, so that formulas
+about them translate into formulas about the structure. It may instead
+supply a decreasing algebraic quantity for a proof reduction, with no
+logical interpretation needed to define a move. The former does not in
+itself give the latter. In this paper the latter is our main subject.
+
+Imagine a procedure that asks for a natural number, receives it, then
+continues. Its possible executions form a tree: the children at a query
+are all the possible continuations. The tree is well founded when every
+possible run ends. Assigning it an ordinal height is immediate once
+well-foundedness is known. The harder question is whether the height can
+be recovered from an independently defined algebraic object, and whether
+all legal moves of that object, rather than only a selected simulation,
+are accounted for.
+
+The following theorem is the central construction. The source relation
+may be any actual well-founded relation whose nonterminal states have a
+sequence enumerating each genuine successor infinitely often. Its height is counted in visible choices, not in private
+instructions between those choices. The returned algebra uses no
+ordinal parameter. The safe-lift and quotient geometry have a separate
+Lean formalization~\cite{algebraformal}.
+
+\begin{theorem}[Algebraic realization]\label{thm:main}
+Let $(S,\prec)$ be a well-founded transition system with
+terminal states exactly those having no successors, and a specified infinite
+sequence of genuine successors for each nonterminal state in which every
+successor occurs infinitely often. Let $q\in S$ and set
+\[
+ \rho(q)=\sup_{p\prec q}(\rho(p)+1).
+\]
+Starting from the two-label seed defined in Section~\ref{sec:compiler},
+there is a binary-tree chart with a left-distributive multiplication,
+whose designated element has rank $1+\omega^{\rho(q)}$ under the rule
+``multiply by any right operand, stopping at the terminal element''.
+Its ordinal quotient is defined by multiplication and has order type
+$1+\omega^{\rho(q)}+1$. If the source successor enumeration and the
+source stop test are computable, this quotient has a computable
+numerical presentation.
+\end{theorem}
+For a nonterminal $q$, $1+\omega^{\rho(q)}=\omega^{\rho(q)}$; a terminal
+state gives rank $2$. The addition by one is not a growth convention for
+successors: it comes from the two-label seed and the final marker. We
+will prove the more general formula with any seed board satisfying the
+local staircase and reserve conditions and having greatest rank $\gamma$. A crucial feature is that a new marker adds one \emph{class},
+not a fixed number of tree labels.
+
+\section{The ordinary inverse limit}\label{sec:ordinary}
+Use the backward residue convention $0,\ldots,2^m-1$ for the ordinary
+table at width $m$: a classical forward label $x$ is represented by
+$-x\bmod 2^m$, and the top label is represented by $0$. Thus $0$ is
+the identity left row and every row takes $0$ to $0$. Conjugating the
+classical successor recurrence\cite[Prop.~3.2]{DJ} by this change of
+coordinates (see also Biane\cite[Sec.~3.4]{Biane}) gives
+\[
+ F_a(b-1)=F_{F_a(b)}(a-1),
+\]
+with subtraction understood modulo $2^m$. In particular if $a$ is
+fixed, its row is the orbit of $0$ under the update
+$z\mapsto F_z(a-1)$, indexed at argument $b$ by $-b\bmod 2^m$.
+The tables form a compatible inverse system under
+residue reduction; denote the inverse limit by $L$. As a set it consists
+of the compatible residues, that is, the $2$-adic integers. Multiplication
+is evaluated coordinate by coordinate.
+
+The two directions of the interpretation of full \emph{standard}
+second-order arithmetic in the pure multiplication structure $L$ are
+particularly instructive. We recall the precise forward interpretation
+from the companion work on the ordinary inverse limit\cite{ordinary}:
+\begin{itemize}
+\item Composition of rows is definable by its action on every argument.
+The row is uniquely determined by its action. The nonzero idempotents
+under composition are the positive power rows $P_i=2^i$; the finite
+projection identities and two-bit period calculation are given in
+\cite[Sec.~6.1 and Prop.~6.1]{Biane}.
+\item These power rows give the number sort, with number $i$ represented
+by $P_i$. Their order and arithmetic operations are definable. The set
+sort is all of $L$; the membership test $\mathrm{Bit}(P_i,t)$ is true
+exactly for digit $i$ of $t-1$. Thus a subset $S\subseteq\N$ is represented
+by $1+\sum_{i\in S}2^i$ in the $2$-adic sense. The partition and
+maximal-mask identities used in the arithmetic definitions rely on
+\cite[Secs.~9.1--9.2]{Biane}.
+\item Conversely, arithmetic represents a row $t$ by the subset of its
+raw binary digits. The relation $F(a,b)=c$ is expressed by requiring the
+correct finite table product at every residue cut. Finite tables are
+primitive recursively computable.
+\end{itemize}
+These are interpretations in the actual full structures, rather than
+an assertion about nonstandard models of axiomatic arithmetic. They
+also give explicit definable round trips. In the multiplication
+language write
+\[
+ \operatorname{carry}(P,t)\iff
+ \forall Q\,(\operatorname{Pow}(Q)\land Q<P\ \Longrightarrow\
+                   \mathrm{Bit}(Q,t)).
+\]
+Define $\operatorname{raw}(P,t)$ by the exclusive-or of
+$\mathrm{Bit}(P,t)$ and $\operatorname{carry}(P,t)$. It is the corresponding
+bit of $t$, since adding one to $t-1$ flips precisely the bits whose lower
+prefix is all ones. Thus the graph of the first composite isomorphism is
+\[
+ \forall P\,(\operatorname{Pow}(P)\Longrightarrow
+   (\mathrm{Bit}(P,y)\leftrightarrow\operatorname{raw}(P,x))).
+\]
+It describes $y=x+1$. The isomorphism in the other direction sends
+number $n$ to the singleton $\{n\}$, and subset $S$ to the subset $Y$
+specified by
+\[
+ i\in Y\iff (i\in S)\ \mathrm{xor}\ \forall j<i\,(j\in S).
+\]
+This is the same finite carry in arithmetic. In particular the all-ones
+mask becomes zero, and the empty mask becomes one. Both maps are
+parameter-free definable isomorphisms to the respective double
+interpretations. This gives bi-interpretability of the actual standard
+structures, not an ordinal analysis of the axiomatic theory $\Z_2$.
+The latter requires a well-founded reduction that accounts for the work
+in a proof.
+
+\section{Tree rows and their game}\label{sec:rows}
+Let $\T$ be the finite ordered binary trees generated by a leaf $\leaf$
+and pairing $\pair{x}{y}$. Put $\ell(\leaf)=1$ and
+$\ell(\pair{x}{y})=\ell(x)+\ell(y)$. A \emph{chart} is a subset $M$ of
+$\T$ containing the leaf, closed under both immediate subtrees.
+An actor is a pair $q=(a,b)$ of members of $M$; its root is the tree
+$\bar q=\pair{a}{b}$. It is active if $\bar q\in M$.
+
+We define the partial row evaluation $F_q(t)$ by the least evaluation
+relation generated by the following rules. The equations describe the
+result only when there is a finite derivation of the evaluation.
+\begin{equation}\label{eq:row}
+\begin{array}{rll}
+F_q(t)&=t&\bar q\notin M,\\
+F_q(\leaf)&=\bar q&\bar q\in M,\\
+F_q(\pair{x}{y})&=F_{(F_q(x),F_q(y))}(\bar q)&\bar q\in M.
+\end{array}
+\end{equation}
+This is Van Name's recurrence in the signature consisting of one leaf
+variable and one ternary designated operation, with the associated
+binary term constructor at that variable. Definition 4.8 of
+\cite{VN} specializes to our chart; his hull (Definition 4.5) is precisely
+the actor multiplication below. The inactive stability condition is
+that of his Theorem 4.19. We give the relevant proofs to show which
+invariants survive our marker extensions. The actor in the last
+recursive call changes. The point of the construction is to justify
+this recursion without assigning a decreasing ordinal in advance. The game is the relation
+\begin{equation}\label{eq:game}
+ q\longrightarrow (F_q(x),F_q(y))\qquad
+       (\bar q\in M,\ x,y\in M),
+\end{equation}
+where both evaluations must be defined. Every inactive actor is terminal.
+The rank of a state in a well-founded game is the supremum of successor
+ranks plus one, with a terminal of rank zero. This rank coincides with
+Van Name's operability rank on these good charts. In his recursion the
+changed actors are those obtained from an admitted binary argument.
+Our additional operands are pairs whose roots are absent; reflection
+makes their outputs terminal. Such additional children cannot increase
+the supremum at an active actor, since its own root already supplies
+an admitted binary argument.
+
+Call a chart \emph{good} if the game is well founded, and the following
+reflection condition holds: if $s=(x,y)$ is inactive and the two row
+evaluations for $q$ exist, then $(F_q(x),F_q(y))$ is inactive. These
+conditions will follow from the construction, and are not rank
+annotations on its terms.
+
+\begin{lemma}[Totality and distributivity]\label{lem:ld}
+On a good chart all row evaluations are defined and single valued, and
+map the chart into itself. With $q\star s=(F_q(x),F_q(y))$ for $s=(x,y)$,
+\[
+ F_q(F_s(t))=F_{q\star s}(F_q(t)).
+\]
+In particular $\star$ is left distributive.
+\end{lemma}
+\begin{proof}
+Induction on evaluation derivations proves uniqueness and closure.
+The second component of an evaluation by an active actor is nonleaf
+when the argument is a member of the chart: more precisely an active
+row sends every member to a nonleaf, and every row sends a nonleaf to a
+nonleaf. These observations follow from the three rules.
+
+For totality induct on the game relation, and within a fixed actor on
+the tree argument. At a binary node the two component calls have
+smaller tree arguments. The actor for the remaining call is an actual
+child in \eqref{eq:game}. Thus this call is justified by the outer
+induction, even if its tree argument is larger than one of the original
+components.
+
+For distributivity induct on $q$, then $s$ in the game, then $t$ in its
+tree structure. If $q$ is inactive all evaluations reduce to the
+identity. If $s$ is inactive, reflection makes $q\star s$ inactive and
+both sides equal $F_q(t)$. With both active, the leaf case is exactly
+$F_q(\pair{x}{y})=F_{q\star s}(\bar q)$, where $s=(x,y)$.
+For a pair $t=\pair{u}{v}$, expand $F_s(t)$ and $F_q(t)$ by
+\eqref{eq:row}. The changed actors $s\star(u,v)$ and $q\star s$
+are smaller in their respective game inductions. The induction
+hypotheses rewrite the two component evaluations to the same pair,
+and the leaf-case equation identifies the remaining argument.
+The right-hand side is therefore obtained by the same final row call.
+Applying this equality to the two components of any actor gives LD.
+\end{proof}
+
+The quotient identifying all inactive actors is an algebra: reflection
+says that their class is a right zero, and each acts identically on
+the left. Write $0$ for that class. No other actors are identified here.
+For an active actor the row value on the leaf is its root, so distinct
+active actors have distinct row actions.
+
+\section{A safe lift}\label{sec:lift}
+Choose $r\in M$ with $m=\pair{r}{\leaf}\notin M$. Define $\pi_m$ by
+contracting any subtree equal to $m$ to a leaf, and otherwise recurring
+on both children. Define $\sigma_m$ by replacing every leaf by $m$.
+The old chart does not contain $m$ as a subtree. Hence $\pi_m$ fixes
+it pointwise and $\pi_m\sigma_m=\mathrm{id}$. The new chart is
+\[
+                 M^+=\{t: \pi_m(t)\in M\}.
+\]
+Call $q_m=(r,\leaf)$ the special actor. It is active in $M^+$.
+All other actors are regular. Membership of a regular root is equivalent
+to membership of its pair of projections in $M$.
+
+\begin{theorem}[Safe lift]\label{thm:lift}
+If $M$ is good, so is $M^+$. Before and after the lift, every old active
+actor has the same action on old inputs. No old inactive root with
+admitted components and nonleaf right component becomes active.
+Regular actors of the new game have exactly the move-tree ranks of their
+projected actors in the old game, and the special actor selects every
+old rank class.
+\end{theorem}
+\begin{proof}
+Downward closure of $M^+$ follows by the two cases at the root: if it
+is $m$, its two children belong to the old chart, whereas otherwise
+closure of $M$ applies to the projected children.
+
+First project \emph{finite} evaluation derivations, before assuming
+new totality. Write $\pi q=(\pi_m(a),\pi_m(b))$ and omit the subscript.
+Induction on a derivation gives
+\begin{equation}\label{eq:projection}
+          \pi(F^+_q(t))=F_{\pi q}(\pi(t)).
+\end{equation}
+For an inactive actor, projection is inactive; for the leaf rule, either
+the projected root is an old active root or it is the leaf (the special
+case). In the binary rule use the three induction hypotheses and the old
+LD identity. In detail $\pi(\pair{x}{y})=F_{(\pi x,\pi y)}(\leaf)$ and
+$\pi(\bar q)=F_{\pi q}(\leaf)$, including the special case. The projected
+last call has precisely the value of $F_{\pi q}$ on the former expression,
+by \eqref{eq:row} and Lemma~\ref{lem:ld} applied in $M$.
+
+Every target of a move by an active actor has a nonleaf right component,
+so it cannot be the special actor. A move starting at a regular actor
+projects by \eqref{eq:projection} to an actual old move. Induction on
+old accessibility proves accessibility of every regular new actor;
+the special actor has only regular children, so it too is accessible.
+This proves new well-foundedness without supposing it when proving
+\eqref{eq:projection}. Totality now follows from the first part of
+Lemma~\ref{lem:ld}'s proof. Reflection transports from $M$ because an
+active row produces a regular pair; the inactive case is the identity.
+Thus $M^+$ is good. The old action preservation follows from induction
+on the old evaluation: all active subcalls stay active and any terminal
+subcall produced by them has a nonleaf right component, hence cannot be
+the new marker. The same observation proves the stated terminal
+protection for old pairs.
+
+For the converse move simulation at a regular actor, use the old
+operands realizing its projected move as operands in $M^+$, then apply
+\eqref{eq:projection} and uniqueness of evaluation. Its output is regular
+and projects to the old output. Thus regular new and projected old
+states have a back-and-forth correspondence of children.
+Finally for each active new actor $q$, $F^+_q(m)=\bar q$: evaluate the two
+components of $m$; reflection of the inactive old marker under the
+projected actor makes the last call inactive. This proves, by induction
+on old evaluation derivations, that $\sigma_m$ transports them to the
+new chart. Induction on $t$ gives the exact special row:
+\[
+                 F^+_{q_m}(t)=\sigma_m(\pi_m(t)).
+\]
+Consequently it has a target corresponding to every old actor, by using
+its two old components as operands. All its targets are regular.
+The back-and-forth correspondences above preserve every allowable move
+tree, and hence the full ranks.
+\end{proof}
+
+A small example is worth making explicit. Begin with $M=\{\leaf\}$.
+The marker $m=\pair{\leaf}{\leaf}$ gives the two-label chart
+$\{\leaf,m\}$. Its nonterminal actor is $(\leaf,\leaf)$, and its product
+with itself is the inactive pair $(m,m)$. The resulting two-class
+multiplication has table
+\[
+\begin{array}{c|cc}
+\star&0&1\\\hline 0&0&1\\1&0&0
+\end{array}
+\]
+with ranks $0,1$. Enlarging again using $r=m$ produces six tree labels,
+not merely three. The distinction between labels and the rank classes
+will matter throughout.
+
+For finite charts the size of a lift has a closed polynomial formula.
+Let $P_M(z)=\sum_{t\in M}z^{\ell(t)}$ and $w=\ell(m)$. Since the marker
+has old subtrees and is not itself old, each replacement of a subset
+of leaves in an old tree gives one distinct preimage and there are no
+other preimages. An unchanged leaf contributes $z$, a changed leaf
+$z^w$. Hence
+\[
+ P_{M^+}(z)=P_M(z+z^w),\qquad |M^+|=P_M(2).
+\]
+This also shows that the size of a next presentation need not be an
+invariant of the multiplication already obtained. It is not our
+measurement of ordinal strength.
+
+\section{The canonical ordinal quotient}\label{sec:quotient}
+For a nonnegative integer label $i$ set
+\begin{equation}\label{eq:stair}
+ i\diamond j=\begin{cases}j&i=0\text{ or }j<i,\\0&\text{otherwise.}\end{cases}
+\end{equation}
+The same formula makes sense on any well-order with least element $0$.
+Keeping the positive class order and placing $0$ at the top makes this
+operation chain Heyting implication (compare \cite[Defs.~2.12, 2.23, and
+Sec.~3]{VN}). Our aim is to derive these classes directly from a chart
+and its multiplication, not to introduce the abstract implication
+algebra itself.
+The game at $i>0$ has exactly the lower elements as possible outcomes.
+The formula is LD: for fixed $i$, if its image of $j$ is zero it makes
+the image of the $j$ row equal the image of its input, and if its image
+of $j$ is $j<i$, truncating both the row and its argument below $i$
+commutes with truncation below $j$. We will not specify the well-order
+in order to define multiplication, but derive such an order from the
+actual tree algebra.
+
+Use the following finite invariant: for every finite list of actors there
+exist natural-number labels for actors (including their pairwise
+products) with label zero exactly on the inactive actors in the list,
+and with each listed pair's product obeying \eqref{eq:stair}. The
+labels are not part of a chart or its operation. They are merely local
+witnesses of a universally quantified finite assertion.
+
+\begin{lemma}[Local staircase rule]\label{lem:local}
+The finite invariant holds in the leaf chart and is preserved by every
+safe lift and by each compatible increasing union of such charts.
+\end{lemma}
+\begin{proof}
+In the leaf chart every actor is inactive, so every label is zero.
+For a lift project the finite list to the old chart and choose old
+labels there, with the actual projected output labels. Give the
+special actor a label strictly above all those labels; all regular
+actors take the projected label. The projection formula
+\eqref{eq:projection} and the fact that every active output is regular
+imply the required product law. In detail, a special left actor projects
+to an inactive one, hence selects the right projected label; this is
+strictly below its new label. A special right actor with active regular
+left actor projects to zero, yielding zero. The two special inputs also
+produce a regular zero, and an inactive left actor acts identically.
+Regular operands use exactly the old product law. These cases prove the
+finite assertion, including products not themselves in the original list.
+
+For an increasing union with active row preservation and terminal
+protection as in Theorem~\ref{thm:lift}, choose a stage containing the
+components of all actors in the list, and their active roots whenever
+these are active in the union. All these are finitely many terms. Every
+listed active evaluation is then preserved from this stage; inactive
+ones act identically. Thus use that stage's labels for the listed actors
+and actual outputs. A terminal output of an active row cannot activate
+at a later stage because its right component is nonleaf. This proves
+the finite invariant for the union.
+\end{proof}
+
+Activity itself is recoverable from the multiplication: $q$ is inactive
+if and only if $q\star s=s$ for every actor $s$. Indeed an inactive
+row is the identity, while an active row changes $(\leaf,\leaf)$ into
+$(\bar q,\bar q)$. Thus the following tests use multiplication alone.
+For any chart with the local staircase invariant set
+\[
+ \begin{aligned}
+ q\sim s&\iff q\star s\text{ and }s\star q\text{ are inactive},\\
+ p<q&\iff q\text{ active and }(p\text{ inactive or }q\star p\text{ active}).
+\end{aligned}
+\]
+Here $< $ is initially a relation on actors. In an ordinary staircase
+on natural numbers these tests are equality and strict order,
+respectively. Van Name defines a critical-point preorder by eventual
+left-action collapse to a left identity, and quotients by mutual
+collapse \cite[Defs.~2.12, 2.18]{VN}. In our staircase, the corresponding
+comparison uses only one product (or an already inactive operand).
+On positive classes its order agrees with the game-rank order, but
+it puts the inactive class at the top rather than the bottom. Thus
+$\sim$ is that critical-point equivalence on these charts; the assertion
+below concerns its full product congruence and exact game ranks. Applying the finite invariant to a list containing the
+finitely many actors and products in any proposed law proves that
+$\sim$ is an equivalence and a congruence, and $<$ descends to a strict
+linear order on the classes. This finite-diagram argument proves each
+universal law without choosing one global compatible labelling.
+
+\begin{theorem}[Intrinsic quotient]\label{thm:quotient}
+On any good chart satisfying the local staircase rule, the quotient by
+$\sim$ is a well-order. The induced product is exactly
+\eqref{eq:stair}. The quotient map preserves and reflects coverage by
+every well-founded tree of legal moves from each actor. In particular
+the rank of an actor is its ordinal position in the quotient.
+\end{theorem}
+\begin{proof}
+The zero class consists exactly of the inactive actors. The product law
+holds by the same finite-diagram test. If the class of $p$ is strictly
+below the class of $q$, then the product $q\star p$ is a genuine game
+successor of $q$ and lies in the class of $p$. Thus induction on actual
+accessibility proves accessibility of each class: choose a representative
+of an arbitrary smaller class and apply the induction hypothesis to
+this actual successor. So the quotient order is well founded.
+
+The quotient is surjective, preserves multiplication, and reflects the
+terminal class. To lift a quotient move from the image of $q$, choose a
+representative of its right operand and multiply $q$ by it. Conversely
+each original move projects to precisely such a quotient move.
+Induction on a tree gives preservation and reflection of coverage;
+this uses no assumption that a particular schedule or proof trace was
+selected. In the quotient the children of a nonzero class are exactly
+all smaller classes. Its rank is therefore its position in the order.
+Two classes have equal rank exactly when they coincide.
+\end{proof}
+
+\section{Compiling a visible computation}\label{sec:compiler}
+A compatible extension of charts preserves evaluations by old active
+actors on old inputs, protects old inactive roots with admitted
+components and nonleaf right component, and has a back-and-forth
+simulation on the game of every old active actor. A safe lift is such
+an extension by Theorem~\ref{thm:lift}; compatible extensions compose.
+The union of a chain of compatible good charts is good. Here is the
+reason the terminal condition is important. Take any actor active in
+the union and a stage containing its active root. Any finite set of
+operands belongs to a larger stage. At that stage the actual active
+evaluation agrees with the union evaluation. Its output is either
+active already there, or, because its right component is nonleaf,
+remains terminal in the union. The stage simulation transports this
+move back to the initial stage. Repeating this construction transports
+accessibility, by induction on the well-founded initial game. This
+argument also transports the reverse child simulation, and the
+reflection condition follows by the same finite-stage test. It gives
+compatibility with the union, rather than assuming that the union of
+well-founded games is well founded.
+
+The quotient order of each old chart embeds as an initial segment in
+each compatible extension. For active actors use their unchanged
+representatives, for inactive actors use the new zero. Back-and-forth
+simulation gives equal move-tree rank of the corresponding classes.
+Any smaller new class is realized by a product of the representative
+of the old class; the forward simulation realizes it in the old chart.
+Therefore no new class can lie below an old class without occurring
+already. For a safe lift every regular class is accounted for by
+projection, and the special actor selects all of them. Moreover it is
+strictly above all of them, since it has each as a child. Thus if the
+old quotient type is $\delta$, the new type is $\delta+1$, and the
+special actor has rank $\delta$. For a compatible increasing chain of
+types $\delta_i$ the union has type $\sup_i\delta_i$: each class of an
+active union actor occurs at a stage containing its root, and the zero
+class occurs at every stage. This proves both statements independently
+of any assigned ordinal labels.
+
+We make the marker choices deterministic. A board consists of a good
+chart $M$ and a reserve $r\in M$ with $\ell(r)>1$ and
+$\pair r\leaf\notin M$. The seed is the two-label chart just described,
+with reserve $\pair\leaf\leaf$. When lifting at $r$, the next reserve is
+$\sigma_m(r)$ and the spare is obtained by replacing only the leftmost
+leaf of $r$ by $m=\pair r\leaf$. Projection sends both to $r$, while their
+pair with an additional right leaf projects to the absent $m$. They
+are both legal reserves of the new chart. Their respective sizes are
+$\ell(r)(\ell(r)+1)$ and $2\ell(r)$, so
+\[
+ \ell(r)<\ell(\text{spare})<\ell(\text{reserve}').
+\]
+The lift changes no tree of size at most $\ell(r)$.
+These inequalities will ensure that one spare can be kept permanently
+unused through infinitely many later lifts.
+
+For a state $q$ of the source system, compile it from a given board by
+well-founded recursion on the source relation. Maintain the following
+output invariant: the resulting chart compatibly extends the input,
+retains the local staircase invariant, preserves membership of every
+tree of size at most the input reserve size, and returns two legal
+reserves with sizes strictly ordered as
+\[
+ \ell(\text{input reserve})<\ell(\text{spare})<\ell(\text{selected reserve}).
+\]
+At a terminal state one safe lift gives this invariant by the preceding
+size inequalities. At an active state let $q_i$ enumerate its genuine
+children, each infinitely often, and start with board $B_0$. Set
+$B_{i+1}$ to be the output of compiling $q_i$ from $B_i$, using its
+selected reserve in the next call. By the induction hypothesis these
+are compatible extensions and the reserve sizes increase strictly.
+Take the union of these boards' charts and make one final safe lift,
+using the spare returned by the first child. This spare is legal in
+the union: its absent marker has size at most the selected reserve
+of $B_1$ (the sizes are integers and the spare is strictly smaller),
+so all later calls preserve its absence. The final lift is at a reserve
+strictly larger than the input reserve; it preserves the stipulated
+membership bound and returns two newly enlarged reserves. This
+proves the output invariant also at active states.
+
+The strict reserve size growth ensures that membership of a tree of
+$k$ leaves in a union can be determined at stage $k$, since it is
+stable thereafter. These are actual lazy chart operations, not an
+algorithm enumerating ordinals. The final chart is good with the local
+staircase invariant by the preceding lemmas; it has the designated
+final marker.
+
+\begin{theorem}[Exact rank formula]\label{thm:exp}
+Suppose the seed is a good board with the local staircase invariant and
+a legal reserve. If it has a greatest class of rank $\gamma$, the designated
+root compiled at source state $q$ has rank
+$\gamma+\omega^{\rho(q)}$ and its quotient has type
+$\gamma+\omega^{\rho(q)}+1$.
+If the seed quotient has arbitrary type $\delta$, the root rank is
+$\delta$ at an inactive state and $\delta+\omega^{\rho(q)}$ otherwise.
+\end{theorem}
+The ordinal calculation underlying the following proof is the universal-tree
+Kleene--Brouwer calculation of Aschenbrenner and Pong
+\cite[Lem.~4.11 and (4.7)]{AP}: the fair unfolding has infinitely
+many children and tail-cofinal child ranks. Here those sums are realized
+by the actual safe lifts and unions in the intrinsic quotient.
+\begin{proof}
+Induct on the source relation, uniformly in the seed. At a terminal
+state the one lift appends its largest class, so the rank is $\delta$,
+or $\gamma+1$ when the seed has greatest class $\gamma$.
+For a nonterminal state let $\rho_i=\rho(q_i)<\rho(q)$. When the seed has
+a greatest class, the successive greatest classes have ranks
+\[
+ \gamma_0=\gamma,\qquad
+ \gamma_{i+1}=\gamma_i+\omega^{\rho_i}.
+\]
+The union has type $\sup_i(\gamma_i+1)=\sup_i\gamma_i$ since the sequence
+strictly increases. The final root has this rank, not one more.
+Every finite sum of the increments is below $\omega^{\rho(q)}$, by
+additive indecomposability. For a given child of rank $\beta$, fairness
+provides arbitrarily many occurrences of $\omega^\beta$ among the
+increments, so the supremum of sums is at least
+$\sup_n\omega^\beta n=\omega^{\beta+1}$. Taking the supremum over all
+children and using continuity of ordinal exponentiation gives
+$\omega^{\rho(q)}$. Continuity of addition on the right gives the formula.
+
+For a general seed of type $\delta$, the first child's output and each
+subsequent output have greatest roots. Equivalently each stage type
+increases by $1$ when $\rho_i=0$, and by $\omega^{\rho_i}+1$ otherwise.
+These increments are at least $\omega^{\rho_i}$ and each is strictly
+below $\omega^{\rho(q)}$; the same supremum argument applies. This proves
+the stated general form. The construction uses no access to the values
+$\rho_i$ or $\gamma_i$: they are calculated in the proof only.
+\end{proof}
+
+\section{Numerical presentations and finite-order arithmetic}\label{sec:calibration}
+For an effectively presented source the chart is a lazy decidable
+carrier, by the stage membership bound above. Evaluate a row by the
+recursion of Lemma~\ref{lem:ld} and enumerate actual actor pairs, using
+a fixed enumeration of finite trees and replacing an inadmissible
+pair by the pair of two leaves. This is a total enumeration of the
+admitted pairs. For two enumerated pairs compare their classes by
+computing the two products and testing their activity. Keep an index
+exactly when no earlier index is equivalent to it. This is a bounded
+prefix test using the actual row evaluator, which is total but is not
+claimed to be primitive recursive. The retained natural-number codes
+are a linear well-order isomorphic to the intrinsic quotient by
+Theorem~\ref{thm:quotient}. It has a greatest code: enumerate until an
+equivalent to the known root appears and take the first. Its strict
+initial segment is an exact presentation of the root rank, not an
+upper bound obtained by replacing many positions by a large ordinal.
+
+For arithmetic we use the independent finite-kind polymorphic
+language with a numerical query. Its type kinds are $K_0=*$ and
+$K_{j+1}=K_j\to *$. At grade $g$ these are the only variable and binder
+kinds permitted for $j\le g$. Types of kind $*$ have the ordinary arrow
+and universal formation rules; type-level abstraction at $K_j$ has
+body of kind $*$ and result $K_{j+1}$, with the matching type-level
+application rule. Terms are variables, typed term abstraction and
+application, type generalization and instantiation, and
+$\mathrm{ask}\,f$. The latter has type $A$ when $f:\CN\to A$, where
+$\CN=\forall X:*.\,(X\to X)\to X\to X$. Conversion permits forward
+type beta reduction. We use closed terms of type $\CN$. The evaluation
+is call-by-value, with the visible choices exactly numerical replies
+to an \texttt{ask}; deterministic private instructions up to the next
+query or return do not count as visible choices. This choice tree is
+well founded by the typed normalization argument. This connects with
+Girard's characterization of representable functions in System F
+\cite[Ch.~15]{girard} and typed dialogue-tree ordinal bounds
+\cite{xiao}. Reflection-modal algebras also provide algebraic ordinal
+notations\cite{worms}. The particular claim here is about all right
+operands in the constructed tree-row algebra, with its finite-kind
+source upper bound and proof-reader cofinality. The collapsing
+notation and proof-transformer approaches to second-order arithmetic
+announced by Arai and Towsner\cite{arai,towsner} use different methods;
+no result here depends on them.
+
+A useful example is $\mathrm{ask}\,(\lambda x:\CN.x)$: every numerical
+reply returns immediately from its visible continuation. Thus its
+visible rank is $1$, and its algebraic root rank is $\omega$. A lambda
+with no visible queries has root rank $2$. These are properties of the
+actual compiled charts, not a new syntactic ordinal assignment.
+
+Let $\alpha_k$ be the supremum of order types of primitive-recursive
+linear well-orders on the natural numbers whose well-foundedness
+in the sense of no infinite numerical descent is provable in full
+choice-free $\Z_k$. Here $\Z_k$ has finite sorts through order $k$,
+full appropriately typed comprehension and number induction, and no
+added choice schema. For $\Z_\omega$ use the union of all finite levels.
+We use the following previously established arithmetic interface for
+this exact annotated source language and its retained native charts.
+The source-reader calibration and the separate native history comparison
+are developed in \cite{operational,nativecal}. Their relevant statements
+are collected here to make the imported premises explicit.
+
+\paragraph{Imported arithmetic interface.}
+Fix an external grade $g$.
+\begin{enumerate}
+\item For each independently typed closed grade-$g$ root, its actual
+compiled chart has a primitive-recursive paid-history comparison on
+all natural numbers. The actual guarded receipts cover every legal
+algebraic move, not merely the moves simulating a source reply;
+every admitted receipt denotes a genuine move. The canonical
+no-infinite-descent sentence for that comparison has a proof in
+$\Z_{g+2}$. This is a theorem for each fixed root, not one internally
+quantified assertion of well-foundedness of every such root.
+\item For every primitive-recursive linear well-order $D$ with
+an accepted canonical well-ordering proof in $\Z_{g+2}$,
+the addressed chronological reader of that proof is independently
+typed at grade $g$. Its visible tree covers the descent tree of $D$,
+and the actual compiled chart covers that tree.
+\item There is a separate primitive-recursive comparison $H_g$,
+formed by the all-width sum of the guarded raw and compressed
+history presentations of grade $g$. Its order type is
+$\alpha_{g+2}$, and the canonical sentence $\WO(H_g)$ is provable
+at finite ceiling $n$ exactly when $n\ge g+3$.
+The corresponding all-grade comparison $H$ has order type
+$\alpha_\omega$ and has no proof of $\WO(H)$ in $\Z_\omega$.
+These are statements about the specified history comparators, not
+about the intrinsic representative codes of each individual chart.
+\end{enumerate}
+The first assertion uses the same-sort reducibility and numerical
+receipt-history argument, the second the chronological source-reader
+translation, and the third the finite-width banks and next-grade
+well-foundedness theorem for the history family. These are imported
+proof-theoretic inputs; the algebraic realization theorem of this
+paper does not, by itself, prove them.
+
+\begin{theorem}[Grade calibration]\label{thm:cal}
+Using the imported arithmetic interface, the supremum of designated
+root ranks of grade-$g$ charts is $\alpha_{g+2}$. These rank cuts
+strictly increase at every finite successor grade and their union is
+$\alpha_\omega$.
+\end{theorem}
+\begin{proof}
+For a given chart, the exact paid-history checker includes every algebra
+move. Its history order ranks the entire move tree; thus any ordinal
+strictly below its root rank is below the order type of a primitive
+recursive $\Z_{g+2}$-provably well-founded order. This establishes the
+upper cut, not just an upper for one selected evaluation. For the
+converse use an admitted $\WO(D)$ proof to compile its chronological
+reader. Its computation covers the numerical descent tree of $D$; the
+actual chart covers this tree, so its root rank is at least its order
+type. This proves the opposite cut. By the third imported assertion,
+$\Z_{g+3}$ proves well-foundedness of the specific comparison of type
+$\alpha_{g+2}$. Appending one point preserves provable well-foundedness
+at that ceiling and gives an order of type strictly greater than
+$\alpha_{g+2}$. The higher-grade compiler from the second assertion
+realizes that witness. Uniform finite inclusion and the finite support
+of every $\Z_\omega$ proof give the final union.
+\end{proof}
+
+The third imported assertion also shows that the separate literal
+primitive-recursive history representation is calibrated at every grade,
+without needing to identify it with the intrinsic quotient
+representation constructed here. This is a comparison of ordinal
+suprema: the padded history construction retains proof-edit and receipt
+information, whereas the intrinsic quotient removes rank duplicates
+inside each chart.
+
+\begin{corollary}[A single intrinsic-block order at each grade]\label{cor:intrinsic-block}
+Under the imported arithmetic interface of Section~\ref{sec:calibration},
+for each finite $g$ there is a computable well-order on a decidable
+subset of $\N$ of type exactly $\alpha_{g+2}$, in which every
+independently typed grade-$g$ chart's intrinsic representative order
+occurs as an entire block.
+\end{corollary}
+\begin{proof}
+Enumerate finite syntax certificates for the actual annotated typing
+rules, with explicit conversion witnesses. A successful certificate
+supplies a typed root satisfying the long-kind restriction; every
+admitted root occurs. An unsuccessful certificate contributes one
+singleton block. Keep all duplicates. For an accepted certificate use
+its canonical representative order from Theorem~\ref{thm:quotient}.
+Order the blocks by certificate code, and within each block use its
+actual computable comparison. The domain is decidable and the order
+is computable; an individual block is literally the indicated
+representative order, not just an order of comparable height.
+Each such block has type at most that of a source-provably well-founded
+primitive-recursive history order, by the fixed chart upper theorem
+(the root and its initial segment fit below the empty history). A
+finite sum of those latter orders is again primitive-recursively
+presentable and provably well founded in the same source theory;
+appending one more point supplies a strict bound below $\alpha_{g+2}$.
+Every finite prefix of blocks is therefore below $\alpha_{g+2}$.
+Taking their supremum gives the upper bound. The exact intrinsic
+root cut of Theorem~\ref{thm:cal} gives the cofinal lower bound,
+since every one of those chart orders occurs as a block.
+\end{proof}
+The sum is a computable linear order constructed from the algebraic
+codes. It is not itself another chart, and it does not identify equal
+ranks across different programs. Nor does the argument claim a
+primitive-recursive cost for computing the local comparisons.
+
+\section{Comparison with the ordinary tables}\label{sec:obstruction}
+We finish with an obstruction showing that the change to tree carriers
+is substantial. In the ordinary coherent inverse limit, let $a\ne0$
+satisfy $F_a(a)=0$. At finite width the row is the deterministic periodic
+orbit of zero described in Section~\ref{sec:ordinary}. Its least return
+period divides both the width $2^m$ and the nonnegative residue of
+$-a$ (hence also that of $a$), because both times give zero; every
+repeat of zero restarts the same orbit.
+Thus the period is a power of two. Choose a coordinate $k$ at which
+$a$ is nonzero. At any higher width, a period divisible by $2^k$ would
+force its residue at width $k$ to be zero. Consequently the entire
+coherent row $F_a$ is determined by the first $k$ bits of its argument.
+It has finite range.
+
+Our construction at the one-query identity program has a greatest
+class of rank $\omega$, and a genuine special actor $q$ whose square
+is inactive. For each natural $n$ some product of $q$ has exact rank
+$n$. Suppose there is a multiplication homomorphism into the ordinary
+inverse limit preserving and reflecting the terminal class. Restrict
+its target to its image. It is onto this image and a move out of any
+nonterminal image can be lifted by choosing a source right operand;
+so the same coverage argument as in Theorem~\ref{thm:quotient} implies
+that it preserves and reflects all move-tree ranks. The image of $q$
+is nonzero and square-zero. Its different finite-rank outputs must
+remain different, contradicting finite range. Thus this particular
+rank-$\omega$ chart has no such ordinary multiplication representation.
+
+This does not exclude a different ordinary-table operational analysis.
+In fact the precise rank quotient of this example is represented by
+ordinary multiplication on a complementary-power system with one extra
+bit distinguishing the live identity row from the terminal row.
+Forgetting the bit identifies those two states and fails terminal
+reflection. The example indicates exactly why pure ordinary
+multiplication is insufficient for this chart, while preserving the
+possibility of a different enriched ordinary construction.
+
+\section*{Acknowledgment}
+Mira posed and directed the research. OpenAI assistants contributed the
+mathematical discovery, proof development, formalization, and drafting.
+
+\begin{thebibliography}{99}
+\bibitem{DJ} R.~Dougherty and T.~Jech, \emph{Finite left-distributive
+algebras and embedding algebras}, Advances in Mathematics 130 (1997),
+201--241. \url{https://arxiv.org/abs/math/9209202}.
+\bibitem{Biane} P.~Biane, \emph{Laver tables and combinatorics},
+ S\'eminaire Lotharingien de Combinatoire 80 (2019), Article B80c,
+ 24 pp. \url{https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf}.
+\bibitem{VN} J.~Van Name, \emph{Generalizations of Laver tables},
+ arXiv:1812.02761 (2018), in particular Defs.~4.5, 4.8, Lemma~4.9,
+ and Thm.~4.19. \url{https://arxiv.org/abs/1812.02761}.
+\bibitem{AP} M.~Aschenbrenner and W.~Y.~Pong, \emph{Orderings of monomial ideals},
+ Fundamenta Mathematicae 181 (2004), 27--74.
+ \url{https://doi.org/10.4064/fm181-1-2}.
+\bibitem{girard} J.-Y.~Girard, Y.~Lafont and P.~Taylor,
+ \emph{Proofs and Types}, Cambridge University Press, 1989.
+ \url{https://people.mpi-sws.org/~dreyer/ats/papers/girard.pdf}.
+\bibitem{xiao} M.~Xiao and Y.~Sun, \emph{An Explicit Ordinal Bound for System T
+ Dialogue Trees}, arXiv:2609.20369v1 (2026).
+ \url{https://arxiv.org/abs/2609.20369}.
+\bibitem{worms} D.~Fern\'andez-Duque and J.~J.~Joosten,
+ \emph{Well-orders in the transfinite Japaridze algebra},
+ arXiv:1212.3468v4 (2014). \url{https://arxiv.org/abs/1212.3468v4}.
+\bibitem{arai} T.~Arai, \emph{An ordinal analysis of $\Pi_N$-Collection},
+ arXiv:2311.12459v4. \url{https://arxiv.org/abs/2311.12459v4}.
+\bibitem{towsner} H.~Towsner, \emph{Proofs that Modify Proofs},
+ arXiv:2403.17922v1. \url{https://arxiv.org/abs/2403.17922v1}.
+\bibitem{ordinary} Mira, \emph{Full Second-Order Arithmetic in the Ordinary
+Laver Inverse Limit} (2026), \href{https://github.com/Mira-Cult/math/blob/e62cd10a808d883dff1ac204ad57ce8e9171c1c0/notes/logic/laver-table-portfolio/biarithmetic/README.md}{paper and mathematical source guide}.
+\bibitem{operational} Mira, \emph{An operational ordinal analysis of
+finite-order arithmetic: the public core} (2026), \href{https://github.com/Mira-Cult/math/blob/e62cd10a808d883dff1ac204ad57ce8e9171c1c0/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/README.md}{public reader-calibration and source guide}.
+\bibitem{algebraformal}
+Mira, \emph{Binary-tree Laver algebras: safe lifts, intrinsic quotient, and class-order geometry} (2026),
+\href{https://github.com/Mira-Cult/math/tree/e62cd10a808d883dff1ac204ad57ce8e9171c1c0/notes/logic/arithmetic-clock-calibration/algebraic-ordinal-analysis/formalization}{Source-only Lean formalization}.
+\bibitem{nativecal} Mira, \emph{Native algebraic grade calibration and numerical history orders} (2026),
+\href{https://github.com/Mira-Cult/math/blob/e62cd10a808d883dff1ac204ad57ce8e9171c1c0/notes/logic/arithmetic-clock-calibration/algebraic-ordinal-analysis/README.md}{reader's guide and precise theorem imports}.
+\end{thebibliography}
+\end{document}

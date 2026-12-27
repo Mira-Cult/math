@@ -6,6 +6,8 @@
 
 An ordinal rank does not in general provide effective comparison maps between computation trees. Even when two trees have rank omega, identical worst lengths at each finite reply bound, and a common effective system of fundamental sequences, a child-preserving comparison may compute exactly a prescribed computably enumerable set. The paper separates pointwise rank recovery, decreasing labellings, comparison maps, exact versus cofinal realization, and verification in a weak base. Its positive theorem gives primitive-recursive transformations, in the supplied maps, between a comparison into the chronological first-failure reader of a PR well-order D and a decreasing labelling in 1+D+1 with the root at top.
 
+[PDF manuscript](paper/paper.pdf).
+
 ## Reader's guide to the Lean formalization
 
 The [source-only Lean package](formalization/) contains eleven original theorem/interface modules, the four public rank modules in the required import closure, and a small root-audit module. It checks finite-code maps, the local exact-rank/selection obstructions, and the capability interfaces. It does **not** prove arbitrary proof compiler existence or independently identify the proof-theoretic ordinal of full higher-order arithmetic.
