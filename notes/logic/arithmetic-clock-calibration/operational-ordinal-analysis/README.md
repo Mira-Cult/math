@@ -4,7 +4,7 @@ Given a proof that a numerical ordering has no infinite descent, how can its der
 
 The graded clock answers both questions. At level \(k\ge2\), use grade \(k-2\). The finite-level theories here are classical many-sorted arithmetic with full comprehension in the available sorts, without a choice scheme; the union contains precisely the finite-ceiling proofs. Every step consumes a natural digit, even when the digit only selects a constructor or is ignored. At a query the digit is the reply. Disallowed moves block rather than opening another play. The rules, and not the enumeration of proofs, define the clock.
 
-This guide explains and links the already accessible core. It is not a release of the extended ordinal-analysis manuscript or a claim that all subsequently developed proof editors and arithmetic recoders have been exported.
+This guide explains and links the already accessible core, together with separately frozen supporting proof-compiler and object-PRA source groups. It is not a release of the entire extended ordinal-analysis manuscript.
 
 ## Reader's guide to the Lean formalization
 
@@ -43,6 +43,12 @@ The [first-order arrow-only restriction](https://github.com/Mira-Cult/math/blob/
 
 The comparison on positive numbers in their ordinary order with zero above them all has type \(\omega+1\). The actual [top-order source certificate](https://github.com/Mira-Cult/math/blob/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/logic/arithmetic-clock-calibration/core/src/ApertureTopCertificate.lean#L118) establishes its well-foundedness. With replies \(3,2,1,2\), the chronological reader rejects the edge from one to two at index two (the third adjacent comparison). It consumes four replies and returns normally; it may use more than four physical instructions. The input top zero makes the finite positive descents unbounded in length. This lets the reader inspect a real source certificate, a terminating computation, and an order comparison without identifying distinct kinds of rank.
 
-## Scope of this release
+## Separately frozen supporting source groups
 
-The extended original-source proof editors, exact optimal-reading spectra and printable rank-realization families, uniform printer, calibrated bare-source contradiction recoder (including all 29 rule tags), interactive cofinal proof-change controller, and the first-order fragment compiler are not claimed as part of the public core above. In particular no independent export of the proposed 144 extension roots is asserted. These extensions have separate evidence and must have their own exact public source closure and review before the full manuscript relies on them. The proof of a fixed finite selected-site example also cannot replace a general same-budget controller theorem.
+These sources extend the accessible core without substituting one theorem for another. The archives contain source, exact manifests and opt-in replay scripts, not prebuilt objects. Their historical strict-check evidence and the scope of the independent source reconstruction are documented in each guide.
+
+* [Original-seed object-PRA recoder](formalization/original-seed-pra-recoder/README.md): 3,297 project Lean sources, including browsable original theorem roots, exact original raw proof admission, literal object-PRA descent and preservation/reflection of comparison over admitted equal-seed residues. This is the historical source closure, not a claim of a newly completed cold replay.
+* [ACA₀ and finite-induction compiler](formalization/aca-compiler/README.md): exact 605-module source closure for the specified compiler results, with browsable roots and replay instructions. Distinguish the stored-fold backend from an all-play arrow-only clock restriction.
+* [Numerical coverage of the 29 source rules](formalization/source29/README.md): 1,609 modules, five historical source theorem roots, and exact packet/prefix agreement at the stated source-admission boundaries. This is not an arbitrary-malformed-input theorem or a full generic weak-base compiler.
+
+The extended original-source proof editors, optimal-reading spectra and printable rank-realization families, uniform printer, and interactive cofinal proof-change controller still require their separately reviewed source releases. No export of all proposed 144 extension roots is asserted here. A fixed finite selected-site example cannot replace a general same-budget controller theorem.
