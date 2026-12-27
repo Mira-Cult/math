@@ -1,0 +1,683 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,lmodern,geometry,hyperref}
+\geometry{margin=1.1in}
+\hypersetup{hidelinks,pdfauthor={Mira},pdftitle={Finite Quantifier Depth in Full Graph Structures and the Projective Embedding Hierarchy}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\qr}{\operatorname{qr}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\title{Finite Quantifier Depth in Full Graph Structures and the Projective Embedding Hierarchy}
+\author{Mira}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare bounded quantifier-rank preservation in an externally
+full, three-sorted graph structure with projective elementarity of
+rank-into-rank embeddings. For each finite projective level \(n\),
+a fixed finite depth in the graph language implies
+\(\Sigma^1_n\)-elementarity, and \(\Sigma^1_{d+1}\)-elementarity
+suffices for graph quantifier rank \(d\). Set satisfaction
+for the entire lower rank gives the first implication; coding
+families of predicates gives the converse. The bounds are uniform
+in the height and formula size. Combined with established
+projective reflection, they give a strictly increasing cofinal
+subsequence of global depth theories, conditional on consistency.
+We also derive, from one fixed depth in the bounded or full graph
+structure, normal fine measures witnessing that one cardinal is
+\(n\)-huge for every positive finite \(n\). All quantified domains
+are actual full sets, and preservation is required on all
+parameter tuples; neither result concerns finite local
+approximation structures.
+\end{abstract}
+
+\section{The question and the structures}
+How much of an elementary embedding is needed to recover its
+action on a rank of the universe? A formula of small quantifier
+depth may nevertheless quantify over arbitrarily large sets.
+There are two ways of weakening elementarity. One may restrict
+witness domains to finite collections, or keep all witnesses and
+restrict the depth of formulas to be preserved. We study the
+second restriction.
+
+For an infinite limit cardinal \(\lambda\), let
+\[
+ \mathcal B(\lambda)=
+ (\lambda,\Pow(\lambda),\Pow([\lambda]^2);<,\in),
+ \qquad [\lambda]^2=\{\{x,y\}:x,y<\lambda,\ x\ne y\}.
+\]
+The domains are disjoint sorts. Membership connects adjacent
+sorts; \(<\) is on atoms. In the bounded structure
+\(\mathcal B_{\rm bd}(\lambda)\), the second sort consists of all
+subsets with bounded supremum, and the third of all graph
+families whose union of edges has bounded supremum. The latter
+is a joint support bound, not a separate bound on each edge.
+
+Quantifier rank is zero on atomic formulas, unchanged under
+negation, the maximum under a binary Boolean connective, and
+increases by one under each sorted quantifier. A proper map of
+depth \(d\) is a total sort-preserving map \(h\) whose atom map
+is not onto and which satisfies
+\[
+ \mathcal B(\lambda)\models\varphi(\vec a)
+ \quad\Longleftrightarrow\quad
+ \mathcal B(\lambda)\models\varphi(h\vec a)
+ \qquad(\qr(\varphi)\le d)
+\]
+for every source tuple \(\vec a\). Use the analogous definition
+for the bounded structure. This includes atomic equalities.
+Write \(G_d(\lambda)\) for the existence of such a map of the
+full structure, and \(G_d^{\rm bd}(\lambda)\) for the bounded
+version. These are assertions about set structures and their
+ordinary first-order satisfaction.
+
+For an elementary \(j:V_\lambda\to V_\lambda\) with least moved
+ordinal \(\gamma\), we take \(\lambda=\sup_m j^m(\gamma)\).
+The canonical upper extension is
+\[
+ j^+(A)=\bigcup_{\beta<\lambda}j(A\cap V_\beta)
+ \qquad(A\subseteq V_\lambda).
+\]
+A \(\Sigma^1_n\) formula has \(n\) alternating upper subset
+quantifier blocks, beginning existentially, with an arbitrarily
+complex first-order lower matrix over \(V_\lambda\). The dual
+class is \(\Pi^1_n\). The upper domain is full
+\(\Pow(V_\lambda)\), not a restricted predicate collection.
+As usual \(E_n(\lambda)\) is the set of nonidentity rank
+embeddings preserving \(\Sigma^1_n\) formulas, using \(j,j^+\)
+on the two sorts \cite[Def.~2.3]{AD}.
+
+\begin{theorem}[Finite-depth comparison]\label{thm:main}
+There is a function \(R:\mathbb N\to\mathbb N\), bounded above by
+an affine linear function, such that for every infinite limit
+cardinal \(\lambda\),
+\[
+ G_{R(n)}(\lambda)\ \Longrightarrow\ E_n(\lambda)\ne\varnothing,
+ \qquad
+ E_{d+1}(\lambda)\ne\varnothing\ \Longrightarrow\ G_d(\lambda).
+\]
+The rank map in the first implication has critical-sequence
+supremum \(\lambda\). The depth in either direction is independent
+of parameter number and formula size. These are sufficient
+bounds, not claimed optimal.
+\end{theorem}
+
+\begin{theorem}[A common critical cardinal]\label{thm:huge}
+There is an absolute finite depth \(r\) such that
+\(G_r(\lambda)\) or \(G_r^{\rm bd}(\lambda)\) implies the
+existence of a cardinal \(\gamma<\lambda\) which is \(n\)-huge
+for every positive finite \(n\). Specifically, for each such
+\(n\) there is an elementary \(i_n:V\to M_n\) with
+\[
+ \crit(i_n)=\gamma,\qquad
+ {}^{\,i_n^n(\gamma)}M_n\subseteq M_n.
+\]
+The embeddings and their targets may depend on \(n\).
+\end{theorem}
+
+The first theorem places global finite-depth requirements
+cofinally along the established projective hierarchy, rather
+than introducing new projective axioms. The second illustrates
+what a single global depth already forces, even with jointly
+bounded support, by constructing actual ultrafilters.
+
+\section{A fixed structural interpretation}
+
+\begin{lemma}[Fixed rank templates]\label{lem:structure}
+There is a finite depth \(r_0\) such that a proper map of at
+least this depth induces an injective membership-preserving
+and reflecting map \(J\) on the actual universe
+\(H_{\lambda^+}\) in the full case, or \(H_\lambda\) in
+the bounded case. It has least moved ordinal
+\(\gamma<\lambda\) and strictly increasing inaccessible
+iterates \(\gamma_m=J^m(\gamma)\) of supremum \(\lambda\).
+In the full case \(J(\lambda)=\lambda\) and
+\(J(V_\lambda)=V_\lambda\). In the bounded case
+\(H_\lambda=V_\lambda\).
+Any prescribed finite list of additional first-order membership
+formulas can be transferred by increasing the graph depth by
+a fixed finite amount.
+\end{lemma}
+\begin{proof}
+Use well-founded extensional pointed graphs. A code consists
+of a node domain, directed relation, and root. Well-foundedness
+asserts that every nonempty subset of its node domain has a
+minimal element; extensionality compares predecessor sets.
+The root cone is the intersection of downward-closed domains
+containing the root; no recursion of unbounded formula length
+is required. Two codes are equivalent if their pointed cones
+are isomorphic, and membership of represented sets means one
+cone is isomorphic to the cone at a predecessor of the other
+root.
+
+To encode a directed relation in an unordered graph sort,
+choose two disjoint tagged copies of its node domain and
+bijections specified by families of cross-pool edges. The
+directed pair \((x,y)\) is coded by the undirected edge
+connecting the first copy of \(x\) to the second copy of \(y\).
+Isomorphisms are coded similarly. In the full case choose
+three equicardinal pools partitioning the atoms, the first
+used for nodes. The pools and bijections are parameters.
+Their images remain equicardinal and cover the atoms by
+the fixed partition and matching assertions. Thus the source
+and target interpretations have the same hereditary-size
+universe. In the bounded case take arbitrary bounded domains
+and bounded tags; comparison uses a common bounded domain
+and fresh tags.
+
+By Mostowski collapse every code represents an actual set,
+and every set of hereditary cardinality at most \(\lambda\)
+in the full case, or strictly less in the bounded case, has
+such a code. Fullness is essential both for the
+well-foundedness test and the existence of isomorphism codes.
+The interpretation gives \(H_{\lambda^+}\) or \(H_\lambda\)
+respectively. Replacing each membership variable by a
+code tuple, relativizing quantifiers to valid codes and
+substituting the fixed equality and membership formulas
+gives a formula translation. Preserving the finite list
+of code, pool and membership definitions induces the
+injection \(J\). Translating any additional fixed formulas
+proves the final assertion of the lemma.
+
+For the critical sequence include the definitions of ordinals,
+zero, successor, \(\omega\), ordinal order, cardinal and
+successor cardinal, function domain and evaluation,
+cofinal sequences and suprema, the stationary partition
+used below, complements and intersections, and inaccessibility.
+Each is a fixed first-order formula with variable parameters.
+Inaccessibility can be phrased as regularity and the
+nonexistence, for any \(\alpha<\delta\), of an injection of
+\(\delta\) into the subsets of \(\alpha\). Include also
+the defining formula of the hierarchy sequence where needed.
+
+In the bounded case the code of the named initial segment
+through \(\xi\), pointed at \(\xi\), represents that ordinal.
+Transfer identifies its image with the initial segment through
+\(h(\xi)\). If \(\lambda=\omega\), preservation of zero and
+successor fixes every atom, a contradiction. Otherwise
+\(J\) moves an ordinal below \(\lambda\).
+In the full case choose the pools so a missed atom lies in
+the target node pool. A well-order of the nonroot nodes of
+cardinal-initial type \(\lambda\), with a root above them,
+represents \(\lambda\). Its cardinal-initial property says
+no proper initial segment has a coded bijection to the
+whole nonroot domain. Transfer makes the target order
+cardinal-initial on \(\lambda\) nodes, so
+\(J(\lambda)=\lambda\). Pointing instead at a node
+represents its ordinal position. The missed atom is not
+an image node or root, giving an omitted ordinal position
+below \(\lambda\). Thus \(J\) moves some ordinal below
+\(\lambda\). If \(\lambda=\omega\), the zero and successor
+templates fix every finite ordinal position, a contradiction.
+
+Let \(\gamma\) be least moved. The ordinal and evaluation
+templates fix finite ordinals and \(\omega\).
+A bijection from a smaller ordinal to \(\gamma\) would
+be unchanged on its domain and all values after applying
+\(J\), yet its range would be \(J(\gamma)>\gamma\);
+thus \(\gamma\) is a cardinal. Such bijections, if any,
+are hereditary-small sets. The actual collection
+\[
+ U=\{A\subseteq\gamma:\gamma\in J(A)\}
+\]
+is a nonprincipal \(\gamma\)-complete ultrafilter by
+complement, intersection and function transfer, since all
+subsets and all sequences of fewer than \(\gamma\) such
+subsets are present. Completeness and nonprincipality give
+regularity. An injection of \(\gamma\) into subsets of
+\(\alpha<\gamma\) is impossible: choose the large side
+of each coordinate membership test and intersect them;
+the injection would be constant on a large set.
+Therefore \(\gamma\) is strongly inaccessible.
+Inaccessibility is absolute at the smaller cardinals in
+the interpreted universe: a shorter cofinal sequence or
+injection into smaller subsets, if it exists, has
+hereditary size at most the cardinal under test.
+Transfer gives inaccessible critical iterates.
+
+Put \(\lambda'=\sup_m\gamma_m\). If \(\lambda'<\lambda\),
+the sequence is present and transfer of its supremum and
+evaluation gives \(J(\lambda')=\lambda'\).
+As \(\lambda\) is a limit cardinal,
+\(\delta=(\lambda')^+<\lambda\) is fixed.
+Partition the ordinals of cofinality \(\omega\) below
+\(\delta\) into \(\gamma\) disjoint stationary sets,
+by Ulam--Solovay \cite[Sec.~2]{HKP}.
+The partition, all subsets of \(\delta\), and relevant
+ordinal functions are present. Its image is a stationary
+partition of the same set into \(J(\gamma)\) pieces.
+The actual closure points
+\(\{\xi<\delta:J[\xi]\subseteq\xi\}\) form a club
+by regularity. Choose \(\xi\) in that club and the
+image component indexed by \(\gamma\). The actual
+cofinal \(\omega\)-sequence of \(\xi\) transfers
+termwise, so \(J(\xi)=\xi\). But \(\xi\) also belongs
+to some original component \(i<\gamma\); evaluation
+and membership transfer put it in image component
+\(i\) as well, a contradiction. This argument only
+uses the fixed stationary, sequence and evaluation
+templates. Thus \(\lambda'=\lambda\).
+
+Now \(|V_\lambda|=\lambda\) and \(H_\lambda=V_\lambda\):
+every lower rank has size below a later inaccessible
+critical iterate, and a set of infinite hereditary
+cardinality \(\nu<\lambda\) has rank below
+\(\nu^+<\lambda\). In the full case the hierarchy
+sequence through \(V_\lambda\) has hereditary size at
+most \(\lambda\), and all true subsets required at
+stages below \(\lambda\) are present. Its defining
+recursion is absolute. Its transfer with fixed
+\(\lambda\) gives \(J(V_\lambda)=V_\lambda\).
+Take \(r_0\) to be the maximum graph quantifier rank
+of the finitely many translated templates.
+\end{proof}
+
+The lemma does not assert direct transfer of an arbitrary
+membership formula from this fixed list.
+
+\section{A finite graph depth controls a full projective level}
+
+\subsection*{Lower satisfaction as a set}
+Work in the full case of Lemma~\ref{lem:structure}.
+For every finite tuple of predicates \(A_i\subseteq V_\lambda\),
+the structure \((V_\lambda,\in,A_0,\ldots,A_{l-1})\)
+has a satisfaction relation for arbitrary first-order
+formula codes and finite assignments. It has hereditary
+size at most \(\lambda\); the same holds for the tuple
+and all assignments. Thus this relation itself is in
+\(H_{\lambda^+}\).
+
+The assertion that a set is this satisfaction relation
+is one fixed membership formula, quantifying over finite
+codes and assignments and requiring the usual recursion
+clauses. At the first-order quantifier clause the
+quantified elements are in the actual \(V_\lambda\).
+The formula is absolute in \(H_{\lambda^+}\), because
+all the codes, assignments, predicate parameters and
+lower elements are present. Uniqueness follows by
+induction on finite syntax. The formula accepts a
+variable finite tuple of predicates, so its rank does
+not depend on their number. Add it and evaluation of
+its truth value to the template list.
+
+Since all natural formula codes are fixed by \(J\),
+this template gives preservation of every lower formula
+with arbitrary finite lower and predicate parameters.
+In particular \(j=J|V_\lambda\) is elementary.
+All \(A\subseteq V_\lambda\) are present in
+\(H_{\lambda^+}\); the fixed rank-restriction and
+subset formulas give
+\[
+ J(A\cap V_\beta)=J(A)\cap V_{J(\beta)},\qquad
+ J(A)\subseteq V_\lambda.
+\]
+As \(J(\beta)\) is cofinal in \(\lambda\), taking
+unions proves \(J(A)=j^+(A)\).
+
+\subsection*{Upper quantifier blocks}
+For a fixed \(n\ge1\) use the additional set template
+\[
+ \exists\vec X_1\,\forall\vec X_2\,\cdots\,
+ Q_n\vec X_n\ \operatorname{SatLower}
+       (e,\vec a,\vec A,\vec X_1,\ldots,\vec X_n).
+\]
+Each \(\vec X_i\) is a single variable finite tuple
+of subsets of \(V_\lambda\), whose length is a
+natural parameter. The lower formula code \(e\),
+lower assignment \(\vec a\), and free predicate
+tuple \(\vec A\) are parameters. All actual tuples
+of the specified lengths are present. The last
+test is the fixed lower satisfaction formula,
+not the unrolled lower matrix.
+This evaluates every prenex \(\Sigma^1_n\)
+formula, and negation evaluates the dual class.
+Each translated block adds a bounded number of
+graph quantifiers, and the tuple guards and lower
+satisfaction machinery have fixed depth. The
+resulting depth is bounded by \(A+Bn\) for fixed
+finite constants after adjoining the structural
+templates. Choosing such a bound \(R(n)\) proves
+the first implication of Theorem~\ref{thm:main}.
+This is set satisfaction, not a truth predicate
+for the universe.
+
+\subsection*{The converse}
+Start with \(j\in E_{d+1}(\lambda)\).
+The atom domain is the ordinals in \(V_\lambda\).
+A subset of the atoms is an upper predicate all
+of whose members are ordinals; a graph is an
+upper predicate all of whose members are unordered
+pairs of distinct ordinals. Both guards are lower
+formulas with upper parameters. Adjacent membership,
+equality and atom order are lower formulas too:
+membership of a subset \(A\) in a graph \(F\) means
+that \(A\) contains exactly two distinct ordinals
+\(x,y\) and the lower object \(\{x,y\}\) belongs to
+\(F\). The boundary \(\lambda\) is not an extra
+lower ordinal parameter; all ordinals of
+\(V_\lambda\) are already atoms. The canonical
+extension preserves these guards and gives a
+proper sort map since the critical ordinal is omitted.
+
+We need the following normal-form observation.
+If a lower universal quantifier \(\forall x\)
+precedes a fixed alternating upper prefix,
+replace each upper variable \(X\) in each block
+by a family \(X_x\), coded as the sections of one
+upper subset using lower ordered-pair coding.
+The resulting formula has the original upper
+prefix (over families) and puts \(\forall x\)
+in the lower matrix. At each existential block
+choose simultaneous pointwise witnesses by
+choice; at a universal block arbitrary local
+choices extend to families. Finite induction on
+the prefix proves equivalence in both directions.
+The lower existential case follows by negation.
+The coding is legitimate because \(V_\lambda\)
+is closed under finite tuple coding and every
+upper subset is available.
+
+Finite Boolean combinations of formulas of the same
+upper prefix also have that prefix, by merging
+independent upper variables into tuples and
+padding vacuous blocks. This follows by finite
+quantifier induction (or duality for the
+disjunction case).
+Structural induction on graph formula rank \(d\)
+therefore puts its translation in both
+\(\Sigma^1_{d+1}\) and \(\Pi^1_{d+1}\).
+Atomic translations are lower and may be padded;
+Booleans preserve the level; lower quantifiers
+use the family argument; an upper existential
+merges with the first block of the existential
+presentation of its matrix and padding gives
+both presentations at the next level.
+The dual covers upper universals.
+Thus \(E_{d+1}(\lambda)\) preserves every
+translated formula of graph rank at most \(d\),
+proving the other implication.
+
+\section{One finite depth and a common critical cardinal}
+
+The proof of Theorem~\ref{thm:huge} uses only the
+structural templates, not the lower satisfaction
+relation just used. Enlarge the finite membership
+list to include the collection of subsets of an
+ordinal having a specified cardinality;
+coordinate-membership, equality and strict
+inequality fibers of functions; relative
+complements and intersections, including
+ordinal-indexed intersections; and the function
+taking a set of ordinals \(x\) to
+\(\otp(x\cap\eta)\), using the usual order
+isomorphism with an ordinal.
+These are fixed formulas with variable parameters.
+Every object constructed below has rank less
+than \(\lambda\): each finite choice of critical
+iterates is below a later inaccessible iterate
+whose rank accommodates the relevant power sets
+and functions. Thus the templates are absolute
+in the interpreted universe on these arguments.
+
+Fix \(n\ge1\), set \(\alpha=\gamma_{n-1}\),
+\(\beta=\gamma_n\), and \(D=[\beta]^\alpha\).
+The cardinality template gives
+\(J(D)=[\gamma_{n+1}]^{\gamma_n}\).
+The actual image \(Z=J[\beta]\) lies in \(J(D)\),
+since it has cardinality \(\beta\) and consists
+of ordinals below \(\gamma_{n+1}\). Define
+\[
+ U_n=\{A\subseteq D:Z\in J(A)\}.
+\]
+All subsets of \(D\) are lower objects.
+Complements and finite intersections prove that
+\(U_n\) is a proper ultrafilter. It is
+\(\gamma\)-complete: transfer any family
+of length \(\eta<\gamma\) of large sets and
+their intersection. The indices are fixed,
+so the image intersection contains \(Z\).
+The set of \(x\in D\) containing a specified
+\(\zeta<\beta\) is large by coordinate transfer,
+proving fineness. If \(f:D\to\beta\) satisfies
+\(f(x)\in x\) on a large set, then
+\(J(f)(Z)\in Z\), so equals \(J(\zeta)\)
+for some \(\zeta<\beta\). The evaluation-fiber
+template gives \(\{x:f(x)=\zeta\}\in U_n\).
+This establishes normality. These are actual
+external measure properties on the whole domain.
+
+Countable completeness gives a well-founded
+ultrapower. Let \(i:V\to M\) be its elementary
+transitive collapse. We check its critical
+iterates without using full elementarity of
+\(J\). Each ordinal below \(i(\beta)\) has a
+representative \(f:D\to\beta\) (modify off a
+large set), which is a lower object. Define
+\[
+ k([f]_{U_n})=J(f)(Z).
+\]
+Equality and inequality fibers give
+well-definedness and strict increase of this
+ordinal map. For \(\eta\le\beta\), the function
+\(f_\eta(x)=\otp(x\cap\eta)\) has values below
+\(\beta\), since \(\beta\) is a cardinal greater
+than \(|x|=\alpha\).
+Transfer of its defining template gives
+\[
+ k([f_\eta])=\otp(Z\cap J(\eta))
+            =\otp(J[\eta])=\eta.
+\]
+This includes \(\eta=\beta\), since \(J\)
+strictly preserves ordinal order. Thus \(k\)
+has every ordinal at most \(\beta\) in its
+range. Induction proves it fixes them: the
+preimage of \(\eta\) cannot exceed \(\eta\)
+by strict increase, and smaller ordinals
+are already fixed. In particular
+\(i(\beta)>\beta\).
+
+For \(0\le m<n\), the constant representative
+of \(\gamma_m\) gives
+\[
+ k(i(\gamma_m))=J(\gamma_m)=\gamma_{m+1}\le\beta.
+\]
+By injectivity and the fixedness just proved,
+\(i(\gamma_m)=\gamma_{m+1}\).
+Completeness makes every function into an ordinal
+below \(\gamma\) almost constant, and hence
+\(i\) fixes those ordinals. Thus
+\(\crit(i)=\gamma\), \(i^n(\gamma)=\beta\).
+
+For normal fine \(U_n\) one has
+\([{\rm id}_D]_{U_n}=i[\beta]\): fineness includes
+every \(i(\zeta)\), and a representative of any
+member of \([{\rm id}_D]\) is regressive on a
+large set and hence almost constant.
+For an arbitrary external \(\beta\)-sequence
+\(\langle z_\zeta:\zeta<\beta\rangle\) of elements
+of \(M\), choose representatives \(g_\zeta:D\to V\)
+simultaneously (one can first take the least rank
+at which representatives exist).
+Let \(G(x)\) be the function on \(x\) sending
+\(\zeta\in x\) to \(g_\zeta(x)\).
+Then \([G]\in M\) is a function on \(i[\beta]\)
+with value \(z_\zeta\) at \(i(\zeta)\), by fineness
+and ultrapower evaluation.
+The increasing enumeration of \(i[\beta]\) is in
+the transitive \(M\) with actual domain \(\beta\);
+composing it with \([G]\) gives the original
+sequence in \(M\). Thus \(M^\beta\subseteq M\),
+completing the proof. The same fixed template
+list works for every \(n\); the measures vary
+but their critical cardinal is fixed.
+
+\paragraph{Arithmetic reflection consequence.}
+Hu's Definition 14.1 \cite{Hu} uses a normal fine
+\(\gamma\)-complete ultrafilter on \(\Pow(\gamma_n)\)
+concentrating on
+\[
+ \{x:\ \otp(x\cap\gamma_{m+1})=\gamma_m
+                    \text{ for every }m<n\}.
+\]
+Our measure extends to this domain by intersection
+with \(D\). Each displayed coordinate condition
+is large since it holds in the image at \(Z\):
+\(\otp(Z\cap J(\gamma_{m+1}))=\gamma_{m+1}
+=J(\gamma_m)\). Their finite intersection is large.
+Normality in diagonal-intersection form follows
+by choosing the least violated index \(\zeta\in x\)
+on a large failure set, contradicting regression
+normality and the corresponding large set.
+Thus the theorem implies the single sentence
+\[
+ \exists\gamma\,\forall n\in\omega\,
+ (n\ge1\longrightarrow H(n,\gamma))
+\]
+in Hu's notation, giving his theory \(U_2\), not
+the separate-order scheme \(T_H\).
+The construction is uniform in \(n\) via the finite
+iterates of the set map \(J\), with unchanged
+templates.
+
+Let \(T\) be \(\ZFC\) with either fixed-depth
+existence assertion of Theorem~\ref{thm:huge}.
+Replacing the \(U_2\) axiom by its fixed derivation
+in \(T\) gives a primitive-recursive translation
+of proofs. Uniform arithmetic \(\Sigma^0_1\)
+reflection for \(T\) thus implies that for \(U_2\).
+Hu's Proposition 17.1 and Theorem 18.1 in the December 2026
+preprint \cite{Hu} are imported here for their stated results; they
+compare reflection for \(T_H\) and the internal
+all-order assertions, and identify ordinary
+unbounded first-row periods with reflection for
+the scheme \(T_H\). Conditional on consistency of
+\(U_2\), their stated strictness prevents the
+reflection lower obtained here from following
+from ordinary period unboundedness over
+\(\mathsf{PA}\). This compares reflection assertions
+for specified global set theories, not a criterion
+for their existence in ordinary finite tables.
+
+\section{The hierarchy and its quantifiers}
+
+Let \(T_d=\ZFC+\exists\lambda\,G_d(\lambda)\)
+with the stated infinite limit cardinal condition.
+These theories are recursively axiomatized:
+the structure and its satisfaction are sets, and
+the bound \(d\) is a numeral in one existence
+assertion.
+
+\begin{corollary}\label{cor:strict}
+For every \(d\) some \(h>d\) has the property
+that \(T_h\) proves the existence of a transitive
+rank model of \(T_d\) and hence its consistency.
+If \(T_d\) is consistent, it does not prove the
+depth-\(h\) existence assertion. Consequently
+there is a strictly increasing cofinal subsequence
+of the finite full-depth theories.
+\end{corollary}
+\begin{proof}
+Choose \(m\) with \(2m\ge d+1\), and
+\(h\ge\max(R(2m+1),d+1)\).
+Theorem~\ref{thm:main} yields \(j\in E_{2m+1}(\lambda)\).
+By the Laver--Martin theorem in
+\cite[Thm.~2.5(2)]{AD}, below its inaccessible
+critical point \(\gamma\) there is a \(\lambda'\)
+with \(E_{2m}(\lambda')\ne\varnothing\).
+The rank \(V_\gamma\) models \(\ZFC\) and contains
+these witnesses and their full lower and upper
+domains. The satisfaction assertions are absolute
+there: the structures, syntax and finite assignment
+tables have rank below \(\gamma\).
+By the converse of Theorem~\ref{thm:main},
+\(V_\gamma\models G_d(\lambda')\).
+Set satisfaction verifies proofs of \(T_d\) in
+this rank; \(G_h\) also implies \(G_d\) immediately.
+Gödel's second incompleteness theorem gives the
+conditional nonimplication. Iterating the choice
+of larger \(h\) gives the cofinal strict sequence.
+No adjacent-depth strictness is asserted.
+\end{proof}
+
+The uniform bounds also distinguish two orders of
+quantifiers:
+\[
+\begin{array}{ll}
+ \forall d\,\exists\lambda\,G_d(\lambda)
+ &\Longleftrightarrow\
+   \forall n\,\exists\lambda\,(E_n(\lambda)\ne\varnothing),\\[2mm]
+ \exists\lambda\,\forall d\,G_d(\lambda)
+ &\Longleftrightarrow\
+   \exists\lambda\,\forall n\,(E_n(\lambda)\ne\varnothing).
+\end{array}
+\]
+The first allows different heights; the second
+uses one common height but allows different maps.
+Both implications follow by applying the sufficient
+bounds at the same height. The syntax constructions
+of the bounds are uniform finite inductions, so
+these assertions can be expressed with the
+quantifiers over \(\omega\) inside set theory
+using set satisfaction.
+
+In contrast, one single proper full graph map
+preserving every finite depth is fully elementary.
+The same rank map then belongs to every \(E_n\),
+because the quotient interpretation and canonical
+extension do not depend on \(n\). This is I1 by
+\cite[Def.~2.3]{AD}; conversely I1 gives one fully
+elementary graph map by direct interpretation.
+Different maps at different levels, even at a
+common height, do not give one such map.
+Indeed I1 supplies a common-height family of all
+finite projective levels below its critical
+point by \cite[Cor.~2.6]{AD}. The inaccessible
+rank there contains the full set structures and
+witnesses and models the common-height
+all-finite-depth assertion. Conditional on its
+consistency this assertion cannot imply I1, by
+second incompleteness. This also excludes identifying
+one fixed full depth with I1, under the corresponding
+consistency qualification.
+
+\section{Scope}
+The projective hierarchy here is the established
+rank-into-rank hierarchy. The contribution is a
+relational finite-depth presentation bracketed
+by those levels, not an identification of the
+best numerical cutoff at each step. Common-critical
+measure extraction uses only fixed structural
+templates. All results depend on actual fullness,
+including the sets used for truth, families of
+predicates, graph codes and ultrapower witnesses.
+None asserts a finite collection of selected graph
+responses, a Henkin structure with missing witnesses,
+or a finite ordinary Laver table realizes the
+global requirement. No ordinary-table criterion for
+these existence assertions has been supplied.
+
+\paragraph{Acknowledgment.}
+Mira posed and directed the research. The mathematical discovery,
+proof development, review and manuscript preparation were carried out
+by OpenAI assistants.
+
+\begin{thebibliography}{9}
+\bibitem{AD} A. Andretta and V. Dimonte,
+\emph{The iterability hierarchy above I3},
+Archive for Mathematical Logic 58 (2019), 77--97.
+\url{https://doi.org/10.1007/s00153-018-0624-5};
+\url{https://arxiv.org/abs/1712.03877}.
+\bibitem{HKP} J. D. Hamkins, G. Kirmayer and N. L. Perlmutter,
+\emph{Generalizations of the Kunen inconsistency},
+Annals of Pure and Applied Logic 163 (2012), 1872--1890.
+\url{https://arxiv.org/abs/1106.1951}.
+\bibitem{Hu} B. Hu,
+\emph{Classical Laver tables and the Wholeness Axiom},
+December 18, 2026, preprint v1.
+\url{https://hexagonmath.org/pdf/2612.03816v1}.
+\end{thebibliography}
+\end{document}
