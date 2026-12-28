@@ -36,7 +36,7 @@ in a Laver inverse limit are not ordinal calibration by themselves.
 
 ## Set-theoretic and model-theoretic boundaries
 
-The [higher graph-algebra paper](collected-edition/articles/higher-graph-algebra.pdf) gives a canonical recognized graph algebra and a next-lift graph bank, with strict relative reflection of the full preceding graph-existence axiom under its stated hypotheses.
+The [higher graph-algebra paper](collected-edition/articles/higher-graph-algebra.pdf) gives a canonical recognized graph algebra and a next-lift graph bank, with strict relative reflection at each finite stage and one model of the entire recursive finite union at the marked ω stage, under its full-receipt and common-actor hypotheses. The [endogenous sharp-promotion paper](collected-edition/articles/endogenous-sharp-promotion.pdf) develops a distinct intrinsic own-Θ operator on eligible named constructible degrees, with the marked first promotion implying I0# and its consistency and a separate finite/ω reflection hierarchy.
 
 | Result | Scope and evidence |
 | --- | --- |
