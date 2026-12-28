@@ -1,0 +1,1232 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Mira},pdftitle={Fine Measures Beyond a Low-Named Constructible Universe}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\GF}{\mathsf{GF}}
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\smallp}[2]{\mathcal{P}_{#1}(#2)}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Coll}{\operatorname{Coll}}
+\title{Fine Measures Beyond a Low-Named\\Constructible Universe}
+\author{Mira}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a universe constructed from a full power set and one predicate on
+that power set carry a measure which simultaneously sees all its points?
+Let $\lambda$ be an infinite cardinal with $|V_\lambda|=\lambda$,
+let $A=\Pow(V_\lambda)$, and assume $\lambda^+$ is regular.
+In a model of dependent choice of the form $L(A,P)$, $P\subseteq A$,
+there is no $\lambda^+$-complete fine ultrafilter on the well-orderable
+subsets of $A$ of size less than $\lambda^+$ satisfying multivalued
+normality. More strongly, no set forcing over this model can supply even
+a measure on its old tests whose bounded ordinal comparisons are
+well-founded. The obstruction comes from a product of smaller
+constructible universes: normality permits witness selection, the
+product recovers the original universe, and reflection into a smaller
+successor cardinal contradicts minimality.
+
+The measure is nevertheless possible in an inner model with access to
+higher set parameters. At regular uncountable $\lambda$, a measurable
+cardinal above $\lambda$ suffices for such a construction. Moreover,
+once a fine measure exists, forcing with fewer than $\lambda^+$ linked
+cells preserves its strong normality; under a bound on the number
+of cells this extends the measure to the new power-set carrier.
+These results distinguish the existence of a fine measure from the
+possibility of generating it over a single low-named model. At singular
+rank-into-rank heights we leave existence for the full carrier open.
+\end{abstract}
+
+\section{What must the measure be able to see?}
+
+In choiceless set theory a successor cardinal can have properties that
+are impossible for it under choice. For instance, there are models
+in which $\omega_1$ carries a normal fine measure on the countable
+subsets of the reals. Takeuti's construction, described in
+\cite[Introduction]{IT}, starts with a supercompact cardinal and
+collapses the cardinals below it to become countable. It retains the
+reals of the collapse together with access to ground information.
+The resulting inner model need not be the universe constructible
+from its reals alone. This difference in the way a model is generated
+is our subject.
+
+The analogous question at a higher rank arises in the study of
+$I_0$: the existence of a nontrivial elementary self-embedding of
+$L(V_{\lambda+1})$ with critical point below $\lambda$. Shi and Trang
+\cite[Theorem 3.3 and Claim 3.1]{ST} investigate stationary reflection
+at $\lambda^+$ from a fine-measure hypothesis in this inner model.
+Their proof replaces an ordinary ultrapower, for which witness
+selection can fail without choice, by a product of local
+ordinal-definable universes. We use the same insight in a different
+direction. By choosing the local universes to reproduce the named
+constructible parameters, the collapse can be forced to recover
+the original universe itself. The possibility of constructing
+a fine measure is then constrained by the successor cardinals of
+smaller local universes.
+
+We fix the conventions for that assertion. Work in a transitive
+all-ordinal model $N$ of $\ZF+\DC$. Assume that, as computed in $N$,
+\[
+ D=V_\lambda,\qquad |D|=\lambda,\qquad A=\Pow(D),\qquad
+ \theta=\lambda^+\text{ is regular},
+\]
+where $\lambda$ is an infinite cardinal. The notation $L(A,P)$
+means the relative constructible universe containing the literal
+set parameters $A,P$ and their transitive closures, not a universe
+constructed using an unspecified higher class predicate.
+We call $N=L(A,P)$ with $P\subseteq A$ a \emph{low-named} universe.
+The qualification concerns the rank of the information used to
+generate the universe; the universe itself has all ordinals.
+
+For any set $X$, write
+\[
+ \smallp{\theta}{X}
+   =\{s\subseteq X:s\text{ is well-orderable and }|s|<\theta\}.
+\]
+This is an internal definition: the collection can differ between
+two transitive models. A proper ultrafilter $\mu$ on
+$Y=\smallp{\theta}{X}$ is $\theta$-complete when it is closed under
+intersections indexed by ordinals less than $\theta$. It is fine
+if $\{s\in Y:x\in s\}\in\mu$ for each $x\in X$.
+The additional normality we require is the following condition:
+for every set function $F$ on $Y$,
+\begin{equation}
+ \{s:\varnothing\ne F(s)\subseteq s\}\in\mu
+ \quad\Longrightarrow\quad
+ \exists x\in X\ \{s:x\in F(s)\}\in\mu .
+ \label{eq:strong}
+\end{equation}
+We call this \emph{multivalued normality}. This is the normality
+convention of Shi and Trang \cite[footnote to Theorem 3.3]{ST}
+and Ikegami and Trang \cite[Section 2]{IT}. On an ordinal carrier
+one can select the least member of a nonempty value of $F$ and use
+single-valued normality. On an arbitrary carrier such a selection
+need not exist as a set function, which is precisely why
+\eqref{eq:strong} matters here.
+
+\begin{theorem}[Low-named obstruction]\label{thm:main}
+A low-named universe $N$ satisfying the displayed assumptions
+admits no $\theta$-complete fine multivalued-normal ultrafilter on
+$\smallp{\theta}{A}$. In fact no set forcing over $N$ can add an
+ultrafilter on the old Boolean algebra
+$\Pow^N(\smallp{\theta}{A}^N)$ passing all old completeness,
+fineness and multivalued normality tests and giving a well-founded
+ordinal comparison on every old bounded set of ordinal functions.
+\end{theorem}
+
+The distinction between old tests and new ones makes the second
+assertion substantial. A generic ultrafilter need not be complete
+for a sequence of tests that is not in the ground model.
+The well-foundedness requirement permits the product of
+local constructible universes to be collapsed despite this loss
+of completeness. We specify it in Section~\ref{sec:old}.
+
+The theorem does not rule out a universe containing the same $D$
+and $A$ but generated with genuinely higher information.
+In Section~\ref{sec:positive} we construct such a model at regular
+uncountable $\lambda$, with $\theta$ obtained by collapsing a
+measurable cardinal. Section~\ref{sec:pres} proves a preservation
+result when the full point carrier itself changes.
+Section~\ref{sec:singular} separates that result from the more
+restricted positive result for ordinal carriers at singular heights.
+
+\section{The product of local universes}\label{sec:product}
+
+\subsection{Recovering local witnesses}
+
+Fix a code $d_0\in A$ for a bijection $\lambda\to D$. Its graph
+can be coded as a subset of $D$ using finite tuple tags: $\lambda$
+is an infinite initial ordinal, so finitely many ordered pairs of
+elements of $V_\lambda$ stay below this limit rank. The same device
+codes a family of at most $\lambda$ subsets of $D$ by a single
+member of $A$ using the fixed enumeration of $D$.
+
+For the moment suppose the internal measure $\mu$ exists.
+Fineness and completeness applied to the $\lambda$ members
+of $D$ and to $d_0$ give a positive set
+\[
+ Y_0=\{s\in\smallp{\theta}{A}^N:D\subseteq s,\ d_0\in s\}.
+\]
+Restrict $\mu$ to $Y_0$. For each $s\in Y_0$ put
+\[
+ P_s=P\cap s,\qquad K_s=L(s,P_s).
+\]
+Each $s$ is transitive: its members are subsets of $D$ and
+$D\subseteq s$. The relative constructible universe $K_s$ is
+a transitive all-ordinal inner class of $\ZF$ containing its set
+parameters. It has $V_\lambda^{K_s}=D$ by transitivity and
+inclusion, and contains $d_0$, so it computes $|D|=\lambda$.
+We have not assumed that $s$ is its full internal power set of $D$;
+that will follow for some $s$ by reflection.
+
+The usual ultrapower proof of the existential case of \L o\'s's
+theorem tries to choose one witness for each $s$. Without choice,
+even the existence of a witness at each point need not give an
+admissible witness function. Our local constructible universes,
+however, have finite names for their elements. A measure selecting
+a point on a positive set will suffice to fix each of the finitely
+many parameters of such a name.
+
+\begin{lemma}[Finite names]\label{lem:names}
+Every element of $K_s$ is uniquely definable in $N$ from
+$s,P_s$, finitely many members of $s$, and finitely many
+ordinals. The existence of a suitable finite name can be expressed
+by a single set-theoretic predicate, uniformly in $s$.
+\end{lemma}
+\begin{proof}
+The relative constructible recursion starts with the two named
+sets and their transitive closures, containing only the roots
+and individual $s$ points. At a successor stage an element is
+specified by an ordinary formula over the preceding set stage,
+an ordinal indexing the stage, and finitely many parameters
+from it. Substituting their names gives a finite name for the
+element. Limit stages add no new case.
+
+For uniformity use the rank-stage description of ordinal
+definability: a name consists of a rank $\alpha$, a formula code,
+an ordinal tuple and the finite tuple of point parameters, and
+specifies the unique object satisfying the formula over the set
+$V_\alpha$. Set satisfaction tests this code. Conversely,
+reflection for each fixed formula turns a unique definition in
+$N$ into such a set-stage name. No variable truth predicate for
+the universe is needed.
+\end{proof}
+
+Consider the class product with representatives the functions
+$f$ in $N$ on $Y_0$ such that $f(s)\in K_s$ on a positive set.
+Values can be changed to $\varnothing$ elsewhere. As usual,
+$f,g$ are equivalent when $\{s:f(s)=g(s)\}$ is positive,
+and membership between their classes means
+$\{s:f(s)\in g(s)\}$ is positive. Write $[f]$ for the class,
+represented by Scott's trick when necessary.
+
+\begin{lemma}[Local \L o\'s theorem]\label{lem:los}
+For every fixed first-order formula $\varphi$,
+\[
+ \prod_{s\in Y_0}K_s/\mu\models\varphi([f_1],\ldots,[f_n])
+ \quad\Longleftrightarrow\quad
+ \{s:K_s\models\varphi(f_1(s),\ldots,f_n(s))\}\in\mu .
+\]
+\end{lemma}
+\begin{proof}
+All truth tests on the right are sets in $N$: for each fixed
+formula relativize to the uniform definition of $L(s,P_s)$.
+The Boolean cases follow from the ultrafilter laws.
+
+Suppose the local formula $\exists z\,\psi(z,f_1(s),\ldots)$
+holds on a positive set. By Lemma~\ref{lem:names} each witness
+has a finite point tuple and an ordinal name. Classify $s$
+by the least number $m$ of point parameters needed. This
+countable partition has a positive cell by completeness.
+Fix its number $m$. If $m>0$, let $F(s)$ consist of those $a\in s$
+that can be the first point coordinate of a valid name for a
+local witness. This definable subset is nonempty on the cell.
+Condition \eqref{eq:strong} fixes one $a$ on a positive
+subcell. Repeat with the next coordinate subject to those already
+fixed. After $m$ steps there is a fixed tuple on a positive set.
+If $m=0$, no point selection is needed.
+
+It remains to choose the ordinal and formula coordinates
+uniformly for each $s$ with this tuple. First minimize a bound
+on the rank and ordinal coordinates, then order the finite
+lists of ordinals by length and lexicographic order within
+that bound, and finally minimize the formula index. A valid
+code names one object by set satisfaction. This is definable
+selection from a well-order of names, not choice of arbitrary
+objects. Replacement supplies a witness function in $N$,
+default $\varnothing$ elsewhere. Induction on formulas proves
+the lemma.
+\end{proof}
+
+The same proof works when the ultrafilter belongs to an
+outer universe but passes every old test: the sets of possible
+point coordinates, the arity partition, and each local
+formula test are old, the selected coordinates are old
+points, and the witness function produced from those coordinates
+by Replacement is old. Extend each possible-coordinate assignment
+by $\varnothing$ off its old positive domain to an old function
+on all of $Y$; each value is a subset of its old small set $s$.
+It is therefore among the regressive tests in the definition of $\GF$.
+
+\subsection{The collapse recovers exactly the names}
+
+The product is setlike. Any predecessor of $[f]$ can be
+represented by a function taking its values in the set
+$\bigcup\operatorname{ran}(f)\cup\{\varnothing\}$, by changing
+values off the positive membership set. The bounded functions
+form a set; so do their Scott classes. Iterating the predecessor
+operation finitely many times and taking the union bounds the
+downward closure of $[f]$ by a set. The product satisfies
+extensionality and every axiom of $\ZF$, by Lemma~\ref{lem:los}.
+
+For an internal measure the product is well-founded on these
+closures. Otherwise dependent choice supplies a descending
+countable sequence of classes. Countable choice follows from
+dependent choice, so representatives may be chosen.
+Countable completeness intersects their membership-positive
+signs, contradicting Foundation in one actual transitive
+$K_s$. The compatible Mostowski collapses give a transitive
+class $M$ satisfying $\ZF$. The constant ordinal classes
+strictly increase with the ordinal, so their images are cofinal
+in all ordinals; $M$ has every ordinal.
+
+Identify certain collapsed classes. The constant function
+with value $d\in D$ is a valid representative. Predecessor
+representatives take values in $d$ on a positive set, and
+$d$ has a well-order of size at most $\lambda$ in $N$.
+Completeness concentrates each such representative at one fixed
+value. Rank induction gives literal $d$ as its collapse.
+The constant $D$ collapses to literal $D$. The same argument
+applies to each $a\in A$ using its constant label on the fine
+cone $a\in s$, default $\varnothing$ elsewhere: its members
+are in $D$ and well-orderable in size at most $\lambda$.
+Constant ordinal labels $\xi<\theta$ are fixed by the
+analogous induction.
+
+The remaining two names are not constant functions. Put
+\[
+ \sigma(s)=s,\qquad \pi(s)=P\cap s .
+\]
+They are valid representatives by the definition of $K_s$.
+Every old $a\in A$ belongs to $[\sigma]$ by fineness. Conversely
+any class member has a representative $f$ with $f(s)\in s$
+on a positive set. Apply normality to the singleton
+possible-value set $\{f(s)\}\subseteq s$ (extended by the empty set
+outside the indicated old positive domain) to fix one
+$a\in A$ positively. Thus $[\sigma]$ collapses to exactly
+literal $A$, and the identical argument for $[\pi]$ (with
+$a\in P$) gives literal $P$.
+
+Each $K_s$ satisfies one statement $V=L(s,P_s)$.
+By Lemma~\ref{lem:los} the collapse satisfies $V=L(A,P)$.
+The relative constructible recursion from the literal
+$A,P$ and all ordinals is absolute between transitive classes,
+and therefore
+\begin{equation}
+ M=L(A,P)=N.\label{eq:collapse}
+\end{equation}
+This is a product of varying domains; it does not give
+an elementary self-embedding of $N$ by arbitrary constants,
+which need not be valid local representatives.
+
+\subsection{The successor drops in a local factor}
+
+The conjunction of the named hypotheses and the existence
+of the internal measure is one first-order assertion. Express
+$\theta$ as the successor of $\lambda$, not as a supplied
+ordinal that might move. By \eqref{eq:collapse} and
+Lemma~\ref{lem:los}, some old $s$ has $K_s$ satisfying this
+conjunction with its own $s,P_s,D,\lambda$. In particular,
+$s=\Pow^{K_s}(D)$ and $\theta_s=(\lambda^+)^{K_s}$ is regular
+there.
+
+Why is $\theta_s$ smaller? For every $\alpha<\theta_s$,
+$K_s$ contains a $D$-well-order code of type $\alpha$ in its
+full internal power set $s$. Actual well-order types are absolute
+between the transitive models. In $N$, choose one well-order
+of the single old set $s$, of size at most $\lambda$. For
+each $\alpha<\theta_s$ take its least code in this order.
+Replacement yields an injection $\theta_s\to s$, so
+\begin{equation}
+ \theta_s<\theta.\label{eq:drop}
+\end{equation}
+
+In $N$ form the set of all pairs $(B,Q)$ with $B\subseteq A$
+and $Q\subseteq B$ whose literal relative constructible
+universe $L(B,Q)$ has the same $D,\lambda$, its full internal
+power set $B$, dependent choice, and a regular successor
+$\nu$ carrying the respective measure. These are fixed
+first-order properties relativized to a uniformly definable
+class. Separation and Replacement form the set of possible
+$\nu$. It is nonempty by hypothesis; choose a qualifying
+pair with least $\nu$. Run the argument inside that actual
+transitive class. It supplies a pair $t\subseteq B$,
+$Q\cap t\subseteq t$ with strictly smaller successor.
+The parameters are old sets, and the literal relative
+constructible classes and their fixed-formula properties are
+absolute. This contradicts the minimum, proving the internal
+part of Theorem~\ref{thm:main} without an infinite choice
+of descending models.
+
+\section{An obstruction even after set forcing}\label{sec:old}
+
+\subsection{What counts as an old measure?}
+
+Let $Y=\smallp{\theta}{A}^N$ again and
+$\mathcal{B}=\Pow^N(Y)$, the old test algebra. For an old ordinal
+$\alpha$ set
+\[
+ \mathcal{F}_\alpha=({}^{Y}\alpha)^N.
+\]
+In a generic extension of $N$ suppose an ultrafilter $U$ on the
+old algebra is given. Its ordinal comparison on
+$\mathcal{F}_\alpha$ is the relation
+\begin{equation}
+ f<_U g\quad\Longleftrightarrow\quad
+       \{s\in Y:f(s)<g(s)\}\in U .\label{eq:oldord}
+\end{equation}
+This is a relation on a set of old functions, not an external
+assertion about a proper class. Well-foundedness means every
+nonempty subset has a minimal point. Different equivalent
+functions are permitted in the relation.
+
+Define $\GF$ (a generic fine witness) to be the property of
+$N$ that there is a nonempty set forcing with top and a name
+$\dot U$ such that the top forces all of the following.
+\begin{enumerate}
+\item $\dot U$ is a proper ultrafilter on the literal old Boolean
+algebra $\check{\mathcal B}$, including every old fine cone.
+\item For every old sequence $(X_i:i<\gamma)$ of members of
+$\mathcal B$, with $\gamma<\theta$, if all its entries are in
+$\dot U$, their old intersection is in $\dot U$.
+\item For every old $F:Y\to\smallp{\theta}{A}^N$, condition
+\eqref{eq:strong} holds, using the old subsets of $Y$
+and a fixed element of $\check A$.
+\item For every old ordinal $\alpha$, the relation
+\eqref{eq:oldord} on $\check{\mathcal F}_\alpha$ is well-founded.
+\end{enumerate}
+By the ordinary set forcing theorem, this constitutes a fixed
+first-order property of $N$: each clause uses a fixed formula
+whose names are constructed uniformly from the indicated old
+parameters. There is no need for a satisfaction predicate for a
+proper class. Nor is completeness for newly added sequences
+part of the definition.
+
+\begin{theorem}[No generic fine witness]\label{thm:gf}
+Under the hypotheses of Theorem~\ref{thm:main}, $\GF$ fails in $N$.
+\end{theorem}
+\begin{proof}
+Suppose $\GF$ holds, and work in a generic extension by a
+witnessing forcing, with $U$ as above. The old universe is still
+the literal definable class $L(A,P)$ in the extension with
+the same set parameters and all ordinals. The first three
+clauses give the same old positive $Y_0$ as before.
+Use \emph{old} representatives for the local product after
+restriction to $Y_0$. The observation following
+Lemma~\ref{lem:los} gives its full first-order \L o\'s theorem:
+all tests, names and chosen witness functions are old.
+
+Scott representatives and setlikeness work as before:
+modifying a representative on the old sign set is an old
+operation. The product and its predecessor sets are definable
+in the generic extension from the old class and $U$. To prove
+well-foundedness without any new countable completeness, for
+each admissible representative $f$ use the old ordinal function
+$r_f(s)=\rank(f(s))$. Membership strictly lowers the
+corresponding ordinal class:
+\[
+ [g]\in[f]\ \Longrightarrow\ r_g<_U r_f.
+\]
+Fix $f$ and an old ordinal $\alpha>0$ strictly bounding all
+values of $r_f$. Every ordinal class at or below the class of
+$r_f$ has a representative in the bounded old function set:
+retain the representative on the old positive set giving the
+bound and otherwise use $0$. Functions on $Y_0$ can be
+extended by $0$ off $Y_0$ to use the stipulated comparison on
+$\mathcal F_\alpha$. By clause 4 this set relation is
+well-founded and so is its quotient on ordinal classes.
+Any nonempty subset of the downward closure of $[f]$ therefore
+has a membership-minimal point by minimizing its rank class.
+
+The compatible collapses give a transitive all-ordinal
+$M\models V=L(A,P)$ containing the literal old $A,P$; the
+point and trace arguments of Section~\ref{sec:product} use
+only old completeness and normality signs and remain valid.
+Thus $M=N$, even if the generic extension adds arbitrary
+new sets. The fixed property $\GF$ is true in the collapsed
+model, and by \L o\'s in some old local $K_s$, along with
+the other named hypotheses. The local full power-set
+carrier is $s$, and $\theta_s<\theta$ by \eqref{eq:drop}.
+
+Apply the minimum argument of Section~\ref{sec:product}, now
+with $\GF$ in place of existence of an internal measure.
+Because $\GF$ is a fixed first-order forcing assertion,
+candidate pairs and their successor ordinals again form
+an old set. The least qualifying inner model, using its
+own witnessing forcing, produces a strictly smaller
+qualifying pair of the original model. The generic
+extension is used to derive an old witness: the smaller
+parameters and the literal local relative constructible
+class are unchanged, so the ordinary forcing theorem
+justifies the same argument over a least candidate.
+This contradicts minimality.
+\end{proof}
+
+A full internal measure would itself be a generic fine witness
+for the trivial forcing, since dependent choice and countable
+completeness supply the bounded well-foundedness tests.
+Theorem~\ref{thm:gf} thus contains the first assertion of
+Theorem~\ref{thm:main} as a special case.
+
+\subsection{Precipitous ideals and a uniform bound on failure}
+
+A familiar way to obtain fine ultrafilters is to begin with an
+ideal. Let $I$ be a proper $\theta$-complete fine ideal on $Y$,
+in $N$. Fineness means the complement of each fine cone is null.
+Assume the pressing-down version of multivalued normality:
+whenever $C$ is positive and $F(s)$ is a nonempty subset of
+$s$ on $C$, some fixed-point incidence inside $C$ is positive.
+Let $\mathbb{Q}$ be the nonzero quotient $\Pow^N(Y)/I$.
+The generic filter on the quotient gives an ultrafilter on
+the old test algebra. Say $I$ is \emph{ordinal-precipitous}
+if the top forces \eqref{eq:oldord} to be well-founded for
+every old $\alpha$.
+
+\begin{corollary}\label{cor:ideal}
+No such ideal in a low-named universe is ordinal-precipitous.
+In fact for every such ideal there is an old ordinal $\alpha_*$
+such that the quotient top forces the old comparison on
+$\mathcal F_{\alpha_*}$ to be non-well-founded.
+\end{corollary}
+\begin{proof}
+The generic ultrafilter passes the first three old tests.
+For an old short sequence, a positive condition either has
+a positive refinement below the intersection or has a
+positive refinement below a complementary set; otherwise
+$\theta$-completeness of $I$ makes it null. For a regressive
+set-valued test, refine either outside the nonempty-regressive
+domain or below a positive fixed-point incidence, by
+pressing down. These dense alternatives supply the old
+completeness and multivalued normality clauses.
+Ordinal precipitousness would give the fourth clause,
+contradicting Theorem~\ref{thm:gf}.
+
+For any nonzero condition $p$, the same contradiction applies
+to the ideal restricted to $p$, whose quotient is the cone
+below $p$. Consequently there is a least old ordinal $\alpha_p$
+such that some refinement of $p$ forces non-well-foundedness
+at $\alpha_p$. By the forcing theorem on the fixed bounded
+relation, $p\mapsto\alpha_p$ is definable. Take
+$\alpha_*=\sup_{p\in\mathbb Q}\alpha_p+1$ by Replacement.
+The old relations restrict exactly from larger bounds
+to smaller bounds, so failure at $\alpha_p$ gives
+failure at $\alpha_*$. Conditions forcing failure at
+this one bound are dense. Thus the top forces it.
+\end{proof}
+
+Even without extensionality of the ordinary full old-function
+ultrapower, the same bounded-rank argument shows that
+well-foundedness of every old $\mathcal F_\alpha$ comparison
+suffices for well-foundedness of its membership relation.
+Failure at one bound gives a nonempty set of ordinal-valued
+equivalence classes with no membership-minimal member.
+Thus the ordinal criterion isolates the exact well-foundedness
+needed here, without importing an elementary embedding for
+the full choiceless ultrapower.
+
+\subsection{The obstruction to an outer universe}
+
+The old-test result says more than absence of a measure in
+a particular generic extension.
+
+\begin{corollary}[Persistence of the obstruction]\label{cor:outer}
+Suppose $K$ is a transitive all-ordinal $\ZF+\DC$ outer
+universe extending a low-named $N$, with the same literal
+$D,\lambda$, full $A=\Pow(D)$ and regular successor $\theta$.
+Suppose $K$ has a full $\theta$-complete fine multivalued-normal
+measure on $\smallp{\theta}{A}^K$. The restriction of that
+measure to the old test algebra cannot belong to any set-generic
+extension of $N$ in a common transitive ambient universe.
+In particular $K$ cannot be contained in such an extension.
+\end{corollary}
+\begin{proof}
+The small-set domain does not change. Every $s$ in
+$\smallp{\theta}{A}^K$ has an enumeration of size at most
+$\lambda$; its entire point sequence has a code in one
+subset of $D$ using the fixed enumeration of $D$.
+The code belongs to the unchanged $A$, and $N$ reconstructs
+that sequence and its size. Thus $Y^K=Y^N$.
+
+Write $U$ for the restriction to $\Pow^N(Y)$; it passes
+the old Boolean, completeness and normality tests.
+For each old $\alpha$, ill-foundedness in $K$ of
+\eqref{eq:oldord} would give a descending sequence by
+dependent choice. Intersecting its countably many decrease
+signs using the full measure of $K$ yields a descending
+ordinal sequence at one point of $Y$, a contradiction.
+Hence the old set relation has a well-founded rank in $K$,
+which is still a well-foundedness certificate in any common
+transitive outer universe.
+
+If $U$ belongs to a set-generic extension $W$ of $N$, all
+four old properties hold there too. The old signs and point
+tests are literal sets; well-foundedness of the bounded
+relations passes to $W$ by the ordinal rankings without
+requiring those rankings themselves in $W$. One formula
+of $W$ asserts the four properties relative to the literal
+definable old class $L(A,P)$. The truth lemma produces a
+condition forcing this conjunction for the name of $U$.
+Restricting to that condition gives a witness for $\GF$
+in $N$, contrary to Theorem~\ref{thm:gf}.
+\end{proof}
+
+The conclusion is independent of what the last forcing
+extension preserves. It may add new subsets of $D$ or
+collapse cardinals: the contradiction needs only the
+old parameters and the old restriction of the measure.
+An $A$-preserving set extension satisfying the other
+hypotheses cannot even add an ordinal-precipitous fine
+multivalued-normal ideal as in Corollary~\ref{cor:ideal}.
+Force a second time with its quotient. The composition is
+set forcing over $N$; the new ultrafilter restricts to
+the original old tests, with the original bounded relations
+well-founded, again contradicting Theorem~\ref{thm:gf}.
+
+There is also a necessary condition when the carrier is
+enlarged. Let $K$ satisfy $\ZF+\DC$ and be contained in
+a set-generic extension of $N$, extending $N$. Suppose
+$K$ has a $\kappa$-complete fine multivalued-normal measure
+$\mu$ on $\smallp{\kappa}{A'}^K$, where $A'\supseteq A$,
+$\kappa$ is uncountable, and every old well-orderable roster
+of size less than $\theta$ still has size less than
+$\kappa$ in $K$. Then
+\[
+ \{s\in\smallp{\kappa}{A'}^K:s\cap A\in Y^N\}\notin\mu .
+\]
+If this set were positive, restrict the measure to it and
+push forward by $s\mapsto s\cap A$. The resulting measure
+on the full $K$-test algebra of the old $Y^N$ passes all old
+tests by the size hypothesis, fineness and multivalued
+normality. Dependent choice and completeness give the
+old bounded well-foundedness tests. The restriction
+contradicts Theorem~\ref{thm:gf} by the same argument.
+Thus almost every trace on $A$ lies outside its old small-set
+domain. Such a trace need not be a new set: a previously
+larger subset might have become small.
+
+\subsection{The full rank carrier in an ambient ZFC universe}
+
+In an ambient $\ZFC$ universe let $\lambda$ be an infinite
+cardinal with $|V_\lambda|=\lambda$, take literal full
+$A=\Pow(V_\lambda)$, and let $P\subseteq A$.
+The relative class $L(A,P)$ has $|D|=\lambda$ and the ambient
+$\lambda^+$: every ordinal below it has a $D$-well-order
+code in $A$ and none at least as large does.
+Regularity passes to the inner class.
+
+For dependent choice use Lemma~\ref{lem:names} with $A,P$
+as roots and $A$ points as allowed parameters. For a serial
+relation in $L(A,P)$, in the ambient $\ZFC$ universe choose
+a chain as follows. At each step first minimize the ordinal
+and formula name coordinates giving some successor in the
+inner class, then choose a finite point tuple giving that
+successor with these coordinates. The chosen countable
+roster of tuples has a code in the literal full $A$.
+In the inner class the roster, the relation and the starting
+point reconstruct the chain by deterministic least-name
+recursion. In this argument one chooses rank-stage names
+for the inner class and every formula test is relative to
+that class. Thus $L(A,P)$ satisfies $\DC$.
+Theorem~\ref{thm:gf} applies in particular to ordinary
+$L(V_{\lambda+1})$ at an $I_0$ height with $|V_\lambda|=\lambda$.
+
+This is a statement about the particular full-carrier,
+successor-complete multivalued-normal measure in that
+constructible universe. It does not rule out scalar
+measurability at $\lambda^+$, nor a universe with a
+genuinely higher measure predicate.
+
+\section{A positive source at a regular rank}\label{sec:positive}
+
+The negative theorem depends on the information used to
+generate the inner model. To see that this restriction is
+substantive, we construct an inner model sharing its full low
+carrier with an outer $\ZFC$ universe, with a measure of the
+kind excluded in $L(A,P)$. Keeping the family of ground sets
+available as parameters removes the low-name restriction.
+
+\begin{theorem}\label{thm:regular}
+Suppose $V\models\ZFC$, $\lambda$ is regular uncountable with
+$|V_\lambda|=\lambda$, and $\kappa>\lambda$ is measurable.
+There is a set-forcing extension $W$ of $V$ and a definable
+transitive all-ordinal inner model $K$ of $W$ such that
+\[
+ V_\lambda^K=V_\lambda^W=V_\lambda^V,\qquad
+ A=\Pow^K(V_\lambda)=\Pow^W(V_\lambda),\qquad
+ (\lambda^+)^K=\kappa .
+\]
+The model $K$ satisfies $\ZF+\DC$ and admits a $\kappa$-complete
+fine multivalued-normal ultrafilter on $\smallp{\kappa}{A}^K$.
+For every $P_0\subseteq A$ in $K$, the restriction of this
+measure to the tests of $L(A,P_0)$ cannot be obtained by
+set forcing over $L(A,P_0)$.
+\end{theorem}
+\begin{proof}
+\textit{The collapse and its seed.}
+Choose a ground normal measure on $\kappa$ and let
+$j:V\to M$ be its elementary ultrapower. The normal
+ultrapower has $M^\kappa\cap V\subseteq M$: for a ground
+$\kappa$-sequence of members of $M$ choose representative
+functions $f_i$, $i<\kappa$, and let
+$F(\beta)=\langle f_i(\beta):i<\beta\rangle$. Normality
+identifies the identity class with $\kappa$, and
+$j(F)(\kappa)$ is the required sequence.
+
+Let $\mathbb P=\Coll(\lambda,<\kappa)$ be the usual
+$<\lambda$-support L\'evy collapse, $g$ a $V$-generic filter
+and $W=V[g]$. This collapse has size $\kappa$, is
+$<\lambda$-closed and $\kappa$-cc, and makes
+$\kappa=\lambda^+$ in $W$. It preserves $D=V_\lambda$:
+the earlier ground rank sizes are less than $\lambda$
+and the collapse adds no shorter sequences.
+Set $A=\Pow^W(D)$. Each point $a\in A$ has a nice ground
+name of hereditary size less than $\kappa$, with $\lambda$
+many deciding antichains of size less than regular $\kappa$.
+Such a name belongs to $V_\kappa$ and is fixed by $j$.
+
+The coordinate definition of the collapse gives
+$j(\mathbb P)=\mathbb P\times\mathbb Q$ in $M$, with
+$\mathbb Q$ the tail collapse from $\kappa$ up to $j(\kappa)$.
+The initial collapse is the same in $M$ and $V$, since
+its conditions have rank below $\kappa$ and $V_\kappa\subseteq M$.
+For a tail generic $h$ over $W$ the embedding lifts to
+\[
+ j^+:V[g]\longrightarrow M[g][h].
+\]
+It fixes each $a\in A$ by the bounded ground names.
+The class $M[g]$ contains the literal $A$ and computes
+the same power set of $D$, since the bounded nice names
+are all in $M$. It sees $|A|\le\kappa$ (there are at most
+$\kappa$ such names in $M$). The tail collapses
+$\kappa$ to $\lambda$, so $M[g][h]$ sees
+$|A|\le\lambda<j(\kappa)$ and $A=j^+[A]$.
+Thus the literal old $A$ is a legitimate seed in
+$j^+(\smallp{\kappa}{A}^W)$.
+
+\medskip\noindent
+\textit{The inner model.}
+Use ground-model definability for $\ZFC$ set forcing
+(the Laver--Woodin theorem, reviewed in \cite{GJ}) to
+fix a parameter $r\in V$ defining $V$ in $W$.
+Let $K$ be the hereditary ordinal-definability class of
+$W$ allowing finitely many individual ground set parameters
+and finitely many individual $A$-point parameters,
+in addition to ordinals. These parameter classes are
+uniformly definable in $W$ from allowed fixed parameters;
+the usual hereditary-definability closure gives a transitive
+all-ordinal inner model of $\ZF$. For example, internal
+Separation, Replacement and Power Set follow from relativization
+to this definable class and composition of definitions
+from finitely many allowed parameters. Every ground set
+belongs to $K$, as does every member of $A$ and $A$ itself,
+which is definable in $W$ from $\lambda$.
+The literal $D$ and its ground enumeration belong to $K$.
+Every ordinal below $\kappa$ has a $D$-well-order code in $A$,
+while $\kappa$ is regular in $W$, so $\kappa=(\lambda^+)^K$
+is regular in $K$.
+
+For dependent choice, take a serial relation in $K$ and
+choose a countable chain in ambient $W$. Choose for its
+members finite names from ground, point and ordinal parameters,
+using rank-stage names and set satisfaction. The countable
+concatenated list of ground objects and ordinals is itself
+in the ground $V$: the $<\lambda$-closed forcing adds no
+countable sequences of ground objects (bound their ranks
+and use a ground well-order of that bounded set).
+The list of syntax and lengths is old too.
+The concatenated list of $A$-parameters is coded by one
+subset of $D$, an allowed point parameter. Evaluating the
+rank-stage names using these lists defines the chain
+from allowed parameters. Its members already belong to
+$K$, and therefore the chain is a set of $K$.
+
+Finally $Y=\smallp{\kappa}{A}^K=\smallp{\kappa}{A}^W$:
+a $W$-small set of $A$ points has a roster of size at most
+$\lambda$ coded by one $A$-point, from which $K$ decodes
+the set and its enumeration. The seed obtained above
+therefore belongs to $j^+(Y)$.
+
+\medskip\noindent
+\textit{A measure without a generic parameter.}
+For $X\in\Pow^K(Y)$ define its sign to be positive when
+\begin{equation}
+ 1_{\mathbb Q}\Vdash_{M[g]} A\in j^+(X).
+ \label{eq:lift-sign}
+\end{equation}
+Here an old $\mathbb P$-name for $X$ supplies, by $j$,
+a $j(\mathbb P)$-name, interpreted after $g$ as a
+$\mathbb Q$-name. The sign uses ordinary set forcing.
+
+Why does the top decide the sign? The set $X$ is uniquely
+defined in $W$ by a fixed formula with finitely many
+ground parameters $\vec z$ (including any ordinals) and
+point parameters $\vec a$. Its image is uniquely
+defined in $M[g][h]$ by that same formula from
+$j(\vec z),\vec a$. All these parameters and the seed
+$A$ belong to $M[g]$. The tail collapse is homogeneous
+there, so whether the seed satisfies the membership
+test in the uniquely defined object is decided by
+the top condition. Either $X$ or its complement has
+positive sign, not both.
+
+It remains to show that the measure itself belongs to
+$K$, rather than being defined using an extra, unallowed
+generic $g$. Consider any two $\mathbb P$-generics
+$g,g'$ over the literal ground $V$ with
+$V[g]=V[g']=W$. Each is a subset of $\mathbb P$ in
+the other's extension and its nice name has size at most
+$\kappa$. The name is coded by a ground subset of
+$\mathbb P\times\mathbb P$; all its entries are in $M$,
+and the ground $\kappa$-sequence closure puts that name
+in $M$. Thus $g'\in M[g]$, $g\in M[g']$, and
+$M[g]=M[g']$ with the same tail forcing. In a common
+tail extension the two lifted embeddings fix the same
+$A$-points and agree on ground sets. The fixed finite
+definition of $X$ yields the same image under both
+lifts, hence the same sign \eqref{eq:lift-sign}.
+
+We may therefore define $\mu$ in $W$ as the positive-sign
+subset of $\Pow^K(Y)$ using any generic presentation $g'$
+of $W$ over $V$. It is a first-order definition from
+allowed ground parameters: the normal measure determines
+$j,M$, the ground parameter $r$ defines $V$, and the
+membership test has an ordinary set forcing predicate.
+The formula quantifying over $g'$ says that every
+set of $W$ is the value of a ground name. Presentation
+independence proves its agreement with \eqref{eq:lift-sign}.
+Each member of $\mu$ already belongs to $K$, so
+hereditary definability gives $\mu\in K$.
+
+\medskip\noindent
+\textit{The measure laws.}
+Boolean transfer holds in a tail lift, with the seed
+in $j^+(Y)$. The image of the fine cone at old $a$
+contains $A$ because $j^+(a)=a\in A$. For an
+admitted sequence $(X_i:i<\gamma<\kappa)$ of
+positive tests, every tail lift puts $A$ into
+all $j^+(X_i)$ and fixes $\gamma$, hence puts the seed
+into the image of the intersection. This is
+$\kappa$-completeness.
+
+Let $F$ be an admitted test with positive nonempty-regressive
+domain. In a tail extension $j^+(F)(A)$ is a nonempty
+subset of $A$. Choose an $a$ in it. The image of $F$
+is uniquely defined from the transferred ground and
+point parameters; $a$ is a fixed old point.
+Homogeneity therefore decides $a\in j^+(F)(A)$
+positively at the top. This is the sign of the old
+fixed-$a$ incidence set, giving \eqref{eq:strong}
+without choosing witnesses for every local value of $F$.
+
+Every $P_0\subseteq A$ in $K$ gives $L(A,P_0)$ with
+the same low hypotheses by the argument at the end
+of Section~\ref{sec:old}, using $W$ as the ambient
+$\ZFC$ model. Corollary~\ref{cor:outer} provides
+the final assertion.
+\end{proof}
+
+The construction is related to the Jech--Takeuti successor
+models and symmetric collapses at regular successors
+\cite{Inamdar}. The feature required here is the fine measure
+on the actual, potentially non-well-orderable $A$ with
+multivalued normality, rather than only measures on ordinals.
+At $\lambda=\omega$, the independent Takeuti source from a
+supercompact cardinal already supplies a positive example:
+its real carrier is in bijection with $\Pow(V_\omega)$,
+and its fine normal measure has exactly our multivalued
+normality. The $\DC$ conclusion and normality convention
+are stated in \cite[Theorem 1 and Section 2]{IT}.
+Corollary~\ref{cor:outer} applies to its low-named
+submodels as well.
+
+\section{Preservation by linked-cell forcing}\label{sec:pres}
+
+The previous construction supplies a measure using high
+ground information. We next ask how the model can be moved
+\emph{after} a measure has been supplied.
+
+A set forcing $\mathbb P$ has a linked-cell partition
+$c:\mathbb P\to\zeta$ if same-color conditions are
+pairwise compatible. A color need not be a centered
+family, and $\mathbb P$ itself can be large. The
+partition, rather than a bound on the entire forcing,
+will suffice for preservation. The key elementary fact
+is that two conditions forcing opposite values of a
+Boolean test cannot have the same color.
+
+\begin{theorem}\label{thm:pres}
+Let $K$ be transitive $\ZF$, $\theta$ regular uncountable,
+and $\mu$ a $\theta$-complete fine multivalued-normal
+ultrafilter on $Y=\smallp{\theta}{A}^K$.
+Suppose $\mathbb P\in K$ has a linked-cell partition into
+$\zeta<\theta$ cells. For every $K$-generic $G$ the filter
+\[
+ \mu^+=\{X\subseteq Y\text{ in }K[G]:
+          \exists B\in\mu\ (B\subseteq X)\}
+\]
+is a $\theta$-complete fine multivalued-normal ultrafilter
+on the full new powerset of the literal old $Y$.
+If additionally $A=\Pow^K(D)$ where old $D$ has a well-order
+of infinite cardinality $\lambda$ in $K$ and $\zeta\le\lambda$,
+the new carrier $A'=\Pow^{K[G]}(D)$ is a surjective
+image of $A$ in $K[G]$. Provided $\lambda$ remains a
+cardinal and $\theta$ is regular, $\mu^+$ pushes forward
+to a $\theta$-complete fine multivalued-normal
+ultrafilter on $\smallp{\theta}{A'}^{K[G]}$.
+\end{theorem}
+\begin{proof}
+For a name $\dot X$ for a subset of old $Y$ and
+$\epsilon\in\{0,1\}$, define old availability sets
+\[
+ X_i^\epsilon=\{s\in Y:\exists p\in\mathbb P\
+ (c(p)=i\text{ and }p\Vdash
+  \text{membership of }\check s\text{ in }\dot X
+  \text{ has value }\epsilon)\}.
+\]
+For fixed $i$, the two sets are disjoint. Select whichever
+of each set and its complement is in $\mu$; intersect
+the fewer than $\theta$ selected sets to obtain one old
+$B\in\mu$ where all availability bits are constant.
+If two $s,t\in B$ have opposite actual signs in $X$,
+the generic filter has deciding conditions for those
+signs and a common refinement $r$. At color $c(r)$
+the two signs are available respectively for $s,t$.
+Since the bits agree on $B$, both signs are available
+at one point and one color, contradicting linkedness.
+Hence $B$ is homogeneous for the actual $X$, proving
+that $\mu^+$ is the unique proper ultrafilter extending
+$\mu$.
+
+For a new sequence of positive tests indexed by
+$\delta<\theta$, use one old name of the sequence and
+refine simultaneously according to the
+$\delta\times\zeta\times 2$ availability sets.
+This index set has well-orderable cardinality less than
+$\theta$. The resulting old $B\in\mu$ is homogeneous
+for every test, and the sign of each must be positive
+since that test belongs to $\mu^+$. Thus their intersection
+contains $B$. Completeness holds even for new sequences;
+fineness is unchanged.
+
+For normality note first a consequence of
+\eqref{eq:strong}. If $R(s)\subseteq s$ is an
+old assignment, put
+\[
+ C_R=\{a\in A:\{s:a\in R(s)\}\in\mu\}.
+\]
+Then $R(s)=C_R\cap s$ on a positive set. Otherwise
+the symmetric difference is nonempty on a positive
+set, and strong normality fixes a discrepant $a$.
+If $a\in C_R$, its absence from $R(s)$ on a positive
+set contradicts the definition; if $a\notin C_R$,
+its presence on a positive set also contradicts it.
+
+Let $F$ be a new assignment with $F(s)\subseteq s$
+(replace values by their intersections with $s$ for
+a nonempty-regressive test). From its name form old
+assignments
+\[
+ R_i^\epsilon(s)=
+ \{a\in s:\exists p\
+ (c(p)=i\text{ and }p\Vdash
+   \text{membership of }\check a\text{ in }\dot F(\check s)
+   \text{ has value }\epsilon)\}.
+\]
+Apply the preceding consequence of normality to each
+$R_i^\epsilon$. Intersect the fewer than $\theta$
+equality loci to obtain old $B\in\mu$ such that for
+$a\in s\cap t$, $s,t\in B$, its availability bits agree.
+The same common-refinement argument shows that
+$a\in F(s)$ iff $a\in F(t)$. In $K[G]$ put
+$C=\bigcup_{s\in B}F(s)$. Then $F(s)=C\cap s$ on $B$.
+If the nonempty locus is positive, $C$ is nonempty;
+choose one $a\in C$. Intersect $B$ with its old fine
+cone to prove that the fixed-$a$ incidence is positive.
+
+For the enlargement of the carrier, use the old
+coding of $\zeta\times D$ into $D$.
+Given a name $\dot b$ for a new subset of $D$,
+the old availability bits
+\[
+ T_{\dot b}(i,d)\quad\Longleftrightarrow\quad
+ \exists p\ (c(p)=i\text{ and }p\Vdash\check d\in\dot b)
+\]
+are coded as one old $A$-point. Interpret any code
+$T$ in $K[G]$ by
+\[
+ e(T)=\{d\in D:\exists p\in G\ \forall q\le p\
+                         T(c(q),d)\}.
+\]
+If $d\in b$, a deciding $p\in G$ makes the
+condition hold for all refinements. If $d\notin b$
+and $p$ purported to witness the condition, refine
+it in $G$ to $r$ deciding $d\notin b$. There is no
+condition with the same color as $r$ forcing $d\in b$,
+contrary to the availability bit required at $q=r$.
+Thus $e(T_{\dot b})=b$, proving surjectivity
+$e:A\to A'$ without selecting one name for each $b$.
+
+The map $s\mapsto e[s]$ takes old $Y$ into
+$\smallp{\theta}{A'}^{K[G]}$. Push $\mu^+$ forward
+along it. Boolean and completeness laws are unchanged.
+Each new point $b$ has an old preimage $a$, whose
+fine cone gives the new fine cone. A positive new
+multivalued regression pulls back on each old $s$
+to those $a\in s$ whose images lie in its value.
+Normality of the old-domain measure supplies a fixed
+old $a$, whose image is a fixed new witness. This
+establishes the measure laws.
+\end{proof}
+
+The linked partition preserves regularity of $\theta$.
+For any name of a sequence of ordinals below $\theta$ of
+length $\delta<\theta$, every coordinate has at most
+$\zeta$ possible values: assign to each value the least
+color of a condition forcing it, which is different for
+different values. The union of possible values is indexed
+in the ground by a set of size less than $\theta$, and
+is bounded there. No shorter cofinal sequence is added.
+If $\theta=\lambda^+$ initially and $\lambda$ remains a
+cardinal, old surjections for ordinals below $\theta$
+ensure $\theta=\lambda^+$ in the extension.
+
+A Prikry forcing at regular $\lambda$ formed from an
+admitted normal measure has linked cells consisting of
+conditions with the same finite stem, at most $\lambda$
+many cells. Starting with a higher fine model satisfying
+Theorem~\ref{thm:pres}, and provided the Prikry forcing
+singularizes $\lambda$ while preserving its cardinality and
+literal $D=V_\lambda$, the theorem extends the full-carrier
+measure to the new carrier. Existence of the initial
+higher model with this extra lower normal measure and these
+preservation hypotheses is a separate problem.
+Theorem~\ref{thm:regular} does not supply them for arbitrary
+$\lambda$.
+
+\section{Singular heights: ordinal carriers versus the full carrier}
+\label{sec:singular}
+
+There is a different positive source at singular heights that
+explains why ordinal measures do not settle the full-carrier
+question.
+
+Cummings, Friedman, Magidor, Rinot and Sinapova
+\cite[Lemma 15 and concluding argument]{CFMRS} construct a
+forcing extension $W=V[G]$ from a limit $\lambda$ of an
+increasing $\omega$-sequence of supercompact cardinals
+and a supercompact $\eta>\lambda$, with an appropriate
+ground preparation. Their forcing preserves bounded subsets
+of $\lambda$ and $\lambda$ itself, collapses intermediate
+cardinals, and makes $\eta=\lambda^+$ in $W$.
+The prepared ground sets are ordinal definable in $W$.
+For every $x\subseteq\lambda$ in $W$, $\mathrm{HOD}_x^W$
+is an intermediate model between $V$ and a small
+set-forcing extension of $V$, of size less than $\eta$,
+hence itself such a small extension. This capture
+by small extensions, not merely the existence of
+separate measures in each $\mathrm{HOD}_x$, is our input.
+
+Let $D=V_\lambda^W=V_\lambda^V$ and $A=\Pow^W(D)$.
+Define $K$ to be the hereditary ordinal-definability
+class of $W$ with finitely many individual $A$-point
+parameters allowed. By the ground preparation all
+ground sets belong to $K$. It contains the literal $D,A$
+and ground enumeration of $D$, and has
+$\eta=(\lambda^+)^K$ regular, by the well-order codes
+in $A$.
+
+\begin{theorem}\label{thm:singular}
+In the preceding prepared singular-cardinal forcing
+setup, $K$ is a transitive all-ordinal inner model of
+$\ZF+\DC_\lambda$, contains the full ambient $A$,
+and has, for every ordinal $\xi$, an $\eta$-complete
+fine multivalued-normal ultrafilter on
+$\smallp{\eta}{\xi}^K$.
+\end{theorem}
+\begin{proof}
+The hereditary-definability construction gives $\ZF$.
+For dependent choice, we show that any $W$-sequence
+of length at most $\lambda$ of members of $K$
+belongs to $K$. Choose finite point and ordinal names
+in ambient $W$ using rank-stage satisfaction.
+The list of point parameters and syntax codes can be
+packed into finitely many $A$-points. The ordinal
+parameters require a further argument since the forcing
+may add ordinal sequences of length $\lambda$.
+
+The forcing of \cite{CFMRS} has ground size at most
+$\eta$: its countable-support records have rank below
+the inaccessible $\eta$. For a name of the ordinal
+sequence, each coordinate has a ground set of at most
+$\eta$ possible values. The union over at most
+$\lambda$ coordinates has ground size at most $\eta$;
+choose a ground ordinal-indexed enumeration. This
+enumeration is ordinal definable in $W$ by preparation.
+Its actual sequence of indices in $\eta$ is bounded there
+because $\eta$ is regular in $W$ and $\lambda<\eta$.
+A well-order code in $A$ for an ordinal bound below $\eta$
+and a coded list of representatives capture the indices.
+Thus all original names and their uniquely defined values
+can be recovered from finitely many allowed parameters,
+so the original sequence belongs to $K$. This closure
+gives $\DC_\lambda$ by taking a dependent-choice
+sequence in $W$ with every proper prefix and the
+final sequence belonging to $K$.
+
+Fix an ordinal $\xi$ and a ground normal fine
+$\eta$-complete supercompactness measure $U$ on
+$Y_0=\smallp{\eta}{\xi}^V$. In each small intermediate
+extension of $V$ the measure generated by $U$
+on the literal old $Y_0$ is unique: a subset $Z$
+of $Y_0$ is positive iff $B\subseteq Z$ for some
+$B\in U$. Partition the small forcing into singleton
+cells and apply the Boolean and completeness argument
+of Theorem~\ref{thm:pres}; normality follows from
+its multivalued argument since on a ground ordinal
+carrier ordinary normality implies \eqref{eq:strong}.
+This is the familiar small-forcing measure extension
+in the precise form needed here.
+
+Write $Y=\smallp{\eta}{\xi}^K$, which can contain
+new small ordinal sets. Define a measure candidate
+on the full internal $K$-test algebra by
+\[
+ \mu_\xi=\{X\in\Pow^K(Y):\exists B\in U\
+                    B\subseteq X\cap Y_0\}.
+\]
+It belongs to $K$: its definition uses $U,Y_0$
+(ground, hence ordinal definable in $W$) and $\xi$,
+as well as the uniform definition of $K$.
+Its members are in $K$ hereditarily.
+
+Each $X\in\Pow^K(Y)$ is defined from finitely
+many $A$-points and ordinals. Pack the points
+into one $x\subseteq\lambda$ by the ground
+enumeration of $D$. The restriction $X\cap Y_0$
+is hereditarily ordinal definable from $x$,
+since every potential member is ground and
+hereditarily ordinal definable in $W$. Thus
+it belongs to a single $\mathrm{HOD}_x^W$, a
+small extension in which the generated measure
+decides the old-domain subsets. This proves
+the ultrafilter law.
+
+For a $K$-sequence $(X_i:i<\delta<\eta)$ of
+positive sets, the entire sequence of restrictions
+$X_i\cap Y_0$ is captured in one $\mathrm{HOD}_x^W$
+using the finite parameters of the original
+sequence. Its incidence graph is a subset of
+the ground set $\delta\times Y_0$ whose points
+are all hereditary ordinal definable. The
+single small-extension measure gives a positive
+intersection. This proves completeness on the full
+$K$-test algebra, not simply coherence of individual
+signs. Fineness follows from the ground point cones.
+
+For a positive nonempty-regressive assignment in
+$K$, restrict its incidence graph and positive
+regression domain to the old $Y_0$. These subsets
+of ground sets belong together to one
+$\mathrm{HOD}_x^W$ by the same argument.
+The local measure supplies a fixed ordinal
+witness, by multivalued normality or least-ordinal
+selection followed by ordinary normality.
+Its incidence is positive for $\mu_\xi$ by
+the defining old signs.
+\end{proof}
+
+The limitation of this argument is visible directly:
+the data used in gluing are made up of ground
+ordinal objects. For the new full carrier $A$ there
+is no ground ordinal enumeration covering all of its
+points. An arbitrary $K$-test on its small subsets
+need not restrict to hereditary definable data in
+a single small intermediate model. Theorem~\ref{thm:singular}
+is therefore an ordinal-carrier result, even though
+the model has the required full rank carrier $A$.
+It supplies neither a fine measure on $\smallp{\eta}{A}$
+nor an elementary self-embedding of the new $L(A)$.
+
+\section{The boundary in perspective}
+
+The negative result is in the line of Spector's
+work on choiceless ultrapowers and compactness in
+constructible universes \cite{Spector}. Here the
+obstruction uses a specified full power-set carrier,
+and strengthens nonexistence there to failure of set
+forcing to supply even the old fine tests with
+well-founded ordinal comparisons. It does not require
+full strong compactness for every carrier. The
+product argument isolates why the low-name bound
+gives the contradiction, and why higher parameters
+change it.
+
+The regular-rank construction and the linked-cell
+preservation theorem give two different tools for
+studying the boundary. At a successor, high ground
+information can supply a seed without making the
+successor measurable in the ambient $\ZFC$ universe.
+For transport of an existing measure, a small
+number of compatible cells suffices, even if the
+full carrier grows. Neither method constructs
+the measure by set forcing over a model generated
+solely from its unchanged full carrier and one
+low predicate. Corollary~\ref{cor:outer} proves
+that such a route cannot work.
+
+For rank-into-rank applications the next precise question
+is whether a higher non-low-named universe at a singular
+$\lambda$ supplies the full-carrier measure while retaining
+the desired elementary embedding. Having a coherent fine
+measure at every ordinal degree is not yet an answer:
+one must identify the larger source of parameters permitting
+multivalued normality on the full non-well-orderable
+power-set carrier itself.
+
+\paragraph{Acknowledgment.}
+OpenAI assistants developed the arguments and prepared the
+manuscript under Mira's research direction.
+
+The supporting research development is collected in \cite{companion}.
+
+\begin{thebibliography}{9}
+\bibitem{ST}
+X. Shi and N. Trang,
+\emph{$I_0$ and combinatorics at $\lambda^+$},
+Archive for Mathematical Logic \textbf{56} (2017), 131--154.
+\href{https://www.math.uci.edu/~ntrang/I0-Comb_at_lambda%5E%2B.pdf}{Author's manuscript}.
+
+\bibitem{IT}
+D. Ikegami and N. Trang,
+\emph{On supercompactness of $\omega_1$},
+\href{https://arxiv.org/abs/1904.01815}{arXiv:1904.01815} (2019).
+
+\bibitem{GJ}
+V. Gitman and T. A. Johnstone,
+\emph{On ground model definability},
+in \emph{Infinity, Computability, and Metamathematics},
+College Publications, 2014.
+\href{https://arxiv.org/abs/1311.6789}{arXiv:1311.6789}.
+
+\bibitem{Inamdar}
+T. Inamdar,
+\emph{Successor Large Cardinals in Symmetric Extensions},
+ILLC Technical Notes X-2013-02, 2013.
+\href{https://eprints.illc.uva.nl/id/eprint/689/}{Manuscript}.
+
+\bibitem{CFMRS}
+J. Cummings, S.-D. Friedman, M. Magidor, A. Rinot, and D. Sinapova,
+\emph{Ordinal-definable subsets of singular cardinals},
+Israel Journal of Mathematics \textbf{226} (2018).
+\href{https://sites.math.rutgers.edu/~ds2005/aim-forcing.pdf}{Author's manuscript}.
+
+\bibitem{Spector}
+M. Spector,
+\emph{Extended ultrapowers and the Vop\v enka--Hrb\'a\v cek theorem without choice},
+Journal of Symbolic Logic \textbf{56} (1991).
+\href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/extended-ultrapowers-and-the-vopenkahrbacek-theorem-without-choice/9E697F2A0E9161A4A75CC2DAF0AE5100}{Journal article}.
+\bibitem{companion} Mira, \emph{Laver-period and rank-embedding research}, December 2026.\newline \href{https://github.com/Mira-Cult/math/blob/release/ordinal-laver-portfolio-20261227/notes/logic/laver-table-portfolio/collected-edition/README.md}{Collected edition and scope guide}.
+\end{thebibliography}
+\end{document}

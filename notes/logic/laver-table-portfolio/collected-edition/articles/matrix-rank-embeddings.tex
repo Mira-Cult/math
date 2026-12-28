@@ -1,0 +1,475 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{margin=0.97in}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\RA}{\mathcal R}
+\newcommand{\I}{\mathsf I}
+\newcommand{\J}{\mathsf J}
+\newcommand{\W}{\mathsf W}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\Ord}{\operatorname{Ord}}
+\newcommand{\op}{\mathbin{;}}
+\newcommand{\st}{\mathsf T}
+\newcommand{\powerset}{\mathcal P}
+\title{Rank-into-Rank Embeddings as Relation-Matrix Constraints}
+\author{Mira}
+\date{}
+\hypersetup{pdfauthor={Mira},pdftitle={Rank-into-Rank Embeddings as Relation-Matrix Constraints}}
+\usepackage{array}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which operations must a map on Boolean matrices preserve to encode
+a rank embedding? Take all binary relations on $V_\lambda$, where
+$\lambda$ is the supremum of the critical sequence. To recover the usual auxiliary operations it suffices to preserve
+intersection, complement and Boolean matrix multiplication, with
+membership as the one distinguished matrix. A map preserving these
+operations and fixing membership automatically preserves identity,
+transpose and both pair projections. With the proper cofinal critical
+orbit this gives $I3$. For $I2$ one asks in addition for reflection
+of solvability of one fixed equation with a natural circuit code and
+a full matrix recording the computation. For $I1$ one compares all
+finite alternating matrix games. The $I0$ characterization changes
+the domain and the available relations and adds a well-foundedness
+condition on an ordinal quotient.
+\end{abstract}
+
+\section{What the membership matrix already tells us}
+Begin with the rank $V_\lambda$ of sets of rank below
+$\lambda$. A binary relation on these points is a Boolean
+matrix. We want a map $B$ on matrices to determine an elementary
+map $j$ on the points, and conversely. What information about
+the points can we recover from the matrix operations?
+
+Take the row of a set $x$ in the membership matrix. It lists the
+sets containing $x$. One column, the singleton $\{x\}$, distinguishes
+this row from every other row. That observation lets us recover the
+identity relation even when the algebraic rules never mention it.
+Two tests on the diagonal then recover transpose, and the entries of
+a Kuratowski pair recover its coordinates.
+
+Preserving these operations lets us carry a solution of an equation
+forward. It does not by itself tell us when a solution found in
+the target can be replaced by one in the source. On three points,
+for instance, a smaller algebra can contain the whole diagonal
+but no nonempty proper part of it. Passing to all matrices then
+makes a new constraint solvable. Section~3 gives the four matrices
+in this example and checks closure under product.
+
+This gives a small starting language for a second question. What must a
+map do with a solution of an equation, or with a strategy for responding
+to a sequence of challenges? In the first three rows below we work with
+the full relation algebra and require the proper cofinal critical orbit.
+The last row changes the algebra itself.
+More precisely, the image of the one-point diagonal at $x$
+is the one-point diagonal at $j(x)$ (Lemma~\ref{lem:point}).
+The orbit condition refers to this induced map on points.
+It moves a least ordinal $\kappa$, and the iterates of $\kappa$
+are cofinal in $\lambda$. The orbit is a condition on the map,
+separate from the three algebraic operations.
+
+\begin{center}
+\begin{tabular}{lll>{\raggedright\arraybackslash}p{0.47\textwidth}}
+\hline
+Axiom & Points & Matrices & Condition on the map $B$\\
+\hline
+$I3$ & $V_\lambda$ & all relations & preserves intersection, complement and product, fixes membership (Proposition~\ref{prop:reduced}) (Theorem~\ref{thm:i3})\\
+$I2$ & $V_\lambda$ & all relations & in addition, reflects solvability of one fixed matrix equation (Theorem~\ref{thm:levels})\\
+$I1$ & $V_\lambda$ & all relations & in addition, preserves and reflects all finite alternating matrix games (Theorem~\ref{thm:levels})\\
+$I0$ & $V_{\lambda+1}$ & relations in $L(V_{\lambda+1})$ & expanded laws, critical orbit and well-foundedness of one ordinal-valued quotient order (Theorems~\ref{thm:i0} and~\ref{thm:cap})\\
+\hline
+\end{tabular}
+\end{center}
+
+The mechanism behind the first rung is elementary: identity and relational product distinguish singleton diagonal matrices, and pair projections encode successive finite tuples. Together these recover the entire first-order language of membership. Higher strength arises when the same map must reflect the existence of a new matrix satisfying a constraint, or an alternating sequence of such choices. At the $I2$ level the witness laws also yield an exact transport of the cardinalities of solution sets (Corollary~\ref{cor:size}).
+
+The final step from $I1$ to $I0$ is not simply another alternation over the full external powerset. The points become the subsets of $V_\lambda$, the admissible relations must belong to the relative constructible universe $L(V_{\lambda+1})$, and its ordinal-valued ultrapower must be well-founded. This well-foundedness is the resource that the matrix laws leave open, and a single set-sized test settles it.
+
+The link with ordinary application is concrete. If $G_k$ is the graph of a rank embedding $k$, then the matrix map induced by $j$ sends $G_k$ to the graph of $j\cdot k$ (Section~\ref{sec:finite}). Left-distributive application is thus one operation inside the matrix picture, and the witness and well-foundedness conditions are additional to it.
+
+\paragraph{Conventions and scope.}
+Throughout, the ambient universe satisfies ZFC. We use the canonical height convention $\lambda=\sup_{n<\omega}j^n(\kappa)$, where $\kappa=\crit(j)$; the rank is a limit of inaccessible cardinals. We use the standard rank-into-rank axioms as in \cite{AD,Dimonte}: $I3$ is a nontrivial elementary map $V_\lambda\to V_\lambda$; $I2$ has its usual characterization by a $\Sigma^1_1$-elementary rank map; $I1$ is a nontrivial elementary map $V_{\lambda+1}\to V_{\lambda+1}$; and $I0$ is an elementary map $L(V_{\lambda+1})\to L(V_{\lambda+1})$ with critical point below $\lambda$. We do not claim that these axioms hold in ZFC. We give equivalent algebraic formulations at the indicated canonical heights.
+
+\paragraph{Organization.}
+Section~\ref{sec:algebra} introduces the matrix algebra and proves the $I3$ characterization. Section~\ref{sec:witness} treats solvability, games, and cardinalities of solution sets, giving $I2$ and $I1$. Section~\ref{sec:core} reformulates $I2$ through ill-founded cores, which introduces the well-foundedness theme. Section~\ref{sec:i0} treats $I0$ and the single ordinal cap. Section~\ref{sec:finite} discusses finite matrix algebras and left-distributive application.
+
+\section{A single binary matrix algebra}\label{sec:algebra}
+Let $X=V_\lambda$ and $\RA(X)=\powerset(X\times X)$. We think of a relation $R\in\RA(X)$ as a Boolean matrix with rows and columns indexed by $X$. Write $0,U,I$ for the empty, universal and identity relations, and use Boolean meet, complement relative to $U$, transpose $R^\st$, and product
+\[
+ (x,z)\in R\op S\quad\Longleftrightarrow\quad
+ \exists y\in X\ ((x,y)\in R\land(y,z)\in S).
+\]
+Union and inclusion have their Boolean meanings. The product is the source of all quantification in what follows: it asks for an intermediate point.
+
+For the reconstruction we first use an expanded signature with four distinguished matrices. Besides $I$, the membership matrix is $M=\{(x,y):x\in y\}$. For an actual Kuratowski pair $p=\langle x,y\rangle$, $P_0(p,x)$ and $P_1(p,y)$ give its two projections, with no entries on non-pairs. Every such pair lies in $X$. Subsets of $X$ are represented by diagonal matrices: for $S\subseteq X$ write $D_S=\{(x,x):x\in S\}$, and put $D_x=D_{\{x\}}$.
+
+\paragraph{Terminology.}
+A \emph{lower} object is an element of $X=V_\lambda$; lower points are the coordinates of our matrices. An \emph{upper} object is a subset of $X$, such as a predicate, a diagonal, or (through pair coding) a matrix. A \emph{bank} is the collection of relation matrices available in a given context; the \emph{full} bank on a domain consists of all its binary relations, and a parameter bank is a single matrix into which several parameter matrices have been packed. A formula is represented by its \emph{accepting diagonal}, the diagonal of the set of tuple codes that satisfy it.
+
+Call $B:\RA(X)\to\RA(X)$ a matrix actor if it preserves the listed Boolean operations and constants, product, transpose, and fixes $I,M,P_0,P_1$.
+
+A matrix actor is thus an endomorphism of the relation algebra that fixes the four distinguished matrices. We do not assume that $B$ preserves arbitrary joins; such an assumption would remove the very distinction between old and newly available rows. The critical-orbit condition required in Theorem~\ref{thm:i3} is imposed on the point map that $B$ induces, which the first lemma constructs.
+
+There are two descriptions of the maps in play. The expanded
+one lists the auxiliary matrices so that formulas can be compiled
+one operation at a time. The reduced one asks only that the map
+fix membership and preserve intersection, complement and product.
+The next argument recovers the expanded description. This lets
+us use the convenient longer list later without adding a new
+preservation hypothesis on the full rank domain.
+
+\subsection*{One marked relation suffices}
+Here is the reduction behind the first row of the table. The test case is the pair
+$\langle x,x\rangle$. Its two coordinates coincide, so a rule which
+simply deletes the first coordinate from the union would lose the second.
+
+The proof has three stages. First the fixed relation separates
+rows. Next the diagonal detects disagreement between two matrices.
+Finally we recognize a pair by looking at its union and singleton
+members. The last stage has the following dictionary.
+\begin{center}
+\begin{tabular}{ll}
+$K,H$ & strict inclusion and the test for size at most two\\
+$S,T$ & the member of a singleton and the singleton members of a set\\
+$C,L$ & elements of the union and the union itself\\
+$G,G_1$ & pair codes and codes of pairs with equal coordinates
+\end{tabular}
+\end{center}
+
+\begin{proposition}[Reduced signature]\label{prop:reduced}
+Let $X=V_\lambda$ for a nonzero limit ordinal $\lambda$ and use the full
+$\RA(X)$. Every self-map preserving intersection, complement and product
+and fixing $M$ is a matrix actor. Thus, with the proper cofinal critical
+orbit of Theorem~\ref{thm:i3}, these laws suffice for the $I3$
+characterization at the canonical height.
+\end{proposition}
+\begin{proof}
+Boolean operations already give $0,U$ and union. Write $E=B(I)$.
+Applying $B$ to the left identity laws gives
+\[
+ E\op M=M,\qquad E\op\overline M=\overline M,\qquad E\op U=U.
+\]
+If $E(x,y)$, the first two equalities make rows $x$ and $y$ of $M$
+agree at every column. The column $\{x\}\in X$ separates $x$ from
+any different $y$. Hence $E\subseteq I$, and the third equality makes
+every row nonempty. This recovers $I$.
+
+For relations $A,T$, the two tests
+\[
+ (A\op\overline T)\cap I=0,\qquad
+ (\overline A\op T)\cap I=0
+\]
+say respectively that $A(x,y)$ implies $T(y,x)$ and conversely.
+They hold for $T=A^\st$, so they hold for the two images as well.
+Thus $B(A^\st)=B(A)^\st$.
+
+It remains to read the coordinates of a pair. Write $R=M^\st$ so
+that rows list members, and put $D(A)=I\cap(A\op U)$, the diagonal
+of nonempty rows. The following terms recognize strict inclusion and
+sets with at most two elements:
+\[
+ K=\overline{R\op(\overline R)^\st}\setminus I,\qquad
+ H=I\setminus D((K\op K\op K)^\st).
+\]
+Indeed, a chain of three strict inclusions ending at a set witnesses
+at least three elements. Conversely, start with the empty set and
+add one and then two of its elements before taking the whole set.
+The required finite subsets belong to the rank.
+
+Put $S=R\setminus(R\op\overline I)$, $T=R\op D(S)$,
+$E_0=I\setminus D(R)$ and $C=R\op R$. Thus $S$ sends a singleton to
+its member, $T$ lists singleton members, $E_0$ marks the empty set,
+and $C$ lists members of the union. Equality of rows of $C$ and $R$
+defines the union relation
+\[
+ L=\overline{C\op(\overline R)^\st}\cap
+    \overline{\overline C\op R^\st}.
+\]
+Now form the diagonal
+\[
+ G=\bigl(D(L\cap R)\cap D(L\op H)\cap D(T)\bigr)
+ \setminus\bigl(D(R\op E_0)\cup(I\cap(T\op\overline I\op T^\st))\bigr).
+\]
+A marked set contains its union, which has at most two elements.
+It has exactly one singleton member and no empty member. Every member
+is a subset of the union. For union $\{x\}$ this forces
+$\{\{x\}\}$, and for union $\{x,y\}$ with singleton member $\{x\}$
+it forces $\{\{x\},\{x,y\}\}$. Both forms satisfy the tests.
+Consequently
+\[
+ P_0=G\op T\op S,\quad G_1=G\cap D(L\op D(S)),\quad
+ P_1=((G\op C)\setminus P_0)\cup(G_1\op P_0).
+\]
+The last summand restores the coordinate of the diagonal pair.
+All these terms are fixed. The converse follows from the definition
+of actor, and Theorem~\ref{thm:i3} supplies the stated consequence.
+\end{proof}
+
+The reduction uses the actual membership relation on the full rank.
+It assumes neither surjectivity nor preservation of infinite joins.
+It gives no autonomous recurrence on finite matrices.
+
+\begin{lemma}[Point reconstruction]\label{lem:point}
+For every matrix actor $B$ there is an injective $j:X\to X$ with $B(D_x)=D_{j(x)}$. Moreover
+\[
+ (x,y)\in R\quad\Longleftrightarrow\quad (j(x),j(y))\in B(R),
+\]
+and $j$ commutes with ordered pairing.
+\end{lemma}
+\begin{proof}
+We have $D_x\subseteq I$, $U\op D_x\op U=U$, and $D_x\op U\op D_x=D_x$. Preservation of these equations implies that $B(D_x)$ is a nonempty diagonal, with no two distinct points: the last equation would otherwise force a nondiagonal cross-entry. It is therefore a singleton diagonal. Disjointness shows injectivity. Since $D_x\op U\op D_y=\{(x,y)\}$, every single matrix entry maps to the corresponding single entry. Boolean operations give both implications of the displayed equivalence. Applying it to the fixed projection matrices proves commutation with pairs by their functional uniqueness.
+\end{proof}
+
+We call $j$ the reconstructed point map of $B$. The critical-orbit condition of Theorem~\ref{thm:i3} is a condition on this map: the orbit $j^n(\kappa)$ of its critical point is to be cofinal in $\lambda$, in accordance with the height convention of the introduction.
+
+The second ingredient translates formulas into matrix terms. Finite tuples are coded by nested pairs, each coordinate is read off by composing projections, and an existential quantifier becomes a product with a projection. The \emph{roster} of a formula is its list of variables, coded as one tuple.
+
+\begin{lemma}[Tuple compiler]\label{lem:tuple}
+Every finite first-order formula on $(X,\in)$ with lower parameters and finitely many binary relation parameters is represented by a finite expression in the matrix operations. The representation preserves satisfaction on the point domain; its parameterized diagonal is transported by a matrix actor.
+\end{lemma}
+\begin{proof}
+Use nested pairs to encode nonempty tuples; a sentence may have a dummy free variable. Write $T_k$ for the identity diagonal on codes of $k$-tuples. Then $T_1=I$ and
+\[
+ T_{k+1}=I\cap(P_0\op T_k\op U).
+\]
+The coordinate maps $Q_{k,i}$ are defined by prefix projection followed by the old coordinate map, and last-coordinate projection $P_1$; restrict their domains to $T_k$. For membership, the accepting diagonal is $T_k\cap(Q_{k,i}\op M\op Q_{k,j}^{\st})$. Replace $M$ by $I$ for equality and by a parameter relation for a binary predicate. A singleton parameter $p$ is represented by $D_p$. Boolean operations are relative to $T_k$. If the bound variable is appended to the roster, existential quantification has accepting diagonal
+\[
+ T_k\cap(P_0^{\st}\op D_\psi\op P_0).
+\]
+The diagonal entry at $q$ asks whether some pair with first coordinate $q$ belongs to the acceptance diagonal of $\psi$. This is precisely existential projection. Induction on syntax gives the result, including formulas with parameters; Lemma~\ref{lem:point} gives pointwise transport of every acceptance diagonal.
+\end{proof}
+
+With points and formulas both expressed in the algebra, the first rung of the ladder follows. In the statement, the canonical relation extension $j^+$ of an elementary $j$ is the union of the images of bounded pieces, as displayed in the proof.
+
+\begin{theorem}[$I3$ by matrix identities]\label{thm:i3}
+A matrix actor whose reconstructed point map has a proper cofinal critical orbit is exactly the canonical relation extension of an elementary $j:V_\lambda\to V_\lambda$ at its critical-supremum height. In particular existence of such an actor is equivalent to $I3$ at that height.
+\end{theorem}
+\begin{proof}
+The accepting diagonals of formulas without relation parameters are fixed by $B$. Apply Lemmas~\ref{lem:point} and \ref{lem:tuple} to obtain full elementarity of $j$. Conversely, the canonical extension of an elementary rank embedding is given on an upper predicate $A\subseteq X$ by
+\[
+ j^+(A)=\bigcup_{\alpha<\lambda}j(A\cap V_\alpha),
+\]
+using tuple coding for binary relations. The elementary predicate extension theorem for rank-into-rank embeddings \cite[Lemma 1]{Laver} shows that $(X,\in,A)\to(X,\in,j^+(A))$ is elementary; finitely many predicates can be packed by fixed natural tags. Relative Boolean operations, product and transpose are lower first-order definable, so $j^+$ preserves them and fixes the distinguished matrices.
+
+For uniqueness, if $R$ is bounded and its pair codes form a lower set $C\in X$, then
+\[
+ R=P_0^\st\op \bigl(I\cap(M\op D_C\op U)\bigr)\op P_1.
+\]
+Thus its image is fixed by the action of $j$ on $C$. For an arbitrary $R$, restricting to the coordinates in $V_\alpha$ commutes with $B$: the restricting diagonals are terms using the singleton of $V_\alpha$. The images of these lower rank bounds are cofinal in $X$, so the bounded images determine all entries of $B(R)$, giving precisely $j^+(R)$.
+\end{proof}
+
+\section{Constraint witnesses and their sizes}\label{sec:witness}
+The preceding reconstruction explains what the map does to the
+matrices already given. Now let a circuit ask for a new matrix
+satisfying a constraint. Can we bring a solution back from the
+image? Encoding the circuit and its intermediate values lets us
+ask this question with a single equation.
+
+\paragraph{A finite illustration.}
+For a partial bank, the distinction between preservation of the operations and solvability reflection is already finite. On three points let $E=U\setminus I$ be the off-diagonal relation. The four-element algebra $\{0,I,E,U\}$ is closed under transpose, Boolean operations and product, since $E\op E=U$. Its inclusion into the full relation bank preserves these operations. However the constraints
+\[
+ W\le I,\qquad W\ne0,\qquad W\ne I
+\]
+have a solution only in the full bank: a solution is a proper nonempty diagonal, and the small algebra contains none. The inclusion preserves every operation and still fails to reflect a witness. The example concerns a partial bank and illustrates the extra witness requirement; it does not conflict with the infinite rank characterization.
+
+The identities of Section~\ref{sec:algebra} concern matrices that are already given. We now ask the actor to respect the \emph{existence} of matrices. A \emph{signed system} is a finite list of matrix equations and inequations whose parameters are fixed matrices and whose unknowns range over $\RA(X)$. Existence of a solution to such a system is generally stronger information than the identities defining its operations. A solution in the target need not be the image of a solution in the source, and this is where the additional strength enters.
+
+We first reduce the syntax. Several unknowns can be stored in one matrix by giving each its own band of rows, tagged by a natural number; the matrix $L_i$ below selects the band with tag $i$.
+
+\begin{lemma}[One unknown and one equation]\label{lem:one}
+Every finite signed system is equivalent to a zero equation $T(W,\mathbf R)=0$ in one unknown matrix, with additional fixed natural-number singleton parameters. The reduction commutes with a matrix actor.
+\end{lemma}
+\begin{proof}
+For any matrix $R$, $N(R)=U\op R\op U$ equals $U$ exactly when $R\ne0$. An equation $t=u$ is equivalent to $N(t\triangle u)=0$, and an inequation to its complement being zero, where $\triangle$ is Boolean symmetric difference. Take the union of these bad matrices. For several unknowns, let $L_i=\{(x,\langle i,x\rangle):x\in X\}$. This is a matrix term with parameter $D_i$ by the tuple compiler. Extract $W_i=L_i\op W$. Every tuple of matrices is obtained by inserting its entries in the disjoint tagged rows of $W$; unused entries are irrelevant. The same reduction works separately for each block of an alternating prefix. Finite natural tags are fixed by $j$, hence by transport.
+\end{proof}
+
+A second reduction replaces the infinitely many signed systems by one equation. A matrix term is treated as data: a finite \emph{circuit code} $c$ lists its nodes and operations, and a \emph{ledger} records a proposed value for every node in tagged rows of the unknown. One fixed formula checks that the ledger is locally correct, whatever the length of the circuit.
+
+\begin{lemma}[A fixed completion test]\label{lem:fixed}
+There is one fixed relation-matrix term $T_*(W,R,D_c)$ such that reflection of solvability of $T_*=0$ for all finite circuit codes $c$ and parameter banks $R$ is equivalent to reflection of all signed systems.
+\end{lemma}
+\begin{proof}
+A circuit is a finite acyclic list of nodes with operation tags and child indices specifying a matrix term in the original signature. Pack its parameter inputs and a putative value for every node into tagged rows of $R$ and $W$, respectively. A single lower first-order formula $C(c,R,W)$ checks that $c$ is valid and that for every node and pair of lower coordinates the specified incidence value obeys its local operation. For a product node it asserts the equivalence with existence of a common intermediate coordinate; for complement it negates its child's incidence, and for transpose it interchanges the coordinates. Constants and parameter leaves have their exact incidences; the unknown leaf is free. Require the designated root to have all entries zero. Syntax decoding is fixed arithmetic on finite codes. This is one finite formula, regardless of the length of $c$.
+
+At every valid $c$, a completion is equivalent to a solution of the original equation: topological induction through the acyclic list forces the intermediate matrices, and conversely a root solution determines them. Apply Lemma~\ref{lem:tuple} to compile $C$ into a diagonal term. Let $T_*$ be its complement intersected with $D_c$. Its vanishing is exactly correctness of the finite circuit ledger. Packing and extraction commute with the actor; it fixes the code $c$. The preceding lemma completes the reduction.
+\end{proof}
+
+Alternation is added as follows. For $n\ge1$, a \emph{finite alternating matrix game} consists of $n$ alternating quantifier blocks of finitely many matrix variables, beginning existentially, followed by a Boolean combination of matrix equations. Acceptance is the ordinary truth value of that finite prefix over the entire matrix bank. The reductions above remain available: one may use the zero-equation reduction and put a circuit evaluation bank in the last block. Its values are uniquely forced on the relevant tags, so one can existentially require a correct bank or universally require the conclusion for every correct bank according to the last sign. The number of alternations stays the same.
+
+The next theorem places the remaining rungs below $I0$: one block of solvability is $I2$, and all finite depths together give $I1$.
+
+\begin{theorem}[Exact matrix levels]\label{thm:levels}
+Let $B=j^+$ satisfy Theorem~\ref{thm:i3}. Reflection of solvability of the fixed equation in Lemma~\ref{lem:fixed}, for all parameters, is equivalent to $j$ being $\Sigma^1_1$-elementary. More generally preservation and reflection of all $n$-block matrix games is equivalent to $\Sigma^1_n$-elementarity of $j$. Consequently the first condition characterizes $I2$ and the conditions at all finite depths, for one and the same actor, characterize $I1$.
+\end{theorem}
+\begin{proof}
+Each matrix term is a lower first-order binary predicate: products introduce a quantifier over lower points, and Boolean operations and transpose are logical operations on its incidence relation. Equalities of terms assert equality on all lower coordinate pairs. Thus an $n$-block matrix formula translates to a $\Sigma^1_n$ formula, since a matrix variable is a subset of the point domain under pair coding. This direction is preserved and reflected by $\Sigma^1_n$-elementarity.
+
+In the converse, let a projective formula have $n$ alternating blocks of upper-set variables and a lower first-order matrix. Encode an upper set $S\subseteq X$ by its diagonal $D_S\subseteq I$, and relativize matrix quantifiers to diagonals. A lower parameter has its singleton diagonal. Lemma~\ref{lem:tuple} compiles the lower formula, including membership in an upper set, to an accepting diagonal. Its truth on the parameter tuple is a signed equation, by testing the singleton of that tuple. Pairing and singleton transport recover the original truth value. A quantifier over diagonals is precisely a quantifier over upper sets; the prefix is unchanged. Hence $n$ blocks give exactly the stated level. For one block, quantifier-free formulas are finite Boolean combinations of equations, and reflection of existential formulas follows from reflection of finite signed systems. Forward transfer is automatic because $B$ is an injective Boolean homomorphism (injectivity follows from nonemptiness and the singleton test).
+
+Martin's characterization identifies the existence of a $\Sigma^1_1$-elementary rank map with $I2$ \cite[Theorem 2.4]{AD}. Full algebra elementarity identifies $I1$: both lower points and upper subsets are definable inside the algebra as the nonzero singleton diagonals and all diagonals, respectively; lower membership is detected by $D_x\op M\op D_y\ne 0$ and subset membership by $D_x\le D_S$. These definitions interpret mixed lower and upper quantification: replace each lower variable by a singleton diagonal, each upper variable by an arbitrary diagonal, and restrict its quantifier accordingly. Equality of an upper set and a lower point having the same members is expressed by its membership column. Thus full algebra elementarity yields the elementary extension on $V_{\lambda+1}$; the reverse follows by interpretation of the relation algebra inside that rank. Prenex normal form gives full algebra elementarity when every finite level holds for the same map.
+\end{proof}
+
+\subsection{Exact relative size transport}
+Solvability asks whether a solution set is nonempty. The same laws control its size. For a fixed zero circuit write $S_R=\{W:T(W,R)=0\}$. Let $\alpha<\lambda$. The statement that there exist $\alpha$ distinct solutions is an existential upper-matrix statement: pack the entire family into a matrix with rows tagged by $i<\alpha$, and require each slice to be a solution and each distinct pair of indices to differ somewhere. All of these are lower-quantified conditions. The family is packed jointly, as a single witness matrix, so its members are obtained together.
+
+\begin{corollary}[Relative cardinality law]\label{cor:size}
+If $B$ satisfies the $I2$ condition, then for every such circuit and $\alpha<\lambda$,
+\[
+ |S_R|\ge |\alpha|\quad\Longleftrightarrow\quad |S_{B(R)}|\ge |j(\alpha)|.
+\]
+If $|S_R|=\mu<\lambda$, then $|S_{B(R)}|=j(\mu)$; and if $|S_R|\ge\lambda$, the target size is also at least $\lambda$. The relative cardinality law for all circuits conversely implies the $I2$ condition.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:levels} to existence of the packed injective family. For $\mu<\lambda$, test at $\mu$ and $\mu^+$, both below the limit of inaccessible cardinals. Their transported sizes force exactly $j(\mu)$; finite cardinals and zero obey the same test. Cofinality of the images of cardinals below $\lambda$ gives the assertion for large fibers. Taking $\alpha=1$ recovers solvability. Equivalently one may compare the root fiber with the calibrator fiber of singleton diagonals of members of the lower ordinal $\alpha$, defined entirely by the original operations. The source and target comparisons then use the same transported parameters.
+\end{proof}
+
+\section{Ill-founded cores as a matrix operation}\label{sec:core}
+The $I2$ condition also has a formulation in terms of graphs: the actor must transport the part of a relation that carries infinite descending paths. This brings well-foundedness and ordinal ranks into the matrix language, the theme that returns at $I0$ in Section~\ref{sec:i0}.
+
+Orient the edge $xRy$ from a point to a possible next point of a descending path. For a relation $R$ on an actual set, let its \emph{ill-founded core} $C_R$ consist of points admitting infinite $R$-paths. A \emph{core certificate} for $R$ consists of a subset $C$, an ordinal $\eta$, and a function $g:X\setminus C\to\eta$. The conditions are:
+\begin{enumerate}
+\item each $x\in C$ has an $R$-successor in $C$;
+\item there are no edges from $X\setminus C$ into $C$;
+\item every edge within the complement strictly decreases $g$.
+\end{enumerate}
+The first condition keeps paths inside $C$ alive, the second isolates $C$ from its complement, and the third ranks the complement by ordinals. The first two are, respectively, $D_C\le D_C\op R\op D_C\op U$ and $D_{X\setminus C}\op R\op D_C=0$. If $G$ is the graph of $g$ and $L$ the descending order on its ordinal range, the last is $D_{X\setminus C}\op R\op D_{X\setminus C}\le G\op L\op G^\st$. Here the typed range is an actual ordinal, not necessarily a lower point. By dependent choice and ordinal rank recursion such a certificate exists, and conversely it implies $C=C_R$. Canonical ranks result from the additional recursion $g(x)=\sup_{xRy}(g(y)+1)$ on the complement, with empty supremum zero.
+
+\begin{proposition}[Paired core operation]\label{prop:core}
+In the setting of Theorem~\ref{thm:i3}, requiring an actual core certificate for $R$ and $B(R)$ with the latter core equal to the transported diagonal $B(D_{C_R})$ for every $R$ is an alternative characterization of $I2$.
+\end{proposition}
+\begin{proof}
+An elementary point actor already preserves the seriality and no-cross-edge constraints. Well-foundedness of an upper relation, expressed as absence of a coded countable descending path, is a $\Pi^1_1$ property of the rank. Hence a $\Sigma^1_1$-elementary rank map preserves well-foundedness of the complement and transports the core exactly. Conversely core preservation implies preservation of well-foundedness by the empty-core case. The standard well-founded-relation characterization of $\Sigma^1_1$-elementarity at the critical-supremum height (\cite[Lemma 6.13]{Dimonte}) gives $I2$. Equivalently, take an exact rank range represented as a lower well-order cell: its cardinality is at most $|X|$ because every rank below its height is attained; the actual ordinal order type is certified externally. This optional representation does not change the core output.
+\end{proof}
+
+\section{Admitted relation matrices and I0}\label{sec:i0}
+One cannot obtain the next comparison just by playing longer
+games on the same board. The new domain changes the available
+relations. We must also test the well-foundedness of a quotient
+formed from functions that are themselves admitted.
+
+\paragraph{Domain and matrices.}
+We now change the point domain to $D=V_{\lambda+1}=\powerset(V_\lambda)$, put $\mathcal M=L(D)$, and restrict the matrix bank to
+\[
+ \RA^{\mathcal M}(D)=\powerset^{\mathcal M}(D\times D).
+\]
+These are exactly the subsets of $D^2$ belonging to the inner model; we call them, and more generally all sets and functions in $\mathcal M$, \emph{admitted}. The ambient universe has Choice, but we do not assume Choice in $\mathcal M$. Ordinary membership, singleton diagonals, and relative Boolean operations are admitted. From here on $D$ denotes this domain, while $D_S$ and $D_x$ continue to denote diagonal matrices.
+
+\paragraph{Pairing.}
+For pair coding on $D$ use the tagged pair
+\[
+ \langle a,b\rangle_* =\{\langle 0,u\rangle:u\in a\}\cup\{\langle1,u\rangle:u\in b\}.
+\]
+The lower tags and pairs lie in $V_\lambda$, so this is a point of $D$. The two projections are uniformly definable and admitted.
+
+\paragraph{Admitted matrix actors.}
+An \emph{admitted matrix actor} is a map $B$ on $\RA^{\mathcal M}(D)$ preserving the Boolean operations and constants, product
+and transpose, and fixing identity, membership and both of
+the indicated projections. Here we require the expanded laws
+directly. We impose the following further conditions on the point map. Again the point map $J:D\to D$ is elementary by Lemmas~\ref{lem:point} and \ref{lem:tuple}; require movement of an ordinal below $\lambda$ and canonical critical supremum $\lambda$. Put $j=J\upharpoonright V_\lambda$; elementarity relativized to the lower rank gives an elementary rank map. For every upper point $a$, covariance of the lower cuts $a\cap V_\alpha$ shows $J(a)\cap V_{j(\alpha)}=j(a\cap V_\alpha)$. Since the ordinals $j(\alpha)$ are cofinal in $\lambda$, $J(a)$ is its canonical upper extension.
+
+\paragraph{The seed and acceptance.}
+Let $s\in D$ be the graph code of $j$, using lower pair coding; we call $s$ the \emph{seed}. For admitted $S\subseteq D$ define acceptance $\mu(S)=1$ iff $D_s\le B(D_S)$. In words, $S$ is accepted when its transport contains the seed. This is a proper Boolean selector (an external ultrafilter on the admitted subsets); it is the ultrafilter derived from the actor, written in matrix terms.
+
+\paragraph{The ordinal quotient.}
+Here the index set changes. In this subsection a row records
+one value for each point of $D$. It need not be a row of bits
+in the earlier membership matrix.
+
+We call an admitted function on $D$ a \emph{row}, and an admitted subset of $D$ obtained by comparing two rows pointwise a \emph{mask}. For an ordinal $\theta$, write $F_\theta$ for the set of admitted functions $D\to\theta$. With $f\sim g$ when $\mu(\{x:f(x)=g(x)\})=1$, define
+\[
+ [f]<[g]\quad\Longleftrightarrow\quad \mu(\{x:f(x)<g(x)\})=1.\tag{W\ensuremath{_\theta}}
+\]
+The function sets and all pointwise comparison masks are formed in the fixed ambient universe and admitted masks belong to the same inner model $\mathcal M$. Pointwise equality, strict less-than, and strict greater-than partition $D$; a proper Boolean selector accepts exactly one part of this finite partition. Filter intersections prove transitivity and coordinate invariance. Thus the quotient is a strict total order, before adding well-foundedness. Our extra condition, to which we refer as $(\mathrm W_\theta)$, is well-foundedness of this order. We show below that a single set ordinal cap suffices.
+
+Two lemmas prepare the main theorem. The first identifies the quotient of $D$-valued rows with $D$ itself, by evaluating transported graphs at the seed. The second selects witnesses by admitted functions, and takes the place of Choice in the inner model.
+
+\begin{lemma}[Exact low quotient]\label{lem:low}
+For admitted $f:D\to D$, transport of the graph gives an actual function $F_f:D\to D$. The map $f\mapsto F_f(s)$ preserves and reflects accepted equality and membership, is onto $D$, and sends constant $c_y$ to $J(y)$.
+\end{lemma}
+\begin{proof}
+Totality and functionality are the identities $G_f\op U=U$ and $G_f^{\st}\op G_f\le I$. They are preserved. The equality and membership comparison diagonals are $I\cap(G_f\op G_g^\st)$ and $I\cap(G_f\op M\op G_g^\st)$, respectively. Evaluating their images at $s$ gives the asserted equivalences. For constants the graph is $U\op D_y$.
+
+For surjectivity, use the definable inverse lookup for the canonical upper extension of a lower graph code. Given $k\in D$, interpret it as a possible graph on lower points and form the candidate extension on upper sets by union of its outputs on all bounded rank cuts. When the graph is invalid, use a default whenever there is no unique inverse. For each $y\in D$, let $f_y(k)$ be the unique inverse of $y$ under this candidate, if it exists, and $\varnothing$ otherwise. This is a function whose graph is definable from $y$ by a fixed first-order formula on the actual point structure $D$: rank cuts and individual bounded outputs are points, and their union is an upper set. In particular it is admitted in $L(D)$. The parameterized tuple compiler implies that its transported graph is the graph for parameter $J(y)$. At $k=s$ the candidate is exactly $J$, so the unique inverse of $J(y)$ is $y$. Consequently $F_{f_y}(s)=y$.
+\end{proof}
+
+\begin{lemma}[Dependent section selection]\label{lem:section}
+For every admitted relation $R\subseteq D^2$ with projection $\pi R=\{x:\exists y\ R(x,y)\}$,
+\[
+ \mu(\pi R)=1\quad\Longleftrightarrow\quad
+ \exists f\in\mathcal M\ (f:D\to D\ \land\ \mu(\{x:R(x,f(x))\})=1).
+\]
+\end{lemma}
+\begin{proof}
+The forward condition says that $s$ belongs to the transported projection, since its diagonal is $I\cap(R\op U)$. Choose $y$ with $(s,y)\in B(R)$, and use the admitted row $f_y$ of Lemma~\ref{lem:low}. Its transported graph contains $(s,y)$, so the projection of $B(R\cap G_{f_y})$ contains $s$. This is exactly acceptance of the required section. The other implication is monotonicity. In particular no choice function for all fibers in the inner model has been assumed.
+\end{proof}
+
+The main theorem of this section is an ultrapower argument. From an admitted matrix actor, the proof forms the quotient of admitted functions by $\mu$, proves \L o\'s's theorem with Lemma~\ref{lem:section} in place of Choice, uses $(\mathrm W_\theta)$ to collapse the quotient to a transitive class, and identifies that class with $L(D)$. The opposite direction restricts a given $I0$ embedding to the admitted relations.
+
+\begin{theorem}[Admitted matrices characterize $I0$]\label{thm:i0}
+At the canonical height, $I0$ is equivalent to existence of an admitted matrix actor as above with $(\mathrm W_\theta)$ well-founded for every ordinal $\theta$.
+\end{theorem}
+\begin{proof}
+For the converse form the class quotient of all admitted functions $f:D\to\mathcal M$ by equality acceptance, with membership defined by acceptance of $\{x:f(x)\in g(x)\}$. Use least-rank (Scott) representative sets to make quotient elements set codes. We give the existential step of \L o\'s's theorem to explain why admitted dependent sections suffice instead of Choice. There is a definable class coding of $L(D)$ by $\Ord\times D$. Explicitly, in the initial base use one $D$-point or the distinguished name of $D$. At a successor definability stage each object is specified by its stage ordinal, finite formula index and finitely many earlier parameters; substitute codes for their definitions. This yields a finite definition tree with ordinal stage labels, finite syntax and finitely many base points. At limits an object is from an earlier stage. Code the finite tree of ordinal labels and formula indices by an ordinal (finite ordinal sequences have a definable injective ordinal coding), and its finite tuple of base points by repeated tagged $D$ pairing. Evaluation of each valid code is a definable class function: set-stage and set-satisfaction histories provide the witnesses. The induction is on the relative constructible stages; it does not require choosing a name for every object. For a fixed standard formula $\phi$ let $A$ be the accepted set on which an existential witness exists. The admitted relation of pairs $(x,d)$ such that some ordinal code with $d$ describes a witness has projection $A$. Lemma~\ref{lem:section} chooses an admitted section on an accepted subset. For each selected $d$, take the least ordinal code of a witness, assigning $\varnothing$ on the complement. Separation and Replacement for the one fixed formula construct the row. The other logical steps follow from the Boolean selector and induction. Thus the constant-row map into the quotient is elementary, without a uniform proper-class satisfaction predicate.
+
+The quotient is setlike: all members of a row $f$ have equivalent representatives taking values in the set $\bigcup\operatorname{ran}(f)\cup\{\varnothing\}$, and the same argument with transitive closures handles all descendants. It is extensional by \L o\'s. An external descending chain would, on choosing representatives, give descending accepted ranks $r_n(x)=\operatorname{rank}(f_n(x))$, whose ranges lie in a common external ordinal cap. This contradicts $(\mathrm W_\theta)$. The quotient therefore collapses to a transitive class $N$, and the constant map $i$ to this class is elementary. Its ordinal map is increasing and hence $i(\alpha)\ge\alpha$; transitivity gives all ordinals in $N$. The members of $i(D)$ are precisely the classes of $D$-valued rows, since one can modify any representative outside the accepted membership set. Lemma~\ref{lem:low} identifies their collapse with the actual $D$, and identifies movement of a constant ordinal below $\lambda$ with that of $J$. Thus $i(D)=D$ and $i$ is nontrivial below $\lambda$.
+
+Finally $\mathcal M$ satisfies the relative constructibility assertion with parameter $D$. By elementarity $N$ satisfies the same assertion with $i(D)=D$. A transitive class with all ordinals and the same base constructs the same relative $L$ hierarchy (set-sized satisfaction and successor definability are absolute). Therefore $N=L(D)=\mathcal M$. This gives $I0$.
+
+Conversely, for an actual elementary class embedding $i:L(D)\to L(D)$ at the canonical height, take its restriction to the admitted set-sized relation bank in the ambient universe. Here we use the ordinary ambient class-embedding convention, in which this set restriction exists (equivalently use the ambient collection of its set-indexed graph); there is no assertion of inner-model amenability. All its operations and constants are definable from $D$, which is fixed. The induced point map is $i|D$ and the seed $s$ is the lower graph. For each admitted ordinal-valued row $f$, comparison of classes is exactly comparison of actual ordinal evaluations $i(f)(s)$. The quotient order embeds into an actual ordinal and is well-founded at every cap. This proves the reverse.
+\end{proof}
+
+\subsection{One explicit ordinal cap}
+Theorem~\ref{thm:i0} quantifies over all ordinals $\theta$. This can be reduced to a single test of a set-sized quotient: an ill-founded quotient at any cap can be compressed, by a hull and its transitive collapse, to one below the ambient successor of $|D|$, with admission of the rows preserved. The argument uses ambient ZFC, in particular Choice for downward L\"owenheim--Skolem and for extracting external descending countable chains, not Choice in the inner model.
+
+\begin{theorem}[Cardinal compression]\label{thm:cap}
+Let $\nu=|D|^+$ in the ambient universe. The condition $(\mathrm W_\nu)$ is equivalent to all $(\mathrm W_\theta)$. In particular a fixed ordinary set axiom characterizes $I0$ by admitted matrix laws and this one well-foundedness condition.
+\end{theorem}
+\begin{proof}
+Suppose some quotient is ill-founded. Choose an external countable sequence $(f_n)$ of admitted ordinal-valued rows with a common codomain $\theta$ and with every comparison $f_{n+1}<f_n$ accepted. For each row choose a set-sized certificate of its relative constructibility: a sequence of stages of the $L(D)$ hierarchy through a stage containing it, including satisfaction witnesses for its definability steps. Take a sufficiently large limit $\zeta$ containing $D,\theta$, the external sequence and the witnesses for these fixed certificate assertions. By downward L\"owenheim--Skolem choose $H\prec V_\zeta$ containing $D$ as an element and pointwise, $\theta$ and the external sequence, with $|H|=|D|$. All integers are fixed. Let $\pi:H\cong N$ be its transitive collapse.
+
+Since $D$ is transitive, $\pi$ fixes its points. For each $n$ and $x\in D$, evaluation is preserved, giving $\pi(f_n)(x)=\pi(f_n(x))$. The ordinal $\theta'=\pi(\theta)$ has cardinality at most $|D|$, hence $\theta'<\nu$. Ordinal comparisons are unchanged on the common domain. We must also preserve admission: by elementarity the collapsed row has a constructibility certificate in $N$ with base $D$. Such a certificate is absolute in this transitive structure. Its set-sized satisfaction agrees by induction on actual finite syntax; all finite parameter tuples and $\omega$ are present, since the collapse inherits finite tuple formation from the elementary hull of the limit rank. To see that successor definability does not miss subsets, for each fixed finite formula and actual set stage, Separation on that stage holds already in the limit rank (the resulting subset has bounded rank), hence also in the hull and its collapse by elementarity. Thus every actual definable subset with parameters from the stage is present, and each coded subset is an actual definable subset. Successor Def and limit unions are therefore exact. Induction along the certificate verifies an actual relative-constructible stage containing the row. Hence each $\pi(f_n)$ is in $L(D)$.
+
+View these rows as mapping into $\nu$. Each adjacent comparison subset of $D$ is exactly the original subset, not an isomorphic copy. They thus form a descending accepted sequence at cap $\nu$. The opposite implication is immediate.
+\end{proof}
+
+\paragraph{Scope of the $I0$ characterization.}
+This cap is a set-theoretic cardinal, not a bound on a numerical finite multiplication table. These semantic equivalences present known embedding existence assertions as matrix laws; by themselves they establish neither arithmetic conservation over a weaker base nor a computable finite-table growth characterization. The admitted matrix algebra on $D$ is essential, and the full external matrix algebra on $D$ must not be substituted for it. In particular the dependent-section law is a law about functions in $L(D)$, and the global rank test controls comparisons of admitted ordinal-valued rows. This is the extra strength supplied at the last step.
+
+\section{Finite banks and left-distributive application}\label{sec:finite}
+A finite collection of relations exposes only some of the tests
+used above. We can record those tests exactly while keeping track
+of which conclusions used the full collection of relations.
+
+\paragraph{Finite full banks.}
+A finite full relation bank cannot have omitted points under a self-actor: the singleton map of Lemma~\ref{lem:point} is injective and hence surjective. Every relation is a finite union of atoms, so the whole actor is the induced permutation on matrix entries. Likewise a unital homomorphism between two finite full banks cannot have omitted target points: the source identity is a finite join of its singleton diagonals. Its image is the full target identity, and each image diagonal is singleton. A finite approximation must therefore use more than faithful finite full self-banks.
+
+\paragraph{Application.}
+There is a concrete connection with ordinary embedding application. For rank embeddings $j,k$ at the same $\lambda$, let $G_k$ be the lower graph of $k$, and write $B_j$ for the actor induced by $j$. Then $B_j(G_k)$ is the graph of $j\cdot k$, the usual application obtained by transporting bounded restrictions. This follows by cofinal union of their bounded graphs. The resulting operation on graphs obeys the usual left-distributive identity, since canonical graph application is equivariant under elementary transport (see \cite{Laver}). By contrast, reflection of zero equations uses all available relation matrices, and the final admitted quotient involves ordinal rank. Indeed the application algebra of weakly proper $I0$ embeddings has the same restriction algebra on $V_\lambda$ (\cite[Remark 3.5]{LD}), another reason not to identify the extra axioms with a new bare application identity.
+
+The membership matrix makes the initial algebraic language
+small. On the full domain its preservation, with intersection,
+complement and product, determines the induced map on points.
+To compare the stronger requirements we have to track where
+witnesses may be chosen. At the admitted level the quotient
+of ordinal-valued functions requires a separate test of
+well-foundedness.
+
+\section*{Acknowledgment}
+An OpenAI assistant developed the mathematics and prepared the manuscript under the author's research direction.\par
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Laver} R. Laver, \emph{On the algebra of elementary embeddings of a rank into itself}, Advances in Mathematics 110 (1995), 334--346; preprint \href{https://arxiv.org/abs/math/9204204}{arXiv:math/9204204}.
+\bibitem{AD} A. Andretta and V. Dimonte, \emph{The iterability hierarchy above I3}, Archive for Mathematical Logic 58 (2019), 77--97; \href{https://arxiv.org/abs/1712.03877}{arXiv:1712.03877}.
+\bibitem{Dimonte} V. Dimonte, \emph{I0 and rank-into-rank axioms}, \href{https://arxiv.org/abs/1707.02613}{arXiv:1707.02613} (2017).
+\bibitem{LD} V. Dimonte, \emph{LD-algebras beyond I0}, Notre Dame Journal of Formal Logic (2019), \href{https://doi.org/10.1215/00294527-2019-0009}{doi:10.1215/00294527-2019-0009}.
+\end{thebibliography}
+\end{document}

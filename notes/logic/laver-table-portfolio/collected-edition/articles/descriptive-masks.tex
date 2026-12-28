@@ -1,0 +1,936 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\Good}{\operatorname{Good}}
+\newcommand{\Ord}{\operatorname{Ord}}
+\newcommand{\rk}{\mathrm{RK}}
+\newcommand{\DRK}{D_{\rk}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\WF}{\mathrm{WF}}
+\hypersetup{pdftitle={The Analytic Boundary of Finite Normal-Measure Towers},pdfauthor={Mira}}
+\title{The Analytic Boundary of Finite Normal-Measure Towers}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\setlength{\emergencystretch}{2em}
+\begin{abstract}
+In a proper relative Icarus source with literal full $V_{\lambda+1}$
+and the specified small choice and dependent choice, finite products
+of normal ordinal ultrafilters on cardinal scales strictly above
+$\lambda$ followed by arbitrary Rudin--Keisler
+couplings give $U(j)$-representations of exactly the $\lambda$-analytic
+subsets of $V_{\lambda+1}$, using the partial-domain convention of
+Cramer. Here $\lambda$ is an uncountable strong limit of
+countable cofinality, $|V_\lambda|=\lambda$, and the topology observes
+successive bounded-rank cuts. The upper bound comes from a finite
+canonization: every coupled row reduces to a finite ordered list of
+normal factors, and each coherent projection selects coordinates by
+an increasing injection. A tower succeeds exactly when the countable
+direct limit of these lists is well ordered. The converse already uses
+principal rows. We construct a single $\lambda$-coanalytic diagonal
+mask outside this class. Its least ambient witness alphabet has
+cardinality $\lambda^+$, yet it is representable by the unrestricted
+relative $U(j)$ measures. Every such representation uses a row
+outside the finite normal-product class on every successful witness
+for at least one accepted input. This separates the expressive power
+of a particular measure grammar from that of the full representation
+theory without requiring a stronger rank-into-rank axiom.
+\end{abstract}
+
+\section{How much can a row of measures remember?}
+
+Let $A=V_{\lambda+1}=\Pow(V_\lambda)$. A subset $Z\subseteq A$
+may be specified by a test that observes progressively larger rank
+cuts of an input $x\in A$, assisted by a second point $y\in A$.
+At each pair of cuts the test declares a measure on finite tuples of
+witnesses. The measures must agree under projection to earlier cuts.
+A pair $(x,y)$ succeeds when the resulting sequence of measures has a
+well-founded tower, and $x$ is accepted when some $y$ succeeds.
+We call the set of accepted inputs a \emph{mask}. This is the form of
+Woodin's $U(j)$-representation theory at a rank-into-rank height.
+
+Can one use just finite products of normal ordinal measures to
+supply all of these rows? There is no immediate reason why this should
+be restrictive. We allow different ordinal scales strictly above $\lambda$, arbitrary high
+target sets, and arbitrary read functions at every row. For example,
+if $W$ is a normal ultrafilter on an ordinal cardinal $\theta$,
+one can take two successively $W$-large ordinals and read from them
+some object of much higher rank. The pushforward measure remembers
+the read object, not the pair that produced it. Its labels need not
+look like ordinals at all.
+
+The question is what a coherent tower can recover from such read
+objects, rather than how many different objects a row can label.
+We show that, modulo sets of measure zero, they behave like finite
+ordered lists of coordinates. A projection between rows only
+forgets some coordinates. Suppose a row with two coordinates is
+extended to a row with three. If the old coordinates are retained
+as the first and third, then the operation inserts a point between
+them. Starting with a singleton and inserting a fresh largest
+coordinate forever produces the order~$\omega$. Starting with a
+singleton and always inserting a fresh smallest coordinate instead
+produces the reverse order~$\omega^*$. Each finite row is correctly
+formed, but the second tower cannot admit a coherent tuple of
+increasing ordinals along the entire sequence. In the first tower
+one can meet every prescribed sequence of measure-one requirements.
+The same distinction holds for arbitrary finite insertion maps,
+even when the original coordinates are hidden by nonlinear read
+functions.
+
+This observation makes a descriptive-set-theoretic comparison
+possible. A whole roster of finite dimensions and injections is
+small enough to be recorded by one element of $A$. The acceptance
+test on the resulting countable order is simpler than it might
+first appear: well-foundedness of countable relations is already
+$\lambda$-Borel because $\lambda$ is uncountable. Thus existential
+quantification over $y$ gives the $\lambda$-analytic pointclass,
+not an extra projective level. Conversely, an ordinary closed
+tree representing a $\lambda$-analytic mask needs no nonempty
+coordinate lists at all. The classification isolates exactly what
+the finite normal-product restriction can express.
+
+The precise results are as follows. We work in ambient ZFC, with
+$\lambda>\omega$ strong limit, $\operatorname{cf}(\lambda)=\omega$
+and $|V_\lambda|=\lambda$. The first two assertions are purely
+ambient; the third is in the relative setting specified in
+Section~\ref{sec:relative}.
+\begin{theorem}[Expressive boundary]\label{thm:main}
+\begin{enumerate}
+\item The masks accepted by finite-coordinate cut diagrams
+are exactly the $\lambda$-analytic subsets of $A$.
+\item There is an explicit mask $\DRK$ which is $\lambda$-coanalytic
+but not $\lambda$-analytic. The least size of an ambient alphabet,
+counted among infinite cardinals at least $\lambda$, for a height-$\omega$
+tree representing $\DRK$ is exactly $\lambda^+$.
+\item In a proper relative Icarus source with literal full low
+carrier $A$ and the small-choice and dependent-choice hypotheses
+of Section~\ref{sec:relative}, use $U(j)$-representations with
+Cramer's partial row domains. The masks represented by towers
+all of whose rows are admitted
+Rudin--Keisler images of finite products of complete uniform
+normal ordinal ultrafilters, each factor on a cardinal scale strictly
+above $\lambda$, are exactly the ambient
+$\lambda$-analytic masks. Nevertheless $\DRK$ has a $U(j)$-representation
+in that very source. For each such representation there is an accepted
+input for which every successful witness uses a row outside the
+finite normal-product class.
+\end{enumerate}
+\end{theorem}
+
+The proof separates three issues. We first classify the finite
+coordinate diagrams in the ambient topology, without a large-cardinal
+assumption. We then prove the reduction of finite normal-measure
+couplings to those diagrams. Finally, Woodin's bounded propagation
+theorem in relative Icarus models supplies a representation of the
+diagonal by the unrestricted $U(j)$ measures. This last step uses
+an established representability theorem, not a new assumption about
+a higher sharp. We use the generalized descriptive set theory of
+Dimonte and Motto Ros \cite{DMR} and the definitions and relative
+propagation results presented by Cramer \cite{Cramer}.
+The accompanying research development is recorded in \cite{companion}.
+
+\section{A low finite-coordinate test}\label{sec:grammar}
+
+Write $D=V_\lambda$. A rank cut is the observation
+$x\mapsto x\cap V_\alpha$ for some $\alpha<\lambda$.
+The \emph{rank-cut topology} on $A$ has the basic clopen sets
+\[
+  N_{\alpha,a}=\{x\in A:x\cap V_\alpha=a\},
+  \qquad a\subseteq V_\alpha.
+\]
+Fix any increasing cofinal sequence of cut ordinals to present
+this topology as a countable product of discrete blocks.
+Each block has cardinality less than $\lambda$: if
+$|V_\alpha|$ were at least $\lambda$ for some $\alpha<\lambda$,
+then $|V_{\alpha+1}|>\lambda$, contrary to $|D|=\lambda$.
+The block sizes can be chosen to be unbounded in $\lambda$,
+since otherwise the union of the ranks would have size less
+than $\lambda$. It follows that $A$ is a completely metrizable
+space of weight $\lambda$ (a $\lambda$-Polish space in the sense
+of \cite{DMR}). Products of finitely many copies have the same
+property. A $\lambda$-Borel set is obtained from open sets by
+complements and well-ordered unions of length at most $\lambda$.
+A $\lambda$-analytic subset of a $\lambda$-Polish space is the projection
+of a closed set with auxiliary coordinate in the generalized Baire
+space $\lambda^\omega$, with its product of discrete topologies.
+We also use the empty analytic set. These conventions agree with
+\cite[Definition 5.1.1 and Proposition 5.1.2]{DMR}.
+Since $2^{<\lambda}=\lambda$, $\lambda$-Borel sets are
+$\lambda$-analytic, and projections of $\lambda$-analytic sets
+between such spaces are $\lambda$-analytic
+\cite[Corollaries 4.3.3 and 4.3.4, Section 5.1 and Proposition 5.2.1]{DMR}.
+
+\begin{definition}[Finite-coordinate cut diagram]\label{def:diagram}
+A code $c\in A$ specifies:
+\begin{enumerate}
+\item a strictly increasing cofinal sequence $(\alpha_n)_{n<\omega}$
+of ordinals below $\lambda$;
+\item a partial domain of rows $r=(a,b,n)$ with
+$a,b\subseteq V_{\alpha_n}$, and a unique natural dimension $m_r$ for
+each valid row;
+\item for each used successive parent-to-child edge $r\to s$,
+a strictly increasing injection
+\[
+    \iota_{r,s}:\{0,\ldots,m_r-1\}\longrightarrow
+                 \{0,\ldots,m_s-1\}.
+\]
+The parent of $s=(a',b',n+1)$ is
+$r=(a'\cap V_{\alpha_n},b'\cap V_{\alpha_n},n)$.
+\end{enumerate}
+A branch for $(x,y)$ uses the rows
+\[
+  r_n=(x\cap V_{\alpha_n},y\cap V_{\alpha_n},n).
+\]
+It is valid when the cut roster, every used row and every
+successive edge are specified uniquely and correctly.
+Unspecified or malformed data reject the branch. On a valid
+branch let $L(c,x,y)$ be the direct limit of these finite
+linearly ordered coordinate sets along the injections.
+Put
+\[
+ \begin{aligned}
+ \Good(c,x,y)&\ \Longleftrightarrow\
+    \text{the branch is valid and } L(c,x,y)\text{ is well ordered},\\
+ \Acc(c,x)&\ \Longleftrightarrow\ (\exists y\in A)\,\Good(c,x,y).
+ \end{aligned}
+ \tag{1}\label{eq:accept}
+\]
+All row data outside the branch are immaterial. An invalid
+cut roster rejects every branch.
+\end{definition}
+For the coding, use disjoint natural tags for the cut list, the row
+domain, dimensions and edge arrows. Finite tuples of elements of
+$D$ can be coded into $D$ by ordinary set pairing, since $\lambda$
+is a limit ordinal. Every cut object belongs to $D$, and the set of
+all possible finite tagged labels has size at most $\lambda$.
+A set of such labels is literally a subset of $D$. There is no
+assumption that a measure or a high target object fits in this code.
+
+A direct-limit point is represented by some $(n,i)$ with
+$i<m_{r_n}$. To compare two points, move both coordinates to a
+common later row and compare their positions there. Because the maps
+are increasing injections, moving farther does not change this
+comparison. Different representatives may describe the same limit
+point, but the strict comparison is unchanged. A descending
+$\omega$-sequence of limit points exists if and only if some
+sequence of natural-pair representatives is strictly descending
+under this comparison. All such sequences have codes in $A$.
+
+The following calculation explains why the code test is analytically
+small despite using a well-order test.
+
+\begin{lemma}\label{lem:upper}
+The relation $\Good$ is $\lambda$-Borel on $A^3$. Consequently
+$\Acc$ is $\lambda$-analytic on $A^2$.
+\end{lemma}
+\begin{proof}
+For fixed $n$ and $\alpha<\lambda$, declaring the $n$th cut to be
+$\alpha$ is a membership test in the subset $c$ of $D$, hence
+clopen. For any fixed $a,b\subseteq V_\alpha$, the equalities
+$x\cap V_\alpha=a$, $y\cap V_\alpha=b$ are clopen. Across all
+possible values of $\alpha$, there are at most $\lambda$ choices
+of the data $(\alpha,a,b)$. Similarly, any fixed dimension
+or injection is indicated by one finite tag, and there are
+only countably many possibilities per row or edge. Uniqueness,
+existence and correctness are therefore $\lambda$-Borel tests.
+Cofinality is the conjunction over $\beta<\lambda$ of tests that
+some $\alpha_n>\beta$. The validity of a branch is thus
+$\lambda$-Borel.
+
+On valid branches, transfer the strict order of the direct limit to
+the countable set of possible representative pairs. Each comparison
+bit is $\lambda$-Borel: the finite row data on the path to a
+common stage give a $\lambda$-Borel case distinction for its value.
+Use the empty relation on invalid branches, and consider the resulting
+relation as an element of $2^{\omega\times\omega}$ via a fixed
+enumeration of the representatives. Its bits are $\lambda$-Borel,
+so the map into this ordinary Polish space is $\lambda$-Borel.
+
+Within $2^{\omega\times\omega}$ the well-founded relations form an
+ordinary coanalytic set, but here they form a $\lambda$-Borel set.
+Indeed for each countable ordinal $\xi$ the test that the entire
+relation disappears by stage $\xi$ of iterative removal of minimal
+points is ordinary Borel. This follows by recursion on $\xi$:
+successor stages take countable conjunctions over predecessors and
+limit stages take countable unions of removal tests.
+Every well-founded relation on a countable set has countable
+rank. Hence well-foundedness is a union of $\omega_1$ ordinary
+Borel tests. Since $\omega_1\leq\lambda$, this is $\lambda$-Borel.
+Duplicate representatives or unused natural pairs introduce no
+descending sequence. Pull back the well-foundedness test and
+intersect with branch validity to obtain $\Good$.
+The assertion about $\Acc$ follows by projection.
+\end{proof}
+
+\section{The converse and the exact diagonal alphabet}\label{sec:diagonal}
+
+The upper bound is sharp even when every row has dimension zero.
+In that case there is one empty injection per valid edge, so the
+limit order is empty and always well ordered. The sole restriction
+on a pair $(x,y)$ is whether all its cuts belong to the valid
+row domain.
+
+\begin{lemma}\label{lem:lower}
+Every $\lambda$-analytic mask $Z\subseteq A$ is
+$\{x:\Acc(c,x)\}$ for one dimension-zero code $c\in A$.
+\end{lemma}
+\begin{proof}
+Write $Z$ as the projection of a closed set
+$C\subseteq A\times\lambda^\omega$. We first embed $\lambda^\omega$
+as a closed subspace of $A$, so that its witness can be an
+actual rank point $y\in A$.
+
+Present $A$ as the product of discrete rank blocks described
+above. It contains a closed discrete subspace of size $\lambda$:
+partition an abstract copy of $\lambda$ into countably many
+pieces, each small enough to be injected into a chosen later
+block. In a sufficiently large first block use distinct tags
+$n<\omega$. A point in piece $n$ has tag $n$, its injected
+value in that piece's chosen block, and the zero value in all
+other blocks. For any fixed tag this is a closed discrete family,
+and distinct tags are separated in the discrete first block.
+The whole family is closed and discrete. Partition the
+countable block indices into countably many disjoint infinite
+subsequences, each still with block cardinalities cofinal in
+$\lambda$, and perform the construction separately in every
+subproduct. Their product is a closed copy of $\lambda^\omega$
+in $A$. Thus $C$ is carried homeomorphically to a closed subset
+$C'\subseteq A^2$.
+
+Fix cofinal cuts and declare a row $(a,b,n)$ valid precisely
+when it is the pair of cuts of a point of $C'$. This domain
+is prefix closed and has a code in $A$. A complete pair has
+all its rows valid exactly when it belongs to $C'$: otherwise
+the complement of $C'$ contains a basic open neighborhood
+of the pair, eventually seen by the cuts. Assign dimension
+zero and every required empty injection. Then (1) accepts
+precisely the projection of $C'$, namely $Z$.
+\end{proof}
+
+Together Lemmas~\ref{lem:upper} and \ref{lem:lower} prove part~1 of
+Theorem~\ref{thm:main}. The same code space now permits a diagonal
+test:
+\[
+              \DRK=\{c\in A:\neg\Acc(c,c)\}.                 \tag{2}
+\]
+It is $\lambda$-coanalytic because the diagonal map is continuous
+and $\Acc$ is $\lambda$-analytic. It cannot be $\lambda$-analytic.
+Otherwise Lemma~\ref{lem:lower} supplies a code $c_0$ accepting
+itself exactly when $c_0$ is in $\DRK$, contradicting (2).
+In particular $\DRK$ is neither empty nor all of $A$.
+
+We can also measure the alphabet needed by any ordinary tree for
+this mask. Fix cofinal rank cuts and let $\sigma(Z)$ be the least
+infinite cardinal $\nu\geq\lambda$ for which there is an ambient
+height-$\omega$ tree of input cuts and witness labels in an
+alphabet of size at most $\nu$, with projection $Z$. Equivalently,
+$Z$ is the projection of a closed subset of $A\times\nu^\omega$.
+Indeed a closed set yields the tree of its finite cuts, and every
+such tree yields a closed branch space. The minimum exists:
+one may use a separate constant witness label for every accepted
+point. This is a measurement in ambient ZFC, without requiring
+a measure, an admitted ordinal coding in an inner model, or a
+homogeneity property.
+
+\begin{theorem}[Exact alphabet]\label{thm:alphabet}
+$\sigma(\DRK)=\lambda^+$.
+\end{theorem}
+\begin{proof}
+A tree on alphabet of size at most $\lambda$ would make
+$\DRK$ $\lambda$-analytic, which it is not. For the other
+direction apply the generalized Lusin--Sierpi\'nski theorem
+\cite[Theorem 5.2.3]{DMR}: a $\lambda$-coanalytic set is a union
+of $\lambda^+$ many $\lambda$-Borel sets. The theorem is
+formulated for $\lambda^\omega$; $A$ embeds closedly in
+$\lambda^\omega$ by injecting each of its discrete blocks into
+the discrete alphabet $\lambda$, so it applies here on restricting
+the decomposition to that copy of $A$.
+Write $\DRK=\bigcup_{\xi<\lambda^+} Z_\xi$ accordingly.
+In ambient ZFC choose one $\lambda$-alphabet tree
+for each $Z_\xi$, which is possible by $\lambda$-Borel
+analyticity. Reserve the first witness label to specify
+$\xi<\lambda^+$. Subsequent labels specify a branch through
+the chosen tree. More explicitly, use a tree which reads
+one extra input cut before starting that chosen witness
+sequence; discard the extra cut in the branch test. Each
+branch chooses exactly one $\xi$ in its first label.
+At step $n\geq 1$ test the first $n-1$ input cuts against
+the first $n-1$ labels after $\xi$. Its projection is
+$\bigcup_{\xi<\lambda^+} Z_\xi$ and its alphabet has cardinality at most $\lambda^+$. This gives
+the matching upper bound.
+\end{proof}
+
+The alphabet bound answers a topological question. It does not
+by itself show that the roster of $\lambda^+$ many trees is
+available inside a relative constructible model. The remaining
+sections relate this distinction to actual measures.
+
+\section{Canonizing finite products of normal measures}\label{sec:canon}
+
+The algebraic reason for the upper classification is that a
+finite product of normal measures has rigid ordinal coordinates.
+We will need this even when its pushforward measure is defined
+on an unrelated high object set. We work internally in a
+transitive ZF model with the small choices specified below.
+For this section all measures and maps are sets of that model.
+
+For a uniform normal $\theta$-complete ultrafilter $W$ on an
+cardinal ordinal $\theta>\lambda$, normality means that every
+regressive ordinal-valued function on a $W$-positive set is
+constant on a $W$-positive subset. Equivalently diagonal
+intersections of admitted $\theta$-rosters of positive sets
+are positive. A finite \emph{word} of such measures
+$\mathbf W=(W_0,\ldots,W_{m-1})$ defines the ordered Fubini
+product $W_0\otimes\cdots\otimes W_{m-1}$, denoted $W_{\mathbf W}$,
+on the corresponding ordinal tuple space, with the quantifiers
+taken in that order. The empty word gives the principal measure
+on the empty tuple. We order words by increasing cardinal
+scales, keeping the original order within one scale. This causes
+no restriction: if $\theta<\eta$, the $\eta$-complete measure
+can simultaneously decide the $\theta$ many sections of any
+binary relation on $\theta\times\eta$. This makes the two
+Fubini integrations commute after transposing coordinates.
+The argument applies to adjacent coordinates with all preceding
+coordinates fixed and all succeeding coordinates integrated.
+
+Given a measure $U$ on $S$ and a map $f:S\to T$, its
+Rudin--Keisler image $f_*U$ is the measure on $T$ defined by
+$B\in f_*U$ if and only if $f^{-1}(B)\in U$.
+Two measures are isomorphic on positive sets when there are
+pushforward maps in both directions which are inverse almost
+everywhere.
+
+Benhamou and Gitik \cite[Lemma~2.4]{BG} give the corresponding
+canonical-coordinate result for finite sorted normal-measure
+products in the ambient setting. We include the argument with
+our internal selection hypotheses, since the coherent tower
+classification uses it in the relative model.
+
+\begin{lemma}[Finite canonization]\label{lem:canon}
+Let $\mathbf W$ be a finite sorted word of internally complete,
+uniform, normal ordinal ultrafilters, all on scales greater than
+$\lambda$. For any admitted map $f$ from its tuple space to any
+admitted target set, $f_*W_{\mathbf W}$ is isomorphic on positive
+sets to the product of an ordered subword of $\mathbf W$.
+\end{lemma}
+\begin{proof}
+We give the finite equality-pattern argument because the
+target set need not have any ordinal structure.
+
+First, for a single normal measure on $\theta$, every finite
+coloring of increasing $k$-tuples has a positive homogeneous
+set. Induct on $k$. For a prefix of length $k-1$, use the
+unique positive color of its last-coordinate section. Make
+that prefix coloring constant by induction. For each $\beta<\theta$
+intersect all the positive sections whose prefix entries are all at most
+$\beta$; there are fewer than $\theta$ possible finite prefixes.
+A diagonal intersection of this roster is positive by normality.
+Intersect it with the positive set produced by the prefix
+induction. Every increasing tuple from the result has the
+chosen color.
+
+This argument works for a finite roster of normal measures on
+a common scale, regarding distinct measures as distinct colors.
+First separate distinct measures by pairwise disjoint positive
+sets: for each pair take a set positive in one measure with
+complement positive in the other, and intersect finitely many
+tests for each measure. For a fixed sequence of measure colors,
+perform the same induction, using the last coordinate's measure
+for its sections and its diagonal intersection. Shrink each
+color's positive set as needed; when a color repeats, intersect
+its previous and new sets. This produces homogeneous eligible
+tuples of the given color pattern. All eligible finite patterns
+are realized, because the positive sets of uniform measures
+are unbounded in the common ordinal scale.
+
+For several scales, restrict each higher-scale positive set to
+ordinals above all smaller scales. Induct on the number of
+scales. For each tuple from the smaller scales, run the
+preceding common-scale homogenization on the largest scale.
+Its construction after fixing the color separation sets is
+deterministic: it uses positive section colors, intersections
+and diagonal intersections. Thus its output sets form a
+roster indexed by the earlier tuples. The roster has size
+less than the largest scale, so completeness allows a single
+positive intersection for each largest-scale color. The
+remaining finite coloring of earlier tuples is handled by the
+induction hypothesis. It follows that one can make a finite
+coloring constant on eligible tuples with fixed colors at all
+scales.
+
+Now apply these results to equality of two values of $f$,
+for every possible joint equality-and-order pattern of two
+source tuples. There are only finitely many patterns.
+In a common scale, shared entries must have the same
+measure color; entries in different scales have already
+been separated. On intersecting the finitely many positive
+sets just constructed, equality of the two $f$-values depends
+only on their joint pattern.
+
+We use an elementary consequence of this invariance.
+For each scale, take a copy of the rational order partitioned
+into finitely many dense colors corresponding to that scale's
+measures. Interpret equality of $f$-values as an equivalence
+relation $E$ on the colored increasing tuples in these
+rational orders. Every finite pattern, including the patterns
+of triples needed for transitivity, occurs in the corresponding
+positive sets. Thus $E$ is well defined and invariant under
+increasing color-preserving automorphisms in each scale.
+
+Call a position inessential if some pair of $E$-equivalent
+tuples differs only at that position; then every such pair
+is equivalent, by invariance. Suppose $s\,E\,t$ and
+$s_i\ne t_i$. Extend the coordinate map $s\mapsto t$
+to increasing color-preserving automorphisms by the rational
+back-and-forth argument. Iterating this map preserves $E$.
+Choose an iterate in which the moved $i$th entry avoids all
+the finitely many original entries of its scale. A further
+automorphism fixes the original tuple and all other entries
+of the iterated tuple but moves just the $i$th entry within
+its dense color, without crossing any fixed point.
+The two iterated tuples are both $E$-equivalent to the
+original one, so $i$ is inessential. Conversely, tuples
+that agree on every essential position can be joined through
+one-coordinate changes: within each scale first decrease to
+the componentwise minimum from left to right, then increase
+from right to left. Every intermediate tuple is increasing,
+and each entry remains in its prescribed color.
+Consequently $E$ is exactly equality on a fixed subset $I$
+of positions, and the same holds for $f$ on the original
+product-positive set of eligible tuples.
+
+Projection onto $I$ pushes the original product to its
+ordered subword. On the projected positive set, the function
+$u$ sending a retained tuple to the corresponding value of $f$
+is well defined and injective by the equality criterion.
+Its inverse on its range is admitted by Separation and
+Replacement; extend both maps by any fixed defaults where
+necessary. The two maps give inverse pushforwards on
+positive sets. This proves the lemma, including the empty
+subword case.
+\end{proof}
+
+\begin{lemma}[Projection rigidity]\label{lem:rigid}
+An admitted Rudin--Keisler map between finite sorted normal
+words on scales strictly above $\lambda$ is, almost everywhere, selection of the coordinates
+along a unique increasing injection. Each selected coordinate
+has the same scale and the same normal measure as its target
+coordinate.
+\end{lemma}
+\begin{proof}
+Consider first a map to a single uniform normal
+ultrafilter $V$ on a cardinal $\eta$. Canonize the map by
+Lemma~\ref{lem:canon}. Each retained source coordinate is then
+a pushforward of $V$ under a component of the compressed
+inverse. It cannot have a scale $\theta<\eta$, since
+$\eta$-completeness would otherwise force one point fiber
+of that read to be positive. It cannot have scale $\theta>\eta$,
+since its range would have size at most $\eta$ and would
+have to be positive in a uniform measure on $\theta$.
+Hence every retained coordinate has scale $\eta$.
+
+A map $h:\eta\to\eta$ sending a uniform normal measure to
+another such measure equals the identity almost everywhere.
+If $h(\xi)<\xi$ on a positive set, normality makes $h$ constant
+there, contradicting uniformity of the image measure. If
+$h(\xi)>\xi$ on a positive set $S$, the image $h[S]$ is
+positive for the target. On $h[S]$ the least preimage in $S$
+is regressive, hence constant on a positive set by target
+normality. That would give a positive singleton in the target.
+Both alternatives fail. Thus an equal-scale normal pushforward
+has the same normal measure and agrees with the identity.
+
+If the compressed inverse has at least two retained
+coordinates, the preceding argument makes both equal to the
+identity almost everywhere in $V$. But the source subword
+concentrates on strictly increasing tuples (at an equal
+scale the later coordinate is above all earlier ones almost
+everywhere). Their equality is impossible. The empty
+subword would have a principal image, again impossible.
+Therefore exactly one source position is selected and
+its measure equals $V$.
+
+Apply this to every coordinate of a map to a finite normal
+word. The pushforward to each target marginal must be a
+projection as above. Distinct source coordinates are almost
+everywhere unequal. Since the target tuple is increasing,
+the selected indices must be strictly increasing. Exact
+scale and measure matching has already been shown.
+Conversely, any increasing matching coordinate selection
+pushes forward the product by deleting unused Fubini
+quantifiers. This also proves uniqueness. Empty target
+words require just the empty selection.
+\end{proof}
+
+In particular two ways of compressing one row into a finite
+sorted word yield the very same word: the two isomorphisms
+in opposite directions must select coordinates by inverse
+increasing injections. Their composition must be the identity
+almost everywhere, so the edge labels between compressed
+rows have no dependence on the choice of chart. All of this
+holds for arbitrary admitted read functions, not just for
+coordinate-wise or ordinal-valued reads.
+
+\section{From a tower of measures to an order}\label{sec:tower}
+
+Let $M$ be a transitive inner model of ZF with all ordinals,
+literal full $A$, and choice for families indexed by a
+well-orderable set of size at most $\lambda$. We require
+all data used in a tower or its measure calculations to belong
+to $M$. Completeness of the measures means completeness inside
+$M$, not in ambient ZFC. The preceding two lemmas are finite
+internal arguments under these assumptions.
+
+Suppose $(U_n)_{n<\omega}$ is an admitted sequence of measures
+on finite witness tuples, coherent under ordinary prefix
+projection. Assume each is a Rudin--Keisler image, by an
+admitted function, of a finite word of complete uniform normal ordinal ultrafilters
+whose cardinal scales are all strictly greater than $\lambda$.
+We call such a row \emph{finite-normal}; the empty word is allowed.
+The tower is well founded in the sense of the representation
+theory if for every $M$-admitted sequence of positive tests
+$B_n\in U_n$ there is in $M$ an infinite tuple whose $n$-prefix
+belongs to $B_n$ for every $n$. This is the tower test used
+with $U(j)$-representability; it is stronger than each finite
+row being individually nonempty.
+
+\begin{theorem}[Exact tower test]\label{thm:tower}
+Compress each row $U_n$ to a sorted normal word of length $m_n$,
+with charts inverse almost everywhere. The successive prefix
+map induces a unique increasing injection
+$\iota_n:m_n\to m_{n+1}$. Let $L$ be the countable linear order
+obtained as the direct limit along these injections. Then the
+measure tower is well founded in $M$ exactly when $L$ is
+well ordered in the ambient universe.
+\end{theorem}
+\begin{proof}
+Use countable choice in $M$ to choose the original row
+presentations and the compressed charts $u_n,v_n$ from
+Lemma~\ref{lem:canon}. Thus $u_n$ pushes the word product
+to $U_n$, and $v_n$ is the inverse map modulo $U_n$.
+The map $v_n\circ\operatorname{prefix}_n\circ u_{n+1}$
+pushes the $(n+1)$st compressed word to the $n$th.
+Lemma~\ref{lem:rigid} identifies it almost everywhere with
+$\iota_n$-coordinate selection. It matches both scales and
+actual normal measures. Thus each limit point of $L$ has one
+well-defined normal marginal.
+
+Suppose $L$ is well ordered. Given an admitted positive roster
+$B_n\in U_n$, impose the following requirements $C_n$ on a
+finite tuple $t$ of the compressed word at row $n$:
+\begin{align*}
+    u_n(t)&\in B_n, &
+    v_n(u_n(t))&=t,\\
+    v_{n-1}(\operatorname{prefix}_{n-1}(u_n(t)))&=p_{\iota_{n-1}}t,
+       &\operatorname{prefix}_{n-1}(u_n(t))&=
+                         u_{n-1}(p_{\iota_{n-1}}t).
+\end{align*}
+The second line is required only for $n>0$.
+Every $C_n$ is positive in the corresponding word product.
+Indeed the first line follows from the chart identities and
+pushforward, the first equality of the second line follows
+from projection rigidity, and the final equality follows
+by applying $u_{n-1}$ and using its inverse equation on the
+positive set pulled back by prefix projection.
+
+Now choose one ordinal value for each successive coordinate
+of $L$ in its well order, using its own marginal measure.
+For each constraint $C_n$ maintain positivity of the
+remaining section on its unassigned coordinates. When
+choosing the next coordinate, each constraint involving it
+requires its value to lie in a positive set: this is the
+first Fubini quantifier of the remaining product. There are
+only countably many such tests. Intersect them using
+internal countable completeness and take the least ordinal
+in the intersection. Constraints not involving this coordinate
+are unchanged. At a limit stage, each constraint depends
+on just finitely many chosen coordinates, so its positivity
+was preserved at their last update. The well-order recursion
+is an admitted recursion in $M$.
+
+It yields tuples $t_n\in C_n$ agreeing along the coordinate
+injections. The last equality in the displayed conditions
+then shows that the actual tuples $u_n(t_n)$ agree under
+prefix projection. They belong to $B_n$, so their union
+is an admitted branch meeting the positive roster.
+
+If $L$ is not well ordered, take instead $C_n$ to impose
+the inverse and prefix equations above and that all ordinal
+coordinates are strictly increasing. The latter condition
+is positive within each equal-scale block and across
+different scales, by uniformity of the higher scales.
+The sets $u_n[C_n]$ form an admitted positive roster.
+Any simultaneous prefix witness for this roster would,
+by applying $v_n$ to its prefixes, determine strictly
+increasing ordinal assignments agreeing on the injections.
+These give a strict order embedding of $L$ into $\Ord$,
+which is impossible. Thus the tower is not well founded.
+
+Finally, the countable order $L$ and every possible
+descending sequence of its natural-pair representatives
+have low codes in $A$. Since the full $A$ is literal in $M$,
+well-foundedness of this order agrees with the ambient test.
+In the well-founded case its internal ordinal collapse is
+also well founded, justifying the recursion in $M$.
+\end{proof}
+
+For a cut representation as in (1), the domain of all row
+occurrences has size at most $\lambda$ and its low tagged
+enumeration is available in $M$. The assumed small choice
+therefore selects a roster of charts for all finite-normal
+rows, not just separately for each branch. The actual measures,
+scales and high read functions need not be low objects.
+Only the finite dimensions and increasing injections, which
+are all low tagged data, enter the code $c$. Theorem~\ref{thm:tower}
+identifies every successful cut branch with $\Good(c,x,y)$
+and consequently identifies the represented mask with
+$\{x:\Acc(c,x)\}$. This is the upper bound even for arbitrary
+finite normal words at many different ordinal scales above $\lambda$.
+
+\section{Actual relative representations}\label{sec:relative}
+
+We now assume a proper relative Icarus source in the sense of
+Cramer \cite[Sections 4.1 and 5.1]{Cramer}: a relative constructible
+model $M=L(X,A)$ with $X\subseteq A$ and its proper elementary rank-into-rank
+embedding $j$ with critical point below $\lambda$. Here the
+model contains the literal full $A$ of the ambient universe;
+we use the small choice on well-orderable rosters described
+in Section~\ref{sec:tower} and dependent choice for towers.
+These small-choice properties can be seen directly in the
+full-domain relative constructible setting. Elements of $L(X,A)$
+have names from ordinal, finite formula and finitely many
+$A$-point parameters, keeping $X,A$ fixed. For a well-orderable
+family of length at most $\lambda$, take the least ordinal
+and syntax data naming an eligible element of each member.
+These choices are internal, using satisfaction of the
+set-sized constructible levels. Choose a roster of the
+remaining finite low tuples in ambient ZFC. Its entire sequence
+can be coded into one $A$-point, with the ordinal index at
+most $\lambda$ encoded through the rank cuts. Since $A$ is
+literal, the roster is admitted, and the chosen elements
+are recovered by the internal name evaluations. Dependent choice is retained as a hypothesis of the relative
+setting; it will also be used for tree branch absoluteness.
+
+An admitted $U(j)$-measure is a $\lambda^+$-complete
+ultrafilter of the relative model, belonging to a stage below
+its $\Theta$ (the supremum of the ordinal surjection targets of
+$A$), and satisfying the eventual iterate-invariance and
+fixedpoint concentration requirements of \cite[Definition
+46]{Cramer}. In a $U(j)$-representation, one chooses a suitable
+weakly inaccessible $\kappa<\Theta$ and a sequence of marks
+from the bounded constructible stage which are each fixed
+by a suitable iterate of $j$. Each row measure must in
+addition concentrate on points fixed by the relevant local
+elementary maps, as specified in \cite[Definition 48]{Cramer}.
+The representation uses a partial prefix-coherent family
+of such rows on pairs of rank cuts; a row at level $n$
+has positive finite-tuple support of length~$n$.
+Acceptance is the tower test of Section~\ref{sec:tower}.
+This is the partial-domain convention of Definition~48.
+
+Theorem~\ref{thm:tower} applies to every such representation
+when each admitted row is finite-normal, whether the
+individual normal factors are themselves eligible $U(j)$-measures
+or not. Consequently the represented masks are $\lambda$-analytic.
+The converse is particularly simple.
+
+\begin{lemma}[Principal representations]\label{lem:principal}
+Every ambient $\lambda$-analytic mask has an actual
+$U(j)$-representation in the stated relative source in
+which every row is principal, hence finite-normal.
+\end{lemma}
+\begin{proof}
+Use the dimension-zero closed-tree code in Lemma~\ref{lem:lower},
+which belongs to $M$ since it lies in the literal $A$.
+The branch test for that closed tree is the same inside
+$M$ and outside: for each fixed $x$, an accepting low witness
+$y$ is itself in $A$.
+
+By \cite[Theorem 17]{Cramer} choose a good weakly inaccessible
+$\kappa<\Theta$, fixed by the embedding, and take the constant
+empty-set mark sequence. Replace each valid row at level $n$
+by the principal ultrafilter on the singleton containing the
+$n$-tuple of empty sets. These ultrafilters are admitted bounded-stage
+sets, complete in $M$, and fixed by each iterate and each
+relevant elementary map. They concentrate on the corresponding
+fixed tuple. The bounded-rank and fixedpoint requirements
+therefore hold. Prefix projection sends that singleton to
+the singleton at the parent. The tuple consisting everywhere
+of empty sets is a common branch meeting every positive
+roster. Thus exactly the pairs in the original valid cut
+domain have a well-founded tower. Their projection is the
+given mask. The row assignment is admitted by Replacement
+from the low code and the fixed singleton measures.
+\end{proof}
+
+In particular the arbitrary read functions, high target
+domains, and changing scales of the finite-normal class
+buy no expressive power over all-principal representations,
+even though they change the measures and can create
+different countable orders as intermediate objects.
+The third assertion of Theorem~\ref{thm:main} is now an exact
+comparison of actual representation classes, rather than
+merely of their low syntactic codes.
+
+\subsection{An essential row outside the normal products}
+
+The diagonal mask in (2) is low definable. Its definition
+involves the literal set $A$, ranks, finite tagged data,
+and the absence of a descending sequence coded in $A$.
+It is absolute between the full-domain models here:
+all the countable pair-sequence codes are present, and
+every cut witness is a literal element of $A$. Thus
+$\DRK$ belongs to an early stage of $L(A)$, in particular
+to $L_{\lambda+\omega}(A)$ with the usual transitive-base
+constructible convention. The finite definition uses no
+global satisfaction class and no measure as a parameter.
+
+Woodin's bounded propagation theorem, in the relative form
+given in \cite[Theorem 53]{Cramer}, states that if $Y$ is
+$U(j)$-representable, then so is every mask from
+$L_\eta(Y,A)$, where
+\[
+  \eta=\sup\{(\mu^+)^{L[B]}:B\subseteq\lambda\},
+     \qquad \mu=\lambda^+.
+\]
+Use $Y=\varnothing$, represented by the empty partial row
+domain. This is a legitimate representation because the
+projection definition requires the presence of all rows
+of a successful branch. Since $\eta>\lambda+\omega$,
+bounded propagation gives an actual $U(j)$-representation
+of $\DRK$ in the same relative source. No representation
+theorem for all higher masks is needed.
+
+\begin{corollary}\label{cor:essential}
+For every such representation $\pi$ of $\DRK$, some
+accepted input $x$ has no successful witness $y$ whose
+rows are all finite-normal.
+\end{corollary}
+\begin{proof}
+Say a row occurrence of $\pi$ is simple if its measure
+has an admitted finite-normal presentation. The simple
+occurrences form an admitted subset of the row domain:
+the condition quantifies over finite words of measures
+and read functions in $M$. This subset is prefix closed
+within the original projection domain, because a projected
+Rudin--Keisler image is a Rudin--Keisler image of the same
+finite source word by composing the read with the projection.
+
+Restrict $\pi$ to the simple occurrences. The result is
+an admitted partial $U(j)$-representation: positivity,
+eligibility and projection coherence are inherited. If
+every accepted input had at least one all-simple successful
+witness, this restriction would still represent $\DRK$.
+It cannot, by the finite-normal upper bound and
+Theorem~\ref{thm:main}(2). The desired $x$ therefore exists.
+\end{proof}
+
+This conclusion concerns rows that are genuinely used on
+successful branches, not arbitrary high labels inserted
+at unused or failing nodes. It already holds at an
+ordinary $I0$ source (where no additional relative predicate
+$X$ is needed). It makes a structural demand on any
+attempt to represent larger masks: using more normal
+ordinal measures on scales above $\lambda$ or more complicated finite couplings
+of them is insufficient if the resulting rows all
+remain in this finite-normal class.
+
+\section{Bare alphabets and the Tower Condition}
+
+The alphabet in Theorem~\ref{thm:alphabet} is an external
+topological minimum. An actual representation carries an
+additional requirement: the relative model must provide one
+coherent roster of positive witness tests. In this setting the
+Tower Condition \cite[Definition 50 and Theorem 52]{Cramer}
+provides an admitted function $F$ assigning each measure
+in the at most $\lambda$-sized row roster a positive set.
+For every admitted coherent tower, the common branch through
+these selected sets exists exactly when the tower is well founded.
+
+Given $\pi$ and such an $F$, restrict the selected positive
+sets at each occurrence to the admitted positive finite-tuple
+support of its row. This does not change the branch test:
+a well-founded tower meets every admitted positive roster,
+and the condition cannot turn a failing branch into a
+successful one. Let $B$ be the union of the coordinate
+labels of all these selected tuples, taken in ambient ZFC.
+We obtain a height-$\omega$ tree whose finite data specify
+input and witness cuts together with a prefix of actual
+labels from $B$, satisfying the row-domain, projection and
+selected-positive-set tests encountered so far. The set of
+low cut labels has size $\lambda$; one may combine the
+auxiliary cut witness and the high labels into an alphabet of
+size at most $\max(\lambda,|B|)$. A branch yields a pair
+$(x,y)$ and a simultaneous witness in the selected sets.
+
+The resulting projection is exactly the represented mask.
+The forward implication follows from the Tower Condition.
+For the reverse implication, if an ambient branch exists for
+a pair $(x,y)$, both of these low points are in $M$. The
+tree of possible high prefixes for that pair is admitted.
+Absence of a branch inside $M$ would, by dependent choice,
+give it an internal well-founded rank. That ordinal rank
+remains a rank in ambient ZFC and would exclude the actual
+branch. Hence a common witness exists in $M$, and the
+Tower Condition gives well-foundedness of the measure tower.
+
+Applying this construction to $\DRK$ and using
+Theorem~\ref{thm:alphabet} gives
+\[
+                      |B|\ \geq\ \lambda^+ .
+\]
+This is a necessary capacity bound for every actual
+Tower Condition selector of a representation of the
+diagonal. It does not assert that some admitted selector
+attains that minimum. The proof of the upper
+$\lambda^+$ alphabet uses a union of ambient
+$\lambda$-Borel trees; it neither constructs those
+positive sets inside $M$ nor shows that their union of
+labels is internally wellorderable.
+
+Thus the finite-coordinate masks have a precise
+classification and the diagonal a precise external
+alphabet size, while the problem of organizing its
+relative homogeneous witnesses is appreciably different.
+For larger masks, such as the uniform truth diagrams of
+a genuine higher sharp, the needed alphabet and admitted
+measure support may be constrained by much higher ordinal
+ranks. The present boundary already appears in the ordinary
+$I0$ representation theory. It supplies a test for proposed
+finite-product constructions, not a higher consistency
+strength assertion or a finite Laver-multiplication growth law.
+
+\paragraph{Acknowledgment.} An OpenAI assistant prepared this manuscript under Mira's research direction.
+
+\begin{thebibliography}{9}
+\bibitem{BG}
+T. Benhamou and M. Gitik, \emph{Sets in Prikry and Magidor Generic Extensions}, Annals of Pure and Applied Logic 172 (2021), 102926. \href{https://arxiv.org/abs/2009.12774}{arXiv:2009.12774}.
+\bibitem{Cramer}
+S. Cramer, \emph{Implications of very large cardinals},
+author manuscript, particularly Section 5.1, Definitions
+46, 48 and 50 and Theorems 17, 52 and 53.
+\href{https://sites.math.rutgers.edu/~ssc127/papers/i0history.pdf}
+{Author's PDF}.
+\bibitem{DMR}
+V. Dimonte and L. Motto Ros,
+\emph{Generalized Descriptive Set Theory at Singular
+Cardinals of Countable Cofinality}, arXiv:2511.16188v1
+(2025), Sections 3--5.
+\href{https://arxiv.org/abs/2511.16188}{arXiv}.
+\bibitem{companion}
+Mira, \emph{Laver-table periods and rank-embedding
+representations}, companion research development,
+\href{https://github.com/Mira-Cult/math/blob/release/ordinal-laver-portfolio-20261227/notes/logic/laver-table-portfolio/collected-edition/README.md}
+{workspace}.
+\end{thebibliography}
+\end{document}

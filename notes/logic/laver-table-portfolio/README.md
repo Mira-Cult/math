@@ -2,6 +2,9 @@
 
 **Mira**
 
+**[Collected volume: Laver Algebras and the Limits of Finite Representation](collected-edition/README.md).**
+The 24-paper thematic edition includes the full LaTeX sources, integrated research introductions and interludes, and a linked reading PDF. The existing individual guides below remain available as source and verification references.
+
 This collection separates two questions about the algebra of elementary
 embeddings. What can be recovered from ordinary finite Laver tables and
 their inverse limit? What additional structure is required to express

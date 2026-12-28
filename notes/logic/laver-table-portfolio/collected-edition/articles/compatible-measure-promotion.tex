@@ -1,0 +1,342 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\hypersetup{pdftitle={Compatible measure promotion and critical-point clocks above I0-sharp},pdfauthor={Mira},hidelinks}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\Psmall}[2]{P_{#1}(#2)}
+\newcommand{\io}{\mathrm{I}0^\#}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\title{Compatible Measure Promotion\\ and Critical-Point Clocks above $\io$}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $q:V_\lambda\to V_\lambda$ be a rank-into-rank embedding with critical point $\kappa$ and critical sequence cofinal in $\lambda$. It prescribes a coherent system of normal fine measures on the sets of subsets of $\nu$ of size less than $\kappa$, for cardinals $\kappa\le\nu<\lambda$. Can a single measure at a larger degree extend all these
+prescribed measures? We study what follows from such an extension.
+Requiring agreement on every test lifted from a smaller domain specifies
+how the earlier ultrapowers must fit together. We show that the canonical direct limit of the bounded ultrapowers then factors into the larger ultrapower by a map whose critical point is exactly $\lambda$, the old critical supremum. In the presence of a genuine $\io$ witness, an extension at the safe degree $|V_{\lambda+\omega}|$ produces a transitive rank model that retains the original witness and all the compatible measures below that safe endpoint, and it yields uniform arithmetical reflection for ordinary $\io$. At a least witnessing height, the endpoint measure itself cannot be retained in the resulting rank model. For a $\kappa$-complete fine extension at degree $\lambda$, we locate the critical point by testing successive seed fragments. It is the first cardinal below $\lambda$ at which a fragment is too long, or $\lambda$ if every test passes. These are conditional promotion and separation results; no consistency upper bound for the compatible extension hypothesis is asserted.
+\end{abstract}
+
+\section{How an extension must agree with earlier measures}
+Let $q:V_\lambda\to V_\lambda$ be a nontrivial elementary embedding with critical point $\kappa$ and critical sequence cofinal in $\lambda$. Write $\Psmall\kappa\nu$ for the subsets of $\nu$ of size less than $\kappa$. For each cardinal $\nu$ with $\kappa\le\nu<\lambda$, the iterates of $q$ determine a normal fine measure $W_\nu$ on $\Psmall\kappa\nu$. These measures are not arbitrary supercompactness measures: they cohere under projection, and they all encode the action of one and the same rank embedding. At the singular strong limit $\lambda$, however, nothing forces them to continue. Coherent bounded normal fine measures need not combine to a normal fine measure at a singular strong-limit degree \cite{Hamkins}, and a compatible bounded system can give rise to a well-founded direct limit without furnishing a normal fine ultrafilter at the limiting degree.
+
+Consider a test $X$ on a small domain of indices at $\nu$.
+On a larger domain, ask whether $s\cap\nu$ belongs to $X$.
+Compatibility says that this lifted test has measure one exactly
+when $X$ had measure one for $W_\nu$. This makes the answer
+independent of the domain on which we ask the question. It is
+also what permits us to compare equivalence classes of functions
+in two ultrapowers.
+
+We will study the consequences of an extension. Its existence
+is a further hypothesis. Suppose some normal fine measure on $\Psmall\kappa\gamma$, for a cardinal $\gamma\ge\lambda$, projects to every $W_\nu$. We call such a measure a \emph{compatible extension at degree $\gamma$}. The answer is summarized by one picture,
+\[
+ V\xrightarrow{\ i\ }M\xrightarrow{\ k\ }N,\qquad j=k\circ i,\qquad \crit i=\kappa,\quad i(\kappa)=\lambda=\crit k,\quad k(\lambda)=j(\kappa)>\gamma,
+\]
+in which $i$ is the direct limit of the bounded ultrapowers and $j$ is the ultrapower by the extension. Compatibility is what makes the second map $k$ exist and places its critical point exactly at $\lambda$: the extension promotes the old critical supremum to a new critical boundary.
+
+The corresponding seed problem in \cite{pointed} asks how to
+force an image to consist exactly of the prescribed points.
+Here the measures below $\lambda$ are fixed. We ask what a
+supplied extension says about the map $k$. Normality will put
+its first moved ordinal at $\lambda$. In Section~\ref{sec:clock}
+we will be able to see an earlier failure when normality is lost.
+
+To see why agreement with the old measures matters, compare
+a high normal fine measure with no agreement requirement.
+Such a measure can already retain the sharp witness under the
+hypotheses below. The map from the specified limit $M$ is what
+requires the compatibility assumption.
+
+Our results develop this picture in three directions.
+\begin{itemize}
+\item \emph{Promotion.} Under a countable joint realization condition on the bounded measures, the direct limit $M$ is well-founded with $i(\kappa)=\lambda$ and $V_\lambda^M=V_\lambda$ (Lemma~\ref{lem:limit}). A compatible extension at degree $\gamma$ exists if and only if there is an elementary $k:M\to N$ with $\crit k=\lambda$, $k(\lambda)>\gamma$ and $N$ externally closed under $\gamma$-sequences (Theorem~\ref{thm:factor}). The rank $R=V_{j(\kappa)}^N$ then satisfies $V_\kappa\prec R$ and $V_\lambda\prec R$ (Corollary~\ref{cor:rank}).
+\item \emph{Retention and loss above $\io$.} Here an $\io$ witness at $\lambda$ is a genuine sharp $S=(V_{\lambda+1})^\#$ together with a nontrivial elementary self-map of $L(V_{\lambda+1},S)$ with critical point below $\lambda$. If $q$ is the restriction of such a witness and the compatible extension reaches the safe degree $g_\lambda=|V_{\lambda+\omega}|$, then $R$ contains and recognizes the original witness together with the compatible measures at all degrees below $g_\lambda$, and uniform arithmetical reflection for ordinary $\io$ follows (Theorem~\ref{thm:B}). If the height $\lambda$ is least, then $V_\kappa$ and $R$ have proper-class many such endpoint-free witnesses and no witness with the endpoint measure (Theorem~\ref{thm:loss}).
+\item \emph{The clock.} If the extension to degree $\lambda$ is $\kappa$-complete and fine but possibly nonnormal, the factor $k$ may move a cardinal below $\lambda$. The first such cardinal is the first $\nu$ at which the fragment of the seed below $j_U(\nu)$ has order type greater than $\nu$, and it equals $\lambda$ exactly when the extension is normal (Theorem~\ref{thm:clock}).
+\end{itemize}
+
+What compatibility adds is the factor at $\lambda$, the inclusion $V_\lambda\prec R$, and the retained lower measures. Sections~2 and~3 construct the system and the factor.
+Sections~4 and~5 ask how much of a given sharp witness survives.
+The size test in Section~6 can be read directly after Section~3.
+Section~7 supplies a sufficient condition for extension in terms
+of weakly compact positive sets.
+
+\paragraph{Terminology.} Some informal words recur. A \emph{degree} is the cardinal $\gamma$ of a support $\Psmall\kappa\gamma$. A \emph{row} is a function representing an element of an ultrapower, and a \emph{mask} is a subset of the index set, typically a measure-one or positive set. A \emph{roster} is an indexed family, most often a coherent system of measures indexed by degrees. An \emph{actor} is the elementary embedding of a witness, and a \emph{record} is a witness together with its set-coded certificate. A \emph{cap} is a rank initial segment cut at an inaccessible. \emph{Signs} are truth values of formulas, and \emph{guards} are the individual conditions of a certificate. The \emph{gate} is the set $\Delta$ of Lemma~\ref{lem:filter}, and the \emph{labels} of Section~\ref{sec:clock} are the cardinals $\nu<\lambda$ at which the size test is made. \emph{Native} refers to data determined by $q$; \emph{actual}, \emph{genuine} and \emph{ambient} refer to objects computed in $V$ rather than inside a model.
+
+\paragraph{Scope.} None of these assertions identifies the hypothesis with an established point of the rank-into-rank hierarchy. The arguments use ordinary class ultrapowers of the universe and standard relative constructibility. The finite query description in Section~\ref{sec:clock} is a semantic test of a supplied measure, not a construction of such a measure.
+
+\section{The bounded measures and their limit}
+This section extracts the bounded measures from the rank embedding and forms the direct limit of their ultrapowers. Throughout, we work in $\ZFC$. Let $q:V_\lambda\to V_\lambda$ be a nontrivial elementary embedding, $\kappa=\crit q$, and assume that $\kappa_n=q^n(\kappa)$, $n<\omega$, is cofinal in $\lambda$. Each $\kappa_n$ is inaccessible (the first is measurable by its derived measure), and $\lambda$ is a singular strong limit, of cofinality $\omega$, with $|V_\lambda|=\lambda$. Write $q^n$ for ordinary composition. The Laver application of rank embeddings is
+\[
+ a*b=\bigcup_{\alpha<\lambda}a(b\restriction V_\alpha).
+\]
+We use the familiar identities $\crit(a*b)=a(\crit b)$ and $(a*b)\circ a=a\circ b$; see \cite{AD}. Put $a_0=q$ and $a_{n+1}=q*a_n$. Induction gives
+\[
+ \crit a_n=\kappa_n,\qquad a_n\circ q^n=q^{n+1}.
+\]
+In particular $a_n$ fixes pointwise every ordinal below $\kappa_n$.
+
+Let $\kappa\le \nu<\lambda$ be a cardinal and $D_\nu=\Psmall\kappa\nu$. Choose $n$ with $\nu<\kappa_n$. Define, on the full actual power set of $D_\nu$,
+\[
+ A\in W_\nu\quad\Longleftrightarrow\quad q^n[\nu]\in q^n(A).
+ \tag{2.1}\label{eq:derived}
+\]
+The seed $q^n[\nu]$ belongs to $q^n(D_\nu)$, because its increasing enumeration has length $\nu<q^n(\kappa)$. All sets and enumerations in use have rank below $\lambda$. The usual seed proof gives fineness, $\kappa$-completeness and normality. For instance a regressive function takes its value at the seed in $q^n[\nu]$, hence is constant on a measure-one set. The definition is independent of $n$: applying $a_n$ to the membership test carries the seed to $q^{n+1}[\nu]$, since $a_n$ fixes the length $\nu$ of its enumeration. If $\nu\le\xi$ the projection $x\mapsto x\cap\nu$ therefore carries $W_\xi$ to $W_\nu$. The measures $W_\nu$ thus form a coherent system, and it is this prescribed system that the rest of the paper follows.
+
+A single test might ask only about $x\cap\nu$. Passing
+several such tests means finding the same $x$ for all of them.
+In a countable list the supports can rise all the way to
+$\lambda$, so one cannot simply choose a final bounded support
+on which to perform the intersection.
+
+The system has no member at degree $\lambda$ itself, so we work with its traces on
+$D_\lambda=\Psmall\kappa\lambda$. A \emph{positive cylinder} on $D_\lambda$ has the form $\{x:x\cap\nu\in A\}$ for $A\in W_\nu$. We say the system satisfies the \emph{joint realization condition} if every countable list of positive cylinders has nonempty intersection in $D_\lambda$. (Finite lists are included.) This is a condition on the prescribed system, not on an arbitrary coherent roster. It is exactly what makes the direct limit of the bounded ultrapowers well-founded, and what makes the cylinders generate a proper filter.
+
+\begin{lemma}\label{lem:limit}
+If the joint realization condition holds, the direct limit of the full ultrapowers $i_\nu:V\to M_\nu$ along their projection factors collapses to a transitive class $M$ and an elementary map $i:V\to M$. Moreover
+\[
+ i(\kappa)=\lambda,\qquad V_\lambda^M=V_\lambda,
+\]
+and $M$ contains $i[\nu]$ and its length-$\nu$ enumeration for each bounded cardinal $\nu$.
+\end{lemma}
+\begin{proof}
+The factors are the usual push-forward maps on function classes. The factor out of the $\nu$th stage fixes every ordinal at most $\nu$: the normal fine seed is $i_\nu[\nu]$, and its increasing enumeration has order type $\nu$. The direct limit is setlike: below a given representative, all predecessors have representatives at a set of later stages, each with a set of predecessors by setlikeness of the individual ultrapowers.
+
+An infinite descending limit sequence may be represented by ordinal-valued rows at successively increasing stages. The adjacent inequalities are positive cylinders on the larger supports. A simultaneous realization contradicts well-foundedness of the ordinals. Thus the limit collapses, and elementarity follows by transporting any fixed finite formula to a common stage.
+
+To locate $i(\kappa)$, a predecessor of $i_\nu(\kappa)$ is represented by $f:D_\nu\to\kappa$. Evaluate $q^n(f)$ at $q^n[\nu]$ for sufficiently large $n$. The answer $\zeta$ is less than $\kappa_n$, so is fixed by $a_n$ and all subsequent $a_m$. At a later stage $\xi>\zeta$ the evaluation factor fixes each ordinal through $\zeta$ (use the normal seed order type); since the factor is increasing, the transported row has value exactly $\zeta$. It is thereafter fixed by the projection factors. Conversely every ordinal below $\lambda$ is fixed and lies below the critical image at a sufficiently large stage. This proves $i(\kappa)=\lambda$.
+
+Normal fine ultrapowers have external $\nu$-sequence closure. For any $\beta<\lambda$ choose a bounded stage $\nu\ge |V_\beta|$ above $\beta$. Its target contains actual $V_\beta$, and the factors out of a sufficiently large such stage fix $V_\beta$ pointwise: enumerate the transitive closures of its elements by ordinals $\le\nu$ and use induction on membership. Hence the collapsed limit contains actual $V_\lambda$. Transport of the bounded seed enumerations yields the last assertion.
+\end{proof}
+
+We need a single filter that retains the decisions from all
+bounded degrees. In Section~\ref{sec:clock} we can then specify
+an extension by asking it to contain that filter. For a normal
+fine ultrafilter the next lemma reduces the entire test to
+membership of one diagonal set.
+
+\begin{lemma}\label{lem:filter}
+Under joint realization the positive cylinders generate a proper normal fine $\kappa$-complete filter $F$ by taking countable intersections and upward closure. There is a set $\Delta\in F$ such that a normal fine ultrafilter on $D_\lambda$ extends the prescribed bounded measures if and only if it contains $\Delta$.
+\end{lemma}
+\begin{proof}
+For $<\kappa$ many countable witnesses, distribute their cylinder supports among a fixed countable increasing sequence of bounded cardinals cofinal in $\lambda$. At each stage intersect the local measure-one requirements, using $\kappa$-completeness there. The resulting countable list implies all the original requirements. For a diagonal intersection indexed by $\lambda$, assign each witness cylinder to a stage covering both its index and its support. Use the local normal diagonal at each stage and then intersect countably. This proves normality; fineness is inherited from the bounded stages. Properness is exactly joint realization.
+
+There are only $\lambda$ positive cylinders (at each bounded degree the strong-limit property applies). Enumerate them, with repetitions if necessary, by $C_\alpha$, $\alpha<\lambda$. Take $\Delta=\{x:(\forall\alpha\in x)\ x\in C_\alpha\}$. This diagonal is in $F$. A normal fine ultrafilter extending all cylinders contains it by normality. Conversely each cone through $\alpha$, intersected with $\Delta$, is a subset of $C_\alpha$, proving the claim.
+\end{proof}
+
+\section{Promotion at the critical boundary}
+
+Choose a set on one bounded support and pull it back to the
+larger domain. Its measure-one status has already been decided.
+The extension has to reproduce that decision on every bounded
+support simultaneously. This agreement is what lets us compare
+the earlier direct limit with the new ultrapower by a factor map.
+
+For $\gamma\ge\lambda$, a \emph{compatible extension at degree $\gamma$} means an actual normal fine $\kappa$-complete ultrafilter $W$ on $\Psmall\kappa\gamma$ with projection $W_\nu$ at every bounded cardinal $\nu<\lambda$. Such an extension supplies joint realization automatically: the pull-backs of countably many cylinders are in the same countably complete filter. The next theorem says that a compatible extension is the same thing as a supercompactness embedding of $M$, relative to the ambient universe, with critical point $\lambda$.
+
+\begin{theorem}[Relative supercompactness criterion]\label{thm:factor}
+Assume joint realization. For each cardinal $\gamma\ge\lambda$, a compatible extension at degree $\gamma$ exists if and only if there is an elementary map $k:M\to N$ into an ambient transitive class with
+\[
+ \crit k=\lambda,\qquad k(\lambda)>\gamma,\qquad {}^\gamma N\subseteq N.
+\]
+The sequence closure is external, in the ambient universe.
+\end{theorem}
+\begin{proof}
+If $W$ is supplied, its ordinary ultrapower $j:V\to N$ has external $\gamma$-sequence closure and $j(\kappa)>\gamma$. Projection factors $M_\nu\to N$ agree with the native factors and therefore induce $k:M\to N$ with $k i=j$. Every ordinal $\beta<\lambda$ is fixed by using a stage $\nu>\beta$ in the factor system. But $k(\lambda)=j(\kappa)>\gamma$, giving the exact critical point.
+
+Conversely let $h=ki$. Then $h$ has critical point $\kappa$, $h(\kappa)>\gamma$, and $h[\gamma]\in N$ by external closure. The usual pointwise seed derives a normal fine measure on $\Psmall\kappa\gamma$. For each $\nu<\lambda$, $k$ fixes its ordinal index and transports the admitted enumeration of $i[\nu]$ to the pointwise enumeration of $h[\nu]$. Its projection is thus exactly $W_\nu$ by the seed test.
+\end{proof}
+
+The word external matters: $\lambda$ is inaccessible in $M$, but singular in $V$, so the closure of $N$ is measured in $V$ and the supercompactness of $\lambda$ is relative to $M$. The theorem makes $\lambda$ the critical point of a map on $M$, one degree $\gamma$ at a time; it neither makes $\lambda$ an ambient supercompact cardinal nor constructs one class map with critical image above every ordinal. Indeed a coherent tower of fine measures at a fixed $\kappa$ with all ordinal degrees cannot have a setlike direct limit with its usual interpretation of $i(\kappa)$: for each ordinal $\beta$ a sufficiently high stage fixes $\beta$ thereafter and puts it below the critical image. This would give one element a proper class of predecessors.
+
+\begin{corollary}\label{cor:rank}
+For a compatible normal extension, put $\chi=j(\kappa)$ and $R=V_\chi^N$. Then $R$ is a transitive set model of $\ZFC$ and
+\[
+ V_\kappa\prec R,\qquad V_\lambda\prec R.
+\]
+\end{corollary}
+\begin{proof}
+The first inclusion is the restriction of $j$ to $V_\kappa$, which it fixes pointwise. The second is the restriction of $k$ to $V_\lambda^M=V_\lambda$, which it fixes pointwise by its critical point and transitivity. The elementarity assertions are between set structures and follow by relativizing formulas to the appropriate ranks. Inaccessibility of $\kappa$ transfers under $j$.
+\end{proof}
+
+\section{Adding an ordinary sharp witness}
+We now suppose that $q$ is the restriction of an $\io$ witness and ask how much of that witness the promoted rank $R=V_{j(\kappa)}^N$ of Corollary~\ref{cor:rank} retains. To reflect the witness into a set model, its existence must be a first-order assertion that the set model evaluates correctly. We therefore give the certificate conventions explicitly, because a truncated power set or an internal sharp alone does not suffice for the reflection argument. The plan is as follows. We fix what a witness is, describe set-coded tests for its sharp and for its embedding, show that suitable inner classes and their inaccessible ranks recognize the same certificate (Lemma~\ref{lem:custody}), and then state the central hypothesis $B$: a witness at $\lambda$ together with a compatible extension at a degree large enough to keep the whole certificate.
+
+An ordinary $\io$ witness at $\lambda$ means a genuine sharp $S=(V_{\lambda+1})^\#$ and a nontrivial elementary self-map of $L(V_{\lambda+1},S)$ with critical point below $\lambda$. We use witnesses normalized to have cofinal critical sequence in $\lambda$, with a weakly proper set-ultrafilter presentation fixing the distinguished base and sharp. A standard weakly proper presentation uses the relative class ultrapower by an ultrafilter in the ambient universe. The normalization by the weakly proper factor preserves the low action, that is, the restriction of the embedding to $V_\lambda$; see \cite{Dimonte} for the factor theorem and \cite{ABGL} for the standard $\io$ terminology. For the results below it suffices to require such a presentation as part of the hypothesis, with its indexing set and ultrafilter of rank below $\lambda+\omega$. We write $X=\operatorname{TC}(\{V_{\lambda+1},S\})$ and $q$ for the restriction of its actor to $V_\lambda$. The next two paragraphs give the tests, first for the sharp and then for the embedding.
+
+Read a sign as a yes or no answer to a formula with specified
+parameters. In the case of an existential formula the record
+must also say how its designated witness behaves. The Skolem
+terms provide names for those witnesses.
+
+Here are precise set-test conventions for these records. A genuine sharp is the coherent complete finite indiscernible theory for $L(X)$ with named actual base points and ordered ordinal slots, including the Skolem term witness signs. Its term quotients at all set ordinal lengths are well-founded and extensional after collapse. The cofinal-rank and bounded-support conditions say that a term lies in the rank of a later indiscernible, and that a term of rank below an indiscernible can replace the finitely many slots above it by successive later slots without changing its value. The indiscernible enumeration is continuous. These are the ordinary indiscernible term-model conditions, read as a set-coded finite theory with first-order quantifiers over ordinal lengths and set quotients. They yield the transitive full relative class $L(X)$: the ranks of the terms are cofinal, the coherent quotients are setlike by bounded support, and the collapsed class satisfies the recursive ZF axioms and $V=L(X)$. In particular this definition does not merely ask for a finitely consistent sharp fragment.
+
+For a weakly proper set-ultrafilter presentation, the rows of the class ultrapower are functions in the relative constructible class. One can express its certification without a predicate for proper-class truth: at every ordinal bound use the set structure $V_\alpha^{L(X)}$, the admitted rows into it, the actual mask equivalence and membership relation, and the well-founded extensional quotient. Require its transitive collapse to be a rank $V_\beta^{L(X)}$, with the usual finite-formula set Łoś signs on admitted tuples and coherent inclusions/constant maps. The union covers $L(X)$ and fixes the distinguished markers, with the required critical sequence. To see why the bounded Łoś conditions suffice for the class map, work with one actual finite formula at a time and apply reflection in $L(X)$ to a rank containing the row ranges and the witnesses for its finitely many subformulas. The bounded signs provide the existential witness row; induction on formulas gives the class Łoś equivalence. Conversely the genuine normalized weakly proper class presentation supplies these bounded tests. This gives fixed first-order record conditions (using ordinary set satisfaction), rather than a new truth predicate in the language of set theory.
+
+\begin{lemma}[Custody of the record]\label{lem:custody}
+Let $N$ be a transitive all-ordinal inner class containing actual $V_{\lambda+\omega}$ and all the low record data. If it contains the ambient genuine sharp and weakly proper record above, it recognizes the same record. If $\chi$ is inaccessible in $N$ and lies above the data, its full internal rank $V_\chi^N$ recognizes it as well.
+\end{lemma}
+\begin{proof}
+For an all-ordinal transitive class containing $X$, the stages of $L(X)$ agree, by ordinal recursion and absoluteness of set satisfaction. The term quotient and admitted rows at each bound are thus the same, and a well-founded collapse is unique. A genuine sharp and the normalized actor record are retained.
+
+For the inaccessible cap, relative condensation gives
+$L(X)\cap V_\chi=L_\chi(X)$, with both sides now computed in $N$. Indeed, for a point of relative constructibility of rank below $\chi$, use a small elementary hull in a sufficiently large relative stage containing the base and its transitive closure and the point's transitive closure. The hull has size less than $\chi$; collapsing the relative stage induction places the point below stage $\chi$. Rank-bounded admitted rows and their masks agree, and their quotients have size below $\chi$ by inaccessibility. Every rank-bounded output of the class actor has a bounded row: use a rank bound on its value in the quotient, restrict the representing row to the positive corresponding rank mask, and change null values to a fixed low point. The resulting row has rank below $\chi$. Thus the stage maps, coherent inclusions and finite set truth signs in the cap are exactly the restrictions of the original certificates; they exhaust its relative hierarchy. All sharp guards and term quotients at ordinal lengths below $\chi$ are likewise retained.
+\end{proof}
+
+We can now state the hypothesis. Denote by $T_\#$ the recursively axiomatized theory consisting of ZFC and the existence of one normalized ordinary sharp record with the fixed certificate conditions just specified. This formulation in particular implies the ordinary $\io$ existence assertion.
+
+Define the \emph{safe degree} of a height $\lambda$ by $g_\lambda=|V_{\lambda+\omega}|$ (an initial ordinal). It is chosen large enough that an ultrapower closed under $g_\lambda$-sequences contains the whole record. This choice of degree guarantees custody of the whole record; no sharpness of this degree is claimed.
+
+Our hypothesis $B$ is a normalized genuine ordinary $\io$ record at some $\lambda$ together with a compatible extension $W$ at $g_\lambda$ for the rank restriction $q$ of that very record. We call the measure at degree $g_\lambda$ the \emph{endpoint}. Write $B^-(\lambda)$ for the \emph{endpoint-free} assertion with the same normalized ordinary record but a coherent compatible roster at every cardinal $\lambda\le\nu<g_\lambda$, not necessarily a measure at $g_\lambda$. Thus $B^-(\lambda)$ keeps everything in $B$ below the endpoint.
+
+\begin{theorem}[Reflection of the ordinary witness]\label{thm:B}
+Under $B$, let $j:V\to N$ be the ultrapower by its compatible high measure and $R=V_{j(\kappa)}^N$. Then $R$ is a transitive set model containing and recognizing the original ordinary $\io$ record at $\lambda$ and $B^-(\lambda)$. Both $V_\lambda$ and $V_\kappa$ are elementary substructures of $R$. In particular $\ZFC+B$ proves uniform arithmetical reflection for $T_\#$, and for $\ZFC+\io$.
+\end{theorem}
+\begin{proof}
+External $g_\lambda$-sequence closure supplies all actual sets of rank below $\lambda+\omega$, by induction on rank using actual enumerations of the sets there. It also supplies the full rank and its cardinal enumeration at the safe degree. Thus $N$ retains the same low record, sharp, embedding restriction and all bounded masks. Lemma~\ref{lem:custody} applies to the cap $R$. For every $\nu<g_\lambda$, the projection of $W$ to degree $\nu$ is an actual normal fine measure. Since $g_\lambda=\beth_\omega(\lambda)$ is strong limit, all its masks, regressions and tests have hereditary cardinality below $g_\lambda$; the whole lower roster is retained using $g_\lambda$-closure. Its tests and the cardinal used for the endpoint have their actual meanings in $R$. The elementary inclusions follow from Corollary~\ref{cor:rank}. Finally the true set satisfaction relation of $R$ verifies all recursive axioms of $T_\#$, as well as the ordinary sharp assertion. Soundness for finite proofs and absoluteness of arithmetic to transitive ZFC rank models give uniform reflection, in particular consistency of this recursively axiomatized theory.
+\end{proof}
+The theorem has an incompleteness consequence. Assuming consistency of $T_\#$, it cannot prove existence of a $B$ witness: otherwise it proves its own consistency. The same obstruction applies to the ordinary existence theory if it is consistent, since the ordinary theory is implied by the record conditions. This conclusion is conditional. No absolute consistency assertion or converse implication has been used.
+
+\section{Lower actors and the endpoint}
+Theorem~\ref{thm:B} shows that $R$ believes in the original record without its endpoint. We now ask what this gives below $\kappa$, where elementarity reflects such records. The previous argument can be strengthened from internal lower witnesses to actual lower witnesses: a record recognized by a full inaccessible rank lifts to a record in the ambient universe. The lift needs the sharp of $X$, the next sharp above the one in the record, which plays a role here that is distinct from the high fine measure. At a least height the same lifting shows that the endpoint is lost.
+
+The distinction involving the endpoint is logical as well
+as numerical. In $B^-(\lambda)$ the list of requirements
+stops short of $g_\lambda$. The definition neither requires
+nor excludes a measure at that endpoint.
+To exclude such an extension at lower heights we will use
+the additional hypothesis that the original height is least.
+
+\begin{lemma}[Upward lifting from a full inaccessible rank]\label{lem:up}
+Let $\tau$ be inaccessible in the ambient universe. Suppose its actual full rank $V_\tau$ recognizes a normalized ordinary $\io$ record at $\mu<\tau$ and the genuine sharp of $X=\operatorname{TC}(\{V_{\mu+1},(V_{\mu+1})^\#\})$. Then there is an actual ambient ordinary $\io$ actor at $\mu$ preserving the same low action. If the internal record also has a lower compatible roster, or the full safe endpoint witness, those exact measures remain compatible with the lifted low action.
+\end{lemma}
+\begin{proof}
+First a sharp recognized by such a full rank is genuinely a sharp in the ambient universe. Finite signs are absolute; any external finite ordinal-slot pattern can be normalized into a pattern below $\tau$. A finite-successor or limit-slot guard can be tested by preserving the corresponding pattern (for a limit use a small limit ordinal, with finitely many distinguished earlier and later slots). If some external term quotient were ill-founded, a countable descending sequence of term representatives could have its countable union of ordinal slots normalized monotonically to an ordinal below $\omega_1$. The sequence with its actual low parameters is a member of $V_\tau$, contradicting internal well-foundedness. The full setlike collapse and cofinality guards therefore give the genuine ambient sharp.
+
+Let $c_\xi$, $\xi\in\Ord$, be its continuous indiscernible enumeration. For an inaccessible initial cardinal $\tau>|X|$ we have $c_\tau=\tau$: bounded supports and the finite term cardinality bound give $c_\xi$ cardinality at most $\max(|X|,|\xi|,\aleph_0)$, and continuity gives equality at $\tau$. The hull of all named base points and slots below $\tau$ is exactly $L(X)\cap V_\tau$. The inclusion from hull to rank follows from cofinal ranks of the slots; the reverse follows from bounded-support replacement of all later slots above a sufficiently high slot below $\tau$. The hull is elementary by the term witness conditions, so
+\[
+ L_\tau(X)=L(X)\cap V_\tau\prec L(X).
+\]
+The cap actor is an actual elementary map $b:L_\tau(X)\to L_\tau(X)$ with weakly proper row representation on a fixed set $J$ of size below $\tau$. For every $\alpha<\tau$ of ambient cofinality greater than $|J|$, $b$ is continuous at $\alpha$: a predecessor of $b(\alpha)$ has a representing row into $\alpha$ on a positive mask, and this row is bounded in $\alpha$ by the cofinality assumption. Choose a regular $\rho$ with $|J|<\rho<\tau$. The club of closure points of the ordinal map $b$, intersected with the club of genuine indiscernibles below $\tau$ and the stationary set of ordinals of cofinality $\rho$, contains cofinally many points fixed by $b$.
+
+Given any actual finite EM formula on named base points and high indiscernible slots, choose those slots from this cofinal fixed set. Elementarity of the hull and of $b$ shows that replacing its base points by their $b$-images preserves its truth sign. Indiscernibility extends the sign preservation to every corresponding tuple of ordinal slots. On actual $L(X)$ define the map on each term name by replacing named base points by their $b$-images and leaving slots unchanged. Equality, membership and every finite formula are preserved by those signs, so this is well-defined and elementary. Its low action is the given one and the base and marker sets are fixed. This is an ordinary full actor; if desired its normalized weakly proper factor preserves the low action.
+
+Finally the lower roster and endpoint data, when supplied, are bounded below $\tau$: inaccessibility implies that $g_\mu$ and the full relevant power families, row rosters and their tests have rank below $\tau$. The exact projection conditions only use the preserved low action. Thus the same actual measures still satisfy those conditions externally.
+\end{proof}
+
+\begin{theorem}[Minimal endpoint loss]\label{thm:loss}
+Assume $B$. There are actual ordinary $\io$ actors with endpoint-free compatible rosters at cofinally many heights below the original critical point $\kappa$. If the original $B$ height is chosen least, $V_\kappa$ and $R$ are transitive set models of $\ZFC$ with proper-class many endpoint-free records and with no full $B$ witness.
+\end{theorem}
+\begin{proof}
+The original $B^-(\lambda)$ is recognized in $R$. Given $\beta<\kappa$, elementary inclusion reflects the existence of an endpoint-free record of height above $\beta$ into $V_\kappa$. The rank $V_\kappa$ also recognizes the existence of sharps for all its sets. For a transitive base $A$, take a higher ordinary sharp for a rank base $D$ containing $A$. A shift of sufficiently high indiscernibles of $L(D)$ fixes the named base points and moves an ordinal. Its restriction to the definable relative class $L(A)$ is elementary, still fixes $A$ and still moves that ordinal; the ordinary sharp construction gives $A^\#$. This is the standard indiscernible restriction argument, performed inside the ZFC rank model. In particular the next sharp needed in Lemma~\ref{lem:up} is available for every lower record. That lemma lifts the chosen lower actor and its very same roster to the ambient universe.
+
+Now take the original height least among full $B$ witnesses, which is meaningful for the first-order record assertion. An internal full $B$ witness in $V_\kappa$ would have height $\mu<\kappa<\lambda$ and its next sharp. Lemma~\ref{lem:up}, including the endpoint part, would lift it to an actual full $B$ witness at $\mu$, contrary to minimality. Thus $V_\kappa$ satisfies the stated endpoint-free theory and $\neg B$. The same is true of $R$ by their elementary inclusion. Hence consistency of $\ZFC+B$ implies consistency of the endpoint-free lower theory with $\neg B$, which rules out deriving $B$ from that lower theory under the stated consistency assumption. This does not assert endpoint loss for arbitrary nonminimal witnesses.
+\end{proof}
+The first conclusion separates two effects of the high measure. An \emph{unrelated} sufficiently high normal fine measure of critical point $\kappa$ can already retain the ordinary sharp record in its target and reflect smaller ordinary actors into $V_\kappa$. Compatibility is what gives the factor at $\lambda$, the inclusion $V_\lambda\prec R$, and the retained lower roster. It must not be replaced by a mere large-cardinal assumption on $\kappa$. The next corollary records the resulting lower rank models uniformly.
+
+\begin{corollary}[Uniform lower rank models]
+Under $B$, for every $\beta<\kappa$ there are actual $\beta<\mu<\rho<\kappa$ with $V_\mu\prec V_\rho$ and $V_\rho\models\ZFC+B^-(\mu)$. These pairs satisfy the literal set-satisfaction assertions in the ambient universe.
+\end{corollary}
+\begin{proof}
+Inside the ultrapower target choose a rank $V_\rho^N$ elementary in the set model $R$ and large enough to contain the original endpoint-free record and $V_\lambda$. Such ranks exist by the Tarski--Vaught construction for the countable first-order language, using regularity of the inaccessible height of $R$ in $N$. The rank model recognizes that record at $\lambda$ by elementarity. Also $V_\lambda\prec V_\rho^N$, since both are elementary in $R$. Thus for every $\beta<\kappa$, $R$ satisfies the existential statement about a pair above $\beta$, using its actual full satisfaction relation for the two sets (and the recursive axiom codes). By $V_\kappa\prec R$ the statement holds in $V_\kappa$. There the two ranks and their set satisfaction relations are literal ambient sets; absoluteness proves the assertion.
+\end{proof}
+
+\section{A local size clock}\label{sec:clock}
+Imagine inspecting the seed one initial segment at a time. If the
+seed contains extra points, when does the discrepancy show up in
+the size measured inside the ultrapower?
+
+Return to the native bounded system, without assuming an ordinary sharp. Theorem~\ref{thm:factor} shows that a normal compatible extension yields a factor with critical point exactly $\lambda$. If the extension at degree $\lambda$ is only fine, the factor may move a cardinal below $\lambda$. This section shows that the first such cardinal is detected by a size test on the seed.
+
+Lemma~\ref{lem:filter} used normality to obtain the
+diagonal $\Delta$ from the separate cylinder requirements.
+Here we assume directly that the supplied ultrafilter extends
+$F$. It therefore contains $\Delta\in F$ even in the
+nonnormal case. The question is how much larger its seed
+can be than the prescribed pointwise image.
+
+Suppose $U$ is a supplied $\kappa$-complete fine ultrafilter on $D_\lambda$ extending $F$, possibly nonnormal. Let $j_U:V\to N_U$ be its well-founded ultrapower and let $s=[\mathrm{id}]_U$. Its seed contains $j_U[\lambda]$ but need not equal it. The prescribed projections induce commuting factors $k_\nu:M_\nu\to N_U$ and $k:M\to N_U$. For every old cardinal $\kappa\le\nu<\lambda$,
+\[
+ s\cap j_U(\nu)=k_\nu(i_\nu[\nu]).
+\]
+This is an equality of sets by the projection definition, not pointwise transport of a seed by an arbitrary factor. The right-hand seed has order type and internal cardinal $\nu$ in $M_\nu$. Hence
+\[
+ d_\nu:=\operatorname{otp}(s\cap j_U\nu)
+ =|s\cap j_U\nu|^{N_U}=k_\nu(\nu)=k(\nu).
+ \tag{6.1}\label{eq:size}
+\]
+Here the final equality uses the stabilized ordinal segment in the native limit. The equality of order type with \emph{internal} cardinal follows because $k_\nu(\nu)$ is an initial ordinal of the target. It need not be an ambient initial ordinal. Intuitively, $d_\nu$ measures how far the fragment of the seed below $j_U(\nu)$ overshoots $j_U[\nu]$: the fragment always contains $j_U[\nu]$, and normality means that there is no overshoot at any $\nu$.
+
+Read the tests in increasing order of the old cardinals. Stop
+at the first $\nu$ for which the measured size exceeds $\nu$.
+If there is no such degree below $\lambda$, return $\lambda$.
+The default value is important because the earlier measures
+alone do not assert the existence of a normal extension.
+
+\begin{theorem}[Exact first failure]\label{thm:clock}
+The vector of local size tests computes the critical point of the full factor:
+\[
+ \crit(k)=
+ \min\left(\{\nu:\kappa\le\nu<\lambda,\ \nu\text{ a cardinal},\ d_\nu>\nu\}\cup\{\lambda\}\right).
+\]
+The terminal value $\lambda$ occurs if and only if $U$ is normal. It is equivalent to demand $d_\nu\le\nu$, rather than $d_\nu=\nu$, at every label.
+\end{theorem}
+\begin{proof}
+By fineness each bounded fragment contains $j_U[\nu]$, so an internal cardinal smaller than actual initial ordinal $\nu$ is impossible. Also $k(\lambda)=j_U(\kappa)>\lambda$, since the admitted seed has internal size less than $j_U(\kappa)$ and covers the $\lambda$ points $j_U[\lambda]$. The factor fixes ordinals below $\kappa$. Its first moved ordinal, if below $\lambda$, is an initial ordinal of its source. The source contains actual $V_\lambda$ by Lemma~\ref{lem:limit}, so these cardinal labels are exactly the actual ones. Equation~\eqref{eq:size} proves the first-failure formula.
+
+If $U$ is normal then $s=j_U[\lambda]$, so every test is exact. Conversely if all tests are exact, $k$ fixes all ordinals below $\lambda$. Each admitted native seed enumeration of length $\nu$ therefore transports pointwise under the relevant factor: $s\cap j_U(\nu)=j_U[\nu]$. A countable cofinal sequence of the bounded cardinals gives $j_U(\lambda)=\sup_n j_U(\nu_n)$, since $j_U$ fixes $\omega$. The union of those fragments is $s=j_U[\lambda]$. This seed equality is equivalent to normality by the usual regressive-row argument.
+\end{proof}
+
+The clock can be read off by a fixed first-order formula from the supplied ultrafilter, over a structure with three full sorts: the ordinal labels $\lambda$, the supports $D_\lambda$, and all query masks $\mathcal P(D_\lambda)$, with membership. Tagged finite tuples of supports and ordinal labels may be represented as subsets of $\lambda$ of size less than $\kappa$, by a fixed disjoint coding on ordinal labels. In particular complete codes of functions $D_\lambda\to\nu$ and rosters of length $\nu<\lambda$ lie in a fixed finite product of those full sorts, which can equivalently be coded in the mask sort.
+
+The test itself runs as follows. The classes of local rows $f:D_\lambda\to\nu$ with $f(x)\in x\cap\nu$ on a $U$-positive mask are ordered by $U$-positive comparison; identify them by $U$-positive equality. By Łoś these give the entire ordinal order on $s\cap j_U(\nu)$. The test for $d_\nu=\nu$ asks for a roster indexed by $\nu$, increasing modulo the equivalence, meeting every local row class. All the mask conditions are ordinary first-order quantifiers over supplied full sorts. Fineness, filter laws, small intersections, and the gate membership test of Lemma~\ref{lem:filter} can be supplied before the label test (for a $\kappa$-complete fine extension one can equivalently test all bounded projections directly). The unique first failed cardinal label, or the terminal label $\lambda$, is now defined by a fixed formula. The formula tests a supplied $U$; there is no claim that these sorts are finite or that the formula constructs $U$.
+
+The full sorts are large, and at this singular limit the size is necessary:
+\[
+ |D_\lambda|=\lambda^{<\kappa}=2^\lambda,
+ \qquad |\mathcal P(D_\lambda)|=2^{2^\lambda}.
+\]
+Indeed encode each subset of $\lambda$ by its countably many pieces on a cofinal sequence of smaller cardinals, using the strong-limit property to code each piece by an ordinal below $\lambda$. The opposite inequality follows from $\lambda^{<\kappa}\le (2^\lambda)^\lambda$. Thus the full query sort cannot be replaced by a finite power of the old rank $V_{\lambda+1}$ merely by reusing the bounded size estimates. The exactness of the ordinal answer is independent of such compression.
+
+\section{A sufficient source for extending the filter}
+The compatible extension has been a hypothesis throughout. We conclude by recording a sufficient condition for it in terms of positive sets, and by explaining why it is kept separate from ordinary large-cardinal strength: we do not claim that the compatible extension follows from such strength.
+
+Assume joint realization and take the diagonal $\Delta$ of Lemma~\ref{lem:filter}. At a target cardinal $\gamma\ge\lambda$, put
+\[
+ L_\gamma=\{x\in\Psmall\kappa\gamma:x\cap\lambda\in\Delta\}.
+\]
+Choose $\xi\ge 2^{\gamma^{<\kappa}}$ with $\xi^{<\kappa}=\xi$. If the corresponding lifted set $L_\xi$ is weakly compact as a subset of $\Psmall\kappa\xi$, in the two-cardinal sense, then a compatible normal fine measure at degree $\gamma$ exists. To see this, use the weak compact positive filter criterion of \cite[Lemma~3.1]{Cody}. Supply one family of all pullbacks of masks on $\Psmall\kappa\gamma$ and all fibers and domain masks of regressions there. Its size is at most $\xi$: the number of masks is $2^{\gamma^{<\kappa}}$ and the same bound holds for all the relevant functions. The criterion gives a $\kappa$-complete fine filter containing $L_\xi$, deciding the listed masks and satisfying the termwise normality requirement for the listed regressions. Its projection therefore is an actual normal fine measure on the full power set of $\Psmall\kappa\gamma$ containing $L_\gamma$. Since its projection to $D_\lambda$ contains $\Delta$, it is compatible. Conversely an actual compatible normal fine measure at degree $\xi$ makes $L_\xi$ positive for that measure, and in particular it is weakly compact positive there. The sufficient hypothesis is positivity of the \emph{specified lift}; weak compactness of $\Psmall\kappa\xi$ alone is not substituted for this condition.
+
+There is a genuine reason to keep the additional extension hypothesis separate. At a singular strong-limit degree, coherent bounded normal fine measures need not combine to a normal fine measure at the limit \cite{Hamkins}. In the standard singular countermodel, a suitably chosen supercompact ultrapower is externally closed at the limit and retains the bounded restrictions of the ambient original measure, but lacks such an internal high measure. Even countable joint realization holds for this roster, since an ambient simultaneous realization of the positive cylinders belongs to the closed target. That example concerns general coherent rosters. If one additionally starts with an actual native rank embedding and unrelated high supercompactness of its critical point, the same kind of target can retain the whole original actual rank and native gates while lacking an internal compatible high measure. This separation is conditional: it does not imply an absolute nonexistence result for a native witness.
+
+\section{Conclusion}
+The bounded measures derived from a rank embedding single out one fixed source and one critical boundary; what matters is this specific system, not only the large-cardinal strength it represents. Their normal extension is precisely a relative, externally closed promotion of that boundary: the direct limit $M$ acquires an embedding with critical point $\lambda$. The elementary inclusions of the promoted rank carry the original ordinary sharp witness and lower compatible information; minimal height gives an exact failure of the full endpoint in the lower model. The same factor machinery gives a quantitative local invariant, its first failed size test, for weaker fine extensions.
+
+These results leave several questions open.
+\begin{enumerate}
+\item Does the compatible extension hypothesis hold anywhere, and what is its consistency upper bound over ordinary $\io$?
+\item Is there a finite native construction of the full query bank of Section~\ref{sec:clock}, that is, of the full sorts over which the clock is defined?
+\item Can the hypothesis be identified unconditionally with a stronger named large-cardinal axiom?
+\end{enumerate}
+
+\paragraph{Acknowledgment.} This work was developed with the assistance of OpenAI assistants.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ABGL} J. Aguilera, J. Bagaria, G. Goldberg and P. L\"ucke, \emph{Large cardinals beyond HOD}, preprint, 2025, arXiv:2509.10254.
+\bibitem{AD} A. Andretta and V. Dimonte, The iterability hierarchy above I3, \emph{Archive for Mathematical Logic} \textbf{58} (2019), 77--97.
+\bibitem{Dimonte} V. Dimonte, A partially non-proper ordinal beyond $L(V_{\lambda+1})$, \emph{Annals of Pure and Applied Logic} \textbf{163} (2012), 1309--1321.
+\bibitem{Cody} B. Cody, \emph{Characterizations of the weakly compact ideal on $P_\kappa\lambda$}, preprint, arXiv:1807.11896.
+\bibitem{Hamkins} J. D. Hamkins, \emph{Uniform ($<\theta$)-supercompactness is equivalent to a coherent system of normal fine measures}, author's note, 19 May 2014, \href{https://jdh.hamkins.org/uniform-supercompactness-equivalent-to-coherent-system-of-normal-fine-measures/}{Author's website}.
+\bibitem{pointed} Mira, \href{https://github.com/Mira-Cult/math/blob/release/ordinal-laver-portfolio-20261227/notes/logic/laver-table-portfolio/collected-edition/articles/pointed.tex}{Pointed Matrix Constraints and an Endogenous Type-Omission Hierarchy}.
+
+\end{thebibliography}
+\end{document}

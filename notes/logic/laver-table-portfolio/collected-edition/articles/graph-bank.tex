@@ -1,0 +1,1380 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\qr}{\operatorname{qr}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\bd}{\mathrm{bd}}
+\hypersetup{pdftitle={Graph Embeddings at the Rank-into-Rank Boundary: Support and Quantifier Depth},pdfauthor={Mira}}
+\title{Graph Embeddings at the Rank-into-Rank Boundary: Support and Quantifier Depth}
+\author{Mira}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When can a structure built from a set of atoms, its subsets and graphs
+on it be elementarily embedded into itself by a map that misses an
+atom? We vary two requirements independently. Can one bound the union of all edges in each graph, and how much quantifier depth
+must the map preserve? First require full elementarity. For ordinal atoms at an infinite limit cardinal
+\(\kappa\), with order named, bounding both the subset sort and the joint
+support of the graph sort gives precisely the rank-into-rank axiom I3
+at height \(\kappa\); making either sort full gives precisely I1 at that
+height. For unordered atoms, the full subset sort alone admits such
+embeddings in ZFC, the addition of all simple graphs gives
+exactly I1, and the unrestricted second powerset sort forbids them
+in ZFC. We then hold the domains fixed and vary
+quantifier depth. For full ordered graphs the resulting requirements
+interleave with the finite projective levels of rank-into-rank
+elementarity. Even one fixed depth in the bounded or full ordered
+case gives a common cardinal that is \(n\)-huge for each positive
+finite \(n\). The bridge is a graph interpretation of hereditary
+size whose structural tests have a fixed finite cost.
+\end{abstract}
+
+\section*{What can a graph tell an embedding?}
+Take an infinite set of atoms, a family of its subsets, and a family of
+graphs on it, and regard them as a three-sorted structure under
+membership. When does this structure embed elementarily into itself by
+a map that misses an atom? If we keep the same objects but require
+preservation only up to a fixed quantifier depth, how much of the
+embedding can we still recover?
+
+For ordinal atoms below an infinite limit cardinal $\kappa$,
+consider the graph joining zero to every other atom. Each edge
+lies below some bound less than $\kappa$. There is no one such
+bound for the whole graph. A restriction on the union of the
+edges removes this graph even though it keeps each of its
+single-edge subgraphs. We will compare the strength of the
+embedding requirement before and after that restriction.
+Kunen showed that ZFC admits no nontrivial elementary embedding of the
+universe into itself. The rank-into-rank axioms I3 and I1, which assert
+nontrivial elementary self-embeddings of \(V_\kappa\) and
+\(V_{\kappa+1}\), lie just beneath this barrier, near the top of the
+large-cardinal hierarchy. We show that these axioms, and the barrier
+itself, are exactly what govern our plain-looking structures. With all
+subsets and no graphs, embeddings missing an atom exist in ZFC. With
+ordinal atoms, bounded subsets and jointly bounded graphs, they exist
+exactly under I3. Making \emph{either} sort full, or adding all graphs
+to all subsets of unordered atoms, gives exactly I1. Allowing all
+families of subsets makes them impossible.
+
+There are two ways to give the map less to preserve. Restrict the
+graphs it sees, or restrict the formulas it must respect. For example,
+consider the assertion that a coded relation is well-founded. Testing
+every nonempty subset for a minimal element requires access to the
+right subsets, but the test itself has fixed quantifier depth. Which
+features of the classification survive on that fixed budget?
+
+Both comparisons use a graph to present a set. After checking
+that the coded membership relation is well founded and extensional,
+collapse it and read the set at the distinguished node. Bounding
+support limits which sets can be presented this way. With those
+sets held fixed, a bound on quantifier rank limits which facts
+about them pass through the embedding.
+
+The benchmark is the projective embedding hierarchy of Andretta and
+Dimonte \cite{AD}. We give a graph presentation in which one can vary
+support and logical depth separately. Sections 1--9 classify support
+under full elementarity. Sections 10--15 count the depth needed to
+recover each projective level and isolate the tests that already
+produce large-cardinal measures. The measures for different \(n\)
+may use different embeddings.
+
+\section{Structures and statements}
+Throughout we work in ZFC. For an infinite set \(X\), let
+\[
+ [X]^2=\{\{x,y\}:x,y\in X,\ x\ne y\},\qquad
+ \mathcal G(X)=\Pow([X]^2).
+\]
+A graph is thus a family of unordered two-element subsets, with no loops.
+We regard \(X\), a specified family of subsets of \(X\), and a specified
+family of graphs on \(X\) as three disjoint sorts: the atom sort, the
+subset sort and the graph sort. The relations are
+membership between adjacent sorts (an atom in a subset, and a subset,
+here an edge, in a graph) and, when \(X\) is an ordinal,
+the strict order on the atom sort. An embedding is elementary for
+this first-order multisorted language; it is \emph{proper on atoms}
+if its atom map is not onto. This is the natural notion of
+nontriviality: in the full powerset setting of Section 7, an embedding
+with surjective atom map is merely an atom permutation. In particular,
+an assertion of elementarity does not assume that a graph is sent to the
+direct image of its edges; the embedding built in Section 7 already
+sends some subsets to more than their direct images. We write \(h\) for
+an embedding of such a structure and \(j\) for the map it induces on an
+interpreted universe of sets.
+
+For an infinite limit cardinal \(\kappa\) set
+\[
+ \Pow_\bd(\kappa)=\{A\subseteq\kappa:\sup A<\kappa\},\qquad
+ \mathcal G_\bd(\kappa)=\{G\subseteq[\kappa]^2:
+                  \sup\bigcup G<\kappa\}.
+\]
+Empty sets are included. In particular the bound in the graph sort is
+a bound on the \emph{union} of all edges, not a bound chosen separately
+for each edge. This joint support condition is what separates the two
+axioms below: a jointly bounded graph lies in some \(V_\alpha\) with
+\(\alpha<\kappa\), whereas a graph of unbounded support is a genuine
+subset of \(V_\kappa\), an element of \(V_{\kappa+1}\). Section 8
+returns to this point.
+
+Write \(\mathrm{I3}(\kappa)\) for the existence of a nonidentity
+elementary embedding \(j:V_\kappa\to V_\kappa\) such that
+\(\kappa=\sup_{n<\omega}j^n(\operatorname{crit}j)\), where
+\(\operatorname{crit}j\) is the least ordinal moved by \(j\).
+Write \(\mathrm{I1}(\kappa)\) for the analogous assertion for
+\(j:V_{\kappa+1}\to V_{\kappa+1}\).
+These are the usual rank-into-rank hypotheses with the height specified
+as the critical-sequence supremum; see Andretta and Dimonte
+\cite{AD}. We use this height convention explicitly, so that each
+classification names the cardinal at which the axiom holds.
+
+\begin{theorem}[Ordered atoms]\label{thm:ordered}
+Let \(\kappa\) be an infinite limit cardinal. For ordinal atoms
+\((\kappa,<)\) the existence of a proper elementary self-embedding has
+the following exact classification.
+\[
+\begin{array}{c|cc}
+ &\mathcal G_\bd(\kappa)&\mathcal G(\kappa)\\ \hline
+\Pow_\bd(\kappa)&\mathrm{I3}(\kappa)&\mathrm{I1}(\kappa)\\
+\Pow(\kappa)&\mathrm{I1}(\kappa)&\mathrm{I1}(\kappa)
+\end{array}
+\]
+\end{theorem}
+\begin{theorem}[Unordered atoms]\label{thm:pure}
+Let \(X\) be an infinite set of cardinality \(\kappa\), with no named
+structure on its atoms.
+\begin{enumerate}
+\item The structure \((X,\Pow(X);\in)\) admits a proper elementary
+self-embedding.
+\item The structure \((X,\Pow(X),\mathcal G(X);\in)\) admits one if and
+only if \(\mathrm{I1}(\kappa)\) holds.
+\item Every elementary self-embedding of
+\((X,\Pow(X),\Pow(\Pow(X));\in)\) is induced by an atom permutation.
+\end{enumerate}
+\end{theorem}
+
+The main distinction is how much relational coding a sort supports.
+For an infinite cardinal \(\mu\) let \(H_\mu\) be the universe of sets
+of hereditary cardinality less than \(\mu\); informally, these are the
+sets that can be drawn as well-founded graphs on fewer than \(\mu\)
+nodes. Full graphs on atoms suffice to recover sets of hereditary
+cardinality at most \(\kappa\). Each edge in a graph is a two-element
+subset of the atoms. Now allow each member of the family to be an
+arbitrary subset. We can then use subsets themselves as nodes,
+coding binary relations on \(2^\kappa\) nodes. At this larger size one can represent the partition of a
+stationary set as well as the functions needed to compare it
+with its image. Section~3 explains how that partition obstructs
+an embedding. With bounded graphs on ordinal atoms, the corresponding
+interpretation is instead the universe of sets of hereditary
+cardinality strictly below \(\kappa\).
+\begin{center}
+\begin{tabular}{lll}
+Structure & Interpreted universe & Proper embeddings\\ \hline
+\((X,\Pow(X))\) & --- & exist in ZFC\\
+both sorts bounded on \((\kappa,<)\) & \(H_\kappa\) & iff \(\mathrm{I3}(\kappa)\)\\
+either sort full on \((\kappa,<)\); \((X,\Pow(X),\mathcal G(X))\) & \(H_{\kappa^+}\) & iff \(\mathrm{I1}(\kappa)\)\\
+\((X,\Pow(X),\Pow(\Pow(X)))\) & \(H_{(2^\kappa)^+}\) & none
+\end{tabular}
+\end{center}
+
+Every lower bound follows one template. A proper embedding \(h\)
+induces an elementary \(j:H_\mu\to H_\mu\) that moves an ordinal. If
+\(H_\mu\) contains a fixed regular cardinal above the critical sequence
+of \(j\), the stationary-partition argument rules \(j\) out. Otherwise
+the critical sequence climbs all the way to \(\kappa\), which is the
+rank-into-rank configuration. Section 2 sets up the interpretation and
+Section 3 the obstruction. Sections 4--6 prove
+Theorem~\ref{thm:ordered} and Theorem~\ref{thm:pure}(2), Section 7
+treats the two powerset endpoints, and Section 8 shows that the I3/I1
+boundary is a matter of joint support. Section 9 delimits the scope.
+
+\section{The hereditary-size interpretation}
+
+Consider a family of one-edge graphs whose edges collectively
+visit every atom. Each graph has tiny support. Taken together the
+family uses the entire domain. Keeping track of this distinction
+explains why the interpretation below asks about all the atoms
+needed for a code at once.
+
+For an infinite cardinal \(\mu\) write \(H_\mu\) for the sets whose
+transitive closure, including the set itself, has cardinality less than
+\(\mu\). Such a set is determined by the membership graph on its
+transitive closure, pointed at the set itself, so a structure that can
+speak about enough pointed graphs can speak about \(H_\mu\). We recall
+this interpretation, which is used throughout.
+
+\begin{lemma}[Pointed graphs]\label{lem:pointed}
+Suppose a multisorted structure supplies a definable node domain \(D\)
+with all subsets of \(D\) and all binary relations on \(D\) representable
+in its sorts. Then well-founded extensional pointed graphs on subsets
+of \(D\), modulo isomorphism of the downward cones of their roots,
+interpret \((H_{|D|^+},\in)\) if \(D\) is infinite.
+\end{lemma}
+\begin{proof}
+A code consists of a subset \(U\subseteq D\), a relation \(R\subseteq
+U\times U\), and \(r\in U\). Require extensionality and require that
+each nonempty subset of \(U\) has an \(R\)-minimal element. These
+conditions are expressible with the given domains and are externally
+correct by fullness. The cone at \(r\) is the intersection of the
+\(R\)-downward-closed subsets of \(U\) containing \(r\), equivalently
+the nodes reachable by a finite chain of predecessors, including \(r\).
+This is definable without a transitive-closure predicate. By the
+Mostowski collapse, the cone represents a unique set, of hereditary
+cardinality at most \(|D|\).
+
+Conversely, any set of this hereditary cardinality is represented by
+injecting its transitive closure with root into \(D\) and coding
+membership. Two codes are identified exactly when their root cones
+are isomorphic as pointed relations. The isomorphism is representable
+as a binary relation; hence this equivalence is definable. One code
+represents a member of another precisely when its root cone is
+isomorphic to the cone at an immediate predecessor of the second
+root. This defines the quotient membership relation, which the collapse
+identifies with actual set membership.
+\end{proof}
+
+The bounded structures use a variant of the lemma.
+If the available codes have arbitrary bounded domains in an ordinal
+\(\kappa\) and each uses only bounded support, the same construction
+gives \(H_\kappa\) for a limit cardinal \(\kappa\): a bounded domain
+has cardinality less than \(\kappa\), and every domain of cardinality
+less than \(\kappa\) can be placed in a bounded part of \(\kappa\).
+Any finite number of tagged copies, matchings and subsets of bounded
+domains still has bounded support, including the domains required to
+test well-foundedness and compare two codes. Thus the same definitions
+work uniformly across all bounded domains.
+
+Lemma~\ref{lem:pointed} asks for arbitrary binary relations, whereas
+our structures supply only simple graphs. The following device bridges
+the gap.
+
+A simple graph can represent an oriented relation. Choose two disjoint
+copies \(D_1,D_2\) of a node set \(D\) and name matchings
+\(b_i:D\to D_i\), each coded as a family of cross-pool edges. A directed
+edge \((u,v)\) is represented by the unordered pair
+\(\{b_1(u),b_2(v)\}\). In the bounded case the copies and matchings
+are part of the code. To compare two codes, one may choose a common
+bounded domain containing the two underlying node sets and use two
+fresh tagged copies of that domain. This avoids any difficulty with
+overlapping node sets. In the full case three pools of the same infinite
+cardinality as \(X\) can be fixed as parameters, with the first used
+as \(D\). Take the images of these parameters in the subset sort.
+Such an image can contain more than the pointwise images of
+the old atoms. The partition and matching assertions transfer
+by elementarity, so the new parameters again partition
+\(X\) into equicardinal pools. Consequently both interpretations
+have the same external hereditary-size universe. Start with a
+presentation using the original pools. Apply the embedding to
+the entire code, including the pool parameters, and collapse
+the resulting presentation using the image pools. The equality
+test on presentations makes this map independent of the code
+chosen for a given object. Formula induction for interpretations
+then gives an elementary map of the hereditary-size universe.
+
+\section{A critical-sequence argument}
+We can now stop tracking presentations. To constrain an embedding
+of the graph structure it suffices at this point to work with the
+map on the sets they present.
+
+The interpretation turns a proper embedding into an elementary
+self-map \(j\) of some \(H_\mu\). We now isolate the stationary
+argument that limits such maps. It is the familiar Kunen
+obstruction applied inside a hereditary-size universe with enough
+sets to express the relevant stationary partition: a fixed regular
+uncountable cardinal above the critical point, with its subsets
+present, is fatal.
+\begin{lemma}[Stationary obstruction]\label{lem:stationary}
+Let \(j:H_\mu\to H_\mu\) be elementary, with least moved ordinal
+\(\gamma\). Suppose \(\delta\) is a regular uncountable cardinal,
+\(\gamma<\delta<\mu\), \(j(\delta)=\delta\), and the critical point,
+the stationary partition below, and its relevant functions and
+subsets all belong to \(H_\mu\). Then no such \(j\) exists.
+\end{lemma}
+\begin{proof}
+The set \(S=\{\beta<\delta:\operatorname{cf}(\beta)=\omega\}\) is
+stationary. By the Ulam--Solovay stationary partition theorem
+(see \cite[Section 2]{HKP}), partition \(S\) into \(\gamma\) disjoint
+stationary sets \(\langle S_i:i<\gamma\rangle\). All subsets of
+\(\delta\), and the partition itself, lie in \(H_\mu\);
+stationarity and cofinality here are absolute since their witnesses
+and counterwitnesses lie in the same universe. The image is a
+partition into \(j(\gamma)>\gamma\) disjoint stationary pieces.
+Let \(T\) be its component at index \(\gamma\). The set of closure
+points \(\{\beta<\delta:j[\beta]\subseteq\beta\}\) is club by regularity.
+Take \(\beta\) in its intersection with \(T\). A cofinal
+\(\omega\)-sequence in \(\beta\) lies in \(H_\mu\); since \(j\)
+fixes each natural number, its image gives \(j(\beta)=\beta\).
+But \(\beta\in S_i\) for some \(i<\gamma\), a fixed index; thus
+\(\beta\) also lies in the image partition's component \(i\),
+contradiction.
+\end{proof}
+
+In the applications below \(\kappa>\omega\) and \(j\) has a moved ordinal \(<\kappa\).
+Its critical ordinal \(\gamma\) is a cardinal: a bijection from a
+smaller ordinal to \(\gamma\), if one existed, has hereditary size
+at most \(|\gamma|\) and lies in the universe under consideration.
+Its image would have the same values on the same domain but a larger
+range. All finite ordinals and \(\omega\) are fixed. Moreover
+\[
+ U=\{A\subseteq\gamma:\gamma\in j(A)\}
+\]
+is a nonprincipal \(\gamma\)-complete ultrafilter, since all subsets
+of \(\gamma\) and all sequences of fewer than \(\gamma\) such subsets
+are available, and \(j\) fixes their index ordinals. From \(U\) we
+obtain that \(\gamma\) is inaccessible, as follows. Completeness and
+nonprincipality exclude sets of cardinality \(<\gamma\) from \(U\),
+so a shorter cofinal decomposition of \(\gamma\) into smaller sets
+would contradict completeness; hence \(\gamma\) is regular. An injection
+\(\gamma\to\Pow(\alpha)\), \(\alpha<\gamma\), is impossible:
+for each coordinate choose the \(U\)-large side of its membership
+test; their intersection is \(U\)-large, but all its elements have
+the same image. Hence \(\gamma\) is also strong limit.
+
+The inaccessibility assertion is absolute in the hereditary-size
+universes used here. All ordinal functions on the relevant smaller
+ordinals belong to those universes. The strong limit property may
+be phrased as saying that for every \(\alpha<\gamma\) some ordinal
+\(\eta<\gamma\) enumerates all subsets of \(\alpha\). Every individual
+subset is present, and any such enumeration has hereditary
+cardinality less than \(\kappa\) when \(\gamma<\kappa\). Hence
+elementarity transfers the inaccessibility assertion to the finite
+critical iterates that remain below \(\kappa\).
+
+\section{The bounded ordinal case}
+This section proves the I3 entry of Theorem~\ref{thm:ordered}. Its
+forward direction sets the template for all later lower bounds: induce
+\(j\), locate its critical point, force the critical sequence up to
+\(\kappa\) by the obstruction, and identify the interpreted universe
+with a rank.
+
+We first dispose of \(\kappa=\omega\).
+For all ordered-atom cases, if \(\kappa=\omega\), the named ordinal
+order fixes every finite atom, so no proper atom map exists. The
+height convention likewise rules out \(\mathrm{I3}(\omega)\) and
+\(\mathrm{I1}(\omega)\), since every finite ordinal is fixed. We henceforth
+suppose \(\kappa>\omega\) in the ordered cases.
+
+For the forward direction, assume that both sorts are bounded and
+\(h\) is proper on
+atoms. The bounded interpretation gives \(j:H_\kappa\to H_\kappa\).
+The ordinal \(\alpha<\kappa\) has a distinguished representation:
+the domain of atoms at most \(\alpha\), its named strict order,
+and root \(\alpha\). Each such domain and its coding support can be
+bounded. Under \(h\), the domain and relation define the initial
+segment through \(h(\alpha)\), by elementarity with the named order.
+Thus
+\[
+                 j(\alpha)=h(\alpha).
+\]
+A missed atom implies that \(j\) moves an ordinal, so its critical
+point \(\gamma<\kappa\) exists. All finite iterates lie below \(\kappa\)
+and are inaccessible by the preceding argument.
+
+Let \(\lambda=\sup_{n<\omega}j^n(\gamma)\le\kappa\). If
+\(\lambda<\kappa\), the sequence lies in \(H_\kappa\), so
+\(j(\lambda)=\lambda\): the image of its \(n\)-th entry is the
+next entry and the supremum is unchanged. Since \(\kappa\) is a
+limit cardinal, \(\delta=\lambda^+<\kappa\); the successor
+cardinal assertion is absolute and \(j(\delta)=\delta\).
+All the sets needed in Lemma~\ref{lem:stationary} have hereditary
+cardinality at most \(\delta<\kappa\), giving a contradiction.
+Thus \(\lambda=\kappa\).
+
+It follows that \(H_\kappa=V_\kappa\). For \(\alpha<\kappa\) some
+inaccessible critical iterate exceeds \(\alpha\), so
+\(|V_\alpha|<\kappa\). Conversely a set of infinite hereditary
+cardinality \(\nu<\kappa\) has rank \(<\nu^+<\kappa\), by
+well-founded recursion and regularity of \(\nu^+\). Finite
+hereditary cardinality causes no problem. Hence the induced map
+is an I3 embedding at precisely the asserted height.
+
+Conversely, if \(\mathrm{I3}(\kappa)\) holds, in \(V_\kappa\) the
+ordinal atoms, bounded subsets of those atoms, and jointly bounded
+graph families are exactly the definable domains of the required
+sorts. The finite overhead of pair coding does not leave the limit
+rank \(V_\kappa\). Adjacent membership and ordinal order are
+definable there. Relativizing formulas to these domains restricts
+the I3 embedding to an elementary embedding of the desired
+structure. The critical ordinal is missed because the ordinal map
+is strictly increasing and moves it upwards.
+
+\section{The full graph case}
+\label{sec:fullgraph}
+This section proves Theorem~\ref{thm:pure}(2), which also drives every
+I1 entry of Theorem~\ref{thm:ordered}. The forward direction repeats
+the template of Section 4 with \(H_{\kappa^+}\) in place of
+\(H_\kappa\). The new point is that unordered atoms carry no named
+ordinals, so we must show that the induced map fixes \(\kappa\) and
+moves an ordinal below it.
+
+Let \(X\) be an arbitrary infinite atom set of cardinality
+\(\kappa\), with the full subset and graph sorts, and suppose given an
+elementary self-embedding that is proper on atoms. Fix the three
+pools and matchings of Section 2, renamed so that a missed atom
+lies in the \emph{image} of the node pool \(D\). The quotient
+interpretation induces \(j:H_{\kappa^+}\to H_{\kappa^+}\).
+
+To see that it fixes \(\kappa\) and moves an ordinal below it, select
+a root \(r\in D\) and a well-order of \(D\setminus\{r\}\) of
+initial ordinal type \(\kappa\). Extend its strict order by making
+every nonroot node a predecessor of \(r\). This pointed graph
+collapses to \(\kappa\). The order's being cardinal-initial is
+expressible: no proper initial segment admits a coded bijection onto
+the nonroot set. The image pool still has cardinality \(\kappa\),
+so the image order has the same initial type. Thus \(j(\kappa)=\kappa\).
+Pointing instead at the node at position \(\alpha<\kappa\)
+represents \(\alpha\), and its image position is \(j(\alpha)\).
+The missed atom is not the image root, and is not any image nonroot
+node. Consequently \(j\) is not onto below \(\kappa\). If \(\kappa=\omega\),
+this is impossible because all finite ordinals are fixed. Thus
+\(\kappa>\omega\).
+
+Let \(\gamma\) be its critical ordinal. It and all finite iterates
+are inaccessible below \(\kappa\). The critical-sequence supremum
+\(\lambda\le\kappa\) is fixed, because the sequence lies in
+\(H_{\kappa^+}\). If \(\lambda<\kappa\), then
+\(\delta=\lambda^+\le\kappa\) is fixed and Lemma~\ref{lem:stationary}
+applies: the stationary partition and all subsets of \(\delta\)
+are now of hereditary size at most \(\kappa\). So \(\lambda=\kappa\).
+
+In particular \(\kappa\) is a limit of inaccessibles and
+\(|V_\kappa|=\kappa\). The entire sequence of cumulative hierarchy
+stages through \(\kappa\) belongs to \(H_{\kappa^+}\); its defining
+recursion is absolute there. At stages below \(\kappa\) all the
+true subsets needed for the successor stage and their power set
+are present, and unions and function evaluation on transitive
+objects are absolute. Uniqueness and \(j(\kappa)=\kappa\) give
+\(j(V_\kappa)=V_\kappa\). The definable subdomain of all subsets of
+\(V_\kappa\) is exactly \(V_{\kappa+1}\). Restriction gives a
+nontrivial elementary self-embedding of that rank with critical
+supremum \(\kappa\), establishing I1.
+
+Conversely assume \(\mathrm{I1}(\kappa)\). Use atom set \(V_\kappa\),
+of cardinality \(\kappa\). Within \(V_{\kappa+1}\) its top element
+\(V_\kappa\) under inclusion is definable and fixed. Its subsets
+are all available, and every unordered atom pair belongs to
+\(V_\kappa\), since \(\kappa\) is limit. Thus its entire graph-family
+sort is a definable domain in \(V_{\kappa+1}\). The embedding
+restricts to these domains. The atom map cannot be onto: a
+surjective membership embedding of the well-founded extensional
+\(V_\kappa\) would be the identity, and then membership with all
+atoms would fix every subset, contradicting nontriviality.
+Transport the structure by a bijection to any \(X\) of cardinality
+\(\kappa\). This proves Theorem~\ref{thm:pure}(2).
+
+\section{The two mixed cases}
+The off-diagonal entries of Theorem~\ref{thm:ordered} reduce to
+Section~\ref{sec:fullgraph}, because fullness of either sort yields
+fullness of the other. Full subsets code pairs of ordinals as single
+ordinals and hence code all graphs; full graphs supply every subset as
+a star at a fixed atom.
+
+First take full subsets on ordered atoms but only bounded graphs.
+The bounded subset domain remains definable using the order.
+The bounded graph interpretation of \(H_\kappa\) is therefore
+available. This gives an intrinsic definable pairing of ordinals
+below \(\kappa\): well-order pairs by their maximum coordinate,
+breaking ties lexicographically. Each initial segment has
+cardinality less than \(\kappa\), hence order type less than
+\(\kappa\), and its order type is definable in the interpreted
+\(H_\kappa\). Represent the two ordinal arguments there by their
+named initial segments. The position of the pair is an injective
+definable code in \(\kappa\), because the same comparison and
+order-isomorphism definitions apply to all bounded initial
+segments. Thus any binary relation on the atoms is representable
+by its set of pair codes, an available full subset. The full
+graph-family structure (including its adjacent membership) is
+interpretable with unchanged atom and subset domains and graph
+families coded by subsets of pair positions satisfying the
+unordered-pair convention, e.g.\ only pairs in increasing order.
+These codes describe exactly the full graph domains, not merely
+graphs definable from parameters. The original proper atom map
+induces one on the interpreted structure, so Section~\ref{sec:fullgraph}
+gives I1.
+
+Next take bounded subsets but full graph families; here stars turn
+graphs into arbitrary subsets. Fix an atom
+\(r<\kappa\). On remaining atoms, an arbitrary subset
+\(A\subseteq\kappa\setminus\{r\}\) is represented by the star
+\[
+                     G_A=\{\{r,a\}:a\in A\}.
+\]
+Every edge is an available bounded subset, and the full graph
+sort supplies every such star. The star condition and membership
+in the represented subset are first-order. The original graphs
+whose edges avoid \(r\) give the full third sort on the remaining
+atoms; membership of a two-element subset represented by a star
+is checked by the original corresponding two-element edge.
+This interprets the full graph-family structure, using \(r\)
+as parameter. For the elementary map \(h\) the target parameter
+is \(h(r)\) and the two remaining atom sets both have cardinality
+\(\kappa\); any missed atom remains in the target. Transport
+the two structures to a common atom set and use the full-graph
+theorem. Again I1 follows.
+
+Finally, from I1 the ordinal \(\kappa\) is the largest ordinal in
+\(V_{\kappa+1}\) and is fixed. All ordinals below it, their bounded
+or full subsets, and their jointly bounded or full graph families
+are definable domains there. Every graph edge has rank below
+\(\kappa\), so even a graph of unbounded support is a subset of
+\(V_\kappa\). The critical ordinal is missed on atoms. This
+provides the converses in both mixed cases and in the both-full
+case, completing Theorem~\ref{thm:ordered}.
+
+\section{The two powerset endpoints}
+We turn to the two ends of Theorem~\ref{thm:pure}. With subsets alone,
+a proper embedding can be built by hand in ZFC. With all families of
+subsets, the obstruction of Section 3 applies outright.
+
+\subsection*{Subsets alone: a construction in ZFC}
+For the pure atom--subset structure let \(i:X\to X\) be a
+nonsurjective injection, \(Y=X\setminus i[X]\), and choose a
+nonprincipal ultrafilter on \(X\) containing all cofinite sets.
+Map \(A\subseteq X\) to \(i[A]\cup Y\) when \(A\) belongs to the
+ultrafilter, and to \(i[A]\) otherwise. Atomic formulas are
+preserved. For every finite tuple of subset parameters, its
+Boolean cells in source and target have equal finite sizes or
+are both infinite: the only cell receiving \(Y\) is ultrafilter
+large and hence infinite. After recording finitely many named
+atoms, the corresponding unused cell sizes obey the same
+condition. The usual finite back-and-forth verifies every
+first-order formula. Choosing a new atom requires an unused
+corresponding cell element; choosing a new subset splits each
+cell into two, with the same finite sizes where finite and the
+same infinitude pattern where infinite. Each split exists in
+the corresponding cell by fullness and infinitude. These
+choices preserve the named-atom conditions. Induction on the
+number of remaining quantifiers gives elementarity of the
+displayed map, proving Theorem~\ref{thm:pure}(1).
+
+\subsection*{All families of subsets: no proper embedding}
+In contrast, take the full second powerset sort and suppose an
+elementary \(h\) misses an atom. Put \(\kappa=|X|\) and
+\(\theta=2^\kappa\). Use three pools and their named matchings
+as before, but now let the nodes be the subsets of the first pool,
+\(N=\Pow(D)\).
+The ordered pair \((S,T)\) of these nodes is coded by
+\(b_1[S]\cup b_2[T]\), a subset of the disjoint union of the
+other two pools. The code is definable and injective; all
+binary relations on \(N\) can therefore be represented as
+families of subsets. All subsets of \(N\) are themselves such
+families. Lemma~\ref{lem:pointed} gives an elementary map
+\(j:H_{\theta^+}\to H_{\theta^+}\).
+
+Choose the pools so that the image node pool contains a missed
+atom, as before. Name an initial well-order of the \(\kappa\)
+singleton subsets of \(D\), using the empty subset as root.
+The image order is again cardinal-initial on \(\kappa\)
+singletons. This fixes \(\kappa\); the singleton of the
+missed atom is not an image node, so \(j\) moves some ordinal
+below \(\kappa\). For \(\kappa=\omega\) that is already
+impossible. Otherwise \(\delta=\kappa^+\le\theta\) is a
+fixed regular uncountable cardinal in \(H_{\theta^+}\).
+All its subsets and the partition in Lemma~\ref{lem:stationary}
+belong to that universe. The lemma contradicts the existence
+of \(j\). Hence the atom map is onto.
+
+An elementary embedding with surjective atom map is determined
+on subsets by membership of every atom, and is the corresponding
+bijection on the full powerset. Membership then determines its
+action on all families, so it is induced by that atom
+permutation. Conversely every atom permutation acts on the
+two full powerset sorts as an automorphism. This proves
+Theorem~\ref{thm:pure}(3).
+
+\section{Joint support versus cardinality of a family}
+Why do bounded graphs stop at I3? The decisive feature is the joint
+bound on support, and the same boundary arises without restricting the
+upper sort to
+graphs. A family that is small in cardinality may still have unbounded
+union, and this is what the proof below exploits. Fix infinitely many
+ordinal atoms at an infinite limit
+cardinal \(\kappa\), with bounded subsets as the middle sort.
+Define two alternatives for the third sort:
+\[
+ \mathcal F_\bd=\{F\subseteq\Pow_\bd(\kappa):\sup\bigcup F<\kappa\},
+ \qquad
+ \mathcal F_{<\kappa}=\{F\subseteq\Pow_\bd(\kappa):|F|<\kappa\}.
+\]
+\begin{corollary}
+For the first alternative, proper elementary atom maps exist
+exactly under \(\mathrm{I3}(\kappa)\). For the second, they
+exist exactly under \(\mathrm{I1}(\kappa)\).
+\end{corollary}
+\begin{proof}
+For \(\kappa=\omega\), preservation of the named order fixes all atoms,
+so neither alternative admits a proper atom map, as in Section~4;
+neither rank-into-rank hypothesis can hold at \(\omega\). Hence assume
+\(\kappa>\omega\).
+
+In the first case the bounded graph sort is a definable reduct,
+while the third sort is itself a definable domain in \(V_\kappa\);
+apply the both-bounded theorem and restrict an I3 embedding.
+
+In the second case all jointly bounded graphs are still
+available, and their sort is definable by the named order.
+The bounded graph theorem implies that \(\kappa\) is a limit
+of inaccessible critical iterates of cofinality \(\omega\).
+For every \(A\subseteq\kappa\) choose an increasing cofinal
+sequence \(\langle\beta_n:n<\omega\rangle\). The family
+\(\{A\cap\beta_n:n<\omega\}\) belongs to the third sort.
+Its union is \(A\). Equality of unions and membership in a
+union are definable, so all full subsets are interpreted
+by the quotient of third-sort objects by equality of unions.
+Together with the definable bounded graph sort this interprets
+the full-subset/bounded-graph corner with unchanged atoms, giving
+I1.
+
+Conversely, in \(V_{\kappa+1}\) the cardinality condition
+\(|F|<\kappa\) is definable by a bijection with an ordinal
+below \(\kappa\). The graph of a witnessing bijection has rank
+at most \(\kappa\): its entries are ordered pairs coded from
+bounded subsets and smaller ordinals, each of rank below
+\(\kappa\). Thus it is available in \(V_{\kappa+1}\).
+The definition has exactly the external stated domain, so the
+I1 map restricts to the structure.
+\end{proof}
+
+\section{What full elementarity uses}
+The classification measures the exact information that full membership
+sorts allow an elementary embedding to preserve: the larger the
+universe \(H_\mu\) that the sorts interpret, the less room an embedding
+has, from ZFC through I3 and I1 to impossibility. The arguments rely on
+ordinary Mostowski collapse and the established rank-into-rank and
+Kunen arguments, rather than on a new large-cardinal hierarchy.
+External fullness of the sorts is essential throughout: it makes the
+well-foundedness test of Lemma~\ref{lem:pointed} correct and places the
+stationary partition of Lemma~\ref{lem:stationary} inside the
+interpreted universe. The stationary obstruction and the collapse each used
+specific formulas. How much of the argument survives if the map
+only preserves formulas up to a fixed quantifier rank?
+
+\section{From full elementarity to a finite depth budget}
+Return to the two diagonal cases of Theorem~\ref{thm:ordered}.
+Keep the height \(\kappa\) fixed. We now write $J$ for the
+induced map denoted by $j$ in the full-elementarity argument.
+The change of notation marks a change in the preservation
+hypothesis. Which facts about \(J\) still follow if
+we bound the quantifier depth of the tests?
+Keep every object in each specified sort. This time the map must
+preserve only formulas up to a given quantifier rank, on all tuples
+of parameters. There is no restriction on the size of those parameters.
+For instance, a single parameter can encode an entire satisfaction
+relation. This explains why counting quantifiers leads back to
+the projective hierarchy.
+
+For an infinite limit cardinal \(\kappa\), let
+\[
+ \mathcal B(\kappa)=
+ (\kappa,\Pow(\kappa),\Pow([\kappa]^2);<,\in),
+ \qquad [\kappa]^2=\{\{x,y\}:x,y<\kappa,\ x\ne y\}.
+\]
+The three domains are disjoint sorts: atoms, sets of atoms, and
+families of unordered pairs of atoms, which we call graphs.
+Membership connects adjacent sorts, and \(<\) is the order on
+atoms. In the bounded structure \(\mathcal B_{\rm bd}(\kappa)\),
+the second sort consists of all subsets with bounded supremum,
+and the third of all graph families whose union of edges has
+bounded supremum. The latter is a joint support bound on the
+whole family, not a separate bound on each edge.
+
+Quantifier rank is zero on atomic formulas, unchanged under
+negation, the maximum under a binary Boolean connective, and
+increases by one under each sorted quantifier. A \emph{proper map
+of depth \(d\)} is a total sort-preserving map \(h\) whose atom
+map is not onto and which satisfies
+\[
+ \mathcal B(\kappa)\models\varphi(\vec a)
+ \quad\Longleftrightarrow\quad
+ \mathcal B(\kappa)\models\varphi(h\vec a)
+ \qquad(\qr(\varphi)\le d)
+\]
+for every source tuple \(\vec a\); the analogous definition
+applies to the bounded structure. Informally, \(h\) is a
+depth-\(d\) elementary self-map that misses an atom. Since the
+condition includes atomic equalities, it constrains \(h\) even at
+depth zero. Write \(G_d(\kappa)\) for the existence of such a
+map of the full structure, and \(G_d^{\rm bd}(\kappa)\) for the
+bounded version. These are assertions about set structures and
+their ordinary first-order satisfaction.
+
+For an elementary \(j:V_\kappa\to V_\kappa\) with least moved
+ordinal \(\gamma\), we take \(\kappa=\sup_m j^m(\gamma)\).
+The canonical upper extension is
+\[
+ j^+(A)=\bigcup_{\beta<\kappa}j(A\cap V_\beta)
+ \qquad(A\subseteq V_\kappa).
+\]
+We call elements of \(V_\kappa\) \emph{lower} objects and
+subsets of \(V_\kappa\) \emph{upper} objects. A \(\Sigma^1_n\)
+formula has \(n\) alternating upper subset quantifier blocks,
+beginning existentially, with an arbitrarily complex first-order
+lower matrix over \(V_\kappa\). The dual class is \(\Pi^1_n\).
+The upper domain is the full \(\Pow(V_\kappa)\), not a
+restricted predicate collection. As usual \(E_n(\kappa)\) is the
+set of nonidentity rank embeddings preserving \(\Sigma^1_n\)
+formulas, using \(j\) and \(j^+\) on the two sorts
+\cite[Def.~2.3]{AD}.
+
+\begin{theorem}[Finite-depth comparison]\label{thm:main}
+There is a function \(R:\mathbb N\to\mathbb N\), bounded above by
+an affine linear function, such that for every infinite limit
+cardinal \(\kappa\),
+\[
+ G_{R(n)}(\kappa)\ \Longrightarrow\ E_n(\kappa)\ne\varnothing,
+ \qquad
+ E_{d+1}(\kappa)\ne\varnothing\ \Longrightarrow\ G_d(\kappa).
+\]
+The rank map in the first implication has critical-sequence
+supremum \(\kappa\). The depth in either direction is independent
+of parameter number and formula size. These are sufficient
+bounds, not claimed optimal.
+\end{theorem}
+
+Here is where the two bounds come from. On the graph side
+one fixed depth $r_0$ suffices for the structural interpretation
+in Section~11. Coding an entire assignment as a tuple keeps the
+remaining cost bounded per projective block, giving an upper
+bound $A+Bn$ for $R(n)$. In the other direction we start with
+a graph formula of depth $d$. Section~12 translates the formula
+and its negation using at most $d+1$ projective levels.
+
+\begin{theorem}[A common critical cardinal]\label{thm:huge}
+There is an absolute finite depth \(r\) such that
+\(G_r(\kappa)\) or \(G_r^{\rm bd}(\kappa)\) implies the
+existence of a cardinal \(\gamma<\kappa\) which is \(n\)-huge
+for every positive finite \(n\). Specifically, for each such
+\(n\) there is an elementary \(i_n:V\to M_n\) with
+\[
+ \crit(i_n)=\gamma,\qquad
+ {}^{\,i_n^n(\gamma)}M_n\subseteq M_n.
+\]
+The embeddings and their targets may depend on \(n\).
+\end{theorem}
+
+The first theorem places global finite-depth requirements
+cofinally along the established projective hierarchy, rather
+than introducing new projective axioms. The second illustrates
+what a single global depth already forces, even with jointly
+bounded support, by constructing actual ultrafilters.
+
+Section~11 shows that a fixed depth interprets a universe of sets
+and recovers a critical sequence with supremum \(\kappa\).
+Section~12 proves both implications of Theorem~\ref{thm:main},
+Section~13 proves Theorem~\ref{thm:huge} and records a consequence
+for arithmetic reflection, and Section~14 treats strictness and
+the relation to I1.
+
+\section{A fixed structural interpretation}
+The interpretation of Section~2 will serve twice. Section~12
+uses it to translate formulas of increasing projective complexity.
+Section~13 instead selects a fixed set of tests and varies their
+parameters. The second application can be read directly after
+the construction here.
+
+There are two costs to keep separate in translating a formula.
+One is the cost of recognizing the objects over which it quantifies.
+The other comes from the quantifiers in the formula itself. Fixing
+the interpretation first lets us pay the first cost uniformly and
+then ask how the second varies with the projective level.
+
+Every later argument rests on one mechanism. By a \emph{template}
+we mean a fixed first-order membership formula with variable
+parameters; its translation into the graph language has a fixed
+quantifier rank, so a proper map of at least that depth preserves
+it on all parameters. The following lemma shows that finitely
+many templates already interpret a universe of sets and yield a
+critical sequence, before any satisfaction relation is used.
+
+Reuse the three pools of Section 2. A directed pair is an edge
+between differently tagged copies. The key question now is how many
+quantifiers are needed to check the pools, the matching relations
+and the collapse, uniformly in their size.
+
+\begin{lemma}[Fixed rank templates]\label{lem:structure}
+There is a finite depth \(r_0\) such that a proper map of at
+least this depth induces an injective membership-preserving
+and reflecting map \(J\) on the actual universe
+\(H_{\kappa^+}\) in the full case, or \(H_\kappa\) in
+the bounded case. It has least moved ordinal
+\(\gamma<\kappa\) and strictly increasing inaccessible
+iterates \(\gamma_m=J^m(\gamma)\) of supremum \(\kappa\).
+In the full case \(J(\kappa)=\kappa\) and
+\(J(V_\kappa)=V_\kappa\). In the bounded case
+\(H_\kappa=V_\kappa\).
+Any prescribed finite list of additional first-order membership
+formulas can be transferred by increasing the graph depth by
+a fixed finite amount.
+\end{lemma}
+\begin{proof}
+Use well-founded extensional pointed graphs. A code consists
+of a node domain, directed relation, and root. Well-foundedness
+asserts that every nonempty subset of its node domain has a
+minimal element; extensionality compares predecessor sets.
+The root cone is the intersection of downward-closed domains
+containing the root; no recursion of unbounded formula length
+is required. Two codes are equivalent if their pointed cones
+are isomorphic, and membership of represented sets means one
+cone is isomorphic to the cone at a predecessor of the other
+root.
+
+To encode a directed relation in an unordered graph sort,
+choose two disjoint tagged copies of its node domain and
+bijections specified by families of cross-pool edges. The
+directed pair \((x,y)\) is coded by the undirected edge
+connecting the first copy of \(x\) to the second copy of \(y\).
+Isomorphisms are coded similarly. In the full case choose
+three equicardinal pools partitioning the atoms, the first
+used for nodes. The pools and bijections are parameters.
+Their images remain equicardinal and cover the atoms by
+the fixed partition and matching assertions. Thus the source
+and target interpretations have the same hereditary-size
+universe. In the bounded case take arbitrary bounded domains
+and bounded tags; comparison uses a common bounded domain
+and fresh tags.
+
+By Mostowski collapse every code represents an actual set,
+and every set of hereditary cardinality at most \(\kappa\)
+in the full case, or strictly less in the bounded case, has
+such a code. Fullness is essential both for the
+well-foundedness test and the existence of isomorphism codes.
+The interpretation gives \(H_{\kappa^+}\) or \(H_\kappa\)
+respectively. Replacing each membership variable by a
+code tuple, relativizing quantifiers to valid codes and
+substituting the fixed equality and membership formulas
+gives a formula translation. Preserving the finite list
+of code, pool and membership definitions induces the
+injection \(J\). Translating any additional fixed formulas
+proves the final assertion of the lemma.
+
+For the critical sequence include the definitions of ordinals,
+zero, successor, \(\omega\), ordinal order, cardinal and
+successor cardinal, function domain and evaluation,
+cofinal sequences and suprema, the stationary partition
+used below, complements and intersections, and inaccessibility.
+Each is a fixed first-order formula with variable parameters.
+Inaccessibility can be phrased as regularity and the
+nonexistence, for any \(\alpha<\delta\), of an injection of
+\(\delta\) into the subsets of \(\alpha\). Include also
+the defining formula of the hierarchy sequence where needed.
+
+In the bounded case the code of the named initial segment
+through \(\xi\), pointed at \(\xi\), represents that ordinal.
+Transfer identifies its image with the initial segment through
+\(h(\xi)\). If \(\kappa=\omega\), preservation of zero and
+successor fixes every atom, a contradiction. Otherwise
+\(J\) moves an ordinal below \(\kappa\).
+In the full case choose the pools so a missed atom lies in
+the target node pool. A well-order of the nonroot nodes of
+cardinal-initial type \(\kappa\), with a root above them,
+represents \(\kappa\). Its cardinal-initial property says
+no proper initial segment has a coded bijection to the
+whole nonroot domain. Transfer makes the target order
+cardinal-initial on \(\kappa\) nodes, so
+\(J(\kappa)=\kappa\). Pointing instead at a node
+represents its ordinal position. The missed atom is not
+an image node or root, giving an omitted ordinal position
+below \(\kappa\). Thus \(J\) moves some ordinal below
+\(\kappa\). If \(\kappa=\omega\), the zero and successor
+templates fix every finite ordinal position, a contradiction.
+
+Let \(\gamma\) be least moved. The ordinal and evaluation
+templates fix finite ordinals and \(\omega\).
+A bijection from a smaller ordinal to \(\gamma\) would
+be unchanged on its domain and all values after applying
+\(J\), yet its range would be \(J(\gamma)>\gamma\);
+thus \(\gamma\) is a cardinal. Such bijections, if any,
+are hereditary-small sets. The actual collection
+\[
+ U=\{A\subseteq\gamma:\gamma\in J(A)\}
+\]
+is a nonprincipal \(\gamma\)-complete ultrafilter by
+complement, intersection and function transfer, since all
+subsets and all sequences of fewer than \(\gamma\) such
+subsets are present. Completeness and nonprincipality give
+regularity. An injection of \(\gamma\) into subsets of
+\(\alpha<\gamma\) is impossible: choose the large side
+of each coordinate membership test and intersect them;
+the injection would be constant on a large set.
+Therefore \(\gamma\) is strongly inaccessible.
+Inaccessibility is absolute at the smaller cardinals in
+the interpreted universe: a shorter cofinal sequence or
+injection into smaller subsets, if it exists, has
+hereditary size at most the cardinal under test.
+Transfer gives inaccessible critical iterates.
+
+Put \(\kappa'=\sup_m\gamma_m\). If \(\kappa'<\kappa\),
+the sequence is present and transfer of its supremum and
+evaluation gives \(J(\kappa')=\kappa'\).
+As \(\kappa\) is a limit cardinal,
+\(\delta=(\kappa')^+<\kappa\) is fixed.
+Partition the ordinals of cofinality \(\omega\) below
+\(\delta\) into \(\gamma\) disjoint stationary sets,
+by Ulam--Solovay \cite[Sec.~2]{HKP}.
+The partition, all subsets of \(\delta\), and relevant
+ordinal functions are present. Its image is a stationary
+partition of the same set into \(J(\gamma)\) pieces.
+The actual closure points
+\(\{\xi<\delta:J[\xi]\subseteq\xi\}\) form a club
+by regularity. Choose \(\xi\) in that club and the
+image component indexed by \(\gamma\). The actual
+cofinal \(\omega\)-sequence of \(\xi\) transfers
+termwise, so \(J(\xi)=\xi\). But \(\xi\) also belongs
+to some original component \(i<\gamma\); evaluation
+and membership transfer put it in image component
+\(i\) as well, a contradiction. This argument only
+uses the fixed stationary, sequence and evaluation
+templates. Thus \(\kappa'=\kappa\).
+
+Now \(|V_\kappa|=\kappa\) and \(H_\kappa=V_\kappa\):
+every lower rank has size below a later inaccessible
+critical iterate, and a set of infinite hereditary
+cardinality \(\nu<\kappa\) has rank below
+\(\nu^+<\kappa\). In the full case the hierarchy
+sequence through \(V_\kappa\) has hereditary size at
+most \(\kappa\), and all true subsets required at
+stages below \(\kappa\) are present. Its defining
+recursion is absolute. Its transfer with fixed
+\(\kappa\) gives \(J(V_\kappa)=V_\kappa\).
+Take \(r_0\) to be the maximum graph quantifier rank
+of the finitely many translated templates.
+\end{proof}
+
+The map \(J\) is thus template-preserving rather than
+elementary: the lemma does not assert direct transfer of an
+arbitrary membership formula from this fixed list.
+
+\section{A finite graph depth controls a full projective level}
+
+We now prove Theorem~\ref{thm:main}. The first implication adds
+one template, expressing lower satisfaction, to the list of
+Lemma~\ref{lem:structure}; the converse translates graph formulas
+into projective ones.
+
+\subsection*{Lower satisfaction as a set}
+Work in the full case of Lemma~\ref{lem:structure}.
+For every finite tuple of predicates \(A_i\subseteq V_\kappa\),
+the structure \((V_\kappa,\in,A_0,\ldots,A_{l-1})\)
+has a satisfaction relation for arbitrary first-order
+formula codes and finite assignments. Because
+\(|V_\kappa|=\kappa\), this relation has hereditary size at
+most \(\kappa\), as do the tuple and all assignments. The
+satisfaction relation is therefore itself an element of
+\(H_{\kappa^+}\), the universe on which \(J\) acts.
+
+The assertion that a set is this satisfaction relation
+is one fixed membership formula, quantifying over finite
+codes and assignments and requiring the usual recursion
+clauses. At the first-order quantifier clause the
+quantified elements are in the actual \(V_\kappa\).
+The formula is absolute in \(H_{\kappa^+}\), because
+all the codes, assignments, predicate parameters and
+lower elements are present. Uniqueness follows by
+induction on finite syntax. The formula accepts a
+variable finite tuple of predicates, so its rank does
+not depend on their number. Add it and evaluation of
+its truth value to the template list.
+
+Since all natural formula codes are fixed by \(J\),
+this template gives preservation of every lower formula
+with arbitrary finite lower and predicate parameters.
+In particular \(j=J|V_\kappa\) is elementary.
+All \(A\subseteq V_\kappa\) are present in
+\(H_{\kappa^+}\); the fixed rank-restriction and
+subset formulas give
+\[
+ J(A\cap V_\beta)=J(A)\cap V_{J(\beta)},\qquad
+ J(A)\subseteq V_\kappa.
+\]
+As \(J(\beta)\) is cofinal in \(\kappa\), taking
+unions proves \(J(A)=j^+(A)\).
+
+\subsection*{Upper quantifier blocks}
+For a fixed \(n\ge1\) use the additional set template
+\[
+ \exists\vec X_1\,\forall\vec X_2\,\cdots\,
+ Q_n\vec X_n\ \operatorname{SatLower}
+       (e,\vec a,\vec A,\vec X_1,\ldots,\vec X_n).
+\]
+Each \(\vec X_i\) is a single variable finite tuple
+of subsets of \(V_\kappa\), whose length is a
+natural parameter. The lower formula code \(e\),
+lower assignment \(\vec a\), and free predicate
+tuple \(\vec A\) are parameters. All actual tuples
+of the specified lengths are present. The last
+test is the fixed lower satisfaction formula,
+not the unrolled lower matrix.
+This template evaluates every prenex \(\Sigma^1_n\)
+formula, and its negation evaluates the dual class.
+Each translated block adds a bounded number of
+graph quantifiers, while the tuple guards and lower
+satisfaction machinery have fixed depth. After the structural
+templates are adjoined, the resulting depth is therefore bounded
+by \(A+Bn\) for fixed finite constants. Choosing such a bound
+\(R(n)\) proves the first implication of
+Theorem~\ref{thm:main}. The argument uses satisfaction for a set
+structure, not a truth predicate for the universe.
+
+\subsection*{The converse}
+For the other implication we interpret the graph structure in
+\(V_\kappa\) with its upper predicates and bound the projective
+level of each translated formula.
+Start with \(j\in E_{d+1}(\kappa)\).
+The atom domain is the ordinals in \(V_\kappa\).
+A subset of the atoms is an upper predicate all
+of whose members are ordinals; a graph is an
+upper predicate all of whose members are unordered
+pairs of distinct ordinals. Both guards are lower
+formulas with upper parameters. Adjacent membership,
+equality and atom order are lower formulas too:
+membership of a subset \(A\) in a graph \(F\) means
+that \(A\) contains exactly two distinct ordinals
+\(x,y\) and the lower object \(\{x,y\}\) belongs to
+\(F\). The boundary \(\kappa\) is not an extra
+lower ordinal parameter; all ordinals of
+\(V_\kappa\) are already atoms. The canonical
+extension preserves these guards and gives a
+proper sort map since the critical ordinal is omitted.
+
+We need the following normal-form observation.
+If a lower universal quantifier \(\forall x\)
+precedes a fixed alternating upper prefix,
+replace each upper variable \(X\) in each block
+by a family \(X_x\), coded as the sections of one
+upper subset using lower ordered-pair coding.
+The resulting formula has the original upper
+prefix (over families) and puts \(\forall x\)
+in the lower matrix. At each existential block
+choose simultaneous pointwise witnesses by
+choice; at a universal block arbitrary local
+choices extend to families. Finite induction on
+the prefix proves equivalence in both directions.
+The lower existential case follows by negation.
+The coding is legitimate because \(V_\kappa\)
+is closed under finite tuple coding and every
+upper subset is available.
+
+Finite Boolean combinations of formulas of the same
+upper prefix also have that prefix, by merging
+independent upper variables into tuples and
+padding vacuous blocks. This follows by finite
+quantifier induction (or duality for the
+disjunction case).
+Structural induction on graph formula rank \(d\)
+therefore puts its translation in both
+\(\Sigma^1_{d+1}\) and \(\Pi^1_{d+1}\).
+Atomic translations are lower and may be padded;
+Booleans preserve the level; lower quantifiers
+use the family argument; an upper existential
+merges with the first block of the existential
+presentation of its matrix and padding gives
+both presentations at the next level.
+The dual covers upper universals.
+Thus \(E_{d+1}(\kappa)\) preserves every
+translated formula of graph rank at most \(d\),
+proving the other implication.
+
+\section{One finite depth and a common critical cardinal}
+
+We now prove Theorem~\ref{thm:huge}. The proof uses only the
+structural templates of Lemma~\ref{lem:structure}, not the lower
+satisfaction relation of Section~12, and so applies to the bounded
+structure as well. For each \(n\) we define a measure from \(J\)
+and show that its ultrapower embedding has the required critical
+iterates and closure. To this end, enlarge the finite membership
+list to include the collection of subsets of an
+ordinal having a specified cardinality;
+coordinate-membership, equality and strict
+inequality fibers of functions; relative
+complements and intersections, including
+ordinal-indexed intersections; and the function
+taking a set of ordinals \(x\) to
+\(\otp(x\cap\eta)\), using the usual order
+isomorphism with an ordinal.
+These are fixed formulas with variable parameters.
+Every object constructed below has rank less
+than \(\kappa\): each finite choice of critical
+iterates is below a later inaccessible iterate
+whose rank accommodates the relevant power sets
+and functions. Thus the templates are absolute
+in the interpreted universe on these arguments.
+
+Fix \(n\ge1\), set \(\alpha=\gamma_{n-1}\),
+\(\beta=\gamma_n\), and \(D=[\beta]^\alpha\).
+The cardinality template gives
+\(J(D)=[\gamma_{n+1}]^{\gamma_n}\).
+The actual image \(Z=J[\beta]\) lies in \(J(D)\),
+since it has cardinality \(\beta\) and consists
+of ordinals below \(\gamma_{n+1}\). Define
+\[
+ U_n=\{A\subseteq D:Z\in J(A)\}.
+\]
+All subsets of \(D\) are lower objects.
+Complements and finite intersections prove that
+\(U_n\) is a proper ultrafilter. It is
+\(\gamma\)-complete: transfer any family
+of length \(\eta<\gamma\) of large sets and
+their intersection. The indices are fixed,
+so the image intersection contains \(Z\).
+The set of \(x\in D\) containing a specified
+\(\zeta<\beta\) is large by coordinate transfer,
+proving fineness. If \(f:D\to\beta\) satisfies
+\(f(x)\in x\) on a large set, then
+\(J(f)(Z)\in Z\), so equals \(J(\zeta)\)
+for some \(\zeta<\beta\). The evaluation-fiber
+template gives \(\{x:f(x)=\zeta\}\in U_n\).
+This establishes normality. These are actual
+external measure properties on the whole domain.
+
+Countable completeness gives a well-founded
+ultrapower. Let \(i:V\to M\) be its elementary
+transitive collapse. We check its critical
+iterates without using full elementarity of
+\(J\). Each ordinal below \(i(\beta)\) has a
+representative \(f:D\to\beta\) (modify off a
+large set), which is a lower object. Define
+\[
+ k([f]_{U_n})=J(f)(Z).
+\]
+Equality and inequality fibers give
+well-definedness and strict increase of this
+ordinal map. For \(\eta\le\beta\), the function
+\(f_\eta(x)=\otp(x\cap\eta)\) has values below
+\(\beta\), since \(\beta\) is a cardinal greater
+than \(|x|=\alpha\).
+Transfer of its defining template gives
+\[
+ k([f_\eta])=\otp(Z\cap J(\eta))
+            =\otp(J[\eta])=\eta.
+\]
+This includes \(\eta=\beta\), since \(J\)
+strictly preserves ordinal order. Thus \(k\)
+has every ordinal at most \(\beta\) in its
+range. Induction proves it fixes them: the
+preimage of \(\eta\) cannot exceed \(\eta\)
+by strict increase, and smaller ordinals
+are already fixed. In particular
+\(i(\beta)>\beta\).
+
+For \(0\le m<n\), the constant representative
+of \(\gamma_m\) gives
+\[
+ k(i(\gamma_m))=J(\gamma_m)=\gamma_{m+1}\le\beta.
+\]
+By injectivity and the fixedness just proved,
+\(i(\gamma_m)=\gamma_{m+1}\).
+Completeness makes every function into an ordinal
+below \(\gamma\) almost constant, and hence
+\(i\) fixes those ordinals. Thus
+\(\crit(i)=\gamma\), \(i^n(\gamma)=\beta\).
+
+For normal fine \(U_n\) one has
+\([{\rm id}_D]_{U_n}=i[\beta]\): fineness includes
+every \(i(\zeta)\), and a representative of any
+member of \([{\rm id}_D]\) is regressive on a
+large set and hence almost constant.
+For an arbitrary external \(\beta\)-sequence
+\(\langle z_\zeta:\zeta<\beta\rangle\) of elements
+of \(M\), choose representatives \(g_\zeta:D\to V\)
+simultaneously (one can first take the least rank
+at which representatives exist).
+Let \(G(x)\) be the function on \(x\) sending
+\(\zeta\in x\) to \(g_\zeta(x)\).
+Then \([G]\in M\) is a function on \(i[\beta]\)
+with value \(z_\zeta\) at \(i(\zeta)\), by fineness
+and ultrapower evaluation.
+The increasing enumeration of \(i[\beta]\) is in
+the transitive \(M\) with actual domain \(\beta\);
+composing it with \([G]\) gives the original
+sequence in \(M\). Thus \(M^\beta\subseteq M\),
+completing the proof. The same fixed template
+list works for every \(n\); the measures vary
+but their critical cardinal is fixed.
+
+\paragraph{Arithmetic reflection consequence.}
+Hu's Definition 14.1 \cite{Hu} uses a normal fine
+\(\gamma\)-complete ultrafilter on \(\Pow(\gamma_n)\)
+concentrating on
+\[
+ \{x:\ \otp(x\cap\gamma_{m+1})=\gamma_m
+                    \text{ for every }m<n\}.
+\]
+Our measure extends to this domain by intersection
+with \(D\). Each displayed coordinate condition
+is large since it holds in the image at \(Z\):
+\(\otp(Z\cap J(\gamma_{m+1}))=\gamma_{m+1}
+=J(\gamma_m)\). Their finite intersection is large.
+Normality in diagonal-intersection form follows
+by choosing the least violated index \(\zeta\in x\)
+on a large failure set, contradicting regression
+normality and the corresponding large set.
+Write \(H(n,\gamma)\) for the existence of the cardinals
+and measure just specified, starting at \(\gamma\).
+One critical cardinal works throughout. Thus the theorem
+implies the single sentence
+\[
+ \exists\gamma\,\forall n\in\omega\,
+ (n\ge1\longrightarrow H(n,\gamma))
+\]
+which, added to \(\ZFC\), gives Hu's \(U_2\).
+Compare \(T_H\), which adds a separate axiom
+\(\exists\gamma\,H(n,\gamma)\) for each positive numeral \(n\).
+There the witness can depend on the numeral.
+The construction is uniform in \(n\) via the finite
+iterates of the set map \(J\), with unchanged
+templates.
+
+We turn to reflection. Let \(T\) be \(\ZFC\) with either
+fixed-depth existence assertion of Theorem~\ref{thm:huge}.
+Replacing the \(U_2\) axiom by its fixed derivation
+in \(T\) gives a primitive-recursive translation
+of proofs, so uniform arithmetic \(\Sigma^0_1\)
+reflection for \(T\) implies that for \(U_2\).
+We import Hu's Proposition 17.1 and Theorem 18.1 from the
+December 2026 preprint \cite{Hu} for their stated results. They
+compare reflection for \(T_H\) and the internal
+all-order assertions, and identify ordinary
+unboundedness of the periods of the first rows of the finite
+Laver tables with reflection for
+the scheme \(T_H\). Conditional on consistency of
+\(U_2\), their stated strictness prevents the
+reflection lower bound obtained here from following
+from ordinary period unboundedness over
+\(\mathsf{PA}\). The comparison is between reflection assertions
+for specified global set theories; it is not a criterion
+for their existence in ordinary finite tables.
+
+\section{The hierarchy and its quantifiers}
+
+The comparison theorem transfers known structure of the
+projective hierarchy to finite depths. We first obtain
+strictness, then separate the ways of quantifying over depth.
+Let \(T_d=\ZFC+\exists\kappa\,G_d(\kappa)\)
+with the stated infinite limit cardinal condition.
+These theories are recursively axiomatized:
+the structure and its satisfaction are sets, and
+the bound \(d\) is a numeral in one existence
+assertion.
+
+\begin{corollary}\label{cor:strict}
+For every \(d\) some \(h>d\) has the property
+that \(T_h\) proves the existence of a transitive
+rank model of \(T_d\) and hence its consistency.
+If \(T_d\) is consistent, it does not prove the
+depth-\(h\) existence assertion. Consequently
+there is a strictly increasing cofinal subsequence
+of the finite full-depth theories.
+\end{corollary}
+\begin{proof}
+Choose \(m\) with \(2m\ge d+1\), and
+\(h\ge\max(R(2m+1),d+1)\).
+Theorem~\ref{thm:main} yields \(j\in E_{2m+1}(\kappa)\).
+By the Laver--Martin theorem in
+\cite[Thm.~2.5(2)]{AD}, below its inaccessible
+critical point \(\gamma\) there is a \(\kappa'\)
+with \(E_{2m}(\kappa')\ne\varnothing\).
+The rank \(V_\gamma\) models \(\ZFC\) and contains
+these witnesses and their full lower and upper
+domains. The satisfaction assertions are absolute
+there: the structures, syntax and finite assignment
+tables have rank below \(\gamma\).
+By the converse of Theorem~\ref{thm:main},
+\(V_\gamma\models G_d(\kappa')\).
+Set satisfaction verifies proofs of \(T_d\) in
+this rank; \(G_h\) also implies \(G_d\) immediately.
+Gödel's second incompleteness theorem gives the
+conditional nonimplication. Iterating the choice
+of larger \(h\) gives the cofinal strict sequence.
+No adjacent-depth strictness is asserted.
+\end{proof}
+
+The uniform bounds also distinguish two orders of
+quantifiers:
+\[
+\begin{array}{ll}
+ \forall d\,\exists\kappa\,G_d(\kappa)
+ &\Longleftrightarrow\
+   \forall n\,\exists\kappa\,(E_n(\kappa)\ne\varnothing),\\[2mm]
+ \exists\kappa\,\forall d\,G_d(\kappa)
+ &\Longleftrightarrow\
+   \exists\kappa\,\forall n\,(E_n(\kappa)\ne\varnothing).
+\end{array}
+\]
+The first line allows different heights; the second
+uses one common height but allows different maps.
+In each line both implications follow by applying the sufficient
+bounds at the same height. Since the syntax constructions
+behind the bounds are uniform finite inductions,
+these assertions can be expressed with the
+quantifiers over \(\omega\) inside set theory
+using set satisfaction.
+
+A third assertion is stronger still. A single proper full graph
+map preserving every finite depth is fully elementary.
+The same rank map then belongs to every \(E_n\),
+because the quotient interpretation and canonical
+extension do not depend on \(n\). This is I1 by
+\cite[Def.~2.3]{AD}; conversely I1 gives one fully
+elementary graph map by direct interpretation.
+Different maps at different levels, even at a
+common height, do not give one such map.
+Indeed I1 supplies a common-height family of all
+finite projective levels below its critical
+point by \cite[Cor.~2.6]{AD}. The inaccessible
+rank there contains the full set structures and
+witnesses, and it models the common-height
+all-finite-depth assertion. Conditional on its
+consistency, this assertion therefore cannot imply I1, by
+second incompleteness. Under the corresponding
+consistency qualification, the same argument excludes identifying
+one fixed full depth with I1.
+
+\section{Scope}
+The same collapse explains both comparisons. Joint support
+sets the size of a coded membership relation. A fixed translation
+of the structural tests then allows a single depth bound to work
+even when the parameters describing the relations grow.
+The projective hierarchy here is the established
+rank-into-rank hierarchy. Our contribution is a
+relational finite-depth presentation bracketed
+by those levels; the best numerical cutoff at each step is not
+identified. The extraction of measures with a common critical
+cardinal uses only fixed structural
+templates. All results depend on actual fullness,
+including the sets used for truth, families of
+predicates, graph codes and ultrapower witnesses.
+Accordingly, none asserts that a finite collection of selected
+graph responses, a Henkin structure with missing witnesses,
+or a finite ordinary Laver table realizes the
+global requirement, and no ordinary-table criterion for
+these existence assertions has been supplied.
+
+\paragraph{Acknowledgment.}
+Mira posed and directed the research. The mathematical discovery,
+proof development, review and manuscript preparation were carried out
+by OpenAI assistants.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AD} A. Andretta and V. Dimonte,
+\emph{The iterability hierarchy above I3},
+Archive for Mathematical Logic 58 (2019), 77--97.
+\url{https://doi.org/10.1007/s00153-018-0624-5};
+\url{https://arxiv.org/abs/1712.03877}.
+\bibitem{HKP} J. D. Hamkins, G. Kirmayer and N. L. Perlmutter,
+\emph{Generalizations of the Kunen inconsistency},
+Annals of Pure and Applied Logic 163 (2012), 1872--1890.
+\url{https://arxiv.org/abs/1106.1951}.
+\bibitem{Hu} B. Hu,
+\emph{Classical Laver tables and the Wholeness Axiom},
+December 18, 2026, preprint v1.
+\url{https://hexagonmath.org/pdf/2612.03816v1}.
+\end{thebibliography}
+\end{document}

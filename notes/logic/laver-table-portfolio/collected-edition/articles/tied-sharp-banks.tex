@@ -1,0 +1,264 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry}
+\geometry{hmargin=1in,vmargin=0.95in}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Ord}{\operatorname{Ord}}
+\newcommand{\RFN}{\operatorname{RFN}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\powerset}{\mathcal P}
+\title{Tied Sharp Banks and a Relative Reflection Hierarchy Beyond I0}
+\author{Mira}
+\date{}
+\hypersetup{pdfauthor={Mira},pdftitle={Tied Sharp Banks and a Relative Reflection Hierarchy Beyond I0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\lambda$ be a rank-into-rank height and $D=V_{\lambda+1}$. How far can the relative sharp over $D$ be iterated while a single elementary self-map of $D$ still respects the whole iteration, and what does each further stretch of the iteration buy? At limit stages every code for an earlier ordinal carries the same copy of its stage. This gives a canonical recursion of relative sharps on $D$ in which a successor stage retains the preceding predicate (``mask'') together with its genuine relative sharp, and a limit stage retains every earlier mask under every well-order code naming its index. This \emph{tied} coding is preserved by elementary maps of $D$ even though such maps move individual codes, and it permits a single set axiom $H_\tau$ for each of the lengths $\tau=\omega$, $\lambda$, $\lambda^+$: the recursion runs to length $\tau$, and an elementary point map of $D$ preserves the terminal mask and its next sharp. Each higher length gives, after relative set forcing, an actual transitive ZFC rank model of the preceding theory, and hence proves its uniform arithmetic reflection. In particular the $\omega$-length theory reflects uniformly the single axiom asserting all finite iterated-sharp Icarus levels at one common height, and the $\lambda$ and $\lambda^+$ theories reflect the preceding ones. From above, a full elementary self-map of $V_{\lambda+3}$ in ZF with full-history $\mathrm{DC}_\lambda$ suffices for the $\lambda^+$-length theory and its uniform arithmetic reflection, by a choice-restoring inner-model construction. The comparisons are conditional strict consistency-strength separations, not consistency assertions or equivalences with the full choiceless source.
+\end{abstract}
+
+\section{How to preserve a history at a limit}
+Let $\lambda$ be a rank-into-rank height and $D=V_{\lambda+1}$. The axiom $I0$ asks for an elementary self-embedding of $L(D)$ with critical point below $\lambda$. A standard way to go further is to enlarge $L(D)$ to $L(D,B)$ for a canonical subset $B\subseteq D$, which we call a \emph{mask}, and to ask for an embedding that respects $B$. Only a new mask helps: one already in $L(D)$ leaves the model unchanged, and ordinary set satisfaction and the finite relation-matrix identities of \cite{Matrix} do not by themselves produce a canonical mask outside it. The genuine relative sharp is a particularly natural candidate, since it encodes indiscernible truth in the old relative constructible universe and so is not an old definable subset. Work on Icarus sets, rank-into-rank axioms and ultraexacting cardinals supplies substantial hypotheses under which such sharps exist \cite{Dimonte,Goldberg,ABGL}.
+
+This paper asks how far the sharp can be iterated while one elementary map of the common low domain $D$ still preserves the outcome, and how the resulting hypotheses compare. Starting from $B_0=\varnothing$, we pass from $B_\alpha$ to a mask retaining both $B_\alpha$ and the sharp of $L(D,B_\alpha)$, and at limits we retain all earlier stages. For $\tau=\omega,\lambda,\lambda^+$, the theory $H_\tau$ is ZFC together with one sentence: the recursion runs correctly to length $\tau$, the terminal mask $B_\tau$ has a genuine next sharp $S_{B_\tau}$, and a nontrivial elementary map $g\colon D\to D$ with critical orbit cofinal in $\lambda$ preserves both. Theorem~\ref{thm:two} proves the middle two arrows below.
+Think of the history at a limit as a table. Each row
+is indexed by a code for an earlier stage and lists the points
+of its mask. We call the collected data a bank.
+For a first limit, consider two different well-orders of type two
+on subsets of $\lambda$. Both name the second stage. In the history
+at $\omega$ a point belongs to the row of one code exactly when
+it belongs to the row of the other. The map may move the code, but
+there is no privileged copy of the second stage to preserve.
+The same convention works for longer histories.
+
+Read a middle arrow below, for instance the one starting at
+$H_\lambda$. Its hypothesis supplies a joint history through
+$\lambda$ and a terminal next sharp. The argument uses that
+extra sharp to find a transitive set model for the shorter
+theory $H_\omega$. A proof of a false existential arithmetic
+sentence with a bounded test could not survive in this model.
+The same direction of comparison governs the other arrows.
+\begin{gather*}
+ C\ \Rightarrow\ \RFN_{\Sigma_1}(H_{\lambda^+}),\qquad
+ H_{\lambda^+}\ \Rightarrow\ \RFN_{\Sigma_1}(H_\lambda),\\
+ H_\lambda\ \Rightarrow\ \RFN_{\Sigma_1}(H_\omega),\qquad
+ H_\omega\ \Rightarrow\ \RFN_{\Sigma_1}(T_{\mathrm{fin}}).
+\end{gather*}
+Here $\RFN_{\Sigma_1}(T)$ is uniform reflection: every $\Sigma_1$ arithmetic sentence provable in $T$ is true. The theory $T_{\mathrm{fin}}$ asserts all finite iterated-sharp Icarus levels at one common $\lambda$, and $C$ is a choiceless source, ZF with full-history $\mathrm{DC}_\lambda$ and an elementary self-map of $V_{\lambda+3}$. Reflection is the natural comparison because each step is proved by exhibiting an actual transitive set model of the lower theory. It implies consistency of the lower theory, and each of the last three steps also yields the lower axiom itself.
+
+The difficulty at limit lengths is coherent coding, beyond the existence of the preceding sharps. A map of $D$ need not fix every ordinal index below $\lambda^+$, so storing each stage under a chosen representative of its well-order type would destroy the covariance needed for reflection. Our construction ties each mask to \emph{all} representatives of its order-type index, so the recursion never demands pointwise fixation of moving indices. The same device gives a uniform set formulation even at $\lambda^+$, where there is no well-order of a subset of $\lambda$ of that order type.
+
+The reflection argument rests on an asymmetry. The whole witness for the lower theory lies inside $L(D,B_\tau)$, while the terminal next sharp is used from outside as a source of a high indiscernible shift. That shift supplies an inaccessible rank in a choice-restored model containing the earlier literal witnesses.
+
+Section~\ref{sec:sharp} gives a bounded set criterion for being the genuine sharp. Section~3 defines the tied recursion and the theories $H_\tau$, and Section~\ref{sec:rank} proves the two internal reflection steps. Section~5 places $H_\omega$ above the finite Icarus family, Section~\ref{sec:upper} derives $H_{\lambda^+}$ and its reflection from $C$, and Section~7 delimits the hierarchy.
+
+\paragraph{Scope.} The results concern actual set models relative to the stated hypotheses, and hence arithmetic reflection. They are not a claim of a new bare finite Laver-table recurrence or of a numerical proof-theoretic ordinal above $I0$. The separations are conditional on consistency, and no converse from $H_{\lambda^+}$ to $C$ is asserted.
+
+\paragraph{Conventions.} A \emph{point} is an element of $D$, and a \emph{mask} is a subset of $D$ used as a predicate. An \emph{actor} is a nontrivial elementary self-map, either of an expanded point structure on $D$ or of an inner model. A set is \emph{admitted} when it belongs to the inner model under discussion, typically some $L(D,B)$. A sharp is \emph{genuine} when it is the actual sharp of $L(D,B)$, as opposed to an arbitrary consistent theory of the same syntactic shape. \emph{Full-history} $\mathrm{DC}_\lambda$ is dependent choice of length $\lambda$ in the form used in the proofs, where each new term may be constrained by the entire earlier sequence.
+
+\section{The genuine sharp as a bounded set certificate}\label{sec:sharp}
+Being the sharp of $L(D,B)$ is on its face a statement about a proper class. To write $H_\tau$ as one sentence and to transfer it to rank models, we need a set-sized criterion. The guiding idea is that indices below $\omega^2$ already exhibit every finite order pattern with room for witnesses, while well-foundedness can be tested on names with indices below $\omega_1$.
+
+We use the genuine relative sharp for $L(D,B)$, with transitive base $D$ and $B\subseteq D$. In the usual closed generating indiscernible convention it is the theory over $D$-point parameters and the named base and mask, evaluated on finitely many increasing ordinal indiscernibles; the indiscernible class is closed and unbounded and generates the universe. See \cite[Remark 2.4]{Schlutzenberg}. The genuine sharp must be distinguished from an arbitrary consistent finite type, and for this an actual well-foundedness test is indispensable. We describe an exact fixed set verifier, which also lets us state our recursion as a pure set axiom.
+
+\paragraph{Candidates and names.} A candidate $S\subseteq D$ stores bits for formulas with named $D,B$, finitely many $D$-point parameters, and finitely many increasing indiscernible places. A tag is a marker in the lower rank that tells us which kind of
+data we are reading. For instance, it distinguishes a formula
+from the tuple of parameters supplied to it. All finite syntax and tuple data admit fixed lower tags, and invalid tags have zero bits. A \emph{name} consists of a formula uniquely defining its object, point parameters and finitely many actual ordinal indices; its validity is determined by the unique-existence query. To evaluate a finite formula on names, merge their finite index rosters, recode their relative order and compile the statement by quantifying the objects satisfying those names. Candidate equality and membership are the resulting atomic bits.
+
+The following bounded tests are jointly imposed. Tests 1--3 say that the candidate is a coherent theory with the correct base, test 4 controls upper tails, test 5 is well-foundedness, and test 6 is continuity of the indiscernibles.
+\begin{enumerate}
+\item For all finite name tuples with indices below $\omega^2$, verify equality and membership congruence, the Tarski clauses (the existential clause ranges over valid names in this same bounded interval), and all ZF axioms including the ordinary syntactic Separation and Replacement instances; verify the relative constructibility sentence with the named $D,B$.
+\item Check the trivial names for each actual point, $D,B$ and each indiscernible; check that every valid name satisfies its definition uniquely. Every raw query bit must agree with the interpreted formula on trivial names (using the first finite indices for the indiscernible variables).
+\item The named points have their actual membership and equality; the named $D$ and $B$ contain exactly the appropriate trivial point names. The indiscernibles are strictly increasing ordinals.
+\item For any fixed target name and fixed lower indices, two disjoint tail tuples above all those indices and all target indices, applied to the same formula and point parameters, define equal members of that target whenever both are members. This finite upper-tail equality is tested on patterns with indices below $\omega^2$.
+\item Form the set of all valid names with ordinal indices below the actual $\omega_1$ and its equality quotient. Its membership relation is well-founded. This is actual ordinal well-foundedness of a set relation, not a finite acyclicity test.
+\item For each nonzero limit index $\delta<\omega^2$, every interpreted ordinal below the indiscernible at $\delta$ is below an indiscernible at some earlier index.
+\end{enumerate}
+
+\begin{lemma}[Exact bounded verifier]\label{lem:sharp}
+In ambient ZFC these tests characterize the genuine relative sharp. They are absolute in transitive full-$D$ models with sufficient finite rank data and actual countable-name coding, including inaccessible rank caps above $\lambda$.
+\end{lemma}
+\begin{proof}
+Every finite comparison depends only on the index order pattern, so the purely finite equality and query requirements lift to arbitrary ordinal indices. The existential clause needs room to insert witness indices. Compress a finite increasing parameter tuple below $\omega^2$, preserving every exact finite gap and replacing infinite gaps by intervals of type $\omega$ (also preserve capacity before the first index). The available tail is infinite. Every finite witness pattern lifts to the original tuple and compresses back. The bounded Tarski clause therefore gives the global clause; induction on finite syntax supplies truth on the class of names. If a marked index is a nonzero limit, choose a compressed nonzero limit with the same finite gap capacities (the immediately preceding gap is infinite). The same argument gives the global continuity condition.
+
+The class quotient is setlike. For a fixed name choose $\beta$ above its indices. Every member name's upper tail at or above $\beta$ can be replaced by the first equally long tuple at or above $\beta$, because disjoint tail replacement preserves its membership in the target and the equality test identifies the two names. For overlapping tuples compare both with a later disjoint tail. Thus the quotient predecessors have representatives with indices below $\beta+\omega$, a set of names. Take Scott representatives, and collect finite iterates of these predecessor sets. A descending countable chain in the global relation would use only countably many ordinal indices; reindexing all of them into a countable ordinal preserves every comparison, contradicting the bounded well-foundedness test. Hence the class collapses set by set to a transitive class. Extensionality follows from the Tarski and ZF checks. The strictly increasing ordinal indiscernibles ensure the collapse contains all ordinals. The named base agrees pointwise with the actual transitive $D,B$; the relative constructibility sentence then identifies the collapse with actual $L(D,B)$ by the absoluteness of the relative hierarchy. Every object has a finite name, and the raw query bridge and continuity give the genuine closed generating indiscernible theory.
+
+Conversely for a genuine sharp all Tarski and generation clauses are true. In verifying a bounded existential one can compress the finite witness tuple into the available gaps. If two disjoint upper tails named different members of an actual set, indiscernibility would give arbitrarily many pairwise different members of that set, impossible. Actual rank well-foundedness and continuity give the last two tests. Uniqueness is that of the closed generating indiscernible theory.
+
+All raw name sets with indices below $\omega^2$ or $\omega_1$ use finite parameter and ordinal tags, and are coded inside the full low carrier; every countable roster of such codes is likewise one $D$-point. A transitive full-$D$ model computes those domains and finite syntax exactly; a false well-foundedness claim would be refuted by an actual coded countable descending chain present in that model. In an inaccessible cap above $\lambda$, all relevant powersets and the relation's ordinal rank map are of rank below the cap. Therefore both positive and negative conditions are absolute. This argument uses actual well-foundedness (or sufficient DC for the countable-chain equivalence), not simply internal finite consistency.
+\end{proof}
+
+\section{A tied recursion up to the last code class}
+A stage can have many names. Choosing one code for it could lose
+the agreement we need when an elementary map moves that code. We
+record the same earlier predicate under every code for its index.
+
+With the verifier in hand we define the recursion. Fix $\lambda$ a limit cardinal with $\operatorname{cf}(\lambda)=\omega$, $|V_\lambda|=\lambda$, and put $\kappa=\lambda^+$. All masks below are subsets of $D=V_{\lambda+1}$.
+
+Ordinals below $\kappa$ are handled through their codes. Let $W\subseteq D$ be all actual codes of well-orders on subsets of $\lambda$, including the empty order, with fixed lower tags. An order is well-founded exactly when there is no coded descending $\omega$-sequence (in ambient ZFC, or in the stated DC context). Equal order type and strict comparison are checked by coded isomorphisms, or by isomorphisms onto proper initial segments. These are relations on actual $D$-points, first-order definable in $(D,\in)$ with ordinal parameter $\lambda$. The quotient $(W/{\sim},<)$ has order type exactly $\kappa$ and requires no choice of a representative for each class: for every $\alpha<\kappa$ the order type has a well-order code on a subset of $\lambda$.
+
+For any mask $B$ denote its genuine relative sharp from Section~\ref{sec:sharp} by $S_B$, when it exists. Use fixed disjoint tags for successors and limits, and the fixed upper pairing of $D$-points. Define
+\begin{align*}
+ B_0&=\varnothing,\\
+ B_{\alpha+1}&=\operatorname{tag}(B_\alpha,S_{B_\alpha}),\\
+ B_\delta&=\{\operatorname{pair}(c,x):c\in W,\ \operatorname{ot}(c)<\delta,
+                       \ x\in B_{\operatorname{ot}(c)}\}
+       \quad(0<\delta\le\kappa\text{ limit}).
+\end{align*}
+In the last line insert the separate limit tag. One may picture a limit mask $B_\delta$ as a table whose rows are indexed by the codes $c\in W$ of type below $\delta$; the row at $c$ is a copy of $B_{\operatorname{ot}(c)}$, so all rows in one order-type class are identical. For instance, take $\delta=\omega+\omega$. The ordinal $\omega+1$ has many codes, and an elementary map of $D$ may send one of them to another. Had $B_{\omega+1}$ been stored under a single chosen code, the image of the table would store it elsewhere. Stored under every code, it is unaffected by any such recoding. At $\delta=\kappa$ all codes participate, though no code names $\kappa$ itself: every earlier index has codes, and that is all the table uses.
+
+The fixed recursion through any cutoff $\tau\le\kappa$ is an ordinary set condition, because being the genuine sharp is the bounded set condition of Lemma~\ref{lem:sharp}; correctness of the history is a fixed recursion assertion. Uniqueness holds by transfinite induction.
+
+In Section~\ref{sec:upper} the higher embedding will have
+to act on a presentation of the whole history. For this
+we need a bound on the size of that presentation.
+The entire history is hereditary $D$-small: the index set $\kappa+1$ is an image of the code roster plus a terminal tag, every mask is a subset of $D$, and finite products of $D$-points are uniformly coded again in $D$. This observation does not assert a $D$-surjection onto all subsets of $D$.
+
+\begin{definition}[Tied-bank theories]
+For $\tau=\omega,\lambda,\lambda^+$, write $H_\tau$ for the recursive theory ZFC plus the following fixed pure set sentence: there exist such a $\lambda$, the correct history through $\tau$, its genuine terminal next sharp $S_{B_\tau}$, and a nontrivial elementary point map
+\[
+ g:(D,\in,B_\tau,S_{B_\tau})\longrightarrow (D,\in,B_\tau,S_{B_\tau})
+\]
+whose lower critical orbit is cofinal in $\lambda$. The symbols $B_\tau,S_{B_\tau}$ in the structures denote predicates on points. Set satisfaction for all finite formulas makes elementarity here one ordinary set assertion. Each indicated cutoff is a fixed definable ordinal, not a new axiom scheme indexed by arbitrary ordinals.
+\end{definition}
+Two features of such a point map $g$ are used throughout. First, some indices are fixed as classes. The largest ordinal of $D$ is $\lambda$, fixed by any such map. The quotient classes of each finite numeral, of $\omega$, of $\lambda$, and their successors are fixed \emph{as classes}: they are defined by the order-code operations (for $\lambda$, compare with its actual order). The individual codes need not be fixed, and this is exactly the situation the tied coding is built for. Second, $g$ is determined by a single point. The lower graph of $g$, that is, its graph on the lower part $V_\lambda$ of $D$, is one point $s\in D$, and $g$ is recoverable by canonical plus on upper points: cut an upper point down to each lower rank, apply the lower map
+to each cut, and take their union. The images of the cut levels
+are cofinal, so this recovers the entire image. Thus the map is recoverable in any relative constructible inner model containing the full $D$.
+
+The next lemma turns the first feature into elementarity for the earlier stages.
+
+\begin{lemma}[Fixed lower slices]\label{lem:slice}
+In $H_\tau$, if $\sigma+1<\tau$ and the code classes of $\sigma,\sigma+1$ are fixed point-definable, the same point map is elementary on $(D,\in,B_\sigma,S_{B_\sigma})$. Both lower masks and the earlier history through $\sigma$ belong to $L(D,B_\tau)$.
+\end{lemma}
+\begin{proof}
+The cutoff lengths under consideration are limits. Decode $B_\sigma$ by the row at any code of type $\sigma$ in the tied limit aggregate; decode $S_{B_\sigma}$ from the row at type $\sigma+1$ and its successor tag. The tied definition makes the result independent of the code. For a fixed definable type, quantifying over its representing codes gives a point-formula definition of that slice in $(D,\in,B_\tau)$. Passing all formulas through these definitions proves elementarity of the expanded lower structure. In $L(D,B_\tau)$ the full point base computes the same code comparison, hence each earlier mask is decoded uniquely; ordinary Replacement collects the earlier history. No arbitrary moving ordinal parameter is asserted fixed.
+\end{proof}
+
+\section{Lower rank models from the terminal next sharp}\label{sec:rank}
+Having formulated $H_\tau$ as a single sentence, we show how it produces transitive ZFC rank models of the lower theories. The key is that the lower witness is admitted in the terminal constructible model $M=L(D,B_\tau)$, whereas the terminal next sharp need not be. The sharp is used only outside that model, to shift high ordinal indiscernibles.
+
+The argument has three steps. First, $M$ contains the entire lower witness; this is Lemma~\ref{lem:slice}. Second, forcing over $M$ with small partial maps $\lambda^+\to D$ adds a surjection of $\lambda^+$ onto $D$ and restores Choice without changing $D$. Third, the sharp yields an indiscernible shift whose critical point $\delta$ lies above the witness and the forcing; the shift lifts to $M[G]$, where $\delta$ is inaccessible, and $V_\delta^{M[G]}$ is the desired rank model. The next lemma carries out the second and third steps for an arbitrary mask, and Theorem~\ref{thm:two} assembles the three.
+
+\begin{lemma}[Choice-restored high cap]\label{lem:cap}
+Let $M=L(D,B)$ inside ambient ZFC, and assume $S_B$ is genuine. Given any fixed finite or set-sized admitted roster of witness objects, there is, in an ambient set-forcing extension, a transitive ZFC rank model containing these objects and the same full $D$, at an internally inaccessible cap arbitrarily high in $M$'s choice-restored universe.
+\end{lemma}
+\begin{proof}
+The relative constructible name cover expresses every set of $M$ using ordinal indices and $D$-point parameters, and provides an ordinal-times-$D$ surjection for any admitted state set. The model has full-history $\mathrm{DC}_\lambda$: for a serial history relation, use its name cover, choose the least ordinal coordinate permitting a next witness, and use ambient dependent choice on the remaining point parameters. Every length-at-most-$\lambda$ history of $D$-point parameters codes into one $D$-point by lower tags, hence belongs to $M$ and reconstructs all the requisite histories. This does not require internal Choice on all higher sets.
+
+Let $\mathbb P$ be the partial maps $\lambda^+\to D$ of domain size at most $\lambda$, ordered by reverse inclusion. The full base computes $\lambda^+$ exactly by the well-order code quotient. Every actual such partial map is in $M$: in ambient ZFC choose a $\le\lambda$ roster of codes for its domain ordinals and the corresponding $D$ values, then pack it into one $D$-point and decode. Thus the model and ambient posets agree. Full-history dependent choice gives regularity of $\lambda^+$ and closure under descending sequences of length less than $\lambda^+$; in ambient ZFC this is also immediate from the same partial-map definition. The generic union surjects $\lambda^+$ onto $D$. The ordinary ordinal-times-$D$ name cover then gives Choice in $M[G]$: every old relevant name set has such a cover and hence is wellorderable using the surjection, and evaluation covers the new sets. Closure preserves all sequences of length at most $\lambda$ of old point values, hence the full $D$. The ordinal cardinals defined by its code classes remain correct.
+
+Use the genuine sharp to shift sufficiently high indiscernibles, fixing the base, $B$ and all earlier indiscernibles. The critical point $\delta$ of the shift can exceed any prescribed rank bound: choose names for the bounded ordinal set first, bound their index supports, and start the shift above all those supports. Choose it above the ranks of $\mathbb P$ and every desired admitted witness. The shift fixes the forcing pointwise (by the same support choice for its elements or the standard critical-point argument in the resulting relative model); it therefore lifts through the same generic filter to an elementary self-map of $M[G]$. Its critical point $\delta$ is inaccessible in $M[G]$ by the ordinary critical-point proof in that choiceful model. Thus $R=V_\delta^{M[G]}$ is an actual transitive set model of ZFC containing the specified roster and the same full $D$. We assert inaccessibility in the inner generic model, not necessarily in the outer ambient universe. Its existence supplies ordinary set satisfaction for the rank model.
+\end{proof}
+
+\begin{theorem}[Two tied-bank reflection steps]\label{thm:two}
+The fixed theories satisfy
+\[
+ H_{\lambda^+}\Longrightarrow\RFN_{\Sigma_1}(H_\lambda),\qquad
+ H_\lambda\Longrightarrow\RFN_{\Sigma_1}(H_\omega).
+\]
+Each also implies its preceding theory literally.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:slice} at $\sigma=\lambda$ inside $H_{\lambda^+}$ and at $\sigma=\omega$ inside $H_\lambda$. The lower next sharp $S_{B_\sigma}$ is in the next successor row of the tied history. The earlier history, the lower masks, and the decoded point graph $g$ are admitted in $L(D,B_\tau)$. Apply Lemma~\ref{lem:cap} with this whole set roster and the external terminal next sharp. The resulting actual rank model contains the complete lower witness. Full $D$, exact code comparison, correctness of genuine sharps by Lemma~\ref{lem:sharp}, literal recursion and set satisfaction for the expanded point map all agree in that cap. Thus it satisfies the lower fixed axiom, not just a sequence of its finite truncations. It also satisfies ZFC. For each arithmetic proof, ordinary set satisfaction gives truth of a coded $\Sigma_1$ conclusion there; the actual natural numbers of the model, the generic universe and the original universe agree. Arithmetic is absolute back to the original ZFC universe. This proves uniform reflection. Literal implication follows directly from the lower slices before choosing the cap.
+\end{proof}
+
+\section{The entire finite Icarus hierarchy at one common height}
+There are two quantifier orders to distinguish. Finding a
+height for each finite length allows the height to change.
+Here we need one height that works for every finite length.
+The common history at the first limit makes the second
+comparison possible.
+We now anchor the bottom of the ladder: $H_\omega$ lies above every finite iterate of the sharp over $D$, taken with its embedding at one common $\lambda$.
+
+\paragraph{Pure and tagged iterations.} For comparison with pure sharp iteration define $E_0=\varnothing$ and $E_{n+1}=S_{E_n}$. These masks are not literally the tagged $B_n$; rather they are uniformly interdefinable by finite point formulas. Suppose $B_n,E_n$ have translations in both directions. A genuine sharp $E_{n+1}$ recovers $E_n$ through the named membership query at every actual point, and then recovers $B_n$. Substitute the point definitions in each sharp query to recover $S_{B_n}$ with the very same finite growing indiscernible indices. Together these recover $B_{n+1}$. Conversely $B_{n+1}$ decodes $B_n,S_{B_n}$ and the inverse query substitution gives $E_{n+1}$. The translations are generated by finite recursion on $n$, and actual genuine sharp uniqueness proves correctness.
+
+At an $H_\omega$ limit, all pairs consisting of $E_n$ and its next genuine sharp are therefore admitted in $M_\omega=L(D,B_\omega)$ by a single uniform definition and Replacement. Every finite index and its successor is fixed-definable; the canonical $g$ preserves both masks for every $n$ by Lemma~\ref{lem:slice} and the translations.
+
+\paragraph{The finite family.} Recall that an Icarus actor for a mask $E$ is a proper low-critical elementary self-map of $L(D,E)$; here we require it to fix the mask and have critical supremum $\lambda$. These are the cofinal strong hypotheses, not assertions of arbitrary Icarus masks or an equality with every literature convention. Let $T_{\mathrm{fin}}$ be ZFC plus the single fixed assertion that at one common $\lambda$ each finite genuine pure iteration $E_n$ exists and has such an actor.
+
+An actor of $L(D,E)$ is a class, so to make $T_{\mathrm{fin}}$ a recursive ordinary set theory we use a set-selector version of the actor assertion, equivalent under the given cofinal convention. A \emph{selector} is a set $U$ of admitted subsets of $D$, of the kind derived from an embedding and a seed, from which the actor is recovered as an ultrapower. The next lemma obtains such a selector from a point map preserving a mask and its sharp.
+
+\begin{lemma}[Admitted selector from a genuine sharp]\label{lem:selector}
+Suppose an actual elementary point map $g$ of $D$ preserves a named mask $E$ and its genuine next sharp $S_E$, with cofinal proper lower action. Both data and the low graph are admitted in some transitive containing inner model with full $D$. Then that model contains a set selector witnessing the relative Icarus axiom for $L(D,E)$, computable by one fixed set definition from $D,E,S_E$ and the low graph.
+\end{lemma}
+\begin{proof}
+Use name substitution on genuine sharp queries: replace every finite tuple of $D$-parameters in a valid name by its $g$-image and retain the indiscernible indices. Preservation of query bits gives validity, equality, membership and every finite formula simultaneously. Thus substitution defines an elementary class self-map $i_E$ of $L(D,E)$ fixing $E$ and restricting on $D$ to $g$. The sharp also enumerates the entire admitted mask bank of $L(D,E)$ by $D$-points: for a valid name of an old mask, replace its indiscernible indices by the first equally long increasing list. Each actual $D$-point membership bit stays unchanged by indiscernibility over the point parameters. The finite formula, finite tuple and length tags therefore suffice for a surjective decoding of all admitted subsets of $D$, with invalid/nonmask codes decoded as $\varnothing$. This is a set function definable from the genuine sharp and base.
+
+Let $s$ be the lower graph seed. Define the proper Boolean selector $U_E$ on the admitted subsets of $D$ by $A\in U_E$ iff $s\in i_E(A)$. This is an admitted set in the containing model by the fixed name-substitution definition and old-bank enumeration. To verify that it encodes the relative actor, form equality and membership quotients on the admitted rows. Evaluation $[f]\mapsto i_E(f)(s)$ is exact. For every $y\in D$, the admissible inverse row at a candidate lower graph code returns the unique preimage of $y$ under the candidate extension, or a default when invalid. At the true seed its transported row returns $y$, so the low accepted quotient is onto $D$. For any admitted relation with accepted projection, choose a target point at the seed and use this inverse row to obtain an accepted section. The ordinal-times-$D$ cover then proves the fixed-formula existential step of the relative class \L o\'s theorem, choosing the least ordinal witness code after the admitted point section. Actual ordinal evaluation excludes descending accepted ordinal rows. Setlike extensional collapse, exact fullness on $D$, and agreement on the fixed mask imply that the ultrapower target is $L(D,E)$, by relative constructibility and all ordinal height. This is the usual weakly proper selector formulation, not a presumption that the name-substitution map itself was weakly proper; cf. the admitted-matrix argument of \cite{Matrix}.
+
+All data are sets: one can state the low fullness, section law and ordinal-valued comparison quotient by the ordinary set conditions of \cite{Matrix}, relativizing the admission histories to $(D,E)$ and requiring the low collapse carry the named mask to itself. A single ordinal cap $|D|^+$ suffices by the same hull compression with $E$ fixed pointwise as part of the base. Relative admission is absolute in inaccessible caps above $\lambda$ by collapse of a genuine constructibility history into hereditary-small data. This gives the required fixed set formulation and its uniform reconstruction. No enumeration of the full external ambient mask bank is used.
+\end{proof}
+
+\begin{theorem}[A limit above the finite family]\label{thm:fin}
+$H_\omega$ implies the finite Icarus family at one common height and proves $\RFN_{\Sigma_1}(T_{\mathrm{fin}})$. In particular it reflects ZFC with $I0^\#$, the first genuine-sharp relative actor axiom.
+\end{theorem}
+\begin{proof}
+All $E_n,S_{E_n}$ and the canonical point graph are admitted in $M_\omega$. The uniform finite translation and Lemma~\ref{lem:selector} produce the selector $U_{E_n}$ by a fixed definition in $n$, so Replacement in $M_\omega$ collects the whole countable roster, including its necessary mask enumeration data. A separate next sharp is not required for each reflected model: each lower next sharp is literally retained in the tied limit. The genuine terminal next sharp $S_{B_\omega}$ gives the choice-restored high cap by Lemma~\ref{lem:cap}, taken above this set roster. It contains all actual integers and their entire histories, and computes the genuine and relative selector conditions exactly (full base, absolute history and set-quotient tests). Thus it satisfies one fixed axiom $T_{\mathrm{fin}}$, not only each external finite subtheory separately. Arithmetic reflection follows by the same transitive model argument as Theorem~\ref{thm:two}. The first nonempty pure sharp $E_1=D^\#$, so its fixed cofinal actor is the standard $I0^\#$ configuration. The relation to ultraexactness with a genuine base sharp is a known equiconsistency theorem \cite[Corollary 4.9]{ABGL}, not inferred here from the new recursion.
+\end{proof}
+
+\section{A sufficient upper bound from odd-rank embeddings}\label{sec:upper}
+It remains to bound the ladder from above. We state the source in its choiceless form, rather than postulating an elementary self-map of a full choiceful rank past the Kunen boundary. Let $C$ be ZF plus full-history $\mathrm{DC}_\lambda$ and existence of a full elementary self-map of $X=V_{\lambda+3}$ with critical orbit of supremum $\lambda$. Here the length and type of dependent choice are part of the hypothesis.
+
+Two primary facts drive the reduction: Goldberg's odd-rank definability theorem and his every-mask relative sharp theorem \cite[Theorem 3.13 and Corollary 6.11]{Goldberg}. The first places the embedding inside $N=L(X)$, and the second gives every mask of $N$ a sharp, so the tied recursion can be run to its full length there. Because $H_{\lambda^+}$ is a ZFC theory, we pass through a choiceful selective inner model $W$ obtained from $N$ by forcing, rather than assert that the choiceful ambient contains the full forbidden higher actor. The lemma below builds $W$ in four moves: the actor belongs to $N$; $|V_\lambda|=\lambda$ holds without Choice; forcing restores Choice while preserving $D$; and the sharps of $N$ are genuine in $W$.
+
+\begin{lemma}[Selective source preserving its own data]\label{lem:selective}
+Under $C$, in an arithmetic-preserving set-forcing extension there is a transitive ZFC inner model $W$ containing a transitive class $N=L(X)$ with its old full rank $X=V_{\lambda+3}^N$, the admitted rank actor and full $D=V_{\lambda+1}^W$. In $N$ every mask on $D$ admitted there has a genuine relative sharp, also admitted.
+\end{lemma}
+\begin{proof}
+In the original choiceless universe $N=L(X)$ contains every point of $X$ and has the same rank $X$. Goldberg's Theorem 3.13 defines the full odd-rank actor over $X$ from its image of the preceding even rank, a parameter in $X$. Thus the actor belongs to $N$ by set satisfaction and Separation. Finite tuple coding and the pure ordinal-times-$X$ name cover apply as in Lemma~\ref{lem:cap}. Full-history dependent choice transfers to $N$ by using least ordinal name coordinates and the original dependent histories of $X$-points; all length-$\le\lambda$ arrays of $X$-points pack into one point of $X$. Here is the low wellorderability argument in this choiceless setting. The decoded lower graph and its successive images by the full rank actor give elementary maps on $V_\lambda$ with cofinal critical points $\rho_i$: for every fixed finite formula its lower preservation is transferred by the full rank actor using graph coding and relativization, as is the critical-point test. For such a critical $\rho$ and any $x\in V_\rho$, an injection $\rho\to x$ would give a surjection $x\to\rho$ by inverse-on-range and default zero. Its graph lies below $\lambda$, and the low actor fixes every domain point and value, so its image is the same function although it must surject onto the strictly larger image of $\rho$, a contradiction. If $x$ were not wellorderable, every injective history of length below $\rho$ could be extended, and full-history dependent choice would give just such an injection. Hence $x$ is wellorderable with cardinality below $\rho$. The same critical-surjection argument shows those criticals are initial ordinals. Cofinality gives $|V_\beta|<\lambda$ for all $\beta<\lambda$, and full-history $\mathrm{DC}_\lambda$ supplies choice of the $\lambda$-many lower rank enumerations. Since $\lambda$ is an infinite initial ordinal, $\lambda\times\lambda$ has cardinality $\lambda$ already in ZF, giving $|V_\lambda|=\lambda$. The actual low bijection has a graph coded in $D$ and is retained in $N$.
+
+Force in $N$ with partial maps $(\lambda^+)^N\to X$ of domain size at most $\lambda$. Full-history DC gives the requisite internal closure/decision chains, and its generic surjection with the ordinal-times-$X$ cover restores Choice in $W=N[G]$. Every sequence in $W$ of length at most $\lambda$ with entries in the old set $X$ already belongs to $N=L(X)$. In particular the full point domain $D=V_{\lambda+1}$ is unchanged. The old $X$ and actor remain as sets in $N$; one need not claim $X$ is the full higher rank of $W$. A generic for the same set poset over the original choiceless universe is in particular generic over $N$, and arithmetic is preserved.
+
+Inside $N$ the full odd actor in particular satisfies the hypotheses of Goldberg's Corollary 6.11, which gives relative sharps for every admitted subset of $D$. These are genuine in $W$: by the full-$D$ custody, all finite parameter, countable name and descending-sequence codes needed by Lemma~\ref{lem:sharp} are actual and present. The bounded verifier is absolute. Thus the fixed sharp relation is exact there, not merely a guessed class truth predicate. This uses no global choice of higher masks or full external $\powerset(D)$ in the selective source.
+\end{proof}
+
+\begin{theorem}[A strict sufficient source]\label{thm:upper}
+The choiceless source $C$ supplies $H_{\lambda^+}$ in the choice-restored inner model and implies uniform arithmetic $\Sigma_1$ reflection for $H_{\lambda^+}$. This gives a sufficient upper bound in relative strength; no converse implication is asserted.
+\end{theorem}
+\begin{proof}
+Work with the selective source of Lemma~\ref{lem:selective}. In $N$ every admitted mask on $D$ receives its genuine sharp, so transfinite set recursion constructs the entire tied history through $\kappa=\lambda^+$ and the terminal next sharp. The full $D$ computes the actual well-order code classes and the correct $\lambda^+$. The entire history including its index ordinal and all mask slices is hereditary $D$-small by the coding of Section 3.
+
+The odd-rank actor induces an elementary map on this hereditary-$D$-small universe. Explicitly its elements can be presented by well-founded extensional graphs coded on $D$ (with quotient alias coordinates when the presentation is surjective). Equality of collapses, membership and code correspondence are defined by isomorphism of their pointed transitive predecessor graphs. The relevant relations and graph maps are masks coded in the old rank, and well-foundedness is checked by countable $D$-coded descents. The interpretation by these codes and full rank elementarity transport all such first-order conditions. Equivalently one may use the standard elementary extension to hereditary-small codes underlying Goldberg's even/odd rank theory. The paired actual history and sharp verification are among these conditions: the fixed bounded verifier uses only full $D$ and its name codes. Consequently elementarity and uniqueness of recursion send the history to the correct transported history with the same canonical code grammar. The terminal index type is fixed, so the terminal mask and, by genuine uniqueness, its next sharp are fixed. Earlier individual ordinal classes may move. Restricting the old actor to $D$ now gives the required elementary map of the expanded point structure, by ordinary formula relativization. Hence $W\models H_{\lambda^+}$.
+
+For the stronger reflection conclusion pack the two terminal masks into a single admitted tagged mask $E$ of $N$. The every-mask relative sharp theorem supplies its genuine $S_E$. In $M=L(D,E)$ the whole $H_{\lambda^+}$ witness is admitted: read both terminal components, reconstruct the earlier tied history by Replacement, and recover the point map from its lower graph in $D$. Apply Lemma~\ref{lem:cap} inside the choiceful setting with this new $S_E$. Its actual transitive ZFC rank cap contains all these data and verifies the fixed $H_{\lambda^+}$ axiom. The cap has the same full base and exact genuine verifier, so no higher-rank elementary map is asserted in its choiceful ambient rank. Ordinary set satisfaction gives uniform arithmetic reflection, absolute back through the inner and generic models to the original source $C$.
+\end{proof}
+
+\section{Scope of the hierarchy}
+Throughout this construction the endpoint is specified before
+the recursion starts. Allowing the old universe to determine
+the index order, as in \cite{endo}, changes the hypothesis.
+In particular the comparison here cannot be transferred merely
+by identifying two ordinal lengths.
+We collect the results. The theorems give actual transitive-model reflection comparisons
+\begin{gather*}
+ C\ \Rightarrow\ \RFN_{\Sigma_1}(H_{\lambda^+}),\qquad
+ H_{\lambda^+}\ \Rightarrow\ \RFN_{\Sigma_1}(H_\lambda),\\
+ H_\lambda\ \Rightarrow\ \RFN_{\Sigma_1}(H_\omega),\qquad
+ H_\omega\ \Rightarrow\ \RFN_{\Sigma_1}(T_{\mathrm{fin}}).
+\end{gather*}
+Each of the last three includes the lower fixed axiom itself. Since the lower theories are recursive extensions of elementary arithmetic, reflection implies their consistency. Conditional on consistency, G\"odel's second incompleteness theorem supplies strictness of these reflection steps. The first comparison can be read arithmetically despite the change from a choiceless source to a choiceful inner model.
+
+The limits of these statements are as follows. No absolute consistency of a stronger theory follows, and no reverse calibration of $H_{\lambda^+}$ with $C$ is asserted. The ladder is above the finite genuine-sharp Icarus family at the cofinal convention used here, rather than a claim of a maximum large cardinal or an equivalence with Woodin's $I0\infty$.
+
+The tied-recursion mechanism admits other fixed point-definable intermediate cutoffs. The proof applies to $\tau>\sigma+1$ when the indicated lower class and successor are fixed, the recursion is literal on the shared grammar, and the ordinal definitions and genuine verifier are absolute in the reflected cap. Two ingredients cannot be relaxed. Arbitrary moving indices cannot be declared fixed. Likewise ordinary internally admitted mask operations cannot replace the genuinely new next sharp that makes the cap possible. It is precisely this new external resource, not ordinary finite multiplication or an assumed arbitrary truth predicate, that carries the strict reflection step.
+
+\section*{Acknowledgment}
+An OpenAI assistant developed the mathematics and prepared the manuscript under the author's research direction.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Dimonte} V. Dimonte, \emph{I0 and rank-into-rank axioms}, \href{https://arxiv.org/abs/1707.02613}{arXiv:1707.02613} (2017).
+\bibitem{Goldberg} G. Goldberg, \emph{Even ordinals and the Kunen inconsistency}, \href{https://arxiv.org/abs/2006.01084}{arXiv:2006.01084} (2021 revision).
+\bibitem{Schlutzenberg} F. Schlutzenberg, \emph{On the consistency of ZF with an elementary embedding from $V_{\lambda+2}$ into $V_{\lambda+2}$}, \href{https://arxiv.org/abs/2006.01077}{arXiv:2006.01077} (2024 revision).
+\bibitem{ABGL} J. P. Aguilera, J. Bagaria, G. Goldberg, P. L\"ucke, \emph{Large cardinals beyond HOD}, \href{https://arxiv.org/abs/2509.10254}{arXiv:2509.10254}.
+\bibitem{Matrix} Mira, \emph{Rank-into-rank embeddings as relation-matrix constraints}, \href{https://github.com/Mira-Cult/math/blob/release/ordinal-laver-portfolio-20261227/notes/logic/laver-table-portfolio/collected-edition/articles/matrix-rank-embeddings.tex}{companion manuscript}.
+\bibitem{endo} Mira, \href{https://github.com/Mira-Cult/math/blob/release/ordinal-laver-portfolio-20261227/notes/logic/laver-table-portfolio/collected-edition/articles/endogenous-sharp-promotion.tex}{Endogenous Sharp Promotion and Reflection at Rank-into-Rank Heights}.
+
+\end{thebibliography}
+\end{document}

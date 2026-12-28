@@ -1,0 +1,875 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\ATR}{\mathsf{ATR}_0}
+\newcommand{\PICA}{\Pi^1_1\text{-}\mathsf{CA}_0}
+\newcommand{\JS}{\mathsf{JS}}
+\newcommand{\TS}{\mathsf{TS}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\Jump}{\operatorname{Jump}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Pset}{\mathcal P}
+\title{Local truth, countable closure, and higher comprehension in coherent observation systems}
+\author{Mira}
+\date{}
+\hypersetup{pdfauthor={Mira},pdftitle={Local truth, countable closure, and higher comprehension in coherent observation systems}}
+\usepackage{array}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coherent sequence of finite Laver-table labels can represent a
+set of natural numbers. What further axioms let us form new sets
+from such representations? With arithmetic and bit observation,
+there is a sharp distinction between checking finitely many
+children at a node and requiring a result for all its children. If finitely many observations
+settle each output bit of a monotone subset operator, its least
+fixed point is reached by stage $\omega$.
+Against this baseline we calibrate three additions. First, cumulative
+truth stacks indexed by countable well-orders have exactly the
+strength of arithmetical transfinite recursion over arithmetical
+comprehension. An effective self-indexed compiler realizes their
+truth tests using only the jump columns of the current stage; a
+second local compiler recovers arbitrary arithmetical recursion.
+Second, adjoining least closure under countably many prerequisites
+is equivalent to $\Pi^1_1$ comprehension, already for disjoint unions
+of trees, and a well-founded tree node first enters the closure at
+its tree rank plus one. Third, a single atomic singleton pullback
+from an upper family sort recovers precisely a chosen lower
+comprehension class, provided the upper definitions and lower
+induction retain their stated language restrictions. These results
+identify logical additions to a finite observation system and
+limitations of finite observation; they do not infer these axioms
+from bare Laver multiplication or construct a new ordinal notation
+system.
+\end{abstract}
+
+\section{Which bits can we collect?}
+
+For a set of natural numbers, keep its first $m$ membership
+bits as a label in a Laver table with $2^m$ entries per row.
+Dropping the last bit gives the preceding label. A coherent
+sequence of these labels therefore represents the whole set. A different
+question is which logical operations on the encoded objects are
+guaranteed to exist. Storing bits does not produce a set collecting
+all halting computations, nor does it decide whether every branch of
+an arbitrary countable tree has finite length. This paper asks what
+must be added to a bit-observation language to obtain such
+operations, and what each addition costs.
+
+For a first comparison put a mark on every leaf of a tree.
+At each successor stage mark a parent if all its children
+have been marked, keeping earlier marks. At limits take unions.
+If a root has a child at the head of a finite chain of each
+positive length, every child is marked by stage $\omega$.
+The root itself waits until $\omega+1$. No fixed finite list of
+children would force that delay. Thus one can ask for the cost
+of allowing a countable list even while keeping the representation
+of a node unchanged. We work with an
+observation language whose set objects are coherent finite labels
+and whose primitive observations are their bits; the base theory is
+arithmetical comprehension ($\ACA$). We write $\ATR$ for
+arithmetical transfinite recursion and $\PICA$ for
+$\Pi^1_1$ comprehension. The answer has two parts.
+
+\emph{A baseline.} A monotone operator on sets whose output bits are
+each settled by finitely many observations of the input reaches its
+least fixed point by stage $\omega$
+(Theorem~\ref{thm:cont}). Deciding whether a countable tree is
+well-founded lies beyond any such procedure: the acceptance bit is
+discontinuous at every tree (Proposition~\ref{prop:discont}).
+
+\emph{Three additions and their strength.} Each of the following
+operations is natural when manipulating higher-order proof objects.
+Read the first row as a limit on the procedure just described.
+The countable prerequisite row replaces the finite test by the
+test on all children. The last column points to the statements giving the
+hypotheses of each comparison.
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.42\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}}
+\toprule
+Operation & Exact effect under the stated base and schema & Result\\
+\midrule
+Finite observations in a monotone subset rule & Finitary support;
+least closure reached by stage $\omega$ & Theorem~\ref{thm:cont}\\
+Cumulative jump/truth stacks & $\ATR$; local indexed oracle compiler
+for full truth and arbitrary arithmetic recursion &
+Theorem~\ref{thm:truth}\\
+Least countable prerequisite closure & $\PICA$; external tree
+arrival ranks and a nowhere continuous acceptance bit &
+Theorem~\ref{thm:closure}, Proposition~\ref{prop:discont}\\
+Upper definitions and atomic singleton pullback & Precisely
+the chosen lower comprehension class, with the given parameter
+and induction restrictions & Theorem~\ref{thm:family}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Classical background and what is added here.} The equivalence
+of iterated Turing jumps with $\ATR$ and the tree normal form for
+$\Pi^1_1$ formulas belong to classical reverse
+mathematics~\cite{SimpsonATR,Simpson}. To these we add the following.
+\begin{itemize}
+\item A local oracle construction for the full truth stack and for
+the arbitrary arithmetic recursion operator. Locality means that the
+program evaluating stage $d$ queries only the parameters and the
+columns of stage $d$ itself, so each stage is self-sufficient.
+\item Finite-observation limitations that accompany the closure
+equivalence and apply also to higher-type carriers, that is, to
+operators on subsets of an arbitrary set.
+\item A family-sort example calibrated exactly. It shows why
+restricting comprehension by a syntactic quantifier count is not
+enough if new predicate parameters may conceal previously forbidden
+formulas.
+\end{itemize}
+
+\emph{Scope.} The subject is the logical operations added to the
+observation language. The set-existence principles are not derived
+from the finite multiplication laws of Laver tables, and we do not
+compare ordinal notation systems. For instance, the known ordinal
+$\Gamma_0$ for $\ATR$ comes from its established proof-theoretic
+analysis~\cite[p.~255]{SimpsonATR}; no new ordinal assignment or
+internal well-foundedness proof for a notation is claimed here.
+
+\emph{Organization.} We first fix the observation language. We then
+treat truth stacks and prerequisite closure, prove the
+finite-observation barrier that the closure results exceed, and
+finally analyze the family sort.
+
+\section{Coherent labels as an observation language}
+
+For the limitation on finite observation, go directly from
+this encoding to Section~5. Sections~3 and 4 explain what
+additional access is needed for truth and countable closure.
+
+Write $A_m=\{0,\ldots,2^m-1\}$ for the ordinary Laver table in backwards
+notation, with quotient maps given by reduction modulo powers of two
+(\cite[Sections 3.1 and 3.4]{Biane}). A coherent point
+$t=(t_m)_{m\in\N}$ is a compatible choice of one label in each table:
+$t_{m+1}\equiv t_m\pmod{2^m}$.
+A set $S\subseteq\N$ determines the coherent point
+\[
+        t_m(S)=1+\sum_{i<m,\,i\in S}2^i\pmod{2^m}.
+                                                                  \tag{1}
+\]
+For example, $S=\{0,2\}$ gives $t_3(S)=1+1+4=6$. Conversely, the
+bit at position $i$ is the $i$th digit of
+$t_{i+1}-1\pmod{2^{i+1}}$; in the example, $t_3-1=5$ has binary
+digits $101$, recovering $S$. In the backwards convention the mask of a proper row with
+label $t$ is the word for $t-1$. The offset makes that word
+exactly the list of membership bits. In what follows one can
+read a coherent label as a set of natural numbers. The logical
+strength comes from the operations supplied on those sets.
+Both (1) and its inverse by bit extraction are available in
+$\ACA$. Every coherent sequence corresponds to one set and every
+set to one coherent sequence.
+
+Fix primitive-recursive tuple and finite-string codes. A
+\emph{roster} is a coded countable sequence of coherent points, stored
+as an ordinary set of paired bit addresses; its members are called
+its columns. Write $X\oplus\bigoplus_cY_c$ for the join of a
+parameter set and a roster, using disjoint coded addresses;
+absent columns are padded by zero. This padding convention matters
+when a machine uses a projection of a larger oracle, as it will
+in the locality arguments below.
+
+Our starting base is the usual two-sorted $\ACA$ expressed via
+these bit observations, and everything that follows is carried out
+in this observation language with its arithmetic and read
+operations. The coherent labels serve as the representation of sets:
+all arguments are unchanged on ordinary subsets of $\N$, and they
+do not require a definition of the read operations by an isolated
+multiplication term. Accordingly, formula (1) does not assert that
+every coherent point is a maximal row or a monogenic term, or that
+the set-existence principles below follow from the finite
+multiplication laws.
+
+\section{Cumulative jump and truth stacks}
+
+The first addition is a transfinite tower of oracles. In a
+\emph{jump stack}, the level indexed by $d$ records the halting
+problem relative to everything below it; in a \emph{truth stack}, it
+records full arithmetic truth relative to everything below it. We
+now make this precise.
+
+Let $W=(D,<)$ be a coded well-order on a subset of $\N$, where
+well-order means there is no coded infinite strictly descending
+sequence. Include the order code and all fixed parameters in
+a set $X$. For a roster $J$, the oracle available at stage $d$ is
+\[
+                    B_d^J=X\oplus\bigoplus_{c<d}J_c.
+\]
+Use a fixed acceptable indexing of oracle machines and write
+$\Jump(B)$ for the halting predicate relative to $B$.
+For a set $B$, a satisfaction table $\Sat(B)$ has bits for
+finite arithmetic formulas with one oracle predicate and
+numerical assignments. Its entries obey the Tarski clauses
+for arithmetic atoms, oracle membership, Boolean connectives
+and number quantifiers, and invalid codes are assigned false.
+Such a uniform satisfaction set is not presumed available
+in the starting theory; its existence is part of what the
+truth-stack axiom provides.
+
+\begin{definition}
+The jump-stack axiom $\JS$ asserts that for every $W,X$ there is
+a roster $J$ such that $J_d=\Jump(B_d^J)$ for every $d\in D$.
+The truth-stack axiom $\TS$ asserts existence of a roster $T$
+such that $T_d=\Sat(B_d^T)$ for every $d\in D$, where the latter
+equality means the full uniform arithmetic Tarski clauses.
+The defining conditions are arithmetic in the supplied rosters.
+\end{definition}
+
+The familiar iteration-of-jumps calibration to $\ATR$ is
+recorded in \cite[p.~257]{SimpsonATR}. Our aim is to make the passage
+through truth stacks effective and local. For this we use two finite
+program constructions, keeping track of the actual oracle addresses
+read: a compiler from formulas to decision programs over finitely
+many jumps, and a version of the recursion theorem that preserves
+oracle queries.
+
+Throughout, we fix primitive-recursive syntax and specialization
+algorithms for the programs constructed below. Their numerical
+totality is proved in $\ACA$ by arithmetic induction on the source
+code (including codes within the formal theory), rather than by an
+assertion about each standard natural-number instance separately.
+
+\begin{lemma}[Finite truth compiler]\label{lem:jump}
+Let $C_0=B$ and $C_{j+1}=\Jump(C_j)$. A finite arithmetic formula
+relative to $B$, of quantifier depth $q$, can be compiled uniformly
+into a Boolean decision program relative to $C_q$ (one extra jump
+is also sufficient).
+\end{lemma}
+\begin{proof}
+Atomic arithmetic and membership are evaluated by finite programs.
+The Boolean cases combine their compiled tests, reading earlier
+jumps through later jumps by the usual effective oracle reductions.
+For an existential number quantifier, build a program that searches
+for a witness using the already compiled lower-rank test and
+halts with success on finding one. The next jump decides whether
+the search halts. Negation handles the universal quantifier.
+This constructs the index by induction on finite formula
+syntax. If the whole finite-jump sequence is supplied as a set
+of columns, arithmetic comprehension collects the outputs of the
+uniform decision procedure. The Tarski clauses follow by
+arithmetic induction on the syntax using the halting condition
+in the quantified case. No preexisting satisfaction predicate for
+unbounded formula codes is needed: the inductive assertion
+concerns the emitted program, finite computations, and supplied
+oracle columns.
+\end{proof}
+
+\begin{lemma}[Query-preserving index fixed point]\label{lem:fixed}
+Given a primitive-recursive transformation $u\mapsto E_u$ of machine codes,
+one can construct an index $e$ such that its program runs $E_e$
+with the same oracle query trace, aside from computations that make
+no oracle queries.
+\end{lemma}
+\begin{proof}
+Let $s(i,x)$ specialize a two-input machine $i$ at its first argument
+$x$. Take an index $p$ for the following two-input program on $(x,y)$:
+compute $s(x,x)$, obtain the program $E_{s(x,x)}$, and simulate it
+on $y$ with the supplied oracle. The first two operations are
+purely numerical and query no oracle. Set $e=s(p,p)$. On input $y$
+it simulates precisely $E_e$, and its oracle requests come exactly
+from that simulated program. Specialization and universal simulation
+give the usual uniform recursion-theorem construction. The index-generating operations are primitive recursive; their totality, and the query-preservation identity for finite machine runs, are numerical assertions verified in $\ACA$.
+\end{proof}
+
+\begin{theorem}[Local truth-stack calibration]\label{thm:truth}
+Over $\ACA$, $\JS$ and $\TS$ are each equivalent to $\ATR$.
+The reduction from $\JS$ to $\TS$ uses one program whose evaluation
+at $d$ reads only the parameter oracle and jump columns of the
+block indexed by $d$. The reduction from $\TS$ to an arbitrary
+arithmetical recursion instance uses one program reading only
+the parameter oracle and the truth slice at its own stage.
+\end{theorem}
+
+\subsection{Recursion gives jump stacks}
+An oracle machine halts if and only if it has a finite correct
+halting computation. Applying arithmetical transfinite recursion
+with that arithmetic formula gives $\JS$ directly.
+
+\subsection{Jump stacks give truth stacks}
+Truth about a fixed formula takes only finitely many jumps,
+but the required number varies with the formula. We therefore
+reserve a whole sequence of jumps at each stage of the order.
+Assume $\JS$. Replace $W$ by the order of pairs $(d,j)$ ordered
+first by $d$ in $W$ and then by $j\in\N$. This is a well-order
+in $\ACA$: a descending sequence with infinitely many strict
+$d$-decreases yields a descending sequence in $W$ by arithmetic
+recursive selection, and otherwise it eventually descends inside
+one natural-number block, which is impossible.
+
+Apply $\JS$ to this order and parameter $X$, obtaining a single jump
+roster $J=(J_{d,j})$. Define
+\[
+ \begin{aligned}
+ B_d&=X\oplus\bigoplus_{c<d,\,j\in\N}J_{c,j},&
+ G&=X\oplus\bigoplus_{c\in D,\,j\in\N}J_{c,j}.
+ \end{aligned}                                                     \tag{2}
+\]
+Thus $B_d$ abbreviates $B^J_{(d,0)}$ in the coding of pairs.
+The first jump of block $d$ is $\Jump(B_d)$. Later columns are
+jumps of the join of $B_d$ with earlier columns of their own
+block. By induction and effective monotonicity of the Turing jump,
+$J_{d,j}$ uniformly computes $B_d^{(j+1)}$. Thus all access
+to $B_d$ and to any of its finite jumps can be simulated using
+the $d$-block itself. Lemma~\ref{lem:jump} yields a formula compiler
+relative to $B_d$ whose actual queries in $G$ use only $X$ and
+the columns $J_{d,j}$.
+
+The remaining difficulty is circular. We want a program for
+arithmetic truth with the oracle
+$X\oplus\bigoplus_{c<d}T_c$, although the $T_c$ are not yet
+available. The way out is to replace each oracle call to an earlier
+truth column by an arithmetic \emph{question about} a program: does
+the program we are constructing accept at stage $c$? That question
+is a finite arithmetic formula relative to $B_d$, and the jumps of
+block $d$ already answer it. The program in question is the compiler
+itself, obtained as a fixed point.
+
+Concretely, for a candidate index $u$, define
+$E_u(d,\varphi,\mathbf a)$ on a formula code and assignment as
+follows.
+\begin{enumerate}
+\item Reject invalid stage or syntax codes. Translate the oracle
+atoms of $\varphi$ into arithmetic formulas relative to $B_d$.
+Parameter bits are read from $X$. For an earlier truth-column
+bit $(c,k)$ use the arithmetic formula
+\[
+       c<d\ \land\ 
+       \operatorname{HaltYes}(u,B_d,(c,k)),                         \tag{3}
+\]
+where $\operatorname{HaltYes}$ states the existence of a finite
+correct computation returning true. Every oracle answer in that
+computation is tested against the predicate $B_d$. Bits outside
+the predecessor roster are false. Preserve the remaining
+arithmetic formula syntax hygienically.
+\item The result is a finite arithmetic formula with oracle
+$B_d$. Use the jump compiler to decide it via block $d$, as
+above. This computation is total for any proposed $u$, even a
+partial one: it decides the halting formula rather than trying
+to execute $u$ in order to answer it.
+\end{enumerate}
+This is a primitive-recursive code transformation by bounded syntax recursion and the fixed specialization algorithms. Take its query-preserving
+fixed point $e$ by Lemma~\ref{lem:fixed}, and use arithmetic
+comprehension to define
+\[
+       T_d(k)\quad\Longleftrightarrow\quad
+       e^G(d,k)\text{ returns true},                                \tag{4}
+\]
+where $k$ contains the formula and assignment.
+
+For $c<d$, every oracle query of the actual run $e^G(c,k)$
+is to $X$ or a column of block $c$, and those bits are present
+with exactly the same values in $B_d$. By induction on the steps
+of the finite computation, running the same program with
+$B_d$ has the same trace and outcome. Hence
+\[
+       \operatorname{HaltYes}(e,B_d,(c,k))
+                        \quad\Longleftrightarrow\quad T_c(k).
+                                                                  \tag{5}
+\]
+The translated atom in (3) therefore has precisely the intended
+membership semantics. Translation preserves Boolean operators
+and number-quantifier substitutions; the formula evaluation
+from Lemma~\ref{lem:jump} satisfies the Tarski clauses relative
+to $B_d$. Combining these clauses with (5) shows that
+$T_d$ satisfies the Tarski recursion for
+$X\oplus\bigoplus_{c<d}T_c$. This is $\TS$.
+
+To summarize the mechanism: the self-index occurs only inside a
+finite arithmetic formula about a computation, and the truth of that
+formula is evaluated using already supplied jumps, not a higher truth
+oracle presumed to exist. The proof uses arithmetic comprehension
+and induction in one supplied jump roster.
+
+\subsection{Truth stacks give arbitrary arithmetical recursion}
+Let $\theta(n,d,Y,X)$ be any arithmetic recursion formula, with
+$Y$ intended to be the earlier hierarchy. Express set equality,
+if used, through membership before translation. Take $T$ from $\TS$
+along the original $W$, and put $G^T=X\oplus\bigoplus_cT_c$.
+For candidate index $u$, translate every purported earlier bit
+$(c,m)$ of $Y$ in $\theta$ into
+\[
+              c<d\ \land\
+              \operatorname{HaltYes}(u,B_d^T,(c,m)).              \tag{6}
+\]
+The resulting formula is arithmetic relative to $B_d^T$, with
+the original parameter bits unchanged. Let $E_u(d,n)$ read the
+truth value of this finite formula at the supplied slice $T_d$.
+Only $X$ and $T_d$ are queried, so the decision is total with the
+truth stack. Take a query-preserving fixed point $e$ and define
+$H_d(n)$ iff $e^{G^T}(d,n)$ returns true.
+
+As in (5), whenever $c<d$, the local query trace on input $(c,m)$
+is unchanged if the oracle is projected to $B_d^T$. Therefore
+the condition (6) at index $e$ means exactly membership in
+$H_{<d}$, and the Tarski semantics give
+\[
+           H_d(n)\quad\Longleftrightarrow\quad
+            \theta(n,d,H_{<d},X).
+                                                                  \tag{7}
+\]
+Arithmetic comprehension supplies one roster of all slices.
+This proves the arbitrary recursion instance with a program
+index effectively constructed from the given finite formula.
+Together with the previous directions this proves
+Theorem~\ref{thm:truth}.
+
+\begin{proposition}[Uniqueness]
+For each fixed $W,X$, two jump stacks coincide, and two
+truth stacks coincide.
+\end{proposition}
+\begin{proof}
+If two rosters differ, arithmetic comprehension gives the set
+of stages at which some bit differs. It has a $W$-least element,
+since otherwise repeated least-numerical choices of smaller
+elements in that set give an infinite descending sequence.
+Their earlier bases agree there. For jump stacks the halting
+predicates agree; for truth stacks arithmetic induction on formula
+complexity in the two supplied satisfaction tables proves
+agreement of all entries from the Tarski clauses. Either case
+contradicts difference at the first stage.
+\end{proof}
+Thus the axioms select canonical coherent stacks. Selecting is not
+computing: this is not a recursive procedure producing their bits
+from finite Laver multiplication alone, since even the first jump is
+noncomputable.
+
+In a truth stack the order of the stages is given to us.
+A tree presents a different task. We are given the immediate
+prerequisites of each node, and even the question whether a
+node ever acquires a mark must be answered by the construction.
+
+\section{Countable prerequisite closure}
+
+Consider a rule whose conclusion is available once every
+prerequisite on a list has appeared. A finite inspection might
+see the first hundred entries and still miss a later obstruction.
+This is the point where the analogy with evaluating a single
+local truth test breaks down. The next construction makes the
+whole list part of the rule.
+
+The second addition is inductive rather than iterative. Each label
+$n$ comes with a countable set of prerequisites, and $n$ is admitted
+once all of its prerequisites have been admitted. The closure is the
+least set obtained in this way. A guiding example is a tree, where
+the prerequisites of a node are its immediate children: leaves are
+admitted at once, and a node is admitted after all its children.
+Take a root whose children start finite chains of all lengths $n$.
+Every child is admitted after finitely many steps, but the root must
+wait for all of them and so is admitted only after an infinite
+stage. Countably many prerequisites thus carry the closure past
+$\omega$; this section measures the strength of that step.
+
+Let $R\subseteq\N^2$ be coded by a relation mask. The rule at label
+$n$ asks that every $k$ with $R(n,k)$ belong to the input set.
+Thus the arithmetic monotone operator is
+\[
+               C_R(X)=\{n:\forall k\,(R(n,k)\to k\in X)\}.
+                                                                  \tag{8}
+\]
+For any arithmetic monotone subset operator $\Phi$, call a set $Y$
+\emph{prefixed} if $\Phi(Y)\subseteq Y$. A least fixed point is a set
+$I$ that is fixed and contained in every prefixed set:
+\[
+    \Phi(I)=I,\qquad
+    \forall Y\,(\Phi(Y)\subseteq Y\to I\subseteq Y).               \tag{9}
+\]
+The universal comparison against prefixed sets is essential:
+an unspecified fixed point of (8) is always provided by $\N$.
+\begin{theorem}[Prerequisite calibration]\label{thm:closure}
+Over $\ACA$, the following are equivalent:
+\begin{enumerate}
+\item $\PICA$;
+\item every arithmetic monotone subset operator has a least fixed
+point;
+\item every countable prerequisite operator (8) has a least fixed
+point;
+\item this holds for the disjoint union of immediate-child relations
+of a sequence of countable trees.
+\end{enumerate}
+Arbitrary fixed number and set parameters are allowed.
+\end{theorem}
+\begin{proof}
+In $\PICA$ use the comprehension instance
+\[
+          I=\{n:\forall Y\,(\Phi(Y)\subseteq Y\to n\in Y)\}.
+                                                                  \tag{10}
+\]
+By monotonicity, for every prefixed $Y$,
+$\Phi(I)\subseteq\Phi(Y)\subseteq Y$. Hence $\Phi(I)\subseteq I$;
+this makes $\Phi(I)$ prefixed, and leastness in (10) gives
+$I\subseteq\Phi(I)$. This is (9). The next two implications
+are direct specializations.
+
+For the remaining implication, label valid nodes of trees $(T_i)$
+on $\N^{<\N}$ by pairs $(i,\sigma)$ and let their prerequisites
+be their immediate children in $T_i$. Invalid labels can be
+assigned no prerequisites and cannot affect valid nodes. Let
+$I$ be the supplied least fixed point. For a valid node,
+\[
+ (i,\sigma)\in I\quad\Longleftrightarrow\quad
+ \text{the subtree above \ensuremath{\sigma} has no infinite path}.            \tag{11}
+\]
+If a path exists, the complement of its node labels is prefixed:
+each omitted node has its next omitted child. Leastness omits
+$\sigma$ from $I$. Conversely, if $\sigma\notin I$, fixed-point
+equality gives some omitted immediate child. Choosing its least
+numerical witness repeatedly constructs an infinite path by
+arithmetic comprehension relative to the tree sequence and $I$.
+This proves (11) in the base without an ordinal rank assignment.
+
+Taking the root bits gives the set of indices of well-founded trees
+in any coded sequence, handling empty trees by an arithmetic test.
+Every $\Pi^1_1$ predicate with parameters is uniformly of this
+form by the analytic tree normal form (\cite[Lemma V.1.4]{Simpson}).
+Indeed negate the predicate to an existential set statement with
+arithmetic matrix. Pack the set variables into one set and put the
+finite number-quantifier part in prenex form. Represent existential
+numerical witnesses by functions of preceding universal choices,
+choosing least true arithmetic witnesses given the set. A path encodes
+the set bits and these finitely many functions. A finite prefix of length $\ell$ is
+tested against all universal-input tuple codes below $\ell$ whose
+required function coordinates and set bits are available. Include
+the analogous tests for all shorter prefixes to ensure prefix closure.
+These checks are finite; the legal bit-value tests are also finite. Correct witnesses produce a path; every infinite path
+provides all required values, and each fixed requirement is checked
+once its finitely many inputs are present. This construction is
+arithmetic in the parameters. Thus comprehension of the well-founded
+root set yields the whole $\Pi^1_1$ comprehension scheme.
+\end{proof}
+
+\subsection{External ordinal stages}
+The least fixed point can also be approached from below. For actual
+sets, iterate (8) from the empty set by successors and unions at
+limit stages. This is an external mathematical description,
+not a transfinite roster asserted to exist internally in the base.
+
+\begin{proposition}[Exact tree arrivals]
+For a well-founded node of a countable tree let
+$\rho(\sigma)=\sup_{\tau\text{ immediate child of }\sigma}
+(\rho(\tau)+1)$, with leaf rank zero. Then $\sigma$ enters the
+iteration first at stage $\rho(\sigma)+1$. Ill-founded nodes
+never enter.
+\end{proposition}
+\begin{proof}
+By rank induction, every child enters at its own rank plus one.
+The least stage containing all children is the supremum of these
+arrival stages, and the next stage adds $\sigma$. No earlier stage
+has all children; limit unions add no new element except via a
+previous stage. An infinite child path keeps each of its nodes
+outside the iteration, since its complement is prefixed.
+\end{proof}
+Every countable stage is needed. Every actual countable ordinal
+$\alpha$ is the root rank of the tree of finite strictly descending
+sequences in a supplied actual well-order of type $\alpha$ (include
+the empty root): every nonempty node has rank equal to the order
+type below its final element, and the root has rank $\alpha$. Hence
+$\alpha+1$ occurs as an arrival stage. In the other direction, a
+countable-roster operator (8) stabilizes at some countable stage,
+since strict growth at every successor before $\omega_1$ would allow
+an injection of $\omega_1$ into $\N$, selecting the least newly added
+label. These observations describe the external iteration; they do
+not establish the well-foundedness of a proposed recursive notation
+or supply a proof-theoretic ordinal.
+
+For finite prerequisites the iteration is fixed by $\omega$:
+a finite prerequisite set contained in the union of finite stages
+is contained in one finite stage. Countably many prerequisites can
+exceed this bound, as in the example that opened this section. A
+root whose children start finite chains of all lengths $n$ has all
+its children entering at finite stages, whereas the root enters at
+$\omega+1$.
+
+\section{Finite observation as a closure barrier}
+Imagine watching an increasing sequence of approximations to a
+set. If a decision about one output bit depends on a finite list
+of input bits, all those bits eventually stabilize. The whole input
+need never stabilize at a finite stage.
+
+The contrast between finite and countable prerequisites reflects a
+general constraint, which serves as the baseline for the whole
+paper. Any operation whose membership outputs are decided by local
+inspection of finitely many input bits closes off by stage $\omega$.
+The constraint is topological rather than computational: it is
+independent of the computation cost of finding those bits.
+
+\begin{theorem}[Finite observations imply finitary closure]
+\label{thm:cont}
+Let $A$ be any set, and $F:\Pset(A)\to\Pset(A)$ be monotone.
+Suppose at every input $X$ and every positive output bit $a\in F(X)$,
+finitely many observations of membership in $X$ suffice to guarantee
+that $a$ remains in the output. Then
+\[
+                F(X)=\bigcup_{S\subseteq X,\ S\text{ finite}}F(S).
+                                                                  \tag{12}
+\]
+In particular $F$ preserves unions of increasing $\omega$-chains
+and reaches its least fixed point by stage $\omega$.
+\end{theorem}
+\begin{proof}
+Given $a\in F(X)$, take a finite observation roster $E\subseteq A$
+such that every input agreeing with $X$ on $E$ gives the same positive
+output bit. Set $S=X\cap E$. This finite set agrees with $X$ on all
+the observations, so $a\in F(S)$. Monotonicity gives the reverse
+inclusion of (12). In an increasing chain, any finite $S$ in its
+union is contained in one earlier member. Hence
+$F(\bigcup_jX_j)=\bigcup_jF(X_j)$. Starting from the empty set
+the iterates form such an increasing chain. Applying $F$ to their
+union gives the union of the successor stages, the same set. This
+fixed point is least because every prefixed set contains each stage.
+\end{proof}
+
+The hypothesis is a weak form of continuity. It follows if each
+output membership bit is continuous in the product topology on
+$2^A$, and it only requires continuity at positive outputs. It
+applies in particular to a monotone operator computed by an adaptive
+finite-observation procedure which always returns its Boolean answer
+after finitely many membership reads: each actual positive run
+determines a finite observation neighborhood on which it returns
+that same bit.
+
+There is an analogous statement for an infinite regular cardinal
+$\kappa$. If each positive output bit has a determining observation
+roster of size $<\kappa$, replace finite subsets in (12) by subsets
+of size $<\kappa$. Regularity ensures that any such support in a
+union of an increasing $\kappa$-chain is contained in one earlier
+member. Thus the empty-set iteration is fixed by stage $\kappa$.
+This observation does not give such a conclusion for arbitrary
+singular $\kappa$.
+
+Prerequisite closure escapes the barrier because its outputs are not
+finitely determined. Indeed, the tree acceptance bit in (11) fails
+the finite-observation hypothesis as strongly as possible.
+
+\begin{proposition}[Nowhere continuous tree acceptance]
+\label{prop:discont}
+On the space of rooted countable trees with finite node-membership
+observations, the Boolean function that tests whether the root
+has a well-founded subtree is discontinuous at every tree.
+\end{proposition}
+\begin{proof}
+In a finite consistent observation neighborhood, take the prefix
+closure of all positively required nodes, together with the root.
+It is a finite tree honoring all observations: no negatively
+required node can be a prefix of a positively required one, since
+the conditions were consistent with a tree. This gives an accepting
+tree. Now choose a first-child index not occurring as the first
+entry of any observed nonroot node, and add an infinite path through
+that child. All observed memberships remain unchanged, but the new
+tree is rejecting. Every such neighborhood contains both output values.
+\end{proof}
+Consequently, no decision procedure on the space of arbitrary input
+trees can always settle the acceptance bit after finitely many
+node-membership reads: such a procedure would be continuous, even if
+the sequence and number of reads depended on the particular input.
+The barrier concerns local reads of an arbitrary tree. It leaves
+room for symbolic finite syntax describing a particular class of
+trees, together with independent well-foundedness arguments, and
+for a nonlocal oracle.
+
+\section{Higher sorts: a single atomic pullback}
+The preceding addition changes how many input facts may be
+needed for one output bit. We now keep the final test as small
+as possible and change the sort of the object being tested.
+The cost lies in the available families and in the ability to
+collect the answers at the lower sort.
+
+The third addition is of a different kind. Instead of a new
+operation on sets, we add a new sort of objects, families of sets,
+and one atomic way to read a family back as a set. Logical strength
+can enter a typed observation system through free predicate
+parameters of such a higher sort. We show that, when the
+comprehension and induction schemes are restricted as stated below,
+the strength that enters is exactly the comprehension put in. The
+guiding example, treated after the theorem, is a class of prenex
+formulas with a fixed pattern of set quantifiers.
+
+Let $T_0$ be a two-sorted finitary theory with numbers, sets of
+numbers, and a singleton term $s(n)$ of set sort, satisfying
+$m\in s(n)\leftrightarrow m=n$ and singleton injectivity.
+In (1), $s(n)$ is represented by just the bit at position $n$.
+For a specified lower-language comprehension class $C$ put
+\[
+     B=T_0+\{\exists Y\,\forall n\,
+                 (n\in Y\leftrightarrow\psi(n)):\psi\in C\}.
+                                                                  \tag{13}
+\]
+Keep its original parameter and induction conventions. This theory
+$B$ is the target of the calibration. Let $D$
+be a class of lower-language formulas $\varphi(X)$ with a free
+set argument and allowed lower parameters; these will define
+families. Assume the following two matching conditions between $C$
+and $D$.
+\begin{enumerate}
+\item[(P)] For each $\varphi\in D$, $B$ proves comprehension for
+the numerical formula $\varphi(s(n))$.
+\item[(E)] For each $\psi\in C$, there is a $\varphi\in D$ such that
+$T_0$ proves $\forall n\,(\varphi(s(n))\leftrightarrow\psi(n))$,
+with the same permitted parameters.
+\end{enumerate}
+Condition (P) says that pulling a $D$-definable family back along
+singletons stays within what $B$ can already form; condition (E)
+says that every set $B$ can form arises in this way.
+
+Extend $T_0$ by a family sort whose elements can be collections of
+lower sets, and call the resulting theory $U(C,D)$ after adding
+only the comprehension requirements
+\[
+ \begin{array}{rl}
+ \text{Upper definitions:}&\exists A\,\forall X\,
+                    (X\in A\leftrightarrow\varphi(X)),\quad
+                    \varphi\in D;\\[2pt]
+ \text{Atomic pullback:}&\forall A\,\exists Y\,\forall n\,
+                    (n\in Y\leftrightarrow s(n)\in A).
+ \end{array}                                                       \tag{14}
+\]
+The restrictions are part of the definition. There are no bound or
+free family parameters in an upper definition; it belongs to the old
+lower language. Use ordinary many-sorted classical logic and
+extensional family equality. All old schemata, including induction,
+retain their original lower-language instances. No arbitrary
+induction or lower comprehension with free family parameters is
+added.
+
+\begin{theorem}[Exact lower comprehension]\label{thm:family}
+Under (P) and (E), $U(C,D)$ and $B$ have exactly the same
+lower-language consequences.
+\end{theorem}
+\begin{proof}
+Take a comprehension formula $\psi\in C$ and choose
+$\varphi\in D$ as in (E). Apply upper comprehension to obtain
+a family $A$ and then atomic pullback to obtain $Y$.
+The defining equivalences give
+\[
+       n\in Y\iff s(n)\in A\iff\varphi(s(n))\iff\psi(n).
+\]
+This proves the desired instance of (13), so every axiom of $B$
+is derivable in $U(C,D)$.
+
+For the converse use the following model expansion, which avoids
+any assumption of closure of $C$ under arbitrary higher-predicate
+substitution. Let $\mathcal M$ be a many-sorted first-order model
+of $B$, with lower set domain $S^{\mathcal M}$. Expand the family
+domain by taking all extensional subsets of $S^{\mathcal M}$ defined
+by formulas of $D$ in $\mathcal M$ with permitted lower parameters,
+together with the single family $\{s^{\mathcal M}(0)\}$ to ensure
+a nonempty family domain. Interpret the new membership literally
+and family equality extensionally. Every upper comprehension
+instance holds by construction. For a family defined by $\varphi$,
+condition (P) supplies a lower set in $\mathcal M$ whose members
+are precisely the numbers satisfying $\varphi(s(n))$. The extra
+singleton family has pullback $s(0)$, by singleton injectivity.
+Thus every family has its specified lower trace.
+All old-language axioms continue to hold; their schemata have
+not been extended to the new language. The expansion therefore
+satisfies $U(C,D)$. Any lower consequence of the extension holds
+in every model of $B$ and, by first-order completeness, belongs
+to its deductive closure.
+\end{proof}
+
+An important concrete example is a displayed prenex projective
+class, with formulas of the shape
+\[
+   \psi(n)=Q_1Y_1\cdots Q_jY_j\,\theta(n,\bar Y,\mathrm{parameters}),
+                                                                  \tag{15}
+\]
+where the set-quantifier blocks alternate with fixed initial
+polarity and $\theta$ is arithmetic.
+Take the class $D$ of the same displayed quantifier shape with
+a set argument. Substitution of $s(n)$ in an upper definition
+changes only its arithmetic matrix, proving (P). For (E) choose
+the definition
+\[
+  \varphi(X)=Q_1Y_1\cdots Q_jY_j\,
+          \exists k\,[X=s(k)\land\theta(k,\bar Y,\mathrm{parameters})].
+                                                                  \tag{16}
+\]
+The singleton equality test is arithmetic, and the new number
+quantifier sits inside the arithmetic matrix. At $X=s(n)$
+singleton injectivity identifies the matrix with the old one.
+Elementary quantifier congruence then gives $\varphi(s(n))\iff\psi(n)$
+with exactly the same set prefix. There is no need to move number
+quantifiers across alternating set quantifiers or assume a
+choice principle to establish such a normal-form conversion.
+
+The theorem therefore gives a family of exact calibrations, one for
+each choice of class. An arithmetic class of family definitions (no
+bound set quantifiers) with atomic pullback has precisely the lower
+effect of arithmetical comprehension over the corresponding base.
+Restricting to any specified displayed prenex class gives exactly
+that comprehension class; allowing all lower second-order formulas
+gives full second-order comprehension with the same old induction
+axioms. No additional strength is inferred solely from the number of
+sorts.
+
+The induction restriction is important. Old set induction can be
+applied to any formula whose comprehension is recovered, by first
+forming its truth set. The model expansion does not establish
+induction for every formula with bound family quantifiers, nor
+comprehension for arbitrary formulas with free family parameters.
+Those are different axiom schemes and might not even obey (P); this
+is where a syntactic quantifier count alone would fail to control
+strength. Also the lower-consequence argument just given establishes
+deductive equivalence using completeness; it is not an explicit
+bounded-cost transformation of proof codes.
+
+\section{Conclusion}
+
+Reading finitely many bits supports only finitary closure: a monotone
+rule settled by finite observations has finitary support and reaches
+its least closure by stage $\omega$. Three logically distinct
+additions to the observation language go beyond this, each with an
+exact effect under the stated base and schema. Cumulative jump and
+truth stacks give $\ATR$, with a local indexed oracle compiler for
+full truth and arbitrary arithmetic recursion. Least countable
+prerequisite closure gives $\PICA$, with external tree arrival ranks
+and a nowhere continuous acceptance bit. Upper definitions with
+atomic singleton pullback give precisely the chosen lower
+comprehension class, with the given parameter and induction
+restrictions.
+
+These properties delimit the logical operations in a typed
+observation language. They keep an arbitrary truth oracle distinct
+from a finite table lookup, and an external arrival rank distinct
+from an internally provable ordinal bound. A reduction of these
+existence principles to a deterministic finitary algebraic rule
+would be a further result. In particular the finite-observation
+barrier identifies where a genuine nonlocal membership operation,
+symbolic well-foundedness evidence, or another new ingredient is
+necessary.
+
+\paragraph{Acknowledgment.}
+The author directed the research programme. Mathematical
+development and manuscript preparation were carried out
+with OpenAI assistants.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Biane}
+P. Biane, Laver tables and combinatorics,
+\emph{S\'eminaire Lotharingien de Combinatoire} \textbf{80}
+(2019), Article B80c. Preprint arXiv:1810.00548.
+
+\bibitem{SimpsonATR}
+S. G. Simpson, Set theoretic aspects of ATR$_0$,
+in D. van Dalen, D. Lascar and J. Smiley (eds.),
+\emph{Logic Colloquium '80}, North-Holland, 1982,
+pp. 255--271.
+
+\bibitem{Simpson}
+S. G. Simpson, \emph{Subsystems of Second Order Arithmetic},
+second edition, Perspectives in Logic, Cambridge University
+Press, 2009. Sections V.1 and VI.1.
+\end{thebibliography}
+\end{document}

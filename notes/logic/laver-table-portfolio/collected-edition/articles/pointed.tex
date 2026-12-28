@@ -1,0 +1,355 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pointed Matrix Constraints and an Endogenous Type-Omission Hierarchy},
+  pdfauthor={Mira},pdfsubject={Laver algebras and the limits of finite representation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Psmall}{\mathcal P}
+\newcommand{\CTO}{\mathsf{CTO}}
+\newcommand{\Def}{\mathcal A_{\mathrm{def}}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\ord}{\operatorname{Ord}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\RFN}{\operatorname{RFN}}
+\newcommand{\relprod}{\mathbin{;}}
+\title{Pointed Matrix Constraints and an Endogenous Type-Omission Hierarchy}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+When can a map between ranks preserve a prescribed family of choices? Let $e$ be the map and $\eta$ an ordinal in its domain.
+To keep the old choices we must single out exactly the points $e(\xi)$ for $\xi<\eta$. The image
+ordinal $e(\eta)$ can contain additional points. We call the
+required set $e''\eta$ the seed. When a stationary set
+$\Delta$ specifies the admissible indices, the condition is
+$e''\eta\in e(\Delta)$. For two full rank domains, elementary maps correspond exactly to structural homomorphisms between their finitary, parameter-definable relation algebras. We give a Boolean incidence formulation of this seed requirement using type omission indexed by a stationary diagonal. At each small index the local valuation is uniquely principal; global first-order omission is exactly the existence of a compatible normal fine measure. Second-order omission propagates to every higher diagonal and to every fixed finite full-powerset type language. In contrast, sort logics indexed by ambient rank correctness give a conditional adjacent arithmetic-reflection hierarchy over fixed native sources. A stationary splitting argument shows that the literal Boolean normality law can require the entire ordinal label set below any positive mask. The results are semantic set-theoretic characterizations and relative implications, not a construction of a finite deterministic table sequence.
+\end{abstract}
+
+\section{Which points must the image contain?}
+When does a relation-matrix embedding extend across ranks while retaining an already prescribed family of choices? An elementary embedding can be represented by its action on Boolean relation matrices: matrix composition introduces an intermediate point, transpose reverses coordinates, and membership and pair projections recover the first-order language. At a fixed rank, a full relation bank also supports existential and alternating choices of new relations. To extend an already given family of choices across ranks, however, one needs to distinguish two notions of image. Write $e''a=\{e(x):x\in a\}$ for the pointwise image.
+The set $e(a)$ may contain further points. An extension that must retain all the prescribed coordinates, and no additional ones, has to capture $e''a$ itself. We call this pointwise image the seed.
+
+The distinction between the two images is concrete. If $e$ has critical point $\kappa$ and $\gamma\ge\kappa$ is an ordinal in its source, then $\kappa\in e(\gamma)$ but $\kappa\notin e''\gamma$: smaller ordinals are fixed, and all remaining ordinal images are at least $e(\kappa)>\kappa$.
+
+Consequently the test that a point belongs to the image ordinal
+accepts $\kappa$ when we must reject it. We need to exclude a
+point lying in the image ordinal and unequal to every prescribed
+image. Each inequality rules out just one candidate value.
+Asking that no point satisfy the whole list turns the seed
+requirement into a type-omission problem.
+
+The first result uses only finite relation terms and characterizes elementary maps between unequal full ranks. The remaining conditions constrain a selected index set. Their logical interpretation uses Boney's type-omission characterizations \cite{Boney}; those general characterizations are not new here. The contributions are the exact matrix translation, the local uniqueness law, the propagation of the same prescribed source through higher degrees, and the separation of two different ways to enrich the mask language.
+
+We work in ambient ZFC. Fix a regular uncountable cardinal $\kappa$, a strong-limit singular cardinal $\eta>\kappa$ of cofinality $\omega$, and a stationary set
+\[
+             \Delta\subseteq X=\Psmall_\kappa\eta
+             =\{s\subseteq\eta:|s|<\kappa\}.
+\]
+The set $\Delta$ is the given collection of locally admissible
+indices. A mask is a subset of $X$. We call the problem pointed because it singles out the
+seed $e''\eta$ and requires it to lie in
+$e(\Delta)$. In this version the source of admissible indices
+is fixed. In the
+rank application the original embedding itself supplies the
+bounded tests from which we obtain the source. One motivating way to specify it is to list desired accepted masks $(C_\xi)_{\xi<\eta}$ on $X$ and take their diagonal intersection,
+\[
+       \Delta=\{s\in X:(\forall\xi\in s)\ s\in C_\xi\}.
+\]
+A normal fine measure on $X$ is compatible with all these requirements exactly when it contains $\Delta$: one implication is normality applied to the enumeration, and the other follows by intersecting $\Delta$ with the fine cone at $\xi$. The actual stationary diagonal is the standing input; neither a normal fine extension nor its existence is assumed.
+
+For the native rank-into-rank application, $\eta$ is the normalized height $\sup_{i<\omega}q^i(\kappa)$ of a nontrivial elementary self-embedding $q:V_\eta\to V_\eta$ with critical point $\kappa$. In this application the test
+$C_\xi$ asks whether the restriction of $s$ to a bounded
+support belongs to a prescribed measure-one set on that support.
+The set of all $s$ passing the test is called a cylinder. If their joint realization produces a proper normal fine filter, it is precisely the club filter restricted to the resulting stationary diagonal: each cylinder contains the intersection of $\Delta$ with a fine cone, and conversely the prescribed filter contains $\Delta$ and the closure clubs. The abstract arguments use the supplied diagonal rather than asserting that every rank embedding gives such a compatible measure. For logical reflection we specify separately which low-rank source information is retained.
+
+\section{Relation-matrix transport between ranks}
+The algebraic part is independent of the stationary diagonal. It starts with the finite term and cross-rank transport of Lemma~\ref{lem:finite} and Theorem~\ref{thm:cross}.
+For a full rank $Z=V_\alpha$ with $\alpha$ limit, write $U_Z$, $0_Z$, and $I_Z$ for the universal, empty and identity binary relations on $Z$. Write $M_Z$ for membership and $P_{Z,0},P_{Z,1}$ for the two projections from actual ordered pairs. These are relations on $Z$, which is closed under finite pairing. The product and transpose of relations have the meanings
+\[
+ (x,z)\in R\relprod S\iff\exists y\in Z\,(xRy\land ySz),
+ \qquad (x,y)\in R^t\iff(y,x)\in R.
+\]
+For a point $a\in Z$ put $D_a=\{(a,a)\}$. Define $\Def(Z)$ to be the subalgebra generated by these distinguished structural relations and all $D_a$, under finite Boolean operations, product and transpose. Generation here allows arbitrary finite terms and any finite list of point parameters.
+
+The structural constants are $U_Z,0_Z,I_Z,M_Z,P_{Z,0},P_{Z,1}$.
+A point diagonal $D_a$ is a parameter. It must follow the point
+$a$ under the map, which need not fix that point.
+
+\begin{lemma}[Finite matrix terms]
+\label{lem:finite}
+$\Def(Z)$ consists of exactly the binary relations first-order definable over $(Z,\in)$ with finitely many point parameters. For infinite $Z$, its cardinality is $|Z|$.
+\end{lemma}
+\begin{proof}
+Every operation has a first-order membership definition. Conversely, encode a nonempty finite assignment by a nested ordered pair. Let $T_k$ be the identity diagonal on $k$-tuple codes, where $T_1=I_Z$ and $T_{k+1}=I_Z\cap(P_0\relprod T_k\relprod U_Z)$. Iterating the projections gives the coordinate maps $Q_{k,r}$ restricted to $T_k$. A membership atom has accepting diagonal
+\[
+ T_k\cap(Q_{k,r}\relprod M_Z\relprod Q_{k,s}^t),
+\]
+with $I_Z$ used in place of $M_Z$ for equality. A named point is handled by its singleton diagonal. Negation and conjunction use Boolean operations relative to $T_k$. Append a bound variable to the tuple code. The accepting diagonal for its existential quantification is
+\[
+ T_k\cap(P_0^t\relprod D\relprod P_0),
+\]
+where $D$ accepts the longer tuple. This gives the desired diagonal by induction on formulas; the binary relation corresponding to a pair-code acceptance diagonal $D$ is $P_0^t\relprod D\relprod P_1$. Finally there are $|Z|$ finite terms with finite point parameters and at least $|Z|$ singleton diagonals.
+\end{proof}
+
+\begin{theorem}[Cross-rank matrix characterization]
+\label{thm:cross}
+For full limit ranks $Z=V_\alpha$ and $Z'=V_\beta$, elementary maps $e:(Z,\in)\to(Z',\in)$ are in bijection with homomorphisms
+\[
+                       H:\Def(Z)\longrightarrow\Def(Z')
+\]
+preserving the listed operations and sending each distinguished structural constant to its corresponding target constant.
+\end{theorem}
+\begin{proof}
+Given $e$, interpret each source term in the target with every $D_a$ replaced by $D_{e(a)}$. Equality of two source term values is first-order expressible, by Lemma~\ref{lem:finite}. Elementarity both preserves and reflects it. Consequently the interpretation is well-defined, injective and respects the operations.
+
+Conversely, $D_a\subseteq I_Z$, $U_Z\relprod D_a\relprod U_Z=U_Z$ and $D_a\relprod U_Z\relprod D_a=D_a$. Their images imply that $H(D_a)$ is a nonempty diagonal containing at most one point. Let $e(a)$ be this point. Disjointness gives injectivity, and
+\[
+ (a,b)\in R\iff D_a\relprod U_Z\relprod D_b\subseteq R
+ \iff(e(a),e(b))\in H(R).
+\]
+For the reverse implication in the second equivalence, if the source singleton is not included, it is included in the complement, whose image is the target complement. Applying the equivalence to formula acceptance diagonals from Lemma~\ref{lem:finite} proves elementarity. The generated description proves uniqueness.
+\end{proof}
+The theorem uses a generated subalgebra, generally smaller than the full arbitrary relation bank. Full banks at a single height can encode additional second-order and alternating constraints; the theorem neither asserts their transport across unequal ranks nor identifies an ordinary elementary map with an arbitrary full-mask homomorphism.
+
+\section{Exact normality and local points}
+The previous matrices described relations on a rank. The
+incidence calculation now asks whether a local index $s$ passes
+a specified test. With indices as rows and tests as columns,
+the entry at $(s,\xi)$ is one precisely when $s\in C_\xi$.
+On the diagonal only columns with $\xi\in s$ are required.
+
+Keep one index $\xi$ fixed. Fineness puts us on the cone where
+$\xi$ belongs to the local set $s$. On that cone the definition
+of $\Delta$ forces the test $C_\xi$. Going back from the individual
+tests to the single diagonal requires normality. This is the distinction
+to watch as we pass from the matrix description to a local point.
+
+The exact normality selector, its unique local solution, and its full Boolean arity are the subject of Proposition~\ref{prop:local} and Theorem~\ref{thm:arity}.
+Use the actual mask bank $\Psmall(X)$, with the positive marker $\Delta$. For a row $f:X\to\eta$, put
+\[
+ G_f=\{s:f(s)\in s\},\quad
+ G_{f,\xi}=\{s:f(s)=\xi\in s\},\quad
+ K_\xi=\{s:\xi\in s\}.
+\]
+A scalar valuation $p:\Psmall(X)\to 2$ is required to preserve complement, finite Boolean operations and every $<\kappa$ intersection, with $p(X)=p(\Delta)=1$. At the global index it accepts every $K_\xi$ and satisfies
+\begin{equation}
+\label{eq:normal}
+                    p(G_f)=\bigvee_{\xi<\eta}p(G_{f,\xi})
+                    \qquad(f:X\to\eta).
+\end{equation}
+For example, if a row has only three distinct labels $a,b,c$, the entire scalar selector is the truth table
+\[
+\begin{array}{ccc|c}
+ p(G_{f,a}) &p(G_{f,b})&p(G_{f,c})&p(G_f)\\\hline
+ 0&0&0&0\\
+ 1&0&0&1\\
+ 0&1&0&1\\
+ 0&0&1&1
+\end{array}
+\]
+The other four bit patterns are excluded because distinct fibers are disjoint. A true domain bit requires a true regressive fiber column. Allowing all actual rows is essential, not merely all rows on a fixed finite list. Equation~\eqref{eq:normal} says exactly that the ultrafilter of accepted masks is normal. Fineness is the cone requirement, and the intersection equations give $\kappa$-completeness. Thus these are explicit matrix constraints for a compatible normal fine ultrafilter, not a claim that a particular finite solver finds one.
+
+At a nonempty local index $s\in X$ retain only the cones $K_\xi$ for $\xi\in s$ and restrict each disjunction in Eq.~\eqref{eq:normal} to those labels. All Boolean and $<\kappa$ intersection laws and the marker stay present.
+
+\begin{proposition}[Exact local host]
+\label{prop:local}
+A local valuation at $s$ exists exactly when $s\in\Delta$. In that case it is unique, namely $p_s(A)=1$ if and only if $s\in A$.
+\end{proposition}
+\begin{proof}
+Let $W$ be an ultrafilter from the local valuation. Define $f_s(x)$ to be the least ordinal in $x\setminus s$, if any, and $0$ otherwise. If $E=\{x:x\setminus s\ne\varnothing\}$ is in $W$, then $G_{f_s}\in W$, but every $G_{f_s,\xi}$ for $\xi\in s$ is disjoint from $E$. This contradicts the restricted equation. Hence $\{x:x\subseteq s\}\in W$. Intersecting the local fine cones yields $\{x:s\subseteq x\}\in W$, since $|s|<\kappa$. It follows that $\{s\}\in W$, and the positive marker forces $s\in\Delta$. Conversely, principal evaluation at such an $s$ satisfies all the listed equations.
+\end{proof}
+At the global index no element of $X$ contains every ordinal below $\eta$. In Proposition~\ref{prop:local}, the combination of all local cones was a legitimate small intersection; the same step is unavailable globally. In particular this is not a limit of uniquely determined finite Boolean solutions.
+
+There is also a sharp arity obstruction in the correct Boolean-valued version. Write $J$ for the ideal of $A\subseteq X$ such that $A\cap\Delta$ is nonstationary. Let $b$ be the map from $\Psmall(X)$ into the Boolean completion of $\Psmall(X)/J$. This is a finite Boolean homomorphism with exact kernel $J$, not a scalar valuation. The completion has the diagonal normality law $b(G_f)=\bigvee_{\xi<\eta}b(G_{f,\xi})$: if a positive condition below the left side were disjoint from all the fibers modulo $J$, normality of $J$ would make its intersection with $G_f$ null. Density then proves the equation in the completion.
+
+\begin{theorem}[All labels can be necessary]
+\label{thm:arity}
+Below every $J$-positive $B\subseteq X$ there is a row $f$ such that, for
+$R=B\cap G_f$, the complete Boolean join
+\[
+ b(R)=\bigvee_{\xi<\eta}b(B\cap G_{f,\xi})
+\]
+cannot be replaced by any proper subfamily of its labels.
+\end{theorem}
+\begin{proof}
+By the stationary splitting theorem of Matsubara and Shelah \cite[Theorem 2.2]{MS}, the stationary $B\cap\Delta$ admits $\eta^{<\kappa}$ disjoint stationary subsets. Select $\eta$ of them, indexed by all $\xi<\eta$, and intersect the $\xi$th with $K_\xi$ to get a positive set $A_\xi$. Define $f(x)=\xi$ on $A_\xi$ and $f(x)=0$ elsewhere. Each $B\cap G_{f,\xi}$ contains $A_\xi$ and hence has positive Boolean value. These values are pairwise disjoint. The diagonal normality equation holds below $b(B)$ by distributivity. Omitting even one label $\xi$ leaves a join disjoint from the positive $b(A_\xi)$, so the join is strictly smaller.
+\end{proof}
+
+The lower bound concerns the exact-kernel target, preserving all native positive signs. A scalar normal valuation chooses a constant fiber when its regressive-domain bit is true. The theorem does not rule out this choice or a different encoding with auxiliary witness sorts.
+
+\section{Type omission and the pointed rank gate}
+Containment gives only half of the desired equality. A proposed
+seed could contain every named image and still have an extra point.
+Such a point would have to differ from each named image at once.
+This is the type we want to omit.
+
+Recall the example of $\kappa$ in the introduction. Transport of a membership diagonal includes the unnamed target point $\kappa$. To obtain the exact pointwise seed, an additional exclusion is needed. The prescribed-index type-omission condition supplies it while preserving actual local solutions.
+We describe the precise compactness condition. For a logic $\mathcal L$ and a $\kappa$-robust index set $I\subseteq\Psmall_\kappa\gamma$, write $\CTO^{\mathcal L}(I)$ for Boney's $I$-$\kappa$-compactness for type omission \cite[Definition 3.4]{Boney}. Thus a theory is filtered as $T_s=\bigcup_{\xi\in s}T^\xi$, $s\in I$, and each specified type has an enumeration $(\varphi_\xi)_{\xi<\gamma}$. If a strong $\kappa$-club of $s\in I$ admits models of $T_s$ omitting all the correspondingly restricted types, the full union admits a model omitting all the full types. Here strong club is Boney's closure condition on infinite index sets under a function from unordered pairs of labels to $\Psmall_\kappa\gamma$. Robustness requires all labels occur and the local intersection with $\kappa$ be small. A stationary diagonal such as $\Delta$ meets these requirements.
+
+In the matrix system one can see the first-order condition directly. Use a one-point model with named point $d$ and unary predicate $p_A$ for each actual mask. All the Boolean and completeness equations are sentences of $L_{\kappa,\omega}$. Assign the whole fixed equation roster to every index, and assign $p_{K_\xi}(d)$ to index $\xi$. For each $f$ use the type
+\[
+    \{x=d\land p_{G_f}(x)\land\neg p_{G_{f,\xi}}(x):\xi<\eta\}.
+\]
+Omission is exactly the normality equation: when the domain is accepted, some fiber is accepted. Proposition~\ref{prop:local} gives the local model at every nonempty $s\in\Delta$, and in particular on a strong club. Boney's first-order theorem \cite[Theorem 3.5]{Boney} gives the reverse compactness implication, beyond this one instance:
+\begin{equation}
+\label{eq:first}
+ \CTO^1(\Delta)
+ \iff \text{a normal fine $\kappa$-complete measure on $\Delta$ exists}.
+\end{equation}
+Here $\CTO^1$ can use either $L_{\kappa,\omega}$ or $L_{\kappa,\kappa}$. Equation~\eqref{eq:first} is a specialization of that theorem, with the prescribed native diagonal in place of the unrestricted index set.
+
+Let $\CTO^2(I)$ denote the analogous condition for full second-order logic with the same infinitary syntax. The full semantics matter. Boney's second-order theorem \cite[Theorem 4.1]{Boney} identifies $\CTO^2(I)$ with a stronger rank gate:
+\begin{equation}
+\label{eq:rank}
+ \text{for all sufficiently large $\alpha$, there are $\beta$ and }
+ e:V_\alpha\prec V_\beta,\quad \crit(e)=\kappa,\quad e''\gamma\in e(I).
+\end{equation}
+We work above ranks containing the marked parameters. The theorem can equivalently be expressed by class embeddings $j:V\to M$ with $V_{j(\alpha)}\subseteq M$ and the same exact seed. These are the usual ambient class-embedding characterizations, or their pure set rank formulations; they are not extra class truth predicates.
+
+Theorem~\ref{thm:cross} replaces the elementary map in Eq.~\eqref{eq:rank} by the generated matrix homomorphism. In that presentation, a target point $d\in e(I)$ must have exactly the following predecessors:
+\[
+                         \{e(\xi):\xi<\gamma\}.
+\]
+Because the domains are actual full ranks, this condition is a fixed set formula given both domains and the map. It does not follow from transport of the source ordinal's membership diagonal: that diagonal's image instead represents all of $e(\gamma)$. In the one-sorted elementary-diagram presentation, the type
+\[
+                  \{x\in d\land x\ne c_\xi:\xi<\gamma\}
+\]
+supplies exactly the missing exclusion. The cone sentences $c_\xi\in d$ give inclusion in the other direction. Full rank targets are supplied by the second-order rank condition, not by the generated matrix algebra alone. An actual exact seed induces a normal fine measure and its membership in $e(I)$ guarantees compatibility.
+
+\section{Higher degrees and finite full-power types}
+The exact seed permits further extension without changing the old prescribed index condition. We give the same-source degree propagation in Theorem~\ref{thm:propagation} and the full-power comparison in Theorem~\ref{thm:collapse}.
+Let $\gamma\ge\eta$ and define the lift
+\[
+                   \Delta_\gamma=\{x\in\Psmall_\kappa\gamma:
+                                           x\cap\eta\in\Delta\}.
+\]
+It is robust, since one may add an arbitrary new label to a small index in $\Delta$. We first record the extra ordinary large-cardinal consequence of the full second-order source. Given an increasing satisfiable $\kappa$-chain of theories, filter its union at $s$ by taking the union of the theories indexed by $s\cap\kappa$. Each local union is satisfiable by regularity; trivial omitted types may be used. Thus $\CTO^2(\Delta)$ implies ordinary second-order chain compactness at $\kappa$, which by Boney's Theorem 4.3 is equivalent to extendibility.
+
+\begin{theorem}[Propagation of the prescribed seed]
+\label{thm:propagation}
+If $\CTO^2(\Delta)$ holds, then $\CTO^2(\Delta_\gamma)$ holds for every $\gamma\ge\eta$. In particular there is a compatible normal fine measure at each individual higher degree.
+\end{theorem}
+\begin{proof}
+Fix a sufficiently large source rank $\alpha>\gamma+\omega$. Let $E(a,b)$ be the fixed first-order set formula asserting existence of an elementary rank embedding of $V_b$ with critical point $a$ and image of $a$ exceeding $b$. It has finite L\'evy complexity, since elementarity of set structures can be expressed by set satisfaction. Choose a larger rank $\alpha'$ sufficiently correct for this formula, including all its parameters and a finite rank margin; ordinary reflection gives such ranks arbitrarily high.
+
+By Eq.~\eqref{eq:rank} in its class form, take $j:V\to M$ with $V_{j(\alpha')}\subseteq M$ and $s=j''\eta\in j(\Delta)$. The model $M$ sees $j(\kappa)$ extendible and $j(\alpha')$ sufficiently correct. Its assertion $E(j(\kappa),j(\alpha)+\omega)$ therefore has a witness $h$ in $V_{j(\alpha')}^M$. Since this is a literal full rank, the source and target of $h$ are actual ambient full ranks, and its ordinary set elementarity is absolute. Its critical point is $j(\kappa)$, and $h(j(\kappa))>j(\alpha)+\omega$.
+
+Set $k=h\circ(j\restriction V_\alpha)$. It is elementary into $V_{h(j(\alpha))}$, with critical point $\kappa$. The old exact seed $s$ has order type $\eta<j(\kappa)$; its enumeration belongs to the full source of $h$. Hence $h(s)=h''s$, and $k''\eta\in k(\Delta)$. The larger seed $k''\gamma$ and its increasing enumeration also belong to the literal full target, since they lie below $k(\gamma)$ with a finite rank margin. The target therefore sees $|k''\gamma|\le\gamma<k(\kappa)$. Moreover
+\[
+                       k''\gamma\cap k(\eta)=k''\eta.
+\]
+The transferred defining equation of the lifted diagonal now gives $k''\gamma\in k(\Delta_\gamma)$. Apply Eq.~\eqref{eq:rank} at degree $\gamma$, then Eq.~\eqref{eq:first}.
+\end{proof}
+The two-step proof preserves the old exact seed and supplies a full-rank target for the larger one. A normal fine measure at each degree separately need not choose a single coherent class-length tower, and the theorem does not assert converses from unrelated large cardinals.
+
+What if we add more ordinary higher-order types? Fix a set-sized vocabulary and a finite tower of actual powerset banks over the underlying model domain (with ordinary finite type and arity tags). Quantifiers range over the full banks, not selected Henkin subsets. Keep the same $<\kappa$ syntax bounds and the same indexed type-omission condition. Denote this by $\CTO^{m}_{\rm pow}$ for a fixed order $m\ge2$.
+
+\begin{theorem}[Full-power type collapse]
+\label{thm:collapse}
+For every fixed $m\ge2$, $\CTO^{m}_{\rm pow}(\Delta)$ is equivalent to $\CTO^2(\Delta)$.
+\end{theorem}
+\begin{proof}
+The converse is immediate by restricting the language. Assume $\CTO^2(\Delta)$ and take any specified theory, its index-respecting filtration and types, with good local models on a strong club. By minimizing witness ranks and then using Collection and Choice, collect one full actual local model at each good index into a single set function $g$. Its domain, all syntax and type enumerations, and the actual power banks and set-satisfaction records for these models have a common rank bound $\alpha$.
+
+Apply the class form of Eq.~\eqref{eq:rank} at a sufficiently large such $\alpha$ to obtain $j:V\to M$ with literal full $V_{j(\alpha)}\subseteq M$ and $s^*=j''\eta\in j(\Delta)$. The seed-derived normal fine measure contains the good-index strong club (Boney's strong club characterization), so $j(g)(s^*)$ is defined. Inside $M$ it is a full model of the selected transported local theory, omitting the selected transported restricted types. All its semantic banks through order $m$ and satisfaction records lie below the full rank cap. Set satisfaction, by induction on formula syntax with identical quantifier ranges, is therefore the actual full higher-order satisfaction relation. Renaming the image vocabulary back to the original one and taking its reduct preserves those banks. The index-respecting filtration gives every $j(\varphi)$ for $\varphi$ in the original full theory, while $s^*=j''\eta$ selects exactly the pointwise image of each original type, not a larger type. Because the syntax blocks have size $<\kappa$ and the finite type tags are fixed, the renamed formulas are the original ones. Thus the resulting actual model satisfies the theory and omits all required types.
+\end{proof}
+
+The proof also applies to one specified set language with a countable hierarchy of all finite full-power types, by including that whole set-indexed hierarchy in the rank bound. This is not an assertion for arbitrary new sort semantics. In particular sort logics that range over newly supplied sets, rather than a fixed power bank, require ambient correctness of the target.
+
+\section{Correctness-indexed sort logic}
+There is a different way to enrich the language: insist that the target rank be correct about a designated ambient set-theoretic fragment. The corresponding hierarchy and adjacent witness reflection culminate in Theorem~\ref{thm:reflection}.
+For $n\ge1$ write
+\[
+                 C^{(n)}=\{\alpha:V_\alpha\prec_{\Sigma_n}V\}.
+\]
+These are the ordinary L\'evy correctness classes. Define $D_n$ to be the prescribed $\Delta$-indexed type-omission condition for Boney's sort logic $L^{s,\Sigma_n}_{\kappa,\kappa}$; its sort quantifiers use the indicated ambient fragment. Boney's Theorem 4.9 identifies it exactly with
+\begin{equation}
+\label{eq:sort}
+ \forall\alpha\in C^{(n)}\text{ sufficiently large}\  \exists\beta\in C^{(n)},\ e:V_\alpha\prec V_\beta
+ \text{ with }\crit(e)=\kappa,\ e''\eta\in e\Delta.
+\end{equation}
+As before it has a class version with a literal full target cap $V_{j(\alpha)}\subseteq M$ and $j(\alpha)\in C^{(n)}$ actually in $V$. The set formulation makes each fixed $n$ a pure first-order assertion.
+
+\begin{lemma}[Monotonicity and ambient rank model]
+\label{lem:correct}
+If $D_n$ holds, then $D_m$ holds for $1\le m\le n$, and $\CTO^2(\Delta)$ holds. Moreover there is an actual inaccessible $\chi>\eta$ with $V_\chi\prec_{\Sigma_n}V$.
+\end{lemma}
+\begin{proof}
+For any sufficiently large $\alpha\in C^{(m)}$, choose a larger $\alpha'\in C^{(n)}$. Apply Eq.~\eqref{eq:sort} at $\alpha'$. Since both source and target are actually $\Sigma_n$-correct, their elementarity carries the $\Pi_m$ predicate $\alpha\in C^{(m)}$ to the true assertion $e(\alpha)\in C^{(m)}$. Restricting the embedding to $V_\alpha$ preserves the exact seed. The same restriction with no correctness requirement gives the second-order gate.
+
+The chain argument used for Theorem~\ref{thm:propagation}, now with the sort language, and Boney's Proposition 4.12 imply that $\kappa$ is $C^{(n)}$-extendible. Choose $\alpha\in C^{(n)}$ sufficiently high and take the full-rank class version of Eq.~\eqref{eq:sort}. Set $\chi=j(\kappa)$. The seed's cardinality forces $\chi>\eta$. Internally $M$ sees $\chi$ as $C^{(n)}$-extendible and thus, by Bagaria \cite[Proposition 3.4]{Bagaria}, as belonging to $C^{(n+2)}$. It sees $j(\alpha)$ as $C^{(n)}$-correct by elementarity. The full cap contains every cardinal and cofinality test at $\chi$, so $\chi$ is actually inaccessible. Ordinary set satisfaction at these full ranks is absolute, giving
+\[
+                  V_\chi\prec_{\Sigma_n}V_{j(\alpha)}
+                             \prec_{\Sigma_n}V.
+\]
+The second comparison is the distinct, ambient target-correctness requirement of the gate.
+\end{proof}
+
+\begin{proposition}[The bottom sort grade]
+\label{prop:bottom}
+$D_1$ is equivalent to $\CTO^2(\Delta)$.
+\end{proposition}
+\begin{proof}
+One direction is Lemma~\ref{lem:correct}. For the other, fix a sufficiently high $\alpha\in C^{(1)}$ and use the second-order class gate at a larger rank $\alpha'>\alpha+\omega$. Internally $M$ sees $j(\alpha)\in C^{(1)}$. Put $\theta=j(\alpha)$. Bagaria's characterization of $C^{(1)}$ identifies its elements as uncountable cardinals with $V_\theta=H_\theta$, where $H_\theta$ is the collection of hereditarily smaller sets. Since $V_{j(\alpha')}\subseteq M$ is a literal full rank, cardinal tests at $\theta$, and the rank $V_\theta$ itself, agree with the ambient universe. Every point in this rank has an actual hereditary-size witness below $\theta$ by the internal equality. Conversely a set with transitive closure of cardinality $\mu<\theta$ has rank below $\mu^+\le\theta$. Thus the actual equality $V_\theta=H_\theta$ holds, and $\theta\in C^{(1)}$ in $V$. Restrict $j$ to $V_\alpha$; this is an actual full-rank elementary map with the same prescribed seed and the required correct target. This proves $D_1$.
+\end{proof}
+
+\begin{lemma}[Complexity of a fixed witness]
+\label{lem:complexity}
+For each $m\ge1$, the antecedent $\alpha\in C^{(m)}$ is $\Pi_m$, and for fixed sufficiently large $\alpha$ the existential witness consequent of Eq.~\eqref{eq:sort} is $\Sigma_{m+1}$.
+\end{lemma}
+\begin{proof}
+Use the fixed partial truth predicates defining $C^{(m)}$. The existential witnesses include the two rank sets, graph of the embedding, ordinary finite-formula set satisfaction, and the pointwise seed. The rank and ordinary set-elementarity formulas have the usual complexity used in the rank-embedding predicate of \cite[following Proposition 3.4]{Bagaria}. In addition to the $\Pi_m$ target correctness requirement, the critical point inequalities and exact seed clause are bounded checks in the supplied sets and graph. Namely each point of the seed is a graph value at some ordinal $<\eta$, all such graph values are present, and the seed belongs to the graph value at $\Delta$. These introduce no additional unbounded alternation.
+\end{proof}
+
+\paragraph{What the source must prove about the anchor.}
+
+To formulate arithmetic reflection without implicit changes of the source, consider one fixed finite pure set formula $A(q,\kappa,\eta,\Delta,a)$ describing the required native low-rank data, including any extra anchor $a$.
+
+\paragraph{Rank-preserving anchor hypothesis.}
+We require a proof in the recursive source theory that the full inaccessible ranks $V_\chi$ supplied by Lemma~\ref{lem:correct} retain the same witnesses and satisfy $A$. A merely external rank-preservation assertion gives the analogous semantic implication, not by itself a proof of reflection in the recursive theory. For instance finite low-rank structural data and their actual bounded tests have this property. If specifying an additional ordinary $I0$ or genuine sharp certificate, its rank-model preservation must be established separately; it is not a consequence of low matrix elementarity. Define the recursive theory
+\[
+ T_n(A)=\mathsf{ZFC}+\exists q,\kappa,\eta,\Delta,a\ (A\land D_n).
+\]
+Include in $A$ the standing hypotheses on the stationary diagonal. Both predicates are fixed first-order set formulas for each fixed $n$.
+
+\begin{theorem}[Adjacent conditional reflection]
+\label{thm:reflection}
+Under the anchor hypothesis, $T_{n+1}(A)$ proves existence of an actual transitive inaccessible rank model of $T_n(A)$, for each $n\ge1$. Consequently it proves uniform arithmetic $\Sigma_1$-reflection for $T_n(A)$. If $T_n(A)$ is consistent, it does not prove the added source axiom of $T_{n+1}(A)$.
+\end{theorem}
+\begin{proof}
+Take $R=V_\chi$ from Lemma~\ref{lem:correct} at grade $n+1$. The retained source witnesses satisfy $A$ there. To prove $D_n$ in $R$, take any $\alpha$ which satisfies its antecedent in $R$. By $\Sigma_{n+1}$-correctness and the $\Pi_n$ antecedent, it is a genuine such $\alpha$ in the ambient universe. Lemma~\ref{lem:correct} gives $D_n$ in the ambient universe, hence a witness to the consequent at this $\alpha$. By Lemma~\ref{lem:complexity}, the consequent is $\Sigma_{n+1}$, so it reflects into $R$. This argument applies to every $\alpha$ inside $R$, proving the whole local $D_n$ assertion. Inaccessibility gives $R\models\mathsf{ZFC}$. Its transitivity gives actual natural numbers and absoluteness of arithmetic truth; satisfaction and soundness therefore give the stated uniform arithmetic reflection, including consistency. The last assertion follows by G\"odel's second incompleteness theorem for the fixed recursive theory.
+\end{proof}
+The pointwise witness argument matters: reflecting the entire universal sentence at once would require a higher correctness level. These are conditional strict comparisons of prescribed sources, not an assertion of their consistency, and not a separation of bare $I3$ from an unanchored type-omission axiom.
+
+\begin{corollary}[First- and second-order sources]
+With the same rank-preserving anchor, the theory adding $\CTO^2(\Delta)$ proves a transitive rank model of the theory adding $\CTO^1(\Delta)$, and hence its arithmetic reflection. The grade-one sort theory is exactly the second-order source.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:bottom}, apply Lemma~\ref{lem:correct} to grade one. The seed-derived compatible normal fine measure is an actual set of rank below the inaccessible $\chi>\eta$; literal fullness ensures that the full mask bank, all old rows and all completeness tests at the original degree are the same inside $V_\chi$. Thus it witnesses Eq.~\eqref{eq:first} there with the retained anchor. The same soundness argument as in Theorem~\ref{thm:reflection} proves arithmetic reflection.
+\end{proof}
+\section{Scope}
+To retain a prescribed family of choices it is essential
+to select exactly the pointwise image. The homomorphism of
+relation algebras tells us how the named points move. Omitting
+the specified type prevents an extra point from entering the
+selected seed. A full relation algebra at a single rank can express the fixed-height rank-into-rank axioms with additional witnesses; here the generated subalgebra handles transport, while the extra logical condition handles the retained seed. The full-power collapse and the adjacent reflection theorem distinguish enrichment of an existing finite type bank from quantification with genuinely ambient correctness requirements.
+
+This gives a hierarchy above a prescribed compatible source, rather than an unconditional source of new compatible actors. It also differs from promotion by an external next sharp or by an already supplied higher compatible measure: those may yield different rank-model constructions, with hypotheses that are not interchangeable. The arity obstruction concerns one literal Boolean law, not every possible encoding. Nothing here supplies a deterministic numerical rule whose finite iteration alone has the stated infinite reflection strength. Finding such a rule would require a further bridge from actual global omission and full-rank witnesses to an effective finite presentation.
+
+\paragraph{Acknowledgment.}
+Mira directed the research. AI assistants developed the source arguments, and an OpenAI assistant prepared the exposition.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Boney} W. Boney, \emph{Model-theoretic characterizations of large cardinals}, arXiv:1708.07561.
+\bibitem{Bagaria} J. Bagaria, \emph{$C^{(n)}$-cardinals}, arXiv:1908.09664.
+\bibitem{MS} Y. Matsubara and S. Shelah, Nowhere precipitousness of the non-stationary ideal over $\Psmall_\kappa\lambda$, \emph{Journal of Mathematical Logic} 2 (2002), 81--89, arXiv:math/0102045.
+\end{thebibliography}
+\end{document}

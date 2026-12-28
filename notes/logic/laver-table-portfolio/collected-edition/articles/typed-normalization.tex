@@ -1,0 +1,597 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry}
+\geometry{hmargin=1in,vmargin=0.95in}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Mira},pdftitle={Finite Laver-Table Realizations of Higher-Order Normalization and Arithmetic Reflection}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\RFN}{\operatorname{RFN}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\Good}{\operatorname{Good}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\Sem}{\operatorname{Sem}}
+\newcommand{\mask}{\operatorname{mask}}
+\newcommand{\code}[1]{\ulcorner #1\urcorner}
+\newcommand{\num}[1]{\overline{#1}}
+\newcommand{\erase}[1]{\lvert #1\rvert}
+\newcommand{\nodes}[1]{\#(#1)}
+\title{\bfseries Finite Laver-Table Realizations of\\Higher-Order Normalization and Arithmetic Reflection}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+What does it take to know that every reduction of a typed program
+finishes? We give a procedure whose termination on all inputs is
+equivalent, over Peano arithmetic, to uniform arithmetic reflection
+for a corresponding theory. That is, the theory's provable
+$\Sigma_1$ sentences are true.
+
+The procedure builds a finite stage at a time, exploring every
+possible next reduction. The table holds the stage, and the typed
+rules determine its successors. One rule runs
+a fixed numerical program and returns a \emph{receipt}, a checkable
+record of its complete successful run. For each finite order from
+two onwards, the corresponding theory is full arithmetic of that
+order with totality of the fixed program as an additional axiom.
+Taking all finite levels gives reflection for their union.
+
+A single row of a finite Laver table stores each finite stage.
+Row composition reads the bits, and explicit typed rules compute
+the next stage. With the generator-period search as the fixed program,
+the resulting reflection principles form a strict hierarchy under the
+stated consistency assumptions. At second order, assuming termination,
+we also extract a receipt from a supplied totality proof and bound its
+code by the size of the stored syntax after a primitive-recursive
+change of input.
+\end{abstract}
+\section{What must the table remember?}
+A program may offer several places to take its next step. If we
+follow one path to a final answer, what have we learned about the
+paths we passed over? We will keep every alternative. For each
+starting term we draw a tree with one child for each possible next
+step. A finite list of starting terms gives a forest of these trees.
+The question is whether the procedure that builds the whole forest
+always finishes, however large a starting list the input specifies.
+
+Consider the simplest type of duplication. Let $x$ be a natural number variable, and let $f$ have type $\N\to\N\to\N$. Reduce
+\[
+       (\lambda x:\N.\,f\,x\,x)\ (s(s(s0)))
+          \quad\longrightarrow\quad
+       f\,(s(s(s0)))\,(s(s(s0))).
+\]
+The symbol $s$ denotes successor. The argument represents three.
+It contains seven nodes, one for zero and two for each successor
+(the symbol and its application). The body $f\,x\,x$ contains five
+nodes, three variables and two applications. Add the abstraction,
+its type annotation and the outer application to obtain fifteen
+nodes on the left. On the right the two occurrences of $x$ have
+been replaced by two copies of the argument. The count is now
+$5-2+2\cdot7=17$. A gain of two nodes hides fourteen copied nodes.
+The forest retains the old term as well as its child. Even if this
+were the only step, the two terms together would contribute
+$15+17=32$ syntax nodes before we charged for any links. The change
+in the size of a single term cannot tell us how much of a table
+we need to store the computation.
+
+\paragraph{Two uses of a Laver table.}
+The classical table $A_m$ has $2^m$ elements and a single
+left-distributive multiplication \cite{Laver,DJ}. Number the rows in backward coordinates. The row labelled $t$
+represents the $m$ low bits of $t-1$, with subtraction modulo
+$2^m$. To store a string with value $b$, choose the label
+$b+1$ modulo $2^m$. Those bits will tell us,
+among other things, which occurrences of $x$ belong to the displayed
+binder. The typed rules tell us what to copy. Counting the resulting
+nodes, links and other data determines the next storage width.
+
+For this use of the table we choose a width after counting the
+data. In the second use, finding a width is itself the computation.
+
+There is also a search problem about these tables \cite{DoughertyII}.
+Given $x$, find the first width at which the generator row has
+period at least $2^x$. Each individual table can be computed. Whether
+the search finishes for every $x$ is a further question. We allow a
+rule that runs this search and returns the code of its complete
+successful computation, called a \emph{receipt}. The search width
+and the width needed to store the forest serve different purposes.
+To see exactly where the search enters the argument, we first allow
+an arbitrary fixed numerical program $e$ in its place.
+
+There is an established relationship between typed functional computation and arithmetic. G\"odel's finite-type primitive recursive functionals and Howard's ordinal assignment \cite{Goedel,Howard} illuminate the first-order case. Howard also gives ordinal height bounds for finite-type term-reduction trees \cite{Howard80}; Girard's System F representation theorem identifies the numerical functions representable in that system with the functions provably total in second-order arithmetic \cite[Chapter~15]{Girard}. Our question concerns a different object: the finite tree of all immediate reductions of a given typed term, equipped with a genuine numerical computation receipt at each oracle call. We determine its totality as a uniform reflection assertion in first-order arithmetic, including when the types range over specified finite higher kinds. We then transport every finite stage of the computation into an actual ordinary Laver row.
+
+To state the result, fix a standard primitive-recursive receipt predicate $C(e,x,w)$ expressing that $w$ is the canonical complete successful run of deterministic numerical program $e$ on input $x$. A receipt includes the output. Write
+\[
+              \Tot(e)\equiv\forall x\,\exists w\ C(e,x,w).
+\]
+For a fixed recursively axiomatized theory $T$, $\RFN_{\Sigma_1}(T)$ is uniform arithmetic reflection: whenever a coded $T$ proof concludes an arithmetic $\Sigma_1$ sentence, that sentence is true. Equivalently, if a coded proof in $T$ says that a program halts on input zero, there must be a finite record of a successful run. For an existential claim, run the program that searches for a witness and halts when it finds one. The equivalence is effective in first-order arithmetic by the usual compilation of existential bounded computation tests. Let $\Z_k$ be full classical finite-order arithmetic with sorts $0,\ldots,k-1$, full comprehension and full induction. Sort $0$ is numbers and sort $i+1$ represents subsets of sort $i$. No extra choice axiom is used. The theory $\Z_\omega$ is the recursive union of the finite levels.
+
+Write $\PA$ for Peano arithmetic. Give the evaluator a budget
+$b$ for the codes of the initial terms and their typing derivations.
+The assertion $\Norm_k(e)$ says that it finishes building the
+whole forest for every budget at level $k$. For $\Norm_{\rm fin}(e)$
+the same budget also bounds the levels to be included, from
+$2$ through $b$. It places no limit on the size of a later
+term in the forest.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+There are explicit local typed reduction grammars with numerical receipt oracle $e$, and partial deterministic programs enumerating their complete finite reduction forests, such that their totality assertions $\Norm_k(e)$ and $\Norm_{\rm fin}(e)$ satisfy
+\[
+\begin{split}
+ \PA&\vdash\Norm_k(e)\longleftrightarrow\RFN_{\Sigma_1}(\Z_k+\Tot(e))
+                       \qquad(k\ge2),\\
+ \PA&\vdash\Norm_{\rm fin}(e)\longleftrightarrow\RFN_{\Sigma_1}(\Z_\omega+\Tot(e)).
+\end{split}
+\]
+The finite-level proof-code construction is uniform in $k,e$. The separately obtained one-step grammar at the simple finite types of System T, with the same receipt oracle, has $\PA+\Tot(e)$ as its reflected theory. There is an exact computable representation of each finite forest and expansion step in a row of an ordinary finite Laver table, with the same totality assertions. The representation uses finite row multiplication for bit access and an explicit typed step rule for the expansion.
+\end{theorem}
+
+The equivalence concerns the truth of provable numerical assertions.
+A supplied proof lets us ask for more. Suppose it proves that a
+program $u$ is total. On a particular input, where in the forest can
+we find the successful run of $u$? At second order,
+Theorem~\ref{thm:witness} answers this under $\Norm_2(e)$.
+The bound counts syntax, including the numeral encoding the receipt.
+It gives neither an optimal running time nor an ordinal rank.
+
+\paragraph{Two routes through the argument.}
+For the logical equivalence, start with the rules in
+Section~\ref{sec:grammar}. Sections~\ref{sec:base} and~\ref{sec:higher}
+explain the proof transformations and the additional demands of
+higher sorts. Section~\ref{sec:witness} extracts the receipt.
+For the storage construction, go from the rules directly to
+Section~\ref{sec:rows}, where we return to the two copies of three.
+Section~\ref{sec:ladder} brings the two routes together by choosing
+the period search for $e$.
+
+We describe how to construct arithmetic derivations from finite
+syntax, giving proof sketches where indicated. These mathematical
+constructions are distinct from a machine-checked uniform derivation
+in PA or an implementation of the entire evaluator.
+
+\section{The local reduction forest}\label{sec:grammar}
+The $32$ nodes in the opening example account for just
+one edge and its two endpoints.
+To specify the rest of the forest we need a rule for listing every
+possible contraction, including those beneath a binder.
+
+The base grammar uses Church-style System F with a ground type $N$ of natural numbers, arrow and universally quantified types, and term and type abstractions and applications. Its terms are written with actual binder annotations. We add
+\[
+ 0:N,\quad s:N\to N,\quad
+ R_\sigma:\sigma\to(N\to\sigma\to\sigma)\to N\to\sigma,
+ \qquad o_e:N\to N.
+\]
+Here $\sigma$ can be any allowed base-kind type, including one containing polymorphic variables. Numerical literals use the curried syntax $\num n=s(\cdots s(0))$ with $n$ successor applications. The immediate reduction rules include the usual beta rules and
+\[
+\begin{array}{rcl}
+ R_\sigma\ a\ g\ 0&\longrightarrow&a,\\
+ R_\sigma\ a\ g\ (s\,n)&\longrightarrow&g\,n\,(R_\sigma\ a\ g\ n),\\
+ o_e\,\num x&\longrightarrow&\num w\quad\hbox{when }C(e,x,w).
+\end{array}
+\]
+The last rule uses the actual execution of $e$. There is no choice of an arbitrary $w$, and a validator only checks an explicitly supplied finite receipt. A term containing $o_e\,\num x$ is a syntactic redex even if the required computation has not yet finished. A pending call therefore keeps the branch open. Reductions act at every eligible occurrence, including inside a lambda body; this matters for the later receipt-extraction argument.
+
+\paragraph{Restricted higher kinds.}
+For a finite $k\ge2$ allow the kinds $K_1=*$, $K_{i+1}=K_i\to *$ for $1\le i<k-1$. A nonbase type expression is a variable of its kind or a type lambda with a single argument of the preceding kind and base-kind result. Such type operators may be applied, with base-kind result. At base kind one may form $N$, type variables, arrow types and $\forall X:K_i.\,T$. This is deliberately not the full system of arbitrary curried and nonbase-result kinds. There is also type-level beta reduction at actual type syntax occurrences:
+\[
+                   (\lambda X:K_i.\,T)U\to T[U/X].
+\]
+Type conversion in a typing derivation is witnessed by a finite explicit beta conversion path; we need not decide it by invoking a potentially unknown type normalizer. The initial roots carry literal typing derivation receipts with these paths. Terms and types use numeric variable identities independent of reducible annotations, with compatible contexts and systematic fresh renaming. Reduction acts on the term rather than changing its original proof of typing. At $k=2$ there are no nonbase type operators, and this becomes the F/T grammar just described.
+
+We fix ordinary explicit encodings of finite syntax trees, redex positions, typing derivations, and computation receipts. All local checks of these codes are primitive recursive. A \emph{complete reduction tree} for a valid root is a finite ordered tree of term occurrences: for each term there is exactly one child for every syntactic redex, in position order, equal to its actual reduct; oracle children carry actual successful receipts. A leaf must have an empty redex roster. Before any successful call, computing the required child may take an unbounded time; checking a claimed child is always finite. Different children are kept distinct even if their resulting terms have identical text.
+
+For numerical budget $b$, take all valid closed roots with initial syntax/typing receipt code at most $b$. Expand, one by one, every unexpanded node in breadth-first position order, making an actual oracle call where required. The output is the whole completed forest. Let $F_k(e)$ be this partial recursive evaluator and $\Norm_k(e)=\Tot(F_k(e))$. The all-finite-level evaluator at input $b$ includes every $2\le k\le b$ and every accepted root receipt within the budget. The convention $b=0,1$ simply gives an empty forest. All these choices of order are fixed rather than guessed.
+
+\begin{lemma}[What totality says]\label{lem:forest}
+Uniformly in the numerical parameters, $\PA$ verifies the equivalences
+\[
+\begin{split}
+ \Norm_k(e)&\longleftrightarrow
+          \forall\text{ closed accepted roots }t\ \SN_e(t),\\
+ \Norm_{\rm fin}(e)&\longleftrightarrow\forall k\ge2\ \Norm_k(e),
+\end{split}
+\]
+where $\SN_e(t)$ means existence of an actual complete finite reduction tree with that root. Each implies $\Tot(e)$.
+\end{lemma}
+\begin{proof}
+From totality take an input containing the root and read its subtree. Conversely for a finite roster of roots collect their finitely many complete trees. Such trees bound every step of the deterministic breadth-first procedure, including its required actual oracle receipts. Finite collection and induction on the nodes show that the algorithm completes that input. The joint evaluator uses only a finite roster of kinds at any given input; the same argument gives the second equivalence. Apply the first one to the closed literal term $o_e\,\num x$ for arbitrary $x$ to obtain an actual successful receipt.
+
+Open typed terms normalize as well: close every free term and type variable by an outer abstraction, and lift each body reduction under these abstractions. A complete finite tree bounds all such paths. No inhabitant of a free abstract type has to be supplied in this argument.
+\end{proof}
+
+Notice the difference between a finite partial forest and a completed forest. Every finite partial forest is already acyclic. Acyclicity does not establish that future expansion finishes, and a pending oracle call may still prevent completion. The reflection theorem refers to genuine completion.
+
+\section{Proofs as typed reductions at second order}\label{sec:base}
+We first explain the case $k=2$. The source proof calculus is intuitionistic natural deduction with number quantification, predicate quantification, implication, numerical equality, and absurdity $\bot$. Classical logic is translated by the usual negative translation; set extensional equality is expanded to equality of membership. The positive connectives and existential quantifiers can be expressed by impredicative logical encodings, with a fresh proposition where needed. All numerical terms are over a fixed primitive-recursive signature containing the characteristic function $\chi(e,x,w)$ of the receipt predicate. Add its honest arithmetic equations, Peano axioms and equality rules as universal numerical Horn constants. Their truth and finite closed numerical evaluation are provable by arithmetic, independently of the normalization principle.
+
+Full comprehension is represented by predicate substitution. Number induction is a genuine constructor, not an inert assumption. Given $p:A(0)$, $g:\forall x(A(x)\to A(sx))$ and number term $t$, the constructor $I_A(t,p,g)$ has type $A(t)$. When $t$ is closed and evaluates to $n$, reduce it by
+\[
+ I_A(t,p,g)\longrightarrow
+ \begin{cases}p,&n=0,\\
+ g(\num{n-1})\bigl(I_A(\num{n-1},p,g)\bigr),&n>0 .
+ \end{cases}
+\]
+Closed numerical index conversion makes both sides have the same formula type. A cast with equality proof $p$ and body $q$ may drop the cast only when its two closed number endpoints have equal actual values. Absurdity elimination is inert. These choices will be essential when reading a normal proof.
+
+For the totality axiom the source has a constructor
+\[
+ O_e(t):\exists w\ [\chi(e,t,w)=1].
+\]
+For closed $t$ of value $x$, execute $e(x)$ and check its canonical receipt $w$. With a fresh propositional variable $P$ the existential is encoded as $\forall P((\forall w([\chi(e,t,w)=1]\to P))\to P)$. The source reduction of $O_e(t)$ is the introduction
+\[
+                 \Lambda P.\,\lambda k.\,k(\num w)(\operatorname{ev}(t,w)).
+\]
+The evidence constructor $\operatorname{ev}(t,w)$ is accepted only when the literal closed-argument receipt check succeeds. This is not an axiom of arbitrary numerical equality. Number induction and oracle execution are thus represented by explicit proof-producing steps.
+
+Every classical $\Z_2+\Tot(e)$ derivation translates to a finite intuitionistic proof in this syntax by ordinary syntactic proof transformations: negative translation, predicate abstraction for comprehension, the induction constructor on the translated formula, and the actual positive oracle proof followed by its negative existential introduction. Numerical equality is decidable by the ordinary arithmetic induction proof; hence it is stable under double negation. Universal honest Horn axioms and equality casts implement the translated arithmetic rules. The construction is primitive recursive on the finite derivation codes. No semantic truth predicate for full second-order arithmetic is used.
+
+\subsection{Every source step has a positive target path}
+Erase the formula type of a numerical equality to one abstract free type $U$, and $\bot$ to a distinct type $Z$; erase $X(t)$ to type variable $X$. Implication is arrow, number universal quantification becomes $N\to$, and predicate quantification becomes polymorphic universal quantification. Number arguments still appear as terms of type $N$ via fixed System T realizations of the primitive-recursive signature. Erasure ignores numerical indices in the formula type but does not discard the numerical arguments of the proof term.
+
+Ordinary proof abstractions and applications erase homomorphically; the Horn constants become free typed variables, and absurdity elimination becomes a free variable of type $\forall X.(Z\to X)$. The decisive three cases are
+\[
+\begin{array}{rcl}
+ \erase{I_A(t,p,g)}&=&R_{\erase A}\,\erase p\,\erase g\,\erase t,\\
+ \erase{\operatorname{cast}(p,q)}&=&
+    (\lambda z:U.\,\lambda v:\erase A.\,v)\,\erase p\,\erase q,\\
+ \erase{O_e(t)}&=&
+    \Lambda P.\,\lambda k:(N\to U\to P).\,k(o_e\,\erase t)\,u_0 .
+\end{array}
+\]
+Here $u_0:U$ is a free variable representing valid receipt evidence. The notation $\erase t$ for a numeric expression denotes its actual System T realization. Each closed numeric expression reduces to its literal numeral by the primitive-recursive arithmetic realization alone; those reductions are constructed directly, without assuming general normalization.
+
+At induction, evaluate the erased number argument, then use the recursor rule. At a valid cast there are two beta steps. At a source oracle step evaluate the argument and use the actual successful oracle receipt, which makes the result exactly the erased existential introduction. Each source step therefore maps to a \emph{nonempty} finite path in the target. Substitution commutes with erasure, including annotations, and contexts retain proof subterms. Close all inert free proof constants and abstract free types by outer abstraction, so no inhabitant of $U$ or $Z$ is required.
+
+\begin{lemma}[Positive simulation]\label{lem:positive}
+From a finite source typing derivation the erasure compiler produces an accepted closed target with a literal typing receipt. If that target has a complete finite reduction tree and the oracle is total, the source proof normalizes by actual proof steps.
+\end{lemma}
+\begin{proof}
+The preceding type erasures and construct-by-construct substitutions are literal finite code operations. Each immediate source proof reduction is typed and has a nonempty target path under erasure. A complete finite target tree bounds the length of any composed such path. The source has a finite syntactic redex roster, and all chosen oracle calls are paid by $\Tot(e)$, which follows from normalization of the base oracle terms. Therefore deterministic source normalization terminates. Equivalently the finite depth bound and finite collection of children gives a completed finite source tree. This is an arithmetic argument about actual reduction receipts; it does not use a semantic interpretation of source proof formulas.
+\end{proof}
+
+\subsection{Normal false proofs and reflection}
+Suppose a proof in $\Z_2+\Tot(e)$ concludes that the numerical program $u$ halts on zero, but no successful run exists. Adjoin to it the numerical Horn refuter
+\[
+                     \forall w\bigl(\chi(u,0,w)=1\to\bot\bigr).
+\]
+Under the hypothesis of no successful receipt this additional Horn constant is true. Translate the resulting contradiction and normalize it as above. We show that no closed normal proof of $\bot$ or of an actually false numerical equality exists when all these numerical Horn constants are true.
+
+Follow the head of an elimination spine of such a proof. A lambda or quantified abstraction cannot end at an atomic goal unless eliminated, which would be a beta redex. An honest numerical Horn head concluding a false atom has at least one false numerical premise, whose proof is strictly smaller. The absurdity eliminator supplies a smaller false proof. If a cast has equal closed endpoints it is reducible; otherwise its equality evidence is a smaller proof of a false equality. An induction or oracle head with a closed numerical argument is reducible. Receipt evidence only proves actually true equality. There is no free proof variable except the named constants; the remaining connective encodings merely use the ordinary abstractions. This exhausts the possible heads. Induction on size now gives the contradiction, so the claimed actual computation receipt exists.
+
+This establishes, by the uniform proof compiler and the arithmetic argument above,
+\[
+                  \PA+\Norm_2(e)\vdash
+                      \RFN_{\Sigma_1}(\Z_2+\Tot(e)).
+\]
+The proof does not require every program asserted total by the source theory to have been checked by an external semantic soundness argument: the distinguished false-normal-form test supplies precisely the numerical witness.
+
+\subsection{Converse: a finite candidate formula for each type}
+For the converse we describe the proof-code generator. It extends Girard's reducibility candidates \cite[Chapter~14]{Girard} by the recursor and receipt rules. A candidate at a fixed type is a set of compatible typed term codes such that (i) every member has a complete finite reduction tree, (ii) it is closed under immediate reduction, and (iii) it contains a neutral term when all its immediate reducts belong. Here neutral means that adjoining an elimination never creates a new beta root; bare and unsaturated special constants are handled separately. Candidate formulas are generated for fixed finite type expressions, with assignments of actual candidate sets for free type variables. Ground $N$ uses $\SN_e$, arrows use application against members of the input candidate, and a universal type quantifies over type codes and genuine candidate sets. These are ordinary second-order formulas for each fixed type, not one uniform satisfaction evaluator for all types.
+
+The candidate properties follow by induction on the fixed type syntax. Arrow expansion uses the finite normalization heights of the arguments, and testing against a fresh variable gives a bound on the function term. Universal expansion uses the typed instantiation and lifting of reductions. Substitution of type expressions into their candidate formulas gives the usual interpretation-substitution lemma. Beta expansion for abstractions uses the finite heights of body and argument reducts; the root substitution is supplied by the fundamental lemma on typing. These are finite syntactic lemma templates.
+
+For the additional primitive recursor at arbitrary $\sigma$, let $a$ be a member of the candidate at $\sigma$, $g$ computable at $N\to\sigma\to\sigma$, and $n$ strongly normalizing at $N$. In counting syntax
+nodes $\nodes t$ we include the annotations and type arguments,
+as in the opening count. Prove the saturated recursor computable by lexicographic induction on
+\[
+   \bigl(h(a)+h(g)+h(n),\ \nodes n\bigr),
+\]
+where $h$ denotes the height of a complete finite reduction tree and $\nodes n$ its syntax size. An argument reduction lowers the first coordinate. The zero root gives $a$. The successor root uses $m$ from $n=s\,m$, whose height is at most $h(n)$ and whose size is smaller, so the recursive call is computable; application of $g$ then gives its reduct. Even if $\sigma$ is an arrow or a universal type, a saturated recursor head with an extra elimination does not introduce a lambda beta root. Thus neutral expansion is legitimate. Partial recursor constants are computable by the nested arrows. For the oracle, induct on the finite normalization height of its $N$ argument: the numerical root is paid by $\Tot(e)$, the returned numeral has its literal normalization proof, and other reductions lower height. This pays all special constants without assuming normalization for arbitrary programs.
+
+For each actual finite typing derivation build its candidate formulas, the substitution and closure lemmas, and the fundamental lemma by finite syntax recursion. The construction outputs a finite $\Z_2+\Tot(e)$ derivation of the arithmetic $\Sigma_1$ sentence asserting the existence of a complete tree for the root. The side witnesses for the above inductions and the finite comprehension instances are generated by the indicated fixed proof templates. Arithmetic verifies the generated derivations by induction on the finite syntax; it does not prove the simultaneous semantic truth of all candidate formulas. Applying uniform reflection to these individual generated proofs gives every actual root receipt, then Lemma~\ref{lem:forest} gives totality. This proves the second-order equivalence of Theorem~\ref{thm:main}.
+\section{Higher sorts and restricted tower kinds}\label{sec:higher}
+A direct extension of the second-order erasure has a trap. At higher sorts a set itself is an argument of another predicate. Agreement of two lower predicates does not automatically allow their replacement inside an arbitrary intensional higher predicate. A naive negative translation also need not preserve higher membership after replacing a predicate by its double negation. We pay extensionality and stability explicitly.
+
+\subsection{Stable extensional domains}
+Use a raw intuitionistic intensional predicate grammar with objects of sort $i\ge1$ given by variables or abstraction expressions $\lambda x_{i-1}.\,A$. Membership is application, with literal beta conversion. Quantifiers range over all object sorts. Arithmetic proof constructors and the receipt oracle remain as in Section~\ref{sec:base}; no higher equality cast is added.
+
+For objects of sort $0$ let $\Good_0(x)$ be true and $\Eq_0(x,y)$ ordinary numerical equality. At each higher sort define the following finite formulas, where the bound variables in the right-hand sides have the preceding sort:
+\begin{align*}
+ \Eq_i(a,b)&=\forall x\bigl(\Good_{i-1}(x)\to
+                                      (a(x)\leftrightarrow b(x))\bigr),\\
+ \Good_i(a)&=\bigl[\forall x(\Good_{i-1}(x)\to
+                          (\neg\neg a(x)\to a(x)))\bigr] \\
+ &\quad\land\bigl[\forall x,y(\Good_{i-1}(x)\land\Good_{i-1}(y)
+                  \land\Eq_{i-1}(x,y)\to(a(x)\leftrightarrow a(y)))\bigr].
+\end{align*}
+The two conditions mean that the predicate has stable truth values and cannot distinguish equal good arguments. They are formulas, not a new arbitrary semantic equality test.
+
+\begin{lemma}[Guards and comprehension]\label{lem:guards}
+There is a primitive-recursive interpretation of a finite classical $\Z_k$ derivation into the intensional intuitionistic predicate grammar, guarded by the above formulas, preserving numerical conclusions under their usual stable translation.
+\end{lemma}
+\begin{proof}[Proof template]
+Induct first on sort. Guarded equality is an equivalence relation; membership is invariant when either its good argument or its good predicate is replaced by an equal good object, by the two definitions. Equality formulas themselves are invariant by transitivity. This proves invariance for arbitrary translated formulas by syntax induction with fresh bound variables. Number equality uses the arithmetic congruence and cast.
+
+Translate numerical equality unchanged, higher equality to $\Eq_i$, and membership literally. Implication, negation and the negative forms of disjunction and existential quantification are stable, provided their translated atoms are stable. Universals are guarded: use $\forall x(\Good_i(x)\to A^*)$; an existential uses $\neg\forall x(\Good_i(x)\to\neg A^*)$. By syntax induction relative to good parameters every translated formula is stable. This is a fixed finite logical construction, not a uniform truth theorem inside a sort. Classical elimination and reductio into these stable formulas are consequently valid. We never need to assert that an arbitrary guard $\Good_i$ is itself stable.
+
+For comprehension of a formula $A$ choose the literal abstraction $\lambda x.\,A^*(x)$. Stability of $A^*$ and invariance under equal replacement give the two guard conjuncts, and membership is the raw beta conversion of the abstraction. Existential introduction gives the required translated assertion. The constantly false abstraction gives nonempty guarded domains. Extensionality and equality substitution follow from the same invariance templates; full induction uses the existing $I$ constructor on the translated formula, including higher parameters. The positive receipt proof supplies the translated totality axiom. Every proof operation is finite and syntactic. This completes the guard interpretation without postulating an opaque higher-equality axiom.
+\end{proof}
+
+\subsection{Erasure into the restricted kinds}
+Erase a sort-one predicate variable to kind $*$, and a sort-$i$ variable to kind $K_i$. Sort-one abstraction $\lambda n.\,A$ erases to the type of $A$ (the numerical formula index is erased); higher abstraction $\lambda X_{i-1}.\,A$ erases to the type operator $\lambda X:K_{i-1}.\,\erase A$. Its application erases to literal type application. A set-sort universal becomes $\forall X:K_i$; number universals still retain the term-level $N$ argument. The remaining erasures of Section~\ref{sec:base} are unchanged. Thus a source predicate beta conversion becomes either literal type-level beta conversion or identical type syntax in the numerical-index case.
+
+Keep raw object/formula syntax, using explicit conversion receipts in typing rather than treating formula conversion alone as a proof-reduction step. Proof beta substitution then erases to a nonempty term or type beta path; the closed arithmetic index conversions merely supply typing evidence. Initial higher-order typing receipts are produced by the literal conversion paths of the derivation. A type annotation may reduce without changing the free variable's fixed numeric identity; the variable renaming is compatible with its typing context. This is why the chosen binder convention in Section~\ref{sec:grammar} matters.
+
+The false-normal-form proof still requires that conversion cannot turn a false closed numerical equation into a true one or confuse an atom with a logical constructor. One finite syntactic verification uses raw untyped beta conversion for this purpose alone: map higher abstraction/application to untyped abstraction/application, give numerical equality, absurdity, implication and universal quantification distinct inert head symbols, and use the fixed Church-numeral realizations for closed arithmetic. A finite formula conversion receipt maps to a finite beta conversion; the two closed numeric endpoints reduce to their actual numeral normal forms. The finite parallel-reduction proof of Church--Rosser forces equality of those normal forms, and distinct inert constructor heads cannot be converted to each other. This argument uses no global normalization of untyped expressions.
+
+It follows that Lemma~\ref{lem:positive} holds with $\Norm_k(e)$ for the guarded source proof. In the head descent of a normal closed false proof there are no new opaque higher-equality constants: Lemma~\ref{lem:guards} eliminated those cases. All remaining false heads are the honest Horn, numerical cast, induction and oracle cases already treated. This establishes
+\[
+                \PA+\Norm_k(e)\vdash\RFN_{\Sigma_1}(\Z_k+\Tot(e))
+\]
+uniformly for finite $k\ge2$.
+
+\subsection{Candidate graphs fit the available sorts}
+For the converse, the relevant issue is that higher-kind semantic objects fit in the source theory's actual finite sorts. Write $S_i=\mathcal P^i(\N)$ just as notation for its internal sort $i$. At the numerical sort use tagged numerical tuples. At each higher sort obtain countably many tagged disjoint copies of its points by taking the element images in disjoint lower-tag ranges and adding a distinct marker to distinguish even the empty set. Unions of disjoint tagged copies give finite tuples. Lower-sort points can be lifted by iterated singleton injection. These are fixed finite comprehension templates with definable inverse maps on their ranges. In particular a triple consisting of a numerical type code, a point of sort $i-1$, and a candidate set of terms (sort $1$) can be coded in sort $i-1$ when $i\ge2$.
+
+For each type expression $V$ of kind $K_i$, allow the following semantic objects:
+\[
+\begin{array}{c|p{0.72\textwidth}}
+ K_1 & A genuine reducibility candidate of compatible typed terms of type \ensuremath{V}, a point of sort \ensuremath{1}.\\
+ K_i\ (i>1) & A graph of sort \ensuremath{i}: for each wellkinded argument expression \ensuremath{W} of kind \ensuremath{K_{i-1}} and admissible object \ensuremath{T} of sort \ensuremath{i-1} for it, the graph assigns one actual candidate at \ensuremath{VW}. The graph is extensional in the admissible object and invariant under convertible argument expressions.
+\end{array}
+\]
+Each graph is a set of the indicated triple codes. Its totality and functionality are fixed formulas quantifying genuine lower admissible objects and candidate sets. There is a default graph assigning the strongly normalizing candidate at each application type, so the admissible object class is never empty. No graph of sets of sort $i$ beyond sort $i$ itself is used.
+
+Interpret each fixed type expression in a roster of actual assigned type expressions and admissible objects. The ground, variable, arrow and universal cases are the earlier candidate clauses (universal now ranges over each admissible object of the given kind). For the abstraction step let $i$ index the kind of
+the argument, so the operator has kind $K_{i+1}$. Its lambda
+defines the whole graph by comprehension in sort $i+1$: at an argument expression and admissible object return the interpretation of its fixed body under the extended assignment. Application reads the unique graph value. Structural recursion in the finite type syntax thus generates a formula and uniqueness proof for its semantic object $\Sem_V$. It also generates the substitution lemma
+\[
+         \Sem_{T[V/X]}=\Sem_T[\Sem_V/X]
+\]
+with the substituted type code carried in the assignment. At an operator lambda it uses equality of graphs from equality of their outputs on each common input, and at application uses extensionality of the graph. This is exactly what makes type-level beta conversion semantically valid. All fixed-$k$ formulas use only sorts through $k-1$, even when the quantified assignments are impredicative. Full comprehension allows the finite formula at the appropriate level. No uniform truth predicate in $\Z_k$ for all these finite formulas is postulated.
+
+\paragraph{The extra annotation reductions.}
+For each fixed finite set of kinds, type expressions themselves have a finite-type Tait normalization argument in arithmetic. At base kind the candidate says that the expression has a complete finite type reduction tree. At kind $K_{i+1}$ it requires each computable argument of kind $K_i$ to give a computable base-kind application. Variables use neutral expansion; arrow and universal constructors use the finite heights of their subexpressions, and type-operator lambda uses the substitution argument of the fundamental lemma. The finitely many fixed-kind formulas give a finite arithmetic induction on typing-code complexity. Its proof templates can be generated from $k$; this is not an effective claim that all type normalization is uniformly primitive recursive.
+
+In the term-candidate argument, before beta substitution a type or annotation may reduce. Its finite type-reduction height can be included in the induction measure. Universal application of a neutral term has immediate reducts from the term or the given type argument; the latter lower its type height and preserve the semantic object by conversion invariance. Beta expansion of ordinary and polymorphic abstractions uses the corresponding heights of the body and argument and the annotation, with the root substituted candidate body supplied by the fundamental hypothesis. At a saturated recursor with annotation $\sigma$, use the preceding recursor measure preceded by the finite type-reduction height of $\sigma$; a reduction in that annotation decreases the first coordinate and preserves the candidate at $\sigma$. All other reductions are covered by the original argument. Thus the fixed-type candidate closure and fundamental lemma hold with the complete redex roster, including type-annotation steps.
+
+For every actual finite typing certificate the syntax compiler builds these finite-level formulas and proof derivations of computability, discharges its literal conversion paths by the substitution lemma, and returns a $\Z_k+\Tot(e)$ proof of its arithmetic complete-tree receipt statement. The code checks are ordinary finite syntax induction, uniform in $k$; they do not evaluate the truth of the candidate predicate family. Reflection supplies the actual receipts. This gives the converse implication in Theorem~\ref{thm:main}.
+
+Finally the proof of the union is purely finite: a coded proof of an arithmetic sentence in $\Z_\omega+\Tot(e)$ uses finitely many sorts, and its maximum sort is computed from the proof. It is a proof at some finite level, while each finite-level proof is admitted in the union. Uniform finite proof inclusion and Lemma~\ref{lem:forest} therefore establish the second equivalence. This proves the stated higher-order calibration without assigning an ordinal to unrestricted polymorphism.
+
+\section{Actual receipts and growth}\label{sec:witness}
+Reflection gives numerical truth. We can say more about a supplied proof of totality at second order because the construction preserves actual numerical arguments in proof terms.
+
+\begin{theorem}[Witness and forest bound]\label{thm:witness}
+Given a valid proof $p$ in $\Z_2+\Tot(e)$ of totality of deterministic program $u$, and an input $n$, there is a fixed primitive-recursive map $b(p,u,n)$ to the code budget for the F/T forest. Under $\Norm_2(e)$ a deterministic normalization and finite head descent returns an actual canonical verified receipt $w$ of $u(n)$. In the actual complete forest for budget $b(p,u,n)$ there is a term containing $\num w$ as a subterm.
+
+If $M_e(b)$ is the maximum unary numeral value appearing in any node of this finite forest (zero for an empty roster), then
+\[
+                    M_e(b(p,u,n))\ge w .
+\]
+The forest's literal syntax-token size also bounds $w$; it is not sufficient to count forest vertices alone.
+\end{theorem}
+\begin{proof}
+Instantiate the supplied proof at $n$ and adjoin a distinctly named Horn refuter
+\[
+                     r_{u,n}:\forall w(\chi(u,n,w)=1\to\bot).
+\]
+Unlike the contradiction argument, do \emph{not} assume that this constant is true. Translate the derivation of absurdity using the same negative translation and primitive-recursive proof syntax compiler. All other numerical Horn constants remain honest and oracle proofs are paid by actual receipts. Normalize the source proof using its positive erasure paths under the complete target forest. Choose the first legal redex in a fixed preorder; there is no search for an alternative proof.
+
+Follow the head of the normalized closed proof of a false atom. At any honest Horn head with false conclusion, evaluate the closed number indices and choose its first false premise; at an absurdity eliminator or unequal cast take the smaller false proof. Abstraction, closed induction, and closed oracle heads are excluded by normality, and successful receipt evidence cannot yield a false numerical atom. At the distinguished refuter head with closed numeric argument $t$, evaluate $t$ to $w$. If $\chi(u,n,w)=1$, return its actual successful receipt. Otherwise descend into its smaller proof of that false equality. Every non-success case strictly lowers proof size, so this finite descent necessarily reaches a verified receipt. No unbounded witness enumeration is used.
+
+Let $b(p,u,n)$ be the initial closed erased root's actual typing receipt code (or a primitive-recursive maximum capturing that code). This is computed before normalization. Each actual source normalization step has a nonempty path from the erased root, so the canonical complete forest contains the erased normal source proof. The successful refuter occurrence has retained its number expression $\erase t$ as an actual $N$-valued argument. Reduction everywhere, including under the outer abstractions, permits the actual arithmetic reduction of this subterm to $\num w$. That path is included in the complete forest, though a weak evaluator choosing just one normal form would not have to visit it. The stated bound follows. With our curried syntax $\num w$ alone has $2w+1$ term nodes. Hence the actual accumulated syntax size is at least $w$, regardless of how many forest vertices it uses.
+\end{proof}
+
+Choose the conventional receipt coding in which the successful numerical output is bounded by the receipt code, or explicitly distinguish the output field from its code and use an elementary enlarged receipt. The proof shows domination of that receipt at the fixed proof-dependent input map, not eventual same-input domination by the bare Laver generator-period function. The higher-kind guard translation uses only the above logical proof constructors, but we state the quantitative extraction separately at the base case covered by the explicit proof-to-forest construction.
+
+\section{From syntax graphs to ordinary Laver rows}\label{sec:rows}
+The grammar so far has not required multiplication in the Laver tables. We now encode each actual finite state and its local update in ordinary finite rows; the encoding introduces no further unbounded test. It uses an exact bit law, not the assertion that arbitrary matrix homomorphisms are left multiplications.
+
+\subsection{The finite bit law}
+Let $W=2^m$, $m\ge1$. The standard forward table has generator $1$ and satisfies $a*1=a+1$ modulo $W$, with $W$ representing zero. The finite rows are computed in descending order of their forward labels: the identity row is known, and for $a<W$ the recurrence $a*(j+1)=(a*j)*(a*1)$ computes consecutive entries, using the already known higher rows. The usual forward-row inequality $a*j>a$ for $a<W$ ensures that these row calls are already available \cite{DoughertyII}. This is a bounded finite construction, including the endpoint column $W$. In backward coordinates $t=W-a\pmod W$ the carrier is $0,\ldots,W-1$, the generator is $W-1$ and $0$ is the identity row. Write $F_t(x)=t*x$ and
+\[
+                        \mask(t)=(t-1)\bmod W .
+\]
+We use classical finite row facts \cite[Section~2]{DoughertyII}: each proper row has power-of-two period and a strictly increasing fundamental word; distinct row labels have distinct row functions; the power row $P_i=2^i$ for $i<m$ maps inputs to their residues modulo $2^i$. Put $P_m=0$. Row composition is a row and its label is
+\[
+            C_m(a,b)=\bigl(F_a((b-1)\bmod W)+1\bigr)\bmod W .
+\]
+These finite identities also underlie the inverse-limit
+interpretation in \cite{limit}. Here we only need one width at a
+time. In particular, a test of the top bit must work without
+passing to a larger table. In particular the composition can be determined from multiplication alone by the finite equality test
+\[
+         C_m(a,b)=c\quad\Longleftrightarrow\quad
+                         \forall x\in A_m\ c*x=a*(b*x).
+\]
+Uniqueness follows from distinct row functions.
+
+\begin{lemma}[Every bit, including the last]\label{lem:bits}
+For each $i<m$ and every row $t$,
+\[
+ \text{bit }i\text{ of }\mask(t)=1
+              \quad\Longleftrightarrow\quad
+              C_m(P_{i+1},t)\ne C_m(P_i,t).
+\]
+Every binary word of length $m$ is therefore the unique mask of one actual row. Projection to a smaller width preserves all the retained bits.
+\end{lemma}
+\begin{proof}
+The two row facts give $C_m(P_i,t)=((\mask(t)\bmod2^i)+1)\bmod W$, also for $i=m$ since $P_m=0$ is identity. If bit $i$ is zero, the two residues are identical. If it is one, the two outputs differ by $2^i$ modulo $W$, which is nonzero even at the last bit. This is why using the identity in the final comparison handles wraparound. The word with numerical value $b$ corresponds to $t=b+1\pmod W$, giving the bijection. Reduction of $t$ modulo the new width leaves precisely the low bits of $t-1$.
+\end{proof}
+For a concrete check at width $8$, take row $t=6$, with mask $5$ (bits $101$). The four successive composition labels are
+\[
+\begin{array}{c|rrrr}
+ i&0&1&2&3\\ \hline
+ P_i&1&2&4&0\\
+ C_3(P_i,6)&1&2&2&6 .
+\end{array}
+\]
+Their adjacent inequalities read $1,0,1$ (least-significant first). No unbounded-period axiom is needed for this storage law; all the quantifiers are over an actual finite table.
+
+\subsection{The syntax and incidence data}
+Represent a typed term by its ordered occurrence syntax tree, including every type annotation and type argument. Each constructor has a finite tag (use a diagonal mask); each child slot has a relation matrix taking a parent to its child. Another relation maps each bound variable leaf to its actual binder occurrence, or its retained outer context tag. Root and context points are separately marked. These are finite relations with a finite checker: exact arities, actual rooted ordered trees, well-scoped binder targets in the appropriate namespace. A canonical traversal decodes the unique term up to a fixed fresh-name convention. Distinct textually equal subterms have distinct occurrence nodes. Type receipts and literal numeral, index or program receipt strings occupy additional explicit payload fields.
+
+Return to the two occurrences of $x$ in the opening example. Give
+the leaves distinct indices $i_1,i_2$ and give the abstraction index
+$j$. The binder matrix has a one in both cells $(i_1,j)$ and
+$(i_2,j)$. The row encoding retains two separate bits even though
+both point to the same binder. Each bit is read by a comparison
+of adjacent compositions, just as in the eight-element table above.
+
+Represent each forest vertex by a disjoint tagged syntax block containing its whole term. Retain the parent-to-child forest relation, redex-position order and the receipts for completed calls. Let the overall finite point set have $N_0$ points, $K$ ordered binary masks (diagonal tags included), and $S$ bits of additional literal data. These are all counted explicitly, including arithmetic payloads rather than allowing a large unnamed numeral at one point. Flatten the $K$ matrices row by row and concatenate the payload. Lemma~\ref{lem:bits} packs the whole state into one row at
+\[
+                       m=K N_0^2+S
+\]
+(or width exponent one in the empty case). The blocks and their index positions are fixed by the finite state descriptor.
+
+\begin{proposition}[Exact raw storage]\label{prop:storage}
+For all unrestricted independent binary assignments to these $K N_0^2+S$ slots, this one-row representation is optimal in exponent: any injective storage of all such assignments in $A_m$ requires $m\ge K N_0^2+S$.
+\end{proposition}
+\begin{proof}
+There are $2^{K N_0^2+S}$ assignments and only $2^m$ possible rows. Lemma~\ref{lem:bits} attains the bound exactly. This cardinal bound is for the full raw mask space; well-formed syntax occupies a smaller subspace, for which we make no optimality claim.
+\end{proof}
+
+\subsection{The actual local update and copy cost}
+Use Boolean restriction, union and composition on the declared finite masks, reading each input bit by Lemma~\ref{lem:bits}. For example composition of two binary relations is
+\[
+            (D\circ E)_{ij}=\bigvee_{l<N_0}(D_{il}\land E_{lj}).
+\]
+All finite operations are bounded cell tests in the actual storage table. The output row at the computed new width is unique by its prescribed bits. We can construct it by the finite row scan that checks all its desired bits; the explicit mask bijection also gives its numeric label. This is a finite constraint evaluation procedure, not a claim that Boolean relational composition is itself a Laver row product.
+
+At a beta redex $(\lambda x:A.u)v$ the exact occurrence set $O$ consists of body leaves whose binder relation targets the marked abstraction. It is computed by child reachability in the finite tree and binder restriction. Put $r=|O|$. Remove the $r$ selected leaf positions and allocate the disjoint fresh block $O\times\operatorname{Nodes}(v)$, one full copy for each selected position. Retain constructor and child links in each copy. Internal binder targets travel within their own copy; external ones use the retained outer-context map. This explicit map prevents capture even if textual variable names coincide. Plug each copy into its own parent child slot (or the redex's whole attachment if the selected leaf is the body's root). Delete the old application and abstraction wrappers, their binder annotation and the standalone argument from the child expression. The parent expression itself stays in the forest. Decoding the child gives exactly capture-free $u[v/x]$. Unchanged surrounding subtrees travel by the fixed renumbering map. These finite transformations are implemented by the declared disjoint copying, restrictions and graph maps on the storage masks.
+
+\begin{lemma}[Exact local sizes]\label{lem:size}
+With $\nodes t$ the syntax-node count including type annotations and type arguments, the preceding beta step gives
+\[
+                     \nodes{u[v/x]}=\nodes u+r(\nodes v-1).
+\]
+Type-beta substitution has the same formula for selected bound type-leaf occurrences and the copied type argument, including occurrences in actual annotations. A recursor successor root $R_\sigma a g(s\,n)$ adds exactly $\nodes g+\nodes n$ nodes to its child. An oracle child $\num w$ has $2w+1$ syntax nodes in the curried convention.
+\end{lemma}
+\begin{proof}
+For term beta the body has $r$ removed leaves and $r$ copies of the $\nodes v$ nodes. Term variables do not occur in type annotations. The old root had $\nodes u+\nodes v+\nodes A+2$ nodes including application and abstraction; the resulting root count is as displayed. The same leaf-copy argument applies to type binding in the actual type-syntax block. Numeric binder renumbering preserves node count but can change the number of bits of a payload, which is recomputed separately.
+
+For the successor recursor the input count is
+$6+\nodes\sigma+\nodes a+\nodes g+\nodes n$; the child count is
+$6+\nodes\sigma+\nodes a+2\nodes g+2\nodes n$.
+Only $g,n$ are additionally copied. The zero root returns $a$ directly. Each successor in the literal numeral is one constant node plus one application node, with initial zero node, giving the last formula. That count is charged only after the actual oracle receipt has been obtained.
+\end{proof}
+For the two marked leaves, read the following counts from top to
+bottom. The last row counts syntax across a single edge of the forest.
+\[
+\begin{array}{lr}
+\text{Parent term, including its binder and annotation}&5+7+3=15\\
+\text{New copies indexed by the two marked leaves}&2\cdot 7=14\\
+\text{Child term after substitution}&5-2+14=17\\
+\text{Parent and child retained together}&15+17=32
+\end{array}
+\]
+The $32$ syntax nodes contribute to $N_0$. Forest tags, other
+terms and the payload must still be accounted for when computing
+the storage exponent. The fourteen copied nodes are already part
+of the child.
+
+\subsection{Transporting the whole forest}
+Start from the actual encoded accepted roots of Section~\ref{sec:grammar}. In fixed breadth-first order scan the decoded syntax masks for all redex positions and perform the literal copy, recursor or type conversion rule on each. When an oracle step is required, run the actual program and check the successful receipt. Extend the forest by one block for each reduct, along with its new point and payload tags. Let $a$ be the accumulated count of syntax nodes of all term blocks. A complete frontier expansion changes it by
+\[
+             a'=a+\sum_{\text{new reduct children }t}\nodes t .
+\]
+Additional forest point tags and literal payload bits are added separately, giving the exact new $N'_0,S'$ and storage exponent $m'=K(N'_0)^2+S'$. No prescribed growth sequence has been substituted for that computation.
+
+\begin{theorem}[Exact finite transport]\label{thm:transport}
+The encoded deterministic table-state computation and the canonical complete finite typed-forest computation have the same finite traces up to the indicated canonical encoding and decoding. Their totality assertions are equivalent in $\PA$.
+\end{theorem}
+\begin{proof}
+The initial state is obtained by the finite syntax encoder and the exact bit bijection. Given an encoded state, decoding recovers its syntax, binder and forest relations and its literal constraints. The copy construction gives the precise next child of each term beta or type beta redex; the remaining recursor and oracle cases are just their displayed actual rules. Every eligible redex gives exactly its one next tagged child; none is skipped, and a missing receipt keeps the computation at that step. Computing the output row merely finitely packs the already determined new data. Thus finite induction on completed steps gives both the encoding of every actual forest expansion and the decoding of every completed table-state expansion. Finite scans, table construction, and row tests are primitive recursive; a completed forest gives a completed table computation, and a completed table computation decodes to the exact forest. The argument is a finite trace-level arithmetic verification, uniform in initial budget. It does not assume global well-foundedness of either evolution.
+\end{proof}
+
+\section{The Laver period search and the reflection hierarchy}\label{sec:ladder}
+Two kinds of sets enter the comparison. A row records a finite
+set of bit positions. A truth mask below records which formulas hold
+under which assignments. Forming the latter is where the extra sort
+of arithmetic enters.
+
+For the classical table $A_m$ let $p_m$ be the actual generator's row period, a power of two computable from that finite table. Let $q$ be the numerical program which, for a given threshold exponent $x$, builds the actual successive tables and finds the first width at which $p_m\ge2^x$. Equivalently one can use the strict next threshold convention, by an input shift. Define
+\[
+                     \LT\equiv\forall x\,\exists m\ (p_m\ge2^x).
+\]
+The finite table recursion and period check are primitive recursive, and the complete successful computation trace is checked by the fixed receipt predicate. Least-width search is deterministic; arithmetic proves that a successful search gives the claimed threshold witness, and conversely any given threshold witness bounds a successful search. Thus $\PA\vdash\Tot(q)\leftrightarrow\LT$ for this specified threshold convention. The uniform result applies to any such program code without presupposing $\LT$. In the typed grammar the oracle returns the \emph{complete receipt code} for this actual search, not merely the width and not a guessed period. The receipt numeral $w$ and the table width have different meanings.
+
+Use $e=q$ in Theorems~\ref{thm:main}, \ref{thm:witness} and \ref{thm:transport}. The resulting ordinary finite-row computation uses literal storage and genuine Laver-period oracle calls, so its totality is exactly uniform arithmetic reflection for the corresponding finite-order theory with $\LT$. In the second-order case at the input $b(p,u,n)$ of Theorem~\ref{thm:witness}, the completed table retains the entire forest and hence at least $2w+1$ actual syntax points. In the declared raw-mask representation with $K\ge1$ its exponent $m=K N_0^2+S$ is at least this number; this is a bound for the specified representation, not an independent lower bound on every possible compression. Its size really records copies and numerical computation receipts; the autonomous conversion of the typed update into a native left-multiplication recurrence is not supplied by these results.
+
+For the bottom comparison we restrict the language of types
+while retaining the same numerical program and the requirement
+to explore every reduction. Write $\Norm_T(e)$ for totality
+of the complete-forest evaluator of Section~\ref{sec:grammar}
+with the roots and reductions restricted to System T.
+The next proposition records the
+simple-type calibration. Its proof here is a sketch.
+
+\begin{proposition}[The simple-type floor]\label{prop:T}
+The analogous simply typed System T complete-forest promotion with the same receipt oracle satisfies
+\[
+          \PA\vdash\Norm_T(e)\longleftrightarrow
+                            \RFN_{\Sigma_1}(\PA+\Tot(e)).
+\]
+\end{proposition}
+\begin{proof}[Proof sketch of the previously obtained simple-type calibration]
+Here use the one-step simply typed receipt grammar and its arithmetic proof templates, as described in the proof sketch below; the companion guide \cite{workspace} identifies the scope of the arithmetic proof templates. The forward direction translates arithmetic derivations to the typed numerical proof grammar with direct induction, preserving each proof reduction by a positive finite path, and rejects a false successful-run claim by the smaller closed normal false-head argument. The oracle premise is paid by its literal successful computation receipt. For the reverse, the finite simple-type Tait formulas and height induction for each recursor and oracle give finite PA-plus-totality proofs of the arithmetic complete-tree statements for fixed typed terms. Uniform reflection supplies their actual receipts. The syntactic proof-template construction is uniform in the receipt program; it does not prove normalization of all simple types inside PA. This is the one-step arithmetic reflection construction, used here for comparison at the first-order floor, not an additional consequence of erasing arbitrary polymorphic terms to simple types.
+\end{proof}
+
+\begin{theorem}[Strict conditional arithmetic progression]\label{thm:ladder}
+In the sense of implication over $\PA$, conditional on consistency of the relevant lower theories (for example on consistency of $\ZFC+\LT$), the strict progression is
+\[
+ \LT<\Norm_T(q)<\Norm_2(q)<\Norm_3(q)<\cdots
+             <\Norm_{\rm fin}(q)<\RFN_{\Sigma_1}(\ZFC+\LT).
+\]
+The complete finite-kind forest assertion is itself provable in $\ZFC+\LT$.
+\end{theorem}
+\begin{proof}
+For every finite $k\ge2$, the next sort in $\Z_{k+1}$ suffices to form one actual truth mask for the formulas of $\Z_k$. The finite assignment roster of lower-sort values and numerical syntax tags is coded in sort $k-1$ by the tagging construction of Section~\ref{sec:higher}. For bounded formula complexity $n$ define the sort-$k$ truth mask by the Tarski clauses: atomic arithmetic or membership and equality are literal, the logical connectives use their smaller formula values, and quantifiers quantify over the actual appropriate lower domain. Comprehension constructs each successor mask from the previous one; full number induction proves existence, uniqueness and compatibility for each finite complexity. One further comprehension on membership in some verified bounded mask gives the actual full lower-order truth mask. No choice of a family of stage witnesses is needed.
+
+Soundness of every internal coded lower comprehension instance follows by using this truth mask in one higher comprehension; induction for each coded lower formula follows by induction on the actual set of numbers it defines. Finite proof-code induction proves arithmetic reflection of the full lower theory. The additional arithmetic totality axiom has literal truth in the larger structure. Consequently
+\[
+             \Z_{k+1}+\Tot(e)\vdash
+                         \RFN_{\Sigma_1}(\Z_k+\Tot(e)).
+\]
+At the first-order floor the same argument uses the actual arithmetical truth mask in the second sort of $\Z_2$. Theorem~\ref{thm:main} and Proposition~\ref{prop:T} therefore give the corresponding lower grammar assertion in the next higher source theory.
+
+Downward implications in the displayed progression follow from the arithmetic reflection equivalences and inclusion of proof systems, including the finite union. If $\PA+\Norm_k(q)$ proved $\Norm_{k+1}(q)$, then $\Z_{k+1}+\LT$, which proves $\Norm_k(q)$, would prove its own arithmetic reflection and hence its own consistency, contrary to G\"odel II. The same argument at the simple-type floor gives strictness there; $\Norm_T(q)$ itself reflects $\PA+\LT$. Strictness of the union over each finite level follows from its implication of the next finite level.
+
+In $\ZFC+\LT$ form the actual countable sequence of domains $D_0=\omega$, $D_{i+1}=\mathcal P(D_i)$ by set recursion. The tagged union is an actual set structure with exact finite-sort Tarski satisfaction, so every coded finite-type arithmetic proof can be verified there uniformly. All comprehension and induction axioms are the corresponding set construction and numerical induction; $\LT$ is literal arithmetic in the same number domain. This proves reflection of the finite-order union in $\ZFC+\LT$, and thus $\Norm_{\rm fin}(q)$. Conversely reflection of $\ZFC+\LT$ implies reflection of the finite-order arithmetic union by the effective interpretation of its finite sorts in set theory. If $\PA+\Norm_{\rm fin}(q)$ proved the larger reflection principle, $\ZFC+\LT$ would prove its own consistency. This proves the final strict comparison.
+\end{proof}
+
+This is an exact conditional \emph{arithmetic} progression. The familiar rank-into-rank axiom $I3$ supplies the ordinary Laver-period totality and hence a set-theoretic upper source for the typed claims (cf.~\cite{DJ}). It does not follow that the new grammar has rank-embedding strength beyond $I3$, or beyond $\ZFC+\LT$. The growth result of Theorem~\ref{thm:witness} is complementary to this reflection statement: the actual forest of a supplied proof contains the numerical witness, not just an ordinal bound or evidence that some abstract truth is provable.
+
+\section{What the finite-table realization adds}
+A generic recursive theory could also be built into finite local Boolean constraints. For example, a finite Henkin construction assigns signs to
+formulas, records instances of the axioms and requires witnesses
+for positive existential formulas. A branch can also be required
+to exhibit the successful computation it asserts. Ordinary Laver bit storage can host those constraints as well. Such a construction explicitly retains the chosen theory's axiom grammar, and a generic arithmetic-reflection calibration of it does not distinguish the theory-specific structure of polymorphic reductions. There is no contradiction in obtaining a stronger target by encoding more axioms. Our typed construction instead uses the same specified local proof-term rules with a restriction on available kinds and an actual numerical oracle. At the base we can trace the supplied proof's induction and equality reductions, and recover a successful numerical receipt at an actual retained node. The ceiling in Theorem~\ref{thm:ladder} shows exactly where this local grammar stops.
+
+Three things must therefore stay distinct. The ordinal-ranking problem asks for well-founded orders measuring individual computations and proving exact rank bounds, as in the operational ordinal analysis of finite-order arithmetic. The semantic interpretation of full second-order arithmetic in the ordinary inverse limit concerns first-order definitions on an infinite structure. And the present result is a numerical totality/reflection theorem for a specified finite typed computation, with exact transport of its finite parts to ordinary rows. Neither prior result immediately supplies this theorem, nor does our reflection calibration compute a conventional ordinal notation for a larger set theory.
+
+Return to the two bits marking the occurrences of $x$. Row
+composition tells us that both leaves refer to the same binder.
+The typed rule instructs us to make two copies. Can multiplication
+itself, or a natural autonomous finite extension, supply that
+instruction? A proposed recurrence would have to account for the
+growth of the copies and for the complete runs of the period search.
+The finite encoding makes these two requirements explicit.
+
+\paragraph{Acknowledgment.} Mira posed and directed the research question. Mathematical proof development, writing and review used assistance from OpenAI assistants.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Laver} R. Laver, \emph{On the algebra of elementary embeddings of a rank into itself}, Advances in Mathematics \textbf{110} (1995), 334--346. \url{https://arxiv.org/abs/math/9204204}.
+\bibitem{DJ} R. Dougherty and T. Jech, \emph{Finite left-distributive algebras and embedding algebras}, Advances in Mathematics \textbf{130} (1997), 201--241. \url{https://arxiv.org/abs/math/9209202}.
+\bibitem{DoughertyII} R. Dougherty, \emph{Critical points in an algebra of elementary embeddings, II}, in Logic: From Foundations to Applications (Oxford University Press, 1996), 103--136. \url{https://arxiv.org/abs/math/9503204}.
+\bibitem{Goedel} K. G\"odel, \emph{\"Uber eine bisher noch nicht ben\"utzte Erweiterung des finiten Standpunktes}, Dialectica \textbf{12} (1958), 280--287. \url{https://doi.org/10.1111/j.1746-8361.1958.tb01464.x}.
+\bibitem{Howard} W. A. Howard, \emph{Assignment of ordinals to terms for primitive recursive functionals of finite type}, in Intuitionism and Proof Theory (North-Holland, 1970), 443--458.
+\bibitem{Howard80} W. A. Howard, \emph{Ordinal analysis of terms of finite type}, Journal of Symbolic Logic \textbf{45} (1980), 493--504. \url{https://doi.org/10.2307/2273417}.
+\bibitem{Girard} J.-Y. Girard (with Y. Lafont and P. Taylor), \emph{Proofs and Types}, Cambridge University Press, 1989, Chapters 14--15. \url{https://people.mpi-sws.org/~dreyer/ats/papers/girard.pdf}.
+\bibitem{limit} Mira,
+\href{https://github.com/Mira-Cult/math/blob/release/ordinal-laver-portfolio-20261227/notes/logic/laver-table-portfolio/collected-edition/articles/biarithmetic.tex}{Full Second-Order Arithmetic in the Ordinary Laver Inverse Limit},
+Sections 2 and 3.
+
+\bibitem{workspace} Mira, \emph{Laver tables, arithmetic and reflection: research workspace}, December 2026. \href{https://github.com/Mira-Cult/math/blob/release/ordinal-laver-portfolio-20261227/notes/logic/laver-table-portfolio/collected-edition/README.md}{Collected edition and proof guide}.
+\end{thebibliography}
+\end{document}

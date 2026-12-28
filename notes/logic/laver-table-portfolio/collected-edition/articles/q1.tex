@@ -1,0 +1,931 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[pdftitle={A Contraction Obstruction to Uniform Relational Transport by Laver Rows},pdfauthor={Mira},colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\Qone}{\mathsf{Q1}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\const}{\operatorname{const}}
+\title{A Contraction Obstruction to Uniform Relational Transport by Laver Rows}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can the rows of ordinary Laver tables supply the maps required
+by Friedman's rational relation-recruitment principle \(\Qone\)?
+We rule out several natural families of rows and show where the obstruction stops. In this principle one partial function of two variables must supply, through its slices,
+nonidentity self-maps of suitable initial restrictions of every sharply
+unbounded definable binary relation. The difficulty is that a definition
+can refer to the very function that supplies the maps.
+When every slice
+is contractive (no point moves upwards in the given order), each point of a final interval must be both the source
+and the target of nonidentity moves at cofinally many cuts, so the slice
+moves cannot strictly increase any external well-founded rank. In the
+least-significant-bit order on positive integer labels, this rules out
+uniform \(\Qone\) realized by finite compositions and localized
+selections of good ordinary Laver rows. Adjoining their canonical floor
+right adjoints leaves the obstruction in place: successive literal
+values preserve the period of the successor row, whose fibers have
+cofinally many maximal elements. A larger algebra escapes this test:
+plateaus formed using right adjoints of noninjective maps move onto any
+positive literal and meet the recurrent-movement conditions. A second
+obstruction, an injective incoming-move condition that does not itself
+assume contraction, then shows that mixtures of separate stabilizing
+slices and good-row/floor-decoder contractions still fail uniform
+recruitment. Assuming unbounded generator periods, the positive
+recruitment result holds for a stratified language of separately named slices. It leaves open the
+uniform self-referential language of \(\Qone\).
+\end{abstract}
+
+\section{Uniform transport and recurrence}
+
+Suppose a countable dense linear order carries a supply of order-preserving
+self-maps of its intervals. Can these maps be organized into one function
+which transports every definable binary relation to itself on a sufficiently
+rich initial restriction? For relations defined by order alone this
+appears plausible: a strictly increasing map that fixes the finitely many
+parameters preserves the relation. The question changes when the transport
+function can be used in the definitions of subsequent relations, for the
+function may then be asked to transport a relation that records where it
+itself fails to move points.
+
+Self-reference of this kind occurs in a principle introduced by Friedman in
+\cite[p.~4]{Friedman96}. His Theorem~4 announces, in the base \(\mathsf{ACA}\), that
+\(\Qone\) implies consistency of \(\mathsf{ZFC}+I3\) and follows from
+consistency of \(\mathsf{ZFC}+I2\).
+We use none of these consistency bounds; our subject is a restriction on
+the maps that can realize the relation-recruitment principle.
+The central question is whether the finite operations of ordinary
+Laver tables, extended coherently to binary sequences, can provide
+these transports.
+
+Here is why controlling the direction of a move matters. Picture a
+point $a$ far enough along the given order. Suppose that for each such
+point some nonidentity move can land on it, and that the source of the move
+also lies in this final interval. If every move raises a second,
+well-founded rank, choose $a$ of least rank there. Where could its
+incoming move have started? The proof below makes this argument work
+by forcing incoming moves at arbitrarily large cuts. The order on the
+interval and the order used to measure rank play different roles.
+
+When all slices satisfy the contraction conditions below, self-reference forces recurrent movement
+(Theorem~\ref{thm:recurrence}), and hence no external well-founded rank
+can rise along the moves (Corollary~\ref{cor:rank}). Good Laver rows
+raise the numerical label, so they are excluded
+(Corollary~\ref{cor:rows}); their floor right adjoints preserve a
+period invariant and are excluded as well (Theorem~\ref{thm:decoder}).
+A larger algebra containing noninjective plateaus passes the
+recurrence test and, under the generator-period assumption of Section~4, yields positive results in a stratified language
+of separately named slices (Proposition~\ref{prop:positive}). A further necessary condition, on injective incoming moves
+(Theorem~\ref{thm:injective}), excludes mixtures of pointwise stabilizing slices and
+good-row contractions with their floor decoders (Corollary~\ref{cor:mixed}).
+
+\begin{definition}
+Let \((X,<)\) be a countable dense linear order without endpoints.
+A binary relation \(R\) on \(X\) is \emph{sharply unbounded} if
+\[
+ \forall t\in X\;\exists a,b>t\quad R(a,b).
+\]
+A point \(x\in X\) is a \emph{sharp limit} of \(R\) if for every
+\(t<x\) there are \(a,b\in(t,x)\) with \(R(a,b)\).
+Write \(R|_x=R\cap(-\infty,x)^2\) and let
+\[
+ S_R(x)=\{u<x:\exists v<x\;(R(u,v)\lor R(v,u))\}
+\]
+be its endpoint support.
+
+A partial ternary graph \(J(x,a,u)\), functional in \(u\), determines
+a slice \(J_x(a)=u\) when defined.
+The requirement \(\Qone\) is that every sharply unbounded relation
+first-order definable in \((X,<,J)\) have a sharp limit \(x\) at which
+\[
+ \dom J_x=S_R(x),\qquad J_x[S_R(x)]\subseteq S_R(x),\qquad
+ R(a,b)\Longrightarrow R(J_x(a),J_x(b))\quad(a,b<x),
+\]
+and \(J_x\) is not the identity on its domain.
+\end{definition}
+
+Informally, a sharp limit is a point just below which \(R\) still has
+edges, \(S_R(x)\) is everything that \(R\) touches below \(x\), and
+\(\Qone\) demands a nonidentity self-map of exactly that set which
+preserves \(R\). For the implication in this display, the edge
+hypothesis entails that both arguments belong to the support. The
+essential domain condition requires all and only the endpoints of the
+restricted relation. Friedman's principle asks for nothing more: the
+map need not be injective, elementary, order-preserving or contractive.
+His wording does not settle the parameter convention in the
+announcement; the negative results below need only parameter-free
+definability.
+
+We fix some vocabulary. Points of \(X\) are \emph{atoms}. The first
+argument \(x\) of \(J\) is a \emph{cut} and \(J_x\) is its slice. A
+\emph{move} is a pair \(a\mapsto J_x(a)\); it is a nonidentity move
+when \(J_x(a)\ne a\). A relation is \emph{recruited} (or
+\emph{served}) at a sharp limit \(x\) when the displayed conditions
+hold there with \(J_x\) not the identity.
+
+In the \emph{uniform} language a formula can quantify over the
+cut $x$ in the graph of $J$. With separate names for the slices,
+a single first-order formula can use only finitely many of those
+names. This is the distinction used in Section~4.
+
+Good Laver rows are contractions in the order used below
+(Lemma~\ref{lem:good}). This motivates an additional hypothesis, ours
+and not Friedman's: all defined slices act
+within their own domains below the cut and are contractions:
+\[
+ \dom J_x\subseteq(-\infty,x),\quad
+ J_x[\dom J_x]\subseteq\dom J_x,\quad J_x(a)\le a.
+ \tag{C}
+\]
+In particular a nonidentity move is strictly downward in the atom
+order. The following theorem makes no assumption of continuity,
+injectivity, monotonicity, or interval-shaped domains. The idea of
+its proof is that if unboundedly many atoms were eventually never
+moved, then the relation ``\(a\) is never moved from cut \(b\)
+onward'' would be sharply unbounded and definable from \(J\); a slice
+serving it must fix the first endpoints, and contraction then pins the
+second endpoints, leaving only the identity.
+
+\begin{theorem}[Recurrent movement]\label{thm:recurrence}
+Suppose \(J\) satisfies (C) and \(\Qone\), even for parameter-free
+definable relations only. There is \(t\in X\) such that for every
+\(a>t\), each of the following sets of cuts is unbounded:
+\[
+ \begin{split}
+ &\{x:\ J_x(a)\text{ is defined and }J_x(a)\ne a\},\\
+ &\{x:\ \exists b\ne a\quad J_x(b)=a\}.
+ \end{split}
+\]
+\end{theorem}
+
+\begin{proof}
+Define two binary predicates within the structure:
+\[
+ M(a,x)\iff\exists u\ne a\ J(x,a,u),\qquad
+ N(a,x)\iff\exists b\ne a\ J(x,b,a).
+\]
+For either \(P=M\) or \(P=N\), suppose the set of atoms with bounded
+\(P\)-fibers is unbounded. (An empty fiber is bounded.) Then
+\[
+ R(a,b)\iff a<b\ \land\ \forall x\ge b\ \neg P(a,x)
+\]
+is sharply unbounded: above any prescribed lower bound choose an atom
+\(a\) with bounded fiber and then \(b>a\) strictly above that fiber.
+
+Let
+\[
+ V(b)\iff\forall y<b\;\exists a\in(y,b)\ R(a,b).
+\]
+Every sharp limit \(x\) of \(R\) belongs to \(V\): choose an edge
+\(R(a,c)\) inside \((y,x)\) and use \(c<x\) to obtain \(R(a,x)\).
+
+We first show that the sharp limits of any parameter-free definable
+sharply unbounded relation \(R\) are cofinal. Otherwise the strict
+upper-bound set of all its sharp limits is a nonempty definable final
+interval \(U\). The restriction \(R\cap U^2\) is still sharply
+unbounded. The requirement \(\Qone\) supplies a sharp limit of this
+restriction, hence a sharp limit of \(R\) strictly above a point
+of \(U\), a contradiction. Thus \(V\) is cofinal.
+
+It follows that \(R'(a,b)\iff R(a,b)\land V(b)\) is sharply
+unbounded. Let \(x\) be its recruited sharp limit and let
+\(D=S_{R'}(x)\). We claim that every first endpoint \(a\) of an
+\(R'\)-edge below \(x\) is fixed by \(J_x\).
+For \(P=M\), the assertion \(R(a,b)\), where \(b<x\), directly
+excludes a move at \(x\).
+For \(P=N\), suppose instead that \(a'=J_x(a)\ne a\) and write
+\(b'=J_x(b)\). Then \(N(a',x)\). Forward preservation gives
+\(R'(a',b')\), which entails \(\neg N(a',x)\) since \(b'<x\).
+This proves the claim for either predicate.
+
+Now let \(b\) be a second endpoint of an edge below \(x\).
+Then \(V(b)\) holds. If \(b'=J_x(b)<b\), choose \(a\in(b',b)\)
+with \(R(a,b)\), using \(V(b)\). Hence \(R'(a,b)\) and the first
+part of the proof gives \(J_x(a)=a\). Preservation would imply
+\(R'(a,b')\), contrary to \(a>b'\). It follows that \(J_x(b)\ge b\);
+contraction forces equality.
+
+Every member of \(D\) is a first or second endpoint, and by sharpness
+of the domain there are no other arguments of this slice. We have
+proved that \(J_x\) is the identity, a contradiction.
+The atoms with bounded fibers must therefore form a bounded set
+for each predicate. A common final interval gives the assertion.
+\end{proof}
+
+\begin{corollary}[Well-founded rank obstruction]\label{cor:rank}
+Under the hypotheses of Theorem~\ref{thm:recurrence}, there is no
+function \(r\) into a well-ordered set such that every nonidentity
+move \(a\mapsto u\) strictly increases \(r\).
+\end{corollary}
+\begin{proof}
+Take a point \(u\) with minimal \(r(u)\) on the final interval
+of Theorem~\ref{thm:recurrence}. A nonidentity incoming move
+\(a\mapsto u\) exists; contraction gives \(a>u\), so \(a\) is in
+the same final interval. The inequality \(r(a)<r(u)\) contradicts
+minimality.
+\end{proof}
+
+Contraction enters this argument at two points only: in ruling out
+upward movement of second endpoints, and in passing to the preimage of
+an atom of minimum rank. The result is accordingly a theorem about
+contractive realizations, and unrestricted \(\Qone\) lies outside its
+reach. The rank in the corollary need not be
+definable in the atom language.
+
+\section{Good ordinary rows}
+
+Follow one atom through a sequence of larger cuts. Moving it
+once answers a question about a single slice. Recurrence asks for
+later cuts where the same atom moves out, and for later cuts where
+a different atom moves in. We now test whether the rows can supply
+both kinds of move.
+
+We use ordinary Laver tables in backward notation
+\cite[\S3.4]{Biane19}. The \(m\)-th table has labels
+\(0,\ldots,2^m-1\); these are obtained from the usual forward labels
+\(1,\ldots,2^m\) by sending \(p\) to \(2^m-p\).
+The forward operation is the left-distributive multiplication
+with \(p*1\) the cyclic successor of \(p\).
+In backward notation the row indexed by zero is the identity.
+For a positive backward label \(p\), its row \(F_p(q)=p*q\)
+is periodic, with a power-of-two period \(\pi(p)\); the distinct
+values of its fundamental period, starting at \(q=0\), are
+numerically increasing and end at \(p-1\).
+The backward multiplication of finite nonnegative labels stabilizes
+as soon as the table is large enough to include both labels.
+
+The congruences modulo powers of two allow coherent inverse-limit
+multiplication on the $2$-adic integers \(K=\Z_2\). Write \(F_a\) for the left row
+indexed by a coherent label \(a\), and let \(\pi_m(a)\) be its
+period at width \(m\) (period \(2^m\) for the zero row at that
+width). Call \(F_a\) \emph{good} if these periods are unbounded.
+In particular the identity is good. Our negative theorem assumes
+goodness of the individual rows used; it does not assume any
+large-cardinal axiom.
+
+Order \(K\) by comparing the first differing bit from the
+\emph{least} significant end, with \(0\) before \(1\), and denote
+this order by \(\preceq\), with strict part \(\prec\).
+The all-zero sequence is the minimum and the all-one sequence
+\(-1\) the maximum. Prefix cylinders are clopen intervals in this
+compact linear order. Let \(X=\N_{>0}\subset K\), consisting
+of positive literals (binary sequences with finite nonempty
+support). It is countable and densely ordered without endpoints:
+if \(a\prec b\) first differ at position \(i\), turn on a bit of
+\(a\) at a position greater than \(i\) and both occupied spans to
+get an intermediate literal. Late pure powers lie below any given
+positive literal, and long prefixes of all ones lie above it.
+Thus \((X,\prec)\cong(\Q,<)\). Unless otherwise specified, order
+comparisons on atoms will mean \(\preceq\), not numerical order.
+
+There are two ways of numbering the bits. A physical position
+is a place in the output word. A logical position counts the
+input bits read by the row. For a period of four, residues
+$0,1,2,3$ already use the two lowest input bits. A doubling
+can distinguish $q$ from $q+4$ for $0\le q<4$. A test on
+the old residue alone gives the same answer for both inputs,
+even if it changes the highest output bit.
+
+Passing from one width to the next, with a new selected high bit, a
+proper nonzero row has two possible extensions, given by the
+ordinary threshold formulas \cite[\S5.2 and Proposition~5.7]{Biane19}.
+Suppose the previous period is \(2^e\). If the period doubles, the
+output acquires a bit at the new physical position that is exactly the
+input bit at logical position \(e\); we call it a \emph{doubling bit}.
+If instead the period is unchanged,
+the new high output bit, when nonconstant zero, is the test that
+the residue modulo \(2^e\) belongs to a terminal part of its
+fundamental word, beginning no earlier than \(2^{e-1}\); we call it an
+\emph{extra bit}. An extra bit does not carry a new input bit. In
+these terms a good row is one that keeps reading new input bits at
+every stage.
+
+Here contraction refers to the inequality in (C), now in
+the order $\preceq$ on $K$. It asserts that the image of $a$
+is at most $a$. The condition on the domain of a particular
+slice is a separate requirement.
+
+\begin{lemma}[Literal values and contraction]\label{lem:good}
+A good ordinary row is a continuous strictly increasing injection
+on \((K,\preceq)\). It is contractive there. It carries
+nonnegative literals to nonnegative literals and nonliterals to
+nonliterals. For nonnegative literals \(n\),
+\[
+ F_a(n)\ge_{\N} n.
+ \tag{1}\label{eq:numeric}
+\]
+If \(a\ne0\) and \(v\) is its first nonzero bit, its fixed points
+are exactly the literals \(0,1,\ldots,2^v-1\).
+\end{lemma}
+\begin{proof}
+Continuity follows from compatibility with each finite projection.
+The zero row is the identity, so consider a nonzero good row.
+Its first nonzero row prefix is \(2^v\), of period \(2^v\)
+with literal values \(0,1,\ldots,2^v-1\)
+\cite[\S6.1]{Biane19}. Thus the bits at positions below \(v\)
+are carried to their original positions, but physical bit \(v\)
+is zero. There must be a later nonzero bit of \(a\); at its
+first occurrence, say position \(s>v\), the prefix \(2^v+2^s\)
+has period \(2^{v+1}\) by \cite[Proposition~6.1]{Biane19}.
+In particular there is no extra bit before this first new doubling.
+
+The doubling positions give a strictly increasing function
+\(i\mapsto j_i\) defined on all logical bit positions, by goodness.
+The output bit at \(j_i\) equals input bit \(i\); every other
+output bit is either zero or a test of input bits already introduced.
+We have \(j_i=i\) for \(i<v\) and \(j_i>i\) for \(i\ge v\).
+Two inputs with first difference at logical position \(i\) therefore
+have equal output bits before \(j_i\), and first differ in the
+same direction at \(j_i\). This proves strict increase and injectivity.
+
+After the period exceeds twice a fixed literal, all subsequent
+high bits of its output vanish: new input bits are zero and an extra
+bit can be set only in the upper part of the current period.
+Thus literal outputs stabilize as finite integers. An input
+with infinitely many set bits has infinitely many set output bits,
+one at each corresponding distinct doubling position.
+On any literal, summing the weights of the carried bits at
+\(j_i\ge i\), and then the nonnegative extra bits, proves
+\eqref{eq:numeric}.
+
+For contraction, if the input has no set bit at or above \(v\),
+all later extra bits vanish and the input is fixed. Otherwise let
+\(i\ge v\) be its first set bit at or above \(v\).
+No extra bit born after the first new doubling but before
+the doubling for bit \(i\) can be set: the most significant
+input bit in the relevant current period is zero. Any bit born
+after the doubling for \(i\) lies beyond position \(i\).
+Consequently the output agrees with the input below \(i\), and has
+zero at \(i\), where the input has one. This proves strict
+contraction in this case and the asserted fixed-point set.
+\end{proof}
+
+The lemma exhibits a tension between two orders on the same set. A
+row carries each input bit to a position at least as significant,
+which raises the numerical value, while at the first affected position
+a one is replaced by a zero, which lowers the value in the order
+\(\prec\). Thus every nonidentity row move on \(X\) strictly
+increases the external natural-number label, while contracting
+in the atom order. Finite compositions retain this property.
+The same is true of maps obtained by restricting rows to arbitrary
+subsets, using identity elsewhere, or choosing pointwise among a
+finite number of such maps. Neither the restrictions nor the
+selections have to be continuous.
+
+\begin{corollary}[Finite localized row obstruction]\label{cor:rows}
+On \((X,\prec)\), no uniform \(J\) satisfying \(\Qone\) and (C)
+has slices given by restrictions of finite compositions and pointwise
+selections of good ordinary rows and identity.
+\end{corollary}
+\begin{proof}
+Every nonidentity move increases the natural-number label
+by Lemma~\ref{lem:good}. Apply Corollary~\ref{cor:rank}.
+\end{proof}
+
+The domain restrictions in this result can be arbitrary, not just
+initial intervals: the obstruction comes from the actual transported
+values, whatever the expressibility of the domain.
+
+\section{Why floor decoders still miss incoming moves}
+A move of a good row raises its ordinary numerical label. A
+partial inverse could lower that label again. We therefore need
+to know what survives a move followed by a move in the other
+direction. The answer will involve the period of the successor
+row, measured at the literal endpoints of the calculation.
+
+A natural attempt to escape the rank obstruction is to allow
+inverse-like operations, which good rows possess on the compact
+order. Given \(A=F_a\) good, set
+\[
+ D_A(y)=\max\{x\in K:A(x)\preceq y\}.
+ \tag{2}\label{eq:floor}
+\]
+The set on the right is a nonempty closed initial interval, since
+\(A\) is continuous, increasing, and sends zero to zero. It therefore
+has a maximum. This right adjoint, which we also call the \emph{floor
+decoder} of the encoder \(A\), satisfies
+\(A(x)\preceq y\) if and only if \(x\preceq D_A(y)\), and in
+particular \(D_A A=\id\).
+A decoder need not increase the numerical value of a literal, so the
+natural-number rank argument is no longer available. We replace the
+rank by an invariant that encoders and decoders both preserve.
+
+Instead define the \emph{successor-period exponent} of a
+nonnegative literal \(w\) by
+\[
+ s(w)=\log_2\pi(w+1).
+\]
+Here \(\pi\) is the period of the ordinary row on backward
+nonnegative integer labels. This period is finite and stable once
+the table contains \(w+1\).
+
+\begin{lemma}[Successor-period preservation]\label{lem:period}
+For any good ordinary row \(A\) and any nonnegative literal \(w\),
+\(s(A(w))=s(w)\). If \(D_A(y)=u\) is a nonnegative literal,
+then \(y=A(u)\) is a nonnegative literal and \(s(y)=s(u)\).
+\end{lemma}
+\begin{proof}
+In backward notation the ordinary row composition operation satisfies
+\[
+ p\circ q = F_p(q-1)+1,\qquad
+ F_{p\circ q}=F_p\circ F_q
+\]
+for positive labels \(p,q\)
+\cite[\S3.4, (3.6)]{Biane19}.
+Apply this at increasing finite widths with \(q=w+1\). By
+Lemma~\ref{lem:good}, \(A(w)\) is a literal. At sufficiently
+large widths \(A(w)+1\) is a proper label and the formula gives
+on the inverse limit
+\[
+ F_{A(w)+1}=A\circ F_{w+1}.
+ \tag{3}\label{eq:succ}
+\]
+If \(A\) is identity this equality is immediate. Because \(A\)
+is injective on the \(\pi(w+1)\) distinct values of the
+fundamental period, composing with it retains exactly that period.
+Hence \(\pi(A(w)+1)=\pi(w+1)\).
+
+For the decoder, suppose \(D_A(y)=u\in\N\).
+Certainly \(A(u)\preceq y\). If the inequality is strict,
+there are sequences strictly above \(u\) converging to \(u\)
+(turn on arbitrarily late bits of the literal).
+Continuity of \(A\) then gives some \(x\succ u\) with
+\(A(x)\preceq y\), contradicting the maximum in
+\eqref{eq:floor}. So \(y=A(u)\), and the first assertion applies.
+\end{proof}
+
+The assertion about a decoder concerns a literal output only;
+many decoder outputs on \(K\) are not literals.
+Good encoders and their floor decoders nevertheless share one
+property: neither takes a nonliteral input to a literal
+output. For encoders this is Lemma~\ref{lem:good}, and for
+decoders it is Lemma~\ref{lem:period}.
+
+\paragraph{The finite-word argument.}
+Consider expressions in good rows, their floor decoders and identity,
+formed by finite composition and pointwise selections, in particular
+pointwise min and max in the compact order. At a particular input,
+evaluation follows a finite word of these primitive maps: a selection
+chooses one branch, and composition concatenates the words used at
+the successive values. If the input and output are nonnegative
+literals, every intermediate value must be a literal, by the
+nonliteral-preservation property just noted. Lemma~\ref{lem:period}
+therefore proves that the expression preserves \(s\) on every
+literal-to-literal value. The intermediate
+maps, and even the intermediate values, need not be contractive.
+
+To turn this invariant into an obstruction we need a supply of large
+atoms with no strictly larger element in their period fiber. These can
+be specified entirely in terms of their binary expansions.
+
+\begin{lemma}[Maximal points of period fibers]\label{lem:fiber}
+For each \(k\ge1\), let \(u_k=2^k-1\). Then
+\[
+ s(u_k)=k,\qquad w\succ u_k\ (w\in X)\Longrightarrow s(w)>k.
+ \tag{4}\label{eq:fiber}
+\]
+The points \(u_k\) are cofinal in \(X\).
+\end{lemma}
+\begin{proof}
+The first equality follows since \(u_k+1=2^k\) has period
+\(2^k\) in backward notation. A larger literal \(w\) has the
+same first \(k\) one bits and at least one further one bit.
+Let \(r\ge k\) be the first such position. Its raw prefix through
+position \(r\) is \(2^k-1+2^r\).
+The positive row label \(p=2^k+2^r\) has this predecessor mask;
+it is a maximal element of period \(2^{k+1}\).
+Indeed this also follows directly from the two-power row formula
+\cite[Proposition~6.1]{Biane19} when \(r>k\), and from the
+power-of-two row formula when \(r=k\).
+The row of \(w+1\) projects to this period at sufficiently
+small width containing \(p\), or to the zero row of that width
+when \(p=2^{r+1}\).
+To make the boundary explicit, in the case \(r=k\) the
+projection of \(w+1\) modulo \(2^{k+1}\) is zero,
+the identity row of period \(2^{k+1}\); in the case \(r>k\)
+the projection modulo \(2^{r+1}\) is \(p<2^{r+1}\).
+In each case the projected period is \(2^{k+1}\), and periods
+cannot decrease on lifting to the actual literal label.
+Thus \(s(w)\ge k+1\).
+Cofinality is immediate from the finite support of every positive
+literal.
+\end{proof}
+
+\begin{theorem}[Good-row and floor-decoder obstruction]\label{thm:decoder}
+Let \(J\) on \((X,\prec)\) satisfy (C). Suppose every slice is a
+literal-valued restriction of a map obtained by finite composition,
+pointwise min/max and pointwise selections from good ordinary
+rows, their floor right adjoints, and identity.
+Then \(J\) fails \(\Qone\), already for parameter-free definable
+relations.
+\end{theorem}
+\begin{proof}
+Every allowed slice preserves \(s\) on its domain, by
+Lemma~\ref{lem:period} and the finite-word argument.
+A nonidentity contraction into \(u_k\) would have a preimage
+\(w\succ u_k\); this contradicts \eqref{eq:fiber}.
+But the cofinal sequence of points \(u_k\) must meet the final
+interval of Theorem~\ref{thm:recurrence}, where every atom must
+be the target of nonidentity moves.
+\end{proof}
+
+The period invariant excludes actual decoder values as well as
+encoder values. Its reach ends there: adjoints of bounded or
+noninjective rows, arbitrary constants, and operations that generate
+new values rather than selecting a finite word of the specified
+kind all lie outside it. Some of these additional operations are
+realized by very small expressions, as we now show.
+
+\section{A larger algebra and positive controls}
+
+\subsection{A plateau with a prescribed incoming target}
+
+To test whether the obstruction of Theorem~\ref{thm:decoder} survives
+the admission of noninjective maps, we enlarge the algebra.
+Allow finite pointwise min and max of maps on \(K\), composition,
+and right adjoints of monotone bottom-preserving maps whenever
+they exist with the required continuity. Only the adjoints of
+two explicit maps will be used; we posit no closure theorem for
+arbitrary higher operations.
+Constants are available in this larger algebra. In backward
+notation \(F_1\) is the constant-zero row, whose right adjoint
+is constant \(-1\); postcomposing with \(F_{p+1}\) gives constant
+\(p\) for any nonnegative literal \(p\), by the terminal row value.
+
+Fix positive literals \(u\prec q\).
+The literal \(u\) has an immediate predecessor \(c_u\) in
+\(K\): retain the prefix before its highest set bit,
+turn that bit off and turn all later bits on.
+This also explains why the threshold sets below \(u\) and at or
+above \(u\) are clopen. Define
+\[
+ \begin{aligned}
+ C&=\min(\id,\const u), & B&=\min(D_C,\const q),\\
+ H&=\min(\id,D_B), & P_{u,q}&=\min(\id,\max(\const u,H)).
+ \end{aligned}
+\]
+These maps use the compact-order min and max. All required
+adjoints exist: \(D_C(y)=y\) for \(y\prec u\) and is top
+otherwise. Thus \(B\) is identity below \(u\) and constant
+\(q\) at or above \(u\). Its right adjoint is identity below
+\(u\), constant \(c_u\) on \([u,q)\), and top at or above \(q\).
+Both are continuous, since the literal thresholds determine
+clopen partitions. Substitution in the expression gives
+\[
+ P_{u,q}(y)=
+ \begin{cases}
+ y,& y\prec u\ \text{or}\ q\preceq y,\\
+ u,& u\preceq y\prec q .
+ \end{cases}
+ \tag{5}\label{eq:plateau}
+\]
+Thus \(P_{u,q}\) is the identity outside \([u,q)\) and flattens that
+interval onto its left endpoint; we call it a \emph{plateau}.
+It is a continuous monotone contraction, idempotent and
+literal-valued on literals, and it is not injective on the indicated
+interval. Given any positive literal \(u\) and any \(w\succ u\),
+choose \(q\succ w\) to obtain an actual move \(w\mapsto u\).
+In particular a plateau can move onto every \(u_k\) of
+Lemma~\ref{lem:fiber}. The intermediate map may have the
+nonliteral value \(c_u\), unlike a word in good rows and their
+floor decoders.
+
+\subsection{Relations in a stratified language}
+
+We now show that the enlarged algebra recruits relations in a
+\emph{stratified} language: each slice receives its own name, and
+formulas may use these names but cannot quantify over which slice is
+meant. The two cases treated before
+Proposition~\ref{prop:positive} are the core of its proof.
+
+For the positive statements requiring increasing nonconstant
+maps, assume \(\LT\), the assertion that the periods of the generator row are unbounded across the ordinary finite tables. By the standard unbounded-period result for fixed
+positive forward labels \cite[\S7.2]{Biane19}, each backward
+coherent row \(A_v=F_{-2^v}\), \(v\ge1\), is good.
+Lemma~\ref{lem:good} shows that it fixes exactly the
+literals less than \(2^v\) numerically. Given a positive literal
+\(p\), choose \(v\) so that \(A_v(p)=p\), and put
+\[
+ T_p=\max(A_v,\min(\id,\const p)).
+ \tag{6}\label{eq:upper}
+\]
+It is identity on the entire atom interval at or below \(p\),
+and equals \(A_v\) above \(p\). Indeed strict increase,
+contraction, and \(A_v(p)=p\) give these two cases.
+It is a strictly increasing contraction and moves all but
+finitely many points above \(p\).
+
+First consider a sharply unbounded binary relation defined using
+order and finitely many atom parameters only. Choose a cut above
+the parameters, and choose \(v\) so large that \(A_v\) fixes all
+the parameters. Quantifier elimination for dense orders (or
+the extension of every finite order-preserving correspondence to
+an automorphism) shows that this strictly increasing map preserves
+the relation. Every cut above the parameters is sharp, since a
+sharply unbounded relation contains a high-tail order or equality
+cell. Contraction keeps images below the cut, so restriction to
+the exact endpoint support gives a genuine nonidentity
+self-map of that support. It is nonidentity since the support
+contains an interval and the fixed set of \(A_v\) is finite.
+Countably many such pure-order requests, including parameters,
+can therefore be served at distinct cuts by actual rows.
+
+More generally consider a finite stage of an expansion of
+\((X,\prec)\) by separately named slice graphs; each earlier
+graph has both coordinates below its own cut. The language may
+name these graphs but cannot quantify over an atom selecting one
+of them. Choose \(p\) above all earlier cuts and all parameters of
+the new relation. Every order automorphism of \((p,\infty)\),
+extended by identity on the lower part, preserves the named
+expansion. Accordingly the high-high pairs of the requested
+relation form a union of the three cells \(a\prec b\),
+\(a=b\), and \(a\succ b\). At least one cell occurs for a sharply
+unbounded relation, so every cut \(x\succ p\) is sharp and its
+support contains all of \((p,x)\).
+
+If the high diagonal cell belongs to the relation, choose
+\(p\prec u\prec q\prec x\) and restrict \(P_{u,q}\) to exact
+support. A high-high pair either preserves its order type or
+is collapsed to equality, and the high diagonal is allowed.
+A pair meeting the lower part preserves its type, since the
+low entry stays fixed and the high entry remains high.
+If the high diagonal cell is absent, use \(T_p\) instead.
+It fixes all the lower part, keeps the upper part above \(p\),
+and preserves order and equality types. Both maps preserve the
+relation, and contraction keeps both images below \(x\);
+the image therefore belongs to the exact support.
+There is a moved atom in \((p,x)\) in either case.
+
+\begin{proposition}[Stratified recruitment and recurrent movement]\label{prop:positive}
+Assuming \(\LT\), there is a countable union of named slices
+from the enlarged algebra serving every sharply unbounded
+first-order binary relation in the expansion by the separate
+slice names (with finite parameters). It can be arranged so that
+the union graph, when exposed as a single ternary relation,
+has the following additional properties:
+\begin{enumerate}
+\item every atom has cofinally many nonidentity incoming and
+outgoing moves;
+\item every nonempty open interval contains an edge of each of
+the two movement relations \(M,N\) of Theorem~\ref{thm:recurrence}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Enumerate the formula and parameter instances in the increasing
+countable named language, serving each when its finite set of
+names has appeared. Whether it is sharply unbounded is evaluated
+in its reduct; future graph names do not change that reduct.
+At each finite stage a fresh cut above all earlier cuts and
+parameters is available. The construction just given serves
+every sharply unbounded request. This countable construction
+does not require an effective formula-truth decision.
+
+Interleave three kinds of requests, using fresh cuts throughout.
+For each atom \(a\) and each prescribed cofinal cut bound, choose
+a cut above the bound and above \(q\), and use a plateau
+\(P_{u,q}\) with \(u\prec a\prec q\) on its full initial support,
+giving an outgoing move from \(a\).
+For incoming movement use \(P_{a,q}\), with
+\(a\prec w\prec q\) and cut above \(q\) and the prescribed bound.
+For every open interval \((l,r)\), choose
+\(l\prec u\prec w\prec q\prec x\prec r\)
+and a plateau at cut \(x\). The moves \(w\mapsto u\) give an
+edge of \(M\) and one of \(N\) inside \((l,r)\).
+These filler slices are nonidentity responses to the weak order
+relation, whose support at the cut is the full initial interval.
+Every slice is a contraction, has its exact support, and can
+itself be added as one further separate graph name.
+\end{proof}
+
+This proposition meets the recurrent-movement conditions of the
+obstruction theorem on every atom, as well as the stronger
+density tests for movement relations. Its scope is the stratified
+language: requests that refer to the uniform ternary graph by
+quantifying over the slice index remain unserved. This distinction is
+substantial, since the relation in
+the proof of Theorem~\ref{thm:recurrence} used precisely such
+quantification.
+
+\subsection{A local repair does not solve uniform recruitment}
+
+This subsection is an illustration and may be omitted on a first
+reading. We exhibit one explicit uniform request that the
+construction of Proposition~\ref{prop:positive} leaves unserved,
+together with a placement change that serves it. The example shows
+the difference between eliminating a particular obstruction and
+solving the full principle.
+
+In Proposition~\ref{prop:positive}, choose the filler slices on
+proper final intervals \((d,x)\) below the cut, with \(d\) below
+the plateau band; these serve the relation \(d\prec a\preceq b\)
+with parameter \(d\), on its exact support. The same recurrence
+and density tasks are satisfied. Keep the chronological rule
+for named requirements: their movement bands lie above all
+previous cuts and strictly below their own cuts. At successive named stages require the lower bound to exceed a
+prescribed cofinal sequence of bounds, and to be strictly above
+the previous maximum cut. This leaves cofinally many open gaps
+between the chronologically ordered bands.
+Cuts for this construction can be chosen in a fixed dense subset
+of the countable order whose complement is dense, reserving
+fresh cuts for the repair below.
+
+Expose the union as \(J\), and let \(I(x)\) say that the slice
+is injective on the entire strict lower interval, which is its
+exact domain. In this construction such slices arise only from
+named \(T_p\) requests: the fillers have proper domains and
+a full-initial named plateau is not injective. Write
+\[
+ \begin{split}
+ M_I(a,x)&\iff I(x)\land M(a,x),\\
+ R(a,b)&\iff a\prec b\land\forall x\succeq b\ \neg M_I(a,x),\\
+ V(b)&\iff\forall y\prec b\;\exists a\in(y,b)\ R(a,b).
+ \end{split}
+\]
+Every interior point of an open gap between named movement
+bands, and of a named plateau band, lies in \(V\), since the
+restricted movement predicate has empty fibers on those
+intervals. In particular \(V\) is cofinal. Define the irreflexive
+directed relation \(S\) as follows: for each pair of distinct points
+\(a\prec b\), place no edge if both are outside \(V\). Otherwise
+place exactly one edge, \(a\to b\) when \(R(a,b)\land V(b)\),
+and \(b\to a\) in the remaining cases. This relation is definable
+without parameters in the uniform graph, and is sharply unbounded.
+
+At any sharp limit \(x\) of \(S\), there are \(V\)-points
+arbitrarily close below \(x\); each \(S\)-edge has a
+\(V\)-endpoint. By the definition of \(V\), such an \(x\)
+is a sharp limit of \(R\). Moreover every \(u\prec x\) can
+be paired with a \(V\)-point strictly between \(u\) and \(x\);
+hence the support of \(S|_x\) is the entire strict lower interval.
+A recruited slice would have to be full-initial.
+If it is a named \(T_p\), it moves every point of some terminal
+interval below its own cut \(x\), so \(R\) has no edge inside
+that interval, a contradiction. If it is a named plateau, take
+two distinct interior points of its band. Both lie in \(V\)
+and have an edge between them; the collapse creates a loop,
+contrary to irreflexivity. Thus this particular positive
+construction does not serve \(S\).
+
+Suppose a full-initial named \(T_p\) was chosen at \(x_0\)
+(for instance to serve the strict-order request).
+Take a small open subinterval of its movement band below \(x_0\)
+avoiding the finitely many fixed literals.
+Every point there has exactly the same \(M_I\)-fiber,
+namely \(\{x_0\}\), by disjoint chronology of named bands;
+by the definition of \(V\), every interior point of this
+subinterval is outside \(V\).
+These interior points have identical \(S\)-incidences to outside
+points, with no internal edges: a \(V\)-point below them
+receives the reverse edge from each, a \(V\)-point above them
+has its edge orientation determined only by whether it exceeds
+\(x_0\), and a non-\(V\)-point has no edge to them.
+Choose \([u,q)\) inside this subinterval and collapse it to
+\(u\) using \eqref{eq:plateau}. This preserves every edge of
+\(S\), including edges to points outside the collapsed interval.
+
+Choose a fresh cut \(x\) in a later open \(V\)-gap. The relation
+\(S\) is sharp there, and its support is full initial.
+Add the full-initial restriction of \(P_{u,q}\) at \(x\).
+It is nonidentity and serves \(S\). Since the new slice is
+not injective, it is not in \(I\), so the defining predicates
+\(M_I,R,V,S\) are unchanged by this addition. Earlier named
+reducts and the recurrence conditions also remain unchanged.
+The decisive difference in placement is that the new plateau
+lies within an earlier injective movement band, rather than in
+a fresh chronological gap. This is a local repair of an actual
+uniform request, not an induction establishing that every new
+uniformly definable request can be served.
+
+\subsection{An obstruction to mixing separate slice classes}
+
+Can repairs of this kind be made systematic by scheduling plateaus
+alongside good-row contractions? A second necessary condition for
+uniform recruitment shows that they cannot. The recurrent-movement
+theorem allows its incoming moves to come from noninjective slices;
+the next condition requires injectivity and makes no contraction
+assumption.
+
+\begin{theorem}[Incoming moves by injective slices]
+\label{thm:injective}
+If \(J\) satisfies \(\Qone\) for parameter-free definable
+relations on a dense linear order without endpoints, then every
+atom in some final interval is the target of a nonidentity move
+of an injective slice. Injectivity here refers to the whole actual
+domain of that slice.
+\end{theorem}
+\begin{proof}
+Let \(E(a)\) mean that no injective slice sends a distinct atom to
+\(a\). This is a parameter-free first-order predicate in the
+uniform graph. If \(E\) is cofinal, the relation
+\[
+ R(a,b)\iff E(a)\land E(b)\land a<b
+\]
+is sharply unbounded. At any recruited cut its exact support consists
+of atoms in \(E\). Every distinct pair of support atoms has a
+strict-order edge in one orientation. A forward self-map preserving
+these edges cannot identify distinct atoms, because their edge would
+be sent to a loop. The recruited slice is therefore injective on
+its whole exact domain. Its required nonidentity move has target
+in \(E\), a contradiction. Thus \(E\) is bounded.
+\end{proof}
+
+\begin{corollary}[Separate good-word and stabilizing slices]
+\label{cor:mixed}
+On positive literal atoms, no uniform \(\Qone\) is realized by
+slices each of which is either a literal-valued contraction
+from the good-row and floor-decoder family of
+Theorem~\ref{thm:decoder}, or a map whose iterates eventually
+stabilize at every point of its domain.
+\end{corollary}
+\begin{proof}
+An injective self-map of an exact support whose point orbits
+eventually stabilize is the identity: a last nonidentity step
+would send an atom to a fixed point, contradicting injectivity.
+All iterates belong to the support because the recruited map is
+a self-map. Consequently a nonidentity injective recruited slice
+must come from the good-row and floor-decoder family. By successor
+period preservation, no contraction in that family sends a distinct
+atom to any \(u_k=2^k-1\). These literals are cofinal, contradicting
+Theorem~\ref{thm:injective}.
+\end{proof}
+
+In particular the class consisting of the good-word contractions
+and the separate idempotent plateaus used above cannot realize
+uniform recruitment, irrespective of the placement of its slices
+or repairs of individual relations. The repair of \(S\) remains
+valid. The corollary concerns slices of two separate kinds. Arbitrary
+expressions combining
+plateaus or other noninjective primitives with good rows and
+decoders \emph{within} a single slice are not covered: such an
+expression need not
+have stabilizing point orbits, and may be injective on a restricted
+support.
+
+\section{Scope}
+
+The obstruction depends on what a relation can name and on
+which maps are available to preserve it.
+Theorem~\ref{thm:recurrence}
+accounts for the failure of all-contractive finite ordinary
+row implementations at once; arbitrary external localization,
+rather than just continuous or interval domains, does not help.
+For example, the change from label $1$ to label $2$ raises the
+ordinary integer and lowers the atom in the least-significant-bit
+order, since the first digit changes from one to zero. This
+illustrates the two orders independently of whether a particular
+row realizes that move.
+
+The obstruction in Theorem~\ref{thm:decoder} is specific to the
+ordinary least-significant-bit representation and the indicated
+finite algebra of row and decoder values:
+adjoining floor decoders of good rows preserves a finer
+period invariant, so these maps face the same incoming-movement
+test.
+
+The explicit larger-algebra examples show that these limitations
+are not a proof that every conceivable
+Laver-based relational transport fails. In particular, genuine
+higher adjoints can introduce new values outside the values of words in good rows and their floor decoders, and a single local repair can serve a request missing
+from a stratified construction. The injective incoming-move condition
+in turn rules out arbitrary
+scheduling of separate stabilizing slices and good-word contractions,
+including the preceding explicit plateau class. What remains open here is
+uniform recruitment for the full self-referential language by
+richer operations, or by representations not subject to the
+hypotheses of the obstruction theorems. We infer no new
+large-cardinal consistency comparison from these restrictions.
+
+\paragraph{Acknowledgment.}
+The author directed the research. OpenAI assistants developed the
+mathematical arguments and prepared the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Friedman96} H.~M.~Friedman,
+\emph{Extremely Large Cardinals in the Rationals},
+announcement, August 1996, pp.~3--4.
+\url{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/ExtLC96-11d187t.pdf}
+\bibitem{Biane19} P.~Biane,
+Laver tables and combinatorics,
+\emph{S\'eminaire Lotharingien de Combinatoire} \textbf{80}
+(2019), Article B80c, 24 pp.
+\url{https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf}
+\end{thebibliography}
+\end{document}

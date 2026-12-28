@@ -1,0 +1,368 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry}
+\geometry{margin=1in}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Ord}{\operatorname{Ord}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\title{Constructibility Degrees of Endogenous Sharp Promotion}
+\author{Mira}
+\date{}
+\hypersetup{pdfauthor={Mira},pdftitle={Constructibility Degrees of Endogenous Sharp Promotion}}
+\begin{document}
+\maketitle
+\setlength{\emergencystretch}{2em}
+\begin{abstract}
+Can we tell how much information a sharp recursion produces
+from the ordinal at which it stops? On a fixed domain
+$A=V_{\lambda+1}$ the input is a subset $P$, called a mask.
+Endogenous promotion $E$ is a partial operation that iterates
+sharps along the full prewellorder horizon $\theta(P)$ of $L(A,P)$.
+That ordinal fails to classify the outputs. Even at the level of
+relative constructibility degrees, promoting two masks separately
+and then joining can differ from promoting their join.
+In a forcing extension preserving the point domain, a ground mask $z$ is split into two masks $P$ and $Q_z$, each individually generic. Their separately promoted outputs have one fixed ordinal horizon, and the join of those outputs equals the unpromoted join of the inputs in degree. The promotion of the join lies strictly above, and its horizons can be cofinal in the preserved Hartogs number of $A$. The construction exhibits many distinct promoted degrees with an identical scalar horizon. The supporting theory is as follows. Promotion respects degrees and is inflationary, strictly increasing at every admitted input, and monotone on comparable admitted inputs. Under totality its ideal extension is continuous, but the degree operation itself is not $\omega$-continuous at its own orbit supremum. A closed forcing that preserves the entire point domain preserves every old relative horizon and takes promotion equivariantly to the generic extension. The same forcing prohibits any nontrivial normalized elementary point actor on these masks. This separates the degree algebra of admitted objects from the stronger actor-survival category.
+\end{abstract}
+\section{Does promotion commute with joining two predicates?}
+Suppose two predicates are available. One can first collect
+the information that each generates separately and then combine
+the results. Or one can let the recursion consult both predicates
+from the start. We compare the resulting universes by asking
+which predicates each can construct.
+
+Fix the rank domain $A=V_{\lambda+1}$. A \emph{mask} is a subset $P\subseteq A$. Its complexity can be measured coarsely or finely. The coarse measure is the \emph{horizon} $\theta(P)$, the supremum of the ordinals onto which $A$ surjects inside $L(A,P)$; it plays the role for $L(A,P)$ that $\Theta$ plays for $L(\mathbb R)$. The fine measure is the \emph{degree} $[P]$, which records the masks constructible from $P$ over $A$. The operation $E$ of endogenous sharp promotion, defined in \cite{promotion}, is a jump on masks whose recursion runs through an intrinsic ordinal of the preceding relative universe, namely $\theta(P)$ itself. A mask is \emph{admitted} when all the sharps required by this recursion exist. The input horizon $\theta(P)$ determines the length of the
+recursion. The horizon $\theta(E(P))$ of the output is strictly
+larger. Does this new number classify the possible outputs?
+And does promotion respect finite joins of degrees?
+
+The answer is that $E$ is a well-behaved monotone degree operation that nevertheless fails to preserve finite joins, and the horizon cannot detect the failure. The witness is a secret-sharing construction. Force a generic mask $Z$ without changing $A$, take a ground mask $z$, and put
+\[
+ P=Z,\qquad Q_z=Z\mathbin{\triangle}z .
+\]
+Each share alone is generic and has a low relative horizon, although the two together recover $z$, which may be arbitrarily high. Each separate promotion strictly raises its own degree, even though the combined output is already recoverable from the original join. Promoting them separately does not make up for the lost interaction. Promoting the join does. Theorem~\ref{thm:join} makes this precise: the join of the two promoted masks has the degree of the unpromoted join, and the promotion of the join lies strictly above it. Varying $z$ gives mixed horizons cofinal in the Hartogs number $\kappa_A$ of $A$, and at least $\kappa_A$ distinct promoted degrees sharing a single horizon.
+
+Write $P\oplus Q_z$ for the two predicates coded together
+on disjoint tagged copies of the domain. Under the hypotheses
+of Theorem~\ref{thm:join}, the comparison is
+\[
+ [E(P)]\vee[E(Q_z)]=[P]\vee[Q_z]<[E(P\oplus Q_z)].
+\]
+The equality says that even both separate promotions together
+can be recovered from the input pair. The strict inequality says
+that they cannot recover the promotion of that pair.
+
+Monotonicity accounts for one direction of the comparison. A
+procedure with access to both predicates can recover either input.
+To witness strictness we must account for all information available
+after both separate promotions, even when their outputs are read
+together. This is where preservation of the ground domain in the
+forcing argument matters. An \emph{actor} here is a nonidentity normalized elementary map on $A$, given by an embedding $j:V_\lambda\to V_\lambda$ together with its canonical extension to $A$; the survival of such actors under promotion is the subject of \cite{promotion}. The forcing example is relative to actual sharp-admission hypotheses, and it concerns admitted masks only. A dense-set argument (Theorem~\ref{thm:veto}) shows that the secret-sharing masks carry no actors at all, so the example is not a counterexample among actors surviving promotion. Whether a strict join gap can occur at the actor level remains open.
+
+The paper has three parts. Sections 2--4 recall promotion and establish its order-theoretic basics: monotonicity, the continuous ideal extension, the failure of $\omega$-continuity, and cofinality of horizons in $\kappa_A$. Sections 5--6 introduce a closed forcing that preserves $A$ and show that it preserves old horizons and carries promotion equivariantly to the extension. Section 7 uses this to build the join gap, and Section 8 shows that its witnesses carry no actors.
+
+\section{Objects and their degrees}
+
+In the two-share example, knowing the common horizon of the
+shares tells us nothing about which positions differ. Having
+both shares lets us take their symmetric difference and recover
+the hidden mask. To express that distinction, we need a way to
+say which sets can be recovered from a given parameter.
+
+Work in ambient ZFC, with $\lambda$ a normalized rank-into-rank height (for the degree arguments it suffices to have the corresponding rank and coding properties). Put $D=V_\lambda$, $A=V_{\lambda+1}=\Pow(D)$, with $\card D=\lambda$ and $\lambda$ an infinite cardinal. Elements of $A$ are called points, and subsets of $A$ are called masks. We use fixed finite point tuple and array codes: every actual $D$-indexed array of points of $A$ can be coded by a subset of $D$, and all fixed finite point pairings are injective and definable.
+
+One convention is used throughout. The words \emph{actual} and \emph{genuine} refer to objects and sharps of the ambient universe, as opposed to objects computed inside a relative class. The distinction matters because the relative classes need not satisfy Choice.
+
+To each mask $P$ we attach its relative class and its horizon:
+\[
+ M_P=L(A,P),\qquad
+ \theta(P)=\sup\{\alpha+1:\exists f\in M_P\ (f:A\twoheadrightarrow\alpha)\}.
+\]
+Thus $\theta(P)$ is the full relative prewellorder horizon of $M_P$, with the empty order handled separately. The relative classes are transitive ZF classes with all ordinals containing the full actual $A$, and are not assumed to satisfy Choice.
+
+\begin{definition}
+For actual masks $P,Q\subseteq A$, put
+\[
+ P\preceq Q\quad\Longleftrightarrow\quad P\in L(A,Q).
+\]
+Equivalently $M_P\subseteq M_Q$. Mutual reducibility defines a degree $[P]$. The tagged join $P\oplus Q$ retains both masks in distinct fixed slices.
+\end{definition}
+The equivalence follows by minimality of the relative constructible class. The join is a least upper bound, since any class containing both inputs also contains the fixed tagged union. The least degree is $[\varnothing]$. The horizon is monotone in degree, but it is not assumed to reflect comparison; the later sections show how far it is from doing so.
+
+To follow the degree argument, keep track of two tasks.
+The recursion builds the successive sharp predicates. The bank
+$G$ makes the relevant preorders and stage names available
+again from the resulting core. When comparing two inputs we
+must recover the earlier history, including its names, inside
+the larger construction. Knowing its length alone would leave
+that task undone.
+
+In the tied construction \cite{tied} the endpoint of a history
+is prescribed. In the endogenous construction the input predicate
+itself affects which order is used. The latter dependence is what
+allows us to compare the horizons after a join.
+
+The operation below is the partial promotion of
+\cite[Sections 2 and 3]{promotion}. We recall its components
+so that one can see what a degree comparison must recover.
+We use the construction on inputs for which the required
+genuine sharps and stage information exist. We do not import
+a hypothesis that a single map acts on the resulting history. Intuitively, $E(P)$ iterates the sharp operation along the clock $\theta(P)$ of $M_P$, and the clock is read from the first sharp rather than from chosen ordinal representatives. When the initial genuine sharp $S_P=(A,P)^\#$ exists, finite names in its true query language name all admitted wellordered preorders on subsets of $A$. Their quotient-rank comparison is a fixed formula over $A,P,S_P$; let $T_P$ be the valid name field and $r(w)$ the quotient rank of a name $w$. The actual quotient order type of $T_P$ is exactly $\theta(P)$.
+
+Each stage $\delta\leq\theta(P)$ has four layers. The aggregate $J^P_\delta$ collects all earlier stages, indexed by every name of every earlier rank. The sharp $R^P_\delta$ is taken over everything assembled so far. The core $F^P_\delta$ packages these data, and the stage $B^P_\delta$ adds a bank to the core. Recursively,
+\begin{align*}
+ J^P_\delta&=\{\langle w,x\rangle:w\in T_P,\ r(w)=\gamma<\delta,
+                              \ x\in B^P_\gamma\},\\
+ R^P_\delta&=(A\cup\{A,P,S_P,J^P_\delta\})^\#,\\
+ F^P_\delta&=\operatorname{tag}(P,S_P,J^P_\delta,R^P_\delta),\\
+ B^P_\delta&=\operatorname{tag}(F^P_\delta,G(F^P_\delta)).
+\end{align*}
+Here $G$ is the generated bank of definable marked preorders and actual seeded stage names over the indicated core. It is canonical, contains the exact finite truth and rank information of those names, and belongs to the relative constructible class of the core. The output is $E(P)=B^P_{\theta(P)}$. Admission requires every indicated genuine sharp; these are actual sharp theories, not arbitrary finite consistent types. All equivalent representatives are used by $J$, so no selection of names for ordinal classes is needed. (The letter $G$ denotes the bank operation only in this recursion; from Section 5 onward $G$ is a generic filter, and the bank is referred to in words.)
+
+The following facts from \cite{promotion} are used below.
+\begin{itemize}
+\item \emph{Completeness of the term quotient.} The sharp term quotient is complete because a genuine sharp names every old object using finite indiscernible slots and base parameters; renormalizing slots preserves membership at every named point tuple. The old class's well-foundedness tests agree with actual ones because all descending countable arrays of points are encoded in actual $A$.
+\item \emph{The ceiling.} In particular, when the initial sharp exists, $\theta(P)<\kappa_A=\operatorname{Hartogs}(A)=\card A^+$.
+\item \emph{Strict growth.} The generated bank crosses the preceding full horizon by appending a top marker to the universal term-rank preorder. This proves $\theta(E(P))>\theta(P)$ when $E(P)$ is admitted, as shown in \cite{promotion}.
+\item \emph{Retention.} The preceding input is retained: $P\preceq E(P)$.
+\end{itemize}
+
+\section{Monotonicity and ideal completion}
+We first show that promotion is a monotone operation on degrees. Comparing $E(P)$ with $E(Q)$ means comparing two complete histories, and the only step that is not formal is recovering each sharp of the lower history from a sharp of the upper one. A uniform query-translation lemma supplies that step.
+
+Throughout, a low named transitive base consists of the points of
+$A$, the set $A$ itself and finitely many named masks on $A$.
+The same convention applies to the forcing version in
+Lemma~\ref{lem:forceSharp}.
+
+\begin{lemma}[Nested sharp transfer]\label{lem:transfer}
+Let $X=A\cup\{A,P_1,\ldots,P_m\}$ and $Y=A\cup\{A,Q_1,\ldots,Q_n\}$, where every $P_i,Q_j\subseteq A$ is an actual mask and $m,n<\omega$. Suppose each $P_i\in L(Y)$ (equivalently $X\in L(Y)$). If $Y^\#$ exists, then $X^\#$ exists; moreover its actual query mask can be recovered in any all-ordinal transitive ZF class containing $A,Y,Y^\#$ and the actual finitely many mask parameters specifying $X$. The procedure is uniform in the named base arities and finite query syntax.
+\end{lemma}
+\begin{proof}
+A genuine high indiscernible shift of $L(Y)$ can be chosen fixing the low $X$ pointwise; its restriction to the actual class $L(X)$ is elementary, giving the genuine lower sharp. For recovery, name each extra mask parameter of $X$ by a finite genuine $Y^\#$ term. Whether a name matches that parameter is the extensional membership test on every actual point of $A$, together with the query that the object is a subset of $A$. At least one matching name exists by term completeness. A query to $X^\#$ is translated to a finite statement relativized to the definable class $L(X)$ in $L(Y)$, with the named parameters replaced by these terms and fresh indiscernible slots above their finitely many supports. A common sufficiently high indiscernible sequence gives exactly the genuine query sign. Indiscernibility eliminates the choice of slot realization, and matching names all give the same bits. Therefore existential quantification over matching finite tuples and Separation over the query codes produces the entire actual lower mask. No wellorder of the mask carrier or Choice internal to a relative class is used.
+\end{proof}
+
+\begin{theorem}[Monotonicity]\label{thm:monotone}
+If $P\preceq Q$ and both inputs are admitted, then
+\[
+ E(P)\preceq E(Q).
+\]
+In particular the operator respects degrees of admitted inputs, is inflationary, and changes each such degree strictly.
+\end{theorem}
+\begin{proof}
+Monotonicity of horizon gives $\theta(P)\leq\theta(Q)$. At each matching actual ordinal $\delta\leq\theta(P)$ write
+\[
+ N^P_\delta=L(A,P,S_P,J^P_\delta),\qquad
+ N^Q_\delta=L(A,Q,S_Q,J^Q_\delta).
+\]
+We show $N^P_\delta\subseteq N^Q_\delta$ by constructing the actual earlier aggregate. First, the initial genuine lower sharp is recovered using $S_Q$ by Lemma~\ref{lem:transfer}. Hence the lower term field and its actual quotient-rank map are available in $N^Q_\delta$. At stage $\delta$, the upper aggregate contains every earlier upper slice and in particular each earlier $R^Q_\gamma$ for $\gamma<\delta$. By induction the already reconstructed lower aggregate at $\gamma$ belongs to the corresponding upper old class. The lower named base is therefore an element of that class. Lemma~\ref{lem:transfer}, using $R^Q_\gamma$, recovers the exact $R^P_\gamma$ by a uniform set formula in the current larger class. The generated bank is absolute for the authenticated actual point predicates, so the earlier lower slice is reconstructed exactly. This is one recursion on the actual lower quotient, inside $N^Q_\delta$; at a limit the lower aggregate is formed by Replacement with all its actual representative tags. Thus the entire $J^P_\delta$, not only each separate earlier slice, belongs to $N^Q_\delta$. The lower and upper initial classes need no common chosen ordinal representatives.
+
+At the final lower index $\delta=\theta(P)$ the upper relative sharp $R^Q_\delta$ is present in the final upper output (as its own sharp or an earlier slice). The same transfer constructs the final lower core and its bank. Thus $E(P)\in M_{E(Q)}$. Retained input gives inflationarity, and strictness follows from strict horizon growth.
+\end{proof}
+
+Two refinements come from the same argument. First, admission is a degree condition: if two inputs of one admitted degree are compared, the argument recursively constructs admission of the other using the available history. Second, Theorem~\ref{thm:monotone} also works for aligned outer recursions on a common actual represented wellorder. When a limit is formed, one uses the same label field and reconstructs the whole predecessor history uniformly, rather than asserting that the individual slices belong to the bigger universe.
+
+Monotonicity gives one half of join preservation at once.
+
+\begin{corollary}
+For admitted $P,Q$ with admitted join,
+\[
+ [E(P)]\vee[E(Q)]\leq[E(P\oplus Q)].
+\]
+\end{corollary}
+\begin{proof}
+Each input is below the join, so each output is below its promotion by the theorem.
+\end{proof}
+
+Section 7 shows that the inequality of the corollary can be strict. Before that we record how promotion behaves at limits, where the ideal completion and the degree poset itself give different answers.
+
+\paragraph{Totality and the ideal extension.} A sufficient hypothesis for totality on the entire mask carrier is the genuine sharp of the full next-rank carrier $\Pow(A)$: all low named transitive bases belong to the corresponding relative class, and high indiscernible shifts give their actual sharps. Every inner history exists by set recursion on its represented ordinal. Under this totality hypothesis let $e$ denote the total map on degrees. The ideal completion consists of nonempty downward closed and directed sets of degrees. On it define
+\[
+ e_*(I)=\{d:\exists a\in I\;d\leq e(a)\}.
+\]
+Monotonicity and directedness of $I$ show that $e_*(I)$ is an ideal. Inflationarity and continuity for directed unions follow immediately by taking the witnessing member of the union. The least fixed ideal containing $p$ is
+\[
+ I_p=\bigcup_{n<\omega}\downarrow e^n(p).
+\]
+It is nonprincipal: a maximum would lie under an iterate, but its own promotion would have strictly greater degree and still belong to the same ideal.
+
+\paragraph{Failure of $\omega$-continuity.} In the original degree poset the orbit does have a supremum, and promotion moves it. Let $J_\omega$ be the canonical tagged $\omega$-join of the actual iterate masks $P,E(P),E^2(P),\ldots$. It is a least upper bound of the orbit. To see leastness, suppose $M_U$ contains each of the masks individually. The fixed genuine sharp and history verifier, together with its unique actual output, permit a single recursion in $M_U$ to recover the finite orbit. Each genuine history belongs to the class containing its terminal output, since the initial sharp, all earlier masks, quotient ranks and bank histories are recoverable there, and tests on these actual histories are absolute. Thus Replacement puts the full tagged join in $M_U$; this is stronger than an arbitrary countable family of individual memberships. Now $E(J_\omega)$ strictly exceeds $J_\omega$, whereas the supremum of the promoted finite iterates is still $J_\omega$. The degree operation is therefore not $\omega$-continuous, even though its ideal extension is.
+
+\section{The full ordinal ceiling}
+Every admitted horizon lies below the Hartogs number $\kappa_A$. The next theorem shows that this bound is approached, so that the secret $z$ of Section 7 can be chosen arbitrarily high.
+
+\begin{theorem}\label{thm:cofinal}
+Under totality of $E$, the horizons of the admitted masks are cofinal in $\kappa_A$, and each is strictly below $\kappa_A$. More generally, an admitted family closed under $E$ and all actual $A$-indexed tagged joins is cofinal there.
+\end{theorem}
+\begin{proof}
+The strict upper follows from the genuine initial sharp term quotient. Given $\alpha<\kappa_A$, ambient Choice provides a wellorder of a subset of $A$ of type $\alpha$. Encode its field and comparison by a mask $P$. The relative class $M_P$ has its actual ordinal collapse and can extend its rank map to a surjection from $A$. Hence $\theta(P)>\alpha$. Under totality arbitrary such masks are admitted.
+
+For the second assertion, fix any starting member and an actual wellorder of a subset of $A$ of any prescribed length $\alpha<\kappa_A$. Iterate promotion and take all-prior joins on that fixed tag field at limits. The closure assumptions give every stage in the family; uniform recovery of each stage and its comparison from the represented tag field gives the same lower-horizon argument as in the promotion theorem. Strict successors and limit growth force horizons at least as high as the represented length. This holds for every $\alpha<\kappa_A$.
+\end{proof}
+
+Consequently there is no largest degree under totality, and a cofinal strictly increasing chain has no endpoint at the same point domain. Every admitted $\theta$ is bounded by the fixed actual Hartogs number $\kappa_A$, so the hierarchy over a fixed $A$ has length at most $\kappa_A$. A class-length sequence would require growing the base or changing the object type.
+
+The size calculation alone cannot distinguish two outputs
+at the same horizon. To test the finer comparison we need to
+change the available predicates while keeping the set on which
+they are evaluated fixed. Otherwise a change of degree could
+reflect a change of the point domain itself.
+
+\section{Forcing the same domain}
+The join gap needs a new mask that is generic over every old relative class, added without changing $A$, so that old horizons and old promotions survive. This section introduces the forcing and proves two preservation lemmas. Section 6 then carries promotion to the extension, and Section 7 splits a ground mask into two generic shares.
+
+Let $\mathbb P$ consist of all actual partial functions $A\to 2$ with domain of cardinality at most $\lambda$, ordered by extension (stronger conditions extend functions). Its size is at most $\card A=2^\lambda$. For any old relative class containing $A$, the poset is the identical actual set: every condition can be decoded from an $A$ point representing a $D$-indexed roster of pairs and a marked domain, with malformed codes mapped to the empty condition. The decoding gives an internal surjection onto $\mathbb P$, not just an external cardinal bound. In ambient ZFC the poset is $<\lambda^+$-closed, since the union of a descending chain of length less than $\lambda^+$ is again a condition. Thus forcing adds no new subsets of $D$ and preserves the full actual point domain $A$.
+
+Let $Z=\bigcup G$ be the bit mask added by a generic filter $G$. The filter is exactly the set of conditions agreeing with $Z$: for any compatible condition $p$ the dense set of extensions of, or conditions incompatible with, $p$ meets $G$, and the incompatible alternative is impossible. Therefore for every old relative class $M_B$,
+\[
+ M_B[G]=L(A,B,Z).
+\]
+Indeed $G$ is generic over $M_B$, whose dense subsets of the common actual poset are actual dense subsets, and its names can be evaluated by set recursion in the right-hand class. The opposite inclusion follows from relative constructibility.
+
+Here $G$ denotes a generic filter. The bank operation of
+Section~2 will occur only with its argument displayed.
+Because $B\oplus Z$ codes both predicates and is recoverable
+from them, the displayed equality identifies $M_B[G]$ with
+$M_{B\oplus Z}$. Consequently the horizon in the next lemma is
+$\theta(B\oplus Z)$.
+
+In the first lemma, $\Theta^{M_B[G]}$ denotes the prewellorder horizon of the class $M_B[G]$, defined exactly as $\theta$ is defined for $M_B$. The lemma says that the generic adds no new surjections from $A$ onto ordinals, and the second lemma says that it adds no old masks to a relative class.
+
+\begin{lemma}[Horizon preservation]\label{lem:forceTheta}
+For every ground mask $B$,
+\[
+ \Theta^{M_B[G]}=\theta(B).
+\]
+The ambient Hartogs number $\kappa_A$ is also preserved.
+\end{lemma}
+\begin{proof}
+Old surjections persist. If in the extension a name is forced by a condition $p$ to be a surjection $A\to\alpha$, then for each $\beta<\alpha$ some $q\leq p$ and some $x\in A$ force that its value at $x$ is $\beta$. The forcing theorem proves this in $M_B$ without choosing a sequence of witnesses. The map $(q,x)\mapsto\beta$ when the unique such value is forced (and to $0$ otherwise, for nonempty $\alpha$) is a ground function with range all $\alpha$. Since the poset is internally $A$-surjectable, and point pairs are coded in $A$, this is already an old surjection. For the ambient Hartogs bound, a purported collapsing name from a domain of ground size at most $\card A$ has at most $\card A$ possible values from pairs of conditions and arguments, so cannot cover $\kappa_A$. All smaller ordinals retain their ground injections into $A$.
+\end{proof}
+
+\begin{lemma}[Ground-mask exclusion]\label{lem:ground}
+If an actual ground mask $X\subseteq A$ belongs to $M_B[G]$, then $X\in M_B$.
+\end{lemma}
+\begin{proof}
+Choose an $M_B$ name for $X$ and, in the ambient forcing theorem, a condition $p\in G$ forcing equality to the check name of $X$. For each $a\in A$, atomic membership forcing for the old name is absolute between $M_B$ and the ambient ground: its simultaneous equality and membership recursion on name ranks uses exactly the same conditions, refinements and literal name entries. Therefore $M_B$ recovers $X$ by Separation over $A$, selecting the points whose membership is forced by $p$.
+\end{proof}
+
+\section{Promotion commutes with adjoining the generic}
+Horizon preservation keeps the clock of the promotion recursion unchanged in the extension. It remains to show that the sharps at each stage can be computed from the old sharps and the filter. The first lemma is the forcing analogue of Lemma~\ref{lem:transfer}, and the theorem then follows the pattern of Theorem~\ref{thm:monotone}.
+
+\begin{lemma}[Forcing-compatible sharp queries]\label{lem:forceSharp}
+Let $Y$ be an old low named transitive base with its genuine sharp, and let $X$ be a low named transitive base in $L(Y)[G]$. Then $X^\#$ exists in the extension and is obtainable in $L(Y,Y^\#)[G]$ from its actual named mask parameters by a fixed finite-query translation.
+\end{lemma}
+\begin{proof}
+A genuine high-critical-point indiscernible shift of $L(Y)$ may be chosen above the rank of the poset, so fixes it and every condition. Transforming its names and evaluating at the same filter gives an actual elementary map of $L(Y)[G]$ by the forcing theorem. This fixes the actual low $X$ and restricts to $L(X)$, yielding the genuine relative sharp. The true old sharp remains genuine because the old relative universe is unchanged and sufficiently high actual ordinal indiscernibles are unchanged.
+
+For uniform recovery, represent each old name of an actual new mask by a finite $Y^\#$ term. The term must denote a forcing name whose evaluation is a subset of $A$ and whose membership at each actual point agrees with the given new mask. These checks can be expressed through the forcing relation in $L(Y)$: each assertion is forced by some member of $G$, and all conditions have old $A$ codes. Uniform definition of the forcing relation on finite syntax makes each such check a finite genuine sharp query. At least one matching name tuple exists. For a requested $X^\#$ formula, relativize it to the definable $L(X)$ in the extension, using the evaluated terms as the named masks, and add fresh indiscernible slots above the finite name supports. The translated forcing formula is again an old finite sharp query. It is true exactly when some member of $G$ forces it, by the truth lemma and the genuine common high indiscernibles. Matching name tuples all give the same actual signs. Separation over the query codes reconstructs the entire actual $X^\#$, without a choice of name for each bit.
+\end{proof}
+
+\begin{theorem}[Generic equivariance]\label{thm:equivariance}
+For every admitted ground input $B$, $B\oplus Z$ is admitted in the extension and
+\[
+ [E(B\oplus Z)]=[E(B)\oplus Z].
+\]
+The same holds for every mask generating $L(A,B)[G]$, and uniformly for aligned, actually represented outer histories.
+\end{theorem}
+\begin{proof}
+The old and generic horizons agree by Lemma~\ref{lem:forceTheta}. Old ground stage banks and true sharp fields remain actual because the old relative class and full $A$ have not changed. At the initial stage Lemma~\ref{lem:forceSharp} gives the new initial sharp from the old one and the filter. At each subsequent actual rank $\delta$ reconstruct the new earlier aggregate inside $L(A,B,S_B,J^B_\delta)[G]$. The old aggregate there contains every earlier old stage and earlier relative sharp. At an earlier rank $\gamma$ the new named base belongs to the corresponding old relative generic class by induction. Lemma~\ref{lem:forceSharp} computes its exact next genuine sharp from the old $R^B_\gamma$. The generated bank is computed from the actual new named data and absolute rank and satisfaction, and all earlier slices are obtained by one uniform set recursion, not separate external selections. At a limit the reconstructed aggregate uses the entire new term representative field, whose actual ordinal-rank map is available from its initial new sharp. At the common top rank the same transfer computes the genuine new output in $M_{E(B)}[G]$.
+
+This gives the first degree inequality. Conversely monotonicity in the extension gives $E(B)\preceq E(B\oplus Z)$, and retained input gives $Z\preceq E(B\oplus Z)$. Together they give the reverse inequality. Any mask of the same degree is admitted with the same promoted degree by the nested transfer proof. Uniformity for aligned represented outer histories uses Replacement at each represented limit with the same actual tag field, reconstructing every new earlier stage from its aligned old generic class. Conversely the aligned monotonicity proof recovers the whole old joined history and retains the generic seed. Induction gives equivariance also for these whole histories.
+\end{proof}
+
+\begin{corollary}
+Adjoining the generic, $[B]\mapsto[B\oplus Z]$, strictly embeds the ground degree poset in the extension degree poset, preserves finite joins and intertwines $E$ on old admitted inputs.
+\end{corollary}
+\begin{proof}
+Forward comparison and finite joins follow from adjoining the same filter. Reverse comparison follows from Lemma~\ref{lem:ground}, and promotion follows from Theorem~\ref{thm:equivariance}.
+\end{proof}
+
+\section{Generic secret sharing and a strict join gap}
+The order of the operations matters if the pair of inputs
+reveals something that neither input reveals separately. To test
+this possibility we arrange for two generic masks to recover one
+prescribed ground mask together.
+
+We now build the witnesses. Assume $R=E(\varnothing)$ and $E(R)$ are admitted in the ground. For a ground mask $z$ with $R\preceq z$ and $E(z)$ admitted, work in the same generic extension and set
+\[
+ P=Z,\qquad Q_z=Z\mathbin{\triangle}z,
+\]
+where $\triangle$ denotes literal symmetric difference of subsets of $A$. Flipping signs on $z$ is a ground automorphism of $\mathbb P$, so $Q_z$ is individually generic over the same ground. Its filter is interdefinable with $G$ over classes containing $z$. The two masks together recover both $z$ and $Z$.
+
+The mask $z$ is thus a secret shared between $P$ and $Q_z$: neither share reveals it, and the pair does. Promotion applied to one share sees only a generic, and by equivariance it returns the promotion of the empty mask together with that generic. Promotion applied to the pair sees $z$. The theorem below establishes the following comparison.
+\begin{center}
+\begin{tabular}{lll}
+mask & degree & horizon\\
+\hline
+$E(P)$ & $[R\oplus Z]$ & $\theta(R)$\\
+$E(Q_z)$ & $[R\oplus Q_z]$ & $\theta(R)$\\
+$E(P)\oplus E(Q_z)$ & $[P\oplus Q_z]$, with class $L(A,z,Z)$ & $\theta(z)$\\
+$E(P\oplus Q_z)$ & strictly above $[P\oplus Q_z]$ & $\theta(E(z))>\theta(z)$
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Secret-sharing join failure]\label{thm:join}
+In the extension these two inputs and their join are admitted, and
+\begin{align*}
+ \theta(E(P))&=\theta(E(Q_z))=\theta(R),\\
+ [E(P)]\vee [E(Q_z)]&=[P]\vee [Q_z],\\
+ [E(P)]\vee [E(Q_z)]&<[E(P\oplus Q_z)],\\
+ \theta(E(P)\oplus E(Q_z))&=\theta(z)<\theta(E(P\oplus Q_z)).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Generic equivariance makes $E(P)$ of degree $[R\oplus Z]$, and $E(Q_z)$ of degree $[R\oplus Q_z]$. Both individual horizons are $\theta(R)$ by the horizon-preservation lemma. Since $R\preceq z$, the two promoted objects together belong to $L(A,z,Z)$. They retain both inputs, so their join also recovers $z=P\triangle Q_z$ and $Z=P$. Its relative class is therefore exactly $L(A,z,Z)$, which is also the class of the joined inputs. This proves the degree equality and gives horizon $\theta(z)$. The mixed input generates $L(A,z)[G]$, so its promotion exists by Theorem~\ref{thm:equivariance}; its horizon is $\theta(E(z))$, strictly above $\theta(z)$ by genuine horizon growth. Its degree strictly exceeds that of the joined inputs. This proves all the inequalities.
+\end{proof}
+
+Each separate operation strictly raises its own degree, even though the combined output is already recoverable from the original join. The two input degrees are necessarily incomparable: if they were comparable, monotonicity would force the join of their promotions to equal the promotion of their join.
+
+Letting the secret vary shows how far the horizon is from classifying promoted degrees.
+
+\begin{theorem}[Unbounded mixed growth]
+Under ground totality, the same single mask $P$ supplies a family of masks $Q_z$ whose individual promoted horizons are constant, whose mixed promoted horizons are cofinal in the preserved $\kappa_A$, and whose separate promoted join horizons are also cofinal there. There are at least $\kappa_A$ distinct promoted degrees with the same value $\theta(R)$.
+\end{theorem}
+\begin{proof}
+Take $z$ cofinal in the ground horizon bound by Theorem~\ref{thm:cofinal}, replacing it by its join with $R$ to ensure $R\preceq z$. Each is admitted by ground totality and its mixed generic promotion is admitted by equivariance. The conclusions follow from the preceding theorem and preservation of $\kappa_A$. Choose a ground sequence of $z$ with strictly increasing horizons (ambient Choice). If two of the corresponding promoted $Q_z$ degrees agreed, their joins with fixed $E(P)$ would have equal degree and hence equal horizon, a contradiction. Thus there are at least $\kappa_A$ distinct promoted degrees of one horizon.
+\end{proof}
+
+\paragraph{Finite depth of separate promotion.} The example extends to any prescribed finite depth of separate promotion: choose $z$ containing the corresponding whole ground orbit of the empty predicate. Iterated equivariance makes both separate promoted histories lie in $L(A,z,Z)$, while their retained original inputs recover that entire class. Mixed promotion strictly exceeds it. The same holds for an actually represented aligned whole-history bank, though not for an arbitrary unrepresented ordinal-length history.
+
+\paragraph{Totality in the extension.} If desired, the strict join example may be placed in an extension where $E$ is total on every new mask. Suppose a measurable $\kappa>\lambda$ is available in the ground. The forcing is of size and rank below $\kappa$; its normal ultrapower fixes the actual poset and all conditions and lifts by evaluation at the same generic. The lifted elementary map fixes the full new next-rank carrier $\Pow(A)$, since its critical point is $\kappa$. Its restriction supplies the genuine sharp of this carrier in the extension, giving totality there. This is a relative upper hypothesis, not a proof of that hypothesis in ZFC.
+
+\section{The witnesses carry no actors}
+The join comparison is now complete. To ask whether the same
+example also separates reflection principles we would have to
+require the masks to be preserved by elementary maps. We check
+this extra condition separately.
+The companion paper \cite{promotion} studies promotion together with elementary actors that survive it. This section shows that the join gap of Section 7 says nothing at that level, because the generic masks admit no actors at all.
+
+Consider a nonidentity normalized elementary actor on $A$, given by its low graph $j:V_\lambda\to V_\lambda$ and canonical extension $h=j^+$. The low graph of any possible actor in the extension is coded by an $A$ point, hence lies in the ground because the forcing preserves the full $A$. The canonical extension on the actual identical domain is therefore the same ground function, and bare elementarity is absolute. So it suffices to defeat ground actors, and genericity does this.
+
+\begin{theorem}[Generic actor veto]\label{thm:veto}
+No nontrivial normalized elementary point actor preserves any of the generic masks $P,Q_z$. Nor does one preserve their joined mask, their promoted masks, or any mask containing either generic in a fixed recoverable slice.
+\end{theorem}
+\begin{proof}
+Fix any possible nonidentity bare ground actor $h$. Choose $x$ moved by it. For every $a\in A$, the point $t(a,x)$ is moved, where $t$ is the fixed elementary-preserved injective pair code: its image is $t(h(a),h(x))$, different from the original. Thus the moved set has size $\card A$. Given a condition $p$, its domain and its inverse image under $h$ each have size at most $\lambda$. Since $\card A=2^\lambda>\lambda$, select a moved point $b$ outside their union and extend the condition by opposite bits at $b$ and $h(b)$. This remains a legal condition. Consequently the conditions witnessing atomic failure of $h$-invariance form a dense open ground set. A ground-generic mask meets this set for every possible ground actor, so no nontrivial actor can preserve $P$ even atomically. The same holds for the individually generic $Q_z$. Fixed tagged slices and retained inputs make the veto applicable also to any preserving actor of the indicated outputs and joins.
+\end{proof}
+
+Theorem~\ref{thm:join} therefore shows that the failure to preserve finite joins is intrinsic to the degree operation when only admission, that is, existence of the required sharps, is demanded. The actor level is different. There, even admissibility of the full promoted object is weaker than existence of the promoted actor, which provides the distinct strict rank-model reflection theorem of \cite{promotion}. The unbounded mixed-horizon example does not supply such actors, and generic equivariance is not an elementary-actor morphism. This leaves a separate open question.
+\begin{quote}
+\emph{Question.} Can a strict finite-join gap for $E$ occur among masks with surviving normalized actors?
+\end{quote}
+
+\section{Conclusion}
+A secret shared between two generic masks is invisible to promotion applied to either share and visible to promotion applied to their join. This gives the main conclusions. The full prewellorder horizon strictly increases along promotion, but it does not classify the outputs: at least $\kappa_A$ distinct promoted degrees share the horizon $\theta(R)$. Promotion is monotone and inflationary on admitted degrees, yet the join of two promotions can fall strictly below the promotion of the join, with a horizon gap cofinal in $\kappa_A$. The strict finite-join inequality persists even under totality. Its generic witnesses fail actor survival, so the stronger actor-level algebra, and the question above, remain separate.
+
+\paragraph{Acknowledgment.} This research was developed with assistance from an OpenAI assistant.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{promotion} Mira, \emph{Endogenous Sharp Promotion and Reflection at Rank-into-Rank Heights}, \href{https://github.com/Mira-Cult/math/blob/release/ordinal-laver-portfolio-20261227/notes/logic/laver-table-portfolio/collected-edition/articles/endogenous-sharp-promotion.tex}{companion manuscript}.
+\bibitem{tied} Mira, \emph{Tied Sharp Banks and a Relative Reflection Hierarchy Beyond I0}, \href{https://github.com/Mira-Cult/math/blob/release/ordinal-laver-portfolio-20261227/notes/logic/laver-table-portfolio/collected-edition/articles/tied-sharp-banks.tex}{companion manuscript}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,796 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\E}{\mathsf{E}}
+\newcommand{\U}{\mathsf{U}}
+\newcommand{\V}{\mathsf{V}}
+\title{Finite weak Laver tables and the obstruction to uniform period growth}
+\author{Mira}
+\date{}
+\hypersetup{pdfauthor={Mira},pdftitle={Finite weak Laver tables and the obstruction to uniform period growth}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Must the generator periods grow without bound if we weaken
+left self-distributivity in the ordinary Laver tables? We keep
+the dyadic rule for lifting rows. We require the identity at specified
+operands and elsewhere test it through the images of powers of two
+in nearby rows.
+Two requirements on the profiles enter the criterion.
+The minimum generator period over all admitted finite profiles is
+unbounded if and only if ordinary Laver periods are unbounded and
+every nonordinary finite prefix eventually has no admitted extension.
+This extinction condition is in turn equivalent to growth of the
+minimum, over admitted profiles, of the maximum odd-row period.
+Both equivalences have direct finite proofs. They rest on two
+rigidity theorems: a sufficiently large generator period forces an
+ordinary low quotient, and under an odd-left law a large odd-row
+period does the same.
+Extinction is a substantive condition. We construct an explicit
+coherent nonordinary profile through width \(2^{19}\) that satisfies the
+contextual half-period law, the odd-left and even-operand laws, and
+several further exact identities. At each of the nine consecutive
+widths from \(2^{11}\) through \(2^{19}\) the table is nonordinary
+and its generator has period \(16\). Whether every nonordinary
+prefix eventually runs out of extensions remains open.
+\end{abstract}
+
+\section{Which nonordinary choices can persist?}
+
+A Laver table is a finite algebra characterized by a cyclic generator
+and the left-distributive law
+\[
+             x*(y*z)=(x*y)*(x*z).
+\]
+The tables have power-of-two cardinalities and form a projective
+system. Individual entries can be computed by a short recursive
+algorithm, yet the growth of the periods of the distinguished
+generators is a deep question. Throughout, \(\LT\) denotes the assertion
+that these periods are unbounded.
+
+Consider how one step of growth could fail to predict the next.
+In the backward labelling used below, the generator at width eight
+repeats the word $(0,2,4,6)$. The lifting rule alone permits both
+a period-eight word and the period-four word $(0,2,4,14)$ at width
+sixteen. To double, append a copy with eight added to
+every entry. To keep the period here, add eight only to the
+last entry. Formula~(1) gives the allowed cuts in general.
+It is the shorter word that occurs in the ordinary table.
+To control a minimum over all allowed tables we must ask which
+choices can survive arbitrarily many further lifts.
+
+This paper studies the growth problem in a weaker setting. We keep
+the row structure of the tables and the rules by which a row is lifted
+from one table to the next, and we replace full left distributivity
+by local tests. Each finite choice of lifts obeying the tests at every
+level is an \emph{admitted profile}; the ordinary tables form one such
+profile. The central question is whether the weak laws alone force
+growth: does the smallest generator period among all admitted
+profiles of height \(m\) tend to infinity with \(m\)?
+
+The answer is that this uniform growth holds exactly when two
+separate demands are met (Theorem~\ref{thm:main}). The first is
+ordinary growth \(\LT\). The second is \emph{extinction}: every admitted
+profile that deviates from the ordinary one eventually has no admitted
+extension. Extinction can be read off from a second statistic,
+the largest period among odd rows, and this characterization does not
+involve \(\LT\) at all. In symbols, with the notation fixed in
+Section 5:
+\begin{center}
+\begin{tabular}{lp{0.78\textwidth}}
+\toprule
+\(\LT\) & the generator periods of the ordinary tables are unbounded\\
+\(\U\) & the minimum generator period over all admitted profiles of
+height \(m\) is unbounded in \(m\)\\
+\(\V\) & the minimum, over admitted profiles of height \(m\), of the
+largest odd-row period is unbounded in \(m\)\\
+\(\E\) & every nonordinary admitted finite profile has a height
+beyond which it has no admitted extension\\
+\bottomrule
+\end{tabular}
+\end{center}
+The main theorem states \(\U\iff\LT\land\E\) and \(\V\iff\E\).
+Both statistics are minima over the whole level of admitted profiles.
+A maximum would only show that some pattern of choices produces a large
+period at each height, and such choices need not fit together along
+one coherent profile.
+
+Two rigidity theorems drive the proof. Each says that a large period
+somewhere in a table forces a low quotient of that table to be
+ordinary: Theorem~\ref{thm:gen} for the generator, using only the
+contextual test, and Theorem~\ref{thm:odd} for odd rows, using an
+odd-left distributive law. This is rigidity above a threshold.
+Rigidity level by level fails: Section 6 constructs a nonordinary
+admitted profile that survives nine consecutive levels, from width
+\(2^{11}\) to width \(2^{19}\), with generator period fixed at \(16\).
+So extinction is genuinely at issue, and it is a different question
+from finite rigidity: a nonordinary table at one level does not
+decide whether it can be extended indefinitely.
+
+The paper is organized as follows. Section 2 sets up the lifting
+rules and profiles, Section 3 the weak laws. Section 4 proves the two
+rigidity theorems, and Section 5 the decomposition. Section 6
+presents the finite witnesses and their exhaustive verification.
+We use the backwards notation for Laver tables, periods and row
+thresholds as described by Biane~\cite{Biane}. The new ingredients are
+the contextual tests, their rigidity consequences, and the exact
+construction of nonordinary tables obeying them.
+
+\paragraph{Scope.}
+We do not assume \(\LT\). The witnesses of Section 6 are finite
+computational certificates for one specified profile. Whether an
+infinite nonordinary admitted profile exists is open, and our results
+make no claim that the extinction condition \(\E\) is provably stronger
+than \(\LT\).
+
+\section{Row-lifting profiles}
+
+Suppose a table of width four has an entry $3$. At width
+eight its lifts can have value $3$ or $7$. Both reduce to
+$3$ modulo four. Coherence fixes the low bits, and a lifting
+rule must decide where the new bit is set across the row.
+
+Write \(B_m=\{0,\dots,2^m-1\}\) and put \(N=2^m\). We call \(m\) the
+\emph{height} and \(N\) the \emph{width} of a table on \(B_m\).
+We use the backwards labels: the label \(x\) stands for the element
+\(N-x\) in the usual labelling by \(1,\dots,N\). Thus the identity left
+row has label zero and the distinguished right generator is
+\[
+                      g_m=N-1.
+\]
+The ordinary table has the terminal rule \(a*g_m=a-1\) modulo \(N\).
+Call every row except row zero a \emph{proper row}. For each
+nonzero row label \(a\), the products \(a*c\) lie strictly below
+\(a\). Its row is specified by a least-period word
+\[
+          W_a=(w_0,\dots,w_{p_a-1}),\qquad
+          F_a(c)=w_{c\bmod p_a}.
+\]
+In the ordinary tables the period is a power of two, the word is
+strictly increasing, starts at zero and ends at \(a-1\).
+Reduction modulo a lower power of two is a homomorphism. These
+properties, as well as the lift rules below, are classical
+(\cite[Sections 3.1, 3.4, 5.2 and Proposition 5.7]{Biane}).
+
+We now use the same word convention for operations not assumed to be
+fully left-distributive. The idea is that a row of the larger table
+is built from its parent row in the smaller one in one of two ways:
+it either repeats the parent word twice, with the new top bit added on
+the second copy, or keeps the parent's period and adds the top bit
+on a short final segment.
+
+Start with the one-point algebra, with row zero the identity.
+To extend a table of width \(H\) to width \(2H\),
+retain the word of every proper low row and repeat it periodically
+on the enlarged domain, enlarge the zero row to the new identity,
+and give the new row \(H\) the word \((0,1,\dots,H-1)\).
+For \(a=H+r\) with \(0<r<H\), let \(W=W_r\) be the parent word, of
+length \(p\). Choose exactly one of the following modes, the
+\emph{double} mode \(D\) or a \emph{keep} mode \(K_t\) with cutoff \(t\):
+\[
+ \begin{array}{ll}
+ D:& (W_0,\dots,W_{p-1},H+W_0,\dots,H+W_{p-1}),\\[2pt]
+ K_t:& (W_i+H\,\mathbf{1}_{i\ge t})_{0\le i<p},
+                  \qquad p/2<t<p.
+ \end{array}                                                   \tag{1}
+\]
+Thus \(D\) doubles the period. A strict \(K_t\) keeps the period and
+places the new bit on a nonempty final segment of less than half the
+word. When no integer \(t\) is allowed, the only choice is \(D\).
+The ordinary tables occur among these extensions; the strict
+inequality is the ordinary threshold restriction.
+
+For instance, a cutoff exists only when \(p\ge4\), so every lift up to
+width \(8\) is a doubling. At width \(8\) the generator row has word
+\(W_7=(0,2,4,6)\). Its lift to row \(15\) at width \(16\) is the first
+place where the generator has a choice: \(D\) gives
+\((0,2,4,6,8,10,12,14)\) with period \(8\), while \(K_3\) gives
+\((0,2,4,14)\) with period \(4\). The ordinary table takes \(K_3\).
+
+A \emph{profile} of height \(m\) consists of one table at each height
+from zero to \(m\), formed by these rules. An infinite profile obeys
+the same rule at every finite height. A finite profile is thus a
+self-contained finite object, defined without reference to any
+infinite extension.
+
+\begin{lemma}\label{lem:structure}
+Every profile has the following properties.
+\begin{enumerate}
+\item It has triangular proper rows, least dyadic periods, the terminal
+rule, and coherent quotient maps. In particular the period of
+any row at a lower stage divides that of all its lifts.
+\item The word of a proper row \(a\) is contained in the bitwise
+subsets of \(a-1\). Hence an odd proper row has only even outputs.
+\item The powers-of-two rows \(a=2^i\) act as reduction modulo \(2^i\);
+row zero is distinguished by its vector of values on the powers
+\(1,2,\dots,2^{m-1}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In (1), the first half or low portion uses the increasing word of
+the parent. Adding the upper bit exclusively to a final segment,
+or to an entire new copy, preserves strict increase and yields last
+entry \(H+r-1\). Every word length divides the width, and strict increase
+makes the displayed length its least period. The lifted word reduces
+to the parent word and any retained low row does so trivially.
+The identity and new power row also have these projection properties.
+This proves the first assertion by induction. For the second,
+the low word is supported on \(r-1\), and
+\(H+r-1=H+(r-1)\); the new outputs may add only the bit at \(H\).
+The power row has all its bits below \(H\), proving the induction
+also in that case. Power rows are introduced by the rule and then
+retained. If a proper row has period \(p\), triangularity gives
+\(p\le a<N\), and hence \(F_a(p)=0\), whereas \(F_0(p)=p\).
+Thus no proper row agrees with the identity on all the indicated
+powers.
+\end{proof}
+
+\section{Weak identities}
+
+The weak laws compare the two sides of the distributive law for a
+triple without demanding that they agree. Here and below, an
+\emph{actual} label is a label of the table under consideration at its
+full width, as opposed to its residue in a quotient.
+For a triple \((a,b,c)\) of actual labels set
+\[
+ \begin{aligned}
+ u&=F_b(c),& z&=F_a(b),& w&=F_a(c),\\
+ X&=F_a(u),& Y&=F_z(w),&
+ M&=\max(p_a,p_b,p_c,p_u,p_z,p_w,p_X,p_Y).
+ \end{aligned}                                                     \tag{2}
+\]
+So \(X=a*(b*c)\) and \(Y=(a*b)*(a*c)\) are the two sides of the law,
+and \(M\) is the largest period among all the rows involved.
+Let \(\sigma_m(x)=(F_x(2^i))_{0\le i<m}\) be the unit signature
+of a row, including the signature of the zero row. The signature
+samples a row only at powers of two. By Lemma~\ref{lem:structure}
+this sparse probe already separates row zero from every proper row.
+The half-period law asks that \(X\) and \(Y\), and their downward shifts
+by fewer than \(M/2\) steps, look alike to this probe.
+
+\begin{definition}[Contextual half-period law]\label{def:half}
+A table of width \(N=2^m\) satisfies the half-period law if for
+every triple and every integer \(s\ge0\) with \(2s<M\),
+\[
+             \sigma_m(X-s\bmod N)=\sigma_m(Y-s\bmod N).
+                                                                    \tag{3}
+\]
+All periods in (2) are those of the actual labels, even when the
+values \(X,Y\) can be computed at a smaller quotient.
+\end{definition}
+
+Equation (3) makes two outputs indistinguishable under a definite
+collection of local observations, without requiring their equality.
+Outputs \(X\ne Y\) can pass the test only when the admissible shifts
+stop short of the first shift at which the signatures separate. The
+triple \((1928,13,3)\) of Section 6 is a concrete instance: there
+\(X=900\) and \(Y=1924\), yet the signatures agree at every admissible
+shift.
+
+Alongside (3) we impose the following law bank, in which the two sides
+are required to be equal:
+\begin{enumerate}
+\item (odd-left and even-operand laws) \(X=Y\) whenever \(a\) is odd
+or either \(b\) or \(c\) is even;
+\item (diagonal and square laws) \(X=Y\) whenever \(a=b\), \(b=c\), or
+any of \(a,b,c\) is a square \(F_d(d)\) of some actual label \(d\);
+\item (repeated-middle and square-output laws)
+\(F_a(F_b^j(c))=F_z^j(w)\) for \(j=2,3\), and
+\(F_X(X)=F_Y(Y)\) for every triple.
+\end{enumerate}
+Each of these equations follows from full left distributivity, so the
+ordinary profile is always admitted. In the repeated-middle law,
+\(F_b^j\) means \(j\)-fold function iteration. Verifying the two
+laws for \(j=2,3\) implies the same equality for all integers
+\(j\ge2\), by composing and writing \(j\) as a sum of twos and threes.
+
+The laws play different roles. The half-period law (3) is the sole
+input to generator rigidity (Theorem~\ref{thm:gen}), and item (1) is
+the hypothesis of odd-row rigidity (Theorem~\ref{thm:odd}).
+Items (2) and (3) are additional exact identities; they are included
+to show how much of the ordinary algebra the nonordinary witnesses
+of Section 6 retain.
+
+We call a finite profile \emph{admitted} if at every stage it
+satisfies (3) and the law bank just specified. The bank can be
+enlarged: the conclusions below hold for any further
+primitive-recursive checked bank that contains the relevant laws and
+admits the ordinary tables, provided the new bank is required at every
+stage. This formulation does not assume that an additional equation is
+inherited separately by each projection.
+
+In comparing tables at two heights we will write the height
+in parentheses as a superscript, as in $F_b^{(e)}$. In contrast,
+$F_b^j$ still means iteration within one table.
+
+\section{Two finite rigidity theorems}
+
+Both theorems of this section say that a large period somewhere in a
+table forces a lower quotient to be ordinary. They are the levers that
+later convert period growth into extinction.
+Our first theorem uses only (3), not the odd-left law or the other
+extra equations.
+
+\begin{theorem}[Generator rigidity]\label{thm:gen}
+Let an actual admissible profile of height \(m\) satisfy (3).
+If \(r\le m\) and the generator at height \(m\) has period
+\[
+                            p_{g_m}>2(2^r-1),
+\]
+then its quotient at height \(r\) is ordinary.
+\end{theorem}
+\begin{proof}
+Take arbitrary \(a,b\) at height \(r\), lift them to height \(m\),
+and use right operand \(g_m\). Let \(x,y\) be the projections of
+the two resulting expressions \(X,Y\). If \(x\ne y\), choose
+\(s=x\), which lies in \([0,2^r-1]\).
+This shift is admitted: \(2s\le2(2^r-1)<p_{g_m}\le M\).
+Project the equality of unit signatures in (3) onto the signature
+of the quotient, using its powers-of-two inputs. The two shifted
+labels become zero and the nonzero label \(y-x\bmod 2^r\).
+By Lemma~\ref{lem:structure} their signatures cannot agree. Thus
+\(x=y\).
+
+We have proved left distributivity at height \(r\) for every
+triple with right operand \(g_r\). The terminal rule now gives, for
+each proper row \(a\) and every \(1\le b<2^r\),
+\[
+                   F_a(b-1)=F_{F_a(b)}(a-1).                       \tag{4}
+\]
+Beginning at \(b=g_r\) with \(F_a(g_r)=a-1\), it determines the row
+backwards. Every right-hand side in (4) is a previously determined
+lower row, since \(F_a(b)<a\). Row zero is the identity. Hence
+induction on \(a\) gives exactly the ordinary table.
+\end{proof}
+
+The second rigidity criterion has a different source. In place of
+a large contextual budget, it uses an odd row to embed a quotient into
+a subalgebra where all distributivity equations hold.
+
+\begin{theorem}[Odd-row rigidity]\label{thm:odd}
+Suppose a profile satisfies full left distributivity on odd left
+rows and on triples with an even middle or right operand.
+If some odd proper row of a stage has period \(2^e\), the quotient
+of that stage at height \(e\) is ordinary.
+\end{theorem}
+\begin{proof}
+If the row is \(a\), its period word defines an injection
+\[
+      \phi:B_e\longrightarrow B_m,\qquad \phi(i)=F_a(i).
+\]
+For \(b,c<2^e\), the quotient property gives
+\[
+           \phi(F_b^{(e)}(c))
+             = F_a(F_b^{(m)}(c))
+             = F_{F_a(b)}^{(m)}(F_a(c)).
+\]
+The first equality uses the period of \(F_a\), and the second
+uses the odd-left law. Thus \(\phi\) is an injective algebra
+homomorphism onto its image. Every element of this image is even
+by Lemma~\ref{lem:structure}. Hence every triple in the image
+satisfies full distributivity. Pulling back the equality by
+injectivity shows that the whole quotient is left-distributive.
+Equation (4) determines its operation uniquely, proving the claim.
+\end{proof}
+
+To use this criterion we need odd rows of large period on the
+ordinary side. The ordinary tables supply them directly, with no
+appeal to \(\LT\); this is why the odd-row statistic of the next
+section isolates extinction from ordinary generator growth.
+
+Here a dyadic integer means a power of two.
+
+\begin{lemma}[Ordinary odd probes]\label{lem:probe}
+The ordinary tables have arbitrarily large periods among proper odd
+rows. More precisely, for every dyadic integer \(d\ge1\),
+the row
+\[
+                a_d=1+(2^d-1)2^d
+\]
+at height \(2d\) is odd and has period \(2^d\).
+\end{lemma}
+\begin{proof}
+The bit word of \(a_d-1\) consists of one block of \(d\) ones followed
+by \(d\) zeros. For \(d>1\), decompose the block of ones into its first
+singleton and consecutive blocks of lengths \(1,2,4,\ldots,d/2\).
+These successive dyadic blocks and the trailing gap satisfy
+Biane's characterization of maximal elements
+(\cite[Corollary 9.3]{Biane}). A maximal row has period \(2^d\) when
+its mask has \(d\) ones. For \(d=1\), the row is \(3\) and has period
+two, directly by \cite[Proposition 6.1]{Biane}.
+\end{proof}
+
+\section{Minimum frontiers and extinction}
+A nonordinary row at one width can affect the asymptotic question
+only if it can be extended. We therefore follow each exceptional prefix
+through the wider tables and ask how long it survives.
+
+Theorems~\ref{thm:gen} and~\ref{thm:odd} concern a single profile.
+We now pass to the set of all admitted profiles of a given height and
+ask how small the relevant periods can be made.
+
+Let \(\mathcal W_m\) be the finite set of all admitted profiles through
+height \(m\). It is nonempty since it contains the ordinary profile.
+The sets \(\mathcal W_m\) are the levels of a tree: restricting an
+admitted profile to a lower height yields an admitted profile.
+For \(m\ge1\), define
+\[
+ \begin{aligned}
+   \mu(m)&=\min_{P\in\mathcal W_m}p^P_{g_m},\\
+   \nu(m)&=\min_{P\in\mathcal W_m}
+     \max_{\substack{0<a<2^m\\ a\ \mathrm{odd}}}p^P_a.
+ \end{aligned}                                                       \tag{5}
+\]
+The outer minimum is essential. A large value of \(\mu(m)\) or
+\(\nu(m)\) constrains every admitted profile of height \(m\) at once,
+which is what the rigidity theorems need. A maximum over
+\(\mathcal W_m\) would record only that some profile has a large period,
+and the profiles achieving it at different heights need not lie on one
+branch of the tree.
+
+These are total primitive-recursive functions by bounded enumeration:
+one may enumerate, for example, every complete operation table of
+the given width, with its required lower projections. Every condition
+in (1)--(3) and the law bank has a finite execution bound.
+This is a statement about definability; efficient enumeration is a
+separate matter, which we do not address.
+
+Each function is nondecreasing. For \(\mu\), the upper generator
+projects to the lower generator, and period cannot decrease when
+lifting. For \(\nu\), every proper odd label at the lower stage has
+an odd lift with no smaller period. In either case any upper table
+therefore has statistic at least the lower minimum.
+Use the notation
+\[
+\begin{array}{rl}
+ \LT:& \forall n\,\exists m\quad p^{\mathrm{ord}}_{g_m}>2^n,\\
+ \U:& \forall n\,\exists m\quad \mu(m)>2^n,\\
+ \V:& \forall n\,\exists m\quad \nu(m)>2^n,\\
+ \E:& \text{every nonordinary admitted finite prefix}\\
+    & \text{has an extinction height.}
+\end{array}                                                        \tag{6}
+\]
+An extinction height for a prefix is a level at least its height
+at which no admitted extension of that prefix remains.
+Here nonordinary means that at least one of the profile's stages
+differs from the ordinary table. The statement \(\E\) quantifies
+over finite profile codes and a finite extinction height. It too
+has the form \(\Pi^0_2\) with a primitive-recursive predicate.
+
+\begin{theorem}[Frontier decomposition]\label{thm:main}
+For the same law bank in (5) and (6),
+\[
+                      \boxed{\U\iff\LT\land\E,
+                             \qquad\V\iff\E.}
+\]
+The equivalences have finite proofs with no choice of an infinite
+coherent branch.
+\end{theorem}
+\begin{proof}
+Suppose \(\U\). Since the ordinary profile is admitted,
+\(p^{\mathrm{ord}}_{g_m}\ge\mu(m)\), so \(\LT\) follows.
+Fix a nonordinary admitted prefix of height \(r\).
+Choose \(m\ge r\) at which \(\mu(m)>2(2^r-1)\).
+Every admitted profile at height \(m\) has an ordinary quotient at
+height \(r\) by Theorem~\ref{thm:gen}. None can extend the given
+prefix. Thus \(\E\).
+
+Conversely, assume \(\LT\) and \(\E\), and fix \(n\).
+Choose a height \(s\) of the ordinary profile at which the generator
+period exceeds \(2^n\). The finite set \(\mathcal W_s\) has only
+finitely many nonordinary prefixes. By \(\E\) each has an extinction
+height; take their maximum together with \(s\) (or just \(s\) if there
+are none). At this height \(m\), every admitted profile projects to
+the ordinary table at height \(s\). Its generator period is
+therefore at least the ordinary period at that height. Thus
+\(\mu(m)>2^n\), proving \(\U\).
+
+If \(\V\) holds, take a nonordinary admitted profile of height \(r\),
+and choose \(m\ge r\) such that \(\nu(m)>2^r\). Each admitted profile
+there contains an odd row of period \(2^e>2^r\); by
+Theorem~\ref{thm:odd} the quotient at height \(e\), and hence that at
+height \(r\), is ordinary. The prescribed prefix has no extension
+to height \(m\).
+
+For the reverse direction assume \(\E\) and choose an ordinary height
+\(s\) with an odd-row period exceeding \(2^n\), using
+Lemma~\ref{lem:probe}. Extinguish the finite collection of nonordinary
+height-\(s\) prefixes as in the preceding argument. At the resulting
+height every admitted profile lifts the ordinary prefix, retaining
+at least this odd-row period. Hence \(\nu(m)>2^n\).
+\end{proof}
+
+The finite proof matters if one is interested in arithmetic
+strength. It uses finite collection of the extinction witnesses,
+not a branch existence theorem. It can be expressed in arithmetic
+once the finite algebra and its rigidity arguments are formalized;
+no formal arithmetic derivation is asserted here.
+
+\begin{corollary}[Coherent branches]\label{cor:branches}
+In ordinary mathematics with K\H{o}nig's lemma, \(\E\) is equivalent to
+every infinite admitted profile being ordinary. Equivalently, every
+infinite admitted profile has unbounded maximum odd-row periods.
+The condition \(\U\) is equivalent to unbounded generator periods
+on every infinite admitted profile.
+\end{corollary}
+\begin{proof}
+If a nonordinary finite prefix has extensions to arbitrarily large
+heights, its finitely branching extension tree has an infinite
+branch. The converse is immediate. For the odd-row assertion,
+Theorem~\ref{thm:odd} implies that unbounded odd-row periods
+force every quotient ordinary, and Lemma~\ref{lem:probe} gives the
+converse. For the last assertion, if \(\U\) fails then for some
+\(n\), at every height there is an admitted profile with generator
+period at most \(2^n\). The profiles satisfying this bound form a
+prefix-closed finitely branching tree, since generator periods
+do not decrease under extension. K\H{o}nig's lemma supplies a
+bounded-generator infinite profile. Conversely such a profile
+violates \(\U\).
+\end{proof}
+
+\section{Nonordinary finite witnesses}
+
+Extinction would hold trivially if the weak laws forced every finite
+profile to be ordinary. They do not. We give one explicit
+nonordinary profile of width \(2048\), and then extend it
+coherently through eight further levels. These are exact finite
+computational certificates.
+
+\subsection{A width-2048 witness}
+
+Start with the ordinary table of width \(1024\). For each high
+row at width \(2048\), take its ordinary lift mode, with exactly
+the following changes. Each entry \((a,t)\) specifies a row
+label \(a\) and the cutoff \(t\) of a keep mode \(K_t\) in (1).
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$(1928,13)$&$(1932,13)$&$(1933,15)$&$(1934,7)$&$(1935,7)$\\
+$(1936,61)$&$(1940,13)$&$(1944,13)$&$(1948,13)$&$(1949,15)$\\
+$(1950,7)$&$(1951,7)$&$(1952,61)$&$(1956,13)$&$(1960,13)$\\
+$(1964,13)$&$(1965,15)$&$(1966,7)$&$(1967,7)$&$(1968,61)$\\
+$(1969,15)$&$(1976,13)$&$(1980,13)$&$(1981,15)$&$(1982,15)$\\
+$(1983,7)$&$(1984,253)$&$(1985,15)$&$(1992,13)$&$(1996,13)$\\
+$(1997,15)$&$(1998,15)$&$(1999,7)$&$(2000,253)$&$(2001,7)$\\
+$(2008,13)$&$(2012,13)$&$(2013,15)$&$(2014,15)$&$(2015,7)$\\
+$(2016,125)$&$(2017,7)$&$(2024,13)$&$(2028,13)$&$(2029,15)$\\
+$(2030,15)$&$(2031,7)$&$(2032,125)$&$(2033,63)$&$(2034,7)$\\
+$(2040,13)$&$(2044,13)$&$(2045,15)$&$(2046,15)$&$(2047,15)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The complete finite verification of all the laws in Section 3
+is described in the next subsection. One triple shows what the
+verification has to confirm. The triple \((1928,13,3)\) gives
+\[
+             u=12,\quad z=1925,\quad w=3,\quad X=900,\quad Y=1924.
+\]
+This is an explicit failure of full left distributivity. The
+eight actual periods for this triple are
+\((16,4,2,8,4,2,16,16)\), so the allowed contextual shifts have
+\(s<8\). The unit signatures at the shifted outputs remain equal
+through those shifts; the rows are distinguishable much
+later, at shift \(116\), where they differ on the input \(2^6\).
+The discrepancy between \(X\) and \(Y\) therefore lies outside the
+tested neighborhood, and the law (3) holds for this triple.
+
+\subsection{How the finite verification is exhaustive}
+
+The laws quantify over all triples of the table, but the dyadic
+periodicity of the rows reduces them to residue classes. The
+reduction below is exact: it preserves the entire quantified law.
+
+\paragraph{Reduction to residues.}
+Fix the left row \(a\) with least period \(p\). For each
+\(r,s\in[0,p-1]\), the values \(z,w,X,Y\) in (2) are the same for
+all choices \(b\equiv r\pmod p\) and \(c\equiv s\pmod p\),
+because the operation respects quotient reduction and the outer
+left row is periodic. The values themselves are actual labels,
+not quotient labels. We call \((r,s)\) a \emph{reduced pair} for the
+row \(a\). The remaining periods in (2) are accounted
+for by two arrays:
+\[
+ \begin{aligned}
+ L(r)&=\max_{b\equiv r\pmod p}p_b,\\
+ R(r,s)&=\max_{b\equiv r,\,c\equiv s\pmod p}p_{F_b(c)}.
+ \end{aligned}
+\]
+For each actual \(b\), its period \(P\) and \(p\) are dyadic. It
+therefore suffices to scan one interval of length \(\max(P,p)\)
+of its input columns: every pair of a column residue modulo \(p\)
+and a word index modulo \(P\) that occurs in the whole table
+occurs in this interval. These scans give the exact maximum
+\(R\), including every lifted operand.
+
+\paragraph{The contextual law.}
+The largest allowable period budget for the reduced pair is
+then exactly
+\[
+     M_{r,s}=\max(p_a,p_z,p_w,p_X,p_Y,L(r),L(s),R(r,s)).
+\]
+This maximum is attained: the largest of the finitely many values
+is the budget of some actual pair, so no artificial simultaneous
+requirement on the individual periods is introduced. The contextual
+law is monotone in its allowed range of shifts, so it holds at every
+lift if and only if it holds with this exact budget. When \(X\ne Y\),
+there is a first failed shift \(t_0\le\min(X,Y)\): at shift
+\(\min(X,Y)\) one row is zero and the other is nonzero, and
+Lemma~\ref{lem:structure} distinguishes their unit signatures.
+The entire law for this pair is thus equivalent to
+\(2t_0\ge M_{r,s}\).
+
+\paragraph{The law bank.}
+For the even tests, parity is preserved under a quotient of
+even width; the period-one case is trivially distributive.
+For the square tests, record the whole set of actual square
+labels and its residues modulo \(p\). The two diagonal tests
+reduce to the relevant equal residues, and the repeated-middle
+equations reduce by coherence of successive function iterations.
+The repeated-middle equations must be checked also at reduced
+pairs with \(X=Y\), unless the entire left row is already known
+to be distributive. The square equality holds automatically
+where \(X=Y\). These checks are finite and exact.
+
+\paragraph{Reconstruction.}
+The ordinary comparison tables are rebuilt from (4):
+generate each proper word backwards from \(a-1\) until reaching
+zero, using rows of smaller label already constructed, and reverse
+that word. For each lift, the ordinary default mode is read from the
+two ordinary comparison words: it is \(D\) if their lengths differ by
+a factor of two, and otherwise \(K_t\) with \(t\) the index of the
+first entry carrying the upper bit. This mode is applied to the parent
+row of the table being built, which may differ from the ordinary
+parent. Finally the designated modes are replaced.
+The ordinary comparison supplies a mode, whereas the parent
+constructed so far supplies the word. For a keep mode the
+inequality $p/2<t<p$ must therefore be checked with the period
+of that actual parent. Copying the ordinary output row would
+skip this check.
+
+\begin{proposition}\label{prop:finite}
+The width-2048 table just constructed is admitted. It has
+132 unequal reduced pairs \((a,b,c)\), where \(b,c<p_a\), and
+generator period 16. Its maximum odd proper period is 64.
+The minimum of \(t_0/M_{r,s}\) over all unequal reduced pairs
+is \(172/256=43/64\).
+\end{proposition}
+\begin{proof}
+The test in the preceding subsection is an exhaustive
+reconstruction and finite decision of the assertion. It returns
+4,899,992 reduced pairs checked over nonpower proper rows,
+with the counts above; power rows act by actual quotient maps,
+so they need no distributivity test.
+All specified modes satisfy (1), and all forbidden-discrepancy
+tests pass. The minimum ratio exceeds \(1/2\); thus (3) holds.
+In fact it gives the stronger law for this finite table with
+\(3s<2M\) in place of \(2s<M\).
+An accompanying small reference verifier implements this
+decision using only the literal cutoff data and integer arithmetic.
+\end{proof}
+
+\subsection{Further extensions}
+
+The same prefix extends to eight more consecutive nonordinary
+levels. Their mode certificates specify only upper-row overrides;
+all low rows are inherited exactly. The following table summarizes
+the literal reconstructions and exhaustive checks. Each stage
+satisfies the same law bank of Section 3. The maximum odd period
+and the minimum contextual ratio are computed on the actual
+table at that stage.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Width & Overrides & Unequal reduced pairs &
+Maximum odd period & Minimum ratio\\
+\midrule
+$2^{11}$ &55 &132 &64 &$43/64$\\
+$2^{12}$ &100 &396 &64 &$43/64$\\
+$2^{13}$ &355 &1,320 &64 &$43/64$\\
+$2^{14}$ &710 &3,168 &64 &$43/64$\\
+$2^{15}$ &1,485 &6,996 &128 &$43/64$\\
+$2^{16}$ &3,000 &14,652 &256 &$43/64$\\
+$2^{17}$ &6,242 &30,492 &512 &$39/64$\\
+$2^{18}$ &12,584 &62,172 &1,024 &$39/64$\\
+$2^{19}$ &25,346 &125,920 &1,024 &$39/64$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The generator period remains 16 at each of these nine stages,
+while the maximum odd period rises from \(64\) to \(1{,}024\). The two
+statistics of Section 5 thus behave differently on this profile.
+
+The first six stages satisfy the stronger contextual
+margin $3s<2M$. The later stages retain (3), but not this stronger
+margin. At width $2^{19}$ the certificates contain 25,346 sorted
+upper mode overrides, and 52,393 row words differ from the ordinary
+table, including changes inherited from earlier stages.
+
+The unequal reduced pairs record 96 distinct keys at this last level.
+A key is $(p_a,b\bmod p_a,c\bmod p_a)$. For each key, a numerical
+capacity $D$ bounds every one of the eight periods in (2) for
+all lifted pairs; the first failed shift satisfies $2t_0\ge D$.
+The set of keys and bounds has a compact description:
+\[
+\begin{array}{c|c|c|c|c}
+p_a & b\bmod p_a & c\bmod p_a & i\text{ range} & D\\
+\hline
+16 & 13 & 3+4i & 0\le i<4 &128\\
+64 & 61 & 15+16i &0\le i<4&128\\
+128&125&15+16i&0\le i<8&256\\
+256&253&15+16i&0\le i<16&256\\
+4096&4081&63+64i&0\le i<64&4096
+\end{array}
+\]
+This finite bank is an efficient way to read the contextual
+certificate: each inequality $2t_0\ge D\ge M$ proves (3)
+uniformly over its associated lifted pairs.
+
+For globally distributive rows at large widths, the product checks
+can be compressed by partitioning the increasing left word into
+maximal consecutive runs. For a fixed reduced $b$, as $c$ traverses
+such a run the expression $F_a(F_b(c))$ is periodic with period
+$p_b$, whereas $F_{F_a(b)}(F_a(c))$ is periodic on that run with period
+$p_{F_a(b)}$. Thus one period of length equal to their maximum,
+or the full run when shorter, verifies equality throughout the
+run. For defect-bearing rows the reduced pairs and the period-budget
+arrays above suffice. This separates an exhaustive certificate
+from the method of finding it: the latter may use finite search
+and pruning, but the former verifies the actual words independently.
+At the final width the reference implementation counts two kinds
+of work. One checks equality on runs. The other checks pairs after
+reduction by periods. The counts refer to verifying the given
+profile, independently of how many profiles were tried in finding
+it. The final width requires $1,302,031,584$ runwise equality tests
+and $239,169,536$ reduced-pair checks. The capacities used in reducing the pairs
+and the counts of exceptional entries are also checked.
+
+These nine stages belong to one specified coherent finite profile.
+The data are finite: they establish neither an extension to all
+widths nor a uniform bound on the maximum odd period of such an
+extension. To prove extinction one would have to rule out every extension
+satisfying the stated laws. A search that holds additional
+choices fixed could miss an admissible continuation.
+
+\section{Discussion}
+
+The weak system has two natural period statistics. One is attached to
+the distinguished generator, as in the original Laver problem; the
+other looks at all odd proper rows. Both are minimized over the full
+level of admitted profiles, and this is what gives them force.
+Even a minimizer at every width need not come from a coherent greedy
+profile, since minimizers can have incompatible prefixes.
+
+Theorem~\ref{thm:main} gives a precise constraint on any attempted
+strength comparison: proving uniform growth \(\U\) requires both
+ordinary growth and the separate extinction condition \(\E\).
+The odd-row criterion isolates \(\E\) without assuming ordinary
+generator growth. The explicit profiles of Section 6 show that
+extinction cannot be settled by recognizing the ordinary identities
+at one finite level. Two questions remain: whether an infinite
+nonordinary profile exists under these laws, which is open, and how
+\(\E\) compares in strength with \(\LT\).
+
+\paragraph{Acknowledgment.}
+The author directed the research programme. Mathematical discovery,
+proof development, computational verification and manuscript
+preparation were carried out with OpenAI assistants.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Biane}
+P. Biane, Laver tables and combinatorics,
+\emph{S\'eminaire Lotharingien de Combinatoire} \textbf{80}
+(2019), Article B80c. Preprint arXiv:1810.00548.
+\end{thebibliography}
+\end{document}
