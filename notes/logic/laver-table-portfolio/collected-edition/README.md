@@ -14,6 +14,7 @@ generating a witness, and proving that a witness exists.
 - [Editable LaTeX edition](volume.tex) — individual article sources below
 - [Build and link verification](build.py)
 - [Reusable Lean finite Laver table library](../../../../lean/laver-tools/README.md): checked finite table construction, projection and period laws; the stronger paper-specific results have their own proofs.
+- [Reusable Lean library for rank embeddings, measures and period bounds](../../../../lean/laver-embedding-periods/README.md): the explicit ambient numerical implication under the stated rank and measure hypotheses, not a formalization of the graph-bank or promoted-measure classifications.
 
 This is the thematic collected edition; each contribution remains an
 independent manuscript. The central open question is a natural deterministic

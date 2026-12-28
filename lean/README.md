@@ -39,3 +39,5 @@ Each project pins Mathlib locally. Run its build and audit commands from its own
 ## Laver tables
 
 - [LaverTools finite LD library](laver-tools/README.md) (Lean 4.36.0): computable canonical finite Laver tables, existence and uniqueness, homomorphic projections, least periods and adjacent period growth. No Mathlib dependency.
+
+- [LaverEmbeddingPeriods](laver-embedding-periods/README.md) (Lean 4.36.0): explicit full/relative-rank embedding and normal fine measure hypotheses imply canonical finite generator-period bounds. Depends on LaverTools, not Mathlib.
