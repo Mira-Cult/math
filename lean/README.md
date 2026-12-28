@@ -35,3 +35,7 @@ Each project pins Mathlib locally. Run its build and audit commands from its own
 - [Optional ε₀ and Goodstein compatibility](../notes/logic/arithmetic-clock-calibration/pa-e0-compat/README.md): imports the public ordinal code and the restricted clock only when explicitly requested.
 - [Optional published BMS compatibility](../notes/logic/arithmetic-clock-calibration/published-bm4-book/README.md): proves the same closed Z₂ source and runtime interface from Goucher’s pinned theorem, independently of the native core build.
 - [Optional first-order proof budget](../notes/logic/arithmetic-clock-calibration/pa-proof-budget/README.md): computes a guard from a finite PA(P) induction certificate, with checked clock labels under explicit arithmetic edge coverage.
+
+## Laver tables
+
+- [LaverTools finite LD library](laver-tools/README.md) (Lean 4.36.0): computable canonical finite Laver tables, existence and uniqueness, homomorphic projections, least periods and adjacent period growth. No Mathlib dependency.

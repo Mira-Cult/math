@@ -1,0 +1,42 @@
+Historical 4.33.0-rc1 source: 928424067dac687f757c82c5620c94c65d0285ba
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+All ten original Git blob hashes verified on extraction.
+Only Lean source changes:
+LaverTools/FiniteLD/Image.lean:29 if_pos -> ite_eq_left
+  old 10feff1bed6401b64f0a1db763b7dd104e380a87
+  new 964fb21a121996db113cdcee1219a398a9531eb7
+LaverTools/FiniteLD/Doubling/Build.lean:35,176 if_pos -> ite_eq_left; :48 if_neg -> ite_eq_right
+  old fce5ae62e9b5dc2b91305da186ffd727d3304061
+  new 264b24519806696fac621b0dae35f4aabd6a991b
+All other Lean sources exact original bytes. No declaration statements modified.
+lean-toolchain now leanprover/lean4:v4.36.0.
+First, unmodified source passed ordinary Lake with the four deprecation warnings and exact audit. Then updated source built strictly from scratch using a fresh LEAN_PATH output root, one thread, --trust=0 -DElab.async=false -DwarningAsError=true, in dependency order. The ordinary Lake clean build and strict audit subsequently passed without warnings. All eight new audit lines match historical AUDIT.receipt.
+
+PASS LaverTools/FiniteLD/Basic
+PASS LaverTools/FiniteLD/Image
+PASS LaverTools/FiniteLD/Necessary
+PASS LaverTools/FiniteLD/Doubling/Row
+PASS LaverTools/FiniteLD/Doubling/Build
+PASS LaverTools/FiniteLD/Doubling/Correct
+PASS LaverTools/FiniteLD/Canonical
+PASS LaverTools/FiniteLD
+PASS LaverTools
+'LaverTools.FiniteLD.unique_pointwise' depends on axioms: [propext, Quot.sound]
+'LaverTools.FiniteLD.residue_unique_pointwise' depends on axioms: [propext, Quot.sound]
+'LaverTools.FiniteLD.Doubling.dyadic_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverTools.FiniteLD.Doubling.canonical_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverTools.FiniteLD.Doubling.canonical_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverTools.FiniteLD.Doubling.canonical_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverTools.FiniteLD.Doubling.canonical_has_least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverTools.FiniteLD.Doubling.first_phase_stay_or_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Audit
+✔ [2/20] Built LaverTools.FiniteLD.Basic (652ms)
+✔ [4/20] Built LaverTools.FiniteLD.Doubling.Row (1.1s)
+✔ [6/20] Built LaverTools.FiniteLD.Image (762ms)
+✔ [8/20] Built LaverTools.FiniteLD.Necessary (358ms)
+✔ [10/20] Built LaverTools.FiniteLD.Doubling.Build (620ms)
+✔ [12/20] Built LaverTools.FiniteLD.Doubling.Correct (670ms)
+✔ [14/20] Built LaverTools.FiniteLD.Canonical (815ms)
+✔ [16/20] Built LaverTools.FiniteLD (222ms)
+✔ [18/20] Built LaverTools (182ms)
+Build completed successfully (20 jobs).
