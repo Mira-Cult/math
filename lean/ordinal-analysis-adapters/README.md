@@ -2,11 +2,27 @@
 
 These **separate** packages instantiate the [theory-neutral contracts](../ordinal-analysis/OrdinalAnalysis/Operational.lean), [comparison and proof contracts](../ordinal-analysis/OrdinalAnalysis/Spec.lean), and [rank calibration](../ordinal-analysis/OrdinalAnalysis/Calibration.lean). Build from the individual subdirectory with its own Lean 4.36.0 toolchain, using `lake build`. Do not treat the parent directory as one Lake package.
 
-The table distinguishes exact witnesses (✓), scoped/conditional evidence (◐), and absent capabilities (—). A blank is not an impossibility theorem. Each row refers to the stated representation and source theory, not all possible analyses of that theory.
+The first table describes **published Lean evidence**, with links to the actual witnesses or directly checked sources. ✓ = checked at the named scope; ◐ = a related, weaker or conditional witness; — = not supplied by that particular representation/package. Neither ◐ nor — means the corresponding classical mathematical result is unknown. Each row names a theory **and its analysis**, not the theory in isolation. Consult the separate [classical PA comparison](#classical-peano-arithmetic) before interpreting missing operational fields.
+
+## What each column means
+
+| Capability | What it establishes |
+|---|---|
+| Order/WF | Specifies legal ordinal codes and strict comparison, and proves external well-foundedness (or rooted accessibility when explicitly scoped). This is not an internal proof of the entire well-order in the analyzed theory. |
+| PR comparison | Supplies literal primitive-recursive syntax/codes and proves that numerical decisions agree with legality and comparison. A terminating Boolean Lean function alone is weaker. |
+| Source compile / proof family | Transforms source derivations to accepted target data, or supplies a family of accepted proofs. The row notes whether this is an actual extractor or a proof of existence; those are different. |
+| Normalization | Produces or proves existence of a normal proof in the designated calculus, with the specified judgment preserved. Infinitary cut elimination and source-linked finite editing are different instances. |
+| Rank calibration | Compares ranks/positions with independently specified target strength; exact calibration needs both the upper bound and cofinality (or the equivalent exact supremum). |
+| Resource laws | Bounds a specified cost or accounts for a resource in actual admitted histories. A bound on arithmetic witnesses is useful, but not identical to a sharp runtime bound or funded queue. |
+
+See the [detailed capability catalogue](CAPABILITIES.md) for the Lean structure names and further distinctions: exact and cofinal embeddings, limit ports, numerical drivers, literal weak-base proofs, witness bounds, independence, and sharp accounting.
+
+## Published Lean witness matrix
 
 | Analysis | Order/WF | PR comparison | Source compile / proof family | Normalization | Rank calibration | Resource laws |
 |---|---|---|---|---|---|---|
-| PA conventional (direct [PAAnalysis](../pa-analysis/PAAnalysis.lean), not neutral adapter) | ◐ | — | ✓ | ✓ | — | ◐ |
+| PA, conventional ε₀ analysis (direct [PAAnalysis](../pa-analysis/PAAnalysis.lean), not neutral adapter) | ✓ | ◐ (Boolean CNF comparator) | ✓ (existence) | ✓ (infinitary) | ◐ (separate PA(P) spectrum below) | ◐ (witness bounds) |
+| PA(P), exact numerical order presentations ([public spectrum](../../notes/logic/arithmetic-clock-calibration/pa-vector-interval/README.md)) | ✓ | ✓ (fixed-cut code) | ✓ (literal TI proof constructor) | — | ✓ ([ω, ε₀) for the stated class) | — |
 | Buchholz (direct [BuchholzOrdinals](../buchholz-ordinals/BuchholzOrdinals.lean), licensed variants) | ◐ | — | ◐ | ◐ | — | ◐ |
 | Graded clock machine | ✓ | ✓ | — | — | ◐ (machine rank ceilings) | — |
 | Finite-order source calculus | — | — | ◐ (admission) | — | — | — |
@@ -26,3 +42,23 @@ Exact source locators:
 The finite-order theory calibration leaf is not part of this source release. The graded-clock row concerns the clock machine and its rank ceilings; it is not a theorem identifying the supremum of the provable well-orders of a theory.
 
 The contracts deliberately separate Lean termination from primitive-recursive representation and from an object-theoretic weak-base proof. The latter is not attached merely by proving host-language well-foundedness.
+
+
+## Classical Peano arithmetic
+
+PA is the classical reference example of an ordinal analysis. Its proof-theoretic ordinal is ε₀ in the usual transfinite-induction calibration. A blank in the table above should **not** imply that PA has an unsolved classical ordinal-analysis problem. The familiar analysis supplies the following results; the right column separates them from the particular executable Lean interfaces in this release.
+
+| Mathematical capability | Classical PA result | Public Lean evidence in this repository |
+|---|---|---|
+| Linear well-order and notation | Cantor normal form terms below ε₀, externally well-ordered, with effective ordinal comparison. | ✓ [RawE0, E0, RawE0.ltb, E0.wf_lt](../pa-analysis/PAAnalysis/Ordinal.lean). |
+| Primitive-recursive coding | Conventional primitive-recursive ordinal notation and comparison, used in numerical proof reduction. | ◐ Direct RawE0.ltb is checked Boolean code; ✓ [separate PA(P) exact PR comparisons](../../notes/logic/arithmetic-clock-calibration/pa-vector-interval/README.md) construct Section.bake and verify its literal semantics. Not yet one ArithmeticDecision instance for RawE0. |
+| Proof transformation and cut elimination | Gentzen/Schütte infinitary proof reduction and cut elimination; the finite PA source proof supplies an ordinal bound. | ✓ [embed_pa, pa_to_cutFree](../pa-analysis/PAAnalysis/ProofTheory/PAEmbed.lean) and [cut_elim](../pa-analysis/PAAnalysis/ProofTheory/InfProof.lean). These are checked existence/derivability results for InfProof, not an executable tree extractor in Type. |
+| Weak-base descent / consistency | A primitive-recursive reduction and ordinal assignment convert a hypothetical contradiction proof into a descending sequence; weak-base reasoning and external well-foundedness are separate. | ◐ The PA infinitary analysis is checked; an actual object-PRA proof of the exact PA machine's numerical descent, with a linked NumericDriver and WeakBaseSpec, is not asserted by this package. |
+| Exact ordinal and cofinality | Each fixed initial segment below ε₀ admits the relevant PA transfinite induction, but uniform induction through ε₀ is not provable in consistent PA. | ✓ [PA(P) exact spectrum](../../notes/logic/arithmetic-clock-calibration/pa-vector-interval/README.md), Spectrum.interval, Section.prove and Spectrum.classified. This is the precise fresh-predicate presentation class, not internal uniform well-foundedness or computable recovery of every source's exact order type. |
+| Fundamental sequences | Effective fundamental sequences for Cantor normal forms below ε₀. | ✓ [E0.fund, E0.fund_lt](../pa-analysis/PAAnalysis/Ordinal.lean) and [lt_fund_of_not_isSucc](../pa-analysis/PAAnalysis/ProofTheory/OrdinalProps.lean) (cofinality via a bound on the term norm). A cofinal family of actual query replies is a separate LimitSpec. |
+| Witness/complexity bounds | Characterization of PA-provably total functions by ordinal recursion below ε₀ and corresponding growth hierarchies. | ✓ [pa_derives_pi02_bounded](../pa-analysis/PAAnalysis/ProofTheory/Bounding.lean) gives witness bounds at its stated formula scope. Sharp resource accounting for a fixed execution protocol is different. |
+| Independence applications | Goodstein termination and related combinatorial statements give arithmetic independence results under the relevant soundness/consistency assumptions. | [Public ε₀/Goodstein compatibility](../../notes/logic/arithmetic-clock-calibration/pa-e0-compat/README.md) and [Buchholz-related machine package](../../turing-machines/buchholz-hydra-beeper/README.md) are separate scoped developments. |
+
+Classical primary references: G. Gentzen, [*Die Widerspruchsfreiheit der reinen Zahlentheorie* (1936)](https://doi.org/10.1007/BF01565428) and [*Beweisbarkeit und Unbeweisbarkeit von Anfangsfällen der transfiniten Induktion in der reinen Zahlentheorie* (1943)](https://doi.org/10.1007/BF01564760); A. Weiermann, [*Classifying the provably total functions of PA* (2006)](https://doi.org/10.2178/bsl/1146620058), especially the infinitary calculus and witness bounds; L. Kirby and J. Paris, [*Accessible independence results for Peano arithmetic* (1982)](https://doi.org/10.1112/blms/14.4.285), Theorem 1.
+
+A traditional ordinal analysis is not obliged to define an interactive reply protocol, exact source-occurrence edit addresses, a linear resource wallet or a sharp worst-case bound for a chosen implementation. Those additional contracts are useful when the construction is intended to be executable and instrumented. For PA, many missing *ordinary* adapter fields are a matter of connecting established proof theory to the exact interface, not new discovery of its ordinal. An analysis with a different runtime may legitimately mark protocol-specific fields not applicable; it should not be penalized as mathematically incomplete.
