@@ -29,6 +29,10 @@ Each project pins Mathlib locally. Run its build and audit commands from its own
 - [Tall analytic ideals](../notes/set-theory/tall-analytic-ideals/lean/README.md)
 - [Dynamic regular languages](../notes/logic/dynamic-regular-languages/lean/README.md)
 
+## Reusable proof theory libraries
+
+[Package guide and import instructions](ORDINAL-ANALYSIS.md) · [Capability matrix and adapter entry points](ordinal-analysis-adapters/README.md).
+
 ## Finite-order proof budgets and ordinal calibration
 
 - [Native clock calibration](../notes/logic/arithmetic-clock-calibration/core/README.md) (Lean 4.36.0): fixed levels from Z₂, their strict separations, and the Zω limit comparison, without a Mathlib or BMS import.

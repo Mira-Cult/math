@@ -1,0 +1,5 @@
+import GuardedSequent.Normalize.DirectData
+import GuardedSequent.Automation.TargetScopePlan
+
+declare_target_bracket RichGentzen.Direct
+#print axioms RichGentzen.Direct.fundamental

@@ -1,0 +1,4 @@
+import BuchholzOrdinals
+#print axioms BuchholzOrdinals.pi11_cabi_pi02_bounded
+#print axioms BuchholzOrdinals.SimulatesBuchholzHydra.pi11_cabi_independent_infinitely_often
+#print axioms BuchholzOrdinals.SimulatesBuchholzHydra.pa_not_derives_infinitely_often

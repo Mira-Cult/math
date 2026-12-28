@@ -1,0 +1,46 @@
+# Reusable Lean proof theory and ordinal analysis
+
+These packages provide small reusable interfaces, calculi, proof-building tools, and concrete ordinal-analysis witnesses. They are independent of the research papers' larger source-proof printer and historical proof archives. The generic ordinal-analysis library imports no concrete calculus or ordinal system.
+
+## Getting started
+
+Clone this repository, install Elan, and build from the selected package directory with its `lean-toolchain`. For a new local Lake project, add a dependency such as:
+
+```toml
+[[require]]
+name = "ordinal_analysis"
+path = "/path/to/math/lean/ordinal-analysis"
+```
+
+Then import `OrdinalAnalysis` in Lean. For a concrete system, depend on its own package. Do not copy library files into a project or mix their relocated declarations with the same historical flat proof archive in one Lean environment.
+
+The PA, L2, Buchholz, PA analysis, LogicCommon and neutral OrdinalAnalysis packages target Lean 4.33.1. The other packages here target 4.36.0. Neutral sources such as LogicCommon and OrdinalAnalysis are compiled with the requesting toolchain. Build in separate working trees for the two compiler versions; do not share compiled .olean files between versions.
+
+## Package entry points
+
+| Package | Import or build target | Purpose |
+|---|---|---|
+| [logic-common](logic-common/lakefile.toml) | `LogicCommon` | Shared Hilbert propositional derivations |
+| [tmlib](tmlib/lakefile.toml) | `TMLib` | Existing machine semantics |
+| [pa-logic](pa-logic/lakefile.toml) | `PALogic` | PA syntax, rules, soundness |
+| [l2-logic](l2-logic/lakefile.toml) | `L2Logic` | Two-sorted arithmetic with specified comprehension/induction |
+| [buchholz-ordinals](buchholz-ordinals/lakefile.toml) | `BuchholzOrdinals` | Hydra, licensed proof embedding/witness bounds |
+| [pa-analysis](pa-analysis/lakefile.toml) | `PAAnalysis` | Conventional PA cut elimination and witness bounds |
+| [ordinal-analysis](ordinal-analysis/lakefile.toml) | `OrdinalAnalysis` | Independent typed capabilities and registry |
+| [arithmetic-coding](arithmetic-coding/lakefile.toml) | `ArithmeticCoding` | Primitive recursion, pairing and word coding |
+| [pra-logic](pra-logic/lakefile.toml) | `PRALogic` | Actual free-variable object PRA, model semantics; optional automation (`PRALogic.Automation`) |
+| [arithmetic-calculus](arithmetic-calculus/lakefile.toml) | `ArithmeticCalculus` | Typed finite-order source calculus, executable admission |
+| [proof-plans](proof-plans/lakefile.toml) | `ProofPlans` | Typed proof skeletons that compute exact open obligations |
+| [arithmetic-proof-plans](arithmetic-proof-plans/lakefile.toml) | `ArithmeticProofPlans` | Source rules and proof-plan templates |
+| [arithmetic-semantics](arithmetic-semantics/lakefile.toml) | `ArithmeticSemantics` | Independent arithmetic diagram/Henkin semantics |
+| [guarded-sequent](guarded-sequent/lakefile.toml) | `GuardedSequent` | Enriched signed sequent calculus and checked normalization |
+| [resource-accounting](resource-accounting/lakefile.toml) | `ResourceAccounting` | Funded queue and wallet laws |
+| [graded-clocks](graded-clocks/lakefile.toml) | `GradedClocks` | Graded clock machine, numerical semantics, safety, ranks, reader |
+| [paid-scripts](paid-scripts/lakefile.toml) | `PaidScripts` | Exact local, wallet-backed graph histories |
+| [guarded-sequent-editor](guarded-sequent-editor/lakefile.toml) | `GuardedSequentEditor` | Checked edits of caller-selected source proof occurrences |
+| [source-automation](source-automation/lakefile.toml) | `SourceAutomation` | Composed source proof plans and checked edit routes |
+| [ordinal-analysis-adapters](ordinal-analysis-adapters/README.md) | separate independent local packages | Concrete witnesses of selected neutral capabilities |
+
+Build an ordinary root with `lake build`. The released canonical package sources come from previously checked library migrations, including the strict canonical-source replay. A source-only release does not constitute a new cold build of every package in a single installation. See the exact theorem statements to determine hypotheses and scope. The original arithmetic proof archives and historical public clients remain separate. Theory-level finite-order rank calibration is a separate library, not included here. The source-calculus and clock-order modules do not by themselves implement unrestricted original-source proof printing, a new object-PRA proof compiler, or general same-budget Gentzen normalization.
+
+Original Lean source is MIT-licensed; retain the copyright and permission notice, and any separate third-party terms. See [the repository license scope](../LICENSE.md).
