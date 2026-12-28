@@ -17,6 +17,35 @@ The first table describes **published Lean evidence**, with links to the actual 
 
 See the [detailed capability catalogue](CAPABILITIES.md) for the Lean structure names and further distinctions: exact and cofinal embeddings, limit ports, numerical drivers, literal weak-base proofs, witness bounds, independence, and sharp accounting.
 
+## Mathematical coverage (including results outside Lean)
+
+The following matrix is about the mathematics, independently of the Lean witness matrix below. **✓ L** = a published checked Lean result at that scope; **✓ M** = a mathematical theorem with a cited proof (may not yet be formalized here); **◐** = partial or conditional result; **Open** = a specified unresolved research question in this analysis; **?** = not assessed against this exact contract; **N/A** = the contract is not meaningful for the chosen presentation. A known result lacking a Lean adapter is an implementation task, not an open problem. A claim made in a preprint but not verified for the stated scope is not marked ✓.
+
+| Theory and analysis | Order/WF and PR notation | Source transformation / normalization | Exact calibration | Weak-base reduction | Witness / resource bounds |
+|---|---|---|---|---|---|
+| PA, Gentzen/Schütte | ✓ M; ✓ L for CNF order | ✓ M; ✓ L for infinitary proof existence | ✓ M ε₀; ✓ L for PA(P) spectrum | ✓ M numerical consistency reduction | ✓ M growth hierarchy; ✓ L scoped witness bound |
+| RCA₀, classical | ✓ M finite CNF below ω^ω | ✓ M arithmetic consequence transfer; ? general source normalizer | ✓ M ω^ω | ✓ M Π⁰₂ conservation over PRA | ✓ M primitive-recursive provably total functions; ? sharp trace bounds |
+| WKL₀, classical | ✓ M finite CNF below ω^ω | ✓ M Π⁰₂ proof transfer (Sieg); ? general source normalizer | ✓ M ω^ω | ✓ M Π⁰₂ conservation over PRA | ✓ M primitive-recursive provably total functions; ? sharp trace bounds |
+| ACA₀, classical | ✓ M CNF below ε₀ | ✓ M first-order consequence reduction to PA; ? exact source normalizer | ✓ M ε₀ | ✓ M arithmetic consistency reduction via PA; ? literal driver contract | ✓ M same arithmetic total functions as PA; ? sharp trace bounds |
+| ATR₀, classical Veblen analysis | ✓ M Veblen terms below Γ₀ | ✓ M predicative reduction; ? exact materialized compiler | ✓ M Γ₀ | ? exact object-proof contract | ? exact witness and accounting contracts |
+| Π¹₁-CA₀, classical collapsing analysis | ✓ M Buchholz notation below Ψ₀(Ωω) | ✓ M impredicative ordinal reduction; ? exact materialized compiler | ✓ M Ψ₀(Ωω) | ? exact object-proof contract | ? exact witness and accounting contracts |
+| Z₂–Zω, native graded clocks | ✓ L scoped root/PR comparison | ✓ L guarded cut-free translation; ◐ metered relative editing | ✓ L historical exact spectrum at stated presentation class (separate package) | ✓ L native contradiction-to-descent object PRA | ◐ local accounting; stronger uniform protocol not asserted by public artifact |
+
+The classical rows use established ordinal analyses, not a claim that a generic proof object has already been packaged as a Lean structure. The standard Big Five ordinals and initial-segment results are listed in [Simpson's *Subsystems of Second Order Arithmetic*, IX.5](https://doi.org/10.1017/CBO9780511581007) (see also [his ordinal table, p. 13](https://sgslogic.net/t20/talks/uconn1504/talk.pdf#page=13)). For WKL₀, the relevant constructive conservation is W. Sieg, *Fragments of arithmetic*, Annals of Pure and Applied Logic 28 (1985), 33–71; see also Simpson, IX.3. For predicative and impredicative systems see [Schütte, *Proof Theory* (1977), chapters 6 and 8](https://doi.org/10.1007/978-3-642-66473-1), Buchholz and Schütte, *Proof Theory of Impredicative Subsystems of Analysis* (1988), and [Buchholz, *A new system of proof-theoretic ordinal functions* (1986)](https://doi.org/10.1016/0168-0072(86)90052-7). These references use specific induction and comprehension conventions; in particular Π¹₁-CA₀ is not full-induction Π¹₁-CA. For the Z₂–Zω row see the [exact public theorem and scope guide](../../notes/logic/arithmetic-clock-calibration/README.md).
+
+### Actual remaining research questions versus implementation gaps
+
+| Question | Mathematical status | Lean status |
+|---|---|---|
+| Conventional PA exact ordinal, primitive-recursive comparison, reduction and fundamental sequences | ✓ M established; see [Classical PA](#classical-peano-arithmetic). | Several checked pieces; the exact neutral adapter is incomplete. |
+| Each Big Five's conventional proof-theoretic ordinal | ✓ M established (table above). | Not all classical literature results have checked adapter instances here. |
+| Uniform induction through the exact ordinal in the theory itself | Not an open adapter task: it is unprovable in the ordinary consistent classical presentation (under the usual soundness/consistency hypotheses). | Express this as a separation theorem, not a missing positive capability. |
+| Independent conventional notation comparison for the full native graded-clock hierarchy (tight effective rank-preserving map, not merely a ceiling) | **Open in this analysis**; the published exact supremum calibration does not supply this map. This is not a claim that no related external analysis exists. | No such uniform comparison witness is asserted here. |
+| Literal numerical driver and object-weak-base proof for a chosen conventional presentation | **?** until the exact runtime and formula are fixed; classical consistency reduction does not automatically meet every implementation-specific contract. | Separate scoped adapter work. |
+| Exact resource law and cofinal legal replies for a chosen interactive implementation | **N/A** for bare conventional notations; **?** or **◐** for specified implementations depending on their protocol. | Local checked laws do not imply a whole-runtime result. |
+
+The questions in the second table specify the intended contract; an absent citation or unfilled Lean field is never enough to label a problem open.
+
 ## Published Lean witness matrix
 
 | Analysis | Order/WF | PR comparison | Source compile / proof family | Normalization | Rank calibration | Resource laws |
