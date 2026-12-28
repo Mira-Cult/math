@@ -322,6 +322,115 @@ without demanding an embedding at all. The join problem in
 that produces a model needs the preservation hypothesis, so
 the two comparisons answer different questions.
 
+\section{The old horizon as a bound on witness capacity}
+The ordinal \(\Theta_P\) measures how much well-founded
+comparison information is already available in \(L(A,P)\).
+The genuine sharp contains one uniform family of comparisons
+whose sections exhaust this information. This gives an
+independent necessary bound on any tree representation of
+the sharp.
+
+Assume here that \(\lambda\) is strong limit of cofinality
+\(\omega\), with \(|V_\lambda|=\lambda\) and fixed cofinal rank cuts. An actual height
+\(\omega\) tree representation of a mask uses finite
+approximations to its low inputs and to existential auxiliary low points using the same cut records, and
+finite labels from a fixed alphabet \(B\); acceptance means
+existence of an actual infinite witness branch. Put
+\(\nu=\max(\lambda,|B|)\).
+
+\begin{lemma}[Uniform well-founded comparison bound]
+\label{lem:alphabet}
+Suppose a ternary relation \(R(t,x,y)\) on \(A\) has such a
+representation, and each section \(R_t\) is externally
+well-founded. If \(\beta_t\) is its rank height, then
+\[
+                         \sup_t\beta_t<\nu^+.
+\]
+\end{lemma}
+\begin{proof}
+Form a triangular descending-chain tree. A depth-\(n\)
+record gives the first \(n\) cuts of one fixed parameter
+\(t\), of \(n+1\) proposed points \(x_0,\ldots,x_n\),
+and of witnesses for each comparison
+\(R(t,x_{i+1},x_i)\), \(i<n\). The shared parameter
+prefix must agree in all rows. Extension adds one point
+and one comparison and lengthens the previous records.
+An infinite branch reconstructs a single \(t\), the
+sequence of points and a full witness for each comparison,
+contrary to well-foundedness. The tree has cardinal at
+most \(\nu\), since each finite cut and each finite
+tuple of labels has at most \(\nu\) possibilities.
+
+For an actual finite descending sequence and chosen full
+witness branches for its comparisons, its truncation has
+tree rank at least the relation rank of the final point.
+Induct on that rank: each smaller point and a full
+witness for the new comparison extend the truncation by a
+child. The root rank is therefore at least the supremum
+of the section heights (insert an initial point layer).
+A well-founded tree of cardinality at most \(\nu\) has
+rank strictly below \(\nu^+\), proving the claim.
+\end{proof}
+This is a form of the generalized Kunen--Martin rank
+bound; compare \cite[Theorem~6.2.2]{KM}. Our use of
+it is to test the capacity of a genuine-sharp witness.
+
+\begin{theorem}[Capacity of a genuine sharp]\label{thm:alphabet}
+Let \(N=L(A,P)\) and \(S=(A,P)^\#\) be its genuine closed
+sharp. Every actual height-\(\omega\) tree representation
+of the whole \(S\) on alphabet \(B\) satisfies
+\[
+                         \Theta_P<\max(\lambda,|B|)^+.
+\]
+\end{theorem}
+\begin{proof}
+Let \(t\in A\) code a normalized unique-value finite
+candidate name with parameter points, its syntax and
+formal indiscernible slots. Compile \((t,x,y)\) to the
+genuine query asserting that this name denotes a coded
+prewellorder on a subset of \(A\), and that \(x,y\)
+are in its domain with \(x\) strictly below \(y\) in
+the quotient. Malformed names give a fixed false query.
+Call the resulting relation \(R\). This is a finite
+syntactic translation, continuous on the rank cuts:
+the natural header determines the finitely many parameter
+tags to copy. Pulling back a tree representation of \(S\)
+therefore gives the same alphabet bound for \(R\), with
+at most low and natural extra labels. An internally
+verified prewellorder has its ordinal quotient rank map
+in \(N\), and hence is externally well-founded. Every
+section is thus well-founded. Every ordinal below the old
+surjection horizon occurs in the heights, since any old
+surjection from \(A\) yields a coded old prewellorder
+with a finite genuine name. Conversely every such
+height is below the old horizon, so their supremum is
+\(\Theta_P\). Apply Lemma~\ref{lem:alphabet}.
+\end{proof}
+
+The comparison mask is itself sharp-equivalent over \(P\).
+In the reverse direction, from any genuine query compile
+the conditional name of a fixed two-point strict
+prewellorder if the query holds, and the empty preorder
+otherwise. Testing the two fixed points in the comparison
+mask recovers the query sign, without evaluating that sign
+during compilation. These mutually continuous finite-query
+reductions identify the relative constructibility degree.
+The height is also exact: any \emph{single} old admitted
+family \(R\in N\) of externally well-founded sections has
+height strictly below \(\Theta_P\). Its unique ordinal
+ranks are computed internally and agree externally.
+Replacement collects the ranks of all section points;
+each ordinal below the supremum is attained, by induction
+on well-founded rank. Coding \(A^2\) into \(A\) supplies
+an old surjection onto the height, which is strictly
+below the horizon. Thus the new family reaches exactly
+the supremum no old single family attains.
+
+This is a necessary capacity condition, not a
+construction of a representation or a new strength
+comparison. It applies even if the witness alphabet is
+not arranged into an algebra of measures.
+
 \section{Conclusion}
 The operation uses a specific invariant of the preceding relative universe, the complete admitted prewellorder horizon, in place of a prescribed external number of iterations. To compare two stages, ask which elementary map survives. Growth
 gives an ordinal inequality. Pullback identifies the lower history.
@@ -340,5 +449,8 @@ Readers who approach rank-into-rank embeddings through the algebra of finite Lav
 \bibitem{tied} Mira, \emph{Tied Sharp Banks and a Relative Reflection Hierarchy Beyond I0}, \href{https://github.com/Mira-Cult/math/blob/50691aa686144abba380391efb83790a22cb9fe1/notes/logic/laver-table-portfolio/collected-edition/articles/tied-sharp-banks.pdf}{companion manuscript}.
 \bibitem{degree} Mira, \href{https://github.com/Mira-Cult/math/blob/50691aa686144abba380391efb83790a22cb9fe1/notes/logic/laver-table-portfolio/collected-edition/articles/sharp-degree-algebra.pdf}{Constructibility Degrees of Endogenous Sharp Promotion}.
 
+\bibitem{KM} V. Dimonte and L. Motto Ros,
+\emph{Generalized Descriptive Set Theory at Singular Cardinals of Countable Cofinality},
+\href{https://arxiv.org/abs/2511.16188}{arXiv:2511.16188} (2025).
 \end{thebibliography}
 \end{document}

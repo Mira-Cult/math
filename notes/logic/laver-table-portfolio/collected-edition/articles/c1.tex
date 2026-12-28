@@ -18,7 +18,7 @@ In ZFC we prove that every left translation of the canonical direct
 limit of the free one-generated left-distributive algebra is elementary
 and that its automorphism group acts transitively. Cramer, Ho, Miller
 Edwards and Trang obtained these conclusions under a rank-into-rank
-hypothesis. We replace the embedding hypothesis by finite interpolation. In the canonical extension every element has a square root whose left range
+hypothesis. We replace the embedding hypothesis by a cofinal factorization of the original generator transitions. Every endomorphism between two cyclic stages extends to an automorphism of the whole limit. A second, quantitative proof uses finite interpolation. In the canonical extension every element has a square root whose left range
 contains any prescribed finite set of elements. The key step is an
 explicit computation in the free algebra, three passes of
 left-distributive expansions, which produces a square root whose left
@@ -76,8 +76,7 @@ Section~5 explains how to use this freedom in the induction on formulas.
 We give ZFC proofs for Theorems 50 and 59 in Question 66
 and a construction for the embedding request in Question 67.
 The separate clause about Theorem 36(1) lies outside our argument.
-For the two conclusions about $C_1$, the large-cardinal hypothesis can be replaced by a
-finite computation in the free algebra.
+For the two conclusions about $C_1$, the large-cardinal hypothesis can be replaced by a purely algebraic cofinal factorization using the common-right-power identity. We give this short proof first, followed by a constructive interpolation proof which supplies explicit finite witness bounds.
 \begin{theorem}\label{thm:main}
 In ZFC, in the exact canonical extension \(C_1\) of \cite{CHMT},
 every left translation is an elementary embedding in the pure
@@ -113,8 +112,7 @@ is left-cancellative and that its strict left-subterm relation is
 linear and irreflexive (Dehornoy's results recalled in
 Dougherty--Jech \cite[Lemmas 2.4 and Theorem 2.5]{DJ}).
 
-The paper is organized as follows. Section 2 fixes notation for
-\(C_1\). Section 3 contains the basic computation, which gives a
+The paper is organized as follows. Section 2 proves the main theorem directly from a cofinal factorization of the fixed transitions. Section 3 begins the independent quantitative argument with the basic computation, which gives a
 square root of one stage generator with a later generator in its left
 range. Section 4 extends this to arbitrary elements and records
 explicit bounds. Section 5 passes from interpolation to elementarity,
@@ -150,6 +148,107 @@ We will use the following standard identity
 \end{equation}
 Taking $T=u_k$ gives $u_k*u_k=u_{k+1}$. Iterating the
 stage relation now gives $x_i=u_{j-i}(x_j)$ for $j\ge i$.
+\subsection{Cofinal factorization and the main theorem}
+The original repeated-generator system has an algebraic
+property that allows us to extend maps on entire stages,
+without making the individual stage inclusions elementary.
+
+For an element \(t\), write \(t^{(0)}=t\) and
+\(t^{(r+1)}=t^{(r)}*t^{(r)}\). By LD,
+\(L_t^r(t)=t^{(r)}\). Recall that in the free monogenic
+algebra every \(t\) has a common right power with \(x\)
+\cite[Proposition 16]{CHMT}. For clarity, the identity
+follows by induction on the term for \(t\). If
+\(t=v*w\), align the two already obtained common
+right powers of \(v,w\) by taking further squares until
+their right-power index at \(x\) is the same. Since
+\(L_v\) is a homomorphism, taking the corresponding
+right power of \(v*w\) and using \(v*v^{(n)}=v^{(n+1)}\)
+gives another right power of \(x\). The generator case
+is immediate.
+
+\begin{lemma}[Exact cofinal factorization]\label{lem:cofinalfactor}
+For every endomorphism \(f:A\to A\) and every natural
+bound \(N\), there are \(q>N\) and an endomorphism \(g\)
+which is a finite iterate of a left translation, with
+\[
+                      g\circ f=\pi^q.
+\]
+\end{lemma}
+\begin{proof}
+Put \(t=f(x)\). Choose \(r,q\) such that
+\(t^{(r)}=x^{(q)}\). Taking the same number of further
+squares on both sides makes \(q\) arbitrarily large.
+With \(g=L_t^r\) we have
+\[
+ (g\circ f)(x)=t^{(r)}=x^{(q)}=\pi^q(x).
+\]
+Both sides are homomorphisms of the one-generated
+algebra, so equality on the generator proves equality
+on the entire algebra. In particular \(f\) is injective
+because \(\pi^q\) is injective.
+\end{proof}
+
+\begin{theorem}[Extension of a stage map]\label{thm:stage-auto}
+Every endomorphism between any two copies of the free
+monogenic algebra in the fixed defining sequence of
+\(C_1\) induces, on the image of its domain stage, a
+map that extends to an automorphism of \(C_1\).
+\end{theorem}
+\begin{proof}
+Let \(\iota_i:A\to C_1\) be the canonical stage
+inclusion, and view a given endomorphism \(f_0\) as
+a map from stage \(i_0\) to stage \(j_0\). Alternately
+apply Lemma~\ref{lem:cofinalfactor} to obtain increasing
+cofinal stage sequences \(i_\ell,j_\ell\) and maps
+\(f_\ell,g_\ell\) satisfying
+\[
+ \pi^{i_{\ell+1}-i_\ell}=g_\ell\circ f_\ell,
+ \qquad
+ \pi^{j_{\ell+1}-j_\ell}=f_{\ell+1}\circ g_\ell.
+\]
+In particular
+\(f_{\ell+1}\circ\pi^{i_{\ell+1}-i_\ell}
+ =\pi^{j_{\ell+1}-j_\ell}\circ f_\ell\);
+the analogous compatibility holds for the maps
+\(g_\ell\). Hence the assignments
+\[
+ F(\iota_{i_\ell}(s))=\iota_{j_\ell}(f_\ell(s)),
+ \quad
+ G(\iota_{j_\ell}(s))=\iota_{i_{\ell+1}}(g_\ell(s))
+\]
+define homomorphisms of the whole limit. The two
+factorization identities ensure \(FG=GF=\mathrm{id}\).
+Thus \(F\) is the desired automorphism.
+\end{proof}
+
+To prove Theorem~\ref{thm:main}, take \(a\) and an
+arbitrary finite tuple in one common cyclic stage.
+The endomorphism given by left translation by the
+stage representative of \(a\) extends, by
+Theorem~\ref{thm:stage-auto}, to an automorphism of the
+whole limit agreeing with that translation on the
+entire stage. All formulas on the tuple therefore have
+the same truth before and after the translation.
+Since the tuple was arbitrary, the translation is
+elementary. It need not itself be surjective.
+
+For transitivity, write \(a=\iota_i(t)\) and
+\(b=\iota_j(s)\). The substitutions \(x\mapsto t\)
+and \(x\mapsto s\) give endomorphisms from stage zero
+to stages \(i\) and \(j\). Extend each to an
+automorphism as above. Their composite (inverting the
+first) carries \(a\) to \(b\). This proves both
+conclusions for the exact \(C_1\) of Definition 48,
+using the same fixed transition at every stage.
+
+The rest of the paper gives a different proof. Its
+finite interpolation identity is of interest in its
+own right because it bounds the sizes of explicit
+square-root and range witnesses, and the logical
+interpolation argument extends to schedules on
+non-monogenic algebras.
+
 \section{A three-pass expansion}
 The key step is an explicit calculation in the free algebra. It
 rewrites the herringbone term \(u_{m+1}\) as a product \(R*S\) in
@@ -547,7 +646,7 @@ property, nor that this extension for several generators has
 the transitive automorphism group of the specific \(C_1\).
 
 \section{Scope}
-The results remove the large-cardinal premise from the elementarity
+The two proofs remove the large-cardinal premise from the elementarity
 and homogeneity theorems about \(C_1\) in \cite{CHMT}, and give
 a specified countable analogue with elementary left application.
 The central interpolation construction has elementary finite
@@ -566,8 +665,7 @@ embeddings.
 A Lean proof of elementary left translations in the actual canonical
 one-generator free LD limit is available in the
 formalization directory \cite{formalization}.
-The paper's further homogeneity and universality conclusions use the
-mathematical arguments above.
+The cofinal-factorization proof and the paper's further homogeneity and universality conclusions use the mathematical arguments above.
 
 \paragraph{Acknowledgment.}
 The author directed the research. OpenAI assistants developed the
@@ -577,7 +675,7 @@ mathematical arguments and prepared the manuscript.
 \raggedright
 \bibitem{CHMT} S. Cramer, M.-C. Ho, S. K. Miller Edwards and N. Trang,
 \emph{Free Left Distributive Algebras and a Canonical Extension},
-\href{https://arxiv.org/abs/2604.08768}{arXiv:2604.08768}.
+\href{https://arxiv.org/abs/2604.08768v1}{arXiv:2604.08768v1}.
 \bibitem{DJ} R. Dougherty and T. Jech,
 \emph{Finite left-distributive algebras and embedding algebras},
 Advances in Mathematics 130 (1997), 201--241,

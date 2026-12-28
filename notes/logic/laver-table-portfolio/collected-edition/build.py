@@ -74,7 +74,7 @@ def explicit_contents_links(doc: fitz.Document) -> tuple[int, Counter]:
     """
     rows = re.findall(r"\\contentsline\s*\{(?:part|section|subsection)\}[^\n]*\}\{(\d+)\}\{([^{}]+)\}%?$",
                       (ROOT/"volume.toc").read_text(), re.MULTILINE)
-    assert len(rows) >= 24
+    assert len(rows) >= len(re.findall(r"\\Paper\{[^}]+\}\{[^}]+\}", (ROOT/"volume.tex").read_text()))
     expected = Counter(int(page)-1 for page, _ in rows)
     # Contents immediately follows the title and precedes the first entry.
     toc_pages = range(1, min(expected))
@@ -108,7 +108,7 @@ def main() -> None:
     args = parser.parse_args()
     entries = re.findall(r"\\Paper\{([^}]+)\}\{([^}]+)\}",
                          (ROOT/"volume.tex").read_text())
-    assert len(entries)==24 and len(set(slug for slug, _ in entries))==24
+    assert entries and len(set(slug for slug, _ in entries))==len(entries)
     if not args.links_only:
         for slug, _ in entries:
             compile_tex(ROOT/"articles"/f"{slug}.tex")
@@ -145,7 +145,7 @@ def main() -> None:
         manifests.append(dict(slug=slug, first_page=page, pages=len(q),
                               links=n, tex_sha256=sha(article_path.with_suffix(".tex")),
                               pdf_sha256=sha(article_path)))
-    assert len(starts)==24, starts
+    assert len(starts)==len(entries), starts
     toc_entries, toc_targets = explicit_contents_links(doc)
     doc.set_toc(enriched)
     temp = ROOT/"volume.linked.pdf"

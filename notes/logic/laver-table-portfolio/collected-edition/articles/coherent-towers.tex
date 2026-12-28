@@ -1,0 +1,281 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry}
+\geometry{hmargin=1in,vmargin=0.95in}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Mira},pdftitle={Coherent Towers of Rank Embeddings}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Ord}{\operatorname{Ord}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\RFN}{\operatorname{RFN}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Tinf}{\mathsf{Tower}}
+\title{\bfseries Coherent Towers of Rank Embeddings}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Laver's application operation acts on an elementary embedding by applying another embedding to its bounded graph pieces. We extend this operation to coherent towers of larger named carriers: application becomes evaluation of the next embedding on the preceding whole graph. The resulting algebra satisfies the Laver laws, and its product on finite prefixes needs one further face of the left input. We formulate a set-theoretic principle requiring such towers of every set length over one fixed low embedding. It provides transitive set models of the associated recursively specified bounded tower theories. A choiceless $C^{(3)}$-Reinhardt embedding and one supercompact above its critical sequence suffice for a single transitive model of this unbounded principle, by using a ground measure to supply the genuine sharps at all the retained carriers. We also relate the tower base to Woodin's $I0^+$ by a consequence of Cramer's inverse-limit theorem concerning literal elementary inclusion of ranks. The objects of the tower algebra are sets of graphs rather than finite numerical tables.
+\end{abstract}
+\section{The graph at the next level}
+Let $j,k:V_\lambda\to V_\lambda$ be elementary embeddings with their critical sequences cofinal in $\lambda$. Laver's application is
+\[
+                j\cdot k=\bigcup_{\alpha<\lambda}
+                       j(k\!\upharpoonright V_\alpha).
+\]
+Ordinary composition and this operation satisfy a collection of algebraic identities, including left-distributivity:
+\[
+                  j\cdot(k\cdot l)=(j\cdot k)\cdot(j\cdot l).
+\]
+Laver's work relates this algebra to finite tables and to the free left-distributive algebra \cite{Laver}. The union of bounded pieces is necessary in the displayed formulation because the whole graph is not a point of the original rank.
+
+What if we enlarge the domain until it contains the whole graph? Then an embedding of the larger carrier can act on that graph by ordinary evaluation. We must ensure that its image is again a permissible graph of the preceding type, and that images taken at different levels restrict to one another. For three transitive nested carriers $Y_0\subseteq Y_1\subseteq Y_2$ and coherent graphs $a_i,b_i,c_i$ on them, the proposed product at face $0$ is $a_1(b_0)$. Checking left-distributivity at that face requires one further embedding:
+\[
+\begin{array}{c|ccc}
+ &Y_0&Y_1&Y_2\\ \hline
+ a&a_0&a_1&a_2\\
+ b&b_0&b_1&\\
+ c&c_0&&\\ \hline
+ a\star b&a_1(b_0)&a_2(b_1)&
+\end{array}
+\]
+The law asks that $a_2(b_1)(a_1(c_0))=a_1(b_1(c_0))$. This is exactly ordinary transport of graph membership at the next face. Thus there is reason to retain the preceding entire graphs as points of higher carriers.
+
+The first result of this paper identifies the algebra and its finite-prefix law. It uses only the given coherent elementary graphs and explicit bank conditions. The second result asks for their existence at arbitrarily large set lengths over one fixed low action, proves a reflection consequence, and gives a conditional upper bound from a choiceless large-cardinal hypothesis. The latter requires genuine sharps, not only the algebraic identities. We use the canonical low-mask promotion introduced in \cite{hierarchy}.
+
+\section{The higher graph algebra}
+Put $D=V_\lambda$ and $A=V_{\lambda+1}$. A normalized low actor is a nonidentity elementary map $q:D\to D$ with $\lambda=\sup_{n<\omega}q^n(\crit(q))$; denote its canonical extension to $A$ by $q^+$. A genuine $X^\#$ for a transitive named set $X$ is the complete finite-query theory of the generating ordinal indiscernibles of $L(X)$, with parameters from $X$. We require the actual sharp, with its well-founded setlike term-model certificate, not a consistent finite approximation. The certificate specifies the finite syntax, equality and membership of terms, their collapse over ordinal rosters and generating property; see \cite[Section~2 and the sharp-certificate appendix]{hierarchy}. Transport of its signs gives elementarity of the named term model.
+
+\begin{definition}[Relative graph banks]\label{def:banks}
+Let $(Y_i)_{i<\omega}$ be transitive carriers containing $A$ as a point, with $Y_i\subseteq Y_{i+1}$ and $Y_i\in Y_{i+1}$. Require genuine $S_i=Y_i^\#$. Let $Q_i$ consist of all graphs in $L(Y_{i+1})$ of normalized elementary maps $Y_i\to Y_i$ that preserve the finite query signs of $S_i$ and extend their canonical low face on $A$, fixing the stipulated base structural points. Identity may be included. Require $Q_i\in Y_{i+1}$ and $Q_i\subseteq Y_{i+1}$. At higher levels selected maps fix each earlier carrier and structural bank as a whole point, but not necessarily its individual graph members.
+\end{definition}
+Completeness here is relative to the next constructible carrier, not to the full ambient graph space. Additional earlier marker tests may be imposed on the coherent towers rather than on every member of the raw bank. No assertion is made that every admitted graph extends to an infinite tower.
+
+Let $\mathcal T$ be the set of all sequences $a=(a_i)_{i<\omega}$ with $a_i\in Q_i$, $a_{i+1}|Y_i=a_i$, and the required earlier structural fixation tests. Define
+\[
+                   (a\star b)_i=a_{i+1}(b_i),
+               \qquad(a\odot b)_i=a_i\circ b_i.                 \tag{1}
+\]
+Application evaluates an actual function on the whole actual graph, which is a point of $Y_{i+1}$.
+
+\begin{theorem}[Next-face application]\label{thm:algebra}
+Both operations are closed on $\mathcal T$. Composition is associative, left application is injective, and
+\begin{align*}
+ (a\star b)\odot a&=a\odot b,\\
+ a\star(b\star c)&=(a\star b)\star(a\star c),\\
+ a\star(b\odot c)&=(a\star b)\odot(a\star c),\\
+ (a\odot b)\star c&=a\star(b\star c).
+\end{align*}
+For the admitted identity tower $1$, $a\star1=1$, $1\star a=a$, and $1$ is the unit for composition.
+\end{theorem}
+\begin{proof}
+Since $a_{i+1}$ fixes the whole bank $Q_i$ and is elementary on its transitive domain, $a_{i+1}(b_i)\in Q_i$. The ordinary composition graph $a_i\circ b_i$ belongs to $L(Y_{i+1})$ from the two admitted parameters, preserves signs and fixes structural markers by composition. The composite remains normalized when either factor is nonidentity. Its critical point is the least critical point of its nonidentity factors, and on ordinals it dominates the factor with that critical point; iterating gives the cofinal critical orbit. Relative completeness therefore admits it. If both are identity the identity convention applies.
+
+To verify coherence, transport the ordinary restriction formula one level higher, using the fixed $Y_i$ and the equality $b_{i+1}|Y_i=b_i$:
+\[
+ a_{i+2}(b_{i+1})|Y_i=a_{i+2}(b_i)=a_{i+1}(b_i).
+\]
+Composition commutes with restriction. Replacement collects the outputs into actual set sequences.
+
+For $x\in Y_i$, transport the graph assertion $(x,b_i(x))\in b_i$ by $a_{i+1}$. Coherence gives
+\[
+              a_{i+1}(b_i)(a_i(x))=a_i(b_i(x)).                 \tag{2}
+\]
+This proves the first identity; it also shows that any earlier structural point fixed by both maps remains fixed by their product. At face $i$ the two sides of left-distributivity are
+\[
+ a_{i+1}(b_{i+1}(c_i)),\qquad
+ a_{i+2}(b_{i+1})(a_{i+1}(c_i)).
+\]
+They agree by (2) one level higher, with $c_i$ itself as the argument. Elementary transport of the composition graph gives the third identity, and ordinary evaluation gives the fourth. The identity graph is uniquely specified on the fixed domain. Injectivity follows from injectivity of every $a_{i+1}$.
+\end{proof}
+
+If the tower has a preceding common carrier $Y_{-1}$ containing $A$ and its whole graphs are points of $Y_0$, include face $-1$. For $q_a=a_{-1}|D$ the low projection satisfies
+\[
+ q_{a\star b}=a_0(b_{-1})|D=a_{-1}(b_{-1}|D)=q_a^+(q_b).
+\]
+Here the low graph is coded as a point of $A$ and the fixed finite tags commute with the actions. Composition also projects exactly. This is a homomorphism to the ordinary lower application algebra, not a claim of injectivity or of surjectivity onto all conceivable low embeddings.
+
+Given the full fixed carrier record $\mathcal H$ and the data $a,a\star b$, the original $b_i$ is the unique preimage of the product's $i$-th graph under $a_{i+1}$. Replacement collects these preimages, so $L(\mathcal H,a,b)=L(\mathcal H,a,a\star b)$. An analogous equality holds for composition by inverting $a_i$ on its graph values. These are relative constructibility degrees with the history and left input retained.
+
+\subsection{Finite prefixes}
+Let $\mathcal T_{\le n}$ contain all compatible prefixes through level $n$, whether or not they have infinite extensions. Formula (1) gives
+\[
+ \star_n:\mathcal T_{\le n+1}\times\mathcal T_{\le n}\to
+       \mathcal T_{\le n},\qquad
+ \odot_n:\mathcal T_{\le n}\times\mathcal T_{\le n}\to
+       \mathcal T_{\le n}.
+\]
+Writing $\pi$ for literal truncation, we have
+\[
+ \pi_{n,n-1}(a\star_n b)=
+       \pi_{n+1,n}(a)\star_{n-1}\pi_{n,n-1}(b)
+\]
+when $n\ge1$, and composition commutes with truncation at the same width. The shifted left-distributive law is
+\[
+ (\pi_{n+2,n+1}a)\star_n(b\star_n c)=
+ (a\star_{n+1}b)\star_n((\pi_{n+2,n+1}a)\star_n c)
+\]
+for $a,b,c$ through $n+2,n+1,n$, respectively. Theorem~\ref{thm:algebra} proves these formulas using only the displayed faces. The full tower algebra is the inverse limit of the prefix sets and their truncations. One additional left face is the input demanded by the formula. We do not assert the truncations are onto. Finite length is also not finite cardinality: already under composition, the powers of a nontrivial normalized graph are distinct by its critical orbit.
+
+\section{An axiom for towers of every set length}
+To turn this algebra into a reflection principle, we need actual coherent carriers of arbitrary lengths, with the same low action throughout. We specify the precise base and the additional guards.
+
+Require an ultraexacting $\lambda$ in the sense of \cite{ABL} and a transitive bank
+\[
+ A\cup\{A\}\subseteq N\subseteq\Pow(A),
+ \qquad\Pow^{L(N)}(A)=N.
+\]
+Require that for each $P\in N$ the genuine canonical promotion $E(P)$ of \cite[definition of endogenous promotion]{hierarchy} exists and belongs to $N$. Briefly, it first takes $(A,P)^\#$, then uses all finite term names of represented prewellorder ranks below $\Theta^{L(A,P)}$ to index the joins of earlier outputs. It adjoins the genuine sharp of the enlarged named base and a generated truth bank at each stage, including the terminal stage. All slices are coded on $A$ with fixed finite tags. The operation is uniquely specified; it is not an arbitrary choice of enlargements.
+
+Require genuine $S_N=N^\#$ and normalized full graph $g:N\to N$ fixing $A$, preserving the actual finite signs of $S_N$, with low face $q$ and canonical extension $q^+$ on $A$. Require properness: the entire countable orbit of each point of $N$ under $g$ is coded by an admitted mask in $N$. The graph-base sharp $X_g^\#$ for $X_g=\TC(\{A,N,g\})$ exists. The relative classes $L(N,S_N)$, $L(N,g)$ and $L(N,g,X_g^\#)$ each have power set of $A$ exactly $N$. Require that every actual ordinal-indexed roster of length at most $\lambda$ of members of $N$ has its fixed low mask code in $N$, so that the roster is admitted in $L(N)$; all finite tuple/orbit tags are retained. Such a roster of masks on $A$ is encoded as one mask, using the fixed low pairing of an ordinal index and an $A$ point. These are the tight base requirements. In particular, low conservation of the named classes is not a statement about the full ambient power set.
+
+\begin{definition}[Unbounded coherent tower principle]\label{def:unbounded}
+The theory $\Tinf$ extends $\ZFC$ by the existence of one such tight base, and for every ordinal $\theta$ an actual set record of a tower through $\theta$ over this same base. At each $i\le\theta$ the data $Z_i,r_i,S_i$ satisfy:
+\begin{enumerate}
+\item $Z_i$ is transitive, contains $A,N$ as points, and $\Pow^{L(Z_i)}(A)=N$. Every actual ordinal-indexed array of length at most $\lambda$ with entries in $Z_i$ is a point of $Z_i$.
+\item $S_i=Z_i^\#$ is genuine. The actual $r_i:Z_i\to Z_i$ transports every finite sharp-query sign, fixes the base structural sets, restricts to $g$ on $N$, and has genuine graph-base sharp of $\TC(\{Z_i,r_i\})$.
+\item For $j<i$, $Z_j\subseteq Z_i$, $Z_j\in Z_i$, and $r_i|Z_j=r_j$. Every earlier whole graph, own sharp, graph-base sharp and earlier tagged witness history is a point of $Z_i$. Earlier structural sets are fixed individually. Neither each earlier graph witness and its graph-specific sharp nor the entire tagged history is required fixed.
+\end{enumerate}
+We use the strengthened version requiring $r_i|x\in Z_i$ for each $x\in Z_i$, and the raw relative-complete banks at each available successor as in Definition~\ref{def:banks}, with genuine graph-base sharp rosters retained and fixed as whole structural sets at later carriers. Define the raw bank from $Z_i,S_i,A,N$ without requiring the earlier tagged record fixed; selected actors separately fix the earlier individual structural markers.
+\end{definition}
+
+The quantifier order is essential. The height and low graph are chosen once, before $\theta$. On the other hand, fixing the entire tagged history at higher levels would impose additional conditions on moved ordinal labels, unnecessary for the graph laws. This is a pure set theory of set-length records, not an assertion of a setlike proper-class inverse limit. At each available successor the local graph laws apply without a new rule at limit indices.
+
+\section{Reflection through the earlier record}
+The full array requirement serves a purpose not used in the graph braid. It allows Choice to be restored over the higher relative constructible carrier without adding new low points.
+
+\begin{lemma}[Retention]\label{lem:reflect}
+A tower through $\alpha+1$ supplies a transitive set model of $\ZFC$ containing the stipulated early tower through $\alpha$ and its original tight base.
+\end{lemma}
+\begin{proof}
+Let $Z=Z_{\alpha+1}$, $r=r_{\alpha+1}$. Transport of the genuine sharp signs gives an elementary class $J:L(Z)\to L(Z)$: substitute the $r$-images of the finite point parameters in every term and keep the indiscernible slot indices. Term completeness gives totality, and the signs give preservation of equality, membership and every formula. It fixes the named $A,\lambda,Z$ and high indiscernibles. The earlier record is a point of the top carrier, so is in this class even if moved by $J$.
+
+Let $\mathbb P$ be the poset of all functions $p:\nu\to Z$ for $\nu<\lambda^+$, ordered by end-extension. The full $A$ provides actual wellorder codes on subsets of $D$ for all ordinals below $\lambda^+$; hence the internal $\lambda^+$ agrees. Any such $\nu$-array is decoded from a literal $\lambda$-array in $Z$, by one of the wellorder codes and padding. Consequently the internally defined poset in $L(Z)$ is the entire ambient poset. Unions of increasing chains show it is $<\lambda^+$-closed. Choose high fixed genuine limit-indiscernible cardinal cuts $\zeta<i$ above the poset and all required records; the genuine term-model reflection gives $W_\zeta=L(Z)\cap V_\zeta\prec W_0=L(Z)\cap V_i$ and both elementary in $L(Z)$. The restricted $J$ fixes $\mathbb P$ and these cuts.
+
+Force with $\mathbb P$. The generic union enumerates $Z$, which is now wellorderable by least preimages, and full $A$ remains unchanged by closure. The transitive set $W_0[H]$ satisfies Choice: its names are obtained from ordinal and syntax parameters and finite tuples from $Z$, and after wellordering $Z$ one chooses least such names. The remaining $\mathsf{ZF}$ axioms are preserved by set forcing.
+
+To keep ultraexactingness, use the homogeneity argument of \cite[Lemma~6.7]{ABL}. Here homogeneity is paid by coordinatewise transpositions on the common domain of two conditions, making them compatible; these sequences of transpositions belong to the ground relative model. Choose the fixed limit-indiscernible cut $\zeta$ above the ambient cardinality of $\mathbb P$ and its rank parameters (so $\zeta$ remains a cardinal). Bounded forcing names and rank recursion identify $W_\zeta[H]=V_\zeta^{W_0[H]}$, and the forcing theorem preserves $W_\zeta[H]\prec W_0[H]$. In particular $\zeta\in C^{(2)}$ there. Take an elementary hull $X\prec W_\zeta[H]$ of size $\lambda$ containing every point of $D$, and $\lambda,q$ as members. Its collapse and low enumeration are coded by an unchanged $A$ point, hence are old. The existence of a hull with the stipulated collapse and inverse collapse fixing the low domain is homogeneous. Applying $J$ to this assertion with the poset and rank parameters fixed yields a hull $Y$ in the same forcing extension with the image collapse, containing $D$ pointwise and $\lambda$ as a member. Write $e:\lambda\to C$ for the old enumeration of the collapsed hull (padding if necessary). On a code $e(\xi)$ the restriction of $J$ to $C$ is read as $J(e)(q(\xi))$; this uses only the retained $e,J(e),q$. Composing the collapse, this restriction, and the inverse image collapse gives a $1$-ultraexact embedding at the same $\lambda$, with the original $q$ on $D$. The cited characterization yields ultraexactingness. This uses no assertion that the entire $J$ lifts to the generic extension.
+
+All earlier witness sets are present literally because they are points of $Z$. The relative constructible classes over them in the resulting rank model are computed by the same stages below $i$, and are subsets of $L(Z)$. They contain all $N$ points, so their low power sets are exactly $N$. Genuine term certificates restrict downward to their literal bounded term domains and well-founded collapses. Each array in the smaller model is an ambient array and hence already a point of its retained carrier. Relative completeness is retained: a candidate in the truncated relative class belongs to the original complete bank, and each original member is present as a point of the next carrier. Coherence and individual marker fixation are ordinary assertions on the retained graphs. This proves the earlier tower and tight base in the transitive model.
+\end{proof}
+
+Fix a recursive ordinal term language with constants $0,1,\omega,\lambda$ and ordinal addition, multiplication and exponentiation. For a term $t$, let $U_t$ be $\ZFC$ with the tight base and tower through the ordinal $t(\lambda)$, using a distinguished common base. These are recursive axioms with finite term syntax. Write $U=\bigcup_t U_t$.
+
+\begin{theorem}[Bounded-theory reflection]\label{thm:reflection}
+$\Tinf$ implies every $U_t$ and proves uniform arithmetic reflection $\RFN_{\Sigma_1}(U)$.
+\end{theorem}
+\begin{proof}
+Let $\Gamma=\sup_t(t(\lambda)+1)$, a set ordinal by Replacement. By the unbounded axiom choose a tower through $\Gamma+1$. Lemma~\ref{lem:reflect} yields one transitive set model retaining the earlier history through $\Gamma$ and the same base. The ordinal term operations are absolute at the given arguments between transitive models, so this single set model satisfies every $U_t$ simultaneously. Its arithmetic soundness is uniform in proof codes. If $U$ is consistent, it cannot prove the stronger axiom, by the second incompleteness theorem. This argument is not reflection of $\Tinf$ by itself.
+\end{proof}
+Other recursive ordinal languages can be used when their operations have the necessary absoluteness. Arbitrary alleged ordinal codes need not have that property.
+
+\section{A relative source from one supercompact}
+The unbounded axiom demands genuine sharps at every selected higher carrier. A source must therefore supply more than many graphs: it needs the sharp codes in one actual set model. We use Woodin's Choice forcing as stated by Aguilera, Bagaria and L\"ucke \cite[Theorem~6.6, Lemma~6.7]{ABL}.
+
+In $\mathsf{NBG}-\mathsf{AC}$ suppose $j:V\to V$ witnesses a $C^{(3)}$-Reinhardt cardinal, and $\lambda$ is its critical-sequence supremum. Take $\delta>\lambda$ the least supercompact above $\lambda$ in the choiceless sense of \cite[Definition~6.4]{ABL}; thus $j(\delta)=\delta$. The cited theorem supplies Choice forcing $\mathbb Q$ with a fixed complete initial suborder $\mathbb P\subseteq V_{\lambda+1}$ and homogeneous $<\lambda^+$-closed tail $\mathbb R$, with $\lambda$-DC after the initial forcing. Choose a master generic $G_0$ with $j[G_0]\subseteq G_0$ and write the whole generic $G_0*G_1$. Put
+\[
+             V^*=V[G_0],\qquad W=V_\delta^{V[G_0,G_1]}.
+\]
+Then $W$ is a transitive set model of $\ZFC$, $\lambda$ is ultraexacting there, and $|D|=\lambda$. The proof of the forcing theorem preserves strong inaccessibility of $\delta$ in the full extension, with $<\delta$-DC. The alternative factorization with the image tail yields the identical final universe over the same $G_0$.
+
+The elementary forcing-name lift $J^*$ on $V^*$ is given by $J^*(\tau^{G_0})=j(\tau)^{G_0}$. On any old set its restriction is a set: restrict the ground class $j$ to the constituent names and apply Replacement to their evaluated pairs. With $\lambda$-DC, tail closure prevents new arrays of length at most $\lambda$ of old set values. It follows by rank induction that $D$ and $A$ are unchanged: use a final enumeration of each preceding rank by $\lambda$, which is an old array, to code each final subset by an old binary array. This applies also to the entire $D$. Put $N=\Pow^{V^*}(A)$ and $g=J^*|N$. Both are old sets and $J^*$ fixes $N,A$ as whole points. Every relative constructible class from an old named base containing the points of $N$, computed up to $\delta$ in $W$, has low power set exactly $N$.
+
+The original ground supercompact suffices for higher sharps without needing a second, smaller supercompact preserved in $W$.
+
+\begin{lemma}[Sharp supply]\label{lem:supply}
+For every transitive $X\in V^*$ of rank less than $\delta$, the genuine $X^\#$ exists in $W$.
+\end{lemma}
+\begin{proof}
+Choose a ground $\mathbb P$-name $\tau$ of rank below $\delta$ for $X$ and a ground transitive $T=V_\eta^V$ for $\eta<\delta$ containing $\tau,\mathbb P$ as points. The bounded-name assertion is the ordinary rank induction: use all lower names and the conditions forcing their membership in the given name, rather than choosing one name for each element. Strong inaccessibility bounds the construction below $\delta$.
+
+By choiceless supercompactness choose a ground elementary $e:V_\beta\to M$ of critical point $\delta$, with margins above $\delta+\omega$ in the source and transitive target and $e(\delta)$ above those ranks. Set
+\[
+                      B\in U\iff\delta\in e(B)
+\]
+for ground subsets of $\delta$. The old measure contains every tail. Whenever a ground relation $R\subseteq\delta\times Y$, for a ground $Y$ of rank below $\delta$, has positive projection, the seed $\delta$ selects a fiber with some $y\in Y$ that is positive. Indeed $e$ fixes $Y$ and its points. Similarly the intersection of any ground family of $U$-members indexed by such $Y$ belongs to $U$, since the seed lies in all transported members. Neither assertion needs Choice in the ground.
+
+An actual countable sequence of old $U$-members in $V^*$ has nonempty intersection. Fix a ground $\mathbb P$-name for the sequence and $p_0\in G_0$ forcing the indicated old range. For each ground $(p,n)\in\mathbb P\times\omega$ assign the unique old member decided for position $n$ by $p\le p_0$, using the default $\delta$ at undecided pairs. The entire intersection is old and positive by the preceding paragraph. At every index some deciding condition belongs to $G_0$, hence the old positive intersection is contained in every term of the actual sequence. This is an external nonempty-intersection property, not an extension of $U$ to new subsets. It persists through the tail by closure and dependent choice.
+
+We momentarily use an auxiliary forcing in the full generic extension. Let $C=\TC(\{T,U,X,G_0\})$. The ordinal-initial functions $\nu\to C$ for $\nu<\omega_1$, ordered by end-extension, form a countably closed weakly homogeneous forcing (coordinate transpositions). Its generic union enumerates $C$, permitting its transitive membership graph and named roots to be coded by a set of ordinals $B$. In that further extension the ZFC inner model $L[B]$ has the literal $T,U,X,G_0$ and all ordinals. It computes the same relative constructible classes over the transitive bases. The auxiliary forcing adds no countable sequences of old values, so the external intersection property holds for sequences of old $U$-members in $L[B]$.
+
+Form the relative ultrapower of $L(T)$ there, by $U\cap\Pow^{L(T)}(\delta)$ using only admitted functions. Full \L o\'s requires some care because $L(T)$ need not have Choice. For an existential formula true on a positive index set, in $L(T)$ choose at each good index the least ordinal stage, formula code and finite ordinal roster which together with some finite $T$-tuple uniquely define a witness. The validating tuples form a relation in $L(T)$ on $\delta\times T^{<\omega}$. This relation belongs to the original ground. The ground selector gives one fixed tuple on a positive fiber. Evaluate the least names with this tuple where it validates and use a default elsewhere; this is an admitted witness function. It pays the existential direction of \L o\'s without a choice function in $L(T)$ or an internal $U$ parameter.
+
+Predecessors of $[f]$ have representatives with ranges in $\bigcup\operatorname{ran}(f)\cup\{\varnothing\}$ after modification off the membership set, so the quotient is setlike. A descending membership chain would admit a countable roster of representatives in the ZFC context $L[B]$. Its positive index tests have nonempty intersection, yielding an actual descending chain at one index. Thus the quotient collapses to a transitive class. The ground selectors fix $T$ pointwise and as a set, and fix every ordinal below $\delta$; the identity class lies above those ordinals and below the image of $\delta$. The target contains all ordinals (ordinal images are unbounded), and models relative constructibility with the literal $T$, hence is $L(T)$. We obtain an elementary $i:L(T)\to L(T)$ with critical point $\delta$.
+
+The forcing $\mathbb P$ is in $T$ and all its conditions are fixed. The literal $G_0$ remains $L(T)$-generic, since its dense sets belonged to the original ground. Thus the ordinary name lift gives $i^*:L(T)[G_0]\to L(T)[G_0]$ of the same critical point. The name $\tau$ and constituent names are fixed, so $X$ and its points are fixed. Restriction to literal all-ordinal $L(X)$ gives an elementary selfembedding of critical point above $\rk(X)$. The standard sharp characterization \cite[Section~3.6, footnote~11]{ABL} supplies the genuine $X^\#$ in $L[B]$.
+
+The genuine all-ordinal term-model certificate remains true in the further extension by persistence of the actual well-founded quotients and literal constructible stages. Its uniqueness in a possibly choiceless universe reduces to ZFC: $X$ is wellorderable already in $W$, so two candidate codes can be included with $X$ in a wellordered transitive set using their finite syntax codes. The resulting inner model coded by ordinals contains the literal candidates and all ordinals, and computes their same well-founded term certificates. Ordinary sharp uniqueness there identifies them. Homogeneity of the auxiliary forcing therefore decides every bit of the unique sharp code over $X$, and Separation on the old finite-query carrier supplies that code in the earlier full extension. Its well-founded certificate descends by set recursion. The code has rank below $\delta$, hence is in $W$. The term structures indexed by internal ordinal rosters in $W$ have their actual collapses below $\delta$ by inaccessibility, so $W$ verifies the genuine certificate. The auxiliary forcing was only an argument for descent of the code; the model $W$ in the conclusion has not changed.
+\end{proof}
+
+\begin{theorem}[One-supercompact source]\label{thm:upper}
+The stated choiceless $C^{(3)}$-Reinhardt hypothesis with one supercompact above $\lambda$ yields, after Choice forcing, a transitive set model $W$ of $\Tinf$. It therefore proves uniform arithmetic reflection for $\Tinf$ by arithmetic absoluteness.
+\end{theorem}
+\begin{proof}
+First complete the tight base. For every old named base of rank less than $\delta$, Lemma~\ref{lem:supply} supplies the genuine sharp in $W$. Homogeneity of the tail gives its unique code on the literal old finite-query domain in $V^*$, by deciding every bit at the top condition. The same argument works for the unique canonical low promotion output. Induct along its old ordinal horizon: each uniquely defined earlier joined history descends by homogeneity as soon as it exists, the next genuine sharp of the old named base is supplied by Lemma~\ref{lem:supply}, and the next uniquely defined bank descends. At the terminal stage the genuine sharp is supplied in the same way. Thus every old input $P\in N$ has actual $E(P)$ again an old mask in $N$. The own sharp $S_N$, graph-base sharp $X_g^\#$ and all low guards are present. Properness follows because the entire countable $g$-orbit of every point of $N$, coded as a low mask, is old.
+
+For preservation of own sharp signs we need more than code descent. The assertion that the unique genuine code in the final rank $W$ over a fixed old base equals the check name of the descended value is forced by the top condition of the tail. Apply $J^*$ to this forcing assertion. The transported tail has a generic yielding precisely the same final universe by the alternative factorization in \cite[Lemma~6.7]{ABL}. If the base is fixed, uniqueness identifies the transported sharp code with itself. Therefore $J^*$ fixes $S_N$ and $g$ has exactly the required sharp sign transport. Graph-specific sharps may move. The exact low-conservation requirements hold by the old-power-set argument above.
+
+We select fixed high rank carriers. For every old $\gamma<\delta$, the sequence $(J^*)^n(\gamma)$ has supremum $\beta<\delta$ by regularity of $\delta$ in $V^*$, which follows from its regularity in the full extension. Its supremum is fixed by $J^*$. Let $\rho$ be the least cardinal of $W$ above $\beta$. It is a regular successor below $\delta$. The homogeneous tail forces this unique ordinal computation with fixed $\beta,\delta$, so the same alternate-tail argument gives $J^*(\rho)=\rho$. Such fixed regular ordinals are cofinal in $\delta$.
+
+For each $\theta<\delta$, choose an increasing roster $(\rho_i)_{i\le\theta}$ of these ordinals by old class recursion, taking each above $\lambda,i$ and above all preceding rank bounds plus finite and $\omega$ overhead for the records. The fixed-ordinal closure and forcing-defined successor-cardinal operation are deterministic, so no Choice is required. Regularity of $\delta$ bounds the full record below it. Put
+\[
+                    Z_i=V_{\rho_i}^{V^*},\qquad r_i=J^*|Z_i .
+\]
+All restrictions are literal old set graphs of the same global lift, on fixed carriers. A restricted graph on a point of $Z_i$ has rank below $\rho_i$. Every actual array of length at most $\lambda$ of $Z_i$ points in $W$ is an old array and its rank is bounded below the regular $\rho_i$; hence it is a point of $Z_i$. The gaps retain whole earlier witness records, not only their individual faces.
+
+Lemma~\ref{lem:supply} supplies the genuine own and graph-base sharps. Descent and the alternate-tail argument fix each own sharp and the earlier structural sets. For a raw complete bank take all old normalized graphs on $Z_i$ satisfying its genuine sign tests and the fixed $A,N$ condition, with identity if desired. This ordinary set definition inside $V^*$ is fixed by $J^*$. Every such candidate is a point of the next carrier by the rank bounds; conversely any candidate in the relative class of that carrier is old. Thus relative completeness is exact. The unique function assigning graph-base sharps to all those graph points descends as a whole by homogeneous truth-bit Separation and Replacement, and is fixed by alternate-tail transport of its unique defining assertion. Rank gaps retain the full bank and this roster. We do not require any individual graph witness, graph-specific sharp or entire tagged history to be fixed.
+
+The complete tower through $\theta$ exists by old class Replacement, with rank less than $\delta$, and belongs to $W$. Every ordinal of $W$ is such a $\theta$. The base was selected once, and every graph is obtained from the same $J^*$. Thus $W$ models the unbounded principle. Transitive-model soundness in the generic extension and arithmetic absoluteness prove the claimed relative reflection.
+\end{proof}
+
+A two-supercompact source offers a simpler intermediate bound: with ground $\lambda<\mu<\delta$ both supercompact, the cited Choice forcing preserves $\mu$ in $W$, and it directly supplies genuine sharps below $\mu$. The fixed-carrier recursion below $\mu$ gives $V_\mu^W$ as a model of the unbounded theory. Taking $\delta$ a supercompact limit of supercompacts permits that direct argument throughout $W$. Lemma~\ref{lem:supply} dispenses with this extra supply and gives the whole $W$ conclusion from one supercompact. We do not infer that the latter $W$ has a proper class of supercompacts or an inaccessible closure point above $\lambda$.
+
+For a fixed countable sequence of the carriers, the full coherent tower bank and its product tables are actual old sets: the tail adds no countable sequences of old graph values, and (1) is ordinary Replacement. The individually fixed structural records form a fixed countable history since the indices are natural. Hence $J^*$ fixes the full tower bank as a set. For the nontrivial coherent tower $a^*=(J^*|Z_i)_i$ and any tower $b$ in the bank,
+\[
+               J^*(b)_i=a^*_{i+1}(b_i)=(a^*\star b)_i.
+\]
+The algebra therefore captures an actual higher embedding action, rather than choosing unrelated admissible graphs by a search.
+
+\section{Comparison with \texorpdfstring{$I0^+$}{I0+}}
+The low base implies sharp-preserving $I0$, commonly denoted $I0^\#$. Indeed $E(\varnothing)$ contains genuine $A^\#$ and closure retains it in $N$. The term lift from $N^\#$ gives an actual elementary class map of $L(N)$ fixing $A$. The genuine $A^\#$ is uniquely defined by its literal certificate there, hence fixed; restriction to $L(A,A^\#)$ gives the normalized $I0^\#$ map.
+
+Cramer \cite[Theorem~3.9]{Cramer} applies to the restriction to $L_\omega(A^\#,A)$, providing a sharp-marked inverse limit from a lower height $\bar\lambda<\lambda$ and a smaller ordinary $I0$ witness. The following elementary-inclusion observation strengthens the rank description of this published construction.
+
+\begin{lemma}\label{lem:correct}
+Let $J:V_{\bar\lambda}\to V_\lambda$ be one such inverse limit, with component selfmaps $j_n$ of $V_{\lambda+1}$ whose critical points increase to $\bar\lambda$. Then $V_{\bar\lambda}\prec V_\lambda$ by literal inclusion.
+\end{lemma}
+\begin{proof}
+The low rank is definable in the next rank by having a membership successor there. Each $j_n$ restricts to an elementary selfmap of $V_\lambda$. Given a finite tuple $\vec x$ in $V_{\bar\lambda}$ choose $m$ so all entries have rank below $\crit(j_n)$ for $n>m$. In Cramer's inverse-limit construction, written in the order $j_0\circ\cdots\circ j_n$, the later factors fix the original tuple. Thus $J(\vec x)=p(\vec x)$ for $p=j_0\circ\cdots\circ j_m$, one elementary selfmap of the whole upper rank. For every ordinary formula $\varphi$,
+\[
+ V_{\bar\lambda}\models\varphi(\vec x)
+ \iff V_\lambda\models\varphi(J(\vec x))
+ \iff V_\lambda\models\varphi(p(\vec x))
+ \iff V_\lambda\models\varphi(\vec x).
+\]
+The first equivalence is elementarity of the inverse limit and the last uses elementarity of the finite composite. This is precisely the elementary inclusion.
+\end{proof}
+
+The assertion cannot be extended by this argument to $V_{\bar\lambda+1}$ by inclusion: a mask of that rank need not stabilize on its original parameter. Since the normalized low $I3$ gives an increasing elementary chain of inaccessible critical ranks, $V_\lambda$ is an actual transitive $\ZFC$ model. The lower genuine sharp and lower sharp-sign map (or the lower admitted ultrafilter in Cramer's explicit proof) have rank below $\lambda$. Their genuine bounded term certificates descend to $V_\lambda$, giving internally the ordinary $I0$ witness at $\bar\lambda$. By Lemma~\ref{lem:correct}, this one set model also satisfies the full recursive scheme of literal $V_{\bar\lambda}$ correctness for every ordinary formula. There is no ambient truth predicate in this scheme.
+
+In Woodin's terminology \cite[Definition~6.23]{Woodin}, $I0^+$ adds $\Sigma_3$ rank correctness to $I0$, equivalently under $I0$ that the witnessing height is a limit of extendible cardinals. The tower base thus proves uniform arithmetic reflection for this specified named theory, and for the full recursive correctness scheme just described. This observation follows directly from Cramer's published inverse-limit theorem; we make no priority claim. Moreover in the choiceless source the original $\lambda$ is a limit of extendibles in $W$ by \cite[proof of Theorem~6.5]{ABL}. Hence that source realizes $\Tinf$ jointly with $I0^+$ at the original height. The rank-model implication alone does not assert $I0^+$ holds at the original height in every tower model. Nor does it compare the tower theory with the different axiom $I0^\infty$.
+
+\section{What the algebra accounts for}
+The next-face product is a deterministic operation on actual elementary graphs. Its laws follow from ordinary transport of graph membership. The unbounded existence principle accounts for a separate part of the construction: enough genuine higher carriers, with enough arrays to restore Choice while retaining an earlier witness history. The resulting reflection statements come from actual transitive set models.
+
+An open question is whether a canonical sequence of finite structures can measure this higher coherence without simply encoding a target theory's proof system. The finite-prefix law gives the precise next-face input demanded by application, but the prefix carriers are generally infinite. Neither the algebra nor the relative upper bound proves that finite numerical Laver tables have unbounded growth at the strength of these axioms. We obtain a target for such a finite construction, not a claim of an absolute strongest large-cardinal principle.
+
+\begin{thebibliography}{9}
+\bibitem{Laver} R. Laver, The left distributive law and the freeness of an algebra of elementary embeddings, \emph{Advances in Mathematics} 91 (1992), 209--231.
+\bibitem{Cramer} S. S. Cramer, Inverse limit reflection and the structure of $L(V_{\lambda+1})$, \emph{Annals of Pure and Applied Logic} (2015). Author's manuscript (February 19, 2015), \url{https://sites.math.rutgers.edu/~ssc127/papers/i0reflection.pdf}.
+\bibitem{ABL} J. P. Aguilera, J. Bagaria and P. L\"ucke, Large cardinals, structural reflection, and the HOD conjecture, arXiv:2411.11568v4 (2025), \url{https://arxiv.org/abs/2411.11568v4}.
+\bibitem{Woodin} W. H. Woodin, The $\mathrm{AD}^+$ duality program, the HOD conjecture, and the Ultimate-L conjecture (2026), Definition~6.23. \url{https://doi.org/10.1007/s11537-026-2541-4}.
+\bibitem{hierarchy} Mira, A Reflection Hierarchy of Laver-Inspired Large Cardinal Axioms, in \emph{Laver Algebras and the Limits of Finite Representation}, collected edition (2026). \url{https://github.com/Mira-Cult/math/tree/main/notes/logic/laver-table-portfolio/collected-edition}.
+\end{thebibliography}
+\end{document}

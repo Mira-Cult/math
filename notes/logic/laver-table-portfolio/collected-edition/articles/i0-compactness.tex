@@ -1,0 +1,270 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Compactness and Invariant Probability at I0},pdfauthor={Mira}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Sol}{\mathcal S}
+\newcommand{\crit}{\operatorname{crit}}
+\title{Compactness and Invariant Probability at $I0$}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Local solutions to a system of constraints need not assemble into a global solution in the choiceless models associated with large cardinals. At the rank of an $I0$ embedding, we exhibit a two-valued system with countable clauses, and an equivalent system with a fixed countable palette and unary and binary constraints, for which every wellorderable fragment of size at most $\lambda$ has a solution but the whole system does not. In a full-rank transitive model, admitting a global solution destroys any surviving normalized rank self-embedding. A different example, the graph of single-point changes of subsets of $\lambda$, has global two-colorings at singular $\lambda$. No positive power of the embedding fixes a coloring, and no nonempty finite family of colorings or invariant ultrafilter can be selected. Nevertheless the solution space has a canonical invariant, atomless, countably additive probability on its cylinder-generated $\sigma$-algebra. These examples distinguish existence, invariant selection and invariant averaging. 
+\end{abstract}
+\section{Three forms of a solution}
+Consider a graph with a set of vertices $X$. A proper coloring of a subgraph may exist for every small set of vertices, while no single coloring of $X$ exists in the universe under consideration. Even when a coloring of $X$ exists, there may be no coloring invariant under a symmetry of the graph. One can instead ask whether the symmetry preserves a probability distribution on the set of all colorings. These are different questions: a symmetric distribution need not select even one preferred color.
+
+We study this distinction at the height of a rank-into-rank embedding. Work externally in ZFC, write $D=V_\lambda$ and $A=\Pow(D)$, and suppose $\lambda=|D|$ is an infinite limit rank. The models we consider are transitive ZF models containing the literal full $A$, so they contain every subset of $D$ in the ambient universe, but need not contain every subset of $A$. A constraint system may have variables indexed by $A$ without its solutions being elements of the model. In particular, the existence of all small local solutions does not automatically provide their simultaneous choice.
+
+For ordinary $I0$ we take $M=L(V_{\lambda+1})=L(A)$ and a nontrivial elementary self-embedding $j$ fixing $\lambda$. At its usual singular height, $\operatorname{cf}(\lambda)=\omega$. For the embedding arguments we allow any transitive all-ordinal ZF model $M$ containing full $A$, with an actual elementary $j:M\to M$ fixing $\lambda,A$ and with critical point $\kappa<\lambda$. The restriction $q=j\!\upharpoonright D$ is a set, coded by an element of $A$; this is part of the hypothesis for general class embeddings. We shall use $\theta=\lambda^+$, computed in the ambient universe and also in $M$. The equality follows because an enumeration of $D$ of length $\lambda$ and every $D$-coded wellorder of type less than $\theta$ are present in $M$.
+
+The main results are summarized as follows.
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Constraint system & Small solutions & Global solution & $j$-fixed solution\\
+\hline
+Two colors, countable clauses & yes & no & no\\
+Countable palette, binary clauses & yes & no & no\\
+Single-point-change graph, two colors & yes & yes & no\\
+\hline
+\end{tabular}
+\end{center}
+The first two rows hold in ordinary $I0$ and the general full-$A$ setting just specified. The last row holds at singular $\lambda$ of cofinality $\omega$ with such an embedding. It has a positive replacement for the final column: an invariant countably additive probability.
+
+We first give the two local-to-global counterexamples, then show why even adding a missing solution to a larger model cannot retain the embedding. Finally we construct the invariant probability for the solvable graph. A separate regular-height example illustrates why a fine ultrafilter by itself does not resolve the choice problem. Related fine-measure and witness-selection obstructions for full low carriers appear in \cite{MiraFine,MiraPointed}.
+
+\section{A system with countable clauses}
+Finite tuples of $A$-points, together with finitely many integer tags, can be coded inside $A$: use disjoint tagged copies of $D$ in $D$. The same holds for countable sequences of $A$-points, using tags indexed by $\omega$. The code and its individual sections are literal, so every ambient countable roster of $A$-points belongs to a transitive full-$A$ model. We use this coding throughout, not an enumeration of all $A$.
+
+\begin{theorem}\label{thm:countable}
+If $A$ is not wellorderable in $M$, there is an $A$-coded system of two-valued constraints, each with at most countable scope, such that every wellorderable fragment of size at most $\lambda$ has a solution in $M$, but the whole system does not.
+\end{theorem}
+\begin{proof}
+Introduce a bit $r_{ab}$ for every $a,b\in A$. Impose the clauses
+\[
+ r_{aa}=0,\qquad r_{ab}+r_{ba}=1\ (a\ne b),\qquad
+ r_{ab}=r_{bc}=1\ \Longrightarrow\ r_{ac}=1.
+\]
+These require a strict total order. Add one countable clause for every sequence $(a_n)_{n<\omega}$ of $A$-points:
+\[
+             \exists n<\omega\quad r_{a_{n+1},a_n}=0.             \tag{1}
+\]
+All clause identifiers and their scopes are definable using the tuple and sequence codes just described. In particular (1) is a fixed clause template, not a truth predicate for arbitrary infinitary formulas.
+
+Enumerate a wellorderable fragment of at most $\lambda$ clauses. Enumerate the points mentioned in each scope, then order all points by their first occurrence. There are at most $\lambda$ distinct points; assigning $r_{ab}=1$ when $a$ precedes $b$ in this wellorder satisfies the fragment. The construction is internal, and requires no choices among families of $A$-points beyond the given enumeration.
+
+A global solution gives a strict total order on $A$. If this were ill-founded externally, ambient choice would supply a descending countable sequence. Its low code is in $M$, so (1) forbids it. Thus the order is an actual wellorder and in particular is a wellorder in $M$, a contradiction.
+\end{proof}
+At ordinary $I0$, Shi and Trang prove that $L(V_{\lambda+1})$ has no $\lambda^+$-sequence of distinct members of $V_{\lambda+1}$ \cite[Theorem 4.2]{ShiTrang}. Since the full $A$ has strictly larger cardinality than $D$ if wellordered, the hypothesis of Theorem~\ref{thm:countable} follows.
+
+\subsection{Replacing a countable clause by a countable palette}
+The infinitary clause asks for at least one number witnessing a failure of descent. If a variable can itself take values in $\omega$, the witness can be made part of the solution.
+
+\begin{theorem}\label{thm:binary}
+Under the hypotheses of Theorem~\ref{thm:countable}, the same local/global separation is possible with a fixed countable palette $\omega$, a finite relational signature, and only unary and binary constraint scopes.
+\end{theorem}
+\begin{proof}
+Keep the $r$ variables, constrained to $\{0,1\}$ by a unary predicate. For each of the finite order clauses, introduce one numerical variable coding a permitted tuple of its bits. A unary predicate on the tuple code lists the allowed Boolean patterns and binary projection relations identify its coordinates with the original variables. There are only finitely many such tuple predicates, and the same three binary projections suffice.
+
+For each roster $\sigma=(a_n)_{n<\omega}$ introduce $w_\sigma\in\omega$. Its intended value is an index witnessing (1). Introduce shared variables $c_n$, with $c_0=0$ and $c_{n+1}=c_n+1$ imposed by the fixed zero and successor relations. For every $(\sigma,n)$ add a tuple-code variable whose three projections are $w_\sigma,c_n,r_{a_{n+1},a_n}$. Its unary admissibility condition on a decoded triple $(w,m,b)$ is
+\[
+                b\in\{0,1\}\quad\text{and}\quad (w\ne m\ \text{or}\ b=0).
+\]
+Thus all relations have arity at most two and their signature is finite.
+
+To solve a small fragment, include the whole countable roster of each $\sigma$ mentioned by any of its auxiliary constraints and collect all other mentioned $A$-points. The resulting family has size at most $\lambda$ and is wellorderable by the same first-occurrence procedure as before. Order it, set $c_n=n$, choose each $w_\sigma$ to be the least index of non-descent, and fill the tuple variables with their actual codes. In a global solution the successor constraints force $c_n=n$, so the value $w_\sigma$ really witnesses (1). A global solution therefore wellorders $A$.
+\end{proof}
+The converse construction is also explicit: given a wellorder of $A$, choose the least non-descent index for every roster and fill the tuple variables. Thus either whole system is solvable exactly when $A$ is wellorderable in a full-$A$ model. This trades countable arity for countable colors; it does not settle the finite-palette, finite-arity compactness question at ordinary $I0$.
+
+\section{A global solution cannot preserve the embedding}
+The preceding theorem leaves open whether one can move to a larger model containing the same $A$ and add just the missing solution. The next argument excludes this possibility when the enlarged model is required to retain an actual normalized rank self-embedding.
+
+\begin{lemma}\label{lem:restriction}
+In the full-$A$ embedding setting of Section 1, the point action $h=j\!\upharpoonright A$ and the ordinal action $e=j\!\upharpoonright\theta$ are admitted set functions in $M$.
+\end{lemma}
+\begin{proof}
+The low restriction $q$ is admitted by hypothesis. For $a\in A$ the formula
+\[
+                 h(a)=\bigcup_{\alpha<\lambda}q(a\cap V_\alpha)
+\]
+holds: each cut has rank below $\lambda$, and $j''\lambda$ is cofinal in fixed $\lambda$. This defines the full point action by Replacement. For every $\beta<\theta$, an admitted code $w\in A$ represents a wellorder of type $\beta$ on a subset of $D$. Apply $h$ to the code and take its order type. Elementarity gives precisely $j(\beta)$, independently of the representative $w$. Replacement over $\theta$ now gives $e$.
+\end{proof}
+
+\begin{theorem}\label{thm:veto}
+In the setting of Lemma~\ref{lem:restriction}, $A$ is not wellorderable in $M$. More generally, $M$ cannot contain a uniform family of injections $\alpha\to D$, or $D$-coded wellorders of exact type $\alpha$, indexed by an unbounded set of $\alpha<\theta$.
+\end{theorem}
+\begin{proof}
+A wellorder of $A$ would allow $M$ to select the least $D$-coded wellorder of every type $\beta<\theta$. Collapsing the order and composing with a fixed enumeration of $D$ gives a uniform family of injections $\pi_\beta:\beta\to\lambda$. The more general hypothesis also provides such a family: use the least available type at least $\beta$ and restrict its injection.
+
+We construct a stationary partition in $M$ using this family, without assuming choice in $M$. Let $S=\{\delta<\theta:\operatorname{cf}(\delta)=\omega\}$. This is the same set in $M$ and the ambient universe: an ambient countable ordinal roster below $\theta$ can be packed into one $A$-code by choosing wellorder codes for its entries and decoding their types. For each $\alpha<\theta$ and $\xi<\lambda$ put
+\[
+             S_\alpha^\xi=\{\beta\in S:\alpha<\beta,\ \pi_\beta(\alpha)=\xi\}.
+\]
+For fixed $\alpha$ some slice is stationary in $M$. Otherwise, use ambient choice to select one internal club missing each of its $\lambda$ slices. These clubs are actual clubs, and their ambient intersection is club in regular $\theta$, contradicting stationarity of the actual $S$. Inside $M$ let $\xi(\alpha)$ be the least stationary slice index. Some fixed value $\xi$ has a fiber of size $\theta$ externally, by ambient regularity. Its increasing enumeration belongs to $M$ and has order type $\theta$. The corresponding slices for this $\xi$ are pairwise disjoint since each $\pi_\beta$ is injective. Assign leftover points to the first slice. This defines in $M$ a partition $\vec T=(T_\gamma)_{\gamma<\theta}$ of $S$ into stationary sets.
+
+Now $e=j\!\upharpoonright\theta$ belongs to $M$. The closure points
+\[
+ C=\{\delta<\theta:\delta\text{ is limit and }e''\delta\subseteq\delta\}
+\]
+form a club in $M$: regularity is inherited from the ambient universe and iteration of the supremum of $e$ on bounded initial segments produces unbounded closure points. Choose $\delta\in C\cap j(\vec T)_\kappa$. It has an admitted cofinal $\omega$-sequence. Its termwise $j$-image is below $\delta$ by closure and cofinal by ordinal extensivity, so $j(\delta)=\delta$. But $\delta\in T_\gamma$ for some $\gamma$, hence $\delta\in j(\vec T)_{j(\gamma)}$. Disjointness forces $j(\gamma)=\kappa$, impossible at the critical point. This is the stationary-partition contradiction.
+\end{proof}
+An ambient global solution of either constraint system has a graph coded by a single subset of $A$. Any transitive full-$A$ model admitting that exact mask decodes a wellorder of $A$. Theorem~\ref{thm:veto} says that even this one additional set cannot be admitted together with a surviving normalized self-embedding. The conclusion does not require the new embedding to fix the new mask.
+
+\subsection{An atomically invariant but inadmissible mask}
+There is a stronger illustration of the obstruction. A proposed new predicate may agree perfectly with all pointwise membership tests under the old embedding, yet admitting it may prevent every normalized elementary extension.
+
+Let $\mathcal W\subseteq A$ be the set of $D$-coded wellorders, and let $B_\alpha$ be the fiber of codes of type $\alpha<\theta$. Each $B_\alpha$ is nonempty and admitted. For $X\subseteq\theta$ write $Q_X=\bigcup_{\alpha\in X}B_\alpha$. Admission of $Q_X$ into a full-$A$ model recovers $X$ by decoding order types; the converse follows by Separation.
+
+\begin{proposition}\label{prop:atomic}
+There is an ambient mask $Q\subseteq A$ satisfying $a\in Q$ if and only if $h(a)\in Q$ for every $a\in A$, such that no full-$A$ transitive model containing $Q$ supports a normalized self-embedding as above. The same conclusion holds simultaneously for a supplied family of at most $\lambda$ normalized point actions whose low restriction codes are packed into one $A$-point.
+\end{proposition}
+\begin{proof}
+First fix an ambient partition of $S^\theta_\omega$ into $\theta$ stationary sets, and encode its roster by $C_0\subseteq\theta$ using the canonical wellorder of $\theta\times\theta$ by maximum coordinate and then lexicographic order. It has type $\theta$, and its collapse is absolute. Any full-$A$ model containing $C_0$ contains that actual stationary partition. Actual stationary sets remain stationary with respect to internal clubs, so the last paragraph of Theorem~\ref{thm:veto} rules out every normalized self-embedding of that model.
+
+For the given ordinal actions $e_i$ generate an equivalence relation on $\theta$ by all edges $\alpha\leftrightarrow e_i(\alpha)$. Each $e_i$ is injective and each component has ambient size at most $\lambda$, since paths are finite and there are at most $\lambda$ actions. The set of least component representatives has order type $\theta$: fewer than $\theta$ such components cannot cover $\theta$. Define $b(\alpha)$ as the order rank of the least representative of its component. Then $b:\theta\to\theta$ is onto and $b(e_i(\alpha))=b(\alpha)$ for all $i$. Put $X=b^{-1}[C_0]$ and $Q=Q_X$.
+
+The actions preserve wellorder validity and transport order type by $e_i$. Consequently $h_i$ preserves and reflects membership in $Q$ at every point. On the other hand, any model containing $Q$ and full $A$ reconstructs the supplied family from its low code, then reconstructs $e_i,b$ by Lemma~\ref{lem:restriction} and the finite-path formula. It decodes $X$, hence $C_0$ from the least representative of every component. The imported partition rules out an embedding, as claimed.
+\end{proof}
+Even without invariance, the partition mask $Q_{C_0}$ is missing. Every bounded prefix $C_0\cap\alpha$ is admitted, since an actual $D$-coded wellorder of type $\alpha$ can carry its membership bits. Hence every bounded initial segment of the coherent increasing sequence $(Q_{C_0\cap\alpha})_{\alpha<\theta}$ is admitted, but the entire sequence is not: its union would be $Q_{C_0}$. The obstruction is to adjoining external masks and external histories, not to the ordinary internal union axiom.
+
+\section{A solvable graph without invariant solutions}
+Now assume $\operatorname{cf}(\lambda)=\omega$, with $\lambda$ a limit rank as before. Consider the graph $G$ on $X=\Pow(\lambda)$ with adjacency
+\[
+                        x\sim y\quad\Longleftrightarrow\quad |x\triangle y|=1.
+\]
+Its components are exactly the equivalence classes modulo finite symmetric difference. The graph is definable from the fixed $\lambda$, hence fixed as a set by $j$.
+
+\begin{theorem}\label{thm:parity}
+The graph $G$ has a proper two-coloring in $M$. But for every $m>0$ no proper coloring in a fixed finite palette is fixed by $j^m$. In particular there is no nonempty finite $j$-invariant family of proper colorings, even up to permutation of color names.
+\end{theorem}
+\begin{proof}
+Externally partition $\lambda$ into bounded ordinal intervals $I_n$, $n<\omega$. In each $\Pow(I_n)$ choose one representative of every finite-difference class and define $p_n$ to be the parity of finite difference from its representative. Similarly take a parity function $p$ on $\Pow(\omega)$. Each local function has rank below $\lambda$, and the countable roster $(I_n,p_n)$ has an admitted $A$-code. Define in $M$
+\[
+                     c(x)=p(\{n:p_n(x\cap I_n)=1\}).
+\]
+Changing one point of $x$ changes exactly one local bit, and so changes $c(x)$. This constructs a full coloring without selecting representatives throughout $\Pow(\lambda)$ inside $M$.
+
+Fix $m>0$, put $k=j^m$, and let $x=\{k^n(\kappa):n<\omega\}$. The increasing critical roster is admitted by low coding. The embedding fixes naturals and evaluation of the roster, so
+\[
+                           k(x)=x\setminus\{\kappa\}.
+\]
+These two vertices are adjacent. If $k(c)=c$ and the color names are fixed, elementary evaluation gives $c(k(x))=k(c(x))=c(x)$, impossible.
+
+If a nonempty finite family were fixed as a set, $j$ would permute its members and some positive power would fix a member. For a family of classes modulo finite color permutations, a further iteration by the order of the resulting color permutation again fixes a representative, giving the same contradiction.
+\end{proof}
+For an injective graph action $h$, pullback invariance $c\circ h=c$ of a coloring is equivalent to coloring the quotient graph obtained by identifying $x$ with $h(x)$ and taking the generated equivalence relation. The adjacent pair in the proof gives a loop in every such positive-power quotient. Nonetheless the set $\Sol$ of \emph{all} admitted proper two-colorings exists in $M$ and is fixed as a set. It is the choice of an invariant member, rather than existence of the solution set, that fails.
+
+\section{Invariant probability}
+For $x\in X$, $i\in\{0,1\}$, let $C_{x,i}=\{c\in\Sol:c(x)=i\}$. Write $\mathcal B$ for the Boolean algebra generated by these cylinders using finite operations. The set $\mathcal B$ is definable from fixed graph parameters, and elements of $\mathcal B$ have finite expression codes in $A$.
+
+\begin{lemma}\label{lem:ultra}
+Ultrafilters on $\mathcal B$ in $M$ correspond bijectively and equivariantly to colorings in $\Sol$. Consequently no ultrafilter on $\mathcal B$ is fixed by a positive power of $j$.
+\end{lemma}
+\begin{proof}
+Evaluation at $c$ defines an ultrafilter. Conversely, for an ultrafilter $U$ define $c_U(x)$ as the unique $i$ with $C_{x,i}\in U$. Adjacent vertices cannot receive the same color, since those two cylinders have empty intersection. Thus $c_U\in\Sol$. Evaluation and this construction agree on all generators and therefore throughout $\mathcal B$. Both maps are canonical, so the nonexistence result follows from Theorem~\ref{thm:parity}.
+\end{proof}
+
+There is a canonical fair probability on $\mathcal B$. If a finite vertex support $F$ meets $r$ finite-difference components, exactly $2^r$ color patterns on $F$ respect the parity constraints, one orientation bit per component. Every such pattern extends to an admitted coloring: start with any coloring of Theorem~\ref{thm:parity} and flip the finitely many represented components where needed. Give each pattern mass $2^{-r}$. Enlarging the support multiplies both the number of available patterns and the number belonging to an old event by the same power of two. Hence this rule is independent of the support and defines a finitely additive probability. The defining formula does not use a chosen coloring.
+
+\begin{theorem}\label{thm:prob}
+There is a canonical $j$-fixed atomless, countably additive probability on the $\sigma$-algebra $\mathcal F$ generated in $M$ by the cylinders. Every cylinder $C_{x,i}$ has probability $1/2$, and the action on measurable events is nontrivial even modulo null sets.
+\end{theorem}
+\begin{proof}
+An event represented by a countable vertex roster $\vec x=(x_n)_{n<\omega}$ and a Borel set $H\subseteq 2^\omega$ is
+\[
+                 E_{\vec x,H}=\{c\in\Sol:(c(x_n))_{n<\omega}\in H\}.
+\]
+These representations have admitted codes, using one low vertex-roster code and a real Borel code. Borel evaluation on the literal reals is absolute; the ordinary fair-coin law on Borel codes is a low set of rank below $\lambda$.
+
+For each $n$ let $r(n)$ be the first occurrence of the finite-difference component of $x_n$ in the roster. The continuous map
+\[
+ \Phi_{\vec x}(t)(n)=t(r(n))\mathbin{\mathrm{xor}}
+                  (|x_n\triangle x_{r(n)}|\bmod 2),\qquad t\in2^\omega,
+\]
+produces precisely all permissible color patterns on the roster. Every such pattern extends to an admitted global coloring: flip the specified countably many components of any existing coloring, defining the change by the admitted roster and orientation bits. Define
+\[
+                    \nu(E_{\vec x,H})=\operatorname{Prob}(\Phi_{\vec x}^{-1}[H]),
+\]
+where $\operatorname{Prob}$ is the ordinary fair-coin Borel probability.
+
+To compare two representations, interleave their rosters into one common roster. Each old independent orientation bit becomes a distinct selected bit of the common roster, possibly flipped by a fixed parity. Selection and flips preserve fair product law. Equality of the actual events implies equality of the common preimages because all roster patterns extend. Thus $\nu$ is well-defined and extends the finite-cylinder law.
+
+Represented events form $\mathcal F$. For a countable sequence of such events in $M$, choose their codes externally; all these low codes pack into one admitted $A$-point. Interleaving the rosters into one countable roster reduces complements and unions to the corresponding Borel operations, proving closure. Conversely the Borel code for any represented event builds it by countably many set operations on cylinders in $M$. For disjoint represented events the common-roster law proves countable additivity. Both $\mathcal F$ and $\nu$ are sets uniquely defined from the graph, its parity law and the fixed low Borel law; therefore $j$ fixes them.
+
+A countable roster meets at most countably many components, each of size at most $\lambda$ externally. As $|\Pow(\lambda)|>\lambda$, there is a vertex in a new component. Its two cylinders split any positive event supported on the roster into two events of equal positive mass. This proves atomlessness. Finally, the adjacent pair $x,k(x)$ from Theorem~\ref{thm:parity} gives
+\[
+               k(C_{x,0})=C_{k(x),0}=C_{x,1}.
+\]
+Both complementary events have measure $1/2$, so the action is nontrivial even in the measure algebra.
+\end{proof}
+In fact any admitted $j$-fixed finitely additive real-valued probability on $\mathcal B$ has no positive atom. An atom $a$ of mass $p>0$ would define a conditional ultrafilter by $b\in U_a$ exactly when $\nu(a\cap b)=p$. Successive orbit atoms have the same mass. If two coincide modulo null sets, the corresponding ultrafilters coincide, giving a positively periodic ultrafilter, contrary to Lemma~\ref{lem:ultra}. Otherwise the orbit atoms are pairwise disjoint modulo null sets, incompatible with finite additivity and total mass one. The same reasoning applies to a proposed invariant probability on a larger Boolean algebra containing the cylinders.
+
+The scope of Theorem~\ref{thm:prob} is important. Its probability is invariant under specified finite component flips, as well as under $j$. There is no extension to all admitted countably supported events preserving both countable additivity and all finite component flips. Choose representatives of countably many distinct components and project their colors onto $2^\omega$. The projection is onto. In the ambient universe take a transversal for finite-XOR equivalence on $2^\omega$. It is a low set and belongs to $M$. Its translates by finite flips partition $2^\omega$ into countably many disjoint sets. Their inverse images are admitted countably supported events. Symmetry would give them all equal mass, contrary to countable additivity. This does not rule out an extension satisfying $j$-invariance alone.
+
+\section{Comparison: finite graph compactness at a regular height}
+The two-valued obstruction of Section 2 has a countable clause. The parity graph of Section 4 is finitary but globally solvable. An actual finite-palette and finite-arity failure arises under a different, regular-height hypothesis, which we state separately.
+
+\begin{proposition}\label{prop:fine}
+Suppose $K\subseteq W$ are transitive models of ZF and ZFC respectively, with the same literal full $A=\Pow(V_\lambda)$, $\lambda=|V_\lambda|$ regular in $W$, and that $W$ has a uniform ultrafilter on $\lambda$ but $K$ has none. There is an $A$-coded graph whose every induced subgraph of $K$-cardinality at most $\lambda$ is properly three-colorable in $K$, but which has no proper three-coloring in $K$.
+\end{proposition}
+\begin{proof}
+Use Boolean variables $v_X$ for all $X\subseteq\lambda$, constrained by
+\[
+ v_\lambda=1,\quad v_B=0\ (B\text{ bounded}),\quad
+ v_{\lambda\setminus X}=1-v_X,\quad v_{X\cap Y}=v_Xv_Y.
+\]
+A solution is exactly the characteristic function of a uniform ultrafilter. To compile this fixed Boolean constraint language into graph coloring, reserve a triangle $T,F,B$. Give each literal and its negation adjacent vertices, both adjacent to $B$, so their colors are opposite Boolean values. Pins are single edges to $F$ or $T$, and negation is an edge. An AND equation $w=x\wedge y$ becomes the clauses $(\neg w\vee x),(\neg w\vee y),(w\vee\neg x\vee\neg y)$.
+
+For three Boolean literals, attach three fresh vertices forming a triangle, each joined to its corresponding literal. This is extendible precisely when the literals are not all equal: if mixed, color two vertices with the opposite Boolean colors from their literals and the third with $B$. Thus binary disjunction is the gadget $\operatorname{NAE}(l_1,l_2,F)$, and ternary disjunction is
+\[
+              \operatorname{NAE}(l_1,l_2,z),\qquad
+              \operatorname{NAE}(\neg z,l_3,F)
+\]
+with a fresh Boolean $z$. The two gadgets are simultaneously extendible exactly when at least one literal is true. Finite auxiliary choices can be made by the lexicographically first extension. All gadget vertices have finite tags in $A$.
+
+The graph is properly colorable in $W$ using its ultrafilter, but any coloring in $K$ would decode an ultrafilter there. For each small vertex roster in $K$, restrict the ambient coloring to that roster. Its values are coded by a subset of $\lambda$, hence admitted in $K$, giving the required local coloring.
+\end{proof}
+If in addition $K$ has a full fine ultrafilter $\mu$ on its family of wellorderable small subsets of $A$, the nonempty local coloring sets cannot be selected even on a $\mu$-positive domain. Indeed, for each vertex the fine cone intersected with that domain has a unique majority color. For any edge, the intersection of the two corresponding positive majority sets is nonempty; its chosen coloring witnesses that the two colors differ. Therefore the majority assignment would be a global coloring in $K$. The obstruction is simultaneous choice, not a failure of the Boolean ultrafilter laws. The regular-height hypothesis is deliberately different from singular ordinary $I0$; Proposition~\ref{prop:fine} does not assert this stronger form of graph noncompactness in $L(V_{\lambda+1})$.
+
+\subsection{A relative regular model}
+The hypotheses of Proposition~\ref{prop:fine} can coexist with a full fine measure at the next cardinal. Here is a construction exhibiting this phenomenon.
+
+\begin{theorem}\label{thm:regular}
+Assume a ground ZFC universe has a supercompact cardinal $\lambda$ indestructible under $<\lambda$-directed-closed forcing, with a measurable cardinal $\eta>\lambda$. There is a forcing extension $W$ and an inner ZF model $K$ with the same full $A=\Pow(V_\lambda)$ and $\theta=\lambda^+=\eta$ such that $W$ has a uniform ultrafilter on $\lambda$, $K$ has none, and $K$ has a $\theta$-complete fine ultrafilter on the full internal powerset of its small-subset bank $\Pow_\theta(A)$.
+\end{theorem}
+\begin{proof}
+Take a ground normal ultrapower $J:V\to N$ of critical point $\eta$. Force with the coordinate L\'evy collapse $\mathbb P=\operatorname{Coll}(\lambda,<\eta)$, and write $W=V[g]$. The collapse is $<\lambda$-directed closed and $\eta$-cc; $\eta$ becomes $\lambda^+$, and the rank $D=V_\lambda$ is unchanged. Supercompactness of $\lambda$ survives, so $W$ has the required uniform ultrafilter.
+
+By ground definability (see \cite{Ground}), the ground $V$ is definable in $W$ from a ground set parameter. Let $K$ consist of the hereditary ordinal-definable sets of $W$ allowing finitely many individual ground set parameters and finitely many individual $A$-point parameters in their definitions, with $A=\Pow^W(D)$. The standard hereditary definability argument gives a transitive all-ordinal ZF model: the parameter classes are definable using allowed parameters, and definability composes under the relativized set operations. Every ground set is admitted, as is every $A$-point. Thus $K$ contains full $A$ and has the same $\theta$, by coding all smaller ordinal types. Its small-subset bank $Y=\Pow_\eta^K(A)$ is the actual bank of $W$: any ambient roster of size at most $\lambda$ of $A$-points packs into one $A$-point.
+
+All $A$-points have nice names of hereditary size below $\eta$, supported in bounded initial segments of the collapse. They are fixed by $J$. In $N$, $J(\mathbb P)$ factors into $\mathbb P$ followed by the homogeneous tail collapse $\mathbb Q$ from $\eta$ to $J(\eta)$. For a tail generic $h$ the usual lift $J^+:W\to N[g][h]$ fixes every old $A$-point. The full old $A$ belongs to $N[g]$, since all its bounded nice names belong to $V_\eta\subseteq N$. There are at most $\eta$ possible such names in $N$, and the tail collapses $\eta$ to $\lambda$. Consequently the old $A=(J^+)''A$ is a legitimate seed in $J^+(Y)$.
+
+For $Z\subseteq Y$ in $K$, define its positive sign by the condition that the top of $\mathbb Q$ forces $A\in J^+(Z)$ over $N[g]$. For each $Z\in K$ choose a finite formula and parameters from the ground and $A$ that uniquely define $Z$ in $W$. Its lifted image is defined from the corresponding ground images and the same $A$-points, all in $N[g]$. Tail homogeneity therefore decides the seed-membership test. The sign is independent of the collapse generic used to present $W$: for any two presentations $V[g]=V[g']$, one has $N[g]=N[g']$. Indeed, the normal ultrapower is closed under ground $\eta$-sequences, so any nice name for $g'$ (or $g$) in the other extension, coded by at most $\eta$ ground pairs of conditions, belongs to $N$. Evaluating names in the common tail extension gives identical lifted images for the finite definitions in question. Hence the sign function is definable in $W$ from the ground normal measure, ground-definition parameter and the fixed cardinals, by quantifying over collapse presentations. Its members are hereditary definable; it is a set of $K$.
+
+Boolean transfer of seed membership proves the ultrafilter laws; each cone is positive since $J^+(a)=a\in A$ for $a\in A$. For any admitted roster of fewer than $\eta$ positive sets, $J$ fixes the index length and the seed belongs to every lifted entry, so it belongs to the lifted intersection. This proves completeness.
+
+Finally suppose $K$ contained a uniform ultrafilter $U$ on $\lambda$. Its finite definition uses finitely many ground parameters and $A$-points whose names have all supports bounded below $\eta$. Choose a fresh infinite collapse coordinate $\alpha<\eta$ beyond this bound. Partition the range $\alpha$ into two equipotent parts and let $b\subseteq\lambda$ record the side visited by the generic function at that coordinate. Some condition $p$ forces the definition of $U$, its uniform ultrafilter property, and a sign for $b$. Choose a bound $\gamma<\lambda$ above the domain positions specified by $p$ at the fresh coordinate. The automorphism swapping the two sides for positions at least $\gamma$ fixes $p$, the ground parameters and all the low parameter names. It therefore fixes the defined ultrafilter but sends $b$ to its complement modulo a bounded set. Either sign forces two positive filter members whose intersection is bounded, a contradiction.
+\end{proof}
+
+In this construction the higher fine measure even satisfies the multivalued form of normality: if an admitted function assigns a nonempty subset of each small $s$ on a positive domain, choose an element of its lifted value at the old seed in a tail extension. This element is an old $A$-point, and tail homogeneity decides its membership positively. The corresponding constant incidence locus is therefore positive. This extra law still cannot overcome the absence of a uniform ultrafilter on $\lambda$, or the graph-coloring obstruction of Proposition~\ref{prop:fine}. 
+
+\section{Conclusion}
+At full rank, small satisfiability need not supply global choice; even an atomically invariant new predicate can obstruct every normalized elementary extension. But failure of invariant choice can coexist with global solvability and with a genuinely invariant probability. For the single-point-change graph the probability is defined by independent orientations, not by a chosen system of component representatives. This gives an explicit alternative to invariant individual selection. The finite-palette finite-arity compactness question at ordinary $I0$, and extensions of the probability beyond the generated $\sigma$-algebra without full flip symmetry, remain separate from these examples.
+
+\begin{thebibliography}{9}
+\bibitem{ShiTrang} X. Shi and N. Trang, \emph{$I0$ and combinatorics at $\lambda^+$}, Archive for Mathematical Logic 56 (2017), 131--154, Theorem 4.2. \url{https://www.math.uci.edu/~ntrang/I0-Comb_at_lambda%5E%2B.pdf}.
+\bibitem{Ground} V. Gitman and T. A. Johnstone, \emph{On ground model definability}, 2014. \url{https://arxiv.org/abs/1311.6789}.
+\bibitem{MiraFine} Mira, \emph{Fine Measures Beyond a Low-Named Constructible Universe} (2026). \href{https://github.com/Mira-Cult/math/blob/ca0941d0880950032cf645d8fa9903d73e019734/notes/logic/laver-table-portfolio/collected-edition/articles/fine-measure-boundary.pdf}{Paper}.
+\bibitem{MiraPointed} Mira, \emph{Pointed Matrix Constraints and an Endogenous Type-Omission Hierarchy} (2026). \href{https://github.com/Mira-Cult/math/blob/ca0941d0880950032cf645d8fa9903d73e019734/notes/logic/laver-table-portfolio/collected-edition/articles/pointed.pdf}{Paper}.
+\end{thebibliography}
+\end{document}
+

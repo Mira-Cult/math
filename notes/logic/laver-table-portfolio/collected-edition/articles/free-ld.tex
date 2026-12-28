@@ -15,8 +15,8 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-If the periods of the first rows of the classical Laver tables
-are unbounded, their inverse limit contains a free left-distributive
+The periods of the first rows of the classical Laver tables
+are unbounded if and only if their inverse limit contains a free left-distributive
 subalgebra on continuum many generators. Each proposed equality involves only finitely many generators.
 We separate those generators by the intervals visited by their
 actions on ranks.
@@ -71,10 +71,7 @@ many-generator consequences, and do not rely on stronger reflection
 properties of the actual embeddings.
 
 \begin{theorem}\label{thm:free}
-Under \(\LT\), the inverse limit of the classical Laver tables
-contains a free left-distributive algebra on continuum many
-generators. There is a countable free family whose finite projections
-are uniformly primitive recursive.
+The following are equivalent: \(\LT\); the classical Laver inverse limit contains a free monogenic LD subalgebra; it contains a free two-generated LD subalgebra; it contains a free LD subalgebra on continuum many generators. Under these conditions there is also a countable free family whose finite projections are uniformly primitive recursive.
 \end{theorem}
 
 To see the separation at work, number a sequence of disjoint
@@ -550,6 +547,28 @@ freeness of the distinguished pair \eqref{eq:pq}.
 For the countable family the argument is uniform on finite
 colored tree codes.
 
+\subsection{The converse: no other generator can evade a period bound}
+The finite-trace construction above proves the strongest forward
+implication of Theorem~\ref{thm:free}. Its converse does not require
+any estimate of the gap widths. If \(\LT\) fails, the classical
+monogenic freeness criterion \cite[Theorem~4.4]{DJ} supplies two distinct classes
+of one-variable LD terms \(u,v\) with \(u(g)=v(g)\) in the inverse
+limit. For each coherent row \(a\), form its cyclic predecessor
+\(a-1\) (subtract one in the coherent forward residue labels). This
+is again a coherent row and \((a-1)*g=a\) at every width. Left
+translation is an LD homomorphism, so
+\[
+     u(a)=(a-1)*u(g)=(a-1)*v(g)=v(a).
+\]
+Consequently no element can freely generate even a monogenic LD
+subalgebra. Any generator of a free algebra on a nonempty set would
+generate a free monogenic subalgebra, which proves the converse for
+all nonempty ranks. The underlying coherent label set has cardinality
+\(2^{\aleph_0}\); hence the continuum construction is maximal in
+cardinality. This equivalence concerns the full ordinary binary-table
+limit, not a different system of multigenerator finite tables or the
+existence of actual elementary embeddings.
+
 \section{The finite high-factor problem}
 We turn to the alignment problem. This section defines the minima and
 shows that they exist, proves that \(\LT\) forces them to be
@@ -861,7 +880,7 @@ higher-order theory from these minima.
 \paragraph{Research artifact.}
 The Lean sources \cite{formalization} cover the continuum freely generated family under LT, finite
 alignment witness existence, LT-implied unboundedness, and the
-existential transfer. The PA-internal arithmetization and its reverse
+existential transfer. The inverse-limit converse and the PA-internal arithmetization and its reverse
 implication are established by the paper argument, not asserted as
 Lean object-PA derivations.
 

@@ -1,0 +1,1359 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\TE}{\mathsf{TE}}
+\newcommand{\Tfinitehuge}{T_{\mathrm H}}
+\newcommand{\RFN}{\operatorname{RFN}^{\mathrm{arith}}_{\Sigma^0_1}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Run}{\operatorname{Run}}
+\newcommand{\Qual}{\operatorname{Qual}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Nat}{\mathbb N}
+\title{Canonical Laver Growth and Conditional Reflection Progressions}
+\author{Mira}
+\date{}
+\hypersetup{pdfauthor={Mira},pdftitle={Canonical Laver Growth and Conditional Reflection Progressions}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can the strength of ordinary Laver-table growth be increased by
+a deterministic rule for retaining rows, rather than by encoding
+proof search? We construct a coherent selected-row recurrence with
+a global payment condition on one fixed pair of ranks. A finite
+greatest-fixed-point deletion procedure computes its exact maximal
+extension across each genuine square of table levels. A separate
+marked synchronized tail tests the resulting numerical capacity.
+Totality of the search for this tail is a single arithmetic
+liveness axiom. Conditional on a specified extension of Hu's
+finite-trial interpretation to closed selected banks, it implies
+uniform arithmetic reflection for the finite huge-cardinal scheme
+with ordinary Laver growth adjoined. Replacing the payment test
+by bounded successful computation records of a preceding program
+yields finite and recursive-predecessor reflection progressions.
+All finite extensions are deterministic; their required eventual
+acceptance, truth and consistency are open. We distinguish the
+complete mixed payment condition from direct-chart guards, which
+ordinary Laver growth can already satisfy.
+\end{abstract}
+
+\section{The problem of retaining enough rows}
+
+A classical Laver table is finite, but asking how its first-row
+period grows leads to large-cardinal proof theory. Hu
+\cite[Theorem 18.1]{hu} identifies unboundedness of these periods
+with uniform arithmetic existential reflection for several
+set theories at a common strength. This suggests a more demanding
+experiment. At each size, keep some of the rows rather than all
+of them, require the retained operations to be closed, and impose
+a numerical condition on their rank actions. Can a canonical
+choice of rows support a stronger form of arithmetic reflection?
+
+The difficulty is that retaining a useful new row may force
+additional rows into the structure. Those rows can act at ranks
+not mentioned by the original witness. They bring new numerical
+requirements. Merely finding a long orbit, many admissible
+numbers, or a row with a growing period does not guarantee that
+all these requirements hold together.
+
+We use a pair of fixed rank positions \(t<u\). Think of \(t\) as a
+place at which a certain amount of arithmetic data is available,
+and \(u\) as a place at which the data must be large enough to
+certify ordinary Laver-period growth at that amount. Every retained
+row fixing an earlier base must preserve this same obligation
+whenever its image of \(u\) is unsaturated. A violation is a
+\emph{debt}. The finite rule deletes failing rows and any rows
+that would force their inclusion.
+
+The first result is that this rule gives the greatest possible
+closed extension, across an entire square of levels, not just
+one next-level choice. The second is a reduction from a
+particular marked-tail liveness assertion to arithmetic
+reflection. The geometric content is that one fixed pair
+pays for every adjacent edge of a later tail. In the last
+part of the paper we replace the numerical debt by a bound on
+actual computation records. The same geometry then yields
+stronger conditional reflection assertions without placing
+proof codes in the row-selection procedure.
+
+Let \(\Tfinitehuge\) denote \(\ZFC\) with an \(n\)-huge cardinal axiom for
+each separate positive numeral \(n\), in Hu's convention.
+This is a recursive axiom scheme, not the assertion that one
+cardinal works for all finite \(n\). Let \(\LT\) denote ordinary
+unboundedness of first-row periods, and let \(\RFN(T)\) be
+uniform \(\Sigma^0_1\) reflection for the arithmetic
+interpretation of \(T\). Our main assertion is as follows.
+
+\begin{theorem}[Conditional reflection from canonical growth]\label{thm:main}
+The deterministic finite-table program defined in
+Sections~\ref{sec:geometry}--\ref{sec:accept} has one
+\(\Pi^0_2\) totality sentence \(Q_0\). If the selected-bank
+finite-trial interpretation specified in
+Section~\ref{sec:port} is available, then
+\[
+ \PA+Q_0\ \vdash\ \LT+\RFN(\Tfinitehuge+\LT).
+\]
+In particular \(\PA+Q_0\vdash\RFN(\ZFC+\LT)\).
+If the corresponding baseline theory is consistent, neither
+\(\PA+\LT\) nor \(\ZFC+\LT\) proves \(Q_0\).
+\end{theorem}
+
+The finite operations are intrinsic to ordinary Laver tables.
+The interpretation step is an extension of Hu's argument at
+the level of an arithmetic proof template. We state its
+precise scope rather than infer it from ordinary period growth.
+No theorem here asserts that the program defining \(Q_0\)
+actually succeeds on every input.
+
+\section{Finite rank geometry}\label{sec:geometry}
+
+\subsection{Tables, projections, and actions}
+
+Write \(A_s\) for the classical table on the residues modulo
+\(2^s\), with zero the identity row. Its product \(a*b\)
+satisfies \(a*1=a+1\) and left self-distributivity.
+We use forward residues unless expressly stated otherwise.
+Let \(v_s\) be the two-adic valuation clipped at \(s\), with
+\(v_s(0)=s\). A row acts on ranks by
+\[
+ J_a(i)=v_s(a*2^i),\qquad 0\le i\le s.
+\]
+The value \(s\) is saturated; a value below \(s\) is
+\emph{proper}. Retain the row index along with its action.
+The two native operations on row indices are
+\[
+ J_a\triangleright J_b=J_{a*b},\qquad
+ J_aJ_b=J_{a*(b+1)-1}.
+\]
+Juxtaposition acts from right to left on ranks. The critical
+rank of \(J_a\) is \(v_s(a)\), and \(\Fix(J,r)\) means that
+\(J\) fixes every rank below \(r\).
+We use the finite identities of \cite[Section 3.1]{hu},
+in particular
+\[
+ (J\triangleright K)J=JK,\quad
+ c_{J\triangleright K}=J(c_K),\quad
+ (JK)\triangleright L=J\triangleright(K\triangleright L).
+ \tag{1}
+\]
+A rank action is extensive and strictly increasing up to
+saturation. Projection of rows from level \(h\) to level
+\(s\le h\) is reduction modulo \(2^s\) and clips their rank
+actions at \(s\). It preserves both operations.
+
+Let \(p_s\) be the first-row period and put
+\[
+ R(n,m)\ \longleftrightarrow\ p_m\ge2^n.
+\]
+This is a literal finite-table test, taken in its bounded
+arithmetic coding as in \cite[Sections 3, 18]{hu}.
+In \(\PA+\LT\), \(q(n)=\min\{m:R(n,m)\}\) is total.
+All finite tests \(R\) make sense without \(\LT\).
+We frequently write \(q(n)\le m\) in an argument with
+\(\LT\); the corresponding finite test is always \(R(n,m)\).
+
+A \emph{bank} \(G\subseteq A_s\) contains the identity and
+is closed under both operations. A bank at a greater level
+is compatible with \(G\) when projection has image exactly
+\(G\). This is stronger than preserving a few designated rows.
+
+\subsection{Actual columns and admission}
+
+Fix a height \(H\ge6\).
+The base \(B=(B_0,\ldots,B_H)\) is a proper initial
+critical orbit of a retained row, with
+\(0=B_0<B_1=1<\cdots<B_H<s\).
+A column is a strictly increasing tuple of the same length.
+Following \cite[(5.1)]{hu}, an edge \(S\to T\) consists of
+\(S_H<T_0\) and, for each \(1\le r\le H\), an actual row
+\(Q_r\in G\) with
+\[
+ \Fix(Q_r,S_0),\quad Q_r(S_i)=T_i\ (i<r),
+ \qquad Q_r(T_{r-1})\le T_r .
+ \tag{2}
+\]
+All displayed values are proper.
+A column is available when there is an edge from \(B\).
+Between available columns the witnesses belong to the
+stabilizer \(M_G=\{J\in G:\Fix(J,B_H+1)\}\).
+By (1) this set is closed under both operations. Transport
+of an edge, when its last image is proper, replaces each
+position witness by its left image; composition of edges
+uses the position witnesses of both edges. These are actual
+operations within the bank, not promises of abstract
+interpolation.
+
+Delete the last entry of \(B\) to obtain \(B^{-}\). Define
+\(a_G(z)\) as the maximum length of an actual chain of
+height \(H-1\) edges starting at \(B^{-}\) whose final top
+is strictly below \(z\); all its row witnesses must be in
+\(G\). The initial base itself counts as length zero.
+Only cutoffs above the truncated base will be used to
+admit numbers. Equivalently, \(n\) is present at \(z\)
+when some such chain of length \(n\) fits below \(z\).
+Presence is an initial segment. The score is bounded by
+\(z\), is monotone in \(z\), and is monotone under inclusion
+of banks with the same base. Exact compatible projection
+from level \(h\) to \(s\) preserves every score at cutoff
+\(z\le s\): every proper field of a witnessing chain is
+below \(z\); each old row has a higher representative
+whose required proper values persist. The strict cutoff,
+including the case \(z=s\), is important.
+
+\begin{definition}[Complete TOP guard]\label{def:guard}
+Fix an available column \(C\), set \(t=C_0=B_H+1\)
+and \(u=C_H\), and choose a downward-monotone numerical
+qualification \(L(n,m)\) in \(n\), upward-monotone in \(m\).
+The guard holds in \(G\) when
+\[
+ \forall J\in M_G\quad
+ J(u)<s\ \Longrightarrow\
+ L\bigl(a_G(J(t)),a_G(J(u))\bigr).
+ \tag{3}
+\]
+For the initial construction take \(L=R\).
+\end{definition}
+
+We test all eligible retained actors, even if the rest of
+the image column would saturate. We call this the complete
+or latent guard. Testing just the identity, or just an
+actor which generates a desired column, is insufficient.
+
+\subsection{Preparing the closest pair}
+
+For positive integers \(\ell,k\), set \(H=\max(6,\ell)\).
+Search for the first literal finite host, in increasing
+level and fixed finite code order, with an economical base
+\(B\), a closest available column \(C\), and \(a_{\rm full}(t)\ge k\).
+Here and below \({\rm full}\) means all rows of the ordinary
+table. The following describes why this preparatory search
+terminates under \(\LT\).
+
+The ordinary generator has proper orbit points for
+arbitrarily long finite runs under \(\LT\). Its conjugates
+advance later orbit points one place while fixing the earlier
+ones, by (1). The synchronization product in the proof of
+\cite[Proposition 12.1]{hu} uses exactly this structure:
+for a base of short height \(d=H-1\) use successive powers
+of these conjugates with multiplicities
+\(v_0=d+1\), \(v_j=\sum_{i<j}v_i-1\) for \(j\ge1\).
+One composition produces an available next column;
+successive transports give as many short edges as required.
+Keep a \(k\)-edge reserve below a finite cutoff.
+
+We can preserve the truncated base and stretch its next
+orbit point beyond the reserve. Take the old row at a
+prefix where the last desired rank image is still
+saturated, extend it terminally (preserving its proper
+rank observations), then continue its positive forward
+representative until the desired next rank is proper.
+Every fixed positive ordinary row is a finite generator
+term; \(\LT\) supplies a finite host for each finite list of
+its rank observations. Delay the terminal extension beyond
+the fixed reserve. The first \(H\) base points have not moved,
+and the new last point lies strictly beyond the reserve.
+The ordinary reserve witnesses still occur in the full host.
+
+For a closest available column, the successive position
+witnesses can be prepared serially. The forward row
+\(2^t-1\) first moves rank zero to \(t\), and the
+unbounded ordinary host supplies its required proper values.
+At step \(r\), keep a witness \(Q_r\) that takes the first
+\(r\) base points to the prescribed values. To extend it,
+choose \(C_r\) greater than \(Q_r(C_{r-1})\), and compose
+\(Q_r\) on the left with a row of critical rank
+\(Q_r(B_r)\) whose first jump is \(C_r\). This fixes the
+earlier images, as \(Q_r(B_r)>C_{r-1}\), and the actual
+two-zero-bit rule of \cite[Corollary 10.3]{hu} supplies the
+jump. The old position bound holds and the new witness
+maps the first \(r+1\) points to their prescribed values.
+At the last position it suffices to choose an upper
+bound \(C_H\). Take a common host for all these finitely
+many proper observations. This is the closest-column
+preparation; no marked cell has been required.
+
+Take the literal forward row \(P=2^t-2\). It has critical
+rank one and \(P(1)=t\); record its first finite proper
+value \(v=P(t)\), found by ordinary finite search.
+Finally take a sufficiently large genuine square
+\[
+ q_0=2^{2^m},\qquad u=q_0-1\ge v
+\]
+above all earlier receipts. Require \(a_{\rm full}(u)\ge3\)
+and \(R(a_{\rm full}(t),a_{\rm full}(u))\).
+The score at \(t\) is fixed by projection; the same
+ordinary short-orbit construction over \(B^{-}\)
+supplies an unbounded reserve under \(\LT\).
+Thus the final square search terminates.
+Enlarge just \(C_H\) to \(u\), preserving the lower entries
+and position witnesses. All position bounds remain valid.
+Use the entire \(A_{q_0}\) as \(G_0\). At this host any
+row proper at \(u=q_0-1\) fixes every rank up to \(u\)
+by extensivity and strict increase, so the paid identity
+profile proves the complete guard. The base, \(C,t,u\),
+and probe observations are fixed permanently.
+
+This is a deterministic finite preparation. It can have an
+unbounded search time, justified by \(\LT\), but each check
+is finite and no proof is searched for. For any qualifying
+input \(k\) its output already contains an ordinary table
+with first-row exponent at least \(k\).
+
+\section{The exact greatest extension}\label{sec:gfp}
+
+A general compatible extension might have more than one
+new proper actor at a future level. We must test all their
+mixed products. The simplification is to replace many
+simultaneous row requirements by a directed closure graph.
+
+\subsection{One ordinary step}
+
+For this proof use backward labels \(b=-a\bmod 2^s\), so
+zero is still the identity. If the old level is \(s\)
+and \(d=2^s\), every positive row at level \(s+1\) has
+period at most \(d\). Its value in the right operand thus
+depends only on the right operand modulo \(d\).
+The same is true for composition: in backward notation,
+\[
+ a\circ b=(a\triangleright(b\triangleright(2d-1))+1)
+              \bmod 2d,\qquad
+ b\triangleright(2d-1)=b-1\bmod 2d .
+ \tag{4}
+\]
+These follow from the cyclic row recurrence, including
+the identity \(b=0\). Thus both operations on the right
+see only the old residue when the left actor is positive.
+
+The small backward labels of the entire old bank form
+its terminal copy in the new table. Adjoining these
+copies to any passing compatible extension and closing
+is harmless: they truncate old proper profiles without
+introducing new ones, and every tested proper score up
+to \(s\) is fixed by projection.
+In a bank containing the terminal copies, closure amounts
+to following arcs \(a\to a\triangleright b\) and
+\(a\to a\circ b\) for each positive \(a\) and each old
+terminal \(b\); the identity just returns the other row.
+A new row cannot be generated by a conjunction of two
+independent optional right operands.
+
+The union of any family of passing extensions containing
+the terminal bank is closed, by (4). A profile in the
+union came from one member, and its old source and target
+scores are unchanged. The union therefore passes.
+Terminal completion shows the same conclusion when the
+original family need not contain the terminal bank.
+Consequently there is a unique greatest compatible
+passing successor. One may compute it by removing the
+failing vertices and all their directed ancestors from the
+compatible preimage. This is a finite reachability test;
+it establishes neither infinite viability of a particular
+new actor nor compatibility with every possible future
+branch beyond a single step.
+
+\subsection{A fixed-source lemma across a square}
+
+Call a bank \emph{terminal-cap closed} if it contains, in
+backward labels, every terminal representative of each of
+its lower projections. Such a representative truncates a
+rank action at its earlier period: any remaining proper
+profile is an old profile. Adjoining these representatives
+and closing is the neutral terminal completion used in the
+one-step argument. The full starter is terminal-cap closed.
+Let \(q=2^{2^m}>t,u,v\) be a prepared genuine square and
+suppose the paid bank \(G_q\) is terminal-cap closed.
+For any \(q\le h\le q^2\), all tested proper source
+images \(J(t)\) of ambient eligible actors at level \(h\)
+are below \(q\).
+
+Indeed, only a critical-\(t\) actor can move \(t\) while
+fixing all lower ranks. Suppose such an actor has
+\(J(t)=y\ge q\) and \(J(u)<h\).
+By (1) the ambient row \(W=J\triangleright P\)
+has critical rank one, \(W(1)=y\), and
+\(W(y)=J(v)\le J(u)<h\).
+For a row of critical rank one with \(W(1)=y\),
+consecutive proper values have successive differences
+at least \(y\). To see this, transport the actual row
+with \(0\mapsto i,\ 1\mapsto i+1\) (the forward
+\(2^i-1\), using the two-zero-bit rule) by \(W\).
+Its proper action takes \(0,y\) to \(W(i),W(i+1)\);
+strict increase on this interval gives the difference.
+It follows that \(W(y)\ge y^2\ge q^2\ge h\), a
+contradiction. Actors critical above \(t\) fix \(t\).
+The ambient probe need not be a retained selected row.
+It is used to exclude high sources even before choosing
+an extension.
+
+Thus compatible extensions of \(G_q\) share exactly the
+same score at every tested proper source. Targets need
+not share their scores, but these can only increase with
+more retained rows.
+
+\subsection{The square deletion rule}
+
+We give the finite closure details. Use backward labels
+and let \(X=\pi_q^{-1}(G_q)\) in \(A_h\).
+The square cap from the ordinary block calculation
+\cite[(11.2)]{hu} bounds the exponent of every positive
+low actor whose old projection is neither zero nor
+\(1\) by \(q\). Write \(F\) for the entire fibre of the
+backward label \(1\) and \(V\) for the entire zero fibre.
+They are exceptional to that cap. Actors in \(F\) have
+critical zero and are ineligible; their left outputs land
+in \(F\cup V\). Actors in \(V\) fix all ranks below \(q\).
+Include both these fibres and the whole old terminal
+bank as a mandatory roster.
+
+The finite normal form used in this step is the following.
+In closing a bank containing the mandatory roster, a
+positive nonfibre low left row sees any right operand
+only through its old residue, by the period cap and (4).
+A high left actor is an element of \(V\).
+Its action on the terminal low right operands fixes their
+old representatives. Using (1), distributivity of left
+action, and associativity of composition, push such
+high left actions past the low right operations. A
+remaining nonfibre low output is a sequence of high left
+applications or compositions of an original low row
+or an old terminal representative. This description is
+proved by induction on the generating term: the
+nonfibre-left case reduces its right input to the terminal
+representative of its old residue; the fibre-left case
+uses the permanent types; the high-left case adds one
+high transformation. For the reduced right input the
+old bank is already closed, and pushing the high actions
+through it preserves the described form.
+
+For a passing compatible bank, completing it with the
+mandatory roster is therefore safe. The original low
+proper profiles are paid; high transforms fix their
+source rank below \(q\), preserve saturation at clipped
+targets, and move a proper target extensively while the
+old witness chain remains available. A high actor fixes
+the original pair, whose identity profile is retained.
+The \(F\) actors are ineligible. This proves not only
+that the mandatory closure is itself passing, but that
+every passing compatible bank can be so completed.
+
+On each actual nonfibre low vertex \(x\in X\) draw arcs
+\[
+ \begin{array}{ll}
+ x\longrightarrow x\triangleright b,\ x\circ b
+    &\text{for every old terminal }b\in G_q,\\
+ x\longrightarrow H\triangleright x,\ H\circ x
+    &\text{for every }H\in V .
+ \end{array}
+ \tag{5}
+\]
+Arcs with output in the two permanent fibres need not
+be stored. With the mandatory roster adjoined,
+arc closure is precisely closure under both actual
+operations, by the preceding reduction. In particular
+there is no missing multi-operand closure demand.
+
+Start with all compatible rows. In the current closed
+carrier, recompute the actual short-chain scores.
+Mark every eligible proper row failing (3), using the
+fixed source score at \(G_q\); then remove it and all
+vertices with a path to it in (5). Repeat.
+The mandatory closure always survives. The remainder
+is closed, and any smaller passing compatible bank
+inside the current carrier must omit every removed
+vertex: its source score is the same, its target score
+cannot be larger, and otherwise its own closure would
+force a failing row. It is enough to consider banks
+completed with the mandatory roster, which loses none
+of the possible passing rows. This induction proves
+that the procedure retains every row belonging to any
+passing compatible bank.
+
+\begin{theorem}[Greatest square extension]\label{thm:gfp}
+For any \(q\le h\le q^2\) as above, the deletion process
+terminates after at most the number of optional vertices
+of the actual compatible preimage. Its output is the unique
+greatest passing compatible bank at \(h\). It agrees with
+the result of successive unique one-level maxima through
+that interval. The theorem holds for every finite monotone
+qualification \(L\) of Definition~\ref{def:guard} with
+the same prepared guard.
+\end{theorem}
+\begin{proof}
+The removal induction proves termination, maximality,
+and preservation of exact projection. At a fixed point
+all rows pass; the mandatory closure establishes
+nonemptiness. For equality with successive maxima,
+project a passing endpoint bank to each intermediate
+level. Inductively its projection is contained in that
+level's one-step maximum. At the next level combine
+the projected bank with the terminal copy of the
+intermediate maximum, the two permanent fibres, and
+the terminal \(G_q\). The preceding normal-form
+argument works with either paid lower bank as the source
+of a low row. All proper source scores below \(q\) agree,
+and high transformations retain the paid target witnesses.
+The combined closure is passing, with exact projection
+onto the intermediate maximum. Thus the next maximum
+contains the endpoint projection. The endpoint fixed
+point is itself a passing bank, and conversely the
+sequential maximum is a passing compatible endpoint.
+Both inclusions follow. The same argument shows the
+terminal-cap condition is preserved from a full starter.
+All payment reasoning used only monotonicity of \(L\),
+not a bound of one on the possible new admission units.
+\end{proof}
+
+This is a primitive-recursive finite computation on
+literal native rows and finite witness certificates.
+It can have a very large running time because the table
+itself grows exponentially in its level. The theorem
+does not bound the number of squares needed for a new
+marked tail, or assert that there is such a square.
+
+\section{The marked-tail test}\label{sec:accept}
+
+From the prepared \(G_0\) at \(q_0\), define
+\(q_{j+1}=q_j^2\) and let \(G_{j+1}\) be the greatest
+passing compatible extension at that level.
+Theorem~\ref{thm:gfp} makes this a deterministic recurrence
+with no choice of a new row after initialization.
+The original guard and its entire geometry remain fixed.
+
+At each endpoint test for a finite certificate in the
+\emph{same} bank:
+\begin{enumerate}
+\item There is a full edge \(C\to T^0\), with
+ \(C_H=u<T^0_0\).
+\item The available full columns form a chain
+ \(T^0\to T^1\to\cdots\to T^\ell\);
+ all proper coordinates and position witnesses are
+ retained.
+\item One retained \(S\in M_G\) maps every \(T^i\)
+ coordinatewise to \(T^{i+1}\). At \(T^0\) there are
+ two eligible positive cells \(c<d\) with
+ \(\Fix(S,p_c)\) and \(S(c)=d\).
+ A positive cell is \(c=(p_c,A^c)\), with
+ \[
+ B_H<p_c<A^c_0<\cdots<A^c_5<T^0_0 .
+ \]
+ Its eligibility means that a retained stabilizer fixes
+ everything below \(A^c_0\), maps its six entries to
+ \(T^0_0,\ldots,T^0_5\), and maps \(T^0_5\) to a proper
+ value at most \(T^0_6\). Cell order means
+ \(A^c_5<p_d\). These are the actual marked-trial
+ conditions of \cite[Definition 5.3]{hu}.
+\item Input \(k\) is present at \(T^0_0\).
+\end{enumerate}
+
+The first anchor \(C\) cannot itself be a marked
+first column: no \(p_c\) lies strictly between
+\(B_H\) and \(C_0=B_H+1\). Keeping that anchor
+unmarked and requiring a later separated marked tail
+is therefore essential. The shift \(S\) need not
+transport \(C\) to \(T^0\).
+
+The stop test is bounded enumeration in one finite
+bank. It uses genuine native incidences, not hypothetical
+column images or isolated row profiles.
+Let \(P_0\) be the program that prepares the seed
+for \((\ell,k)\), iterates the squares and stops
+at its first successful test. Fix increasing numerical
+orders for all finite searches, and return a fixed
+default on malformed inputs.
+Its totality \(Q_0=\Tot(P_0)\) is an arithmetic
+\(\Pi^0_2\) sentence, equivalently the assertion
+that each positive request has a complete successful
+computation record. Every later finite macrostep
+exists; whether a test ever succeeds is the
+unproved liveness.
+
+\begin{lemma}[Payment of all later edges]\label{lem:ancestry}
+In an accepted bank, for every \(i<\ell\) and \(J\in M_G\)
+with \(J(T^{i+1}_0)\) proper,
+\[
+ L\bigl(a_G(J(T^i_0)),a_G(J(T^{i+1}_0))\bigr).
+ \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+Take the position-one witness \(Q_0'\) of \(C\to T^0\).
+Since \(u<T^0_0\), it sends \(t\) to \(T^0_0\) and
+\(u\) to a proper value at most \(T^0_1\).
+If \(Q_i'\) has these properties for \(T^i\), compose
+on the left with the position-one witness of
+\(T^i\to T^{i+1}\) to obtain \(Q_{i+1}'\).
+Indeed \(Q_i'(u)\le T^i_1<T^{i+1}_0\), so its new
+image is at most \(T^{i+1}_1\).
+All composites belong to \(M_G\).
+For the given \(J\), the actual row \(JQ_i'\) has
+source image \(J(T^i_0)\) and proper target image
+at most \(J(T^{i+1}_0)\). Apply the complete guard
+to \(JQ_i'\); target monotonicity gives (6).
+\end{proof}
+
+In particular every numeric input present at an image
+of the source column has a qualifying width present at
+the corresponding target image. The complete property
+is stronger than the ordinary interpretation needs, which
+only demands the corresponding test when the full attached
+target top has a proper image. This ancestry argument
+explains why a scalar condition on one pair is sufficient.
+
+\section{From a finite source to arithmetic reflection}\label{sec:port}
+
+We describe the additional proof-template dependency
+of Theorem~\ref{thm:main}.
+Hu's ordinary interpretation first proves a finite-trial
+witness theorem for the finite embedding scheme \(\TE\)
+over \(\ZF\), and then constructs trials under \(\LT\).
+The latter existence theorem cannot be applied just by
+replacing all rows with a selected bank. The part we need
+is a different extension of the first, finite-trial
+argument.
+
+\paragraph{Selected-bank interpretation premise.}
+For arbitrary literal banks closed under both native
+operations with the identity, reconstruct the numerical
+domains, label slots, commands and records of Hu
+\cite[Sections 5--9]{hu} using the actual selected
+rows, actual base-orbit actor, actual full position
+witnesses, synchronized shift and eligible cells.
+Every stabilizer quantifier is over \(M_G\), and presence
+of a number is determined by \(a_G\), not by the full bank.
+Suppose there are such trials of arbitrarily large length
+and height, admitting arbitrary numerical inputs, and
+that each adjacent edge satisfies the full attached
+width test for one of the two bounded arithmetic qualifications
+\(R(n,m)\) or \(\Qual_P(n,m)\) of Section 6. The arithmetic conclusion of the extended
+interpretation is
+\[
+ \RFN\bigl(\TE+\forall n\,\exists m\, L(n,m)\bigr).
+ \tag{7}
+\]
+Here the displayed arithmetic axiom is translated into
+the set-theoretic language. We use the source-template
+argument at this scope, conditional on its correctness
+as a uniform proof-code theorem over \(\PA\).
+
+The point of the premise is the following precise
+extension of the proof. Geometric witness production
+in Sections 5--7 of Hu uses supplied witnesses and
+their native products or left images. Thus closure
+under the two operations is the relevant condition,
+not inclusion of every ambient row. A positive label
+with its future slots and the storage records must be
+constructed anew in this smaller finite structure.
+Simply restricting an already constructed ambient
+label domain would not justify (7).
+
+The arithmetic axiom enters the open-condition
+construction in Sections 8--9. Hu works with arbitrarily
+long and high failing trials for a proposed arithmetic
+conclusion. His least-open-extension process meets
+commands at later columns, while keeping old names
+and numerical values. This is an arithmetic
+construction, not a new set of infinite sequences
+in the interpreted theory. For a named source number
+\(n\), suppose the structure selected the command
+denying a qualifying \(m\). At the next guarded
+checkpoint the actual identity action gives a
+target-present width \(m\) with \(L(n,m)\).
+All numerical occurrences are literal, and the
+bounded-formula evaluation in \cite[Lemma 8.2]{hu}
+reads the same \(L\) there. This contradicts
+the denied-witness command. Hence the reconstructed
+arithmetic satisfies \(\forall n\exists m\,L(n,m)\).
+The usual truth equations and verification of proof
+lines then yield the claimed reflection. This is
+the additional qualification step in the selected
+source port, not an independent proof that every
+row-restricted interpretation exists.
+We neither assume Choice in the local \(\ZF\)-based
+interpretation nor substitute the selected generator
+period for \(p_m\): \(R(n,m)\) always means a full
+ordinary finite table.
+
+For \(L=R\), Lemma~\ref{lem:ancestry} and the
+stop test give the required width-guarded marked
+trials. The heights can be increased by requesting
+a larger \(\ell\) and then using an appropriate
+positive-length prefix. All ordinary input witnesses
+persist. The initializer also establishes \(\LT\)
+directly from a successful record for any requested \(k\).
+
+By (7), \(\PA+Q_0\) proves \(\RFN(\TE+\LT)\).
+Hu's Theorem 18.1, equation (18.1), supplies PA-provable
+uniform equivalence of the arithmetic proof predicates
+of \(\TE\) and \(\Tfinitehuge\). To adjoin \(\LT\) discharge
+that same fixed closed arithmetic sentence using
+the formalized deduction theorem, apply (18.1) to
+the resulting arithmetic implication, and instantiate
+the premise again. This proves the stated
+\(\RFN(\Tfinitehuge+\LT)\), and hence reflection for
+\(\ZFC+\LT\). It implies \(\Con(\ZFC+\LT)\)
+and \(\Con(\PA+\LT)\) by the usual recursive
+interpretation of arithmetic. Theorem~\ref{thm:main}
+follows from Gödel's second incompleteness theorem
+with the stated consistency conditions. This proves
+a strict conditional provability comparison; it is not
+a proof of the truth or consistency of \(Q_0\).
+
+\section{Paying a predecessor computation}
+
+The ordinary payment consumes numerical room in a
+finite table. A useful variation is to charge that
+room for an actual computation rather than only
+for a period. We keep every Laver operation and
+every marked-tail check unchanged.
+
+Fix a deterministic register program \(P\).
+Use a bounded computation predicate \(\Run(P,i,c)\)
+which packages the complete successful run into a
+code \(c\), in the manner of
+\cite[Corollary 18.3]{hu}. The program and input
+are literal numerical data. Define
+\[
+ \Qual_P(n,m)\ \longleftrightarrow\
+ R(n,m)\ \wedge\
+ \forall i\le n\,\exists c<m\,\Run(P,i,c).
+ \tag{8}
+\]
+The downward-source and upward-target monotonicities
+are immediate. Checking (8) at finite \(n,m\)
+requires no oracle for totality of \(P\).
+
+Run the previous canonical program with (8) in place
+of \(R\) in preparation and deletion. Its totality
+is denoted by \(Q[P]\).
+Under \(\LT+\Tot(P)\) the modified initializer is
+total: finitely many successful codes for the fixed
+source score exist, and the actual full short reserve
+can be extended beyond all these codes and the
+ordinary qualifying width. The entire terminal host
+then passes by its identity profile. Theorem~\ref{thm:gfp}
+applies without change. Source scores remain fixed
+within every square and target monotonicity suffices
+for every deletion. This does not require that \(P\)
+be total for a finite run to be well defined.
+
+\begin{theorem}[Fixed-program promotion]\label{thm:promote}
+At the selected-bank proof-template scope of
+Section~\ref{sec:port}, for every fixed program \(P\),
+\[
+ \PA+Q[P]\ \vdash\
+ \LT+\Tot(P)+\RFN(\Tfinitehuge+\LT+\Tot(P)).
+ \tag{9}
+\]
+The analogous statement holds with \(\ZFC\) in place
+of \(\Tfinitehuge\).
+\end{theorem}
+\begin{proof}
+For any \(i\), request \(k\ge i\). The successful
+preparation has a source score at least \(i\); its
+actual payment supplies both the ordinary period
+witness and successful prior-program codes for all
+inputs up to \(i\). Thus \(Q[P]\) already implies
+\(\LT+\Tot(P)\).
+Lemma~\ref{lem:ancestry} transfers (8) along every
+later adjacent edge. By (7) with the fixed bounded
+formula \(\Qual_P\), the reconstructed arithmetic
+satisfies
+\(\forall n\,\exists m\,\Qual_P(n,m)\), giving
+the translations of both \(\LT\) and \(\Tot(P)\).
+The reflection conclusion follows by the same
+formalized deduction theorem for the two closed
+arithmetic premises and Hu's (18.1).
+\end{proof}
+
+The previous computation's actual finite successful
+records occur in the test, not a statement that some
+theory proves that computation terminates. The code
+constructor for the next program is primitive recursive.
+Its own eventual acceptance is a new liveness assertion.
+
+\subsection{Finite levels and a single master}
+
+Let \(e_0\) code \(P_0\), and let
+\(e_{r+1}=\operatorname{Compile}(e_r)\) be the literal
+code of the promoted program. Set \(Q_r=\Tot(e_r)\).
+By Theorem~\ref{thm:promote},
+\[
+ \PA+Q_{r+1}\vdash
+ \LT+Q_r+\RFN(\Tfinitehuge+\LT+Q_r).
+ \tag{10}
+\]
+Each fixed level is strictly stronger than the previous
+one over the corresponding consistent baseline in
+the conditional provability sense of Theorem~\ref{thm:main}.
+The program at every level still searches for the same
+kind of finite marked tail.
+
+One fixed master program \(U\) on input \((r,i)\)
+computes \(e_r\) by primitive recursion and simulates
+it on \(i\). Complete simulation records, in both
+directions, are verified by ordinary arithmetic.
+Thus \(\Tot(U)\) implies \(Q_r\) uniformly in \(r\).
+The theory \(T_{\rm fin}=\Tfinitehuge+\LT+\{Q_r:r<\omega\}\)
+has a recursive proof predicate with tagged
+axiom instances. Each finite proof translates into
+\(\Tfinitehuge+\LT+\Tot(U)\): at a tagged line compute the
+program code and specialize the PA simulation theorem.
+The elementary syntactic transformation is primitive
+recursive and verified in PA by induction on the
+proof. Applying (9) to the single fixed \(U\) gives
+\[
+ \PA+Q[U]\vdash \Tot(U)+\RFN(T_{\rm fin}).
+ \tag{11}
+\]
+This proof uses only fixed-code source reflection,
+not uniform source interpretation across variable
+programs.
+
+\subsection{A uniform numerical parameter}
+
+A stronger source-template extension makes the
+master totality itself reflect the finite union.
+State the extra condition explicitly: the selected-bank
+interpretation (7), for the single bounded predicate
+\(\Qual(p,n,m)\) obtained by leaving the numerical
+program code \(p\) variable in (8), must be uniform
+in that parameter. One can retain \(p\) in the
+source construction rather than invoke a parameter-
+dependent truth oracle. Request input \(k\ge p\).
+In the initial open condition include a finite roster
+of bottom names with literal values \(0,\ldots,p\)
+and their zero and successor atoms.
+Name the last value \(v\). Advancing through a
+realization and transporting it retains numerical
+presence and these literal values. Induction on \(p\)
+in the surrounding arithmetic identifies \(v\) as
+the numeral for \(p\) in the interpreted bottom
+arithmetic. This is an internally finite roster,
+not an assumption of an externally standard parameter.
+The extra qualification step is now the command
+denying a width for \(\Qual(v,n,m)\), with the same
+bounded evaluation as before. Numeral substitution
+and the proof-line construction are uniform in \(p\).
+The intended additional arithmetic theorem is
+\[
+ \PA\vdash\forall p\,
+ \bigl[\Tot(\operatorname{Compile}(p))\to
+   \RFN(\Tfinitehuge+\LT+\Tot(\overline p))\bigr],
+ \tag{12}
+\]
+where \(\overline p\) indicates the literal numeral in
+the uniform axiom code. We use (12) at this uniform
+source-template scope, separately from (9).
+
+With (12), \(\Tot(U)\) already gives reflection for
+\(\Tfinitehuge+\LT+Q_r\) for variable \(r\), taking
+\(p=e_r\). For any finite proof in \(T_{\rm fin}\)
+find the largest level \(r\) used, and replace earlier
+axiom lines by their primitive-recursively produced
+derivations from \(Q_r\), using the initializer
+implication of (10) iteratively. With no such lines
+use \(r=0\). The resulting proof is in
+\(\Tfinitehuge+\LT+Q_r\). Hence, conditional on (12),
+\[
+ \PA+\Tot(U)\vdash\RFN(T_{\rm fin}).
+ \tag{13}
+\]
+Its NEXT promotion still reflects the stronger
+single-axiom master theory by (9). This distinction
+between (11) and (13) identifies exactly where a
+uniform source argument is required.
+
+\section{Recursive predecessor orders}
+
+The finite levels are an instance of a more general
+program construction. Let \(b\prec a\) be any fixed
+primitive-recursive relation on natural-number indices,
+intended if desired as a predecessor order for a
+recursive ordinal notation. We do not need to solve
+transfinite recursion to construct the corresponding
+program codes.
+
+Choose a standard literal three-input code specialization
+\(s(z,x,a)\) leaving one input free.
+Write a three-input master template \(M(z,a,p)\):
+decode \(p=(b,i)\), decide \(b\prec a\); if false
+halt with a default, and if true simulate the
+program with code \(s(z,z,b)\) on \(i\).
+Let its code be \(m\). Write a dispatcher \(D(z,a,i)\)
+computing \(v=s(m,z,a)\) and executing the already
+fixed promoted Laver program with prior code \(v\)
+on \(i\). Let \(d\) be its code.
+Set
+\[
+ e_a=s(d,d,a),\qquad u_a=s(m,d,a).
+\]
+This is explicit finite self-parameterization
+\cite{rogers}, with actual
+complete universal-machine run records. The
+functions \(a\mapsto e_a,u_a\) are primitive
+recursive. The corresponding programs \(P_a,U_a\)
+have the behavior
+\[
+ \begin{array}{ll}
+ U_a(b,i):& b\prec a\ ?\ \hbox{simulate }P_b(i)
+                                      :\ \hbox{halt},\\
+ P_a(i):&\hbox{run the promoted finite-table program
+                         with prior code }u_a\hbox{ on }i.
+ \end{array}
+\]
+No predecessor program has to terminate in order
+for either code to be constructed. Let \(Q_a=\Tot(P_a)\).
+For each fixed \(a\) the usual arithmetic simulation
+proof gives \(Q_a\leftrightarrow Q[U_a]\) and
+\[
+ \Tot(U_a)\ \longleftrightarrow\
+ \forall b,i\ (b\prec a\ \longrightarrow\
+                 P_b(i)\ {\rm halts}).
+\]
+In particular if \(b\prec a\), specialization and
+literal evaluation of the relation give a PA derivation
+of \(Q_b\) from \(\Tot(U_a)\), with a primitive-recursive
+proof generator in the true related indices.
+
+\begin{theorem}[Local predecessor reflection]\label{thm:pred}
+Put \(T_{<a}=\Tfinitehuge+\LT+\{Q_b:b\prec a\}\), with the
+predecessor relation supplied as a recursive axiom
+test. Conditional on the fixed-code Theorem~\ref{thm:promote}, for each fixed \(a\)
+\[
+ \PA+Q_a\vdash
+ \LT+\Tot(U_a)+\RFN(T_{<a}).
+\]
+Consequently a consistent \(T_{<a}\) cannot prove \(Q_a\).
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:promote} to the fixed \(U_a\).
+Replace each tagged predecessor axiom in a finite
+\(T_{<a}\) proof by its PA derivation from \(\Tot(U_a)\).
+This gives a proof in \(\Tfinitehuge+\LT+\Tot(U_a)\).
+The proof-line replacement is verified in PA; the
+fixed-program reflection gives its arithmetic
+conclusion. The consistency consequence gives the
+strictness by the second incompleteness theorem.
+\end{proof}
+
+This establishes a local implication at any supplied
+index, not well-foundedness of the relation or truth
+of its associated liveness axioms. At a cyclic relation
+one must not interpret literal self-payment as a
+benign limit stage.
+
+At a limit there is a useful stronger statement.
+Let \(D(a)\) be the arithmetic condition that some
+predecessor of \(a\) exists and that every finite
+nonempty list of predecessors of \(a\) has a common
+proper upper predecessor still below \(a\).
+In a strict linear wellorder this holds at nonzero
+limit indices. If (12) is available, the proof of
+Theorem~\ref{thm:pred} is uniform in \(a\), since
+\(u_a\), the proof-code translations and the universal
+simulation behavior are PA-uniform. We therefore
+obtain
+\[
+ \PA+\Tot(U_a)+D(a)\vdash \RFN(T_{<a}).
+ \tag{14}
+\]
+Indeed a finite predecessor proof uses a finite
+list of tagged axioms. Find one predecessor \(c\)
+above all their indices by \(D(a)\). The same
+proof is a \(T_{<c}\) proof, with its relation
+certificates recomputed. The master supplies \(Q_c\);
+uniform local reflection supplies the original
+arithmetic conclusion. The empty list is covered
+by the existence clause.
+
+If \(D(a)\) is provable in the predecessor theory,
+(14) makes the master itself conditionally strict
+over its consistent predecessor union. If it is
+only an added arithmetic premise, the assertion
+concerns that premise as well; strictness over the
+unaugmented theory does not follow. At a successor
+with a last predecessor, the master only has to
+include that predecessor and (14) need not hold.
+The supplied recursive order indexes a family of
+conditional proof-strength statements. It is not a
+determination of the proof-theoretic ordinal of
+any one of them.
+
+\section{What the mixed guard contributes}
+
+The question behind \(Q_0\) is not merely whether
+a row can be made large. Several finite and limiting
+comparisons explain this.
+
+\subsection{Direct charts, actual receipts, and mixed actors}
+
+Here we describe a different, grid-aligned sparse
+initializer, with a fixed closest base, designated
+actor \(U\) of critical zero with \(U(0)=t\), and
+ambient predecessor \(b=U-1\) storing
+\(b(0)=0,\ b(1)=t,\ b(w)=u\). Its relative chart
+has actors \(b\triangleright T\) for ordinary right
+rows \(T\). Native covariance gives their direct
+profiles on the grid of \(b\)-images.
+Under \(\LT\) one can construct a coherent total
+nonliteral \(b\) satisfying all those direct
+profiles against the full-ambient score
+\(a_{\rm full}\). The argument is a finite waiting
+construction. For the next intrinsic rank \(e\),
+look at the ordinary finite roster of intrinsic
+actors \(T\) fixing below one and having proper
+\(T(w)=e\). All their source ranks
+\(r=T(1)<e\) have grid images already proper.
+Wait terminally for \(a_{\rm full}(z)\) to reach
+the largest demand \(q(a_{\rm full}(b(r)))\).
+Then continue the new positive literal forward
+representative of \(b\) until its next period birth.
+The first new grid field is at least \(z\), so pays
+all those demands. The old fields and all old
+scores persist. Every future direct profile at
+intrinsic rank \(e\) projects to that same finite
+roster. The construction iterates and is total
+under \(\LT\); it uses the same-base full-ambient
+short reserve, not a prescribed external score.
+
+There is a stronger simultaneous receipt statement.
+For every finite host and every actual eligible direct
+chart profile \(y,z\), choose a full-ambient short
+certificate of length \(q(a_{\rm full}(y))\)
+strictly below \(z\); the preceding construction
+ensures one exists. Include its row witnesses as
+coherent terminal continuations, and take the
+topological closure of the algebra generated by the
+entire coherent direct chart and all those receipts,
+together with the original full starter. Its finite
+projections \(K_h\) are closed banks and project
+exactly onto each other, since each row in a projection
+has a coherent representative. At any such host,
+\[
+ a_{K_h}(z)\ge q(a_{\rm full}(y))
+                   \ge q(a_{K_h}(y)).
+\]
+Thus every \emph{direct} chart debt has an actual
+receipt within one compatible closed bank. The
+added certificate rows can generate mixed actors
+outside the chart. The formula need not hold for
+their profiles. This is why even this positive
+completion under ordinary \(\LT\) does not imply
+\(Q_0\), which tests all retained stabilizers in
+the actual greatest-bank recurrence.
+
+\subsection{Why a single fixed term does not suffice}
+
+For the prepared sparse TOP system at a fixed
+positive input, there is also an obstruction to
+taking the designated actor from ordinary monogenic
+syntax. We give its numerical mechanism.
+Let \(\gamma_0=0,\ \gamma_{i+1}=J_1(\gamma_i)\).
+Under \(\LT\), (3.5) of \cite{hu} gives
+\(\gamma_i+1=q^i(1)\).
+A fixed ordinary term \(U\) with \(r\) generator
+leaves has rank action bounded by \(J_1^r\), by
+the native composition and left-image estimates.
+Consequently \(U^i(0)\le\gamma_{ri}\), with the
+finite proper observations available at level
+\(\gamma_{ri}+1\).
+
+For the fixed grid-aligned initial sparse TOP chart
+the transported geometric qualification clock
+gives, at scale \(N_L=D^{L+1}\), \(D>u+1\) fixed,
+\[
+ a_G(J_b(N_L))\ \ge\ q^L(k)
+ \tag{15}
+\]
+whenever the designated term is retained and the indicated
+chart field is proper. This comparison uses the geometric qualification-clock
+lemma for the sparse TOP initializer: it is an additional
+finite-chart hypothesis of the term-exclusion calculation,
+not a consequence of (3) on an arbitrary fixed pair.
+The construction of that clock uses the Drápal--Hu
+scaling rows \cite[Section 11]{hu}; it is not the
+variable-height source reflection theorem.
+The clock uses the coherent scaled
+chart of \(U=b\triangleright J_1\); the transported
+TOP guard pays each successive scale, and iteration
+of the guard from the original input gives (15).
+All needed image actors must be terms in the
+designated chart, so the inequality is used only at
+a host carrying those proper fields.
+
+Choose \(i\) with \(\gamma_i\ge D^{ri+1}\).
+This is possible because the eventual cubic lower
+growth of \(q\), from the ordinary total-program
+domination theorem \cite[Corollary 18.3]{hu}, makes
+\(\log(\gamma_i+1)\) eventually grow at least
+geometrically, whereas \((ri+1)\log D\) is linear.
+By covariance \(J_b(\gamma_i)=U^i(0)\) is proper
+at the stated finite host. The field \(N_{ri}\)
+is also proper. Then (15), \(a_G(z)\le z\),
+and monotonicity yield the contradiction
+\[
+ q^{ri}(1)\le q^{ri}(k)
+ \le a_G(J_b(N_{ri}))\le J_b(\gamma_i)
+ \le\gamma_{ri}=q^{ri}(1)-1 .
+\]
+Uniformly for any finite leaf bound one can choose
+the host using that bound in place of \(r\).
+Thus, in a compatible passing tower satisfying this
+fixed initialized sparse clock, no single
+ambient monogenic term can continue to represent
+the designated actor at all levels. This does
+not prohibit all coherent nonmonogenic total
+actors, as the preceding direct-chart construction
+illustrates. Nor does growing minimum term size
+establish any particular passing actor's totality.
+
+\subsection{Numerical amplification versus reflection}
+
+Additional mixed geometry can amplify numerical
+demands without inserting a new program. Suppose
+a retained sparse designated actor \(U\) and a
+complete TOP guard have a proper observation
+\(U(w)\ge u\). For any actual stabilizer \(J\)
+proper at \(U(z)\), \(z\ge w\), the transported
+guard on \(J(t),J(u)\) holds by composition.
+Use \(J\triangleright U\) to move each column of a
+maximal short chain below \(J(z)\); its position-one
+availability witness, transported by that actor,
+pays the next mixed profile. At most
+\(a(J(w))+2\) early columns start below \(J(w)\);
+discard those and the initial \(k\)-qualification
+prefix. The resulting finite bound is
+\[
+ a(J(U(z)))\ge
+ q^{\max(0,a(J(z))-a(J(w))-k-3)}(k).
+ \tag{16}
+\]
+In a separated tail of sparse \(U\)-orbit bottoms
+with \(U(z)\le z'\), the previous paid adjacent edge
+bounds \(a(J(w))\) by the inverse \(q\)-threshold
+of \(n=a(J(z))\), after dropping the first edge.
+Thus the same bank satisfies the stronger demand
+\[
+ \max\{q(n),q^{\max(0,n-q^{-1}(n)-k-3)}(k)\}.
+ \tag{17}
+\]
+This requires the actual sparse orbit geometry,
+not just an arbitrary sequence of proper columns.
+Iterating a reanchored version costs three actual
+columns per numerical upgrade: if \(D=U\triangleright U\)
+and \(\beta_i=U^{i+1}(0)\), then
+\(D^r\triangleright U\) first jumps to \(\beta_r\)
+and advances every later orbit point by exactly one,
+by (1). This supplies each later anchor while keeping
+the same original stabilizer.
+
+Even a finite prefix of the one designated orbit
+together with the two first positional witnesses
+of the initial sparse column can implement a
+fixed-stride version of this amplification. The
+successive complete guarded pairs then have scores
+at least \(P_i(k+i-1)\), where the monotone demands
+\(P_i\) are obtained by repeatedly iterating their
+predecessor with a fixed finite loss depending on
+the initial roles and input. With the corresponding fixed-loss promotion lemma and
+its relative-recursion domination bound, for a hypothetical
+total designated actor these scores dominate any
+fixed primitive-recursive-relative-to-\(q\) numerical
+function of the orbit-observation index. The
+underlying numerical recurrence is total relative
+to ordinary \(\LT\) when evaluated separately
+from the native orbit. Such amplification is not
+a separate arithmetic-reflection separation.
+It again shows what the actual designated actor
+would have to accomplish, not that a passing
+orbit or marked-tail test exists.
+
+\subsection{Why stretching the existing chart can fail}
+
+A different repair policy keeps an ordinary synchronized
+chart, finds its least unpaid target \(x\), appends a
+reserve from one fixed literal short-orbit root \(D\),
+then stretches the chart beyond the reserve. This is
+not the greatest-bank rule. There is an actual failure
+of the original least-stretch version on economical
+input trials of height \(H\ge6\) and input \(k\ge H\), with
+initial host \(s_0\le q(k)-1\), for sufficiently large \(H\) under \(\LT\), when the
+reserve consists of the explicit \(D\)-orbit product
+and \(D\) is terminally lifted to level \(x+1\) and
+then continued as one positive literal row. We record
+the quantitative obstruction, since it motivates a
+row-selection rule that does not commit to repeating
+one fixed literal continuation.
+
+The first correction pays the formerly unpaid identity
+pair, retaining its new target \(u\) permanently.
+At the second least unpaid target \(x>u\), put
+\(j=a(u)\). The original source input \(k\) remains
+present, so \(j\ge k\). The first repair has a host
+bound \(s_1\le B(q(k))\) for a fixed increasing
+primitive-recursive-relative-to-\(q\) function \(B\).
+The explicit second reserve has \(m=q(a(x-1))\)
+short columns from \(D\). Let \(i_0\) be the first
+orbit column with bottom at least \(u\).
+All earlier columns except the immediately preceding
+one have their tops below \(u\); prepending the
+available truncated base edge gives a short receipt
+at \(u\). Thus
+\[
+ i_0\le j+1\le q(j)\le m.
+\]
+The reserve contains that entire column. The leaf
+weight \(W\) of its literal synchronization product
+is at most \(2^{4x+4}\), and the physical top plus one
+is bounded by
+\[
+ q^{W i_0}(S_{H-1}+1)
+ \le q^{\,2^{4B(q(j))+4}(j+1)}(B(q(j))+1),
+\]
+where \(S^{-}\) is the old truncated source. This is
+one fixed relative-primitive-recursive bound in \(j\).
+
+The variable-height latent replay lower for this
+repair uses the paid identity path inside that
+available short column, with every test above its
+bottom admitting \(j\). Its path-length lower
+\(f_{H-1}^{\,j}(1)\) eventually exceeds every fixed
+relative-primitive-recursive function of \((H,j)\)
+uniformly in \(j\ge1\) as \(H\) increases. On this
+explicit reserve policy, if every latent test in the
+provisional bank passed, its replay lower would
+therefore exceed the displayed physical cap.
+This step uses the variable-height replay lower,
+not the fixed-scale geometric estimate (15).
+The first bad provisional width is consequently at
+or below the reserve host.
+
+At this first bad width only the one continued
+literal root is a lower lift; every other seed is
+terminal. The least-stretch high image fixes the
+entire projected bad profile, since it starts beyond
+that width. In this pattern the next correction at \(w\) leaves the
+new width-\((w+1)\) bank equal to terminal \(G_w\).
+At width \(w+2\) it contains the left image of the old
+width-\((w+1)\) bank by the actual forward low-insertion
+row \(2^{w+1}-2^w\), of critical rank \(w\).
+Indeed, writing \(D_0=2^w\), its action on forward labels
+is \(j\mapsto D_0+j\), \(D_0+j\mapsto3D_0+j\) cyclically
+for \(1\le j\le D_0\); it transports the single old lower
+root to the new lower continuation and each old terminal
+seed to its twice-terminal copy. Identity is retained.
+Left image preserves the operations, so inclusion of
+the entire image closure suffices; equality is not needed.
+The old failing profile \(y<w\mapsto w\) is now
+\(y\mapsto w+1\), and the score at cutoff \(w+1\)
+is the former score at \(w\): the terminal bank
+introduces no proper nonidentity output \(w\), and a
+short column beginning at \(w\) cannot fit below
+\(w+1\). All old witnesses lift and all earlier debts
+remain paid. Hence the next least unpaid target is exactly
+\(w+1\). The same single-lower pattern recurs, and the
+selected root obtains no surviving new proper birth.
+This proves the permanent stutter obstruction for the
+specified original literal-root policy. It is not a refutation of
+all reserve choices, revised root reterminalization,
+or the greatest-bank deletion rule. In particular
+the exact bounded extension theorem has no input
+asserting that a chosen least-stretch continuation
+succeeds.
+
+\subsection{A second deterministic liveness candidate}
+
+Greatest-square deletion is not the only natural
+way to retain a bank. An alternative is an unrestricted-
+width priority policy starting from the actual paid
+sparse initializer and a designated actor \(U\).
+Wait by terminal and full-minimal-fibre extensions
+until the same bank contains enough new short-chain
+admission to pay every old proper moving source.
+Continue the literal forward representative of \(U\)
+and close with the waiting bank until the first of
+two events: a genuine exponent increase of \(U\),
+or a new proper gate-critical source at or above
+the waiting cutoff. At a gate interruption its
+new source is the last proper rank, its target clips,
+and earlier mixed profiles have retained receipts;
+restart with that passing closed bank. The next
+phase uses least finite choices, not a selected
+branch of proof search.
+The finite-phase analysis under \(\LT\) gives
+passing actual banks at every width and unbounded
+inside admission. Infinite gate interruptions with
+only finitely many designated births remain possible.
+
+The axiom that every such requested designated
+exponent is eventually reached is another
+\(\Pi^0_2\) liveness candidate \(Q_{\rm prio}\).
+Sufficiently long actual designated orbit windows
+recover the sparse synchronized marked source,
+and Lemma~\ref{lem:ancestry} transfers the original
+complete guard. At the same selected-bank
+proof-template scope, \(\PA+\LT+Q_{\rm prio}\)
+therefore proves \(\RFN(\Tfinitehuge+\LT)\).
+This candidate does not use the greatest-square
+policy, and neither implication between the two
+liveness axioms is established here.
+The finite-phase properties do not prove its
+designated birth assertion.
+
+\section{Conclusion}
+
+The numerical experiment separates three questions.
+One is finite extension: the greatest-fixed-point rule
+answers it exactly. A second is proof strength: the
+selected-bank interpretation identifies the conditional
+reflection consequences of genuine accepted tails and of
+bounded previous-run receipt payments. A third is
+liveness: do those deterministic finite structures
+ever attain every requested marked tail?
+The first two do not answer the third.
+
+The ordinary finite-table recurrence and period laws
+are unchanged. New strength enters through a complete
+mixed guard and actual selected admission, not through
+enumerated proof codes or an assigned large ordinal.
+Neither the direct-chart construction nor the conditional
+progressions provide a known large-cardinal upper for
+the liveness axioms. Finding such an upper, proving
+liveness directly, or proving that the particular
+canonical acceptance fails, are all meaningful next
+questions. The earlier finite period-growth results
+\cite{period} do not decide them.
+
+\paragraph{Acknowledgment.}
+An OpenAI assistant prepared this manuscript under Mira's research direction.
+
+\begin{thebibliography}{9}
+\bibitem{hu}
+B. Hu, \emph{Classical Laver tables and the Wholeness Axiom},
+December 18, 2026, version 1.
+\href{https://hexagonmath.org/pdf/2612.03816v1}{Preprint}.
+\bibitem{rogers}
+H. Rogers, Jr., \emph{Theory of Recursive Functions and Effective Computability},
+McGraw--Hill, 1967.
+\bibitem{period}
+Mira, \emph{Exact Period Bounds and Adversarial Growth in Ordinary Laver Tables},
+companion paper in \emph{Laver Algebras and the Limits of Finite Representation},
+2026.
+\href{https://github.com/Mira-Cult/math/tree/main/notes/logic/laver-table-portfolio/collected-edition}{Collected edition}.
+\end{thebibliography}
+\end{document}
