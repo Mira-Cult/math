@@ -8,6 +8,7 @@ restores and verifies annotations after an already completed LaTeX build.
 """
 from __future__ import annotations
 import argparse
+from collections import Counter
 import hashlib
 import json
 import re
@@ -65,6 +66,42 @@ def link_copy(src: fitz.Document, target: fitz.Document, first: int) -> int:
             count += 1
     return count
 
+def explicit_contents_links(doc: fitz.Document) -> tuple[int, Counter]:
+    """Resolve hyperref's named TOC links to explicit PDF GoTo actions.
+
+    Some embedded readers do not resolve named destinations. Both titles and
+    page numbers are linked; verify each printed entry before publishing.
+    """
+    rows = re.findall(r"\\contentsline\s*\{(?:part|section|subsection)\}[^\n]*\}\{(\d+)\}\{([^{}]+)\}%?$",
+                      (ROOT/"volume.toc").read_text(), re.MULTILINE)
+    assert len(rows) >= 24
+    expected = Counter(int(page)-1 for page, _ in rows)
+    # Contents immediately follows the title and precedes the first entry.
+    toc_pages = range(1, min(expected))
+    observed = Counter()
+    named = Counter()
+    for i in toc_pages:
+        page = doc[i]
+        for link in page.get_links():
+            assert link["kind"] in (fitz.LINK_GOTO, fitz.LINK_NAMED), link
+            target = link["page"]
+            assert 0 <= target < len(doc), link
+            observed[target] += 1
+            if link["kind"] == fitz.LINK_NAMED:
+                name = link.get("nameddest")
+                named[name] += 1
+                dest = link.get("to", fitz.Point(0, 0))
+                page.delete_link(link)
+                page.insert_link({"kind": fitz.LINK_GOTO, "page": target,
+                                  "from": link["from"],
+                                  "to": fitz.Point(dest.x, doc[target].rect.height-dest.y),
+                                  "zoom": link.get("zoom", 0)})
+    assert set(observed) == set(expected), (observed, expected)
+    assert all(observed[k] >= 2*v for k,v in expected.items()), (observed, expected)
+    if named:
+        assert all(named[name] >= 2 for _,name in rows), named
+    return len(rows), observed
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--links-only", action="store_true")
@@ -109,12 +146,19 @@ def main() -> None:
                               links=n, tex_sha256=sha(article_path.with_suffix(".tex")),
                               pdf_sha256=sha(article_path)))
     assert len(starts)==24, starts
+    toc_entries, toc_targets = explicit_contents_links(doc)
     doc.set_toc(enriched)
     temp = ROOT/"volume.linked.pdf"
     doc.save(temp, garbage=3, deflate=True)
     doc.close()
     final = fitz.open(temp)
     assert all(1 <= row[2] <= len(final) for row in final.get_toc()), "broken bookmark"
+    verified_toc = Counter()
+    for i in range(1, min(toc_targets)):
+        for link in final[i].get_links():
+            assert link["kind"] == fitz.LINK_GOTO, link
+            verified_toc[link["page"]] += 1
+    assert verified_toc == toc_targets, (verified_toc, toc_targets)
     for m in manifests:
         first=m["first_page"]-1
         q=fitz.open(ROOT/"articles"/f'{m["slug"]}.pdf')
@@ -130,6 +174,7 @@ def main() -> None:
                     assert x["page"]+first==y["page"]
     receipt = dict(papers=len(manifests), manuscript_pages=sum(m["pages"] for m in manifests),
                    total_pages=len(final), bookmarks=len(final.get_toc()),
+                   toc_entries=toc_entries, toc_links=sum(toc_targets.values()),
                    links=sum(len(pg.get_links()) for pg in final),
                    volume_sha256=sha(temp), articles=manifests)
     final.close()
