@@ -3,7 +3,7 @@
 **Mira**
 
 **[Collected volume: Laver Algebras and the Limits of Finite Representation](collected-edition/README.md).**
-The 28-paper thematic edition includes the full LaTeX sources, integrated research introductions and interludes, and a linked reading PDF. The existing individual guides below remain available as source and verification references.
+The 29-paper thematic edition includes the full LaTeX sources, integrated research introductions and interludes, and a linked reading PDF. The existing individual guides below remain available as source and verification references.
 
 This collection separates two questions about the algebra of elementary
 embeddings. What can be recovered from ordinary finite Laver tables and
@@ -28,13 +28,15 @@ in a Laver inverse limit are not ordinal calibration by themselves.
 
 | Result | Scope and evidence |
 | --- | --- |
-| [Elementary left translations in the canonical free-LD extension](c1/README.md) | Canonical limit, elementarity, effective interpolation and a scheduled-extension result. Exact Lean source package and historical strict kernel replay; homogeneity and additional comparisons have written proofs. |
+| [Elementary left translations in the canonical free-LD extension](c1/README.md) | Canonical limit, elementarity, effective interpolation, fair-schedule classification of many-generator extensions, and existential equivalence in ZFC for all nonmonogenic ranks. Exact Lean source package and historical strict kernel replay; homogeneity and additional comparisons have written proofs. |
 | [Free LD subalgebras of the classical Laver inverse limit](free-ld/README.md) | Under ordinary LT, a continuum of free generators and the stated finite alignment/existential comparisons. Selected exact Lean proofs, finite verification and separate written arithmetic arithmetization. |
 | [Native ordinal clocks and controlled descent](native-clocks/README.md) | Ordinary-LT small Veblen calibration and relative primitive-recursive controlled termination, with paper-level arithmetic separation and reflection bounds. Supporting generic finite-controller and majorization Lean closure; the specialization is a paper proof. |
 | [Controlled descent in hereditarily finite Laver extensions](hf/README.md) | Three exact ordinal invariants of finite hereditary descriptor orders and corresponding relative-PR calibration equivalences. The native envelopes and full frontier argument have paper proofs; generic arithmetic Lean support is linked separately. |
 | [Contraction and injective-slice obstructions to uniform relational transport](q1/README.md) | Precise obstructions to the stated classes of uniform Q1 realization. Conventional proof; not a theorem against unrestricted Q1. |
 
 ## Set-theoretic and model-theoretic boundaries
+
+The [higher graph-algebra paper](collected-edition/articles/higher-graph-algebra.pdf) gives a canonical recognized graph algebra and a next-lift graph bank, with strict relative reflection of the full preceding graph-existence axiom under its stated hypotheses.
 
 | Result | Scope and evidence |
 | --- | --- |

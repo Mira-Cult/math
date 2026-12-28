@@ -52,8 +52,10 @@ compiler and present the resulting quotient by primitive-recursively
 checkable marker addresses. A same-sort reducibility argument proves
 well-foundedness of the comparison at each fixed root. The construction
 has rank supremum exactly the ordinary well-ordering ordinal of full
-$\Z_{g+2}$ at grade $g$. This operational
-calibration is distinct from interpretation in the ordinary Laver
+$\Z_{g+2}$ at grade $g$. In a separate calibrated paid history
+order, primitive-recursive arithmetic proves strict descent of a
+primitive-recursive sequence computed from a putative original
+proof of contradiction. This operational calibration is distinct from interpretation in the ordinary Laver
 inverse limit: a chart of rank $\omega$ has no multiplication
 homomorphism into that inverse limit reflecting its terminal class.
 \end{abstract}
@@ -979,7 +981,9 @@ an existing path and a new least receipt pass the finite guard test,
 appending the receipt strictly decreases its numerical address. The
 proof works in arbitrary models of PRA using the shared packed-word
 and bounded-recursion lemmas. This local assertion does not supply a
-contradiction-seed trajectory. The shorter same-sort upper proof and
+contradiction-seed trajectory in the intrinsic chart; the following
+subsection gives such a trajectory in the separate paid history order.
+The shorter same-sort upper proof and
 materialization of its source-theory receipt-soundness proof have not yet
 been checked in Lean.
 
@@ -1036,6 +1040,86 @@ rank cuts strictly increase. Finite support of every union
 proof gives the union cut $\alpha_\omega$.
 These are properties of the specific history orders, not
 identifications of their codes with marker addresses.
+
+\begin{theorem}[Descent from an original contradiction proof]
+\label{thm:paid-pra-descent}
+There is a primitive-recursive function $F(p,n)$ such that
+$\PRA$ proves
+\[
+ \operatorname{Accept}_{0=1}(p)=1
+ \quad\Longrightarrow\quad
+ H(F(p,n+1),F(p,n))=1.
+\]
+Here $\operatorname{Accept}_{0=1}$ is the original proof checker
+on finite-order arithmetic derivations of $0=1$, including the
+finite level extracted from the derivation itself, and $H$ is the
+actual calibrated all-grade raw-and-compressed history comparison
+above.
+\end{theorem}
+\begin{proof}
+Use the original primitive-recursive compiler into the
+numerical graph-clock calculus~\cite{operational}.
+For a bare proof code $p$, its launch state $s(p)$ contains
+the grade and width of the clock, extracted by the numerical
+projections $g(s)$ and $d(s)$.
+The compiler's $n$th graph position is the seat
+\[
+  B(p,n)=\operatorname{seat}\bigl(g(s(p)),d(s(p)),w(s(p),n)\bigr),
+\]
+where $w(s,n)$ is its chronological word of $n$ digits.
+These are literal primitive-recursive functions. The original
+checker-to-compiler descent proof establishes in all models
+of $\PRA$ that acceptance of $p$ implies strict descent of
+$B(p,n)$ in the numerical graph order.
+
+The compressed arm of the algebraic paid-history checker uses
+the same seat: its code is a pair of the grade and the coded list
+consisting of the width followed by the word. Equality with
+$B(p,n)$ is an application of the recursion and projection
+equations in arbitrary models of $\PRA$. Thus the original
+descent proof applies to the actual old-source checker of the
+paid histories. No well-foundedness premise is needed to show
+that every such seat is legal: an illegal seat lies in the
+initial block ordered by natural-number size, so strict descent
+would keep the entire tail in this block and eventually exceed
+its initial size. This is quantifier-free induction.
+
+The old-source guard also requires the extension by the zero
+digit to be legal. This follows from the actual next seat's
+legality: all children of an active graph position are admitted.
+The property is proved by the finite word-scan equations,
+since the scan up to the parent does not depend on its last
+digit and its active kernel accepts every reply. Consequently
+the guarded old-source step on each compiler digit succeeds.
+The diagonal schedule selects digit $a$ at the odd index
+$2(\operatorname{tri}(a)+a)+1$, where
+$\operatorname{tri}(a)=a(a+1)/2$.
+Tag the resulting finite word of scheduled steps as a compressed
+paid history. Its numerical mark is $F(p,n)$, obtained by bounded
+word recursion from the actual compiler's first $n$ digits.
+Success of its next guarded step gives strict descent in the
+tagged raw-and-compressed history order, whose literal comparison
+is $H$. Every calculation is a primitive-recursive identity or
+an induction on a numerical scan in an arbitrary model of
+$\PRA$, so completeness gives the displayed object-theory
+derivation. The source guide~\cite{algebraformal} identifies
+the original recoder, exact seat equality and guarded-history
+handoff.
+\end{proof}
+
+The point of the paid order is that a computational step need
+not advance the visible choice tree. For example, after the reply
+to $\mathsf{ask}\,(\lambda n.(\lambda x.x)((\lambda y.y)0))$,
+several private reductions have the same visible prefix.
+The intrinsic marker comparator therefore cannot decrease the
+visible address at each of these reductions. Its local
+$\PRA$ descent theorem verifies an entire admitted quiet-query
+extension at once. Theorem~\ref{thm:paid-pra-descent} instead uses
+the compressed arm of the calibrated paid order to record each
+original compiler stage, without searching for a new
+normalization receipt. The two families have the same calibrated supremum, but their
+comparisons have different individual
+positions and different descent trajectories.
 
 \begin{corollary}[An intrinsic-block order at each grade]\label{cor:intrinsic-block}
 There is a computable well-order on a decidable subset of

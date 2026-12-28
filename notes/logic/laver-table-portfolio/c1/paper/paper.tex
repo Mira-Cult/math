@@ -1,5 +1,6 @@
+\newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt]{article}
-\usepackage[margin=1.1in]{geometry}
+\usepackage[margin=1.04in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdfauthor={Mira},pdftitle={Elementary Left Translations in the Canonical Extension of the Free Left-Distributive Algebra}}
@@ -13,47 +14,75 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Cramer, Ho, Miller Edwards and Trang constructed a canonical direct
-limit of the free one-generated left-distributive algebra and proved,
-under a rank-into-rank hypothesis, that its left translations are
-elementary and its automorphism group is transitive. We give algebraic
-proofs in ZFC. The key is a three-pass left-distributive expansion
-which produces a square root whose left range contains a prescribed
-generator. The construction extends to arbitrary terms with an explicit
-elementary bound on the number of leaves in the witnesses. We also give
-a deterministic scheduled direct limit extending any countable
-left-cancellative left-distributive algebra, in which all left
-translations are elementary. For the free algebra on two or more
-generators this addresses the existence question for an analogue of
-the canonical extension. No Laver-table unboundedness or large-cardinal
-axiom is used.
+Left translations in a left-distributive algebra preserve products.
+When can an algebra be enlarged so that they preserve all first-order
+formulas? We prove in ZFC that every left translation of the canonical
+direct limit of the free one-generator algebra is elementary and every
+stage endomorphism extends to an automorphism. These conclusions remove
+the large-cardinal hypothesis in two theorems of Cramer, Ho, Miller
+Edwards and Trang. An independent quantitative proof gives square-root
+and range interpolation with explicit finite witness bounds.
+For several generators, the direct limit of any schedule of generator
+translations has elementary left translations exactly when every
+generator occurs arbitrarily late. All fair schedules give pointedly isomorphic
+extensions; in particular a periodic cycle gives a canonical
+extension for each positive finite rank. Each has a transitive
+automorphism group.
+We also embed the countably generated free algebra into the
+two-generated one, proving existential equivalence of all free LD
+algebras of rank at least two in ZFC.
+The comparison with the monogenic algebra remains open without
+further hypotheses.
 \end{abstract}
 
-\section{The canonical extension}
-A left-distributive algebra is a set equipped with a binary operation
-\(*\) satisfying
+\section{From preserving products to preserving formulas}
+A left-distributive (LD) algebra is a set equipped with a binary
+operation \(*\) satisfying
 \begin{equation}\label{eq:ld}
  a*(b*c)=(a*b)*(a*c).
 \end{equation}
-Write \(L_a(b)=a*b\). By \eqref{eq:ld}, \(L_a\) is a homomorphism.
-The algebra is left-cancellative if each \(L_a\) is injective.
+Write \(L_a(b)=a*b\) for left translation by \(a\). By \eqref{eq:ld},
+\(L_a\) is a homomorphism. The algebra is left-cancellative if each
+\(L_a\) is injective. The law \eqref{eq:ld} is the one satisfied by
+application of rank-into-rank elementary embeddings, and for this
+reason large-cardinal hypotheses have repeatedly served as a route to
+purely algebraic statements about free LD algebras.
 
-Cramer, Ho, Miller Edwards and Trang \cite{CHMT}, Definition 48,
-defined their canonical extension \(C_1\) of the free algebra on one
-generator, by the direct system
+A recent instance is the canonical extension \(C_1\) of the free
+algebra on one generator, defined by Cramer, Ho, Miller Edwards and
+Trang \cite{CHMT}, Definition 48, as the limit of the direct system
 \[
  A\xrightarrow{\pi} A\xrightarrow{\pi} A\xrightarrow{\pi}\cdots,
  \qquad \pi=L_x,
 \]
 where \(A\) is the free left-distributive algebra with generator \(x\).
-Their Theorems 50 and 59 give the elementarity of every left
-translation and transitivity of the automorphism group of \(C_1\)
-under a nontrivial elementary self-embedding of a successor rank
-\(V_{\lambda+1}\). Their Question 66 asks in particular for ZFC
-proofs of these two conclusions. Question 67 asks for a simply
-described extension containing the free algebra on two generators
-in which left application is elementary.
+Their Theorems 50 and 59 show that every left translation of \(C_1\)
+is elementary and that the automorphism group of \(C_1\) is
+transitive, assuming a nontrivial elementary self-embedding of a
+successor rank \(V_{\lambda+1}\). Both statements concern only a
+countable algebra given by terms. Their Question 66 asks whether
+these two conclusions and the existential
+equivalence conclusion of their Theorem 36(1) follow in ZFC.
+Question 67 asks for an analogue of \(C_1\) for two or more generators,
+in particular a simply described extension containing the free
+algebra on two generators in which left application is elementary.
 
+The difference between a homomorphism and an elementary map
+appears as soon as a formula asks for a witness. Translating a
+witness supplies one for the translated parameters. In the other
+direction a witness might lie outside the range of the translation.
+We will choose an auxiliary translation whose range includes a
+specified finite list. The equations $r*r=a$ and $r*c=b$ show
+the two obligations in the simplest case. The root must square to
+the prescribed $a$ while its translation reaches $b$.
+Section~5 explains how to use this freedom in the induction on formulas.
+
+We give ZFC proofs for Theorems 50 and 59 in Question 66,
+a canonical construction for Question 67, and a partial ZFC answer
+to the clause about Theorem 36(1): all free ranks at least two are
+existentially equivalent. Only the comparison with the monogenic
+algebra remains open in that clause.
+For the two conclusions about $C_1$, the large-cardinal hypothesis can be replaced by a purely algebraic cofinal factorization using the common-right-power identity. We give this short proof first, followed by a constructive interpolation proof which supplies explicit finite witness bounds.
 \begin{theorem}\label{thm:main}
 In ZFC, in the exact canonical extension \(C_1\) of \cite{CHMT},
 every left translation is an elementary embedding in the pure
@@ -69,35 +98,180 @@ countably many generators the construction has an effective
 presentation in term syntax.
 \end{theorem}
 
+The mechanism is simple. Call \(r\) a \emph{square root} of \(z\) if
+\(r*r=z\), and call the image of \(L_r\) the \emph{left range} of
+\(r\); it is a subalgebra by \eqref{eq:ld}. If \(r*r=z\) and
+\(c=r*d\) lies in the left range of \(r\), then
+\(z*c=(r*r)*(r*d)=r*(r*d)=r*c\). So if every \(z\) has a square root
+whose left range contains any prescribed finite set of parameters,
+then a statement about \(z*c_0,\ldots,z*c_t\) can be pulled back
+through \(L_r\), and an induction on formulas makes every left
+translation elementary (Lemma~\ref{lem:logical}). In \cite{CHMT} the
+square roots come from rank embeddings; here they come from an
+explicit term calculation. The elementary embedding conclusions
+therefore follow from a finite equational interpolation property, and
+no representation of \(A\) by actual elementary rank embeddings is
+needed.
+
 We use the known algebraic facts that the free one-generated algebra
 is left-cancellative and that its strict left-subterm relation is
 linear and irreflexive (Dehornoy's results recalled in
 Dougherty--Jech \cite[Lemmas 2.4 and Theorem 2.5]{DJ}).
-The elementary embedding conclusions themselves will follow
-from a finite equational interpolation property. No representation
-of \(A\) by actual elementary rank embeddings is needed.
 
-Let \(x_i\) be the image of the generator of stage \(i\) in \(C_1\).
-The stages are embedded, and
+The paper is organized as follows. Section 2 proves the main theorem directly from a cofinal factorization of the fixed transitions. Section 3 begins the independent quantitative argument with the basic computation, which gives a
+square root of one stage generator with a later generator in its left
+range. Section 4 extends this to arbitrary elements and records
+explicit bounds. Section 5 passes from interpolation to elementarity,
+Section 6 derives transitivity of the automorphism group and
+universality, and Section 7 proves Theorem~\ref{thm:scheduled}.
+Section 8 classifies generator-only schedules and constructs the
+canonical multi-generator extensions. Section 9 proves the existential
+equivalence theorem and gives a restricted monogenic discrimination
+result. Section 10 delimits the scope.
+
+\section{The canonical extension}
+
+We picture \(C_1\) as a tower of copies of \(A\), called
+\emph{stages}. Let \(x_i\) be the image of the generator of stage
+\(i\) in \(C_1\). The stages are embedded, and
 \[
                 x_i=x_{i+1}*x_{i+1}.
 \]
-Each finite tuple of elements lies in a cyclic stage. We write
-\(u_0=x\), \(u_{k+1}=x*u_k\) for the herringbone terms in the
-generator \(x\). Their values satisfy \(u_k*u_k=u_{k+1}\);
-in particular \(x_i=u_{j-i}(x_j)\) for \(j\ge i\).
+Thus passing to the next stage adjoins a square root of the current
+generator. The image of stage \(i\) is the cyclic (that is,
+one-generated) subalgebra generated by \(x_i\); we call it a
+\emph{cyclic stage}. Each finite tuple of elements lies in a cyclic
+stage. A \emph{word} (or pure one-generator word) \(W\) is a term in
+the generator \(x\) and the operation \(*\) alone, and \(W(a)\)
+denotes its value when \(x\) is replaced by \(a\).
+
+We write \(u_0=x\), \(u_{k+1}=x*u_k\) for the herringbone terms in
+the generator \(x\); these are the right-nested powers
+\(x*(x*(\cdots*x))\). The literal depth is zero at a leaf and one plus the maximum
+child depth at a product. In particular $u_k$ has depth $k$.
 We will use the following standard identity
 \cite[Lemma 2.7]{DJ}:
 \begin{equation}\label{eq:herringbone}
        T*u_k=u_{k+1}
        \quad\text{if the literal depth of }T\text{ is at most }k.
 \end{equation}
-Here depth is zero at a leaf and one plus the maximum child
-depth at a product. Identity \eqref{eq:herringbone} itself yields
-the identity for squares of the herringbone terms.
+Taking $T=u_k$ gives $u_k*u_k=u_{k+1}$. Iterating the
+stage relation now gives $x_i=u_{j-i}(x_j)$ for $j\ge i$.
+\subsection{Cofinal factorization and the main theorem}
+The original repeated-generator system has an algebraic
+property that allows us to extend maps on entire stages,
+without making the individual stage inclusions elementary.
+
+For an element \(t\), write \(t^{(0)}=t\) and
+\(t^{(r+1)}=t^{(r)}*t^{(r)}\). By LD,
+\(L_t^r(t)=t^{(r)}\). Recall that in the free monogenic
+algebra every \(t\) has a common right power with \(x\)
+\cite[Proposition 16]{CHMT}. For clarity, the identity
+follows by induction on the term for \(t\). If
+\(t=v*w\), align the two already obtained common
+right powers of \(v,w\) by taking further squares until
+their right-power index at \(x\) is the same. Since
+\(L_v\) is a homomorphism, taking the corresponding
+right power of \(v*w\) and using \(v*v^{(n)}=v^{(n+1)}\)
+gives another right power of \(x\). The generator case
+is immediate.
+
+\begin{lemma}[Exact cofinal factorization]\label{lem:cofinalfactor}
+For every endomorphism \(f:A\to A\) and every natural
+bound \(N\), there are \(q>N\) and an endomorphism \(g\)
+which is a finite iterate of a left translation, with
+\[
+                      g\circ f=\pi^q.
+\]
+\end{lemma}
+\begin{proof}
+Put \(t=f(x)\). Choose \(r,q\) such that
+\(t^{(r)}=x^{(q)}\). Taking the same number of further
+squares on both sides makes \(q\) arbitrarily large.
+With \(g=L_t^r\) we have
+\[
+ (g\circ f)(x)=t^{(r)}=x^{(q)}=\pi^q(x).
+\]
+Both sides are homomorphisms of the one-generated
+algebra, so equality on the generator proves equality
+on the entire algebra. In particular \(f\) is injective
+because \(\pi^q\) is injective.
+\end{proof}
+
+\begin{theorem}[Extension of a stage map]\label{thm:stage-auto}
+Every endomorphism between any two copies of the free
+monogenic algebra in the fixed defining sequence of
+\(C_1\) induces, on the image of its domain stage, a
+map that extends to an automorphism of \(C_1\).
+\end{theorem}
+\begin{proof}
+Let \(\iota_i:A\to C_1\) be the canonical stage
+inclusion, and view a given endomorphism \(f_0\) as
+a map from stage \(i_0\) to stage \(j_0\). Alternately
+apply Lemma~\ref{lem:cofinalfactor} to obtain increasing
+cofinal stage sequences \(i_\ell,j_\ell\) and maps
+\(f_\ell,g_\ell\) satisfying
+\[
+ \pi^{i_{\ell+1}-i_\ell}=g_\ell\circ f_\ell,
+ \qquad
+ \pi^{j_{\ell+1}-j_\ell}=f_{\ell+1}\circ g_\ell.
+\]
+In particular
+\(f_{\ell+1}\circ\pi^{i_{\ell+1}-i_\ell}
+ =\pi^{j_{\ell+1}-j_\ell}\circ f_\ell\);
+the analogous compatibility holds for the maps
+\(g_\ell\). Hence the assignments
+\[
+ F(\iota_{i_\ell}(s))=\iota_{j_\ell}(f_\ell(s)),
+ \quad
+ G(\iota_{j_\ell}(s))=\iota_{i_{\ell+1}}(g_\ell(s))
+\]
+define homomorphisms of the whole limit. The two
+factorization identities ensure \(FG=GF=\mathrm{id}\).
+Thus \(F\) is the desired automorphism.
+\end{proof}
+
+To prove Theorem~\ref{thm:main}, take \(a\) and an
+arbitrary finite tuple in one common cyclic stage.
+The endomorphism given by left translation by the
+stage representative of \(a\) extends, by
+Theorem~\ref{thm:stage-auto}, to an automorphism of the
+whole limit agreeing with that translation on the
+entire stage. All formulas on the tuple therefore have
+the same truth before and after the translation.
+Since the tuple was arbitrary, the translation is
+elementary. It need not itself be surjective.
+
+For transitivity, write \(a=\iota_i(t)\) and
+\(b=\iota_j(s)\). The substitutions \(x\mapsto t\)
+and \(x\mapsto s\) give endomorphisms from stage zero
+to stages \(i\) and \(j\). Extend each to an
+automorphism as above. Their composite (inverting the
+first) carries \(a\) to \(b\). This proves both
+conclusions for the exact \(C_1\) of Definition 48,
+using the same fixed transition at every stage.
+
+The rest of the paper gives a different proof. Its
+finite interpolation identity is of interest in its
+own right because it bounds the sizes of explicit
+square-root and range witnesses, and the logical
+interpolation argument extends to schedules on
+non-monogenic algebras.
 
 \section{A three-pass expansion}
-The key step is an explicit calculation in the free algebra.
+The key step is an explicit calculation in the free algebra. It
+rewrites the herringbone term \(u_{m+1}\) as a product \(R*S\) in
+which \(R\) is a square root of the longer herringbone term
+\(u_{2m+1}\). The rewriting proceeds in three sweeps along the right
+spine: the first gathers the leaves \(x\) into \(u_m\); the second
+moves \(u_m\) to the right, leaving a copy of \(B=u_m*x\) at each
+step; the third moves it back to the left, applying \(L_B\) each
+time.
+We shall abbreviate $a_1*(a_2*(\cdots*(a_k*x)))$ by the list
+$(a_1,\ldots,a_k)$, with the final $x$ understood. For instance
+$(a,b)$ stands for $a*(b*x)$. Expanding once gives
+$(a*b)*(a*x)$, whose list is $(a*b,a)$.
+
 \begin{lemma}[Three passes]\label{lem:three}
 For any \(m\ge0\), put \(B=u_m*x\). Define the two terms
 \[
@@ -152,11 +326,14 @@ The term \(B\) has literal depth \(m+1\). Applying
 \end{proof}
 
 For a simple illustration, \(m=1\) starts with the list
-\((x,x)\). The three expansions produce
-\((x*x,x)\), \(((x*x)*x,x*x)\), and
+\((x,x)\) of left siblings of \(u_2=x*(x*x)\). The three expansions
+produce \((x*x,x)\), \(((x*x)*x,x*x)\), and
 \(((((x*x)*x)*(x*x)),(x*x)*x)\). The terminal \(x\) is never
-changed. This is a computation in the free term algebra, not
-an identity checked only in finite quotients.
+changed. The computation takes place in the free term algebra
+itself, not in finite quotients.
+
+Read in \(C_1\), the lemma gives a square root of an earlier stage
+generator whose left range contains a later one.
 
 \begin{corollary}\label{cor:stage}
 For \(j\ge i\) there are \(r,c\in C_1\) with
@@ -172,6 +349,24 @@ The preceding lemma supplies \(r=R(x_{i+2m+1})\) and
 \end{proof}
 
 \section{Interpolation for arbitrary terms}
+
+For a product $W=U*V$, finding a root is only half the problem.
+We also want its left range to contain a specified generator.
+The interpolation statement keeps this second requirement in
+view as the argument passes from the two factors to the product.
+
+Corollary~\ref{cor:stage} treats square roots of the stage
+generators. An induction on terms now extends it to every element of
+\(C_1\), which yields the interpolation property described in the
+introduction.
+
+One calculation explains the extra range requirement in the
+product step. If $y=r*z$, left distributivity gives
+$r*y=(r*r)*(r*z)=(r*r)*y$. Thus on the range of $L_r$ we can
+replace the acting element by its square. This is why we will
+arrange for $V(x_i)$ to lie in the range of the root found for
+$U(x_i)$.
+
 \begin{lemma}[Simultaneous square-root and range interpolation]
 \label{lem:inter}
 For every pure one-generator word \(W\) and \(j\ge i\)
@@ -209,11 +404,11 @@ range target. Every term in that generator then lies in
 the range of the same \(r\).
 \end{proof}
 
-The construction admits explicit syntax bounds. Count leaves in a
-literal term as \(|W|\), and denote the number of leaves of the input
-by \(N\). For \(m=j-i\ge0\), the witnesses in
-Lemma~\ref{lem:inter} can both be represented at stage
-\(i+K(W,m)\) where
+Since the proof uses only explicit substitutions, the size of the
+witnesses can be tracked. Count leaves in a literal term as \(|W|\),
+and denote the number of leaves of the input by \(N\). For
+\(m=j-i\ge0\), the witnesses in Lemma~\ref{lem:inter} can both be
+represented at stage \(i+K(W,m)\) where
 \begin{equation}\label{eq:boundK}
           K(W,m)=2^N(m+1)-1.
 \end{equation}
@@ -248,7 +443,9 @@ least three and absorbs the sum, giving
 \eqref{eq:boundS}. All constructors are finite syntactic
 substitutions and LD calculations.
 
-One consequence is an explicit canonical inversion bound. For a
+One consequence is an explicit bound for inverting a word along the
+canonical tower: for each word \(W\) we find a term of controlled
+size whose value \(c\) satisfies \(W(c)*c=x_0\). For a
 word \(W\) with \(N\ge1\) leaves, take \(i=j=0\) in
 Lemma~\ref{lem:inter}. Because \(r*c=x_0\),
 homomorphicity gives \(r*W(c)=W(x_0)=r*r\); cancellation
@@ -258,9 +455,10 @@ At some stage, with \(c\) represented by \(Q\), this reads
          W(Q)*Q\equiv_\LD u_{n},\qquad
          |Q|\le (2^N+1)^{3N-1}.
 \]
-The right-spine length \(\ell\) counts the right-child edges from
+The index \(n\) is determined by \(Q\). The right-spine length
+\(\ell\) counts the right-child edges from
 the root to the rightmost leaf: \(\ell(x)=0\) and
-\(\ell(S*T)=1+\ell(T)\).
+\(\ell(P*T)=1+\ell(T)\).
 It is invariant under LD, and the right-spine
 length of the left side is one greater than that of \(Q\).
 Therefore \(n\) is exactly one greater than the right-spine
@@ -268,7 +466,17 @@ length of \(Q\). This is a direct equation in free unary terms; it is not a stat
 about composition in the finite Laver tables.
 
 \section{From interpolation to elementarity}
-We isolate the logical step, applicable also to other algebras.
+Interpolation lets us put any finite list of parameters into one
+left range. A formula mentions only finitely many parameters, so the
+range can be chosen anew each time a witness is needed.
+
+We now have, for every element of \(C_1\), square roots whose left
+range contains any prescribed finite tuple. The passage from this
+property to elementarity is a short induction on formulas. We isolate
+it as a separate lemma because it applies to other algebras as well;
+it is used again in the scheduled extensions below. Recall that a map
+is an elementary embedding if it preserves and reflects the truth of
+every first-order formula with parameters.
 
 \begin{lemma}\label{lem:logical}
 Let \(D\) be a left-cancellative left-distributive algebra.
@@ -301,8 +509,9 @@ its missing hypothesis without rank embeddings. Applied to
 Lemma~\ref{lem:inter}, it proves the first assertion of
 Theorem~\ref{thm:main}.
 
-There are further consequences of the same property. Any unary
-term operation on \(C_1\) is surjective. To see this, first note
+Elementarity has a further consequence, which drives the next
+section: any unary term operation on \(C_1\) is surjective. To see
+this, first note
 that all elements satisfy the same parameter-free one-variable
 formulas: any two elements in a common cyclic stage have coinciding
 square iterates (possibly after different numbers of iterations),
@@ -313,17 +522,30 @@ elementarity of \(L_a\). For a term \(T\), the formula
 This gives the conclusion of \cite[Corollary 58]{CHMT}.
 
 \section{Homogeneity and universality}
-Every cyclic subalgebra of \(C_1\) is free. Indeed the strict
+We turn to the second assertion of Theorem~\ref{thm:main}. To build
+an automorphism taking \(a\) to \(b\), we place each of them at the
+top of an infinite descending chain of square roots whose cyclic
+subalgebras are free and exhaust \(C_1\); matching the two chains
+level by level gives the map. Three ingredients are needed: freeness
+of cyclic subalgebras, a way to take square roots that capture a
+prescribed stage, and the assembly of the chains.
+
+First, every cyclic subalgebra of \(C_1\) is free. Indeed the strict
 left-subterm relation remains irreflexive in the limit since
 any finite equality and its witnessing factors occur at a
 common stage. The free monogenic comparison theorem
 \cite[Theorem 2.3 and Lemma 2.4]{DJ} then gives injectivity
 of the term-evaluation map into any such cyclic subalgebra.
 
+Second, from any element one can descend through square roots to an
+element whose cyclic subalgebra contains a prescribed stage.
+
 For any \(a=W(x_i)\) and later desired generator \(x_j\) with
 \(j\ge i\), use \(x_j\) as the stage generator and represent
 \(a=T(x_j)\). By surjectivity, solve \(T(y)=x_0\) in \(C_1\) and represent
-\(y\) at a stage \(n\) as a word \(Q(x_n)\). Then
+\(y\) at a stage \(n\) as a word \(Q(x_n)\).
+At that stage $T(Q(x_n))=x_0=u_n(x_n)$. Freeness on the
+stage generator lets us read this equality as a word identity. Thus
 \(T(Q)=u_n\) in the free algebra. By surjectivity again, choose
 \(b\) with \(Q(b)=x_j\). Then \(a=u_n(b)\) and the cyclic
 subalgebra generated by \(b\) contains \(x_j\). If \(n=0\),
@@ -367,9 +589,16 @@ the transitions and give an injection of the limit into \(C_1\).
 
 \section{Scheduled extensions of countable algebras}
 The preceding proof used the very particular square-transition
-limit \(C_1\). A more general construction yields
-Theorem~\ref{thm:scheduled}, but need not have its homogeneity
-or its particular connecting maps.
+limit \(C_1\), where the square roots are given by the tower and the
+work lies in capturing parameters in their left ranges. In a more
+general construction both features can be arranged by design. If the
+transition out of a stage is \(L_z\), then the copy of \(z\) in the
+next stage is a square root of the image of \(z\), and the image of
+every element of the earlier stage lies in its left range. It
+therefore suffices to schedule the transitions so that every element
+of the limit serves as \(z\) at arbitrarily late stages. This yields
+Theorem~\ref{thm:scheduled}; the resulting extension need not have
+the homogeneity of \(C_1\) or its particular connecting maps.
 
 Fix a surjective enumeration \((w_k)_{k<\omega}\) of the
 underlying elements of a nonempty countable left-cancellative
@@ -384,6 +613,14 @@ of the copies with \(A\). This is injective and homomorphic.
 Every birth-stage/index pair is selected at arbitrarily late
 stages because every nonnegative value of \(\nu_2(n+1)\) occurs
 infinitely often.
+
+There are now two ways to view an element $b$ from stage $n$
+in the fresh copy. One can copy its underlying label, say
+$\widetilde b$, or take its image $f_n(b)$. For $r$ the copy
+of $z_n$, the relation between the two is
+$r*\widetilde b=f_n(b)$. The copy supplies a preimage under the
+new translation. The transition image represents the old element
+in the limit.
 
 Let \(E\) be the direct limit along these maps. The initial
 copy of \(A\) embeds, and left cancellation and LD hold in
@@ -412,41 +649,386 @@ both descriptions to the later stage and use the decidable
 LD word problem. Products are computed at any common stage.
 Thus this is an effective presentation with a deterministic
 construction, explicitly satisfying the existence part of
-Question 67 in \cite{CHMT}. It is not a claim that a limit
-which squares several generators simultaneously has the same
-property, nor that this extension for several generators has
-the transitive automorphism group of the specific \(C_1\).
+Question 67 in \cite{CHMT}. It does not require several generators to be squared simultaneously.
+For free algebras we next obtain a simpler schedule, avoiding term-level
+choices altogether, and determine its automorphism transitivity directly.
+
+
+\section{A canonical extension for several generators}
+The preceding schedule allows arbitrary terms to direct the transitions.
+For a free algebra, a much simpler construction is possible: use only
+the original generators, and ensure that none is forgotten. We now
+classify precisely which such schedules work.
+
+Let \(I\) be a nonempty finite or countable set of named generators, and
+let \(F_I\) be the free LD algebra on \(I\). Given a sequence
+\(x_0,x_1,\ldots\) of members of \(I\), form the sequence of copies
+\(S_i=F_I\) with transition \(L_{x_i}:S_i\to S_{i+1}\). For \(k\ge i\)
+write
+\[
+ T_{i,k}=L_{x_{k-1}}\cdots L_{x_i}:S_i\longrightarrow S_k,
+\]
+with identity when \(k=i\); products of maps are composed right to left.
+Call the schedule \emph{fair} if each generator occurs arbitrarily late.
+Every stage embeds in the direct limit \(C\) by left cancellation in
+the free algebra. A finite left word means a composition of finitely
+many left translations; the empty word denotes the identity map.
+
+For two generators the simplest candidate uses the transitions
+\[
+ F_2\xrightarrow{L_x}F_2\xrightarrow{L_y}F_2
+       \xrightarrow{L_x}F_2\xrightarrow{L_y}\cdots.
+\]
+Unlike the monogenic tower, these stages do not just take successive
+square roots of one generator. We will show that any fair sequence
+admits the same factorization of finite left words, and that omitting
+even one generator eventually destroys elementarity.
+
+\begin{theorem}[Fair generator schedules]\label{thm:fair}
+For the direct limit \(C\) of a generator-only schedule as above,
+the following are equivalent.
+\begin{enumerate}
+\item The schedule is fair.
+\item For every finite left word \(f:S_i\to S_j\) and every bound on
+the stage, there is a later stage \(k\ge i,j\) and a finite left word
+\(g:S_j\to S_k\) with \(T_{i,k}=gf\). Once the factorization exists
+at \(k\), it exists at every later stage.
+\item Every left translation of \(C\) is elementary in the pure
+multiplication language.
+\end{enumerate}
+All fair schedules have isomorphic direct limits over the original
+named copy of \(F_I\). The resulting algebra has a transitive
+automorphism group. For \(n\) finite and positive, repeating the
+cycle of all \(n\) generators gives a canonical presentation \(C_n\).
+For \(I\) countably infinite, successively listing the first
+one, two, three, and so on gives a canonical countable presentation.
+If the schedule and the generator names are computable, the limit
+has computable operations and decidable equality.
+\end{theorem}
+
+The factorization in part (2) concerns finite left words, not arbitrary
+endomorphisms of \(F_I\). The stronger assertion about arbitrary
+endomorphisms in Lemma~\ref{lem:cofinalfactor} is specific to the
+one-generator case.
+
+\begin{proof}
+We first prove (1) implies (2). The basic braid identity for
+left translations is
+\begin{equation}\label{eq:fair-braid}
+                  L_uL_v=L_{u*v}L_u,
+\end{equation}
+which is LD itself written as an equality of maps.
+For any finite left word \(F\), since \(F\) is a homomorphism,
+we also have \(FL_v=L_{F(v)}F\), and thus may transport a
+whole word past \(F\) by transporting its coefficients.
+
+\emph{From a term to its leaf word.}
+For a term \(a\), let \(W(a)\) be the word of translations by its
+leaves, read from left to right in written composition order.
+For example \(W(x*y)=L_xL_y=L_{x*y}L_x
+=L_{(x*y)*x}L_{x*y}\), so this leaf word has \(L_{x*y}\)
+as a right factor. In general,
+\[
+                         W(a)=P_aL_a
+\]
+for a finite left word \(P_a\).
+The statement holds at leaves with \(P_a\) empty. If \(a=u*v\),
+the induction hypothesis and the braid identity give
+\[
+ \begin{aligned}
+ W(a)&=P_uL_uP_vL_v=P_uP'_vL_uL_v\\
+     &=P_uP'_vL_{u*v}L_u
+       =P_uP'_vL_{(u*v)*u}L_{u*v},
+ \end{aligned}
+\]
+where \(P'_v\) is obtained by applying \(L_u\) to the coefficients of
+\(P_v\). Concatenating the leaf words for the coefficients of any
+finite left word \(f\), and transporting the intervening prefixes
+past the accumulated factors, gives a word \(W\) entirely in named
+generator translations with \(W=Qf\).
+
+\emph{From a fair schedule to the desired factor.}
+Write \(W=L_{z_1}\cdots L_{z_m}\). Choose occurrences in the
+schedule at times \(i\le t_m<\cdots<t_1<k\) with \(x_{t_\ell}=z_\ell\),
+using fairness and taking \(k\) beyond the specified bound and \(j\).
+The factors of \(W\) appear in their written order in \(T_{i,k}\),
+because the last transition in time is written first.
+Move the rightmost chosen factor to the right end of \(T_{i,k}\)
+using \eqref{eq:fair-braid}, then move the next chosen factor
+rightward to the position just before the extracted suffix, and
+continue. Each chosen coefficient is unchanged; only crossed
+unchosen coefficients change. This gives an exact equality
+\(T_{i,k}=UW=UQf\), with \(U\) a finite left word, proving (2).
+Postcomposition with subsequent transitions preserves the
+factorization.
+
+\emph{From a stage map to an automorphism.}
+Given a finite left word \(f_0=f:S_i\to S_j\), use (2) alternately
+on the two tails of the system to choose increasing cofinal chains
+of indices \(i_0=i,i_1,\ldots\) and \(j_0=j,j_1,\ldots\), with
+maps \(f_\ell:S_{i_\ell}\to S_{j_\ell}\) and
+\(g_\ell:S_{j_\ell}\to S_{i_{\ell+1}}\) satisfying
+\[
+ g_\ell f_\ell=T_{i_\ell,i_{\ell+1}},\qquad
+ f_{\ell+1}g_\ell=T_{j_\ell,j_{\ell+1}}.
+\]
+These equations give compatible maps in the two directions and make
+their composites the transition maps on the cofinal subsystems.
+They therefore induce mutually inverse maps of the direct limit,
+extending the original \(f\) on the entire included stage \(S_i\).
+For each element \(a\) and tuple of parameters, take a common stage
+and \(f=L_a\) there. The resulting automorphism agrees with
+left translation by \(a\) on the tuple, so preserves and reflects
+every formula on those parameters. This establishes (3).
+
+\emph{The obstruction to an unfair schedule.}
+Suppose a generator \(y\) is absent after stage \(i\).
+Consider the LD algebra \(I\times\mathbb N\) with
+\[
+           (c,m)*(d,n)=(d,n+\mathbf 1_{c=d}).
+\]
+It satisfies LD because each side adds the same two indicators
+to the height of the rightmost input. Evaluate each stage by
+sending each generator \(z\) to \((z,0)\). Every subsequent
+\(L_x\), with \(x\ne y\), preserves \((y,0)\).
+Consequently every later representative of the limit element
+\(a=[i,y]\) evaluates to \((y,0)\). No square evaluates to
+\((y,0)\): the colour of its root must be \(y\), and squaring
+increases its height by one. Any root of \(a\) in the limit
+would give an equality of transported representatives in one
+later free stage, a contradiction. Yet \(L_a(a)=a*a\) is a square.
+The formula \(\exists z\ (z*z=v)\) distinguishes \(a\) from its
+image under \(L_a\), so \(L_a\) is not elementary. This proves
+(3) implies (1).
+
+The alternating factorization argument also works between
+two different fair schedules, using (2) in the receiving
+system at each step and beginning with the identity between
+their stage-zero copies. This gives a pointed isomorphism,
+independent of the choice of fair schedule, and in particular
+justifies the periodic presentation for finite \(I\).
+
+To see transitivity, every term in a stage is the value of
+a finite left word on its rightmost generator, by reading
+its right spine. The automorphism extension argument, starting
+from stage zero, takes this initial generator to the represented
+term. A permutation of the names, applied stagewise, induces
+an isomorphism to the correspondingly permuted schedule.
+Composing with the pointed isomorphism back to the original
+schedule gives an automorphism realizing the chosen permutation
+of the initial generators. Combining these maps takes any point
+to any other point. Finally, on computable schedules equality
+of two representatives is decided by transporting to a common
+stage and using the free LD word problem; multiplication is
+computed in the same way. This proves all the assertions.
+\end{proof}
+
+The different values of \(n\) lead to different algebras, even
+though their elementary translation properties are alike.
+Join two elements \(a,b\) by an undirected edge when
+\(b=c*a\) or \(a=c*b\) for some \(c\).
+Every term determines its rightmost variable, and
+taking a product replaces this label by the label of the right
+operand. The label is therefore unchanged along an edge and by
+the transition maps. Conversely, peeling the right spine connects
+a term to its rightmost generator at a common stage, and each
+generator's consecutive-stage copies are connected by the
+transition edge. Hence the connected components are exactly the
+generator colours. In particular \(C_n\) has \(n\) components,
+and no two distinct positive values of \(n\) give isomorphic
+algebras. This is a graph-theoretic invariant, not an assertion
+that connectedness is first-order definable.
+
+The abstract extension also admits a finite-table comparison.
+Let \(\mathrm{LT}\) assert unbounded first-row periods in the classical
+Laver tables. Under \(\mathrm{LT}\), the companion paper
+\cite{nativefree} proves that the full classical inverse limit contains
+a free algebra on countably many generators. Every finite tuple in
+\(C\) has representatives in one free stage. Its finite list of
+equations and disequations can therefore be realized in a single
+finite classical table by projecting a free copy to a sufficiently
+large width. Conversely if every finite quantifier-free diagram
+(of a tuple, with finitely many specified literals) in \(C\) is
+realizable in a classical table, then \(\mathrm{LT}\) holds:
+\(C\) contains a free monogenic subalgebra, and failure of
+\(\mathrm{LT}\) imposes an additional common unary term identity
+on every ordinary table, by the cyclic predecessor argument and
+the freeness criterion in \cite[Theorem 4.4]{DJ}.
+This calibration is finite realizability, not a compatible embedding
+of \(C\) into the classical inverse limit.
+
+\section{How many generators are needed for an existential test?}
+There is a related question about the free algebras themselves,
+rather than their extensions. Theorem 36(1) of \cite{CHMT} shows,
+under a large-cardinal hypothesis, that free LD algebras of
+different positive finite or countable ranks have the same
+existential theory. The several-generator part of this theorem
+can also be proved in ZFC. The idea is to build infinitely many
+free generators as nested terms in just two original variables.
+Thus a finite existential test need never distinguish two
+nonmonogenic ranks.
+
+\begin{theorem}\label{thm:freeomega}
+The free LD algebra \(F_2\) contains a free subalgebra
+on countably many generators. Consequently all free LD
+algebras of rank at least two have the same existential
+first-order theory in the pure multiplication language, in ZFC.
+\end{theorem}
+\begin{proof}
+Let \(F_2\) be generated by \(x,y\), and let
+\(u_i=L_y^i(x)\) for \(i\ge0\).
+We use Dehornoy's quasifree-family criterion
+\cite[Equation (3.5) and Lemma 3.8]{charged}.
+For an LD algebra, a family is quasifree if after any common
+finite prefix of left translations, the two images of any
+distinct family members cannot have a common iterated
+left descendant. Here an iterated left descendant of \(v\)
+is a term \((\cdots(v*a_1)\cdots)*a_k\), including \(v\) for
+\(k=0\). The criterion states that a generating family in an
+acyclic LD algebra is free exactly when it is quasifree;
+acyclicity means there is no nonempty cycle of these left
+descendant steps.
+
+The original free generators \(x,y\) are quasifree in \(F_2\)
+by the criterion. For \(i<j\), the element \(u_i\) is
+\(L_y^i(x)\), while \(u_j\) is a proper iterated left
+descendant of \(L_y^i(y)\), since
+\(L_y^{j-i}(x)=y*L_y^{j-i-1}(x)\) and \(L_y^i\) is a
+homomorphism. In particular equality \(u_i=u_j\) would violate
+the quasifreedom of \(x,y\) after the prefix \(L_y^i\).
+Any further common left-translation prefix and any further
+left-descendant steps on either side preserve this conflict
+between the two original generators. An equality of descendants
+of the resulting \(u_i,u_j\) would again violate the same
+criterion for \(x,y\), with the further prefix composed with
+\(L_y^i\). Thus the \(u_i\) form a quasifree family.
+Their generated subalgebra inherits acyclicity from \(F_2\);
+the criterion proves that it is free on the whole family.
+
+Every existential sentence witnessed in a free algebra uses
+only finitely many generators in its witnessing terms.
+The free algebra on that finite set embeds in \(F_\omega\),
+which now embeds in \(F_2\). Injective homomorphisms preserve
+and reflect quantifier-free formulas, including disequalities,
+so the witnesses transfer to \(F_2\). Conversely \(F_2\)
+embeds in every free algebra of rank at least two. These two
+transfers prove existential equivalence, even for uncountable
+ranks.
+\end{proof}
+
+Theorem~\ref{thm:freeomega} leaves precisely the comparison
+of \(F_1\) and \(F_2\) in Question 66's existential clause.
+The ordinary Laver-table period-growth assertion suffices for
+this comparison, by finite discrimination in the classical
+inverse limit \cite{nativefree}, but the unconditional ZFC
+comparison remains open here. To illustrate the unresolved distinction we give a
+restricted monogenic substitution theorem using ordinary braids.
+
+\begin{theorem}[Distinct leftmost variables]\label{thm:markers}
+Given finitely many pure LD term inequations in finitely
+many variables, each with different leftmost variable symbols
+on its two sides, one monogenic substitution preserves them
+all. The substitution may be computed from the maximum
+term depth and the list of variables.
+\end{theorem}
+\begin{proof}
+Use the ordinary braid group \(B_\infty\), with Artin
+generators \(\sigma_i\) and shift
+\(\operatorname{sh}(\sigma_i)=\sigma_{i+1}\).
+Its shifted application is
+\[
+      a*b=a\,\operatorname{sh}(b)\,\sigma_1
+                       \operatorname{sh}(a)^{-1}.
+\]
+The shelf generated by the identity braid \(1\) under this
+operation is the free monogenic LD algebra
+\cite[Proposition 3.1]{charged}. Put \(r_0=1\),
+\(r_n=\sigma_n\cdots\sigma_1\) for \(n\ge1\).
+Then \(r_{n+1}=1*r_n\). Define \(w_n=r_n*1\), also a
+monogenic term value. Its braid word is
+\[
+ w_n=\sigma_n\cdots\sigma_2\,\sigma_1^2\,
+                \sigma_2^{-1}\cdots\sigma_n^{-1}\sigma_{n+1}^{-1}.
+\]
+In the ordinary permutation of strands, the conjugated square
+is trivial; the remaining transposition swaps strands \(n+1,n+2\).
+
+Choose an integer \(K\) greater than every term depth and
+assign each variable \(x_i\) a value \(w_{n_i}\), where
+\(n_i>K+2\) and the increasing successive indices differ by
+at least \(K+3\). On expanding a term by the formula for
+shifted application, each occurrence of a variable braid
+has a shift \(j\) between zero and the term's depth.
+The operation itself contributes only generators
+\(\sigma_k^{\pm1}\) with \(k\le K+1\).
+There is exactly one occurrence of a seed braid with shift
+zero, positive and corresponding to the term's leftmost
+variable: at each product only the initial left operand
+remains unshifted, while the right operand and the inverse
+left operand are both shifted.
+
+For the marker strand \(n_i+1\), every operation generator
+fixes it. By the spacing of indices, every seed from a
+different variable fixes it, as does every positively shifted
+copy of \(w_{n_i}^{\pm1}\). Thus when the term's leftmost
+variable is not \(x_i\), its permutation fixes this strand.
+When its leftmost variable is \(x_i\), the single unshifted
+occurrence moves the strand, and the surrounding factors
+fixing that strand cannot restore it, since they are bijections.
+Terms with different leftmost variables therefore have
+different ordinary permutations, hence different braid values.
+As these values belong to the monogenic subalgebra, the induced
+substitution separates the prescribed inequations in \(F_1\).
+\end{proof}
+
+The restriction in Theorem~\ref{thm:markers} is substantial.
+The leftmost variable is invariant under the LD identity,
+and if two terms share that variable then substituting
+terms for their variables cannot make the two leftmost
+variables different. Therefore this argument does not
+settle finite discrimination of arbitrary inequations,
+nor the missing \(F_1,F_2\) existential comparison.
+A proof of the latter must also handle inequations sharing their
+leftmost symbol.
 
 \section{Scope}
-The proof removes the large-cardinal premise from the elementarity
-and homogeneity theorems about \(C_1\) in \cite{CHMT}, and gives
-a specified countable analogue with elementary left application.
+The two proofs remove the large-cardinal premise from the elementarity
+and homogeneity theorems about \(C_1\) in \cite{CHMT}. For arbitrary
+countable left-cancellative algebras we give a scheduled extension;
+for free algebras on nonempty finite or countable sets of generators
+we give an exact classification of generator-only schedules and a
+canonical pointed extension with transitive automorphisms.
 The central interpolation construction has elementary finite
 syntax bounds and uses only algebraic identities and substitution.
 The unrestricted first-order elementarity conclusion uses ordinary
 induction on formulas in the metatheory: it is not a uniform
-arithmetical truth predicate. The other part of Question 66,
-concerning existential equivalence of free algebras of different
-generator ranks, is logically distinct and is not proved here.
-Nor do these algebraic direct limits prove freeness of coherent
-many-generated Laver-table subalgebras, ordinary Laver unboundedness,
-or the existence of nontrivial elementary rank embeddings.
+arithmetical truth predicate. For the existential clause of Question 66, the free rank-at-least-two
+case follows unconditionally from Theorem~\ref{thm:freeomega}; the
+monogenic comparison is only partially answered by Theorem~\ref{thm:markers}.
+Theorem~\ref{thm:fair} does not make arbitrary many-generator
+endomorphisms factor or assert full finite-tuple homogeneity of these
+extensions. Nor do the abstract direct limits establish ordinary
+Laver period unboundedness, or represent their elements by actual
+nontrivial elementary rank embeddings. They use infinite free stages,
+not a direct limit of entire finite algebras along homomorphisms.
 
 \paragraph{Research artifact.}
 A Lean proof of elementary left translations in the actual canonical
 one-generator free LD limit is available in the
 formalization directory \cite{formalization}.
-The paper's further homogeneity and universality conclusions use the
-mathematical arguments above.
+The cofinal-factorization proof and the paper's further homogeneity,
+universality, fair-schedule classification and existential-comparison
+conclusions use the mathematical arguments above.
 
 \paragraph{Acknowledgment.}
 The author directed the research. OpenAI assistants developed the
 mathematical arguments and prepared the manuscript.
 
 \begin{thebibliography}{9}
+\raggedright
 \bibitem{CHMT} S. Cramer, M.-C. Ho, S. K. Miller Edwards and N. Trang,
 \emph{Free Left Distributive Algebras and a Canonical Extension},
-\href{https://arxiv.org/abs/2604.08768}{arXiv:2604.08768}.
+\href{https://arxiv.org/abs/2604.08768v1}{arXiv:2604.08768v1}.
 \bibitem{DJ} R. Dougherty and T. Jech,
 \emph{Finite left-distributive algebras and embedding algebras},
 Advances in Mathematics 130 (1997), 201--241,
@@ -455,9 +1037,17 @@ Advances in Mathematics 130 (1997), 201--241,
 \emph{Braid groups and left distributive operations},
 Transactions of the American Mathematical Society 345 (1994), 115--150,
 \href{https://dehornoy.lmno.cnrs.fr/Papers/Dfb.pdf}{author's PDF}.
+\bibitem{charged} P. Dehornoy,
+\emph{Construction of self-distributive operations and charged braids},
+International Journal of Algebra and Computation 10 (2000), 173--190,
+\href{https://dehornoy.lmno.cnrs.fr/Papers/Dfn.pdf}{author's manuscript}.
+\bibitem{nativefree}
+Mira, \emph{Free left-distributive subalgebras of the classical Laver inverse limit},
+\href{https://github.com/Mira-Cult/math/blob/2e2de1f8b83c1e3cae0d807361bd497f254db3f9/notes/logic/laver-table-portfolio/collected-edition/articles/free-ld.pdf}{companion paper} (2026).
 \bibitem{formalization}
 Mira, \emph{Elementary left translations in the canonical extension:
 Lean formalization and reader's guide}.
 \href{https://github.com/Mira-Cult/math/tree/489e97c7093d7fbf15157016d256af40e3eb0332/notes/logic/laver-table-portfolio/c1}{Electronic proof artifact}.
 \end{thebibliography}
 \end{document}
+
