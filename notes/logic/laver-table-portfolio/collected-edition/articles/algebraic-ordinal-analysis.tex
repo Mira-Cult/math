@@ -47,10 +47,12 @@ the quotient defined by multiplication alone admits a computable
 presentation with one
 representative for each same-chart rank.
 
-To compare this rank with proof-theoretic ordinals, we assume
-the stated results on ranks of proof readers and on numerical
-comparisons of their histories. Under these hypotheses the construction has rank supremum exactly the ordinary
-well-ordering ordinal of full $\Z_{g+2}$ at grade $g$. This operational
+For finite-order arithmetic we use the addressed chronological proof
+compiler and present the resulting quotient by primitive-recursively
+checkable marker addresses. A same-sort reducibility argument proves
+well-foundedness of the comparison at each fixed root. The construction
+has rank supremum exactly the ordinary well-ordering ordinal of full
+$\Z_{g+2}$ at grade $g$. This operational
 calibration is distinct from interpretation in the ordinary Laver
 inverse limit: a chart of rank $\omega$ has no multiplication
 homomorphism into that inverse limit reflecting its terminal class.
@@ -113,9 +115,9 @@ properties needed to represent a computation's successive stages.
 For a given choice tree, the construction takes its branching
 rule as input. We can therefore ask what ordinal the multiplication
 reveals without supplying that ordinal to the construction. To
-use the answer for arithmetic one must also connect proofs, readers
-and paid histories. Theorem~\ref{thm:cal} states the three inputs
-for this step. The interpretation of arithmetic in the ordinary
+use the answer for arithmetic one must also connect proofs and readers.
+Section~\ref{sec:calibration} gives this connection, a direct marker-address
+comparison, and the separate earlier history threshold theorem. The interpretation of arithmetic in the ordinary
 inverse limit supplies a separate comparison.
 
 \paragraph{Outline.}
@@ -127,8 +129,8 @@ marker preserves everything old, and Section~\ref{sec:quotient} extracts
 a well-order from the multiplication. Section~\ref{sec:compiler}
 compiles a computation by lifts and unions and proves the rank formula.
 Section~\ref{sec:calibration} gives numerical presentations and the
-calibration for finite-order arithmetic, which rests on three statements
-imported from companion work and stated explicitly there.
+calibration for finite-order arithmetic, using the previous chronological compiler and a direct proof of
+fixed-root marker-order well-foundedness.
 Sections~\ref{sec:ordinary} and~\ref{sec:obstruction} compare with the
 ordinary tables.
 
@@ -732,192 +734,339 @@ $\rho_i$ or $\gamma_i$: they are calculated in the proof only.
 \end{proof}
 
 \section{Numerical presentations and finite-order arithmetic}\label{sec:calibration}
-We can now assign a class to a computation. To compare this class
-with the provable orders of arithmetic, we need numerical codes for
-histories and a way to compare them. This is where the additional
-calibration assumptions enter.
 
-For an effectively presented source the chart is a lazy decidable
-carrier, by the stage membership bound above. Evaluate a row by the
-recursion of Lemma~\ref{lem:ld} and enumerate actual actor pairs, using
-a fixed enumeration of finite trees and replacing an inadmissible
-pair by the pair of two leaves. This is a total enumeration of the
-admitted pairs. For two enumerated pairs compare their classes by
-computing the two products and testing their activity. Keep an index
-exactly when no earlier index is equivalent to it. This is a bounded
-prefix test using the actual row evaluator, which is total but is not
-claimed to be primitive recursive. The retained natural-number codes
-are a linear well-order isomorphic to the intrinsic quotient by
-Theorem~\ref{thm:quotient}. It has a greatest code: enumerate until an
-equivalent to the known root appears and take the first. Its strict
-initial segment is an exact presentation of the root rank, not an
-upper bound obtained by replacing many positions by a large ordinal.
+A chart constructed in Section~\ref{sec:compiler} has one new
+class for every call of the compiler. The call introduces that
+class only after compiling its children. This gives a particularly
+simple way of naming classes without evaluating their products:
+use the address of the call that introduced the class.
 
-For arithmetic we use the independent finite-kind polymorphic
-language with a numerical query. Its type kinds are $K_0=*$ and
-$K_{j+1}=K_j\to *$. At grade $g$ these are the only variable and binder
-kinds permitted for $j\le g$. Types of kind $*$ have the ordinary arrow
-and universal formation rules; type-level abstraction at $K_j$ has
-body of kind $*$ and result $K_{j+1}$, with the matching type-level
-application rule. Terms are variables, typed term abstraction and
-application, type generalization and instantiation, and
-$\mathrm{ask}\,f$. The latter has type $A$ when $f:\CN\to A$, where
-$\CN=\forall X:*.\,(X\to X)\to X\to X$. Conversion permits forward
-type beta reduction. We use closed terms of type $\CN$. The evaluation
-is call-by-value, with the visible choices exactly numerical replies
-to an \texttt{ask}; deterministic private instructions up to the next
-query or return do not count as visible choices. This choice tree is
-well founded by the typed normalization argument. This connects with
-Girard's characterization of representable functions in System F
-\cite[Ch.~15]{girard} and typed dialogue-tree ordinal bounds
-\cite{xiao}. Reflection-modal algebras also provide algebraic ordinal
-notations\cite{worms}. The particular claim here is about all right
-operands in the constructed tree-row algebra, with its finite-kind
-source upper bound and proof-reader cofinality. The collapsing
-notation and proof-transformer approaches to second-order arithmetic
-of Arai and Towsner use different methods \cite{arai,towsner}.
-Arai's Theorem~1.4 concerns second-order arithmetic with dependent
-choice. Towsner studies proof transformers and higher-order
-collapsing functions in work in progress. Our convention adds no choice scheme. We use neither analysis
-as an input and make no identification of their bounds with ours.
+\subsection{Addresses rather than actor enumerations}
+For a computable source as in Theorem~\ref{thm:main}, let $T_q$
+be the tree of finite words of child indices reached from $q$
+using the specified successor sequence. A terminal state has no
+children. On $T_q$ use the Kleene--Brouwer order: a proper extension
+comes before its prefix, and otherwise the first different
+index decides the comparison in natural-number order. Add the
+two original seed classes at the beginning.
 
-A useful example is $\mathrm{ask}\,(\lambda x:\CN.x)$: every numerical
-reply returns immediately from its visible continuation. Thus its
-visible rank is $1$, and its algebraic root rank is $\omega$. A lambda
-with no visible queries has root rank $2$. These are properties of the
-actual compiled charts, not a new syntactic ordinal assignment.
+\begin{proposition}[Exact marker addresses]\label{prop:marker-address}
+For the designated chart from the two-label seed, this ordered
+set of addresses is isomorphic to its intrinsic quotient. Every
+legal move from an active actor decreases the address of its class,
+and every smaller address is attained by some such move.
+\end{proposition}
+\begin{proof}
+Induct on the source relation, permitting an arbitrary input board.
+At a terminal call there is only the new marker with empty address
+relative to this call. It lies immediately after all input classes.
+At an active call, the classes added by its children are consecutive
+intervals, by initial-segment preservation under compatible extensions.
+Prepend $i$ to the address in the $i$th such interval.
+The union introduces no further classes: each active root is present
+at some finite stage. The last lift appends one class, with empty
+relative address. Thus the order of new classes in a call is precisely
+lexicographic order between child intervals and the extension-before-prefix
+order within an interval. Every class occurs exactly once by induction.
+For the whole chart this leaves the original two seed classes
+followed by $T_q$. The statements about moves are the strict
+order and coverage assertions of Theorem~\ref{thm:quotient}.
+\end{proof}
 
-Let $\alpha_k$ be the supremum of order types of primitive-recursive
-linear well-orders on the natural numbers whose well-foundedness
-in the sense of no infinite numerical descent is provable in full
-choice-free $\Z_k$. Here $\Z_k$ has finite sorts through order $k$,
-full appropriately typed comprehension and number induction, and no
-added choice schema. For $\Z_\omega$ use the union of all finite levels.
-The link between these ordinals and our charts is supplied by
-companion work, which we treat as a black box. We use the following
-previously established arithmetic interface for this exact annotated
-source language and its retained native charts. The source-reader
-calibration and the separate native history comparison are developed in
-\cite{operational,algebraformal}, to which the terminology of the interface
-belongs. Their relevant statements are collected here to make the
-imported premises explicit.
+This gives an exact computable presentation on a decidable domain,
+as does the more direct method of retaining the first representative
+of each class in an enumeration of actual actor pairs.
+The address presentation has a further advantage: when successor
+computations have primitive-recursively checkable finite receipts,
+comparison is primitive recursive even when obtaining the next
+state is not.
 
-The comparison inside a chart, the numerical order on padded
-histories and the comparison of suprema serve different purposes.
-A computable comparison in the first construction does not by
-itself supply the primitive-recursive presentation in the second.
-Equality of suprema also allows an individual root to change
-rank during compilation.
+\subsection{The source grammar and the proof compiler}
+Use the finite-kind polymorphic language with a numerical query,
+with kinds $K_0=*$ and $K_{j+1}=K_j\to *$.
+The types are variables, arrows between proper types, universal
+types over $K_j$, type abstractions with proper body
+and type applications. At grade $g$ all kinds in these rules are
+among $K_0,\ldots,K_g$. The term constructors are variables,
+typed abstraction and application, type abstraction and specialization,
+and $\mathrm{ask}\,f$ with $f:\CN\to A$, where
+$\CN=\forall X:*.\,(X\to X)\to X\to X$.
+Conversion uses forward type beta reduction.
+A root is a closed term of type $\CN$ with a typing derivation
+and a derivation of the indicated kind restriction; no proof of
+arithmetic or ordinal bound is part of this grammar.
+Evaluation is call-by-value, requesting a number when the
+argument of $\mathrm{ask}$ has become a value.
+For example $\mathrm{ask}\,(\lambda x:\CN.x)$ has visible rank $1$,
+so its compiled root has rank $\omega$; a closed value has rank $2$.
 
-In applying the next three premises one should therefore check
-which order is being compared. The calculation of ranks within a
-chart precedes these premises. The identification with the ordinal
-of the arithmetic theory depends on them.
+The source language is related to System F and its computational
+interpretation of arithmetic \cite[Ch.~15]{girard}. The particular
+algebraic claim is not normalization alone: it concerns the
+intrinsic classes and all right operands of the resulting chart.
 
-\paragraph{Imported arithmetic interface.}
-Fix an external grade $g$.
-\begin{enumerate}
-\item For each independently typed closed grade-$g$ root, its actual
-compiled chart has a primitive-recursive paid-history comparison on
-all natural numbers. The actual guarded receipts cover every legal
-algebraic move, not merely the moves simulating a source reply;
-every admitted receipt denotes a genuine move. The canonical
-no-infinite-descent sentence for that comparison has a proof in
-$\Z_{g+2}$. This is a theorem for each fixed root, not one internally
-quantified assertion of well-foundedness of every such root.
-\item For every primitive-recursive linear well-order $D$ with
-an accepted canonical well-ordering proof in $\Z_{g+2}$,
-the addressed chronological reader of that proof is independently
-typed at grade $g$. Its visible tree covers the descent tree of $D$,
-and the actual compiled chart covers that tree.
-\item There is a separate primitive-recursive comparison $H_g$,
-formed by the all-width sum of the guarded raw and compressed
-history presentations of grade $g$. Its order type is
-$\alpha_{g+2}$, and the canonical sentence $\WO(H_g)$ is provable
-at finite ceiling $n$ exactly when $n\ge g+3$.
-The corresponding all-grade comparison $H$ has order type
-$\alpha_\omega$ and has no proof of $\WO(H)$ in $\Z_\omega$.
-These are statements about the specified history comparators, not
-about the intrinsic representative codes of each individual chart.
-\end{enumerate}
-The first assertion uses the same-sort reducibility and numerical
-receipt-history argument, the second the chronological source-reader
-translation, and the third the finite-width banks and next-grade
-well-foundedness theorem for the history family. All three are imported
-proof-theoretic inputs; the algebraic realization theorem of this
-paper does not, by itself, prove them. Granting them, the calibration
-is short: the first assertion bounds root ranks from above, the second
-from below, and the third separates the grades.
+We use the previously established literal chronological proof
+compiler \cite{operational,algebraformal}. To specify exactly which
+compiler is meant, the first pass folds the original accepted proof
+tree, forming typed continuation terms with addressed ports.
+Its rule handlers implement induction, equality, number and set
+quantification, comprehension, structural rules and cut.
+The second pass restricts the actual query derivation to its justified
+grade and translates each constructor to the finite-kind language
+above. Numerals and recursion use Church iteration; higher
+abstractions unused at the retained grade become inert closed
+values, and retained type instantiation is translated by forward
+hereditary specialization. The result is an independently typed
+reader, not a program that enumerates candidate proofs.
+For a canonical accepted proof of $\WO(D)$ at level $g+2$,
+the visible reader covers the descent tree of $D$; the chart
+built from that reader is the actual chart of Section~\ref{sec:compiler}.
+These facts are the historical source-linked compiler and coverage
+theorems (the development names the roots \texttt{gradeReaderLong},
+\texttt{gradeNativeCovers}, and \texttt{admittedRoot}).
+The construction for arbitrary open derivations supplies typed
+addressed programs; the cofinality statement here uses their
+closed canonical well-order observer.
 
-\begin{theorem}[Grade calibration]\label{thm:cal}
-Using the imported arithmetic interface, the supremum of designated
-root ranks of grade-$g$ charts is $\alpha_{g+2}$. These rank cuts
-strictly increase at every finite successor grade and their union is
-$\alpha_\omega$.
+\subsection{A primitive-recursive comparison for each fixed root}
+Fix an independently typed root $r$. Its actual initial quiet
+state $q$ is fixed once, by executing the finite private prefix.
+Use the historical fair schedule $v(i)=\operatorname{diagPair}(i)_1$,
+where $\operatorname{diagPair}$ enumerates pairs of natural numbers
+diagonally. Every reply occurs infinitely often.
+A macro receipt consists of one reply step followed by a finite
+sequence of private steps terminating at the next quiet state.
+There is a primitive-recursive status function
+$\operatorname{macro}(p,n,c)$ returning zero on a rejected receipt
+and $t+1$ on an accepted receipt from state $p$ with reply $n$
+and resulting quiet state $t$. The receipt carries the finite
+syntax and step certificates, with canonical encodings; the
+checker verifies each source receipt, its endpoints, the first
+reply, all remaining silent labels and the final quiet test.
+We use the literal relational source checker
+\texttt{sourceRelPR}, followed by the quiet macro checker
+\texttt{macroPR}, gated by canonical term and macro syntax predicates.
+These predicates are computed by one finite grammar with eight syntactic
+sorts, using bounded recursion on proper subtrees of the numerical tree
+code. The gate extends correctness on genuine encoded syntax to arbitrary
+natural-number inputs. On canonical receipts the resulting checker
+accepts exactly the same macros as the historical
+\texttt{canonicalMacroPR}. The historical schedule agrees with the
+second projection of the shared diagonal numerical coding.
+
+An address is coded by a finite list of pairs $(i,c)$.
+Starting from $q$, require at each entry a positive macro status
+for reply $v(i)$ and require $c$ to be the least number coding
+an accepted receipt for this step. The latter condition is the
+bounded test that all smaller receipt codes fail. Follow the
+resulting quiet state to the next entry. Validity is primitive
+recursive by the finite bounded list scan. For every genuine
+index word a valid such code exists; it is unique by determinism
+of the quiet macro result and leastness. Compare the valid
+codes by the index words, omitting the receipt components from
+the comparison. Include two distinguished seed codes.
+The exact intrinsic order is thereby presented on a
+primitive-recursive domain. To obtain a strict linear order
+on all natural numbers, place invalid codes in increasing
+numerical order before the valid block. The valid block retains
+its exact order type; the padding must not be mistaken for
+a class inside the chart.
+
+\begin{theorem}[Fixed-root arithmetic upper bound]\label{thm:fixed-upper}
+For each closed typed grade-$g$ root, the padded marker-address
+order above is primitive recursive and $\Z_{g+2}$ proves its
+well-foundedness. Its valid block is order-isomorphic to the
+intrinsic quotient of the actual compiled chart.
 \end{theorem}
 \begin{proof}
-For a given chart, the exact paid-history checker includes every algebra
-move. Its history order ranks the entire move tree; thus any ordinal
-strictly below its root rank is below the order type of a primitive
-recursive $\Z_{g+2}$-provably well-founded order. This establishes the
-upper cut, not just an upper for one selected evaluation. For the
-converse use an admitted $\WO(D)$ proof to compile its chronological
-reader. Its computation covers the numerical descent tree of $D$; the
-actual chart covers this tree, so its root rank is at least its order
-type. This proves the opposite cut. By the third imported assertion,
-$\Z_{g+3}$ proves well-foundedness of the specific comparison of type
-$\alpha_{g+2}$. Appending one point preserves provable well-foundedness
-at that ceiling and gives an order of type strictly greater than
-$\alpha_{g+2}$. The higher-grade compiler from the second assertion
-realizes that witness. Uniform finite inclusion and the finite support
-of every $\Z_\omega$ proof give the final union.
+The syntactic part and the isomorphism were proved above.
+For the source-theory upper bound, we give a finite-sort
+reducibility argument for all reply streams. Write
+$E_0=\N$ and $E_{j+1}=\mathcal P(E_j)$, interpreted in the
+finite-sort theory. A candidate for a proper type is a set of
+codes of closed runtime values, hence belongs to $E_1$.
+A semantic code for kind $K_j$ with $j>0$ is a graph in
+$E_{j+1}$ of a function from valid kind-$K_{j-1}$ codes in $E_j$
+to candidates. Its entries code pairs $(X,a)$ with $X\in E_j$
+and $a\in\N$; use an injective tagged pairing at sort $E_j$.
+Such a pairing is obtained recursively: at sort zero use numerical
+pairing, and at higher sorts encode the first component by tagging
+each of its members with zero and encode the numerical tag by
+one distinguished entry with a positive tag.
+Restrict graph codes to exactly these valid entries. In particular,
+pointwise equal functions have equal graph codes by extensionality.
+Type abstraction and application interpret these graphs by
+comprehension at their displayed sorts. Only sorts through
+$E_{g+1}$ occur.
+
+For a candidate $P$, write $C(P,t)$ if every stream of
+numerical replies and every initial stream position admits a
+finite selected computation of $t$ ending in a value in $P$.
+A trace records the actual selected steps; a silent step preserves
+the stream position and a reply consumes precisely its next number.
+Finite trace checking and concatenation are arithmetical.
+Interpret $A\to B$ by lambda values whose applications to every
+value in $A$ satisfy $C(B,-)$. Interpret a universal type by
+type abstraction values whose specialization satisfies the
+body candidate for every closed syntactic operand of the
+appropriate kind and every independent semantic kind code.
+The syntactic operand controls the actual type substitution;
+the semantic code controls the candidate. Neither needs to be
+recoverable from the other. These clauses are formulas for
+each fixed type, not a satisfaction predicate for all type codes.
+
+The fundamental lemma is induction on a fixed typing derivation,
+under arbitrary closing syntactic type substitutions, independent
+semantic kind assignments and related closing term substitutions.
+A variable is already a related value. A lambda yields a value
+whose application exposes its body under the extended substitution;
+application concatenates the traces for function, argument and
+invocation. A type abstraction is a value; specializing it
+performs the actual syntactic substitution, and the body induction
+hypothesis applies with the independently extended candidate
+assignment. Type application uses that clause and the semantic
+substitution law. Forward type beta conversion follows from
+graph comprehension and extensionality. For Church numerals,
+ordinary numerical induction proves that iterating a related
+function $n$ times on a related value again yields a related
+value, concatenating the traces at their successive stream
+positions. This proves relatedness uniformly in $n$. An ask first
+evaluates its argument, then takes the designated stream reply
+and applies that function to the related Church numeral.
+All clauses concern the actual call-by-value selected
+evaluation. The fixed derivation yields a finite formula and
+proof for each such clause; the semantic quantifiers never
+exceed sort $E_{g+1}$. In particular grade zero needs only numbers
+and sets of numbers.
+
+Now suppose an infinite descending sequence of padded codes
+exists internally. It cannot enter the invalid block or the
+finite seed prefix. The usual Kleene--Brouwer argument in
+$\mathsf{ACA}_0$ extracts an infinite index branch: recursively
+take the least child index whose prefix occurs along infinitely
+many members of the remaining descending tail. The relevant
+infinite-occurrence tests are arithmetical. The proper-prefix
+case removes at most one member at each step, and the first
+different index can decrease only finitely often, so this
+construction continues. Every prefix has an accepted macro
+receipt path. Arithmetical comprehension and least receipt
+selection give the stream of replies $v(i)$ and compatible
+finite selected traces with arbitrarily many reply steps.
+Here finite receipt soundness is an arithmetical induction:
+the first checked row exhibits its selected reply; success of
+each successive list-scan iteration appends the checked silent
+row with matching endpoint, preserving composability, and
+positive final status gives the checked quiet endpoint.
+The same induction applies to internally coded lists.
+Thus the branch gives arbitrarily long prefixes of the
+selected computation on one stream, after the fixed initial
+silent trace of $r$. Selected evaluation on a fixed stream is
+deterministic and a value has no successor. The fundamental
+lemma supplies a finite terminal computation on that stream;
+a prefix containing more reply steps than its length is impossible.
+This contradiction proves the required well-foundedness.
 \end{proof}
 
-The third imported assertion also shows that the separate literal
-primitive-recursive history representation is calibrated at every grade,
-without needing to identify it with the intrinsic quotient
-representation constructed here. This is a comparison of ordinal
-suprema: the padded history construction retains proof-edit and receipt
-information, whereas the intrinsic quotient removes rank duplicates
-inside each chart.
+This proof uses the fixed-root same-sort semantics, not the
+theorem that the old paid histories already calibrate the
+theory. The literal compiler and the earlier paid-order upper
+bound have historical Lean proofs. The primitive-recursive marker comparator, including its exact evaluation
+on all natural codes and strict prefix descent, has a separate Lean
+adapter instantiated with the actual source and macro checker and the
+canonical syntax flags. The local append implication for the literal numerical checker and
+comparison is also proved in object $\PRA$ with no added axioms: whenever
+an existing path and a new least receipt pass the finite guard test,
+appending the receipt strictly decreases its numerical address. The
+proof works in arbitrary models of PRA using the shared packed-word
+and bounded-recursion lemmas. This local assertion does not supply a
+contradiction-seed trajectory. The shorter same-sort upper proof and
+materialization of its source-theory receipt-soundness proof have not yet
+been checked in Lean.
 
-\begin{corollary}[A single intrinsic-block order at each grade]\label{cor:intrinsic-block}
-Under the imported arithmetic interface of Section~\ref{sec:calibration},
-for each finite $g$ there is a computable well-order on a decidable
-subset of $\N$ of type exactly $\alpha_{g+2}$, in which every
-independently typed grade-$g$ chart's intrinsic representative order
-occurs as an entire block.
+A numerical comparison of positions in one fixed chart does not
+give a decision procedure for comparing the root ordinals of distinct
+programs. Already at grade zero, Church numerals represent
+primitive-recursive numerical functions by iteration on encoded tuples.
+For a machine index $e$, form a reader which first asks for $n$,
+computes whether $e$ halts within $n$ steps, and makes one additional
+query exactly when this bounded test succeeds. It otherwise returns
+zero, as it also does after the second query. This is a grade-zero
+reader: the bounded simulation uses only System~F operations, and
+a Church Boolean selects between two function-valued thunks before
+the chosen thunk is applied, so call-by-value does not evaluate
+both branches. Its visible choice rank is $1$ if $e$ never halts and
+$2$ otherwise. With the fixed initial seed, the corresponding
+designated ranks are $\omega$ and $\omega^2$. Uniform decidable
+comparison of root ordinals, even with this fixed two-query bound,
+would therefore decide the halting problem.
+
+\subsection{Calibration and the separate history comparison}
+Let $\alpha_k$ be the supremum of order types of primitive-recursive
+linear well-orders on $\N$ whose no-infinite-descent sentence
+is provable in choice-free full $\Z_k$, with full appropriately
+typed comprehension and number induction. Let $\alpha_\omega$
+denote the corresponding supremum for the finite-order union.
+
+\begin{theorem}[Grade calibration]\label{thm:cal}
+The supremum of designated root ranks of grade-$g$ charts is
+$\alpha_{g+2}$.
+\end{theorem}
+\begin{proof}
+For each fixed chart Theorem~\ref{thm:fixed-upper} supplies a
+primitive-recursive $\Z_{g+2}$-provably well-founded order
+containing the entire quotient. This bounds every actor move,
+not only simulation of one selected computation.
+Conversely, for each accepted canonical $\WO(D)$ proof the
+chronological reader covers the numerical descent tree of $D$.
+Its compiled chart covers that reader, so its rank is at least
+the order type of $D$. Taking suprema gives equality.
+\end{proof}
+
+A separate, previously established result is the history theorem
+\cite{operational,algebraformal}. There is a specified
+primitive-recursive comparison $H_g$ formed by the all-width
+sum of guarded raw and compressed histories of grade $g$.
+It has type $\alpha_{g+2}$, and $\WO(H_g)$ has a proof at
+finite ceiling $n$ exactly when $n\geq g+3$.
+The all-grade comparison $H$ has type $\alpha_\omega$ and
+$\WO(H)$ is not provable in $\Z_\omega$.
+Appending one point to $H_g$ preserves its provable
+well-foundedness at ceiling $g+3$; hence the calibrated
+rank cuts strictly increase. Finite support of every union
+proof gives the union cut $\alpha_\omega$.
+These are properties of the specific history orders, not
+identifications of their codes with marker addresses.
+
+\begin{corollary}[An intrinsic-block order at each grade]\label{cor:intrinsic-block}
+There is a computable well-order on a decidable subset of
+$\N$ of type exactly $\alpha_{g+2}$ containing the
+intrinsic order of every independently typed grade-$g$ chart
+as an entire block.
 \end{corollary}
 \begin{proof}
-Enumerate finite syntax certificates for the actual annotated typing
-rules, with explicit conversion witnesses. A successful certificate
-supplies a typed root satisfying the long-kind restriction; every
-admitted root occurs. An unsuccessful certificate contributes one
-singleton block. Keep all duplicates. For an accepted certificate use
-its canonical representative order from Theorem~\ref{thm:quotient}.
-Order the blocks by certificate code, and within each block use its
-actual computable comparison. The domain is decidable and the order
-is computable; an individual block is literally the indicated
-representative order, not just an order of comparable height.
-Each such block has type at most that of a source-provably well-founded
-primitive-recursive history order, by the fixed chart upper theorem
-(the chart order fits into the initial segment through the empty
-history, including that history). Indeed, if the root rank is $\gamma$
-and the position of the empty history is $\delta$, then
-$\gamma\leq\delta$ gives $\gamma+1\leq\delta+1$. A
-finite sum of those latter orders is again primitive-recursively
-presentable and provably well founded in the same source theory;
-appending one more point supplies a strict bound below $\alpha_{g+2}$.
-Every finite prefix of blocks is therefore below $\alpha_{g+2}$.
-Taking their supremum gives the upper bound. The exact intrinsic
-root cut of Theorem~\ref{thm:cal} gives the cofinal lower bound,
-since every one of those chart orders occurs as a block.
+Enumerate finite certificates for the actual typing and
+long-kind rules, including their conversion witnesses.
+An invalid certificate contributes a singleton block.
+An accepted one contributes the exact valid-address block
+of its root. Compute its initial quiet state using selected
+normalization; the local validity and comparison procedures
+then apply. The resulting ordered sum is computable, without
+requiring the initial normalizer to be primitive recursive.
+Every finite prefix of blocks is bounded by a finite sum of
+the provably well-founded orders of Theorem~\ref{thm:fixed-upper},
+and appending one point supplies a strict bound below
+$\alpha_{g+2}$. The converse follows from the lower cut of
+Theorem~\ref{thm:cal}.
 \end{proof}
-The sum is a computable linear order constructed from the algebraic
-codes. It is a concatenation of charts' orders rather than another
-chart, and it does not identify equal ranks across different programs.
-Nor does the argument claim a primitive-recursive cost for computing
-the local comparisons.
+
+The sum concatenates chart orders, retaining duplicates across
+distinct programs. It need not be one chart. Nor do we claim
+one primitive-recursive function that computes every initial
+quiet state or materializes every chart. Collapsing-function
+and proof-transformer analyses of second-order arithmetic
+\cite{arai,towsner} use different methods; neither is needed
+for this calibration. Arai's stated analysis uses dependent
+choice, while our convention adds no choice scheme.
 
 \section{Comparison with the ordinary tables}\label{sec:obstruction}
 Could we dispense with the specialized tree carriers? The test is
@@ -1006,7 +1155,7 @@ Laver Inverse Limit} (2026), \href{https://github.com/Mira-Cult/math/tree/e62cd1
 finite-order arithmetic: the public core} (2026), \href{https://github.com/Mira-Cult/math/tree/e62cd10a808d883dff1ac204ad57ce8e9171c1c0/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis}{public reader-calibration and source guide}.
 \bibitem{algebraformal}
 Mira, \emph{Binary-tree Laver algebras: safe lifts, intrinsic quotient, and class-order geometry} (2026),
-\href{https://github.com/Mira-Cult/math/tree/e62cd10a808d883dff1ac204ad57ce8e9171c1c0/notes/logic/arithmetic-clock-calibration/algebraic-ordinal-analysis}{Lean sources and theorem guide}.
+\href{https://github.com/Mira-Cult/math/tree/main/notes/logic/arithmetic-clock-calibration/algebraic-ordinal-analysis}{Lean sources and theorem guide}.
 \bibitem{worked} Mira, \href{https://github.com/Mira-Cult/math/blob/c97c57064fb345c2842c20424a37bff60ab5c12b/notes/logic/arithmetic-clock-calibration/native-worked-example/paper/paper.tex}{A Worked Example of Source-Linked Native Cut Reduction}.
 \end{thebibliography}
 \end{document}

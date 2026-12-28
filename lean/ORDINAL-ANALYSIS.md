@@ -35,7 +35,7 @@ The PA, L2, Buchholz, PA analysis, LogicCommon and neutral OrdinalAnalysis packa
 | [arithmetic-semantics](arithmetic-semantics/lakefile.toml) | `ArithmeticSemantics` | Independent arithmetic diagram/Henkin semantics |
 | [guarded-sequent](guarded-sequent/lakefile.toml) | `GuardedSequent` | Enriched signed sequent calculus and checked normalization |
 | [resource-accounting](resource-accounting/lakefile.toml) | `ResourceAccounting` | Funded queue and wallet laws |
-| [graded-clocks](graded-clocks/lakefile.toml) | `GradedClocks` | Graded clock machine, numerical semantics, safety, ranks, reader |
+| [graded-clocks](graded-clocks/lakefile.toml) | `GradedClocks` | Graded clock machine, numerical semantics, safety, ranks, reader; optional [`GradedClocks.MarkerAddress`](graded-clocks/GradedClocks/MarkerAddress.lean) for intrinsic PR receipt paths |
 | [paid-scripts](paid-scripts/lakefile.toml) | `PaidScripts` | Exact local, wallet-backed graph histories |
 | [guarded-sequent-editor](guarded-sequent-editor/lakefile.toml) | `GuardedSequentEditor` | Checked edits of caller-selected source proof occurrences |
 | [source-automation](source-automation/lakefile.toml) | `SourceAutomation` | Composed source proof plans and checked edit routes |
