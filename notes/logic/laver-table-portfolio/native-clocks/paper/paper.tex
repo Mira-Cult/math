@@ -1,0 +1,1504 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Native Ordinal Clocks and Controlled Descent in Laver Tables},pdfauthor={Mira}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\LT}{\mathrm{LT}}
+\newcommand{\PA}{\mathrm{PA}}
+\newcommand{\PRWO}{\mathrm{PRWO}}
+\newcommand{\SVO}{\mathrm{SVO}}
+\newcommand{\RFN}{\mathrm{RFN}_{\Sigma_1}}
+\newcommand{\Birth}{\operatorname{Birth}}
+\newcommand{\ot}{\operatorname{ot}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sz}[1]{\lVert #1\rVert}
+\title{Native Ordinal Clocks and Controlled Descent in Laver Tables}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assuming the ordinary Laver table period-unboundedness statement, the canonical
+finite-color completions of the native rank-gap order have Bachmann--Howard
+term orders whose order types are strictly below, and cofinal in, the
+small Veblen ordinal. We define a controlled descent clock for these term
+orders using the least birth of an active rank in the marked ordinary row
+as growth control. Each finite computation is realized by composition and
+projection of retained rows in one sufficiently large ordinary Laver table.
+For a fixed presentation with two priority bands, clock totality is
+equivalent, over arithmetic with period unboundedness, to relative
+primitive-recursive well-foundedness of its own term order. A guarded
+uniform family gives the corresponding equivalence for a particular native
+disjoint sum of small Veblen order type. The proof compresses a finite
+search to a greatest-predecessor iteration and, conversely, slows a
+hypothetical descending stream by constructing lexicographic counters
+inside the same color order. A pure arithmetic finite-table totality
+sentence implies period unboundedness but, assuming the latter is true,
+is not provable in Peano arithmetic plus period unboundedness.
+\end{abstract}
+
+\section{The question and the results}
+An ordinary Laver table is finite. Its rows have finite periods, and
+the largest period visible in a marked row gives a natural numerical
+measure of the table's development. Can these data supply an ordinal
+clock, rather than merely a list of integers that eventually becomes
+large? One would like a specified descending operation, a measure of
+the work that can be done under numerical bounds, and an independently
+identified order governing the operation.
+
+The first obstacle is that the canonical order of successive rank gaps
+is dense, not well-ordered. Taking the direct limit of the ordinary
+tables and declaring its numerical ranks to be ordinal notations does
+not solve the problem. The second obstacle is that the existence of a
+finite representation of a prescribed descent is much weaker than a
+native rule for the next state. We address both obstacles: the
+finite-support components of the gap order supply the term grammar and
+its comparison, while ordinary row composition supplies the finite
+greatest-predecessor operation.
+
+Use backward labels in the table of size \(2^H\): its top is \(0\),
+the marked generator is \(g=2^H-1\), and \(F_a(x)=a*x\). The
+conventions give \(a*g=a-1\) modulo \(2^H\). Let \(p_g(H)\) be the
+period of this marked row and set \(p_g(0)=1\). Write \(\LT\) for
+\[
+ \forall r\ \exists H\quad p_g(H)\ge 2^{r+1}.
+\]
+Define the least-birth predicate
+\[
+ \Birth(r,s)\quad\Longleftrightarrow\quad
+ p_g(s+1)\ge2^{r+1}\ \ \land\
+ (\forall H\le s)\ p_g(H)<2^{r+1}.                 \tag{1}
+\]
+It is primitive recursive. Under \(\LT\), write \(f(r)\) for its unique
+solution. The output is a rank, one less than the first width,
+not the width itself.
+
+We shall construct finite trace presentations \(D_M\), and denote their
+canonical Bachmann--Howard term orders by \(B_M\). A term has norm
+\(\sz{a}\) equal to its number of tree nodes, counting repeated
+subtrees separately. For \(l\ge1\), say that a descent of length \(l\)
+is \(n\)-controlled if
+\[
+ a_0>_{B_M}\cdots>_{B_M}a_{l-1},
+       \qquad \sz{a_i}\le f^i(n)\quad(i<l).
+\]
+Let \(K_M(n)\) be the least positive length for which no such descent
+exists. A constant term ensures that \(K_M(n)\ge2\) for \(n\ge1\).
+
+\begin{theorem}[Ordinal calibration]\label{thm:svo}
+Assume \(\LT\) in the standard natural numbers. Every \(B_M\) is a
+well-order, of type \(b_M<\SVO\), where \(\SVO\) denotes the small
+Veblen ordinal. Moreover,
+\[
+                  \sup_{M<\omega} b_M=\SVO .
+\]
+The order is obtained from the actual trace comparisons of the
+ordinary native rank action. The completion using all components at
+once is not a dilator.
+\end{theorem}
+
+\begin{theorem}[Controlled descent]\label{thm:control}
+Fix a finite actual presentation \(D_M\) containing a positive
+priority color with at least two coordinates and with its
+first-priority coordinate not last in numerical order. Such a
+presentation exists under \(\LT\).
+In \(\PA+\LT\), clock totality for \(K_M\) is equivalent to the
+statement that no valid unary primitive-recursive program relative to
+\(f\) gives an infinite strict descent in \(B_M\).
+The formulation quantifies uniformly over checked program codes;
+evaluation uses finite receipts, not a universal primitive-recursive
+evaluator. Every finite greedy computation of the clock admits a
+realization by retained-row composition in an ordinary table.
+\end{theorem}
+
+\begin{theorem}[Arithmetic strengthening]\label{thm:strict}
+For a fixed finite actual presentation \(P\) containing the canonical
+binary pair and endpoint colors and an actual two-band color, there is a
+primitive-recursive predicate \(\mathrm{Stop}(P,n,l,H)\) of finite
+ordinary table data such that
+\[
+ C_P:\quad\forall n\ge1\ \exists l,H\,
+                  \mathrm{Stop}(P,n,l,H)
+\]
+implies \(\LT\) over \(\PA\). Assuming actual \(\LT\), it is true but
+\(\PA+\LT\nvdash C_P\).
+\end{theorem}
+
+The first theorem names an ordinal invariant of a particular family;
+the second identifies a computational well-foundedness principle;
+the third makes an arithmetic separation. None identifies the
+proof-theoretic ordinal of full higher-order arithmetic or a
+large-cardinal equivalence. Section~\ref{sec:uniform} gives a uniform
+guarded version of Theorem~\ref{thm:control}; it is important there to
+distinguish the standard native order from the arithmetic compiler
+guard.
+
+\section{From ordinary rows to finite trace orders}\label{sec:trace}
+
+\subsection{The dense native gap and its support action}
+The ordinary table is recursively generated by left
+self-distributivity,
+\[
+ a*(b*c)=(a*b)*(a*c),
+\]
+the marked-column rule and its row recurrence. For example, a
+proper row can be read backwards starting at \(a-1\), repeatedly
+replacing \(v\) by \(F_v(a-1)\) until \(0\), and reversing the resulting
+list. Periods are powers of two; successive width reductions are
+compatible with the row recurrence. We use the actual rank action:
+under \(\LT\), a proper monogenic row term \(u\) induces the strictly
+increasing map \(J_u:\Nat\to\Nat\), characterized by the nonzero
+unit evaluation
+\[
+        F_u(2^r)=2^{J_u(r)}
+\]
+at sufficiently large ordinary widths. In particular \(J_g=f\). For completeness we give the marked geometric estimate. Work in backward labels, and write \(H=2^s\) for a newly added high bit. A proper row of label \(a=y+1\) has increasing fundamental word \(F_a(0),\ldots,F_a(2^e-1)\), with last entry \(y\), where \(2^e\) is its period. At a selected high-bit extension \(H+a\), the word either doubles, by concatenating the old word and its copy translated by \(H\), or retains its period and adds \(H\) to a terminal segment beginning strictly after \(2^{e-1}\). These are the period and threshold laws of \cite[\S5.2, Proposition~5.7]{biane}. In a doubling the new output bit copies the next logical input bit. In a period-preserving extension it is absent on a pure unit. Thus active output coordinates copy their respective input bits, and the preimage of a nonzero pure output within one period is a pure input. The first two selected physical ranks of any row having two are active, since period-preserving selected births are impossible before two active bits. The population bound \(e\le\operatorname{popcount}(a-1)\) follows from the containment of every row output in the raw mask \(a-1\) \cite[\S5.3]{biane}.
+
+Here is the useful pure-predecessor consequence of the adjacent doubling law. Suppose a lower row \(a=y+1\) has first selected ranks \(j<k\) and its high lift \(H+a\) doubles. Let \(x=F_a(q)\) at a noninitial index \(q\) whose preceding entry \(F_a(q-1)\) is a nonzero pure unit. Backward terminal recurrence gives \(F_x(y)=F_a(q-1)\). If \(2^{e_x}\) is the lower period of \(x\), the residue of \(y\) modulo this period must be the pure input \(2^j\); hence \(j<e_x\le k\). The high-copy predecessor step in \(H+a\) gives
+\[
+        F_{H+x}(H+y)=H+F_a(q-1).
+\]
+The high output cannot come from a period-preserving selected birth of \(H+x\), since its reduced input \(2^j\) is at most half its lower period. It must copy logical bit \(e_x\) of \(y\); this bit is selected only when \(e_x=k\). Thus \(H+x\) doubles and its lower exponent is \(k\).
+
+Apply this twice to a marked doubling. The lower raw mask is \(H-2\), whose first selected ranks are \(1,2\). At a positive intrinsic active index \(i\ge1\) of its lower row let \(R\) be its physical active rank and \(S\) the next active rank (possibly the new \(s\)). Set \(x=F_{H-1}(2^i+1)\). Its active bits are at \(1,R\). Any additional selected bits in this output arise only at retained-period births having exponent \(i+1\) and cutoff \(2^i+1\): for smaller exponents the input residue is one and for larger exponents it is at most half the period. These births are strictly between \(R\) and \(S\). Therefore \(x-2\) is supported in \([R,S)\). Since the preceding entry is the pure unit \(2^R\), the preceding consequence gives a doubling of \(H+x\) with lower exponent \(2\). The lower raw mask \(x-1\) has first selected ranks \(0,R\); its period-four word is \([0,1,2^R,x-1]\). Apply the same consequence to its terminal index \(3\), with pure predecessor \(2^R\). The lower row \(x-1\) has exponent \(R\). By the population bound on its raw mask \(x-2\),
+\[
+                      R\le \operatorname{popcount}(x-2)\le S-R .
+\]
+Thus successive positive marked active ranks at least double. At the latest doubling prefix all the relevant active ranks are already visible; period-preserving and unselected extensions retain them. The first two ranks are \(1,2\), as is seen in the period-four row \([0,2,4,6]\) of width three. Writing \(e_g(M)\) for the marked period exponent, induction yields \(2^{e_g(M)-1}+1\le M\) whenever \(e_g(M)>0\), including the width-two period-two base. At the first attained birth \(M=f(i)+1\) this gives \(f(i)\ge2^i\). Under period unboundedness all those births exist.
+Covariance and the square inequality are the ordinary rank identities
+\[
+ J_{u*v}J_u=J_uJ_v,\qquad J_{u*u}\le J_u.             \tag{2}
+\]
+Covariance is an ordinary finite row identity, lifted by
+coherence and totality. For the square inequality we use Hu's 18 December 2026 preprint, in its first version, and specifically the
+finite cross-rank trace construction
+\cite[\S\S2,4 and Thm.~18.1]{hu}, including its arithmetic
+reflection transfer. In his notation finite trace representatives
+can be lowered to a map on a small rank segment. If \(F\) is a
+nonidentity trace representative and \(\alpha\) a critical value,
+take a late cut \(\delta>\alpha\) with \(F(\delta)>\gamma\),
+where \(V_\gamma\) is the trace's source domain, and let
+\(\beta\le\delta\) be least with \(F(\beta)>\alpha\).
+Hu's small representative \(u\) of the prefix of \(F\)
+agrees with \(F\) on ordinals below \(\beta\), since those
+values are \(\le\alpha<\delta\) and are determined by the
+prefix trace. Reflect the ordinary function assertion
+\(\forall z<\beta\ u(z)\le\alpha\) through \(F\). The square
+representative \(F(u)|V_\gamma\) then has value at \(\alpha\)
+at most \(F(\alpha)\). The trace critical-value rule and
+cyclic finite quotient identify this with the finite truncated
+valuation inequality \(v((a*a)*b)\le v(a*b)\).
+For each finite width the requisite finite-rank assumption
+is a scheme instance of Hu's source theory; the uniform
+finite proof family transfers by the \(\Sigma_1\) reflection
+in his Theorem~18.1. This gives the ordinary finite
+inequality in \(\PA+\LT\) and hence (2) on actual visible ranks.
+We do not assume an actual rank self-embedding or a
+converse range-pullback identity.
+
+Put \(a_0=g\), \(a_{i+1}=a_i*a_i\), and
+\(\kappa_i=f^i(0)\). On the anchor ranks the square rows act by
+\[
+ J_{a_i}(\kappa_j)=
+ \begin{cases}\kappa_j& j<i,\\ \kappa_{j+1}&j\ge i.\end{cases}       \tag{3}
+\]
+The identity \(a_i*a_j=a_{j+1}\) for \(i\le j\) follows by
+self-distributivity and induction; composition of their rows satisfies
+\(F_{a_i}F_{a_j}=F_{a_{j+1}}F_{a_i}\).
+These formulas can also be checked directly at a finite width where
+the relevant anchors survive.
+
+Let \(I_n=[\kappa_n,\kappa_{n+1}]\cap\Nat\). The embeddings
+\(f:I_n\longrightarrow I_{n+1}\) preserve both endpoints. Form the
+direct limit \(X\); a point is a class \([n,r]\) of a representative
+\(r\in I_n\), comparison being at a common later stage. Write \(X_n\)
+for the image of \(I_n\) in \(X\). The marked rank growth
+\(f(r+1)-f(r)\ge2\) for \(r\ge1\) implies that every two distinct
+interior representatives are eventually separated by an integer.
+Consequently \(X\) has order type \(1+\eta+1\), with \(\eta\) the
+order type of the rationals.
+
+For \(i\in\Nat\) the \emph{omission map} \(S_i\) on \(X\) is defined,
+on a sufficiently late representative, by
+\[
+      S_i[n,r]=[n+1,J_{a_{n-i}}(r)] \qquad(n\ge i).
+\]
+The braid identities in (2)--(3) give well-defined order embeddings
+and the omission relations. The single omission \(e_i:\Nat\to\Nat\)
+is \(e_i(j)=j+\mathbf1_{j\ge i}\). The correspondence \(e_i\mapsto
+S_i\) extends to an action \(\Psi\) of the increasing injections of
+\(\Nat\): factor an injection by inserting its omitted positions
+successively, and apply the corresponding \(S_i\). Late inner
+factors fix every point of a given \(X_n\), so each value is already
+a finite computation. Reordering finite insertion words by the braid
+relations proves composition.
+
+Define the finite support of a point to be
+\[
+             R(x)=\{i:S_i(x)\ne S_{i+1}(x)\}.
+\]
+It lies in \([0,n)\) if \(x\in X_n\). The following two elementary
+action identities explain why it is the right notion of support:
+\[
+ R(\Psi(u)x)=u(R(x)),\qquad
+ \Psi(u)x=\Psi(v)x\ \Longleftrightarrow\ u|_{R(x)}=v|_{R(x)}.       \tag{4}
+\]
+For the first, compare \(e_i u\) and \(e_{i+1}u\). If \(i\notin
+\operatorname{ran}u\), they agree; if \(i=u(j)\), their ranges have a
+common increasing enumeration after factoring by \(e_j,e_{j+1}\).
+Cancellation of that common order embedding yields (4).
+For sufficiency in the second identity, change one unused coordinate
+at a time. Two increasing tuples that agree on \(R(x)\) can first be
+connected to their coordinatewise minimum, working left to right;
+all changes are outside \(R(x)\), where the preceding factorization
+gives equality. Necessity follows from support equivariance and
+increasingness.
+
+Two points are in the same component if they have a common forward
+image. Increasing injections have common left multiples, by stretching
+their gaps simultaneously; thus this is an equivalence relation.
+Within a component there is at most one point with a given support:
+apply (4) to common forward images and cancel. All its supports have
+one cardinality. In increasing coordinates they form an upward-closed
+set of gap vectors; stretching the gaps realizes every larger vector.
+
+The order within a component is signed lexicographic for a fixed
+permutation of its support coordinates. Here is the comparison
+argument. By common increasing stretch, two joint support patterns
+with the same relative order and equality have the same comparison.
+For separated coordinate choices, a change in a single coordinate
+determines its sign. Comparisons of opposing changes determine a
+priority tournament on coordinates; a three-cycle is impossible by
+comparing three tuples in which just one of these coordinates has
+its preferred value. Thus priorities are transitive. Stretching a
+pair leaves room to split a primary change into steps, each opposing
+at most one lower-priority change. The highest differing coordinate
+therefore decides the separated comparison. For interleaved pairs
+of tuples, multiply the coordinates by a sufficiently large integer
+and interpolate in unit steps of the interpolation parameter. Each
+successive pair is separated and has the same primary direction.
+Transitivity and cancellation of the common stretch give the
+general comparison. Finally (2) shows that, in \(X\), each supported
+coordinate has negative sign: increasing that coordinate by an
+adjacent omission strictly decreases the point. Reversal of the
+order makes every sign positive.
+
+For \(M\) let \(\mathcal C_M\) be the components meeting \(X_M\).
+This is a finite, nested family. If \(c\in\mathcal C_M\), let \(k_c\)
+be its support cardinality, at most \(M\). For a linear order \(L\)
+define the \emph{finite-color completion}
+\[
+ D_M(L)=\{(c,A):c\in\mathcal C_M,\ A\subseteq L,\ |A|=k_c\}.
+\]
+To compare two colored supports, jointly stretch their union to a
+finite integer pattern admissible in both original components, and
+compare the native representatives in reverse \(X\)-order. Common
+stretching proves independence of the choice; stretching the union
+of three supports proves transitivity. No auxiliary color order is
+chosen. In particular, order embeddings act on the supports, images
+consist exactly of points supported in the image, and finite
+supports give preservation of directed unions. On a well-order a
+fixed color is positively lexicographically ordered, hence
+well-ordered. A finite union of such colors is well-ordered, since
+an infinite descent would have a same-color subsequence. Thus \(D_M\)
+is a finite-support dilator.
+
+The restriction to finitely many colors is essential. The full
+completion at input \(\Nat\) contains reverse \(X\), so is not a
+dilator. In particular the result is not a well-ordering of the
+unrestricted inverse-limit row action.
+
+\subsection{Finite priority bands}\label{sec:bands}
+We need sufficiently rich \emph{actual} colors, not merely
+possible lexicographic permutations. First we establish the following
+local support property.
+\begin{lemma}\label{lem:dense}
+Every nonempty open interval of \(X\) contains a point with a support
+coordinate at least \(p\), for every \(p\in\Nat\).
+\end{lemma}
+\begin{proof}
+Write \(k=g*g\). In width \(H\), compute each proper row
+\(a=1,\ldots,2^H-1\) by starting with \(a-1\), replacing \(v\)
+by the already computed entry \(F_v(a-1)\) until zero is
+reached, and reversing this strictly decreasing list including
+zero. Right arguments are reduced modulo the resulting period;
+the zero row is the identity. This is the ordinary last-column
+recurrence (see \cite[\S3.5]{biane}); each consulted nonzero label
+is smaller than \(a\). In particular the following complete rows
+are obtained:
+\[
+\begin{array}{c|r|l}
+H&a& (F_a(i):0\le i<\operatorname{per}(a))\\\hline
+7&126&0,1,4,13,16,49,52,61,64,65,68,77,80,113,116,125\\
+9&511&0,2,4,14,16,242,244,254,256,258,260,270,272,498,500,510
+\end{array}
+\]
+At width seven \(k=126\), and at width nine \(g=511\).
+Reading entries \(2,4,8\) of the second row and entry \(8\) of
+the first gives \(f(1)=2,f(2)=4,f(3)=8,J_k(3)=6\). All
+these pure nonzero outputs persist under projection from larger
+tables.
+
+For any proper monogenic \(h\), write \(v=g*h\).
+Self-distributivity gives \(k*v=g*v\), and covariance in (2) gives
+\[
+ J_k(J_v(r))=J_{g*v}(J_k(r)),\qquad
+ f(J_v(r))=J_{g*v}(f(r)).
+\]
+Thus strict square witnesses transport by the increasing map \(J_v\).
+For any odd \(r\ge3\), the row label
+\(1+7\cdot2^{r-1}\) has raw word \(1110^{r-1}\) in width \(r+2\).
+Biane's maximal-word characterization \cite[Corollary~9.3]{biane}
+applies: its initial singleton is followed by a two-bit block
+and then \(r-1\) zeros, divisible by two. The row is maximal,
+with period eight; its increasing fundamental word consists of
+every submask of its three raw bits \cite[\S9.1]{biane}, hence
+\[
+             F_{1+7\cdot2^{r-1}}(u)=2^{r-1}u
+                  \qquad(0\le u<8).
+\]
+The nonzero values at \(u=2,4\) are pure of ranks \(r,r+1\).
+A proper monogenic lift \(h\) of this literal row therefore satisfies
+\(J_h(1)=r,\ J_h(2)=r+1\). Covariance yields the strict witness
+\(w=J_{g*h}(3)\) with
+\[
+                    f(r)<w<f(r+1),\qquad J_k(w)<f(w).
+\]
+Transport the endpoints of the requested interval to a common
+stage \(m\ge p+1\), sufficiently late that some odd adjacent
+\(r,r+1\) lies strictly between them. Such a stage exists by marked
+rank separation. The point \(y=[m+1,w]\) is in the interval, and
+by iterating the square inequality
+\[
+ J_{a_{m+1-p}}(w)\le J_k(w)<f(w).
+\]
+Hence \(S_p(y)<y\). By (4) the omission would fix \(y\) if every
+support coordinate were below \(p\). This proves the claim.
+\end{proof}
+
+Starting with a nonempty interval \(I\), choose \(x\in I\) with
+support reaching \(p\). Put \(Q=S_p\), so \(Qx<x\). Choose
+\(z\in I\) with \(Qx<z<x\), and choose \(n>p\) above the
+supports of \(x,z\). Put \(A=S_n^2\). It fixes \(x,z\).
+For every \(y\in(z,x)\),
+\[
+                  A(y)>A(z)=z>Q(x)>Q(y).
+\]
+At support coordinates below \(p\) the two injections agree.
+At coordinates in \([p,n)\) their values are respectively \(r,r+1\);
+at coordinates at least \(n\) they are \(r+2,r+1\).
+In the negative lexicographic order \(A(y)>Q(y)\) means that
+the first priority among coordinates at least \(p\) is in
+\([p,n)\). Repeating inside the shorter interval, now with
+\(p=n\), produces arbitrarily many nonempty consecutive priority
+bands. The earliest priority of each band precedes every coordinate
+of every later band. Absorb any remaining higher coordinates into
+the last band. A final point belongs to some \(X_M\), so its color
+belongs to the actual finite inventory. No assertion of full
+smallest-coordinate-first priority in an actual color is needed.
+
+\section{The finite-color Bachmann--Howard orders}
+
+For a finite trace presentation \(P\) with its support comparison,
+form finite trees \(\vartheta_c(a_0,\ldots,a_{k_c-1})\), where
+the children are distinct and in increasing term order. For two
+terms \(s=\vartheta(\sigma)\), \(t=\vartheta(\tau)\), the strict
+canonical comparison is
+\[
+ s<t \quad\Longleftrightarrow\quad
+ \bigl(\sigma<\tau\text{ in the trace comparison and }
+                \supp(\sigma)<t\bigr)
+ \ \lor\
+ \bigl(s\le a\text{ for some }a\in\supp(\tau)\bigr).       \tag{5}
+\]
+Here the support comprises the immediate children, and
+\(\supp(\sigma)<t\) means each such child is \(<t\).
+Trace comparison is computed by sorting the union of children and
+consulting the joint finite pattern. The simultaneous recursion on
+the compared syntax lengths, together with the well-formedness
+test for increasing children, is the canonical term construction
+of Freund \cite[Def.~4.1 and Prop.~4.2]{freund}. In particular
+every child is strictly below its parent. The canonical order is
+a Bachmann--Howard fixed point and embeds into every other such
+fixed point \cite[Thms.~4.3 and 4.5]{freund}. The claim in this
+paper concerns its least collapse order type, not the order type
+of \(D_M(L)\) itself.
+
+\subsection{The strict upper bound}
+For \(P=D_M\) let \(K=\max k_c\) and \(m_i\) be the number of
+colors of arity \(i\). Map each canonical term to its ordered ranked
+tree with its literal color as node label. Schmidt's structured
+ranked-tree theorem \cite{schmidt}, as reproduced in \cite[Thm.~1.79]{vdm}, bounds
+the maximal order type of the tree embedding order by
+\[
+   \vartheta(\Omega^K m_K+\cdots+\Omega m_1+(m_0-1)).
+                                                        \tag{6}
+\]
+Here the labels of each arity form a finite antichain, and there
+are at least two constants (the original endpoints). Root-matching
+tree embeddings match equal colors and corresponding branches;
+a source may also embed inside a proper target subtree. These
+embeddings imply the term comparison: for matched roots, child
+comparisons follow inductively, and positive priorities make the
+argument strictly earlier if any child increases. All source
+children are below the target parent, so (5) applies. The subtree
+case uses the second clause of (5).
+
+The literal tree map is therefore a quasi-embedding of the term
+order into the ranked-tree well-partial-order. It establishes
+well-foundedness of \(B_M\) and bounds its type by (6).
+In the collapse convention of \cite[Def.~1.3--1.4 and
+Lemma~1.5]{vdm}, every finite-coefficient polynomial in \(\Omega\)
+has collapse strictly below \(\vartheta(\Omega^\omega)=\SVO\):
+the coefficient bound is finite, hence below that collapse.
+This strictness uses the coefficient comparison, not global
+monotonicity of an ordinal collapsing function.
+
+\subsection{Lower bound from an actual color}
+Suppose \(c\) has \(d\ge2\) priority bands of respective sizes
+\(m_1,\ldots,m_d\), total arity \(k\). The first-priority coordinate
+of \(c\) is not numerically last. Take a chain of fixed small terms
+\(c_0<\cdots<c_{k-2}<b\); the pair color and endpoints give such
+a chain by repeatedly adjoining a fixed smaller child and the
+previous term. For \(s\ge b\) put
+\[
+             P(s)=\vartheta_c(c_0,\ldots,c_{k-2},s).
+\]
+This is \(>s\) and increasing. If \(T\) is a \(c\)-root all of
+whose children are \(\ge b\), then
+\[
+                       b\le s<T\ \Longrightarrow\ P(s)<T.     \tag{7}
+\]
+Indeed the first-priority coordinate of the wrapper has a small
+fixed child below \(b\), all its children lie below \(T\), and
+(5) applies.
+
+The full smallest-first positive lexicographic \(d\)-color with
+two endpoints has a canonical Bachmann--Howard term order. Embed
+its endpoints as \(b,P^{k+1}(b)\) and send a source root with
+children \(s_1<\cdots<s_d\) to the actual \(c\)-root whose \(j\)th
+block is
+\[
+        E(s_j),P(E(s_j)),\ldots,P^{m_j-1}(E(s_j)).
+\]
+By (7), all copies of a smaller nonconstant image lie below
+a larger image. The chosen endpoint spacing gives the same
+conclusion for constants. The concatenated blocks are consequently
+in increasing child order. At the first differing source coordinate,
+the earliest priority in that block precedes all later blocks and
+gives the correct trace comparison; (7) gives the side condition
+for all child copies. A subtree comparison is preserved by the
+actual child relation. This proves the order embedding by induction
+on the summed syntax lengths. If \(P\) adds \(C\) nodes, the
+image-root norm is \(1+\sum_j m_j\sz{E(s_j)}
++C\sum_j m_j(m_j-1)/2\), so \(\sz{E(s)}\le A^{\sz{s}}\)
+for a fixed sufficiently large integer \(A\).
+
+The lower bound for the abstract full-lex color is useful
+in its own right; we recall the calculation in some detail.
+A collapse of such a color on \(\alpha\) takes every
+increasing tuple to a value greater than its last
+coordinate. If an earlier tuple is wholly supported
+below a later value, its collapse value is smaller.
+
+For the pair, denote a row by \(F_a(t)\), \(a<t<\alpha\).
+It is strictly increasing and \(F_a(t)>t\). If \(a>0\)
+then \(F_a(t)\) is limit: a successor \(\mu+1\) admits the
+earlier supported pair \((0,\mu)\), an impossibility.
+Moreover for \(c<a\), \(c<u<F_a(t)\),
+\(F_c(u)<F_a(t)\). Put \(\sigma_0=0\), and for \(a>0\)
+let \(\sigma_a\) be the least positive ordinal absorbing
+all previous \(\sigma_c\) by left addition. It is
+\(\omega^{a-1}\) at finite positive \(a\), and \(\omega^a\)
+at infinite \(a\). We claim \(F_a(t)\) is a left multiple
+of \(L_a=\omega^{\sigma_a}\). For \(a=0\) this is trivial.
+For \(a>0\), write its final CNF summand as
+\(\lambda=F_a(t)=\lambda_0+\omega^\eta\), \(\eta>0\).
+For each \(c<a\) and every input in a cofinal tail of
+the last block, the earlier row gives a strictly
+increasing multiple of \(L_c\) within that same block,
+above the input. Such a sequence has length \(\omega^\eta\).
+Consequently \(L_c\omega^\eta\le\omega^\eta\), so
+\(\sigma_c+\eta=\eta\). Thus \(\eta\ge\sigma_a\); all
+CNF exponents are at least \(\sigma_a\) and \(\lambda\)
+is a left multiple of \(L_a\). Since \(L_a\ge\omega^a\),
+cofinality forces \(\omega^\alpha\le\alpha\), hence
+\(\alpha\ge\varepsilon_0\). Conversely the values
+\(L_a(t+1)\) at \(\varepsilon_0\) satisfy the two
+collapse clauses (earlier \(L_c\) is absorbed), with
+endpoint values \(0,1\).
+
+For higher arity write the prefix as a vector of local
+gap indices \(i=(i_1,\ldots,i_{d-1})\): \(i_1=a_1\) and
+\(i_j=\ot[a_{j-1}+1,a_j)\) for \(j>1\). The remaining
+argument has tail index \(\gamma=\ot[a_{d-1}+1,t)\).
+These index vectors preserve the lexicographic prefix comparison:
+the inverse is \(a_1=i_1\), \(a_j=a_{j-1}+1+i_j\),
+\(t=a_{d-1}+1+\gamma\). At an epsilon number \(\lambda\)
+all smaller indices and tail arguments can be realized by
+supports below \(\lambda\).
+
+Use the finite-arity Veblen convention of
+\cite[\S4]{js} and \cite[Defs.~5.3--5.4]{ranzi}.
+Writing \(\Phi_i(x)=\phi_d(i,x)\), the range condition
+at a nonzero index \(i\), for an epsilon number \(\lambda\)
+above all its indices, is
+\[
+ \lambda\in\operatorname{ran}\Phi_i\quad\Longleftrightarrow\quad
+ \Phi_j(x)<\lambda\quad
+ \text{for all }j<_{\rm lex}i,\ j_1,\ldots,j_{d-1},x<\lambda.
+                                                        \tag{*}
+\]
+Indeed the defining rightmost-nonzero index recursion
+requires closure under lower values of that index, with
+common fixed points if it is the final index and
+strong-critical closure on all subsequent indices otherwise.
+These are exactly the lexicographically earlier slices
+first differing at that index. Its range lies in the
+shorter-prefix zeroed slice because its defining condition
+includes closure under that normal function. Removing the
+rightmost nonzero index successively gives the earlier
+slices differing at the preceding indices as well.
+Conversely the right side of (*) contains each of these
+defining requirements. The all-zero slice is ordinary
+\(\omega\)-exponentiation.
+
+One simple observation is used repeatedly: a strictly
+increasing row whose values lie in the range of a normal
+function \(H\) has value at tail index \(\gamma\)
+at least \(H(\gamma)\). Order the range indices of the
+values to see this. At an epsilon number \(\lambda\),
+every earlier row with prefix parameters below \(\lambda\)
+can be tested at every tail index \(<\lambda\).
+
+\emph{The triple normalization.}
+Let \(G_1\) enumerate epsilon numbers. For \(a>1\), let
+\(G_a\) enumerate epsilon numbers \(\lambda\) closed under
+every lower two-index slice \(V^{G_c}_{\beta}(x)\)
+for \(1\le c<a\) and \(\beta,x<\lambda\). Here
+\(V^G_0=G\) and \(V^G_{\beta}\), \(\beta>0\), enumerates
+the common fixed points of the preceding functions in
+that progression. Each of the closed range classes
+is unbounded by the usual countable iteration of bounded
+suprema (all indices below the preceding bound);
+normality follows from closedness. Equivalently the
+range predicates are tabulated on bounded triples
+\((\lambda,a,\beta)\) in lexicographic order, using
+earlier \(\lambda\)'s for the lower-slice order-type tests
+and smaller \(\beta\)'s for the common fixed-point test.
+This avoids requiring a recursion along proper classes.
+
+For a collapse row \(H_{a,b}(t)\), the \(a=0\) block is
+the pair calculation just given, with the initial coordinate
+fixed and row index \(i=\ot[1,b)\).
+For \(a>0\) a row value \(\lambda\) is limit: the earlier
+supported triple \((0,1,\mu)\) excludes a successor
+\(\lambda=\mu+1\). It is epsilon because all \(a=0\)
+row values on supports below \(\lambda\) lie below it,
+and those values include the cofinal pair absorber lower
+bounds \(\omega^{\ot[1,b')}\).
+
+Induct on \(a\ge1\) and, at fixed \(a\), on \(b>a\).
+Every earlier positive first coordinate \(c<a\) gives
+\(H_{c,b'}(t')<\lambda\) for all its supports below
+\(\lambda\). With the earlier range induction and tail
+observation this gives
+\(V^{G_c}_{\beta}(x)<\lambda\) for every \(\beta,x<\lambda\),
+proving \(\lambda\in\operatorname{ran}G_a\) (for \(a=1\)
+epsilon closure suffices). Every earlier middle coordinate
+\(b'<b\) at the same \(a\) similarly supplies closure
+under \(V^{G_a}_{\eta}\) for \(\eta=\ot[a+1,b')\).
+All such \(\eta<\ot[a+1,b)\) occur. Since the functions
+are normal and \(\lambda\) is limit, each fixes
+\(\lambda\). Thus the row lies in the range of
+\(V^{G_a}_{\ot[a+1,b)}\).
+
+The shift \(a\mapsto\ot[1,a)\) enumerates all first
+indices starting at zero. At \(a=1\) the above functions
+are the ordinary binary slices \(\phi_2(1+\beta,x)\).
+At \(a\ge2\) induction on \(a,\beta\) identifies them
+with \(\phi_3(\ot[1,a),\beta,x)\), by strong-critical
+closure and the fixed-point recursion. At the epsilon
+collapse target all these indices and tail arguments
+exhaust their smaller values; exponentiation is supplied
+by epsilon closure. Hence the target is closed under the
+full ternary \(\phi_3\), with the lower bound
+\(\phi_4(1,0,0,0)\).
+
+\emph{Induction from arity \(d-1\) to arity \(d\ge4\).}
+Use the following row templates \(H_i(x)\): for first
+index zero use the \((d-1)\)-arity template for the
+remaining vector (the triple and pair cases above
+start the induction); for positive first index use
+\(\Phi_i(x)\). The row claim is membership of its values
+in \(\operatorname{ran}H_i\), and thus the lower bound
+\(H_i(\gamma)\) at tail index \(\gamma\).
+At an epsilon \(\lambda\), closure under all zero-first
+templates is exactly closure under the \((d-1)\)-arity
+functions by the preceding arity calculation. The
+positive-first templates supply all other \(\phi_d\)
+indices. For the triple this same closure equivalence
+uses the just-proved shifted binary and ternary rows.
+
+At first index zero the fixed extra initial coordinate
+does not change the previous arity's local gap indices
+or earlier-row comparisons, so the row claim follows
+from the arity induction. At positive first index a
+row value \(\lambda\) is limit by testing a supported
+earlier tuple containing a hypothetical predecessor.
+Within the earlier zero block, fix the initial \(d-2\)
+coordinates and vary the last two; the pair absorber
+lower bounds there force \(\lambda\) to be epsilon.
+For every earlier lexicographic prefix \(j<i\) with
+parameters smaller than \(\lambda\), and each tail
+index \(x<\lambda\), realize the corresponding supported
+tuple below \(\lambda\). Its collapse value is
+\(<\lambda\), and by the earlier-prefix row claim it is
+\(\ge H_j(x)\). For the zero-first block this entails
+closure under every \(\phi_d\) slice with first coordinate
+zero; for positive \(j\) it is exactly the closure under
+\(\Phi_j\). Condition (*) now proves the desired range
+membership at \(i\). This completes the arity and prefix
+inductions.
+
+The infinite collapse target is epsilon, since positive-first
+values exceed their final inputs cofinally. All smaller
+index and tail tuples occur in it. The row claim and
+template closure therefore yield closure under \(\phi_d\),
+so
+\[
+       \alpha\ge \phi_{d+1}(1,0,\ldots,0)\qquad(d\ge3).
+\]
+For the abstract full-lex color the same templates at
+argument \(t+1\) give a collapse at the least positive
+\(\phi_d\)-closure ordinal: every value is \(>t\) and
+below that ordinal. Same-row comparisons are strict by
+normality (or left multiplication for the pair absorber);
+earlier supported tuples are below the later value by
+(*) and the zero-block closure equivalence, or by the
+previous arity's comparison when both first indices are
+zero. Endpoints \(0,1\) satisfy the support clauses.
+Thus the calculation gives the asserted abstract lower
+bounds (indeed exact abstract minima), whose finite-arity
+supremum is \(\SVO\). It does not compute an arbitrary
+actual component minimum.
+By Section~\ref{sec:bands} those bands occur for every finite \(d\),
+in some actual \(D_M\). Thus \(\sup_M b_M\) is at least the
+supremum of these finite-arity closure ordinals, which is \(\SVO\).
+The strict upper bound (6) proves Theorem~\ref{thm:svo}.
+No individual finite color inventory attains the supremum.
+
+\section{The clock as a finite row operation}\label{sec:greedy}
+
+Fix \(P=D_M\), and let \(T_b\) be the finite set of valid canonical
+terms of node norm at most \(b\). For a finite cap vector
+\(b_0,\ldots,b_{l-1}\), consider the deterministic iteration
+\[
+ x_0=\max T_{b_0},\qquad
+ x_{i+1}=\max\{y\in T_{b_{i+1}}:y<x_i\},               \tag{8}
+\]
+with no term when the relevant set is empty.
+\begin{lemma}[Greedy exactness]\label{lem:greedy}
+A descending sequence of length \(l\) satisfying the caps exists
+if and only if (8) has all \(l\) states.
+\end{lemma}
+\begin{proof}
+If \(y_0,\ldots,y_{l-1}\) is such a sequence, then \(y_0\le x_0\).
+From \(y_i\le x_i\) we obtain \(y_{i+1}<x_i\), so the next
+maximum exists and \(y_{i+1}\le x_{i+1}\). Induction gives
+the result. Conversely the greedy states themselves form an
+admissible sequence.
+\end{proof}
+In particular the clock counts one plus the number of nonempty
+states, with first absence at length one if \(T_n\) is empty.
+A generic finite-code greedy controller and typed relative-PR
+majorization are formalized in the supporting source \cite{formal};
+the actual native comparator, retained-roster instantiation and
+small Veblen calibration are the mathematical arguments of this paper.
+For a finite receipt put \(B=\max_i b_i\), enumerate \(T_B\) in
+its actual term order \(t_0<\cdots<t_{N-1}\), and form the
+retained norm mask \(U_b=\{r<N:\sz{t_r}\le b\}\).
+Let \(e_r\) be the initial retained projection onto \([0,r)\)
+and let \(Q=\{1,\ldots,N-1\}\) be the retained tail. The
+retained monoid consists of subsets of \([0,N)\) under composition
+of their partial increasing enumerations (truncate when an input
+leaves the domain). Its idempotents are the \(e_r\).
+The least projection satisfying \(A e_r=A\) is
+\(\lambda(A)=e_{|A|}\); the least satisfying \(e_r A=A\)
+is \(\rho(A)=e_{1+\max A}\) if nonempty, or \(e_0\) otherwise.
+Thus \(D(e_r)=\lambda(e_rQ)=e_{\max(r-1,0)}\).
+
+Encode current term \(t_r\) by the projection \(e_{r+1}\);
+\(e_0\) is the halt state. The exact update is
+\[
+             X_0=\rho(U_n),\qquad
+             X\longmapsto \rho(D(X)U_b)                 \tag{9}
+\]
+at the next cap \(b\). For example with \(N=5\), a current
+term of index \(3\) is \(e_4\). If \(U_b=\{0,2,3,4\}\),
+the product \(e_3 U_b\) retains \(\{0,2\}\) and returns
+\(e_3\), encoding next term of index \(2\). The old term
+of index \(3\) is excluded even though it fits the cap. If
+there are no retained indices below the old cut, range closure
+returns \(e_0\). This is exactly (8).
+
+\begin{lemma}[Finite native realization]\label{lem:roster}
+Under \(\LT\), for every finite \(N\) there is an ordinary table
+with a roster of actual rows realizing the above retained monoid,
+including its projections, domain counts and range closures.
+The arithmetic assertion of existence of such a finite roster can
+be proved in \(\PA+\LT\).
+\end{lemma}
+\begin{proof}
+In width \(H\) let \(C(a,b)=F_a(b-1)+1\) modulo \(2^H\);
+descending induction on the right input and left distributivity
+give \(F_{C(a,b)}=F_aF_b\). The rows are faithful because their
+marked-column value recovers the label. A pure row at label
+\(2^{\kappa_r}\) is projection modulo that power; denote it
+by \(\pi_r\). Let \(P_i=F_{a_i}\). At a host above all the
+needed anchors the literal finite identities are
+\[
+ \pi_rP_i=P_i\pi_r=\pi_r\quad(r\le i),\qquad
+ \pi_rP_i=P_i\pi_{r-1}\quad(r>i).                    \tag{10}
+\]
+For the second equation, input rank \(\kappa_{r-1}\) is
+born at output rank \(\kappa_r\). At that boundary the row's
+period doubles; lower literals are copied unchanged. A later
+period-preserving high-bit update starts strictly above half the
+period, since an update at or below half would send a pure
+input unit to a two-bit value, contradicting preservation of
+pure units by distributivity. Thus the whole old lower word,
+not merely its anchor probes, remains unchanged. This proves
+the projection equation. The first case follows by fixing
+the literal prefix and projecting to top at the smaller width.
+
+For a proper mask \(U\) of size \(r\), begin with \(\pi_r\)
+and prepend the square factors \(P_i\) for omitted indices
+below \(\max U\), in ascending omission order. The final written
+product has descending indices. For the empty mask there are no
+factors; the full mask uses ordinary top. The anchor action
+(3) gives exactly the retained image, and the last surviving
+anchor gives the range block, while the projection period
+records the domain. In particular different masks give
+different rows.
+
+The composition law follows from (10) and
+\(P_iP_j=P_{j+1}P_i\) for \(i\le j\). Move interior projections
+through the omission word, using (10); then normalize the
+concatenated factors by the adjacent braid rewrite. Every rewrite
+increases the sum of indices by one. All final omitted indices
+are below \(2N\), and their invariant omission set bounds every
+current factor index by \(2N\), so this is a bounded finite
+normalization. Discard trailing factors which fix the current
+literal prefix. The remaining omission indices below the last
+retained output and the remaining projection size are precisely
+those of the composed finite selection. The whole calculation
+is within width \(H>\kappa_{2N+2}\), enlarged if necessary
+to compute the indicated finite table.
+
+Thus (9), with \(\lambda,\rho\) defined by the least projection
+in this roster satisfying their composition equation, is an
+actual ordinary-row calculation. All listed identities and bounds
+are finite numerical inductions: the only use of \(\LT\)
+in the arithmetic existence proof is to form the finite anchor
+iterate and select the adequate width.
+\end{proof}
+
+The finite norm masks are synthesized from the actual trace term
+order. Enlarging \(B\) inserts additional terms but changes
+neither an old eligible subset nor its greatest predecessor;
+retaining the literal current term handles reindexing. This
+construction is an enriched ordinary-table clock: the adaptive
+cap and the term norm mask are part of its rules. It is not a
+claim that the unmodified period of a single row is this clock.
+
+\section{Exact relative well-foundedness}\label{sec:padding}
+
+The main converse to the greedy construction must handle
+arbitrarily fast-growing relative primitive-recursive source
+programs. One new cap is not generally enough to bound the
+next source term. The remedy is finite lexicographic work
+\emph{inside the same native term order}.
+
+\begin{lemma}[Dynamic marker padding]\label{lem:padding}
+Let a positive color \(c\) have arity \(d\ge2\), and let its
+first-priority coordinate be \(h<d-1\) (zero-based).
+Given a strict descending list \(a_i\) in its canonical term
+order, one can replace each \(a_i\) for which \(k+d\) future
+terms are available by a block of arbitrary finite lexicographic
+\(k\)-counter terms in the \emph{same} term order.
+Every term of a later block is below every term of an earlier
+block. If \(s_i=\max_{0\le r\le k+d}\sz{a_{i+r}}\) and the
+counter digits are at most \(b\), the new terms have norm at most
+\[
+                C_d(kb+1)(s_i+1)                      \tag{11}
+\]
+with \(C_d\) depending polynomially on \(d\).
+\end{lemma}
+\begin{proof}
+List the \(k+d\) future terms increasingly as \(u_0<\cdots<u_{k+d-1}<a_i\).
+For each \(j<k\), choose a roster of \(d-1\) fixed children
+whose coordinate \(h\) is \(u_{h+j}\): take \(u_0,\ldots,u_{h-1}\)
+before it, then the first \(d-2-h\) terms from \(u_{h+k}\) upward
+after it. Write \(W_j(s)\) for the \(c\)-root on this roster
+and final child \(s\ge a_i\). It exceeds \(s\) and is increasing.
+If \(j<j'\), then \(W_j(s)<W_{j'}(t)\) whenever
+\(a_i\le s<W_{j'}(t)\), \(t\ge a_i\). The primary marker
+in the left root is smaller and all its children are below
+the right root, so (5) gives the comparison.
+
+The block root has \(h\) lower fixed children, primary child
+\(a_i\), then \(d-2-h\) fixed successive \(W_0\)-iterates of
+\(a_i\). Start the variable last child at
+\(b_i^*=W_0^{d-1-h}(a_i)\). For a digit vector
+\(v=(v_{k-1},\ldots,v_0)\) set its last child to
+\[
+  W_0^{v_0}\cdots W_{k-1}^{v_{k-1}}(b_i^*).
+\]
+At the highest differing digit, the smaller iterate is below
+the greater iterate, and closure under lower-index wrappers
+keeps it below the target. Thus this is a strict lexicographic
+counter. All children are in increasing order.
+
+To compare blocks, fix an earlier root \(T\).
+Every marker and primary child of a later root lies below
+the primary child \(a_i<T\) of \(T\). A later wrapper maps
+an eligible input below \(T\) to a root below \(T\):
+its primary marker is lower and all its children are below \(T\).
+Induction on the later wrapper iterations keeps every later
+child below \(T\). Its primary child is strictly below \(a_i\),
+so the final later root is below \(T\), again by (5).
+Each wrapper adds at most \((d-1)s_i+1\) nodes; the fixed
+upper children use at most \(d\) iterations each and the
+variable child at most \(kb\). Counting all copies proves (11).
+\end{proof}
+
+\subsection{Match the numerical control}
+For a fixed positive color choose an increasing polynomial
+envelope \(N_d(x)=10(d+1)^4(x+1)^3\), or enlarge its constant
+to cover the bound (11). Set
+\[
+ h_0(x)=\max\{y:N_d(y)\le f(N_d(x))\},\quad
+ h(x)=\max(x+1,h_0(x)).
+\]
+The finite marked geometric bound is \(f(r)\ge2^r\).
+For all sufficiently large \(x\), elementary arithmetic gives
+\(N_d(x+1)\le2^{N_d(x)}\), so \(h=h_0\) there, and
+\[
+              N_d(h^i(x))\le f^i(N_d(x)).               \tag{12}
+\]
+The function \(h\) is nondecreasing, primitive recursive
+relative to \(f\), and \(f(x)<N_d(h(x)+1)\) is an
+\(h\)-relative primitive-recursive bound for \(f\).
+
+Let \(G_1(x)=h^{x+1}(x)\) and
+\(G_{m+1}(x)=G_m^{x+1}(x)\).
+For any fixed \(h\)-relative primitive-recursive expression,
+there are \(m,c\) such that its value is at most
+\(G_m(\max(c,\text{inputs}))\).
+The elementary structural proof assigns a level to zero,
+successor, projections and oracle evaluation; increasing the
+level absorbs composition because the next level iterates
+the previous one at least twice. Primitive recursion is
+bounded by iterating a common majorant for base and step
+at least as many times as the largest input plus one,
+increasing the level once more if necessary. Replacing each
+call to \(f\) by its \(h\)-relative majorant gives the same
+conclusion for any fixed \(f\)-relative expression. For
+variable raw program codes the level computation is a
+finite syntactic induction; the variable-level graph for
+\(G_m(x)\) is total by induction on level and iteration
+counter in arithmetic with \(h\), not claimed primitive
+recursive uniformly in \(m\).
+
+Suppose \(a_i\) is a hypothetical strict descending stream
+generated by one such program, with parameter \(e\).
+Its node norms have a majorant \(G_m(\max(e,i,c))\).
+Choose \(k\ge m\) and initial budget \(x\) above the thresholds,
+all fixed parameters, \(k+d+1\), and the norms of the
+first \(k+d+1\) source terms.
+
+The lexicographic \(k\)-counter at budget \(b\) starts with
+its highest digit \(b\) and all lower digits at their current
+budget. Decrement the last nonzero digit, refill the lower
+digits to the current bound, and perform one \(h\)-update
+per emitted term. Equivalently the first dimension counts
+down \(b,\ldots,0\), and a \((j+1)\)-counter performs a
+\(j\)-counter at each of its \(b+1\) leading values.
+The terminal budget is exactly \(G_k(b)\), by the displayed
+iteration recursion. Each digit at an emission is at most
+its current budget. In block \(i\) of Lemma~\ref{lem:padding}
+use this counter with starting budget \(b_i\), and put
+\(b_{i+1}=G_k(b_i)\). Then \(b_i\ge x+i\), so
+\[
+ \max_{0\le r\le k+d}\sz{a_{i+1+r}}
+       \le G_m(b_i)\le G_k(b_i)=b_{i+1}.
+\]
+The norm invariant \(s_i\le b_i\) follows. At global
+position \(p\) the emitted term has norm at most
+\(N_d(h^p(x))\), hence fits the original \(f^p(N_d(x))\)
+cap by (11)--(12). Every requested finite length is produced
+from finitely many source blocks, truncating the last one.
+Thus absence at the single input \(N_d(x)\) contradicts the
+hypothetical stream.
+
+Conversely, if the clock is not total at some \(n\), every
+positive finite length is possible. By Lemma~\ref{lem:greedy}
+the fixed greatest-predecessor program gives a strict infinite
+stream. At input \(i\) it computes the first \(i+1\) cap values
+and finite greatest-predecessor updates. This is primitive
+recursive relative to \(f\). Specializing its parameter \(n\)
+is an ordinary primitive-recursive syntax operation.
+
+For the arithmetic version, evaluate checked finite
+relative-PR syntax by finite receipts, with totality and
+functionality proved by structural induction on program
+subcodes and finite recursion counters. The norm majorization
+argument uses the variable-level graphs just described; the
+construction of a finite output list uses numerical recursion
+and the finite pattern comparisons. Thus it proves the
+uniform-in-program-code implication in \(\PA[f]\), with
+the total graph (1), and conversely the greedy program can be
+numerically specialized inside the same theory. A universal
+PR evaluator is unnecessary. This proves Theorem~\ref{thm:control}.
+
+\section{A pure arithmetic consequence}
+
+For a fixed actual finite presentation \(P\) define
+\(\mathrm{Stop}(P,n,l,H)\), for \(n,l\ge1\), by bounded tests:
+\begin{itemize}
+\item there are \(r_0,\ldots,r_{l-1}<H\), \(r_0=n\), with
+      \(\Birth(r_i,r_{i+1})\) for \(i<l-1\);
+\item there is no valid strict canonical descent of length \(l\)
+      with term \(i\) of norm at most \(r_i\).
+\end{itemize}
+The finite period calculations in (1), the bounded cap
+tuples and finite tree scans are all primitive recursive.
+A constant term makes \(l=1\) impossible at \(n\ge1\);
+hence a first birth witness exists. Totality of Stop therefore
+implies \(\LT\) in ordinary \(\PA\).
+Conversely \(\PA\) proves least-birth uniqueness directly from
+(1); in \(\PA+\LT\) graph expansion by \(f\) is conservative,
+and the cap vector is exactly \(f^i(n)\). Thus Stop totality
+is precisely the fixed clock's totality. By well-foundedness
+of \(B_M\), (8) halts in the actual standard interpretation.
+The increased host can be chosen to realize every row
+update by Lemma~\ref{lem:roster}, so adding those finite
+guards does not change this principle for the fixed presentation.
+
+Here is why the separation in Theorem~\ref{thm:strict} is
+strict. We give the external proof, which needs only one
+hypothetical proof of totality, rather than an internal
+uniform soundness theorem.
+Translate a purported \(\PA+\LT\) proof to
+\(\PA[f]+\forall r\,\Birth(r,f(r))\).
+Discharging this one graph axiom gives a fixed proof in
+\(\PA[f]\) of a universal existential assertion with
+relative-PR matrix. A witness either gives a counterexample
+to the birth graph or an absent length at the input.
+In the actual total birth interpretation the former is false.
+
+We need a relative version of the finitary reduction, rather
+than an unrelativized normalization theorem with an oracle
+silently added. Avigad gives the finite rule reductions in
+\cite[\S5]{avigad} and the ordinal assignment in
+\cite[\S6, Lemmas~9--14]{avigad}; his Theorem~7(3) explicitly
+discusses the expanded language \(\PA(f)\). We spell out the
+compatibility needed for the present use.
+
+Fix the finite signature of the proof, with a symbol for \(f\)
+and, if needed, fixed primitive-recursive-in-\(f\) definitions
+for the matrix of the final existential assertion. Closed
+terms in this signature have a primitive-recursive-relative
+evaluation by finite syntax and the defining recursions.
+The initial sequents in the augmented one-sided calculus are
+the usual quantifier-free arithmetic and logical axioms,
+including equality congruence for \(f\) and for the fixed
+defined symbols. For numerical oracle evaluation one may
+also use true closed equations \(f(\bar u)=\overline{f(u)}\),
+checked by an oracle call. To retain axiom provenance under
+closed-term normalization, substitution, and deletion of a
+false closed literal, record the original axiom instance and
+these finite transformations. This gives an effective axiom
+certificate, not an oracle for the truth of arbitrary
+formulas with free variables: the original schema is true
+under all assignments, the replacements are by equal closed
+values, and removing a false closed disjunct preserves
+validity. Arbitrary weakening is permitted as in Avigad's
+calculus.
+
+For clarity, the following checks cover the reductions
+numbered in his Section~5.
+\begin{itemize}
+\item In the principal atomic cut (1a), the cut literal is
+closed. Evaluate its terms, including any applications of
+\(f\), and choose the corresponding side. Atomic inversion
+removes the false closed literal where required; the axiom
+certificate just described remains valid. No search for an
+arithmetical truth value beyond ground computation occurs.
+\item Principal disjunction and existential cuts (1b--c)
+use syntactic duplication, smaller cut formulas, and the
+matching conjunction or universal inversion. In the
+existential case evaluate its closed witness term to a
+numeral first; replacement preserves the related formula
+occurrences and the axiom certificates. A term containing
+\(f\) has the same substitution law as any other function
+term. The cut formula rank counts logical symbols, so term
+evaluation does not affect the inequality between ranks.
+\item Moving a nonprincipal cut through an axiom or
+logical inference or through another cut (2a--b) operates
+only on formula occurrences and proof branches. Rename
+eigenvariables before copying, and inherit the original
+axiom labels in the copied branches. Replacing an extraneous
+free variable by zero (3) is capture-free substitution,
+and equality congruence and the above axiom closure
+also cover the added symbols.
+\item Principal inversions (4a--d) respectively delete a
+false closed atomic premise, select a conjunction branch,
+substitute the given numeral for a universal eigenvariable,
+or unroll induction at that numeral. In the last case use
+the base derivation and the \(n\) successive copies of its
+step derivation, with the step variable replaced by
+\(0,\ldots,n-1\). Full induction in the expanded language
+supplies precisely these instances; the operation is
+bounded iteration on the numeral, not recursion on truth
+of a formula containing \(f\). Nonprincipal inversions
+(5) commute into the relevant subderivations, with the
+same renaming convention.
+\end{itemize}
+
+Consequently each finite syntactic operation in the four
+stages of the finitary procedure is primitive recursive
+relative to the total oracle: first move the movable cuts
+(Lemmas~10--11), then remove extraneous free variables
+(Lemma~12), reduce a selected principal cut with its
+finite adjacent-cut permutations (Lemma~13), and remove
+the inversion (Lemma~14). Avigad's ordinal assignment
+counts axioms, logical inferences, cut ranks and induction
+ranks; it is unchanged by the term-language extension.
+The ordinal inequalities of those lemmata therefore
+apply to exactly the same rule trees. Administrative
+stages need not strictly decrease; one complete macro
+stage containing the principal reduction does. In
+particular this yields an effective relative-PR step
+with strict rank decrease below \(\varepsilon_0\) on
+nonterminal prepared proofs. Its construction uses
+recursive traversal of the finite derivation and the
+finite numeral unrolling, not a claim that the entire
+normalization is primitive recursive.
+
+For an instance of the fixed proof at input \(n\), first
+discharge the one universal graph axiom as above. A
+single existential sentence can encode the alternative
+of a graph-axiom counterexample or a reported absent
+length, by a tagged numerical witness. The oracle
+expansion evaluates its fixed relative-PR matrix; this
+does not require a uniform interpreter for arbitrary
+program symbols added to the language. The initial
+ordinal rank \(\rho\) of the proof instances is fixed:
+substituting input numerals and evaluating closed
+terms changes neither logical ranks nor proof shape.
+In a prepared terminal derivation of the closed
+existential assertion, the cut-free form has only
+the retained existential introductions and a valid
+quantifier-free axiom (Avigad's Lemma~7 and Corollary~3).
+Evaluate its finitely many closed candidate witnesses.
+One satisfies the matrix since the axiom certificate
+is valid for the actual oracle. Since the graph axiom
+is actually true, it reports an absent length. This is
+the required relative finitary witness reduction. Only
+the strict principal macro reductions emit new ordinal
+ranks. We use this paper-level compatibility proof;
+it is not a new object-PA proof compiler.
+
+The two-band term embedding also gives a norm-controlled
+embedding of unary finite-height Cantor normal forms into
+the fixed actual term order: use pair wrappers for finite
+lists of exponents and the ordered-block embedding above.
+Here is an explicit construction. In the abstract full lex-pair
+term order write \(P_a(s)=\vartheta_{\rm pair}(a,s)\) for \(a<s\).
+This is increasing and exceeds \(s\). If \(a<a'\), the root
+\(P_{a'}(t)\) is closed under all valid \(P_a(s)\) with
+\(s<P_{a'}(t)\), by (5). With endpoints \(0<1\), put
+\[
+ b=P_0(1),\quad E_0(n)=P_0^n(b),\quad T_0=P_1(P_0(b)).
+\]
+Every \(E_0(n)\) is below \(T_0\). For the next height write a
+finite CNF as a weakly decreasing list of lower-height exponents
+\((\alpha_1,\ldots,\alpha_l)\) with repeated multiplicities.
+Set \(a_i=E_j(\alpha_i)\), and define
+\[
+ E_{j+1}(\alpha_1,\ldots,\alpha_l)=
+ P_{a_l}\cdots P_{a_1}(T_j),\qquad
+ T_{j+1}=P_{T_j}(P_0(T_j)).
+\]
+The empty list maps to \(T_j\). Proper extension increases the
+value. At a first differing exponent, every subsequent smaller-list
+marker is below the larger marker, so wrapper closure proves the
+strict lex comparison. Every image is below \(T_{j+1}\) by
+the same closure. The domain order types iterate \(\omega\)-power
+starting at \(\omega\); these heights exhaust \(\varepsilon_0\).
+We have \(\sz{T_{j+1}}=2\sz{T_j}+3\) and
+\(\sz{E_{j+1}}=\sz{T_j}+\sum_i(1+\sz{E_j(\alpha_i)})\),
+so the abstract norm is bounded by a constant times \(2^j\)
+times the unary list-tree norm. Padding to a common height
+costs at most a linear height factor; the actual two-band
+embedding costs at most \(A\) to the power of this norm.
+For variable finite height one may take the common ceiling
+\(N(x)=A^{C2^{x+2}(x+1)^8}\), with fixed sufficiently large
+\(A,C\). The same matched-control argument gives
+\(N(h^i(x))\le f^i(N(x))\).
+To see the required slowdown directly, pad each source
+ordinal \(\alpha_i\) by
+\(\omega^k\alpha_i+\sum_{j<k}^{\text{descending}}\omega^j v_j\),
+where \(v\) follows the lex counter. Different source blocks
+are strictly separated and the finite lower tail has polynomial
+unary norm; left multiplication by \(\omega^k\) adds \(k\)
+to each monomial exponent, preserving the finite-height bound.
+The budget proof is the same as in Section~\ref{sec:padding}.
+The initial finite height and fixed parameters are included
+in the starting budget.
+
+For input \(N(x)\) to the proposed totality proof, use a
+fixed relative-PR program of \(x,i\). It starts with
+sentinel \(\omega(\rho+2)\), simulates at most \(i\)
+reduction steps to give the next rank \(\omega(\alpha+1)\),
+and after terminal witness extraction appends the finite
+countdown \(l,l-1,\ldots,0\), where \(l\) is the reported
+absent length. Preprocessing which reaches a terminal proof
+does not emit an unverified non-strict ordinal transition.
+Every nonterminal rank is at least \(\omega\);
+the transition into the countdown is strict. External
+well-foundedness of \(\varepsilon_0\) supplies the terminal
+witness, and the graph assumption makes it an actual absent
+length. This stream has more than \(l\) terms. The sentinel
+is fixed, so its initial norm is independent of \(x\).
+The fixed generator already incorporates \(N(x)\) as its
+input map, which means its majorant uses \(x\), not a
+second unbudgeted parameter of size \(N(x)\).
+
+Choose the counter dimension from this fixed generator
+and \(x\) sufficiently large. The slowdown just proved gives
+a genuine descending list of at least \(l\) native terms,
+controlled at exactly \(N(x)\), contradicting the witness.
+Thus no \(\PA+\LT\) proof of the displayed totality exists
+assuming actual \(\LT\). This proves Theorem~\ref{thm:strict}.
+Use of proof reduction is in this separation argument,
+not in the definition of the clock.
+
+\section{A uniform native relative order}\label{sec:uniform}
+
+The comparison and membership of \(D_M\) admit a uniform finite
+trace-table compilation relative to \(f\). More explicitly,
+with \(B=4(M+1)^2\), choose host width
+\[
+                 H(M)=\kappa_{M+2B+2}+1 .
+\]
+Enumerate ranks in \(I_M\), compute their support signatures
+by the two square probes at each index \(i<M\), and compare
+the representatives after joint stretches of their supports.
+For a support of size at most \(M\) use target positions
+\(M+(M+1)j\). The prescribed gaps allow increasing maps on
+\([0,M)\) into \([0,B)\); choose the least such extension.
+Its finite omitted indices factor into omission maps. Start
+at stage \(M+B\), apply at most \(B\) omissions and transport
+to common stage \(M+2B\). The supplied anchors bound all
+these probes. For two representatives of the same support
+cardinality compare their common support images to decide
+component equality. For colors of arities \(k,l\), enumerate
+all joint support patterns on a union of size at most \(2M\),
+stretch, and compare the resulting native ranks in reverse.
+Include the constants. This is a fixed PR-relative compiler,
+using finite searches only. Under actual \(\LT\) it gives
+exactly the native \(D_M\).
+
+For internal arithmetic with variable \(M\), retain an explicit
+finite guard: compilation must succeed, the complete pair and
+triple trace pattern tables must give a strict linear argument
+comparison (union size at most \(3M\)), there must be a
+constant, and there must be a positive priority color with
+first priority not numerically last. These are finite
+numerical checks. The canonical comparison theorem of
+Freund then applies by ordinary finite syntax induction
+uniformly to the supplied table. Under actual \(\LT\), every
+sufficiently large \(M\) meets the guard by the two-band
+Lemma~\ref{lem:dense} construction. Use all \(M\) at or
+above one fixed such stage \(M_0\); this does not assert a
+uniform arithmetic proof of the guard's success at nonstandard
+stages.
+
+Let \(O\) be the disjoint sum of the canonical orders of
+these checked stages, with stage number primary. Its carrier
+and comparison are PR-relative to the birth oracle. In the
+standard interpretation error-free stages are the actual
+\(B_M\), and
+\[
+                 \ot(O)=\sum_{M\ge M_0} b_M=\SVO .
+\]
+Indeed finite partial sums are below \(\SVO\), since it is
+closed under addition of smaller ordinals, and cofinality
+gives the opposite bound. This is a particular recursive-relative
+notation of small Veblen type, not a computable isomorphism
+to every other notation of that type.
+
+\begin{theorem}[Uniform checked calibration]\label{thm:uniform}
+Over \(\PA+\LT\), totality of the uniform checked clock
+(every stage and every input, with a trivial receipt at an
+inactive stage) is equivalent to uniform relative
+\(\PRWO_f(O)\).
+\end{theorem}
+\begin{proof}
+In the padding construction use \(N_d(x)=10(d+1)^4(x+1)^3\)
+with \(d\) now a numerical presentation parameter. Its
+matched-control inequality is uniform for \(x\ge2,d\ge2\),
+and finite syntax comparisons and the counter construction
+use only checked trace relations. The level-majorization
+proof is uniform in raw PR syntax. Thus the fixed-stage
+conversion of a hypothetical stream to a finite forbidden
+descent works for every active numerical stage.
+
+An infinite descent in \(O\) has nonincreasing stage numbers.
+The least attained stage number exists by the arithmetical
+least-number principle, since evaluation receipts are total
+and functional. From the first occurrence of that value
+onward the stream is in the same active stage. Projection
+and numerical tail substitution give a relative-PR program
+there. The preceding finite padding argument contradicts
+clock totality.
+
+If instead the uniform clock fails at a stage and an input,
+that stage is active. Its greatest-predecessor program gives
+a descending stream, by Lemma~\ref{lem:greedy}. Pairing
+each term with that fixed stage gives the forbidden relative-PR
+descent in \(O\).
+\end{proof}
+For both sides the ordinary arithmetical graph formulation
+is a \(\Pi_2\) sentence: least-birth witnesses are included
+at oracle leaves, and finite receipt validators check
+compilation, absence or the adjacent-pair failure. Inactive
+stages have no terms; there is no imported substitute
+ordinal order at those stages.
+
+\section{Intrinsic feedback and reflection}
+
+A clock can use the numerical extinction length of earlier clocks
+as further growth control. This gives a stronger notion than
+simply increasing the finite host width. Fix an actual
+presentation \(P\) as above, and its canonical order \(B\).
+For each valid term index \(t\in B\), define recursive length
+receipts with prior queries only at \(s<t\). Set
+\[
+ R_t(q)=\max\bigl(q+1,f(q),
+    \{L_s(p):s<t,\ s\text{ valid},\ \langle s,p\rangle\le q\}\bigr),
+                                                        \tag{13}
+\]
+using a fixed monotone numerical pairing. The declared
+length \(L_t(n)\) is the first absent length for the
+greedy clock with control \(R_t\). A finite receipt records
+the exact cap vector and greedy halt, and a smaller raw
+receipt code for every prior query used by (13). Its
+validator is ordinary PR by recursion on raw code, not
+transfinite recursion on \(B\).
+
+If two accepted receipts have the same index and input,
+induct on the sum of their raw codes: matched prior query
+receipts supply equal lengths, so controls and cap vectors
+agree and both computations have the same first halt.
+This proves functionality without a prior totality or
+well-foundedness premise. Changing the finite encoding of
+the receipts, or adding the redundant actual-row host
+guards of Lemma~\ref{lem:roster}, preserves the same length
+oracle: recursively translate the smaller child receipts,
+then construct the new finite code of the same cap vector
+and greedy computation. Feedback uses declared \emph{length},
+not receipt-code size; thus these values are unchanged.
+The argument is uniform at every valid index. It does not
+give invariance under a change of control, such as feedback
+by the least raw witness number.
+
+Over the theory consisting of \(\PA+\LT\) and the single
+uniform total prior-length bank below \(t\), (13) is a
+total nondecreasing relative control dominating both
+earlier oracles. The dynamic marker proof therefore gives
+exact equivalence of current totality and relative
+\(\PRWO(B)\) with the earlier oracles. A subtlety in using
+this equivalence for reflection is that the existential
+receipt graph is not a universal numerical axiom. It
+cannot simply be replaced by an unrestricted witness-code
+oracle, since that oracle is not dominated by (13).
+
+Here is the finite repair. Suppose a total candidate length
+oracle obeys the universal relative-PR local rule that its
+declared length is exactly the greedy halt using only its
+lower queries. For a fixed earlier root \((s,p)\), list the
+finite child queries used in its local computation. Let
+\(z_0\) bound them. On all pairs of code at most \(z\)
+with lower index \(r<s\), compute their local child lists
+and take the maximum child code and \(z+1\); call the
+result \(E_s(z)\). This is a fixed relative-PR function
+in the restricted lower oracle below \(s\). The complete
+finite list is computed from the local declared length
+and the corresponding greedy updates. Along every
+dependency branch below the root, the \(i\)th label code
+is at most \(E_s^i(z_0)\), by ordinary induction on path
+length. With the fixed encoding, a primitive-recursive
+bound on index term norm for that code bound gives a
+single norm majorant, independent of the branch.
+
+Apply the finite version of the dynamic padding proof
+to this common bounding expression. Choose the counter
+dimension first and the start \(x\) above its threshold,
+fixed parameters and first finitely many bounds. The
+same choices work for every finite branch whose
+indices strictly decrease below \(s\). The local
+oracle assertion \(L_s(N_d(x))=l\) prohibits any branch
+with \(l+k+d+1\) entries below the root: every early
+entry has the required \(k+d\) lookahead before the
+last entry, so the padded prefix supplies a forbidden
+controlled sequence of length \(l\). This yields a
+numerical depth bound \(D=l+k+d+2\), including the root.
+
+We describe the receipt construction explicitly to
+avoid invoking transfinite induction on the index order.
+Starting from the root, expand all children of every
+node at each numerical depth less than \(D\), retaining
+their ordered query positions even when two labels
+coincide. At depth \(i\), each label is bounded by the
+appropriate iterate of \(E_s\), so all child lists and
+the roster for that depth can be computed by finite
+list recursion. For example a uniform bound on the
+possible labels through depth \(D\), together with the
+finite local-list computations on that bound, provides
+a numerical bound on the branching at each step. By
+the preceding branch argument there is no node at depth
+\(D\). Every node at the last nonempty depth therefore
+has empty child list: a nonempty list would have been
+included at the next level. Now induct downwards on the
+remaining numerical depth. A leaf has the verified local
+halt computation and no children. For a nonleaf all
+children already have accepted full receipts by the
+induction hypothesis; the ordered list of these receipts
+matches exactly the locally declared ordered queries
+and lengths. Attach them to the local finite computation
+and encode the resulting receipt so that all child
+codes are smaller. The validator accepts by its defining
+local tests and the verified child receipts. This induction
+yields an accepted full receipt at the root. The root's
+declared halt length is unchanged by this process.
+
+All expansion, list tests and bottom-up assembly are
+primitive recursive relative to the prescribed numerical
+length and birth oracles; the finite depth value comes
+from the one local length declaration at the chosen
+input, not a search for an upper bound on a transfinite
+tree. This proves the arithmetical correspondence between
+the universal local rule and the earlier total justified
+bank, using only the dominated lower-query computation and
+the ordinary finite validator.
+
+At the base, let \(S_B\) be \(\PA+\LT\) with the schema
+of \(\Pi_1\) induction on \(B\) restricted to the initial
+segment below each fixed valid numeral \(t\). This is not
+a single universal-in-\(t\) induction axiom. There is a
+natural one-way reflection comparison, at the level of
+arithmetical proofs:
+\[
+ \RFN(S_B)\ \Longrightarrow\ \PRWO_f(B)\
+   \Longrightarrow\ \RFN(\PA+\LT),\qquad
+ K\text{ total}\ \Longleftrightarrow\ \PRWO_f(B).       \tag{14}
+\]
+For the left implication, let \(\mathrm{Eval}(e,i,w,a)\)
+be the finite numerical evaluation receipt predicate.
+If program \(e\) gives a valid strict descent beginning
+at \(t\), the fixed \(\Pi_1\) family
+\(\forall i,w\,\neg\mathrm{Eval}(e,i,w,x)\) is progressive
+on the initial segment below \(t\): an output at \(x\)
+would have a strictly smaller next output, contradicting
+progression's hypothesis. Its induction instance contradicts
+the initial receipt. This is a uniform finite proof template
+from the schema instance at \(t\); reflecting its
+\(\Sigma_1\) failure conclusion (or the disjunction
+negating its decidable receipt antecedent) proves uniform
+\(\PRWO_f(B)\), by total evaluation and functionality.
+For the right implication, use the relative local
+Gentzen reduction of the preceding arithmetic separation, now on arbitrary checked
+proof codes of a fixed \(\Sigma_1\) formula. A false
+terminal witness cannot occur under the graph axioms.
+Bounded iteration of the uniform reduction then supplies
+a relative-PR \(\varepsilon_0\) descent as long as the
+claimed witness is false. The same finite norm padding
+makes every requested native controlled length possible,
+contrary to totality. Numerical truth tests here are
+the checks for the fixed bounded matrix; the uniform
+checked formula-code version uses the corresponding
+finite witness/grammar translation. With the universal
+local length rule and the finite receipt reconstruction
+above, the argument uses only the dominated prior length
+oracles at feedback indices. These are arithmetical
+reflection bounds, not equalities with a separately
+named reflection theory. The converse of either outer
+arrow in (14) is not established.
+
+\section*{Conclusion}
+The rank-gap order by itself has infinite descending
+chains. Finite actual color selection and the canonical
+Bachmann--Howard comparison change that situation in a
+precise, independently calibrated way; the finite
+greedy clock uses actual retained-row operations to
+implement controlled descent. Dynamic native markers
+are what make its totality computationally exact for
+its own notation order. The result is a family of
+ordinary-table-derived numerical principles and a
+small Veblen ordinal invariant, not a calibration of
+all ordinary Laver arithmetic or an ordinal analysis
+of arbitrary proof derivations. It also gives no
+equivalence with rank-into-rank hypotheses.
+
+\section*{Acknowledgment}
+The constructions, proof development, checking and exposition were developed with assistance from OpenAI assistants under Mira's direction.
+
+\begin{thebibliography}{9}
+\bibitem{freund}
+A. Freund, \emph{Computable aspects of the Bachmann--Howard principle},
+arXiv:1809.06774, Def.~4.1, Prop.~4.2, Thms.~4.3 and 4.5.
+\href{https://arxiv.org/abs/1809.06774}{arXiv}.
+\bibitem{schmidt}
+D. Schmidt, \emph{Well-Partial Orderings and Their Maximal Order Types},
+Habilitationsschrift, Heidelberg, 1979. The structured ranked-tree
+bound used here is reproduced in \cite[Thm.~1.79]{vdm}.
+\bibitem{vdm}
+J. Van der Meeren, \emph{Connecting the two worlds: well-partial-orders and ordinal notation systems}, PhD thesis, Ghent University, 2015, pp.~3, 31, 36--40.
+\href{https://cage.ugent.be/~jvdm/Site/Research_files/DissertationJeroenVanderMeerenPrinted.pdf}{Author's text}.
+\bibitem{ranzi}
+F. Ranzi and T. Strahm, \emph{A flexible type system for the small
+Veblen ordinal}, Archive for Mathematical Logic 58 (2019), 711--751, \S5.
+\href{https://home.inf.unibe.ch/thomas.strahm/download/pdf/FIT.pdf}{Author's text}.
+\bibitem{js}
+G. J\"ager and T. Strahm, \emph{Reflections on reflections in explicit
+mathematics}, \S4.
+\href{https://home.inf.unibe.ch/ltg/publications/2005/js05.pdf}{Author's text}.
+\bibitem{avigad}
+J. Avigad, \emph{A Realizability Interpretation for Classical
+Arithmetic}, Logic Colloquium '98, Lecture Notes in Logic 13,
+ASL, 2000, pp.~57--90.
+\href{https://www.andrew.cmu.edu/user/avigad/Papers/realize.pdf}{Author's text}.
+\bibitem{hu}
+B. Hu, \emph{Classical Laver tables and the Wholeness Axiom},
+preprint v1, 18 December 2026, \S\S2,4 and Thm.~18.1.
+\href{https://hexagonmath.org/pdf/2612.03816v1}{Preprint}.
+\bibitem{biane}
+P. Biane, \emph{Laver tables and combinatorics}, S\'eminaire Lotharingien de Combinatoire 80 (2019), Article B80c, \S\S5.2--6.2.
+\href{https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf}{Author's text}, especially \S\S3.5,5.2--5.3,9.1--9.2.
+\bibitem{formal}
+Mira, \emph{Native ordinal clocks: proof guide, finite verification and supporting formalization},
+\url{https://github.com/Mira-Cult/math/tree/63cea66645dd603d4f43c3b3573325aba7330b24/notes/logic/laver-table-portfolio/native-clocks}.
+\end{thebibliography}
+\end{document}

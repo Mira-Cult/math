@@ -1,0 +1,463 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Mira},pdftitle={Elementary Left Translations in the Canonical Extension of the Free Left-Distributive Algebra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\LD}{\mathrm{LD}}
+\title{Elementary Left Translations in the Canonical Extension\\of the Free Left-Distributive Algebra}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cramer, Ho, Miller Edwards and Trang constructed a canonical direct
+limit of the free one-generated left-distributive algebra and proved,
+under a rank-into-rank hypothesis, that its left translations are
+elementary and its automorphism group is transitive. We give algebraic
+proofs in ZFC. The key is a three-pass left-distributive expansion
+which produces a square root whose left range contains a prescribed
+generator. The construction extends to arbitrary terms with an explicit
+elementary bound on the number of leaves in the witnesses. We also give
+a deterministic scheduled direct limit extending any countable
+left-cancellative left-distributive algebra, in which all left
+translations are elementary. For the free algebra on two or more
+generators this addresses the existence question for an analogue of
+the canonical extension. No Laver-table unboundedness or large-cardinal
+axiom is used.
+\end{abstract}
+
+\section{The canonical extension}
+A left-distributive algebra is a set equipped with a binary operation
+\(*\) satisfying
+\begin{equation}\label{eq:ld}
+ a*(b*c)=(a*b)*(a*c).
+\end{equation}
+Write \(L_a(b)=a*b\). By \eqref{eq:ld}, \(L_a\) is a homomorphism.
+The algebra is left-cancellative if each \(L_a\) is injective.
+
+Cramer, Ho, Miller Edwards and Trang \cite{CHMT}, Definition 48,
+defined their canonical extension \(C_1\) of the free algebra on one
+generator, by the direct system
+\[
+ A\xrightarrow{\pi} A\xrightarrow{\pi} A\xrightarrow{\pi}\cdots,
+ \qquad \pi=L_x,
+\]
+where \(A\) is the free left-distributive algebra with generator \(x\).
+Their Theorems 50 and 59 give the elementarity of every left
+translation and transitivity of the automorphism group of \(C_1\)
+under a nontrivial elementary self-embedding of a successor rank
+\(V_{\lambda+1}\). Their Question 66 asks in particular for ZFC
+proofs of these two conclusions. Question 67 asks for a simply
+described extension containing the free algebra on two generators
+in which left application is elementary.
+
+\begin{theorem}\label{thm:main}
+In ZFC, in the exact canonical extension \(C_1\) of \cite{CHMT},
+every left translation is an elementary embedding in the pure
+multiplication language, and for any \(a,b\in C_1\) there is an
+automorphism taking \(a\) to \(b\).
+\end{theorem}
+\begin{theorem}\label{thm:scheduled}
+Every countable nonempty left-cancellative left-distributive algebra
+\(A\) embeds in a countable extension \(E\), constructed as a
+deterministic direct limit of copies of \(A\), in which every left
+translation is elementary. For a free algebra on finitely or
+countably many generators the construction has an effective
+presentation in term syntax.
+\end{theorem}
+
+We use the known algebraic facts that the free one-generated algebra
+is left-cancellative and that its strict left-subterm relation is
+linear and irreflexive (Dehornoy's results recalled in
+Dougherty--Jech \cite[Lemmas 2.4 and Theorem 2.5]{DJ}).
+The elementary embedding conclusions themselves will follow
+from a finite equational interpolation property. No representation
+of \(A\) by actual elementary rank embeddings is needed.
+
+Let \(x_i\) be the image of the generator of stage \(i\) in \(C_1\).
+The stages are embedded, and
+\[
+                x_i=x_{i+1}*x_{i+1}.
+\]
+Each finite tuple of elements lies in a cyclic stage. We write
+\(u_0=x\), \(u_{k+1}=x*u_k\) for the herringbone terms in the
+generator \(x\). Their values satisfy \(u_k*u_k=u_{k+1}\);
+in particular \(x_i=u_{j-i}(x_j)\) for \(j\ge i\).
+We will use the following standard identity
+\cite[Lemma 2.7]{DJ}:
+\begin{equation}\label{eq:herringbone}
+       T*u_k=u_{k+1}
+       \quad\text{if the literal depth of }T\text{ is at most }k.
+\end{equation}
+Here depth is zero at a leaf and one plus the maximum child
+depth at a product. Identity \eqref{eq:herringbone} itself yields
+the identity for squares of the herringbone terms.
+
+\section{A three-pass expansion}
+The key step is an explicit calculation in the free algebra.
+\begin{lemma}[Three passes]\label{lem:three}
+For any \(m\ge0\), put \(B=u_m*x\). Define the two terms
+\[
+         R=L_B^m(u_m),\qquad S=L_B^m(x).
+\]
+They satisfy
+\[
+              R*S=u_{m+1},\qquad R*R=u_{2m+1}.
+\]
+The first equality has a derivation by \(3m\) forward instances
+of \eqref{eq:ld}.
+\end{lemma}
+\begin{proof}
+Represent a right-nested term by the list of its left siblings,
+with terminal leaf \(x\). In this notation a forward LD expansion
+changes adjoining siblings \((a,b)\) into \((a*b,a)\), since
+\(a*(b*t)=(a*b)*(a*t)\). Denote the operation on positions
+\(i,i+1\) by \(\sigma_i\), numbering positions from one.
+
+Start with the \(m+1\) left siblings of \(u_{m+1}\), all \(x\).
+Apply the three successive passes (in the displayed order)
+\[
+  \sigma_m,\ldots,\sigma_1;\qquad
+  \sigma_1,\ldots,\sigma_m;\qquad
+  \sigma_m,\ldots,\sigma_1 .
+\]
+Their successive effects are
+\[
+\begin{split}
+ (\underbrace{x,\ldots,x}_{m+1})
+ &\longmapsto (u_m,\underbrace{x,\ldots,x}_{m})\\
+ &\longmapsto (\underbrace{B,\ldots,B}_{m},u_m)\\
+ &\longmapsto (L_B^m(u_m),\underbrace{B,\ldots,B}_{m}).
+\end{split}
+\]
+Indeed, in the first pass the growing right-nested term moves
+one position to the left each time. In the second pass \(u_m\)
+moves one position to the right while its product with \(x\)
+is left behind. The third pass moves the successive images of
+\(u_m\) to the left. With the terminal leaf \(x\) unchanged,
+the final term is \(R*S\). This proves the first identity;
+for \(m=0\) all three passes are empty.
+
+For the square, the composite \(L_B^m\) is a homomorphism.
+Thus
+\[
+             R*R=L_B^m(u_m*u_m)=L_B^m(u_{m+1}).
+\]
+The term \(B\) has literal depth \(m+1\). Applying
+\eqref{eq:herringbone} successively to the increasing indices
+\(m+1,\ldots,2m\) gives \(L_B^m(u_{m+1})=u_{2m+1}\).
+\end{proof}
+
+For a simple illustration, \(m=1\) starts with the list
+\((x,x)\). The three expansions produce
+\((x*x,x)\), \(((x*x)*x,x*x)\), and
+\(((((x*x)*x)*(x*x)),(x*x)*x)\). The terminal \(x\) is never
+changed. This is a computation in the free term algebra, not
+an identity checked only in finite quotients.
+
+\begin{corollary}\label{cor:stage}
+For \(j\ge i\) there are \(r,c\in C_1\) with
+\[
+                      r*r=x_i,\qquad r*c=x_j.
+\]
+\end{corollary}
+\begin{proof}
+Set \(m=j-i\) and work in stage \(i+2m+1\). There \(x_i\)
+is represented by \(u_{2m+1}\), and \(x_j\) by \(u_{m+1}\).
+The preceding lemma supplies \(r=R(x_{i+2m+1})\) and
+\(c=S(x_{i+2m+1})\).
+\end{proof}
+
+\section{Interpolation for arbitrary terms}
+\begin{lemma}[Simultaneous square-root and range interpolation]
+\label{lem:inter}
+For every pure one-generator word \(W\) and \(j\ge i\)
+there are \(r,c\in C_1\) such that
+\[
+                     r*r=W(x_i),\qquad r*c=x_j.
+\]
+Consequently for any \(a\in C_1\) and finite tuple
+\(b_0,\ldots,b_t\in C_1\), some square root \(r\) of \(a\)
+has every \(b_\ell\) in its left range.
+\end{lemma}
+\begin{proof}
+Induct on the term \(W\). The generator case is
+Corollary~\ref{cor:stage}. For \(W=U*V\), choose a square
+root \(r_U\) of \(U(x_i)\) with \(r_U*c_U=x_j\).
+Take a stage \(x_k\), \(k\ge j\), containing \(r_U,c_U\).
+By induction choose a square root \(r_V\) of \(V(x_i)\)
+with \(x_k\) in its left range. Since left ranges are
+subalgebras by LD, there is \(d\) with \(r_V*d=c_U\).
+Also \(x_i=u_{j-i}(x_j)\), so \(V(x_i)\) is in the left
+range of \(r_U\). Set \(r=r_U*r_V\). Then
+\[
+\begin{split}
+ r*r&=r_U*(r_V*r_V)
+      =r_U*V(x_i)
+      =(r_U*r_U)*V(x_i)=U(x_i)*V(x_i),\\
+ r*(r_U*d)&=r_U*(r_V*d)=r_U*c_U=x_j.
+\end{split}
+\]
+For the additional identity \(r_U*y=(r_U*r_U)*y\) used
+in the first line, write \(y=r_U*z\) and apply LD.
+For the finite-tuple claim take a common cyclic stage for
+\(a,b_0,\ldots,b_t\) and choose its generator as the
+range target. Every term in that generator then lies in
+the range of the same \(r\).
+\end{proof}
+
+The construction admits explicit syntax bounds. Count leaves in a
+literal term as \(|W|\), and denote the number of leaves of the input
+by \(N\). For \(m=j-i\ge0\), the witnesses in
+Lemma~\ref{lem:inter} can both be represented at stage
+\(i+K(W,m)\) where
+\begin{equation}\label{eq:boundK}
+          K(W,m)=2^N(m+1)-1.
+\end{equation}
+Moreover both representing terms have at most
+\begin{equation}\label{eq:boundS}
+                (K(W,m)+2)^{3N-1}
+\end{equation}
+leaves.
+
+Indeed in the base case \(K(x,m)=2m+1\) and the
+three-pass witnesses have \(m^2+3m+1\) and
+\((m+1)^2\) leaves. In the product case first use
+\(k=K(U,m)\), then take \(l=K(V,k)\). Thus
+\(K(W,m)=l\), which gives \eqref{eq:boundK} by
+the two recursive calls. Represent the initial witnesses
+at stage \(i+l\) by replacing each generator by
+\(u_{l-k}\), a factor \(l-k+1\) in their leaf counts.
+For the preimage \(d\) use the first preimage word
+\(c_U\) with the second preimage of \(x_{i+k}\)
+substituted for its generator. LD gives \(r_V*d=c_U\)
+(as elements of the limit). This implements exactly the two
+outputs of the preceding proof.
+
+For \eqref{eq:boundS} write \(N_U+N_V=N\) and use the
+common larger base \(K(W,m)+2\) in both recursive bounds.
+The transported initial root costs at most that base to
+the power \(3N_U\); the second root costs at most its power
+\(3N_V-1\); the composed preimage costs at most its power
+\(3N-2\). Since both \(N_U,N_V\ge1\), each of the three
+terms costs at most its power \(3N-2\). The base is at
+least three and absorbs the sum, giving
+\eqref{eq:boundS}. All constructors are finite syntactic
+substitutions and LD calculations.
+
+One consequence is an explicit canonical inversion bound. For a
+word \(W\) with \(N\ge1\) leaves, take \(i=j=0\) in
+Lemma~\ref{lem:inter}. Because \(r*c=x_0\),
+homomorphicity gives \(r*W(c)=W(x_0)=r*r\); cancellation
+gives \(W(c)=r\). Thus \(W(c)*c=x_0\).
+At some stage, with \(c\) represented by \(Q\), this reads
+\[
+         W(Q)*Q\equiv_\LD u_{n},\qquad
+         |Q|\le (2^N+1)^{3N-1}.
+\]
+The right-spine length \(\ell\) counts the right-child edges from
+the root to the rightmost leaf: \(\ell(x)=0\) and
+\(\ell(S*T)=1+\ell(T)\).
+It is invariant under LD, and the right-spine
+length of the left side is one greater than that of \(Q\).
+Therefore \(n\) is exactly one greater than the right-spine
+length of \(Q\). This is a direct equation in free unary terms; it is not a statement
+about composition in the finite Laver tables.
+
+\section{From interpolation to elementarity}
+We isolate the logical step, applicable also to other algebras.
+
+\begin{lemma}\label{lem:logical}
+Let \(D\) be a left-cancellative left-distributive algebra.
+Suppose every \(a\in D\) has a square root whose left range
+contains any prescribed finite tuple. Then every \(L_z\)
+is an elementary embedding \(D\to D\) in the pure
+multiplication language.
+\end{lemma}
+\begin{proof}
+Induct on the complexity of formulas, simultaneously for
+all \(z\). Atomic formulas are preserved and reflected because
+\(L_z\) is an injective homomorphism, and Boolean
+connectives are immediate. Consider the existential case.
+Suppose the formula \(\varphi(z*c_0,\ldots,z*c_t,b)\)
+holds with witness \(b\). Choose \(r\) with \(r*r=z\)
+and with every \(c_i,b\) in its range. Write
+\(c_i=r*d_i,\ b=r*d\). Then \(r*c_i=z*c_i\) by LD,
+as in Lemma~\ref{lem:inter}. Thus
+\(\varphi(r*c_0,\ldots,r*c_t,r*d)\) holds.
+The induction hypothesis applied to \(L_r\) reflects this
+to \(\varphi(c_0,\ldots,c_t,d)\), which supplies the
+required witness in the original domain. The induction
+hypothesis for \(L_z\) gives forward preservation with
+any existing witness. This proves both directions.
+\end{proof}
+
+This is the same logical use of range interpolation underlying
+\cite[Lemma 56 and proof of Theorem 50]{CHMT}; the new equational calculation supplies
+its missing hypothesis without rank embeddings. Applied to
+Lemma~\ref{lem:inter}, it proves the first assertion of
+Theorem~\ref{thm:main}.
+
+There are further consequences of the same property. Any unary
+term operation on \(C_1\) is surjective. To see this, first note
+that all elements satisfy the same parameter-free one-variable
+formulas: any two elements in a common cyclic stage have coinciding
+square iterates (possibly after different numbers of iterations),
+by the herringbone property recalled in \cite[Remark 49]{CHMT}, and
+passing from \(a\) to \(a*a\) preserves its unary type by the
+elementarity of \(L_a\). For a term \(T\), the formula
+\(\exists y\,T(y)=a\) holds at some \(a\), hence at every \(a\).
+This gives the conclusion of \cite[Corollary 58]{CHMT}.
+
+\section{Homogeneity and universality}
+Every cyclic subalgebra of \(C_1\) is free. Indeed the strict
+left-subterm relation remains irreflexive in the limit since
+any finite equality and its witnessing factors occur at a
+common stage. The free monogenic comparison theorem
+\cite[Theorem 2.3 and Lemma 2.4]{DJ} then gives injectivity
+of the term-evaluation map into any such cyclic subalgebra.
+
+For any \(a=W(x_i)\) and later desired generator \(x_j\) with
+\(j\ge i\), use \(x_j\) as the stage generator and represent
+\(a=T(x_j)\). By surjectivity, solve \(T(y)=x_0\) in \(C_1\) and represent
+\(y\) at a stage \(n\) as a word \(Q(x_n)\). Then
+\(T(Q)=u_n\) in the free algebra. By surjectivity again, choose
+\(b\) with \(Q(b)=x_j\). Then \(a=u_n(b)\) and the cyclic
+subalgebra generated by \(b\) contains \(x_j\). If \(n=0\),
+it already contains \(x_j\) at \(a\); a further square root
+of \(a\) exists by Lemma~\ref{lem:inter}. In either case we
+can reach an element whose cyclic subalgebra contains the
+desired stage by taking one or more square roots of \(a\).
+
+Starting at any \(a\), enumerate the original stages and apply
+this process successively. It yields a chain
+\[
+       a=a_0,\ a_1,\ a_2,\ldots,\qquad a_{i+1}*a_{i+1}=a_i,
+\]
+whose increasing cyclic subalgebras exhaust \(C_1\). For any
+other \(b\) make a chain \(b_i\) in the same way.
+The unique isomorphism of free cyclic algebras taking \(a_i\)
+to \(b_i\) restricts to the preceding isomorphism, since
+it preserves squares. Their union is the required automorphism,
+completing Theorem~\ref{thm:main}. This is the exact
+homogeneity and cofinal-square-root-chain conclusion of
+\cite[Theorem 59 and Lemma 60]{CHMT}, with no large-cardinal
+assumption.
+
+It also yields finite homogeneity for tuples of equal complete
+type. Represent the first tuple by finitely many terms in one
+generator \(c\). The existential assertion that a common generator
+has those term values is part of its type, so the second tuple
+has a common generator \(d\) with the same term descriptions.
+An automorphism taking \(c\) to \(d\) takes the first tuple
+to the second.
+
+For completeness, the surjectivity of unary term operations
+also gives universality among countable sequential direct limits
+of free cyclic algebras, as in \cite[Corollary 62]{CHMT}.
+If the transition on the \(i\)-th generator is a unary word
+\(T_i\) in the next generator, choose successively elements
+\(c_i\in C_1\) satisfying \(T_i(c_{i+1})=c_i\).
+The term-evaluation maps on the individual free cyclic stages
+are injective, by the preceding observation. They commute with
+the transitions and give an injection of the limit into \(C_1\).
+
+\section{Scheduled extensions of countable algebras}
+The preceding proof used the very particular square-transition
+limit \(C_1\). A more general construction yields
+Theorem~\ref{thm:scheduled}, but need not have its homogeneity
+or its particular connecting maps.
+
+Fix a surjective enumeration \((w_k)_{k<\omega}\) of the
+underlying elements of a nonempty countable left-cancellative
+left-distributive algebra \(A\). Use a fixed recursive
+bijection between natural numbers \(e\) and pairs \((i,k)\)
+such that \(i,k\le e\). Define \(A^{(n)}\) to be a fresh
+copy of \(A\). At stage \(n\) decode the \(2\)-adic valuation \(\nu_2(n+1)\) as the pair \((i,k)\). Since \(i\le n\), the image
+\(z_n\) in \(A^{(n)}\) of the element \(w_k\) from
+birth stage \(A^{(i)}\) is already defined. Let the next
+transition be \(f_n=L_{z_n}\), using the fixed identifications
+of the copies with \(A\). This is injective and homomorphic.
+Every birth-stage/index pair is selected at arbitrarily late
+stages because every nonnegative value of \(\nu_2(n+1)\) occurs
+infinitely often.
+
+Let \(E\) be the direct limit along these maps. The initial
+copy of \(A\) embeds, and left cancellation and LD hold in
+\(E\), as they can be checked at common stages. Given
+\(a,b_0,\ldots,b_t\in E\), fix an historical representative
+\((i,w_k)\) of \(a\). Take a late enough stage \(n\) at
+which the schedule selects this pair and all the other elements
+have representatives \(b_\ell^{(n)}\). Then \(z_n\)
+represents \(a\). In the fresh copy \(A^{(n+1)}\), the
+same literal element as \(z_n\), say \(r\), satisfies
+\[
+    r*r=f_n(z_n),\qquad r*b_\ell^{(n)}=f_n(b_\ell^{(n)}),
+\]
+where \(b_\ell^{(n)}\) on the left denotes the literal
+corresponding element of the fresh copy. Hence \(r\) is a
+square root of \(a\) in the limit, with every \(b_\ell\)
+in its left range. Lemma~\ref{lem:logical} proves all left
+translations elementary.
+
+For a free algebra on finitely or countably many generators,
+left cancellation and the decidable word problem are given by
+Dehornoy \cite[Section 7, Theorem 2(i),(ii)]{Deh}.
+Enumerate finite terms in the generators. A limit element is described by
+a stage number and a term code; to test equality transport
+both descriptions to the later stage and use the decidable
+LD word problem. Products are computed at any common stage.
+Thus this is an effective presentation with a deterministic
+construction, explicitly satisfying the existence part of
+Question 67 in \cite{CHMT}. It is not a claim that a limit
+which squares several generators simultaneously has the same
+property, nor that this extension for several generators has
+the transitive automorphism group of the specific \(C_1\).
+
+\section{Scope}
+The proof removes the large-cardinal premise from the elementarity
+and homogeneity theorems about \(C_1\) in \cite{CHMT}, and gives
+a specified countable analogue with elementary left application.
+The central interpolation construction has elementary finite
+syntax bounds and uses only algebraic identities and substitution.
+The unrestricted first-order elementarity conclusion uses ordinary
+induction on formulas in the metatheory: it is not a uniform
+arithmetical truth predicate. The other part of Question 66,
+concerning existential equivalence of free algebras of different
+generator ranks, is logically distinct and is not proved here.
+Nor do these algebraic direct limits prove freeness of coherent
+many-generated Laver-table subalgebras, ordinary Laver unboundedness,
+or the existence of nontrivial elementary rank embeddings.
+
+\paragraph{Research artifact.}
+A Lean proof of elementary left translations in the actual canonical
+one-generator free LD limit is available in the
+formalization directory \cite{formalization}.
+The paper's further homogeneity and universality conclusions use the
+mathematical arguments above.
+
+\paragraph{Acknowledgment.}
+The author directed the research. OpenAI assistants developed the
+mathematical arguments and prepared the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{CHMT} S. Cramer, M.-C. Ho, S. K. Miller Edwards and N. Trang,
+\emph{Free Left Distributive Algebras and a Canonical Extension},
+\href{https://arxiv.org/abs/2604.08768}{arXiv:2604.08768}.
+\bibitem{DJ} R. Dougherty and T. Jech,
+\emph{Finite left-distributive algebras and embedding algebras},
+Advances in Mathematics 130 (1997), 201--241,
+\href{https://arxiv.org/abs/math/9209202}{arXiv:math/9209202}.
+\bibitem{Deh} P. Dehornoy,
+\emph{Braid groups and left distributive operations},
+Transactions of the American Mathematical Society 345 (1994), 115--150,
+\href{https://dehornoy.lmno.cnrs.fr/Papers/Dfb.pdf}{author's PDF}.
+\bibitem{formalization}
+Mira, \emph{Elementary left translations in the canonical extension:
+Lean formalization and reader's guide}.
+\href{https://github.com/Mira-Cult/math/tree/489e97c7093d7fbf15157016d256af40e3eb0332/notes/logic/laver-table-portfolio/c1}{Electronic proof artifact}.
+\end{thebibliography}
+\end{document}

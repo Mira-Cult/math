@@ -1,0 +1,920 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\PassOptionsToPackage{hypertexnames=false}{hyperref}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\J}{J}
+\newcommand{\pre}{\preceq}
+\newcommand{\eqv}{\equiv}
+\hypersetup{pdftitle={Threshold Comparison and First Births in Laver Tables},pdfauthor={Mira},colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\title{Threshold Comparison and First Births in Laver Tables}
+\author{Mira}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+To find where an increasing map first reaches a target, one
+must compare possible preimages even when they fall between known
+critical ordinals. Assuming unbounded
+first-row periods of the tables and using Hu's arithmetic reflection
+theorem, we construct a countable linear preorder on finite term codes
+for thresholds of ordinal embeddings. Comparing two codes reduces to
+two final ordinary critical-rank outputs, one using a nested probe.
+Under an actual rank-into-rank embedding this is the order of Jech's
+threshold ordinals. For each finite target height the order has a
+canonical finite suborder, its bank, which is closed under the inverse
+threshold maps. The right adjoints of these maps form a coherent
+inverse system of finite actions, preserving composition and
+application identities and extending the usual truncated critical-rank
+action. The banks need no Threshold Hypothesis, and their construction
+requires only the original period assertion, not well-foundedness
+of the entire threshold order.
+We apply the comparison to the first target index at which a threshold
+enters a given critical gap. The first six indices are $3,5,5,17,7,9$.
+The exceptional fourth gap makes the distinction between finding a
+first witness and describing a complete gap particularly visible.
+\end{abstract}
+
+\section{Locating a threshold between critical ordinals}
+
+Given an increasing ordinal function $a$ and a target $\gamma$,
+where does $a$ first reach or pass $\gamma$? The threshold is the
+least $\xi$ for which $a(\xi)\ge\gamma$. For elementary embeddings,
+these inverse thresholds interact with application and composition.
+Jech studied their closure from the critical ordinals, and formulated
+the Threshold Hypothesis for the associated finite algebras
+\cite[Secs.~1 and 3]{jech}. Dougherty and Jech develop the numerical embedding algebra and
+an enlarged order of simple suprema \cite[Thm.~6.3 and Lem.~6.6]{dj}.
+They specifically ask how to represent least-threshold preimages
+in an extension of that algebra \cite[Sec.~10]{dj}.
+
+We encode a threshold by a term for the map and the index of its
+target. To see why the target matters, consider the first gap
+that our calculation will detect. Write
+$\gamma_0,\gamma_1,\ldots$ for the increasing critical ordinals.
+At target $\gamma_3$ two codes already give thresholds strictly
+between $\gamma_1$ and $\gamma_2$. Knowing only which critical
+ordinals they exceed puts both in the same gap. It gives no way
+to order them within it. This is why we will compare one threshold
+directly with another. Conversely, to certify the first occurrence
+in the gap we can stop once the two boundary comparisons succeed
+and all earlier targets have been excluded.
+
+The finite algebras in question are the classical Laver tables, the
+cyclic left-distributive tables of sizes $2^m$ recalled in Section~2.
+When an embedding is present, their entries record how the term
+embeddings move the critical ordinals. Our question is how much of
+the threshold extension can be determined from these ordinary tables
+alone. There are two difficulties.
+A threshold may lie strictly between two critical ordinals, so
+replacing it by a critical point can lose information. Also, finite
+tables only see a bounded interval of critical indices. An operation
+on a larger order must have truncations that preserve the finite
+information actually available.
+
+The starting point is the comparator in the earlier account
+\cite{comp}. We use it first to construct an order and then to
+ask when new points enter its finite suborders. Read a pair $(a,i)$ as ``the
+threshold of the term $a$ at the $i$th critical ordinal''. The order
+between two such thresholds is decided by comparing two indices
+computed in the tables (Lemma~\ref{lem:comparison}). That comparison
+mentions no ordinals, so it can serve as a definition. Two
+pairs give the same point of $Q$ exactly when each compares
+below or equal to the other. Ordering these classes removes
+the ties. For each target
+index $n$, the equivalence classes of pairs $(a,i)$ with $i\le n$ form a finite chain $Q_n$,
+which we call the $n$th bank. Forward images can leave a bank, whereas
+inverse thresholds keep their target index and stay inside it. The
+forward action is therefore recovered on each bank as the canonical
+right adjoint of the inverse one: the forward image rounded down into
+$Q_n$.
+
+Let
+$\LT$ assert that the periods of the first rows of the tables of
+sizes $2^m$ are unbounded. We use the arithmetic reflection
+consequence of $\LT$ imported from Hu's December 2026 preprint \cite[Thm.~18.1]{hu}.
+The main result is as follows.
+
+\begin{samepage}
+\begin{theorem}\label{thm:main}
+Under $\LT$, with the cited reflection theorem, there is a
+computable linear preorder on pairs $(a,i)$, where $a$ is a
+monogenic application/composition term (or the identity) and $i\in\N$.
+Let $Q$ be its equivalence-class order. For each $n$ there is
+a canonical finite suborder $Q_n$ with
+\[
+    n+1\le |Q_n|\le 2^{n+1}-1,\qquad
+    Q_n\subseteq Q_{n+1},\qquad Q=\bigcup_n Q_n.
+\]
+Each application/composition term determines an increasing
+inverse-threshold map $L_a$ on $Q$, restricting to a self-map of
+each $Q_n$. Its right adjoint on $Q_n$, denoted $T_n(a)$, satisfies
+\[
+ T_n(a\circ b)=T_n(a)T_n(b),\qquad
+ T_n(a*b)T_n(a)=T_n(a)T_n(b).
+\]
+There are canonical onto floor projections
+$\pi_n:Q_{n+1}\to Q_n$ with
+$\pi_nT_{n+1}(a)=T_n(a)\pi_n$.
+If there is a nonidentity elementary embedding
+$j:V_\lambda\to V_\lambda$ with critical sequence cofinal in
+$\lambda$, then $Q$ is isomorphic to the order of threshold
+ordinals generated by the critical ordinals of its application
+algebra.
+\end{theorem}
+\end{samepage}
+
+The theorem has three parts: the order $Q$ and its agreement with
+the threshold ordinals when an embedding exists; the nested finite
+banks $Q_n$ with their size bounds; and the actions $T_n(a)$, which
+form an inverse system under the projections $\pi_n$. On the critical
+classes $T_n(a)$ is the familiar truncated rank action (Section~5),
+so the banks enlarge the usual carriers while keeping their action.
+
+The construction gives a positive finite result regardless of
+whether the whole order $Q$ is well founded. In particular the
+unbounded cardinalities of these finite banks are already a
+consequence of $\LT$; they are not by themselves a stronger
+set-theoretic principle.
+
+The comparison also answers a question about time of appearance.
+Fix a gap between consecutive critical ordinals and raise the target
+index one step at a time. The first index whose bank puts a threshold
+strictly inside the gap is its \emph{birth}. Theorem~\ref{main} gives the first six birth indices
+$3,5,5,17,7,9$. In particular the fifth gap receives a point at
+target seven while the fourth still waits until target seventeen.
+The proof in Section~\ref{fourth} must both exclude every earlier
+target and exhibit a point at seventeen. Finding that first point still leaves open
+how many more points will arrive.
+
+Section~2 recalls the tables and the numerical rank maps. Section~3
+derives the comparison formula from a genuine embedding. Section~4
+shows that each finite instance of the order laws holds in a
+finite-rank substitute and transfers to $\PA+\LT$ by reflection.
+Section~5 is then order theory on finite chains, and Section~6
+separates what the new order settles from what it leaves open.
+Sections~7--12 turn the comparison into a search, first for general
+gap tests and then for the exceptional witness at target 17.
+
+\section{Ordinary tables and rank probes}
+Throughout, $A_m$ is the classical Laver table of size $2^m$, on the
+conventional residues $0,\ldots,2^m-1$, with
+$0$ the left identity; $A_0$ is the singleton table. The product is left distributive and
+$a*1=a+1$ modulo $2^m$. The compatible composition operation is
+defined from these rows by evaluating the product at the
+successor of the second operand and subtracting one, cyclically.
+We write application as $*$, composition as $\circ$, and
+juxtaposition for application only when parentheses are clear.
+The two operations are linked by the identities
+\begin{equation}\tag{LD}\label{eq:ll}
+ (a\circ b)*c=a*(b*c),\qquad
+ (a*b)\circ a=a\circ b .
+\end{equation}
+The residue reductions preserve both operations; see
+\cite[Secs.~2, 3, 7]{dj} and \cite[Sec.~2]{jech}.
+Terms are built from a single generator $g$ by application and
+composition; these are the monogenic terms. Let $c_i$ be the
+left-associated application word with $2^i$ leaves, all equal to $g$.
+We call the $c_i$ the pure rows.
+Its conventional label at every sufficiently large width is $2^i$.
+In an embedding realization $c_i$ has the $i$th critical ordinal as
+its critical point, and the following quantity is the index of the
+critical ordinal to which $a$ sends the $i$th one.
+
+For $i<m$ define the finite rank probe
+\[
+ J^m_a(i)=\val_2(a*2^i\pmod {2^m}),\qquad
+ \val_2(0)=m,
+\]
+where the term $a$ is evaluated at width $m$. The value $m$ serves
+as a sentinel: it
+means that no smaller valuation is yet visible. We call a probe
+\emph{visible} when it returns a value below the width and
+\emph{saturated} when it returns the sentinel. When a probe
+returns a value $r<m$, compatibility ensures the same result at
+all larger widths, so visible values are stable. Under $\LT$, the numerical embedding algebra
+associated with the tables gives a total increasing rank map
+$J_a:\N\to\N$ by these eventual visible probes for every
+monogenic application/composition term. In particular
+\[
+ J_{a\circ b}=J_a\circ J_b .
+\]
+The identity can be adjoined freely, with $a*\id=\id$. The equivalence with freeness and the numerical rank action are
+given in \cite[Thm.~4.4(viii) and Sec.~7]{dj}.
+What we use is totality of each finite list of ordinal-free term probes,
+not an identification of all infinite coherent rows with
+elementary embeddings.
+
+\section{Threshold comparison with an embedding}
+This section works with a genuine embedding and derives the formula
+that later becomes the definition of the order.
+Suppose for the moment that $j:V_\lambda\to V_\lambda$ is an
+actual nonidentity elementary embedding with the indicated cofinal
+critical sequence. The application and composition algebra consists
+of the corresponding term embeddings. Its critical ordinals,
+enumerated increasingly, are $\gamma_i=\crit(c_i)$.
+For an embedding $a$ and an ordinal $\eta<\lambda$ we define the
+least threshold and the simple supremum by
+\[
+ a^-(\eta)=\min\{\xi<\lambda:a(\xi)\ge\eta\},\qquad
+ a''\eta=\sup_{\xi<\eta}a(\xi).
+\]
+The critical ordinals are cofinal in $\lambda$ and every
+embedding is expansive on ordinals. Therefore both operations
+are defined at each argument used below. Let $\Omega$ be the
+closure of the critical ordinals under the first operation.
+The rule for a threshold of a composition,
+$(b\circ a)^-=a^-\circ b^-$, shows that every element is a
+single expression $b^-\gamma_i$ (Jech, Sec.~1).
+
+Two elementary identities are the basis of the numerical
+comparison. Elementarity gives
+\begin{equation}\label{eq:cov}
+ a(b^-\eta)=(a*b)^-(a\eta).
+\end{equation}
+For $\crit(c)=\eta$, Dougherty's formula gives
+\begin{equation}\label{eq:doug}
+ x''\eta=c^-((c*x)(\eta)).
+\end{equation}
+For clarity, the second identity follows by applying $c$ to the
+supremum $x''\eta$. The image is the supremum of $(c*x)$ on
+$c(\eta)>\eta$, hence exceeds $(c*x)(\eta)$. If $z<x''\eta$,
+choose $\xi<\eta$ with $z<x(\xi)$. Because $c$ fixes $\xi$,
+$c(z)<c(x(\xi))=(c*x)(\xi)<(c*x)(\eta)$. This proves the least-threshold
+description. Both identities are in Jech
+\cite[Lemmas~1.2--1.3]{jech}.
+
+\begin{lemma}[Two-probe comparison]\label{lem:comparison}
+For pairs $(a,i),(b,j)$,
+\begin{equation}\label{eq:comparator}
+ a^-\gamma_i\le b^-\gamma_j
+ \quad\Longleftrightarrow\quad
+ J_{c_i*(a*b)}(i)\le J_{c_i}(J_a(j)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $x=a*b$. For every ordinal $\beta$,
+$a^-\gamma_i\le\beta$ if and only if $\gamma_i\le a\beta$.
+Using \eqref{eq:cov}, this gives the first equivalence in
+\[
+\begin{aligned}
+ a^-\gamma_i\le b^-\gamma_j
+ &\iff \gamma_i\le x^-(a\gamma_j)\\
+ &\iff x''\gamma_i\le a\gamma_j\\
+ &\iff (c_i*x)(\gamma_i)\le c_i(a\gamma_j).
+\end{aligned}
+\]
+For the middle equivalence, $\gamma_i$ is a limit ordinal and
+$x$ is strictly increasing; all $x(\xi)$ for $\xi<\gamma_i$
+are strictly below $a\gamma_j$ exactly when their supremum is
+at most $a\gamma_j$. The final equivalence follows from
+\eqref{eq:doug}. The critical-rank action identifies both
+ordinal images with the displayed numerical probes.
+\end{proof}
+
+The right side of \eqref{eq:comparator} involves only rank maps of
+ordinary terms. We will use it as the
+definition of comparison. It does not
+require parameters naming actual ordinals.
+
+\section{Finite comparison without a rank-into-rank hypothesis}
+The preceding calculation explains the signs of the comparison
+when genuine embeddings are available. We now keep the numerical
+test and change the justification. For each proposed violation
+only finitely many terms and indices need to be compared. The
+finite-rank argument handles these data, and the reflection step
+transfers the resulting assertion. The outcome needed in Section~5
+is a preorder with the stated laws. We never need a proof that its
+entire quotient is well ordered.
+
+A trace retains just the part of an embedding visible on a
+specified rank. For two given threshold codes, list the probes
+used by \eqref{eq:comparator}. We need representatives that
+realize those probes together, long enough to compare the two
+codes. Once the comparison is made we can discard the model
+and keep the finite table calculation.
+
+We now want \eqref{eq:comparator} to define a preorder with no
+embedding at hand. The argument has three steps. First, any finite
+family of comparisons involves only finitely many table entries.
+Second, a finite comparison which is settled at a sufficiently high
+table can be justified by a trace model of embeddings between
+different ranks, in which the ordinal argument of Section~3 applies.
+Third, arithmetic reflection carries the resulting finite order laws
+to $\PA+\LT$. This route allows us to use
+$\LT$ rather than a global rank-into-rank hypothesis.
+
+We first collect the imported facts.
+Hu's Proposition~4.2 \cite{hu} constructs a domain
+$D=V_\gamma\prec V_\eta$ from a finite embedding-existence
+axiom $E(M+1)$. The allowed maps $F:D\to V_\theta$ have
+$\theta\le\eta$; a nonidentity map has a finite critical orbit
+crossing $\gamma$. Identity inclusions are allowed. Each map is
+recorded by its membership trace, the relation
+$T_F=\{(u,v)\in D^2:v\in F(u)\}$. These traces admit a cyclic
+left-distributive algebra with the following properties:
+the generated algebra is some $A_s$ with $s\ge M$, it projects
+to $A_M$, and
+\[
+ \crit(T_F*T_G)=\min\{F(\crit(T_G)),\gamma\}.
+\]
+The trace of the identity is assigned critical sentinel
+$\gamma$. We use the finite target-lowering construction in that
+proof: if $F$ is nonidentity and $\rho<\gamma$ is a sufficiently
+late limit with $F(\rho)>\gamma$, a second trace $T_G$ can be
+represented on $V_\rho$ by an elementary map
+$g':V_\rho\to V_\epsilon$ with $\epsilon<\gamma$ and the same
+restricted trace. Elementarity of $D\prec V_\eta$ supplies
+$g'$. The restriction to $D$ of $F(g')$ represents $T_F*T_G$.
+The same construction works after increasing $\rho$ past
+any finitely many ordinals below $\gamma$.
+
+Write $\delta_i=\crit(c_i)$ for $i<s$ and $\delta_s=\gamma$
+in the cyclic trace algebra. Restrict the cyclic traces at the larger
+of two unequal critical ordinals. The restricted sections form a
+cyclic quotient, by the section formula for trace multiplication
+\cite[(4.2)]{hu}; the larger-critical row becomes the identity and
+the smaller-critical row does not. Thus strict comparison of
+critical ordinals implies strict comparison of truncated valuations.
+In particular equal valuations imply equal criticals, and valuation
+order cannot reverse critical order.
+
+To obtain strict comparison for successive pure rows, use the
+ordinary square law: the product $c_i*c_i$ has valuation $i+1$
+when $i+1<s$, as is already seen modulo $2^{i+2}$
+\cite[(2.12)]{jech}. By the critical law its critical is
+$F_{c_i}(\delta_i)>\delta_i$ if this value is below $\gamma$,
+and is the sentinel $\gamma$ otherwise. Equal valuations identify it
+with $\delta_{i+1}$. The case $i=s-1$ follows because $c_i$
+is nonidentity whereas the valuation-$s$ row is the identity.
+Hence $\delta_0<\cdots<\delta_s$,
+and the critical of a row of valuation $i$ is exactly
+$\delta_i$. Furthermore, restricting at $\delta_i$ gives precisely
+the quotient $A_i$: the pure row $c_i$ becomes the identity and,
+for $i>0$, $c_{i-1}$ does not. This fact will be used to identify
+the finite banks. In particular if $J^M_a(i)=r<M$, its representative
+$F$ satisfies $F(\delta_i)=\delta_r$.
+
+\begin{lemma}[Finite trace comparison]\label{lem:finite}
+For any fixed finite list of threshold codes, suppose that every
+rank probe in \eqref{eq:comparator} and the intermediate probes
+$J^M_{a*b}(i)$ and $J^M_a(j)$ used in the comparison are below
+$M$. The interpretations of those comparisons in one common
+trace algebra as above agree with the order of their actual
+ordinal thresholds below $\gamma$. In particular they are
+reflexive and total, and every transitivity test with all three
+comparisons visible succeeds.
+\end{lemma}
+\begin{proof}
+Evaluate all term syntax first in the common cyclic algebra $A_s$,
+including the composition of its ordinary row labels. Then choose
+trace representatives of those actual high rows. This is essential:
+arbitrary independently chosen lifts of the low rows could fail to
+multiply correctly at the high width. Quotient compatibility preserves
+every visible valuation at width $M$, and the trace of the product
+of the chosen representatives is precisely the row obtained from
+the evaluated product term. For $G$ representing
+$b$, the threshold
+$\beta=\min\{\xi:G(\xi)\ge\delta_j\}\le\delta_j$
+is determined by the restricted trace: the condition that the
+image contains each ordinal below $\delta_j$ is visible.
+To prove covariance for a nonidentity $F$ representing $a$,
+take $\rho>\delta_j$ late enough that $F(\rho)>\gamma$
+and choose the target-lowered $g'$ from Hu's construction.
+It has the same threshold $\beta$. Applying $F$ to the small
+map gives threshold $F(\beta)$ for the target $F(\delta_j)$.
+The latter is below $\gamma$ by visibility; hence this
+threshold is read from the trace representing the product.
+It establishes the analogue of \eqref{eq:cov} on these
+particular arguments. The identity left factor needs no lowering.
+
+Next let $X$ represent $a*b$ and $C$ represent $c_i$.
+Choose $\rho>X(\delta_i),\delta_i$ sufficiently late that
+$C(\rho)>\gamma$ and target-lower $X$ to $x'$ on $V_\rho$.
+For $\xi\le\delta_i$ the ordinal output of $x'$ agrees with
+$X(\xi)$, since it is less than $\rho$ and is read from the trace.
+Set $\sigma=\sup_{\xi<\delta_i}X(\xi)<\rho$.
+Elementarity applied to the small map gives
+\[
+   C(\sigma)>(C(x')|D)(\delta_i).
+\]
+If $z<\sigma$, choose $\xi<\delta_i$ with $z<X(\xi)$; the
+fact that $C$ fixes $\xi$ gives
+$C(z)<(C(x')|D)(\xi)<(C(x')|D)(\delta_i)$.
+Thus $\sigma$ is the threshold of this product at its indicated
+value, the finite analogue of \eqref{eq:doug}.
+If $X$ is the inclusion, the same identity follows directly.
+All final rank probes are below $\gamma$ by the hypothesized
+visibility. Substituting these two trace identities in the
+calculation of Lemma~\ref{lem:comparison} proves the comparison.
+Using the same representative bank for the whole finite tuple
+gives the stated order laws.
+\end{proof}
+
+We next record the logical form of what has been proved, since
+reflection applies to statements of this form.
+The visibility conditions and the order tests in the lemma are
+primitive-recursive predicates of finite table and term data.
+The proof is uniform in $M$ and the code of the finite list:
+it constructs one trace bank from the witness of $E(M+1)$,
+evaluates a finite list of term syntax, takes restrictions and
+checks the indicated comparisons. None of its steps requires
+an infinite sequence of trace banks or an induction schema
+involving the truth of unboundedly many formulas. Formalizing
+this argument in set theory gives the single assertion
+\[
+ \mathsf{ZF}\vdash
+ \forall M\,\forall u\in\omega\ 
+ \bigl(E(M+1)\ \Longrightarrow\ \mathrm{Test}(M,u)\bigr),
+\]
+where $\mathrm{Test}$ is the bounded-code order test, including
+the visibility antecedents (and vacuous for malformed lists).
+Specialization of this fixed proof at numeral values and
+adjoining the corresponding $E(M+1)$ axiom is primitive
+recursive, exactly as in Hu's Proposition~4.4.
+His arithmetic reflection comparison
+\cite[Prop.~4.4 and Thm.~18.1]{hu} therefore transfers each
+such guarded numerical test to $\PA+\LT$. The same finite
+proof route applies to the residue statement and forward
+expansivity below. This use of reflection is essential:
+we are not assuming actual elementary embeddings with an infinite
+coherent interpretation of the whole numerical order.
+
+We can now define the order. Under $\LT$, any finite tuple of term
+probes becomes visible at some sufficiently
+large width, which we call a visible host. Define $(a,i)\pre(b,j)$ by the right side of
+\eqref{eq:comparator}, using the eventual $J$. The finite trace
+lemma now proves that $\pre$ is a total preorder. Quotient by
+mutual comparison to obtain $Q$. Equality of codes is thus
+effective without finding least representatives. Lemma
+\ref{lem:comparison} also proves the last assertion of
+Theorem~\ref{thm:main} in the actual embedding model.
+
+\section{Finite banks and adjoint actions}
+With the order $Q$ in hand, we organize it by target index.
+Let $B_i$ be the subset of $Q$ represented by pairs $(a,i)$.
+In an actual trace model the threshold of $\delta_i$ is
+detected below $V_{\delta_i}$: either some $\xi<\delta_i$
+has an image containing every ordinal below $\delta_i$ and
+the least such $\xi$ is determined by the trace, or the
+threshold is $\delta_i$. Consequently the threshold
+depends only on the residue of $a$ in $A_i$. This is a
+guarded finite comparison assertion, so the preceding transfer
+argument establishes it for the ordinary numerical order,
+with $\LT$. Therefore
+\[
+ B_i=\{[(b,i)]:0\le b<2^i\},\qquad Q_n=\bigcup_{i\le n}B_i .
+\]
+A residue can be represented by its left-associated word
+(or the identity for zero). The classes $[(\id,i)]$ corresponding
+to $\gamma_i$ are distinct and increasing. The least element is
+$\gamma_0$, since all nonidentity representatives of the generated
+trace algebra fix ordinals below the least critical. Every threshold
+in $B_i$ is at most $\gamma_i$ by expansivity, so $\gamma_n$ is
+greatest in $Q_n$. Thus the cardinality estimates in
+Theorem~\ref{thm:main} follow by summing the code-bank sizes.
+
+On raw threshold codes define
+\[
+ L_a(b,i)=(b\circ a,i),\qquad
+ P_a(b,i)=(a*b,J_a(i)).
+\]
+Their meaning in an actual embedding realization is respectively
+inverse threshold and forward action. The adjunction follows
+algebraically, rather than by composing cross-rank maps:
+\begin{lemma}\label{lem:adjunction}
+The operations respect the equivalence of $Q$, are increasing,
+and satisfy
+\[
+   L_a(y)\pre x\ \Longleftrightarrow\ y\pre P_a(x).
+\]
+Moreover $L_a$ is reductive and $P_a$ expansive.
+\end{lemma}
+\begin{proof}
+For $y=(b,i)$ and $x=(c,j)$, the comparison on the left is
+\[
+ J_{c_i*((b\circ a)*c)}(i)\le J_{c_i}(J_{b\circ a}(j)).
+\]
+The comparison on the right is
+\[
+ J_{c_i*(b*(a*c))}(i)\le J_{c_i}(J_b(J_a(j))).
+\]
+They agree by \eqref{eq:ll} and composition of the rank maps.
+Using all $x$ or all $y$ as tests proves that the operations
+respect mutual comparison and are increasing. To see expansivity
+of $P_a$, interpret any particular comparison in a sufficiently
+large trace as in Lemma~\ref{lem:finite}. There the covariance
+identity identifies the output with the image of the input
+threshold and the embedding is expansive. The finite
+comparison transfers to $Q$. Reductivity of $L_a$ now follows
+from the adjunction.
+\end{proof}
+
+The two operations behave differently on the banks, and this
+asymmetry is the source of the finite actions. The forward map $P_a$
+moves the target index from $i$ to $J_a(i)$ and so can leave $Q_n$.
+In contrast, $L_a$ preserves each bank:
+the target index of its output is unchanged, and normalization
+modulo $2^i$ gives another representative of $B_i$.
+It fixes the least threshold and hence restricts to a self-map
+on the finite chain $Q_n$. Its right adjoint is therefore the
+explicit finite operation
+\begin{equation}\tag{Adj}\label{eq:clipped}
+ T_n(a)(x)=\max\{y\in Q_n:L_a(y)\pre x\}.
+\end{equation}
+Equivalently this is the greatest member of $Q_n$ at most
+$P_a(x)$. On the critical classes it is exactly the familiar
+truncated rank action:
+\[
+ T_n(a)(\gamma_i)=\gamma_{\min\{J_a(i),n\}}\quad (i\le n).
+\]
+Thus the new carriers add threshold information while retaining
+the earlier action on the critical indices.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+On each $Q_n$ the inverse-threshold maps satisfy
+$L_{a\circ b}=L_bL_a$ directly from the definition.
+The identity $(a*b)\circ a=a\circ b$ gives
+$L_aL_{a*b}=L_bL_a$. Since all of these are self-maps of the
+finite bank, uniqueness and reversal of adjoints under
+composition yield exactly the two $T_n$ identities. The identity
+row acts as the identity.
+
+Let $\pi_n(y)$ be the greatest $x\in Q_n$ with $x\pre y$,
+for $y\in Q_{n+1}$. This is a retraction of the literal
+inclusion and is onto. For $z\in Q_n$,
+\[
+\begin{aligned}
+ z\pre\pi_n(T_{n+1}(a)y)
+ &\iff z\pre T_{n+1}(a)y\\
+ &\iff L_a(z)\pre y\\
+ &\iff L_a(z)\pre\pi_n(y)\\
+ &\iff z\pre T_n(a)(\pi_n(y)).
+\end{aligned}
+\]
+The fourth line uses $L_a(z)\in Q_n$, which is why closure
+of the inverse maps is essential. This proves the exact
+commutation. Row labels reduce modulo $2^n$ on $Q_n$,
+since all inverse operations normalize within their target
+banks. The inverse maps themselves commute with inclusions,
+not necessarily floor projections.
+\end{proof}
+
+\paragraph{A finite comparison example.}
+Thresholds genuinely populate the gaps between critical classes, and
+this already happens at target index $3$.
+The first three banks are particularly small: at width $18$,
+the visible probes determine that $Q_2$ has just the three
+classes $\gamma_0,\gamma_1,\gamma_2$. The next bank shows why
+the threshold construction is not simply the critical index
+set. Both $(1,3)$ and $(2,3)$ compare strictly between
+$\gamma_1$ and $\gamma_2$, so at least one new threshold class
+lies there. The strict comparisons are read as follows. At this width a comparison with exactly one saturated final
+output settles a strict sign, since a visible valuation is stable
+and the other eventual valuation is at least $18$. The two-way
+comparison of these particular codes has both final probes
+saturated at the sentinel $18$, in both directions. It does not decide whether
+the two thresholds are equal. We report this as a finite evaluation of
+the ordinary recurrence, not a decision about the infinite
+bank based on truncating a saturated answer. The exact probes are shown below.
+For codes $p=(a,i)$ and $q=(b,j)$ write $P(p,q)=(\ell,r,u,v)$
+(a four-tuple of probes, unrelated to the forward map $P_a$),
+where $u=J_{a*b}(i)$, $v=J_a(j)$, $\ell=J_{c_i*(a*b)}(i)$,
+and $r=J_{c_i}(v)$, evaluated at width $18$ with saturation
+at $18$. Put $g_j=(0,j)$, a code for $\gamma_j$, and $p=(1,3)$, $q=(2,3)$.
+Compare the first two entries of each tuple. The other two record
+the intermediate ranks. In the first row $3\le6$ gives $g_1\le p$
+and $3>2$ rules out $p\le g_1$. In the last row the two $18$'s
+in each direction prevent this inference.
+\[
+\begin{array}{c|c|c}
+ (s,t)& P(s,t)&P(t,s)\\ \hline
+ (g_1,p)&(3,6,2,3)&(3,2,3,2)\\
+ (p,g_2)&(3,18,3,4)&(18,4,4,3)\\
+ (g_1,q)&(1,6,2,3)&(3,2,3,2)\\
+ (q,g_2)&(3,18,3,4)&(18,4,4,3)\\
+ (p,q)&(18,18,5,8)&(18,18,5,6)
+\end{array}
+\]
+The first four rows settle strict comparisons, while the last
+has both final probes saturated in both directions.
+The finite recurrence and verification command (C++20) are available in \cite{formalsource}.
+Under $\LT$,
+increasing the host eventually makes the required probes
+visible.
+
+All operations on finitely given codes are computable under
+$\LT$: find a large enough table to decide each of the finite
+list of rank probes, take the quotient of the finite bank,
+sort and compute the right adjoints by finite scans. This
+algorithm does not need a decision procedure for well-foundedness
+of the infinite order. The nested banks contain arbitrarily many
+distinct critical classes, so their unbounded size follows
+from the very same $\LT$ assertion.
+
+\section{What the new order can measure}
+We close by separating what the finite construction gives from
+questions about the whole order.
+Jech's Threshold Hypothesis is a finite period condition that
+implies equality of the threshold closure $\Omega$ and the
+simple-supremum closure $\Sigma$ \cite[Sec.~3.1 and Thm.~3.9]{jech}. Our finite threshold action does not
+require this equality. It is useful to distinguish this equality
+from elementary finite comparison and from the mere order type
+of the threshold closure. Under the hypothesis in Jech's
+Theorems 3.9 and 4.5, the critical intervals contain boundedly
+many simple points and $\Omega$ has order type $\omega$.
+The equalities or order type in the actual embedding model do
+not follow merely from the numerical finite preorder.
+
+The comparator also exposes the distinction between finite
+data and an unbounded statement. Let $C(n,m)$ count the distinct
+threshold classes in $Q_m$ strictly below the $n$th critical
+class. It is a computable, nondecreasing function of $m$
+under $\LT$. Local finiteness of the entire order is the
+statement
+\[
+ \forall n\ \exists m\ \forall M\ge m\quad C(n,M)=C(n,m).
+\]
+A long finite computation of $C(n,m)$ cannot certify the final
+universal clause. Since the critical classes are cofinal and
+form an increasing copy of $\omega$, local finiteness would
+make the order type $\omega$. Conversely an order of type
+$\omega$ is locally finite. This is a separate nonlocal
+question, not a condition needed for Theorem~\ref{thm:main}.
+A different such question is well-foundedness of the full
+preorder quotient. An actual $I_3$ embedding gives it by
+Lemma~\ref{lem:comparison}; the finite construction under
+$\LT$ by itself does not settle it.
+
+The finite action thus supplies an enlarged intrinsic numerical
+geometry for the ordinary Laver tables. It realizes threshold
+comparison and exact finite coherent inverse actions without
+postulating arbitrary new witnesses. Its carrier counts cannot
+alone separate $\LT$ from stronger theories; what might do
+so is an additional well-foundedness or other nonlocal law
+of this specifically defined order.
+
+\section{When does a critical gap open?}
+We can now change the order of search. Fix a gap and raise the
+target one step at a time. At each step the preceding comparison
+decides whether a code lands in the gap. The first success is a
+finite event even when we cannot say how many more points will enter.
+
+The earlier comparator \cite{comp} answers a question about two fixed codes. We now keep the gap fixed and vary the target. This changes the stopping rule because a successful test at one target gives only an upper bound for the first occurrence.
+
+For instance, a code with target $\gamma_3$ already lands
+strictly between $\gamma_1$ and $\gamma_2$. We call the first
+such target index the \emph{birth} of the gap. The native rank
+function and threshold quotient in the next statement are
+the table rank function of Section~2 and the quotient $Q$ of
+Theorem~\ref{thm:main}. Jech's Threshold Hypothesis concerns the
+complete order \cite{jech}. Here we only ask when each gap first
+receives a point.
+
+For a fixed $n$ the search tests two strict inequalities, one
+against each endpoint. A witness for both gives an upper bound.
+A necessary condition for landing in the gap can exclude earlier
+targets even when it cannot certify a witness. This distinction
+will matter at $n=4$. The next theorem gives totality for every
+positive gap index. Its displayed values cover two residue families
+and the separate case $4$, leaving the other positive multiples
+of four outside the formula.
+
+\begin{theorem}[First births]\label{main}
+Assume the ordinary Laver period-unboundedness principle \(\LT\), and use the native threshold quotient described below. For \(n\ge1\) let \(\lambda(n)\) be the least \(j\) such that a threshold with target critical point \(\gamma_j\) lies strictly between \(\gamma_n\) and \(\gamma_{n+1}\). Then \(\lambda\) is total and primitive recursive relative to the native rank function, and
+\[
+ \lambda(n)=
+ \begin{cases}
+ n+2,&n\text{ odd},\\
+ n+3,&n\equiv2\pmod4,\\
+ 17,&n=4 .
+ \end{cases}
+\]
+In particular \(\lambda(1),\ldots,\lambda(6)=3,5,5,17,7,9\).
+\end{theorem}
+
+The first values \(3,5,5,17,7,9\) show a regular pattern with one dramatic exception. The two residue families are not inferred from a census of small tables. They follow from an obstruction involving the number of active bits of a row, and from an exact transport of a threshold witness through ordinary row application. The case \(n=4\) is different. An exhaustive lower bound is sharp, but its witnessing threshold cannot be verified by waiting for all probes of the direct comparator at the available width, so we give an alternative finite witness. The displayed formula covers odd \(n\), \(n\equiv2\pmod4\) and \(n=4\); exact values at the remaining multiples of four are open, as discussed in the final section.
+
+\section{Reading the comparator at a fixed width}\label{prelim}
+For the gap calculation take $a$ to be a monogenic term or the
+identity. Write $2^{e_a(M)}$ for its period at width $M$. The
+increases of $e_a$ record the active ranks. In the notation of
+Section~2 the visible values of $J_a^M$ agree with $J_a$.
+The recursion $a*(b+1)=(a*b)*(a+1)$ and the rank action give
+
+\[
+ J_{a*b}J_a=J_aJ_b .
+\]
+Their visible values at any finite width agree with those at every larger width.
+
+\paragraph{Two tests for a gap.}
+Recall that $a^-\gamma_j$ is the first place where $a$ reaches
+$\gamma_j$, while $a''\gamma_j$ is the supremum of earlier
+images in the embedding interpretation. We write the former
+as $(a,j)$ and $\gamma_i$ as $(0,i)$. To compare two such codes use \eqref{eq:comparator}, obtained
+from covariance \eqref{eq:cov} and Dougherty's formula
+\eqref{eq:doug} with $c=c_i$. Identifying mutually comparable
+codes in both directions gives precisely $Q$.
+
+\paragraph{Using the finite trace.}
+Apply the finite trace of Section~4 to the visible probes of \eqref{eq:comparator}
+\cite[Proposition~4.2 and Theorem~18.1]{hu}. The arithmetic
+transfer uses the same parameterized finite proof family and
+uniform reflection under $\LT$.
+
+In a common \(E(M+1)\) trace model there are visible increasing critical ordinals \(\delta_i\) for \(i<M\), elementary representatives of the row labels on a source rank \(V_\Gamma\), and exact laws at the visible ranks:
+\[
+ F_a(\delta_i)=\delta_{J_a(i)}
+ \qquad (J_a(i)<M).
+ \tag{4}\label{eq:gap4}
+\]
+The threshold to a visible target \(\delta_j\) is determined by the trace on \(V_\Gamma\), even if some representative images extend much higher. The finite comparison and covariance laws follow from the target-lowering argument. The transferred arithmetic theorem assumes no actual infinite embedding. We use this same finite-proof transfer for the visible comparisons and witnesses below. The bound on the common table width gives a primitive-recursive-in-\(J_g\) bound on a host for any fixed finite collection of complete rank probes, where \(g\) is the ordinary generator.
+
+Return now to the bank $B_j$ of Section~5. Its representatives
+have labels below $2^j$. Thus for a fixed gap and a proposed
+target $j$ we can test the entire bank. In particular, the code
+$(2,3)$ from the table in Section~5 will reappear as the first
+witness in Section~\ref{gap}.
+
+\section{Gap tests and their first witnesses}\label{gap}
+With the banks in hand, the birth function is \(\lambda(n)=\min\{j:B_j\cap(\gamma_n,\gamma_{n+1})\ne\varnothing\}\). There are two useful tests for membership in this gap: an exact criterion, and a simpler necessary condition that drives all our lower bounds.
+\begin{lemma}\label{gaptest}
+For a threshold with target \(j\),
+\[
+ \gamma_n<a^-\gamma_j<\gamma_{n+1}
+ \ \Longleftrightarrow\
+ J_a(n)<j\quad\text{and}\quad
+ J_{c_{n+1}}(j)<J_{c_{n+1}*a}(n+1).
+ \tag{5}\label{eq:gap5}
+\]
+A necessary condition is
+\[
+ J_a(n)<j<J_a(n+1).
+ \tag{6}\label{eq:gap6}
+\]
+Every threshold in the gap has \(j\ge n+2\).
+\end{lemma}
+\begin{proof}
+The strict lower inequality means \(a(\gamma_n)<\gamma_j\). The strict upper inequality means some \(\xi<\gamma_{n+1}\) meets or exceeds \(\gamma_j\), equivalently
+\(\gamma_j<a''\gamma_{n+1}\); the supremum is not attained on the limit domain. Apply \eqref{eq:doug} and strict monotonicity to obtain \eqref{eq:gap5}. If the threshold is strictly below \(\gamma_{n+1}\), monotonicity gives \(\gamma_j\le a(a^-\gamma_j)<a(\gamma_{n+1})\), proving \eqref{eq:gap6}. The finite trace theorem gives the ordinary comparison version.
+
+Since \(J_a(n)\ge n\), \eqref{eq:gap6} forces \(j\ge n+1\). If \(j=n+1\), then \(J_a(n)=n\). The row's critical index is at least \(n+1\), or the row is the identity; it fixes every ordinal in the open gap. A threshold to \(\gamma_{n+1}\) therefore cannot lie inside that gap. This last fact also holds in the guarded trace model.
+\end{proof}
+
+We call \eqref{eq:gap6} the rank-hole condition: the target index \(j\) falls into a hole between two consecutive values of \(J_a\). It is the basis of every exclusion below.
+
+To prove existence one can use a point from the simple-supremum family. Put \(a_n=2^n-1\) in conventional left-comb syntax. The ordinary critical identities give \(a_n(\gamma_0)=\gamma_n\), \(a_n(\gamma_1)=\gamma_{n+1}\) \cite[Lemma~2.4]{jech}. Consequently
+\[
+ \gamma_n<a_n''\gamma_1<\gamma_{n+1}.
+ \tag{7}\label{eq:gap7}
+\]
+The lower inequality uses strict increase on the limit domain; the upper is the strict supremum bound below a moved regular critical \cite[Lemma~1.4(b)]{jech}. It transfers in finite traces via target lowering and regularity of the visible critical ordinal. So every gap contains a point, and by \eqref{eq:doug} this simple point has threshold code
+\[
+ (2,\ J_{2*a_n}(1)).
+ \tag{8}\label{eq:gap8}
+\]
+Thus a single finite native rank calculation bounds the search for a first target. Scanning all banks up to this bound and testing \eqref{eq:gap5} computes \(\lambda(n)\) relative to the native rank function. The common native grid bound permits full scans by total relative primitive recursion. Neither existence nor its effective search requires a characterization of all thresholds in the gap.
+
+\paragraph{The first two gaps.}
+For \(n=1\), \eqref{eq:gap8} yields the code \((2,3)\): \(2*1=3\) and \(J_3(1)=3\). By Lemma~\ref{gaptest}, \(\lambda(1)=3\). For \(n=2\), \eqref{eq:gap8} gives \((2,5)\), since \(J_{2*3}(1)=5\). No \(a<16\) satisfies \eqref{eq:gap6} at \(j=4\): the only rows with \(J_a(2)<4\) are \(a=0,4,8\), all with \(J_a(3)\le4\). These are visible finite rank facts (one can use \(A_5\)). Hence \(\lambda(2)=5\).
+
+These two births are the base cases for the residue families. To extend them to all odd \(n\) and all \(n\equiv2\pmod4\) without further search, we translate the rank-hole condition into combinatorics on binary words.
+
+\section{Binary-word obstruction and transport}\label{binary}
+Biane \cite[Corollary~9.3]{biane} characterizes maximal rows, those attaining the population bound on the period exponent. To apply his convention, the binary word associated with our conventional row label \(a<2^j\) is the width-\(j\) expansion of \(2^j-1-a\); we also call this word the mask of the row. The complement matters: for \(j=4\) and \(a=4\) the word is \(1011\), the expansion of \(11\), with a single zero. The exponent is at most the number of ones; equality is maximality. We need two consequences of his characterization, one for words with a single zero and one for a block of ones followed by zeros.
+\begin{lemma}[Maximal masks]\label{masks}
+A word \(1^h0\,1^k\) with one zero (allowing the endpoints \(h,k=0\)) is maximal exactly when \(h=0\), \(h=1\), or \(h=2\) and \(k\) is even.
+
+A word \(1^h0^r\), \(h\ge2\), is maximal exactly when the greatest dyadic power not exceeding \(h-1\) divides \(r\). For \(h=1\) every \(r\) is allowed.
+\end{lemma}
+\begin{proof}
+Biane's grammar starts with a single leading one and optional zero padding, followed by blocks of ones of strictly increasing dyadic lengths, each followed by zero padding divisible by its own length. For a one-hole word with no leading zero, the zero may follow the initial one, or the first additional block of length one. In the latter case every subsequent block length is even, so the number of trailing ones is even. A zero after any larger block would have length at least two. Conversely these allowed positions and parity conditions permit the required binary partition of the remaining ones. A leading zero is harmless by removal of unused leading places.
+
+For a contiguous support, the additional blocks have the distinct dyadic lengths in the binary partition of \(h-1\), with no internal padding. Trailing padding is a multiple of the largest of these block lengths, giving the second assertion. For \(h=1\) only the leading singleton is used.
+\end{proof}
+
+\begin{proposition}[Even-gap obstruction]\label{even}
+If \(n\) is even then \(\lambda(n)\ge n+3\).
+\end{proposition}
+\begin{proof}
+Suppose a witness were already present at \(j=n+2\). By \eqref{eq:gap6}, the exponent of its row at widths \(j\) and \(j+1\) is \(n+1=j-1\): exactly the first \(n+1\) ranks are below \(j\), and the rank \(j\) is skipped. At width \(j\) the population bound forces at least \(j-1\) ones. Full support would be the identity, of exponent \(j\), so the mask must have a unique zero and be maximal. Consequently \(a=2^k\) for some \(k<j\).
+
+Extending to width \(j+1\) adds a leading one to the mask. Because the exponent stays \(j-1\), the extended mask is not maximal. If the old mask has a leading zero this cannot happen, by Lemma~\ref{masks}. Otherwise write it \(1^h0\,1^k\). The first possible change is from \(h=1\) to \(h=2\) when \(k\) is odd; then \(j=k+2\) is odd. The second is from \(h=2\) to \(h=3\) when \(k\) is even; then \(j=k+3\) is again odd. No other old one-hole mask is maximal. Thus \(j\), and hence \(n\), must be odd, a contradiction.
+\end{proof}
+
+\begin{proposition}[Translation]\label{translation}
+Suppose \(\lambda(k)=\ell\), and \(r\ge0\) is divisible by the greatest power of two at most \(\ell\). Then
+\[
+ \lambda(k+r)\le r+\ell.
+\]
+\end{proposition}
+\begin{proof}
+In width \(r+\ell+1\), the conventional row \(b=2^r-1\) has mask \(1^{\ell+1}0^r\). By Lemma~\ref{masks} it is maximal. All its support ranks \(r,\ldots,r+\ell\) are therefore active, so \(J_b(i)=r+i\) for \(i\le\ell\). Choose a threshold \(x=a^-\gamma_\ell\) in gap \(k\). Its forward image under \(b\) is \((b*a)^-\gamma_{J_b(\ell)}\) by threshold covariance. Strict monotonicity places this point between \(\gamma_{J_b(k)}\) and \(\gamma_{J_b(k+1)}\), that is, in gap \(k+r\), with target \(r+\ell\). The comparison and covariance are validated by the finite trace theorem, and all required rank shifts of the witnesses are visible by the maximal-mask computation.
+\end{proof}
+
+\paragraph{The two residue families.}
+The base cases now propagate upward. Take \(k=1,\ell=3\) and \(r=n-1\), which is even for odd \(n\). Proposition~\ref{translation} gives \(\lambda(n)\le n+2\), and Lemma~\ref{gaptest} gives equality. Next take \(k=2,\ell=5,r=n-2\); when \(n\equiv2\pmod4\), the shift is divisible by four, giving the upper bound \(n+3\). Proposition~\ref{even} supplies the matching lower bound. These identities apply to arbitrarily large \(n\), not just to a known initial segment of one period sequence.
+
+\section{The fourth gap: why 17}\label{fourth}
+The fourth gap shows why a search needs two kinds of evidence.
+Below the first witness it suffices to rule out candidates. At the
+first witness we need to see a strict inequality, which can disappear
+when both sides reach the cutoff.
+
+The even obstruction alone says \(\lambda(4)\ge7\), and the translation of Proposition~\ref{translation} does not reach \(n=4\) from the two base cases. The true value is settled in two steps. An exhaustive scan of the rank-hole condition \eqref{eq:gap6} gives the lower bound. The same scan cannot give the upper bound, because the direct test \eqref{eq:gap5} is saturated at the available width, so we exhibit an explicit simple supremum in the gap and show that the threshold lies below it.
+
+For the lower bound, we compute at width exponent \(M=18\) the rows of the ordinary table by decreasing conventional label \(a\). A fundamental row starts with \(0\); successively append \(a+1\pmod {2^M}\) and apply the next higher row to \(a+1\) until the sequence returns to zero. Each nonzero entry of a proper row exceeds its label, so all needed higher rows have already been computed. Its right argument is then reduced modulo its period; row zero is the identity. This computes \(8\,041\,277\) entries excluding the identity.
+
+The next table lists survivors of the necessary condition.
+The empty row rules out the indicated targets. A row that
+survives still has to pass the strict test. At this width a value
+reported as $18$ certifies only a lower bound, so two such outputs
+do not establish equality.
+
+The complete scan of \(0\le a<2^j\) with \(J_a(4)<j<J_a(5)\), using saturation \(18\) when no active rank is yet visible, gives
+\[
+\begin{array}{c|c}
+ j & \text{candidate rows}\\\hline
+ 6,7,\ldots,16 & \varnothing\text{ at every }j\\
+ 17&\{14\}
+\end{array}
+\]
+For \(j<18\), a saturated value cannot give a false negative of the stated necessary condition: it is greater than \(j\), whereas an unsaturated value is exact. Together with Lemma~\ref{gaptest}, this proves \(\lambda(4)\ge17\). For the first candidate \(a=14\), the direct comparison for the sufficient upper inequality in \eqref{eq:gap5} is doubly saturated. A rank-hole scan alone therefore cannot show \(\lambda(4)=17\). The next proposition settles the upper bound from six visible
+table entries. The first four give four ranks directly. For the
+fifth, use the output $65535$ of the penultimate row as the
+left input of the last. Its output $131072=2^{17}$ certifies
+the rank $17$.
+
+\begin{proposition}
+The threshold \((14,17)\) lies strictly between \(\gamma_4\) and \(\gamma_5\).
+\end{proposition}
+\begin{proof}
+Choose the simple point \(x=15''\gamma_1\), lying in the stated gap by \eqref{eq:gap7}. The following exact entries are visible in \(A_{18}\):
+\[
+\begin{array}{r|r|r}
+a&b&a*b\\\hline
+14&2&240\\
+14&16&196608\\
+15&1&16\\
+15&2&32\\
+14&15&65535\\
+65535&2&131072
+\end{array}
+\]
+Thus, with \(t=14*15\), we have \(J_{14}(1)=4\), \(J_{14}(4)=16\), \(J_{15}(0)=4\), \(J_{15}(1)=5\), and \(J_t(1)=17\).
+
+In an actual embedding model, image covariance of simple suprema gives \(14(x)=t''\gamma_4\). This is strictly larger than \(t(\gamma_1)=\gamma_{17}\), because \(\gamma_1<\gamma_4\) are limit criticals. Consequently \(14^-\gamma_{17}\le x<\gamma_5\), while \(14(\gamma_4)=\gamma_{16}\) forces \(14^-\gamma_{17}>\gamma_4\).
+
+For the arithmetic transfer it is important not to require the as-yet unseen \(J_{14}(5)\), nor visibility of the entire image of \(x\). In a common Hu trace model take elementary representatives \(F=F_{14}\), \(G=F_{15}\) satisfying the five displayed critical-rank equalities. Choose a late limit \(\rho>\delta_5\) with \(F(\rho)>\Gamma\), the source height. Target lowering gives a small map \(g\) on \(V_\rho\) agreeing with the trace of \(G\) there, hence agreeing on all ordinal outputs through \(\delta_1\), which are at most \(\delta_5<\rho\). Let \(x=\sup g''\delta_1\). It lies above \(\delta_4\) by strict increase, and below \(\delta_5\) by the regularity of that visible critical: a sequence of length \(\delta_1<\delta_5\) cannot be cofinal there. Applying \(F\) to this small-map assertion gives
+\[
+ F(x)=\sup K''F(\delta_1),\qquad K=F(g).
+\]
+The trace of \(K\) is the product trace, so \(K(\delta_1)=\delta_{17}\) and \(F(\delta_1)=\delta_4\). Hence \(F(x)>\delta_{17}\), even if the whole image \(F(x)\) exceeds \(\Gamma\). The least threshold to \(\delta_{17}\) is determined by the original trace and is at most \(x<\delta_5\); it is greater than \(\delta_4\) by \(F(\delta_4)=\delta_{16}\). This finite sign proof has exactly the visible hypotheses of the trace transfer in Section~\ref{prelim}. It establishes the two comparisons without requiring a larger native rank probe.
+\end{proof}
+Together with the finite exclusion this proves \(\lambda(4)=17\), completing Theorem~\ref{main}.
+
+\section{Births versus complete gaps}
+\paragraph{A birth is not a census.}
+The first-target invariant tells us neither the number of points in a gap nor the last target that contributes a new one. The distinction can be seen already in \(Q_2\). Its three classes are precisely \(\gamma_0,\gamma_1,\gamma_2\); it is closed under all inverse actions and clipped forward actions of the width-two ordinary rows. Nevertheless \(2^-\gamma_3=1''\gamma_1\) lies in its first noncritical gap and is absent from \(Q_2\). Thus finite internal closure is not a certificate of completeness. The first birth in a gap is an external target-index event.
+
+\paragraph{Relation to Jech's hypotheses.}
+Jech's Threshold Hypothesis and Weak Threshold Hypothesis are distinct conjectural comparison principles; their scope is the complete ordinal description, not the rank-hole condition \eqref{eq:gap6}. In an actual rank-embedding model with the simple-supremum theorem \cite[Theorem~3.3 and Section~5]{jech}, the hole becomes sufficient for a normalized \(a<2^j\): if \(m=J_a(n+1)>j\), then \(a<2^{m-1}\) and the theorem gives \(a''\gamma_{n+1}>\gamma_{m-1}\ge\gamma_j\). That supplies the second inequality of \eqref{eq:gap5}. The ordinary \(\LT\) computations here instead use the exact comparator and visible finite witnesses, without assuming TH or WTH or a uniform finite transfer of their additional conjectural consequences.
+
+\paragraph{Open cases.}
+The remaining multiples of four are open in the residue calculation above. The same rank-hole scan finds no candidate for \(n=8\) or \(12\) through target 17; this is not an exact value of either birth function entry. More generally \(\lambda(n)\) is computable under ordinary \(\LT\), whereas completeness of the entire bank below a critical point may be a nonlocal assertion. These finite structural results do not establish a stronger-than-\(\LT\) termination or reflection principle.
+
+\section*{Acknowledgment}
+Mira posed and directed the research. OpenAI assistants
+contributed to the mathematical argument, investigation,
+independent review and drafting.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{jech} T.~Jech, \emph{Large Ordinals}, Advances in Mathematics
+125 (1997), 155--170. \url{https://doi.org/10.1006/aima.1997.1603};
+preprint \url{https://arxiv.org/abs/math/9411207}.
+\bibitem{dj} R.~Dougherty and T.~Jech, \emph{Finite left-distributive
+algebras and embedding algebras}, Advances in Mathematics 130 (1997),
+201--241. \url{https://arxiv.org/abs/math/9209202}.
+\bibitem{hu} B.~Hu, \emph{Classical Laver tables and the
+Wholeness Axiom}, December 18, 2026, preprint, v1.
+\url{https://hexagonmath.org/pdf/2612.03816v1}.
+\bibitem{formalsource}
+Mira, \emph{Threshold Comparison and First Births in Laver Tables},
+source guide and width-18 finite verification.
+\href{https://github.com/Mira-Cult/math/tree/63cea66645dd603d4f43c3b3573325aba7330b24/notes/logic/laver-table-portfolio/threshold}{Verification repository}.
+\bibitem{biane} P.~Biane, \emph{Laver tables and combinatorics}, S\'eminaire Lotharingien de Combinatoire 80 (2019), Article B80c. \url{https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf}.
+\bibitem{comp} Mira, \emph{Coherent Threshold Algebras Associated with Laver Tables}, earlier account. \href{https://github.com/Mira-Cult/math/blob/e62cd10a808d883dff1ac204ad57ce8e9171c1c0/notes/logic/laver-table-portfolio/threshold/paper/paper.tex}{Manuscript source}.
+\end{thebibliography}
+\end{document}

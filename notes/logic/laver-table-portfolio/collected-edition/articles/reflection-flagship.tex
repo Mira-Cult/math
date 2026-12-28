@@ -1,0 +1,597 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry}
+\geometry{hmargin=1in,vmargin=0.95in}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Mira},pdftitle={A Reflection Hierarchy of Laver-Inspired Large Cardinal Axioms}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Ord}{\operatorname{Ord}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\RFN}{\operatorname{RFN}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\UE}{\mathsf{UE}}
+\newcommand{\hart}{\operatorname{Hartogs}}
+\title{\bfseries A Reflection Hierarchy of Laver-Inspired Large Cardinal Axioms}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much stronger does a rank-embedding axiom become when
+the embedding must preserve a longer history of relative sharps?
+At an ultraexacting cardinal, each canonical successor proves uniform
+$\Sigma_1$ arithmetic reflection for its predecessor. Fix the input and its required witnesses. Retaining the final sharp
+then gives reflection for the theory that keeps the preceding
+history and a finite truth reserve. Our construction uses a relative sharp of a named predicate to read the ordinal horizon of its constructible universe, then takes new sharps along the resulting order of earlier names, retaining the complete history. Requiring admission for all predicates, taking the sharp of the entire next rank carrier, and iterating larger rank reservoirs give further reflection comparisons. We locate these among theories involving ultraexacting, measurable, supercompact and extendible cardinals. We obtain the comparisons by constructing transitive set
+models, in some cases by set forcing. The resulting diagram
+leaves open the comparison of some pairs of theories. Genuine sharps are semantic inputs to the construction. The result gives a target for extensions of Laver's algebra, rather than a finite-table growth characterization of these axioms.
+\end{abstract}
+\section{What must an embedding preserve?}
+Which additional relations must rank embeddings preserve in order to strengthen a large-cardinal axiom, and how much extra strength does preservation of those relations buy? Let $j$ and $k$ be elementary embeddings of $V_\lambda$ into itself, with their critical sequences cofinal in $\lambda$. Apply $j$ to the bounded pieces of the graph of $k$ and take their union:
+\[
+                  j\cdot k=\bigcup_{\alpha<\lambda}j(k\!\upharpoonright V_\alpha).
+\]
+This is Laver's application operation. It satisfies the left-distributive law
+\[
+       j\cdot(k\cdot l)=(j\cdot k)\cdot(j\cdot l)
+\]
+and leads to the familiar finite Laver tables \cite{Laver}. The question concerns the additional data acted on by this algebra, rather than its multiplication law.
+
+There is reason to distinguish these questions. The restriction algebra of weakly proper $I0$ embeddings gives the same application algebra on the lower rank \cite[Remark~3.5]{LD}. The action on a graph need not reveal the much larger universe on which an embedding is elementary. Our starting point is the graph action, with a further marked predicate on $A=V_{\lambda+1}$ whose entire finite-query theory is to be preserved. The mark records more than a row of multiplication: it can name a relative constructible universe $L(A,P)$ for $P\subseteq A$. When its genuine sharp is available, finite terms in the sharp name every ordinal presented by a wellorder of a subset of $A$ in that universe. Their order types have a supremum, the old universe's prewellorder horizon. We use the ordered collection of such names to specify how much new information to add.
+
+Here is how to read the comparison. If a stronger theory supplies
+a suitable model of the preceding theory with the correct natural
+numbers, then a proof of an existential arithmetic statement with
+a bounded test in that preceding theory yields a true statement.
+The challenge is to locate such a model while retaining the
+particular history the preceding theory requires. This is the
+purpose of the extra sharp in the comparison below.
+
+A mask is a predicate $P\subseteq A$. By admission of a
+construction we mean existence of the objects it requires,
+including the specified genuine sharps. In passing to a smaller
+model we must also verify that the history it reads is the
+intended one. We call this verification authentication.
+The lower rank is $V_\lambda$, on which $j$ acts before we
+extend its action to $A$.
+
+For example, start with the empty mark. Attach its genuine sharp $S$, which describes the constructible universe with the rank named. The new universe containing $S$ has a larger supply of prewellorders. Instead of prescribing a number of times to repeat this operation, use the old universe's full prewellorder horizon as an index. At each index retain all earlier stages, ask for the genuine sharp of that joined history, and retain the answer. There is no arbitrary choice of one code representing each stage: all codes for that stage share the same data. The operation is partial because its required genuine sharps need not exist.
+
+Call the full operation $E$. A trimmed operation $T$ retains the earlier history and its finite truth reserve without demanding the final genuine sharp. Their outputs are masks on the same rank, so the same elementary graph action can be asked to respect them. We do not assert that $E$ or $T$ is itself left-distributive. The algebra supplies the actors and the calculus for their action on marked set structures; the new operation enlarges the information the actor has to respect.
+
+Increasing a constructible horizon is an ordinal inequality, not by itself a statement of consistency strength. We obtain the latter by constructing a transitive set model of a preceding theory. To express the result, for a fixed recursive theory $U$ write $\RFN_{\Sigma_1}(U)$ for uniform arithmetical reflection: for every proof code of a $\Sigma_1$ arithmetic sentence, its arithmetical truth follows. For theories extending $\ZFC$, draw an arrow $W\to U$ if $W$ proves $\RFN_{\Sigma_1}(U)$. If $U$ is consistent, it cannot prove the stronger theory $W$: otherwise the arrow would let $U$ prove its own consistency. This is the sense in which the comparisons are strict. It need not assert that a witness for the lower set-theoretic axiom exists at the original height.
+
+Aguilera, Bagaria, Goldberg and L\"ucke prove that existence of an ultraexacting cardinal is equiconsistent with $I0$ \cite[Theorem~4.5]{ABGL}. In particular their characterization of ultraexactingness provides an elementary self-embedding on $A$ preserving each ordinal-definable mask separately \cite[Theorem~3.1]{ABGL}. This makes an important difference to the new operations: an admitted canonical mask is uniquely defined from the height, and hence is such a mask. It needs no separate assertion that some actor survives the new mark.
+
+A single promotion can already involve a long sequence of
+sharps. These are the internal stages. Applying promotion again
+to its output is one more step of the outer orbit. For example,
+the first full promotion of the empty predicate gives $E(\varnothing)$.
+Its second outer step gives $E(E(\varnothing))$, with its own
+new internal order. Each step is subject to admission. The
+canonical construction starts with the empty predicate and
+uses the specified operations without an additional parameter.
+
+Here is the broad result, with the symbols defined in Sections~5--8.
+We use one height for each admitted whole history. Figure~\ref{fig:hierarchy}
+collects the implications and distinguishes the comparison at
+the foot of the diagram.
+\begin{theorem}[Reflection comparisons]\label{thm:main}
+Under ultraexactingness, successive canonical admissions along each of the full and trimmed hierarchies yield uniform $\Sigma_1$ arithmetic reflection for the preceding admission theory. The full admission reflects the trimmed admission at the same authenticated canonical input. The comparison extends to the specified represented complete histories at length $\omega$ and at the witnessing height itself, by taking one further promotion.
+
+Requiring admission for all masks yields a higher source; a genuine sharp of the next full rank carrier reflects this all-mask theory. Further actual full-carrier sharp requirements and generated Hartogs rank reservoirs yield the edges in Figure~\ref{fig:hierarchy}. The new canonical and rank-reservoir theories fit below existence of an ultraexacting cardinal below a measurable cardinal, and have the further comparisons with supercompact and extendible hypotheses shown there.
+\end{theorem}
+The proofs are relative set-theoretic arguments. The accompanying collected edition \cite{workspace} brings together the related constructions. We will make the full-carrier sharp certificate, the transport of the relevant finite truth, and the source of the smaller model explicit. We first construct $E,T$ and their authenticated histories, then prove the adjacent comparisons, and finally give the full-carrier model and the known-cardinal benchmarks.
+
+The reflection arguments use transitive set models. We sketch
+the saturation and genuine-sharp transport arguments. The comparisons
+leave open how a finite numerical procedure could realize the hierarchy.
+
+Two comparisons will use the same history. First keep its input
+fixed and compare the demands at the last stage. Then vary which
+inputs must be admitted at all. An argument about one admitted
+predicate cannot by itself justify the second step.
+
+\section{The point domain, sharps, and the stage bank}
+This section collects three ingredients: the point domain and its embeddings, the genuine sharp with its pullback behavior, and the bank $G(F)$ that will later supply truth predicates.
+
+\paragraph{Point domain and actors.}
+Fix a nontrivial elementary embedding $j:V_\lambda\to V_\lambda$ with critical point $\kappa$ and $\lambda=\sup_{n<\omega}j^n(\kappa)$. We call this height normalized. A normalized point actor is its canonical extension
+\[
+j^+(x)=\bigcup_{\alpha<\lambda}j(x\cap V_\alpha),\qquad x\in A.
+\]
+We require elementarity on the indicated point structure, not merely atomic invariance. Any graph considered below is its low graph coded by a point of $A$. The domain has fixed numerical tags for finite tuples, countable arrays of low points, and finite syntax, realized using rank-preserving codes. These codes commute with normalized actors, and their finite tags are fixed. In particular $A$ contains an encoding of every ambient descending countable array of its points; this is what makes well-foundedness of relations on $A$ absolute in the arguments below.
+
+Write $M_P=L(A,P)$, constructed from the transitive named base $A\cup\{A,P\}$. Further named masks will be retained as separate slices or extra points; coincident named points are identified by equality. The point domain contains every subset of $V_\lambda$ but is not itself assumed to satisfy Choice. All relative constructible classes used here have the ambient ordinals.
+
+\begin{definition}[Genuine sharp]
+For a transitive low named set $X$ containing $A$, the genuine sharp $X^\#$ means the complete theory of its generating ordinal indiscernibles in $L(X)$, with constants for named base points and finite increasing indiscernible slots. Record this truth theory as a mask on $A$. Whenever we require a sharp to exist, we require the actual genuine sharp, rather than a finitely consistent candidate.
+\end{definition}
+
+\paragraph{The sharp certificate.}
+This definition has a fixed set certificate formulation (Appendix~\ref{app:sharp}), which we summarize. A name is a unique-definition formula with finitely many point parameters and ordinal slots. Equality, membership and all truth bits on names are tested by merging their slot rosters and asking the corresponding single sharp query. The certificate asserts coherent Skolem closure, equality congruence, extensionality, rank well-foundedness over bounded ordinal rosters, continuity and set-likeness, accurate base-point inclusion and the generating indiscernible class condition. Collapsing the well-founded extensional term structure identifies the relative constructible class and verifies uniqueness. In particular, a true sharp can answer arbitrary finite relativized queries over the named base.
+
+We use two consequences of the certificate. The first says that every object of $L(X)$ is named by a term; it is what later turns the horizon into a term quotient. The second says that sharps pull back along elementary maps, including maps that exist only in a forcing extension; this is needed in Section~\ref{sec:admission}, where the map to a smaller height is obtained by forcing.
+
+\begin{lemma}[Term completeness and pullback]\label{lem:sharp}
+Every old object of $L(X)$ has a finite term name using actual increasing indiscernible slots. Renormalizing the finite slots preserves its first-order truth at all named point parameters. Suppose $e$ is an elementary map of point structures with authenticated named lower base. The pullback of a genuine sharp of the upper base is the genuine lower sharp, if the map preserves the named query relation. This remains true for a map obtained by set forcing over a fixed ground lower point domain; the resulting genuine sharp of its authenticated ground base belongs to the ground universe.
+\end{lemma}
+\begin{proof}
+The term completeness is the generating property. Renormalization uses indiscernibility with the base parameters fixed; it applies to each query, including the membership of any particular named point. For pullback, use the same actual ordinals for finite index rosters on both sides. Translate finite lower names by $e$ on parameters. Unique definition, equality, membership, Skolem witnesses, base coverage and continuity transfer by the exact finite truth tests. The induced embedding of the lower term quotient into the upper on every bounded roster proves actual well-foundedness. The lower certificate therefore collapses to the genuine relative constructible class. In a forcing extension of a fixed transitive ground base, the relative constructible class of that base has not changed. In two independent extensions genuine sharp bits of the same base agree in the common extension: the same generating indiscernible interpretation can be taken at common high ordinals. A name whose values agree in the product has each bit decided already in the ground. Thus the unique genuine lower sharp descends. This argument requires an authenticated ground seed, not merely an arbitrary pullback predicate.
+\end{proof}
+
+\paragraph{The stage bank and the truth reserve.}
+The reflection argument of Section~\ref{sec:admission} moves an actor to a smaller height by inverse limits, and for this the point structure must carry all finite iterates of its own truth predicate. Precisely, the \emph{finite truth reserve} of a point structure is its iterated truth hierarchy $Q_0,Q_1,\ldots$, where $Q_0$ is the named predicate and $Q_{n+1}$ codes satisfaction with $Q_n$ and the preceding named data; the \emph{joint reserve} tags the entire sequence by natural indices. Adjoining a sharp raises constructibility strength, but the reserve has to be readable directly on $A$. We therefore attach to each predicate a bank that codes an initial part of the constructible hierarchy over it, long enough to contain the reserve.
+
+Fix an arbitrary predicate $F\subseteq A$. A \emph{marker} consists of a finite formula with finitely many $A$ parameters defining a total preorder on a subset of $A$ in $(A,\in,F)$, together with a marked domain point. It is \emph{admitted} if the strict predecessor quotient of that point is a wellorder. Denote its rank by $r(w)$ and put
+\[
+ h(F)=\sup\{r(w)+1:w\text{ admitted}\}.
+\]
+The marker set, rank signs and finite definable-name system up to $h(F)$ form a single bank $G(F)\subseteq A$. More explicitly, let $C^F_0=A\cup\{A,F\}$ and build the relative constructible stages by definability, with unions at limits. A name is a finite definition tree, whose evaluation at each node is relative to an earlier stage named by a marker. The bank includes the equality and membership relations between names, pooled over all markers, and the satisfaction bits of the individual earlier stages. Well-foundedness of marked segments is absolute to $L(A,F)$: any ambient descending chain is a countable array of points coded in $A$ and hence is already in that class.
+
+The next lemma records what the bank provides: it reaches exactly the stage $C^F_{h(F)}$, stays below the horizon $\Theta_F$, contains the joint reserve, and pulls back correctly.
+
+\begin{lemma}[Generated bank]\label{lem:G}
+The marker ranks form an initial ordinal segment, $h(F)$ is a limit closed under $\beta\mapsto\omega\beta+\omega$, and the pooled name structure collapses exactly to $C^F_{h(F)}$. The rank relation and $G(F)$ are definable in $L(A,F)$ and $h(F)<\Theta_F$. Moreover $G(F)$ yields the joint reserve of every finite set-truth iterate of $(A,\in,F)$. Under elementary pullback of its predicates to a fixed authenticated ground lower base, the bank is exactly the actual corresponding lower bank.
+\end{lemma}
+\begin{proof}
+Marking an earlier equivalence class produces every smaller rank. Adding a top point, disjoint tagged ordinal sums, and the lexicographic product with a copy of $\omega$ are definable on the point domain. They give successor closure and the stated closure of the horizon. The marker field is a set of points and the actual rank-collapse maps belong to $L(A,F)$, since the strict initial quotients are truly well-founded there. A surjection from the marker field onto $h(F)$ extends to $A$; hence $h(F)<\Theta_F$.
+
+Evaluation of finite trees gives the pooled collapse by induction on stages. Conversely every element in a successor definability stage is specified by finitely many earlier objects and one formula, and all these earlier objects have finite trees by induction; at a limit each element occurs at an earlier stage. Equality and membership agree with actual evaluation. One may verify this inside the seeded stage union itself as follows. For a marker of rank $\beta$, build its rank map by taking the complete first equivalence class at each successor and the union of all preceding correct initial maps at limits; each map is unique. The history, the satisfaction relation of any given earlier set-stage, and the defining witnesses for its successor are present by a stage less than $\omega\beta+\omega$. The closure just proved keeps these witnesses inside the union. This gives the reverse definition of the bank and of the actual stage history there; no assumption that the union is an admissible set is needed. In particular ordinary set satisfaction on $(A,\in,F)$, then satisfaction with that predicate named, and so forth, have their finite witness sequences in the union; the joint predicate is obtained by verifying each finite sequence.
+
+For the pullback assertion, collapse the lower pooled name quotient (it embeds by the elementary map into a genuinely well-founded upper quotient). The transferred positive rank-map, history, and definability witnesses, together with the assertion that each pooled point lies at an earlier named stage, identify the collapsed set with the exact lower seeded stage union by transfinite induction. A falsely admitted lower marker would admit a descending array in the fixed ground $A$; its image would violate upper admission. A true marked segment has its complete rank collapse and all smaller marked classes. Transferred history and definability completeness force precisely these stages, with no missing initial segment. The reverse definition inside their union then identifies the lower relation signs and satisfaction predicates with the genuine lower $G$. The description is uniform in the seed; all these sets are ground when the seed is ground.
+\end{proof}
+
+\section{How the old universe sets the length of both promotions}
+
+The stage bank of Section~2 lets us ask how far the recursion
+runs. Both operations read a single order from the original
+$L(A,P)$. The input to each successive sharp changes while that
+order stays fixed. Separating the fixed index order
+from the changing input explains both the word endogenous and
+the possibility that the operation is only partially defined.
+
+We first construct the full output $E(P)$. The trimmed
+output $T(P)$ uses the same earlier stages. Section~\ref{sec:admission}
+gives its formula after we have proved the pullback property
+of those stages. The subscripted symbol $T_P$ below refers to
+the names used to order the stages.
+
+We use the full prewellorder horizon of the old universe:
+\[\Theta_P=\sup\{\alpha+1:\exists f\in M_P\ (f:A\twoheadrightarrow\alpha)\}.\]
+Here the empty ordinal is allowed as an order type (represented by the empty preorder). We turn this horizon into an index set living on $A$, and then run a sharp recursion along it.
+
+\paragraph{The term quotient.}
+For a given input $P$, require first $S=(A,P)^\#$. In $(A,\in,P,S)$ define $T_P$ to be the field of valid finite term names that uniquely name a total preorder of a subset of $A$ in $M_P$ whose quotient is wellordered. Rank existence in $M_P$ and comparison of the resulting ordinals are single finite queries to $S$; the term parameters and the normalized finite slot list are points of $A$. Let $\precsim$ be the comparison of the quotient ranks, and let $[w]$ denote a class of terms of equal rank.
+
+\begin{lemma}\label{lem:Theta}
+The wellorder $T_P/{\sim}$ has exact order type $\Theta_P$, and $\Theta_P<\operatorname{Hartogs}(A)$. In particular the full old horizon is not already the quotient of an $M_P$-admitted preorder on a subset of $A$.
+\end{lemma}
+\begin{proof}
+Every admitted wellordered quotient has a unique ordinal rank map in $M_P$. Conversely a surjection belonging to $M_P$ represents its ordinal by the preorder of its fibers. By Lemma~\ref{lem:sharp}, every such preorder has a term, and renormalizing its slots does not change any of its membership bits. The old universe's well-foundedness test also agrees with actual well-foundedness because descending arrays are coded in $A$. Thus the represented ordinals are exactly the ordinals below $\Theta_P$. The term field is a subset of $A$, and ambient Choice bounds the cardinality of the quotient by $\card A$, giving the strict Hartogs bound. A quotient of the full horizon already admitted in $M_P$ would supply its own rank map and hence an old surjection onto $\Theta_P$, contradicting the definition.
+\end{proof}
+
+\paragraph{The recursion.}
+Stage $\beta$ of the promotion consists of four steps. First, pool all earlier outputs into one history $J_\beta$, indexed by every term naming an ordinal below $\beta$. Second, take the sharp $R_\beta$ of the base enlarged by that history. Third, package the input, the first sharp, the history and the new sharp into a core $F_\beta$. Fourth, append the bank $G(F_\beta)$, which makes the truth reserve of the core available to later arguments. The recursion stops at $\beta=\Theta_P$, the first stage that no term names.
+
+\begin{definition}[Endogenous promotion]\label{def:E}
+For $\beta\leq\Theta_P$ define the following objects by actual set recursion:
+\begin{align*}
+ J_\beta&=\{\langle w,x\rangle:w\in T_P,\ [w]\text{ has rank }\gamma<\beta,\ x\in B_\gamma\},\\
+ R_\beta&=(A\cup\{A,P,S,J_\beta\})^\#,\\
+ F_\beta&=\operatorname{tag}(P,S,J_\beta,R_\beta),\\
+ B_\beta&=\operatorname{tag}(F_\beta,G(F_\beta)).
+\end{align*}
+Set $E(P)=B_{\Theta_P}$ if all the required genuine sharps exist; otherwise leave it undefined.
+\end{definition}
+Here $\operatorname{tag}$ forms a mask from distinctly tagged slices. All representatives of an earlier ordinal occur in $J_\beta$, so none has to be chosen. At the final stage every valid term belongs to the preceding-index field, although no term represents the final stage itself. A base in a sharp query is transitive, even if some of the finitely many named extra points coincide, and all the necessary equality and membership assertions for these points are expressible on the point structure. The first stages for $P=\varnothing$ recode successive iterated sharps; the first-step comparison in Section~\ref{sec:admission} explains how this is used.
+
+By Lemmas~\ref{lem:G} and \ref{lem:Theta}, each history and each stage's witnesses have ranks bounded by a common ordinal below $\lambda+\operatorname{Hartogs}(A)+\omega$. The formula defining the operation is a single first-order set formula with uniqueness. It can also be evaluated on the full mask carrier by an infinitary truth selector, but this is not a finite algorithm: existential truth over the carrier projects over the entire carrier, and universal negative truth examines the whole carrier.
+
+The first property of $E$ is that it strictly enlarges the horizon, at the end and at every intermediate stage.
+
+The next comparison locates the height $h(F_\beta)$ of the
+generated bank between two horizons. Its lower neighbour
+already sees the earlier history, and the upper one can use
+the new mask.
+
+\begin{theorem}[Horizon growth]\label{thm:growth}
+Whenever $E(P)$ is defined, $\Theta_{E(P)}>\Theta_P$. More strongly, the height $h(F_\beta)$ of the generated bank $G(F_\beta)$ at each stage satisfies
+\[
+ \Theta^{L(A,P,S,J_\beta)}<h(F_\beta)<\Theta_{B_\beta}.
+\]
+At a positive limit stage this lower bound exceeds the supremum of the preceding stage horizons.
+\end{theorem}
+\begin{proof}
+The genuine $R_\beta$ names every admitted preorder of the old relative class by Lemma~\ref{lem:Theta} applied to its named base. The finite term-order comparison is definable on points using the $R_\beta$ slice. Appending a new marked top yields a definable marked preorder of rank the old horizon, so $h(F_\beta)$ exceeds it. The upper inequality is Lemma~\ref{lem:G}; indeed $L(A,B_\beta)=L(A,F_\beta)$ because the generated bank is definable there. The genuine sharp also recovers the named masks, so this is the class obtained by adjoining $R_\beta$.
+
+At each nonterminal stage the old-parameter, history and next-sharp slices of the following stage recover a canonical universal term-rank map onto the earlier full horizon. At a limit, the joined mask reconstructs each pair of these consecutive stages using any representative of its index; the result is independent of representative. The joined class obtains all these maps uniformly by Separation and Replacement, and its own rank map on the tag field permits their composition with point-pair coding. This gives a surjection from a subset of $A$ onto the supremum of earlier horizons. Its own horizon therefore exceeds that supremum. The same argument at the final stage uses all valid term labels. This proves the displayed inequalities and strict growth.
+\end{proof}
+
+Since the input is retained, the growth is also a strict inclusion of the relative constructible classes. It supplies no automatic elementary selfmap of the new structure, and every genuine sharp used at a stage is an additional requirement.
+
+\section{Promotion commutes with elementary pullback}
+To reflect $E(P)$ to a smaller point domain $\bar A$ we must know that pulling its output back along an elementary map $e:\bar A\to A$ gives the canonical promotion computed over $\bar A$. The difficulty is that the index set moves. The recursion over $\bar A$ runs along $\Theta_{\bar P}$, the recursion over $A$ runs along $\Theta_P$, and the map $e_*$ induced on term classes need not be surjective or cofinal. The theorem shows that upper stages skipped by $e_*$ leave no gaps: the history is a single aggregate predicate, and its pullback contains exactly the lower earlier stages. The proof is an induction on lower ranks, with Lemma~\ref{lem:sharp} supplying each sharp and Lemma~\ref{lem:G} each bank.
+
+\begin{theorem}[Pullback]\label{thm:pull}
+Suppose $P$ and $E(P)$ are defined at $A$, and $e$ is elementary from a fixed lower ground point domain $\bar A$ into $A$ with literal pulled-back input and output predicates. If the pulled input $\bar P$ is authenticated as the actual intended ground seed, then the pulled output is the genuine canonical $E(\bar P)$. The same conclusion for the final core $F$ holds if only that core, and not its final $G$ bank, occurs in the elementary language.
+\end{theorem}
+\begin{proof}
+The pulled initial $S$ is the actual lower sharp of the authenticated base by Lemma~\ref{lem:sharp}. Both the term field and comparison are then first-order in the input and its sharp. Consequently $e$ induces a strict map on the two actual quotient ordinals,
+\[
+ e_*:\Theta_{\bar P}\longrightarrow\Theta_P,\qquad [w]\longmapsto[e(w)].
+\]
+This is a map on quotient classes, not an assumption that the original point map acts on all of those ordinal ranks. No surjectivity or cofinality of $e_*$ is required.
+
+The pulled final aggregate gives a slice $B'_\delta$ for each lower rank $\delta$; use any lower representative of $\delta$ as a parameter to restrict $e$ to the corresponding slice. This maps elementarily into the upper slice $B_{e_*(\delta)}$. For a lower representative $v$ of rank $\gamma$, its image lies strictly below $e_*(\delta)$ precisely when $\gamma<\delta$. Thus the earlier aggregate of the pulled slice contains exactly the lower earlier slices. Possible upper indices skipped by $e_*$ are not separate named parameters; they are merely parts of the one aggregate predicate.
+
+Induct on the actual lower ranks. From authenticated preceding stages obtain the correct lower joined history by uniqueness and Replacement. It is now a fixed ground seed, so Lemma~\ref{lem:sharp} authenticates its next sharp, including ground descent. Lemma~\ref{lem:G} authenticates the generated bank over that core. At the top the same argument gives the genuine final relative sharp and core. If the final bank is present, the bank lemma identifies its pullback as well. If it is absent, construct it from the authenticated lower core in the ground universe: it requires no further sharp. This proves both formulations.
+\end{proof}
+
+\subsection{Moving to a smaller domain}
+Pullback needs an elementary map from a smaller domain. Such a map comes from an actor, provided the actor preserves enough truth: recall from Section~2 that the joint finite truth reserve of a point structure tags its iterated satisfaction predicates $Q_0,Q_1,\ldots$ by natural indices, and that the bank $G(F)$ contains the reserve of $(A,\in,F)$. The following saturation step moves the height.
+
+\begin{lemma}[Smaller elementary domain]\label{lem:sat}
+If a normalized actor preserves the joint finite truth reserve over a point structure $(A,\in,F)$, there is a smaller ground critical-sequence height $\bar\lambda<\lambda$ and, in a set-forcing extension, an elementary map
+\[
+ (V_{\bar\lambda+1}^{\rm ground},\in,F')\longrightarrow (A,\in,F)
+\]
+with literal pulled mask $F'$. The lower actor candidates in this structure are points of the fixed ground domain.
+\end{lemma}
+\begin{proof}[Proof sketch]
+Use the parameterized square-root argument and inverse-limit saturation of Cramer \cite{Cramer}. The assertion that a normalized graph is elementary through truth grade $n$ is a single first-order candidate test in grade $n+1$: quantify over formula codes and point tuples and compare their recorded truth. With a top grade-$n+1$ map $j$, for $\beta<\crit(j)$ and finitely or countably many coded parameters one obtains a grade-$n$ square root $k$, with $\beta<\crit(k)<\crit(j)$, $k(k)=j$, agreement on the prescribed images, and prescribed range capture. The transformed existential assertion has the top map itself as witness; elementarity gives the lower witness. Countably many parameters are packaged into one point. These are the square-root and image-agreement clauses of the inverse-limit construction.
+
+Choose a sequence of grades tending to infinity and critical points increasing but bounded below the outer critical point. Their supremum determines a smaller actual ground rank. Tail replacements by square roots preserve this supremum and the already fixed coherent image cuts of points; the agreement constraints are imposed on each bounded cut of a point and on the finitely many tail transforms, as countable arrays. Capture an additional point by the range clause, then its preimage in the following tail map. These coherent cuts yield actual points of the fixed lower rank and a membership embedding on their union. To obtain full rather than finite-fragment elementarity, force that fixed ground point set countable. Enumerate its points and the Tarski--Vaught witness obligations for each finite tuple and formula. Refine the tail at successive tasks, preserving previously captured points and image cuts and using a grade larger than the formula complexity. The union has the full fixed ground domain, preserves the named predicate literally by pullback, and satisfies Tarski--Vaught in the upper structure. No assertion is made that the resulting elementary embedding itself belongs to the ground. Ground candidate graphs will be recovered by transferring their single existence test.
+\end{proof}
+
+\section{Canonical admission and actual reflection}
+The pullback argument identifies an earlier history. The next
+question is whether we can put the required witnesses for that
+history into one smaller model. The distinction matters when we
+pass from a comparison of lengths to reflection.
+
+\label{sec:admission}
+
+The full object is one way of deciding where to stop. To obtain the trimmed object, put
+\[
+ H^-(P)=\operatorname{tag}(P,S,J_{\Theta_P}),\qquad
+ T(P)=\operatorname{tag}(H^-(P),Q_\omega(H^-(P))),
+\]
+where $Q_\omega$ is the joint finite truth reserve defined in Section~2. The history $J$ uses all the earlier full internal stages as in Definition~\ref{def:E}; it does not include $R_{\Theta_P}$. The reserve is constructed by ordinary set recursion, so it demands no new genuine sharp. This distinction is crucial: the full object carries a genuine sharp of the entire trimmed core, not just more truth bits about a finite formula. The authenticity argument of Theorem~\ref{thm:pull} applies to the trimmed history, since every proper earlier stage still has its genuine sharp and bank. Both operations are specified by fixed first-order validators on the full point domain: their raw fields, syntax, marker comparisons, history slices and truth bits are read by finite tags, every required sharp is checked by the genuine-sharp test, and coherence is checked on the actual index quotient. There is only one valid output on an authenticated input if there is one at all. See Appendix~\ref{app:sharp} for the bounded sharp test.
+
+Write $\UE$ for the ultraexacting property in \cite[Theorem~3.1]{ABGL}; throughout our source theories include $\ZFC$. We recall the equivalent formulation used here: every ordinal-definable subset $F\subseteq A$ has a nontrivial elementary self-embedding of $(A,\in,F)$, with critical point below $\lambda$. At the indicated rank this action is normalized: if the supremum of its critical sequence were smaller than $\lambda$, the corresponding restriction to the rank two steps above that supremum would contradict the usual choiceful obstruction (cf. \cite{Goldberg}). This formulation requires elementarity, not just preservation of individual relation symbols.
+
+For $\star\in\{E,T\}$ define the outer finite orbit $P^\star_0=\varnothing$, $P^\star_{i+1}=\star(P^\star_i)$. Set $U^\star_n$ to be existence of one ultraexacting $\lambda$ and that actual canonical orbit through $P^\star_n$. In the case $n=0$ both names mean $U_0$, existence of an ultraexacting cardinal. If $P$ has already been canonically authenticated by a fixed finite or represented history, use $U_E(P),U_T(P)$ for existence of that same history and the corresponding next full or trimmed output at one ultraexacting height. These are fixed first-order theories rather than assertions about an unknown collection of proofs. The normal form of the validator uses only full-$A$ coordinates. Uniqueness makes the masks ordinal definable from $\lambda$ alone, so the ordinal-definable-predicate criterion supplies a bare point actor of each admitted output. We make no such conclusion for an arbitrary, non-ordinal-definable $P$.
+
+\subsection{Two different uses of a relative class actor}
+
+For a fixed unique low validator $\mathrm{Vld}(A,F)$, let $U_{\mathrm{adm}}$ require $\UE(\lambda)$ and admission of $F$; let $U_{\mathrm{rel}}$ instead require the full relative $I0$ witness, a genuine normalized elementary embedding of $L(A,F)$ into itself fixing the named base and mask. As usual, the latter uses the set-coded weakly proper formulation.
+
+\begin{proposition}[Same-index consistency]\label{prop:same}
+For such canonical validators, $U_{\mathrm{adm}}$ and $U_{\mathrm{rel}}$ are equiconsistent.
+\end{proposition}
+\begin{proof}
+By \cite[Corollary~4.2]{ABGL}, ultraexactingness and ordinal definability of $F$ give internal $I0$ relative to $F$ in $L(A,F)$. Here internal relative $I0$ is the availability of the normalized elementary maps on the stages below the relative horizon. Lemma~4.7 of that paper gives a set self-map on the expanded point structure whose $\omega$th iterate $(N_\omega,\bar F)$ admits a full relative class extension $k$ and no new subsets of $N_\omega$ in the extension by $k$. The first-order validator transfers under the expanded direct-limit maps. The Choice-restoring forcing in \cite[Theorem~4.8]{ABGL} gives a model of $\ZFC$ with $N_\omega$ its full point domain and $k$ the relative embedding. For this portion of their argument the relative mask and internal $I0$ suffice; the additional premouse assumption is used for their fine-structural conclusion. The validator remains true on the literal domain and mask.
+
+In the reverse direction the full relative actor supplies internal relative $I0$ by restricting to good stages. Lemma~4.3 of \cite{ABGL} restores Choice and ultraexactingness in a homogeneous extension of the relative constructible universe preserving the point domain. The same validator, over exactly that domain and mask, is still true. These are the relative consistency constructions; neither is an assertion of a full relative actor at the initial untransported height.
+\end{proof}
+
+This proposition does not prove an arrow in our hierarchy. Equiconsistency alone says nothing about which theory proves the other's uniform reflection. To get such reflection we need a smaller \emph{set} model and must make sure that its witness is the actual lower theory.
+
+\begin{lemma}[Transported actor and set-model step]\label{lem:setstep}
+Suppose a canonical admitted upper output carries the complete finite truth reserve of a core, and within that core a fixed query slice is the genuine sharp of an authenticated lower named base. Let a normalized upper point actor preserve that slice. The lower-domain construction of Lemma~\ref{lem:sat}, with the query-preservation test included in its witness assertion, yields a smaller actual inaccessible rank model of the full relative actor theory of the lower named base. If its low validator is unique and canonical, a further set-forcing model gives uniform arithmetic reflection for the corresponding ultraexacting admission theory.
+\end{lemma}
+\begin{proof}[Proof sketch]
+The hypothesis about query signs is used in one specific place. In the upper core, existence of a normalized elementary candidate graph which preserves every genuine finite query bit is a single first-order predicate test over the point domain. The syntax, finite tuples and bounded cuts of the extended graph are point codes. The named sharp slice is part of the upper core; its signs are read at actual codes. The upper actor is a witness to this assertion, not a search over candidates. Use the elementary map of Lemma~\ref{lem:sat} and the authenticated pullback of Theorem~\ref{thm:pull} to obtain a ground lower candidate with the same property. In particular it preserves every sign of the actual lower sharp, not a possibly ill-founded type. The lower graph is a point of the fixed ground domain.
+
+Apply the lower actor to the point parameters in each sharp term while leaving the ordinal indiscernible slots unchanged. The signs of equality, membership, defining formulae and all finite queries are preserved. By term completeness this defines a full elementary relative class map, fixing the named parameters and extending the normalized low action. The usual weakly proper factor gives its standard set witness. Choose a critical-sequence inaccessible of the upper map above the lower point domain and its Hartogs bound but below the upper height. All lower witnesses, term-certificate data, whole-history ranks, and the relative-actor set certificate fit below this cap, so that the actual smaller rank $R$ is a transitive $\ZFC$ model of the full relative actor assertion. The argument uses the bounded genuine certificate, not a class map truncated at an arbitrary height.
+
+Inside $R$, use internal relative $I0$ and the homogeneous rank-preserving Choice-restoring extension of \cite[Lemma~4.3]{ABGL}. Here $L(A',F')^R$ is externally a transitive \emph{set}. Its forcing is a set of $R$, so a generic over the ambient universe is also generic over it. The resulting actual transitive set model satisfies the lower ultraexacting admission theory: it has the same actual point domain and canonical low validator. In the extension, soundness for this set model gives $\RFN_{\Sigma_1}$ for the fixed lower theory. The assertion is arithmetic and hence absolute under set forcing, so the reflection already holds in the ground. This is the step that turns the transport into reflection rather than just an external equiconsistency statement.
+\end{proof}
+
+\begin{theorem}[The two canonical ladders]\label{thm:adjacent}
+For every fixed finite $n$ and $\star\in\{E,T\}$,
+\[
+            U^\star_{n+1}\longrightarrow U^\star_n .
+\]
+At a fixed authenticated canonical input $P$, one has $U_E(P)\to U_T(P)$.
+\end{theorem}
+\begin{proof}
+Use the following table of the reserve and the genuine query slice. The earlier-history core, including the old input, is authenticated by pullback.
+\[
+\begin{array}{lll}
+\text{upper output}&\text{finite truth reserve}&
+   \text{genuine slice to preserve}\\
+ E(P)&G(F_{\Theta_P})&S=(A,P)^\#\\
+ T(P)&Q_\omega(H^-(P))&S=(A,P)^\#\\
+ E(P)&G(F_{\Theta_P})&R_{\Theta_P}
+\end{array}
+\]
+The first two rows prove the successive comparisons, because the old full relative class is $L(A,P)$ and its actual canonical outer history is retained. A bare upper actor exists by the ordinal-definability criterion. Apply Lemma~\ref{lem:setstep} with the initial sharp $S$ preserved. The smaller point structures and ground predicates are genuine by Theorem~\ref{thm:pull}; the two individual orbits are authenticated by induction from the empty mark. Its set-model step gives the stated arithmetic reflection, including the zero case.
+
+For the third row, the terminal genuine sharp $R_{\Theta_P}$ names \emph{all} the earlier history $H^-(P)$, rather than just $P$. Its preserved signs therefore give the lower full relative actor of $L(A',H^-)$ at the smaller domain. The ordinary finite truth reserve of this authenticated core is definable in the same relative class, so
+\[
+                    L(A',H^-)=L(A',T(P')).
+\]
+The full map fixes the entire lower trimmed output. Use Lemma~\ref{lem:setstep} for the trimmed validator. Thus one further genuine sharp is enough to reflect the whole trimmed admission theory, not just the old input.
+\end{proof}
+
+In the first nonzero trimmed theory the ordinary $I0$ benchmark also has an actual smaller set model: the initial relative sharp of the empty mask and its exact preserved queries give the genuine lower class actor of $L(A')$. The initial stages already contain pure finite iterated sharps. Specifically their relative classes are the successive classes obtained by adjoining the sharp of the preceding named base: the generated $G$ adds no degree, and the tag of all preceding slices is mutually recoverable with the last slice at successor stages. At $\omega$ the whole joined history replaces a last slice. As in Lemma~\ref{lem:setstep}, preserving the query bits of a selected later genuine sharp transports the prior joined class actor. Thus the same construction supplies lower models of the usual $I0^\#$ theory and of the specified finite joined-sharp actor benchmarks. We do not identify these with all meanings of an infinite $I0$ hierarchy. In particular the two finite ladders are separate; a same-input comparison does not compare arbitrary differing orbit lengths.
+
+\begin{proposition}[Whole histories]\label{prop:whole}
+At a represented canonical positive length $\delta=\omega$ or the witnessing $\lambda$, the additional full or trimmed promotion of the entire joined outer history reflects its single prior whole-history admission theory.
+\end{proposition}
+\begin{proof}
+For the fixed countable index use the numerical tags of all prior masks. For the moving own-height index use all point codes for the ordinals below the height. Every code of a given index carries its actual slice. In an elementary pullback the image of an index can move, but the complete lower aggregate has exactly the pulled lower earlier slices by the same rank comparison as in Theorem~\ref{thm:pull}. Transfinite induction from the authenticated initial seed identifies the entire lower history; the retained truth reserve and genuine query signs for that entire history give the full relative lower actor. Its set-model step applies to the single fixed validator of the joined history, not to separate assertions for individual stages. The conclusion follows from Lemma~\ref{lem:setstep}. This construction requires a represented index field, and supplies no unrepresented class-length fixed-domain orbit.
+\end{proof}
+
+In the argument so far we could name the predicate at the
+start and use witnesses attached to it. We now need a hypothesis
+covering predicates that were not fixed at that stage. This is
+the change in quantifier that calls for a larger carrier.
+
+\section{From one predicate to the full carrier}\label{sec:carrier}
+The preceding result requires one particular history to be admitted. We now ask for every possible input to be admissible. The answer reveals a useful difference between the sharp of a mask and the sharp of a whole power set. Let
+\[
+ U_{\rm all}:\quad \exists\lambda\,[\UE(\lambda)\ \land                   \forall P\subseteq A\ (E(P)\text{ is defined})].
+\]
+\begin{lemma}[Totality]\label{lem:total}
+At an ultraexacting height, totality of $E$ on all masks is equivalent to existence of a genuine relative sharp $(A,P)^\#$ for every $P\subseteq A$.
+\end{lemma}
+\begin{proof}
+The initial slice of $E(P)$ gives the forward direction. For the reverse, a later base $A\cup\{A,P,S,J_\beta\}$ is mutually definable over $A$ with a single tagged mask, hence its relative constructible class is the same as that of this mask. A true relative sharp recodes to the genuine sharp of the named base by finite term queries and common high indiscernibles. At each stage the preceding aggregate is an actual set, the index order is of length $\Theta_P<\hart(A)$, and the bank is set-recursive. Replacement therefore gives the canonical history up to and including its final stage. No actor on arbitrary masks is needed.
+\end{proof}
+Every named canonical finite orbit and represented whole history can be formed in $U_{\rm all}$, as can its next promotion. Theorem~\ref{thm:adjacent} and Proposition~\ref{prop:whole} therefore give arrows into each of those lower theories.
+
+Let $C=\Pow(A)=V_{\lambda+2}$. Write $U_{C^\#}$ for existence of an ultraexacting $\lambda$ with genuine sharp of this transitive carrier. The sharp here is the genuine closed generating indiscernible theory of $L(C)$, with its entire named base. It is not an elementary self-map of $C$.
+
+\subsection{A choice-restoring model for a whole carrier}
+
+We prove the model construction in a form useful again at higher ranks. Fix $B=V_\rho$ containing $A$, with $\rho$ a limit ordinal or a positive finite extension of the normalized height, permitting the finite rank-preserving point-pair coding used above. Put $C_B=\Pow(B)$. Suppose $C_B^\#$ is genuine. The first $\omega$ genuine indiscernibles with all parameters of $C_B$ generate a transitive set hull
+\[
+           H=L(C_B)\cap V_{i_\omega}=L_{i_\omega}(C_B)\prec L(C_B).
+\]
+Here the equality uses the closed generating convention: names with support below a later indiscernible evaluate below it; a lower-rank member name with an upper tail can be normalized into a finite initial tail by the upper-tail equality of the sharp. This reduction gives transitivity; for an existential witness with finite lower support, move its additional support to the next finite tail within the first $\omega$ indices. The Tarski--Vaught test then gives the asserted elementarity and the exact rank cut. This is a set-sized model of ZF and its literal relative constructibility assertion, not assumed to contain a sequence of its own indiscernibles.
+
+The high indiscernible shift of $L(C_B)$ fixes each point of its transitive base. Restriction to the relative constructible class of any smaller transitive named base, fixed by that shift, gives its genuine sharp. In particular all $(A,P)^\#$ are actual low codes belonging to $C_B$. This supplies the masks, but to prove reflection the model $H$ still needs Choice and must retain all those codes.
+
+\begin{lemma}[Whole-carrier set model]\label{lem:carrier}
+Assume $\UE(\lambda)$ and the genuine $C_B^\#$. There is a set forcing such that in its extension there is a transitive ZFC set model $W$ retaining the literal $B,C_B$, the original ultraexacting height, and all the genuine smaller-base sharp codes belonging to the preserved carrier. The assertion of uniform arithmetic reflection for any fixed theory verified in $W$ is true in the ground.
+\end{lemma}
+\begin{proof}
+Work first in $H$. Let $d=|B|$ as computed in the ambient ZFC universe. Every actual relation on $B$ has its point-pair code in $C_B$, hence in $H$. An actual wellorder of $B$ of type $d$ and collapse maps for the wellorders on subsets of $B$ of order types $\alpha<d^+$ belong to $H$. The internal cardinality and Hartogs number of $B$ are consequently $d$ and $d^+$: no internal map can undercount the actual cardinality or exceed the actual Hartogs bound. For each $\alpha<d^+$ there is an actual injection $t:\alpha\to B$ in $H$.
+
+More generally every actual sequence $s:\alpha\to C_B$ of length $\alpha<d^+$ belongs to $H$. Choose such a $t$ and code the entire membership roster
+\[
+        \{\langle t(i),x\rangle:i<\alpha,\ x\in s(i)\}
+\]
+as one subset of $B$. That subset is a point of $C_B$, hence in $H$, and its slices recover $s$ by Separation and Replacement. The empty slices are recovered by default from the domain $\alpha$. Thus the internal tree forcing
+\[
+                     \mathbb{Q}=(C_B^{<d^+},\ \text{extension})
+\]
+is exactly the ambient forcing, with every actual condition. It is $<d^+$-closed in ambient ZFC, and has empty top. In an outer generic extension, the generic union $g:d^+\to C_B$ is surjective, by density of each condition length and each value. Closure adds no new subsets of $B$, so the entire $B,C_B$ are unchanged. The forcing is weakly homogeneous in $H$: coordinatewise transpositions of the values at the common coordinates bring any two conditions to compatibility. This uses only the actual finite or set-sized coordinate maps in $H$.
+
+The model $W=H[G]$ is transitive, satisfies ZF and can wellorder $C_B$ using the least fibers of $g$. Code this wellordered transitive carrier, its membership and $g$ by one set of ordinals $Y$ in $W$. Constructibility from $Y$ recovers $C_B$ by the well-founded extensional collapse, then recovers $g$ and $G$ from its initial segments. All of $H$ is recovered by the relative constructible hierarchy, and all interpretations of ground names by recursion using $G$. Therefore $W=L(Y)^W$ internally, which gives Choice.
+
+For any ordinal-definable mask $F\subseteq A$ in $W$, its uniqueness and weak homogeneity make every membership bit decided over $H$ by the top condition with the ordinal parameters fixed. Hence $F$ is ordinal definable in $H$, and $H$ is definable in the ground from ordinal parameters $\rho,i_\omega$. Thus $F$ is ordinal definable in the ground. The ground ultraexactingness criterion supplies an actual elementary self-map of $(A,\in,F)$; its low graph is coded by a point of $C_B$, hence belongs to $H$ and can be decoded in $W$. Full finite satisfaction of the unchanged set structure is absolute. Applying \cite[Theorem~3.1]{ABGL} in the now choiceful $W$ shows that the original $\lambda$ is ultraexacting there. This does not require ultraexactingness to be preserved throughout the ambient forcing extension.
+
+For any retained smaller named transitive base, the genuine sharp code in $C_B$ retains its finite term patterns and true well-foundedness; the verification in $W$ uses the actual set term models at its own ordinal levels, so their collapse is genuine. In the low $A$ case the bounded test of Appendix~\ref{app:sharp} directly applies. For larger bases the corresponding all-ordinal term-model certificate uses each actual set of finite names below an ordinal of $W$; true well-foundedness persists, all finite tests are absolute, and their class union in $W$ identifies its relative constructible class. Finally $W$ is a set, with standard arithmetic unchanged by forcing. Its proof soundness and forcing absoluteness yield the claimed uniform arithmetic reflection.
+\end{proof}
+
+\begin{theorem}[Next carrier]\label{thm:next}
+$U_{C^\#}\to U_{\rm all}$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:carrier} with $B=A$. Every relative sharp $(A,P)^\#$ for actual $P\subseteq A$ belongs to the literal $C$ and is true by genuine sharp restriction. The resulting model $W$ has exactly the same masks, their true sharps and the ultraexacting height. Lemma~\ref{lem:total} then gives the all-mask theory in $W$.
+\end{proof}
+
+The carrier model does not necessarily retain its own final sharp: if $W$ had a genuine $C_B^\#$, its unique code would be decided bitwise by homogeneity over $H$ and hence belong to $H=L(C_B)^W$. But the true sharp recovers a universal old term prewellorder and rank map onto the old horizon, which cannot already belong to its own relative universe. This is the ordinary no-own-sharp obstruction, expressed in the same terms as Lemma~\ref{lem:Theta}. In particular no self-embedding of the whole next power set has been inferred from its sharp.
+
+\section{Larger reservoirs}\label{sec:reservoir}
+For fixed positive integers $m$ put
+\[
+             U_{{\rm pow},m}:\quad \exists\lambda                   [\UE(\lambda)\land V_{\lambda+m}^\#\text{ exists}].
+\]
+The next-carrier theory is $U_{{\rm pow},2}$. Let $U_{{\rm pow},{\rm fin}}$ assert at one common ultraexacting height the genuine sharp for every positive finite power level, and let $U_{{\rm pow},\omega+1}$ assert $\UE(\lambda)$ together with the single genuine sharp $V_{\lambda+\omega+1}^\#$. Define $h_A=\hart(A)$ and
+\[
+\begin{split}
+ H_{\rm close}:&\quad\exists\lambda\,[\UE(\lambda)\land
+                         \forall X\in V_{h_A}\ X^\#\text{ exists}],\\
+ U_{h^\#}:&\quad\exists\lambda\,[\UE(\lambda)\land
+                         V_{h_A+1}^\#\text{ exists}].
+\end{split}
+\]
+For an arbitrary set $X$, its sharp means that of the transitive named base obtained by its transitive closure with $X$ named. In the formula for $h_A$ this is the actual Hartogs number of the point domain, not the marker horizon $h(F)$ of a single predicate. It is the ceiling of all relative mask horizons: all prewellorders on subsets of $A$ can themselves be named by a mask, and every order type below the actual Hartogs number is so represented. Under all-mask sharp closure each individual relative horizon is strictly below it by Lemma~\ref{lem:Theta}.
+
+\begin{theorem}[Power and horizon guards]\label{thm:pow}
+The following are reflection arrows:
+\[
+\begin{gathered}
+ U_{{\rm pow},m+1}\to U_{{\rm pow},m}\quad(m\ge1),\qquad
+ U_{{\rm pow},\omega+1}\to U_{{\rm pow},{\rm fin}},\\
+ U_{h^\#}\to H_{\rm close}\to U_{C^\#}.
+\end{gathered}
+\]
+\end{theorem}
+\begin{proof}
+For the first arrow use Lemma~\ref{lem:carrier} with $B=V_{\lambda+m}$ and the next-power sharp. Restriction of the high shift fixes every smaller named base; in particular the genuine code of the sharp of $B$ is a subset of $B$ and is retained. For the uniform finite bank use $B=V_{\lambda+\omega}$; all finite ranks and their sharp codes are retained at once at the same height, so the lower theory has a single universal sentence rather than separate witnesses.
+
+Take $B=V_{h_A}$ for the horizon guard. The same model retains the actual Hartogs value of $A$, since all actual wellorder codes on $A$ and their collapses determine it. Every $X$ below this rank has a transitive named base fixed by the high shift. Its genuine sharp code is of rank still below $h_A$ (the finite coding overhead lies below this uncountable limit rank), and the corresponding term certificate is true in the model. This verifies the single closure sentence. Conversely $H_{\rm close}$ supplies the genuine $V_{\lambda+3}^\#$ since that fixed finite level lies below $h_A$, and the already proved power successor reflection gives $U_{C^\#}$. All arrows use actual set models; no comparison is inferred merely from increasing cardinalities.
+\end{proof}
+
+We can generate further heights without prescribing individual large ordinal indices. Starting at $b_0=h_A$, define
+\[
+    b_{\xi+1}=\hart(V_{b_\xi}),\qquad
+    b_\delta=\sup_{\xi<\delta}b_\xi
+\]
+at positive limits. These are actual set recursions at each specified represented index. They strictly increase, because the preceding ordinal injects into its rank domain. Write $R_n$ for existence of ultraexacting $\lambda$ and genuine $V_{b_n+1}^\#$, for each fixed finite $n$, so $R_0=U_{h^\#}$. For a named represented limit $\delta$ such as $\omega$ or the witnessing $\lambda$, write $R^{\rm join}_\delta$ for the single theory requiring the actual recursion and all earlier genuine $V_{b_\xi+1}^\#$, $\xi<\delta$; its augmented source $R^+_\delta$ also requires the genuine $V_{b_\delta+1}^\#$.
+
+\begin{theorem}[Moving-rank banks]\label{thm:moving}
+$R_{n+1}\to R_n$ for every fixed $n$, and $R^+_\delta\to R^{\rm join}_\delta$ for the specified represented limit lengths.
+\end{theorem}
+\begin{proof}
+For the successor use the full carrier $B=V_{b_{n+1}}$. The model of Lemma~\ref{lem:carrier} contains every lower rank, its full relation codes, and hence the exact earlier Hartogs collapses. It computes the same lower recursion. The actual high shift supplies the lower sharp, whose code lies below $b_{n+1}$. For the limit use $B=V_{b_\delta}$. All earlier ranks and their genuine codes are retained, and so is the exact earlier recursive history. Each internal bound remains the actual corresponding bound by the same Hartogs coding. This verifies one entire lower bank at the common height, not just each finite fragment. Reflection follows as before.
+\end{proof}
+
+\section{Comparison with familiar large-cardinal hypotheses}\label{sec:benchmarks}
+The reservoir requirements range over sets. Familiar larger cardinal combinations provide their true sharps without requiring a new self-map of the full power carrier.
+
+\begin{lemma}[Downward ultraexactingness]\label{lem:downward}
+If $\lambda$ is ultraexacting in the ambient universe, then every actual ZFC rank model $V_\nu$ with sufficient finite rank margin above $\lambda$ sees $\lambda$ ultraexacting.
+\end{lemma}
+\begin{proof}
+Any internally ordinal-definable subset of the actual $A$ is ambient ordinal definable, using the ordinal $\nu$ and relativizing its defining formula to $V_\nu$. The ambient ultraexactingness criterion supplies the actual elementary graph preserving it. The rank of this graph is finitely above $\lambda$ and therefore below $\nu$. All full-domain satisfaction is absolute. The same criterion applied in $V_\nu$ gives the conclusion.
+\end{proof}
+
+Define $U_\#$ by existence of an ultraexacting cardinal and the genuine sharp of every set, and $U_\#^I$ by additionally requiring an inaccessible cardinal above the witnessing height. All-set sharps are a familiar hypothesis in \cite[Corollary~3.27]{ABL}. Let $U_{\rm all}^I$ add such an inaccessible to the all-mask theory. Let $U_M$ assert existence of ultraexacting $\lambda$ below a measurable cardinal. The sharp closure here refers to a single named theory with the usual genuine-sharp formulation; its ordinal-quantified set-model tests do not require a proper-class truth predicate.
+
+\begin{theorem}[Measured upper bound]\label{thm:measured}
+There are reflection comparisons
+\[
+ U_M\to U_\#^I\to U_\#,\qquad
+ U_M\to U_{\rm all}^I\to U_{\rm all}.
+\]
+The global sharp source $U_\#$ reflects every specified restricted rank-reservoir theory of Section~\ref{sec:reservoir}, using one further suitable carrier. In particular those reservoir theories sit below $U_M$ in reflection strength.
+\end{theorem}
+\begin{proof}
+Global sharp closure gives every actual set-sized carrier and its genuine sharp. Take a further power or moving reservoir of the stated kind to apply Theorems~\ref{thm:pow}--\ref{thm:moving}; for a named augmented limit bank, a further carrier retains the entire augmented bank including its final sharp. This proves the claimed arrows for the specified finite and named represented limit theories. The canonical admission theories are covered by the relative mask sharps.
+
+Given the inaccessible of $U_\#^I$, the actual rank model below it retains the genuine sharp code of each of its own transitive named bases, by finite rank margins and the all-ordinal set-term certificate. It retains the ultraexacting height by Lemma~\ref{lem:downward}, yielding $U_\#$. The same argument for smaller mask codes and Lemma~\ref{lem:total} gives the optional all-mask branch.
+
+For $U_M$ let $\kappa>\lambda$ be measurable. The high-critical normal-measure embedding fixes each transitive named base in $V_\kappa$ and restricts to its relative constructible class, giving a genuine sharp. Its code and the bounded term-model checks lie in $V_\kappa$, since $\kappa$ is inaccessible. Thus $V_\kappa$ sees genuine sharps for all its sets, not just the low masks. It also sees $\UE(\lambda)$ and an inaccessible above $\lambda$ (measurables are limits of inaccessibles), so it is a model of $U_\#^I$ and of $U_{\rm all}^I$. The finite-power and named moving histories below $\kappa$ and all their witnesses are retained there by its regular strong-limit property. Arithmetic reflection follows from these actual rank models. We do not conclude that the measurable source supplies sharps for arbitrary ambient sets above $\kappa$.
+\end{proof}
+
+The classic comparison $I0\sim_{\rm Con}U_0$ and the implication from ultraexactingness below a measurable to consistency of a proper class of $I0$ embeddings were established by Aguilera, Bagaria, Goldberg and L\"ucke and by Aguilera, Bagaria and L\"ucke respectively \cite{ABGL,ABL}. Our use of these notions is to give explicit intermediate mask and rank-reservoir theories, together with their uniform reflection relations; we do not claim the prior equivalence as a new theorem.
+
+We close the diagram with higher familiar combinations. Write $U_{\rm PCmeas}$ for existence of an ultraexacting height with a proper class of measurable cardinals above it, and $U_{\rm SC}$ for existence of an ultraexacting height below a supercompact. Let $U_X$ assert an extendible cardinal below an ultraexacting height, and $U_{E{\rm above}}$ the opposite order (ultraexacting below extendible). All are fixed set-theoretic assertions.
+\begin{theorem}[Higher comparisons]\label{thm:high}
+\[
+ U_X\to U_{\rm SC},\qquad U_{E{\rm above}}\to U_{\rm SC},
+ \qquad U_{\rm SC}\to U_{\rm PCmeas}\to U_M.
+\]
+\end{theorem}
+\begin{proof}
+Under $U_{\rm PCmeas}$ pick two measurables above the ultraexacting height. The actual rank below the larger retains the smaller measure and the original ultraexactingness, so it models $U_M$. Under $U_{\rm SC}$ the supercompact is a limit of measurables. Its actual rank sees a proper class of measurables above the witnessing height, each with its literal measure, and sees ultraexactingness by Lemma~\ref{lem:downward}. This gives the two successive arrows without asserting ambient proper-class measurables from $U_{\rm SC}$.
+
+For $U_X$, let $\delta<\lambda$ be the extendible below the ultraexacting height. By \cite[Corollary~3.28]{ABL} such an extendible is a limit of ultraexacting cardinals; choose $\lambda'<\delta$ ultraexacting. The actual $V_\lambda$ is ZFC: from the normalized lower rank map at $\lambda$ its critical sequence $\langle\kappa_i:i<\omega\rangle$ is cofinal, and transport of the rank-relativized satisfaction tests gives $V_{\kappa_i}\prec V_{\kappa_{i+1}}$. Their elementary union is $V_\lambda$. This uses the critical elementary chain rather than mere limit-of-inaccessibles. In this rank model $\lambda'$ remains ultraexacting. The extendible $\delta$ is supercompact in it: for each actual $\gamma<\lambda$ choose the ambient normal fine measure on $\mathcal P_\delta(\gamma)$, whose graph and all testing sets have rank bounded by $\gamma$ plus a finite margin below $\lambda$. For degrees below $\delta$ use the usual trivial witnesses. Thus $V_\lambda$ models $U_{\rm SC}$.
+
+For the opposite order, let $\lambda<\delta$ witness $U_{E{\rm above}}$. Take an extendibility embedding
+\[
+             e:V_{\delta+\omega}\longrightarrow V_\beta,
+       \qquad\crit(e)=\delta,\quad e(\delta)>\delta+\omega .
+\]
+The target ordinal $\beta$ is a limit by elementarity. In $V_\beta$ the actual extendible $\delta$ is internally supercompact in the normal-fine-measure formulation: for each $\gamma<\beta$ every literal measure and test on $\mathcal P_\delta(\gamma)$ has rank below $\beta$ by the finite margin. This is a fixed first-order bounded-rank assertion even if the target rank does not satisfy all of ZFC. Since $e(\lambda)=\lambda<\delta<e(\delta)$, elementarity yields $\mu$ strictly between $\lambda$ and $\delta$ internally supercompact in $V_{\delta+\omega}$. Restrict to the actual inaccessible rank $V_\delta$; each measure on its internal degree $\gamma<\delta$ has rank $\gamma$ plus a finite margin below $\delta$, so it still witnesses supercompactness there. Ultraexactingness of $\lambda$ remains by Lemma~\ref{lem:downward}. This supplies a rank model of $U_{\rm SC}$. It does not supply a globally supercompact $\mu<\delta$ in the ambient universe.
+\end{proof}
+
+\begin{figure}[p]
+\centering
+\[
+\begin{array}{ccccc}
+ &U_X&&U_{E{\rm above}}&\\
+ &\searrow&&\swarrow&\\
+ &&U_{\rm SC}&&\\
+ &&\downarrow&&\\
+ &&U_{\rm PCmeas}&&\\
+ &&\downarrow&&\\
+ &&U_M&&\\
+ &\swarrow&&\searrow&\\
+ &U_\#^I&&U_{\rm all}^I&\\
+ &\downarrow&&\vert&\\
+ &U_\#&&\vert&\\
+ &\downarrow&&\vert&\\
+ &R_1&&\vert&\\
+ &\downarrow&&\vert&\\
+ &U_{h^\#}&&\vert&\\
+ &\downarrow&&\vert&\\
+ &H_{\rm close}&&\vert&\\
+ &\downarrow&&\vert&\\
+ &U_{C^\#}&&\vert&\\
+ &\searrow&&\swarrow&\\
+ &&U_{\rm all}&&\\
+ &\swarrow&&\searrow&\\
+ \text{full histories}&&&&\text{trimmed histories}\\
+ \vdots&&&&\vdots\\
+ U^E_1&&\longrightarrow&&U^T_1\\
+ &\searrow&&\swarrow&\\
+ &&U_0~(\sim_{\rm Con}I0)&&
+\end{array}
+\]
+\caption{A directed arrow $W\to U$ means that $W$ proves
+uniform arithmetic $\Sigma_1$ reflection for $U$. Follow one branch
+at a time. The vertical line on the right continues the
+arrow from $U_{\rm all}^I$ to $U_{\rm all}$ past the intermediate
+levels of the left branch. The separate $R_{n+1}\to R_n$ and $R^+_\delta\to R^{\rm join}_\delta$ comparisons are in Theorem~\ref{thm:moving}; the canonical history families summarize named whole-history targets, not a total ordering of these families. Cross-comparison of the two extendible arms or of different-depth full and trimmed orbits is not asserted. Equiconsistency at the foot is a different relation.}
+\label{fig:hierarchy}
+\end{figure}
+For a related question one can hold on to the elementary
+map itself and ask when it continues to act on the promoted
+predicate. The individual survival and pullback results of
+\cite{actor} have their own hypotheses. The comparisons here
+are implications between theories with specified admission
+requirements.
+
+\section{Scope of the hierarchy}
+Figure~\ref{fig:hierarchy} displays the main comparisons. In the canonical ladders the index is obtained from the old universe itself and every stage really retains an additional semantic input. In the reservoir ladder the domain changes by taking the actual Hartogs number of its previous rank. The strict reflection claims depend on the construction of smaller set models, not the cardinality of the index set or the size of a graph.
+
+There are two complementary questions worth keeping separate. A prescribed tied bank of genuine relative sharps over a fixed point domain can record all earlier masks under \emph{every} wellorder code naming an index, with a terminal sharp and one surviving elementary map. In that construction progressively longer specified whole banks give another reflection ladder (including lengths $\omega,\lambda,\lambda^+$); the interplay of tied codes is different from the endogenous $\Theta$ index. The tied construction \cite{tied} uses prescribed lengths.
+There is no identification of the two ladders here. Likewise the partially defined promotion on relative constructibility degrees can be studied without requiring any actor. Its scalar horizon need not classify its outputs and finite joins need not commute with promotion; the two-share construction in \cite{degrees} tests this distinction.
+
+Finally the finite Laver tables are much more restrictive than the full marked rank structures used here. An application algebra can carry a true graph of an embedding without providing the genuine sharp or the whole rank that its relative theory needs. A deterministic finite recurrence whose unbounded growth is equivalent to any new reflection theory above is therefore an additional problem. The present result makes the targets precise without confusing a representation of a witness, a semantic admission, and a uniform reflection principle.
+
+\appendix
+\section{The genuine sharp as a bounded set certificate}\label{app:sharp}
+Being the sharp of $L(D,B)$ is on its face a statement about a proper class. Here $D$ is a point domain and $B\subseteq D$ a named mask. To state low validators as first-order tests and transport them to rank models, we need a set-sized criterion. The guiding idea is that indices below $\omega^2$ already exhibit every finite order pattern with room for witnesses, while well-foundedness can be tested on names with indices below $\omega_1$.
+
+We use the genuine relative sharp for $L(D,B)$, with transitive base $D$ and $B\subseteq D$. In the usual closed generating indiscernible convention it is the theory over $D$-point parameters and the named base and mask, evaluated on finitely many increasing ordinal indiscernibles; the indiscernible class is closed and unbounded and generates the universe. See \cite[Remark 2.4]{Schlutzenberg}. The genuine sharp must be distinguished from an arbitrary consistent finite type, and for this an actual well-foundedness test is indispensable. We describe an exact fixed set verifier, which also lets us state our recursion as a pure set axiom.
+
+\paragraph{Candidates and names.} A candidate $S\subseteq D$ stores bits for formulas with named $D,B$, finitely many $D$-point parameters, and finitely many increasing indiscernible places. A tag is a marker in the lower rank that tells us which kind of
+data we are reading. For instance, it distinguishes a formula
+from the tuple of parameters supplied to it. All finite syntax and tuple data admit fixed lower tags, and invalid tags have zero bits. A \emph{name} consists of a formula uniquely defining its object, point parameters and finitely many actual ordinal indices; its validity is determined by the unique-existence query. To evaluate a finite formula on names, merge their finite index rosters, recode their relative order and compile the statement by quantifying the objects satisfying those names. Candidate equality and membership are the resulting atomic bits.
+
+The following bounded tests are jointly imposed. Tests 1--3 say that the candidate is a coherent theory with the correct base, test 4 controls upper tails, test 5 is well-foundedness, and test 6 is continuity of the indiscernibles.
+\begin{enumerate}
+\item For all finite name tuples with indices below $\omega^2$, verify equality and membership congruence, the Tarski clauses (the existential clause ranges over valid names in this same bounded interval), and all ZF axioms including the ordinary syntactic Separation and Replacement instances; verify the relative constructibility sentence with the named $D,B$.
+\item Check the trivial names for each actual point, $D,B$ and each indiscernible; check that every valid name satisfies its definition uniquely. Every raw query bit must agree with the interpreted formula on trivial names (using the first finite indices for the indiscernible variables).
+\item The named points have their actual membership and equality; the named $D$ and $B$ contain exactly the appropriate trivial point names. The indiscernibles are strictly increasing ordinals.
+\item For any fixed target name and fixed lower indices, two disjoint tail tuples above all those indices and all target indices, applied to the same formula and point parameters, define equal members of that target whenever both are members. This finite upper-tail equality is tested on patterns with indices below $\omega^2$.
+\item Form the set of all valid names with ordinal indices below the actual $\omega_1$ and its equality quotient. Its membership relation is well-founded. This is actual ordinal well-foundedness of a set relation, not a finite acyclicity test.
+\item For each nonzero limit index $\delta<\omega^2$, every interpreted ordinal below the indiscernible at $\delta$ is below an indiscernible at some earlier index.
+\end{enumerate}
+
+\begin{lemma}[Exact bounded verifier]\label{lem:boundedsharp}
+In ambient ZFC these tests characterize the genuine relative sharp. They are absolute in transitive full-$D$ models with sufficient finite rank data and actual countable-name coding, including inaccessible rank caps above $\lambda$.
+\end{lemma}
+\begin{proof}
+Every finite comparison depends only on the index order pattern, so the purely finite equality and query requirements lift to arbitrary ordinal indices. The existential clause needs room to insert witness indices. Compress a finite increasing parameter tuple below $\omega^2$, preserving every exact finite gap and replacing infinite gaps by intervals of type $\omega$ (also preserve capacity before the first index). The available tail is infinite. Every finite witness pattern lifts to the original tuple and compresses back. The bounded Tarski clause therefore gives the global clause; induction on finite syntax supplies truth on the class of names. If a marked index is a nonzero limit, choose a compressed nonzero limit with the same finite gap capacities (the immediately preceding gap is infinite). The same argument gives the global continuity condition.
+
+The class quotient is setlike. For a fixed name choose $\beta$ above its indices. Every member name's upper tail at or above $\beta$ can be replaced by the first equally long tuple at or above $\beta$, because disjoint tail replacement preserves its membership in the target and the equality test identifies the two names. For overlapping tuples compare both with a later disjoint tail. Thus the quotient predecessors have representatives with indices below $\beta+\omega$, a set of names. Take Scott representatives, and collect finite iterates of these predecessor sets. A descending countable chain in the global relation would use only countably many ordinal indices; reindexing all of them into a countable ordinal preserves every comparison, contradicting the bounded well-foundedness test. Hence the class collapses set by set to a transitive class. Extensionality follows from the Tarski and ZF checks. The strictly increasing ordinal indiscernibles ensure the collapse contains all ordinals. The named base agrees pointwise with the actual transitive $D,B$; the relative constructibility sentence then identifies the collapse with actual $L(D,B)$ by the absoluteness of the relative hierarchy. Every object has a finite name, and the raw query bridge and continuity give the genuine closed generating indiscernible theory.
+
+Conversely for a genuine sharp all Tarski and generation clauses are true. In verifying a bounded existential one can compress the finite witness tuple into the available gaps. If two disjoint upper tails named different members of an actual set, indiscernibility would give arbitrarily many pairwise different members of that set, impossible. Actual rank well-foundedness and continuity give the last two tests. Uniqueness is that of the closed generating indiscernible theory.
+
+All raw name sets with indices below $\omega^2$ or $\omega_1$ use finite parameter and ordinal tags, and are coded inside the full low carrier; every countable roster of such codes is likewise one $D$-point. A transitive full-$D$ model computes those domains and finite syntax exactly; a false well-foundedness claim would be refuted by an actual coded countable descending chain present in that model. In an inaccessible cap above $\lambda$, all relevant powersets and the relation's ordinal rank map are of rank below the cap. Therefore both positive and negative conditions are absolute. This argument uses actual well-foundedness (or sufficient DC for the countable-chain equivalence), not simply internal finite consistency.
+\end{proof}
+
+\paragraph{Acknowledgment.} The research question and direction were supplied by Mira. Proof development, manuscript writing and review were assisted by OpenAI assistants.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ABGL} J. P. Aguilera, J. Bagaria, G. Goldberg and P. L\"ucke, \emph{Large cardinals beyond HOD}, \href{https://arxiv.org/abs/2509.10254v1}{arXiv:2509.10254v1} (2025).
+\bibitem{ABL} J. P. Aguilera, J. Bagaria and P. L\"ucke, \emph{Large cardinals, structural reflection, and the HOD conjecture}, \href{https://arxiv.org/abs/2411.11568v4}{arXiv:2411.11568v4} (2025).
+\bibitem{Cramer} S. S. Cramer, \emph{Inverse limit reflection and the structure of $L(V_{\lambda+1})$}, Journal of Mathematical Logic \textbf{15} (2015), 1550001; \href{https://doi.org/10.1142/S0219061315500014}{doi:10.1142/S0219061315500014}.
+\bibitem{Goldberg} G. Goldberg, \emph{Even ordinals and the Kunen inconsistency}, \href{https://arxiv.org/abs/2006.01084}{arXiv:2006.01084} (2021 revision).
+\bibitem{Laver} R. Laver, \emph{On the algebra of elementary embeddings of a rank into itself}, Advances in Mathematics \textbf{110} (1995), 334--346; preprint \href{https://arxiv.org/abs/math/9204204}{arXiv:math/9204204}.
+\bibitem{LD} V. Dimonte, \emph{LD-algebras beyond $I0$}, Notre Dame J. Formal Logic (2019), \href{https://doi.org/10.1215/00294527-2019-0009}{doi:10.1215/00294527-2019-0009}.
+\bibitem{Schlutzenberg} F. Schlutzenberg, \emph{On the consistency of ZF with an elementary embedding from $V_{\lambda+2}$ into $V_{\lambda+2}$}, \href{https://arxiv.org/abs/2006.01077}{arXiv:2006.01077} (2024 revision).
+\bibitem{tied} Mira, \href{https://github.com/Mira-Cult/math/blob/e0b0b8ca6cb417e437edf4356e15f25d04a7aad3/notes/logic/laver-table-portfolio/collected-edition/articles/tied-sharp-banks.tex}{Tied Sharp Banks and a Relative Reflection Hierarchy Beyond I0}, working manuscript.
+\bibitem{degrees} Mira, \href{https://github.com/Mira-Cult/math/blob/e0b0b8ca6cb417e437edf4356e15f25d04a7aad3/notes/logic/laver-table-portfolio/collected-edition/articles/sharp-degree-algebra.tex}{Constructibility Degrees of Endogenous Sharp Promotion}, working manuscript.
+\bibitem{workspace} Mira, \emph{Laver Algebras and the Limits of Finite Representation}, collected edition and supporting source guide, December 2026.
+\href{https://github.com/Mira-Cult/math/blob/e0b0b8ca6cb417e437edf4356e15f25d04a7aad3/notes/logic/laver-table-portfolio/collected-edition/README.md}{Public GitHub repository (Mira-Cult/math)}.
+\bibitem{actor} Mira, \href{https://github.com/Mira-Cult/math/blob/e0b0b8ca6cb417e437edf4356e15f25d04a7aad3/notes/logic/laver-table-portfolio/collected-edition/articles/endogenous-sharp-promotion.tex}{Endogenous Sharp Promotion and Reflection at Rank-into-Rank Heights}.
+
+\end{thebibliography}
+\end{document}

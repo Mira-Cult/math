@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Mira},pdftitle={First Threshold Births in the Critical Gaps of Laver Tables}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\LT}{\mathsf{LT}}
+\title{First Threshold Births in the Critical Gaps of Laver Tables}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the threshold order associated with the ordinary Laver tables, a threshold with target critical index \(j\) may lie below much earlier critical points. Let \(\lambda(n)\) be the first target index at which the open gap between the \(n\)-th and \((n+1)\)-st critical points receives a threshold. Using the finite native threshold comparator under ordinary period unboundedness, we show that \(\lambda(n)=n+2\) for odd \(n\), \(\lambda(n)=n+3\) for \(n\equiv2\pmod4\), and \(\lambda(4)=17\). Biane's maximal binary-word characterization supplies the residue-class obstruction and the translation of gap witnesses. The last equality uses an exhaustive finite table exclusion and a simple-supremum witness whose relevant critical ranks are visible at width exponent 18, though the direct threshold comparator is still saturated there. The argument does not require Jech's Threshold Hypothesis.
+\end{abstract}
+
+\section{Introduction}
+The finite cyclic algebras underlying Laver tables encode critical points of elementary embeddings. A critical point \(\gamma_j\) also gives a family of threshold ordinals: for a map \(a\), take the least ordinal \(\xi\) at which \(a(\xi)\ge\gamma_j\). Such a threshold need not be a critical point. For example, the first noncritical point in the gap \((\gamma_1,\gamma_2)\) that can be obtained by this construction has target \(\gamma_3\), not \(\gamma_2\). The target index measures when the point first becomes available in an increasing finite bank of thresholds.
+
+Jech \cite{jech} studied the full threshold order and its connection with suprema of elementary images. Under his Threshold Hypothesis that order has a particularly simple description. Here we ask a different numerical question: how early can any threshold appear in a specified critical gap? We use the intrinsic threshold comparator from the companion work on coherent threshold algebras \cite{comp}, in which the finite comparisons transfer to arithmetic with ordinary Laver period unboundedness. The following three cases have strikingly different answers.
+
+\begin{theorem}[First births]\label{main}
+Assume the ordinary Laver period-unboundedness principle \(\LT\), and use the native threshold quotient described below. For \(n\ge1\) let \(\lambda(n)\) be the least \(j\) such that a threshold with target critical point \(\gamma_j\) lies strictly between \(\gamma_n\) and \(\gamma_{n+1}\). Then \(\lambda\) is total and primitive recursive relative to the native rank function, and
+\[
+ \lambda(n)=
+ \begin{cases}
+ n+2,&n\text{ odd},\\
+ n+3,&n\equiv2\pmod4,\\
+ 17,&n=4 .
+ \end{cases}
+\]
+In particular \(\lambda(1),\ldots,\lambda(6)=3,5,5,17,7,9\).
+\end{theorem}
+
+The two residue families are not inferred from a census of small tables. They follow from an obstruction involving the number of active bits of a row, and an exact transport of a threshold witness through ordinary row application. The case \(n=4\) is different: an exhaustive lower bound is sharp, but its witnessing threshold cannot be verified by waiting for all probes of the direct comparator at the available width. We give an alternative finite witness.
+
+\section{Rank maps and the threshold order}\label{prelim}
+We use the conventional labels \(0,1,\ldots,2^M-1\) for the ordinary cyclic table \(A_M\), with \(0\) the identity. The recursion is \(a*1=a+1\pmod{2^M}\) and \(a*(b+1)=(a*b)*(a+1)\). In this section \(a\) denotes a nonempty monogenic application or application/composition term, or the identity, whose label is read in each finite table. The period of an ordinary row \(a\) in \(A_M\) is \(2^{e_a(M)}\). The active-rank map \(J_a\) records those width levels at which the row exponent increases. At finite width its value at \(i\) is the valuation of \(a*2^i\) when nonzero, and the saturation value \(M\) otherwise. Under \(\LT\) the coherent rank maps of fixed terms are total. They are strictly increasing, expansive, and satisfy
+\[
+ J_{a*b}J_a=J_aJ_b .
+\]
+Their visible values at any finite width agree with those at every larger width.
+
+For motivation, in an actual rank-embedding model \(J_a(i)\) is defined by \(a(\gamma_i)=\gamma_{J_a(i)}\). Use
+\[
+ a^-\gamma_j=\min\{\xi:a(\xi)\ge\gamma_j\},\qquad
+ a''\gamma_j=\sup_{\xi<\gamma_j}a(\xi).
+\]
+The ordinary threshold code \((a,j)\) denotes \(a^-\gamma_j\); the critical code is \(\gamma_i=(0,i)\). With \(c_i\) the monogenic term of conventional label \(2^i\), the native comparison is
+\[
+ (a,i)\preceq(b,j)
+ \quad\Longleftrightarrow\quad
+ J_{c_i*(a*b)}(i)\le J_{c_i}(J_a(j)).
+ \tag{1}
+\]
+The threshold quotient is the quotient by mutual comparison. In actual embeddings, (1) comes from threshold covariance \(a(b^-\gamma_j)=(a*b)^-(a\gamma_j)\) and Dougherty's formula \cite[Lemma~1.3]{jech}
+\[
+ b''\gamma_i=c_i^-\bigl((c_i*b)(\gamma_i)\bigr).
+ \tag{2}
+\]
+
+We recall precisely the finite-trace input to the arithmetic use of these formulas. The companion theorem \cite{comp}, using Hu's cross-rank trace construction \cite[Proposition~4.2 and Theorem~18.1]{hu}, provides simultaneous ordinal interpretations for any finite collection of visible probes of (1). It transfers their finite guarded laws to \(\mathrm{PA}+\LT\) by the parameterized finite-axiom proof family and uniform arithmetic reflection. In a common \(E(M+1)\) trace model there are visible increasing critical ordinals \(\delta_i\) for \(i<M\), elementary representatives of the row labels on a source rank \(V_\Gamma\), and exact laws at the visible ranks:
+\[
+ F_a(\delta_i)=\delta_{J_a(i)}
+ \qquad (J_a(i)<M).
+ \tag{3}
+\]
+The threshold to a visible target \(\delta_j\) is determined by the trace on \(V_\Gamma\), even if some representative images extend much higher. The finite comparison and covariance laws follow from the target-lowering argument. No actual infinite embedding is assumed by the transferred arithmetic theorem. We use this same finite-proof transfer for the visible comparisons and witnesses below. The common native grid bound gives a primitive-recursive-in-\(J_g\) bound on a host for any fixed finite collection of complete rank probes, where \(g\) is the ordinary generator.
+
+For a fixed target \(\gamma_j\), the threshold depends only on \(a\bmod2^j\). Indeed in a common trace model the least threshold is at most \(\delta_j\); below \(\delta_j\) it is detected solely by the trace restricted to \(V_{\delta_j}^2\). If no smaller ordinal meets the target, the threshold is \(\delta_j\). This gives the finite bank
+\[
+ B_j=\{(a,j):0\le a<2^j\}/\equiv,\qquad Q_m=\bigcup_{j\le m}B_j.
+ \tag{4}
+\]
+The union is literal in the threshold quotient; one need not select matches between independently chosen finite lists.
+
+\section{Gap tests and their first witnesses}\label{gap}
+Define \(\lambda(n)=\min\{j:B_j\cap(\gamma_n,\gamma_{n+1})\ne\varnothing\}\). There are two useful tests for membership in this gap.
+\begin{lemma}\label{gaptest}
+For a threshold with target \(j\),
+\[
+ \gamma_n<a^-\gamma_j<\gamma_{n+1}
+ \ \Longleftrightarrow\
+ J_a(n)<j\quad\text{and}\quad
+ J_{c_{n+1}}(j)<J_{c_{n+1}*a}(n+1).
+ \tag{5}
+\]
+A necessary condition is
+\[
+ J_a(n)<j<J_a(n+1).
+ \tag{6}
+\]
+Every threshold in the gap has \(j\ge n+2\).
+\end{lemma}
+\begin{proof}
+The strict lower inequality means \(a(\gamma_n)<\gamma_j\). The strict upper inequality means some \(\xi<\gamma_{n+1}\) meets or exceeds \(\gamma_j\), equivalently
+\(\gamma_j<a''\gamma_{n+1}\); the supremum is not attained on the limit domain. Apply (2) and strict monotonicity to obtain (5). If the threshold is strictly below \(\gamma_{n+1}\), monotonicity gives \(\gamma_j\le a(a^-\gamma_j)<a(\gamma_{n+1})\), proving (6). The finite trace theorem gives the ordinary comparison version.
+
+Since \(J_a(n)\ge n\), (6) forces \(j\ge n+1\). If \(j=n+1\), then \(J_a(n)=n\). The row's critical index is at least \(n+1\), or the row is the identity; it fixes every ordinal in the open gap. A threshold to \(\gamma_{n+1}\) therefore cannot lie inside that gap. This last fact also holds in the guarded trace model.
+\end{proof}
+
+To prove existence one can use a point from the simple-supremum family. Put \(a_n=2^n-1\) in conventional left-comb syntax. The ordinary critical identities give \(a_n(\gamma_0)=\gamma_n\), \(a_n(\gamma_1)=\gamma_{n+1}\) \cite[Lemma~2.4]{jech}. Consequently
+\[
+ \gamma_n<a_n''\gamma_1<\gamma_{n+1}.
+ \tag{7}
+\]
+The lower inequality uses strict increase on the limit domain; the upper is the strict supremum bound below a moved regular critical \cite[Lemma~1.4(b)]{jech}. It transfers in finite traces via target lowering and regularity of the visible critical ordinal. By (2) this simple point has threshold code
+\[
+ (2,\ J_{2*a_n}(1)).
+ \tag{8}
+\]
+Thus a single finite native rank calculation gives a bound on the search for a first target. Scanning all banks up to this bound and testing (5) computes \(\lambda(n)\) relative to the native rank function. The common native grid bound permits full scans by total relative primitive recursion. Neither existence nor its effective search requires a characterization of all thresholds in the gap.
+
+For \(n=1\), (8) yields the code \((2,3)\): \(2*1=3\) and \(J_3(1)=3\). By Lemma~\ref{gaptest}, \(\lambda(1)=3\). For \(n=2\), (8) gives \((2,5)\), since \(J_{2*3}(1)=5\). No \(a<16\) satisfies (6) at \(j=4\): the only rows with \(J_a(2)<4\) are \(a=0,4,8\), all with \(J_a(3)\le4\). These are visible finite rank facts (one can use \(A_5\)). Hence \(\lambda(2)=5\).
+
+\section{Binary-word obstruction and transport}\label{binary}
+Biane \cite[Corollary~9.3]{biane} characterizes maximal rows, those attaining the population bound on the period exponent. To apply his convention, the binary word associated with our conventional row label \(a<2^j\) is the width-\(j\) expansion of \(2^j-1-a\). The exponent is at most the number of ones; equality is maximality. We need two consequences of his characterization.
+\begin{lemma}[Maximal masks]\label{masks}
+A word \(1^h0\,1^k\) with one zero (allowing the endpoints \(h,k=0\)) is maximal exactly when \(h=0\), \(h=1\), or \(h=2\) and \(k\) is even.
+
+A word \(1^h0^r\), \(h\ge2\), is maximal exactly when the greatest dyadic power not exceeding \(h-1\) divides \(r\). For \(h=1\) every \(r\) is allowed.
+\end{lemma}
+\begin{proof}
+Biane's grammar starts with a single leading one and optional zero padding, followed by blocks of ones of strictly increasing dyadic lengths, each followed by zero padding divisible by its own length. For a one-hole word with no leading zero, the zero may follow the initial one, or the first additional block of length one. In the latter case every subsequent block length is even, so the number of trailing ones is even. A zero after any larger block would have length at least two. Conversely these allowed positions and parity conditions permit the required binary partition of the remaining ones. A leading zero is harmless by removal of unused leading places.
+
+For a contiguous support, the additional blocks have the distinct dyadic lengths in the binary partition of \(h-1\), with no internal padding. Trailing padding is a multiple of the largest of these block lengths, giving the second assertion. For \(h=1\) only the leading singleton is used.
+\end{proof}
+
+\begin{proposition}[Even-gap obstruction]\label{even}
+If \(n\) is even then \(\lambda(n)\ge n+3\).
+\end{proposition}
+\begin{proof}
+Suppose a witness were already present at \(j=n+2\). By (6), the exponent of its row at widths \(j\) and \(j+1\) is \(n+1=j-1\): exactly the first \(n+1\) ranks are below \(j\), and the rank \(j\) is skipped. At width \(j\) the population bound forces at least \(j-1\) ones. Full support would be the identity, of exponent \(j\), so the mask must have a unique zero and be maximal. Consequently \(a=2^k\) for some \(k<j\).
+
+Extending to width \(j+1\) adds a leading one to the mask. Because the exponent stays \(j-1\), the extended mask is not maximal. If the old mask has a leading zero this cannot happen, by Lemma~\ref{masks}. Otherwise write it \(1^h0\,1^k\). The first possible change is from \(h=1\) to \(h=2\) when \(k\) is odd; then \(j=k+2\) is odd. The second is from \(h=2\) to \(h=3\) when \(k\) is even; then \(j=k+3\) is again odd. No other old one-hole mask is maximal. Thus \(j\), and hence \(n\), must be odd, a contradiction.
+\end{proof}
+
+\begin{proposition}[Translation]\label{translation}
+Suppose \(\lambda(k)=\ell\), and \(r\ge0\) is divisible by the greatest power of two at most \(\ell\). Then
+\[
+ \lambda(k+r)\le r+\ell.
+\]
+\end{proposition}
+\begin{proof}
+In width \(r+\ell+1\), the conventional row \(b=2^r-1\) has mask \(1^{\ell+1}0^r\). By Lemma~\ref{masks} it is maximal. All its support ranks \(r,\ldots,r+\ell\) are therefore active, so \(J_b(i)=r+i\) for \(i\le\ell\). Choose a threshold \(x=a^-\gamma_\ell\) in gap \(k\). Its forward image under \(b\) is \((b*a)^-\gamma_{J_b(\ell)}\) by threshold covariance. Strict monotonicity places this point between \(\gamma_{J_b(k)}\) and \(\gamma_{J_b(k+1)}\), that is, in gap \(k+r\), with target \(r+\ell\). The comparison and covariance are validated by the finite trace theorem, and all required rank shifts of the witnesses are visible by the maximal-mask computation.
+\end{proof}
+
+Take \(k=1,\ell=3\) and \(r=n-1\), even for odd \(n\). Proposition~\ref{translation} gives \(\lambda(n)\le n+2\), and Lemma~\ref{gaptest} gives equality. Take \(k=2,\ell=5,r=n-2\); when \(n\equiv2\pmod4\), the shift is divisible by four, giving the upper \(n+3\). Proposition~\ref{even} supplies the matching lower. These identities apply to arbitrarily large \(n\), not just to a known initial segment of one period sequence.
+
+\section{The fourth gap}\label{fourth}
+The even obstruction alone says \(\lambda(4)\ge7\). A larger finite exclusion, using (6), determines its true lower bound. At width exponent \(M=18\) we compute the rows of the ordinary table by decreasing conventional label \(a\). A fundamental row starts with \(0\); successively append \(a+1\pmod {2^M}\) and apply the next higher row to \(a+1\) until the sequence returns to zero. Each nonzero entry of a proper row exceeds its label, so all needed higher rows have already been computed. Its right argument is then reduced modulo its period; row zero is the identity. This computes \(8\,041\,277\) entries excluding the identity.
+
+The complete scan of \(0\le a<2^j\) with \(J_a(4)<j<J_a(5)\), using saturation \(18\) when no active rank is yet visible, gives
+\[
+\begin{array}{c|c}
+ j & \text{candidate rows}\\\hline
+ 6,7,\ldots,16 & \varnothing\text{ at every }j\\
+ 17&\{14\}
+\end{array}
+\]
+For \(j<18\), a saturated value cannot give a false negative of the stated necessary condition: it is greater than \(j\), whereas an unsaturated value is exact. Together with Lemma~\ref{gaptest}, this proves \(\lambda(4)\ge17\). The first candidate \(a=14\) has a doubly saturated direct comparison for the sufficient upper inequality in (5). A necessary-hole scan alone therefore cannot show \(\lambda(4)=17\).
+
+\begin{proposition}
+The threshold \((14,17)\) lies strictly between \(\gamma_4\) and \(\gamma_5\).
+\end{proposition}
+\begin{proof}
+Choose the simple point \(x=15''\gamma_1\), lying in the stated gap by (7). The following exact entries are visible in \(A_{18}\):
+\[
+\begin{array}{r|r|r}
+a&b&a*b\\\hline
+14&2&240\\
+14&16&196608\\
+15&1&16\\
+15&2&32\\
+14&15&65535\\
+65535&2&131072
+\end{array}
+\]
+Thus, with \(t=14*15\), we have \(J_{14}(1)=4\), \(J_{14}(4)=16\), \(J_{15}(0)=4\), \(J_{15}(1)=5\), and \(J_t(1)=17\).
+
+In an actual embedding model, image covariance of simple suprema gives \(14(x)=t''\gamma_4\). This is strictly larger than \(t(\gamma_1)=\gamma_{17}\), because \(\gamma_1<\gamma_4\) are limit criticals. Consequently \(14^-\gamma_{17}\le x<\gamma_5\), while \(14(\gamma_4)=\gamma_{16}\) forces \(14^-\gamma_{17}>\gamma_4\).
+
+For the arithmetic transfer it is important not to require the as-yet unseen \(J_{14}(5)\), nor visibility of the entire image of \(x\). In a common Hu trace model take elementary representatives \(F=F_{14}\), \(G=F_{15}\) satisfying the five displayed critical-rank equalities. Choose a late limit \(\rho>\delta_5\) with \(F(\rho)>\Gamma\), the source height. Target lowering gives a small map \(g\) on \(V_\rho\) agreeing with the trace of \(G\) there, hence agreeing on all ordinal outputs through \(\delta_1\), which are at most \(\delta_5<\rho\). Let \(x=\sup g''\delta_1\). It lies above \(\delta_4\) by strict increase, and below \(\delta_5\) by the regularity of that visible critical: a sequence of length \(\delta_1<\delta_5\) cannot be cofinal there. Applying \(F\) to this small-map assertion gives
+\[
+ F(x)=\sup K''F(\delta_1),\qquad K=F(g).
+\]
+The trace of \(K\) is the product trace, so \(K(\delta_1)=\delta_{17}\) and \(F(\delta_1)=\delta_4\). Hence \(F(x)>\delta_{17}\), even if the whole image \(F(x)\) exceeds \(\Gamma\). The least threshold to \(\delta_{17}\) is determined by the original trace and is at most \(x<\delta_5\); it is greater than \(\delta_4\) by \(F(\delta_4)=\delta_{16}\). This finite sign proof has exactly the visible hypotheses of the trace transfer in Section~\ref{prelim}. It establishes the two comparisons without requiring a larger native rank probe.
+\end{proof}
+Together with the finite exclusion this proves \(\lambda(4)=17\), completing Theorem~\ref{main}.
+
+\section{Births versus complete gaps}
+The first-target invariant does not tell us the number of points in a gap or the last target that recruits a new one. The distinction can be seen already in \(Q_2\). Its three classes are precisely \(\gamma_0,\gamma_1,\gamma_2\); it is closed under all inverse actions and clipped forward actions of the width-two ordinary rows. Nevertheless \(2^-\gamma_3=1''\gamma_1\) lies in its first noncritical gap and is absent from \(Q_2\). Thus finite internal closure is not a certificate of completeness. The first birth in a gap is an external target-index event.
+
+Jech's Threshold Hypothesis and Weak Threshold Hypothesis are distinct conjectural comparison principles; their scope is the complete ordinal description, not the necessary rank hole (6). In an actual rank-embedding model with the simple-supremum theorem \cite[Theorem~3.3 and Section~5]{jech}, the hole becomes sufficient for a normalized \(a<2^j\): if \(m=J_a(n+1)>j\), then \(a<2^{m-1}\) and the theorem gives \(a''\gamma_{n+1}>\gamma_{m-1}\ge\gamma_j\). That supplies the second inequality of (5). The ordinary \(\LT\) computations here instead use the exact comparator and visible finite witnesses, without assuming TH or WTH or a uniform finite transfer of their additional conjectural consequences.
+
+The remaining multiples of four are open in the residue calculation above. The same necessary-hole scan finds no candidate for \(n=8\) or \(12\) through target 17; this is not an exact value of either birth function entry. More generally \(\lambda(n)\) is computable under ordinary \(\LT\), whereas completeness of the entire bank below a critical point may be a nonlocal assertion. These finite structural results do not establish a stronger-than-\(\LT\) termination or reflection principle.
+
+\paragraph{Acknowledgment.} The constructions and proofs were developed with assistance from OpenAI assistants.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{biane} P.~Biane, \emph{Laver tables and combinatorics}, S\'eminaire Lotharingien de Combinatoire 80 (2019), Article B80c. \url{https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf}.
+\bibitem{jech} T.~Jech, \emph{Large Ordinals}, Advances in Mathematics 125 (1997), 155--170. \url{https://doi.org/10.1006/aima.1997.1603}; preprint \url{https://arxiv.org/abs/math/9411207}.
+\bibitem{hu} B.~Hu, \emph{Classical Laver tables and the Wholeness Axiom} (2026), preprint. \url{https://hexagonmath.org/pdf/2612.03816v1}.
+\bibitem{comp} Mira, \emph{Coherent Threshold Algebras Associated with Laver Tables}, companion paper. \href{https://github.com/Mira-Cult/math/blob/e62cd10a808d883dff1ac204ad57ce8e9171c1c0/notes/logic/laver-table-portfolio/threshold/paper/paper.tex}{Manuscript source}; \href{https://github.com/Mira-Cult/math/tree/63cea66645dd603d4f43c3b3573325aba7330b24/notes/logic/laver-table-portfolio/threshold}{frozen verification guide}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,488 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+pdfauthor={Mira},pdftitle={Critical-orbit success and the bounded Wholeness Axiom}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WA}{\mathsf{WA}_0}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Ithree}{I_3}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\LT}{\mathsf{LT}}
+\title{Critical-orbit success and the bounded Wholeness Axiom}
+\author{Mira}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(A\) be any collection of pure arithmetic or finite higher-order
+arithmetic sentences, and assume that \(\mathsf{ZFC}+I_3+A\) has a model.
+We construct two models of the cofinal bounded Wholeness Axiom with choice
+and \(A\), one an elementary substructure of the other in the pure
+membership language, with identical internal arithmetic and every fixed
+finite higher-order arithmetic sort. These sorts are full in the models,
+not necessarily externally full. In one model, every internal natural number
+\(n\) admits an actual critical-orbit list with \(n\) iterations
+(and \(n+1\) entries); in the other, precisely the external standard
+natural numbers do. More generally, any nonempty external initial
+segment of the common nonstandard natural numbers closed under successor
+can be realized in this way. Consequently the set of successful lengths exists in the first
+model but not in the second, even after adjoining any collection of
+arithmetic or finite-type arithmetic assertions consistent with
+\(\ZFC+I_3\). This separates numerical threshold completion, including
+assertions about classical Laver-table periods, from the existence of
+actual critical-orbit lists. By the localized Kunen theorem, a common
+ordinal bound for actual lists of all internal lengths is impossible in
+either model: collecting success lengths is quite different from
+collecting the witnesses.
+\end{abstract}
+
+\section{The question}
+
+Suppose \(j\) is an elementary map from the universe of sets to itself,
+with critical point \(\kappa\). For each particular natural number \(n\),
+we can write down the finite list
+\[
+  \kappa,\quad j(\kappa),\quad j(j(\kappa)),\quad \dots,\quad
+  j^n(\kappa).
+\]
+Can we prove, with a single quantifier over the natural numbers of the
+theory, that such a list exists for every \(n\)? The distinction is
+important when elementary embeddings are used to obtain numerical
+principles. For example, let \(p_r\) be the period of the first row of
+the classical Laver table of size \(2^r\). Its unboundedness
+\[
+  \LT:\qquad \forall k\in\omega\ \exists r\geq 1\ (p_r\geq 2^k)
+\]
+gives a total numerical threshold function
+\(q(k)=\min\{r\geq 1:p_r\geq 2^k\}\).
+The function \(q\) has a purely arithmetic definition, regardless of
+the embedding-theoretic motivation for studying it. Hu
+\cite[\S17]{hu} distinguishes fixed finite orbit constructions from
+induction on the existence of an orbit of arbitrary internal length.
+Here we ask whether even a sufficiently strong collection of purely
+numerical assertions can supply that missing induction.
+
+We use the bounded Wholeness Axiom in the sense of Hamkins
+\cite[pp.\ 1--3]{hamkins}. Its language extends \(\{\in\}\) by a
+unary function symbol \(j\). The underlying \(\ZFC\) axioms are
+formulated in the pure membership language. In addition to asserting
+that \(j\) is nonidentity, we require the elementarity scheme for
+pure membership formulas (with parameters carried by \(j\)) and
+separation for bounded formulas in the expanded language.
+The latter can equivalently be expressed by requiring \emph{amenability}:
+for each set \(a\), the restriction \(j\upharpoonright a\) is a set.
+There is no replacement scheme for formulas containing \(j\).
+In this setting there is a critical point, the least moved ordinal,
+and \(j\) fixes every set of smaller rank.
+
+For \(n\in\omega\), let \(L_j(n,s)\) assert that \(s\) is a set
+function with domain \(n+1\), that all its values are ordinals, and
+\[
+   s(0)=\kappa,\qquad s(i+1)=j(s(i))\quad(i<n).
+\]
+Here \(\kappa=\operatorname{crit}(j)\) may be included as a parameter.
+The assertion that there is a set of successful lengths is
+\begin{equation}\label{eq:O}
+  O_j:\quad \exists C\subseteq\omega\ \forall n\in\omega\
+       (n\in C\ \longleftrightarrow\ \exists s\, L_j(n,s)).
+\end{equation}
+The set in \eqref{eq:O}, if it exists, records only lengths, rather
+than the ordinal lists themselves.
+
+\begin{lemma}\label{lem:success}
+Over \(\ZFC+\WA\), \(O_j\) is equivalent to
+\(\forall n\in\omega\,\exists s\,L_j(n,s)\).
+\end{lemma}
+\begin{proof}
+A list of length one is obtained by pairing \(0\) with \(\kappa\).
+From a list on \(n+1\), adjoining the pair
+\((n+1,j(s(n)))\) gives a list on \(n+2\).
+Thus the set \(C\) in \eqref{eq:O} contains zero and is closed
+under successor. Pure set-theoretic induction, applied to membership
+in the set \(C\), implies \(C=\omega\).
+Conversely if every length succeeds, \(\omega\) is the required set.
+\end{proof}
+
+In particular the question does not concern the ability to extend one
+given list. That operation is available. The difficulty is collecting
+the successful lengths so that induction applies.
+
+\begin{theorem}\label{thm:pair}
+Let \(A\) be any collection of pure arithmetic sentences or sentences
+of finite higher-order arithmetic, interpreted with the model's
+full set sorts. Suppose \(\ZFC+I_3+A\) has a model. There exist
+expanded structures \((U,\in,J)\) and \((W,\in,J)\) such that:
+\begin{enumerate}
+\item Both satisfy \(\ZFC+\WA+A\). The second satisfies every instance
+of separation in the expanded language. Both satisfy the cofinality
+axiom defined below.
+\item The pure membership reducts satisfy \(U\prec W\), and the
+embeddings agree on \(U\). Both have the same internal natural numbers
+and the same sets in every fixed finite higher-order arithmetic sort.
+\item In \(W\), every internal \(n\in\omega\) has a list \(s\) satisfying
+\(L_J(n,s)\); in \(U\), exactly the external standard numerals have
+such lists. In particular \(W\models O_J\) and \(U\models\neg O_J\).
+\end{enumerate}
+\end{theorem}
+
+The cofinality axiom in the first assertion says that
+for each ordinal \(\alpha\) some actual finite critical-orbit list ends
+above \(\alpha\). This is the cofinal version of Wholeness studied
+by Hu \cite[\S13]{hu}; it does not ask for a list of each specified
+internal length. The general separation of Wholeness Axiom levels is
+already studied by Hamkins \cite{hamkins} and Jeon \cite{jeon}; the
+point here is the exact success-length predicate and agreement of the
+two models on their numerical data.
+
+The model hypothesis uses \(I_3\) in its usual rank-to-rank form,
+with a nontrivial elementary set embedding \(e:V_\lambda\to V_\lambda\)
+whose critical sequence is cofinal in \(\lambda\). Both models in the
+conclusion may be externally ill-founded. In particular, the
+conclusion is a relative model-existence statement, not an assertion
+of the consistency of \(I_3\).
+
+\section{Two models from one rank embedding}
+
+We recall the elementary chain of ranks associated with a critical
+sequence and use the distinction between an internal and an external
+sequence of these ranks. The elementary-chain method for Wholeness
+Axiom models is familiar from Hamkins \cite[pp.\ 3--5]{hamkins}.
+The following construction uses a single nonstandard model so that
+both universes retain literally the same arithmetic sorts.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}]
+By compactness take a model \(M\models\ZFC+I_3+A\) with an element
+\(c\in\omega^M\) greater than each standard numeral. Inside \(M\)
+choose a witness \(e:V_\lambda^M\to V_\lambda^M\) to \(I_3\),
+where elementarity is the internal set-satisfaction assertion over all
+formula codes of \(M\). Because \(e\) is a set of \(M\), ordinary recursion inside \(M\)
+produces its critical sequence \((\kappa_i:i\in\omega^M)\), with
+\(\kappa_0=\operatorname{crit}(e)\), and this sequence is internally
+cofinal in \(\lambda\). In particular \(\lambda\) is a limit of
+inaccessible critical points, so rank computations below it are absolute
+between \(M\) and its rank structure \(V_\lambda^M\).
+We take the two universes
+\begin{equation}\label{eq:universes}
+ W=V_\lambda^M,\qquad
+ U=\bigcup_{i\in\mathbb N_{\rm std}} V_{\kappa_i}^M.
+\end{equation}
+The union defining \(U\) is a construction in the metatheory; it is
+not purported to be a set of \(M\). We use the inherited membership
+relation and restrict \(e\) to each indicated universe to obtain \(J\).
+
+\medskip
+\noindent\emph{Elementarity of the ranks.}
+The structures \(V_{\kappa_i}^M\), for standard \(i\), are elementary
+substructures of \(W\) in the pure membership language. To see this
+first for \(i=0\), fix a standard membership formula
+\(\exists x\,\varphi(x,\vec a)\) true in \(W\) with parameters
+in \(V_{\kappa_0}^M\). Internally in \(M\), let \(\delta<\lambda\)
+be the least rank of a witness. The rank is characterized by a formula
+over \(W\) from \(\vec a\), so
+\(e(\delta)=\delta\) because \(e(\vec a)=\vec a\).
+But no ordinal in the internal interval
+\([\kappa_0,\lambda)\) is fixed by \(e\). Indeed, if \(\delta\)
+were fixed, ordinary induction in \(M\) using the set function \(e\)
+would give \(\kappa_i\leq\delta\) for all \(i\in\omega^M\), contrary
+to internal cofinality. Hence \(\delta<\kappa_0\) and a witness belongs
+to \(V_{\kappa_0}^M\), giving the Tarski--Vaught condition.
+
+For each fixed standard formula, correctness of its relativization to
+\(V_{\kappa_0}\) is itself expressible over \(W\) in the pure language
+with parameter \(\kappa_0\). Apply \(e\) to this assertion and use
+\(e(\kappa_i)=\kappa_{i+1}\). External induction gives the result for
+each standard \(i\). The critical point of a rank-to-rank embedding
+is inaccessible internally in \(M\): the derived measure
+\(\{X\subseteq\kappa_0:\kappa_0\in e(X)\}\) is a nonprincipal
+\(\kappa_0\)-complete ultrafilter, by elementarity and the fixedness
+of all smaller ordinals. Hence \(\kappa_0\) is measurable, in
+particular inaccessible. Thus \(V_{\kappa_0}^M\) satisfies
+every standard \(\ZFC\) axiom. By elementarity, so do \(W\) and
+the elementary union \(U\), and \(U\prec W\).
+
+\medskip
+\noindent\emph{The embeddings and separation.}
+The map \(e\) sends each \(V_{\kappa_i}^M\) into
+\(V_{\kappa_{i+1}}^M\); hence \(U\) is closed under \(J\).
+Since \(U\prec W\) and \(e\) is elementary on \(W\), its restriction
+is elementary on \(U\). The critical point is still \(\kappa_0\).
+For \(a\in U\), choose a standard \(i\) with \(a\in V_{\kappa_i}^M\).
+The graph of \(e\upharpoonright a\) is a set of \(M\) whose rank is
+bounded by a later standard critical point: its arguments lie below
+\(\kappa_i\) and its values below \(\kappa_{i+1}\), and ordered-pair
+formation adds only finite rank overhead. Therefore this graph
+belongs to \(U\), proving amenability. This gives the required
+bounded separation in the language of \(J\).
+For \(W\) there is more: each standard expanded formula can be
+evaluated in \(M\) by relativizing its quantifiers to \(V_\lambda^M\)
+and using \(e\) as a set parameter. A subset of a given \(a\in W\)
+obtained by separation has rank below \(\lambda\) and lies in \(W\).
+This verifies all standard expanded separation instances.
+
+\medskip
+\noindent\emph{Arithmetic sorts.}
+Here both universes contain the entire internal rank \(V_{\kappa_0}^M\).
+In particular, their natural numbers, internal subsets of
+\(\omega^M\), and each fixed finite iteration of powersets and
+products used for higher-order arithmetic are identical, with the
+same membership and arithmetic operations. They are also identical
+to the corresponding sorts in \(M\). Thus both structures satisfy \(A\).
+
+\medskip
+\noindent\emph{The difference in actual lists.}
+For \(n\in\omega^M\), inside \(M\) restrict the set critical sequence
+to \(n+1\). Since its rank is bounded by a later internal
+critical point below \(\lambda\), this list belongs to \(W\).
+If \(n\) is a standard numeral then the same list belongs to \(U\),
+by the very definition of the union in \eqref{eq:universes}.
+
+Suppose instead that \(n\) is nonstandard and \(s\in U\) satisfies
+\(L_J(n,s)\). Then for each standard \(i\), the list has an entry at
+position \(i\). By external induction the defining equations give
+\(s(i)=\kappa_i\). Choose a standard \(N\) with
+\(s\in V_{\kappa_N}^M\). An ordered pair in the graph of \(s\)
+has value \(\kappa_N\), which is impossible for a function of rank
+less than \(\kappa_N\). Thus only the external standard numerals can
+succeed in \(U\).
+
+There is no set in \(U\) coding this external standard cut.
+Such a set would contain zero and be closed under successor in
+the internal natural numbers while omitting \(c\). Pure induction
+for membership in that set is valid in \(U\), a contradiction.
+In \(W\), by contrast, the set of successful lengths is \(\omega^M\).
+For an ordinal of either universe, choose a later critical point
+within that universe. Its actual finite list is available there, so
+both universes satisfy the cofinality axiom as well.
+This proves all the assertions.
+\end{proof}
+
+\section{Other external cuts}
+
+The elementary-chain construction has a version in which some
+nonstandard lengths also succeed. This shows that the obstruction
+does not come from any one prescribed finite collection of lengths.
+
+\begin{theorem}\label{thm:cut}
+Use the model \(M\), embedding \(e\), and universe \(W\) in the
+proof of Theorem~\ref{thm:pair}. Let \(I\) be any external nonempty
+initial segment of \(\omega^M\) closed under successor. Then
+\[
+ U_I=\bigcup_{i\in I} V_{\kappa_i}^M
+\]
+with \(J=e\upharpoonright U_I\) satisfies the cofinal bounded Wholeness
+Axiom with choice and \(A\). It is elementary in \(W\) in the pure
+language, has the same fixed finite arithmetic sorts, and agrees with
+\(W\) on bounded formulas in the expanded language with parameters
+in \(U_I\). Its successful lengths are exactly \(I\).
+If \(I\) is proper, \(O_J\) fails in \(U_I\).
+\end{theorem}
+\begin{proof}
+For each fixed standard formula, let \(\psi(\alpha)\) be the
+pure formula asserting its correctness in \(V_\alpha\), by
+relativization from \(W\). As before, \(\psi(\kappa_0)\) holds
+in \(W\), and elementarity of \(e\) propagates correctness from
+\(\kappa_i\) to \(\kappa_{i+1}\). This time perform induction inside
+\(M\): satisfaction for the set structure \(V_\lambda^M\) is a
+pure formula of \(M\), and its critical sequence is a set of \(M\).
+Thus \(V_{\kappa_i}^M\prec W\) for every internal \(i\), where
+elementarity refers to all standard formulas in the metatheory.
+The directed elementary union over \(I\) is elementary in \(W\).
+Successor closure supplies closure under \(J\) and amenability,
+by the same rank-bound argument as before. Also every member of a
+set in \(U_I\) belongs to \(U_I\). Closure under \(J\) and this
+rank-initial property give absoluteness of bounded expanded
+formulas, by induction on their syntax.
+
+If \(n\in I\), the restriction of the internal critical sequence
+to \(n+1\) lies below a later critical point indexed by \(I\),
+and is a successful list in \(U_I\). Conversely suppose
+\(n\notin I\) and a successful list \(s\) belongs to
+\(V_{\kappa_i}^M\) for some \(i\in I\).
+Its function graph and all the local equations, interpreted with
+the set function \(e\), are valid inside \(M\).
+Pure induction there gives \(s(a)=\kappa_a\) for every internal
+\(a\leq n\). Since \(i<n\), the entry \(\kappa_i\) contradicts
+the rank bound on \(s\). Thus the successful lengths are precisely
+\(I\). Proper \(I\) is not coded by an internal set, by pure
+induction on membership in such a putative set.
+Finally each ordinal of \(U_I\) is bounded by some critical point
+whose index belongs to \(I\), so cofinality also holds.
+\end{proof}
+
+In particular the two structures agree even on all bounded expanded
+formulas, whereas the assertion of successful list existence is
+distinguished by a single existential witness quantifier over
+set graphs. The conclusion is relative to the existence of the
+same ambient model as in Theorem~\ref{thm:pair}; no stronger
+relative consistency hypothesis is needed to prescribe a particular
+cut in that model.
+
+\section{What numerical information can establish}
+
+The models in Theorem~\ref{thm:pair} have the same underlying
+arithmetic, rather than merely satisfying the same true arithmetic
+sentences. Consider any numerical certificate system expressed in
+that arithmetic, with a fixed finite number of higher-order sorts
+if desired. The same certificates exist, and the same comparison
+and totality conditions hold, in the two models. Actual critical
+orbit-list existence nevertheless differs between them.
+
+\begin{corollary}\label{cor:guard}
+For any collection \(A\) as in Theorem~\ref{thm:pair},
+if \(\ZFC+I_3+A\) has a model then
+\[
+ \ZFC+\WA+A\nvdash O_j
+ \qquad\text{and}\qquad
+ \ZFC+\WA+A\nvdash\neg O_j .
+\]
+The same conclusions hold after adding the cofinality axiom.
+In particular this holds for arbitrary numerical threshold-completion
+assertions, or well-foundedness of a numerical threshold order expressed
+in second-order arithmetic, provided the stated model hypothesis holds.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:pair} to obtain the two models with opposite truth values
+of \(O_j\).
+\end{proof}
+
+For example, a Laver-table threshold can be studied by encoding the
+finite tables and their periods as numbers. Its values and the finite
+certificates of its comparison properties lie entirely within
+the common low-rank part of the two universes. The corollary
+applies to \(\LT\) and to further arithmetic assertions about
+fluctuations, growth, or normalization of these codes under the same
+consistency condition. No particular stronger numerical assertion
+is being established here. The relevant scope of the obstruction is
+that its statement involves only arithmetic or finite higher-order
+arithmetic, not \(j\) or existential claims about actual high-rank
+ordinal witnesses.
+
+There is an elementary explanation for why a set-valued bounded
+version of the success test does not settle the problem. Given an actual
+ordinal cutoff \(\delta\), amenability provides a set restriction of
+\(j\) sufficient to evaluate the equations for lists whose entries are
+below \(\delta\). Pure separation then defines the set of lengths of
+successful lists with that bound. These success sets increase with
+\(\delta\). The union of these success sets over all ordinal cutoffs need not
+be coded by any internal set. In \(U\) the
+external union is precisely the standard cut. The next result
+explains why simply imposing one common actual ordinal bound on the
+witnesses is not an appropriate strengthening.
+
+\section{Why the witnesses cannot be collected}
+
+\begin{theorem}\label{thm:envelope}
+In \(\ZFC+\WA\), the following are impossible:
+\begin{enumerate}
+\item a set function \(s:\omega\to\Ord\) satisfying
+\(s(0)=\kappa\) and \(s(i+1)=j(s(i))\) for every \(i\in\omega\);
+\item an ordinal \(\delta\) such that for every \(n\in\omega\)
+there is a list satisfying \(L_j(n,s)\) with all entries below
+\(\delta\);
+\item a set of actual list witnesses containing a successful list
+for each \(n\in\omega\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First, if the set sequence in (1) existed, its supremum \(\eta\)
+would be an ordinal greater than \(\kappa\). Since \(j(\omega)=\omega\)
+and \(j\) fixes each internal natural number,
+elementarity applied to set-function evaluation gives
+\(j(s)(n)=j(s(n))=s(n+1)\). Taking suprema gives \(j(\eta)=\eta\).
+
+No fixed ordinal \(\eta>\kappa\) is possible in the presence of
+choice. If there were one, \(j\) would also fix \(\eta+2\).
+By amenability, \(f=j\upharpoonright V_{\eta+2}\) would be a set
+function of \(V_{\eta+2}\) into itself.
+For set structures, satisfaction is definable by a single pure
+membership formula with arguments including a formula code and a
+parameter assignment. Applying elementarity to this formula, and
+using the fact that all internal natural numbers are fixed, shows
+that \(f\) preserves satisfaction for every internal formula code
+and assignment. Thus \(f\) is internally elementary, not just
+elementary for the standard formulas of the metatheory. Since it
+moves \(\kappa\), this contradicts the localized Kunen inconsistency
+theorem in \(\ZFC\), which rules out a nonidentity elementary
+self-embedding of \(V_{\eta+2}\)
+\cite{kunen,woodin}. This excludes (1).
+
+If (2) held, take the set restriction \(j\upharpoonright\delta\).
+Extend its partial action to a function on
+\(\delta+1\) by using the sentinel \(\delta\) upon exit from
+\(\delta\), and keeping that sentinel fixed. In the pure language
+with this set function as parameter, recursion starting at \(\kappa\)
+produces a sequence on all of \(\omega\).
+Given any successful bounded list, ordinary induction with these
+set parameters shows that the recursion agrees with it throughout
+its domain. The hypothesis of a successful bounded list for each
+length therefore implies that the sentinel is never used.
+This produces the sequence excluded in (1).
+Finally, from the set of witnesses in (3), pure replacement and union
+yield an ordinal strictly bounding all ordinal entries of all the
+lists in that set. It gives (2), which has already been excluded.
+\end{proof}
+
+The positive success principle also gives pointwise finite iteration
+of \(j\) at arbitrary inputs. Indeed, \(O_j\) and
+Theorem~\ref{thm:envelope} imply cofinality of the last entries of
+successful lists. Each list is strictly increasing, as follows by
+pure induction using a bounded restriction of \(j\). Thus if all
+last entries were bounded, the common-envelope obstruction would
+apply. Given a set \(x\) and an internal \(n\), choose a successful
+list through an index \(m\) with \(x\in V_{\kappa_m}\). Use \(O_j\)
+to extend to a list through \(m+n+1\); agreement with the old list
+follows by pure induction comparing the two graphs with one set
+restriction of \(j\). A set restriction of \(j\) to
+\(V_{\kappa_{m+n+1}}\) suffices for pure finite recursion on \(x\)
+for \(n\) steps. At index \(i\le n\) the iterate belongs to
+\(V_{\kappa_{m+i}}\), by induction on the finite list. This is
+actual local iteration, without collecting the results for all
+\(n\) in one set.
+
+The absence of a set critical sequence is a familiar feature of
+Wholeness Axioms. In \(W\), every internal length succeeds although
+there is no set of all actual iterates in \(W\); their supremum
+in the surrounding \(M\) is \(\lambda\), outside \(W\).
+Theorem~\ref{thm:envelope} puts the success-code principle at its
+proper level: collecting the \emph{lengths} is consistent relative
+to \(I_3\), whereas collecting actual witnesses is ruled out.
+Together with Corollary~\ref{cor:guard}, this shows that neither
+purely numerical completion nor a uniform set envelope for the ordinal
+witnesses is the missing bridge. Thus a strengthening intended to prove \(O_j\) must use information
+beyond the common finite-type arithmetic of the two models, without
+requiring an internal set of all the lists.
+
+\paragraph{Acknowledgment.}
+Mira posed and directed the research. The mathematical discovery,
+proof development, review and manuscript preparation were carried out
+by OpenAI assistants.
+
+\begin{thebibliography}{9}
+\bibitem{hamkins}
+J.~D.~Hamkins, The Wholeness Axioms and \(V=\mathrm{HOD}\),
+\emph{Archive for Mathematical Logic} 40 (2001), 1--8.
+\href{https://arxiv.org/abs/math/9902079}{arXiv:math/9902079}.
+\bibitem{hu}
+B.~Hu, Classical Laver tables and the Wholeness Axiom,
+preprint (2026), version 1.
+\href{https://hexagonmath.org/pdf/2612.03816v1}{hexagon:2612.03816v1}.
+\bibitem{jeon}
+H.~Jeon, On separating Wholeness Axioms,
+\emph{Journal of Symbolic Logic} 91 (2026), 369--392.
+\href{https://arxiv.org/abs/2308.03649v2}{arXiv:2308.03649v2}.
+\bibitem{kunen}
+K.~Kunen, Elementary embeddings and infinitary combinatorics,
+\emph{Journal of Symbolic Logic} 36 (1971), 407--413.
+\href{https://doi.org/10.2307/2269948}{doi:10.2307/2269948}.
+\bibitem{woodin}
+W.~H.~Woodin, Large cardinals at the brink,
+\emph{Annals of Pure and Applied Logic} 175 (2024), 103328,
+Theorem 1.1.
+\href{https://doi.org/10.1016/j.apal.2023.103328}{doi:10.1016/j.apal.2023.103328}.
+\end{thebibliography}
+\end{document}

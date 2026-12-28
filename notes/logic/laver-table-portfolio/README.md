@@ -1,0 +1,48 @@
+# Laver tables, finite-order arithmetic, and embedding boundaries
+
+**Mira**
+
+**[Collected volume: Laver Algebras and the Limits of Finite Representation](collected-edition/README.md).**
+The 24-paper thematic edition includes the full LaTeX sources, integrated research introductions and interludes, and a linked reading PDF. The existing individual guides below remain available as source and verification references.
+
+This collection separates two questions about the algebra of elementary
+embeddings. What can be recovered from ordinary finite Laver tables and
+their inverse limit? What additional structure is required to express
+stronger set-theoretic principles? The papers give precise answers to
+parts of these questions; they do not assert that ordinary table
+termination has the consistency strength of a rank-into-rank axiom.
+
+The independent [operational ordinal-analysis program](../arithmetic-clock-calibration/README.md)
+uses a different graded clock construction. Results about interpretation
+in a Laver inverse limit are not ordinal calibration by themselves.
+
+## Ordinary tables and threshold algebra
+
+| Result | Scope and evidence |
+| --- | --- |
+| [Full second-order arithmetic in the ordinary Laver inverse limit](biarithmetic/README.md) | Parameter-free full standard bi-interpretability. The paper proves both structural translations and round trips. A supporting binary carry/borrow lemma has an independently replayable Lean proof; it is not a full kernel proof of the bi-interpretation. |
+| [Coherent threshold algebras associated with Laver tables](threshold/README.md) | Under ordinary unboundedness and the stated finite-trace transfer, an effective threshold comparison and compatible finite banks. Paper proof plus reproducible width-18 finite computations; no full Lean formalization claimed. |
+| [First threshold births in the critical gaps](births/README.md) | Exact first birth for odd indices, indices 2 mod 4, and index 4. Depends on the threshold comparison theorem and includes a finite witness verifier. |
+
+## Free LD algebras and controlled descent
+
+| Result | Scope and evidence |
+| --- | --- |
+| [Elementary left translations in the canonical free-LD extension](c1/README.md) | Canonical limit, elementarity, effective interpolation and a scheduled-extension result. Exact Lean source package and historical strict kernel replay; homogeneity and additional comparisons have written proofs. |
+| [Free LD subalgebras of the classical Laver inverse limit](free-ld/README.md) | Under ordinary LT, a continuum of free generators and the stated finite alignment/existential comparisons. Selected exact Lean proofs, finite verification and separate written arithmetic arithmetization. |
+| [Native ordinal clocks and controlled descent](native-clocks/README.md) | Ordinary-LT small Veblen calibration and relative primitive-recursive controlled termination, with paper-level arithmetic separation and reflection bounds. Supporting generic finite-controller and majorization Lean closure; the specialization is a paper proof. |
+| [Controlled descent in hereditarily finite Laver extensions](hf/README.md) | Three exact ordinal invariants of finite hereditary descriptor orders and corresponding relative-PR calibration equivalences. The native envelopes and full frontier argument have paper proofs; generic arithmetic Lean support is linked separately. |
+| [Contraction and injective-slice obstructions to uniform relational transport](q1/README.md) | Precise obstructions to the stated classes of uniform Q1 realization. Conventional proof; not a theorem against unrestricted Q1. |
+
+## Set-theoretic and model-theoretic boundaries
+
+| Result | Scope and evidence |
+| --- | --- |
+| [Elementary self-embeddings of bounded and full graph structures](graph-bank/README.md) | Classifies precise two-sorted and three-sorted graph structures at the stated rank-into-rank critical heights. Conventional mathematical proof; no equivalence for ordinary finite Laver tables. |
+| [Finite quantifier depth in full graph structures](finite-depth/README.md) | Fixed finite global quantifier-depth preservation gives a cofinal comparison with full projective elementarity, and a common critical point with finite huge-cardinal consequences under the stated hypotheses. Conventional proof. |
+| [Critical-orbit success and the bounded Wholeness Axiom](wa0/README.md) | From the stated model-existence hypothesis, paired models agree on their internal arithmetic and pure set-theoretic theory but differ about actual critical-orbit success, even with cofinality. It is a relative model construction, not a new finite table law. |
+
+Each result's guide links the editable paper, actual verification
+materials where available, and precise scope. A Lean-checked supporting
+lemma, finite computational certificate, and complete paper proof are
+different kinds of evidence.

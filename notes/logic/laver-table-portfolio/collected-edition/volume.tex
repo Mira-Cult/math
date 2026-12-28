@@ -1,0 +1,525 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,tabularx,pdfpages}
+\usepackage[hidelinks,bookmarksopen=true]{hyperref}
+\hypersetup{pdfauthor={Mira},pdftitle={Laver Algebras and the Limits of Finite Representation}}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\RFN}{\operatorname{RFN}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\IntroSection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+% Articles compile independently and retain their own theorem numbering.
+\newcommand{\Paper}[2]{\clearpage\includepdf[pages=-,fitpaper=true,pagecommand={\thispagestyle{empty}},addtotoc={1,section,1,{#2},paper:#1}]{articles/#1.pdf}}
+\title{\bfseries Laver Algebras and the Limits of Finite Representation\\[.6em]
+\large From Left Distributivity to Arithmetic Reflection\\and Rank-into-Rank Embeddings}
+\author{Mira}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\large A collection of twenty-four research papers
+\end{center}
+\vfill
+\begin{abstract}
+What can a finite algebra remember about an infinite elementary embedding?
+Ordinary Laver tables are defined by a successor rule and left distributivity.
+Their coherent limits support remarkably rich algebraic structures, but
+encoding a structure, computing with it, and measuring the strength of a
+formal theory are different achievements. This volume follows those
+distinctions from the arithmetic visible in ordinary tables, through
+ordinal clocks and logical observation, to relational characterizations
+of rank embeddings and reflection hierarchies based on sharps and measures.
+It brings together the individual results and the obstructions that explain
+why one representation cannot simply be substituted for another.
+The outstanding problem is to obtain genuinely stronger arithmetic
+reflection from an independently defined finite algebraic dynamics.
+\end{abstract}
+\vfill
+\begin{center}
+\small Collected research edition. Original writing is available under CC BY 4.0.
+\end{center}
+\clearpage
+\tableofcontents
+\clearpage
+\IntroSection{Preface}
+A finite Laver table has just one binary operation. Every entry can be
+computed by a finite calculation, yet questions about the sequence of
+tables lead to some of the strongest elementary embeddings studied in set
+theory. The remarkable fact is not merely that a small algebra can encode
+large objects. It is that its identities can constrain the mathematical
+structures that appear when those tables are enlarged or combined.
+
+The papers in this collection take that phenomenon in three directions.
+The first recovers structures from the ordinary tables and their coherent
+limits. The second studies computations and orders whose descent can be
+controlled by the tables or suitable extensions. The third changes the
+language of observation itself, replacing a row by a relation, a structured
+witness, or a history of predicates. The guiding question is how much of
+the resulting strength comes from the original multiplication, and how
+much comes from the extra structure.
+
+The order of the volume is thematic rather than chronological or a chain
+of logical implications. Each paper carries its own definitions, theorem
+numbering, hypotheses and references. The introductions and interludes
+explain the connections; the papers give the mathematical arguments.
+A conditional calibration is not an unconditional consistency assertion.
+The chapter on finite weak tables reports finite computations, not an
+infinite counterexample. The model-theoretic parts compare explicit
+large-cardinal hypotheses rather than claim that those hypotheses follow
+from ordinary finite Laver multiplication.
+
+\clearpage
+\IntroSection{What survives finite representation?}
+\subsection*{The elementary calculation}
+If a binary operation is left distributive, then
+\[
+ a*(b*c)=(a*b)*(a*c).
+\]
+Equivalently, the left translation $F_a:b\mapsto a*b$ preserves
+multiplication. In the ordinary Laver table $A_m$ of size $2^m$, the
+successor condition $a*1=a+1$ (cyclically interpreted) determines the
+table together with this identity. For example, in forward
+representatives $1,2,3,4$ the table at $m=2$ is
+\[
+\begin{array}{c|rrrr}
+ *&1&2&3&4\\\hline
+ 1&2&4&2&4\\
+ 2&3&4&3&4\\
+ 3&4&4&4&4\\
+ 4&1&2&3&4
+\end{array}
+\]
+The first row has period two, although the carrier has size four.
+The last row is the identity. The reduction maps between consecutive
+tables preserve multiplication. A mathematical observation about
+the coherent limit must respect these maps, not just the labels in
+one table.
+
+The same identity arises in another setting. If $j,k$ are elementary
+self-embeddings of a limit rank $V_\lambda$, their application in the
+usual rank-embedding algebra is
+\[
+ j\cdot k=\bigcup_{\alpha<\lambda}j(k\restriction V_\alpha).
+\]
+The shared identity does not give an inverse procedure translating
+every operation on an infinite rank into a finite row. Understanding
+the additional information needed in that direction is one of the
+main themes of the volume.
+
+\subsection*{When a bit becomes an algebraic observation}
+An element of an inverse limit is a compatible sequence of finite
+labels. In backward coordinates one may regard such a label through
+its predecessor mask. A bit of a mask is initially an external
+numerical notion. Paper 1 shows how to recognize bits by comparing
+compositions of truncating power rows. In finite notation, with
+$C_m(a,b)$ the label of $F_a\circ F_b$, $P_i=2^i$ for $i<m$, and $P_m=0$ (the
+identity), the relation for $0\leq i<m$ has the form
+\[
+ \operatorname{bit}_i((t-1)\bmod 2^m)=1
+ \quad\Longleftrightarrow\quad
+ C_m(P_{i+1},t)\ne C_m(P_i,t).
+\]
+For example, in the backward labelling of a table with width at least
+64, $t=38$ has predecessor mask $37=100101_2$. Truncating to two
+bits gives $1$ and to three bits gives $5$; the corresponding row
+labels are $2$ and $6$. Their inequality detects the bit at position
+two. The point is the operation, not the choice of binary notation. The
+inverse-limit result develops the definitions of number and set
+domains and checks the two interpretation round trips. Arithmetic
+is recovered from the full multiplication structure, rather than
+merely stored in a set of coherent paths.
+
+The distinction persists in later papers. A finite matrix can store
+which binder owns a leaf, but a reduction rule must still determine
+which leaves to copy. A relation can store a positive product
+assertion, but a witness for that assertion must be supplied
+somewhere. It is possible to have all the entries of a finite
+observation without a rule determining how the next observation
+should be constructed.
+
+\subsection*{The common numerical resource}
+Let $p_m$ denote the period of the distinguished generator (the first
+forward row) in $A_m$. The generator-period assertion is
+\[
+ \LT:\quad \forall n\,\exists m\;(p_m\ge 2^n).
+\]
+A finite witness is checkable by table computation; the uniform
+assertion is another matter. Some papers use $\LT$ to obtain total
+rank actions, separated coherent generators or sufficiently large
+hosts. Others use first births of active ranks as numerical control
+functions. These uses must be distinguished. The availability of a
+sufficiently large host does not by itself explain the strength of the
+computation it stores.
+
+Paper 5 makes this distinction concrete: for fixed aligned suffixes
+the normalized cycle stabilizes and its period has a sharp quadratic
+bound. Even exact maxima for a single square extension do not supply
+a strategy that can survive arbitrary delays. The adversarial waiting
+game rules out the conclusion that optimizing each finite move
+automatically gives unbounded growth over a whole run.
+
+\subsection*{Three roles for an ordinal}
+An ordinal extracted from a comparison on algebraic objects, an
+ordinal that decreases at every computational step, and the ordinal
+calibration of a formal theory are not interchangeable. A
+well-founded order is a useful termination certificate; an exact
+calibration additionally compares upper bounds with cofinal lower
+realizations. A primitive-recursive coding and descent argument
+must preserve the numerical control relevant to the theory.
+
+For a recursively axiomatized theory $T$, write
+$\RFN_{\Sigma_1}(T)$ for uniform arithmetic reflection for
+existential arithmetic sentences. The distinction between a finite
+witness for one assertion, an ordinal bound for a family, and
+uniform reflection is crucial. The typed-normalization and clock
+papers compare selected termination statements with such principles,
+under their own stated interfaces and hypotheses. The algebraic
+ordinal-analysis paper obtains a mathematical rank structure from
+multiplication and separates that from the conditional arithmetic
+calibration. They do not identify the ordinary generator-period
+assertion with every stronger principle represented in the volume.
+
+\subsection*{Relations, witnesses and enlarged languages}
+A Boolean matrix on $D\times D$ represents a relation. Boolean
+multiplication expresses composition:
+\[
+ (R\circ S)(x,z)\quad\Longleftrightarrow\quad
+ \exists y\in D\;(R(x,y)\wedge S(y,z)).
+\]
+The existentially quantified middle point is the part of the law
+that a finite table may not yet name. A positive entry of a deferred
+product requests a later witness; a negative entry excludes every
+such witness. Keeping all valid extensions yields a deterministic
+finite frontier, but an arithmetic reflection theorem requires a
+further correspondence between the accepted frontiers and the proofs
+of the target theory.
+
+At a rank-into-rank height, relational and measure representations
+make the same issue visible at larger scales. A homomorphism
+preserving the membership relation can recover a map on rank
+points. Stronger witness conditions reflect existence or alternating
+quantification over relations. The sharp and compatible-measure papers
+then ask whether embedding actions survive enlargements of the
+predicate language. Paper 23 classifies the finite normal-product
+grammar and exhibits a relative representation outside this class.
+For each unrestricted relative representation of the diagonal, there
+is an accepted input for which every successful witness must use a
+row outside that grammar. Increasing the
+number of coordinates is therefore not automatically sufficient.
+
+\subsection*{Reading the volume}
+Readers interested in ordinary Laver algebra can start with Part~I
+and then choose the native clocks in Part~II. Readers interested in
+proof theory can read Parts~II and III together. The matrix papers in
+Part~IV give a concrete way to understand the role of witnesses
+before entering the sharp and measure constructions in Part~V.
+The final appendix collects questions that remain open within the
+volume's explicit constructions; it is not a claim of priority over
+the entire literature.
+
+\clearpage
+\part{The algebra of ordinary Laver tables}
+\section*{From finite rows to infinite structures}
+We start with structure that belongs to the ordinary tables.
+Arithmetic recovered from multiplication gives a reason to care
+about the observation algebra. The free-subalgebra and elementary
+translation results examine how much syntax the coherent limit
+retains and how embeddings can interpolate. The threshold paper
+asks where a map first reaches a specified point. The period
+geometry paper then gives exact finite bounds for a different
+question: how much can an extension actually improve a row?
+The weak-table computation changes some laws and tests which
+finite profiles survive. The last two papers form a useful
+comparison, not competing answers to the same problem.
+\Paper{biarithmetic}{Full Second-Order Arithmetic in the Ordinary Laver Inverse Limit}
+\Paper{free-ld}{Free Left-Distributive Subalgebras of the Classical Laver Inverse Limit}
+\Paper{c1}{Elementary Left Translations in the Canonical Extension of the Free LD Algebra}
+\Paper{threshold}{Threshold Comparison and First Births in Laver Tables}
+\Paper{period-geometry}{Exact Period Bounds and Adversarial Growth in Ordinary Laver Tables}
+\Paper{weak-laver-frontier}{Finite Weak Laver Tables and the Obstruction to Uniform Period Growth}
+\clearpage
+\IntroSection{Interlude I. Three meanings of a limit}
+The inverse limit of the ordinary tables keeps a compatible label
+at every finite width. A direct limit of an increasing algebraic
+construction instead identifies objects along chosen embeddings.
+Neither is an execution trace. A sequence of growing finite
+computation stages has a third meaning: it records how much of a
+computation or witness construction has been completed. A limit of
+such stages is useful only after the rules guarantee that
+commitments made at earlier stages remain valid.
+
+For instance, if a row at every width truncates consistently, its
+inverse-limit element exists even when a desired observation has
+not yet become available. In a scheduled direct limit, the
+interpolation step can add a new root or range witness. In a
+controlled descent tree a new stage must account for all still
+legal continuations. Each is a form of coherence; the witnesses
+and quantifiers differ. The transition to Part~II uses a numerical
+control function from the table rather than just a compatible
+sequence of labels.
+
+\clearpage
+\part{Ordinal clocks and algebraic computation}
+\section*{How finite operations acquire transfinite measures}
+The four papers pursue complementary methods of assigning a
+well-founded measure to computation. The first uses rank gaps and
+finite-colour term orders, with controlled descent. The second uses
+hereditary finite descriptors and orders of cutoffs. The third
+defines a quotient order directly from binary-tree Laver algebra
+products and asks how it compares with proof-theoretic orders. The
+fourth studies finite typed reduction forests and numerical receipts,
+rather than requiring a chosen ordinal notation before analysis.
+
+A complete forest records every eligible contraction. A representation
+with the size of the correct tree but with some branches omitted is
+not evidence of strong normalization. Conversely, an ordinal assignment
+must charge the work done by the chosen representation. This is why
+these papers make the rules for the native operation and for numerical
+size explicit.
+\Paper{native-clocks}{Native Ordinal Clocks and Controlled Descent in Laver Tables}
+\Paper{hf}{Controlled Descent in Hereditarily Finite Extensions of Laver Algebras}
+\Paper{algebraic-ordinal-analysis}{An Algebraic Ordinal Analysis of Finite-Order Arithmetic}
+\Paper{typed-normalization}{Finite Laver-Table Realizations of Higher-Order Normalization and Arithmetic Reflection}
+\clearpage
+\IntroSection{Interlude II. An ordinal is not a reflection principle}
+Suppose a numerical order has a decreasing sequence if some coded
+proof is contradictory. If the reduction is effective and its
+descent is verified in a weak arithmetic base, the well-foundedness
+of the order proves a consistency statement. This is a genuine
+consequence, but not an identification of the order type with the
+least ordinal bound of every proof. An exact analysis requires more
+than the existence of a convenient descent: it must also show the
+strength reflected by the available proofs and, for cofinal
+calibration, exhibit sufficiently hard instances.
+
+A similar distinction arises with an oracle $q$ supplying new table
+ranks. A successful receipt records the execution of one call.
+A totality assertion about every call, and a theorem that all
+reductions of any accepted term finish, can have different
+strength. Comparing the actual typed evaluator to arithmetic
+reflection demands both the proof-to-computation direction and
+recovery of a numerical witness from the computation. The proofs
+and sketches of these comparisons appear in the preceding four
+papers, with their exact hypotheses.
+
+\clearpage
+\part{Logical observation and its obstructions}
+\section*{What additional access to an infinite structure costs}
+Reading one bit through composition is the starting point for the
+observation hierarchy. Local finite tests do not automatically
+yield a decision about a whole countable prerequisite structure.
+The observation paper compares closure principles with subsystems
+of second-order arithmetic and states which higher comprehension
+is available under additional language conditions. The contraction
+paper gives a different obstruction: uniform self-referential
+transport by a row need not survive repeated recruitment. The
+bounded Wholeness paper tests the distinction between successful
+lengths and their actual ordinal witnesses in nonstandard models.
+Each isolates a different reason why observing a numerical code
+is not the same as producing a witness.
+\Paper{observation-calibrations}{Local Truth, Countable Closure, and Higher Comprehension in Coherent Observation Systems}
+\Paper{q1}{A Contraction Obstruction to Uniform Relational Transport by Laver Rows}
+\Paper{wa0}{Critical-Orbit Success and the Bounded Wholeness Axiom}
+\clearpage
+\IntroSection{Interlude III. The information a witness must contain}
+A relation $R$ can describe which pairs of named points are
+connected. An existential assertion about an unnamed point is not
+a relation on those names unless the enlargement process can find
+the point. This can fail for independent reasons: the finite name
+space may be too small, the local transition law may not retain
+earlier commitments, or the allowed set constructions may be too
+weak to collect witnesses along infinitely many stages.
+
+This suggests a more precise question for the next part: what
+class of observations must a map preserve in order to recover
+the intended elementary embedding? We vary the algebraic signature,
+the carrier and the quantifier language separately.
+
+\clearpage
+\part{Rank embeddings as relational structures}
+\section*{From graph representation to arithmetic reflection}
+The graph paper uses the representation of sets by pointed graphs
+and the distinction between support and quantifier depth. The
+matrix paper changes the presentation of a relation rather than the
+underlying sets, obtaining precise characterizations of rank
+embeddings from preservation and witness conditions. The pointed
+paper focuses on exact image points and measure witnesses. Finally
+the deferred-frontier paper makes finite witness recruitment literal.
+The last paper is a conditional numerical realization criterion:
+completing a specific uniform arithmetic checker is part of its
+mathematical task, not something one can infer from the semantic
+characterization alone.
+\Paper{graph-bank}{Graph Embeddings at the Rank-into-Rank Boundary: Support and Quantifier Depth}
+\Paper{matrix-rank-embeddings}{Rank-into-Rank Embeddings as Relation-Matrix Constraints}
+\Paper{pointed}{Pointed Matrix Constraints and an Endogenous Type-Omission Hierarchy}
+\Paper{deferred-matrix-reflection}{Deferred Matrix Frontiers and Arithmetic Reflection Through Rank-into-Rank Axioms}
+\clearpage
+\IntroSection{Interlude IV. From an image to recovery of its points}
+The difference between $j(X)$ and the pointwise image $j\,''X$ is
+a basic source of witness problems. A measure can prescribe that
+a seed contain each individual old image point, without
+guaranteeing that the image set contains nothing else. A coherent
+family of bounded measures likewise does not by itself produce
+a measure on a larger carrier. Comparing such measures requires
+a simultaneous condition on all the bounded tests, and the
+resulting factor embeddings may have a new critical boundary.
+
+At the next rank, the question is not only whether a map preserves
+tables of relations, but whether it preserves truth and witnesses
+in a universe generated by richer predicates. A sharp records a
+new kind of information about the constructible universe of a
+named structure. A history of such sharps requires both the
+existence of the stages and the compatibility of the maps acting
+on them.
+
+\clearpage
+\part{Beyond \texorpdfstring{$I_0$}{I0}: sharps, measures and reflection}
+\section*{When an embedding must preserve a larger universe}
+The tied-sharp and endogenous-promotion papers take two approaches
+to choosing the length of a history. The first chooses its length
+beforehand and requires all equivalent names of a stage to agree.
+The second chooses a horizon from the previous structure itself.
+Equal horizons can hide different degrees of information, as the
+constructibility paper shows. The compatible-measure paper studies
+a related but distinct boundary in the extension of normal fine
+measures.
+
+The two new measure papers make this part more than a sequence of
+progressively stronger assumptions. One shows that certain genuine
+measures cannot be obtained by set forcing over a low-named
+constructible universe, but gives a positive construction at regular
+heights. The other classifies the masks visible to a specific
+finite-normal measure grammar and exhibits an essential
+nonfinite-normal witness at the analytic boundary. Together they
+explain what it means to need a richer carrier or representation,
+before the final paper compares the reflection hierarchy with known
+large-cardinal hypotheses. The diagrams there represent conditional
+implications between precisely specified theories, not an
+unconditional linear ordering of all large cardinals.
+\Paper{tied-sharp-banks}{Tied Sharp Banks and a Relative Reflection Hierarchy Beyond I0}
+\Paper{endogenous-sharp-promotion}{Endogenous Sharp Promotion and Reflection at Rank-into-Rank Heights}
+\Paper{sharp-degree-algebra}{Constructibility Degrees of Endogenous Sharp Promotion}
+\Paper{compatible-measure-promotion}{Compatible Measure Promotion and Critical-Point Clocks above I0-Sharp}
+\Paper{fine-measure-boundary}{Fine Measures Beyond a Low-Named Constructible Universe}
+\Paper{descriptive-masks}{The Analytic Boundary of Finite Normal-Measure Towers}
+\Paper{reflection-flagship}{A Reflection Hierarchy of Laver-Inspired Large Cardinal Axioms}
+
+\clearpage
+\IntroSection{Epilogue: the missing finite bridge}
+The original multiplication and the larger matrix and sharp
+structures can now be placed side by side. At one end a finite
+algebra admits exact row computations and coherent translations;
+at the other, preservation of larger carriers and richer truth
+histories expresses very strong set-theoretic hypotheses. Between
+them are constructions whose numerical termination and
+witness-producing properties can be compared with formal arithmetic.
+
+The finite bridge would be an independently specified algebraic
+dynamics whose unbounded growth or termination both follows from
+an appropriate target principle and implies its uniform arithmetic
+reflection. Merely storing derivations, installing the target
+theory's axioms as a constraint grammar, or consulting an independent
+termination oracle does not meet that objective. The results of
+the volume give useful components and precise obstacles. The
+adversarial period game, the contraction result, the finite-normal
+measure classification, and the forcing obstruction are especially
+instructive: each shows what can fail when one tries to recover a
+stronger observation from a restricted representation.
+
+In particular, the success of an ordinary table as a host must not
+be confused with the strength of a program run on that host. Nor does
+recovering a map on rank points determine the higher universe in
+which that map is elementary. A satisfactory finite reflection
+theorem must identify which local rule produces the successive
+witness obligations and how the numerical observable represents
+their actual discharge.
+
+\clearpage
+\appendix
+\section{Conventions and paths through the volume}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning in the editorial discussion\\
+\midrule
+$A_m$ & Ordinary Laver table with $2^m$ elements; coordinates are specified in each paper.\\
+$p_m,\LT$ & Period of the generator row and the uniform assertion that these periods are unbounded.\\
+$F_a,C_m$ & Left translation by $a$ and row composition when defined.\\
+$\mathsf Z_k,\mathsf Z_\omega$ & Full finite-order arithmetic at the indicated level, and the recursive union of the finite levels.\\
+$\RFN_{\Sigma_1}(T)$ & Uniform arithmetic reflection for existential arithmetic conclusions of the recursive theory $T$.\\
+$V_\lambda,I_3,I_2,I_1,I_0$ & Rank domain and the named rank-into-rank hypotheses, formulated in Parts IV and V.\\
+$A,P,E(P)$ & Point carrier (specified locally), mask or predicate, and endogenous sharp promotion when defined.\\
+$\lambda$-analytic & Projection of a closed tree representation in the rank-cut topology under the hypotheses of Paper 23.\\
+\bottomrule
+\end{tabularx}
+
+\paragraph{Algebra.} Read Papers 1--6, then 7 and 14 for other forms of observation.
+\paragraph{Proof theory.} Read Papers 7--13, then 17 for the conditional finite-frontier comparison.
+\paragraph{Set theory.} Read Papers 14--16 and 18--24. Papers 22 and 23 are independent tests of measure and witness restrictions, rather than prerequisites for every reflection arrow.
+\paragraph{Distinguishing the claims.} The individual articles identify theoretical proofs, proof sketches, conditional theorems and finite computations. The public reader guides for Papers 1, 2, 3, 4, 7, 8 and 9 link supporting formal components where available; they do not in general formalize every new result in the revised manuscripts. Paper 6 distinguishes finite replay from the infinite extension question. Papers 9 and 17 explicitly separate semantic comparisons from their additional arithmetic interfaces. Paper 10 gives paper-level normalization arguments, including a simple-type proof sketch; the representation result alone is not an independent source of reflection. The set-theoretic arguments in Part V are conditional on the stated semantic objects, not kernel proofs of consistency of those objects.
+
+\clearpage
+\section{Research problems}
+The following questions arise from the preceding papers. They are stated
+relative to the scope of their constructions; a list of open directions
+is not a claim that the wider literature contains no solution.
+
+\subsection*{Ordinary algebra}
+\begin{enumerate}
+\item \textbf{A simpler intrinsic interpretation.} Determine the quantifier complexity needed to define addition and multiplication on the canonical power-row number domain of the full inverse limit.
+\item \textbf{Freeness without $\LT$.} Can the many-generator separation or the corresponding existential equivalence be proved without period unboundedness?
+\item \textbf{Threshold completeness.} Establish a finite-table proof of well-foundedness for the numerical threshold order under the precise trace hypothesis, and determine its classes in bounded critical gaps.
+\item \textbf{Remaining first births.} Compute the first birth indices for the positive multiples of four beyond the fourth gap, and explain the residue-family disparity.
+\item \textbf{Growth under a specified schedule.} Find a native extension rule that genuinely escapes the adversarial square-wait obstruction; prove why successive commitments can survive the changing-label caps.
+\item \textbf{Extinction of weak profiles.} Determine whether every admitted nonordinary finite profile eventually has no admitted extension. Distinguish the finite width checks from an infinite tower or a uniform extinction theorem.
+\end{enumerate}
+\subsection*{Ordinal and computational constructions}
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item \textbf{Exact native reflection.} Identify the relative primitive-recursive well-foundedness principle of a specified native rank-gap order with a familiar theory's uniform reflection.
+\item \textbf{Hereditary extensions.} Can richer tree embeddings retain the finite multiplication, a comparison of descriptors, decreasing residual calculations and matched numerical control?
+\item \textbf{Algebraic calibration.} Remove the separate arithmetic history interface by generating the well-foundedness certificates and cofinal lower realizations from the intrinsic algebra.
+\item \textbf{Native duplication.} Determine an algebraic operation selecting and copying the occurrences tied to a binder without importing the entire typed reduction grammar.
+\item \textbf{Receipt-sensitive growth.} Separate intrinsic evaluation costs from unary numeral representation and incidence storage; sharpen the lower comparison with successful receipt lengths.
+\end{enumerate}
+\subsection*{Logical observation and relational representation}
+\begin{enumerate}
+\setcounter{enumi}{11}
+\item \textbf{Uniform recruitment.} Find a grammar escaping the well-founded-rank contraction and injective incoming-movement obstructions.
+\item \textbf{Critical-orbit induction.} Identify principles involving the embedding symbol that ensure the existence of orbit lists of every internal length without imposing a forbidden collection of witnesses.
+\item \textbf{Optimal graph depth.} Determine least fixed quantifier depths for each projective level of elementarity; separate adjacent depths if possible.
+\item \textbf{Small matrix signatures.} Extend the reduced membership-and-product signature to higher witness conditions, and isolate which parts of the admitted $I_0$ formulation necessarily use ordinal-valued information.
+\item \textbf{Deferred frontiers.} Supply the frozen primitive-recursive checker with its uniform activation, eventual-semantics, witness-recovery and proof-code obligations in the required base.
+\end{enumerate}
+\subsection*{Sharps, measures and reflection}
+\begin{enumerate}
+\setcounter{enumi}{16}
+\item \textbf{Prescribed and endogenous histories.} Compare the tied and endogenous recursions by their actual named histories and elementary actions, rather than only lengths.
+\item \textbf{Join failure with surviving actors.} Determine whether the strict degree inequality $[E(P)]\vee[E(Q)]<[E(P\oplus Q)]$ can be obtained while satisfying the corresponding elementary actor-survival requirements.
+\item \textbf{Compatible endpoints.} Find a natural stronger hypothesis giving the compatible high-degree extension of Paper 21.
+\item \textbf{Non-low-named measures at singular heights.} Construct a full-carrier strong fine measure at a singular rank-into-rank height while retaining the required actor, or prove a new obstruction. The known ordinal-only construction does not settle this.
+\item \textbf{Internal alphabet size.} Find actual admitted relative measure selectors for the diagonal whose selected witness support attains the ambient $\lambda^+$ alphabet bound, or establish a larger necessary internal bound.
+\item \textbf{Reflection branches.} Compare the remaining canonical histories, all-mask admissions and moving rank reservoirs to one another and to the established large-cardinal hypotheses.
+\end{enumerate}
+\subsection*{The central problem}
+\begin{enumerate}
+\setcounter{enumi}{22}
+\item \textbf{Autonomous finite algebraic reflection.} Construct finite algebras $\mathcal A_0,\mathcal A_1,\ldots$ with an independently specified deterministic growth rule and intrinsic numerical observable $g$ such that for a substantial recursive theory $T$ one has
+\[
+ \PA\vdash
+ \bigl(\forall n\,\exists m\;g(m)\ge n\bigr)
+ \longleftrightarrow \RFN_{\Sigma_1}(T).
+\]
+The finite operations should generate the relevant witness obligations rather than merely store an enumeration of proofs, encode the axioms of $T$, or take termination of an independent machine as an input. The preceding twenty-two problems are ways to isolate pieces of that requirement.
+\end{enumerate}
+
+\section*{Acknowledgment}
+Mira directed the research. OpenAI assistants contributed to the
+mathematical development, independent checks and exposition; the
+thematic structure of this collected edition was developed from an
+editorial design by GPT-6.3 Astra and revised to include the three
+later contributions. The individual papers preserve their own
+acknowledgments and primary references.
+\end{document}

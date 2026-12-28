@@ -22,6 +22,15 @@ The **upper bound** places each proved order into one fixed clock. The **lower b
 - [Checked guard from a first-order induction certificate](pa-proof-budget/README.md) · [Exact PA(P) spectrum: [ω, ε₀)](pa-vector-interval/README.md)
 - [Optional Goucher/BMS normalization proof](published-bm4-book/README.md) · [Verification and scope](RELEASE-CHECK.md)
 
+## Further papers and exact source guides
+
+- [Operational ordinal analysis: accessible public core](operational-ordinal-analysis/README.md). Maps the existing named clock, reader, calibration and guarded-reduction theorems to exact immutable public Lean sources; the extended operational manuscript's additional source closures are not asserted here.
+- [An Algebraic Ordinal Analysis of Finite-Order Arithmetic](algebraic-ordinal-analysis/README.md). Binary-tree LD carriers, safe lifts, intrinsic quotient and a conditional arithmetic calibration given the stated reader/history interface. [Lean geometry and quotient package](algebraic-ordinal-analysis/formalization/), separately from the arithmetic endpoint excerpts. [Paper (PDF)](algebraic-ordinal-analysis/paper/paper.pdf).
+- [What Should an Ordinal Analysis Provide?](ordinal-analysis-methodology/README.md). Comparison maps, effective rank certificates, and transfer principles; a standalone 16-module Lean source package. [Paper (PDF)](ordinal-analysis-methodology/paper/paper.pdf).
+- [Worked example of source-linked native cut reduction](native-worked-example/README.md). Selected finite nested-cut reduction, exact source occurrence tracking and evaluator accounting, with a reproducible source-only import closure. Not a general same-budget theorem. [Supplement (PDF)](native-worked-example/paper/paper.pdf).
+
+The related [ordinary Laver-table research portfolio](../laver-table-portfolio/README.md) treats different algebraic and interpretation questions; the ordinary inverse-limit bi-interpretation is not itself the operational calibration.
+
 ## What exactly is proved?
 
 | Result | Exact scope | Evidence and limit |

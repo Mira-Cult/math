@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,lmodern,geometry,hyperref}
+\geometry{margin=1.15in}
+\hypersetup{pdftitle={A Worked Example of Source-Linked Native Cut Reduction},pdfauthor={Mira}}
+\title{A Worked Example of Source-Linked Native Cut Reduction}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We illustrate a finite selected-site normalization procedure on an
+actual nine-inference higher-order sequent proof. A native ordinal
+budget funds two nested edits, retaining the original proof
+occurrences while recompiling the current ancestor after its
+descendant changes. A second example separates disjoint copies of
+syntactically identical source subderivations. These are concrete
+examples of source-linked accounting, and the finite postorder
+theorem explains exactly which lists of original sites they represent.
+\end{abstract}
+
+This note is a technical supplement to the operational ordinal analysis; the public clock construction and its proof guide are given in \cite{clock}.
+It concerns a particular finite selected-site normalization and its
+checked guarded target calculus. It does not identify every local
+source edit with a move of every independently generated algebraic chart.
+\section{A proof with two nested eigenvariable sites}
+\label{sec:native-source-worked-example}
+
+A local proof edit is not simply a replacement of one formula by another.
+In particular, two occurrences of the same subderivation may have different
+obligations, and editing a descendant changes the actual proof stored at
+its ancestors. The following small example separates these issues from the
+logical complexity of the theorem being proved.
+
+Write \(M=X(n)\), where \(X\subseteq\mathbb N\), and
+\(E(X)=\exists n\,X(n)\). Use the two-sided, shared-context sequent
+calculus. The source derivation is a proof of
+\(\forall X\,(E(X)\to E(X))\).
+Its central subderivation is
+\[
+ D(n,X)=
+ \frac{\displaystyle
+          \frac{M\vdash M}{M\vdash M,M}\ (w_R)
+       \qquad
+       \displaystyle\frac{M\vdash M}{M,M\vdash M}\ (w_L)}
+      {M\vdash M}\ (\mathrm{cut}_M).
+\]
+The two initial sequents are distinct occurrences. Complete the proof
+using the following two subderivations:
+\[
+ B(X)=
+ \frac{\displaystyle\frac{D(n,X):\ M\vdash M}{M\vdash E(X)}\ (\exists R,n)}
+      {E(X)\vdash E(X)}\ (\exists L,n),
+ \quad
+ P=\frac{\displaystyle\frac{B(X):\ E(X)\vdash E(X)}
+                               {\vdash E(X)\to E(X)}\ (\to R)}
+                {\vdash\forall X\,(E(X)\to E(X))}\ (\forall R,X).
+\]
+The displayed witnesses are eigenvariables, not fixed numerals or sets.
+The right existential rule uses the very numeral variable introduced by
+the left existential rule. Both eigenvariable conditions hold: \(n\)
+does not occur free in the conclusion of \(\exists L\), and \(X\)
+does not occur free in the conclusion of \(\forall R\).
+Counting the two identity leaves separately gives nine source
+inference nodes and one cut.
+
+\paragraph{Paths and the retained proof.}
+Number the children of every inference node from zero and identify a
+node by the finite sequence of child numbers from the root. The
+\(\forall R\) owner is at the empty path \(\epsilon\); the
+\(\exists L\) owner is at \((0,0)\), and the cut itself is at
+\((0,0,0,0)\).
+The guarded target replaces the two sides of a sequent by
+signed formulas in a single ordered frame: signs distinguish
+antecedent and succedent roles, and the frame includes the
+coherence and stability guards for each free higher-order
+variable. Its checker verifies typing and the sequent of every
+rule occurrence, including the eigenvariable scope. The
+translation and cut-free target are described through their
+formal definitions in \cite{guarded}. A raw guarded tree may
+still carry typed cuts; its cut-free readback has no cut.
+The raw compiler translates a source derivation to such a guarded
+signed proof, while recording, for each original source occurrence, its
+source path, the translated target path and its local signed frame
+(the formulas and eigenvariable scope in which that subproof is
+checked).
+Source and target paths are different objects. For this particular
+derivation the outer owner translates to the root, whereas the inner
+owner translates to the path \(0^7\), a sequence of seven zeroes.
+The initial guarded proof has 72 records and one cut. A record means
+one constructor occurrence of the guarded tree, also counting any
+internal numerical-equality proof records at a numerical clash leaf;
+it is not a byte or a source inference.
+
+Let \(T\) be the retained guarded proof, and denote its subtree at the
+target path \(v\) by \(T|_v\). A selected eigenvariable site is
+normalized in its current signed frame, retaining the symbolic
+eigenvariable. The local normalizer produces a checked cut-free
+replacement \(U\) for \(Q=T|_v\); the outer frame of the replacement is
+the same as that of \(Q\). We then use the contextual replacement
+\(T[v:=U]\), leaving every disjoint branch unchanged. These are two
+separate operations: the first computes the local derivation, and the
+second performs the edit of the retained tree.
+
+\paragraph{The two edits.}
+Select the inner owner first. Normalizing the symbolic \(\exists L\)
+site produces a replacement with 84 records, in place of the old
+65-record subtree. The same-root replacement gives
+\[
+ T_1=T_0[0^7:=U_1],\qquad |T_1|=72-65+84=91.
+\]
+Here and below \(|T|\) counts guarded records. This edit removes the
+only cut, but the outer owner is still to be processed: its current
+subtree is now \(T_1\), not the 72-record original \(T_0\).
+The outer universal shell retains its eigenvariable and the same
+signed frame. Hence the next local job observes the actual 91-record
+tree and normalizes it symbolically, yielding \(T_2\), a checked
+96-record proof of the same sequent with zero cuts. The proof remains
+a proof of an unconditioned universal statement; it is not a proof of
+one branch specialized to a chosen value of \(X\) or \(n\).
+
+The difference between original source identity and current target
+bytes can be made into an exact acceptance test. An edit ticket records
+its epoch, its original source path and subderivation, its target path,
+its expected current target subtree, and its replacement. An editor
+checks (in this order) the epoch, the original source occurrence, the
+current target subtree, the replacement in the current signed frame,
+and the available finite credit. Only after these checks is the
+retained tree replaced and the epoch increased. At the second edit
+the epoch is one. A ticket for the outer \(\forall R\) with the right
+original owner and the right epoch, but which still carries \(T_0\)
+as expected target, is rejected, since \(T_0\ne T_1\). A ticket with
+\(T_1\) in that field is accepted.
+
+\paragraph{A native debit for the edits.}
+The replacement has a simple exact record price. If \(Q=T|_v\)
+and \(U\) is the new local proof, charge
+\[
+ r(T,Q,U)=|T|-|Q|+|U|+1.
+\]
+The term \(|T|-|Q|+|U|\) counts the records of the new root by
+structural additivity of replacement; the final unit is the edit
+receipt. This quote uses the current pre-edit tree and local
+replacement, not an inspection of an already-edited root. In addition
+charge the number \(c\) of representative local-normalizer commands.
+The exact finite replay debit for the site is \(c+r\). The
+following quantities are outputs of the executable evaluator \cite{example}.
+They are not asserted as new Lean kernel numeral equalities;
+the structural edit, acceptance and debit theorems are checked
+separately.
+\[
+\begin{array}{c|r|r|r|r|r|r|r}
+\text{original path}&|T|&|Q|&|U|&c&r&c+r&\text{cuts after}\\
+\hline
+(0,0)&72&65&84&370&92&462&0\\
+\epsilon&91&91&96&447&97&544&0
+\end{array}
+\]
+The counts are counts of the representative command and record replay,
+not bounds on the CPU time required to prepare and check the local
+certificate. The second debit is computed for the actual new
+ancestor. A precomputed quote for the original ancestor would not
+establish this accounting identity.
+
+Reserve two slots before either local job, using the concrete
+ordinal credit \(\omega\cdot 2\). In the native actor system the first
+grant descends to \(\omega+462\); the 462 unit receipts lead to
+\(\omega\). The second grant descends to 544, followed by 544 unit
+receipts ending at zero. Thus the paid execution is
+\[
+ \omega\cdot2
+ \;\longrightarrow\;\omega+462
+ \;\xrightarrow{462\ \mathrm{unit\ receipts}}\;\omega
+ \;\longrightarrow\;544
+ \;\xrightarrow{544\ \mathrm{unit\ receipts}}\;0.
+\]
+Each grant and unit block has a native descent witness. The initial
+ordinal credit is issued before the second local price is known; the
+new price is finite and consumes the already reserved second slot,
+not an additional ordinal grant. This is a statement about the
+existence of the native receipts and actual proof edits, not a claim
+that their expanded algebraic operands are all serialized.
+
+\paragraph{A disjoint-copy control.}
+Use conjunction-right on two copies of \(P\). This gives a 19-node
+source derivation of \(\vdash F\wedge F\), where
+\(F=\forall X\,(E(X)\to E(X))\). The selected inner existential
+sites have source paths \((0,0,0)\) and \((1,0,0)\); their target
+paths are respectively \(0^8\) and \(1 0^7\). The subderivations
+have equal syntax but different occurrence paths.
+The raw target has 145 records and two cuts. Each local replacement
+has 84 records and costs 370 commands. Executing only these two
+disjoint inner sites gives a checked 183-record target with no cuts,
+740 local commands and a total root-record debit of 349. The epoch
+is two and the remaining finite credit is zero. Equality of the two
+source proof terms does not authorize spending the second site's
+credit on a repeated attempt at the first.
+
+\paragraph{Finite selected postorder.}
+The preceding mechanism applies to any accepted finite-order source
+derivation with a successful raw compiler and an explicitly supplied
+finite list of distinct original \(\forall R\) or \(\exists L\) owners.
+Require that every later selected source path be disjoint from, or
+a proper ancestor of, every earlier one. This is the bottom-up
+condition that prevents a later request from naming a descendant of
+an already-replaced region.
+
+To see why the condition suffices, consider a single current
+replacement. A disjoint future owner retains its target subtree and
+signed frame by contextuality. An ancestral future owner receives
+the newly edited subtree under its original outer shell; its original
+source path, target path and signed frame remain unchanged. Here the raw origin theorem is the assertion about the compiler's
+path map: proper original descendants of a selected eigenvariable
+source occurrence lie below its protected target wrapper (one
+wrapper for universal-right, two for existential-left).
+The descendant edit therefore cannot replace the wrapper of the
+future ancestor itself. Thus both classes
+of remaining owners can be rebound without recompiling the entire
+source or choosing new owner identities. The local symbolic compiler
+again returns a checked replacement in the rebound frame.
+An induction over the list proves preservation of the root sequent
+and the ordered list of original owners. For a list of length \(m\),
+a prior native credit \(\omega m\) suffices for the specified replay:
+each of the \(m\) actual local prices is charged using one of the
+slots, with unit debit down to the next slot. The final replay credit
+is zero. If no selected sites are given, the checked initial root
+remains unchanged and no credit is spent.
+
+This result is finite selected-site normalization, rather than an
+unrestricted prior budget for all higher-order cut contractions.
+In particular, an arbitrary selected list may leave cuts outside
+the chosen sites, and knowledge of its length is an input to this
+credit argument. In the nested and disjoint examples above the
+selected regions contain every cut, so the final checked proof is
+cut-free. The distinction matters when new continuation activations
+can introduce sites not listed in advance.
+
+\section*{Acknowledgment}
+Mira posed and directed the research. OpenAI assistants contributed
+to the discovery, proof development, Lean formalization, and
+manuscript preparation. The source and proof companion distinguish
+machine-checked statements and numerical evaluator results.
+\begin{thebibliography}{9}
+\bibitem{clock} Mira, \emph{Graph Clocks for Finite-Order Arithmetic},
+mathematical proof guide,
+\href{https://github.com/Mira-Cult/math/blob/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/logic/arithmetic-clock-calibration/PROOF.md}{public source and proofs}.
+\bibitem{guarded} Mira, \emph{Guarded cut-free compiler for finite-order arithmetic},
+\href{https://github.com/Mira-Cult/math/blob/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/logic/arithmetic-clock-calibration/guarded-cut-free/README.md}{formal definitions, theorems and replay}.
+\bibitem{example} Mira, \emph{Formalization of the worked source-linked reduction},
+\href{https://github.com/Mira-Cult/math/blob/e62cd10a808d883dff1ac204ad57ce8e9171c1c0/notes/logic/arithmetic-clock-calibration/native-worked-example/README.md}{reader's guide, exact source archive, and replay instructions}; \href{https://github.com/Mira-Cult/math/blob/e62cd10a808d883dff1ac204ad57ce8e9171c1c0/notes/logic/arithmetic-clock-calibration/native-worked-example/formalization/theorems/LaverNativeNestedEigenPaid.lean}{nested debit theorem} and \href{https://github.com/Mira-Cult/math/blob/e62cd10a808d883dff1ac204ad57ce8e9171c1c0/notes/logic/arithmetic-clock-calibration/native-worked-example/formalization/theorems/LaverNativeLivePostorderInit.lean}{selected-postorder theorem}.
+\end{thebibliography}
+\end{document}

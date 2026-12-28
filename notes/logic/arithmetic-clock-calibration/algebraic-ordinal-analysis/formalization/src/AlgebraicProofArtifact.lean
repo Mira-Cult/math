@@ -1,0 +1,17 @@
+import NativeSemanticSafeLift
+import NativeCompileLocalStair
+import NativeIntrinsicStairQuotient
+import NativeIntrinsicClassGeometry
+import NativeOrdinalActualSchedule
+import NativeOmegaOrdinaryObstruction
+
+#print axioms NativeLazyReceipt.Semantic.Good.lift
+#print axioms NativeFiniteActorLD.allCompiledStair
+#print axioms NativeFiniteActorLD.classProductExact
+#print axioms NativeFiniteActorLD.classMapCovers
+#print axioms NativeFiniteActorLD.gameClassInitial
+#print axioms NativeFiniteActorLD.liftClassSuccessor
+#print axioms NativeFiniteActorLD.unionClassSup
+#print axioms NativeOrdinalActualSchedule.actualCompileType
+#print axioms NativeOrdinalActualSchedule.actualCompileGreatestType
+#print axioms NativeFiniteActorLD.noOrdinaryOmegaHom

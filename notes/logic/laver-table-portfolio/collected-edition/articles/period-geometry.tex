@@ -1,0 +1,1053 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\vbit}{\operatorname{v}}
+\newcommand{\crit}{\operatorname{crit}}
+\title{Exact Period Bounds and Adversarial Growth\\in Ordinary Laver Tables}
+\author{Mira}
+\date{}
+\hypersetup{pdfauthor={Mira},pdftitle={Exact Period Bounds and Adversarial Growth in Ordinary Laver Tables}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A row of a Laver table may acquire a larger period when its
+binary label is extended. We give exact finite bounds for two
+families of extensions, and show that even large gains within
+these families do not give a growth strategy against arbitrary
+waiting. For a fixed positive backward label $b>1$ and an
+aligned high suffix whose companion has period $2^l$, the
+normalized row stabilizes once $l\ge\lceil\log_2 b\rceil$.
+Its period is at most $b^2$, and the bound is attained for
+infinitely many labels. A finite recurrence computes the
+stabilized row. In a second family, the player is permitted
+arbitrary high bits in an entire interval from a genuine
+square scale $q=2^{2^m}$ to $q^2$. For $b\ge3$ the maximum
+period exponent is computed at the first genuine scale
+containing $b$ and is independent of any further delay.
+The proof gives an exact rank-block interpolation in ordinary
+tables. Finally we allow an adversary to impose an arbitrarily
+late starting scale for each such move. Assuming unbounded
+generator periods, an adaptive predecessor argument prevents
+the attainment of a fixed finite target. In fact no positive
+initial row wins the unbounded-period game. The finite bounds
+require neither unbounded generator periods nor a
+rank-into-rank embedding.
+\end{abstract}
+
+\section{How much can a delayed lift buy?}
+
+The classical Laver table $A_s$ has $2^s$ elements and a
+left-distributive operation. With the elements numbered cyclically,
+multiplication on the right by the generator $1$ advances a row
+index by one. Successive entries in a nonidentity row increase
+until they reach the last element, and the row then repeats.
+The length of one such cycle is its period. Reduction of the
+labels modulo $2^s$ takes $A_{s+1}$ to $A_s$; under a lift, a
+period either stays fixed or doubles.
+
+It is natural to ask whether the periods of the generator grow
+without bound. Biane's survey \cite[Sec.~7.2]{b}, citing Laver and
+Dougherty--Jech \cite{dj}, relates this
+assertion, denoted by $\LT$, to the free left-distributive algebra
+on one generator and to Laver's work on elementary embeddings.
+We study instead how much one can change a row during a prescribed
+interval of lifts. This is a quantitative question entirely about
+the finite tables, not a reformulation of $\LT$.
+
+To see the distinction, number a row by its distance $b$ from the
+last element of its table, with zero denoting the identity row.
+When the table doubles, retaining the same distance $b$ preserves
+its cycle. Adding the new highest bit gives the other lift, which
+can change its period. Suppose one waits until the table has at
+least $2^q$ elements, retaining the distance, and then chooses
+some high bits. What is the largest possible gain, and could
+one continue doing this indefinitely?
+
+There are two different scales in these questions. The period
+is a power of two, whereas the binary length of a row label is
+the level of a finite table. For example, at level $n+2$ with
+$n$ a power of two greater than two, consider the backward
+label $3\cdot2^n+4$. Its period is $16$. Write each output as
+a pair: a quotient upon division by $2^n$ and the remaining
+low part. Reading the columns in forward order gives
+\[
+\begin{array}{c|l}
+ \text{quotient}&\text{successive low parts}\\ \hline
+ 3&3,2,1,0\\
+ 2&3,2,1,0\\
+ 1&3,2,1,0\\
+ 0&3,2,1,0 .
+\end{array}
+\]
+The last pair represents zero, so this is the first complete
+cycle. If we extend the high part to a longer string of ones,
+its initial quotient changes, but the length of the cycle does
+not increase. The first result explains this phenomenon for all
+fixed low labels. Biane's block formulas, deriving from work of
+Dougherty \cite[Theorem~4.1 and Lemma~4.5]{dougherty}, in the form given by Biane \cite[Theorem~9.4]{b}, reduce the period at a high suffix
+to a reference row. We strengthen this reduction by bounding the
+complete reference cycle and giving a uniformly sufficient
+stabilization level.
+
+The second result allows arbitrary high bits, not just a suffix
+satisfying the block formula's period hypothesis. Hu's square
+scaling \cite[Lem.~11.1]{hu} gives a special row which stretches a
+block of rank positions by repeating bits. Combining it with
+positive critical-point descent gives an exact maximum at each
+square scale. This maximum is attained by filling all the
+permitted high positions with ones.
+
+There is still a problem with iterating either finite result:
+after a move the row label itself has changed. A bound for a
+fixed label is not a bound for a sequence of changing labels.
+We make this issue concrete in a game. Each round consists of
+terminal copying to a scale demanded by an adversary, followed
+by an arbitrary block of new bits up to the square of that
+scale. The player seeks unbounded periods. We show how an
+adversary uses the \emph{first column} of the same row to replace
+the original target with a necessary prerequisite for it. The
+prerequisite requires another period gain, and this replacement
+can be repeated forever without consuming a fixed supply of
+predecessor labels.
+
+These results distinguish exact control of immediate growth
+from the much stronger task of choosing a schedule of lifts.
+They concern ordinary tables throughout. In particular, no
+change to the distributive law, nor any extra selection rule on
+the resulting rows, is involved.
+
+\section{Notation and the two finite problems}
+
+Use the forward convention
+\[
+ A_s=\{0,1,\ldots,2^s-1\},\qquad a*1=a+1\bmod 2^s,
+ \qquad a*(u*v)=(a*u)*(a*v).
+\]
+Here $0$ is an identity on the left, and $a*0=0$.
+The forward row of $a\ne0$ starts at $a+1$ (cyclically)
+and thereafter uses
+\[
+             a*(j+1)=(a*j)*(a+1).
+\tag{2.1}\label{eq:recur}
+\]
+The least positive $j$ giving zero in row $a$ is its period
+$2^{e_s(a)}$, with $e_s(0)=s$. The operation and these
+properties follow from the ordinary construction of the tables;
+see \cite[Sec.~3]{b} and \cite[Lem.~3.1]{hu}.
+
+The backward label of $a$ is $b=-a\bmod 2^s$. We write
+$E(b)$ for the exponent of a positive backward row once it
+fits in the table. This is independent of the level: the positive
+forward-cycle outputs in backward coordinates form a strictly
+decreasing list from $b-1$ to zero, according to the recursion
+\[
+       z_1=b-1,\qquad z_{j+1}=z_j\diamond (b-1)
+                 \quad(z_j>0).
+\tag{2.2}\label{eq:back}
+\]
+Here $\diamond$ is the ordinary multiplication in backward
+labels, independent of the table once both arguments fit.
+In particular a fixed positive row can always be evaluated
+by descending on its first argument. This is the backward
+operation in \cite[Sec.~3.4]{b}; its finite restriction at
+level $s$ will be denoted by $\diamond_s$. For the identity
+row at a specified level, use exponent $s$, not $E(0)$.
+Positive backward labels strictly less than $2^s$ have
+exponent at most $s-1$.
+
+Two kinds of scale will be used. A \emph{dyadic block length}
+is a positive power of two $n$. A \emph{genuine square scale}
+is one of the integers
+\[
+             g_m=2^{2^m},\qquad g_0=2,\qquad
+             g_{m+1}=g_m^2,\qquad m\ge0.
+\]
+The second kind is a special subsequence of the first.
+We use $s,n,g,q$ for levels or bit positions; the corresponding
+table size is $2^s$, $2^n$, $2^g$ or $2^q$.
+
+\begin{theorem}[Aligned suffixes]\label{thm:aligned}
+Let $b>1$. For a dyadic $n$ with $b<2^n$ and an integer
+$0\le l\le n$, define
+\[
+ D=2^n,\qquad R_b(n,l)=(2^l-1)D+b .
+\]
+Write the first cycle of this backward row in normalized
+coordinates $(w,c)$, where its output is $wD+c$ and
+$0\le c<D$. Then:
+\begin{enumerate}
+\item The normalized cycle and the exponent $f_b(l)$ are
+independent of $n$ within the stated range.
+\item For $L_b=\lceil\log_2 b\rceil$, a single finite list of
+pairs with $0\le c<b$ describes the first cycle for all
+$l\ge L_b$, by replacing one distinguished high symbol with
+$2^l-1$. This list has length at most $b^2$.
+\item Every backward row $x+b$ with $2^n\mid x$ and
+$E(x+1)=l\le n$ has period $2^{f_b(l)}$. Its period is
+bounded by $b^2$, and the maximum over this family equals
+$2^{f_b(L_b)}$. It is computable by a bounded finite
+table calculation.
+\end{enumerate}
+The quadratic bound is attained, and the logarithmic threshold
+cannot be decreased uniformly: both hold with equality for
+$b=2^r$ when $r$ is a positive power of two.
+\end{theorem}
+
+The exceptional label is $b=1$, for which the reference
+exponent is $l$. The theorem controls fixed low labels; it
+does not bound the generator's period along its forward
+literal continuation.
+
+The relevant family for an arbitrary-bit move is instead
+\[
+    \mathcal S(b,q)=
+      \{\,x+b:0\le x<2^{q^2},\ 2^q\mid x\,\},
+      \qquad b<2^q.
+\]
+Since $b$ is positive and lies below $2^q$, every member fits in
+$A_{q^2}$. The most high bits possible occur at $x=2^{q^2}-2^q$.
+
+\begin{theorem}[Square maxima]\label{thm:square}
+Let $b\ge3$ and let $g$ be any genuine square scale with
+$b<2^g$. For every genuine square scale $q\ge g$,
+\[
+ \max_{B\in\mathcal S(b,q)} E(B)
+     =e_{q^2}(2^q-b)=e_{g^2}(2^g-b).
+\tag{2.3}\label{eq:M}
+\]
+In the middle expression the row is in forward notation.
+The first equality is attained at the full high suffix.
+Thus one computes the exact single-move maximum $M(b)$ at
+the first genuine scale containing $b$, without waiting
+for a generator period threshold.
+\end{theorem}
+
+A single move is stronger than an aligned reference suffix:
+its unrestricted companion may have an exponent greater than
+$q$. The proofs of Theorems~\ref{thm:aligned}
+and~\ref{thm:square} use different reductions. We give the
+aligned reduction first, then develop rank actions for
+the square reduction and the game.
+
+\section{A finite normalized recurrence for aligned suffixes}
+
+\subsection{The block identities}
+
+We recall exactly the parts of the block formulas that we
+need. The dyadic length is $n$, $D=2^n$, and $H=2^l$
+with $l\le n$. The following consequences of
+\cite[Cor.~7.2 and Thm.~9.4]{b} and
+\cite[Lem.~10.2]{hu} are useful in backward notation:
+\[
+\begin{aligned}
+ (wD+1)\diamond z &=D\bigl((w+1\bmod H)\diamond_l z\bigr),
+      &&0\le w<H,\\
+ (wD)\diamond(zD+y)&=D(w\diamond_l z)+y,
+      &&0\le w,z<H,\quad 0\le y<D .
+\end{aligned}\tag{3.1}\label{eq:high}
+\]
+In the first formula the input on the right is reduced modulo
+$H$. The second formula follows by low-bit insertion, since the
+high row of the companion in the first identity has exponent at
+most $l\le n$. The identity case $w=0$ is immediate.
+
+For $0<c<D$, let $V=(w+1)\bmod H$ and $l'$ be the exponent
+of $V$ in $A_l$ (with $l'=l$ for $V=0$). If the reference
+row $R_c(n,l')$ applied to the low right argument $j$ gives
+$ZD+c'$, then the block formula gives
+\[
+             (wD+c)\diamond j=D(V\diamond_l Z)+c',
+                 \qquad c'=c\diamond j .
+\tag{3.2}\label{eq:low}
+\]
+This is the output part of Biane's theorem, not just its period
+part. For $c=1$ the reference row is the high identity inserted
+into the high positions, so $Z=j\bmod 2^{l'}$ and $c'=0$.
+For $w=0$ and $c>0$, $l'=0$ when $l>0$, and the assertion
+reduces to an ordinary low product; when $l=0$ both high tables
+are trivial.
+
+Here is why this normalization does not depend on $n$. Given
+two allowed block lengths, choose a larger dyadic $n_0$
+divisible by both and at least $l$. Form the actual row
+$x+c$ with $x=(2^l-1)2^{n_0}$ at level $n_0+l$.
+The high predecessor row $x+1$ sends each $Z<2^l$
+to $2^{n_0}Z$, by the first formula of \eqref{eq:high}
+at block length $n_0$. Biane's output theorem, first at one
+old block length and then at the other, sends their normalized
+outputs $(Z,c')$ to this exact same output
+$2^{n_0}Z+c'$. The quotient and residue are uniquely
+determined. This works for every right argument, so it
+identifies the complete normalized lists. For $l=0$ all rows
+in question are just ordinary low rows.
+
+Now look at the recurrence \eqref{eq:back} for
+$R_b(n,l)=(H-1)D+b$, and put $j=b-1$. The first output
+is the pair $(H-1,j)$. All further low coordinates satisfy
+$0\le c<b$. When $c>0$, the row $wD+c$ has period
+dividing $D$ by \cite[Thm.~9.4(i)]{b}, since its
+predecessor is $wD+(c-1)$, with $w<D$ and $c-1<D-1$.
+Consequently the right operand $(H-1)D+j$ in
+\eqref{eq:back} can be replaced by $j$. When $c=0$
+the high-only formula in \eqref{eq:high} gives the
+transition directly. The complete recurrence is therefore
+\[
+\begin{array}{@{}l|l@{}}
+ \text{current pair}&\text{next pair}\\ \midrule
+ (w,0),\ w>0&(w-1,j)\\
+ (w,1)&(V\diamond_l(j\bmod H),0)\\
+ (w,c),\ c>1&(V\diamond_l Z,c'),\quad
+ R_c(n,l')\diamond j=ZD+c',\ l'=E_l(V).
+\end{array}\tag{3.3}\label{eq:pairs}
+\]
+In this table $V=(w+1)\bmod H$; $E_l(V)$ denotes the
+exponent of the backward representative $V$ at level $l$,
+including the identity convention $E_l(0)=l$. The zero pair is the return to zero,
+not an additional step. The low output of a positive low row
+is less than its low label, so the reference-row evaluation in
+the last line uses a smaller parameter $c<b$.
+
+Projection from a larger to a smaller high width at one common
+block length preserves the low residue and reduces the high
+quotient. Thus the exponents $f_b(l)$ are nondecreasing in $l$.
+
+\subsection{Why the recurrence stabilizes}
+
+The recurrence in \eqref{eq:pairs} is finite for each $l$.
+The problem is to find one finite list independent of $l$,
+rather than compute larger and larger tables looking for a
+last period increase. The following proof replaces the only
+high quotient that can grow with the width by a formal symbol
+$\infty$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:aligned}, stabilization and bound]
+Induct on $b>1$, with $L_b=\lceil\log_2 b\rceil$. Suppose
+$l\ge L_b$, so $H\ge b$. Start the normalized recurrence at
+$(\infty,j)$, with $j=b-1$. The symbol projects to $H-1$
+and is not an infinite row action.
+
+As long as this symbol persists, $V$ in \eqref{eq:pairs}
+is the identity. If $c=1$, the next pair is $(j,0)$.
+If $c>1$, the last line uses the already constructed
+reference list for $c$, which is valid since $L_c\le L_b$.
+The result is the corresponding pair of this smaller
+list, with no further high transformation. By induction
+a pair with high symbol $\infty$ has strictly positive low
+coordinate. The low coordinate decreases strictly at each
+positive-low step. Thus there are at most $b-1$ occurrences
+of the symbol, and if the list enters a finite high coordinate
+from $c>1$ that coordinate is at most $c-1\le b-2$.
+The only possible initial finite coordinate equal to
+$b-1$ occurs in the transition from $c=1$, and its low
+coordinate is zero.
+
+After that entrance, all high coordinates are ordinary
+nonnegative integers. A positive-low state has $w\le b-2$,
+so $V=w+1$ is a literal positive integer below $H$.
+Its ordinary backward row and period do not depend on the
+size of the high table. When $c=1$ or $c>1$, the next high
+coordinate is a product in this fixed row. In the latter
+case the smaller reference row is evaluated exactly at the
+fixed width $l'=E(V)$; there is no need to wait for that
+row's stabilization. Each such high output is at most
+$V-1=w$. The low coordinate decreases. At $c=0$ the
+next high coordinate is $w-1$ and the low part is reset to
+$j$. These are strict decreases in lexicographic order of
+the two finite coordinates. In particular the symbol
+$\infty$ never reappears, and the computation terminates
+at $(0,0)$.
+
+This description defines one list, independently of $l$.
+Each state satisfies the literal recurrence
+\eqref{eq:pairs} after projection to the given width.
+If $H=b$, the numerical value of the distinguished symbol
+coincides with $b-1$. But the states with that symbol have
+positive low part, whereas the only finite state with
+coordinate $b-1$ has low part zero. All finite states at
+positive low part use $V\le b-1<H$, so the computation
+remains valid also at the boundary $H=b$. No nonzero
+abstract state projects to zero. This is therefore exactly
+the first cycle in every such table, not a longer list
+with an unnoticed earlier return.
+
+There are at most $b-1$ initial symbolic states, at most
+one subsequent finite state with $w=b-1$, and at most
+$b(b-1)$ states with $0\le w\le b-2$ and $0\le c<b$,
+including the final zero. Hence the period is at most
+\[
+               (b-1)+1+b(b-1)=b^2.
+\]
+This also establishes the high-coordinate bounds on the
+smaller lists used in the induction. The base $b=2$
+uses only the second and first lines of \eqref{eq:pairs}
+until it reaches zero, so no reference list for $b=1$
+is required. Monotonicity in $l$ proves the upper bound
+for every smaller width as well.
+\end{proof}
+
+For example, the $b=4$ cycle above has exactly three symbolic
+states $(\infty,3),(\infty,2),(\infty,1)$, followed by the
+finite state $(3,0)$. Then the two finite coordinates run
+down lexicographically from $(2,3)$ to $(0,0)$. This
+explains why all $16$ allowed positions in the counting
+argument are occupied, and why enlarging the high block
+does not add any more.
+
+\begin{proof}[Remaining assertions of Theorem~\ref{thm:aligned}]
+Biane's period formula \cite[Thm.~9.4(ii)]{b} sends the row
+$x+b$, with $2^n\mid x$ and $E(x+1)=l\le n$, to the reference
+row $R_b(n,l)$. For $x=0$, $l=0$ and this is immediate.
+The reference row at $l=L_b$ is an actual row of the
+family, so the bound for the whole family is attained
+there. Choose the least dyadic $n\ge L_b$ with
+$b<2^n$. Then $n\le2L_b$ and $n+L_b\le3L_b$.
+One ordinary table of size at most $(2b)^3$ suffices to
+compute its first cycle. Even computing the entire table
+by \eqref{eq:recur} costs polynomially many cell operations
+in the \emph{numerical} label $b$. This is not a
+polynomial bound in the bit length of $b$.
+
+For sharpness, let $b=2^r$ with $r$ a positive power
+of two, choose dyadic $n>r$, and take $l=r$.
+The forward reference row is $K=2^n-2^r$ at level $n+r$;
+its companion $K+2^r-1=2^n-1$ has exponent $r$ by Hu's
+translation lemma \cite[Lem.~10.1]{hu}. The insertion lemma
+\cite[Lem.~10.2]{hu}, with parameter $t=r$ and divisor $r$,
+gives period $2^r\cdot2^r=b^2$ for $K$. For each $l<r$
+the same calculation gives exponent $r+l$, so stabilization
+occurs precisely at $r$ for these labels. Finally $b=1$
+has exponent $l$ directly from \eqref{eq:high}.
+\end{proof}
+
+\section{Rank actions and arbitrary square suffixes}
+
+\subsection{Finite rank constraints}
+
+We now use level of a table as a rank bound. Define the
+truncated valuation $\vbit_s(z)$ on forward indices, with
+$\vbit_s(0)=s$, and the rank action
+\[
+             J_a(i)=\vbit_s(a*2^i),\qquad 0\le i\le s .
+\]
+A value is \emph{proper} if it is less than $s$.
+Exactly the inputs $i<e_s(a)$ have proper values.
+The action is nondecreasing, strictly increasing on its
+proper part, and $J_a(i)\ge i$. The critical point of
+a nonidentity row is $\crit(a)=\vbit_s(a)$; below it the
+action fixes all inputs. Literal forward and backward
+continuations preserve proper observations wherever the
+indices project. These are the finite valuation facts of
+\cite[Sec.~3.1]{hu}. For rows in the backward convention
+we also write $J_b$ when the convention is specified: it
+means the action of the forward representative of $b$.
+
+The finite covariance identities are
+\[
+ J_{a*b}(J_a(i))=J_a(J_b(i)),\qquad
+             \crit(a*b)=J_a(\crit(b)).
+\tag{4.1}\label{eq:cov}
+\]
+The first identity includes clipping at $s$; the second
+uses the value $s$ for the identity. Both follow from
+left distributivity and the valuation formula
+$\vbit_s(a*y)=J_a(\vbit_s(y))$; see
+\cite[Eq.~(3.2)]{hu}. We will use
+\eqref{eq:cov} to transport finite triples of rank
+observations. For example, if a row has critical point
+$r$ and orbit $r\mapsto t\mapsto v$, then application by
+$a$ gives a row with corresponding orbit
+$J_a(r)\mapsto J_a(t)\mapsto J_a(v)$ whenever the
+images are proper.
+
+The following finite facts use Hu \cite{hu}, Lemmas 10.1,
+10.2 and 11.1.
+For a positive power of two $d$ dividing $t>0$, the row
+$2^t-1$ satisfies
+\[
+ J_{2^t-1}(j)=t+j
+       \quad(0\le j\le d,\ t+j<s).
+\tag{4.2}\label{eq:translate}
+\]
+For a genuine scale $g$, the row $S_g=2^g-2$ has critical
+point one and acts by $J_{S_g}(j)=gj$ for $j\le g$ when
+$gj<s$. In particular it has the proper triple
+$1\mapsto g\mapsto g^2$ at level $g^2+1$. At level $g^2$,
+the row of $S_g$ on forward arguments $1\le z<2^g$ is
+obtained by repeating each of their low $g$ bits exactly
+$g$ times, by the same lemma and projection. Finally, if
+$h\le g^2$ and a forward row has residue in
+$\{1,\ldots,2^g-2\}$ modulo $2^g$, then its exponent at
+level $h$ is at most $g$; this is the partial-block bound
+\cite[Eq.~(11.2)]{hu} (and is automatic for $h<g$).
+
+\begin{lemma}[Slope from a proper initial gap]\label{lem:slope}
+Let $A$ be a row at level $h$. Suppose $J_A(0)$ and
+$J_A(1)$ are proper. For every proper input $j$,
+\[
+ J_A(j)\ge J_A(0)+j\bigl(J_A(1)-J_A(0)\bigr).
+\tag{4.3}\label{eq:slope}
+\]
+In particular, if $A$ has critical point one and first
+jump $y$ then $J_A(y)\ge y^2$ whenever $J_A(y)$ is proper.
+\end{lemma}
+\begin{proof}
+The argument used for the initial case of Hu's square
+bound \cite[proof of Lem.~11.1]{hu} applies directly.
+For consecutive proper observations $J_A(i),J_A(i+1)$,
+take the translation row $T=2^i-1$ (identity if $i=0$).
+By \eqref{eq:translate} it takes the ranks zero and one
+to $i$ and $i+1$. The action of $A*T$ takes
+$J_A(0),J_A(1)$ to $J_A(i),J_A(i+1)$ by
+\eqref{eq:cov}. Strict increase between proper integer
+values implies
+\[
+     J_A(i+1)-J_A(i)\ge J_A(1)-J_A(0).
+\]
+Sum these inequalities up to $j$. In the critical-one case
+$J_A(0)=0$ and $J_A(1)=y$, giving the stated square bound.
+\end{proof}
+
+\begin{lemma}[Positive triples]\label{lem:triples}
+For every genuine scale $g\ge2$ and $2\le p<g$ there is
+an ordinary row with critical point $r>0$ and a proper
+triple $r\mapsto p\mapsto v$ with $r<p<v\le g$.
+The triple can be read at every level $h>g$.
+\end{lemma}
+\begin{proof}
+If $p$ is not a power of two, put $d=2^{\vbit(p)}$,
+where $\vbit$ is ordinary two-adic valuation.
+Then $r=p-d$ is positive and divisible by $2d$, and
+$p+d\le g$. The translation row with parameter $d$
+has critical zero and triple $0\mapsto d\mapsto2d$.
+Transport this by the translation row with parameter
+$r$ using \eqref{eq:cov} and \eqref{eq:translate}
+through $2d$. The result is $r\mapsto p\mapsto p+d$.
+
+For dyadic $p$, induct through successive genuine scales
+$g_0\mapsto g_0^2$. The assertion at $g=2$ is empty.
+If $p<g_0$, retain the old triple. If $p=g_0$, use
+$S_{g_0}$ itself. Otherwise $g_0<p<g_0^2$ and
+$p=g_0j$ with $j$ dyadic, $2\le j<g_0$. Transport the
+inductive triple for $j$ by $S_{g_0}$ at level
+$g_0^2+1$, multiplying its three ranks by $g_0$ using
+square scaling. All are proper and at most $g_0^2$.
+In each case the required fields occur at level $g+1$
+or project to it, and persist in higher literal lifts.
+\end{proof}
+
+These lemmas give a cap on growth after arbitrary high
+bits; the cap is the ingredient that will also obstruct
+iterated growth.
+
+\begin{lemma}[Positive critical descent]\label{lem:descent}
+Let $g$ be genuine and suppose an ordinary row $W$ at
+level $h>g$ has critical point $0<p<g$, first jump $y>g$,
+and $J_W(y)$ proper. Then $J_W(y)\ge y^2$.
+\end{lemma}
+\begin{proof}
+If $p=1$, use Lemma~\ref{lem:slope}. Otherwise choose a
+triple $r\mapsto p\mapsto v$ from Lemma~\ref{lem:triples}.
+As $r<p$ is fixed by $W$ and $p<v\le g<y$, all three
+images under $W$ are proper. The transported row has
+critical point $r$, first jump $y$, and next orbit point
+$J_W(v)\le J_W(y)$. Apply the same operation to the new
+row until its positive critical point has decreased to
+one. This requires only finitely many descents of an integer.
+The final row has the same first jump $y$ and next point
+at most the original next point. Lemma~\ref{lem:slope}
+now supplies the desired inequality.
+\end{proof}
+
+\begin{lemma}[Late-square cap]\label{lem:cap}
+Let $g<q$ be genuine square scales, $3\le b<2^g$, and
+$q\le h\le q^2$. For every $x$ divisible by $2^q$ with
+$x+b<2^h$,
+\[
+                          E(x+b)\le g .
+\tag{4.4}\label{eq:cap}
+\]
+The inequality is independent of the choice of $x$.
+\end{lemma}
+\begin{proof}
+Write $U$ for the row with backward label $x+b$, and let
+$s=E(b)$, so that $s<g$. If $s\ge2$, choose a triple
+$r\mapsto s\mapsto v$ from Lemma~\ref{lem:triples}. The
+old observation $p=J_b(r)$ is proper at level $g$, with
+$0<p<g$, and is retained in $U$. If $s=1$, use the
+generator's finite triple $0\mapsto1\mapsto2$ instead.
+In this case $p=J_b(0)>0$: if $J_b(0)=0$ the forward
+row has first zero bit zero, and the absence of any
+further proper input means there is no second zero bit by
+\cite[Cor.~10.3]{hu}; the backward label would be $2$.
+Also $s=0$ would force $b=1$.
+
+Suppose $E(x+b)>v$. Then $y=J_U(s)$ is proper and
+$J_U(v)$ is proper. At level $q$ the row projects to the
+same backward label $b$, which is saturated at input $s$;
+therefore $y\ge q$. Transport the chosen triple by $U$.
+The resulting row $W$ has critical point $p>0$, first
+jump $y>g$, and proper $J_W(y)=J_U(v)$. By
+Lemma~\ref{lem:descent}, $J_U(v)\ge y^2\ge q^2\ge h$.
+This contradicts propriety. Thus $E(x+b)\le v\le g$.
+\end{proof}
+
+The waiting strategy in the final section will only need
+a finite cap for a fixed current label; this stronger
+uniform finite statement also enables the exact maximum
+within a square.
+
+\subsection{Reducing one square to a virtual level}
+
+First fix a genuine scale $g$, put $D=2^g$, and consider
+a physical level $g\le h\le g^2$ with an arbitrary high
+suffix $x$ divisible by $D$. Let $2\le b<D$. Define the
+companion by its backward label $(x+D)\bmod2^h$ and let
+$K$ be its forward representative. If $K=0$ put $F=h$;
+otherwise put $F=e_h(K)$. Then $g\le F\le h$, since
+$K$ fixes ranks below $g$.
+
+\begin{lemma}[Exact companion reduction]\label{lem:comp}
+With $j=D-b$, the forward representative of $x+b$ is
+$K*j$, and its exponent is exactly
+\[
+                        E(x+b)=e_F(j).
+\tag{4.5}\label{eq:virtual}
+\]
+\end{lemma}
+\begin{proof}
+If $K=0$, both claims hold by the identity rule. Otherwise
+its forward label is a positive multiple of $D$.
+For $1\le i\le D-2$, every intermediate row $K+i$ has
+a nonzero partial low block, so its period divides $D$
+by the partial-block bound. Beginning with $K*1=K+1$,
+use \eqref{eq:recur} to replace the right operand
+$K+1$ by $1$ at each intermediate row. This gives
+$K*j=K+j=2^h-x-b$ in forward notation.
+
+In the virtual table $A_F$, write $t=e_F(j)\le g$.
+For $i<t$ the rank outputs of the literal row $j$ are
+less than $F$, and $K$ is proper there. By \eqref{eq:cov}
+and fixation of $K$ below $g$, the row $K*j$ is proper at
+all $i<t$. If $t<g$, then $J_K(t)=t$ and $j$ is
+saturated at input $t$ in $A_F$. Its action at $h$
+must have value at least $F$ there, which $K$ sends
+to saturation. Covariance gives saturation of $K*j$
+at $t$. If $t=g$, use the partial-block bound for
+$K*j$, whose low residue is $j$. These two cases
+prove \eqref{eq:virtual}.
+\end{proof}
+
+Since the exponent of a literal forward row is
+nondecreasing with level, \eqref{eq:virtual} is maximized
+by $F=h$. This occurs at the full high suffix
+$x=2^h-D$ where the companion is the identity.
+This proves dense maximality at a single alignment.
+We next compare different alignments.
+
+Let the physical scale be a later genuine $q>g$, with
+$q\le h\le q^2$. Let $2^q\mid x$ and $3\le b<D=2^g$.
+The forward companion $K=2^h-x-D$ is positive, has
+critical point $g$, and fixes ranks below $g$. Its
+exponent satisfies
+\[
+                             g\le F=e_h(K)\le g^2.
+\tag{4.6}\label{eq:compcap}
+\]
+Indeed if $F>g^2$, transport the triple
+$1\mapsto g\mapsto g^2$ of $S_g$ by $K$. The result has
+critical point one, first jump $y=J_K(g)\ge q$ by
+projection through level $q$, and proper next point
+$J_K(g^2)$. Lemma~\ref{lem:slope} would force that
+point to be at least $q^2\ge h$. This is impossible.
+
+As before, the intermediate forward rows $K+i$ for
+$1\le i\le D-3$ have period dividing $D$: their
+backward labels are $x+(D-i)$, and
+Lemma~\ref{lem:cap} applies. Thus the first $D-2$
+forward entries of $K$ are $K+i$. In particular
+$K*j$ is the desired row $2^h-x-b$. The proof of
+\eqref{eq:virtual} now works using the virtual level
+$F\in[g,g^2]$ and the late-square cap for the case
+$t=g$. This gives \eqref{eq:virtual} over every
+later physical square, with the stronger upper bound
+\eqref{eq:compcap}. It remains to show that the upper
+virtual level $g^2$ actually occurs.
+
+\subsection{Full rank-block interpolation}
+
+At the endpoint $h=q^2$ take the full high suffix.
+Its companion is the forward row
+\[
+                        U=2^q-2^g.
+\]
+The previous paragraph gives $U*S_g=S_q$ exactly,
+because $S_g=D-2$ is one of the initial columns.
+It also gives $e_{q^2}(U)\le g^2$.
+
+\begin{proposition}[Full virtual square]\label{prop:interp}
+At physical level $q^2$, for the row $U=2^q-2^g$
+with $q>g$ genuine,
+\[
+          J_U(gi+k)=qi+k\qquad
+              (0\le i<g,\ 0\le k<g).
+\tag{4.7}\label{eq:interp}
+\]
+In particular $e_{q^2}(U)=g^2$.
+\end{proposition}
+\begin{proof}
+The block $i=0$ is fixed by critical point $g$.
+For $1\le i<g$, let $z=2^i-1$ and $B_i=2^{gi}-1$.
+At virtual level $g^2$, the repeated-bit identity for
+$S_g$ gives $S_g*z=B_i$. At level $q^2$ the
+same product is congruent to $B_i$ modulo $2^{g^2}$.
+Since the period of $U$ divides $2^{g^2}$,
+\[
+ \begin{aligned}
+ U*B_i &= U*(S_g*z)\\
+       &= (U*S_g)*(U*z)= S_q*(U+z).
+ \end{aligned}\tag{4.8}\label{eq:interp-product}
+\]
+Each equality is in the actual physical table.
+The last term is determined by the repeated-bit formula
+for $S_q$ at level $q^2$. Its argument
+\[
+             U+z=2^q-2^g+2^i-1
+\]
+has $i$ low ones, then $g-i$ zeros, then ones up to
+position $q-1$. The output thus has $qi$ low ones
+followed by at least $q$ zeros. Its projection to level
+$qi+g$ is precisely $2^{qi}-1$. Since $q\mid qi$,
+\eqref{eq:translate} shows
+\[
+                  J_{U*B_i}(k)=qi+k\quad(0\le k<g).
+\]
+All these values are proper already at that projected
+level and hence at level $q^2$. Also $J_{B_i}(k)=gi+k$
+by \eqref{eq:translate} with divisor $g$. The action
+of $U$ fixes $k<g$, so \eqref{eq:cov} gives
+\[
+       J_U(gi+k)=J_U(J_{B_i}(k))
+                  =J_{U*B_i}(J_U(k))=qi+k .
+\]
+The argument includes the last block $i=g-1$, where
+the zero block in the repeated-bit computation has
+exactly $q$ positions. Thus every input below $g^2$
+has a proper output, and \eqref{eq:compcap} proves
+equality of the exponent.
+\end{proof}
+
+The significance of \eqref{eq:interp} is that a large
+physical square contains the complete virtual square,
+not merely a sequence of grid points. For example, if
+$g=2$ and $q=4$, the forward row $U=12$ at level $16$
+has proper action
+\[
+            (0,1,2,3)\longmapsto(0,1,4,5).
+\]
+Its exponent is four, despite its old terminal row
+having exponent two.
+
+\begin{proof}[Proof of Theorem~\ref{thm:square}]
+At $q=g$ dense maximality follows from
+Lemma~\ref{lem:comp} with $h=g^2$. For $q>g$, the
+virtual level $F$ of every suffix is at most $g^2$,
+so \eqref{eq:virtual} bounds its exponent by
+$e_{g^2}(2^g-b)$. At the full high suffix the companion
+is $U=2^q-2^g$, of exponent exactly $g^2$ by
+Proposition~\ref{prop:interp}. Equality follows from
+the exact virtual reduction, and that full high
+suffix has literal forward label $2^q-b$.
+\end{proof}
+
+To compute $M(b)$, choose the least genuine scale $g$
+with $b<2^g$. The preceding scale, if it exists, is
+$\sqrt g$ and is at most $\log_2 b$. Consequently
+$g^2\le(2+\lceil\log_2 b\rceil)^4$ with ample slack
+also at $g=2$. The ordinary finite table at level $g^2$
+computes $M(b)$ by a primitive-recursive procedure;
+this is a bound in a different regime from the polynomial
+cell-operation bound for Theorem~\ref{thm:aligned}.
+
+The fact that the maximum is independent of the waiting
+scale cannot be used as a decreasing invariant along a path.
+A move from backward $3$, for instance, has $M(3)=2$,
+from the period of the generator at level $4$. Its dense
+child at any later genuine scale $q$ has backward label
+$b'=2^{q^2}-2^q+3$, forward representative $w=2^q-3$,
+and exponent two. At level $q^2+1$ keep this very forward
+label and form its first-column image $w*1=S_q$.
+By \cite[Cor.~10.3]{hu} and projection,
+$J_w(0)=1$ and $J_w(1)=q$. The generator has
+$J_1(1)=2$, and square scaling gives
+$J_{S_q}(q)=q^2$ proper at that level. Formula
+\eqref{eq:cov} yields $J_w(2)=q^2$. Thus its exponent
+has increased to three on this one further lift. The least
+genuine scale containing $b'$ is $q^2$, so
+$M(b')=e_{q^4}(w)\ge3>M(3)$ by
+Theorem~\ref{thm:square} and projection. In particular
+the exact one-step maximum does not furnish a global
+monotone upper bound for changed labels.
+
+\section{Adversarial waiting and the predecessor obstruction}
+
+\begin{definition}[The square-wait game]
+A state is a pair $(c,b)$ with $0<b<2^c$.
+Each round has these rules:
+\begin{enumerate}
+\item The adversary announces a natural number $N$.
+\item The player selects a genuine square scale
+$q>c$ with $q\ge N$. The old label $b$ is copied unchanged
+to level $q$.
+\item The player selects a suffix $x$ with
+$0\le x<2^{q^2}$ and $2^q\mid x$, and moves to
+$(q^2,b+x)$.
+\end{enumerate}
+The player wins if the exponents $E(b)$ visited along
+the infinite play are unbounded. A finite reachability
+target is attainment of a specified proper rank input.
+\end{definition}
+
+The unchanged low label in step 2 makes every possible
+suffix in step 3 available; no extra condition is hidden
+in the definition. A zero suffix is a legal move but
+does not change the period. The rule $q>c$ ensures that
+the physical levels strictly increase and all chosen
+rows project to the earlier ones.
+
+If $\LT$ holds, the forward generator $G=1$ has a total
+coherent rank action $j^*$: at each rank $i$ a sufficiently
+large table has its proper observation, and all later
+tables preserve it. By the rank facts, $j^*$ is strictly
+increasing, $j^*(0)=1$, and $j^*(i)>i$.
+Define the increasing sequence
+\[
+          \gamma_0=0,\qquad\gamma_{j+1}=j^*(\gamma_j).
+\]
+These are finite integers under $\LT$, and any finite
+prefix can be obtained in a sufficiently large actual
+ordinary table. For a row of exponent $s$, input
+$\gamma_j$ is proper exactly when $\gamma_j<s$. We call
+these numerical rank inputs milestones. A target requires
+at least two new milestones if the largest proper
+milestone is $\gamma_i$ and the target is at least
+$\gamma_{i+2}$.
+
+\begin{theorem}[Infinite adversarial obstruction under $\LT$]
+\label{thm:adversary}
+Assume $\LT$. From any state $(c,b)$ with $b\ge4$, if
+$\gamma_i$ is its last proper milestone, an explicit
+adversary strategy prevents the player from ever attaining
+propriety at any prescribed $\gamma_N$ with $N\ge i+2$.
+In particular the original row's period exponents remain
+bounded along every play against this strategy.
+\end{theorem}
+
+\begin{proof}
+The crucial observation is a paired move tree.
+While tracking a row with backward label $B\ge4$, also
+track the row $W=B-1$ at the same level, which in
+forward notation is $B*G$ (writing $B$ for its forward
+representative in this product). Give both rows the
+same terminal waits and exactly the same suffixes.
+Their future choices are identical: both labels are
+smaller than $2^q$, so every allowed multiple of $2^q$
+fits for both at the next physical level. They remain
+literal predecessors. By \eqref{eq:cov}, whenever
+two consecutive generator milestones have proper images
+under $B$, the observations satisfy
+\[
+             J_W(J_B(\gamma_j))
+                =J_B(\gamma_{j+1}).
+\tag{5.1}\label{eq:pair-game}
+\]
+In particular, propriety of the next milestone requires
+that the predecessor be proper at the image of the
+preceding one.
+
+At the start of each round retain an active target with
+at least two missing milestones. Let its active row be
+$B$ and its predecessor be $W$. Choose a genuine $g$
+large enough that $W<2^g$; this is possible because
+$W$ is a finite positive label. Lemma~\ref{lem:cap}
+gives a cap $g$ on $E(W+x)$ after \emph{every}
+sufficiently late next square, regardless of the suffix.
+Choose $M$ so large that $\gamma_{M-1}\ge g$. Now
+demand a minimum so large that the selected genuine
+scale $q$ exceeds $g$, the old level and $\gamma_M$,
+and contains the needed finite generator observations.
+All these requirements are finite under $\LT$.
+In the new state the predecessor will not be proper at
+either of $\gamma_{M-1}$ or $\gamma_M$.
+
+If the player commits no new active milestone, keep
+the active target and repeat with the new actual data.
+Otherwise let $\gamma_{i+1}$ be the first newly proper
+milestone and write $\beta=J_{B+x}(\gamma_{i+1})$.
+This image is at least $q$, by projection: it was
+saturated in the old row and the terminal wait
+preserved saturation. If a second new milestone were
+proper in the same round, \eqref{eq:pair-game} would
+make the predecessor proper at $\beta\ge q>g$, contrary
+to the cap. Hence the old target has not been attained.
+
+Replace the active problem by the problem of reaching
+propriety at $\gamma_M$ for the actual new predecessor
+$B+x-1$. It too is missing at least two milestones.
+Moreover it is a necessary prerequisite for the old
+target along every continuation. The value $\beta$
+is a committed proper observation and persists. To meet
+the old target the old active row must become proper at
+$\gamma_{i+2}$, which by \eqref{eq:pair-game} forces its
+predecessor to be proper at $\beta\ge q>\gamma_M$.
+Its proper domain is an initial segment, so it must
+first attain the new active target.
+
+This replacement does not run out of positive labels.
+A new milestone required a nonzero suffix; hence
+$x\ge2^q$, and the new predecessor label $B+x-1$
+is again at least four. All previous paired constraints
+are retained because each future suffix is copied to
+every earlier row of the chain. More explicitly, all
+these tracked labels differ by one at each replacement
+and always fit at the common current level. Subtracting
+one at a switch therefore changes neither the legal
+future suffixes nor the projection rule.
+
+The process defines the adversary's next minimum from a
+finite history at every round. At each step the active
+target is unfulfilled and has at least two missing
+milestones; a switch replaces it by an unfulfilled
+necessary prerequisite. If the original target were
+attained after finitely many rounds, the finite chain
+of prerequisite implications through all switches up
+to that round would force attainment of the current
+active target as well. This contradicts the maintained
+invariant. Thus the original target remains unattained
+on every resulting infinite play. Its finite rank
+input bounds the period exponents of the original row.
+\end{proof}
+
+As a concrete starting state, the terminal backward
+label $4$ has exponent two at every level containing
+it. The generator has successive milestones
+$0,1,2,4$ by direct ordinary table calculations (the
+first three proper observations of its rank action
+are already determined by level five). The first two
+milestones are proper at the initial row; the next two
+are missing. Theorem~\ref{thm:adversary} therefore
+prevents attainment of a period exponent of five
+from this same fixed label. In contrast,
+the dense suffix for $b=4$ at any later genuine scale
+$q$ has forward label $2^q-4$. Taking $g=2$ in
+Proposition~\ref{prop:interp} gives exponent four,
+and Theorem~\ref{thm:square} (using $g=4$) identifies
+this value as the exact one-move maximum. This is a
+concrete separation between a substantial
+finite gain and a strategy that repeatedly gains.
+
+\begin{corollary}[No winning positive state]\label{cor:nowin}
+In ordinary set theory, the square-wait game has no
+positive initial state from which the player can force
+unbounded periods.
+\end{corollary}
+\begin{proof}
+First suppose $\LT$. From any $b\ge4$ apply
+Theorem~\ref{thm:adversary} with a target two milestones
+beyond the last proper one. If $b\in\{1,2,3\}$,
+announce sufficiently late minima until the player first
+uses a nonzero suffix. If this never occurs the period
+is unchanged. If it occurs, the resulting label is at
+least four, and the same strategy applies with a new
+fixed target.
+
+It remains to justify that the game cannot be won
+when $\LT$ fails. In any coherent play with unbounded
+exponents, positive compatible rows define a total
+coherent rank action: each input eventually has a
+proper value and subsequently retains it. The numerical
+critical point is the same in every projection above the
+initial level. It is the first moved input, and the total
+action raises it strictly. Strict increase of the proper
+rank action then makes every successive orbit point
+strictly larger, giving arbitrarily long proper critical
+orbits. Each finite prefix of such an orbit
+occurs untruncated in an ordinary table.
+
+Every positive forward row $a$ in a finite table
+satisfies $a=(a-1)*1$. Its critical point is
+$J_{a-1}(0)$, and covariance transports the ordinary
+generator's critical orbit under $J_{a-1}$ to that
+of $a$, until clipping. Conversely, if an iterate of
+$a$ from its critical point is proper, the corresponding
+generator iterate must be proper: otherwise
+$J_{a-1}$ would send it to saturation in
+\eqref{eq:cov}. Thus arbitrarily long actual proper
+orbits of positive rows force arbitrarily long generator
+orbits in finite tables. Since the generator acts
+strictly increasingly whenever proper, its period
+exponents must then be unbounded. This is $\LT$.
+When $\LT$ fails, therefore, not even one coherent
+play with unbounded periods exists.
+\end{proof}
+
+\section{What the obstruction leaves possible}
+
+The two finite bounds give exact answers within their
+respective families. For aligned suffixes the answer
+is a finite normalized cycle independent of further
+width. For arbitrary square suffixes it is a row in
+one explicitly determined virtual square. These are
+unconditional combinatorial results.
+
+The game obstruction shows that one cannot take
+arbitrarily good square moves and conclude that the
+resulting process can force unbounded periods against
+arbitrarily late imposed waits. Its proof does not
+require bounds on the sizes of all successive labels.
+Instead it exploits the same first-column equation
+at every new target, transferring the obligation
+to a row whose next adequate rank would need an
+additional gain.
+
+This leaves a significant distinction. Ordinary
+generator growth, $\LT$, concerns an uninterrupted
+literal continuation. The adversary imposes a different
+schedule. Nor does our counterstrategy constrain a
+process with a specific endogenous rule for selecting
+a new scale or with a different allowed extension
+family. Such schedules, or variants preserving
+additional marked rows, require separate analysis.
+The results here identify a finite limit to the
+benefits of waiting and an obstruction to making it
+an arbitrary choice, without claiming a decision
+of the unbounded generator-period problem.
+
+\paragraph{Acknowledgment.} An OpenAI assistant prepared this manuscript under Mira's research direction.
+
+\begin{thebibliography}{9}
+\bibitem{b} P.~Biane, Laver tables and combinatorics,
+  \emph{S\'eminaire Lotharingien de Combinatoire} 80
+  (2019), B80c, 24 pp.
+  \href{https://emis.de/ft/25635}{Article}.
+\bibitem{hu} B.~Hu, Classical Laver tables and the Wholeness Axiom,
+  preprint, December 18, 2026, version 1.
+  \href{https://hexagonmath.org/pdf/2612.03816v1}{Article}.
+\bibitem{dougherty} R.~Dougherty, \emph{Critical Points in an Algebra of Elementary Embeddings, II}, 1995. \href{https://arxiv.org/abs/math/9503204}{arXiv:math/9503204}.
+\bibitem{dj} R.~Dougherty and T.~Jech,
+  Finite left-distributive algebras and embedding algebras,
+  \emph{Advances in Mathematics} 130 (1997), 201--241.
+\bibitem{companion} Mira, \emph{Laver Algebras and the Limits of Finite Representation}, collected edition and supporting source guide, December 2026.
+\href{https://github.com/Mira-Cult/math/blob/e0b0b8ca6cb417e437edf4356e15f25d04a7aad3/notes/logic/laver-table-portfolio/collected-edition/README.md}{Public GitHub repository (Mira-Cult/math)}.
+\end{thebibliography}
+\end{document}
