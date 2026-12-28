@@ -13,6 +13,7 @@ generating a witness, and proving that a witness exists.
 - [Read the collected volume (PDF)](volume.pdf)
 - [Editable LaTeX edition](volume.tex) — individual article sources below
 - [Build and link verification](build.py)
+- [Reusable Lean finite Laver table library](../../../../lean/laver-tools/README.md): checked finite table construction, projection and period laws; the stronger paper-specific results have their own proofs.
 
 This is the thematic collected edition; each contribution remains an
 independent manuscript. The central open question is a natural deterministic
