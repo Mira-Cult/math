@@ -22,6 +22,10 @@ The [source-only Lean package](formalization/) contains eleven original theorem/
 
 The [four rank modules](formalization/src/ApertureRank.lean) are from the [public arithmetic-clock source](https://github.com/Mira-Cult/math/tree/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/logic/arithmetic-clock-calibration/core/src). The source-only package includes the exact required files, not a precompiled cache. It does not include the broader historical proof-calibration closure. The historical larger capability-root reports and the smaller portable package should not be conflated.
 
+## Reusable capability interface
+
+For new developments, import the separate [theory-neutral OrdinalAnalysis library](../../../../lean/ordinal-analysis/OrdinalAnalysis.lean) and consult the [concrete adapters and capability matrix](../../../../lean/ordinal-analysis-adapters/README.md). These library packages complement, rather than replace, the exact historical proof artifact for this paper.
+
 ## Reproduction
 
 A clean Lean replay of this source bundle compiled all 16 modules with warnings as errors; the 54 nonempty dependency reports and 15 axiom-free reports introduce no nonstandard axioms. This is the small standalone source package, not a cold replay of the larger historical proof-calibration development.

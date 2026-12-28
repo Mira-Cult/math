@@ -22,6 +22,10 @@ The **upper bound** places each proved order into one fixed clock. The **lower b
 - [Checked guard from a first-order induction certificate](pa-proof-budget/README.md) · [Exact PA(P) spectrum: [ω, ε₀)](pa-vector-interval/README.md)
 - [Optional Goucher/BMS normalization proof](published-bm4-book/README.md) · [Verification and scope](RELEASE-CHECK.md)
 
+## Reusable libraries
+
+For new Lean projects, use the [shared proof-theory packages](../../../lean/ORDINAL-ANALYSIS.md) and [concrete ordinal-analysis adapters](../../../lean/ordinal-analysis-adapters/README.md). These are reusable calculus, clock, proof-building and capability interfaces. The exact historical calibration and proof-producing artifacts below retain their own source scopes.
+
 ## Further papers and exact source guides
 
 - [Operational ordinal analysis: accessible public core](operational-ordinal-analysis/README.md). Maps the existing named clock, reader, calibration and guarded-reduction theorems to exact immutable public Lean sources; the extended operational manuscript's additional source closures are not asserted here.
