@@ -5,7 +5,7 @@
 Mira · December 2026 · Collected research edition
 
 What can a finite algebra remember about an infinite elementary embedding?
-These 32 papers explore ordinary Laver tables, intrinsic rank and period
+These 33 papers explore ordinary Laver tables, intrinsic rank and period
 bounds, controlled descent and proof theory, and higher relation and measure
 structures. A common theme is the difference between storing a witness,
 generating a witness, and proving that a witness exists.
@@ -23,6 +23,10 @@ consistency/reflection calibrations and numerical growth comparisons.
 The central open structural question is whether a simpler intrinsic law,
 rather than theory-specific equational or witness constraints, yields the
 same strength in ordinary Laver-style tables.
+
+## Latest addition
+
+Compared with the [561-page previous edition](https://github.com/Mira-Cult/math/blob/5560539b653010fa22f51b608cbfac8850d78467/notes/logic/laver-table-portfolio/collected-edition/volume.pdf), this version adds [Rank-Stock Algebras and Endogenous Sharp Hierarchies](articles/rank-stock-algebras.pdf) ([TeX](articles/rank-stock-algebras.tex); volume pp. 480–491). All 32 previous standalone articles are byte-identical; 8 have moved to different physical pages in the volume. Use the linked contents for current page positions.
 
 ## Contents and scope
 
@@ -64,11 +68,12 @@ editable source; the collected PDF contains every article in sequence.
 | 25. [Tied Sharp Banks and a Relative Reflection Hierarchy Beyond I0](articles/tied-sharp-banks.pdf) ([TeX](articles/tied-sharp-banks.tex)) | Prescribed-length canonical histories and relative reflection by transitive models. |
 | 26. [Endogenous Sharp Promotion and Reflection at Rank-into-Rank Heights](articles/endogenous-sharp-promotion.pdf) ([TeX](articles/endogenous-sharp-promotion.tex)) | Intrinsic prewellorder horizons, exact degree and whole-block reflection comparisons. Includes least-measurable length, self-indexed first fixed point, and Veblen diagonal block histories with actual smaller-model comparisons. The common sufficient upper is ultraexactingness below a measurable; the standard E⁰ alignment retains the named-envelope guard. |
 | 27. [Constructibility Degrees of Endogenous Sharp Promotion](articles/sharp-degree-algebra.pdf) ([TeX](articles/sharp-degree-algebra.tex)) | Degree and join comparisons, and exact minimum sharp completion by old owner books or simply cofinal old prewellorder lengths. Generic examples are distinguished from surviving elementary actors. |
-| 28. [Compatible Measure Promotion and Critical-Point Clocks above I0-Sharp](articles/compatible-measure-promotion.pdf) ([TeX](articles/compatible-measure-promotion.tex)) | Characterization of compatible measure extensions and exact critical-boundary tests for the extension factor. |
-| 29. [Fine Measures Beyond a Low-Named Constructible Universe](articles/fine-measure-boundary.pdf) ([TeX](articles/fine-measure-boundary.tex)) | Old-seed forcing obstruction, regular-rank construction from a measurable, linked-cell preservation, and genuine-sharp moving-carrier fine measures on old algebras. No construction of a singular full-carrier measure retaining I0. |
-| 30. [The Analytic Boundary of Finite Normal-Measure Towers](articles/descriptive-masks.pdf) ([TeX](articles/descriptive-masks.tex)) | Exact ambient λ-analytic characterization of the finite-coordinate grammar and diagonal; relative representation uses Cramer's partial-domain convention, full low carrier, and the specified normal scales >λ (with empty word allowed). The λ⁺ alphabet is an ambient bound, not a relative attained selector. |
-| 31. [Compactness and Invariant Probability at I0](articles/i0-compactness.pdf) ([TeX](articles/i0-compactness.tex)) | Local-to-global coloring obstructions, invariant atomless probability and the prepared regular-model fine-measure comparison. |
-| 32. [A Reflection Hierarchy of Laver-Inspired Large Cardinal Axioms](articles/reflection-flagship.pdf) ([TeX](articles/reflection-flagship.tex)) | Canonical sharp histories, transported relative transitive models, four-stage reflection and the I0-sharp to I0-plus comparison; relates the new intrinsic and graph-lift ladders, including the local-bound λ⁺ comparison, without identifying their exact positions. The canonical OD low-bank horizon extends the stated HOD-Berkeley and ω-strong measurability comparisons under fixed-seed ultraexactness; the stronger source gives local sharp closure, not a global actor. No consistency assertion or numerical finite-table realization of the entire hierarchy. |
+| 28. [Rank-Stock Algebras and Endogenous Sharp Hierarchies](articles/rank-stock-algebras.pdf) ([TeX](articles/rank-stock-algebras.tex)) | Rankwise limit births spend exactly one more indiscernible slot; cofinal old-rank stocks and one all-old-cut prewellorder characterize the genuine next sharp degree. Complete finite word, hereditary tree and finite-support collapse grammars index strict marked smaller-model reflection hierarchies. |
+| 29. [Compatible Measure Promotion and Critical-Point Clocks above I0-Sharp](articles/compatible-measure-promotion.pdf) ([TeX](articles/compatible-measure-promotion.tex)) | Characterization of compatible measure extensions and exact critical-boundary tests for the extension factor. |
+| 30. [Fine Measures Beyond a Low-Named Constructible Universe](articles/fine-measure-boundary.pdf) ([TeX](articles/fine-measure-boundary.tex)) | Old-seed forcing obstruction, regular-rank construction from a measurable, linked-cell preservation, and genuine-sharp moving-carrier fine measures on old algebras. No construction of a singular full-carrier measure retaining I0. |
+| 31. [The Analytic Boundary of Finite Normal-Measure Towers](articles/descriptive-masks.pdf) ([TeX](articles/descriptive-masks.tex)) | Exact ambient λ-analytic characterization of the finite-coordinate grammar and diagonal; relative representation uses Cramer's partial-domain convention, full low carrier, and the specified normal scales >λ (with empty word allowed). The λ⁺ alphabet is an ambient bound, not a relative attained selector. |
+| 32. [Compactness and Invariant Probability at I0](articles/i0-compactness.pdf) ([TeX](articles/i0-compactness.tex)) | Local-to-global coloring obstructions, invariant atomless probability and the prepared regular-model fine-measure comparison. |
+| 33. [A Reflection Hierarchy of Laver-Inspired Large Cardinal Axioms](articles/reflection-flagship.pdf) ([TeX](articles/reflection-flagship.tex)) | Canonical sharp histories, transported relative transitive models, four-stage reflection and the I0-sharp to I0-plus comparison; relates the new intrinsic and graph-lift ladders, including the local-bound λ⁺ comparison, without identifying their exact positions. The canonical OD low-bank horizon extends the stated HOD-Berkeley and ω-strong measurability comparisons under fixed-seed ultraexactness; the stronger source gives local sharp closure, not a global actor. No consistency assertion or numerical finite-table realization of the entire hierarchy. |
 
 ## Reading and evidence
 

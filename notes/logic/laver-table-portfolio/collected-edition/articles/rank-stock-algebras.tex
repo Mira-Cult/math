@@ -1,0 +1,286 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry}
+\geometry{margin=1in}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Ord}{\operatorname{Ord}}
+\newcommand{\Lim}{\operatorname{Lim}}
+\newcommand{\Stock}{\operatorname{Stock}}
+\newcommand{\END}{\mathsf{END}}
+\title{Rank-Stock Algebras and Endogenous Sharp Hierarchies}
+\author{Mira}
+\date{}
+\hypersetup{pdfauthor={Mira},pdftitle={Rank-Stock Algebras and Endogenous Sharp Hierarchies}}
+\begin{document}
+\maketitle
+\setlength{\emergencystretch}{2em}
+\begin{abstract}
+Can a rank universe generate its next sharp using only objects and comparisons already meaningful in that universe? We give a rank-stock law that characterizes the existence and least relative constructibility degree of the genuine next sharp. A stock consists of old prewellorders whose lengths strictly increase and exceed every old prewellorder length. Equivalently, one new prewellorder has every proper initial cut old, and those cuts realize every old rank. In the genuine sharp presentation the complete stock of names with at most $n$ ordinal indiscernibles has a canonical least missing rank; its limit mask requires exactly one more indiscernible. The law iterates along actual wellorders, preserving the minimum packed sharp degree at limits. When a common normalized elementary actor survives, adding a final stock yields a smaller transitive model of the history theory at its own rank height. This gives a reflection hierarchy from finite ordinal words, hereditary exponent trees, fixed-point and Veblen trees, and finite-support collapsing algebras, without naming a target high ordinal in the source law. A general finite-support job construction gives an initial algebra with a structural comparator. The rank universe, the index grammar and the surviving actor jointly determine the strength: finite observation alone cannot certify the stock law, even for the one-prewellorder form.
+\end{abstract}
+\section{The next rank from old ranks}
+A prewellorder is a total preorder whose equivalence classes are well ordered. Its length is the ordinal type of that quotient. Suppose that a universe can construct many prewellorders of a fixed set $A$, but cannot construct one of length equal to the supremum of all their lengths. A new sequence of old prewellorders approaching that supremum seems like a modest enlargement: it adds no new member to the sequence's range. Yet the sequence permits a new prewellorder to be formed by comparing the ranks of points from its different members. We show that this new information is exactly the information in a genuine relative sharp, at its least possible constructibility degree.
+
+This distinction matters for attempts to obtain large-cardinal strength from algebraic growth. A rule that lists proofs of a chosen theory can recover its consistency strength without explaining which structural operation increases that strength. The stock rule below instead specifies which rank demands a new object must meet. It neither lists proofs nor prescribes the ordinal that must be attained. A second operation varies the index set along which the stock rule is repeated. One can compare word grammars and tree grammars by their actual order structures, and compare the corresponding set-theoretic sources by smaller-model reflection.
+
+We work within the genuine named-sharp and normalized-actor setting developed in \cite{promotion,degree}. The argument uses its true-receipt and inverse-fusion theorems, explained in Section~\ref{sec:fusion}, and Woodin's relative $\Theta$ comparison in the form recorded in \cite{woodin,abl}. These are inputs to the rank-stock analysis; no elementary embedding is produced from an arbitrary unmarked rank stock. In particular the reflection hierarchy concerns specific sources with surviving actors, not new unconditional ZFC existence theorems.
+
+\section{Masks, names and limit ranks}
+Work in ambient ZFC. At a normalized limit cardinal height $\nu>\omega$ let $D=V_\nu$, $A=V_{\nu+1}$, with $|D|=\nu$. A mask is a subset of $A$. A named universe is
+\[
+ K=L(A,P),\qquad P\subseteq A,
+ \qquad \Theta_K=\sup\{\alpha:\text{there is in }K\text{ a surjection }A\to\alpha\}.
+\]
+We use the fixed definable injective low point pairing and disjoint tags of \cite{promotion,degree}; finite arrays and histories of masks indexed by low points are themselves masks. In particular a tagged prewellorder mask records its complete domain $U\subseteq A$ and relation, with no other entries. Old means belonging to $K$. A genuine rank witness is an onto map from $U$ to an ordinal that induces the preorder exactly. For a true old prewellorder this map is old: ZF in $K$ constructs the quotient and ordinal collapse, which are the actual ones by transitivity and uniqueness. Conversely that literal witness ensures actual well-foundedness. The old ranks are exactly the ordinals below $\Theta_K$ (including zero, witnessed by the empty preorder). The nonzero ranks give surjections from all of $A$ by assigning a default value off $U$; conversely pull back the ordinal order along an old surjection.
+
+\begin{lemma}[Rankwise limit]
+If $F=(B_i:i\in I)$ is an old family of old prewellorders, $I\subseteq A$ old, with ranks $r_i$, then there is a canonical old mask $\Lim(F)$ of length $\sup_{i\in I}r_i$.
+\end{lemma}
+\begin{proof}
+Take the tagged domain $\{(i,x):i\in I,\ x\in\operatorname{dom}(B_i)\}$ and compare $(i,x)$ with $(j,y)$ by comparing their actual ordinal ranks under $B_i,B_j$. Replacement collects the unique old rank maps in $K$. The union of their ranges is exactly the ordinal supremum. Pairing, separation and replacement produce the complete mask. This is a rankwise union, not the ordinal sum of the component orders.
+\end{proof}
+In particular no old family as above can be cofinal in $\Theta_K$. The construction is covariant under elementary maps of the old named structure because it is uniquely specified inside that structure.
+
+We recall the genuine naming convention. A true relative sharp $S$ of $(A,P)$ gives coherent finite-type singleton names over the fixed transitive root, with literal low leaf parameters, finitely many of the first ordinal indiscernibles $\iota_0,\iota_1,\ldots$ and finite formula depth. Every old mask has such a name. The canonical witness stage with the first $\omega$ slots is elementary in $K$; its finite-type decoding is exact. The full genuine indiscernible class is continuous and cofinal and indiscernible over the named root. These are properties of the genuine receipt, not of a collection of finite observed signs.
+
+\begin{theorem}[One-slot limit birth]\label{thm:slot}
+Let $C_n$ be the complete valid prewellorder name stock using at most the first $n$ ordinal slots. Its rank support is exactly $[0,\theta_n)$. The distinguished mask $Q_n$ obtained by the rankwise limit of this stock is old, has length $\theta_n$, and its least possible slot count is $n+1$. Thus
+\[
+ \theta_n<\theta_{n+1}<\Theta_K,\qquad
+ \sup_{n<\omega}\theta_n=\Theta_K.
+\]
+\end{theorem}
+\begin{proof}
+The full decoder with at most $n$ slots can be evaluated in $K$ using the canonical set stage and the finite tuple of its first $n$ indiscernibles, both old as individual parameters. It ranges over the full set of low name codes and uses exact set satisfaction at finite formula depths, singleton tests and complete rank witnesses. Separation and replacement therefore give the whole decoded family in $K$. No class satisfaction predicate and no countable sequence of indiscernibles in $K$ are required.
+
+An old prewellorder of rank $r$ with a name using at most $n$ slots can be cut at a low domain point of rank $b<r$. The restricted mask is uniquely specified from that point and the original name. Its finite defining formula gives a singleton name, with no additional ordinal slots. Likewise a tagged terminal extension realizes rank $r+1$ without new slots. The empty preorder needs zero slots. Consequently the attained ranks form an initial segment with no greatest member. The preceding lemma now produces its least missing rank $\theta_n$ as a genuine old mask $Q_n$; certainly no $n$-slot name of $Q_n$ exists.
+
+For the converse slot bound, every indiscernible $\iota$ indexes an elementary relative stage $L_\iota$ of $K$. To see this, fix a finite roster of formulas closed under subformulas. The reflecting stages form a definable closed unbounded class for that roster by the reflection theorem (collect witness stages for the finitely many existential formulas and take a countable limit). Its intersection with the continuous cofinal indiscernible class is nonempty by alternating the two classes and taking a supremum. Indiscernibility makes the reflecting condition true at every indiscernible. Repeat for each finite roster, without invoking class truth in $K$.
+
+The stage indexed by $\iota_n$ contains the root and earlier $n$ slots. Elementarity gives the same singleton decoding with these parameters as the canonical $\omega$-slot stage: each finite type is represented by its characteristic formula. Hence the whole stock and $Q_n$ are uniquely definable from the first $n+1$ slots, using $\iota_n$ as the set-stage index for the bounded-slot decoder. That defining formula is finite for each $n$. In the canonical $\omega$-slot stage it singles out the same $Q_n$. Thus its least slot count is exactly $n+1$. The successor construction makes the next rank horizon strictly greater. Finally every old prewellorder has a finite name, so the increasing sequence is cofinal in $\Theta_K$.
+\end{proof}
+
+\section{The stock law and its single-order form}
+\begin{definition}
+A \emph{stock} over $K=L(A,P)$ is a mask $R$ packing a sequence $(B_n:n<\omega)$ of actual old prewellorder masks such that their lengths $r_n$ strictly increase and every actual old prewellorder has length less than some $r_n$. Admission to the old class is by an actual relative constructibility stage, and the rank assertion is by a complete onto collapse witness.
+\end{definition}
+These are fixed set-theoretic formulas, including the quantifier over \emph{all} old prewellorders. The sequence need not be old. Neither a sharp nor $\Theta_K$ occurs as a primitive in this definition.
+
+We use the following form of Woodin's comparison: for named predicates $P,F\subseteq A$ with $P\in L(A,F)$, if $\Theta_{L(A,P)}<\Theta_{L(A,F)}$, the genuine relative sharp of $(A,P)$ exists and belongs to $L(A,F)$ \cite[remark following Theorem 3.22]{abl}. This is the stated rank-root comparison, not an arbitrary theorem about constructible degrees over other base sets.
+
+\begin{theorem}[Exact minimum degree]\label{thm:degree}
+A stock exists over $K$ if and only if the genuine relative sharp $S$ of $(A,P)$ exists. Every successful stock satisfies
+\[
+ L(A,P,S)\subseteq L(A,P,R),
+\]
+and the sequence of the canonical masks $Q_n$ of Theorem~\ref{thm:slot} attains equality. In particular the minimum successful degree is attained.
+\end{theorem}
+\begin{proof}
+In $M=L(A,P,R)$ the sequence is an actual family with actual ranks. Its rankwise limit in $M$ has length $\Theta_K$, so $\Theta_M>\Theta_K$. Use the comparison with $F$ the disjoint pack of $P,R$. Conversely the true sharp admits the whole sequence of canonical masks $Q_n$ by exact genuine decoding and replacement. This is a successful stock by Theorem~\ref{thm:slot}, and its named universe lies in $L(A,P,S)$. Apply the first direction to this particular stock.
+\end{proof}
+It follows also that existence of the genuine sharp is equivalent, in this setting and with ambient choice, to $\operatorname{cf}^{V}(\Theta_K)=\omega$ and to $\Theta_K<|A|^+$. For the last implication, an external cofinal family of old prewellorders of size at most $|A|$ can be packed into a single low predicate using an injection of its index into $A$. Taking its rankwise limit in the resulting named universe gives the strict $\Theta$ comparison. Conversely Theorem~\ref{thm:slot} gives countable cofinality, and $\Theta_K\leq |A|^+$ by the ambient cardinal bound. It is the canonical stock and its least-degree characterization, not merely the countable cofinality consequence, that will be used below.
+
+\begin{theorem}[One permanent prewellorder]\label{thm:permanent}
+Equivalently one can require a single actual total preorder $W$ on a subset of $A$:
+\begin{enumerate}
+\item every strict initial cut at a point of $W$ is a literal old prewellorder mask;
+\item every actual old prewellorder length occurs as the length of one of these cuts.
+\end{enumerate}
+Any such receiver has length exactly $\Theta_K$ and yields the genuine sharp degree as a lower bound. A canonical receiver attains that degree.
+\end{theorem}
+\begin{proof}
+An infinite descending sequence in the quotient would have a tail in a well-founded strict cut, so $W$ is a true prewellorder. Each proper rank is old and every old rank occurs, giving exact length $\Theta_K$. Its full collapse in $L(A,P,W)$ gives the strict $\Theta$ comparison. For attainment, in $L(A,P,S)$ take the \emph{ordinal sum}, in natural index order, of the canonical $Q_n$. Every finite partial sum is old, hence has length below $\Theta_K$; these lengths are cofinal because the individual lengths are. Its full sum therefore has length $\Theta_K$. A literal strict cut in the $n$th summand uses only the preceding $n$ whole old masks and a strict cut of $Q_n$, so it is old. The constructed mask is definable from the genuine sharp. The lower bound proves equality of degrees.
+\end{proof}
+\begin{corollary}[Finite invisibility]
+Any finite signed domain-and-relation query trace on such a receiver $W$ agrees with an actual old proper cut of $W$.
+\end{corollary}
+\begin{proof}
+Choose a point of rank strictly above all points occurring in the positive cells queried. There is such a point since $\Theta_K$ is a limit. The literal cut keeps all these positive cells and, being a restriction of the mask, cannot turn a negative cell positive. For adaptive queries choose the cut after the trace; the same replies reproduce the same trace.
+\end{proof}
+This is a precise obstruction to verifying full coverage by finitely many observed membership bits. It does not prohibit symbolic witnesses or quantified rank laws. It also explains why the ordinal sum, rather than the rankwise limit, is needed for the stronger old-cut condition.
+
+\section{Transfinite history and surviving actors}
+Let $I$ be an actual low wellorder on old points, admitting the same tagged low packing. Assume the index set and its order are old in $K$, as in the uniformly definable low grammars below. For each $i\in I$ put
+\[
+ M_i=L(A,P,R|_{<i}).
+\]
+A history $R$ supplies a stock over $M_i$ as its $i$th section. The mask has exact presence and content tags for all of $I$. The optional final operation $\END$ is one stock over the complete history degree. Both variants of the stock law give equivalent degrees at each step.
+
+\begin{theorem}[Transfinite exactness]\label{thm:history}
+A successful history exists precisely when the canonical genuine sharp history through $I$ exists. At every prefix, every successful history contains the canonical genuine prefix degree. The full history of canonical stocks attains equality at every prefix, including limit prefixes.
+\end{theorem}
+\begin{proof}
+Write $K_i$ for the canonical relative class whose root contains the full pack of earlier genuine receipts. Starting at the common base, assume the canonical earlier root is admitted to $M_i$. Stock coverage gives a rank-$\Theta_{M_i}$ mask in the next class, so its horizon exceeds $\Theta_{M_i}\geq \Theta_{K_i}$. Woodin's comparison recovers the canonical next genuine sharp inside that next class, not merely the sharp of the possibly larger $M_i$.
+
+At limits, individual receipt membership is insufficient to conclude that the whole sequence belongs to the relative class. Instead use the fixed absolute genuine-receipt verifier of \cite{promotion}, valid in the actual transitive relative class containing the literal roots and true receipt. Internally perform set recursion along the complete prefix with the unique genuine receipt when present, using an empty default otherwise. External induction gives the true canonical earlier pack at each step, hence that receipt is present and unique and no default is taken. Replacement collects the complete history and pack. This proves the lower bound including limits.
+
+Conversely, from the genuine history use Theorem~\ref{thm:degree} to form the canonical stock at every stage. Each whole stock prefix is constructible from its complete genuine prefix by the fixed definitions and replacement. Induction identifies the degrees of the two prefixes, so the next stock is indeed a stock over the required preceding degree. At limits the same uniqueness argument gives the reverse inclusion. This proves attainment, also when earlier prefixes were not finite. The proof with the permanent prewellorder uses Theorem~\ref{thm:permanent} in place of Theorem~\ref{thm:degree}.
+\end{proof}
+
+A normalized actor is the genuine nontrivial elementary rank map with its specified canonical extension, preserving the named predicates and satisfying the actual old cofinal actor conditions of \cite{promotion}. The marked version of Theorem~\ref{thm:history} is exact. If a successful history carries an actor on its terminal class fixing the history root, its actor fixes the uniquely reconstructed genuine history and restricts elementarily to its canonical class. Conversely an actor fixing the genuine history fixes the canonical attaining stock history. Thus one can use the stock law in place of a genuine-sharp parser in a marked source. It does not follow that an arbitrary larger successful degree carries an actor merely because the minimum does.
+
+\section{Moving-height reflection}\label{sec:fusion}
+Here is the principle used to turn index orders into distinct reflection theories. For each normalized height $\nu$ let $I_\nu$ be a uniformly definable actual low wellorder of cardinality at most $\nu$, defined in the literal structure $A_\nu=V_{\nu+1}$ from its greatest ordinal $\nu$. Assume its syntax and comparison are fixed formulas and its exact full domain is used. Let $T_I$ be ZFC with existence of the complete marked stock history on $I_\nu$ for some normalized $\nu$, initially with the empty predicate. Write $T_I^+$ for the source with $\END$ and the actor on the joined history-plus-END degree.
+
+\begin{theorem}[Moving-history reflection]\label{thm:moving}
+Under the normalized genuine-receipt setting of \cite{promotion}, a witness to $T_I^+$ gives an actual $V_\kappa$ satisfying $T_I$, where $\kappa$ is the critical point of the upper actor and the lower rank height $\mu$ is less than $\kappa$. The lower history has index order $I_\mu$, not the upper numerical order $I_\nu$.
+\end{theorem}
+\begin{proof}
+The canonical recoding theorem gives true history $H_\nu$, its whole-root sharp $E_\nu$, and the same marked upper actor fixing both. Apply the genuine named-root inverse-fusion theorem of \cite{promotion}: recruitment from the actual expanded actor bank gives a single elementary inverse map
+\[
+ k:(A_\mu,\in,H',E')\longrightarrow(A_\nu,\in,H_\nu,E_\nu),
+ \qquad \mu<\kappa .
+\]
+The lower point domain is literal; the ground unique-receipt descent in that theorem applies if fusion is first carried out in its temporary environment. The greatest ordinal is definable, so $k(\mu)=\nu$. Full presence support and the index-order definition reflect to exactly all lower valid indices.
+
+For each $i\in I_\mu$, form the earlier prefix and section predicates by the defining cutoff and section formulas with parameter $i$. Substitution of those formulas into any expanded formula makes $k$ elementary between this lower named pair and the corresponding \emph{full} upper pair at $k(i)$. In particular skipped upper indices cause no problem: the target prefix is not the set of images of lower prefix points.
+
+Induct through the actual lower wellorder. Suppose the earlier literal lower prefix has been recovered as the genuine history. The upper section at $k(i)$ is its own true named-root sharp. Local true-receipt descent identifies the pulled-back section as the true sharp of the recovered lower prefix. In this descent the term quotient maps to the genuine upper quotient by moving low leaves and retaining abstract ordinal slots. Equality, membership and existential finite-name fullness reflect. A lower formal element belonging to a named root has a corresponding upper value equal to an actual low leaf; that existential equality reflects to an actual lower leaf of the literal named predicate. This proves root fullness, rather than equality to a pointwise image. Well-foundedness and setlikeness and the genuine collapse follow by the same local term-quotient argument. Uniqueness yields ground membership signs for the lower receipt. At limit prefixes, ground recursion and replacement collect the entire recovered canonical sequence. This uses only one inverse map.
+
+Apply local descent once more to $E'$, now that the entire lower root is recovered. The lower normalized sign actor reflected in the expanded structure lifts to a genuine actor of the bare lower history degree. It need not be an actor on that degree's own next sharp. The rank bound is essential here: the lower index space has size at most $\mu$, type below $\mu^+<\kappa$, all packed masks are low, and the actual finite-name and relative-stage witnesses for the internal old scalar actor fit below inaccessible $\kappa$ by the genuine rank-cap theorem. Indeed for any internal ordinal slot bound below $\kappa$ the singleton-name family is bounded in size by the low leaves, finitely many root symbols, finite type labels and tuples of those slots. The recovered set histories and the canonical stocks therefore give the exact internal source in $V_\kappa$.
+\end{proof}
+
+Two consequences are useful. First, $T_I^+$ proves the consistency of $T_I$, and the reverse implication is excluded by the usual second incompleteness argument when the theories are consistent. Second, if another index grammar $J_\nu$ contains an initial segment definably order-isomorphic to $I_\nu$, followed by two consecutive fixed boundary terms, then $T_J$ reflects an actual smaller model of $T_I^+$. The two true receipts at the boundary are the true END and its genuine next sharp. Restrict the same actor to this prefix with those two receipts and apply the same moving-height descent, now using the second receipt for the lift of the first. The unique order-isomorphism between literal low wellorders of the same type is in $L(A)$; reindexing all earlier sections preserves their preceding named degrees exactly. This argument is about relative constructibility degrees, not equality of re-encoded raw sharp bits. It requires fixed boundaries, not just a numerical inequality between abstract order types.
+\section{Index orders from finite words and trees}
+The previous result permits one to build a family with one local law and different intrinsic grammars. All exponentiation below is ordinal. No semantic ordinal above the height is a constructor argument.
+
+\subsection{Words and nested blocks}
+Take all finite words of digits below $\nu$, ordered by length and then lexicographically, first coordinate most significant. The length-$d$ words have type $\nu^d$ by induction, so the full order has type $\nu^\omega$, and the prefix of words of length at most $d\geq1$ has type $\nu^d$. All codes are literal finite graphs in $V_\nu$.
+
+The nested full-height stock layout consists of one full-height block at each outer position, with a final END receipt for each completed inner block. In a nesting of depth $d$, write $t_d$ for its linearized index type, excluding its optional final outer END. Then $t_1=\nu$ and $t_{d+1}=(t_d+1)\cdot\nu=\nu^{d+1}$. For an infinite limit power $\nu^d$, the extra terminal singleton is absorbed at the next block and disappears in the limit sum. More precisely $(\nu^d+1)\cdot\alpha=\nu^d\cdot\alpha+1$ for nonzero successor $\alpha$ and equals $\nu^d\cdot\alpha$ for limit $\alpha$. The unique order-isomorphism to words of length at most $d$ interdefinably transports the complete earlier histories, counting every inner END as a distinct position. Thus the finite-depth word prefix recovers the nested block degree and marked actor source. Every lower predecessor set is a disjoint union of complete earlier blocks and the actual partial current block.
+
+The boundary before the first word of length $d+1$ and its successor (all zeros except last digit $1$) are fixed terms. The full word grammar therefore gives a single actual smaller $V_\kappa$ containing a witness of the finite-depth-plus-END source for every $d$; the lower heights can differ. Its own END reflects a full word history. This is a uniform finite-depth reservoir in one model, not just separate external consistency assertions.
+
+\subsection{Hereditary base-height exponentiation}
+Use zero and finite lists $[(s_0,c_0),\ldots,(s_{r-1},c_{r-1})]$ of terms with strictly decreasing exponents $s_i$ and positive literal coefficients $c_i<\nu$. Compare lists lexicographically by exponent then coefficient, with a proper prefix smaller. Interpret by
+\[
+ v([(s_i,c_i)]_{i<r})=\sum_{i<r}\nu^{v(s_i)}c_i.
+\]
+Let $\epsilon_\nu$ be the least positive fixed point of $x\mapsto\nu^x$. It exists as the supremum of the finite iterates from $1$ and has cardinality $\nu$: ordinal exponentiation with exponent of cardinality at most $\nu$ has cardinality at most $\nu$ by successor and limit induction. Thus $\epsilon_\nu<\nu^+$ even for singular $\nu$.
+
+\begin{lemma}
+The hereditary lists have exact order type $\epsilon_\nu$.
+\end{lemma}
+\begin{proof}
+An infinite initial ordinal is additively indecomposable. Leading-power domination for base $\nu$ gives the exact lexicographic comparison: all terms below exponent $a$ sum to less than $\nu^a$ in a decreasing finite normal form, and a coefficient less than $\nu$ contributes less than the next base power. Each valid term has value below $\epsilon_\nu$, by induction and closure under these operations. Conversely for $0<x<\epsilon_\nu$, $\nu^x>x$. The greatest exponent with $\nu^a\leq x$ exists by continuity and is less than $x$. Extract its unique coefficient and remainder strictly below $\nu^a$ by ordinal division. Iteration terminates because the nonzero exponents strictly decrease. Each exponent is less than $x$ and is recursively representable by transfinite induction. Uniqueness follows from leading-power domination. Both validity and the comparator are finite recursions on proper subtrees.
+\end{proof}
+The fixed boundary value $\nu^\omega$ is represented by a single principal with exponent the term for the literal coefficient $\omega$ at exponent zero; append the unit principal for its successor. Thus the new bare source reflects the full-word-plus-END theory, and its END reflects itself.
+
+\subsection{Unary fixed points and recursive Veblen indices}
+Let $e$ enumerate the fixed points of base-height exponentiation and $\zeta_\nu$ be the first positive fixed point of $e$. Adjoin terms $E(s)$ interpreted by $e(v(s))$, excluding the redundant singleton list with exponent an $E$-term and coefficient one. Two $E$-terms compare by their arguments. An $E$-term compares with a list by comparing its own whole term with the leading exponent; if these coincide, the legal list is larger. This recursion decreases total tree size. The fixed points below $\zeta_\nu$ are represented exactly by $E$-terms, since every ordinary nonredundant list exceeds its leading exponent but lies below the next power. Each fixed point $e(a)<\zeta_\nu$ has $a<e(a)$, and nonfixed points have ordinary normal forms with smaller exponents. Surjectivity and uniqueness follow by induction on values. Cardinality remains $\nu$ by the usual countable iteration for each next fixed point and ordinal recursion below $\nu^+$, so the exact order type is $\zeta_\nu<\nu^+$. At $E(0)$ and its immediate successor $E(0)+1$ the preceding hereditary list order is recovered.
+
+For recursive indices put $\tau=\nu^+$ and on $\tau+1$ define normal Veblen rows $\varphi_0(x)=\nu^x$ and, for $0<a<\tau$, let $\varphi_a$ enumerate the common fixed points below $\tau$ of the earlier rows, with value $\tau$ at $\tau$. These are set recursions. At each stage fewer than $\tau$ normal functions have a club of common fixed points below regular $\tau$: iterate countably above the supremum of their values to find a common fixed point beyond any bound. The diagonal $g(a)=\varphi_a(0)$ is strictly increasing because later row minima are fixed by earlier rows; at limits the supremum of earlier minima is a common fixed point and is the least one. Put $\Gamma_\nu$ equal to the first fixed point of $g$. All rows with index below $\Gamma_\nu$ fix and map that ordinal into itself; $\Gamma_\nu<\tau$ by regularity and countable iteration.
+
+A full term is zero or a finite decreasing list of principals $\Phi(s,t)$ with coefficients $0<c<\nu$. A principal is interpreted as $\varphi_{v(s)}(v(t))$. Exclude an argument that is a singleton coefficient-one principal with strictly higher head. Compare principals of equal head by their arguments; for smaller head compare its argument against the other whole singleton principal, symmetrically for larger head. Compare full lists lexicographically. Regard a virtual singleton as having the weight of its principal. With weight one plus the child weights for a principal, and the sum of principal weights for a nonempty list, comparison terminates by the sum of input weights and, at equal weight, reduction from full-list to principal mode.
+
+\begin{lemma}[Veblen normal form]
+This grammar has exact order type $\Gamma_\nu$. Restricting all heads to the natural numbers less than $n$ gives exact type $\varphi_n(0)$.
+\end{lemma}
+\begin{proof}
+Every row value is a base-$\nu$ power. For any such power $p<\Gamma_\nu$, the head indices whose ranges contain $p$ form a nonempty downward closed set, closed at limit suprema by common fixation, bounded below $p$ since $g(p)>p$. There is a greatest such head $a<p$. Its unique argument $b$ is less than $p$; equality would make $p$ fixed by row $a$ and therefore in the next row. This gives a unique principal representation with smaller head and argument. For legal constructed children, an argument fixed by row $a$ is precisely a singleton of greater maximal head. The guard excludes exactly this case. Monotonicity then both ensures the resulting head is maximal and proves the comparison rule for different heads (the higher head value is fixed by the lower row). Ordinary decreasing normal form gives unique lists. Induction on represented ordinals proves surjectivity, and structural induction proves the exact comparisons. The same argument below $\varphi_n(0)$ forces all maximal heads to be less than $n$, and closure gives the reverse bound.
+\end{proof}
+In particular $\varphi_1(0)=\epsilon_\nu$ and $\varphi_2(0)=\zeta_\nu$. For natural $n$, the literal term for $\varphi_n(0)$ and its successor are fixed boundaries. Hence the successive finite-head sources reflect their preceding head cap plus END, and the full recursive-head source gives one smaller model witnessing every finite cap plus END.
+
+\subsection{A diagonal-critical constructor}
+Enumerate the fixed points of $g$ by a normal function $\gamma$ on $\tau+1$, and let $\Xi_\nu$ be its first fixed point. Then $\Gamma_\nu=\gamma(0)<\Xi_\nu<\tau$. Add a principal $G(s)$ interpreted by $\gamma(v(s))$. Such values $q$ are fixed by exactly the Veblen rows with head less than $q$: $q=g(q)$ is a common fixed point of the earlier rows, while its own row strictly increases at $q$ and all later row minima exceed it. For a noncritical power the maximal-head proof still applies. For a critical power $q<\Xi_\nu$ its unique $\gamma$ index is smaller than $q$.
+
+Use the previous Veblen guard and exclude also a singleton coefficient-one $G$ argument larger than the head, and the zero argument when the head is a singleton $G$ principal. These exclude precisely the fixed-argument and equal-to-head redundancies. Two $G$ principals compare by their arguments; $G(s)$ with value $q$ is smaller than $\Phi(u,v)$ when the head $u$ compares at least as large as the whole singleton $G(s)$, including equality by the zero-argument exclusion. Otherwise compare $q$ with the argument $v$, since it is fixed by that row. This is again a finite structural comparator using smaller children and the same virtual-singleton weight. Unique maximal-head or critical-index decomposition and induction give every ordinal below $\Xi_\nu$ exactly once; decreasing normal lists encode all values. The fixed boundary $G(0)$ and its successor recover the full Veblen grammar. Its new bare history thus reflects the previous Veblen history plus END.
+
+\section{Support collapses as index algebras}
+\label{sec:collapse}
+One can proceed beyond diagonal-critical constructors without building a semantic high-value oracle into syntax. The following is the support-collapse method of Bachmann--Howard fixed points, in the concrete finite-record setting needed here; see Freund \cite[Definitions 2.1--2.2 and Theorem 4.4]{freund}. We give the construction to exhibit its comparator, its boundary structure and its rank-height dependence explicitly.
+
+Let $B_\nu$ be the preceding low diagonal-critical grammar of type $\beta=\Xi_\nu$. Suppose $D(X)$ is a wellorder of finite records on any wellorder $X$. Its records have fixed shapes and finitely many support entries in $X$; both validity and comparison depend only on the finite ordered equality diagram of those entries and the shape. Order embeddings transport records, their entire supports, and comparisons faithfully. Assume that for $c<\tau=\nu^+$ at most $\nu$ records of $D(\tau)$ are supported in $c$, that low syntax codes and their comparisons are uniformly finite and definable, and that finite constructor closure over the $\nu$ base leaves has size at most $\nu$.
+
+\begin{theorem}[Finite-support initial carrier]\label{thm:collapse}
+There is a finite-tree grammar with base constants $B_\nu$ and one constructor $C(d)$ for records of proper child terms. Its structural comparison is a wellorder of type $\chi_D<\nu^+$. It is the least ordinal $\chi$ admitting a $\beta$-based support collapse
+\[
+ \vartheta:D(\chi)\to\chi,qquad
+ \vartheta(d)\geq\beta,\quad \operatorname{supp}(d)<\vartheta(d),\quad
+ e<d,\ \operatorname{supp}(e)<\vartheta(d)\Longrightarrow\vartheta(e)<\vartheta(d).
+\]
+Here a set of support entries is less than an ordinal if every entry is less. On $\chi_D$ the collapse is a bijection to the nonconstant tail; its algebra is initial under base- and constructor-preserving order embeddings.
+\end{theorem}
+\begin{proof}
+On the actual high wellorder $D(\tau)$ define $\theta$ by set recursion in the job order. At a job $d$ let
+\[
+\begin{aligned}
+ c_0&=\sup(\{\beta+1\}\cup\{s+1:s\in\operatorname{supp}(d)\}),\\
+ c_{n+1}&=\sup(\{c_n+1\}\cup
+ \{\theta(e)+1:e<d,\ \operatorname{supp}(e)\subseteq c_n\}),\\
+ \theta(d)&=\sup_{n<\omega}c_n .
+\end{aligned}
+\]
+Regularity of $\tau$ and the bounded-support cardinal estimate give $c_n,\theta(d)<\tau$. The output strictly exceeds the base bound and every own support entry. If $e<d$ and its finite support lies below $\theta(d)$, all its entries lie below some $c_n$, proving $\theta(e)<\theta(d)$.
+
+Interpret finite terms by the actual base values and this high collapse. Define low comparison: constants precede constructors; compare two constructor jobs structurally along their children. Equal jobs are equal terms. If $d<e$, then $C(d)<C(e)$ precisely when every support child of $d$ is less than $C(e)$. If $e<d$, then $C(d)<C(e)$ precisely when some support child of $e$ is at least $C(d)$. The recursive jobs replace at least one root by a proper child, decreasing total size. Induction proves exact ordinal comparison: in the earlier-job case the support condition gives the collapse inequality; if the support condition fails, own support strictness forces the opposite comparison. This also proves injectivity. Hence the term order is well-founded by its embedding in $\tau$ and has type below $\tau$ by its cardinality $\nu$.
+
+For intrinsic minimality, on the term order's ordinal type use the constructor order ranks as outputs. Every record on the carrier is a record on the corresponding finite terms, by the support-local validity hypothesis. The syntactic comparison and own-support inequalities verify the displayed laws. Every nonconstant is one such constructor and each record gives a unique term, so the correspondence is bijective onto the tail. In any other such collapse algebra, evaluating finite trees recursively gives the exact same comparison by the same induction, hence a unique base- and constructor-preserving order embedding. This proves minimality and initiality without identifying the external semantic image in $\tau$ with an initial segment.
+\end{proof}
+
+Take first $D(X)=X^{<\omega}$ ordered by shortlex. The base grammar is an initial segment, followed by consecutive terms $C([])$ and $C([\bar0])$, where $\bar0$ is the least constant. This is immediate from the support comparison: the empty record has no support, and the minimum nonempty word has support below every constructor. It follows from Theorem~\ref{thm:moving} and its boundary consequence that the resulting unheaded source reflects the diagonal-critical source plus END.
+
+Next take jobs $(h,s)$ where the head $h$ is itself a term and $s$ a finite word of terms. Compare heads first, then words, and include the head in the support. Write $C(h,s)$ for its constructor. The unheaded algebra is exactly the strict initial segment obtained by using head $\bar0$ at every node. Indeed $b=C(\bar1,[])$ is the first new boundary: a job with head at least $\bar1$ lies at or above $b$, and a job with head $\bar0$ lies below $b$ exactly when all its children do. This proves the claim by induction. The successor is $b^+=C(\bar0,[b])$: any constructor strictly above $b$ either has later head or has head $\bar0$ and some argument at least $b$, so comparison with this singleton word gives $b^+\leq$ that constructor. Both boundaries are fixed finite syntax. Thus the recursively headed bare source reflects the unheaded source plus END.
+
+Finally replace the head by any nonempty finite word. The jobs are
+\[
+ D_*(X)=(X^{<\omega}\setminus\{[]\})\times X^{<\omega},
+\]
+ordered by the shortlex head and then the shortlex argument. The supports comprise both words, and the hypotheses of Theorem~\ref{thm:collapse} follow from the cardinality of finite words on any set of size at most $\nu$. Let $D_r$ restrict head length to at most a fixed positive integer $r$. If $\chi_r$ is its intrinsic carrier type, the strict segment in the full grammar before
+\[
+ b_r=C([\bar0,\ldots,\bar0]_{r+1},[]) 
+\]
+is precisely the $r$-head grammar. Any job with longer head is at or above $b_r$; an earlier job is smaller than $b_r$ exactly when all its support children are smaller. Induction gives the exact initial segment. The next term is $C([\bar0],[b_r])$: for a later head the support comparison gives the result immediately, and for the minimum head any argument producing a value greater than $b_r$ must have a child at least $b_r$. Both boundary terms already belong to the $(r+1)$-head grammar. Since each complete finite tree uses some finite maximum head length, the full grammar is the increasing union of these initial segments. Hence
+\[
+ \chi_r+1<\chi_{r+1},\qquad
+ \chi_*=\sup_{1\leq r<\omega}\chi_r,\qquad
+ \operatorname{cf}\chi_*=\omega.
+\]
+This is a limit of intrinsic initial algebras, not a prescribed concatenation of theories. The same fixed-boundary argument proves one smaller model of each cap-$r$-plus-END source from cap $r+1$, and the full arity source gives a single smaller model of the uniform assertion for all positive finite caps. Its own END reflects itself, with the lower full term grammar at the smaller rank height.
+
+The support requirement cannot be dropped: a finite dependency cycle would force strict ordinal inequalities around the cycle. Nor does the proof automatically work for infinite support, which might be cofinal in the countable closure limit and fail to fit any intermediate bound. Even without assuming the high job order well-founded, its restriction to jobs supported entirely in the fixed base must be well-founded for a collapse to exist, because their supports lie below every output. For example reversing length order on words over $\bar0$ would force an infinite descending sequence of outputs.
+
+\section{One hierarchy, distinct from whole-horizon feedback}
+Collect the results in the following table. Each row denotes the actual marked stock source on the indicated complete grammar. The bare source of each row beyond the first reflects the preceding relevant grammar plus END, and every row's END reflects its own bare source. Intermediate natural head caps and finite nesting depths yield the uniform reservoirs proved above.
+\begin{center}
+\begin{tabular}{ll}
+Grammar & Index type at height $\nu$\\\hline
+finite words & $\nu^\omega$\\
+hereditary exponent lists & $\epsilon_\nu$\\
+unary fixed points & $\zeta_\nu$\\
+recursive Veblen heads & $\Gamma_\nu$\\
+diagonal-critical principals & $\Xi_\nu$\\
+unheaded support collapse & $\chi_{\mathrm{word}}$\\
+recursive single head & $\chi_1$\\
+finite head cap $r$ & $\chi_r$\\
+arbitrary finite heads & $\chi_*$
+\end{tabular}
+\end{center}
+The order types are not claimed to be proof-theoretic ordinals of the corresponding large-cardinal axioms. The relative strength comes from actual smaller-model reflection, not from the numerical comparisons alone. In the canonical source setting an ultraexacting height with a higher measurable supplies the genuine sharp histories and common actor for these grammars by the sufficient upper construction of \cite{promotion}: all displayed index orders have size $\nu$ and type below $\nu^+$, so the complete set recursion fits below the higher measurable. This is a sufficient upper, not an exact identification with an established large-cardinal tier.
+
+One should distinguish the single-sharp stock jump used here from the whole own-$\Theta$ operator in \cite{promotion}, which iterates genuine sharps through the horizon of the input root. Equality of relative degrees need not give equality of literal parameter-free definability horizons calculated from a particular chosen predicate. Thus the rank-stock grammar does not replace the literal horizon feedback map, and we make no comparison with the separate own-$\Theta$ Veblen hierarchy. Likewise none of the grammar orders is identified with a conventional collapsing-function ordinal beyond the exact intrinsic support-collapse description.
+
+Here is a direct obstruction to literal feedback replacement. Let $W$ be the canonical stock fixed by a normalized actor $J$ of critical point $\kappa$, and put
+\[
+ h_W=\sup\{\xi+1:\xi<\nu\text{ is uniquely parameter-free definable in }(A,\in,W)\}.
+\]
+Such ordinals are fixed by $J$, hence are below $\kappa$ by the critical orbit normalization. There are countably many defining formulas, so regularity gives $h_W<\kappa$. Choose $h_W\leq\xi<\kappa$. Prepend the rank-one old singleton preorder on $\{\xi\}$ to the cofinal tail of $W$ whose ranks exceed one. The resulting stock $R$ is successful and fixed by the same actor, being defined from $W,\xi$. Theorem~\ref{thm:degree} gives $L(A,P,R)=L(A,P,W)$, but $\xi$ is now parameter-free definable as the sole domain point of section zero. Consequently $h_R\geq\xi+1>h_W$. Even the same degree, same actor and exact stock law do not preserve literal feedback. This obstruction changes the local horizon; it need not change the eventual diagonal fixed point.
+
+The source laws can be rendered as finite constraints: recruit actual finite constructor children and comparison receipts, exact old-admission witnesses and rank maps, and new stock entries above every admitted old rank. The complete guard is substantive. The one-prewellorder invisibility result shows why finite signed-cell replay alone cannot establish its unbounded coverage. A selected finite native Laver-table stage can verify a specified roster but not substitute for the theorem about complete histories. Turning these local obligations into an autonomous unbounded native table rule is different from the set-theoretic degree and reflection theorems proved here.
+
+\section*{Acknowledgment}
+Mira posed and directed the research. OpenAI assistants contributed mathematical discovery, proof development and the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{woodin} W. H. Woodin, Suitable extender models II: beyond $\omega$-huge, \emph{Journal of Mathematical Logic} 11 (2011), 115--436, Lemma 28.
+\bibitem{abl} J. P. Aguilera, J. Bagaria and P. L\"ucke, Large cardinals, structural reflection, and the HOD Conjecture, \href{https://arxiv.org/abs/2411.11568}{arXiv:2411.11568}, p.~24, remark following the proof of Theorem 3.22.
+\bibitem{freund} A. Freund, A categorical construction of Bachmann--Howard fixed points, \emph{Bulletin of the London Mathematical Society} 51 (2019), 801--814, \href{https://doi.org/10.1112/blms.12285}{doi:10.1112/blms.12285}.
+\bibitem{promotion} Mira, Endogenous Sharp Promotion and Reflection at Rank-into-Rank Heights (2026), \href{https://github.com/Mira-Cult/math/blob/5560539b653010fa22f51b608cbfac8850d78467/notes/logic/laver-table-portfolio/collected-edition/articles/endogenous-sharp-promotion.pdf}{research edition}.
+\bibitem{degree} Mira, Constructibility Degrees of Endogenous Sharp Promotion (2026), \href{https://github.com/Mira-Cult/math/blob/5560539b653010fa22f51b608cbfac8850d78467/notes/logic/laver-table-portfolio/collected-edition/articles/sharp-degree-algebra.pdf}{research edition}.
+\end{thebibliography}
+\end{document}
