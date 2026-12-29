@@ -40,7 +40,7 @@ a full matrix recording the computation. For $I1$ one compares all
 finite alternating matrix games. The $I0$ characterization changes
 the domain and the available relations and adds a well-foundedness
 condition on an ordinal quotient.
-We also give three alternative languages: a Boolean algebra with one
+For a bounded-elementary rank actor, admitting just its pointwise image of each cofinally moving critical cut into an image family recovers full elementarity. Families of size equal to the cut suffice and are optimal; a countable positive-thread condition then gives I2 for the same actor. We also give three alternative languages: a Boolean algebra with one
 modal operation and no named predicates through $I1$; ordinary
 composition with a single path equation for $I2$ and a single
 projection equation on generated transformations for $I1$; and
@@ -1346,6 +1346,223 @@ original critical point. All the ordinal-mask requirements
 hold.
 \end{proof}
 
+\section{One seed at each moving cut}\label{sec:sparse-seeds}
+
+The full power columns in Section~\ref{sec:ordinal} provide one
+way of recovering the rank. How many of those columns does the actor
+actually need to transport? An elementary embedding $j$ sends an ordinal
+$\gamma$ to a larger ordinal, but its pointwise image
+$j''\gamma=\{j(\xi):\xi<\gamma\}$ usually omits points of $j(\gamma)$.
+We shall use this particular subset of the target cut, not all its
+subsets. Indeed it suffices for the pointwise image merely to be a
+member of the image of some source family.
+
+Use the literal carrier $V_\lambda$, with $\lambda>\omega$ a limit.
+Consider a nonidentity map $j$ preserving unordered pair, difference,
+union, relation domain, Cartesian product, membership restriction and
+the two permutations $(x,y,z)\mapsto(y,x,z),(y,z,x)$ of triple coordinates.
+The last two operations act on the triples of a set, and other malformed
+relation entries are ignored. These are the eight bounded-separation
+operations of Mathias~\cite[Sections 2.61--2.65]{Mathias}.
+They generate bounded separators: applying the separator for a bounded
+formula to a singleton coded tuple decides its truth by whether the
+result is empty. Pair and difference ensure preservation of this test
+in both directions. Thus $j$ is $\Delta_0$-elementary. Normalize at its
+least moved ordinal $\kappa$ and assume its increasing critical orbit
+$\kappa_n=j^n(\kappa)$ is cofinal in $\lambda$. The derived ultrafilter
+$\{X\subseteq\kappa:\kappa\in j(X)\}$ is nonprincipal and
+$\kappa$-complete, by bounded transfer of indexed intersections.
+In particular $\kappa$ is measurable.
+
+\begin{theorem}[Sparse seed admission]\label{thm:sparse-seed}
+In this weak rank algebra the following requirement is equivalent to
+$I3$ for the same map $j$:
+\[
+ \text{for cofinally many }n\ge1\quad
+ \exists B_n\in V_\lambda\ 
+ [B_n\subseteq\mathcal P(\kappa_n)\ \land                  j''\kappa_n\in j(B_n)].
+\]
+One may omit the subset typing and require only that the seed be a
+member of some image set. In a genuine $I3$ witness the least possible
+cardinality of the typed family at cut $\gamma=\kappa_n$ is $\gamma$,
+not $2^\gamma$.
+\end{theorem}
+\begin{proof}
+A seed in an image set is in the image of its bounded separation
+to subsets of $\gamma$; thus the two versions agree. Write
+$s=j''\gamma$ for a paid seed and $Z=\mathcal P(\gamma)$.
+Since $B_n\subseteq Z$, bounded transfer gives $s\in j(Z)$.
+All subsets of $Z$ and bounded-value functions on $Z$ have rank less
+than $\lambda$. Put
+\[
+             U=\{X\subseteq Z:s\in j(X)\}.
+\]
+Bounded transfer makes this a $\kappa$-complete ultrafilter.
+It is fine because $j(\xi)\in s$ for $\xi<\gamma$, and normal:
+if $f(a)\in a$ on a positive set, $j(f)(s)=j(\xi)$ for some
+$\xi<\gamma$, so the equality mask for $f=\xi$ is positive.
+The ambient ultrapower $k:V\to M$ is well-founded. In its transitive
+collapse, $[\mathrm{id}_Z]=k''\gamma$. Indeed fineness includes
+all constants, and normality reduces every member representative
+to a constant. The target is closed under actual $\gamma$-sequences:
+given representatives $f_\xi$ of their entries, take the ultrapower
+class of $a\mapsto(\xi\mapsto f_\xi(a))_{\xi\in a}$ and read it
+along the increasing enumeration of $k''\gamma$ in $M$.
+
+Evaluate bounded representatives into $\gamma+1$ at $s$:
+\[
+                 h([f])=j(f)(s).
+\]
+Equality and strict order are exactly the positive comparison
+masks, so this is an order embedding of $k(\gamma)+1$ into
+$j(\gamma)+1$. For $\alpha\le\gamma$, the actual function
+$a\mapsto\operatorname{otp}(a\cap\alpha)$ evaluates to $\alpha$,
+by bounded transfer of its order-isomorphism graph. The range of
+$h$ contains $\gamma+1$, hence $h$ fixes that initial segment.
+In particular $k(\kappa_m)=j(\kappa_m)$ whenever
+$\kappa_{m+1}\le\gamma$.
+
+Induct on $m$, starting with inaccessible $\kappa_0$. A later paid
+seed gives $k(\kappa_m)=\kappa_{m+1}$. This is inaccessible in $M$
+and in the ambient universe: any witness to failure of cardinality,
+regularity or strong limit would lie in $M$ by its
+$\gamma$-sequence closure. In particular $V_{\kappa_{m+1}}\subseteq M$
+by rank induction using inaccessibility. Fix $C=V_{\kappa_m}$ and
+one such later seed. The membership-preserving and reflecting map
+\[
+ H:k(C)=V_{\kappa_{m+1}}\longrightarrow j(C),\qquad
+                   [f]\longmapsto j(f)(s)
+\]
+uses actual low representatives $f:Z\to C$. The source rank labelling
+$\rho:C\to\kappa_m$ transfers to a strictly membership-decreasing
+labelling of the transitive set $j(C)$, with values below
+$\kappa_{m+1}$. Thus $\operatorname{rank}(y)\le j(\rho)(y)$
+there. For $x=[f]$ the equality
+$j(\rho)(H(x))=h([\rho\circ f])=\operatorname{rank}(x)$
+follows from the ordinal evaluation already established.
+Rank induction now fixes $H$: every member of $x$ is mapped to
+itself, and every member of $H(x)$ has smaller rank and is in
+the literal domain of $H$, hence is also fixed. Membership reflection
+and extensionality give $H(x)=x$. Consequently
+\[
+                  j(V_{\kappa_m})=V_{\kappa_{m+1}}.
+\]
+This is membership cofinality of $j$. Bounded transfer now gives
+$\Sigma_1$ elementarity, and the singular-rank form of Gaifman's
+theorem, \cite[Definition 5.4 and Theorem 5.5]{Goldberg}, gives
+full elementarity (the cofinality is $\omega$ and is fixed).
+In particular full power transport at every cut follows. Conversely an
+actual $I3$ embedding admits $s$ in $j(\mathcal P(\gamma))$.
+
+For the minimum size use
+$B=\{X\subseteq\gamma:\exists\beta<\gamma\ (X\subseteq\beta)\}$.
+Inaccessibility gives $|B|=\gamma$. Its image is the bounded-subset
+family at $j(\gamma)$, which contains $s$ by regularity.
+For any smaller typed $B$ that admitted $s$, repeat the construction
+on $Z=B$. The same normal fine measure, sequence closure and ordinal
+evaluation hold. If $|B|<\gamma$, every function $B\to\gamma$ has
+bounded range. It follows that $k''\gamma$ is cofinal in
+$k(\gamma)>\gamma$. Yet $M$ contains the enumeration of
+$k''\gamma$ of length $\gamma$, and thinks $k(\gamma)$ is regular.
+This is a contradiction.
+\end{proof}
+
+The seed must be a \emph{member} of an image set: it cannot be
+a direct image point. For if $s=j(a)$, bounded reflection gives
+$a\subseteq\gamma$ and the trace on all $j(\xi)$ forces $a=\gamma$,
+while $j(\gamma)\ne s$. Theorem~\ref{thm:sparse-seed} is therefore
+a genuine condition on the missing parts of the image.
+
+\subsection{A single thread recovers the next tier}
+
+The sparse families carry the entire canonical tower of seed
+ultrapowers; there is no need to introduce a new full family at
+the next tier. Take the paid families at all $n\ge1$ (or a cofinal
+subsystem) and write
+\[
+ U_n^B=\{X\subseteq B_n:j''\kappa_n\in j(X)\}.
+\]
+This is the restriction of the full measure on
+$\mathcal P(\kappa_n)$ to the positive set $B_n$.
+Project $a\in B_n$ to $a\cap\kappa_m$ when it belongs to $B_m$,
+and otherwise to a fixed member of $B_m$. At the seed
+the fallback is never taken: the transported projection sends
+$j''\kappa_n$ to $j''\kappa_m$. Thus the projections commute
+modulo the measures, and restriction and extension by a default
+identify the sparse ultrapowers with the full ones,
+including all factor maps.
+
+\begin{theorem}[One positive thread]\label{thm:sparse-thread}
+For the same $I3$ actor, the exact additional $I2$ condition is
+\[
+ \forall (X_n)_{n\ge1}\,
+ \left[(\forall n\ X_n\in U_n^B)\ \,\Rightarrow\,
+     \exists a\subseteq\lambda\ \forall n                      a\cap\kappa_n\in X_n\right].
+\]
+Here the sequences and the witness are actual sets, not independently
+chosen finite prefixes.
+\end{theorem}
+\begin{proof}
+It suffices by measure restriction to use the full families.
+For a cofinal subsystem, intersect all earlier prescribed
+tests at each paid stage after projection; they remain positive.
+A thread through these strengthened tests pays every original test.
+
+The direct limit of the canonical full seed tower is well-founded
+exactly when $j$ has an $I2$ extension. In the forward direction
+an extension $i:V\to M$ evaluates the measures' representatives
+at the actual seeds in $M$; these evaluations give compatible
+elementary factors into a transitive class. Conversely, for a
+well-founded tower its direct limit is set-like (predecessors
+are covered by countably many stages) and has a transitive collapse.
+Seed valuation fixes $V_{\kappa_n}$ at stage $n$ and agrees with
+$j$ on $V_{\kappa_{n-1}}$. For the former assertion, every
+$y\in V_{\kappa_n}$ is the evaluation of a representative with
+range in $V_{\kappa_{n-1}}$: take a surjection
+$e:\kappa_{n-1}\to V_{\kappa_{n-1}}$, and use
+$a\mapsto e(\operatorname{otp}(a\cap\xi))$ with a harmless default,
+where $j(e)(\xi)=y$. Transitivity of the domain of bounded
+representatives and membership transfer identify the inverse
+on this entire rank with the identity by rank induction.
+The factors therefore stabilize every low point, and the
+collapsed direct-limit embedding extends $j$ with target
+containing $V_\lambda$.
+
+An ill-founded limit gives descending ordinal representatives
+$f_i$ at increasing stages $n_i$. At stage $n_{i+1}$ the set on
+which $f_{i+1}(a)<f_i(a\cap\kappa_{n_i})$ is positive.
+Fill unused stages with the whole family. A thread would yield
+an actual infinite ordinal descent, impossible.
+Conversely, if a sequence of positive tests has no thread, the
+tree of finite compatible prefixes has no infinite branch and
+has an ordinal rank. At stage $n$, the function giving this
+rank on prefixes meeting every test through $n$ (zero elsewhere)
+is defined on the full family. That domain of successful prefixes
+is positive by finite intersection. The rank functions decrease
+strictly in the direct limit, making it ill-founded.
+\end{proof}
+
+For comparison, the entire well-foundedness test can use just a
+set of functions $f:B_n\to\lambda^+$. A countable descending
+sequence of arbitrary ordinal-valued representatives has at most
+$\lambda$ distinct values; replace them by their common ordinal
+order type below $\lambda^+$. Thus an increasing ordinal labelling
+of this one complete comparison field is an equivalent $I2$ law.
+
+The same sparse tower also supplies the high receiver. Put
+$A=\mathcal P(V_\lambda)$ and for $F\subseteq B_n\times V_\lambda$
+take the section of the canonical extension $j^+(F)$ at the seed,
+computed as the union of actual bounded-range transports.
+Restricting an arbitrary full-family $F$ to $B_n$ leaves that section
+unchanged (at the seed $s_n\in j(B_n)$); extending with empty
+columns proves the reverse inclusion. Thus the sparse sections
+give exactly the full canonical receiver at the high sort.
+Requiring witnesses in this receiver for every nonempty definable
+section with parameters there is the same Tarski--Vaught condition
+as the full-family $I1$ witness law. Finite simultaneous choices
+are already paid by $I3$; it is the actual countable thread
+or high witness closure that changes the strength.
+
 \section{Finite banks and left-distributive application}\label{sec:finite}
 A finite collection of relations exposes only some of the tests
 used above. We can record those tests exactly while keeping track
@@ -1361,6 +1578,36 @@ Thus every nondegenerate homomorphic quotient of a full relation algebra
 is injective. A construction by finite constraints must use partial
 operations or a different carrier rather than literal full-algebra
 quotients.
+
+
+\paragraph{Closed incidence on a compact carrier.}
+There is a different obstruction to using the full coherent inverse
+limit as the actual point carrier. Let $X$ be compact Hausdorff and
+$R\subseteq X^2$ closed. If there are $R$-descending lists of every
+finite length, the closed subsets
+\[
+  C_n=\{(x_i)_{i<\omega}\in X^\omega:
+                 (x_{i+1},x_i)\in R\text{ for }i<n\}
+\]
+have the finite intersection property (extend each finite list
+arbitrarily). Compactness gives a point in their intersection,
+an infinite descending chain. Consequently a closed well-founded
+relation on a compact carrier has a uniform finite bound on chain
+length. In particular actual membership on a domain containing
+all the finite ordinals cannot be a closed relation on the full
+coherent inverse limit.
+
+The hypothesis is closedness, not compactness alone. On the compact
+ordinal space $\omega+1$, strict membership $\xi<\eta$ is well-founded
+and has unbounded finite chain lengths, but $(n,\omega)$ tends
+to the forbidden diagonal pair $(\omega,\omega)$.
+A continuous bit-valued incidence has closed positive relation,
+and equality of a continuous term to one fixed value is also
+closed, so both are subject to this obstruction. Nonclosed point
+subspaces, delayed witness recruitment and open partial diagrams
+are not excluded. This is a limitation on treating the literal
+raw profinite carrier as a well-founded material universe,
+not on arithmetic interpretation in its full structure.
 
 \paragraph{Application.}
 There is a concrete connection with ordinary embedding application. For rank embeddings $j,k$ at the same $\lambda$, let $G_k$ be the lower graph of $k$, and write $B_j$ for the actor induced by $j$. Then $B_j(G_k)$ is the graph of $j\cdot k$, the usual application obtained by transporting bounded restrictions. This follows by cofinal union of their bounded graphs. The resulting operation on graphs obeys the usual left-distributive identity, since canonical graph application is equivariant under elementary transport (see \cite{Laver}). By contrast, reflection of zero equations uses all available relation matrices, and the final admitted quotient involves ordinal rank. Indeed the application algebra of weakly proper $I0$ embeddings has the same restriction algebra on $V_\lambda$ (\cite[Remark 3.5]{LD}), another reason not to identify the extra axioms with a new bare application identity.
@@ -1386,6 +1633,8 @@ even when each individual equation has a small signature.
 An OpenAI assistant developed the mathematics and prepared the manuscript under the author's research direction.\par
 
 \begin{thebibliography}{9}
+\bibitem{Mathias} A. R. D. Mathias, \emph{Weak systems of Gandy, Jensen and Devlin}, Sections 2.61--2.65. \href{https://webspace.science.uu.nl/~ooste110/studsemconsets18/mathiasondevlin.pdf}{Author's text}.
+\bibitem{Goldberg} G. Goldberg and F. Schlutzenberg, \emph{Periodicity in the cumulative hierarchy}, J. Eur. Math. Soc. 26 (2024), Definition 5.4 and Theorem 5.5. \href{https://ems.press/content/serial-article-files/47643}{Article}.
 \raggedright
 \bibitem{Laver} R. Laver, \emph{On the algebra of elementary embeddings of a rank into itself}, Advances in Mathematics 110 (1995), 334--346; preprint \href{https://arxiv.org/abs/math/9204204}{arXiv:math/9204204}.
 \bibitem{AD} A. Andretta and V. Dimonte, \emph{The iterability hierarchy above I3}, Archive for Mathematical Logic 58 (2019), 77--97; \href{https://arxiv.org/abs/1712.03877}{arXiv:1712.03877}.

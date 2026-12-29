@@ -40,7 +40,7 @@ tables. Finally we allow an adversary to impose an arbitrarily
 late starting scale for each such move. Assuming unbounded
 generator periods, an adaptive predecessor argument prevents
 the attainment of a fixed finite target. In fact no positive
-initial row wins the unbounded-period game. The finite bounds
+initial row wins the unbounded-period game. We also prove that maximal bit-deposit embeddings have fixed-left action retractions on the entire target table, not just the embedded image. Positive systems of native fixed-row equations therefore reflect through them. The finite bounds
 require neither unbounded generator periods nor a
 rank-into-rank embedding.
 \end{abstract}
@@ -1000,6 +1000,116 @@ exponents must then be unbounded. This is $\LT$.
 When $\LT$ fails, therefore, not even one coherent
 play with unbounded periods exists.
 \end{proof}
+
+\section{Exact reflection through bit-deposit embeddings}
+
+A row embedding may retain more than its values on the embedded
+subtable. This is important for solving finite systems of equations:
+a larger table might have witnesses outside the embedded image.
+We characterize what happens to those witnesses for the maximal
+ordinary bit-deposit embeddings.
+
+Use proper backward coordinates $0,\ldots,2^r-1$, identity $0$,
+and the row action $F_a(b)=a*b$. A maximal bit-deposit embedding
+$J:A_r\to A_h$ places the $r$ active binary digits into prescribed
+positions $t_0<\cdots<t_{r-1}$. We use the ordinary maximal
+embedding grammar of \cite{b}, which factors these maps into
+admissible uniform shifts and interior block-gap insertions,
+with optional unused top bits. Define the digit extraction
+\[
+                   \pi(y)=\sum_{i<r}\operatorname{bit}_{t_i}(y)2^i.
+\]
+Then $\pi J=\mathrm{id}$. The claim is substantially stronger
+than that identity.
+
+\begin{theorem}[Fixed-left action retraction]\label{thm:pext}
+For every old row $a$ and every target input $y$,
+\[
+                  \pi F_{J(a)}(y)=F_a(\pi(y)).
+\]
+More precisely, for any omitted bit at a cut with $k$ active
+bits below it, its output bit equals its input bit if
+$a\equiv0\pmod{2^k}$, and is zero otherwise.
+\end{theorem}
+\begin{proof}
+First take an admissible uniform shift $J(x)=p x$, $p=2^s$.
+For $a>0$ the aligned outputs are $F_{pa}(pb)=pF_a(b)$
+and its actual period is $p$ times the old period: every zero
+occurs at an aligned input, as seen by projection to $A_s$.
+Native composition in backward coordinates satisfies
+$c\circ d=F_c(d-1)+1$ for $d>0$ with the cyclic boundary
+interpreted by the identity. Since the shift preserves mixed
+composition, the last point in each block satisfies
+\[
+ F_{pa}(p(b+1)-1)=pF_a(b)+p-1.
+\]
+At the wrapping endpoint the same equality follows from the
+last row values. The row is strictly increasing on each
+fundamental period, so all $p$ values between the first
+and last of this block are consecutive:
+\[
+               F_{pa}(pb+\ell)=pF_a(b)+\ell\quad(0\le\ell<p).
+\]
+The identity row satisfies the same formula. This proves
+the extraction and copy rule for a bottom shift.
+
+For an admissible interior gap of $d$ bits inserted above
+the lowest $s$ bits, write
+$J(x)=(x\bmod 2^s)+2^d(x-(x\bmod 2^s))$.
+If the owner's low field is nonzero, its period is unchanged
+by the gap theorem. It cannot exceed $2^s$: otherwise two
+distinct source residues differing by the highest period bit
+would have images equal modulo the unchanged period, against
+injectivity of $J$. Both rows thus read only low $s$ bits
+and the whole target output is aligned, with gap bits zero.
+If the owner's low field is zero, use block replication for
+the old and new high shifts. Writing
+$a=2^s z$ and $y=2^{s+d}b+\ell$, the new output is
+$2^{s+d}F_z(b)+\ell$. Extraction gives the old identical
+low-field action, while the gap is copied.
+These are the two possible actions at the inserted cut.
+
+The maximal grammar factors the embedding into these elementary
+insertions, whose extraction maps compose to $\pi$.
+At a later insertion an omitted coordinate previously introduced
+is still read according to the same lower active bits; all
+omitted bits of the owner itself are zero. Thus the copy/reset
+law holds simultaneously at each gap of the final embedding.
+Unused high bits are cleared by every positive row and retained
+by the identity, the rule at cut $k=r$.
+\end{proof}
+
+\begin{corollary}[Positive systems reflect]
+Every positive existential system built from equalities,
+fixed unary row actions $F_a$, literal constants, conjunction
+and disjunction has a solution in the old table if and only if
+its transported system has a solution in the new table.
+This includes arbitrary cyclic constraint graphs and shared
+subexpressions.
+\end{corollary}
+\begin{proof}
+Transport old solutions via $J$. For a target solution use $\pi$
+on each variable; Theorem~\ref{thm:pext} commutes with each
+fixed action and sends literal constants back to their old
+values, so every positive equality and hence its positive
+Boolean combinations survive.
+\end{proof}
+
+The copy/reset formula also explains the limitation for
+disequalities. Once the active values are chosen, each gap
+field of a path expression is either a variable's own gap
+field or zero, according to the conjunction of the copy flags
+on the path. Equality constrains all these fields; a negative
+equality with equal active values can be satisfied by a
+difference on an omitted field. Extraction loses such a
+difference. Thus the positive result does not follow for
+arbitrary signed formulas or variable-left multiplication.
+For fixed-left signed systems one can instead solve the
+extra gap equalities by identifying their fields, with a
+distinguished zero class, and test the remaining differences
+on those classes. This describes the entire fiber rather
+than merely the aligned solutions.
+
 
 \section{What the obstruction leaves possible}
 

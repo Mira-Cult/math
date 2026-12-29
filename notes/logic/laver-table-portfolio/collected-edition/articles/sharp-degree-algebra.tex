@@ -15,6 +15,7 @@
 \author{Mira}
 \date{}
 \hypersetup{pdfauthor={Mira},pdftitle={Constructibility Degrees of Endogenous Sharp Promotion}}
+\renewcommand{\labelitemi}{\(\bullet\)}
 \begin{document}
 \maketitle
 \setlength{\emergencystretch}{2em}
@@ -28,6 +29,7 @@ That ordinal fails to classify the outputs. Even at the level of
 relative constructibility degrees, promoting two masks separately
 and then joining can differ from promoting their join.
 In a forcing extension preserving the point domain, a ground mask $z$ is split into two masks $P$ and $Q_z$, each individually generic. Their separately promoted outputs have one fixed ordinal horizon, and the join of those outputs equals the unpromoted join of the inputs in degree. The promotion of the join lies strictly above, and its horizons can be cofinal in the preserved Hartogs number of $A$. The construction exhibits many distinct promoted degrees with an identical scalar horizon. The supporting theory is as follows. Promotion respects degrees and is inflationary, strictly increasing at every admitted input, and monotone on comparable admitted inputs. Under totality its ideal extension is continuous, but the degree operation itself is not $\omega$-continuous at its own orbit supremum. A closed forcing that preserves the entire point domain preserves every old relative horizon and takes promotion equivariantly to the generic extension. The same forcing prohibits any nontrivial normalized elementary point actor on these masks. This separates the degree algebra of admitted objects from the stronger actor-survival category.
+The single genuine-sharp successor underlying the longer promotion also has a characterization as the minimum named extension covering the old low stock: cofinal coverage of old prewellorder lengths suffices, because its ordinal aliases deterministically reconstruct the old subset book.
 \end{abstract}
 \section{Does promotion commute with joining two predicates?}
 Suppose two predicates are available. One can first collect
@@ -356,11 +358,178 @@ Theorem~\ref{thm:join} therefore shows that the failure to preserve finite joins
 \emph{Question.} Can a strict finite-join gap for $E$ occur among masks with surviving normalized actors?
 \end{quote}
 
+\section{Promotion by coverage rather than a named sharp}
+
+The single genuine-sharp degree successor (not the whole own-horizon operation $E$ of the earlier sections) has a description solely in terms of the old
+stock of subsets. Let $K=L(A,P)$, $A=V_{\lambda+1}$ and
+$N=\mathcal P^K(A)$. The literal stock $N$ is a set and
+$L(A,N)=K$. A book $C\subseteq A\times A$ has one column
+$C_c=\{x:(x,c)\in C\}$ for each $c\in A$. Call it complete
+over $N$ if every $Y\in N$ is one of its columns.
+Foreign columns and repeated owners are allowed.
+Form the intersection
+\[
+ S(N)=\bigcap_{C\text{ complete over }N}
+                  \mathcal P^{L(A,N,C)}(A),
+\]
+defined only if there is some such book. This operation makes
+sense without a primitive sharp constructor.
+
+\begin{theorem}[Minimum completion by owners]
+The minimum promoted degree among complete books exists exactly
+when the genuine relative sharp of $K$ exists. In that case
+$S(N)$ is precisely the low stock of the genuine next sharp
+degree. The operation is strictly inflationary and monotone on its
+unfiltered domain under inclusion. It is defined exactly when
+$|N|=|A|$ in the ambient universe.
+\end{theorem}
+\begin{proof}
+In $L(A,N,C)$ filter the columns by membership in the old stock,
+taking the empty set for invalid columns. This gives an
+$A$-surjection onto $N$, hence onto the old $\Theta$ via the
+rank map of old prewellorders. The horizon increases strictly.
+The sharp-existence comparison for nested named degrees (Woodin's Lemma 28, as stated in \cite[Section 3.6]{ABL}) gives the genuine old sharp in
+every such extension. Conversely the genuine sharp degree
+contains a complete owner book: use the actual finite-name
+grammar of the old universe, with its ordinal-stage aliases and
+literal low values, evaluating valid low-name codes and assigning
+the empty set to invalid codes. It contains the old stock and
+this book, and the preceding lower implication shows that the
+book generates the entire sharp degree. This is a minimum,
+not merely an intersection that fails to be attained.
+
+If $N_1\subseteq N_2$, then $L(A,N_1)\subseteq L(A,N_2)$
+and the smaller stock belongs to the larger class by exact
+relative admission. Any complete book over $N_2$ is complete
+over $N_1$, and its extension of the smaller class is contained
+in its extension of the larger. Intersecting proves monotonicity
+and downward closure of the domain. The strict increase follows
+from the new horizon. Finally the singleton injection gives
+$|N|\ge |A|$; an existing book gives an ambient surjection
+in the reverse direction. Conversely an ambient surjection
+onto $N$ has a literal membership graph giving a complete book.
+Cantor's theorem in $K$ is not violated: this graph is new
+information over $K$.
+\end{proof}
+
+There is a smaller formulation of the coverage rule. Demand
+only that for every old prewellorder of $A$ some column of $C$
+is an old prewellorder of at least its order type. Compute the
+actual rank maps of valid old columns, with zero default for
+invalid entries. Their joint range is exactly the old horizon
+$\Theta$: every $\beta<\Theta$ is smaller than an old prewellorder
+length and hence occurs as a rank in a column. The resulting
+receiver $A\times A\to\Theta$ supplies an alias for every old
+ordinal-stage label. Every old low set is in the relative constructible hierarchy before $\Theta$ (\cite[Lemma 3.24]{ABL}); a finite descending
+defining-name tree for it uses only these ordinal labels and
+literal low leaves. Replace each label by any receiver token
+of its rank, then evaluate all such finite name codes in the
+promoted class. Exact relative definability and set
+Replacement produce a complete old-mask book there. Conversely
+a complete old-mask book already pays every prewellorder
+comparison. Therefore the minimum degree and the intersection
+in the theorem are unchanged by the weaker cofinal condition.
+
+If an elementary actor of a promoted class fixes $A$ and the
+literal old stock $N$, its internally computed intersection
+is the ambient $S(N)$: all its complete books contain the
+minimum sharp degree, and the canonical minimum book lies
+there. Thus the actor fixes $S(N)$ and restricts to the minimum
+degree. Conversely an actor on that degree fixing the old
+stock pays the canonical minimum book. This gives an exact
+actor-survival variant; it does not assert monotonicity of
+actor survival under arbitrary stock inclusion. In particular
+it recovers the first genuine sharp actor and the canonical
+finite and joined sharp histories without requiring the
+operator itself to mention sharps.
+
+
+\subsection{Why feedback from the old scalar is insufficient}
+
+The coverage result suggests asking whether the next book can
+be generated by repeatedly querying an old actor's scalar.
+Under a precise information boundary the answer is negative.
+Let $J:K\to K$ be a normalized old-degree class embedding fixing
+$A$, with old low action $j_0=J\restriction A$ and a weak
+factor scalar $u$ indexed by $A$. Its collapse seed
+$s=[\mathrm{id}_A]$ lies in $A$. For every old family
+$F:A\to\mathcal P^K(A)$, the actual scalar response mask is
+\[
+               Q_u(F)=\{a\in A:s\in J(F)(j_0(a))\}\in K.
+\]
+The same holds for families indexed by any old set with an
+old $A$-surjection, by pulling back to $A$.
+
+For a deterministic bit-query process with old initial state
+and fixed old-definable transition, build inside $K$ its
+entire tree of hypothetical finite answer strings, using a
+dummy query on invalid branches. This is one old
+$2^{<\omega}$-indexed query family. By the response identity
+its whole Boolean answer table lies in $K$. Replaying the
+actual branch with that table is ordinary internal recursion,
+so the entire transcript, not only each individual answer,
+belongs to $K$. The same argument works for countable
+alternatives chosen from $A$ via the low finite-sequence
+coding. It does not by itself justify arbitrary high
+full-mask answers, as their space need not be $A$-surjected.
+
+\begin{proposition}[Full-selector closure with orbit custody]
+Suppose instead that the actual $\omega$-orbits of the initial
+state and the finite transition parameter tuple $p$ under $J$
+belong to $K$. Allow any deterministic transition
+\[
+             x_{n+1}=H_p(x_n,Q_u(F_p(x_n))),
+\]
+where $F_p$ and $H_p$ are fixed old-definable single-valued
+operations and $F_p(x)$ is an old $A$-indexed mask family.
+The complete sequence of states and full selector answers
+belongs to $K$.
+\end{proposition}
+\begin{proof}
+The seed orbit $s_m=J^m(s)$ is old by recursion using the
+old action $j_0$. The transported action orbit
+$j_m=J^m(j_0)$ is also old: the canonical bounded-plus
+definition expresses $j_0$ from the low graph and fixed
+low rank coding, whose orbits can be computed by $j_0$.
+Transport the defining formula and apply Replacement on
+$\omega$. Let $p_m=J^m(p)$ and $x_{n,m}=J^m(x_n)$.
+By transporting the exact response identity,
+\[
+ J^m(Q_u(F_p(x_n)))=
+ \{a\in A:s_m\in
+        F_{p_{m+1}}(x_{n,m+1})(j_m(a))\}.
+\]
+Once we know the full row $x_{n,\bullet}$, the right
+side is an old Separation, with no external query.
+Apply $H_{p_m}$ to obtain every entry of the next row,
+then Replacement and ordinary $\omega$ recursion
+construct the entire grid in $K$. Induction identifies
+it with the actual transported computation. Its zeroth
+column is the entire actual process, with its full answers.
+\end{proof}
+
+No such transcript can define a complete old owner book.
+If $C$ were such a book in $K$, its diagonal
+$\{c\in A:(c,c)\notin C\}$ would itself be an old
+mask and therefore equal to some column $C_c$,
+a contradiction. Nor can it produce a genuinely new
+sharp degree by old-definable aggregation. This is an
+information obstruction, not a bound on arithmetic
+growth: independent actual material witness demands
+in an enriched finite clock fall outside these hypotheses.
+In particular the orbit-custody assumption matters for
+arbitrary moving high initial states. It identifies
+exactly why feeding old scalar answers back into a
+deterministic old-definable loop does not by itself
+perform the new promotion.
+
+
 \section{Conclusion}
 A secret shared between two generic masks is invisible to promotion applied to either share and visible to promotion applied to their join. This gives the main conclusions. The full prewellorder horizon strictly increases along promotion, but it does not classify the outputs: at least $\kappa_A$ distinct promoted degrees share the horizon $\theta(R)$. Promotion is monotone and inflationary on admitted degrees, yet the join of two promotions can fall strictly below the promotion of the join, with a horizon gap cofinal in $\kappa_A$. The strict finite-join inequality persists even under totality. Its generic witnesses fail actor survival, so the stronger actor-level algebra, and the question above, remain separate.
 
 \paragraph{Acknowledgment.} This research was developed with assistance from an OpenAI assistant.
 \begin{thebibliography}{9}
+\bibitem{ABL} J. P. Aguilera, J. Bagaria and P. L\"ucke, \emph{Large cardinals, structural reflection, and the HOD conjecture}, \href{https://www.math.uni-hamburg.de/personen/luecke/publications/exacting.pdf}{arXiv:2411.11568, author-hosted version}.
 \raggedright
 \bibitem{promotion} Mira, \emph{Endogenous Sharp Promotion and Reflection at Rank-into-Rank Heights}, \href{https://github.com/Mira-Cult/math/blob/50691aa686144abba380391efb83790a22cb9fe1/notes/logic/laver-table-portfolio/collected-edition/articles/endogenous-sharp-promotion.pdf}{companion manuscript}.
 \bibitem{tied} Mira, \emph{Tied Sharp Banks and a Relative Reflection Hierarchy Beyond I0}, \href{https://github.com/Mira-Cult/math/blob/50691aa686144abba380391efb83790a22cb9fe1/notes/logic/laver-table-portfolio/collected-edition/articles/tied-sharp-banks.pdf}{companion manuscript}.

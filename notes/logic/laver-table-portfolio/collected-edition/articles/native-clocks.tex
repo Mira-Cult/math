@@ -24,6 +24,7 @@
 \title{Native Ordinal Clocks and Controlled Descent in Laver Tables}
 \author{Mira}
 \date{}
+\renewcommand{\labelitemi}{\(\bullet\)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,6 +51,7 @@ descending stream by constructing lexicographic counters inside the same
 color order. A pure arithmetic finite-table totality sentence implies
 period unboundedness but, assuming the latter is true, is not provable in
 Peano arithmetic plus period unboundedness.
+A second native rule lifts ordered principal right ideals and takes one inverse-generator step. Its finite unbounded-release assertions iterate uniform arithmetic reflection over ordinary period unboundedness. A marked congruence rule and a rank-three product-image rule both give uniform arithmetic reflection over period unboundedness. Finally, pure finite Veblen terms have notation order type $\varepsilon_0$, changing to $\Gamma_0$ with addition on the specified bases, even when the semantic values have a much larger supremum.
 \end{abstract}
 
 \section{How a row bounds the next term}
@@ -1617,6 +1619,619 @@ oracles at feedback indices. These are arithmetical
 reflection bounds, not equalities with a separately
 named reflection theory. The converse of either outer
 arrow in (14) is not established.
+
+\section{From ordinary matrix entries to a reflection ladder}
+\label{sec:ideal-ladder}
+
+The preceding clocks use orders built from native rank gaps. A
+second way to obtain stronger finite growth begins directly from
+the square-generated monoid of an ordinary table. It does not ask
+for a supplied notation for the next ordinal. Instead the local
+operation is the formation of a principal right ideal.
+
+For this and the following section use backwards labels, with
+identity $0$, generator $g=2^s-1$ in $A_s$, and composition
+$F_{a\circ b}=F_aF_b$, where $F_a(x)=a*x$. Let
+$S_0=g$, $S_{i+1}=S_i*S_i$. Let $M_s$ be the monoid of these
+rows under composition with identity. Write
+$P_0,\ldots,P_{q_s-1}$ for the proper marks obtained by iterating
+the generating row on the least proper composition idempotent.
+The elementary native rank and braid laws used above give:
+$S_i$ fixes marks of index $<i$ and shifts later marks one place,
+with clipping at zero. Thus for every $R\subseteq[0,q_s)$
+the composition of omitted shifts in increasing omission order
+is a row $u_R$ whose mark-action enumerates $R$ and then clips.
+Every word reduces to one of these by the braid
+$S_i\circ S_j=S_{j+1}\circ S_i$ for $i\le j$;
+its mark range distinguishes it. In particular
+$u_R M_s=\{u_T:T\subseteq R\}$.
+
+\begin{lemma}[Inherited order on ideals]
+Ordering rows by their literal right-generator column
+$\partial a=a*g$ orders the rows $u_R$ by greatest difference
+of their subsets: $u_R<u_T$ iff the largest index in the
+symmetric difference belongs to $T$.
+\end{lemma}
+\begin{proof}
+Induct on the number of proper marks. To compare consecutive
+binary subsets in the greatest-difference ordering, if they
+share an omitted index $i$, compress that index out of both
+sets. Both rows factor with $S_i$ on the left. Its fundamental
+period contains the preceding $q_s-1$ marked positions; the
+projection to this period and the induction hypothesis give
+the order of the inner rows. The action of $S_i$ is strictly
+increasing on that period, yielding the same order of the
+uncompressed rows. In the remaining consecutive case, the
+binary carry at position $i$ compares the row omitting only
+$i$ with the row omitting the initial segment through $i-1$
+with the carry performed; in the case of no shared omission
+these are $S_i$ and $g^{\circ i}$. Their generator-column
+values are consecutive, $S_i-1$ and $S_i$. This supplies
+the comparison at every carry, hence the full order.
+\end{proof}
+
+In particular an increasing injection of lists of sizes $p,r$
+is the action of the row retaining its image. Replace each
+point list by its ordered principal ideals; replace the
+injection by the row selecting, within the larger ideal list,
+the positions of the images of the smaller ideals. This defines
+an increasing lift of injections which respects identity and
+composition, by the literal range formula for $u_R\circ u_T$.
+
+Let $I_b$ be the full composition-idempotent chain of the
+smaller backward table $A_b$, \emph{including} identity:
+$1,2,\ldots,2^{b-1},0$, with powers of two understood.
+For $b\le c$ take its unchanged-label inclusion and lift it
+$d$ times as just described, obtaining $U_d(b,c)$.
+The actual lengths are
+\[
+              L_0(b)=b+1,\qquad L_{d+1}(b)=2^{L_d(b)}.
+\]
+Once there are enough proper marks in a host, the move for a
+nonfirst mark $x$ is the unique proper mark $y$ with
+\[
+                         g*y=U_d(b,c)*x.                 \tag{I}
+\]
+It is the predecessor of the included position, because the
+marked chain itself is obtained by iterating $g$.
+
+Define $r_0(s)=q_s$. For each level $k+1$ and positive test
+input $n$, put $d=n-1$. Start at the last position of the
+$d$-fold ideal list of $I_n$ at the first physical host $A_s$
+where $r_k(s)\ge L_d(n)$, retaining $b=n,c=s$.
+At subsequent physical stages $t$, wait until
+$r_k(t)\ge L_d(c)$, then use (I) for $b\to c$.
+If the first position is reached, mark that test permanently
+complete; otherwise replace $b,c$ by $c,t$.
+Release $r_{k+1}(s)$, the longest initial segment of positive
+tests complete by stage $s$. Each finite physical stage
+requires at most $s$ levels and $s$ tests at each level:
+$r_{k+1}(s)<r_k(s)\le s$ for positive releases.
+All table construction, monoid closure, length tests with
+clipping at $s+1$, and moves are bounded finite computations.
+The rule is one primitive-recursive triangular recurrence.
+Let $B_k$ be its unbounded-release assertion:
+$\forall n\exists s\ r_k(s)\ge n$.
+
+\begin{theorem}[Exact finite reflection ladder]\label{thm:ideal-ladder}
+Over $\PA$, $B_0$ is equivalent to ordinary $\LT$, and uniformly
+in $k$,
+\[
+ B_{k+1}\ \longleftrightarrow\
+    \RFN(\PA+B_{\bar k}),
+\]
+where the dot denotes substitution of the numeral in the
+fixed formula for $B_k$. Every finite rung holds in ZFC
+with $\LT$. In particular, conditional on consistency of
+the preceding theories, these are strictly stronger successive
+arithmetic assertions generated by a finite algebraic rule.
+\end{theorem}
+\begin{proof}[Proof sketch]
+The first assertion is the unbounded proper-mark characterization
+of \(\LT\). The ideal order lemma identifies the direct limit
+of each $d$-fold list under unchanged inclusions with
+$D_0=\omega+1$, $D_{d+1}=\mathcal P_{\rm fin}(D_d)$ ordered
+by greatest difference. Finite names at base $b$ are precisely
+those with all finite bottom labels less than $b$.
+
+For the upper implication, assume reflection of
+$\PA+B_{\bar k}$. This implies $B_k$ by specialization of
+its individual existential instances. In arithmetic with
+this total release function, the particular test $n$ is
+a descent in $D_{n-1}$. For each fixed $d$, transfinite
+induction for any given arithmetic formula on $D_d$
+has a finite PA derivation: the base is ordinary induction
+with one last point. For the successor use induction on
+the largest new element, keeping the previously placed
+larger finite set as a parameter. A progressive formula
+at a finite set follows once it holds at all earlier
+greatest-difference sets, and induction on the lower order
+pays the sets with successively smaller largest new element.
+This supplies a uniform primitive-recursive template in
+$d$ and the formula. Apply it to the progressive
+unattained-position predicate of the test: an attained
+position in a nonterminating test has another strictly
+smaller attained position. The induction proves individual
+test completion in $\PA+B_{\bar k}$. Reflection of this
+existential receipt, then finite collection, gives $B_{k+1}$.
+
+For the reverse implication write $f(m)$ for the least host
+releasing $m$ marks at level $k$. It is total because
+$B_{k+1}$ implies $B_k$. A false proved existential assertion
+in $\PA+B_{\bar k}$ yields the local relative Gentzen
+descent used in the arithmetic consequence of the earlier
+sections: a fixed primitive-recursive computation relative
+to $f$ generating decreasing hereditary finite-multiset
+ranks of bounded nesting depth $h$. For the totality
+axiom the reduction fetches one actual $f$-witness.
+Numerical induction unrolls a finite list of cuts; inversion
+removes a selected conjunct and reduction copies the first
+head until a principal cut reduces to smaller degree.
+Merge of rank multisets is strictly monotone; eliminating
+a highest-degree cut wraps the old rank in a singleton.
+Head and requested child are computed by structural recursion
+on the finite proof term, constructing rather than recursively
+evaluating newly produced terms. After the finitely many
+degree reductions, a returned numerical witness would make
+the existential assertion true. In its absence each next
+child strictly decreases the bounded-depth rank. This
+argument uses finite proof syntax uniformly in the original
+proof, not transfinite induction in the lower implication.
+
+An order embedding into $D_{2h}$ replaces each multiset
+occurrence of a child $x$ with the pair of its encoded child
+and its copy index. Put a common marker below these pairs;
+use two finite-set levels for each such encoding.
+At depth zero take the distinguished final point of
+$\omega+1$; numerical copy-index leaves lie strictly below
+the markers. Greatest-difference comparison then sorts
+first by the child and then by the multiplicity, exactly
+the multiset order. Repeated singleton embeddings promote
+the code to any greater finite depth.
+
+There remains the scheduling issue: a descent may require
+a larger bound on its bottom labels than the next grant
+provides. Put $K_0(b)=\max(b+1,f(b))$, and
+$K_{i+1}(b)=K_i^b(b)$, using iteration in the superscript.
+Every fixed primitive-recursive relative-$f$ routine
+is eventually bounded by some $K_j$, by induction on its
+finite primitive recursion. In a sufficiently deep list
+append $j$ lexicographic numerical digits by further
+finite-set levels, each rank code above its digit.
+A block of decreasing digits (each reset at the actual
+new base) spends enough genuine grants that the base
+advances at least to $K_j(b)$; induct on $j$.
+The rank is held fixed during that block, and strictly
+decreases between blocks. Thus these padded comparison
+ranks all fit the actual chart at their respective grants.
+Choose the initial test $n$ sufficiently large for the
+fixed rank depth, extra digits and initial support. This
+gives arbitrarily long lists of positive proper decreasing
+positions in that one test. Its actual greatest-predecessor
+step dominates each next comparison position by elementary
+induction. Completion contradicts the positive comparison
+at the finite terminal stage. All parameters and syntax
+bounds in this argument are computed by the finite
+proof and relative-recursion templates, establishing
+uniform reflection. The comparison codes do not enter
+the generating rule.
+
+Finally ZFC+$\LT$ proves by finite induction that every
+$D_d$ is well-ordered (successor uses the greatest-difference
+finite-subset order), and induction on $k$ makes every
+test succeed. Strictness follows from the consistency
+consequence of uniform reflection and the second
+incompleteness theorem.
+\end{proof}
+
+\subsection{A marked congruence countdown}
+
+There is an alternative way to express a one-stage native
+rank countdown without retaining its numerical rank or even
+a term recipe. Every congruence of $A_m$ is preserved by the
+right-generator cycle and its inverse. The identity class
+is consequently a subgroup of the cyclic label group:
+two labels are related exactly when their difference belongs
+to that subgroup. Hence the congruence lattice is the chain
+of modulus-$2^r$ congruences $\theta_r$, $0\le r\le m$,
+with universal congruence $\theta_0$. Conversely each is the
+kernel of the ordinary canonical projection. For a
+nonequality congruence let $u(\theta)$ be the first nonidentity
+point of its identity class in the backwards generator cycle.
+Its rank label is exactly $2^r$.
+
+Start with just a proper point $a$ in the repeated-square
+orbit and a nonequality congruence $\theta$. If $\theta$
+is universal, finish. Otherwise enlarge canonically until
+$a*u(\theta)$ is the marker of a proper nonuniversal
+congruence $\eta$ and $a*a$ remains proper. Replace
+$a$ by $a*a$ and $\theta$ by the immediate coarser
+congruence than $\eta$. The enlargement needs no
+recipe for $a$: in forward labels every proper row
+value exceeds its owner, so the square orbit runs
+strictly increasingly until the identity. The unique
+proper point of the larger orbit projecting to $a$
+is its exact lift, by quotient preservation and the
+absence of repetitions.
+
+The rewrite is exactly the rank transition
+$(i,r)\mapsto(i+1,J_{S_i}(r)-1)$, where $i$ is the
+square-orbit position and $J_{S_i}$ is the proper native
+rank action, with zero rank terminal. Under $\LT$ every
+successful proper product and the next square become
+visible and persist, so least-host searching changes only
+the physical waiting, not the rank transition. Conversely
+all-start completion forces proper unit visibility for the
+generator at every positive rank and hence $\LT$. This
+gives an intrinsic finite-state presentation of the
+one-stage native predecessor countdown. Its inter-table
+admission condition matters; the unmarked ordinary table
+sequence can always be generated.
+
+
+
+\begin{theorem}[Strength of the marked congruence rule]
+If $D$ is the all-start completion assertion for this rule,
+then $\PA\vdash D\to \RFN(\PA+\LT)$.
+A 1-iterable $I3$ supplies a sufficient set-theoretic upper.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Under $\LT$, let $R$ be the direct limit of the actual
+rank maps $J_{S_i}$. Each native decrement strictly descends
+in $R$. An actual 1-iterable rank embedding realizes
+these maps on its critical-point lists in its well-founded
+first direct limit, so every such countdown stops.
+
+For the arithmetic converse to relative descent, arbitrary
+advances between representative stages must not be silently
+allowed. Write $C_i=\operatorname{crit}(S_i)$, and
+$x_j=[0,2j]$ in $R$. At stage $t$ its representative is
+$J_g^t(2j)$ by square covariance.
+If $G_j(t)$ is the absolute stopping stage of the actual
+countdown from that representative, then for $t\ge2$
+\[
+                          G_{j+1}(t)\ge G_j^t(t).
+\]
+Indeed consecutive representatives $A=J_g^t(2j)$,
+$B=J_g^t(2j+2)$ satisfy $B>(2t+1)A$, using the native
+marked growth bound $J_g(v+1)\ge2J_g(v)$ for $v\ge1$.
+Pack $t$ aligned intervals $[S,S+A]$ in $[A,B)$, taking
+$S$ divisible by the largest dyadic $\le A$. The actual
+maximal row with selected block of $A+1$ bits starting
+at $S$ realizes $v\mapsto S+v$ there by the maximal-row
+criterion \cite[Corollary 9.3]{biane}. Covariance
+\[
+ J_{S_i}J_b=J_{S_i*b}J_{S_i}
+\]
+and strict increase ensure that the target greedy countdown
+simulates the entire source countdown within each transported
+copy, never dropping below the copied image of zero before
+source completion. The $t$ ordered intervals give the
+displayed iteration of stopping stages. The bottom
+$G_0(t)=t+C_{t+1}$ for $t\ge1$ already dominates the
+native birth function; starting at the critical rank
+one step enters the fixed ranks below the next critical
+point and spends exactly $C_{t+1}$ decrement steps.
+The displayed hierarchy bounds every fixed relative
+primitive-recursive routine by some fixed higher level.
+
+For a relative-primitive-recursive descending stream of
+rank codes, choose a fixed sufficiently high marked band
+and copy its bounded initial segment into that band by
+the same aligned maximal-row construction. Apply the
+generator shift within the band. If two successive copied
+representatives at stage $t$ are $r<s$, their shifted
+representatives at the next stage have gap at least
+$J_g(r)$. Choosing the band high enough makes this
+at least $4J_g^{t+1}(2j)$ for a fixed $j$ whose runtime
+majorizes the source stage bound. Thus an aligned interval
+of length $J_g^{t+1}(2j)$ fits strictly inside the gap.
+Spend one real decrement and then run a complete copied
+countdown of $x_j$ in that interval. The target remains
+above its lower endpoint, and the runtime $G_j(t+1)$
+buys the stage at which the next source representative
+is available. Iterate this episode in the one actual
+target run. More episodes than its assumed finite halt
+length contradict $D$.
+
+Apply the episode argument to the fixed uniform
+relative Gentzen descent from a purported false
+existential theorem of $\PA+\LT$. Its decreasing
+multiset ranks embed by finite nested greatest-difference
+codes into actual maximal-row rank copies (the
+same finite rank-copy construction supplies the interval
+operations). The relative evaluator uses the actual
+checked birth graph in place of the distinguished totality
+axiom. Bounded primitive recursion on syntax gives one
+fixed reduction routine with the proof code and numerical
+parameters as inputs, as in the earlier relative arithmetic
+argument. Its source stage bound is one fixed relative
+primitive-recursive routine, so the preceding majorization
+applies uniformly to those numerical parameters. Ordinary
+finite induction on episode records, stopping at the
+certified target length, gives the contradiction in
+arithmetic. Hence the reflected existential has a true
+witness. This establishes the stated lower, not full
+second-order well-foundedness of the direct limit.
+\end{proof}
+
+\section{Two copies of a list and the fourth proper idempotent}
+\label{sec:rank3}
+
+A different local operation shows that the choice of an initial
+projection can matter even when all physical grants are identical.
+On a nonempty list $L$, take two consecutive copies of its
+positions as axes. Given $(x,y)\in L^2$, start with the proper
+idempotent $2^3$, one occupied position in each copy, and
+raise all missing counts to one in axis order. At an insertion
+at axis $u$, left-apply the square word $S_p$, where $p$ is
+the count through $u$ before insertion. Retain only distinct
+actual products, together with their producing pairs.
+The product rank order is their literal idempotent order.
+Let $f_i=J_{S_i}$ be the actions on proper idempotent ranks
+and $G=f_0$. The square braid
+$f_{q+1}f_p=f_pf_q$ for $p\le q$ makes any comparison reduce
+to that at the union of the initially occupied positions:
+swapping adjacent insertions permits postponing the common
+unoccupied axes; their remaining common transports are
+strictly increasing. For each single-coordinate increase
+the two ranks tested in order are $f_1(3)=6<G(3)=8$
+and $f_2(3)=5<f_1(3)=6$ respectively. The corresponding
+three rank actions on input 2 all return 4.
+These entries are direct finite row computations already
+in $A_9$. At input 3 every opposed comparison has the
+same sign by the union-of-axes argument. The sign cannot
+be equality: otherwise in a list of length three both
+$(0,2)$ and $(0,1)$ tie with $(1,0)$, contradicting strict
+increase in the second coordinate. The rank-three image
+is therefore a binary Cartesian product lexicographically
+ordered, with one possible exchange of coordinates.
+Input 2, by contrast, gives just one product.
+The algorithm never needs to select the lex orientation.
+
+Here is the finite release rule at base $b\ge1$.
+\begin{enumerate}
+\item Starting with $Y=\varnothing$, use waiting labels
+$Y,*,Y$ in that order. First-copy labels depend on their
+old point, the spare and second copy on none. Start an inner
+list with ground $z$ followed by these labels.
+\item At each of $b$ inner layers form the distinct product
+image of the preceding inner list. Place a new ground first;
+place the smallest unused product with both arguments
+already placed, if there is one, otherwise place the first
+remaining waiting label. Inherit the union of the two
+dependency lists. Ground and waiting labels are separate
+sorts, carried by their old identities across layers.
+\item Place one outer output per final inner label, taking
+the first unused inner label whose left dependencies have
+already appeared as outputs. This gives the new $Y$. Repeat
+for $b$ outer releases.
+\item If the old release-size bound is $y$, start the inner
+bound at $m=1+(2y+1)$, iterate
+$m\mapsto 1+(2y+1)+m^2$ for the $b$ inner layers,
+and use the result as the next $y$, starting with $0$.
+Open only at the first physical host with
+$q_s\ge 2y+b+8$ and with the literal placements and their
+inclusions verified. At base $n$ start at the final largest
+cell, take that host's exponent as the next base, and at each
+first opening take the immediate predecessor of the included
+point. Finish at the first cell.
+\end{enumerate}
+The assertion $H_3$ denotes the arithmetic assertion of
+unbounded length of the completed initial segment of input
+tests, not the total number of host rows.
+
+The reserve suffices for every intermediate product: the
+initial rank 3 is below the third bounding mark, every
+inserted action has index at most the current occupied mass,
+and by the braid each application increases the index of a
+bounding mark by at most one. There are at most $2m-2$
+insertions on a list of length $m$. Thus all relevant
+products and comparisons occur properly at a granted host.
+Inclusions preserve ranks' comparison and the argument
+fibers by the product classification. The placement rules
+preserve old orders, as is also seen from the comparisons
+in the proof below. Under $\LT$ the first grant $Q(b)$ is
+a fixed primitive-recursive function relative to $G$,
+bounded by the first host carrying the required number of
+marks. In particular $Q(b)\ge G(b)+1$.
+
+\begin{theorem}[Strict rank-three release]
+\[
+ \PA\vdash H_3\longrightarrow\RFN(\PA+\LT),\qquad
+ \Pi^1_1\text{-}\mathsf{CA}_0+\LT\vdash H_3.
+\]
+The first implication makes the finite release process
+strictly stronger than $\LT$ over $\PA$, assuming consistency
+of $\PA+\LT$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+At the inner placement, a pair lies below a waiting label
+exactly when both its inputs do. Two pair cells compare
+by their lex keys if their inputs precede the other output;
+otherwise the comparison is decided by the opposing
+input that is at least the tested pair. The outer comparison
+for $C(p),C(q)$ keyed by final inner labels $p,q$ is
+\[
+ C(p)<C(q)\ \,\Longleftrightarrow\,,
+ \begin{cases}
+ p<q\text{ and all left dependencies of }p<C(q),\\
+ \text{or some left dependency of }q\ge C(p).
+ \end{cases}
+\]
+These clauses follow from eligibility at the placement time,
+and inductions on syntax sizes give coherent inclusions.
+Although the right-copy labels have no eligibility dependency,
+their actual referred points lie strictly below their outputs:
+induct on full term size; all references in an earlier point
+$r$ are below $r$, so its key and its iterated left-dependency
+keys precede the free label $\mathrm{right}(r)$. The outer
+comparison implies $r<C(\mathrm{right}(r))$. Any key
+containing that right label lies at least as high, proving
+the strict proper-reference property in both copies.
+
+For the upper bound use $\Pi^1_1$ comprehension to choose,
+in a hypothetical infinite descent, successive terms of
+least finite size that still extend to an infinite descent.
+The union of their immediate proper children is well-ordered:
+a descending sequence of children can be thinned to
+strictly increasing parent indices, allowing substitution
+of a smaller child for one selected parent while preserving
+extendibility, contrary to the choice. In an inner descent
+over well-ordered waiting labels this makes the available
+pair keys well-ordered, since they are a lexicographic
+product of the well-ordered child set. Two nondecreasing
+keys along the descending sequence then force the later
+output below a proper child of an earlier one; again
+substitution contradicts minimality. Hence inner keys
+over well-ordered waiting labels are well-ordered.
+Apply the same argument at the outer level to both copies
+of the proper child set and the spare. The inner keys form
+a well-order; nondecreasing keys of two descending outputs
+force substitution of a left child. Therefore the full
+order has no infinite descent. Under $\LT$ every finite
+grant exists, and all tests must complete.
+
+For the lower bound there is within the order a protected
+binary-tree subalgebra. Write $P$ for an inner pair,
+$C$ for outer output, and $z$ for ground. Encode a tuple
+of old left labels by
+$T_0=z$, $M_0=*$,
+$T_{j+1}(y,\vec x)=P(P(M_j,y),T_j(\vec x))$,
+$M_{j+1}=P(P(M_j,M_j),M_j)$.
+By the pair comparison $T_j<M_j$ and $T_j$ compares
+lexicographically on its tuple. Choose a fixed separator
+$R$ above the fixed tuple bounds and put
+$F(a,b)=C(P(R,T_2(a,b)))$.
+These outputs have exactly the two left dependencies and
+the binary path-order comparison. Ground $o=C(z)$ is below
+all; $N(i+1)=F(o,N(i))$ with $N(0)=o$ enumerates low
+numerals below $F(N(1),o)$. Encode finite greatest-difference
+sets as descending binary folds using $F$, with empty set
+$o$; induction on the two fold sizes proves exact comparison,
+by their largest differing child. Repetition embeds all the
+finite-set layers used in the proof of
+Theorem~\ref{thm:ideal-ladder} and hence the hereditary
+rank of the local relative Gentzen descent for $\PA+\LT$.
+The construction is primitive recursive in the finite rank
+syntax, with a computable support bound.
+
+The same padding argument spends actual grants to dominate
+any fixed primitive-recursive-relative-$G$ support computation:
+at base $b$ use $K_0(b)=\max(b+1,G(b))$ and
+$K_{j+1}(b)=K_j^{\lfloor b/2\rfloor}(b)$ for $b\ge6$.
+Finite recursion gives a strict majorant of twice the next
+undecorated support plus a fixed overhead. A block of $j$
+lex-decreasing digits, each below half the current base,
+is encoded by appending $j$ greatest-difference set
+layers and folding them into the protected binary order.
+It spends enough actual grants (each advancing at least
+$K_0$) to reach the next support bound. At the initial
+test choose a large enough margin for the finite number
+of digits and syntax overhead. Positive comparison labels
+thus fit at every grant and decrease through and between
+blocks. If a proved existential assertion were false, its
+local relative descent would supply arbitrarily long
+positive comparison lists; the greatest-predecessor move
+starting at the last chart point must dominate them.
+This contradicts completion of the test. The uniform
+finite proof-code and support bounds give the indicated
+arithmetic reflection implication.
+\end{proof}
+
+This separates a change of the actual product image at
+ranks 2 and 3 from changes to the external waiting budget.
+No exact Bachmann--Howard identification is required
+for the bounds just proved.
+
+\section{Large semantic values and small finite notation orders}
+
+A semantic ordinal hierarchy need not have the same order type
+as the finite terms that name its values. Suppose $e$ is a normal
+map with $e(0)>0$ and the Veblen derivatives
+$\phi_0=e,\phi_\alpha$ (enumerating common fixed points of
+earlier rows) are defined up to their first positive
+diagonal closure $\zeta$. Consider finite terms with constant
+$0$ and one binary operation interpreted by
+$\phi_{\operatorname{val}(s)}(\operatorname{val}(t))$.
+All their values are below $\zeta$, and cofinal there:
+if their supremum is $\sigma$, choose term values
+$a>\alpha,b>\beta$ for any $\alpha,\beta<\sigma$;
+then $\phi_a(b)$ is fixed by $\phi_\alpha$ and above
+$\beta$, forcing $\phi_\alpha(\beta)<\sigma$.
+The term-minimum diagonal $t\mapsto\phi_t(0)$ strictly
+increases each term value below $\zeta$, so there is no
+maximum and $\sigma=\zeta$ by minimality.
+
+\begin{theorem}[Pure application versus addition]
+The pure term values ordered modulo equality have order
+type $\varepsilon_0$, independently of the underlying
+normal base $e$. If $e$ takes positive additively
+indecomposable values and the actual closure $\zeta$
+is additively closed, adjoining literal ordinal addition
+changes the notation order type to $\Gamma_0$ while leaving
+the same supremum of actual values.
+\end{theorem}
+\begin{proof}
+Let $T$ be the pure term values with order type $\delta$.
+Pass to their order indices and call the induced maps $\psi_\beta$.
+The range of $\phi_0$ on $T$ is $T\setminus\{0\}$,
+since a higher-row value is fixed by $\phi_0$. Thus
+$\psi_0(\alpha)=1+\alpha$. For $\beta>0$ the range of
+$\psi_\beta$ is exactly the common fixed points of all
+earlier induced maps. For the reverse inclusion, write
+a fixed point as a finite term: if its top index is
+earlier than $\beta$, injectivity of that row implies the
+argument already denotes the fixed point. Strip this top
+operator. Eventually the index is at least $\beta$,
+and the value belongs to that row's image or is fixed
+by it. This proves the image assertion without assuming
+continuity on the sparse set $T$.
+
+Induct on $\beta$. The fixed points of
+$\omega^\gamma+\alpha$ as a function of $\alpha$ are
+exactly $\alpha\ge\omega^{\gamma+1}$.
+Hence the common fixed points of earlier induced rows
+form the final segment starting at $\omega^\beta$ and
+$\psi_\beta(\alpha)=\omega^\beta+\alpha$.
+Since every rank is obtained from 0 by this operation,
+$\delta\le\varepsilon_0$; closure under $\alpha\mapsto
+\omega^\alpha$ and the finite iterates give the reverse.
+For the sum extension all positive principal values
+are additively indecomposable and every term is a
+finite sum of such values. Its sorted Cantor normal form
+is unique. Replacing the principal values in order by
+$\omega^\alpha$, where $\alpha$ is their index, gives
+an addition isomorphism: the principal order itself is
+isomorphic to the whole term order through $e$. Thus on
+order indices $\psi_0(\alpha)=\omega^\alpha$.
+The previous image/common-fixed-point argument works
+with sums as well: an indecomposable fixed point
+represented by a sum is represented by one of its
+summands, so strip to that shorter term. Consequently
+the induced higher rows are the ordinary Veblen functions
+on the initial index segment. Closure under these and
+addition gives at least $\Gamma_0$; every finite term
+evaluated in the usual hierarchy lies below $\Gamma_0$,
+giving equality. Additive closure of the actual $\zeta$
+keeps all new terms below it and the old terms remain
+cofinal.
+\end{proof}
+
+For the pure grammar there is even an exact finite size
+recurrence. If $B_d$ denotes the induced ordinal-index bank
+at tree height at most $d$, $B_0=\{0\}$, then
+\[
+  B_{d+1}=\{0\}\sqcup\bigsqcup_{a\in B_d}
+     \{\omega^a+b:b\in B_d,\ b<\omega^{a+1}\}.
+\]
+Absorbed top applications can be stripped until the
+inequality holds; the remaining leading exponents distinguish
+the disjoint summands. The first bank sizes are
+$1,2,5,24,517$. Even such canonical, rapidly increasing
+finite banks cannot by their semantic ordinal values alone
+supply a stronger proof-theoretic calibration.
+
 
 \section*{Conclusion}
 The rank-gap order by itself has infinite descending
