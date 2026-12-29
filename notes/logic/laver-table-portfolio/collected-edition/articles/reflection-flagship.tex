@@ -28,7 +28,7 @@ the embedding must preserve a longer history of relative sharps?
 At an ultraexacting cardinal, each canonical successor proves uniform
 $\Sigma_1$ arithmetic reflection for its predecessor. Fix the input and its required witnesses. Retaining the final sharp
 then gives reflection for the theory that keeps the preceding
-history and a finite truth reserve. Our construction uses a relative sharp of a named predicate to read the ordinal horizon of its constructible universe, then takes new sharps along the resulting order of earlier names, retaining the complete history. Requiring admission for all predicates, taking the sharp of the entire next rank carrier, and iterating larger rank reservoirs give further reflection comparisons. We locate these among theories involving ultraexacting, measurable, supercompact and extendible cardinals. We obtain the comparisons by constructing transitive set
+history and a finite truth reserve. Our construction uses a relative sharp of a named predicate to read the ordinal horizon of its constructible universe, then takes new sharps along the resulting order of earlier names, retaining the complete history. Requiring admission for all predicates, taking the sharp of the entire next rank carrier, and iterating larger rank reservoirs give further reflection comparisons. We locate these among theories involving ultraexacting, measurable, supercompact and extendible cardinals. A fixed-seed ultraexact embedding also gives HOD-Berkeley and $\omega$-strong measurability bounds throughout the ordinal horizon of the low definable subsets of the rank. A higher measurable supplies a cofinal family of strong Icarus named degrees, with finite compatibility but a countable obstruction. We obtain the comparisons by constructing transitive set
 models, in some cases by set forcing. The resulting diagram
 leaves open the comparison of some pairs of theories. Genuine sharps are semantic inputs to the construction. The result gives a target for extensions of Laver's algebra, rather than a finite-table growth characterization of these axioms.
 \end{abstract}
@@ -92,6 +92,7 @@ The proofs are relative set-theoretic arguments. The accompanying collected edit
 The reflection arguments use transitive set models. We sketch
 the saturation and genuine-sharp transport arguments. The comparisons
 leave open how a finite numerical procedure could realize the hierarchy.
+Section~\ref{sec:ODhorizon} compares the horizon of a larger canonical collection of definable masks with the named-universe theorems in HOD.
 
 Two comparisons will use the same history. First keep its input
 fixed and compare the demands at the last stage. Then vary which
@@ -709,6 +710,296 @@ This is a consequence of the known inverse-limit theorem, not
 an identification with \(I0^\infty\) or an ambient implication at
 the original marked height.
 
+\section{The ordinal-definable horizon and consequences in HOD}
+\label{sec:ODhorizon}
+
+The preceding comparisons start with a single named universe $M_P$.
+A different construction uses the masks definable from the seed
+and from arbitrary points of the entire low domain. The question
+is whether the HOD consequences of ultraexactness, previously
+known for an individual named universe, hold up to the horizon
+of this larger collection of masks.
+
+Fix $P\subseteq A=V_{\lambda+1}$, and assume a $1$-ultraexact
+embedding at $\lambda$ that fixes $P$ and has $P$ in its domain,
+in the sense of \cite[Definition~3.1]{ABL}. Write
+$\operatorname{OD}_{A\cup\{P\}}$ for the sets definable in the
+ambient universe from ordinal parameters together with finitely
+many parameters drawn from $A\cup\{P\}$. Crucially, the parameters
+in $A$ may be arbitrary individual points of $V_{\lambda+1}$,
+not just points of $V_\lambda$. Put
+\[
+ N=\{X\subseteq A:X\in\operatorname{OD}_{A\cup\{P\}}\},
+ \qquad M=L(N),\qquad
+ \Theta_M=\sup\{\alpha+1:\exists f\in M\ (f:A\twoheadrightarrow\alpha)\}.
+\]
+Use the analogous notation $\Theta_X$ for $L(A,X)$, as above.
+
+\begin{lemma}[Cofinal named envelopes]\label{lem:ODenvelope}
+The set $N$ is transitive, and $\Pow^M(A)=N$.
+Every $X\in N$ belongs to $L(A,F)$ for a mask
+$F\subseteq A$ ordinal definable from $P$ alone (allowing
+ordinal parameters). These named universes have low power sets
+contained in $N$, and their horizons $\Theta_F$ are cofinal in
+$\Theta_M$.
+\end{lemma}
+\begin{proof}
+Every $a\in A$ is a subset of $A$ and is definable using
+itself as a parameter; hence $A\subseteq N$ and $N$ is transitive.
+The set $N$ is definable from $\lambda,P$: use the standard
+rank-stage satisfaction definition of ordinal definability with
+the indicated allowed parameters. It contains $A$ and $P$ as
+elements. The construction $L(N)$ contains $N$ and its points.
+Conversely any element of $L(N)$ has a relative constructible
+name, with ordinal coordinates and finitely many parameters from
+$N$. Substituting the ambient definitions of those parameters
+and of $N$ into that name shows that each low subset of $A$ in
+$L(N)$ belongs to $\operatorname{OD}_{A\cup\{P\}}$.
+This proves the power-set identity.
+
+To capture $X$, choose one actual formula
+$\varphi(z;\vec a,P,\vec\gamma)$ uniquely defining $X\subseteq A$;
+the tuple $\vec a$ consists of points of $A$ and $\vec\gamma$
+of ordinals. Define a mask $F\subseteq A$ whose bit at a code
+$\langle\vec b,y\rangle$, with $\vec b\in A^{|\vec a|}$ and $y\in A$,
+is one exactly when $\varphi(z;\vec b,P,\vec\gamma)$ uniquely
+defines a subset $z$ of $A$ and $y\in z$. Other bits are zero.
+This uses just one fixed formula and ambient Separation, not a
+truth predicate for varying formulas in the universe.
+Then $F$ is ordinal definable from $P$ and
+\[
+ X=\{y\in A:\langle\vec a,y\rangle\in F\}
+ \ \in L(A,F).
+\]
+Every low mask in $L(A,F)$ is in $N$, by the same substitution
+of relative definitions. In fact $L(A,F)\subseteq M$ since
+$A,F\in M$.
+
+For cofinality, take any nonzero $\beta<\Theta_M$. A map
+$A\twoheadrightarrow\beta$ in $M$ gives its comparison
+preorder on $A$ as a low mask. The preorder belongs to $N$,
+so it has a named envelope $F$ as just constructed.
+The actual rank quotient in $L(A,F)$ recovers $\beta$
+and a map from $A$ onto it; its ranks are absolute for
+the transitive named class. Thus $\Theta_F>\beta$.
+The empty ordinal needs no preorder, and all the horizons
+are nonzero. This proves cofinality, with each $\Theta_F\leq
+\Theta_M$.
+\end{proof}
+
+Equivalently the horizon $\Theta_M$ is that of
+$\operatorname{HOD}_{A\cup\{P\}}$, the inner class of sets
+hereditarily ordinal definable with these allowed parameters.
+Its low power set is $N$: every member of the transitive
+closure of a low mask is already an allowed point, and the
+mask itself has a definition. Equality of the horizons
+then follows because ranks and surjections onto ordinals
+can be read from the same prewellorder comparison masks.
+This does not identify the two inner classes.
+
+Recall the two notions of \cite[Definitions~3.13 and~3.16]{ABL}.
+An ambient uncountable regular cardinal $\mu$ is
+$\omega$-strongly measurable in $\operatorname{HOD}$ if some
+cardinal $\delta<\mu$ has $(2^\delta)^{\operatorname{HOD}}<\mu$
+and there is no partition in $\operatorname{HOD}$ of the
+ambient set $\{\xi<\mu:\operatorname{cf}(\xi)=\omega\}$ into
+$\delta$ stationary sets. The assertion that $\lambda$ is
+$\operatorname{HOD}$-$\vartheta$-Berkeley means that every
+transitive $D\in\operatorname{HOD}$ with $\lambda\in D$ and
+$\card D^{\operatorname{HOD}}<\vartheta$ has, for every
+$\alpha<\lambda$, a nontrivial elementary self-embedding
+whose critical point lies strictly between $\alpha$ and
+$\lambda$. The embeddings are actual ambient maps.
+
+\begin{theorem}[HOD comparisons at the canonical horizon]\label{thm:ODhod}
+Under the fixed-seed $1$-ultraexact assumption above,
+$\lambda$ is $\operatorname{HOD}$-$\Theta_M$-Berkeley.
+Every ambient regular cardinal $\mu$ with
+$\lambda<\mu<\Theta_M$ is $\omega$-strongly measurable
+in $\operatorname{HOD}$.
+\end{theorem}
+\begin{proof}
+Theorem~3.14 of \cite{ABL} proves the latter conclusion up
+to $\Theta_F$ if some $2$-ultraexact embedding at
+$\lambda$ fixes $F$. Theorem~3.17 there proves the
+former with $\Theta_F$ replacing $\Theta_M$ if some
+$1$-ultraexact embedding fixes $F$.
+Lemma~3.2 of the same paper upgrades our fixed-seed
+embedding to one of arbitrary finite correctness
+fixing the same $P$.
+
+Suppose first that a regular $\mu$ in the asserted interval
+fails the measurability conclusion. Take the least such
+$\mu$. It is uniquely definable from $\lambda,P$ because
+$N,M$ and $\Theta_M$ have uniform first-order definitions,
+and the measurability test is first-order in the ambient
+universe. By Lemma~\ref{lem:ODenvelope} there is a low mask
+$F$ ordinal definable from $P$ with $\Theta_F>\mu$. Choose
+the least such mask in the canonical relative
+$\operatorname{OD}_{\{P\}}$ well-order, defined using the
+parameter $P$. This choice is also uniquely definable
+from $\lambda,P$: neither the defining ordinal parameters
+of a possible witness nor an arbitrary witness need be
+fixed by an embedding.
+
+Choose the finite correctness level of the upgraded
+ultraexact embedding high enough for these fixed
+definitions and their unique values. Elementarity
+and correctness place $\mu,F$ in its domain and
+fix them, since it fixes $\lambda,P$. In particular
+there is a $2$-ultraexact embedding fixing $F$.
+The named-universe theorem at $\Theta_F>\mu$
+contradicts the choice of $\mu$.
+
+If the Berkeley property fails, take instead the
+least $\operatorname{HOD}$-cardinal $\eta<\Theta_M$
+for which there are a transitive $D$ in $\operatorname{HOD}$
+containing $\lambda$, of $\operatorname{HOD}$-cardinality
+$\eta$, and an $\alpha<\lambda$ witnessing failure.
+The elementary-embedding test here uses ordinary
+set satisfaction on $D$. The least bad $\eta$ is again
+uniquely definable from $\lambda,P$. Take the least
+relative ordinal-definable mask $F$ with
+$\Theta_F>\eta$, and obtain a sufficiently correct
+ultraexact embedding fixing $F$ as before.
+The named-universe Berkeley theorem now gives the
+required embedding of the witnessing $D$, since
+its size in $\operatorname{HOD}$ is less than $\Theta_F$.
+This is a contradiction.
+\end{proof}
+
+The method is to choose one sufficiently large named envelope
+\emph{after} choosing a least counterexample. It requires
+no elementary self-embedding of the entire class $M$ and neither
+a measurable above $\lambda$ nor any additional genuine sharp.
+
+\subsection*{What an additional measurable supplies}
+Now suppose in addition that a measurable cardinal
+$\chi>\lambda$ exists. A higher normal ultrapower
+fixes the whole transitive base of $L(A,X)$ for any
+$X\subseteq A$ and restricts to a nontrivial elementary
+self-embedding of that relative constructible class with
+critical point above the rank of its base. Indeed
+the ultrapower computes the same relative constructible
+stages, which depend only on their fixed base and
+ordinals. The sharp characterization in
+\cite[p.~19, note~11]{ABL} gives the corresponding
+genuine sharp, coded on $A$.
+
+\begin{theorem}[Local sharp closure and the named family]
+\label{thm:ODsharps}
+Under the additional higher-measurable assumption,
+every $X\in N$ has its genuine relative sharp in $N$,
+and hence
+\[
+                \Theta_X<\Theta_M .
+\]
+The actual sharp map on $N$ belongs to $M$.
+Moreover $N$ is the union of the low power sets of
+the named universes $L(A,F)$ for masks $F$ ordinal
+definable from $P$; each such $F$ is a strong Icarus
+set. For every finite family of such masks there
+are actual elementary self-embeddings of their named
+universes, fixing the respective masks and inducing
+the same nontrivial lower rank action.
+\end{theorem}
+\begin{proof}
+The genuine sharp of any $X\in N$ is uniquely
+definable from $A,X$ by the genuine-sharp verifier.
+The substitution of the definition of $X$ makes
+its low code a member of $N$. Use the fixed genuine-sharp verifier of
+Appendix~\ref{app:sharp}. The class $M$ has all ordinals,
+the entire low domain $A$, and the same finite name codes.
+It therefore forms the same bounded name quotients; the
+finite structural checks and set satisfaction on these
+quotients use exactly the same relations. Actual well-foundedness
+implies internal well-foundedness, and an internal rank map
+certifies actual well-foundedness (equivalently here a false test
+would have an ambient countable descending array of low codes
+already in $M$). The literal relative constructible stages
+also agree. Thus the genuine code has the same unique verification
+in $M$. Since $N\in M$, Replacement with this fixed verifier
+collects the whole actual sharp map on $N$.
+
+The mask $Y=\operatorname{tag}(X,(A,X)^\#)$ belongs to
+$N$. The sharp names all old rank quotients, so the
+same term-quotient construction as in
+Lemma~\ref{lem:Theta}, now relative to $X$, provides in
+$L(A,Y)$ a surjection from the low domain onto
+$\Theta_X$. Consequently $\Theta_X<\Theta_Y\leq\Theta_M$.
+
+Lemma~\ref{lem:ODenvelope} identifies the union of named
+low power sets with $N$. Each envelope $F$ is, in
+particular, in
+$\operatorname{OD}_{V_\lambda\cup\{P\}}$ and has its
+genuine sharp by the higher measurable.
+Corollary~3.25 of \cite{ABL} therefore makes it a
+strong Icarus set: there is an actual nontrivial elementary
+self-embedding of $L(A,F)$ with critical point below
+$\lambda$ and fixing $F$.
+For finitely many such masks their tagged join is
+again ordinal definable from $P$ and has a genuine
+sharp. Its strong Icarus embedding fixes the join,
+hence every slice, so relativizing to the individual
+constructible classes gives the asserted common lower
+rank action.
+\end{proof}
+
+The theorem provides a single low carrier with genuine-sharp
+closure and a cofinal family of strong named degrees.
+It does not amalgamate the elementary embeddings.
+In fact fixing every marker separately is too strong even
+for a countable collection.
+
+\begin{proposition}[Failure of countable fixed-marker compatibility]
+\label{prop:ODcompat}
+At a normalized height $\lambda$ under the hypotheses
+of Theorem~\ref{thm:ODsharps}, there is a countable family
+of ordinal-definable strong Icarus masks whose finite
+subfamilies have compatible lower rank actions but whose
+whole family has no common nontrivial normalized lower
+rank action compatible with embeddings fixing every mask.
+\end{proposition}
+\begin{proof}
+For $0<\beta<\lambda$, put
+$f_\beta(a)=a$ if $a$ is an ordinal less than $\beta$,
+and $f_\beta(a)=0$ otherwise. Let $F_\beta$ code
+the comparison $f_\beta(a)\leq f_\beta(b)$.
+Its quotient rank is exactly $\beta$. It is
+ordinal definable, so it is strong Icarus by the
+preceding theorem. An actual named embedding fixing
+$F_\beta$ must fix $\beta$, the unique quotient
+order type computed with $A,F_\beta$.
+
+Choose an ambient increasing sequence
+$\langle\beta_n:n<\omega\rangle$ cofinal in $\lambda$,
+which exists at a normalized height. Finite
+compatibility follows from the tagged-join
+argument. If one normalized nonidentity lower
+rank map $q$ were compatible with embeddings
+fixing every $F_{\beta_n}$, then $q(\beta_n)=\beta_n$
+for all $n$. But for a normalized action the
+sequence $q^i(\crit q)$ is cofinal in $\lambda$.
+If $\crit q\leq\beta<\lambda$ and $q(\beta)=\beta$,
+then by induction $q^i(\crit q)\leq\beta$ for every
+$i$, a contradiction. Thus the putative common
+action cannot exist.
+\end{proof}
+
+The countable tagged comparison mask itself
+can belong to $L(A)$: a countable sequence of
+ordinals below $\lambda$ has a code in $A$.
+The obstruction concerns fixing that sequence,
+not the existence of the named class.
+Nor does the finite-family theorem imply that
+a single named degree contains $N$. Under
+Theorem~\ref{thm:ODsharps} such containment would
+contradict $\Theta_X<\Theta_M$ for an $X\in N$.
+A global normalized nontrivial covariant action on $M$,
+if one exists, has to move some of these ordinal markers
+with their labels. Its construction remains a different
+problem from supplying the local sharp map.
+
 \section{Scope of the hierarchy}
 Figure~\ref{fig:hierarchy} displays the main comparisons. In the canonical ladders the index is obtained from the old universe itself and every stage really retains an additional semantic input. In the reservoir ladder the domain changes by taking the actual Hartogs number of its previous rank. The strict reflection claims depend on the construction of smaller set models, not the cardinality of the index set or the size of a graph.
 
@@ -754,7 +1045,7 @@ All raw name sets with indices below $\omega^2$ or $\omega_1$ use finite paramet
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{ABGL} J. P. Aguilera, J. Bagaria, G. Goldberg and P. L\"ucke, \emph{Large cardinals beyond HOD}, \href{https://arxiv.org/abs/2509.10254v1}{arXiv:2509.10254v1} (2025).
-\bibitem{ABL} J. P. Aguilera, J. Bagaria and P. L\"ucke, \emph{Large cardinals, structural reflection, and the HOD conjecture}, \href{https://arxiv.org/abs/2411.11568v4}{arXiv:2411.11568v4} (2025).
+\bibitem{ABL} J. P. Aguilera, J. Bagaria and P. L\"ucke, \emph{Large cardinals, structural reflection, and the HOD conjecture}, \href{https://arxiv.org/abs/2411.11568v4}{arXiv:2411.11568v4} (2025); \href{https://www.math.uni-hamburg.de/personen/luecke/publications/exacting.pdf}{author's PDF}.
 \bibitem{Cramer} S. S. Cramer, \emph{Inverse limit reflection and the structure of $L(V_{\lambda+1})$}, Journal of Mathematical Logic \textbf{15} (2015), 1550001; \href{https://doi.org/10.1142/S0219061315500014}{doi:10.1142/S0219061315500014}.
 \bibitem{Goldberg} G. Goldberg, \emph{Even ordinals and the Kunen inconsistency}, \href{https://arxiv.org/abs/2006.01084}{arXiv:2006.01084} (2021 revision).
 \bibitem{Laver} R. Laver, \emph{On the algebra of elementary embeddings of a rank into itself}, Advances in Mathematics \textbf{110} (1995), 334--346; preprint \href{https://arxiv.org/abs/math/9204204}{arXiv:math/9204204}.
@@ -771,3 +1062,4 @@ All raw name sets with indices below $\omega^2$ or $\omega_1$ use finite paramet
 \href{https://doi.org/10.1007/s11537-026-2541-4}{doi:10.1007/s11537-026-2541-4}.
 \end{thebibliography}
 \end{document}
+

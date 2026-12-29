@@ -1,0 +1,1194 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.96in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Square Roots and Ordinal Clocks in Laver Algebras},pdfauthor={Mira}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Pow}{\mathcal P}
+\title{Square Roots and Ordinal Clocks in Laver Algebras}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Square roots for Laver multiplication give algebraic measurements of growth. In the classical finite tables, unbounded generator periods are equivalent to the eventual disappearance of square roots of every distinguished literal $2^k+2$ ($k\geq2$), and the disappearance clock then has no eventual primitive-recursive majorant. In the compact inverse limit, the same period assertion is equivalent to the square set being nowhere dense; when it fails, the square set contains a neighborhood of the generator's square. On an admitted bounded graph tower supplied by ordinary $I0$, iterated square images first leave only the identity at rank height $\lambda$, and the root rank of each genuinely realized tower-preserving embedding equals its critical point. Under $I1$, an actor of critical point $\kappa$ has exact root rank $\kappa$ in the full algebra of elementary maps, even with simultaneous pullback of a prescribed roster of fewer than $\kappa$ maps; the root critical points can be chosen stationarily. Repeatedly pruning states whose remaining root rank falls short of their critical point preserves the original $I1$ restriction precisely through stage $\kappa$. These calibrations distinguish the finite period test, the admitted graph algebra, and the stronger full-embedding witness resource.
+\end{abstract}
+
+\section{What can a square remember?}
+In a left-distributive algebra, multiplication is neither ordinary
+multiplication nor necessarily associative. Nevertheless one can
+ask the elementary inverse problem: for a given element $y$, is
+there an $x$ with $x\star x=y$? A small Laver table already shows why
+this question is interesting. Its four-element instance is
+\[
+\begin{array}{c|rrrr}
+\star & 1&2&3&4\\ \hline
+1&2&4&2&4\\
+2&3&4&3&4\\
+3&4&4&4&4\\
+4&1&2&3&4
+\end{array}
+\]
+Here $2$ and $4$ have square roots, whereas $3$ does not. More
+generally the tables have compatible projections as their widths
+double. A literal can lose its square root as the width increases,
+although each smaller projection still has one. For the literal
+$6$ at width $8$, for example, the candidate root is $5$; if it
+ceases to be a root at a later width, no new root can replace it.
+
+Does the disappearance of roots measure the long-term growth of
+these algebras? The familiar numerical test for ordinary Laver
+period unboundedness is the increasing period of the generator.
+Dehornoy's equivalences \cite[Proposition~3.18]{Dehornoy} relate that
+test to freeness and to the existence of certain ordinal-like
+integer actions, while Biane's row formulas \cite{Biane} give
+finer information about individual periods. A square-root test
+uses neither an integer action nor a prior assignment of ranks.
+We first show that such a test detects precisely the classical
+period-unboundedness problem; then we describe how the same
+multiplication rule can recover genuine ordinal ranks from an
+infinite graph algebra.
+
+For the first result, let $\mathcal L$ be the ordinary compact
+inverse limit with its compatible multiplication and put
+$Q=\{x\star x:x\in\mathcal L\}$. We will prove
+\[
+ \LT\quad\Longleftrightarrow\quad Q\text{ is nowhere dense in }\mathcal L
+ \quad\Longleftrightarrow\quad
+ C(k)\text{ is defined for every }k\geq2,
+ \tag{1}
+\]
+where $C(k)$ is the first width exponent at which the literal
+$2^k+2$ has no root. The equivalence is a reformulation of $\LT$,
+not a resolution of its truth. Under $\LT$, the clock dominates a
+standard generator-period birth function and has no eventual
+primitive-recursive bound. The set-theoretic result asks
+what happens if a graph algebra supports an admitted family of
+coherent elementary maps rather than finite rows. Repeated square
+images then remove every nonidentity element, and their last
+survival ranks record the critical-point spectrum.
+Sections~\ref{sec:tower}--\ref{sec:recruit} give the construction,
+the rank argument, and its source hypotheses. Section~\ref{sec:I1}
+uses actual $I1$ to strengthen the root witness itself: a root
+must simultaneously pull back any fixed roster indexed by an
+ordinal below the original critical point. Exact ranks persist under
+iterated pruning by the full remaining root rank.
+
+\section{The finite square-root clock}
+Write $A_h=\{1,\ldots,2^h\}$ for the classical Laver algebra with
+\[
+ x\star(y\star z)=(x\star y)\star(x\star z),\qquad
+ x\star 1=x+1\pmod {2^h},
+\]
+using $2^h$ to represent zero. This is the forward convention:
+the terminal row $2^h$ acts as the left identity, every row
+sends $2^h$ to itself, and for nonterminal $x$ every entry in its
+row is strictly greater than $x$. The least row period $p_x(h)$
+is a power of two, $2^{e_x(h)}$; the entries in one period are
+distinct, and the last entry is terminal. Projection by reduction
+modulo $2^h$ is a homomorphism $A_{h+1}\to A_h$.
+In particular $p_x(h)$ divides $p_x(h+1)$ for a fixed forward
+literal, interpreted at either width. These basic facts are the
+row and projection laws of \cite[Sections~3.1--3.4]{Biane}.
+
+The inverse limit $\mathcal L=\varprojlim_h A_h$ is naturally the
+space of $2$-adic integers by reduction of forward residues.
+We also occasionally use backwards residues, obtained by
+negation. The terminal element is then $0$, and the distinguished
+generator $g$ has forward residue $1$ (backwards residue $-1$).
+All products are compatible with both coordinate conventions.
+Let $T_e$ denote the coherent point of \emph{backwards} residue
+$2^e$; its forward residue is $-2^e$. The standard period
+assertion and birth function are
+\[
+ \LT :\ \sup_h e_g(h)=\omega,\qquad
+ \beta(k)=\min\{h:e_g(h)\geq k\}.
+\]
+Thus $\LT$ says that $\beta$ is total. It is equivalent to the
+unboundedness of the periods of every monogenic term in
+$\mathcal L$ and to freeness of the subalgebra generated by $g$
+\cite[Proposition~3.18]{Dehornoy}.
+
+\begin{lemma}[Fixing a dyadic point]\label{lem:fix}
+If a coherent point $x$ is divisible by $2^k$ in forward residues
+and $e<k$, then $x\star T_e=T_e$. The same statement holds in a
+finite table of width exponent $h\geq k$.
+\end{lemma}
+\begin{proof}
+Use backwards residues and compute in a table of width $2^h$.
+The reduction of $x$ at width $2^k$ is the backwards left
+identity, so $x\star T_e$ reduces to $2^e$. In particular this
+product is not zero. If $x$ itself is zero the conclusion is
+immediate. Otherwise the backwards row has period greater than
+$2^e$, since the row sends $0$ to $0$. Its value at $2^e$
+is a power of two, by \cite[Corollary~5.6]{Biane}, which applies
+to the backwards row on nonnegative integer residues.
+The only power of two congruent to $2^e$ modulo $2^k$
+when $e<k$ is $2^e$ itself. This proves the finite identity
+and hence the coherent one by projection.
+\end{proof}
+
+\begin{theorem}[Square disappearance]\label{thm:finite}
+For $k\geq2$, define $C(k)$ as the first $h\geq k+1$
+such that $2^k+2$ has no square root in $A_h$. Equivalently,
+\[
+ C(k)=\min\{h\geq k+1:e_{2^k+1}(h)>k\}.
+ \tag{2}
+\]
+Then $C$ is total if and only if $\LT$. When $C(k)$ is
+defined, $\beta(k)$ is defined and
+\[
+ C(k)\geq\max\{k+1,\beta(k)\}.
+ \tag{3}
+\]
+Under $\LT$, $C$ has no eventual primitive-recursive majorant.
+\end{theorem}
+
+\begin{proof}
+At any width exponent $h\geq k+1$ the target $y=2^k+2$
+is nonterminal. If $b\star b=y$, the row ordering and the terminal
+row rule imply $1\leq b<y$. Projection at width exponent $k$
+gives a root of $2$; there the sole possible root is $1$,
+again by the row ordering and terminal rule. Thus $b$ can only
+be $1$ or $2^k+1$. The first has square $2$ rather than $y$.
+For $a_k=2^k+1$, the other candidate, the equality
+$a_k\star a_k=y$ is equivalent to
+$a_k\star a_k=a_k\star 1$. By periodicity and distinctness of
+entries within a period, this says exactly $e_{a_k}(h)\leq k$.
+It also shows that once the root disappears it does not return.
+This proves (2).
+
+Under $\LT$, the periods of every fixed generator term are
+unbounded \cite[Proposition~3.18]{Dehornoy}; in particular this
+holds for the left-associated generator power $a_k$. Thus
+$C(k)$ is defined. For the converse and the lower bound, suppose
+$h\geq k+1$ and $e=e_g(h)<k$. In the finite table put $x=2^k$,
+so $x\star g=a_k$. The period of $g$ gives
+$g\star T_e=0$ (here $0$ is terminal), and Lemma~\ref{lem:fix}
+gives $x\star T_e=T_e$. Left distributivity yields
+\[
+ a_k\star T_e
+ =(x\star g)\star(x\star T_e)
+ =x\star(g\star T_e)=0.
+\]
+Hence $p_{a_k}(h)$ divides $2^e$, and $a_k$ is a root.
+Every width smaller than $\beta(k)$ therefore fails to
+remove the candidate. If $\LT$ fails, the generator exponents
+are bounded; every $k$ above that bound has $C(k)$ undefined.
+This proves (3) and the equivalence.
+
+To check the growth statement, under $\LT$ use the generator
+integer action $f_g$ of \cite[Definition~3.15]{Dehornoy}.
+In the forward convention it satisfies
+\[
+ f_g(m)=n\quad\Longleftrightarrow\quad
+ g\star 2^m =2^n\text{ in }A_{n+1}.
+\]
+The first width distinguishing the product from the terminal
+value is $\beta(m+1)$. The value there is the nonterminal
+lift of the preceding zero residue, so
+$f_g(m)=\beta(m+1)-1$. Proposition~3.19 of \cite{Dehornoy}
+implies that the iterates $n\mapsto f_g^{\,n}(0)$ grow faster
+than every primitive-recursive function. If $\beta$ had an
+eventual primitive-recursive majorant, finite adjustment and
+taking prefix maxima would give an everywhere nondecreasing
+primitive-recursive majorant of $f_g$. Its iterates would
+bound $f_g^{\,n}(0)$ by primitive recursion, a contradiction.
+Now (3) transfers the same obstruction to $C$.
+\end{proof}
+
+\section{A topological criterion in the inverse limit}
+The square map on $\mathcal L$ is continuous because every finite
+coordinate of its value depends only on that coordinate of its
+input. Since the inverse limit is compact Hausdorff, its square
+set $Q$ is closed. To prove nowhere density, it therefore suffices
+to find a nonsquare in every nonempty open cylinder.
+
+\begin{theorem}[Topological square test]\label{thm:topology}
+Under $\LT$, every positive forward literal $y\geq3$ is a
+nonsquare in $\mathcal L$, and $Q$ is nowhere dense.
+If $\LT$ fails and all generator period exponents are at most $e$,
+then for every $k>e$ with $k\geq2$,
+\[
+                    2+2^k\mathbb Z_2\ \subseteq Q
+ \tag{4}
+\]
+in the forward-residue identification. In particular $Q$
+contains a clopen neighborhood of $g\star g$.
+\end{theorem}
+\begin{proof}
+Suppose $\LT$ holds and $b\star b=y$ coherently, with $y\geq3$
+a fixed positive forward literal. In all sufficiently large
+finite tables $y$ is nonterminal. The possible roots at each
+such width lie among the finitely many residues
+$1,\ldots,y-1$. Compatibility forces $b$ to be a single
+positive forward literal in this range. It cannot be $1$,
+whose square is $2$. Both $b$ and $y$ are then left-associated
+powers of the generator and have terms of right depth $1$,
+where the right depth of a generator is zero and
+$d(u\star v)=1+d(v)$. The distributive identity preserves
+right depth: both sides have depth $2+d(z)$. Thus in the free
+one-generated left-distributive algebra the square of the
+term for $b$ (right depth $2$) cannot equal the term for $y$.
+Freeness under $\LT$ \cite[Proposition~3.18]{Dehornoy}
+rules out this equality in the inverse limit. Positive forward
+literals at least $3$ meet every residue class at every finite
+width, hence the complement of the closed set $Q$ is dense.
+
+If $\LT$ fails, let $e$ bound the generator exponents and fix
+$k>e$, $k\geq2$. For every coherent $x$ with forward residue
+$0$ modulo $2^k$, Lemma~\ref{lem:fix} gives
+$x\star T_e=T_e$. Also $g\star T_e=0$ coherently by
+the period bound. In the inverse limit the generator column
+is still successor: $x\star g=x+1$. Put $a=x\star g$.
+The same distributive calculation as in the finite proof shows
+$a\star T_e=0$. Consequently, at all widths greater than
+$e$ the period of $a$ divides $2^e$. Since $a\equiv
+g\pmod{2^k}$, periodicity gives
+\[
+                a\star a=a\star g=a+1=x+2 .
+\]
+This works also at lower widths by projection. As $x$ ranges
+over the whole coherent cylinder of multiples of $2^k$,
+its images $x+2$ fill the cylinder (4).
+\end{proof}
+Thus the finite and topological tests detect exactly the
+ordinary unbounded-period assertion, rather than a new
+reflection principle. The argument uses the full finite row
+laws; it does not turn the inverse-limit square map into an
+ordinal rank on all its points.
+
+\section{An admitted tower and its elementary graphs}\label{sec:tower}
+For the rest of the paper we work in ambient $\ZFC$.
+We now describe a different carrier for the same algebraic
+operation. For perspective, the ordinary application of
+elementary embeddings $j,k:V_\lambda\prec V_\lambda$ is obtained
+by transporting bounded graph fragments of $k$ through $j$ and
+taking their union \cite[Section~1.2]{Dehornoy}. To imitate this
+on a larger collection of sets, a graph describing a lower-tier
+map must be visible at a higher tier, where it can be transported
+as a whole. A single tier containing its own enumeration is
+unavailable: if $B$ is a low-mask family with its own evaluation
+mask for a surjection $e:A\twoheadrightarrow B$, then the
+low mask $X=\{a\in A:a\notin e(a)\}$ contradicts that enumeration
+as soon as $B$ is closed under the requisite finite coding.
+The next-tier visibility condition avoids this problem.
+
+Fix a limit rank $\lambda$, put $D=V_\lambda$ and
+$A=V_{\lambda+1}=\Pow(D)$, and let $K$ be a transitive
+all-ordinal named relative constructible universe $L(A,P)$,
+with $P\subseteq A$. Write $N=\Pow^K(A)$. We call a set
+\emph{admitted} when it belongs to $K$. Set satisfaction is
+ordinary satisfaction for a set-sized structure, absolute
+between the transitive universe $K$ and the ambient universe
+for the structures used here. We require the following
+specific data.
+
+\begin{definition}[Admitted invariant tower]\label{def:tower}
+There is an admitted increasing sequence $(B_n)_{n<\omega}$
+of sets of low masks ($B_n\subseteq N$), each containing all
+points of $A$. It is closed at each tier under the fixed
+finite low coding and decoding operations below. For each $n$
+there is an admitted surjection $e_n:A\twoheadrightarrow B_n$,
+and its evaluation mask $E_n$, encoding all memberships
+$x\in e_n(a)$, belongs to $B_{n+1}$. The canonical
+satisfaction mask $S_n$ described below also belongs to
+$B_{n+1}$.
+
+There is an actual normalized elementary class map
+$J:K\prec K$ with $\crit(J)=\kappa<\lambda$,
+$J(A)=A$, $J(\lambda)=\lambda$, and $\sup_m J^m(\kappa)=\lambda$.
+It fixes the entire tower roster as a set. Its sequence of
+restrictions to the $B_n$ is admitted, and each restriction
+has the full graph mask relative to $E_n$ at tier $B_{n+1}$.
+\end{definition}
+
+The requirement of an actual actor refers to elementary
+action in the ambient universe, not to $K$ containing
+the full graph of its own nontrivial class map. We use finite
+tuple and natural-number tags on $A$ with their literal graph
+relations. These can be implemented by tagging subsets of
+$D$ with finite tuples in $D$, so they are functorial under
+the low rank maps. Low-mask coding closure means, in
+particular, that finitely defined recodings and compositions
+of all-alias masks from parameters in the tier are again
+in the tier. Limit stages of the relative constructible
+hierarchy in Section~\ref{sec:recruit} have the needed closure.
+
+Here are the structures and masks in detail. Define an increasing
+finite signature of set structures $M_n$ on $B_n$. Include
+membership, unary predicates for $A$, $D$, the low ordinals
+$\lambda=\mathrm{Ord}\cap D$, and the lower tiers $B_i$
+for $i\leq n$. Include the finite coding relations on
+$A$. For each $i<n$, include a binary truth relation
+$T_i(E,S)$ meaning that $E$ is a valid evaluation mask
+of an onto map $A\to B_i$, and $S$ records the complete
+set satisfaction of $M_i$ through this evaluation.
+This last clause is an ordinary definition by
+recursion on the lower tiers. It refers only to already
+defined structures; there is no self-referential truth
+predicate. The satisfaction mask $S_i$ in the definition is
+this mask for the distinguished evaluation $E_i$.
+For example, if two different points $a,b\in A$ both
+name $u\in B_i$, the truth of a formula at $u$ is recorded
+at \emph{both} aliases. Thus a surjection need not be
+turned into a chosen representative system.
+
+\begin{definition}[The accepted bank]\label{def:bank}
+Let $G$ be the admitted set of all admitted sequences
+$r=(r_n)_{n<\omega}$ with the following properties:
+\begin{enumerate}
+\item $r_n:M_n\prec M_n$ is an elementary selfembedding.
+\item $r_{n+1}|B_n=r_n$.
+\item For every $n$, some valid evaluation mask $E$ for
+$B_n$ and the full graph mask $C$ of $r_n$ relative to
+$E$ both lie in $B_{n+1}$.
+\end{enumerate}
+For $e:A\twoheadrightarrow B_n$ decoded from $E$, the
+graph mask consists exactly of all tagged pairs $(a,b)$
+such that $r_n(e(a))=e(b)$. Extraneous tags are forbidden.
+\end{definition}
+All three conditions are set-theoretic predicates over the
+admitted sequences, using set satisfaction for $M_n$.
+The definition is independent of any chosen enumeration:
+when a valid pair $(E,C)$ exists, there is also a code relative
+to $E_n$ by finite alias recoding in $B_{n+1}$. Identity maps
+form the point $\id\in G$, and the restrictions $\rho=(J|B_n)_n$
+are in $G$ by Definition~\ref{def:tower}. Because the tower and
+its set structures are fixed by $J$, the set $G$ itself is fixed.
+
+\begin{proposition}[Actual graph application]\label{prop:application}
+$\ G$ admits a left-distributive operation $\star$ and
+ordinary termwise composition. For $r,s\in G$, their product
+at tier $n$ is defined as follows. Choose any valid pair
+$(E,C)$ coding $s_n$ in $B_{n+1}$; decode the pair
+\[
+                       (r_{n+1}(E),r_{n+1}(C)).
+ \tag{5}
+\]
+This yields $(r\star s)_n$, independently of the chosen pair.
+Both operations are closed on $G$, and
+\[
+  (r\star s)_n r_n=r_ns_n .
+ \tag{6}
+\]
+Every accepted left multiplication is injective.
+For the actual actor $J$ in Definition~\ref{def:tower},
+\[
+                   J(s)=\rho\star s \quad(s\in G).
+ \tag{7}
+\]
+The same statement holds for any normalized actual
+tower-fixing actor whose restriction sequence is accepted.
+\end{proposition}
+
+\begin{proof}
+Evaluation validity is expressible at the upper tier: the
+slice of $E$ at $a$ specifies a unique low mask $u\in B_n$
+by its membership signs on all $A$ points. Surjectivity is
+quantified over the named $B_n$ predicate. The tagged mask
+$C$ satisfies graph functionality with respect to these
+evaluation slices and is constant on all aliases; it has
+no extra tags. These are fixed first-order assertions in
+$M_{n+1}$. They transfer under $r_{n+1}$, giving a valid
+decoded function in (5). Equality of the two decoded
+graphs, for any two pairs coding the same lower map, is
+likewise first-order. Transport of that assertion proves
+independence of the pair.
+
+For elementarity of the transported graph, recode the right
+operand to $(E_n,C)$ and use $S_n$. For each fixed formula
+$\varphi$ of $M_n$, the assertion that $C$ preserves the
+$\varphi$-truth bits of $S_n$ on all tuples is a first-order
+assertion at tier $n+1$: the syntax tag is fixed, quantification
+is over all aliases, and membership in the graph and
+truth masks expresses evaluation. The relation
+$T_n(E_n,S_n)$ and this assertion transfer together.
+Thus the transported graph preserves truth on all tuples
+in $B_n$, not just tuples in the image of $r_n$.
+It is elementary. Equality of the graph at tier $n$ with
+the restriction of the graph at tier $n+1$ can be tested
+on the two pairs of masks in $B_{n+2}$; transport under
+$r_{n+2}$ and coherence with $r_{n+1}$ pay that assertion.
+The new code pair already lies in $B_{n+1}$. These arguments
+establish both coherence and membership in $G$, by unique
+decoding and Replacement in $K$. Ordinary composition
+preserves elementarity and coherence; its graph mask is the
+relational composition of the recoded masks with aliases
+matched, a finite low coding operation. This proves closure.
+
+Transport of the evaluation statement $e(a)=u$ and of the
+graph incidence from $u$ to $s_n(u)$ shows that the new graph
+takes $r_n(u)$ to $r_n(s_n(u))$, giving (6).
+To prove left distributivity compare
+$r\star(s\star t)$ and $(r\star s)\star(r\star t)$.
+Writing the two transports at tier $n+1$ on a valid
+pair for $t_n$, equation (6) at tier $n+1$ identifies
+each of the resulting masks. Their decoded maps agree.
+Similarly transporting the graph of a composition gives
+$r\star(s\circ t)=(r\star s)\circ(r\star t)$, and successive
+transports prove $(r\circ s)\star t=r\star(s\star t)$.
+
+Left injectivity follows by coding two right operands
+relative to the \emph{same} evaluation $E_n$. If their
+products by $r$ agree, their transported graph masks
+relative to $r_{n+1}(E_n)$ agree: the complete all-alias
+mask has no other tags. Injectivity of $r_{n+1}$ gives
+equality of the old graph masks, hence equality of the
+right operands at every tier.
+
+Finally, applying $J$ to the graph of $s_n$ yields exactly
+the graph decoded from its images of the two masks. Since
+the tier roster and all natural indices are fixed by $J$,
+this is exactly (5) with left operand $\rho$. Equation (7)
+follows, and also shows that this left multiplication is
+elementary for the set algebra $(G,\star,\circ)$.
+\end{proof}
+
+\section{Eliminating square roots at transfinite stages}\label{sec:rank}
+The restrictions of an accepted row to $D$ agree at all
+tiers and form an elementary selfembedding of $D=V_\lambda$.
+Write $\kappa_r=\crit(r|D)$ for a nonidentity row.
+Indeed, if $r$ fixes $D$ pointwise, it fixes every subset
+of $D$ in $A$ pointwise as an element, since the $D$
+membership signs determine its image. In turn every
+$x\in B_n$ is determined by its membership signs on all
+$A$ points, so $r=\id$. The usual critical-point argument for
+rank embeddings now gives an ordinal $\kappa_r<\lambda$ for
+each nonidentity row: an elementary map fixing every ordinal
+fixes the rank hierarchy pointwise by rank induction.
+Its ordinal action is increasing, and $\kappa_r<r(\kappa_r)$.
+
+The graph transport verifies the precise critical-point
+law, even when an accepted row is not known to extend to
+a genuine class map:
+\[
+            \kappa_{r\star s}=r(\kappa_s)\qquad
+            (r\in G,\ s\ne\id).
+ \tag{8}
+\]
+To obtain (8), express the assertion that the graph fixes
+every ordinal below $\kappa_s$ and moves $\kappa_s$ using
+the low ordinal and $D$ predicates at the upper tier.
+Transport takes that assertion to the analogous assertion
+at $r(\kappa_s)$, with quantification over \emph{all}
+smaller ordinals. This is stronger than simply testing
+the images of smaller ordinals using (6).
+In particular a nonidentity square is nonidentity, with
+strictly larger critical point than its root.
+
+\begin{definition}[The two filtrations]
+Let $S(r)=r\star r$. For ordinals $\alpha\leq\lambda$
+define the square filtration $(D_\alpha)$ and the elementary
+filtration $(H_\alpha)$ starting at $G$:
+\[
+\begin{array}{ll}
+ D_0=H_0=G,&\\[2pt]
+ D_{\alpha+1}=S[D_\alpha],&
+ H_{\alpha+1}=\{r\in H_\alpha:
+ L_r:H_\alpha\prec H_\alpha\},\\[2pt]
+ D_\eta=\displaystyle\bigcap_{\alpha<\eta}D_\alpha,&
+ H_\eta=\displaystyle\bigcap_{\alpha<\eta}H_\alpha
+ \quad(\eta>0\text{ limit}).
+\end{array}
+\tag{9}
+\]
+Here $L_r(s)=r\star s$, and the elementary-map condition
+is for the two-operation algebra $\star,\circ$ using ordinary
+set satisfaction.
+\end{definition}
+The square filtration needs only $\star$ after the algebra has
+been constructed. Each $D_\alpha$ is closed under application:
+left distributivity gives
+$a\star S(b)=S(a\star b)$, proving closure of each successor
+within the preceding stage, and intersections preserve closure.
+Consequently the filtration is decreasing.
+The elementary stages are mixed-closed as well. For a
+composition, left maps compose; for an application, if $s$
+preserves a fixed formula $\varphi$ on all tuples of the stage,
+this assertion about $s$ is first-order there using $s\star x$
+as terms. Elementarity of $L_r$ transfers it to $r\star s$.
+Doing this for every formula gives the required preserving
+left maps. Both filtrations retain the identity, and both are
+admitted set recursions in $K$.
+
+\begin{theorem}[Exact square-root ranks]\label{thm:rank}
+For the accepted bank of Definition~\ref{def:bank}, under
+Definition~\ref{def:tower}, the square-root predecessor
+relation on $G\setminus\{\id\}$,
+\[
+                     x\prec y\quad\Longleftrightarrow\quad
+                        x\star x=y,
+\]
+is well-founded. Its rank function
+\[
+            R(y)=\sup\{R(x)+1:x\prec y\}
+ \tag{10}
+\]
+is admitted. For every nonidentity accepted point,
+\[
+           y\in D_\alpha\ \Longleftrightarrow\ R(y)\geq\alpha,
+     \qquad R(y)\leq\kappa_y.                   \tag{11}
+\]
+If $y$ is the restriction sequence of any actual normalized
+elementary actor on $K$ fixing the tower roster, then
+\[
+                         R(y)=\kappa_y.          \tag{12}
+\]
+The first singleton stage of (9) in either filtration is
+exactly $\lambda$, and it is the first stabilization stage.
+In particular $\sup_{y\ne\id}(R(y)+1)=\lambda$.
+\end{theorem}
+\begin{proof}
+Equation (8) implies $\kappa_x<\kappa_y$ for every root
+predecessor, which proves well-foundedness. The ordinal assignment
+in (10) is thus an ordinary well-founded set recursion.
+Induction on the critical points of $y$ gives
+$R(y)\leq\kappa_y$, since every root $x$ has
+$R(x)+1\leq\kappa_x+1\leq\kappa_y$.
+For the other identity in (11), use induction on $\alpha$.
+At a successor $\beta+1$, rank at least $\beta+1$ is equivalent
+to the existence of a root of rank at least $\beta$:
+a supremum of ordinals can exceed $\beta$ only if a summand
+exceeds it. At limits, the equivalence follows by intersection.
+Roots of a nonidentity row are nonidentity, and identity
+survives separately. In particular $D_\lambda=\{\id\}$.
+
+Next, $H_\alpha\subseteq D_\alpha$ for all $\alpha$.
+For the successor, suppose $r\in H_{\beta+1}$. In $H_\beta$
+the formula
+\[
+                         \exists x\ (x\star x=r\star r)
+\]
+has witness $r$. As $L_r(r)=r\star r$ and $L_r$ is
+elementary on $H_\beta$, reflection gives an $x\in H_\beta$
+with $x\star x=r$. The induction hypothesis then puts $r$
+in $D_{\beta+1}$. The other stages are immediate.
+
+Let $J'$ be an actual normalized actor fixing the tower and
+with accepted restriction $y$. Its critical point is $\kappa_y$.
+It fixes $G$ and its two operations as sets, and by (7)
+induces $L_y$ on the bank. For every $\beta<\kappa_y$ it
+fixes $\beta$ and hence the actual definable stage $H_\beta$.
+Induction through $\kappa_y$ now shows $y\in H_{\kappa_y}$:
+at a successor $\beta+1\leq\kappa_y$, the restriction of
+$J'$ is elementary on the invariant set algebra $H_\beta$,
+so the previously surviving $y$ passes the elementary-map
+test; limits use intersection. Since $H_{\kappa_y}
+\subseteq D_{\kappa_y}$, (11) gives $R(y)\geq\kappa_y$.
+This proves (12).
+
+It remains to see why $\lambda$ is \emph{attained} as
+the filtration length. The two whole rank-label functions
+are canonical: $R$ is defined solely from $G$ and $\star$,
+and the survival label $d(y)=\max\{\alpha:y\in H_\alpha\}$
+for $y\ne\id$ is defined from $G,\star,\circ,\lambda$.
+The latter exists since $H_\lambda\subseteq D_\lambda$,
+and first removal cannot occur at a limit. Assign the identity
+the separate label $\lambda$ in each case (not its
+well-founded rank).
+The actual actor $J$ fixes both label functions as sets,
+since it fixes their defining parameters. Thus
+\[
+  R(\rho\star s)=J(R(s)),\qquad
+  d(\rho\star s)=J(d(s))\qquad(s\ne\id),
+ \tag{13}
+\]
+by (7) and evaluation of these fixed functions.
+For $\rho_0=\rho$, $\rho_{m+1}=\rho\star\rho_m$,
+(12) and the preceding elementary-survival argument give
+$R(\rho_0)=d(\rho_0)=\kappa$. Equation (13) gives both
+labels of $\rho_m$ equal to $J^m(\kappa)$. They are cofinal
+in $\lambda$ by normalization.
+No claim of actual class realization for every $\rho_m$
+is needed in this argument: their accepted maps suffice.
+Every stage below $\lambda$ therefore contains a
+nonidentity accepted row in both filtrations; the stage
+$\lambda$ is just the identity.
+If either decreasing recursion were stable at a prior stage,
+it would remain unchanged at all subsequent stages by its
+deterministic successor rule and intersections, contradicting
+the singleton conclusion. The stated supremum follows
+from (11) and cofinality.
+\end{proof}
+
+The number $R(y)$ measures the last stage at which a
+nonidentity row survives, not its removal stage, which is
+$R(y)+1$. For arbitrary accepted points we have the useful
+hierarchy
+\[
+                   d(y)\leq R(y)\leq\kappa_y.
+\]
+A strict inequality rules out a genuine normalized
+tower-fixing realization of that point. For a genuine left
+actor the covariance (13) holds for \emph{every} accepted right
+point, not just for another genuine actor. Also any accepted
+left map preserves every square stage into itself by left
+distributivity and induction, so $R(r\star y)\geq R(y)$
+for all $r\in G$ and nonidentity $y$.
+Finally, genuine $y$ of critical point $\kappa$ has roots of
+critical points cofinal in $\kappa$: for any $\beta<\kappa$,
+the proof of $H_{\beta+1}\subseteq D_{\beta+1}$ yields an
+$x\in H_\beta$ with $S(x)=y$, hence
+$\beta\leq\kappa_x<\kappa$. The same reflection argument
+iterated along finitely many consecutive lower stages produces
+finite descending root chains of prescribed finite length
+when the starting stage allows it. There is no infinite
+descending root chain.
+
+\section{Recruiting the invariant tower}\label{sec:recruit}
+The exact rank calculation requires a tower with actual graph
+codes. We give a sufficient named-source condition and, in
+particular, obtain a tower from ordinary $I0$. In the latter
+case the named root is empty. Working with a fixed root is
+important here: we do not need a theorem about arbitrary
+weakly proper embeddings that move the named predicate.
+
+Let $K=L(A,P)$, $N=\Pow^K(A)$, and let
+\[
+        \Theta=\sup\{\gamma:(A\twoheadrightarrow\gamma)\in K\}.
+\]
+Assume the relative stage-name and coverage conditions
+in the following precise form: every old low mask occurs in
+a stage $L_\xi(A,P)$ for $\xi<\Theta$, every nonempty stage's
+low family strictly below $\Theta$ is $A$-surjected in $K$,
+and finite relative names are evaluated by set satisfaction
+at their defining stages. A finite ordinal/syntax coordinate
+together with finitely many $A$ points suffices to specify
+any set of $K$. There is no admitted map from $A$ cofinal
+in $\Theta$; in particular an admitted countable sequence of
+ordinals below $\Theta$ has supremum below $\Theta$.
+
+Suppose that a normalized actual $J:K\prec K$ fixes
+$A,\lambda,N,\Theta$ and the root $P$, and has cofinally
+many fixed ordinals below $\Theta$. These conditions hold
+for ordinary $I0$ with $K=L(A)$: Woodin's results in
+\cite[Lemmas~5.6, 5.10 and Corollary~5.15]{Dimonte}
+supply the low-mask coverage, regularity of $\Theta$ in
+$K$, and cofinal fixed points. The relative stage-name
+enumeration is the usual constructible name enumeration
+from $A$ and ordinal/syntax coordinates: below a
+stage $\xi<\Theta$, the ordinal coordinates are below
+$\xi$ (or its finite-stage enlargement), so the
+$A$-surjection onto $\xi$ and finite tags enumerate the
+stage. To see directly why there is no old $A$-cofinal map,
+suppose one exists. For each point $a$
+one can canonically combine all names for surjections
+onto the nonzero ordinal assigned to $a$, as in the next
+proof. Their union using $A$-tags would surject onto
+$\Theta$; reserving one further tag gives a surjection onto
+$\Theta+1$, a contradiction. The same argument applies in the named setting.
+
+\begin{proposition}[Sufficient source for the bank]\label{prop:recruit}
+Under these fixed-root named-source conditions, there is
+an admitted tower as in Definition~\ref{def:tower} for $J$.
+In particular ordinary $I0$ supplies such a tower.
+\end{proposition}
+\begin{proof}
+First note that the actual low action $h=J|A$ is
+computed inside $K$ from a low set code $q$ of $J|D$.
+The graph $q$ is a subset of $D$ under the ordinary
+pair coding, so it belongs to $A$ and thus to $K$.
+For $X\subseteq D$ the literal formula
+\[
+             h(X)=\bigcup_{\alpha<\lambda}q(X\cap V_\alpha)
+\]
+uses the decoded function $q$ and follows by transporting
+$X\cap V_\alpha$ and using cofinality of the rank segments
+$V_{J(\alpha)}$ in $D$.
+Consequently the whole roster $(J^m(q))_m$ is obtained by
+one admitted recursion, iterating $h$ on the initial point
+$q\in A$. A higher class graph of $J$ is not needed.
+
+For every $\xi<\Theta$ let $B_\xi=N\cap L_\xi(A,P)$.
+Choose a \emph{canonical} evaluation onto each such
+family containing $\varnothing$ as follows. Take the
+least ordinal/syntax coordinate among relative names defining
+an onto map $A\to B_\xi$ with some finite $A$ parameters.
+Use all successful aliases at that coordinate, and all inputs
+in $A$, encoded by finite tags, to form one onto evaluation;
+invalid aliases have default $\varnothing$, taking the
+early exceptional stages separately. This makes a choice-free
+evaluation $e_\xi$ by a single first-order definition
+using set-stage satisfaction and the onto test.
+The same procedure supplies canonical maps onto nonzero
+ordinals below $\Theta$. For a fixed $\xi$ the evaluation
+is fixed by $J$, and the graph of $J$ on $B_\xi$ is given
+on every alias by
+\[
+                      J(e_\xi(a))=e_\xi(h(a)).
+ \tag{14}
+\]
+A complete graph mask can be defined using this equation
+at every $\xi$, whether or not fixed; its graph correctness
+is needed only at fixed stages.
+
+We strengthen the bound on stages to recruit all the
+necessary low codes at once. For each $\beta<\Theta$, form
+the combined family consisting of
+\[
+      B_\beta,\quad E_\xi,\ C_\xi\quad(\xi\leq\beta),
+\]
+where $E_\xi$ is the canonical evaluation mask and
+$C_\xi$ the candidate graph mask just defined (use empty
+defaults at early exceptional stages). Include also,
+for \emph{every} finite increasing chain of stage indices
+$\xi_0,\ldots,\xi_l\leq\beta$ above the early exceptions,
+the truth mask for the last structure formed from those tiers,
+using its canonical evaluation. This roster uses finite
+recursive set satisfaction as in Section~\ref{sec:tower};
+it never requires truth of $K$ as a class. The whole family is
+admitted and $A$-surjected: use an old surjection onto
+$\beta+1$, finite tuples of aliases, countable tags, and the
+canonical evaluations of the constituent families.
+It therefore has one admitted low evaluation mask
+encoding all memberships in all its elements.
+
+That combined evaluation mask is contained in some
+relative stage below $\Theta$ by coverage. Decoding then
+puts every member of the combined family in the relative
+hierarchy below a slightly later stage. The least
+containment cutoff for the family is definable; choosing
+it and taking a strict bound above $\beta$ gives an
+admitted monotone function $F:\Theta\to\Theta$, $F(\beta)>\beta$,
+whose value bounds the entry stages of all the designated
+codes. Monotonicity follows from the nested families as
+$\beta$ increases. Its definition depends on the low
+action code $q$ and the fixed structural parameters
+$A,P,N,\Theta$. Recomputing the identical definition on
+the admitted roster $(J^m(q))_m$ gives the admitted sequence
+$(J^m(F))_m$ of actual functions. Hence
+\[
+               F^*(\beta)=\sup_{m<\omega}J^m(F)(\beta)+1
+\]
+is an admitted monotone function with values below
+$\Theta$. Elementarity gives $J(F^*)\leq F^*$ pointwise,
+since the transported sequence simply loses its first term.
+This concerns all ordinal inputs, not merely the point-images
+of inputs.
+
+From a fixed ordinal $\xi$, close $\xi+1$ under $F^*$
+by taking the supremum of its $\omega$-long iteration.
+The resulting limit $\delta$ is below $\Theta$, fixed by
+$J$ (compare the two finite monotone iterates before
+taking suprema), and $F$-closed. Hence $B_\delta$ is an
+invariant family fixed by $J$, because the named root and
+$\delta$ are fixed. Start well above the early stages at
+such a fixed limit $\delta_0$ and repeat this precise
+closure operation from $\delta_n+1$ to obtain $\delta_{n+1}$
+in one admitted recursion. Put $B_n=B_{\delta_n}$.
+Each stage is a fixed limit and
+$F(\delta_n)<\delta_{n+1}$. This places the evaluation
+and actual graph masks (14) in $B_{n+1}$, and includes
+the upper-tier satisfaction mask for the chain
+$\delta_0,\ldots,\delta_n$.
+The whole sequence of stages, maps and masks is admitted by
+Replacement, because the selection and decoding formulas
+are uniform and no individual external class action is an
+input to their definitions. Each $M_n$ is fixed as a set
+and its predicates are preserved by the restricted $J$.
+The resulting data satisfy every clause of
+Definition~\ref{def:tower}.
+\end{proof}
+The fixed-root assumptions are used only to obtain the
+tower. The rank theorem itself uses the tower, not an
+enumeration of all graphs on $N$ or a cofinal graph of the
+class action on the full named universe. This separation
+also explains the role of the extra set satisfaction:
+it pays for graph application on every accepted local
+map. Once the algebra exists, the square filtration has
+no truth test in its successor operation.
+
+\section{Actual roots with a prescribed roster under \texorpdfstring{$I1$}{I1}}\label{sec:I1}
+The preceding construction pays for an internal, set-sized
+algebra using an admitted tower in a named universe. A
+different question arises from the full rank algebra:
+if the actor actually extends to $V_{\lambda+1}$,
+can its exact critical-point rank be witnessed by roots
+that are themselves actual elementary embeddings and that
+simultaneously pull back additional maps? The answer uses
+the full power-set carrier at $I1$, without the named-universe
+tower.
+
+Work in ambient $\ZFC$ and assume an actual elementary
+$j:V_{\lambda+1}\prec V_{\lambda+1}$, with
+$P=j|V_\lambda$ nonidentity and $\kappa=\crit(P)<\lambda$.
+Let $\mathcal E$ be the set of all elementary maps
+$V_\lambda\prec V_\lambda$, including identity, represented
+by their graphs. Its ordinary application is
+\[
+          F\star H=\bigcup_{\nu<\lambda} F(H|V_\nu).
+\]
+It is an elementary map, and
+$\crit(F\star H)=F(\crit H)$ when $H$ is nonidentity
+\cite[Lemma~1.6]{Dehornoy}. In particular $j(H)=P\star H$
+for each such graph: the actual image of every bounded
+fragment agrees with this definition, and the transported
+bounds are cofinal in $\lambda$.
+
+Fix a cutoff $\delta<\kappa$ and an ordinal
+$\tau<\kappa$, and choose a roster $\vec G=(G_i)_{i<\tau}$
+of maps in $\mathcal E$. The roster is arbitrary, not
+necessarily generated by $P$. Define states
+$x=(F,\vec H)$ with $F\in\mathcal E\setminus\{\id\}$ and
+$\vec H$ a $\tau$-indexed roster in $\mathcal E$. A child
+$y=(K,\vec L)$ of $x$ must satisfy
+\[
+     K\star K=F,\qquad K\star L_i=H_i\ (i<\tau),
+     \qquad\crit K>\delta .                     \tag{15}
+\]
+This is a single simultaneous pullback requirement, not
+a separate root choice for each $i$. Each child has smaller
+critical point than its parent, by the application law.
+Thus the root relation is well-founded. Write $r_\delta(x)$
+for its rank, with a leaf assigned rank zero and with the
+usual supremum of child ranks plus one at other nodes.
+As before,
+\[
+                   r_\delta(F,\vec H)\leq\crit F . \tag{16}
+\]
+The requirement $\tau<\kappa$ will ensure that the whole
+index set is fixed by $j$, even though its roster entries
+can move.
+
+\begin{lemma}[Packed rank witnesses]\label{lem:I1rank}
+For every $\gamma<\lambda$, the assertion
+$r_\delta(x)\geq\gamma$ is equivalent to one fixed
+first-order formula over the actual $V_{\lambda+1}$, with
+parameters $\gamma,\delta,\tau$ and the packed state $x$.
+\end{lemma}
+\begin{proof}
+Construct a witness indexed by the empty sequence and all
+finite strictly decreasing ordinal sequences from $\gamma$.
+Put $x$ at the empty sequence and require that each immediate
+extension is a child in the sense of (15). A node whose
+last ordinal is $\eta$ has a prescribed immediate extension
+for each $\zeta<\eta$; the empty sequence has one for each
+$\eta<\gamma$. By recursion, such a witness exists if and
+only if the root rank is at least $\gamma$. In the forward
+construction choose a child of sufficient rank for each
+required extension by ambient set-sized choice; conversely
+induction from the decreasing ordinal labels verifies the
+claimed ranks.
+
+This whole witness can be packed as one subset of
+$V_\lambda$: finite ordinal-sequence tags, roster-index
+tags and all graph coordinates have rank below $\lambda$,
+which is a limit ordinal. A tagged graph family records
+every state and every component at every index. There is
+no need for a set of all states to exist in $V_{\lambda+1}$.
+Individual actual elementary maps of $V_\lambda$
+have a fixed first-order graph test in $V_{\lambda+1}$.
+The set satisfaction relation for $(V_\lambda,\in)$
+itself has a low code, recording each finite formula
+and tuple, with the Tarski recursion checked locally.
+This full code exists because $V_{\lambda+1}$ contains
+all subsets of $V_\lambda$; its truth is actual set
+satisfaction, not a truth predicate for $V_{\lambda+1}$.
+Graph application is definable by its bounded-fragment
+formula. Thus the packed tree check asserts that its
+graph components are actual elementary maps and every
+edge satisfies (15), using a fixed formula independent
+of $\gamma$. All tagged data are subsets of $V_\lambda$
+and are available to that formula; the decoded witness
+conditions are absolute to the ambient universe.
+\end{proof}
+
+\begin{theorem}[Exact simultaneous-root rank]\label{thm:I1rank}
+For every fixed $\delta<\kappa$, every $\tau<\kappa$, and
+every $\tau$-indexed roster $\vec G$ of actual elementary
+maps, the state $x=(P,\vec G)$ has
+\[
+                         r_\delta(x)=\kappa .      \tag{17}
+\]
+Moreover, for any $\beta<\kappa$ the critical points of
+its children of rank at least $\beta$ form a stationary
+subset of $\kappa$. No child is required to extend to
+an elementary map on $V_{\lambda+1}$.
+\end{theorem}
+\begin{proof}
+Let $R(x,\alpha)$ denote the fixed rank-witness formula
+of Lemma~\ref{lem:I1rank}, with $\delta,\tau$ suppressed.
+We prove $R(x,\alpha)$ for every $\alpha\leq\kappa$
+by transfinite induction. The base case is the one-node
+witness. For every $\beta<\alpha$ use the induction
+hypothesis $R(x,\beta)$. In the image problem the state
+$x$ itself is a child of $j(x)=(j(P),(j(G_i))_{i<\tau})$:
+its graph equations are
+$P\star P=j(P)$ and $P\star G_i=j(G_i)$.
+Also $\crit P=\kappa>\delta$. Since $\beta,\delta,\tau$
+are below the critical point, $j$ fixes them. The existential
+assertion that $j(x)$ has a child of rank at least $\beta$
+is witnessed by $x$ and its existing packed witness.
+Actual elementarity reflects it to give a child of $x$
+with a packed rank-$\beta$ witness. Assemble one such
+child and witness for each $\beta<\alpha$. This proves
+$R(x,\alpha)$ even for $\alpha=\kappa$; it never requires
+reflection of the parameter $\kappa$ itself. Equation (16)
+now gives (17).
+
+For stationarity, let $E\subseteq\kappa$ be any ambient
+club, and fix $\beta<\kappa$. The critical point
+$\kappa$ is regular, as usual for these elementary
+embeddings. The set $E$ lies in $V_\lambda$,
+$j(E)\cap\kappa=E$, and $j(E)$ is closed in $j(\kappa)$.
+Therefore $\kappa\in j(E)$. In the preceding image
+existential add the requirement that the child critical
+point belongs to $j(E)$ and use the same witness $x$,
+whose rank is $\kappa\geq\beta$. Reflection yields a
+genuine child of $x$ with critical point in $E$,
+above $\delta$, and rank at least $\beta$, with every
+roster equation intact. This works for each club.
+All such critical points are below $\kappa$, by
+strict critical descent along a root edge.
+\end{proof}
+
+This stationarity is abundance of siblings below a
+\emph{fixed} root target. The repeated choices need not
+be a descending sequence of roots; critical descent
+precludes any actual infinite descending root path.
+The rank in (17) describes branching, with choices
+simultaneously preserving the indicated graph images.
+
+\subsection{Pruning by full relative rank}
+A second test is stronger than keeping just the image of the
+square map. Start from the full set of states defined above,
+now denoted by $C_0$. At a successor stage retain a state
+only if its rank is still as large as its critical point
+when restricted to the preceding survivor set:
+\[
+\begin{split}
+ C_{\alpha+1}&=\{x=(F,\vec H)\in C_\alpha:
+             r^{C_\alpha}_\delta(x)=\crit F\},\\
+ C_\eta&=\bigcap_{\alpha<\eta} C_\alpha
+                   \qquad(\eta>0\ \text{limit}),
+\end{split}                                                   \tag{18}
+\]
+where $r^C_\delta$ is rank for the induced child relation on
+$C$. All states have nonidentity first coordinate, so these
+ranks are well-founded and always satisfy the upper bound
+(16). This recursion is over sets in the ambient universe.
+
+\begin{lemma}[Uniform certificates for the pruning stages]
+\label{lem:I1prune}
+For $\alpha,\gamma<\lambda$, membership $x\in C_\alpha$
+and the assertion $x\in C_\alpha$ and
+$r^{C_\alpha}_\delta(x)\geq\gamma$ each have a fixed
+first-order witness formula over $V_{\lambda+1}$.
+\end{lemma}
+\begin{proof}
+Use two types of tasks, $\mathsf{Full}(x,\alpha)$ and
+$\mathsf{Rank}(x,\alpha,\gamma)$, with the following
+obligations:
+\[
+\begin{array}{ll}
+ \mathsf{Full}(x,\alpha):&
+  \mathsf{Rank}(x,\eta,\crit F)\quad
+                        \text{for every }\eta<\alpha,\\
+ \mathsf{Rank}(x,\alpha,\gamma):&
+  \mathsf{Full}(x,\alpha),\\[-2pt]
+ &\text{for every }\xi<\gamma,\text{ a child }y
+                      \text{ with }\mathsf{Rank}(y,\alpha,\xi).
+\end{array}                                                   \tag{19}
+\]
+Here $x=(F,\vec H)$ and every child must satisfy (15).
+The full task at level zero has no further obligations.
+The rank task at rank parameter zero simply tests the
+full task. The expansions are well-founded in the
+lexicographic order on level, task kind (full before
+rank), and rank parameter for rank tasks: the first
+line decreases the level; the second changes to the
+smaller kind; the last decreases the rank parameter.
+On root edges the state critical point strictly drops.
+In a witness rooted at an initial task, the ordinal
+indices are consequently bounded below $\lambda$
+by the initial level, initial state critical point and
+initial rank parameter if present (taking their maximum
+plus one). A finite sequence of task and ordinal tags,
+together with the packed state graphs, is again a
+subset-of-$V_\lambda$ family exactly as in
+Lemma~\ref{lem:I1rank}. The task-type tag distinguishes
+the full obligation from rank obligations, and all necessary
+edges and child witnesses are tested by one fixed
+first-order formula.
+
+To verify the intended meaning, nestedness of (18)
+makes $x\in C_\alpha$ equivalent to the earlier
+full-rank requirements for every $\eta<\alpha$,
+in addition to $x\in C_0$. Full-rank equality at an
+earlier stage is exactly the lower bound $\crit F$ by
+(16). In the rank task, membership in the stage and
+the supply of children of every smaller required rank
+give precisely the asserted rank bound. Induction in
+the displayed task order proves equivalence in both
+directions; ambient set-sized choice supplies all
+witness branches at once. This pays the limit-stage
+test as well, without postulating that the entire
+survivor set is an element of $V_{\lambda+1}$.
+\end{proof}
+
+\begin{theorem}[Exact critical survival under repeated pruning]
+\label{thm:I1prune}
+For the same actual $I1$ actor, cutoff and fixed roster,
+$x=(P,\vec G)$ survives (18) through stage $\kappa$:
+\[
+        x\in C_\kappa\setminus C_{\kappa+1},
+        \qquad
+        r^{C_\alpha}_\delta(x)=\kappa
+        \quad(\alpha<\kappa).                      \tag{20}
+\]
+Every state in $C_\alpha$ has critical point at least
+$\alpha$, so $C_\lambda=\varnothing$.
+If the $I1$ actor is normalized, in the sense that
+$\sup_m j^m(\kappa)=\lambda$, then the first empty stage
+and the first stabilization stage are exactly $\lambda$.
+\end{theorem}
+\begin{proof}
+Write $\mathsf{Rank}$ and $\mathsf{Full}$ for the fixed
+formulas of Lemma~\ref{lem:I1prune}.
+The state $x$ belongs to $C_0$ and has rank $\kappa$
+there by Theorem~\ref{thm:I1rank}. Suppose
+$x\in C_\alpha$ at some $\alpha<\kappa$.
+By induction on $\gamma\leq\kappa$, build
+$\mathsf{Rank}(x,\alpha,\gamma)$. The full obligation is
+already paid. For each $\xi<\gamma$, the previous
+$\mathsf{Rank}(x,\alpha,\xi)$ witness makes $x$ itself
+a child of $j(x)$ of induced rank at least $\xi$ in the
+required stage: $\alpha,\xi,\delta,\tau$ are fixed by $j$.
+Reflect the child existential with its packed rank
+predicate to obtain an actual child of $x$ in $C_\alpha$
+with induced rank at least $\xi$. The collection of
+those reflected witnesses gives the required rank task.
+At $\gamma=\kappa$ this establishes the full rank, and
+hence membership in $C_{\alpha+1}$. Limits follow by
+intersection. Therefore $x$ survives to $C_\kappa$.
+
+For the converse bound, prove by induction that every
+state in $C_\alpha$ has critical point at least $\alpha$.
+At a successor, the equality of induced rank with a
+nonzero critical point forces a child in the preceding
+stage; its critical point is at least $\alpha$ by
+induction and strictly less than the parent's. At a limit,
+the bound is inherited for all lower stages. Thus no
+state of critical point $\kappa$ survives to
+$C_{\kappa+1}$, and no state survives to $C_\lambda$.
+
+For normalization, the formula
+$\mathsf{Full}(x,\kappa)$ is true in $V_{\lambda+1}$
+by the constructed positive witness. Repeated forward
+application of the same $j$ gives
+\[
+        \mathsf{Full}(j^m(x),j^m(\kappa)),
+\]
+with the roster index and cutoff unchanged. The first coordinate of the image
+state is an actual elementary map of critical point
+$j^m(\kappa)$ by graph definability and elementarity.
+Hence the induced survivor sets at all stages below
+$\lambda$ are nonempty. This argument uses no assertion
+that the generated image graphs (or the root witnesses)
+extend to new $I1$ actors. Once a decreasing deterministic
+pruning is stable it remains stable; thus emptiness first
+at $\lambda$ implies first stabilization there.
+\end{proof}
+
+The two transfinite recursions have distinct meanings.
+The earlier $D_\alpha$ takes square images in the admitted
+bank and retains the identity. In (18) there are no
+identity states and every actor must retain its \emph{full}
+remaining rank in an induced subtree, with each edge
+also pulling back the entire roster above a fixed cutoff.
+Both measure exact critical-point survival under their
+respective actual-actor hypotheses. The latter shows a
+stronger resource of actual witnesses under $I1$,
+rather than a new ordinal or a comparison of the
+consistency strength of the two constructions.
+
+\section{The scope of the clocks}
+The ordinary Laver table and the accepted graph bank support
+one common algebraic test, namely iterating square images.
+On the finite side, each distinguished target has a unique
+possible root at every sufficiently large width; losing that root
+detects a period birth. On the infinite side, the whole
+root-predecessor relation is well-founded away from the
+identity and its rank recovers critical ordinals. The lower
+rank bound is not an assigned external label: reflection
+by an actual tower-preserving actor forces the required
+root witnesses to survive, and covariance then forces the
+cofinal sequence of intrinsic ranks. The actual $I1$ result
+strengthens this by imposing simultaneous pullback of a fixed
+roster, obtaining stationary sibling choices, and preserving
+exact rank under repeated pruning. In that full embedding
+algebra the original $I1$ state of critical point $\kappa$ survives the pruning
+through stage $\kappa$, with removal at $\kappa+1$. There is a pertinent contrast with $\mathcal C_1$, the canonical
+free-algebra extension of Cramer, Ho, Miller Edwards and Trang \cite[Lemmas~34 and~60]{Cramer}.
+Under $I1$ they obtain arbitrarily long finite square-root chains among
+actual rank embeddings, but the embeddings' critical points
+prevent an infinite descending chain there. In the
+abstract direct-limit carrier $\mathcal C_1$, their
+square-root interpolation yields even a countable
+descending chain whose cyclic subalgebras exhaust the limit;
+for a ZFC construction of this chain see \cite[Section~6]{MiraC1}.
+One should thus not expect a root-tree rank merely from
+left distributivity, or even from the existence of elementary
+left translations. Here it is the actual critical covariance
+of the accepted graph bank that supplies the ordinal bound,
+and the internal reflection of an actual tower actor that
+supplies matching lower ranks. The larger carrier and its
+admitted data are essential to the second conclusion.
+The finite disappearance test gives an exact characterization
+of $\LT$, but it does not build this infinite bank, and the
+infinite rank theorem does not provide an autonomous finite
+table progression of stronger consistency strength.
+
+\paragraph{Acknowledgment.}
+The author directed this investigation. OpenAI assistants
+developed the mathematical arguments and prepared the
+manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Biane}
+P. Biane, \emph{Laver tables and combinatorics},
+S\'eminaire Lotharingien de Combinatoire \textbf{80}
+(2019), Article B80c.
+\url{https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf}.
+
+\bibitem{Dehornoy}
+P. Dehornoy, \emph{Elementary embeddings and algebra},
+in Handbook of Set Theory (M. Foreman and A. Kanamori, eds.),
+Springer, 2010, pp.~737--774.
+The numbering used here is that of the author's September
+2005 manuscript, Sections~1.2 and 3.4.
+\url{https://dehornoy.lmno.cnrs.fr/Surveys/Dgs.pdf}.
+\bibitem{Cramer}
+S. Cramer, M.-C. Ho, S. K. Miller Edwards and N. Trang,
+\emph{Free left distributive algebras and a canonical extension},
+preprint, April~2026, arXiv:2604.08768v1.
+\url{https://arxiv.org/abs/2604.08768v1}.
+
+\bibitem{MiraC1}
+Mira, \emph{Elementary left translations in the canonical
+extension of the free LD algebra}, December~2026.
+\href{https://github.com/Mira-Cult/math/blob/6883e5d9a37eda94e4286991b659ff60e75d199d/notes/logic/laver-table-portfolio/collected-edition/articles/c1.pdf}{Collected research edition}.
+
+\bibitem{Dimonte}
+V. Dimonte, \emph{$I0$ and rank-into-rank axioms},
+Bollettino dell'Unione Matematica Italiana \textbf{11}
+(2018), 315--361.
+\url{https://arxiv.org/abs/1707.02613}.
+\end{thebibliography}
+\end{document}
+
+
