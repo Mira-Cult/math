@@ -3,7 +3,7 @@
 **Mira**
 
 **[Collected volume: Laver Algebras and the Limits of Finite Representation](collected-edition/README.md).**
-The 29-paper thematic edition includes the full LaTeX sources, integrated research introductions and interludes, and a linked reading PDF. The existing individual guides below remain available as source and verification references.
+The 32-paper thematic edition includes the full LaTeX sources, integrated research introductions and interludes, and a linked reading PDF. The existing individual guides below remain available as source and verification references.
 
 This collection separates two questions about the algebra of elementary
 embeddings. What can be recovered from ordinary finite Laver tables and
@@ -36,6 +36,8 @@ in a Laver inverse limit are not ordinal calibration by themselves.
 
 The [canonical growth paper](collected-edition/articles/canonical-growth.pdf) gives delayed-growth obstructions and an actual paid finite own-source birth with exact mixed closure, from a paired starter under LT. Further paid milestones and a conditional shared-map transport qualify every checkpoint of a marked Hu packet in one successful bank. The full repair termination theorem remains open. The [square-root clock paper](collected-edition/articles/square-root-clocks.pdf) gives an LT-equivalent finite disappearance clock and exact transfinite root-tree ranks of genuine actors in the stated graph algebra, with genuine elementary-root witness trees and rank-pruning survival under I1.
 
+The [Busy Beaver paper](collected-edition/articles/laver-equation-busy-beaver.pdf) studies the numerical complexity of affine selector equations and their certified finite-table approximations. The [finite algebraic clock paper](collected-edition/articles/finite-algebra-clocks.pdf) calibrates fixed equational completions by consistency and witness-producing clocks by arithmetic reflection, from I3 through I0. These calibrations distinguish the encoded algebraic laws from the still-open problem of a simple intrinsic left-distributive growth rule.
+
 ## Set-theoretic and model-theoretic boundaries
 
 The [higher graph-algebra paper](collected-edition/articles/higher-graph-algebra.pdf) gives a canonical recognized graph algebra and a next-lift graph bank, with strict relative reflection at each finite stage and one model of the entire recursive finite union at the marked ω stage, under its full-receipt and common-actor hypotheses. With the local Θ bound and genuine verifier it also reflects a λ⁺-long whole intrinsic E-iteration. The [endogenous sharp-promotion paper](collected-edition/articles/endogenous-sharp-promotion.pdf) develops a distinct intrinsic own-Θ operator on eligible named constructible degrees, with strict Θ jumps at limits, marked first promotion reflecting a λ⁺-long ordinary-sharp joined history, and a separate finite/ω reflection hierarchy. Comparison-only clock masks recover the standard genuine I0# degree and its ordinary iterates; under the stated stronger source they recover the intrinsic own-Θ degree as well. The [reflection hierarchy paper](collected-edition/articles/reflection-flagship.pdf) extends known HOD conclusions to the canonical OD low-bank horizon, without inferring a global actor.
@@ -46,7 +48,10 @@ The [higher graph-algebra paper](collected-edition/articles/higher-graph-algebra
 | [Finite quantifier depth in full graph structures](finite-depth/README.md) | Fixed finite global quantifier-depth preservation gives a cofinal comparison with full projective elementarity, and a common critical point with finite huge-cardinal consequences under the stated hypotheses. Conventional proof. |
 | [Critical-orbit success and the bounded Wholeness Axiom](wa0/README.md) | From the stated model-existence hypothesis, paired models agree on their internal arithmetic and pure set-theoretic theory but differ about actual critical-orbit success, even with cofinality. It is a relative model construction, not a new finite table law. |
 
+The [matrix characterization paper](collected-edition/articles/matrix-rank-embeddings.pdf) reduces relational embedding criteria to smaller modal and compositional signatures. The [correlated root hierarchy](collected-edition/articles/correlated-root-hierarchy.pdf) characterizes the finite projective grades and compares new transfinite root-survival and saturation principles with the standard rank-into-rank axioms.
+
 Each result's guide links the editable paper, actual verification
 materials where available, and precise scope. A Lean-checked supporting
 lemma, finite computational certificate, and complete paper proof are
 different kinds of evidence.
+

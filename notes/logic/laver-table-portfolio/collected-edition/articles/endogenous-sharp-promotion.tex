@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,geometry}
 \geometry{margin=1in}
 \usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{\(\bullet\)}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -22,7 +23,7 @@
 \maketitle
 \setlength{\emergencystretch}{2em}
 \begin{abstract}
-We define a partial operation \(E\) on predicates \(P\subseteq A=V_{\lambda+1}\) that iterates genuine relative sharps for a length determined by the old universe: the full prewellorder horizon \(\Theta_P\) of \(L(A,P)\). The operation strictly increases that horizon and commutes with elementary pullback to a smaller rank, even when quotient indices move. Horizon growth alone is an ordinal inequality. When a normalized elementary embedding survives promotion, we obtain conditional strict arithmetic reflection for finite iterates and whole histories. Ultraexactingness below a measurable cardinal gives a sufficient upper hypothesis. A bank-free variant is an inflationary monotone operator on eligible constructible degrees, with strict horizon growth at every limit. Its first full named-actor theory reflects the finite joined-sharp union and a canonical \(\lambda^+\)-height joined-sharp benchmark, including \(I0^\#\); its natural-limit theory reflects the finite promotion ladder. At the same height, the usual \(I0^\#\) benchmark is equivalent to a larger named universe with a normalized elementary selfembedding admitting a cofinal roster of fixed ordinal labels below the old horizon. Canonical countable prewellorder comparisons recover exactly one genuine-sharp degree when their upper root is Icarus; finite and countable comparison towers recover the corresponding ordinary joined-sharp hierarchy. Under fixed-seed ultraexactness and a higher measurable, iterating these comparisons through the old horizon recovers the bank-free promotion degree itself. No finite Laver multiplication procedure for the genuine sharp inputs is asserted.
+We define a partial operation on relative constructible universes \(L(V_{\lambda+1},P)\) that iterates genuine relative sharps for a length determined by the input itself: the supremum \(\Theta_P\) of ordinals onto which \(V_{\lambda+1}\) maps in that universe. The operation is monotone on eligible constructible degrees and strictly increases the horizon, including at limits. A surviving elementary embedding turns this ordinal growth into arithmetic reflection: the first promotion reflects the finite joined-sharp hierarchy, a canonical \(\lambda^+\)-length joined-sharp history, and \(I0^\#\). Taking one more genuine sharp before recomputing the next horizon gives a second hierarchy, whose successive theories reflect their predecessors. We prove these comparisons by reconstructing lower histories inside the promoted class and retaining them, together with a low embedding graph, in a transitive set model in a forcing extension. Cofinal prewellorder comparisons also recover individual sharp degrees and finite or countable sharp towers. We align the own-horizon histories with named stages of Woodin's \(E^0\) sequence, retaining its proper-envelope requirement. Ultraexactingness with a higher measurable cardinal supplies a sufficient upper hypothesis.
 \end{abstract}
 \section{Who sets the length of a sharp iteration?}
 Above $I0$, large-cardinal hypotheses at a rank-into-rank height $\lambda$ are commonly organized by adjoining a predicate $P\subseteq A=V_{\lambda+1}$ and asking for elementary embeddings that respect it. A natural way to strengthen $P$ is to iterate the relative sharp. Such an iteration needs a length, and the usual choices ($\omega$, $\lambda$, or some other ordinal fixed from outside) are external to the object being iterated. This paper asks two questions. Can the length be read off the previous universe itself? And when does a longer sharp history yield more consistency strength, rather than merely a larger ordinal?
@@ -94,6 +95,12 @@ We work in ambient $\ZFC$, and our results are relative set theorems. The finite
 
 \paragraph{Organization.}
 Section~2 fixes the point domain, the sharp and the bank. Section~3 defines $E$ and proves horizon growth. Section~4 proves the pullback theorem, and Section~5 derives reflection for finite iterates. Section~6 treats the two whole-history variants, Section~7 compares the first step with the usual sharp hierarchy, and Section~8 gives the upper bound. Section~9 bounds the witness alphabet. Section~\ref{sec:intrinsic-e} introduces the bank-free intrinsic degree operator, calibrates its first axiom against finite and successor-cardinal joined-sharp histories, and treats the natural-limit reflection ladder. Section~\ref{sec:rank-clocks} then gives an exact ordinal-comparison characterization of the ordinary sharp hierarchy and a sufficient source for the comparison version of own-horizon promotion.
+Section~\ref{sec:repeat-own-horizon} then compares two ways to
+restart a completed promotion: taking the last limit degree as
+the next input, or adjoining its next sharp first. The latter
+gives the strict extra-sharp reflection hierarchy. Finally,
+Section~\ref{sec:standard-horizon} places these histories in
+the named regime of Woodin's standard $E^0$ sequence.
 
 \section{The point domain, sharps, and the stage bank}
 This section collects three ingredients: the point domain and its embeddings, the genuine sharp with its pullback behavior, and the bank $G(F)$ that will later supply truth predicates.
@@ -1679,11 +1686,468 @@ as a set. The comparison formulation therefore agrees
 with the stated intrinsic promotion on named degrees
 without implying pointwise fixedness of the transfinite roster.
 
+\section{Repeating the promotion after its next sharp}
+\label{sec:repeat-own-horizon}
+
+There are two distinct ways to use the first intrinsic promotion
+as the starting point of the next one. In Section~\ref{sec:intrinsic-e}
+we compute the new horizon at the last limit mask. Here we take
+one more genuine sharp \emph{before} computing it. The distinction
+matters: the sharp strictly raises the horizon, and an actor now
+has to preserve the entire enlarged history.
+
+Retain the genuinely named degree $K(P)$, the exact receipt
+semantics and the canonical history in
+Definition~\ref{def:eint}. For a low root $P$ write
+\[
+  F(P)=\operatorname{tag}\bigl(E_{\rm int}(P),
+                                  S_{E_{\rm int}(P)}\bigr).
+\]
+The domain of $F$ requires both the full intrinsic promotion and
+this next genuine sharp. It is still a partial operator on degrees:
+Theorem~\ref{thm:eint-deg} and equal-degree genuine-sharp recoding
+show that it has the same output degree on equivalent eligible
+representatives. No new rank height enters its definition.
+
+Set $P^*_0=\varnothing$, $P^*_{i+1}=F(P^*_i)$ and
+$\delta_i^*=\Theta_{P_i^*}$ whenever these histories are defined.
+For example, in the first two steps the inputs and outputs are
+\[
+\begin{array}{c|c|c}
+\text{input} & \text{length of inner history}
+             & \text{next input}\\ \hline
+\varnothing & \Theta_{\varnothing} &
+       \operatorname{tag}(R^{\varnothing}_{\delta_0^*},
+                     S_{R^{\varnothing}_{\delta_0^*}})\\
+P_1^* & \Theta_{P_1^*} &
+       \operatorname{tag}(R^{P^*_1}_{\delta_1^*},
+                     S_{R^{P^*_1}_{\delta_1^*}})
+\end{array}
+\]
+The second horizon $\delta_1^*$ is strictly greater than the
+horizon of $E_{\rm int}(\varnothing)$, by the genuine-sharp
+decoder. Thus this is a different recursion from taking
+$E_{\rm int}$ twice.
+
+\begin{definition}[A survivor of the extra-sharp promotions]
+For a positive integer $n$, the theory $\mathcal G_n$ over
+$\ZFC$ asks for a normalized height $\lambda$, the entire genuine
+history of the first $n$ applications of $F$ to the empty mask,
+and one normalized elementary selfembedding of $K(P_n^*)$
+fixing both named roots $A,P_n^*$. Use the actual low scalar
+factor of the named actor, with well-founded collapse and exact
+named root fixation, as the set witness for the class assertion
+(cf.\ the named matrix formulation \cite{matrix}).
+Write $\mathcal V^*=\mathcal G_1$. This theory does not require
+the further genuine sharp $S_{P_1^*}$.
+All inner histories are sets, with the same genuine verifier
+at every successor. The axiom is uniform in the numeral $n$.
+\end{definition}
+
+The use of the full extra-sharp named degree is important.
+In $\mathcal U_1$, the actor must preserve the true signs of the
+sharp of the last limit root; in $\mathcal V^*$ the actor itself
+acts on the constructible degree containing that sharp.
+The latter entails the former, by restriction to the first
+component of the tagged mask and true-sign preservation.
+The next outer step of $\mathcal G_n$ supplies genuine receipts
+of two further named degrees. These give a transitive rank
+model witnessing the preceding entire assertion.
+
+\begin{lemma}[Reconstructing the full history at a bank limit]
+\label{lem:repeat-bank-limit}
+Fix a named input $K(P)$ and form its bank
+$N=\mathcal P(A)\cap K(P)$. Write $C(N)$ for the completed
+bank of $K(\operatorname{tag}(P,S_P))$, when the genuine sharp
+exists. Then $C(N)$ depends only on $N$ in the named regime.
+At a nonzero limit $\gamma\leq\Theta_P$ take the full low bank
+of the relative constructible class generated by the union of
+all prior banks, rather than their mere union. Starting at
+$N$ and using $C$ at successors, the positive finite stage
+$m$ has degree $K(R^P_{m-1})$; the infinite stage $\gamma$
+has degree $K(R^P_\gamma)$. The extra step at $\Theta_P+1$
+therefore has degree $K(F(P))$.
+\end{lemma}
+\begin{proof}
+In a named degree $K(P)$ the full low bank contains $P$ and
+the transitive carrier is recoverable from it. Consequently
+it determines the named degree itself. At a successor use
+equal-degree genuine-sharp recoding. For a nonzero limit let
+$U$ be the union of the earlier banks. The class $L(U)$
+contains the first genuine sharp and decoder $d_P$, every
+previous low root and every sharp receipt required at a
+successor below the limit. Starting with the first root and
+the canonical decoder, run the fixed genuine verification
+recursion in $L(U)$. At successors its true receipts are the
+stored ones; at limits the earlier roster supplies the exact
+aliased mask. Unique values and Replacement reconstruct
+the indexed history as a single set. The resulting root
+$R^P_\gamma$ thus belongs to $L(U)$.
+Conversely $K(R^P_\gamma)$ recovers the entire indexed roster.
+It forms the full earlier banks by relative constructibility,
+and their union $U$ by Replacement and Union. This proves
+$L(U)=K(R^P_\gamma)$ and finishes the ordinal induction.
+\end{proof}
+
+This lemma also explains why an automorphism condition on
+a completed bank should not be imposed separately at each
+transfinite index. The history and the final ordinal are
+canonically recovered as sets, but intermediate ordinal
+indices need not be fixed. If a common actor maps an index
+$\xi$ to $J(\xi)$, it maps the corresponding intermediate
+root to the one with index $J(\xi)$.
+
+\begin{theorem}[Strict reflection from the next extra-sharp promotion]
+\label{thm:repeat-reflection}
+For each $n\geq 1$, $\mathcal G_{n+1}$ entails $\mathcal G_n$
+at the same height. In an ambient set-forcing extension
+it gives an actual transitive set model of $\mathcal G_n$.
+In particular in the ground,
+\[
+  \mathcal G_{n+1}\ \Longrightarrow\ 
+  \RFN_{\rm arith}(\mathcal G_n).
+\]
+For $n=1$ this is the comparison of $\mathcal G_2$ with
+$\mathcal V^*$. The latter already entails $\mathcal U_1$
+and hence reflects $\ZFC+I0^\#$.
+\end{theorem}
+\begin{proof}
+The top named degree recovers the preceding complete histories
+from the canonical roots and their stored receipts, using
+Lemma~\ref{lem:repeat-bank-limit}. The initial empty mask,
+$A$ and the defining formulas are fixed by the final actor
+$J$. The entire history and each terminal root at a natural
+outer index are therefore fixed. The restriction of $J$ to
+$K(P_n^*)$ is elementary, by relativization to those named
+parameters, and it preserves the same low critical sequence.
+This directly entails $\mathcal G_n$; there was no choice of
+a separate low actor at the earlier stage.
+
+To obtain reflection, consider the first two genuine
+successors in the \emph{last} inner history, which begins
+at $P_n^*$. Put
+\[
+   Q=\operatorname{tag}(P_n^*,S_{P_n^*}).
+\]
+The initial root of that history is $Q$ and the next
+stores its genuine sharp $S_Q$. These stages precede
+the last inner limit. They and their actual receipts are
+recovered from the last fixed mask, and hence fixed by $J$.
+The named degree $K(Q)$ already contains the entire
+required lower history, the true receipt $S_{P_n^*}$,
+and the actual normalized graph on
+$\operatorname{TC}(\{A,P_n^*\})$. For the graph, the low
+code $q=J|V_\lambda$ belongs to the full $A$; its action
+on $A$ is recovered by bounded cuts as in
+Lemma~\ref{lem:eint-recover}. Adding the fixed roots gives
+the named graph and its exact sign preservation follows
+from fixation of $S_{P_n^*}$.
+
+Use $S_Q$ to take a sufficiently large genuine limit-slot
+elementary set cutoff of $K(Q)$ (equivalently the transitive
+term hull used in Theorem~\ref{thm:eint-reflect}).
+With the literal set cutoff all lower data are already
+literal sets of that model; with the hull the collapse
+fixes them. Indeed every low point belongs to the hull
+and each stored decoder onto its inner horizon ensures
+all ordinals of that history belong to it. All lower masks,
+receipts and indexed histories, not just a finite subhistory,
+are consequently retained.
+
+For clarity, the same-height choice-forcing step uses the
+ambient full set of partial maps from $\lambda^+$ to $A$
+with domain of cardinality at most $\lambda$, ordered by
+extension. Each such condition has an $A$-point code: list
+at most $\lambda$ pairs of positions and values, encode the
+positions by low wellorders and pack the list into a subset
+of $V_\lambda$ using finite rank-preserving tags. The same
+decoder in the lower named class and its set cutoff recovers
+every ambient condition. Thus the forcing of the cutoff is
+the full ambient forcing. It is $<\lambda^+$-closed by
+unions; it adds no subset of $V_\lambda$, preserving the
+full $A$ and every retained low predicate. An ambient generic
+is also generic over the cutoff. Its union wellorders $A$
+by least preimages. The cutoff, whose sets are internally
+constructible from its named base, then satisfies Choice
+in the extension: its base and generic are wellorderable,
+and its forcing names are constructible from the base.
+
+This transitive set extension has the same internal ordinal
+height. Relative constructible stages from the retained low
+roots agree at every internal ordinal; actual receipt
+verification on bounded label systems remains valid. In
+particular the whole earlier history satisfies the same
+genuine verifier, and its full old mask banks and horizon
+decoders remain exact. The retained low graph and fixed
+root conditions give the named class actor internally via
+the genuine term interpretation and named factorization.
+The cutoff extension thus satisfies $\mathcal G_n$, including
+its entire earlier genuine history and actor assertion.
+It has the true natural numbers. Applying set-model
+soundness to arbitrary finite proofs of arithmetic sentences
+and using forcing absoluteness gives the displayed
+arithmetic reflection in the ground.
+
+Finally, $\mathcal V^*$ supplies the whole first intrinsic
+history, its final true receipt as a slice, and an actor
+fixing both slices. Its restriction to the first slice's
+named class preserves that receipt, giving $\mathcal U_1$.
+Apply Theorem~\ref{thm:eint-finite-sharp}.
+\end{proof}
+
+Under consistency of the upper theory the reflection in
+Theorem~\ref{thm:repeat-reflection} gives strict relative
+proof strength, by G\"odel's second incompleteness theorem.
+No additional measurable hypothesis is part of
+$\mathcal G_n$. As a sufficient source, the fixed-seed
+1-ultraexactness with a higher measurable from
+Section~\ref{sec:rank-clocks} gives all the genuine low
+receipts. Each canonical finite terminal mask is ordinal
+definable from the original fixed seed and the rank height,
+so \cite[Corollary~3.25]{ABL} supplies its strong Icarus
+actor. This is the same external upper hypothesis for
+every fixed finite $n$.
+
+\section{Comparison with the standard above-\texorpdfstring{$I0$}{I0} hierarchy}
+\label{sec:standard-horizon}
+
+Woodin's $E^0$ sequence is another way to organize
+successive relative constructible degrees at a fixed
+rank-into-rank height. We use the conventions described
+in \cite[Definitions~2.5--2.6 and the discussion following
+Definition~2.6]{DimonteLD}. The sequence starts with the
+low bank of $L(A)$, and a limit stage takes the low bank
+of the class generated by the union of its earlier banks.
+At a successor of a \emph{named} degree $L(A,Y)$ it
+adjoins the genuine sharp of the named root; this includes
+the named-limit successor case of Woodin's theorem cited
+there. The full standard definition has additional clauses
+for nonnamed limits. In particular it requires each
+standard stage's bank to lie in a named class admitting a
+proper elementary selfembedding with critical point below
+$\lambda$. Properness includes the weak ultrapower factor
+condition and membership of the countable orbit of each
+old low-bank object in the named class.
+
+Denote by $\mathcal S_\eta$ the existence of the marked
+standard stage $E^0_\eta$ at the given height, in these
+conventions. An index may be a canonical ordinal computed
+from the marked height. We will compare the named regimes,
+using genuine sharp semantics as above. The proper-envelope
+condition is retained explicitly in the reverse comparisons;
+we do not identify properness with arbitrary elementary or
+weakly proper named action.
+
+\subsection{The first adaptive horizon}
+
+Put $\delta=\Theta_\varnothing$ and $R_\xi=R^{\varnothing}_\xi$.
+Whenever the standard sequence exists through the indicated
+stages $\eta\leq\delta$, its degree agrees with the following
+explicit history:
+\[
+\begin{array}{c|c}
+\text{standard stage} & \text{relative constructible degree}\\ \hline
+0 & K(\varnothing)\\
+m\;(0<m<\omega) & K(R_{m-1})\\
+\eta\;(\omega\leq\eta\leq\delta) & K(R_\eta)\\
+\delta+1 & K(\operatorname{tag}(R_\delta,S_{R_\delta}))
+\end{array}
+\]
+The last line applies if the standard sequence reaches
+$\delta+1$. At positive finite stages the shift of one is
+because $R_0$ already contains the first genuine sharp.
+At the first infinite limit the two indexings align.
+The new ingredient is that all these limits are named.
+
+\begin{proposition}[Named alignment and proper envelopes]
+\label{prop:standard-horizon}
+For the first own horizon, the degree table above holds
+whenever the indicated standard stages exist. In particular
+$\mathcal S_{\delta+1}$ entails $\mathcal V^*$ and hence
+$\mathcal U_1$ at that height.
+Conversely $\mathcal U_1$ with a proper named envelope
+containing the whole bank of $K(R_\delta)$ entails
+$\mathcal S_\delta$, and $\mathcal V^*$ with a proper named
+envelope containing the whole bank of $K(P_1^*)$ is equivalent
+to $\mathcal S_{\delta+1}$.
+\end{proposition}
+\begin{proof}
+Named successor degrees agree by the standard named
+sharp rule and equal-degree genuine-sharp recoding. At
+each limit $0<\eta\leq\delta$ the whole earlier indexed
+history is reconstructed in the class generated by the
+union of the earlier banks, using the canonical first
+decoder $d_\varnothing$ and the stored true receipts.
+Lemma~\ref{lem:repeat-bank-limit} proves equality of the
+two named degrees. This also verifies the named continuation
+condition at limits, rather than assuming that an arbitrary
+union of classes has a single low generator.
+
+From $\mathcal S_{\delta+1}$ choose its actual proper named
+envelope. It contains all the earlier banks and true
+receipts. With the canonical full genuine history verifier,
+it recovers the entire history and its next receipt,
+starting from the fixed domain $A$ and
+$\delta=\Theta_{L(A)}$. Those definitions make the top
+named root $P_1^*$ fixed by the envelope actor. Restrict
+that actor to $K(P_1^*)$; its low normalized action gives
+the named scalar witness by Woodin's factorization theorem
+\cite[Theorem~2.4]{DimonteLD}. This is $\mathcal V^*$
+and the earlier restriction gives $\mathcal U_1$.
+
+Conversely, from the explicitly joined history form the
+actual banks of the displayed degrees. They obey the standard
+initial, named successor and limit clauses, including
+the named limit continuation and the required earlier-bank
+surjection from $A$ at the next genuine-sharp degree.
+For the latter, the complete genuine receipt supplies all
+finite-name aliases of the old bank, as in
+Proposition~\ref{prop:int-limit-jump}. The presence of a
+proper named envelope containing the entire terminal bank
+pays the standard proper-envelope condition for every
+earlier stage as well. The maximal canonical sequence
+therefore reaches the displayed terminal stage. This
+provides the reverse implications with the stipulated
+envelope; it does not require that intermediate ordinal
+indices be fixed pointwise.
+\end{proof}
+
+The proper-envelope qualification is about the source of
+the standard-stage existence, not about the reflection
+argument of Theorem~\ref{thm:repeat-reflection}. In particular
+a true extra-sharp receipt in an ambient universe is not
+itself a proper embedding of its named degree. The
+reflection arguments below use only the genuine named
+actors of the stated theories.
+
+\subsection{Two extra sharps give a lower transitive model}
+
+For $k\geq 0$ put $B_0=R_\delta$ and
+$B_{k+1}=\operatorname{tag}(B_k,S_{B_k})$.
+Let $\mathcal W_k$ be the theory over $\ZFC$ requiring
+the genuine first own-horizon history followed by the
+indicated $k$ joined successors, and a normalized fixed-root
+named actor on $K(B_k)$. No genuine sharp of its final
+named root is an additional requirement.
+Thus $\mathcal W_1=\mathcal V^*$, while $\mathcal W_0$
+does not require the additional sharp of its last root
+that $\mathcal U_1$ requires.
+
+\begin{theorem}[Reflection along genuine successor degrees]
+\label{thm:standard-gap-two}
+For each finite $k$,
+\[
+  \mathcal W_{k+2}\Longrightarrow
+                   \RFN_{\rm arith}(\mathcal W_k).
+\]
+Also $\mathcal W_2$ reflects $\mathcal U_1$.
+At standard stages $\delta+k$, the same named degree
+alignment holds. Consequently $\mathcal S_{\delta+k+2}$
+implies the displayed reflection of $\mathcal W_k$.
+\end{theorem}
+\begin{proof}
+In $\mathcal W_{k+2}$ restrict the common actor to the
+fixed earlier root $B_k$. The next root $B_{k+1}$
+contains $B_k$ and its genuine sharp. Thus $K(B_{k+1})$
+admits the entire earlier history, its final true receipt,
+and the reconstructed graph of the lower actor. The next
+true receipt $S_{B_{k+1}}$ is present in $B_{k+2}$.
+Exactly the cap and same-height choice-forcing proof of
+Theorem~\ref{thm:repeat-reflection}, now with cap degree
+$K(B_{k+1})$, gives a transitive set model satisfying
+the entire $\mathcal W_k$ assertion and the stronger
+receipt requirement $S_{B_k}$ with its sign actor.
+When $k=0$ this latter assertion is $\mathcal U_1$.
+Arithmetic absoluteness gives both reflection statements.
+The standard-stage alignment follows for the $k$
+successors by the ordinary named sharp rule, and an
+actual proper named envelope for the terminal standard
+stage gives the indicated top actor by restriction.
+\end{proof}
+
+The gap of two in this theorem has a specific origin.
+The first extra sharp supplies the lower actor's receipt
+\emph{inside} the cap degree. A further sharp lets us
+take the elementary cap of that degree. The proof does
+not identify adjacent consistency strengths.
+
+Let $B_\omega=\operatorname{tag}_{k<\omega}B_k$. Define
+$\mathcal W_\omega$ by the full actual joined history
+and a normalized fixed-root actor on $K(B_\omega)$, with
+no additional sharp of this final root. This natural
+join corresponds to the named limit stage $\delta+\omega$:
+the actual relative class generated from the union of all
+finite named banks reconstructs the entire genuine
+finite-successor roster by natural recursion, and the
+join conversely reconstructs the union. Hence
+$\mathcal S_{\delta+\omega}$ entails
+$\mathcal W_\omega$ by restriction of the proper envelope
+actor.
+
+\begin{corollary}[Reflection of the recursive successor union]
+The theory $\mathcal W_\omega$ implies
+\[
+  \RFN_{\rm arith}\left(\bigcup_{k<\omega}\mathcal W_k\right).
+\]
+If the true $S_{B_\omega}$ also exists and the actor
+survives on the corresponding next sharp degree, then
+there is one transitive set model of that whole union
+in an ambient set-generic extension.
+\end{corollary}
+\begin{proof}
+The common actor fixing the natural join restricts to
+every finite named root. Any proof from the recursive
+union uses finitely many axioms of its marked theories;
+extract their largest index $k$. The uniform gap-two
+cap argument at $k+2$ yields a model of all those axioms.
+Ordinary proof soundness and arithmetic absoluteness
+give the first assertion uniformly in the proof code.
+With the next true receipt present, use the cap of
+$K(B_\omega)$ itself. The entire natural-indexed roster,
+actual lower receipts and low graphs are recovered
+there from the join. As in the intrinsic limit reflection
+proof these remain literal through the cap and
+same-height forcing; the uniform verifier gives a
+single lower model for all natural indices.
+\end{proof}
+
+\subsection{Recomputing the standard horizon}
+
+The same alignment applies to a new input already at a
+named standard stage $\alpha$. Suppose its horizon is
+$\eta$, with $\alpha<\eta$.
+At the new finite positive stages the indices are
+$\alpha+1+m$ for $m<\omega$; at an infinite index
+$\beta\leq\eta$ they are $\alpha+\beta$.
+The limit argument of Lemma~\ref{lem:repeat-bank-limit}
+applies with the new first genuine sharp and its decoder,
+not with the old input's decoder. As $\eta$ is an
+infinite initial ordinal of the named class, the ordinal
+identity $\alpha+\eta=\eta$ holds in that class and is
+absolute. Therefore the completed own-horizon limit is
+at the newly computed standard horizon $\eta$, and the
+extra-sharp output is at $\eta+1$, whenever the indicated
+standard sequence and proper envelopes exist.
+
+In particular, starting with the standard input at
+$\delta+1$, the extra-sharp operation $F$ recomputes its
+horizon
+\[
+                \eta=\Theta_{L(E^0_{\delta+1})}
+\]
+and aligns its completed second top with
+$E^0_{\eta+1}$. This is the adaptive index of
+$\mathcal G_2$. The same comparison iterates for fixed
+finite outer lengths. The proper-envelope guard concerns
+the comparison to Woodin's maximal sequence; the intrinsic
+recursion and the relative arithmetic reflection theorem
+need no such extra comparison.
+
 \section{Conclusion}
 The operation uses a specific invariant of the preceding relative universe, the complete admitted prewellorder horizon, in place of a prescribed external number of iterations. To compare two stages, ask which elementary map survives. Growth
 gives an ordinal inequality. Pullback identifies the lower history.
 Reflection requires the smaller model constructed from the surviving
-map. The upper comparison uses an existing large-cardinal hypothesis, and no reverse comparison with it is asserted. The bank-free operation makes degree comparison intrinsic, with strict leaps at every limit. Its first promotion reflects the finite joined-sharp union and a canonical successor-cardinal history; its natural limit reflects the entire finite promotion ladder in one transitive model in a set-generic extension. The comparison construction shows that the usual sharp degrees admit an exact description by cofinal prewellorder ranks and, under a fixed-seed ultraexact source with a higher measurable, that a whole own-horizon comparison history has the same named degree as the intrinsic operation. This gives an ordinal-comparison presentation of the degrees rather than a new claim of consistency strength. The marked reflection theories remain distinct; their exact relative placement beyond the stated comparisons is open.
+map. The upper comparison uses an existing large-cardinal hypothesis, and no reverse comparison with it is asserted. The bank-free operation makes degree comparison intrinsic, with strict leaps at every limit. Its first promotion reflects the finite joined-sharp union and a canonical successor-cardinal history; its natural limit reflects the entire finite promotion ladder in one transitive model in a set-generic extension. Adjoining the next genuine sharp before recomputing the following horizon gives a strictly reflecting sequence of finite extra-sharp promotions. The canonical named histories also agree with the corresponding early degrees of Woodin's $E^0$ sequence: the first adaptive limit has index $\Theta_{L(A)}$, and taking its next sharp gives the next standard named degree whenever there is a proper envelope. At the second extra-sharp promotion the index is recomputed from that first extra-sharp degree. The comparison construction shows that the usual sharp degrees admit an exact description by cofinal prewellorder ranks and, under a fixed-seed ultraexact source with a higher measurable, that a whole own-horizon comparison history has the same named degree as the intrinsic operation. This gives an ordinal-comparison presentation of the degrees rather than a new claim of consistency strength. The marked reflection theories remain distinct; their exact relative placement beyond the stated comparisons is open.
 
 Readers who approach rank-into-rank embeddings through the algebra of finite Laver tables may ask whether the sharps used here, or the survival of a low actor, can be computed on that side. A deterministic finite Laver table recurrence producing the genuine sharp inputs, or predicting survival of a low actor, would be an additional theorem. The present operation gives an exact semantic target for such a recurrence.
 
@@ -1701,6 +2165,9 @@ Readers who approach rank-into-rank embeddings through the algebra of finite Lav
 \emph{Generalized Descriptive Set Theory at Singular Cardinals of Countable Cofinality},
 \href{https://arxiv.org/abs/2511.16188}{arXiv:2511.16188} (2025).
 
+\bibitem{DimonteLD} V. Dimonte, \emph{LD-algebras beyond $I0$},
+\href{https://arxiv.org/abs/1701.01343v2}{arXiv:1701.01343v2},
+Definitions~2.5--2.6 and Theorems~2.4, 2.7.
 \bibitem{Dimonte} V. Dimonte, \emph{\(I0\) and rank-into-rank axioms},
 \href{https://arxiv.org/abs/1707.02613v1}{arXiv:1707.02613v1} (2017), Section~10.
 \bibitem{highergraph} Mira, \emph{Graph Algebras and Numerical Separation Beyond I0},

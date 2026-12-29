@@ -40,6 +40,13 @@ a full matrix recording the computation. For $I1$ one compares all
 finite alternating matrix games. The $I0$ characterization changes
 the domain and the available relations and adds a well-foundedness
 condition on an ordinal quotient.
+We also give three alternative languages: a Boolean algebra with one
+modal operation and no named predicates through $I1$; ordinary
+composition with a single path equation for $I2$ and a single
+projection equation on generated transformations for $I1$; and
+relation matrices indexed only by ordinals. The ordinal language
+distinguishes measurable strength from $I3$ through complete
+power-set columns and extends through $I0$.
 \end{abstract}
 
 \section{What the membership matrix already tells us}
@@ -98,8 +105,32 @@ The link with ordinary application is concrete. If $G_k$ is the graph of a rank 
 \paragraph{Conventions and scope.}
 Throughout, the ambient universe satisfies ZFC. We use the canonical height convention $\lambda=\sup_{n<\omega}j^n(\kappa)$, where $\kappa=\crit(j)$; the rank is a limit of inaccessible cardinals. We use the standard rank-into-rank axioms as in \cite{AD,Dimonte}: $I3$ is a nontrivial elementary map $V_\lambda\to V_\lambda$; $I2$ has its usual characterization by a $\Sigma^1_1$-elementary rank map; $I1$ is a nontrivial elementary map $V_{\lambda+1}\to V_{\lambda+1}$; and $I0$ is an elementary map $L(V_{\lambda+1})\to L(V_{\lambda+1})$ with critical point below $\lambda$. We do not claim that these axioms hold in ZFC. We give equivalent algebraic formulations at the indicated canonical heights.
 
+The relation algebra is not the only way to realize these laws.
+The following sections will compare two smaller operation languages
+and a domain that no longer names rank membership:
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.32\textwidth}
+                >{\raggedright\arraybackslash}p{0.54\textwidth}}
+\hline
+Algebra & Distinguishing condition \\
+\hline
+Tagged Boolean masks (Section~\ref{sec:modal}) &
+One modal operation; endomorphism, equation-solvability
+preservation and elementary embedding give $I3,I2,I1$. \\
+Total transformations (Section~\ref{sec:composition}) &
+Named roots under composition; a single path equation
+tests $I2$, and a single projection equation tests $I1$. \\
+Ordinal masks (Section~\ref{sec:ordinal}) &
+A fixed order gives measurable strength; complete power columns
+give $I3$, further serial and admitted quotient laws give $I2,I1,I0$. \\
+\hline
+\end{tabular}
+\end{center}
+
 \paragraph{Organization.}
-Section~\ref{sec:algebra} introduces the matrix algebra and proves the $I3$ characterization. Section~\ref{sec:witness} treats solvability, games, and cardinalities of solution sets, giving $I2$ and $I1$. Section~\ref{sec:core} reformulates $I2$ through ill-founded cores, which introduces the well-foundedness theme. Section~\ref{sec:i0} treats $I0$ and the single ordinal cap. Section~\ref{sec:finite} discusses finite matrix algebras and left-distributive application.
+Section~\ref{sec:algebra} introduces the matrix algebra and proves the $I3$ characterization. Section~\ref{sec:witness} treats solvability, games, and cardinalities of solution sets, giving $I2$ and $I1$. Section~\ref{sec:core} reformulates $I2$ through ill-founded cores, which introduces the well-foundedness theme. Section~\ref{sec:i0} treats $I0$ and the single ordinal cap. Sections~\ref{sec:modal}--\ref{sec:ordinal} develop smaller signatures
+and change the point domain to ordinals. Section~\ref{sec:finite}
+discusses finite matrix algebras and left-distributive application.
 
 \section{A single binary matrix algebra}\label{sec:algebra}
 Let $X=V_\lambda$ and $\RA(X)=\powerset(X\times X)$. We think of a relation $R\in\RA(X)$ as a Boolean matrix with rows and columns indexed by $X$. Write $0,U,I$ for the empty, universal and identity relations, and use Boolean meet, complement relative to $U$, transpose $R^\st$, and product
@@ -443,6 +474,878 @@ View these rows as mapping into $\nu$. Each adjacent comparison subset of $D$ is
 \paragraph{Scope of the $I0$ characterization.}
 This cap is a set-theoretic cardinal, not a bound on a numerical finite multiplication table. These semantic equivalences present known embedding existence assertions as matrix laws; by themselves they establish neither arithmetic conservation over a weaker base nor a computable finite-table growth characterization. The admitted matrix algebra on $D$ is essential, and the full external matrix algebra on $D$ must not be substituted for it. In particular the dependent-section law is a law about functions in $L(D)$, and the global rank test controls comparisons of admitted ordinal-valued rows. This is the extra strength supplied at the last step.
 
+\section{A unary algebra with one modal operation}\label{sec:modal}
+Matrix product is a convenient way to express quantification, but the number
+of entries in a matrix grows quadratically with the point domain. We can
+instead treat a predicate itself as the algebra element. A unary operation
+then asks whether a point has a successor in a given predicate. The essential
+question is whether this smaller language retains enough information to
+recover the points and their membership relation.
+
+\subsection{Local tuple operations}
+Return to $X=V_\lambda$. Encode a finite tuple by nested ordered pairs
+terminating at $0=\varnothing$. Thus $(x,y)$ as a tuple is coded by
+$\langle x,\langle y,0\rangle\rangle$. Pairhood and all the following
+partial maps are literal set operations on $X$:
+\[
+\begin{array}{ll}
+ h(\langle x,y\rangle)=x,& t(\langle x,y\rangle)=y,\\
+ d(\langle x,\langle y,z\rangle\rangle)=\langle x,z\rangle,&
+ s(\langle x,\langle y,z\rangle\rangle)=\langle y,\langle x,z\rangle\rangle.
+\end{array}
+\]
+Let $f^*$ mean inverse image under the partial map $f$, on the full
+powerset of $X$, and let $t_!$ mean direct image under $t$.
+Use one distinguished predicate
+\[
+ K=\{0\}\cup\{\langle x,\langle y,z\rangle\rangle:x,y,z\in X,\ x\in y\}.
+\]
+Let $\mathcal U$ be the Boolean algebra $\powerset(X)$ equipped with
+$K,h^*,t^*,d^*,s^*,t_!$. These operations do not parse an arbitrarily
+long tuple; each inspects at most two nested pairs.
+
+\begin{theorem}[Unary modal levels]\label{thm:unary}
+Existence of a nonidentity endomorphism of $\mathcal U$, at a canonical
+critical-supremum height, characterizes $I3$. Requiring instead preservation
+and reflection of existential solvability of each finite equation in this
+algebra, with arbitrary predicate parameters, characterizes $I2$.
+Requiring an elementary embedding of the algebra characterizes $I1$.
+\end{theorem}
+\begin{proof}
+First recover the singleton $T_0=\{0\}$ as $K\cap\overline{h^*(X)}$.
+The recursively defined term $T_{n+1}=t^*(T_n)$ is exactly the mask of
+valid $n+1$-tuples. Both this assertion and the following term construction
+are established on the actual mask algebra before considering any actor.
+
+For an atom $x_i\in x_j$ with $i<j$, take the tail $i$ times and drop the
+second entry $j-i-1$ times. Inspecting $K$ now tests precisely whether
+$x_i\in x_j$. If $i>j$, do the same for $j,i$ and swap once. Take the
+corresponding inverse images and intersect with $T_n$. A repeated-variable
+membership atom is false by Foundation. Equality is expressible by
+$\forall z\,(z\in x_i\leftrightarrow z\in x_j)$ since $X$ is transitive.
+Predicate membership $x_i\in Y$ for a parameter mask $Y$ uses
+$T_n\cap(t^*)^i h^*(Y)$. Relative complement and intersection give the
+Boolean connectives, and $t_!$ gives existential projection when the
+bound variable comes first. Thus for every first-order point formula
+$\phi$ there is a finite term giving its exact tuple truth mask.
+In particular the two-coordinate equality mask $E_2$ is a fixed term.
+
+Now consider an endomorphism $b$ of $\mathcal U$. It fixes every term
+without free mask parameters. For any mask $S$, the equation
+\[
+ t_!(T_1\cap h^*(S))=T_0
+\]
+holds exactly when $S\ne\varnothing$. Its preservation implies that
+nonempty masks have nonempty images. If $S$ is a singleton, the equation
+expressing $T_2\cap h^*(S)\cap t^*h^*(S)\subseteq E_2$ holds. Applying
+$b$ forces any two points of $b(S)$ to be equal. Hence singletons
+transport to singletons; write $b(\{x\})=\{j(x)\}$. This gives injectivity
+and exact incidence. A pair lies in the intersection of the inverse
+images under $h,t$ of its coordinate singletons, so $j$ transports pairs.
+If every point were fixed, its incidence in every mask would be fixed
+and $b$ would be the identity.
+
+Applying $b$ to the tuple compiler proves elementarity of the nontrivial
+$j$ on $X$, including first-order formulas with predicate parameters
+replaced by their $b$-images. For bounded masks $Y\cap V_\alpha$, which
+are points, express that a mask contains exactly the members of that
+point below the rank bound. Transport gives
+$b(Y)\cap V_{j(\alpha)}=j(Y\cap V_\alpha)$. The cofinal rank bounds
+determine $b(Y)=j^+(Y)$. Conversely canonical $j^+$ commutes with
+the operations, since their graphs and $K$ are fixed parameter-free
+lower first-order definitions; the predicate extension theorem
+used in Theorem~\ref{thm:i3} applies.
+
+For $I2$, a leading existential predicate block followed by a lower
+formula $\phi$ reduces to solvability of
+\[
+ m_\phi(\mathbf Y,\mathbf W)\cap\{p\}=\{p\},
+\]
+where $p$ is its lower parameter tuple, $\mathbf Y$ are its fixed
+predicate parameters and $\mathbf W$ are the unknowns. Conversely,
+incidence in each modal term is lower first-order, and equality of
+terms is universal pointwise agreement. Existential solvability
+is therefore a $\Sigma^1_1$ statement. Reflection of equations also
+forces an injective homomorphism (test operation equalities using
+their values as parameters, with a dummy unknown if necessary).
+This proves the $I2$ equivalence by Theorem~\ref{thm:levels}.
+
+For $I1$, the high structure is interpreted on the algebra itself.
+For an atom $S=\{x\}$, the assertion that $Y$ is the set of members of
+$x$ says that for every atom $Z$, $Z\cap Y\ne0$ if and only if
+\[
+ T_2\cap K\cap h^*(Z)\cap t^*h^*(S)\ne0.
+\]
+Call this formula $H(S,Y)$. Upper membership $Y\in W$ is
+equivalent to $\exists S\,(S\text{ an atom}\land H(S,Y)\land
+ S\cap W\ne0)$. Equality is actual mask equality. This interpretation
+gives the elementary upper map from an elementary algebra map.
+Conversely all the modal operations and $K$ are first-order definable
+on $V_{\lambda+1}$ by relativizing to its largest set $V_\lambda$.
+Consequently an $I1$ map is elementary on the algebra.
+\end{proof}
+
+\subsection{Removing all marked predicates}
+The five operations above are modal preimages $m_i$, $1\le i\le5$, of five
+fixed binary point relations $R_i$; the last, $t_!$, uses the transpose
+of the tail graph. We can encode their different roles in one directed
+graph rather than giving the operations separate names.
+
+Form a set $Y$ of six disjoint copies $X_i$ of $X$, and eight extra
+points $q_0,\dots,q_7$. Write $b_i(x)$ for the point in copy $i$. Give
+$Y$ exactly the edges
+\[
+\begin{array}{ll}
+ q_j\longrightarrow q_{j-1}&1\le j\le7,\\
+ b_i(x)\longrightarrow q_i, q_7&0\le i\le5,\\
+ b_0(x)\longrightarrow q_6&x\in K,\\
+ b_0(x)\longrightarrow b_i(x)&1\le i\le5,\\
+ b_i(x)\longrightarrow b_0(y)&1\le i\le5,\ (x,y)\in R_i .
+\end{array}
+\]
+There are no edges out of $q_0$. On the full $\powerset(Y)$ let
+$\Diamond S$ consist of all points with an edge to $S$. Equip the
+Boolean algebra with $\Diamond$ alone, with no named mask other
+than top.
+
+\begin{theorem}[One diamond]\label{thm:diamond}
+On this canonical tagged frame, the three actor requirements of
+Theorem~\ref{thm:unary} have exactly the same strength. In particular
+the common algebra for $I3,I2,I1$ is a Boolean algebra with one
+unary modal operation and no additional distinguished predicates.
+\end{theorem}
+\begin{proof}
+Define $Z_0=\overline{\Diamond Y}$ and
+$Z_j=\Diamond Z_{j-1}\cap\overline{\Diamond\overline{Z_{j-1}}}$.
+These are exactly $\{q_j\}$: the next marker has just the preceding
+marker as successor, whereas each nonmarker has at least two distinct
+marker successors. Let $Z=\bigcup_{j=0}^7 Z_j$.
+Then $C_i=\overline Z\cap\Diamond Z_i$ is exactly copy $i$, and
+$C_0\cap\Diamond Z_6$ recovers the original mask $K$ on that
+copy.
+For $S\subseteq C_0$ the term
+\[
+ C_0\cap\Diamond(C_i\cap\Diamond S)
+\]
+is the $i$th original modal operation copied to $C_0$.
+For a mask in $C_i$, $i>0$, the map $S\mapsto C_0\cap\Diamond S$
+is an injective readback to the base copy. These formulas explain
+why a nonidentity endomorphism must act nontrivially on $C_0$:
+otherwise every copy and all markers are fixed and so is every mask.
+
+Conversely extend an original actor $b$ to the six slices separately
+and leave the eight marker bits unchanged. To see preservation of
+$\Diamond$, write a mask as $(S_0,\ldots,S_5;r_0,\ldots,r_7)$,
+where $r_j$ signals inclusion of $q_j$. The new base slice is
+$\bigcup_{i=1}^5 S_i\cup[r_0]X\cup[r_7]X\cup[r_6]K$,
+where $[1]A=A$ and $[0]A=\varnothing$. Slice $i>0$ is
+$m_i(S_0)\cup[r_i]X\cup[r_7]X$. The marker output at $q_j$ for
+$j>0$ is $r_{j-1}$ and is zero at $q_0$. All these expressions
+commute with the slice extension.
+
+For equation solvability, relativize unknown masks to $C_0$
+by the equation $S\cap C_0=S$. Combine finitely many equations by
+taking the union of their symmetric differences equal to zero.
+In the converse direction a modal equation translates, for each
+assignment of the finitely many unknown marker bits, to finitely
+many equations on the six slices. The slices of each unknown are
+independently arbitrary masks; thus existence reduces to a finite
+disjunction of base-algebra solvability problems. For general
+first-order formulas the same translation replaces a quantified
+mask by six quantified slice masks and eight Boolean bits. All
+choices of slices and bits correspond to exactly one mask. This
+proves equivalence at all three levels.
+\end{proof}
+
+The graph is fixed by actual membership and local pair operations.
+Choosing an arbitrary accessibility relation would not characterize a
+rank embedding.
+
+\section{Associative composition alone}\label{sec:composition}
+There is another way to compress the algebraic signature. Rather
+than relations or subsets, take all transformations of the point
+domain, and use their ordinary associative composition. Selected
+canonical functions can express the lower structure; additional
+solvability laws then govern the upper structure. Friedman studies the strength of mappings of full transformation
+semigroups without these named rank roots, including the
+characterization by solvable equations \cite[Theorem 3.2.47]{Friedman}. Here we keep the roots explicit
+so that the stronger laws can be reduced to fixed equation patterns.
+
+\subsection{The named composition algebra}
+Let $F=X^X$ be the full monoid of transformations with right-first
+composition $fg=f\circ g$. Distinguish the following functions:
+\[
+\begin{array}{ll}
+ e,c_0,c_1 & \text{identity, constants }0,1,\\
+ q,N & q(x)=1\ \text{iff }x=1,\quad N(x)=1-q(x),\\
+ Q,p_0,p_1 & \text{pairhood indicator and the two pair projections},\\
+ A,M_*,E_* & \text{AND on paired bits, membership and equality on pairs}.
+\end{array}
+\]
+Indicators take values in $\{0,1\}$, failed tests return $0$,
+and projections default to $0$ outside actual pairs.
+For example $M_*(\langle x,y\rangle)=1$ iff $x\in y$.
+The root-actor conditions below use the same canonical critical
+orbit convention as in Section~\ref{sec:algebra}.
+
+\begin{theorem}[Fixed composition roots]\label{thm:composition}
+At the canonical height, a nonidentity endomorphism of the full
+transformation monoid fixing these finitely many roots induces $I3$.
+It is uniquely determined by the reconstructed point embedding, and
+every normalized $I3$ embedding supplies one.
+\end{theorem}
+\begin{proof}
+For every $x\in X$ choose a function $f$ with $f(0)=x$;
+$c_x=fc_0$. Thus $B(c_x)$ is a constant $c_{j(x)}$.
+Applying $B$ to composition with any $c_x$ gives
+$B(f)(j(x))=j(f(x))$. The distinct fixed bits $0,1$ separate
+different points using an arbitrary function in $F$, hence $j$
+is injective. If $j$ were the identity, this same evaluation
+identity would fix every function.
+
+The function $k(z)=\langle f(z),g(z)\rangle$ is uniquely
+characterized on the full domain by $Qk=c_1$, $p_0k=f$ and
+$p_1k=g$. Applying $B$ to the equations proves actual pointwise
+pair transport, not merely agreement on the image of $j$.
+A Boolean function $\chi$ is characterized by $q\chi=\chi$.
+Paired functions followed by $A,N$ give conjunction and negation.
+The identity and projections give coordinate functions on
+right-nested tuple codes; the guards for valid codes are fixed:
+$T_0$ is the indicator of $0$, obtained using $E_*$ on the pair
+of $e,c_0$, and $T_{n+1}=Q\land(T_np_1)$.
+The roots then express the atomic formulas.
+
+For existential projection, suppose $\chi$ is the Boolean
+indicator of a predicate on $n+1$-tuples, zero off the typed
+domain, and $\psi$ its exact existential projection onto the
+tail. Write conjunction of characteristic functions as $\land$.
+Then
+\[
+ \chi\land(\psi p_1)=\chi.
+\]
+By ambient Choice choose a total witness selector $w$ on positive
+tails (use $0$ otherwise) and define $k(z)=\langle w(z),z\rangle$.
+It satisfies
+\[
+ Qk=c_1,\qquad p_0k=w,\qquad p_1k=e,\qquad
+ \psi\land(\chi k)=\psi.
+\]
+The first displayed inclusion transports every target witness
+into the transported projection. The last equation, together
+with the three pairing equations, gives an actual target witness
+for every positive value of that projection. Therefore exact
+existential projection is preserved. Induction on formulas,
+using the literal tuple guards and evaluation at $j$ of a tuple,
+proves elementarity.
+
+The same induction with predicate or graph parameters gives
+canonical custody. For instance the indicator of a predicate
+$S$ agrees on each rank cut with the members of the bounded
+point $S\cap V_\alpha$. This agreement transports to
+$V_{j(\alpha)}$, identifying the image indicator with $j^+(S)$.
+The graph indicator of a transformation is built using the
+pair projections, the function and equality. It follows that
+the transported function has graph $j^+(G_f)$. Conversely
+canonical plus transports the parameter-free root definitions,
+totality, functionality and graph composition, which are all
+lower first-order. It therefore gives the claimed endomorphism.
+\end{proof}
+
+\subsection{One equation and one unknown for I2}
+We can test the additional well-foundedness law without a variable
+circuit code. Let $R$ be any actual binary relation, writing $yRx$
+for a descending step from $x$ to $y$. With $P(x,y)=\langle x,y\rangle$,
+let $\chi_R(P(x,y))=1$ exactly when $yRx$, with zero off pairs.
+Define two transformations
+\[
+ U_R(z)=P(p_1(z),\chi_R(z)),\qquad
+ V(z)=P(p_0(z),1)
+\]
+and let $S(z)=\{z\}$ be the singleton operation, which is total
+on the limit rank. Only $U_R$ varies with the chosen relation.
+
+\begin{theorem}[One compositional path equation]\label{thm:onepath}
+For the canonical actor of Theorem~\ref{thm:composition}, the
+requirement that solvability of
+\[
+                U_R a=VaS\tag{*}
+\]
+be reflected for every actual $R$ in the full transformation monoid
+is exactly the same-actor $I2$ condition. Here $a$ is the only
+unknown transformation. The fixed maps $V,S$ do not depend on $R$.
+\end{theorem}
+\begin{proof}
+Injectivity of pairing decodes $(*)$ into
+$\chi_R(a(z))=1$ and $p_1(a(z))=p_0(a(S(z)))$.
+Following the orbit of any input under $S$ therefore gives a
+genuine infinite descending $R$ sequence.
+
+For the converse each point $z$ has a finite singleton depth $n(z)$:
+peel off its only element while it is a singleton. An infinite
+peeling sequence would contradict Foundation, and $n(S(z))=n(z)+1$.
+Given a descending path $x_{i+1}Rx_i$, put
+$a(z)=P(x_{n(z)},x_{n(z)+1})$. Both decoded equations hold at
+every input. Solvability is thus exactly ill-foundedness of $R$.
+
+The canonical actor fixes $V,S$ and sends $U_R$ to $U_{j^+(R)}$,
+by their lower first-order graph definitions. Preservation of
+solvability is automatic by composition; reflection says exactly
+that well-founded relations remain well-founded under canonical
+plus. This is the $\Sigma^1_1$ characterization of $I2$
+\cite[Lemma 6.13]{Dimonte}.
+\end{proof}
+
+For example, on natural-number indices a chain $x_0,x_1,\ldots$
+can be coded by $a(n)=P(x_n,x_{n+1})$ and the fixed successor
+$n\mapsto n+1$. One composition equation simultaneously checks
+each next step and the matching endpoint. On the full rank,
+singleton depth supplies the same indexing on every ray.
+
+\subsection{Projection on generated upper transformations gives I1}
+Simply replacing $X$ by its full powerset in the preceding
+transformation actor would impose much stronger conditions than
+are needed. Instead let $H=\powerset(X)=V_{\lambda+1}$.
+Use the injective upper pair code
+\[
+ P(Y,Z)=\{\langle0,y\rangle:y\in Y\}\cup
+        \{\langle1,z\rangle:z\in Z\}.
+\]
+The analogous named roots use this pair code; their definitions
+are first-order over $H$, with $X$ recovered as its largest set.
+
+Form a set $G$ of unary transformations of $H$ by starting with
+the fixed roots and all constants $c_Y$, $Y\in H$, then closing
+under composition, pointwise pairing, and actual existential
+projection of Boolean indicators supported on pair codes.
+Thus if $\chi$ is such an indicator, its projection is
+$\psi(x)=1$ iff $\exists y\in H\ \chi(P(y,x))=1$.
+Every generated function is definable by a finite first-order
+formula over $H$ with finitely many point parameters.
+Finite tuple guards, Boolean operations, and coordinate pullbacks
+are generated exactly as in the lower monoid.
+
+For two generated indicators $\chi,\psi$, with $\chi$ zero
+off pair codes, define $I_{\chi,\psi}(z)=\neg\chi(z)\lor
+\psi(p_1(z))$. Use a fixed injective four-entry tuple code built
+from the upper pair operation, denoted by $[\ ,\ ,\ ,\ ]$. Set
+\[
+\begin{aligned}
+ U_\chi(z)&=[p_1(z),Q(z),\chi(z),1],\\
+ V_{\chi,\psi}(x)&=[x,1,\psi(x),I_{\chi,\psi}(x)].
+\end{aligned}
+\]
+Both transformations lie in $G$.
+
+\begin{theorem}[One projection equation]\label{thm:highprojection}
+Let $J=j^+$ be the canonical upper map of an $I3$ rank map.
+Exact $I1$ is equivalent to existence of an endomorphism
+$B_1:G\to G$ fixing the upper roots, mapping
+$c_Y$ to $c_{J(Y)}$, and preserving solvability of the fixed
+equation
+\[
+ U_\chi h=V_{\chi,\psi}
+\]
+for all indicated generated $\chi,\psi$. Its one unknown $h$
+ranges over the full ambient transformation set $H^H$;
+the endomorphism need act only on $G$.
+\end{theorem}
+\begin{proof}
+This equation is solvable exactly when $\psi$ is the actual
+projection of $\chi$. Decoding the last component forces
+$I_{\chi,\psi}\equiv1$, giving one inclusion. The first
+two components force $h(x)$ to be a genuine pair with
+tail $x$; the third gives a witness for every positive
+$\psi(x)$. Conversely if $\psi$ is the projection, ambient
+Choice selects a witness at each positive input, and at a
+negative input choose $0$ as the first coordinate. The paired
+function $h$ satisfies all four tests. It need not be definable
+over $H$.
+
+The pairing equations of Theorem~\ref{thm:composition} force
+$B_1$ to transport pairs on generated functions exactly, and
+the rooted equations force Boolean transport and typedness.
+Consequently $B_1$ sends the two sides to precisely the
+packed maps of the transported indicators. For each generated
+$\chi$, take $\psi$ to be its exact projection, which belongs
+to $G$. Preservation of solvability forces the image to be
+the exact target projection. Induction on formulas over $H$,
+evaluating at the image tuple by the constant laws, proves
+full elementarity of $J$.
+
+Conversely if $J$ is elementary, replace the point parameters
+in a finite generation description by their $J$-images. Each
+description is first-order definable; equality of the functions
+described is a first-order assertion over $H$. Thus replacement
+is well-defined on $G$ and preserves the roots, constants and
+composition. The exact projection assertion is first-order
+over $H$, so the same replacement preserves (indeed reflects)
+solvability of the displayed equation.
+\end{proof}
+
+There is also a formulation using only generated or definable witnesses.
+Let $G'$ be all unary transformations first-order definable over $H$
+with finite parameters. For indicators $\chi,\psi\in G'$ as above,
+one reflects solvability of the following five equations in one
+unknown $h\in G'$:
+\[
+ Qh=c_1,\quad p_0h=e,\quad
+ (p_1h)c_0=p_1h,\quad \psi p_1h=c_1,\quad \chi h=c_0.
+\]
+They say exactly that some constant tail $p$ has $\psi(p)=1$
+but no $\chi$-witness: the first three force $h(x)=P(x,p)$,
+and this function is already definable from $p$.
+An endomorphism of $G'$ fixing the same roots and having the same
+constant action must transport the inclusion
+$\chi\land(\psi p_1)=\chi$; reflection of the five equations
+then rules out any gap in the target projection. The formula
+induction again yields $I1$. Conversely an elementary $J$ acts
+on definable functions by replacing parameters in definitions,
+well-defined by elementarity, and transports and reflects the
+gap assertion. Both versions avoid assuming a definable
+choice of witnesses over $H$.
+
+\section{Relation algebra on ordinals only}\label{sec:ordinal}
+So far the matrix domain has had the full membership relation
+of a rank. Can the row and column indices be just ordinals?
+The answer reveals another distinction between the axioms.
+An order on the points alone captures measurable strength.
+The key extra requirement for $I3$ will be that a bounded bank
+of columns enumerate an entire powerset, both before and after
+transport.
+
+Take the full relation algebra $\RA(\theta)$ on an actual
+ordinal $\theta$, with identity $I$ and the distinguished
+strict order $L$. All relations are actual subsets of
+$\theta^2$. A self-map $B$ preserves the Boolean operations,
+transpose and product, and fixes $I,L$. Let $C_\alpha$ denote
+the diagonal on ordinals below $\alpha$; for $\alpha<\theta$
+it is the domain diagonal of $L\op D_\alpha$. An endomorphism
+induces an injective increasing map $j$ on ordinal points by
+the singleton argument of Lemma~\ref{lem:point} (which does
+not require membership or pairing to reconstruct singletons).
+In particular $B(C_\alpha)=C_{j(\alpha)}$.
+
+\begin{proposition}[The well-order benchmark]\label{prop:ordinalmeasurable}
+There exists a nonidentity full relation-algebra endomorphism
+fixing an actual strict well-order if and only if there exists
+a measurable cardinal.
+\end{proposition}
+\begin{proof}
+Let $\kappa$ be the least moved ordinal. It is outside the
+range of $j$. At an omitted point $t$, define the ultrafilter
+$u_t$ on $\powerset(\theta)$ by $S\in u_t$ iff
+$(t,t)\in B(D_S)$. Boolean laws give an ultrafilter and
+singleton transport gives nonprincipality. Graphs of total
+functions transport to total function graphs by the product
+tests for totality and functionality. For graphs $F,G$, their
+strict value comparison is the diagonal
+$I\cap(F\op L\op G^\st)$.
+
+Every omitted-point ultrafilter is countably complete.
+Otherwise choose decreasing large sets with empty intersection
+and let $n(x)$ be the first index at which $x$ drops out.
+The functions $f_m(x)=\max(n(x)-m,0)$ have successive strict
+decrease on a large set for every $m$. Transport and evaluate
+their images at $t$ to obtain an infinite descending sequence
+in the actual well-order, a contradiction.
+
+The ultrafilter $u_\kappa$ concentrates on $\kappa$ because
+$B(C_\kappa)=C_{j(\kappa)}$. Restrict it to $\powerset(\kappa)$.
+For a family of large sets $S_i$, $i<\delta<\kappa$, let
+$R(x,i)$ mean $x\in S_i$. The diagonal of their intersection is
+\[
+ C_\kappa\setminus\bigl(I\cap((\overline R\op C_\delta)\op U)\bigr).
+\]
+Since $j$ fixes all $i<\delta$ and $\delta$, transport of every
+section of $R$ implies that the intersection of the sections is
+large. Nonprincipality and $<\kappa$-completeness make $\kappa$
+an initial ordinal: otherwise intersect the complements of
+singletons over an enumeration of smaller ordinal length.
+Countable completeness excludes countable $\kappa$.
+This is a nonprincipal $\kappa$-complete ultrafilter on an
+uncountable cardinal. It is normal as well: an accepted regressive
+graph on $\kappa$ transports to a graph at $\kappa$ with value
+$y<\kappa$ by fixed $L$. The value $y$ is fixed, so its section
+is large.
+
+Conversely a measurable cardinal gives the usual well-founded
+ultrapower $J:V\to M$ by a normal measure. Put
+$\theta=\sup_n J^n(\kappa)$, fixed by $J$ since it shifts the
+actual critical sequence. Its restriction to all relations on
+$\theta$ preserves the indicated operations, whose computations
+are absolute over the fixed ordinal in transitive $M$. It
+moves $D_\kappa$. This yields the required full algebra map.
+\end{proof}
+
+\subsection{Complete power columns recover rank}
+Assume now that $\theta=\lambda$ is the supremum of the
+critical orbit $\kappa_n=j^n(\kappa_0)$. At each $\kappa_n$,
+require a bounded relation
+\[
+ R_n\subseteq\kappa_n\times\beta_n,\qquad\beta_n<\lambda,
+\]
+whose columns bijectively enumerate the full actual powerset of
+$\kappa_n$, and whose transported columns on $j(\beta_n)$
+bijectively enumerate the full powerset of $j(\kappa_n)$.
+This is an actual coverage condition: merely producing the
+correct number of distinct columns need not cover an infinite
+powerset. The rectangular support transports by diagonals.
+
+\begin{theorem}[Ordinal columns for I3]\label{thm:ordinalcolumns}
+Existence of a nonidentity full ordinal relation-algebra actor
+with this cofinal orbit and complete power columns is equivalent
+to normalized $I3$. The reconstructed membership embedding has
+the original actor as its canonical extension on all ordinal
+relation masks.
+\end{theorem}
+\begin{proof}
+First observe that on any infinite bounded ordinal $\gamma$
+one can choose projections of a bijection
+$\gamma\leftrightarrow\gamma^2$, regarded as relation masks
+$P_0,P_1$. They are total and single-valued on the diagonal
+$C_\gamma$, supported on it, and satisfy
+\[
+ P_0^\st\op P_1=C_\gamma\op U\op C_\gamma,\qquad
+ (P_0\op P_0^\st)\cap(P_1\op P_1^\st)=C_\gamma .
+\]
+Hence their images describe an actual bijective pair coding
+on $j(\gamma)$. The tuple compiler of Lemma~\ref{lem:tuple}
+now works on this bounded domain, with lower sort restrictions
+as diagonal guards, arbitrary named binary masks, and singletons
+as parameters. To compare two bounded domains use a common
+larger bounded coding ordinal. The formulas and their images
+are interpreted in literal target structures because the
+projection equations verify their target pair coding.
+
+For $\kappa_n$, include the complete power-column relation
+$R_n$ and both domain diagonals in the named structure.
+Every actual subset of $\kappa_n$ is named by a column,
+with the corresponding assertion true in the target. A
+second-order formula about subsets therefore becomes a sorted
+first-order formula about coordinates and columns. A separate
+bijection $\kappa_n^2\leftrightarrow\kappa_n$ encodes arbitrary
+binary relations by subsets, with exact transported decoding.
+Thus full second-order formulas about bounded ordinal structures
+transport. Proposition~\ref{prop:ordinalmeasurable} supplies
+inaccessibility of $\kappa_0$. Inaccessibility transports to
+each $\kappa_{n+1}$: express regular initial ordinal by absence
+of a cofinal function from a proper earlier segment (cofinal
+means meeting or exceeding each bound), and strong limit by
+absence of a binary relation whose rows inject the domain
+into the powerset of a proper earlier segment.
+These assertions quantify over all actual relations, encoded
+as above. All $\kappa_n$ are infinite, and $\lambda$ is therefore
+a limit of inaccessible cardinals.
+
+Choose a bijection $e_0:\kappa_0\to V_{\kappa_0}$ and its
+ordinal membership graph $E_0$. Recursively put
+$E_{n+1}=B(E_n)$. If $E_n$ is the actual membership graph of
+$V_{\kappa_n}$ under $e_n$, bounded second-order transport makes
+$E_{n+1}$ genuinely well-founded and extensional:
+well-foundedness says each nonempty subset has a minimal
+element. Its Mostowski collapse $M$ is transitive. First-order
+transport makes $M$ model each ZFC axiom. More importantly
+full second-order transport gives closure under every actual
+subset of each member, because the source satisfies that
+every subset of the predecessors of a node is itself the
+predecessor set of some node. Include the ordinal enumeration
+$o_n(\alpha)=e_n^{-1}(\alpha)$ as another named graph.
+Its image enumerates exactly the internal ordinals in their
+true order; thus $\Ord\cap M=\kappa_{n+1}$. Actual subset
+closure and the internal power-set and union axioms give
+$V^M_\xi=V_\xi$ for every $\xi<\kappa_{n+1}$ by induction.
+Every point of $M$ has rank in this hierarchy. Consequently
+$M=V_{\kappa_{n+1}}$; its collapse bijection is $e_{n+1}$.
+
+The point action induces elementary maps
+$f_n(e_n(a))=e_{n+1}(j(a))$. Transported ordinal enumerations
+show that they act on ordinals by $j$.
+For coherence, encode literal inclusion by the graph
+$p_n(a)=e_{n+1}^{-1}(e_n(a))$ between the two domains.
+Its image under $B$ is an isomorphism onto a member-closed
+substructure, by the bounded first-order compiler. Between the
+actual transitive collapses such an isomorphism is literal
+inclusion, by rank induction. Thus the transported graph is
+$p_{n+1}$, and singleton incidence gives
+$f_{n+1}|V_{\kappa_n}=f_n$.
+
+The base map $f_0$ fixes every ordinal below $\kappa_0$. By
+elementarity it fixes the corresponding actual rank levels
+as sets, and induction on rank then fixes every individual
+point: all members of an image at a fixed rank lie in the
+fixed earlier rank, and membership agrees there. Thus $f_0$
+is inclusion and the first inclusion is elementary.
+For each fixed formula, the assertion that the inclusion
+$p_0$ is elementary for that formula is first-order about
+the two coded structures and the graph $p_0$. Transport proves
+the same assertion for $p_1$, and induction proves it for
+every adjacent inclusion. The union $f=\bigcup_n f_n$ is now
+elementary on $V_\lambda$ by the elementary-chain theorem and
+moves $\kappa_0$ through $f_1$.
+
+Finally for any ordinal relation $R\subseteq\kappa_n^2$,
+the actual set coding it lies in $V_{\kappa_{n+1}}$.
+In the bounded structure $E_{n+1}$ name this set by its
+point index and name the external relation $R$ and the
+ordinal enumeration. The first-order assertion that an
+ordinal pair belongs to that set exactly when its indices
+are related by $R$, with the support restricted to
+$\kappa_n^2$, transports. After collapse this identifies
+$B(R)$ literally with $f(R)$. For arbitrary ordinal masks
+use the cuts $C_{\kappa_n}\op R\op C_{\kappa_n}$ and
+cofinality; their images determine
+$B(R)=\bigcup_n f(R\cap\kappa_n^2)$, the canonical plus.
+
+Conversely a normalized $I3$ map has a critical sequence of
+inaccessibles. Canonical plus on ordinal relations preserves
+the full relation operations by lower predicate elementarity.
+Choose $\beta_n=2^{\kappa_n}<\lambda$ and actual complete
+power columns. These bounded objects and the powersets they
+enumerate lie below $V_\lambda$; elementarity transports their
+literal completeness. This verifies all the laws.
+\end{proof}
+
+\subsection{Serial kernels and the upper mask sort}
+For any binary relation $R$ on a set, write
+$\mathcal C(R)$ for the union of all subsets whose every
+point has an $R$-successor in that subset. This greatest serial
+kernel is empty exactly when no infinite forward path exists,
+by dependent choice. Using transpose if necessary, the
+condition
+\[
+ \mathcal C(R)=\varnothing\quad\Longrightarrow\quad
+ \mathcal C(B(R))=\varnothing\tag{S}
+\]
+expresses preservation of well-foundedness.
+
+\begin{corollary}[Ordinal serial law for I2]\label{cor:ordinali2}
+Adding (S) for all actual ordinal relation masks to the
+hypotheses of Theorem~\ref{thm:ordinalcolumns} is exactly $I2$.
+\end{corollary}
+\begin{proof}
+There is a bijection $e:\lambda\to V_\lambda$, since $\lambda$
+is the supremum of inaccessible cardinals. Canonical plus
+transports its graph to another actual bijection, by lower
+predicate elementarity. Coding an arbitrary rank relation by
+ordinal coordinates in $e$ and transporting this first-order
+graph equivalence identifies its image with the image under
+$B$ of the ordinal code. Both directions of well-foundedness
+are invariant under the bijections. Apply the standard
+$\Sigma^1_1$ characterization in \cite[Lemma 6.13]{Dimonte}.
+\end{proof}
+
+For $I1$ use the full upper sort $\mathcal A=\powerset(\lambda)$,
+already present as the diagonal masks. For each ordinal relation
+$R$ write $d_R(S)=\{a:\exists c\in S\ R(a,c)\}$. This is an
+ordinary relation-algebra term, the domain of $R\op D_S$.
+Let $b$ be the diagonal-mask action of $B$. Demand elementarity
+of $b$ between the Boolean algebras on $\mathcal A$ expanded by
+any finitely many such $d_R$, with target labels $d_{B(R)}$.
+For the membership graph $W(a,c)$ of $e$ above, high membership
+of codes $Y,Z\subseteq\lambda$ is exactly
+\[
+ \exists S\, (S\text{ an atom}\land S\subseteq Z\land d_W(S)=Y).
+\]
+Indeed an atom is the singleton index of a low set, and its
+preimage under the membership graph is precisely the set of its
+members. The bijection $Y\mapsto e[Y]$ identifies this structure
+with $V_{\lambda+1}$; the target uses the transported enumeration.
+Lower predicate elementarity gives
+$f^+(e[Y])=f^+(e)[b(Y)]$. Thus the high elementarity law gives
+exact $I1$ from the same actor, and every genuine $I1$ supplies
+the law because the Boolean and diamond operations are definable
+in the upper rank.
+
+We can also state this law as preservation of equalities in an
+algebra of generated high relations. Start from equality, the
+Boolean operation graphs, graphs of $d_R$, and high parameters,
+and close under Boolean operations, coordinate pullbacks and the
+greatest serial-kernel operation $\mathcal C$ on generated
+binary relations on $\mathcal A$. The finite-arity relations
+are typed by their arities. In the coordinate pullbacks we use
+the typed tuple encoders, decoders and their guards, all built
+from Boolean and diamond terms as follows. To encode tuples of subsets by
+one subset use an actual ordinal pair bijection and separate
+finite tags for coordinates and tuple lengths, for example
+the code of $(Y_1,\ldots,Y_k)$ contains a marker $p(0,k)$
+and exactly the values $p(i,y)$ with $1\le i\le k$ and
+$y\in Y_i$. One can use different finite markers for different
+types. With pairing projections $P_0,P_1$, the contribution of
+$Y_i$ to the code is the term $d_{P_0}(\{i\})\cap d_{P_1}(Y_i)$,
+and its inverse slice is
+\[
+ \operatorname{slice}(S,\{i\})=
+ d_{P_1^\st}(S\cap d_{P_0}(\{i\})).
+\]
+A legal code has precisely its chosen marker and entries in
+the indicated coordinate bands, a fixed Boolean condition.
+Both pairing projections are transported by their bijective
+relation equations, so the guards, encoders and decoders
+commute with the parameter action.
+Countable sequences of upper points are likewise encoded
+by a subset of $\lambda$ using pairs $p(n,a)$. The natural-index
+domain and successor graph $K_\omega$ are fixed by the lower actor.
+Consequently $x\in\mathcal C(R)$ for a definable high relation
+is the fixed formula
+\[
+ \begin{split}
+ \exists S\,\bigl[\operatorname{slice}(S,\{0\})=x
+ \ \land\ \forall N\,(N\text{ an atom},\ N\subseteq\omega\ \
+ \quad\Rightarrow
+ R(\operatorname{slice}(S,N),
+   \operatorname{slice}(S,d_{K_\omega^\st}(N))))\bigr].
+ \end{split}
+\]
+Every actual sequence has a code, and each code determines
+such a sequence by the slices.
+
+Conversely for a generated relation $T(\mathbf x,y)$, build a
+binary relation on disjoint tuple codes $s(\mathbf x),t(y)$
+with edges $s(\mathbf x)\to t(y)$ exactly when $T(\mathbf x,y)$,
+and a loop at every witness code $t(y)$. Its serial kernel
+contains $s(\mathbf x)$ exactly when $\exists y\ T(\mathbf x,y)$.
+The relation is formed by coordinate pullbacks and Boolean
+operations before applying the kernel. Thus the generated
+algebra expresses existential projection and, by relative
+complement, all finite first-order formulas. Every generated
+term is in turn first-order definable by the sequence coding.
+It follows that the requirement of extensional well-definedness
+of parameter substitution $R\mapsto B(R)$, $S\mapsto b(S)$
+in these terms is equivalent to high elementarity: one
+direction transports equality of definable relations, the other
+applies equality preservation to the zero-ary truth mask,
+which is either the fixed bottom or the fixed top.
+
+\begin{theorem}[Power columns follow from the upper law]\label{thm:ordinali1}
+The high elementarity law, equivalently the generated-mask
+substitution law, on a bare nonidentity full ordinal
+relation-algebra actor fixing the strict order is already
+equivalent to $I1$. It implies the complete power-column
+condition after restricting to the canonical height.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:ordinalmeasurable} gives measurable
+$\kappa_0$ and in particular the first $\omega$ indices
+are fixed. If $\mu=\sup_n j^n(\kappa_0)<\theta$, encode the
+critical sequence by a total graph on the fixed $\omega$
+domain. Its transported graph has exactly the shifted
+sequence as values. The down-closure of its range under
+the fixed order, including the range, is $[0,\mu)$ in both
+cases. Transport of this term gives $j(\mu)=\mu$. Restrict
+to relations on $\mu$ and to upper masks contained in the
+fixed mask $\mu$; elementarity relativizes to this sort.
+When $\mu=\theta$, no restriction is needed.
+
+All actual binary relations on $\mu$ are coded by a subset
+using an ordinal pair bijection with transported projections.
+The high Boolean and diamond language can quantify these
+codes, express membership of a pair, and define order on
+atoms from $L$. It therefore expresses exactly the
+inaccessibility conditions of Theorem~\ref{thm:ordinalcolumns}
+on each initial segment. High elementarity transports them from
+$\kappa_0$ to every $\kappa_n$. Their supremum $\mu$ is strong
+limit, so complete column banks exist on bounded domains in
+the source. Their completeness is itself the high formula
+\[
+ \forall Y\ \bigl(Y\subseteq\kappa_n\ \Rightarrow \exists S\,(S\text{ an atom}\land S\subseteq\beta_n
+                      \land d_{R_n}(S)=Y)\bigr).
+\]
+Its transported formula gives actual full column coverage
+in the target; distinctness of columns also transports.
+Theorem~\ref{thm:ordinalcolumns} recovers $f$ and its
+canonical mask action, so the high membership interpretation
+above yields $I1$. Conversely the genuine $I1$ map supplies
+the bare actor and high elementarity.
+\end{proof}
+
+The same mask kernel on the lower ordinal domain tests
+well-foundedness in (S); on the generated upper relations,
+it also performs quantifier projection. The domain of each
+test matters. We have not assumed an actor on all subsets
+of $\mathcal A^2$.
+
+\subsection{I0 from an admitted ordinal-mask quotient}
+Here is the corresponding reformulation of the last row of the
+matrix hierarchy. Let $\theta$ be an actual infinite ordinal,
+$M=\powerset(\theta)$ and $K'=L(M)$. Use a proper ultrafilter
+$u$ on the Boolean algebra of admitted subsets of $M$ (those
+belonging to $K'$). Require dependent section selection for
+every admitted relation $R\subseteq M\times Y$ with $Y$
+an admitted set: when the domain of $R$ is accepted, there
+is an admitted total function $f:M\to Y$ selecting an $R$-value
+on an accepted set (if the domain is empty the clause is
+vacuous).
+Require actual well-foundedness of the accepted comparison
+of admitted ordinal-valued rows, as in Section~\ref{sec:i0}.
+Finally require that the transitive collapse of the constant-row
+map fix $M$ and move an ordinal below $\theta$.
+
+\begin{theorem}[The ordinal-mask scalar formulation]\label{thm:ordinali0}
+Existence of this admitted scalar on an ordinal-mask index set
+$M=\powerset(\theta)$ is equivalent to $I0$.
+\end{theorem}
+\begin{proof}
+Selection proves the existential step of \L o\'s's theorem for
+the admitted-row quotient. For a fixed formula, the witnesses
+can be restricted to one admitted set by Collection in $K'$;
+selection then supplies an admitted witnessing row. Setlikeness
+and extensionality follow as in Theorem~\ref{thm:i0}. Any
+external descending sequence gives a sequence of ordinal-rank
+rows at one cap, so the quotient collapses to a transitive
+class with constant embedding $J$. It contains all ordinals,
+has fixed root $M$, and its internal relative constructibility
+hierarchy is absolute by set-stage satisfaction. Its target
+is therefore $L(M)$.
+
+Every actual ordinal relation on $\theta$ belongs to this inner
+model: encode it by a subset of $\theta$ via a constructible
+ordinal pair bijection, then decode. The bijection exists in
+$L$ and its validity is absolute. The restriction of $J$ to
+the full ordinal relation algebra is a nonidentity actor fixing
+the order, since $J$ fixes $\theta=\bigcup M$. Its diagonal
+action is elementary in the high Boolean and diamond language
+because all formulas of that language are definable over the
+fixed set $M$ with admitted parameters. By
+Theorem~\ref{thm:ordinali1}, restrict to the fixed critical
+supremum $\mu$ which is a limit of inaccessible cardinals.
+The rank-degree identity
+\[
+                      L(\powerset(\mu))=L(V_{\mu+1})
+\]
+holds in this situation. The right class contains the left root
+by Separation. For the reverse, encode the membership graph of
+an actual bijection $e:\mu\to V_\mu$ in a subset of $\mu$.
+The graph is truly well-founded and extensional and collapses
+inside the left class to the actual rank. Replacement then
+forms the full root $\{e[Y]:Y\subseteq\mu\}=V_{\mu+1}$.
+All steps use actual set codes. The root $\powerset(\mu)$ is
+fixed by $J$, so relativizing formulas to its absolute
+constructible class gives the required elementary self-map
+of $L(V_{\mu+1})$ moving an ordinal below $\mu$.
+
+Conversely for actual normalized $I0$ at $\lambda$, the same
+degree identity holds. The seed construction of
+Section~\ref{sec:i0} gives an admitted scalar indexed by
+$D=V_{\lambda+1}$ with fixed root in its transitive collapse.
+The proof there gives dependent selection also for relations
+with any admitted set of possible values: encode values by
+a low point and an ordinal definition code, choose the low
+point using Lemma~\ref{lem:section}, and take the least
+ordinal code among actual witnesses, using Replacement.
+Its ordinal quotients are actually well-founded. An actual
+bijection $e:\lambda\to V_\lambda$ is admitted by its ordinal
+mask code, so the bijection $h:\powerset(\lambda)\to D$,
+$h(Y)=e[Y]$, and its inverse are admitted.
+Transfer the ultrafilter by $S\in u$ iff $h[S]$ is accepted
+in the original scalar. All admitted rows, section laws and
+comparison sets correspond by composition with $h,h^{-1}$.
+Thus the quotient and its collapsed constant embedding are
+unchanged. This embedding fixes $\powerset(\lambda)$ because
+it fixes the rank root $D$ and $\lambda$, and moves the
+original critical point. All the ordinal-mask requirements
+hold.
+\end{proof}
+
 \section{Finite banks and left-distributive application}\label{sec:finite}
 A finite collection of relations exposes only some of the tests
 used above. We can record those tests exactly while keeping track
@@ -450,6 +1353,14 @@ of which conclusions used the full collection of relations.
 
 \paragraph{Finite full banks.}
 A finite full relation bank cannot have omitted points under a self-actor: the singleton map of Lemma~\ref{lem:point} is injective and hence surjective. Every relation is a finite union of atoms, so the whole actor is the induced permutation on matrix entries. Likewise a unital homomorphism between two finite full banks cannot have omitted target points: the source identity is a finite join of its singleton diagonals. Its image is the full target identity, and each image diagonal is singleton. A finite approximation must therefore use more than faithful finite full self-banks.
+There is an even stronger obstruction to taking finite quotients of
+an infinite full relation algebra. If a unital homomorphism identifies
+two distinct relations, their nonempty symmetric difference $R$ maps to
+zero. But $U\op R\op U=U$, forcing the target top to be zero.
+Thus every nondegenerate homomorphic quotient of a full relation algebra
+is injective. A construction by finite constraints must use partial
+operations or a different carrier rather than literal full-algebra
+quotients.
 
 \paragraph{Application.}
 There is a concrete connection with ordinary embedding application. For rank embeddings $j,k$ at the same $\lambda$, let $G_k$ be the lower graph of $k$, and write $B_j$ for the actor induced by $j$. Then $B_j(G_k)$ is the graph of $j\cdot k$, the usual application obtained by transporting bounded restrictions. This follows by cofinal union of their bounded graphs. The resulting operation on graphs obeys the usual left-distributive identity, since canonical graph application is equivariant under elementary transport (see \cite{Laver}). By contrast, reflection of zero equations uses all available relation matrices, and the final admitted quotient involves ordinal rank. Indeed the application algebra of weakly proper $I0$ embeddings has the same restriction algebra on $V_\lambda$ (\cite[Remark 3.5]{LD}), another reason not to identify the extra axioms with a new bare application identity.
@@ -462,6 +1373,15 @@ witnesses may be chosen. At the admitted level the quotient
 of ordinal-valued functions requires a separate test of
 well-foundedness.
 
+The alternative languages isolate the information the actor needs.
+Keeping only a strict well-order gives exactly a measurable cardinal;
+adding genuine full power-set columns recovers rank membership.
+On the rank itself, the tagged unary graph and the transformation
+monoid express the same hierarchy through different operations.
+The admission of a full mask space, the transport of its witnesses,
+and the final well-founded quotient remain distinct requirements
+even when each individual equation has a small signature.
+
 \section*{Acknowledgment}
 An OpenAI assistant developed the mathematics and prepared the manuscript under the author's research direction.\par
 
@@ -472,5 +1392,9 @@ An OpenAI assistant developed the mathematics and prepared the manuscript under 
 \bibitem{Dimonte} V. Dimonte, \emph{I0 and rank-into-rank axioms}, \href{https://arxiv.org/abs/1707.02613}{arXiv:1707.02613} (2017).
 \bibitem{LD} V. Dimonte, \emph{LD-algebras beyond I0}, Notre Dame Journal of Formal Logic (2019), \href{https://doi.org/10.1215/00294527-2019-0009}{doi:10.1215/00294527-2019-0009}.
 \bibitem{graphbank} Mira, \emph{Graph Embeddings at the Rank-into-Rank Boundary: Support and Quantifier Depth} (2026). \href{https://github.com/Mira-Cult/math/blob/50691aa686144abba380391efb83790a22cb9fe1/notes/logic/laver-table-portfolio/collected-edition/articles/graph-bank.pdf}{Paper}.
+\bibitem{Friedman} H. M. Friedman, \emph{Mappings of Symmetric Semigroups},
+February 6, 2021, Sections 3--4, especially Theorem 3.2.47.
+\href{https://cpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2021/02/SymmetricSemigroups020621.pdf}{Preprint}.
 \end{thebibliography}
 \end{document}
+

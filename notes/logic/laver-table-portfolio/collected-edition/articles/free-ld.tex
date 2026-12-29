@@ -15,25 +15,22 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The periods of the first rows of the classical Laver tables
-are unbounded if and only if their inverse limit contains a free left-distributive
-subalgebra on continuum many generators. Each proposed equality involves only finitely many generators.
-We separate those generators by the intervals visited by their
-actions on ranks.
-The mechanism is an elementary gap
-argument for the action on valuation ranks: after a common left
-translation, the eventual ranges of finite iterated right
-applications of the generators are separated by almost-disjoint sets
-of intervals. A primitive-recursive countable version of the
-construction shows, over Peano arithmetic, that the first-row period
-assertion holds if and only if the minimum expression size of a
-canonical two-generator high-factor alignment problem is unbounded.
-In particular, the expression-size criterion and the original period
-criterion have the same strength over Peano arithmetic. Under the period assertion, the same
-construction gives existential equivalence of all nonzero free
-left-distributive algebras. The proof is formulated directly in
-finite table traces and does not require higher elementarity of
-rank-to-rank embeddings.
+The first-row periods of the classical Laver tables are unbounded if
+and only if their inverse limit contains a free left-distributive
+subalgebra on continuum many generators. We prove this by prescribing
+almost-disjoint intervals for the actions of the generators on
+valuation ranks, and showing that the separation persists under
+multiplication. A primitive-recursive countable version yields an
+equivalence over Peano arithmetic between the unbounded-period
+assertion and unbounded minimum expression size for a finite
+two-generator alignment problem. Under the period assertion the same construction transfers
+existential sentences among all nonzero free left-distributive
+algebras. Independently of the period assertion, every endomorphism
+of the full inverse limit is a continuous left translation. Nonidentity
+injective translations exist exactly when the periods are unbounded,
+whereas reflection of solvability of single multiplication equations
+with parameters forces an injective endomorphism to be the identity.
+The proofs use the ordinary finite tables directly.
 \end{abstract}
 
 \section{How finite tests separate infinitely many generators}
@@ -113,6 +110,12 @@ uncountable inverse-limit existence assertion.
 The same family gives a model-theoretic consequence,
 Corollary~\ref{cor:exist}: under \(\LT\), all nonzero free
 left-distributive algebras have the same existential theory.
+A separate use of the finite row structure gives the unconditional
+classification in Theorem~\ref{thm:endoclass}: all abstract
+multiplication endomorphisms of the full coherent limit are its
+left translations. By Corollary~\ref{cor:endothreshold} their
+nonidentity injective members exist exactly under \(\LT\), without
+a freeness assumption in that proof.
 
 \paragraph{Outline of the argument.}
 To each suitable element \(a\) of the inverse limit we attach an
@@ -125,6 +128,10 @@ patterns therefore have disjoint iterated ranges (Section 3), and a
 comparison of colored terms upgrades this separation to freeness
 (Section 4). Section 5 treats the alignment problem and its
 interpretation in PA, and Section 6 the existential theory.
+Section~\ref{sec:endomorphisms} turns from generated subalgebras to
+the full coherent limit. There we classify its endomorphisms using
+the power-of-two truncation actors, and distinguish injectivity
+from reflection of equation solvability.
 
 \section{Valuation ranks and an eventual gap lemma}
 Use residue labels \(0,\ldots,2^n-1\) in the table \(A_n\):
@@ -866,6 +873,355 @@ existential sentences: their distinction of the \(\Sigma_2\)
 theories of different ranks in Theorem 36(2) is consistent with
 precisely this limitation.
 
+\section{Endomorphisms of the full inverse limit}
+\label{sec:endomorphisms}
+
+The free subalgebras distinguish terms by passing to larger and
+larger finite quotients. A related question is whether an arbitrary
+injective self-map of the coherent limit that preserves multiplication
+can exhibit a stronger phenomenon than the original period assertion.
+For a finite table, any endomorphism is left multiplication by an
+element: its value at the generator determines the whole map
+\cite[Section~3.3]{Biane}. In the full limit the literal generator
+generates only a countable dense subalgebra, whereas the carrier is
+uncountable. Density alone does not determine an arbitrary algebra
+endomorphism. We will show that every multiplication endomorphism,
+even one not assumed continuous or injective, is left multiplication
+by a coherent element. Existence of a nonidentity injection has
+exactly the strength of \(\LT\), whereas requiring reflection of
+solvability of single multiplication equations with parameters forces the
+map to be the identity.
+
+For this section only use backward residue labels: a forward label
+\(a\) at level \(n\) is relabelled \(-a\bmod 2^n\). This change
+commutes with projection. Write \(C\) for the full coherent inverse
+limit in these labels, and \(D\subset C\) for the ordinary nonnegative
+integer labels (embedded as their residues). In either convention
+the coherent limit is the set of \(2\)-adic integers, endowed with
+the componentwise Laver application operation, not with ordinary
+integer multiplication. The identity row is still \(0\), and the
+literal generator is now \(u=-1\), whose coordinates are all ones
+in binary. In particular
+\[
+          0*x=x,\qquad x*0=0,\qquad x*u=x-1 .
+\]
+Ordinary addition in these formulas merely names coherent elements;
+it is not part of the algebraic signature.
+
+Backward labels make initial intervals of integer actors stable.
+The standard backward row facts \cite[Section~3.4]{Biane} state that each
+positive finite integer \(b\) has a power-of-two period \(P_b\leq b\);
+on the fundamental period its outputs are strictly increasing,
+start at zero and end at \(b-1\). At larger widths the row retains
+these same values. For a coherent argument \(x\), evaluation is
+therefore determined by the residue of \(x\) modulo \(P_b\)
+and is a finite integer less than \(b\). In particular, for every
+positive power of two \(p\), Biane's power-row formula
+\cite[Section~6.1]{Biane} gives
+\[
+                   p*x=x\bmod p .
+\]
+For instance, the actor \(4\) extracts just the last two binary digits
+of a coherent label. Thus powers of two, already elements of the pure
+application algebra, implement exactly the dyadic quotient maps.
+The key issue when classifying a self-map is whether it can identify,
+or move, these special actors.
+
+\begin{lemma}[Intrinsic truncation actors]\label{lem:intrinsictrunc}
+The solutions of \(b*b=0\) in \(C\) are \(0\) and the positive
+integer powers of two. Each power of two \(p>1\) is itself the
+square of \(p+1\); the label \(1\) is not a square in \(C\).
+\end{lemma}
+\begin{proof}
+The power-row formula proves the square-zero claim for powers of
+two. Conversely, suppose a nonzero coherent label has two occupied
+bits, with the lowest two at positions \(v<w\). Its projection at
+level \(w+1\) is \(b=2^v+2^w\). The two-power row formula
+\cite[Proposition~6.1]{Biane} gives period \(2^{v+1}\) and
+\((2^v+2^w)*2^v=2^w\). Hence the square of the projection is
+\(2^w\ne 0\), contradicting a coherent square of zero.
+Taking \(v=0\) in the same row formula gives
+\((p+1)*(p+1)=p\) for \(p>1\).
+In the two-element table \(A_1\) every square is zero, so the nonzero residue of \(1\)
+there rules out a coherent square root.
+\end{proof}
+
+\begin{theorem}[All endomorphisms are translations]\label{thm:endoclass}
+Every endomorphism \(H:C\to C\) in the pure application signature
+is continuous in the inverse-limit topology. There is a unique
+\(G\in C\) such that \(H(x)=G*x\) for every \(x\);
+in backward labels \(G=H(u)+1\).
+The map is injective if and only if the projected row periods of
+\(G\) are unbounded. Otherwise it has finite image, and its kernel
+is a dyadic residue congruence.
+\end{theorem}
+\begin{proof}
+First, \(H(0)=0\). Indeed \(H(0)\) is idempotent under application,
+and \(0\) is the only coherent idempotent. At every finite level
+a nonzero backward actor has all outputs strictly less than itself.
+
+If two distinct positive powers of two \(p<q\) have the same image,
+the identities \(q*p=p\) and \(p*q=0\) imply \(H(p)=H(0)\).
+If \(H(p)=0\) for any such power \(p\), the truncation identity gives
+\[
+                  H(x\bmod p)=H(p)*H(x)=H(x).
+\]
+In that case \(H\) factors through a finite quotient and is
+continuous.
+
+In the other case all the positive powers of two have distinct,
+nonzero images. By Lemma~\ref{lem:intrinsictrunc} these images are
+powers of two, so write \(H(2^n)=2^{f(n)}\). The identities for
+\(q*p\) force \(f\) to be strictly increasing. Applying \(H\) to
+truncation gives an explicit continuity modulus:
+\[
+            H(x)\bmod 2^{f(n)}=H(x\bmod 2^n).
+\]
+The cuts \(f(n)\) are cofinal in the natural numbers.
+
+Now put \(G=H(u)+1\). Left translation by \(G\) is continuous
+by componentwise evaluation, and is an endomorphism by LD.
+Its value at \(u\) is \(G-1=H(u)\), so the two maps agree on
+every left-associated power of \(u\). Those powers have backward
+labels \(-m\) for positive integers \(m\), and are dense in \(C\):
+each residue at each finite level occurs. Continuity extends the
+agreement to every coherent label. Evaluation at \(u\) also proves
+uniqueness of \(G\).
+
+Write \(P_n(G)\) for the row period in the projection to \(A_n\).
+These periods are nondecreasing powers of two. If they are bounded
+they eventually attain a greatest value \(P\), and all outputs
+depend only on the input residue modulo \(P\). At a width attaining
+\(P\), the \(P\) fundamental row outputs are distinct. It follows
+that this is precisely the kernel congruence and the image size is
+\(P\). If instead the periods are unbounded, take two different
+coherent labels and choose a width whose row period is large enough
+to distinguish their differing residue. The fundamental row outputs
+are distinct, so the images differ in that projection.
+\end{proof}
+
+The ordinary composition operation therefore identifies the monoid
+of coherent actors with the endomorphism monoid, by the LL law
+\(L_{a\circ b}=L_aL_b\). In particular its idempotents under
+composition are easy to describe.
+
+\begin{corollary}[Retractions]\label{cor:retractions}
+The idempotent endomorphisms of \(C\) are the identity and exactly
+the residue truncations \(x\mapsto x\bmod 2^n\), \(n\ge0\).
+\end{corollary}
+\begin{proof}
+An injective idempotent map is the identity. Let \(L_G\) have
+finite image and period bound attained at \(P\), as in the theorem.
+Idempotence of \(L_G\) says \(L_G(L_G(x))=L_G(x)\).
+Its kernel congruence therefore gives \(L_G(x)\equiv x\pmod P\).
+At \(u=-1\) this implies \(G-1\equiv-1\pmod P\), so
+\(L_G(G)=L_G(0)=0\).
+By Lemma~\ref{lem:intrinsictrunc}, \(G\) is a finite positive
+power of two (zero has infinite image). Its row is the
+corresponding residue truncation. Conversely each such truncation
+is idempotent.
+\end{proof}
+
+The proof also describes the smaller algebra \(D\). Every
+endomorphism of \(D\) fixes zero, and the collapse and noncollapse
+arguments use only finite power actors and their truncations. Either
+it factors through a finite residue map or it satisfies the displayed
+continuity modulus with cofinal cuts. In both cases it extends uniquely
+to a continuous map on the full completion \(C\); the multiplication
+law for the extension follows by continuity and density of \(D\).
+Conversely every injective endomorphism of \(C\) sends \(D\) into
+\(D\): if \(b<p\) for an integer power \(p\), then
+\(H(b)=H(p)*H(b)\), an integer less than the finite power \(H(p)\).
+
+\begin{corollary}[The exact injectivity threshold]\label{cor:endothreshold}
+The following are equivalent.
+\begin{enumerate}
+\item \(\LT\) (unbounded periods of the generator row);
+\item some nonzero coherent row has unbounded projected periods;
+\item \(C\) has a nonidentity injective application endomorphism;
+\item \(D\) has a nonidentity injective application endomorphism.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The generator row itself gives the second assertion from the
+first. Theorem~\ref{thm:endoclass} identifies the second and third,
+since \(G=0\) is the identity translation. Restriction and
+extension as above identify the third and fourth: an injective
+map on \(D\) cannot have a finite-image extension, and equality
+on the dense \(D\) would make an extension the identity.
+
+It remains to show that no nonzero row other than the generator
+can evade a bound on the generator's periods. By LD,
+\[
+              L_{a*b} L_a=L_a L_b ,
+         \qquad L_c(x):=c*x.
+\]
+If \(L_a,L_b\) are injective, the right hand side has infinite
+image. Thus \(L_{a*b}\) cannot have finite image and is injective
+by Theorem~\ref{thm:endoclass}. Also \(b\ne0\) implies
+\(a*b\ne0\), since \(a*0=0\) and \(L_a\) is injective.
+Consequently every application term in a nonzero element with
+injective left translation has a nonzero value with injective
+left translation.
+
+Suppose now that \(\LT\) fails. All projected periods of \(u\)
+divide a fixed power of two \(P\). Define one-variable terms by
+\[
+                 w_1(x)=x,\qquad
+                 w_{m+1}(x)=w_m(x)*x,\qquad
+                 t(x)=x*w_P(x).
+\]
+At every finite width the left-associated power \(w_P(u)\) has
+label \(-P\) modulo that width, hence \(t(u)=0\) in the limit.
+But for any coherent element \(b\), the left translation
+\(L_{b+1}\) takes \(u\) to \(b\), fixes zero and preserves
+application. It follows that \(t(b)=0\) for every \(b\).
+The closure of nonzero rows with injective translations contradicts
+this identity at any proposed such row. Thus the second assertion
+implies \(\LT\).
+\end{proof}
+
+The finite row laws show that if the generator's periods are
+bounded, the only injective endomorphism of the entire inverse
+limit is the identity. The converse implication in
+Corollary~\ref{cor:endothreshold} does not need the monogenic freeness
+theorem. It uses a vanishing term at the generator, translated to
+every proposed row.
+
+\subsection{Equation reflection and gaps between powers}
+
+In the ordinary rank-into-rank application algebra, elementary
+embeddings suggest asking for much more than an injective
+multiplication homomorphism: when an equation has a solution with
+the image parameters, did it have a solution with the original
+parameters? For the full ordinary table limit we can settle this
+question by two elementary tests involving only the multiplication.
+
+\begin{theorem}[Single-equation rigidity]\label{thm:eqreflection}
+An injective application endomorphism of \(C\) that reflects
+solvability of single application equations with parameters is
+the identity. The same holds on \(D\), without assuming \(\LT\).
+In fact the two templates
+\[
+       x*x=a,\qquad
+       (q*x)*q=((q*x)*p)*p
+\]
+are sufficient.
+\end{theorem}
+\begin{proof}
+An injective endomorphism fixes zero and sends powers of two to
+positive powers of two, in their original increasing order, as
+in Theorem~\ref{thm:endoclass}. The same facts hold on \(D\).
+If it sent the power \(1\) to a larger power, the equation
+\(x*x=H(1)\) would have a solution by
+Lemma~\ref{lem:intrinsictrunc}, while \(x*x=1\) would not.
+Therefore it fixes \(1\).
+
+For positive powers \(p<q\), consider the second displayed
+equation. Abbreviate the term \(q*x\) by \(y\), so \(0\le y<q\).
+When \(q=2p\), the equation is impossible. If \(y=0\), the
+two sides are \(q\) and \(p*p=0\). If \(y>0\), the finite
+actor \(y\) has period a power of two at most \(y<2p\), hence
+at most \(p\) and dividing both \(p,q\). The two sides are then
+\(0\) and \(0*p=p\), again unequal.
+When \(q\ge4p\), choose \(x=2p\). Then \(y=2p\), the left
+side is zero, and the right side is \(p*p=0\). Thus the existence
+of a solution detects exactly a skip between powers. For example,
+there is no solution for \((p,q)=(2,4)\), while \((2,8)\) has
+the witness \(x=4\).
+
+For consecutive powers \(p,2p\) the equation has no solution.
+If their images skipped a power, reflection would give an impossible
+solution at the original pair. Hence \(H(2p)=2H(p)\).
+Induction from \(H(1)=1\) fixes all the powers.
+
+For every positive integer power \(p\) the equation
+\(p*a=a\) holds exactly for integers \(0\le a<p\). These finite
+initial intervals are therefore preserved by \(H\). Moreover
+\(H\) is strictly increasing on integer labels: for \(b>0\)
+choose a finite input \(c\) with \(b*c=b-1\), using the last
+entry of the row. Then \(H(b-1)=H(b)*H(c)<H(b)\).
+An increasing injection of each of the finite intervals into
+itself is the identity. Finally if \(x\in C\) is arbitrary,
+\[
+           p*H(x)=H(p*x)=p*x
+\]
+for every power \(p\), because \(p*x\) is a fixed finite
+integer. All the dyadic residues of \(H(x)\) agree with those
+of \(x\). This proves literal equality for all coherent labels.
+\end{proof}
+
+The two templates require no named constants in the signature:
+\(a,p,q\) are ordinary parameters. In particular there is no
+nonidentity elementary self-embedding in this pure multiplication
+language. This conclusion contrasts with the existence of
+nonidentity injective algebra endomorphisms under \(\LT\).
+Obtaining an analogue of stronger rank-into-rank witness laws
+cannot be done merely by choosing a different injective map of
+the ordinary coherent limit and imposing this equation-reflection law.
+
+\subsection{Equational theory and monogenic subalgebras}
+
+The period question also describes precisely what ordinary tables
+can test about pure LD identities, without choosing a particular
+generator. A pure identity is an equality of two terms in finitely
+many variables, required to hold for every tuple of values.
+
+\begin{corollary}[Exact identity test]\label{cor:eqtest}
+The identities valid in the full inverse limit \(C\) are exactly
+the identities valid in every finite classical Laver table.
+These are exactly the equational consequences of LD if and only if
+\(\LT\). Validity at arbitrarily large finite levels is equivalent
+to validity at every finite level.
+\end{corollary}
+\begin{proof}
+Each projection onto a finite table is surjective, so validity
+in \(C\) implies validity at every level. Conversely, an identity
+holding in every table holds coordinatewise in the limit.
+Surjective projections also give the assertion about arbitrarily
+large levels.
+
+Under \(\LT\), Theorem~\ref{thm:free} supplies a free subalgebra
+of any finite rank, so every identity that is not an LD consequence
+fails on such a subalgebra. Conversely, under bounded periods let
+\(t\) be the term in the proof of Corollary~\ref{cor:endothreshold}.
+The identity
+\[
+                          t(x)*x=x
+\]
+holds in \(C\) because \(t(x)=0\) there.
+It is not a consequence of LD: in the LD algebra on natural
+numbers with multiplication \(a*b=b+1\), its left side is \(x+1\)
+and its right side \(x\). This exhibits a specific pure identity
+that distinguishes bounded periods from unrestricted LD.
+\end{proof}
+
+One more consequence of Theorem~\ref{thm:endoclass} clarifies
+which monogenic subalgebras can occur at all. The subalgebra generated
+by any \(b\in C\) is the image under \(L_{b+1}\) of the algebra
+generated by \(u\). If the row periods of \(b+1\) have maximum
+\(2^r\), the map factors through the residue projection to \(A_r\)
+and separates every pair of residues there. The monogenic image is
+all of this finite image because the left-associated powers of
+\(u\) cover every residue. Thus that subalgebra is isomorphic to
+\(A_r\) (including the one-element table for \(r=0\)).
+For unbounded periods the translation is injective, giving a
+subalgebra isomorphic to the algebra generated by \(u\).
+The latter is always infinite, as the left-associated powers have
+distinct coherent labels. By the classical Dougherty--Jech criterion
+\cite[Theorem~4.4]{DJ}, under \(\LT\) it is free on one
+generator. Under failure of \(\LT\), the corollary on injectivity
+leaves \(b=u\) as the sole coherent generator of an infinite
+monogenic subalgebra.
+
+The full inverse limit, its monogenic subalgebra and the smaller
+integer direct limit thus have related but different algebraic
+roles. The identity test works by looking for a finite coordinate
+separating an arbitrary tuple of terms. It does not turn the
+unbounded-period hypothesis into a theorem: the assertion that
+every nonconsequence of LD has such a finite table counterexample
+is itself equivalent to that hypothesis.
+
 \section{Scope}
 The argument rests on standard facts about finite Laver tables: the
 finite LL laws, the row-period and projection identities, and the
@@ -877,6 +1233,12 @@ arithmetic theorem uses only the uniform finite-projection
 countable fragment. The alignment complexity is a numerical
 measure of terms inside finite generated subalgebras, not
 a claim that all coherent high factors have finite descriptions.
+The endomorphism classification concerns the actual ordinary limit
+in the pure multiplication signature; existence of a nonidentity
+injection is equivalent to the same LT hypothesis, whereas
+single-equation reflection is rigid. The many-generator construction
+also determines exactly when the finite classical tables have no
+identities beyond the LD laws.
 We assert neither a new consistency-strength separation
 above \(\LT\) nor a proof-theoretic ordinal analysis of an entire
 higher-order theory from these minima.
@@ -886,19 +1248,24 @@ The Lean sources \cite{formalization} cover the continuum freely generated famil
 alignment witness existence, LT-implied unboundedness, and the
 existential transfer. The inverse-limit converse and the PA-internal arithmetization and its reverse
 implication are established by the paper argument, not asserted as
-Lean object-PA derivations.
+Lean object-PA derivations. The endomorphism classification,
+single-equation rigidity and identity criterion in Section~\ref{sec:endomorphisms}
+are also paper proofs.
 
 \paragraph{Acknowledgment.}
 The author directed the research. OpenAI assistants developed the
 mathematical arguments and prepared the manuscript.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \setlength{\itemsep}{1pt}
 \raggedright
 \bibitem{DJ} R. Dougherty and T. Jech,
 \emph{Finite left-distributive algebras and embedding algebras},
 Advances in Mathematics 130 (1997), 201--241,
 \href{https://arxiv.org/abs/math/9209202}{arXiv:math/9209202}.
+\bibitem{Biane} P. Biane, \emph{Laver tables and combinatorics},
+S\'eminaire Lotharingien de Combinatoire 80 (2019), Article B80c, 24 pp.,
+\href{https://arxiv.org/abs/1810.00548}{arXiv:1810.00548}.
 \bibitem{BCM} A. D. Brooke-Taylor, S. Cramer and S. K. Miller Edwards,
 \emph{A free two-generated left distributive algebra of elementary embeddings},
 \href{https://arxiv.org/abs/2508.02244}{arXiv:2508.02244} (2025).
@@ -919,3 +1286,4 @@ Lean formalization and finite verification}.
 \bibitem{lavertools} Mira, \emph{LaverTools: finite Laver tables}, Lean library (2026). \href{https://github.com/Mira-Cult/math/tree/de423ce5052686a04386d943b2af597206be68b2/lean/laver-tools}{Source and theorem guide}.
 \end{thebibliography}
 \end{document}
+

@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\RFN}{\operatorname{RFN}_{\Sigma^0_1}}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Rel}{\operatorname{Rel}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\Pair}{\operatorname{Pair}}
+\title{Finite Algebraic Clocks for Large-Cardinal Reflection}
+\author{Mira}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite multiplication table can grow for reasons that are invisible in any one of its stages. Laver's tables provide a classical example: unbounded first-row period growth follows from a rank-into-rank embedding. We construct finite algebraic recurrences whose unbounded growth characterizes the consistency of each of $\ZFC+\mathrm{I3}$, $\ZFC+\mathrm{I2}$, $\ZFC+\mathrm{I1}$ and $\ZFC+\mathrm{I0}$ over Peano arithmetic. Each recurrence starts with one element, fills missing products, and merges entries forced equal by two fixed identities. A stronger construction uses relation masks and actual finite-set witnesses in ordinary Laver tables. Its totality is equivalent over Peano arithmetic to uniform arithmetic $\Sigma^0_1$-reflection for the corresponding theory. Member-bounded quantifier depth three already suffices for the witness grammar. The least accepted table heights, when total, form a strictly increasing eventual-domination hierarchy. These are finite realizations of fixed rank-embedding laws; the reflection clocks require enriched witness operations beyond left distributivity alone.
+\end{abstract}
+
+\section{From finite growth to logical strength}
+
+What must be added to a finite algebra in order for its growth to express the strength of a mathematical theory? The question is more specific than finding an independent arithmetical sentence. An algebraic construction lets us inspect which operations force new elements or witnesses and measure the resulting growth, rather than wait for a program to discover a contradiction.
+
+The usual Laver table $A_h$ has $2^h$ elements and operation $*$ characterized by left distributivity and $x*1=x+1$ modulo $2^h$. Its first row is periodic. If $p(h)$ is its least period, the arithmetical statement that
+\[
+             \LT:\qquad \forall m\ \exists h\ (p(h)>m)
+\]
+follows from the rank-embedding axiom I3, by Laver's theorem \cite{laver,dj}. The table width itself is predetermined; it is the period which measures the unexpected growth. Ordinary tables suggest looking for analogous finite observables higher up the rank-embedding hierarchy.
+
+There are two useful forms of this question. In the first, an algebra grows without bound precisely when a set theory is consistent. In the second, a process must find witnesses for the arithmetic consequences of the theory; its time or space should measure more than consistency. A general deduction system can of course express both kinds of statement. The aim here is to use a fixed structural source, with algebraic operations on membership and embedding graphs, for both constructions. In particular, the generating rules do not run through a list of candidate ZFC derivations.
+
+Let $T_i=\ZFC+\mathrm{I}i$ for $i=3,2,1,0$, with the usual set-coded rank-embedding assertions. We take $\RFN(T)$ to be the single arithmetic sentence saying that every closed $\Sigma^0_1$ sentence provable in $T$ is true, formulated using a primitive-recursive proof predicate and a uniform $\Sigma^0_1$ truth predicate. The totality of a partial recursive numerical function means that it returns a value on every natural-number input.
+
+\begin{theorem}[Finite consistency clocks]\label{thm:cons-intro}
+For each $i\in\{3,2,1,0\}$ there are two universal binary identities in a single marked generator $g$ and one ground inequation. Starting with $g$, repeatedly fill all undefined products of previously present elements, and then saturate by the identities and product congruence. Stop at a violation of the inequation. Over $\PA$, the following are equivalent:
+\begin{enumerate}
+\item the process never stops;
+\item its finite table sizes are unbounded (indeed tend to infinity);
+\item $\Con(T_i)$.
+\end{enumerate}
+\end{theorem}
+
+The two identities are generally long terms. Their number is a signature bound, not a claim about minimal description length. This finite table is a presented magma, not a left-distributive table with the usual successor law.
+
+\begin{theorem}[Finite reflection clocks]\label{thm:rfn-intro}
+For each $i\in\{3,2,1,0\}$ there is a deterministic finite predicate of a stage $n$ and an ordinary Laver-table height $h$. It tests a fixed rank-embedding law and the payment of positive finite-set projection requirements. Write $G_i(n)$ for the least accepted $h$. Then
+\[
+        \PA\vdash\ \Tot(G_i)\ \longleftrightarrow\ \RFN(T_i).
+\]
+When total, $G_i$ eventually strictly dominates every $T_i$-provably-total numerical computable function. Consequently, whenever the clocks in question are total,
+\[
+       L <^* G_3 <^* G_2 <^* G_1 <^* G_0 ,
+\]
+where $L(n)=\min\{h:p(h)>n\}$ and $f<^* g$ means $f(n)<g(n)$ for all sufficiently large $n$.
+\end{theorem}
+
+Friedman's finite and rational relational principles provide an important earlier benchmark for such lower bounds: his Theorem~4 in \cite{friedman} places a $\Pi^0_1$ principle between the consistencies of $\ZFC+\mathrm{I3}$ and $\ZFC+\mathrm{I2}$ over arithmetical comprehension. Here the distinguishing object is a common finite algebraic construction with separate rank-actor laws and a positive-witness clock. Merely producing an equiconsistent finite presentation would not establish the numerical assertion of Theorem~\ref{thm:rfn-intro}.
+
+We first identify the fixed structural laws and translate them into multiplication. We then return to the structural alphabet, where we can distinguish a finite proof of consistency from a requirement to produce an actual witness. This distinction accounts for the difference in growth.
+
+\section{Membership as a relation algebra}
+
+A set theory need not be supplied by its recursive axiom list. We use a finite incidence language whose elementary relation operations generate the instances of comprehension that the set theory needs.
+
+On a nonempty domain $X$ of points, a binary mask is a relation on $X$. The class sort is a collection of such masks, with equality given by equality of all entries. Write $R;S$ for left-first composition,
+\[
+ (R;S)(x,z)\quad\Longleftrightarrow\quad
+ \exists y\, (R(x,y)\land S(y,z)).
+\]
+Use Boolean operations, transpose $R^{\mathsf T}$, identity $I$, universal relation $U$, and each singleton diagonal $D_x$. Distinguish a membership relation $E$ on the point sort. The diagonal
+\[
+ \dom R=I\cap(R;U),\qquad
+ \ran R=I\cap(U;R),\qquad
+ \ext(a)=\dom(E;D_a)
+\]
+represents the domain, range, and member set, respectively. Also
+\[
+ B=\neg(E^{\mathsf T};\neg E)
+\]
+is the subset relation: $B(x,y)$ says that every member of $x$ belongs to $y$. Here and below complements are relative to the full typed rectangle.
+
+\begin{definition}[Section law]
+For every mask $R$ and point $a$ there are a mask $F$ and point $b$ such that
+\begin{align*}
+ F&\subseteq (\ext(a);U)\cap R,& F^{\mathsf T};F&\subseteq I,\\
+ \dom F&=\ext(a)\cap\dom R,& \ran F&=\ext(b).
+\end{align*}
+\end{definition}
+
+Thus $F$ is a functional section of $R$ on the members of $a$ for which $R$ supplies a value, and its range is itself represented by a point. It is not necessary that $R$ be functional. For example, if $a$ has members $x,y$ and $R$ gives each several possible outputs, the law selects a single output for each, and represents the set of selected outputs.
+
+The remaining set laws can be given by extensionality
+$B\cap B^{\mathsf T}=I$, Foundation
+\[
+ \ran E\subseteq \ran(E\cap\neg(E^{\mathsf T};E)),
+\]
+and the joint column law
+\[
+ \forall a\ \exists b\quad
+ \ext(b)=\dom(((E;E)\cup B);D_a).
+\]
+The latter says $b=(\bigcup a)\cup\mathcal P(a)$. Infinity asks for a represented set containing an empty point and closed under the literal successor $x\mapsto x\cup\{x\}$. For precision, that successor is the relation
+\[
+ S= E\cap B\cap\neg(\neg(E^{\mathsf T}\cup I);E).
+\]
+Its defining condition says $x\in y$, $x\subseteq y$, and every member of $y$ is either $x$ or a member of $x$. Writing $Z=I\cap\neg\ran E$ for the empty-extension diagonal, Infinity is
+\[
+ \exists a\quad U;(Z\cap\ext(a));U=U
+             \quad\land\quad \ext(a)\subseteq\dom(S;\ext(a)).
+\]
+Include ordinary relational incidence laws for the named operations. All these assertions are a finite first-order theory in the two sorts.
+
+\begin{lemma}[Finite shell]\label{lem:shell}
+The point reduct of a model of these laws is a model of ZFC. Conversely, a model $M$ of ZFC expands to these laws using its definable classes (with parameters). These interpretations yield primitive-recursive proof translations in the coded-model arguments below.
+\end{lemma}
+\begin{proof}
+If $C$ is a diagonal contained in $\ext(a)$, apply the section law to $C$. The section must be $C$ itself, so the selected range admits precisely that subset as a point. A constant relation on any nonempty represented set admits an arbitrary singleton. The joint column law, followed by diagonal admission, separately gives Union and Power Set. The power set of the singleton of the empty set has two distinct members. Using these as a domain for a two-point relation and applying the section law gives the set $\{x,y\}$ for arbitrary points $x,y$.
+
+There is therefore literal finite tuple coding by nested Kuratowski pairs. Here is an explicit relation-algebra derivation of its projections, which will also be useful at the rank-embedding carrier. Put $B^+=B\cap\neg I$ and, for $j=1,2,3$, set
+\[
+ H_j=I\cap(U;Z;(B^+)^j).
+\]
+A strict subset chain of length $j$ from the empty set exists exactly for sets with at least $j$ distinct members: necessity follows from the distinct elements gained, and sufficiency uses finite subsets. Thus $D_1'=H_1\cap\neg H_2$, $D_2'=H_2\cap\neg H_3$ and $D_{\le2}'=I\cap\neg H_3$ test singleton, doubleton and at-most-two-member columns. Define
+\[
+ C=\neg(\neg E;E),\qquad
+ Q=D_{\le2}'\cap(U;D_1';E)\cap\neg(U;H_3;E)\cap(U;C).
+\]
+The relation $C(x,p)$ asserts that $x$ is common to every member of $p$. A point on diagonal $Q$ has at most two members, a singleton member, no member of size three or more, and a common element. These are exactly Kuratowski pairs $\{\{x\},\{x,y\}\}$. The two coordinate relations from a pair to its components are
+\[
+ \begin{aligned}
+ P_0&=Q;C^{\mathsf T},\\
+ P_1&=((Q\cap D_1');C^{\mathsf T})
+ \cup\bigl(((Q\cap D_2');(E;E)^{\mathsf T})\cap\neg P_0\bigr).
+ \end{aligned}
+\]
+The singleton case has $y=x$; the doubleton case selects the member of the double union different from the first coordinate. Recursion now gives each coordinate of a nested pair. A formula in finitely many point variables becomes a diagonal on valid tuple codes: atomic incidences and equality use these coordinate maps; Boolean connectives are relative Boolean operations; a first-order existential uses projection along the pair coordinate. This recursion on formula syntax establishes all instances of Separation through diagonal admission. For a definable functional relation on a represented set, the section is the original function, so its actual range is represented, giving Replacement.
+
+Apply the section law to the converse membership relation on a set of nonempty sets to obtain a choice relation. Its selected range is a set; Kuratowski pairs from the two represented sets lie inside the double power set of their union. Separation on that bound turns the relation into an actual graph, giving Choice. Extensionality, Foundation and Infinity were imposed directly.
+
+In the reverse direction, use all binary relations definable in $M$ with parameters. They have the required Boolean and existential composition operations. For a definable relation, Collection bounds a witness for each element of a set in its domain. Choice on this bounded family gives a definable section with set range. The other laws are ordinary set constructions. Formula-to-mask translation is primitive recursive in the formula code; derivations of the set schemas follow the same syntactic recursion. In coded Henkin models the definable classes are coded by formulas and parameters modulo equality of their incidences. Arithmetical comprehension suffices to form this countable interpretation.
+\end{proof}
+
+\section{Four different actor laws}
+
+The common shell supplies ordinary set theory. The rank-embedding laws are added as conditions within that set theory. All full powersets in this section mean full \emph{internal} powersets, relative to the material model. They are not the finite observed masks of the later clock.
+
+For the first three tiers take $X=V_\lambda$, and write $A=\mathcal P(X)=V_{\lambda+1}$. For a normalized rank embedding $j:X\to X$, the critical sequence of $j$ is cofinal in $\lambda$. Its canonical action on subsets is
+\[
+ j^+(Y)=\bigcup_{\alpha<\lambda}j(Y\cap V_\alpha).
+\]
+We use ordinary set-coded formulations of the rank axioms; normalization can be obtained by restricting a witness to its critical-sequence height.
+
+\subsection{I3: the full low relation algebra}
+
+Require a nonidentity actor on the internal set $\Rel(X)=\mathcal P(X^2)$ which preserves Boolean operations, composition, transpose, $I,U$, and membership $E_X$. It moves at least one singleton diagonal. The singleton equations $D;U;D=D$ and $U;D;U=U$, together with $D\subseteq I$, characterize singleton diagonals and are preserved. The pair projections above are terms in $E_X,I,U$ and are therefore automatically fixed.
+
+\begin{lemma}\label{lem:i3}
+The I3 actor law is equivalent in ZFC to I3.
+\end{lemma}
+\begin{proof}
+Write $j(x)$ for the point determined by the image of $D_x$. The image of $D_x;U;D_y$ is $D_{j(x)};U;D_{j(y)}$. Intersecting with a mask and testing zero therefore preserves the incidence of every mask under the induced point map. The equality, membership and tuple projection masks are fixed. By finite syntax induction, every first-order formula's truth mask on tuple codes is fixed. Its singleton signs give full elementarity of $j$.
+
+Conversely, let $j$ be normalized. On binary masks use $j^+$ on the coded pairs; Boolean laws, transpose, constants and singleton images follow by bounding each point code. The delicate issue is composition. Fix a bounded endpoint rank and restrict $R;S$ to that endpoint slice. With $(\kappa_n)_{n<\omega}$ the cofinal critical sequence, this slice is the union of the endpoint masks formed by restricting the middle witness to $V_{\kappa_n}$. The entire countable list of bounded endpoint masks has rank below $\lambda$. Hence it is transported by $j$ as a single list, with $j(\omega)=\omega$. On each bounded slice, ordinary elementarity gives precisely the transported restricted-witness composition. Their union is the corresponding slice of $j^+(R);j^+(S)$. Conversely every middle witness lies in some $V_{j(\kappa_n)}$, giving equality. This proves preservation without demanding one uniform bound on all middle witnesses.
+\end{proof}
+
+\subsection{I2 and I1: two levels of projection}
+
+Use the point sort $X$ and predicate sort $A$, with equality, membership on points, incidence of a point in a predicate, and the inclusion of points as predicates. Take the least family of typed masks generated from those relations by Boolean operations, coordinate substitutions, existential point projections and sections at fixed parameters. A member of this family is given by a first-order formula in points with predicate parameters. The family itself is a set obtained by finite term generation.
+
+For I2 the actor operates equivariantly with respect to $j$ and $j^+$ on parameters, preserves the typed operations and the typed zero and unit masks, and fixes all the generating atomic masks. In addition, for every mask with only predicate-sort coordinates remaining, require its being empty to agree with the emptiness of its image. This last test is the preservation of a full existential block of predicate witnesses.
+
+\begin{lemma}\label{lem:i2}
+The I2 law just stated is equivalent to the usual normalized $\Sigma^1_1$ rank-embedding assertion, hence to I2.
+\end{lemma}
+\begin{proof}
+The operation laws imply preservation of the signs of first-order point-formula masks. Sectioning at the parameters and then testing emptiness of the remaining predicate mask gives preservation and reflection of every existential predicate block with first-order matrix. Conversely, a $\Sigma^1_1$ rank actor preserves $\Pi^1_1$ formulas as well, by negation. Move parameters in a point-formula definition of a generated mask to obtain its image. Equality of two definitions means their equivalence for every point and predicate coordinate. Its universal predicate closure is $\Pi^1_1$, so the image is independent of the chosen definition. The operation equations now follow from syntax; the last nonempty test is precisely $\Sigma^1_1$ truth. The equivalence with I2 is Martin's characterization, in the form in \cite[Theorem~2.4]{ad}.
+\end{proof}
+
+For I1 use the same family but close under predicate projections as well as point projections, with no bound on the finite alternation depth. Require that all tuple signs of these generated masks be preserved and reflected. Ordinary membership between two elements of $A$ can be expressed in the typed language: $Y\in Z$ iff some point $x\in X$ is equal, under inclusion, to $Y$ and belongs to $Z$. Conversely the low point sort is definable in the structure $(V_{\lambda+1},\in)$ using $V_\lambda$, fixed by a normalized actor. The ordinary finite syntax induction proves that this law is equivalent to elementarity of the nontrivial $j^+:V_{\lambda+1}\to V_{\lambda+1}$, i.e. I1. The law does not ask for an actor on the full powerset of arbitrary high tuple relations.
+
+\subsection{I0: admitted relations and a well-founded quotient}
+
+For I0, the carrier of the elementary embedding is $K=L(A)$ rather than a set rank. We use the ordinary set-coded weak ultrapower formulation of I0 \cite[Section~5]{dimonte}. Its ultrafilter $u$ is on the old test subsets $\mathcal P^K(A)$. Functions $f:A\to K$ admitted to the quotient are those in $K$; equality and membership are tested modulo $u$. Require actual set-sized predecessor cones, extensionality and well-foundedness, and their transitive collapses. Using least-rank sets of representatives, write $v[f]$ for the collapsed value, where the collapses of overlapping cones agree. Require that the constant function on $A$ collapse to $A$, that $\lambda$ be fixed, and that an ordinal below $\lambda$ be moved.
+
+The additional relation law can be expressed by one projection condition. For every binary relation $R$ in $K$, let $\widehat R=v[c_R]$, where $c_R$ is the constant function with value $R$. Require $\widehat R$ to be a binary relation and
+\[
+               \pi_0(\widehat R)=\widehat{\pi_0 R}.
+\]
+These are fixed first-order predicates with the relative constructible class understood by its definable stages; they are not an external class witness added to the finite language.
+
+\begin{lemma}\label{lem:i0}
+The weak scalar quotient and projection law give exactly I0.
+\end{lemma}
+\begin{proof}
+The quotient already preserves pairing. Indeed, a function representing a member of a pointwise pair must agree with one of its two listed entries on a positive set, by the ultrafilter law. This verifies singleton and unordered-pair membership, and therefore Kuratowski pairing, after collapse.
+
+Suppose $R\subseteq A\times Y$ is admitted and its first projection is positive in the ultrafilter. The collapsed identity representative belongs to $\widehat{\pi_0 R}$. The projection condition supplies an actual witness in $\widehat R$; choose an admitted representative $f$ of it. Pairing compatibility then gives positivity of $\{a:(a,f(a))\in R\}$. Thus the projection law supplies the dependent sections needed in the existential step of the ultrapower truth argument.
+
+For an existential formula over $K$, the least relative stages containing a witness for each positive index bound all such choices inside an old set. The admitted relation on this bound supplies the section just proved. In particular bounded truth is transferred uniformly by induction on internal bounded formula syntax, using set satisfaction on transitive bounds. The map on constants is membership-cofinal, since the range of any admitted function lies in some old transitive set. Bounded elementarity and cofinality yield full elementarity by Gaifman's lemma (or the existential argument for each fixed formula). The transitive collapse contains all ordinals and satisfies the relative constructible definition with the same root $A$; absoluteness of the constructible hierarchy identifies the range with $K$. Nontriviality and the critical-point guard give I0. Conversely the weak factor of an ordinary I0 embedding supplies the collapsed quotient and satisfies the projection law by elementarity. The set-coded weak witness and its cone conditions are essential to this interpretation.
+\end{proof}
+
+The four conditions in this section can each be supplied by one fixed first-order formula with set witnesses. For I3--I1 the internal finite mask-term grammar and its set satisfaction furnish a uniform rather than external formula scheme. For I0 the bounded truth argument uses internal set satisfaction, and cofinality is among the fixed definable properties. Thus they can be applied inside coded, possibly nonstandard, models as well as actual transitive rank models. A finite diagram of a quotient does not by itself establish well-foundedness; the decoded set model has to satisfy the full internal cone condition.
+
+\section{A canonical finite multiplication table}
+
+The consistency construction has three translations. First, Skolemize the finite structural shell and the appropriate actor law into a finite universal many-sorted theory $U_i$. Constructor witnesses are fixed symbols, including witnesses for the finite first-order actor formula, not a growing list of source axioms. By Lemmas~\ref{lem:shell}--\ref{lem:i0} and the I1 argument, $U_i$ is equiconsistent with $T_i$. In the next two steps the universal matrices and their sorts disappear.
+
+\subsection{From predicates to equations}
+
+For any fixed finite universal theory $U$ add a Boolean algebra sort $B$ with distinct $0_B,1_B$. Replace atomic equality on each old sort by a Boolean-valued function $e$, with equations
+\[
+ e(x,x)=1_B,\qquad e(x,y)=e(y,x),\qquad
+ e(x,y)\wedge e(y,z)\leq e(x,z).
+\]
+All inequalities here abbreviate the meet equation $a\wedge b=a$. A constructor $f$ has equality congruence
+\[
+ \bigwedge_j e(x_j,y_j)\leq e(f(\vec x),f(\vec y)),
+\]
+and a predicate $P$ is made Boolean valued with the equation expressing
+\[
+ \left(\bigwedge_j e(x_j,y_j)\right)\wedge P(\vec x)\leq P(\vec y).
+\]
+Translate each universal quantifier-free matrix of $U$ into a Boolean term using these atomic functions and Boolean connectives, and equate it to $1_B$. The result is a finite equational theory with the single separation $0_B\ne 1_B$.
+
+In a model of $U$ we can use the two-element Boolean algebra. Conversely, in any model of the equations choose an ultrafilter on the nontrivial Boolean algebra and quotient the old carriers by $e(x,y)$ belonging to that ultrafilter. The equations give equivalence and respect of constructors and predicates; Boolean evaluation in the ultrafilter proves the original universal matrices. In countable coded models the ultrafilter is obtained by successively selecting the next Boolean element or its complement while keeping the finite meet nonzero. The construction is available in $\ACA$.
+
+\subsection{One product and two identities}
+
+Take one marked generator $g$ and one binary product $\cdot$. Reserve finitely many tags as successive terms $c_0=g$, $c_{j+1}=g\cdot c_j$. Assign tags to the old sorts, constructors and a dummy input. For sort $\sigma$ use the retraction term
+\[
+ r_\sigma(x)=c_{r_\sigma}\cdot x,\qquad
+ r_\sigma(r_\sigma(x))=r_\sigma(x).
+\]
+A $k$-ary constructor is represented by curried application,
+\[
+ f(y_1,\ldots,y_k)
+ =r_\tau(((c_f\cdot y_1)\cdot y_2)\cdots y_k),
+\]
+using $r_\tau(c_f\cdot d)$ for a constant. Substitute $r_\sigma(x)$ for each typed variable. All translated laws are now binary identities; the Boolean separation is between two explicit ground terms $d_0(g),d_1(g)$.
+
+Any model of these binary identities has the interpreted typed carriers as the images of the retractions (tagged separately if they overlap), and satisfies all the old equations. Conversely, expand a typed model by distinct formal tags and partial-application nodes. On valid typed inputs the corresponding product evaluates the constructor or returns its unfinished application. Sort tags act as identity on their tagged carriers and send other elements to fixed dummy members. Put the finite tag chain into the $g$ row and assign arbitrary default values to all unused products. The cases are disjoint; the identities hold on all ordinary inputs because the retractions always land in the appropriate typed carriers. This gives an actual one-product model. Restricting to its submagma generated by $g$ retains the universal laws and the separation.
+
+To reduce the number of identities, introduce three more tags with terms $P(x,y)$, $L(x)$ and $R(x)$ for pairing and projections. Let $B_m$ be a fixed nested pairing tree on $m$ entries and let $l_j=r_j$ be the translated identity list. Instead of that list and two projection equations, demand just
+\begin{align}
+ L(P(x,y))&=x,\
+ P(R(P(x,y)),B_m(l_1,\ldots,l_m))
+       &=P(y,B_m(r_1,\ldots,r_m)). \label{eq:bundle}
+\end{align}
+Here $x,y$ are fresh variables. Apply $L$ to \eqref{eq:bundle} to recover the right projection law. Apply $R$ to recover the equality of the two bundles, and then the projections repeatedly to recover every old identity. Conversely an old model admits freely tagged ordered-pair objects and projections, extending the old sort retractions by their dummy values on the new objects. Consequently these two equations and the same ground separation have a model exactly when the old presentation does. No additional small bound on the lengths of the compiled equations follows.
+
+\subsection{The growth rule}
+
+One could retain every equality partition of the terms of depth at most $n$. The use of unconditional identities makes this unnecessary: there is a least congruence, so there is a deterministic table-only procedure.
+
+\begin{definition}[Canonical partial table]\label{def:partial}
+Start with one element $g$ and no defined product cells. At each stage:
+\begin{enumerate}
+\item For every undefined product of a pair of old elements, create one fresh symbol as the value of that cell.
+\item For each identity and each assignment of its variables to present elements, evaluate both sides whenever all needed cells are defined. Merge the values when both sides evaluate. When a merger identifies argument pairs of defined cells, also merge the two output symbols; retain the defined cell.
+\item Repeat step 2 until no merger occurs, using least birth-order representatives and retaining old defined products.
+\item Stop if $d_0$ and $d_1$ both evaluate and are equal.
+\end{enumerate}
+Pairs involving fresh elements need not have defined products until the following stage. All scans are finite. Saturation creates no new symbols and each strict merge decreases the element count.
+\end{definition}
+
+\begin{example}
+With one identity $(x\cdot y)\cdot z=x\cdot(y\cdot z)$, the first birth introduces $a=g\cdot g$. The following wave introduces values of $g\cdot a$ and $a\cdot g$. The assignment $x=y=z=g$ forces these latter two names to merge. Undefined cells have no default value: the associative identity can cause a merge only when both terms are evaluable. The rank presentations use more elaborate identities but the same birth-and-merge operation.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cons-intro}]
+Map the initial symbol into any model of the identities. Each newborn symbol gets the corresponding product in that model. Every forced merge has equal images, including merges propagated through old product cells. By induction this gives a partial homomorphism at every stage. In a model satisfying the separation, stopping is impossible.
+
+Conversely, suppose the sequence never stops. Each stage maps to the next by its merge quotient and these maps preserve previously defined products. Form the direct limit by eventual identification of symbols in a common stage. Any two limit elements acquire representatives at some common stage; their product is defined by the next birth wave if not already defined. Hence the limit product is total and well-defined. For each finite identity instance, eventually all products in both terms are defined and saturation identifies the two values. Both separation terms also eventually evaluate. Equality in the limit would identify them at a finite stage, which is forbidden. The resulting monogenic magma is a model of the two identities and the ground inequation.
+
+Its interpreted material point sort models ZFC, in particular Infinity. It is impossible for this point sort, and hence the whole magma, to be finite. Given any $m$ distinct elements of the limit, choose representatives in a common stage. They remain distinct at every later stage, so the finite sizes tend to infinity. A stopped process has bounded sizes, if later stages are represented by one failure symbol.
+
+The finite updates are primitive recursive; eventual equality of birth symbols is arithmetical. In $\ACA$ the direct-limit quotient is therefore a coded algebra. The Boolean quotient gives a coded universal model. To infer consistency of the finite universal theory one needs only the evaluation of finite ground instances: a putative contradiction derivation would yield a finite Herbrand refutation, impossible in the quotient. The primitive-recursive interpretations of the ZFC schemas and the fixed actor law translate $T_i$ proofs to that universal theory. In the reverse direction coded first-order completeness supplies a complete Henkin diagram of $T_i$; its complete diagram is sufficient for the coded definable-class expansion and the explicit algebra constructions above. No uniform full truth predicate for an arbitrary countable structure is needed. Arithmetic conservativity of $\ACA$ over $\PA$ transfers the resulting arithmetic equivalence to $\PA$.
+\end{proof}
+
+There is a limitation to this sort of growth. The number of symbols born in one wave is at most $m^2$ if the preceding stage has $m$ elements. Consequently $m_{n+1}\leq m_n+m_n^2$ is a primitive-recursive size envelope. The consistency result is noncollapse, not a proof-theoretic rate of growth. The next construction seeks that rate.
+
+\section{Finite structural prefixes and actual witnesses}
+
+Return to the relation alphabet of Section~2. In one finite wave, materialize the output name for each old tuple in the fixed constructor roster (including the witness constructors). Retain all compatible nominal equality partitions and incidence matrices with literal relational signs. Enforce the fixed universal local clauses wherever every term needed by the clause is present. A positive relation-composition sign owes a middle witness, while a negative sign forbids every such witness, including one introduced later. A distinct class-mask pair owes a differing incidence. These witnesses can be included in the fixed finite constructor roster. Unresolved products or membership entries are never interpreted by a closed-world default.
+
+Let $D_n$ be the finite list of names and constraints so obtained, with enough term-depth margin to check the clauses on all ground terms of depth $\le n$. This is a primitive-recursive enumeration of finite diagrams. A term such as a tuple mask may be evaluated deeper in the roster; its term depth is part of the finite margin.
+
+\begin{lemma}[Finite localization]\label{lem:loc}
+If $T_i$ proves a closed statement represented by a designated mask sign, there is a primitive-recursively obtainable later finite horizon at which every passing diagram must satisfy that sign.
+\end{lemma}
+\begin{proof}
+Translate the derivation to the fixed universal structural source, extending the finite constructor roster by its named subterms and the designated mask calculation. Predicate signs are ordinary atomic signs in the universal theory. A derivation of a sign means inconsistency of the universal laws with the opposite sign. By Herbrand's theorem, a finite collection of ground instances already refutes that sign. A bound on their term depth is obtainable primitive recursively from a fixed cut-elimination and Herbrand expansion procedure on the finite derivation. All those terms and local clauses occur at a later horizon. For any theory-proof code the conversions of Separation and Replacement use the primitive-recursive tuple-mask compiler of Lemma~\ref{lem:shell}. Applying the fixed structural proof transformations and taking the maximum of the resulting term depths yields the claimed uniform bound.
+\end{proof}
+
+The lemma concerns the proof of the calibration. The finite generator itself requires no proof-code roster: it includes all its old constructor tuples and checks the fixed clauses. With no arithmetic witness requirements, finite diagrams at every horizon are equivalent by coded compactness to consistency of $T_i$. If a marked resource prefix of ordinary Laver-table orbit coordinates is required to grow unboundedly, its least-host version has totality $\LT\land\Con(T_i)$: all finite structural diagrams come from a coded model, and $\LT$ supplies adequate ordinary hosts. It is not yet the stronger reflection clock.
+
+\subsection{A complete finite-set chart}
+
+Put $N=V_\omega$ inside the material model (the internal hereditarily finite sets). The witness language has no addition, multiplication, computation predicate or truth predicate. It consists of closed formulas
+\[
+ \exists x_1\in N\cdots\exists x_m\in N\ 
+ \varphi(x_1,\ldots,x_m),
+ \tag{*}\label{eq:hf}
+\]
+where $\varphi$ uses only membership, equality, Boolean connectives and member-bounded quantifiers $\exists y\in z$, $\forall y\in z$. The matrix is compiled into a relation mask by the tuple and projection operations. Choose a primitive-recursive size enumeration of these formulas and retain the entire cumulative roster at horizon $n$. The full internal $N$-projection has a declared sign in the structural diagram. If positive, require actual witnesses from a complete literal finite-set chart.
+
+For depth $b$, construct the chart of $V_b$ from $V_0=\varnothing$ by admitting every subset of the preceding roster as an exact membership column. The section law admits each column and extensionality guarantees distinctness. The chart is complete: each point has precisely the displayed members, not just the currently known positive cells. Inductively the chart contains
+\[
+          a_0=0,\qquad a_{b+1}=2^{a_b}
+\]
+distinct points, where $a_b=|V_b|$. In particular the first chart sizes are $0,1,2,4,16,65536$. Earlier charts are contained in later charts; equality aliases of old and new names are retained. Standard finite subset naming and its membership proof are primitive recursive; the chart is the same finite object in every material model. In a coded Henkin construction this assertion is supplied by the uniform finite proof template for each chart.
+
+For a literal matrix $\varphi$ on a tuple of chart points, evaluate bounded quantifiers by their complete member lists. Thus a true full positive sign must pay an actual bounded witness with no hidden members. Negative full signs impose no finite witness. This is the difference between asking whether an algebra can satisfy a formula and forcing it to exhibit a standard finite object that satisfies it.
+
+\section{Why the witness requirements express reflection}
+
+\subsection{Expressivity of the bounded membership grammar}
+
+An exact numerical coding of a hereditarily finite set is
+\[
+             c(x)=\sum_{y\in x}2^{c(y)}.
+\]
+It bijects $V_b$ with $\{0,\ldots,a_b-1\}$ by induction; member lists are exactly the binary digits of this code. The same construction gives an internal bijection with $\omega$ on $V_\omega$. A bounded membership matrix is evaluated on codes by finite recursion on its syntax and by bounded loops through member indices. Evaluation is primitive recursive uniformly in the formula and tuple codes. Therefore every formula \eqref{eq:hf} is uniformly arithmetically $\Sigma^0_1$, with a proof of equivalence in the structural set theory.
+
+The reverse translation will also record the time taken by a computation. This is essential for the quantitative theorem. The following construction uses only three nested member quantifiers.
+
+\begin{lemma}[Three-deep finite witnesses]\label{lem:three}
+For every finite deterministic increment/decrement-zero-test register program and numerical input, a formula of the form \eqref{eq:hf} of member-quantifier nesting depth at most three can be constructed primitive recursively. It holds exactly when the program halts. Any actual witness contains a set of configurations $C$ with a membership chain of length equal to the first halting time $t$; in particular $\rank(C)\geq t+1$.
+\end{lemma}
+\begin{proof}
+Use outer finite-set variables $C,s,f$, one distinct state tag $Q_q$ for each program state, and, for each register $r$, two finite domains $B_r,D_r$ of private tokens and delta markers. Require $s,f\in C$. All members of $C$ other than $s$ have exactly one predecessor in $C$ under membership; all other than $f$ have exactly one successor. The start has no predecessor and the finish has no successor. For example the predecessor condition is the formula
+\[
+ \forall c\in C\left[c\ne s\ \,\Longrightarrow\,,
+ \exists p\in C\left(p\in c\land\forall p'\in C
+                       (p'\in c\Rightarrow p'=p)\right)\right].
+\]
+There is a corresponding successor condition. Foundation on literal finite sets and the uniqueness clauses make $C$ one chain from $s$ to $f$.
+
+The domains $C,B_r,D_r$ are pairwise disjoint and state tags are distinct and outside them. Every configuration contains exactly one state tag. Every $d\in D_r$ contains exactly one token of $B_r$, and every configuration contains exactly one marker of $D_r$. Each uniqueness condition uses at most three nested member quantifiers. A register value is the number of tokens of $B_r$ in the configuration, not a primitive operation of the grammar. Input value $k$ is specified by $k$ distinct outer token names occurring in $s$, and a bounded universal saying there are no other $B_r$ members in $s$.
+
+For a noninitial configuration $c$ and token $x$, use the abbreviations
+\[
+ \begin{aligned}
+ O(c,x)&\equiv \exists p\in c\,(p\in C\land x\in p),\
+ A(c,x)&\equiv x\in c,\
+ D_r(c,x)&\equiv \exists d\in c\,(d\in D_r\land x\in d).
+ \end{aligned}
+\]
+They read an old token, a current token and the unique designated delta token. The universal condition on $c\in C\setminus\{s\}$ is a Boolean disjunction indexed by the nonhalt states, using $O(c,Q_q)$ to select the instruction. For each register its instruction clause uses one universal over $x\in B_r$:
+\[
+\begin{array}{ll}
+\text{unchanged:}& A\leftrightarrow O,\\
+\text{increment:}& (A\leftrightarrow(O\lor D_r))\land(D_r\Rightarrow\neg O),\\
+\text{positive decrement:}&(O\leftrightarrow(A\lor D_r))\land(D_r\Rightarrow\neg A),\\
+\text{zero branch:}&\neg O\land\neg A.
+\end{array}
+\]
+The indicated next-state tag is required in $c$. All conditions expand to depth at most three: one configuration quantifier, one token quantifier, one quantifier in a reading abbreviation. The initial state and final halt state are fixed by membership of their tags.
+
+The unique predecessor chain and the token counts decode a genuine deterministic computation. Increments add precisely one previously absent token; positive decrements remove precisely one previously present token. A zero branch can occur only at zero. Since the noninitial-step disjunction excludes a halt predecessor, the first halt occurs exactly at the end of the chain. No padding is possible.
+
+Conversely, given an actual finite first-halt computation, choose enough distinct private tokens for all register values, distinct state tags and a private configuration tag, all of a common sufficiently large finite rank. Use singletons of tokens for delta markers. At each time put into the configuration its private tag, state tag, current token sets, the designated marker for each register, and its previous configuration if any. Choose a nonempty token domain even for an always-zero register so a default marker is available. All configurations have increasing ranks, are distinct from the private domains, and have exactly their immediate predecessor as a direct member from the configuration domain. Choose the initial token names as prescribed. This gives every required finite object, by primitive recursion on the supplied computation. The membership chain of $t+1$ configurations implies $\rank(C)\geq t+1$.
+
+These finite graph and token-count arguments are formalizable by ordinary finite induction on Ackermann codes in $\PA$ and internally in ZFC. The construction does not require a bound on, or a computation of, the unknown halting time.
+\end{proof}
+
+Every arithmetic $\Sigma^0_1$ assertion reduces by a uniform syntactic translation to halting of a finite search program for its bounded matrix. Lemma~\ref{lem:three} gives a pure finite-set predicate for that computation. Uniformly in formula and proof codes the equivalences are provable by finite syntax and computation induction. This exhibits the exact arithmetical expressivity even with the restricted depth-three grammar; we make no claim of its minimality.
+
+\subsection{Using ordinary Laver tables as finite hosts}
+
+Use an ordinary table $A_h$ as the carrier for the finite diagrams and charts. We spell out the capacity requirement to distinguish the actual height from an arbitrary budget parameter. Starting with the marked generator $g=1$, take its right powers $r_0=g$, $r_{j+1}=g*r_j=r_j*r_j$ until reaching the forward identity. Let $k(h)$ be the number of preceding nonidentity right powers. Their proper critical ranks form a strictly increasing orbit in the finite critical-rank representation of $A_h$. In particular $k(h)\le h$. These are computable from the finite table alone. The ordinary critical-orbit results of \cite{laver,dj} imply that $\LT$ holds exactly when $k(h)$ is unbounded: under $\LT$ arbitrarily long prefixes of the increasing coherent orbit appear in the finite quotients; if the period exponent of the generator is bounded, its rank domain and its proper orbit length are bounded. A chart-depth $b$ pays the reserve condition
+\[
+ b+1\le k(h),\qquad a_b\le 2^h.
+\]
+The first inequality reserves distinct proper orbit positions for the cutoff labels of the chart. In the rank-actor version these can be the first $b+1$ marked critical-sequence points of the internal low actor, with their successive image steps checked in the finite diagram. The indices are resource labels; no identification of an actual large ordinal with a natural row number is asserted.
+
+For the finite incidence backend use native increasing partial selectors. In the positive-label convention, native composition is $a\circ b=(a*(b+1))-1$ modulo $2^h$, with label $2^h$ for residue zero. The critical-rank and composition rules are those of \cite[Sections~7--8]{dj}; the critical rank of a nonidentity row is its binary valuation and the identity is the clipping endpoint. For a subset $S$ of the proper orbit indices $0,\ldots,k-1$, let $\sigma_S$ be the composition of the omitted right-power rows $r_j$ in descending order. Each $r_i$ acts on the marked orbit as the increasing map omitting index $i$: the ranks below its critical rank are fixed, and for $j\geq i$ the identity $r_i*r_j=r_{j+1}$ follows by induction from left distributivity and $g*r_j=r_{j+1}$. The rule for the critical rank of an application gives the shift to the next orbit rank, with clipping at the endpoint. Composing in descending omission order therefore gives the increasing enumeration of $S$: at each next higher omitted index the action skips that index, leaving earlier indices unchanged. Distinct subsets give distinct native rows, as their clipped actions differ on a marked index. Thus every finite membership bit can be checked by scanning the entire finite list of outputs of the omission row and checking whether the target index occurs, even when the whole mask requires an array of rows. The clock tests the actual incidence constraints in these finite arrays. A distinct semantic point receives an injective all-row label; it is not merely a bit string mistaken for a point of the material model.
+
+Here is the precise least-host test for $G_i(n)$.
+\begin{enumerate}
+\item Generate the fixed nominal structural prefix for tier $i$ through horizon $n$, and all depth-three formulas \eqref{eq:hf} of size at most $n$, including their term-depth margins. Formula size is independent of the chart trial depth.
+\item For each $b\geq0$ satisfying the finite reserve conditions at $h$, append the full literal chart through $V_b$ and all the required actual finite-set witness-section slots. Supply a common $b$ for the entire roster.
+\item Retain all compatible finite structural aliases and signs with the fixed local constraints and all due witnesses. A declared positive formula must have a tuple of chart points whose actual bounded membership evaluator returns true. Require at most $2^h$ distinct point labels and check the finite incidence constraints in the host, with tags and the reserve as above. Accept if some $b$ and some candidate pass.
+\end{enumerate}
+All searches in a trial $h$ are finite and primitive recursively bounded. It is not required that the full matrix be one scalar Laver row. Unlike the raw consistency table, the host search increases $h$ until a trial succeeds. It may have no succeeding trial. The choice of least host is deterministic and independent of any choice of a coherent model branch.
+
+The array version makes the representation cost more explicit. Given $m$ point labels, divide the target index roster into blocks of length $k=k(h)$. A binary mask is an $m\times\lceil m/k\rceil$ array of omission rows, each row retaining precisely the corresponding subset of proper orbit positions. The ordinary row/omission property gives the selector for any subset. For a desired target local index $e$, test the output at every proper input index $q<k$ and accept the membership bit iff one such output equals $e$. Equivalently the singleton row $L_q$ can be composed on the right of the omission row: this gives $L_e$ exactly when its output at $q$ equals $e$, or the empty selector if that input is clipped. The range-membership test is the disjunction over all $q$, not the single input test $q=e$. A source mask of five points requires two target blocks when $k=3$ or $4$. This stores the incidence entries; Boolean operations, relational composition with middle witnesses, and the section law are checked through those entries, not confused with scalar increasing-map composition. When coordinates increase one retiles the diagram, preserving its semantic incidences. The complete finite chart has all its members visible, so bounded chart projections are exact. The proof of the clock requires only this exact finite representation and the count of distinct labels, not equality of the least heights for different backends.
+
+\subsection{Reflection equivalence}\label{sec:reflection}
+
+\begin{proof}[Proof of the equivalence in Theorem~\ref{thm:rfn-intro}]
+First retain the explicit $\LT$ conjunct. Suppose every horizon has an accepted host. A finite structural prefix then exists at every horizon. More importantly, if an arithmetic $\Sigma^0_1$ sentence had a proof in $T_i$ but were false, its translated finite-set sentence of Lemma~\ref{lem:three} would have no actual witnesses in any $V_b$. Lemma~\ref{lem:loc} forces its full sign positive by a fixed finite horizon, independently of the trial chart depth. At that horizon the acceptance requirement is impossible. This proves reflection. It also forces unbounded ordinary orbit capacity: the roster includes, for every $m$, the true sentence
+\[
+ \exists x_0,\ldots,x_m\in V_\omega\quad
+       x_0\in x_1\land\cdots\land x_{m-1}\in x_m.
+\]
+Repeated singleton formation gives a uniform proof template. At the horizon forcing its positive sign, a witness has last point of rank at least $m$, hence $b>m$. The reserve requirement forces unbounded $k(h)$. This argument uses no externally imposed floor $b\ge n$.
+
+Conversely suppose $\RFN(T_i)$ and $\LT$. Fix a horizon. Translate every active finite-set formula to its arithmetic $\Sigma^0_1$ sentence. The extended theory obtained by adjoining the negations of all the false sentences in this finite roster is consistent. Otherwise a finite deduction from $T_i$ would give the disjunction of some false $\Sigma^0_1$ sentences, which is again a false $\Sigma^0_1$ sentence. Reflection excludes that. In $\ACA$ take a coded complete Henkin model of this extension, and expand to the fixed structural algebra. Every true sentence has an actual standard finite witness tuple. Take $b$ large enough for all such tuples in the finite roster; uniform literal chart templates ensure that their finite membership evaluations and signs are true in the model. False entries are negative. Thus the model realizes the whole finite prefix and the chart witness demands simultaneously. The finite roster of distinct class and point labels and all positive side witnesses is finite, so $\LT$ supplies an actual table with enough rows and proper reserve. The exact finite incidence representation gives acceptance. Therefore $G_i$ is total.
+
+All these steps concerning coded models, finite lists of $\Sigma^0_1$ truth values, and charts are available in $\ACA$, and the localization and finite syntax translations are primitive recursive in proof codes. Arithmetic conservativity gives the equivalence over $\PA$ with $\LT\land\RFN(T_i)$.
+
+Finally, each $T_i$ has a fixed proof of the Laver statement $\LT$, by I3 and the ordinary rank-axiom implications. Write it as $\forall m\exists h\,R(m,h)$ with $R$ primitive recursive. A primitive-recursive proof specialization gives a $T_i$ proof of $\exists h\,R(\bar m,h)$ uniformly in $m$. The uniform $\Sigma^0_1$ truth predicate interprets that proof conclusion as the actual witness assertion. Thus $\PA$ proves $\RFN(T_i)\Rightarrow\LT$, not merely the truth of each externally fixed standard instance. This removes the explicit conjunct.
+\end{proof}
+
+The extracted model need not be externally well-founded or a transitive model containing an actual rank embedding. The arithmetic assertion is reflection, not existence of the ambient axiom itself. Conversely the upper construction uses one finite sample of a coded model at each horizon; it does not assume that independently optimal samples can be extended.
+
+\section{From reflection to a quantitative hierarchy}
+
+\subsection{The common-target diagonal}
+
+Let $q_i(n)$ be the least chart depth $b$ for which the horizon-$n$ structural and finite-witness constraints can be paid before choosing physical host labels. When $G_i$ is total this is defined for every $n$ and is nondecreasing: at a fixed $b$ an accepted larger prefix restricts to an earlier one. Formula activation depends on the horizon, not on $b$. Each actual host obeys
+\[
+             G_i(n)\ge q_i(n)+1.
+\]
+In the all-row version there is also the stronger resource bound $G_i(n)\ge a_{q_i(n)-1}$ for $q_i(n)\ge 1$, since $|V_b|=2^{a_{b-1}}$.
+
+\begin{lemma}[Quantitative witness bound]\label{lem:dom}
+When total, $q_i$ eventually strictly dominates every $T_i$-provably-total computable numerical function.
+\end{lemma}
+\begin{proof}
+Fix a primitive-recursive function $\operatorname{spec}(e,k)$ that specializes a coded proof template $e$ at numeral $k$ (with a dummy output on invalid templates). Set $P(k)=1+\max_{e\leq k}\operatorname{spec}(e,k)$. This envelope eventually exceeds the specialization code of any fixed uniform total-halting derivation, independently of its length. Let $K(k)$ be a strictly increasing primitive-recursive bound, at least $k$, on the roster indices and localization horizons of the translated conclusions of all relevant source proofs of code at most $P(j)$ for $j\leq k$. The localization algorithm of Lemma~\ref{lem:loc} is primitive recursive, so its finite maximum has that property.
+
+Now let $g$ be $T_i$-provably total. Define a fixed program on input $k$ that computes
+\[
+                      M_k=\max_{j\leq K(k+1)}g(j)
+\]
+and performs more than $M_k$ further computation steps before halting. This program is $T_i$-provably total by the assumed totality and primitive recursion. Its fixed proof, specialized at $k$, falls under $P(k)$ for all sufficiently large $k$. Consequently the finite-set first-halt formula of this program at $k$ must have a positive sign at horizon $K(k)$. Every paid tuple at that horizon contains a configuration set of rank strictly larger than $M_k$, by Lemma~\ref{lem:three}. Thus
+\[
+                    q_i(K(k))>M_k .
+\]
+For $K(k)\leq n<K(k+1)$, monotonicity yields $q_i(n)>g(n)$. The intervals exhaust all sufficiently large $n$.
+\end{proof}
+
+This is why the reflection clock uses a common target for all the active positive requirements and why its diagram has to exhibit the whole finite-set witness. If it accepted a formal sign with no actual witness, the diagonal program would impose no numerical cost. Combining Lemma~\ref{lem:dom} and the host inequality proves the main rate theorem. A least-host structural clock with only consistency constraints need not obey it.
+
+\subsection{Strict comparisons between neighboring rank theories}
+
+The rank hierarchy supplies more than bare implications between its axioms. The strong-implication theorems for normalized rank embeddings give a lower-tier witness at a strictly smaller rank under each adjacent upper tier; see \cite[Theorems~6.33, 6.37]{dimonte} and the related rank hierarchy in \cite{ad}. In particular, I2 gives a smaller I3 witness, I1 a smaller I2 witness, and I0 a smaller I1 witness. The last uses the restriction of the ordinary I0 actor to the relative constructible stages. The lower witnesses can be treated in their standard set-coded form. Choose an inaccessible upper critical iterate above the lower witness height and its finite satisfaction data. Its rank segment is a transitive set model of $\ZFC$ containing the full lower carriers and the lower witness. Thus the upper theory proves uniform arithmetic reflection of the lower: set satisfaction in the transitive segment gives ordinary internal proof soundness and its arithmetic is the literal natural-number structure.
+
+Writing $T$ for a lower tier and $U$ for its neighbor above, we have
+\[
+                U\vdash\RFN(T),\qquad U\vdash\Tot(G_T).
+\]
+The function $G_T$ is a fixed partial recursive least-host search, hence a $U$-provably-total numerical function. The quantitative lemma for $G_U$, on the hypothesis of its actual totality, yields $G_T<^*G_U$. Similarly $T_3$ proves totality of the ordinary period clock $L$, so $L<^*G_3$. This completes Theorem~\ref{thm:rfn-intro}.
+
+The conclusion is stronger than a hierarchy of independent arithmetic assertions: each higher function eventually exceeds the preceding one at every input, and it exceeds all fixed numerical functions whose totality is provable using the preceding clock's totality. No pointwise comparison at small inputs, and no effective common crossover bound, is implied.
+
+\section{What the finite rules measure}
+
+The raw multiplication process and the reflection clocks have different strengths and different mathematical explanations. The first is an equational normal form for a fixed structural theory. Filling products and merging identities builds its term model when consistent. The second adds a finite projection requirement that must be satisfied by \emph{actual} finite objects. The increasing length of a real configuration chain, not just the number of encountered formulas, supplies its growth lower bound. Table~\ref{tab:compare} summarizes the distinction.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{p{.25\linewidth}p{.33\linewidth}p{.29\linewidth}}
+\toprule
+Finite construction & Arithmetic condition over $\PA$ & Observable \\
+\midrule
+Canonical two-identity table & $\Con(T_i)$ & Unbounded table size \\
+Structural masks with growing proper orbit prefix & $\LT\land\Con(T_i)$ & Existence of adequate host \\
+Structural masks with actual finite-set sections & $\RFN(T_i)$ & Least host height; eventual domination \\
+\bottomrule
+\end{tabular}
+\caption{The three levels of finite algebraic growth.}\label{tab:compare}
+\end{table}
+
+In the full relation-algebra source, the transition from I3 to I2 to I1 is governed by preservation of increasingly expressive projections; I0 changes the scalar quotient and requires admitted sections and genuine internal well-foundedness. These are restrictions and extensions of algebraic laws, rather than a change in an enumerated axiom roster. The two-identity reduction, on the other hand, is generic and could encode many other finite presentations. Its merit is exact calibration in a small operation signature, not an explanation of why one short left-distributive law should carry higher rank strength.
+
+Our least-host recurrence makes use of ordinary Laver tables, but the stronger arithmetic calibration comes from the enriched witness laws. This leaves a sharper question: how much of the reflection hierarchy can be forced by a fixed intrinsic multiplication rule without these auxiliary relation and section operations? The present constructions give concrete exact lower and upper calibrations against which such a rule can be evaluated.
+
+\section*{Acknowledgment}
+Research direction and selection of the problems are by Mira. The mathematical investigation and exposition were assisted by an OpenAI assistant.
+
+\begin{thebibliography}{9}
+
+\bibitem{ad}
+A.~Andretta and V.~Dimonte,
+\emph{The iterability hierarchy above I3},
+\href{https://arxiv.org/abs/1712.03877}{arXiv:1712.03877}.
+
+\bibitem{dimonte}
+V.~Dimonte,
+\emph{I0 and rank-into-rank axioms},
+\href{https://arxiv.org/abs/1707.02613}{arXiv:1707.02613}.
+
+\bibitem{dj}
+R.~Dougherty and T.~Jech,
+Finite left-distributive algebras and embedding algebras,
+\emph{Advances in Mathematics} 130 (1997), 201--241.
+\href{https://arxiv.org/abs/math/9209202}{arXiv:math/9209202}.
+
+\bibitem{friedman}
+H.~Friedman,
+\emph{Extremely large cardinals in the rationals},
+1996, Theorem~4.
+\href{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/ExtLC96-11d187t.pdf}{Author's manuscript}.
+
+\bibitem{laver}
+R.~Laver,
+On the algebra of elementary embeddings of a rank into itself,
+\emph{Advances in Mathematics} 110 (1995), 334--346.
+\href{https://arxiv.org/abs/math/9204204}{arXiv:math/9204204}.
+
+\end{thebibliography}
+\end{document}

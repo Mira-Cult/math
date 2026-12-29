@@ -1,0 +1,1056 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.97in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Ord}{\operatorname{Ord}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\RFN}{\operatorname{RFN}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\F}{\mathcal F}
+\title{Correlated Square Roots and a Rank-into-Rank Reflection Hierarchy}
+\author{Mira}
+\date{}
+\hypersetup{pdfauthor={Mira},pdftitle={Correlated Square Roots and a Rank-into-Rank Reflection Hierarchy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the finite hierarchy of second-order elementary embeddings of
+$V_\lambda$ by one operation on sets of embeddings. Retain an embedding $a$
+if, for every two subsets $X,Y$ of $V_\lambda$, it has a square root $b$
+in the preceding set which acts like $a$ on $X$ and has $Y$ in the range
+of its canonical extension. One iteration recovers the $I2$ embeddings;
+the intersection of all finite iterations recovers the restrictions of
+$I1$ embeddings. Transfinite iteration gives a filtration in which every
+successor reflects its predecessor to stationarily many rank heights below
+the survivor's critical point. Under $I0$ the filtration has length exactly
+$\lambda$. An embedding which survives up to its own critical point
+defines a strict intermediate reflection principle between full filtration
+height and $I0$. Iterating this critical-point condition gives further
+reflection principles; starting instead with embeddings preserving genuine
+relative sharps gives intermediate principles above $I0$ and above full
+$I0^\#$. The main proof is an inverse-limit argument which preserves the
+filtration at every ordinal stage, not just at finite formula grades.
+\end{abstract}
+
+\section{Square roots and the strength of embeddings}
+
+The same elementary embedding of $V_\lambda$ can be asked to preserve
+truth in several languages. At the first level the variables range over
+sets of rank below $\lambda$. At the next level one may also quantify
+over arbitrary subsets of $V_\lambda$. Increasing the number of alternations
+of these additional quantifiers gives the hierarchy studied by Martin
+and Laver. Its endpoints include $I3$, $I2$ and $I1$
+\cite[Definition 2.3 and Theorems 2.4--2.5]{ad}.
+Can one see this hierarchy in the embedding algebra itself, without naming
+the classes of formulas at each stage? If so, it becomes possible to ask
+what the same algebraic operation does after all finite grades have
+been exhausted.
+
+A square root here means a root for Laver application, not for ordinary
+composition of functions. For an embedding $a$ the critical point is the
+first ordinal it moves. A square root $b$ of $a$ has smaller critical point:
+$a$ moves first at $b(\crit(b))$, an ordinal strictly above $\crit(b)$.
+Consequently an endless downward sequence of square roots is impossible.
+That observation suggests ranking embeddings by the availability of roots.
+But asking for a root without controlling its action loses information
+needed to transfer a quantified statement. For example, suppose that a
+statement about a subset $X$ has a witness $Y$ at the target. A weaker
+embedding can reflect the statement only if it carries $X$ to the right
+parameter and has $Y$ in its range. We impose both requirements on the
+\emph{same} square root.
+
+Here and below we work in ZFC. Write $D_\lambda=V_\lambda$ and
+$A_\lambda=\mathcal P(D_\lambda)=V_{\lambda+1}$. When the height is understood
+write $D,A$. We use the normalized convention for rank embeddings: a
+nonidentity elementary map $a:D\to D$ has critical point $\kappa$ and
+$\sup_{n<\omega}a^n(\kappa)=\lambda$. For $X\in A$ put
+\[
+ a^+(X)=\bigcup_{\xi<\lambda} a(X\cap V_\xi).
+\]
+We encode pairs and graphs by ordinary finite set pairing inside $D$;
+thus a graph of a map $D\to D$ is an element of $A$. Laver application
+is $a\star b=a^+(b)$, where the right hand side is read as a graph. The
+standard embedding algebra gives closure on ordinary $I3$ embeddings,
+\[
+ \crit(a\star b)=a(\crit(b)),\qquad
+ (a\star b)\circ a=a\circ b,\qquad
+ (a\circ b)^+=a^+\circ b^+ .
+\]
+The first formula is for nonidentity $b$; the last two also hold for the
+identity. We use these usual properties of the application operation
+\cite[Section 2]{ad}. Normalization implies that no ordinal from
+$\crit(a)$ up to $\lambda$ is fixed: the successive images of the
+critical point are cofinal, and monotonicity excludes any such fixed
+point.
+
+\begin{definition}[Correlated-root filtration]\label{def:filter}
+Let $\E(\lambda)$ be the set of normalized nonidentity elementary
+self-embeddings of $D_\lambda$. For $B\subseteq\E(\lambda)$ define
+\[
+ \F(B)=\{a\in B:\ 
+ \forall X,Y\in A_\lambda\ \exists b\in B,\ Z\in A_\lambda [b\star b=a,\ b^+X=a^+X,\ b^+Z=Y]\}.
+ \tag{1}
+\]
+Define $S_0(\lambda)=\E(\lambda)$,
+$S_{\alpha+1}(\lambda)=\F(S_\alpha(\lambda))$, and
+$S_\delta(\lambda)=\bigcap_{\alpha<\delta}S_\alpha(\lambda)$ at nonzero
+limits.
+\end{definition}
+
+All the subsets quantified over in (1) are actual subsets, not finite
+samples or subsets of a selected definability class. We omit the identity
+from the filtration so the terminal stage is empty. If it is adjoined
+and retained at every step, the terminal stage consists of the identity.
+
+\begin{theorem}[Main results]\label{thm:main}
+Let $E_m(\lambda)$ consist of the normalized embeddings of $V_\lambda$
+whose canonical extensions preserve $\Sigma^1_m$ formulas, in the
+usual full two-sorted semantics.
+\begin{enumerate}
+\item $S_n(\lambda)=E_{2n}(\lambda)$ for $n<\omega$, and
+$S_\omega(\lambda)$ consists exactly of the restrictions of normalized
+$I1$ embeddings.
+\item If $a\in S_{\alpha+1}(\lambda)$ and
+$\kappa=\crit(a)$, then the set of $\mu$ with $\alpha<\mu<\kappa$
+and $S_\alpha(\mu)\ne\varnothing$ is stationary in $\kappa$.
+\item Every nonidentity embedding $a$ has a largest survival stage
+$d(a)\leq\crit(a)$. Under $I0$ at $\lambda$ the first empty stage
+is exactly $\lambda$, and the restriction of an $I0$ witness has
+$d(a)=\crit(a)$.
+\end{enumerate}
+\end{theorem}
+The first assertion is an alternative characterization of the known
+finite grades, not a new strictness theorem about those grades.
+The second continues reflection past the finite formula hierarchy.
+Theorem~\ref{thm:sandwich} uses it to compare two single, internally
+defined axioms between $I1$ and $I0$. Section~\ref{sec:sharp} extends
+the construction using genuine sharp predicates.
+
+\section{The finite grades}
+
+An elementary map $D\to D$ preserves first-order formulas with named
+subset parameters under the canonical extension. Indeed the extension
+is elementary for the low sort with named predicates. This familiar
+cutoff-extension property uses cofinality of the rank images, and is
+also the basis of the inverse-limit calculation below. Finite tuples of
+full subset parameters can be combined into one subset of $D$ using
+pairing with distinct natural-number tags. Every normalized embedding
+fixes the tags. Given the image of the combined subset, one recovers
+each individual image by decoding its tagged slice. The same packing
+works for requested range values.
+
+\begin{lemma}[Cofinal roots]\label{lem:cofinal}
+In (1) one may additionally prescribe any $\xi<\crit(a)$ and require
+$\xi<\crit(b)<\crit(a)$.
+\end{lemma}
+\begin{proof}
+Pack $X$ together with the singleton of $\xi$ into the agreement
+parameter. Then $b(\xi)=a(\xi)=\xi$. Normalization implies
+$\crit(b)>\xi$; since $b\star b=a$,
+$\crit(a)=b(\crit(b))>\crit(b)$. The result works for arbitrary subsets
+$B$ of the ordinary embedding bank.
+\end{proof}
+
+For the finite grade calculation, a $\Sigma^1_m$ formula allows $m$
+alternating blocks of subset quantifiers, beginning existentially,
+followed by a first-order formula on $D$. We will use the following
+bound on the complexity of the predicate that a graph belongs to a
+given grade:
+\[
+             E_{2n}(\lambda)\text{ is }\Sigma^1_{2n+2}
+             \text{-definable with a graph parameter.}       \tag{2}
+\]
+Here definable means in the full two-sorted structure, uniformly on
+finite formula codes for each fixed grade. To see the bound, normalize
+the formula code to prenex subset blocks and combine the finite
+tuples of subsets in each block into one tagged subset of $D$.
+First-order satisfaction on $D$ with the named predicates has a
+unique set-coded Tarski recursion, representable by a subset of $D$.
+At grade zero its use therefore has both existential and universal
+subset formulations. At positive grades its quantifier can be included
+in the last block with the appropriate polarity. Failure of preservation
+at grade $m\geq1$ asks for a formula code, parameters and their
+canonical images with opposite truth values. The canonical-image
+relation for specified input and output subsets is first-order on
+$D$ with those predicates named; it is just the cutoff formula above.
+A conjunction of a $\Sigma^1_m$ and a $\Pi^1_m$ assertion has
+$\Sigma^1_{m+1}$ complexity. Adding the existential subset parameters
+does not increase that bound. Thus success is $\Pi^1_{m+1}$ and in
+particular $\Sigma^1_{m+2}$; the ordinary elementary-graph test,
+including normalization, also lies within this bound. At grade
+zero the usual elementary-graph test itself is $\Delta^1_1$,
+using the unique satisfaction relation. This proves (2).
+
+\begin{lemma}[One step of the filtration]\label{lem:finite}
+For every $n<\omega$, $\F(E_{2n}(\lambda))=E_{2n+2}(\lambda)$.
+\end{lemma}
+\begin{proof}
+Let $a\in E_{2n+2}$ with critical point $\kappa$.
+For $X,Y\in A$ and $\xi<\kappa$, consider the assertion
+\[
+ \exists b\in E_{2n},Z\in A:\quad
+ b\star b=a,\quad b^+X=a^+X,\quad b^+Z=Y,quad
+ \xi<\crit(b)<\kappa .
+\]
+With the displayed desired image $a^+X$ as a named parameter, this is
+$\Sigma^1_{2n+2}$ by (2). Apply $a$ to the assertion. In the image
+sentence the desired square is $a\star a$ and the lower and upper
+critical bounds are $\xi,a(\kappa)$. Witnesses $b=a$ and $Z=Y$
+satisfy it, including the new agreement and range requests: the
+desired image is $a^+(a^+X)$ and the desired range value is $a^+Y$.
+Reflection under $a$ provides the original witnesses.
+
+Conversely suppose the correlated roots exist in $E_{2n}$.
+Write a $\Sigma^1_{2n+1}$ assertion as $\exists Z\,\varphi(X,Z)$ with
+$\varphi$ of grade $\Pi^1_{2n}$. All free parameters, including low
+points encoded by singletons, are packed in $X$. If there is a source
+witness $Z$, choose a correlated root $b$ agreeing on $X$. Its
+elementarity carries $\varphi(X,Z)$ to
+$\varphi(a^+X,b^+Z)$. If instead there is a target witness $Y$, demand
+this $Y$ in the range as well. Then $\varphi(a^+X,Y)$ is
+$\varphi(b^+X,b^+Z)$ for some $Z$, so $b$ reflects the assertion
+back to the source. Therefore $a\in E_{2n+1}$. The Martin--Laver
+parity theorem gives $E_{2n+1}=E_{2n+2}$
+\cite[Theorem 2.5]{ad}.
+\end{proof}
+
+Induction proves the finite statement in Theorem~\ref{thm:main};
+preservation at every finite grade is full elementarity on $A$,
+so the intersection is exactly the $I1$ restriction bank. Martin's
+extension theorem identifies $E_1$ with the restrictions of $I2$
+embeddings \cite[Theorem 2.4]{ad}. In particular one common
+survivor through all the finite stages is needed for $I1$;
+nonemptiness of each stage separately is not the same assertion.
+
+There is a finite observable of the full correlated-root construction.
+Given $a\in E_{2n+2}$ with critical point $\kappa$, prescribe $X,Y$
+and repeatedly invoke Lemma~\ref{lem:cofinal}. Choose roots
+$b_1,\ldots,b_L\in E_{2n}$ with critical points
+$c_1<\cdots<c_L<\kappa$, all meeting the same pair of requests.
+Then $b_i(c_i)=\kappa$. Thus the threshold matrix
+\[
+ M_{ij}=\mathbf 1[b_i(c_j)\geq\kappa]
+       =\begin{cases}1&i\leq j,\\0&i>j\end{cases}
+\]
+is upper triangular with diagonal ones. Its linear rank over every
+field is $L$, and its Boolean rank is $L$ (the diagonal entries form
+a fooling set). The matrix records the increasing criticals of actual
+roots even though they all square to the same embedding. The proof
+requires the full agreement and range clauses; a finite threshold
+matrix alone need not establish them.
+
+\section{Ordinary inverse limits}\label{sec:inverse}
+
+We next prove the transfer lemma needed beyond finite stages. The
+inverse-limit method goes back to Laver, and the stronger reflection
+arguments for $L(V_{\lambda+1})$ are developed by Cramer
+\cite[Chapter 2, Section 2.1]{cramer-thesis}. Here we use only the
+ordinary low embedding property of the components and the exact
+correlated requests.
+
+Let $j_i\in\E(\lambda)$ have strictly increasing critical points
+$c_i$, let $\mu=\sup_i c_i<\lambda$, and put
+\[
+ J_i(x)=\lim_{m\to\infty}
+       (j_i\circ j_{i+1}\circ\cdots\circ j_m)(x),\qquad x\in V_\mu .
+ \tag{3}
+\]
+The limit means an eventually constant value. Every sufficiently late
+component fixes $x$ because its critical point exceeds the rank of $x$.
+Each $V_{c_i}\prec V_\lambda$: for any existential formula with
+parameters in $V_{c_i}$, the least rank of a witness is fixed by $j_i$,
+and hence less than its critical point. Their union $V_\mu$ is elementary
+in $V_\lambda$, and finite compositions show that $J_i$ is elementary
+on the low sort. To check cofinality, let $t_i=\sup J_i[\mu]$. If
+$t_{i+1}<\lambda$, the countable cofinal sequence for this bounded
+ordinal is in $V_\lambda$, so $t_i=j_i(t_{i+1})\geq t_{i+1}$.
+If $t_{i+1}=\lambda$, then $t_i=\lambda$ as well.
+If some $t_i<\lambda$, the nonincreasing ordinal sequence eventually
+stabilizes at $t$. Then $j_i(t)=t$ for all sufficiently large $i$;
+but $t\geq\mu>c_i$, contrary to normalization. Thus the rank images
+are cofinal.
+
+Denote by $J_i^+$ the canonical cutoff extension on $A_\mu$.
+It factors as $J_i^+=j_i^+\circ J_{i+1}^+$ and preserves first-order
+formulas on the low sort with arbitrary fixed full-subset parameters.
+For clarity, to see the existential reflection property directly,
+track the image of each parameter under the sequence of tail maps.
+Atomic formulas are preserved by the cutoff identity. If the target
+existential is true at one tail, it is true at every later tail since
+the ordinary components preserve first-order formulas with these
+named subsets. The least ranks of witnesses are nonincreasing and
+eventually constant, because each $j_i$ maps the next least rank
+to the preceding one. The constant rank must be below the critical
+points of the later components, hence below $\mu$. A witness at
+such a tail lies in $V_\mu$ and is fixed by that tail. Induction on
+the formula reflects the assertion. The forward direction carries
+a given witness by $J_i$.
+
+\begin{lemma}[Changing the inverse components]\label{lem:capture}
+Suppose $j_i\in\F(B)$ for every $i$, for a set
+$B\subseteq\E(\lambda)$. Write $J=J_0$ for (3). Given
+$P\in A_\mu$ and $Q\in A_\lambda$, there is another sequence of
+ordinary embeddings $k_i\in B$ with critical points increasing to
+the same $\mu$, such that its inverse map $K$ satisfies
+\[
+                 K^+P=J^+P,\qquad Q\in\ran(K^+).
+ \tag{4}
+\]
+One can impose any finite collection of such requirements simultaneously.
+\end{lemma}
+\begin{proof}
+Set $P_i=J_i^+P$ and $Q_0=Q$. At step $i$ choose a
+correlated root $k_i$ of $j_i$ and $Q_{i+1}\in A_\lambda$
+so that
+\[
+ k_i^+P_{i+1}=P_i,\qquad k_i^+Q_{i+1}=Q_i.
+\]
+Using Lemma~\ref{lem:cofinal}, choose
+$c_{i-1}<d_i=\crit(k_i)<c_i$ for $i>0$; at $i=0$ use only
+the upper bound. In particular $\sup_i d_i=\mu$.
+Let $H_i=k_0\circ\cdots\circ k_{i-1}$, with $H_0$ the
+identity. The sets $Q_i\cap V_{d_i}$ are compatible: $k_i$ fixes
+everything below $d_i$. Form their union $Z\in A_\mu$.
+For every $\xi<d_i$,
+\[
+ K(Z\cap V_\xi)=H_i(Q_i\cap V_\xi)
+               =Q\cap V_{K(\xi)}.
+\]
+Cofinality implies $K^+Z=Q$. Similarly $P_i\cap V_\xi=P\cap V_\xi$
+for $\xi<d_i<c_i$, and $H_i^+P_i=P_0$. The same cutoff calculation
+gives $K^+P=P_0$. Use natural tags to pack the two finite lists of
+requests separately.
+\end{proof}
+
+The central step is that membership in a transfinite filtration stage
+can be transferred through an inverse map even when that stage's
+ordinal index is moved by the map.
+
+\begin{theorem}[Exact inverse transfer]\label{thm:transfer}
+Suppose the components $j_i$ of (3) lie in $S_\alpha(\lambda)$.
+For every $x\in A_\mu$,
+\[
+             x\in S_\alpha(\mu)
+             \quad\Longleftrightarrow\quad
+             J^+(x)\in S_\alpha(\lambda).
+ \tag{5}
+\]
+\end{theorem}
+\begin{proof}
+We induct externally on $\alpha$, simultaneously for all sequences
+and graphs. At grade zero, graph totality, functionality, nonidentity
+and normalization are first-order tests on the low sort with a graph
+predicate. The elementary-graph test is the collection of such
+tests obtained by substituting each finite formula on $D$.
+The low first-order preservation of $J^+$ transfers every test
+in both directions. This reasoning is uniform in the finite codes,
+using the set satisfaction relation for $D$. At limits use the same
+inverse sequence at every preceding stage.
+
+Suppose $\alpha=\beta+1$. Write $a=J^+x$.
+If $a\in S_{\beta+1}$, then $x\in S_\beta(\mu)$ by the induction
+hypothesis. For arbitrary $X,Y\in A_\mu$, the target actor pays the
+request
+\[
+ b\in S_\beta(\lambda),\qquad b\star b=a,qquad
+ b^+J^+X=a^+J^+X,\qquad b^+Z'=J^+Y.
+\]
+Apply Lemma~\ref{lem:capture} with source list $(x,X,Y)$
+and desired range list $(b,Z')$. The new inverse map $K$ has
+components in $S_\beta(\lambda)$, agrees with $J$ on the source
+list, and captures $b,Z'$ as $K^+b_0,K^+Z$. The induction
+hypothesis gives $b_0\in S_\beta(\mu)$.
+All three graph and subset equations reflect through $K^+$:
+\[
+             b_0\star b_0=x,\qquad
+             b_0^+X=x^+X,\qquad b_0^+Z=Y.
+\]
+Indeed the equation $e^+U=W$ with named graph and subset parameters
+is first-order on $D$: every $y\in D$ belongs to $W$ precisely if
+for some low ordinal $\xi$ the graph sends the low set
+$U\cap V_\xi$ to a set containing $y$. The cutoff set itself is
+defined by low quantification with predicate $U$. Equality of two
+such images compares the two membership tests; no quantified
+intermediate full subset is needed. Thus the three equations
+require only the already established low first-order preservation.
+This proves the downward implication.
+
+For the upward implication, suppose $x\in S_{\beta+1}(\mu)$.
+Given arbitrary \emph{target} masks $X',Y'\in A_\lambda$, use
+Lemma~\ref{lem:capture} to agree on $x$ while capturing $X',Y'$.
+Write $K^+X=X'$ and $K^+Y=Y'$ for their source preimages.
+By induction $a\in S_\beta(\lambda)$, and $x$ pays the request
+at the source with a $b_0\in S_\beta(\mu)$ and $Z\in A_\mu$.
+The induction hypothesis for $K$ puts $b=K^+b_0$ in
+$S_\beta(\lambda)$; the three equations transport forward.
+So $a$ pays every target request at grade $\beta+1$.
+This completes the two-sided induction.
+\end{proof}
+
+\section{Transfinite rank and reflection}
+
+Since $b\star b=a$ implies $\crit(b)<\crit(a)$, transfinite
+induction gives $a\in S_\alpha(\lambda)\Rightarrow
+\alpha\leq\crit(a)$. Hence $S_\lambda(\lambda)=\varnothing$.
+The sets decrease continuously at nonzero limits, so the first
+stage at which $a$ is absent must be a successor, $d(a)+1$.
+In any nonempty stage the least critical point increases strictly
+at the next nonempty stage: a new member has a root of smaller
+critical belonging to the preceding stage.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+Let $a\in S_{\alpha+1}(\lambda)$ have critical point $\kappa$.
+The rank bound gives $\alpha<\kappa$, and $\kappa$ is inaccessible.
+For any club $C\subseteq\kappa$ choose successive roots
+$j_i\in S_\alpha(\lambda)$ of $a$ with criticals $c_i$ increasing
+and $c_0>\alpha$. Between successive criticals choose an ordinal
+of $C$ and use Lemma~\ref{lem:cofinal} to pass it. Simultaneously,
+start with the graph $Q_0=a$, and at step $i$ demand a full preimage
+$Q_{i+1}$ with $j_i^+Q_{i+1}=Q_i$. These are permitted by the
+correlated range clause. Then
+$\mu=\sup_i c_i<\kappa$ by regularity, and $\mu\in C$ by closure.
+The compatible cutoff union
+$x=\bigcup_i(Q_i\cap V_{c_i})$ satisfies $J^+x=a$,
+by the same calculation as in Lemma~\ref{lem:capture}.
+All the components and the target graph belong to $S_\alpha(\lambda)$,
+so Theorem~\ref{thm:transfer} gives $x\in S_\alpha(\mu)$.
+As $C$ was arbitrary, the smaller heights form a stationary set.
+\end{proof}
+
+There is also a consistency consequence. Fix an ordinal index
+$\alpha$ by an absolute ordinal definition, for example $\omega+1$.
+In each of the smaller heights of the theorem all graphs and
+subsets are genuine ambient sets of rank below $\kappa$; so are
+the indexed filtration through $\alpha$ and its satisfaction data.
+The transitive set $V_\kappa$ models ZFC and computes these
+objects correctly. Thus if $T_\alpha$ is ZFC with the assertion
+that some height has nonempty $S_\alpha$, $T_{\alpha+1}$ proves
+the existence of a transitive set model of $T_\alpha$, provided
+the chosen index definition agrees in the model. In particular it
+proves the arithmetic reflection and consistency of $T_\alpha$.
+The comparison is for fixed first-order theories, not a scheme
+with arbitrary external ordinal constants. The case $\alpha=\omega$
+reflects $I1$.
+
+Now suppose $I0$ holds as witnessed by a normalized
+$J:L(A_\lambda)\to L(A_\lambda)$, and set $a=J|V_\lambda$,
+$\kappa=\crit(J)$. The entire ordinary filtration
+$\langle S_\alpha:\alpha\leq\lambda\rangle$ is a set in $L(A_\lambda)$
+and is computed there exactly: the full low subset carrier is
+present, the elementary-graph test uses only true set satisfaction,
+and every stage of the recursion uses just this carrier. The
+canonical extension satisfies $J(X)=a^+(X)$ for $X\in A_\lambda$,
+by the cofinal cutoff formula; in particular $J(a)=a\star a$.
+The canonical indexed filtration is fixed as a function by $J$,
+so every $S_\alpha$ for $\alpha<\kappa$ is fixed as a set.
+
+Inductively $a\in S_\alpha$ for every $\alpha\leq\kappa$.
+At a successor reflect the root assertion in $L(A_\lambda)$
+over the fixed preceding bank: after applying $J$ the witness is
+$a$ itself, with the original desired range point as preimage.
+Limits follow by intersections. Therefore $d(a)=\kappa$.
+Applying $J$ repeatedly to the statement of this equality gives
+graphs $J^i(a)$ at critical points $J^i(\kappa)$ cofinal in
+$\lambda$, each with exact survival rank its critical point.
+This proves Theorem~\ref{thm:main}(3), with no assertion that a
+single graph survives stage $\lambda$.
+
+\section{Two intermediate axioms below \texorpdfstring{$I0$}{I0}}
+
+Use the following internally defined theories, each consisting of
+ZFC together with one additional assertion:
+\begin{align*}
+ T_{\mathrm{full}} &: \quad
+  \exists\lambda>\omega\ \forall\alpha<\lambda                   S_\alpha(\lambda)\ne\varnothing,\\
+ T_{\mathrm{sat}} &: \quad
+  \exists\lambda\ \exists a\in\E(\lambda)                   d(a)=\crit(a).
+\end{align*}
+The heights are normalized rank heights with nonidentity maps.
+The second assertion says that an actor is \emph{saturated at its
+critical point}. No independent choice of a large ordinal or
+external truth predicate enters either definition.
+
+Write $T<U$ in the displays below when $U$ proves the assertion of
+$T$ and the existence of a transitive set model of $T$; in particular
+$U\vdash\RFN(T)$ for arithmetic sentences. These implications
+give strict non-reversal in the usual relative proof-strength sense
+if the stronger theories are consistent.
+
+\begin{theorem}\label{thm:sandwich}
+\[
+ \mathrm{ZFC}+I1<T_{\mathrm{full}}<T_{\mathrm{sat}}<\mathrm{ZFC}+I0 .
+\]
+\end{theorem}
+\begin{proof}
+The first implication uses any $S_{\omega+1}$ member and the
+successor reflection theorem.
+
+For the second let $a$ be saturated with critical point $\kappa$.
+Choose increasing criticals $c_i<\kappa$ of roots $j_i$ of $a$.
+Choose each root at stage $r_i=c_{i-1}+1$ for $i>0$, with $r_0=0$.
+This is possible because $a\in S_{r_i+1}$. Interleaving an arbitrary
+club in $\kappa$ is again possible. Thus the $r_i$ and $c_i$ are
+cofinal in the same $\mu<\kappa$.
+
+We need a range preimage of $a$ for \emph{every tail} of this sequence,
+since later tails have arbitrarily high grades. At step $i$ maintain
+the finite list of requests $Q_i^N$ for $N\leq i$; start a new
+one at $Q_i^i=a$. Demand their packed preimage under $j_i^+$, which
+unpacks into $Q_{i+1}^N$ simultaneously for all $N\leq i$.
+Thus for each $N$,
+\[
+ Q_N^N=a,\qquad j_i^+Q_{i+1}^N=Q_i^N\quad(i\geq N).
+\]
+The tail inverse map $J_N$ has source $V_\mu$ and sends the
+compatible union $x_N=\bigcup_{i\geq N}(Q_i^N\cap V_{c_i})$
+to $a$ under $J_N^+$. Given $\alpha<\mu$ choose $N$ with
+$r_N\geq\alpha$. Every subsequent root lies in $S_\alpha(\lambda)$,
+as does $a$, so (5) puts $x_N$ in $S_\alpha(\mu)$. This proves
+full height at $\mu$. Different tails can give different graphs;
+no common saturated actor in the smaller rank is obtained by
+this argument. Since $\mu$ can be chosen in every club, $V_\kappa$
+models ZFC with unboundedly many smaller full heights.
+
+For the third implication use the $I0$ witness $J$ and its saturated
+restriction $a$. The saturated-actor predicate is defined from the
+canonical filtration and critical-point function, so is computed
+in $L(A_\lambda)$ and fixed by $J$. Reflect the full root request
+with the additional requirement that its root be saturated. As
+before, the transported request is witnessed by $a$ itself.
+Thus $a$ has saturated correlated roots with criticals cofinal in
+$\kappa$. Recruit an increasing sequence of these roots $j_i$,
+chaining preimages of $a$ as in the successor reflection proof.
+At $\mu=\sup_i c_i<\kappa$ the inverse map captures $a$ as $J_0^+x$.
+All roots belong to $S_{c_0}(\lambda)$, so (5) gives
+$x\in S_{c_0}(\mu)$. Its critical point is exactly $c_0$:
+$J_0(c_0)=j_0(c_0)=\kappa$, and the low critical-point test
+transfers through $J_0^+$. Injectivity of $J_0$ then identifies the
+source critical point. The upper rank bound implies $d(x)=c_0$.
+The same club recruitment gives stationary smaller saturated heights
+and a transitive model $V_\kappa$ of $T_{\mathrm{sat}}$.
+\end{proof}
+
+The transitive model assertions in this proof use full bounded
+rank data, not just an internal collection of candidate graphs.
+For set-coded elementary embeddings of $L(A)$ we use the ordinary
+weak ultrapower presentation (see \cite[Theorem 5.12]{dimonte}).
+This presentation also applies to relative constructible universes
+with named subset roots \cite[Theorem 10.3]{dimonte}. It avoids
+treating a proper-class embedding as a set in the reflecting model.
+Every set-bounded part of the ultrapower at a bound below an
+inaccessible cutoff has its well-founded collapse below that cutoff.
+Thus the inner-model witness at a smaller height gives the corresponding
+internal witness in the transitive rank model. We use the same convention
+for named-root embeddings in Section~\ref{sec:sharp}.
+
+\section{Repeated critical saturation}
+
+The operation can be repeated on the saturated actors themselves.
+Here full inverse transfer (5) is too strong a property to assume
+for a general subbank: membership now tests the actor's own critical
+point. A more limited transfer suffices, because in the reflection
+construction the graph being captured is the square of the first
+component.
+
+A family $B(\lambda)\subseteq\E(\lambda)$ has \emph{first-square
+transfer} if an inverse sequence of its members at $\lambda$
+as in (3) satisfies
+\[
+                 J^+x=j_0\star j_0
+                 \quad\Longrightarrow\quad x\in B(\mu).
+ \tag{6}
+\]
+Whenever the premise holds, $\crit(x)=c_0$, by the critical-point
+calculation in the preceding theorem. Write $\F^\gamma(B)$ for the
+retained iteration beginning with $B$ and taking intersections
+at limits.
+
+\begin{lemma}\label{lem:closed}
+First-square transfer holds for the ordinary bank $\E$, is preserved
+by intersections and $\F$, and is preserved by the diagonal operation
+\[
+ \mathcal C(B)(\lambda)=\{a:\ a\in\F^{\crit(a)}(B)(\lambda)\}.
+ \tag{7}
+\]
+\end{lemma}
+\begin{proof}
+For $\E$ the graph tests give (6); intersections preserve it directly.
+For $\F$, suppose the components $j_i$ lie in $\F(B)$ and
+$J^+x=a=j_0\star j_0$. By (6) for $B$, $x\in B(\mu)$.
+Given $X,Y\in A_\mu$, the target $a$ has a root meeting the
+transported request, namely $j_0$:
+\[
+ j_0^+J^+X=a^+J^+X,\qquad j_0^+J_1^+Y=J^+Y.
+\]
+The first equality is the braid identity
+$j_0\circ j_0=a\circ j_0$ and the factorization $J=j_0\circ J_1$.
+Apply Lemma~\ref{lem:capture} to the source list $(x,X,Y)$
+and desired range list $(j_0,J_1^+Y)$. The new components
+$k_i$ belong to $B$; the preimage $b_0$ of $j_0$ satisfies
+$K^+b_0=j_0=k_0\star k_0$. Consequently (6) for $B$ applies
+again, placing $b_0$ in $B(\mu)$. The three graph equations
+reflect to pay the original request at the source,
+so $x\in\F(B)(\mu)$.
+
+In (7), if all $j_i\in\mathcal C(B)$ then all lie in
+$\F^{c_0}(B)$. This fixed-stage family has first-square transfer
+by transfinite induction using the first part of the lemma.
+Hence $x\in\F^{c_0}(B)(\mu)$, and $\crit(x)=c_0$, as required.
+\end{proof}
+
+\begin{theorem}[Iterated saturation]\label{thm:iterated}
+Define $\R_0=\E$, $\R_{\eta+1}=\mathcal C(\R_\eta)$ and
+$\R_\delta=\bigcap_{\eta<\delta}\R_\eta$ at limits.
+Every $\R_\eta$ and $\F^\alpha(\R_\eta)$ has first-square
+transfer. A member of $\F(B)(\lambda)$ for any of these families
+$B$ gives stationarily many smaller heights with $B\ne\varnothing$
+below its critical point. Under $I0$ the outer iteration
+$\R_\eta(\lambda)$ has first empty stage exactly $\lambda$.
+\end{theorem}
+\begin{proof}
+The transfer property follows from Lemma~\ref{lem:closed}.
+If $a\in\F(B)(\lambda)$, recruit roots $j_i\in B$ meeting
+successive preimages of the graph $a$ with increasing criticals
+as in Theorem~\ref{thm:main}(2). The captured $x$ satisfies
+$J^+x=a=j_0\star j_0$, so (6) gives the desired smaller
+$B$-member, including stationarity by interleaving any club.
+
+By monotonicity, $\R_\eta\subseteq S_\eta$ for all $\eta$:
+saturation includes at least one retained step.
+In particular $\R_\lambda=\varnothing$. In $L(A_\lambda)$
+under $I0$, all bounded nested histories are literal canonical
+sets, computed correctly and fixed as indexed functions by $J$.
+For $\eta<\kappa$, if $a\in\R_\eta$ then induction gives
+$a\in\F^\gamma(\R_\eta)$ for all $\gamma\leq\kappa$:
+at a successor with $\gamma<\kappa$ the defining bank is fixed
+and the transported root request is witnessed by $a$ itself.
+Thus $a\in\R_{\eta+1}$. By induction on $\eta$,
+$a\in\R_\kappa$. Apply $J$ repeatedly to this statement;
+the resulting actors realize cofinally many stages up to $\lambda$.
+\end{proof}
+
+As before, for fixed ordinal indices absolute to the smaller rank model,
+these are strict reflection implications between fixed theories.
+For example the existence of a member of $\R_{\eta+1}$ reflects
+the existence of a member of $\R_\eta$, since the former lies in
+$\F(\R_\eta)$. The inner iterations similarly reflect at every
+successor. One may also compare two fixed outer-height axioms:
+all stages $\R_\eta$ below $\lambda$ nonempty, and a member of
+$\R_{\crit(a)}$. They form a strict sandwich below $I0$ just as
+in Theorem~\ref{thm:sandwich}. For the first comparison repeat
+the finite-list, every-tail range construction, recruiting roots
+of a maximal actor at cofinal outer indices; use (6) at the chosen
+fixed outer index on each tail. For the second, the family
+$\{a:a\in\R_{\crit(a)}\}$ itself has (6) by the same
+diagonal argument as in (7). An $I0$ restriction is a member
+and reflects the correlated root request with this family fixed;
+hence the family reflects to smaller heights by the preceding
+theorem. No transfer for arbitrary captured targets of these
+diagonal families is needed.
+
+\section{Sharp predicates and reflection above \texorpdfstring{$I0$}{I0}}
+\label{sec:sharp}
+
+The ordinary filtration cannot extend past the height of its carrier.
+To reach higher embedding axioms we change the \emph{initial set of
+embeddings}, retaining the same operator (1). The extra data will be
+a genuine relative sharp, not a new point sort on which to define
+a different multiplication.
+
+For a transitive set $T$ the relative sharp $T^\#$ has the standard
+meaning: the well-founded indiscernible theory for $L(T)$, with named
+parameters from $T$ and a constant for $T$. We use the canonical
+set-code convention, equivalently the Ehrenfeucht--Mostowski template
+with the standard well-founded ordinal-indexed term models
+\cite[Definition 10.9]{dimonte}. In particular a complete theory
+of just a bounded constructible stage is not a sharp.
+
+For a fixed nonnegative integer $n$, construct the following finite
+history when all its genuine sharps exist:
+\[
+ T_i=A_\lambda\cup\{A_\lambda,H_0,\ldots,H_{i-1}\},\qquad
+ H_i=T_i^\#\quad(0\leq i<n).
+ \tag{8}
+\]
+Each $H_i$ is encoded as a predicate on $A_\lambda$. To encode
+a finite parameter list from $T_i$, use ordinary $A_\lambda$ leaves
+and distinguished tags for the finitely many named higher roots;
+use natural-number tags for the formula and indiscernible pattern.
+All this fits in one element of $A_\lambda$ by low finite pairing.
+The sets $T_i$ are transitive because the preceding sharp predicates
+are subsets of $A_\lambda$.
+We have
+$L(T_i)=L(A_\lambda,H_0,\ldots,H_{i-1})$.
+
+Let $P_n$ ($n\geq1$) denote ZFC with the assertion of such a
+history through $H_{n-2}$ and a nontrivial normalized class
+embedding
+\[
+ L(A_\lambda,H_0,\ldots,H_{n-2})
+ \longrightarrow
+ L(A_\lambda,H_0,\ldots,H_{n-2})
+ \tag{9}
+\]
+fixing the displayed roots as sets. For $n=1$ the list of sharp
+roots is empty and this is ordinary $I0$. For $n=2$ this is full
+named sharp-preserving $I0^\#$; the term is also used with
+partial-stage conventions in the literature, and here we mean
+(9). For larger $n$ we use (9) rather than introducing a new
+conventional large-cardinal name. The relative constructible
+universe with the finite list of roots can equivalently use their
+single jointly tagged subset of $A_\lambda$. The usual weak
+ultrapower witness for the named universe, fixing these roots,
+gives a set-coded formulation of each fixed theory.
+
+Suppose (8) exists for $n\geq1$. Let $B_n$ consist of ordinary graphs
+$a$ preserving all the displayed sharp predicates, in the sense that
+\[
+ \forall X\in A_\lambda\ \forall i<n\qquad
+                   X\in H_i\ \,\Longleftrightarrow\,\,
+                   a^+X\in H_i.
+ \tag{10}
+\]
+Let $W_n$ be the set of ordinary graphs for which $a^+$ is fully
+elementary on $(A_\lambda,\in,H_0,\ldots,H_{n-1})$. Define $U_n$
+as ZFC plus existence of the genuine history through $H_{n-1}$ and
+one nonidentity survivor in $\F^\omega(W_n)(\lambda)$.
+
+\begin{lemma}\label{lem:sign}
+A graph in $B_n$ extends to a class embedding as in $P_n$ at the
+same height. Moreover $W_n=\F^\omega(B_n)$.
+\end{lemma}
+\begin{proof}
+For the first assertion use the genuine top sharp $H_{n-1}$.
+In its term model replace ordinary leaves by their $a^+$ images,
+keep the distinguished roots and the indiscernible slots fixed.
+The top sharp signs, including equality of names and satisfaction
+of every finite formula, are preserved by (10); hence substitution
+defines an elementary map on the term quotient. The literal
+well-founded constructible universe is its collapse, so this gives
+(9). The map moves the ordinary critical point, and fixes the
+named roots as sets.
+
+For the second assertion, preservation of the predicates and ordinary
+membership and equality gives preservation of atomic formulas in
+the expanded structure. If every member of a bank preserves all
+formulas of quantifier depth at most $d$, the root/range condition
+gives preservation of depth $d+1$ for members of the next bank.
+Indeed for an existential formula, agree on the packed parameters,
+and in the backward direction require the target witness in the
+range, just as in Lemma~\ref{lem:finite}. Thus membership at every
+finite stage gives full elementarity. Conversely, in the expanded
+set structure each fixed finite unrolling of the root/range
+predicate beginning with (10) is a first-order formula. The
+ordinary elementary-graph condition uses its set-coded satisfaction
+test on $D$, which is expressible here by a full-subset parameter
+satisfying the Tarski recursion. If $a^+$ is fully elementary,
+it reflects each root request for the previous finite unrolling,
+with transported witness $a$ itself. Induction gives membership
+at every finite stage.
+\end{proof}
+
+\begin{theorem}[Finite sharp interpolation]\label{thm:sharp}
+For each fixed $n\geq1$,
+\[
+                         P_n<U_n<P_{n+1}.
+ \tag{11}
+\]
+The strict comparisons mean existence of smaller actual rank
+witnesses and transitive set models, in the sense used in
+Theorem~\ref{thm:sandwich}.
+\end{theorem}
+
+We describe the inverse fusion needed in the proof. Unlike the
+ordinary rank tests in (5), full elementarity on an expanded
+$A_\lambda$ includes quantification over all its points.
+A low inverse map need not itself be elementary for that
+language. We therefore refine a sequence of inverse maps until
+its final range satisfies the existential witness test.
+
+\begin{lemma}[Residual-depth fusion]\label{lem:fusion}
+Let $W$ be a bank of ordinary embeddings whose canonical extensions
+are fully elementary on a fixed expansion of $A_\lambda$ by finitely
+many predicates. Suppose $j_i$ have increasing criticals tending
+to $\mu<\lambda$ and
+\[
+             \forall m<\omega\ \exists i_0\ \forall i\geq i_0
+                              \quad j_i\in\F^m(W).
+ \tag{12}
+\]
+There is, in a collapse extension making the literal ground set
+$A_\mu$ countable, an inverse map with the same source height
+whose range on the literal ground $A_\mu$ is elementary in the
+expanded target. Its images of a prescribed finite list of
+source points may be kept equal to the original images.
+\end{lemma}
+\begin{proof}
+Use the set of ground inverse sequences at this same height
+satisfying (12). For any sequence in this family choose a finite
+prefix after which every component belongs to $\F(W)$.
+Choose integers $m_i\to\infty$ on the remaining tail with
+$j_i\in\F^{m_i+1}(W)$. Replace each tail component by a square
+root in $\F^{m_i}(W)$, keeping the prefix unchanged and using
+Lemma~\ref{lem:capture} on the tail. The new sequence satisfies
+(12), and the tail can agree on any finite list of source
+points while capturing any finite list of target points.
+
+The point about keeping the prefix is important. Write the original
+inverse as $J=H\circ J_i$, where $H$ is the unchanged finite
+composition. A target existential formula on a tuple $J^+X$
+can be pulled back along the fully elementary $H^+$ to a formula
+on $J_i^+X$. Choose a witness there and require it in the range
+of the refined tail while keeping the parameter images fixed.
+Applying $H^+$ to that witness gives a witness in the range of
+the new \emph{whole} inverse map. Arbitrary membership in the
+range of a tail alone would not imply membership in the whole
+inverse range.
+
+In the collapse extension enumerate the literal ground source and
+all finite formulas. At each step preserve images of the finitely
+many source points already named and arrange a preimage for the
+witness of a true target existential on such points; add that preimage
+to the finite list. Also protect a fixed countable cofinal sequence
+of support points in $\mu$: at any replaced component, require
+its new critical point to exceed each of those support points
+which were below its old critical point. This is a finite demand
+at each component, strictly below the old critical point, so
+Lemma~\ref{lem:cofinal} supplies it along with the previous
+critical bound. Consequently the eventual sequence still has
+critical points cofinal in $\mu$.
+
+A changed component always moves to a square root of strictly
+smaller critical point. Each column therefore changes only finitely
+many times. Its eventual value defines the common inverse sequence.
+The cutoff calculation shows continuity on every preserved source
+point: at a low cutoff $\xi<\mu$, a sufficiently long stabilized
+prefix gives its image on $V_\xi$ exactly as in all later refined
+sequences. The cofinal images of the cutoffs determine the full
+image. Thus the common image of a named source point is the
+preserved ground target value. The witness schedule gives the
+Tarski--Vaught test on the whole literal source carrier. This is
+the supported inverse-root fusion used by Cramer
+\cite[Definitions 2.11, 2.17 and proof of Theorem 3.3]{cramer}.
+Here the residual-depth assumption (12) pays the saturation
+hypothesis by the explicit tail construction.
+\end{proof}
+
+For the sharp application we use the following canonical descent
+fact. Cramer's proof of Theorem 3.9
+\cite{cramer} uses the elementary collapsed image of a saturated
+family to recover the genuine smaller sharp, then descends equality
+of expanded theories from the collapse extension to the ground
+universe. We make explicit why this step also works for the finite
+list of relative sharps in (8).
+
+\begin{lemma}[Descent of a finite genuine sharp history]\label{lem:descent}
+Suppose an elementary inverse map of expanded structures
+\[
+ (A_\mu,\in,H'_0,\ldots,H'_{n-1})
+ \longrightarrow
+ (A_\lambda,\in,H_0,\ldots,H_{n-1})
+ \tag{13}
+\]
+has the literal full ground subset carriers, and the upper
+predicates are the genuine history (8). Then each pulled-back
+$H'_i$ is the genuine relative sharp of the corresponding source
+$T'_i$. If (13) is obtained in a weakly homogeneous collapse
+extension, these genuine source predicates belong to the ground
+universe.
+\end{lemma}
+\begin{proof}
+For each $i$ in turn, assume all previous source predicates are
+genuine. Form $T'_i$ as in (8). Construct the term model using the
+proposed sharp $H'_i$: its names have ordinary source leaves,
+the finitely many higher root markers, and ordered ordinal
+slots. Send each name to the corresponding upper name by moving
+the ordinary leaves by (13), keeping the root markers and slot
+indices. The signs of equality, membership, and the named formulas
+are preserved by (13).
+
+To see that the term image is genuinely elementary, suppose an
+existential formula on finitely many transported names has a
+target witness. In the genuine upper model the witness has a
+finite name, with some finite list of ordinary target leaves and
+additional ordinal slots. Fix this name syntax and the merged
+finite order pattern of the slots. Existence of a list of leaves
+giving the associated positive sign is a fixed first-order formula
+over the expanded set $A_\lambda$. Elementarity in (13) provides
+actual source leaves with this sign. Hence the formal source
+name supplies a witness. This proves the existential step for
+the term image.
+
+The source quotient is well-founded because it maps into the
+actual target term model. It is setlike because each predecessor
+class injects into a target set of predecessors; one may take
+representatives with least ordinal-slot bound and least syntax,
+then use the ambient well-order of source leaves. Extensionality
+follows from elementary truth. The increasing class of ordinal
+slots ensures that the transitive collapse has all ordinals.
+
+The distinguished base is literal. Indeed any name lying in its
+root is either equal to a distinguished higher marker, or equal
+to an ordinary base point. The corresponding equality or
+existence of an ordinary leaf is a sign and transfers by (13).
+For source ordinary leaves, membership in the higher markers
+is exactly the pulled-back membership predicate. If a marker
+coincides with an ordinary leaf, its equality is checked by
+comparing those membership predicates on all ordinary points;
+extensionality and elementary transport handle aliases exactly.
+Thus the collapse fixes the literal transitive source base and
+named roots. The term model satisfies ZF and relative
+constructibility from this root by elementary transfer. Its
+collapse is consequently the literal $L(T'_i)$, and the
+indiscernible signs give its genuine canonical sharp, proving
+the induction step.
+
+For the forcing assertion, begin with $T'_0$ in the ground
+universe. The canonical genuine sharp for this literal fixed
+transitive base is unique and definable by its set-code
+condition; weak homogeneity decides membership of every
+ground $A_\mu$ point, so the sharp predicate is ground.
+Well-foundedness of each bounded ordinal-indexed term model
+descends, as do its literal transitive collapse and truth.
+Now the next source base is ground, and the same argument
+applies. Finite induction descends the whole history.
+Truth of the expanded literal set structures is then absolute.
+This is the finite named-root version of the sharp-collapse
+step in Cramer's Theorem 3.9.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Suppose $U_n$ holds with marked survivor $a$ and critical
+point $\kappa$. Choose roots $j_i\in\F^i(W_n)$ of $a$
+with critical points increasing to $\mu<\kappa$, using
+the cofinal root condition. By Lemma~\ref{lem:fusion}, in
+a collapse extension the expanded target has an elementary
+image of the literal ground $A_\mu$. The predicates on this
+image collapse to the genuine source history by
+Lemma~\ref{lem:descent}, and the equality of expanded
+ordinary first-order theories holds in the ground universe.
+The upper expanded structure satisfies the assertion that a
+nonidentity normalized ordinary graph obeying (10) exists,
+witnessed by $a$. This fixed first-order assertion over the
+expanded set structure also holds below. The resulting
+$b\in B_n(\mu)$ supplies the class embedding of $P_n$ by
+Lemma~\ref{lem:sign}.
+
+For the other direction let $J$ witness $P_{n+1}$ and
+$a=J|V_\lambda$. Its canonical action on $A_\lambda$ is fully
+elementary with the named sharp predicates, so $a\in W_n$.
+The history of $\F$ on this bank is literal set data in the
+named upper universe, computed using the full actual carrier
+and set satisfaction of the expanded structure. It is fixed
+as an indexed function by $J$. By the familiar root-reflection
+induction, $a\in\F^\gamma(W_n)$ for all
+$\gamma\leq\kappa=\crit(J)$.
+
+Recruit increasing-critical roots $j_i\in\F^{\omega+i}(W_n)$
+of $a$, chaining full preimages of the graph $a$.
+The inverse height $\mu$ is less than $\kappa$ and an actual
+source point $x$ has image $a$. We now apply fusion in the
+language expanded by one additional predicate, namely the
+set $W_n$. Every member of $W_n$ preserves its membership
+predicate: for each fixed formula of the sharp-expanded
+language its actor test is first-order over that structure,
+so all these tests transport together. Every member of
+$\F^\omega(W_n)$ is consequently elementary for the enlarged
+language, by the finite-depth argument of Lemma~\ref{lem:sign}.
+The chosen sequence has residual finite depth tending to
+infinity over the initial bank $\F^\omega(W_n)$.
+Thus Lemma~\ref{lem:fusion} applies in the enlarged language
+and can keep the image of $x$ equal to $a$.
+
+The pulled-back sharp predicates are genuine by
+Lemma~\ref{lem:descent}; the pulled-back $W_n$ is exactly
+the actual smaller bank, since the final map is elementary
+in the sharp-only language and transfers each fixed actor
+test in both directions. Each finite unrolling of $\F$ on
+$W_n$ is first-order in the enlarged language. Therefore
+the \emph{same} source graph $x$ lies in every finite
+$\F^m(W_n)(\mu)$, as its preserved image $a$ does at $\lambda$.
+The actual graph $x$ and sharp predicates are ground, so this is
+a smaller witness to $U_n$ in the ground universe.
+
+In both cases $V_\kappa$ contains the genuine smaller rank
+carrier and its sharp history. For every ordinal-slot bound
+$\delta<\kappa$, the bounded term-name set over those roots has
+size less than $\kappa$; its well-founded quotient collapse
+and rank function have rank below $\kappa$. Hence the genuine
+sharp test also holds internally in $V_\kappa$, with the same
+literal roots, for all its ordinal bounds. The lower graph
+satisfies the same elementary or root-bank tests there.
+The set-coded named-universe actor presentation of (9)
+therefore gives the corresponding internal class witness, or
+the lower $U_n$ survivor, in this transitive ZFC model.
+This proves the two transitive model reflection assertions
+in (11).
+\end{proof}
+
+For $n=1$, (11) gives a particular correlated-root law strictly
+above ordinary $I0$ and below the full named sharp-preserving
+$I0^\#$ source. Cramer's sharp inverse-limit reflection already
+establishes large-cardinal reflection from sharp-decorated
+embeddings; the contribution here is the sufficient
+$\omega$-survival condition for the saturated inverse family,
+and its finite named-root iteration. At $n=2$ the lower endpoint
+is the full named sharp-preserving $I0^\#$, and the upper endpoint
+uses two successive genuine sharps. We make no identification
+with a further conventional rank-into-rank acronym.
+
+\section{Conclusion}
+
+A single root operation gives a structural characterization of
+the classical projective elementarity hierarchy, and admits
+transfinite iteration without defining new formula grades.
+The critical-point bound supplies an intrinsic length for the
+ordinary process; the inverse-transfer theorem supplies its
+reflection content. Repeated saturation and the introduction
+of named sharp predicates give further strict reflection
+principles with the same geometric action on ordinary graphs.
+All these theorems quantify over the full carriers and actual
+root witnesses. They do not amount to a calibration of a finite
+sampled multiplication-table recurrence, for which finite
+observations would have to recover the full agreement and
+range clauses.
+
+\paragraph{Acknowledgment.}
+An OpenAI assistant carried out the mathematical discovery and
+proof development reported here under the author's research
+direction, and prepared this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{ad}
+A. Andretta and V. Dimonte,
+\emph{The iterability hierarchy above I3},
+arXiv:1712.03877v2 (2018).
+\href{https://arxiv.org/abs/1712.03877v2}{arXiv}.
+\bibitem{cramer-thesis}
+S. S. Cramer,
+\emph{Inverse Limit Reflection and the Structure of $L(V_{\lambda+1})$},
+PhD dissertation, University of California, Berkeley, 2012.
+\href{https://escholarship.org/uc/item/7p98w0hq}{Dissertation}.
+\bibitem{cramer}
+S. S. Cramer,
+\emph{Inverse Limit Reflection and the Structure of $L(V_{\lambda+1})$},
+Journal of Mathematical Logic (2015).
+\href{https://sites.math.rutgers.edu/~ssc127/papers/i0reflection.pdf}{Author's version, 19 February 2015}.
+\bibitem{dimonte}
+V. Dimonte,
+\emph{I0 and rank-into-rank axioms},
+arXiv:1707.02613v1 (2017).
+\href{https://arxiv.org/abs/1707.02613v1}{arXiv}.
+\end{thebibliography}
+\end{document}

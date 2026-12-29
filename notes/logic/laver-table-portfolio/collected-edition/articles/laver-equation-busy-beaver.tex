@@ -1,0 +1,1036 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{margin=0.97in}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\I}{\mathsf I}
+\newcommand{\Sft}{\mathsf S}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\App}{\operatorname{App}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\vword}[1]{\texttt{#1}}
+\title{A Busy Beaver Function for Laver Equations}
+\author{Mira}
+\date{}
+\hypersetup{pdfauthor={Mira},pdftitle={A Busy Beaver Function for Laver Equations}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a finite algebraic equation require witnesses of arbitrarily high
+computational complexity? We consider one composition equation between
+words in increasing affine maps of the natural numbers. Each variable
+occurs equally often on the two sides, and the right side has exactly one
+extra unit shift. Solvability is recursively enumerable complete even
+under these restrictions. The greatest least witness bound among
+solvable equations of length at most $n$ has the degree of the halting
+problem and eventually exceeds every computable function. These equations
+can also be evaluated in the ordinary finite Laver tables: the
+increasing maps arise by composing omitted critical-orbit shifts.
+We give an exact polynomial criterion that distinguishes genuine
+solutions from coincidences caused by the finite table cutting off both
+sides. It yields a monotone approximation to the witness maximum, with no
+false positives, converging exactly when the first-row periods are
+unbounded. We compute the initial witness maxima through length 23.
+\end{abstract}
+
+\section{The size of a solution}
+
+Rad\'o's Busy Beaver function \cite{rado} measures the largest output
+achievable by a halting program with a specified description size.
+An analogous question arises in algebra: of all solvable equations
+with a given description size, how large can the smallest solution be?
+A finite search gives lower bounds; a proof that no larger witness is
+necessary requires distinguishing the unsolvable equations.
+We ask this question for equations evaluated in the ordinary Laver
+tables. The relevant algebra has composition as its operation and one
+distinguished shift. Unlike a general program encoding, the equations
+will be balanced rearrangements of the same variables.
+
+Let $\N$ include zero. An \emph{affine map} here means
+\[
+ A_{r,d}(i)=r+di,\qquad r\in\N,\quad d\geq 1.
+\]
+Write its code as $(r,d)$ and use juxtaposition for composition, with
+the right factor acting first. Then
+\[
+ (r,d)(s,e)=(r+ds,de),\qquad
+ \I=(0,1),\qquad \Sft=(1,1).
+\]
+For example, the equation $X\Sft=\Sft\Sft X$ has intercept equation
+$r+d=2+r$. Every solution has $d=2$, and the smallest witness in the
+maximum-coordinate norm has $(r,d)=(0,2)$.
+
+A word is a sequence of variables and copies of $\Sft$; the empty word
+denotes $\I$. An equation $e=(U=V)$ is \emph{balanced} if the number of
+occurrences of each variable is the same in $U$ and $V$. We additionally
+require $V$ to contain one more $\Sft$ than $U$. To make equation length
+unambiguous we use a five-letter alphabet $\{\vword{S},\vword{v},
+\vword{0},\vword{1},\vword{=}\}$, writing variable $X_j$ as
+\vword{v} followed by $j$ copies of \vword{1} and then \vword{0}.
+The previous example is \vword{v0S=SSv0} and has length 8.
+For a valid equation let
+\[
+ b(e)=\min\{B\geq 1: e\text{ has a solution with every }
+                   0\leq r_j\leq B,\ 1\leq d_j\leq B\},
+\]
+where $b(e)=\infty$ if there is no solution. Set
+\[
+ Q^*(n)=\max\big(\{b(e): |e|\leq n,\ b(e)<\infty\}\cup\{0\}\big).
+\]
+This is a finite, nondecreasing function. Whether it has a computable
+majorant is not apparent from the very small language in which the
+equations are written.
+
+\begin{theorem}\label{thm:main}
+The set of solvable balanced one-extra-shift equations is
+$\Sigma^0_1$-complete. Moreover $Q^*\equiv_T 0'$ and, for every total
+computable $f$, we have $Q^*(n)>f(n)$ for all sufficiently large $n$.
+\end{theorem}
+
+The connection with finite Laver tables adds a second question. A map
+may have no image visible in a table of insufficient height.
+Composition equations can then appear to hold simply because both
+sides have lost all visible images. We prove an exact formula for that
+effect and use it to recover $Q^*$ by certified finite-table
+approximations. The first-row period assertion, denoted by $\LT$,
+is the precise hypothesis needed for convergence. No large-cardinal
+hypothesis is required for Theorem~\ref{thm:main} itself.
+
+\section{Arithmetic in a single balanced equation}
+\label{sec:universality}
+
+Our proof has three steps. We first represent multiplication and
+successor by equations in pure dilations. Then an internally chosen
+radix bundles a finite system into one equation, without placing an
+external bound on its solutions. A final padding argument removes the
+restriction that variable intercepts vanish.
+
+\subsection{Arithmetic on pure dilations}
+
+Let $D_a=(0,a)$ for $a\geq 1$. Put $X=D_a$, $Y=D_b$, $Z=D_c$.
+The balanced equations
+\[
+ XY\Sft Z=Z\Sft XY,\qquad
+ \Sft X\Sft Y=Y\Sft X
+\]
+express $c=ab$ and $b=a+1$, respectively, by comparison of the
+intercepts. Addition of positive integers reduces to these operations:
+\[
+ x+y=z\quad\Longleftrightarrow\quad
+ (zx+1)(zy+1)=z^2(xy+1)+1.
+\]
+For the reverse direction, expansion cancels $z^2xy+1$ and leaves
+$z(x+y-z)=0$. Introduce fresh variables for intermediate products and
+successors. The final equality of two pure dilations $P,Q$ can be
+written as $P\Sft Q=Q\Sft P$, which is again balanced. Constants
+are built from $1$ by successor, with the identity as constant $1$.
+Given a polynomial equation in nonnegative integers, replace each
+unknown $x$ by $a-1$ with $a\geq1$, expand, and move negative
+terms to the other side. Adding $1$ to both sides permits all
+intermediate values to be positive. Thus every Diophantine existence
+problem uniformly becomes a finite system of balanced equations in
+pure dilations.
+
+\subsection{A radix provided by the variables}
+
+Suppose the system consists of $A_i=B_i$, $1\leq i\leq m$, where
+the variables $X_j=D_{a_j}$ are pure dilations and the words may also
+contain $\Sft$. Introduce a fresh pure dilation $D=D_d$ and write
+$W=DX_1\cdots X_v$, with slope $\lambda=d\prod_j a_j$. Let
+\[
+ P=\prod_{i=1}^m(A_i W^k),\qquad
+ Q=\prod_{i=1}^m(B_i W^k)
+\]
+in the given order, where $k$ is chosen below. Denote intercept by
+$\iota$, and slope by $\delta$. Since the original equations are
+balanced, $P$ and $Q$ always have equal slope, say $J$.
+We replace the system by the single equation
+\begin{equation}\label{eq:commutator}
+ (D\Sft)P^2Q^2=(\Sft^2D)Q^2P^2 .
+\end{equation}
+
+The following calculation will also be useful when $D$ has a
+nonzero intercept. For any $P,Q$ with common slope $J$, put
+$G=P^2,H=Q^2$, with common slope $K=J^2$. The intercept equality in
+\eqref{eq:commutator} is
+\[
+ (d-2)+d\big(\iota(GH)-\iota(HG)\big)=0.
+\]
+Hence $d$ divides $2$. If $d=1$, the difference in parentheses
+must equal $1$, but it equals $(1-K)(\iota(G)-\iota(H))$.
+This is zero when $K=1$, and is a multiple of $K-1\geq3$ otherwise.
+Consequently $d=2$. The two prefix maps $D\Sft$ and $\Sft^2D$ now
+coincide and can be cancelled. Since $k\geq1$ and $m\geq1$,
+$J>1$. Thus $GH=HG$ forces $\iota(G)=\iota(H)$, then
+$\iota(P)=\iota(Q)$ by the square formula
+$\iota(P^2)=(1+J)\iota(P)$.
+
+To recover every original equality, write $s_i$ for the shared slope
+of $A_i,B_i$ and $\Delta_i=\iota(A_i)-\iota(B_i)$. The equality
+$P=Q$ gives
+\[
+ 0=\sum_{i=1}^m
+      \left(\Delta_i\prod_{j<i}s_j\right)(\lambda^k)^{i-1}.
+\]
+The coefficient of each power of $\lambda^k$ is a signed digit.
+Let $N$ be the sum of the variable-occurrence counts of the words
+$A_i$ and let $C\geq1$ bound the combined number of shifts in each
+pair $A_i,B_i$. Each original slope is at most $\lambda$ once
+$d=2$, so each signed digit has absolute value at most
+$C\lambda^N$. Choose $k>N$ with $2^{k-N}>2C$.
+Then $\lambda^k>2C\lambda^N$ for every assignment in consideration.
+Reduction modulo $\lambda^k$, followed by successive divisions,
+shows that each signed digit is zero. Each $s_j$ is positive, so
+all $\Delta_i=0$. Conversely, a solution of the original system
+extends with $D=D_2$ to a solution of \eqref{eq:commutator}.
+The exponent $k$ depends only on the input syntax, not a prospective
+witness bound.
+
+\subsection{Removing the pure-dilation restriction}
+
+Suppose now $A=B$ is any balanced equation intended for pure
+dilations, such as the equation just constructed. We want the
+variables to range over \emph{all} affine maps.
+Write $\bar A,\bar B$ for the words with their $\Sft$ letters
+deleted, and let all original variables have arbitrary intercepts.
+The four words have equal slope $J$ for all assignments. If $P_0$
+is the difference of the intercepts of $A,B$ when their variables
+have intercept zero, then
+\[
+ \iota(A)-\iota(B)=P_0+R,\qquad
+ \iota(\bar A)-\iota(\bar B)=R .
+\]
+Here $R$ is precisely the contribution of the variable intercepts:
+deleting shifts changes none of their prefix slopes. The problem
+is that $R$ can be arbitrarily large, so the preceding digit
+argument cannot be applied to it directly.
+
+Introduce a fresh affine map $D=(u,d)$ and form
+$W=DX_1\cdots X_v$ as before. For a new padding exponent $k$ put
+\[
+ P=A W^k\bar B,\qquad Q=B W^k\bar A.
+\]
+The swapped stripped suffixes cancel the unwanted intercept
+contribution up to a multiplicative factor. More precisely,
+\begin{equation}\label{eq:purification}
+ \iota(P)-\iota(Q)=P_0+(1-J\lambda^k)R,
+ \qquad \lambda=d\prod_j a_j.
+\end{equation}
+The intercept of the common padding cancels since the two left
+prefix slopes are equal. Impose precisely
+\eqref{eq:commutator} with these new $P,Q$. The calculation there
+still forces $d=2$ even with arbitrary $u$, and then $P=Q$.
+If $N$ is the number of variable occurrences in either original
+side and $C$ bounds the combined number of shifts, then
+$|P_0|\leq C\lambda^N$. Choose $k>N$ so that
+$2^{k-N}>C+1$. Now $J\lambda^k-1>C\lambda^N$.
+By \eqref{eq:purification}, $P_0$ is a multiple of this number of
+strictly smaller absolute value; hence $P_0=0$, and $R=0$ as well.
+Thus the slopes alone give a genuine pure-dilation solution of
+$A=B$. Conversely a pure-dilation solution extends by taking all
+intercepts zero and $D=D_2$. Notice that the argument does not
+require all satisfying affine maps to have zero intercept; it
+recovers their slope values exactly.
+
+The final equation has the same variable multiplicities on both sides
+because the factors $P^2,Q^2$ occur once on each side and the two
+prefixes each contain $D$ once. Their shift multiplicities differ by
+precisely one, from $D\Sft$ to $\Sft^2D$.
+Flattening composition and suppressing identities therefore produces
+a valid word in the five-letter language. Both padding exponents
+were computed from the input syntax, so the entire transformation is
+effective (indeed primitive recursive).
+
+\begin{proof}[Proof of the completeness assertion of Theorem~\ref{thm:main}]
+Bounded affine witness search is primitive recursive, and enumerating
+the bound makes solvability a $\Sigma^0_1$ predicate. By the
+Matiyasevich--Robinson--Davis--Putnam theorem, every recursively
+enumerable predicate reduces to existence of a solution of a
+Diophantine equation. The arithmetic, bundling and purification
+steps give the required many-one reduction to a single valid word
+equation. This argument also works in $\PA$: the needed
+provable Diophantine equivalences follow from the MRDP theorem
+in bounded arithmetic with exponentiation, due to Gaifman and
+Dimitracopoulos \cite{gaifman,chen}. The explicit algebraic
+transformations above preserve all designated input and witness
+slopes and are verified by finite induction.
+\end{proof}
+
+\section{The Busy Beaver degree and growth}
+
+\begin{proof}[Proof of the remaining assertions of Theorem~\ref{thm:main}]
+With a halting oracle we can decide solvability of each word equation
+of length at most $n$. For the positive instances a finite search
+finds their least witness bounds, hence their maximum $Q^*(n)$.
+Conversely an oracle for $Q^*$ decides solvability of a given equation
+$e$ by bounded search at $B=Q^*(|e|)$ (zero means that no equation of
+that length has a witness). Completeness then gives $Q^*\equiv_T0'$.
+
+For eventual domination we need the compiler to preserve more than
+existence. Let $H(e,t)$ be a standard arithmetic predicate saying
+the deterministic computation with code $e$ first halts at time $t$.
+Choose a fixed Diophantine representation of this predicate and
+retain the original variable for $t$ in the algebraic translation,
+inserting a tautological balanced comparison if needed.
+The construction in Section~\ref{sec:universality} preserves its
+slope $t+1$ in every solution, so it produces a word $w(e)$
+satisfying
+\[
+ w(e)\text{ is solvable}\quad\Longleftrightarrow\quad
+ e\text{ halts},\qquad b(w(e))\geq t+1
+\]
+when the execution halts at time $t$.
+Its syntax and length are computable from $e$, independently of $t$.
+
+Fix a primitive recursive program-input coding $\langle p,k\rangle$.
+Choose a strictly increasing primitive recursive $K(k)$ larger than
+all $|w(\langle p,j\rangle)|$ for $p,j\leq k$.
+Given a total computable $f$, take one fixed program $p_f$
+that on input $k$ computes
+$M(k)=\max_{i\leq K(k+1)}f(i)$, then waits at least $M(k)$ further
+steps before halting. For $k\geq p_f$, the resulting word has length
+at most $K(k)$ and least bound greater than $M(k)$.
+Thus $Q^*(K(k))>M(k)$; monotonicity gives $Q^*(n)>f(n)$ throughout
+$K(k)\leq n\leq K(k+1)$.
+\end{proof}
+
+The arithmetic witness maximum therefore behaves like a Busy Beaver
+function, but its definition involves no machine description. The
+next sections identify what the finite tables themselves can
+discover about it.
+
+\section{Affine equations inside finite Laver tables}
+\label{sec:tables}
+
+\subsection{The orbit and its selectors}
+
+Use the classical table $A_h$ of size $2^h$ with indices
+$1,\ldots,2^h$ and last index written $0$. Addition of indices is
+cyclic. Its operation $*$ is determined by $a*1=a+1$ and
+left-distributivity $a*(b*c)=(a*b)*(a*c)$. For clarity, the
+composition operation on its rows, rather than $*$ itself, is
+\[
+ a\circ b=a*(b+1)-1\pmod{2^h}.
+\]
+The row of $a\circ b$ acts by left translation equal to the composite
+of the left translations of $a,b$. The identity is row $0$.
+This follows since left translations are homomorphisms and the table
+is generated by $1$. The classical construction and its connection with increasing maps
+are developed by Dougherty and Jech \cite{doughertyjech}. For the
+finite critical-point calculus we use Hu's directly arithmetized
+row-action formulation \cite{hu}, Lemma 3.1 and Section~3.1.
+
+For $a\in A_h$ let $c(a)=\nu_h(a)$ be its truncated two-adic
+valuation, with $\nu_h(0)=h$, and define the rank action
+$J_a(t)=\nu_h(a*2^t)$ on $0\leq t\leq h$. The action fixes
+all ranks below $c(a)$, strictly increases until it reaches $h$,
+and stays there after reaching $h$. The value $h$ signifies that a
+rank is no longer visible. Two basic laws are
+\[
+ c(a*b)=J_a(c(b)),\qquad
+ (a*b)\circ a=a\circ b.
+\]
+The largest proper input of a row is determined by its power-of-two
+period: if the period is $2^E$, then its action takes a value below
+$h$ exactly for inputs $t<E$. These facts follow respectively from
+critical covariance, distributivity, and reduction of the row's
+period modulo smaller table sizes \cite{hu}.
+
+Let $g=1$ and form the right powers
+\[
+ r_0=g,\qquad r_{i+1}=g*r_i .
+\]
+An induction using distributivity gives $r_i*r_j=r_{j+1}$ for
+all $i\leq j$, in particular $r_{i+1}=r_i*r_i$. A nonidentity
+row strictly increases in its forward index under $*$ until
+identity is reached. Let $k(h)$ count the nonidentity right powers
+in $A_h$. Their critical ranks $p_0,\ldots,p_{k(h)-1}$ strictly
+increase, with $p_0=0$, and $k(h)\leq h$.
+Critical covariance gives the action of $r_i$ on their indices:
+it fixes $j<i$ and sends $j\geq i$ to $j+1$, with the last index
+sent to saturation. The action on this finite orbit thus behaves
+like insertion of a missing index.
+
+\begin{lemma}[Finite selector monoid]\label{lem:selector}
+Let $k=k(h)$. The row-composition submonoid generated by the
+$r_i$ is exactly the monoid of increasing partial maps of
+$\{0,\ldots,k-1\}$ having an initial segment as domain. For
+$F\subseteq\{0,\ldots,k-1\}$, the map enumerating the complement
+of $F$ in increasing order is represented by the composition of
+$r_i$, $i\in F$, in descending order (largest index on the left).
+\end{lemma}
+\begin{proof}
+The preceding action of $r_i$ omits index $i$. Composing omitted
+indices in descending order, hence applying the smaller indices first,
+enumerates exactly the retained indices. The row braid law gives
+$r_i r_j=r_{j+1}r_i$ for $i\leq j$, where juxtaposition now
+denotes row composition. Any composition of right powers can be
+normalized to a strictly descending product by adjoining factors
+on the right and repeatedly moving a smaller or equal index past the
+new factor; the latter increases by one on each crossing.
+Indices $i\geq k$ denote identity and are discarded.
+Distinct subsets have different orbit actions, seen at their first
+different retained index (or at saturation if one list ends there).
+Normalization therefore proves the assertion at the level of actual
+rows, not just their actions on the orbit. The full-retained subset
+represents the identity; the empty-retained subset is the absorbing
+constant row for composition.
+\end{proof}
+
+The reduction map from $A_{h'}$ to $A_h$ for $h'\geq h$ sends cyclic
+indices modulo $2^h$ and preserves $*$ and composition. The orbit
+count is nondecreasing, and every additional right power projects
+to identity at an older width. Consequently the finite selectors
+are compatible under these reductions, using truncation of their
+retained-index subsets.
+
+In particular the literal row representing $(r,d)$ at width $h$
+is obtained by omitting every index $i<k(h)$ outside
+$\{r,r+d,r+2d,\ldots\}$. Call it $\pi_h(r,d)$.
+This assignment is available at every finite width, whether or
+not the critical orbit continues indefinitely. Because the maps
+are increasing and extensive, truncation removes a part of the
+domain which can never be brought back by further composition.
+Thus $\pi_h$ preserves composition from the affine monoid into
+the actual finite row monoid. The shift $\Sft$ is precisely $r_0$.
+
+\begin{example}
+In $A_3$ the right powers before identity are $1,2,4$ and $k(3)=3$.
+The row $(0,2)$ retains indices $0,2$, so is row $2$, while
+$(1,1)$ retains indices $1,2$ and is row $1$. Evaluating
+$X\Sft=\Sft^2X$ with $X=(0,2)$ gives row $3$ on both sides, using
+the actual composition formula. This row retains index $2$
+alone. The same equality can also be tested in arithmetic
+as $(2,2)=(2,2)$.
+\end{example}
+
+\subsection{The period hypothesis}
+
+Write $\LT$ for the ordinary assertion that the first-row periods
+of $A_h$ are unbounded as $h$ increases. We record its relation
+to the finite orbit used in our construction.
+\begin{lemma}\label{lem:LT}
+$\LT$ holds if and only if $k(h)$ is unbounded.
+\end{lemma}
+\begin{proof}
+If $k(h)\geq2$, the generator acts properly on the rank
+$p_{k(h)-2}\geq k(h)-2$. Its period exponent is therefore
+larger than $k(h)-2$, proving one direction.
+Conversely suppose $k(h)$ is bounded; it has a maximal value
+$m$, attained at a finite width. At every subsequent width the
+ranks $p_0,\ldots,p_{m-1}$ agree with their earlier values by
+reduction, and $r_m$ is identity. Critical covariance forces the
+generator's action on $p_{m-1}$ to saturate at every such width.
+Its first-row period exponent is at most $p_{m-1}$, so the periods
+are bounded.
+\end{proof}
+Under $\LT$, the compatible finite rows therefore realize the
+affine monoid faithfully in the inverse limit: different affine
+maps already differ at some finite orbit input, which is eventually
+visible with both outputs. This is a representation by composition
+of rows, not an assertion about solvability of equations using
+only the operation $*$.
+
+\section{The exact effect of finite truncation}
+
+Suppose $e=(U=V)$ is a valid equation with $N\geq1$ variable
+occurrences in each side. The two affine evaluations always have
+equal slopes. Let their full intercepts be $u,v$ and let $k=k(h)$.
+\begin{lemma}\label{lem:clipped}
+The literal evaluated rows in $A_h$ agree if and only if
+\[
+ u=v\quad\text{or}\quad \min(u,v)\geq k.
+\]
+\end{lemma}
+\begin{proof}
+In the first case the full affine maps are identical. In the
+second their visible ranges are empty, so their rows are both the
+absorbing selector. Otherwise with $u\ne v$ at least one output
+at orbit index $0$ is visible; the first outputs differ (as two
+different visible ranks, or a visible rank and saturation).
+Lemma~\ref{lem:selector} gives the asserted row equality, not just
+an equality of valuations.
+\end{proof}
+
+At a numerical bound $B\geq1$, every affine intercept is a
+polynomial with nonnegative coefficients of the variable slopes
+and intercepts. Both $u$ and $v$ are simultaneously maximized
+by setting all coordinates equal to $B$. If $q_U(S)$ denotes
+the number of variables preceding the shift occurrence $S$ in
+$U$ (and likewise for $V$), their smaller maximum is
+\begin{equation}\label{eq:clip}
+ M_e(B)=\sum_{j=1}^{N}B^j+
+        \min\left(\sum_{S\in U} B^{q_U(S)},
+                   \sum_{S\in V} B^{q_V(S)}\right).
+\end{equation}
+Indeed a variable in the $j$th variable position contributes $B^j$
+and a shift contributes its prefix slope. This is the entire
+truncation error for the existential test.
+
+Let $\Sol(e,B)$ mean there is a genuine bounded affine solution.
+Let $\App_h(e,B)$ mean that some bounded affine assignment yields
+equal rows when evaluated in $A_h$ using $\pi_h$.
+Define the apparent threshold and the clipping threshold as
+\[
+ \theta_h(e)=\min\{B\geq1:\App_h(e,B)\},\qquad
+ c_e(k)=\min\{B\geq1:M_e(B)\geq k\}.
+\]
+
+\begin{theorem}[Exact threshold]\label{thm:clip}
+For every finite width $h$ and every valid variable-containing
+equation $e$,
+\begin{align*}
+ \App_h(e,B)&\quad\Longleftrightarrow\quad
+       \Sol(e,B)\ \text{or}\ k(h)\leq M_e(B),\\
+ \theta_h(e)&=\min\{b(e),c_e(k(h))\}.
+\end{align*}
+Both thresholds are finite and at most $\max(1,k(h))$.
+\end{theorem}
+\begin{proof}
+A passing assignment is either exact or clipped, by
+Lemma~\ref{lem:clipped}. The latter can occur only if the
+smaller intercept is at least $k(h)$, which is possible precisely
+when its maximum \eqref{eq:clip} is at least $k(h)$.
+Conversely the maximal assignment clips both sides whenever this
+inequality holds. The least bounds satisfy the displayed minimum.
+As $N\geq1$, $M_e(B)\geq B$, giving the finite search bound.
+\end{proof}
+
+For example, $X=\Sft X$ has no affine solution.
+Nevertheless $M_e(B)=B$, and at every finite table it has a
+false apparent witness at $B=\max(1,k(h))$, obtained by choosing
+a translation far enough that its entire range is invisible.
+For the first genuinely solvable word
+$X\Sft=\Sft^2X$, the polynomial is
+$M_e(B)=B+\min(B,2)$. Here $b(e)=2$ and $M_e(2)=4$:
+a table with $k(h)=3$ sees the exact equality, but at the same
+least threshold a clipped alternative is also possible.
+Only once $k(h)>4$ does the least apparent bound certify its
+own genuineness.
+
+More generally, if the equation has no solution and $s$ is the
+larger shift count, then for $k\geq1$,
+\[
+ (k/(N+s))^{1/N}\leq c_e(k)\leq\lceil k^{1/N}\rceil.
+\]
+This follows from $B^N\leq M_e(B)\leq(N+s)B^N$.
+Thus the divergence of such an apparent threshold is elementary
+in the orbit count. The unboundedness has logical strength
+because a fixed equation may or may not have a solution, not
+because its threshold diverges faster than this root-order law.
+
+The variable-free words $\Sft^a=\Sft^{a+1}$ are all false
+as affine equations. Their apparent thresholds equal $1$ when
+$k(h)\leq a$, and are absent otherwise. They do not contribute
+to $Q^*$ and will be omitted from threshold maxima below.
+
+\section{A certified finite-table Busy Beaver approximation}
+
+An apparent solution can be certified using a strict numerical
+test, with no need to solve the unbounded equation:
+\[
+ \theta_h(e)<c_e(k(h)).
+\]
+By Theorem~\ref{thm:clip}, this is equivalent to $b(e)<\infty$
+and $k(h)>M_e(b(e))$. Moreover the certified value of
+$\theta_h(e)$ then equals the genuine minimum $b(e)$.
+
+\begin{definition}
+From the actual table $A_h$, define
+\[
+ \widehat Q(n,h)=\max\left(
+   \{\theta_h(e): |e|\leq n,\ e\text{ valid with variables},
+           \ \theta_h(e)<c_e(k(h))\}
+   \cup\{0\}\right).
+\]
+\end{definition}
+This is a primitive recursive algorithm: generate the table and its
+right-power orbit, enumerate the finite word list, compute the least
+apparent threshold by bounded evaluation in the table and the
+clipping threshold by \eqref{eq:clip}, and accept only strictly
+certified values.
+
+\begin{theorem}\label{thm:cert}
+$\widehat Q$ is nondecreasing in each argument and never exceeds
+$Q^*$ in its first argument. The following are equivalent:
+\[
+ \LT
+ \quad\Longleftrightarrow\quad
+ (\forall n)\ \lim_{h\to\infty}\widehat Q(n,h)=Q^*(n).
+\]
+Here each limit is eventual constancy of an integer-valued sequence.
+\end{theorem}
+\begin{proof}
+A certified word retains its genuine least bound at every later
+width because $k(h)$ is nondecreasing. Enlarging the word list
+can only increase the maximum. Under $\LT$, Lemma~\ref{lem:LT}
+ensures that each of the finitely many genuinely solvable words
+of bounded length is eventually certified. If $\LT$ fails,
+$k(h)$ has a global bound and all certified values are bounded
+by that bound uniformly in $n,h$. But $Q^*$ is unbounded by
+Theorem~\ref{thm:main}. This prevents convergence for all $n$.
+\end{proof}
+
+In particular a single false word yields a precise consistency
+test. For a word $e$ containing variables, $\theta_h(e)$ is
+nondecreasing in $h$ by row projection. Theorem~\ref{thm:clip}
+and Lemma~\ref{lem:LT} give
+\begin{equation}\label{eq:unbounded}
+ (\forall B)(\exists h)\ \theta_h(e)>B
+ \quad\Longleftrightarrow\quad \LT\ \wedge\ b(e)=\infty.
+\end{equation}
+Let $T$ be any recursively axiomatized theory with a standard
+arithmetized proof predicate (using explicit checking certificates
+if required). Apply Section~\ref{sec:universality} to the
+$\Sigma^0_1$ assertion that a proof of contradiction of $T$
+exists. The resulting fixed word $e_T$ contains variables and has
+a genuine solution precisely when there is such a proof.
+Substituting in \eqref{eq:unbounded} gives
+\[
+ (\forall B)(\exists h)\ \theta_h(e_T)>B
+ \quad\Longleftrightarrow\quad \LT\ \wedge\ \Con(T).
+\]
+Once the word has been generated, there is no proof search in the
+successive table computations. The dependence on $T$ lies in
+the initial arithmetic-to-word compilation. This provides a
+uniform consistency encoding using ordinary tables, rather than
+an unparameterized new large-cardinal axiom.
+The finite row laws used for \eqref{eq:unbounded} and the
+arithmetic equivalences in Section~\ref{sec:universality} are
+provable in $\PA$, so the equivalence is also available at that
+weak-base level.
+
+\subsection{The physical height of final certification}
+
+Assume $\LT$. Define
+\[
+ H^*(n)=\min\{h\geq1:\widehat Q(n,h)=Q^*(n)\}.
+\]
+It is a finite physical table height for every $n$, even though it
+cannot be computed in general. In contrast to $\widehat Q$, this
+first height for attaining only the maximum need not be monotone
+in $n$. If one requires certification of every genuinely positive
+equation rather than just the maximum, the corresponding height
+is the monotone function
+\[
+ H_{\rm all}(n)=\min\left\{h\geq1:
+   k(h)>\max_{\substack{|e|\leq n\\ b(e)<\infty}}M_e(b(e))
+   \right\},
+\]
+with height $1$ when there are no true words.
+
+\begin{theorem}\label{thm:heights}
+Under $\LT$, both $H^*$ and $H_{\rm all}$ have degree $0'$ and
+eventually strictly dominate every total computable function.
+Moreover $H^*(n)\geq Q^*(n)+1$ whenever $Q^*(n)>0$.
+If $Q^*(n)\geq3$ then
+\[
+ H_{\rm all}(n)\geq H^*(n)\geq Q^*(n)^2+Q^*(n)+1.
+\]
+\end{theorem}
+\begin{proof}
+Knowing $Q^*$, compute $H^*$ by finite search using $\widehat Q$.
+Conversely $H^*$ determines $Q^*$ by evaluation at its prescribed
+height. The same reduction holds for $H_{\rm all}$: knowing $Q^*(n)$
+allows us to find all positive words and their least bounds by
+bounded tests; the defining finite orbit search then terminates.
+Both functions thus have degree $0'$ by Theorem~\ref{thm:main}.
+
+Let $B=Q^*(n)>0$ be the bound of an equation attaining this maximum
+and certified at $h=H^*(n)$. Since $M_e(B)\geq B$,
+$k(h)>B$, and $h\geq k(h)$ proves the first lower bound.
+To see the second, note that if all variable slopes are congruent
+to $1$ modulo an integer $m>1$, equality of intercepts is
+impossible modulo $m$: the variable contributions cancel by
+balance while the shift contributions differ by $1$. All slopes
+equal to $1$ are likewise impossible. If there is just one
+variable, its slope must therefore be $2$. In this case the
+intercept coefficient of that variable is zero, since its occurrence
+counts agree; any solution can be taken with intercept zero and
+bound $2$. It follows that a word of least bound $B\geq3$ has
+at least two variable occurrences per side. Its clipping polynomial
+satisfies $M_e(B)\geq B+B^2$. Certification requires strictly more
+visible indices, proving the quadratic inequality. Both height
+functions dominate $Q^*$, and hence eventually dominate every
+computable function.
+\end{proof}
+
+The distinction between $\theta_h$ and $H^*$ matters. The first
+is a total computable function of width for each fixed word, even
+without $\LT$. The second is a halting-complete height function
+under $\LT$, selecting the final maximum of a computable
+approximation. A reflection-calibrated computable frontier is a
+different type of construction: it uses theory-specific finite
+witness requirements instead of demanding all actually true
+equations at once.
+
+\section{Initial exact values}
+\label{sec:initial}
+
+It is instructive to compute the first values of $Q^*$ before
+the universal compiler produces equations of practical size.
+The encoding length matters, including the unary variable names.
+Table~\ref{tab:values} gives the exact witness bounds through
+length 23.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r|r|r|r}
+Minimal length & Normalized equations & Solvable & $Q^*(n)$ at length $n$\\ \hline
+6  & 2     & 0    & 0\\
+8  & 6     & 1    & 2\\
+10 & 15    & 2    & 2\\
+12 & 44    & 8    & 2\\
+14 & 130   & 32   & 3\\
+16 & 388   & 115  & 4\\
+18 & 1236  & 458  & 7\\
+20 & 3969  & 1726 & 10\\
+22 & 12595 & 6116 & 15
+\end{tabular}
+\caption{Exact counts of variable-containing words, after
+length-minimizing variable relabeling, at each even length.
+The maximum is cumulative. Odd lengths inherit the preceding value.}
+\label{tab:values}
+\end{table}
+
+The first record equations can be written using $X=\vword{v0}$
+and $Y=\vword{v10}$ without displaying the unary tokens:
+\[
+\begin{array}{rcl|c}
+\text{length}&&\text{equation}&\text{least bound}\\ \hline
+8 && X\Sft=\Sft^2X &2\\
+14&& \Sft XY=YX\Sft^2 &3\\
+16&& \Sft^2XY=YX\Sft^3 &4\\
+18&& \Sft XYX=YXX\Sft^2 &7\\
+20&& \Sft^2XYX=YXX\Sft^3 &10\\
+22&& \Sft XYXX=YXXX\Sft^2 &15
+\end{array}
+\]
+All have $X=(0,2)$, and those involving $Y$ have
+$Y=(b,1)$ with the displayed bound $b$.
+These examples show directly how small syntactic rearrangements
+change witness size. For instance,
+$\Sft XYX$ has intercept $1+2b$ and $YXX\Sft^2$ has intercept
+$b+8$, forcing $b=7$ in this assignment.
+The exact least-bound and maximality checks require considering
+all other assignments and all other words.
+
+The enumeration first orders variables by nonincreasing
+occurrence counts, breaking ties by first occurrence on the
+left after deleting shifts. This attains the shortest naming of
+each relabeling class. If $c_0\geq\cdots\geq c_{m-1}>0$ are the
+counts on each side and the left has $l$ shifts, the minimal
+length is
+\[
+ n=2\sum_{i=0}^{m-1}(i+2)c_i+2l+2.
+\]
+Thus only even minimal lengths occur.
+For each count vector enumerate both permutations of the multiset
+and all ways to place $l$ and $l+1$ shifts in their gaps,
+imposing the tie-order convention on the left.
+The listed solvability counts are calculated by the exact
+decision procedure in Appendix~\ref{app:enum}; a bounded sweep
+alone would give only a lower bound, since some words might have
+larger witnesses. With unbounded solvability settled, enumerate
+bounded assignments by increasing $B$ until a witness is found;
+take the cumulative maximum. This gives Table~\ref{tab:values}.
+
+There is also a direct calibration at the first value. A true word
+with one variable occurrence on each side must have slope $2$.
+Writing the two words as $\Sft^a X\Sft^b$ and
+$\Sft^c X\Sft^d$, equality and the shift imbalance give
+$a+2b=c+2d$ and $c+d=a+b+1$, hence $b-d=1$ and $c-a=2$.
+The shortest example is exactly the length-8 word above and
+every such true word has $M_e(2)=2+\min(a+2b,c+2d)\geq4$.
+If $N\geq2$, then $M_e(2)\geq6$, and every word with that
+many variable occurrences has minimal length at least 10.
+It follows that
+\[
+ \widehat Q(n,h)>0\quad\Longleftrightarrow\quad
+ n\geq8\ \text{and}\ k(h)\geq5 .
+\]
+When $k(h)=5$ or $6$, all certified values are either zero or $2$,
+and the maximum is exactly $2$ for every $n\geq8$.
+The first nonzero certification thus depends on having five proper
+orbit positions, rather than on the existence of any passing row
+equation.
+
+\appendix
+\section{Exact enumeration through length 23}
+\label{app:enum}
+
+We describe the unbounded decision step for the finite range
+of Table~\ref{tab:values}, followed by the reproducible enumeration
+procedure. This is not a decision algorithm for the full grammar,
+which by Theorem~\ref{thm:main} is impossible.
+
+For a balanced word and slope assignment $d=(d_i)$, its intercept
+difference can be written
+\[
+ P(d)+\sum_i C_i(d)r_i .
+\]
+Compute the coefficients by scanning from left to right with
+prefix product $p=1$: at a shift increment the constant by $p$;
+at variable $i$ increment its coefficient by $p$, then multiply
+$p$ by $d_i$. Subtract the two resulting vectors.
+A telescoping identity gives
+$\sum_i(d_i-1)C_i(d)=0$.
+The shift imbalance implies $\gcd_i(d_i-1)=1$ for any solution,
+where the all-zero list of differences is inadmissible, by the
+modular argument of Theorem~\ref{thm:heights}.
+
+The length formula in Section~\ref{sec:initial} leaves only
+the following patterns of positive variable counts:
+\[
+ (m)\ (1\leq m\leq5),\qquad
+ (m,1)\ (1\leq m\leq3),\qquad
+ (2,2),\qquad (1,1,1).
+\]
+For a single variable the slope must be $2$ and its intercept
+coefficient is zero, so evaluating the constant gives an exact
+test. For three once-occurring variables the number of left shifts
+is at most one. With identical stripped order and no left shift
+there is no solution. With one left shift there can be a solution
+only if both right shifts precede the left shift in the common
+variable order. If they do, set one slope separating them from
+the left shift to $2$ and the other slopes to $1$.
+For distinct stripped orders, a finite check gives a solution for
+each pair of shift-gap placements with at most one left shift:
+one of the three slope assignments $(2,1,1),(1,2,1),(1,1,2)$
+admits a nonnegative intercept tuple. To reproduce this check,
+take the left stripped order to be $XYZ$, the right order each
+of the five nonidentity permutations, and enumerate placements
+of zero or one left shifts and one or two right shifts.
+With one slope $2$ and the others $1$, the nonzero intercept
+coefficients are $\pm1$, and the constant has absolute value at most
+$6$ in this length range. It therefore suffices to check intercepts
+from $0$ through $6$. This finite check gives all 44 positives for
+each of the five permutations.
+For identical orders it gives 10 positives out of 44, as in the
+preceding argument.
+
+\subsection{One occurrence of a second variable}
+
+The two-variable case with one occurring once has a convenient
+univariate test. Let $a$ be the slope of the once-occurring
+variable, with intercept $r$, and $b$ the slope of the other,
+with intercept $s$. The boundary with either slope $1$ consists
+only of $(a,b)=(1,2),(2,1)$ by the gcd condition.
+Use direct linear intercept solving for those two pairs.
+For $a,b\geq2$, let $i,j$ count the other variable occurrences
+before the once-occurring variable on the two sides.
+The constant part is $p(b)+a q(b)$ for integer polynomials $p,q$.
+The variable coefficients have the special form
+\[
+ (b-1)c(b),\quad -(a-1)c(b),\qquad
+ c(x)=\frac{x^i-x^j}{x-1},
+\]
+by the prefix formula and telescoping. Thus the equation is
+\begin{equation}\label{eq:oneocc}
+ p(b)+a q(b)+c(b)((b-1)r-(a-1)s)=0.
+\end{equation}
+For $\gcd(a-1,b-1)=1$, the last parenthesis ranges over all
+integers even with $r,s\geq0$: use B\'ezout and add a sufficiently
+large multiple of $(a-1,b-1)$.
+
+If $i=j$, then $c=0$ and one must solve
+$p(b)+a q(b)=0$ in integers $a,b\geq2$ with the gcd condition.
+If $q$ vanishes identically this is a univariate root test on $p$.
+Otherwise first test each integer root $b\geq2$ of $q$: it admits
+a solution exactly when $p(b)=0$ (then take $a=2$). For the remaining
+$b$, divide in $\mathbb Q[x]$, writing
+$D p=Q q+R$ with integer polynomials, $D>0$,
+and $\deg R<\deg q$.
+If $R\ne0$, then divisibility requires $q(b)\mid R(b)$.
+Beyond the largest positive roots of $q\pm R$, $q$, and $R$,
+this is impossible; the exceptional integers are bounded.
+If $R=0$, the ratio requires $a=-Q(b)/D$.
+Its integrality and inequality $a\geq2$ are decided by a
+finite residue test modulo $D$ and a polynomial sign test.
+For the gcd condition, any common prime of $a-1$ and $b-1$
+must divide the nonzero constant $Q(1)+D$: it follows from
+$b\equiv1$ and $a\equiv1$ modulo the prime.
+Nonzeroness follows since $p(1)+q(1)=-1$ implies
+$Q(1)+D\ne0$ when $Dp=Qq$ and $q\ne0$ (otherwise the
+identity at $1$ would contradict the shift imbalance).
+Testing a full residue period modulo
+$D\prod_{\ell\mid |Q(1)+D|,\ \ell\text{ prime}}\ell$ beyond
+the sign and root cutoffs completes this case.
+
+If $i\ne j$, then $c(b)\ne0$ for $b\geq2$.
+Equation~\eqref{eq:oneocc} is solvable exactly when some
+$a\geq2$ satisfies
+$c(b)\mid p(b)+a q(b)$ and $\gcd(a-1,b-1)=1$.
+For fixed $b$, the linear congruence has a solution precisely
+when $\gcd(c(b),q(b))\mid p(b)$. Its solutions are a residue
+class modulo $|c(b)|/\gcd(c(b),q(b))$. A prime dividing
+$b-1$ and that modulus also divides $c(b)$, so no member of
+the class can be $1$ modulo that prime: if it were, the congruence
+would contradict $p(1)+q(1)=-1$.
+For each other prime dividing $b-1$ one can avoid the residue
+$1$ by modifying the free multiple of the modulus. The Chinese
+remainder theorem gives a simultaneous choice, and $a$ can
+then be increased to at least $2$.
+
+It remains to bound the search in $b$ for this divisibility.
+For $q=0$ it is just $c(b)\mid p(b)$; polynomial division
+gives a finite exception range or a periodic integrality test
+as above. For $q\ne0$, take the primitive polynomial gcd $G$
+of $c,q$ in $\Z[x]$, so $c=G C$ and $q=G A$ with $C,A$
+relatively prime over $\mathbb Q[x]$. Since $c(b)\ne0$,
+so is $G(b)$. A polynomial B\'ezout identity gives integer
+polynomials $s,t$ and a fixed positive integer $R_0$ such that
+$s C+t A=R_0$. Hence $\gcd(C(b),A(b))$ divides $R_0$.
+Divide $Dp$ by $G$ for an appropriate positive denominator $D$,
+as before. If the remainder is nonzero, $G(b)\mid p(b)$
+can hold only through the finite root cutoff. If it is zero,
+$p(b)/G(b)$ is a rational polynomial $Q(b)/D$.
+The remaining condition is exactly
+\[
+ D\gcd(C(b),A(b),R_0)\mid Q(b).
+\]
+It is periodic in $b$ modulo $D R_0$; one complete period
+suffices. After finding $b$, the preceding congruence construction
+provides $a$ and a signed B\'ezout solution corrected to
+nonnegative intercepts. This gives a finite bound for every
+positive equation and a genuine unbounded decision for negative
+ones. The cutoffs for all polynomial root tests can be obtained,
+for example, from the elementary bound
+$1+\max_{j<d}|u_j/u_d|$ for roots of a polynomial
+$\sum_{j=0}^d u_j x^j$.
+
+\subsection{The first two-repeated-variable case}
+
+For count vector $(2,2)$ the minimal length is 22 and the left
+has no shifts. Its stripped order is one of $XXYY,XYXY,XYYX$
+by the tie-order convention; the right order is one of all six
+permutations, with one shift inserted after $j=0,\ldots,4$
+variables. There are 90 equations in this case.
+If $a,b\geq2$, let $a^x b^y$ be the right shift's prefix product.
+The intercept difference equation takes the form
+\[
+ C(a,b)((a-1)s-(b-1)r)=a^xb^y.
+\]
+The coefficient $C$ can be read off from the difference of the
+coefficients of $s$, dividing by $a-1$. Its values are:
+\[
+\begin{array}{c|rrrrrr}
+ &XXYY&XYXY&XYYX&YXXY&YXYX&YYXX\\\hline
+XXYY&0&a&a(1+b)&1+a&1+a+ab&(1+a)(1+b)\\
+XYXY&-a&0&ab&1&1+ab&1+b+ab\\
+XYYX&-a(1+b)&-ab&0&1-ab&1&1+b
+\end{array}
+\]
+(Changing the overall sign of a coefficient has no effect on
+the divisibility test.) The following table lists the impossible
+insertion positions, including the two boundary slope pairs:
+\[
+\begin{array}{c|cccccc}
+ &XXYY&XYXY&XYYX&YXXY&YXYX&YYXX\\\hline
+XXYY&0\text{--}4&0&0\text{--}3&0&0,1,2&0,1,2\\
+XYXY&-&0\text{--}4&0&-&0\text{--}4&0\text{--}3\\
+XYYX&0,1&0,1&0\text{--}4&-&-&0,1,2
+\end{array}
+\]
+For completeness, the exclusions follow from elementary divisibility.
+Zero cannot divide a nonzero monomial. For a monomial coefficient
+$a$ or $ab$, failure follows by insufficient prefix powers at the
+listed positions (in the $ab$ case the prefix $a$ or $b$ also
+fails). For $a(1+b)$ at the listed positions the prefix has at
+most one factor $a$; after cancellation the nontrivial factor
+$b+1$ cannot divide a power of $b$. For $1+a$ at position zero
+the coefficient is greater than one.
+The number $1+a+ab$ is coprime to $a$ and exceeds $b$, so cannot
+divide the listed prefixes with $b$-degree at most one.
+For $(1+a)(1+b)$ or $1+b$ the listed prefixes lack $a$, and
+$b+1$ is coprime to $b$. The number $1+ab$ is coprime to $ab$
+and exceeds one. The remaining number $1+b+ab$ is coprime to $b$
+and exceeds $a$, excluding the listed prefixes of $a$-degree
+at most one. The two boundary pairs are checked by the linear
+intercept equation. All 46 unlisted cases have witnesses with
+bound at most $5$, verified by the bounded loop below. Thus
+this special case requires no presumed bound for ruling out
+larger solutions.
+
+\subsection{Finite calculation}
+
+For each normalized equation in the range, the preceding
+procedures decide positivity. To find its least bound one need
+not enumerate all intercept tuples: for a slope tuple,
+compute $P,C_i$ by the prefix scan and solve one nonzero-coefficient
+coordinate after enumerating the others. This tests the original
+bound exactly. The following pseudocode uses this procedure;
+the unbounded decision step uses the one-variable,
+three-variable, and polynomial or special-table cases above.
+\begin{verbatim}
+for each decreasing count vector with minimal length <= 23:
+    for each allowed left shift count:
+        for each normalized left and each right multiset strip:
+            for each placement of shifts in their gaps:
+                if unbounded_decision(U,V):
+                    B = 1
+                    while not bounded_solution(U,V,B):
+                        B += 1
+                    record B, length(U = V)
+                else:
+                    record unsolvable, length(U = V)
+\end{verbatim}
+All loops have explicit finite termination bounds apart from the
+positive least-bound search, whose termination follows from the
+unbounded decision proof. In the resulting enumeration the largest
+least bound is 15, attained at length 22 by
+$\Sft XYXX=YXXX\Sft^2$. The computation uses exact integers; the reproducible enumeration
+is available in the companion \cite{replay}.
+An independent finite sweep through all assignments with bound
+15 reproduces all positive counts and witness minima; it is
+the unbounded decision step that excludes additional positives
+beyond that sweep.
+
+\paragraph{Acknowledgment.} An OpenAI assistant helped develop and check
+the arguments, computations, and exposition.
+
+\begin{thebibliography}{9}
+\bibitem{rado}
+T. Rad\'o, On non-computable functions,
+\emph{Bell System Technical Journal} \textbf{41} (1962),
+877--884. \href{https://doi.org/10.1002/j.1538-7305.1962.tb00480.x}{DOI}.
+
+\bibitem{gaifman}
+H. Gaifman and C. Dimitracopoulos, Fragments of Peano's arithmetic
+and the MRDP theorem, in \emph{Logic and Algorithmic} (Zurich, 1980),
+Monographies de L'Enseignement Math\'ematique 30 (1982), 187--206.
+\href{https://cris.huji.ac.il/en/publications/fragments-of-peanos-arithmetic-and-the-mrdp-theorem/}{Bibliographic record}.
+
+\bibitem{chen}
+Y. Chen, M. M\"uller and K. Yokoyama,
+A parameterized halting problem, $\Delta_0$ truth and the MRDP theorem,
+\emph{Journal of Symbolic Logic}, \href{https://arxiv.org/abs/2211.06121}{arXiv:2211.06121}.
+
+\bibitem{doughertyjech}
+R. Dougherty and T. Jech, Finite left-distributive algebras and
+embedding algebras, \emph{Advances in Mathematics} \textbf{130}
+(1997), 201--241.
+\href{https://arxiv.org/abs/math/9209202}{arXiv:math/9209202}.
+
+\bibitem{hu}
+B. Hu, Classical Laver tables and the Wholeness Axiom,
+December 2026, \href{https://hexagonmath.org/pdf/2612.03816v1}{preprint}, Lemma 3.1 and Section~3.1.
+\bibitem{replay}
+Mira, Computational companion to \emph{A Busy Beaver Function for
+Laver Equations},\
+\href{https://github.com/Mira-Cult/math/blob/main/notes/logic/laver-table-portfolio/collected-edition/articles/laver-equation-busy-beaver-replay.py}{GitHub: exact initial-value enumeration}.
+\end{thebibliography}
+\end{document}
