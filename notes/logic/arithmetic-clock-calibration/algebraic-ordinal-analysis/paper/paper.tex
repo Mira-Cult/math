@@ -52,10 +52,11 @@ compiler and present the resulting quotient by primitive-recursively
 checkable marker addresses. A same-sort reducibility argument proves
 well-foundedness of the comparison at each fixed root. The construction
 has rank supremum exactly the ordinary well-ordering ordinal of full
-$\Z_{g+2}$ at grade $g$. In a separate calibrated paid history
-order, primitive-recursive arithmetic proves strict descent of a
-primitive-recursive sequence computed from a putative original
-proof of contradiction. This operational calibration is distinct from interpretation in the ordinary Laver
+$\Z_{g+2}$ at grade $g$. A second intrinsic chart family records
+actual physical graph moves with zero receipts. Removing its universal
+root gives a comparison of type $\alpha_\omega$ in which primitive-recursive
+arithmetic proves strict descent of a primitive-recursive trajectory
+from an original contradiction proof. This calibration is distinct from interpretation in the ordinary Laver
 inverse limit: a chart of rank $\omega$ has no multiplication
 homomorphism into that inverse limit reflecting its terminal class.
 \end{abstract}
@@ -1120,6 +1121,126 @@ original compiler stage, without searching for a new
 normalization receipt. The two families have the same calibrated supremum, but their
 comparisons have different individual
 positions and different descent trajectories.
+
+\subsection{Intrinsic descent for physical moves}\label{sec:physical-intrinsic}
+There is another way to charge the private work without changing the
+algebraic construction. Instead of taking one child for a complete
+quiet-query exchange, take one child for each admitted \emph{physical}
+graph-clock move. Thus a path is the actual chronological graph word;
+it is not a path through the paid-history order. The all-grade tree
+first chooses its finite grade and width, then follows the actual
+clock. This supplies the family of source trees used by the preceding
+staircase construction. We use the established primitive-recursive
+physical graph legality test and calibrated rank cuts from the
+operational analysis~\cite{operational}. The visible fixed-root upper
+of Theorem~\ref{thm:fixed-upper} is a different argument.
+
+For the fair repetition of the physical children write $b(i)$ for the
+second coordinate of the diagonal pairing inverse. The $i$th child
+is the actual child with digit $b(i)$; every digit occurs cofinally
+often. In particular a child with digit $a$ can always be selected at
+index $\pair{a}{a}$. This numerical convention can be used by the
+staircase compiler because it is an exact fair enumeration of the
+same immediate children. For a legal source word $w$ define the
+receipt for its child at $i$ to be $0$; reject every other receipt and
+reject a zero receipt if $w\mathbin{\|}[b(i)]$ is not legal. All of
+these tests and append operations are primitive recursive. A finite
+list of index--receipt pairs is accepted exactly when every receipt
+is zero and its projected word is legal. Deterministic bounded
+checking proves this equivalence by induction over the list. Hence the
+valid marker addresses describe \emph{all} actual paths, not just
+selected contradiction paths.
+
+The geometric proof of the staircase gives one class for every call
+and the initial seed classes. Its disjoint successive child intervals
+are ordered by their index, with their parent's class above all of
+them. Thus extension-first Kleene--Brouwer comparison of the repeated
+paths is exactly the intrinsic class comparison, with the same seed
+prefix. Repeating the children preserves the source rank: at a node
+the supremum of the child ranks plus one is unchanged. At fixed grade
+and width, if $\rho$ is the physical root rank, the designated class
+therefore has rank $\gamma+\omega^\rho$, by the chart rank calculation.
+The repeated path order is provably well-founded in the source theory
+at that grade. Indeed, an infinite descending path sequence would give
+an infinite branch by arithmetical Kleene--Brouwer extraction, and
+projecting its indices would give an infinite physical execution.
+The established cofinal physical graph ranks give the lower cut,
+since $\gamma+\omega^\rho\geq\rho$; the same-grade provably
+well-founded path order gives the upper cut. The supremum is exactly
+$\alpha_{g+2}$ at grade $g$.
+
+For the all-grade tree the rank after the grade choice has a
+supremum of fixed-width physical root ranks, hence is
+$\alpha_{g+2}$ at grade $g$. The strict cuts of the
+$\alpha_k$ are closed under finite sums and $\beta\mapsto\omega^\beta$:
+the corresponding primitive-recursive normal-form orders on a fixed
+provably well-founded input are provably well-founded using
+arithmetical comprehension. Consequently these limit ordinals, and
+their increasing supremum $\alpha_\omega$, are fixed points of
+$\xi\mapsto\omega^\xi$. In the universal chart, the finite partial
+sums of the repeated grade intervals remain below $\alpha_\omega$,
+and every fixed-grade cut is represented; their supremum is precisely
+$\alpha_\omega$. The universal root is itself the single greatest
+class, of rank $\alpha_\omega$. Remove it to obtain a rootless
+intrinsic class order of type $\alpha_\omega$; no other class is
+removed. Invalid numerical codes are still placed in an initial
+natural-order block, separate from the intrinsic classes. Its finite
+or countable order type is absorbed by the limit $\alpha_\omega$.
+
+\begin{theorem}[Intrinsic contradiction descent]\label{thm:intrinsic-pra-descent}
+There exist primitive-recursive functions $M(p,n)$ and $L(a,b)$,
+where $L$ is the numerical comparison of the rootless intrinsic
+physical chart of type $\alpha_\omega$, such that $\PRA$ proves
+\[
+ \operatorname{Accept}_{0=1}(p)=1
+ \quad\Longrightarrow\quad L(M(p,n+1),M(p,n))=1.
+\]
+The marks are actual legal intrinsic class addresses; no paid-history
+comparison enters this reduction.
+\end{theorem}
+\begin{proof}
+Use the original graph-descent derivation recalled above: in every
+model of PRA the sequence of seats of an accepted contradiction
+proof is strictly descending in the literal physical graph comparison.
+Write its full source word at stage $n$ as
+\[
+ w_n=(g(s(p)),d(s(p)))\mathbin{\|}w(s(p),n).
+\]
+The exact chronological recursion in the original compiler gives
+$w_{n+1}=w_n\mathbin{\|}[a_n]$ for its actual next digit $a_n$.
+In any model of PRA all these words are legal: if some position is in
+the invalid initial numerical block, all later positions remain there
+and form strictly descending natural-number codes. Quantifier-free
+induction bounds the number of such decreases by the initial code,
+a contradiction. This argument uses only the graph matrix, not
+well-foundedness of the graph order.
+
+Map each digit $a$ to the index--receipt pair $(\pair{a}{a},0)$.
+The map on packed words is primitive recursive, and bounded
+word extensionality and the exact tabulation recursion prove in
+arbitrary PRA models that each append produces the next valid
+marker address. Extension-first comparison then strictly decreases
+at every append. The numerical code $2$ is reserved for the empty
+marker path, which is exactly the greatest universal-root class.
+Skip that code by the PR bijection $j(a)=a$ for $a<2$ and
+$j(a)=a+1$ otherwise, and define $L(a,b)$ by the original comparison
+of $j(a),j(b)$. The original marks start at their grade--width child,
+so have nonempty paths and avoid code $2$. Subtracting one from each
+such mark gives $M$. The literal comparisons are preserved by this
+reindexing, in every PRA model. Completeness for object PRA turns
+this numerical implication into the stated derivation from the
+existing graph matrix. Its source-specific premise is exactly the
+historical graph descent from the original Stock checker; see the
+formal proof guide~\cite{algebraformal}.
+\end{proof}
+
+In this second chart, every original physical transition is an
+intrinsic step. By contrast, the original visible chart has identical
+addresses for two points with the same accepted visible index word,
+so its strict comparison cannot distinguish them. These are two
+legitimate choices of what the multiplication records. The zero-receipt
+construction does not purport to produce a primitive-recursive
+normalization receipt for the old visible quiet-query macro.
 
 \begin{corollary}[An intrinsic-block order at each grade]\label{cor:intrinsic-block}
 There is a computable well-order on a decidable subset of
