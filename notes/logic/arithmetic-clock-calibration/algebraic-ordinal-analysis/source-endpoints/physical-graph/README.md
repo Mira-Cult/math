@@ -34,9 +34,9 @@ Accept_0=1(p) = 1 ->
 
 The functions in this formula are literal PR syntax; the new proof transforms the
 exact existing object-PRA graph-descent derivation. It does not traverse the
-paid-order comparator or assume semantic well-foundedness. The original Stock
-instantiation is the inspected historical composition described below, not a
-fresh joint replay of all historical source files.
+paid-order comparator or assume semantic well-foundedness. The original Stock instantiation is now a literal checked theorem in a joint
+environment with the actual checker and historical native ingress. The earlier
+source-audited wrapper is retained as a distinct historical route.
 
 ## Checked modules and precise scope
 
@@ -46,7 +46,8 @@ fresh joint replay of all historical source files.
 | [NativeGraphSource](../../formalization/src/NativeGraphSource.lean) | `source`, `chartStair`: exact fair scheduling of actual tree children and genuine staircase instantiation. |
 | [GraphMarkerPRA](GraphMarkerPRA.lean) | `trajectoryDescends`: arbitrary-model PRA proof of literal intrinsic marker descent from actual graph-word append and legality conditions. |
 | [GraphMarkerSource](GraphMarkerSource.lean) | `fullWordExact`, `legalAll`, `nativeDescends`, `intrinsicObjectDescent`, `skipTopImage`, `rootlessStandard`, `rootlessObjectDescent`. The last theorem transforms the literal graph matrix proof into the literal rootless intrinsic matrix proof with a concrete PR mark. |
-| [GraphMarkerOriginal](GraphMarkerOriginal.lean) | `originalIntrinsicDescent`: the exact original bare Stock checker composition with `NativeModelAbort.OriginalSource.oldDescent`. This small wrapper has been source-audited; its joint historical import closure was not freshly replayed. |
+| [GraphMarkerOriginalDirect](GraphMarkerOriginalDirect.lean) | **`Aperture.MarkerAddress.Graph.OriginalDirect.originalIntrinsicDescent`**, literal `Derives plain [] (rootlessIntrinsicFormula provesPR launchPR)`. Fresh joint original-source replay completed; no residual graph, receipt, consistency, well-foundedness or checker-translation premise. |
+| [GraphMarkerOriginal](GraphMarkerOriginal.lean) | Earlier source-audited composition using `NativeModelAbort.OriginalSource.oldDescent`; not the route replayed by the new direct endpoint. |
 
 Lean 4.36.0, revision `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. The optional
 graph-marker module built in 90 jobs and passed a strict replay. The standalone
@@ -55,8 +56,39 @@ module; the two legacy copies of the tree definition are not jointly imported.
 The arithmetic transfer modules were separately rerun against the exact
 129-module arithmetic dependency closure with warnings as errors; principal
 axiom reports for these checked modules are restricted to `propext`,
-`Classical.choice` and `Quot.sound`. These two arithmetic files and the historical
-wrapper are source excerpts, not a new standalone public Lake closure.
+`Classical.choice` and `Quot.sound`. These arithmetic files and wrappers are source excerpts, not a new standalone
+public Lake closure.
+
+## Completed original Stock replay
+
+The direct wrapper uses the actual `StockSponsorOriginalRawProof.provesPR`,
+historical `StockSponsor.PRA.Recode.inputPR` and `nativeAccept`, and
+`Aperture.PRA.Finite.Expr.Native.checkedMatrix`. Its
+`launchPR = one DescentReview.Raw.run01 inputPR` is definitionally the historical
+launch. It proves exact seat equality in every PRA model, obtains an actual
+empty-context graph derivation, then invokes the checked rootless transformer.
+The old paid-order comparator and the old paid wrapper are not imported.
+
+[Exact theorem/axiom audit](GraphMarkerOriginalAudit.log) ·
+[Audit source](GraphMarkerOriginalAudit.lean) ·
+[Direct module receipt](GraphMarkerOriginalDirect.log) ·
+[Aggregate replay receipt](aggregate-replay.json).
+
+All 1,916 newly built modules in the transitive endpoint closure and one audit
+module passed strict Lean 4.36.0 verification. The 1,915 dependencies were newly
+compiled, retaining successful oleans across restarts and using 85 previously
+built or standard-library boundary modules; this is not a wholly cold empty
+toolchain build. Four anchored runtime modules were regenerated from exact
+historical inputs. Two legacy private-name macro lookups were adapted to the
+refactored providers' existing selectors for the same definitions. The final
+receipt records 1,917 successful logs, 3,964 standard-only dependency reports
+and 47 axiom-free reports, with no nonstandard axioms. The full historical source
+closure is not distributed in this public excerpt.
+
+The PR functions compute marks and comparison, not a serialization algorithm
+for transforming object-proof code. The Lean theorem constructs an object
+derivation via soundness/completeness of the literal arithmetic matrix. The
+visible independently typed fixed-root upper is a separate proof.
 
 Run the optional graph marker module from `lean/graded-clocks`:
 

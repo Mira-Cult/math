@@ -68,11 +68,13 @@ original contradiction trajectory descends in this rootless intrinsic order,
 not through the paid history order.
 
 See the [physical graph chart guide and source endpoints](source-endpoints/physical-graph/README.md).
-The new numerical graph marker, tree geometry, and generic object-PRA
-transformation of the literal graph-descent derivation were freshly checked;
-the final Stock-specific composition is source-audited rather than jointly
-replayed. This does not claim that the old visible-only chart charges silent
-microsteps or has a PR producer for every visible macro.
+The numerical graph marker, tree geometry, and object-PRA transformation of
+the literal graph-descent derivation were freshly checked. The actual original
+Stock checker and exact intrinsic contradiction matrix are now joined in
+[`originalIntrinsicDescent`](source-endpoints/physical-graph/GraphMarkerOriginalDirect.lean),
+with [strict joint replay and axiom receipt](source-endpoints/physical-graph/GraphMarkerOriginalAudit.log).
+This does not claim that the old visible-only chart charges silent microsteps
+or that a PR producer exists for every visible macro.
 
 ## Reproduction
 
