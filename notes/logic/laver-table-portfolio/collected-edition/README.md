@@ -10,7 +10,8 @@ bounds, controlled descent and proof theory, and higher relation and measure
 structures. A common theme is the difference between storing a witness,
 generating a witness, and proving that a witness exists.
 
-- [Read the collected volume (PDF)](volume.pdf)
+- [Collected volume (PDF)](volume.pdf) — select **Download raw file**, then open it in a PDF reader to use the clickable contents and bookmarks. [GitHub's PDF preview ignores links inside PDFs](https://docs.github.com/en/repositories/working-with-files/using-files/working-with-non-code-files#rendering-pdf-documents).
+- [Browse all papers in the browser](#contents-and-scope)
 - [Editable LaTeX edition](volume.tex) — individual article sources below
 - [Build and link verification](build.py)
 - [Reusable Lean finite Laver table library](../../../../lean/laver-tools/README.md): checked finite table construction, projection and period laws; the stronger paper-specific results have their own proofs.
