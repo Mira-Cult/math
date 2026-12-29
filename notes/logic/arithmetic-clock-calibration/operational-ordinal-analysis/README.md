@@ -43,6 +43,21 @@ The [first-order arrow-only restriction](https://github.com/Mira-Cult/math/blob/
 
 The comparison on positive numbers in their ordinary order with zero above them all has type \(\omega+1\). The actual [top-order source certificate](https://github.com/Mira-Cult/math/blob/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/logic/arithmetic-clock-calibration/core/src/ApertureTopCertificate.lean#L118) establishes its well-foundedness. With replies \(3,2,1,2\), the chronological reader rejects the edge from one to two at index two (the third adjacent comparison). It consumes four replies and returns normally; it may use more than four physical instructions. The input top zero makes the finite positive descents unbounded in length. This lets the reader inspect a real source certificate, a terminating computation, and an order comparison without identifying distinct kinds of rank.
 
+## Automatic controller and physical accounting
+
+The [automatic operational proof controller](../../../../lean/operational-controller/README.md) supplies a source-only configured Lean package with its exact dependencies. The native executable `Auto.load` and `Auto.compile` operate on admitted finite-order inputs; `Auto.genuineResult` verifies the original output judgment. Each actual chronological proof-state prefix remains accepted and each edit preserves the contextual judgment (`Auto.continuous`, `Auto.each`, `Auto.exactEdit`).
+
+| Actual resource law | Native declaration |
+|---|---|
+| Exact charges, credit conservation, valid billed entries | [`Auto.pays`](../../../../lean/operational-controller/OperationalController/Physical/AutoPayment.lean) |
+| Ordinary branch: exact proof, fee and physical count, zero reads | [`Auto.directStatement`](../../../../lean/operational-controller/OperationalController/Physical/AutoPayment.lean) |
+| Interactive branch: exact physical count, fee and ordered motor projection; literal publication equality | [`Auto.activeStatement`, `Strategy.publication_eq`](../../../../lean/operational-controller/OperationalController/Physical/PublicationAlias.lean) |
+| Individual birth-to-loss ownership with no duplicated or omitted loss | [`Auto.ledger`](../../../../lean/operational-controller/OperationalController/Physical/AutoTicketLedger.lean) |
+
+The interactive statement explicitly assumes the selected `Window` and its execution receipt; [`Window.execute`](../../../../lean/operational-controller/OperationalController/Physical/WindowExecution.lean) supplies that receipt for every stream. Its physical count includes the reader, response edits and closures, both terminal jobs, and rule-level proof emission, including renaming. This is exact per-run accounting, not a finite worst-case physical-step bound depending only on the source proof for arbitrary reply streams (the \(\omega+1\) example above already permits arbitrarily many reads). A separate theory-neutral `HistoryAccounting` instance is not supplied by the native package.
+
+The configured package build, combined public library imports, and both controller fixtures passed Lean 4.36.0 with previously validated source-identical cache reuse; this is not a cold-build claim. See the package reader guide for source locators and replay commands.
+
 ## Separately frozen supporting source groups
 
 These sources extend the accessible core without substituting one theorem for another. The archives contain source, exact manifests and opt-in replay scripts, not prebuilt objects. Their historical strict-check evidence and the scope of the independent source reconstruction are documented in each guide.
@@ -51,4 +66,4 @@ These sources extend the accessible core without substituting one theorem for an
 * [ACA₀ and finite-induction compiler](formalization/aca-compiler/README.md): exact 605-module source closure for the specified compiler results, with browsable roots and replay instructions. Distinguish the stored-fold backend from an all-play arrow-only clock restriction.
 * [Numerical coverage of the 29 source rules](formalization/source29/README.md): 1,609 modules, five historical source theorem roots, and exact packet/prefix agreement at the stated source-admission boundaries. This is not an arbitrary-malformed-input theorem or a full generic weak-base compiler.
 
-The extended original-source proof editors, optimal-reading spectra and printable rank-realization families, uniform printer, and interactive cofinal proof-change controller still require their separately reviewed source releases. No export of all proposed 144 extension roots is asserted here. A fixed finite selected-site example cannot replace a general same-budget controller theorem.
+The extended optimal-reading spectra and printable rank-realization families, together with other editor and printer results outside the controller scope below, still require their separately reviewed source releases. No export of all proposed 144 extension roots is asserted here. A fixed finite selected-site example cannot replace a general same-budget controller theorem.

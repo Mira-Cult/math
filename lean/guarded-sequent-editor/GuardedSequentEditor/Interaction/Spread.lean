@@ -3,7 +3,8 @@ import GuardedSequentEditor.Interaction.Play
 set_option autoImplicit false
 namespace StockLazyUnifiedSafe
 open StockIndexedCutTree StockLazyUnifiedCommand StockLazyUnifiedPlay
-variable {Code : Frame → Type}
+universe u
+variable {Code : Frame → Type u}
 def children {k : Nat} {C : Frame} (a : Action Code k C) :
     List (Σ F, Cmd Code k F) :=
   match a with
