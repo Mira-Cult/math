@@ -58,6 +58,22 @@ The theorem's mark is `abortContradictionMarkPR reverseDigits sourceAbortGradePR
 
 The revised manuscript uses the historical original-source reader/coverage theorem, but proves the fixed-root upper directly through the intrinsic marker order and finite-sort reducibility. The historical paid-history declarations provide the separate calibration and separation comparison. The geometry package alone does not supply the arithmetic proof. These endpoint excerpts remain useful for inspecting exact statements, not a runnable reconstruction of the broader source-typing, model and numerical-receipt theorem family.
 
+## Intrinsic contradiction descent via physical graph charts
+
+A second intrinsic chart family now uses actual physical graph moves rather
+than quiet-query macros. Every receipt is zero. Its fair staircase class order
+has exact grade and union calibration using the established graph rank cuts.
+The universal greatest root is removed by a checked PR reindexing. The
+original contradiction trajectory descends in this rootless intrinsic order,
+not through the paid history order.
+
+See the [physical graph chart guide and source endpoints](source-endpoints/physical-graph/README.md).
+The new numerical graph marker, tree geometry, and generic object-PRA
+transformation of the literal graph-descent derivation were freshly checked;
+the final Stock-specific composition is source-audited rather than jointly
+replayed. This does not claim that the old visible-only chart charges silent
+microsteps or has a PR producer for every visible macro.
+
 ## Reproduction
 
 A clean Lean replay of this source bundle compiled all 50 modules (49 imported sources plus the new audit entry) with warnings as errors. The 166 reported dependency lists and six axiom-free reports introduce no nonstandard axioms; the ten principal roots were also printed by the closed-namespace audit entry. This is a cold replay of the geometric/quotient/obstruction package, not the arithmetic endpoint import closure.
