@@ -46,7 +46,7 @@ uniform arithmetic reflection for the finite huge-cardinal scheme
 with ordinary Laver growth adjoined. Replacing the payment test
 by bounded successful computation records of a preceding program
 yields finite and recursive-predecessor reflection progressions.
-All finite extensions are deterministic; their required eventual
+The finite selection rules are deterministic; their required eventual
 acceptance, truth and consistency are open. We distinguish the
 complete mixed payment condition from direct-chart guards, which
 ordinary Laver growth can already satisfy. Two delayed policies
@@ -55,6 +55,12 @@ rule admits unboundedly many columns but no total nonidentity row;
 for a violation-only repair rule with infinitely many failures,
 a total row would require active intervals not eventually bounded
 by any fixed \(\Tfinitehuge\)-provably-total function.
+On the positive side, assuming ordinary Laver growth and the full
+paired economical starter, an exact finite construction pays for the
+first extension of a gate's proper domain past its own first moved
+rank. Saturating the old interactions before stretching the target
+permits the complete mixed guard to hold with actual same-bank
+receipts. This is one finite crossing, not a liveness theorem.
 \end{abstract}
 
 \section{The problem of retaining enough rows}
@@ -98,6 +104,14 @@ proof codes in the row-selection procedure. Finally we study two
 delayed rules in Section~\ref{sec:delayed}. Their obstructions
 show why unbounded finite admission does not suffice for retaining
 one total nonidentity actor.
+Section~\ref{sec:own-source} then addresses an individual finite
+obstruction: a gate which moves \(t\) to \(y\) must eventually
+become proper at \(y\) itself if it is to keep growing.
+We construct an actual paid first such crossing in the full
+available-column geometry, by first retaining all interactions
+with the original bank and then restricting the new high rows.
+This does not require a literal birth to fit the prescribed delay
+window.
 
 Let \(\Tfinitehuge\) denote \(\ZFC\) with an \(n\)-huge cardinal axiom for
 each separate positive numeral \(n\), in Hu's convention.
@@ -2015,6 +2029,590 @@ makes precise why actual unbounded admission
 and full finite compatibility alone do not
 ensure a coherent total row.
 
+
+\section{A paid crossing of the gate's own source}\label{sec:own-source}
+
+An actual compatible extension need not be a step of either delayed
+policy above. The negative results for those policies leave a concrete
+finite question: can a selected row extend its proper domain past its
+own first moved rank, with all mixed TOP debts paid by the selected
+bank? We prove that one such extension exists under ordinary
+\(\LT\), starting with the full available-column geometry. The
+construction requires retaining some old interactions before
+introducing a new reserve. It does not ask a full inverse image
+of the high part of the bank to pass the payment test.
+
+Throughout this section use backward labels \(b=-a\bmod 2^s\) in
+\(A_s\). Write \(T_i=2^i\) for the terminal row of critical rank
+\(i\), and write \(P(b)=b+1\) for the cyclic predecessor in forward
+labels, or, equivalently, the increment in backward labels. Let
+\(S_i=P(T_i)\) for \(i\ge1\). Thus \(T_0=1\) is the terminal
+minimal row, paired with identity \(0\). For an even row \(W\ne0\)
+we call the odd row \(P(W)\) its partner, and require the inverse
+pairing for odd rows. Pairing includes the boundary pair \(0,1\).
+
+Let \(e_X\) be the ordinary period exponent of a row \(X\).
+The proper rank inputs of \(X\) are precisely \(i<e_X\);
+the output at a proper input \(i\) is written \(X(i)\).
+In backward notation
+\(X\triangleright T_i=T_{X(i)}\) for a proper output,
+and zero for a clipped output. The backward row list is strictly
+increasing on the canonical residues \(0,\ldots,2^{e_X}-1\);
+its last entry is \(X-1\). We use the ordinary periodicity and
+doubling laws \cite[Sections 3.4 and 5]{biane} and the mixed laws
+(1), (4), in particular
+\[
+ X\circ D=(X\triangleright(D-1))+1,\qquad
+ X\triangleright(Y\circ D)=(X\triangleright Y)\circ
+                                  (X\triangleright D).
+ \tag{32}
+\]
+The addition and subtraction of labels here are cyclic. For
+\(i\) below the critical rank of an even row, that row fixes
+all backward literals below \(2^i\). A terminal row copied
+to a wider table has the same nonidentity backward label and
+the same list of proper observations. These facts are also the
+basis of the safe waits in Section~\ref{sec:delayed}.
+
+For clarity, a repaired mask at rank \(t>1\) means that each
+retained row is either a literal in the terminal \(A_t\), an
+even nonzero row of critical rank at least \(t\), or an odd
+row with first jump at least \(t\) (or clipped first jump).
+Identity is included. For a threshold \(b\) at host \(s\)
+write \(V_b(s)\) for the full fibre over backward zero at
+width \(b\), and \(F_b(s)\) for the full fibre over backward
+one. Their nonterminal members are respectively the even
+rows of critical rank at least \(b\) and the odd rows of
+first jump at least \(b\). Their closure under both operations
+and pairing follows from projection and the subalgebra
+\(\{0,1\}\) at width \(b\). We use these fibres only at explicitly
+specified thresholds.
+
+A gate is an even row \(X\) of critical rank \(t\) with
+proper first jump \(X(t)=y>t\). Its own-source crossing is
+the first extension at which input \(y\) is proper, that
+is, the increase of its period exponent from \(y\) to
+\(y+1\). This is not merely an enlargement of the admission
+score: a new rank field of the gate itself has become proper.
+Our construction also places the fixed TOP input \(u\)
+strictly between \(t\) and \(y\).
+
+\begin{theorem}[One actual paid own-source crossing]\label{thm:own-source}
+Assume \(\LT\). Suppose \(G_c\subseteq A_c\) is an actual
+complete-paid repaired-mask bank, closed under pairing and both
+operations, for a genuine economical full available-column
+instance of height \(H\ge6\). Retain its base \(B\), its truncated
+base \(B^-\), the original available column \(C\) with
+\(t=C_0=B_H+1>1\), every ordinary position witness and
+stabilizer condition, and the terminal lower \(A_t\),
+including \(0,T_0,T_t,S_t\).
+Then, after increasing only the last entry of \(C\) to
+\(u=y-1\) for a sufficiently large fixed \(y>c+4\),
+there is an actual finite bank \(K\) satisfying the complete
+TOP guard at \(t,u\) with the same base and the same ordinary
+roles. It projects exactly at width \(y\) to the terminal
+copy of \(G_c\). It contains a gate \(W^+\) and its partner
+with
+\[
+ e_{W^+}=y+1,\qquad W^+(t)=y,\qquad
+ W^+(u)=w,\qquad W^+(y)=v'>w.
+ \tag{33}
+\]
+The last proper rank is \(v'\); the partner has period
+exponent three. The bank retains all receipts for the new
+proper moving TOP profiles, and the score at \(y\) is unchanged
+from the terminal copy of \(G_c\).
+\end{theorem}
+
+The fixed starter is a hypothesis, not an assertion that a new
+arbitrary full-table bank automatically satisfies the repaired
+mask. All subsequent operations in this proof are on actual
+ordinary finite rows. The proof proceeds in three stages:
+prepare all forced interactions at an intermediate cutoff,
+stretch the new rank fields without altering those interactions,
+and close a restricted high sector with the full charts of the
+new gate's partner.
+
+\subsection{Saturating the old interactions before the new field}
+
+A difficulty already comes from an original position witness.
+If \(Q_1\) is the actual witness for the first position of
+\(C\), then \(D=Q_1\triangleright Q_1\) is necessarily retained.
+By (1), it has critical rank \(t=Q_1(0)\) and
+\(D(t)=Q_1(t)\) proper below \(c\).
+A new gate \(W\) moving \(t\) to \(y\) must therefore retain
+\(W\triangleright D\), whose critical rank is \(y\), and whose
+first jump is \(W(D(t))\) whenever that value is proper.
+We cannot demand that all the new critical-\(y\) rows have
+their first jump at the newest rank. This mandatory interaction
+may already have a much earlier proper jump.
+
+Choose \(y>c+4\), \(u=y-1\). Raising the last entry of \(C\)
+leaves every earlier positional bound valid, and all its input
+ranks in (2) are unchanged. All old moving TOP targets now clip
+at \(u\); the old identity qualification remains paid by the
+retained short reserve and monotonicity of the target score.
+Choose the fixed positive forward literal \(W=2^y-2^t\),
+with ordinary critical rank \(t\) and first jump \(y\).
+It is an actual coherent ordinary row with these observations
+and a total rank action by \(\LT\). Let \(r\) be its first host
+where \(e_W=c+2\), and put \(z=W(u)\), using its eventual proper
+value. Since \(r=W(c+1)+1\) and \(u\ge c+3\),
+\[
+                   y<r<z<W(y).
+ \tag{34}
+\]
+Let \(W_r\) denote the actual prefix at width \(r\). Its
+period exponent is \(c+2<u\) and it clips at \(u\).
+
+For every literal old backward label \(D<2^c\),
+the interaction \(W\triangleright D\) is already frozen
+as a literal row at \(r\), not merely as a clipped rank
+profile. Indeed whenever \(e_W>c\), the strict backward row
+list gives
+\[
+         W\triangleright D<W\triangleright T_c
+                              =2^{W(c)}<2^r.
+ \tag{35}
+\]
+The proper value \(W(c)\) is fixed by projection at all later
+widths. Thus the output is the very same literal as
+\(W_r\triangleright D\), by ordinary projection. This
+also applies to \(D-1\) for nonzero \(D<2^c\), which is
+needed for composition.
+
+At \(r\) take the terminal old bank \(G_c\), the full fibres
+\(V_y(r),F_y(r)\), \(W_r,P(W_r)\), and their exact mixed
+and paired closure, denoted by \(K_r\).
+Here is the small-domain closure calculation that we will
+use for this preliminary bank. An additional low even row
+can only have critical rank \(t\), proper first jump
+\(p\ge y\), and exponent at most \(c+2\); an additional
+low odd row of this kind is its partner. All other additional
+rows lie in the two high fibres. An old terminal left row
+sees only the old projected right label and produces an
+old output, with the identity exception. The high fibres
+are closed; a high even left row fixes old literals and
+the domain bound \(c+2<y\), so application transports a
+low gate's first jump and preserves that bound, while
+composition does not increase the left domain bound of
+the right operand. A high odd left row produces a high
+even or high odd row by covariance. For a low even \(X\)
+on a positive right operand of critical rank at least \(t\),
+application has critical rank at least \(p\ge y\) or
+clips, and composition has critical rank \(t\) or is
+terminal, with no increase of \(e_X\). On a right odd
+row with first jump at least \(t\) application has first
+jump at least \(p\) or clips; formula (32) gives the
+corresponding paired composition output. The low literals
+from terminal \(A_t\) are fixed in application, and (32)
+handles their compositions.
+
+For a low gate \(X\) with \(e_X\le p=X(t)\), its partner
+\(P(X)\) has exactly the first two rank fields \(t,p\)
+and no third proper field, so exponent two. To see this,
+write \(g\) for the forward generator, so
+\(X=P(X)\triangleright g\). The ordinary generator acts
+on the first ranks by \(g(0)=1,\ g(1)=2\);
+the braid identity gives \(P(X)(0)=t\),
+\(P(X)(1)=X(t)=p\), and the value at input two is
+clipped precisely when \(X(p)\) is clipped. The
+period-four list of this partner is
+\[
+ \{0,T_t,T_p,X\},\qquad
+ \{T_0,S_t,S_p,P(X)\}
+ \tag{36}
+\]
+for application and composition respectively. The lists
+follow from the ordered row residues \(0,1,2,3\),
+the dyadic rank fields, and (32).
+They are closed within the same classes of operands.
+If a relevant proper field clips, the lists reduce to the
+terminal boundary cases. Pairing therefore introduces
+no other type. This proves the claimed envelope for \(K_r\);
+it is not an assumption that arbitrary closure is harmless.
+All added low moving gates clip at \(u\) since \(c+2<u\).
+The high even rows fix \(t,u\), high odd rows are not
+eligible TOP actors, and the old qualifications hold.
+Thus \(K_r\) is paid and projects exactly at \(y\) to
+terminal \(G_c\).
+
+The point of using this intermediate cutoff is that
+\(K_r\) contains the entire literal roster (35), including
+the interactions with the mandatory \(D\). They can retain
+their old first jumps without generating unpaid new
+proper targets, and will be terminal during the next step.
+
+\subsection{Stretching the authentic first birth}
+
+At the genuine first width \(v+1\) with \(e_W=y+1\),
+the last new proper value is \(v=W(y)\). At the previous
+width the exponent was \(y\); the birth is one step
+because adjacent period exponents increase by at most one.
+At this reference width its partner \(P(W)\) has period
+exponent three: the two fields \(t,y\) persist,
+the image of input two becomes proper with value \(v\)
+by the braid computation above, and the partner's own
+period exponent can likewise increase by at most one.
+The old half of the partner's backward row list is
+unchanged by this doubling \cite[Proposition 5.7]{biane}.
+In particular if \(W_{\rm old}\) is the old gate before
+the birth, read as a terminal literal at the new width,
+then
+\[
+                         W_{\rm old}=P(W)\triangleright3.
+ \tag{37}
+\]
+Both gate rows have the same proper observations at
+\(t,u\) and interact with every original \(D\) as in (35).
+
+Now choose a long actual short reserve over the same
+\(B^-\) with all nonbase bottoms at least \(r\).
+Let \(A\) be the original short admission at cutoff \(y\)
+in terminal \(G_c\), equivalently in \(K_r\) by projection.
+By ordinary \(\LT\) the reserve can be chosen with at
+least \(q(A)\) short edges (discarding the finitely many
+columns below \(r\), as in the safe-wait argument).
+All its fields lie below a fixed finite rank bound \(R\).
+
+Use the ordinary actual two-rank interpolation rule to
+choose a high row \(L\) with critical rank \(z\) and
+first jump \(L(z)=w>R,r\), proper through \(v\);
+the positive forward literal with this critical rank
+and first jump is total in the ordinary limit under
+\(\LT\). Put \(v'=L(v)>w\) and work at width
+\(v'+1\). Define
+\[
+ W^+=L\triangleright W,\qquad U=P(W^+),\qquad
+ W^-=U\triangleright3 .
+ \tag{38}
+\]
+Since \(z>r\), the row \(L\) fixes all literal backward
+labels below \(2^r\), as well as the domain indices
+through \(y+1\).
+Consequently \(W^+\) has the rank fields (33), exactly
+exponent \(y+1\), and projects to \(W_r\) at \(r\).
+The partner has fields \(t,y,v'\) and exponent three.
+For this specific transport the strict cutoff gives
+\(P(L\triangleright W)=L\triangleright P(W)\):
+by (32) the left side is \(L\circ P(W)\), and the braid
+identity turns this into \((L\triangleright P(W))\circ L\);
+the transformed partner has exponent three, and \(L\)
+projects to identity below \(2^3\). The same strict cutoff,
+(37), and LD identify \(W^-\) with
+\(L\triangleright W_{\rm old}\). In particular \(W^-\) has
+source \(y\), the same proper TOP target \(w\), and clips
+at input \(y\). It projects to \(W_r\). We do not use an
+unrestricted commutation law for an arbitrary row and its
+partner.
+
+For every original \(D<2^c\), the old interactions survive
+literally:
+\[
+ W^+\triangleright D=W^-\triangleright D
+                     =W_r\triangleright D.
+ \tag{39}
+\]
+Indeed \(L\) fixes \(D\) and the saturated output in (35),
+so this is exactly LD and (35), not a bound on its rank
+values. This retention also handles the literal predecessors
+of nonzero original right operands.
+
+\subsection{Exact closure of the high sector and the double charts}
+
+We construct the selected bank explicitly at width
+\(v'+1\). Define its high sector \(\mathcal H\) to be the
+union of:
+\begin{enumerate}
+\item the terminal copies of the high rows of \(K_r\)
+      (even nonzero critical rank at least \(y\), or odd
+      first jump at least \(y\)), with \(0,T_0\);
+\item the full fibres \(V_r(v'+1),F_r(v'+1)\);
+\item the row \(H_*=T_y+T_{v'}\) and its partner \(P(H_*)\).
+\end{enumerate}
+The two-bit row \(H_*\) is the unique row of critical
+rank \(y\) whose first jump is the newest rank \(v'\);
+its exponent is \(y+1\), by \cite[Proposition 6.1]{biane}
+and projection. The high sector does \emph{not} include the
+entire high inverse image at threshold \(y\).
+
+We check mixed and paired closure of \(\mathcal H\).
+The first two classes together are closed by terminal
+projection, safe-fibre closure and literal fixation:
+an old terminal left row sees the right projection at
+\(r\); a new even high left row fixes old literals, and
+a new odd high left row returns a high-fibre output by
+critical-rank covariance and composition. For the
+third class, \(P(H_*)\) has exponent two and its two
+lists are (36) with ranks \(y,v'\); thus every
+application and composition by this partner on any
+right operand stays inside \(\mathcal H\).
+For \(H_*\) acting on a positive even right of critical
+rank greater than \(y\), the application clips and
+composition returns \(H_*\) by the right residue
+modulo \(2^{y+1}\). For a right row with critical rank
+\(y\), application gives \(T_{v'}\), and composition
+clips at \(y\) and gives \(T_y\). For an odd high right,
+application and composition give a high skip of
+first jump at least \(v'\) or \(T_0\), by covariance
+and the cyclic predecessor formula. In the opposite
+direction a terminal old left row has its old
+projected output. A new even high left row fixes \(y\)
+and clips \(v'\), and hence sends \(H_*\) to \(T_y\)
+in application. Composition also has only the fixed
+domain below \(y\), since its input at \(y\) now clips;
+it is \(T_y\). The same conclusion for composition
+holds with positive left critical rank \(y\) (the only
+additional such row is \(H_*\) itself); its application
+has critical rank \(v'\) and gives \(T_{v'}\).
+A new odd high left row gives a high-fibre output
+by covariance, or is the already checked \(P(H_*)\).
+All partners of these outputs lie in the same union.
+Identity cases use (32), and this covers the two
+operations. In particular any nonidentity even
+\(H\in\mathcal H\) either fixes \(y\), is terminal
+below \(r<w\), or is \(H_*\) and clips at \(w\).
+There is no high row in this sector with a proper
+moving pair \(H(y)>y, H(w)\) both proper.
+
+Next we give the entire low part of the bank, not just the
+rows displaying the desired gate fields.
+For a root \(Q\) of exponent at most three, put
+\[
+  \mathcal I(Q)=\{Q\triangleright d:0\le d<8\},\qquad
+  \mathcal C(Q)=\{Q\circ d:0\le d<8\}.
+\]
+The arguments \(d\) are literal backward residues in the
+intrinsic width-three table; equivalently every right
+residue is allowed because the period divides eight.
+In the present construction \(Q\) is odd with first
+jump at least \(t\); all members of \(\mathcal I(Q)\)
+are even, and \(\mathcal C(Q)\) consists precisely of
+their partners by (32). In particular every row in
+\(\mathcal C(Q)\) can act on \emph{any} right operand:
+\[
+ (Q\circ d)\triangleright D
+       =Q\triangleright(d\triangleright D),\qquad
+ (Q\circ d)\circ D=Q\circ(d\circ D).
+ \tag{40}
+\]
+Thus the outputs are in the displayed full lists, by
+periodicity and projection at width three. This checks
+all odd chart-left cases.
+
+Define
+\[
+ K=K_r^{\rm term}\ \cup\ \mathcal H\
+       \cup\!\!\bigcup_{\substack{H\in\mathcal H\\
+                      H=0\text{ or } H\text{ even}}}
+       \bigl(\mathcal I(H\triangleright U)
+               \cup \mathcal C(H\triangleright U)\bigr),
+ \tag{41}
+\]
+where zero acts as identity. All roots in (41) have
+exponent at most three: \(H\) fixes the intrinsic
+input indices below eight and covariance acts on
+their output fields. If \(H\) is in the terminal old
+high class, its entire root and both lists are
+already in \(K_r\). If \(H\ne0\) lies in the full
+new high fibre, \(H\) fixes \(t,y,u\) and clips \(v'\);
+the transformed root has fields \(t,y\) and exponent
+at most two. If \(H=H_*\), the transformed root has
+fields \(t,v'\), with its third field clipped.
+For the identity root \(U\), the eight-entry
+application list, in increasing backward residue
+order, is
+\[
+ 0,\ T_t,\ T_y,\ W^-,\ T_{v'},\
+       X_{\rm last},\ H_*,\ W^+.
+ \tag{42}
+\]
+The row \(X_{\rm last}\) has critical rank \(t\) and
+first jump \(v'\). This list follows by covariance:
+the entries at residues \(1,2,4\) are the dyadic
+terminal rows at the three rank fields, residues
+\(3,7\) are (38), and residues \(5,6\) are their
+two-generator row images in the full intrinsic
+width-three chart. Indeed the intrinsic rows
+\(5,6\) are the two-bit backward labels
+\(1+4,2+4\); their respective first jumps are two,
+and the proper last rank is \(v'\). Their images
+are the unique two-bit rows with the indicated
+critical and newest rank.
+The composition list is obtained by adding one
+to each application entry. Thus every high output
+of every full chart in (41) already belongs to
+\(\mathcal H\), including both partners.
+
+For completeness we check the operations involving the
+remaining low even rows. Terminal old left rows depend
+only on the projection of the right operand at \(r\).
+For a high even left row \(H_0\) acting on an old terminal
+right row in \(K_r\), there are two cases: a new row of critical
+rank at least \(r\) fixes it literally, and \(H_*\) fixes all the
+original literals from \(G_c\). Against a lower extra gate of
+\(K_r\) with source \(p\ge y\) and exponent at most \(c+2\),
+\(H_*\) transports the source to \(v'\) or clips it; the
+result is the unique source-\(v'\) two-bit gate or the terminal
+\(T_t\). The paired odd case gives its partner or \(S_t\), by
+(36). Composition gives the same result in each nonidentity-right
+case: apply the braid identity and use the unchanged small
+domain bound \(c+2<y\), so the right factor \(H_0\) has
+identity residue on that domain. All these outputs are already
+in (41). For a high even left row \(H_0\), application to
+either list of a chart with root \(H\triangleright U\)
+gives the corresponding list of
+\((H_0\circ H)\triangleright U\) by LD, the mixed law,
+and fixation of the intrinsic residues. This root is
+in (41), since \(\mathcal H\) is closed. For composition
+with a low even right row \(X\), use
+\(H_0\circ X=(H_0\triangleright X)\circ H_0\).
+If the first factor on the right is high, closure
+in \(\mathcal H\) applies. If it is low, call it \(Z\).
+Every nonterminal low chart row other than \(W^+\)
+has exponent at most \(y\): the source-\(v'\)
+rows have the two-bit critical-\(t\) form, while the
+new high transforms of \(W^+\) clip its field at
+\(y\). For such \(Z\), composition on the right by
+\(H_0\) returns \(Z\), by its right residue.
+For \(Z=W^+\) it also returns \(Z\) if
+\(\operatorname{crit}(H_0)>y\). If the critical rank
+is \(y\), the right residue is \(T_y\) modulo
+\(2^{y+1}\), and (32) reads the end of the unchanged
+lower half of \(W^+\)'s doubled period followed by
+one; it returns \(W^-\) by (37)--(38) and the same
+literal lower-half property. This checks all
+high-even-left composition cases without appealing
+to arbitrary high preimages. For a high odd left
+row in the new fibre, covariance gives high-fibre
+outputs on all these nonidentity rights, with the
+ordinary identity exception. The partner \(P(H_*)\)
+has already been checked by (36), and old terminal
+odd rows use old projection. Equation (40) covers
+the other odd chart-left rows.
+
+Here are the remaining right-operand cases for a
+nonterminal low even chart row \(X\). Such a row
+has critical rank \(t\). It is \(W^+,W^-\), a new high
+transform of them, or a source-\(v'\) row. In the
+first group it has source \(y\) and \(X(y)=v'\)
+or clipped, and the other group has source \(v'\)
+and clips the TOP target.
+\begin{enumerate}
+\item Against an original \(D\in G_c\), application by
+\(W^+,W^-\) equals (39). A new high transform of
+these rows has the same result, since it fixes both
+\(D\) and the saturated output below \(2^r\).
+All these outputs lie in \(K_r\), and a high output
+is in the terminal high part of \(\mathcal H\).
+A source-\(v'\) row instead sends a positive right
+critical rank at least \(t\) to the newest rank
+or clips, and sends an odd right first jump at
+least \(t\) to that rank or clips. Such outputs
+are in the new high fibre. Lower literal right
+rows from \(A_t\) are fixed.
+\item Against an extra terminal row of \(K_r\) of
+critical rank \(t\), its first jump is at least
+\(y\) or clipped. The application has critical
+rank \(X(t)\) and next value at \(X(t)\) equal
+to \(X(D(t))\), by (1). For source \(y\) this
+gives \(H_*\) or \(T_y\), and for source \(v'\)
+only \(T_{v'}\) or identity. An extra low odd
+row in \(K_r\) has first jump \(t\) and second
+field at least \(y\) or clipped by (36);
+the two fields of its image are therefore
+\(y,v'\) or clipped, or just \(v'\) and clipped,
+giving the corresponding partners \(P(H_*),S_y\)
+or \(S_{v'}\). Terminal degeneracies are included.
+\item Against the high sector, an even right critical
+rank at least \(y\) is sent to \(v'\) or clipped,
+and an odd right first jump at least \(y\) is
+sent there or clipped. These high outputs are in
+the new full fibres. The right identity and
+\(T_0\) give the identity boundary cases.
+\item Against another added low chart row, the positive
+right row again has critical rank \(t\), source at
+least \(y\) or clipped, and its odd partner has
+first jump \(t\) and second at least \(y\) or
+clipped. Thus the same explicit high outputs
+listed in case 2 cover the application.
+\end{enumerate}
+These four cases also check composition. For positive
+right operands of critical rank at least \(t\), use the
+braid identity \(X\circ D=(X\triangleright D)\circ X\).
+The left factor has just been shown to be in the
+high sector (or terminal identity), and high-left
+composition was already checked. For odd right operands
+use (32): their actual even predecessor is retained
+in the corresponding original, terminal, high or
+chart list, and its application is one of the cases
+just proved. For lower nonidentity literals the same
+formula fixes the old lower output; identity has
+its usual operation. Pairing returns the other
+list or a pair already in \(K_r\) or \(\mathcal H\).
+Thus (41) is closed under both actual operations
+and pairing, not simply under a selection of the
+displayed rank fields.
+
+Projection at \(r\) sends the new full fibres to
+\(0,T_0\), \(H_*,P(H_*)\) to \(T_y,S_y\), and
+\(U\) to \(P(W_r)\). The projection of every chart
+in (41) is consequently in \(K_r\) by its closure.
+All terminal copies of \(K_r\) are retained, proving
+exact projection. Projection at \(y\) is therefore
+exactly the terminal \(G_c\), as claimed.
+
+\subsection{Payment in the same bank}
+
+The reserve chosen before stretching consists of actual
+availability witnesses with first jumps at its high
+bottoms, and actual adjacent-edge witnesses whose critical
+ranks are these bottoms. All these ranks are at least
+\(r\). They therefore belong to the full fibres in
+class 2 of \(\mathcal H\); all fields are below \(R<w\).
+The original base is fixed and the same witnesses
+remain available in \(K\). It follows that
+\[
+        a_K(y)=A,\qquad a_K(w)\ge q(A).
+ \tag{43}
+\]
+The equality on the left is exact projection and the
+strict cutoff, not an estimate using full ambient
+admission in place of selected admission.
+
+Every old terminal moving TOP profile clips at \(u\).
+Every added proper moving TOP profile has source \(y\)
+and target at least \(w\): the two identity-chart gates
+have the common pair \((y,w)\); terminal old high
+transforms clip, new high transforms fix \(y\) and
+send \(w\) upward or clip, and \(H_*\) sends the source
+to the newest rank and clips the target. The other
+source-\(v'\) gates clip at \(u\). Rows in \(\mathcal H\)
+are not moving critical-\(t\) rows. Therefore every new
+proper moving profile satisfies
+\[
+      q\bigl(a_K(X(t))\bigr)=q(A)
+             \le a_K(w)\le a_K(X(u)).
+\]
+The identity and fix-\(t\) profiles retain their original
+qualification by monotonicity, and the original availability
+and stabilizer data remain actual selected rows. This proves
+the complete TOP guard and Theorem~\ref{thm:own-source}.
+
+The crossing uses an authentic ordinary first birth followed
+by nonterminal high transport, and a restricted set of new
+high rows. It avoids requiring that an ordinary literal
+birth fit a predetermined active horizon. Neither the full
+marked multi-position edge of the reflection reduction nor
+an iteration of this crossing with the same fixed roles
+has been constructed here. In particular the theorem does
+not prove success of the greatest-square rule or of either
+delayed trajectory, and does not give a new reflection axiom.
+It does establish a paid finite increase of the gate's own
+domain in the actual economical full-height geometry, beyond
+admission growth or a crossing of the original TOP input
+alone.
+
 \section{Conclusion}
 
 The numerical experiment separates three questions.
@@ -2025,7 +2623,13 @@ reflection consequences of genuine accepted tails and of
 bounded previous-run receipt payments. A third is
 liveness: do those deterministic finite structures
 ever attain every requested marked tail?
-The first two do not answer the third. In particular, the two
+The first two do not answer the third. Theorem~\ref{thm:own-source}
+does answer a specific intermediate finite question: the complete
+mixed guard is compatible with a first proper own-source field
+in the full economical geometry, using actual receipts and
+exact projection. This is stronger than increasing the number
+of admitted columns, but does not produce a uniform repeated
+trajectory or a marked multi-position edge. In particular, the two
 wait-and-repair policies of Section~\ref{sec:delayed} do not solve
 the liveness problem: the actual least-wait rule has no total
 nonidentity actor, and a total actor for the infinitely-often
@@ -2050,6 +2654,10 @@ questions. The earlier finite period-growth results
 An OpenAI assistant prepared this manuscript under Mira's research direction.
 
 \begin{thebibliography}{9}
+\bibitem{biane}
+P. Biane, \emph{Laver tables and combinatorics},
+S\'eminaire Lotharingien de Combinatoire 80 (2019), Article B80c.
+\href{https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf}{Author's manuscript}.
 \bibitem{hu}
 B. Hu, \emph{Classical Laver tables and the Wholeness Axiom},
 December 18, 2026, version 1.
@@ -2064,3 +2672,4 @@ companion paper in \emph{Laver Algebras and the Limits of Finite Representation}
 \href{https://github.com/Mira-Cult/math/tree/main/notes/logic/laver-table-portfolio/collected-edition}{Collected edition}.
 \end{thebibliography}
 \end{document}
+

@@ -34,9 +34,11 @@ in a Laver inverse limit are not ordinal calibration by themselves.
 | [Controlled descent in hereditarily finite Laver extensions](hf/README.md) | Three exact ordinal invariants of finite hereditary descriptor orders and corresponding relative-PR calibration equivalences. The native envelopes and full frontier argument have paper proofs; generic arithmetic Lean support is linked separately. |
 | [Contraction and injective-slice obstructions to uniform relational transport](q1/README.md) | Precise obstructions to the stated classes of uniform Q1 realization. Conventional proof; not a theorem against unrestricted Q1. |
 
+The [canonical growth paper](collected-edition/articles/canonical-growth.pdf) gives delayed-growth obstructions and an actual paid finite own-source birth with exact mixed closure, from a paired starter under LT. It does not yet establish a recursively repeating full multi-role step.
+
 ## Set-theoretic and model-theoretic boundaries
 
-The [higher graph-algebra paper](collected-edition/articles/higher-graph-algebra.pdf) gives a canonical recognized graph algebra and a next-lift graph bank, with strict relative reflection at each finite stage and one model of the entire recursive finite union at the marked ω stage, under its full-receipt and common-actor hypotheses. The [endogenous sharp-promotion paper](collected-edition/articles/endogenous-sharp-promotion.pdf) develops a distinct intrinsic own-Θ operator on eligible named constructible degrees, with the marked first promotion implying I0# and its consistency and a separate finite/ω reflection hierarchy.
+The [higher graph-algebra paper](collected-edition/articles/higher-graph-algebra.pdf) gives a canonical recognized graph algebra and a next-lift graph bank, with strict relative reflection at each finite stage and one model of the entire recursive finite union at the marked ω stage, under its full-receipt and common-actor hypotheses. With the local Θ bound and genuine verifier it also reflects a λ⁺-long whole intrinsic E-iteration. The [endogenous sharp-promotion paper](collected-edition/articles/endogenous-sharp-promotion.pdf) develops a distinct intrinsic own-Θ operator on eligible named constructible degrees, with strict Θ jumps at limits, marked first promotion reflecting a λ⁺-long ordinary-sharp joined history, and a separate finite/ω reflection hierarchy.
 
 | Result | Scope and evidence |
 | --- | --- |
