@@ -1,0 +1,89 @@
+NativeLongAsk.FinitePlan.Numeric.hRootStock {k : Nat} (hk : 2 ≤ k) (t : NativeLongAsk.Term)
+  (a : NativeLongAsk.FinitePlan.Numeric.HType) (ht : NativeLongAsk.FinitePlan.Numeric.HTyped k (fun x => 0) [] t a)
+  (hscope : NativeLongAsk.FinitePlan.Numeric.tmScoped 0 0 t) (qu : Aperture.Bridge.PR 1) :
+  ∃ p,
+    Z3Source.infer (Z3Source.Ctx.empty k) p =
+      some
+        { ant := [],
+          suc :=
+            [Aperture.Bridge.WO
+                (Aperture.Formula.formula
+                  (Aperture.MarkerAddress.beforeCodePR (NativeLongAsk.FinitePlan.Numeric.canonicalI qu)
+                    (NativeLongAsk.FinitePlan.Numeric.tmCode t)))] }
+NativeLongAsk.FinitePlan.Numeric.rawHistoricalRootStock {k : Nat} (hk : 2 ≤ k) (t : NativeLongAsk.Term)
+  (a : NativeLongAsk.Ty) (ht : NativeLongAsk.FinitePlan.Numeric.RawTypedFwd k (fun x => 0) [] t a)
+  (hscope : NativeLongAsk.FinitePlan.Numeric.tmScoped 0 0 t) (quiet : NativeLongAsk.Term)
+  (htrace :
+    NativeLongAsk.FinitePlan.Numeric.LiteralSourceTrace (NativeLongAsk.FinitePlan.Numeric.HistoricalCodec.tCode t)
+      (NativeLongAsk.FinitePlan.Numeric.HistoricalCodec.tCode quiet)) :
+  ∃ p,
+    Z3Source.infer (Z3Source.Ctx.empty k) p =
+      some
+        { ant := [],
+          suc :=
+            [Aperture.Bridge.WO
+                (Aperture.Formula.formula
+                  (Aperture.MarkerAddress.beforeCodePR NativeLongAsk.FinitePlan.Numeric.HistoricalCodec.markerNative
+                    (NativeLongAsk.FinitePlan.Numeric.HistoricalCodec.tCode quiet)))] }
+Aperture.MarkerAddress.Graph.OriginalDirect.originalIntrinsicDescent :
+  Aperture.PRA.Object.Derives Aperture.PRA.Object.plain []
+    (Aperture.MarkerAddress.Graph.Source.rootlessIntrinsicFormula StockSponsorOriginalRawProof.provesPR
+      Aperture.MarkerAddress.Graph.OriginalDirect.launchPR)
+'NativeLongAsk.FinitePlan.Numeric.hRootStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeLongAsk.FinitePlan.Numeric.rawHistoricalRootStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperture.MarkerAddress.Graph.OriginalDirect.originalIntrinsicDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NativeAlgebraLexScope.detectedMulExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.fullOpenedExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.fullTreeCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.fullTreeUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.lexOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.opLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.openedLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.openedMulExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.openedWF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.powerOrderActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.runOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.shortlexOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeAlgebraLexScope.stepExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.allCompiledStair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.classEmbeddingInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.classEmbeddingInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.classEmbeddingLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.classEqIffAllCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.classLtIffCoverProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.classMapCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.classProductExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.compileGreatestRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.compileLocalStair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.compileRootGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.equivCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.intrinsicScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.intrinsicTreeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.labelIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.liftClassExhaustion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.liftClassStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.liftedStaircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.localClassLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.localStairBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.localStairLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.localStairUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.lowerRankSelect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.lowerRankTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.mulLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.noOrdinaryOmegaHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.omegaChainExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.omegaClassSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.omegaTreeCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.omegaTreeUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.outputImageInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.projHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.quotientCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.safeRootGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.sameRankCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.sectHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.stepIffAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.topLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.topRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeFiniteActorLD.unionClassExhaustion' depends on axioms: [propext, Classical.choice, Quot.sound]
