@@ -1,1 +1,1 @@
-import FiniteOrderCollapsing.PRA.LazyPRAGeometryProtocol
+import FiniteOrderCollapsing.PRA.LazyPRASemanticProtocol

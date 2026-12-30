@@ -56,4 +56,4 @@ Build an ordinary root with `lake build`. The released canonical package sources
 
 Original Lean source is MIT-licensed; retain the copyright and permission notice, and any separate third-party terms. See [the repository license scope](../LICENSE.md).
 
-The single-collapse arithmetic adapter includes a [literal object-PRA proof of strict numerical marker descent](finite-order-collapsing/FiniteOrderCollapsing/PRA/README.md), separately from its host-level marker-legality theorem.
+The single-collapse arithmetic adapter includes [literal object-PRA proofs of strict numerical marker descent and closed-source marker legality](finite-order-collapsing/FiniteOrderCollapsing/PRA/README.md). Strict descent has no raw-source guard; legality uses the original closed-source checker.
