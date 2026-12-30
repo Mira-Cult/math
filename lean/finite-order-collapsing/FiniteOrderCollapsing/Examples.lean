@@ -1,0 +1,5 @@
+import FiniteOrderCollapsing.Examples.StagedCanaries
+import FiniteOrderCollapsing.Examples.OriginalProofAdapterTest
+import FiniteOrderCollapsing.Examples.FlatOriginalProofTest
+import FiniteOrderCollapsing.Examples.LazyCanaries
+import FiniteOrderCollapsing.Examples.GeneralProofExample

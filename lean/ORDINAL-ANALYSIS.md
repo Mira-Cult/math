@@ -46,6 +46,8 @@ The PA, L2, Buchholz, PA analysis, LogicCommon and neutral OrdinalAnalysis packa
 | [finite-order-proof-ingress](finite-order-proof-ingress/lakefile.toml) | `FiniteOrderProofIngress` | Accepted Stock source proof ingress and derivation construction |
 | [well-founded-ranks](well-founded-ranks/README.md) | `WellFoundedRanks` | Generic well-founded rank trees; independent of concrete theories |
 | [typed-query-calculus](typed-query-calculus/README.md) | `TypedQueryCalculus` | Finite-kind query language and executable step/macro receipt checks |
+| [collapsing-ordinals](collapsing-ordinals/README.md) | `CollapsingOrdinals` | Generic single-collapse finite syntax, initial cuts and boundary theorem |
+| [finite-order-collapsing](finite-order-collapsing/README.md) | `FiniteOrderCollapsing` | Arithmetic proof-to-ψ compiler, online source descent, PR numerical programs |
 | [laver-algebras](laver-algebras/README.md) | `LaverAlgebras` | Intrinsic generalized LD algebra, multiplication and rank theory |
 | [laver-arithmetic-bridge](laver-arithmetic-bridge/README.md) | `LaverArithmeticBridge` (opt-in) | Arithmetic compiler, independent finite-sort upper, original-source PRA descent |
 | [ordinal-analysis-adapters](ordinal-analysis-adapters/README.md) | separate independent local packages | Concrete witnesses of selected neutral capabilities |
