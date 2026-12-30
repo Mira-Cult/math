@@ -69,7 +69,7 @@ The questions in the second table specify the intended contract; an absent citat
 | Automatic finite-order proof controller ([native source](../operational-controller/README.md)) | — | — | ✓ (admitted inputs) | ◐ (actual judgment-preserving editing) | — | ✓ (actual charges, physical count and unique ticket ownership) |
 | Intrinsic marker addresses (`GradedClocks.MarkerAddress`) | ✓ (strict linearity; same-grade typed-root source WO) | ✓ | — | — | ◐ (exact calibration on paper, independent upper checked for raw typed grammar) | ✓ (accepted local receipt descent) |
 | Intrinsic physical graph addresses (`GradedClocks.GraphMarker`) | ✓ (all accepted paths; rootless class order paper-level) | ✓ | ✓ (literal PR mark transformer) | — | ◐ (exact grade and union cuts on paper) | ✓ (legal graph edges; literal original Stock object-PRA descent checked) |
-| [Single collapsing notation](../finite-order-collapsing/README.md) | ◐ (checked finite notation and conditional WF transfer; complete mathematical proof) | ◐ (literal PR source-step, marker legality and comparison; finite certified presentation) | ✓ (actual closed derivations) | ◐ (source execution descent, not arbitrary sequent editing) | ◐ (exact suprema on paper) | ✓ (accepted source-step descent) |
+| [Single collapsing notation](../finite-order-collapsing/README.md) | ◐ (checked finite notation and conditional WF transfer; complete mathematical proof) | ◐ (literal PR source-step, marker legality and comparison; finite certified presentation) | ✓ (actual closed derivations) | ◐ (source execution descent, not arbitrary sequent editing) | ◐ (exact suprema on paper) | ✓ (literal object-PRA strict comparison for every raw source/reply prefix; validity over natural codes) |
 
 Exact source locators:
 

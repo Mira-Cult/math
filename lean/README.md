@@ -33,7 +33,7 @@ Each project pins Mathlib locally. Run its build and audit commands from its own
 
 [Package guide and import instructions](ORDINAL-ANALYSIS.md) · [Capability matrix and adapter entry points](ordinal-analysis-adapters/README.md).
 
-- [Collapsing ordinals](collapsing-ordinals/README.md) and [finite-order collapsing analysis](finite-order-collapsing/README.md): intrinsic finite ψ syntax, exact ordinal calibration and an executable proof-to-notation compiler with source descent.
+- [Collapsing ordinals](collapsing-ordinals/README.md) and [finite-order collapsing analysis](finite-order-collapsing/README.md): intrinsic finite ψ syntax, exact ordinal calibration and an executable proof-to-notation compiler with [literal object-PRA numerical strict descent](finite-order-collapsing/FiniteOrderCollapsing/PRA/README.md).
 - [Laver algebras](laver-algebras/README.md): intrinsic generalized LD algebra and rank theory.
 - [Laver arithmetic bridge](laver-arithmetic-bridge/README.md): arithmetic compiler, calibration, numerical descent.
 - [Well-founded ranks](well-founded-ranks/README.md) and [typed query calculus](typed-query-calculus/README.md): independent shared tools.
