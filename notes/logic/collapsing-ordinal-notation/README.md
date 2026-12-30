@@ -41,6 +41,10 @@ For the proof realizer with the supplied constant reply 2, the complete tested s
 
 These paths are labels inside the actual finite ψ terms, not ordinal ranks. The [example](../../../lean/finite-order-collapsing/FiniteOrderCollapsing/Examples/GeneralProofExample.lean) checks the source proof, produces the bound, and evaluates the entire reduction trace. This test is not an independence claim about an arithmetic sentence over Z₂.
 
+### Further worked examples
+
+The [least-closed-class proof and branching higher-kind computation](../../../lean/finite-order-collapsing/FiniteOrderCollapsing/Examples/Worked/README.md) illustrate two distinct aspects of the compiler. The first starts with an explicit 285-rule third-order proof containing 21 cuts. The second starts with a typed polymorphic iterator, for which the observer's replies drive nested iterations. Its 162-state constant-reply execution gives 161 strict comparisons of literal collapsing terms, including nonempty supports below one fixed closed endpoint.
+
 ## Reader's guide to the Lean formalization
 
 The intrinsic package [CollapsingOrdinals](../../../lean/collapsing-ordinals/README.md) is independent of arithmetic. Its main declarations are:

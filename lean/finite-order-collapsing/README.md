@@ -22,6 +22,10 @@ Lean 4.36.0, local package dependencies only. The examples take no external proo
 
 The earlier staged construction is retained as a supporting representation, not the surface ordinal language. The direct proof compiler, finite trace checking and source descent are machine checked. The order interpretation and exact theoretical ordinal cuts are established by the mathematical proof; the finite-cut proof schema is not a literal object-Zₖ proof generator. The numerical APIs distinguish PR program parity from literal object-PRA proof derivations. The scope is the actual compiled source reduction, not arbitrary edits to an uncompiled sequent proof.
 
+## Worked examples
+
+The [worked examples](FiniteOrderCollapsing/Examples/Worked/README.md) include a concrete 285-rule third-order least-closed-class derivation and nested higher-kind query execution with literal ordinal comparisons. Run the optional `sh verify.sh --worked` to build and check the additional demonstrations.
+
 ## Verification
 
-Run `sh verify.sh` for the scoped build and warning-as-error replay. See [replay receipt](replay/receipt.json) for exact source hashes and logs. The current cold public-source build passed 449 jobs, the final numerical verifier and domain refinements passed the 455-job build, 44 source modules passed strict checks, and all three aggregate roots passed strict checks. All 236 strict axiom reports are standard-only.
+Run `sh verify.sh` for the scoped build and warning-as-error replay. See the [core release receipt](https://github.com/Mira-Cult/math/blob/1cfcaa5cafd8558cbce3f6236450ac105ee6c639/lean/finite-order-collapsing/replay/receipt.json) for the original exact source hashes and logs. The current cold public-source build passed 449 jobs, the final numerical verifier and domain refinements passed the 455-job build, 44 source modules passed strict checks, and all three aggregate roots passed strict checks. All 236 strict axiom reports are standard-only.
