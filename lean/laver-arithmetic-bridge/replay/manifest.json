@@ -2,12 +2,16 @@
   "toolchain": "leanprover/lean4:v4.36.0",
   "toolchain_revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
   "roots": [
+    "AlgebraicOrdinalAnalysis",
     "AlgebraicProofArtifact",
     "GradedClocks.Internal.Aperture",
     "GradedClocks.Internal.ApertureRank",
     "GradedClocks.Internal.ApertureRaw",
     "GradedClocks.Internal.ApertureSafety",
     "GraphMarkerOriginalAudit",
+    "LaverAlgebras",
+    "LaverArithmeticBridge",
+    "LaverOrdinalAnalysisAdapter",
     "NativeAlgebraCNFOperational",
     "NativeAlgebraCNFScope",
     "NativeAlgebraCountable",
@@ -55,7 +59,10 @@
     "NativeSemanticRank",
     "NativeSemanticSafeLift",
     "NativeStaircaseLift",
-    "NativeUpperDependencyAudit"
+    "NativeUpperDependencyAudit",
+    "OrdinalAnalysis",
+    "TypedQueryCalculus",
+    "WellFoundedRanks"
   ],
   "standard_imports": [
     "Init",
@@ -67,6 +74,12 @@
     "Std"
   ],
   "modules": [
+    {
+      "module": "AlgebraicOrdinalAnalysis",
+      "path": "src/AlgebraicOrdinalAnalysis.lean",
+      "bytes": 108,
+      "sha256": "ab95ccb335db04ed8533dbfe7d1ca2226035fecff5285d0ad5f6b2343dba0cc8"
+    },
     {
       "module": "AlgebraicProofArtifact",
       "path": "src/AlgebraicProofArtifact.lean",
@@ -898,8 +911,8 @@
     {
       "module": "GradedClocks.Internal.ApertureRank",
       "path": "src/GradedClocks/Internal/ApertureRank.lean",
-      "bytes": 6163,
-      "sha256": "ed4644c9efd180ee706919440a18a1a5eebcb1a0ffe1dfeb96ddedc6e5d30d59"
+      "bytes": 4113,
+      "sha256": "534722f3f1f622e215651b4b6df6b0cece603a400ca4bf7e4816145d19d4b04e"
     },
     {
       "module": "GradedClocks.Internal.ApertureRaw",
@@ -1814,6 +1827,24 @@
       "sha256": "b7413ddf9bd2e15e6757420c2b7665721b669e090fa92dac67bb275494c7d2f9"
     },
     {
+      "module": "LaverAlgebras",
+      "path": "src/LaverAlgebras.lean",
+      "bytes": 1406,
+      "sha256": "e683605e9bc0758a734207dde2deb3d84cda4852a7b0b9418beb0b2c7990cc67"
+    },
+    {
+      "module": "LaverArithmeticBridge",
+      "path": "src/LaverArithmeticBridge.lean",
+      "bytes": 1882,
+      "sha256": "ba8c3102114deabdc835cd03ca53538f932543c6131c87ae23b61d40a7b35b57"
+    },
+    {
+      "module": "LaverOrdinalAnalysisAdapter",
+      "path": "src/LaverOrdinalAnalysisAdapter.lean",
+      "bytes": 2839,
+      "sha256": "a59f4b3296f9a819690b017764fe2c76001647e536f7b3ce68365a32f3ecdd26"
+    },
+    {
       "module": "LogicCommon.Hilbert",
       "path": "src/LogicCommon/Hilbert.lean",
       "bytes": 4592,
@@ -2248,8 +2279,8 @@
     {
       "module": "NativeLazyChartReceipt",
       "path": "src/NativeLazyChartReceipt.lean",
-      "bytes": 7060,
-      "sha256": "f4eb61a02a3731a9342885c4be95d31d14f8521d219086da1d428d594ac29ae8"
+      "bytes": 5226,
+      "sha256": "12ce9f386db20dd186d98ec5e9e0281c06896e54ee58f3430888191e064efbdb"
     },
     {
       "module": "NativeLazyReceiptDeterminism",
@@ -2262,6 +2293,12 @@
       "path": "src/NativeLocalStair.lean",
       "bytes": 6454,
       "sha256": "d67fa3312b854dfd9bb72c23b7f41f82cb29aea89f56c62f223fcce1ac878500"
+    },
+    {
+      "module": "NativeLongAskMacroReceipt",
+      "path": "src/NativeLongAskMacroReceipt.lean",
+      "bytes": 1897,
+      "sha256": "e7f75a28f66d4ae025ee19ef4de1d6fe35073a64ff8d54cb33c2b7faf0a2fe04"
     },
     {
       "module": "NativeLongAskStepCheck",
@@ -2362,8 +2399,8 @@
     {
       "module": "NativeRankFaithfulProductMap",
       "path": "src/NativeRankFaithfulProductMap.lean",
-      "bytes": 1638,
-      "sha256": "7dc11907446725ac9b91430a4df0104913dbdf4291e5f7f941cb9117500b8cd5"
+      "bytes": 1625,
+      "sha256": "f2d2c0cb6f325964e0f76f39e85a1fa287b75dacd84f7f50021ab3bb646af759"
     },
     {
       "module": "NativeRawForwardBridge",
@@ -2580,6 +2617,42 @@
       "path": "src/NativeValueRootStock.lean",
       "bytes": 5499,
       "sha256": "6785cd0fbf95fdf389fc52e32227d9cde696994263f3d403acd52602dcf63928"
+    },
+    {
+      "module": "OrdinalAnalysis",
+      "path": "src/OrdinalAnalysis.lean",
+      "bytes": 165,
+      "sha256": "9d9d1677e9b8fc5467ab981ed7e095028d629971f5a12c6ff3bc9f79fc1a9725"
+    },
+    {
+      "module": "OrdinalAnalysis.Calibration",
+      "path": "src/OrdinalAnalysis/Calibration.lean",
+      "bytes": 1625,
+      "sha256": "3d8453973f1c60d34cc1e061c18d8da8334ec962594e167a21c7e15f75e9d7a1"
+    },
+    {
+      "module": "OrdinalAnalysis.Compilation",
+      "path": "src/OrdinalAnalysis/Compilation.lean",
+      "bytes": 654,
+      "sha256": "96bde74a0615f5daa81e8bb9cb5ae40f45d735a8ba655772f631c8d9a21100a9"
+    },
+    {
+      "module": "OrdinalAnalysis.Operational",
+      "path": "src/OrdinalAnalysis/Operational.lean",
+      "bytes": 15730,
+      "sha256": "56bf1b2993a32a9f3d63021bad10392ef2582bbc9acdd439c0edebb5cdd14b3e"
+    },
+    {
+      "module": "OrdinalAnalysis.Registry",
+      "path": "src/OrdinalAnalysis/Registry.lean",
+      "bytes": 508,
+      "sha256": "e95a0b1d4afde25c80dbfa3f7e2391b23fa724ee54985cb4ef9b6264ea8217bf"
+    },
+    {
+      "module": "OrdinalAnalysis.Spec",
+      "path": "src/OrdinalAnalysis/Spec.lean",
+      "bytes": 4784,
+      "sha256": "074d4fa13722f53fa92e6f27f174b36c63bac75a4b5f70d19da7e6bac6518f2e"
     },
     {
       "module": "OriginalSeedRecoder.Arithmetic.PRAActions",
@@ -13494,6 +13567,24 @@
       "path": "src/StockSponsorWitnessPR.lean",
       "bytes": 5808,
       "sha256": "d6b2cc8f7481e9f7d527cd5298428b24531e494226529ca3080aa68b953c5f01"
+    },
+    {
+      "module": "TypedQueryCalculus",
+      "path": "src/TypedQueryCalculus.lean",
+      "bytes": 90,
+      "sha256": "ce020aa874c4d4206e46e46227b06190486d18179880d6c5d96db0d21290a93b"
+    },
+    {
+      "module": "WellFoundedRanks",
+      "path": "src/WellFoundedRanks.lean",
+      "bytes": 29,
+      "sha256": "0ce909ccd9d729caecfbcf6bd91a19ce290642f639d01ddaec568c7a75e39fa4"
+    },
+    {
+      "module": "WellFoundedRanks.Tree",
+      "path": "src/WellFoundedRanks/Tree.lean",
+      "bytes": 2122,
+      "sha256": "75b9717b4f830b970e0fe4b1f44f8a63bdc4fa67572f94f66a8f7cc6a63d4d2c"
     }
   ]
 }

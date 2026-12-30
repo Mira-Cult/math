@@ -1,6 +1,6 @@
 # Independent finite-sort upper bound: literal Stock well-foundedness proof existence
 
-**Current source:** the checked present-day modules referenced below have moved to the [shared algebraic ordinal-analysis library](../../../../../../lean/algebraic-ordinal-analysis/README.md). Historical replay receipts and older source excerpts retain their original scope.
+**Current source:** the checked present-day modules referenced below have moved to the [shared Laver arithmetic bridge](../../../../../../lean/laver-arithmetic-bridge/README.md). Historical replay receipts and older source excerpts retain their original scope.
 
 The short same-grade upper proof of the algebraic ordinal analysis is now
 formalized in the original finite-order Stock calculus for a fully specified
@@ -15,11 +15,11 @@ All names below are in `NativeLongAsk.FinitePlan.Numeric`.
 
 | Theorem | Scope |
 |---|---|
-| [hRootStock](../../../../../../lean/algebraic-ordinal-analysis/NativeHRootStock.lean) | Every fixed closed `HTyped k` root (k ≥ 2), including higher finite-kind type abstraction/application and conversion, has a literal Stock proof of well-foundedness at exactly level k for the canonical marker comparison. |
-| [hRootTraceStock](../../../../../../lean/algebraic-ordinal-analysis/NativeInitialTrace.lean) | Same conclusion after any fixed finite accepted canonical numerical source receipt trace. |
-| [historicalRootStock](../../../../../../lean/algebraic-ordinal-analysis/NativeHistoricalCodec.lean) | Same conclusion for the extracted exact historical binary-tree codec and literal `markerNative` PR comparison at the final term of the trace. |
-| [rawHistoricalRootStock](../../../../../../lean/algebraic-ordinal-analysis/NativeRawForwardBridge.lean) | Raw forward-typing certificate in the explicit grade-restricted grammar, literal closedness and an actual accepted finite initial receipt trace yield the historical numerical Stock well-foundedness formula. |
-| [fRootStock](../../../../../../lean/algebraic-ordinal-analysis/NativeFRootStock.lean), [stressFStock](../../../../../../lean/algebraic-ordinal-analysis/NativeFStress.lean) | All fixed closed System F + ask roots in the star-only fragment; actual unbounded-depth canary queries n and then runs n fresh queries, using Church iteration. |
+| [hRootStock](../../../../../../lean/laver-arithmetic-bridge/NativeHRootStock.lean) | Every fixed closed `HTyped k` root (k ≥ 2), including higher finite-kind type abstraction/application and conversion, has a literal Stock proof of well-foundedness at exactly level k for the canonical marker comparison. |
+| [hRootTraceStock](../../../../../../lean/laver-arithmetic-bridge/NativeInitialTrace.lean) | Same conclusion after any fixed finite accepted canonical numerical source receipt trace. |
+| [historicalRootStock](../../../../../../lean/laver-arithmetic-bridge/NativeHistoricalCodec.lean) | Same conclusion for the extracted exact historical binary-tree codec and literal `markerNative` PR comparison at the final term of the trace. |
+| [rawHistoricalRootStock](../../../../../../lean/laver-arithmetic-bridge/NativeRawForwardBridge.lean) | Raw forward-typing certificate in the explicit grade-restricted grammar, literal closedness and an actual accepted finite initial receipt trace yield the historical numerical Stock well-foundedness formula. |
+| [fRootStock](../../../../../../lean/laver-arithmetic-bridge/NativeFRootStock.lean), [stressFStock](../../../../../../lean/laver-arithmetic-bridge/NativeFStress.lean) | All fixed closed System F + ask roots in the star-only fragment; actual unbounded-depth canary queries n and then runs n fresh queries, using Church iteration. |
 
 In particular the fourth result states, for each k ≥ 2, native raw term t,
 raw type a and fixed quiet term q, the following (implicit namespace
@@ -45,35 +45,35 @@ an executable generator of serialized proof bytes.
 
 ## Proof organization
 
-- [Internal KB extraction](../../../../../../lean/algebraic-ordinal-analysis/MarkerInternalKB.lean), [pruning projection](../../../../../../lean/algebraic-ordinal-analysis/NativeCanonicalPruning.lean),
-  and [receipt tasks](../../../../../../lean/algebraic-ordinal-analysis/NativeReceiptTasks.lean): in an arbitrary Henkin
+- [Internal KB extraction](../../../../../../lean/laver-arithmetic-bridge/MarkerInternalKB.lean), [pruning projection](../../../../../../lean/laver-arithmetic-bridge/NativeCanonicalPruning.lean),
+  and [receipt tasks](../../../../../../lean/laver-arithmetic-bridge/NativeReceiptTasks.lean): in an arbitrary Henkin
   model, a descending marker graph yields an internal canonical source
   pruning relation. Actual accepted macro and source receipt worklists
   satisfy all 45 guarded source-rule cases, including nonstandard
   receipt lengths. Every projected edge is canonical by the actual
   literal syntax flag parser; no legal path has been dropped.
-- [Canonical constructors](../../../../../../lean/algebraic-ordinal-analysis/NativeCanonicalConstructors.lean),
-  [type shift](../../../../../../lean/algebraic-ordinal-analysis/NativeTyShift.lean), [term shift](../../../../../../lean/algebraic-ordinal-analysis/NativeTmShift.lean),
-  [type substitution](../../../../../../lean/algebraic-ordinal-analysis/NativeTySub.lean), [term substitution](../../../../../../lean/algebraic-ordinal-analysis/NativeTmSub.lean)
-  and [term-type substitution](../../../../../../lean/algebraic-ordinal-analysis/NativeTmTySub.lean): totality, exact
+- [Canonical constructors](../../../../../../lean/laver-arithmetic-bridge/NativeCanonicalConstructors.lean),
+  [type shift](../../../../../../lean/laver-arithmetic-bridge/NativeTyShift.lean), [term shift](../../../../../../lean/laver-arithmetic-bridge/NativeTmShift.lean),
+  [type substitution](../../../../../../lean/laver-arithmetic-bridge/NativeTySub.lean), [term substitution](../../../../../../lean/laver-arithmetic-bridge/NativeTmSub.lean)
+  and [term-type substitution](../../../../../../lean/laver-arithmetic-bridge/NativeTmTySub.lean): totality, exact
   rule inversion, closedness and capture avoidance on canonical internal
-  codes. [Instantiated term substitution](../../../../../../lean/algebraic-ordinal-analysis/NativeInstantiatedTermSub.lean)
+  codes. [Instantiated term substitution](../../../../../../lean/laver-arithmetic-bridge/NativeInstantiatedTermSub.lean)
   gives the syntax-environment equations for fixed host syntax with
   arbitrary internal closed environments.
-- [Formula compiler](../../../../../../lean/algebraic-ordinal-analysis/NativeFormulaCompiler.lean),
-  [canonical arrow](../../../../../../lean/algebraic-ordinal-analysis/NativeCanonicalArrow.lean),
-  [canonical polymorphism](../../../../../../lean/algebraic-ordinal-analysis/NativeCanonicalPoly.lean),
-  [Church adequacy](../../../../../../lean/algebraic-ordinal-analysis/NativeChurchAdequacy.lean): source-formula witnesses,
+- [Formula compiler](../../../../../../lean/laver-arithmetic-bridge/NativeFormulaCompiler.lean),
+  [canonical arrow](../../../../../../lean/laver-arithmetic-bridge/NativeCanonicalArrow.lean),
+  [canonical polymorphism](../../../../../../lean/laver-arithmetic-bridge/NativeCanonicalPoly.lean),
+  [Church adequacy](../../../../../../lean/laver-arithmetic-bridge/NativeChurchAdequacy.lean): source-formula witnesses,
   candidate application and specialization, all internal Church numerals
   including nonstandard values, and the actual query rule.
-- [Kind graphs](../../../../../../lean/algebraic-ordinal-analysis/NativeKindGraphs.lean), [graph comprehension](../../../../../../lean/algebraic-ordinal-analysis/NativeKindGraphBuild.lean),
-  [type meaning](../../../../../../lean/algebraic-ordinal-analysis/NativeHTypeMeaning.lean), [conversion](../../../../../../lean/algebraic-ordinal-analysis/NativeHTypeConversion.lean),
-  and [fundamental lemma](../../../../../../lean/algebraic-ordinal-analysis/NativeHFundamental.lean): kind K_n uses source
+- [Kind graphs](../../../../../../lean/laver-arithmetic-bridge/NativeKindGraphs.lean), [graph comprehension](../../../../../../lean/laver-arithmetic-bridge/NativeKindGraphBuild.lean),
+  [type meaning](../../../../../../lean/laver-arithmetic-bridge/NativeHTypeMeaning.lean), [conversion](../../../../../../lean/laver-arithmetic-bridge/NativeHTypeConversion.lean),
+  and [fundamental lemma](../../../../../../lean/laver-arithmetic-bridge/NativeHFundamental.lean): kind K_n uses source
   sort n+1, admitted exactly when n+1<k. Higher candidate graphs have
   definable validity, unique fibers and extensionality. The derivation
   induction is on the actual finite typed grammar.
-- [Raw long types](../../../../../../lean/algebraic-ordinal-analysis/NativeRawLongBridge.lean) and
-  [raw forward typing](../../../../../../lean/algebraic-ordinal-analysis/NativeRawForwardBridge.lean): exact annotation
+- [Raw long types](../../../../../../lean/laver-arithmetic-bridge/NativeRawLongBridge.lean) and
+  [raw forward typing](../../../../../../lean/laver-arithmetic-bridge/NativeRawForwardBridge.lean): exact annotation
   and erasure, uniqueness of admitted annotation, lifting every public
   raw TyStep and its finite closure to HConv, and the full raw term
   constructor induction.
@@ -85,7 +85,7 @@ coverage.
 
 ## Independence audit
 
-The [declaration traversal](../../../../../../lean/algebraic-ordinal-analysis/NativeUpperDependencyAudit.lean) inspected the types
+The [declaration traversal](../../../../../../lean/laver-arithmetic-bridge/NativeUpperDependencyAudit.lean) inspected the types
 and available proof/definition values, including opaque values, of all
 reachable declarations in the checked environment. Its [receipt](UPPER-DEPENDENCY-AUDIT.log)
 records 6,064 reachable declarations from `hRootStock` and 6,240 from

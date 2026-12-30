@@ -1,3 +1,4 @@
+import LaverOrdinalAnalysisAdapter
 import NativeHRootStock
 import NativeRawForwardBridge
 import GraphMarkerOriginalDirect
@@ -8,3 +9,12 @@ import GraphMarkerOriginalDirect
 #print axioms NativeLongAsk.FinitePlan.Numeric.hRootStock
 #print axioms NativeLongAsk.FinitePlan.Numeric.rawHistoricalRootStock
 #print axioms Aperture.MarkerAddress.Graph.OriginalDirect.originalIntrinsicDescent
+
+#check OrdinalAnalysisAdapters.Laver.intrinsicWF
+#check OrdinalAnalysisAdapters.Laver.typedUpper
+#check OrdinalAnalysisAdapters.Laver.rawUpper
+#check OrdinalAnalysisAdapters.Laver.originalDescent
+#print axioms OrdinalAnalysisAdapters.Laver.intrinsicWF
+#print axioms OrdinalAnalysisAdapters.Laver.typedUpper
+#print axioms OrdinalAnalysisAdapters.Laver.rawUpper
+#print axioms OrdinalAnalysisAdapters.Laver.originalDescent

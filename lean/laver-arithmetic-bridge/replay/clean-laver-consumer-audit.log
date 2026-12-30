@@ -1,0 +1,67 @@
+NativeLongAsk.FinitePlan.Numeric.hRootStock {k : Nat} (hk : 2 ≤ k) (t : NativeLongAsk.Term)
+  (a : NativeLongAsk.FinitePlan.Numeric.HType) (ht : NativeLongAsk.FinitePlan.Numeric.HTyped k (fun x => 0) [] t a)
+  (hscope : NativeLongAsk.FinitePlan.Numeric.tmScoped 0 0 t) (qu : Aperture.Bridge.PR 1) :
+  ∃ p,
+    Z3Source.infer (Z3Source.Ctx.empty k) p =
+      some
+        { ant := [],
+          suc :=
+            [Aperture.Bridge.WO
+                (Aperture.Formula.formula
+                  (Aperture.MarkerAddress.beforeCodePR (NativeLongAsk.FinitePlan.Numeric.canonicalI qu)
+                    (NativeLongAsk.FinitePlan.Numeric.tmCode t)))] }
+NativeLongAsk.FinitePlan.Numeric.rawHistoricalRootStock {k : Nat} (hk : 2 ≤ k) (t : NativeLongAsk.Term)
+  (a : NativeLongAsk.Ty) (ht : NativeLongAsk.FinitePlan.Numeric.RawTypedFwd k (fun x => 0) [] t a)
+  (hscope : NativeLongAsk.FinitePlan.Numeric.tmScoped 0 0 t) (quiet : NativeLongAsk.Term)
+  (htrace :
+    NativeLongAsk.FinitePlan.Numeric.LiteralSourceTrace (NativeLongAsk.FinitePlan.Numeric.HistoricalCodec.tCode t)
+      (NativeLongAsk.FinitePlan.Numeric.HistoricalCodec.tCode quiet)) :
+  ∃ p,
+    Z3Source.infer (Z3Source.Ctx.empty k) p =
+      some
+        { ant := [],
+          suc :=
+            [Aperture.Bridge.WO
+                (Aperture.Formula.formula
+                  (Aperture.MarkerAddress.beforeCodePR NativeLongAsk.FinitePlan.Numeric.HistoricalCodec.markerNative
+                    (NativeLongAsk.FinitePlan.Numeric.HistoricalCodec.tCode quiet)))] }
+Aperture.MarkerAddress.Graph.OriginalDirect.originalIntrinsicDescent :
+  Aperture.PRA.Object.Derives Aperture.PRA.Object.plain []
+    (Aperture.MarkerAddress.Graph.Source.rootlessIntrinsicFormula StockSponsorOriginalRawProof.provesPR
+      Aperture.MarkerAddress.Graph.OriginalDirect.launchPR)
+'NativeLongAsk.FinitePlan.Numeric.hRootStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeLongAsk.FinitePlan.Numeric.rawHistoricalRootStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aperture.MarkerAddress.Graph.OriginalDirect.originalIntrinsicDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OrdinalAnalysisAdapters.Laver.intrinsicWF {M : NativeLazyReceipt.Semantic.Carrier}
+  (G : NativeLazyReceipt.Semantic.Good M) (P : NativeFiniteActorLD.LocalStair G) :
+  OrdinalAnalysis.WellFoundedSpec (OrdinalAnalysisAdapters.Laver.intrinsicOrder G P)
+OrdinalAnalysisAdapters.Laver.typedUpper :
+  OrdinalAnalysis.Registry.Entry
+    { theory := "Finite-order arithmetic", analysis := "Same-grade typed-root proof existence" }
+    (PLift
+      (OrdinalAnalysis.ProofExistence OrdinalAnalysisAdapters.Laver.TypedRootInput Z3Source.Pf
+        OrdinalAnalysisAdapters.Laver.typedAdmitted OrdinalAnalysisAdapters.Laver.typedResult))
+OrdinalAnalysisAdapters.Laver.rawUpper :
+  OrdinalAnalysis.Registry.Entry
+    { theory := "Finite-order arithmetic", analysis := "Admitted raw-root proof existence" }
+    (PLift
+      (OrdinalAnalysis.ProofExistence OrdinalAnalysisAdapters.Laver.RawRootInput Z3Source.Pf
+        OrdinalAnalysisAdapters.Laver.rawAdmitted OrdinalAnalysisAdapters.Laver.rawResult))
+OrdinalAnalysisAdapters.Laver.originalDescent :
+  OrdinalAnalysis.Registry.Entry
+    { theory := "Finite-order arithmetic", analysis := "Original-source intrinsic object-PRA descent" }
+    (PLift
+      (Aperture.PRA.Object.Derives Aperture.PRA.Object.plain []
+        (Aperture.MarkerAddress.Graph.Source.rootlessIntrinsicFormula StockSponsorOriginalRawProof.provesPR
+          Aperture.MarkerAddress.Graph.OriginalDirect.launchPR)))
+'OrdinalAnalysisAdapters.Laver.intrinsicWF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalAnalysisAdapters.Laver.typedUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalAnalysisAdapters.Laver.rawUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalAnalysisAdapters.Laver.originalDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+NativeFiniteActorLD.classProductExact {M : NativeLazyReceipt.Semantic.Carrier} (G : NativeLazyReceipt.Semantic.Good M)
+  (P : NativeFiniteActorLD.LocalStair G) (q s : NativeFiniteActorLD.RankClass G P) :
+  NativeFiniteActorLD.classMul G P q s =
+    if q = NativeFiniteActorLD.classZero G P ∨ NativeFiniteActorLD.classLt G P s q then s
+    else NativeFiniteActorLD.classZero G P

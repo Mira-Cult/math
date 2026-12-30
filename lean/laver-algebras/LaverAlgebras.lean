@@ -1,9 +1,4 @@
 import AlgebraicProofArtifact
-import GradedClocks.Internal.Aperture
-import GradedClocks.Internal.ApertureRank
-import GradedClocks.Internal.ApertureRaw
-import GradedClocks.Internal.ApertureSafety
-import GraphMarkerOriginalAudit
 import NativeAlgebraCNFOperational
 import NativeAlgebraCNFScope
 import NativeAlgebraCountable
@@ -12,7 +7,6 @@ import NativeAlgebraLexScope
 import NativeAlgebraShortlex
 import NativeCompileGreatestClass
 import NativeCompileLocalStair
-import NativeFStress
 import NativeFiniteActorLD
 import NativeFiniteActorLabels
 import NativeFiniteActorLiftMaps
@@ -28,8 +22,6 @@ import NativeIntrinsicUnionClass
 import NativeLazyChartReceipt
 import NativeLazyReceiptDeterminism
 import NativeLocalStair
-import NativeLongAskStepCheck
-import NativeLongAskSyntax
 import NativeOmegaOrdinaryObstruction
 import NativeOmegaStaircaseWitness
 import NativeOrdinalActualSchedule
@@ -51,6 +43,3 @@ import NativeSemanticGameUnion
 import NativeSemanticRank
 import NativeSemanticSafeLift
 import NativeStaircaseLift
-import NativeUpperDependencyAudit
-
-/-! Complete current algebraic ordinal-analysis audit surface. Import only a specific endpoint for smaller clients. -/

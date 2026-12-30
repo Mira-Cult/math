@@ -12,6 +12,7 @@ def main():
     if work.exists() and any(work.iterdir()):
         raise SystemExit("Replay directory must be empty")
     work.mkdir(parents=True, exist_ok=True)
+    subprocess.run([sys.executable, str(HERE / "layout-audit.py")], check=True)
     manifest = json.loads((HERE / "manifest.json").read_text())
     owners = {name: pack["package"] for pack in json.loads((HERE / "package-plan.json").read_text())["packages"] for name in pack["modules"]}
     assert set(owners) == {i["module"] for i in manifest["modules"]}

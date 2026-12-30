@@ -1,15 +1,19 @@
 {
-  "public_comparison_commit": "5c10334da65c4f90cf0907765f5107d01d85b1ea",
-  "source_modules": 2238,
-  "owners": 16,
+  "original_public_commit": "740df9cd08058788f9fa5498c60be143a45a6369",
+  "source_modules": 2252,
+  "owners": 21,
   "topological_order": [
     "arithmetic-calculus",
     "arithmetic-coding",
     "logic-common",
+    "ordinal-analysis",
     "resource-accounting",
+    "typed-query-calculus",
+    "well-founded-ranks",
     "arithmetic-semantics",
     "graded-clocks",
     "guarded-sequent",
+    "laver-algebras",
     "pra-logic",
     "finite-order-analysis",
     "guarded-sequent-editor",
@@ -18,7 +22,8 @@
     "source-proof-transport",
     "original-seed-recoder",
     "finite-order-proof-ingress",
-    "algebraic-ordinal-analysis"
+    "laver-arithmetic-bridge",
+    "ordinal-analysis-adapters/laver-436"
   ],
   "packages": [
     {
@@ -33,11 +38,7 @@
         "ArithmeticCalculus.Syntax"
       ],
       "count": 7,
-      "dependencies": [],
-      "public_comparison": {
-        "trailing-newline": 1,
-        "byte-exact": 6
-      }
+      "dependencies": []
     },
     {
       "package": "arithmetic-coding",
@@ -51,10 +52,7 @@
         "ArithmeticCoding.Word"
       ],
       "count": 7,
-      "dependencies": [],
-      "public_comparison": {
-        "byte-exact": 7
-      }
+      "dependencies": []
     },
     {
       "package": "logic-common",
@@ -62,10 +60,20 @@
         "LogicCommon.Hilbert"
       ],
       "count": 1,
-      "dependencies": [],
-      "public_comparison": {
-        "byte-exact": 1
-      }
+      "dependencies": []
+    },
+    {
+      "package": "ordinal-analysis",
+      "modules": [
+        "OrdinalAnalysis",
+        "OrdinalAnalysis.Calibration",
+        "OrdinalAnalysis.Compilation",
+        "OrdinalAnalysis.Operational",
+        "OrdinalAnalysis.Registry",
+        "OrdinalAnalysis.Spec"
+      ],
+      "count": 6,
+      "dependencies": []
     },
     {
       "package": "resource-accounting",
@@ -73,10 +81,27 @@
         "ResourceAccounting.Sponsor.Calculus"
       ],
       "count": 1,
-      "dependencies": [],
-      "public_comparison": {
-        "byte-exact": 1
-      }
+      "dependencies": []
+    },
+    {
+      "package": "typed-query-calculus",
+      "modules": [
+        "NativeLongAskMacroReceipt",
+        "NativeLongAskStepCheck",
+        "NativeLongAskSyntax",
+        "TypedQueryCalculus"
+      ],
+      "count": 4,
+      "dependencies": []
+    },
+    {
+      "package": "well-founded-ranks",
+      "modules": [
+        "WellFoundedRanks",
+        "WellFoundedRanks.Tree"
+      ],
+      "count": 2,
+      "dependencies": []
     },
     {
       "package": "arithmetic-semantics",
@@ -104,10 +129,7 @@
       "count": 19,
       "dependencies": [
         "arithmetic-calculus"
-      ],
-      "public_comparison": {
-        "trailing-newline": 19
-      }
+      ]
     },
     {
       "package": "graded-clocks",
@@ -256,12 +278,9 @@
       "count": 140,
       "dependencies": [
         "arithmetic-calculus",
-        "arithmetic-coding"
-      ],
-      "public_comparison": {
-        "byte-exact": 137,
-        "trailing-newline": 3
-      }
+        "arithmetic-coding",
+        "well-founded-ranks"
+      ]
     },
     {
       "package": "guarded-sequent",
@@ -310,10 +329,62 @@
       "count": 40,
       "dependencies": [
         "arithmetic-calculus"
+      ]
+    },
+    {
+      "package": "laver-algebras",
+      "modules": [
+        "AlgebraicProofArtifact",
+        "LaverAlgebras",
+        "NativeAlgebraCNFOperational",
+        "NativeAlgebraCNFScope",
+        "NativeAlgebraCountable",
+        "NativeAlgebraLevelOpening",
+        "NativeAlgebraLexScope",
+        "NativeAlgebraShortlex",
+        "NativeCompileGreatestClass",
+        "NativeCompileLocalStair",
+        "NativeFiniteActorLD",
+        "NativeFiniteActorLabels",
+        "NativeFiniteActorLiftMaps",
+        "NativeGraphSource",
+        "NativeIntrinsicAllMoveRank",
+        "NativeIntrinsicClassGeometry",
+        "NativeIntrinsicExtension",
+        "NativeIntrinsicExtensionInitial",
+        "NativeIntrinsicLiftClass",
+        "NativeIntrinsicStairQuotient",
+        "NativeIntrinsicStairRelation",
+        "NativeIntrinsicUnionClass",
+        "NativeLazyChartReceipt",
+        "NativeLazyReceiptDeterminism",
+        "NativeLocalStair",
+        "NativeOmegaOrdinaryObstruction",
+        "NativeOmegaStaircaseWitness",
+        "NativeOrdinalActualSchedule",
+        "NativeOrdinalFairSum",
+        "NativeOrdinaryCoherentBound",
+        "NativeOrdinaryCoherentStair",
+        "NativeOrdinaryComplementaryPower",
+        "NativeOrdinaryPeriod",
+        "NativeRankFaithfulProductMap",
+        "NativeSafeLift",
+        "NativeSafeLiftTower",
+        "NativeSafeLiftUnion",
+        "NativeSemanticCNF",
+        "NativeSemanticCNFIteration",
+        "NativeSemanticCompile",
+        "NativeSemanticCompute",
+        "NativeSemanticExp",
+        "NativeSemanticGameUnion",
+        "NativeSemanticRank",
+        "NativeSemanticSafeLift",
+        "NativeStaircaseLift"
       ],
-      "public_comparison": {
-        "byte-exact": 40
-      }
+      "count": 46,
+      "dependencies": [
+        "well-founded-ranks"
+      ]
     },
     {
       "package": "pra-logic",
@@ -338,10 +409,7 @@
       "dependencies": [
         "arithmetic-coding",
         "logic-common"
-      ],
-      "public_comparison": {
-        "byte-exact": 15
-      }
+      ]
     },
     {
       "package": "finite-order-analysis",
@@ -390,11 +458,7 @@
         "arithmetic-calculus",
         "arithmetic-semantics",
         "graded-clocks"
-      ],
-      "public_comparison": {
-        "trailing-newline": 36,
-        "byte-exact": 2
-      }
+      ]
     },
     {
       "package": "guarded-sequent-editor",
@@ -425,10 +489,7 @@
       "count": 22,
       "dependencies": [
         "guarded-sequent"
-      ],
-      "public_comparison": {
-        "byte-exact": 22
-      }
+      ]
     },
     {
       "package": "paid-scripts",
@@ -440,10 +501,7 @@
       "count": 3,
       "dependencies": [
         "graded-clocks"
-      ],
-      "public_comparison": {
-        "byte-exact": 3
-      }
+      ]
     },
     {
       "package": "primitive-descent",
@@ -548,10 +606,7 @@
         "arithmetic-calculus",
         "finite-order-analysis",
         "graded-clocks"
-      ],
-      "public_comparison": {
-        "new": 94
-      }
+      ]
     },
     {
       "package": "source-proof-transport",
@@ -1153,11 +1208,7 @@
         "guarded-sequent-editor",
         "paid-scripts",
         "resource-accounting"
-      ],
-      "public_comparison": {
-        "new": 183,
-        "byte-exact": 404
-      }
+      ]
     },
     {
       "package": "original-seed-recoder",
@@ -1562,10 +1613,7 @@
         "graded-clocks",
         "pra-logic",
         "primitive-descent"
-      ],
-      "public_comparison": {
-        "new": 393
-      }
+      ]
     },
     {
       "package": "finite-order-proof-ingress",
@@ -2318,20 +2366,18 @@
         "pra-logic",
         "primitive-descent",
         "source-proof-transport"
-      ],
-      "public_comparison": {
-        "new": 738
-      }
+      ]
     },
     {
-      "package": "algebraic-ordinal-analysis",
+      "package": "laver-arithmetic-bridge",
       "modules": [
-        "AlgebraicProofArtifact",
+        "AlgebraicOrdinalAnalysis",
         "GraphMarkerOriginalAudit",
         "GraphMarkerOriginalDirect",
         "GraphMarkerPRA",
         "GraphMarkerSource",
         "HenkinPRABridge",
+        "LaverArithmeticBridge",
         "MarkerAddress",
         "MarkerAddressModel",
         "MarkerAddressPRA",
@@ -2342,12 +2388,6 @@
         "MarkerPathSound",
         "MarkerPrefixSound",
         "MarkerScanPrefix",
-        "NativeAlgebraCNFOperational",
-        "NativeAlgebraCNFScope",
-        "NativeAlgebraCountable",
-        "NativeAlgebraLevelOpening",
-        "NativeAlgebraLexScope",
-        "NativeAlgebraShortlex",
         "NativeArrowComp",
         "NativeAskComp",
         "NativeAskTask",
@@ -2367,18 +2407,12 @@
         "NativeClosedTm",
         "NativeClosedTy",
         "NativeCompRelation",
-        "NativeCompileGreatestClass",
-        "NativeCompileLocalStair",
         "NativeFRootStock",
         "NativeFStress",
         "NativeFTypeMeaning",
         "NativeFTypeSubMeaning",
-        "NativeFiniteActorLD",
-        "NativeFiniteActorLabels",
-        "NativeFiniteActorLiftMaps",
         "NativeFormulaCompiler",
         "NativeFundamentalF",
-        "NativeGraphSource",
         "NativeHFundamental",
         "NativeHMeaningClauses",
         "NativeHRootStock",
@@ -2392,53 +2426,19 @@
         "NativeInstantiatedSyntax",
         "NativeInstantiatedTermSub",
         "NativeInternalComp",
-        "NativeIntrinsicAllMoveRank",
-        "NativeIntrinsicClassGeometry",
-        "NativeIntrinsicExtension",
-        "NativeIntrinsicExtensionInitial",
-        "NativeIntrinsicLiftClass",
-        "NativeIntrinsicStairQuotient",
-        "NativeIntrinsicStairRelation",
-        "NativeIntrinsicUnionClass",
         "NativeIterationCandidate",
         "NativeKindGraphBuild",
         "NativeKindGraphs",
-        "NativeLazyChartReceipt",
-        "NativeLazyReceiptDeterminism",
-        "NativeLocalStair",
-        "NativeLongAskStepCheck",
-        "NativeLongAskSyntax",
         "NativeMacroPRCore",
         "NativeMarkerMacroSound",
-        "NativeOmegaOrdinaryObstruction",
-        "NativeOmegaStaircaseWitness",
         "NativeOneAskMacro",
         "NativeOneAskOrder",
         "NativeOneAskStock",
-        "NativeOrdinalActualSchedule",
-        "NativeOrdinalFairSum",
-        "NativeOrdinaryCoherentBound",
-        "NativeOrdinaryCoherentStair",
-        "NativeOrdinaryComplementaryPower",
-        "NativeOrdinaryPeriod",
         "NativePruningProjection",
-        "NativeRankFaithfulProductMap",
         "NativeRawForwardBridge",
         "NativeRawLongBridge",
         "NativeReceiptTasks",
-        "NativeSafeLift",
-        "NativeSafeLiftTower",
-        "NativeSafeLiftUnion",
-        "NativeSemanticCNF",
-        "NativeSemanticCNFIteration",
-        "NativeSemanticCompile",
-        "NativeSemanticCompute",
-        "NativeSemanticExp",
-        "NativeSemanticGameUnion",
-        "NativeSemanticRank",
-        "NativeSemanticSafeLift",
         "NativeSourceRelPRCore",
-        "NativeStaircaseLift",
         "NativeSyntaxModel",
         "NativeSyntaxPRCore",
         "NativeTaskContexts",
@@ -2460,17 +2460,28 @@
         "NativeValueRoot",
         "NativeValueRootStock"
       ],
-      "count": 133,
+      "count": 88,
       "dependencies": [
         "finite-order-analysis",
         "finite-order-proof-ingress",
         "graded-clocks",
+        "laver-algebras",
         "original-seed-recoder",
-        "pra-logic"
+        "pra-logic",
+        "typed-query-calculus"
+      ]
+    },
+    {
+      "package": "ordinal-analysis-adapters/laver-436",
+      "modules": [
+        "LaverOrdinalAnalysisAdapter"
       ],
-      "public_comparison": {
-        "new": 133
-      }
+      "count": 1,
+      "dependencies": [
+        "laver-algebras",
+        "laver-arithmetic-bridge",
+        "ordinal-analysis"
+      ]
     }
   ]
 }

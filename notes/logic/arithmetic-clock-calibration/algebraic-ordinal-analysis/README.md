@@ -10,15 +10,32 @@ A well-founded countably branching choice tree can be represented by a carrier o
 
 ## Reader's guide to the Lean formalization
 
-The [shared algebraic ordinal-analysis package](../../../../lean/algebraic-ordinal-analysis/README.md) supplies the complete current Lean 4.36.0 closure, including the geometric results, independent upper proof, and original intrinsic contradiction descent. It uses only Lean's standard library. The table identifies the exact local theorem rather than treating the entire manuscript as one imported theorem.
+The [intrinsic Laver algebra library](../../../../lean/laver-algebras/README.md) contains the geometry, multiplication and rank theorems, without any arithmetic or clock-machine dependency. The [Laver arithmetic bridge](../../../../lean/laver-arithmetic-bridge/README.md) contains the independent upper proof and original intrinsic contradiction descent. Both use Lean 4.36.0 with no Mathlib dependency; the [thin ordinal-analysis adapter](../../../../lean/ordinal-analysis-adapters/laver-436/README.md) exposes selected capabilities without owning the mathematics.
+
+For algebra alone, depend on the `laver_algebras` Lake package:
+
+```lean
+import LaverAlgebras
+#check NativeFiniteActorLD.classProductExact
+#check NativeFiniteActorLD.classMapCovers
+```
+
+For the arithmetic application, depend instead on `laver_arithmetic_bridge`:
+
+```lean
+import GraphMarkerOriginalDirect
+#check Aperture.MarkerAddress.Graph.OriginalDirect.originalIntrinsicDescent
+```
+
+The table identifies the exact local theorem rather than treating the entire manuscript as one imported theorem.
 
 | Paper result | Source declaration and scope |
 |---|---|
-| Actual row evaluation and safe lift, §§3–4 | [NativeSemanticSafeLift.lean](../../../../lean/algebraic-ordinal-analysis/NativeSemanticSafeLift.lean), **`NativeLazyReceipt.Semantic.Good.lift`**; actual tree carrier membership, downclosure, inactive reflection, total row evaluation and well-foundedness under the safe fresh-reserve lift. |
-| Compiled staircase and intrinsic quotient, §5 | [NativeCompileLocalStair.lean](../../../../lean/algebraic-ordinal-analysis/NativeCompileLocalStair.lean), **`NativeFiniteActorLD.allCompiledStair`**; [NativeIntrinsicStairQuotient.lean](../../../../lean/algebraic-ordinal-analysis/NativeIntrinsicStairQuotient.lean), **`NativeFiniteActorLD.classProductExact`** and **`NativeFiniteActorLD.classMapCovers`**. These are exact product and coverage claims for the constructed staircase, not external rank annotations. |
-| Old classes, successor lift and union, §6 | [NativeIntrinsicClassGeometry.lean](../../../../lean/algebraic-ordinal-analysis/NativeIntrinsicClassGeometry.lean), **`NativeFiniteActorLD.gameClassInitial`**, `liftClassSuccessor`, `unionClassSup`. The order embeddings and class geometry are checked; ordinal arithmetic is a separate interface. |
-| Exact exponent calculation, §6 | [NativeOrdinalActualSchedule.lean](../../../../lean/algebraic-ordinal-analysis/NativeOrdinalActualSchedule.lean), **`NativeOrdinalActualSchedule.actualCompileType`** and `actualCompileGreatestType`. The premises explicitly supply ordinal arithmetic operations/laws, chart-order-type valuation respecting lift/union, and the source rank equations. [NativeOrdinalFairSum.lean](../../../../lean/algebraic-ordinal-analysis/NativeOrdinalFairSum.lean) establishes the fair-sum calculation using those laws rather than assuming the desired exponent identity. No instantiation by a concrete ordinal library is claimed. |
-| Ordinary inverse-limit obstruction, §8 | [NativeOmegaOrdinaryObstruction.lean](../../../../lean/algebraic-ordinal-analysis/NativeOmegaOrdinaryObstruction.lean), **`NativeFiniteActorLD.noOrdinaryOmegaHom`**. The counterexample is the specified rank-omega chart and a multiplication homomorphism reflecting terminality; this is not a prohibition on every enriched ordinary-table representation. |
+| Actual row evaluation and safe lift, §§3–4 | [NativeSemanticSafeLift.lean](../../../../lean/laver-algebras/NativeSemanticSafeLift.lean), **`NativeLazyReceipt.Semantic.Good.lift`**; actual tree carrier membership, downclosure, inactive reflection, total row evaluation and well-foundedness under the safe fresh-reserve lift. |
+| Compiled staircase and intrinsic quotient, §5 | [NativeCompileLocalStair.lean](../../../../lean/laver-algebras/NativeCompileLocalStair.lean), **`NativeFiniteActorLD.allCompiledStair`**; [NativeIntrinsicStairQuotient.lean](../../../../lean/laver-algebras/NativeIntrinsicStairQuotient.lean), **`NativeFiniteActorLD.classProductExact`** and **`NativeFiniteActorLD.classMapCovers`**. These are exact product and coverage claims for the constructed staircase, not external rank annotations. |
+| Old classes, successor lift and union, §6 | [NativeIntrinsicClassGeometry.lean](../../../../lean/laver-algebras/NativeIntrinsicClassGeometry.lean), **`NativeFiniteActorLD.gameClassInitial`**, `liftClassSuccessor`, `unionClassSup`. The order embeddings and class geometry are checked; ordinal arithmetic is a separate interface. |
+| Exact exponent calculation, §6 | [NativeOrdinalActualSchedule.lean](../../../../lean/laver-algebras/NativeOrdinalActualSchedule.lean), **`NativeOrdinalActualSchedule.actualCompileType`** and `actualCompileGreatestType`. The premises explicitly supply ordinal arithmetic operations/laws, chart-order-type valuation respecting lift/union, and the source rank equations. [NativeOrdinalFairSum.lean](../../../../lean/laver-algebras/NativeOrdinalFairSum.lean) establishes the fair-sum calculation using those laws rather than assuming the desired exponent identity. No instantiation by a concrete ordinal library is claimed. |
+| Ordinary inverse-limit obstruction, §8 | [NativeOmegaOrdinaryObstruction.lean](../../../../lean/laver-algebras/NativeOmegaOrdinaryObstruction.lean), **`NativeFiniteActorLD.noOrdinaryOmegaHom`**. The counterexample is the specified rank-omega chart and a multiplication homomorphism reflecting terminality; this is not a prohibition on every enriched ordinary-table representation. |
 
 The geometry formalization uses proof predicates to express that a carrier's admitted row game is well founded. Its first-representative enumeration is computable, not claimed primitive recursive. The new marker-address representation avoids that enumeration: the two seed classes followed by extension-first Kleene–Brouwer paths in the fairly repeated source tree are exactly the chart's intrinsic classes.
 
@@ -33,7 +50,7 @@ The new numerical adapter is checked independently of a well-foundedness or soun
 | Literal PR comparison and strict total order on all natural codes | [`GradedClocks.MarkerAddress`](../../../../lean/graded-clocks/GradedClocks/MarkerAddress.lean): `beforeCodePR`, `beforeCodeExact`, `beforeCode_irrefl`, `beforeCode_linear`, `beforeCode_trans`. Optional import `GradedClocks.MarkerAddress`; no change to the default clock root. |
 | Exact receipt append and local numerical descent | Same source: `appendOnePR`, `appendGuardPR`, `localLiteralDescent`. All numerical functions are actual PR syntax. |
 | Actual source, macro, canonical numerical flags and root instance | [Native checker sources and replay scope](source-endpoints/marker-address/README.md): `actualSourceExact`, `actualMacroExact`, `actualSyntaxFlagExact`, `markerNativeExact`, `nativeQueryMacro`, `nativeQueryReceipt`, `nativeQueryLeaf`, and `rootLocalPRA`. Checked together on actual native macro and canonical syntax, not a generic supplier alone. |
-| Arbitrary-model packed-word and bounded-scan lemmas, literal local object-PRA descent | [`MarkerAddressModel.lean`](../../../../lean/algebraic-ordinal-analysis/MarkerAddressModel.lean) and [`MarkerAddressPRA.lean`](../../../../lean/algebraic-ordinal-analysis/MarkerAddressPRA.lean): `ObjectProof.localDescentProof`, a literal `Derives plain [] (ObjectProof.localDescentMatrix M q)`, without a well-foundedness premise. These theorems are included in the shared library closure. |
+| Arbitrary-model packed-word and bounded-scan lemmas, literal local object-PRA descent | [`MarkerAddressModel.lean`](../../../../lean/laver-arithmetic-bridge/MarkerAddressModel.lean) and [`MarkerAddressPRA.lean`](../../../../lean/laver-arithmetic-bridge/MarkerAddressPRA.lean): `ObjectProof.localDescentProof`, a literal `Derives plain [] (ObjectProof.localDescentMatrix M q)`, without a well-foundedness premise. These theorems are included in the shared library closure. |
 
 The object-PRA matrix has free numerical variables `a,r` and states that if the actual `appendGuardPR(M,q)(a,r)=1`, then `beforeCodePR(M,q)(appendOnePR(a,r),a)=1`. It does not assert that a contradiction proof supplies an admitted quiet-query receipt at each private microstep. The separate paid-history theorem below instead supplies an explicit primitive-recursive contradiction trajectory. The new same-sort argument now has a kernel-checked literal Stock proof-existence theorem for every fixed admitted finite-kind typed root. It includes the exact historical numerical comparator and a checked raw forward-typing adapter, with explicit closedness and finite accepted source trace. The old historical `TypedFwd`/`LongTerm` declarations remain unavailable for a direct adapter replay. See the [independent upper source guide and checked endpoints](source-endpoints/independent-upper/README.md). The separate historical paid-order declaration adapter is not claimed to have been reconstructed.
 
@@ -71,20 +88,20 @@ See the [physical graph chart guide and source endpoints](source-endpoints/physi
 The numerical graph marker, tree geometry, and object-PRA transformation of
 the literal graph-descent derivation were freshly checked. The actual original
 Stock checker and exact intrinsic contradiction matrix are now joined in
-[`originalIntrinsicDescent`](../../../../lean/algebraic-ordinal-analysis/GraphMarkerOriginalDirect.lean),
+[`originalIntrinsicDescent`](../../../../lean/laver-arithmetic-bridge/GraphMarkerOriginalDirect.lean),
 with [strict joint replay and axiom receipt](source-endpoints/physical-graph/GraphMarkerOriginalAudit.log).
 This does not claim that the old visible-only chart charges silent microsteps
 or that a PR producer exists for every visible macro.
 
 ## Reproduction
 
-Use the [public shared library](../../../../lean/algebraic-ordinal-analysis/README.md), which replaces the old standalone geometric source bundle. From the repository root, run
+Use the [public shared library](../../../../lean/laver-arithmetic-bridge/README.md), which replaces the old standalone geometric source bundle. From the repository root, run
 
 ```sh
-python3 lean/algebraic-ordinal-analysis/replay/replay.py /path/to/empty-output-directory
+python3 lean/laver-arithmetic-bridge/replay/replay.py /path/to/empty-output-directory
 ```
 
-The complete 2,238-module closure was checked with strict replay and all 54 roots imported together. See the [exact receipts and scope](../../../../lean/algebraic-ordinal-analysis/README.md#verification). The former 50-module standalone geometric replay is preserved at [its immutable historical revision](https://github.com/Mira-Cult/math/tree/5c10334da65c4f90cf0907765f5107d01d85b1ea/notes/logic/arithmetic-clock-calibration/algebraic-ordinal-analysis/formalization). It is not installed as a separate current provider.
+The previous layout at [740df9cd](https://github.com/Mira-Cult/math/tree/740df9cd08058788f9fa5498c60be143a45a6369/lean/algebraic-ordinal-analysis) was checked as a complete 2,238-module closure with 54 joint roots. The intrinsic algebra now has a separate library and the proof-to-algebra bridge has its own package. See the [exact receipts and scope](../../../../lean/laver-arithmetic-bridge/README.md#verification). The former 50-module standalone geometric replay is preserved at [its immutable historical revision](https://github.com/Mira-Cult/math/tree/5c10334da65c4f90cf0907765f5107d01d85b1ea/notes/logic/arithmetic-clock-calibration/algebraic-ordinal-analysis/formalization). It is not installed as a separate current provider.
 
 Build the paper with two runs of pdfLaTeX on paper/paper.tex.
 

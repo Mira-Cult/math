@@ -33,7 +33,9 @@ Each project pins Mathlib locally. Run its build and audit commands from its own
 
 [Package guide and import instructions](ORDINAL-ANALYSIS.md) · [Capability matrix and adapter entry points](ordinal-analysis-adapters/README.md).
 
-- [Algebraic ordinal analysis](algebraic-ordinal-analysis/README.md): the 16-package current source closure, independent finite-sort upper theorem and literal original-Stock intrinsic PRA descent. Build this opt-in package independently of unrelated library clients.
+- [Laver algebras](laver-algebras/README.md): intrinsic generalized LD algebra and rank theory.
+- [Laver arithmetic bridge](laver-arithmetic-bridge/README.md): arithmetic compiler, calibration, numerical descent.
+- [Well-founded ranks](well-founded-ranks/README.md) and [typed query calculus](typed-query-calculus/README.md): independent shared tools.
 
 ## Finite-order proof budgets and ordinal calibration
 

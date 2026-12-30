@@ -1,4 +1,4 @@
-import GradedClocks.Internal.ApertureRank
+import WellFoundedRanks.Tree
 namespace NativeRankFaithfulProductMap
 set_option maxHeartbeats 120000
 /-- A product clock uses its identity class as the terminal
