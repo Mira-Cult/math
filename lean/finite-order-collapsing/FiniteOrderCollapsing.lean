@@ -1,5 +1,6 @@
 import FiniteOrderCollapsing.Structural.SourceGradeExact
 import FiniteOrderCollapsing.Structural.OperatorCertificate
+import FiniteOrderCollapsing.Structural.GradeZeroProjection
 import FiniteOrderCollapsing.Structural.StructuralMajorant
 import FiniteOrderCollapsing.Structural.StructuralTrace
 import FiniteOrderCollapsing.Structural.StagedOperatorBound
