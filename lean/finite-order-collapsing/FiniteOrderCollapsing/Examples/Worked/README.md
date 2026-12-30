@@ -4,7 +4,7 @@ The examples below serve different purposes. The first compiles a concrete proof
 
 ## 1. A third-order least closed class
 
-A real is a set of natural numbers, and a class is a set of reals. A real $r$ specifies a rule with a head $y$ (its even bits) and countably many premises $x_i$ (its odd bits, using the injective pairing $p(i,n)=(i+n)^2+i$). Let $G$ be a class of rule codes. Write $\operatorname{Closed}(G,B)$ if every rule in $G$ whose premises belong to $B$ has its head in $B$.
+A real is a set of natural numbers, and a class is a set of reals. A real $r$ specifies a rule with a head $y$ (its even bits) and countably many premises $x_i$ (its odd bits, using the injective pairing $p(i,n)=(i+n)^2+i$). Let $G$ be a class of rule codes. Write $\mathrm{Closed}(G,B)$ if every rule in $G$ whose premises belong to $B$ has its head in $B$.
 
 **Theorem (third-order arithmetic).** For every $G$, there is a least $G$-closed class.
 
@@ -12,7 +12,7 @@ The impredicative comprehension instance is
 
 ```math
 x\in L\quad\longleftrightarrow\quad
-\forall B\, (\operatorname{Closed}(G,B)\Rightarrow x\in B).
+\forall B\, (\mathrm{Closed}(G,B)\Rightarrow x\in B).
 ```
 
 Given a rule whose premises belong to $L$, every $G$-closed class contains those premises and therefore its head. The head consequently belongs to $L$. Leastness follows from the defining equivalence. No bound on the closure stages of the rule bank is needed.
