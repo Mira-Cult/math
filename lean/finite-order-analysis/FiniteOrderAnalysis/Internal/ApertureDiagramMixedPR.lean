@@ -86,3 +86,4 @@ theorem Test.induct {P : NumTm → Prop} (g : 2 ≤ k) (d : Test M .nat P)
   inductionOnTerms g d.natural b s
 
 end Aperture.Names.Mixed
+

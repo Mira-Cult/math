@@ -217,3 +217,4 @@ theorem wellOrderFormula (e : PR 2) (v : Val) (S : Sets) :
 #print axioms correct
 #print axioms wellOrderFormula
 end Aperture.Formula
+

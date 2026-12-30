@@ -157,3 +157,4 @@ theorem sameSets (M : Henkin k) (b : s.level+1 < k) :
   exact (h ⟨_,l,extFits t⟩).mp ((M.laws l).ext t)
 
 end Aperture.Names.Mixed
+

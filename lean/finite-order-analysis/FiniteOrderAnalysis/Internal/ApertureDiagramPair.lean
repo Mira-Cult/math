@@ -80,3 +80,4 @@ theorem encode_inj {i j : Q B} (h : encode x y = encode i j) : x = i ∧ y = j :
 
 end
 end Aperture.Names.Mixed.Numerics
+

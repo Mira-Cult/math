@@ -111,3 +111,4 @@ theorem room (p : Stage m) (g : s.level < k) {u : Tm} (e : u.ty = s) :
     exact ⟨n,by simp [tm_has,Tm.ty,Tm.wf,((p.run n).allows _).mpr g,a]⟩
 
 end Z3Source.Diagram.Stage
+

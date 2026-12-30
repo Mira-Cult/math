@@ -1,0 +1,10 @@
+import NativeHRootStock
+import NativeRawForwardBridge
+import GraphMarkerOriginalDirect
+
+#check NativeLongAsk.FinitePlan.Numeric.hRootStock
+#check NativeLongAsk.FinitePlan.Numeric.rawHistoricalRootStock
+#check Aperture.MarkerAddress.Graph.OriginalDirect.originalIntrinsicDescent
+#print axioms NativeLongAsk.FinitePlan.Numeric.hRootStock
+#print axioms NativeLongAsk.FinitePlan.Numeric.rawHistoricalRootStock
+#print axioms Aperture.MarkerAddress.Graph.OriginalDirect.originalIntrinsicDescent

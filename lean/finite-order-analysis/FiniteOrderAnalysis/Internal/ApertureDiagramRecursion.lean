@@ -140,3 +140,4 @@ theorem Rec.cases (g : 2 ≤ k) (h : Rec M b f xs i y) :
   exact ((s i y).mp ((recGraph g _ _ _ _ _).mp h G c)).1 (Equal.refl g _)
 
 end Aperture.Names
+

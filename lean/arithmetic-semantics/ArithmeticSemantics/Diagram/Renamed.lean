@@ -72,3 +72,4 @@ theorem pull {V : Fm → Prop} (law : Logic d V) (h : Sound c d r) :
   · intro a u; rw [paEq]; exact law.pa (send a) u
 
 end Z3Source.Diagram.Ren
+

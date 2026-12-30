@@ -84,3 +84,4 @@ theorem Form.mem (M : Henkin k) {f : Y → Ob s} {g : Y → Nat} (r : s.level+1 
   exact ⟨.mem s x y,⟨r,e,d⟩,fun z => by rw [Assign.fm,h,w]; rfl⟩
 
 end Aperture.Names.Mixed
+

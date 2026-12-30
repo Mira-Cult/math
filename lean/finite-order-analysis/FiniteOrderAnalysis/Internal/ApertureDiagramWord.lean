@@ -72,3 +72,4 @@ theorem wordInd {P : Q B → Prop} (w : Predicate B P)
 
 end
 end Aperture.Names.Mixed.Numerics
+

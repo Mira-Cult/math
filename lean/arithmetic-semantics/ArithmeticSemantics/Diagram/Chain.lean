@@ -114,3 +114,4 @@ theorem serve (p : Stage m) (x : Fm) : ∃ q, Before p q ∧ Serves p q x := by
 
 end Stage
 end Z3Source.Diagram
+

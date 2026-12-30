@@ -84,3 +84,4 @@ theorem Form.forSlots {F : Slots k → Y → Prop}
   Form.allVec _ fits p
 
 end Aperture.Names.Mixed
+

@@ -102,3 +102,4 @@ theorem cut (e : a.wf c = true) (p : Der c xs (a::ys)) (q : Der c (a::xs) ys) :
   exact ⟨.cut a p q,by simp [infer,hp,hq,e,SeqOf]⟩
 
 end Z3Source.Diagram
+

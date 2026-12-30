@@ -124,3 +124,4 @@ theorem everySet {F : Nat → Prop}
       exact (p i (opened l w.1 w.2 e)).mpr (a i)
 end Says
 end Z3Source.Diagram
+

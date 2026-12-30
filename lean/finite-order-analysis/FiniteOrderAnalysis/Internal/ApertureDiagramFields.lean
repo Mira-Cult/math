@@ -86,3 +86,4 @@ theorem bundle {R : Fin m → Nat → Prop} (p : ∀ i, ∃ x, R i x) :
     | succ j => exact f j
 
 end Aperture.Names.Mixed
+

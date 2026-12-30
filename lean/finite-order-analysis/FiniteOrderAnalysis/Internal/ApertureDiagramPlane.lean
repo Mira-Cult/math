@@ -84,3 +84,4 @@ theorem twoOrMore {k : Nat} (p : PR 2) (g : 2 ≤ k) : (WO (formula p)).wf (Ctx.
   exact (Plane.sentence p 0 0 (List.replicate j 0)).trans (closedWO p)
 
 end Aperture.Names
+

@@ -96,3 +96,4 @@ theorem shapeIff : Shape k x ↔ Ready k x :=
   ⟨Shape.ready, by rintro ⟨c,l,h⟩; exact fitsShape l h⟩
 
 end Z3Source.Diagram
+

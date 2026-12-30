@@ -61,3 +61,4 @@ theorem key_inj (x y : Fm) (e : key x = key y) : x = y := by
   induction x generalizing y <;> cases y <;> simp_all [key] <;> grind
 
 end Z3Source.Diagram
+

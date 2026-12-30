@@ -79,3 +79,4 @@ theorem Uniform.column (d : Uniform M s R) (r : s.level+1 < k) (n : NumTm) :
     (d (root.next _) (.fresh s _) (.old (.fixed .nat n)))
 
 end Aperture.Names.Mixed
+

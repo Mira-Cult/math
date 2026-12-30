@@ -98,3 +98,4 @@ theorem subst0 (r : Map) (e : u.ty = s) (x : Fm) :
   fm_sub (square s r) e x
 
 end Z3Source.Diagram.Ren
+

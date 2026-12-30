@@ -129,3 +129,4 @@ theorem checked : infer Ctx.z3 certificate = some target :=
 #print axioms checked
 
 end Aperture.LK
+

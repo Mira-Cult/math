@@ -127,3 +127,4 @@ theorem id_fm (x : Fm) : fm idMap x = x := by
   induction x <;> simp_all [fm,id_up,id_tm]
 
 end Z3Source.Diagram.Ren
+

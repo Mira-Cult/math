@@ -80,3 +80,4 @@ theorem iffHenkin (w : x.wf (Ctx.empty k) = true) :
 #print axioms justified
 #print axioms iffHenkin
 end Z3Source.Diagram
+

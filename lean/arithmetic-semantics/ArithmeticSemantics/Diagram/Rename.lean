@@ -103,3 +103,4 @@ theorem lift_ty (s : SortTy) (k : Nat) (u : Tm) : (u.lift s k).ty = u.ty := by
   rw [←tm_bump,tm_ty]
 
 end Z3Source.Diagram.Ren
+

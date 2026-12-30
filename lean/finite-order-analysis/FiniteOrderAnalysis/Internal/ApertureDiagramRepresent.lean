@@ -133,3 +133,4 @@ theorem assignRep (p : PR n) (xs : Terms n) (y : NumTm) (k i : Nat) :
     simp only [represent,assignReal,assignNat,assignBoth,assignImp,assignGraph,hb,ht]
 
 end Aperture.Names
+

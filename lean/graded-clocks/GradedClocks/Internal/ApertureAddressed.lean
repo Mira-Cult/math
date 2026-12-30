@@ -161,3 +161,4 @@ theorem typedCalibration {s : Stages rep} {C : Codec} (A : Typed s C)
 #print axioms implements
 #print axioms typedCalibration
 end Aperture.Addressed
+

@@ -91,3 +91,4 @@ theorem revEmpty (e : x.wf (Ctx.empty k) = true) : fm (rev (Ctx.empty k)) x = x 
   rw [a.fmEq e,id_fm]
 
 end Z3Source.Diagram.Ren
+

@@ -87,3 +87,4 @@ theorem cancel_add {x y z : Q B} (h : z+x=z+y) : x=y := by
 
 end
 end Aperture.Names.Mixed.Numerics
+

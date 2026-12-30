@@ -95,3 +95,4 @@ theorem noStale (M : Henkin k) (g : 3 ≤ k) :
     trivial
 
 end Aperture.Names.Mixed
+

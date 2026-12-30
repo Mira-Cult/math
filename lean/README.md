@@ -33,6 +33,8 @@ Each project pins Mathlib locally. Run its build and audit commands from its own
 
 [Package guide and import instructions](ORDINAL-ANALYSIS.md) · [Capability matrix and adapter entry points](ordinal-analysis-adapters/README.md).
 
+- [Algebraic ordinal analysis](algebraic-ordinal-analysis/README.md): the 16-package current source closure, independent finite-sort upper theorem and literal original-Stock intrinsic PRA descent. Build this opt-in package independently of unrelated library clients.
+
 ## Finite-order proof budgets and ordinal calibration
 
 - [Native clock calibration](../notes/logic/arithmetic-clock-calibration/core/README.md) (Lean 4.36.0): fixed levels from Z₂, their strict separations, and the Zω limit comparison, without a Mathlib or BMS import.

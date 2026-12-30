@@ -74,3 +74,4 @@ theorem tagExists (M : Henkin k) (g : 2 ≤ k) (r : s.level < k) (x : Ob s) (n :
         (.old (.fixed (.set b) x)) (.old (.fixed .nat n)) (.fresh b _))
 
 end Aperture.Names.Mixed
+

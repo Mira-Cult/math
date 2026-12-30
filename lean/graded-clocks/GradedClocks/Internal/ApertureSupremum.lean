@@ -77,3 +77,4 @@ theorem addressedSupremum {rep : Representation} {s : Stages rep}
 #print axioms sameSupremum
 #print axioms addressedSupremum
 end Aperture
+

@@ -79,3 +79,4 @@ theorem countermodel (h : x.wf (Ctx.empty k) = true)
 #print axioms henkin
 #print axioms countermodel
 end Z3Source.Diagram
+

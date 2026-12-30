@@ -138,3 +138,4 @@ theorem someN (g : 2 ≤ k) {F : NumTm → Terms n → Prop}
 
 end Defined
 end Aperture.Names
+

@@ -86,3 +86,4 @@ theorem push (M : Henkin k) (g : 2 ≤ k) (r : s.level+1 < k) (G A : Nat) :
     exact ⟨fun u x => (h x).symm.trans (u x),fun u x => (h x).trans (u x)⟩
 
 end Aperture.Names.Mixed
+

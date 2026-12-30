@@ -106,3 +106,4 @@ theorem unique (g : 2 ≤ k) (a : Graph M p xs y) (c : Graph M p xs z) :
   exact Equal.trans g (Equal.symm g (v y a)) (v z c)
 
 end Aperture.Names
+

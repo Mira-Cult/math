@@ -57,3 +57,4 @@ theorem decode_pair (x : Q B) : ∃ i j, x = encode i j :=
 
 end
 end Aperture.Names.Mixed.Numerics
+

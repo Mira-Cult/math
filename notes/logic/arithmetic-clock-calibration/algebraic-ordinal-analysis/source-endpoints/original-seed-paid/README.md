@@ -1,5 +1,7 @@
 # Original proof descent in the calibrated paid algebra
 
+**Current source:** the checked present-day modules referenced below have moved to the [shared algebraic ordinal-analysis library](../../../../../../lean/algebraic-ordinal-analysis/README.md). Historical replay receipts and older source excerpts retain their original scope.
+
 This directory complements the intrinsic marker-address formalization.
 The two orders measure different positions. The intrinsic visible chart
 compares same-chart class addresses, where one macro may contain many

@@ -1,5 +1,7 @@
 # Intrinsic physical graph charts and contradiction descent
 
+**Current source:** the checked present-day modules referenced below have moved to the [shared algebraic ordinal-analysis library](../../../../../../lean/algebraic-ordinal-analysis/README.md). Historical replay receipts and older source excerpts retain their original scope.
+
 This is a second intrinsic chart family. A source edge is an actual legal
 physical graph-clock move, rather than a visible reader query. Fairly repeating
 each child produces the chart's intrinsic staircase class order. Each numerical
@@ -43,10 +45,10 @@ source-audited wrapper is retained as a distinct historical route.
 | Module | Principal result |
 |---|---|
 | [GradedClocks.GraphMarker](../../../../../../lean/graded-clocks/GradedClocks/GraphMarker.lean) | `checkExactGraph`: complete accepted path characterization; `liftedLiteralStep`: strict PR intrinsic comparison for every legal graph edge; `topGreatest`: exactly greatest universal root; `noSilentDescent`: identical visible index word cannot strictly descend. |
-| [NativeGraphSource](../../formalization/src/NativeGraphSource.lean) | `source`, `chartStair`: exact fair scheduling of actual tree children and genuine staircase instantiation. |
-| [GraphMarkerPRA](GraphMarkerPRA.lean) | `trajectoryDescends`: arbitrary-model PRA proof of literal intrinsic marker descent from actual graph-word append and legality conditions. |
-| [GraphMarkerSource](GraphMarkerSource.lean) | `fullWordExact`, `legalAll`, `nativeDescends`, `intrinsicObjectDescent`, `skipTopImage`, `rootlessStandard`, `rootlessObjectDescent`. The last theorem transforms the literal graph matrix proof into the literal rootless intrinsic matrix proof with a concrete PR mark. |
-| [GraphMarkerOriginalDirect](GraphMarkerOriginalDirect.lean) | **`Aperture.MarkerAddress.Graph.OriginalDirect.originalIntrinsicDescent`**, literal `Derives plain [] (rootlessIntrinsicFormula provesPR launchPR)`. Fresh joint original-source replay completed; no residual graph, receipt, consistency, well-foundedness or checker-translation premise. |
+| [NativeGraphSource](../../../../../../lean/algebraic-ordinal-analysis/NativeGraphSource.lean) | `source`, `chartStair`: exact fair scheduling of actual tree children and genuine staircase instantiation. |
+| [GraphMarkerPRA](../../../../../../lean/algebraic-ordinal-analysis/GraphMarkerPRA.lean) | `trajectoryDescends`: arbitrary-model PRA proof of literal intrinsic marker descent from actual graph-word append and legality conditions. |
+| [GraphMarkerSource](../../../../../../lean/algebraic-ordinal-analysis/GraphMarkerSource.lean) | `fullWordExact`, `legalAll`, `nativeDescends`, `intrinsicObjectDescent`, `skipTopImage`, `rootlessStandard`, `rootlessObjectDescent`. The last theorem transforms the literal graph matrix proof into the literal rootless intrinsic matrix proof with a concrete PR mark. |
+| [GraphMarkerOriginalDirect](../../../../../../lean/algebraic-ordinal-analysis/GraphMarkerOriginalDirect.lean) | **`Aperture.MarkerAddress.Graph.OriginalDirect.originalIntrinsicDescent`**, literal `Derives plain [] (rootlessIntrinsicFormula provesPR launchPR)`. Fresh joint original-source replay completed; no residual graph, receipt, consistency, well-foundedness or checker-translation premise. |
 | [GraphMarkerOriginal](GraphMarkerOriginal.lean) | Earlier source-audited composition using `NativeModelAbort.OriginalSource.oldDescent`; not the route replayed by the new direct endpoint. |
 
 Lean 4.36.0, revision `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. The optional
@@ -70,7 +72,7 @@ empty-context graph derivation, then invokes the checked rootless transformer.
 The old paid-order comparator and the old paid wrapper are not imported.
 
 [Exact theorem/axiom audit](GraphMarkerOriginalAudit.log) ·
-[Audit source](GraphMarkerOriginalAudit.lean) ·
+[Audit source](../../../../../../lean/algebraic-ordinal-analysis/GraphMarkerOriginalAudit.lean) ·
 [Direct module receipt](GraphMarkerOriginalDirect.log) ·
 [Aggregate replay receipt](aggregate-replay.json).
 

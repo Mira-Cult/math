@@ -139,3 +139,4 @@ theorem Graph.input {p : PR n} {xs ys : Terms n} (h : Graph M p xs x) (g : 2 ≤
   rw [←endEq]; exact a _ (Nat.le_refl _)
 
 end Aperture.Names
+

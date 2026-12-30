@@ -70,3 +70,4 @@ theorem commonRoom (p : Stage m) (l : c.length = k) (e : x.wf c = true)
 
 end Stage
 end Z3Source.Diagram
+

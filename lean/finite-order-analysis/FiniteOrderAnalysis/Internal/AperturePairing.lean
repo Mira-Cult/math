@@ -172,3 +172,4 @@ def pairing (r : Ring) := allI fun x => allI fun y => allI fun i => allI fun j =
 def pairAx := bindRing pairing
 
 end Aperture.LK
+

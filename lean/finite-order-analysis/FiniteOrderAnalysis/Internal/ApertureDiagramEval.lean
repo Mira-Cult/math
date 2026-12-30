@@ -85,3 +85,4 @@ theorem evProj1 (i : Fin 1) (x : Q B) : one (.proj i) x = x := by
 
 end
 end Aperture.Names.Mixed.Numerics
+

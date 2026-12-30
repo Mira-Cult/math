@@ -111,3 +111,4 @@ theorem stock (p : PR 2) (g : 3 ≤ k) (a : ∀ M : Henkin k, Terminates M p) :
 
 #print axioms stock
 end Aperture.Names
+

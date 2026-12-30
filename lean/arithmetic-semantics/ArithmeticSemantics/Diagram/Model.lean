@@ -356,3 +356,4 @@ theorem prove (h : a.wf (Ctx.empty k) = true)
 #print axioms complete
 #print axioms prove
 end Z3Source.Diagram
+

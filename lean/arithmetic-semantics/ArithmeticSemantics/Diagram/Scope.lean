@@ -157,3 +157,4 @@ theorem sub_fm (h : a.wf (c.push s) = true) (g : c.allows s = true)
     exact ⟨h.1,p h.2 (by rwa [Ctx.allows_push]) (lift_tm e _ _) (bound g m _)⟩
 
 end Z3Source.Diagram
+

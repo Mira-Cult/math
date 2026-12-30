@@ -65,3 +65,4 @@ theorem split (x : Q B) : x = 0 ∨ ∃ i, x = S i := by
 
 end
 end Aperture.Names.Mixed.Numerics
+

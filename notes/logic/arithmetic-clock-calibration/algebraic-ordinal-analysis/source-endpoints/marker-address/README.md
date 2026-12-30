@@ -1,13 +1,15 @@
 # Primitive-recursive marker addresses: selected checked sources
 
+**Current source:** the checked present-day modules referenced below have moved to the [shared algebraic ordinal-analysis library](../../../../../../lean/algebraic-ordinal-analysis/README.md). Historical replay receipts and older source excerpts retain their original scope.
+
 These sources accompany [An Algebraic Ordinal Analysis of Finite-Order Arithmetic](../../README.md). The generic comparator is available as the optional public module [GradedClocks.MarkerAddress](../../../../../../lean/graded-clocks/GradedClocks/MarkerAddress.lean). The other seven files are the **exact checked source bodies**, not a configured standalone package. This release does not include the full historical native-algebra or original-seed-recoder dependency cones.
 
 ## Results and coverage
 
 | Source | Principal declaration or purpose |
 |---|---|
-| [MarkerAddressModel.lean](MarkerAddressModel.lean) | Arbitrary PRA model packed-word append and bounded-scan invariants. |
-| [MarkerAddressPRA.lean](MarkerAddressPRA.lean) | `ObjectProof.localDescentProof`: literal empty-context object-PRA proof of the guarded append implication. |
+| [MarkerAddressModel.lean](../../../../../../lean/algebraic-ordinal-analysis/MarkerAddressModel.lean) | Arbitrary PRA model packed-word append and bounded-scan invariants. |
+| [MarkerAddressPRA.lean](../../../../../../lean/algebraic-ordinal-analysis/MarkerAddressPRA.lean) | `ObjectProof.localDescentProof`: literal empty-context object-PRA proof of the guarded append implication. |
 | [MarkerNativeCodec.lean](MarkerNativeCodec.lean) | Concrete native term, type, source-receipt and macro codecs. |
 | [MarkerNativeMacro.lean](MarkerNativeMacro.lean) | Numerical quiet and macro checkers and their exactness interface. |
 | [MarkerNativeRelational.lean](MarkerNativeRelational.lean) | `actualSourceExact`, `actualMacroExact`, `quietPR_exact`; exact literal Selected-step and macro checkers. |

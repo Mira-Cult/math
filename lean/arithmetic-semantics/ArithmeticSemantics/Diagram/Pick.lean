@@ -244,3 +244,4 @@ theorem cancel (e : u.ty = s) (x : Fm) :
   rw [←fm_pick e,←fm_bump,←fm_comp,g,fm_embed,Ren.id_fm]
 
 end Z3Source.Diagram.Assign
+

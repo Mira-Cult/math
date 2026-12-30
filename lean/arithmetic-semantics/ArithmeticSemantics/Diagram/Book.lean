@@ -154,3 +154,4 @@ theorem counter (h : ¬Der c xs ys) (xw : Fits c xs) (yw : Fits c ys) :
   exact ⟨t,g.1,g.2⟩
 
 end Z3Source.Diagram
+

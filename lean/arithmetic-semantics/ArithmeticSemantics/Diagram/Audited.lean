@@ -349,3 +349,4 @@ theorem exactValid (h : Fits c xs) (g : Fits c ys) : Der c xs ys ↔ Valid c xs 
 
 #print axioms exactValid
 end Z3Source.Diagram
+

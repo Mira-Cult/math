@@ -111,3 +111,4 @@ theorem closedWO (p : PR 2) : (WO (formula p)).wf Ctx.z3 = true := by
 
 #print axioms closedWO
 end Aperture.Formula
+

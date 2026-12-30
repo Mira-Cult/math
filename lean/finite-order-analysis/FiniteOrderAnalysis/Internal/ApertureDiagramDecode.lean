@@ -59,3 +59,4 @@ theorem Tag.change (g : 2 ≤ k) (r : s.level < k)
     (Form.tag M r (.old (.fixed s y)) (.fresh _ _) (.old (.fixed s t))) e h
 
 end Aperture.Names.Mixed
+

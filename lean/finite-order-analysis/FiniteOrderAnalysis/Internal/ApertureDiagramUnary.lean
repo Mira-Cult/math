@@ -101,3 +101,4 @@ theorem named (g : 2 ≤ k) (a : Unary M P) :
     exact ⟨i,fun t => ⟨(h t).1,(h t).2⟩⟩
 
 end Aperture.Names
+

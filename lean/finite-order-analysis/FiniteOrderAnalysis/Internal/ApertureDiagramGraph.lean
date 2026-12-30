@@ -129,3 +129,4 @@ theorem compGraph (g : 2 ≤ k) (p : PR m) (ps : Fin m → PR n) (xs : Terms n) 
   simp only [(numeric zs).form,envOld,Assign.num,envVar]
 
 end Aperture.Names
+
