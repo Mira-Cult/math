@@ -12,3 +12,4 @@ import ParameterFreeReadersCoding.RNAllRows
 import ParameterFreeReadersCoding.ChronologicalDrawTree
 import ParameterFreeReadersCoding.PositiveCutReader
 import ParameterFreeReadersCoding.ChronologicalFullHistory
+import ParameterFreeReadersCoding.TraceInventory

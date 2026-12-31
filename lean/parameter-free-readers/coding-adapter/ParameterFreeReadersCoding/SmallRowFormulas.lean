@@ -194,36 +194,9 @@ end ScopedProof
 
 namespace RowRoster
 
-def append {grade Γ Δ} (r : RowRoster grade Γ) (s : RowRoster grade Δ) : RowRoster grade (Γ++Δ) where
-  terms := r.terms++s.terms
-  typed := by
-    have h := r.typed
-    induction Γ with
-    | nil =>
-      cases hr : r.terms with
-      | nil => simpa [hr] using s.typed
-      | cons a as => simp [hr,CheckedRoster] at h
-    | cons p Γ ih =>
-      cases hr : r.terms with
-      | nil => simp [hr,CheckedRoster] at h
-      | cons a as =>
-        rw [hr] at h
-        exact ⟨h.1,ih ⟨as,h.2,fun Mdl R ν => by
-          have hs := r.real Mdl R ν; rw [hr] at hs; exact hs.2⟩ h.2⟩
-  real Mdl R ν := by
-    have h := r.real Mdl R ν
-    induction Γ with
-    | nil =>
-      cases hr : r.terms with
-      | nil => simpa [hr] using s.real Mdl R ν
-      | cons a as => simp [hr,RealizingRoster] at h
-    | cons p Γ ih =>
-      cases hr : r.terms with
-      | nil => simp [hr,RealizingRoster] at h
-      | cons a as =>
-        rw [hr] at h
-        exact ⟨h.1,ih ⟨as,by have hs := r.typed; rw [hr] at hs; exact hs.2,fun Mdl R ν => by
-          have hs := r.real Mdl R ν; rw [hr] at hs; exact hs.2⟩ h.2⟩
+def append {grade Γ Δ} : RowRoster grade Γ → RowRoster grade Δ → RowRoster grade (Γ++Δ)
+  | .empty,s => s
+  | .push h r,s => .push h (append r s)
 
 end RowRoster
 

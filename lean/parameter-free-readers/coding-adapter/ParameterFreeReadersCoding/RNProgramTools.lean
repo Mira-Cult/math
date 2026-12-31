@@ -16,7 +16,7 @@ def restrict (m : Nat) (A B L P : Formula)
 
 def rowTI (m i : Nat) (hi : i<m) (Q : Formula) :
     RowProgram m (transfinite (rowAtom i (.var 0)) wordLtAtom Q) where
-  term := literalTIReader i Q
+  trace := ProofTrace.rowTI m i hi Q
   level := literalTIReaderLevelTyped arithmeticBaseTy arithmeticBaseTyProperties hi Q
   real Mdl R ν := literalTIReaderReal Mdl.op R Mdl.base hi Q ν
 
@@ -25,12 +25,12 @@ def wordLift (m : Nat) (S P : Formula)
     RowProgram m (transfinite (wordDomain S) wordLtAtom P) :=
   (show RowProgram m (.imp (transfinite S principalLtAtom (boundInvariant (wordDomain S) P))
       (transfinite (wordDomain S) wordLtAtom P)) from
-    ⟨wordTIProgram m S P,wordTISchemaLevel m S P,wordTISchemaReal m S P⟩).impE h
+    ⟨ProofTrace.wordTISchema m S P,wordTISchemaLevel m S P,wordTISchemaReal m S P⟩).impE h
 
 def conjLeftSub (m : Nat) (A B : Formula) : RowProgram m (subset (A.conj B) A) where
-  term := (show ScopedProof [dneAll A] (subset (A.conj B) A) 0 from
+  trace := .linked (show ScopedProof [dneAll A] (subset (A.conj B) A) 0 from
     .allI (.impI (ScopedProof.conjLeft (ScopedProof.weakenLeft
-      (ScopedProof.openShifted (.hyp 0 rfl))) (.hyp 0 rfl)))).proof.linked [closedDNEProgram 1 A]
+      (ScopedProof.openShifted (.hyp 0 rfl))) (.hyp 0 rfl)))) traceRoster![ProofTrace.dne m 1 A]
   level := by
     apply Proof.linkedLevelTyped
     · exact Nat.eq_zero_of_le_zero (show ScopedProof [dneAll A] (subset (A.conj B) A) 0 from
@@ -80,9 +80,9 @@ def rnBaseEmpty (m : Nat) :
 end ScopedProof
 
 def rnBaseSubsetProgram (grade m : Nat) : RowProgram grade (subset (RNFormula m 0) .bot) where
-  term := (ScopedProof.rnBaseEmpty m).proof.linked [(noPredecessorAxiom grade).program,
-    closedDNEProgram 1 ((priorRows m).conj (ltAtom (.var 0) (.lit (Buchholz.code (Buchholz.B m 0))))),
-    closedDNEProgram 1 (ltAtom (.var 0) (.lit (Buchholz.code (Buchholz.B m 0))))]
+  trace := .linked (ScopedProof.rnBaseEmpty m) traceRoster![ProofTrace.arithmetic (noPredecessorAxiom grade),
+    ProofTrace.dne grade 1 ((priorRows m).conj (ltAtom (.var 0) (.lit (Buchholz.code (Buchholz.B m 0))))),
+    ProofTrace.dne grade 1 (ltAtom (.var 0) (.lit (Buchholz.code (Buchholz.B m 0))))]
   level := by
     apply (ScopedProof.rnBaseEmpty m).proof.linkedLevelTyped
       (Nat.eq_zero_of_le_zero (ScopedProof.rnBaseEmpty m).need)

@@ -117,10 +117,10 @@ end ScopedProof
 namespace RowProgram
 
 def arithmetic (grade : Nat) (a : ExtendedIDAxiom rowPrefixSignature grade) (hb : a.numericBounded prefixLimit) : RowProgram grade a.formula :=
-  ⟨a.program,a.programLevelTyped,fun Mdl R ν => Mdl.axiomReal a hb R ν⟩
+  ⟨ProofTrace.arithmetic a,a.programLevelTyped,fun Mdl R ν => Mdl.axiomReal a hb R ν⟩
 
 def dne (grade n : Nat) (Q : Formula) : RowProgram grade (allClose n (dneStatement Q)) where
-  term := closedDNEProgram n Q
+  trace := ProofTrace.dne grade n Q
   level := closedDNELevel (rowBaseType arithmeticBaseTy grade) (fun s =>
     ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s =>
       ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) grade s).2,

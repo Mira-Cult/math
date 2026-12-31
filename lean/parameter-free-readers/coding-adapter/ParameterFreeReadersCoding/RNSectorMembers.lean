@@ -71,10 +71,10 @@ def rnLowMember (m k i : Nat) :
 end ScopedProof
 
 def rnLowMemberProgram (grade m k i : Nat) (hi : i<m) : RowProgram grade (rnLowMemberStatement m k i) where
-  term := (ScopedProof.rnLowMember m k i).proof.linked [
-    (priorProjection grade i m hi).term,(lowFAxiom grade i).program,
-    closedDNEProgram 3 ((rnAtPrior m 3 2).conj (rnAtBound m (k+1) 3 2)),
-    closedDNEProgram 3 (rnAtPrior m 3 2)]
+  trace := .linked (ScopedProof.rnLowMember m k i) traceRoster![
+    (priorProjection grade i m hi).trace,ProofTrace.arithmetic (lowFAxiom grade i),
+    ProofTrace.dne grade 3 ((rnAtPrior m 3 2).conj (rnAtBound m (k+1) 3 2)),
+    ProofTrace.dne grade 3 (rnAtPrior m 3 2)]
   level := by
     apply (ScopedProof.rnLowMember m k i).proof.linkedLevelTyped
       (Nat.eq_zero_of_le_zero (ScopedProof.rnLowMember m k i).need)
@@ -143,13 +143,13 @@ def rnHighMember (m k : Nat) :
 end ScopedProof
 
 def rnHighMemberProgram (grade m k : Nat) : RowProgram grade (rnHighMemberStatement m k) where
-  term := (ScopedProof.rnHighMember m k).proof.linked [
-    (highLegalAxiom grade m k).program,(highPriorProgram grade m m (Nat.le_refl _)).term,
-    closedDNEProgram 3 ((rnAtPrior m 3 2).conj (rnAtBound m (k+1) 3 2)),
-    closedDNEProgram 3 (rnAtPrior m 3 2),closedDNEProgram 3 (legalAtom (.var 2)),
-    closedDNEProgram 3 (rnAtBound m (k+1) 3 2),closedDNEProgram 3 (legalAtom (.var 0)),
-    closedDNEProgram 3 ((OAtom m (.var 0)).conj (rnAtBound m k 3 0)),
-    closedDNEProgram 3 (OAtom m (.var 0)),closedDNEProgram 3 (rnAtBound m k 3 0)]
+  trace := .linked (ScopedProof.rnHighMember m k) traceRoster![
+    ProofTrace.arithmetic (highLegalAxiom grade m k),(highPriorProgram grade m m (Nat.le_refl _)).trace,
+    ProofTrace.dne grade 3 ((rnAtPrior m 3 2).conj (rnAtBound m (k+1) 3 2)),
+    ProofTrace.dne grade 3 (rnAtPrior m 3 2),ProofTrace.dne grade 3 (legalAtom (.var 2)),
+    ProofTrace.dne grade 3 (rnAtBound m (k+1) 3 2),ProofTrace.dne grade 3 (legalAtom (.var 0)),
+    ProofTrace.dne grade 3 ((OAtom m (.var 0)).conj (rnAtBound m k 3 0)),
+    ProofTrace.dne grade 3 (OAtom m (.var 0)),ProofTrace.dne grade 3 (rnAtBound m k 3 0)]
   level := by
     apply (ScopedProof.rnHighMember m k).proof.linkedLevelTyped
       (Nat.eq_zero_of_le_zero (ScopedProof.rnHighMember m k).need)

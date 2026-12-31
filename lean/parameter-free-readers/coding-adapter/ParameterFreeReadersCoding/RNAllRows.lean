@@ -8,7 +8,7 @@ namespace RowProgram
 
 def rowClosure (m i : Nat) (hi : i<m) :
     RowProgram m (progress (guard i) orderTemplate (rowAtom i (.var 0))) :=
-  ⟨rowClosureTerm,literalClosureLevelTyped arithmeticBaseTy arithmeticBaseTyProperties hi,
+  ⟨ProofTrace.rowClosure m i hi,literalClosureLevelTyped arithmeticBaseTy arithmeticBaseTyProperties hi,
     fun Mdl R ν => literalClosureReal Mdl.op R Mdl.base hi ν []⟩
 
 end RowProgram
@@ -192,6 +192,15 @@ theorem finiteCutTIProgramReal (m k : Nat) (hm : 0<m) (P : Formula) (Mdl : Prefi
       (rowInterpretation Mdl.op R Mdl.base m) ν) (finiteCutTIProgram m k hm P).term [] :=
   (finiteCutTIProgram m k hm P).real Mdl R ν
 
+/-- The literal finite source proof trace of the actual executable reader. -/
+def finiteCutProofTrace (m k : Nat) (hm : 0<m) (P : Formula) :
+    ProofTrace m (transfinite (finiteCutFormula m k) orderTemplate P) :=
+  (finiteCutTIProgram m k hm P).trace
+
+theorem finiteCutProofTraceTerm (m k : Nat) (hm : 0<m) (P : Formula) :
+    (finiteCutProofTrace m k hm P).term=(finiteCutTIProgram m k hm P).term := rfl
+
+#print axioms finiteCutProofTraceTerm
 #print axioms allRowsMemberProgram
 #print axioms rnAllRowsProgressProgram
 #print axioms rnAllRowsProgram

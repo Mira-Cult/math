@@ -46,7 +46,7 @@ def closeClosedFormula {grade p} (h : p.shift=p) (P : RowProgram grade p) :
 
 def closedOrdinaryInduction (grade : Nat) (Q : Formula) :
     RowProgram grade (.all (inductionStatement 0 Q)) where
-  term := .lam (inductionTerm rowPrefixSignature.succCode trueAtomTerm)
+  trace := ProofTrace.inductionClose grade 1 Q
   level := .lam (natAtLevel grade) ((ordinaryInduction grade Q).level.closedInContext _)
   real Mdl R ν := by
     apply evalNumLam
@@ -64,7 +64,7 @@ def strongNatUniversalProgram (m : Nat) (Q : Formula) :
         (RowRoster.cons (RowProgram.dne m 2 Q)
           (RowRoster.cons (RowProgram.dne m 4 (unaryAt Q 3 0))
             (RowRoster.cons (show RowProgram m (.all (strongNatEq Q)) from
-              ⟨closedEqTransportProgram 4 Q,closedEqTransportLevel m 4 Q 3 0 2 2 0,
+              ⟨ProofTrace.eqTransport m 4 Q 3 0 2 2 0 (Or.inr ⟨rfl,rfl⟩),closedEqTransportLevel m 4 Q 3 0 2 2 0,
                 fun Mdl R ν => closedEqTransportReal m 4 Q 3 0 2 2 0 (Or.inr ⟨rfl,rfl⟩) Mdl R ν⟩)
               (RowRoster.cons (RowProgram.closedOrdinaryInduction m (belowNat Q)) (RowRoster.nil m)))))))
 

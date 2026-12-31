@@ -1,5 +1,6 @@
 import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.SectorCross
+import ParameterFreeReadersCoding.SourceProofTracePrograms
 
 namespace ParameterFreeReaders.ObjectID
 open RowRealizability
@@ -52,29 +53,31 @@ end ScopedProof
 /-- A materialized theorem program and its actual type and realization
 proof. No rank or accessibility certificate is a constructor field. -/
 structure RowProgram (m : Nat) (p : Formula) where
-  term : ParameterFreeReaders.Term
-  level : LevelTyped m [] term (p.readerType (rowAtomType arithmeticBaseTy m))
+  trace : ProofTrace m p
+  level : LevelTyped m [] trace.term (p.readerType (rowAtomType arithmeticBaseTy m))
   real : ∀ (Mdl : PrefixModel) R ν, RealComp Mdl.op (p.real Mdl.op R
-      (rowInterpretation Mdl.op R Mdl.base m) ν) term []
+      (rowInterpretation Mdl.op R Mdl.base m) ν) trace.term []
 
 namespace RowProgram
 
+def term {m p} (d : RowProgram m p) : ParameterFreeReaders.Term := d.trace.term
+
 def impE {m p q} (f : RowProgram m (.imp p q)) (a : RowProgram m p) : RowProgram m q where
-  term := .app f.term a.term
+  trace := .app f.trace a.trace
   level := .app f.level a.level
   real Mdl R ν := evalApp (f.real Mdl R ν) (a.real Mdl R ν)
 
 def logic {m p} (f : ScopedProof [] p 0) : RowProgram m p where
-  term := f.proof.linked []
+  trace := .linked f .nil
   level := f.proof.linkedLevelTyped (Nat.eq_zero_of_le_zero f.need)
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties m) True.intro
   real _Mdl _R _ν := f.proof.linkedReal (Nat.eq_zero_of_le_zero f.need) True.intro
 
 def sliceLift (m i : Nat) (D Q : Formula) : RowProgram m (sliceTIStatement i D Q) :=
-  ⟨sliceTIProgram m i D Q,sliceTIProgramLevel m i D Q,sliceTIProgramReal m i D Q⟩
+  ⟨ProofTrace.sliceTI m i D Q,sliceTIProgramLevel m i D Q,sliceTIProgramReal m i D Q⟩
 
 def unionLift (m : Nat) (A B L P : Formula) : RowProgram m (orderedUnionTIStatement A B L P) where
-  term := orderedUnionProgram A B L P
+  trace := ProofTrace.orderedUnion m A B L P
   level := orderedUnionProgramLevel m (rowBaseType arithmeticBaseTy m)
     (fun s => ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s =>
       ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
@@ -83,10 +86,10 @@ def unionLift (m : Nat) (A B L P : Formula) : RowProgram m (orderedUnionTIStatem
 
 def crossSector (m i j : Nat) (hij : i<j) (D E : Formula) :
     RowProgram m (crossStatement (sliceFormula i D) (sliceFormula j E) principalLtAtom) :=
-  ⟨sectorCrossProgram m i j hij D E,sectorCrossProgramLevel m i j hij D E,sectorCrossProgramReal m i j hij D E⟩
+  ⟨ProofTrace.sectorCross m i j hij D E,sectorCrossProgramLevel m i j hij D E,sectorCrossProgramReal m i j hij D E⟩
 
 def emptySector (m : Nat) (L P : Formula) : RowProgram m (transfinite .bot L P) where
-  term := (ScopedProof.emptyTI L P).proof.linked [closedDNEProgram 1 P]
+  trace := .linked (ScopedProof.emptyTI L P) traceRoster![ProofTrace.dne m 1 P]
   level := by
     apply (ScopedProof.emptyTI L P).proof.linkedLevelTyped
       (Nat.eq_zero_of_le_zero (ScopedProof.emptyTI L P).need)

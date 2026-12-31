@@ -8,7 +8,7 @@ namespace RowProgram
 
 def unionLeftSub (grade : Nat) (A B : Formula) :
     RowProgram grade (subset A (unionFormula A B)) where
-  term := (ScopedProof.unionLeft A B).proof.linked [closedDNEProgram 1 B]
+  trace := .linked (ScopedProof.unionLeft A B) traceRoster![ProofTrace.dne grade 1 B]
   level := by
     apply (ScopedProof.unionLeft A B).proof.linkedLevelTyped
       (Nat.eq_zero_of_le_zero (ScopedProof.unionLeft A B).need)
@@ -104,22 +104,38 @@ def rnMemberSumProgram (grade m k i : Nat) (hi : i<m+1) :
 
 /-- Executable finite proof-program rosters, used to install a
 variable number of source formulas without existential proof search. -/
-structure RowRoster (grade : Nat) (Γ : List Formula) where
-  terms : List Term
-  typed : CheckedRoster grade (rowAtomType arithmeticBaseTy grade) Γ terms
-  real : ∀ (Mdl : PrefixModel) R ν, RealizingRoster Mdl.op R (rowInterpretation Mdl.op R Mdl.base grade) ν Γ terms
+inductive RowRoster (grade : Nat) : List Formula → Type where
+  | empty : RowRoster grade []
+  | push {p Γ} : RowProgram grade p → RowRoster grade Γ → RowRoster grade (p::Γ)
 
 namespace RowRoster
 
-def nil (grade : Nat) : RowRoster grade [] := ⟨[],True.intro,fun _ _ _ => True.intro⟩
+def nil (grade : Nat) : RowRoster grade [] := .empty
 
 def cons {grade p Γ} (h : RowProgram grade p) (r : RowRoster grade Γ) :
-    RowRoster grade (p::Γ) :=
-  ⟨h.term::r.terms,⟨h.level,r.typed⟩,fun Mdl R ν => ⟨h.real Mdl R ν,r.real Mdl R ν⟩⟩
+    RowRoster grade (p::Γ) := .push h r
+
+def traces {grade Γ} : RowRoster grade Γ → ProofTraceRoster grade Γ
+  | .empty => .nil
+  | .push h r => .cons h.trace r.traces
+
+def terms {grade Γ} (r : RowRoster grade Γ) : List Term := r.traces.terms
+
+theorem typed {grade Γ} (r : RowRoster grade Γ) :
+    CheckedRoster grade (rowAtomType arithmeticBaseTy grade) Γ r.terms := by
+  induction r with
+  | empty => trivial
+  | push h r ih => exact ⟨h.level,ih⟩
+
+theorem real {grade Γ} (r : RowRoster grade Γ) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealizingRoster Mdl.op R (rowInterpretation Mdl.op R Mdl.base grade) ν Γ r.terms := by
+  induction r with
+  | empty => trivial
+  | push h r ih => exact ⟨h.real Mdl R ν,ih⟩
 
 def compile {grade Γ p} (d : ScopedProof Γ p 0) (r : RowRoster grade Γ) :
     RowProgram grade p :=
-  ⟨d.proof.linked r.terms,
+  ⟨.linked d r.traces,
     d.proof.linkedLevelTyped (Nat.eq_zero_of_le_zero d.need)
       (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties grade) r.typed,
     fun Mdl R ν => d.proof.linkedReal (Nat.eq_zero_of_le_zero d.need) (r.real Mdl R ν)⟩

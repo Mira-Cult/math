@@ -31,7 +31,7 @@ end ScopedProof
 namespace RowProgram
 
 def conjRightSub (m : Nat) (A B : Formula) : RowProgram m (subset (A.conj B) B) where
-  term := (ScopedProof.conjRightSubset A B).proof.linked [closedDNEProgram 1 B]
+  trace := .linked (ScopedProof.conjRightSubset A B) traceRoster![ProofTrace.dne m 1 B]
   level := by
     apply (ScopedProof.conjRightSubset A B).proof.linkedLevelTyped
       (Nat.eq_zero_of_le_zero (ScopedProof.conjRightSubset A B).need)
@@ -145,8 +145,8 @@ end ScopedProof
 
 def highPriorStepProgram (grade j m : Nat) (hj : j<m) :
     RowProgram grade (highPriorStatement m (priorClause j)) where
-  term := (ScopedProof.highPriorStep j m).proof.linked [
-    (priorProjection grade j m hj).term,(highFAxiom grade j m hj).program]
+  trace := .linked (ScopedProof.highPriorStep j m) traceRoster![
+    (priorProjection grade j m hj).trace,ProofTrace.arithmetic (highFAxiom grade j m hj)]
   level := (ScopedProof.highPriorStep j m).proof.linkedLevelTyped
     (Nat.eq_zero_of_le_zero (ScopedProof.highPriorStep j m).need)
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties grade)

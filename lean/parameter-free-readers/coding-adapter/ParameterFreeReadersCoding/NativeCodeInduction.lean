@@ -191,7 +191,7 @@ end ScopedProof
 namespace RowProgram
 
 def ordinaryInduction (m : Nat) (Q : Formula) : RowProgram m (inductionStatement 0 Q) where
-  term := inductionTerm rowPrefixSignature.succCode trueAtomTerm
+  trace := ProofTrace.inductionClose m 0 Q
   level := by
     apply inductionStatementLevelTyped (rowAtomType arithmeticBaseTy m)
       (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties m)
@@ -216,7 +216,7 @@ def strongNatScoped (Q : Formula) : ScopedProof (strongNatAxioms Q) (strongNatSt
   rcases hp with h|h|h|h|h|h|h <;> simp [h]
 
 def strongNatEqProgram (m : Nat) (Q : Formula) : RowProgram m (strongNatEq Q) :=
-  ⟨closedEqTransportProgram 3 Q,closedEqTransportLevel m 3 Q 3 0 2 2 0,
+  ⟨ProofTrace.eqTransport m 3 Q 3 0 2 2 0 (Or.inr ⟨rfl,rfl⟩),closedEqTransportLevel m 3 Q 3 0 2 2 0,
     fun Mdl R ν => closedEqTransportReal m 3 Q 3 0 2 2 0 (Or.inr ⟨rfl,rfl⟩) Mdl R ν⟩
 
 /-- Executable strong numerical induction, derived only from the
