@@ -50,3 +50,5 @@ import PRAL2BridgeMathlib436.LiteralArithmeticReadback
 import PRAL2BridgeMathlib436.LiteralComparisonReadback
 
 import PRAL2BridgeMathlib436.LiteralCompilerTemplate
+
+import PRAL2BridgeMathlib436.LiteralArithmeticAbsolute
