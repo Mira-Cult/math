@@ -31,3 +31,4 @@ import OrderTypeConfluence
 import OrderGradedInversion
 import OrderSelectedPreservation
 import OrderCPSTypedVisible
+import OrderFormationFast
