@@ -21,9 +21,9 @@ theorem inversionReady (J : Proof → Proof) (n : Option Nat) {e : SourceHead Pr
   | «axiom» | repetition | high => exact h
 
 theorem reductionReady (R : Proof → Proof → Proof) (J : Nat → Proof → Proof)
-    (x : Proof) (a : Bool) (selected : Option Nat) (k : Nat)
+    (x : Proof) (a : Bool) (selected : Option Nat) (k : Nat) (swap : Bool)
     {e : SourceHead Proof} (h : HeadReady e) :
-    HeadReady (reductionHead R J x a selected k e) := by
+    HeadReady (reductionHead R J x a selected k swap e) := by
   cases e with
   | «axiom» => cases a <;> trivial
   | repetition | high => exact h
@@ -33,7 +33,7 @@ theorem reductionReady (R : Proof → Proof → Proof) (J : Nat → Proof → Pr
       obtain ⟨q,hq'⟩ := h
       exact ⟨R x q,by simp [hq']⟩
     · simp only [reductionHead,hq,HeadReady]
-      exact ⟨J k x,rfl⟩
+      cases swap <;> exact ⟨_,rfl⟩
 
 theorem degreeReady (E : Proof → Proof) (cut : Proof → Proof → Proof)
     (c : Bool) {e : SourceHead Proof} (h : HeadReady e) :
@@ -88,7 +88,7 @@ theorem Proof.headReady (B : Bank) (truth : Nat → List Nat → Bool) (h : Proo
   | R C x y ix iy =>
     cases hc : C.isArithmetic
     · rw [Proof.reduceHeadEq B truth C x y hc]
-      exact reductionReady _ _ _ _ _ _ iy
+      exact reductionReady _ _ _ _ _ _ _ iy
     · simp only [Proof.head,Proof.expose,hc,↓reduceIte,Exposure.head]
       exact ⟨x,rfl⟩
   | E h ih =>
@@ -145,6 +145,7 @@ def reductionSource (B : Bank) (truth : Nat → List Nat → Bool) (C : Formula)
   principalAx := fun h=>(h.expose B truth).principalAx C
   selected := fun h=>(h.expose B truth).Rchoose C
   invertIndex := fun h=>(h.expose B truth).Rinvert C
+  swap := fun h=>(h.expose B truth).Rswap C
   valid := fun _ _ => C.isArithmetic=false
   headEq := fun x y h => Proof.reduceHeadEq B truth C x y h
   repValid := fun h _ => h

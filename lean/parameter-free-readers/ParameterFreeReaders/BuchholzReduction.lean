@@ -41,13 +41,16 @@ def twoChildren {H : Type} (x y : H) : Nat → Option H
   | 1 => some y
   | _ => none
 
+def orientedChildren {H : Type} (swap : Bool) (x y : H) : Nat → Option H :=
+  if swap then twoChildren y x else twoChildren x y
+
 def reductionHead {H : Type} (R : H → H → H) (J : Nat → H → H) (x : H)
-    (principalAx : Bool) (selected : Option Nat) (invertIndex : Nat) : SourceHead H → SourceHead H
+    (principalAx : Bool) (selected : Option Nat) (invertIndex : Nat) (swap : Bool) : SourceHead H → SourceHead H
   | .axiom => if principalAx then .repetition x else .axiom
   | .repetition q => .repetition (R x q)
   | .ordinary p =>
     match selected.bind p with
-    | some q => .ordinary (twoChildren (J invertIndex x) (R x q))
+    | some q => .ordinary (orientedChildren swap (J invertIndex x) (R x q))
     | none => .ordinary (fun n => (p n).map (R x))
   | .high μ s E p => .high μ (R x s) E (fun q => R x (p q))
 
@@ -60,9 +63,10 @@ structure ReductionSource (H : Type) (head : H → SourceHead H) where
   principalAx : H → Bool
   selected : H → Option Nat
   invertIndex : H → Nat
+  swap : H → Bool
   valid : H → H → Prop
   headEq : ∀ x y, valid x y →
-    head (R x y)=reductionHead R J x (principalAx y) (selected y) (invertIndex y) (head y)
+    head (R x y)=reductionHead R J x (principalAx y) (selected y) (invertIndex y) (swap y) (head y)
   repValid : ∀ {x y q}, valid x y → head y=.repetition q → valid x q
   ordValid : ∀ {x y p n q}, valid x y → head y=.ordinary p → p n=some q → valid x q
   specialValid : ∀ {x y μ s E p}, valid x y → head y=.high μ s E p → valid x s
@@ -127,7 +131,7 @@ def reductionMajorizer {H : Type} {head : H → SourceHead H} (C : ReductionSour
           | some k => simp [n,hp]
         have hp : premise n=some q := by simpa [hn] using hs
         simp [reductionHead,hs] at hc
-        let p := twoChildren (C.J (C.invertIndex y) x) (C.R x q)
+        let p := orientedChildren (C.swap y) (C.J (C.invertIndex y) x) (C.R x q)
         have l : Majorizer H head (rawConcat a₀ b) (C.J (C.invertIndex y) x) :=
           majorizerBuild (.weaken _ _ (leftDelete a₀ b) (leftDeleteNonempty a₀ b hb)
             (C.inversion a₀ x y premise n q hv eq hn hp left))
@@ -135,18 +139,36 @@ def reductionMajorizer {H : Type} {head : H → SourceHead H} (C : ReductionSour
           rec b (successorCall shape) q (C.ordValid hv eq hp) (children n q hp)
         have child (i : Nat) (v : H) (hi : p i=some v) :
             Majorizer H head (rawConcat a₀ b) v := by
-          cases i with
-          | zero =>
-            have h : C.J (C.invertIndex y) x=v := Option.some.inj hi
-            exact h ▸ l
-          | succ i =>
+          cases hswap : C.swap y
+          · change orientedChildren (C.swap y) _ _ i=some v at hi
+            rw [hswap] at hi
+            cases i with
+            | zero =>
+              have h : C.J (C.invertIndex y) x=v := Option.some.inj hi
+              exact h ▸ l
+            | succ i =>
+              cases i with
+              | zero =>
+                have h : C.R x q=v := Option.some.inj hi
+                exact h ▸ r
+              | succ i => cases hi
+          · change orientedChildren (C.swap y) _ _ i=some v at hi
+            rw [hswap] at hi
             cases i with
             | zero =>
               have h : C.R x q=v := Option.some.inj hi
               exact h ▸ r
-            | succ i => cases hi
-        exact majorizerBuild (.ordinary _ p hc _ (rawConcatNonzero hb) form
-          ⟨0,C.J (C.invertIndex y) x,rfl⟩ child)
+            | succ i =>
+              cases i with
+              | zero =>
+                have h : C.J (C.invertIndex y) x=v := Option.some.inj hi
+                exact h ▸ l
+              | succ i => cases hi
+        have hne : ∃ n q,p n=some q := by
+          cases hswap : C.swap y
+          · exact ⟨0,C.J (C.invertIndex y) x,by simp [p,orientedChildren,hswap,twoChildren]⟩
+          · exact ⟨0,C.R x q,by simp [p,orientedChildren,hswap,twoChildren]⟩
+        exact majorizerBuild (.ordinary _ p hc _ (rawConcatNonzero hb) form hne child)
     | high μ special eligible premise eq dom sp ge =>
       rw [eq] at hc
       have hn : a₁≠.zero := by intro h; subst a₁; cases dom

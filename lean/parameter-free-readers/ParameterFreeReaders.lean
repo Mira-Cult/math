@@ -20,3 +20,5 @@ import ParameterFreeReaders.BuchholzMajorization
 import ParameterFreeReaders.BuchholzSubstitution
 import ParameterFreeReaders.BuchholzIDCheckedCompiler
 import ParameterFreeReaders.BuchholzIDLegalCompiler
+import ParameterFreeReaders.BuchholzIDLogicalCompiler
+import ParameterFreeReaders.BuchholzIDStandard

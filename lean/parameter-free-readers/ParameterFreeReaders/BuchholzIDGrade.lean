@@ -79,9 +79,9 @@ theorem inversionGrade (C : Formula) (n : Nat) (s : Option Nat)
         | some i => simpa [k,hs] using hp
       simpa [inversionHead,hp,HeadGrade,Proof.grade] using hg k q hk
 
-theorem reductionGrade (C : Formula) (x : Proof) (a : Bool) (s : Option Nat) (k : Nat)
+theorem reductionGrade (C : Formula) (x : Proof) (a : Bool) (s : Option Nat) (k : Nat) (swap : Bool)
     {m : Nat} {e : SourceHead Proof} (hg : HeadGrade m e) (hx : x.grade≤m) :
-    HeadGrade m (reductionHead (Proof.R C) (Proof.J C) x a s k e) := by
+    HeadGrade m (reductionHead (Proof.R C) (Proof.J C) x a s k swap e) := by
   cases e with
   | «axiom» => cases a <;> simp [reductionHead,HeadGrade,hx]
   | repetition | high =>
@@ -99,17 +99,29 @@ theorem reductionGrade (C : Formula) (x : Proof) (a : Bool) (s : Option Nat) (k 
         | some j => simpa [i,hs] using hp
       have hq := hg i q hi
       simp only [reductionHead,hp,HeadGrade]
+      have hR : (Proof.R C x q).grade≤m := by change max x.grade q.grade≤m; omega
       intro j r hr
-      cases j with
-      | zero =>
-        have eq : Proof.J C k x=r := Option.some.inj hr
-        subst r; exact hx
-      | succ j =>
-        cases j with
+      cases swap
+      · cases j with
+        | zero =>
+          have eq : Proof.J C k x=r := Option.some.inj hr
+          subst r; exact hx
+        | succ j =>
+          cases j with
+          | zero =>
+            have eq : Proof.R C x q=r := Option.some.inj hr
+            subst r; exact hR
+          | succ j => cases hr
+      · cases j with
         | zero =>
           have eq : Proof.R C x q=r := Option.some.inj hr
-          subst r; change max x.grade q.grade≤m; omega
-        | succ j => cases hr
+          subst r; exact hR
+        | succ j =>
+          cases j with
+          | zero =>
+            have eq : Proof.J C k x=r := Option.some.inj hr
+            subst r; exact hx
+          | succ j => cases hr
 
 theorem degreeGrade (C : Formula) (complex : Bool) {m : Nat} {e : SourceHead Proof}
     (hg : HeadGrade m e) :
@@ -225,7 +237,7 @@ theorem Proof.headGrade (B : Bank) (truth : Nat → List Nat → Bool) (h : Proo
   | R C x y ix iy =>
     cases hc : C.isArithmetic
     · rw [Proof.grade,Proof.reduceHeadEq B truth C x y hc]
-      exact reductionGrade _ _ _ _ _ (iy.mono (Nat.le_max_right _ _)) (Nat.le_max_left _ _)
+      exact reductionGrade _ _ _ _ _ _ (iy.mono (Nat.le_max_right _ _)) (Nat.le_max_left _ _)
     · simp only [Proof.head,Proof.expose,hc,↓reduceIte,Exposure.head,HeadGrade,Proof.grade]
       intro n q hq
       cases n with

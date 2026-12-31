@@ -140,6 +140,21 @@ def Exposure.invert (C : Formula) (n : Nat) (e : Exposure) : Exposure :=
     | none => e.mapTerms (.J C n)
   | _ => e.mapTerms (.J C n)
 
+/-- Orient every generated cut to the conjunctive/positive side.
+Arithmetic literals keep their original orientation. -/
+def Formula.swapCut : Formula → Bool
+  | .disj .. | .ex .. | .row _ _ false => true
+  | _ => false
+
+def Formula.orientCut (C : Formula) : Formula := if C.swapCut then C.neg else C
+
+theorem Formula.orientCutRank (C : Formula) : C.orientCut.rank=C.rank := by
+  unfold Formula.orientCut
+  split <;> simp [Formula.rank_neg]
+
+def Exposure.Rswap (C : Formula) (e : Exposure) : Bool :=
+  (C.conjunct (e.Rinvert C)).swapCut
+
 def Exposure.reduce (C : Formula) (x : Proof) (e : Exposure) : Exposure :=
   match e with
   | .ax Γ => if e.principalAx C then .rep x else .ax (Γ.remove [C.neg])
@@ -147,7 +162,7 @@ def Exposure.reduce (C : Formula) (x : Proof) (e : Exposure) : Exposure :=
     match (e.Rchoose C).bind p with
     | some q =>
       let k := e.Rinvert C
-      .ordinary (.cut (C.conjunct k)) (twoChildren (.J C k x) (.R C x q))
+      .ordinary (.cut (C.conjunct k).orientCut) (orientedChildren (C.conjunct k).swapCut (.J C k x) (.R C x q))
     | none => e.mapTerms (.R C x)
   | _ => e.mapTerms (.R C x)
 
@@ -290,13 +305,13 @@ theorem Exposure.invertHeadEq (e : Exposure) (C : Formula) (n : Nat) :
 
 theorem Exposure.reduceHeadEq (e : Exposure) (C : Formula) (x : Proof) :
     (e.reduce C x).head=reductionHead (Proof.R C) (Proof.J C) x
-      (e.principalAx C) (e.Rchoose C) (e.Rinvert C) e.head := by
+      (e.principalAx C) (e.Rchoose C) (e.Rinvert C) (e.Rswap C) e.head := by
   cases e with
   | ax Γ =>
     cases hp : (Exposure.ax Γ).principalAx C <;> simp [Exposure.reduce,reductionHead,Exposure.head,hp]
   | rep | high => rfl
   | ordinary r p =>
-    cases hp : ((Exposure.ordinary r p).Rchoose C).bind p <;> simp [Exposure.reduce,Exposure.head,reductionHead,hp,Exposure.mapTerms]
+    cases hp : ((Exposure.ordinary r p).Rchoose C).bind p <;> simp [Exposure.reduce,Exposure.head,reductionHead,hp,Exposure.mapTerms,Exposure.Rswap]
 
 theorem Exposure.degreeHeadEq (e : Exposure) :
     e.degreeReduce.head=degreeHead Proof.E (Proof.R e.cutFormula) e.complex e.head := by
@@ -333,7 +348,7 @@ theorem Proof.reduceHeadEq (B : Bank) (truth : Nat → List Nat → Bool)
     (C : Formula) (x y : Proof) (hc : C.isArithmetic=false) :
     (Proof.R C x y).head B truth=reductionHead (Proof.R C) (Proof.J C) x
       ((y.expose B truth).principalAx C) ((y.expose B truth).Rchoose C)
-      ((y.expose B truth).Rinvert C) (y.head B truth) := by
+      ((y.expose B truth).Rinvert C) ((y.expose B truth).Rswap C) (y.head B truth) := by
   simp only [Proof.head,Proof.expose,hc]
   exact Exposure.reduceHeadEq _ _ _
 

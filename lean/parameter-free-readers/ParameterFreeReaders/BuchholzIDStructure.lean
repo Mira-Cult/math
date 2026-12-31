@@ -100,7 +100,7 @@ theorem Exposure.reduceCutChildren (e : Exposure) (C : Formula) (x : Proof) (h :
     | none => simpa [reduce,hi] using mapCutChildren (Exposure.ordinary r p) (Proof.R C x) h
     | some q =>
       simp only [reduce,hi,cutChildren]
-      exact ⟨_,_,rfl,rfl⟩
+      cases (C.conjunct ((Exposure.ordinary r p).Rinvert C)).swapCut <;> exact ⟨_,_,rfl,rfl⟩
 
 theorem Exposure.degreeReduceCutChildren (e : Exposure) (h : e.cutChildren) :
     e.degreeReduce.cutChildren := by
@@ -257,7 +257,7 @@ theorem Exposure.reduceDegreeLE (e : Exposure) (C : Formula) (x : Proof) :
           (Exposure.selectedCutConjunctive _ _ _ hs)
         simp only [reduce,hp,degree,complex,cutFormula]
         split
-        · exact Nat.le_trans (by omega : (C.conjunct ((Exposure.ordinary r p).Rinvert C)).rank+1≤C.rank)
+        · exact Nat.le_trans (by rw [Formula.orientCutRank]; omega : (C.conjunct ((Exposure.ordinary r p).Rinvert C)).orientCut.rank+1≤C.rank)
             (Nat.le_max_left _ _)
         · exact Nat.zero_le _
 

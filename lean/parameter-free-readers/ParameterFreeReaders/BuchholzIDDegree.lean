@@ -93,19 +93,33 @@ theorem Exposure.childDegreeReduce (e : Exposure) (C : Formula) (x : Proof) (m :
         | some n => simpa [k,hs] using hi
       have hq := h k q hk
       simp only [reduce,hi,childDegree]
+      have hR : (Proof.R C x q).degree≤m := by
+        change max C.rank (max x.degree q.degree)≤m
+        omega
       intro n q' hn
-      cases n with
-      | zero =>
-        have he : Proof.J C ((Exposure.ordinary r p).Rinvert C) x=q' := Option.some.inj hn
-        subst q'; exact hx
-      | succ n =>
+      cases hswap : (C.conjunct ((Exposure.ordinary r p).Rinvert C)).swapCut
+      · rw [hswap] at hn
+        cases n with
+        | zero =>
+          have he : Proof.J C ((Exposure.ordinary r p).Rinvert C) x=q' := Option.some.inj hn
+          subst q'; exact hx
+        | succ n =>
+          cases n with
+          | zero =>
+            have he : Proof.R C x q=q' := Option.some.inj hn
+            subst q'; exact hR
+          | succ n => cases hn
+      · rw [hswap] at hn
         cases n with
         | zero =>
           have he : Proof.R C x q=q' := Option.some.inj hn
-          subst q'
-          change max C.rank (max x.degree q.degree)≤m
-          omega
-        | succ n => cases hn
+          subst q'; exact hR
+        | succ n =>
+          cases n with
+          | zero =>
+            have he : Proof.J C ((Exposure.ordinary r p).Rinvert C) x=q' := Option.some.inj hn
+            subst q'; exact hx
+          | succ n => cases hn
 
 theorem Exposure.childDegreeDegreeReduce (e : Exposure) (m : Nat)
     (h : e.childDegree m) (hc : e.cutChildren) (hd : e.degree≤m) :
