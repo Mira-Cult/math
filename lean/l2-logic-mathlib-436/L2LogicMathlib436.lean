@@ -6,3 +6,5 @@ import L2LogicMathlib436.ModelOpening
 import L2LogicMathlib436.ModelScope
 
 import L2LogicMathlib436.ModelObjectQuantifier
+
+import L2LogicMathlib436.LiteralProofRows

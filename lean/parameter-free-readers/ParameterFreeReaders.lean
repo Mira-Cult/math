@@ -22,3 +22,5 @@ import ParameterFreeReaders.BuchholzIDCheckedCompiler
 import ParameterFreeReaders.BuchholzIDLegalCompiler
 import ParameterFreeReaders.BuchholzIDLogicalCompiler
 import ParameterFreeReaders.BuchholzIDStandard
+import ParameterFreeReaders.BuchholzIDHistoryLabels
+import ParameterFreeReaders.BuchholzIDHistoryExample
