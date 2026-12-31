@@ -38,3 +38,6 @@ import OrdinalAnalysis.RankDiagonal
 import OrdinalAnalysis.Autonomous
 import OrdinalAnalysis.VerifiedNotation
 import OrdinalAnalysis.EffectiveSingle
+import OrdinalAnalysis.ProofOutput
+import OrdinalAnalysis.ReadingCertificates
+import OrdinalAnalysis.ProofOutputTransport

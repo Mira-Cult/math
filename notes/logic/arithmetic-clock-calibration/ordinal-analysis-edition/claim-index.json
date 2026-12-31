@@ -90,7 +90,7 @@
       "line": 1134,
       "statement": "[Calibration by listing proofs]\\label{prop:list}\nSuppose a primitive-recursive test recognizes certificates $p$\nconsisting of a presentation and proofs in $T$ of linearity and\nwell-foundedness. Assume that each accepted presentation really\nis a well-order. The certificate includes program indices for\nthe primitive-recursive domain and comparison tests.\nSuppose also that certificates for a singleton and for the ordered\nsum of any two certified orders can be produced by primitive\nrecursion. For this admission convention there is a\nprimitive-recursively presented well-order $L$ of type\n$\\pord T$ with primitive-recursive witnesses to both bounds above.",
       "formalization_status": "Partly checked",
-      "scope": "`ListingOrder` and `ListingCalibration` verify the certified sum order, prefix/cofinal embeddings and exact ambient calibration; literal PR bounded evaluators and exact numerical witnesses remain separate.",
+      "scope": "ListingRecords.literalListing, recordIso, rawListingType and witnessesPR verify the canonical PR bounded records, exact order and numerical witnesses; ListingInterpreter.uniformInterpreter verifies the admitted-code evaluation. Literal object-PRA certificate template remains separate.",
       "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
     },
     {
@@ -154,8 +154,8 @@
       "source": "01-methodology/manuscript.tex",
       "line": 1678,
       "statement": "[Stopping and witnesses]\\label{prop:induction}\nFor any primitive-recursive $F$, the theory\n$B+\\mathsf{TI}_D(\\Pi^0_1)$ proves $\\operatorname{Stop}_D(F)$.\nIn particular it proves $\\Con(T)$ given \\eqref{eq:bad}.\nFor a primitive-recursive relation $R$, suppose instead that we\nhave primitive-recursive $F,H$ and\n\\begin{equation}\\label{eq:witness}\n B\\vdash F(x,n+1)\\prec_D F(x,n)\\ \\lor\\ R(x,H(x,n)).\n\\end{equation}\nThen $B+\\mathsf{TI}_D(\\Pi^0_1)$ proves $\\forall x\\,\\exists y\\,R(x,y)$.",
-      "formalization_status": "Paper",
-      "scope": "Weak-base witness implication.",
+      "formalization_status": "Partly checked",
+      "scope": "StoppingSemantic.stop, consistency and witnesses establish the implications in arbitrary supplied numerical models satisfying the stated transfinite-induction principle. The literal quantified object derivations remain separate.",
       "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
     },
     {
@@ -167,8 +167,8 @@
       "source": "01-methodology/manuscript.tex",
       "line": 1750,
       "statement": "[Provable initial segments]\\label{cor:segments}\nLet $T$ be as in Example~\\ref{ex:tail}, and let $L$ be a\nprimitive-recursive presentation of type $\\Lambda$ with\n$\\omega+\\Lambda=\\Lambda$. Suppose $T$ proves $\\WO(L_{<a})$\nfor each $a$ in $L$. There are two presentations of $\\Lambda$\non the same domain with the same comparison in the standard\nnumbers. For the first, $T$ proves well-foundedness of each\nproper segment cut at a point. For the second it does so\nat exactly the finite positions.",
-      "formalization_status": "Paper",
-      "scope": "Externally equal presentations with different provable segments.",
+      "formalization_status": "Partly checked",
+      "scope": "ConditionalTail and ConditionalTagged verify the actual PR conditional and tagged orders, standard comparisons, finite cuts and contradiction descent. The object proof transformations and Gödel II transfer remain separate.",
       "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
     },
     {
@@ -219,8 +219,8 @@
       "source": "01-methodology/manuscript.tex",
       "line": 2247,
       "statement": "[Uniform closure bounds a grammar]\\label{prop:grammar-obstruction}\nSuppose a numerical grammar has a uniformly decidable syntax,\nand an effective interpretation which sends each valid order\nexpression $e$ to a recursive order $D_e$. Suppose $T$ proves,\nwith one fixed formula and with $e$ quantified over the natural\nnumbers, totality of the interpretation and\n$\\WO(D_e)$ whenever $e$ is valid. Then\n\\[\n                  \\sup_e \\otp(D_e)<\\Lambda.\n\\]",
-      "formalization_status": "Paper",
-      "scope": "Uniform closure grammar lies below the exact ceiling.",
+      "formalization_status": "Partly checked",
+      "scope": "GrammarClosureSemantic.stableIndex and Listing.recordedGrammarBound verify the arbitrary least-range closure and actual certified-sum bound. Internal proof of uniform grammar bound in the named source theory remains separate.",
       "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
     },
     {
@@ -271,8 +271,8 @@
       "source": "01-methodology/manuscript.tex",
       "line": 2448,
       "statement": "[A low-rank obstruction in every fixed target]\n\\label{thm:rank-obstruction}\nFor every computable well-order $A$ with decidable domain and\ncomparison, there is a primitive-recursively presented rooted\ntree of rank exactly $\\omega$ with no recursive strictly\ndecreasing labelling into $A$. There is also a primitive-recursive\nlinear order on $\\N$ of type $\\omega$ having no recursive order\nembedding into $A$.",
-      "formalization_status": "Partly checked",
-      "scope": "`OrdinalAnalysis.RankDiagonal`: finite-branch diagonal construction, height and no-label proof; literal PR numerical coding and second linear-order construction remain separate.",
+      "formalization_status": "Checked core",
+      "scope": "DiagonalLinearOrder.obstructionForAnyComputableTarget proves both low-rank obstructions for arbitrary computable decidable domains and comparisons, with literal PR numerical tree and all-N linear order and exact ordinary ordinal ranks ω.",
       "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
     },
     {
@@ -935,7 +935,7 @@
       "line": 598,
       "statement": "[Optimal costs are cofinal]\\label{th:cofinal}\nLet $2\\le k\\le\\omega$. Over all $D$ with $\\Z_k\\vdash\\WO(D)$, the rank\nof reading in order, $B(D)$ and $U(D)$ each have supremum $\\alpha_k$.\nThere is a cofinal family of such $D$ on which all three agree, also\nwhen strategies must return proofs.",
       "formalization_status": "Partly checked",
-      "scope": "ReadingSpectrum.cofinalCosts verifies the exact cofinal equality under the attained-order closure premises; ReadingOrders provides literal host PR cut/product constructions. Named-object Z_k proof closure and proof-output strategy bridge remain separate.",
+      "scope": "CertifiedReading.realizedCofinal and realizedSpectra verify the exact ranks under certified closure with concrete PR cuts/products/sums and ω^ω. ProofOutputRanks verifies exact proof-output minima in a sound finite-cell calculus; object-theoretic certification and a Stock output adapter remain separate.",
       "source_sha256": "6b70921226b97bb16f778e84ab8c770dc8790843cc75e29854ef83ef6cd5b72b"
     },
     {
@@ -948,7 +948,7 @@
       "line": 655,
       "statement": "[All values occur]\\label{cor:spectra}\nOver all $D$ with $\\Z_k\\vdash\\WO(D)$, the pairs $(B(D),U(D))$ are\nexactly those given by \\eqref{eq:pair} with $2\\le B<\\alpha_k$. The\nvalues of $U(D)$ are exactly the ordinals in $[\\omega,\\alpha_k)$.",
       "formalization_status": "Partly checked",
-      "scope": "ReadingSpectrum.batchSpectrum and singleSpectrum prove exact ordinal spectra under attained-type closure; actual object-theoretic admissibility of the order constructors remains separate.",
+      "scope": "CertifiedReading.realizedSpectra and ReadingSpectrum actual ordinal spectra use concrete PR cut/product/finite-sum presentations under explicit certificate closure. The named object-theory admissibility of all constructors remains separately scoped.",
       "source_sha256": "6b70921226b97bb16f778e84ab8c770dc8790843cc75e29854ef83ef6cd5b72b"
     },
     {
@@ -974,7 +974,7 @@
       "line": 161,
       "statement": "\\label{thm:main}\nOver all closed readers in the displayed grammar, the supremum of\nquery ranks, the supremum of full history ranks, and the supremum\nof history order types are each\n\\[\n                   \\psi_0(\\Omega_\\omega).\n\\]\nEach individual history order is provably well-founded in $\\PiCA$.\nFor each finite $m\\ge1$, the query ranks at level at most $m$\ninclude a sequence of ranks cofinal below $\\psi_0(\\Omega_{m+1})$.",
       "formalization_status": "Partly checked",
-      "scope": "Actual parameter-free typed reader ambient accessibility, literal PR legality and padded history comparison, all-step strict descent and the conventional finite Buchholz cuts verified. Object-Π¹₁-CA₀ derivability and exact calibration remain separate.",
+      "scope": "Actual parameter-free typed reader ambient accessibility, literal PR legality, padded history comparison and conventional finite Buchholz cuts verified; the chronological CPS translation has checked first-failure semantics. Object-Π¹₁-CA₀ derivability and exact full calibration remain separate.",
       "source_sha256": "e1a2212c07c4c9735d75c5cd5e8d13a355b2b857e35afaba100bf04b723b9bb8"
     },
     {
@@ -1027,7 +1027,7 @@
       "statement": "\\label{prop:trace-reduction}\nFix a primitive-recursive predicate $\\operatorname{Accept}(p)=1$.\nSuppose in $\\PRA$, conditional on acceptance, the designated\ninitial state and legal initial prefix satisfy a primitive-recursive\ninvariant $I(p,s,w)$ including compatibility of state with history.\nFor every such configuration assume $\\PRA$ proves that the\ndesignated step is a transition of $K$ at its designated legal digit,\nthat the appended history and next state are compatible, and that\n$I$ holds again. Let the launch, step, digit, and list functions\nbe primitive recursive. Then there is a primitive-recursive\nmap $F(p,n)$ with\n\\[\n\\PRA\\vdash\\operatorname{Accept}(p)=1\\ \\longrightarrow\\\n F(p,n+1)<_K F(p,n),\n\\]\nwhere $<_K$ is the numerical extension-first lexicographic comparison\non legal words.",
       "formalization_status": "Checked core",
       "scope": "`Aperture.PRA.TraceReduction.Protocol.byAppend` constructs the actual literal empty-context PRA descent derivation from the stated local invariant and append derivations, using reverse-history plus length PR encoding and the original forward comparator.",
-      "source_sha256": "7d6173d42db98dbfd26249d40c50f0b0e7c3fb446d70fc597089140f19cc79a9"
+      "source_sha256": "43ad778ddf68bbdb58d2b0d743054ff61878ecafbd80bb8ec69395fefffe0eba"
     }
   ]
 }

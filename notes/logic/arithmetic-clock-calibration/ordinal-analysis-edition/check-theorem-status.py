@@ -93,10 +93,22 @@ claims.append(c)
 assert set(meta)=={c["id"] for c in claims}, "Missing or unexpected claim IDs"
 index={"format":old["format"],"scope":old["scope"],"claims":claims}
 j=json.dumps(index,ensure_ascii=False,indent=2)+"\n"
+evidence_path = root / "EVIDENCE.md"
+evidence_title = "| Statement | Status | Evidence scope |"
+evidence_prefix = evidence_path.read_text().split(evidence_title,1)[0]
+markdown_rows = [evidence_title,"|---|---|---|"]
+for claim in claims:
+    name = f"Article {claim['article']}, {claim['kind'].capitalize()} {claim['number']}"
+    link = f"{claim['source']}#L{claim['line']}"
+    scope = claim["scope"].replace("|", r"\|").replace("\n", " ")
+    markdown_rows.append(f"| [{name}]({link}) | {claim['formalization_status']} | {scope} |")
+evidence = evidence_prefix + "\n".join(markdown_rows) + "\n\n"
 if args.write:
+    evidence_path.write_text(evidence)
     p.write_text(updated)
     index_path.write_text(j)
 else:
     assert updated==s, "Theorem status table is stale: run --write after building Articles 1--6."
     assert index_path.read_text()==j, "Claim index is stale."
+    assert evidence_path.read_text()==evidence, "Evidence table is stale."
 print(f"Verified {len(claims)} named main statements against source and TeX numbering.")

@@ -311,11 +311,11 @@ Article 5 characterizes the intrinsic information cost of finding a failure of d
 | [Calibration.SupremumUpperBound](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L64) | [●](PAPER_EVIDENCE.md#reading-strategies) |
 | [Strategy.AllCorrectStrategyTreesWF](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L28) | [✓](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ReadingRanks.lean#L268) |
 | [Strategy.ExactStrategyRankRecursion](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L34) | [✓](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ReadingRanks.lean#L295) |
-| [Strategy.RestrictedStrategyOptimality](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L50) | [✓](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/SingleRanks.lean#L162) / [✓ ω+1, X](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/EffectiveOptimality.lean#L120) |
+| [Strategy.RestrictedStrategyOptimality](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L50) | [✓](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/SingleRanks.lean#L162) / [✓ ω+1, X](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/EffectiveOptimality.lean#L120) / [✓ proof output](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ProofOutputRanks.lean#L98) |
 | [Strategy.StrategyAnswersCorrectly](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L13) | [✓](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ReadingCapabilities.lean#L20) |
 | [Strategy.StrategyLowerBound](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L40) | [✓](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ReadingCapabilities.lean#L8) |
-| [Strategy.StrategyOptimality](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L56) | [✓](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ReadingRanks.lean#L539) |
-| [Strategy.StrategyRanks](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L48) | [✓](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ReadingRanks.lean#L305) |
+| [Strategy.StrategyOptimality](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L56) | [✓](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ReadingRanks.lean#L539) / [✓ proof output](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ProofOutputRanks.lean#L69) |
+| [Strategy.StrategyRanks](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L48) | [✓](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ReadingRanks.lean#L305) / [✓ proof output](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ProofOutputRanks.lean#L42) |
 | [Strategy.StrategyTerminates](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L10) | [✓](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ReadingCapabilities.lean#L14) |
 
 ## Checked component profiles

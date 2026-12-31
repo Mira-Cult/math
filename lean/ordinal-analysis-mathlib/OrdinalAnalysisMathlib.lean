@@ -9,3 +9,7 @@ import OrdinalAnalysisMathlib.ReadingSpectrum
 import OrdinalAnalysisMathlib.ReadingOrders
 import OrdinalAnalysisMathlib.TimestampBlocks
 import OrdinalAnalysisMathlib.NumericalReindex
+import OrdinalAnalysisMathlib.VectorOrdinal
+import OrdinalAnalysisMathlib.PrimeVector
+import OrdinalAnalysisMathlib.CertifiedReading
+import OrdinalAnalysisMathlib.ProofOutputRanks

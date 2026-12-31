@@ -212,6 +212,48 @@ theorem cutType (r : Nat→Nat→Prop) [IsWellOrder Nat r] (z x : Nat)
       rw [infiniteNatSubtypeType,←zpos]
       exact intervalType r z x zx
 
+/-- On all natural codes, n positive successive omega blocks,
+using remainder as block index and quotient as coordinate. -/
+def blockSumRel (n : Nat) (r : Nat→Nat→Prop) (a b : Nat) : Prop :=
+  a%n<b%n ∨ a%n=b%n ∧ r (a/n) (b/n)
+
+abbrev finiteSumRel (n : Nat) := blockSumRel n (· < ·)
+
+def blockSumIso (n : Nat) [NeZero n] (r : Nat→Nat→Prop) :
+    blockSumRel n r ≃r Prod.Lex ((· < ·) : Fin n→Fin n→Prop) r := by
+  let e : Nat ≃ Nat×Fin n :=
+    ⟨fun a=>(a/n,Fin.ofNat n a),fun p=>p.1*n+p.2.val,
+      fun _=>Nat.div_add_mod' _ _,fun p=>by
+        refine Prod.ext ?_ (Fin.ext (Nat.mul_add_mod_of_lt p.2.is_lt))
+        dsimp only
+        rw [Nat.add_comm,Nat.add_mul_div_right _ _ n.pos_of_neZero,Nat.div_eq_of_lt p.2.is_lt,Nat.zero_add]⟩
+  refine ⟨e.trans (Equiv.prodComm _ _),?_⟩
+  intro a b
+  change Prod.Lex _ _ (Fin.ofNat n a,a/n) (Fin.ofNat n b,b/n) ↔ blockSumRel n r a b
+  rw [Prod.lex_def]
+  simp only [Fin.lt_def,Fin.mk.injEq,Fin.ofNat,blockSumRel]
+
+theorem blockSumType (n : Nat) [NeZero n] (r : Nat→Nat→Prop) [IsWellOrder Nat r] :
+    letI : IsWellOrder Nat (blockSumRel n r) := (blockSumIso n r).toRelEmbedding.isWellOrder
+    Ordinal.type (blockSumRel n r)=Ordinal.type r*(n : Ordinal.{0}) := by
+  let : IsWellOrder Nat (blockSumRel n r) := (blockSumIso n r).toRelEmbedding.isWellOrder
+  rw [(blockSumIso n r).ordinalType_congr,Ordinal.type_prod_lex,Ordinal.type_fintype (α:=Fin n)]
+  simp
+
+theorem blockSumPR (n : Nat) (r : Nat→Nat→Prop) [DecidableRel r] (pr : PrimrecRel r) :
+    letI : DecidableRel (blockSumRel n r) := fun a b=>inferInstanceAs
+      (Decidable (a%n<b%n ∨ a%n=b%n ∧ r (a/n) (b/n)))
+    PrimrecRel (blockSumRel n r) := by
+  let : DecidableRel (blockSumRel n r) := fun a b=>inferInstanceAs
+    (Decidable (a%n<b%n ∨ a%n=b%n ∧ r (a/n) (b/n)))
+  have x : Primrec (fun p : Nat×Nat=>p.1%n) := Primrec.nat_mod.comp Primrec.fst (Primrec.const n)
+  have y : Primrec (fun p : Nat×Nat=>p.2%n) := Primrec.nat_mod.comp Primrec.snd (Primrec.const n)
+  have a : Primrec (fun p : Nat×Nat=>p.1/n) := Primrec.nat_div.comp Primrec.fst (Primrec.const n)
+  have b : Primrec (fun p : Nat×Nat=>p.2/n) := Primrec.nat_div.comp Primrec.snd (Primrec.const n)
+  exact (Primrec.nat_lt.comp x y).or ((Primrec.eq.comp x y).and (pr.comp a b))
+
+#print axioms blockSumType
+#print axioms blockSumPR
 #print axioms cutType
 #print axioms productType
 #print axioms productPrimrec

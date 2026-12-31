@@ -190,6 +190,13 @@ for key,name in {
     witness=exact_laver(pf_adapter,name)
     evidence(key,"PiCA",witness.replace("[✓]","[✓ PF host]"))
 reading("Strategy.RestrictedStrategyOptimality",exact_laver(single_ranks,"allInfiniteSingleOptimality")+" / "+exact_laver("../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/EffectiveOptimality.lean","effectiveBatchDichotomy").replace("[✓]","[✓ ω+1, X]"))
+proof_output="../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ProofOutputRanks.lean"
+for key,name in {
+    "Strategy.StrategyRanks":"proofRanks",
+    "Strategy.StrategyOptimality":"batchProofOptimality",
+    "Strategy.RestrictedStrategyOptimality":"singleProofOptimality",
+}.items():
+    reading_evidence[key] += " / " + exact_laver(proof_output,name).replace("[✓]","[✓ proof output]")
 collapse_ops="collapse-436/OperatorCapabilities.lean"
 for key,name in {
     "Operator.FiniteSupport":"finiteSupport",

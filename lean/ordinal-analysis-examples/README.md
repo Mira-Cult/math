@@ -27,3 +27,10 @@ Lean 4.36.0, Mathlib v4.36.0. Build with `lake build`.
 The 2,148-job integrated build passed (including shared dependencies).
 The theorem declarations and axiom reports, rather than package names,
 specify the exact mathematical scope.
+
+## Additional exact mathematical constructions
+
+- `DiagonalTreePR`, `DiagonalTreeRank`, `DiagonalTreeCodes`, and `DiagonalLinearOrder`: for every computable target well-order, a PR tree of rank ω with no recursive decreasing labelling and a PR linear order of type ω with no recursive embedding.
+- `ListingRecords`: bounded numerical records and literal PR comparisons for the certified proof-listing construction.
+- `StoppingSemantic` and `ConditionalTail`: model-relative stopping and witness implications, and literal PR orders whose comparison depends on the existence of a contradiction certificate.
+

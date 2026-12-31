@@ -69,3 +69,10 @@ under independently stated attained-order closure data.
 Object-theory admissibility of those operations remains a separate proof.
 The [mathematical examples](../ordinal-analysis-examples/) include the
 literal timestamp-block specialization.
+
+## Certified families and proof-output strategies
+
+[VectorOrdinal](OrdinalAnalysisMathlib/VectorOrdinal.lean) and [PrimeVector](OrdinalAnalysisMathlib/PrimeVector.lean) implement an actual PR presentation of ω^ω on all naturals, using bounded prime exponent extraction. [CertifiedReading](OrdinalAnalysisMathlib/CertifiedReading.lean) uses concrete cut/product/sum constructors to prove realized rank spectra and cofinality under explicitly stated certificate closure.
+
+[ProofOutputRanks](OrdinalAnalysisMathlib/ProofOutputRanks.lean) proves that requiring output certificates leaves the optimal batch, singleton and chronological ranks unchanged for a supplied sound finite-cell calculus. This is independent of any particular proof calculus; see the neutral [ProofOutput](../ordinal-analysis/OrdinalAnalysis/ProofOutput.lean) contract and the actual [transcript transport](../ordinal-analysis/OrdinalAnalysis/ProofOutputTransport.lean).
+
