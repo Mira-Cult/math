@@ -51,7 +51,7 @@ def tex_scope(scope):
     return "".join(protected)
 
 out = [
-    r"\small",
+    r"\footnotesize",
     r"\begin{longtable}{@{}p{.23\linewidth}p{.16\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}@{}}",
     r"\caption{Status of the numbered main theorems, propositions and corollaries. Internal locators refer to the final article numbering.}\label{tab:status}\\",
     r"\toprule Article and result & Status & Scope or named witness\\ \midrule\endfirsthead",

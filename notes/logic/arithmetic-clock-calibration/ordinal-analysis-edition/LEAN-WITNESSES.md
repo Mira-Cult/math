@@ -24,6 +24,14 @@ Claim IDs: `1:prop:orbit-comparison`, `1:prop:majorant-obstruction`, `4:prop:orb
 
 The generic tie-break result and literal equality result have different proof roots; the latter does not by itself provide a comparator or isomorphism for the entire extended decorated syntax. See also the [capability obstructions guide](../../../../lean/ordinal-analysis-adapters/OBSTRUCTIONS.md).
 
+## Article 3, Corollary 7.5 — exact recursive intrinsic-block order
+
+Claim ID: `3:alg:cor:intrinsic-block`.
+
+- [`rootEntryC`, `rootEntrySound`, `rootEntryComplete`](https://github.com/Mira-Cult/math/blob/49f5380539a33d3a060af6ead86679e783acf3bc/lean/ordinal-analysis-adapters/laver-ordinal-436/NativeAnnotatedChartRoster.lean) establish the recursively coded roster for exactly the original independently typed roots, including the actual finite receipt checks.
+- [`nameTestsC`, `intrinsicNameOrderExact`, `intrinsicChartBlock`](https://github.com/Mira-Cult/math/blob/49f5380539a33d3a060af6ead86679e783acf3bc/lean/ordinal-analysis-adapters/laver-ordinal-436/NativeAnnotatedChartOrder.lean) give decidable natural-name membership, recursive comparison, exact ordinal and whole-block isomorphism for every chart.
+- [`NativeAnnotatedChartCapabilities.lean`](https://github.com/Mira-Cult/math/blob/49f5380539a33d3a060af6ead86679e783acf3bc/lean/ordinal-analysis-adapters/laver-ordinal-436/NativeAnnotatedChartCapabilities.lean) registers the corresponding well-ordered notation, exact cut exhaustion and recursive numerical realization dictionaries. No primitive-recursive claim for the whole roster or claim about the sparse designated-root spectrum is made.
+
 ## Article 6, Theorem A.1 — finite-ID history labels
 
 Claim ID: `6:thm:id-label`.
