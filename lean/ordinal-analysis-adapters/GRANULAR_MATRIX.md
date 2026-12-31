@@ -4,6 +4,8 @@
 
 [✓](#scopes-and-parameters) = exact Lean witness at the linked declaration (either a law/proof or a typed data witness, as specified by its capability). [●](#scopes-and-parameters) = paper-level or directly matching mathematical/source evidence at the stated scope, not a new adapter. — = not assessed or not populated; it is **not** an unsolved-problem mark. N/A = no such protocol has been fixed. Generic projection lemmas and toy examples are not theory instances.
 
+**[Complete capability guide](CAPABILITY_GUIDE.md):** purpose, exact parameters and Lean definitions for every individually named contract.
+
 See [proved capability obstructions](OBSTRUCTIONS.md) for requirements that are impossible at specified parameters, and [coverage assessment](COVERAGE_ASSESSMENT.md) for parameter-dependent estimates. Neither is a primary checkmark.
 
 ## Normalized profile comparison

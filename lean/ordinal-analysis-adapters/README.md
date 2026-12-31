@@ -2,6 +2,8 @@
 
 **Primary interface:** [214 individually named capabilities × analysis profiles](GRANULAR_MATRIX.md). Each checkmark links to its exact Lean declaration or separately marked paper evidence. The categories and older compact summary below are navigation aids, not bundled yes/no capabilities.
 
+**[Complete guide to all 214 capabilities](CAPABILITY_GUIDE.md)** — plain-language purpose, precise parameters, and actual Lean declarations.
+
 See [proved capability obstructions](OBSTRUCTIONS.md) and the historical [201-row coverage assessment](COVERAGE_ASSESSMENT.md).
 
 The [source-transport API](../ordinal-analysis/TRANSPORT.md) gives exact typed pullbacks of applicable operations, with 11 new granular laws. It does not confer exact ordinal cofinality or literal PRA reduction by theory inclusion alone.
