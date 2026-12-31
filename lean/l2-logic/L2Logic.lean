@@ -45,3 +45,6 @@ import L2Logic.RelationOrdinaryInduction
 import L2Logic.AlphaEnvironmentFree
 
 import L2Logic.RelationExistential
+
+import L2Logic.PRProjectionRelations
+import L2Logic.RelationProject

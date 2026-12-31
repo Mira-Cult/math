@@ -49,3 +49,5 @@ import OrdinalAnalysisAdaptersBuchholzMathlib436.GeneralIterationDefs
 
 import OrdinalAnalysisAdaptersBuchholzMathlib436.ExtendedBHCollapse
 import OrdinalAnalysisAdaptersBuchholzMathlib436.ExtendedBHGenerated
+
+import OrdinalAnalysisAdaptersBuchholzMathlib436.ExtendedEmbedding

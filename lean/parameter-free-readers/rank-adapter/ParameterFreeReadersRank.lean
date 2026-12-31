@@ -3,3 +3,5 @@ import ParameterFreeReadersRank.OmegaCutRank
 import ParameterFreeReadersRank.PositiveRankCofinality
 import ParameterFreeReadersRank.PositiveFullRank
 import ParameterFreeReadersRank.ConventionalUpper
+
+import ParameterFreeReadersRank.AnalyticCofinality

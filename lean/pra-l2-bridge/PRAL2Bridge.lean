@@ -5,3 +5,7 @@ import PRAL2Bridge.OrderSuccessorProof
 
 import PRAL2Bridge.PredicateCaseTransfer
 import PRAL2Bridge.PredicateOrderTransfer
+
+import PRAL2Bridge.PRPredicateRoster
+import PRAL2Bridge.PRGraphValueCheck
+import PRAL2Bridge.PRProjectionRoster
