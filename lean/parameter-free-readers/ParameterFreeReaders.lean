@@ -34,3 +34,4 @@ import ParameterFreeReaders.BuchholzIDRowEquality
 import ParameterFreeReaders.BuchholzIDNatAccessibility
 import ParameterFreeReaders.BuchholzIDLeastChild
 import ParameterFreeReaders.BuchholzIDLeastChildUnique
+import ParameterFreeReaders.BuchholzIDCandidateRules

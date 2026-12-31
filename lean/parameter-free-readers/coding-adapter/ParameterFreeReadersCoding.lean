@@ -18,3 +18,4 @@ import ParameterFreeReadersCoding.ReaderConventionalLabels
 import ParameterFreeReadersCoding.BuchholzIDTraceTransfer
 import ParameterFreeReadersCoding.PRGraphEquations
 import ParameterFreeReadersCoding.HistoryTopSource
+import ParameterFreeReadersCoding.SimpleReaderLabels

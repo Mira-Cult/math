@@ -10,3 +10,6 @@ import PRAL2BridgeMathlib436.LiteralSoundnessInduction
 
 import PRAL2BridgeMathlib436.LiteralArithmeticRows
 import PRAL2BridgeMathlib436.LiteralCertificateSoundness
+
+import PRAL2BridgeMathlib436.LiteralArithBooleanModel
+import PRAL2BridgeMathlib436.LiteralComprehensionRow
