@@ -349,8 +349,8 @@
       "source": "02-graded-clock/manuscript.tex",
       "line": 881,
       "statement": "[Effective exact realization]\\label{cor:rank-selector}\nAt each fixed grade $g$, there is a primitive-recursive linear\norder $L_g$ of type $\\alpha_{g+2}$ and a recursive selector\n$a\\mapsto t_a$ of closed grade-$g$ readers, which for an infinite\nrank searches for a proof and then compiles it, with\n$\\rho(\\mathcal D_g(t_a))=\\pos_{L_g}(a)$. In particular the exact\nspectrum of dialogue ranks is $[0,\\alpha_{g+2})$.",
-      "formalization_status": "Paper",
-      "scope": "Recursive exact reader-rank selector from a fixed primitive-recursive order, using search for source proofs.",
+      "formalization_status": "Partly checked",
+      "scope": "Exact PR name comparator, actual typein rank equality and full spectrum checked by GradeRankNamePR and NativeExactRankSelector; executable Lean proof search and compilation, external recursive-machine ABI remaining.",
       "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
@@ -362,8 +362,8 @@
       "source": "02-graded-clock/manuscript.tex",
       "line": 925,
       "statement": "[Effective union selector]\\label{cor:master-rank-selector}\nThere is a single primitive-recursive linear order $L_\\omega$ of\ntype $\\alpha_\\omega$ and a total recursive exact reader selector\non its names. A name in its grade-$g$, width-$d$ block is sent\nto a reader of grade at most $g$. The finite numerical names are\nsent to grade-zero readers.",
-      "formalization_status": "Paper",
-      "scope": "Single recursive exact reader selector from the primitive-recursive union order, retaining grade locality.",
+      "formalization_status": "Partly checked",
+      "scope": "LocalMasterSelector and NativeExactMasterRankSelector check the exact union norm, literal PR comparison, same-grade cutoff proof and exact rank. External recursive-machine ABI remaining.",
       "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
@@ -661,8 +661,8 @@
       "source": "04-collapsing-functions/manuscript.tex",
       "line": 681,
       "statement": "[Exact spectra and selection]\\label{cor:orbit-spectrum}\nFor each finite grade $g$ the visible dialogue ranks and the\nordinary values of closed pure grade-at-most-$g$ orbit expressions\n(without $G$) both have spectrum $[0,\\alpha_{g+2})$.\nThere is a primitive-recursive order $L_g$ on $\\N$ of type\n$\\alpha_{g+2}$ and a recursive exact selector for dialogue ranks\nfrom its names. There is likewise a recursive selector for\npure orbit-expression values from the finite Cantor-list\npresentation $\\omega^{L_g}$ of that same ordinal.",
-      "formalization_status": "Paper",
-      "scope": "Exact reader and pure-expression spectra; recursive selectors from fixed numerical and Cantor-list names.",
+      "formalization_status": "Partly checked",
+      "scope": "Fixed and union reader rank selection and exact spectrum are checked; recursive realization in an external machine model and pure Orbit selector/value correspondence still separate.",
       "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
@@ -1040,7 +1040,7 @@
       "statement": "\\label{prop:trace-reduction}\nFix a primitive-recursive predicate $\\operatorname{Accept}(p)=1$.\nSuppose in $\\PRA$, conditional on acceptance, the designated\ninitial state and legal initial prefix satisfy a primitive-recursive\ninvariant $I(p,s,w)$ including compatibility of state with history.\nFor every such configuration assume $\\PRA$ proves that the\ndesignated step is a transition of $K$ at its designated legal digit,\nthat the appended history and next state are compatible, and that\n$I$ holds again. Let the launch, step, digit, and list functions\nbe primitive recursive. Then there is a primitive-recursive\nmap $F(p,n)$ with\n\\[\n\\PRA\\vdash\\operatorname{Accept}(p)=1\\ \\longrightarrow\\\n F(p,n+1)<_K F(p,n),\n\\]\nwhere $<_K$ is the numerical extension-first lexicographic comparison\non legal words.",
       "formalization_status": "Checked core",
       "scope": "`Aperture.PRA.TraceReduction.Protocol.byAppend` constructs the actual literal empty-context PRA descent derivation from the stated local invariant and append derivations, using reverse-history plus length PR encoding and the original forward comparator.",
-      "source_sha256": "74d07c96ee160596ee611c28a905b6e6cdee428f21c67bfbd5d98d0d0687302d"
+      "source_sha256": "7aa896326011fde8b97b0dabb7bc598bc3ead4752809fc329702d8a62d8f9a10"
     }
   ]
 }
