@@ -1,3 +1,7 @@
 import ParameterFreeReadersCoding.WordCompare
 import ParameterFreeReadersCoding.HistoryPR
 import ParameterFreeReadersCoding.Descent
+import ParameterFreeReadersCoding.LiteralRows
+import ParameterFreeReadersCoding.ChronologicalStore
+import ParameterFreeReadersCoding.ChronologicalExecution
+import ParameterFreeReadersCoding.LiteralRowCompiler

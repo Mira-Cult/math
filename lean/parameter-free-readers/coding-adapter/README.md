@@ -49,3 +49,61 @@ including every private transition. `Numeric.topPR` adjoins a new
 greatest element (zero), shifting each original history code by one;
 `Numeric.topPRExact` checks its comparison and
 `Numeric.positiveTopPRWellFounded` proves its ambient well-foundedness.
+
+The sibling-layout Lake build and strict replay of all five runtime
+adapter modules passed on Lean 4.36.0, with 46 build jobs. Run
+`sh verify.sh` from this directory. The `constant` PR constructor is
+imported from the common ArithmeticCoding.Numeric module.
+
+## Conventional finite-cut numerical presentation
+
+The `BuchholzCode`, `BuchholzComparison`, `BuchholzGenerators` and
+`BuchholzLegality` modules supply literal primitive-recursive code
+programs for the conventional finite-index words, comparison, both
+generator-membership relations, O_i and legal terms. Every program is
+checked on all numerical inputs against the corresponding mathematical
+syntax, not merely on sampled terms. `BuchholzEnumeration.enumPR` is a
+bounded numeric enumerator of each strict cut below D0 D_m^k 0; the
+bound is the code of n copies of D0 0. Its injectivity, surjectivity and
+exact domain are proved; `presentationPR` is the resulting literal
+PR2 order on natural numbers (m,k>0), and `presentationWF` its host WF.
+`LiteralRows` constructs the actual literal arithmetical operator
+formulas, with PR arithmetic symbols and earlier-row predicate names.
+`guardExact`, `rowBodyExact`, `guardAvoid`, `rowBodyPositive` and
+`rowBodyMonotone` verify the definitions, positivity and monotonicity;
+`actualRowTI` instantiates the finite first-order leastness-based
+derivation at these formulas.
+
+The ambient finite-cut/PR and object row-rule results are now checked,
+but the full finite-ID arithmetic derivation of the cut and its complete
+reader extraction, classical ordinal valuation, and Appendix A.1 proof
+normalization remain separate obligations.
+
+`ChronologicalStore` realizes the actual numerical service using
+literal PR2 operations for needed suffix length, append, indexed
+lookup, adjacent failure test, failure index and successor.
+`lookupExact`, `appendExact`, `failureExact` check these operations
+on every finite prefix; `dispatcherSource` and `dispatcherService`
+verify appending the six service primitives without changing any
+earlier source operation codes. Conventional order presentation
+theorems `presentationInj`, `presentationSurj`, `presentationOrder`,
+`presentationLinear`, `presentationIrrefl`, `presentationTrans`
+give an explicit order-isomorphism to each legal strict cut.
+
+`ChronologicalExecution.readServiceCorrect` proves the concrete
+typed chronological numerical service correct at every valid stored
+prefix, using the same deterministic operational evaluator as the
+reader. Its successful read obtains the addressed reply after consuming
+only the necessary consecutive extension of the prefix, and its failure
+branch returns the first failing adjacent pair's index. The theorem
+does not yet identify the complete CPS-translated reader with that
+abstract chronological strategy.
+
+`LiteralRowCompiler.actualRowTIReaderTyped` and
+`actualRowTIReaderReal` compile the materialized finite TI
+derivation for each actual row guard and arbitrary predicate formula.
+The derivation discharges its two literal leastness instances and
+has zero free runtime numerical-variable demand; both the typing
+and realization theorem use an empty environment. This checks the
+logical fragment's compiler, not the full finite-ID arithmetic
+derivation or realization of every arithmetic axiom.

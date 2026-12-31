@@ -1,14 +1,14 @@
 # Explicit parameter-free readers (Article 6)
 
-Standalone Lean 4.36 formalization for Article 6 of the [research edition](https://github.com/Mira-Cult/math/tree/758959da46ae9e6a96e8f4905ddf12b66160e561/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition).
+Initial standalone Lean 4.36 checkpoint for Article 6 of the [research edition](https://github.com/Mira-Cult/math/tree/758959da46ae9e6a96e8f4905ddf12b66160e561/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition).
 
 - Language: finite type syntax with explicit restrictions on universal bodies, type substitution, closedness and nesting level. The evaluated terms retain type introduction/opening; every CBV frame, counted iteration and draw choice is a transition. Fixed binary numerical primitive codes use a total operation parameter; arbitrary arities may be represented by coded tuples. This covers the core evaluator, not its numerical cost equivalence to any particular legacy clock microsteps.
 - Semantics: value candidates, continuation goodness, semantic renaming and substitution, parameter-free universals independent of older assignments.
 - Fundamental: ambient Lean accessibility of the complete explicit transition tree for each admitted closed reader, including arbitrary numerical replies. No additional termination or rank hypotheses.
 
-The statements ParameterFreeReaders.fundamental and ParameterFreeReaders.closedReader_accessible use only propext and Quot.sound in the present strict replay. The semantic independence theorem also uses Classical.choice. This is a host-level result, not a proof in literal object Π¹₁-CA₀ or finite ID. The actual numerical history, grouped alias and conventional finite-cut proofs are developed in the modules described below. The exact ordinal calibration and named object-theory derivations are separate mathematical claims.
+The statements ParameterFreeReaders.fundamental and ParameterFreeReaders.closedReader_accessible use only propext and Quot.sound in the present strict replay. The semantic independence theorem also uses Classical.choice. This is a host-level result, not a proof in literal object Π¹₁-CA₀ or finite ID. The exact rank calibrations, history comparison realization, grouped alias formalization and conventional Buchholz labels are separate remaining targets; the existing legacy closed-opening graph-clock files do not establish those exact claims for this reader grammar.
 
-The core passed a 38-job Lake build, and the numerical coding adapter passed a complete 44-job Lake build at the matching version. Run sh verify.sh with Lean 4.36.0. No Mathlib or other external dependencies are needed for the core. The optional sibling-layout [coding adapter](coding-adapter/README.md) supplies the actual literal PR history presentation.
+Run sh verify.sh with Lean 4.36.0. No Mathlib or other external dependencies.
 
 ## Numerical histories and finite-row infrastructure
 
@@ -54,3 +54,58 @@ finite-cut induction, not merely imported ordinal bounds. They do
 **not** yet establish encoded finite first-order (ID_m) derivability,
 classical ordinal valuation by (psi_0), extraction to addressed
 readers, or Appendix A's finite-ID proof normalization and labelling.
+
+## Typed row realizers
+
+`RowReaders.closureTyped` and `leastnessTyped` verify the actual
+De Bruijn closure and leastness λ/Λ terms from Article 6 §4 in the
+parameter-free language; no new runtime constructor is added.
+`RowRealizability` supplies deterministic addressed big-step semantics
+with arbitrary total primitive dispatcher, including numerical recursion.
+The theorems `closureReal` and `leastnessReal` prove semantic realization
+for all answer predicates, indexed candidate families and stable
+formula substitutions. The same module checks the logical stability
+terms `stBotReal`, `stJReal`, `stArrowReal`, and `stNumReal`
+against the typed terms of `RowReaders`. These are the concrete row-rule
+and stability cases, not yet a compiler for every finite ID derivation.
+Chronological read service and full cofinal extraction are separate.
+
+## Literal first-order row derivations
+
+`ObjectID.Formula` is finite first-order implicational/universal
+syntax with variable and numeral arguments. `ObjectID.Derives` is a
+natural-deduction derivability relation on that syntax; its structural
+numerical-variable shift is a fixed operation. `rowSubset`,
+`rowProgress` and `rowTI` construct actual finite derivations from
+specified leastness instances, not from semantic accessibility.
+This is a checked logical fragment needed by the finite-ID source
+argument, not yet a complete arithmetic ID proof calculus or a full
+derivation of the finite cut in that theory.
+
+## Actual proof data and grade-clean chronological translation
+
+`ObjectIDSemantics.derivesSound` (namespace `ObjectID`) verifies
+the first-order logical derivability relation over arbitrary model
+carriers and numeral interpretations. `ObjectIDCompiler.Proof` is
+finite data with computable context-index selection. `Proof.compile`
+recurses over those data and produces actual reader terms;
+`Proof.compileTyped` and `Proof.compileReal` check typing and semantic
+realization from compatible realizing environments. `ProofData.rowTI`
+constructs a finite proof term for the row induction derivation, and
+`ProofData.rowTIReader` compiles it directly, not by proof search.
+
+`ChronologicalCPS` contains the actual CBV state-and-abort translation
+and proves V-level preservation, type substitution and reader typing.
+`ChronologicalLevel` defines the full per-derivation finite level
+guard; `translateLevelTyped` proves every inserted type fits the
+original level. `ChronologicalService` defines the actual level-zero
+read service, lazy two-branch conditional, immediate abort, and final
+fill continuation; `chronologicalLevelTyped` checks the complete
+translated syntax at the original grade. `StreamSemantics.evalTrace`
+connects terminating big-step evaluations to all actual physical
+reader microsteps and numerical draw labels.
+
+This checks the executable syntax and grade discipline, but the full
+semantic simulation of the closed CPS reader as a first-failure
+strategy and the full finite-ID arithmetic proof producer are not
+claimed complete.

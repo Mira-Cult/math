@@ -7,3 +7,4 @@ import ArithmeticCoding.PRCode
 import ArithmeticCoding.FastPairing
 import ArithmeticCoding.FastProgramIndex
 import ArithmeticCoding.ProgramDecode
+import ArithmeticCoding.PairingOrder

@@ -1,4 +1,5 @@
 import ParameterFreeReadersCoding.WordCompare
+import ArithmeticCoding.Numeric
 
 namespace ParameterFreeReaders.Numeric
 open Aperture.Bridge Aperture.Code Aperture.KB
@@ -63,15 +64,8 @@ theorem envCode_eq_pack (e : List Value) : envCode e=pack (e.map valueCode) := b
   | nil => rw [envCode,List.map_nil,pack]
   | cons v e ih => rw [envCode,List.map_cons,pack,ih]
 
-def constant {n : Nat} : Nat → PR n
-  | 0 => .zero
-  | k+1 => inc (constant k)
-
 @[simp] theorem constantEval {n : Nat} (k : Nat) (xs : Fin n → Nat) :
-    (constant k).eval xs=k := by
-  induction k with
-  | zero => rfl
-  | succ k ih => simp [constant,runInc,ih]
+    (constant k).eval xs=k := runConstant k xs
 
 /-- Build a packed list of PR-expression results. -/
 def word {n : Nat} : List (PR n) → PR n

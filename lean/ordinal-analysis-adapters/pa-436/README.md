@@ -12,7 +12,7 @@ an exact uniform family of initial cuts, including the finite-exponent
 ω^ω normal forms used as the conventional RCA₀/WKL₀ benchmark and
 the finite ω-tower family for induction fragments.
 
-These are actual notation and realization instances. The conventional
+[ProofTheory.lean](OrdinalAnalysisAdaptersPA436/ProofTheory.lean) also instantiates the existing PA cut-free proof existence theorem and the actual Pi-2 fast-growing witness bound as neutral contracts. These are actual notation, realization and proof-theoretic instances. The conventional
 theory-ordinal identifications and proof reductions are separate
 calibration/justification contracts. Build with Lean 4.36.0:
 `lake build` (94 jobs passed).

@@ -14,6 +14,8 @@ preserve normal form and have the stated ordinal values. The proof
 uses Mathlib's independent Veblen functions, inverse Veblen functions
 and ordinal logarithm, not programs, games or proofs of a source theory.
 
+[RawCoding.lean](VeblenOrdinals/RawCoding.lean) supplies a bijective natural code and literal PR legality and comparison with exact parity to the executable symbolic syntax.
+
 Lean 4.36.0, Mathlib v4.36.0. Build with `lake build`; the
 [ATR₀ notation benchmark adapter](../ordinal-analysis-adapters/veblen-436/)
 uses the exact legal carrier and comparator. Calibration against the

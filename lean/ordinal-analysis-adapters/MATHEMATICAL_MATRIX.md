@@ -16,7 +16,7 @@ This view shows the 115 contracts classified as general mathematical or proof-th
 | [Derivation.JudgmentSemanticPreservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L269) | — | — | — | — | — | — | — | — | — |
 | [Derivation.JudgmentSemanticReflection](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L274) | — | — | — | — | — | — | — | — | — |
 | [Derivation.LiteralObjectDerivation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L77) | — | — | — | — | — | — | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean#L41) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/laver-arithmetic-bridge/GraphMarkerOriginalDirect.lean#L44) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/finite-order-collapsing/FiniteOrderCollapsing/PRA/LazyPRAGeometryProtocol.lean#L85) |
-| [Derivation.ProofExistence](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L15) | — | — | — | — | — | — | — | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/laver-436/LaverOrdinalAnalysisAdapter.lean#L41) | — |
+| [Derivation.ProofExistence](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L15) | [✓](pa-436/OrdinalAnalysisAdaptersPA436/ProofTheory.lean#L17) | — | — | — | — | — | — | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/laver-436/LaverOrdinalAnalysisAdapter.lean#L41) | — |
 | [Derivation.ProofFamily](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L21) | — | — | — | — | — | — | — | — | — |
 | [Derivation.ProofTransformation](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L12) | — | — | — | — | — | — | — | — | — |
 | [Derivation.SemanticCompleteness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L193) | — | — | — | — | — | — | — | — | — |
@@ -121,7 +121,7 @@ This view shows the 115 contracts classified as general mathematical or proof-th
 | [Realization.NumericalDescentLabel](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L87) | — | — | — | — | — | — | — | — | — |
 | [Realization.NumericalEmbedding](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L64) | — | — | — | — | — | — | — | — | — |
 | [Realization.NumericalLegality](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L39) | — | — | — | — | — | — | — | — | — |
-| [Realization.RawArithmeticDecision](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L65) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean#L63) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean#L60) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean#L60) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean#L63) | — | — | — | — | — |
+| [Realization.RawArithmeticDecision](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L65) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean#L63) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean#L60) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean#L60) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean#L63) | [✓ Veblen](veblen-436/OrdinalAnalysisAdaptersVeblen436/Effective.lean#L36) | [✓ Buchholz cut](parameter-free-readers-436/OrdinalAnalysisAdaptersParameterFree436/FiniteCuts.lean#L83) | — | — | — |
 | [Realization.RawProofCheck](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L230) | — | — | — | — | — | — | — | — | — |
 
 ## Strategy
@@ -162,6 +162,6 @@ This view shows the 115 contracts classified as general mathematical or proof-th
 | Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [Strength.IndependenceSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Strength.lean#L14) | — | — | — | — | — | — | — | — | — |
-| [Strength.WitnessBound](../ordinal-analysis/OrdinalAnalysis/Capability/Strength.lean#L11) | — | — | — | — | — | — | — | — | — |
+| [Strength.WitnessBound](../ordinal-analysis/OrdinalAnalysis/Capability/Strength.lean#L11) | [✓](pa-436/OrdinalAnalysisAdaptersPA436/ProofTheory.lean#L33) | — | — | — | — | — | — | — | — |
 
 See the [full parameter and presentation notes](GRANULAR_MATRIX.md#scopes-and-parameters) for the meaning of checked scopes, and the [cross-cutting reading-strategy results](GRANULAR_MATRIX.md#cross-cutting-reading-strategy-evidence).
