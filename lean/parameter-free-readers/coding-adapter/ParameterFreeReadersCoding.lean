@@ -45,3 +45,5 @@ import ParameterFreeReadersCoding.AnalyticTypedCompiler
 
 import ParameterFreeReadersCoding.StandardAtomicRoster
 import ParameterFreeReadersCoding.RuntimeAtomCombined
+
+import ParameterFreeReadersCoding.VirtualTypedSource

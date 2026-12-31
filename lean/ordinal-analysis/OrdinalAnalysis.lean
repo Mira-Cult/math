@@ -55,3 +55,5 @@ import OrdinalAnalysis.OrdinaryBHImage
 import OrdinalAnalysis.OrdinaryBHEmbedding
 
 import OrdinalAnalysis.OrdinaryBHCoherence
+
+import OrdinalAnalysis.OrdinaryBHDirected
