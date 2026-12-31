@@ -20,3 +20,5 @@ The actual three propositional Hilbert axiom schemes (arbitrary computed
 valid formula and assignment codes) are checked as `computedK1`,
 `computedK2`, and `computedK3`. These use the same SAT code relation
 as the source model sentence, with no extra semantic oracle.
+
+`CertifiedCeiling.acaExtensionCeilingStrict` verifies Article 1, Proposition 9.1 for every extension of the original ACA0 Hilbert calculus with arbitrary extra axiom predicate. `certifiedSuccessor` proves closure by a literal ACA0 derivation for the shared PR comparator, and Mathlib interprets its order type as α+1. `certified_iff_of_sound` identifies the certified family with the provably well-founded linear comparators under the usual well-order soundness hypothesis. The notion of WF is the ordinary set-induction formula with exact standard semantics (`wfFStandardExact`).

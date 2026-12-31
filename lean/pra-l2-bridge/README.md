@@ -17,3 +17,5 @@ This is a literal object derivation transfer, not a semantic-truth-to-derivabili
 principle, a materialized numerical proof-code producer, or an interpretation of
 arbitrary additional PRA axioms. The underlying source and target libraries remain
 separate; this package depends on both.
+
+`OrderSuccessorProof.addTopPreservesWF` is the literal ACA0 Hilbert theorem that the PR greatest-point extension preserves the standard transfinite-induction well-foundedness formula. It uses the actual arithmetic graph-transfer laws and the arithmetical comprehension instance for the positive part of a progressive set. The formula and its standard semantic meaning are provided independently by `L2Logic.PRWellFoundedness`. No additional axiom or semantic-completeness shortcut is used.

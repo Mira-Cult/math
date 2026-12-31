@@ -1,3 +1,4 @@
+import ArithmeticCoding.SuccessorOrder
 import FiniteOrderAnalysis.HenkinOrderClosure
 import FiniteOrderAnalysis.Internal.ApertureDiagramSubtraction
 
@@ -12,26 +13,19 @@ open Aperture.Names.Mixed.Numerics
 open scoped Classical
 noncomputable section
 
-def successorOrder (p : PR 2) : PR 2 :=
-  Aperture.Code.chooseZero (.proj 0) .zero
-    (Aperture.Code.chooseZero (.proj 1) (Aperture.Code.inc .zero)
-      (imageRel p Aperture.Code.pred))
+abbrev successorOrder := Aperture.Code.adjoinTop
 
 theorem successorOrderExact (p : PR 2) (y x : Nat) :
     test (successorOrder p) y x =
       if y=0 then 0 else if x=0 then 1 else
         test p (Aperture.Code.unary Aperture.Code.pred y) (Aperture.Code.unary Aperture.Code.pred x) := by
-  rw [show test (successorOrder p) y x = (if y=0 then 0 else if x=0 then 1 else test (imageRel p Aperture.Code.pred) y x) by
-    unfold test successorOrder
-    simp only [Aperture.Code.runChoose,Aperture.Code.runInc]
-    rfl]
-  rw [imageRelExact]
+  rw [Aperture.Code.adjoinTopExact,Aperture.Code.runPred,Aperture.Code.runPred]
 
 theorem successorModel (B : Base) (p : PR 2) (y x : Q B) :
     two (successorOrder p) y x =
       if y=0 then 0 else if x=0 then S 0 else
         two p (one Aperture.Code.pred y) (one Aperture.Code.pred x) := by
-  unfold two successorOrder
+  unfold two successorOrder Aperture.Code.adjoinTop
   simp only [choose,evProj,evInc,evZero]
   change (if y=0 then 0 else if x=0 then S 0 else two (imageRel p Aperture.Code.pred) y x)=_
   rw [imageRelModel]

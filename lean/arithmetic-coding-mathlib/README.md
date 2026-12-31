@@ -40,3 +40,5 @@ or exhausted fuel, including inside minimization. `fastFuelSound`,
 `universalFastExact` identifies its eventual successful output with the
 independently constructed universal receipt machine. It does not alter the
 machine's mathematical definition or imply a general runtime bound.
+
+`CertifiedCeiling` interprets the shared arithmetic `adjoinTop` comparator as the ordinary lexicographic sum with one greatest point and proves strict nonattainment of the supremum for any sound certificate predicate closed under that concrete code. The original ACA0 proof closure is instantiated separately in the PRA-L2 bridge.

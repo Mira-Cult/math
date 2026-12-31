@@ -35,3 +35,4 @@ import L2Logic.PRGraphAddition
 import L2Logic.RelationMembership
 import L2Logic.PRGraphComposeArithmetic
 import L2Logic.RelationFreshQuantifier
+import L2Logic.PRWellFoundedness
