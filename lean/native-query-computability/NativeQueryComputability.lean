@@ -3,3 +3,9 @@ import NativeQueryComputability.RawSyntaxTasks
 import NativeQueryComputability.RawAssembly
 import NativeQueryComputability.NumericalAssembly
 import NativeQueryComputability.ChronologicalAssembly
+
+import NativeQueryComputability.SourceTypeCoding
+import NativeQueryComputability.SourceTypeCompiler
+import NativeQueryComputability.FrameAddressMachine
+import NativeQueryComputability.TypeTranslation
+import NativeQueryComputability.SourceInstructionTranslation

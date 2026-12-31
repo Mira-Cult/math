@@ -9,3 +9,5 @@ import ArithmeticCodingMathlib.SerializedComparator
 
 import ArithmeticCodingMathlib.ComputableListFold
 import ArithmeticCodingMathlib.NumericCourse
+
+import ArithmeticCodingMathlib.CanonicalEncoding

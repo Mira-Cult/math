@@ -10,3 +10,13 @@ Optional Mathlib companion for the proof-free portion of the verified native que
 * `ChronologicalAssembly`: complete native reader assembly backend, including the actual prefix cache, query and first-failed-edge handling; `fullAssemblyHistoricalMachine` returns exactly the original historical `tCode` from a serialized comparator and checked CPS instruction list.
 
 The compiler's Stock derivation-to-recipe producer remains a separate stage. This package does not assert an end-to-end `Computable compilePackage` theorem. The original executable reader consumer and exact numeric package producer are already provided by the bridge and ordinal-analysis adapter.
+
+## Source frontend infrastructure
+
+* `SourceTypeCoding`: canonical finite addressed type syntax, native type constructors and kind-local context lookup.
+* `SourceTypeCompiler`: actual graded source signatures reduce to a primitive-recursive three-type state; actual Stock formula-to-type compiler primitive recursive.
+* `FrameAddressMachine`: finite history machine reconstructs every original frame address exactly under push, number introduction and set entry; exact finite port addresses and primitive-recursive occurrence selection of the original `Ports.select`.
+* `TypeTranslation`: total recursive machine for original context-sensitive finite-kind addressed-to-native type translation.
+* `SourceInstructionTranslation`: actual recursive code realizes the historical reader tCode from the original un-translated addressed annotation list and comparator; exact correspondence with the original typed compiler.
+
+The raw Stock proof-to-typed addressed derivation constructor remains the distinct frontend stage; no full raw-index producer is asserted here.
