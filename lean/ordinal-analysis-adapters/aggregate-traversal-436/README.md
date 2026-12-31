@@ -70,3 +70,14 @@ stage synthesis and no assumed stage well-foundedness in the proof.
 Lean 4.36.0. This closes the named-theory fixed-stage upper of Article 4,
 Theorem 13.1(i), for this literal PR presentation of the actual pure
 structural order.
+
+## All-natural-number order dictionary
+
+Import `TraversalPaddedOrder` for the actual strict total
+`RelationalOrder` on every natural-number code, including invalid codes.
+`paddedOrderExact` reflects and preserves the literal binary PR comparison;
+`paddedBit` proves its binary-valued numerical outcome;
+`paddedOrderWF` proves host well-foundedness, and `validIntoPadded`
+embeds the exact valid subtype as the final block. This is a dictionary for
+the same comparator already proved in the named source theory by
+`fixedStageStock`, not another ordering or an assumed WO.
