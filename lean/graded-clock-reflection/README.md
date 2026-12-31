@@ -30,8 +30,11 @@ adapters.
   verified D1–D3 and diagonal of the exact represented native checker.
 
 * Width: the same private driver specialized to the original fixed-width
-  public recognizer, yielding a literal same-sort accepted derivation
-  and exact standard equivalence to the corresponding Wide constraint.
+  public recognizer, yielding a literal same-sort accepted derivation.
+  WidthSpecialization gives equality of the two public recognizers in
+  every arithmetic model; LiteralWidth transfers the result to the
+  literal width guard applied to the exact all-width numerical matrix,
+  without a standardness hypothesis.
 * Union: arbitrary-model matrix restriction from all-grade termination
   to each fixed-grade termination, and nonprovability in the recursive
   union by actual finite-support proof checking.
@@ -47,7 +50,7 @@ is claimed here.
 
 ## Verification
 
-All twelve modules and umbrella were replayed with Lean 4.36.0 and
+All fourteen modules and umbrella were replayed with Lean 4.36.0 and
 `-DwarningAsError=true`, using actual dependency objects at public
 `758959da46ae9e6a96e8f4905ddf12b66160e561` and the independent
 StockProvability overlay. The NativeComplete closure has 599 distinct

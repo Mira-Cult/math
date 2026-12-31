@@ -292,6 +292,12 @@ for key,name in {
 }.items():
     evidence(key,"PA",exact_laver(pa_cert,name).replace("[✓]","[✓ Hilbert]"))
 
+pa_codecs="pa-436/OrdinalAnalysisAdaptersPA436/Codecs.lean"
+for key,name in {
+    "Realization.ProofCodec":"proofCodec",
+    "Realization.FormulaCodec":"formulaCodec",
+    "Realization.JudgmentCodec":"judgmentCodec",
+}.items(): evidence(key,"PA",exact_laver(pa_codecs,name).replace("[✓]","[✓ numerical]"))
 aca_cert="aca0-436/OrdinalAnalysisAdaptersACA0436/Certificates.lean"
 for key,name in {
     "Derivation.CheckerAccepts":"checkerAccepts",

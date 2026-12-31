@@ -9,8 +9,8 @@ supplies the same-sort nonderivability result under source consistency.
 |---|---|
 | Literal nonderivability at sort g+2 and next-sort derivability, under source consistency | `controlledStrictThreshold` |
 | Unconditional ambient exact threshold (source standard consistency proved) | `controlledAbsoluteThreshold` |
-| Literal same-sort fixed-width derivation | `controlledFixedWidth` |
-| Existential family of fixed-width accepted proof data | `widthProofFamily` |
+| Literal same-sort derivation of the exact width restriction | `controlledFixedWidth` |
+| Existential family of exact width-restricted accepted proof data | `widthProofFamily` |
 | Full IndependenceSpec for each grade and recursive union | `gradeIndependence`, `unionIndependence` |
 | Literal PR-expanded Π₂ meaning in the standard full structure | `numericalPi2Meaning` |
 | Literal object derivation in sort g+3 | `controlledNextSort` |

@@ -40,3 +40,12 @@ numerical PR checker, or executable conversion from an erased
 uses classical choice. The PA adapter package build passed 123 jobs;
 the original certificate module and adapter separately passed strict
 kernel checks.
+
+[Codecs.lean](OrdinalAnalysisAdaptersPA436/Codecs.lean) instantiates
+literal numerical proof, formula and judgment codecs using the intrinsic
+[PA syntax codec](../../pa-logic/PALogic/NumericSyntax.lean) and
+[certificate codec](../../pa-logic/PALogic/CertificateCode.lean).
+Bounded canonical decoding rejects malformed or noncanonical codes;
+`rawCheckExact` equates the executable numerical checker with actual
+certificate admission. This is not a primitive-recursive realization
+theorem.

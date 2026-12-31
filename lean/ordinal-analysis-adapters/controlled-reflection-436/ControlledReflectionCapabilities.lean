@@ -54,21 +54,21 @@ theorem controlledStrictThreshold (g : Nat)
       ((stockPresentation (g+3)).closed (controlledFormula g)) :=
   GradedClockReflection.Threshold.strictThreshold g consistent
 
-/-- Same source-sort proof using the literal original public
-fixed-width matrix, with the same private numerical driver. -/
+/-- Same source-sort proof using the literal width-guard of the original
+all-width matrix, with the same private numerical driver. -/
 theorem controlledFixedWidth (g d : Nat) :
     Capability.Derivation.LiteralObjectDerivation (stockPresentation (g+2))
       ((stockPresentation (g+2)).closed
-        (sentence (GradedClockReflection.Width.widthMatrix g d))) :=
-  GradedClockReflection.Width.sameSort g d
+        (sentence (GradedClockReflection.LiteralWidth.literalWidthMatrix g d))) :=
+  GradedClockReflection.LiteralWidth.literalSameSort g d
 
 /-- Literal proof-existence family indexed by standard grade and
 standard width, with no claim of a recursive proof-data printer. -/
 theorem widthProofFamily :
     Capability.Derivation.ProofFamily
       (fun p (gf : Nat × Fm) => infer (Ctx.empty (gf.1+2)) p=some ⟨[],[gf.2]⟩)
-      (fun gd : Nat×Nat => (gd.1,sentence (GradedClockReflection.Width.widthMatrix gd.1 gd.2))) :=
-  ⟨fun gd=>GradedClockReflection.Width.sameSort gd.1 gd.2⟩
+      (fun gd : Nat×Nat => (gd.1,sentence (GradedClockReflection.LiteralWidth.literalWidthMatrix gd.1 gd.2))) :=
+  ⟨fun gd=>GradedClockReflection.LiteralWidth.literalSameSort gd.1 gd.2⟩
 
 theorem controlledAbsoluteThreshold (g : Nat) :
     (¬Capability.Derivation.LiteralObjectDerivation (stockPresentation (g+2))

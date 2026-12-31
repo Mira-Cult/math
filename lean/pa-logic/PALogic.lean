@@ -9,3 +9,5 @@ import PALogic.ProofCertificate
 import PALogic.StoppingDerivation
 
 import PALogic.PRRepresentation
+
+import PALogic.CertificateCode
