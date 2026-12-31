@@ -127,3 +127,5 @@ The remaining source obligation is to produce the addressed reader
 from the full arithmetic finite-ID proof of the cut. The abstract
 ordinal rank of finite-cut first-failure strategies is checked
 separately in the rank adapter.
+
+`OmegaCut.omegaCutProgram : CutTIProgram 0 1` is an actual closed grade-zero program for the first conventional cut. `omegaCutCompare` verifies its literal PR order equals natural order; `omegaCutReaderDraws` verifies the exact actual chronological draw transcript tree. The general positive-index finite-ID source proof producer is a separate obligation.

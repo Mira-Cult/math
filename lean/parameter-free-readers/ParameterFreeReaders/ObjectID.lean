@@ -77,6 +77,27 @@ theorem Formula.shift_all_inst (p : Formula) :
   have h : instRen 0 ∘ liftRen Nat.succ=id := by funext i; cases i <;> rfl
   rw [h,Formula.rename_id]
 
+def liftArgSub (s : Nat → Argument) : Nat → Argument
+  | 0 => .var 0
+  | i+1 => (s i).rename Nat.succ
+
+def Argument.subst (s : Nat → Argument) : Argument → Argument
+  | .var i => s i
+  | .lit n => .lit n
+
+def Formula.subst (s : Nat → Argument) : Formula → Formula
+  | .atom i xs => .atom i (xs.map (Argument.subst s))
+  | .bot => .bot
+  | .imp p q => .imp (p.subst s) (q.subst s)
+  | .all p => .all (p.subst (liftArgSub s))
+
+def numeralSub (n : Nat) : Nat → Argument
+  | 0 => .lit n
+  | i+1 => .var i
+
+def Formula.atNumeral (p : Formula) (n : Nat) : Formula := p.subst (numeralSub n)
+
+
 /-- Ordinary natural-deduction fragment; the two renaming rules are
 variable-substitution and context weakening, admissible in the usual
 first-order calculus. They act on actual finite formula syntax. -/
@@ -86,6 +107,7 @@ inductive Derives : List Formula → Formula → Prop where
   | impE {Γ p q} : Derives Γ (.imp p q) → Derives Γ p → Derives Γ q
   | allI {Γ p} : Derives (Γ.map Formula.shift) p → Derives Γ (.all p)
   | allE {Γ p} (v : Nat) : Derives Γ (.all p) → Derives Γ (p.inst v)
+  | allENum {Γ p} (n : Nat) : Derives Γ (.all p) → Derives Γ (p.atNumeral n)
   | shiftVars {Γ p} : Derives Γ p → Derives (Γ.map Formula.shift) p.shift
   | weaken {Γ Δ p} : (∀ q∈Γ,q∈Δ) → Derives Γ p → Derives Δ p
 

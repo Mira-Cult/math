@@ -122,9 +122,9 @@ open RowReaders
 /-- Semantic row closure for the exact printed term, uniformly in the
 answer predicate, every indexed family at the universal, and every
 closed realization of its supplied premises. -/
-theorem closureReal (op : Op) (R : Candidate) (B : Nat → Candidate)
+theorem closureRealIn (e : List Value) (op : Op) (R : Candidate) (B : Nat → Candidate)
     (L : Nat → Nat → Candidate) :
-    RealComp op (Closure op R B L) closureTerm [] := by
+    RealComp op (Closure op R B L) closureTerm e := by
   unfold closureTerm Closure C
   apply evalNumLam
   intro v
@@ -163,6 +163,11 @@ theorem closureReal (op : Op) (R : Candidate) (B : Nat → Candidate)
       · exact evalApp (evalOpen (evalVar rfl ha) X) (evalVar rfl hq)
       · exact evalVar rfl hk'
 
+theorem closureReal (op : Op) (R : Candidate) (B : Nat → Candidate)
+    (L : Nat → Nat → Candidate) :
+    RealComp op (Closure op R B L) closureTerm [] :=
+  closureRealIn [] op R B L
+
 #print axioms closureReal
 
 end ParameterFreeReaders.RowRealizability
@@ -185,9 +190,9 @@ def Leastness (op : Op) (R : Candidate) (B : Nat → Candidate)
 stability map of the substituted formula, not any well-foundedness or
 termination hypothesis. The universally quantified family F may
 contain previous rows. -/
-theorem leastnessReal (op : Op) (R : Candidate) (B : Nat → Candidate)
+theorem leastnessRealIn (e : List Value) (op : Op) (R : Candidate) (B : Nat → Candidate)
     (L : Nat → Nat → Candidate) (F : Nat → Candidate) (v : Nat) :
-    RealComp op (Leastness op R B L F v) leastnessTerm [] := by
+    RealComp op (Leastness op R B L F v) leastnessTerm e := by
   unfold leastnessTerm Leastness
   apply evalLam
   intro st hst
@@ -230,6 +235,11 @@ theorem leastnessReal (op : Op) (R : Candidate) (B : Nat → Candidate)
           · exact evalVar rfl hb'
         · exact evalVar rfl hl
   · exact evalVar rfl hk
+
+theorem leastnessReal (op : Op) (R : Candidate) (B : Nat → Candidate)
+    (L : Nat → Nat → Candidate) (F : Nat → Candidate) (v : Nat) :
+    RealComp op (Leastness op R B L F v) leastnessTerm [] :=
+  leastnessRealIn [] op R B L F v
 
 #print axioms leastnessReal
 

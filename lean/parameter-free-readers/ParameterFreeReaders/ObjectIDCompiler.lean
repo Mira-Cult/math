@@ -13,6 +13,7 @@ inductive Proof : List Formula → Formula → Type where
   | impE {Γ p q} : Proof Γ (.imp p q) → Proof Γ p → Proof Γ q
   | allI {Γ p} : Proof (Γ.map Formula.shift) p → Proof Γ (.all p)
   | allE {Γ p} (v : Nat) : Proof Γ (.all p) → Proof Γ (p.inst v)
+  | allENum {Γ p} (n : Nat) : Proof Γ (.all p) → Proof Γ (p.atNumeral n)
   | shiftVars {Γ p} : Proof Γ p → Proof (Γ.map Formula.shift) p.shift
   | weaken {Γ Δ p} : (∀ q∈Γ,q∈Δ) → Proof Γ p → Proof Δ p
 
@@ -42,6 +43,7 @@ theorem Proof.derives {Γ p} (d : Proof Γ p) : Derives Γ p := by
   | impE _ _ ih ie => exact .impE ih ie
   | allI _ ih => exact .allI ih
   | allE v _ ih => exact .allE v ih
+  | allENum n _ ih => exact .allENum n ih
   | shiftVars _ ih => exact .shiftVars ih
   | weaken h _ ih => exact .weaken h ih
 
@@ -57,6 +59,13 @@ theorem Formula.readerTypeRename (atomTy : Nat → Ty) (p : Formula) (r : Nat �
   | atom | bot => rfl
   | imp p q ip iq => simp [Formula.rename,Formula.readerType,ip,iq]
   | all p ih => simp [Formula.rename,Formula.readerType,ih]
+
+theorem Formula.readerTypeSubst (p : Formula) (s : Nat → Argument) (A : Nat → Ty) :
+    (p.subst s).readerType A=p.readerType A := by
+  induction p generalizing s with
+  | atom | bot => rfl
+  | imp p q ip iq => simp [Formula.subst,Formula.readerType,ip,iq]
+  | all p ih => simp [Formula.subst,Formula.readerType,ih]
 
 theorem Formula.readerTypePF (atomTy : Nat → Ty) (h : ∀ i, (atomTy i).parameterFree)
     (p : Formula) : (p.readerType atomTy).parameterFree := by
@@ -80,6 +89,7 @@ def Proof.compile {Γ : List Formula} {p : Formula} (d : Proof Γ p)
   | .allI h => .lam (h.compile (fun i => match i with
       | 0 => 0 | j+1 => numVar j+1) (Nat.succ ∘ proofVar))
   | .allE v h => .app (h.compile numVar proofVar) (.var (numVar v))
+  | .allENum n h => .app (h.compile numVar proofVar) (.num n)
   | .shiftVars h => h.compile (numVar ∘ Nat.succ) proofVar
   | @Proof.weaken Γ Δ _ _ h =>
     h.compile numVar (fun i => proofVar (findIndex ((Γ[i]?).getD .bot) Δ))
@@ -94,6 +104,7 @@ def Proof.need {Γ p} (d : Proof Γ p) : Nat :=
   | .impE f x => max f.need x.need
   | .allI h => h.need-1
   | .allE v h => max h.need (v+1)
+  | .allENum _ h => h.need
   | .shiftVars h => h.need+1
   | .weaken _ h => h.need
 
@@ -153,6 +164,10 @@ theorem Proof.compileTyped {Γ p} (d : Proof Γ p) (atomTy : Nat → Ty)
     rw [Formula.inst,Formula.readerTypeRename]
     exact .app (ih _ _ _ ⟨fun i hi => henv.1 i (Nat.lt_of_lt_of_le hi (Nat.le_max_left _ _)),henv.2⟩)
       (.var (henv.1 v (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_max_right _ _))) True.intro)
+  | @allENum G p n d ih =>
+    change Typed types (.app (d.compile numVar proofVar) (.num n)) ((p.atNumeral n).readerType atomTy)
+    rw [Formula.atNumeral,Formula.readerTypeSubst]
+    exact .app (ih _ _ _ henv) .num
   | @shiftVars G p d ih =>
     change Typed types (d.compile (numVar ∘ Nat.succ) proofVar) (p.shift.readerType atomTy)
     rw [Formula.shift,Formula.readerTypeRename]
@@ -214,6 +229,40 @@ theorem Formula.realRename (op : Op) (R : Candidate) (A : AtomReal)
     have e : numExtend n ν ∘ liftRen r = numExtend n (ν ∘ r) := by
       funext i; cases i <;> rfl
     rw [e]
+
+theorem argNatSubst (ν : Nat → Nat) (s : Nat → Argument) (a : Argument) :
+    argNat ν (a.subst s)=argNat (fun i => argNat ν (s i)) a := by cases a <;> rfl
+
+theorem Formula.realSubst (p : Formula) (s : Nat → Argument) (op : Op)
+    (R : Candidate) (A : AtomReal) (ν : Nat → Nat) :
+    (p.subst s).real op R A ν=p.real op R A (fun i => argNat ν (s i)) := by
+  induction p generalizing ν s with
+  | atom i xs => simp [Formula.subst,Formula.real,List.map_map,Function.comp_def,argNatSubst]
+  | bot => rfl
+  | imp p q ip iq => simp [Formula.subst,Formula.real,ip,iq]
+  | all p ih =>
+    simp only [Formula.subst,Formula.real]
+    congr 1
+    funext n
+    rw [ih]
+    have he : (fun i => argNat (numExtend n ν) (liftArgSub s i))=
+        numExtend n (fun i => argNat ν (s i)) := by
+      funext i
+      cases i with
+      | zero => rfl
+      | succ i =>
+        change argNat (numExtend n ν) ((s i).rename Nat.succ)=argNat ν (s i)
+        rw [argNatRename]
+        rfl
+    rw [he]
+
+theorem Formula.realNumeral (p : Formula) (n : Nat) (op : Op)
+    (R : Candidate) (A : AtomReal) (ν : Nat → Nat) :
+    (p.atNumeral n).real op R A ν=p.real op R A (numExtend n ν) := by
+  rw [Formula.atNumeral,p.realSubst]
+  congr 1
+  funext i
+  cases i <;> rfl
 
 def RealEnv (op : Op) (R : Candidate) (A : AtomReal) (ν : Nat → Nat)
     (Γ : List Formula) (e : List Value) (numVar proofVar : Nat → Nat) (n : Nat) : Prop :=
@@ -282,6 +331,10 @@ theorem Proof.compileReal {Γ p} (d : Proof Γ p) (op : Op)
     rw [e']
     exact evalNumApp (ih _ _ _ _ ⟨fun i hi => henv.1 i (Nat.lt_of_lt_of_le hi (Nat.le_max_left _ _)),henv.2⟩)
       (.var (henv.1 v (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_max_right _ _))))
+  | @allENum G p n d ih =>
+    change RealComp op ((p.atNumeral n).real op R A ν) (.app (d.compile numVar proofVar) (.num n)) e
+    rw [p.realNumeral]
+    exact evalNumApp (ih _ _ _ _ henv) .num
   | @shiftVars G p d ih =>
     change RealComp op (p.shift.real op R A ν) (d.compile (numVar ∘ Nat.succ) proofVar) e
     rw [Formula.shift,Formula.realRename]

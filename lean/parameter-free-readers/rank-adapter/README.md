@@ -14,3 +14,5 @@ that abstract strategy, which remains a separate simulation obligation.
 
 Strict standalone Lean 4.36.0 checking succeeded using the compiled
 public ordinal-analysis-mathlib and Mathlib v4.36.0 dependency closure.
+
+`OmegaCutRank.omegaCutActualRank` verifies the exact rank of the materialized reader’s actual chronological transcript tree, `Ordinal.omega0`. This is a base-cut demo, not a general positive-index finite-ID lower-bound compiler.

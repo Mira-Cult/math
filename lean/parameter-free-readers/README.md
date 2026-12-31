@@ -120,3 +120,5 @@ tower sequence. Limit words and successors are characterized in the
 intrinsic syntax. The [coding adapter](coding-adapter/ParameterFreeReadersCoding/BuchholzFiniteUnion.lean)
 provides exact PR recognition and comparison, plus a computable
 increasing cofinal sequence at every nonzero limit by code scanning.
+
+The materialized first conventional-cut reader is in `FuelInduction` and the coding adapter. It is a grade-zero failure-predicate TI instance, not an encoded finite-ID proof producer for positive m.

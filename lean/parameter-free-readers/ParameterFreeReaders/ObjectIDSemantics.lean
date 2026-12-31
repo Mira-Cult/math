@@ -46,6 +46,33 @@ theorem holdsRenameGeneric {A : Type} (M : Model A) (ν : Nat → A) (r : Nat �
       funext i; cases i <;> rfl
     rw [eq]
 
+theorem argValueSubst {A : Type} (M : Model A) (ν : Nat → A)
+    (s : Nat → Argument) (a : Argument) :
+    argValue M ν (a.subst s)=argValue M (fun i => argValue M ν (s i)) a := by cases a <;> rfl
+
+theorem holdsSubstGeneric {A : Type} (M : Model A) (ν : Nat → A)
+    (s : Nat → Argument) (p : Formula) :
+    holds M ν (p.subst s) ↔ holds M (fun i => argValue M ν (s i)) p := by
+  induction p generalizing ν s with
+  | atom j xs => simp [holds,Formula.subst,List.map_map,Function.comp_def,argValueSubst]
+  | bot => rfl
+  | imp p q ip iq => simp [holds,Formula.subst,ip,iq]
+  | all p ih =>
+    simp only [holds,Formula.subst]
+    apply forall_congr'
+    intro x
+    rw [ih]
+    have he : (fun i => argValue M (envExtend x ν) (liftArgSub s i)) =
+        envExtend x (fun i => argValue M ν (s i)) := by
+      funext i
+      cases i with
+      | zero => rfl
+      | succ i =>
+        change argValue M (envExtend x ν) ((s i).rename Nat.succ)=argValue M ν (s i)
+        rw [argRename]
+        rfl
+    rw [he]
+
 theorem derivesSound {Γ p} (d : Derives Γ p) {A : Type} (M : Model A) :
     ∀ ν, holdsContext M ν Γ → holds M ν p := by
   induction d with
@@ -68,6 +95,13 @@ theorem derivesSound {Γ p} (d : Derives Γ p) {A : Type} (M : Model A) :
     have eq : ν ∘ instRen v = envExtend (ν v) ν := by funext i; cases i <;> rfl
     rw [eq]
     exact ih ν hg (ν v)
+  | allENum n d ih =>
+    intro ν hg
+    apply (holdsSubstGeneric M ν (numeralSub n) _).mpr
+    have he : (fun i => argValue M ν (numeralSub n i))=envExtend (M.numeral n) ν := by
+      funext i; cases i <;> rfl
+    rw [he]
+    exact ih ν hg (M.numeral n)
   | shiftVars d ih =>
     intro ν hg
     apply (holdsRenameGeneric M ν Nat.succ _).mpr

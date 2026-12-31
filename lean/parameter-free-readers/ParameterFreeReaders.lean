@@ -8,3 +8,4 @@ import ParameterFreeReaders.ObjectIDSemantics
 import ParameterFreeReaders.ObjectIDCompiler
 import ParameterFreeReaders.StreamSemantics
 import ParameterFreeReaders.BuchholzFiniteUnion
+import ParameterFreeReaders.FuelInduction
