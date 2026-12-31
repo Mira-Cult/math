@@ -130,14 +130,15 @@ determined by the grade. For each fixed width they can be expressed
 in the matching arithmetic. The upper bound must hold for every
 choice of the digits, including untyped constructions.
 
-This is a hydra-style independence problem: each particular game
-is provably terminating in a theory, while the uniform assertion
-exceeds that theory. Buchholz's labelled hydras \cite{buchholz-hydra}
-provide a classical precedent. Our fixed rules are different:
-closures and address changes replace labelled tree pruning, and
-the ranks are characterized by the usual well-ordering norm at all
-finite orders of arithmetic. We do not give a traditional
-collapsing-function evaluation of that norm.
+This is a termination-independence problem: each fixed width is
+provably terminating in a theory, while the uniform controlled
+assertion exceeds that theory. Buchholz's labelled hydras
+\cite{buchholz-hydra} provide a classical precedent for the use of
+ordinals in such questions. Here closures and address changes
+replace labelled tree pruning. Our independence argument uses
+the contradiction reduction of Theorem~\ref{th:pra-contradiction};
+it does not establish that a stopping-time function eventually
+dominates every function provably total in the matching theory.
 
 \paragraph{The answer.}
 A derivation is a finite tree of inferences. The premises of an
@@ -1745,8 +1746,8 @@ Theorem~\ref{th:pra-contradiction}, without any source-proof or typing
 checker. A numerical seed $b=\langle d,\langle g',u\rangle\rangle$
 consists of the width, a grade field and a raw body ticket $u$;
 all natural numbers decode in this format. Initialize the private
-state and empty reversed digit list exactly as in step~4 of that
-proof. The numerical driver is total as a primitive-recursive
+state and empty reversed digit list as in step~4 of
+Appendix~\ref{app:pra-invariant}. The numerical driver is total as a primitive-recursive
 update, including on invalid codes: it emits a digit from the
 current instruction and adds it to the reversed list, with fixed
 arithmetic default values on unused or invalid fields. We always

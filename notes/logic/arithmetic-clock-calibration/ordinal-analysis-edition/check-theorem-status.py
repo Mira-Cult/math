@@ -48,11 +48,11 @@ def tex_scope(scope):
             if j<len(matches):
                 result.append(r"\nolinkurl{"+matches[j][0]+"}")
         protected[i]="".join(result)
-    return "".join(protected)
+    return "".join(protected).replace(r"\nolinkurl{", r"\leanloc{")
 
 out = [
     r"\footnotesize",
-    r"\begin{longtable}{@{}p{.23\linewidth}p{.16\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}@{}}",
+    r"\begin{longtable}{@{}p{.19\linewidth}p{.15\linewidth}>{\raggedright\arraybackslash}p{.58\linewidth}@{}}",
     r"\caption{Status of the numbered main theorems, propositions and corollaries. Internal locators refer to the final article numbering.}\label{tab:status}\\",
     r"\toprule Article and result & Status & Scope or named witness\\ \midrule\endfirsthead",
     r"\toprule Article and result & Status & Scope or named witness\\ \midrule\endhead",
@@ -70,18 +70,20 @@ def read_claim(source, n, folder, kind, lab, num, start, text):
     status, scope = prev["formalization_status"], prev["scope"]
     witness = prev.get("witness_url")
     link = (r" \href{" + witness + r"}{[source]}") if witness else ""
-    out.append(f"Article {n}, {names[kind]}~{num} & {status} & {tex_scope(scope)}{link}" + r"\\[2pt]")
+    prefix = "Introduction" if n==0 else f"Article {n}"
+    out.append(f"{prefix}, {names[kind]}~{num} & {status} & {tex_scope(scope)}{link}" + r"\\[2pt]")
     result = {"id":ident,"article":n,"kind":kind,"label":lab,"number":num,
-            "source":folder+"/manuscript.tex","line":source.count("\n",0,start)+1,
+            "source":"frontmatter.tex" if n==0 else folder+"/manuscript.tex","line":source.count("\n",0,start)+1,
             "statement":text.strip(),"formalization_status":status,"scope":scope,
             "source_sha256":hashlib.sha256(source.encode()).hexdigest()}
     if witness: result["witness_url"] = witness
     return result
 
-for n in range(1,7):
-    folder = next(root.glob(f"0{n}-*")).name
-    source = (root/folder/"manuscript.tex").read_text()
-    aux = (root/folder/"manuscript.aux").read_text()
+for n in range(0,7):
+    folder = "" if n==0 else next(root.glob(f"0{n}-*")).name
+    source_path = root/"frontmatter.tex" if n==0 else root/folder/"manuscript.tex"
+    source = source_path.read_text()
+    aux = source_path.with_suffix(".aux").read_text()
     nums = dict(re.findall(r"\\newlabel\{([^}]+)\}\{\{([^}]+)\}\{",aux))
     for m in re.finditer(r"\\begin\{(theorem|proposition|corollary)\}",source):
         end=source.index(r"\end{"+m[1]+"}",m.end())
@@ -117,7 +119,8 @@ evidence_title = "| Statement | Status | Evidence scope |"
 evidence_prefix = evidence_path.read_text().split(evidence_title,1)[0]
 markdown_rows = [evidence_title,"|---|---|---|"]
 for claim in claims:
-    name = f"Article {claim['article']}, {claim['kind'].capitalize()} {claim['number']}"
+    prefix = "Introduction" if claim["article"]==0 else f"Article {claim['article']}"
+    name = f"{prefix}, {claim['kind'].capitalize()} {claim['number']}"
     link = f"{claim['source']}#L{claim['line']}"
     scope = claim["scope"].replace("|", r"\|").replace("\n", " ")
     if claim.get("witness_url"): scope += f" [Source]({claim['witness_url']})"

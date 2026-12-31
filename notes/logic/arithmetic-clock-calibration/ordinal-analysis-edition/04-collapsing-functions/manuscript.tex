@@ -4,7 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,tikz,microtype}
 \usetikzlibrary{arrows.meta}
-\usepackage[pdftitle={Collapsing functions for finite-order arithmetic},
+\usepackage[pdftitle={Pure ordinal operators and collapsing functions for finite-order arithmetic},
  pdfauthor={Mira},colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \definecolor{ink}{RGB}{23,70,99}
 \newcommand{\op}[1]{\mathsf{#1}}
@@ -45,7 +45,7 @@
 \renewcommand{\topfraction}{.88}
 \renewcommand{\textfraction}{.08}
 \raggedbottom
-\hyphenation{Propositions unique-ness trans-la-tions equa-tions fill fills filling preserves intersections clauses marker markers}
+\hyphenation{Propositions unique-ness trans-la-tions equa-tions fill fills filling preserves intersections clauses marker markers typed directions its whole}
 
 \newcommand{\T}{\mathcal T}
 \newcommand{\leaf}{\bullet}
@@ -56,7 +56,7 @@
 \providecommand{\rrbracket}{\mathclose{]\!]}}
 
 
-\title{\bfseries Collapsing functions for finite-order arithmetic\\[2pt]
+\title{\bfseries Pure ordinal operators and collapsing functions for finite-order arithmetic\\[2pt]
 \large Pure ordinal operators and finite-support descent}
 \author{Mira}
 \date{December 2026}
@@ -87,8 +87,10 @@ in the corresponding theory, and every physical clock width embeds
 effectively into a cut. Its higher-type operands are the independently
 formed closed operator expressions, rather than ordinals in a previously
 named first-order hierarchy.
-Part II constructs two history-based Bachmann--Howard notations,
-transfers the object-PRA contradiction reduction to the raw
+Part II constructs two history-based Bachmann--Howard notations.
+There the argument operator already carries the calibrated strength;
+the collapse supplies the finite-support ordinal syntax and descent
+comparison rather than increasing the ceiling. We transfer the object-PRA contradiction reduction to the raw
 clock-native notation, and identifies five classical benchmarks in
 two separate argument alphabets.
 \end{abstract}
@@ -1455,6 +1457,7 @@ its raw cofinal child operations are \eqref{eq:iterative}; they
 admit a coherent normalization to increasing fundamental sequences.
 In particular $G(X)=T(1_I+X)$ is a total ordinal operation.
 \end{theorem}
+\paragraph{Formalization.} The raw branch, cofinality and ordinary-value laws are kernel-verified; the full polymorphic implementation is the remaining formalization in Article~7, Table~3.
 
 The comparison and cofinality proof gives all ordinal and
 numerical operations of this transformer. There is a typing
@@ -2184,6 +2187,7 @@ and does not run a typed computation. Comparisons across distinct
 expression domains have no asserted ordinal interpretation. In particular the labels of
 Theorem~\ref{th:orbitcal} may be taken in this syntax.
 \end{theorem}
+\paragraph{Formalization.} The structural position and recursive comparison witnesses are checked. Article~7 records the separate full higher-type evaluator obligation.
 \begin{proof}
 Use the following constructors; $i$ is a natural block number and
 $b$ is a recursively generated position:
@@ -2421,6 +2425,7 @@ law which preserves dilatorhood, in the sense of Freund
 uniform on supplied effective input records; the functors are
 defined on arbitrary set-coded inputs.
 \end{theorem}
+\paragraph{Formalization.} The functor and support laws have checked component instances; the arbitrary typed action interpretation is distinguished in Article~7.
 \begin{proof}
 Interpret opaque $I$ first as a predilator record: at finite
 orders give domain, comparison, support and relabelling maps,
@@ -3172,6 +3177,7 @@ initial segment $[0,\vartheta_g(\tau_g))$. In particular
             \boxed{\vartheta_\omega(\tau_\omega)=\alpha_\omega}.
 \]
 \end{theorem}
+\paragraph{Formalization.} The finite-marker and strict-comparison core is checked. Article~7 gives the scope of the terminal-value formalization.
 \begin{proof}
 Interpret natural constant $n$ by the collapse of $c_n$;
 induction gives $\vartheta_g(c_n)=n$. A nonconstant term replaces
@@ -3370,6 +3376,7 @@ term below the fixed endpoint for its width. This assignment
 uses the clock history only, without access to its typing
 certificate during execution.
 \end{theorem}
+\paragraph{Formalization.} Article~7 records the actual raw comparator and fixed-cut ordinary-collapse dictionaries and their distinct formalization scopes.
 \begin{proof}
 The terms using only widths at most $N$, throughout all their
 support subterms, form the initial segment corresponding to
@@ -3602,6 +3609,7 @@ second the full clock-native notation, with their respective literal
 finite-syntax comparisons. Both hold also for the equivalent
 primitive-recursive presentations.
 \end{theorem}
+\paragraph{Formalization.} The grade-zero fixed-cut source upper and the clock-native all-width source upper are checked at their respective scopes; see Article~7 for the higher-grade typed-cost source obligation.
 \begin{proof}
 Appendix~\ref{app:collapse-class-table} constructs a single coherent
 candidate-membership table at the extra sort for the exact
@@ -4401,9 +4409,9 @@ the proofs of the two bounds.
 
 \begin{theorem}[Autonomous operator closure]\label{thm:autonomous-closure}
 For each finite grade $g$ there is a computable increasing family
-of effective dilators $F_{g,n}$, with natural initial embeddings
+of effective dilators $\mathsf{Agg}_{g,n}$, with natural initial embeddings
 from stage $n$ into stage $n+1$, obtained by the pure order-operator
-formation rules defined below. Let $O_{g,n}=F_{g,n}(0)$ and
+formation rules defined below. Let $O_{g,n}=\mathsf{Agg}_{g,n}(0)$ and
 $O_g=\bigcup_n O_{g,n}$ using these inclusions. Then:
 \begin{enumerate}
 \item Each fixed $O_{g,n}$ has a fixed primitive-recursive
@@ -4423,9 +4431,14 @@ well-founded in $Z_\omega$.
 \end{theorem}
 
 \paragraph{What the closure assertion means.}
-The higher-type formulation is essential to the stated theorem:
-one quantifies over operators admitted by the grammar, not all
-external transformations of orders of a given type. Its type
+The higher-type formulation is essential: polymorphism and the grade
+of the operator vocabulary supply the type-level strength. A closed
+order expression is itself a nullary case, so closure under these
+expressions alone would simply restate their supremum. The content is
+that the stages are effective dilators, that formation and substitution
+are controlled by a single aggregate action per budget, and that the
+upper and lower comparisons hold. We quantify over operators admitted
+by the grammar, not arbitrary external transformations of orders. Its type
 formation is related to the reader language, but its constants have
 independent order-theoretic meanings and its terms cannot inspect
 an element, a proof or a computation history. The comparison and
@@ -4451,11 +4464,14 @@ and specialization, with the following constants:
   \op{sum} &: (N\to L)\to L.&
 \end{array}
 \]
-These mean the empty and singleton orders, ordered sum and product
-(right coordinate primary), nonincreasing finite exponent words,
+These mean the empty and singleton orders, ordered sum and ordinal
+product (right coordinate primary), nonincreasing finite exponent words,
 and the ordered sum indexed by $\N$, respectively. On well-orders
 the last two operations give $\omega^{\otp(X)}$ and
 $\sum_{n<\omega}\otp(F(\underline n))$.
+The product convention differs from the first-coordinate-primary
+polynomial label orders in Section~9; there the order is on labels,
+not the ordinal product.
 The operations are defined on linear orders, not just on already
 certified well-orders. There is no eliminator for $L$; in particular
 an operator cannot test the comparison or the elements of one of
@@ -4883,6 +4899,12 @@ and using that embedding proves the sum witness. This uses
 only the actual mathematical order operation.
 
 \paragraph{The aggregate construction.}
+The potential relation above is an external proof of the recursive
+embedding witness. The named-theory upper bound will use only the
+syntactic well-typedness of each fixed finite aggregate expression
+and the same-sort normalization argument. In particular, it does not
+require that the impredicative potential relation itself be represented
+in $Z_{g+2}$.
 Fix a grade $g$ and a budget $b$ on finite type signatures.
 A signature consists of a kind context $\Theta$, a
 variable context $\Gamma$, and a proper result type $A$.
@@ -5015,7 +5037,7 @@ there is no comparison of arbitrary functional denotations.
 \begin{proof}[Proof of Theorem~\ref{thm:autonomous-closure}]
 For each stage $n$ form the operator
 \[
- F_{g,n}(X)=\omega+
+ \mathsf{Agg}_{g,n}(X)=\omega+
    \sum_{b\le n}(U_{g,b}(X)+1).
 \]
 It uses exactly one aggregate operator at each budget, not a sum
@@ -5032,13 +5054,13 @@ These stages admit effective \emph{substitution closure}.
 For an admitted multi-variable action $A$ and finite cuts
 $n_1,\ldots,n_m$, the ordinary substituted action
 \[
- X\longmapsto A(F_{g,n_1}(X),\ldots,F_{g,n_m}(X))
+ X\longmapsto A(\mathsf{Agg}_{g,n_1}(X),\ldots,\mathsf{Agg}_{g,n_m}(X))
 \]
 has a finite formation whose normalized type signatures and
 depth are covered at a computable budget $r$.
 The universal aggregate theorem embeds its whole order into
 $U_{g,r}(X)$ and hence naturally below the separator of stage
-$r$ in $F_{g,r}(X)$. Likewise any finite closed higher-type
+$r$ in $\mathsf{Agg}_{g,r}(X)$. Likewise any finite closed higher-type
 application produces an admitted formation and its aggregate.
 No individual output orders of the substituted action have
 to be calculated or inserted as separate blocks.
@@ -5071,7 +5093,9 @@ codes of the successive prefixes
 Every consecutive pair descends in $\HH_{g,d}$, since proper
 extensions precede their prefixes. The first-failure
 theorem implies that the resulting dialogue prefix is
-nonterminal. At that prefix use the address of the question
+nonterminal. For the empty history the single legal input
+$\mathrm{code}([])$ cannot give a failed comparison: two inputs
+are needed. At that prefix use the address of the question
 in $E(t)$ from (*): each supplied reply enters the left
 summand and selects its reply number, and the final address
 is the right singleton. Extension of a history therefore
@@ -5080,13 +5104,16 @@ first differing physical digit also orders the first differing
 reply codes: the literal word coding
 $\mathrm{code}(a::w)=1+\pi(a,\mathrm{code}(w))$, where
 $\pi$ is the Cantor pairing, is strictly increasing in
-the appended digit for any fixed common prefix. Thus the
-two lexical comparisons agree. Distinct histories give
+both coordinates. Indeed, write each forward word by consing its
+first digit onto the remaining word; with a common prefix, comparing
+the next digit first at the innermost varying pair and then propagating
+the strict comparison through the fixed outer pairs gives the stated
+increase. Thus the two lexical comparisons agree. Distinct histories give
 distinct addresses. Map the invalid history codes (which
 come numerically before all valid ones in $\HH_{g,d}$)
 to their numerical positions in the common initial $\omega$.
-Obtain a budget $b$ covering the formation signatures of
-$E(t)$ after weakening to the one-order-variable context.
+Obtain a budget $b$ covering the formation signatures and formation
+depth of $E(t)$ after weakening to the one-order-variable context.
 The universal aggregate witness embeds its actual order
 recursively into $U_{g,b}(0)$. Compose this map with the
 structural dialogue-address map and the stage inclusion.
@@ -5103,7 +5130,9 @@ The width norms are cofinal by Article~2, so these embeddings
 give the reverse bound. The increasing union of the cutoffs
 has order type exactly $\alpha_{g+2}$.
 
-For the closure-point assertion, let $S_g$ be the set of
+The closure statement is a consequence of effective aggregation and
+substitution, not an additional independent calibration bound. Let
+$S_g$ be the set of
 ordinary order types of the independently formed closed
 expressions. Its supremum is the same, since every closed
 expression embeds into one aggregate stage and every
@@ -5175,8 +5204,9 @@ by ordinal summation, rather than a primitive mimicking a
 numerical request.
 
 The hierarchy in Theorem~\ref{thm:autonomous-closure}
-describes the ordinal by independently specified operations
-on orders, and not by listing well-ordering proofs.
+defines its orders independently of readers and proofs. Its two
+calibration arguments use readers, but their target orders are
+formed solely by the order operations.
 The calculus of higher-kind abstraction is part of the
 operator vocabulary. Each stage is a single aggregate action
 formed by joining its rule alternatives before application.

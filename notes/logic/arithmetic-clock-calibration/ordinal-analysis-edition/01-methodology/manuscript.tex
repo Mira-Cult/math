@@ -124,7 +124,7 @@ than the equation $|\PA|=\varepsilon_0$. It assigns ordinals to
 proofs by a definite rule, shows why a reduction lowers the ordinal,
 and makes this argument over a weak base. Each of these is a
 separate achievement. The reuse of the same ordinal in Goodstein's
-theorem~\cite{kirbyparis} is also instructive: replacing the base
+theorem~\cite{goodstein,kirbyparis} is also instructive: replacing the base
 in hereditary base notation with $\omega$ gives a descending
 ordinal sequence even while the integers may grow. The ordinal
 explains termination rather than estimating a finite running time.
@@ -334,9 +334,11 @@ position of its grade root is exactly $\alpha_{g+2}$.
 Theorem~7.2 gives a complementary controlled-reply
 $\Pi^0_2$ termination sentence at each grade, using the chosen
 primitive-recursive driver.
-Natural restrictions of the same rules recover smaller
-classical ordinals. These are positive structural tests, not a
-general criterion that rules out every disguised proof list.
+The arrow-only restriction of the clock recovers $\varepsilon_0$.
+A separately defined parameter-free reader language recovers
+$\psi_0(\Omega_\omega)$; it is not a restriction of the clock's
+transition table. Both are positive structural tests, not a general
+criterion that rules out every disguised proof list.
 
 The clock, the left-distributive charts, the pure ordinal
 expressions and the history-based collapsing terms have distinct
@@ -1971,21 +1973,37 @@ the third theory. Let $D_0$ be a singleton well-order and let
 $D_{j+1}$ consist of finite weakly decreasing lists from $D_j$, with
 lexicographic comparison, proper prefixes smaller. These orders have
 uniform primitive-recursive syntax and comparison and external types
-$\omega_j$. In $A$ one proves uniformly that $\WO(D_j)$ implies
-$\WO(D_{j+1})$. Given a descending sequence of lists, a stable prefix
-forces a nonincreasing sequence of next entries. After a prefix has
-stabilized, no later list can end at that prefix: the next strictly
-smaller list could not still extend it. The sequence of next entries must
-stabilize by $\WO(D_j)$; otherwise the successive drops, formed by
-arithmetic comprehension, give a descent. Each length has a unique stabilized prefix: two alleged
-prefixes of that length must agree on any list after both
-stabilization times. Arithmetic induction on prefix length
-proves $\forall k\exists!p\,\mathsf{Stab}(k,p)$ for the arithmetical
-stabilization predicate. Arithmetical comprehension then forms
-the graph of the unique infinite sequence of stable entries. This sequence must itself drop infinitely often: if it were
-constant from some position, take an actual list after that prefix
-stabilizes and a later list with a stabilized prefix longer than that
-list. The latter cannot be smaller. This proves the uniform implication.
+$\omega_j$. In $A$ a numerical linear order is well-founded exactly when each
+nonempty set of its elements has a least element: a set without a
+least element yields a descending sequence by choosing the least code
+of a smaller element at each step, and the range of a descending
+sequence has no least element. Both constructions use arithmetic
+comprehension.
+
+Here is the uniform successor argument in the minimum formulation.
+Suppose a nonempty set of words in $D_{j+1}$ has no least member.
+Call a prefix class bad if it is nonempty, contains all members
+beginning with a fixed prefix whose remaining suffix is empty or
+begins with an entry at most $e$, and has no least member. The empty
+prefix and the head of any member give a bad class. The preceding
+alphabet's minimum principle, applied to the arithmetically defined
+set of bad bounds, gives a least possible bound $e$. In a bad class
+at that bound, every remaining suffix must be nonempty and begin
+with $e$: an empty suffix would be least, and a smaller head gives
+a nonempty initial subclass without a least member at a smaller
+bound. Choose the least number $m$ of initial occurrences of $e$
+among the suffixes, and a member achieving it. All smaller members
+in the class have those same $m$ occurrences; fewer contradict
+minimality and more would make the word larger. If the chosen
+suffix ends there, the member is least. Otherwise refine the
+prefix by those $m$ occurrences and bound the next entry by
+the chosen member's next head, strictly below $e$. This new
+class is nonempty, contains every smaller member of the original
+class, and has no least member. This contradicts leastness of $e$.
+All prefix, count and bound tests are arithmetical; the two
+comprehensions and least-number induction therefore give a
+uniform proof in $A$ of the successor minimum principle, or
+equivalently $\WO(D_j)\to\WO(D_{j+1})$.
 The usual hereditary ordinal readout decreases at every positive
 Goodstein step; the terms of the run from input $n$ lie in $D_{n+2}$.
 Indeed the initial tower is in that alphabet, the alphabets embed
@@ -1995,15 +2013,17 @@ These are bounded syntax and arithmetic induction arguments.
 A nonterminating run would give an arithmetic descent in $D_{n+2}$.
 
 Inside $A+\Omega(A)$ the model's satisfaction real verifies the base
-well-order, the quantified closure implication and the implication
-from $\WO(D_{n+2})$ to the $n$th first-zero assertion. Arithmetic
-induction on the encoded satisfaction statements now gives every
-$D_j$ well founded \emph{in that model}. Hence the model satisfies
-$C$, which is arithmetic and transfers to the shared numbers. No
-ambient induction on the well-ordering formulas has been used. The
-induction predicate is arithmetic satisfaction of the fixed formula
-$\WO(D_j)$ with number assignment $j$. Arithmetic absoluteness follows
-from compositional satisfaction over the shared number operations and
+minimum principle and the quantified successor implication. Arithmetic
+induction on satisfaction of this fixed formula with number assignment
+$j$ yields the minimum principle for every $D_j$ \emph{in that model}.
+If a native run from $n$ never reached zero, arithmetic comprehension
+in the model would produce the range of its strictly decreasing
+ordinal markers in $D_{n+2}$. This range is nonempty and has no least
+member, a contradiction. Hence the model satisfies $C$, which is
+arithmetic and transfers to the shared numbers. No ambient induction
+on well-ordering formulas and no absoluteness of set-quantified
+well-foundedness are used. Arithmetic absoluteness follows from
+compositional satisfaction over the shared number operations and
 applies uniformly to the fixed formula expressing totality of program $e$.
 
 The same coded model is therefore a model of $S=A+C$. Its satisfaction
@@ -2798,6 +2818,7 @@ D.~Fern\'andez-Duque and A.~Weiermann,
 \bibitem{gentzen} G. Gentzen, \emph{Die Widerspruchsfreiheit der reinen Zahlentheorie},
 Mathematische Annalen 112 (1936), 493--565.
 \url{https://doi.org/10.1007/BF01565428}.
+\bibitem{goodstein} R. L. Goodstein, \emph{On the restricted ordinal theorem}, The Journal of Symbolic Logic 9 (1944), 33--41.\url{https://doi.org/10.2307/2268019}.
 \bibitem{kirbyparis} L. Kirby and J. Paris, \emph{Accessible independence results for Peano arithmetic},
 Bulletin of the London Mathematical Society 14 (1982), 285--293.
 \url{https://doi.org/10.1112/blms/14.4.285}.
@@ -2830,7 +2851,7 @@ Annals of Pure and Applied Logic 28 (1985), 33--71.
 \href{https://github.com/Mira-Cult/math/tree/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/pa-stock-reader}{Exact source compiler, admission and resource-cap theorems}. Article~2 gives the ordinal calibration.
 \bibitem{algebra} Mira, \emph{Ordinal Ranks in Left-Distributive Binary-Tree Algebras} (2026), Article 3 of this edition.
 \href{https://github.com/Mira-Cult/math/tree/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/algebraic-ordinal-analysis}{Paper and formalization workspace}.
-\bibitem{collapse} Mira, \emph{Collapsing Functions for Finite-Order Arithmetic} (2026), Article 4 of this edition.
+\bibitem{collapse} Mira, \emph{Pure Ordinal Operators and Collapsing Functions for Finite-Order Arithmetic} (2026), Article 4 of this edition.
 \href{https://github.com/Mira-Cult/math/tree/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/collapsing-ordinal-notation}{Mathematical proof and formalization}.
 \href{https://github.com/Mira-Cult/math/blob/main/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/04-collapsing-functions/manuscript.tex}{Article source}.
 \bibitem{arai} T. Arai, \emph{An ordinal analysis of $\Pi_N$-Collection}.

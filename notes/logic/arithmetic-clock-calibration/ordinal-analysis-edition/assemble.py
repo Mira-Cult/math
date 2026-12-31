@@ -12,7 +12,7 @@ ARTICLES=[
  "Universal graded clock, exact calibration and the arithmetic floor."),
 ("03-left-distributive-charts","Ordinal Ranks in Left-Distributive Binary-Tree Algebras",
  "Intrinsic chart orders, direct same-sort bounds and the algebraic rank theorem."),
-("04-collapsing-functions","Collapsing Functions for Finite-Order Arithmetic",
+("04-collapsing-functions","Pure Ordinal Operators and Collapsing Functions for Finite-Order Arithmetic",
  "Pure ordinal algebra, iterative collapse, fixed-position syntax and proof descent."),
 ("05-reading-strategies","Optimal Reading Strategies for Well-Ordering Problems",
  "Exact lower bounds on every correct strategy, batching and proof-producing readings."),

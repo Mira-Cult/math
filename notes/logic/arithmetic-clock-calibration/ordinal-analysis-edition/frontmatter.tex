@@ -42,7 +42,12 @@ and the ordinal rank of its tree of plays measures where the edge is.
 This edition develops that measurement for every finite order of
 arithmetic, starting with full second-order arithmetic. It connects
 the game to proofs, to left-distributive algebra, to operations on
-ordinals and to the cost of searching a well-order. It gives a direct order-operator description of the ordinal and identifies a more restrictive classical notation problem.
+ordinals and to the cost of searching a well-order. The central result is an
+exact characterization of the proof-theoretic ordinals by independently
+specified rules and effective proof reductions. The order-operator
+hierarchy gives these ordinals a notation in a finite-kind algebra; it
+does not identify them with a previously named first-order collapsing
+hierarchy.
 \section{From Gentzen to second-order arithmetic}
 In 1936 Gentzen~\cite{gentzen} proved the consistency of first-order
 arithmetic by assigning ordinals to proofs and showing that a
@@ -122,7 +127,7 @@ compiler, which returns a width $d'$ with
 Understanding one width produces a clock that outgrows it.
 The family of all widths is cofinal by the theorem; no assumption
 that repeated recompilation from one starting width is cofinal is needed.
-\section{Why this is an ordinal analysis}
+\section{The proof-theoretic content}
 An ordinal analysis in Gentzen's tradition explains a theory's strength by
 a descending process. The game supplies the parts of such an
 explanation.
@@ -223,8 +228,9 @@ Full game, grade $g$ (supremum) & $\alpha_{g+2}$ & Article~2, Thm.~1.1\\
 \end{center}
 
 The second line is the classical ordinal of $\Pi^1_1\text{-}\mathsf{CA}_0$.
-It is obtained by a syntactic restriction on types, with an upper
-bound for every program in the restricted language. The third is the
+It is obtained in a separate parameter-free reader language, with an upper
+bound for every program in that language. In contrast, the first line
+is a restriction of the actual clock transition rules. The third is the
 ordinal of $\mathsf{ID}_\omega$. It is the value of an explicit
 expression, so the bottom grade already passes the strongest of the
 ``Big Five'' subsystems and continues upward.
@@ -301,7 +307,7 @@ of $\H_{0,d}$ into a specified finite stage $O_n$.
 \end{enumerate}
 The construction and both comparisons are uniform across the finite
 grades, so the same result holds for $\Z_k$ and the finite-order union.
-\begin{proposition}
+\begin{proposition}\label{prop:operator-calibration}
 Any such presentation at $\Z_2$ satisfies $\otp(O)=\alpha_2$.
 \end{proposition}
 \begin{proof}
@@ -312,9 +318,11 @@ $\otp(O)\ge\otp(\H_{0,d})$ for every $d$, and these types are cofinal
 in $\alpha_2$ by Theorem~\ref{thm:main}.
 \end{proof}
 
-The substance of Theorem~13.1 is not this final comparison of
-suprema but the formation of the operators and the proof of (a)
-and (b). A listing constructed from arithmetic proofs can have the
+The substance of Theorem~13.1 is the effective aggregation of
+finite-kind operator formations and the proof of (a) and (b), not the
+final comparison of suprema. The least-closure statement follows from
+those formation and substitution properties; closure under the already
+admitted closed terms, by itself, would only restate their supremum. A listing constructed from arithmetic proofs can have the
 two comparison properties, as Proposition~\ref{prop:list} illustrates.
 The order-operator grammar instead acts on arbitrary linear orders
 with finite support. Its aggregate stages are computed from type
@@ -325,7 +333,8 @@ reader interpretation, after the target has already been defined.
 There is a precise distinction between this result and the familiar
 descriptions of $\varepsilon_0$ or $\Gamma_0$. Our higher-type
 arguments are the admitted closed operator expressions; their finite
-kinds are part of the generating vocabulary. Thus this is a closure
+kinds are part of the generating vocabulary. Higher-kind polymorphism is a source of the strength of this algebra,
+as in higher-type order functoriality. Thus this is a closure
 point for an independently specified \emph{higher-type} algebra,
 not an identification with a fixed point of a previously standard
 first-order collapsing hierarchy. Why that distinction matters is
