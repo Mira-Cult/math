@@ -1,41 +1,72 @@
-# Fixed-stage aggregate traversal in finite-order arithmetic
+# Fixed-stage aggregate order in finite-order arithmetic
 
-This optional source adapter leaves pure operator formation and ordinary order semantics in [aggregate-436](../aggregate-436/). It gives a literal accepted Stock proof for the all-step numerical receipt order of the auxiliary traversal of each exact synthesized stage.
+The pure operator grammar, evaluator, and structural address order live
+independently in [aggregate-436](../aggregate-436/). This optional adapter
+proves their finite-order arithmetic upper bound using a literal primitive
+recursive numerical presentation with finite receipts.
 
-* `stageTraversalComp`: actual computation candidate in every Henkin model of the indicated grade.
-* `stageTraversalStock`: for every successful fixed ordinary stage synthesis at grade (g), there exists an accepted object-(Z_{g+2}) proof of the literal traversal receipt well-order sentence.
+## Exact stage order and object-theory well-foundedness
 
-This proves normalization of the traversal, not yet the source-language well-foundedness of the structural address order of the pure stage (Article 4, Theorem 13.1(i)). The structural order remains defined independently of the traversal. The generic constructor closure and traversal transport modules do not assume the desired order well-foundedness, but the specific numerical address/receipt bridge is a distinct remaining theorem.
+Import `TraversalStageOrderIso`. The main result is
+`NativeLongAsk.OrderSemantic.TraversalPositionHost.fixedPureStageOrderIso`.
+For each successful synthesis
+`(semanticAlgebra g).synth b b OrderFormation.root = some p`, there exist
+a source code `q` and a bijection
+```
+e : (potentialOrder p).Carrier → {r : Nat // unary (validPosition q) r = 1}
+```
+such that
+```
+test (paddedPositionBefore q) (e a).val (e b).val = 1
+  ↔ (potentialOrder p).lt a b
+```
+and there exists an actual accepted Stock proof:
+```
+∃ proof : Pf,
+  infer (Ctx.empty (g+2)) proof =
+    some ⟨[], [WO (formula (paddedPositionBefore q))]⟩
+```
+The accepted well-order sentence concerns the **all-natural-number padded
+comparison**. The order isomorphism concerns its **valid canonical receipt
+subtype**, exactly the independently defined pure structural stage order.
+Invalid receipt codes form an initial numerically ordered block; they are
+not additional positions in the pure order.
 
-The exact host traversal bridge also provides:
-* `TraversalEval`: `SRun.traversalEval` and `pureEvalTraversal` realize the independent pure evaluator by silent selected source steps.
-* `TraversalTags`: actual Church selection and binary/indexed child traces.
-* `TraversalObservations`: `ConstructorOf.observed` and `ChildOf.observed` yield the exact tag/child reply traces for the six pure ground constructors; `ReplyRun.native` lifts each erased trace to the actual selected syntax.
+The pure order meaning is unchanged. The adapter chooses least receipts
+for addresses using actual selected child/tag computations solely to give
+an elementary numerical presentation. There is no source-proof roster in
+stage synthesis and no assumed stage well-foundedness in the proof.
 
-These observations are host exactness results. The specific arbitrary-model local constructor and comparison bridge remains separate.
+## Checked construction
 
-Lean 4.36.0; import `StageTraversalStock` or `TraversalObservations`.
+* `StageTraversalStock`: `stageTraversalComp`, `stageTraversalStock` prove
+  the actual auxiliary traversal's computation and numerical receipt-order
+  well-foundedness in the named finite-order source theory.
+* `TraversalEval`, `TraversalTags`, `TraversalObservations`: the pure
+  evaluator is realized by actual silent selected source execution;
+  constructor tags and child reply traces are exact.
+* `TraversalPathReceipt`, `TraversalPathExactness`: actual finite path
+  acceptance, labels, and last-reply observation, with model-side dependency
+  reachability.
+* `AddressModelOrderCore`, `ExponentModelClosureCore`,
+  `TraversalPositionReceipt`, `TraversalPositionStock`: the literal PR
+  structural comparison and flat backward-referencing row receipts are
+  interpreted in each relevant arbitrary Henkin model. Internal induction
+  and local constructor closure yield
+  `NativeLongAsk.OrderSemantic.TraversalPosition.fixedStageStock`.
+  Product comparison orders the second factor first, matching the actual
+  pure structural comparator.
+* `TraversalObservationReceipts`: canonical actual tag/child paths exist
+  and agree with the pure ground constructor.
+* `TraversalPositionHost`: local row checks, full receipt acceptance,
+  and extension preserving all earlier child references are exact.
+* `TraversalStageOrderIso`: every true pure valid address has an accepted
+  flat receipt (`receiptComplete`), every accepted flat receipt names a
+  true address (`receiptSound`), least receipts are unique, and comparison
+  is preserved and reflected. `fixedPureStageEmbedding` gives the upper
+  embedding; `fixedPureStageOrderIso` additionally gives the exact
+  valid-subtype isomorphism and the accepted object-(Z_{g+2}) proof.
 
-
-## Literal fixed-stage numerical position theorem
-
-Import `TraversalPositionStock`. The actual independent stage synthesis
-`ordinarySemanticStage g b = some t` implies that the Stock checker accepts
-an object-(Z_{g+2}) proof of the well-order sentence for
-`paddedPositionBefore (tmCode (OrderTraversal.traversal t))`
-(`NativeLongAsk.OrderSemantic.TraversalPosition.fixedStageStock`).
-
-The numerical order is explicit: canonical tag and selected-child path receipts,
-flat lists of backward-referencing constructor rows, least receipt per address,
-and the actual pure address comparator. Invalid positions form an initial
-numerically ordered block. The proof is in every relevant Henkin model, using
-source dependency induction, internal numerical induction, and the local sum,
-product, indexed-sum and exponent closure arguments; the product comparison
-orders the second factor first, exactly as the pure structural comparator.
-
-`TraversalPathExactness` checks source-acceptance correspondence to actual
-selected steps, full finite receipt paths, selected-label projections, and
-the final query condition in the standard host semantics. The full flat
-position receipt equivalence to the independently defined pure address carrier,
-and the corresponding exact structural-order isomorphism, are separate from
-this literal numerical well-order proof. No such isomorphism is claimed here.
+Lean 4.36.0. This closes the named-theory fixed-stage upper of Article 4,
+Theorem 13.1(i), for this literal PR presentation of the actual pure
+structural order.
