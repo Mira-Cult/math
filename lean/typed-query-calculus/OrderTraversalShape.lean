@@ -61,6 +61,20 @@ theorem closedSub (t : Shape) (d : Nat) (f : Nat → Shape) (hf : ∀ i, ClosedA
   | spec b ih => exact ih d f hf
   | ask b ih => exact ih d f hf
 
+theorem closedSubBound {t : Shape} {d e : Nat} (h : ClosedAt d t) (f : Nat → Shape)
+    (hf : ∀ i, i<d → ClosedAt e (f i)) : ClosedAt e (t.sub f) := by
+  induction t generalizing d e f with
+  | var i => exact hf i h
+  | lam b ih =>
+    apply ih h
+    intro i hi; cases i with
+    | zero => simp [Shape.upSub,ClosedAt]
+    | succ i => exact closedRen (hf i (by omega)) (·+1) (fun j hj=>by omega)
+  | app a b ia ib => exact ⟨ia h.1 f hf,ib h.2 f hf⟩
+  | gen b ih => exact ih h f hf
+  | spec b ih => exact ih h f hf
+  | ask b ih => exact ih h f hf
+
 theorem renComp (t : Shape) (r s : Nat → Nat) :
     (t.ren r).ren s=t.ren (fun i=>s (r i)) := by
   induction t generalizing r s with
