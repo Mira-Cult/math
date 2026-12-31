@@ -29,10 +29,10 @@ abbrev hostOrder (r : PR 3) (p : Nat) (lin : HostLinear r p) : RelationalOrder w
     · exact .inl h
     · exact .inr (.inr h)
 
-variable {r : PR 3} {par : Nat} {lin : HostLinear r par}
+variable {r : PR 3} {par g : Nat} {lin : HostLinear r par}
 abbrev HLabel := CanonicalLabel (hostOrder r par lin) 0
 
-theorem canonicalCrossGood (a b : HLabel (lin:=lin)) :
+theorem canonicalCrossGood (a b : CanonicalLabel (hostOrder r par lin) g) :
     CrossGood r par a.support b.support (a.cross b) := by
   have h:=supportCompareCorrect (listSupport a.support a.increasing) (listSupport b.support b.increasing)
   constructor
@@ -50,12 +50,12 @@ theorem canonicalCrossGood (a b : HLabel (lin:=lin)) :
     change a.support[i]?=b.support[j]? at e
     exact congrArg (fun z : Option Nat=>z.getD 0) e
 
-def labelPayload (p : HLabel (lin:=lin)) : Nat :=
+def labelPayload (p : CanonicalLabel (hostOrder r par lin) g) : Nat :=
   match p.label with
   | .endpoint _=>0
   | .position t=>normalizedPath p.support t.path
 
-theorem acceptedLabel (p : HLabel (lin:=lin)) : Accepted0 (operator p.label) := by
+theorem acceptedLabel (p : CanonicalLabel (hostOrder r par lin) g) : (∃ a,infer g [] (operator p.label)=some a) := by
   have h:=p.toGrade.1.property
   have he : p.toGrade.1.val=operator p.label := by
     rw [←p.toGrade.operatorLabel,p.toGrade_label]
@@ -73,7 +73,7 @@ theorem endpointValidHost (e : Nat) : at1 (rootValidPR e) 0=1 := by
   change Aperture.PRA.at2 followPR (Aperture.PRA.S (nodeM 1 [Aperture.PRA.lit e])) (Aperture.PRA.at1 (mapAllPR eraseDecoratedPR) (0:Nat))≠Aperture.PRA.Z at hg
   rw [ite_eq_right hg];rfl
 
-theorem labelPayloadValid (p : HLabel (lin:=lin)) :
+theorem labelPayloadValid (p : CanonicalLabel (hostOrder r par lin) g) :
     at1 (rootValidPR (certSourceCode (operator p.label))) (labelPayload p)=1 := by
   rcases p with ⟨l,xs,hs,h⟩
   cases l with
@@ -98,7 +98,7 @@ theorem blockHost (r : PR 3) (p e a b : Nat)
   rw [ha,hb]
   simp only [show (Aperture.PRA.Z:Nat)=0 from rfl,show (1:Nat)≠0 by decide,ite_false]
 
-theorem labelSameOperatorStrict (a b : HLabel (lin:=lin))
+theorem labelSameOperatorStrict (a b : CanonicalLabel (hostOrder r par lin) g)
     (eq : operator a.label=operator b.label) (h : canonicalLT a b) :
     host3 (costBlockPR (certSourceCode (operator a.label)) r) par (labelPayload a) (labelPayload b)=1 := by
   have hb:=labelPayloadValid b
@@ -126,7 +126,7 @@ theorem labelSameOperatorStrict (a b : HLabel (lin:=lin))
       rw [eq] at proof
       exact normalizedPathStrict hc lin.irrefl proof hy.1.2 h
 
-theorem labelOperatorCases (a b : HLabel (lin:=lin)) (h : canonicalLT a b) :
+theorem labelOperatorCases (a b : CanonicalLabel (hostOrder r par lin) g) (h : canonicalLT a b) :
     operatorLT (operator a.label) (operator b.label) ∨ operator a.label=operator b.label := by
   unfold canonicalLT cmp at h
   have ha : weight a.label=certWeight (operator a.label) := rfl
