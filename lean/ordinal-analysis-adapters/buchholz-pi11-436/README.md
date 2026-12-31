@@ -21,3 +21,28 @@ the finite-cut induction proof and arithmetic structural facts translated
 into the same object calculus.
 
 Build with Lean 4.36.0 using lake build.
+
+## Literal finite proof transfer
+
+NamedProof implements the reusable capture-safe natural-deduction to
+named-variable Hilbert proof translation, with a deterministic formula
+generator. NamedAtoms instantiates its syntax contract using the
+finite-ID arithmetic ABI's actual primitive-recursive graph programs.
+The distinguished equality, successor and natural-order tags have
+direct object-arithmetic branches. TraceTransfer transports the actual
+retained finite proof trace, not its semantic reader interpretation.
+
+RowLeaves, LogicLeaves, TaggedLeaves, EqualityLeaves and NatLeaves
+derive the actual row closure and leastness, classical propositional
+logic, relational arithmetic induction, equality transport and the
+natural-order zero/successor split leaves.
+
+FiniteCutTransfer.cutFormulaOfResidual (namespace
+ParameterFreeReaders.ObjectID.Named) discharges the whole finite row
+bank in the original Pi11-CA0 Hilbert calculus when supplied literal
+proofs of the exact residual arithmetic roster, computed by
+cutResidual. This is a proof-transfer endpoint, not an unconditional
+fixed-cut well-ordering theorem: the remaining arithmetic instances
+must be proved in the object language, even though their standard-
+model truth and reader realization are already checked. No true
+universal formula is licensed as a new object axiom.
