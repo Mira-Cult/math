@@ -37,3 +37,5 @@ import FiniteOrderCollapsing.ClockNativeEmbedding
 import FiniteOrderCollapsing.Lazy.CostPositions
 import FiniteOrderCollapsing.Lazy.CostRawWellFounded
 import FiniteOrderCollapsing.Lazy.CostCanonical
+
+import FiniteOrderCollapsing.ClockNativeCuts

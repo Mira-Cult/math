@@ -47,3 +47,5 @@ import OrdinalAnalysis.AggregateSimple
 import OrdinalAnalysis.AggregateEnumeration
 
 import OrdinalAnalysis.OrdinaryBH
+
+import OrdinalAnalysis.IndexedReindex
