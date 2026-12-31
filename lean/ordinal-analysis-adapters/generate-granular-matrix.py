@@ -309,6 +309,12 @@ for key,name in {
     "Derivation.SemanticSoundness":"semanticSoundness",
     "Derivation.FixedModelSoundness":"fixedModelSoundness",
 }.items(): evidence(key,"ACA",exact_laver(aca_cert,name).replace("[✓]","[✓ Hilbert]"))
+aca_codecs="aca0-436/OrdinalAnalysisAdaptersACA0436/Codecs.lean"
+for key,name in {
+    "Realization.ProofCodec":"proofCodec",
+    "Realization.FormulaCodec":"formulaCodec",
+    "Realization.JudgmentCodec":"judgmentCodec",
+}.items(): evidence(key,"ACA",exact_laver(aca_codecs,name).replace("[✓]","[✓ numerical]"))
 buchholz_union = "parameter-free-readers-436/OrdinalAnalysisAdaptersParameterFree436/FiniteUnion.lean"
 evidence("Realization.RawArithmeticDecision","PiCA",exact_laver("parameter-free-readers-436/OrdinalAnalysisAdaptersParameterFree436/FiniteCuts.lean","cutEffective").replace("[✓]","[✓ Buchholz cut]")+" / "+exact_laver(buchholz_union,"countableEffective").replace("[✓]","[✓ finite-index union]"))
 evidence("Notation.OrderIsomorphism","PiCA",exact_laver(buchholz_union,"countableProvidesIso").replace("[✓]","[✓ finite-index union]"))
@@ -346,7 +352,7 @@ evidence("Derivation.ProofFamily","Clock",exact_laver(reflection,"nextProofFamil
 for key in ["Derivation.LiteralObjectDerivation","Justification.LiteralArithmeticDescent"]:
     evidence(key,"Clock",paper("https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean#L41"))
     if key=="Derivation.LiteralObjectDerivation":
-        theory[(key,"Clock")] += " / "+exact_laver(reflection,"controlledNextSort").replace("[✓]","[✓ next sort]")+" / "+exact_laver(reflection,"controlledConsistencyImplication").replace("[✓]","[✓ consistency implication]")
+        theory[(key,"Clock")] += " / "+exact_laver(reflection,"controlledNextSort").replace("[✓]","[✓ next sort]")+" / "+exact_laver(reflection,"controlledConsistencyImplication").replace("[✓]","[✓ consistency implication]")+" / "+exact_laver(reflection,"controlledStrictThreshold").replace("[✓]","[✓ fixed-grade threshold]")
     else:
         theory[(key,"Clock")] += " / "+exact_laver(reflection,"arithmeticDescent").replace("[✓]","[✓ canonical PRA]")
     evidence(key,"Laver",paper(PUBLIC+"laver-arithmetic-bridge/GraphMarkerOriginalDirect.lean#L44"))

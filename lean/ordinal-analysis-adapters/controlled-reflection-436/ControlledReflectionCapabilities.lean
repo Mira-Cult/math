@@ -43,6 +43,17 @@ theorem implicationProofFamily :
       (fun g => (g,conditionalFormula g)) :=
   ⟨fun g => nativeImplicationStock (by omega) g⟩
 
+/-- The exact same represented formula is derivable at the next sort and
+not derivable at the given sort, conditional only on consistency of
+that specified Stock calculus. No proof-data printer is asserted. -/
+theorem controlledStrictThreshold (g : Nat)
+    (consistent : ¬StockProvability.Logic.Prov (StockProvability.Checker.contradiction g)) :
+    (¬Capability.Derivation.LiteralObjectDerivation (stockPresentation (g+2))
+      ((stockPresentation (g+2)).closed (controlledFormula g))) ∧
+    Capability.Derivation.LiteralObjectDerivation (stockPresentation (g+3))
+      ((stockPresentation (g+3)).closed (controlledFormula g)) :=
+  GradedClockReflection.Threshold.strictThreshold g consistent
+
 namespace NativePRA
 open Aperture.Bridge Aperture.Code Aperture.PRA
 open Aperture.Graded.PrimitiveDescent
@@ -81,6 +92,7 @@ theorem arithmeticDescent (g : Nat) :
 
 end NativePRA
 
+#print axioms controlledStrictThreshold
 #print axioms controlledNextSort
 #print axioms controlledConsistencyImplication
 #print axioms nextProofFamily

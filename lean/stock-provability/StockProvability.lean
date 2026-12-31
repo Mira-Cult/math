@@ -15,3 +15,9 @@ import StockProvability.CanonicalInstantiation
 import StockProvability.RawProofTools
 import StockProvability.RawUniversal
 import StockProvability.InternalInstantiation
+import StockProvability.FormulaTemplate
+import StockProvability.TemplateProof
+import StockProvability.GraphTemplate
+import StockProvability.GraphRules
+import StockProvability.TemplateDefinability
+import StockProvability.PRGraphProof

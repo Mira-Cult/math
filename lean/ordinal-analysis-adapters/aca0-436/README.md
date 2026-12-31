@@ -22,3 +22,5 @@ compositional satisfaction real. The adapter does not assert semantic
 completeness, arbitrary nonstandard model soundness, PRA derivations,
 ordinal notation/calibration, or primitive-recursive numerical
 realization of checker operations.
+
+The `Codecs` module verifies canonical formula, proof, and judgment encodings and an exact executable raw numerical checker. Primitive-recursive realization of this numerical checker remains a separate obligation.

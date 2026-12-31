@@ -24,16 +24,18 @@ adapters.
   contradiction checker at every permitted source sort (in particular
   sort `g+2`).
 
-The package does not assert that the same-sort controlled sentence is
-unprovable. That further Gödel-II step needs the positive introspection
-law for this exact represented checker; it is not an endpoint of this
-release. Also, the represented computation uses the source's existing
+* Threshold: `strictThreshold g` gives source nonderivability at
+  sort `g+2` and literal accepted source derivability at sort `g+3`,
+  with exactly the ordinary source consistency premise. It uses the now
+  verified D1–D3 and diagonal of the exact represented native checker.
+
+The represented computation uses the source's existing
 least-relation PR formula; no syntactically arithmetical Π₂ formula bridge
 is claimed here.
 
 ## Verification
 
-All eight modules and umbrella were replayed with Lean 4.36.0 and
+All nine modules and umbrella were replayed with Lean 4.36.0 and
 `-DwarningAsError=true`, using actual dependency objects at public
 `758959da46ae9e6a96e8f4905ddf12b66160e561` and the independent
 StockProvability overlay. The NativeComplete closure has 599 distinct
