@@ -1,0 +1,32 @@
+# Effective embeddings into generated ordinal operators
+
+Optional Lean 4.36.0 / Mathlib adapter. The theory-neutral ordinal-analysis,
+pure aggregate syntax and semantics, and chronological clock libraries are
+unchanged.
+
+- `EffectiveAddressEmbedding` witnesses an embedding of actual structural
+  positions by an independent Mathlib partial-recursive code. It is total
+  on admitted source positions, reflects comparison and is injective.
+- `effectiveFormationMajorized` refines the original finite formation
+  synthesis and proves exact projection to the unchanged aggregate algebra.
+  The witness carries a single recursive higher-type evidence transformer;
+  the impredicative case uses a uniform dictionary-witness producer.
+- `effectiveEveryOrderEmbeds` closes the actual root context, including
+  addition, product, exponentiation and uniformly indexed sums, on the
+  existing pure ordinal expressions. It gives an actual recursive position
+  map to the independently generated finite stage.
+- `fixedClockRecursiveReceiptEmbedding` specializes to every fixed
+  grade and width of the original chronological clock. It gives a
+  generated finite stage, a canonical accepted evaluation receipt, an
+  actual Mathlib code total on all numerical history codes, injectivity,
+  admitted canonical least position receipts, and equality with the
+  original padded primitive-recursive comparison.
+
+The last theorem is pointwise in the grade and width. It does not yet
+assert one uniform stage/code-selection algorithm in those two parameters,
+a primitive-recursive final embedding, or named-object-theory
+well-foundedness of the cuts. The ordinary source map, independent
+structural comparator and receipt validators are the already published
+ones.
+
+All result theorems are stated under `NativeLongAsk.OrderSemantic`.
