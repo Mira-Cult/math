@@ -3359,7 +3359,7 @@ Every correct strategy's supplied transcript rank satisfies the exact child-succ
 <summary>Exact declaration and parameters</summary>
 
 ```lean
-abbrev Capability.Strategy.ExactStrategyRankRecursion {Rank : Type} (P : ReadingProblem) (le : Rank → Rank → Prop) (succ : Rank → Rank) (rank : P.Strategy → P.Transcript → Rank) : Prop :=
+abbrev Capability.Strategy.ExactStrategyRankRecursion {Rank : Type v} (P : ReadingProblem) (le : Rank → Rank → Prop) (succ : Rank → Rank) (rank : P.Strategy → P.Transcript → Rank) : Prop :=
   ∀ S, P.Correct S → Capability.Calibration.RankRecursion (P.step S) le succ (rank S)
 ```
 
@@ -3375,7 +3375,7 @@ A correct strategy with a witness in a nominated realization family minimizes in
 <summary>Exact declaration and parameters</summary>
 
 ```lean
-structure Capability.Strategy.RestrictedStrategyOptimality {Rank : Type}
+structure Capability.Strategy.RestrictedStrategyOptimality {Rank : Type v}
     (P : ReadingProblem) (le : Rank → Rank → Prop) (succ : Rank → Rank)
     (rank : P.Strategy → P.Transcript → Rank)
     (ranks : Capability.Strategy.StrategyRanks P le succ rank)
@@ -3414,7 +3414,7 @@ The initial rank of a nominated strategy is no larger than that of any correct s
 <summary>Exact declaration and parameters</summary>
 
 ```lean
-abbrev Capability.Strategy.StrategyLowerBound {Rank : Type} (P : ReadingProblem) (le : Rank → Rank → Prop) (rank : P.Strategy → P.Transcript → Rank) (optimal : P.Strategy) : Prop :=
+abbrev Capability.Strategy.StrategyLowerBound {Rank : Type v} (P : ReadingProblem) (le : Rank → Rank → Prop) (rank : P.Strategy → P.Transcript → Rank) (optimal : P.Strategy) : Prop :=
   ∀ S, P.Correct S → le (rank optimal []) (rank S [])
 ```
 
@@ -3424,13 +3424,13 @@ abbrev Capability.Strategy.StrategyLowerBound {Rank : Type} (P : ReadingProblem)
 
 A selected correct strategy with initial rank at most that of every correct strategy for the same problem. It uses the exact rank setup, but makes no assertion of an effective selector or an executable implementation.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L55-L61)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L56-L62)
 
 <details>
 <summary>Exact declaration and parameters</summary>
 
 ```lean
-structure Capability.Strategy.StrategyOptimality {Rank : Type} (P : ReadingProblem)
+structure Capability.Strategy.StrategyOptimality {Rank : Type v} (P : ReadingProblem)
     (le : Rank → Rank → Prop) (succ : Rank → Rank)
     (rank : P.Strategy → P.Transcript → Rank)
     (ranks : Capability.Strategy.StrategyRanks P le succ rank) where
@@ -3445,13 +3445,13 @@ structure Capability.Strategy.StrategyOptimality {Rank : Type} (P : ReadingProbl
 
 Combines well-foundedness and the exact rank-recursion laws for the actual trees of every correct strategy. This is the mathematical setup required to discuss strategy rank optimality.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L47-L51)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L48-L52)
 
 <details>
 <summary>Exact declaration and parameters</summary>
 
 ```lean
-structure Capability.Strategy.StrategyRanks {Rank : Type}
+structure Capability.Strategy.StrategyRanks {Rank : Type v}
     (P : ReadingProblem) (le : Rank → Rank → Prop)
     (succ : Rank → Rank) (rank : P.Strategy → P.Transcript → Rank) : Prop where
   wf : ∀ S, P.Correct S → WellFounded (P.step S)

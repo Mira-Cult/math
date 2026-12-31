@@ -17,3 +17,8 @@ import OrdinalAnalysis.Granular
 import OrdinalAnalysis.EffectiveComparison
 import OrdinalAnalysis.Adapters
 import OrdinalAnalysis.Transport
+import OrdinalAnalysis.ReadingAdversary
+import OrdinalAnalysis.Chronological
+import OrdinalAnalysis.PrivateWork
+import OrdinalAnalysis.FinitePosition
+import OrdinalAnalysis.BatchedUpper

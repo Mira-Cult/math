@@ -2,6 +2,7 @@ import OrdinalAnalysis.Notation
 
 set_option autoImplicit false
 namespace OrdinalAnalysis
+universe v
 
 /-- The task, allowed requests (e.g. individual vs batched positions),
 oracle replies and answer condition are given independently. The caller
@@ -44,7 +45,7 @@ def ReadingProblem.step (P : ReadingProblem) (S : P.Strategy)
 /-- External access to the rank for each correct strategy: the assignment
 must satisfy the actual query-tree recursion. Correctness alone does not
 assert well-foundedness of the union tree for an arbitrary oracle type. -/
-structure Capability.Strategy.StrategyRanks {Rank : Type}
+structure Capability.Strategy.StrategyRanks {Rank : Type v}
     (P : ReadingProblem) (le : Rank → Rank → Prop)
     (succ : Rank → Rank) (rank : P.Strategy → P.Transcript → Rank) : Prop where
   wf : ∀ S, P.Correct S → WellFounded (P.step S)
@@ -52,7 +53,7 @@ structure Capability.Strategy.StrategyRanks {Rank : Type}
 
 /-- An optimal rank among all correct deterministic strategies for the
 fixed problem and independently fixed rank interpretation. -/
-structure Capability.Strategy.StrategyOptimality {Rank : Type} (P : ReadingProblem)
+structure Capability.Strategy.StrategyOptimality {Rank : Type v} (P : ReadingProblem)
     (le : Rank → Rank → Prop) (succ : Rank → Rank)
     (rank : P.Strategy → P.Transcript → Rank)
     (ranks : Capability.Strategy.StrategyRanks P le succ rank) where
@@ -60,7 +61,7 @@ structure Capability.Strategy.StrategyOptimality {Rank : Type} (P : ReadingProbl
   correct : P.Correct strategy
   lower : ∀ S, P.Correct S → le (rank strategy []) (rank S [])
 
-theorem Capability.Strategy.StrategyOptimality.agree {Rank : Type} {P : ReadingProblem}
+theorem Capability.Strategy.StrategyOptimality.agree {Rank : Type v} {P : ReadingProblem}
     {le : Rank → Rank → Prop} {succ : Rank → Rank}
     {rank : P.Strategy → P.Transcript → Rank} {ranks : Capability.Strategy.StrategyRanks P le succ rank}
     (A B : Capability.Strategy.StrategyOptimality P le succ rank ranks) :

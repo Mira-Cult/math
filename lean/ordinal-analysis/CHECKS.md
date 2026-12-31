@@ -1,15 +1,16 @@
 # Checked scope of the ordinal-analysis capability API
 
-The public baseline is commit b2b8e04d29b2feb6ed19c098f61b4e7f83bea706. This release adds the 214 separately specified capability contracts and evidence matrix. It does not assert that every listed capability is installed for every theory.
+The 214-capability baseline is recorded in the public repository along with the separately specified contracts and evidence matrix. It does not assert that every listed capability is installed for every theory.
 
 ## Recorded verification
 
-- The core package and ten standalone domain imports were built and strictly checked with Lean 4.36.0 (the version used by the concrete public adapters); the unchanged core toolchain declaration remains 4.33.1, which was not independently replayed.
+- The core package and ten standalone domain imports were built and strictly checked with Lean 4.36.0 (the version used by the concrete public adapters); the earlier toolchain declaration was 4.33.1, which was not independently replayed. The current core declares and has been built with Lean 4.36.0.
 - Earlier 201-contract baseline: 60 build jobs, 158 granular axiom reports (156 axiom-free, standard-only otherwise). The concrete joint adapter passed 498 jobs and 32 standard-only axiom reports.
 - The source transport extension reached 212 IDs, with 19 standard-only transport axiom reports and 502-job component adapter regression.
 - The 213-ID exact-rank-selector extension passed 64 core build jobs and explicit host, recursive, numerical and object-certified toy examples. The 214th restricted-strategy contract and its projections were strictly checked additively against that baseline; all 214 canonical names were checked. No new full clean build at this last checkpoint is asserted.
-- The extensive Laver adapter import closure was not independently replayed in this capability pass.
-- This public packaging change leaves the checked Lean source declarations unchanged. The generator and public source links are independently checked at release. The concrete package dependencies remain at their specified toolchains.
+- The current core, including the universe-generalized strategy contracts and five new generic reading modules, passed a 74-job Lake build on Lean 4.36.0; the fresh reading closure passed 23 jobs. The concrete ordinary-ordinal reading module and three selected strategy dictionaries passed strict individual Lean checks against its actual imports and Mathlib v4.36.0. All 24 reported new endpoint axiom checks use only standard Lean axioms.
+- The optional concrete native Laver ordinal and chart dictionary modules passed strict Lean checks, but the extensive historic Laver arithmetic adapter import closure was not fully cold-replayed in this capability pass.
+- The current generator and source links are independently checked. The strategy generalization changes only the rank universe (the capability IDs are unchanged); the concrete libraries provide actual mathematical witnesses.
 
 ## Reproduce
 

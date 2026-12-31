@@ -9,6 +9,8 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 - [Algebraic interpretation and formalization](../algebraic-ordinal-analysis/README.md)
 - [Collapsing notation and worked examples](../../../../lean/finite-order-collapsing/)
 - [Methodology formalization](../ordinal-analysis-methodology/formalization/)
+- [Exact finite-batch optimality and ordinary rank bounds](../../../../lean/ordinal-analysis-mathlib/README.md)
+- [General object-PRA trace reduction](../../../../lean/original-seed-recoder/TRACE-REDUCTION.md)
 
 | Statement | Status | Evidence scope |
 |---|---|---|
@@ -78,16 +80,16 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 | [Article 4, Theorem 10.3](04-collapsing-functions/manuscript.tex#L4092) | Paper | Buchholz boundary, using cited collapsing inputs. |
 | [Article 4, Corollary 10.4](04-collapsing-functions/manuscript.tex#L4165) | Paper | Boundary separator at the specified notation prefix. |
 | [Article 4, Proposition 11.1](04-collapsing-functions/manuscript.tex#L4235) | Paper | Exact continuation substitution profile; extensional comparison obstruction. |
-| [Article 5, Theorem 3.1](05-reading-strategies/manuscript.tex#L175) | Paper | Minimum over every correct deterministic finite-batch strategy. |
+| [Article 5, Theorem 3.1](05-reading-strategies/manuscript.tex#L175) | Checked core | `OrdinalAnalysisMathlib.ReadingRanks.allInfiniteBatchRank`, `allInfiniteBatchOptimality`, `allInfiniteBatchFirst` prove the exact minimum over every correct deterministic nonempty finite-batch strategy, for every infinite numerical well-order. Canonical block coordinates constructed in `blockCopy`. |
 | [Article 5, Theorem 3.2](05-reading-strategies/manuscript.tex#L212) | Paper | Exact individual-query minimum, including finite-to-limit boundary. |
 | [Article 5, Theorem 4.1](05-reading-strategies/manuscript.tex#L348) | Paper | Oracle-relative finite batch optimality on any computable copy of omega+1, equivalent to effective finite position map. |
 | [Article 5, Corollary 4.2](05-reading-strategies/manuscript.tex#L419) | Paper | Exact oracle-relative batch dichotomy for the coded c.e. set example; individual-query optimum remains omega. |
 | [Article 5, Theorem 6.1](05-reading-strategies/manuscript.tex#L528) | Paper | Exact optimal chronology criterion. |
 | [Article 5, Theorem 7.1](05-reading-strategies/manuscript.tex#L598) | Paper | Cofinal family of actual certified orders, independent of the clock compiler. |
 | [Article 5, Corollary 7.2](05-reading-strategies/manuscript.tex#L655) | Paper | Exact minima spectra under the stated order convention. |
-| [Article 5, Proposition 7.3](05-reading-strategies/manuscript.tex#L704) | Paper | Bound when finite private work is counted; not a finite worst-case time cap. |
+| [Article 5, Proposition 7.3](05-reading-strategies/manuscript.tex#L704) | Checked core | `ReadingRanks.privateBounds` and `privateAbsorption` prove the two bounds and equality under absorption for actual ordinary ordinal well-founded ranks and arbitrary finite delays. |
 | [Article 6, Theorem 1.1](06-parameter-free-readers/manuscript.tex#L161) | Paper | Parameter-free reader calibration to the Buchholz ordinal; no exact checked endpoint claimed. |
 | [Article 6, Theorem 1.2](06-parameter-free-readers/manuscript.tex#L196) | Paper | Finite-level bounds between consecutive finite iterated-inductive-definition ordinals; no exact per-level upper equality claimed. |
 | [Article 6, Theorem 6.1](06-parameter-free-readers/manuscript.tex#L725) | Paper | Positive local-domain extension over all finite acyclic declarations; fixed-list bounds, finite-ID accessibility and effective labels. |
 | [Article 6, Theorem A.1](06-parameter-free-readers/manuscript.tex#L1264) | Paper | Effective labels on the paths of a supplied finite ID accessibility proof. |
-| [Article 7, Proposition 1](07-formalization/manuscript.tex#L200) | Paper | General trace-reduction lemma; literal source-specific object-PRA endpoints checked separately. |
+| [Article 7, Proposition 1](07-formalization/manuscript.tex#L200) | Checked core | `Aperture.PRA.TraceReduction.Protocol.byAppend` constructs the actual literal empty-context PRA descent derivation from the stated local invariant and append derivations, using reverse-history plus length PR encoding and the original forward comparator. |

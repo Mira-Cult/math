@@ -28,26 +28,26 @@ theorem Capability.Strategy.strategyCorrect_ofSeparate {P : ReadingProblem} {S :
 abbrev Capability.Strategy.AllCorrectStrategyTreesWF (P : ReadingProblem) : Prop :=
   ∀ S, P.Correct S → WellFounded (P.step S)
 
-theorem Capability.Strategy.wf_ofStrategyRanks {Rank : Type} {P : ReadingProblem} {le : Rank → Rank → Prop} {succ : Rank → Rank} {rank : P.Strategy → P.Transcript → Rank} (H : Capability.Strategy.StrategyRanks P le succ rank) : Capability.Strategy.AllCorrectStrategyTreesWF P :=
+theorem Capability.Strategy.wf_ofStrategyRanks {Rank : Type v} {P : ReadingProblem} {le : Rank → Rank → Prop} {succ : Rank → Rank} {rank : P.Strategy → P.Transcript → Rank} (H : Capability.Strategy.StrategyRanks P le succ rank) : Capability.Strategy.AllCorrectStrategyTreesWF P :=
   H.wf
 
-abbrev Capability.Strategy.ExactStrategyRankRecursion {Rank : Type} (P : ReadingProblem) (le : Rank → Rank → Prop) (succ : Rank → Rank) (rank : P.Strategy → P.Transcript → Rank) : Prop :=
+abbrev Capability.Strategy.ExactStrategyRankRecursion {Rank : Type v} (P : ReadingProblem) (le : Rank → Rank → Prop) (succ : Rank → Rank) (rank : P.Strategy → P.Transcript → Rank) : Prop :=
   ∀ S, P.Correct S → Capability.Calibration.RankRecursion (P.step S) le succ (rank S)
 
-theorem Capability.Strategy.rank_ofStrategyRanks {Rank : Type} {P : ReadingProblem} {le : Rank → Rank → Prop} {succ : Rank → Rank} {rank : P.Strategy → P.Transcript → Rank} (H : Capability.Strategy.StrategyRanks P le succ rank) : Capability.Strategy.ExactStrategyRankRecursion P le succ rank :=
+theorem Capability.Strategy.rank_ofStrategyRanks {Rank : Type v} {P : ReadingProblem} {le : Rank → Rank → Prop} {succ : Rank → Rank} {rank : P.Strategy → P.Transcript → Rank} (H : Capability.Strategy.StrategyRanks P le succ rank) : Capability.Strategy.ExactStrategyRankRecursion P le succ rank :=
   H.exact
 
-abbrev Capability.Strategy.StrategyLowerBound {Rank : Type} (P : ReadingProblem) (le : Rank → Rank → Prop) (rank : P.Strategy → P.Transcript → Rank) (optimal : P.Strategy) : Prop :=
+abbrev Capability.Strategy.StrategyLowerBound {Rank : Type v} (P : ReadingProblem) (le : Rank → Rank → Prop) (rank : P.Strategy → P.Transcript → Rank) (optimal : P.Strategy) : Prop :=
   ∀ S, P.Correct S → le (rank optimal []) (rank S [])
 
-theorem Capability.Strategy.lower_ofStrategyOptimality {Rank : Type} {P : ReadingProblem} {le : Rank → Rank → Prop} {succ : Rank → Rank} {rank : P.Strategy → P.Transcript → Rank} {R : Capability.Strategy.StrategyRanks P le succ rank} (H : Capability.Strategy.StrategyOptimality P le succ rank R) : Capability.Strategy.StrategyLowerBound P le rank H.strategy :=
+theorem Capability.Strategy.lower_ofStrategyOptimality {Rank : Type v} {P : ReadingProblem} {le : Rank → Rank → Prop} {succ : Rank → Rank} {rank : P.Strategy → P.Transcript → Rank} {R : Capability.Strategy.StrategyRanks P le succ rank} (H : Capability.Strategy.StrategyOptimality P le succ rank R) : Capability.Strategy.StrategyLowerBound P le rank H.strategy :=
   H.lower
 
 
 /-- Exact rank optimality among correct strategies carrying the chosen
 realization evidence. The evidence family is an open parameter, not
 an assertion of computability merely from a host function. -/
-structure Capability.Strategy.RestrictedStrategyOptimality {Rank : Type}
+structure Capability.Strategy.RestrictedStrategyOptimality {Rank : Type v}
     (P : ReadingProblem) (le : Rank → Rank → Prop) (succ : Rank → Rank)
     (rank : P.Strategy → P.Transcript → Rank)
     (ranks : Capability.Strategy.StrategyRanks P le succ rank)
@@ -57,7 +57,7 @@ structure Capability.Strategy.RestrictedStrategyOptimality {Rank : Type}
   realization : Realizes strategy
   lower : ∀ S, P.Correct S → Realizes S → le (rank strategy []) (rank S [])
 
-theorem Capability.Strategy.RestrictedStrategyOptimality.agree {Rank : Type}
+theorem Capability.Strategy.RestrictedStrategyOptimality.agree {Rank : Type v}
     {P : ReadingProblem} {le : Rank → Rank → Prop} {succ : Rank → Rank}
     {rank : P.Strategy → P.Transcript → Rank}
     {ranks : Capability.Strategy.StrategyRanks P le succ rank}
@@ -66,7 +66,7 @@ theorem Capability.Strategy.RestrictedStrategyOptimality.agree {Rank : Type}
     RankEquivalence le (rank A.strategy []) (rank B.strategy []) :=
   ⟨A.lower _ B.correct B.realization, B.lower _ A.correct A.realization⟩
 
-def Capability.Strategy.StrategyOptimality.restrict {Rank : Type}
+def Capability.Strategy.StrategyOptimality.restrict {Rank : Type v}
     {P : ReadingProblem} {le : Rank → Rank → Prop} {succ : Rank → Rank}
     {rank : P.Strategy → P.Transcript → Rank}
     {ranks : Capability.Strategy.StrategyRanks P le succ rank}
@@ -76,7 +76,7 @@ def Capability.Strategy.StrategyOptimality.restrict {Rank : Type}
     Capability.Strategy.RestrictedStrategyOptimality P le succ rank ranks Realizes :=
   ⟨H.strategy,H.correct,w,fun S h _ => H.lower S h⟩
 
-def Capability.Strategy.RestrictedStrategyOptimality.unrestricted {Rank : Type}
+def Capability.Strategy.RestrictedStrategyOptimality.unrestricted {Rank : Type v}
     {P : ReadingProblem} {le : Rank → Rank → Prop} {succ : Rank → Rank}
     {rank : P.Strategy → P.Transcript → Rank}
     {ranks : Capability.Strategy.StrategyRanks P le succ rank}
@@ -84,7 +84,7 @@ def Capability.Strategy.RestrictedStrategyOptimality.unrestricted {Rank : Type}
     Capability.Strategy.StrategyOptimality P le succ rank ranks :=
   ⟨H.strategy,H.correct,fun S h => H.lower S h trivial⟩
 
-theorem Capability.Strategy.RestrictedStrategyOptimality.lowerBound {Rank : Type}
+theorem Capability.Strategy.RestrictedStrategyOptimality.lowerBound {Rank : Type v}
     {P : ReadingProblem} {le : Rank → Rank → Prop} {succ : Rank → Rank}
     {rank : P.Strategy → P.Transcript → Rank}
     {ranks : Capability.Strategy.StrategyRanks P le succ rank}
