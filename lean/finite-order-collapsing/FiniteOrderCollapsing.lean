@@ -33,3 +33,5 @@ import FiniteOrderCollapsing.Numeric.LazyClosedSource
 import FiniteOrderCollapsing.ClockNative
 import FiniteOrderCollapsing.ClockNativeOperators
 import FiniteOrderCollapsing.ClockNativeEmbedding
+
+import FiniteOrderCollapsing.Lazy.CostPositions
