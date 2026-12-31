@@ -10,15 +10,15 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**219 independent capability IDs; 315 populated theory-profile cells.**
+**219 independent capability IDs; 325 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
 | PRA | 2 | 0 | 2 |
-| PA (ε₀) | 34 | 3 | 37 |
-| RCA₀ | 29 | 3 | 32 |
-| WKL₀ | 29 | 3 | 32 |
-| ACA₀ | 40 | 3 | 43 |
+| PA (ε₀) | 35 | 3 | 38 |
+| RCA₀ | 33 | 3 | 36 |
+| WKL₀ | 33 | 3 | 36 |
+| ACA₀ | 41 | 3 | 44 |
 | ATR₀ | 33 | 3 | 36 |
 | Π¹₁-CA₀ | 34 | 3 | 37 |
 | Π¹₁-CA + BI | 3 | 0 | 3 |
@@ -44,9 +44,9 @@ estimates, not the current matrix).
 | Analysis | Main verified interfaces |
 |---|---|
 | PRA | [Actual quantifier-free source calculus](pra-436/README.md), exact arbitrary-model soundness/completeness. |
-| PA | [ε₀ numerical notation and literal Hilbert certificates](pa-436/README.md); [ordinary ordinals, fundamental sequences and bounded cut elimination](pa-mathlib-436/README.md); [arbitrary-arity PR arithmetic formulas](../pa-logic/PALogic/PRRepresentation.lean). |
-| RCA₀, WKL₀, finite induction fragments | [Effective ω^ω/finite ω-tower notation cutoffs](pa-436/README.md). [Actual source proof checkers, numerical codecs and coded-model soundness](rca0-wkl0-436/README.md). Ordinal proof transfer remains separate. |
-| ACA₀ | [Actual arithmetic-comprehension Hilbert calculus and certificate checker](aca0-436/README.md); [ε₀ notation](pa-436/README.md). |
+| PA | [ε₀ numerical notation and literal Hilbert certificates](pa-436/README.md); [ordinary ordinals, fundamental sequences and bounded cut elimination](pa-mathlib-436/README.md); [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean); [arbitrary-arity PR arithmetic formulas](../pa-logic/PALogic/PRRepresentation.lean). |
+| RCA₀, WKL₀, finite induction fragments | [Effective ω^ω/finite ω-tower notation cutoffs](pa-436/README.md). [Actual source proof checkers, numerical codecs and coded-model soundness](rca0-wkl0-436/README.md). [Exact finite-power exhaustion and operations on the same ω^ω carrier](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean). Ordinal proof transfer remains separate. |
+| ACA₀ | [Actual arithmetic-comprehension Hilbert calculus and certificate checker](aca0-436/README.md); [ε₀ notation](pa-436/README.md), [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean). |
 | ATR₀ | [Actual Γ₀ Veblen notation](veblen-436/README.md), PR legality, comparison, operations, fundamental sequences and exhaustion; [actual ATR₀ source checker and coded-model soundness](analytical-436/README.md). |
 | Π¹₁-CA₀ classical notation | [Effective finite-index Buchholz cuts and countable union](parameter-free-readers-436/README.md); [independent ordinary ψ interpretation, including the full-alphabet ψ₀(Ωω) identity](buchholz-mathlib-436/README.md). [Actual Π¹₁-CA₀ source checker and coded-model soundness](analytical-436/README.md). [Literal well-ordering proofs for all positive finite Buchholz cuts](buchholz-pi11-proof-436/README.md). Not the full all-reader upper calibration. |
 | Π¹₁-CA + BI | [Actual textbook licensed infinitary proof theory](buchholz-proof-theory-436/README.md): embedding, cut-free proof existence, collapse and Π⁰₂ witness bounds. Distinct from Π¹₁-CA₀. |
@@ -77,7 +77,7 @@ distinguishes exact checked endpoints and completed paper proofs.
   is separate from the physical rank comparison.
 - **Collapsing:** [clock-native notation](collapse-436/README.md),
   [literal canonical object-PRA descent](collapse-arithmetic-436/README.md), [exact original-checker transport](../finite-order-collapsing-original/README.md),
-  and the [independent finite-kind aggregate operator](aggregate-436/README.md).
+  the [independent finite-kind aggregate operator](aggregate-436/README.md), and [effective structural ordinal positions](orbit-positions-436/README.md).
   The latter has actual pure semantic generation, order embeddings,
   well-foundedness and initial cuts for each grade. The
   [fixed-stage traversal adapter](aggregate-traversal-436/README.md)

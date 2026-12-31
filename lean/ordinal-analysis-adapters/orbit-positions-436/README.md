@@ -13,3 +13,5 @@ This optional adapter formalizes the first-order position syntax and constructor
 * `IterativeTypes`: literal native kind-zero formation of the paper's auxiliary types J, M(P,A), W, L, P_L, U with no recursive type.
 
 These are Article 4, Theorem 5.1's operator-level components and Theorem 4.5's raw recursion, top coverage and type-formation components. The arbitrary higher-type pure source compiler, arbitrary branch generator legality and cofinal cover, global ordinal-value equality and actual polymorphic term implementation are not asserted here.
+
+`PositionCapabilities` binds the actual admissible numerical source and the complete numerical Key image to the theory-neutral `OrderIsomorphism` and `DecisionOps` dictionaries. The inverse is the already checked executable decoder. No global well-foundedness, PR domain checker, or ordinal strength follows from these dictionaries.

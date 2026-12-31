@@ -457,6 +457,15 @@ for col,iso,fund in [
 for col in ["PA","ACA"]:
     for key in ["Notation.NotationOperation","Notation.NotationOperationDomain","Notation.NotationOperationValue"]:
         evidence(key,col,exact_laver(pa_semantics,"addOperation").replace("[✓]","[✓ +]")+" / "+exact_laver(pa_semantics,"omegaPowOperation").replace("[✓]","[✓ ω^]"))
+# Exact initial segments and operations on the original CNF carrier, independent
+# of any proof compilation or object-theoretical well-ordering assertion.
+pa_towers="pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean"
+for col in ["PA","ACA"]:
+    evidence("Notation.InitialSegmentExhaustion",col,exact_laver(pa_towers,"e0TowerExhaustion"))
+for col in ["RCA","WKL"]:
+    evidence("Notation.InitialSegmentExhaustion",col,exact_laver(pa_towers,"omegaOmegaExhaustion"))
+    for key in ["Notation.NotationOperation","Notation.NotationOperationDomain","Notation.NotationOperationValue"]:
+        evidence(key,col,exact_laver(pa_towers,"omegaOmegaAddOperation").replace("[✓]","[✓ +]")+" / "+exact_laver(pa_towers,"omegaOmegaPowerOperation").replace("[✓]","[✓ ω^n]"))
 for key in ["Notation.NotationOperationDomain","Notation.NotationOperationValue"]:
     evidence(key,"ATR",exact_laver(veblen,"gammaVeblenOperation").replace("[✓]","[✓ Veblen]")+" / "+exact_laver(veblen_fund,"gammaSuccessorOperation").replace("[✓]","[✓ succ]"))
 evidence("Resource.StaticWidth","Clock",paper(UNIFIED+"#L1683"))
@@ -480,7 +489,7 @@ for key in ["Derivation.LiteralObjectDerivation","Justification.LiteralArithmeti
 # entire operational proof controller or used to infer the PRA claims.
 components={}
 def component(key,col,val):
-    if key not in ids or col not in ("Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein","SimpleAggregate","FixedExtraACA","PureAggregate","FullBuchholz"):
+    if key not in ids or col not in ("Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein","SimpleAggregate","FixedExtraACA","PureAggregate","FullBuchholz","OrbitPositions"):
         raise SystemExit(f"orphan component evidence: {key}, {col}")
     if (key,col) in components:
         raise SystemExit(f"duplicate component evidence: {key}, {col}")
@@ -545,6 +554,11 @@ full_buchholz="buchholz-mathlib-436/OrdinalAnalysisAdaptersBuchholzMathlib436/"
 component("Notation.WellFoundedSpec","FullBuchholz",exact_laver(full_buchholz+"FullNumericOrder.lean","fullProvidesWO"))
 component("Realization.RawArithmeticDecision","FullBuchholz",exact_laver(full_buchholz+"FullNumericOrder.lean","fullProvidesEffective"))
 component("Notation.OrderIsomorphism","FullBuchholz",exact_laver(full_buchholz+"FullPaddedOrder.lean","fullProvidesOrdinaryIso"))
+orbit_positions="orbit-positions-436/OrdinalAnalysisAdaptersOrbitPositions436/PositionCapabilities.lean"
+for key in ["Notation.OrderIsomorphism","Notation.StrictEmbedding","Notation.MapInjective","Notation.ComparisonPreserved","Notation.ComparisonReflected"]:
+    component(key,"OrbitPositions",exact_laver(orbit_positions,"EffectiveIndex.positionIsomorphism"))
+for key in ["Notation.LegalCheckExact","Notation.ComparisonCheckExact"]:
+    component(key,"OrbitPositions",exact_laver(orbit_positions,"EffectiveIndex.positionDecisionOps"))
 headers=["PRA","PA","RCA","WKL","ACA","ATR","PiCA","PiCABI","KP","Clock","Laver","Collapse"]
 out=["# Individually named ordinal-analysis capabilities",
     "",
@@ -594,15 +608,15 @@ for full,n,module,line in rows:
     out.append("| "+link+" | "+reading_evidence[full]+" |")
 out += ["","## Checked component profiles",
     "",
-    "These are deliberately separate from the full finite-order analyses. The ACA₀ + fixed extra axiom component has an exact all-raw-input literal PR checker for each fixed extra formula; its chosen checked code uses host choice, not a uniform materialized constant. The pure aggregate stage/cut component has actual emitted-stage and fixed-prefix numerical receipt notations (all natural codes, host WF, exact PR ABI), exact fixed-grade and grade-union rank calibration, and literal named Zₖ proofs for each fixed stage and prefix with the exact WO formula meaning. These are grade-local cuts: the union calibration is an ordinal supremum, not a proof of a single-master initial-grade hierarchy or a uniform object proof of the union. The full ω-index Buchholz component is an actual conventional all-index syntax (including the ω tag), exact ordinary interval, literal PR validity/comparison and same-type all-N padded comparator. It does not yet have a literal Z₂ provable well-ordering theorem. The simple aggregate is a genuine simply typed semantic operator grammar with joins and iterated Orbit (host order embeddings and entire stage-union WF), not the full impredicative grammar. E.g. a checked guarded cut-free compiler does not on its own establish all-runtime reduction, arbitrary optimality, or literal PRA descent.",
+    "These are deliberately separate from the full finite-order analyses. The ACA₀ + fixed extra axiom component has an exact all-raw-input literal PR checker for each fixed extra formula; its chosen checked code uses host choice, not a uniform materialized constant. The pure aggregate stage/cut component has actual emitted-stage and fixed-prefix numerical receipt notations (all natural codes, host WF, exact PR ABI), exact fixed-grade and grade-union rank calibration, and literal named Zₖ proofs for each fixed stage and prefix with the exact WO formula meaning. These are grade-local cuts: the union calibration is an ordinal supremum, not a proof of a single-master initial-grade hierarchy or a uniform object proof of the union. The full ω-index Buchholz component is an actual conventional all-index syntax (including the ω tag), exact ordinary interval, literal PR validity/comparison and same-type all-N padded comparator. It does not yet have a literal Z₂ provable well-ordering theorem. The recursive structural positions component has exact recursive forward/inverse/admissibility maps for zero, one, sums, generalized collapses and orbits with jointly recursive inputs. Its target comparison is literal PR; no generic input well-foundedness or arbitrary higher-type evaluator is asserted. The simple aggregate is a genuine simply typed semantic operator grammar with joins and iterated Orbit (host order embeddings and entire stage-union WF), not the full impredicative grammar. E.g. a checked guarded cut-free compiler does not on its own establish all-runtime reduction, arbitrary optimality, or literal PRA descent.",
     "",
-    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial | Native chart | Goodstein run | Simple aggregate | ACA₀ + fixed extra axiom | Pure aggregate stage/cut | Full ω-index Buchholz |",
-    "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial | Native chart | Goodstein run | Simple aggregate | ACA₀ + fixed extra axiom | Pure aggregate stage/cut | Full ω-index Buchholz | Structural positions |",
+    "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
 ]
 for full,n,module,line in rows:
     if not any(k[0]==full for k in components): continue
     link=f"[{full}](../ordinal-analysis/OrdinalAnalysis/{module}#L{line})"
-    out.append("| "+link+" | "+" | ".join(components.get((full,c),"—") for c in ["Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein","SimpleAggregate","FixedExtraACA","PureAggregate","FullBuchholz"])+" |")
+    out.append("| "+link+" | "+" | ".join(components.get((full,c),"—") for c in ["Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein","SimpleAggregate","FixedExtraACA","PureAggregate","FullBuchholz","OrbitPositions"])+" |")
 out += ["","## Operational dictionaries (opt-in)",
     "",
     "The capability itself is a Lean type, not a string or a lookup result. Some capability witnesses supply algorithms or other data; some supply only propositions. The thin [Adapters API](../ordinal-analysis/OrdinalAnalysis/Adapters.lean) uses an explicitly selected, dependent profile and a local typeclass dictionary. The entries below link actual dictionaries and their operation checks; they are not extra capability IDs or global instances.",
