@@ -22,3 +22,4 @@ import L2Logic.BetaUnique
 import L2Logic.ArithmeticLeastWitness
 import L2Logic.BetaPairwiseInverse
 import L2Logic.BetaCongruence
+import L2Logic.BetaExtension
