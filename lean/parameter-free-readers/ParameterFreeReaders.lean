@@ -17,3 +17,4 @@ import ParameterFreeReaders.ClosedLogic
 import ParameterFreeReaders.FailureReader
 import ParameterFreeReaders.DrawHistory
 import ParameterFreeReaders.BuchholzMajorization
+import ParameterFreeReaders.BuchholzSubstitution
