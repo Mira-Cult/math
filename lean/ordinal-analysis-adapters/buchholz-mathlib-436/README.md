@@ -41,6 +41,28 @@ by an independent ordinary-ordinal construction, not a notation rank.
   ordinary collapse ψ₀(Ωω). This identity is not a definition by the
   already-known union.
 
+## The independently specified U operator
+
+The relative positive-index grammar and its exact relabeling and support
+laws are in the existing Std-only parameter-free-readers package.
+BuchholzPadding proves normalized principal addition, generator bounds,
+and the key strict comparison lemma. BuchholzUCollapse constructs the
+actual collapse of the increasing U_n+1 blocks into legal index-zero
+principals; BuchholzULower embeds each fixed-index principal fragment
+into every collapse target by well-founded recursion on its genuine
+low-atom supports. Here U_n+1 means the paper's U_n followed by one
+separator, not the next positive-index level.
+BuchholzUTransport proves the exact support carrier transport and
+the Q_n-to-L_(n+1) high-principal embedding.
+
+UBoundary uses these two directions to establish that the least ordinal
+admitting this independently specified Bachmann–Howard collapse is
+exactly ordinary ψ₀(Ωω). Its `leastCollapse` theorem supplies both actual
+existence at that ordinal and minimality among all ordinal collapse
+targets. This is the mathematical least-collapse characterization of
+the paper's U boundary, not a new verification of a separate canonical
+raw BH comparator or a literal object-Π¹₁-CA₀ well-order derivation.
+
 At m=1 this is the conventional Bachmann–Howard ordinal benchmark for
 KP with infinity and ID₁. See also [Jäger and Rathjen, *Simplified cut
 elimination for Kripke–Platek set theory*](https://home.inf.unibe.ch/gerhard.jaeger/22-simplified-cut-elimination.pdf).
