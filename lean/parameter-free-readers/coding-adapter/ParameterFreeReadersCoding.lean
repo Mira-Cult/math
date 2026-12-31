@@ -37,3 +37,6 @@ import ParameterFreeReadersCoding.WitnessOracleCongruence
 import ParameterFreeReadersCoding.TypedNamedConventional
 import ParameterFreeReadersCoding.EnvEvalOracleScope
 import ParameterFreeReadersCoding.EnvEvalPureComposition
+
+import ParameterFreeReadersCoding.OracleBadTemplate
+import ParameterFreeReadersCoding.OracleGoodIntro
