@@ -79,3 +79,7 @@ comparison, exact ordinary-ordinal isomorphism, and fundamental sequences.
 It is **not** a formalized KP proof calculus, proof compiler, or an
 independent proof of the classical KP calibration theorem. In particular
 this release does not claim KPi or KPM ordinal analyses, nor a calculation of stronger admissible-set-theoretic benchmarks.
+
+### Classical polynomial collapse prefix
+
+`ClassicalPolynomialLower` defines the actual A1, A2 and A3 finite-support polynomial label orders with distinct separators, and proves the lower bounds ω^ω, ε₀ and Γ₀ for every ordinary collapse. `ClassicalPolynomialUpper` supplies matching ordinary collapses and the exact least-ordinal statements `a1Least`, `a2Least`, `a3Least`. The proof uses direct unary/row closure and ordinary Veblen functions from Mathlib, not arithmetic proof predicates. `omegaMarkerLower` and `epsilonMarkerLower` restrict any later collapse to the preceding polynomial prefix below its separator, and `a2MarkerExact` and `a3MarkerExact` verify the exact separator values in the exhibited matching collapses. These are ordinary least-collapse and separator theorems; the complete generated-syntax initial inclusion and fourth Goodstein boundary are separate obligations.

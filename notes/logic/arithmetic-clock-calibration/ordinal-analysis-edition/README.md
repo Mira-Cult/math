@@ -22,7 +22,7 @@ The [autonomous ordinal-operator closure theorem](04-collapsing-functions/manusc
 ## Mathematical and formal evidence
 
 - [219 separately specified capabilities and adapters](../../../../lean/ordinal-analysis-adapters/GRANULAR_MATRIX.md) and [the theory-neutral Lean library](../../../../lean/ordinal-analysis/).
-- [Theorem-to-source evidence map](EVIDENCE.md) and [exact 80-statement claim index](claim-index.json). The formalization article explains the scope of kernel-checked results and paper proofs.
+- [Theorem-to-source evidence map](EVIDENCE.md), [direct pinned Lean witness crosswalk](LEAN-WITNESSES.md), and [exact 80-statement claim index](claim-index.json). The formalization article explains the scope of kernel-checked results and paper proofs.
 - [Verified original-seed object-PRA reduction](../operational-ordinal-analysis/formalization/original-seed-pra-recoder/README.md), [PA predicate-source adapter](../operational-ordinal-analysis/formalization/pa-stock-reader/README.md), [public clock calibration](../core/), [Laver algebraic work](../algebraic-ordinal-analysis/) and [collapsing notation library](../../../../lean/finite-order-collapsing/).
 - [Bounded-loop readers from RCA₀ and WKL₀ descent proofs](ground-script-compiler.md): abstract mathematical compiler and rank benchmark; not a replay of legacy physical clock microsteps or a new Lean formalization.
 
