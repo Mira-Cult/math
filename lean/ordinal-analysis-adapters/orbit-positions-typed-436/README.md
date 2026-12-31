@@ -30,3 +30,38 @@ semantic contracts. They do **not** yet prove that applying the whole
 correct decorated output at every field, or that iterating that term realizes
 the ordinal heights of the independent G construction. No such whole-term
 semantic calibration is asserted by this package.
+
+## Selected numerical and class semantics
+
+The follow-up modules check the complete selected numerical domain,
+branch, and cover recurrences (`domainTableRep`, `branchTableRep`,
+`coverTableRep`), including arbitrary valid high inputs and actual
+finite high-diagonal iterations. Only the admitted-label comparator
+must agree with the independent order; arbitrary padded invalid labels
+are not assumed to agree. The finite table executes no unused entries.
+
+`normalizedLookupRep` identifies the actual bounded least-success
+operation with the original normalized branch index, not simply an
+arbitrary equivalent cofinal sequence. The canonical decorated tree
+has the exact independent successor/limit/cover descriptors
+(`canonicalDecorationMatches`, `canonicalTopMatches`,
+`collapseCoverStrict`).
+
+The actual selected class tree representation has value-normalizing
+local/global interfaces and an extensional selected L fold. The
+mathematical raw-code interpretation satisfies `interpCountableShape`
+by the literal seed, addition, collapse and reclassification equations,
+including the finite high diagonal. The exact selected
+`decorateRawRep` turns a represented matching countable class tree
+into its canonical normalized decorated J tree. The actual prepend
+lookup similarly preserves the shifted decorated representation under
+its explicit admitted-mask hypotheses (`prependLookupRep`).
+
+`pureGCourseFormation` and `pureGCoursePure` check the additive actual
+G implementation that captures one shared finite raw-entry step and
+uses the verified partial course-of-values combinator. The earlier
+inlined implementation remains unchanged. The independent ordinal
+calibration is unchanged. These local selected and mathematical
+theorems do not yet prove selected semantics of the entire generated
+package, collapseAt and finite raw-entry compiler; they are not an
+assertion of whole-term G iteration correctness.

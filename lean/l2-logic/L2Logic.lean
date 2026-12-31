@@ -48,3 +48,7 @@ import L2Logic.RelationExistential
 
 import L2Logic.PRProjectionRelations
 import L2Logic.RelationProject
+
+import L2Logic.RelationComprehension
+import L2Logic.RelationLeastEliminate
+import L2Logic.RelationLeastRead
