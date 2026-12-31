@@ -14,285 +14,302 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 
 34 independent IDs in this domain.
 
-| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse | Zₖ reading |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Derivation.CheckerAccepts](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L135) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.CheckerExact](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L141) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.CheckerHostSound](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L150) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.CheckerRecognizes](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L138) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.ClosedFormulaMeaning](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L181) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.ClosedTranslation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L240) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.DerivationReification](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L167) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.DerivationSound](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L147) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.FixedModelSoundness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L199) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.FormulaSemanticPreservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L279) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.FormulaSemanticReflection](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L284) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.FragmentConservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L252) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.HostCompleteness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L155) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.HostReification](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L161) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.ImplicitObjectCompleteness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L83) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.ImplicitObjectSoundness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L80) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.JudgmentSemanticPreservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L269) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.JudgmentSemanticReflection](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L274) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.LiteralObjectDerivation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L77) | — | — | — | — | — | — | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean#L41) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/laver-arithmetic-bridge/GraphMarkerOriginalDirect.lean#L44) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/finite-order-collapsing/FiniteOrderCollapsing/PRA/LazyPRAGeometryProtocol.lean#L85) | — |
-| [Derivation.LiteralProof](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L45) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.LiteralProofExists](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L224) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.MaterializationComplete](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L91) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.MaterializationSound](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L88) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.ObjectProof](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L18) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.ProofExistence](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L15) | — | — | — | — | — | — | — | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/laver-436/LaverOrdinalAnalysisAdapter.lean#L41) | — | — |
-| [Derivation.ProofFamily](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L21) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.ProofTransformation](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L12) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.SemanticCompleteness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L193) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.SemanticSoundness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L189) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.SourceAdmissionExact](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L23) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.SyntacticPreservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L244) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.SyntacticProofTranslation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L256) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.SyntacticReflection](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L247) | — | — | — | — | — | — | — | — | — | — |
-| [Derivation.UniformProofFamily](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L12) | — | — | — | — | — | — | — | — | — | — |
+| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Derivation.CheckerAccepts](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L135) | — | — | — | — | — | — | — | — | — |
+| [Derivation.CheckerExact](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L141) | — | — | — | — | — | — | — | — | — |
+| [Derivation.CheckerHostSound](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L150) | — | — | — | — | — | — | — | — | — |
+| [Derivation.CheckerRecognizes](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L138) | — | — | — | — | — | — | — | — | — |
+| [Derivation.ClosedFormulaMeaning](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L181) | — | — | — | — | — | — | — | — | — |
+| [Derivation.ClosedTranslation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L240) | — | — | — | — | — | — | — | — | — |
+| [Derivation.DerivationReification](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L167) | — | — | — | — | — | — | — | — | — |
+| [Derivation.DerivationSound](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L147) | — | — | — | — | — | — | — | — | — |
+| [Derivation.FixedModelSoundness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L199) | — | — | — | — | — | — | — | — | — |
+| [Derivation.FormulaSemanticPreservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L279) | — | — | — | — | — | — | — | — | — |
+| [Derivation.FormulaSemanticReflection](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L284) | — | — | — | — | — | — | — | — | — |
+| [Derivation.FragmentConservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L252) | — | — | — | — | — | — | — | — | — |
+| [Derivation.HostCompleteness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L155) | — | — | — | — | — | — | — | — | — |
+| [Derivation.HostReification](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L161) | — | — | — | — | — | — | — | — | — |
+| [Derivation.ImplicitObjectCompleteness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L83) | — | — | — | — | — | — | — | — | — |
+| [Derivation.ImplicitObjectSoundness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L80) | — | — | — | — | — | — | — | — | — |
+| [Derivation.JudgmentSemanticPreservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L269) | — | — | — | — | — | — | — | — | — |
+| [Derivation.JudgmentSemanticReflection](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L274) | — | — | — | — | — | — | — | — | — |
+| [Derivation.LiteralObjectDerivation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L77) | — | — | — | — | — | — | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean#L41) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/laver-arithmetic-bridge/GraphMarkerOriginalDirect.lean#L44) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/finite-order-collapsing/FiniteOrderCollapsing/PRA/LazyPRAGeometryProtocol.lean#L85) |
+| [Derivation.LiteralProof](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L45) | — | — | — | — | — | — | — | — | — |
+| [Derivation.LiteralProofExists](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L224) | — | — | — | — | — | — | — | — | — |
+| [Derivation.MaterializationComplete](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L91) | — | — | — | — | — | — | — | — | — |
+| [Derivation.MaterializationSound](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L88) | — | — | — | — | — | — | — | — | — |
+| [Derivation.ObjectProof](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L18) | — | — | — | — | — | — | — | — | — |
+| [Derivation.ProofExistence](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L15) | — | — | — | — | — | — | — | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/laver-436/LaverOrdinalAnalysisAdapter.lean#L41) | — |
+| [Derivation.ProofFamily](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L21) | — | — | — | — | — | — | — | — | — |
+| [Derivation.ProofTransformation](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L12) | — | — | — | — | — | — | — | — | — |
+| [Derivation.SemanticCompleteness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L193) | — | — | — | — | — | — | — | — | — |
+| [Derivation.SemanticSoundness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L189) | — | — | — | — | — | — | — | — | — |
+| [Derivation.SourceAdmissionExact](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L23) | — | — | — | — | — | — | — | — | — |
+| [Derivation.SyntacticPreservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L244) | — | — | — | — | — | — | — | — | — |
+| [Derivation.SyntacticProofTranslation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L256) | — | — | — | — | — | — | — | — | — |
+| [Derivation.SyntacticReflection](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L247) | — | — | — | — | — | — | — | — | — |
+| [Derivation.UniformProofFamily](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L12) | — | — | — | — | — | — | — | — | — |
 
 ### Justification
 
 11 independent IDs in this domain.
 
-| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse | Zₖ reading |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Justification.BaseImplication](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L40) | — | — | — | — | — | — | — | — | — | — |
-| [Justification.BaseProof](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L36) | — | — | — | — | — | — | — | — | — | — |
-| [Justification.FormulaMeaning](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L31) | — | — | — | — | — | — | — | — | — | — |
-| [Justification.ImplicationSemantics](../ordinal-analysis/OrdinalAnalysis/Capability/Justification.lean#L18) | — | — | — | — | — | — | — | — | — | — |
-| [Justification.ImplicitRelativeWF](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L109) | — | — | — | — | — | — | — | — | — | — |
-| [Justification.LiteralArithmeticDescent](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L99) | — | — | — | — | — | — | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean#L41) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/laver-arithmetic-bridge/GraphMarkerOriginalDirect.lean#L44) | [● raw clock-native](PAPER_EVIDENCE.md#raw-clock-native-pra) | — |
-| [Justification.ObjectCheckerSound](../ordinal-analysis/OrdinalAnalysis/Capability/Justification.lean#L12) | — | — | — | — | — | — | — | — | — | — |
-| [Justification.ObjectDilatorPreservation](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L135) | — | — | — | — | — | — | — | — | — | — |
-| [Justification.ObjectRelativeWF](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L47) | — | — | — | — | — | — | — | — | — | — |
-| [Justification.ObjectWF](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L56) | — | — | — | — | — | — | — | — | — | — |
-| [Justification.RelativeWellFoundedness](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L10) | — | — | — | — | — | — | — | — | — | — |
+| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Justification.BaseImplication](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L40) | — | — | — | — | — | — | — | — | — |
+| [Justification.BaseProof](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L36) | — | — | — | — | — | — | — | — | — |
+| [Justification.FormulaMeaning](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L31) | — | — | — | — | — | — | — | — | — |
+| [Justification.ImplicationSemantics](../ordinal-analysis/OrdinalAnalysis/Capability/Justification.lean#L18) | — | — | — | — | — | — | — | — | — |
+| [Justification.ImplicitRelativeWF](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L109) | — | — | — | — | — | — | — | — | — |
+| [Justification.LiteralArithmeticDescent](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L99) | — | — | — | — | — | — | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean#L41) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/laver-arithmetic-bridge/GraphMarkerOriginalDirect.lean#L44) | [● raw clock-native](PAPER_EVIDENCE.md#raw-clock-native-pra) |
+| [Justification.ObjectCheckerSound](../ordinal-analysis/OrdinalAnalysis/Capability/Justification.lean#L12) | — | — | — | — | — | — | — | — | — |
+| [Justification.ObjectDilatorPreservation](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L135) | — | — | — | — | — | — | — | — | — |
+| [Justification.ObjectRelativeWF](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L47) | — | — | — | — | — | — | — | — | — |
+| [Justification.ObjectWF](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L56) | — | — | — | — | — | — | — | — | — |
+| [Justification.RelativeWellFoundedness](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L10) | — | — | — | — | — | — | — | — | — |
 
 ### Notation
 
 22 independent IDs in this domain.
 
-| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse | Zₖ reading |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Notation.CofinalEmbedding](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L19) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.ComparisonCheckExact](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L30) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L18) | — | — | — |
-| [Notation.ComparisonPreserved](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L68) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.ComparisonReflected](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L74) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.FundamentalBelow](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L86) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/pa-analysis/PAAnalysis/Ordinal.lean#L550) | — | — | — | — | — | — | — | — | — |
-| [Notation.FundamentalCofinal](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L98) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.FundamentalIncreasing](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L92) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.FundamentalSequence](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L11) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/pa-analysis/PAAnalysis/ProofTheory/OrdinalProps.lean#L1053) | — | — | — | — | — | — | — | — | — |
-| [Notation.HostEmbeddingExists](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L50) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.LegalCheckExact](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L24) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L15) | — | — | — |
-| [Notation.MapCofinal](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L80) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.MapInjective](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L62) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.NotationOperation](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L22) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.NotationOperationDomain](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L104) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.NotationOperationValue](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L108) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.OrderComparable](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L45) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L27) | — | — | — |
-| [Notation.OrderEmbedding](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L22) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.OrderIrreflexive](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L36) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L30) | — | — | — |
-| [Notation.OrderIsomorphism](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L72) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.OrderTransitive](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L39) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L24) | — | — | — |
-| [Notation.StrictEmbedding](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L16) | — | — | — | — | — | — | — | — | — | — |
-| [Notation.WellFoundedSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L13) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/pa-analysis/PAAnalysis/Ordinal.lean#L272) | — | — | — | — | — | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/graded-clocks-436/OrdinalAnalysisAdapters436/GradedClocks.lean#L34) | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/laver-436/LaverOrdinalAnalysisAdapter.lean#L18) | — | — |
+| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Notation.CofinalEmbedding](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L19) | — | — | — | — | — | — | — | — | — |
+| [Notation.ComparisonCheckExact](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L30) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L18) | — | — |
+| [Notation.ComparisonPreserved](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L68) | — | — | — | — | — | — | — | — | — |
+| [Notation.ComparisonReflected](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L74) | — | — | — | — | — | — | — | — | — |
+| [Notation.FundamentalBelow](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L86) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/pa-analysis/PAAnalysis/Ordinal.lean#L550) | — | — | — | — | — | — | — | — |
+| [Notation.FundamentalCofinal](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L98) | — | — | — | — | — | — | — | — | — |
+| [Notation.FundamentalIncreasing](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L92) | — | — | — | — | — | — | — | — | — |
+| [Notation.FundamentalSequence](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L11) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/pa-analysis/PAAnalysis/ProofTheory/OrdinalProps.lean#L1053) | — | — | — | — | — | — | — | — |
+| [Notation.HostEmbeddingExists](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L50) | — | — | — | — | — | — | — | — | — |
+| [Notation.LegalCheckExact](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L24) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L15) | — | — |
+| [Notation.MapCofinal](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L80) | — | — | — | — | — | — | — | — | — |
+| [Notation.MapInjective](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L62) | — | — | — | — | — | — | — | — | — |
+| [Notation.NotationOperation](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L22) | — | — | — | — | — | — | — | — | — |
+| [Notation.NotationOperationDomain](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L104) | — | — | — | — | — | — | — | — | — |
+| [Notation.NotationOperationValue](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L108) | — | — | — | — | — | — | — | — | — |
+| [Notation.OrderComparable](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L45) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L27) | — | — |
+| [Notation.OrderEmbedding](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L22) | — | — | — | — | — | — | — | — | — |
+| [Notation.OrderIrreflexive](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L36) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L30) | — | — |
+| [Notation.OrderIsomorphism](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L72) | — | — | — | — | — | — | — | — | — |
+| [Notation.OrderTransitive](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L39) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L24) | — | — |
+| [Notation.StrictEmbedding](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L16) | — | — | — | — | — | — | — | — | — |
+| [Notation.WellFoundedSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L13) | [●](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/pa-analysis/PAAnalysis/Ordinal.lean#L272) | — | — | — | — | — | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/graded-clocks-436/OrdinalAnalysisAdapters436/GradedClocks.lean#L34) | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/laver-436/LaverOrdinalAnalysisAdapter.lean#L18) | — |
 
 ### Reduction
 
 62 independent IDs in this domain.
 
-| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse | Zₖ reading |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Reduction.ActualSourceEdit](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L175) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.CompiledEntry](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L40) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.CompiledTyping](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L34) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.CompilerExactDomain](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L22) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.CompilerOutputSound](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L28) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.ConsumptionMonotone](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L101) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.ContradictionAdmission](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L163) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.ContradictionCannotFinish](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L133) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.DescentLegal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L307) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.DescentSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L14) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.DescentStrict](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L311) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.DriverInitialization](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L214) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.DriverProgress](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L220) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.EditJudgmentPreservation](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L181) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.EditScope](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L169) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.EveryLegalReply](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L107) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.EveryOwedEdit](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L196) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.FamilyAllStatesWF](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L271) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.FamilyIncludesSourceSteps](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L283) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.FamilyLaunchLegal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L277) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.FamilyMoveClosed](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L265) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.FamilyRootLegal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L259) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.HostDescentLabelExists](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L75) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.InitialInvariant](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L139) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.InitialValidity](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L145) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.InvariantPreservation](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L151) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.LimitChildDecreases](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L238) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A | — |
-| [Reduction.LimitChildRealized](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L232) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A | — |
-| [Reduction.LimitChildrenCofinal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L251) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A | — |
-| [Reduction.LimitChildrenIncreasing](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L244) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A | — |
-| [Reduction.LimitReplyLegal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L226) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A | — |
-| [Reduction.NonemptyEditHistory](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L188) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.QuoteLegality](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L202) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.ReplyAtWaitingPort](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L66) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.ReplyConsumption](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L94) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.ReplyFreshness](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L87) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.ReplyLegality](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L80) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.ReplyOwnership](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L73) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.RestrictionLegalSubset](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L295) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.RestrictionSameRoot](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L289) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.RestrictionStepSubset](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L301) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.RootedAccessibility](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L17) | — | — | — | — | — | — | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/graded-clocks-436/OrdinalAnalysisAdapters436/GradedClocks.lean#L12) | — | — | — |
-| [Reduction.RuntimeCorrespondence](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L46) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.RuntimeProgress](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L114) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.StepSimulationComplete](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L59) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.StepSimulationForward](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L52) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.StrictMachineDescent](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L208) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.TerminalJudgmentPreserved](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L127) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.TerminalNormalization](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L121) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.TerminalZero](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L20) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.ValidityPreservation](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L157) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.SourceAdmissionPreserved](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L40) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.SourceAdmissionReflected](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L44) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.SourceInferenceCommutes](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L49) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.SourceJudgmentInjective](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L53) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.SourceContradictionPreserved](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L57) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.FragmentPreservingCompilation](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L61) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.PolicyQuietRetention](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L69) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.SourceTerminalLift](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L78) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.SourceNormalizationReflected](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L85) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.PolicyReplyRetention](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L91) | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.PolicyDriverRetention](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L98) | — | — | — | — | — | — | — | — | — | — |
+| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Reduction.ActualSourceEdit](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L175) | — | — | — | — | — | — | — | — | — |
+| [Reduction.CompiledEntry](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L40) | — | — | — | — | — | — | — | — | — |
+| [Reduction.CompiledTyping](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L34) | — | — | — | — | — | — | — | — | — |
+| [Reduction.CompilerExactDomain](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L22) | — | — | — | — | — | — | — | — | — |
+| [Reduction.CompilerOutputSound](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L28) | — | — | — | — | — | — | — | — | — |
+| [Reduction.ConsumptionMonotone](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L101) | — | — | — | — | — | — | — | — | — |
+| [Reduction.ContradictionAdmission](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L163) | — | — | — | — | — | — | — | — | — |
+| [Reduction.ContradictionCannotFinish](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L133) | — | — | — | — | — | — | — | — | — |
+| [Reduction.DescentLegal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L307) | — | — | — | — | — | — | — | — | — |
+| [Reduction.DescentSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L14) | — | — | — | — | — | — | — | — | — |
+| [Reduction.DescentStrict](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L311) | — | — | — | — | — | — | — | — | — |
+| [Reduction.DriverInitialization](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L214) | — | — | — | — | — | — | — | — | — |
+| [Reduction.DriverProgress](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L220) | — | — | — | — | — | — | — | — | — |
+| [Reduction.EditJudgmentPreservation](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L181) | — | — | — | — | — | — | — | — | — |
+| [Reduction.EditScope](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L169) | — | — | — | — | — | — | — | — | — |
+| [Reduction.EveryLegalReply](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L107) | — | — | — | — | — | — | — | — | — |
+| [Reduction.EveryOwedEdit](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L196) | — | — | — | — | — | — | — | — | — |
+| [Reduction.FamilyAllStatesWF](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L271) | — | — | — | — | — | — | — | — | — |
+| [Reduction.FamilyIncludesSourceSteps](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L283) | — | — | — | — | — | — | — | — | — |
+| [Reduction.FamilyLaunchLegal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L277) | — | — | — | — | — | — | — | — | — |
+| [Reduction.FamilyMoveClosed](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L265) | — | — | — | — | — | — | — | — | — |
+| [Reduction.FamilyRootLegal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L259) | — | — | — | — | — | — | — | — | — |
+| [Reduction.HostDescentLabelExists](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L75) | — | — | — | — | — | — | — | — | — |
+| [Reduction.InitialInvariant](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L139) | — | — | — | — | — | — | — | — | — |
+| [Reduction.InitialValidity](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L145) | — | — | — | — | — | — | — | — | — |
+| [Reduction.InvariantPreservation](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L151) | — | — | — | — | — | — | — | — | — |
+| [Reduction.LimitChildDecreases](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L238) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A |
+| [Reduction.LimitChildRealized](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L232) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A |
+| [Reduction.LimitChildrenCofinal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L251) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A |
+| [Reduction.LimitChildrenIncreasing](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L244) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A |
+| [Reduction.LimitReplyLegal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L226) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A |
+| [Reduction.NonemptyEditHistory](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L188) | — | — | — | — | — | — | — | — | — |
+| [Reduction.QuoteLegality](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L202) | — | — | — | — | — | — | — | — | — |
+| [Reduction.ReplyAtWaitingPort](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L66) | — | — | — | — | — | — | — | — | — |
+| [Reduction.ReplyConsumption](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L94) | — | — | — | — | — | — | — | — | — |
+| [Reduction.ReplyFreshness](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L87) | — | — | — | — | — | — | — | — | — |
+| [Reduction.ReplyLegality](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L80) | — | — | — | — | — | — | — | — | — |
+| [Reduction.ReplyOwnership](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L73) | — | — | — | — | — | — | — | — | — |
+| [Reduction.RestrictionLegalSubset](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L295) | — | — | — | — | — | — | — | — | — |
+| [Reduction.RestrictionSameRoot](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L289) | — | — | — | — | — | — | — | — | — |
+| [Reduction.RestrictionStepSubset](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L301) | — | — | — | — | — | — | — | — | — |
+| [Reduction.RootedAccessibility](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L17) | — | — | — | — | — | — | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/graded-clocks-436/OrdinalAnalysisAdapters436/GradedClocks.lean#L12) | — | — |
+| [Reduction.RuntimeCorrespondence](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L46) | — | — | — | — | — | — | — | — | — |
+| [Reduction.RuntimeProgress](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L114) | — | — | — | — | — | — | — | — | — |
+| [Reduction.StepSimulationComplete](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L59) | — | — | — | — | — | — | — | — | — |
+| [Reduction.StepSimulationForward](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L52) | — | — | — | — | — | — | — | — | — |
+| [Reduction.StrictMachineDescent](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L208) | — | — | — | — | — | — | — | — | — |
+| [Reduction.TerminalJudgmentPreserved](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L127) | — | — | — | — | — | — | — | — | — |
+| [Reduction.TerminalNormalization](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L121) | — | — | — | — | — | — | — | — | — |
+| [Reduction.TerminalZero](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L20) | — | — | — | — | — | — | — | — | — |
+| [Reduction.ValidityPreservation](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L157) | — | — | — | — | — | — | — | — | — |
+| [Reduction.SourceAdmissionPreserved](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L40) | — | — | — | — | — | — | — | — | — |
+| [Reduction.SourceAdmissionReflected](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L44) | — | — | — | — | — | — | — | — | — |
+| [Reduction.SourceInferenceCommutes](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L49) | — | — | — | — | — | — | — | — | — |
+| [Reduction.SourceJudgmentInjective](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L53) | — | — | — | — | — | — | — | — | — |
+| [Reduction.SourceContradictionPreserved](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L57) | — | — | — | — | — | — | — | — | — |
+| [Reduction.FragmentPreservingCompilation](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L61) | — | — | — | — | — | — | — | — | — |
+| [Reduction.PolicyQuietRetention](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L69) | — | — | — | — | — | — | — | — | — |
+| [Reduction.SourceTerminalLift](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L78) | — | — | — | — | — | — | — | — | — |
+| [Reduction.SourceNormalizationReflected](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L85) | — | — | — | — | — | — | — | — | — |
+| [Reduction.PolicyReplyRetention](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L91) | — | — | — | — | — | — | — | — | — |
+| [Reduction.PolicyDriverRetention](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L98) | — | — | — | — | — | — | — | — | — |
 
 ### Calibration
 
 15 independent IDs in this domain.
 
-| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse | Zₖ reading |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Calibration.CalibratedStrictMap](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L28) | — | — | — | — | — | — | — | — | — | — |
-| [Calibration.CalibratedUpperBound](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L22) | — | — | — | — | — | — | — | — | — | — |
-| [Calibration.CofinalAttainment](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L40) | — | — | — | — | — | — | — | — | — | — |
-| [Calibration.CutExhaustion](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L20) | — | — | — | — | — | — | [● reader](PAPER_EVIDENCE.md#reader-selector) | — | [● orbit](PAPER_EVIDENCE.md#orbit-selector) | — |
-| [Calibration.ExactRankMap](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L40) | — | — | — | — | — | — | — | — | — | — |
-| [Calibration.ExactRankSelector](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L90) | — | — | — | — | — | — | [● reader](PAPER_EVIDENCE.md#reader-selector) | — | [● orbit](PAPER_EVIDENCE.md#orbit-selector) | — |
-| [Calibration.NoLargerAttainment](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L34) | — | — | — | — | — | — | — | — | — | — |
-| [Calibration.PointwiseRankLower](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L50) | — | — | — | — | — | — | — | — | — | — |
-| [Calibration.PointwiseRankUpper](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L46) | — | — | — | — | — | — | — | — | — | — |
-| [Calibration.RankEquivalence](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L17) | — | — | — | — | — | — | — | — | — | — |
-| [Calibration.RankRecursion](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L33) | — | — | — | — | — | — | — | — | — | — |
-| [Calibration.RestrictionBenchmark](../ordinal-analysis/OrdinalAnalysis/Families.lean#L95) | — | — | — | — | — | — | — | — | — | — |
-| [Calibration.SupremumCalibration](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L14) | [●](https://doi.org/10.1007/978-3-642-66473-1) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#reading-strategies) |
-| [Calibration.SupremumLeast](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L68) | [●](https://doi.org/10.1007/978-3-642-66473-1) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#reading-strategies) |
-| [Calibration.SupremumUpperBound](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L64) | [●](https://doi.org/10.1007/978-3-642-66473-1) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#reading-strategies) |
+| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Calibration.CalibratedStrictMap](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L28) | — | — | — | — | — | — | — | — | — |
+| [Calibration.CalibratedUpperBound](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L22) | — | — | — | — | — | — | — | — | — |
+| [Calibration.CofinalAttainment](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L40) | — | — | — | — | — | — | — | — | — |
+| [Calibration.CutExhaustion](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L20) | — | — | — | — | — | — | [● reader](PAPER_EVIDENCE.md#reader-selector) | — | [● orbit](PAPER_EVIDENCE.md#orbit-selector) |
+| [Calibration.ExactRankMap](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L40) | — | — | — | — | — | — | — | — | — |
+| [Calibration.ExactRankSelector](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L90) | — | — | — | — | — | — | [● reader](PAPER_EVIDENCE.md#reader-selector) | — | [● orbit](PAPER_EVIDENCE.md#orbit-selector) |
+| [Calibration.NoLargerAttainment](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L34) | — | — | — | — | — | — | — | — | — |
+| [Calibration.PointwiseRankLower](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L50) | — | — | — | — | — | — | — | — | — |
+| [Calibration.PointwiseRankUpper](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L46) | — | — | — | — | — | — | — | — | — |
+| [Calibration.RankEquivalence](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L17) | — | — | — | — | — | — | — | — | — |
+| [Calibration.RankRecursion](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L33) | — | — | — | — | — | — | — | — | — |
+| [Calibration.RestrictionBenchmark](../ordinal-analysis/OrdinalAnalysis/Families.lean#L95) | — | — | — | — | — | — | — | — | — |
+| [Calibration.SupremumCalibration](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L14) | [●](https://doi.org/10.1007/978-3-642-66473-1) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) |
+| [Calibration.SupremumLeast](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L68) | [●](https://doi.org/10.1007/978-3-642-66473-1) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) |
+| [Calibration.SupremumUpperBound](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L64) | [●](https://doi.org/10.1007/978-3-642-66473-1) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) | [●](PAPER_EVIDENCE.md#finite-order-calibration) |
 
 ### Realization
 
 40 independent IDs in this domain.
 
-| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse | Zₖ reading |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Realization.AritySpec](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L19) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.CodecCanonical](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L33) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.CodecRoundTrip](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L27) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.ComputationDeterministic](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L19) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.EffectiveDescentLabel](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L81) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.EffectiveEmbedding](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L56) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.FormulaCodec](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L206) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.FunctionRealization](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L13) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.GraphFunctionRealization](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L25) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.JudgmentCodec](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L205) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericProofFamily](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L43) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericProofTranslation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L262) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericReification](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L173) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalCompare](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L82) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalCompareMeaning](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L88) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalComparison](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L45) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalCompile](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L52) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalDescentLabel](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L87) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalEmbedding](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L64) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalInit](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L58) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalLegality](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L39) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalMachineTranslation](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L103) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalQuote](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L76) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalUpdate](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L70) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.NumericalView](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L64) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.PairDecoding](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L57) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.PredicateRealization](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L16) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.PrimitiveFunction](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L25) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.PrimitivePredicate](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L22) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.ProofCodec](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L204) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.ProofDecoderRealization](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L220) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.ProofEncoderRealization](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L216) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.RawArithmeticDecision](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L65) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.RawFunctionRealization](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L25) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.RawNumericalDescentLabel](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L93) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.RawNumericalEmbedding](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L70) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.RawProofCheck](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L230) | — | — | — | — | — | — | — | — | — | — |
-| [Realization.TypedComparisonProgram](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L102) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L33) | — | — | — |
-| [Realization.TypedLegalityProgram](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L96) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L32) | — | — | — |
-| [Realization.TypedNumericalRealization](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L35) | — | — | — | — | — | — | — | — | — | — |
+| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Realization.AritySpec](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L19) | — | — | — | — | — | — | — | — | — |
+| [Realization.CodecCanonical](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L33) | — | — | — | — | — | — | — | — | — |
+| [Realization.CodecRoundTrip](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L27) | — | — | — | — | — | — | — | — | — |
+| [Realization.ComputationDeterministic](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L19) | — | — | — | — | — | — | — | — | — |
+| [Realization.EffectiveDescentLabel](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L81) | — | — | — | — | — | — | — | — | — |
+| [Realization.EffectiveEmbedding](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L56) | — | — | — | — | — | — | — | — | — |
+| [Realization.FormulaCodec](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L206) | — | — | — | — | — | — | — | — | — |
+| [Realization.FunctionRealization](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L13) | — | — | — | — | — | — | — | — | — |
+| [Realization.GraphFunctionRealization](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L25) | — | — | — | — | — | — | — | — | — |
+| [Realization.JudgmentCodec](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L205) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericProofFamily](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L43) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericProofTranslation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L262) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericReification](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L173) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalCompare](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L82) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalCompareMeaning](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L88) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalComparison](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L45) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalCompile](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L52) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalDescentLabel](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L87) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalEmbedding](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L64) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalInit](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L58) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalLegality](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L39) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalMachineTranslation](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L103) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalQuote](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L76) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalUpdate](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L70) | — | — | — | — | — | — | — | — | — |
+| [Realization.NumericalView](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L64) | — | — | — | — | — | — | — | — | — |
+| [Realization.PairDecoding](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L57) | — | — | — | — | — | — | — | — | — |
+| [Realization.PredicateRealization](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L16) | — | — | — | — | — | — | — | — | — |
+| [Realization.PrimitiveFunction](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L25) | — | — | — | — | — | — | — | — | — |
+| [Realization.PrimitivePredicate](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L22) | — | — | — | — | — | — | — | — | — |
+| [Realization.ProofCodec](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L204) | — | — | — | — | — | — | — | — | — |
+| [Realization.ProofDecoderRealization](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L220) | — | — | — | — | — | — | — | — | — |
+| [Realization.ProofEncoderRealization](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L216) | — | — | — | — | — | — | — | — | — |
+| [Realization.RawArithmeticDecision](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L65) | — | — | — | — | — | — | — | — | — |
+| [Realization.RawFunctionRealization](../ordinal-analysis/OrdinalAnalysis/Realization.lean#L25) | — | — | — | — | — | — | — | — | — |
+| [Realization.RawNumericalDescentLabel](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L93) | — | — | — | — | — | — | — | — | — |
+| [Realization.RawNumericalEmbedding](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L70) | — | — | — | — | — | — | — | — | — |
+| [Realization.RawProofCheck](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L230) | — | — | — | — | — | — | — | — | — |
+| [Realization.TypedComparisonProgram](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L102) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L33) | — | — |
+| [Realization.TypedLegalityProgram](../ordinal-analysis/OrdinalAnalysis/Capability/Realization.lean#L96) | — | — | — | — | — | — | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L32) | — | — |
+| [Realization.TypedNumericalRealization](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L35) | — | — | — | — | — | — | — | — | — |
 
 ### Strategy
 
 8 independent IDs in this domain.
 
-| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse | Zₖ reading |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Strategy.AllCorrectStrategyTreesWF](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L28) | — | — | — | — | — | — | — | — | — | [●](PAPER_EVIDENCE.md#reading-strategies) |
-| [Strategy.ExactStrategyRankRecursion](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L34) | — | — | — | — | — | — | — | — | — | [●](PAPER_EVIDENCE.md#reading-strategies) |
-| [Strategy.RestrictedStrategyOptimality](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L50) | — | — | — | — | — | — | — | — | — | [● ω+1, X](PAPER_EVIDENCE.md#effective-batching) |
-| [Strategy.StrategyAnswersCorrectly](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L13) | — | — | — | — | — | — | — | — | — | [●](PAPER_EVIDENCE.md#reading-strategies) |
-| [Strategy.StrategyLowerBound](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L40) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A | [●](PAPER_EVIDENCE.md#reading-strategies) |
-| [Strategy.StrategyOptimality](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L55) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A | [●](PAPER_EVIDENCE.md#reading-strategies) |
-| [Strategy.StrategyRanks](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L47) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A | — |
-| [Strategy.StrategyTerminates](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L10) | — | — | — | — | — | — | — | — | — | [●](PAPER_EVIDENCE.md#reading-strategies) |
+| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Strategy.AllCorrectStrategyTreesWF](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L28) | — | — | — | — | — | — | — | — | — |
+| [Strategy.ExactStrategyRankRecursion](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L34) | — | — | — | — | — | — | — | — | — |
+| [Strategy.RestrictedStrategyOptimality](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L50) | — | — | — | — | — | — | — | — | — |
+| [Strategy.StrategyAnswersCorrectly](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L13) | — | — | — | — | — | — | — | — | — |
+| [Strategy.StrategyLowerBound](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L40) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A |
+| [Strategy.StrategyOptimality](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L55) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A |
+| [Strategy.StrategyRanks](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L47) | N/A | N/A | N/A | N/A | N/A | N/A | — | — | N/A |
+| [Strategy.StrategyTerminates](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L10) | — | — | — | — | — | — | — | — | — |
 
 ### Operator
 
 15 independent IDs in this domain.
 
-| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse | Zₖ reading |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Operator.DilatorSpec](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L64) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.FiniteSupport](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L47) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.FunctorEmbedding](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L69) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.HigherFiniteSupport](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L116) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.HigherOperatorCompositionLaw](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L44) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.HigherOperatorIdentityLaw](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L38) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.HigherSupportExactRange](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L65) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.HigherSupportNatural](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L58) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.HigherWellOrderPreservation](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L129) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.NaturalFunctorEmbedding](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L51) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.OperatorCompositionLaw](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L31) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.OperatorIdentityLaw](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L25) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.OperatorSupportExactRange](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L18) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.OperatorSupportNatural](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L11) | — | — | — | — | — | — | — | — | — | — |
-| [Operator.WellOrderPreservation](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L58) | — | — | — | — | — | — | — | — | — | — |
+| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Operator.DilatorSpec](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L64) | — | — | — | — | — | — | — | — | — |
+| [Operator.FiniteSupport](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L47) | — | — | — | — | — | — | — | — | — |
+| [Operator.FunctorEmbedding](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L69) | — | — | — | — | — | — | — | — | — |
+| [Operator.HigherFiniteSupport](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L116) | — | — | — | — | — | — | — | — | — |
+| [Operator.HigherOperatorCompositionLaw](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L44) | — | — | — | — | — | — | — | — | — |
+| [Operator.HigherOperatorIdentityLaw](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L38) | — | — | — | — | — | — | — | — | — |
+| [Operator.HigherSupportExactRange](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L65) | — | — | — | — | — | — | — | — | — |
+| [Operator.HigherSupportNatural](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L58) | — | — | — | — | — | — | — | — | — |
+| [Operator.HigherWellOrderPreservation](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L129) | — | — | — | — | — | — | — | — | — |
+| [Operator.NaturalFunctorEmbedding](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L51) | — | — | — | — | — | — | — | — | — |
+| [Operator.OperatorCompositionLaw](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L31) | — | — | — | — | — | — | — | — | — |
+| [Operator.OperatorIdentityLaw](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L25) | — | — | — | — | — | — | — | — | — |
+| [Operator.OperatorSupportExactRange](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L18) | — | — | — | — | — | — | — | — | — |
+| [Operator.OperatorSupportNatural](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L11) | — | — | — | — | — | — | — | — | — |
+| [Operator.WellOrderPreservation](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L58) | — | — | — | — | — | — | — | — | — |
 
 ### Resource
 
 5 independent IDs in this domain.
 
-| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse | Zₖ reading |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Resource.HistoryCostAttained](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L30) | — | — | — | — | — | — | — | — | — | — |
-| [Resource.HistoryCostUpper](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L24) | — | — | — | — | — | — | — | — | — | — |
-| [Resource.StaticWidth](../ordinal-analysis/OrdinalAnalysis/Families.lean#L45) | — | — | — | — | — | — | [●](PAPER_EVIDENCE.md#finite-order-calibration) | — | — | — |
-| [Resource.TraceCostAttained](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L18) | — | — | — | — | — | — | — | — | — | — |
-| [Resource.TraceCostUpper](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L12) | — | — | — | — | — | — | — | — | — | — |
+| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Resource.HistoryCostAttained](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L30) | — | — | — | — | — | — | — | — | — |
+| [Resource.HistoryCostUpper](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L24) | — | — | — | — | — | — | — | — | — |
+| [Resource.StaticWidth](../ordinal-analysis/OrdinalAnalysis/Families.lean#L45) | — | — | — | — | — | — | [●](PAPER_EVIDENCE.md#finite-order-calibration) | — | — |
+| [Resource.TraceCostAttained](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L18) | — | — | — | — | — | — | — | — | — |
+| [Resource.TraceCostUpper](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L12) | — | — | — | — | — | — | — | — | — |
 
 ### Strength
 
 2 independent IDs in this domain.
 
-| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse | Zₖ reading |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Strength.IndependenceSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Strength.lean#L14) | — | — | — | — | — | — | — | — | — | — |
-| [Strength.WitnessBound](../ordinal-analysis/OrdinalAnalysis/Capability/Strength.lean#L11) | — | — | — | — | — | — | — | — | — | — |
+| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Strength.IndependenceSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Strength.lean#L14) | — | — | — | — | — | — | — | — | — |
+| [Strength.WitnessBound](../ordinal-analysis/OrdinalAnalysis/Capability/Strength.lean#L11) | — | — | — | — | — | — | — | — | — |
+
+## Cross-cutting reading-strategy evidence
+
+Article 5 characterizes the intrinsic information cost of finding a failure of descent in a well-order. It is not a fourth ordinal-analysis profile. The following paper-level results concern the independently specified reading problem; they are not credited to the three finite-order analyses until a corresponding transfer or exact instance has been proved.
+
+| Capability ID | Mathematical evidence |
+|---|---|
+| [Calibration.SupremumCalibration](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L14) | [●](PAPER_EVIDENCE.md#reading-strategies) |
+| [Calibration.SupremumLeast](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L68) | [●](PAPER_EVIDENCE.md#reading-strategies) |
+| [Calibration.SupremumUpperBound](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L64) | [●](PAPER_EVIDENCE.md#reading-strategies) |
+| [Strategy.AllCorrectStrategyTreesWF](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L28) | [●](PAPER_EVIDENCE.md#reading-strategies) |
+| [Strategy.ExactStrategyRankRecursion](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L34) | [●](PAPER_EVIDENCE.md#reading-strategies) |
+| [Strategy.RestrictedStrategyOptimality](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L50) | [● ω+1, X](PAPER_EVIDENCE.md#effective-batching) |
+| [Strategy.StrategyAnswersCorrectly](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L13) | [●](PAPER_EVIDENCE.md#reading-strategies) |
+| [Strategy.StrategyLowerBound](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L40) | [●](PAPER_EVIDENCE.md#reading-strategies) |
+| [Strategy.StrategyOptimality](../ordinal-analysis/OrdinalAnalysis/Strategies.lean#L55) | [●](PAPER_EVIDENCE.md#reading-strategies) |
+| [Strategy.StrategyTerminates](../ordinal-analysis/OrdinalAnalysis/Capability/Strategy.lean#L10) | [●](PAPER_EVIDENCE.md#reading-strategies) |
 
 ## Checked component profiles
 
@@ -338,7 +355,7 @@ The evaluated rootless numeric comparison has a proved equivalence to the pre-ex
 
 ## Scopes and parameters
 
-- **Theory/profile.** PA means the ordinary classical first-order theory and conventional ε₀ analysis; the five subsystem ordinals are the usual standard reverse-mathematical conventions, not full induction variants. Zₖ means the stated full finite-order arithmetic with k≥2 and its finite-proof union; the three columns distinguish the graded clock, native Laver quotient, and derived collapsing notation. Reading means the independent well-ordering demand game, not the implementation of a particular proof editor.
+- **Theory/profile.** PA means the ordinary classical first-order theory and conventional ε₀ analysis; the five subsystem ordinals are the usual standard reverse-mathematical conventions, not full induction variants. Zₖ means the stated full finite-order arithmetic with k≥2 and its finite-proof union; the three columns distinguish the graded clock, native Laver quotient, and derived collapsing notation. The independent well-ordering demand game is recorded separately as cross-cutting capability evidence.
 - **Weak base.** For comparable numerical descent, proof-checking, and consistency reduction the default object base is first-order **PRA**, with exact arities/codes, source acceptance, literal numeric comparator and quantified/free-variable convention fixed. A checked result relative to ZFC, ACA₀, or another base is a differently parameterized instance; it is not credited as PRA. The library itself is fully parameterized by the chosen base and formula/checker. A first-order PRA reduction statement on numbers is not a direct second-order assertion WO(D) about all set-coded descents. For WO or a relative well-ordering principle, record the actual expressive object theory (e.g. RCA₀), formula and interpretation in a separate qualified profile. No new object-WF claim is scored simply because the library now expresses it. The literal arithmetic descent paper/source marks link the existing exact PRA Derives plain [] contradiction-trajectory statements for the original seed recoder and intrinsic graph marker. The collapsing notation has literal object derivability of the continuing-step raw-source/reply-prefix descent monitor (stopped branches pass) and separate [closed-source guard legality](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/finite-order-collapsing/FiniteOrderCollapsing/PRA/LazyPRASemanticProtocol.lean#L85), and a separate paper derivation of LiteralArithmeticDescent for the raw clock-native syntax (not typed-cost or computation-record padding). These are Prop-valued object derivability results, not newly instantiated materialized ObjectProof records, nonstopping proofs or direct WO proofs.
 - **Presentation.** The Clock order/comparison checks refer to the valid-history subdomain of the public rootless order. Its rooted accessibility is not automatically AllLegalFamily; its typed PR syntax comparator is not automatically RawArithmeticDecision on malformed pair codes. Laver intrinsicWF refers to a fixed good carrier/local staircase, typedProofExistence to admitted typed roots; neither is a literal executable printer of all source proofs. The Laver adapter has existing public source but was not freshly replayed in this pass. The collapsing column is a distinct notation calibration, not an asserted independent proof-theory construction.
 - **Scope of paper marks.** The standard ordinals follow the conventional literature (Simpson, chapter IX; Schütte); upper and least-upper-bound clauses are the two halves of the exact supremum statement. The finite-order calibration marks point to the precise combined paper theorems. The independent reading paper proves the least ranks for finite batches and individual queries over all deterministic strategies and cell-supported outputs. These are not checked neutral StrategyOptimality instances. No novel result is inferred from an empty cell.
