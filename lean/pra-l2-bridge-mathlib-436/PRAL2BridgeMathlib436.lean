@@ -54,3 +54,5 @@ import PRAL2BridgeMathlib436.LiteralCompilerTemplate
 import PRAL2BridgeMathlib436.LiteralArithmeticAbsolute
 
 import PRAL2BridgeMathlib436.LiteralClosedArithmetic
+
+import PRAL2BridgeMathlib436.LiteralFiniteWitnessCollection
