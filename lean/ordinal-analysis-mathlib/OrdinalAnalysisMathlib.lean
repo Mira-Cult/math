@@ -2,3 +2,4 @@ import OrdinalAnalysisMathlib.ReadingRanks
 import OrdinalAnalysisMathlib.ReadingCapabilities
 import OrdinalAnalysisMathlib.SingleRanks
 import OrdinalAnalysisMathlib.RelativeComputability
+import OrdinalAnalysisMathlib.HaltingPivot

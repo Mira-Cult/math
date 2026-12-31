@@ -12,6 +12,7 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 - [Exact finite-batch optimality and ordinary rank bounds](../../../../lean/ordinal-analysis-mathlib/README.md)
 - [Parameter-free readers and literal PR history orders](../../../../lean/parameter-free-readers/README.md)
 - [Native collapse operator proofs and actual capability instances](../../../../lean/ordinal-analysis-adapters/collapse-436/README.md)
+- [Structural limit-position obstruction](../../../../lean/ordinal-analysis-mathlib/OrdinalAnalysisMathlib/HaltingPivot.lean)
 - [General object-PRA trace reduction](../../../../lean/original-seed-recoder/TRACE-REDUCTION.md)
 
 | Statement | Status | Evidence scope |
@@ -22,7 +23,7 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 | [Article 1, Theorem 4.1](01-methodology/manuscript.tex#L828) | Paper | Computability depends on the presentation of omega+1. |
 | [Article 1, Proposition 4.3](01-methodology/manuscript.tex#L913) | Paper | Exact labelling criterion. |
 | [Article 1, Proposition 4.4](01-methodology/manuscript.tex#L1005) | Paper | Sharp controlled length bound. |
-| [Article 1, Proposition 5.1](01-methodology/manuscript.tex#L1103) | Paper | Bounded listing counterexample; generic library example is not this full PR-presentation theorem. |
+| [Article 1, Proposition 5.1](01-methodology/manuscript.tex#L1103) | Partly checked | `ListingOrder` and `ListingCalibration` verify the certified sum order, prefix/cofinal embeddings and exact ambient calibration; literal PR bounded evaluators and exact numerical witnesses remain separate. |
 | [Article 1, Proposition 5.2](01-methodology/manuscript.tex#L1181) | Paper | Initial-segment realization with stated presentation hypotheses. |
 | [Article 1, Proposition 5.3](01-methodology/manuscript.tex#L1239) | Paper | Matching upper and strategy lower bounds. |
 | [Article 1, Proposition 5.4](01-methodology/manuscript.tex#L1276) | Paper | No uniform effective exact rank selector. |
@@ -36,8 +37,8 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 | [Article 1, Proposition 9.3](01-methodology/manuscript.tex#L2279) | Paper | No single internally typed cofinal evaluator. |
 | [Article 1, Proposition 9.4](01-methodology/manuscript.tex#L2331) | Paper | Extensional comparison undecidable. |
 | [Article 1, Proposition 9.5](01-methodology/manuscript.tex#L2355) | Paper | No effective extensional majorant below ceiling. |
-| [Article 1, Theorem 9.6](01-methodology/manuscript.tex#L2417) | Paper | Low-rank diagonal obstruction to recursive labels. |
-| [Article 1, Proposition 9.7](01-methodology/manuscript.tex#L2477) | Paper | No computable limit/successor dispatcher in fixed order type omega-cubed. |
+| [Article 1, Theorem 9.6](01-methodology/manuscript.tex#L2417) | Partly checked | `OrdinalAnalysis.RankDiagonal`: finite-branch diagonal construction, height and no-label proof; literal PR numerical coding and second linear-order construction remain separate. |
+| [Article 1, Proposition 9.7](01-methodology/manuscript.tex#L2477) | Checked core | `OrdinalProperties.LimitPosition.Halting.concreteLimitObstruction`: actual literal PR comparator, well-founded linear order of lexicographic-triple rank ω³, and no computable classifier (Mathlib halting theorem). |
 | [Article 2, Theorem 1.1](02-graded-clock/manuscript.tex#L256) | Partly checked | Clock equality, certified-order and compiled-reader comparisons: {Calibration.finite}, {omegaLimit}, {strictGrowth}. Unrestricted typed-reader equality: paper proof of Theorem 3.1. |
 | [Article 2, Theorem 3.1](02-graded-clock/manuscript.tex#L466) | Partly checked | Fixed-root and source reader components; arbitrary typed-dialogue exact supremum is a paper theorem. |
 | [Article 2, Proposition 5.1](02-graded-clock/manuscript.tex#L748) | Checked core | {Levels.Zero.sameMeasure}, {Calibration.finite}, {strictGrowth}; matching rank comparisons, not tree identities. |

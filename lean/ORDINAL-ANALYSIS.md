@@ -1,6 +1,6 @@
 # Reusable Lean proof theory and ordinal analysis
 
-The [214 individually named capability contracts and theory matrix](ordinal-analysis-adapters/GRANULAR_MATRIX.md) give the precise API and scoped evidence. The accompanying [research edition](../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/README.md) explains the mathematical distinctions.
+The [218 individually named capability contracts and theory matrix](ordinal-analysis-adapters/GRANULAR_MATRIX.md) give the precise API and scoped evidence. The accompanying [research edition](../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/README.md) explains the mathematical distinctions.
 
 These packages provide small reusable interfaces, calculi, proof-building tools, and concrete ordinal-analysis witnesses. They are independent of the research papers' larger source-proof printer and historical proof archives. The generic ordinal-analysis library imports no concrete calculus or ordinal system.
 

@@ -1,6 +1,6 @@
 # Complete ordinal-analysis capability guide
 
-**214 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
+**218 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
 
 ## How to read a capability
 
@@ -24,6 +24,8 @@
 | [RuleFamily](../ordinal-analysis/OrdinalAnalysis/Families.lean) | Independently specified indexed legal rule systems. |
 | [ReadingProblem](../ordinal-analysis/OrdinalAnalysis/Strategies.lean) | Oracle, transcript, answer and correctness specification for strategy comparisons. |
 | [OrderFunctor, HigherOperator](../ordinal-analysis/OrdinalAnalysis/Operators.lean) | Maps of orders and maps of such functors, with explicit laws. |
+| [OrdinalNotation, OrdinalExpr](../ordinal-analysis/OrdinalAnalysis/Notation.lean) | A presentation and its type of legal names; ordinal assignments remain independent of syntax. |
+| [OperatorSignature, OperatorTerm, OperatorInterpretation](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean) | A fixed typed constructor grammar and its structural interpretation, kept separate from the analyzed calculus. |
 | [Registry](../ordinal-analysis/OrdinalAnalysis/Registry.lean) and [Adapters](../ordinal-analysis/OrdinalAnalysis/Adapters.lean) | How a particular analysis/profile supplies capability dictionaries and invokes supported operations. |
 
 Jump to [Derivation](#derivation) · [Justification](#justification) · [Notation](#notation) · [Reduction](#reduction) · [Calibration](#calibration) · [Realization](#realization) · [Strategy](#strategy) · [Operator](#operator) · [Resource](#resource) · [Strength](#strength)
@@ -627,7 +629,7 @@ structure Capability.Derivation.UniformProofFamily {Index : Type u} {Formula : T
 
 ## Justification
 
-11 contracts. What the host mathematics or a nominated weak object theory actually proves. A relative-WF implication is not a proof of its premise. The base, exact formula, checker, and interpretation are inputs, not inferred from the theory name.
+12 contracts. What the host mathematics or a nominated weak object theory actually proves. A relative-WF implication is not a proof of its premise. The base, exact formula, checker, and interpretation are inputs, not inferred from the theory name.
 
 ### Justification.BaseImplication
 
@@ -825,9 +827,33 @@ structure Capability.Justification.RelativeWellFoundedness {Code : Type u} (O : 
 
 </details>
 
+### Justification.UniformTheoryHierarchy
+
+A single master order with grade cuts and nested stage cuts, all exhausting their corresponding order; for each grade and fixed stage, an actual object proof of well-foundedness in the nominated corresponding theory with exact formula meaning. This is not an object proof of the whole union. Numerical realization and source-to-notation embeddings are separate.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L224-L233)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Justification.UniformTheoryHierarchy
+    {Code : Type u} (O : Order Code) (grade : Nat → Code → Prop)
+    (cut : Nat → Nat → Code → Prop)
+    (base : Nat → NamedBase)
+    (truth : (k : Nat) → (base k).presentation.Formula → Prop)
+    (formula : (k : Nat) → Nat → (base k).presentation.Formula) where
+  grades : Capability.Notation.InitialSegmentExhaustion O grade
+  cuts : ∀ k, Capability.Notation.InitialSegmentExhaustion (O.cut (grade k)) (cut k)
+  cutProof : ∀ k n, Capability.Justification.ObjectWF
+    (base k) (O.cut (cut k n)) (truth k) (formula k n)
+```
+
+</details>
+
 ## Notation
 
-22 contracts. The legal carrier and strict relation, decision tests, maps between presentations, fundamental sequences and semantically specified operations. An embedding, an isomorphism, and equality of ordinal suprema are different.
+25 contracts. The legal carrier and strict relation, decision tests, maps between presentations, fundamental sequences and semantically specified operations. An embedding, an isomorphism, and equality of ordinal suprema are different.
 
 ### Notation.CofinalEmbedding
 
@@ -953,7 +979,7 @@ abbrev Capability.Notation.FundamentalIncreasing {Code : Type u} (O : Order Code
 
 Supplies an actual sequence function on legal notation names and the below, strict increase and cofinality laws at a fixed limit predicate. Neither the limit classifier nor computable realization follows just from this record.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L11-L16)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L40-L45)
 
 <details>
 <summary>Exact declaration and parameters</summary>
@@ -981,6 +1007,56 @@ Asserts existence of an exact strict embedding between the nominated source and 
 ```lean
 abbrev Capability.Notation.HostEmbeddingExists {A : Type u} {B : Type v}
     (r : A → A → Prop) (s : B → B → Prop) := Nonempty (StrictEmbedding r s)
+```
+
+</details>
+
+### Notation.InitialSegmentExhaustion
+
+The chosen stage predicates define increasing downward-closed subsets of the same legal code domain and comparator, whose union is every legal term. Each cut order uses the actual same comparison. Well-founded fixed cuts imply ambient well-foundedness of the union.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L189-L194)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Notation.InitialSegmentExhaustion {Code : Type u}
+    (O : Order Code) (cut : Nat → Code → Prop) : Prop where
+  subset : ∀ n a, cut n a → O.legal a
+  nested : ∀ n m, n ≤ m → ∀ a, cut n a → cut m a
+  initial : ∀ n a b, O.legal a → cut n b → O.before a b → cut n a
+  exhaustive : ∀ a, O.legal a → ∃ n, cut n a
+```
+
+</details>
+
+### Notation.IntrinsicOperatorGeneration
+
+The actual notation uses the free closed terms of a fixed finite many-sorted ordinal-operator signature, with structural interpretation, canonical legal terms, normalization exactly on meaningful terms, exact value equality and comparison. Independence of the primitive basis is a mathematical/source-audit obligation, not an asserted Boolean. The target theory/clock is not an argument to the grammar.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L165-L180)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Notation.IntrinsicOperatorGeneration
+    {G : OperatorSignature} (I : OperatorInterpretation.{u} G)
+    (s : Fin G.sortCount) {Value : Type v}
+    (value : I.Value s → Option Value) (before : Value → Value → Prop)
+    (O : Order (OperatorTerm G s)) where
+  normalize : OperatorTerm G s → Option (OperatorTerm G s)
+  domain : ∀ t, (normalize t).isSome = (value (I.eval t)).isSome
+  normal : ∀ t u, normalize t = some u → O.legal u
+  legalExact : ∀ t, O.legal t ↔ normalize t = some t
+  valuePreserved : ∀ t u, normalize t = some u →
+    value (I.eval u) = value (I.eval t)
+  canonicalEquality : ∀ t u, O.legal t → O.legal u →
+    (value (I.eval t) = value (I.eval u) ↔ t = u)
+  compare : ∀ t u a b, O.legal t → O.legal u →
+    value (I.eval t) = some a → value (I.eval u) = some b →
+    (O.before t u ↔ before a b)
 ```
 
 </details>
@@ -1037,7 +1113,7 @@ abbrev Capability.Notation.MapInjective {A : Type u} {B : Type v} (map : A → B
 
 Supplies a partial operation on nominated inputs with output a legal notation, exact domain and semantic value laws. Successor, addition, exponentiation or collapse become instances when their meanings are independently fixed.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L22-L27)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L51-L56)
 
 <details>
 <summary>Exact declaration and parameters</summary>
@@ -1150,7 +1226,7 @@ abbrev Capability.Notation.OrderIrreflexive {Code : Type u} (O : Order Code) : P
 
 A comparison-exact embedding of the legal carriers with a two-sided inverse. All target names are covered, unlike a merely cofinal embedding.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L72-L77)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L101-L106)
 
 <details>
 <summary>Exact declaration and parameters</summary>
@@ -1203,6 +1279,26 @@ structure StrictEmbedding {A : Type u} {B : Type v}
   embed : A → B
   injective : ∀ a b, embed a = embed b → a = b
   exact : ∀ a b, s (embed a) (embed b) ↔ r a b
+```
+
+</details>
+
+### Notation.SymbolicComparison
+
+A checked relation between the denotations of two typed open ordinal expressions under every valuation satisfying the given context assumptions. This may be strict comparison, equality, or weak comparison; it is not an algorithm deciding every symbolic inequality.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L105-L110)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Notation.SymbolicComparison
+    {G : OperatorSignature} (I : OperatorInterpretation.{u} G)
+    {Γ : Fin G.sortCount → Type v} (admissible : I.Valuation Γ → Prop)
+    {s : Fin G.sortCount} (relation : I.Value s → I.Value s → Prop)
+    (left right : OpenOperatorTerm G Γ s) : Prop where
+  valid : ∀ ρ, admissible ρ → relation (I.evalOpen ρ left) (I.evalOpen ρ right)
 ```
 
 </details>
@@ -1599,6 +1695,24 @@ abbrev Capability.Reduction.FamilyRootLegal {Index : Type u} {State : Type v} (F
 
 </details>
 
+### Reduction.FragmentPreservingCompilation
+
+For every admitted proof in the alternate source, the actual program compiled from its translation lies in the nominated input-dependent fragment. This is stronger than mere source inclusion, and enables reuse of a smaller structural rank bound.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L61-L64)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.FragmentPreservingCompilation {S : Signature}
+    (D : TransportSource S) (M : Machine S) (F : SourceTranslation D)
+    (fragment : D.Proof → S.Program → Prop) :=
+  ∀ p, D.admitted p → fragment p (M.compile (F.proof p))
+```
+
+</details>
+
 ### Reduction.HostDescentLabelExists
 
 Some legal, strictly decreasing quotation into the specified order exists. No particular computable or executable label map is supplied by this proposition.
@@ -1761,6 +1875,65 @@ abbrev Capability.Reduction.NonemptyEditHistory {S : Signature} (T : Target S) (
   ∀ p x port before after, selected p x port before after →
     ∃ (ls : List (Label S)) (z : S.State), ls ≠ [] ∧ Trace T (M.view x) ls (M.view z) ∧
       M.invariant p z ∧ T.observeEdit (M.compile p) (M.view x) ls (M.view z) port before after
+```
+
+</details>
+
+### Reduction.PolicyDriverRetention
+
+The selected runtime policy allows every label used by the actual contradiction driver for a translated source contradiction. This ensures the weak-base descent can still be realized under the restriction.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L98-L102)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.PolicyDriverRetention {S : Signature}
+    (D : TransportSource S) {T : Target S} {M : Machine S}
+    (F : SourceTranslation D) (P : RuntimePolicy S) (R : DriverSpec T M) :=
+  ∀ p n, D.contradiction p →
+    P.allow (M.view (R.choose (F.proof p) n)) (R.selectLabel (R.choose (F.proof p) n)) = true
+```
+
+</details>
+
+### Reduction.PolicyQuietRetention
+
+If there exists a target quiet transition at an invariant state reached from an admitted alternate proof, the runtime restriction retains at least one such transition. It preserves progress without requiring all quiet choices to remain.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L69-L74)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.PolicyQuietRetention {S : Signature}
+    (D : TransportSource S) (T : Target S) (M : Machine S)
+    (F : SourceTranslation D) (P : RuntimePolicy S) :=
+  ∀ p x, D.admitted p → M.invariant (F.proof p) x →
+    (∃ arm y, T.step (M.view x) (.quiet arm) y) →
+    ∃ arm y, T.step (M.view x) (.quiet arm) y ∧ P.allow (M.view x) (.quiet arm) = true
+```
+
+</details>
+
+### Reduction.PolicyReplyRetention
+
+The chosen runtime policy retains every legal reply at every waiting invariant state of an admitted translated proof. A fragment restriction cannot improve its rank by silently removing adversarial choices.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L91-L96)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.PolicyReplyRetention {S : Signature}
+    (D : TransportSource S) (T : Target S) (M : Machine S)
+    (F : SourceTranslation D) (P : RuntimePolicy S) :=
+  ∀ p x port n, D.admitted p → M.invariant (F.proof p) x →
+    T.waiting (M.view x) port → T.legalReply (M.view x) port n →
+    P.allow (M.view x) (.answer port n) = true
 ```
 
 </details>
@@ -1970,6 +2143,127 @@ abbrev Capability.Reduction.RuntimeProgress {S : Signature} (T : Target S) (M : 
 
 </details>
 
+### Reduction.SourceAdmissionPreserved
+
+A source translation sends every admitted proof of the alternate presentation to an admitted proof of the target. This permits reuse of the existing compiler in the forward direction.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L40-L42)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.SourceAdmissionPreserved {S : Signature}
+    (D : TransportSource S) (T : Target S) (F : SourceTranslation D) :=
+  ∀ p, D.admitted p → T.source (F.proof p)
+```
+
+</details>
+
+### Reduction.SourceAdmissionReflected
+
+If the translated proof is accepted in the target, the original is admitted by the alternate source. Together with preservation it specifies the exact translated domain.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L44-L46)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.SourceAdmissionReflected {S : Signature}
+    (D : TransportSource S) (T : Target S) (F : SourceTranslation D) :=
+  ∀ p, T.source (F.proof p) → D.admitted p
+```
+
+</details>
+
+### Reduction.SourceContradictionPreserved
+
+Every contradiction in the alternate source translates to a contradiction recognized by the target. This lets the target contradiction-reduction machinery apply to the alternate source.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L57-L59)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.SourceContradictionPreserved {S : Signature}
+    (D : TransportSource S) (T : Target S) (F : SourceTranslation D) :=
+  ∀ p, D.contradiction p → T.contradiction (F.proof p)
+```
+
+</details>
+
+### Reduction.SourceInferenceCommutes
+
+Inferring the actual judgment before translation and mapping the result agrees with inference on the translated proof, including rejection. The source translator therefore preserves the checker semantics.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L49-L51)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.SourceInferenceCommutes {S : Signature}
+    (D : TransportSource S) (T : Target S) (F : SourceTranslation D) :=
+  ∀ p, (D.infer p).map F.judgment = T.infer (F.proof p)
+```
+
+</details>
+
+### Reduction.SourceJudgmentInjective
+
+The translation's map on judgments is injective. This is needed to recover exact source judgment equality from target equality.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L53-L55)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.SourceJudgmentInjective {S : Signature}
+    (D : TransportSource S) (F : SourceTranslation D) :=
+  ∀ j k, F.judgment j = F.judgment k → j = k
+```
+
+</details>
+
+### Reduction.SourceNormalizationReflected
+
+If the target recognizes normalization between translations of two source proofs, the original proofs satisfy the nominated source normalization relation. It prevents claiming normalization in a source calculus from a merely analogous target property.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L85-L87)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.SourceNormalizationReflected {S : Signature}
+    (D : TransportSource S) (T : Target S) (F : SourceTranslation D) :=
+  ∀ p q, D.admitted p → T.normal (F.proof p) (F.proof q) → D.normal p q
+```
+
+</details>
+
+### Reduction.SourceTerminalLift
+
+Any successful target terminal result on an invariant translated source has a representative in the image of the alternate proof translation. This lifts completed runtime output back into the original proof presentation.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L78-L82)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.SourceTerminalLift {S : Signature}
+    (D : TransportSource S) (T : Target S) (M : Machine S)
+    (F : SourceTranslation D) :=
+  ∀ p x q, D.admitted p → M.invariant (F.proof p) x → T.finished (M.view x) q →
+    ∃ q', T.finished (M.view x) (F.proof q')
+```
+
+</details>
+
 ### Reduction.StepSimulationComplete
 
 Every target view step from an invariant machine state is realized by an actual machine update to a valid invariant implementation state with the expected view. This is the backward simulation law.
@@ -2095,204 +2389,6 @@ abbrev Capability.Reduction.ValidityPreservation {S : Signature} (M : Machine S)
 
 </details>
 
-### Reduction.SourceAdmissionPreserved
-
-A source translation sends every admitted proof of the alternate presentation to an admitted proof of the target. This permits reuse of the existing compiler in the forward direction.
-
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L40-L42)
-
-<details>
-<summary>Exact declaration and parameters</summary>
-
-```lean
-abbrev Capability.Reduction.SourceAdmissionPreserved {S : Signature}
-    (D : TransportSource S) (T : Target S) (F : SourceTranslation D) :=
-  ∀ p, D.admitted p → T.source (F.proof p)
-```
-
-</details>
-
-### Reduction.SourceAdmissionReflected
-
-If the translated proof is accepted in the target, the original is admitted by the alternate source. Together with preservation it specifies the exact translated domain.
-
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L44-L46)
-
-<details>
-<summary>Exact declaration and parameters</summary>
-
-```lean
-abbrev Capability.Reduction.SourceAdmissionReflected {S : Signature}
-    (D : TransportSource S) (T : Target S) (F : SourceTranslation D) :=
-  ∀ p, T.source (F.proof p) → D.admitted p
-```
-
-</details>
-
-### Reduction.SourceInferenceCommutes
-
-Inferring the actual judgment before translation and mapping the result agrees with inference on the translated proof, including rejection. The source translator therefore preserves the checker semantics.
-
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L49-L51)
-
-<details>
-<summary>Exact declaration and parameters</summary>
-
-```lean
-abbrev Capability.Reduction.SourceInferenceCommutes {S : Signature}
-    (D : TransportSource S) (T : Target S) (F : SourceTranslation D) :=
-  ∀ p, (D.infer p).map F.judgment = T.infer (F.proof p)
-```
-
-</details>
-
-### Reduction.SourceJudgmentInjective
-
-The translation's map on judgments is injective. This is needed to recover exact source judgment equality from target equality.
-
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L53-L55)
-
-<details>
-<summary>Exact declaration and parameters</summary>
-
-```lean
-abbrev Capability.Reduction.SourceJudgmentInjective {S : Signature}
-    (D : TransportSource S) (F : SourceTranslation D) :=
-  ∀ j k, F.judgment j = F.judgment k → j = k
-```
-
-</details>
-
-### Reduction.SourceContradictionPreserved
-
-Every contradiction in the alternate source translates to a contradiction recognized by the target. This lets the target contradiction-reduction machinery apply to the alternate source.
-
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L57-L59)
-
-<details>
-<summary>Exact declaration and parameters</summary>
-
-```lean
-abbrev Capability.Reduction.SourceContradictionPreserved {S : Signature}
-    (D : TransportSource S) (T : Target S) (F : SourceTranslation D) :=
-  ∀ p, D.contradiction p → T.contradiction (F.proof p)
-```
-
-</details>
-
-### Reduction.FragmentPreservingCompilation
-
-For every admitted proof in the alternate source, the actual program compiled from its translation lies in the nominated input-dependent fragment. This is stronger than mere source inclusion, and enables reuse of a smaller structural rank bound.
-
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L61-L64)
-
-<details>
-<summary>Exact declaration and parameters</summary>
-
-```lean
-abbrev Capability.Reduction.FragmentPreservingCompilation {S : Signature}
-    (D : TransportSource S) (M : Machine S) (F : SourceTranslation D)
-    (fragment : D.Proof → S.Program → Prop) :=
-  ∀ p, D.admitted p → fragment p (M.compile (F.proof p))
-```
-
-</details>
-
-### Reduction.PolicyQuietRetention
-
-If there exists a target quiet transition at an invariant state reached from an admitted alternate proof, the runtime restriction retains at least one such transition. It preserves progress without requiring all quiet choices to remain.
-
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L69-L74)
-
-<details>
-<summary>Exact declaration and parameters</summary>
-
-```lean
-abbrev Capability.Reduction.PolicyQuietRetention {S : Signature}
-    (D : TransportSource S) (T : Target S) (M : Machine S)
-    (F : SourceTranslation D) (P : RuntimePolicy S) :=
-  ∀ p x, D.admitted p → M.invariant (F.proof p) x →
-    (∃ arm y, T.step (M.view x) (.quiet arm) y) →
-    ∃ arm y, T.step (M.view x) (.quiet arm) y ∧ P.allow (M.view x) (.quiet arm) = true
-```
-
-</details>
-
-### Reduction.SourceTerminalLift
-
-Any successful target terminal result on an invariant translated source has a representative in the image of the alternate proof translation. This lifts completed runtime output back into the original proof presentation.
-
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L78-L82)
-
-<details>
-<summary>Exact declaration and parameters</summary>
-
-```lean
-abbrev Capability.Reduction.SourceTerminalLift {S : Signature}
-    (D : TransportSource S) (T : Target S) (M : Machine S)
-    (F : SourceTranslation D) :=
-  ∀ p x q, D.admitted p → M.invariant (F.proof p) x → T.finished (M.view x) q →
-    ∃ q', T.finished (M.view x) (F.proof q')
-```
-
-</details>
-
-### Reduction.SourceNormalizationReflected
-
-If the target recognizes normalization between translations of two source proofs, the original proofs satisfy the nominated source normalization relation. It prevents claiming normalization in a source calculus from a merely analogous target property.
-
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L85-L87)
-
-<details>
-<summary>Exact declaration and parameters</summary>
-
-```lean
-abbrev Capability.Reduction.SourceNormalizationReflected {S : Signature}
-    (D : TransportSource S) (T : Target S) (F : SourceTranslation D) :=
-  ∀ p q, D.admitted p → T.normal (F.proof p) (F.proof q) → D.normal p q
-```
-
-</details>
-
-### Reduction.PolicyReplyRetention
-
-The chosen runtime policy retains every legal reply at every waiting invariant state of an admitted translated proof. A fragment restriction cannot improve its rank by silently removing adversarial choices.
-
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L91-L96)
-
-<details>
-<summary>Exact declaration and parameters</summary>
-
-```lean
-abbrev Capability.Reduction.PolicyReplyRetention {S : Signature}
-    (D : TransportSource S) (T : Target S) (M : Machine S)
-    (F : SourceTranslation D) (P : RuntimePolicy S) :=
-  ∀ p x port n, D.admitted p → M.invariant (F.proof p) x →
-    T.waiting (M.view x) port → T.legalReply (M.view x) port n →
-    P.allow (M.view x) (.answer port n) = true
-```
-
-</details>
-
-### Reduction.PolicyDriverRetention
-
-The selected runtime policy allows every label used by the actual contradiction driver for a translated source contradiction. This ensures the weak-base descent can still be realized under the restriction.
-
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L98-L102)
-
-<details>
-<summary>Exact declaration and parameters</summary>
-
-```lean
-abbrev Capability.Reduction.PolicyDriverRetention {S : Signature}
-    (D : TransportSource S) {T : Target S} {M : Machine S}
-    (F : SourceTranslation D) (P : RuntimePolicy S) (R : DriverSpec T M) :=
-  ∀ p n, D.contradiction p →
-    P.allow (M.view (R.choose (F.proof p) n)) (R.selectLabel (R.choose (F.proof p) n)) = true
-```
-
-</details>
-
 ## Calibration
 
 15 contracts. Upper and lower bounds, exact rank cuts, selected representatives and comparisons of actual rank families. The rank order, successor, equivalence and realization type are nominated parameters.
@@ -2373,7 +2469,7 @@ structure CutExhaustion {Index : Type u} {Rank : Type v}
 
 For each element of one fixed representation, its rank is equivalent to the rank of its image in another. This is exact pointwise transfer; it is much stronger than equal suprema.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L40-L43)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L69-L72)
 
 <details>
 <summary>Exact declaration and parameters</summary>
@@ -2486,7 +2582,7 @@ structure RankEquivalence {Rank : Type u}
 
 The upper-bound cut of a state's rank is exactly the set of upper bounds on successor ranks of all its children. With genuine ordinal successor and comparison this is the ordinary exact tree-rank equation, not just a decreasing majorant.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L33-L36)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L62-L65)
 
 <details>
 <summary>Exact declaration and parameters</summary>

@@ -1,10 +1,12 @@
 # Concrete ordinal-analysis capabilities
 
-**Primary interface:** [214 individually named capabilities × analysis profiles](GRANULAR_MATRIX.md). Each checkmark links to its exact Lean declaration or separately marked paper evidence. The categories and older compact summary below are navigation aids, not bundled yes/no capabilities.
+**Primary interface:** [218 individually named capabilities × analysis profiles](GRANULAR_MATRIX.md). Each checkmark links to its exact Lean declaration or separately marked paper evidence. The categories and older compact summary below are navigation aids, not bundled yes/no capabilities.
 
-**[Complete guide to all 214 capabilities](CAPABILITY_GUIDE.md)** — plain-language purpose, precise parameters, and actual Lean declarations.
+**[Complete guide to all 218 capabilities](CAPABILITY_GUIDE.md)** — plain-language purpose, precise parameters, and actual Lean declarations.
 
 Start with the [mathematical view of the matrix](MATHEMATICAL_MATRIX.md) for a comparison of abstract analyses. The [capability categories](CAPABILITY_CATEGORIES.md) distinguish general mathematical goals from implementation laws and protocol-specific contracts.
+
+The [autonomous ordinal-operator calibration target](../ordinal-analysis/AUTONOMOUS.md) states the three additional mathematical requirements for an independent classical notation.
 
 See [proved capability obstructions](OBSTRUCTIONS.md) and the historical [201-row coverage assessment](COVERAGE_ASSESSMENT.md).
 

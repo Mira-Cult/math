@@ -8,6 +8,8 @@ import OrdinalAnalysis.Capability.Strategy
 import OrdinalAnalysis.Capability.Operator
 import OrdinalAnalysis.Capability.Resource
 import OrdinalAnalysis.Capability.Strength
+import OrdinalAnalysis.Autonomous
+import OrdinalAnalysis.VerifiedNotation
 
 /-! Public umbrella for the individual capability contracts. Domain namespaces
 organize IDs; they are not mandatory bundles. -/

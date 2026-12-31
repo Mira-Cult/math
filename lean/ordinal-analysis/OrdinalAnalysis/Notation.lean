@@ -6,6 +6,35 @@ namespace OrdinalAnalysis
 
 universe u v w
 
+/-- A particular ordinal-notation presentation, independent of the theory
+    being analyzed. The raw syntax may contain malformed codes. The name
+    type below contains exactly its legal codes; well-foundedness and
+    computability are intentionally separate capabilities. -/
+structure OrdinalNotation where
+  Code : Type u
+  order : Order Code
+
+/-- Legal expressions of a chosen notation, not semantic ordinals in a
+    particular host set theory. Different notations can be related by
+    explicit order embeddings or isomorphisms. -/
+abbrev OrdinalExpr (N : OrdinalNotation.{u}) := N.order.Carrier
+
+def OrdinalNotation.ofOrder {Code : Type u} (O : Order Code) : OrdinalNotation.{u} :=
+  ⟨Code, O⟩
+
+def OrdinalExpr.before {N : OrdinalNotation.{u}} (a b : OrdinalExpr N) : Prop :=
+  N.order.lt a b
+
+/-- The common typing of ordinal assignments. To require executable,
+    primitive-recursive, or decreasing assignments, supply the corresponding
+    realization and descent capabilities separately. -/
+abbrev OrdinalAssignment (Input : Type v) (N : OrdinalNotation.{u}) :=
+  Input → OrdinalExpr N
+
+abbrev PartialOrdinalAssignment (Input : Type v) (N : OrdinalNotation.{u}) :=
+  Input → Option (OrdinalExpr N)
+
+
 /-- Traditional notation fundamental sequences, independent of a runtime
 or dialogue. Both the comparison and the limit predicate are fixed inputs. -/
 structure Capability.Notation.FundamentalSequence {Code : Type u} (O : Order Code)

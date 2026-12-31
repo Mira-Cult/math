@@ -87,6 +87,8 @@ out = [
     "| [RuleFamily](../ordinal-analysis/OrdinalAnalysis/Families.lean) | Independently specified indexed legal rule systems. |",
     "| [ReadingProblem](../ordinal-analysis/OrdinalAnalysis/Strategies.lean) | Oracle, transcript, answer and correctness specification for strategy comparisons. |",
     "| [OrderFunctor, HigherOperator](../ordinal-analysis/OrdinalAnalysis/Operators.lean) | Maps of orders and maps of such functors, with explicit laws. |",
+    "| [OrdinalNotation, OrdinalExpr](../ordinal-analysis/OrdinalAnalysis/Notation.lean) | A presentation and its type of legal names; ordinal assignments remain independent of syntax. |",
+    "| [OperatorSignature, OperatorTerm, OperatorInterpretation](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean) | A fixed typed constructor grammar and its structural interpretation, kept separate from the analyzed calculus. |",
     "| [Registry](../ordinal-analysis/OrdinalAnalysis/Registry.lean) and [Adapters](../ordinal-analysis/OrdinalAnalysis/Adapters.lean) | How a particular analysis/profile supplies capability dictionaries and invokes supported operations. |",
     "",
     "Jump to " + " · ".join(f"[{d}](#{d.lower()})" for d in domains),

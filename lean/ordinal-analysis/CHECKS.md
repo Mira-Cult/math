@@ -1,6 +1,6 @@
 # Checked scope of the ordinal-analysis capability API
 
-The 214-capability baseline is recorded in the public repository along with the separately specified contracts and evidence matrix. It does not assert that every listed capability is installed for every theory.
+The 218-capability baseline is recorded in the public repository along with the separately specified contracts and evidence matrix. It does not assert that every listed capability is installed for every theory.
 
 ## Recorded verification
 
@@ -12,7 +12,9 @@ The 214-capability baseline is recorded in the public repository along with the 
 - The higher support contracts now take a parameterized admission-evidence family; the predilator case is one specialization, not an extra capability ID. The new operator closure, trace, list, decorated-history and higher-orbit modules passed a 21-job targeted build after that change; actual clock-native operators passed a 124-job closure build and 13 explicit neutral capability endpoints passed strict source replay.
 - The exact singleton-family minimum passed its complete 1,938-job Mathlib-enabled build (including reused dependency artifacts); the separately checked relative-computability and finite-prefix modules give components of the oracle-relative theorem.
 - The optional concrete native Laver ordinal and chart dictionary modules passed strict Lean checks, but the extensive historic Laver arithmetic adapter import closure was not fully cold-replayed in this capability pass.
-- The current 90-job core Lake build and all 214 capability declaration probes passed (Lean 4.36.0). The current generator and source links are independently checked. The strategy generalization changes only the rank universe, and the higher-support generalization specifies admitted functors (the capability IDs are unchanged); the concrete libraries provide actual mathematical witnesses.
+- The earlier 90-job core Lake build and all 214 capability declaration probes passed (Lean 4.36.0). The current generator and source links are independently checked. The strategy generalization changes only the rank universe, and the higher-support generalization specifies admitted functors (the capability IDs are unchanged); the concrete libraries provide actual mathematical witnesses.
+
+- The autonomous-notation extension adds four general mathematical contracts, including a finite many-sorted term grammar with typed open terms, one-hole contexts, and an exhaustive initial-segment hierarchy. The structural interpretation and all three union-WF theorems are axiom-free; substitution and hole-filling semantics use only standard Lean axioms. See the [autonomous calibration target](AUTONOMOUS.md).
 
 ## Reproduce
 

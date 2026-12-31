@@ -2,7 +2,7 @@
 
 This is an editorial classification for comparing substantially different ordinal analyses, not a theorem that every other field is dispensable. Each ID is still a separately typed contract. Classifications may change as the interface is refined.
 
-Of 214 contracts: 111 general mathematical or proof-theoretic goals; 70 reusable implementation and formalization laws; 33 contracts tied to the chosen operational protocol.
+Of 218 contracts: 115 general mathematical or proof-theoretic goals; 70 reusable implementation and formalization laws; 33 contracts tied to the chosen operational protocol.
 
 The mathematical group includes optional research directions such as higher order operators and optimal information strategies, as well as familiar criteria such as weak-base descent and exact calibration. It is not a checklist that every legitimate ordinal analysis must satisfy.
 
@@ -11,8 +11,8 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Domain | Mathematical | Implementation | Protocol |
 |---|---:|---:|---:|
 | Derivation | 17 | 17 | 0 |
-| Justification | 8 | 3 | 0 |
-| Notation | 20 | 2 | 0 |
+| Justification | 9 | 3 | 0 |
+| Notation | 23 | 2 | 0 |
 | Reduction | 16 | 24 | 22 |
 | Calibration | 15 | 0 | 0 |
 | Realization | 10 | 24 | 6 |
@@ -20,7 +20,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Operator | 15 | 0 | 0 |
 | Resource | 0 | 0 | 5 |
 | Strength | 2 | 0 | 0 |
-| **Total** | 111 | 70 | 33 |
+| **Total** | 115 | 70 | 33 |
 
 ## Individual classifications
 
@@ -71,6 +71,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Justification.ObjectRelativeWF | Mathematical |
 | Justification.ObjectWF | Mathematical |
 | Justification.RelativeWellFoundedness | Mathematical |
+| Justification.UniformTheoryHierarchy | Mathematical |
 | Notation.CofinalEmbedding | Mathematical |
 | Notation.ComparisonCheckExact | Implementation |
 | Notation.ComparisonPreserved | Mathematical |
@@ -80,6 +81,8 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Notation.FundamentalIncreasing | Mathematical |
 | Notation.FundamentalSequence | Mathematical |
 | Notation.HostEmbeddingExists | Mathematical |
+| Notation.InitialSegmentExhaustion | Mathematical |
+| Notation.IntrinsicOperatorGeneration | Mathematical |
 | Notation.LegalCheckExact | Implementation |
 | Notation.MapCofinal | Mathematical |
 | Notation.MapInjective | Mathematical |
@@ -92,6 +95,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Notation.OrderIsomorphism | Mathematical |
 | Notation.OrderTransitive | Mathematical |
 | Notation.StrictEmbedding | Mathematical |
+| Notation.SymbolicComparison | Mathematical |
 | Notation.WellFoundedSpec | Mathematical |
 | Reduction.ActualSourceEdit | Protocol |
 | Reduction.CompiledEntry | Implementation |
@@ -115,6 +119,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Reduction.FamilyLaunchLegal | Implementation |
 | Reduction.FamilyMoveClosed | Implementation |
 | Reduction.FamilyRootLegal | Implementation |
+| Reduction.FragmentPreservingCompilation | Mathematical |
 | Reduction.HostDescentLabelExists | Mathematical |
 | Reduction.InitialInvariant | Implementation |
 | Reduction.InitialValidity | Implementation |
@@ -125,6 +130,9 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Reduction.LimitChildrenIncreasing | Protocol |
 | Reduction.LimitReplyLegal | Protocol |
 | Reduction.NonemptyEditHistory | Protocol |
+| Reduction.PolicyDriverRetention | Protocol |
+| Reduction.PolicyQuietRetention | Protocol |
+| Reduction.PolicyReplyRetention | Protocol |
 | Reduction.QuoteLegality | Implementation |
 | Reduction.ReplyAtWaitingPort | Protocol |
 | Reduction.ReplyConsumption | Protocol |
@@ -137,6 +145,13 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Reduction.RootedAccessibility | Mathematical |
 | Reduction.RuntimeCorrespondence | Implementation |
 | Reduction.RuntimeProgress | Implementation |
+| Reduction.SourceAdmissionPreserved | Implementation |
+| Reduction.SourceAdmissionReflected | Implementation |
+| Reduction.SourceContradictionPreserved | Mathematical |
+| Reduction.SourceInferenceCommutes | Implementation |
+| Reduction.SourceJudgmentInjective | Implementation |
+| Reduction.SourceNormalizationReflected | Mathematical |
+| Reduction.SourceTerminalLift | Implementation |
 | Reduction.StepSimulationComplete | Implementation |
 | Reduction.StepSimulationForward | Implementation |
 | Reduction.StrictMachineDescent | Implementation |
@@ -144,17 +159,6 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Reduction.TerminalNormalization | Mathematical |
 | Reduction.TerminalZero | Mathematical |
 | Reduction.ValidityPreservation | Implementation |
-| Reduction.SourceAdmissionPreserved | Implementation |
-| Reduction.SourceAdmissionReflected | Implementation |
-| Reduction.SourceInferenceCommutes | Implementation |
-| Reduction.SourceJudgmentInjective | Implementation |
-| Reduction.SourceContradictionPreserved | Mathematical |
-| Reduction.FragmentPreservingCompilation | Mathematical |
-| Reduction.PolicyQuietRetention | Protocol |
-| Reduction.SourceTerminalLift | Implementation |
-| Reduction.SourceNormalizationReflected | Mathematical |
-| Reduction.PolicyReplyRetention | Protocol |
-| Reduction.PolicyDriverRetention | Protocol |
 | Calibration.CalibratedStrictMap | Mathematical |
 | Calibration.CalibratedUpperBound | Mathematical |
 | Calibration.CofinalAttainment | Mathematical |

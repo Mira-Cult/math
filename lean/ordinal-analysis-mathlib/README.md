@@ -35,3 +35,19 @@ The exact Mathlib release is pinned in the manifest. The optional package
 contains legacy imports into the mathlib module system (Lake may display
 a module-system recommendation); strict source checks passed using the
 same Lean toolchain and actual cached Mathlib imports. The complete package Lake build also passed (1,937 jobs; shared cached Mathlib dependencies).
+
+## Structural obstructions
+
+[LimitPosition.lean](OrdinalAnalysisMathlib/LimitPosition.lean),
+[LimitPositionPR.lean](OrdinalAnalysisMathlib/LimitPositionPR.lean) and
+[HaltingPivot.lean](OrdinalAnalysisMathlib/HaltingPivot.lean) prove Article 1,
+Proposition 9.7. The concrete order has the rank of lexicographic triples of
+naturals, a literal primitive-recursive comparator, and no computable
+successor/limit classifier. The optional
+[arithmetic-coding-mathlib](../arithmetic-coding-mathlib/) dependency supplies
+the general translation from Mathlib primitive-recursive witnesses to the
+repository's arity-indexed numerical syntax.
+
+For a focused build, obtain the cache for `Mathlib.Computability.Halting`
+and `Mathlib.Computability.Primrec.List`, then run
+`lake build OrdinalAnalysisMathlib.HaltingPivot`.

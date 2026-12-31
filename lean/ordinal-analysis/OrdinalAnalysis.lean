@@ -30,3 +30,10 @@ import OrdinalAnalysis.OperatorHigher
 import OrdinalAnalysis.SingleAdversary
 import OrdinalAnalysis.SingleUpper
 import OrdinalAnalysis.EffectivePosition
+import OrdinalAnalysis.ExactCover
+import OrdinalAnalysis.ListingOrder
+import OrdinalAnalysis.ListingCalibration
+import OrdinalAnalysis.RankDiagonal
+
+import OrdinalAnalysis.Autonomous
+import OrdinalAnalysis.VerifiedNotation

@@ -47,6 +47,7 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Justification.ObjectRelativeWF
 #check OrdinalAnalysis.Capability.Justification.ObjectWF
 #check OrdinalAnalysis.Capability.Justification.RelativeWellFoundedness
+#check OrdinalAnalysis.Capability.Justification.UniformTheoryHierarchy
 #check OrdinalAnalysis.Capability.Notation.CofinalEmbedding
 #check OrdinalAnalysis.Capability.Notation.ComparisonCheckExact
 #check OrdinalAnalysis.Capability.Notation.ComparisonPreserved
@@ -56,6 +57,8 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Notation.FundamentalIncreasing
 #check OrdinalAnalysis.Capability.Notation.FundamentalSequence
 #check OrdinalAnalysis.Capability.Notation.HostEmbeddingExists
+#check OrdinalAnalysis.Capability.Notation.InitialSegmentExhaustion
+#check OrdinalAnalysis.Capability.Notation.IntrinsicOperatorGeneration
 #check OrdinalAnalysis.Capability.Notation.LegalCheckExact
 #check OrdinalAnalysis.Capability.Notation.MapCofinal
 #check OrdinalAnalysis.Capability.Notation.MapInjective
@@ -68,6 +71,7 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Notation.OrderIsomorphism
 #check OrdinalAnalysis.Capability.Notation.OrderTransitive
 #check OrdinalAnalysis.Capability.Notation.StrictEmbedding
+#check OrdinalAnalysis.Capability.Notation.SymbolicComparison
 #check OrdinalAnalysis.Capability.Notation.WellFoundedSpec
 #check OrdinalAnalysis.Capability.Reduction.ActualSourceEdit
 #check OrdinalAnalysis.Capability.Reduction.CompiledEntry
@@ -91,6 +95,7 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Reduction.FamilyLaunchLegal
 #check OrdinalAnalysis.Capability.Reduction.FamilyMoveClosed
 #check OrdinalAnalysis.Capability.Reduction.FamilyRootLegal
+#check OrdinalAnalysis.Capability.Reduction.FragmentPreservingCompilation
 #check OrdinalAnalysis.Capability.Reduction.HostDescentLabelExists
 #check OrdinalAnalysis.Capability.Reduction.InitialInvariant
 #check OrdinalAnalysis.Capability.Reduction.InitialValidity
@@ -101,6 +106,9 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Reduction.LimitChildrenIncreasing
 #check OrdinalAnalysis.Capability.Reduction.LimitReplyLegal
 #check OrdinalAnalysis.Capability.Reduction.NonemptyEditHistory
+#check OrdinalAnalysis.Capability.Reduction.PolicyDriverRetention
+#check OrdinalAnalysis.Capability.Reduction.PolicyQuietRetention
+#check OrdinalAnalysis.Capability.Reduction.PolicyReplyRetention
 #check OrdinalAnalysis.Capability.Reduction.QuoteLegality
 #check OrdinalAnalysis.Capability.Reduction.ReplyAtWaitingPort
 #check OrdinalAnalysis.Capability.Reduction.ReplyConsumption
@@ -113,6 +121,13 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Reduction.RootedAccessibility
 #check OrdinalAnalysis.Capability.Reduction.RuntimeCorrespondence
 #check OrdinalAnalysis.Capability.Reduction.RuntimeProgress
+#check OrdinalAnalysis.Capability.Reduction.SourceAdmissionPreserved
+#check OrdinalAnalysis.Capability.Reduction.SourceAdmissionReflected
+#check OrdinalAnalysis.Capability.Reduction.SourceContradictionPreserved
+#check OrdinalAnalysis.Capability.Reduction.SourceInferenceCommutes
+#check OrdinalAnalysis.Capability.Reduction.SourceJudgmentInjective
+#check OrdinalAnalysis.Capability.Reduction.SourceNormalizationReflected
+#check OrdinalAnalysis.Capability.Reduction.SourceTerminalLift
 #check OrdinalAnalysis.Capability.Reduction.StepSimulationComplete
 #check OrdinalAnalysis.Capability.Reduction.StepSimulationForward
 #check OrdinalAnalysis.Capability.Reduction.StrictMachineDescent
@@ -120,17 +135,6 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Reduction.TerminalNormalization
 #check OrdinalAnalysis.Capability.Reduction.TerminalZero
 #check OrdinalAnalysis.Capability.Reduction.ValidityPreservation
-#check OrdinalAnalysis.Capability.Reduction.SourceAdmissionPreserved
-#check OrdinalAnalysis.Capability.Reduction.SourceAdmissionReflected
-#check OrdinalAnalysis.Capability.Reduction.SourceInferenceCommutes
-#check OrdinalAnalysis.Capability.Reduction.SourceJudgmentInjective
-#check OrdinalAnalysis.Capability.Reduction.SourceContradictionPreserved
-#check OrdinalAnalysis.Capability.Reduction.FragmentPreservingCompilation
-#check OrdinalAnalysis.Capability.Reduction.PolicyQuietRetention
-#check OrdinalAnalysis.Capability.Reduction.SourceTerminalLift
-#check OrdinalAnalysis.Capability.Reduction.SourceNormalizationReflected
-#check OrdinalAnalysis.Capability.Reduction.PolicyReplyRetention
-#check OrdinalAnalysis.Capability.Reduction.PolicyDriverRetention
 #check OrdinalAnalysis.Capability.Calibration.CalibratedStrictMap
 #check OrdinalAnalysis.Capability.Calibration.CalibratedUpperBound
 #check OrdinalAnalysis.Capability.Calibration.CofinalAttainment
