@@ -1,1 +1,2 @@
 import OrdinalAnalysisAdaptersCollapseArithmetic436.VerifiedCollapseNotation
+import OrdinalAnalysisAdaptersCollapseArithmetic436.CanonicalPRA

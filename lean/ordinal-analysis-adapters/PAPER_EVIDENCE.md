@@ -26,7 +26,7 @@
 
 ## Raw clock-native PRA
 
-[Article 4](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/04-collapsing-functions/manuscript.tex): Contradiction reduction to clock-native collapse (cor:clock-collapse-pra), based on [Article 2](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex) Literal contradiction descent (th:pra-contradiction). The [canonical current numerical proof checker](../finite-order-collapsing-arithmetic/FiniteOrderCollapsingArithmetic/ClockNativeChecker.lean) now supplies literal fixed-grade and union collapse derivations; the historical bare original checker specialization in the article remains a distinct proof obligation. Not typed-cost or padded syntax.
+[Article 4](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/04-collapsing-functions/manuscript.tex): Contradiction reduction to clock-native collapse (cor:clock-collapse-pra), based on [Article 2](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex) Literal contradiction descent (th:pra-contradiction). The [canonical current numerical proof checker](../finite-order-collapsing-arithmetic/FiniteOrderCollapsingArithmetic/ClockNativeChecker.lean) now supplies literal fixed-grade and union collapse derivations, and the [exact neutral weak-base descent dictionary](collapse-arithmetic-436/OrdinalAnalysisAdaptersCollapseArithmetic436/CanonicalPRA.lean) binds the standard-model formula interpretation; the historical bare original checker specialization in the article remains a distinct proof obligation. Not typed-cost or padded syntax.
 
 ## Aggregate-operator closure
 

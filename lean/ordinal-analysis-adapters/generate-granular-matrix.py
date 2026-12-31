@@ -354,7 +354,7 @@ for key in ["Derivation.LiteralObjectDerivation","Justification.LiteralArithmeti
         canonical_collapse = "../finite-order-collapsing-arithmetic/FiniteOrderCollapsingArithmetic/ClockNativeChecker.lean"
         evidence(key,"Collapse",paper(PUBLIC+"finite-order-collapsing/FiniteOrderCollapsing/PRA/LazyPRAGeometryProtocol.lean#L85")+" / "+exact_laver(canonical_collapse,"fixedCollapse").replace("[✓]","[✓ canonical]")+" / "+exact_laver(canonical_collapse,"unionCollapse").replace("[✓]","[✓ union]"))
     else:
-        evidence(key,"Collapse","[● raw clock-native](PAPER_EVIDENCE.md#raw-clock-native-pra)")
+        evidence(key,"Collapse","[● original](PAPER_EVIDENCE.md#raw-clock-native-pra) / "+exact_laver("collapse-arithmetic-436/OrdinalAnalysisAdaptersCollapseArithmetic436/CanonicalPRA.lean","arithmeticDescent").replace("[✓]","[✓ canonical PRA]"))
 # Scope-specific components are separate profiles, not extrapolated to the
 # entire operational proof controller or used to infer the PRA claims.
 components={}

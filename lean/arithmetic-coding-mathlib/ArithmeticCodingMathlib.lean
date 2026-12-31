@@ -3,3 +3,5 @@ import ArithmeticCodingMathlib.CertifiedDiagonal
 import ArithmeticCodingMathlib.LiteralPRSound
 import ArithmeticCodingMathlib.SyntaxPR
 import ArithmeticCodingMathlib.LiteralRecursiveMachine
+import ArithmeticCodingMathlib.SerialPRFold
+import ArithmeticCodingMathlib.SerializedMachineCompiler
