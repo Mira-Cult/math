@@ -33,6 +33,13 @@ by an independent ordinary-ordinal construction, not a notation rank.
   existing literal PR code and comparator, and supplies limit sequences.
 - UnionInterpretation: the full countable finite-index union is exactly
   the interval below the supremum of these independent ψ benchmarks.
+- FullAlphabet: independent ordinary transfinite recursion for the
+  original collapse alphabet of all finite indices and the limit index ω.
+  FullStability verifies that the low closure at every finite horizon
+  is unchanged in this full alphabet. OmegaBoundary proves by finite
+  closure-stage witnesses that the union benchmark is exactly the single
+  ordinary collapse ψ₀(Ωω). This identity is not a definition by the
+  already-known union.
 
 At m=1 this is the conventional Bachmann–Howard ordinal benchmark for
 KP with infinity and ID₁. See also [Jäger and Rathjen, *Simplified cut
@@ -41,5 +48,4 @@ The KP profile provides actual well-ordered notation, effective numerical
 comparison, exact ordinary-ordinal isomorphism, and fundamental sequences.
 It is **not** a formalized KP proof calculus, proof compiler, or an
 independent proof of the classical KP calibration theorem. In particular
-this release does not claim KPi or KPM ordinal analyses, nor an identity
-of the union ordinal with a separately defined infinite-alphabet ψ.
+this release does not claim KPi or KPM ordinal analyses, nor a calculation of stronger admissible-set-theoretic benchmarks.
