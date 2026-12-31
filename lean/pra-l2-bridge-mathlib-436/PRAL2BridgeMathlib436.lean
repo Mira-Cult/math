@@ -13,3 +13,6 @@ import PRAL2BridgeMathlib436.LiteralCertificateSoundness
 
 import PRAL2BridgeMathlib436.LiteralArithBooleanModel
 import PRAL2BridgeMathlib436.LiteralComprehensionRow
+import PRAL2BridgeMathlib436.ComputedQuantifierTruth
+import PRAL2BridgeMathlib436.QuantifierDistribution
+import PRAL2BridgeMathlib436.LiteralDistributionRows
