@@ -42,3 +42,6 @@ import ParameterFreeReadersCoding.OracleBadTemplate
 import ParameterFreeReadersCoding.OracleGoodIntro
 
 import ParameterFreeReadersCoding.AnalyticTypedCompiler
+
+import ParameterFreeReadersCoding.StandardAtomicRoster
+import ParameterFreeReadersCoding.RuntimeAtomCombined
