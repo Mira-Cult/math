@@ -8,3 +8,6 @@ import FiniteOrderAnalysis.HenkinCollapseWellFounded
 import FiniteOrderAnalysis.HenkinNuCollapse
 
 import FiniteOrderAnalysis.HenkinVisiblePadding
+import FiniteOrderAnalysis.HenkinDecoratedTrie
+import FiniteOrderAnalysis.HenkinClockDigits
+

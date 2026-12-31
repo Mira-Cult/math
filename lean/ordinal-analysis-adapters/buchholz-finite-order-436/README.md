@@ -7,3 +7,14 @@ This optional adapter binds the literal all-natural-number PR presentation of th
 - `FullCapability.fullObjectWF` supplies the theory-neutral actual-base/actual-formula/actual-order proof contract; `fullMeaning` directly proves equivalence using standard formula semantics. This is proof existence, not a primitive-recursive proof printer.
 
 The exported declarations are in namespace `ClassicalBuchholz.FullObject`. All statements refer to the same literal padded comparison. No second proof calculus is introduced.
+
+## Generalized Buchholz source-visible preservation
+The source-independent raw rules and PR index transformers are provided by `buchholz-mathlib-436`.
+The actual generalized ν-fixed-point preservation is bound to a literal input PR comparator and PR mask interpreted in every named Henkin arithmetic model. The internal "TagLaws" cover trichotomy, transitivity, irreflexivity, top 0, admitted suffix and source-visible absence of descending sets, not external standard-model truth.
+- The arbitrary-model comparison/generator/exposure equations preserve the fixed numerical raw syntax. The literal legality checker guards every node with its actual admitted tag mask.
+- GeneralHenkinFrame.principalWF uses the actual generalized Henkin fixed-point theorem; GeneralWordWF.allWordWF transfers via exact flatten/unflatten.
+- GeneralPadModel.paddedRelation and paddedNoBad separate an initial rejected numeric block from the admitted subset. paddedLaws verifies every internal tag-order premise.
+- GeneralCollapseModel.collapseOrdered proves every restricted raw order law and no bad visible set for actual collapsedValid/RawCmp, including top 0. GeneralCollapseStock.collapseFromOrdered transports the same-source certificate to the next literal PR pair. collapseStock extracts a literal accepted original Stock proof for WO(collapsedCmp) in the **same** named order of arithmetic. This is a proof-existence result, not a uniform primitive-recursive proof printer.
+- The generic preservation is not itself a proof of every finite iterate until the actual seed and prepend transform satisfy the input Ordered obligations. That separate induction is attached in the subsequent package.
+
+- `GeneralCalibration.acceptedType_lt_Z2` binds an actual accepted PR `Present 2` to the strict calibrated ordinal bound.
