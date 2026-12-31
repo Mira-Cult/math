@@ -116,3 +116,36 @@ and calibratedFromHistory: the full and prompt ranks are bounded by
 the exact padded numerical history type, and the three suprema equal
 ε₀ whenever each of those history types is bounded by ε₀. The latter
 ordinal premise is explicit; no unconditional kernel upper is claimed.
+
+## Exact all-legal arrow-only ε₀ calibration
+
+[ArrowFloorExact.lean](ArrowFloorExact.lean) proves the ordinary ordinal
+calibration independently of any PA/ACA₀ ordinal-analysis theorem:
+
+* `Aperture.Graded.ArrowFloor.physicalFloorStrict d full`: the actual
+  fixed-width full or prompt-only physical clock rank is strictly below ε₀.
+* `Aperture.Graded.ArrowFloor.historyFloorStrict d`: the exact PR-padded
+  all-N history order at that width has order type strictly below ε₀.
+* `Aperture.Graded.ArrowFloor.arrowFloorExact`: all three suprema are exactly
+  ε₀, using the previously proved typed Fan lower bounds.
+
+The reusable [InfinitaryTyped](InfinitaryTyped) modules implement intrinsically
+typed infinitary terms with products and countable ground nodes; exact
+substitution, type-level finite-pass normalization and the ordinal rank bound
+are verified directly. The method follows the finite infinitary
+normalization approach of [Xiao and Sun, 2026](https://arxiv.org/abs/2609.20369);
+no external ordinal bound theorem is imported. The
+[ArrowFloorUpper](ArrowFloorUpper) modules compile the actual all-legal
+physical clock into a closed term with finite type ceiling and initial
+rank below ε₀. Explicit raw state-tree correspondence includes every
+physical administrative step, all picks, bind and feed choices, blocked
+branches, queries, numerical folds, and arrow guard transports.
+[KBRankUpper.lean](KBRankUpper.lean) independently bounds the padded
+Kleene–Brouwer order of any tree whose rank is below ε₀, using finite ordinal
+sibling budgets and a separate initial numerical block for invalid codes.
+
+The distinct original ACA₀ accepted formula proof is in
+[graded-clock-aca-proof](../graded-clock-aca-proof), not an assumption of
+this host ordinal result. No internally uniform all-width ACA₀ proof or
+restricted first-order PA(B) proof-object compiler is asserted.
+
