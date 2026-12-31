@@ -7,3 +7,5 @@ import PALogic.SharedBridge
 import PALogic.ProofCertificate
 
 import PALogic.StoppingDerivation
+
+import PALogic.PRRepresentation

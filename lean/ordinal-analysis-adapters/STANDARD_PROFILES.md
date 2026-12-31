@@ -16,6 +16,7 @@ capability evidence.
 | ATR₀ | [Full Γ₀ finite Veblen notation](veblen-436/README.md), exact ordinal interval plus literal PR decision | Theory-specific proof transfer is separate |
 | Conventional finite-index Buchholz cuts and countable union | [Uniform effective cut and union profiles](parameter-free-readers-436/README.md) | [Actual finite row proof/reader and cut code](../parameter-free-readers/README.md); countable notation, PR comparison, cofinal limit sequences; [first fresh cutoff equals ε₀](buchholz-mathlib-436/README.md). Not a full Π¹₁-CA₀ or finite-ID analysis |
 | Π¹₁-CA + BI | [Textbook Buchholz reduction relation](buchholz-proof-theory-436/README.md), well-founded on actual finite terms | Actual Hilbert source embedding, cut-free derivation, positive collapse and Π⁰₂ witness bounds; separate from Π¹₁-CA₀ |
+| KP with infinity (BH benchmark) | [Independent ordinary ψ semantics, exact interval, PR comparison, cofinal sequences](buchholz-mathlib-436/README.md) | Conventional BH benchmark; not a new literal KP proof-calculus or strength calibration theorem |
 | Zₖ, Zω | [Graded clock, native algebra, collapsing profiles](README.md) | Distinct explicit source-proof, rank and weak-base results |
 
 The standard set to extend includes PRA, the induction fragments, the

@@ -1,1 +1,4 @@
 import OrdinalAnalysisAdaptersBuchholzMathlib436.CNF
+import OrdinalAnalysisAdaptersBuchholzMathlib436.FreshEffective
+import OrdinalAnalysisAdaptersBuchholzMathlib436.AlphabetStability
+import OrdinalAnalysisAdaptersBuchholzMathlib436.UnionInterpretation

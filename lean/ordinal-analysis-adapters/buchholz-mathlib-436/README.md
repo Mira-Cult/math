@@ -3,3 +3,43 @@
 This optional adapter identifies the first fresh-marker cut D₀(D₁0) of the conventional finite-index Buchholz terms with the actual PAAnalysis CNF syntax and thereby with the entire ordinal interval below ε₀. It proves the lift and erase operations are inverse and preserve legal comparison. No full set-theoretic ψ hierarchy identification is inferred from this first-cut theorem.
 
 The complete countable finite-index Buchholz union (including its actual PR comparator, structural fresh-marker cofinal sequences, and coding-dependent executable fundamental sequences for every limit) is in parameter-free-readers and parameter-free-readers-436. That development is Std-only.
+
+## Independent ordinary ψ semantics and admissible-set benchmark
+
+The optional Mathlib modules now verify the finite-index restriction of
+[Buchholz (1986), *A new system of proof-theoretic ordinal functions*, §§1–2 and Theorem 3.7](https://epub.ub.uni-muenchen.de/3841/1/3841.pdf)
+by an independent ordinary-ordinal construction, not a notation rank.
+
+- PrincipalWords: existence and uniqueness of normalized decreasing
+  words of nonzero additive principals, by actual ordinal subtraction.
+- OrdinaryPsi: transfinite recursion on ordinary ordinals α, forming
+  finite-stage closures C_v(α) from all values below Ω_v, finite normal
+  principal sums, and earlier eligible collapses. Cardinal bounds prove
+  that ψ_v(α), the least missing ordinal, lies below Ω_{v+1}.
+- OrdinaryPsiLaws: ψ has principal values, strict comparison on eligible
+  arguments, unique provenance, the exact membership criterion, and
+  C_v(α) ∩ Ω_{v+1} = [0, ψ_v(α)).
+- TermInterpretation and Image: actual semantic legality and strict
+  comparison are equivalent to the original generator syntax; every
+  ordinal in C₀ is represented by a legal finite-index term.
+- Horizon: the highest finite-index closure is the ordinary interval
+  [0, ω^(Ω_m+α)) below ε_(Ω_m+1); its fixed-point iteration has exactly
+  that epsilon horizon. AlphabetStability proves all lower closure
+  memberships and the relevant ψ values are invariant under enlarging
+  the finite collapse alphabet at that horizon.
+- FreshCutInterpretation and FreshEffective: for every m>0 the actual
+  legal-term cut below D₀(D_{m+1}(0)) is exactly isomorphic to the whole
+  ordinary interval [0, ψ₀(ε_(Ω_m+1))). The numerical adapter reuses the
+  existing literal PR code and comparator, and supplies limit sequences.
+- UnionInterpretation: the full countable finite-index union is exactly
+  the interval below the supremum of these independent ψ benchmarks.
+
+At m=1 this is the conventional Bachmann–Howard ordinal benchmark for
+KP with infinity and ID₁. See also [Jäger and Rathjen, *Simplified cut
+elimination for Kripke–Platek set theory*](https://home.inf.unibe.ch/gerhard.jaeger/22-simplified-cut-elimination.pdf).
+The KP profile provides actual well-ordered notation, effective numerical
+comparison, exact ordinary-ordinal isomorphism, and fundamental sequences.
+It is **not** a formalized KP proof calculus, proof compiler, or an
+independent proof of the classical KP calibration theorem. In particular
+this release does not claim KPi or KPM ordinal analyses, nor an identity
+of the union ordinal with a separately defined infinite-alphabet ψ.
