@@ -10,7 +10,7 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**219 independent capability IDs; 304 populated theory-profile cells.**
+**219 independent capability IDs; 306 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
@@ -20,7 +20,7 @@ requirements independently usable and comparable.
 | WKL₀ | 29 | 3 | 32 |
 | ACA₀ | 32 | 3 | 35 |
 | ATR₀ | 33 | 3 | 36 |
-| Π¹₁-CA₀ | 32 | 3 | 35 |
+| Π¹₁-CA₀ | 34 | 3 | 37 |
 | Π¹₁-CA + BI | 3 | 0 | 3 |
 | KP (BH benchmark) | 10 | 0 | 10 |
 | Zₖ / Zω clock | 20 | 1 | 21 |
@@ -48,7 +48,7 @@ estimates, not the current matrix).
 | RCA₀, WKL₀, finite induction fragments | [Effective ω^ω/finite ω-tower notation cutoffs](pa-436/README.md). [Actual source proof checkers, numerical codecs and coded-model soundness](rca0-wkl0-436/README.md). Ordinal proof transfer remains separate. |
 | ACA₀ | [Actual arithmetic-comprehension Hilbert calculus and certificate checker](aca0-436/README.md); [ε₀ notation](pa-436/README.md). |
 | ATR₀ | [Actual Γ₀ Veblen notation](veblen-436/README.md), PR legality, comparison, operations, fundamental sequences and exhaustion; [actual ATR₀ source checker and coded-model soundness](analytical-436/README.md). |
-| Π¹₁-CA₀ classical notation | [Effective finite-index Buchholz cuts and countable union](parameter-free-readers-436/README.md); [independent ordinary ψ interpretation, including the full-alphabet ψ₀(Ωω) identity](buchholz-mathlib-436/README.md). [Actual Π¹₁-CA₀ source checker and coded-model soundness](analytical-436/README.md). Not the full object-theory calibration. |
+| Π¹₁-CA₀ classical notation | [Effective finite-index Buchholz cuts and countable union](parameter-free-readers-436/README.md); [independent ordinary ψ interpretation, including the full-alphabet ψ₀(Ωω) identity](buchholz-mathlib-436/README.md). [Actual Π¹₁-CA₀ source checker and coded-model soundness](analytical-436/README.md). [Literal well-ordering proofs for all positive finite Buchholz cuts](buchholz-pi11-proof-436/README.md). Not the full all-reader upper calibration. |
 | Π¹₁-CA + BI | [Actual textbook licensed infinitary proof theory](buchholz-proof-theory-436/README.md): embedding, cut-free proof existence, collapse and Π⁰₂ witness bounds. Distinct from Π¹₁-CA₀. |
 | KP (Bachmann–Howard benchmark) | [Exact independent ordinary ψ interval](buchholz-mathlib-436/README.md) with PR comparator and fundamental sequences; not a new literal KP proof-calculus theorem. |
 | Goodstein application | [Exact ε₀ descent, Hardy bounds and coded-model theorem](goodstein-mathlib-436/README.md); [literal source-certified diagonal](goodstein-mathlib-436/OrdinalAnalysisAdaptersGoodsteinMathlib436/ClosedSourceDiagonal.lean), [exact fixed-extra raw PR checker](aca0-mathlib-436/README.md). |
