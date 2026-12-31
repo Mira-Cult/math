@@ -167,3 +167,14 @@ adapter assembles the full host order embedding of the original padded
 clock-history comparators into an actual generated aggregate stage.
 No recursive realization of the latter embedding or same-sort
 object-theory fixed-cut proof is asserted by this host theorem.
+
+## Faithful fair-orbit macro
+
+[`OrbitMacro.lean`](OrdinalAnalysisAdaptersAggregate436/OrbitMacro.lean)
+verifies the paper's fair Orbit operation as an actual same-grade pure
+term of the independent indexed-sum grammar. It works at any proper
+state type, and its exact native meaning is the indexed sum of the
+successive observation orders with one singleton appended. The same-grade
+formation theorem is literal. This is an inclusion of the Orbit macro;
+the converse calibration for the paper's extended decorated syntax,
+including G and its specific structural tags, is not claimed.

@@ -60,3 +60,31 @@ supremum for the direct run premise) is strictly below the calibrated
 grade norm. No decidability of valid grammar codes, abstract
 closure under universal readers, or separate normalization premise
 on all invalid inputs is assumed.
+
+## Continuation profiles and ordinal-operator obstructions
+
+[`ContinuationOrdinal`](ContinuationOrdinal.lean) verifies substitution,
+associativity, monotonicity, countability and exact agreement with ordinary
+unweighted tree rank. `actualDialogueSubstitute` uses the existing native
+oracle dialogue join. The scalar-rank counterexample and undecidability of
+extensional equality at depth one use actual ordinal operations, primitive
+recursive branch maps and the standard halting theorem (Article 4, Proposition 11.1).
+
+[`DecoratedFiniteness`](DecoratedFiniteness.lean) verifies that a legal,
+computably supplied successor/zero/limit annotation interface has a recursive
+finite-value test, using well-founded predecessor traversal.
+[`FiniteRankMajorant`](FiniteRankMajorant.lean) establishes the exact
+rank-one / first-detection-plus-one returned-tree family and the no-finite-loss
+majorant contradiction. The separate native numerical adapter compiles the
+bounded count through the grade-zero Church numeral compiler. The full outer
+reader realization is a distinct obligation (Article 4, Proposition 5.6).
+
+[`OrbitRankObstruction`](OrbitRankObstruction.lean) verifies ordinary
+ordinal addition and fair-orbit ranks for the existing well-founded tree
+operators, exact omega-exponentiation of fair translation, and the halting
+orbit's omega versus omega-squared comparison obstruction. The extensional
+majorant theorem explicitly requires an effective expression family implementing
+the two orbit outcomes, and cofinality. This is the mathematical obstruction,
+not a claim to have formalized every pure decorated Orbit expression or the
+additional collapsing operator G (Article 4, Proposition 5.5 and related tree
+translation).

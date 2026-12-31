@@ -111,3 +111,12 @@ The full root has six context entries and the original type pool contains
 doubly-exponentially many entries (including repetitions), so enumerating
 its first fitting stage is not a practical demo. The uniform correctness
 theorem is unchanged.
+
+## Decorated finite-rank obstruction
+
+[`FiniteRankMajorantAdapter.lean`](OrdinalAnalysisAdaptersAggregateRealizerMathlib436/FiniteRankMajorantAdapter.lean)
+combines the verified decorated finite-value test and the exact returned-tree
+rank-loss obstruction. `firstSeenLiteral` is a literal PR bounded detection
+circuit and `boundedCountRep` compiles its count using the actual grade-zero
+Church numeral compiler. This does not by itself verify the outer native
+reader query count.
