@@ -76,3 +76,13 @@ literal timestamp-block specialization.
 
 [ProofOutputRanks](OrdinalAnalysisMathlib/ProofOutputRanks.lean) proves that requiring output certificates leaves the optimal batch, singleton and chronological ranks unchanged for a supplied sound finite-cell calculus. This is independent of any particular proof calculus; see the neutral [ProofOutput](../ordinal-analysis/OrdinalAnalysis/ProofOutput.lean) contract and the actual [transcript transport](../ordinal-analysis/OrdinalAnalysis/ProofOutputTransport.lean).
 
+
+## Arithmetic roster closure
+
+[`OmegaLexClosure.lean`](OrdinalAnalysisMathlib/OmegaLexClosure.lean)
+proves well-ordering preservation for weakly decreasing finite exponent
+lists in an arithmetic-comprehension roster, with explicit graph closure
+for coordinates, least strict-drop paths, and eventual coordinate values.
+The component well-order is assumed well-founded in the roster, not in
+an unrestricted ambient powerset. This is a semantic theorem independent
+of any particular ordinal notation or theory-specific object proof.

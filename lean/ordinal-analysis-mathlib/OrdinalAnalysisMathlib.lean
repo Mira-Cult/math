@@ -13,3 +13,4 @@ import OrdinalAnalysisMathlib.VectorOrdinal
 import OrdinalAnalysisMathlib.PrimeVector
 import OrdinalAnalysisMathlib.CertifiedReading
 import OrdinalAnalysisMathlib.ProofOutputRanks
+import OrdinalAnalysisMathlib.OmegaLexClosure

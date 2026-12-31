@@ -1,1 +1,2 @@
 import ArithmeticCodingMathlib.PrimrecBridge
+import ArithmeticCodingMathlib.CertifiedDiagonal

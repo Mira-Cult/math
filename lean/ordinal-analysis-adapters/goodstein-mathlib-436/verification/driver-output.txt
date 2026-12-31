@@ -1,0 +1,29 @@
+OrdinalProperties.Goodstein.literalMarkerCertificate :
+  ∃ p,
+    (∀ (n i : ℕ), Aperture.Bridge.test p n i = BeeperPA.Ordinal.Coding.code (rawMarker n i)) ∧
+      (∀ (n i : ℕ), Aperture.Code.unary BeeperPA.Ordinal.Coding.validCode (Aperture.Bridge.test p n i) = 1) ∧
+        ∀ (n i : ℕ),
+          0 < run n i →
+            Aperture.Bridge.test BeeperPA.Ordinal.Coding.strictCode (Aperture.Bridge.test p n (i + 1))
+                (Aperture.Bridge.test p n i) =
+              1
+OrdinalProperties.Goodstein.hardySandwich (n : ℕ) :
+  hardyAll (initialE0 n) (n + 2) ≤ goodsteinLength n + (n + 2) ∧
+    goodsteinLength n + (n + 2) ≤ hardyAll (initialE0 n) (n + 3)
+OrdinalProperties.Goodstein.dominatesFromTowerBound (f : ℕ → ℕ)
+  (bound : ∃ k N, ∀ n ≥ N, f n + n + 3 < hardyAll (towerE0 k) (n + 2)) : ∃ N, ∀ n ≥ N, f n < goodsteinLength n
+OrdinalProperties.Goodstein.modelTowerWO (M : TowerRoster) (j : ℕ) : OrdinalProperties.OmegaList.WO M.model (domain j)
+OrdinalProperties.Goodstein.modelGoodstein (M : TowerRoster) (n : ℕ) : ∃ i, run n i = 0
+OrdinalProperties.CertifiedDiagonal.diagonalNotCertified (C : OrdinalProperties.CertifiedDiagonal.CertifiedPrograms) :
+  ¬∃ e p,
+      C.verify e p = true ∧
+        ∀ (x : ℕ), OrdinalProperties.CertifiedDiagonal.diagonal C x ∈ (Denumerable.ofNat Nat.Partrec.Code e).eval x
+'OrdinalProperties.Goodstein.literalMarkerCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalProperties.Goodstein.terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalProperties.Goodstein.hardySandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalProperties.Goodstein.dominatesFromTowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalProperties.Goodstein.modelTowerWO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalProperties.Goodstein.modelGoodstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalProperties.OmegaList.lexWO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalProperties.CertifiedDiagonal.diagonalComputable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalProperties.CertifiedDiagonal.diagonalNotCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
