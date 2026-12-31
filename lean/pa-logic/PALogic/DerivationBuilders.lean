@@ -626,7 +626,7 @@ theorem term_vars_subst_closed (t : Term) (x : Nat) {s : Term} (hs : s.vars = []
     intro v hv
     by_cases hj : j = x
     · simp [Term.subst, hj, hs] at hv
-    · simp only [Term.subst, if_neg hj, Term.vars, List.mem_cons, List.not_mem_nil, or_false] at hv
+    · simp only [Term.subst, ite_eq_right hj, Term.vars, List.mem_cons, List.not_mem_nil, or_false] at hv
       subst hv
       exact ⟨by simp [Term.vars], hj⟩
   | zero => intro _ hv; cases hv
@@ -653,12 +653,12 @@ theorem PosForm.wellScoped_subst (P : PosForm) (x : Nat) {s : Term} (hs : s.vars
   | bEx y b p ih =>
     by_cases h : y = x
     · simpa [PosForm.subst, h] using hw
-    · simp only [PosForm.subst, if_neg h, PosForm.WellScoped]
+    · simp only [PosForm.subst, ite_eq_right h, PosForm.WellScoped]
       refine ⟨fun hm => hw.1 (term_vars_subst_closed b x hs y hm).1, ih hw.2⟩
   | bAll y b p ih =>
     by_cases h : y = x
     · simpa [PosForm.subst, h] using hw
-    · simp only [PosForm.subst, if_neg h, PosForm.WellScoped]
+    · simp only [PosForm.subst, ite_eq_right h, PosForm.WellScoped]
       refine ⟨fun hm => hw.1 (term_vars_subst_closed b x hs y hm).1, ih hw.2⟩
   | ex y p ih =>
     by_cases h : y = x
@@ -697,7 +697,7 @@ theorem freeVars_subst_closed (p : Form) (x : Nat) {s : Term} (hs : s.vars = [])
     · subst hy
       simp only [Form.subst, ite_true, Form.freeVars, List.mem_filter, bne_iff_ne] at hv
       exact ⟨by simp [Form.freeVars, List.mem_filter, bne_iff_ne, hv.1, hv.2], hv.2⟩
-    · simp only [Form.subst, if_neg hy, Form.freeVars, List.mem_filter, bne_iff_ne] at hv
+    · simp only [Form.subst, ite_eq_right hy, Form.freeVars, List.mem_filter, bne_iff_ne] at hv
       have hp := ih v hv.1
       exact ⟨by simp [Form.freeVars, List.mem_filter, bne_iff_ne, hp.1, hv.2], hp.2⟩
 

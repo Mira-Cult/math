@@ -69,7 +69,7 @@ theorem transToRow_next_val {n : Nat} (tr : Trans) (hq : ∃ q < n, tr.next = so
     rw [heq] at h0
     injection h0 with hq0
     subst hq0
-    rw [dif_pos hlt, heq]
+    rw [dite_eq_left hlt, heq]
   · next h0 =>
     rw [heq] at h0; nomatch h0
 

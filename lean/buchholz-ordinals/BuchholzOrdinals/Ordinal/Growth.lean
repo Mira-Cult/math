@@ -29,7 +29,7 @@ open BuchholzOrdinals
 theorem R_eq_finalAge [BuchholzLicense] (a : OT) (x : Nat) :
     R a x = finalAge a (acc_T0Rel a) x := by
   unfold R
-  rw [dif_pos (acc_T0Rel a)]
+  rw [dite_eq_left (acc_T0Rel a)]
 
 theorem R_eq [BuchholzLicense] (a : OT) (x : Nat) :
     R a x =
@@ -41,11 +41,11 @@ theorem R_eq [BuchholzLicense] (a : OT) (x : Nat) :
         x := by
   rw [R_eq_finalAge, finalAge_eq]
   by_cases h1 : otDom a = .one ∨ otDom a = .fan2
-  · rw [dif_pos h1, if_pos h1, R_eq_finalAge]
-  · rw [dif_neg h1, if_neg h1]
+  · rw [dite_eq_left h1, ite_eq_left h1, R_eq_finalAge]
+  · rw [dite_eq_right h1, ite_eq_right h1]
     by_cases h2 : otDom a = .omega
-    · rw [dif_pos h2, if_pos h2, R_eq_finalAge]
-    · rw [dif_neg h2, if_neg h2]
+    · rw [dite_eq_left h2, ite_eq_left h2, R_eq_finalAge]
+    · rw [dite_eq_right h2, ite_eq_right h2]
 
 theorem R_zero [BuchholzLicense] (x : Nat) : R [] x = x := by
   rw [R_eq]
@@ -54,14 +54,14 @@ theorem R_zero [BuchholzLicense] (x : Nat) : R [] x = x := by
 theorem R_stepConst [BuchholzLicense] {a : OT}
     (h : otDom a = .one ∨ otDom a = .fan2) (x : Nat) :
     R a x = R (stepConstOT a) x := by
-  rw [R_eq, if_pos h]
+  rw [R_eq, ite_eq_left h]
 
 theorem R_stepOmega [BuchholzLicense] {a : OT} (h : otDom a = .omega) (x : Nat) :
     R a x = R (stepOmegaOT (x - 1) a) (x + 1) := by
   have h1 : ¬ (otDom a = .one ∨ otDom a = .fan2) := by
     rw [h]
     rintro (hc | hc) <;> cases hc
-  rw [R_eq, if_neg h1, if_pos h]
+  rw [R_eq, ite_eq_right h1, ite_eq_left h]
 
 /-! ## 2. Positivity & `Ω`-Bearing Step Invariance -/
 
@@ -76,7 +76,7 @@ private theorem R_ge_self_acc [BuchholzLicense] (a : OT) (hacc : Acc T0Rel a) :
         · rw [R_stepOmega h2]
           exact Nat.le_trans (Nat.le_succ x)
             (ih (stepOmegaOT (x - 1) a) (.inr ⟨h2, x - 1, rfl⟩) (x + 1))
-        · rw [R_eq, if_neg h1, if_neg h2]
+        · rw [R_eq, ite_eq_right h1, ite_eq_right h2]
           exact Nat.le_refl x)
     a hacc
 
@@ -251,7 +251,7 @@ private theorem R_mono_combined_acc [BuchholzLicense] (b : OT) (hacc : Acc T0Rel
               stepOmegaOT_leK_mono (by omega) b
             exact ih (stepOmegaOT (y - 1) b) (.inr ⟨h2, y - 1, rfl⟩)
               ha' hb' (by omega) (Nat.le_refl _) (by omega) hle
-          · rw [R_eq b x, if_neg h1, if_neg h2, R_eq b y, if_neg h1, if_neg h2]
+          · rw [R_eq b x, ite_eq_right h1, ite_eq_right h2, R_eq b y, ite_eq_right h1, ite_eq_right h2]
             exact hxy
       | lt hlt =>
         cases hlt with

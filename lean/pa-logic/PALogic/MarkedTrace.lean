@@ -310,12 +310,12 @@ theorem numRunMarked4_exact (M : Machine) (qMark : Nat) (symMark : Bool) (t : Na
     · obtain ⟨hs, hr⟩ := (markedBeepAt_iff_numRun M qMark symMark t).mp hb
       have hcond : (((numRun M t).s == qMark + 1) && ((numRun M t).r.testBit 0 == symMark)) = true := by
         simp [hs, hr]
-      rw [if_pos hcond, markedBeepCount_succ_of_beep hb]
+      rw [ite_eq_left hcond, markedBeepCount_succ_of_beep hb]
     · have hcond : ¬ (((numRun M t).s == qMark + 1) && ((numRun M t).r.testBit 0 == symMark)) = true := by
         intro ht
         simp only [Bool.and_eq_true, beq_iff_eq] at ht
         exact hb ((markedBeepAt_iff_numRun M qMark symMark t).mpr ht)
-      rw [if_neg hcond, markedBeepCount_succ_of_not_beep hb, Nat.add_zero]
+      rw [ite_eq_right hcond, markedBeepCount_succ_of_not_beep hb, Nat.add_zero]
 
 theorem markedCountStepForm_exact (qMark : Nat) (symMark : Bool) (env : Env)
     (s0 r0 k0 k1 : Nat)
@@ -338,21 +338,21 @@ theorem markedCountStepForm_exact (qMark : Nat) (symMark : Bool) (env : Env)
       simp only [Form.holds, Term.eval, eval_num, hs0, hk0, hk1] at heqs heqk
       have hc : ((s0 == qMark + 1) && (r0.testBit 0 == symMark)) = true := by
         simp [heqs, hbit]
-      rw [if_pos hc]
+      rw [ite_eq_left hc]
       exact heqk
     · rw [and_holds] at hf
       obtain ⟨hlts, heqk⟩ := hf
       simp only [Form.holds, Term.eval, eval_num, hs0, hk0, hk1] at hlts heqk
       have hc : ¬ ((s0 == qMark + 1) && (r0.testBit 0 == symMark)) = true := by
         simp only [Bool.and_eq_true, beq_iff_eq]; omega
-      rw [if_neg hc, Nat.add_zero]
+      rw [ite_eq_right hc, Nat.add_zero]
       exact heqk
     · rw [and_holds] at hf
       obtain ⟨hlts, heqk⟩ := hf
       simp only [Form.holds, Term.eval, eval_num, hs0, hk0, hk1] at hlts heqk
       have hc : ¬ ((s0 == qMark + 1) && (r0.testBit 0 == symMark)) = true := by
         simp only [Bool.and_eq_true, beq_iff_eq]; omega
-      rw [if_neg hc, Nat.add_zero]
+      rw [ite_eq_right hc, Nat.add_zero]
       exact heqk
     · rw [and_holds] at hf
       obtain ⟨hbit, heqk⟩ := hf
@@ -363,17 +363,17 @@ theorem markedCountStepForm_exact (qMark : Nat) (symMark : Bool) (env : Env)
         rintro ⟨_, hsym⟩
         rw [hbit] at hsym
         cases symMark <;> cases hsym
-      rw [if_neg hc, Nat.add_zero]
+      rw [ite_eq_right hc, Nat.add_zero]
       exact heqk
   · intro heqk
     by_cases hc : ((s0 == qMark + 1) && (r0.testBit 0 == symMark)) = true
-    · rw [if_pos hc] at heqk
+    · rw [ite_eq_left hc] at heqk
       simp only [Bool.and_eq_true, beq_iff_eq] at hc
       refine ⟨_, .head _, ?_⟩
       rw [and_holds, and_holds, hr_sym]
       simp only [Form.holds, Term.eval, eval_num, hs0, hk0, hk1]
       exact ⟨hc, heqk⟩
-    · rw [if_neg hc, Nat.add_zero] at heqk
+    · rw [ite_eq_right hc, Nat.add_zero] at heqk
       by_cases hs_eq : s0 = qMark + 1
       · have hbit_not : r0.testBit 0 = !symMark := by
           cases htb : r0.testBit 0 <;> cases symMark

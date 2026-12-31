@@ -194,7 +194,7 @@ theorem holds_subst0 (p : L2.Form) (x : Nat) (s : Term) (hs : L2.SafeSubst0 x s 
       simp only [env_update_idem]
     · rcases hs with heq | ⟨hynot, hsp⟩
       · exact False.elim (hyx heq)
-      · simp only [L2.Form.subst0, if_neg hyx]
+      · simp only [L2.Form.subst0, ite_eq_right hyx]
         change (∀ w : Nat, (p.subst0 x s).holds (env0.update y w) env1) ↔
                (∀ w : Nat, p.holds ((env0.update x (s.eval env0)).update y w) env1)
         constructor
@@ -261,7 +261,7 @@ theorem holds_subst1 (p : L2.Form) (X Y : Nat) (hs : L2.SafeSubst1 X Y p) :
       simp only [setEnv_update_idem]
     · rcases hs with heq | ⟨hZY, hsp⟩
       · exact False.elim (hZX heq)
-      · simp only [L2.Form.subst1, if_neg hZX]
+      · simp only [L2.Form.subst1, ite_eq_right hZX]
         change (∀ S : Nat → Prop, (p.subst1 X Y).holds env0 (env1.update Z S)) ↔
                (∀ S : Nat → Prop, p.holds env0 ((env1.update X (env1 Y)).update Z S))
         constructor

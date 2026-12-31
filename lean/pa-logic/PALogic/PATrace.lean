@@ -380,7 +380,7 @@ theorem numStep_represents (M : Machine) {nc : NumConfig} {c : Config}
           rw [← Nat.testBit_succ, hl]
           have hne : c.head - 1 - 1 - (j : Int) ≠ c.head := by omega
           have heq : c.head - 1 - ((j + 1 : Nat) : Int) = c.head - 1 - 1 - (j : Int) := by omega
-          rw [heq, if_neg hne]
+          rw [heq, ite_eq_right hne]
         · intro j
           dsimp only
           cases j with
@@ -388,19 +388,19 @@ theorem numStep_represents (M : Machine) {nc : NumConfig} {c : Config}
             rw [head_pushBit, hl]
             have hne : c.head - 1 + ((0 : Nat) : Int) ≠ c.head := by omega
             have heq : c.head - 1 - ((0 : Nat) : Int) = c.head - 1 + ((0 : Nat) : Int) := by omega
-            rw [heq, if_neg hne]
+            rw [heq, ite_eq_right hne]
           | succ j =>
             rw [tail_pushBit]
             cases j with
             | zero =>
               rw [head_pushBit]
               have heq : c.head - 1 + ((0 + 1 : Nat) : Int) = c.head := by omega
-              rw [if_pos heq]
+              rw [ite_eq_left heq]
             | succ j =>
               rw [tail_pushBit, ← Nat.testBit_succ, hr]
               have hne : c.head - 1 + ((j + 1 + 1 : Nat) : Int) ≠ c.head := by omega
               have heq : c.head + ((j + 1 : Nat) : Int) = c.head - 1 + ((j + 1 + 1 : Nat) : Int) := by omega
-              rw [heq, if_neg hne]
+              rw [heq, ite_eq_right hne]
       | R =>
         simp only [Dir.stepHead]
         refine ⟨rfl, ?_, ?_⟩
@@ -410,18 +410,18 @@ theorem numStep_represents (M : Machine) {nc : NumConfig} {c : Config}
           | zero =>
             rw [head_pushBit]
             have heq : c.head + 1 - 1 - ((0 : Nat) : Int) = c.head := by omega
-            rw [if_pos heq]
+            rw [ite_eq_left heq]
           | succ j =>
             rw [tail_pushBit, hl]
             have hne : c.head + 1 - 1 - ((j + 1 : Nat) : Int) ≠ c.head := by omega
             have heq : c.head - 1 - (j : Int) = c.head + 1 - 1 - ((j + 1 : Nat) : Int) := by omega
-            rw [heq, if_neg hne]
+            rw [heq, ite_eq_right hne]
         · intro j
           dsimp only
           rw [← Nat.testBit_succ, hr]
           have hne : c.head + 1 + (j : Int) ≠ c.head := by omega
           have heq : c.head + ((j + 1 : Nat) : Int) = c.head + 1 + (j : Int) := by omega
-          rw [heq, if_neg hne]
+          rw [heq, ite_eq_right hne]
 
 theorem numRun_represents (M : Machine) (t : Nat) :
     Represents (numRun M t) (run M t) := by
@@ -465,9 +465,9 @@ theorem numRun4_exact (M : Machine) (qBeep t : Nat) :
       beepCount M qBeep (t + 1)
     by_cases hb : BeepAt M qBeep t
     · have hs : (numRun M (t + 1)).s = qBeep + 1 := (beepAt_iff_numRun M qBeep t).mp hb
-      rw [if_pos hs, beepCount_succ_of_beep hb]
+      rw [ite_eq_left hs, beepCount_succ_of_beep hb]
     · have hs : (numRun M (t + 1)).s ≠ qBeep + 1 := fun h => hb ((beepAt_iff_numRun M qBeep t).mpr h)
-      rw [if_neg hs, beepCount_succ_of_not_beep hb, Nat.add_zero]
+      rw [ite_eq_right hs, beepCount_succ_of_not_beep hb, Nat.add_zero]
 
 /-! ## 5. Faithfulness of `stepForm3` and `countStepForm` -/
 
@@ -690,10 +690,10 @@ theorem stepForm3_exact (M : Machine) (env : Env) (nc nc' : NumConfig)
               simp only [Nat.zero_add]
               rw [transArmForm_holds]
               refine ⟨by rw [he12, hs_nc], by rw [he23, hbitR1]; rfl, ?_, ?_⟩
-              · rw [he16]; simp only [numStep, hs_nc, hlk, if_pos hrb]
+              · rw [he16]; simp only [numStep, hs_nc, hlk, ite_eq_left hrb]
                 cases tr1.dir <;> rfl
               · rw [he17, he18, he13, he20, he21, he22]
-                simp only [numStep, hs_nc, hlk, if_pos hrb]
+                simp only [numStep, hs_nc, hlk, ite_eq_left hrb]
                 cases tr1.dir <;> simp [pushBit, Nat.testBit_zero, u, v, hbitNatL]
             obtain ⟨f, hfm, hfh⟩ := hmem
             exact ⟨f, .tail _ (.tail _ hfm), hfh⟩
@@ -711,10 +711,10 @@ theorem stepForm3_exact (M : Machine) (env : Env) (nc nc' : NumConfig)
               simp only [Nat.zero_add]
               rw [transArmForm_holds]
               refine ⟨by rw [he12, hs_nc], by rw [he23, hbitR0]; rfl, ?_, ?_⟩
-              · rw [he16]; simp only [numStep, hs_nc, hlk, if_neg hrb]
+              · rw [he16]; simp only [numStep, hs_nc, hlk, ite_eq_right hrb]
                 cases tr0.dir <;> rfl
               · rw [he17, he18, he13, he20, he21, he22]
-                simp only [numStep, hs_nc, hlk, if_neg hrb]
+                simp only [numStep, hs_nc, hlk, ite_eq_right hrb]
                 cases tr0.dir <;> simp [pushBit, Nat.testBit_zero, u, v, hbitNatL]
             obtain ⟨f, hfm, hfh⟩ := hmem
             exact ⟨f, .tail _ (.tail _ hfm), hfh⟩
