@@ -54,3 +54,13 @@ all correct strategies. `exactCalibration` and `exactSupremum`
 give actual supremum calibration under the explicit limit condition
 on the ceiling; they do not silently identify a cofinal subset of
 an open successor cut with that successor.
+
+`EvaluatorObstruction.noInternalCofinalEvaluator` verifies the
+general Proposition 9.3 directly in the actual well-founded child
+relation and its ordinary ordinal rank. Its only admission-closure
+hypothesis is the same-level ignored-query extension; the actual
+reader which evaluates the requested valid code is represented by
+one admitted root and its child for each valid reply. The successor
+supremum of valid values is strictly below the admitted-root ceiling.
+No decidability of the validity predicate or extra rank assignment
+is required.
