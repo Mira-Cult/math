@@ -1,6 +1,8 @@
 # Concrete ordinal-analysis capabilities
 
-**Primary interface:** [218 individually named capabilities × analysis profiles](GRANULAR_MATRIX.md). Each checkmark links to its exact Lean declaration or separately marked paper evidence. The categories and older compact summary below are navigation aids, not bundled yes/no capabilities.
+**Start here:** [Seven dimensions of an ordinal analysis](ANALYSIS_INTERFACES.md), with the reusable Lean interfaces for each dimension.
+
+The [detailed comparison of 218 individual capability contracts](GRANULAR_MATRIX.md) records exact Lean declarations and separately marked paper evidence. The seven dimensions are not bundled yes/no checkmarks.
 
 **[Complete guide to all 218 capabilities](CAPABILITY_GUIDE.md)** — plain-language purpose, precise parameters, and actual Lean declarations.
 
