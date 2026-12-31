@@ -16,6 +16,13 @@ package; the older arithmetic-model proof helpers are reused here.
 - `ClockNativeObject.collapseObjectDescent`: literal empty-context PRA
   derivation transporting a supplied original source descent derivation
   to the actual raw legality and strict comparison formula.
+- `ClockNativeChecker.fixedCollapse`, `unionCollapse`, `pairedCollapse`: literal
+  empty-context PRA derivations for the current canonical grade-specific,
+  least-grade and grade/proof-pair numerical contradiction checkers and
+  unchanged native seed compiler. `collapse` accepts any PR grade expression.
+  These instantiate the general transfer without an additional source premise;
+  they do not identify the historical bare Stock encoding with the current
+  canonical checker.
 
 The full well-foundedness of the recursively supported term order is a
 separate calibration statement; the raw decision and order-isomorphism

@@ -149,3 +149,5 @@ The [additional contracts](CAPABILITIES.md#additional-contracts-theory-neutral-e
 Here ✓ refers to the core example or generic theorem explicitly identified in that cell. A ◐ refers to related existing evidence at its already described scope, not a newly instantiated contract. A dash is unpopulated, not a claim of mathematical impossibility. In particular, neither our relative WF nor higher WOP contracts are filled for any of the three finite-order analyses just by adding these types to Lean.
 
 
+
+The [Stock provability library](../stock-provability/README.md) isolates the literal source checker derivability conditions D1/D2, diagonalization and proof-code tools; the [graded-clock reflection package](../graded-clock-reflection/README.md) establishes the exact controlled native consistency implication and next-sort theorem. Positive checker introspection (D3), required for the strict threshold, is separate.

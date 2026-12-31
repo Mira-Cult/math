@@ -322,7 +322,8 @@ for key in ["Derivation.LiteralObjectDerivation","Justification.LiteralArithmeti
     evidence(key,"Clock",paper("https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean#L41"))
     evidence(key,"Laver",paper(PUBLIC+"laver-arithmetic-bridge/GraphMarkerOriginalDirect.lean#L44"))
     if key == "Derivation.LiteralObjectDerivation":
-        evidence(key,"Collapse",paper(PUBLIC+"finite-order-collapsing/FiniteOrderCollapsing/PRA/LazyPRAGeometryProtocol.lean#L85"))
+        canonical_collapse = "../finite-order-collapsing-arithmetic/FiniteOrderCollapsingArithmetic/ClockNativeChecker.lean"
+        evidence(key,"Collapse",paper(PUBLIC+"finite-order-collapsing/FiniteOrderCollapsing/PRA/LazyPRAGeometryProtocol.lean#L85")+" / "+exact_laver(canonical_collapse,"fixedCollapse").replace("[✓]","[✓ canonical]")+" / "+exact_laver(canonical_collapse,"unionCollapse").replace("[✓]","[✓ union]"))
     else:
         evidence(key,"Collapse","[● raw clock-native](PAPER_EVIDENCE.md#raw-clock-native-pra)")
 # Scope-specific components are separate profiles, not extrapolated to the
