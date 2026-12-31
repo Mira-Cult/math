@@ -318,7 +318,7 @@ for key in ["Derivation.LiteralObjectDerivation","Justification.LiteralArithmeti
 # entire operational proof controller or used to infer the PRA claims.
 components={}
 def component(key,col,val):
-    if key not in ids or col not in ("Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein"):
+    if key not in ids or col not in ("Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein","SimpleAggregate"):
         raise SystemExit(f"orphan component evidence: {key}, {col}")
     if (key,col) in components:
         raise SystemExit(f"duplicate component evidence: {key}, {col}")
@@ -359,6 +359,13 @@ for key,name in {
     "Reduction.DescentStrict":"descentStrict",
     "Reduction.RootedAccessibility":"rootedAccessibility",
 }.items(): component(key,"Goodstein",exact_laver(goodstein,name))
+
+simple_aggregate="aggregate-436/OrdinalAnalysisAdaptersAggregate436/SimpleProfile.lean"
+for key,name in {
+    "Notation.AggregateOperatorGeneration":"generationDictionary",
+    "Notation.WellFoundedSpec":"hostWF",
+    "Notation.InitialSegmentExhaustion":"initialCuts",
+}.items(): component(key,"SimpleAggregate",exact_laver(simple_aggregate,name))
 
 headers=["PA","RCA","WKL","ACA","ATR","PiCA","PiCABI","Clock","Laver","Collapse"]
 out=["# Individually named ordinal-analysis capabilities",
@@ -409,15 +416,15 @@ for full,n,module,line in rows:
     out.append("| "+link+" | "+reading_evidence[full]+" |")
 out += ["","## Checked component profiles",
     "",
-    "These are deliberately separate from the full finite-order analyses. E.g. a checked guarded cut-free compiler does not on its own establish all-runtime reduction, arbitrary optimality, or literal PRA descent.",
+    "These are deliberately separate from the full finite-order analyses. The simple aggregate is a genuine simply typed semantic operator grammar with joins and iterated Orbit (host order embeddings and entire stage-union WF), not the full impredicative grammar. E.g. a checked guarded cut-free compiler does not on its own establish all-runtime reduction, arbitrary optimality, or literal PRA descent.",
     "",
-    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial | Native chart | Goodstein run |",
-    "|---|---:|---:|---:|---:|---:|---:|---:|",
+    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial | Native chart | Goodstein run | Simple aggregate |",
+    "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
 ]
 for full,n,module,line in rows:
     if not any(k[0]==full for k in components): continue
     link=f"[{full}](../ordinal-analysis/OrdinalAnalysis/{module}#L{line})"
-    out.append("| "+link+" | "+" | ".join(components.get((full,c),"—") for c in ["Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein"])+" |")
+    out.append("| "+link+" | "+" | ".join(components.get((full,c),"—") for c in ["Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein","SimpleAggregate"])+" |")
 out += ["","## Operational dictionaries (opt-in)",
     "",
     "The capability itself is a Lean type, not a string or a lookup result. Some capability witnesses supply algorithms or other data; some supply only propositions. The thin [Adapters API](../ordinal-analysis/OrdinalAnalysis/Adapters.lean) uses an explicitly selected, dependent profile and a local typeclass dictionary. The entries below link actual dictionaries and their operation checks; they are not extra capability IDs or global instances.",

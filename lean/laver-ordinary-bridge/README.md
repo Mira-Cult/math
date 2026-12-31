@@ -1,0 +1,3 @@
+# Ordinary Laver inverse limit and the finite chart obstruction
+
+This adapter instantiates the intrinsic coherent-table obstruction with the actual executable canonical dyadic Laver tables in `LaverTools.FiniteLD.Doubling`. It uses the conventional successor-residue convention, with zero the top label. The coherent inverse limit is therefore concrete, not a hypothetical family of tables. The theorem `NativeOrdinaryPeriod.noCanonicalOmegaHom` excludes the terminal-class-preserving and reflecting homomorphism into this limit at the omega chart. It does not exclude arbitrary interpretations or unrelated homomorphisms.

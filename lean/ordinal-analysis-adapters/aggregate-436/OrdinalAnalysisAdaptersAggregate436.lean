@@ -1,1 +1,3 @@
 import OrdinalAnalysisAdaptersAggregate436.Syntax
+import OrdinalAnalysisAdaptersAggregate436.Primitives
+import OrdinalAnalysisAdaptersAggregate436.SimpleProfile

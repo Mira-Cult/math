@@ -28,3 +28,16 @@ relation deliberately does not assert semantic order embedding,
 effective realization, or object-theoretic well-foundedness. Those
 require a separate model with the actual embedding relation. The
 paper-level theorem is not marked as kernel-verified by this adapter.
+
+
+## Simply typed semantic aggregate
+
+[SimpleProfile.lean](OrdinalAnalysisAdaptersAggregate436/SimpleProfile.lean)
+instantiates actual semantic generation, well-foundedness and initial-cut
+exhaustion for the simply typed order/arrow grammar, with genuine
+order embeddings and pointwise joins, ordinary addition, product,
+exponent words and Orbit at every simple state type. Its full stage
+union is well-founded. This is a distinct host-level component, not
+a full polymorphic finite-order or object-theory instance.
+[Primitives.lean](OrdinalAnalysisAdaptersAggregate436/Primitives.lean)
+also checks the ordinary primitive substitutions in actual typed syntax.
