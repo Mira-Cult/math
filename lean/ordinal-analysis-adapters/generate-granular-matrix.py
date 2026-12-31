@@ -366,6 +366,10 @@ for key,name in {
     "Justification.ImplicationSemantics":"implicationSemantics",
     "Justification.RelativeWellFoundedness":"hostRelative",
 }.items(): evidence(key,"ACA",exact_laver(aca_successor,name).replace("[✓]","[✓ successor WF]"))
+arrow_floor="arrow-floor-aca-436/OrdinalAnalysisAdaptersArrowFloorACA436/FixedWidthWF.lean"
+evidence("Justification.ObjectWF","ACA",exact_laver(arrow_floor,"fixedWidthObjectWF").replace("[✓]","[✓ arrow-floor fixed width]"))
+theory[("Justification.FormulaMeaning","ACA")] += " / "+exact_laver(arrow_floor,"fixedWidthMeaning").replace("[✓]","[✓ arrow-floor fixed width]")
+evidence("Justification.BaseProof","ACA",exact_laver(arrow_floor,"fixedWidthBaseProof").replace("[✓]","[✓ arrow-floor fixed width]"))
 aca_codecs="aca0-436/OrdinalAnalysisAdaptersACA0436/Codecs.lean"
 for key,name in {
     "Realization.ProofCodec":"proofCodec",
