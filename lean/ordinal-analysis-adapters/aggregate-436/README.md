@@ -182,3 +182,5 @@ including G and its specific structural tags, is not claimed.
 ### Pure numerical controls and switch sums
 
 `PurePrimitiveSyntax` verifies that literal numerical primitive recursion uses only ordinary grade-zero Church operations, at every fixed kind grade. `PureSwitchSum` constructs a pure indexed sum whose blocks independently choose a fixed order or zero by that numerical computation and append one separator. `switchG`, `switchPure`, `switchBranch`, and `switchAdmits` prove grade admissibility and the actual evaluator's exact structural addresses. The syntax itself has no Ask, proof or reader input; its evaluation proof uses the existing pure portion of the selected-step calculus as an auxiliary theorem.
+
+`LiteralOrbitControl` specializes the existing Orbit macro with Church-numeral state, seed zero, successor and the same pure bounded test as observer. `orbitControlExact` is exact syntactic macro substitution, and `orbitControlAdmits` identifies the resulting actual pure evaluator's positions with those of the switch sum. The control does not execute a query or use an accepted proof.
