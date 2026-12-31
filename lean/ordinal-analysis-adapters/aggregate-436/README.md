@@ -178,3 +178,7 @@ successive observation orders with one singleton appended. The same-grade
 formation theorem is literal. This is an inclusion of the Orbit macro;
 the converse calibration for the paper's extended decorated syntax,
 including G and its specific structural tags, is not claimed.
+
+### Pure numerical controls and switch sums
+
+`PurePrimitiveSyntax` verifies that literal numerical primitive recursion uses only ordinary grade-zero Church operations, at every fixed kind grade. `PureSwitchSum` constructs a pure indexed sum whose blocks independently choose a fixed order or zero by that numerical computation and append one separator. `switchG`, `switchPure`, `switchBranch`, and `switchAdmits` prove grade admissibility and the actual evaluator's exact structural addresses. The syntax itself has no Ask, proof or reader input; its evaluation proof uses the existing pure portion of the selected-step calculus as an auxiliary theorem.

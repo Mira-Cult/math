@@ -16,3 +16,4 @@ import ParameterFreeReadersCoding.TraceInventory
 import ParameterFreeReadersCoding.BuchholzUImageCode
 import ParameterFreeReadersCoding.ReaderConventionalLabels
 import ParameterFreeReadersCoding.BuchholzIDTraceTransfer
+import ParameterFreeReadersCoding.PRGraphEquations

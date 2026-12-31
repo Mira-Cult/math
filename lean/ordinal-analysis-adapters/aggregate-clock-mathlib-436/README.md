@@ -100,3 +100,7 @@ and `cutoffEffectiveNotation` use the existing actual primitive recursive
 ABI of the literal binary comparator and actual strict total order.
 
 No cross-grade initial segment assertion is made.
+
+### Pure order type comparisons
+
+`PureRootOrd` gives the actual ordinary order type of a grade-certified pure root, obtained from the existing semantic evaluator and its exact finite addresses. `PureSwitchOrder` proves the no-hit and eventual-hit switch-sum order equalities by explicit address embeddings, the majorizing repeated order construction, and the literal ordinary values ω and ω·ω. It does not equate extensional order values with structural notation-address equality.
