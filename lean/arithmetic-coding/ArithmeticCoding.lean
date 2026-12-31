@@ -12,3 +12,4 @@ import ArithmeticCoding.IndexedCourse
 import ArithmeticCoding.ReceiptGuard
 import ArithmeticCoding.LeastReceipt
 import ArithmeticCoding.ParametricCourse
+import ArithmeticCoding.CertifiedSearch

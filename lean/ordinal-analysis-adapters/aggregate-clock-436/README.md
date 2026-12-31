@@ -40,3 +40,21 @@ are the original primitive-recursive validators; each image is valid and
 every pair comparison agrees. This final image function is host-level;
 there is no claimed algorithm for choosing the final aggregate-stage
 addresses.
+
+
+## Executable source receipt map
+
+`ExecutableSourceEmbedding` computes the canonical numerical receipt
+of each history's direct pure source address by literal PR history
+coding followed by executable unbounded least-receipt search. The
+search terminates on the admitted input domain by its checked
+existence proof, which is erased during computation.
+
+For each fixed-width source expression, `fixedClockExecutableSource`
+proves that this map is injective, lands in valid canonical receipt
+positions and preserves and reflects the original comparator on all
+natural numbers. The numerical value-code parameter is obtained from
+an actual root evaluation receipt. The expression itself is obtained
+at the mathematical formation level; this does not assert a uniform
+executable selection of its formation tree, nor an executable image
+function into a later aggregate stage.
