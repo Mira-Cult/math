@@ -24,3 +24,4 @@ import ParameterFreeReaders.BuchholzIDLogicalCompiler
 import ParameterFreeReaders.BuchholzIDStandard
 import ParameterFreeReaders.BuchholzIDHistoryLabels
 import ParameterFreeReaders.BuchholzIDHistoryExample
+import ParameterFreeReaders.BuchholzURawDecision
