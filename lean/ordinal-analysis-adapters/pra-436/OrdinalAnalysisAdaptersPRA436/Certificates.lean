@@ -1,10 +1,10 @@
-import PRALogic.CertificateCoding
+import PRALogic.ProofDecode
 import PRALogic.Completeness
 import OrdinalAnalysis.Adapters
 
 /-! Actual finite certificates and supplied-model soundness for the
 original free-variable quantifier-free PRA proof calculus. The checker
-is an executable typed certificate checker, not yet a raw-number PR ABI. -/
+has an executable canonical all-number decoder and raw checker, not yet a PR ABI program certificate. -/
 set_option autoImplicit false
 namespace OrdinalAnalysisAdaptersPRA436.Certificates
 open OrdinalAnalysis OrdinalAnalysis.Adapters
@@ -80,26 +80,43 @@ theorem consequenceSound : Capability.Derivation.DerivationSound calculus conseq
 theorem consequenceComplete : Capability.Derivation.HostCompleteness calculus consequence :=
   fun _ h => Aperture.PRA.Object.Certificates.complete (Aperture.PRA.Object.complete h)
 
-/-- An executable injective serializer and its canonical host inverse.
-The inverse uses choice; no recursive decoder is inferred from it. -/
-noncomputable def hostEncoding {A : Type} (encoder : A → Nat)
-    (inj : ∀ {a b}, encoder a = encoder b → a = b) : CodeEncoding A where
-  encode := encoder
-  decode n := by
-    classical
-    exact if h : ∃ a : A, encoder a = n then some (Classical.choose h) else none
-  decodeEncode a := by
-    split
-    next h => exact congrArg some (inj (Classical.choose_spec h))
-    next h => exact False.elim (h ⟨a,rfl⟩)
-  canonical n a h := by
-    split at h
-    next e => exact (Option.some.inj h) ▸ Classical.choose_spec e
-    next e => contradiction
+/-- Executable canonical codecs on the original certificates. Invalid
+numeric inputs are rejected, not silently interpreted as valid proofs. -/
+def formulaCodec : Capability.Realization.FormulaCodec calculus where
+  encode := Fm.code
+  decode := fmRead
+  decodeEncode := fmRead_exact
+  canonical := fun _ _ h => fmRead_canonical h
 
-noncomputable def formulaCodec : Capability.Realization.FormulaCodec calculus := hostEncoding Fm.code Fm.codeInj
-noncomputable def judgmentCodec : Capability.Realization.JudgmentCodec calculus := hostEncoding JudgCode judgCode_injective
-noncomputable def proofCodec : Capability.Realization.ProofCodec calculus := hostEncoding Proof.code Proof.codeInj
+def judgmentCodec : Capability.Realization.JudgmentCodec calculus where
+  encode := JudgCode
+  decode := judgmentRead
+  decodeEncode := judgmentRead_exact
+  canonical := fun _ _ h => judgmentRead_canonical h
+
+def proofCodec : Capability.Realization.ProofCodec calculus where
+  encode := Proof.code
+  decode := proofRead
+  decodeEncode := proofRead_exact
+  canonical := fun _ _ h => proofRead_canonical h
+
+/-- All-number checker theorem for exactly the same typed calculus and
+codecs. A separate realization proof is needed for a literal PR ABI. -/
+theorem rawCheckerExact (n : Nat) : rawCheck n=true ↔ ∃ p j,
+    Aperture.Batch.decodeFast n=(p,j) ∧ Calculus.RawAccepted calculus proofCodec judgmentCodec p j := by
+  rw [rawCheck_exact]
+  constructor
+  · rintro ⟨p,j,h,ha⟩
+    refine ⟨p.code,JudgCode j,?_,p,j,proofRead_exact p,judgmentRead_exact j,ha⟩
+    rw [←h,Aperture.Batch.decodeFast_eq,Aperture.Batch.decoded]
+  · rintro ⟨pc,jc,hdec,p,j,hp,hj,ha⟩
+    have hp' := proofRead_canonical hp
+    have hj' := judgmentRead_canonical hj
+    refine ⟨p,j,?_,ha⟩
+    rw [hp',hj']
+    have h := Aperture.Batch.decodeFast_inverse n
+    rw [hdec] at h
+    exact h
 
 def profile : Profile ⟨"PRA", "actual finite quantifier-free certificates", none⟩ Calculus := ⟨calculus⟩
 instance providesExact : Provides profile Capability.Derivation.CheckerExact := provide _ _ checkerExact
@@ -122,4 +139,5 @@ example : check (reflexiveCertificate Tm.zero) ⟨[],.bot⟩ = false := by decid
 #print axioms formulaCodec
 #print axioms judgmentCodec
 #print axioms proofCodec
+#print axioms rawCheckerExact
 end OrdinalAnalysisAdaptersPRA436.Certificates

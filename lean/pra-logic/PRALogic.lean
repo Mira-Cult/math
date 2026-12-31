@@ -4,3 +4,4 @@ import PRALogic.ModelArithmetic
 import PRALogic.Protocol
 
 import PRALogic.CertificateCoding
+import PRALogic.ProofDecode
