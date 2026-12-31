@@ -11,6 +11,11 @@ inductive StandardProof (B : Bank) (truth : Nat → List Nat → Bool) : Sequent
   | arithmetic (s : Nat) (args : List NTerm) (b : Bool)
       (h : ∀ env, truth s (args.map (NTerm.eval env))=b) :
       StandardProof B truth [.arith s args b]
+  | arithmeticClause (Γ : Sequent) (hall : ∀ p∈Γ,p.arithmeticLiteral)
+      (h : ∀ env, ∃ s args b, Formula.arith s args b∈Γ ∧ truth s (args.map (NTerm.eval env))=b) :
+      StandardProof B truth Γ
+  | openAxiom (Γ : Sequent) (hall : ∀ p∈Γ,p.rank=0) (h : OpenAxValid truth Γ) :
+      StandardProof B truth Γ
   | weaken {Γ Δ} (h : Γ.Sub Δ) : StandardProof B truth Γ → StandardProof B truth Δ
   | conj (Γ : Sequent) (A D : Formula) :
       StandardProof B truth (A::Γ) → StandardProof B truth (D::Γ) →
@@ -31,7 +36,7 @@ inductive StandardProof (B : Bank) (truth : Nat → List Nat → Bool) : Sequent
       StandardProof B truth (.row i t true::Γ)
   | ind (F : Formula) (t : NTerm) :
       StandardProof B truth [(F.at (.num 0)).neg,F.inductionFailure,F.at t]
-  | least (i : Nat) (F : Formula) (t : NTerm) (hi : i<B.operators.length) (hF : F.lower i) :
+  | least (i : Nat) (F : Formula) (t : NTerm) (hi : i<B.operators.length) :
       StandardProof B truth [.row i t false,B.closureFailure i F,F.at t]
 
 def Proof.orientedCut (C : Formula) (x y : Proof) : Proof :=
@@ -49,6 +54,8 @@ def StandardProof.compile {B : Bank} {truth : Nat → List Nat → Bool} {Γ : S
     StandardProof B truth Γ → Proof
   | .identity A => Proof.identity A
   | .arithmetic s args b _ => .ax [.arith s args b]
+  | .arithmeticClause Γ _ _ => .ax Γ
+  | .openAxiom Γ _ _ => .ax Γ
   | .weaken _ p => p.compile
   | .conj _ A D x y => .conj A D x.compile y.compile
   | .disj _ A D r p => .disj A D r p.compile
@@ -57,7 +64,7 @@ def StandardProof.compile {B : Bank} {truth : Nat → List Nat → Bool} {Γ : S
   | .cut _ C x y => Proof.orientedCut C x.compile y.compile
   | .closure _ i t _ p => .closure i t p.compile
   | .ind F t => .ind F t
-  | .least i F t _ _ => .least i F t
+  | .least i F t _ => .least i F t
 
 theorem Sequent.eliminateMinor {Γ Δ : Sequent} {p : Formula}
     (h : Δ.Sub (p::Γ)) : (Δ.remove [p]).Sub Γ := by
@@ -82,8 +89,8 @@ theorem StandardProof.compileGrade {B : Bank} {truth : Nat → List Nat → Bool
     {Γ : Sequent} (d : StandardProof B truth Γ) : d.compile.grade≤B.operators.length := by
   induction d with
   | identity => rw [compile,Proof.identityGrade]; exact Nat.zero_le _
-  | arithmetic | ind => exact Nat.zero_le _
-  | least i F t hi hF => exact hi
+  | arithmetic | arithmeticClause | openAxiom | ind => exact Nat.zero_le _
+  | least i F t hi => exact hi
   | conj Γ A D x y ix iy =>
     change max x.compile.grade y.compile.grade≤B.operators.length
     omega
@@ -110,7 +117,9 @@ theorem StandardProof.compileCorrect {B : Bank} {truth : Nat → List Nat → Bo
     LogicalValid B truth d.compile ∧ (d.compile.sequent B).Sub Γ := by
   induction d with
   | identity A => exact ⟨Proof.identityLogical B truth A,Proof.identitySequent B A⟩
-  | arithmetic s args b h => exact ⟨Or.inr ⟨s,args,b,by simp,h⟩,Sequent.sub_refl _⟩
+  | arithmetic s args b h => exact ⟨ClosedAxValid.toOpen (Or.inr (fun env=>⟨s,args,b,by simp,h env⟩)),Sequent.sub_refl _⟩
+  | arithmeticClause Γ hall h => exact ⟨ClosedAxValid.toOpen (Or.inr h),Sequent.sub_refl _⟩
+  | openAxiom Γ hall h => exact ⟨h,Sequent.sub_refl _⟩
   | weaken h d ih => exact ⟨ih.1,Sequent.sub_trans ih.2 h⟩
   | conj Γ A D x y ix iy =>
     refine ⟨⟨ix.1,iy.1⟩,?_⟩
@@ -163,7 +172,7 @@ theorem StandardProof.compileCorrect {B : Bank} {truth : Nat → List Nat → Bo
     · exact List.mem_cons.mpr (Or.inl hp)
     · exact List.mem_cons.mpr (Or.inr (Sequent.eliminateMinor ih.2 p hp))
   | ind F t => exact ⟨trivial,Sequent.sub_refl _⟩
-  | least i F t hi hF => exact ⟨⟨hi,hF⟩,Sequent.sub_refl _⟩
+  | least i F t hi => exact ⟨hi,Sequent.sub_refl _⟩
 
 /-- Close all remaining hidden numerical parameters by the literal
 numeral zero. A closed conclusion is unchanged, so this is a proof

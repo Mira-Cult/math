@@ -93,3 +93,20 @@ translation).
 ### Dynamic finite readers
 
 `DynamicFiniteReaderCore` and `DynamicFiniteReaderRank` construct literal closed grade-zero readers from any binary primitive-recursive circuit. A first reply (r) evaluates the circuit on the fixed parameter and (r), then performs exactly the resulting number of further ignored asks. `readerOrdinalRank` computes their actual historical selected-source ordinal rank as the supremum of these finite child ranks plus one. No physical microstep rank equation is asserted.
+
+## Physical arrow-only lower benchmark
+
+`ArrowFloorOrdinal.physicalFloorLower` verifies the actual all-legal
+arrow-only clock's full and prompt-only rank suprema are at least
+ε₀. `historyFloorLower` is the corresponding lower bound for the
+actual padded PR history orders. The proof interprets the actual
+finite suspended Fan script family specified in Article 2:
+`scriptRank` computes its ordinary query-tree tower ranks exactly,
+and the intrinsic `GradedClocks.ArrowFloor.Scripts.scriptLower`
+embeds those trees in the physical clock through the actual
+pick/bind/feed operations, identity guards, two-call numeral loop,
+and observed numerical gate. At positive build allowance the
+forbidden seal/replay digits really block. The PA(B) fixed-width
+well-order proof and matching upper calibration are a distinct
+mathematical obligation; these checked lower results do not
+assert them.

@@ -124,7 +124,7 @@ theorem Exposure.good_reduce (B : Bank) (truth : Nat → List Nat → Bool) (Γ 
     cases hp : (Exposure.ax Δ).principalAx C
     · simp only [reduce,hp,good]
       refine ⟨?_,?_⟩
-      · rcases hg.1 with ⟨A,ha,hn,hr⟩|⟨s,args,b,hm,ht⟩
+      · rcases hg.1 with ⟨A,ha,hn,hr⟩|ht
         · have hA : A≠C.neg := by
             intro he; subst A
             rw [Formula.rank_neg] at hr
@@ -150,9 +150,12 @@ theorem Exposure.good_reduce (B : Bank) (truth : Nat → List Nat → Bool) (Γ 
             cases hp
           exact Or.inl ⟨A,Sequent.mem_remove.mpr ⟨ha,by simpa using hA⟩,
             Sequent.mem_remove.mpr ⟨hn,by simpa using hN⟩,hr⟩
-        · have hne : Formula.arith s args b≠C.neg := by
+        · apply Or.inr
+          intro env
+          obtain ⟨s,args,b,hm,ht⟩ := ht env
+          have hne : Formula.arith s args b≠C.neg := by
             intro he; have h := C.complexNotArithmetic hc; rw [←he] at h; cases h
-          exact Or.inr ⟨s,args,b,Sequent.mem_remove.mpr ⟨hm,by simpa using hne⟩,ht⟩
+          exact ⟨s,args,b,Sequent.mem_remove.mpr ⟨hm,by simpa using hne⟩,ht⟩
       · exact Sequent.sub_trans (Sequent.remove_sub_remove hg.2) (Sequent.sub_right _ _)
     · simp only [reduce,hp,good]
       refine ⟨hx,hxc,?_⟩

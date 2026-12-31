@@ -3,25 +3,107 @@ import ParameterFreeReaders.BuchholzIDInitialCompiler
 
 namespace ParameterFreeReaders.Buchholz.ID
 
+/-- Closed numerical axioms have either an actual complementary
+literal pair or a true arithmetic literal at each valuation. -/
+def ClosedAxValid (truth : Nat → List Nat → Bool) (Γ : Sequent) : Prop :=
+  (∃ A∈Γ,A.neg∈Γ ∧ A.rank=0) ∨
+    ∀ env, ∃ s args pos, Formula.arith s args pos∈Γ ∧ truth s (args.map (NTerm.eval env))=pos
+
+def groundSub (env : Nat → Nat) : Nat → NTerm := fun n=>.num (env n)
+
+/-- Open numerical axioms may have an arithmetic-literal witness or
+a syntactically complementary literal pair after any numerical
+instantiation. This implements atomic equality transport without
+adding a new runtime proof constructor. -/
+def OpenAxValid (truth : Nat → List Nat → Bool) (Γ : Sequent) : Prop :=
+  ∀ env,
+    (∃ A∈Γ.map (Formula.subst (groundSub env)),
+      A.neg∈Γ.map (Formula.subst (groundSub env)) ∧ A.rank=0) ∨
+    ∃ s args pos, Formula.arith s args pos∈Γ ∧ truth s (args.map (NTerm.eval env))=pos
+
+theorem NTerm.groundSubEval (t : NTerm) (env : Nat → Nat) :
+    t.subst (groundSub env)=.num (t.eval env) := by cases t <;> rfl
+
+theorem Formula.groundAfter (p : Formula) (f : Nat → NTerm) (env : Nat → Nat) :
+    (p.subst f).subst (groundSub env)=p.subst (groundSub (fun n=>(f n).eval env)) := by
+  rw [Formula.subst_comp]
+  congr 1
+  funext n
+  exact NTerm.groundSubEval _ _
+
+theorem ClosedAxValid.toOpen {truth : Nat → List Nat → Bool} {Γ : Sequent}
+    (h : ClosedAxValid truth Γ) : OpenAxValid truth Γ := by
+  intro env
+  rcases h with ⟨A,ha,hn,hr⟩|h
+  · apply Or.inl
+    refine ⟨A.subst (groundSub env),List.mem_map.mpr ⟨A,ha,rfl⟩,?_,by simpa [Formula.rank_subst] using hr⟩
+    rw [←Formula.neg_subst]
+    exact List.mem_map.mpr ⟨A.neg,hn,rfl⟩
+  · exact Or.inr (h env)
+
+theorem OpenAxValid.closed {truth : Nat → List Nat → Bool} {Γ : Sequent}
+    (h : OpenAxValid truth Γ) (hc : ∀ p∈Γ,p.free=[]) : ClosedAxValid truth Γ := by
+  have he : Γ.map (Formula.subst (groundSub (fun _=>0)))=Γ := by
+    calc
+      Γ.map (Formula.subst (groundSub (fun _=>0)))=Γ.map id := by
+        apply List.map_congr_left
+        intro p hp
+        exact p.closed_subst _ (hc p hp)
+      _=Γ := List.map_id _
+  have h' := h (fun _=>0)
+  rw [he] at h'
+  rcases h' with h'|⟨s,args,pos,hm,ht⟩
+  · exact Or.inl h'
+  · apply Or.inr
+    intro env
+    refine ⟨s,args,pos,hm,?_⟩
+    have ha : args.map (NTerm.eval env)=args.map (NTerm.eval (fun _=>0)) := by
+      apply List.map_congr_left
+      intro t hj
+      have hfree := hc _ hm
+      have htf : t.free=[] := by
+        apply List.eq_nil_iff_forall_not_mem.mpr
+        intro v hv
+        have hv' : v∈(Formula.arith s args pos).free := List.mem_flatMap.mpr ⟨t,hj,hv⟩
+        rw [hfree] at hv'
+        cases hv'
+      cases t <;> simp_all [NTerm.free,NTerm.eval]
+    rwa [ha]
+
+theorem OpenAxValid.subst {truth : Nat → List Nat → Bool} {Γ : Sequent}
+    (h : OpenAxValid truth Γ) (f : Nat → NTerm) :
+    OpenAxValid truth (Γ.map (Formula.subst f)) := by
+  intro env
+  have ht := h (fun n=>(f n).eval env)
+  rcases ht with hp|⟨s,args,pos,hm,ht⟩
+  · apply Or.inl
+    have he : (Γ.map (Formula.subst f)).map (Formula.subst (groundSub env))=
+        Γ.map (Formula.subst (groundSub (fun n=>(f n).eval env))) := by
+      rw [List.map_map]
+      apply List.map_congr_left
+      intro a ha
+      exact a.groundAfter f env
+    rw [he]
+    exact hp
+  · exact Or.inr ⟨s,args.map (NTerm.subst f),pos,List.mem_map.mpr ⟨_,hm,rfl⟩,
+      by simpa [List.map_map,Function.comp_def,NTerm.eval_subst] using ht⟩
+
 /-- Valid source proofs of the one-sided calculus. Eigenvariables are
 introduced only in finite initial derivations; their instantiations are
 performed before the normalization constructors operate. -/
 def LogicalValid (B : Bank) (truth : Nat → List Nat → Bool) : Proof → Prop
-  | .ax Γ =>
-    (∃ A∈Γ,A.neg∈Γ ∧ A.rank=0) ∨
-      ∃ s args pos, Formula.arith s args pos ∈ Γ ∧
-        ∀ env, truth s (args.map (NTerm.eval env))=pos
+  | .ax Γ => OpenAxValid truth Γ
   | .conj _ _ x y => LogicalValid B truth x ∧ LogicalValid B truth y
   | .R C x y => (C.complexCut ∨ C.arithmeticLiteral) ∧ LogicalValid B truth x ∧ LogicalValid B truth y
   | .disj _ _ _ h | .E h | .ex _ _ h => LogicalValid B truth h
   | .all A h => h.initial ∧ LogicalValid B truth h ∧ 0 ∉ ((h.sequent B).remove [A]).free
   | .closure i _ h => i<B.operators.length ∧ LogicalValid B truth h
   | .ind _ _ => True
-  | .least i F _ => i<B.operators.length ∧ F.lower i
+  | .least i _ _ => i<B.operators.length
   | .J C n h =>
     C.isConjunctive ∧ (match C with | .conj .. => n<2 | _ => True) ∧ LogicalValid B truth h
-  | .S i F Pi h =>
-    F.lower i ∧ Pi.positive i ∧
+  | .S i _ Pi h =>
+    Pi.positive i ∧
       (∃ q,h=.D i q ∧ q.degree=0 ∧ (q.sequent B).positive i ∧ q.closed) ∧
       LogicalValid B truth h
   | .D σ h => h.degree=0 ∧ (h.sequent B).positive σ ∧ LogicalValid B truth h
@@ -62,18 +144,7 @@ theorem Proof.initialLogicalSubst (B : Bank) (hB : B.scoped) (truth : Nat → Li
     LogicalValid B truth (h.subst f) ∧
       ((h.subst f).sequent B).Sub ((h.sequent B).map (Formula.subst f)) := by
   induction h generalizing f with
-  | ax Γ =>
-    constructor
-    · rcases hv with ⟨A,hA,hneg,hr⟩|⟨s,args,pos,hm,ht⟩
-      · apply Or.inl
-        refine ⟨A.subst f,List.mem_map.mpr ⟨A,hA,rfl⟩,?_,by simpa [Formula.rank_subst] using hr⟩
-        rw [←Formula.neg_subst]
-        exact List.mem_map.mpr ⟨A.neg,hneg,rfl⟩
-      · apply Or.inr
-        refine ⟨s,args.map (NTerm.subst f),pos,List.mem_map.mpr ⟨_,hm,rfl⟩,?_⟩
-        intro env
-        simpa [List.map_map,Function.comp_def,NTerm.eval_subst] using ht (fun n=>NTerm.eval env (f n))
-    · exact fun _ h=>h
+  | ax Γ => exact ⟨OpenAxValid.subst hv f,fun _ h=>h⟩
   | conj A C x y ix iy =>
     obtain ⟨vx,sx⟩ := ix hi.1 hv.1 f
     obtain ⟨vy,sy⟩ := iy hi.2 hv.2 f
@@ -121,7 +192,7 @@ theorem Proof.initialLogicalSubst (B : Bank) (hB : B.scoped) (truth : Nat → Li
       Formula.at_subst,Formula.inductionFailureSubst,NTerm.subst]
     exact fun _ h=>h
   | least i F t =>
-    refine ⟨⟨hv.1,(Formula.lower_subst _ _ _).2 hv.2⟩,?_⟩
+    refine ⟨hv,?_⟩
     simp only [Proof.subst,Proof.sequent,List.map_cons,List.map_nil,Formula.subst,
       Bank.closureFailureSubst B hB,Formula.at_subst]
     exact fun _ h=>h
@@ -145,9 +216,11 @@ theorem Proof.identityLogical (B : Bank) (truth : Nat → List Nat → Bool) (p 
     LogicalValid B truth (Proof.identity p) := by
   induction p with
   | arith sym args pos =>
+    apply ClosedAxValid.toOpen
     apply Or.inl
     exact ⟨.arith sym args pos,by simp,by simp [Formula.neg],rfl⟩
   | row i t pos =>
+    apply ClosedAxValid.toOpen
     apply Or.inl
     exact ⟨.row i t pos,by simp,by simp [Formula.neg],rfl⟩
   | conj A C ia ic | disj A C ia ic => exact ⟨ia,ic⟩

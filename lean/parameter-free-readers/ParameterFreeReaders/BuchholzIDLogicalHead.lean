@@ -47,7 +47,7 @@ theorem LogicalChild.weaken {B : Bank} {truth : Nat → List Nat → Bool} {Γ �
 high head the atom is admitted as the special minor; the other children
 may use the actual logical index sequent with that atom removed. -/
 def Exposure.good (B : Bank) (truth : Nat → List Nat → Bool) (Γ : Sequent) : Exposure → Prop
-  | .ax Δ => LogicalValid B truth (.ax Δ) ∧ Δ.Sub Γ
+  | .ax Δ => ClosedAxValid truth Δ ∧ Δ.Sub Γ
   | .rep q => LogicalChild B truth Γ q
   | .ordinary r p =>
     r.logical B ∧ r.principal.Sub Γ ∧
@@ -96,7 +96,14 @@ theorem Proof.initialHeadBase (B : Bank) (hB : B.scoped) (truth : Nat → List N
     (hbase : match h with | .J .. | .R .. | .S .. | .E .. | .D .. => False | _ => True) :
     (h.expose B truth).good B truth (h.sequent B) := by
   cases h with
-  | ax Γ => exact ⟨hv,Sequent.sub_refl Γ⟩
+  | ax Γ =>
+    refine ⟨OpenAxValid.closed hv ?_,Sequent.sub_refl Γ⟩
+    intro p hp
+    apply List.eq_nil_iff_forall_not_mem.mpr
+    intro v hv
+    have hm : v∈(Proof.ax Γ).free := List.mem_flatMap.mpr ⟨p,hp,hv⟩
+    rw [hc] at hm
+    cases hm
   | conj A C x y =>
     simp only [Proof.closed,Proof.free,List.append_eq_nil_iff] at hc
     refine ⟨⟨hc.1.1.1,hc.1.1.2⟩,?_,?_⟩
@@ -210,13 +217,13 @@ theorem Proof.initialHeadBase (B : Bank) (hB : B.scoped) (truth : Nat → List N
   | least i F t =>
     simp only [Proof.closed,Proof.free,List.append_eq_nil_iff] at hc
     refine ⟨⟨t,rfl,hc.2⟩,?_,?_⟩
-    · refine ⟨Or.inl ⟨.row i t false,by simp,by simp [Formula.neg],rfl⟩,by simp [Proof.closed,Proof.free,Sequent.free,Formula.free,hc.2],?_⟩
+    · refine ⟨ClosedAxValid.toOpen (Or.inl ⟨.row i t false,by simp,by simp [Formula.neg],rfl⟩),by simp [Proof.closed,Proof.free,Sequent.free,Formula.free,hc.2],?_⟩
       intro p hp
       simp only [Proof.sequent,List.mem_cons,List.mem_nil_iff,or_false] at hp
       rcases hp with rfl|rfl <;> simp [Proof.sequent]
     · intro q hq
       obtain ⟨r,rfl,hd,hp,hcr,hvr⟩ := hq
-      refine ⟨⟨hv.2,?_,⟨r,rfl,hd,hp,hcr⟩,⟨hd,hp,hvr⟩⟩,?_,?_⟩
+      refine ⟨⟨?_,⟨r,rfl,hd,hp,hcr⟩,⟨hd,hp,hvr⟩⟩,?_,?_⟩
       · intro p hp
         have he := List.mem_singleton.mp hp; subst p
         simp [Formula.pos]

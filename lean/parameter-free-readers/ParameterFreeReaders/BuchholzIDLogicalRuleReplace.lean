@@ -40,9 +40,9 @@ theorem OrdinaryRule.replaceLogical (B : Bank) (r : OrdinaryRule) (c : ReplaceCo
   split
   · cases r with
     | conj A D | disj A D right =>
-      exact ⟨A.closedReplace c.F c.i hr.1 hc.2.1,D.closedReplace c.F c.i hr.2 hc.2.1⟩
-    | all A => exact A.replaceUnary c.F c.i hr hc.2.1
-    | ex A t => exact ⟨A.replaceUnary c.F c.i hr.1 hc.2.1,hr.2⟩
+      exact ⟨A.closedReplace c.F c.i hr.1 hc.1,D.closedReplace c.F c.i hr.2 hc.1⟩
+    | all A => exact A.replaceUnary c.F c.i hr hc.1
+    | ex A t => exact ⟨A.replaceUnary c.F c.i hr.1 hc.1,hr.2⟩
     | closure i t | cut C => exact hr
   · exact hr
 
@@ -123,8 +123,8 @@ theorem OrdinaryRule.replaceMinor (B : Bank) (c : ReplaceContext) (r : OrdinaryR
   cases r with
   | conj A D => by_cases h : n=0 <;> simp [OrdinaryRule.minor,h]
   | disj A D right => cases right <;> rfl
-  | all A => simp [OrdinaryRule.minor,Formula.replaceAt _ _ _ _ hc.2.1]
-  | ex A t => simp [OrdinaryRule.minor,Formula.replaceAt _ _ _ _ hc.2.1]
+  | all A => simp [OrdinaryRule.minor,Formula.replaceAt _ _ _ _ hc.1]
+  | ex A t => simp [OrdinaryRule.minor,Formula.replaceAt _ _ _ _ hc.1]
   | closure j t =>
     have hj := OrdinaryRule.closureSelectedBelow B c j t hp hs hn
     have hA : (B.operator j).pos j := by

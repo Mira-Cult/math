@@ -64,16 +64,16 @@ theorem Proof.exposeGood (B : Bank) (hB : B.scoped) (truth : Nat → List Nat �
     simp only [Proof.closed,Proof.free,List.append_eq_nil_iff] at hc
     let c : ReplaceContext := ⟨i,F,Pi⟩
     have hctx : c.logical := by
-      refine ⟨hv.1,hc.1.1,hv.2.1,?_⟩
+      refine ⟨hc.1.1,hv.1,?_⟩
       intro p hp
       apply List.eq_nil_iff_forall_not_mem.mpr
       intro v hh
       have hm : v∈Pi.free := List.mem_flatMap.mpr ⟨p,hp,hh⟩
       rw [hc.1.2] at hm
       cases hm
-    have hv' := hv.2.2.2
+    have hv' := hv.2.2
     have hgood := ih hv' hc.2
-    obtain ⟨q,rfl,hd,hp,hq⟩ := hv.2.2.1
+    obtain ⟨q,rfl,hd,hp,hq⟩  := hv.2.1
     exact Exposure.good_substitute B hB truth _ _ c hctx hp hgood
       (Proof.collapsedChildrenShape B truth i q)
       (Proof.headReady B truth (.D i q))

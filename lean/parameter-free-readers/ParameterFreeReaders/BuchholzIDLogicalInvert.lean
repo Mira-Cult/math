@@ -98,7 +98,7 @@ theorem Exposure.good_invert (B : Bank) (truth : Nat → List Nat → Bool) (Γ 
   cases e with
   | ax Δ =>
     refine ⟨?_,?_⟩
-    · rcases hg.1 with ⟨A,ha,hneg,hr⟩|⟨s,args,b,hm,ht⟩
+    · rcases hg.1 with ⟨A,ha,hneg,hr⟩|ht
       · have hA : A≠C := by intro he; subst A; have h := Formula.conjunctiveRank hc; omega
         have hN : A.neg≠C := by
           intro he
@@ -107,7 +107,10 @@ theorem Exposure.good_invert (B : Bank) (truth : Nat → List Nat → Bool) (Γ 
           omega
         exact Or.inl ⟨A,Sequent.mem_remove.mpr ⟨ha,by simpa using hA⟩,
           Sequent.mem_remove.mpr ⟨hneg,by simpa using hN⟩,hr⟩
-      · exact Or.inr ⟨s,args,b,Sequent.mem_remove.mpr ⟨hm,by simpa using Formula.conjunctiveNotArith hc s args b⟩,ht⟩
+      · apply Or.inr
+        intro env
+        obtain ⟨s,args,b,hm,ht⟩ := ht env
+        exact ⟨s,args,b,Sequent.mem_remove.mpr ⟨hm,by simpa using Formula.conjunctiveNotArith hc s args b⟩,ht⟩
     · intro p hp
       exact List.mem_cons.mpr (Or.inr (Sequent.remove_sub_remove hg.2 p hp))
   | rep q => exact hg.invertRep C n hc hn hclosed

@@ -44,10 +44,13 @@ theorem Exposure.good_substitute (B : Bank) (hB : B.scoped) (truth : Nat → Lis
   cases e with
   | ax Δ =>
     refine ⟨?_,?_⟩
-    · rcases hg.1 with ⟨A,ha,hn,hr⟩|⟨s,args,b,hm,ht⟩
+    · rcases hg.1 with ⟨A,ha,hn,hr⟩|ht
       · have hA := Formula.lower_of_pos_neg A c.i (hp _ (hg.2 _ ha)) (hp _ (hg.2 _ hn))
         exact Or.inl ⟨A,c.axLower Δ ha hA,c.axLower Δ hn ((Formula.lower_neg _ _).mpr hA),hr⟩
-      · exact Or.inr ⟨s,args,b,c.axLower Δ hm trivial,ht⟩
+      · apply Or.inr
+        intro env
+        obtain ⟨s,args,b,hm,ht⟩ := ht env
+        exact ⟨s,args,b,c.axLower Δ hm trivial,ht⟩
     · intro p hm
       exact List.mem_cons.mpr (Or.inr (
         by
@@ -94,7 +97,7 @@ theorem Exposure.good_substitute (B : Bank) (hB : B.scoped) (truth : Nat → Lis
         let Δ := c.result B Γ
         let A := ((B.operator c.i).replace c.i c.F.shiftParams).at t
         let V := c.F.at t
-        have hV : V.free=[] := c.F.closedAt t hc.2.1 hg.1.2
+        have hV : V.free=[] := c.F.closedAt t hc.1 hg.1.2
         have hAtom : V∈Δ := by
           have he := c.memResultSelected B Γ hsel
           simpa [Formula.replace,V] using he
@@ -102,7 +105,7 @@ theorem Exposure.good_substitute (B : Bank) (hB : B.scoped) (truth : Nat → Lis
           (OrdinaryRule.selectedSingleton _ _ rfl).mpr hsel
         have hleft := c.wrapExtended hc (hg.2.2 0 s hs) (hshape 0 s hs) (hminor 0) (hclosed 0)
         have hleft' : LogicalChild B truth (Δ++[A]) (((OrdinaryRule.closure c.i t).childContext B c 0).wrap s) := by
-          simpa [OrdinaryRule.childContext,hsel',Δ,A,OrdinaryRule.minor,Formula.replaceAt _ _ _ _ hc.2.1] using hleft
+          simpa [OrdinaryRule.childContext,hsel',Δ,A,OrdinaryRule.minor,Formula.replaceAt _ _ _ _ hc.1] using hleft
         have hright : LogicalChild B truth (Δ++[V.neg]) (Proof.identity V) := by
           refine ⟨Proof.identityLogical B truth V,Proof.identityClosed V hV,?_⟩
           intro a ha
@@ -114,13 +117,13 @@ theorem Exposure.good_substitute (B : Bank) (hB : B.scoped) (truth : Nat → Lis
         have hA : A.free=[] := by
           dsimp [A]
           apply Formula.closedAt _ t _ hg.1.2
-          apply Formula.replaceUnary _ _ _ _ hc.2.1
+          apply Formula.replaceUnary _ _ _ _ hc.1
           apply List.eq_nil_iff_forall_not_mem.mpr
           intro v hv
           have h := B.operatorUnary hB c.i (v+1) (mem_bindFree.mp hv)
           omega
         have hbody : bindFree ((B.operator c.i).replace c.i c.F.shiftParams).free=[] := by
-          apply Formula.replaceUnary _ _ _ _ hc.2.1
+          apply Formula.replaceUnary _ _ _ _ hc.1
           apply List.eq_nil_iff_forall_not_mem.mpr
           intro v hv
           have h := B.operatorUnary hB c.i (v+1) (mem_bindFree.mp hv)
@@ -133,7 +136,7 @@ theorem Exposure.good_substitute (B : Bank) (hB : B.scoped) (truth : Nat → Lis
           intro v hv
           rcases List.mem_append.mp (mem_bindFree.mp hv) with h|h
           · have he := mem_bindFree.mpr h; rw [hbody] at he; cases he
-          · have he := mem_bindFree.mpr h; rw [hc.2.1] at he; cases he
+          · have he := mem_bindFree.mpr h; rw [hc.1] at he; cases he
         · intro a ha
           have he := List.mem_singleton.mp ha; subst a
           exact List.mem_cons.mpr (Or.inl rfl)

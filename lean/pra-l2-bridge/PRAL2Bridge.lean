@@ -2,3 +2,6 @@ import PRAL2Bridge.PRAL2GraphBridge
 
 import PRAL2Bridge.PRAProgramsModelTransfer
 import PRAL2Bridge.OrderSuccessorProof
+
+import PRAL2Bridge.PredicateCaseTransfer
+import PRAL2Bridge.PredicateOrderTransfer

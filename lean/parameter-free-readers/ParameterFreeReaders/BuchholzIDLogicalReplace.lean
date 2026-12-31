@@ -55,7 +55,7 @@ def ReplaceContext.result (c : ReplaceContext) (B : Bank) (Γ : Sequent) : Seque
   B.closureFailure c.i c.F :: Γ.selectedReplace c.selected c.i c.F
 
 def ReplaceContext.logical (c : ReplaceContext) : Prop :=
-  c.F.lower c.i ∧ bindFree c.F.free=[] ∧ c.selected.positive c.i ∧
+  bindFree c.F.free=[] ∧ c.selected.positive c.i ∧
     ∀ p∈c.selected,p.free=[]
 
 theorem ReplaceContext.result_mono (c : ReplaceContext) (B : Bank)
@@ -103,10 +103,10 @@ theorem ReplaceContext.result_extended (c : ReplaceContext) (B : Bank)
 
 theorem ReplaceContext.logicalExtend {c : ReplaceContext} (h : c.logical) (Ξ : Sequent)
     (hp : Ξ.positive c.i) (hc : ∀ p∈Ξ,p.free=[]) : (c.extend Ξ).logical := by
-  refine ⟨h.1,h.2.1,Sequent.positive_append h.2.2.1 hp,?_⟩
+  refine ⟨h.1,Sequent.positive_append h.2.1 hp,?_⟩
   intro p hm
   rcases List.mem_append.mp hm with hm|hm
-  · exact h.2.2.2 p hm
+  · exact h.2.2 p hm
   · exact hc p hm
 
 theorem ReplaceContext.closedSelected {c : ReplaceContext} (h : c.logical) :
@@ -114,7 +114,7 @@ theorem ReplaceContext.closedSelected {c : ReplaceContext} (h : c.logical) :
   apply List.eq_nil_iff_forall_not_mem.mpr
   intro v hv
   obtain ⟨p,hp,hv⟩ := List.mem_flatMap.mp hv
-  rw [h.2.2.2 p hp] at hv
+  rw [h.2.2 p hp] at hv
   cases hv
 
 theorem ReplaceContext.wrapLogical {B : Bank} {truth : Nat → List Nat → Bool}
@@ -122,9 +122,9 @@ theorem ReplaceContext.wrapLogical {B : Bank} {truth : Nat → List Nat → Bool
     LogicalValid B truth (c.wrap q) ∧ (c.wrap q).closed := by
   obtain ⟨r,rfl,hd,hp,hcl,hv⟩ := hq
   have hs := ReplaceContext.closedSelected hc
-  have hf := hc.2.1
+  have hf := hc.1
   change r.free=[] at hcl
-  exact ⟨⟨hc.1,hc.2.2.1,⟨r,rfl,hd,hp,hcl⟩,⟨hd,hp,hv⟩⟩,
+  exact ⟨⟨hc.2.1,⟨r,rfl,hd,hp,hcl⟩,⟨hd,hp,hv⟩⟩,
     by simp [ReplaceContext.wrap,Proof.closed,Proof.free,hf,hs,hcl]⟩
 
 theorem LogicalChild.index {B : Bank} {truth : Nat → List Nat → Bool} {Γ : Sequent}

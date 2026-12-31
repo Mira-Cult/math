@@ -91,10 +91,10 @@ theorem Marked.disjMinor {truth : Nat → List Nat → Bool} {r : Nat} {xs : Lis
   · exact .literal _ _ _ (by have he := hx i x y hx' hy; simp [NTerm.eval,he])
   · exact .point y (List.mem_of_getElem? hy)
 
-theorem Marked.noAx {B : Bank} {truth : Nat → List Nat → Bool} {r : Nat}
+theorem Marked.noAx {truth : Nat → List Nat → Bool} {r : Nat}
     {xs : List Nat} {Γ : Sequent} (h : MarkedSequent truth r xs Γ)
-    (hv : LogicalValid B truth (.ax Γ)) : False := by
-  rcases hv with ⟨A,ha,hn,hr⟩|⟨s,args,b,hm,ht⟩
+    (hv : ClosedAxValid truth Γ) : False := by
+  rcases hv with ⟨A,ha,hn,hr⟩|ht
   · cases A with
     | arith s args b =>
       have h₁ := Marked.arith (h _ ha)
@@ -105,7 +105,8 @@ theorem Marked.noAx {B : Bank} {truth : Nat → List Nat → Bool} {r : Nat}
       have h₂ := Marked.row (h _ hn)
       cases b <;> simp_all
     | _ => simp [Formula.rank] at hr
-  · exact (h _ hm).arith (ht (fun _=>0))
+  · obtain ⟨s,args,b,hm,ht⟩ := ht (fun _=>0)
+    exact (h _ hm).arith ht
 
 def decodeUniversal : Formula → Option Nat
   | .disj (.arith _ [.var 0,.num x] false) (.row 0 (.var 0) true) => some x

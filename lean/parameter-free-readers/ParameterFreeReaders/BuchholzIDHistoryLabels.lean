@@ -95,16 +95,24 @@ theorem pointSequentPositive (x : Nat) : Sequent.positive [pointAtom x] 0 := by
   subst p
   exact Or.inr ⟨rfl,rfl⟩
 
+theorem Bank.accessibilityNonempty (B : Bank) (r : Nat) (hOp : B.operator 0=accessibilityOperator r) :
+    0<B.operators.length := by
+  cases B with
+  | mk ops h =>
+    cases ops with
+    | nil => cases hOp
+    | cons => simp
+
 /-- Compile the given ordinary finite proof of P(x0) once. Changing
 the finite supplied path changes only the marked traversal context,
 not the normalized proof or root label. -/
 def initialHistoryState (B : Bank) (hB : B.scoped) (truth : Nat → List Nat → Bool)
-    (r x0 : Nat) (d : StandardProof B truth [pointAtom x0]) (xs : List Nat)
+    (r x0 : Nat) (hOp : B.operator 0=accessibilityOperator r)
+    (d : StandardProof B truth [pointAtom x0]) (xs : List Nat)
     (hx : x0∈xs) :
-    HistoryState B truth r xs (B.operators.length+1) (3+d.compileClosed.degree) :=
+    HistoryState B truth r xs B.operators.length (3+d.compileClosed.degree) :=
   let h := d.compileClosedCorrect hB (pointSequentClosed x0)
-  let s := compileLegal B truth (B.operators.length+1) (by omega) d.compileClosed h.1
-    (Nat.le_trans h.2.2.2.2 (Nat.le_succ _))
+  let s := compileLegal B truth B.operators.length (B.accessibilityNonempty r hOp) d.compileClosed h.1 h.2.2.2.2
   ⟨s,normalizedIndex B truth d.compileClosed h.2.2.1 h.2.1
       (Sequent.positive_sub (pointSequentPositive x0) h.2.2.2.1),
     by
@@ -113,10 +121,10 @@ def initialHistoryState (B : Bank) (hB : B.scoped) (truth : Nat → List Nat →
       rw [EIterSequent]
       exact hp.sub h.2.2.2.1,
     by
-      have hb := compileRawRootBound B truth (B.operators.length+1) (by omega)
-        d.compileClosed h.1 (Nat.le_trans h.2.2.2.2 (Nat.le_succ _))
-      change LT s.raw.term (D 0 (wrapIter (B.operators.length+1) d.compileClosed.degree
-        (Buchholz.B (B.operators.length+1) 3))) at hb
+      have hb := compileRawRootBound B truth B.operators.length (B.accessibilityNonempty r hOp)
+        d.compileClosed h.1 h.2.2.2.2
+      change LT s.raw.term (D 0 (wrapIter B.operators.length d.compileClosed.degree
+        (Buchholz.B B.operators.length 3))) at hb
       rw [wrapIterB] at hb
       exact hb⟩
 
@@ -124,7 +132,7 @@ def historyLabel (B : Bank) (hB : B.scoped) (truth : Nat → List Nat → Bool)
     (r x0 : Nat) (hOp : B.operator 0=accessibilityOperator r)
     (d : StandardProof B truth [pointAtom x0]) (xs : List Nat)
     (hx : x0∈xs) (hpath : HistoryValid truth r xs) : Term :=
-  ((initialHistoryState B hB truth r x0 d xs hx).run (by omega) hB hOp hpath).final.source.raw.term
+  ((initialHistoryState B hB truth r x0 hOp d xs hx).run (B.accessibilityNonempty r hOp) hB hOp hpath).final.source.raw.term
 
 theorem historyLabelLegal (B : Bank) (hB : B.scoped) (truth : Nat → List Nat → Bool)
     (r x0 : Nat) (hOp : B.operator 0=accessibilityOperator r)
@@ -133,8 +141,8 @@ theorem historyLabelLegal (B : Bank) (hB : B.scoped) (truth : Nat → List Nat �
     Legal (historyLabel B hB truth r x0 hOp d xs hx hpath) ∧
       LT (historyLabel B hB truth r x0 hOp d xs hx hpath) (D 1 .zero) ∧
       LT (historyLabel B hB truth r x0 hOp d xs hx hpath)
-        (D 0 (Buchholz.B (B.operators.length+1) (3+d.compileClosed.degree))) :=
-  let o := (initialHistoryState B hB truth r x0 d xs hx).run (by omega) hB hOp hpath
+        (D 0 (Buchholz.B B.operators.length (3+d.compileClosed.degree))) :=
+  let o := (initialHistoryState B hB truth r x0 hOp d xs hx).run (B.accessibilityNonempty r hOp) hB hOp hpath
   ⟨o.final.source.legal,o.final.source.countable,o.final.bound⟩
 
 /-- Actual finite-ID proof to conventional recursive descending labels

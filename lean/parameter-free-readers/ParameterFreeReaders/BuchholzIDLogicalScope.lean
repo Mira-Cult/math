@@ -175,7 +175,7 @@ theorem Proof.sequentFree (B : Bank) (hB : B.scoped) (truth : Nat → List Nat �
     rcases List.mem_cons.mp hp with rfl|hp
     · exact List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inl (B.freeClosureFailure hB i F hv))))
     · rcases List.mem_append.mp hp with hp|hp
-      · exact List.mem_append.mpr (Or.inr (ih hh.2.2.2 p (Sequent.mem_remove.mp hp).1 hv))
+      · exact List.mem_append.mpr (Or.inr (ih hh.2.2 p (Sequent.mem_remove.mp hp).1 hv))
       · obtain ⟨q,hq,rfl⟩ := List.mem_map.mp hp
         rcases q.freeReplace F i hv with hqv|hf
         · exact List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inr (List.mem_flatMap.mpr ⟨q,hq,hqv⟩))))
