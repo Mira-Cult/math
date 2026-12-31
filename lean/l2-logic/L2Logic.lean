@@ -31,3 +31,7 @@ import L2Logic.PRGraphSuccessor
 
 import L2Logic.RelationObjectRules
 import L2Logic.PRGraphAddition
+
+import L2Logic.RelationMembership
+import L2Logic.PRGraphComposeArithmetic
+import L2Logic.RelationFreshQuantifier

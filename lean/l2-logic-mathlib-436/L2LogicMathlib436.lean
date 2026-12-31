@@ -4,3 +4,5 @@ import L2LogicMathlib436.AssignmentNumeric
 import L2LogicMathlib436.ModelSentence
 import L2LogicMathlib436.ModelOpening
 import L2LogicMathlib436.ModelScope
+
+import L2LogicMathlib436.ModelObjectQuantifier
