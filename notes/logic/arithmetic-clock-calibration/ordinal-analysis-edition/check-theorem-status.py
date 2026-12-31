@@ -68,7 +68,7 @@ def read_claim(source, n, folder, kind, lab, num, start, text):
     if prev["statement"] != text.strip():
         raise SystemExit(f"Statement changed: {ident}. Review its evidence and update the canonical statement deliberately.")
     status, scope = prev["formalization_status"], prev["scope"]
-    out.append(f"Article {n}, {names[kind]}~{num} & {status} & {tex_scope(scope)}" + r"\\[3pt]")
+    out.append(f"Article {n}, {names[kind]}~{num} & {status} & {tex_scope(scope)}" + r"\\[2pt]")
     return {"id":ident,"article":n,"kind":kind,"label":lab,"number":num,
             "source":folder+"/manuscript.tex","line":source.count("\n",0,start)+1,
             "statement":text.strip(),"formalization_status":status,"scope":scope,
