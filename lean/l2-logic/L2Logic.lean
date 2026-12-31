@@ -55,3 +55,6 @@ import L2Logic.RelationLeastRead
 
 import L2Logic.ArithSetRename
 import L2Logic.RelationFiberScope
+
+import L2Logic.PRSmallSubstitution
+import L2Logic.RelationCompValues
