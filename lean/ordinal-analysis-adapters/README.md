@@ -10,7 +10,7 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**219 independent capability IDs; 302 populated theory-profile cells.**
+**219 independent capability IDs; 304 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
@@ -25,7 +25,7 @@ requirements independently usable and comparable.
 | KP (BH benchmark) | 10 | 0 | 10 |
 | Zₖ / Zω clock | 20 | 1 | 21 |
 | Zₖ / Zω Laver | 29 | 2 | 31 |
-| Zₖ / Zω collapse | 23 | 5 | 28 |
+| Zₖ / Zω collapse | 28 | 2 | 30 |
 
 Counts report linked evidence at its stated scopes, rather than a completeness score. A mixed cell counts once as checked; the full matrix separates the additional paper claim. Cross-cutting and component profiles are tabulated separately.
 <!-- PROFILE SUMMARY END -->
@@ -78,11 +78,17 @@ distinguishes exact checked endpoints and completed paper proofs.
 - **Collapsing:** [clock-native notation](collapse-436/README.md),
   [literal canonical object-PRA descent](collapse-arithmetic-436/README.md), [exact original-checker transport](../finite-order-collapsing-original/README.md),
   and the [independent finite-kind aggregate operator](aggregate-436/README.md).
-  The latter has actual host semantic generation, order embeddings,
-  well-foundedness and initial cuts for each grade. Article 4,
-  Theorem 13.1 supplies the two calibration directions at paper level,
-  including the recursive actual clock-history embeddings. The
-  numerical and named-object-theory transfers are separately tracked.
+  The latter has actual pure semantic generation, order embeddings,
+  well-foundedness and initial cuts for each grade. The
+  [fixed-stage traversal adapter](aggregate-traversal-436/README.md)
+  checks exact numerical order presentations and literal object-theory
+  well-ordering proofs. The [exact calibration adapter](aggregate-clock-mathlib-436/README.md)
+  verifies the norm equality for each grade's full ordered sum, the
+  exact grade-union supremum, and the fixed-prefix PR comparators with
+  their literal same-sort WO proofs and exact ω padding. This is a
+  separate pure aggregate profile within the collapsing analysis;
+  it neither assumes single-master initial grades nor asserts that
+  any fixed Zₖ proves its whole grade-union order well-founded.
 
 The [actual independent ordinal-operator problem and its contracts](../ordinal-analysis/AUTONOMOUS.md)
 explain the distinction between a rule-generated order, proof enumeration,

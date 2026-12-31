@@ -39,8 +39,8 @@ for domain in domains:
     selected = [x for x in ids if x.startswith(domain+".") and cats[x] == "mathematical"]
     if not selected:
         continue
-    primary += [f"## {domain}", "", "| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |",
-                "|---|"+"---:|"*9]
+    primary += [f"## {domain}", "", "| Capability ID | PRA | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Π¹₁-CA + BI | KP BH | Zₖ clock | Zₖ Laver | Zₖ collapse |",
+                "|---|"+"---:|"*12]
     for line in matrix.splitlines():
         m = re.match(r"^\| \[([^]]+)\]", line)
         if m and m.group(1) in selected:

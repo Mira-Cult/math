@@ -222,6 +222,33 @@ evidence("Notation.InitialSegmentExhaustion","Collapse",exact_laver(semantic_agg
 
 evidence("Notation.AggregateOperatorGeneration","Collapse",exact_laver(semantic_aggregate,"generationDictionary").replace("[✓]","[✓ all finite kinds host]")+" / [● calibration]("+SELECTOR_BASE+"aggregate-operator-closure)")
 theory[("Notation.WellFoundedSpec","Collapse")] += " / "+exact_laver(semantic_aggregate,"hostWF").replace("[✓]","[✓ stage union host]")
+# The independent pure stages and literal grade-local initial prefixes now
+# have their own exact named-theory and rank-calibration dictionaries.
+# These refine the collapsing column, not a fourth theory column.
+aggregate_caps="aggregate-clock-mathlib-436/AggregateCapabilities.lean"
+def aggregate_witness(name,label):
+    return exact_laver(aggregate_caps,name).replace("[✓]",f"[✓ {label}]")
+aggregate_calibration = " / ".join(
+    aggregate_witness(name,label) for name,label in [
+        ("aggregateStageCalibration","aggregate stages"),
+        ("aggregateFullPrefixCalibration","aggregate cuts"),
+        ("aggregatePaddedPrefixCalibration","padded cuts"),
+        ("aggregateFullUnionCalibration","aggregate grade union"),
+    ])
+# SupremumUpperBound and SupremumLeast are the two exact projections
+# of each concrete SupremumCalibration in the ordinary ordinal order.
+for key in ["Calibration.SupremumCalibration","Calibration.SupremumUpperBound","Calibration.SupremumLeast"]:
+    theory[(key,"Collapse")] += " / "+aggregate_calibration
+aggregate_object_wf = aggregate_witness("stageObjectWF","fixed-stage Zₖ")+" / "+aggregate_witness("prefixObjectWF","fixed-cut Zₖ")
+aggregate_meaning = aggregate_witness("numericalWFMeaning","literal WO")+" / "+aggregate_witness("prefixCutMeaning","pure cut")
+aggregate_notation = aggregate_witness("stageEffectiveNotation","stage PR")+" / "+aggregate_witness("cutoffEffectiveNotation","cut PR")
+evidence("Justification.ObjectWF","Collapse",aggregate_object_wf)
+evidence("Justification.FormulaMeaning","Collapse",aggregate_meaning)
+theory[("Notation.InitialSegmentExhaustion","Collapse")] += " / "+aggregate_witness("exactPerGradeCuts","Zₖ cuts")
+theory[("Realization.RawArithmeticDecision","Collapse")] += " / "+aggregate_notation
+for key in ["Notation.WellFoundedSpec","Notation.OrderIrreflexive","Notation.OrderTransitive","Notation.OrderComparable"]:
+    theory[(key,"Collapse")] += " / "+aggregate_notation
+
 collapse_ops="collapse-436/OperatorCapabilities.lean"
 for key,name in {
     "Operator.FiniteSupport":"finiteSupport",
@@ -456,6 +483,14 @@ component("Calibration.CutExhaustion","NativeChart",exact_concrete("cutExhaustio
 aggregate_numeric="aggregate-436/OrdinalAnalysisAdaptersAggregate436/NumericReceiptNotation.lean"
 for key in ["Realization.RawArithmeticDecision","Notation.WellFoundedSpec","Notation.OrderIrreflexive","Notation.OrderTransitive","Notation.OrderComparable"]:
     component(key,"PureAggregate",exact_laver(aggregate_numeric,"actualStageNumericNotation").replace("[✓]","[✓ emitted stage]"))
+    components[(key,"PureAggregate")] += " / "+aggregate_notation
+for key in ["Calibration.SupremumCalibration","Calibration.SupremumUpperBound","Calibration.SupremumLeast"]:
+    component(key,"PureAggregate",aggregate_calibration)
+component("Justification.ObjectWF","PureAggregate",aggregate_object_wf)
+component("Justification.FormulaMeaning","PureAggregate",aggregate_meaning)
+component("Notation.InitialSegmentExhaustion","PureAggregate",aggregate_witness("exactPerGradeCuts","Zₖ cuts"))
+component("Notation.AggregateOperatorGeneration","PureAggregate",exact_laver(semantic_aggregate,"generationDictionary"))
+
 component("Realization.RawProofCheck","FixedExtraACA",exact_laver("aca0-mathlib-436/OrdinalAnalysisAdaptersACA0Mathlib436/FixedChecker.lean","rawProofCheck").replace("[✓]","[✓ literal PR]"))
 goodstein="goodstein-mathlib-436/OrdinalAnalysisAdaptersGoodsteinMathlib436/Capabilities.lean"
 for key,name in {
@@ -521,9 +556,9 @@ for full,n,module,line in rows:
     out.append("| "+link+" | "+reading_evidence[full]+" |")
 out += ["","## Checked component profiles",
     "",
-    "These are deliberately separate from the full finite-order analyses. The ACA₀ + fixed extra axiom component has an exact all-raw-input literal PR checker for each fixed extra formula; its chosen checked code uses host choice, not a uniform materialized constant. The pure aggregate stage component verifies the actual emitted pure stage numerical receipt notation (all natural codes, host WF, exact PR ABI); object-theory cutoff proofs and effective history embedding remain separate. The simple aggregate is a genuine simply typed semantic operator grammar with joins and iterated Orbit (host order embeddings and entire stage-union WF), not the full impredicative grammar. E.g. a checked guarded cut-free compiler does not on its own establish all-runtime reduction, arbitrary optimality, or literal PRA descent.",
+    "These are deliberately separate from the full finite-order analyses. The ACA₀ + fixed extra axiom component has an exact all-raw-input literal PR checker for each fixed extra formula; its chosen checked code uses host choice, not a uniform materialized constant. The pure aggregate stage/cut component has actual emitted-stage and fixed-prefix numerical receipt notations (all natural codes, host WF, exact PR ABI), exact fixed-grade and grade-union rank calibration, and literal named Zₖ proofs for each fixed stage and prefix with the exact WO formula meaning. These are grade-local cuts: the union calibration is an ordinal supremum, not a proof of a single-master initial-grade hierarchy or a uniform object proof of the union. The simple aggregate is a genuine simply typed semantic operator grammar with joins and iterated Orbit (host order embeddings and entire stage-union WF), not the full impredicative grammar. E.g. a checked guarded cut-free compiler does not on its own establish all-runtime reduction, arbitrary optimality, or literal PRA descent.",
     "",
-    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial | Native chart | Goodstein run | Simple aggregate | ACA₀ + fixed extra axiom | Pure aggregate stage |",
+    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial | Native chart | Goodstein run | Simple aggregate | ACA₀ + fixed extra axiom | Pure aggregate stage/cut |",
     "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
 ]
 for full,n,module,line in rows:
@@ -558,7 +593,7 @@ out += ["","## Scopes and parameters",
     "- **Restricted strategy optimality.** This contract keeps the same independently specified query-tree rank, but quantifies only over correct strategies with a witness in the supplied realization family; the chosen strategy carries its own witness. The checkmark is the exact singleton-query family; the qualified ✓ ω+1, X mark is a separate kernel-checked theorem for computable copies of omega+1 under an auxiliary oracle X, not a calibration for all theories. It characterizes the batch minimum as 2 exactly when X computes a finite-position upper bound, otherwise omega; individual minimum is omega. The unrestricted host family True recovers the ordinary optimum. No extra ID is created for PR or oracle computability.",
     "- **Exact rank selection.** CutExhaustion is an existential spectrum claim and CofinalAttainment a cofinal lower bound. ExactRankSelector supplies an actual typed selection map with independently specified name and program rank maps, equivalence, and a parameterized realization evidence family. Host data (possibly noncomputable), exact code in a deterministic recursive-machine ComputationPresentation, typed numerical ABI (PR only when the ABI is established as PR), and a numerical code with checked object proof are examples of that family, not different selector IDs. A source/output subtype may delimit the legal/admitted domain. Only a concrete interpreted syntax and computation law warrant an effective claim; host data or a freely chosen relation called an evaluator do not. A sparse name domain proves neither spectral exhaustion nor cofinality. The ✓ reader host and ✓ union host marks refer to exact selected-query source ranks with fixed-grade and union PR numerical name comparators, and an executable Lean selector; the registered realization backend is host. The ● orbit mark refers to ordinary scalar values of pure Orbit expressions without G. Neither selector is claimed PR, and the clock column does not assert selection of arbitrary physical history ranks. The native Laver designated-root spectrum is sparse (2 and positive powers of omega), so it does not receive an unrestricted cut-exhaustion mark.",
     "- **Cross-representation comparison.** A scalar rank equality or exact cofinal supremum does not construct an embedding of presentations or decreasing labels. HostEmbeddingExists and HostDescentLabelExists do not supply effective algorithms. EffectiveEmbedding and EffectiveDescentLabel require a fixed deterministic recursive machine semantics with a concrete program index; NumericalEmbedding and NumericalDescentLabel require the chosen total numerical syntax (e.g. PR) with exact denotation. Strictness of the underlying map is an independently supplied witness. Raw numerical versions require correctness on malformed inputs as well.",
-    "- **Structural benchmark vs proof listing.** StructuralRestriction and RestrictionBenchmark certify specified subrules and benchmark ranks, not a Boolean claim of naturalness. The generic checked boundedListingCalibration (Examples.lean) demonstrates why a finite proof listing can still satisfy bare exact supremum calibration. No analysis is marked as 'not a proof searcher' from these properties alone. IntrinsicOperatorGeneration, InitialSegmentExhaustion and UniformTheoryHierarchy express the stronger autonomous-notation objective. See [the precise autonomous-calibration contract](../ordinal-analysis/AUTONOMOUS.md); the aggregate theorem now has checked all-grade host semantic generation, stage-union WF and initial exhaustion, and every emitted stage has an exact all-natural PR receipt presentation; the effective source-history embedding and same-sort object cut-WF calibration remain paper-level; the stronger canonical bare-term and single-master initial-grade contracts still require their own instances.",
+    "- **Structural benchmark vs proof listing.** StructuralRestriction and RestrictionBenchmark certify specified subrules and benchmark ranks, not a Boolean claim of naturalness. The generic checked boundedListingCalibration (Examples.lean) demonstrates why a finite proof listing can still satisfy bare exact supremum calibration. No analysis is marked as 'not a proof searcher' from these properties alone. IntrinsicOperatorGeneration, InitialSegmentExhaustion and UniformTheoryHierarchy express the stronger autonomous-notation objective. See [the precise autonomous-calibration contract](../ordinal-analysis/AUTONOMOUS.md); the aggregate theorem now has checked all-grade host semantic generation, stage-union WF and initial exhaustion, and every emitted stage has an exact all-natural PR receipt presentation; the [exact calibration and cutoff adapter](aggregate-clock-mathlib-436/README.md) now proves each grade's actual full ordered sum and its directed initial cuts have the exact norm, with the grade-union supremum too. Its literal same-sort WO derivations are for every fixed stage and fixed initial cutoff; the all-N PR cutoff has precisely an initial ω invalid-code block before the actual pure prefix. Effective history embeddings are distinct witnesses. Stronger canonical bare-term and single-master initial-grade contracts still require their own instances; the checked grade-local PerGradeCuts does not instantiate UniformTheoryHierarchy.",
     "- **Higher operators.** FiniteSupport and WellOrderPreservation, and the optional higher versions, state concrete naturality/range/WOP laws for chosen order functors. ObjectDilatorPreservation binds named-base proof, input functor, higher operator, and formulas. None of the actual finite-order analyses is given an unproved independent ptyx or relative-WF checkbox.",
     "",
     "## Reproduction",
