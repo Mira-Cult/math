@@ -1,0 +1,22 @@
+# Controlled graded-clock reflection adapter
+
+Thin, independently checked instances of the existing neutral capability
+contracts. This adapter does not extend the intrinsic clock package, and
+does not add aggregate capabilities or claim the same-sort
+unprovability theorem before the required D3 bridge is proved.
+
+| Capability | Exact checked declaration |
+|---|---|
+| Literal object derivation in sort g+3 | `controlledNextSort` |
+| Literal object derivation of controlled termination → exact checker consistency in sort g+2 | `controlledConsistencyImplication` |
+| Existential family of accepted proofs, varying g, in sort g+3 | `nextProofFamily` |
+| Existential family of accepted implication proofs, varying g, in sort g+2 | `implicationProofFamily` |
+| Literal plain object-PRA arithmetic descent, with independently stated original checker, raw marked word program and comparator | `NativePRA.arithmeticDescent` |
+
+The last witness proves the exact FormulaMeaning biconditional over
+standard natural-number assignments using the original readBare theorem.
+It attaches the actual native levelContradiction object derivation, not
+a host-level assumption or a serialized proof printer. Likewise the
+Stock family witnesses are existential, not executable proof-data
+production contracts. All five declarations passed strict Lean 4.36.0
+kernel replay, using actual library objects and only standard axioms.

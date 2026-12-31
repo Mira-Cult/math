@@ -150,4 +150,4 @@ Here ✓ refers to the core example or generic theorem explicitly identified in 
 
 
 
-The [Stock provability library](../stock-provability/README.md) isolates the literal source checker derivability conditions D1/D2, diagonalization and proof-code tools; the [graded-clock reflection package](../graded-clock-reflection/README.md) establishes the exact controlled native consistency implication and next-sort theorem. Positive checker introspection (D3), required for the strict threshold, is separate.
+The [Stock provability library](../stock-provability/README.md) isolates the literal source checker derivability conditions D1/D2, diagonalization and proof-code tools; the [graded-clock reflection package](../graded-clock-reflection/README.md) establishes the exact controlled native consistency implication and next-sort theorem. The [thin reflection adapter](controlled-reflection-436/README.md) registers literal source proof, proof-family and canonical object-PRA descent capabilities. Positive checker introspection (D3), required for the strict threshold, is separate.
