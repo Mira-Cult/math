@@ -35,7 +35,7 @@ textbox(p,(58,182,W-58,375),"Ordinal Analysis\nof Finite-Order\nArithmetic",38,"
 textbox(p,(60,400,W-60,465),"Clocks, algebras and ordinal operators",19,"hebo",muted)
 textbox(p,(60,514,W-60,550),"Mira",20,"hebo")
 textbox(p,(60,625,W-60,704),"Seven articles relating distinct constructions of the finite-order arithmetic ordinals, structural benchmarks and effective proof reductions.",14,"helv",muted)
-textbox(p,(60,718,W-60,762),"Mira posed and directed the research. OpenAI assistants developed mathematical arguments, formalizations and the exposition; Claude and Gemini supplied reviews; Article 7 identifies the formal verification scope.",9,"helv",muted)
+textbox(p,(60,713,W-60,768),"Mira posed and directed the research. OpenAI assistants developed mathematical arguments, formalizations and the exposition; Claude and Gemini supplied reviews; Claude also contributed an introduction draft. Article 7 identifies the verification scope.",9,"helv",muted)
 rule(p,773)
 textbox(p,(58,786,W-58,812),"Collected manuscripts  |  Linked contents and individual article bookmarks",9,"helv",muted)
 p=out.new_page(width=W,height=H)

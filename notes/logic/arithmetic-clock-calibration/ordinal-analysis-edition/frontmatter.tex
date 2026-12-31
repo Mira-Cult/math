@@ -42,8 +42,7 @@ and the ordinal rank of its tree of plays measures where the edge is.
 This edition develops that measurement for every finite order of
 arithmetic, starting with full second-order arithmetic. It connects
 the game to proofs, to left-distributive algebra, to operations on
-ordinals and to the cost of searching a well-order. It ends at a
-sharply posed problem.
+ordinals and to the cost of searching a well-order. It gives a direct order-operator description of the ordinal and identifies a more restrictive classical notation problem.
 \section{From Gentzen to second-order arithmetic}
 In 1936 Gentzen~\cite{gentzen} proved the consistency of first-order
 arithmetic by assigning ordinals to proofs and showing that a
@@ -273,90 +272,83 @@ an undecidable problem, so an effective translation is a theorem in
 its own right.
 
 The game, chart algebra and ordinal operations have distinct structural
-constructions. Their common arithmetic calibration uses the typed-reader
-theorem. No independent classical hierarchy computing $\alpha_2$ is
-asserted here.
+definitions. Their calibration proofs use the typed-reader theorem.
+Article~4, Theorem~13.1 gives an additional description: a pure
+hierarchy of operators on orders, independently of the rules of the
+clock. We return to it below.
 \section{What the machine has checked}
-Much of the operational core is formalized in Lean. This includes
-termination of all legal plays, the simulation of compiled proofs, the
-equality between the game's supremum and that of certified
-well-orders, and the $\PRA$ derivation of descent from a
-contradiction. The calibration of \emph{arbitrary} typed programs, the
-orbit algebra, and the results of Articles~5 and~6 are proved
-mathematically in the text. Article~7 matches each numbered result to
-its formal counterpart or to its written proof.
-\section{The next problem}
-The game measures $\alpha_2$ from the side of computation. The
-classical tradition would also describe it from the side of the
-ordinals, as the closure point of a hierarchy of operations understood
-in their own terms, as $\varepsilon_0$ is for exponentiation and
-$\Gamma_0$ for the Veblen functions. Finding that description is a further problem, not a premise of
-the analysis above.
-\begin{problem}
-Define a hierarchy of ordinal operators, by uniform constructions on
-orders and without reference to programs, games or proofs, whose
-closed terms form a computable linear order $O=\bigcup_n O_n$ with
-the $O_n$ an increasing family of initial segments with fixed effective
-numerical presentations, such that
+The edition has mathematical proofs as well as a Lean development.
+The authoritative verification index is Article~7, Table~3, which
+distinguishes exact checked counterparts, component proofs and
+imported results. That index is generated from the numbered claims;
+the other articles state mathematics rather than repeat a moving
+formalization ledger. The accompanying source map identifies the
+actual numerical presentations, derivations and comparisons.
+\section{An independent ordinal-operator hierarchy}
+The clock measures $\alpha_2$ from the side of computation.
+A second description, in terms of the ordinals themselves, is
+given by Article~4, Theorem~13.1. Its pure order-operator formation
+rules start with ordinary operations on linear orders and generate
+higher-type actions. Every stage is an effective dilator, and the
+stages are related by natural initial embeddings. At grade zero,
+write their orders at zero as $O_n$, and $O=\bigcup_n O_n$. The
+theorem proves both of the following.
 \begin{enumerate}
-\item[(a)] for each $n$, $\Z_2\vdash\WO(O_n)$;
-\item[(b)] for each width $d$, the order $\H_{0,d}$ embeds in $O$.
+\item[(a)] Each $O_n$ has a fixed primitive-recursive numerical
+presentation, with $\Z_2\vdash\WO(O_n)$.
+\item[(b)] For each width $d$, there is an effective order embedding
+of $\H_{0,d}$ into a specified finite stage $O_n$.
 \end{enumerate}
-Then extend the construction uniformly to every $\Z_k$.
-\end{problem}
+The construction and both comparisons are uniform across the finite
+grades, so the same result holds for $\Z_k$ and the finite-order union.
 \begin{proposition}
-Any solution at $\Z_2$ satisfies $\otp(O)=\alpha_2$.
+Any such presentation at $\Z_2$ satisfies $\otp(O)=\alpha_2$.
 \end{proposition}
 \begin{proof}
-By (a), after primitive-recursive recoding with provable fixed-program
-equivalence, each $O_n$ has type below
-$\alpha_2$. The $O_n$ are increasing well-ordered initial segments with union $O$,
-so $O$ is well-ordered and
-$\otp(O)\le\alpha_2$. By (b), $\otp(O)\ge\otp(\H_{0,d})$ for every
-$d$, and these types are cofinal in $\alpha_2$ by
-Theorem~\ref{thm:main}.
+By (a), each primitive-recursively presented $O_n$ has order type
+below $\alpha_2$. The $O_n$ are increasing well-ordered initial
+segments, so $O$ is well-ordered and $\otp(O)\le\alpha_2$. By (b),
+$\otp(O)\ge\otp(\H_{0,d})$ for every $d$, and these types are cofinal
+in $\alpha_2$ by Theorem~\ref{thm:main}.
 \end{proof}
 
-The game has changed the shape of this problem. An analysis of second-order arithmetic
-would ordinarily develop its notation and its treatment of proofs
-together. Here the proofs have already been handled, and (b) asks only
-for bounds on one explicit family of combinatorial objects, indexed by
-a single number.
+The substance of Theorem~13.1 is not this final comparison of
+suprema but the formation of the operators and the proof of (a)
+and (b). A listing constructed from arithmetic proofs can have the
+two comparison properties, as Proposition~\ref{prop:list} illustrates.
+The order-operator grammar instead acts on arbitrary linear orders
+with finite support. Its aggregate stages are computed from type
+signatures and constructor alternatives, not by inserting the orders
+of individual proofs or readers. The lower comparison uses the
+reader interpretation, after the target has already been defined.
 
-The edition also maps the terrain a solution must cross.
-\begin{itemize}
-\item A single proof in $\Z_2$ of well-foundedness of the full cofinal
-order cannot exist (Article 1, Section 9).
-\item Bounds should be read from the \emph{form} of an expression. A
-computable bound depending only on its value cannot stay below
-$\alpha_2$, given decidable equality of the target values
-(Article~1, Proposition~9.5).
-\item The word ``uniform'' carries weight. The listing order of
-Proposition~\ref{prop:list} can meet (a) and (b), so a solution is to
-be judged by its constructions, which should act on arbitrary orders
-and be determined by finite supports.
-\end{itemize}
+There is a precise distinction between this result and the familiar
+descriptions of $\varepsilon_0$ or $\Gamma_0$. Our higher-type
+arguments are the admitted closed operator expressions; their finite
+kinds are part of the generating vocabulary. Thus this is a closure
+point for an independently specified \emph{higher-type} algebra,
+not an identification with a fixed point of a previously standard
+first-order collapsing hierarchy. Why that distinction matters is
+discussed in Article~4 immediately after Theorem~13.1.
 
-Ptykes are promising material, since they are operators of higher type
-with exactly this finite-support structure. Pakhomov explicitly
-conjectured that recursion on ptykes generates ordinals cofinal in
-the ordinal of full second-order arithmetic~\cite{pakhomov}. The orbit algebra already
-produces them at its first levels, and its generalized collapse climbs
-past the ordinal of $\mathsf{ID}_\omega$ by operations on orders. What
-is missing is a principle generating enough of them to dominate every
-width.
-
-A second question is closer at hand. Each width $d$ has its own ordinal
-below $\alpha_2$. Can one relate it to a natural fragment of comprehension? An answer would turn the width into a ruler for the interior of
-second-order arithmetic, and would show how quickly a solution to the
-main problem has to grow.
+\paragraph{A further classical notation question.}
+Can the same hierarchy be described by a narrower first-order language
+of collapsing functions, whose arguments and comparison rules do not
+require the higher-kind operator grammar? Recursion on ptykes is also
+a natural related program: Pakhomov conjectured cofinality of ordinals
+described by such recursions in full second-order arithmetic~\cite{pakhomov}.
+Theorem~13.1 does not require that conjecture. A separate problem is
+to identify the ordinal of each individual width with natural
+comprehension fragments, rather than only their cofinal supremum.
+These refinements would enrich the analysis; neither is needed for
+the calibration theorem or the independent operator construction.
 \section{How to read the edition}
 Article~2 contains the game and the main theorem, and is the place to
 begin. Article~5 is self-contained and needs only ordinal arithmetic.
 Article~6 is the best entry for readers who know ordinal analysis,
 since it ends at a familiar ordinal. Article~3 can be read as algebra,
 with arithmetic as its final application. Article~4 is for readers
-drawn to the open problem. Article~1 compares notions of ordinal
+drawn to the independently generated ordinal operators and collapsing terms. Article~1 compares notions of ordinal
 analysis, and Article~7 is a guide to the formal proofs.
 \section*{Acknowledgment}
 Mira posed and directed the research. OpenAI assistants contributed to
@@ -394,7 +386,7 @@ research project, Ghent University, 2020--2022.
 \end{thebibliography}
 \clearpage
 \section{Conventions and notation}
-\noindent\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X@{}}
+{\small\noindent\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X@{}}
 \toprule
 Notation & Meaning across the edition\\
 \midrule
@@ -403,8 +395,9 @@ $g,k,d$ & Clock or typed grade $g=k-2$; finite-order ceiling $k$; width $d$ fixe
 $\rho,\operatorname{otp}$ & Rank of a rooted tree; order type of a well-order. Equality of suprema does not imply pointwise equality of these ranks.\\
 $Q,P$ & Article 2: visible and physical observations. Elsewhere local notation is defined in each article. Article 5 distinguishes batching from individual queries.\\
 $\psi$ & Buchholz's classical $\psi_\nu$ symbols. Article 4 specifies its finite-support collapses separately.\\
+$D_0 0,D_0 1$ & Article 4 uses $D_0 0$ as a seed, while Article 6, Appendix A uses $D_0 1$. The convention is local; Article 4, Example 4.4 explains the distinction.\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par}\medskip
 
 
 

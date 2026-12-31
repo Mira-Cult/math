@@ -68,11 +68,15 @@ def read_claim(source, n, folder, kind, lab, num, start, text):
     if prev["statement"] != text.strip():
         raise SystemExit(f"Statement changed: {ident}. Review its evidence and update the canonical statement deliberately.")
     status, scope = prev["formalization_status"], prev["scope"]
-    out.append(f"Article {n}, {names[kind]}~{num} & {status} & {tex_scope(scope)}" + r"\\[2pt]")
-    return {"id":ident,"article":n,"kind":kind,"label":lab,"number":num,
+    witness = prev.get("witness_url")
+    link = (r" \href{" + witness + r"}{[source]}") if witness else ""
+    out.append(f"Article {n}, {names[kind]}~{num} & {status} & {tex_scope(scope)}{link}" + r"\\[2pt]")
+    result = {"id":ident,"article":n,"kind":kind,"label":lab,"number":num,
             "source":folder+"/manuscript.tex","line":source.count("\n",0,start)+1,
             "statement":text.strip(),"formalization_status":status,"scope":scope,
             "source_sha256":hashlib.sha256(source.encode()).hexdigest()}
+    if witness: result["witness_url"] = witness
+    return result
 
 for n in range(1,7):
     folder = next(root.glob(f"0{n}-*")).name
@@ -116,6 +120,7 @@ for claim in claims:
     name = f"Article {claim['article']}, {claim['kind'].capitalize()} {claim['number']}"
     link = f"{claim['source']}#L{claim['line']}"
     scope = claim["scope"].replace("|", r"\|").replace("\n", " ")
+    if claim.get("witness_url"): scope += f" [Source]({claim['witness_url']})"
     markdown_rows.append(f"| [{name}]({link}) | {claim['formalization_status']} | {scope} |")
 evidence = evidence_prefix + "\n".join(markdown_rows) + "\n\n"
 if args.write:

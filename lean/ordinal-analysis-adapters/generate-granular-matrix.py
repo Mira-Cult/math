@@ -599,6 +599,8 @@ full_buchholz="buchholz-mathlib-436/OrdinalAnalysisAdaptersBuchholzMathlib436/"
 component("Notation.WellFoundedSpec","FullBuchholz",exact_laver(full_buchholz+"FullNumericOrder.lean","fullProvidesWO"))
 component("Realization.RawArithmeticDecision","FullBuchholz",exact_laver(full_buchholz+"FullNumericOrder.lean","fullProvidesEffective"))
 component("Notation.OrderIsomorphism","FullBuchholz",exact_laver(full_buchholz+"FullPaddedOrder.lean","fullProvidesOrdinaryIso"))
+components[("Notation.OrderIsomorphism","FullBuchholz")] += " / "+exact_laver("buchholz-finite-order-436/OrdinalAnalysisAdaptersBuchholzFiniteOrder436/CombinedOrdinary.lean","fixedOrdinaryIso").replace("[✓]","[✓ U+1+J fixed cut]")
+components[("Notation.OrderIsomorphism","FullBuchholz")] += " / "+exact_laver("buchholz-finite-order-436/OrdinalAnalysisAdaptersBuchholzFiniteOrder436/MasterOrdinary.lean","masterOrdinaryIso").replace("[✓]","[✓ diagonal master cut]")+" / "+exact_laver("buchholz-finite-order-436/OrdinalAnalysisAdaptersBuchholzFiniteOrder436/FixedSeparatorRank.lean","fixedPrefixIso").replace("[✓]","[✓ exact separator interval]")
 full_buchholz_source="buchholz-finite-order-436/OrdinalAnalysisAdaptersBuchholzFiniteOrder436/FullCapability.lean"
 component("Justification.ObjectWF","FullBuchholz",exact_laver(full_buchholz_source,"fullObjectWF").replace("[✓]","[✓ literal Z₂]"))
 component("Justification.BaseProof","FullBuchholz",exact_laver(full_buchholz_source,"fullObjectWF").replace("[✓]","[✓ literal Z₂]"))
@@ -606,6 +608,7 @@ component("Justification.FormulaMeaning","FullBuchholz",exact_laver(full_buchhol
 combined_buchholz_source="buchholz-finite-order-436/OrdinalAnalysisAdaptersBuchholzFiniteOrder436/HenkinCombinedCapability.lean"
 for key,name in [("Justification.ObjectWF","combinedObjectWF"),("Justification.BaseProof","combinedObjectWF"),("Justification.FormulaMeaning","combinedMeaning")]:
     components[(key,"FullBuchholz")] += " / "+exact_laver(combined_buchholz_source,name).replace("[✓]","[✓ U+1+J finite Zₖ cut]")
+    components[(key,"FullBuchholz")] += " / "+exact_laver("buchholz-finite-order-436/OrdinalAnalysisAdaptersBuchholzFiniteOrder436/HenkinMasterCutCapability.lean", "masterObjectWF").replace("[✓]","[✓ diagonal master finite cut]")
 
 orbit_positions="orbit-positions-436/OrdinalAnalysisAdaptersOrbitPositions436/PositionCapabilities.lean"
 for key in ["Notation.OrderIsomorphism","Notation.StrictEmbedding","Notation.HostEmbeddingExists","Notation.CofinalEmbedding","Notation.MapInjective","Notation.ComparisonPreserved","Notation.ComparisonReflected","Notation.MapCofinal"]:
