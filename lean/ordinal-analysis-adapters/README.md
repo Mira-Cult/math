@@ -76,7 +76,7 @@ distinguishes exact checked endpoints and completed paper proofs.
   The [direct native source compiler](../laver-arithmetic-bridge/NATIVE-COMPILER.md)
   is separate from the physical rank comparison.
 - **Collapsing:** [clock-native notation](collapse-436/README.md),
-  [literal canonical object-PRA descent](collapse-arithmetic-436/README.md),
+  [literal canonical object-PRA descent](collapse-arithmetic-436/README.md), [exact original-checker transport](../finite-order-collapsing-original/README.md),
   and the [independent finite-kind aggregate operator](aggregate-436/README.md).
   The latter has actual host semantic generation, order embeddings,
   well-foundedness and initial cuts for each grade. Article 4,
