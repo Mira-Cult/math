@@ -87,3 +87,7 @@ this release does not claim KPi or KPM ordinal analyses, nor a calculation of st
 ### Fourth-prefix Goodstein reduction
 
 `HereditaryGoodsteinCore` defines hereditary coefficient words with strictly descending exponent lists, finite support, and literal lexicographic ordering. `GoodsteinA4Map` gives the actual A4 polynomial prefix, its next separator, and hereditary tail, and proves `a4CollapseIff`: ordinary collapse existence for A4 is equivalent to ordinary Goodstein collapse existence on exactly the same target ordinal. The proof constructs both conversions of collapses, with all required support inequalities. `GoodsteinEpsilon.goodTypeExact` and `GoodsteinA4Type.a4TypeExact` identify the uncollapsed orders G(ω) and A4(ω) as ε₀. These results formally reduce the fourth least-collapse boundary to the hereditary Goodstein collapse; identification of that least collapsed ordinal with the conventional Bachmann–Howard ordinal and generated-syntax initial inclusion are not asserted here.
+
+### Fifth-prefix separator
+
+`URemainder` extends the actual U label order by a support-free separator and an arbitrary finite-support ordered tail. Every ordinary collapse of this extended operator restricts below its separator to an actual U collapse; `marker_lower` therefore bounds the separator below by ψ₀(Ωω), and `tail_lower` shows every tail output strictly above that benchmark. These bounds apply to any tail, without a well-order preservation assumption on it. The exact generated marker and same-sort upper for the specific graded tail are distinct obligations.
