@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.SectorSumTI
 import ParameterFreeReadersCoding.BuchholzTIFormulas
 
@@ -17,7 +18,7 @@ def rowTI (m i : Nat) (hi : i<m) (Q : Formula) :
     RowProgram m (transfinite (rowAtom i (.var 0)) wordLtAtom Q) where
   term := literalTIReader i Q
   level := literalTIReaderLevelTyped arithmeticBaseTy arithmeticBaseTyProperties hi Q
-  real R ν := literalTIReaderReal rowPrefixOp R rowPrefixSignature.base hi Q ν
+  real Mdl R ν := literalTIReaderReal Mdl.op R Mdl.base hi Q ν
 
 def wordLift (m : Nat) (S P : Formula)
     (h : RowProgram m (transfinite S principalLtAtom (boundInvariant (wordDomain S) P))) :
@@ -41,12 +42,12 @@ def conjLeftSub (m : Nat) (A B : Formula) : RowProgram m (subset (A.conj B) A) w
       intro s; exact ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s =>
         ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
         rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
-  real R ν := by
+  real Mdl R ν := by
     apply Proof.linkedReal
     · exact Nat.eq_zero_of_le_zero (show ScopedProof [dneAll A] (subset (A.conj B) A) 0 from
         .allI (.impI (ScopedProof.conjLeft (ScopedProof.weakenLeft
           (ScopedProof.openShifted (.hyp 0 rfl))) (.hyp 0 rfl)))).need
-    · exact ⟨closedDNEReal rowPrefixOp R _ 1 A ν,True.intro⟩
+    · exact ⟨closedDNEReal Mdl.op R _ 1 A ν,True.intro⟩
 
 end RowProgram
 
@@ -91,10 +92,10 @@ def rnBaseSubsetProgram (grade m : Nat) : RowProgram grade (subset (RNFormula m 
     all_goals intro s; exact ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s =>
       ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) grade s).2,
       rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) grade s⟩
-  real R ν := (ScopedProof.rnBaseEmpty m).proof.linkedReal
+  real Mdl R ν := (ScopedProof.rnBaseEmpty m).proof.linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.rnBaseEmpty m).need)
-    ⟨(noPredecessorAxiom grade).programReal R ν,closedDNEReal rowPrefixOp R _ 1 _ ν,
-      closedDNEReal rowPrefixOp R _ 1 _ ν,True.intro⟩
+    ⟨Mdl.axiomReal (noPredecessorAxiom grade) (by prefix_bounded) R ν,closedDNEReal Mdl.op R _ 1 _ ν,
+      closedDNEReal Mdl.op R _ 1 _ ν,True.intro⟩
 
 def rnBaseTI (grade m : Nat) (P : Formula) : RowProgram grade (transfinite (RNFormula m 0) wordLtAtom P) :=
   RowProgram.restrict grade (RNFormula m 0) .bot wordLtAtom P (rnBaseSubsetProgram grade m)

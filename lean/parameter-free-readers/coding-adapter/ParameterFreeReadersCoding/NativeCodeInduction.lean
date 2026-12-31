@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.RNInduction
 
 namespace ParameterFreeReaders.ObjectID
@@ -198,8 +199,8 @@ def ordinaryInduction (m : Nat) (Q : Formula) : RowProgram m (inductionStatement
     change LevelTyped m [] trueAtomTerm (rowAtomType arithmeticBaseTy m 0)
     rw [he]
     exact trueAtomLevelTyped m
-  real R ν := inductionStatementReal rowPrefixOp R _ 0 Q ν rowPrefixSignature.succCode
-    trueAtomTerm rowPrefixSignature.succCorrect (fun i E => rowPrefixSignature.succReal R m i E) []
+  real Mdl R ν := inductionStatementReal Mdl.op R _ 0 Q ν Mdl.signature.succCode
+    trueAtomTerm Mdl.signature.succCorrect (fun i E => Mdl.signature.expandedSuccReal Mdl.external R m i E) []
 
 end RowProgram
 
@@ -216,14 +217,14 @@ def strongNatScoped (Q : Formula) : ScopedProof (strongNatAxioms Q) (strongNatSt
 
 def strongNatEqProgram (m : Nat) (Q : Formula) : RowProgram m (strongNatEq Q) :=
   ⟨closedEqTransportProgram 3 Q,closedEqTransportLevel m 3 Q 3 0 2 2 0,
-    fun R ν => closedEqTransportReal m 3 Q 3 0 2 2 0 (Or.inr ⟨rfl,rfl⟩) R ν⟩
+    fun Mdl R ν => closedEqTransportReal m 3 Q 3 0 2 2 0 (Or.inr ⟨rfl,rfl⟩) Mdl R ν⟩
 
 /-- Executable strong numerical induction, derived only from the
 ordinary successor recursion and actual numeric comparison. -/
 def strongNatProgram (m : Nat) (Q : Formula) : RowProgram m (strongNatStatement Q) :=
   RowRoster.compile (strongNatScoped Q)
-    (RowRoster.cons (RowProgram.arithmetic m (natZeroAxiom m))
-      (RowRoster.cons (RowProgram.arithmetic m (natSuccSplitAxiom m))
+    (RowRoster.cons (RowProgram.arithmetic m (natZeroAxiom m) (by prefix_bounded))
+      (RowRoster.cons (RowProgram.arithmetic m (natSuccSplitAxiom m) (by prefix_bounded))
         (RowRoster.cons (RowProgram.dne m 1 Q)
           (RowRoster.cons (RowProgram.dne m 3 (unaryAt Q 3 0))
             (RowRoster.cons (strongNatEqProgram m Q)

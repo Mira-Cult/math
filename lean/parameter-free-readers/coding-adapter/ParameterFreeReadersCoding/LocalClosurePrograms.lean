@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.WordDomainPrograms
 
 namespace ParameterFreeReaders.ObjectID
@@ -43,15 +44,17 @@ theorem closedEqTransportLevel (m n : Nat) (P : Formula) (k e f v w : Nat) :
     rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
 theorem closedEqTransportReal (m n : Nat) (P : Formula) (k e f v w : Nat)
-    (h : (e=v ∧ f=w) ∨ (e=w ∧ f=v)) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((allClose n (eqTransportFormula 0 P k e f v w)).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (closedEqTransportProgram n P) [] := by
+    (h : (e=v ∧ f=w) ∨ (e=w ∧ f=v)) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((allClose n (eqTransportFormula 0 P k e f v w)).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (closedEqTransportProgram n P) [] := by
   apply lamCloseReal _ n ν []
   intro ν E
   apply eqTransportReal
   intro x hx
-  rw [rowBaseStable prefixOp R prefixSignature.base (i:=0) (Nat.zero_le _) (by decide)] at hx
-  have he := prefixSignature.eqTruth (ν e) (ν f) hx.2
+  rw [rowBaseStable Mdl.op R Mdl.base (i:=0) (Nat.zero_le _) (by decide)] at hx
+  change Mdl.signature.expand Mdl.external 0 _ x at hx
+  rw [Mdl.signature.expandLow Mdl.external (by decide)] at hx
+  have he := Mdl.signature.eqTruth (ν e) (ν f) hx.2
   rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
   · exact he
   · exact he.symm

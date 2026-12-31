@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.SmallRowFormulas
 
 namespace ParameterFreeReaders.ObjectID
@@ -178,17 +179,17 @@ end ScopedProof
 def smallPriorHighProgram (m i j : Nat) (hij : i≤j) (hj : j<m) :
     RowProgram m (smallPriorStepStatement m i j) :=
   RowRoster.compile (ScopedProof.smallPriorHigh m i j)
-    (RowRoster.cons (RowProgram.arithmetic m (fLegalAxiom m j))
-      (RowRoster.cons (RowProgram.arithmetic m (fCodeAxiom m j))
-        (RowRoster.cons (RowProgram.arithmetic m (fBelowAxiom m i j hij))
-          (RowRoster.cons (RowProgram.arithmetic m (oMonoAxiom m i j hij))
+    (RowRoster.cons (RowProgram.arithmetic m (fLegalAxiom m j) (by prefix_bounded))
+      (RowRoster.cons (RowProgram.arithmetic m (fCodeAxiom m j) (by prefix_bounded))
+        (RowRoster.cons (RowProgram.arithmetic m (fBelowAxiom m i j hij) (by prefix_bounded))
+          (RowRoster.cons (RowProgram.arithmetic m (oMonoAxiom m i j hij) (by prefix_bounded))
             (RowRoster.cons (nestedPriorProgram m j j (Nat.le_refl _))
               (RowRoster.cons (smallProjectionProgram m m j hj)
                 (RowRoster.cons (RowProgram.dne m 3 ((OAtom i (.var 1)).conj (unaryAt (priorRows i) 3 1)))
                   (RowRoster.cons (RowProgram.dne m 3 (OAtom i (.var 1)))
                     (RowRoster.cons (RowProgram.dne m 3 (legalAtom (.var 0)))
                       (RowRoster.cons (RowProgram.dne m 3 (OAtom j (.var 0)))
-                        (RowRoster.cons (RowProgram.arithmetic m (ltTransAxiom m))
+                        (RowRoster.cons (RowProgram.arithmetic m (ltTransAxiom m) (by prefix_bounded))
                           (RowRoster.cons (RowProgram.dne m 3 (legalAtom (.var 1))) (RowRoster.nil m)))))))))))))
 
 def smallPriorStepProgram (m i j : Nat) (hj : j<m) :

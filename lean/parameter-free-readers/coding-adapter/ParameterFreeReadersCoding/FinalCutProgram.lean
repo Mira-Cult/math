@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.FinalCutArithmetic
 
 namespace ParameterFreeReaders.ObjectID
@@ -112,8 +113,8 @@ def cutMemberProgram (m k : Nat) (hm : 0<m)
     (hAll : RowProgram m (subset (RNFormula m k) (allRowsConclusion m))) :
     RowProgram m (cutMemberStatement m k) :=
   RowRoster.compile (ScopedProof.cutMember m k)
-    (RowRoster.cons (RowProgram.arithmetic m (cutLegalAxiom m m k))
-      (RowRoster.cons (RowProgram.arithmetic m (gBelowBoundAxiom m m k))
+    (RowRoster.cons (RowProgram.arithmetic m (cutLegalAxiom m m k) (by prefix_bounded))
+      (RowRoster.cons (RowProgram.arithmetic m (gBelowBoundAxiom m m k) (by prefix_bounded))
         (RowRoster.cons (internalRNProgram m k hAll) (RowRoster.cons hAll
           (RowRoster.cons (allRowsProjection m 0 m hm)
             (RowRoster.cons (RowProgram.dne m 3 (legalAtom (.var 2)))
@@ -183,7 +184,7 @@ def cutCoverageProgram (m k : Nat) (hm : 0<m)
     (hAll : RowProgram m (subset (RNFormula m k) (allRowsConclusion m))) :
     RowProgram m (subset (finiteCutFormula m k) (wordDomain cutAlphabet)) :=
   RowRoster.compile (ScopedProof.cutCoverage m k)
-    (RowRoster.cons (RowProgram.arithmetic m (cutTagAxiom m m k))
+    (RowRoster.cons (RowProgram.arithmetic m (cutTagAxiom m m k) (by prefix_bounded))
       (RowRoster.cons (cutMemberProgram m k hm hAll)
         (RowRoster.cons (RowProgram.dne m 1 (legalAtom (.var 0)))
           (RowRoster.cons (RowProgram.dne m 2 (ltAtom (.var 1) (.lit (code (D 0 (B m k))))))

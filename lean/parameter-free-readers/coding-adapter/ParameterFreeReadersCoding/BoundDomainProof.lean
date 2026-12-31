@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.PrefixClosureProof
 
 namespace ParameterFreeReaders.ObjectID
@@ -47,11 +48,11 @@ theorem boundPrefixProgramLevel (m : Nat) (S : Formula) :
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties m)
   exact ⟨domainPrefixProgramLevel m S,True.intro⟩
 
-theorem boundPrefixProgramReal (m : Nat) (S : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((boundPrefixGlobal S).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (boundPrefixProgram m S) [] := by
+theorem boundPrefixProgramReal (m : Nat) (S : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((boundPrefixGlobal S).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (boundPrefixProgram m S) [] := by
   apply (boundPrefixSource S).linkedReal (Nat.eq_zero_of_le_zero (ScopedProof.boundPrefixClosure S).need)
-  exact ⟨domainPrefixProgramReal m S R ν,True.intro⟩
+  exact ⟨domainPrefixProgramReal m S Mdl R ν,True.intro⟩
 
 def boundLegalGlobal (S : Formula) : Formula := .all (boundLegalPrepared (wordDomain S))
 def boundLegalDNE : Formula := allClose 3 (dneStatement (legalAtom (.var 0)))
@@ -93,11 +94,11 @@ theorem boundLegalProgramLevel (m : Nat) (S : Formula) :
     ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
     rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
-theorem boundLegalProgramReal (m : Nat) (S : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((boundLegalGlobal S).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (boundLegalProgram m S) [] := by
+theorem boundLegalProgramReal (m : Nat) (S : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((boundLegalGlobal S).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (boundLegalProgram m S) [] := by
   apply (boundLegalSource S).linkedReal (Nat.eq_zero_of_le_zero (ScopedProof.boundLegalClosure S).need)
-  exact ⟨closedDNEReal prefixOp R _ 3 _ ν,True.intro⟩
+  exact ⟨closedDNEReal Mdl.op R _ 3 _ ν,True.intro⟩
 
 #print axioms boundPrefixProgramLevel
 #print axioms boundPrefixProgramReal

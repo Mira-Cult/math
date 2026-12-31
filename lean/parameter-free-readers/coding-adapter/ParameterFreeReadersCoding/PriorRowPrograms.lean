@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.RNStructuralArithmetic
 
 namespace ParameterFreeReaders.ObjectID
@@ -40,9 +41,9 @@ def conjRightSub (m : Nat) (A B : Formula) : RowProgram m (subset (A.conj B) B) 
     intro s; exact ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s =>
       ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
       rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
-  real R ν := (ScopedProof.conjRightSubset A B).proof.linkedReal
+  real Mdl R ν := (ScopedProof.conjRightSubset A B).proof.linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.conjRightSubset A B).need)
-    ⟨closedDNEReal rowPrefixOp R _ 1 B ν,True.intro⟩
+    ⟨closedDNEReal Mdl.op R _ 1 B ν,True.intro⟩
 
 def subsetTrans (m : Nat) (A B C : Formula)
     (h1 : RowProgram m (subset A B)) (h2 : RowProgram m (subset B C)) :
@@ -150,9 +151,9 @@ def highPriorStepProgram (grade j m : Nat) (hj : j<m) :
     (Nat.eq_zero_of_le_zero (ScopedProof.highPriorStep j m).need)
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties grade)
     ⟨(priorProjection grade j m hj).level,(highFAxiom grade j m hj).programLevelTyped,True.intro⟩
-  real R ν := (ScopedProof.highPriorStep j m).proof.linkedReal
+  real Mdl R ν := (ScopedProof.highPriorStep j m).proof.linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.highPriorStep j m).need)
-    ⟨(priorProjection grade j m hj).real R ν,(highFAxiom grade j m hj).programReal R ν,True.intro⟩
+    ⟨(priorProjection grade j m hj).real Mdl R ν,Mdl.axiomReal (highFAxiom grade j m hj) (by prefix_bounded) R ν,True.intro⟩
 
 namespace ScopedProof
 

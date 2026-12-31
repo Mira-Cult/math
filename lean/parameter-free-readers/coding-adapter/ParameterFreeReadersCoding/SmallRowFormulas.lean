@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.FinalCutProgram
 
 namespace ParameterFreeReaders.ObjectID
@@ -207,22 +208,22 @@ def append {grade Γ Δ} (r : RowRoster grade Γ) (s : RowRoster grade Δ) : Row
       | nil => simp [hr,CheckedRoster] at h
       | cons a as =>
         rw [hr] at h
-        exact ⟨h.1,ih ⟨as,h.2,fun R ν => by
-          have hs := r.real R ν; rw [hr] at hs; exact hs.2⟩ h.2⟩
-  real R ν := by
-    have h := r.real R ν
+        exact ⟨h.1,ih ⟨as,h.2,fun Mdl R ν => by
+          have hs := r.real Mdl R ν; rw [hr] at hs; exact hs.2⟩ h.2⟩
+  real Mdl R ν := by
+    have h := r.real Mdl R ν
     induction Γ with
     | nil =>
       cases hr : r.terms with
-      | nil => simpa [hr] using s.real R ν
+      | nil => simpa [hr] using s.real Mdl R ν
       | cons a as => simp [hr,RealizingRoster] at h
     | cons p Γ ih =>
       cases hr : r.terms with
       | nil => simp [hr,RealizingRoster] at h
       | cons a as =>
         rw [hr] at h
-        exact ⟨h.1,ih ⟨as,by have hs := r.typed; rw [hr] at hs; exact hs.2,fun R ν => by
-          have hs := r.real R ν; rw [hr] at hs; exact hs.2⟩ h.2⟩
+        exact ⟨h.1,ih ⟨as,by have hs := r.typed; rw [hr] at hs; exact hs.2,fun Mdl R ν => by
+          have hs := r.real Mdl R ν; rw [hr] at hs; exact hs.2⟩ h.2⟩
 
 end RowRoster
 

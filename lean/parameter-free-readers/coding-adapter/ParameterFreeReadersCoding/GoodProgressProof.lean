@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.BoundDomainProof
 import ParameterFreeReadersCoding.WordZeroCase
 
@@ -109,11 +110,11 @@ theorem boundEqProgramLevel (m : Nat) (M P : Formula) :
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties m)
   exact ⟨closedEqTransportLevel m 7 (goodTemplate M P) 7 4 2 2 4,True.intro⟩
 
-theorem boundEqProgramReal (m : Nat) (M P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((Formula.imp (wordProgress M P) (boundEqGlobal M P)).real
-      prefixOp R (rowInterpretation prefixOp R prefixSignature.base m) ν) (boundEqProgram M P) [] := by
+theorem boundEqProgramReal (m : Nat) (M P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((Formula.imp (wordProgress M P) (boundEqGlobal M P)).real
+      Mdl.op R (rowInterpretation Mdl.op R Mdl.base m) ν) (boundEqProgram M P) [] := by
   apply (boundEqSource M P).linkedReal (Nat.eq_zero_of_le_zero (boundEqScoped M P).need)
-  exact ⟨closedEqTransportReal m 7 (goodTemplate M P) 7 4 2 2 4 (Or.inr ⟨rfl,rfl⟩) R ν,True.intro⟩
+  exact ⟨closedEqTransportReal m 7 (goodTemplate M P) 7 4 2 2 4 (Or.inr ⟨rfl,rfl⟩) Mdl R ν,True.intro⟩
 
 #print axioms boundEqProgramLevel
 #print axioms boundEqProgramReal

@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.SplitArithmetic
 import ParameterFreeReadersCoding.RepeatProof
 
@@ -235,11 +236,11 @@ theorem boundGlobalProgramLevel (m : Nat) (M P : Formula) :
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties m)
   exact ⟨(splitAxiom m).programLevelTyped,True.intro⟩
 
-theorem boundGlobalProgramReal (m : Nat) (M P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((boundGlobalStatement M P).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (boundGlobalProgram m M P) [] := by
+theorem boundGlobalProgramReal (m : Nat) (M P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((boundGlobalStatement M P).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (boundGlobalProgram m M P) [] := by
   apply (boundGlobalSource M P).linkedReal (boundGlobalSourceNeed M P)
-  exact ⟨(splitAxiom m).programReal R ν,True.intro⟩
+  exact ⟨Mdl.axiomReal (splitAxiom m) (by prefix_bounded) R ν,True.intro⟩
 
 #print axioms boundGlobalSource
 #print axioms boundGlobalProgramLevel

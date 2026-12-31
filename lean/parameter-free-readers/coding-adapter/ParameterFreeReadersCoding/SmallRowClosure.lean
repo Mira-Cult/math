@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.SmallPriorStep
 
 namespace ParameterFreeReaders.ObjectID
@@ -109,7 +110,7 @@ def smallClosureProgram (m k i : Nat) (hi : i<m) :
     RowProgram m (smallClosureStatement m k i) :=
   RowRoster.compile (ScopedProof.smallClosure m k i)
     (RowRoster.cons (smallPriorProgram m i m (Nat.le_refl _))
-      (RowRoster.cons (RowProgram.arithmetic m (ltBoundTransAxiom m (code (B m k))))
+      (RowRoster.cons (RowProgram.arithmetic m (ltBoundTransAxiom m (code (B m k))) (by prefix_bounded))
         (RowRoster.cons (allRowsProjection m i m hi)
           (RowRoster.cons (RowProgram.dne m 2 (legalAtom (.var 0)))
             (RowRoster.cons (RowProgram.dne m 2 ((OAtom i (.var 0)).conj (priorRows i)))

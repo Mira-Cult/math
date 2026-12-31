@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.BoundRepetitionProof
 import ParameterFreeReadersCoding.WordElimination
 
@@ -89,14 +90,14 @@ theorem principalBoundProgramLevel (m : Nat) (S P : Formula) :
     ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
     rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
-theorem principalBoundProgramReal (m : Nat) (S P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((Formula.imp (wordProgress (wordDomain S) P)
-      (principalBoundProgress S (wordDomain S) P)).real prefixOp R
-        (rowInterpretation prefixOp R prefixSignature.base m) ν) (principalBoundProgram m S P) [] := by
+theorem principalBoundProgramReal (m : Nat) (S P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((Formula.imp (wordProgress (wordDomain S) P)
+      (principalBoundProgress S (wordDomain S) P)).real Mdl.op R
+        (rowInterpretation Mdl.op R Mdl.base m) ν) (principalBoundProgram m S P) [] := by
   apply (principalBoundScoped S P).proof.linkedReal (Nat.eq_zero_of_le_zero (principalBoundScoped S P).need)
-  exact ⟨boundGlobalProgramReal m _ _ R ν,closedDNEReal prefixOp R _ 3 _ ν,
-    boundLegalProgramReal m S R ν,boundSmallProgramReal m S P R ν,boundEqProgramReal m _ _ R ν,
-    boundRepeatProgramReal m S P R ν,boundPrefixProgramReal m S R ν,True.intro⟩
+  exact ⟨boundGlobalProgramReal m _ _ Mdl R ν,closedDNEReal Mdl.op R _ 3 _ ν,
+    boundLegalProgramReal m S Mdl R ν,boundSmallProgramReal m S P Mdl R ν,boundEqProgramReal m _ _ Mdl R ν,
+    boundRepeatProgramReal m S P Mdl R ν,boundPrefixProgramReal m S Mdl R ν,True.intro⟩
 
 def wordTIStatement (S P : Formula) : Formula :=
   let M := wordDomain S
@@ -132,11 +133,11 @@ theorem wordTIProgramLevel (m : Nat) (S P : Formula) :
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties m)
   exact ⟨principalBoundProgramLevel m S P,wordEliminationProgramLevel m S P,True.intro⟩
 
-theorem wordTIProgramReal (m : Nat) (S P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((wordTIStatement S P).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (wordTIProgram m S P) [] := by
+theorem wordTIProgramReal (m : Nat) (S P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((wordTIStatement S P).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (wordTIProgram m S P) [] := by
   apply (wordTIScoped S P).proof.linkedReal (Nat.eq_zero_of_le_zero (wordTIScoped S P).need)
-  exact ⟨principalBoundProgramReal m S P R ν,wordEliminationProgramReal m S P R ν,True.intro⟩
+  exact ⟨principalBoundProgramReal m S P Mdl R ν,wordEliminationProgramReal m S P Mdl R ν,True.intro⟩
 
 def principalLtAtom : Formula := .atom 0 [.lit 2,.var 0,.var 1]
 def wordLtAtom : Formula := ltAtom (.var 0) (.var 1)
@@ -172,13 +173,13 @@ theorem wordTISchemaLevel (m : Nat) (S P : Formula) :
   rw [← wordTIStatementExact]
   exact wordTIProgramLevel m S P
 
-theorem wordTISchemaReal (m : Nat) (S P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((Formula.imp
+theorem wordTISchemaReal (m : Nat) (S P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((Formula.imp
       (transfinite S principalLtAtom (boundInvariant (wordDomain S) P))
-      (transfinite (wordDomain S) wordLtAtom P)).real prefixOp R
-        (rowInterpretation prefixOp R prefixSignature.base m) ν) (wordTIProgram m S P) [] := by
+      (transfinite (wordDomain S) wordLtAtom P)).real Mdl.op R
+        (rowInterpretation Mdl.op R Mdl.base m) ν) (wordTIProgram m S P) [] := by
   rw [← wordTIStatementExact]
-  exact wordTIProgramReal m S P R ν
+  exact wordTIProgramReal m S P Mdl R ν
 
 #print axioms wordTISchemaLevel
 #print axioms wordTISchemaReal

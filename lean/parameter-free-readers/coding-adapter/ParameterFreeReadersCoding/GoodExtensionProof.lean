@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.PrefixArithmetic
 import ParameterFreeReadersCoding.ScopedProofs
 
@@ -189,12 +190,12 @@ theorem goodExtensionProgramLevel (n : Nat) (M P : Formula) :
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties n)
   exact ⟨(prefixExistenceAxiom n).programLevelTyped,True.intro⟩
 
-theorem goodExtensionProgramReal (n : Nat) (M P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((goodExtensionStatement M P).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base n) ν)
+theorem goodExtensionProgramReal (n : Nat) (M P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((goodExtensionStatement M P).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base n) ν)
       (goodExtensionProgram n M P) [] := by
   apply (goodExtensionSource M P).linkedReal (goodExtensionSourceNeed M P)
-  exact ⟨(prefixExistenceAxiom n).programReal R ν,True.intro⟩
+  exact ⟨Mdl.axiomReal (prefixExistenceAxiom n) (by prefix_bounded) R ν,True.intro⟩
 
 #print axioms goodExtensionProgramLevel
 #print axioms goodExtensionProgramReal

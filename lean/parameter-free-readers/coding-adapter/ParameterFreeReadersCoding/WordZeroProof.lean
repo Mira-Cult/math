@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.HeadArithmetic
 import ParameterFreeReadersCoding.WordDomainPrograms
 
@@ -54,13 +55,13 @@ theorem zeroGoodProgramLevel (m : Nat) (M P : Formula) :
     ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
     rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
-theorem zeroGoodProgramReal (m : Nat) (M P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((zeroGood M P).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (zeroGoodProgram m M P) [] := by
+theorem zeroGoodProgramReal (m : Nat) (M P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((zeroGood M P).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (zeroGoodProgram m M P) [] := by
   apply (zeroGoodSource M P).linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.zeroGoodProof M P).need)
-  exact ⟨(noPredecessorAxiom m).programReal R ν,
-    closedDNEReal prefixOp R _ 1 _ ν,True.intro⟩
+  exact ⟨Mdl.axiomReal (noPredecessorAxiom m) (by prefix_bounded) R ν,
+    closedDNEReal Mdl.op R _ 1 _ ν,True.intro⟩
 
 #print axioms zeroGoodProgramLevel
 #print axioms zeroGoodProgramReal

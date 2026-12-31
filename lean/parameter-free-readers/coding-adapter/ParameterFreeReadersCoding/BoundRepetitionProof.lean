@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.NativeRepetition
 
 namespace ParameterFreeReaders.ObjectID
@@ -163,11 +164,11 @@ theorem boundRepeatProgramLevel (m : Nat) (S P : Formula) :
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties m)
   exact ⟨nativeRepeatProgramLevel m S P,True.intro⟩
 
-theorem boundRepeatProgramReal (m : Nat) (S P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((Formula.imp (wordProgress (wordDomain S) P) (boundRepeatGlobal S P)).real
-      prefixOp R (rowInterpretation prefixOp R prefixSignature.base m) ν) (boundRepeatProgram m S P) [] := by
+theorem boundRepeatProgramReal (m : Nat) (S P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((Formula.imp (wordProgress (wordDomain S) P) (boundRepeatGlobal S P)).real
+      Mdl.op R (rowInterpretation Mdl.op R Mdl.base m) ν) (boundRepeatProgram m S P) [] := by
   apply (boundRepeatScoped S P).proof.linkedReal (Nat.eq_zero_of_le_zero (boundRepeatScoped S P).need)
-  exact ⟨nativeRepeatProgramReal m S P R ν,True.intro⟩
+  exact ⟨nativeRepeatProgramReal m S P Mdl R ν,True.intro⟩
 
 #print axioms boundRepeatProgramLevel
 #print axioms boundRepeatProgramReal

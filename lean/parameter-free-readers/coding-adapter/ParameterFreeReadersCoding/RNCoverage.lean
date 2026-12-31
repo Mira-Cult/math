@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.RNMemberSum
 
 namespace ParameterFreeReaders.ObjectID
@@ -115,8 +116,8 @@ end ScopedProof
 
 namespace RowProgram
 
-def arithmetic (grade : Nat) (a : ExtendedIDAxiom rowPrefixSignature grade) : RowProgram grade a.formula :=
-  ⟨a.program,a.programLevelTyped,a.programReal⟩
+def arithmetic (grade : Nat) (a : ExtendedIDAxiom rowPrefixSignature grade) (hb : a.numericBounded prefixLimit) : RowProgram grade a.formula :=
+  ⟨a.program,a.programLevelTyped,fun Mdl R ν => Mdl.axiomReal a hb R ν⟩
 
 def dne (grade n : Nat) (Q : Formula) : RowProgram grade (allClose n (dneStatement Q)) where
   term := closedDNEProgram n Q
@@ -124,14 +125,14 @@ def dne (grade n : Nat) (Q : Formula) : RowProgram grade (allClose n (dneStateme
     ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s =>
       ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) grade s).2,
       rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) grade s⟩) n Q
-  real R ν := closedDNEReal rowPrefixOp R _ n Q ν
+  real Mdl R ν := closedDNEReal Mdl.op R _ n Q ν
 
 end RowProgram
 
 def rnCoverageProgram (grade m k : Nat) : RowProgram grade
     (subset (RNFormula m (k+1)) (wordDomain (rnCoverageGoal m k))) :=
   RowRoster.compile (ScopedProof.rnCoverage m k)
-    (RowRoster.cons (RowProgram.arithmetic grade (rnTagCoverAxiom grade m k))
+    (RowRoster.cons (RowProgram.arithmetic grade (rnTagCoverAxiom grade m k) (by prefix_bounded))
       (RowRoster.cons (RowProgram.dne grade 1 (legalAtom (.var 0)))
         (RowRoster.cons (RowProgram.dne grade 2 ((rnAtPrior m 2 1).conj (rnAtBound m (k+1) 2 1)))
           (RowRoster.cons (RowProgram.dne grade 2 (rnAtBound m (k+1) 2 1))

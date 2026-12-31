@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.GoodExtensionNative
 
 namespace ParameterFreeReaders.ObjectID
@@ -165,14 +166,14 @@ theorem nativeRepeatProgramLevel (m : Nat) (S P : Formula) :
     ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
     rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
-theorem nativeRepeatProgramReal (m : Nat) (S P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((Formula.imp (wordProgress (wordDomain S) P) (nativeRepeatStatement S P)).real
-      prefixOp R (rowInterpretation prefixOp R prefixSignature.base m) ν)
+theorem nativeRepeatProgramReal (m : Nat) (S P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((Formula.imp (wordProgress (wordDomain S) P) (nativeRepeatStatement S P)).real
+      Mdl.op R (rowInterpretation Mdl.op R Mdl.base m) ν)
         (nativeRepeatProgram m S P) [] := by
   apply (nativeRepeatSource S P).linkedReal (Nat.eq_zero_of_le_zero (nativeRepeatScoped S P).need)
-  exact ⟨repeatGlobalProgramReal m _ _ R ν,repeatPrefixProgramReal m S R ν,
-    closedEqTransportReal m 3 (goodTemplate (wordDomain S) P) 3 0 2 2 0 (Or.inr ⟨rfl,rfl⟩) R ν,
-    closedDNEReal prefixOp R _ 5 _ ν,nativeExtensionProgramReal m S P R ν,True.intro⟩
+  exact ⟨repeatGlobalProgramReal m _ _ Mdl R ν,repeatPrefixProgramReal m S Mdl R ν,
+    closedEqTransportReal m 3 (goodTemplate (wordDomain S) P) 3 0 2 2 0 (Or.inr ⟨rfl,rfl⟩) Mdl R ν,
+    closedDNEReal Mdl.op R _ 5 _ ν,nativeExtensionProgramReal m S P Mdl R ν,True.intro⟩
 
 #print axioms nativeRepeatProgramLevel
 #print axioms nativeRepeatProgramReal

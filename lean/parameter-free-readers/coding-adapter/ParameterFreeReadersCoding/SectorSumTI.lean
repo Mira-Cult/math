@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.SectorCross
 
 namespace ParameterFreeReaders.ObjectID
@@ -53,21 +54,21 @@ proof. No rank or accessibility certificate is a constructor field. -/
 structure RowProgram (m : Nat) (p : Formula) where
   term : ParameterFreeReaders.Term
   level : LevelTyped m [] term (p.readerType (rowAtomType arithmeticBaseTy m))
-  real : ∀ R ν, RealComp rowPrefixOp (p.real rowPrefixOp R
-      (rowInterpretation rowPrefixOp R rowPrefixSignature.base m) ν) term []
+  real : ∀ (Mdl : PrefixModel) R ν, RealComp Mdl.op (p.real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) term []
 
 namespace RowProgram
 
 def impE {m p q} (f : RowProgram m (.imp p q)) (a : RowProgram m p) : RowProgram m q where
   term := .app f.term a.term
   level := .app f.level a.level
-  real R ν := evalApp (f.real R ν) (a.real R ν)
+  real Mdl R ν := evalApp (f.real Mdl R ν) (a.real Mdl R ν)
 
 def logic {m p} (f : ScopedProof [] p 0) : RowProgram m p where
   term := f.proof.linked []
   level := f.proof.linkedLevelTyped (Nat.eq_zero_of_le_zero f.need)
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties m) True.intro
-  real _R _ν := f.proof.linkedReal (Nat.eq_zero_of_le_zero f.need) True.intro
+  real _Mdl _R _ν := f.proof.linkedReal (Nat.eq_zero_of_le_zero f.need) True.intro
 
 def sliceLift (m i : Nat) (D Q : Formula) : RowProgram m (sliceTIStatement i D Q) :=
   ⟨sliceTIProgram m i D Q,sliceTIProgramLevel m i D Q,sliceTIProgramReal m i D Q⟩
@@ -78,7 +79,7 @@ def unionLift (m : Nat) (A B L P : Formula) : RowProgram m (orderedUnionTIStatem
     (fun s => ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s =>
       ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
       rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩) A B L P
-  real R ν := orderedUnionProgramReal rowPrefixOp R (rowBase rowPrefixOp R rowPrefixSignature.base m) A B L P ν
+  real Mdl R ν := orderedUnionProgramReal Mdl.op R (rowBase Mdl.op R Mdl.base m) A B L P ν
 
 def crossSector (m i j : Nat) (hij : i<j) (D E : Formula) :
     RowProgram m (crossStatement (sliceFormula i D) (sliceFormula j E) principalLtAtom) :=
@@ -95,9 +96,9 @@ def emptySector (m : Nat) (L P : Formula) : RowProgram m (transfinite .bot L P) 
     intro s; exact ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s =>
       ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
       rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
-  real R ν := (ScopedProof.emptyTI L P).proof.linkedReal
+  real Mdl R ν := (ScopedProof.emptyTI L P).proof.linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.emptyTI L P).need)
-    ⟨closedDNEReal rowPrefixOp R _ 1 P ν,True.intro⟩
+    ⟨closedDNEReal Mdl.op R _ 1 P ν,True.intro⟩
 
 end RowProgram
 

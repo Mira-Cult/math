@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReaders.UnaryTemplate
 import ParameterFreeReadersCoding.RepeatArithmetic
 import ParameterFreeReadersCoding.SmallCaseProof
@@ -307,16 +308,16 @@ theorem closedInductionLevel (m : Nat) (M G : Formula) :
     exact trueAtomLevelTyped m
   exact .lam (natAtLevel m) (.lam (natAtLevel m) (h.closedInContext _))
 
-theorem closedInductionReal (m : Nat) (M G : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((repeatInductionClosed M G).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) closedInductionProgram [] := by
+theorem closedInductionReal (m : Nat) (M G : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((repeatInductionClosed M G).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) closedInductionProgram [] := by
   apply evalNumLam
   intro u
   apply evalNumLam
   intro a
-  exact inductionStatementReal prefixOp R _ 0 (repeatInvariant M G)
-    (numExtend a (numExtend u ν)) prefixSignature.succCode trueAtomTerm prefixSignature.succCorrect
-    (fun i E => prefixSignature.succReal R m i E) _
+  exact inductionStatementReal Mdl.op R _ 0 (repeatInvariant M G)
+    (numExtend a (numExtend u ν)) Mdl.signature.succCode trueAtomTerm Mdl.signature.succCorrect
+    (fun i E => Mdl.signature.expandedSuccReal Mdl.external R m i E) _
 
 def repeatGlobalProgram (m : Nat) (M G : Formula) : ParameterFreeReaders.Term :=
   (repeatGlobalSource M G).linked [(repeatBaseAxiom m).program,(repeatStepAxiom m).program,closedInductionProgram]
@@ -329,12 +330,12 @@ theorem repeatGlobalProgramLevel (m : Nat) (M G : Formula) :
   exact ⟨(repeatBaseAxiom m).programLevelTyped,(repeatStepAxiom m).programLevelTyped,
     closedInductionLevel m M G,True.intro⟩
 
-theorem repeatGlobalProgramReal (m : Nat) (M G : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((repeatGlobalStatement M G).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (repeatGlobalProgram m M G) [] := by
+theorem repeatGlobalProgramReal (m : Nat) (M G : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((repeatGlobalStatement M G).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (repeatGlobalProgram m M G) [] := by
   apply (repeatGlobalSource M G).linkedReal (repeatGlobalSourceNeed M G)
-  exact ⟨(repeatBaseAxiom m).programReal R ν,(repeatStepAxiom m).programReal R ν,
-    closedInductionReal m M G R ν,True.intro⟩
+  exact ⟨Mdl.axiomReal (repeatBaseAxiom m) (by prefix_bounded) R ν,Mdl.axiomReal (repeatStepAxiom m) (by prefix_bounded) R ν,
+    closedInductionReal m M G Mdl R ν,True.intro⟩
 
 #print axioms repeatGlobalSource
 #print axioms repeatGlobalProgramLevel

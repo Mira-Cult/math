@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.PrincipalPairArithmetic
 
 namespace ParameterFreeReaders.ObjectID
@@ -81,15 +82,15 @@ theorem sliceTIProgramLevel (m i : Nat) (D Q : Formula) :
     ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
     rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
-theorem sliceTIProgramReal (m i : Nat) (D Q : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp rowPrefixOp ((sliceTIStatement i D Q).real rowPrefixOp R
-      (rowInterpretation rowPrefixOp R rowPrefixSignature.base m) ν) (sliceTIProgram m i D Q) [] := by
+theorem sliceTIProgramReal (m i : Nat) (D Q : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((sliceTIStatement i D Q).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (sliceTIProgram m i D Q) [] := by
   apply (sliceTIScoped i D Q).proof.linkedReal
     (Nat.eq_zero_of_le_zero (sliceTIScoped i D Q).need)
-  exact ⟨(pairOrderAxiom m i).programReal R ν,
-    closedDNEReal rowPrefixOp R _ 4 _ ν,closedDNEReal rowPrefixOp R _ 4 _ ν,
-    closedDNEReal rowPrefixOp R _ 3 _ ν,closedDNEReal rowPrefixOp R _ 2 _ ν,
-    closedDNEReal rowPrefixOp R _ 2 _ ν,closedDNEReal rowPrefixOp R _ 1 _ ν,True.intro⟩
+  exact ⟨Mdl.axiomReal (pairOrderAxiom m i) (by prefix_bounded) R ν,
+    closedDNEReal Mdl.op R _ 4 _ ν,closedDNEReal Mdl.op R _ 4 _ ν,
+    closedDNEReal Mdl.op R _ 3 _ ν,closedDNEReal Mdl.op R _ 2 _ ν,
+    closedDNEReal Mdl.op R _ 2 _ ν,closedDNEReal Mdl.op R _ 1 _ ν,True.intro⟩
 
 #print axioms rowPrincipalPairTruth
 #print axioms pairOrderTruth

@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.SmallerBoundClosure
 
 namespace ParameterFreeReaders.ObjectID
@@ -164,15 +165,15 @@ theorem nativeExtensionProgramLevel (m : Nat) (S P : Formula) :
     ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
     rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
-theorem nativeExtensionProgramReal (m : Nat) (S P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((Formula.imp (wordProgress (wordDomain S) P) (nativeExtensionStatement S P)).real
-      prefixOp R (rowInterpretation prefixOp R prefixSignature.base m) ν) (nativeExtensionProgram m S P) [] := by
+theorem nativeExtensionProgramReal (m : Nat) (S P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((Formula.imp (wordProgress (wordDomain S) P) (nativeExtensionStatement S P)).real
+      Mdl.op R (rowInterpretation Mdl.op R Mdl.base m) ν) (nativeExtensionProgram m S P) [] := by
   apply (nativeExtensionSource S P).linkedReal (Nat.eq_zero_of_le_zero (nativeExtensionScoped S P).need)
-  exact ⟨goodExtensionProgramReal m _ _ R ν,domainExtensionProgramReal m S R ν,
-    (prefixBoundAxiom m).programReal R ν,
-    closedEqTransportReal m 4 (goodTemplate (wordDomain S) P) 4 0 3 3 0 (Or.inr ⟨rfl,rfl⟩) R ν,
-    closedDNEReal prefixOp R _ 4 _ ν,closedDNEReal prefixOp R _ 6 _ ν,
-    closedDNEReal prefixOp R _ 6 _ ν,True.intro⟩
+  exact ⟨goodExtensionProgramReal m _ _ Mdl R ν,domainExtensionProgramReal m S Mdl R ν,
+    Mdl.axiomReal (prefixBoundAxiom m) (by prefix_bounded) R ν,
+    closedEqTransportReal m 4 (goodTemplate (wordDomain S) P) 4 0 3 3 0 (Or.inr ⟨rfl,rfl⟩) Mdl R ν,
+    closedDNEReal Mdl.op R _ 4 _ ν,closedDNEReal Mdl.op R _ 6 _ ν,
+    closedDNEReal Mdl.op R _ 6 _ ν,True.intro⟩
 
 #print axioms nativeExtensionProgramLevel
 #print axioms nativeExtensionProgramReal

@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.SmallRowClosure
 
 namespace ParameterFreeReaders.ObjectID
@@ -8,7 +9,7 @@ namespace RowProgram
 def rowClosure (m i : Nat) (hi : i<m) :
     RowProgram m (progress (guard i) orderTemplate (rowAtom i (.var 0))) :=
   ⟨rowClosureTerm,literalClosureLevelTyped arithmeticBaseTy arithmeticBaseTyProperties hi,
-    fun R ν => literalClosureReal rowPrefixOp R rowPrefixSignature.base hi ν []⟩
+    fun Mdl R ν => literalClosureReal Mdl.op R Mdl.base hi ν []⟩
 
 end RowProgram
 
@@ -186,10 +187,10 @@ theorem finiteCutTIProgramLevel (m k : Nat) (hm : 0<m) (P : Formula) :
       ((transfinite (finiteCutFormula m k) orderTemplate P).readerType (rowAtomType arithmeticBaseTy m)) :=
   (finiteCutTIProgram m k hm P).level
 
-theorem finiteCutTIProgramReal (m k : Nat) (hm : 0<m) (P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp rowPrefixOp ((transfinite (finiteCutFormula m k) orderTemplate P).real rowPrefixOp R
-      (rowInterpretation rowPrefixOp R rowPrefixSignature.base m) ν) (finiteCutTIProgram m k hm P).term [] :=
-  (finiteCutTIProgram m k hm P).real R ν
+theorem finiteCutTIProgramReal (m k : Nat) (hm : 0<m) (P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((transfinite (finiteCutFormula m k) orderTemplate P).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (finiteCutTIProgram m k hm P).term [] :=
+  (finiteCutTIProgram m k hm P).real Mdl R ν
 
 #print axioms allRowsMemberProgram
 #print axioms rnAllRowsProgressProgram

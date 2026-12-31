@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.WordBoundUse
 
 namespace ParameterFreeReaders.ObjectID
@@ -134,14 +135,14 @@ theorem wordEliminationProgramLevel (m : Nat) (S P : Formula) :
     ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
     rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
-theorem wordEliminationProgramReal (m : Nat) (S P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((wordEliminationStatement S P).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (wordEliminationProgram m S P) [] := by
+theorem wordEliminationProgramReal (m : Nat) (S P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((wordEliminationStatement S P).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (wordEliminationProgram m S P) [] := by
   apply (wordEliminationSource S P).linkedReal (wordEliminationNeed S P)
-  exact ⟨(headAxiom m).programReal R ν,zeroGoodProgramReal m (wordDomain S) P R ν,
-    zeroCaseProgramReal m (wordDomain S) P R ν,closedDNEReal prefixOp R _ 1 P ν,
-    closedDNEReal prefixOp R _ 2 headMemberClause ν,closedDNEReal prefixOp R _ 2 headBoundClause ν,
-    closedDNEReal prefixOp R _ 2 (wordMembersAt S 2 1) ν,True.intro⟩
+  exact ⟨Mdl.axiomReal (headAxiom m) (by prefix_bounded) R ν,zeroGoodProgramReal m (wordDomain S) P Mdl R ν,
+    zeroCaseProgramReal m (wordDomain S) P Mdl R ν,closedDNEReal Mdl.op R _ 1 P ν,
+    closedDNEReal Mdl.op R _ 2 headMemberClause ν,closedDNEReal Mdl.op R _ 2 headBoundClause ν,
+    closedDNEReal Mdl.op R _ 2 (wordMembersAt S 2 1) ν,True.intro⟩
 
 #print axioms wordEliminationProgramLevel
 #print axioms wordEliminationProgramReal

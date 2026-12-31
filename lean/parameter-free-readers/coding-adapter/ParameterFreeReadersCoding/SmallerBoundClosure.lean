@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.GoodProgressProof
 import ParameterFreeReadersCoding.WordBoundUse
 
@@ -189,12 +190,12 @@ theorem boundSmallProgramLevel (m : Nat) (S P : Formula) :
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties m)
   exact ⟨domainExtensionProgramLevel m S,(prefixBoundAxiom m).programLevelTyped,True.intro⟩
 
-theorem boundSmallProgramReal (m : Nat) (S P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((boundSmallGlobal S P).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (boundSmallProgram m S P) [] := by
+theorem boundSmallProgramReal (m : Nat) (S P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((boundSmallGlobal S P).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (boundSmallProgram m S P) [] := by
   apply (boundSmallSource S P).linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.boundSmallClosure S P).need)
-  exact ⟨domainExtensionProgramReal m S R ν,(prefixBoundAxiom m).programReal R ν,True.intro⟩
+  exact ⟨domainExtensionProgramReal m S Mdl R ν,Mdl.axiomReal (prefixBoundAxiom m) (by prefix_bounded) R ν,True.intro⟩
 
 def principalPredBody (S M P : Formula) : Formula :=
   .imp (.atom 0 [.lit 2,.var 0,.var 1])

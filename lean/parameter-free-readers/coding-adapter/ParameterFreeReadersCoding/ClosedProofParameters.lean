@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.RowStructuralArithmetic
 
 namespace ParameterFreeReaders.ObjectID
@@ -47,24 +48,24 @@ def closedOrdinaryInduction (grade : Nat) (Q : Formula) :
     RowProgram grade (.all (inductionStatement 0 Q)) where
   term := .lam (inductionTerm rowPrefixSignature.succCode trueAtomTerm)
   level := .lam (natAtLevel grade) ((ordinaryInduction grade Q).level.closedInContext _)
-  real R ν := by
+  real Mdl R ν := by
     apply evalNumLam
     intro t
-    exact inductionStatementReal rowPrefixOp R _ 0 Q (numExtend t ν) rowPrefixSignature.succCode
-      trueAtomTerm rowPrefixSignature.succCorrect (fun i E => rowPrefixSignature.succReal R grade i E) [.num t]
+    exact inductionStatementReal Mdl.op R _ 0 Q (numExtend t ν) Mdl.signature.succCode
+      trueAtomTerm Mdl.signature.succCorrect (fun i E => Mdl.signature.expandedSuccReal Mdl.external R grade i E) [.num t]
 
 end RowProgram
 
 def strongNatUniversalProgram (m : Nat) (Q : Formula) :
     RowProgram m (.all (strongNatStatement Q)) :=
   RowRoster.compile (ScopedProof.closeOne (strongNatScoped Q))
-    (RowRoster.cons (RowProgram.closeClosedFormula (by rfl) (RowProgram.arithmetic m (natZeroAxiom m)))
-      (RowRoster.cons (RowProgram.closeClosedFormula (by rfl) (RowProgram.arithmetic m (natSuccSplitAxiom m)))
+    (RowRoster.cons (RowProgram.closeClosedFormula (by rfl) (RowProgram.arithmetic m (natZeroAxiom m) (by prefix_bounded)))
+      (RowRoster.cons (RowProgram.closeClosedFormula (by rfl) (RowProgram.arithmetic m (natSuccSplitAxiom m) (by prefix_bounded)))
         (RowRoster.cons (RowProgram.dne m 2 Q)
           (RowRoster.cons (RowProgram.dne m 4 (unaryAt Q 3 0))
             (RowRoster.cons (show RowProgram m (.all (strongNatEq Q)) from
               ⟨closedEqTransportProgram 4 Q,closedEqTransportLevel m 4 Q 3 0 2 2 0,
-                fun R ν => closedEqTransportReal m 4 Q 3 0 2 2 0 (Or.inr ⟨rfl,rfl⟩) R ν⟩)
+                fun Mdl R ν => closedEqTransportReal m 4 Q 3 0 2 2 0 (Or.inr ⟨rfl,rfl⟩) Mdl R ν⟩)
               (RowRoster.cons (RowProgram.closedOrdinaryInduction m (belowNat Q)) (RowRoster.nil m)))))))
 
 #print axioms ScopedProof.closeOne

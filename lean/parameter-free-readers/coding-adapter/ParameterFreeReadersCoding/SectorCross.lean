@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.RowPrefixABI
 import ParameterFreeReadersCoding.OrderedUnionTI
 
@@ -107,13 +108,13 @@ theorem sectorCrossProgramLevel (m i j : Nat) (hij : i<j) (D E : Formula) :
     ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
     rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
-theorem sectorCrossProgramReal (m i j : Nat) (hij : i<j) (D E : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp rowPrefixOp ((crossStatement (sliceFormula i D) (sliceFormula j E) principalLtAtom).real rowPrefixOp R
-      (rowInterpretation rowPrefixOp R rowPrefixSignature.base m) ν) (sectorCrossProgram m i j hij D E) [] := by
+theorem sectorCrossProgramReal (m i j : Nat) (hij : i<j) (D E : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((crossStatement (sliceFormula i D) (sliceFormula j E) principalLtAtom).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (sectorCrossProgram m i j hij D E) [] := by
   apply (ScopedProof.sectorCross i j D E).proof.linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.sectorCross i j D E).need)
-  exact ⟨(pairCrossAxiom m i j hij).programReal R ν,closedDNEReal rowPrefixOp R _ 4 _ ν,
-    closedDNEReal rowPrefixOp R _ 4 _ ν,True.intro⟩
+  exact ⟨Mdl.axiomReal (pairCrossAxiom m i j hij) (by prefix_bounded) R ν,closedDNEReal Mdl.op R _ 4 _ ν,
+    closedDNEReal Mdl.op R _ 4 _ ν,True.intro⟩
 
 #print axioms sectorCrossProgramLevel
 #print axioms sectorCrossProgramReal

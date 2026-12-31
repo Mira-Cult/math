@@ -14,3 +14,5 @@ import ParameterFreeReaders.BuchholzUTransport
 import ParameterFreeReaders.BuchholzUFinite
 import ParameterFreeReaders.BuchholzInduction
 import ParameterFreeReaders.ClosedLogic
+import ParameterFreeReaders.FailureReader
+import ParameterFreeReaders.DrawHistory

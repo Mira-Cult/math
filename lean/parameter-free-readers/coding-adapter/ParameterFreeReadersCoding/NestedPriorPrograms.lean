@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.ClosedProofParameters
 
 namespace ParameterFreeReaders.ObjectID
@@ -73,7 +74,7 @@ def nestedPriorStepProgram (grade l j : Nat) (hl : l<j) :
     RowProgram grade (nestedPriorStatement j (priorClause l)) :=
   RowRoster.compile (ScopedProof.nestedPriorStep l j)
     (RowRoster.cons (priorProjection grade l j hl)
-      (RowRoster.cons (RowProgram.arithmetic grade (fNestedAxiom grade l j hl)) (RowRoster.nil grade)))
+      (RowRoster.cons (RowProgram.arithmetic grade (fNestedAxiom grade l j hl) (by prefix_bounded)) (RowRoster.nil grade)))
 
 /-- The actual guard on a first-generator argument inherits every
 needed earlier row from the original word, by finite recursion. -/

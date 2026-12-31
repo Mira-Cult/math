@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.PriorRowPrograms
 
 namespace ParameterFreeReaders.ObjectID
@@ -83,10 +84,10 @@ def rnLowMemberProgram (grade m k i : Nat) (hi : i<m) : RowProgram grade (rnLowM
     all_goals intro s; exact ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s =>
       ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) grade s).2,
       rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) grade s⟩
-  real R ν := (ScopedProof.rnLowMember m k i).proof.linkedReal
+  real Mdl R ν := (ScopedProof.rnLowMember m k i).proof.linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.rnLowMember m k i).need)
-    ⟨(priorProjection grade i m hi).real R ν,(lowFAxiom grade i).programReal R ν,
-      closedDNEReal rowPrefixOp R _ 3 _ ν,closedDNEReal rowPrefixOp R _ 3 _ ν,True.intro⟩
+    ⟨(priorProjection grade i m hi).real Mdl R ν,Mdl.axiomReal (lowFAxiom grade i) (by prefix_bounded) R ν,
+      closedDNEReal Mdl.op R _ 3 _ ν,closedDNEReal Mdl.op R _ 3 _ ν,True.intro⟩
 
 def highMemberDNE1 : Formula := allClose 3 (dneStatement (legalAtom (.var 0)))
 def highMemberDNE2 (m k : Nat) : Formula :=
@@ -159,13 +160,13 @@ def rnHighMemberProgram (grade m k : Nat) : RowProgram grade (rnHighMemberStatem
     all_goals intro s; exact ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s =>
       ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) grade s).2,
       rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) grade s⟩
-  real R ν := (ScopedProof.rnHighMember m k).proof.linkedReal
+  real Mdl R ν := (ScopedProof.rnHighMember m k).proof.linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.rnHighMember m k).need)
-    ⟨(highLegalAxiom grade m k).programReal R ν,(highPriorProgram grade m m (Nat.le_refl _)).real R ν,
-      closedDNEReal rowPrefixOp R _ 3 _ ν,closedDNEReal rowPrefixOp R _ 3 _ ν,
-      closedDNEReal rowPrefixOp R _ 3 _ ν,closedDNEReal rowPrefixOp R _ 3 _ ν,
-      closedDNEReal rowPrefixOp R _ 3 _ ν,closedDNEReal rowPrefixOp R _ 3 _ ν,
-      closedDNEReal rowPrefixOp R _ 3 _ ν,closedDNEReal rowPrefixOp R _ 3 _ ν,True.intro⟩
+    ⟨Mdl.axiomReal (highLegalAxiom grade m k) (by prefix_bounded) R ν,(highPriorProgram grade m m (Nat.le_refl _)).real Mdl R ν,
+      closedDNEReal Mdl.op R _ 3 _ ν,closedDNEReal Mdl.op R _ 3 _ ν,
+      closedDNEReal Mdl.op R _ 3 _ ν,closedDNEReal Mdl.op R _ 3 _ ν,
+      closedDNEReal Mdl.op R _ 3 _ ν,closedDNEReal Mdl.op R _ 3 _ ν,
+      closedDNEReal Mdl.op R _ 3 _ ν,closedDNEReal Mdl.op R _ 3 _ ν,True.intro⟩
 
 #print axioms rnLowMemberProgram
 #print axioms rnHighMemberProgram

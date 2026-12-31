@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.RowFormulaHelpers
 
 namespace ParameterFreeReaders.ObjectID
@@ -119,10 +120,10 @@ def internalClauseProgram (m k i : Nat) (hi : i<m)
     (hAll : RowProgram m (subset (RNFormula m k) (allRowsConclusion m))) :
     RowProgram m (internalClauseStatement m k i) :=
   RowRoster.compile (ScopedProof.internalClause m k i)
-    (RowRoster.cons (RowProgram.arithmetic m (fLegalAxiom m i))
-      (RowRoster.cons (RowProgram.arithmetic m (fCodeAxiom m i))
-        (RowRoster.cons (RowProgram.arithmetic m (fGZeroAxiom m i))
-          (RowRoster.cons (RowProgram.arithmetic m (gZeroNestedAxiom m))
+    (RowRoster.cons (RowProgram.arithmetic m (fLegalAxiom m i) (by prefix_bounded))
+      (RowRoster.cons (RowProgram.arithmetic m (fCodeAxiom m i) (by prefix_bounded))
+        (RowRoster.cons (RowProgram.arithmetic m (fGZeroAxiom m i) (by prefix_bounded))
+          (RowRoster.cons (RowProgram.arithmetic m (gZeroNestedAxiom m) (by prefix_bounded))
             (RowRoster.cons hAll (RowRoster.cons (allRowsProjection m i m hi)
               (RowRoster.cons (RowProgram.dne m 2 (legalAtom (.var 0)))
                 (RowRoster.cons (RowProgram.dne m 2 (OAtom i (.var 0))) (RowRoster.nil m)))))))))

@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.LocalClosurePrograms
 import ParameterFreeReadersCoding.ScopedSpecialization
 
@@ -93,11 +94,11 @@ theorem repeatPrefixProgramLevel (m : Nat) (S : Formula) :
     (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties m)
   exact ⟨(appendPrefixAxiom m).programLevelTyped,domainPrefixProgramLevel m S,True.intro⟩
 
-theorem repeatPrefixProgramReal (m : Nat) (S : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((repeatPrefixGlobal S).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (repeatPrefixProgram m S) [] := by
+theorem repeatPrefixProgramReal (m : Nat) (S : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((repeatPrefixGlobal S).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (repeatPrefixProgram m S) [] := by
   apply (repeatPrefixSource S).linkedReal (Nat.eq_zero_of_le_zero (ScopedProof.repeatPrefixClosure S).need)
-  exact ⟨(appendPrefixAxiom m).programReal R ν,domainPrefixProgramReal m S R ν,True.intro⟩
+  exact ⟨Mdl.axiomReal (appendPrefixAxiom m) (by prefix_bounded) R ν,domainPrefixProgramReal m S Mdl R ν,True.intro⟩
 
 #print axioms repeatPrefixProgramLevel
 #print axioms repeatPrefixProgramReal

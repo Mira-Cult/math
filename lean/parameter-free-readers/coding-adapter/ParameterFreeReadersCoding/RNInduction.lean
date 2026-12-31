@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.RNCoverage
 
 namespace ParameterFreeReaders.ObjectID
@@ -39,10 +40,10 @@ theorem rnTIProgramLevel (m k : Nat) (P : Formula) :
       (rowAtomType arithmeticBaseTy m)) :=
   (rnTI m k P).level
 
-theorem rnTIProgramReal (m k : Nat) (P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp rowPrefixOp ((transfinite (RNFormula m k) orderTemplate P).real rowPrefixOp R
-      (rowInterpretation rowPrefixOp R rowPrefixSignature.base m) ν) (rnTI m k P).term [] :=
-  (rnTI m k P).real R ν
+theorem rnTIProgramReal (m k : Nat) (P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((transfinite (RNFormula m k) orderTemplate P).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (rnTI m k P).term [] :=
+  (rnTI m k P).real Mdl R ν
 
 #print axioms rnTI
 #print axioms rnTIProgramLevel

@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.RNSectorMembers
 
 namespace ParameterFreeReaders.ObjectID
@@ -17,9 +18,9 @@ def unionLeftSub (grade : Nat) (A B : Formula) :
     intro s; exact ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s =>
       ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) grade s).2,
       rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) grade s⟩
-  real R ν := (ScopedProof.unionLeft A B).proof.linkedReal
+  real Mdl R ν := (ScopedProof.unionLeft A B).proof.linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.unionLeft A B).need)
-    ⟨closedDNEReal rowPrefixOp R _ 1 B ν,True.intro⟩
+    ⟨closedDNEReal Mdl.op R _ 1 B ν,True.intro⟩
 
 end RowProgram
 
@@ -106,22 +107,22 @@ variable number of source formulas without existential proof search. -/
 structure RowRoster (grade : Nat) (Γ : List Formula) where
   terms : List Term
   typed : CheckedRoster grade (rowAtomType arithmeticBaseTy grade) Γ terms
-  real : ∀ R ν, RealizingRoster rowPrefixOp R (rowInterpretation rowPrefixOp R rowPrefixSignature.base grade) ν Γ terms
+  real : ∀ (Mdl : PrefixModel) R ν, RealizingRoster Mdl.op R (rowInterpretation Mdl.op R Mdl.base grade) ν Γ terms
 
 namespace RowRoster
 
-def nil (grade : Nat) : RowRoster grade [] := ⟨[],True.intro,fun _ _ => True.intro⟩
+def nil (grade : Nat) : RowRoster grade [] := ⟨[],True.intro,fun _ _ _ => True.intro⟩
 
 def cons {grade p Γ} (h : RowProgram grade p) (r : RowRoster grade Γ) :
     RowRoster grade (p::Γ) :=
-  ⟨h.term::r.terms,⟨h.level,r.typed⟩,fun R ν => ⟨h.real R ν,r.real R ν⟩⟩
+  ⟨h.term::r.terms,⟨h.level,r.typed⟩,fun Mdl R ν => ⟨h.real Mdl R ν,r.real Mdl R ν⟩⟩
 
 def compile {grade Γ p} (d : ScopedProof Γ p 0) (r : RowRoster grade Γ) :
     RowProgram grade p :=
   ⟨d.proof.linked r.terms,
     d.proof.linkedLevelTyped (Nat.eq_zero_of_le_zero d.need)
       (rowAtomTypeAtLevel arithmeticBaseTy arithmeticBaseTyProperties grade) r.typed,
-    fun R ν => d.proof.linkedReal (Nat.eq_zero_of_le_zero d.need) (r.real R ν)⟩
+    fun Mdl R ν => d.proof.linkedReal (Nat.eq_zero_of_le_zero d.need) (r.real Mdl R ν)⟩
 
 def mapNat (grade : Nat) (F : Nat → Formula) (h : Nat → Prop)
     (f : ∀ i,h i → RowProgram grade (F i)) :

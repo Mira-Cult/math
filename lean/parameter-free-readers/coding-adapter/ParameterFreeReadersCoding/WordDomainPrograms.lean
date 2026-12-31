@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.WordDomainProof
 import ParameterFreeReaders.ClosedLogic
 
@@ -25,14 +26,14 @@ theorem domainPrefixProgramLevel (m : Nat) (S : Formula) :
   all_goals apply closedDNELevel
   all_goals intro s; exact ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s => ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
-theorem domainPrefixProgramReal (m : Nat) (S : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((domainPrefixConclusion S).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (domainPrefixProgram m S) [] := by
+theorem domainPrefixProgramReal (m : Nat) (S : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((domainPrefixConclusion S).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (domainPrefixProgram m S) [] := by
   apply (domainPrefixSource S).linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.domainPrefixProof S).need)
-  exact ⟨(domainPrefixLegalAxiom m).programReal R ν,
-    (domainPrefixMemberAxiom m).programReal R ν,
-    closedDNEReal prefixOp R _ 2 _ ν,closedDNEReal prefixOp R _ 2 _ ν,True.intro⟩
+  exact ⟨Mdl.axiomReal (domainPrefixLegalAxiom m) (by prefix_bounded) R ν,
+    Mdl.axiomReal (domainPrefixMemberAxiom m) (by prefix_bounded) R ν,
+    closedDNEReal Mdl.op R _ 2 _ ν,closedDNEReal Mdl.op R _ 2 _ ν,True.intro⟩
 
 def domainExtensionSource (S : Formula) :
     Proof (domainExtensionContext S) (domainExtensionConclusion S) :=
@@ -52,13 +53,13 @@ theorem domainExtensionProgramLevel (m : Nat) (S : Formula) :
   apply closedDNELevel
   intro s; exact ⟨(rowBaseTypeProperties arithmeticBaseTy (fun s => ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
-theorem domainExtensionProgramReal (m : Nat) (S : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((domainExtensionConclusion S).real prefixOp R
-      (rowInterpretation prefixOp R prefixSignature.base m) ν) (domainExtensionProgram m S) [] := by
+theorem domainExtensionProgramReal (m : Nat) (S : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((domainExtensionConclusion S).real Mdl.op R
+      (rowInterpretation Mdl.op R Mdl.base m) ν) (domainExtensionProgram m S) [] := by
   apply (domainExtensionSource S).linkedReal
     (Nat.eq_zero_of_le_zero (ScopedProof.domainExtensionProof S).need)
-  exact ⟨(domainExtensionMemberAxiom m).programReal R ν,
-    closedDNEReal prefixOp R _ 4 _ ν,True.intro⟩
+  exact ⟨Mdl.axiomReal (domainExtensionMemberAxiom m) (by prefix_bounded) R ν,
+    closedDNEReal Mdl.op R _ 4 _ ν,True.intro⟩
 
 #print axioms domainPrefixProgramLevel
 #print axioms domainPrefixProgramReal

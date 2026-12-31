@@ -1,3 +1,4 @@
+import ParameterFreeReadersCoding.PrefixModels
 import ParameterFreeReadersCoding.WordZeroProof
 
 namespace ParameterFreeReaders.ObjectID
@@ -97,13 +98,13 @@ theorem zeroCaseProgramLevel (m : Nat) (M P : Formula) :
     ⟨(arithmeticBaseTyProperties s).1,(arithmeticBaseTyProperties s).2.1⟩) m s).2,
     rowBaseTypeLevel arithmeticBaseTy (fun s => (arithmeticBaseTyProperties s).2.2) m s⟩
 
-theorem zeroCaseProgramReal (m : Nat) (M P : Formula) (R : Candidate) (ν : Nat → Nat) :
-    RealComp prefixOp ((Formula.imp (wordProgress M P) (zeroCaseStatement M P)).real
-      prefixOp R (rowInterpretation prefixOp R prefixSignature.base m) ν)
+theorem zeroCaseProgramReal (m : Nat) (M P : Formula) (Mdl : PrefixModel) (R : Candidate) (ν : Nat → Nat) :
+    RealComp Mdl.op ((Formula.imp (wordProgress M P) (zeroCaseStatement M P)).real
+      Mdl.op R (rowInterpretation Mdl.op R Mdl.base m) ν)
         (zeroCaseProgram m M P) [] := by
   apply (zeroCaseSource M P).linkedReal (zeroCaseSourceNeed M P)
-  exact ⟨(zeroEqualityNoPredAxiom m).programReal R ν,
-    closedDNEReal prefixOp R _ 2 _ ν,True.intro⟩
+  exact ⟨Mdl.axiomReal (zeroEqualityNoPredAxiom m) (by prefix_bounded) R ν,
+    closedDNEReal Mdl.op R _ 2 _ ν,True.intro⟩
 
 #print axioms zeroCaseProgramLevel
 #print axioms zeroCaseProgramReal
