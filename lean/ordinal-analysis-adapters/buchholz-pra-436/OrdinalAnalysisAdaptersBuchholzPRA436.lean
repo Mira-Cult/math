@@ -1,1 +1,1 @@
-import OrdinalAnalysisAdaptersBuchholzPRA436.BuchholzOrderPRA
+import OrdinalAnalysisAdaptersBuchholzPRA436.GeneratorPRA
