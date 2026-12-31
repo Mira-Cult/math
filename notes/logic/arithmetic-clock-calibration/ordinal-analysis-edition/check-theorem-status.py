@@ -33,7 +33,22 @@ def tex_scope(scope):
     }
     for a,b in replacements.items():
         scope = scope.replace(a,b)
-    return scope
+    # New evidence often names Lean declarations without Markdown backticks.
+    # Protect existing math and explicit TeX locators, and typeset bare
+    # qualified identifiers as breakable literal names.
+    protected = re.split(r"(\\[A-Za-z]+\{[^{}]*\}|\$[^$]*\$)", scope)
+    pattern = re.compile(r"(?<![A-Za-z0-9_])(?:[A-Za-z][A-Za-z0-9_]*\.)+[A-Za-z][A-Za-z0-9_]*(?:/[A-Za-z][A-Za-z0-9_]*)?")
+    for i in range(0, len(protected), 2):
+        plain = protected[i]
+        parts = pattern.split(plain)
+        matches = list(pattern.finditer(plain))
+        result=[]
+        for j,part in enumerate(parts):
+            result.append(part.replace("_",r"\_"))
+            if j<len(matches):
+                result.append(r"\nolinkurl{"+matches[j][0]+"}")
+        protected[i]="".join(result)
+    return "".join(protected)
 
 out = [
     r"\small",

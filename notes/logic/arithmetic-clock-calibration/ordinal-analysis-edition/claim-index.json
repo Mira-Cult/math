@@ -9,11 +9,11 @@
       "label": "th:main",
       "number": "2.1",
       "source": "01-methodology/manuscript.tex",
-      "line": 467,
+      "line": 472,
       "statement": "[The information in a comparison]\\label{th:main}\nFor every computably enumerable set $C\\subseteq\\N$ there is a\nsecond tree $P_C$ with the following properties.\n\\begin{enumerate}\n\\item Both procedures ask two numerical questions and then take\nfinitely many private steps. Their step rules are primitive recursive.\nBoth trees have rank $\\omega$. When both replies are at most $b$,\neach has longest branch of length $b+2$, for every $b\\in\\N$.\n\\item The same primitive-recursive rule labels both trees below or\nat $\\omega^2$, decreasing at every step. At either question the\nlabels for increasing replies are strictly increasing and cofinal\nbelow the current label. Even the sets of all subsequent labels\nare ordered by reply, with a primitive-recursive modulus of cofinality.\n\\item There is a primitive-recursive comparison from $Q$ to $P_C$.\nFor every oracle $X$, the following are equivalent.\n\\begin{enumerate}\n\\item $X$ computes a comparison from $P_C$ to $Q$.\n\\item $X$ computes a decreasing labelling of $P_C$ sharp at the\nroot, using the usual natural numbers with one extra symbol $\\omega$.\n\\item $X$ computes the exact rank at every node of $P_C$ in\nthese same notations.\n\\item $X$ decides membership in $C$.\n\\end{enumerate}\n\\end{enumerate}",
       "formalization_status": "Checked core",
       "scope": "ComparisonPR.literalComparisonEdges/literalCommonLabel, ComparisonRanks.exactRoot/exactRanks, and ComparisonDegree.comparisonAndLabelsDegree verify the concrete two-question trees, common labels and oracle-degree separation.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:th:reader",
@@ -22,11 +22,11 @@
       "label": "th:reader",
       "number": "2.2",
       "source": "01-methodology/manuscript.tex",
-      "line": 507,
+      "line": 512,
       "statement": "[Comparison with the chronological reader]\\label{th:reader}\nLet $D$ be a primitive-recursive well-order on $\\N$. For any\ntree $S$, each of the following data yields the other.\n\\begin{enumerate}\n\\item A comparison from $S$ to $\\reader_D$.\n\\item A decreasing labelling of $S$ in $D^*$ with root $\\high$.\n\\end{enumerate}\nBoth conversions use primitive recursion with calls to the supplied\nmap on finite histories. The value of $\\high$ and the rank of $\\reader_D$\nare both $\\otp(D)$.",
       "formalization_status": "Partly checked",
       "scope": "ChronologicalReaderRank.readerRootRank verifies the exact ordinary rank and terminal failure; Readers.converts gives both explicit finite-history transformations. A separate literal relative-PR numerical realization of the transformation remains.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:one",
@@ -35,11 +35,11 @@
       "label": "prop:one",
       "number": "3.2",
       "source": "01-methodology/manuscript.tex",
-      "line": 660,
+      "line": 665,
       "statement": "[A finite bound after one reply]\\label{prop:one}\nSuppose that $S$ is recursive and $\\rk(S)=\\omega$. For any oracle\n$X$ the following tasks are equivalent relative to $X$.\n\\begin{enumerate}\n\\item Compute a comparison from $S$ to $Q$.\n\\item Give a finite upper bound $m(n)$ on the remaining number\nof edges after each legal first reply $n$, uniformly in $n$.\n\\item Give a decreasing labelling of $S$ in the standard\n$\\omega+1$ sharp at the root.\n\\end{enumerate}",
       "formalization_status": "Partly checked",
       "scope": "GeneralComparison.FirstBound.compare, IntoQ.label and converts verify the three-way bound/comparison/label conversions on actual histories; independent raw relative-PR encodings remain separate.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:th:copy",
@@ -48,11 +48,11 @@
       "label": "th:copy",
       "number": "4.1",
       "source": "01-methodology/manuscript.tex",
-      "line": 859,
+      "line": 864,
       "statement": "[Changing the copy of $\\omega+1$]\\label{th:copy}\nFor each $C$ in Theorem~\\ref{th:main} there is a primitive-recursively\npresented well-order $D_C$ of type $\\omega+1$ with a\nprimitive-recursive decreasing labelling of $P_C$ sharp at the\nroot. An oracle computes an order embedding of $D_C$ into the\nstandard $\\omega+1$ if and only if it decides $C$.",
       "formalization_status": "Checked core",
       "scope": "BlockDegree.actualBlockIsomorphism, literalBlockPresentation, literalBlockLabel and embeddingDegree prove the actual timestamp-block presentation and oracle embedding degree.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:cover",
@@ -61,11 +61,11 @@
       "label": "prop:cover",
       "number": "4.3",
       "source": "01-methodology/manuscript.tex",
-      "line": 944,
+      "line": 949,
       "statement": "[Using exact labels]\\label{prop:cover}\nLet $T$ be a recursive tree with a computable decreasing labelling\n$v$ in a well-order $D$ with decidable domain and comparison.\nThe following are equivalent.\n\\begin{enumerate}\n\\item The value of $v(t)$ is the exact rank of $T_t$ at every $t$.\n\\item Given $t$ and $d<_D v(t)$, one can compute a child $u$ of\n$t$ with $d\\le_D v(u)$, uniformly.\n\\item Uniformly in $t$, one can compute a comparison\n$\\mathcal B_D(v(t))\\comp T_t$.\n\\end{enumerate}\nIn particular, under these conditions a decreasing labelling $b$\nof $S$ with $b(\\rootnode)\\le_D v(t)$ yields a comparison\n$F:S\\comp T_t$ satisfying $b(s)\\le_D v(F(s))$ throughout.",
       "formalization_status": "Partly checked",
       "scope": "ExactCover, CoverSearch, DomainExtension and TerminatingSearch verify local coverage, exact ranks, comparison construction and executable terminating search. Explicit general recursive realization of the supplied checkers remains separately scoped.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:length",
@@ -74,11 +74,11 @@
       "label": "prop:length",
       "number": "4.4",
       "source": "01-methodology/manuscript.tex",
-      "line": 1036,
+      "line": 1041,
       "statement": "[A sharp length bound below $\\omega^2$]\\label{prop:length}\nSuppose the labels in a run form a strictly decreasing sequence\n$\\omega i_s+j_s$, starting at time $s=0$, and that\n$\\max(i_s,j_s)\\le n+s$ for every $s$. Then the run contains\nat most\n\\begin{equation}\\label{eq:length}\n          (n+1)(2^{n+1}-1)\n\\end{equation}\nstates, including both endpoints. This bound is attained for\nevery $n\\in\\N$.",
       "formalization_status": "Paper",
       "scope": "Sharp controlled length bound.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:list",
@@ -87,11 +87,11 @@
       "label": "prop:list",
       "number": "5.1",
       "source": "01-methodology/manuscript.tex",
-      "line": 1134,
+      "line": 1139,
       "statement": "[Calibration by listing proofs]\\label{prop:list}\nSuppose a primitive-recursive test recognizes certificates $p$\nconsisting of a presentation and proofs in $T$ of linearity and\nwell-foundedness. Assume that each accepted presentation really\nis a well-order. The certificate includes program indices for\nthe primitive-recursive domain and comparison tests.\nSuppose also that certificates for a singleton and for the ordered\nsum of any two certified orders can be produced by primitive\nrecursion. For this admission convention there is a\nprimitive-recursively presented well-order $L$ of type\n$\\pord T$ with primitive-recursive witnesses to both bounds above.",
       "formalization_status": "Partly checked",
       "scope": "ListingRecords.literalListing, recordIso, rawListingType and witnessesPR verify the canonical PR bounded records, exact order and numerical witnesses; ListingInterpreter.uniformInterpreter verifies the admitted-code evaluation. Literal object-PRA certificate template remains separate.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:slice",
@@ -100,11 +100,11 @@
       "label": "prop:slice",
       "number": "5.2",
       "source": "01-methodology/manuscript.tex",
-      "line": 1212,
+      "line": 1217,
       "statement": "[Passing to the entire interval]\\label{prop:slice}\nTake primitive-recursive orders on primitive-recursive subsets of\n$\\N$. Suppose the presentation class permits restriction to the\npredecessors of any element, and $T$ can infer well-foundedness\nof each such restriction from that of the original order. Then\nthe two bounds above give\n$\\mathcal W(T)=[0,\\Lambda)$.",
       "formalization_status": "Checked core",
       "scope": "PresentationIntervals.cutType and entireInterval prove the literal PR predecessor-cut construction and exact interval under the stated certified-family closure assumption.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:sharp",
@@ -113,11 +113,11 @@
       "label": "prop:sharp",
       "number": "5.3",
       "source": "01-methodology/manuscript.tex",
-      "line": 1270,
+      "line": 1275,
       "statement": "[Sharpness from the task]\\label{prop:sharp}\nSuppose every admitted problem has at least one input proof.\nSuppose that the initial bounds are all strictly below a limit\n$\\Lambda$ and that for every $\\xi<\\Lambda$ some admitted problem\nforces rank at least $\\xi$ on every correct strategy. Then every\ncorrect compiler with these upper bounds has ranks cofinal in\n$\\Lambda$. The same conclusion holds for each finer observation\nwhose rank dominates the strategy rank and is bounded by the\nsame initial labels.",
       "formalization_status": "Paper",
       "scope": "Matching upper and strategy lower bounds.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:select",
@@ -126,11 +126,11 @@
       "label": "prop:select",
       "number": "5.4",
       "source": "01-methodology/manuscript.tex",
-      "line": 1307,
+      "line": 1312,
       "statement": "[An exact range without an effective selector]\\label{prop:select}\nFor every computably enumerable set $C$ there is a family of\nfinite-rank trees with primitive-recursive admission and step rules\nand range exactly $[0,\\omega)$. There is a primitive-recursive\ncofinal family. An oracle can select an input of each requested\nexact rank if and only if it decides $C$.",
       "formalization_status": "Checked core",
       "scope": "ExactSelectionPR.uniformLiteralFanChecker, rawAdmissionAndBranch, exactFan and ExactSelectionComputability.exactSelectionDegree verify one uniform literal PR family and exact oracle selector degree.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:private",
@@ -139,11 +139,11 @@
       "label": "prop:private",
       "number": "6.2",
       "source": "01-methodology/manuscript.tex",
-      "line": 1473,
+      "line": 1478,
       "statement": "[Finite private work]\\label{prop:private}\nSuppose the full tree is well-founded, and at each node there is\na single private successor, a question with at least one answer,\nor termination. If the question rank is $\\xi$, then\n\\begin{equation}\\label{eq:private}\n                 \\xi\\le r_{\\rm f}<\\omega\\cdot(\\xi+1).\n\\end{equation}\nFor every countable $\\xi$ the upper endpoint is the least strict\nupper bound over trees of this form.",
       "formalization_status": "Checked core",
       "scope": "PrivateWorkRank.fullRankBound and sharpRootedTrees prove the ordinary ordinal upper/lower and strict sharp bound, attained cofinally by genuine countable rooted trees.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:induction",
@@ -152,11 +152,11 @@
       "label": "prop:induction",
       "number": "7.1",
       "source": "01-methodology/manuscript.tex",
-      "line": 1678,
+      "line": 1683,
       "statement": "[Stopping and witnesses]\\label{prop:induction}\nFor any primitive-recursive $F$, the theory\n$B+\\mathsf{TI}_D(\\Pi^0_1)$ proves $\\operatorname{Stop}_D(F)$.\nIn particular it proves $\\Con(T)$ given \\eqref{eq:bad}.\nFor a primitive-recursive relation $R$, suppose instead that we\nhave primitive-recursive $F,H$ and\n\\begin{equation}\\label{eq:witness}\n B\\vdash F(x,n+1)\\prec_D F(x,n)\\ \\lor\\ R(x,H(x,n)).\n\\end{equation}\nThen $B+\\mathsf{TI}_D(\\Pi^0_1)$ proves $\\forall x\\,\\exists y\\,R(x,y)$.",
       "formalization_status": "Partly checked",
       "scope": "StoppingSemantic.stop, consistency and witnesses establish the implications in arbitrary supplied numerical models satisfying the stated transfinite-induction principle. The literal quantified object derivations remain separate.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:cor:segments",
@@ -165,11 +165,11 @@
       "label": "cor:segments",
       "number": "7.3",
       "source": "01-methodology/manuscript.tex",
-      "line": 1750,
+      "line": 1755,
       "statement": "[Provable initial segments]\\label{cor:segments}\nLet $T$ be as in Example~\\ref{ex:tail}, and let $L$ be a\nprimitive-recursive presentation of type $\\Lambda$ with\n$\\omega+\\Lambda=\\Lambda$. Suppose $T$ proves $\\WO(L_{<a})$\nfor each $a$ in $L$. There are two presentations of $\\Lambda$\non the same domain with the same comparison in the standard\nnumbers. For the first, $T$ proves well-foundedness of each\nproper segment cut at a point. For the second it does so\nat exactly the finite positions.",
       "formalization_status": "Partly checked",
       "scope": "ConditionalTail and ConditionalTagged verify the actual PR conditional and tagged orders, standard comparisons, finite cuts and contradiction descent. The object proof transformations and Gödel II transfer remain separate.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:th:walsh",
@@ -178,11 +178,11 @@
       "label": "th:walsh",
       "number": "7.4",
       "source": "01-methodology/manuscript.tex",
-      "line": 1875,
+      "line": 1880,
       "statement": "[Walsh {\\cite[Theorem~1.10]{walsh}}]\\label{th:walsh}\nFor $\\Pi^1_1$-sound arithmetically definable extensions $U,T$\nof $\\ACA$, the following are equivalent.\n\\begin{enumerate}\n\\item $\\pord U\\le\\pord T$.\n\\item For every $\\Pi^1_1$ sentence $\\varphi$, if $U\\vdash^*\\varphi$\nthen $T\\vdash^*\\varphi$.\n\\item $\\ACA\\vdash^*\n       \\bigl(\\RFN_{\\Pi^1_1}(T)\\to\\RFN_{\\Pi^1_1}(U)\\bigr)$.\n\\end{enumerate}",
       "formalization_status": "Imported",
       "scope": "Walsh's theorem (Article 1, exact cited locator).",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:goodstein-separator",
@@ -191,11 +191,11 @@
       "label": "prop:goodstein-separator",
       "number": "7.5",
       "source": "01-methodology/manuscript.tex",
-      "line": 1918,
+      "line": 1923,
       "statement": "\\label{prop:goodstein-separator}\nPut $A=\\ACA$. There is an explicit primitive-recursive first-zero\ngraph for a numerical clock $L$, whose totality is a true arithmetic\nsentence $C$, such that\n\\[\n \\mathrm{PT}(A)\\subsetneq \\mathrm{PT}(A+C)\n                 \\subsetneq\\mathrm{PT}(A+\\Omega(A)),\n \\qquad\n \\pord A=\\pord{A+C}=\\pord{A+\\Omega(A)}=\\varepsilon_0.\n\\]\nHere $\\Omega(A)$ asserts the existence of one ordinary countable coded\n$\\omega$-model of $A$ together with its coded full compositional\nsatisfaction relation. No prescribed seed set or $\\beta$-correctness is\nrequired.",
       "formalization_status": "Partly checked",
       "scope": "GoodsteinNumerics.hereditaryRecurrence, runPR and literalFirstHit verify the actual bounded hereditary base-change and PR first-zero graph; ordinal termination, Hardy comparison and the coded ω-model separation remain separate.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:ceiling-obstruction",
@@ -204,11 +204,11 @@
       "label": "prop:ceiling-obstruction",
       "number": "9.1",
       "source": "01-methodology/manuscript.tex",
-      "line": 2226,
+      "line": 2233,
       "statement": "[The ceiling is not a provable cut]\\label{prop:ceiling-obstruction}\nLet $T$ be a $\\Pi^1_1$-sound theory extending $\\ACA$, and let\n$\\Lambda=\\pord T$ be its supremum of provable primitive-recursive\nwell-orders. No primitive-recursive presentation of type $\\Lambda$\nis provably well-founded in $T$.",
       "formalization_status": "Paper",
       "scope": "Unprovability of the whole exact ceiling.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:grammar-obstruction",
@@ -217,11 +217,11 @@
       "label": "prop:grammar-obstruction",
       "number": "9.2",
       "source": "01-methodology/manuscript.tex",
-      "line": 2247,
+      "line": 2254,
       "statement": "[Uniform closure bounds a grammar]\\label{prop:grammar-obstruction}\nSuppose a numerical grammar has a uniformly decidable syntax,\nand an effective interpretation which sends each valid order\nexpression $e$ to a recursive order $D_e$. Suppose $T$ proves,\nwith one fixed formula and with $e$ quantified over the natural\nnumbers, totality of the interpretation and\n$\\WO(D_e)$ whenever $e$ is valid. Then\n\\[\n                  \\sup_e \\otp(D_e)<\\Lambda.\n\\]",
       "formalization_status": "Partly checked",
       "scope": "GrammarClosureSemantic.stableIndex and Listing.recordedGrammarBound verify the arbitrary least-range closure and actual certified-sum bound. Internal proof of uniform grammar bound in the named source theory remains separate.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:evaluator-obstruction",
@@ -230,11 +230,11 @@
       "label": "prop:evaluator-obstruction",
       "number": "9.3",
       "source": "01-methodology/manuscript.tex",
-      "line": 2310,
+      "line": 2317,
       "statement": "[No single internal cofinal evaluator]\\label{prop:evaluator-obstruction}\nConsider a typed query calculus whose finite closed computations\nhave well-founded query trees with supremum of ranks $\\Lambda$.\nAssume an ignored initial query is admitted at the same type\nlevel. Let $I$ be a fixed return type with a uniform reader of\nits objects. If a single closed pure typed function\n$E:\\N\\to I$ returns, for every valid grammar code $c$, an\nobject whose reading rank is at least the ordinal $o(c)$ of\nthat code, then $\\sup_c o(c)<\\Lambda$. No test for validity of\ngrammar codes is required.",
       "formalization_status": "Paper",
       "scope": "No single internally typed cofinal evaluator.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:orbit-comparison",
@@ -243,11 +243,11 @@
       "label": "prop:orbit-comparison",
       "number": "9.4",
       "source": "01-methodology/manuscript.tex",
-      "line": 2362,
+      "line": 2369,
       "statement": "[No decidable extensional comparison]\\label{prop:orbit-comparison}\nEquality of ordinary ordinal values of closed orbit expressions\nis undecidable already using the displayed operators. Nor is\nthere a computable strict total ordering of all closed expressions\nwhich respects every strict inequality between their ordinary values,\neven if it may break ties by their syntax.",
       "formalization_status": "Checked core",
       "scope": "OrbitValues.omegaSwitch, noOrdinalEquality and noOrdinalTieBreak prove the actual ordinal-valued halting-dependent bounded-orbit obstruction.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:majorant-obstruction",
@@ -256,11 +256,11 @@
       "label": "prop:majorant-obstruction",
       "number": "9.5",
       "source": "01-methodology/manuscript.tex",
-      "line": 2386,
+      "line": 2393,
       "statement": "[An extensional majorant cannot stay below the ceiling]\n\\label{prop:majorant-obstruction}\nFix a grade at which the closed orbit expressions have supremum\n$\\Lambda$. Suppose the target notation has decidable equality\nof ordinary ordinal values of valid names. There is no effective\nassignment $M$ to valid names satisfying both\n\\[\n |t|\\le |M(t)|<\\Lambda,\n \\qquad\n |t|=|u|\\ \\Longrightarrow\\ |M(t)|=|M(u)|\n\\]\nfor all closed expressions of that grade, provided the operations\nused in Proposition~\\ref{prop:orbit-comparison} and the orbit\nsum with any fixed closed expression as observation are admitted\nat the same grade.",
       "formalization_status": "Checked core",
       "scope": "OrbitValues.noExtensionalMajorant verifies the ordinary ordinal obstruction under the precise stated same-grade operator and cofinality hypotheses.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:thm:rank-obstruction",
@@ -269,11 +269,11 @@
       "label": "thm:rank-obstruction",
       "number": "9.6",
       "source": "01-methodology/manuscript.tex",
-      "line": 2448,
+      "line": 2455,
       "statement": "[A low-rank obstruction in every fixed target]\n\\label{thm:rank-obstruction}\nFor every computable well-order $A$ with decidable domain and\ncomparison, there is a primitive-recursively presented rooted\ntree of rank exactly $\\omega$ with no recursive strictly\ndecreasing labelling into $A$. There is also a primitive-recursive\nlinear order on $\\N$ of type $\\omega$ having no recursive order\nembedding into $A$.",
       "formalization_status": "Checked core",
       "scope": "DiagonalLinearOrder.obstructionForAnyComputableTarget proves both low-rank obstructions for arbitrary computable decidable domains and comparisons, with literal PR numerical tree and all-N linear order and exact ordinary ordinal ranks ω.",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "1:prop:limit-kind-obstruction",
@@ -282,11 +282,11 @@
       "label": "prop:limit-kind-obstruction",
       "number": "9.7",
       "source": "01-methodology/manuscript.tex",
-      "line": 2508,
+      "line": 2515,
       "statement": "[Recognizing limit positions is not automatic]\n\\label{prop:limit-kind-obstruction}\nThere is a primitive-recursive presentation of a linear\norder of type $\\omega^3$ in which no computable predicate\ndistinguishes successor positions from nonzero limit positions\non every element of either kind.",
       "formalization_status": "Checked core",
       "scope": "`OrdinalProperties.LimitPosition.Halting.concreteLimitObstruction`: actual literal PR comparator, well-founded linear order of lexicographic-triple rank ω³, and no computable classifier (Mathlib halting theorem).",
-      "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
+      "source_sha256": "47d91e51f680bb3a8725a0962e86ae6d3031dea97970a36847bb0184e25990f9"
     },
     {
       "id": "2:th:scale",
@@ -298,8 +298,8 @@
       "line": 256,
       "statement": "\\label{th:scale}\nFor each \\(g\\ge0\\), both of these trees are well-founded, and\n\\begin{equation}\\label{eq:main}\n \\boxed{\\displaystyle\n |\\Z_{g+2}|=\\sup_{t}\\rho(\\mathcal{D}_g(t))\n          =\\sup_{d\\in\\N}\\rho(\\mathcal C_{g,d}).}\n\\end{equation}\nThe same clock supremum is obtained if only its prompt instructions\nare counted. Every fixed typed reader and every fixed-width clock\nhas a primitive-recursive history comparison proved well-founded\nin \\(\\Z_{g+2}\\). The infinite order types of primitive-recursive\ncomparisons proved well-founded in that theory are exactly\n\\([\\omega,\\alpha_{g+2})\\).\nMoreover \\(\\alpha_{g+2}<\\alpha_{g+3}\\), and\n\\(\\alpha_\\omega=\\sup_{g<\\omega}\\alpha_{g+2}\\).\nThere is a primitive-recursive order of type \\(\\alpha_\\omega\\) whose\nwell-ordering sentence is not provable in \\(\\Z_\\omega\\).",
       "formalization_status": "Partly checked",
-      "scope": "Clock equality, certified-order and compiled-reader comparisons: \\ttt{Calibration.finite}, \\ttt{omegaLimit}, \\ttt{strictGrowth}. Unrestricted typed-reader equality: paper proof of Theorem 3.1.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "scope": "Clock equality, strict grade growth and fixed widths checked. Unrestricted reader norm and exact grade/union compiler rank now checked in NativeExactGradeCalibration; certified spectra/cofinality checked in StockReadingSpectrum. Specific master name and controlled-threshold endpoints remain separately scoped.",
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:th:reader-rank",
@@ -308,11 +308,11 @@
       "label": "th:reader-rank",
       "number": "3.1",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 466,
+      "line": 468,
       "statement": "[Calibration of typed dialogues]\\label{th:reader-rank}\nFor each \\(g\\ge0\\), every closed reader of grade at most \\(g\\)\nhas a well-founded dialogue, and the supremum of these ranks is\n\\(\\alpha_{g+2}\\). For a fixed reader the rank is strictly smaller\nthan \\(\\alpha_{g+2}\\).",
-      "formalization_status": "Partly checked",
-      "scope": "Fixed-root and source reader components; arbitrary typed-dialogue exact supremum is a paper theorem.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "formalization_status": "Checked core",
+      "scope": "NativeExactGradeCalibration.nativeSourceGradeNorm and nativeSourceUnionNorm, gradeRootNormStrict and exactProofReaderSourceRank verify independent actual typed-reader calibration, strict upper and exact compiler rank.",
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:prop:clock-cal",
@@ -321,11 +321,11 @@
       "label": "prop:clock-cal",
       "number": "5.1",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 748,
+      "line": 750,
       "statement": "\\label{prop:clock-cal}\nFor each \\(g\\ge0\\) the supremum of the ranks of all-legal clock\ntrees \\(\\mathcal C_{g,d}\\) is \\(\\alpha_{g+2}\\).",
       "formalization_status": "Checked core",
       "scope": "\\ttt{Levels.Zero.sameMeasure}, \\ttt{Calibration.finite}, \\ttt{strictGrowth}; matching rank comparisons, not tree identities.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:cor:spectrum",
@@ -334,11 +334,11 @@
       "label": "cor:spectrum",
       "number": "5.2",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 784,
+      "line": 786,
       "statement": "\\label{cor:spectrum}\nThe infinite order types proved well-founded in \\(\\Z_{g+2}\\)\nare exactly \\([\\omega,\\alpha_{g+2})\\).",
       "formalization_status": "Checked core",
       "scope": "\\ttt{allFiniteRanks}, \\ttt{unionRanks} (actual all-natural-number order convention).",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:cor:rank-selector",
@@ -347,11 +347,11 @@
       "label": "cor:rank-selector",
       "number": "5.3",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 879,
+      "line": 881,
       "statement": "[Effective exact realization]\\label{cor:rank-selector}\nAt each fixed grade $g$, there is a primitive-recursive linear\norder $L_g$ of type $\\alpha_{g+2}$ and a recursive selector\n$a\\mapsto t_a$ of closed grade-$g$ readers, which for an infinite\nrank searches for a proof and then compiles it, with\n$\\rho(\\mathcal D_g(t_a))=\\pos_{L_g}(a)$. In particular the exact\nspectrum of dialogue ranks is $[0,\\alpha_{g+2})$.",
       "formalization_status": "Paper",
       "scope": "Recursive exact reader-rank selector from a fixed primitive-recursive order, using search for source proofs.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:cor:master-rank-selector",
@@ -360,11 +360,11 @@
       "label": "cor:master-rank-selector",
       "number": "5.4",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 923,
+      "line": 925,
       "statement": "[Effective union selector]\\label{cor:master-rank-selector}\nThere is a single primitive-recursive linear order $L_\\omega$ of\ntype $\\alpha_\\omega$ and a total recursive exact reader selector\non its names. A name in its grade-$g$, width-$d$ block is sent\nto a reader of grade at most $g$. The finite numerical names are\nsent to grade-zero readers.",
       "formalization_status": "Paper",
       "scope": "Single recursive exact reader selector from the primitive-recursive union order, retaining grade locality.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:cor:grade-roots",
@@ -373,11 +373,11 @@
       "label": "cor:grade-roots",
       "number": "5.5",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 982,
+      "line": 984,
       "statement": "[Finite-order roots]\\label{cor:grade-roots}\nIn the single primitive-recursive order $\\K$ of type $\\alpha_\\omega$,\nthe explicit name $\\pi(g,0)$ has position $\\alpha_{g+2}$. The rooted\nwidth-choice order has type $\\alpha_{g+2}+1$ and is provably\nwell-founded at the next finite ceiling, but not at its own ceiling.",
       "formalization_status": "Paper",
       "scope": "Exact position of each grade root in the literal master history order, and rooted width-choice order type.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:th:arithmetic-policy",
@@ -386,11 +386,11 @@
       "label": "th:arithmetic-policy",
       "number": "6.1",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 1033,
+      "line": 1035,
       "statement": "[Selected arithmetic policy]\\label{th:arithmetic-policy}\nFor a simply typed arithmetic reader installed by the grade-zero\ncontroller, with a correct numerical failure witness,\n\\[\n \\rho(Q)\\le\\rho(P)<\\varepsilon_0.\n\\]\nOver the admitted first-order graph-equation proofs the supremum of\neach rank is $\\varepsilon_0$. The same suprema hold for the\narithmetic-comprehension and induction proof compiler. This concerns\nselected controllers, not all grade-zero plays at their widths.",
       "formalization_status": "Partly checked",
       "scope": "\\ttt{PAStock.transportedCompiler}, exact domain/cap/policy/receipt; the selected policy's $\\varepsilon_0$ calibration and cofinal family are mathematical proofs.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:th:arrow-floor",
@@ -399,11 +399,11 @@
       "label": "th:arrow-floor",
       "number": "6.2",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 1459,
+      "line": 1461,
       "statement": "[All-legal arithmetic floor]\\label{th:arrow-floor}\nEach $K^\\to_d$ has a least-element proof in $\\mathrm{PA}(B)$,\nand hence a well-ordering proof in $\\mathsf{ACA}_0$.\nThe suprema over $d$ of full and prompt-only tree ranks and\nof $\\otp(K^\\to_d)$ are all $\\varepsilon_0$.",
       "formalization_status": "Paper",
       "scope": "Bare all-legal arrow-only $\\varepsilon_0$ theorem; fixed-width PA with fresh predicate induction. Distinct from selected stored-fold protocol.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:th:pra-contradiction",
@@ -412,11 +412,11 @@
       "label": "th:pra-contradiction",
       "number": "7.1",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 1650,
+      "line": 1652,
       "statement": "[Literal contradiction descent]\\label{th:pra-contradiction}\nThere is a fixed binary primitive-recursive function $F$ such that\n\\begin{equation}\\tag{PRA}\n \\begin{split}\n \\PRA\\ \\vdash\\ \\operatorname{Accept}(p)=1\\ \\longrightarrow\\ &\n   \\operatorname{Valid}_{\\K}(F(p,n))=1\\ \\land{}\\\\\n &\\operatorname{Lt}_{\\K}(F(p,n+1),F(p,n))=1.\n \\end{split}\n\\end{equation}\nHere $\\operatorname{Lt}_{\\K}$ is the literal numerical comparator\nof the rootless union order, with invalid codes in the initial\nnumerical block. The whole trajectory stays at one grade $g(p)$\nand one width depending only on $p$. Its history at stage $n$\nhas exactly $n$ digits, and the history at $n+1$ is its proper\nextension by one legal digit. For the separately specified native\nsource checker at each fixed grade $g$, including zero, there is\nthe analogous object-PRA derivation with comparator\n$\\operatorname{Bare}_g$: compare pairs $(d,h)$ first by width $d$\nand then by $\\HH_{g,d}$. This order has no final common root and\nhas type $\\alpha_{g+2}$. The native checker variants and the\noriginal bare test are not assumed identical at grade zero.",
       "formalization_status": "Partly checked",
       "scope": "Exact rootless numerical comparator endpoint (\\ttt{Recode.descent}) and native fixed-grade matrices have historical strict Lean replay; paper describes recoding and invariant.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:th:controlled-pi2",
@@ -425,11 +425,11 @@
       "label": "th:controlled-pi2",
       "number": "7.2",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 2146,
+      "line": 2148,
       "statement": "[Controlled termination in the arithmetical hierarchy]\\label{th:controlled-pi2}\nFor each finite grade $g$ there is a true arithmetical $\\Pi^0_2$\nsentence of termination of fixed-rule controlled clock plays,\nprovable in $\\Z_{g+3}$ but not in $\\Z_{g+2}$. For each fixed width\nits corresponding restriction is provable in $\\Z_{g+2}$. The sentence\nallowing all grades as well as widths is true and unprovable in\n$\\Z_\\omega$.",
       "formalization_status": "Paper",
       "scope": "Controlled-reply arithmetic termination sentence for the fixed native driver, with exact theory boundary; checked native legality matrix as input.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:alg:thm:fixed-upper",
@@ -438,11 +438,11 @@
       "label": "alg:thm:fixed-upper",
       "number": "D.1",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 3230,
+      "line": 3232,
       "statement": "[Fixed-root arithmetic upper bound]\\label{alg:thm:fixed-upper}\nFor each closed typed grade-$g$ root, the padded dialogue receipt order above is primitive recursive and $Z_{g+2}$ proves its well-foundedness. Its valid block is order-isomorphic to the Kleene--Brouwer order of the fair-schedule dialogue.",
       "formalization_status": "Partly checked",
       "scope": "Independent fixed-root arithmetic marker comparison and accepted Stock proof-existence components; shared full paper argument.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:prop:stop",
@@ -451,11 +451,11 @@
       "label": "prop:stop",
       "number": "F.4",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 3557,
+      "line": 3559,
       "statement": "[Termination]\\label{prop:stop}\n$\\C_{g,d}$ is well-founded for all $g,d$.",
       "formalization_status": "Checked core",
       "scope": "\\ttt{Aperture.Graded.clockStops}, the actual universal machine.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:prop:read",
@@ -464,11 +464,11 @@
       "label": "prop:read",
       "number": "G.4",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 4444,
+      "line": 4446,
       "statement": "[Reader bound]\\label{prop:read}\nEach admitted $\\Scal_k$-derivation determines a width $d$ before\nexecution. Its chronological reader makes exactly $j+2$ reads at a\nfirst failure $j$. Every controller transition projects to one clock\nmove, preserving the replies and normal return. In particular, for\nan order of type $\\lambda$,\n\\[\n     \\lambda=\\rk(T_{\\rm read})\\le \\rk(T_{\\rm controller})\n                         \\le\\rk(\\C_{k-2,d}).\n\\]",
       "formalization_status": "Checked core",
       "scope": "\\ttt{Target.funded}, \\ttt{delivered}, \\ttt{orderCap} on admitted source and computed width; no generic optimality.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "2:prop:internal",
@@ -477,11 +477,11 @@
       "label": "prop:internal",
       "number": "I.1",
       "source": "02-graded-clock/manuscript.tex",
-      "line": 4996,
+      "line": 4998,
       "statement": "\\label{prop:internal}\nFor every external $g,d\\in\\N$, the sentence $\\WO(\\HH_{g,d})$ has a derivation in $\\Scal_{g+2}$.",
       "formalization_status": "Checked core",
       "scope": "\\ttt{Levels.Zero.two}, \\ttt{original}; fixed-width literal proof existence, not a uniform materialized printer.",
-      "source_sha256": "ecbb542fea2768a7ffd73a7c3852bd59d9080ba1934f05cd6365962ebd1b71d4"
+      "source_sha256": "d39e18f015626fb4d53fb261d982b6541a988b7b120ed885490e3281dd718d69"
     },
     {
       "id": "3:th:calintro",
@@ -492,8 +492,8 @@
       "source": "03-left-distributive-charts/manuscript.tex",
       "line": 150,
       "statement": "[Arithmetic calibration]\\label{th:calintro}\nFor $k=g+2\\ge2$, the supremum of the intrinsic ranks of the\ndesignated roots of independently typed grade-$g$ charts is $\\alpha_k$.\nThe supremum over all finite grades is $\\alpha_\\omega$.",
-      "formalization_status": "Partly checked",
-      "scope": "Actual intrinsic rank components and fixed-root proof existence; current direct all-grade supremum is a paper theorem.",
+      "formalization_status": "Checked core",
+      "scope": "NativeExactGradeCalibration.nativeChartGradeNorm and nativeChartUnionNorm verify exact intrinsic chart rank suprema for all finite grades and the union, without a clock-rank premise.",
       "source_sha256": "5dba6abd5fcdd740f779d2e5261db9dce8ff9137568a3de1dfa30e7b4315a384"
     },
     {
@@ -570,8 +570,8 @@
       "source": "03-left-distributive-charts/manuscript.tex",
       "line": 877,
       "statement": "[Fixed-root arithmetic upper bound]\\label{alg:thm:fixed-upper}\nFor each closed typed grade-$g$ root, the padded marker-address order above is primitive recursive and $Z_{g+2}$ proves its well-foundedness. Its valid block is order-isomorphic to the intrinsic quotient of the actual compiled chart.",
-      "formalization_status": "Partly checked",
-      "scope": "`validCodePR`, `beforeCodePR`, actual fixed-root Stock proof existence; `exactSourceNumericalClassIso` proves quotient comparison from exact receipt soundness/completeness; `actualGraphNumericalClassIso` closes the physical graph case. Full historical typed-source receipt completeness remains separate.",
+      "formalization_status": "Checked core",
+      "scope": "NativeHistoricalExactReceipts.historicalExactReceipts and rawHistoricalRootStock validate the literal padded historical receipt order; typedActualChartUpper and gradeRootEmbedding prove the actual same-grade certificate and quotient order comparison.",
       "source_sha256": "5dba6abd5fcdd740f779d2e5261db9dce8ff9137568a3de1dfa30e7b4315a384"
     },
     {
@@ -583,8 +583,8 @@
       "source": "03-left-distributive-charts/manuscript.tex",
       "line": 926,
       "statement": "[Grade calibration]\\label{alg:thm:cal}\nThe supremum of designated root ranks of grade-$g$ charts is\n$\\alpha_{g+2}$.",
-      "formalization_status": "Partly checked",
-      "scope": "Direct intrinsic calibration paper proof, using exact typed source coverage and fixed-root evidence; historical paid-order endpoints distinct.",
+      "formalization_status": "Checked core",
+      "scope": "NativeExactGradeCalibration.nativeChartGradeNorm proves both bounds with the actual proofReaderFailure compiler and independently typed native chart roots.",
       "source_sha256": "5dba6abd5fcdd740f779d2e5261db9dce8ff9137568a3de1dfa30e7b4315a384"
     },
     {
@@ -607,11 +607,11 @@
       "label": "th:shared",
       "number": "2.1",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 199,
+      "line": 205,
       "statement": "[Reader and clock calibration, from \\cite{sharedclock}]\n\\label{th:shared}\nAt each finite grade $g$ the following hold.\n\\begin{enumerate}\n\\item Every closed typed reader of grade at most $g$ has a well-founded visible dialogue, with rank strictly below $\\alpha_{g+2}$; their supremum is $\\alpha_{g+2}$. Kinds are $K_0=*$ and $K_{j+1}=K_j\\to *$; terms have typed term and type abstraction/application and $\\op{ask}(f)$ for a continuation $f:\\CN\\to A$. The rule for a value $f$ is $\\op{ask}(f)\\to f\\,\\bar n$ for each numerical reply $n$. Other head steps are silent call-by-value beta and type beta reduction. The chronological compiler stops at the first failed comparison. For each fixed typed root the fair-schedule dialogue has a primitive-recursive receipt order whose valid block is its extension-first history order, and $Z_{g+2}$ proves the padded order well-founded (Article 2, Theorem 3.1 and Appendix D, Fixed-root arithmetic upper bound).\n\\item From a $Z_{g+2}$ derivation of $\\WO(D)$ one\neffectively computes an addressed numerical computation\nwhose free computational input is an oracle\n$f:\\N\\to\\N$, which returns an index of a failed\n$D$-edge. The finite-kind value-restricted annotations\nhave specialization grades at most $g$.\n\\item The clock $\\C_{g,d}$ has a fixed finite transition\nrule with largest colour $g$ and fresh-guard width $d$.\nEvery play is finite. For each fixed external $d$\nthe primitive-recursive comparison $\\HH_{g,d}$\nof its legal digit histories (invalid codes first)\nis provably well-founded in $Z_{g+2}$. The single\nrooted width-choice history order is provably\nwell-founded in $Z_{g+3}$, yielding the fixed-grade\nuniform statement for all internal widths.\n\\item The supremum over widths of $\\rk(\\C_{g,d})$\nis exactly $\\alpha_{g+2}$. A compiled reader comes\nwith a fixed width, and each counted physical step\nextends a legal history by one digit. The choice\nof the width is made before the first reply.\n\\end{enumerate}",
       "formalization_status": "Imported",
       "scope": "Exact typed-reader and clock calibration from Article 2; corresponding kernel tree-rank roots listed above.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:legacycollapse",
@@ -620,11 +620,11 @@
       "label": "th:legacycollapse",
       "number": "2.2",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 257,
+      "line": 263,
       "statement": "[Two history-based collapsing notations]\\label{th:legacycollapse}\nFor each finite $g$ we construct computable well-orders $B_g$\nand $\\mathcal X_g$, with master orders $B_\\omega$ and\n$\\mathcal X_\\omega$, such that\n\\[\n \\otp(B_g)=\\otp(\\mathcal X_g)=\\alpha_{g+2},\\qquad\n \\otp(B_\\omega)=\\otp(\\mathcal X_\\omega)=\\alpha_\\omega .\n\\]\nTheir terminal collapsing arguments denote these exact ordinals.\nAll fixed finite cutoffs are provably well-founded in the\nmatching finite order of arithmetic, and for each external\n$g$ the entire orders $B_g$ and $\\mathcal X_g$ are provably\nwell-founded in $Z_{g+3}$. From a compiled proof one obtains\nfixed endpoint terms with strict literal comparisons along\nall counted native functional steps in $B_g$ and all counted\nphysical clock steps in $\\mathcal X_g$.",
       "formalization_status": "Partly checked",
       "scope": "Literal clock-native marks, exact legal history comparison, decorated-history dilator and all grade-width cutoffs of clock-native host operators verified. Exact full history-based order calibration and named theory well-foundedness remain separate.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:orbitcal",
@@ -633,11 +633,11 @@
       "label": "th:orbitcal",
       "number": "3.3",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 379,
+      "line": 385,
       "statement": "[Exact ordinal-operator calibration]\\label{th:orbitcal}\nLet $S_g$ be the supremum of the values of closed expressions of\ntype $I$ in the grade-$g$ ordinal algebra. Then\n\\[\n                    S_g=\\alpha_{g+2},\n \\qquad             \\sup_{g<\\omega}S_g=\\alpha_\\omega .\n\\tag{3.3}\\label{eq:orbitcal}\n\\]\nFrom each fixed grade-$g$ typed reader one effectively constructs a\nclosed grade-$g$ ordinal expression and an assignment of its positions\nto the reader's visible query histories, strictly decreasing after\neach query. The expression depends on the finite typed program, not\nthe replies it will receive. Conversely every closed ordinal expression\nof that grade has a same-grade reader of exactly its ordinal value.\nThe assertions continue to hold on adjoining $G$.",
       "formalization_status": "Paper",
       "scope": "Pure ordinal grammar with exact all-grade cofinality, syntax-directed majorants and same-grade realization.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:orbit-exact",
@@ -646,11 +646,11 @@
       "label": "th:orbit-exact",
       "number": "3.4",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 446,
+      "line": 452,
       "statement": "[Exact fair-orbit value]\\label{th:orbit-exact}\nFor a closed typed grade-at-most-$g$ reader $t$, of result type\n$\\CN$, one effectively constructs a closed pure ordinal expression\n$e_t:I$ of grade at most $g$, using only $0_I,1_I,\\operatorname{Plus}$\nand $\\operatorname{Orbit}$ (in fact only $1_I$ and\n$\\operatorname{Orbit}$ are needed as ordinal primitives), with\n\\[\n                 |e_t|=\\omega^{\\rho(\\mathcal D_g(t))}.\n\\]\nThere is also an effective assignment of positions of the resulting\nindex to the visible query histories, strictly decreasing at each\nquery. The construction does not require a bound on the rank as input.",
       "formalization_status": "Partly checked",
       "scope": "`Aperture.Tree.fairTranslate_exact` proves actual W-tree fair-orbit exponential rank comparison in both directions. Effective typed proof-to-expression compiler and visible-history assignment remain separately scoped.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:cor:orbit-spectrum",
@@ -659,11 +659,11 @@
       "label": "cor:orbit-spectrum",
       "number": "3.5",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 675,
+      "line": 681,
       "statement": "[Exact spectra and selection]\\label{cor:orbit-spectrum}\nFor each finite grade $g$ the visible dialogue ranks and the\nordinary values of closed pure grade-at-most-$g$ orbit expressions\n(without $G$) both have spectrum $[0,\\alpha_{g+2})$.\nThere is a primitive-recursive order $L_g$ on $\\N$ of type\n$\\alpha_{g+2}$ and a recursive exact selector for dialogue ranks\nfrom its names. There is likewise a recursive selector for\npure orbit-expression values from the finite Cantor-list\npresentation $\\omega^{L_g}$ of that same ordinal.",
       "formalization_status": "Paper",
       "scope": "Exact reader and pure-expression spectra; recursive selectors from fixed numerical and Cantor-list names.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:iterative",
@@ -672,11 +672,11 @@
       "label": "th:iterative",
       "number": "4.5",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 1438,
+      "line": 1444,
       "statement": "[The iterative collapsing transformer]\\label{th:iterative}\nThere is a fixed pure implementation of an ordinal operation\n$T:I\\to I$ on nonzero coherent indices, adding only kind-zero\ntypes, which returns the coherent index of ordinary value\n\\[\n                       |T(X)|=\\psi_0(\\varepsilon_{\\Omega_{|X|}+1}).\n\\]\nIts proper positions are the legal countable terms above, and\nits raw cofinal child operations are \\eqref{eq:iterative}; they\nadmit a coherent normalization to increasing fundamental sequences.\nIn particular $G(X)=T(1_I+X)$ is a total ordinal operation.",
       "formalization_status": "Paper",
       "scope": "Iterative generalized collapsing transformer on coherent nonzero index records; ordinary ordinal value and pure implementation.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:cor:orbit-beyond",
@@ -685,11 +685,11 @@
       "label": "cor:orbit-beyond",
       "number": "4.12",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 2040,
+      "line": 2046,
       "statement": "[A boundary above finite inductive definitions]\n\\label{cor:orbit-beyond}\nIn the generalized Buchholz convention of this section,\n\\[\n   \\psi_0(\\Omega_\\omega)\n       < \\psi_0(\\varepsilon_{\\Omega_\\omega+1}) < \\alpha_2 .\n\\]\nMoreover the grade-zero algebra realizes a strictly increasing\nsequence of ordinal values starting at\n$\\psi_0(\\varepsilon_{\\Omega_\\omega+1})$ by repeated application\nof the same operator $G$.",
       "formalization_status": "Paper",
       "scope": "Explicit strict lower estimate $\\psi_0(\\varepsilon_{\\Omega_\\omega+1})<\\alpha_2$, and iterated generalized collapse increases.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:omega-fixedpoint",
@@ -698,11 +698,11 @@
       "label": "th:omega-fixedpoint",
       "number": "4.13",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 2082,
+      "line": 2088,
       "statement": "[Direct fixed-point lower bound]\\label{th:omega-fixedpoint}\n$Z_2$ proves well-foundedness of a primitive-recursive presentation\non $\\N$ of the legal countable term order at alphabet\n$\\{0,1,\\ldots,\\omega\\}$. Consequently\n$\\psi_0(\\varepsilon_{\\Omega_\\omega+1})<\\alpha_2$ independently\nof Theorem~\\ref{th:iterative}.",
       "formalization_status": "Paper",
       "scope": "Direct same-sort well-foundedness of the countable-index Buchholz term system, independently of pure transformer implementation.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:orbitsyntax",
@@ -711,11 +711,11 @@
       "label": "th:orbitsyntax",
       "number": "5.1",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 2169,
+      "line": 2175,
       "statement": "[Structural position comparison]\\label{th:orbitsyntax}\nFor each closed ordinal expression $e$ its index admits a recursive\nisomorphism onto a decidable subset $V_e$ of one fixed\nprimitive-recursively compared first-order syntax. Each valid local\nfundamental sequence is transported to this subset. The single\ncomparison algorithm within each $V_e$ takes only two finite terms\nand does not run a typed computation. Comparisons across distinct\nexpression domains have no asserted ordinal interpretation. In particular the labels of\nTheorem~\\ref{th:orbitcal} may be taken in this syntax.",
       "formalization_status": "Paper",
       "scope": "Recursive isomorphism to one PR-compared first-order position syntax; local comparison and normalized cofinal sequences, not a global well-order.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:orbitptyx",
@@ -724,11 +724,11 @@
       "label": "th:orbitptyx",
       "number": "5.4",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 2403,
+      "line": 2409,
       "statement": "[Pure actions and their higher supports]\\label{th:orbitptyx}\nEvery closed pure action $A:I\\to I$ in the ordinal algebra\ninduces an effective dilator $D_A$, with\n$\\otp D_A(X)=|A(X)|$ on countable coherent decorated inputs $X$\n(where the left side uses the strict predecessor order).\nEvery closed pure action transformer\n$A:(I\\to I)\\to(I\\to I)$ induces an effective ptyx, that is,\na functor on predilators with the finite higher-support image\nlaw which preserves dilatorhood, in the sense of Freund\n\\cite[Definition~3.1]{freundptyx}. Effective presentations are\nuniform on supplied effective input records; the functors are\ndefined on arbitrary set-coded inputs.",
       "formalization_status": "Partly checked",
       "scope": "Actual order-functor and higher-operator closure, canonical full-support trace decomposition, exact predilator-domain finite higher support, and concrete clock-native orbit preservation checked. Full typed pure action interpretation and effectivity are separate.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:prop:orbitobstruction",
@@ -737,11 +737,11 @@
       "label": "prop:orbitobstruction",
       "number": "5.5",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 2563,
+      "line": 2569,
       "statement": "[Extensional root comparison]\\label{prop:orbitobstruction}\nAlready at grade zero, equality of ordinary ordinal values of\nclosed orbit expressions is undecidable. Moreover, for any\nfixed grade $g$, there is no effective map $M$ to a notation\nwith decidable ordinal equality satisfying both\n$|e|\\leq|M(e)|<\\alpha_{g+2}$ and\n\\[\n                    |e|=|e'|\\ \\Longrightarrow\\\n                       |M(e)|=|M(e')|\n\\]\nfor every closed expression of that grade.",
       "formalization_status": "Paper",
       "scope": "Undecidability and extensional-majorant obstruction; see also Article 1.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:prop:rank-one-majorant",
@@ -750,11 +750,11 @@
       "label": "prop:rank-one-majorant",
       "number": "5.6",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 2594,
+      "line": 2600,
       "statement": "[Finite-rank loss in an effective decorated majorant]\n\\label{prop:rank-one-majorant}\nSuppose a recursive assignment $M$ sends every closed grade-zero\nreader $t$ to a valid coherent decorated index with\n$|M(t)|\\ge\\rho(\\mathcal D_0(t))$. Then some reader of rank exactly\none has $|M(t)|\\ge\\omega$. In particular such an assignment cannot\npreserve all finite ranks exactly, even when it may depend on\nthe entire expression syntax.",
       "formalization_status": "Paper",
       "scope": "Syntax-dependent effective decorated majorants necessarily overestimate at least one rank-one reader by an infinite value.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:collapsebound",
@@ -763,11 +763,11 @@
       "label": "th:collapsebound",
       "number": "6.3",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 3158,
+      "line": 3164,
       "statement": "[Ordinal value of the terminal term]\\label{th:collapsebound}\nEvery generated legal term of $B_g$ has a unique ordinal value\ngiven by \\eqref{eq:psi}. The set of these values is exactly the\ninitial segment $[0,\\vartheta_g(\\tau_g))$. In particular\n\\[\n            \\boxed{\\vartheta_g(\\tau_g)=\\alpha_{g+2}},\\qquad\n            \\boxed{\\vartheta_\\omega(\\tau_\\omega)=\\alpha_\\omega}.\n\\]",
       "formalization_status": "Partly checked",
       "scope": "Exact finite marker construction and strict source comparisons are checked; literal terminal ordinal value is mathematical.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:clockcollapse",
@@ -776,11 +776,11 @@
       "label": "th:clockcollapse",
       "number": "7.2",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 3352,
+      "line": 3358,
       "statement": "[Clock-native collapse and proof descent]\\label{th:clockcollapse}\nFor $g\\ge0$,\n\\[\n \\otp(\\mathcal X_g)=\\chi_g(\\upsilon_g)=\\alpha_{g+2},\n \\qquad \\otp(\\mathcal X_\\omega)=\\chi_\\omega(\\upsilon_\\omega)=\\alpha_\\omega.\n\\]\nThe assignment taking the successive physical histories of a\ncompiled reader to terms in $\\mathcal X_g$ is effective, and every\ncounted controller transition strictly decreases the assigned\nterm below the fixed endpoint for its width. This assignment\nuses the clock history only, without access to its typing\ncertificate during execution.",
       "formalization_status": "Partly checked",
-      "scope": "ClockNativeEmbedding.fixedMarkerIso and fixedMarkerWellOrdered verify the exact fixed-width physical-history marker order, all legal markers and strict local transitions. The full recursively supported collapse upper calibration remains separate.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "scope": "Fixed canonical marker isomorphism, actual raw/host order isomorphism, literal all-input PR checks and fixed-width descent verified. The full recursively supported collapse upper calibration remains separate.",
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:cor:clock-collapse-pra",
@@ -789,11 +789,11 @@
       "label": "cor:clock-collapse-pra",
       "number": "7.3",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 3452,
+      "line": 3458,
       "statement": "[Contradiction reduction to clock-native collapse]\n\\label{cor:clock-collapse-pra}\nThere are fixed primitive-recursive functions $G_\\chi,L_\\chi,V_\\chi$ such that\n\\[\n \\mathrm{PRA}\\vdash \\operatorname{Accept}(p)=1\\ \\longrightarrow\\\n  V_\\chi(G_\\chi(p,n))=1\\ \\land\\\n  L_\\chi(G_\\chi(p,n+1),G_\\chi(p,n))=1 .\n\\]\nHere $\\operatorname{Accept}$ is the bare original proof test of Article~2,\nTheorem~7.1; $V_\\chi$ and $L_\\chi$ are respectively legality and strict comparison\nof the raw master clock-native term syntax of Section~7.\nNo computation-record padding is used. Both terms belong to the same\ngrade and width, computed from $p$ alone.\nThe corresponding fixed-grade conclusion holds for the native packed\nproof test of that theorem, with the fixed-grade clock-native term order.",
-      "formalization_status": "Paper",
-      "scope": "Raw clock-native collapse: literal PRA derivability from the original contradiction checker by prefix map and model completeness.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "formalization_status": "Partly checked",
+      "scope": "ClockNativeObject.collapseObjectDescent is the literal PRA transport from a supplied original graph descent derivation to raw collapse legality and comparison. The bare original checker specialization remains separate.",
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:uniform-z3",
@@ -802,11 +802,11 @@
       "label": "th:uniform-z3",
       "number": "8.1",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 3585,
+      "line": 3591,
       "statement": "[Uniform finite-grade well-foundedness]\\label{th:uniform-z3}\nFor each externally fixed finite grade $g$,\n\\[\n \\Z_{g+3}\\vdash\\WO(B_g)\\quad\\text{and}\\quad\n \\Z_{g+3}\\vdash\\WO(\\mathcal X_g).\n\\]\nThe first assertion concerns the full typed-cost notation and the\nsecond the full clock-native notation, with their respective literal\nfinite-syntax comparisons. Both hold also for the equivalent\nprimitive-recursive presentations.",
       "formalization_status": "Partly checked",
       "scope": "Grade-zero checker projection and original source retained; class-table uniform WF at every grade is a paper proof.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:classical-collapse-prefix",
@@ -815,11 +815,11 @@
       "label": "th:classical-collapse-prefix",
       "number": "9.2",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 3726,
+      "line": 3732,
       "statement": "[Classical initial segments]\\label{th:classical-collapse-prefix}\nThe four successive minimal fixed points have order types\n\\[\n \\operatorname{otp}(\\mathsf{BH}(A_1))=\\omega^\\omega,\\qquad\n \\operatorname{otp}(\\mathsf{BH}(A_2))=\\varepsilon_0,\\qquad\n \\operatorname{otp}(\\mathsf{BH}(A_3))=\\Gamma_0,\\qquad\n \\operatorname{otp}(\\mathsf{BH}(A_4))=\\mathrm{BH},\n\\]\nwhere \\(\\mathrm{BH}\\) is the classical Bachmann--Howard ordinal.\nThe inclusions are initial, and\n\\(\\operatorname{otp}(A_4(\\omega))=\\varepsilon_0\\).",
       "formalization_status": "Paper",
       "scope": "Classical collapsed initial segments; no exact kernel theorem assigned.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:th:buchholz-boundary",
@@ -828,11 +828,11 @@
       "label": "th:buchholz-boundary",
       "number": "10.3",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 4092,
+      "line": 4098,
       "statement": "[The Buchholz boundary]\\label{th:buchholz-boundary}\nThe independently specified operator $\\mathcal U$ of (10.1) satisfies\n\\[\n                   \\otp(\\mathsf{BH}(\\mathcal U))\n                                  =\\psi_0(\\Omega_\\omega).\n\\]\nEach fixed finite initial cutoff of this term order is provably\nwell-founded in $\\Pi^1_1\\text{-}\\mathsf{CA}_0$.",
       "formalization_status": "Paper",
       "scope": "Buchholz boundary, using cited collapsing inputs.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:cor:buchholz-prefix",
@@ -841,11 +841,11 @@
       "label": "cor:buchholz-prefix",
       "number": "10.4",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 4165,
+      "line": 4171,
       "statement": "[The fifth classical boundary]\\label{cor:buchholz-prefix}\nFor either $P_g=F_g$ or $P_g=\\mathcal J_g$, the minimal collapse of\n$\\mathcal U+1+P_g$ has type $\\alpha_{g+2}$, and in that notation the\nsupport-free separator just after $\\mathcal U$ has value exactly\n$\\psi_0(\\Omega_\\omega)$. The analogous assertion holds for the\nmaster grade.",
       "formalization_status": "Paper",
       "scope": "Boundary separator at the specified notation prefix.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "4:prop:continuation-substitution",
@@ -854,11 +854,24 @@
       "label": "prop:continuation-substitution",
       "number": "11.1",
       "source": "04-collapsing-functions/manuscript.tex",
-      "line": 4235,
+      "line": 4241,
       "statement": "[Continuation substitution and extensionality]\n\\label{prop:continuation-substitution}\nIf $K_a$ is a well-founded tree returning values from $B$, for each\n$a\\in A$, write $T[K]$ for the tree obtained by grafting $K_a$ at\nleaves labelled $a$. Then\n\\[\n        P_{T[K]}(w)=P_T(a\\mapsto P_{K_a}(w)).\n\\]\nThe unweighted ranks of $T$ and $K_a$ cannot in general be composed\nby an operation on scalar ranks alone. Moreover equality of\ncontinuation operators is undecidable even for depth-one trees\nwhose reply-to-value functions are primitive recursive.",
       "formalization_status": "Paper",
       "scope": "Exact continuation substitution profile; extensional comparison obstruction.",
-      "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
+    },
+    {
+      "id": "4:thm:autonomous-closure",
+      "article": 4,
+      "kind": "theorem",
+      "label": "thm:autonomous-closure",
+      "number": "13.1",
+      "source": "04-collapsing-functions/manuscript.tex",
+      "line": 4399,
+      "statement": "[Autonomous operator closure]\\label{thm:autonomous-closure}\nFor each finite grade $g$ there is a computable increasing family\nof effective dilators $F_{g,n}$, with natural initial embeddings\nfrom stage $n$ into stage $n+1$, obtained by the pure order-operator\nformation rules defined below. Let $O_{g,n}=F_{g,n}(0)$ and\n$O_g=\\bigcup_n O_{g,n}$ using these inclusions. Then:\n\\begin{enumerate}\n\\item Each fixed $O_{g,n}$ has a fixed primitive-recursive\nnumerical presentation whose well-ordering sentence is\nprovable in $Z_{g+2}$.\n\\item For each width $d$ the actual physical history order\n$\\HH_{g,d}$ has an effective order embedding into $O_g$,\nin fact into an effectively selected finite stage.\n\\item $\\otp(O_g)=\\alpha_{g+2}$. This is the least ordinal closed\nunder the pure finite-kind order-operator hierarchy of grade\nat most $g$: its base-order arguments lie below it, and higher\noperator arguments are admitted closed operator expressions. The construction is\nuniform over the grades, and the finite-order union has\norder type $\\alpha_\\omega$ with each finite cut provably\nwell-founded in $Z_\\omega$.\n\\end{enumerate}",
+      "formalization_status": "Paper",
+      "scope": "Rule-generated higher-type order-operator aggregates, natural initial cuts, effective substitution closure, same-sort WF and recursive embeddings of every actual clock width; independent paper proof audits.",
+      "source_sha256": "d0a53bd348451ab574b8ce7752bc84a670e4187884163cfc09d87caebcdaa968"
     },
     {
       "id": "5:th:batch",
@@ -934,8 +947,8 @@
       "source": "05-reading-strategies/manuscript.tex",
       "line": 598,
       "statement": "[Optimal costs are cofinal]\\label{th:cofinal}\nLet $2\\le k\\le\\omega$. Over all $D$ with $\\Z_k\\vdash\\WO(D)$, the rank\nof reading in order, $B(D)$ and $U(D)$ each have supremum $\\alpha_k$.\nThere is a cofinal family of such $D$ on which all three agree, also\nwhen strategies must return proofs.",
-      "formalization_status": "Partly checked",
-      "scope": "CertifiedReading.realizedCofinal and realizedSpectra verify the exact ranks under certified closure with concrete PR cuts/products/sums and ω^ω. ProofOutputRanks verifies exact proof-output minima in a sound finite-cell calculus; object-theoretic certification and a Stock output adapter remain separate.",
+      "formalization_status": "Checked core",
+      "scope": "StockReadingSpectrum.finiteCofinality, unionCofinality and proofOutputCofinality prove exact cofinal equality for actual accepted finite-order proofs and sound finite-cell output calculus, using literal same-sort proof closure.",
       "source_sha256": "6b70921226b97bb16f778e84ab8c770dc8790843cc75e29854ef83ef6cd5b72b"
     },
     {
@@ -947,8 +960,8 @@
       "source": "05-reading-strategies/manuscript.tex",
       "line": 655,
       "statement": "[All values occur]\\label{cor:spectra}\nOver all $D$ with $\\Z_k\\vdash\\WO(D)$, the pairs $(B(D),U(D))$ are\nexactly those given by \\eqref{eq:pair} with $2\\le B<\\alpha_k$. The\nvalues of $U(D)$ are exactly the ordinals in $[\\omega,\\alpha_k)$.",
-      "formalization_status": "Partly checked",
-      "scope": "CertifiedReading.realizedSpectra and ReadingSpectrum actual ordinal spectra use concrete PR cut/product/finite-sum presentations under explicit certificate closure. The named object-theory admissibility of all constructors remains separately scoped.",
+      "formalization_status": "Checked core",
+      "scope": "StockReadingSpectrum.finiteSpectra and unionSpectra prove the exact ordinal intervals with actual finite-order arithmetic proof acceptance; batchEq and singleEq give the simultaneous rank formula.",
       "source_sha256": "6b70921226b97bb16f778e84ab8c770dc8790843cc75e29854ef83ef6cd5b72b"
     },
     {
@@ -1027,7 +1040,7 @@
       "statement": "\\label{prop:trace-reduction}\nFix a primitive-recursive predicate $\\operatorname{Accept}(p)=1$.\nSuppose in $\\PRA$, conditional on acceptance, the designated\ninitial state and legal initial prefix satisfy a primitive-recursive\ninvariant $I(p,s,w)$ including compatibility of state with history.\nFor every such configuration assume $\\PRA$ proves that the\ndesignated step is a transition of $K$ at its designated legal digit,\nthat the appended history and next state are compatible, and that\n$I$ holds again. Let the launch, step, digit, and list functions\nbe primitive recursive. Then there is a primitive-recursive\nmap $F(p,n)$ with\n\\[\n\\PRA\\vdash\\operatorname{Accept}(p)=1\\ \\longrightarrow\\\n F(p,n+1)<_K F(p,n),\n\\]\nwhere $<_K$ is the numerical extension-first lexicographic comparison\non legal words.",
       "formalization_status": "Checked core",
       "scope": "`Aperture.PRA.TraceReduction.Protocol.byAppend` constructs the actual literal empty-context PRA descent derivation from the stated local invariant and append derivations, using reverse-history plus length PR encoding and the original forward comparator.",
-      "source_sha256": "f2e04deca40b2e4fbf04fc3da14494c990e2702ede718ff9047308a1dcc0896e"
+      "source_sha256": "74d07c96ee160596ee611c28a905b6e6cdee428f21c67bfbd5d98d0d0687302d"
     }
   ]
 }
