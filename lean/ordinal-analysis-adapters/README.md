@@ -45,10 +45,10 @@ estimates, not the current matrix).
 |---|---|
 | PRA | [Actual quantifier-free source calculus](pra-436/README.md), exact arbitrary-model soundness/completeness. |
 | PA | [ε₀ numerical notation and literal Hilbert certificates](pa-436/README.md); [ordinary ordinals, fundamental sequences and bounded cut elimination](pa-mathlib-436/README.md); [arbitrary-arity PR arithmetic formulas](../pa-logic/PALogic/PRRepresentation.lean). |
-| RCA₀, WKL₀, finite induction fragments | [Effective ω^ω/finite ω-tower notation cutoffs](pa-436/README.md). Source proof-transfer adapters remain a separate task. |
+| RCA₀, WKL₀, finite induction fragments | [Effective ω^ω/finite ω-tower notation cutoffs](pa-436/README.md). [Actual source proof checkers, numerical codecs and coded-model soundness](rca0-wkl0-436/README.md). Ordinal proof transfer remains separate. |
 | ACA₀ | [Actual arithmetic-comprehension Hilbert calculus and certificate checker](aca0-436/README.md); [ε₀ notation](pa-436/README.md). |
-| ATR₀ | [Actual Γ₀ Veblen notation](veblen-436/README.md), PR legality, comparison, operations, fundamental sequences and exhaustion. |
-| Π¹₁-CA₀ classical notation | [Effective finite-index Buchholz cuts and countable union](parameter-free-readers-436/README.md); [independent ordinary ψ interpretation](buchholz-mathlib-436/README.md). Not the full object-theory calibration. |
+| ATR₀ | [Actual Γ₀ Veblen notation](veblen-436/README.md), PR legality, comparison, operations, fundamental sequences and exhaustion; [actual ATR₀ source checker and coded-model soundness](analytical-436/README.md). |
+| Π¹₁-CA₀ classical notation | [Effective finite-index Buchholz cuts and countable union](parameter-free-readers-436/README.md); [independent ordinary ψ interpretation](buchholz-mathlib-436/README.md). [Actual Π¹₁-CA₀ source checker and coded-model soundness](analytical-436/README.md). Not the full object-theory calibration. |
 | Π¹₁-CA + BI | [Actual textbook licensed infinitary proof theory](buchholz-proof-theory-436/README.md): embedding, cut-free proof existence, collapse and Π⁰₂ witness bounds. Distinct from Π¹₁-CA₀. |
 | KP (Bachmann–Howard benchmark) | [Exact independent ordinary ψ interval](buchholz-mathlib-436/README.md) with PR comparator and fundamental sequences; not a new literal KP proof-calculus theorem. |
 | Goodstein application | [Exact ε₀ descent, Hardy bounds and coded-model theorem](goodstein-mathlib-436/README.md). |
