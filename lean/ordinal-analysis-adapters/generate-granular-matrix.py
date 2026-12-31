@@ -315,6 +315,30 @@ for key,name in {
     "Realization.FormulaCodec":"formulaCodec",
     "Realization.JudgmentCodec":"judgmentCodec",
 }.items(): evidence(key,"ACA",exact_laver(aca_codecs,name).replace("[✓]","[✓ numerical]"))
+rca_cert="rca0-wkl0-436/OrdinalAnalysisAdaptersRCA0WKL0436/Certificates.lean"
+rca_codecs="rca0-wkl0-436/OrdinalAnalysisAdaptersRCA0WKL0436/Codecs.lean"
+for col in ["RCA","WKL"]:
+    for key,name in {
+        "Derivation.CheckerAccepts":"checkerAccepts",
+        "Derivation.CheckerRecognizes":"checkerRecognizes",
+        "Derivation.CheckerExact":"checkerExact",
+        "Derivation.CheckerHostSound":"checkerHostSound",
+        "Derivation.MaterializationSound":"materializationSound",
+        "Derivation.MaterializationComplete":"materializationComplete",
+        "Derivation.DerivationSound":"derivationSound",
+        "Derivation.HostCompleteness":"hostCompleteness",
+        "Derivation.HostReification":"hostReification",
+        "Derivation.LiteralProofExists":"literalProofExists",
+        "Derivation.ImplicitObjectSoundness":"implicitObjectSoundness",
+        "Derivation.ClosedFormulaMeaning":"formulaMeaning",
+        "Derivation.SemanticSoundness":"semanticSoundness",
+        "Derivation.FixedModelSoundness":"fixedModelSoundness",
+    }.items(): evidence(key,col,exact_laver(rca_cert,name).replace("[✓]","[✓ Hilbert]"))
+    for key,name in {
+        "Realization.ProofCodec":"proofCodec",
+        "Realization.FormulaCodec":"formulaCodec",
+        "Realization.JudgmentCodec":"judgmentCodec",
+    }.items(): evidence(key,col,exact_laver(rca_codecs,name).replace("[✓]","[✓ numerical]"))
 buchholz_union = "parameter-free-readers-436/OrdinalAnalysisAdaptersParameterFree436/FiniteUnion.lean"
 evidence("Realization.RawArithmeticDecision","PiCA",exact_laver("parameter-free-readers-436/OrdinalAnalysisAdaptersParameterFree436/FiniteCuts.lean","cutEffective").replace("[✓]","[✓ Buchholz cut]")+" / "+exact_laver(buchholz_union,"countableEffective").replace("[✓]","[✓ finite-index union]"))
 evidence("Notation.OrderIsomorphism","PiCA",exact_laver(buchholz_union,"countableProvidesIso").replace("[✓]","[✓ finite-index union]"))

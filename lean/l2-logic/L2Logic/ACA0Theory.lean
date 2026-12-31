@@ -61,9 +61,11 @@ inductive Derives (T : L2.Form→Prop) : L2.Form→Prop where
 def Valid (R : CodedOmega.Real) (p : L2.Form) : Prop :=
   ∀ (a : Env) (b : IndexEnv Nat), p.holdsIndexed (CodedOmega.member R) a b
 
-theorem axiomSound {R S : CodedOmega.Real} (h : CodedOmega.Compositional R S)
-    (comp : CodedOmega.ModelArithmeticComprehension S) {p : L2.Form}
-    (d : Axiom p) : Valid R p := by
+/-- Only the particular comprehension instance, if any, is used. -/
+theorem axiomSoundUnder {R : CodedOmega.Real}
+    {p : L2.Form} (d : Axiom p)
+    (comp : ∀ x X q, p=CodedOmega.arithCA x X q → IsArith q →
+      X∉q.freeSetVars → Valid R (CodedOmega.arithCA x X q)) : Valid R p := by
   cases d with
   | k1 _ _ =>
     exact fun _ _ hp _ => hp
@@ -125,7 +127,13 @@ theorem axiomSound {R S : CodedOmega.Real} (h : CodedOmega.Compositional R S)
     | succ n ih => exact hstep n ih
 
   | arithComp x X p ha fresh =>
-    exact Indexed.indexedValid_of_coded h (fun a b=>comp p ha a b x X fresh)
+    exact comp x X p rfl ha fresh
+
+theorem axiomSound {R S : CodedOmega.Real} (h : CodedOmega.Compositional R S)
+    (comp : CodedOmega.ModelArithmeticComprehension S) {p : L2.Form}
+    (d : Axiom p) : Valid R p :=
+  axiomSoundUnder d (fun x X q _ ha fresh =>
+    Indexed.indexedValid_of_coded h (fun a b=>comp q ha a b x X fresh))
 
 theorem sound {R S : CodedOmega.Real} (h : CodedOmega.Compositional R S)
     (comp : CodedOmega.ModelArithmeticComprehension S)
