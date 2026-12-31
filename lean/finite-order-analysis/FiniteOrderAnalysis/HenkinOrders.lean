@@ -6,3 +6,5 @@ import FiniteOrderAnalysis.HenkinIndexedRows
 import FiniteOrderAnalysis.HenkinTransfiniteRecursion
 import FiniteOrderAnalysis.HenkinCollapseWellFounded
 import FiniteOrderAnalysis.HenkinNuCollapse
+
+import FiniteOrderAnalysis.HenkinVisiblePadding

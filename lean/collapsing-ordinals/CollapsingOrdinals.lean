@@ -5,3 +5,5 @@ import CollapsingOrdinals.SingleBH
 import CollapsingOrdinals.Syntax
 import CollapsingOrdinals.Boundary
 import CollapsingOrdinals.Marker
+
+import CollapsingOrdinals.Insertion
