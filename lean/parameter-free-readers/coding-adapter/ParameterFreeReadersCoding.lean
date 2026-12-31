@@ -47,3 +47,6 @@ import ParameterFreeReadersCoding.StandardAtomicRoster
 import ParameterFreeReadersCoding.RuntimeAtomCombined
 
 import ParameterFreeReadersCoding.VirtualTypedSource
+
+import ParameterFreeReadersCoding.DependencyGroupedSource
+import ParameterFreeReadersCoding.HighHeadCounterexample
