@@ -49,3 +49,5 @@ import OrdinalAnalysis.AggregateEnumeration
 import OrdinalAnalysis.OrdinaryBH
 
 import OrdinalAnalysis.IndexedReindex
+
+import OrdinalAnalysis.OrdinaryBHImage

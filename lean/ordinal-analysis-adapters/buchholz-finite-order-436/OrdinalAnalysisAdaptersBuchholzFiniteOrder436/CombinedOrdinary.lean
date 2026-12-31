@@ -1,4 +1,5 @@
 import OrdinalAnalysisAdaptersBuchholzFiniteOrder436.CombinedLabelRealization
+import OrdinalAnalysis.OrdinaryBHImage
 import OrdinalAnalysisAdaptersBuchholzMathlib436.ExtendedBHCollapse
 set_option autoImplicit false
 set_option linter.style.haveILetI false
@@ -40,7 +41,7 @@ theorem fixedOrdinaryEval (g n : Nat) (G : Grammar (Codes.combined g n))
         (((CutFunctor g n).map (fixedOrdinaryEmbedding g n G H)).embed ((fixedSyntax g n G).label a)) :=
   (fixedSyntax g n G).embedEval _ a
 
-private theorem countedIndex (I : RelationalOrder.{0}) (hI : Countable I.Carrier)
+theorem countedIndex (I : RelationalOrder.{0}) (hI : Countable I.Carrier)
     (F : I.Carrier→OrderFunctor.{0}) (hF : ∀ i,CountablePreservation (F i)) :
     CountablePreservation (OrderFunctor.indexedSum I F) := by
   intro A hA
@@ -49,7 +50,7 @@ private theorem countedIndex (I : RelationalOrder.{0}) (hI : Countable I.Carrier
   change Countable (PSigma (fun i : I.Carrier=>(F i).obj A |>.Carrier))
   infer_instance
 
-private theorem countedSum {F G : OrderFunctor.{0}} (hF : CountablePreservation F) (hG : CountablePreservation G) :
+theorem countedSum {F G : OrderFunctor.{0}} (hF : CountablePreservation F) (hG : CountablePreservation G) :
     CountablePreservation (F.binarySum G) := by
   apply countedIndex
   · change Countable (ULift Bool)
@@ -57,7 +58,7 @@ private theorem countedSum {F G : OrderFunctor.{0}} (hF : CountablePreservation 
   · intro i
     cases h : i.down <;> simp [hF,hG]
 
-private theorem countedHistory (P : List Nat→Prop) : CountablePreservation (DecoratedHistory.language P) := by
+theorem countedHistory (P : List Nat→Prop) : CountablePreservation (DecoratedHistory.language P) := by
   intro A hA
   letI := hA
   have hAlphabet : Countable (DecoratedHistory.Alphabet A) := by
@@ -125,28 +126,9 @@ theorem fixedOrdinaryActualImage (g n : Nat) (x : ambientOrd.Carrier) :
 least closed ordinary collapse image are genuinely order-isomorphic. -/
 def fixedOrdinaryIso (g n : Nat) :
     Capability.Notation.OrderIsomorphism (OrdinaryBH.Syntax.totalOrder (FixedNumerical g n))
-      (OrdinaryBH.Syntax.totalOrder (fixedImageOrder g n)) where
-  forward := {
-    embed:=fun a=>⟨⟨(fixedOrdinaryActual g n).embed a.val,
-      (fixedOrdinaryActualImage g n _).mp ⟨a.val,rfl⟩⟩,trivial⟩
-    injective:=by
-      intro a b h
-      apply Subtype.ext
-      apply (fixedOrdinaryActual g n).injective
-      exact congrArg (fun z=>z.val.val) h
-    exact:=fun a b=>(fixedOrdinaryActual g n).exact a.val b.val }
-  inverse:=fun x=>⟨Classical.choose ((fixedOrdinaryActualImage g n x.val.val).mpr x.val.property),trivial⟩
-  leftInverse:=by
-    intro a
-    apply Subtype.ext
-    apply (fixedOrdinaryActual g n).injective
-    exact Classical.choose_spec ((fixedOrdinaryActualImage g n ((fixedOrdinaryActual g n).embed a.val)).mpr
-      ((fixedOrdinaryActualImage g n _).mp ⟨a.val,rfl⟩))
-  rightInverse:=by
-    intro x
-    apply Subtype.ext
-    apply Subtype.ext
-    exact Classical.choose_spec ((fixedOrdinaryActualImage g n x.val.val).mpr x.val.property)
+      (OrdinaryBH.Syntax.totalOrder (fixedImageOrder g n)) :=
+  (fixedSyntax g n (combinedGrammar g n)).leastClosedIso (fixedAmbient g n)
+    (fixedSyntaxSurj g n (combinedGrammar g n))
 
 def fixedSeparatorCode (g n : Nat) : (FixedNumerical g n).Carrier :=
   (fixedRawArguments g n (combinedGrammar g n)).code Extended.separator
