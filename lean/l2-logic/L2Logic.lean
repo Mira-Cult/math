@@ -25,3 +25,5 @@ import L2Logic.BetaCongruence
 import L2Logic.BetaExtension
 import L2Logic.PRGraphTransport
 import L2Logic.PRGraphTotality
+
+import L2Logic.PRGraphCoherence
