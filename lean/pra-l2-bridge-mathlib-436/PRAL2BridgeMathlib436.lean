@@ -7,3 +7,6 @@ import PRAL2BridgeMathlib436.LiteralProofValueTransport
 
 import PRAL2BridgeMathlib436.LiteralAxiomPropositional
 import PRAL2BridgeMathlib436.LiteralSoundnessInduction
+
+import PRAL2BridgeMathlib436.LiteralArithmeticRows
+import PRAL2BridgeMathlib436.LiteralCertificateSoundness

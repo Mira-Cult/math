@@ -1,0 +1,2 @@
+import PRALogic.ModelArithmetic
+register_simp_attr clock_model

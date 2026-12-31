@@ -106,7 +106,13 @@ and the intrinsic `GradedClocks.ArrowFloor.Scripts.scriptLower`
 embeds those trees in the physical clock through the actual
 pick/bind/feed operations, identity guards, two-call numeral loop,
 and observed numerical gate. At positive build allowance the
-forbidden seal/replay digits really block. The PA(B) fixed-width
-well-order proof and matching upper calibration are a distinct
-mathematical obligation; these checked lower results do not
-assert them.
+forbidden seal/replay digits really block. The separate [arithmetic-model upper](../graded-clock-arithmetic/README.md)
+proves the literal least-element assertion in every arithmetic model
+with first-order induction and predicate parameters. It does not yet
+extract an accepted object derivation.
+
+The optional ArrowFloorUpperTransfer module proves physicalHistoryBound
+and calibratedFromHistory: the full and prompt ranks are bounded by
+the exact padded numerical history type, and the three suprema equal
+ε₀ whenever each of those history types is bounded by ε₀. The latter
+ordinal premise is explicit; no unconditional kernel upper is claimed.
