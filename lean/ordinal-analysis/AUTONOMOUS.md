@@ -85,14 +85,21 @@ type `OrdinalAssignment Input N`, or `PartialOrdinalAssignment Input N`
 on an input space allowing malformed data. None of these types asserts
 an unproved well-foundedness or computability theorem.
 
-For the essential notation-system obligations, use
-[VerifiedOrdinalNotation](OrdinalAnalysis/VerifiedNotation.lean) with the
-selected numerical ABI. This is a convenience bundle of strict linearity,
-well-foundedness, canonical raw encoding, and exact numerical legality and
-comparison. The comparison order on legal expressions gives their
-canonical ordinal positions; optional ordinal operations, fundamental
-sequences, exact independent interpretation, and proof assignment retain
-their individual capability contracts. A bare presentation is not a
+The [WellOrderedNotation and EffectiveWellOrderedNotation typeclasses](OrdinalAnalysis/VerifiedNotation.lean)
+are convenience bundles rather than new capability IDs. The first
+establishes strict linearity and well-foundedness. The second extends
+it with the selected numerical ABI, canonical raw encoding, and exact
+numerical legality and comparison. A consumer of the weaker class can
+automatically use a stronger instance in scope. Multiple independently
+chosen notations (and numerical ABIs) are distinct class parameters;
+for alternatives with the same parameters, use a local instance or
+the explicit dictionary API. The theorem `compare_agree` verifies
+that all correct implementations agree on typed legal comparisons,
+even across different ABIs. The generic [Provides interface](OrdinalAnalysis/Adapters.lean)
+also supports any individual capability, without global overlapping
+instances. The comparison order on legal expressions gives their
+canonical ordinal positions; optional operations and proof assignments
+retain their individual contracts. A bare presentation is not a
 verified notation system.
 
 ## Open terms and the derivative
