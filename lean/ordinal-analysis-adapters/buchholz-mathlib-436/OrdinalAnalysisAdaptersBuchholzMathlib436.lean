@@ -1,0 +1,1 @@
+import OrdinalAnalysisAdaptersBuchholzMathlib436.CNF

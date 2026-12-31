@@ -109,3 +109,14 @@ This checks the executable syntax and grade discipline, but the full
 semantic simulation of the closed CPS reader as a first-failure
 strategy and the full finite-ID arithmetic proof producer are not
 claimed complete.
+
+## Countable conventional Buchholz union
+
+[BuchholzFiniteUnion.lean](ParameterFreeReaders/BuchholzFiniteUnion.lean)
+proves global well-foundedness for every legal countable word below
+D₁0 with arbitrary finite indices, by its occurrence in a finite
+fresh-marker cut. Each fresh-marker cut has its own natural cofinal
+tower sequence. Limit words and successors are characterized in the
+intrinsic syntax. The [coding adapter](coding-adapter/ParameterFreeReadersCoding/BuchholzFiniteUnion.lean)
+provides exact PR recognition and comparison, plus a computable
+increasing cofinal sequence at every nonzero limit by code scanning.

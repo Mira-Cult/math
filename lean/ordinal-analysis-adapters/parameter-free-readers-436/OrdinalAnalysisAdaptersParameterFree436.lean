@@ -1,1 +1,2 @@
 import OrdinalAnalysisAdaptersParameterFree436.FiniteCuts
+import OrdinalAnalysisAdaptersParameterFree436.FiniteUnion

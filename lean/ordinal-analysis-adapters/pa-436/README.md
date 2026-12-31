@@ -16,3 +16,8 @@ the finite ω-tower family for induction fragments.
 theory-ordinal identifications and proof reductions are separate
 calibration/justification contracts. Build with Lean 4.36.0:
 `lake build` (94 jobs passed).
+
+The same module also exposes `normedCutElimination`: an actual cut-free
+derivation with resulting height obtained by iterated omega exponentiation,
+exact original sequent and parameter, and cut rank zero. It does not
+constitute a primitive-recursive proof-code printer.
