@@ -2,3 +2,4 @@ import OrdinalAnalysisAdaptersPAMathlib436.Fundamental
 import OrdinalAnalysisAdaptersPAMathlib436.CutElimination
 
 import OrdinalAnalysisAdaptersPAMathlib436.TowerExhaustion
+import OrdinalAnalysisAdaptersPAMathlib436.IntrinsicCNF

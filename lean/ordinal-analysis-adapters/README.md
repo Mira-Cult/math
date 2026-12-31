@@ -10,22 +10,22 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**219 independent capability IDs; 325 populated theory-profile cells.**
+**219 independent capability IDs; 386 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
 | PRA | 2 | 0 | 2 |
-| PA (ε₀) | 35 | 3 | 38 |
-| RCA₀ | 33 | 3 | 36 |
-| WKL₀ | 33 | 3 | 36 |
-| ACA₀ | 41 | 3 | 44 |
-| ATR₀ | 33 | 3 | 36 |
-| Π¹₁-CA₀ | 34 | 3 | 37 |
+| PA (ε₀) | 44 | 3 | 47 |
+| RCA₀ | 40 | 3 | 43 |
+| WKL₀ | 40 | 3 | 43 |
+| ACA₀ | 50 | 3 | 53 |
+| ATR₀ | 40 | 3 | 43 |
+| Π¹₁-CA₀ | 41 | 3 | 44 |
 | Π¹₁-CA + BI | 3 | 0 | 3 |
-| KP (BH benchmark) | 10 | 0 | 10 |
+| KP (BH benchmark) | 17 | 0 | 17 |
 | Zₖ / Zω clock | 20 | 1 | 21 |
-| Zₖ / Zω Laver | 30 | 2 | 32 |
-| Zₖ / Zω collapse | 28 | 2 | 30 |
+| Zₖ / Zω Laver | 31 | 2 | 33 |
+| Zₖ / Zω collapse | 35 | 2 | 37 |
 
 Counts report linked evidence at its stated scopes, rather than a completeness score. A mixed cell counts once as checked; the full matrix separates the additional paper claim. Cross-cutting and component profiles are tabulated separately.
 <!-- PROFILE SUMMARY END -->
@@ -44,9 +44,9 @@ estimates, not the current matrix).
 | Analysis | Main verified interfaces |
 |---|---|
 | PRA | [Actual quantifier-free source calculus](pra-436/README.md), exact arbitrary-model soundness/completeness. |
-| PA | [ε₀ numerical notation and literal Hilbert certificates](pa-436/README.md); [ordinary ordinals, fundamental sequences and bounded cut elimination](pa-mathlib-436/README.md); [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean); [arbitrary-arity PR arithmetic formulas](../pa-logic/PALogic/PRRepresentation.lean). |
+| PA | [ε₀ numerical notation and literal Hilbert certificates](pa-436/README.md); [ordinary ordinals, fundamental sequences and bounded cut elimination](pa-mathlib-436/README.md); [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean); [canonical operator grammar and symbolic comparison](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/IntrinsicCNF.lean); [arbitrary-arity PR arithmetic formulas](../pa-logic/PALogic/PRRepresentation.lean). |
 | RCA₀, WKL₀, finite induction fragments | [Effective ω^ω/finite ω-tower notation cutoffs](pa-436/README.md). [Actual source proof checkers, numerical codecs and coded-model soundness](rca0-wkl0-436/README.md). [Exact finite-power exhaustion and operations on the same ω^ω carrier](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean). Ordinal proof transfer remains separate. |
-| ACA₀ | [Actual arithmetic-comprehension Hilbert calculus and certificate checker](aca0-436/README.md); [ε₀ notation](pa-436/README.md), [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean). |
+| ACA₀ | [Actual arithmetic-comprehension Hilbert calculus and certificate checker](aca0-436/README.md); [ε₀ notation](pa-436/README.md), [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean), [canonical operator grammar](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/IntrinsicCNF.lean). |
 | ATR₀ | [Actual Γ₀ Veblen notation](veblen-436/README.md), PR legality, comparison, operations, fundamental sequences and exhaustion; [actual ATR₀ source checker and coded-model soundness](analytical-436/README.md). |
 | Π¹₁-CA₀ classical notation | [Effective finite-index Buchholz cuts and countable union](parameter-free-readers-436/README.md); [independent ordinary ψ interpretation, including the full-alphabet ψ₀(Ωω) identity](buchholz-mathlib-436/README.md). [Actual Π¹₁-CA₀ source checker and coded-model soundness](analytical-436/README.md). [Literal well-ordering proofs for all positive finite Buchholz cuts](buchholz-pi11-proof-436/README.md). Not the full all-reader upper calibration. |
 | Π¹₁-CA + BI | [Actual textbook licensed infinitary proof theory](buchholz-proof-theory-436/README.md): embedding, cut-free proof existence, collapse and Π⁰₂ witness bounds. Distinct from Π¹₁-CA₀. |

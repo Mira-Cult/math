@@ -135,4 +135,16 @@ def Capability.Notation.fundamental_ofSeparate {Code : Type u} {O : Order Code} 
     Capability.Notation.FundamentalSequence O isLimit :=
   ⟨seq,below,increasing,cofinal⟩
 
+/-- An actual order isomorphism supplies a cofinal embedding on the very
+same two carriers: no distinct effective map, rank function, or calibration
+claim is introduced. -/
+def Capability.Notation.cofinal_ofOrderIsomorphism {A : Type u} {B : Type v}
+    {O : Order A} {P : Order B} (I : Capability.Notation.OrderIsomorphism O P) :
+    Capability.Notation.CofinalEmbedding O.lt P.lt :=
+  ⟨I.forward, fun b => ⟨I.inverse b, Or.inl (I.rightInverse b).symm⟩⟩
+
+theorem Capability.Notation.hostExists_ofOrderIsomorphism {A : Type u} {B : Type v}
+    {O : Order A} {P : Order B} (I : Capability.Notation.OrderIsomorphism O P) :
+    Capability.Notation.HostEmbeddingExists O.lt P.lt := ⟨I.forward⟩
+
 end OrdinalAnalysis
