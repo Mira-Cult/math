@@ -37,3 +37,4 @@ import OrdinalAnalysis.RankDiagonal
 
 import OrdinalAnalysis.Autonomous
 import OrdinalAnalysis.VerifiedNotation
+import OrdinalAnalysis.EffectiveSingle

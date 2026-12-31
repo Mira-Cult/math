@@ -51,3 +51,21 @@ repository's arity-indexed numerical syntax.
 For a focused build, obtain the cache for `Mathlib.Computability.Halting`
 and `Mathlib.Computability.Primrec.List`, then run
 `lake build OrdinalAnalysisMathlib.HaltingPivot`.
+
+## Effective reading and recurrent costs
+
+[EffectiveOptimality.lean](OrdinalAnalysisMathlib/EffectiveOptimality.lean)
+proves the full oracle-relative restricted optimum for every computable
+copy of omega+1, using the actual strategy computation relation. It
+selects a rank-two batch strategy when the oracle computes a bound on
+finite positions; otherwise it proves the omega lower bound and gives
+an effective strategy attaining it. The ordinary effective singleton
+minimum is omega. [ReadingRecurrent.lean](OrdinalAnalysisMathlib/ReadingRecurrent.lean)
+gives the exact recurrence conditions. [ReadingOrders](OrdinalAnalysisMathlib/ReadingOrders.lean),
+[ReadingSpectrum](OrdinalAnalysisMathlib/ReadingSpectrum.lean) and
+[NumericalReindex](OrdinalAnalysisMathlib/NumericalReindex.lean) provide
+host primitive-recursive numerical order operations and exact spectra
+under independently stated attained-order closure data.
+Object-theory admissibility of those operations remains a separate proof.
+The [mathematical examples](../ordinal-analysis-examples/) include the
+literal timestamp-block specialization.

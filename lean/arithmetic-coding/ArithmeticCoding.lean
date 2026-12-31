@@ -4,3 +4,6 @@ import ArithmeticCoding.PrimitiveOps
 import ArithmeticCoding.Word
 import ArithmeticCoding.Numeric
 import ArithmeticCoding.PRCode
+import ArithmeticCoding.FastPairing
+import ArithmeticCoding.FastProgramIndex
+import ArithmeticCoding.ProgramDecode

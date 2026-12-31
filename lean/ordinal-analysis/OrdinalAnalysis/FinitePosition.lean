@@ -130,6 +130,103 @@ theorem findFailure_correct {lt : Nat → Nat → Prop} [DecidableRel lt]
     rw [lookup_values f hj1,lookup_values f hj0] at sound
     simpa using sound
 
+/-- The first successful bounded scan result is a genuine failure,
+both endpoints lie in the scanned prefix, and every earlier edge passes. -/
+theorem findFailure_first {lt : Nat→Nat→Prop} [DecidableRel lt]
+    (f : Nat→Nat) (n i : Nat) (h : findFailure lt ((List.range n).map f)=some i) :
+    i+1<n ∧ ¬lt (f (i+1)) (f i) ∧ ∀ j, j<i → lt (f (j+1)) (f j) := by
+  rw [findFailure,List.find?_eq_some_iff_getElem] at h
+  obtain ⟨sound,j,hj,eq,prior⟩ := h
+  simp only [List.length_map,List.length_range] at hj
+  have e : j=i := by simpa using eq
+  subst j
+  have hi₁ : i+1<n := by omega
+  have hi₀ : i<n := by omega
+  refine ⟨hi₁,by simpa [List.getElem?_map,List.getElem?_range,hi₁,hi₀] using sound,?_⟩
+  intro k hk
+  have hk₁ : k+1<n := by omega
+  have hk₀ : k<n := by omega
+  have hp := prior k hk
+  simpa [List.getElem?_map,List.getElem?_range,hk₁,hk₀] using hp
+
+/-- The actual bounded search never uses the default result under the
+finite-position promise. -/
+theorem findFailure_exists {lt : Nat→Nat→Prop} [DecidableRel lt]
+    (D : OmegaCopy lt) (b : Nat→Nat)
+    (bound : ∀ x, x≠D.top → D.position x≤b x) (f : Nat→Nat) :
+    ∃ i, findFailure lt ((List.range (b (f 1)+3)).map f)=some i := by
+  obtain ⟨i,hi,fail⟩ := fail_within D b bound f
+  cases h : findFailure lt ((List.range (b (f 1)+3)).map f) with
+  | some j => exact ⟨j,rfl⟩
+  | none =>
+    unfold findFailure at h
+    have missing := List.find?_eq_none.mp h i (by simp; omega)
+    have hi1 : i+1<b (f 1)+3 := by omega
+    have hi0 : i<b (f 1)+3 := by omega
+    rw [lookup_values f hi1,lookup_values f hi0] at missing
+    exact False.elim (missing (by simpa using fail))
+
+/-- Literal transcript record: both addressed position and returned value
+occur at the same index of one actual request/reply pair. -/
+def recorded {lt : Nat→Nat→Prop} (t : (problem lt).Transcript) (i x : Nat) : Prop :=
+  ∃ qr∈t, ∃ k : Nat, (show Batch from qr.1).val[k]?=some i ∧ (show List Nat from qr.2)[k]?=some x
+
+theorem first_output {lt : Nat→Nat→Prop} [DecidableRel lt]
+    (D : OmegaCopy lt) (b : Nat→Nat)
+    (bound : ∀ x, x≠D.top → D.position x≤b x) (f : Nat→Nat)
+    (t : (problem lt).Transcript) (i : Nat) (ht : (problem lt).Reachable (strategy lt b) f t)
+    (ha : strategy lt b t=.answer i) :
+    (¬lt (f (i+1)) (f i) ∧ ∀ j, j<i → lt (f (j+1)) (f j)) ∧
+      recorded t i (f i) ∧ recorded t (i+1) (f (i+1)) := by
+  let t1 : (problem lt).Transcript := [(firstBatch,[f 0,f 1])]
+  let t2 : (problem lt).Transcript := [(firstBatch,[f 0,f 1]),
+    (secondBatch (b (f 1)),(secondBatch (b (f 1))).val.map f)]
+  have only : ∀ u, (problem lt).Reachable (strategy lt b) f u → u=[] ∨ u=t1 ∨ u=t2 := by
+    intro u h
+    induction h with
+    | initial => exact Or.inl rfl
+    | @query u q hr hq ih =>
+      rcases ih with e|e|e
+      · subst u
+        have eq : q=firstBatch := (ReadingProblem.Action.request.inj hq).symm
+        subst q
+        exact Or.inr (Or.inl rfl)
+      · subst u
+        have eq : q=secondBatch (b (f 1)) := (ReadingProblem.Action.request.inj hq).symm
+        subst q
+        exact Or.inr (Or.inr rfl)
+      · subst u; cases hq
+  rcases only t ht with e|e|e
+  · subst t; cases ha
+  · subst t; cases ha
+  · subst t
+    have out : i=(findFailure lt ([f 0,f 1] ++ (secondBatch (b (f 1))).val.map f)).getD 0 :=
+        (ReadingProblem.Action.answer.inj ha).symm
+    rw [values] at out
+    obtain ⟨j,hj⟩ := findFailure_exists D b bound f
+    rw [hj] at out
+    have eq : i=j := out
+    subst i
+    obtain ⟨inside,bad,prior⟩ := findFailure_first f _ j hj
+    have all : ∀ k, k < b (f 1)+3 → recorded t2 k (f k) := by
+      intro k hk
+      rcases k with _|_|k
+      · exact ⟨(firstBatch,[f 0,f 1]),by simp [t2],0,rfl,rfl⟩
+      · exact ⟨(firstBatch,[f 0,f 1]),by simp [t2],1,rfl,rfl⟩
+      · have klt : k<b (f 1)+1 := by omega
+        have addr : (secondBatch (b (f 1))).val[k]?=some (k+1+1) := by
+          change (List.range' 2 (b (f 1)+1))[k]?=_
+          rw [List.getElem?_range' klt]
+          congr 1
+          omega
+        refine ⟨(secondBatch (b (f 1)),(secondBatch (b (f 1))).val.map f),by simp [t2],k,addr,?_⟩
+        rw [List.getElem?_map,addr]
+        rfl
+    exact ⟨⟨bad,prior⟩,all j (by omega),all (j+1) inside⟩
+
+#print axioms findFailure_first
+#print axioms first_output
+
 /-- Actual deterministic finite-batch strategy, with precisely two
 rounds and a finite search in the gathered prefix. No ordinal
 positions need be evaluated by the strategy. -/

@@ -1,6 +1,6 @@
 # Theorem-to-source evidence
 
-This is a guide to the 79 indexed mathematical statements. For the checked library and named formal endpoints, consult Article 7 and the linked workspaces. Status refers to the whole statement at its stated scope. The printed status table is generated from the same reviewed claim index. The living source index may be newer than a previously downloaded PDF.
+This is a guide to the 79 indexed mathematical statements. For the checked library and named formal endpoints, consult Article 7 and the linked workspaces. Status refers to the whole statement at its stated scope. The printed status table is generated from the reviewed claim index. This living source index includes new checks since the current PDF snapshot; regenerate the status table and edition to update the printed results.
 
 The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mathlib/README.md) and [native history-order isomorphism](../../../../lean/laver-algebras/NativePathOrderIso.lean) extend the algebraic results; the [exact numerical marker bridge](../../../../lean/laver-arithmetic-bridge/NativeMarkerClassIso.lean) identifies the actual physical chart's valid numerical block with its intrinsic quotient.
 
@@ -17,17 +17,17 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 
 | Statement | Status | Evidence scope |
 |---|---|---|
-| [Article 1, Theorem 2.1](01-methodology/manuscript.tex#L467) | Paper | Exact Turing-degree separation for comparisons of rank-omega trees. |
-| [Article 1, Theorem 2.2](01-methodology/manuscript.tex#L507) | Paper | Structural reader comparison via decreasing labels. |
-| [Article 1, Proposition 3.2](01-methodology/manuscript.tex#L660) | Paper | Uniform finite-bound obstruction after one reply. |
-| [Article 1, Theorem 4.1](01-methodology/manuscript.tex#L859) | Paper | Computability depends on the presentation of omega+1. |
-| [Article 1, Proposition 4.3](01-methodology/manuscript.tex#L944) | Paper | Exact labelling criterion. |
+| [Article 1, Theorem 2.1](01-methodology/manuscript.tex#L467) | Checked core | ComparisonPR.literalComparisonEdges/literalCommonLabel, ComparisonRanks.exactRoot/exactRanks, and ComparisonDegree.comparisonAndLabelsDegree verify the concrete two-question trees, common labels and oracle-degree separation. |
+| [Article 1, Theorem 2.2](01-methodology/manuscript.tex#L507) | Partly checked | ChronologicalReaderRank.readerRootRank verifies the exact ordinary rank and terminal failure; Readers.converts gives both explicit finite-history transformations. A separate literal relative-PR numerical realization of the transformation remains. |
+| [Article 1, Proposition 3.2](01-methodology/manuscript.tex#L660) | Partly checked | GeneralComparison.FirstBound.compare, IntoQ.label and converts verify the three-way bound/comparison/label conversions on actual histories; independent raw relative-PR encodings remain separate. |
+| [Article 1, Theorem 4.1](01-methodology/manuscript.tex#L859) | Checked core | BlockDegree.actualBlockIsomorphism, literalBlockPresentation, literalBlockLabel and embeddingDegree prove the actual timestamp-block presentation and oracle embedding degree. |
+| [Article 1, Proposition 4.3](01-methodology/manuscript.tex#L944) | Partly checked | ExactCover, CoverSearch, DomainExtension and TerminatingSearch verify local coverage, exact ranks, comparison construction and executable terminating search. Explicit general recursive realization of the supplied checkers remains separately scoped. |
 | [Article 1, Proposition 4.4](01-methodology/manuscript.tex#L1036) | Paper | Sharp controlled length bound. |
 | [Article 1, Proposition 5.1](01-methodology/manuscript.tex#L1134) | Partly checked | `ListingOrder` and `ListingCalibration` verify the certified sum order, prefix/cofinal embeddings and exact ambient calibration; literal PR bounded evaluators and exact numerical witnesses remain separate. |
-| [Article 1, Proposition 5.2](01-methodology/manuscript.tex#L1212) | Paper | Initial-segment realization with stated presentation hypotheses. |
+| [Article 1, Proposition 5.2](01-methodology/manuscript.tex#L1212) | Checked core | PresentationIntervals.cutType and entireInterval prove the literal PR predecessor-cut construction and exact interval under the stated certified-family closure assumption. |
 | [Article 1, Proposition 5.3](01-methodology/manuscript.tex#L1270) | Paper | Matching upper and strategy lower bounds. |
-| [Article 1, Proposition 5.4](01-methodology/manuscript.tex#L1307) | Paper | No uniform effective exact rank selector. |
-| [Article 1, Proposition 6.2](01-methodology/manuscript.tex#L1473) | Paper | Finite private-work bound. |
+| [Article 1, Proposition 5.4](01-methodology/manuscript.tex#L1307) | Checked core | ExactSelectionPR.uniformLiteralFanChecker, rawAdmissionAndBranch, exactFan and ExactSelectionComputability.exactSelectionDegree verify one uniform literal PR family and exact oracle selector degree. |
+| [Article 1, Proposition 6.2](01-methodology/manuscript.tex#L1473) | Checked core | PrivateWorkRank.fullRankBound and sharpRootedTrees prove the ordinary ordinal upper/lower and strict sharp bound, attained cofinally by genuine countable rooted trees. |
 | [Article 1, Proposition 7.1](01-methodology/manuscript.tex#L1678) | Paper | Weak-base witness implication. |
 | [Article 1, Corollary 7.3](01-methodology/manuscript.tex#L1750) | Paper | Externally equal presentations with different provable segments. |
 | [Article 1, Theorem 7.4](01-methodology/manuscript.tex#L1875) | Imported | Walsh's theorem (Article 1, exact cited locator). |
@@ -35,8 +35,8 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 | [Article 1, Proposition 9.1](01-methodology/manuscript.tex#L2226) | Paper | Unprovability of the whole exact ceiling. |
 | [Article 1, Proposition 9.2](01-methodology/manuscript.tex#L2247) | Paper | Uniform closure grammar lies below the exact ceiling. |
 | [Article 1, Proposition 9.3](01-methodology/manuscript.tex#L2310) | Paper | No single internally typed cofinal evaluator. |
-| [Article 1, Proposition 9.4](01-methodology/manuscript.tex#L2362) | Paper | Extensional comparison undecidable. |
-| [Article 1, Proposition 9.5](01-methodology/manuscript.tex#L2386) | Paper | No effective extensional majorant below ceiling. |
+| [Article 1, Proposition 9.4](01-methodology/manuscript.tex#L2362) | Checked core | OrbitValues.omegaSwitch, noOrdinalEquality and noOrdinalTieBreak prove the actual ordinal-valued halting-dependent bounded-orbit obstruction. |
+| [Article 1, Proposition 9.5](01-methodology/manuscript.tex#L2386) | Checked core | OrbitValues.noExtensionalMajorant verifies the ordinary ordinal obstruction under the precise stated same-grade operator and cofinality hypotheses. |
 | [Article 1, Theorem 9.6](01-methodology/manuscript.tex#L2448) | Partly checked | `OrdinalAnalysis.RankDiagonal`: finite-branch diagonal construction, height and no-label proof; literal PR numerical coding and second linear-order construction remain separate. |
 | [Article 1, Proposition 9.7](01-methodology/manuscript.tex#L2508) | Checked core | `OrdinalProperties.LimitPosition.Halting.concreteLimitObstruction`: actual literal PR comparator, well-founded linear order of lexicographic-triple rank ω³, and no computable classifier (Mathlib halting theorem). |
 | [Article 2, Theorem 1.1](02-graded-clock/manuscript.tex#L256) | Partly checked | Clock equality, certified-order and compiled-reader comparisons: {Calibration.finite}, {omegaLimit}, {strictGrowth}. Unrestricted typed-reader equality: paper proof of Theorem 3.1. |
@@ -85,11 +85,11 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 | [Article 4, Proposition 11.1](04-collapsing-functions/manuscript.tex#L4235) | Paper | Exact continuation substitution profile; extensional comparison obstruction. |
 | [Article 5, Theorem 3.1](05-reading-strategies/manuscript.tex#L175) | Checked core | `OrdinalAnalysisMathlib.ReadingRanks.allInfiniteBatchRank`, `allInfiniteBatchOptimality`, `allInfiniteBatchFirst` prove the exact minimum over every correct deterministic nonempty finite-batch strategy, for every infinite numerical well-order. Canonical block coordinates constructed in `blockCopy`. |
 | [Article 5, Theorem 3.2](05-reading-strategies/manuscript.tex#L212) | Checked core | `SingleRanks.allInfiniteSingleRank`, `allInfiniteSingleOptimality`, `optimalSingleFirst`, `shiftedBlockFormula` give actual exact singleton-family minimum and earliest-failure output, equivalent to B=2+γ and U=ω+γ. |
-| [Article 5, Theorem 4.1](05-reading-strategies/manuscript.tex#L348) | Partly checked | `ReadingRanks.finitePositionExact` verifies exact batch rank two under a supplied upper function; `EffectivePosition.transition`, `bound_of_next`, and `simulate_sound/complete` verify the finite-prefix extraction mechanism; oracle-relative computational realization requires its own proof. |
-| [Article 5, Corollary 4.2](05-reading-strategies/manuscript.tex#L419) | Paper | Exact oracle-relative batch dichotomy for the coded c.e. set example; individual-query optimum remains omega. |
-| [Article 5, Theorem 6.1](05-reading-strategies/manuscript.tex#L528) | Paper | Exact optimal chronology criterion. |
-| [Article 5, Theorem 7.1](05-reading-strategies/manuscript.tex#L598) | Paper | Cofinal family of actual certified orders, independent of the clock compiler. |
-| [Article 5, Corollary 7.2](05-reading-strategies/manuscript.tex#L655) | Paper | Exact minima spectra under the stated order convention. |
+| [Article 5, Theorem 4.1](05-reading-strategies/manuscript.tex#L348) | Checked core | EffectiveOptimality.effectiveBatchDichotomy and effectiveSingleOptimality prove the full actual oracle-relative rank optimum on any computable copy of omega+1; FinitePosition.first_output and EffectiveSingle.first_output verify earliest failure and recorded endpoints. |
+| [Article 5, Corollary 4.2](05-reading-strategies/manuscript.tex#L419) | Checked core | TimestampPresentation.actualTimestampDichotomy specializes the full effective optimum to the actual PR-reindexed timestamp-block copy, using the concrete BlockDegree construction. |
+| [Article 5, Theorem 6.1](05-reading-strategies/manuscript.tex#L528) | Checked core | ReadingRecurrent.batchRecurrent, batchRecurrentPow and singleRecurrent establish the exact ordinary ordinal conditions, with the independently checked chronological and optimal rank formulas. |
+| [Article 5, Theorem 7.1](05-reading-strategies/manuscript.tex#L598) | Partly checked | ReadingSpectrum.cofinalCosts verifies the exact cofinal equality under the attained-order closure premises; ReadingOrders provides literal host PR cut/product constructions. Named-object Z_k proof closure and proof-output strategy bridge remain separate. |
+| [Article 5, Corollary 7.2](05-reading-strategies/manuscript.tex#L655) | Partly checked | ReadingSpectrum.batchSpectrum and singleSpectrum prove exact ordinal spectra under attained-type closure; actual object-theoretic admissibility of the order constructors remains separate. |
 | [Article 5, Proposition 7.3](05-reading-strategies/manuscript.tex#L704) | Checked core | `ReadingRanks.privateBounds` and `privateAbsorption` prove the two bounds and equality under absorption for actual ordinary ordinal well-founded ranks and arbitrary finite delays. |
 | [Article 6, Theorem 1.1](06-parameter-free-readers/manuscript.tex#L161) | Partly checked | Actual parameter-free typed reader ambient accessibility, literal PR legality and padded history comparison, all-step strict descent and the conventional finite Buchholz cuts verified. Object-Π¹₁-CA₀ derivability and exact calibration remain separate. |
 | [Article 6, Theorem 1.2](06-parameter-free-readers/manuscript.tex#L196) | Partly checked | Actual Buchholz finite-index words, guarded accessibility rows, complete host finite-cut induction, and syntactic cutoff cofinality (`finiteCutWF`, `collapsedTowerCofinal`, `freshCutWF`) verified. Finite-ID derivability and ordinal calibration bridges remain separate. |

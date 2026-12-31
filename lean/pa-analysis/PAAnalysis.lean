@@ -1,5 +1,8 @@
 import PAAnalysis.ProofTheory.Bounding
 
+import PAAnalysis.OrdinalCoding
+import PAAnalysis.OrdinalCutoffs
+
 /-! Canonical PA ordinal-analysis leaf. The underlying proof terms are
 the former BeeperPA proof-theory development, now using the one
 shared PALogic source calculus. Legacy declaration namespaces are

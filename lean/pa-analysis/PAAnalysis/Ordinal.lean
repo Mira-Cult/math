@@ -324,11 +324,11 @@ theorem rawAdd_isCNF : (a b : RawE0) → RawE0.isCNF a = true → RawE0.isCNF b 
           have her : RawE0.ltb e1 er = false := ha.1.1
           dsimp only [rawAdd] at hres
           by_cases hlt2 : RawE0.ltb er e2 = true
-          · rw [if_pos hlt2] at hres
+          · rw [ite_eq_left hlt2] at hres
             injection hres with h1 _
             subst h1
             exact hlt
-          · rw [if_neg hlt2] at hres
+          · rw [ite_eq_right hlt2] at hres
             injection hres with h1 _
             subst h1
             exact her
@@ -549,7 +549,7 @@ def fund (a : E0) (n : Nat) : E0 :=
 
 theorem fund_lt {a : E0} (ha : a ≠ 0) (n : Nat) : fund a n < a := by
   change RawE0.ltb (fund a n).val a.val = true
-  simp only [fund, dif_neg ha]
+  simp only [fund, dite_eq_right ha]
   exact (rawFund_props n a.val a.property (fun hv => ha (Subtype.ext hv))).2
 
 @[simp] theorem fund_zero (n : Nat) : fund 0 n = 0 := rfl

@@ -6,6 +6,8 @@ The [detailed comparison of 218 individual capability contracts](GRANULAR_MATRIX
 
 **[Complete guide to all 218 capabilities](CAPABILITY_GUIDE.md)** — plain-language purpose, precise parameters, and actual Lean declarations.
 
+Concrete standard notation profiles now include [PA, ACA₀, RCA₀, WKL₀ and finite ω-towers](pa-436/README.md), together with [the classical Γ₀ Veblen interface](veblen-436/README.md). The [shared literal PR ABI](arithmetic-coding-436/README.md) is independent of any calculus.
+
 Start with the [mathematical view of the matrix](MATHEMATICAL_MATRIX.md) for a comparison of abstract analyses. The [capability categories](CAPABILITY_CATEGORIES.md) distinguish general mathematical goals from implementation laws and protocol-specific contracts.
 
 The [autonomous ordinal-operator calibration target](../ordinal-analysis/AUTONOMOUS.md) states the three additional mathematical requirements for an independent classical notation.

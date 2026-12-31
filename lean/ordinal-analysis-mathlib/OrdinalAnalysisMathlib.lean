@@ -3,3 +3,9 @@ import OrdinalAnalysisMathlib.ReadingCapabilities
 import OrdinalAnalysisMathlib.SingleRanks
 import OrdinalAnalysisMathlib.RelativeComputability
 import OrdinalAnalysisMathlib.HaltingPivot
+import OrdinalAnalysisMathlib.EffectiveOptimality
+import OrdinalAnalysisMathlib.ReadingRecurrent
+import OrdinalAnalysisMathlib.ReadingSpectrum
+import OrdinalAnalysisMathlib.ReadingOrders
+import OrdinalAnalysisMathlib.TimestampBlocks
+import OrdinalAnalysisMathlib.NumericalReindex
