@@ -1,0 +1,70 @@
+# Exact ordinal calibration of the pure aggregate order hierarchy
+
+Lean 4.36.0. This optional Mathlib adapter leaves the independent pure
+operator grammar and order semantics in `aggregate-436`. It imports the
+actual fixed-width clock lower embedding in `aggregate-clock-436`, the
+actual accepted fixed-stage numerical well-order proof and exact structural
+position isomorphism in `aggregate-traversal-436`, and the existing ordinal
+rank interpretation in `laver-ordinal-mathlib`.
+
+## Exact equality, per grade and at the union
+
+Import `AggregateFullCalibration`; namespace
+`NativeLongAsk.OrderSemantic.AggregateCalibration`.
+
+* `aggregateGradeExact g`: supremum of types of actual successful pure
+  synthesized stages equals supremum of ranks of actual fixed-width
+  all-legal clocks `cap g d true`.
+* `normClockCeiling g`: the same clock supremum equals
+  `gradeNorm (g+2)`, the supremum of actual accepted Stock provably
+  well-ordered PR presentations.
+* `fullOrderTypeExact g`: the **literal** grade-local ordered sum
+  `fullOrder g` (all indexed stages, with each actual separator) has
+  exactly that clock ceiling as its order type, not merely an equality
+  of stage suprema.
+* `fullOrderTypeNorm g`: the literal order type equals
+  `gradeNorm (g+2)`.
+* `fullUnionExact`: the supremum of actual full-order types over all
+  grades equals the supremum of the actual fixed-width clock ranks over
+  all grades and widths.
+
+The exact theorem statements in source are:
+```lean
+aggregateGradeExact (g : Nat) :
+    aggregateCeiling g = clockCeiling g
+normClockCeiling (g : Nat) :
+    gradeNorm (g+2) = clockCeiling g
+fullOrderTypeExact (g : Nat) :
+    orderType (fullOrder g) (fullWF g) = clockCeiling g
+fullOrderTypeNorm (g : Nat) :
+    orderType (fullOrder g) (fullWF g) = gradeNorm (g+2)
+fullUnionExact :
+    (⨆ g : Nat, orderType (fullOrder g) (fullWF g)) =
+      (⨆ g : Nat, ⨆ d : Nat, rank (Aperture.Graded.cap g d true))
+```
+
+## Proof structure
+
+The upper `stageCertificateExact` uses the actual fixed-stage Stock
+proof and binary PR padded comparator, not assumed same-grade
+well-foundedness. It gives an embedding into its accepted presentation
+and the exact valid-image guard. The lower `fixedClockLeStage` uses the
+actual pure structural embedding of the literal fixed-width history
+order. Its type bounds the actual clock rank by the checked clock history
+comparison.
+
+A literal full ordered sum requires more than stage-sup equality.
+`prefixPresent` forms an actual finite tagged sum of accepted stage
+presentations and numerical separator blocks. `prefixEmbedding` embeds
+the genuine first n+1 padded-with-separator stages into that accepted
+presentation; `prefixBound` bounds its order type. The full-order upper
+uses the actual initial-cut property: all predecessors of any given
+position occur in its finite prefix. The lower includes each exact pure
+stage into the full order. The resulting equality and the union theorem
+do not assume cofinality or well-foundedness of an additional object.
+
+The fixed-prefix embedding above is into a literal accepted all-N
+numerical bound; it does not assert that the whole padded numerical bound
+equals the pure prefix carrier. The individual fixed-stage exact valid
+subtype isomorphism is in `aggregate-traversal-436`. No cross-grade
+initial segment assertion is made.
