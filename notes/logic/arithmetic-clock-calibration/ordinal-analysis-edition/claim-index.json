@@ -506,7 +506,7 @@
       "line": 193,
       "statement": "[Algebraic realization]\\label{alg:thm:main}\nLet $q$ be an initial state in a well-founded transition system,\nwith nonterminal successors fairly enumerated by an infinite sequence\nin which each occurs infinitely often. Give a terminal state rank\nzero and a state $q$ the rank\n\\[\n           \\rho(q)=\\sup_{p\\text{ successor of }q}(\\rho(p)+1).\n\\]\nThere is a binary-tree chart with a left-distributive multiplication\nwhose designated actor has rank $1+\\omega^{\\rho(q)}$ under all\nright multiplications, stopping at the terminal class. Its intrinsic\nordinal quotient has type $1+\\omega^{\\rho(q)}+1$. For a computable\nsuccessor enumeration and stop test this quotient has a computable\nnumerical presentation.",
       "formalization_status": "Partly checked",
-      "scope": "Compiled safe lifts and quotient exactness; concrete ordinal arithmetic interpretation in the paper.",
+      "scope": "Actual native compiled root rank and quotient type now verified in ordinary ordinals by `NativeConcreteOrdinal.compileConcreteRank`, `compileConcreteType`; the effective numerical-presentation bridge is still separate.",
       "source_sha256": "5dba6abd5fcdd740f779d2e5261db9dce8ff9137568a3de1dfa30e7b4315a384"
     },
     {
@@ -531,8 +531,8 @@
       "source": "03-left-distributive-charts/manuscript.tex",
       "line": 553,
       "statement": "[Intrinsic quotient]\\label{alg:thm:quotient}\nOn any good chart satisfying the local staircase rule, the quotient by\n$\\sim$ is a well-order. The induced product is exactly\n\\eqref{alg:eq:stair}. The quotient map preserves and reflects coverage by\nevery well-founded tree of legal moves from each actor. In particular\nthe rank of an actor is its ordinal position in the quotient.",
-      "formalization_status": "Partly checked",
-      "scope": "\\ttt{allCompiledStair}, \\ttt{classProductExact}, \\ttt{classMapCovers} for actual constructed classes.",
+      "formalization_status": "Checked core",
+      "scope": "`classWF`, `classProductExact`, `classMapCovers`, `intrinsicTreeExact`, `NativeConcreteOrdinal.gameRankIsPosition` check actual quotient, product, tree coverage, and ordinary ordinal position.",
       "source_sha256": "5dba6abd5fcdd740f779d2e5261db9dce8ff9137568a3de1dfa30e7b4315a384"
     },
     {
@@ -544,8 +544,8 @@
       "source": "03-left-distributive-charts/manuscript.tex",
       "line": 711,
       "statement": "[Exact rank formula]\\label{alg:thm:exp}\nSuppose the seed is a good board with the local staircase invariant and\na legal reserve. If it has a greatest class of rank $\\gamma$, the designated\nroot compiled at source state $q$ has rank\n$\\gamma+\\omega^{\\rho(q)}$ and its quotient has type\n$\\gamma+\\omega^{\\rho(q)}+1$.\nIf the seed quotient has arbitrary type $\\delta$, the root rank is\n$\\delta$ at an inactive state and $\\delta+\\omega^{\\rho(q)}$ otherwise.",
-      "formalization_status": "Partly checked",
-      "scope": "\\ttt{compileGreatestType} with explicit ordinal-operation and valuation premises; no concrete ordinal-library instantiation claimed.",
+      "formalization_status": "Checked core",
+      "scope": "`NativeConcreteOrdinal.compileConcreteGreatestRank`, `compileConcreteArbitraryRank`, `compileConcreteType`, with actual source and native game rank recursions and concrete ordinal interpretation.",
       "source_sha256": "5dba6abd5fcdd740f779d2e5261db9dce8ff9137568a3de1dfa30e7b4315a384"
     },
     {
@@ -558,7 +558,7 @@
       "line": 775,
       "statement": "[Exact marker addresses]\\label{alg:prop:marker-address}\nFor the designated chart from the two-label seed, this ordered\nset of addresses is isomorphic to its intrinsic quotient. Every\nlegal move from an active actor decreases the address of its class,\nand every smaller address is attained by some such move.",
       "formalization_status": "Partly checked",
-      "scope": "\\ttt{beforeCodeExact}, \\ttt{localLiteralDescent}; quotient address identification in paper.",
+      "scope": "`NativeOrderAssembly.compilePathIsoExists` verifies quotient-to-legal-history isomorphism; numerical marker-address coding and exact correspondence remain separate.",
       "source_sha256": "5dba6abd5fcdd740f779d2e5261db9dce8ff9137568a3de1dfa30e7b4315a384"
     },
     {

@@ -1,0 +1,38 @@
+# Concrete ordinal ranks of Laver charts
+
+This optional Lean 4.36.0 package interprets native binary-tree chart ranks
+in Mathlib's actual ordinal type (the quotient of well-orders). It imports
+the intrinsic Laver library, not an arithmetic calculus or a proof listing.
+The intrinsic library remains usable without Mathlib.
+
+| Result | Declaration in [NativeConcreteOrdinal.lean](NativeConcreteOrdinal.lean) |
+|---|---|
+| Native fair scheduling arithmetic in ordinary ordinals | `NativeConcreteOrdinal.ordinalOps` |
+| Actual quotient order type, lift successor, union supremum | `chartType`, `liftType`, `unionType`, `valuation` |
+| Source rank defined by well-founded recursion | `sourceOrdinalRank`, `sourceOrdinalSpec`, `sourceOrdinalLeastUpper` |
+| Every legal right multiplication decreases the intrinsic position, which is the exact move rank | `gameStepStrict`, `actorPositionRec`, `gameRankIsPosition` |
+| Compiled root from a two-label seed has rank `1 + ω ^ ρ` | `compileConcreteRank` |
+| General good seed: quotient type and greatest-class formula | `compileConcreteType`, `compileConcreteGreatestRank`, `compileConcreteArbitraryRank` |
+
+All ordinal operations, quotient valuations, and rank recursions are instantiated;
+they are not supplied as hypotheses of the final rank theorems. The source graph
+is required to be well-founded and its active successors fairly scheduled, as in
+the mathematical statement. This package provides the structural algebraic and
+ordinal calculation of the chart, not the separate finite-order arithmetic
+compiler or its theory-specific well-foundedness proof.
+
+## Reproduce
+
+```sh
+MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+MATHLIB_CACHE_DIR="$PWD/.mathlib-cache" lake exe cache get Mathlib.SetTheory.Ordinal.Principal Mathlib.SetTheory.Ordinal.Family Mathlib.SetTheory.Ordinal.Rank
+lake build NativeConcreteOrdinal
+lake env lean --trust=0 -DwarningAsError=true NativeConcreteOrdinal.lean
+```
+
+The pinned dependency is Mathlib v4.36.0; see the manifest. The targeted cache
+downloads only the ordinal import closure. The Lake build may advise switching
+to the module system; the file is intentionally a legacy bridge because the
+intrinsic library has not yet been ported to the module system. Strict
+individual Lean elaboration passes. All eleven printed endpoint axiom reports
+contain only Lean's standard axioms.

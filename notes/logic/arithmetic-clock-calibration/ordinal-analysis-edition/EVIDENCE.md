@@ -1,6 +1,8 @@
 # Theorem-to-source evidence
 
-This is a guide to the 79 indexed mathematical statements. For the checked library and named formal endpoints, consult Article 7 and the linked workspaces. Status refers to the whole statement at its stated scope.
+This is a guide to the 79 indexed mathematical statements. For the checked library and named formal endpoints, consult Article 7 and the linked workspaces. Status refers to the whole statement at its stated scope. This living source index may be newer than the rendered snapshot of Article 7.
+
+The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mathlib/README.md) and [native history-order isomorphism](../../../../lean/laver-algebras/NativePathOrderIso.lean) extend the algebraic results.
 
 - [Ordinal-analysis capability matrix](../../../../lean/ordinal-analysis-adapters/GRANULAR_MATRIX.md)
 - [Operational interpretation and formalization](../operational-ordinal-analysis/README.md)
@@ -48,11 +50,11 @@ This is a guide to the 79 indexed mathematical statements. For the checked libra
 | [Article 2, Proposition G.4](02-graded-clock/manuscript.tex#L4444) | Checked core | {Target.funded}, {delivered}, {orderCap} on admitted source and computed width; no generic optimality. |
 | [Article 2, Proposition I.1](02-graded-clock/manuscript.tex#L4996) | Checked core | {Levels.Zero.two}, {original}; fixed-width literal proof existence, not a uniform materialized printer. |
 | [Article 3, Theorem 1.1](03-left-distributive-charts/manuscript.tex#L150) | Partly checked | Actual intrinsic rank components and fixed-root proof existence; current direct all-grade supremum is a paper theorem. |
-| [Article 3, Theorem 2.1](03-left-distributive-charts/manuscript.tex#L193) | Partly checked | Compiled safe lifts and quotient exactness; concrete ordinal arithmetic interpretation in the paper. |
+| [Article 3, Theorem 2.1](03-left-distributive-charts/manuscript.tex#L193) | Partly checked | Actual native compiled root rank and quotient type now verified in ordinary ordinals by `NativeConcreteOrdinal.compileConcreteRank`, `compileConcreteType`; the effective numerical-presentation bridge is still separate. |
 | [Article 3, Theorem 4.1](03-left-distributive-charts/manuscript.tex#L343) | Checked core | {NativeLazyReceipt.Semantic.Good.lift}, given legal safe reserve and staircase premises. |
-| [Article 3, Theorem 5.2](03-left-distributive-charts/manuscript.tex#L553) | Partly checked | {allCompiledStair}, {classProductExact}, {classMapCovers} for actual constructed classes. |
-| [Article 3, Theorem 6.2](03-left-distributive-charts/manuscript.tex#L711) | Partly checked | {compileGreatestType} with explicit ordinal-operation and valuation premises; no concrete ordinal-library instantiation claimed. |
-| [Article 3, Proposition 7.1](03-left-distributive-charts/manuscript.tex#L775) | Partly checked | {beforeCodeExact}, {localLiteralDescent}; quotient address identification in paper. |
+| [Article 3, Theorem 5.2](03-left-distributive-charts/manuscript.tex#L553) | Checked core | `classWF`, `classProductExact`, `classMapCovers`, `intrinsicTreeExact`, `NativeConcreteOrdinal.gameRankIsPosition` check actual quotient, product, tree coverage, and ordinary ordinal position. |
+| [Article 3, Theorem 6.2](03-left-distributive-charts/manuscript.tex#L711) | Checked core | `NativeConcreteOrdinal.compileConcreteGreatestRank`, `compileConcreteArbitraryRank`, `compileConcreteType`, with actual source and native game rank recursions and concrete ordinal interpretation. |
+| [Article 3, Proposition 7.1](03-left-distributive-charts/manuscript.tex#L775) | Partly checked | `NativeOrderAssembly.compilePathIsoExists` verifies quotient-to-legal-history isomorphism; numerical marker-address coding and exact correspondence remain separate. |
 | [Article 3, Theorem 7.3](03-left-distributive-charts/manuscript.tex#L877) | Partly checked | Exact PR comparator and checked fixed-root Stock proof existence for explicit typed grammar; shared proof and quotient identification in paper. |
 | [Article 3, Theorem 7.4](03-left-distributive-charts/manuscript.tex#L926) | Partly checked | Direct intrinsic calibration paper proof, using exact typed source coverage and fixed-root evidence; historical paid-order endpoints distinct. |
 | [Article 3, Corollary 7.5](03-left-distributive-charts/manuscript.tex#L954) | Paper | Computable intrinsic-block order, not a literal object-source selector. |

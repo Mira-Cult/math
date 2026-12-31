@@ -10,6 +10,7 @@ import NativeCompileLocalStair
 import NativeFiniteActorLD
 import NativeFiniteActorLabels
 import NativeFiniteActorLiftMaps
+import NativeFiniteChartCount
 import NativeGraphSource
 import NativeIntrinsicAllMoveRank
 import NativeIntrinsicClassGeometry
@@ -26,6 +27,7 @@ import NativeOmegaOrdinaryObstruction
 import NativeOmegaStaircaseWitness
 import NativeOrdinalActualSchedule
 import NativeOrdinalFairSum
+import NativePathOrderIso
 import NativeOrdinaryCoherentBound
 import NativeOrdinaryCoherentStair
 import NativeOrdinaryComplementaryPower

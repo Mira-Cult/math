@@ -87,6 +87,11 @@ def public_local(path,name):
 clock="graded-clocks-436/OrdinalAnalysisAdapters436/GradedClocks.lean"
 source="graded-clocks-436/OrdinalAnalysisAdapters436/ArithmeticSource.lean"
 laver="laver-436/LaverOrdinalAnalysisAdapter.lean"
+laver_concrete="laver-ordinal-436/LaverConcreteCapabilities.lean"
+def exact_concrete(name):
+    loc=declarations(ROOT/laver_concrete,r"theorem|(?:noncomputable )?def").get(name)
+    if loc is None: raise SystemExit(f"missing concrete Laver witness {name}")
+    return check(f"{laver_concrete}#L{loc}")
 paid="paid-scripts-436/OrdinalAnalysisAdaptersPaidScripts436.lean"
 account="accounting-436/OrdinalAnalysisAdaptersAccounting436.lean"
 guarded="guarded-sequent-436/OrdinalAnalysisAdaptersGuarded436/Guarded.lean"
@@ -129,6 +134,9 @@ for key, val in {
 for key,val in {
     "Notation.WellFoundedSpec":public_local(laver,"intrinsicWF"),
     "Derivation.ProofExistence":public_local(laver,"typedProofExistence"),
+    "Calibration.RankRecursion":exact_concrete("rankRecursion"),
+    "Calibration.ExactRankMap":exact_concrete("exactRankMap"),
+    "Notation.OrderIsomorphism":exact_concrete("chartHistoryIso"),
 }.items(): evidence(key,"Laver",val)
 for key,anchor in {"Strategy.StrategyOptimality":"#L135","Strategy.StrategyLowerBound":"#L192","Strategy.AllCorrectStrategyTreesWF":"#L88","Strategy.ExactStrategyRankRecursion":"#L71","Strategy.StrategyTerminates":"#L135","Strategy.StrategyAnswersCorrectly":"#L135"}.items():
     reading(key,paper(READING+anchor))
@@ -148,7 +156,7 @@ for key in ["Derivation.LiteralObjectDerivation","Justification.LiteralArithmeti
 # entire operational proof controller or used to infer the PRA claims.
 components={}
 def component(key,col,val):
-    if key not in ids or col not in ("Stock","Guarded","Editor","Wallet","Paid"):
+    if key not in ids or col not in ("Stock","Guarded","Editor","Wallet","Paid","NativeChart"):
         raise SystemExit(f"orphan component evidence: {key}, {col}")
     if (key,col) in components:
         raise SystemExit(f"duplicate component evidence: {key}, {col}")
@@ -180,6 +188,8 @@ for key,val in {
     "Reduction.DescentLegal":local("Paid.descentLegal"),
     "Reduction.DescentStrict":local("Paid.descentStrict"),
 }.items(): component(key,"Paid",val)
+
+component("Calibration.CutExhaustion","NativeChart",exact_concrete("cutExhaustion"))
 
 headers=["PA","RCA","WKL","ACA","ATR","PiCA","Clock","Laver","Collapse"]
 out=["# Individually named ordinal-analysis capabilities",
@@ -232,13 +242,13 @@ out += ["","## Checked component profiles",
     "",
     "These are deliberately separate from the full finite-order analyses. E.g. a checked guarded cut-free compiler does not on its own establish all-runtime reduction, arbitrary optimality, or literal PRA descent.",
     "",
-    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial |",
-    "|---|---:|---:|---:|---:|---:|",
+    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial | Native chart |",
+    "|---|---:|---:|---:|---:|---:|---:|",
 ]
 for full,n,module,line in rows:
     if not any(k[0]==full for k in components): continue
     link=f"[{full}](../ordinal-analysis/OrdinalAnalysis/{module}#L{line})"
-    out.append("| "+link+" | "+" | ".join(components.get((full,c),"—") for c in ["Stock","Guarded","Editor","Wallet","Paid"])+" |")
+    out.append("| "+link+" | "+" | ".join(components.get((full,c),"—") for c in ["Stock","Guarded","Editor","Wallet","Paid","NativeChart"])+" |")
 out += ["","## Operational dictionaries (opt-in)",
     "",
     "The capability itself is a Lean type, not a string or a lookup result. Some capability witnesses supply algorithms or other data; some supply only propositions. The thin [Adapters API](../ordinal-analysis/OrdinalAnalysis/Adapters.lean) uses an explicitly selected, dependent profile and a local typeclass dictionary. The entries below link actual dictionaries and their operation checks; they are not extra capability IDs or global instances.",
@@ -261,7 +271,7 @@ out += ["","## Scopes and parameters",
     "",
     "- **Theory/profile.** PA means the ordinary classical first-order theory and conventional ε₀ analysis; the five subsystem ordinals are the usual standard reverse-mathematical conventions, not full induction variants. Zₖ means the stated full finite-order arithmetic with k≥2 and its finite-proof union; the three columns distinguish the graded clock, native Laver quotient, and derived collapsing notation. The independent well-ordering demand game is recorded separately as cross-cutting capability evidence.",
     "- **Weak base.** For comparable numerical descent, proof-checking, and consistency reduction the default object base is first-order **PRA**, with exact arities/codes, source acceptance, literal numeric comparator and quantified/free-variable convention fixed. A checked result relative to ZFC, ACA₀, or another base is a differently parameterized instance; it is not credited as PRA. The library itself is fully parameterized by the chosen base and formula/checker. A first-order PRA reduction statement on numbers is not a direct second-order assertion WO(D) about all set-coded descents. For WO or a relative well-ordering principle, record the actual expressive object theory (e.g. RCA₀), formula and interpretation in a separate qualified profile. No new object-WF claim is scored simply because the library now expresses it. The literal arithmetic descent paper/source marks link the existing exact PRA Derives plain [] contradiction-trajectory statements for the original seed recoder and intrinsic graph marker. The collapsing notation has literal object derivability of the continuing-step raw-source/reply-prefix descent monitor (stopped branches pass) and separate [closed-source guard legality](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/finite-order-collapsing/FiniteOrderCollapsing/PRA/LazyPRASemanticProtocol.lean#L85), and a separate paper derivation of LiteralArithmeticDescent for the raw clock-native syntax (not typed-cost or computation-record padding). These are Prop-valued object derivability results, not newly instantiated materialized ObjectProof records, nonstopping proofs or direct WO proofs.",
-    "- **Presentation.** The Clock order/comparison checks refer to the valid-history subdomain of the public rootless order. Its rooted accessibility is not automatically AllLegalFamily; its typed PR syntax comparator is not automatically RawArithmeticDecision on malformed pair codes. Laver intrinsicWF refers to a fixed good carrier/local staircase, typedProofExistence to admitted typed roots; neither is a literal executable printer of all source proofs. The Laver adapter has existing public source but was not freshly replayed in this pass. The collapsing column is a distinct notation calibration, not an asserted independent proof-theory construction.",
+    "- **Presentation.** The Clock order/comparison checks refer to the valid-history subdomain of the public rootless order. Its rooted accessibility is not automatically AllLegalFamily; its typed PR syntax comparator is not automatically RawArithmeticDecision on malformed pair codes. Laver intrinsicWF refers to a fixed good carrier/local staircase, typedProofExistence to admitted typed roots; neither is a literal executable printer of all source proofs. The older Laver arithmetic bridge has existing public source but was not freshly replayed in this pass. The new concrete Laver rank recursion, rank map and chart history isomorphism are kernel-checked for actual good charts and their compiled fair source histories (ordinary Mathlib ordinal interpretation, host-level isomorphism). The fixed-quotient cut-exhaustion check is a component only, not a claim about the sparse designated-root spectrum. The collapsing column is a distinct notation calibration, not an asserted independent proof-theory construction.",
     "- **Scope of paper marks.** The standard ordinals follow the conventional literature (Simpson, chapter IX; Schütte); upper and least-upper-bound clauses are the two halves of the exact supremum statement. The finite-order calibration marks point to the precise combined paper theorems. The independent reading paper proves the least ranks for finite batches and individual queries over all deterministic strategies and cell-supported outputs. These are not checked neutral StrategyOptimality instances. No novel result is inferred from an empty cell.",
     "- **Data vs evidence.** Calculus/JudgmentPresentation/CalculusSemantics/NamedBase/ComputationPresentation/Order/Target/RuleFamily/NumericABI identify theory, syntax, judgment, semantics, numeric model, or rule-family data. They do not by themselves earn a theorem checkmark. Registry.Profile and ProfileEntry group witnesses for one fixed target. HostCompleteness concerns an independently specified host derivability predicate; SemanticCompleteness concerns quantified semantic validity; neither is assumed without an actual proof. LiteralObjectDerivation is the specified object derivability proposition; LiteralProofExists asserts existence of separately checked proof data. HostReification may use noncomputable choice, DerivationReification takes actual host evidence data, and NumericReification describes a checked code in a fixed numerical ABI. Those are different rows.",
     "- **Restricted strategy optimality.** This contract keeps the same independently specified query-tree rank, but quantifies only over correct strategies with a witness in the supplied realization family; the chosen strategy carries its own witness. The qualified ● ω+1, X mark is a paper theorem for computable copies of omega+1 under an auxiliary oracle X, not a calibration for all theories. It characterizes the batch minimum as 2 exactly when X computes a finite-position upper bound, otherwise omega; individual minimum is omega. The unrestricted host family True recovers the ordinary optimum. No extra ID is created for PR or oracle computability.",
@@ -277,3 +287,4 @@ out += ["","## Scopes and parameters",
 (ROOT/"GRANULAR_MATRIX.md").write_text("\n".join(out)+"\n")
 (CORE.parent/"MatrixAudit.lean").write_text("import OrdinalAnalysis\n\nset_option warningAsError true\n\n"+"\n".join("#check OrdinalAnalysis.Capability."+n for n in ids)+"\n")
 print(f"{len(rows)} matrix IDs; {len(theory)} theory evidence cells; {len(reading_evidence)} cross-cutting reading results; {len(components)} scoped component evidence cells")
+

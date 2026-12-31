@@ -90,6 +90,7 @@ Exact source locators:
 - [guarded-sequent-436](guarded-sequent-436/OrdinalAnalysisAdaptersGuarded436.lean): actual `stockCompiler`, `directCompiler`, `admittedNormalization`, retaining original admission. This is cut-freeness in the enriched target, not arbitrary same-budget normalization in the original source proof syntax.
 - [editor-436](editor-436/OrdinalAnalysisAdaptersEditor436.lean): checked source admission and caller-selected exact scoped edit; no automatic edit search or metered normalization.
 - [accounting-436](accounting-436/OrdinalAnalysisAdaptersAccounting436.lean): actual backed queue accounting, exact spend, empty-credit result and duplicate permission prohibition.
+- [laver-ordinal-436](laver-ordinal-436/README.md): exact ordinary ordinal rank recursion, actor-to-class rank equality, fair-path history isomorphism, and fixed-quotient cut exhaustion.
 - [laver-436](laver-436/LaverOrdinalAnalysisAdapter.lean): intrinsic rank quotient WF, typed/raw same-grade proof-existence registry and literal original-source object-PRA descent registry.
 - [paid-scripts-436](paid-scripts-436/OrdinalAnalysisAdaptersPaidScripts436.lean): local paid receipt histories, strict mark descent, exact PR comparator and answer, and port law. This is not whole-program resource or source compiler calibration.
 
@@ -133,4 +134,5 @@ The [additional contracts](CAPABILITIES.md#additional-contracts-theory-neutral-e
 | Theory-neutral toy examples (not an analysis of a theory) | — | ✓ countdown all-legal (not a proof-width claim) | ✓ omegaSequence, generic rank/isomorphism transfer proofs | ✓ rawSuccessor boundary example (not theory proof generation) | — (generic agreement lemma only) | ✓ identityDilator, identityHigher_preserves |
 
 Here ✓ refers to the core example or generic theorem explicitly identified in that cell. A ◐ refers to related existing evidence at its already described scope, not a newly instantiated contract. A dash is unpopulated, not a claim of mathematical impossibility. In particular, neither our relative WF nor higher WOP contracts are filled for any of the three finite-order analyses just by adding these types to Lean.
+
 

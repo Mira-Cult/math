@@ -1,13 +1,15 @@
 import Std
+universe u
+
 namespace NativeOrdinalFairSum
 set_option maxHeartbeats 600000
-def repeatAdd {A : Type} (zero : A) (add : A→A→A) (a : A) : Nat→A
+def repeatAdd {A : Type u} (zero : A) (add : A→A→A) (a : A) : Nat→A
   | 0=>zero
   | n+1=>add (repeatAdd zero add a n) a
 /-- Only the indicated ordinary ordinal arithmetic laws are assumed.
     In particular no fair-sum identity or compilation theorem is a field.
     A concrete countable-ordinal carrier satisfies this interface. -/
-structure OrdinalOps (A : Type) where
+structure OrdinalOps (A : Type u) where
   le : A→A→Prop
   lt : A→A→Prop
   zero : A
@@ -39,7 +41,7 @@ structure OrdinalOps (A : Type) where
   addSup : ∀ a f,add a (sup f)=sup (fun i=>add a (f i))
   powSup : ∀ f,pow (sup f)=sup (fun i=>pow (f i))
   powSuccRepeat : ∀ a,pow (succ a)=sup (repeatAdd zero add (pow a))
-variable {A : Type} (O : OrdinalOps A)
+variable {A : Type u} (O : OrdinalOps A)
 def prefixSum (v : Nat→A) : Nat→A
   | 0=>O.zero
   | n+1=>O.add (prefixSum v n) (v n)

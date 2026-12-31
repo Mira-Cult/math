@@ -1,11 +1,13 @@
 import NativeOrdinalFairSum
 import NativeIntrinsicClassGeometry
+universe u
+
 namespace NativeOrdinalActualSchedule
 open NativeOrdinalFairSum NativeLazyReceipt NativeLazyReceipt.Semantic NativeFiniteActorLD
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 100000
 noncomputable section
-variable {A : Type} (O : OrdinalOps A)
+variable {A : Type u} (O : OrdinalOps A)
 def scheduled {S : Type} (G : SourceGraph S) (rank : S→A) (q : S) (i : Nat) :=
   rank (G.next q i)
 theorem actualFair {S : Type} (G : SourceGraph S) (rank : S→A) (q : S) (a:G.active q=true) :
