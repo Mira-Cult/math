@@ -77,7 +77,7 @@ distinguishes exact checked endpoints and completed paper proofs.
   is separate from the physical rank comparison.
 - **Collapsing:** [clock-native notation](collapse-436/README.md),
   [literal canonical object-PRA descent](collapse-arithmetic-436/README.md), [exact original-checker transport](../finite-order-collapsing-original/README.md),
-  the [independent finite-kind aggregate operator](aggregate-436/README.md), and [effective structural ordinal positions](orbit-positions-436/README.md).
+  the [independent finite-kind aggregate operator](aggregate-436/README.md), and [effective structural ordinal positions](orbit-positions-436/README.md), with [exact ordinary ordinal values of G](orbit-positions-buchholz-436/README.md).
   The latter has actual pure semantic generation, order embeddings,
   well-foundedness and initial cuts for each grade. The
   [fixed-stage traversal adapter](aggregate-traversal-436/README.md)
