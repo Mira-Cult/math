@@ -44,3 +44,4 @@ import OrdinalAnalysis.ProofOutputTransport
 import OrdinalAnalysis.Aggregate
 import OrdinalAnalysis.OperatorArithmetic
 import OrdinalAnalysis.AggregateSimple
+import OrdinalAnalysis.AggregateEnumeration

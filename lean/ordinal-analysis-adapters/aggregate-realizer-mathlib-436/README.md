@@ -51,3 +51,24 @@ See [the exact theorem](OrdinalAnalysisAdaptersAggregateRealizerMathlib436/Clock
 The recursive embedding and the accepted proof concern one identical
 numerical presentation. The finite-stage/code choice is still pointwise
 in fixed grade and width.
+
+## Uniform stage and code selection
+
+[`compileUniformClockFamily`](OrdinalAnalysisAdaptersAggregateRealizerMathlib436/ClockExecutableCompiler.lean)
+is one executable Lean algorithm of the grade and width, given a single
+fixed finite tuple `ClockCompilerConstants` of certified numerical
+recursive code constants. The tuple is independent of the grade, width
+and positions; its existence is checked by `actualClockCompilerConstants`.
+It is not yet supplied as a numerically materialized runnable default.
+
+`compileUniformClockFamilyCorrect` proves that the actual selected output
+has the original generated stage, exact native traversal code, a total
+independent recursive embedding of the original clock history order into
+valid canonical traversal receipts, and the accepted object
+`Z_(g+2)` proof of well-foundedness of that identical PR comparator.
+`compileAcceptedClockEmbeddingCorrect` proves the same for any actual
+accepted Stock input with the exact nominated comparator. The existing
+terminating numerical proof search selects such an input. This is an
+input-location bridge only; the independently generated ordinal
+operator aggregate is unchanged. No uniform primitive-recursive final
+embedding is asserted.

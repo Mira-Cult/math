@@ -58,3 +58,16 @@ an actual root evaluation receipt. The expression itself is obtained
 at the mathematical formation level; this does not assert a uniform
 executable selection of its formation tree, nor an executable image
 function into a later aggregate stage.
+
+## Executable finite placement
+
+`ClockAcceptedSource.chosenClockInput` (declarations under
+`NativeLongAsk.OrderSemantic`) uses the existing executable least accepted
+proof search for the exact fixed-width clock comparator and Stock
+well-ordering sentence. `chosenClockStage` and
+`chosenClockDerivationAdmits` locate an actual finite aggregate stage
+and show that the actual source address map is admitted. The stage
+search is for the input formation, not the definition of the independent
+operator stage. The optional
+[effective realizer adapter](../aggregate-realizer-mathlib-436/)
+constructs its recursive embedding and exact object-certified comparator.
