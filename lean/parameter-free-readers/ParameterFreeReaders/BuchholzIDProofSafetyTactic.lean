@@ -136,3 +136,23 @@ elab "singleton_roster_eq" : tactic => do
           return
     throwError "no uniquely selected roster index"
 end ParameterFreeReaders.Buchholz.ID
+namespace ParameterFreeReaders.Buchholz.ID
+elab "apply_support_assumption" : tactic => do
+  let g ← getMainGoal
+  g.withContext do
+    let goal := (← instantiateMVars (← g.getType)).consumeMData
+    unless goal.getAppFn.constName? == some ``Eq do throwError "not support Eq"
+    let lhs := goal.getAppArgs[1]!
+    unless lhs.getAppFn.constName? == some ``StandardProof.leastAllowed do throwError "not leastAllowed"
+    let d ← withReducible (whnf lhs.getAppArgs.back!)
+    let .fvar f := d.getAppFn | throwError "not local proof schema"
+    for h in ← getLCtx do
+      if h.type.containsFVar f && (← isProp h.type) then
+        let saved ← saveState
+        try
+          let gs ← g.apply h.toExpr
+          replaceMainGoal gs
+          return
+        catch _ => saved.restore
+    throwError "no support hypothesis"
+end ParameterFreeReaders.Buchholz.ID
