@@ -8,3 +8,6 @@ import PRALogic.ProofDecode
 import PRALogic.CertificateBuilder
 
 import PRALogic.ModelAutomation.LeastSelection
+
+import PRALogic.ModelAutomation.ConditionalOrder
+import PRALogic.ModelAutomation.ConditionalTaggedModel
