@@ -1,7 +1,10 @@
 import OrdinalAnalysisAdaptersAggregateRealizerMathlib436.WitnessDatum
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace NativeLongAsk.OrderSemantic
 open Denumerable Encodable
+open Aperture.ComputabilityBridge.ExplicitCode
+open Aperture.ComputabilityBridge (evalComp leftEval rightEval)
 
 def pickWitnessSide (side : Bool) (p : Nat) : Nat :=
   if side then p.unpair.2 else p.unpair.1
@@ -40,14 +43,40 @@ theorem universalWitnessRuntimeCode (side : Bool) : ∃ c : RCode,
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr (universalWitnessPackedPartrec side))
   exact ⟨c,fun J w d=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
-noncomputable def universalWitnessValueCode (side : Bool) (J w : Nat) : RCode :=
-  (Classical.choose (universalWitnessRuntimeCode side)).curry (Nat.pair J w)
+def universalDictionaryRead : RCode := applyIndexCode (.comp .left .left) .right
+def universalArgumentRead : RCode := applyIndexCode (.comp .right (.comp .left .left)) (.comp .right .left)
+def universalJoinRead (side : Bool) : RCode :=
+  applyIndexCode (.comp (if side then .right else .left) (.comp .right .left)) .right
+def universalRuntimeMachine (side : Bool) : RCode :=
+  bindCode universalDictionaryRead (bindCode universalArgumentRead (universalJoinRead side))
+
+theorem universalRuntimeMachineEval (side : Bool) (J w d : Nat) :
+    (universalRuntimeMachine side).eval (Nat.pair (Nat.pair J w) d)=universalWitnessRuntime side J w d := by
+  rw [universalRuntimeMachine,bindCodeEval]
+  have e₁ : universalDictionaryRead.eval (Nat.pair (Nat.pair J w) d)=evalIndex J d :=
+    applyIndexTotalArgs (evalComp (leftEval _ _) (leftEval _ _)) (rightEval _ _)
+  rw [e₁]
+  unfold universalWitnessRuntime
+  apply congrArg (Part.bind (evalIndex J d))
+  funext p
+  rw [bindCodeEval]
+  have e₂ : universalArgumentRead.eval (Nat.pair (Nat.pair (Nat.pair J w) d) p)=evalIndex w d :=
+    applyIndexTotalArgs (evalComp (evalComp (leftEval _ _) (leftEval _ _)) (rightEval _ _)) (evalComp (leftEval _ _) (rightEval _ _))
+  rw [e₂]
+  apply congrArg (Part.bind (evalIndex w d))
+  funext u
+  cases side
+  · exact applyIndexTotalArgs (evalComp (evalComp (leftEval _ _) (rightEval _ _)) (by rfl)) (rightEval _ _)
+  · exact applyIndexTotalArgs (evalComp (evalComp (leftEval _ _) (rightEval _ _)) (by rfl)) (rightEval _ _)
+
+def universalWitnessValueCode (side : Bool) (J w : Nat) : RCode :=
+  (universalRuntimeMachine side).curry (Nat.pair J w)
 
 theorem universalWitnessValueCodeEval (side : Bool) (J w d : Nat) :
     (universalWitnessValueCode side J w).eval d=universalWitnessRuntime side J w d := by
   unfold universalWitnessValueCode
   rw [Nat.Partrec.Code.eval_curry]
-  exact Classical.choose_spec (universalWitnessRuntimeCode side) J w d
+  exact universalRuntimeMachineEval side J w d
 
 theorem universalWitnessValueCodePrim (side : Bool) : Primrec₂ (universalWitnessValueCode side) :=
   Nat.Partrec.Code.primrec₂_curry.comp (Primrec.const _) Primrec₂.natPair
@@ -59,14 +88,16 @@ theorem universalWitnessMakerCode (side : Bool) : ∃ c : RCode,∀ J w,
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr (show Partrec₂ (fun J w=>Part.some (Encodable.encode (universalWitnessValueCode side J w))) from h))
   exact ⟨c,fun J w=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
-noncomputable def universalWitnessCode (side : Bool) (J : Nat) : RCode :=
-  (Classical.choose (universalWitnessMakerCode side)).curry J
+def universalWitnessMakerExplicit (side : Bool) : RCode := curryMaker (universalRuntimeMachine side)
+
+def universalWitnessCode (side : Bool) (J : Nat) : RCode :=
+  (universalWitnessMakerExplicit side).curry J
 
 theorem universalWitnessCodeEval (side : Bool) (J w : Nat) :
     (universalWitnessCode side J).eval w=Part.some (Encodable.encode (universalWitnessValueCode side J w)) := by
   unfold universalWitnessCode
   rw [Nat.Partrec.Code.eval_curry]
-  exact Classical.choose_spec (universalWitnessMakerCode side) J w
+  exact curryMakerEval _ _
 
 theorem universalWitnessCodePrim (side : Bool) : Primrec (universalWitnessCode side) :=
   Nat.Partrec.Code.primrec₂_curry.comp (Primrec.const _) Primrec.id

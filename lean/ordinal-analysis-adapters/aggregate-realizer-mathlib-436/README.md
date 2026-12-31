@@ -58,8 +58,15 @@ in fixed grade and width.
 is one executable Lean algorithm of the grade and width, given a single
 fixed finite tuple `ClockCompilerConstants` of certified numerical
 recursive code constants. The tuple is independent of the grade, width
-and positions; its existence is checked by `actualClockCompilerConstants`.
-It is not yet supplied as a numerically materialized runnable default.
+and positions. `actualClockCompilerConstants` is executable code data,
+constructed directly from numerical recursive code constructors and an
+independent, literal finite receipt minimizer (see
+[`ExplicitUniversalMachine`](../../arithmetic-coding-mathlib/ArithmeticCodingMathlib/ExplicitUniversalMachine.lean)).
+The convenience entry point `compileUniformClockDefault g d` uses this
+canonical instance; no externally chosen numerical constants remain.
+`compileUniformClockDefaultCorrect` proves its exact output specification.
+The construction gives a mathematical executable algorithm, not a practical
+runtime bound for the universal evaluator or the selected embedding.
 
 `compileUniformClockFamilyCorrect` proves that the actual selected output
 has the original generated stage, exact native traversal code, a total

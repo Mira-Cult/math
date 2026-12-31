@@ -18,9 +18,9 @@ structure WitnessCodeConstants where
   termExtend : RCode
   typeExtend : RCode
 
-noncomputable def actualWitnessConstants : WitnessCodeConstants :=
+def actualWitnessConstants : WitnessCodeConstants :=
   ⟨predecessorWitnessCode,arrowWitnessMaker,allWitnessMaker,
-    Classical.choose witnessClosureRuntimeCode,applyWitnessCode,termExtendCode,typeExtendCode⟩
+    Aperture.ComputabilityBridge.ExplicitCode.explicitClosureMaker,applyWitnessCode,termExtendCode,typeExtendCode⟩
 
 def witnessLookupWith (K : WitnessCodeConstants) : Nat→RCode
   | 0=>.comp .left K.predecessor

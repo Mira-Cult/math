@@ -42,6 +42,18 @@ theorem binaryMapOuterEval {f : Nat→RCode} (h : Primrec f) (x : Nat) :
     (binaryMapOuter h).eval x=Part.some (Encodable.encode (binaryMapInner h x)) :=
   unaryMakerEval _ _
 
+open Aperture.ComputabilityBridge.ExplicitCode
+open Aperture.ComputabilityBridge (evalComp leftEval rightEval)
+
+def binaryMapInnerFrom (base : RCode) (w : Nat) : RCode := (curryMaker base).curry w
+def binaryMapOuterFrom (base : RCode) : RCode := curryMaker (curryMaker base)
+theorem binaryMapInnerFromEval (base : RCode) (w u : Nat) :
+    (binaryMapInnerFrom base w).eval u=Part.some (Encodable.encode (base.curry (Nat.pair w u))) := by
+  rw [binaryMapInnerFrom,Nat.Partrec.Code.eval_curry,curryMakerEval]
+theorem binaryMapOuterFromEval (base : RCode) (w : Nat) :
+    (binaryMapOuterFrom base).eval w=Part.some (Encodable.encode (binaryMapInnerFrom base w)) :=
+  curryMakerEval _ _
+
 theorem witnessedIrefl {a : Value} (h : Isem.sourceOK a) :
     witnessedI.rel a a (Encodable.encode Nat.Partrec.Code.id) := by
   change effectiveGroundRel a a _
@@ -49,42 +61,41 @@ theorem witnessedIrefl {a : Value} (h : Isem.sourceOK a) :
 
 theorem witnessedPlusRelated :
     (witnessedI.arrow (witnessedI.arrow witnessedI)).rel .plus .plus
-      (Encodable.encode (binaryMapOuter sumWitnessCodePrim)) := by
+      (Encodable.encode (binaryMapOuterFrom sumMapMachine)) := by
   refine ⟨plusOK,plusOK,?_⟩
   intro a c w ac
-  refine ⟨_,_,Encodable.encode (binaryMapInner sumWitnessCodePrim w),.plus _,.plus _,?_,plusPartialOK a ac.1,plusPartialOK c ac.2.1,?_⟩
-  · rw [evalIndexCode,binaryMapOuterEval];exact Part.mem_some _
+  refine ⟨_,_,Encodable.encode (binaryMapInnerFrom sumMapMachine w),.plus _,.plus _,?_,plusPartialOK a ac.1,plusPartialOK c ac.2.1,?_⟩
+  · rw [evalIndexCode,binaryMapOuterFromEval];exact Part.mem_some _
   · intro b d u bd
     change effectiveGroundRel a c w at ac
     change effectiveGroundRel b d u at bd
     obtain ⟨⟨A,ma⟩,⟨C,mc⟩,he⟩ := ac
     obtain ⟨⟨B,mb⟩,⟨D,md⟩,hf⟩ := bd
     refine ⟨_,_,Encodable.encode (sumWitnessCode (Nat.pair w u)),.plusLeft _ _,.plusLeft _ _,?_,?_⟩
-    · rw [evalIndexCode,binaryMapInnerEval];exact Part.mem_some _
+    · rw [evalIndexCode,binaryMapInnerFromEval];exact Part.mem_some _
     · change effectiveGroundRel _ _ _
       exact ⟨⟨_,.add ma mb⟩,⟨_,.add mc md⟩,by simpa using effectiveSumMap he hf⟩
 
 theorem witnessedTimesRelated :
     (witnessedI.arrow (witnessedI.arrow witnessedI)).rel .times .times
-      (Encodable.encode (binaryMapOuter productWitnessCodePrim)) := by
+      (Encodable.encode (binaryMapOuterFrom productMapMachine)) := by
   refine ⟨timesOK,timesOK,?_⟩
   intro a c w ac
-  refine ⟨_,_,Encodable.encode (binaryMapInner productWitnessCodePrim w),.times _,.times _,?_,timesPartialOK a ac.1,timesPartialOK c ac.2.1,?_⟩
-  · rw [evalIndexCode,binaryMapOuterEval];exact Part.mem_some _
+  refine ⟨_,_,Encodable.encode (binaryMapInnerFrom productMapMachine w),.times _,.times _,?_,timesPartialOK a ac.1,timesPartialOK c ac.2.1,?_⟩
+  · rw [evalIndexCode,binaryMapOuterFromEval];exact Part.mem_some _
   · intro b d u bd
     change effectiveGroundRel a c w at ac
     change effectiveGroundRel b d u at bd
     obtain ⟨⟨A,ma⟩,⟨C,mc⟩,he⟩ := ac
     obtain ⟨⟨B,mb⟩,⟨D,md⟩,hf⟩ := bd
     refine ⟨_,_,Encodable.encode (productWitnessCode (Nat.pair w u)),.timesLeft _ _,.timesLeft _ _,?_,?_⟩
-    · rw [evalIndexCode,binaryMapInnerEval];exact Part.mem_some _
+    · rw [evalIndexCode,binaryMapInnerFromEval];exact Part.mem_some _
     · change effectiveGroundRel _ _ _
       exact ⟨⟨_,.product ma mb⟩,⟨_,.product mc md⟩,by simpa using effectiveProductMap he hf⟩
 
-noncomputable def powerWitness : RCode :=
-  unaryMaker (Primrec.encode.to_comp.comp expWitnessCodePrim.to_comp)
+def powerWitness : RCode := curryMaker expMapMachine
 theorem powerWitnessEval (w : Nat) : powerWitness.eval w=Part.some (Encodable.encode (expWitnessCode w)) :=
-  unaryMakerEval _ _
+  curryMakerEval _ _
 
 theorem witnessedPowerRelated : (witnessedI.arrow witnessedI).rel .power .power (Encodable.encode powerWitness) := by
   refine ⟨powerOK,powerOK,?_⟩
@@ -102,20 +113,20 @@ theorem sumGenRuntimeCode : ∃ c : RCode,∀ w n,c.eval (Nat.pair w n)=evalInde
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr h)
   exact ⟨c,fun w n=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
-noncomputable def sumGeneratorCode (w : Nat) : RCode := (Classical.choose sumGenRuntimeCode).curry w
+def sumGeneratorMachine : RCode := applyIndexCode .left (.comp numeralWitnessMachine .right)
+def sumGeneratorCode (w : Nat) : RCode := sumGeneratorMachine.curry w
 theorem sumGeneratorEval (w n : Nat) :
     (sumGeneratorCode w).eval n=evalIndex w (numeralWitness n) := by
   unfold sumGeneratorCode
-  rw [Nat.Partrec.Code.eval_curry]
-  exact Classical.choose_spec sumGenRuntimeCode w n
+  rw [Nat.Partrec.Code.eval_curry,sumGeneratorMachine]
+  exact applyIndexTotalArgs (leftEval _ _) (evalComp (rightEval _ _) (numeralWitnessMachineEval _))
 theorem sumGeneratorCodePrim : Primrec sumGeneratorCode :=
   Nat.Partrec.Code.primrec₂_curry.comp (Primrec.const _) Primrec.id
 
-noncomputable def sumRootWitness : RCode := unaryMaker
-  (Primrec.encode.to_comp.comp (indexedWitnessCodePrim.to_comp.comp (Primrec.encode.to_comp.comp sumGeneratorCodePrim.to_comp)))
+def sumRootWitness : RCode := .comp (curryMaker indexedRuntimeMachine) (curryMaker sumGeneratorMachine)
 theorem sumRootWitnessEval (w : Nat) :
     sumRootWitness.eval w=Part.some (Encodable.encode (indexedWitnessCode (Encodable.encode (sumGeneratorCode w)))) :=
-  unaryMakerEval _ _
+  evalComp (curryMakerEval _ _) (curryMakerEval _ _)
 
 theorem witnessedSumSource : ((witnessedN.arrow witnessedI).arrow witnessedI).sourceOK .sum := by
   intro f hf

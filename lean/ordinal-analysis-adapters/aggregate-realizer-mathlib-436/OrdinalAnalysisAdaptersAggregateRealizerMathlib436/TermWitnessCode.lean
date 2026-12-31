@@ -2,6 +2,7 @@ import OrdinalAnalysisAdaptersAggregateRealizerMathlib436.WitnessDictionary
 set_option autoImplicit false
 namespace NativeLongAsk.OrderSemantic
 open Denumerable Encodable NativeLongAsk
+open Aperture.ComputabilityBridge.ExplicitCode
 
 def witnessInput (types terms : List Nat) : Nat :=
   Nat.pair (witnessEnvCode types) (witnessEnvCode terms)
@@ -33,32 +34,32 @@ theorem typeExtendRuntimeComp : Computable typeExtendRuntime := by
     (Primrec.succ.to_comp.comp (Primrec₂.natPair.to_comp.comp (Computable.fst.comp pp) (Computable.fst.comp pe)))
     (Computable.snd.comp pe)
 
-noncomputable def termExtendCode : RCode := Classical.choose (totalWitnessCode termExtendRuntimeComp)
-noncomputable def typeExtendCode : RCode := Classical.choose (totalWitnessCode typeExtendRuntimeComp)
+def termExtendCode : RCode := explicitTermExtend
+def typeExtendCode : RCode := explicitTypeExtend
 
 theorem termExtendCodeEval (types terms : List Nat) (u : Nat) :
     termExtendCode.eval (Nat.pair u (witnessInput types terms)+1)=Part.some (witnessInput types (u::terms)) := by
-  rw [show termExtendCode.eval _=Part.some (termExtendRuntime _) from Classical.choose_spec (totalWitnessCode termExtendRuntimeComp) _]
+  rw [show termExtendCode.eval _=Part.some (termExtendRuntime _) from explicitTermExtendEval _]
   simp [termExtendRuntime,witnessInput,witnessEnvCode,Nat.unpair_pair]
 
 theorem typeExtendCodeEval (types terms : List Nat) (u : Nat) :
     typeExtendCode.eval (Nat.pair u (witnessInput types terms)+1)=Part.some (witnessInput (u::types) terms) := by
-  rw [show typeExtendCode.eval _=Part.some (typeExtendRuntime _) from Classical.choose_spec (totalWitnessCode typeExtendRuntimeComp) _]
+  rw [show typeExtendCode.eval _=Part.some (typeExtendRuntime _) from explicitTypeExtendEval _]
   simp [typeExtendRuntime,witnessInput,witnessEnvCode,Nat.unpair_pair]
 
 /-- All term witnesses are codes on paired type/term evidence
 environments. These constructors are independent of source proof
 syntax and act uniformly on supplied evidence. -/
-noncomputable def variableWitness (i : Nat) : RCode := .comp (witnessLookupCode i) .right
-noncomputable def applicationWitness (f a : RCode) : RCode := .comp applyWitnessCode (.pair f a)
-noncomputable def specializationWitness (f : RCode) (a : Ty) : RCode :=
+def variableWitness (i : Nat) : RCode := .comp (witnessLookupCode i) .right
+def applicationWitness (f a : RCode) : RCode := .comp applyWitnessCode (.pair f a)
+def specializationWitness (f : RCode) (a : Ty) : RCode :=
   applicationWitness f (.comp (witnessTypeCode a) .left)
-noncomputable def termLambdaWitness (b : RCode) : RCode :=
+def termLambdaWitness (b : RCode) : RCode :=
   witnessClosureMaker (.comp b termExtendCode)
-noncomputable def typeLambdaWitness (b : RCode) : RCode :=
+def typeLambdaWitness (b : RCode) : RCode :=
   witnessClosureMaker (.comp b typeExtendCode)
 
-noncomputable def joinWitness (side : Bool) (a : Ty) (p : RCode) : RCode :=
+def joinWitness (side : Bool) (a : Ty) (p : RCode) : RCode :=
   applicationWitness (.comp (if side then .right else .left) (.comp (witnessTypeCode a) .left)) p
 
 theorem variableWitnessEval (types terms : List Nat) (i u : Nat) (h : terms[i]?=some u) :
@@ -86,9 +87,9 @@ theorem specializationWitnessEval {f : RCode} {a : Ty} {types terms : List Nat} 
   rw [Part.bind_some]
   simpa [witnessInput,Nat.unpair_pair] using ha
 
-noncomputable def termLambdaValue (b : RCode) (types terms : List Nat) : Nat :=
+def termLambdaValue (b : RCode) (types terms : List Nat) : Nat :=
   Encodable.encode (witnessClosure (.comp b termExtendCode) (witnessInput types terms))
-noncomputable def typeLambdaValue (b : RCode) (types terms : List Nat) : Nat :=
+def typeLambdaValue (b : RCode) (types terms : List Nat) : Nat :=
   Encodable.encode (witnessClosure (.comp b typeExtendCode) (witnessInput types terms))
 
 theorem termLambdaWitnessEval (b : RCode) (types terms : List Nat) :

@@ -25,6 +25,46 @@ theorem traversalSearchUniformCode :
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr h'.to₂)
   exact ⟨c,fun q a=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
+open Aperture.ComputabilityBridge.ExplicitCode
+open Aperture.ComputabilityBridge (evalPair evalComp leftEval rightEval)
+open Aperture.ComputabilityBridge.RecursiveReceipt (findEval findPred)
+
+def traversalInverseGuardPR : PR 3 :=
+  eqIf (two leastPosition (.proj 2) (pair (.proj 0) (.proj 1))) (constant 1) .zero (constant 1)
+
+theorem traversalInverseGuardExact (q a r : Nat) :
+    traversalInverseGuardPR.eval (cons q (cons a (cons r Fin.elim0)))=
+      if traversalSearchGuard q a r then 0 else 1 := by
+  unfold traversalInverseGuardPR traversalSearchGuard
+  rw [runEq,runTwo,runPair,runConstant]
+  change (if test leastPosition r (encode q a)=1 then 0 else 1)=_
+  simp
+
+def traversalGuardMachine : RCode :=
+  .comp (ternaryMachine traversalInverseGuardPR) (.pair (.comp .left .left) (.pair (.comp .right .left) .right))
+
+theorem traversalGuardMachineExact (q a r : Nat) :
+    traversalGuardMachine.eval (Nat.pair (Nat.pair q a) r)=Part.some (if traversalSearchGuard q a r then 0 else 1) := by
+  unfold traversalGuardMachine
+  apply evalComp (evalPair (evalComp (leftEval _ _) (leftEval _ _))
+    (evalPair (evalComp (leftEval _ _) (rightEval _ _)) (rightEval _ _)))
+  rw [ternaryMachineEval]
+  exact congrArg Part.some (traversalInverseGuardExact q a r)
+
+def traversalSearchMachine : RCode := .comp (.rfind' traversalGuardMachine) (.pair .id .zero)
+theorem traversalSearchMachineExact (q a : Nat) :
+    traversalSearchMachine.eval (Nat.pair q a)=traversalSearchPart q a := by
+  change ((Nat.Partrec.Code.pair .id .zero).eval (Nat.pair q a)).bind
+    (Nat.Partrec.Code.rfind' traversalGuardMachine).eval=_
+  rw [evalPair (Nat.Partrec.Code.eval_id _) rfl,Part.bind_some,findEval]
+  have h : findPred traversalGuardMachine (Nat.pair q a) 0=(fun r=>Part.some (traversalSearchGuard q a r)) := by
+    funext n
+    unfold findPred
+    rw [Nat.add_zero,traversalGuardMachineExact,Part.map_some]
+    cases traversalSearchGuard q a n <;> rfl
+  rw [h]
+  exact Part.map_id' (fun _=>Nat.add_zero _) _
+
 def historyMapMachine (g d : Nat) : RCode :=
   .comp (Aperture.ComputabilityBridge.literalCompile (fixedHistoryAddressPR g d)) (.pair .id .zero)
 
@@ -46,13 +86,13 @@ structure ClockCompilerConstants where
   rootExact : rootInput=witnessInput witnessedRootDictionaries witnessedRootNumbers
   searchExact : ∀ q a,(search.curry q).eval a=traversalSearchPart q a
 
-noncomputable def actualClockCompilerConstants : ClockCompilerConstants where
+def actualClockCompilerConstants : ClockCompilerConstants where
   witnesses := actualWitnessConstants
   rootInput := witnessInput witnessedRootDictionaries witnessedRootNumbers
-  search := Classical.choose traversalSearchUniformCode
+  search := traversalSearchMachine
   witnessesExact := rfl
   rootExact := rfl
-  searchExact := by intro q a; rw [Nat.Partrec.Code.eval_curry];exact Classical.choose_spec traversalSearchUniformCode q a
+  searchExact := by intro q a; rw [Nat.Partrec.Code.eval_curry];exact traversalSearchMachineExact q a
 
 def rootAddressMachine (K : ClockCompilerConstants) (c : RCode) (g d : Nat) : RCode :=
   .comp K.witnesses.apply (.pair (.comp c (.const K.rootInput)) (historyMapMachine g d))
@@ -205,6 +245,27 @@ theorem compileUniformClockFamilyCorrect (K : ClockCompilerConstants) (g d : Nat
       ∃ proof : Pf,infer (Ctx.empty (g+2)) proof=some ⟨[],[WO (formula (paddedPositionBefore out.traversalCode))]⟩ :=
   compileBoundedClockCorrect K g d _ (chosenClockDerivation g d) (chosenClockDerivationAdmits g d)
 
+/-- Canonical fully executable instance; no external numerical constants
+need to be supplied. The code is mathematical and not a complexity
+bound for the receipt interpreter. -/
+def compileUniformClockDefault (g d : Nat) : ClockCompiledOutput :=
+  compileUniformClockFamily actualClockCompilerConstants g d
+
+theorem compileUniformClockDefaultCorrect (g d : Nat) :
+    let out := compileUniformClockDefault g d
+    ordinarySemanticStage g out.stage=some out.term ∧
+    out.traversalCode=code (OrderTraversal.traversal out.term) ∧
+    ∃ f : Nat→Nat,(∀ n,out.machine.eval n=Part.some (f n)) ∧ Function.Injective f ∧
+      (∀ n,unary (validPosition out.traversalCode) (f n)=1) ∧
+      (∀ i j,test (paddedPositionBefore out.traversalCode) (f i) (f j)=
+        if earlier (Aperture.Graded.cap g d true) i j then 1 else 0) ∧
+      ∃ proof : Pf,infer (Ctx.empty (g+2)) proof=some ⟨[],[WO (formula (paddedPositionBefore out.traversalCode))]⟩ :=
+  compileUniformClockFamilyCorrect actualClockCompilerConstants g d
+
+#print axioms actualClockCompilerConstants
+#print axioms compileUniformClockDefault
+#print axioms compileUniformClockDefaultCorrect
+#print axioms traversalSearchMachineExact
 #print axioms compileBoundedClockCorrect
 #print axioms compileClockEmbeddingCorrect
 #print axioms compileAcceptedClockEmbeddingCorrect

@@ -1,7 +1,10 @@
 import OrdinalAnalysisAdaptersAggregateRealizerMathlib436.UniformIndexedWitness
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace NativeLongAsk.OrderSemantic
 open Denumerable Encodable
+open Aperture.ComputabilityBridge.ExplicitCode
+open Aperture.ComputabilityBridge (evalComp leftEval rightEval)
 open Aperture.Bridge Aperture.Code
 open Aperture.Batch (decoded)
 
@@ -45,14 +48,38 @@ theorem productMapRuntimeCode : ∃ c : RCode,∀ w a,c.eval (Nat.pair w a)=prod
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr productMapRuntimePartrec)
   exact ⟨c,fun w a=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
-noncomputable def productWitnessCode (w : Nat) : RCode :=
-  (Classical.choose productMapRuntimeCode).curry w
+def productLookupMachine : RCode :=
+  applyIndexCode (.comp .right .left) (.comp (unaryMachine indexedNumberPR) .right)
+def productApplyMachine : RCode :=
+  applyIndexCode (.comp .left (.comp .left .left)) (.comp (unaryMachine indexedChildPR) (.comp .right .left))
+def productFinishMachine : RCode :=
+  binaryApply (binaryMachine productOutputPR) (.comp .right .left) .right
+def productMapMachine : RCode :=
+  bindCode productLookupMachine (bindCode productApplyMachine productFinishMachine)
+theorem productMapMachineEval (w a : Nat) :
+    productMapMachine.eval (Nat.pair w a)=productMapRuntime w a := by
+  rw [productMapMachine,bindCodeEval]
+  have h₁ : productLookupMachine.eval (Nat.pair w a)=evalIndex w.unpair.2 (indexedNumber a) :=
+    applyIndexTotalArgs (evalComp (leftEval _ _) (rightOf w)) (evalComp (rightEval _ _) (unaryMachineEval _ _))
+  rw [h₁]
+  unfold productMapRuntime
+  apply congrArg (Part.bind (evalIndex w.unpair.2 (indexedNumber a)))
+  funext p
+  rw [bindCodeEval]
+  have h₂ : productApplyMachine.eval (Nat.pair (Nat.pair w a) p)=evalIndex w.unpair.1 (indexedChild a) :=
+    applyIndexTotalArgs (evalComp (evalComp (leftEval _ _) (leftEval _ _)) (leftOf w)) (evalComp (evalComp (leftEval _ _) (rightEval _ _)) (unaryMachineEval _ _))
+  rw [h₂,←Part.bind_some_eq_map]
+  apply congrArg (Part.bind (evalIndex w.unpair.1 (indexedChild a)))
+  funext y
+  exact (binaryApplyTotal (evalComp (leftEval _ _) (rightEval _ _)) (rightEval _ _)).trans (binaryMachineEval _ _ _)
+
+def productWitnessCode (w : Nat) : RCode := productMapMachine.curry w
 
 theorem productWitnessCodeEval (w a : Nat) :
     (productWitnessCode w).eval a=productMapRuntime w a := by
   unfold productWitnessCode
   rw [Nat.Partrec.Code.eval_curry]
-  exact Classical.choose_spec productMapRuntimeCode w a
+  exact productMapMachineEval w a
 theorem productWitnessCodePrim : Primrec productWitnessCode :=
   Nat.Partrec.Code.primrec₂_curry.comp (Primrec.const _) Primrec.id
 

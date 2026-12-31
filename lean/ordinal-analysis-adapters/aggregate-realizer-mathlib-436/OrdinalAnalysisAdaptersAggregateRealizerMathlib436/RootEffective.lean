@@ -23,16 +23,16 @@ theorem witnessedRootContextDenote : WitnessContextDenote witnessedRootTypes pri
 
 theorem witnessedRootI : WDenote witnessedRootTypes I ⟨.star,witnessedI⟩ := .var rfl
 
-noncomputable def witnessedRootNumbers : List Nat :=
+def witnessedRootNumbers : List Nat :=
   [Encodable.encode Nat.Partrec.Code.id,Encodable.encode Nat.Partrec.Code.id,
-    Encodable.encode (binaryMapOuter sumWitnessCodePrim),Encodable.encode (binaryMapOuter productWitnessCodePrim),
+    Encodable.encode (binaryMapOuterFrom sumMapMachine),Encodable.encode (binaryMapOuterFrom productMapMachine),
     Encodable.encode powerWitness,Encodable.encode sumRootWitness]
 
 theorem witnessedRootRelated : WitnessRelatedContext witnessedRootSpecies primitiveEnv rootPotentialEnv witnessedRootNumbers :=
   .cons (witnessedIrefl ⟨_,.zero⟩) (.cons (witnessedIrefl ⟨_,.one⟩)
     (.cons witnessedPlusRelated (.cons witnessedTimesRelated (.cons witnessedPowerRelated (.cons witnessedSumRelated .nil)))))
 
-noncomputable def witnessedRootDictionaries : List Nat := [witnessDictionaryCode effectiveGround]
+def witnessedRootDictionaries : List Nat := [witnessDictionaryCode effectiveGround]
 
 theorem witnessedRootRealized (tail : List Value) :
     WitnessRealizingEnv witnessedRootTypes (.plus::tail) witnessedRootDictionaries :=

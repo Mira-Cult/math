@@ -1,5 +1,7 @@
 import OrdinalAnalysisAdaptersAggregateRealizerMathlib436.EffectiveAddresses
+import ArithmeticCodingMathlib.ExplicitCodeProgram
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace NativeLongAsk.OrderSemantic
 open Aperture.Code Aperture.Bridge
 open Aperture.Batch (encode decode decoded)
@@ -157,16 +159,47 @@ theorem effectiveIndexedWithCode {c : RCode} {f g : Value} {v w : Nat→Value}
           rw [yEq,yEq'] at ey
           simp [hn] at ey
 
-/-- A single fixed universal code, curried in the actual generator
+/- A single fixed universal code, curried in the actual generator
 index. Code generation is primitive recursive in that index. -/
-noncomputable def indexedWitnessCode (gen : Nat) : RCode :=
-  (Classical.choose indexedRuntimeCode).curry gen
+open Aperture.ComputabilityBridge.ExplicitCode
+open Aperture.ComputabilityBridge (evalComp leftEval rightEval)
+
+def indexedLookupMachine : RCode :=
+  applyIndexCode .left (.comp (unaryMachine indexedNumberPR) .right)
+def indexedApplyMachine : RCode :=
+  applyIndexCode .right (.comp (unaryMachine indexedChildPR) (.comp .right .left))
+def indexedFinishMachine : RCode :=
+  binaryApply (binaryMachine indexedOutputPR)
+    (.comp (unaryMachine indexedNumberPR) (.comp .right (.comp .left .left))) .right
+def indexedRuntimeMachine : RCode :=
+  bindCode indexedLookupMachine (bindCode indexedApplyMachine indexedFinishMachine)
+
+theorem indexedRuntimeMachineEval (gen a : Nat) :
+    indexedRuntimeMachine.eval (Nat.pair gen a)=indexedMapRuntime gen a := by
+  rw [indexedRuntimeMachine,bindCodeEval]
+  have h₁ : indexedLookupMachine.eval (Nat.pair gen a)=evalIndex gen (indexedNumber a) :=
+    applyIndexTotalArgs (leftEval _ _) (evalComp (rightEval _ _) (unaryMachineEval _ _))
+  rw [h₁]
+  unfold indexedMapRuntime
+  apply congrArg (Part.bind (evalIndex gen (indexedNumber a)))
+  funext k
+  rw [bindCodeEval]
+  have h₂ : indexedApplyMachine.eval (Nat.pair (Nat.pair gen a) k)=evalIndex k (indexedChild a) :=
+    applyIndexTotalArgs (rightEval _ _) (evalComp (evalComp (leftEval _ _) (rightEval _ _)) (unaryMachineEval _ _))
+  rw [h₂,←Part.bind_some_eq_map]
+  apply congrArg (Part.bind (evalIndex k (indexedChild a)))
+  funext y
+  exact (binaryApplyTotal
+    (evalComp (evalComp (evalComp (leftEval _ _) (leftEval _ _)) (rightEval _ _)) (unaryMachineEval _ _))
+    (rightEval _ _)).trans (binaryMachineEval _ _ _)
+
+def indexedWitnessCode (gen : Nat) : RCode := indexedRuntimeMachine.curry gen
 
 theorem indexedWitnessCodeEval (gen a : Nat) :
     (indexedWitnessCode gen).eval a=indexedMapRuntime gen a := by
   unfold indexedWitnessCode
   rw [Nat.Partrec.Code.eval_curry]
-  exact Classical.choose_spec indexedRuntimeCode gen a
+  exact indexedRuntimeMachineEval gen a
 
 theorem indexedWitnessCodePrim : Primrec indexedWitnessCode :=
   Nat.Partrec.Code.primrec₂_curry.comp (Primrec.const _) Primrec.id

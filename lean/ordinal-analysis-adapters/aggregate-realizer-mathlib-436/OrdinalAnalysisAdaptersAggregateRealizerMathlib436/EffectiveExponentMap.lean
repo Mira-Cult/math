@@ -1,9 +1,15 @@
 import OrdinalAnalysisAdaptersAggregateRealizerMathlib436.EffectiveSumMap
 import OrdinalAnalysisAdaptersAggregate436.ExponentWordPR
 import ArithmeticCodingMathlib.SerialPRFold
+import ArithmeticCodingMathlib.ExplicitCodeProgram
+import ArithmeticCoding.WordIndex
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace NativeLongAsk.OrderSemantic
 open Denumerable Encodable
+open Aperture.ComputabilityBridge.ExplicitCode
+open Aperture.ComputabilityBridge (evalComp evalPair leftEval rightEval)
+open Nat.Partrec.Code
 open Aperture.Bridge Aperture.Code Aperture.KB
 open Aperture.Batch (decoded)
 
@@ -94,14 +100,71 @@ theorem expMapRuntimeCode : ∃ c : RCode,∀ w a,c.eval (Nat.pair w a)=expMapRu
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr expMapRuntimePartrec)
   exact ⟨c,fun w a=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
-noncomputable def expWitnessCode (w : Nat) : RCode :=
-  (Classical.choose expMapRuntimeCode).curry w
+def expStepMachine : RCode :=
+  binaryApply (binaryMachine expConsPR)
+    (applyIndexCode (.comp .left .left)
+      (binaryApply (binaryMachine reverseGetPR) (.comp .right .left) (.comp .left .right)))
+    (.comp .right .right)
+
+theorem expStepMachineEval (w : Nat) (xs : List Nat) (i a : Nat) (hi:i<xs.length) :
+    expStepMachine.eval (Nat.pair (Nat.pair w (pack xs)) (Nat.pair i a))=
+      (evalIndex w (xs.reverse.getD i 0)).map (fun y=>test expConsPR y a) := by
+  rw [expStepMachine,binaryApplyEval]
+  have he : (applyIndexCode (.comp .left .left)
+      (binaryApply (binaryMachine reverseGetPR) (.comp .right .left) (.comp .left .right))).eval
+      (Nat.pair (Nat.pair w (pack xs)) (Nat.pair i a))=evalIndex w (xs.reverse.getD i 0) := by
+    apply applyIndexTotalArgs
+    · exact evalComp (leftEval _ _) (leftEval _ _)
+    · rw [binaryApplyTotal (evalComp (leftEval _ _) (rightEval _ _))
+        (evalComp (rightEval _ _) (leftEval _ _)),binaryMachineEval,reverseGetExact xs i hi]
+      rfl
+  rw [he,←Part.bind_some_eq_map]
+  apply congrArg (Part.bind _)
+  funext y
+  rw [evalComp (rightEval _ _) (rightEval _ _),Part.bind_some,binaryMachineEval]
+
+def expFoldMachine : RCode := .prec (.const Address.expNil.code) expStepMachine
+
+theorem expFoldMachineEval (w : Nat) (xs : List Nat) (n : Nat) (h:n≤xs.length) :
+    expFoldMachine.eval (Nat.pair (Nat.pair w (pack xs)) n)=
+      (evidencePrefix w xs.reverse n).map expOutputList := by
+  induction n with
+  | zero => rw [expFoldMachine,eval_prec_zero,eval_const];rfl
+  | succ n ih =>
+    rw [expFoldMachine,eval_prec_succ,←expFoldMachine,ih (by omega)]
+    simp only [evidencePrefix,Part.map_bind]
+    change ((evidencePrefix w xs.reverse n).map expOutputList).bind _ = _
+    rw [Part.bind_map]
+    apply congrArg (Part.bind _)
+    funext ys
+    rw [expStepMachineEval w xs n _ (by omega),Part.map_map]
+    rfl
+
+def packedExpPR : PR 1 := one pred expWordPR
+def expMapMachine : RCode :=
+  binaryApply expFoldMachine
+    (.pair .left (.comp (unaryMachine packedExpPR) .right))
+    (.comp (unaryMachine wordLengthPR) (.comp (unaryMachine packedExpPR) .right))
+
+theorem expMapMachineEval (w a : Nat) :
+    expMapMachine.eval (Nat.pair w a)=expMapRuntime w a := by
+  let xs:=unpack (unary expWordPR a-1)
+  have h : (unaryMachine packedExpPR).eval a=Part.some (pack xs) := by
+    rw [unaryMachineEval]; unfold packedExpPR
+    have he : pack xs=unary expWordPR a-1 := pack_unpack _
+    rw [he]; unfold unary; rw [runOne,runPred]
+  rw [expMapMachine,binaryApplyTotal
+    (evalPair (leftEval _ _) (evalComp (rightEval _ _) h))
+    (evalComp (evalComp (rightEval _ _) h) (by rw [unaryMachineEval,wordLengthExact])),
+    expFoldMachineEval w xs xs.length (Nat.le_refl _)]
+  rfl
+
+def expWitnessCode (w : Nat) : RCode := expMapMachine.curry w
 
 theorem expWitnessCodeEval (w a : Nat) :
     (expWitnessCode w).eval a=expMapRuntime w a := by
   unfold expWitnessCode
-  rw [Nat.Partrec.Code.eval_curry]
-  exact Classical.choose_spec expMapRuntimeCode w a
+  rw [Nat.Partrec.Code.eval_curry,expMapMachineEval]
 theorem expWitnessCodePrim : Primrec expWitnessCode :=
   Nat.Partrec.Code.primrec₂_curry.comp (Primrec.const _) Primrec.id
 

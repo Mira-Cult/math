@@ -1,8 +1,12 @@
 import OrdinalAnalysisAdaptersAggregateRealizerMathlib436.WitnessSpecies
 import OrdinalAnalysisAdaptersAggregate436.RootPrimitives
+import ArithmeticCodingMathlib.ExplicitCodeProgram
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace NativeLongAsk.OrderSemantic
 open NativeLongAsk Denumerable Encodable OrderPotential
+open Aperture.ComputabilityBridge.ExplicitCode
+open Aperture.ComputabilityBridge (evalComp evalPair leftEval rightEval)
 
 noncomputable def witnessedI : WitnessSpecies := effectiveGround.species
 def witnessedCBody (S : WitnessSpecies) : WitnessSpecies := (S.arrow S).arrow (S.arrow S)
@@ -37,14 +41,40 @@ theorem iterateEvidenceRuntimeCode : ∃ c : RCode,∀ w n u,
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr iterateEvidencePacked)
   exact ⟨c,fun w n u=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
-noncomputable def numeralStepWitness (n w : Nat) : RCode :=
-  (Classical.choose iterateEvidenceRuntimeCode).curry (Nat.pair w n)
+def iterateStepMachine : RCode := applyIndexCode (.comp .left .left) (.comp .right .right)
+def iterateLoopMachine : RCode := .prec .right iterateStepMachine
+def iterateEvidenceMachine : RCode :=
+  .comp iterateLoopMachine (.pair (.pair (.comp .left .left) .right) (.comp .right .left))
+
+theorem iterateLoopMachineEval (w n u : Nat) :
+    iterateLoopMachine.eval (Nat.pair (Nat.pair w u) n)=iterateEvidence w n u := by
+  induction n with
+  | zero=>
+    rw [iterateLoopMachine,Nat.Partrec.Code.eval_prec_zero,iterateEvidence]
+    exact rightEval _ _
+  | succ n ih =>
+    unfold iterateLoopMachine
+    rw [Nat.Partrec.Code.eval_prec_succ,show (Nat.Partrec.Code.prec .right iterateStepMachine).eval (Nat.pair (Nat.pair w u) n)=iterateEvidence w n u from ih]
+    change (iterateEvidence w n u).bind (fun a=>iterateStepMachine.eval (Nat.pair (Nat.pair w u) (Nat.pair n a)))=_
+    rw [iterateEvidence]
+    apply congrArg (Part.bind (iterateEvidence w n u))
+    funext a
+    exact applyIndexTotalArgs (evalComp (leftEval _ _) (leftEval _ _)) (evalComp (rightEval _ _) (rightEval _ _))
+
+theorem iterateEvidenceMachineEval (w n u : Nat) :
+    iterateEvidenceMachine.eval (Nat.pair (Nat.pair w n) u)=iterateEvidence w n u := by
+  change ((Nat.Partrec.Code.pair (.pair (.comp .left .left) .right) (.comp .right .left)).eval _).bind iterateLoopMachine.eval=_
+  rw [evalPair (evalPair (evalComp (leftEval _ _) (leftEval _ _)) (rightEval _ _)) (evalComp (leftEval _ _) (rightEval _ _)),Part.bind_some]
+  exact iterateLoopMachineEval w n u
+
+def numeralStepWitness (n w : Nat) : RCode :=
+  iterateEvidenceMachine.curry (Nat.pair w n)
 
 theorem numeralStepWitnessEval (n w u : Nat) :
     (numeralStepWitness n w).eval u=iterateEvidence w n u := by
   unfold numeralStepWitness
   rw [Nat.Partrec.Code.eval_curry]
-  exact Classical.choose_spec iterateEvidenceRuntimeCode w n u
+  exact iterateEvidenceMachineEval w n u
 
 theorem numeralStepWitnessPrim : Primrec₂ numeralStepWitness :=
   Nat.Partrec.Code.primrec₂_curry.comp (Primrec.const _) (Primrec₂.natPair.comp Primrec.snd Primrec.fst)
@@ -56,22 +86,27 @@ theorem numeralSpecWitnessRuntimeCode : ∃ c : RCode,∀ n w,
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr (show Partrec₂ (fun n w=>Part.some (Encodable.encode (numeralStepWitness n w))) from h))
   exact ⟨c,fun n w=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
-noncomputable def numeralSpecWitness (n : Nat) : RCode :=
-  (Classical.choose numeralSpecWitnessRuntimeCode).curry n
+def numeralSpecRuntimeMachine : RCode := .comp (curryMaker iterateEvidenceMachine) (.pair .right .left)
+def numeralSpecWitness (n : Nat) : RCode := numeralSpecRuntimeMachine.curry n
 theorem numeralSpecWitnessEval (n w : Nat) :
     (numeralSpecWitness n).eval w=Part.some (Encodable.encode (numeralStepWitness n w)) := by
   unfold numeralSpecWitness
   rw [Nat.Partrec.Code.eval_curry]
-  exact Classical.choose_spec numeralSpecWitnessRuntimeCode n w
+  exact evalComp (evalPair (rightEval _ _) (leftEval _ _)) (curryMakerEval _ _)
 
 theorem numeralSpecWitnessPrim : Primrec numeralSpecWitness :=
   Nat.Partrec.Code.primrec₂_curry.comp (Primrec.const _) Primrec.id
 
-noncomputable def numeralWitness (n : Nat) : Nat :=
+def numeralWitness (n : Nat) : Nat :=
   Encodable.encode (Nat.Partrec.Code.const (Encodable.encode (numeralSpecWitness n)))
 
 theorem numeralWitnessPrim : Primrec numeralWitness :=
   Primrec.encode.comp (Nat.Partrec.Code.primrec_const.comp (Primrec.encode.comp numeralSpecWitnessPrim))
+def numeralWitnessMachine : RCode := .comp constIndexMachine (curryMaker numeralSpecRuntimeMachine)
+theorem numeralWitnessMachineEval (n : Nat) :
+    numeralWitnessMachine.eval n=Part.some (numeralWitness n) :=
+  evalComp (curryMakerEval _ _) (constIndexEval _)
+
 theorem numeralWitnessEval (n u : Nat) : evalIndex (numeralWitness n) u=Part.some (Encodable.encode (numeralSpecWitness n)) := by
   unfold numeralWitness
   rw [evalIndexCode,Nat.Partrec.Code.eval_const]

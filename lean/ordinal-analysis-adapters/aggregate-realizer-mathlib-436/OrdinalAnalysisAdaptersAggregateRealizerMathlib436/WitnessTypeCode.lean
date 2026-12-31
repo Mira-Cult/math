@@ -1,8 +1,12 @@
 import OrdinalAnalysisAdaptersAggregateRealizerMathlib436.ActualUniversalWitness
 import ArithmeticCoding.PrimitiveOps
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace NativeLongAsk.OrderSemantic
 open NativeLongAsk Denumerable Encodable
+open Aperture.ComputabilityBridge.ExplicitCode
+open Aperture.ComputabilityBridge.RecursiveReceipt (explicitUniversalMachine explicitUniversalMachineExact)
+open Aperture.ComputabilityBridge (evalPair evalComp)
 
 /-- Witness environments use a separate ordinary numerical list
 coding on independent partial-recursive code indices. -/
@@ -10,13 +14,11 @@ def witnessEnvCode : List Nat→Nat
   | []=>0
   | x::xs=>Nat.pair x (witnessEnvCode xs)+1
 
-noncomputable def predecessorWitnessCode : RCode := Classical.choose (literalUnaryCode Aperture.Code.pred)
+def predecessorWitnessCode : RCode := explicitPredecessor
 theorem predecessorWitnessCodeEval (n : Nat) : predecessorWitnessCode.eval n=Part.some (n-1) := by
-  unfold predecessorWitnessCode
-  rw [Classical.choose_spec (literalUnaryCode Aperture.Code.pred)]
-  exact congrArg Part.some (Aperture.Code.runPred n)
+  exact explicitPredecessorEval n
 
-noncomputable def witnessLookupCode : Nat→RCode
+def witnessLookupCode : Nat→RCode
   | 0 => .comp .left predecessorWitnessCode
   | n+1 => .comp (witnessLookupCode n) (.comp .right predecessorWitnessCode)
 
@@ -70,19 +72,19 @@ theorem witnessClosureRuntimeCode : ∃ c : RCode,∀ b e,c.eval (Nat.pair b e)=
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr (show Partrec₂ (fun b e=>Part.some (witnessClosureRuntime b e)) from witnessClosureRuntimeComp))
   exact ⟨c,fun b e=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
-noncomputable def witnessClosureMaker (B : RCode) : RCode :=
-  (Classical.choose witnessClosureRuntimeCode).curry (Encodable.encode B)
+def witnessClosureMaker (B : RCode) : RCode :=
+  explicitClosureMaker.curry (Encodable.encode B)
 
 theorem witnessClosureMakerEval (B : RCode) (e : Nat) :
     (witnessClosureMaker B).eval e=Part.some (Encodable.encode (witnessClosure B e)) := by
   unfold witnessClosureMaker
-  rw [Nat.Partrec.Code.eval_curry,Classical.choose_spec witnessClosureRuntimeCode]
-  simp [witnessClosureRuntime]
+  rw [Nat.Partrec.Code.eval_curry]
+  simpa [Aperture.ComputabilityBridge.ExplicitCode.witnessClosureRuntime,witnessClosure,witnessEnvConsCode,Aperture.ComputabilityBridge.ExplicitCode.witnessEnvConsCode] using explicitClosureMakerEval (Encodable.encode B) e
 
 def witnessDictionaryCode (D : WitnessDatum) : Nat :=
   Nat.pair (Encodable.encode D.leftWitness) (Encodable.encode D.rightWitness)
 
-noncomputable def arrowWitnessRuntime (q : Nat) : Nat :=
+def arrowWitnessRuntime (q : Nat) : Nat :=
   Nat.pair (Encodable.encode (composeWitnessCode (ofNat RCode q.unpair.1)))
     (Encodable.encode (composeWitnessCode (ofNat RCode q.unpair.2)))
 
@@ -102,30 +104,33 @@ theorem totalWitnessCode {f : Nat→Nat} (h : Computable f) :
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp (Partrec.nat_iff.mp h)
   exact ⟨c,congrFun hc⟩
 
-noncomputable def arrowWitnessMaker : RCode := Classical.choose (totalWitnessCode arrowWitnessRuntimeComp)
-noncomputable def allWitnessMaker : RCode := Classical.choose (totalWitnessCode allWitnessRuntimeComp)
+def arrowWitnessMaker : RCode :=
+  .pair (.comp (curryMaker compIndexMachine) .left) (.comp (curryMaker compIndexMachine) .right)
+def allWitnessMaker : RCode :=
+  .pair (curryMaker (universalWitnessMakerExplicit false)) (curryMaker (universalWitnessMakerExplicit true))
 
 theorem arrowWitnessMakerEval (q : Nat) : arrowWitnessMaker.eval q=Part.some (arrowWitnessRuntime q) :=
-  Classical.choose_spec (totalWitnessCode arrowWitnessRuntimeComp) q
+  by simpa [arrowWitnessMaker,arrowWitnessRuntime,composeWitnessCode] using
+    evalPair (evalComp (leftOf q) (curryMakerEval compIndexMachine q.unpair.1)) (evalComp (rightOf q) (curryMakerEval compIndexMachine q.unpair.2))
 
 theorem allWitnessMakerEval (J : Nat) :
     allWitnessMaker.eval J=Part.some
       (Nat.pair (Encodable.encode (universalWitnessCode false J)) (Encodable.encode (universalWitnessCode true J))) :=
-  Classical.choose_spec (totalWitnessCode allWitnessRuntimeComp) J
+  evalPair (curryMakerEval _ J) (curryMakerEval _ J)
 
 theorem witnessApplicationCode : ∃ c : RCode,∀ f a,c.eval (Nat.pair f a)=evalIndex f a := by
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr evalIndexPartrec)
   exact ⟨c,fun f a=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
-noncomputable def applyWitnessCode : RCode := Classical.choose witnessApplicationCode
+def applyWitnessCode : RCode := explicitUniversalMachine
 
 theorem applyWitnessCodeEval (f a : Nat) : applyWitnessCode.eval (Nat.pair f a)=evalIndex f a :=
-  Classical.choose_spec witnessApplicationCode f a
+  explicitUniversalMachineExact f a
 
 /-- Structural compiler for witnesses of the actual type-level
 dictionary. It ignores no higher-kind application: abstraction is
 closure conversion and application is real numerical evaluation. -/
-noncomputable def witnessTypeCode : Ty→RCode
+def witnessTypeCode : Ty→RCode
   | .var i => witnessLookupCode i
   | .arr _ b => .comp arrowWitnessMaker (witnessTypeCode b)
   | .all _ b => .comp allWitnessMaker (witnessClosureMaker (witnessTypeCode b))

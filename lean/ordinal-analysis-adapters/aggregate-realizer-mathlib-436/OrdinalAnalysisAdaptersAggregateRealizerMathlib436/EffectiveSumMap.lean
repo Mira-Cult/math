@@ -1,7 +1,10 @@
 import OrdinalAnalysisAdaptersAggregateRealizerMathlib436.UniformIndexedWitness
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace NativeLongAsk.OrderSemantic
 open Denumerable Encodable
+open Aperture.ComputabilityBridge.ExplicitCode
+open Aperture.ComputabilityBridge (evalPair evalComp leftEval rightEval)
 open Aperture.Code Aperture.Bridge
 open Aperture.Batch (decoded)
 
@@ -47,14 +50,39 @@ theorem sumMapRuntimeCode : ∃ c : RCode,∀ w a,c.eval (Nat.pair w a)=sumMapRu
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr sumMapRuntimePartrec)
   exact ⟨c,fun w a=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
-noncomputable def sumWitnessCode (w : Nat) : RCode :=
-  (Classical.choose sumMapRuntimeCode).curry w
+def sumSelectMachine : RCode :=
+  .comp selectZeroMachine (.pair (.comp (unaryMachine addressTagPR) .right)
+    (.pair (.comp .left .left) (.comp .right .left)))
+def sumApplyMachine : RCode := applyIndexCode sumSelectMachine (.comp (unaryMachine addressPayloadPR) .right)
+def sumFinishMachine : RCode :=
+  binaryApply (binaryMachine addressTaggedPR) (.comp (unaryMachine addressTagPR) (.comp .right .left)) .right
+def sumMapMachine : RCode := bindCode sumApplyMachine sumFinishMachine
+
+theorem sumSelectMachineEval (w a : Nat) :
+    sumSelectMachine.eval (Nat.pair w a)=Part.some (if addressTag a=0 then w.unpair.1 else w.unpair.2) := by
+  exact evalComp (evalPair (evalComp (rightEval _ _) (unaryMachineEval _ _))
+    (evalPair (evalComp (leftEval _ _) (leftOf w)) (evalComp (leftEval _ _) (rightOf w)))) (selectZeroMachineEval _ _ _)
+
+theorem sumMapMachineEval (w a : Nat) :
+    sumMapMachine.eval (Nat.pair w a)=sumMapRuntime w a := by
+  rw [sumMapMachine,bindCodeEval]
+  have h : sumApplyMachine.eval (Nat.pair w a)=evalIndex (if addressTag a=0 then w.unpair.1 else w.unpair.2) (addressPayload a) :=
+    applyIndexTotalArgs (sumSelectMachineEval w a) (evalComp (rightEval _ _) (unaryMachineEval _ _))
+  rw [h]
+  unfold sumMapRuntime
+  rw [←Part.bind_some_eq_map]
+  congr 1
+  funext y
+  exact (binaryApplyTotal (evalComp (evalComp (leftEval _ _) (rightEval _ _)) (unaryMachineEval _ _)) (rightEval _ _)).trans
+    (binaryMachineEval _ _ _)
+
+def sumWitnessCode (w : Nat) : RCode := sumMapMachine.curry w
 
 theorem sumWitnessCodeEval (w a : Nat) :
     (sumWitnessCode w).eval a=sumMapRuntime w a := by
   unfold sumWitnessCode
   rw [Nat.Partrec.Code.eval_curry]
-  exact Classical.choose_spec sumMapRuntimeCode w a
+  exact sumMapMachineEval w a
 theorem sumWitnessCodePrim : Primrec sumWitnessCode :=
   Nat.Partrec.Code.primrec₂_curry.comp (Primrec.const _) Primrec.id
 

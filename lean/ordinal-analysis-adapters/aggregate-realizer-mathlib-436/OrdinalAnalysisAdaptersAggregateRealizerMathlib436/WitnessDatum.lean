@@ -1,8 +1,10 @@
 import OrdinalAnalysisAdaptersAggregateRealizerMathlib436.UniformIndexedWitness
 import OrdinalAnalysisAdaptersAggregate436.LogicalRelation
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace NativeLongAsk.OrderSemantic
 open NativeLongAsk Denumerable Encodable
+open Aperture.ComputabilityBridge.ExplicitCode
 
 /-- Encoded composition with an independently supplied recursive
 evidence transformer. One fixed program computes code composition;
@@ -21,24 +23,24 @@ theorem composeWitnessRuntimeCode : ∃ c : RCode,∀ d w,c.eval (Nat.pair d w)=
   obtain ⟨c,hc⟩ := Nat.Partrec.Code.exists_code.mp ((Partrec₂.unpaired').mpr (show Partrec₂ (fun d w=>Part.some (composeWitnessRuntime d w)) from composeWitnessRuntimeComp))
   exact ⟨c,fun d w=>by rw [hc];simp [Nat.unpaired,Nat.unpair_pair]⟩
 
-noncomputable def composeWitnessCode (d : RCode) : RCode :=
-  (Classical.choose composeWitnessRuntimeCode).curry (Encodable.encode d)
+def composeWitnessCode (d : RCode) : RCode :=
+  compIndexMachine.curry (Encodable.encode d)
 
 theorem composeWitnessCodeEval (d : RCode) (w : Nat) :
     (composeWitnessCode d).eval w=Part.some (Encodable.encode (Nat.Partrec.Code.comp d (ofNat RCode w))) := by
   unfold composeWitnessCode
-  rw [Nat.Partrec.Code.eval_curry,Classical.choose_spec composeWitnessRuntimeCode]
-  simp [composeWitnessRuntime]
+  rw [Nat.Partrec.Code.eval_curry]
+  simpa using compIndexEval d (ofNat RCode w)
 
 theorem composeWitnessCodePrim : Primrec composeWitnessCode :=
   Nat.Partrec.Code.primrec₂_curry.comp (Primrec.const _) Primrec.encode
 
-noncomputable def leftTagCode : RCode := Classical.choose addressLeftCode
-noncomputable def rightTagCode : RCode := Classical.choose addressRightCode
+def leftTagCode : RCode := unaryMachine addressLeftPR
+def rightTagCode : RCode := unaryMachine addressRightPR
 theorem leftTagCodeEval (x : Address) :
-    leftTagCode.eval x.code=Part.some (Address.left x).code := Classical.choose_spec addressLeftCode x
+    leftTagCode.eval x.code=Part.some (Address.left x).code := (unaryMachineEval _ _).trans (congrArg Part.some (addressLeftPRExact x))
 theorem rightTagCodeEval (x : Address) :
-    rightTagCode.eval x.code=Part.some (Address.right x).code := Classical.choose_spec addressRightCode x
+    rightTagCode.eval x.code=Part.some (Address.right x).code := (unaryMachineEval _ _).trans (congrArg Part.some (addressRightPRExact x))
 
 theorem leftTagEmbedding (a b : Value) : EffectiveAddressEmbedding a (.add a b) leftTagCode := by
   refine ⟨?_,?_,?_⟩
@@ -92,7 +94,7 @@ structure WitnessDatum where
 def effectiveGroundRel (a b : Value) (w : Nat) : Prop :=
   groundOK a ∧ groundOK b ∧ EffectiveAddressEmbedding a b (ofNat RCode w)
 
-noncomputable def effectiveGround : WitnessDatum where
+def effectiveGround : WitnessDatum where
   sourceOK := groundOK
   targetOK := groundOK
   rel := effectiveGroundRel
@@ -160,7 +162,7 @@ theorem witnessedPointwiseRight {A B : WitnessDatum} {v p q : Value} {w : Nat}
 
 /-- The same actual pointwise dictionary as the host semantics, now
 with recursively transformed witness codes at every arrow type. -/
-noncomputable def effectiveArrow (A B : WitnessDatum) : WitnessDatum where
+def effectiveArrow (A B : WitnessDatum) : WitnessDatum where
   sourceOK := witnessedArrowSource A B
   targetOK := witnessedArrowTarget A B
   rel := witnessedArrowRel A B
