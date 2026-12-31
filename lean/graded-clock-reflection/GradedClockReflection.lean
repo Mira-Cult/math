@@ -7,3 +7,6 @@ import GradedClockReflection.Consistency
 import GradedClockReflection.WideSeed
 import GradedClockReflection.NativeLower
 import GradedClockReflection.Threshold
+import GradedClockReflection.Union
+import GradedClockReflection.Width
+import GradedClockReflection.AbsoluteThreshold

@@ -372,11 +372,13 @@ for key in ["Notation.NotationOperationDomain","Notation.NotationOperationValue"
     evidence(key,"ATR",exact_laver(veblen,"gammaVeblenOperation").replace("[✓]","[✓ Veblen]")+" / "+exact_laver(veblen_fund,"gammaSuccessorOperation").replace("[✓]","[✓ succ]"))
 evidence("Resource.StaticWidth","Clock",paper(UNIFIED+"#L1683"))
 reflection="controlled-reflection-436/ControlledReflectionCapabilities.lean"
-evidence("Derivation.ProofFamily","Clock",exact_laver(reflection,"nextProofFamily").replace("[✓]","[✓ next sort]")+" / "+exact_laver(reflection,"implicationProofFamily").replace("[✓]","[✓ implication]"))
+evidence("Strength.IndependenceSpec","Clock",exact_laver(reflection,"gradeIndependence").replace("[✓]","[✓ grade]")+" / "+exact_laver(reflection,"unionIndependence").replace("[✓]","[✓ union]"))
+evidence("Justification.FormulaMeaning","Clock",exact_laver(reflection,"numericalPi2Meaning").replace("[✓]","[✓ PR numerical]"))
+evidence("Derivation.ProofFamily","Clock",exact_laver(reflection,"nextProofFamily").replace("[✓]","[✓ next sort]")+" / "+exact_laver(reflection,"implicationProofFamily").replace("[✓]","[✓ implication]")+" / "+exact_laver(reflection,"widthProofFamily").replace("[✓]","[✓ width]"))
 for key in ["Derivation.LiteralObjectDerivation","Justification.LiteralArithmeticDescent"]:
     evidence(key,"Clock",paper("https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean#L41"))
     if key=="Derivation.LiteralObjectDerivation":
-        theory[(key,"Clock")] += " / "+exact_laver(reflection,"controlledNextSort").replace("[✓]","[✓ next sort]")+" / "+exact_laver(reflection,"controlledConsistencyImplication").replace("[✓]","[✓ consistency implication]")+" / "+exact_laver(reflection,"controlledStrictThreshold").replace("[✓]","[✓ fixed-grade threshold]")
+        theory[(key,"Clock")] += " / "+exact_laver(reflection,"controlledNextSort").replace("[✓]","[✓ next sort]")+" / "+exact_laver(reflection,"controlledConsistencyImplication").replace("[✓]","[✓ consistency implication]")+" / "+exact_laver(reflection,"controlledAbsoluteThreshold").replace("[✓]","[✓ fixed-grade threshold]")+" / "+exact_laver(reflection,"controlledFixedWidth").replace("[✓]","[✓ fixed width]")
     else:
         theory[(key,"Clock")] += " / "+exact_laver(reflection,"arithmeticDescent").replace("[✓]","[✓ canonical PRA]")
     evidence(key,"Laver",paper(PUBLIC+"laver-arithmetic-bridge/GraphMarkerOriginalDirect.lean#L44"))

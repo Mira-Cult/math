@@ -35,6 +35,12 @@ The source's concrete D1, D2, D3 and diagonal are now all proved;
 Existence of checked internal proof codes is not an executable proof
 compiler or a claim that the whole graph syntax is first-order.
 Clock-specific strictness lives in GradedClockReflection, not this library.
+- `NumericalPi2`: generic literal Stock representation of PR-expanded
+  numerical Π₂ matrices, exact in arbitrary source Henkin models and
+  standard semantics; `StandardConsistency.consistent` discharges ordinary
+  external source consistency by the verified full-set semantics.
+  This does not claim a separate pure +/× bounded computation-transcript
+  compiler.
 
 ## Integration
 
@@ -48,7 +54,7 @@ physical clock or Laver definitions.
 
 ## Verification
 
-Lean 4.36.0, `-j1 -DwarningAsError=true`, all 23 modules and umbrella replayed
+Lean 4.36.0, `-j1 -DwarningAsError=true`, all 24 modules and umbrella replayed
 against actual public dependency objects at
 `758959da46ae9e6a96e8f4905ddf12b66160e561`, without importing any earlier
 Article2 verification modules. The retained `CHECKS.txt` covers the original 17 modules; `D3-CHECKS.txt` records the independently replayed six-module extension.

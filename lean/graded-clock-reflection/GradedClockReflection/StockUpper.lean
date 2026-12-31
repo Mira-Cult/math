@@ -1,3 +1,4 @@
+import StockProvability.NumericalPi2
 import GradedClockReflection.Henkin
 import FiniteOrderAnalysis.Internal.ApertureDiagramExact
 
@@ -43,54 +44,14 @@ theorem matrixOne {X : Type} [Ops X] [Model X] (g : Nat) (b n : X)
   · rw [eqIfDiff _ _ _ _ _ hg]
     simp only [pra_eval]; rfl
 
-def sentence (p : PR 2) : Fm :=
-  .all .nat (.ex .nat (represent p (terms (.var 0) (terms (.var 1) Fin.elim0)) (.succ .zero)))
-
-theorem sentenceWf {k : Nat} (hk : 2 ≤ k) (p : PR 2) :
-    (sentence p).wf (Ctx.empty k) = true := by
-  obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hk
-  rw [Nat.add_comm]
-  have h : Plane (sentence p) := Plane.every (Plane.some (Plane.represented _ _ _))
-  refine (h 0 0 (List.replicate j 0)).trans ?_
-  apply allN
-  change FormOK 2 0 _
-  apply representOK
-  · intro i
-    cases i using Fin.cases with
-    | zero => exact varOK (by decide)
-    | succ i =>
-      cases i using Fin.cases with
-      | zero => exact varOK (by decide)
-      | succ i => exact Fin.elim0 i
-  · rfl
-
-theorem sentenceSays {k : Nat} (M : Henkin k) (hk : 2 ≤ k) (p : PR 2) :
+abbrev sentence := StockProvability.NumericalPi2.sentence
+theorem sentenceWf {k : Nat} (hk : 2≤k) (p : PR 2) :
+    (sentence p).wf (Ctx.empty k)=true :=
+  StockProvability.NumericalPi2.sentenceWf hk p
+theorem sentenceSays {k : Nat} (M : Henkin k) (hk : 2≤k) (p : PR 2) :
     M.truth (sentence p) ↔ ∀ b : NumTm, ∃ n : NumTm,
-      Graph M p (terms n (terms b Fin.elim0)) (.succ .zero) := by
-  unfold sentence
-  have d : SortTy.nat.level < k := by simp [SortTy.level]; omega
-  apply Says.everyN (F := fun b => ∃ n : NumTm, Graph M p (terms n (terms b Fin.elim0)) (.succ .zero))
-  · intro b _
-    change M.truth (.ex .nat (fill 1 (b.lift 0) (represent p (terms (.var 0) (terms (.var 1) Fin.elim0)) (.succ .zero)))) ↔ _
-    rw [fillRep,termsMap,termsMap]
-    have e : Aperture.Names.slot 1 (b.lift 0) (.var 1) = b.lift 0 := by simp [Aperture.Names.slot,NumTm.subst]
-    rw [Aperture.Names.first,e]
-    have emp (w : NumTm) (i : Nat) : (fun j : Fin 0 => Aperture.Names.slot i w (Fin.elim0 j)) = Fin.elim0 := by funext j; exact Fin.elim0 j
-    rw [emp]
-    change M.truth (.ex .nat (represent p _ (.succ .zero))) ↔ _
-    change M.truth (.ex .nat (represent p (terms (.var 0) (terms (b.lift 0) Fin.elim0)) (.succ .zero))) ↔ _
-    apply Says.someN (F := fun n => Graph M p (terms n (terms b Fin.elim0)) (.succ .zero))
-    · intro n _
-      change M.truth (fill 0 n (represent p (terms (.var 0) (terms (b.lift 0) Fin.elim0)) (.succ .zero))) ↔ _
-      rw [fillRep,termsMap,termsMap]
-      unfold Graph
-      rw [emp]
-      have e : Aperture.Names.slot 0 n (b.lift 0) = b := Assign.num_strip _ _
-      rw [e]
-      rfl
-    · exact Shape.ready ⟨d,graphShape hk _ _ _⟩
-  · exact Shape.ready ⟨d,d,graphShape hk _ _ _⟩
-
+      Graph M p (terms n (terms b Fin.elim0)) (.succ .zero) :=
+  StockProvability.NumericalPi2.sentenceSays M hk p
 
 /-- Literal source proof of the represented numerical termination sentence,
 in any finite sort theory admitting the actual rooted width-choice order. -/

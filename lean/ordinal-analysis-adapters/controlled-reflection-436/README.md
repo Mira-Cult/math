@@ -8,6 +8,11 @@ supplies the same-sort nonderivability result under source consistency.
 | Capability | Exact checked declaration |
 |---|---|
 | Literal nonderivability at sort g+2 and next-sort derivability, under source consistency | `controlledStrictThreshold` |
+| Unconditional ambient exact threshold (source standard consistency proved) | `controlledAbsoluteThreshold` |
+| Literal same-sort fixed-width derivation | `controlledFixedWidth` |
+| Existential family of fixed-width accepted proof data | `widthProofFamily` |
+| Full IndependenceSpec for each grade and recursive union | `gradeIndependence`, `unionIndependence` |
+| Literal PR-expanded Π₂ meaning in the standard full structure | `numericalPi2Meaning` |
 | Literal object derivation in sort g+3 | `controlledNextSort` |
 | Literal object derivation of controlled termination → exact checker consistency in sort g+2 | `controlledConsistencyImplication` |
 | Existential family of accepted proofs, varying g, in sort g+3 | `nextProofFamily` |
@@ -19,5 +24,5 @@ standard natural-number assignments using the original readBare theorem.
 It attaches the actual native levelContradiction object derivation, not
 a host-level assumption or a serialized proof printer. Likewise the
 Stock family witnesses are existential, not executable proof-data
-production contracts. All six declarations passed strict Lean 4.36.0
+production contracts. All twelve declarations passed strict Lean 4.36.0
 kernel replay, using actual library objects and only standard axioms.

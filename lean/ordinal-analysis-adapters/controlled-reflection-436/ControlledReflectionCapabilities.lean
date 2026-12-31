@@ -54,6 +54,51 @@ theorem controlledStrictThreshold (g : Nat)
       ((stockPresentation (g+3)).closed (controlledFormula g)) :=
   GradedClockReflection.Threshold.strictThreshold g consistent
 
+/-- Same source-sort proof using the literal original public
+fixed-width matrix, with the same private numerical driver. -/
+theorem controlledFixedWidth (g d : Nat) :
+    Capability.Derivation.LiteralObjectDerivation (stockPresentation (g+2))
+      ((stockPresentation (g+2)).closed
+        (sentence (GradedClockReflection.Width.widthMatrix g d))) :=
+  GradedClockReflection.Width.sameSort g d
+
+/-- Literal proof-existence family indexed by standard grade and
+standard width, with no claim of a recursive proof-data printer. -/
+theorem widthProofFamily :
+    Capability.Derivation.ProofFamily
+      (fun p (gf : Nat × Fm) => infer (Ctx.empty (gf.1+2)) p=some ⟨[],[gf.2]⟩)
+      (fun gd : Nat×Nat => (gd.1,sentence (GradedClockReflection.Width.widthMatrix gd.1 gd.2))) :=
+  ⟨fun gd=>GradedClockReflection.Width.sameSort gd.1 gd.2⟩
+
+theorem controlledAbsoluteThreshold (g : Nat) :
+    (¬Capability.Derivation.LiteralObjectDerivation (stockPresentation (g+2))
+      ((stockPresentation (g+2)).closed (controlledFormula g))) ∧
+    Capability.Derivation.LiteralObjectDerivation (stockPresentation (g+3))
+      ((stockPresentation (g+3)).closed (controlledFormula g)) :=
+  GradedClockReflection.AbsoluteThreshold.strictThreshold g
+
+theorem gradeIndependence (g : Nat) :
+    Capability.Strength.IndependenceSpec
+      (fun f => (stockPresentation (g+2)).derives ((stockPresentation (g+2)).closed f))
+      Fm.neg (Aperture.Model.holds Aperture.Model.initial) (controlledFormula g) :=
+  ⟨GradedClockReflection.AbsoluteThreshold.fixedTruth g _,
+    (GradedClockReflection.AbsoluteThreshold.strictThreshold g).1,
+    GradedClockReflection.AbsoluteThreshold.notRefuted g⟩
+
+theorem unionIndependence :
+    Capability.Strength.IndependenceSpec
+      (fun f => ∃ q : Pf, Support.inferOmega q=some ⟨[],[f]⟩)
+      Fm.neg (Aperture.Model.holds Aperture.Model.initial) (sentence unionMatrix) :=
+  ⟨GradedClockReflection.AbsoluteThreshold.unionTruth _,
+    GradedClockReflection.AbsoluteThreshold.noUnion,
+    GradedClockReflection.AbsoluteThreshold.unionNotRefuted⟩
+
+theorem numericalPi2Meaning (p : Aperture.Bridge.PR 2) :
+    Capability.Justification.FormulaMeaning (Aperture.Model.holds Aperture.Model.initial)
+      (sentence p) (∀ b, ∃ n, Aperture.Bridge.test p n b=1) :=
+  ⟨(Aperture.Model.allN (Aperture.Model.exN (Aperture.Model.represent p _ _)) _).trans
+    (StockProvability.NumericalPi2.standardTruth p _ _)⟩
+
 namespace NativePRA
 open Aperture.Bridge Aperture.Code Aperture.PRA
 open Aperture.Graded.PrimitiveDescent
@@ -92,6 +137,12 @@ theorem arithmeticDescent (g : Nat) :
 
 end NativePRA
 
+#print axioms controlledFixedWidth
+#print axioms widthProofFamily
+#print axioms controlledAbsoluteThreshold
+#print axioms gradeIndependence
+#print axioms unionIndependence
+#print axioms numericalPi2Meaning
 #print axioms controlledStrictThreshold
 #print axioms controlledNextSort
 #print axioms controlledConsistencyImplication

@@ -29,13 +29,25 @@ adapters.
   with exactly the ordinary source consistency premise. It uses the now
   verified D1–D3 and diagonal of the exact represented native checker.
 
+* Width: the same private driver specialized to the original fixed-width
+  public recognizer, yielding a literal same-sort accepted derivation
+  and exact standard equivalence to the corresponding Wide constraint.
+* Union: arbitrary-model matrix restriction from all-grade termination
+  to each fixed-grade termination, and nonprovability in the recursive
+  union by actual finite-support proof checking.
+* AbsoluteThreshold: ordinary consistency is available internally to
+  ambient Lean via source full-set soundness. The fixed-grade sentence
+  is true, unproved and unrefuted at the specified source sort; the
+  union sentence is true, unproved and unrefuted in the recursive union.
+  All these are unconditional ambient theorems.
+
 The represented computation uses the source's existing
 least-relation PR formula; no syntactically arithmetical Π₂ formula bridge
 is claimed here.
 
 ## Verification
 
-All nine modules and umbrella were replayed with Lean 4.36.0 and
+All twelve modules and umbrella were replayed with Lean 4.36.0 and
 `-DwarningAsError=true`, using actual dependency objects at public
 `758959da46ae9e6a96e8f4905ddf12b66160e561` and the independent
 StockProvability overlay. The NativeComplete closure has 599 distinct

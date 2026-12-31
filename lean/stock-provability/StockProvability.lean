@@ -21,3 +21,4 @@ import StockProvability.GraphTemplate
 import StockProvability.GraphRules
 import StockProvability.TemplateDefinability
 import StockProvability.PRGraphProof
+import StockProvability.NumericalPi2
