@@ -91,3 +91,7 @@ this release does not claim KPi or KPM ordinal analyses, nor a calculation of st
 ### Fifth-prefix separator
 
 `URemainder` extends the actual U label order by a support-free separator and an arbitrary finite-support ordered tail. Every ordinary collapse of this extended operator restricts below its separator to an actual U collapse; `marker_lower` therefore bounds the separator below by ψ₀(Ωω), and `tail_lower` shows every tail output strictly above that benchmark. These bounds apply to any tail, without a well-order preservation assumption on it. The exact generated marker and same-sort upper for the specific graded tail are distinct obligations.
+
+### Fourth-prefix upper bound
+
+The actual one-index Buchholz argument grammar admits a padded collapse of hereditary Goodstein terms. `GoodsteinIndexOne` proves the legal index-one generator property. `GoodsteinBuchholzEncoding` preserves lexicographic comparison, legality, bounded indices and the exact support/generator alternatives. `GoodsteinBuchholzUpper` constructs the collapse and proves both collapse inequalities. `GoodsteinOrdinaryUpper.a4Upper` transports it to an ordinary ordinal no larger than the conventional Bachmann–Howard benchmark and applies the checked A4 conversion. Thus the fourth least-collapse ordinal is at most the benchmark; the matching lower bound is separate.
