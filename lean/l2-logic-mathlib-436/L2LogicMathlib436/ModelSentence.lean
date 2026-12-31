@@ -1,7 +1,8 @@
 import L2Logic.ArithmeticRelations
 import L2LogicMathlib436.AssignmentNumeric
 import L2LogicMathlib436.SyntaxChecks
-import ArithmeticCodingMathlib.PrimrecBridge
+import L2LogicMathlib436.LiteralSyntaxBoolean
+import L2LogicMathlib436.LiteralAssignment
 import ArithmeticCoding.Numeric
 
 /-! The actual arithmetized coded-model clauses. Roster and truth
@@ -14,45 +15,30 @@ open L2Logic L2Logic.CodedOmega L2Logic.L2
 open PALogic.Spec.PA
 open Aperture.Bridge Aperture.Code
 
-private theorem unaryLiteral {f : Nat→Nat} (h : Primrec f) : ∃ p : PR 1, ∀ n, unary p n=f n := by
-  have h' : Primrec (fun v : List.Vector Nat 1=>f (v.get 0)) :=
-    h.comp (Primrec.vector_get.comp Primrec.id (Primrec.const (0:Fin 1)))
-  obtain ⟨p,hp⟩:=Aperture.ComputabilityBridge.literalPR (Nat.Primrec'.prim_iff.mpr h')
-  exact ⟨p,fun n=>hp (cons n Fin.elim0)⟩
-
-noncomputable def unaryCode (f : Nat→Nat) (h : Primrec f) : PR 1 := Classical.choose (unaryLiteral h)
-theorem unaryCode_exact (f : Nat→Nat) (h : Primrec f) (n : Nat) : unary (unaryCode f h) n=f n :=
-  Classical.choose_spec (unaryLiteral h) n
-
-noncomputable def binaryCode (f : Nat→Nat→Nat) (h : Primrec₂ f) : PR 2 :=
-  Classical.choose (Aperture.ComputabilityBridge.literalPR₂ h)
-theorem binaryCode_exact (f : Nat→Nat→Nat) (h : Primrec₂ f) (a b : Nat) :
-    test (binaryCode f h) a b=f a b := Classical.choose_spec (Aperture.ComputabilityBridge.literalPR₂ h) a b
-
-noncomputable def termHeightPR {n : Nat} (t : PR n) := one (unaryCode termHeightCode termHeightCode_prim) t
-noncomputable def formHeightPR {n : Nat} (p : PR n) := one (unaryCode formHeightCode formHeightCode_prim) p
-noncomputable def termEvalPR {n : Nat} (a t : PR n) := two (binaryCode evalTermRaw evalTermRaw_prim) a t
-noncomputable def lookupPR {n : Nat} (a x : PR n) := two (binaryCode lookupRaw lookupRaw_prim) a x
-noncomputable def arithPR {n : Nat} (p : PR n) :=
-  one (unaryCode (fun p=>bif arithRaw () p then 1 else 0)
-    (Primrec.cond (arithRaw_prim.comp (Primrec.const ()) Primrec.id) (Primrec.const 1) (Primrec.const 0))) p
-private theorem setFreeBit_prim : Primrec₂ (fun X p=>bif setFree X p then 1 else 0) :=
-  Primrec.cond setFree_prim (Primrec.const 1) (Primrec.const 0)
-noncomputable def setFreePR {n : Nat} (X p : PR n) :=
-  two (binaryCode (fun X p=>bif setFree X p then 1 else 0) setFreeBit_prim) X p
+/-- The numerical predicates in the object sentence are explicit, fixed
+primitive-recursive syntax; no program is selected merely by extensional
+existence. -/
+def termHeightPR {n : Nat} (t : PR n) := one Literal.termHeightLiteral t
+def formHeightPR {n : Nat} (p : PR n) := one Literal.formHeightLiteral p
+def termEvalPR {n : Nat} (a t : PR n) := two Literal.evalTermLiteral a t
+def lookupPR {n : Nat} (a x : PR n) := two Literal.lookupLiteral a x
+def arithPR {n : Nat} (p : PR n) := one Literal.arithLiteral p
+def setFreePR {n : Nat} (X p : PR n) := two Literal.setFreeLiteral X p
 
 @[simp] theorem termHeightPR_eval {n : Nat} (t : PR n) (xs) :
-    (termHeightPR t).eval xs=termHeightCode (t.eval xs) := by rw [termHeightPR,runOne,unaryCode_exact]
+    (termHeightPR t).eval xs=termHeightCode (t.eval xs) := by rw [termHeightPR,runOne,Literal.termHeightLiteral_exact]
 @[simp] theorem formHeightPR_eval {n : Nat} (p : PR n) (xs) :
-    (formHeightPR p).eval xs=formHeightCode (p.eval xs) := by rw [formHeightPR,runOne,unaryCode_exact]
+    (formHeightPR p).eval xs=formHeightCode (p.eval xs) := by rw [formHeightPR,runOne,Literal.formHeightLiteral_exact]
 @[simp] theorem termEvalPR_eval {n : Nat} (a t : PR n) (xs) :
-    (termEvalPR a t).eval xs=evalTermRaw (a.eval xs) (t.eval xs) := by rw [termEvalPR,runTwo,binaryCode_exact]
+    (termEvalPR a t).eval xs=evalTermRaw (a.eval xs) (t.eval xs) := by rw [termEvalPR,runTwo,Literal.evalTermLiteral_exact]
 @[simp] theorem lookupPR_eval {n : Nat} (a x : PR n) (xs) :
-    (lookupPR a x).eval xs=lookupRaw (a.eval xs) (x.eval xs) := by rw [lookupPR,runTwo,binaryCode_exact]
+    (lookupPR a x).eval xs=lookupRaw (a.eval xs) (x.eval xs) := by rw [lookupPR,runTwo,Literal.lookupLiteral_exact]
 @[simp] theorem arithPR_eval {n : Nat} (p : PR n) (xs) :
-    (arithPR p).eval xs=(bif arithRaw () (p.eval xs) then 1 else 0) := by rw [arithPR,runOne,unaryCode_exact]
+    (arithPR p).eval xs=(bif arithRaw () (p.eval xs) then 1 else 0) :=
+  by rw [arithPR,runOne,Literal.arithLiteral_exact]; cases arithRaw () (p.eval xs) <;> rfl
 @[simp] theorem setFreePR_eval {n : Nat} (X p : PR n) (xs) :
-    (setFreePR X p).eval xs=(bif setFree (X.eval xs) (p.eval xs) then 1 else 0) := by rw [setFreePR,runTwo,binaryCode_exact]
+    (setFreePR X p).eval xs=(bif setFree (X.eval xs) (p.eval xs) then 1 else 0) :=
+  by rw [setFreePR,runTwo,Literal.setFreeLiteral_exact]; cases setFree (X.eval xs) (p.eval xs) <;> rfl
 
 def code2 {n : Nat} (tag : Nat) (p q : PR n) := Aperture.Code.pair (constant tag) (Aperture.Code.pair p q)
 def code1 {n : Nat} (tag : Nat) (p : PR n) := Aperture.Code.pair (constant tag) p
@@ -61,8 +47,8 @@ def relEq {n : Nat} (p q : PR n) : Relation n := .check (eqIf p q (constant 1) .
 def relLt {n : Nat} (p q : PR n) : Relation n := .check (ltIf p q (constant 1) .zero)
 def satCode {n : Nat} (S : Nat) (p a b : PR n) : Relation n := .mem S (Aperture.Code.pair p (Aperture.Code.pair a b))
 def rowCode {n : Nat} (R : Nat) (i v : PR n) : Relation n := .mem R (Aperture.Code.pair i v)
-noncomputable def termValid {n : Nat} (t : PR n) : Relation n := relLt .zero (termHeightPR t)
-noncomputable def formValid {n : Nat} (p : PR n) : Relation n := relLt .zero (formHeightPR p)
+def termValid {n : Nat} (t : PR n) : Relation n := relLt .zero (termHeightPR t)
+def formValid {n : Nat} (p : PR n) : Relation n := relLt .zero (formHeightPR p)
 
 @[simp] theorem code2_eval {n : Nat} (tag : Nat) (p q : PR n) (xs) :
     (code2 tag p q).eval xs=L2Logic.CodedOmega.pair tag (L2Logic.CodedOmega.pair (p.eval xs) (q.eval xs)) := by
@@ -105,7 +91,7 @@ theorem closeAll_holds {U : Type} (M : U→Nat→Prop) (s : IndexEnv U) {n : Nat
       exact he ▸ h (fun i=>xs i.succ) (xs 0)
     · intro h xs v; exact h (cons v xs)
 
-noncomputable def eqClause (S : Nat) : Relation 0 :=
+def eqClause (S : Nat) : Relation 0 :=
   let a : PR 4 := .proj 0
   let b : PR 4 := .proj 1
   let t : PR 4 := .proj 2
@@ -113,7 +99,7 @@ noncomputable def eqClause (S : Nat) : Relation 0 :=
   closeAll (.imp (.and (termValid t) (termValid u))
     (.iff (satCode S (code2 0 t u) a b) (relEq (termEvalPR a t) (termEvalPR a u))))
 
-noncomputable def ltClause (S : Nat) : Relation 0 :=
+def ltClause (S : Nat) : Relation 0 :=
   let a : PR 4 := .proj 0
   let b : PR 4 := .proj 1
   let t : PR 4 := .proj 2
@@ -121,7 +107,7 @@ noncomputable def ltClause (S : Nat) : Relation 0 :=
   closeAll (.imp (.and (termValid t) (termValid u))
     (.iff (satCode S (code2 1 t u) a b) (relLt (termEvalPR a t) (termEvalPR a u))))
 
-noncomputable def memClause (R S : Nat) : Relation 0 :=
+def memClause (R S : Nat) : Relation 0 :=
   let a : PR 4 := .proj 0
   let b : PR 4 := .proj 1
   let t : PR 4 := .proj 2
@@ -129,7 +115,7 @@ noncomputable def memClause (R S : Nat) : Relation 0 :=
   closeAll (.imp (termValid t)
     (.iff (satCode S (code2 2 t X) a b) (rowCode R (lookupPR b X) (termEvalPR a t))))
 
-noncomputable def impClause (S : Nat) : Relation 0 :=
+def impClause (S : Nat) : Relation 0 :=
   let a : PR 4 := .proj 0
   let b : PR 4 := .proj 1
   let p : PR 4 := .proj 2
@@ -137,14 +123,14 @@ noncomputable def impClause (S : Nat) : Relation 0 :=
   closeAll (.imp (.and (formValid p) (formValid q))
     (.iff (satCode S (code2 3 p q) a b) (.imp (satCode S p a b) (satCode S q a b))))
 
-noncomputable def negClause (S : Nat) : Relation 0 :=
+def negClause (S : Nat) : Relation 0 :=
   let a : PR 3 := .proj 0
   let b : PR 3 := .proj 1
   let p : PR 3 := .proj 2
   closeAll (.imp (formValid p)
     (.iff (satCode S (code1 4 p) a b) (.neg (satCode S p a b))))
 
-noncomputable def all0Clause (S : Nat) : Relation 0 :=
+def all0Clause (S : Nat) : Relation 0 :=
   let a : PR 4 := .proj 0
   let b : PR 4 := .proj 1
   let x : PR 4 := .proj 2
@@ -153,7 +139,7 @@ noncomputable def all0Clause (S : Nat) : Relation 0 :=
     (.iff (satCode S (code2 5 x p) a b) (.all
       (satCode S (.proj 4) (push (.proj 3) (.proj 0) (.proj 1)) (.proj 2)))))
 
-noncomputable def all1Clause (S : Nat) : Relation 0 :=
+def all1Clause (S : Nat) : Relation 0 :=
   let a : PR 4 := .proj 0
   let b : PR 4 := .proj 1
   let X : PR 4 := .proj 2
@@ -162,11 +148,11 @@ noncomputable def all1Clause (S : Nat) : Relation 0 :=
     (.iff (satCode S (code2 6 X p) a b) (.all
       (satCode S (.proj 4) (.proj 1) (push (.proj 3) (.proj 0) (.proj 2))))))
 
-noncomputable def compositionalRel (R S : Nat) : Relation 0 :=
+def compositionalRel (R S : Nat) : Relation 0 :=
   .and (eqClause S) (.and (ltClause S) (.and (memClause R S) (.and (impClause S)
     (.and (negClause S) (.and (all0Clause S) (all1Clause S))))))
 
-noncomputable def compositionalFormula (R S : Nat) : L2.Form :=
+def compositionalFormula (R S : Nat) : L2.Form :=
   (compositionalRel R S).compile Fin.elim0
 
 theorem compositional_arith (R S : Nat) : IsArith (compositionalFormula R S) :=
@@ -410,7 +396,7 @@ theorem arithCACode_eval {n : Nat} (x X p : PR n) (xs) :
     (arithCACode x X p).eval xs=arithCANat (x.eval xs) (X.eval xs) (p.eval xs) := by
   simp [arithCANat,arithCACode,ex1Code,iffCode,andCode,PR.eval]
 
-noncomputable def comprehensionClause (S : Nat) : Relation 0 :=
+def comprehensionClause (S : Nat) : Relation 0 :=
   let a : PR 5 := .proj 0
   let b : PR 5 := .proj 1
   let x : PR 5 := .proj 2
@@ -442,10 +428,10 @@ theorem raw_comprehensionClause (s : IndexEnv Real) (S : Nat) :
   simp [comprehensionClause,closeAll_holds,forall5,RawComprehension,rawSat,imp_holds,holds_and,
     relEq_holds,relLt_holds,satCode_holds,formValid,arithCACode_eval,PR.eval,runConstant]
 
-noncomputable def modelBody (R S : Nat) : L2.Form :=
+def modelBody (R S : Nat) : L2.Form :=
   (.and (compositionalRel R S) (comprehensionClause S) : Relation 0).compile Fin.elim0
 
-noncomputable def omegaUnclosed : L2.Form := .ex1 0 (.ex1 1 (modelBody 0 1))
+def omegaUnclosed : L2.Form := .ex1 0 (.ex1 1 (modelBody 0 1))
 
 theorem modelBody_exact (R S : Nat) (a : Env) (s : IndexEnv Real) :
     (modelBody R S).holdsIndexed (fun r : Real=>r) a s ↔
@@ -499,7 +485,7 @@ theorem closeNumbers_holds {U : Type} (M : U→Nat→Prop) (s : IndexEnv U)
     · intro e; exact (ih _).mp (e 0)
     · intro e n; exact (ih _).mpr e
 
-noncomputable def omegaSentence : L2.Form := closeNumbers omegaUnclosed
+def omegaSentence : L2.Form := closeNumbers omegaUnclosed
 theorem omegaSentence_numClosed : omegaSentence.freeNumVars=[] := closeNumbers_free _
 theorem omegaSentence_exact (a : Env) (s : IndexEnv Real) :
     omegaSentence.holdsIndexed (fun r : Real=>r) a s ↔
@@ -509,4 +495,5 @@ theorem omegaSentence_exact (a : Env) (s : IndexEnv Real) :
 #print axioms arithCANat_code
 #print axioms modelBody_exact
 #print axioms omegaSentence_exact
+#print axioms omegaSentence
 end L2Logic.Arithmetized

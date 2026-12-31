@@ -20,3 +20,6 @@ The compiler's Stock derivation-to-recipe producer remains a separate stage. Thi
 * `SourceInstructionTranslation`: actual recursive code realizes the historical reader tCode from the original un-translated addressed annotation list and comparator; exact correspondence with the original typed compiler.
 
 The raw Stock proof-to-typed addressed derivation constructor remains the distinct frontend stage; no full raw-index producer is asserted here.
+
+* `SourceCheckEvents`: an exact finite constructor-event stream for the original addressed typing derivation and a primitive-recursive context-stack decoder; one actual recursive code builds the complete historical reader from the event stream.
+* `SourceEventPrune`: primitive-recursive addressed type and event-stream grade-pruning; all nine constructors commute with the original checked grade prune, including removal of high-kind generalizations. `fromUnprunedEventsMachine` now consumes the original unpruned addressed derivation's local events. The remaining frontend obligation is the actual raw Stock proof-index to original unpruned event stream producer.

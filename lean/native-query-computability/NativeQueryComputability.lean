@@ -9,3 +9,6 @@ import NativeQueryComputability.SourceTypeCompiler
 import NativeQueryComputability.FrameAddressMachine
 import NativeQueryComputability.TypeTranslation
 import NativeQueryComputability.SourceInstructionTranslation
+
+import NativeQueryComputability.SourceCheckEvents
+import NativeQueryComputability.SourceEventPrune

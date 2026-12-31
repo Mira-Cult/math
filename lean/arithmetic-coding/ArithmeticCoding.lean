@@ -11,3 +11,4 @@ import ArithmeticCoding.PairingOrder
 import ArithmeticCoding.IndexedCourse
 import ArithmeticCoding.ReceiptGuard
 import ArithmeticCoding.LeastReceipt
+import ArithmeticCoding.ParametricCourse
