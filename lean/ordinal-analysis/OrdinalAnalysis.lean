@@ -51,3 +51,5 @@ import OrdinalAnalysis.OrdinaryBH
 import OrdinalAnalysis.IndexedReindex
 
 import OrdinalAnalysis.OrdinaryBHImage
+
+import OrdinalAnalysis.OrdinaryBHEmbedding

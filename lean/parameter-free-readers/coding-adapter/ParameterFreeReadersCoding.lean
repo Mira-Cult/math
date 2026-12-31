@@ -40,3 +40,5 @@ import ParameterFreeReadersCoding.EnvEvalPureComposition
 
 import ParameterFreeReadersCoding.OracleBadTemplate
 import ParameterFreeReadersCoding.OracleGoodIntro
+
+import ParameterFreeReadersCoding.AnalyticTypedCompiler
