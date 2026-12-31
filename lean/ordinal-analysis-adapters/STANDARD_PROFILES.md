@@ -10,7 +10,7 @@ capability evidence.
 |---|---|---|
 | PRA | [Literal quantifier-free judgment presentation](pra-436/README.md) | Exact arbitrary-model soundness and completeness, including standard model soundness; no numerical printer claim |
 | PA | [ε₀ CNF, literal PR decision](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean); [exact ordinary-ordinal interval, operations and fundamental sequences](pa-mathlib-436/README.md) | [Existence of cut-free infinitary reductions and Π₂ witness bounds](pa-436/OrdinalAnalysisAdaptersPA436/ProofTheory.lean) |
-| ACA₀ | [Distinct ε₀ CNF profile](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean); [exact interval and fundamental sequences](pa-mathlib-436/README.md) | Theory-specific proof transfer is separate |
+| ACA₀ | [Distinct ε₀ CNF profile](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean); [exact interval and fundamental sequences](pa-mathlib-436/README.md) | [Literal arithmetic-comprehension Hilbert checker and coded-model soundness](aca0-436/README.md); theory-specific ordinal proof transfer is separate |
 | RCA₀, WKL₀ | [ω^ω CNF, literal PR decision](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean); [exact interval and fundamental sequences](pa-mathlib-436/README.md) | Theory-specific proof transfer is separate |
 | Independent ω^ω benchmark | [Prime-product presentation on all natural numbers](reading-436/README.md) | Verified comparison code and order type; no named object-theory calibration claim |
 | Finite first-order induction fragments | [Uniform finite ω-tower cutoff family](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean) with [exact interval isomorphisms](pa-mathlib-436/README.md) | Cutoff benchmarks, not a blanket proof compiler |

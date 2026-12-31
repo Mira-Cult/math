@@ -41,3 +41,34 @@ union is well-founded. This is a distinct host-level component, not
 a full polymorphic finite-order or object-theory instance.
 [Primitives.lean](OrdinalAnalysisAdaptersAggregate436/Primitives.lean)
 also checks the ordinary primitive substitutions in actual typed syntax.
+
+## All finite kinds: actual semantic aggregate (host)
+
+The full `NativeLongAsk.OrderSemantic` development interprets the pure
+finite-kind syntax into relational orders. A kind-indexed semantic species
+is distinct from its actual executable dictionary payload. The kernel-checked
+proofs use the actual erased evaluator, literal higher-type dictionary
+terms, target-validity premises for all alternatives, and exact ground
+order embeddings. They include:
+
+- `Denote.total`, `Denote.unique`, `Denote.dictionary` and
+  semantic substitution/local beta conversion;
+- `sourceRuleValid`, `targetRuleValid`, `majorRule`,
+  `majorJoinLeft`, `majorJoinRight`, and the actual `semanticAlgebra`;
+- `everyOrderEmbeds`, `generation`, `fullWF`, `fullInitialCuts`,
+  `intoFull` and `ordinarySemanticStageMeaning`.
+
+For each external finite grade, every admitted finite formation tree
+embeds in one diagonal aggregate, and the stage-tagged sum is well-ordered
+with increasing exhaustive initial cuts. Every nonempty ordinary stage
+is a computably synthesized pure term using only the original six
+primitive operations. The wrapper's actual evaluation denotes the very
+same target order used by the embedding proof.
+
+`OrdinalAnalysisAdaptersAggregate436.SemanticProfile` exposes scoped
+`Provides` witnesses for exact aggregate generation, host
+well-foundedness, and grade-local initial cuts. These are **host** theorems.
+No effective numerical address embedding, named-theory object proof of
+each cutoff, source clock-history embedding, or exact Z_k calibration
+is asserted by this profile. The simple-typed profile remains available.
+
