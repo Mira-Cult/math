@@ -46,3 +46,11 @@ fixed-cut well-ordering theorem: the remaining arithmetic instances
 must be proved in the object language, even though their standard-
 model truth and reader realization are already checked. No true
 universal formula is licensed as a new object axiom.
+
+TemplateParity proves the exact indexed semantics of the hygienic
+simultaneous substitution and injective binder renaming. CutParity's
+cutFormulaExact identifies the final literal target formula with
+progressive-subset induction on the precise primitive-recursively
+coded finite Buchholz cut, for any indexed set roster. In particular
+the target is not a surrogate rank or proof-listing order. The
+remaining object arithmetic proof obligations are unchanged.
