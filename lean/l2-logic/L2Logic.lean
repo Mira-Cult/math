@@ -28,3 +28,6 @@ import L2Logic.PRGraphTotality
 
 import L2Logic.PRGraphCoherence
 import L2Logic.PRGraphSuccessor
+
+import L2Logic.RelationObjectRules
+import L2Logic.PRGraphAddition
