@@ -41,3 +41,5 @@ import L2Logic.RelationInduction
 import L2Logic.ContextFormulaEquiv
 
 import L2Logic.RelationOrdinaryInduction
+
+import L2Logic.AlphaEnvironmentFree
