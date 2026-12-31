@@ -30,3 +30,24 @@ structural comparator and receipt validators are the already published
 ones.
 
 All result theorems are stated under `NativeLongAsk.OrderSemantic`.
+
+## Same object-certified presentation
+
+`fixedClockRecursiveObjectStageEmbedding` now composes the effective
+embedding with independent native constructor-traversal receipts.
+Its conclusion contains the exact same literal PR comparator used
+by the object finite-order arithmetic upper theorem, namely
+`TraversalPosition.paddedPositionBefore q`, where
+`q = TraversalPathHost.code (OrderTraversal.traversal t)`.
+The final conjunct is an actual accepted object proof:
+
+```lean
+∃ proof : Pf,
+  infer (Ctx.empty (g+2)) proof =
+    some ⟨[], [WO (formula (paddedPositionBefore q))]⟩
+```
+
+See [the exact theorem](OrdinalAnalysisAdaptersAggregateRealizerMathlib436/ClockRecursiveObjectStage.lean).
+The recursive embedding and the accepted proof concern one identical
+numerical presentation. The finite-stage/code choice is still pointwise
+in fixed grade and width.
