@@ -111,3 +111,7 @@ The actual one-index Buchholz argument grammar admits a padded collapse of hered
 ### Exact fifth-prefix marker, relative to a combined collapse
 
 `UExactMarker` proves the exact support-preserving pullback and comparison reflection for U labels over an initial ordinal interval. If the actual U+1+Tail label order is well-founded and a combined ordinary collapse exists, the checked least-collapse construction gives `exactLeastMarker`: its separator has value precisely ψ₀(Ωω), not merely a lower bound. With transitivity of the combined label order, `generatedU` identifies its generated predecessors exactly as that ordinary initial interval. The assumptions are explicit: this theorem does not supply the combined collapse or the literal same-sort upper for the specific graded tails.
+
+### Full ω-index Buchholz boundary
+
+The actual all-index syntax in FullNumericOrder (with 0 encoding ω, and n+1 encoding n) has literal primitive-recursive legality and comparison and a well-ordered notation dictionary. FullImage identifies exactly the countable legal outer-zero terms with the independent ordinary interval below ψ₀(ε_{Ωω+1}); FullPaddedOrder proves the all-natural comparator has the same type, with invalid codes first. FullStrict proves the strict inequality above the finite-alphabet ψ₀(Ωω) benchmark. IndexedFixedpoint proves the exact finite support/principal comparison identities. These are host-level ordinal and numerical theorems, not yet a literal Z₂ proof of well-foundedness for this fixed full-index order.
