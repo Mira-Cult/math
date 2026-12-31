@@ -1,13 +1,15 @@
 # Structural ordinal positions
 
-This optional adapter formalizes the first-order position syntax and its constructor-level transport laws for the independently generated ordinal expressions.
+This optional adapter formalizes the first-order position syntax and constructor-level transport laws for independently generated ordinal expressions.
 
-* `PositionSyntax`: the finite tagged key syntax, literal primitive-recursive comparison and exact structural comparison.
-* `PositionConstructors`: exact position encodings for zero, one, sum, and orbit blocks and transport of local fundamental sequences.
-* `PositionCollapse`: exact structural encoding of the raw generalized Buchholz terms, with generators and legality using the input index comparator.
-* `NumericConversion` and `NumericOperators`: actual Mathlib computability of numerical conversions for zero, one, sums and orbit blocks, assuming uniformly computable operand-index operations and conversions.
+* `PositionSyntax`: finite tagged key syntax, literal primitive-recursive comparison and exact structural comparison.
+* `PositionConstructors`: exact structural encodings for zero, one, sum, and orbit blocks; transport of local fundamental sequences.
+* `PositionCollapse`: exact structural encoding of raw generalized Buchholz terms, with generators and legality using the input index comparator.
+* `NumericConversion`, `NumericOperators`: Mathlib computability of numerical conversions for zero, one, sums and orbit blocks, assuming uniformly computable operand operations.
+* `CourseValueTable`, `RawNumericEncode`, `RawNumericDecode`, `CollapseEffective`: actual recursive raw numerical name conversions, exact even on rejected structural keys; total generalized-collapse forward and inverse maps.
+* `RecursiveOperators`, `RawCompareNumeric`, `RawGeneratorNumeric`, `RawValidity`: computable numerical source validity and comparison for all four operators, including full generalized raw legality and exact all-input comparison.
+* `EffectiveIndex`: complete operator-level recursive-position isomorphism with decidable image on the common PR-compared name syntax and recursive fundamental-sequence transport. The orbit inputs are explicitly jointly recursive; no uniformity is inferred merely from pointwise existence.
+* `IterativeRules`, `IterativeMonotone`, `IterativeStrict`, `IterativeTop`: actual decorated-index generalized iterative raw branching with seed one; high monotonicity, strict raw descent, label validity and canonical legal increasing cofinal numerical top sequence.
+* `IterativeTypes`: literal native kind-zero formation of the paper's auxiliary types J, M(P,A), W, L, P_L, U with no recursive type.
 
-These results are constructor-level components of Article 4, Theorem 5.1. They do not assert a computable generalized-collapse conversion or a compiler from arbitrary closed higher-type pure expressions; they also do not claim the autonomous transfinite iteration theorem.
-
-The generalized iterative branch component implements equation (4.4) for arbitrary decorated coherent index tags and the nonconstant high sequence (4.5) with seed one. It proves strict monotonicity in **all** high arguments, strict increase of the high sequence, validity of labels, and strict raw syntactic descent of every admitted branch. It is independent of the reader/compiler. These are not global generator legality, cofinal cover or an ordinal-value equality, and no pure typed transformer is claimed.
-The greatest-tag tower is legal, strictly increasing, and cofinal in the entire label-valid raw syntax; its bottom-index collapsed sequence `topSequence` is an actual numerical strictly increasing cofinal sequence covering every proper legal countable position. This supplies the structural top cover, not the full ordinary ordinal-value identification.
+These are Article 4, Theorem 5.1's operator-level components and Theorem 4.5's raw recursion, top coverage and type-formation components. The arbitrary higher-type pure source compiler, arbitrary branch generator legality and cofinal cover, global ordinal-value equality and actual polymorphic term implementation are not asserted here.
