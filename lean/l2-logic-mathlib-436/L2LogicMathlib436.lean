@@ -9,3 +9,4 @@ import L2LogicMathlib436.ModelObjectQuantifier
 
 import L2LogicMathlib436.LiteralProofRows
 import L2LogicMathlib436.LiteralProofChecker
+import L2LogicMathlib436.LiteralFormulaPrinter
