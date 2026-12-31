@@ -2,9 +2,23 @@
 
 Historical baseline: the later 11 transport-specific contracts are not included in these counts. See the [current matrix](GRANULAR_MATRIX.md) and [transport API](../ordinal-analysis/TRANSPORT.md).
 
-Historical scope: 201 canonical IDs, superseded by the 214-row matrix. The assessment counts separately specified witnesses and plausible engineering, not a single aggregate instance. A capability has parameters and no theory intrinsically has a Boolean status independent of those parameters.
+Historical scope: 201 canonical IDs, superseded by the current 219-ID matrix. The assessment counts separately specified witnesses and plausible engineering, not a single aggregate instance. A capability has parameters and no theory intrinsically has a Boolean status independent of those parameters.
 
 See [proved capability obstructions](OBSTRUCTIONS.md) for mathematical incompatibilities with specific requirements. Blank or unassessed entries do not assert impossibility.
+
+## Current status and open-problem convention
+
+The **[current generated matrix](GRANULAR_MATRIX.md)**, not the historical estimates below, is the authoritative record of installed witnesses. The live generated counts appear in the [adapter README](README.md). Its checkmarks carry exact parameters and source locations; a paper mark asserts a matching mathematical result, not that the Lean dictionary is already installed.
+
+Three gaps must be kept distinct:
+
+| Gap | Meaning | Example |
+|---|---|---|
+| Mathematically proved, further formalization | A paper proof or published classical result is available; the exact Lean contract may still be unfilled. | The finite-order edition's remaining partly checked claims are identified by its [claim index](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/EVIDENCE.md). |
+| Separate mathematical objective | A stronger exact requirement is not established by the indicated theorem. It may have a different construction or may need a new proof. | Identification of the full exact α₂ with a previously established named collapsing hierarchy, beyond the verified classical benchmarks, is not obtained merely from cofinality. Nor does cofinality supply a fragment-preserving compiler into the exact lower-theory carrier. |
+| Proved obstruction for fixed parameters | A named requirement is mathematically impossible on the stated input class, representation or base. It is not an unfilled engineering checkbox. | Decidable extensional equality of arbitrary whole Orbit values, or the target proving its own exact supremum well-founded: see [proved obstructions](OBSTRUCTIONS.md). |
+
+A blank cell by itself means none of these. It does not say that its theorem is unknown in the literature, that an adapter is impossible, or that a proof-engineering task is research-level. We record specific open objectives or negative theorems instead of labelling all blanks as unsolved. The same theory can have multiple analyses, whose capabilities must not be conflated.
 
 ## Profiles and interpretation
 
