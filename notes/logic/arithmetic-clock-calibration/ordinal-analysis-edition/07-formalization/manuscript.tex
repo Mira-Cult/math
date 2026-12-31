@@ -1,0 +1,703 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable,tabularx,microtype}
+\usepackage{fancyvrb}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\DeclareUnicodeCharacter{227C}{\ensuremath{\preccurlyeq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\land}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2228}{\ensuremath{\lor}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\ttt}[1]{\texttt{#1}}
+\newtheorem{proposition}{Proposition}
+\raggedbottom
+\title{\bfseries From Derivations to Ordinal Terms\\[2pt]\large Formalizing finite-order ordinal analysis in Lean}
+\author{Mira}
+\date{December 2026}
+\hyphenation{or-di-nal or-di-nals Propositions script printed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We describe the Lean formalization of the ordinal analyses in this
+edition: the proof systems of finite-order arithmetic, the graded clock
+with a proof that every legal play stops, the proof-to-clock compiler,
+the left-distributive chart library, and finite-support collapsing
+terms with an executable compiler. Three kinds of statement are kept
+separate: well-foundedness of an order, a numerical representation
+of its comparison, and a descent provable in primitive recursive
+arithmetic. Two examples follow a third-order comprehension proof
+and a branching polymorphic program to their ordinal terms. A
+statement-by-statement appendix distinguishes theorems verified in
+Lean from component checks and mathematical proofs in the text.
+\end{abstract}
+
+\section{Three theorems that sound alike}
+
+Here are three statements about an order used to analyse a theory.
+\begin{enumerate}
+\item The order has no infinite descending sequence.
+\item A primitive-recursive function computes its comparison.
+\item Primitive recursive arithmetic proves that a contradiction
+in the theory would produce an indefinitely descending numerical
+sequence: there is a primitive-recursive $F$ such that
+\[
+ \PRA\vdash \operatorname{Accept}(p)=1
+ \ \longrightarrow\ L(F(p,n+1),F(p,n))=1.
+\]
+Here $\operatorname{Accept}$ is the specified contradiction checker,
+and $L$ is the numerical comparison from statement~2.
+\end{enumerate}
+
+On paper these are easily run together. In a proof assistant they are
+objects of different kinds. The first is a theorem in the metatheory.
+The second concerns a particular program and its specification.
+The third says that a formal derivation exists in another, much
+weaker system. To prove it one must construct that derivation or
+show that it exists. Its conclusion is the arithmetic formula
+for each step of the descent, not well-foundedness itself.
+The first two do not give the third. The third, in turn, does not
+assume the first; it reduces consistency to a principle about descent.
+
+Keeping these apart shaped the development. Proofs in arithmetic are
+represented as data, using natural-number and finite-list codes, shifts
+and capture-avoiding substitution. A compiler checks the conclusion,
+premises and eigenvariable conditions, not merely the outer rule tag.
+It can operate on a source derivation without asking Lean to normalize
+an arbitrarily large kernel proof. The clock is defined without
+reference to these source proofs: its upper theorem covers every legal
+play. Symbolic ordinal comparisons can then be run on actual finite
+examples, rather than just extracted from an external rank assignment.
+
+\paragraph{What is checked.}
+The formalization covers the operational core of the edition:
+every legal clock play stops; compiled proofs satisfy the specified
+simulation and delivery properties; the clock's supremum equals
+that of the certified well-orders at each finite order and in their
+union; and $\PRA$ derives numerical descent from a contradiction
+for the stated source checkers and comparators. The theorem about
+all closed well-typed query readers in Article~2 goes beyond the
+checked calibration of certified orders. The pure orbit algebra,
+the general reader calibration and the main results of Articles~5
+and~6 are proved mathematically in the text.
+ 
+Section~2 describes the libraries; Section~3 their numerical method;
+Section~4 the examples; and Section~5 the precise correspondence
+between mathematical theorems and Lean statements. The appendix
+provides the full result-status index.
+ 
+\section{Reusable components}
+The packages in Table~\ref{tab:libraries} are organized by
+mathematical object rather than paper. A new ordinal analysis can
+use the numerical library and object proof calculus without
+importing any graded clock. A left-distributive algebra can also be
+studied without importing the finite-order arithmetic bridge.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Package & Mathematical role\\
+\midrule
+\ttt{arithmetic-coding} & Coded words, tuples and primitive-recursive functions.\\
+\ttt{arithmetic-calculus} & Syntax and recorded derivations in object arithmetic.\\
+\ttt{arithmetic-semantics} & Interpretation of object arithmetic and soundness.\\
+\ttt{pra-logic} & Primitive-recursive arithmetic, with explicit object derivations.\\
+\ttt{logic-common} & Shared proof and syntax infrastructure.\\
+\ttt{graded-clocks} & Local clock rules, legal histories, and comparisons.\\
+\ttt{finite-order-analysis} & Many-sorted source and translation into the graded clock.\\
+\ttt{laver-algebras} & Intrinsic algebraic geometry, multiplication and rank.\\
+\ttt{laver-arithmetic-bridge} & Arithmetic interpretation and source-to-chart descent.\\
+\ttt{collapsing-ordinals} & Finite-support Bachmann--Howard notation construction.\\
+\ttt{finite-order-collapsing} & Source compiler, finite receipts and numerical descent.\\
+\ttt{ordinal-analysis} & Contracts for comparisons, reductions and ordinal ranks.\\
+\ttt{ordinal-analysis-adapters} & Small witnesses connecting particular orders to those contracts.\\
+\bottomrule
+\end{tabularx}
+\caption{The mathematical library organization. The repository
+index \cite{registry} links the packages and states their precise
+import boundaries.}\label{tab:libraries}
+\end{table}
+
+The interfaces expose 214 individual capability contracts rather than
+one aggregate declaration demanding every possible theorem. An effective comparison can be studied
+without a proof transformation, and a sound proof transformation
+without a cost theorem. A separate rank-calibration contract
+requires both directions of an ordinal comparison. The
+\ttt{Strategy.RestrictedStrategyOptimality} contract records
+optima among strategies satisfying specified realization evidence.
+Article~5 gives the oracle-relative example on numerical copies
+of $\omega+1$, as a mathematical theorem rather than a new
+Lean instantiation. The distinct
+\ttt{Calibration.ExactRankSelector} contract records a selection map
+and exact rank equality on a fixed domain, with a parameterized
+realization-evidence family. A host-language witness, a recursive
+computation witness, a typed numerical encoding and a numerical
+encoding with literal object-theory certification are different
+instantiations of that family. The mathematical selectors of
+Articles~2 and~4 are recursive and use proof search before
+compilation; no primitive-recursive or new object-PRA selector
+implementation is claimed. The
+adapter for an intrinsic algebra supplies witnesses using the algebra
+and bridge libraries rather than introducing another multiplication.
+
+A source translation is another reusable operation. Suppose $i$ is a
+proof in a smaller calculus, $e(i)$ is its translated proof in a larger
+one, and the latter has a checked dependent compiler $C$. If the original
+admission check is exact and the translation preserves admission, then
+one may define
+\[
+ C'(i)=\begin{cases}
+ C(e(i)),&i\text{ is admitted},\\
+ \text{no output},&\text{otherwise}.
+ \end{cases}
+\]
+The target type and certificate are those of $C(e(i))$. To identify the
+output as a smaller-fragment reader, one must prove the particular
+fragment-preservation law. In the Lean library
+\ttt{guardedCheckedCompiler} in the \ttt{Transport} namespace gives this
+construction; its unguarded counterpart \ttt{checkedCompiler} requires
+admission reflection as well. The instance \ttt{transportedCompiler}
+in \ttt{PAStock} uses the actual first-order LK source proof, its static induction recipe
+cap and its translation into the checked finite-order reader.
+Its exact domain, cap bound and actual unchanged-reply receipt are
+theorems, not consequences of writing the name of the smaller theory
+in a registry. The selected stored-fold protocol has ordinal supremum
+$\varepsilon_0$ by the mathematical proof in Article~2.
+
+For the complete runtime transport, all program, state, port and reply
+types are shared. A finite policy gate restricts actual transitions, and
+a separate law ensures progress and completeness for the retained
+replies; the compiler's strict labels restrict to those same transitions.
+The source's own normal-result predicate and conclusion must be
+recovered by the stated reflection and terminal-lift assumptions.
+A pointwise upper bound at the original ceiling transfers, but neither
+cofinality at a smaller ceiling nor a literal $\PRA$ derivation follows
+from the source embedding. The checked generic data dictionaries and
+negative instance-resolution examples reside in the capability
+workspace~\cite{registry,pa-reader}.
+
+\section{Numerical invariants in a weak base}
+One recurring pattern is worth making explicit. Let $W(p,n)$
+be a primitive-recursive word-producing computation and let $K$
+be a fixed transition system whose histories form a tree.
+A word guard checks a bounded sequence of coded states and
+digits. It tests one local equation at a time and does not prove
+termination of the whole machine.
+
+\begin{proposition}[Formalizing a trace reduction]\label{prop:trace-reduction}
+Fix a primitive-recursive predicate $\operatorname{Accept}(p)=1$.
+Suppose in $\PRA$, conditional on acceptance, the designated
+initial state and legal initial prefix satisfy a primitive-recursive
+invariant $I(p,s,w)$ including compatibility of state with history.
+For every such configuration assume $\PRA$ proves that the
+designated step is a transition of $K$ at its designated legal digit,
+that the appended history and next state are compatible, and that
+$I$ holds again. Let the launch, step, digit, and list functions
+be primitive recursive. Then there is a primitive-recursive
+map $F(p,n)$ with
+\[
+\PRA\vdash\operatorname{Accept}(p)=1\ \longrightarrow\
+ F(p,n+1)<_K F(p,n),
+\]
+where $<_K$ is the numerical extension-first lexicographic comparison
+on legal words.
+\end{proposition}
+\begin{proof}
+Use primitive recursion to compute the $n$th state, with a
+numerical list accumulator which appends the designated digit
+at each step. The coded word at stage $0$ is the specified legal prefix. The local
+equations give the invariant and the validity of the accumulated
+word by quantifier-free induction on $n$: the old prefix is
+unchanged and the new last digit satisfies the transition
+predicate. Both assertions are primitive-recursive numerical
+tests, so the conjunction is eligible for this induction.
+At adjacent stages the two lists differ in length by one
+and agree at every index of the shorter list. A bounded scan confirms
+that the former is a proper prefix of the latter. Extension-first
+comparison therefore returns strict decrease. Composing the
+primitive-recursive coding and comparison functions proves the
+displayed numerical formula in $\PRA$ without any ordinal
+induction.
+\end{proof}
+
+In the actual contradiction reduction the hard work is the
+source-specific invariant, not the last prefix comparison.
+The proof checker must preserve the admitted sequent during
+recoding; a stalled configuration cannot be excused by the
+well-foundedness being analyzed. The formalization tests numerical
+equations in arbitrary models of object $\PRA$ and uses
+quantifier-free induction on their coded loops. This matters for
+nonstandard proof codes as well as ordinary finite inputs.
+The proposition explains the common numerical mechanism but
+does not itself identify the source-specific invariants. Article~2,
+Theorem~7.1 gives the actual recoding and invariant for the bare
+contradiction checker in the calibrated rootless union order.
+In particular the actual literal comparator theorem is the following
+closed-context derivation, with free term variables 0 and 1
+standing for the proof code and the stage.
+\begin{Verbatim}[fontsize=\small]
+theorem descent : Aperture.PRA.Object.Derives plain []
+    (Fm.imp (.eq (.one provesPR (.var 0)) (.succ .zero))
+      (.eq (.two Aperture.Graded.Wide.literal
+        (.one image (.two certifiedPR (.var 0) (.succ (.var 1))))
+        (.one image (.two certifiedPR (.var 0) (.var 1)))) (.succ .zero)))
+\end{Verbatim}
+This is \ttt{StockSponsor.PRA.Recode.descent} in \cite{recodedpra}.
+The recorded strict Lean replay of this exact source archive checked 3,297 modules and 1,236 axiom reports, including 127
+reports for 37 recoding and audit files. The exact endpoint file
+is byte-identical to the one cited here. An independent strict
+Lean review covered the recoding files with cached upstream
+imports; its axiom inventory contains only the standard Lean
+axioms. The \href{https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/README.md}{replay record and reproduction commands}
+give the source and archive hashes. This is separate from the
+14-root Nanoda replay described below; \ttt{Recode.descent}
+is not one of those roots.
+
+The surrounding development proves its local order preservation
+and identifies the graph image from the original certified
+trajectory. The displayed endpoint asserts strict comparison;
+the legal-prefix invariant and native fixed-grade endpoints are
+the separate obligations described in Article~2.
+
+An intrinsic physical chart provides a second comparison
+without running the native proof reduction again. For each
+legal digit $a$, use the marker $(\langle a,a\rangle,0)$, where
+the second field is a receipt. The diagonal schedule repeats
+each operand cofinally and the finite tree geometry
+makes proper extension a strict intrinsic comparison.
+The numerical append and comparison laws are finite-word
+identities. Thus the source-specific graph-prefix reduction
+transports to the intrinsic comparator in $\PRA$; no
+well-foundedness hypothesis is introduced by this transport.
+The visible-only chart, which contracts silent moves into
+macro-steps, is a different representation.
+
+The clock-native collapse admits a similar transfer using natural
+constant supports and the exact incidence lists of successive
+history digits. Article~4, Section~7 proves the numerical
+legality and descent implication in object $\PRA$ by the
+model-completeness argument, from the actual calibrated
+contradiction trajectory. This is a paper derivability proof
+for the clock-native comparator $\mathcal X_g$, not the
+typed-cost comparator $B_g$, and no new Lean proof term for that
+transfer is reported.
+
+\section{Executable examples}
+Article~4 contains two worked examples: a least closed class in
+third-order arithmetic and the polymorphic program
+$\mathrm{rep}\;\mathrm{rep}\;\mathrm{touch}\;\mathrm{selfApply}$.
+Here we identify precisely what the executable checks establish.
+For the class example, \ttt{Export.lean} builds the concrete
+285-node source derivation (21 cuts), while \ttt{firstStrict}
+compares the ordinal codes of the actual first source transition.
+The checker rejects the same code at ceiling two. Rejection of
+this particular derivation is not a theorem that its conclusion
+is underivable there; evaluation of its compiled term does not
+assert that the source cuts were eliminated along the trace.
+
+For the branching example, \ttt{BranchTrace.lean} computes
+completed finite runs using three different reply schedules.
+For the alternative schedules $(1,2,2,\ldots)$ and
+$(2,1,2,\ldots)$ the first 19 ordinal markers compare equal.
+They are not 19 identical states: the first draw is at index
+15 (with zero-based indexing), and the returned digits already
+differ at index 16. Distinct states can have the same marker.
+The comparison is on the generated literal ordinal codes,
+not a comparison of printed state indices. The common symbolic
+endpoint bounds all branches by the mathematical source theorem,
+not by exhaustively checking these finite runs. Both demonstrations
+use \ttt{psi} as the Lean constructor name (the history collapse
+written $\vartheta$ in Article~4). The exact source declarations are linked in \cite{worked}.
+\par
+\section{Correspondence with the mathematical proofs}
+Table~\ref{tab:roots} is a guide to formal statements, not a
+substitute for the mathematical arguments in the earlier articles.
+Each locator identifies the corresponding source declarations and
+reproduction commands. Grade $g$ corresponds to $\Z_{g+2}$.
+
+\small
+\begin{longtable}{@{}p{.26\linewidth}p{.43\linewidth}p{.23\linewidth}@{}}
+\caption{Selected theorem roots and their mathematical scope.}\label{tab:roots}\\
+\toprule
+Claim & Formal declaration or source group & Scope\\
+\midrule
+\endfirsthead
+\toprule
+Claim & Formal declaration or source group & Scope\\
+\midrule
+\endhead
+Every legal clock play stops &
+\ttt{clockStops} \cite{operational} &
+Universal clock, external stopping predicate.\\[3pt]
+Proof-to-clock simulation &
+\ttt{Target.funded}, \ttt{delivered}, \ttt{orderCap} \cite{operational} &
+Exact first failure; fixed source-dependent width; tree bound.\\[3pt]
+Fixed-width proof and ordinal calibration &
+\ttt{Names.iffStock}, \ttt{Levels.Zero.two},
+\ttt{Calibration.finite} \cite{operational} &
+Literal accepted fixed-width WO proof existence;
+rank comparison quantified over all presented orders.\\[3pt]
+Two-direction adapter and guard width &
+\ttt{Factor.hereditary}, \ttt{Live.hereditary}, \ttt{Live.runOpen},
+\ttt{Live.closed} \cite{adapters} &
+Recursive syntax, transport, and $3H+6$ build invariant.\\[3pt]
+Actual restricted PA source compiler &
+\ttt{PAStock.transportedCompiler}, \ttt{transported\_exact},
+\ttt{transported\_bound}, \ttt{transported\_policy}, \ttt{transported\_receipt}
+\cite{pa-reader} &
+Exact dependent compiler and selected unchanged-reply protocol; no kernel ordinal equality.\\[3pt]
+Bare contradiction source descent &
+\ttt{Recode.descent} \cite{recodedpra} &
+Object-PRA matrix for the original bare checker in the rootless calibrated union order (Article~2, Theorem~7.1).\\[3pt]
+Native fixed-grade contradiction descent &
+\ttt{Native.z2Contradiction}, \ttt{Native.levelContradiction}
+\cite{native} &
+Literal object-PRA matrices for the native checker in
+\ttt{Widths.bare g}, with width blocks in numerical order;
+not the original bare source recoder.\\[3pt]
+Intrinsic physical chart descent &
+\ttt{originalIntrinsicDescent} \cite{algebra} &
+Same original checker; no well-foundedness premise.\\[3pt]
+Symbolic collapse assignment &
+\ttt{GeneralProof.lazyBound?}, \ttt{lazyTrace},
+\ttt{literalDescent} \cite{collapse} &
+Executable closed singleton-conclusion proof compiler;
+strict source-step markers.\\[3pt]
+Numerical collapse descent and legality &
+\ttt{literalDescentDerives}, \ttt{literalClosedLegalityDerives} \cite{collapse} &
+Object-PRA comparison on continuing steps and guarded legality for typed-cost markers.\\[3pt]
+Clock-native collapse contradiction transfer &
+Article~4, Section~7 &
+Paper derivability argument from the actual literal PRA
+trajectory; no new Lean endpoint.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsection{The calibration statements}
+
+These are the declarations of the public core
+\ttt{Aperture.Calibration} in \cite{core}. The notation
+\(t\preccurlyeq u\) is the actual Lean tree-rank comparison,
+matching each child on the left with a sufficiently high child on the
+right. The type \ttt{Present k} packages external strict linear order
+laws on all of $\N$, the binary primitive-recursive presentation,
+and an accepted object proof of the exact well-ordering sentence at
+ceiling $k$. \ttt{Same} is two rank inequalities and \ttt{Earlier t u}
+is failure of the reverse comparison. The Boolean \ttt{full} chooses
+the physical or visible observation. Here are the relevant definitions as written in
+\ttt{ApertureHeightSup.lean} and \ttt{ApertureDescent.lean}.
+The inherited \ttt{Target.Input k} requires a binary PR code and
+an accepted proof of its exact well-ordering formula at ceiling
+$k$. The well-foundedness in \ttt{order} is obtained by the
+source theorem, not supplied by the user.
+\begin{Verbatim}[fontsize=\small]
+noncomputable def level (k : Nat) (full : Bool) :=
+  sup fun d => Graded.cap (k-2) d full
+
+structure Input (n : Nat) where
+  code : PR 2
+  proof : Pf
+  checked : infer (Ctx.empty n) proof =
+      some ⟨[],[Bridge.WO (Formula.formula code)]⟩
+
+structure Present (k : Nat) extends Target.Input k where
+  binary : ∀ y x, test code y x = 0 ∨ test code y x = 1
+  irreflexive : ∀ x, test code x x ≠ 1
+  transitive : ∀ {x y z}, test code x y = 1 →
+      test code y z = 1 → test code x z = 1
+  linear : ∀ x y, x = y ∨ test code x y = 1 ∨ test code y x = 1
+
+noncomputable def check : Nat → Tree Nat :=
+  E.wf.fix fun x recs =>
+    .node fun y => if h : E.lt y x then recs y h else .leaf
+noncomputable def descent := Tree.node (check E)
+
+def Represents (p : PR 2) (E : Order) :=
+  ∀ y x, test p y x = if E.lt y x then 1 else 0
+\end{Verbatim}
+Here $E$ is an externally well-founded strict linear order with
+decidable relation on all natural numbers. The first failed edge
+is counted in \ttt{check}; \ttt{level} takes the supremum of clock
+trees over widths, not over typed certificates. Thus the first
+signature states the same least-upper-bound predicate for
+the clock, certified orders, their compiled reader trees and
+fixed-width history orders. It does not quantify over every
+closed, well-typed query reader independently of an arithmetic
+source proof. That last equality in Article~2, Theorem~1.1 is
+proved by the mathematical reader interpretation.
+\begin{Verbatim}[fontsize=\small]
+theorem finite {k : Nat} (hk : 2 ≤ k) (full : Bool) (u : Tree Nat) :
+    (level k full ≼ u ↔ ∀ i : Present k, descent (order i) ≼ u) ∧
+    (level k full ≼ u ↔ ∀ i : Present k,
+      Target.tree i.toInput false ≼ u) ∧
+    (level k full ≼ u ↔ ∀ d,
+      descent (Graded.Code.historyOrder (k-2) d) ≼ u)
+\end{Verbatim}
+Read the quantifiers from left to right. The external number $k$
+fixes a ceiling, and \ttt{hk} asserts that its number and set sorts
+are available. The Boolean \ttt{full} chooses which events to count;
+\ttt{u} is any proposed bounding tree. The first equivalence says that
+$u$ bounds the grade-$k-2$ clock family exactly when it bounds
+the descending-sequence reader for every certified presented
+order at ceiling $k$. The second uses the compiled reader for
+each of those very same certified inputs, not a separately selected
+cofinal subset. The third uses the history order at every width $d$.
+Since this holds for arbitrary $u$, each family has the same
+least upper bound in the tree comparison. There is no quantifier
+over exact computable ranks, nor does the statement identify a
+conventional collapsing-function name for that bound.
+
+The next declarations distinguish a fixed-width proof from a single
+rooted all-width order and from a rootless union presentation.
+\begin{Verbatim}[fontsize=\small]
+theorem rooted (g n : Nat) :
+    (∃ q : Pf, infer (Ctx.empty n) q =
+      some ⟨[],[WO (Formula.formula
+        (Graded.Wide.program g))]⟩) ↔ g+3 ≤ n
+
+theorem omegaLimit (full : Bool) :
+    Represents Graded.Wide.rootless Levels.Omega.rootless ∧
+    Same (descent Levels.Omega.rootless) (Graded.capOmega full) ∧
+    (∀ u : Tree Nat, descent Levels.Omega.rootless ≼ u ↔
+      ∀ p q, InUnion p q → ∀ E, Represents p E → descent E ≼ u) ∧
+    ¬∃ q, InUnion Graded.Wide.rootless q
+\end{Verbatim}
+Under \ttt{Aperture.PositivePort.Interval}, the exact infinite
+interval has the signature (the order domain is all natural numbers):
+\begin{Verbatim}[fontsize=\small]
+theorem allFiniteRanks {k : Nat} (kg : 2 ≤ k) (full : Bool) (t : T) :
+    descent nat ≼ t ∧ Earlier t (Levels.level k full) ↔
+      ∃ i : Levels.Present k, Same t (descent (Levels.order i))
+\end{Verbatim}
+The public core cold verification checked 552 source modules and 505
+\verb|#print axioms| probes. An independent Nanoda~0.4.17
+kernel replay checked the exported dependency closure of 14 named roots,
+including all four signatures above. The full list of roots
+is as follows, each relative to namespace \ttt{Aperture}:
+\begin{Verbatim}[fontsize=\small]
+Tier.Source.Target.delivered
+Tier.Source.Target.wellFounded
+Tier.Native.Ask.Static.gradeLimit
+Levels.Zero.sameMeasure
+Calibration.finite
+Calibration.rooted
+Levels.Zero.strictGrowth
+Levels.Omega.prefixSharp
+Calibration.omegaLimit
+Graded.Wide.exactLiteral
+Graded.Wide.escapes
+PositivePort.Interval.allFiniteRanks
+PositivePort.Interval.unionRanks
+PositivePort.Interval.unionCertificates
+\end{Verbatim}
+Its axiom inventory for that
+joint closure is exactly
+\[
+ \texttt{propext},\qquad \texttt{Classical.choice},\qquad
+ \texttt{Quot.sound}.
+\]
+No additional axiom or \ttt{sorryAx} was accepted. The public receipt
+gives the joint inventory, not individual archived output lists;
+the source prints the axiom query for each root so that a reader
+can recover the exact per-root list in a replay. The three-axiom inventory refers to that exported closure,
+not each root separately. The source theory's axioms are encoded
+in \ttt{infer}; well-ordering statements are object-language
+formulas.
+
+The new first-order source adapter has its own 30 checked axiom
+reports. In particular the theorem in the transport module is
+\begin{Verbatim}[fontsize=\small]
+theorem transported_exact (x : SourceInput) :
+    (transportedCompiler.compile x).isSome = true ↔ x.admitted
+theorem transported_bound {x : SourceInput} {o : x.embed.output}
+    (h : transportedCompiler.compile x = some o) :
+      o.height ≤ x.proof.cap 0 2
+\end{Verbatim}
+Both reports give precisely
+\texttt{[propext, Classical.choice, Quot.sound]}. The checked policy
+and receipt declarations likewise use only these three axioms.
+The source map, exact cap scan, static sufficient physical width and
+unchanged numerical reply stream are exposed as actual source data
+and checked formulas in \cite{pa-reader}. These derivations do not
+materialize the entire cofinal family, nor prove the
+$\varepsilon_0$ supremum inside Lean.
+
+\section{Reproducing the examples}
+The implementation uses Lean 4.36.0. In the
+\ttt{lean/finite-order-collapsing} package, the documented
+command \verb|sh verify.sh --worked| builds the optional
+demonstrations including the computation of literal markers.
+The published script rejects an unrecognized option or extra argument
+with status 2 before starting any build. The example \ttt{TraceTable.lean} prints the source event and
+assigned notation. The \ttt{Export.lean} program materializes
+the source proof and independently specified conclusion.
+For other packages the cited source guides give the individual
+builds and the theorem roots to inspect with
+\ttt{\#print axioms}. These commands distinguish a successful
+evaluation from a theorem about every input, and from a
+derivation in the weak object theory.
+
+For future applications, the most useful output of this
+architecture is not a single large proof export. It is a small
+interface for each component, a concrete map from inputs to
+recognized ordinal terms, and the precise local theorem explaining
+why the next annotated step is smaller. Mathematics explains the
+comparison; the implementation permits it to be carried out on
+actual finite data.
+
+\appendix
+\section{Status of the numbered results}
+
+A checked statement need not use an ordinal datatype: when an exact
+tree-rank counterpart is available it is explicitly identified.
+The table distinguishes \emph{checked} exact formal counterparts,
+\emph{partly checked} component proofs or conditional arithmetic
+calculations, and \emph{paper proof} results for which no checked
+equivalent is asserted. A literature result is marked as imported.
+In particular the new pure orbit ordinal algebra and its exact
+all-grade supremum are paper theorems, not hidden aliases for the
+earlier verified typed compiler.
+
+% STATUS-TABLE-BEGIN
+\small
+\begin{longtable}{@{}p{.23\linewidth}p{.16\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}@{}}
+\caption{Status of the numbered main theorems, propositions and corollaries. Internal locators refer to the final article numbering.}\label{tab:status}\\
+\toprule Article and result & Status & Scope or named witness\\ \midrule\endfirsthead
+\toprule Article and result & Status & Scope or named witness\\ \midrule\endhead
+Article 1, Thm.~2.1 & Paper & Exact Turing-degree separation for comparisons of rank-omega trees.\\[3pt]
+Article 1, Thm.~2.2 & Paper & Structural reader comparison via decreasing labels.\\[3pt]
+Article 1, Prop.~3.2 & Paper & Uniform finite-bound obstruction after one reply.\\[3pt]
+Article 1, Thm.~4.1 & Paper & Computability depends on the presentation of omega+1.\\[3pt]
+Article 1, Prop.~4.3 & Paper & Exact labelling criterion.\\[3pt]
+Article 1, Prop.~4.4 & Paper & Sharp controlled length bound.\\[3pt]
+Article 1, Prop.~5.1 & Paper & Bounded listing counterexample; generic library example is not this full PR-presentation theorem.\\[3pt]
+Article 1, Prop.~5.2 & Paper & Initial-segment realization with stated presentation hypotheses.\\[3pt]
+Article 1, Prop.~5.3 & Paper & Matching upper and strategy lower bounds.\\[3pt]
+Article 1, Prop.~5.4 & Paper & No uniform effective exact rank selector.\\[3pt]
+Article 1, Prop.~6.2 & Paper & Finite private-work bound.\\[3pt]
+Article 1, Prop.~7.1 & Paper & Weak-base witness implication.\\[3pt]
+Article 1, Cor.~7.3 & Paper & Externally equal presentations with different provable segments.\\[3pt]
+Article 1, Thm.~7.4 & Imported & Walsh's theorem (Article 1, exact cited locator).\\[3pt]
+Article 1, Prop.~7.5 & Paper & Explicit fixed-norm separation of provably total functions.\\[3pt]
+Article 1, Prop.~9.1 & Paper & Unprovability of the whole exact ceiling.\\[3pt]
+Article 1, Prop.~9.2 & Paper & Uniform closure grammar lies below the exact ceiling.\\[3pt]
+Article 1, Prop.~9.3 & Paper & No single internally typed cofinal evaluator.\\[3pt]
+Article 1, Prop.~9.4 & Paper & Extensional comparison undecidable.\\[3pt]
+Article 1, Prop.~9.5 & Paper & No effective extensional majorant below ceiling.\\[3pt]
+Article 1, Thm.~9.6 & Paper & Low-rank diagonal obstruction to recursive labels.\\[3pt]
+Article 1, Prop.~9.7 & Paper & No computable limit/successor dispatcher in fixed order type omega-cubed.\\[3pt]
+Article 2, Thm.~1.1 & Partly checked & Clock equality, certified-order and compiled-reader comparisons: \ttt{Calibration.finite}, \ttt{omegaLimit}, \ttt{strictGrowth}. Unrestricted typed-reader equality: paper proof of Theorem 3.1.\\[3pt]
+Article 2, Thm.~3.1 & Partly checked & Fixed-root and source reader components; arbitrary typed-dialogue exact supremum is a paper theorem.\\[3pt]
+Article 2, Prop.~5.1 & Checked core & \ttt{Levels.Zero.sameMeasure}, \ttt{Calibration.finite}, \ttt{strictGrowth}; matching rank comparisons, not tree identities.\\[3pt]
+Article 2, Cor.~5.2 & Checked core & \ttt{allFiniteRanks}, \ttt{unionRanks} (actual all-natural-number order convention).\\[3pt]
+Article 2, Cor.~5.3 & Paper & Recursive exact reader-rank selector from a fixed primitive-recursive order, using search for source proofs.\\[3pt]
+Article 2, Cor.~5.4 & Paper & Single recursive exact reader selector from the primitive-recursive union order, retaining grade locality.\\[3pt]
+Article 2, Cor.~5.5 & Paper & Exact position of each grade root in the literal master history order, and rooted width-choice order type.\\[3pt]
+Article 2, Thm.~6.1 & Partly checked & \ttt{PAStock.transportedCompiler}, exact domain/cap/policy/receipt; the selected policy's $\varepsilon_0$ calibration and cofinal family are mathematical proofs.\\[3pt]
+Article 2, Thm.~6.2 & Paper & Bare all-legal arrow-only $\varepsilon_0$ theorem; fixed-width PA with fresh predicate induction. Distinct from selected stored-fold protocol.\\[3pt]
+Article 2, Thm.~7.1 & Partly checked & Exact rootless numerical comparator endpoint (\ttt{Recode.descent}) and native fixed-grade matrices have historical strict Lean replay; paper describes recoding and invariant.\\[3pt]
+Article 2, Thm.~7.2 & Paper & Controlled-reply arithmetic termination sentence for the fixed native driver, with exact theory boundary; checked native legality matrix as input.\\[3pt]
+Article 2, Thm.~D.1 & Partly checked & Independent fixed-root arithmetic marker comparison and accepted Stock proof-existence components; shared full paper argument.\\[3pt]
+Article 2, Prop.~F.4 & Checked core & \ttt{Aperture.Graded.clockStops}, the actual universal machine.\\[3pt]
+Article 2, Prop.~G.4 & Checked core & \ttt{Target.funded}, \ttt{delivered}, \ttt{orderCap} on admitted source and computed width; no generic optimality.\\[3pt]
+Article 2, Prop.~I.1 & Checked core & \ttt{Levels.Zero.two}, \ttt{original}; fixed-width literal proof existence, not a uniform materialized printer.\\[3pt]
+Article 3, Thm.~1.1 & Partly checked & Actual intrinsic rank components and fixed-root proof existence; current direct all-grade supremum is a paper theorem.\\[3pt]
+Article 3, Thm.~2.1 & Partly checked & Compiled safe lifts and quotient exactness; concrete ordinal arithmetic interpretation in the paper.\\[3pt]
+Article 3, Thm.~4.1 & Checked core & \ttt{NativeLazyReceipt.Semantic.Good.lift}, given legal safe reserve and staircase premises.\\[3pt]
+Article 3, Thm.~5.2 & Partly checked & \ttt{allCompiledStair}, \ttt{classProductExact}, \ttt{classMapCovers} for actual constructed classes.\\[3pt]
+Article 3, Thm.~6.2 & Partly checked & \ttt{compileGreatestType} with explicit ordinal-operation and valuation premises; no concrete ordinal-library instantiation claimed.\\[3pt]
+Article 3, Prop.~7.1 & Partly checked & \ttt{beforeCodeExact}, \ttt{localLiteralDescent}; quotient address identification in paper.\\[3pt]
+Article 3, Thm.~7.3 & Partly checked & Exact PR comparator and checked fixed-root Stock proof existence for explicit typed grammar; shared proof and quotient identification in paper.\\[3pt]
+Article 3, Thm.~7.4 & Partly checked & Direct intrinsic calibration paper proof, using exact typed source coverage and fixed-root evidence; historical paid-order endpoints distinct.\\[3pt]
+Article 3, Cor.~7.5 & Paper & Computable intrinsic-block order, not a literal object-source selector.\\[3pt]
+Article 4, Thm.~2.1 & Imported & Exact typed-reader and clock calibration from Article 2; corresponding kernel tree-rank roots listed above.\\[3pt]
+Article 4, Thm.~2.2 & Partly checked & History-based collapsing notation source compiler and local comparison checked; ordinal supremum and interpretation paper-level.\\[3pt]
+Article 4, Thm.~3.3 & Paper & Pure ordinal grammar with exact all-grade cofinality, syntax-directed majorants and same-grade realization.\\[3pt]
+Article 4, Thm.~3.4 & Paper & Exact fair-orbit exponential of reader rank, with decreasing visible history positions.\\[3pt]
+Article 4, Cor.~3.5 & Paper & Exact reader and pure-expression spectra; recursive selectors from fixed numerical and Cantor-list names.\\[3pt]
+Article 4, Thm.~4.5 & Paper & Iterative generalized collapsing transformer on coherent nonzero index records; ordinary ordinal value and pure implementation.\\[3pt]
+Article 4, Cor.~4.12 & Paper & Explicit strict lower estimate $\psi_0(\varepsilon_{\Omega_\omega+1})<\alpha_2$, and iterated generalized collapse increases.\\[3pt]
+Article 4, Thm.~4.13 & Paper & Direct same-sort well-foundedness of the countable-index Buchholz term system, independently of pure transformer implementation.\\[3pt]
+Article 4, Thm.~5.1 & Paper & Recursive isomorphism to one PR-compared first-order position syntax; local comparison and normalized cofinal sequences, not a global well-order.\\[3pt]
+Article 4, Thm.~5.4 & Paper & Pure actions yield effective dilators and specified action transformers ptykes, with finite support laws.\\[3pt]
+Article 4, Prop.~5.5 & Paper & Undecidability and extensional-majorant obstruction; see also Article 1.\\[3pt]
+Article 4, Prop.~5.6 & Paper & Syntax-dependent effective decorated majorants necessarily overestimate at least one rank-one reader by an infinite value.\\[3pt]
+Article 4, Thm.~6.3 & Partly checked & Exact finite marker construction and strict source comparisons are checked; literal terminal ordinal value is mathematical.\\[3pt]
+Article 4, Thm.~7.2 & Partly checked & Concrete effective source-step/marker comparator; no separate entire mathematical collapse calibration theorem in Lean.\\[3pt]
+Article 4, Cor.~7.3 & Paper & Raw clock-native collapse: literal PRA derivability from the original contradiction checker by prefix map and model completeness.\\[3pt]
+Article 4, Thm.~8.1 & Partly checked & Grade-zero checker projection and original source retained; class-table uniform WF at every grade is a paper proof.\\[3pt]
+Article 4, Thm.~9.2 & Paper & Classical collapsed initial segments; no exact kernel theorem assigned.\\[3pt]
+Article 4, Thm.~10.3 & Paper & Buchholz boundary, using cited collapsing inputs.\\[3pt]
+Article 4, Cor.~10.4 & Paper & Boundary separator at the specified notation prefix.\\[3pt]
+Article 4, Prop.~11.1 & Paper & Exact continuation substitution profile; extensional comparison obstruction.\\[3pt]
+Article 5, Thm.~3.1 & Paper & Minimum over every correct deterministic finite-batch strategy.\\[3pt]
+Article 5, Thm.~3.2 & Paper & Exact individual-query minimum, including finite-to-limit boundary.\\[3pt]
+Article 5, Thm.~4.1 & Paper & Oracle-relative finite batch optimality on any computable copy of omega+1, equivalent to effective finite position map.\\[3pt]
+Article 5, Cor.~4.2 & Paper & Exact oracle-relative batch dichotomy for the coded c.e. set example; individual-query optimum remains omega.\\[3pt]
+Article 5, Thm.~6.1 & Paper & Exact optimal chronology criterion.\\[3pt]
+Article 5, Thm.~7.1 & Paper & Cofinal family of actual certified orders, independent of the clock compiler.\\[3pt]
+Article 5, Cor.~7.2 & Paper & Exact minima spectra under the stated order convention.\\[3pt]
+Article 5, Prop.~7.3 & Paper & Bound when finite private work is counted; not a finite worst-case time cap.\\[3pt]
+Article 6, Thm.~1.1 & Paper & Parameter-free reader calibration to the Buchholz ordinal; no exact checked endpoint claimed.\\[3pt]
+Article 6, Thm.~1.2 & Paper & Finite-level bounds between consecutive finite iterated-inductive-definition ordinals; no exact per-level upper equality claimed.\\[3pt]
+Article 6, Thm.~6.1 & Paper & Positive local-domain extension over all finite acyclic declarations; fixed-list bounds, finite-ID accessibility and effective labels.\\[3pt]
+Article 6, Thm.~A.1 & Paper & Effective labels on the paths of a supplied finite ID accessibility proof.\\[3pt]
+Article 7, Prop.~1 & Paper & General trace-reduction lemma; the specific literal weak-base endpoints in Table~\ref{tab:roots} are checked separately.\\
+\bottomrule\end{longtable}
+\normalsize
+% STATUS-TABLE-END
+
+An object-derivation existence theorem for a fixed external grade and
+width is not the same as an explicit primitive-recursive proof
+generator uniform in both. A local numerical marker-comparison theorem
+in $\PRA$ is not an internal proof of well-foundedness. An exact
+supremum theorem is not a generic exact-recursive rank labelling. These
+distinctions are mathematical and persist whether or not a particular
+proof has been formalized.
+
+\begingroup\small
+\setlength{\emergencystretch}{1em}
+\raggedright\urlstyle{tt}\Urlmuskip=0mu
+\paragraph{Acknowledgment.} Mira posed and directed the research. OpenAI assistants contributed to the mathematical development, formalization and writing; Claude and Gemini supplied editorial reviews.
+
+\begin{thebibliography}{99}
+\bibitem{registry} Mira, \emph{Ordinal-analysis library and capability index}.
+\url{https://github.com/Mira-Cult/math/blob/main/lean/ordinal-analysis-adapters/GRANULAR_MATRIX.md}.
+\bibitem{core} Mira, \emph{Arithmetic clock calibration in Lean},
+exact signatures, check script and independent-kernel receipt.
+\url{https://github.com/Mira-Cult/math/tree/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/logic/arithmetic-clock-calibration/core}.
+\bibitem{operational} Mira, \emph{Graded clocks and finite-order arithmetic}.
+\url{https://github.com/Mira-Cult/math/tree/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis}.
+\bibitem{adapters} Mira, \emph{Graded clock compiler}.
+\url{https://github.com/Mira-Cult/math/blob/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/logic/arithmetic-clock-calibration/core/src/ApertureTierBuild.lean}.
+See also the linked imports \ttt{ApertureTierKappa} and
+\ttt{ApertureTierFactor} in the same pinned core.
+\bibitem{algebra} Mira, \emph{Left-distributive chart library and arithmetic bridge}.
+\url{https://github.com/Mira-Cult/math/tree/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/algebraic-ordinal-analysis}.
+\bibitem{collapse} Mira, \emph{Finite-order collapsing notation}.
+\url{https://github.com/Mira-Cult/math/tree/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/finite-order-collapsing}.
+\bibitem{worked} Mira, \emph{Worked proof and computation traces}.
+\url{https://github.com/Mira-Cult/math/tree/7a9e23fedccc6437c68605b8797b27a555751b40/lean/finite-order-collapsing/FiniteOrderCollapsing/Examples/Worked}.
+\bibitem{recodedpra} Mira, \emph{Calibrated primitive-recursive contradiction reduction}.
+\url{https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean}.
+\bibitem{native} Mira, \emph{Native fixed-grade numerical contradiction descent}.
+\url{https://github.com/Mira-Cult/math/blob/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/logic/arithmetic-clock-calibration/native-descent/src/NativeComplete.lean}.
+\bibitem{pa-reader} Mira, \emph{Arithmetic proof translation to the selected typed reader protocol}.
+\url{https://github.com/Mira-Cult/math/tree/main/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/pa-stock-reader}.
+\end{thebibliography}
+\endgroup
+\end{document}

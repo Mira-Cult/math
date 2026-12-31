@@ -1,0 +1,29 @@
+# Paper-level evidence for the matrix
+
+● links to a mathematical proof or matching source-level evidence; ✓ denotes an exact installed Lean witness. A paper mark does not imply kernel verification of the whole theorem. For the full edition, its proof status, and individual PDFs, see the [research edition](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/).
+
+## Finite-order calibration
+
+- [Article 2](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex): Theorem 1.1 (th:scale), the compiler width argument and fixed-width history-order proof.
+- [Article 3](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/03-left-distributive-charts/manuscript.tex): Arithmetic calibration (th:calintro), Theorem 7.4 (alg:thm:cal). Native charts, not a blanket physical equivalence.
+- [Article 4](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/04-collapsing-functions/manuscript.tex): exact ordinal-operator calibration (th:orbitcal), terminal collapse (th:collapsebound), clock-native collapse (th:clockcollapse); distinguish typed-cost and clock-native presentations.
+
+## Reading strategies
+
+[Article 5](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/05-reading-strategies/manuscript.tex): chronological rank (lem:chron), Batches (th:batch), Single questions (th:single), Optimal reading in order (th:recurrent), Optimal costs are cofinal (th:cofinal). The unrestricted problem permits noncomputable strategies.
+
+## Reader selector
+
+[Article 2](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex): Effective exact realization (cor:rank-selector), Effective union selector (cor:master-rank-selector). Total recursive exact visible rank, not physical rank or primitive-recursive production.
+
+## Orbit selector
+
+[Article 4](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/04-collapsing-functions/manuscript.tex): Exact spectra and selection (cor:orbit-spectrum). Total recursive selection from primitive-recursively legal finite Cantor lists for pure Orbit expressions without G; no extensional root comparison.
+
+## Effective batching
+
+[Article 5](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/05-reading-strategies/manuscript.tex): Effective finite-position bounds (th:effective-position) and Computable batch dichotomy (th:effective-batch). Applies to computable copies of ω+1 relative to X, not every theory.
+
+## Raw clock-native PRA
+
+[Article 4](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/04-collapsing-functions/manuscript.tex): Contradiction reduction to clock-native collapse (cor:clock-collapse-pra), based on [Article 2](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex) Literal contradiction descent (th:pra-contradiction). Paper derivability, not a new kernel endpoint, typed-cost or padded syntax.

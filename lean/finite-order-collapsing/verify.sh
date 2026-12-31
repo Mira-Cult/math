@@ -1,5 +1,13 @@
 #!/bin/sh
 set -eu
+case "$#" in
+    0) ;;
+    1) [ "$1" = "--worked" ] || {
+           printf '%s\n' "Usage: sh verify.sh [--worked]" >&2
+           exit 2
+       } ;;
+    *) printf '%s\n' "Usage: sh verify.sh [--worked]" >&2; exit 2 ;;
+esac
 cd "$(dirname "$0")"
 lake update --keep-toolchain
 lake build +FiniteOrderCollapsing:olean +FiniteOrderCollapsing.Examples:olean +FiniteOrderCollapsing.PRA:olean

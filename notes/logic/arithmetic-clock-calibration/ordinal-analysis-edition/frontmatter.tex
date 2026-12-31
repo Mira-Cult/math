@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=28mm,vmargin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tabularx,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{problem}{Problem}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\WO}{\mathsf{WO}}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\C}{\mathcal C}
+\renewcommand{\H}{\mathcal H}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\rk}{\rho}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries A Game That Measures Arithmetic\\[3pt]
+\large Introduction to the edition}
+\author{Mira}
+\date{December 2026}
+\begin{document}
+\maketitle
+\section{A game that always stops}
+Here is a game played with a finite record and a stream of natural
+numbers. The record holds a current object and a stack of pending
+instructions. At each move the player supplies a number, and a fixed
+table of rules says what happens next. Some moves build a new object
+out of old ones, some call a stored object on another, and some ask
+the outside world for a number and carry on with the answer. An object
+that has been stored once may be called many times, so a short record
+can lead to an enormous play.
+
+Two numbers are fixed in advance: a \emph{grade} $g$ and a
+\emph{width} $d$. Whatever numbers the player supplies, the play ends (an illegal choice stops the game).
+How hard is it to see this? For each fixed width, arithmetic with
+$g+2$ sorts of objects (numbers, sets of numbers, and so on) proves
+that its history order is well-founded. The statement covering all widths at once is
+beyond that theory, and arithmetic with one more sort proves it. The
+game therefore sits exactly at the edge of what the theory can see,
+and the ordinal rank of its tree of plays measures where the edge is.
+
+This edition develops that measurement for every finite order of
+arithmetic, starting with full second-order arithmetic. It connects
+the game to proofs, to left-distributive algebra, to operations on
+ordinals and to the cost of searching a well-order. It ends at a
+sharply posed problem.
+\section{From Gentzen to second-order arithmetic}
+In 1936 Gentzen~\cite{gentzen} proved the consistency of first-order
+arithmetic by assigning ordinals to proofs and showing that a
+reduction of a proof lowers its ordinal. The ordinals needed are those
+below $\varepsilon_0$, the first solution of $\omega^\alpha=\alpha$.
+The same ordinal governs concrete processes. Goodstein sequences and
+the hydra game of Kirby and Paris~\cite{kirbyparis} always terminate,
+and Peano arithmetic cannot prove it.
+
+Stronger theories needed new ordinals. Predicative systems led to the
+Veblen functions and $\Gamma_0$. Impredicative ones, where a set may
+be defined by quantifying over all sets, led to collapsing functions,
+which use large ordinals to name countable ones. In Buchholz's
+notation~\cite{buchholz} the subsystem $\Pi^1_1\text{-}\mathsf{CA}_0$ has
+ordinal $\psi_0(\Omega_\omega)$, and Buchholz gave a hydra game for
+the impredicative setting as well~\cite{buchholzhydra}. Rathjen's work
+on parameter-free $\Pi^1_2$ comprehension with additional principles~\cite{rathjen} took collapsing methods
+considerably further.
+
+A second line of work approached impredicativity through computation.
+Girard's System~F~\cite{girard} gave a functional interpretation of second-order logic using a
+polymorphic language, and his
+dilators~\cite{dilators} described ordinal operations uniform enough
+to be determined by finite data.
+
+The present analysis draws on both traditions. It takes the
+computations hidden in proofs of finite-order arithmetic, turns them
+into plays of one fixed game, and measures the game by ordinals.
+\section{The measurement}
+Let $\Z_k$ be arithmetic with $k$ sorts, full comprehension and full
+induction, without a choice scheme, and let
+\[
+ \alpha_k=\sup\{\otp(D):\Z_k\vdash\WO(D)\}
+\]
+be its proof-theoretic ordinal, with $D$ ranging over
+externally linear primitive-recursive orders on the natural numbers. Write
+$\C_{g,d}$ for the tree of all plays at grade $g$ and width $d$, and
+$\H_{g,d}$ for the numerical Kleene--Brouwer order on its finite histories,
+with invalid codes initially padded in numerical order. A longer
+play precedes each play it extends. A terminal node has rank zero;
+any other node has rank the supremum of its child ranks increased
+by one separately for each child.
+\begin{theorem}[Article 2, Theorem 1.1]\label{thm:main}
+For every $g$,
+\[
+ \sup_d\rk(\C_{g,d})=\alpha_{g+2}.
+\]
+Each $\H_{g,d}$ is provably well-founded in $\Z_{g+2}$. The ordinals
+$\alpha_{g+2}$ increase strictly with $g$, and their supremum is the
+ordinal of arithmetic of all finite orders.
+\end{theorem}
+
+The proof has two halves, and each says something about the rules.
+
+\emph{From above.} A reducibility argument shows that every legal play at a fixed width
+stops, and the numerical well-foundedness proof is carried out inside
+$\Z_{g+2}$. It
+covers all choices the rules allow, including plays that correspond
+to no program or proof.
+
+\emph{From below.} A proof that an order $D$ is well-founded contains a
+method for defeating any claimed infinite descent. The compiler
+extracts this method as a reader; after a chronological cache
+translation, the program reads a sequence
+$f(0),f(1),\dots$ and stops at the first pair that fails to descend.
+It then plays the program as moves of the game, one legal move for
+each controller instruction, with a width computed before the first number is read.
+
+Putting the halves together gives the characteristic feature of the
+analysis. The theory's own proof that width $d$ stops can be fed to the
+compiler, which returns a width $d'$ with
+\[
+ \rk(\C_{g,d})+1\ \le\ \otp(\H_{g,d})\ \le\ \rk(\C_{g,d'})
+ \ <\ \alpha_{g+2}.
+\]
+
+Understanding one width produces a clock that outgrows it.
+The family of all widths is cofinal by the theorem; no assumption
+that repeated recompilation from one starting width is cofinal is needed.
+\section{Why this is an ordinal analysis}
+An ordinal analysis in Gentzen's tradition explains a theory's strength by
+a descending process. The game supplies the parts of such an
+explanation.
+\begin{description}
+\item[Calibration.] The ranks of the game have supremum exactly
+$\alpha_{g+2}$ (Theorem~\ref{thm:main}).
+\item[Reduction.] A purported proof of $0=1$ is converted by a
+primitive-recursive function into an endless descending sequence of
+legal game histories. The conversion is proved correct in $\PRA$
+(Article~2, Theorem~7.1), so the only further principle consistency
+requires is that such descents stop.
+\item[Independence.] For each grade there is a true $\Pi^0_2$
+statement about termination of controlled plays that $\Z_{g+2}$ cannot
+prove and $\Z_{g+3}$ can (Article~2, Theorem~7.2).
+\item[Ordinal assignment.] Article 4 constructs ordinal terms for the typed-cost and clock-native
+histories, with effective strictly decreasing labels. The numerical
+history, not just a bare current program state, is part of the label.
+\end{description}
+\subsection*{What the rules contribute}
+It is instructive to ask which of these facts depend on the game.
+Any sound theory $T$ comes with a much cheaper order: go through all
+proofs in turn, and whenever one certifies a well-order, append that
+order to the list.
+\begin{proposition}\label{prop:list}
+Let $T=\Z_k$, $k\ge2$. Under the certificate convention of
+Article 1, Proposition 5.1, listing certified well-orders gives a
+primitive-recursively presented order $L_T$ of type $\alpha_k$.
+Each fixed finite prefix of its blocks is provably well-founded in $T$.
+There is a primitive-recursive function which $\PRA$ proves
+takes any accepted contradiction in $T$ to an infinite
+descending sequence of legal entries of that same $L_T$.
+\end{proposition}
+\begin{proof}
+Use Article 1, Proposition 5.1, with both linearity and
+well-foundedness included in the certificates. The cofinal history
+orders of Article 2 have proofs of both properties, so this convention
+does not change the supremum. Each fixed prefix involves just finitely
+many fixed primitive-recursive programs, whose totality and comparison
+with their first-halting record presentations can be proved in arithmetic.
+The finite ordered sum is thus provably well-founded, as is each fixed
+predecessor restriction.
+
+For the last assertion extend the contradiction proof $p$ by
+ex falso using a fixed proof template certifying the reversed order
+on $\mathbb N$, with fixed programs for the full domain and the reversed
+comparison. The resulting certificate $p'$ is primitive-recursively
+produced and the acceptance implication follows by checking the fixed
+template in $\PRA$. A legal entry in the block with code $p'$ consists
+of $p'$, the entry number $m$, and the deterministic first-halting
+computation record specified in Article 1, Proposition 5.1.
+For these two fixed programs the record can be printed by bounded
+iteration of the tests on numbers at most $m$. In $\PRA$, induction
+on this iteration verifies the printed record and its reversed
+comparison. Consequently the entry at $m+1$ is strictly below
+the entry at $m$ in the block for $p'$. This verification makes no
+consistency assumption.
+\end{proof}
+
+So the order type, provable segments and descent from a contradiction
+are available for any such theory at almost no cost. The proposition
+shows where to look for the content of an analysis: in the
+\emph{source} of the order. For the game this content has four parts.
+\begin{enumerate}
+\item \textbf{The rules are local and fixed.} One finite table, with
+numerical parameters $g$ and $d$, defines every play. The legality of a
+move is decided by looking at the current record, without consulting
+an arithmetic proof predicate.
+\item \textbf{The upper bound covers every legal play.} It is a theorem
+about the rules, proved by an invariant of the machine.
+\item \textbf{Descent follows an actual computation.} The width of the compiled proof is bounded by a scan of types and
+their specializations, not a lookup by proof code. In the contradiction
+reduction each stage extends the legal history by one digit.
+\item \textbf{Restricting the rules recovers known ordinals.} The arrow-only game has supremum exactly $\varepsilon_0$,
+Gentzen's ordinal (Article 2, Theorem 6.2). A separate restricted
+parameter-free reader grammar recovers $\psi_0(\Omega_\omega)$
+(Article 6, Theorem 1.1).
+\end{enumerate}
+
+Together these make the strength of arithmetic visible in the
+mechanism. The ordinal falls when the rules are restricted, and
+that fall can be measured against independently established landmarks.
+\section{Landmarks}
+Several points on the scale can be compared with established ordinals.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule
+Construction & Ordinal & Where\\
+\midrule
+All-legal arrow-only game (supremum) & $\varepsilon_0$ & Article~2, Thm.~6.2\\
+Parameter-free readers (supremum) &
+ $\psi_0(\Omega_\omega)$ & Article~6, Thm.~1.1\\
+One grade-zero ordinal expression (value) &
+ $\psi_0(\varepsilon_{\Omega_\omega+1})$ & Article~4, Cor.~4.12\\
+Full game, grade $g$ (supremum) & $\alpha_{g+2}$ & Article~2, Thm.~1.1\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The second line is the classical ordinal of $\Pi^1_1\text{-}\mathsf{CA}_0$.
+It is obtained by a syntactic restriction on types, with an upper
+bound for every program in the restricted language. The third is the
+ordinal of $\mathsf{ID}_\omega$. It is the value of an explicit
+expression, so the bottom grade already passes the strongest of the
+``Big Five'' subsystems and continues upward.
+\section{One measurement, several forms}
+The ordinals $\alpha_k$ also appear in mathematics that looks quite
+different from a game.
+
+\textbf{Algebra (Article 3).} The law $x(yz)=(xy)(xz)$ governs Laver
+tables and algebras of elementary embeddings. We build algebras of
+finite binary trees satisfying it, in which multiplication alone
+defines a well-ordered quotient. A fairly enumerated query computation of rank $\xi$ becomes a
+designated actor of rank $1+\omega^\xi$, and the algebras coming from grade-$g$
+programs have ranks with supremum $\alpha_{g+2}$.
+
+\textbf{Ordinal operations (Article 4).} Take zero, one, addition, and
+a single infinite operation that sums the values seen along the
+iterates of a function:
+\[
+ \mathsf{Orbit}(s,f,p)=\sum_{i<\omega}\bigl(p(f^i(s))+1\bigr).
+\]
+Closed typed expressions of grade $g$ denote exactly the ordinals
+below $\alpha_{g+2}$. There are exact recursive selectors on fixed ordered names, using a
+preliminary search for a source proof. The fair translation of a reader
+of rank $\xi$ produces an expression of value exactly $\omega^\xi$.
+Well-formed operator templates also act on orders, giving dilators
+and higher-type transformations.
+
+\textbf{Collapsing terms (Article 4).} Two finite term systems with
+decidable comparison label the steps of computations, one following
+typed-cost histories and the other the histories of the clock.
+Decidable syntactic comparison of these terms does not decide the
+ordinal values of arbitrary closed orbit expressions.
+
+\textbf{Search (Article 5).} Given an unknown sequence in a well-order,
+how many questions are needed to find a pair that fails to descend?
+The best possible rank is computed exactly, over all correct strategies,
+for every infinite well-order, separately for individual queries and
+finite batches. These optimal costs are again cofinal in
+$\alpha_k$, so the ordinal of a theory is also the difficulty of the
+search problems it can prove solvable.
+
+Article~1 studies what such agreements provide. Two procedures can
+share an ordinal while translating one into the other requires solving
+an undecidable problem, so an effective translation is a theorem in
+its own right.
+
+The game, chart algebra and ordinal operations have distinct structural
+constructions. Their common arithmetic calibration uses the typed-reader
+theorem. No independent classical hierarchy computing $\alpha_2$ is
+asserted here.
+\section{What the machine has checked}
+Much of the operational core is formalized in Lean. This includes
+termination of all legal plays, the simulation of compiled proofs, the
+equality between the game's supremum and that of certified
+well-orders, and the $\PRA$ derivation of descent from a
+contradiction. The calibration of \emph{arbitrary} typed programs, the
+orbit algebra, and the results of Articles~5 and~6 are proved
+mathematically in the text. Article~7 matches each numbered result to
+its formal counterpart or to its written proof.
+\section{The next problem}
+The game measures $\alpha_2$ from the side of computation. The
+classical tradition would also describe it from the side of the
+ordinals, as the closure point of a hierarchy of operations understood
+in their own terms, as $\varepsilon_0$ is for exponentiation and
+$\Gamma_0$ for the Veblen functions. Finding that description is a further problem, not a premise of
+the analysis above.
+\begin{problem}
+Define a hierarchy of ordinal operators, by uniform constructions on
+orders and without reference to programs, games or proofs, whose
+closed terms form a computable linear order $O=\bigcup_n O_n$ with
+the $O_n$ an increasing family of initial segments with fixed effective
+numerical presentations, such that
+\begin{enumerate}
+\item[(a)] for each $n$, $\Z_2\vdash\WO(O_n)$;
+\item[(b)] for each width $d$, the order $\H_{0,d}$ embeds in $O$.
+\end{enumerate}
+Then extend the construction uniformly to every $\Z_k$.
+\end{problem}
+\begin{proposition}
+Any solution at $\Z_2$ satisfies $\otp(O)=\alpha_2$.
+\end{proposition}
+\begin{proof}
+By (a), after primitive-recursive recoding with provable fixed-program
+equivalence, each $O_n$ has type below
+$\alpha_2$. The $O_n$ are increasing well-ordered initial segments with union $O$,
+so $O$ is well-ordered and
+$\otp(O)\le\alpha_2$. By (b), $\otp(O)\ge\otp(\H_{0,d})$ for every
+$d$, and these types are cofinal in $\alpha_2$ by
+Theorem~\ref{thm:main}.
+\end{proof}
+
+The game has changed the shape of this problem. An analysis of second-order arithmetic
+would ordinarily develop its notation and its treatment of proofs
+together. Here the proofs have already been handled, and (b) asks only
+for bounds on one explicit family of combinatorial objects, indexed by
+a single number.
+
+The edition also maps the terrain a solution must cross.
+\begin{itemize}
+\item A single proof in $\Z_2$ of well-foundedness of the full cofinal
+order cannot exist (Article 1, Section 9).
+\item Bounds should be read from the \emph{form} of an expression. A
+computable bound depending only on its value cannot stay below
+$\alpha_2$, given decidable equality of the target values
+(Article~1, Proposition~9.5).
+\item The word ``uniform'' carries weight. The listing order of
+Proposition~\ref{prop:list} can meet (a) and (b), so a solution is to
+be judged by its constructions, which should act on arbitrary orders
+and be determined by finite supports.
+\end{itemize}
+
+Ptykes are promising material, since they are operators of higher type
+with exactly this finite-support structure. Pakhomov explicitly
+conjectured that recursion on ptykes generates ordinals cofinal in
+the ordinal of full second-order arithmetic~\cite{pakhomov}. The orbit algebra already
+produces them at its first levels, and its generalized collapse climbs
+past the ordinal of $\mathsf{ID}_\omega$ by operations on orders. What
+is missing is a principle generating enough of them to dominate every
+width.
+
+A second question is closer at hand. Each width $d$ has its own ordinal
+below $\alpha_2$. Can one relate it to a natural fragment of comprehension? An answer would turn the width into a ruler for the interior of
+second-order arithmetic, and would show how quickly a solution to the
+main problem has to grow.
+\section{How to read the edition}
+Article~2 contains the game and the main theorem, and is the place to
+begin. Article~5 is self-contained and needs only ordinal arithmetic.
+Article~6 is the best entry for readers who know ordinal analysis,
+since it ends at a familiar ordinal. Article~3 can be read as algebra,
+with arithmetic as its final application. Article~4 is for readers
+drawn to the open problem. Article~1 compares notions of ordinal
+analysis, and Article~7 is a guide to the formal proofs.
+\section*{Acknowledgment}
+Mira posed and directed the research. OpenAI assistants contributed to
+the mathematical development, formalization and writing. Claude and
+Gemini supplied editorial reviews; Claude contributed a draft of this
+introduction.
+\begin{thebibliography}{9}
+\bibitem{gentzen} G. Gentzen, \emph{Die Widerspruchsfreiheit der reinen
+Zahlentheorie}, Math. Ann. 112 (1936), 493--565.
+\url{https://doi.org/10.1007/BF01565428}.
+\bibitem{kirbyparis} L. Kirby and J. Paris, \emph{Accessible
+independence results for Peano arithmetic}, Bull. London Math. Soc. 14
+(1982), 285--293.
+\url{https://doi.org/10.1112/blms/14.4.285}.
+\bibitem{buchholz} W. Buchholz, \emph{A new system of proof-theoretic
+ordinal functions}, Ann. Pure Appl. Logic 32 (1986), 195--207.
+\url{https://doi.org/10.1016/0168-0072(86)90052-7}.
+\bibitem{buchholzhydra} W. Buchholz, \emph{An independence result for
+$(\Pi^1_1\text{-CA})+\mathrm{BI}$}, Ann. Pure Appl. Logic 33 (1987),
+131--155.
+\url{https://doi.org/10.1016/0168-0072(87)90078-9}.
+\bibitem{rathjen} M. Rathjen, \emph{An ordinal analysis of parameter
+free $\Pi^1_2$-comprehension}, Arch. Math. Logic 44 (2005), 263--362.
+\url{https://doi.org/10.1007/s00153-004-0232-4}.
+\bibitem{girard} J.-Y. Girard, \emph{Interpr\'etation fonctionnelle et
+\'elimination des coupures de l'arithm\'etique d'ordre sup\'erieur},
+th\`ese d'\'Etat, Universit\'e Paris VII, 1972.
+\url{https://www.cs.cmu.edu/~kw/scans/girard72thesis.pdf}.
+\bibitem{dilators} J.-Y. Girard, \emph{$\Pi^1_2$-logic, part I:
+Dilators}, Ann. Math. Logic 21 (1981), 75--219.
+\url{https://doi.org/10.1016/0003-4843(81)90016-4}.
+\bibitem{pakhomov} F. Pakhomov, \emph{Recursion on ptykes},
+research project, Ghent University, 2020--2022.
+\url{https://biblio.ugent.be/project/3E010520}.
+\end{thebibliography}
+\clearpage
+\section{Conventions and notation}
+\noindent\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X@{}}
+\toprule
+Notation & Meaning across the edition\\
+\midrule
+$\alpha_k,\alpha_\omega$ & $\alpha_k=|\Z_k|_{\mathrm{wo}}$, the supremum of the provable well-order types; $\alpha_\omega=\sup_{k\ge2}\alpha_k$. The ordinal convention is fixed throughout.\\
+$g,k,d$ & Clock or typed grade $g=k-2$; finite-order ceiling $k$; width $d$ fixed before execution.\\
+$\rho,\operatorname{otp}$ & Rank of a rooted tree; order type of a well-order. Equality of suprema does not imply pointwise equality of these ranks.\\
+$Q,P$ & Article 2: visible and physical observations. Elsewhere local notation is defined in each article. Article 5 distinguishes batching from individual queries.\\
+$\psi$ & Buchholz's classical $\psi_\nu$ symbols. Article 4 specifies its finite-support collapses separately.\\
+\bottomrule
+\end{tabularx}
+
+
+
+We reason externally in ordinary classical mathematics, using the intended full finite-type structures for soundness. Article 1 permits primitive-recursive subdomains of $\mathbb N$; Articles 2--5 use numerical orders on all of $\mathbb N$. Adjoining invalid codes in an initial numerical block preserves provable well-foundedness and the supremum convention. The internal fixed-width proofs and object-PRA reductions are separate from external well-foundedness arguments.
+\clearpage
+\section{One question, several measurements: a worked example}
+
+A derivation of well-foundedness and a numerical presentation
+of its order allow a program to ask an observer for successive
+entries until it detects a failed comparison. The questions become
+a dialogue tree, whose branch ranks can be realized in other
+mathematical objects. The following dependency diagram distinguishes
+the constructions from the proof of their common calibration.
+
+\[
+\begin{gathered}
+ \boxed{\Z_{g+2}\text{ proof of }\WO(D)}\\
+ \downarrow\ \text{addressed proof interpretation}\\
+ \boxed{\text{typed numerical dialogue}}\\[-2pt]
+ \swarrow\qquad\downarrow\qquad\searrow\\
+ \begin{array}{ccc}
+ \text{Graded clock} & \text{LD chart} & \text{Pure orbit algebra}\\
+ \downarrow & \downarrow & \downarrow\\
+ \text{Physical histories} & \text{Intrinsic quotient} & \text{Decorated positions}\\
+ \downarrow & \downarrow & \downarrow\\
+ \text{Clock-native collapse} & \text{Algebraic descent} & \text{Generalized collapse}
+ \end{array}
+\end{gathered}
+\]
+The native symbolic-cost notation of Article~4 also acts directly on
+the typed dialogue, without going through the clock. Article~2
+explains the all-legal clock upper bound separately from the
+source simulation; Article~3's multiplication is defined apart
+from its use on typed readers. The exact rank identities are
+theorems of the corresponding articles, not identities of these
+different mathematical objects.
+
+\medskip
+\textbf{A test order.}
+On the natural numbers let $1<2<3<\cdots<0$, an order of
+type $\omega+1$. An observer supplies an arbitrary function
+from the natural numbers to the order. To find an adjacent
+failed comparison, the chronological reader asks for
+consecutive entries. It has rank $\omega+1$: choosing the
+top element as the first entry lets the observer force arbitrarily
+long finite descending segments. An optimized strategy is not
+obliged to read the entries in that order. The exact minima of
+Article~5 and the fair chart realization of Article~3 give
+the following measurements.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Order type & $\omega+1$\\
+Chronological reading rank & $\omega+1$\\
+Minimum individual-query rank & $\omega$\\
+Minimum finite-batch rank & $2$\\
+Fair intrinsic chart-root rank of chronological reader &
+$\omega^{\omega+1}$\\\bottomrule
+\end{tabular}
+\end{center}
+The chart rank is the result of representing a particular tree
+algebraically, not a lower bound on other algorithms. The strategy
+minima hold even for arbitrary noncomputable strategies.
+The target task is identical in the first four rows, but the
+observations and optimization criteria differ.
+
+\textbf{How the proofs are documented.}
+The articles state mathematical arguments with their own hypotheses
+and point to a companion formalization guide. Article~7 distinguishes
+exact checked counterparts, partially formalized claims, paper proofs,
+and imported theorems. Independent internal mathematical checks
+were made on specified arguments; editorial reviews are not a
+substitute for verification or a claim of external peer review.
+
+\clearpage
+\section{Mathematical dependencies}
+\small
+The following table identifies the proof inputs, rather than which
+results happen to have been checked by a particular kernel. For
+example, the intrinsic chart rank theorem is algebraic; identifying
+its supremum with the arithmetic ceiling uses the independently
+proved typed-reader calibration. The two history-based collapses have
+different operators and proof obligations. The exact formalization
+status and declaration locators are in Article~7.
+
+\medskip
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}X@{}}
+\toprule
+Result & Essential mathematical dependencies\\
+\midrule
+Typed-reader calibration & Article 2, Theorem 3.1 and Appendices B--D:
+addressed proof interpretation, prefix-cache realization, fixed-root
+semantic upper bound.\\[3pt]
+Untyped clock calibration & Article 2, Theorem 1.1 (clock clauses),
+Sections 4--5, Appendices E--I:
+all-legal safety, effective proof compiler and fixed-width history order.\\[3pt]
+Strict grade growth and exact grade roots & Article 2, fixed-width
+calibration and Appendix J's uniform width-choice well-foundedness
+argument; finite-sum closure.\\[3pt]
+Literal contradiction reduction & Article 2, Theorem 7.1:
+original checker recoding, numerical launch and prefix invariant, local
+comparator. No premise of well-foundedness.\\[3pt]
+Intrinsic chart ranks and calibration & Article 3, safe lifts,
+compatible unions, fair-sum rank identity; typed-reader calibration for
+the arithmetic restriction.\\[3pt]
+Exact rank/value selectors & Article 2, Corollaries 5.3--5.4:
+fixed-width order proof search, compiled chronological reader; Article 4,
+fair CPS exponential and finite Cantor sums for pure orbit values.\\[3pt]
+Generalized collapse realization & Article 4, Section 4:
+Buchholz raw/valid term lemmas and decorated-index polymorphic
+package interpretation. The direct countable-index lower bound is
+separate.\\[3pt]
+History-based collapses & Article 4, Sections 6--8:
+fixed-support comparison and appropriate calibrated argument operator.
+For clock-native numerical contradiction descent, Article 2's
+literal prefix reduction and Article 4's numerical map.\\[3pt]
+Strategy optima & Article 5:
+arbitrary-query adversaries and order structure alone; computable
+copy of $\omega+1$ for the oracle-relative results.\\[3pt]
+Positive-reader bounds and labels & Article 6:
+Sections 2--6.5 for the direct global bound; finite-ID accessibility
+and Appendix A for sharper fixed-list bounds and conventional labels.\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Shared preliminaries.}
+Article 1 provides the well-order norm, exact-rank conventions,
+the fair repetition identity (Lemma 1.1) and the private-work
+comparison (Proposition 6.2). Article 2, Appendix C gives the
+chronological cache translation; Appendix I--J supplies numerical
+history and sort-accounting constructions. The individual articles
+restate the definitions and local arguments necessary for independent
+reading.
+\end{document}
+

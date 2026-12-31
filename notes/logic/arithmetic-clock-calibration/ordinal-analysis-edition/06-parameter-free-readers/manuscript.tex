@@ -1,0 +1,2063 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hyphenation{parameter-free well-founded non-standard ordinal-notation}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Aca}{\mathsf{ACA}_0}
+\newcommand{\PiCA}{\Pi^1_1\text{-}\mathsf{CA}_0}
+\newcommand{\ID}{\mathsf{ID}}
+\newcommand{\WO}{\operatorname{WO}}
+\newcommand{\FV}{\operatorname{FV}}
+\newcommand{\Rec}{\mathsf{rec}}
+\newcommand{\draw}{\mathsf{draw}}
+\newcommand{\J}{\mathsf J}
+\title{Parameter-Free Polymorphism and the Ordinal of Query Computations}
+\author{Mira}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the ranks of programs that ask for arbitrary numbers
+when their polymorphism is restricted. In a typed functional
+language with recursion on natural numbers, require that the body
+of every universal type $\forall X.B$ have no free variable besides
+$X$. The supremum of the resulting ranks is
+$\psi_0(\Omega_\omega)$, the proof-theoretic ordinal of $\PiCA$.
+The same value is obtained whether we count questions, count all
+computation steps, or take the order types of complete history
+comparisons. We extend the language to allow certain positive
+dependencies on other variables, with local argument types and
+arbitrary finite lists of immutable closed type names. Its
+supremum is unchanged. For each fixed reader of the extended
+language we give a recursive assignment of decreasing terms in
+Buchholz's conventional notation to all legal histories.
+\end{abstract}
+
+\section{Programs that ask questions}
+A program asks for a number $n$ and then asks $n$ more questions.
+It always stops, and its tree of possible runs, counting only
+questions, has rank $\omega$. A program that first asks for $n$
+and then repeats this entire computation $n$ times has query
+rank $\omega^2$. How far can this go?
+
+The answer depends on what programs may pass to one another.
+The arrow-only clock of the companion analysis has supremum
+$\varepsilon_0$, whereas unrestricted impredicative readers
+at the first grade reach the ordinal of second-order
+arithmetic \cite{clock}. Between these two lies an interesting
+landmark.
+
+\paragraph{The restriction.}
+Allow a type $\forall X.B$ only when $B$ has no free type
+variable besides $X$. The Church numeral type
+$\forall X.(X\to X)\to X\to X$ is allowed; the type
+$\forall X.(Y\to X)\to X$ is not, because it depends
+on $Y$. Types with the former restriction are called
+\emph{parameter-free}. Altenkirch and Coquand identified
+a finitary polymorphic fragment with the numerical functions
+provably total in PA \cite{ac}. Aehlig studied parameter-free
+polymorphism and finite iterations of inductive definitions
+\cite{aehlig-formulas,aehlig-types}; Akiyoshi and Terui
+distinguish uniform strong normalization from normalization
+at a fixed finite collection of types \cite{at}. We consider
+programs whose input arrives during the computation, and
+measure their whole tree of runs.
+
+\paragraph{Why this ordinal?}
+To prove a polymorphic program stops, we interpret $\forall X.B$
+by quantifying over candidate sets of values. If $B$ has no
+other free variable, then after interpreting its inner closed
+universal subtypes, the new candidate is one fixed set,
+obtained by a use of $\Pi^1_1$ comprehension. A fixed
+program mentions finitely many such types, so finitely many
+uses suffice. This gives the fixed-reader well-foundedness
+theorem and the upper bound.
+
+For the lower bound we use explicit predecessor inductive
+definitions whose finite iterations prove transfinite induction
+on ordinal cuts approaching $\psi_0(\Omega_\omega)$.
+A least fixed point suggests a polymorphic type expressing
+that its elements belong to every closed predicate. The new
+binder in our translation of each row has no free parameters.
+We turn the closure and leastness proofs into readers that
+find a failure of descent in an arbitrary sequence. A
+chronological query service makes the rank of the resulting
+reader equal to the order type of the cut.
+
+The restriction can also be loosened. The value
+\[
+ \Lambda X.\lambda x{:}X.\Lambda Y.\lambda y{:}Y.\,x
+   :\forall X.(X\to\forall Y.(Y\to X))
+\]
+has an inner type depending on the older variable $X$.
+Section~\ref{sec:positive} admits this form of dependence
+through result types, with local argument types and acyclic
+closed type names. Its ordinal supremum remains
+$\psi_0(\Omega_\omega)$ when the finite declaration list
+is allowed to vary. Appendix~\ref{app:finite-id} turns the
+finite accessibility proof for a fixed reader into
+decreasing ordinal labels for its partial runs.
+
+We use the call-by-value typed language with types
+\[
+ A,B ::= \N\mid X\mid A\to B\mid \forall X.B,
+ \qquad
+ \FV(B)\subseteq\{X\}\quad\hbox{in every universal.}
+\]
+There is the usual explicit type abstraction and type application,
+with the ordinary freshness condition on abstraction. Type
+application at an admissible type $D$ is ordinary capture-avoiding
+substitution. It preserves admissibility automatically: every inner
+universal is closed, so substituting for an outer free variable
+does not introduce any parameter into an inner universal. A type has level zero at numeral and variable leaves,
+the maximum level at arrows, and one plus the body level at a
+universal. The level of a derivation is the maximum over its
+displayed types and specialization operands. We allow all finitely
+many levels. For a stated level limit $m$, require that maximum
+to be at most $m$.
+
+There are numerals, fixed primitive-recursive numerical operations, and primitive
+recursion at every result type $A$. We write
+$\Rec_A(n,a,f)$, where $f:\N\to A\to A$.
+We keep this operation primitive to make the restriction apply
+unambiguously to its result types and its private steps.
+Although the Church numeral type
+$\mathsf{CN}=\forall X.(X\to X)\to X\to X$ is
+parameter-free, the familiar Church simulation of primitive
+recursion at type $A$ uses a pair of an index and accumulator,
+with type $\forall X.(\N\to A\to X)\to X$. This type is
+not parameter-free when $A$ has a free type variable.
+Our choice avoids that issue; it is not a claim that no
+alternative encoding is possible.
+After evaluating count, base and step to values, recursion starts
+with $a$ and applies $f$ at successive indices
+$0,\ldots,n-1$. The primitive $\draw:\N$ has one successor
+returning numeral $j$ for each $j\in\N$; this is its only
+nondeterministic operation. The evaluation rules are standard stack
+evaluation: application evaluates function then argument before
+opening the lambda closure; type application evaluates the function
+before opening the type-abstraction closure. Type annotations are erased in execution,
+retaining the type-abstraction and opening transitions. Each evaluation-frame, application, recursion and return
+transition is one private move. Deterministic private moves have
+digit zero. Query moves have their actual reply digit. Standard
+primitive-recursive coding of these finite terms, stacks and
+histories gives a primitive-recursive history test.
+
+For a closed reader of result type $\N$, let its history order place
+valid finite histories in extension-first Kleene--Brouwer order,
+siblings by digit, with invalid natural-number codes first in
+numerical order. The empty history is greatest in the valid block.
+The full history tree counts every move; the query tree retains
+only replies. Rank is $\sup(\text{child rank}+1)$, with terminal
+rank zero.
+
+\begin{theorem}\label{thm:main}
+Over all closed readers in the displayed grammar, the supremum of
+query ranks, the supremum of full history ranks, and the supremum
+of history order types are each
+\[
+                   \psi_0(\Omega_\omega).
+\]
+Each individual history order is provably well-founded in $\PiCA$.
+For each finite $m\ge1$, the query ranks at level at most $m$
+include a sequence of ranks cofinal below $\psi_0(\Omega_{m+1})$.
+\end{theorem}
+
+We use Buchholz's convention \cite{buchholz} for $\psi_0$, with
+$\Omega_0=1$ and $\Omega_j=\aleph_j$ for positive finite $j$.
+The countable limit is the usual ordinal of $\PiCA$, denoted
+$\psi_{\Omega_1}(\Omega_\omega)$ in Rathjen's account
+\cite[Theorem 10.2(i)]{rathjen}. For finite $m\ge1$, the customary expression
+$|\ID_m|=\psi_0(\varepsilon_{\Omega_m+1})$ in
+\cite[Theorem 3.7]{buchholz} equals $\psi_0(\Omega_{m+1})$
+in these same conventions. To see the equality, put
+$\alpha=\varepsilon_{\Omega_m+1}$. In $C_0(\alpha)$ every
+generated ordinal below $\Omega_{m+1}$ is below $\alpha$:
+outputs $\psi_j(\xi)$ with $j<m$ are below $\Omega_m$,
+those with $j=m$ and $\xi<\alpha$ are
+$\omega^{\Omega_m+\xi}<\alpha$ by Lemma 1.7(b), and those
+with $j>m$ are at least $\Omega_{m+1}$. Finite sums
+preserve the separation because $\alpha$ is additively
+indecomposable and a sum is no smaller than its summands.
+Induction on the hull construction therefore gives
+$C_0(\alpha)\cap[\alpha,\Omega_{m+1})=\varnothing$;
+Lemma 1.2(h) makes the hull and its collapse constant up
+to $\Omega_{m+1}$. Thus our level-$m$ lower bound is already
+cofinal in $|\ID_m|$. We can state the finite-level comparison
+separately from the exact limit result.
+
+\begin{theorem}[Finite levels]\label{thm:finite-levels}
+For every $m\ge1$, let $q_m,p_m,k_m$ be the suprema,
+over parameter-free readers of level at most $m$, of query
+rank, full history rank and history order type, respectively.
+Then
+\[
+ |\ID_m|\ \le\ q_m\ \le\ p_m\ \le\ k_m\ \le\ |\ID_{m+1}|.
+\]
+Each individual measure is strictly below $|\ID_{m+1}|$.
+\end{theorem}
+The lower construction in Sections~3--5 gives the first
+inequality; the upper bound is proved in
+Section~\ref{sec:finite-level-upper} and its ordinal consequence.
+We do not assert a matching upper bound at each separate finite level.
+
+\section{The upper bound for an arbitrary reader}\label{sec:original-upper}
+
+Fix a standard finite typed reader $r$. Work in any two-sorted
+Henkin model of $\PiCA$, allowing nonstandard numerical domains.
+Let $H$ be an inhabited set in its history order.
+
+Call a valid history good if its extension cone has no element
+of $H$ or has a least such element. If all its immediate children
+are good, the history is good. Indeed, use numerical leastness
+to choose the first occupied child, if there is one; otherwise
+only the history itself can contribute. Let $T(c)$ say that
+every valid prefix reaching configuration $c$ is good. This
+predicate is arithmetic in $H$ and satisfies successor closure.
+A terminal return satisfies $T$.
+
+A candidate $C$ is a set of codes of closed runtime values.
+For a stack $K$ and a closure-body computation $e$ define
+\[
+\begin{split}
+ \mathsf{Good}(C,K)&\equiv \forall v\in C\ T(\mathsf{Ret}(v,K)),\\
+ \mathsf{Comp}(C,e)&\equiv
+ \forall K(\mathsf{Good}(C,K)\to T(\mathsf{Eval}(e,K))).
+\end{split}
+\]
+A computation includes its value environment, or equivalently
+can be represented by a term with closed values substituted.
+These predicates are arithmetic in $H,C$.
+
+For an assignment $\rho$ of available sets of value codes to free
+type variables define value candidates
+\[
+\begin{split}
+ V_{\N}&=\{\text{numeral values}\},\qquad V_X=\rho(X),\\
+ V_{A\to B}
+ &=\{v\text{ a lambda closure}:\ 
+       \forall a\in V_A\ \mathsf{Comp}(V_B,\mathsf{body}(v,a))\},\\
+ V_{\forall X.B}
+ &=\{v\text{ a type-abstraction closure}:\ 
+       \forall U\ \mathsf{Comp}(V_B^{\rho[X:=U]},\mathsf{body}(v))\}.
+\end{split}
+\]
+The last quantification is over available sets of value codes.
+The type-substitution identity
+\[
+ V_{B[D/X]}^\rho=V_B^{\rho[X:=V_D^\rho]}
+\]
+follows by induction on the type. Variables and arrows are
+immediate; an inner universal is closed and unaffected
+by substitution of an outside variable (rename bound variables
+first). It is important that this identity concerns sets of
+runtime values, not a syntactic substitution into live programs.
+
+These candidates exist in the model for the given finite typing
+derivation. At level zero their formulas are arithmetic in $H$
+and the assigned sets. Suppose $J_i$ contains $H$ and the truth
+sets needed at level $i$. The new test at a universal of level
+$i+1$ is $\forall U\,\theta(t,J_i,U)$ for an arithmetic
+$\theta$; no older free payload set occurs because the type
+body is closed except for $X$. There are only finitely many
+standard test templates obtained from the types of the fixed
+derivation, their subexpressions and displayed substitution
+instances. All ages, values and stack codes remain numerical
+variables. Form $J_{i+1}$ by joining $J_i$ with the tagged
+truth sets of these tests, using $\Pi^1_1$ comprehension.
+Arrow and free-variable interpretations then use arithmetic
+comprehension with the assigned sets. The construction uses
+only finitely many externally specified comprehension steps,
+not induction with unbounded type-code quantification.
+
+\begin{lemma}\label{lem:fund}
+Under an environment of values in the assigned candidates, every
+subderivation $\Gamma\vdash t:A$ of $r$ satisfies
+$\mathsf{Comp}(V_A,t)$.
+\end{lemma}
+\begin{proof}
+Induct externally on the finite derivation, uniformly in the
+available set assignment and value environment.
+
+Variables and numerals return candidate values. For a lambda,
+the induction hypothesis on its body applies to every
+argument in the domain candidate, so the closure is in the
+arrow candidate. For application, fix a stack good for the
+result candidate $V_B$. Returning $a\in V_A$ to the call frame
+of a function $v\in V_{A\to B}$ is good by the arrow condition.
+Thus that argument-evaluation stack is good for $V_A$;
+the induction hypothesis for the argument makes the
+function-return frame good for $V_{A\to B}$. Apply the induction
+hypothesis for the function and successor closure for the
+application transition.
+
+For a type abstraction, apply the body induction hypothesis
+under every available $U$; the bound variable is fresh in the
+captured typing environment, so its values remain suitable.
+The returned closure belongs to the universal candidate.
+For type application, that candidate opens at the available
+set $V_D$; the substitution identity identifies its
+result candidate. The opening frame is therefore good and
+the function induction hypothesis applies.
+
+At a draw, every possible successor returns a numeral, so
+every successor is good under a stack good for $V_\N$.
+For recursion use the function-application argument to check
+the count, base and step evaluation frames. It remains to
+check the counted loop for an accumulator in $V_A$, a step
+in $V_{\N\to A\to A}$, and a stack good for $V_A$.
+At zero use the return transition. At a successor apply the
+step twice, using its arrow conditions, and use the smaller
+loop as continuation. This is numerical induction on the
+remaining counter, simultaneously over all eligible
+accumulators, indices, steps and stacks. The candidate
+predicates are available sets, so this induction is
+arithmetical in the model; nonstandard counters are covered.
+Every private transition in these arguments uses successor
+closure, without a bound on its private running time.
+\end{proof}
+
+Apply the lemma to the closed root with empty stack, which is
+good for the final numeral candidate. The root cone is good.
+If $H$ contains invalid codes take their numerical least;
+otherwise $H$ has a least valid history. The history comparison
+is linear in the model by the finite word comparator.
+Since this argument works for all $H$ in all Henkin models,
+first-order completeness gives $\PiCA\vdash\WO(K_r)$.
+The usual proof-theoretic norm gives strict inequality
+$\operatorname{otp}(K_r)<\psi_0(\Omega_\omega)$
+(one can also adjoin a greatest point). Every proper extension
+descends strictly in this order, so it bounds the full tree
+rank. The query tree embeds by filling in deterministic
+private transitions, preserving proper extension, and hence
+has the same upper bound. This proves the upper half of
+Theorem~\ref{thm:main} independently of any source compiler.
+
+\section{Finite proof templates for cofinal ordinal cuts}\label{sec:original-cuts}
+We now give the mathematical source of the programs. No proof
+enumeration is a command of the reader language.
+
+Fix $m\ge1$. Use Buchholz's finite-index term syntax
+\cite[Section~2]{buchholz}: zero or a finite nonincreasing word
+of principal letters $D_i t$, $0\le i\le m$; identify
+singletons with their letters. Compare letters first by index
+then argument, words lexicographically with proper prefixes
+smaller. Put $G_i(0)=\varnothing$, take unions over words,
+and let $G_i(D_j t)=\varnothing$ if $j<i$ and
+$\{t\}\cup G_i(t)$ otherwise. A principal is legal when its
+argument is legal and $O_i(t)$ holds, where $O_i(t)$ means
+$G_i(t)<t$ elementwise. Write $L$ for all legal terms in
+these finite labels. Put
+\[
+ b_k=D_m^k0,\quad c_k=D_0 b_k,\quad \delta_{m,k}=o(c_k)
+ \quad(k\ge1),\qquad b_0=0.
+\]
+The tower terms are legal because their generators are smaller
+towers. By Buchholz's semantic interpretation (Lemmas 2.2--2.3),
+$c_k<D_0D_{m+1}0$, and their values are cofinal in
+$\psi_0(\Omega_{m+1})$. For completeness, any countable term
+below $D_0D_{m+1}0$ has only outer label zero. Inside its
+leading argument all labels are at most $m$: an occurrence of
+a higher principal either is outermost there or has an enclosing
+argument in $G_0$ exceeding the permitted bound. Every term
+with labels at most $m$ is below a sufficiently high tower
+$b_k$ by syntax induction on the leading argument. Hence the
+leading letter, and then the entire word, is below some $c_k$.
+The cut's order type is its value by Lemma 2.3(b).
+The supremum over finite $m$ is
+$\psi_0(\Omega_\omega)$ by Lemma 1.6(b) and monotonicity:
+for each eligible $\xi<\Omega_\omega$ a finite cardinal
+$\Omega_{m+1}$ exceeds $\xi$.
+
+We construct finite first-order proofs of induction on the cut
+below $c_k$ using $m$ positive inductive-definition rows.
+For $i<m$ let $F_i(t)$ collect the arguments at the first
+label $i$ on paths traversing strictly higher labels:
+on $D_j u$ it is $\{u\}$ for $j=i$, $F_i(u)$ for $j>i$,
+and empty otherwise; take unions over words. The following
+facts follow directly from the recursion:
+\[
+ \begin{gathered}
+ F_i(t)\subseteq G_i(t),\qquad G_j(t)\subseteq G_i(t)\ (i\le j),\\
+ u\in F_j(t)\Rightarrow
+ O_j(u),\ |u|<|t|,\ F_i(u)\subseteq F_i(t)\ (i<j).
+ \end{gathered}
+\]
+Here the third inclusion follows by continuing through the same
+higher-label path. All tests are primitive recursive.
+
+Use rows $i=0,\ldots,m-1$, successively,
+\[
+ \begin{aligned}
+ M_i(t)&\equiv t\in L\land O_i(t)\land
+             \bigwedge_{j<i} F_j(t)\subseteq W_j,\\
+ W_i&=\mu Y.\left(M_i(t)\land
+        \forall u<t(M_i(u)\to Y(u))\right).
+ \end{aligned}
+\]
+The first-order theory has the closure and leastness axioms
+for these operators, with the latter allowing every formula
+of the expanded language, and ordinary numerical induction
+in that language. Each $W_i$ lies in $M_i$ by leastness.
+It supports transfinite induction for any formula $D$:
+apply leastness to $W_i(t)\to D(t)$. Progressivity on $W_i$
+proves this formula is closed under the operator.
+
+We detail why these rows suffice. Induction for arbitrary formulas
+passes to definable suborders and finite ordered sums. It also
+passes to the lexicographic order of nonincreasing words on an
+order admitting induction. For a progressive predicate on words
+call a prefix good when all strictly smaller words satisfy it.
+By induction on a letter $a$, for each good prefix $v$ prove
+that every admissible continuation headed by $a$ satisfies
+the predicate. Numerical induction gives goodness of $va^j$:
+a smaller word is either below the previous prefix, is that
+prefix, or continues it with a smaller letter, using respective
+goodness, progressivity or the outer induction hypothesis.
+Splitting off the leading copies of $a$ then gives the desired
+continuation result. The empty prefix is good.
+
+Set
+\[
+ \begin{gathered}
+ W=\{D_i t:i<m,\ W_i(t)\},\quad
+ M=\{t\in L:(\forall i<m)\ F_i(t)\subseteq W_i\},\\
+ N_j=\{t\in M:t<b_j\}.
+ \end{gathered}
+\]
+Induction on $W$ follows by finite sum. Induction on $N_0$
+is empty. At step $j+1$, $N_{j+1}$ is a suborder of words on
+\[
+ W+\{D_m t:t\in N_j,\ O_m(t)\}.
+\]
+Indeed a lower-label letter is in $W$ and the argument of a
+highest-label letter is below $b_j$ and in $M$.
+Induction on $N_k$ thus has a finite derivation by external
+iteration $k$ times.
+
+Within this derivation show simultaneously for $i<m$ that
+$t\in N_k$ and $O_i(t)$ imply $W_i(t)$, by induction on $N_k$.
+At its step, use size induction on $s$ to prove
+\[
+ O_i(t),\quad s<t,\quad M_i(s)\quad\Rightarrow W_i(s)
+ \qquad(i<m).
+\]
+To place $s$ in $M$, prove $F_j(s)\subseteq W_j$ in order of
+increasing $j<m$. For $j<i$ this is given. If $j\ge i$ and
+$u\in F_j(s)$, the preceding inclusions and the displayed
+generator facts give $M_j(u)$; also
+$u\in G_j(s)\subseteq G_i(s)<s<t$ and $O_j(t)$.
+The smaller size case at $j$ gives $W_j(u)$. Now $s\in N_k$
+and the main induction hypothesis applies. This proves the
+size assertion, and closure of $W_i$ gives $W_i(t)$.
+Finally a term below $b_k$ all of whose internal arguments
+are below $b_k$ is in $N_k$ by syntax induction and the just
+proved assertion. Every argument $t$ of a letter $D_0t<c_k$
+has $G_0(t)<t<b_k$, so every internal argument of $t$ is
+below $b_k$. Thus every such letter belongs to $W$. Word
+induction proves transfinite induction on the strict cut at
+$c_k$, for arbitrary expanded formulas. All of the displayed
+inductions are finite derivations for fixed $m,k$.
+
+Enumerate this infinite primitive-recursive cut by increasing
+syntax code, using a recursive pairing code for head/argument/tail
+and zero for empty word. The code maximum of the words of
+$0,\ldots,n$ copies of $D_0 0$ bounds the search for index
+$n$, so enumeration and its inverse on valid codes are
+primitive recursive, and arithmetic proves their basic
+properties. Let $p(y,x)$ be one exactly when the term at
+index $y$ precedes the term at index $x$. For a free numerical
+function $g$, the just proved induction shows
+\begin{equation}\label{eq:failure}
+ \neg\forall i\,\neg\neg\bigl(p(g(i+1),g(i))=1\bigr).
+\end{equation}
+Indeed, classically double negation is immaterial; if every
+test passed, being absent from the sequence would be
+progressive (a listed element has its next listed predecessor),
+contradicting its first element. We retain the double negations
+to make extraction convenient.
+
+\section{From the finite proof to a reader}
+
+We describe the extraction for the displayed predecessor rows;
+this avoids requiring arbitrary second-order source proofs.
+For a fixed oracle $g:\N\to\N$ and answer set $R\subseteq\N$,
+interpret falsity as $R$, implication as functions taking
+realizing values to computations returning realizing values,
+and numerical universals as the same operation on numerals.
+For a predicate $C$ of values, put
+$\J C=(C\to R)\to R$. The corresponding type operation is
+$\J A=(A\to\N)\to\N$. An addressed read of $j$ is
+operationally a draw whose reply is chosen to be $g(j)$;
+the fixed-reader upper bound also ensures termination under
+such a strategy, although the following realizability induction
+itself establishes the termination of the composed realizers. Numerical equality $a=b$ has type
+$\J\N$ and realizes $\J\{0\}$ if it holds and
+$\J\varnothing$ otherwise. A free type variable is interpreted
+by an arbitrary indexed family of value predicates; a
+set universal must realize the result for every such family.
+Only universally bound families under $\J$ will be needed.
+
+Every interpreted formula used below is stable: $\J C\to C$
+has a realizing term. For falsity use $u\mapsto u(\lambda x.x)$;
+for $\J D$ use $u\mapsto\lambda k.u(\lambda q.q(k))$.
+For an arrow use
+\[
+ u\mapsto\lambda a.\mathsf{st}_B
+       (\lambda k.u(\lambda f.k(f(a)))) .
+\]
+Numerical universal stability uses the same pointwise expression.
+For a set universal use
+$u\mapsto\Lambda X.\mathsf{st}_B(\lambda k.u(\lambda v.k(v[X])))$,
+where $X$ is fresh.
+These constructions preserve the original closed binders.
+In an effectful computation, applications in these formulas
+are evaluated by value before passing their result. An
+ordinary numeral is denoted by its usual value.
+
+We specify the row realizers explicitly. Write $B(v)$ for
+the translated domain $M_i(v)$ and $L(u,v)$ for the translated
+strict numerical comparison. Put
+\[
+\begin{split}
+ H(Y,v)&=\forall u(B(u)\to L(u,v)\to Y(u)),\\
+ C(Y)&=\forall v(B(v)\to H(Y,v)\to Y(v)),\\
+ P(v)&=\forall X(C(\J X)\to\J X(v)),\qquad W(v)=\J P(v).
+\end{split}
+\]
+Interpret the row predicate $W_i$ by this $W$. Its sole added
+universal is closed: $B,L$ refer only to numerical formulas
+and earlier rows, while $\J X$ depends on the newly bound
+variable $X$. The number of nested binders therefore increases
+by at most one at a new row.
+
+Closure is realized as follows. Given $v,b,h$ realizing the
+numeral, its domain membership and predecessor hypothesis
+$H(W,v)$, construct the polymorphic value with body
+\[
+ \Lambda X.\lambda q.\
+ q(v)(b)(\lambda u\,b'\,l\,k.\
+                  h(u)(b')(l)(\lambda a.\ a[X](q)(k))).
+\]
+Here $q:C(\J X)$ and $a:P(u)$ within the callback to
+$h(u)(b')(l):\J P(u)$. The result at $v$ realizes $P(v)$;
+double-negation introduction gives $W(v)$.
+For leastness, given $C(F)$ for any stable formula family $F$,
+turn it into $C(\J F)$ by stabilizing the predecessor results
+and introducing double negation at the output. Given $P(v)$
+specialize at the type of $F$, apply this converted step, and
+stabilize the result to get $F(v)$. Stability permits reducing
+the input $\J P(v)$ to the same computation. Its types have
+level at most the maximum of the row and formula levels.
+This realizes both row axioms for arbitrary expanded first-order
+formulas and parameters.
+
+The remaining proof rules have direct realizers. For
+implication use abstraction and application; numerical
+universal introduction and elimination are abstraction over
+numerals and application. Classical double-negation elimination
+uses the displayed stability terms. Equality reflexivity and
+true arithmetic defining equations use $\lambda k.k(0)$.
+Equality replacement transports a value realizing $F(a)$
+along evidence $q$ for $a=b$ by the term
+$\mathsf{st}_{F(b)}(\lambda k.q(\lambda u.k(v)))$; inside
+the equality callback the numerical parameters agree, so
+the two interpretations coincide. The type of the family
+does not depend on its numerical parameters. Equality
+injectivity uses the same callback, and an impossible equality
+can be applied to a vacuous callback. These cover the basic
+arithmetic axioms (a numeral case split, if used, is numerical
+recursion). Interpret primitive recursive numerical terms
+by their defining compositions and recursions. An occurrence
+$g(t)$ first computes $t$ and then calls the addressed oracle
+on that numeral. For arithmetic induction return the
+appropriate instance of $\Rec_A$ at the interpreted induction
+type $A$; its correctness follows by ordinary induction on the
+numerical argument. All new types in this construction are
+arrangements of arrows, numeral types and the already
+displayed closed row binders.
+
+These checks constitute induction on the finite classical
+first-order derivation (it can use implication, numerical
+universals and falsity with double-negation elimination as
+its logical primitives). Conjunctions and existentials are
+their classical encodings; all logical substitutions preserve
+the realizing formulas and the stability construction. Row
+leastness substitutions leave earlier closed binders intact.
+The resulting realizing computation for \eqref{eq:failure}
+has type and interpretation
+\[
+   (\forall i\,\J E_i)\to R,
+   \qquad E_i \text{ is the equality }p(g(i+1),g(i))=1 .
+\]
+The correctness statement is relative to each fixed oracle
+$g$ and answer set $R$. It can be formulated directly on
+closed runtime value codes: execution of a realizing
+computation yields the specified value; the function and
+universal assertions quantify over realizing input values
+and arbitrary indexed families of predicates on value codes.
+No set-theoretic interpretation of unrestricted impredicative
+function spaces is required. The proof uses the displayed
+clauses only; each step is a finite composition of the
+computations licensed by those clauses.
+
+Choose $R$ to be the failing indices for $g$. At $i$ and
+callback $h:E_i\to R$, compute the literal test. On failure
+return $i$; on success call $h$ on $\lambda k.k(0)$.
+This realizes $\J E_i$. Use this argument in the extracted
+term to obtain an addressed-oracle computation returning an
+actual failing index. The correctness proof checks every
+oracle $g$, not a selected descending sequence. All types
+used have level at most $m$.
+
+It remains to convert addressed calls to chronological queries.
+Keep a numerical code $s$ of the finite prefix already read.
+To read index $j$, return the stored value if present;
+otherwise fill the missing entries one at a time by $\draw$,
+testing the new adjacent pair immediately on each append after
+the first. On a failed test return its index as the final
+answer, ignoring the current continuation. All store operations,
+comparison tests and bounded iterations are primitive recursive.
+
+This service composes with the addressed computation by the
+state-and-abort continuation translation
+\[
+ \mathsf{M}A=\N\to(A\to\N\to\N)\to\N.
+\]
+Translate a value arrow as $VA\to\mathsf{M}(VB)$ and a
+value universal as $\forall X.\mathsf{M}(VB)$; keep numeral
+and variable types. Return is $\lambda s\,k.k(v)(s)$;
+sequencing passes the new store to the next computation;
+abort is $\lambda s\,k.i$. Lambda and type abstraction
+return translated abstractions, and application evaluates
+then sequences the translated function and argument.
+For recursion evaluate count, base and step and iterate at
+type $\mathsf{M}(VA)$, sequencing the preceding computation
+with the step at its counter. Every inserted type uses only
+arrows and $\N$, so the level bound and closed-binder rule
+are preserved. Induction on the source term and numerical
+recursion proves the service has the same addressed value
+and retained prefix whenever no abort occurs.
+
+At final return of index $i$, fill the store through $i+1$
+before stopping. If no earlier abort occurs, the addressed
+correctness assertion implies this fill reaches a failed
+pair and aborts; it cannot return an incorrect value.
+Consequently on every stream the resulting reader stops
+exactly after the first failed adjacent comparison. Before
+that failure it always asks for the next fresh position,
+regardless of the order in which the extracted computation
+requested indices. It uses no proof or ordinal checker
+other than the literal numerical comparison $p$.
+
+\section{The rank calculation}
+
+The exact reply tree is now independent of the translation:
+first read $x$; next read $y$; if $p(y,x)=1$ continue with
+current element $y$, otherwise stop. Every natural is a
+possible reply, since the cut presentation is a bijection.
+At a node whose current element has position $\xi$, its rank
+is $1+\xi$. This follows by induction from the recurrence
+\[
+ \sup\bigl(\{1\}\cup\{(1+\eta)+1:\eta<\xi\}\bigr)=1+\xi .
+\]
+The extra $1$ counts a rejected reply (at least the current
+element itself is rejected). At Launch the rank is
+$1+\delta_{m,k}=\delta_{m,k}$, since the cut is infinite.
+By choosing $m,k$ these ranks are cofinal in
+$\psi_0(\Omega_\omega)$. Every query tree embeds by extension
+in the full history tree of its reader, and that tree's rank
+is bounded by its history order type. Thus the same cofinal
+lower bound holds for both other quantities. The upper bound
+proved for arbitrary readers finishes Theorem~\ref{thm:main}.
+
+\section{Positive dependence on older type variables}
+\label{sec:positive}
+
+The value
+\[
+        \Lambda X.\lambda x:X.\Lambda Y.\lambda y:Y.x
+     :\forall X.(X\to\forall Y.(Y\to X))
+\]
+returns its first argument at every choice of the later type
+and value. Its inner universal mentions the older variable
+$X$, so the parameter-free restriction forbids it. This
+suggests permitting some dependence through result types
+rather than forbidding every older variable. Our essential
+restriction will ensure that failure of candidate membership
+for a function has a numerical argument code and a witnessed
+failure at its result type.
+
+Fix a finite list of immutable type names $I_1,\ldots,I_s$, with
+declarations $I_j:=A_j$. Each $A_j$ is closed and uses only names
+$I_i$ with $i<j$. Use two classes of types:
+\[
+ \begin{aligned}
+ S&::=\N\mid X\mid I_j\mid S\to S
+       &&\text{(local types)},\\
+ A&::=S\mid S\to A\mid\forall X.A
+       &&\text{(general types)}.
+ \end{aligned}
+\]
+An argument of a lambda, an operand of type specialization, and the
+result type of $\Rec$ must be local. Every displayed type, including
+each alias body, is general. A typing judgment has the two additional
+conversion rules $t:I_j$ and $t:A_j$ in either direction at its
+outermost type; there is no conversion under an arbitrary type
+context. These rules introduce no execution step. Substitution of a
+local type for a variable preserves both grammars by ordinary
+capture-avoiding substitution; the closed names are unchanged. All
+these restrictions can be checked on a finite annotated derivation.
+
+The opening example is admitted by this grammar. Declaring
+its whole closed type as a name permits passing the value through
+local arrows and recursion, then unfolding and opening it twice.
+The change therefore admits new well-typed computations, not merely
+new legal type expressions.
+
+\begin{theorem}\label{thm:positive}
+For a declaration list $\Sigma$, write $\mathcal R_\Sigma$ for
+its closed readers, and let $\mathcal R^+=\bigcup_\Sigma\mathcal R_\Sigma$
+range over all finite acyclic closed declaration lists. The
+suprema of query ranks, full history ranks and history order types
+over $\mathcal R^+$ are again $\beta=\psi_0(\Omega_\omega)$.
+For each fixed reader $r\in\mathcal R_\Sigma$, the theory
+$\PiCA$ proves $\WO(K_r)$ without a set-choice principle.
+
+More precisely, if $\Sigma$ has length $s$, every reader in
+$\mathcal R_\Sigma$ has each of the three ordinal measures strictly
+below
+\[
+          \lambda_s:=\psi_0(\varepsilon_{\Omega_{s+1}+1})<\beta.
+\]
+One can replace $s$ by the dependency height $h$ of $\Sigma$,
+the longest chain of names in which each name occurs in the
+body of the next ($h=0$ for an empty list). An ordinary finite
+$\ID_{h+1}$ derivation of a positive accessibility predicate
+for its numerical history order with a new greatest element
+yields an effective assignment of ordinary finite-index
+Buchholz terms to all legal histories, strictly decreasing on
+each actual extension, including a private move.
+\end{theorem}
+
+Here $\ID_n$ is ordinary first-order arithmetic with $n$ successive
+positive arithmetical inductive definitions, induction for formulas
+of the expanded language, and leastness against all such formulas.
+The strict inequality $\lambda_s<\beta$ is the finite-index
+comparison in Buchholz \cite[discussion following Theorem 3.1]{buchholz}:
+$\varepsilon_{\Omega_{s+1}+1}<\Omega_{s+2}$, with the latter
+below $\Omega_\omega$; the eligible-index comparisons and
+cofinality of the finite-index collapses give the strict bound.
+Only occurrences of the newly defined predicate are required to
+be positive. Earlier inductive predicates may occur negatively.
+We use the convention of \cite[Definitions 2.1 and 2.4]{aehlig-formulas}.
+
+We give two independent upper-bound arguments using a common
+candidate construction. One yields the finite-$\ID$ accessibility
+proof needed by Appendix~\ref{app:finite-id} for conventional
+ordinal labelling and the sharper finite-list bound. The other
+directly proves fixed-reader well-foundedness in $\PiCA$ without
+using proof-term reduction or ordinal extraction. The original
+parameter-free lower bound transfers by an embedding that does
+not change the execution tree. Its declaration list depends on the
+particular finite typing derivation; it is not bounded by a
+single fixed list.
+
+\subsection{Embedding parameter-free types}
+
+List the closed universal subexpressions of all displayed types
+in the original finite typing derivation, including the actual
+specialization operands and results. Give each such expression a
+name, in increasing proper-subexpression order. A declaration
+exposes its own outer universal and replaces every proper
+universal subexpression by its earlier name. Because of
+parameter-freeness all these proper universal subexpressions are
+closed. Every original type is then translated into a local
+type. Introduction of a universal folds the named type after
+the ordinary introduction; elimination unfolds it and specializes
+at the translated local operand. Translation commutes with the
+substitution, since a replaced closed universal has no occurrence
+of the variable being substituted. Lambda, application and recursion
+use the translated local types. The folds and unfolds have no
+runtime effect, so every physical and query step is unchanged.
+This transfers all the lower witnesses of Theorem~\ref{thm:main}.
+
+\subsection{A finite model of the candidate argument}
+
+Fix a standard finite derivation of a closed positive reader $r$.
+Write $<_K$ for its literal primitive-recursive history comparison.
+Adjoin a new greatest element $\top$, coded by zero; all old
+codes are shifted by one. The resulting comparison $<_{K^+}$
+is primitive recursive. The first inductive predicate in
+$\ID_{s+1}$ is the least predicate $P$ closed under the operator
+\[
+              X\longmapsto
+                  \{x:\forall y(y<_{K^+} x\to X(y))\}.
+\]
+Work in an arbitrary first-order model $M$ of this finite theory,
+and let $H$ consist of the old history-order codes whose shifted
+codes fail $P$. We use as available sets the
+expanded-language definable subsets of its numerical domain,
+allowing numerical parameters. Arithmetic comprehension and
+arithmetic induction hold there by substitution. In particular
+the least number satisfying an arithmetic predicate with any such
+fixed set parameters exists whenever there is one. The cone
+predicate $T(c)$ in Section~\ref{sec:original-upper} is arithmetic in $H$; it
+satisfies the backwards all-successor rule and holds of terminal
+returns. For a deterministic transition a bad parent therefore
+has a bad child. This argument holds even for the complement of an
+inductive predicate and for internally nonstandard numerical codes.
+
+For every local type $S$ define its candidate $V_S$ by the
+arithmetic clauses of Section~\ref{sec:original-upper}, using the previously constructed
+alias predicates as parameters: at $\N$ take numeral values, at a
+variable the assigned available set, at a name its alias set.
+For a local arrow the closure condition is
+\[
+ V_{S\to S'}(v)\ \Longleftrightarrow\
+ v\text{ is a lambda closure and }
+ \forall a\in V_S\ \mathsf{Comp}(V_{S'},\mathsf{body}(v,a)).
+\]
+These arithmetic clauses suffice for local types. For a general
+type we do not assume that its entire candidate is an available
+set. Instead use a relation $W_A(v,w)$, where $w$ is an available
+set encoding a witness to failure of candidate membership.
+For a local type use $W_S(v,w)\equiv v\notin V_S$, ignoring
+the set field. For all types put
+\[
+\begin{aligned}
+ \mathsf{WG}(A,K,W)&\equiv
+   \forall v(\neg T(\mathsf{Ret}(v,K))\to W_A(v,W_v)),\\
+ \mathsf{Comp}_w(A,e)&\equiv
+   \forall K\,\forall W\,
+        (\mathsf{WG}(A,K,W)\to T(\mathsf{Eval}(e,K))),\\
+ V_A(v)&\equiv \neg\exists w\, W_A(v,w).
+\end{aligned}                                                     \tag{W}
+\]
+Here $W_v$ is the $v$th slice of one set, obtained by ordinary
+numerical pairing; a finite tuple of numerical fields and set
+fields is encoded by disjoint tagged columns. Such tuples and
+all arithmetically specified families of slices exist in the
+definable-set domain.
+
+The bad-witness relation for a nonlocal arrow $S\to B$ is
+defined by two cases. If $v$ is not a lambda closure, there is a
+dummy invalid-value witness. Otherwise $w$ must encode a number
+$a\in V_S$, a stack $K$, and a set $W$ with
+\[
+    \mathsf{WG}(B,K,W),\qquad
+    \neg T(\mathsf{Eval}(\mathsf{body}(v,a),K)).
+                                                               \tag{A}
+\]
+At $\forall X.B$ the invalid-value witness is for a value other
+than a type-abstraction closure. Otherwise $w$ encodes an assigned
+set $U$, a stack $K$, and $W$ witnessing
+$\mathsf{WG}(B[X:=U],K,W)$ and
+$\neg T(\mathsf{Eval}(\mathsf{body}(v),K))$; the notation
+$B[X:=U]$ here denotes a semantic assignment, not a syntactic type.
+Each of these is one arithmetic formula obtained by recursion on
+the fixed standard type: the codomain has smaller syntax,
+the domain membership in (A) is arithmetic, and the quantified
+assignment is stored as a witness field, not as a further set
+quantifier inside $W_A$.
+
+For local $S$, witnessed computation agrees with ordinary
+$\mathsf{Comp}(V_S,e)$, since the goodness test in (W) is independent
+of the dummy witness set. Negating (A), using the finite tuple
+coding, gives the arrow clause for all general arrows:
+\[
+ V_{S\to B}(v)\ \Longleftrightarrow\
+ v\text{ is a lambda closure and }
+ \forall a\in V_S\ \mathsf{Comp}_w(B,\mathsf{body}(v,a)).
+                                                               \tag{C}
+\]
+Likewise $V_{\forall X.B}$ means type-abstraction shape and
+$\mathsf{Comp}_w$ of the body at every available assignment $U$.
+For local codomains (C) is the original arithmetic definition.
+The witness interpretation proves these equivalences without
+choosing an infinite family of sets.
+
+\subsection{Closed names and their witness families}
+
+Suppose the predicates for the earlier names have been defined.
+The closed body $A_j$ has arithmetic bad-witness relation
+$W_{A_j}(v,w)$ in $H$ and the earlier predicates. The analytic
+normal form of $\exists w\,W_{A_j}(v,w)$ gives a numerical tree recursive relative to these predicates, uniformly in $v$. This is just the
+usual arithmetic normal form: prenex the fixed numerical formula,
+store finite initial portions of the proposed set and finite
+tables of least numerical witnesses, and check the finitely
+many applicable matrix instances at each positive stage. The
+empty root is valid for every $v$, whether or not a witness exists.
+An infinite path
+projects to the set and witnesses. Conversely an actual set
+witness gives the path by arithmetic comprehension and least-number
+selection of numerical witnesses. Both directions work in $M$.
+
+Use the next positive inductive row to define accessibility of
+the nodes in all these trees simultaneously: invalid node codes
+enter automatically, and a valid node enters when all its valid
+children have entered. This operator is arithmetic
+in the previous predicates and positive in the new row. Define
+$V_{I_j}(v)$ to mean that the root of the tree at $v$ is accessible.
+If it is not accessible, there is a least nonaccessible child
+by closure, and recursively choosing least children gives a
+definable path with all its internal finite initial segments.
+Project it to its set witness. Use the empty dummy set at
+accessible roots. Thus there is one uniformly definable family
+$M_j(v)$ of sets with
+\[
+             v\notin V_{I_j}\quad\Longrightarrow\quad
+                   W_{A_j}(v,M_j(v)).
+                                                               \tag{B}
+\]
+Conversely, if an available witness exists, its path makes the
+complement of its valid path nodes a closed predicate for the new row
+(in particular it includes every invalid code);
+leastness excludes the root from accessibility. This argument
+remains valid in the final expanded-language definable-set domain:
+the leastness axiom may use even the predicates of the later
+rows. Hence $V_{I_j}=V_{A_j}$ extensionally in that domain.
+
+The family (B) is also the justification for the two conversion
+rules. If $\mathsf{WG}(A_j,K,W)$ holds, then the ordinary
+$\mathsf{Good}(V_{I_j},K)$ holds, for a bad return of a member
+would contradict its membership. If ordinary goodness holds,
+each bad return $v$ is a nonmember. Taking the corresponding
+$M_j(v)$ slices gives an available $W$ satisfying
+$\mathsf{WG}(A_j,K,W)$. This yields
+\[
+       \mathsf{Comp}_w(A_j,e)
+          \quad\Longleftrightarrow\quad
+       \mathsf{Comp}(V_{I_j},e).
+\]
+Exactly one additional row per closed alias has been used, and
+the initial row for $P$ accounts for the $s+1$ in the theorem.
+There has been no assumption that an arbitrary open type has
+a uniformly available nonmembership-witness family.
+
+\subsection{The fundamental lemma with witnessed continuations}
+
+Specialization at a local type $D$ uses the available set $V_D$.
+By induction on the fixed type expression,
+$W_{B[D/X]}^\rho(v,w)$ equals
+$W_B^{\rho[X:=V_D]}(v,w)$, and the same substitution law holds
+for local candidates. At $X$ both tests are dummy witnesses
+exactly for failure of $V_D$. Local arrows use ordinary
+arithmetic membership; a nonlocal arrow uses the domain identity
+and the identical codomain witness formula. At a universal
+rename binders first, then keep its new assignment field $U$
+identical and use the body identity. Names are closed and unchanged.
+Substitution cannot insert or remove an unboxed universal, since
+$D$ is local, so both sides use the same witness format.
+The identity propagates to (W).
+
+Externally induct on the fixed typing derivation. The induction
+assertion, for every compatible environment and every available
+type-variable assignment, is $\mathsf{Comp}_w(A,t)$ for its
+conclusion $t:A$. Values in $V_A$ return successfully under any
+witnessed-good stack: a bad return would give its witness
+$W_v$, contradicting membership. For a variable or numeral use
+this observation. At a lambda apply the body induction hypothesis
+under every local-domain value and use (C), then the same return
+observation. At a type abstraction use the body hypothesis
+under every available new assignment; freshness preserves the
+captured context, so its closure belongs to the universal
+candidate.
+
+The crucial case is application $f\,t$, with $f:S\to B$ and
+$t:S$. Fix $K,W_B$ satisfying $\mathsf{WG}(B,K,W_B)$, and let
+$K_f$ be the frame receiving the function value. We construct
+one arithmetic family of witnesses showing
+$\mathsf{WG}(S\to B,K_f,W_f)$. For each code $v$ with bad return
+to $K_f$, use the invalid-value witness if $v$ is not a lambda
+closure. Otherwise the deterministic next evaluation is $t$
+at its argument frame $K_{\rm arg}(v)$; that evaluation is bad.
+By the induction hypothesis for $t$ and locality of $S$,
+ordinary goodness of $K_{\rm arg}(v)$ for $V_S$ fails.
+There is therefore an $a\in V_S$ with bad return to that frame.
+Choose its least numerical code. This is an arithmetic selection
+in $H$ and the available local sets and alias predicates.
+Its next deterministic child is a bad evaluation of the body
+of $v$ at argument $a$ with the original stack $K$. If $B$ is
+nonlocal, the tuple $(a,K,W_B)$ is precisely the witness (A).
+If $B$ is local, the same facts establish arithmetic
+nonmembership in the ordinary arrow candidate and the dummy
+witness suffices. For other $v$ choose dummy fields. All copies
+of the given $W_B$ can be made by tagged arithmetic comprehension.
+This constructs $W_f$ with the asserted goodness, without
+any choice of sets. The function induction hypothesis gives
+$T(\mathsf{Eval}(f,K_f))$ and hence $T$ of the application.
+
+In a specialization $t[D]$, put $U=V_D$. At a bad return to the
+opening frame, use the invalid-value witness or, for a genuine
+type closure, the tuple $(U,K,W)$ from the given witnessed
+continuation of the result type. Its deterministic body evaluation
+is bad; the substitution identity shows this tuple has exactly
+the negative universal-witness property. The same supplied
+$U,K,W$ works uniformly for that case. The function induction
+hypothesis therefore proves goodness of the specialization.
+Draw has a numeral at every child and uses all-successor closure.
+
+For recursion, the accumulator, step and intermediate application
+types are local, including $\N\to S\to S$. The ordinary frame
+argument of Section~\ref{sec:original-upper} first evaluates count, base and step.
+The loop is verified by numerical induction on the remaining
+count, uniformly over accumulators in $V_S$, good continuations,
+and steps in their arrow candidate; all of those tests are
+arithmetic in available sets. At the successor use the two
+step applications and the smaller loop as continuation. This
+is full numerical induction with the displayed parameters even
+when the model's counters are nonstandard. Finally alias
+conversion transports the induction conclusion by the two
+computation equivalences already proved, without a runtime step.
+This completes the fundamental induction.
+
+For the closed initial reader the empty final stack has only
+terminal returns, so the empty witness-family set suffices.
+Its initial cone is good. If $H$ is nonempty, take its least invalid
+code if possible; otherwise its least valid history exists by
+goodness of the initial cone. But the closure axiom of $P$
+says that any nonmember has a smaller nonmember. Such a
+predecessor of an old code must be old, a contradiction.
+Consequently every old code satisfies $P$, and one more use
+of closure gives $P(\top)$. Every model of the fixed $\ID_{s+1}$
+satisfies $\forall x\,P(x)$, giving an ordinary finite derivation
+by first-order completeness. One can recursively obtain a derivation
+of the specified sentence by searching finite derivations of
+that theory; this is the input to the ordinal assignment, and not
+part of the reader or the target notation.
+
+\subsection{Fixed-reader well-foundedness without proof-term reduction}
+
+Work instead in an arbitrary two-sorted Henkin model of $\PiCA$
+with an arbitrary available set $H$ of old history-order codes.
+Use the same arithmetic cone predicate $T$ and the same local
+candidate and bad-witness formulas. The only place that used
+an inductive row in the preceding fundamental lemma was the
+construction of each closed name and its family (B).
+
+Induct externally through the fixed finite declaration list.
+When all earlier alias sets have been obtained, the tree at
+each $v$ for $W_{A_j}(v,w)$ is recursive relative to the
+available parameters $H$ and those sets, by the previously
+described arithmetic normal form. Form one set $F_j$ of
+pairs $(v,p)$ such that $p$ is a valid node of this tree and
+there is no available infinite path extending $p$. This is
+a single $\Pi^1_1$ comprehension instance (the path condition
+is arithmetic in the available parameters). Membership of the
+root in $F_j$ defines $V_{I_j}$.
+
+For a valid node outside $F_j$, there is an available path
+extending it, so some immediate child is also outside $F_j$.
+Choose the least such child's numerical code. By arithmetical
+induction, for every numerical length there is a unique finite
+sequence generated by this rule from a root outside $F_j$.
+Arithmetic comprehension relative to $F_j$ gives the graph of
+the unique least-child path, uniformly in the root parameter
+$v$: the graph tests existence of the finite sequence of the
+required length and reads its last entry. This argument uses
+internal induction on numbers and therefore works also in
+nonstandard models. Project the path to its set witness via
+the arithmetic normal-form decoding, and use the empty set
+at roots in $F_j$. A single arithmetic comprehension on
+tagged coordinates forms all the resulting $M_j(v)$ slices.
+The path equivalence proves (B) and also $V_{I_j}=V_{A_j}$
+extensionally. In particular there is no appeal to a countable
+choice of set witnesses.
+
+Continue for the finitely many aliases. The previous
+conversion, specialization and witnessed-continuation
+fundamental lemma now apply verbatim: local candidates and
+the least numerical argument selection in (A) still use only
+arithmetic comprehension with the available parameters.
+With empty final stack the initial cone is good. Every
+nonempty $H$ therefore has a least element, using the initial
+invalid-code block when necessary. Since $H$ was arbitrary,
+the history order is well-founded in the model; completeness
+gives $\PiCA\vdash\WO(K_r)$. This proof does not use
+$\ID_{s+1}$ or Appendix~\ref{app:finite-id}.
+
+\subsection{Grouping independent names in the same row}
+\label{sec:finite-level-upper}
+
+To sharpen the bound, assign to each name depth one plus the
+maximum depth of a name in its body (the maximum of the empty
+set is zero). At a fixed depth all bodies refer only to
+earlier depths. Assuming those earlier predicates already
+available, form the finitely many bad-witness trees as in
+Section~6.3. Give each node the additional numerical tag
+identifying its declaration; the operator accepts invalid
+codes automatically, and a valid tagged node when all its
+valid immediate children with the same tag have been
+accepted. This is a single arithmetic positive operator in
+the earlier rows, since its finitely many tests are given by
+a finite disjunction over tags. Its closure axiom works in
+each slice separately. For a nonaccessible valid root,
+the least nonaccessible child stays in its slice and
+arithmetical induction gives the witness path as before.
+Conversely the complement of a witness path in its slice,
+together with every node in all other slices, is closed
+under the combined operator; leastness excludes that root.
+The previous witness-family and conversion arguments therefore
+hold for each declaration at that depth, even in the final
+expanded language. There is no dependence within a depth.
+We use one tagged inductive row per depth, plus the
+initial accessibility row for the augmented history order.
+This proves the same accessibility assertion in $\ID_{h+1}$.
+
+The parameter-free embedding of Section~6.1 names each closed
+universal subexpression. Every name in a translated declaration
+body comes from a proper universal subexpression of the type
+being declared and has strictly smaller universal nesting
+level. Thus a level-$m$ reader yields a declaration list
+of dependency height at most $m$. In particular the lower
+construction at level $m\ge1$ is cofinal in $|\ID_m|$,
+whereas all three rank measures for level-$m$ readers are
+strictly below $|\ID_{m+1}|$ by the ordinal consequence below.
+The comparison is directional, rather than a claim of exact
+finite-level calibration.
+
+\subsection{Ordinal consequence}
+
+Apply Appendix~\ref{app:finite-id} with $\nu=s+1$ to the
+finite-$\ID$ proof of $P(\top)$ for the augmented numerical
+history order (or use $\nu=h+1$ after grouping).
+This gives a strictly decreasing labelling of
+the tree of all finite strictly decreasing comparison paths
+from $\top$, not merely actual execution paths. Its initial
+label has value strictly below $\lambda_s$
+(and below $\lambda_h$ with the grouped rows). The descending-chain
+tree from a greatest element has rank equal to the order type
+of the order below it: at a point of ordinal position $\eta$,
+its children have all positions $\xi<\eta$ and hence its rank
+is $\sup_{\xi<\eta}(\xi+1)=\eta$. Thus
+$\operatorname{otp}(K_r)<\lambda_s$ directly, without first
+converting an execution-rank bound to a Kleene--Brouwer bound.
+Each legal history determines the path from $\top$ through
+the successive prefixes of that history, starting with the
+empty history. This map preserves proper extension, since
+the comparison is Kleene--Brouwer on valid codes. Restriction
+of the comparison-path labelling therefore yields the desired
+recursive strict execution labelling. It bounds the full
+execution rank; filling in deterministic private steps embeds
+the query tree as a subtree with strict extensions and bounds
+its rank as well.
+
+For a fixed length $s$ the corresponding supremum of each
+measure is at most $\lambda_s<\beta$; for fixed dependency
+height $h$ it is at most $\lambda_h<\beta$. Taking the union over
+finite declaration lists gives the upper bound $\beta$, and the
+execution-preserving parameter-free embedding supplies the
+reverse cofinality in all three measures. This proves the
+theorem, with the supremum quantifier outside the declaration
+list.
+
+\section{Comparison with weaker computation restrictions}
+
+The following comparisons distinguish restrictions on the reader
+language from restrictions on a whole physical transition system.
+For the arrow-only physical clock the companion analysis
+\cite{clock} proves that the suprema over fixed guard widths of
+all-play physical ranks, observation ranks, and physical history
+types are $\varepsilon_0$. It also proves the separate comparison
+with first-order PA, or $\Aca$, at that ordinal. Our theorem is
+not inferred from this result by adding type quantifiers: the
+upper argument here uses candidates for the actual polymorphic
+types, and the cofinal lower programs use the inductive-definition
+rows.
+
+At a simpler structural level the ground repetition
+sublanguage consists of finite scripts formed by a query,
+finite sequencing, and repeating a script the number of times
+specified by a fresh query. If $U_0$ is a single query and
+$U_{d+1}$ asks for $n$ and performs $n$ copies of $U_d$, then
+the rank is $\omega^d$ for $U_d$ by induction: grafting a tree
+at every leaf adds its rank on the left, so repeated copies
+give $\omega^d n$ before the next query. At each fixed repeat
+depth $d$ the structural query rank of any finite script is
+less than $\omega^{d+1}$, by induction on sequences and the
+same repetition equation. Thus the query supremum is
+$\omega^\omega$. The ground-script grammar can be implemented with finite private
+loop and register steps. Finite private delays over each query branch
+increase its tree rank by at most left multiplication by $\omega$,
+with one additional finite launch delay (Article 5, Proposition 7.3);
+a script of repeat depth $d$ consequently has physical rank below
+$\omega^{d+2}$. The lexicographic tuple orders give the cofinal
+$\omega^d$ examples. Thus the grammar recovers the known
+well-order ordinal of $\mathsf{RCA}_0$ and $\mathsf{WKL}_0$.
+This is a calibrated script sublanguage, not a theorem that all
+grade-zero move sequences obey a finite ground-script discipline.
+
+The positive extension of Section~\ref{sec:positive} shows that
+the crucial boundary of our finite-ID argument is not merely
+the occurrence of an older variable under a binder.
+The witness for a bad application can be chosen uniformly
+when its input type has an arithmetic candidate and its
+result failure has an explicitly supplied witness.
+Consequently the witness data are stratified by the finitely
+many closed type names. Theorem~\ref{thm:positive} makes
+this mechanism exact by calibrating the expanded grammar at
+the same classical ordinal and assigning conventional
+decreasing terms to its individual histories.
+
+These restrictions govern accepted typed readers and every
+numerical reply to them. They do not identify unrestricted
+impredicative polymorphism with a known classical collapsing
+notation or determine all legal physical choices of a decorated
+clock. A new rule for physically opening or rebuilding a type
+interface requires its own all-play guard and closure argument.
+
+\paragraph{Acknowledgment.} Mira posed and directed the research. OpenAI assistants contributed to the mathematical development, formalization and writing; Claude and Gemini supplied editorial reviews.
+
+\appendix
+\section{Conventional ordinal labels from a finite inductive-definition proof}
+\label{app:finite-id}
+
+Knowing the ordinal of $\ID_\nu$ does not by itself give
+recursive labels for individual execution steps. We are given
+a finite proof that a point $x_0$ is accessible. The proof terms
+of Buchholz \cite[Definitions 0.5--0.9]{buc2010} have recursively
+given immediate subproofs. We build a numerical guide to those
+actual subproofs. A finite descending path from $x_0$ then
+determines a finite traversal of the normalized proof,
+suspending where its next path point is needed.
+
+\paragraph{Overview.}
+To a proof term we attach a \emph{majorizer}, a finite
+ordinal expression with procedures for obtaining child
+witnesses. During the intermediate transformations the
+majorizer can be a raw expression not yet satisfying the
+notation's legality condition. Its restricted fundamental
+paths still terminate, and at an exposed high inference the
+procedure handles every eligible lower proof index with
+its supplied witness. We keep an explicit difference between
+weakening the majorizer while retaining the same proof and
+an actual repetition with a new proof child.
+
+The proof is transformed in stages. Inversion retains its
+majorizer; reducing a stored cut concatenates the two
+majorizers; substitution and lowering the cut degree apply
+$D_\nu$; the final collapse applies $D_0$. We use the
+fundamental operations of Buchholz's lecture notes
+\cite[\S8, Theorems 8.7, 8.14--8.15]{bucnotes}.
+Starting from $k$ copies of $B=D_\nu D_\nu0$ and lowering
+cut degree $d$ times gives the root expression
+\[
+                     D_0D_\nu^{\,d}(B\cdot k).
+\]
+It is legal and countable, below
+$\psi_0(\varepsilon_{\Omega_\nu+1})$. Its descendants have
+no high inference left. Stripping any intermediate
+same-proof weakening and then following an actual child
+gives a strict descent in legal terms. The path traversal
+therefore suspends after finitely many proof steps; extending
+the supplied path continues the same traversal by at least
+one such step. This proves the following effective statement.
+
+\begin{theorem}\label{thm:id-label}
+Let $\nu\ge1$ be finite, let $R(y,x)$ be a primitive-recursive
+history comparison, and let the first inductive predicate $P$
+be defined by $\forall y(R(y,x)\to P(y))$. Given a finite ordinary
+$\ID_\nu$ proof $h$ of $P(x_0)$, one can recursively assign a legal
+countable Buchholz term to every finite path from $x_0$ along
+$R$, strictly decreasing when the path is extended by a single
+edge. All assigned terms lie below the fixed finite-index bound
+$\psi_0(\varepsilon_{\Omega_\nu+1})$.
+\end{theorem}
+
+\subsection{Restricted fundamental steps}
+
+The ordinal terms in the target are independent of proof syntax.
+For the proof construction we use also the raw term syntax $T$,
+finite lists of principal expressions $D_\sigma a$ (even when the
+generator or order condition for legality fails),
+$0\le \sigma\le \nu$. Write $1=D_0 0$, use concatenation for
+$+$ and repetition for $b\cdot k$. Legal terms are the usual
+nonincreasing principal lists satisfying the generator condition
+of Section~\ref{sec:original-cuts}. The countable legal terms are those below $D_1 0$.
+
+The fundamental operations come in the following forms. A successor
+has its unique predecessor, a numerical limit has branches
+indexed by the natural numbers, and a high term of domain $\mu+1$
+has branches indexed by principal $D_\mu$ terms.
+Put $s_0=D_0 1$ and $s_\mu=D_\mu 0$ for $\mu>0$.
+The $D_\sigma$ operation on a nonzero argument has the equations
+\[
+\begin{aligned}
+ D_\sigma(b+1)[i]&=D_\sigma(b)\cdot(i+1),\\
+ D_\sigma(a)[z]&=D_\sigma(a[z])
+   &&\text{at a numerical or retained high domain},\\
+ D_\sigma(a)[i]&=D_\sigma(a[u_i])
+   &&\text{at a collapsed high domain }\mu+1,\\
+ u_0&=s_\mu,\qquad u_{i+1}=D_\mu(a[u_i])
+   &&(\sigma\le\mu).
+\end{aligned}                                                     \tag{D}
+\]
+A high domain $\mu+1$ is retained when $\mu<\sigma$.
+For $\sigma>0$, $D_\sigma0$ has the high identity branches
+of its specified domain. In a nonempty concatenated list read
+the fundamental operation in its final summand.
+The countable value $s_0$ has branches $i+1$.
+We distinguish the numerical seed $s_0$ from $D_0 0=1$.
+These are the finite fundamental operations in
+\cite[\S8]{bucnotes}; at legal terms all admitted numerical
+steps preserve legality and descend in the literal comparison
+(its Theorem 8.7).
+
+Write $a\leadsto b$ for one of three kinds of restricted
+fundamental step: a successor, any numerical branch, or
+\emph{only} the high branch $s_\mu$ at domain $\mu+1$.
+Remember a finite path explicitly by its list of chosen branches.
+Such paths lift under left concatenation and under every $D_\sigma$:
+in the collapsed high case the distinguished branch is exactly
+branch zero in (D); in the successor case take branch zero,
+and in the other cases the index is unchanged. A path of length zero
+changes nothing.
+
+We need termination of certain restricted operations even on raw
+terms. Use the ordinary abstract well-founded-tree interpretation
+of the finite $D$-term operations, with numerical seed the tree
+whose $i$th child is $i+1$, as required by the finite convention
+$s_0=D_0 1$. At a positive level the distinguished tree has its
+lower-level trees as children. Addition is recursion on the right
+tree. The operations $D_\sigma$ are defined by well-founded
+recursion on their input tree using the successor, numerical,
+retained and collapsed clauses (D), simultaneously in $\sigma$.
+In the collapsed clause the successive $u_i$ remain in the
+required lower class, since the operation $D_\mu$ has output in
+that class. The induction proving the finite/tree correspondence
+in \cite[Theorems 8.14--8.15]{bucnotes} uses the same displayed
+recursions: for a list use the final constituent, and at a
+$D$-node use the indicated successor, retention or the finite
+iteration in (D). With the stated seed this gives literal branch
+correspondence including $s_0$. Thus each actual restricted
+fundamental step maps to a proper immediate subtree, even for
+a raw term. We use tree rank only to prove termination of
+certificate manipulations, not to compare illegal raw terms.
+
+In particular repeatedly taking the unique successor, numerical
+branch zero or distinguished high branch deletes a raw term to
+zero in finite time. Every nonzero term reaches $1$: retain its
+first principal, deleting the suffix by left-lifted default
+steps, then delete the principal's argument by $D$-lifted steps
+to reach $D_\sigma0$. At a positive index take distinguished
+branches down to $s_0$, then a numerical branch to $1$. Also,
+for $\nu\ge1$ every $D_\nu a$ reaches every positive numeral:
+delete its argument, descend to $s_0$ and choose the desired
+numerical branch. These are recursive finite paths, with no
+assertion of a uniform primitive-recursive length bound.
+In particular, for $B=D_\nu D_\nu0$,
+\[
+       B\cdot(k+1)\leadsto^* B\cdot k+n
+                     \qquad(k,n\in\N).
+                                                               \tag{R}
+\]
+
+\subsection{The finite source calculus and the child interface}
+\label{app:source-calculus}
+
+The source is Buchholz's finite $\ID_\nu^*$ term calculus
+\cite[Definitions 0.1, 0.5--0.9]{buc2010}. The extra constructors
+below describe reductions on finite proofs; they are not new
+axioms of $\ID_\nu$. An ordinal bound for the theory alone
+would not identify its actual proof children.
+
+The language begins with numerical literals for primitive
+recursive relations. At level $\mu$, form a new predicate $P$
+from a positive operator $\mathfrak A(X,x)$ over the preceding
+language $\mathcal L_\mu$. The next language $\mathcal L_{\mu+1}$
+adds all these predicates. The class $\mathrm{Pos}_\mu$ consists
+of formulas of $\mathcal L_{\mu+1}$ in negation-normal form
+in which predicates newly added at level $\mu$ occur only
+positively; earlier predicates may occur negatively.
+Write $\mathcal C$ for conjunctions, numerical universals and
+positive inductive atoms. A cut formula is either in $\mathcal C$
+or is an arithmetic literal; one exchanges the premises and
+negates the formula when necessary. Formula rank
+$\operatorname{rk}(C)$ is zero for literals and increases by
+one at the outer logical connective or quantifier (taking the
+maximum of the subformula ranks for binary connectives).
+
+A finite proof term has an end sequent $\Gamma(h)$ and degree
+$d(h)$. An exposed inference $\mathcal I$ has a principal
+sequent $\Delta(\mathcal I)$, minor sequents $\Delta_i(\mathcal I)$
+and indices $i$. A finite proof constructor forms the union
+of its principal sequent and the child sequents with their
+respective minor formulas removed. The finite degree is the
+maximum of the child degrees, except that a cut constructor
+also takes the maximum with $\operatorname{rk}(C)$, and $E$
+lowers the child degree by one (with floor zero).
+The \emph{exposed} degree is a different number: it is
+$\operatorname{rk}(C)+1$ for a cut inference on $C\in\mathcal C$,
+and zero otherwise. A principal reduction of a stored cut
+exposes a cut on a smaller formula, and an application of $E$
+to an exposed cut stores it in the sole repetition child.
+This explains the one-unit degree reduction without treating
+an atomic inductive cut as an arithmetic-literal inference.
+
+Use $h\vdash_m^\sigma\Gamma$ for a closed term of degree at most
+$m$ with $\Gamma(h)\subseteq\Gamma\subseteq\mathrm{Pos}_\sigma$.
+The high-index class is the following \emph{syntax} class:
+\[
+          I_\mu=\{D_\mu h:
+               h\text{ closed},\quad d(h)=0,\quad
+               \Gamma(h)\subseteq\mathrm{Pos}_\mu\}.
+                                                               \tag{I}
+\]
+It requires the outer $D_\mu$ constructor, not just a positive
+end sequent. We will use two local properties, which must
+not be conflated. For every closed valid term $h$ with
+exposed head $\mathcal I$ and actual children $h[l]$, the
+general sequent-and-degree property is
+\[
+\begin{gathered}
+ \Delta(\mathcal I)\subseteq\Gamma(h),\qquad
+ \deg(\mathcal I)\le d(h),\\
+ h[l]\text{ is closed and valid},\quad
+ \Gamma(h[l])\subseteq\Gamma(h)\cup\Delta_l(\mathcal I),
+ \qquad d(h[l])\le d(h).
+\end{gathered}                                                     \tag{G}
+\]
+In addition, for a term in the syntactic class $I_\sigma$,
+the head is never high of level $\ge\sigma$, and each
+actual child belongs to $I_\sigma$. The latter property
+does not follow merely from $h\vdash_m^\sigma\Gamma$.
+\begin{remark}[Why the outer collapse is required]\label{rem:high-head}
+The high-head exclusion in the printed formulation of
+Buchholz's Lemma 0.10 \cite{buc2010} needs the structural
+condition just stated. To see this, take one inductive level,
+with operator $A(X,x)\equiv 0=0$ and new predicate $P$.
+Let $h_0$ be the closure inference on the true arithmetic
+axiom $0=0$, so that $\Gamma(h_0)=\{P(0)\}$.
+Take $h_1$ to be the leastness instance
+$\operatorname{Ind}_{F}^{P(0)}$, where $F(x)\equiv 0=0$.
+Its end sequent contains $\neg P(0)$ and otherwise only
+arithmetic formulas, and its head is the high inference of
+level zero. The closed stored cut
+\[
+                  h=\operatorname{Cut}_{P(0)}(h_0,h_1)
+\]
+has arithmetic end sequent and degree zero. Nevertheless,
+its head is still high of level zero: the high inference
+has empty principal sequent so the nonprincipal cut equation
+propagates it. Thus $h\vdash^0_0\Gamma(h)$ does not exclude
+that head. The source uses the restricted class $I_\sigma$
+in Definition 0.11 and its following remark. We prove
+the corresponding outer-$D_\sigma$ invariant, together with
+(G), directly from Definition 0.8 below.
+\end{remark}
+Numeral substitution at the universal eigenvariable preserves
+the finite proof degree. The existential witness term $t$ must
+have its free variables in the conclusion sequent, so substitution
+to a closed proof makes the witness a closed numeral.
+
+Write $B=D_\nu D_\nu0$. Here is the source constructor table.
+Direct children are the stored finite children themselves.
+An arithmetic axiom contains a true arithmetic literal; the
+other initial axioms contain a complementary atomic pair.
+Ordinary logical inferences have the usual minor formulas.
+The closure rule uses the defining operator of $P$; $d_A$ is
+the canonical finite identity proof of $\neg A,A$.
+
+\medskip
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}@{}}
+\hline
+Finite constructor & Exposed head and immediate children
+& Conditions and initial majorizer\\
+\hline
+Initial axiom & Axiom, no child
+& $B$ via the path to $1$.\\[3pt]
+Conjunction, disjunction, existential, closure
+$\mathfrak A(P,n)\Rightarrow P(n)$; arithmetic-literal cut
+& Same inference, direct children (two for conjunction or
+literal cut, one otherwise)
+& Existential variables in conclusion; numerals in the closed
+term. Common child $B\cdot j$, root
+$B\cdot j+1$.\\[3pt]
+Numerical universal & Numerical head; child $i$ substitutes
+$i$ for the eigenvariable in the one stored premise
+& Eigenvariable fresh in conclusion; uniform copies
+$B\cdot j$ for children.\\[3pt]
+Numerical induction at $n$ & Repetition of $d_n$,
+where $d_0=d_{F(0)}$ and each next term adds the two logical
+inferences combining the preceding term with $d_{F(i+1)}$
+& No degree increase; finite height bound depending on $n$
+and formula, reachable from $B$.\\[3pt]
+Inductive leastness at $P(n)$
+& High head of level $\mu$ with special child
+$\operatorname{Ax}_{\{\neg P(n),P(n)\}}$; for $q\in I_\mu$,
+substitution $S^{\{P(n)\}}_{P,F}q$
+& $\mu=\operatorname{lev}(P)<\nu$;
+$D_\nu(s_{\mu+1})$ reachable from $B$.\\
+\hline
+\end{tabular}
+\medskip
+
+In the final row the high inference has empty principal
+sequent, minor sequent $\{P(n)\}$ at its special index, and
+$\Gamma(q)\setminus\{P(n)\}$ at index $q$. The special index
+is not an axiom of the source theory: it is one actual child
+of the exposed high inference.
+
+In the next table $a,b$ denote incoming majorizers, with $a=b+1$
+in the ordinary-head case. Lifting means applying the transform
+to actual children; a high branch invokes the incoming high
+callback. The last column specifies the induction parameter
+used below: the rank of an incoming raw-term tree, not the
+output term's rank.
+
+\medskip
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.11\linewidth}@{}}
+\hline
+Constructor & Exposed head and children & Side condition and
+majorizer & Input\\
+\hline
+$J_C^k h$
+& Principal inversion: repetition of $J_C^k h[k]$;
+otherwise lift.
+& $C$ conjunctive or universal; same $a$.
+& $a$\\[3pt]
+$\operatorname{Cut}_C\!(h_0,h_1)$
+& Lift on second proof when nonprincipal. Principal logical
+case exposes smaller cut with inversion and recursive cut
+children; principal inductive atom exposes repetition of $h_0$.
+& $C\in\mathcal C$; $a_0+a_1$. Cut free variables occur in
+conclusion.
+& $a_1$\\[3pt]
+$S^\Pi_{P,F}h$
+& Lift with substituted formulas and updated minor data.
+Principal closure exposes disjunction over a conjunction of
+the transformed premise and an identity proof.
+& $h\in I_\mu$, $\Pi\subseteq\mathrm{Pos}_\mu$,
+$\mu=\operatorname{lev}(P)$; $D_\nu a$.
+& $a$\\[3pt]
+$Eh$
+& Lift unless exposed complex cut, then repetition of the
+stored cut on transformed children.
+& Degree lowered; $D_\nu a$.
+& $a$\\[3pt]
+$D_\sigma h$
+& Lift noncollapsed heads; collapsed high head gives
+repetition of $D_\sigma h[D_\mu h[0]]$.
+& $d(h)=0$, $\Gamma(h)\subseteq\mathrm{Pos}_\sigma$;
+$D_\sigma a$.
+& $a$, all $\sigma$\\
+\hline
+\end{tabular}
+\medskip
+
+For $S$ the selected context's free variables must occur in
+the conclusion, and its input term has the required $D_\mu$
+head as in (I). The high case for $R$ is necessarily
+nonprincipal: its principal sequent is empty, so it cannot
+contain the cut formula's negation. These are essential
+syntactic side conditions. The ordinal witness construction
+below follows the actual heads in the table, including the
+repetitions that have no new principal formula. We now establish the source-correct local properties explicitly
+before constructing effective majorizers.
+
+\paragraph{Local correctness of the actual children.}
+We prove (G) and (I) together by induction on the finite source
+term, using the head equations of the tables. The point of the
+induction is that the \emph{input} term is smaller; its exposed
+child need not be smaller as a finite expression.
+
+For simple constructors the minor formulas are exactly the
+ones removed by formation of the end sequent. Numeral
+substitution in the universal case has the same property
+because the eigenvariable is absent from the conclusion.
+Numerical induction exposes a repetition of the cut-free
+finite proof built from its base identity by the displayed
+two logical steps per index; its sequent is contained in
+the induction instance. For inductive leastness at $P(n)$
+the special complementary axiom adds only $P(n)$ to the
+conclusion. At a genuine index $q\in I_\mu$, the child
+$S^{\{P(n)\}}_{P,F}q$ is valid by its constructor guard
+and has degree zero. Its sequent is contained in
+\[
+ \{\neg(\mathfrak A(F)\subseteq F),F(n)\}
+       \cup(\Gamma(q)\setminus\{P(n)\}),
+\]
+so (G) holds also here.
+
+For inversion of a principal conjunctive or universal $C$,
+the chosen child adds only $C[k]$ to the old context.
+Inverting it in the same way removes $C$ and leaves only
+$C[k]$, justifying the repetition. At a nonprincipal
+inference the principal formulas are unchanged and the
+inverted children satisfy the required containment by the
+input induction hypothesis. Neither operation raises degree.
+
+For $\operatorname{Cut}_C(h_0,h_1)$ put
+$\Gamma_*=(\Gamma(h_0)\setminus\{C\})\cup
+(\Gamma(h_1)\setminus\{\neg C\})$. If the right head
+does not introduce $\neg C$, the same head and cuts on its
+children have the desired containments, with the same
+minor formulas, by the induction hypothesis for $h_1$.
+This includes the high case, whose principal sequent is
+empty. If the right head introduces the disjunction
+$\neg C$, its chosen child adds $\neg C[k]$. Inversion of
+$h_0$ has sequent in $\Gamma_*\cup\{C[k]\}$; the recursive
+stored cut on the right child has sequent in
+$\Gamma_*\cup\{\neg C[k]\}$. These are precisely the two
+minor sequents of the exposed lower cut (exchange their
+order if the polarity is reversed). Its exposed degree is
+at most $\operatorname{rk}(C[k])+1\le\operatorname{rk}(C)$,
+while both children have degree at most the stored cut's
+degree. If the principal cut is an inductive atom $P(n)$,
+the right axiom contains both $P(n)$ and $\neg P(n)$.
+Consequently $\Gamma(h_0)\subseteq\Gamma_*$ and the
+repetition of $h_0$ satisfies (G). Ordinary arithmetic
+literal cuts were already treated among the simple rules.
+
+For $Eh$, propagation of a noncomplex inference preserves
+its minor formulas and lowers each child's degree by one
+(with floor zero). If the exposed cut on $C$ is complex
+and the input degree is $m$, then
+$\operatorname{rk}(C)+1\le m$; the stored cut of the two
+transformed premises has degree at most
+$\max(\operatorname{rk}(C),m-1)\le m-1$ and sequent in
+$\Gamma(h)$. This is the sole child of the new repetition.
+The sequent of $Eh$ itself is unchanged. This proves (G)
+at $E$.
+
+For the substitution constructor with input $d\in I_\mu$,
+use the structural part (I) of the induction hypothesis for
+that smaller input: all its children $d_l$ lie in $I_\mu$.
+The selected formula context $\Pi$ is in $\mathrm{Pos}_\mu$.
+The output sequent consists of the unselected part of
+$\Gamma(d)$, the selected formulas with $F$ substituted for
+$P$, and the extra formula
+$\neg(\mathfrak A(F)\subseteq F)$. A selected conjunction
+or universal, or its disjunctive or existential dual,
+has selected minor formulas after substitution. Adding
+the old minor formulas to $\Pi$ gives exactly this child
+context; they are admissible since they lie in
+$\mathrm{Pos}_\mu$. The same reasoning applies at a selected
+closure of a lower predicate: its operator is in the
+lower language and does not mention $P$.
+For the selected closure of $P(n)$ itself, the transformed
+premise adds $\mathfrak A(F,n)$ and the identity proof
+of $F(n)$ supplies the other minor $\neg F(n)$.
+The conjunction of these minors is the instance witnessing
+$\neg(\mathfrak A(F)\subseteq F)$, the principal formula
+of the new existential inference. The side formula $F(n)$
+is already in the substitution conclusion. At a nonselected
+head, use the original rule and transform its children
+with the unchanged selection. In particular a retained
+high head has level $<\mu$, hence all its minor formulas
+are in $\mathcal L_\mu$ and contain no $P$; neither its
+head nor its minor sequents change. Complementary axioms
+cannot involve a negative atom of $P$, since
+$\Gamma(d)\subseteq\mathrm{Pos}_\mu$; arithmetic true
+literals and lower complementary pairs are unaffected.
+All of these children have degree zero: the input
+degree-zero heads have no complex exposed cuts, the
+substitution constructors are degree zero, and the
+identity proof and new logical inferences are cut-free.
+This verifies (G) for substitution without assuming a
+high-head exclusion for arbitrary positive proofs.
+
+Finally let the outer constructor be $D_\sigma h$,
+where $d(h)=0$ and $\Gamma(h)\subseteq\mathrm{Pos}_\sigma$.
+Use (G) for the smaller input $h$. For an ordinary head,
+minor formulas lie in $\mathrm{Pos}_\sigma$: they are
+subformulas or numerical instances of the principal
+formulas, or the positive defining formula of a closure
+predicate; an exposed cut must be arithmetic and a
+repetition has no minor formulas. At a retained high
+head of level $\lambda<\sigma$ the minors are in
+$\mathcal L_\sigma$ by (I) for its allowed indices.
+Thus in both of these propagation cases the new
+children $D_\sigma h[l]$ are well-formed members of
+$I_\sigma$ and have the required sequent bounds.
+
+For a collapsed high head of level $\mu\ge\sigma$,
+with distinguished principal atom $P(n)$ in the
+\emph{special minor} sequent, (G) gives
+\[
+\begin{aligned}
+ d(h[0])&=0, &
+ \Gamma(h[0])&\subseteq\Gamma(h)\cup\{P(n)\}
+                         \subseteq\mathrm{Pos}_\mu.
+\end{aligned}
+\]
+Consequently $q=D_\mu h[0]\in I_\mu$ is a permitted
+genuine index and $\Gamma(q)=\Gamma(h[0])$. Again by (G)
+for $h$, now at this very index,
+\[
+ \Gamma(h[q])
+ \subseteq\Gamma(h)\cup(\Gamma(q)\setminus\{P(n)\})
+ \subseteq\Gamma(h),\qquad d(h[q])=0.
+\]
+The actual new head is a repetition, with sole child
+$D_\sigma h[q]\in I_\sigma$. Its principal and minor
+sequents are empty, so (G) and the structural child
+condition of (I) both hold. This establishes high-head
+exclusion and closure of $I_\sigma$ exactly where they
+are needed. It also proves that recursive calls to the
+collapse transform below have the required degree and
+positivity, whether the incoming high head is retained
+or collapsed.
+
+
+\subsection{Effective majorization witnesses}
+
+An effective majorization witness is a finite recursive description
+of the next case and its child operations. Its header gives an
+actual Buchholz proof term $h$ and a nonzero raw majorizer $a$.
+A head request supplies one of the following five cases.
+\begin{enumerate}
+\item An axiom, with no actual child.
+\item Weakening: an explicit nonempty restricted path $a\leadsto^* b$
+and a witness for the same proof term $h$ at $b$.
+\item A repetition inference: the actual child $h'$ and witness at
+$b$, with an explicit nonempty restricted path from $a$ to $b$.
+Unlike weakening, this changes the proof term.
+\item An ordinary nonempty numerical or finitary inference:
+$a=b+1$; for every actual premise index the operation returns a
+witness at nonzero $b$ for that child.
+\item An $\Omega$ inference of level $\mu$, with $a$ of high domain
+$\mu+1$. The operation accepts a lower-level proof index $q$ in
+Buchholz's class $I_\mu$ with a witness at principal $D_\mu$ term
+$u$, or the special index zero with a principal $u$ and no input
+proof witness. Its result is a witness for the \emph{actual} child
+$h[q]$ at $a[u]$.
+\end{enumerate}
+
+Goodness of such descriptions means that all these requests
+terminate and satisfy the indicated contracts (including every
+eligible high input). This is a semantic relation defined by
+recursion on the well-founded tree of the raw majorizer. In the
+high case the rank of the input tree of domain $\mu+1$ is at
+least the supremum of the lower-class tree ranks plus one:
+a principal $D_{\mu+1}0$ has all those children; left
+concatenation can only increase this rank; and a retained
+$D_\sigma a$ with $\sigma>\mu$ has at least the rank of
+$D_\sigma0$ by lifting the deletion path of its argument.
+Thus a supplied lower-class principal $D_\mu$ term, as well
+as a selected child $a[u]$, has smaller tree rank. The other
+four cases use proper descendants immediately. This justifies the
+recursive goodness condition even in the implication for a
+high operation. It is not a decidable predicate checked by the
+description.
+
+We verify the transforms for the actual proof terms of
+\cite[Definition 0.8]{buc2010}. In the proof each transform
+can be represented by a finite constructor storing its
+parameters; requesting its head or a child executes the equations
+below. Mutual recursion terminates on each admissible request
+because the proofs proceed by induction on the rank of incoming
+majorizers. An explicit path may always weaken a witness from
+its present majorizer to a term having that descendant.
+
+\paragraph{Inversion $J$ (clause 5).}
+Inversion retains the majorizer. Induct on the witness:
+axioms and weakening are immediate. At an ordinary inference
+with $a=b+1$, if the rule introduces the conjunction or universal
+being inverted, the output is the repetition with actual child
+the inverted indicated premise at $b$; otherwise the inference
+propagates with inverted premises at $b$. At a high inference
+apply the incoming high operation on the same index and
+recursively invert its returned child at $a[u]$. Administrative
+repetitions propagate, preserving their path.
+
+\paragraph{Cut reduction $R$ (clause 3).}
+For a cut formula $C$ in the source positive cut class
+(in particular a conjunction, universal, or inductive atom),
+input witnesses at $a_0,a_1$ give the actual term
+$\operatorname{Cut}_C(h_0,h_1)$ at $a_0+a_1$.
+Induct on the second majorizer, the first witness fixed.
+Weakening and repetition paths in the second input lift by left
+concatenation. At an ordinary node $a_1=b_1+1$ the output
+has required successor majorizer $(a_0+b_1)+1$. Away from
+the principal rule for $\neg C$ its children are recursively
+reduced cuts at $a_0+b_1$. At the principal disjunction rule
+the source exposes a lower cut, with children obtained by
+$J$ on $h_0$ and by reducing the cut with the indicated second
+premise. The former has majorizer $a_0$ and may be weakened
+to $a_0+b_1$ by deleting the suffix, while the latter already
+has it. This charges the actual lower-cut inference, rather than
+normalizing it away. At a high inference the main formula is
+not principal there; the high domain and branch of $a_0+a_1$
+are those of its final summand, so recursion applies to the
+actual returned child. A nonprincipal axiom remains an axiom;
+a principal axiom gives a repetition of $h_0$ and the path
+$a_0+a_1\leadsto^*a_0+1$ follows from the path to $1$.
+Simple arithmetic-literal cuts are ordinary simple inferences.
+
+\paragraph{Substitution $S$ (clause 6).}
+For a proof in $I_\mu$ at $a$ the substituted proof has majorizer
+$D_\nu a$. Induct on $a$, with the admissible substitution data
+arbitrary. Weakening and repetition paths lift by (D).
+The source positivity guard for $I_\mu$ excludes a negative
+atom of the predicate being substituted; the remaining arithmetic
+or lower-tier complementary axioms propagate.
+At an ordinary root $a=b+1$ put $L=D_\nu b$. In the ordinary
+nonprincipal case all transformed children have majorizer $L$,
+and the root is given $L+1$; this is reached from
+$D_\nu(a)[1]=L+L$ by replacing the last $L$ with $1$.
+For a principal closure inference of the predicate being
+substituted, the actual output introduces a disjunction whose
+child is a conjunction of a substituted premise and the
+canonical identity proof of the substitution formula. The former
+has $L$ by induction; the latter has a finite majorizer by
+logical formula induction (two added inference layers for
+a conjunction/disjunction or universal/existential pair).
+Every finite positive majorizer is reachable from $L$, by
+the preceding path lemma. Thus the conjunction child has $L+1$
+and the disjunction root $L+2$, reached from $L+L$ by
+replacing the last $L$ with $2$. At a high inference of level
+$\lambda$, the structural property of $I_\mu$ gives
+$\lambda<\mu<\nu$ and every actual child is again in $I_\mu$;
+therefore $D_\nu$ retains that domain and the recursive
+child gives $D_\nu(a[u])$ exactly. This is also the
+guard needed at the ordinary recursive children, not just
+at the high ones.
+
+\paragraph{Cut-degree reduction $E$ (clause 4).}
+An input at $a$ gives $Eh$ at $D_\nu a$ by induction on the
+source majorizer. Again lift paths, retain axioms, and at an
+ordinary root $a=b+1$ write $L=D_\nu b$. The children have
+$L$ by induction. The noncomplex-cut case propagates at $L+1$
+as for substitution. In the complex-cut case the actual root
+is a repetition of the cut on the two transformed children;
+$R$ gives that child at $L+L$. The repetition has $L+L+1$,
+reached from $D_\nu(a)[2]=L+L+L$ by replacing its last summand
+by $1$. All possible high domains have level below $\nu$ and
+are retained; apply the incoming high operation, then induction.
+
+\paragraph{The collapse $D_\sigma$ (clause 7).}
+For a degree-zero term in the source positivity class
+$\mathrm{Pos}_\sigma$ with $\sigma<\nu$, a witness at $a$
+gives a witness for $D_\sigma h$ at $D_\sigma a$. The induction
+is simultaneous for all $\sigma<\nu$ on the input majorizer.
+Lift paths and retain axioms. For ordinary $a=b+1$, transformed
+children lie at $L=D_\sigma b$; use the root $L+1$, reached
+from $D_\sigma(a)[1]=L+L$ by replacing its last summand by $1$.
+Here even $D_0b$ reaches $1$, so the added repetition or ordinary
+rule is counted. The ordinary children preserve the required
+positivity and degree by (G) and the checked $D_\sigma$
+constructor cases. A retained high domain uses induction on
+the incoming child at $a[u]$ with the same guard.
+
+At a collapsed high domain of level $\mu\ge\sigma$, first request
+the special child $h[0]$ at $a[s_\mu]$. By induction,
+$q=D_\mu h[0]$ has a witness at the principal
+$u_1=D_\mu(a[s_\mu])$. As proved in the source-correctness
+check, the special premise adds only the positive atom
+$P(n)$, so $q\in I_\mu$. Request from the original high
+operation the actual child $h[q]$ at $a[u_1]$. Its sequent
+satisfies
+$\Gamma(h[q])\subseteq\Gamma(h)\cup
+(\Gamma(q)\setminus\{P(n)\})\subseteq\Gamma(h)$,
+and its degree is zero. Hence the second induction call
+with index $\sigma$ is justified, giving $D_\sigma h[q]$
+at $D_\sigma(a[u_1])$.
+The actual new root is a repetition with exactly that child,
+and (D) gives the one-step path
+\[
+             (D_\sigma a)[1]=D_\sigma(a[u_1]).
+\]
+Use the third witness case (a repetition with a strict path).
+No additional successor-padding claim is necessary. Both
+recursive transformations act on proper-child majorizers
+of the incoming high witness. This is why the repetition case
+was kept distinct from weakening. All later transforms preserve
+this repetition case by lifting its path (unchanged for $J$,
+left-added for $R$ in its second input, and $D$-lifted for
+$S,E,D_\sigma$). This closes the witness induction for every
+operation, including actual administrative moves.
+
+\subsection{Embedding a finite proof and bounding its root}
+
+A finite ordinary source proof has a witness at $B\cdot k$
+for some computable positive integer $k$, where
+$B=D_\nu D_\nu0$. The construction is a syntax recursion on
+that proof. An axiom is reached from $B$ by its path to $1$.
+For a simple inference take the maximum $j$ of the finitely
+many premise-copy bounds (for the numerical universal use
+the one finite eigenvariable proof; its bound is independent
+of the numeral substitution). Weaken all the children to
+$B\cdot j$, give the rule $B\cdot j+1$ and use (R) to weaken
+to $B\cdot(j+1)$. For a complex cut the $R$ transform
+concatenates the two lists of $B$ copies.
+
+Numerical induction in the finite source exposes the repetition of
+a finite nested sequence of conjunction/disjunction steps with
+identity proofs, from the base through the given numeral $n$.
+This explicit proof has finite height at most twice $n$ plus
+twice the formula's logical height and a fixed constant.
+A successor majorizer for its repetition is again finite,
+hence reached from $B$; no uniform finite bound in $n$ is
+needed. An inductive leastness rule at level $\mu$ exposes
+an $\Omega$ inference with special axiom child and substituted
+children at lower proof indices $q\in I_\mu$. Give it
+majorizer $D_\nu(s_{\mu+1})$, reached from
+$B=D_\nu(s_\nu)$ by distinguished high steps lifted under
+$D_\nu$. Its domain $\mu+1$ is retained, and its branch
+at principal $u$ is $D_\nu u$. At the special index
+use the axiom witness; at a genuine input $q$ use the $S$
+transform already proved, at $D_\nu u$. These are all the
+finite source inference forms. In particular this is an
+effective construction of the initial witnesses, not an
+application of a mere existence theorem for majorizers.
+
+Let $d$ be the cut degree of $h$. Iterating $E$ $d$ times
+and then applying the completed $D_0$ transformation gives
+the proof term $D_0E^d h$ at the root majorizer
+\[
+                 a_0=D_0 D_\nu^{\,d}(B\cdot k).               \tag{L}
+\]
+The end sequent $P(x_0)$ is in $\mathrm{Pos}_0$, so the
+result is a member of the syntactic class $I_0$. Its actual
+children remain in $I_0$ by the structural property proved
+above. Thus every reached head excludes high inferences
+and has degree zero; the remaining exposed cuts are
+arithmetic-literal cuts. The sequent bounds throughout
+are those of (G).
+
+The root in (L) is legal. Indeed $D_\nu 0$ is legal,
+$G_\nu(D_\nu0)=\{0\}<D_\nu0$, so $B$ is legal, and a
+repeated list of $B$ is nonincreasing. In this pure-index stock
+every generator is below the term: this follows by induction,
+since a principal $D_\nu b$ exceeds its argument $b$ when the
+latter is in the pure stock (compare with its leading principal,
+whose argument is a generator of $b$), and the generators of
+a list's constituents are smaller than those constituents.
+Thus each $D_\nu$ iteration is legal. At all these pure-index
+terms $G_0=G_\nu$ by the recursive generator definition,
+so the final $D_0$ is legal and countable. The strict comparison
+$B\cdot k<D_\nu^3 0$ by leading principal comparison gives
+\[
+             a_0<D_0D_\nu^{\,d+3}0
+                     <\psi_0(\varepsilon_{\Omega_\nu+1}).
+\]
+The last tower bound is Buchholz's finite-ID calculation
+\cite[Theorem 3.7 and equation (4)]{buchholz}. All subsequent
+restricted paths out of a legal countable majorizer use only
+numerical or successor branches, so they remain legal and
+strict by the finite fundamental-step lemma.
+Every requested actual proof child therefore gives a recursive
+witness at a strictly smaller legal countable term: strip the
+finite same-proof weakening path, then take the ordinary child
+or the explicit repetition path. The stripping operation
+terminates by its strict descent; a repetition is an actual
+child, not a change of header with the same proof.
+
+\subsection{From proof-child labels to history labels}
+
+The end formula is the atom $P(x_0)$ for the first-tier
+positive accessibility operator. In the actual expanded closure
+inference the principal formula becomes
+$\forall y(\neg R(y,x)\lor P(y))$. The sequent condition (G) and closure of the
+actual $I_0$ children under the structural invariant imply that reachable formulas consist
+of these positive formulas and their subformulas, arithmetic
+literals, and the ordinary numerical rules; a complementary
+$P$ axiom cannot occur on a positive path. For arithmetic cuts
+select the premise containing the false literal.
+
+Given a finite path $x_0,\ldots,x_n$, traverse the normalized
+proof, treating the $P$-atoms at these points as false.
+Mark each uninstantiated closure universal by the originating
+path point $x_i$. At its numerical inference select
+$y=x_{i+1}$ if $i<n$; its arithmetic literal $\neg R(y,x_i)$
+is false and its positive atom is the next marked point.
+In ordinary disjunction inferences retain the tracked
+subformula, repetitions and side formulas preserve their
+marks, and arithmetic-literal cuts choose the false premise.
+At a marked universal for $i=n$, suspend immediately before
+choosing its instance. These choices, including choices of
+marks for repeated side formulas, are fixed deterministically.
+At all continued steps the exposed arithmetic literals are
+false and the exposed positive atoms are among the path points.
+No initial axiom can have this property: arithmetic initial
+axioms include a true or complementary arithmetic literal,
+and complementary inductive atoms cannot occur. Hence
+the traversal must suspend rather than end at an axiom:
+otherwise the strict proof-child labels would descend
+infinitely in the countable notation. Retained ancestor
+marks cause no problem, since their respective next point is
+already supplied.
+
+Assign the suspended inference's term to the given path.
+An extension to $x_{n+1}$ repeats the earlier traversal and
+continues at the previously suspended numerical inference with
+its new instance. It takes at least one strictly decreasing
+proof-child step before suspending again. This proves exactly
+the asserted recursive strict label decrease. A terminal history
+needs no next instance; suspension before its universal
+is still a legitimate finite label. The algorithm never
+decides truth of $P$ or performs a search through proof
+certificates in order to compare ordinal terms. This proves
+Theorem~\ref{thm:id-label}.
+
+\begin{thebibliography}{99}
+\bibitem{ac}
+T. Altenkirch and T. Coquand,
+\emph{A finitary subsystem of the polymorphic $\lambda$-calculus},
+TLCA 2001, LNCS 2044, pp. 22--28.
+\url{https://people.cs.nott.ac.uk/psztxa/publ/tlca01b.pdf}.
+
+\bibitem{aehlig-formulas}
+K. Aehlig,
+\emph{Induction and inductive definitions in fragments of
+second order arithmetic},
+J. Symbolic Logic \textbf{70} (2005), 1087--1107.
+\url{https://www.linta.de/~aehlig/university/pub/04-jsl.pdf}.
+
+\bibitem{aehlig-types}
+K. Aehlig,
+\emph{Parameter-free polymorphic types},
+Ann. Pure Appl. Logic \textbf{156} (2008), 3--12.
+\url{https://www.linta.de/~aehlig/university/pub/07-F.pdf}.
+
+\bibitem{at}
+R. Akiyoshi and K. Terui,
+\emph{Strong normalization for the parameter-free polymorphic
+lambda calculus based on the $\Omega$-rule},
+FSCD 2016, LIPIcs 52, 5:1--5:17.
+\url{https://doi.org/10.4230/LIPIcs.FSCD.2016.5}.
+
+\bibitem{buchholz}
+W. Buchholz,
+\emph{A new system of proof-theoretic ordinal functions},
+Ann. Pure Appl. Logic \textbf{32} (1986), 195--207.
+\url{https://epub.ub.uni-muenchen.de/3841/1/3841.pdf}.
+
+\bibitem{rathjen}
+M. Rathjen,
+\emph{Proof Theory: From arithmetic to set theory},
+2014 lecture notes, Theorem 10.2.
+\url{https://michrathjen.github.io/preprints.html}.
+
+\bibitem{buc2010}
+W. Buchholz,
+\emph{Another reduction of classical $\ID_\nu$ to constructive $\ID_\nu^i$},
+in R. Schindler (ed.), \emph{Ways of Proof Theory}, 2010,
+pp. 183--198.
+\url{https://doi.org/10.1515/9783110324907.183}.
+\href{https://ivv5hpp.uni-muenster.de/u/rds/festschrift.pdf#page=185}{Full volume, detailed term rules}.
+
+\bibitem{bucnotes}
+W. Buchholz, \emph{Beweistheorie}, winter 2002/03 lecture notes,
+revision 25 February 2003, \S8.
+\url{https://www.mathematik.uni-muenchen.de/~buchholz/articles/beweisth.pdf}.
+\href{https://www.math.lmu.de/~buchholz/forschung.html}{Author's lecture list}.
+
+\bibitem{clock}
+Mira, \emph{The Graded Clock and the Ordinal of Finite-Order Arithmetic},
+2026, companion article in this edition.
+\href{https://github.com/Mira-Cult/math/tree/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/logic/arithmetic-clock-calibration/pa-arrow-floor}{Arrow-only floor proof and formal development}.
+
+\end{thebibliography}
+\end{document}
+
+

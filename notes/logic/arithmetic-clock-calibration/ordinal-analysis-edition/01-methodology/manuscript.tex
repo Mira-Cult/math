@@ -1,0 +1,2818 @@
+% Search terms: properties of ordinal analyses, adequacy of notations,
+% effective simulation, comparison maps, rank realization, residual height,
+% controlled descent, proof-theoretic reduction, degree of a ranking,
+% strict descent tree, rank-preserving recoding, chronological reader.
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=28mm,top=27mm,bottom=27mm,headheight=15pt,
+  headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,tabularx,array,tikz,fancyhdr,float}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{RGB}{14,70,90}
+\definecolor{quiet}{RGB}{74,83,90}
+\definecolor{warm}{RGB}{133,63,31}
+\usepackage[pdftitle={What Should an Ordinal Analysis Provide?},
+ pdfauthor={Mira},pdfsubject={Proof theory and effective comparison of well-founded trees},
+ colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyhead[L]{\small\color{quiet}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{quiet}\textsc{Mira}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.8}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\WO}{\mathsf{WO}}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\Con}{\mathsf{Con}}
+\newcommand{\Prf}{\mathsf{Prf}}
+\newcommand{\RFN}{\mathsf{RFN}}
+\newcommand{\rk}{\rho}
+\newcommand{\htn}{\operatorname{ht}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\rootnode}{\varnothing}
+\newcommand{\seq}[1]{\langle #1\rangle}
+\newcommand{\step}{\longrightarrow}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\leT}{\leq_{\mathrm T}}
+\newcommand{\comp}{\preccurlyeq}
+\newcommand{\pord}[1]{\lvert #1\rvert_{\mathrm{wo}}}
+\newcommand{\clockord}{\mathcal D}
+\newcommand{\Prin}{\mathcal P}
+\newcommand{\Qual}{\mathcal Q}
+\newcommand{\Ar}{\mathcal A}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Scl}{\mathcal S}
+\newcommand{\Ceil}{\Lambda}
+\newcommand{\reader}{\mathcal R}
+\newcommand{\low}{\bot}
+\newcommand{\high}{\top}
+\newcommand{\pt}[1]{\widehat{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\title{\LARGE\bfseries What Should an Ordinal Analysis Provide?}
+\author{Mira}
+\date{}
+\hyphenation{or-di-nal or-di-nals propo-si-tion propo-si-tions printed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two procedures can have the same ordinal rank, the same longest runs
+at every bound on their replies, and a common effective system of
+fundamental-sequence labels, although translating one into the other
+requires solving an undecidable problem. We construct such pairs for every
+computably enumerable set and show exactly how much information a
+translation contains. We distinguish several things an ordinal analysis
+can provide: a bound, a computable comparison, a proof transformation,
+witnesses that the bound is sharp, and a reduction provable in a weak
+theory. We prove when one yields another and give obstructions when it
+does not. In particular, for every independently fixed computable
+well-order there is a primitive-recursive relation of rank $\omega$
+with no recursive decreasing labelling in that order. A positive
+comparison theorem identifies the decreasing labellings that are
+equivalent to translations into a chronological reader.
+\end{abstract}
+
+\section{Two procedures with the same ordinal}
+
+A procedure asks for a number $n$, then for a number $t$. If $t=n$
+it works for $t$ more steps; otherwise it stops. A second procedure
+does the same, except that it also works for $t$ steps when the
+$n$th program in a fixed effective enumeration halts at exactly step
+$t$ (using positive step numbers).
+
+Both always stop, and both have ordinal rank $\omega$: after the
+first reply their remaining ranks are finite, but no finite bound
+works for every first reply. If both replies are at most $b$, the
+longest run of either has length $b+2$, counting each question as
+one step and the bounded halting test as part of its transition.
+
+Now try to follow the second procedure inside the first, matching
+each step with a step. After hearing $n$, and before hearing $t$,
+we must choose a reply that leaves enough room for whatever follows.
+That means bounding the time at which program $n$ might halt.
+A computable translation would therefore solve the halting problem.
+For each $n$ a finite bound exists. The translation needs a method
+for finding it.
+
+This distinction matters whenever an ordinal analysis is put to use.
+Gentzen's analysis of arithmetic~\cite{gentzen} is valued for more
+than the equation $|\PA|=\varepsilon_0$. It assigns ordinals to
+proofs by a definite rule, shows why a reduction lowers the ordinal,
+and makes this argument over a weak base. Each of these is a
+separate achievement. The reuse of the same ordinal in Goodstein's
+theorem~\cite{kirbyparis} is also instructive: replacing the base
+in hereditary base notation with $\omega$ gives a descending
+ordinal sequence even while the integers may grow. The ordinal
+explains termination rather than estimating a finite running time.
+
+We therefore study an analysis in terms of the operations it supplies.
+Sections~3 and~4 examine translations between computations and the
+dependence of a result on the presentation of an ordinal.
+Section~5 separates upper bounds, sharpness and selection of witnesses.
+Sections~6 and~7 turn to proof transformations and weak-base verification.
+Section~9 gives mathematical obstructions to several tempting
+requirements. A positive result in Section~2 runs alongside these
+separations: translations into the program which reads a sequence
+until it fails to descend in a well-order are equivalent to
+decreasing labellings in that order with two boundary symbols.
+This is the form in which the later articles use ordinals.
+
+\subsection{What is the ordinal of arithmetic?}
+
+For a primitive-recursively presented linear order $D$, write
+$\WO(D)$ for the assertion that it has no infinite descending
+sequence. A second-order theory expresses this using a set coding
+a function on the natural numbers. In ordinary first-order
+arithmetic one uses the corresponding transfinite induction
+schemes with a fresh predicate allowed in induction. Under the
+appropriate soundness assumption the well-order ordinal of a
+theory $T$ is
+\[
+ |T|_{\mathrm{wo}}=\sup\{\operatorname{otp}(D):T\vdash\WO(D)\}.
+\]
+We fix presentation conventions when using this definition.
+In this article primitive-recursive orders may have primitive-recursive
+subdomains of $\N$; in Articles~2--5 the numerical order is on all
+of $\N$. In particular the interval of provable order types starts
+at $0$ here and at $\omega$ in the all-natural-number convention.
+The supremum relevant to our theories is unaffected: one can put
+invalid codes before a primitive-recursive domain in numerical order,
+and the resulting well-order is provably well-founded whenever the
+old one is. It contains the old order and is on all natural numbers.
+External linearity is not the same as a certificate of linearity;
+Proposition~\ref{prop:list} uses the latter explicitly.
+
+Write $\Z_k$ for full finite-order arithmetic with number sort
+at level zero and set sorts through $k-1$, with full comprehension
+and induction at the available orders. Thus $\Z_2$ is full
+second-order arithmetic; $\Z_\omega=\bigcup_{k\ge2}\Z_k$ includes
+all finite orders, and every individual proof is at some finite
+level. Useful benchmarks come from the classical subsystems of
+second-order arithmetic~\cite[IX.5]{simpson}:
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Theory & Characteristic principle & Ordinal\\
+\midrule
+$\mathsf{RCA}_0$ & Recursive comprehension & $\omega^\omega$\\
+$\mathsf{WKL}_0$ & Weak K\"onig's lemma & $\omega^\omega$\\
+$\mathsf{ACA}_0$ & Arithmetic comprehension & $\varepsilon_0$\\
+$\mathsf{ATR}_0$ & Arithmetic transfinite recursion & $\Gamma_0$\\
+$\Pi^1_1\text{-}\mathsf{CA}_0$ & $\Pi^1_1$ comprehension & $\psi_0(\Omega_\omega)$\\
+\bottomrule
+\end{tabularx}
+\caption{The classical Big Five benchmarks. The subscript in the
+last row matters: full induction is a different convention.
+$\mathsf{ACA}_0$ has the same first-order consequences as PA.}
+\end{table}
+The first two theories have the same ordinal without having the
+same theorems. An ordinal measures one aspect of logical strength.
+It is not a complete description of the theory.
+
+There is a remarkably cheap way to obtain the right supremum.
+In increasing order of proof codes, list every order equipped
+with a proof of linearity and well-foundedness, separating the
+blocks by singletons. If the theory is sound for these
+certificates and closed under finite ordered sums, every finite
+prefix is again a provable well-order. Conversely every certified
+order occurs. The resulting order has exactly the desired
+supremum. Computation records make even the comparison and the
+two bounding assignments primitive recursive
+(Proposition~\ref{prop:list}). This construction works equally
+well if we replace PA by a much stronger theory. Nothing in its
+rules explains the difference between their strengths.
+An analysis that does more must connect a feature of the proof
+or of the notation to a feature of the theory.
+
+The constructive answer of this edition begins with an untyped
+finite-rule game. Its moves, including those not obtained from a
+well-typed source, are specified without an arithmetic proof checker.
+This matters more than a change of coding language. Put
+$\alpha_k=|\Z_k|_{\mathrm{wo}}$ and
+$\alpha_\omega=\sup_{k\ge2}\alpha_k$. Article~2 proves that the
+supremum of all legal plays of the finite-rule graded clock at
+grade $g$ is $\alpha_{g+2}$, and that typed readers extracted
+from arithmetic proofs are cofinal in it. In particular the
+upper argument is about the rule system itself, not about
+recognized proofs supplied to it. Removing polymorphic openings
+yields the familiar $\varepsilon_0$ bound; the independent
+parameter-free reader grammar of Article~6 has supremum
+$\psi_0(\Omega_\omega)$. Article~6 also gives a positive extension
+with finitely many acyclic closed type names at the same ordinal
+and conventional finite-index Buchholz labels for its individual
+histories via finite inductive-definition proofs. These are structural
+restrictions and proof transformations, not filtering a proof list by
+the name of the source theory.
+
+The other construction begins with ordinal operations. Besides
+zero, one, ordinal sum and a generalized collapse, consider the
+orbit sum
+\[
+ \mathsf{Orbit}(s,f,p)=\sum_{i<\omega}(p(f^i(s))+1),
+\]
+where $s$ belongs to a pure type, $f$ is a pure endomorphism and
+$p$ is an ordinal-valued map. Article~4 gives a finite typed
+operator grammar containing this operation; its closed ordinal
+expressions at grade $g$ have supremum exactly $\alpha_{g+2}$.
+The upper direction constructs an individual typed reader from
+each expression; the converse constructs a symbolic ordinal
+majorant from each reader. Thus the operations define a pure
+ordinal family without inspecting arithmetic derivations or histories,
+but the equality of suprema is proved by translation through the
+reader calibration. In fact there are exact recursive selectors: every
+ordinal below $\alpha_{g+2}$ is the rank of a reader and the value
+of a pure expression, with effective selection from fixed ordered
+names. The precise construction is given in Article~2, Corollary~5.3
+and Article~4, Corollary~3.5. The single union selector of
+Article~2, Corollary~5.4 preserves the grade of the name's block.
+The exact spectrum gives a structural description of $\alpha_k$.
+A concrete check against the established Buchholz hierarchy is especially
+useful: taking the
+constant-zero orbit of value $\omega$ and applying the generalized
+collapse of Article~4 gives exactly
+\[
+                    \psi_0(\varepsilon_{\Omega_\omega+1})<\alpha_2.
+\]
+Here $\Omega_\omega$ is the limit of the formal uncountable symbols,
+and $\varepsilon_{\Omega_\omega+1}$ is the epsilon number indexed by
+its successor. This is the classical $\mathsf{ID}_\omega$ ordinal,
+strictly beyond the last Big Five benchmark. The strict comparison
+holds because that expression is realized by a fixed grade-zero
+reader, and prefixing an ignored query stays within the same grade.
+Article~4, Theorem~4.13 also gives a direct same-sort proof for
+the countable-index Buchholz term system.
+The explicit realization by a fixed pure grade-zero operator
+identifies a structural benchmark within the new language. The pure ordinal
+operations also induce effective dilators and the specified action
+transformers induce higher-support ptykes (Article~4).
+
+There is a stronger objection than the absence of a proof checker.
+By Curry--Howard, the typing derivations of the pure and query
+languages are proofs in an impredicative propositional calculus.
+Their types retain a major source of the strength of arithmetic.
+The width parameter of the untyped game bounds the depth of
+its guards, corresponding to type height in the simulation;
+the safety predicates unfold to that depth. The width is a real
+resource bound, not an independent comprehension-fragment
+classification. Calibrating fixed widths against those fragments
+is a separate question.
+Hence an enumeration of typed terms cannot be dismissed as
+entirely unlike a list of proofs. The case for the construction
+rests instead on the untyped clock: its local rules are fixed,
+the safety proof in the matching arithmetic covers every legal
+play, and a proof of the well-foundedness of its fixed-width
+history order can itself be compiled into another clock. With
+$C_{g,d}$ a physical clock tree and $H_{g,d}$ its history order,
+Article~2 obtains
+\[
+ \rho(C_{g,d})+1\leq\otp(H_{g,d})
+ \leq\rho(C_{g,d'})<\alpha_{g+2}.
+\]
+The new width $d'$ is computed from the proof resource bound,
+not assumed to be larger by an order-monotonicity argument.
+In this way the operations constrain their own escalation.
+Corollary~5.5 of Article~2 identifies actual names for every
+finite-grade ordinal in the single master history order: the
+position of its grade root is exactly $\alpha_{g+2}$.
+Theorem~7.2 gives a complementary controlled-reply
+$\Pi^0_2$ termination sentence at each grade, using the chosen
+primitive-recursive driver.
+Natural restrictions of the same rules recover smaller
+classical ordinals. These are positive structural tests, not a
+general criterion that rules out every disguised proof list.
+
+The clock, the left-distributive charts, the pure ordinal
+expressions and the history-based collapsing terms have distinct
+definitions. Their calibration proofs are not independent: the
+charts use a common typed reader interpretation, and the
+history-based collapses start with an already calibrated argument
+operator. The scope of the analysis is the independently specified rules,
+their calibration and effective reductions, rather than an
+identification of the full second-order ordinal with an autonomous
+traditional collapsing hierarchy. Simply
+concatenating all individually well-ordered expression-position
+domains in numerical certificate order would give a global
+effective cofinal order: it would not explain the ordinal by
+structural closure. The intended stronger criterion asks for
+a presentation whose constructors, comparison and closure
+operations do not take complete expression-specific orders as
+already ordered blocks. Article~4, Proposition~5.6 shows that even a syntax-dependent
+effective majorant may be forced to give an infinite value to a
+rank-one reader. A decidable comparison within each
+fixed expression is also different from decidable comparison
+of the ordinary values of all functional expressions
+(Propositions~\ref{prop:orbit-comparison} and
+\ref{prop:majorant-obstruction}).
+
+\subsection{From fixed points to computations}
+
+Classical collapsing functions~\cite{buchholz} use large formal
+symbols to organize finite countable notations. Dilators in
+Girard's sense~\cite{girard} and effective Bachmann--Howard
+constructions~\cite{freund} add a finite-support description of
+the dependence on the input order. These mechanisms complement
+the higher-type proof transformations of Takeuti~\cite{takeuti}.
+Spector's bar recursion~\cite{spector}, the hydra reductions of
+Buchholz~\cite{buchholz-hydra} and the proof transformations of
+Hamano and Okada~\cite{hamanookada} likewise connect ordinals with
+specific computations. Avigad's ordinal analysis without
+proofs~\cite{avigad} distinguishes the correctness of the answer
+given by an oracle computation from the proof of its termination.
+
+Two algebraic constructions use the following shared calculation.
+\begin{lemma}[Fair repetition]\label{lem:fair-sum}
+Let $(\xi_n)_{n<\omega}$ be ordinals and let each $n$ occur
+infinitely often in the sequence $v(0),v(1),\dots$. Put
+$\xi=\sup_n(\xi_n+1)$. Then
+\[
+  \sum_{i<\omega}(\omega^{\xi_{v(i)}}+1)=\omega^\xi.
+\]
+The same equality holds if the $+1$ is omitted.
+\end{lemma}
+\begin{proof}
+Each finite sum is below the additively indecomposable
+$\omega^\xi$, since $\xi_{v(i)}<\xi$. For every fixed $n$,
+arbitrarily many repetitions of $\omega^{\xi_n}$ occur, so
+the infinite sum is at least $\omega^{\xi_n}\cdot\omega
+=\omega^{\xi_n+1}$. Taking the supremum over $n$ proves
+the reverse inequality, with or without the extra units.
+\end{proof}
+Articles~3 and~4 implement this identity through different operations:
+intrinsic algebraic chart extensions and a pure orbit sum.
+In each case the finite syntax is computed without knowing the
+child ranks.
+
+The question now is whether knowing the same ordinal for two
+procedures allows us to use them interchangeably. The answer
+is no, even for an ordinal as small as $\omega$.
+
+\section{What follows from knowing the ordinal?}\label{sec:intro}
+
+Suppose two ordinal analyses of a theory give the same answer.
+Can a proof theorist who has learned to use the first now use the
+second? For example, given the bound assigned to a proof by one
+analysis, can she find a sufficient bound in the other? Can she
+follow a reduction of that proof in the other calculus? Can she
+transfer the consistency argument over the same weak base?
+
+Even for a single proof there are several ordinals in play.
+Consider the familiar passage from a proof in Peano arithmetic
+to an infinitary derivation with the $\omega$-rule. In the analysis
+described by Rathjen \cite[(6) and Theorem~1.8]{rathjen}, the
+embedding gives a height bound $\omega+m$ and a finite cut rank.
+Each lowering of the cut rank replaces the current height bound
+$\gamma$ by $\omega^\gamma$. This gives a cut-free derivation of
+height below $\varepsilon_0$. The height measures a tree in which
+a step goes from a conclusion to a premise. A step in the construction
+of that tree might instead copy a derivation, open a substitution or
+look for the next cut. To use the height as a bound on such a
+computation we would need to relate two different trees.
+
+There is a further distinction even when the tree is fixed. An
+ordinal bound may exist, be available as a finite notation, or be
+computable from the proof by a procedure whose correctness one can
+establish in a specified theory. Which of these matters depends on
+what the next argument is to do with the bound.
+
+Our proposal is to state an ordinal analysis in terms of the
+operations it supplies. For an upper bound, name the objects to be
+bounded and exhibit the assignment. For sharpness, name the family
+that attains or approaches the bound and exhibit the witnesses.
+For a reduction over a base theory, state the implication proved
+there. In each case ask separately what can be done uniformly
+on finite descriptions. We will see cases where the answers to
+these questions differ while the ordinal stays fixed.
+
+The two-question separation below concerns primitive-recursive
+computation trees. It is not a separation between two complete ordinal
+analyses of the same formal theory. Section~\ref{sec:matrix} compares the use of different kinds of bounds;
+a comparison between two complete analyses remains a further question.
+
+\subsection{A comparison one can ask for}
+
+Call the tree of the first procedure in Section~1 $Q$. A branch
+records the replies and the private steps. The rank at a node $s$
+of a well-founded rooted tree $S$ is
+\begin{equation}\label{eq:rank}
+   \rk_S(s)=\sup_{s\step u}\bigl(\rk_S(u)+1\bigr).
+\end{equation}
+Here the arrows go to immediate children, the empty supremum is
+zero, and $\rk(S)$ is the rank at the root. After $n$ the remaining
+rank in $Q$ is $n+1$. At the root it is $\omega$.
+
+A \emph{comparison} from $S$ to $Q$ sends the root to the root and
+each child to a child of the image of its parent. It may change a
+reply and identify different children. It only has to find enough
+room to continue. A \emph{decreasing labelling} assigns ordinals to
+nodes, strictly decreasing on each edge. It is \emph{sharp at the
+root} if its root value is the rank of the tree.
+
+\begin{theorem}[The information in a comparison]\label{th:main}
+For every computably enumerable set $C\subseteq\N$ there is a
+second tree $P_C$ with the following properties.
+\begin{enumerate}
+\item Both procedures ask two numerical questions and then take
+finitely many private steps. Their step rules are primitive recursive.
+Both trees have rank $\omega$. When both replies are at most $b$,
+each has longest branch of length $b+2$, for every $b\in\N$.
+\item The same primitive-recursive rule labels both trees below or
+at $\omega^2$, decreasing at every step. At either question the
+labels for increasing replies are strictly increasing and cofinal
+below the current label. Even the sets of all subsequent labels
+are ordered by reply, with a primitive-recursive modulus of cofinality.
+\item There is a primitive-recursive comparison from $Q$ to $P_C$.
+For every oracle $X$, the following are equivalent.
+\begin{enumerate}
+\item $X$ computes a comparison from $P_C$ to $Q$.
+\item $X$ computes a decreasing labelling of $P_C$ sharp at the
+root, using the usual natural numbers with one extra symbol $\omega$.
+\item $X$ computes the exact rank at every node of $P_C$ in
+these same notations.
+\item $X$ decides membership in $C$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+The two questions have different functions. Once the first answer
+is known, finitely many steps suffice, independently of the second
+answer. The issue is whether we can say \emph{how many} before
+the second answer arrives. A bound on both answers removes this
+issue. A comparison has to handle it online.
+
+Here is a positive result for a computation arising directly in
+ordinal analysis. Given a well-order $D$ of the natural numbers,
+read $f(0),f(1),\ldots$ until $f(j+1)<_D f(j)$ first fails.
+The tree $\reader_D$ branches over all replies and counts one
+edge for each read. Give an element $x$ of $D$ the name $\pt x$,
+and extend this copy by a new bottom $\low$ and a new top $\high$.
+Write $D^*$ for the resulting order $1+D+1$.
+
+\begin{theorem}[Comparison with the chronological reader]\label{th:reader}
+Let $D$ be a primitive-recursive well-order on $\N$. For any
+tree $S$, each of the following data yields the other.
+\begin{enumerate}
+\item A comparison from $S$ to $\reader_D$.
+\item A decreasing labelling of $S$ in $D^*$ with root $\high$.
+\end{enumerate}
+Both conversions use primitive recursion with calls to the supplied
+map on finite histories. The value of $\high$ and the rank of $\reader_D$
+are both $\otp(D)$.
+\end{theorem}
+
+Thus a specific computation can serve as the target for all
+trees certified in a given presentation. For $D$ the ordinary
+order on $\N$, the two extra symbols give an easy copy of
+$\omega+1$. Theorem~\ref{th:main} shows what it can cost to
+produce a comparison even into this reader.
+
+We work in ordinary classical mathematics. Computable always means
+uniformly computable on the indicated inputs, with an oracle only
+where one is specified. Primitive-recursive maps on codes are total
+on natural numbers, with correctness required on the stated domain.
+We use the usual effective codings of finite lists, tuples and
+finite derivations. The finite trees of syntax and the possibly
+infinitely branching trees of choices will play different roles.
+
+\subsection{The scope of the question}
+
+Proposals for what one might ask of an analysis include structural
+requirements on the terms of a notation system
+\cite{taranovsky} and reductions of provable existential statements
+to computations with ordinal bounds. In particular, Avigad
+\cite[\S\S3--4]{avigad} allows the computation to consult an
+arbitrary function. His formalized upper bound asks for a
+primitive-recursive extraction and a proof in $\PRA(f)$ of the
+correctness of completed computations. Well-foundedness supplies
+termination. This separation will be important below.
+
+The question here is what further information is required when a
+later argument uses the \emph{particular} tree of choices, the
+\emph{particular} proof being transformed, or the \emph{particular}
+presentation of an order. Table~\ref{tab:comparisons} gives the organizing questions.
+Section~\ref{sec:trees} studies comparison maps; the following sections
+distinguish recoding and limit operations, bounds and their witnesses,
+correspondence with the source proof, and verification in a weak base.
+Section~\ref{sec:matrix} returns to these questions by comparing the implications and bounds.
+
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}L{.265\linewidth}YY@{}}
+\toprule
+Comparison sought & Sufficient information & Limit of the inference\\
+\midrule
+Map of execution trees &
+Inequality of the root ranks (Lemma~\ref{lem:compare}) &
+For a computable map even equal ranks can leave a decision
+problem (Theorem~\ref{th:main}).\\
+\addlinespace[3pt]
+Compute a map into a reader &
+A computable decreasing labelling in $D^*$ with root $\high$
+(Theorem~\ref{th:reader}) &
+The map may merge children or change replies.\\
+\addlinespace[3pt]
+Use a limit operation after recoding &
+An embedding cofinal below the image of the limit,
+\eqref{eq:continuity} &
+An embedding can leave an entire interval out of reach.\\
+\addlinespace[3pt]
+Transfer a stopping argument &
+Descent verified in the base and stopping for the translated sequence &
+The identity map in Example~\ref{ex:tail} lacks that proof
+over $T$.\\
+\addlinespace[3pt]
+Translate all proofs over two schemes &
+Instance proofs and contextual substitution over the same base &
+A reversal stated only for one instance supplies no such
+translation for other instances.\\
+\addlinespace[3pt]
+Include ordinary $\Pi^0_1$ consequences &
+Conservation on that fragment, for example via
+\eqref{eq:translate} &
+$\ACA+\Con(\ACA)$ and $\ACA$ have equal well-order ordinal
+and different consequences.\\
+\addlinespace[3pt]
+Include $\Pi^1_1$ consequences with auxiliary truths &
+The ordinal inequality under the hypotheses of
+Theorem~\ref{th:walsh} &
+Omitting the auxiliary truths fails already for the preceding
+pair.\\
+\bottomrule
+\end{tabularx}
+\caption{Directed comparisons. Each row specifies the information
+used in passing from one object to another. Only the equivalences
+proved or cited in the text are asserted to be necessary.}
+\label{tab:comparisons}
+\end{table}
+
+\section{Comparing trees of choices}\label{sec:trees}
+
+Use nonempty prefix-closed trees of finite sequences of natural
+numbers. At a numerical question the edges are indexed by the
+possible replies. A private step has one outgoing edge. The
+history determines which meaning an edge has. A recursive
+tree has a decidable test for membership. In our examples one
+can also decide directly whether a node is terminal. Deciding
+membership alone need not decide this.
+
+\subsection{How much room is enough?}
+
+For a well-founded tree $S$, every decreasing labelling $b$ satisfies
+\begin{equation}\label{eq:least}
+   \rk_S(s)\le b(s).
+\end{equation}
+Indeed, if this holds at the children, each of their ranks plus
+one is at most $b(s)$. Thus $\rk_S$ is the pointwise least such
+labelling. By the same induction a labelling is exact at every
+node if and only if
+\begin{equation}\label{eq:balance}
+   b(s)=\sup_{s\step u}\bigl(b(u)+1\bigr)
+   \qquad\text{at every node }s .
+\end{equation}
+This asks for zero at a leaf, exactly one unit at a private step,
+and the indicated supremum at a question. A local requirement at
+questions alone leaves the first two cases free.
+
+\begin{lemma}[Tree comparison]\label{lem:compare}
+For well-founded trees $S,T$ there is a comparison $S\comp T$
+if and only if $\rk(S)\le\rk(T)$. If membership in both trees is
+decidable and comparisons between their exact residual ranks are
+computable, a comparison map can be computed whenever the inequality
+holds.
+\end{lemma}
+
+\begin{proof}
+Pull the ranks of $T$ back along a comparison and apply
+\eqref{eq:least}. Conversely, start at the two roots. When $s$ has
+been matched to $t$ with $\rk_S(s)\le\rk_T(t)$, a child $u$ of
+$s$ has rank strictly below $\rk_T(t)$. Some child $v$ of $t$
+must satisfy $\rk_S(u)\le\rk_T(v)$, by \eqref{eq:rank}. Match $u$
+to the first such child in numerical order. Under the effectiveness
+hypotheses this is a terminating search. To compute the image of
+a node, repeat the search along its finite path from the root.
+\end{proof}
+
+This is the familiar rank comparison for trees
+\cite[Definition~5.10 and Lemma~5.11]{marker}, with the map
+chosen to preserve immediate steps. A single child of $t$ may do
+for all the children of $s$. Preserving the query, its answer or
+the terminal judgment would be additional conditions.
+
+\begin{proposition}[A finite bound after one reply]\label{prop:one}
+Suppose that $S$ is recursive and $\rk(S)=\omega$. For any oracle
+$X$ the following tasks are equivalent relative to $X$.
+\begin{enumerate}
+\item Compute a comparison from $S$ to $Q$.
+\item Give a finite upper bound $m(n)$ on the remaining number
+of edges after each legal first reply $n$, uniformly in $n$.
+\item Give a decreasing labelling of $S$ in the standard
+$\omega+1$ sharp at the root.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If the first reply $n$ is sent to $k$, take $m(n)=k+1$. Conversely,
+given $m$, match $n$ to $k=m(n)$. Map all continuations to the one
+path where the next answer is $k$ and $k$ private steps follow.
+Map each node to the node at the same depth on this path.
+
+A labelling as in the third clause gives the bound at the first
+child by reading its finite label. Given a bound, label the root
+$\omega$ and a node $j$ edges after the first reply by $m(n)-j$.
+These constructions only use the finite history supplied as input.
+\end{proof}
+
+\subsection{Two questions that detect a set}
+
+Fix an enumeration of $C$. Let $H(n,t)$ say that $n$ appears for
+the first time at step $t$, counting from one. Simulation for a
+given finite number of steps makes $H$ primitive recursive. In
+particular, there is at most one positive $t$ satisfying it. Put
+\[
+ d_C(n,t)=
+ \begin{cases}
+ t & \text{if }t=n\text{ or }H(n,t),\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+After the two replies $n,t$ the procedure $P_C$ takes exactly
+$d_C(n,t)$ private steps. The special case $P_{\emptyset}$ is $Q$.
+The test of $H$ is part of the transition rule. The unit here is a
+transition, so a bounded simulation used to decide the rule
+has no separate charge. Figure~\ref{fig:match} illustrates the
+only difference between the trees.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+   dot/.style={circle,fill=ink,inner sep=1.9pt},
+   leaf/.style={rectangle,draw=black,fill=white,inner sep=2pt},
+   arc/.style={->,line width=.62pt},
+   add/.style={->,line width=.85pt,draw=warm},
+   lab/.style={font=\small,fill=white,inner sep=1.4pt}]
+\foreach \i/\name in {0/Q,7/P_C}{
+  \begin{scope}[xshift=\i cm]
+   \node[dot] (r) at (0,0) {};
+   \node[above] at (0,.05) {$\name$};
+   \node[dot] (q) at (0,-.87) {};
+   \draw[arc] (r) --node[lab,right] {$n=2$} (q);
+   \node[dot] (c) at (-1.5,-1.85) {};
+   \draw[arc] (q) --node[lab,above left] {$t=2$} (c);
+   \node[leaf] (z) at (-1.5,-2.94) {};
+   \draw[arc] (c) -- node[lab,left] {$2$ steps} (z);
+   \node[lab] at (0,-1.9) {$\cdots$};
+   \ifnum\i=0
+     \node[leaf] (p) at (1.5,-1.85) {};
+     \draw[arc] (q) --node[lab,above right] {$t=5$} (p);
+     \node[font=\small] at (1.5,-2.24) {stop};
+   \else
+     \node[dot] (p) at (1.5,-1.85) {};
+     \draw[arc] (q) --node[lab,above right] {$t=5$} (p);
+     \node[leaf] (w) at (1.5,-2.94) {};
+     \draw[add] (p) --node[lab,right] {$5$ steps} (w);
+   \fi
+  \end{scope}}
+\end{tikzpicture}
+\caption{Suppose $2$ enters $C$ at step $5$. The rank after the
+first reply $2$ is $3$ on the left and $6$ on the right. A comparison
+from right to left must already choose a first reply of at least
+$5$ before seeing the second reply. The figure suppresses the other
+answers and contracts private chains. Squares are leaves.}
+\label{fig:match}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, parts 1 and 3]
+Write $\tau(n)$ for the entry time of $n$, with value zero for
+$n\notin C$. After the second reply the rank is exactly the number
+of private steps remaining. Hence
+\begin{equation}\label{eq:height}
+   \rk_{P_C}(\seq n)=1+\max\{n,\tau(n)\}.
+\end{equation}
+These are finite and unbounded, proving the claim about the root.
+If $n,t\le b$, there are at most $b$ private steps and $n=t=b$
+attains the bound. The identity on common histories gives the
+comparison from $Q$ to $P_C$.
+
+An oracle deciding $C$ computes $\tau$ by searching for the stage
+only on positive instances. It therefore computes every residual
+rank. Exact ranks give the labelling in part 3(b), and
+Proposition~\ref{prop:one} gives the comparison. In the other
+direction let $k$ be the first reply chosen in $Q$ by a comparison
+on input $\seq n$. Applying \eqref{eq:least} below that node gives
+\[
+        1+\max\{n,\tau(n)\}\le k+1 .
+\]
+Testing $H(n,t)$ for $1\le t\le k$ decides $C$. Even an arbitrary
+comparison supplies enough information for this test.
+\end{proof}
+
+The calculation isolates the order of the quantifiers. For each
+first reply $n$ there is a bound valid for every $t$. Choosing
+these bounds uniformly is precisely the additional problem.
+The function $b\mapsto b+2$ answers a different question in which
+$t$ is bounded in advance.
+
+There is a proof-theoretic reading of the private steps. Fix an
+atom $R$, put $A_0=R$ and set $A_{j+1}=R\to A_j$. On the two
+replies ask for a cut-free proof of $R\Rightarrow A_{d_C(n,t)}$
+in the implicational calculus with initial sequents
+$\Gamma,R\Rightarrow R$ and structural rules implicit. There is
+only one possible last logical rule until the goal is atomic,
+\[
+ \frac{\Gamma,R\Rightarrow A_j}{\Gamma\Rightarrow R\to A_j}.
+\]
+All assumptions remain atomic. Exposing the proof from conclusion
+to premises, one introduction at a time and stopping at an initial
+sequent, takes exactly $d_C(n,t)$ steps. This reading fixes both the
+requested output and the unit of work. A compressed description
+of the proof would be a different output.
+
+
+\subsection{What a fundamental sequence certifies}\label{sec:limits}
+
+A notation here is a code in an ordered set. When the order is
+a well-order we use the predecessor order type of a code as its
+ordinal value. At a question of value $\lambda$, a fundamental
+sequence supplied by the computation consists of the values
+$b_a$ of its actual successors, strictly increasing with the reply
+$a$ and with supremum $\lambda$. A stronger condition concerns
+the whole continuation. Write $U_a$ for the set of labels in
+the subtree starting with answer $a$, including its root. Require
+\begin{equation}\label{eq:cones}
+ a<a'\ \Rightarrow\ U_a<U_{a'}<\lambda,\qquad
+ y<\lambda,\ a\ge M(y)\ \Rightarrow\ y<U_a .
+\end{equation}
+Set inequalities are pointwise. The modulus $M$ may depend on the
+question. Effectiveness refers to calculations on codes for the
+question and $y$.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, part 2]
+Use $\omega^2$ at the root and $\omega(n+1)$ after $n$.
+Set $u_t=(t+1)(t+2)/2$ and assign the label
+\[
+                \omega n+(u_t-j)
+\]
+after $n,t$ and $j$ private steps. Since $0\le j\le t$, the
+finite part belongs to
+\[
+            I_t=\{t(t+1)/2+1,\ldots,(t+1)(t+2)/2\}.
+\]
+These intervals are consecutive, disjoint and ordered. All labels
+below the first reply $n$, including that first label, lie in
+$(\omega n,\omega(n+1)]$. Thus \eqref{eq:cones} holds at both
+questions. At the root use $M(\omega i+j)=i+1$. After the first
+answer $n$, use $M(\omega i+j)=j+1$ for $i\le n$.
+All calculations use natural pairs and one extra symbol for the
+top. They are primitive recursive and work in both trees.
+\end{proof}
+
+The least possible root label is $\omega^2$ if we require strictly
+increasing cofinal replies at both questions. Indeed, the first
+answers must then have strictly increasing nonzero limit values.
+The $n$th is at least $\omega(n+1)$. Their supremum is at
+least $\omega^2$, although the rank of either execution is only
+$\omega$. The extra room records where the answers and all their
+continuations lie in the order.
+
+\section{What the notation contributes}\label{sec:notation}
+
+A finite code for an upper bound permits one to do only those
+operations for which the presentation provides a method. To certify
+termination we need a legal initial value, a well-founded relation
+and strict descent. This relation can be partial. If we want to ask
+which of two proofs received the larger ordinal, we also need to
+know how comparison of codes relates to comparison of the ordinals
+they denote.
+
+In detail, let $D$ be a set of legal codes with relation $\prec$
+and interpretation $v$ in the ordinals. Sound comparison means
+\[
+             a\prec b \ \Longrightarrow\ v(a)<v(b).
+\]
+Reflection of strict comparison is the converse. With both directions
+and a decision procedure for $\prec$, we can recognize equal values
+by testing both orders, even when a value has several names.
+Theorem~\ref{th:main} concerns a further operation, finding the
+finite value itself.
+
+\subsection{Two presentations of the same bound}
+
+\begin{theorem}[Changing the copy of $\omega+1$]\label{th:copy}
+For each $C$ in Theorem~\ref{th:main} there is a primitive-recursively
+presented well-order $D_C$ of type $\omega+1$ with a
+primitive-recursive decreasing labelling of $P_C$ sharp at the
+root. An oracle computes an order embedding of $D_C$ into the
+standard $\omega+1$ if and only if it decides $C$.
+\end{theorem}
+
+\begin{proof}
+Use a greatest element $\top$ above blocks indexed by $n$ in their
+natural order. In block $n$, in the indicated order, put
+\[
+\begin{array}{ll}
+ d_{n,0},\ldots,d_{n,n} & \text{always},\\
+ e_{n,t,n+1},\ldots,e_{n,t,t} & \text{if }H(n,t)\text{ and }t>n,\\
+ z_n & \text{always}.
+\end{array}
+\]
+Each block is finite and nonempty. To check an $e$-code, test its
+own $t$. One never has to decide whether the block has any $e$-codes.
+Tags and indices suffice to compare legal codes. This gives the
+claimed presentation on a primitive-recursive subset of $\N$.
+
+Label the root $\top$ and the first reply $n$ by $z_n$. After the
+second reply $t$, if $j$ private steps remain, use $d_{n,j}$ for
+$j\le n$ and $e_{n,t,j}$ otherwise. In the latter case $t>n$ and
+$H(n,t)$ necessarily holds. The labels decrease even at the change
+from $e$ to $d$. The value of the root is $\omega$.
+
+An embedding into the standard order sends each $z_n$ to a natural
+number, since $\top$ is above it. Composing with the labelling gives
+the standard bound of Theorem~\ref{th:main}, hence a decision
+procedure for $C$. Conversely, knowing $C$ we can compute
+$\tau(i)$ for all $i\le n$, list the first $n+1$ blocks and send
+a code in block $n$ to its position, counting from zero. Send $\top$
+to $\omega$. This even gives an isomorphism.
+\end{proof}
+
+The use of finite blocks to record a computably enumerable set
+is familiar from the degree spectrum of the successor relation
+on copies of $\omega$ \cite[Example~1.3]{chubb}. Here even an
+embedding that skips elements must provide a sufficient bound
+on each first reply. Recording the stage inside the code allows
+primitive-recursive comparison throughout.
+
+\begin{remark}[The initial label can be easier than the rest]\label{rem:sharp}
+Modify $P_C$ so that after $n,t$ it performs $n$ steps, with
+one additional step precisely when $H(n,t)$ holds. The standard
+labels $\omega$ at the root and $n+2$ after $n$, followed by the
+actual number of remaining steps, now work computably. The exact
+rank after $n$ is $n+1+\mathbf 1_C(n)$. Thus a sharp root with
+computable descent may coexist with uncomputable residual ranks.
+\end{remark}
+
+The copy in Theorem~\ref{th:copy} also separates the optimal
+strategies of Article~5 when computation is required.
+For the primitive-recursive presentation $D_C$ and a computational
+oracle $X$, Article~5, Corollary~4.2 gives
+$B^X(D_C)=2$ if $C\le_T X$, and $B^X(D_C)=\omega$ otherwise.
+The individual-query optimum remains $\omega$ for every $X$.
+The more general theorem (Article~5, Theorem~4.1) characterizes
+this dichotomy for any computable copy of $\omega+1$.
+Thus the dependence on effective ordinal position information
+has an exact consequence for the reading task.
+
+\subsection{Using a labelling to compare whole trees}\label{sec:cover}
+
+There is a canonical tree associated to any element $a$ of a
+well-order $D$. Its root is labelled $a$. Its nodes below the
+root are the finite descents
+\[
+                 a>d_1>\cdots>d_j
+\]
+in $D$, labelled by their last term. Call it $\mathcal B_D(a)$.
+Its rank is the position of $a$, by induction along $D$.
+A decreasing labelling of $S$ with root $a$ is exactly a comparison
+into $\mathcal B_D(a)$. Read off the labels along a path in one
+direction and take the last label in the other. Both operations
+are primitive recursive on the given data.
+
+When can a particular execution tree take the place of
+$\mathcal B_D(a)$? At a node $t$ with label $v(t)$ we would like to
+answer any request for a smaller label $d$ by taking one step to a
+node with label at least $d$. Write $T_t$ for the tree starting at $t$.
+
+\begin{proposition}[Using exact labels]\label{prop:cover}
+Let $T$ be a recursive tree with a computable decreasing labelling
+$v$ in a well-order $D$ with decidable domain and comparison.
+The following are equivalent.
+\begin{enumerate}
+\item The value of $v(t)$ is the exact rank of $T_t$ at every $t$.
+\item Given $t$ and $d<_D v(t)$, one can compute a child $u$ of
+$t$ with $d\le_D v(u)$, uniformly.
+\item Uniformly in $t$, one can compute a comparison
+$\mathcal B_D(v(t))\comp T_t$.
+\end{enumerate}
+In particular, under these conditions a decreasing labelling $b$
+of $S$ with $b(\rootnode)\le_D v(t)$ yields a comparison
+$F:S\comp T_t$ satisfying $b(s)\le_D v(F(s))$ throughout.
+\end{proposition}
+
+\begin{proof}
+Exactness implies the requested child exists by
+\eqref{eq:balance}. Search through the possible last digits of
+a child until one works. For the last assertion match the roots.
+When $s$ is matched to $w$, the label $d$ of any child of $s$
+is below $v(w)$. Apply the second clause at $w,d$. Iterating
+along a finite path constructs $F$ and gives the third clause in
+particular. Conversely the third clause gives the lower bound
+$|v(t)|_D\le\rk(T_t)$ by Lemma~\ref{lem:compare}, where $|a|_D$
+denotes position. The reverse bound is \eqref{eq:least}.
+\end{proof}
+
+If the child operation is primitive recursive, so is the conversion
+of a given primitive-recursive labelling. Search alone does not
+ensure this. Take a total computable function $g$ that is not
+primitive recursive. For example, enumerate the unary
+primitive-recursive programs and add one to the output of program
+$n$ on $n$. Ask for $n,t$, then take one private step just if
+the computation of $g(n)$ first halts at step $t$. All step tests
+and all exact labels are primitive recursive. The labels are $3$
+at the root, $2$ after $n$, and $1$ or $0$ after $n,t$, with $0$
+at termination. A child operation for the request $1$ after $n$
+would supply the halting time. A primitive-recursive one would
+therefore compute $g$ by bounded simulation.
+
+In Theorem~\ref{th:main} the labels in the larger order answer
+all smaller requests at the two questions. They fail this test
+at leaves of positive value. This is how effective fundamental
+sequences at every question can coexist with a failure of
+effective comparison at the true rank.
+
+\subsection{Which properties pass along a map?}
+
+Suppose that a run is measured in $D$ and we want to use a
+well-order $E$. A map $i$ need only preserve comparisons that occur
+on edges of this run to transfer its strict descent. A full order
+embedding, on the other hand, is defined on the entire legal domain,
+is injective, and preserves and reflects the order. It lets us
+compare codes obtained from unrelated runs. To compute the new
+labels we require $i$ to be effective. To transfer a verification
+over a base theory we require that theory to prove the needed facts
+about $i$.
+
+There is a further requirement at limits. For example, embed
+$\omega+1$ in $\omega\cdot 2+1$ by fixing the natural numbers
+and sending $\omega$ to $\omega\cdot 2$. The sequence $0,1,\ldots$
+loses cofinality at the new top. For an embedding between linear
+well-orders, the exact additional condition at a limit code $a$ is
+\begin{equation}\label{eq:continuity}
+ \forall y<_E i(a)\ \exists x<_D a\quad y\le_E i(x).
+\end{equation}
+Indeed, the image of a cofinal sequence below $a$ is cofinal below
+$i(a)$ precisely when \eqref{eq:continuity} holds. For the forward
+direction use an element of the sequence as $x$. For the reverse
+direction first find $x$ and then go far enough along the sequence.
+
+This argument transfers the stronger property \eqref{eq:cones} too.
+Given $y$, take such an $x$ and apply the old modulus to $x$.
+With decidable legal codes and comparisons and a computable embedding,
+search finds $x$. To retain a primitive-recursive modulus by this
+argument one needs a primitive-recursive way of bounding or performing
+that search.
+
+
+\subsection{When descent bounds the number of steps}\label{sec:length}
+
+Knowing the initial value $\omega$ allows an arbitrary first drop
+to a natural number. A numerical estimate becomes possible if we also
+control the size of the names that can occur. Here is one exact
+calculation. It is the two-coordinate case of the length function
+method for controlled descent
+\cite[\S\S3.1--3.3, Theorem~3.3]{schmitz}, with the size convention
+made explicit. For $\omega^2$ the cited general formula assumes
+an initial norm parameter of at least two. We give the direct proof
+also for $n=0,1$.
+
+\begin{proposition}[A sharp length bound below $\omega^2$]\label{prop:length}
+Suppose the labels in a run form a strictly decreasing sequence
+$\omega i_s+j_s$, starting at time $s=0$, and that
+$\max(i_s,j_s)\le n+s$ for every $s$. Then the run contains
+at most
+\begin{equation}\label{eq:length}
+          (n+1)(2^{n+1}-1)
+\end{equation}
+states, including both endpoints. This bound is attained for
+every $n\in\N$.
+\end{proposition}
+
+\begin{proof}
+Divide the run into maximal blocks of constant first coefficient.
+Since $i_0\le n$, there are at most $n+1$ blocks. A block starting
+at time $s$ has length at most $n+s+1$ because the second
+coefficient must decrease. If $s_r$ states have been used after
+$r$ blocks, then
+\[
+ s_0=0,\qquad s_{r+1}\le 2s_r+n+1,\qquad
+ s_r\le (n+1)(2^r-1).
+\]
+For equality, start at $(n,n)$. Decrease the second coefficient
+to zero one unit at a time. If the first is still positive, decrease
+it by one and restart the second at $n+s$, where $s$ is the time
+of the new state. Every block attains its allowed length.
+\end{proof}
+
+For $n=1$ the extremal run has the six states
+\[
+ (1,1),\ (1,0),\ (0,3),\ (0,2),\ (0,1),\ (0,0).
+\]
+The order bounds the number of restarts. The size hypothesis bounds
+what each restart can do. Dropping it permits the third state to
+be $(0,m)$ for arbitrary $m$. The conclusion counts transitions
+by subtracting one from \eqref{eq:length}. To infer a bound on
+machine time we would also have to price each transition in the
+chosen model of computation. In particular, writing out a normal
+proof one symbol per step takes at least as many steps as there are
+symbols, even if the output can be streamed without retaining it.
+
+
+\section{Calibrating an analysis}\label{sec:cal}
+
+We turn from one tree to an ordinal attached to a theory. Consider
+a theory $T$ with a fixed language, proof predicate and coding of
+orders. For a presentation $D$ let $\WO(D)$ say there is no set
+coding a total function into its domain that descends strictly at
+every step. In a second-order language with arithmetic comprehension
+this is equivalent to saying that every nonempty subset of the
+domain has a minimal element, that is, a member $x$ with no
+member $y<_D x$. In one direction use the range of a descending
+function. In the other, from a subset without a minimal element
+repeatedly choose the numerically first smaller member.
+The graph is given by the finite approximations to this recursion.
+Under the hypothesis of linearity a minimal element is least.
+
+Fix a class $\mathcal D$ of presentations, including the domain
+convention and the formula for the comparison. Unless stated
+otherwise we require external linearity of the presented relation
+and assume that the well-ordering assertions in question proved
+by $T$ are true. Put
+\begin{equation}\label{eq:wo}
+ \mathcal W(T)=\{\otp(D):D\in\mathcal D,\ T\vdash\WO(D)\},
+ \qquad
+ \pord{T}=\sup\mathcal W(T).
+\end{equation}
+We call this the well-order ordinal for these conventions.
+Requiring a proof of linearity as part of the input is a possible
+further restriction. In a theory with more sorts the descending
+sequence here is still a set of numbers.
+
+\subsection{Upper bounds, lower bounds and the entire interval}
+
+Suppose we propose a well-order $L$ of nonzero limit type $\Lambda$
+as an analysis of $T$. Write $|a|_L$ for the position of $a$ in $L$.
+There are two useful ways to witness a match.
+\begin{enumerate}
+\item Given a proof $p$ of $\WO(D)$ on the admitted domain, find
+$a(p)\in L$ with $\otp(D)\le |a(p)|_L$.
+\item Given $a\in L$, produce an admitted $D_a$ and a proof of
+$\WO(D_a)$ with $|a|_L\le\otp(D_a)$.
+\end{enumerate}
+The first gives strict exclusion of $\Lambda$ and larger types.
+The second gives cofinality. Together they give
+$\pord T=\Lambda$. Each can be asked for separately as an existence
+statement, as a uniform algorithm or as a construction verified
+in a base theory. If $T$ has computably enumerable proofs and
+$D_a$ is specified effectively and guaranteed to have a proof,
+enumerating proofs will find one. When $D_a$ is also to be chosen,
+testing the inequality of order types is a new problem.
+
+Why ask for an independent description of the order, in addition
+to these two bounds? Consider the following way of getting both
+bounds without first doing any analysis of proofs. The question
+of what rules out artificial presentations also arises in
+\cite[\S4]{avigad}.
+
+\begin{proposition}[Calibration by listing proofs]\label{prop:list}
+Suppose a primitive-recursive test recognizes certificates $p$
+consisting of a presentation and proofs in $T$ of linearity and
+well-foundedness. Assume that each accepted presentation really
+is a well-order. The certificate includes program indices for
+the primitive-recursive domain and comparison tests.
+Suppose also that certificates for a singleton and for the ordered
+sum of any two certified orders can be produced by primitive
+recursion. For this admission convention there is a
+primitive-recursively presented well-order $L$ of type
+$\pord T$ with primitive-recursive witnesses to both bounds above.
+\end{proposition}
+
+\begin{proof}
+In numerical order of all codes $p$, lay out the order presented by
+$p$ if accepted, followed by a separator $c_p$. At rejected codes put
+just the separator. The prefix through $c_p$ has the type of
+a finite sum of certified orders. Its type is therefore at most
+$\pord T$. Conversely, every certified order occurs in the list.
+The sum of these blocks in order of $\N$ is a well-order of type
+$\pord T$, a nonzero limit. For the upper bound send $p$ to
+$c_p$. For the lower bound at any point of block $p$, iterate
+the certificate constructor for the finite sum through $c_p$.
+
+There is a coding detail. Evaluating arbitrary primitive-recursive
+programs by one interpreter need only be computable. To get a
+primitive-recursive domain, represent entry $m$ in an accepted
+block by $p,m$ together with a complete computation record for
+the domain tests and comparisons on $0,\ldots,m$. Use deterministic
+evaluation, in a fixed order, stopping at the first halt, and
+require the domain test at $m$ to succeed. Checking a supplied
+record is primitive recursive by checking the finite list of
+configurations. Exactly one record qualifies for each entry of
+the order. Within one block use the record for the numerically
+larger entry to compare a pair. The block index and separator
+are available without any evaluation. Thus the assignment and
+the comparison have the required effectivity.
+\end{proof}
+
+\paragraph{Descent from a contradiction.}
+For $T=\Z_k$, the very same listing order $L$ also supports a
+reduction in $\PRA$ (the edition introduction, Proposition~2).
+Use a fixed proof template extending a contradiction proof $p$
+by ex falso to supply both required derivations, of linearity and
+of well-foundedness of the reversed natural-number order, with
+fixed programs for its domain and comparison. The certificate
+$p'$ is primitive-recursively produced; $\PRA$ verifies its
+acceptance under the original contradiction check by checking the
+template. In the block for $p'$, print the entry for $m$ with its
+complete first-halting computation record, as in the preceding
+proof. For these fixed tests, bounded iteration through the
+numbers at most $m$ prints that record by primitive recursion.
+Induction in $\PRA$ verifies its validity and the reversed
+comparison of successive entries. Thus $m+1$ is strictly below $m$
+in the block, whenever $p$ passes the contradiction checker.
+Neither the construction nor this verification assumes consistency.
+Exact calibration and literal weak-base descent alone therefore
+do not distinguish an analysis from a proof list.
+
+In this argument, justification of the order uses the very
+soundness hypothesis the reader might have hoped to obtain from
+it. And the certificate for a prefix concerns a finite sum of
+the original presentations. We have used no proof in $T$ about
+the correctness of the universal interpreter. The calibration
+does not say how to reduce even one cut. The proof of linearity
+in the input matters as well. With only an external linearity
+condition one cannot simply assume that the admitted presentations
+can be listed.
+
+One particularly useful lower bound gives a proof in $T$ of
+$\WO(L_{<a})$ for each $a\in L$, where $L_{<a}$ is the given
+notation restricted to predecessors of $a$. When these are
+admissible presentations the lower bound is then exact at each
+name. An induction argument about a specific notation can use
+this theorem directly. A proof for an unspecified order of the same
+type might require a new comparison in $T$. We return to this
+distinction in \S\ref{sec:internal}.
+
+\begin{proposition}[Passing to the entire interval]\label{prop:slice}
+Take primitive-recursive orders on primitive-recursive subsets of
+$\N$. Suppose the presentation class permits restriction to the
+predecessors of any element, and $T$ can infer well-foundedness
+of each such restriction from that of the original order. Then
+the two bounds above give
+$\mathcal W(T)=[0,\Lambda)$.
+\end{proposition}
+
+\begin{proof}
+Given $\xi<\Lambda$, choose $a$ with $|a|_L>\xi$ and use the
+second bound. There is an element of $D_a$ in position $\xi$.
+Its predecessors form the required presentation. The first bound
+excludes every other possibility.
+\end{proof}
+
+For the usual codes in $\ACA$ the restriction is obtained by
+conjoining membership in the domain with comparison to the fixed
+element. A descending sequence in the restriction already descends
+in the original order. Two details of the proof are worth keeping.
+For orders required to have domain all of $\N$, even the finite
+types are impossible. A separate argument must restore the carrier
+when taking a cut. Also, the proof selects an element by its
+\emph{position}. Having the means to compare two elements does
+not supply a way to find the element in that position.
+
+\subsection{Which family attains the bound?}\label{sec:families}
+
+A proof of a well-ordering can be used to answer a question about
+an arbitrary proposed descending sequence. Its order type, the
+rank of the reader extracted from this proof and the least rank
+of any correct reader are three different quantities. The same
+distinction occurs for other procedures extracted from proofs.
+
+Fix a family of problems $a$, an input proof $p$ for a problem
+$a(p)$, and a compiler returning a strategy for that problem.
+Fix the output relation and the unit of observation in advance.
+For example, a strategy might have to return an index of a failed
+comparison together with a proof using only the actual entries
+of the sequence it has read. A strategy has to work on every
+admitted oracle. We require its tree of compatible transcripts
+to be well-founded. With arbitrary total function oracles, any
+infinite consistent sequence of finite transcripts can be extended
+to one oracle, so termination on every oracle suffices.
+
+Write $r(p)$ for the rank of the extracted strategy and $b(p)$
+for the value of its initial decreasing label. Write $\mu(a)$
+for the least rank among correct strategies for $a$, allowing
+arbitrary deterministic strategies unless otherwise specified.
+The minimum exists on solvable tasks, by well-ordering of the
+ordinals. We have
+\begin{equation}\label{eq:sandwich}
+             \mu(a(p))\ \le\ r(p)\ \le\ b(p).
+\end{equation}
+The first inequality uses correctness. The second uses descent.
+To put an order type $\otp(D)$ into this chain one must still
+prove a relation between the task or the extracted reader and $D$.
+
+\begin{proposition}[Sharpness from the task]\label{prop:sharp}
+Suppose every admitted problem has at least one input proof.
+Suppose that the initial bounds are all strictly below a limit
+$\Lambda$ and that for every $\xi<\Lambda$ some admitted problem
+forces rank at least $\xi$ on every correct strategy. Then every
+correct compiler with these upper bounds has ranks cofinal in
+$\Lambda$. The same conclusion holds for each finer observation
+whose rank dominates the strategy rank and is bounded by the
+same initial labels.
+\end{proposition}
+
+\begin{proof}
+Use the problem for $\xi$, choose any of its input proofs and
+apply \eqref{eq:sandwich}. Every intervening rank lies in
+$[\xi,\Lambda)$.
+\end{proof}
+
+The statement with the universal quantifier over strategies removed
+could be satisfied by a compiler that asks $n$ useless questions
+before returning a fixed answer on input $n$. Its ranks would be
+cofinal in $\omega$ for a problem of minimum rank zero.
+
+\subsection{Realization and selection}
+
+For a given family of inputs $p$, \emph{exact realization} on an
+interval $J$ asks that every $\xi\in J$ occur as $r(p)$. An effective
+version fixes a notation system for $J$ and asks for a function
+$\sigma$ with
+\[
+       \sigma(a)\text{ admitted},\qquad r(\sigma(a))=|a|
+       \qquad(a\text{ a legal name}).
+\]
+A cofinal lower bound only asks for $r(\sigma(a))\ge |a|$
+on a cofinal set of requests. Even numbers are cofinal below
+$\omega$ and miss every odd rank. There is a subtler obstruction
+even when every rank occurs.
+
+\begin{proposition}[An exact range without an effective selector]\label{prop:select}
+For every computably enumerable set $C$ there is a family of
+finite-rank trees with primitive-recursive admission and step rules
+and range exactly $[0,\omega)$. There is a primitive-recursive
+cofinal family. An oracle can select an input of each requested
+exact rank if and only if it decides $C$.
+\end{proposition}
+
+\begin{proof}
+Take three disjoint kinds of inputs, with $H$ as in
+Theorem~\ref{th:main}.
+\begin{enumerate}
+\item $E_n$ is a chain of length $2n$.
+\item $N_n$ asks for $t$ and performs $2n+\mathbf 1_{H(n,t)}$
+private steps.
+\item $Y_{n,t}$ is admitted just when $H(n,t)$ holds. It is a
+chain of length $2n+1$.
+\end{enumerate}
+The rank of $N_n$ is $2n+1+\mathbf 1_C(n)$. To realize $2n+1$
+one must therefore choose $N_n$ if $n\notin C$, and a witnessed
+$Y_{n,t}$ if $n\in C$. The choice decides $C$ and a decision
+procedure suffices to make it. The $E_n$ give the cofinal family.
+\end{proof}
+
+The distinction survives a decidable input test because verifying
+an input and verifying its exact rank are different operations.
+Conversely, if a generated subfamily has a computable inverse
+recovering the chosen name and comparison of names is decidable,
+then its ranks are comparable effectively. This conclusion only
+applies on that subfamily. A positive result of this kind is available
+for the typed readers of this edition: Article~2, Corollary~5.3
+constructs a fixed numerical order of type $\alpha_{g+2}$ and
+a recursive selector of a reader of exactly the rank named by
+each position. Searching for a proof of well-foundedness of
+a specified, provably well-founded initial presentation supplies
+the reader compiler with its input. This does not provide an
+inverse from an arbitrary reader's code to its position, nor
+a primitive-recursive proof generator. Article~4, Theorem~3.4
+translates a reader of rank $\xi$ to a pure orbit expression of
+exact value $\omega^\xi$ by fair repetition of all possible replies.
+Finite sums in Cantor normal form therefore also give every
+ordinal below the ceiling, with an exact recursive selector from
+the corresponding Cantor-list order (Article~4, Corollary~3.5).
+This is a directional selection result, not an extensional comparison
+procedure for arbitrary expressions.
+
+\begin{remark}[One proof or many]\label{rem:reached}
+Every well-founded tree of rank $\xi$ has nodes of every rank
+$\eta\le\xi$. Among the nodes of rank at least $\eta$, take one
+of least rank. If its rank exceeds $\eta$, \eqref{eq:rank}
+supplies a child of rank at least $\eta$, a contradiction.
+This observation gives neither a way of finding the node nor an
+accepted source proof starting the computation there. In a
+realization theorem it matters whether one is given a reachable
+state, a new input proof, or a program that computes either one.
+\end{remark}
+
+
+\section{Following a proof}\label{sec:proof}
+
+The existence of a finite cut-free proof can already have an
+algorithmic consequence. Suppose that for each admitted derivation
+$p$ there is a finite proof $q$ satisfying a decidable relation
+$R(p,q)$. Search through all finite words and return the first
+successful one. This is a uniform algorithm, even if the existence
+proof was classical and supplied no reduction procedure.
+
+For a cut-elimination theorem the relation might say that $q$ is
+a cut-free proof of the end sequent of $p$. The search could then
+discard everything in $p$ except its last line. If a later argument
+uses the fate of a particular cut, it needs more information.
+
+\subsection{Which occurrence survives?}
+
+Consider two derivations $u,v$ of the same formula $A$ in context
+$\Gamma$. In proof-term notation a cut substituting the pair
+$\langle u,v\rangle$ into a projection can have either form
+\[
+ (\lambda x.\,\pi_1 x)\langle u,v\rangle
+       \ \longrightarrow^*\ u,\qquad
+ (\lambda x.\,\pi_2 x)\langle u,v\rangle
+       \ \longrightarrow^*\ v .
+\]
+Both end judgments are $\Gamma\vdash A$. To verify which proof
+was used, we must know the selected occurrence. Now substitute
+a derivation for two occurrences of a variable. The substitution
+can create two descendants of a single occurrence, each in its
+own local context. A reduction that follows such descendants must
+record their origin and respect the scope of any eigenvariables
+when it re-enters the subproof.
+
+Here is a specification sufficient to make a claim about an actual
+reduction. Start by fixing the source checker, the target judgments
+and the allowed labelled steps on displayed configurations. Decide
+whether the terminal judgment is the original sequent, its image
+under a specified translation, or a new judgment witnessing an
+answer. These give different normalization statements. A private
+instruction may leave the proof unchanged. In that case include
+the corresponding silent step among the allowed transitions.
+
+\begin{definition}[A certified execution]\label{def:operational}
+For each admitted source $p$ give an initial state $s_p$, an
+invariant $J(p,s)$, a view $V(s)$ in the target, a labelled
+transition rule and a map $b$ into a fixed well-founded order.
+Require the following.
+\begin{enumerate}
+\item $J(p,s_p)$ holds, the view starts the specified computation
+of $p$, and each enabled step preserves $J$.
+\item On the invariant, each step projects to an allowed step,
+and each permitted step out of the view lifts to a step with that
+label and resulting view. Permitted view transitions are relative to the
+current invariant and live-query state; allowing a silent implementation
+edge does not require arbitrary self-loops. A question belongs to the current run.
+Each legal reply is possible and consumes the issued question
+exactly once. A consumed question stays consumed. If replies
+come from one function, later answers must agree with earlier
+ones at a repeated position.
+\item A maximal finite run ends with a checked result satisfying
+the stated output relation. In particular, a nonterminal state
+has an enabled move, including a legal answer at a wait.
+\item The initial label is supplied before execution and every
+enabled step decreases the label strictly.
+\end{enumerate}
+\end{definition}
+
+An execution tree is obtained by unfolding the labelled transitions
+from $s_p$. Descent proves well-foundedness, and progress and the
+terminal clause prove correctness. If the rules admit different
+schedules, the clauses above concern all of them. To analyse a
+chosen schedule one restricts the rules first. A computable version
+gives algorithms on the finite codes for the operations, including
+the test for the next kind of step and a legal choice when one
+is required.
+
+For a proof transformation we may also specify an occurrence
+relation. Each owed edit at a source position, in its particular
+environment, must be witnessed by a nonempty segment of the
+execution with checked before and after proofs of the prescribed
+ordered judgment. Conversely, each segment advertised as such an
+edit must realize its specified occurrence. A path in the original
+proof, an address in the translated proof and the identity of a
+fresh copy can all be relevant. An inverse translation of the
+end sequent alone recovers none of this information.
+
+\subsection{What did we count?}\label{sec:observe}
+
+In a deterministic oracle procedure with unary private steps,
+retain all the reply edges and choose how many private edges to
+keep. For example, retain only the steps at which the displayed
+proof changes, or retain every step of the implementation. Denote
+the ranks with replies alone, with replies and changes, and with
+all instructions by $r_{\rm q},r_{\rm e},r_{\rm f}$ respectively.
+An edge kept for two reasons still counts once. Then
+\begin{equation}\label{eq:obs}
+                    r_{\rm q}\le r_{\rm e}\le r_{\rm f}.
+\end{equation}
+Indeed a retained child corresponds to a nonempty path in the
+finer tree. The finer ranks decrease along it. This argument also
+works for an initial stretch of private steps, by bounding the
+rank at its end by that at its start.
+
+One question followed on reply $a$ by $a$ private steps gives
+$r_{\rm q}=1$ and $r_{\rm f}=\omega$. Thus even finite work on
+each branch may change the ordinal. There is a useful general
+estimate in the other direction.
+
+\begin{proposition}[Finite private work]\label{prop:private}
+Suppose the full tree is well-founded, and at each node there is
+a single private successor, a question with at least one answer,
+or termination. If the question rank is $\xi$, then
+\begin{equation}\label{eq:private}
+                 \xi\le r_{\rm f}<\omega\cdot(\xi+1).
+\end{equation}
+For every countable $\xi$ the upper endpoint is the least strict
+upper bound over trees of this form.
+\end{proposition}
+
+\begin{proof}
+When $\xi=0$, the tree is a finite chain. Otherwise there are
+$j<\omega$ initial private steps leading to the first question.
+Write $\xi_a$ for the question rank after reply $a$. Inductively
+the full rank $r_a$ there is below $\omega\cdot(\xi_a+1)$.
+Since $\xi_a+1\le\xi$,
+\[
+         r_{\rm f}=\sup_a(r_a+1)+j
+                      \le\omega\cdot\xi+j.
+\]
+The lower bound is \eqref{eq:obs}.
+
+For sharpness construct, by induction on $\xi$, a tree with
+question rank $\xi$ and full rank $\omega\cdot\xi$. Use a leaf
+at zero. At $\xi=\eta+1$ ask for $a$, perform $a$ private steps
+and enter the tree for $\eta$. The full rank is
+$\sup_a(\omega\cdot\eta+a+1)=\omega\cdot\xi$.
+At a nonzero limit, take a question whose answers enter the
+trees for a countable cofinal sequence below $\xi$. Continuity
+of left multiplication by $\omega$ gives the asserted full rank.
+Finally prepend $j$ private steps for arbitrary finite $j$.
+\end{proof}
+
+For example, if a nonzero limit $\Lambda$ satisfies
+$\omega\cdot\Lambda=\Lambda$, and the question ranks are cofinal
+in it and strictly below it, then the full ranks have the same
+properties. In fact, if the question rank of one tree is a nonzero
+$\xi$ with $\omega\cdot\xi=\xi$, the first question has full
+rank exactly $\xi$. The rank at launch is $\xi+j$ for $j$ initial
+private steps. These conclusions need finiteness of the private
+stretches, which must first be proved. The converse implication
+from a well-founded question tree to termination fails if a
+private computation can run forever.
+
+\subsection{Finding the first failed comparison}\label{sec:task}
+
+Consider the reader of Theorem~\ref{th:reader}. It queries a
+total function $f$ in order, stopping at the first $j$ with
+$f(j+1)\not<_D f(j)$. We can use the value just read as a
+certificate. Write $\pos_D(x)$ for the position of $x$ in $D$.
+
+\begin{proof}[Proof of Theorem~\ref{th:reader}]
+Label the root $\high$, a nonempty descending prefix ending at $x$
+by $\pt x$, and a failure by $\low$. These labels decrease.
+The table meets every smaller request $d$.
+\[
+\begin{array}{ccll}
+\toprule
+\text{Current label} & \text{Request} & \text{Reply to give} &
+      \text{New label}\\
+\midrule
+\high & \pt y & y & \pt y \\
+\high & \low & 0 & \pt 0 \\
+\pt x & \pt y\quad (y<_D x) & y & \pt y \\
+\pt x & \low & x & \low \\
+\bottomrule
+\end{array}
+\]
+In the second line the first read cannot yet fail, but any legal
+first reply suffices. In the last line equality ends the descent.
+Thus every request is met or exceeded. The argument of
+Proposition~\ref{prop:cover} gives exactness at every node and
+converts any proposed labelling into a comparison, using just
+the table along each path. Conversely, pull the reader labels
+back along a comparison. Both operations are primitive recursive
+in the data. The values after $x$ and at the root are respectively
+\[
+                    1+\pos_D(x),\qquad 1+\otp(D)=\otp(D),
+\]
+where the equality uses the infinite carrier.
+\end{proof}
+
+This connects \eqref{eq:wo} with \eqref{eq:sandwich} and gives
+a concrete version of the obstruction in Theorem~\ref{th:main}.
+If $D$ is the ordinary order, $\low,\pt n,\high$ have values
+$0,n+1,\omega$. Thus an oracle computes a comparison from $P_C$
+into this reader exactly when it decides $C$. There is no
+difficulty in computing the rank of the reader itself.
+
+Put $0$ above the positive integers in their ordinary order. We
+can change the rank by varying what the strategy may ask, while
+requiring the first failure throughout.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Rule for reading & Rank\\
+\midrule
+Chronological, one entry at a time & $\omega+1$\\
+Best choice of one position at a time & $\omega$\\
+Best choice of a finite list at a time & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the second row ask for $f(1)$ first. If it is zero, edge
+zero fails. If it is $m>0$, ask for $f(0)$ and at most $m$ more
+entries. Thus each first answer leaves a finite bound. For the
+third row ask for positions $0,1$ together, and if they descend
+with last value $m$, ask for positions $2$ through $m+1$ together.
+
+Here are the lower bounds, valid even if any failure suffices.
+No fixed finite number $h$ of single reads will do. Maintain
+strict descent on the distinct positions read so far. Use the
+virtual endpoints $2^{h+3}$ and $0$ as numerical bounds, and
+answer each new position by the midpoint of the gap between its
+neighbors in the ordered list of positions. Repeated positions
+keep their values. There is room for $h+2$ insertions with all
+values positive. If the strategy returns $j$, also insert $j,j+1$
+where necessary. Extend the finite table arbitrarily to a total
+function. The returned pair descends. This contradicts correctness
+and excludes every finite rank. A single batch is a fixed finite
+list, so the same argument excludes rank one for batching.
+
+When a proof is the output, its assumptions matter. One useful
+requirement is a proof for an arbitrary graph variable $X$ using
+only true recorded facts $\seq{i,f(i)}\in X$. If the conclusion
+exhibits a failed adjacent pair in $X$, soundness implies the
+existence of such a pair already in the finite table, by interpreting
+$X$ as exactly that table. If $X$ is assumed to be the
+graph of a total function, the original well-ordering proof
+already supplies the existential conclusion
+without a single recorded cell. An argument passing from proof
+outputs to a read lower bound must rule out this possibility.
+
+
+\section{What can be proved in the base?}\label{sec:base}
+
+So far the metatheory has justified descent and the operations on
+the trees. To use the analysis inside arithmetic we must choose
+an arithmetic language for these operations and specify what we
+ask it to prove. Start with a single sequence of numerical
+labels.
+
+\subsection{A reduction of inconsistency}
+
+Fix a primitive-recursive check $\operatorname{Bad}_T(p)$
+for a derivation of a particular contradiction in $T$ and put
+$\Con(T)\equiv\forall p\,\neg\operatorname{Bad}_T(p)$. Let $D$ be a primitive-recursive
+presentation, with $u\prec_D v$ including legality of both codes.
+Take a base $B$ able to express the following formulas and to
+reason with the defining equations of the check and the other
+primitive-recursive maps. A numerical
+reduction supplies a primitive-recursive function $F$ and a proof
+\begin{equation}\label{eq:bad}
+ B\vdash \operatorname{Bad}_T(p)\ \longrightarrow\
+                         F(p,n+1)\prec_D F(p,n).
+\end{equation}
+Free variables in a displayed derivability assertion are arbitrary.
+For a quantifier-free presentation of primitive recursive arithmetic
+this is a derivation of the open formula. Statements with unbounded
+quantifiers below use a first-order base or the indicated
+quantified extension.
+
+The additional principle needed by this reduction can be quite
+specific. Put
+\[
+ \operatorname{Stop}_D(F)\ \equiv\
+    \forall p\,\exists n\,\neg\bigl(F(p,n+1)\prec_D F(p,n)\bigr).
+\]
+Then $B+\operatorname{Stop}_D(F)\vdash\Con(T)$, by applying
+\eqref{eq:bad} to the $n$ supplied for a purported proof $p$.
+In a setting which can form the graph of each such sequence,
+$\WO(D)$ supplies this stopping principle. Only the indicated
+family of sequences occurs in the proof.
+
+One can even arrange that the stopping principle for the
+particular map is equivalent to $\Con(T)$. Let $B$ prove
+irreflexivity at a fixed code $c$, and replace $F(p,n)$ by $c$
+when $p$ fails the contradiction test. Under $\Con(T)$ the modified
+sequence then fails to descend at its first step, for each $p$.
+Under $\neg\Con(T)$ one sequence descends forever by
+\eqref{eq:bad}. This explains why a reversal for a specially
+chosen stopping principle may tell us very little about the full
+well-ordering assertion.
+
+For a concrete route to \eqref{eq:bad}, let $s(p,0)$ be a
+compiled initial state and $s(p,n+1)$ its update with a fixed
+legal default choice. If $B$ proves initialization, preservation
+of an invariant, progress for contradictory sources and strict
+descent, induction for the invariant gives \eqref{eq:bad} with
+$F(p,n)=b(s(p,n))$. For $\PRA$ one must justify the induction
+used here, for example with a primitive-recursive invariant
+expressed by an equation. Merely proving that the transition
+functions are primitive recursive provides none of the four
+derivations.
+
+\paragraph{How much induction suffices?}
+Work now in a classical first-order base with symbols and
+defining equations for the primitive-recursive functions.
+Let $\mathsf{TI}_D(\Pi^0_1)$ denote transfinite induction along
+$D$ for $\Pi^0_1$ formulas with number parameters. An instance
+says that a property holds throughout the domain if it holds at
+each point whenever it holds at all smaller points.
+
+\begin{proposition}[Stopping and witnesses]\label{prop:induction}
+For any primitive-recursive $F$, the theory
+$B+\mathsf{TI}_D(\Pi^0_1)$ proves $\operatorname{Stop}_D(F)$.
+In particular it proves $\Con(T)$ given \eqref{eq:bad}.
+For a primitive-recursive relation $R$, suppose instead that we
+have primitive-recursive $F,H$ and
+\begin{equation}\label{eq:witness}
+ B\vdash F(x,n+1)\prec_D F(x,n)\ \lor\ R(x,H(x,n)).
+\end{equation}
+Then $B+\mathsf{TI}_D(\Pi^0_1)$ proves $\forall x\,\exists y\,R(x,y)$.
+\end{proposition}
+
+\begin{proof}
+Fix $x$ and suppose the sequence descends at every step. Apply
+induction to the single property
+\[
+              A_x(a)\quad\equiv\quad\forall n\, F(x,n)\ne a .
+\]
+If $F(x,n)=a$, the next value is a smaller point at which
+$A_x$ fails. This proves progressiveness. Induction gives
+$A_x(F(x,0))$, a contradiction since $F(x,0)$ is in the domain.
+At a stage $n$ where descent fails, \eqref{eq:witness} supplies
+the witness $H(x,n)$.
+\end{proof}
+
+Thus if every $T$-proof in this fragment yields
+\eqref{eq:witness} over the same base and order, every such
+theorem transfers to $B+\mathsf{TI}_D(\Pi^0_1)$. A proof of
+\eqref{eq:bad} alone specifies what happens on a proposed
+contradiction. To carry out the transfer we need the statement
+about what a stopped computation returns.
+
+\subsection{Canonicity and the proof of well-foundedness}\label{sec:internal}
+
+Even a comparison which is computable in the ordinary natural
+numbers may fail to be justified in the proposed base.
+Here is a version of the presentation phenomenon associated
+with Kreisel, discussed by Beklemishev \cite[p.~105]{pathology}.
+
+\begin{example}[The usual order with a conditional tail]\label{ex:tail}
+Let $T$ be a consistent recursively axiomatized extension of
+$\ACA$ with a conventional primitive-recursive proof check.
+Write $K(i)$ for the assertion that some $p\le i$ passes its
+contradiction check. Define a primitive-recursive comparison
+on $\N$ by
+\[
+ x\triangleleft y\quad\Longleftrightarrow\quad
+ (x<y\ \land\ \neg K(x))\ \lor\ (y<x\ \land\ K(y)).
+\]
+Before the first contradiction code, the numbers have their
+ordinary order. If there is such a code, the tail from that
+code onwards is reversed and lies above the initial part. This
+description proves linearity in $\ACA$. Moreover
+\begin{equation}\label{eq:tail}
+             \ACA\vdash \WO(\triangleleft)\leftrightarrow\Con(T).
+\end{equation}
+Under consistency the relation is $<$. Given any contradiction
+code $p$, the sequence $p,p+1,p+2,\ldots$ descends.
+
+Externally the identity is an isomorphism with the ordinary
+order. Internally $T$ cannot prove $\WO(\triangleleft)$ by the
+second incompleteness theorem \cite[Theorem~3.1]{visser}.
+It cannot even prove that the identity preserves the comparison
+from $\triangleleft$ to $<$, since that would suffice.
+\end{example}
+
+Theorem~\ref{th:copy} obstructed the computation of an embedding.
+Here a program for the embedding is already in hand. The missing
+step is a proof in $T$ of what that program does. This is one
+reason to ask how order formation and comparison are justified,
+even for an order of familiar type.
+
+\begin{corollary}[Provable initial segments]\label{cor:segments}
+Let $T$ be as in Example~\ref{ex:tail}, and let $L$ be a
+primitive-recursive presentation of type $\Lambda$ with
+$\omega+\Lambda=\Lambda$. Suppose $T$ proves $\WO(L_{<a})$
+for each $a$ in $L$. There are two presentations of $\Lambda$
+on the same domain with the same comparison in the standard
+numbers. For the first, $T$ proves well-foundedness of each
+proper segment cut at a point. For the second it does so
+at exactly the finite positions.
+\end{corollary}
+
+\begin{proof}
+Use tagged sums with $L$ as the second summand. Put the ordinary
+order on $\N$ first in one sum and $\triangleleft$ first in the
+other. In the first sum, a descending sequence either stays in
+the second summand or has a tail in the first. This reasoning in
+$\ACA$, applied to the relevant cut, suffices by hypothesis.
+In the second sum every cut at a point of $L$ contains the whole
+conditional order. A proof for any such cut would prove
+$\WO(\triangleleft)$ in $T$. At each fixed standard numeral
+$\bar m$ in the first summand, however, $\ACA$ verifies the
+true bounded computation $\neg K(\bar m)$. The segment below
+$\bar m$ is then provably the ordinary finite one. Consistency
+gives the external equality of the two comparisons.
+\end{proof}
+
+For example one may take $L$ to consist of $\omega$ consecutive
+copies of $\omega$. The same argument applies at a theory's
+well-order ordinal whenever the stated segment hypothesis holds.
+Even the literal order on the standard numbers can therefore
+carry different information as a formula inside the theory.
+
+\subsection{Reflection, conservation and reversal}\label{sec:logic}
+
+Reflection for a class $\Gamma$ asserts the correctness of
+theorems of that class. A metatheorem about truth in a fixed
+model and a derivation in $B$ of a reflection scheme have different
+uses. For example, take formulas $\forall x\,R(e,x)$ with a
+fixed primitive-recursive test $R$. To derive their reflection
+in $B$ it suffices to have a stopping principle and a derivation
+of
+\begin{equation}\label{eq:reflection}
+\begin{split}
+ B\vdash\ &\Prf_T(p,\ulcorner\forall x\,R(\bar e,x)\urcorner)
+                 \land\neg R(e,m)\\
+       &\qquad\longrightarrow\
+       F(e,p,m,n+1)\prec_D F(e,p,m,n).
+\end{split}
+\end{equation}
+Here the formula code is obtained by numeral substitution.
+Apply stopping for each triple $(e,p,m)$. This removes every
+counterexample $m$. One way to get \eqref{eq:reflection} from
+\eqref{eq:bad} is to give a base-verified procedure for deriving
+$\neg R(\bar e,\bar m)$ in $T$ on negative instances and combining
+it with the given proof by instantiation and cut. The verification
+of this procedure is the additional argument.
+
+Conservation asks about a pair of theories. Fix a common fragment
+$\Gamma$. The assertion
+\begin{equation}\label{eq:conserve}
+  \varphi\in\Gamma,\quad U\vdash\varphi
+                     \quad\Longrightarrow\quad T\vdash\varphi
+\end{equation}
+expresses inclusion of consequences, usually called
+$\Gamma$-conservation when $U$ extends $T$. For decidable proof
+checks we can again find a target proof by search. A stronger
+form gives a primitive-recursive $\pi$ with
+\begin{equation}\label{eq:translate}
+ B\vdash
+ \varphi\in\Gamma\land\Prf_U(p,\varphi)
+                \longrightarrow \Prf_T(\pi(p),\varphi).
+\end{equation}
+Rathjen and Toppel \cite[Definition~2.7 and Remarks~2.8--2.9]{toppel}
+use $B=\PRA$ in their definition of proof-theoretical reduction,
+with both theories containing $\PRA$ directly or by translation
+and a primitive-recursive common fragment containing the closed
+equations of $\PRA$. Under soundness of the verification in the
+standard numbers, \eqref{eq:translate} implies \eqref{eq:conserve}.
+If $B$ proves that the common contradiction belongs to $\Gamma$,
+instantiation also gives $B\vdash\Con(T)\to\Con(U)$.
+
+A reversal over $B$ for two principles $\Prin,\Qual$ asks for
+derivations in both directions over that base. If these are
+schemes one must specify their instances. Given proofs of each
+$\Qual$-instance in $B+\Prin$, take a $B+\Qual$ proof, list the
+instances it uses with multiplicities and substitute the
+corresponding derivations. When the calculus permits this contextual
+substitution, the result is a $B+\Prin$ proof of the same conclusion.
+If both substitution and the instance assignment are primitive
+recursive, the construction is primitive recursive. To obtain
+\eqref{eq:translate} one must verify the construction in the
+specified base. A reverse set of instance proofs yields the
+opposite translation.
+
+
+\subsection{A comparison that the ordinal does determine}\label{sec:walsh}
+
+If $\Gamma$ contains the relevant well-ordering sentences,
+\eqref{eq:conserve} implies $\pord U\le\pord T$ for the same
+presentations. How far can one reverse this inference?
+
+For this question use the ordinary $\Pi^1_1$ ordinal for
+primitive-recursive linear orders in the sense of Walsh
+\cite[Definition~1.1]{walsh}. The example is particularly simple
+for
+\[
+                 T=\ACA,\qquad U=T+\Con(T).
+\]
+The added axiom is true and arithmetic, so it can also be written
+as a true $\Sigma^1_1$ sentence. Kreisel's theorem
+\cite[Theorem~1.2 and Proposition~2.1]{walsh} gives
+$\pord U=\pord T$. Yet $\Con(T)$ is itself a $\Pi^0_1$ sentence
+proving failure of $\Pi^0_1$-conservation, by second incompleteness.
+Example~\ref{ex:tail} supplies even a \emph{particular presentation}
+of a well-order whose well-foundedness $U$ proves and $T$ does
+not. Equality of the suprema allows the two theories to obtain
+a given order type from different presentations.
+
+There is an exact positive statement. Write $T\vdash^*\varphi$
+if $T+\psi\vdash\varphi$ for some true $\Sigma^1_1$ sentence
+$\psi$, which may depend on $\varphi$. Write
+$\RFN_{\Pi^1_1}(T)$ for uniform $\Pi^1_1$ reflection using
+ordinary provability in $T$ and the partial truth definition
+for this class.
+
+\begin{theorem}[Walsh {\cite[Theorem~1.10]{walsh}}]\label{th:walsh}
+For $\Pi^1_1$-sound arithmetically definable extensions $U,T$
+of $\ACA$, the following are equivalent.
+\begin{enumerate}
+\item $\pord U\le\pord T$.
+\item For every $\Pi^1_1$ sentence $\varphi$, if $U\vdash^*\varphi$
+then $T\vdash^*\varphi$.
+\item $\ACA\vdash^*
+       \bigl(\RFN_{\Pi^1_1}(T)\to\RFN_{\Pi^1_1}(U)\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+In the displayed example the second clause is transparent. Conjoin
+$\Con(T)$ to the auxiliary truth used by a proof in $U$. More
+generally, the passage from clause 2 to clause 1 follows by applying
+clause 2 to each well-ordering sentence and then Kreisel's theorem
+to remove the auxiliary truth at the level of order types. The
+substantial converse in Walsh's theorem explains why specifying
+exactly which additional truths are allowed in a comparison pays
+off.
+
+One can also measure a theory by the rank of a relation on theories.
+Pakhomov and Walsh \cite[Definitions~1.1 and 1.3, Theorems~1.2
+and~1.4]{pw} put $V$ below $T$ when $T$ proves
+$\RFN_{\Pi^1_1}(V)$. On $\Pi^1_1$-sound recursively enumerable
+extensions of $\ACA$ this relation is well-founded. For such a
+$T$ extending $\mathsf{ACA}_0^+$, which adds the existence of the
+$\omega$th jump of each set, the rank of $T$ in that ordering
+equals $\pord T$. This is a comparison theorem between two
+independently defined ranks. It shows why it is useful to retain
+the definition of each even when their values agree.
+
+
+
+
+\paragraph{A numerical clock that separates equal ordinal norms.}
+The preceding example is a separation by an arithmetic consistency
+sentence. We can make the difference computational without choosing a
+higher-order proof compiler. Fix a standard machine numbering and let
+$\mathrm{PT}(T)$ be the extensional unary functions having an
+implementation whose totality $T$ proves. A literal Goodstein clock
+provides the first of two strict separations at the same ordinal norm.
+
+\begin{proposition}\label{prop:goodstein-separator}
+Put $A=\ACA$. There is an explicit primitive-recursive first-zero
+graph for a numerical clock $L$, whose totality is a true arithmetic
+sentence $C$, such that
+\[
+ \mathrm{PT}(A)\subsetneq \mathrm{PT}(A+C)
+                 \subsetneq\mathrm{PT}(A+\Omega(A)),
+ \qquad
+ \pord A=\pord{A+C}=\pord{A+\Omega(A)}=\varepsilon_0.
+\]
+Here $\Omega(A)$ asserts the existence of one ordinary countable coded
+$\omega$-model of $A$ together with its coded full compositional
+satisfaction relation. No prescribed seed set or $\beta$-correctness is
+required.
+\end{proposition}
+\begin{proof}
+For input $n$ put $b=n+2$, $T_b(0)=1$, $T_b(i+1)=b^{T_b(i)}$ and
+start the standard hereditary Goodstein process at $T_b(n+1)$ in
+base $b$. Each move changes every occurrence of the current base to
+the next base in canonical hereditary normal form, and then subtracts
+one. Let $L(n)$ be the first zero index. The bounded simulator,
+frozen at zero, is primitive recursive: greedy exponential normal
+form uses a bounded search for the largest exponent, followed by
+course-of-values recursion on the exponent and remainder, both
+smaller than a positive input. This supplies the first-zero graph
+and its totality sentence $C$.
+
+Write $\omega_0=1$, $\omega_{j+1}=\omega^{\omega_j}$. The initial
+hereditary ordinal term is $\omega_{n+1}$. In the Hardy convention
+$H_0(x)=x$, $H_\alpha(x)=H_{\alpha[x]}(x+1)$ for $\alpha>0$,
+Fern\'andez-Duque and Weiermann's length bound
+\cite[Theorem~7.16]{goodsteinwalk} gives
+\[
+ H_{\omega_{n+1}}(n+2)\le L(n)+n+2
+             \le H_{\omega_{n+1}}(n+3).
+\]
+If $f\in\mathrm{PT}(A)$, arithmetic conservativity over $\PA$ gives
+some $I\Sigma_k$ proving totality of $u\mapsto f(\max(0,u-2))+u+1$.
+The Hardy domination
+theorem and its ordinal comparison with the displayed tower
+\cite[Theorems~7.5(2), 7.6(2)]{goodsteinwalk} yield, for sufficiently
+large $n$, $f(n)+n+3<H_{\omega_{n+1}}(n+2)$. Thus the actual first-zero
+clock eventually exceeds every function in $\mathrm{PT}(A)$, and
+$L\in\mathrm{PT}(A+C)\setminus\mathrm{PT}(A)$.
+
+We explain why the single coded model suffices to establish $C$ in
+the third theory. Let $D_0$ be a singleton well-order and let
+$D_{j+1}$ consist of finite weakly decreasing lists from $D_j$, with
+lexicographic comparison, proper prefixes smaller. These orders have
+uniform primitive-recursive syntax and comparison and external types
+$\omega_j$. In $A$ one proves uniformly that $\WO(D_j)$ implies
+$\WO(D_{j+1})$. Given a descending sequence of lists, a stable prefix
+forces a nonincreasing sequence of next entries. After a prefix has
+stabilized, no later list can end at that prefix: the next strictly
+smaller list could not still extend it. The sequence of next entries must
+stabilize by $\WO(D_j)$; otherwise the successive drops, formed by
+arithmetic comprehension, give a descent. Each length has a unique stabilized prefix: two alleged
+prefixes of that length must agree on any list after both
+stabilization times. Arithmetic induction on prefix length
+proves $\forall k\exists!p\,\mathsf{Stab}(k,p)$ for the arithmetical
+stabilization predicate. Arithmetical comprehension then forms
+the graph of the unique infinite sequence of stable entries. This sequence must itself drop infinitely often: if it were
+constant from some position, take an actual list after that prefix
+stabilizes and a later list with a stabilized prefix longer than that
+list. The latter cannot be smaller. This proves the uniform implication.
+The usual hereditary ordinal readout decreases at every positive
+Goodstein step; the terms of the run from input $n$ lie in $D_{n+2}$.
+Indeed the initial tower is in that alphabet, the alphabets embed
+initially in successive ones, base change retains the formal ordinal,
+and subtracting one strictly decreases it in the same alphabet.
+These are bounded syntax and arithmetic induction arguments.
+A nonterminating run would give an arithmetic descent in $D_{n+2}$.
+
+Inside $A+\Omega(A)$ the model's satisfaction real verifies the base
+well-order, the quantified closure implication and the implication
+from $\WO(D_{n+2})$ to the $n$th first-zero assertion. Arithmetic
+induction on the encoded satisfaction statements now gives every
+$D_j$ well founded \emph{in that model}. Hence the model satisfies
+$C$, which is arithmetic and transfers to the shared numbers. No
+ambient induction on the well-ordering formulas has been used. The
+induction predicate is arithmetic satisfaction of the fixed formula
+$\WO(D_j)$ with number assignment $j$. Arithmetic absoluteness follows
+from compositional satisfaction over the shared number operations and
+applies uniformly to the fixed formula expressing totality of program $e$.
+
+The same coded model is therefore a model of $S=A+C$. Its satisfaction
+relation gives a soundness induction for arbitrary finite proofs in
+$S$. On input $n$ the third theory can consequently run every program
+with a proof, both codes at most $n$, of unary totality in $S$; take
+one more than the maximum output at input $n$ (empty maximum zero).
+The finite box halts, and it eventually includes the fixed program and
+proof pair of every $f\in\mathrm{PT}(S)$. This supplies the second strict
+separation. Unlike the first clock, this second witness explicitly
+uses a proof verifier.
+
+Finally $C$ is true arithmetic and $\Omega(A)$ is true $\Sigma^1_1$:
+the roster and satisfaction relation can be bundled in a single real.
+Kreisel's invariance theorem as above gives the three equal scalar
+well-ordering norms. This assertion concerns the ordinary supremum,
+not equality of the theories' individual arithmetic consequences.
+\end{proof}
+
+In this example the ordinal is fixed, while one actual descent clock
+and then a single model-based reflection certificate change the
+available computations. This is a concrete reason to record both the
+ordinal calibration and the effective work supplied by an analysis.
+
+\section{Reading an analysis across its constructions}\label{sec:matrix}
+
+Consider the following use of an ordinal analysis. We have a
+well-ordering proof and want to run the program extracted from it.
+The next proof in our argument needs, for every smaller rank,
+a source derivation whose computation realizes that rank.
+Which theorem in the analysis should we look for?
+
+Figure~\ref{fig:relations} organizes the relevant implications.
+The upper edge of the ordinal interval comes from a bound on
+\emph{all} inputs. Its lower edge may be established either by a
+construction or by an obstruction applying to \emph{every} correct
+strategy. The two lower arguments serve different purposes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+  claim/.style={draw=ink,rounded corners=2pt,align=center,
+       text width=3.65cm,minimum height=1.04cm,inner sep=3pt,
+       font=\small},
+  impl/.style={->,draw=ink,line width=.7pt},
+  note/.style={font=\scriptsize,align=center,fill=white,inner sep=1.5pt}]
+\node[claim] (selector) at (0,0) {Effective selection\\of exact ranks};
+\node[claim] (exact) at (0,-1.95) {Every requested\\rank occurs};
+\node[claim] (forced) at (9.6,0) {Cofinal minimum\\strategy ranks};
+\node[claim] (compiled) at (4.8,-1.95) {For each $\xi<\Lambda$\\some $r(p)\ge\xi$};
+\node[claim] (upper) at (9.6,-1.95) {For every input $p$\\we have $r(p)<\Lambda$};
+\node[claim,fill=ink!5,text width=5.5cm] (sup) at (7.2,-3.98)
+  {The supremum of the execution\\ranks is the proposed limit};
+\draw[impl] (selector.south)--(exact.north);
+\draw[impl] (exact.east)--(compiled.west);
+\draw[impl] (forced.west) -| node[note,pos=.32,above] {correct compiler} (compiled.north);
+\draw[draw=ink,line width=.7pt] (compiled.south)--++(0,-.42) coordinate (join) -|
+       (upper.south);
+\draw[impl] (sup.north |- join)--(sup.north);
+\end{tikzpicture}
+\caption{Two ways to obtain the lower bound. The requests range
+over a cofinal set of names below a fixed limit. Each task has
+an admitted proof. All ranks use
+one observation, or the finer one justified in
+Proposition~\ref{prop:sharp}. The joined lines at the bottom
+require both hypotheses.}
+\label{fig:relations}
+\end{figure}
+
+\subsection{Different upper bounds}\label{sec:upper}
+
+The infinitary analysis of $\PA$ in \S\ref{sec:intro} supplies
+a cut-free proof of bounded height. In Avigad's analysis of
+$\PRA(f)$ \cite[\S4 and Theorem~7.9]{avigad}, the upper bound
+$\omega^\omega$ concerns iterative witness procedures for
+$\Sigma_1(f)$ demands. The ordinal test guards another iteration,
+which can ask for an oracle value. The assertion about completed
+runs says that the returned value is a witness. In using this
+result one retains the distinction in his \S4 between the
+formulation with a coded extraction verified in arithmetic and
+the informal assertion used in the later theorems, with
+formalizability understood. Neither height of a derivation nor
+an upper bound on an iteration directly gives the exact ranks
+of the procedures in a compiler's image.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}Yccc@{}}
+\toprule
+Property in the indicated presentation &
+ $Q$ & $P_C$ & Variant in Remark~\ref{rem:sharp}\\
+\midrule
+Root rank $\omega$ & Yes & Yes & Yes\\
+Computable comparison into $Q$ & Yes & No & Yes\\
+Computable labelling sharp at the root in standard $\omega+1$ & Yes & No & Yes\\
+Computable exact ranks in standard $\omega+1$ & Yes & No & No\\
+Computable labelling sharp at the root in some copy & Yes & Yes & Yes\\
+\bottomrule
+\end{tabularx}
+\caption{Effectiveness, precision and presentation for a
+noncomputable, computably enumerable $C$. In the last row
+the copy of $\omega+1$ must be computably presented.
+A negative entry
+asserts impossibility in the indicated presentation. Compare
+rows three and four for precision and rows three and five for
+presentation.
+Theorem~\ref{th:main}, Proposition~\ref{prop:one} and
+Theorem~\ref{th:copy} give the entries.}
+\label{tab:degrees}
+\end{table}
+
+\subsection{Theories and representations in this edition}
+
+A comparison of capabilities should name the theory \emph{and}
+the representation being used. The table below records mathematical
+coverage, not the number of formalized Lean theorems. Its columns
+refer to effective order codes and external well-foundedness
+(Code), a specified proof transformation (Reduce), exact
+well-order calibration (Norm), weak-base reduction (Base),
+and a descent law for an actual execution (Run).
+A check denotes an established result at the indicated scope,
+a question mark denotes a contract not assessed here, and a
+dash denotes a contract not inherent in that presentation.
+Here Base means a numerical reduction of contradiction formalizable
+in a stated weak arithmetic, not an implementation-specific Lean
+interface. A question mark in the classical rows means that the
+exact weak-base formulation is not compared here, not that the
+classical proof-theoretic reduction is missing. Run includes ordinary
+ordinal-decreasing proof reduction as well as interactive execution;
+it does not assert equal implementation costs. The classical entries follow
+\cite{gentzen,simpson,buchholz,sieg,schuette}; the detailed
+mathematical and checked-source tables appear in \cite{matrix}.
+
+Tables~\ref{tab:classical-capabilities} and~\ref{tab:theories}
+in the appendix give a compact comparison. The detailed catalogue
+is available in the linked capability index~\cite{matrix}.
+
+The graded clock articles construct the operational order and
+identify its supremum with that of the provable well-orders
+of finite-order arithmetic~\cite{op}. Proofs are compiled into
+typed functional programs with a query operation, but the
+clock's legal moves have an independent definition: they do
+not check for derivability. A structural restriction to the arrow-only fragment gives
+$\varepsilon_0$~\cite{arrow}. Separately Article~2 proves that the
+stored-fold reader protocol for the arithmetical proof fragment,
+with its selected finite-resource policy and unchanged reply digits,
+has the same supremum $\varepsilon_0$. The source proof translation,
+including its checked admission and static recursor cap, is implemented
+in the arithmetic reader package~\cite{pa-reader}; the exact ordinal
+calibration is a mathematical theorem, not a kernel-computed ordinal.
+A parameter-free reader restriction gives
+$\psi_0(\Omega_\omega)$, the classical ordinal of
+$\Pi^1_1\text{-}\mathsf{CA}_0$; the upper bound covers all
+well-typed readers, rather than an enumeration of source
+proofs~\cite{paramfree}.
+This illustrates how to share capabilities without claiming that
+a weaker theory has inherited the stronger theory's ordinal.
+A proof translation sends an admitted smaller proof to the actual larger
+proof; compilation then acts on that image. A restriction of the concrete
+step and reply relations must preserve the designated fragment's
+well-typed programs and progress. An exact upper bound for the larger
+order transfers as an upper bound, whereas cofinality at the smaller
+ceiling is a new mathematical obligation. The granular capability interface
+\cite{matrix} distinguishes proof-data translation, exact syntactic
+admission, the shared source compiler, preservation and reflection of
+judgments, and the retained step and reply laws. It also separates existential cut
+exhaustion from cofinal attainment and the new exact-rank selector
+contract, parametrized by the evidence that realizes the selection
+function. Its scope is explained
+in Article~7, not inferred from a theory-name inclusion.
+
+The algebraic articles use an intrinsic order on binary-tree
+left-distributive charts~\cite{algebra}. Their multiplication
+and rank laws give a different representation of descent.
+The collapsing construction gives finite terms and structural
+comparison rules~\cite{collapse}; its clock and typed encodings
+use the earlier calibrated strength bounds, while its pure orbit
+algebra gives a separate expression grammar with direct majorization
+and realization theorems. Equal suprema do not alone prove that the
+representations can simulate one another at exactly the same
+rank. Nor does the collapse claim to locate the full
+second-order ordinal among previously standard named ordinals.
+
+Arai~\cite[Sects.~2--3, 8]{arai} has announced a collapsing-function
+analysis of second-order arithmetic with dependent choice via
+set theories with collection. The distinction in choice schemes
+does not itself change the well-order norm: the constructible
+interpretation gives $\Pi^1_1$ conservation of the dependent-choice
+extension over $\Z_2$ (for example, use Montalb\'an and Shore
+\cite[Proposition~1.4]{montalbanshore} on the stronger interpreted
+set theory without power set). A successful traditional exact
+analysis of that norm would thus locate our $\alpha_2$ among ordinal
+functions. His announced calculation is not a premise of ours. Towsner~\cite[Sects.~3--5]{towsner}
+uses local transformations on infinitary proof trees, iterated
+at higher function types to address second-order quantification.
+The cited version describes bounds qualitatively rather than
+calculating an explicit system of ordinal names. Our emphasis is
+the finitary numerical dialogue, calibrated all-legal histories,
+and compilation into the particular clock or algebra. None of
+our results depends on either announced analysis.
+
+The lower bounds on readers in the companion articles concern
+every correct strategy, not just the compiler chosen for
+a proof. This distinction matters: an implementation could
+artificially insert irrelevant delays to enlarge its rank.
+A lower bound on all correct strategies identifies a
+difficulty of the demand itself. The comparisons in this paper
+then explain which operations can be transferred between
+different presentations of the same strength.
+
+\section{Limits on possible capabilities}\label{sec:obstructions}
+
+Some attractive requirements are not merely difficult to meet. They
+contradict calibration, computability, or the meaning of the execution
+relation. These obstructions are useful when comparing analyses: they
+show which apparent gaps should be closed and which questions should
+instead be weakened. Throughout, a claim of impossibility has the
+parameters of the proposed capability fixed. It does not mean that an
+analysis with a different order, resource measure or translation is
+impossible.
+
+\subsection{One proof cannot justify a cofinal family internally}
+
+\begin{proposition}[The ceiling is not a provable cut]\label{prop:ceiling-obstruction}
+Let $T$ be a $\Pi^1_1$-sound theory extending $\ACA$, and let
+$\Lambda=\pord T$ be its supremum of provable primitive-recursive
+well-orders. No primitive-recursive presentation of type $\Lambda$
+is provably well-founded in $T$.
+\end{proposition}
+\begin{proof}
+If $T$ proved $\WO(L)$ for such a presentation $L$, it would also
+prove $\WO(L+1)$. A descending sequence in $L+1$ has a tail in
+$L$, and the construction of the extended comparison is
+primitive recursive. The type $\Lambda+1$ of the result
+contradicts the defining supremum. With the convention of orders on
+all of $\N$, first take the least unused code for the new greatest
+element and move the original codes by a recursive renumbering.
+Equivalently use a spare tag for the new element.
+\end{proof}
+In particular one should not ask for unconditional well-foundedness
+of an exact ceiling in the theory being analysed. The proper
+requirements are proofs of the specified proper cuts, or an implication
+from a separately stated well-ordering principle in a chosen base.
+
+\begin{proposition}[Uniform closure bounds a grammar]\label{prop:grammar-obstruction}
+Suppose a numerical grammar has a uniformly decidable syntax,
+and an effective interpretation which sends each valid order
+expression $e$ to a recursive order $D_e$. Suppose $T$ proves,
+with one fixed formula and with $e$ quantified over the natural
+numbers, totality of the interpretation and
+$\WO(D_e)$ whenever $e$ is valid. Then
+\[
+                  \sup_e \otp(D_e)<\Lambda.
+\]
+\end{proposition}
+\begin{proof}
+Form the ordered sum of the $D_e$ in increasing numerical code
+order, taking an empty summand at every invalid code. This is a
+recursive presentation. In $T$, an infinite descending sequence
+in it must have a nonincreasing sequence of numerical summand
+indices. Such a sequence eventually stabilizes. Its stabilized
+tail would descend in one $D_e$, contradicting the uniform
+well-foundedness assertion.
+
+To use primitive-recursive presentations, replace a valid
+element with its numerical code $n$ together with the canonical
+first-halting computation record for the domain tests up to $n$
+and the comparison tests on pairs up to $n$. Checking a finite
+record, including determinism and the first-halt condition, is
+primitive recursive. Each valid element has exactly one record;
+comparison uses the record of the larger underlying numerical
+code. The assumed uniform totality proves in $T$ that these
+records exist. On all natural numbers, if required, place
+invalid codes as an initial block in numerical order. This
+retains a provably well-founded presentation, of type at least
+that of the sum. Proposition~\ref{prop:ceiling-obstruction}
+and the same successor argument bound its type strictly below
+$\Lambda$. The sum bounds every $\otp(D_e)$.
+\end{proof}
+
+For example, let a grammar have three fixed sorts: orders, dilators
+and operators on dilators. Suppose each constructor is effective
+and its preservation theorem is uniform in numerical codes for
+the arguments, with three fixed semantic formulas. Provided that $T$ has induction for the complexity of the
+simultaneous semantic assertion, structural induction on expression
+size proves all three preservation assertions simultaneously.
+This qualification is essential in weak theories. In the
+construction of Proposition~\ref{prop:goodstein-separator},
+$\mathsf{ACA}_0$ proves the uniform implication
+$\WO(D_j)\to\WO(D_{j+1})$ and each fixed instance of $\WO(D_j)$,
+where $D_{j+1}=\omega^{D_j}$ and $D_0=1$. It cannot use
+induction on the $\Pi^1_1$ assertion $\WO(D_j)$ to derive
+the uniform well-foundedness of this cofinal family. Uniform
+preservation and uniform closure are different capabilities. Adding an arbitrarily deep finite
+nesting of such constructors, a numerical iteration whose
+preservation is already uniform, or an effective fixed-point
+operation with uniform preservation does not escape the
+proposition. This applies to a fixed-level collapsing grammar
+only after those hypotheses have actually been proved. It does
+not rule out all grammars at that type level: a different
+constructor may require a stronger preservation principle.
+Nor does it rule out level-dependent correctness statements
+which cannot be combined into those three fixed formulas.
+
+There is a distinct obstruction even if no such uniform
+preservation proof in $T$ is available.
+
+\begin{proposition}[No single internal cofinal evaluator]\label{prop:evaluator-obstruction}
+Consider a typed query calculus whose finite closed computations
+have well-founded query trees with supremum of ranks $\Lambda$.
+Assume an ignored initial query is admitted at the same type
+level. Let $I$ be a fixed return type with a uniform reader of
+its objects. If a single closed pure typed function
+$E:\N\to I$ returns, for every valid grammar code $c$, an
+object whose reading rank is at least the ordinal $o(c)$ of
+that code, then $\sup_c o(c)<\Lambda$. No test for validity of
+grammar codes is required.
+\end{proposition}
+\begin{proof}
+Every single closed reader has rank strictly below $\Lambda$:
+prefixing an ignored query increases its rank by one and remains
+admitted. Now form the one reader which asks for $c$, evaluates
+$E(c)$, and reads the resulting object. Purity and termination
+of the typed function permit this continuation at every
+numerical reply. At a valid reply $c$ it has rank at least
+$o(c)$ below that first query. The root rank is therefore at
+least $\sup_c(o(c)+1)$. The reader itself is finite and admitted
+at the same level, so the latter supremum is below $\Lambda$.
+\end{proof}
+
+This applies at each fixed grade of the query analysis in
+Article~2. It does not prohibit an external recursive,
+or even primitive-recursive, compiler which emits a separate
+well-typed program for each ordinal expression. To combine those
+programs into the one reader in the proof would require a
+universal interpreter in the source calculus, not just a
+procedure for generating its finite syntax. Uniform external
+compilation and uniform internal evaluation are different
+capabilities.
+
+\subsection{Extensional comparison versus a comparison of names}
+
+Let an ordinal expression language have zero, one, addition,
+pure functions on Church numerals, and the orbit sum
+\[
+  \mathsf{Orbit}(s,f,p)=\sum_{i<\omega}(p(f^i(s))+1).
+\]
+The pure state $s$ and endomorphism $f$ may use a fixed proper
+type. No ordinal test or proof search is included in this
+operator. Write $|t|$ for the ordinary ordinal denoted by a
+closed expression $t$. The pure functional part suffices to
+represent bounded halting. Indeed zero and successor on Church
+numerals are pure terms; a numeral iterates an endomorphism
+on a pair consisting of an index and accumulator. This
+implements primitive recursion from the previously constructed
+base and step functions. Composition then implements every
+fixed primitive-recursive predicate, in particular whether a
+specified machine $e$ has halted by step $i$.
+
+\begin{proposition}[No decidable extensional comparison]\label{prop:orbit-comparison}
+Equality of ordinary ordinal values of closed orbit expressions
+is undecidable already using the displayed operators. Nor is
+there a computable strict total ordering of all closed expressions
+which respects every strict inequality between their ordinary values,
+even if it may break ties by their syntax.
+\end{proposition}
+\begin{proof}
+Let $W=\mathsf{Orbit}((),\mathrm{id},\lambda u.0)$, of value
+$\omega$. Starting with Church zero and iterating successor,
+let the observation return $W$ if machine $e$ has halted by the
+current index, and zero otherwise. Call the orbit expression
+$H_e$. If the machine never halts, $|H_e|=\omega$. If it halts,
+all but finitely many summands have value $\omega+1$ and
+$|H_e|=\omega^2$. Equality with $W$ decides nonhalting.
+In a strict total order respecting strict ordinal inequalities,
+comparing $H_e$ to $W+W$ decides halting, since
+$\omega<\omega\cdot2<\omega^2$. Ties cannot alter either test.
+\end{proof}
+
+There is a stronger obstruction to an effective majorant when
+the assignment is required to depend only on the ordinal of the
+input, rather than on the expression.
+
+\begin{proposition}[An extensional majorant cannot stay below the ceiling]
+\label{prop:majorant-obstruction}
+Fix a grade at which the closed orbit expressions have supremum
+$\Lambda$. Suppose the target notation has decidable equality
+of ordinary ordinal values of valid names. There is no effective
+assignment $M$ to valid names satisfying both
+\[
+ |t|\le |M(t)|<\Lambda,
+ \qquad
+ |t|=|u|\ \Longrightarrow\ |M(t)|=|M(u)|
+\]
+for all closed expressions of that grade, provided the operations
+used in Proposition~\ref{prop:orbit-comparison} and the orbit
+sum with any fixed closed expression as observation are admitted
+at the same grade.
+\end{proposition}
+\begin{proof}
+For each closed $t$, let $V_t$ be the orbit with constant
+observation $t+1$, so its value is $(|t|+2)\cdot\omega$.
+Construct $H_{e,t}$ as before, with observation $t+1$ if the
+machine has halted, and zero otherwise. Its value is either
+$\omega$ or $|V_t|$: in the halting case the finite initial
+prefix is absorbed by the nonzero infinite repeating tail.
+If $|M(W)|\ne |M(V_t)|$, then by extensionality
+comparison of $M(H_{e,t})$ with $M(W)$ decides halting.
+Thus $|M(V_t)|=|M(W)|$ for every $t$. By the majorant condition,
+this single target value dominates $|V_t|\ge |t|$ for every
+closed expression of the grade. It must be at least
+$\Lambda$, contrary to its required strict bound.
+\end{proof}
+
+A syntax-dependent majorant remains possible; a comparison of
+concrete, decorated ordinal names can likewise be decidable
+without deciding the values of all closed functional expressions.
+The proposition is conditional only on the exact supremum and
+the specified operations, not on a particular implementation of
+the orbit algebra. It neither proves nor assumes the existence
+of an effective majorant into a traditional first-order notation.
+
+The distinction occurs even before assembling an ordinal
+expression language. A single query with a numerical reply
+can retain information about an entire recursively enumerable
+range. For a primitive-recursive $f:\N\to\N$ its continuation
+profile, assigning a cost function $w:\N\to\N$ to the returned
+number, is
+\[
+       F_f(w)=\sup_n(w(f(n))+1).
+\]
+These profiles compare pointwise if and only if
+$\operatorname{ran}f\subseteq\operatorname{ran}g$.
+One direction follows by inclusion of the suprema. For the
+other choose $w$ equal to one at a number in the first range
+but not the second, and zero elsewhere. Choosing
+$f_e(n)=1$ if $e$ halts within $n$ steps, zero otherwise,
+and $g(n)=0$ shows that even profile inclusion and equality are
+undecidable. The ordinary query-tree ranks are both one.
+Requiring a decidable comparison of all such continuation
+functions would consequently be stronger than supplying a
+decidable comparison for each concrete state of an execution.
+
+\subsection{A semantic ordinal bound need not supply effective labels}
+
+\begin{theorem}[A low-rank obstruction in every fixed target]
+\label{thm:rank-obstruction}
+For every computable well-order $A$ with decidable domain and
+comparison, there is a primitive-recursively presented rooted
+tree of rank exactly $\omega$ with no recursive strictly
+decreasing labelling into $A$. There is also a primitive-recursive
+linear order on $\N$ of type $\omega$ having no recursive order
+embedding into $A$.
+\end{theorem}
+\begin{proof}
+Fix an enumeration $\varphi_e$ of the partial recursive
+numerical functions. The tree has a root and disjoint branches
+numbered by natural numbers. Odd branches are finite chains
+of unbounded finite lengths, fixed explicitly.
+
+At even branch $2e$ begin with one node $v_0$; its code includes
+$e$ and an empty record. At node $v_i$ simulate $\varphi_e$
+on its actual node code and test that the result belongs to
+$A$. When $i>0$, also test that the output is strictly below
+the result in the preceding record. If all tests succeed,
+add exactly one child $v_{i+1}$ by appending the canonical
+successful halting records and the output. If the tests do not
+succeed there is no child. A record includes finite computation
+histories of the algorithms involved, with first halting times
+and outputs. Checking the whole finite packet list, including
+determinism and exact halting, is primitive recursive: no
+unbounded search occurs in membership. The parent operation
+deletes the last record. Each node has at most one child on
+its branch by uniqueness of the successful packets.
+
+Every even branch is finite, since an infinite one would
+record an infinite descending sequence in $A$. The odd
+branches have unbounded finite lengths, so the root rank is
+exactly $\omega$. If a recursive decreasing labelling $h$
+existed, choose $e$ such that $\varphi_e=h$ on all legal
+nodes. The first test on branch $2e$ succeeds. At every next
+node the test must succeed by the assumed validity and strict
+decrease of $h$. Induction now constructs an infinite branch,
+a contradiction.
+
+For the linear order, discard the root, compare branch
+numbers first, and compare nodes of the same branch by reverse
+length. Every block is finite. To put the order on all of
+$\N$, insert each invalid code $n$ at the start of block
+number $n$, before its finitely many valid nodes. Validity,
+block keys and comparison are primitive recursive. The order
+has type $\omega$, and an embedding into $A$ would restrict
+to a recursive decreasing labelling of the even branches.
+The same induction gives a contradiction.
+\end{proof}
+
+The example does not assert that a particular structured
+clock lacks a labelling. It shows that even the externally
+correct bound $\omega$ is insufficient for a general
+algorithm assigning recursive labels into an independently
+fixed computable notation. A proof-directed compiler, or a
+direct structural translation into the target order, supplies
+information absent from that bound.
+
+
+\begin{proposition}[Recognizing limit positions is not automatic]
+\label{prop:limit-kind-obstruction}
+There is a primitive-recursive presentation of a linear
+order of type $\omega^3$ in which no computable predicate
+distinguishes successor positions from nonzero limit positions
+on every element of either kind.
+\end{proposition}
+\begin{proof}
+For each machine code $e$ put a copy of $\N$ in four consecutive
+blocks. The first consists of $0$ and the odd codes $2n+1$
+with $n\ge1$ for which $e$ has not halted by step $n$, in
+numerical order. The second consists of the pivot $1$ alone.
+The third consists of all remaining positive odd codes other
+than $1$, in numerical order. The fourth consists of the
+positive even codes, identifying $2n+2$ with the pair decoded
+from $n$ in the usual primitive-recursive pairing and ordering
+these pairs lexicographically, of type $\omega^2$.
+All four membership tests and comparisons are primitive
+recursive because halting is tested only for the specified
+finite bound.
+
+If $e$ never halts, the first block has type $\omega$, so the
+pivot is a limit position. If $e$ halts, the first block is
+nonempty and finite, so it has a greatest element and the
+pivot is a successor position. The first three blocks have
+combined type at most $\omega+1+\omega<\omega^2$. Adding
+the fourth absorbs this prefix, so the full order always
+has type $\omega^2$.
+
+Take the sum of these orders over $e$ in numerical order,
+using pairs $(e,n)$ as the natural-number codes. Its type
+is $\omega^2\cdot\omega=\omega^3$ and its comparator is
+primitive recursive. The same successor/limit distinction
+holds at each pivot, since an infinite first block has no
+greatest predecessor of the pivot and a nonempty finite first
+block does. Consequently a computable dispatcher on the
+pivot $(e,1)$ would decide halting.
+\end{proof}
+
+The obstacle here is recognizing which names are limit names,
+not constructing a fundamental sequence from a name already
+presented with the appropriate structural certificate.
+A capability specifying fundamental sequences at a supplied
+set of limit codes must therefore distinguish the legality
+of that designation, completeness of the designation, and
+its effectiveness. A primitive-recursive comparison, even
+together with the exact fixed ordinal type of the whole order,
+does not supply all three.
+
+\subsection{Cost bounds and tests which are too weak}
+
+Without a restriction on replies, one legal initial query
+can ask for $n$ and perform exactly $n$ private steps before
+stopping. This single program terminates for every reply;
+nevertheless no finite function of its fixed input code bounds
+its physical run lengths. Thus a uniform finite worst-case
+bound over all unrestricted replies is not an appropriate
+requirement in that execution model. Bounds depending on
+the transcript, on the maximum numerical reply or on controlled
+norm growth remain meaningful; Proposition~\ref{prop:length}
+is an exact example.
+
+Finally there are tests which are feasible but too weak, not
+impossible. Proposition~\ref{prop:list} constructs an exact
+cofinal analysis using nothing but a bounded list of
+certificates. In particular finite certified sums have provable
+well-foundedness, and every certified order occurs within
+some finite bound. Neither test alone proves that an
+independently defined ordinal grammar explains the source
+theory. Independent restrictions recovering known ordinal
+hierarchies are positive evidence of structure; they are not
+a universal predicate of naturalness.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Requirements to replace rather than implement.}\label{tab:obstructions}
+\begin{tabularx}{\linewidth}{@{}L{.22\linewidth}YY@{}}
+\toprule
+Obstruction & Overstrong requirement & Useful alternative\\
+\midrule
+Prop.~\ref{prop:ceiling-obstruction} & Source proves whole exact ceiling
+& Provable specified proper cuts; relative justification\\
+Prop.~\ref{prop:grammar-obstruction} & One source proof of preservation for cofinal grammar
+& Fixed expressions, level-dependent or stronger-base preservation\\
+Prop.~\ref{prop:evaluator-obstruction} & One internal evaluator of all cofinal codes
+& External effective compiler of individual typed terms\\
+Props.~\ref{prop:orbit-comparison}--\ref{prop:majorant-obstruction}
+& Decidable extensional order or value-only majorant
+& Concrete name comparison; syntax-dependent majorant\\
+Thm.~\ref{thm:rank-obstruction} & Recursive labels from a semantic rank bound alone
+& Structural or proof-directed effective translation\\
+Prop.~\ref{prop:limit-kind-obstruction} & Computable limit/successor dispatcher from comparison alone
+& Designated structural limit cases and certified sequences\\
+Unrestricted replies & Finite bound on all physical runs of a fixed program
+& Transcript or norm-controlled time\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{What to specify}\label{sec:end}
+
+Tables~\ref{tab:comparisons}--\ref{tab:degrees} have different
+kinds of entries for a reason. A comparison has a direction.
+A theorem about an analysis has an object to which its bound applies.
+A negative answer requires a fixed request and an obstruction.
+For example, a proof of the conditional descent \eqref{eq:bad}
+has no question tree to measure. A comparison between two actual editors could be a meaningful
+further problem. An empty entry in a survey would leave us
+unable to distinguish those cases from an unchecked reference.
+
+A short description of an analysis can therefore begin with four
+sentences, each answering a question.
+\begin{enumerate}
+\item Which proofs are admitted, which assertion of well-foundedness
+is used and where is the analysis justified?
+\item How are bounds presented and compared, and what operation on a
+proof or a computation makes the bound decrease?
+\item What witnesses sharpness, and can one obtain a witness for
+a specified smaller bound?
+\item Which of these constructions can be carried out uniformly,
+and which statements about them are proved in the intended base?
+\end{enumerate}
+An answer can specify a height, a proof transformation, a strategy
+or an implication in arithmetic. Giving the object in each case
+lets another proof theorist determine what can be reused.
+
+For a last test, stop the two-question procedure just after the
+first reply. We know its ordinal, the longest run at every common
+bound on the replies and an ordinary chronological reader with the same
+rank. Can we now give a finite bound on all remaining work?
+For each reply such a bound exists. Finding it uniformly can still
+require deciding $C$. Conversely, with the bounds in hand we can
+place the whole computation, step by step, inside that reader.
+An ordinal analysis becomes reusable at precisely the point
+where it supplies the operation the next proof needs.
+
+\clearpage
+\appendix
+\section{Capability tables}
+The tables record mathematical coverage of named presentations.
+The exact checked counterpart of a mathematical claim is listed
+separately in Article~7.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Ylccc@{}}
+\toprule
+Classical analysis & Norm & Code & Reduce & Base\\
+\midrule
+PA / Gentzen & $\varepsilon_0$ & $\checkmark$ & $\checkmark$ & $\checkmark$\\
+$\mathsf{RCA}_0$ & $\omega^\omega$ & $\checkmark$ & $\checkmark^a$ & $\checkmark^a$\\
+$\mathsf{WKL}_0$ & $\omega^\omega$ & $\checkmark$ & $\checkmark^a$ & $\checkmark^a$\\
+$\mathsf{ACA}_0$ & $\varepsilon_0$ & $\checkmark$ & $\checkmark^a$ & $\checkmark^a$\\
+$\mathsf{ATR}_0$ / Veblen & $\Gamma_0$ & $\checkmark$ & $\checkmark$ & ?\\
+$\Pi^1_1\text{-}\mathsf{CA}_0$ / Buchholz & $\psi_0(\Omega_\omega)$ & $\checkmark$ & $\checkmark$ & ?\\
+\bottomrule
+\end{tabularx}
+\caption{Selected classical capabilities. $^a$Arithmetic consequence
+transfer or conservation. A question mark means that the exact
+weak-base formulation is not compared here.}
+\label{tab:classical-capabilities}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}Ylcccc@{}}
+\toprule
+Construction & Norm & Code & Reduce & Base & Run\\
+\midrule
+$\Z_k$ / typed readers & $\alpha_k$ & $\checkmark$ & $\checkmark$ & ? & $\checkmark$\\
+$\Z_k$ / graded clocks & $\alpha_k$ & $\checkmark$ & $\checkmark$ & $\checkmark^a$ & $\checkmark$\\
+$\Z_\omega$ / graded clocks & $\alpha_\omega$ & $\checkmark$ & $\checkmark$ & $\checkmark^b$ & $\checkmark$\\
+$\Z_k$ / intrinsic LD charts & $\alpha_k$ & $\checkmark$ & $\checkmark$ & ? & $\checkmark$\\
+$\Z_\omega$ / intrinsic LD charts & $\alpha_\omega$ & $\checkmark$ & $\checkmark$ & $\checkmark^b$ & $\checkmark$\\
+$\Z_k$, $\Z_\omega$ / orbit algebra & same & $\checkmark^c$ & $\checkmark$ & ? & $\checkmark$\\
+$\Z_k$, $\Z_\omega$ / typed-cost collapse & same & $\checkmark$ & $\checkmark$ & $\circ^d$ & $\checkmark$\\
+$\Z_k$ / clock-native collapse & $\alpha_k$ & $\checkmark$ & $\checkmark$ & ? & $\checkmark$\\
+$\Z_\omega$ / clock-native collapse & $\alpha_\omega$ & $\checkmark$ & $\checkmark$ & $\checkmark^b$ & $\checkmark$\\
+\bottomrule
+\end{tabularx}
+\caption{Capabilities of the constructions in this edition. $^a$Native
+fixed-grade checker in the rootless width-block order.
+$^b$Original bare contradiction checker in the rootless union
+presentation, its intrinsic physical chart image, or the clock-native
+collapse (Article~4, Section~7).
+$^c$Effective positions within a fixed expression, not extensional
+comparison of arbitrary expressions.
+$^d$A numerical continuing-step descent, not a full contradiction
+trajectory. Run means per-step descent, not equality of implementation
+costs. The exact statements and their formalization status are indexed
+in Article~7.}
+\label{tab:theories}
+\end{table}
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\paragraph{Acknowledgment.} Mira posed and directed the research. OpenAI assistants contributed to the mathematical development, formalization and writing; Claude and Gemini supplied editorial reviews.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+
+\bibitem{avigad}
+J. Avigad.
+\href{https://doi.org/10.1017/9781316755983.002}
+{Ordinal analysis without proofs}.
+In \emph{Reflections on the Foundations of Mathematics},
+Lecture Notes in Logic \textbf{15} (2002), 1--36.
+
+
+\bibitem{pathology}
+L. Beklemishev.
+\href{https://doi.org/10.1017/9781316756140.009}
+{Another pathological well-ordering}.
+In \emph{Logic Colloquium '98}, Lecture Notes in Logic
+\textbf{13} (2000), 105--108.
+
+\bibitem{chubb}
+J. Chubb, A. Frolov and V. Harizanov.
+\href{https://doi.org/10.1007/s00153-008-0110-6}{Degree spectra of
+the successor relation of computable linear orderings}.
+\emph{Archive for Mathematical Logic} \textbf{48} (2009), 7--13.
+
+
+\bibitem{marker}
+D. Marker.
+\href{https://homepages.math.uic.edu/~marker/math512/dst.pdf}
+{\emph{Descriptive Set Theory}}.
+Course notes, University of Illinois at Chicago, Fall 2002.
+
+\bibitem{pw}
+F. Pakhomov and J. Walsh.
+\href{https://arxiv.org/pdf/1805.02095v2}{Reflection ranks and
+ordinal analysis}. \emph{Journal of Symbolic Logic} \textbf{86}
+(2021), 1350--1384. Numbering as in arXiv:1805.02095v2.
+
+\bibitem{rathjen}
+M. Rathjen.
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2006.2/ICM2006.2.ocr.pdf\#page=55}
+{The art of ordinal analysis}.
+In \emph{Proceedings of the International Congress of Mathematicians,
+Madrid 2006}, vol.~II, 45--69.
+
+\bibitem{toppel}
+M. Rathjen and M. Toppel.
+\href{https://eprints.whiterose.ac.uk/147184/1/Relating_Theories.pdf}
+{On relating theories: proof-theoretical reduction}.
+In \emph{Mathesis Universalis, Computability and Proof}
+(2019), 311--331.
+\href{https://doi.org/10.1007/978-3-030-20447-1_16}{Publisher's edition}.
+
+\bibitem{schmitz}
+S. Schmitz.
+\href{https://arxiv.org/pdf/1407.5896v1}{Complexity bounds for
+ordinal-based termination}. arXiv:1407.5896v1, 2014.
+
+\bibitem{taranovsky}
+D. Taranovsky.
+\href{https://fomarchive.ugent.be/2017-August/020582.html}
+{Goals of ordinal analysis}. Foundations of Mathematics mailing
+list, 12 August 2017.
+
+\bibitem{visser}
+A. Visser.
+\href{https://arxiv.org/pdf/1803.03937v1}{From Tarski to G\"odel.
+Or, how to derive the second incompleteness theorem from the
+undefinability of truth without self-reference}.
+arXiv:1803.03937v1, 2018.
+
+\bibitem{walsh}
+J. Walsh.
+\href{https://arxiv.org/pdf/2209.09765v2}{Characterizations of
+ordinal analysis}. arXiv:2209.09765v2, 2022.
+\bibitem{goodsteinwalk}
+D.~Fern\'andez-Duque and A.~Weiermann,
+\emph{A Walk with Goodstein}, Bulletin of Symbolic Logic 30 (2024),
+1--19. \href{https://doi.org/10.1017/bsl.2024.1}{DOI: 10.1017/bsl.2024.1}.
+\bibitem{gentzen} G. Gentzen, \emph{Die Widerspruchsfreiheit der reinen Zahlentheorie},
+Mathematische Annalen 112 (1936), 493--565.
+\url{https://doi.org/10.1007/BF01565428}.
+\bibitem{kirbyparis} L. Kirby and J. Paris, \emph{Accessible independence results for Peano arithmetic},
+Bulletin of the London Mathematical Society 14 (1982), 285--293.
+\url{https://doi.org/10.1112/blms/14.4.285}.
+\bibitem{simpson} S. G. Simpson, \emph{Subsystems of Second Order Arithmetic}, 2nd ed., 2009.
+\url{https://doi.org/10.1017/CBO9780511581007}.
+\bibitem{buchholz} W. Buchholz, \emph{A new system of proof-theoretic ordinal functions},
+Annals of Pure and Applied Logic 32 (1986), 195--207.
+\url{https://doi.org/10.1016/0168-0072(86)90052-7}.
+\bibitem{takeuti} G. Takeuti, \emph{On a generalized logic calculus},
+Japanese Journal of Mathematics 23 (1953), 39--96.
+\url{https://doi.org/10.4099/jjm1924.23.0_39}.
+\bibitem{girard} J.-Y. Girard, \emph{$\Pi^1_2$-logic, part I: Dilators},
+Annals of Mathematical Logic 21 (1981), 75--219.
+\url{https://doi.org/10.1016/0003-4843(81)90016-4}.
+\bibitem{freund} A. Freund, \emph{Computable aspects of the Bachmann--Howard principle}.
+\href{https://arxiv.org/abs/1809.06774v3}{arXiv:1809.06774v3}.
+\bibitem{sieg} W. Sieg, \emph{Fragments of arithmetic},
+Annals of Pure and Applied Logic 28 (1985), 33--71.
+\url{https://doi.org/10.1016/0168-0072(85)90030-2}.
+\bibitem{schuette} K. Sch\"utte, \emph{Proof Theory}, Springer, 1977.
+\url{https://doi.org/10.1007/978-3-642-66473-1}.
+\bibitem{matrix} Mira, \emph{Ordinal-analysis capabilities and adapters} (2026).
+\href{https://github.com/Mira-Cult/math/blob/main/lean/ordinal-analysis-adapters/GRANULAR_MATRIX.md}{Individually named capability contracts, exact evidence links, and source-transport interface}.
+\bibitem{op} Mira, \emph{The Graded Clock and the Ordinal of Finite-Order Arithmetic} (2026), Article 2 of this edition.
+\href{https://github.com/Mira-Cult/math/tree/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis}{Paper and formalization workspace}.
+\href{https://github.com/Mira-Cult/math/blob/main/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex}{Article source}.
+\bibitem{arrow} Mira, \emph{A first-order floor for the graded physical clock} (2026).
+\href{https://github.com/Mira-Cult/math/tree/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/logic/arithmetic-clock-calibration/pa-arrow-floor}{Calibration workspace}. See also Article~2 of this edition for the selected stored-fold reader restriction.
+\bibitem{pa-reader} Mira, \emph{Arithmetic proof translation to the selected typed reader protocol} (2026).
+\href{https://github.com/Mira-Cult/math/tree/main/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/pa-stock-reader}{Exact source compiler, admission and resource-cap theorems}. Article~2 gives the ordinal calibration.
+\bibitem{algebra} Mira, \emph{Ordinal Ranks in Left-Distributive Binary-Tree Algebras} (2026), Article 3 of this edition.
+\href{https://github.com/Mira-Cult/math/tree/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/algebraic-ordinal-analysis}{Paper and formalization workspace}.
+\bibitem{collapse} Mira, \emph{Collapsing Functions for Finite-Order Arithmetic} (2026), Article 4 of this edition.
+\href{https://github.com/Mira-Cult/math/tree/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/collapsing-ordinal-notation}{Mathematical proof and formalization}.
+\href{https://github.com/Mira-Cult/math/blob/main/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/04-collapsing-functions/manuscript.tex}{Article source}.
+\bibitem{arai} T. Arai, \emph{An ordinal analysis of $\Pi_N$-Collection}.
+\href{https://arxiv.org/html/2311.12459v4}{arXiv:2311.12459v4}.
+\bibitem{towsner} H. Towsner, \emph{Proofs that Modify Proofs}.
+\href{https://arxiv.org/html/2403.17922v1}{arXiv:2403.17922v1}.
+\bibitem{paramfree} Mira, \emph{Parameter-Free Polymorphism and the Ordinal of Query Computations} (2026).
+Article 6 of this edition.
+\href{https://github.com/Mira-Cult/math/blob/main/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/06-parameter-free-readers/manuscript.tex}{Article source}.
+\bibitem{spector} C. Spector, \emph{Provably recursive functionals of analysis},
+in J. C. E. Dekker (ed.), Recursive Function Theory, Proc. Symp. Pure
+Math. 5 (1962), 1--27. \url{https://doi.org/10.1090/pspum/005/0154801}.
+\bibitem{buchholz-hydra} W. Buchholz, \emph{An independence result for
+$(\Pi^1_1\text{-CA})+\mathrm{BI}$},
+Ann. Pure Appl. Logic 33 (1987), 131--155.
+\url{https://doi.org/10.1016/0168-0072(87)90078-9}.
+\bibitem{hamanookada} M. Hamano and M. Okada,
+\emph{A direct independence proof of Buchholz's Hydra game on finite
+labeled trees}, Arch. Math. Logic 37 (1998), 67--89.
+\url{https://doi.org/10.1007/s001530050084}.
+\bibitem{montalbanshore} A. Montalb\'an and R. A. Shore,
+\emph{The limits of determinacy in second order arithmetic},
+Proposition 1.4. \url{https://math.berkeley.edu/~antonio/papers/Delta4Det.pdf}.
+\end{thebibliography}
+\end{document}
+

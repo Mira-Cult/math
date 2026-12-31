@@ -2,11 +2,15 @@
 
 **Mira**
 
-[Editable paper](paper/paper.tex).
+**Latest expanded article:** [What Should an Ordinal Analysis Provide? (PDF)](../ordinal-analysis-edition/01-methodology/manuscript.pdf) · [LaTeX source](../ordinal-analysis-edition/01-methodology/manuscript.tex).
+
+The [Ordinal Analysis Research Edition](../ordinal-analysis-edition/README.md) contains the current article and its six companion papers. The original standalone paper and portable formalization are retained here as a historical source artifact.
+
+[Original editable paper](paper/paper.tex).
 
 An ordinal rank does not in general provide effective comparison maps between computation trees. Even when two trees have rank omega, identical worst lengths at each finite reply bound, and a common effective system of fundamental sequences, a child-preserving comparison may compute exactly a prescribed computably enumerable set. The paper separates pointwise rank recovery, decreasing labellings, comparison maps, exact versus cofinal realization, and verification in a weak base. Its positive theorem gives primitive-recursive transformations, in the supplied maps, between a comparison into the chronological first-failure reader of a PR well-order D and a decreasing labelling in 1+D+1 with the root at top.
 
-[PDF manuscript](paper/paper.pdf).
+[Original PDF manuscript](paper/paper.pdf).
 
 ## Reader's guide to the Lean formalization
 
@@ -24,7 +28,7 @@ The [four rank modules](formalization/src/ApertureRank.lean) are from the [publi
 
 ## Reusable capability interface
 
-For new developments, import the separate [theory-neutral OrdinalAnalysis library](../../../../lean/ordinal-analysis/OrdinalAnalysis.lean) and consult the [concrete adapters and capability matrix](../../../../lean/ordinal-analysis-adapters/README.md). These library packages complement, rather than replace, the exact historical proof artifact for this paper.
+For new developments, import the separate [theory-neutral OrdinalAnalysis library](../../../../lean/ordinal-analysis/OrdinalAnalysis.lean) and consult the [concrete adapters](../../../../lean/ordinal-analysis-adapters/README.md) and [granular capability matrix](../../../../lean/ordinal-analysis-adapters/GRANULAR_MATRIX.md). These library packages complement, rather than replace, the exact historical proof artifact for this paper.
 
 ## Reproduction
 
@@ -42,3 +46,4 @@ The script checks source SHA-256 values and compiles each module in dependency o
 Build the paper using two pdfLaTeX runs on paper/paper.tex. This edition retains the independent comparison and transfer theorems; it does not rely on the more specific finite-order proof-printer/copy-request case study of the operational analysis.
 
 Mira posed and directed the work. An OpenAI assistant developed the mathematical examples and proofs, wrote the manuscript and accompanying Lean checks, and assisted with source comparison.
+

@@ -1,0 +1,777 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=25mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Optimal Reading Strategies for Well-Ordering Problems},pdfauthor={Mira}]{hyperref}
+\definecolor{ink}{RGB}{23,70,99}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\rk}{\rho}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\hyphenation{exact preserves intersections clauses marker fill}
+\title{\bfseries Optimal Reading Strategies for Well-Ordering Problems}
+\author{Mira}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sequence of elements of a well-order cannot descend forever. How many
+of its entries must we inspect to find a place where it fails to
+descend? We measure a strategy by the ordinal rank of its tree of
+possible conversations and compute the least rank exactly, for every
+infinite well-order, over all deterministic strategies. If the order has
+type $\omega\beta+n$ with $n$ finite, a strategy that may inspect
+finitely many positions at once needs rank $1+\beta$. Writing this as
+$2+\gamma$, a strategy that inspects one position at a time needs rank
+$\omega+\gamma$. Reading in order is optimal for batches exactly when
+the type $\lambda$ satisfies $\omega\lambda=\lambda$; single questions are also optimal in chronological order at $\lambda=\omega$. Computable
+strategies can do worse: we give a computable copy of $\omega+1$ on
+which their best batch rank is $\omega$ instead of $2$. For arithmetic
+of each finite order, the optimal ranks on its provable well-orders are
+cofinal in its proof-theoretic ordinal, even when finite private work between questions is counted.
+\end{abstract}
+\section{Three ways to read a sequence}
+Order the positive integers as usual and put $0$ above them all.
+
+Someone has chosen an infinite sequence $f(0),f(1),f(2),\dots$ from
+this order. It cannot descend forever, so there is an $i$ for which
+$f(i+1)$ is not below $f(i)$. Our task is to find one.
+
+The obvious method reads the entries in turn. If the first is $0$, the
+top element, we have learned nothing about how long the search will
+last. The next entry might be a million, and a million further entries
+might be needed.
+
+A better method starts with $f(1)$. If it is $0$, then $f(1)$ is not
+below $f(0)$ and we can return index zero. If it is $m>0$, at most $m-1$ further
+descents are possible, so a failure occurs by position $m+1$. One
+answer has given us a finite bound.
+
+If we may inspect several positions at once, two rounds suffice. Ask
+for $f(0)$ and $f(1)$ together. If they descend, ask for enough further
+entries to exhaust everything below $f(1)$.
+
+None has a uniform finite bound on the total number of entries
+inspected, although batching has a uniform bound on the number of rounds.
+They differ in \emph{when} such a bound becomes
+known, and ordinals measure this. Picture all possible conversations as
+a tree, with one branch for each answer. Give a finished conversation
+rank zero, and a question whose answers lead to subtrees $T_a$ the rank
+\[
+                 \rk(T)=\sup_a(\rk(T_a)+1).
+\]
+
+Our three methods have ranks $\omega+1$, $\omega$ and $2$.
+
+This paper computes the best possible rank for every infinite
+well-order, for batches and for single questions. The answers depend
+only on the order type:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Order type & in order & best batch & best single\\
+\midrule
+$\omega+n$ ($n<\omega$) & $\omega+n$ & $2$ & $\omega$\\
+$\omega\cdot 2$ & $\omega\cdot 2$ & $3$ & $\omega+1$\\
+$\omega^2$ & $\omega^2$ & $\omega$ & $\omega\cdot2$\\
+$\omega^3$ & $\omega^3$ & $\omega^2$ & $\omega^2$\\
+$\omega^\omega$ & $\omega^\omega$ & $\omega^\omega$ & $\omega^\omega$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The advantage of clever reading is large at first and fades as the
+order grows. At $\omega^\omega$ it has vanished.
+Section~4 asks what happens when strategies must be computable.
+Sections~5--7 connect the problem to proofs: the ordinal of a theory
+can be recovered from the optimal cost of the search problems it proves
+solvable.
+\paragraph{Related work.}
+Trees of questions and answers are a standard tool for interpreting
+proofs and programs. Hancock~\cite{hancock} relates well-founded proofs
+to strategies, Escard\'o~\cite{escardo} interprets G\"odel's System~T
+by dialogue trees, and Xiao and Sun~\cite{xiaosun} bound the heights of
+those trees. Such results concern the trees of particular programs.
+Here we minimize over all correct strategies for a single problem.
+For finite trees, our rank is the usual query depth. It differs from
+the decision-tree rank studied by Dahiya and
+Mahajan~\cite{dahiyamahajan}.
+\section{Conversations and the chronological benchmark}
+
+A deterministic strategy may use the whole transcript to choose
+a finite nonempty list of positions. Replies are the values of
+one fixed total function $f$. The tree of rounds contains only
+consistent transcripts, so a repeated position receives the
+same value. A strategy is correct when it eventually returns a
+genuine failed index on every $f$. It is not required to be
+computable. Empty rounds and private work are omitted from this
+tree. Its rank is defined at the initial state, before any query.
+An infinite branch would specify a consistent partial function
+whose arbitrary total extension follows that branch, contrary
+to correctness. Hence the tree is well-founded.
+
+One-position strategies are those whose batches contain just one
+position; all the other rules are identical. Call the least rank
+among finite-batch strategies $B(D)$ and the least among
+one-position strategies $U(D)$. Both minima exist since chronology
+is correct. We use the order type $\lambda=\otp(D)$ and write
+$\pos(x)=\otp\{y:y<_D x\}$. In this paper ordinal products and
+sums are in their displayed order, in particular $1+\beta$ need
+not equal $\beta+1$.
+
+\begin{lemma}[Chronological rank]\label{lem:chron}
+The reader that asks for the next consecutive position and stops
+as soon as it sees a failure has rank $\lambda$ for every infinite
+order type $\lambda$.
+\end{lemma}
+\begin{proof}
+After a nonempty descending prefix ending at $x$, a reply that
+fails gives a leaf, and a smaller reply restarts the problem from
+its own position. For $\delta=\pos(x)$ the remaining rank
+therefore satisfies
+\[
+r(\delta)=\sup\bigl(\{1\}\cup\{r(\gamma)+1:\gamma<\delta\}\bigr).
+\]
+Induction gives $r(\delta)=1+\delta$, including finite $\delta$.
+The rank at launch is $\sup_{\delta<\lambda}(1+\delta+1)=\lambda$
+because $\lambda$ is infinite.
+\end{proof}
+
+\section{The best possible ranks}
+Write $\lambda=\omega\beta+n$ with $\beta>0$ and $n<\omega$. The order
+then consists of $\beta$ consecutive copies of $\omega$, which we call
+\emph{blocks}, followed by a tail of $n$ elements. An element $x$ of a
+block has position $\omega\gamma(x)+m(x)$, where $\gamma(x)$ is the
+number of its block and $m(x)<\omega$ its place there.
+Within a block only finitely many descents are possible from a given
+element, and the element tells us how many. The real uncertainty lies
+in the passage from one block to a lower one. A batch handles a whole
+block in one round, so the batch rank counts blocks.
+\subsection*{The adversary}
+For lower bounds we imagine an adversary who chooses the answers. At
+any time the adversary has committed to a finite descending sequence
+$f(0)>_D\dots>_Df(l)$, containing every position inspected so far. The
+\emph{available order} is the set of elements below $f(l)$, or all of
+$D$ before any commitment.
+While the available order is nonempty, the strategy cannot safely stop.
+Whatever index it names, the corresponding pair either lies in the
+committed sequence, which descends, or can still be filled in so that
+it descends. Committing in advance only narrows the adversary's
+options, so any rank forced this way is a lower bound for the strategy.
+\begin{theorem}[Batches]\label{th:batch}
+$B(D)=1+\beta$. The minimum is the same for strategies required to
+return the \emph{first} failure.
+\end{theorem}
+\begin{proof}
+
+\emph{Upper bound.} First inspect positions $0,\dots,n$. If they
+descend, $f(n)$ lies in a block, because the tail cannot hold $n+1$
+descending elements. From then on, if the last entry is $x$, inspect
+the next $m(x)+1$ positions. If these descend as well, the sequence has
+left the block of $x$ for a lower one. From block $0$ there is no lower
+block, so a failure must appear. By induction the remaining rank after
+an entry in block $\gamma$ is at most $1+\gamma$, and the initial rank
+is at most $\sup_{\gamma<\beta}(1+\gamma+1)=1+\beta$. Every position up
+to the failure has been read, so the strategy can return the first one.
+
+\emph{Lower bound.} We show by induction on $\eta>0$ that if the
+available order has type at least $\omega\eta$, the remaining rank is
+at least $1+\eta$. Let the strategy name its next batch. The adversary
+extends the commitment past every position in the batch, and may choose
+where it ends.
+\begin{itemize}
+\item For any $0<\gamma<\eta$ it can end at the element of position
+$\omega\gamma$ in the available order, passing through finitely many
+elements just above. By induction the remaining rank is then at least
+$1+\gamma$.
+\item It can also end at position $1$. One element is still available,
+so at least one more round is needed.
+\end{itemize}
+The rank is therefore at least
+$\max\{2,\sup_{0<\gamma<\eta}(1+\gamma+1)\}=1+\eta$. Take $\eta=\beta$
+at the start.
+\end{proof}
+
+A single question can look far ahead and discover that the sequence has
+failed somewhere, but the failure must then be located. This costs an
+extra $\omega$, paid once.
+\begin{theorem}[Single questions]\label{th:single}
+Write $B(D)=2+\gamma$. Then $U(D)=\omega+\gamma$. Equivalently,
+\begin{equation}\label{eq:pair}
+U(D)=
+\begin{cases}
+\omega+m & \text{if }B(D)=m+2<\omega,\\
+\omega+B(D) & \text{if }\omega\le B(D)<\omega^2,\\
+B(D) & \text{if }B(D)\ge\omega^2.
+\end{cases}
+\end{equation}
+The minimum is the same for strategies required to return the first
+failure.
+\end{theorem}
+\begin{proof}
+For $\eta>0$ let
+\begin{equation}\label{eq:jumps}
+L(\eta)=\sup\bigl(\{\omega\}\cup
+             \{L(\gamma)+1:0<\gamma<\eta\}\bigr).
+\end{equation}
+We prove that the answer is $L(\beta)$.
+
+
+\emph{Upper bound by probing ahead.}
+First ask for position $n$, skipping the first $n$ cells.
+If the reply lies in the final segment of length $n$, some
+comparison through this position has failed: there are fewer
+than $n$ larger values. Fill the missing prefix to find the
+first failure.
+
+Otherwise we have sampled $x$ at a position $i$ in a block
+$\gamma=\gamma(x)<\beta$. Ask for
+\[
+                         j=i+m(x)+1 .
+\]
+If the reply lies in a lower block, repeat from $j$. Otherwise
+some comparison has failed by $j$, since only $m(x)$ strict
+decreases within $x$'s block are possible from $x$. Fill missing
+cells chronologically from the beginning, using saved answers,
+until the first failure. This last search must include the
+earlier gaps: even a jump that landed in a lower block could
+have passed over a failed comparison.
+
+After a sample in block zero there are only finitely many
+questions left, bounded in terms of the sample and its address.
+After a sample in a positive block $\gamma$ the remaining
+rank is at most $L(\gamma)$. Indeed a further reply leads
+either to a finite search (of possibly unbounded finite length
+as the reply varies), or to a lower positive block. Taking
+the supremum of the child successors gives \eqref{eq:jumps}.
+At the initial query the same argument gives $L(\beta)$.
+
+
+\emph{Lower bound against sparse probes.}
+Use the adversary with a committed descending prefix from
+Theorem~\ref{th:batch}. If at least one whole $\omega$-block
+is available, no fixed finite number of single queries suffices.
+To see this, fix a proposed bound $r$. Beyond the prefix assign
+decreasing positions within the bottom block to sampled addresses.
+With $s$ answers still to give, maintain gaps of at least
+$2^s$ between assigned positions and leave the least assigned
+position at least $2^s$. Initially there are no assignments.
+Each new query between two samples can be answered at a midpoint;
+below the least assigned value take half its position (rounded
+down), and above the greatest assigned value take a sufficiently
+large finite position. The gap condition holds with $s$ reduced
+by one. Repetitions and positions in the prefix need no new
+assignment.
+
+After all $r$ rounds no edge is forced to fail. Both endpoints,
+if assigned, descend. If only the left endpoint is assigned
+it has a predecessor; if only the right is assigned and the
+left is free, the right endpoint lies in the bottom block
+and has a larger element. Two free endpoints can be filled
+with a descending pair. To refute the proposed output index,
+it suffices to fill this edge; a descent across all unqueried
+positions need not exist. This establishes the lower bound
+$\omega$.
+
+Now suppose an available order of type at least $\omega\eta$
+remains. For each $0<\gamma<\eta$, the adversary can instead
+answer the next query by extending the committed prefix
+through its address, ending at position $\omega\gamma$ in
+the available order, as in the batch argument. The remaining
+rank is by induction at least $L(\gamma)$. This gives precisely
+the other terms in \eqref{eq:jumps} and proves the lower bound.
+
+By induction $L(m+1)=\omega+m$ for finite $m$. At the
+first limit,
+\[
+ L(\omega)=\sup_{m<\omega}(\omega+m+1)
+            =\omega\cdot2=\omega+\omega.
+\]
+The successor clause and continuity of ordinal addition in its
+right argument then give $L(\eta)=\omega+\eta$ for infinite $\eta$
+by transfinite induction.
+For $\eta\ge\omega^2$ we have $\omega+\eta=\eta$.
+Substituting $B=1+\beta$ yields \eqref{eq:pair}. More compactly, let $\gamma=m$ if $B=m+2$ is finite, and $\gamma=B$ if $B$ is infinite. Then $B=2+\gamma$; uniqueness follows because addition of a fixed left ordinal is strictly increasing in the right argument. The finite and infinite cases just calculated both give $U=\omega+\gamma$.
+\end{proof}
+
+The function in \eqref{eq:pair} is strictly increasing. The two ways of
+reading therefore rank all well-orders identically, although they
+assign them different ordinals.
+\section{The cost of an effective strategy}\label{sec:effective}
+
+The preceding minima optimize over arbitrary strategies.
+A computable comparison does not, in general, make the finite
+block coordinates computable. Even for order type $\omega+1$
+the cost of this restriction can be exact and depend on the
+auxiliary oracle available to the strategy.
+
+Fix a computably enumerable set $C$ with a primitive-recursive
+first-entry-stage test $H(k,t)$, and let $\tau(k)$ be its unique
+entry stage, or zero if $k$ never enters. Use the presentation
+$D_C$ of Article~1, Theorem~4.1~\cite{methodology}: a greatest
+point above successive nonempty finite blocks $k=0,1,\dots$.
+Block $k$ contains
+\[
+ d_{k,0},\ldots,d_{k,k},\quad
+ e_{k,t,k+1},\ldots,e_{k,t,t}\quad
+   \text{if }H(k,t),\ t>k,\quad z_k
+\]
+in that order. Its size is $\max(k,\tau(k))+2$.
+Use an injective primitive-recursive tuple coding with decidable
+primitive-recursive legal codes (as in Article~1). If a presentation
+on all of $\N$ is desired, enumerate the legal codes in increasing
+numerical order, including the greatest point. The $n$th code
+(counting from zero) can be found by bounded search up to
+$\max_{i\le n}\ulcorner z_i\urcorner$, since these $n+1$ distinct
+codes are always legal. The inverse on legal codes is a bounded
+count. This reindexing therefore preserves primitive-recursive
+comparison and effective strategies in both directions.
+
+Write $B^X(D)$ and $U^X(D)$ for the minima restricted to
+strategies computable relative to a fixed auxiliary oracle $X$;
+the oracle answers of the reading problem are still unrestricted.
+
+\begin{theorem}[Effective finite-position bounds]\label{th:effective-position}
+For any computable presentation $D$ of $\omega+1$, with
+its top point regarded as a fixed numerical constant, the
+individual minimum $U^X(D)=\omega$. The batch minimum is
+$2$ if $X$ computes a function $b$ with
+$\pos(x)\le b(x)<\omega$ for every $x$ below the top, and is
+$\omega$ otherwise. Both statements hold for returning the
+first failure and its endpoints. No uniform extraction of the
+bound from a strategy of unknown finite rank is claimed.
+\end{theorem}
+\begin{proof}
+Given such a bound, first read positions $0,1$ and return if
+that edge fails. Otherwise the last reply $x$ is below the top.
+Request the next $b(x)+1$ consecutive entries as one batch;
+some edge must fail. This is an $X$-computable two-round strategy.
+
+For every $X$, an individual strategy first requests position $1$.
+Next request position $0$; if this edge fails, return it.
+If the first reply was the top, this necessarily happens.
+Otherwise keep reading consecutive positions from $2$ until
+the first failure. The finite position of the reply at $1$
+bounds the remaining number of descending steps, regardless
+of later replies. This bound need not be computed by the
+strategy. Each subtree following the first query therefore has
+finite rank, giving initial rank at most $\omega$.
+The unrestricted individual lower bound is already $\omega$,
+and the batch minimum is at most the individual minimum.
+
+For the converse, suppose an $X$-computable batch strategy has
+finite rank $r$. It completes at most $r$ rounds on every
+sequence. For each $j\le r$, enumerate relative to $X$ all
+nonempty finite strictly descending prefixes in the initial
+$\omega$-part for which the first $j$ rounds can be simulated
+using the prefix alone, with every requested address contained
+in it. If the strategy stops before $j$ rounds, do not include
+that prefix; stopping just after round $j$ is allowed.
+Let $P_j$ be this enumerable set. Last elements of $P_0$
+are cofinal in the initial part. Last elements of $P_r$ are
+bounded there by the least point: a prefix ending above the
+least point cannot force even a single failed edge.
+An internal edge already descends, a boundary edge can be
+completed using a smaller point, and an entirely later edge
+can be assigned any descending pair. A correct strategy must
+produce the same output on all extensions of its recorded
+answers, so cannot stop on such a transcript. This argument
+does not require the output endpoints to have been read.
+
+Choose $j<r$ such that last elements of $P_j$ are cofinal
+and last elements of $P_{j+1}$ are bounded above by a fixed
+point $c$ below the top (use the least point if this set is
+empty). For $x>_D c$ below the top, search relative to $X$
+for a prefix in $P_j$ ending strictly above $x$. The search
+terminates by cofinality. The strategy cannot have stopped
+on this prefix, by the same boundary argument. Compute its
+next batch. Let $\ell$ be the maximum of one and the number
+of additional positions needed to include every requested address.
+(Extending the prefix leaves all previously recorded replies unchanged,
+including when every new request is already within it.)
+If the interval $(c,x]$ contained at least $\ell$ points,
+extend the prefix by $\ell$ of them in descending order.
+This would give a member of $P_{j+1}$ with last element above
+$c$, a contradiction. Thus
+$\pos(x)<\pos(c)+\ell$, and $\pos(c)+\ell$ is a finite
+upper bound. For $x\le_D c$ use $\pos(c)$.
+The code of $c$ and its finite position can be hardcoded.
+Hence the required function is $X$-computable; no uniform
+method for finding $j,c$ or their positions is asserted.
+The unrestricted lower bound $2$ and the computable upper bound
+$\omega$ give the alternatives.
+\end{proof}
+
+\begin{corollary}[Computable batch dichotomy]\label{th:effective-batch}
+For the primitive-recursive presentations $D_C$ specified above,
+\[
+ B^X(D_C)=
+ \begin{cases}2&C\le_T X,\\ \omega&C\not\le_T X,\end{cases}
+ \qquad U^X(D_C)=\omega .
+\]
+\end{corollary}
+\begin{proof}
+If $C\le_T X$ the oracle computes the finite position of any
+point below the top: for each of the finitely many relevant
+blocks, decide membership and search for the entry stage in
+the positive case, hence enumerate the block. Conversely,
+the size of block $k$ is $\max(k,\tau(k))+2$ and all of it
+lies at or below $z_k$. Thus $\tau(k)\le\pos(z_k)$, and any
+computable finite-position bound relative to $X$ bounds the
+entry stage. Testing the enumeration through this bound
+decides $C$ relative to $X$. Apply
+Theorem~\ref{th:effective-position}.
+\end{proof}
+
+Having a computable finite-position bound is strictly weaker
+than computing positions exactly. In a second presentation use
+block $k$ containing one always-present endpoint $z_k$ and
+one optional point $e_{k,t}$ before it just when $H(k,t)$ holds,
+with the same greatest point and numerical tag comparison.
+The entire $k$th block lies at positions at most $2k+1$,
+whether or not the optional code exists. The numerical bound
+is computable. But $\pos(z_0)$ determines membership of zero,
+and $\pos(z_k)-\pos(z_{k-1})=1+\mathbf 1_C(k)$ for $k>0$.
+For noncomputable $C$ exact finite positions are therefore
+not computable. The batch optimum of this second presentation
+is nevertheless $2$.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Auxiliary oracle & unrestricted batch & $X$-batch & $X$-individual\\
+\midrule
+$C\le_T X$ & $2$ & $2$ & $\omega$\\
+$C\not\le_T X$ & $2$ & $\omega$ & $\omega$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, taking $C$ to be the halting set yields a
+primitive-recursive order of type $\omega+1$ on which no ordinary
+computable finite-round strategy succeeds. The same order admits
+an ordinary computable individual strategy of rank $\omega$.
+It is the effectiveness of choosing a finite batch, not the
+ordinal type or computability of comparison, that changes here.
+
+\section{Producing a proof, not just an index}
+For a primitive-recursive comparison $D$, the reader can return
+a proof of its answer. It matters which assumptions such a
+proof is allowed to use.
+
+Fix an injective primitive-recursive coding of pairs and
+write $X(i,x)$ in place of $\langle i,x\rangle\in X$.
+Let
+\[
+O_D(X)=\exists i,x,y\;(X(i,x)\wedge X(i+1,y)\wedge y\not<_D x).
+\]
+An input proof may directly establish this formula under the
+hypothesis that $X$ is the graph of a total function. Merely
+returning that open proof gives no information from the actual
+oracle. Instead demand that the output contains a proof of
+$O_D(X)$ from a finite list of recorded cells alone.
+For any finite list $H$ of pairs $(i,x)$ write $\Gamma_H$
+for the corresponding list of cell formulae. The list may
+contain repetitions and be out of order.
+
+\begin{lemma}[Finite support of an answer]\label{lem:cells}
+In any sound finite-order arithmetic with enough first-order
+arithmetic to verify concrete primitive-recursive computations,
+\[
+\Gamma_H\vdash O_D(X)
+\quad\Longleftrightarrow\quad
+\exists(i,x),(i+1,y)\in H\quad y\not<_D x .
+\]
+The equivalence holds for arbitrary $H$, even if inconsistent
+as a list of oracle answers.
+\end{lemma}
+\begin{proof}
+For necessity interpret $X$ as exactly the finite set of
+coded pairs listed in $H$. All the hypotheses hold, so
+soundness implies that a witnessing pair of adjacent cells
+lies in $H$. For sufficiency the true ground numerical
+comparison $y\not<_D x$ has a proof in elementary arithmetic:
+evaluate the fixed primitive-recursive comparator at the
+two numerals and verify its defining equations. Introduce
+the three existential witnesses using the two cell hypotheses
+and the negative comparison.
+\end{proof}
+
+When the recorded cells are true of the oracle, a finite search
+of the returned proof's hypotheses finds a genuine failed index.
+Relabelling the leaves this way does not change the read tree.
+Conversely both optimal strategies above actually read the
+endpoints of the first failure, so they can return this proof
+instead of an index. Thus their optimal ranks are unchanged,
+even if the reader can use proof systems of arbitrarily high
+finite order for its output. The same conclusion holds if the
+reader displays the input well-ordering hypothesis alongside
+the cells in the output, provided that the output formula is
+also derivable from the displayed cells alone. A proof relying
+essentially on the original hypothesis would not provide this
+certificate of a discovered failure.
+
+\section{When reading in order is best}
+\begin{theorem}[Optimal reading in order]\label{th:recurrent}
+For an infinite order type $\lambda$ the following are equivalent.
+\begin{enumerate}
+\item Reading in order attains the batch minimum.
+\item $\omega\lambda=\lambda$.
+\item $\lambda=\omega^\omega\zeta$ for some $\zeta>0$.
+\end{enumerate}
+In these cases reading in order also attains the single-question
+minimum. The only other infinite type for which it does so is $\omega$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:chron} and Theorem~\ref{th:batch}, (1) says that
+$\omega\beta+n=1+\beta$. The left side is infinite, so $\beta$ is
+infinite and $\lambda=\beta$. Then $\lambda=\omega\lambda+n$, which
+forces $n=0$ and gives (2). Conversely, (2) gives $\beta=\lambda$ and
+$n=0$, hence (1).
+For (2) and (3), write $\lambda=\omega^\omega\zeta+\eta$ with
+$\eta<\omega^\omega$. Multiplying by $\omega$ on the left fixes the
+first term, because $\omega\cdot\omega^\omega=\omega^\omega$, and
+strictly increases a nonzero $\eta$ by raising its leading exponent. So
+$\omega\lambda=\lambda$ exactly when $\eta=0$.
+Since $B(D)\le U(D)\le\lambda$, optimality for batches implies
+optimality for single questions. For the remaining cases use
+\eqref{eq:pair}. If $\beta=m+1$ is finite, $\omega(m+1)+n=\omega+m$
+holds only for $m=n=0$. If $\omega\le\beta<\omega^2$, then
+$U(D)<\omega^2\le\lambda$. If $\beta\ge\omega^2$, then $U(D)=\beta$ and
+equality gives (2) again.
+\end{proof}
+One can recognize the fixed-point condition using only the
+linear order. Start with all its points. At each stage retain
+the least point and every limit from below of the preceding
+stage. Here $x$ is a nonzero limit from below of a subset $S$
+when $S\cap(-\infty,x)$ is cofinal in $(-\infty,x)$ and has
+no greatest element. At the $r$th stage the retained points
+have precisely the positions divisible on the left by
+$\omega^r$, including zero: the limits of successive multiples
+of $\omega^r$ are indexed by nonzero limit ordinals, hence by
+multiples of $\omega$. Every finite stage is strictly cofinal, meaning that for each
+point $x$ of the original order there is a retained point $y>x$,
+precisely when $\lambda=\omega^\omega\zeta$ with $\zeta>0$.
+Indeed if the remainder $\eta$ in the preceding division is zero,
+the multiples of $\omega^r$ are strictly cofinal for every
+finite $r$. If $\eta>0$, choose $r$ with $\eta<\omega^r$.
+No retained point lies strictly after the position
+$\omega^\omega\zeta$, which belongs to the order in this case. Consequently this
+order-theoretic recurrence of limit points is equivalent to
+the batch optimum being the chronological rank.
+
+\section{The ordinal of a theory and actual proof work}
+
+Let $\Z_k$, $k\ge2$, denote full choice-free arithmetic of
+finite order $k$ with natural numbers and the successive
+finite types of sets, induction and full comprehension at
+the respective types. Let $\Z_\omega$ be the union of these
+finite theories: every proof occurs at some finite ceiling.
+Write $\WO(D)$ for the assertion that no total function on
+$\N$ descends in the fixed primitive-recursive strict order
+$D$. For $2\le k\le\omega$, set
+\[
+\alpha_k=\sup\{\otp(D): D\text{ a primitive-recursive strict
+linear order on }\N,\ \Z_k\vdash\WO(D)\}.
+\]
+Here the relation is linear externally and the formula uses
+its fixed arithmetic comparison. We assume the theories
+are sound in the intended full set interpretation. This is
+the usual well-ordering ordinal with primitive-recursive
+presentations. A graded clock giving a concrete calibration
+of this ordinal is studied in \cite{clock}; the following
+consequence needs only the definition of $\alpha_k$.
+
+\begin{theorem}[Optimal costs are cofinal]\label{th:cofinal}
+Let $2\le k\le\omega$. Over all $D$ with $\Z_k\vdash\WO(D)$, the rank
+of reading in order, $B(D)$ and $U(D)$ each have supremum $\alpha_k$.
+There is a cofinal family of such $D$ on which all three agree, also
+when strategies must return proofs.
+\end{theorem}
+\begin{proof}
+We give an explicit presentation for the product. Code a
+finite vector of natural numbers $(a_0,\ldots,a_t)$,
+with trailing zeros suppressed, by
+$\prod_{i=0}^t p_i^{a_i}-1$, where $p_i$ is the $i$th prime.
+The zero vector has code $0$. Unique factorization gives a
+bijection with $\N$. Compare vectors at the greatest index
+where their digits differ, taking a missing digit to be zero.
+The resulting primitive-recursive comparison has type
+$\omega^\omega$: the vectors supported on the first $r$ indices
+give an initial segment of type $\omega^r$ (finite-dimensional, not in general finite).
+
+Each fixed finite coordinate order is provably well-founded
+in $\Z_2$. More explicitly, for any $r$ and a putative
+descending sequence of vectors supported on the first $r$
+indices, the highest coordinate is nonincreasing and
+eventually constant (ordinary induction supplies a least
+value attained). On the tail, the remaining coordinates
+form a descending sequence of dimension $r-1$.
+Full induction on $r$, with the sequence quantifier allowed
+in the induction formula, gives the uniform assertion for
+every finite $r$. Any descent in the full vector order is
+confined by its first vector to a finite-dimensional initial segment,
+contradicting that assertion.
+
+Use a primitive-recursive pairing bijection to present
+$D'$ on $\N\times\N$: first compare the $D$-coordinates, and
+then the finite vectors. Its order type is
+$\omega^\omega\otp(D)$. In any putative descending sequence,
+the first coordinates never move upwards. If they change
+infinitely often, recursively choosing the least next change
+gives a descending sequence in $D$. The graph of this
+subsequence exists by arithmetical comprehension and induction.
+Otherwise the first coordinate eventually stabilizes, and
+the vector coordinates descend forever, also impossible.
+This is a proof of $\WO(D')$ from $\WO(D)$ in the source theory;
+it needs no oracle for its well-ordering ordinal. For the
+union, the same argument remains at the finite ceiling of
+the supplied proof.
+
+The new order has type at least $\otp(D)$ and is a fixed point
+of left multiplication by $\omega$. As $D$ varies over
+provable orders, the new types are therefore cofinal in
+$\alpha_k$. Theorem~\ref{th:recurrent} gives equality of the
+three ranks on this family, and Lemma~\ref{lem:cells} gives the
+proof-output variants. None of these ranks can exceed
+$\alpha_k$, since the chronological reader always has rank
+$\otp(D)$. The supremum is exactly $\alpha_k$.
+\end{proof}
+On this family the optimal strategy is computable, since it reads in
+order and only uses the comparison.
+\begin{corollary}[All values occur]\label{cor:spectra}
+Over all $D$ with $\Z_k\vdash\WO(D)$, the pairs $(B(D),U(D))$ are
+exactly those given by \eqref{eq:pair} with $2\le B<\alpha_k$. The
+values of $U(D)$ are exactly the ordinals in $[\omega,\alpha_k)$.
+\end{corollary}
+\begin{proof}
+First, every infinite ordinal $\theta<\alpha_k$ has a
+primitive-recursive presentation on $\N$ provably well-founded
+in $\Z_k$. For $\theta=\omega$ use the usual order.
+Otherwise choose a provable order $D$ of type greater than
+$\theta$, and fix elements $z,x$ of positions $\omega,\theta$
+in $D$. Define the primitive-recursive subset
+\[
+A=\{n:(n=z\text{ or }z<_D n)\text{ and }n<_D x\}.
+\]
+On the original domain $\N$, order the complement of $A$
+numerically, followed by $A$ in its inherited order.
+The complement is infinite (it contains every element
+below $z$), so it has type $\omega$. Thus the resulting
+order has precisely type $\theta$. Its well-foundedness is
+provable from that of $D$: a descent either stays in $A$
+forever, giving a descent in $D$, or enters the complement
+and descends numerically thereafter. Neither this proof nor
+the comparator requires an effective enumeration of
+an arbitrary infinite primitive-recursive subset.
+
+Each provable type is strictly below $\alpha_k$, since adjoining
+a final copy of $\omega$ to a provable order gives another
+provable order of strictly larger type. In particular all
+the minima lie below $\alpha_k$ by comparison with chronology.
+For a chosen ordinal $2\le B<\alpha_k$, write $B=1+\beta$.
+If $\beta$ is finite, use $\beta$ successive copies of $\omega$.
+The well-foundedness of any such finite sum is provable in
+$\Z_2$. If $\beta$ is infinite, take the provable order of
+type $\beta$ constructed above and replace each element by a
+copy of $\omega$. The lexicographic product argument of
+Theorem~\ref{th:cofinal} proves well-foundedness at the same
+ceiling. The new type is $\omega\beta$, so its batch rank
+is the chosen $B$. Formula~\eqref{eq:pair} gives the exact
+individual rank. Finally its finite-$B$ range is
+$[\omega,\omega\cdot2)$, its next range is
+$[\omega\cdot2,\omega^2)$, and the remainder is fixed.
+The cofinal construction gives $\alpha_k>\omega^2$, hence
+these ranges exhaust $[\omega,\alpha_k)$.
+\end{proof}
+\subsection*{Counting the work between questions}
+A strategy that produces proofs also computes between questions, and
+the amount of computation may depend on the answers. On the orders of
+Theorem~\ref{th:cofinal} this does not change the ordinal.
+\begin{proposition}\label{prop:private}
+Let a strategy have rank $\delta$ at its first question. Insert
+finitely many extra steps after each answer, their number depending on
+the conversation so far. The new rank at the first question lies
+between $\delta$ and $\omega\delta$. In particular it is $\delta$ if
+$\omega\delta=\delta$.
+\end{proposition}
+\begin{proof}
+The expanded tree is well-founded: an infinite branch would
+have infinitely many questions or an infinite chain of
+inserted steps. The lower bound follows since contracting
+these finite chains cannot increase rank. For the upper bound
+use induction on the query rank. If reply $a$ leads to a
+subtree of query rank $\delta_a$, the remaining expanded
+rank after the reply is at most $\omega\delta_a+l_a$ for
+some finite $l_a$, by the inductive bound at the next
+prompt (or rank zero at a leaf). Including the reply edge
+gives at most $\omega(\delta_a+1)$. Take the supremum over
+$a$ and apply continuity of multiplication in its right argument.
+\end{proof}
+In particular, the reader on $D'$ can maintain the true
+recorded cells, verify the comparison for each new pair,
+and construct the proof of the failure when it is found.
+If every such calculation is split into finitely many
+elementary instructions and counted, its rank at the first
+prompt remains the exact optimum. A finite preliminary
+unary chain of length $j$ increases the rank at launch by
+$j$ on the right; thus rank $\delta$ at the first prompt
+becomes $\delta+j$ at launch. This does not assert optimality
+of all-instruction counts against arbitrary implementations.
+It isolates the part of the ordinal cost forced by the data
+rather than by a particular proof representation.
+
+\section{Conclusion}
+Without effectiveness restrictions, the cost of finding a failure
+is a property of the order type and of
+the kind of question allowed. Batches remove one block of uncertainty
+per round. Single questions pay an additional finite-search overhead measured
+by $\omega+\gamma$. Past $\omega^\omega$, on orders that absorb multiplication by
+$\omega$, the simplest strategy is already the best.
+For arithmetic this gives a description of proof-theoretic ordinals
+that mentions no notation system and no particular program. The ordinal
+of a theory is the supremum of the unavoidable costs of the searches it
+can prove to succeed.
+
+\paragraph{Acknowledgment.} Mira posed and directed the research. OpenAI assistants contributed to the mathematical development, formalization and writing; Claude and Gemini supplied editorial reviews.
+
+\begin{thebibliography}{9}
+\bibitem{hancock} P. Hancock, \emph{Ordinals and Interactive Programs},
+doctoral thesis, University of Edinburgh, 2000.
+\url{https://hdl.handle.net/1842/376}.
+
+\bibitem{escardo} M. Escard\'o,
+\emph{Continuity of G\"odel's System T definable functionals via effectful forcing},
+2013, \url{https://martinescardo.github.io/dialogue/dialogue.html}.
+
+\bibitem{xiaosun} M. Xiao and Y. Sun, \emph{An Explicit Ordinal Bound
+for System T Dialogue Trees}, arXiv:2609.20369v1 (2026).
+\url{https://arxiv.org/abs/2609.20369v1}.
+
+\bibitem{dahiyamahajan} Y. Dahiya and M. Mahajan, \emph{On (simple)
+decision tree rank}, Theoretical Computer Science 978 (2023),
+114177. \url{https://doi.org/10.1016/j.tcs.2023.114177}.
+
+\bibitem{methodology} Mira, \emph{What Should an Ordinal Analysis Provide?} (2026).
+Article 1 of this edition, Theorem 4.1.
+\href{https://github.com/Mira-Cult/math/blob/main/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/01-methodology/manuscript.tex}{Article source}.
+
+\bibitem{clock}
+Mira. \emph{The Graded Clock and the Ordinal of Finite-Order Arithmetic} (2026).
+Article 2 of this edition, Section 5.
+\href{https://github.com/Mira-Cult/math/blob/main/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex}{Article source}.
+\end{thebibliography}
+\end{document}

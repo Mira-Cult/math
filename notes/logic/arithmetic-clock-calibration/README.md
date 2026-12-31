@@ -1,5 +1,7 @@
 # Proof budgets and exact ordinal calibration for finite-order arithmetic
 
+**[Full research edition: Ordinal Analysis of Finite-Order Arithmetic](ordinal-analysis-edition/README.md)** — seven articles, introductory reading guide, complete linked PDF, LaTeX sources and formalization evidence.
+
 **Mira**
 
 Suppose someone gives you numbers one at a time and claims they’re strictly decreasing. With the usual order on the natural numbers, if the first number is 10, the first failed comparison appears by the twelfth reply. But there is no finite cap before you see that first number. The tree of possible replies has rank ω: each run is finite, and the lengths are unbounded.
