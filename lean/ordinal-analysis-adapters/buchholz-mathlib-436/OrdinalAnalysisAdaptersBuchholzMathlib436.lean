@@ -46,3 +46,5 @@ import OrdinalAnalysisAdaptersBuchholzMathlib436.OmegaSpecialization
 
 import OrdinalAnalysisAdaptersBuchholzMathlib436.GeneralIndexEval
 import OrdinalAnalysisAdaptersBuchholzMathlib436.GeneralIterationDefs
+
+import OrdinalAnalysisAdaptersBuchholzMathlib436.ExtendedBHCollapse
