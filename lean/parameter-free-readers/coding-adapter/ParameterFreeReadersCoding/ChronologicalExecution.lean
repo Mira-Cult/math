@@ -366,21 +366,21 @@ theorem fillSuccessLength {p g xs q n ys r}
 service. A successful fill resumes the old continuation with the
 addressed value from the final store; an abort returns immediately.
 All source execution here is on actual reader terms. -/
-theorem readServicePlan (source : List (Aperture.Bridge.PR 2)) (p : Aperture.Bridge.PR 2)
+theorem readServicePlanIn (E : List Value) (source : List (Aperture.Bridge.PR 2)) (p : Aperture.Bridge.PR 2)
     (g : Nat → Nat) (xs : List Nat) (j q : Nat) (k : Value) (out : FillOutcome)
     (h : FillPlan p g xs q (j+1-xs.length) out) :
     let op := Numeric.dispatch (combinedDispatcher source p)
     let C := codesAt source.length
     match out with
-    | .abort i r => RunComp op g (.app (readService C) (.num j)) [] (storeCode xs) k q (.num i) r
+    | .abort i r => RunComp op g (.app (readService C) (.num j)) E (storeCode xs) k q (.num i) r
     | .success ys r => ∀ (f v : Value) (s z : Nat),
         Stream.Apply op g k (.num ((ys[j]?).getD 0)) r f s →
         Stream.Apply op g f (.num (storeCode ys)) s v z →
-        RunComp op g (.app (readService C) (.num j)) [] (storeCode xs) k q v z := by
+        RunComp op g (.app (readService C) (.num j)) E (storeCode xs) k q v z := by
   let op := Numeric.dispatch (combinedDispatcher source p)
   let C := codesAt source.length
   let store := storeCode xs
-  let Γ := [k,Value.num store,.num j]
+  let Γ := [k,Value.num store,.num j]++E
   let n := j+1-xs.length
   let base := lambdaValue (ret (.var 1)) Γ
   let c := buildFill C Γ base 0 n
@@ -399,7 +399,7 @@ theorem readServicePlan (source : List (Aperture.Bridge.PR 2)) (p : Aperture.Bri
   have handles := buildFillHandles source p g xs q Γ base 0 n
     (baseFillHandles op p g xs q Γ rfl)
   have wrap (v : Value) (r : Nat) (h' : RunValueComp op g c store k' q v r) :
-      RunComp op g (.app (readService C) (.num j)) [] store k q v r := by
+      RunComp op g (.app (readService C) (.num j)) E store k q v r := by
     obtain ⟨f,hf,hg⟩ := h'
     refine ⟨_,_,.app .lam .num (.beta .lam),.beta .lam,.beta ?_⟩
     exact .app (.app fillEval (.var rfl) hf) .lam hg
@@ -427,6 +427,19 @@ theorem readServicePlan (source : List (Aperture.Bridge.PR 2)) (p : Aperture.Bri
           (.num (storeCode ys)::Γ)) (.num (storeCode ys)) r v z :=
       .beta (.app (.app (.var rfl) addr hk) (.var rfl) hk')
     exact wrap v z (handles _ h _ _ v r z hk1 hk2)
+
+theorem readServicePlan (source : List (Aperture.Bridge.PR 2)) (p : Aperture.Bridge.PR 2)
+    (g : Nat → Nat) (xs : List Nat) (j q : Nat) (k : Value) (out : FillOutcome)
+    (h : FillPlan p g xs q (j+1-xs.length) out) :
+    let op := Numeric.dispatch (combinedDispatcher source p)
+    let C := codesAt source.length
+    match out with
+    | .abort i r => RunComp op g (.app (readService C) (.num j)) [] (storeCode xs) k q (.num i) r
+    | .success ys r => ∀ (f v : Value) (s z : Nat),
+        Stream.Apply op g k (.num ((ys[j]?).getD 0)) r f s →
+        Stream.Apply op g f (.num (storeCode ys)) s v z →
+        RunComp op g (.app (readService C) (.num j)) [] (storeCode xs) k q v z :=
+  readServicePlanIn [] source p g xs j q k out h
 
 #print axioms fillSuccessLength
 #print axioms readServicePlan
@@ -509,19 +522,19 @@ entries, in chronological order. If a failed adjacent test is
 encountered, its result and consumption length are exactly the first
 failure; otherwise it resumes the continuation with g(j), preserving
 the good chronological streamPrefix. -/
-theorem readServiceCorrect (source : List (PR 2)) (p : PR 2) (g : Nat → Nat)
+theorem readServiceCorrectIn (E : List Value) (source : List (PR 2)) (p : PR 2) (g : Nat → Nat)
     (j q : Nat) (k : Value) (hgood : GoodPrefix p g q) :
     let op := Numeric.dispatch (combinedDispatcher source p)
     let C := codesAt source.length
     (∃ i r, FirstFailure p g i r ∧
-      RunComp op g (.app (readService C) (.num j)) [] (storeCode (streamPrefix g q)) k q (.num i) r) ∨
+      RunComp op g (.app (readService C) (.num j)) E (storeCode (streamPrefix g q)) k q (.num i) r) ∨
     (∃ r, GoodPrefix p g r ∧ j<r ∧ q≤r ∧
       ∀ f v s z, Stream.Apply op g k (.num (g j)) r f s →
         Stream.Apply op g f (.num (storeCode (streamPrefix g r))) s v z →
-        RunComp op g (.app (readService C) (.num j)) [] (storeCode (streamPrefix g q)) k q v z) := by
+        RunComp op g (.app (readService C) (.num j)) E (storeCode (streamPrefix g q)) k q v z) := by
   obtain ⟨out,ho⟩ := fillPlanExists p g (streamPrefix g q) q (j+1-(streamPrefix g q).length)
   have hinv := fillPrefixInvariant p g q _ out hgood ho
-  have hr := readServicePlan source p g (streamPrefix g q) j q k out ho
+  have hr := readServicePlanIn E source p g (streamPrefix g q) j q k out ho
   dsimp
   cases out with
   | abort i r => exact Or.inl ⟨i,r,hinv,hr⟩
@@ -533,6 +546,18 @@ theorem readServiceCorrect (source : List (PR 2)) (p : PR 2) (g : Nat → Nat)
     refine Or.inr ⟨r,hgood',hj,hq,?_⟩
     subst ys
     simpa [prefixLookup g r j hj] using hr
+
+theorem readServiceCorrect (source : List (PR 2)) (p : PR 2) (g : Nat → Nat)
+    (j q : Nat) (k : Value) (hgood : GoodPrefix p g q) :
+    let op := Numeric.dispatch (combinedDispatcher source p)
+    let C := codesAt source.length
+    (∃ i r, FirstFailure p g i r ∧
+      RunComp op g (.app (readService C) (.num j)) [] (storeCode (streamPrefix g q)) k q (.num i) r) ∨
+    (∃ r, GoodPrefix p g r ∧ j<r ∧ q≤r ∧
+      ∀ f v s z, Stream.Apply op g k (.num (g j)) r f s →
+        Stream.Apply op g f (.num (storeCode (streamPrefix g r))) s v z →
+        RunComp op g (.app (readService C) (.num j)) [] (storeCode (streamPrefix g q)) k q v z) :=
+  readServiceCorrectIn [] source p g j q k hgood
 
 #print axioms fillPrefixInvariant
 #print axioms readServiceCorrect

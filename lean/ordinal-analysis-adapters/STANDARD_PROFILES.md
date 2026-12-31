@@ -8,10 +8,10 @@ capability evidence.
 
 | System or benchmark | Checked notation interface | Checked reduction/application scope |
 |---|---|---|
-| PA | [ε₀ CNF, literal PR decision](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean) | [Existence of cut-free infinitary reductions and Π₂ witness bounds](pa-436/OrdinalAnalysisAdaptersPA436/ProofTheory.lean) |
-| ACA₀ | [Distinct ε₀ CNF profile](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean) | Theory-specific proof transfer is separate |
-| RCA₀, WKL₀ | [ω^ω finite-exponent cuts, literal PR decision](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean) | Theory-specific proof transfer is separate |
-| Finite first-order induction fragments | [Uniform finite ω-tower cutoff family](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean) | Cutoff benchmarks, not a blanket proof compiler |
+| PA | [ε₀ CNF, literal PR decision](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean); [exact ordinary-ordinal interval, operations and fundamental sequences](pa-mathlib-436/README.md) | [Existence of cut-free infinitary reductions and Π₂ witness bounds](pa-436/OrdinalAnalysisAdaptersPA436/ProofTheory.lean) |
+| ACA₀ | [Distinct ε₀ CNF profile](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean); [exact interval and fundamental sequences](pa-mathlib-436/README.md) | Theory-specific proof transfer is separate |
+| RCA₀, WKL₀ | [ω^ω CNF, literal PR decision](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean); [exact interval and fundamental sequences](pa-mathlib-436/README.md) | Theory-specific proof transfer is separate |
+| Finite first-order induction fragments | [Uniform finite ω-tower cutoff family](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean) with [exact interval isomorphisms](pa-mathlib-436/README.md) | Cutoff benchmarks, not a blanket proof compiler |
 | ATR₀ | [Full Γ₀ finite Veblen notation](veblen-436/README.md), exact ordinal interval plus literal PR decision | Theory-specific proof transfer is separate |
 | Conventional finite-index Buchholz cuts | [Uniform effective cut profiles](parameter-free-readers-436/README.md) | [Actual finite row proof/reader and cut code](../parameter-free-readers/README.md); not a full Π¹₁-CA₀ or finite-ID analysis |
 | Zₖ, Zω | [Graded clock, native algebra, collapsing profiles](README.md) | Distinct explicit source-proof, rank and weak-base results |

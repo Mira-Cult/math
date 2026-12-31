@@ -90,7 +90,7 @@ laver="laver-436/LaverOrdinalAnalysisAdapter.lean"
 laver_concrete="laver-ordinal-436/LaverConcreteCapabilities.lean"
 laver_markers="laver-436/MarkerCapabilities.lean"
 def exact_laver(path,name):
-    loc=declarations(ROOT/path,r"theorem|(?:noncomputable )?def|instance|\@\[instance_reducible\] def").get(name)
+    loc=declarations(ROOT/path,r"theorem|(?:noncomputable )?def|(?:noncomputable )?instance|\@\[instance_reducible\] def").get(name)
     if loc is None: raise SystemExit(f"missing Laver witness {name}")
     return check(f"{path}#L{loc}")
 def exact_concrete(name): return exact_laver(laver_concrete,name)
@@ -231,8 +231,22 @@ evidence("Realization.RawArithmeticDecision","ATR",exact_laver("veblen-436/Ordin
 evidence("Derivation.ProofExistence","PA",exact_laver("pa-436/OrdinalAnalysisAdaptersPA436/ProofTheory.lean","paCutFreeExistence"))
 evidence("Strength.WitnessBound","PA",exact_laver("pa-436/OrdinalAnalysisAdaptersPA436/ProofTheory.lean","paWitnessBound"))
 evidence("Realization.RawArithmeticDecision","PiCA",exact_laver("parameter-free-readers-436/OrdinalAnalysisAdaptersParameterFree436/FiniteCuts.lean","cutEffective").replace("[✓]","[✓ Buchholz cut]"))
-evidence("Notation.FundamentalSequence","PA",paper(PUBLIC+"pa-analysis/PAAnalysis/ProofTheory/OrdinalProps.lean#L1053"))
-evidence("Notation.FundamentalBelow","PA",paper(PUBLIC+"pa-analysis/PAAnalysis/Ordinal.lean#L550"))
+pa_semantics = "pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/Notation.lean"
+pa_fund = "pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/Fundamental.lean"
+for col,iso,fund in [
+    ("PA","e0ProvidesIso","e0ProvidesFundamental"),
+    ("ACA","aca0ProvidesIso","aca0ProvidesFundamental"),
+    ("RCA","rca0ProvidesIso","rca0ProvidesFundamental"),
+    ("WKL","wkl0ProvidesIso","wkl0ProvidesFundamental")]:
+    evidence("Notation.OrderIsomorphism",col,exact_laver(pa_semantics,iso).replace("[✓]","[✓ CNF]"))
+    for key in ["Notation.FundamentalSequence", "Notation.FundamentalBelow", "Notation.FundamentalIncreasing", "Notation.FundamentalCofinal"]:
+        evidence(key,col,exact_laver(pa_fund,fund).replace("[✓]","[✓ CNF]"))
+
+for col in ["PA","ACA"]:
+    for key in ["Notation.NotationOperation","Notation.NotationOperationDomain","Notation.NotationOperationValue"]:
+        evidence(key,col,exact_laver(pa_semantics,"addOperation").replace("[✓]","[✓ +]")+" / "+exact_laver(pa_semantics,"omegaPowOperation").replace("[✓]","[✓ ω^]"))
+for key in ["Notation.NotationOperationDomain","Notation.NotationOperationValue"]:
+    evidence(key,"ATR",exact_laver(veblen,"gammaVeblenOperation").replace("[✓]","[✓ Veblen]"))
 evidence("Resource.StaticWidth","Clock",paper(UNIFIED+"#L1683"))
 for key in ["Derivation.LiteralObjectDerivation","Justification.LiteralArithmeticDescent"]:
     evidence(key,"Clock",paper("https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean#L41"))

@@ -96,8 +96,7 @@ prefix, using the same deterministic operational evaluator as the
 reader. Its successful read obtains the addressed reply after consuming
 only the necessary consecutive extension of the prefix, and its failure
 branch returns the first failing adjacent pair's index. The theorem
-does not yet identify the complete CPS-translated reader with that
-abstract chronological strategy.
+is complemented by the complete chronological simulation below.
 
 `LiteralRowCompiler.actualRowTIReaderTyped` and
 `actualRowTIReaderReal` compile the materialized finite TI
@@ -107,3 +106,24 @@ has zero free runtime numerical-variable demand; both the typing
 and realization theorem use an empty environment. This checks the
 logical fragment's compiler, not the full finite-ID arithmetic
 derivation or realization of every arithmetic axiom.
+
+## Chronological CPS simulation
+
+`ChronologicalCombinators` verifies actual return, sequencing,
+suffix-fill reading and the first-failure finalizer.
+`ChronologicalIteration` verifies determinism and the actual accumulated
+computation closures created by the recursor.
+`ChronologicalSimulation.evalChronological` proves the complete
+addressed-to-chronological semantic simulation by mutual induction on
+the source evaluation, application, and numerical iteration relations.
+The closure relation handles arbitrary finite environments and
+variable renamings. Its `chronologicalCorrect` consequence states that
+if a closed addressed reader evaluates to any failing adjacent index,
+the literal checked CPS target evaluates to the first failing index,
+consuming exactly the required consecutive replies. Together with
+`chronologicalLevelTyped` and `Stream.evalTrace`, this gives actual
+grade-preserving execution, not a strategy-only simulation.
+The remaining source obligation is to produce the addressed reader
+from the full arithmetic finite-ID proof of the cut. The abstract
+ordinal rank of finite-cut first-failure strategies is checked
+separately in the rank adapter.

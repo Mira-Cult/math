@@ -5,3 +5,4 @@ import ParameterFreeReadersCoding.LiteralRows
 import ParameterFreeReadersCoding.ChronologicalStore
 import ParameterFreeReadersCoding.ChronologicalExecution
 import ParameterFreeReadersCoding.LiteralRowCompiler
+import ParameterFreeReadersCoding.ChronologicalSimulation
