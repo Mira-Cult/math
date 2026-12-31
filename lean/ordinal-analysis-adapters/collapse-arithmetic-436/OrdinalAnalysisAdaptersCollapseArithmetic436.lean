@@ -1,0 +1,1 @@
+import OrdinalAnalysisAdaptersCollapseArithmetic436.VerifiedCollapseNotation

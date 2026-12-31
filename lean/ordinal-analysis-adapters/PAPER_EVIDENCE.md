@@ -27,3 +27,7 @@
 ## Raw clock-native PRA
 
 [Article 4](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/04-collapsing-functions/manuscript.tex): Contradiction reduction to clock-native collapse (cor:clock-collapse-pra), based on [Article 2](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex) Literal contradiction descent (th:pra-contradiction). Paper derivability, not a new kernel endpoint, typed-cost or padded syntax.
+
+## Aggregate-operator closure
+
+[Article 4, Theorem 13.1](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/04-collapsing-functions/manuscript.tex): one aggregate operator per finite type-and-formation budget, joins before application, effective substitution closure, literal increasing initial cuts at each grade, provable cut well-foundedness and recursive embeddings from every fixed physical history order. The union reaches the exact norm at every finite order and Zω. This is a paper-level result, not a completed kernel instance of the stronger canonical bare-expression equality or initial-grade master contracts.

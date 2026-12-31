@@ -2,9 +2,9 @@
 
 The listing objection in Article 2 asks for more than an order whose type
 is the supremum of certified well-orders. It asks to describe that ordinal
-using operators defined on orders in their own terms. The [three new
-capabilities](OrdinalAnalysis/Autonomous.lean) separate the missing
-requirements.
+using operators defined on orders in their own terms. The [three
+capabilities](OrdinalAnalysis/Autonomous.lean) separate several exact
+formal requirements.
 
 1. **IntrinsicOperatorGeneration.** A finite many-sorted signature and its
    structural interpretation come before any theory parameters. Operator
@@ -70,9 +70,27 @@ fixed independent primitive basis. If someone supplied such a witness
 with real independently interpreted operations, that would itself be
 a structural result rather than the trivial listing argument.
 
-These are new capability definitions, not an asserted solution at
-Z₂ or Zω. They make the research objective precise without assuming
-calibration or declaring a Boolean "not a proof searcher".
+## Paper-level aggregate-operator solution
+
+[Article 4, Theorem 13.1](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/04-collapsing-functions/manuscript.tex) now gives a rule-generated higher-type closure with a single
+aggregate order action at each budget. It joins finite type/rule
+alternatives before higher-type application. At each fixed grade,
+these form naturally increasing effective dilator cuts with internal
+well-foundedness proofs and a recursive embedding of every actual
+fixed-width clock history order. Their union is exactly the
+well-ordering norm; the corresponding grade-unbounded union reaches
+Zω. This is proved at the paper level, including the Orbit-only variant.
+
+The stronger IntrinsicOperatorGeneration contract uses canonical
+normalization of bare operator terms with equality of denoted values,
+whereas the article compares pointed structural positions in the
+generated orders. UniformTheoryHierarchy asks for one master
+notation with nested initial grade domains, not merely the separately
+exhausted grade orders and a diagonal union. The paper does not
+silently instantiate these stronger contracts. The new aggregate
+generation theorem warrants its own exact witness rather than
+weakening the existing capability types. The additional kernel
+instantiations are distinct from the mathematical result.
 
 ## Reusable expression types
 

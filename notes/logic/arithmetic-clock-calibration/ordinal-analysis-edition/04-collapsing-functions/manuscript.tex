@@ -81,6 +81,10 @@ branches and increasing fundamental sequences, and at grade zero
 already reaches the classical $ID_\omega$ ordinal. Generated
 positions have a uniform primitive-recursive structural comparator;
 ordinal actions and their transformers induce dilators and ptykes.
+An independently defined hierarchy of pure order-operator cuts
+has the same exact supremum: every cut is provably well-founded
+in the corresponding theory, and every physical clock width embeds
+effectively into a cut.
 Part II constructs two history-based Bachmann--Howard notations,
 transfers the object-PRA contradiction reduction to the raw
 clock-native notation, and identifies five classical benchmarks in
@@ -148,8 +152,10 @@ of the corresponding dilators and second-type operators, or
 ptykes. These are structural interpretations, not a global
 first-order comparison of all closed expressions. The finite
 position codes of each generated ordinal have a uniform
-comparison; identifying positions across unrelated generated
-orders is a different problem.
+comparison. Section~\ref{sec:autonomous-operators} constructs
+an increasing hierarchy of pure order-operator cuts with a single
+global comparison on structural position names and proves the
+two directions of its calibration.
 
 \paragraph{Labels for computations.}
 Part~II returns to individual steps. Two systems of finite
@@ -4376,6 +4382,783 @@ state; a later selected call or iteration can expose that difference. This is a 
 of the preceding proof. Article~7 gives reproduction instructions for both demonstrations.
 
 
+\clearpage
+\section{An autonomous closure of order operators}\label{sec:autonomous-operators}
+
+An ordinal given as the supremum of the ranks of computations is
+not yet described by the operations under which it is closed.
+There is a way to provide the latter description without altering the
+underlying typed strength. Instead of taking histories as the
+arguments of a collapse, take ordinary operations on countable
+linear orders and form a hierarchy of their higher-type actions.
+The stages of the hierarchy will themselves be dilators. Their
+definition requires neither a proof predicate nor a rule for
+executing a reader. The comparison with readers enters only in
+the proofs of the two bounds.
+
+\begin{theorem}[Autonomous operator closure]\label{thm:autonomous-closure}
+For each finite grade $g$ there is a computable increasing family
+of effective dilators $F_{g,n}$, with natural initial embeddings
+from stage $n$ into stage $n+1$, obtained by the pure order-operator
+formation rules defined below. Let $O_{g,n}=F_{g,n}(0)$ and
+$O_g=\bigcup_n O_{g,n}$ using these inclusions. Then:
+\begin{enumerate}
+\item Each fixed $O_{g,n}$ has a fixed primitive-recursive
+numerical presentation whose well-ordering sentence is
+provable in $Z_{g+2}$.
+\item For each width $d$ the actual physical history order
+$\HH_{g,d}$ has an effective order embedding into $O_g$,
+in fact into an effectively selected finite stage.
+\item $\otp(O_g)=\alpha_{g+2}$. This is the least ordinal closed
+under the pure finite-kind order-operator hierarchy of grade
+at most $g$: its base-order arguments lie below it, and higher
+operator arguments are admitted closed operator expressions. The construction is
+uniform over the grades, and the finite-order union has
+order type $\alpha_\omega$ with each finite cut provably
+well-founded in $Z_\omega$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{The operator syntax.}
+Let $L$ be an opaque proper type whose objects are countable linear
+orders. The other types have the finite-kind formation rules of
+Article~2: variables, arrows, universal types and type-level
+abstraction and application. Write $N=\forall X.(X\to X)\to X\to X$
+for the type of Church numerals, and $\underline n$ for the $n$th
+numeral. Use the pure operator syntax for abstraction, application,
+and specialization, with the following constants:
+\[
+\begin{array}{lll}
+  0_L,1_L &: L, &\\
+  \op{add},\op{prod} &: L\to L\to L, &\\
+  \op{pow} &: L\to L, &\\
+  \op{sum} &: (N\to L)\to L.&
+\end{array}
+\]
+These mean the empty and singleton orders, ordered sum and product
+(right coordinate primary), nonincreasing finite exponent words,
+and the ordered sum indexed by $\N$, respectively. On well-orders
+the last two operations give $\omega^{\otp(X)}$ and
+$\sum_{n<\omega}\otp(F(\underline n))$.
+The operations are defined on linear orders, not just on already
+certified well-orders. There is no eliminator for $L$; in particular
+an operator cannot test the comparison or the elements of one of
+its order arguments. Take the fully applied constructors as explicit
+nodes, with operands evaluated left to right until they are values.
+A formed node is itself a value. The curried constants in the table
+are abbreviations for abstractions introducing these nodes.
+For example, $\op{sum}(F)$ stores the operator $F$, rather than
+forming infinitely many of its values in advance. We use ordinary
+call-by-value substitution for applications and type specializations.
+A grade $g$ expression uses kinds at most $K_g$.
+
+An element of a denoted order has a finite structural address.
+The address of a singleton point is unique; in a sum it consists of a
+summand tag and an address, in a product of the addresses of its two
+coordinates, in $\op{pow}(X)$ of a finite nonincreasing list of
+addresses in $X$, and in $\op{sum}(F)$ of a numeral and an address
+in $F(\underline n)$. Comparison uses the standard tag, lexicographic
+or exponent-word comparison for the corresponding constructor.
+At an order parameter a position is simply a point of the supplied order.
+This defines names of ordinal \emph{positions}; it does not attempt
+to decide extensional equality of arbitrary higher-type actions.
+
+For a finite list of free base-order parameters, relabel positions
+along supplied order embeddings. The shape of the constructor
+expression does not depend on the names of elements in its order
+parameters: ordinary substitution does not inspect opaque order
+values. A structural address uses only finitely many points of
+those parameters. Induction over the address constructors proves
+both comparison preservation and reflection, and the image
+condition: the image comprises exactly the addresses all of whose
+parameter points have preimages. The support is the union of the
+supports of the constituent addresses (a tag has empty support).
+For exponent words this is the union for the finitely many exponents;
+for a countable sum it is the support of the chosen summand, not the
+union over all summands. Uniqueness of the inverse on the indicated
+finite points proves the reverse image implication. These are the
+finite-support functor laws. The same argument applies to formed
+higher-type applications of operators; if an arbitrary external
+higher-type argument is admitted, the corresponding support laws
+must be supplied for that argument. Only closed control expressions
+and free base-order arguments are needed here.
+
+\paragraph{Well-foundedness in the corresponding theory.}
+For clarity we give the normalization argument which justifies
+these order constructors. A pure expression has a constructor
+dependency tree: normalize the finite operator applications to expose a
+formed $L$ value. The children of sum or product are the two operands,
+the child of exponentiation is its operand, the children of
+$\op{sum}(F)$ are $F(\underline n)$ for all $n$, and $0_L,1_L$ and
+opaque parameters are leaves. This is a mathematical decomposition
+of an order expression, not the definition of its comparison.
+We prove that each externally fixed well-typed expression has
+a well-founded dependency tree in $Z_{g+2}$.
+
+In this proof only, translate $L$ to the proper type $R=N\to N$.
+Everything else translates homomorphically, including higher-kind
+applications and abstractions. The following well-typed auxiliary
+reader terms implement traversal of the order constructors:
+\[
+\begin{array}{rl}
+  0_L,1_L &\mapsto \lambda u:N.\underline 0,\\
+  \op{add},\op{prod}
+  &\mapsto \lambda a:R.\lambda b:R.\lambda u:N.
+    \ \op{ask}(\lambda n:N.\, (n[R](\lambda\_.b)a)\underline0),\\
+  \op{pow} &\mapsto \lambda a:R.\lambda u:N.
+    \ \op{ask}(\lambda n:N.\, a\underline0),\\
+  \op{sum} &\mapsto \lambda F:N\to R.\lambda u:N.
+    \ \op{ask}(\lambda n:N.\,(F n)\underline0).
+\end{array}
+\]
+On a formed node the translation is the displayed inner thunk
+with its translated value operands, rather than an unevaluated
+application of the curried abbreviations. Variables are open values
+for the substitution lemma. Order parameters translate to the
+same constant thunk as $1_L$.
+The notation $n[R]$ is specialization at $R$.
+The binary traversal chooses $a$ at reply zero and $b$ otherwise,
+by Church iteration; a unary traversal ignores the reply. The
+translation adds only proper-type instantiations, so the reader
+obtained from an expression $e:L$ by applying its translated
+thunk to $\underline0$ has grade at most $g$.
+
+For the two ordinary substitution rules the translation commutes
+with term and type substitution, by induction on the operator
+syntax. For a formed order constructor the translated value is a
+thunk: the child reader is not run during the formation of that
+value. Every selected pure beta step is realized by a finite
+nonempty sequence of silent beta steps, with the primitive
+constructor formations realized by their displayed finite
+administrative applications. In application contexts the function
+and argument are normalized before the corresponding call; in a
+type application the function is normalized before specialization.
+Thus pure head normalization terminates by the all-step
+computation-candidate theorem of Article~2, Appendix~D
+\cite{sharedclock}. For a constructor child, substitution into the
+displayed thunk gives one numerical question followed by a finite
+silent continuation to the translated child, with no intervening
+terminal result. A finite path through the dependency tree therefore
+has a corresponding finite path through this reader. These
+constructions use only finite syntax and numerical substitutions.
+They work for internal codes and arbitrary internal numerals in
+the matching theory: the computation-candidate proof excludes
+both stuck nonvalues and infinite silent reduction, and gives
+canonical finite receipts for each such finite path.
+
+An infinite branch of the dependency tree would produce an
+infinite legal reply path of that fixed reader, in contradiction
+with the same-sort normalization theorem. No uniform proof for
+all expressions at grade $g$ is used. In particular, the argument
+does not assert that $Z_{g+2}$ proves the entire hierarchy
+well-founded.
+
+Head normalization now gives a recursive validator for finite
+structural addresses and a recursive comparison on them. This
+also holds in the theory for the fixed expression, by the finite
+receipt argument. To prove the resulting order well-founded, form
+by comprehension the set of dependency nodes whose structural
+orders admit an infinite descending sequence. If a node belongs to
+this set, one of its children must belong to it. Indeed, a
+descending sequence in a binary sum or a countable ordered sum
+eventually stays in a single summand, since its outer indices are
+nonincreasing natural numbers. In a product its primary coordinates
+eventually stabilize, since otherwise they give a descent in the
+well-ordered primary operand, and the secondary coordinates then
+descend. For exponent words, suppose that all the exponents lie
+in a well-order and there is an infinite lexicographically
+descending sequence of finite nonincreasing words.
+Its leading exponents eventually stabilize (the empty word is
+least); iterate this argument on the tails to obtain an infinite
+sequence of stabilized leading exponents and successive indices
+in the given sequence. The stabilized exponents are
+nonincreasing, so eventually constant, say at $a$. A word at
+that stage has a finite length and all its later exponents are
+at most $a$. A sufficiently late word shares the stabilized
+prefix beyond that length, or replaces a later smaller exponent
+by $a$, and so is larger, a contradiction. The stages and the
+least witnesses in this argument are definable by number-set
+comprehension and numerical recursion. These arguments use no
+choice of sets. They establish the constructor implication inside
+$Z_{g+2}$, and least numerical choice of a failing child would
+give an infinite dependency branch. Thus every fixed expression
+denotes a well-order in the corresponding theory. The argument
+also establishes well-order preservation for supplied well-order
+parameters, and with the finite-support argument above gives
+actual effective dilators.
+
+For a literal primitive-recursive domain one may attach to each
+finite address the unique first-successful finite evaluation
+receipts exposing its constituent constructors. The record
+validation is bounded in the code. The comparison between
+accepted addresses uses their recorded tags, numeral indices
+and finite constituent addresses, by recursion on their
+combined numerical sizes; it never compares the receipts'
+lengths. The same deterministic computation gives a unique
+record, so this is an isomorphic copy, not an ordering of
+computations by running time. Reserving infinitely many invalid
+codes and placing all invalid codes first, in numerical order,
+adds an initial copy of $\omega$. For each fixed expression the
+construction and its well-foundedness proof remain in the
+same theory.
+
+\paragraph{The converse comparison.}
+The reverse translation uses only the above mathematical
+operators. For a source type $A$, put
+\begin{align*}
+ C(A)&=(V(A)\to L)\to L,\\
+ V(A\to B)&=V(A)\to C(B),\\
+ V(\forall X:K.A)&=\forall X:K.C(A).
+\end{align*}
+On type variables and type-level application and abstraction $V$
+is homomorphic; it commutes with capture-free type substitution,
+including substitution of higher-kind operands, by induction
+on types. Thus the proper answer type $L$ does not increase
+the kinds. A source value has value translation $v^*$:
+a variable is unchanged, a term abstraction becomes
+$\lambda x.[t]$, and a type abstraction becomes $\Lambda X.[t]$.
+The computation of a value is $[v]k=k(v^*)$. The remaining
+computation equations are
+\begin{align*}
+ [t\,u]k&=[t](\lambda f.[u](\lambda a.f\,a\,k)),\\
+ [t[A]]k&=[t](\lambda f.f[V(A)]k),\\
+ [\op{ask} f]k&=[f](\lambda h.
+    \op{add}(\op{sum}(\lambda n.h\,v(n)\,k))1_L).
+\end{align*}
+Here $v(n):V(N)$ is a pure numeral-value operator with ordinary
+numerical argument $n:N$. To see that it exists at grade zero,
+for each proper $X$, $f:X\to C(X)$ and $x:X$, write
+\[
+ M_0=\lambda k.kx,\qquad
+ M_{i+1}=\lambda k.M_i(\lambda a.fak).
+\]
+The term $n[C(X)](\lambda M.\lambda k.M(\lambda a.fak))M_0$
+is the iteration $M_n$ (with $f,x$ as parameters). Define
+\[
+ v(n)=\Lambda X.\lambda k.k(\lambda f.\lambda h.h(\lambda x.M_n)).
+\]
+For each numeral $\underline n$ this is the translated Church
+numeral's value, by induction on $n$: the zero clause
+returns $x$, and each application of the translated $f$
+extends the previous computation by one call. In particular
+no numerical interpretation of an unknown higher-kind argument
+is used in the numeral family.
+
+For a closed source reader $t:N$, take the pure closed order
+expression $E(t)=[t](\lambda x.1_L)$. The continuation
+translation is typed by induction on the source derivation.
+The ask clause uses the pure ordered sum of the orders
+of the continuations; it has no source query symbol.
+The value and computation translations commute with term and
+type substitution, by induction on constructors.
+In the ask clause the only nonclosed inputs are the translated
+function and continuation, since the numeral family is fixed.
+These substitution facts verify the two source beta rules.
+The continuation for an evaluation context containing the hole
+is obtained by the corresponding displayed equation: in the
+application-left and application-right contexts it composes with
+the function and argument calls in that order; the type
+specialization context specializes the delivered value; the
+ask-function context applies the displayed ordered-sum operation.
+Induction on this context then proves that silent source
+reductions leave the denoted order unchanged. In a quiet
+nonterminal state whose head is $\op{ask} f$ with $f$ a value,
+and whose evaluation context is $K$, substitution gives
+\[
+  E(K[\op{ask} f])\ \cong\ 
+  \left(\sum_{n<\omega} E(K[f\,\underline n])\right)+1.
+  \tag{*}
+\]
+At a terminal value the denoted order is the singleton. These
+are isomorphisms on structural addresses: the ordinal sum
+keeps the reply tag, and its final singleton is the address
+of the current question. By induction on the well-founded
+source dialogue, the extension-first order of its nodes is
+isomorphic to this order. In particular
+\[
+  \rho(\mathcal D_g(t))+1\ \le\ \otp(E(t)).
+\]
+The actual history embedding below will use the address tags,
+not merely this ordinal inequality.
+
+\paragraph{Joining operators before applying them.}
+The previous paragraph gives a cofinal class of order expressions.
+Concatenating the orders of all expressions of bounded size would
+already give a cofinal computable order, but it would not explain
+the closure. Instead we construct \emph{one} aggregate operator at
+each stage, by joining the alternatives at their operator types
+\emph{before} applying them. Its construction depends on type
+signatures and the primitive order operations, not on a roster of
+individual expressions.
+
+For a proper type $A$ let $P(A)$ be its potential type:
+\[
+\begin{split}
+ P(L)&=L,\qquad P(X)=X,\\
+ P(A\to B)&=P(A)\to P(B),\\
+ P(\forall X:K.A)&=\forall X:K.\mathsf J_K(X)\to P(A),
+\end{split}
+\]
+where the types of join dictionaries, recursively on the finite
+kinds, are
+\[
+ \mathsf J_*(T)=T\to T\to T,\qquad
+ \mathsf J_{K\to *}(T)=
+     \forall X:K.\mathsf J_K(X)\to\mathsf J_*(T X).
+\]
+Type-level abstraction and application are translated
+homomorphically in $P$. These definitions introduce no larger
+kind: the new arrows are between proper types, and the new
+quantifiers are either of the already present kind or a lower
+one. For each type variable $X:K$ introduce a dictionary variable
+$d_X:\mathsf J_K(X)$. The dictionary expression $j_A$ for the
+translated type or type constructor is given by the following
+structural equations:
+\[
+\begin{array}{rl}
+ j_L(a,b)&=\op{add}(a,b),\qquad j_X=d_X,\\
+ j_{A\to B}(f,h)&=\lambda a. j_B(fa,ha),\\
+ j_{\forall X:K.A}(f,h)&=
+ \Lambda X:K.\lambda d_X.\,
+   j_A(f[X]d_X,h[X]d_X),\\
+ j_{\lambda X:K.A}&=\Lambda X:K.\lambda d_X.j_A,\\
+ j_{F U}&=j_F[P(U)](j_U).
+\end{array}
+\]
+Here $j_L$ forms an ordered sum; it is a join in the sense
+of embeddings into its two summands, not a least upper bound.
+The arrow dictionary is a pointwise join. The universal
+dictionary acts on every instantiated type using its
+supplied dictionary. The last two equations package and
+specialize higher-kind dictionaries. A nonempty finite list
+of potentials is joined by the fixed binary fold of its
+dictionary; for a single member use that member itself.
+There is no claimed bottom element at an arbitrary type.
+
+Type and dictionary substitutions commute by simultaneous
+induction on the original type syntax. In the variable case
+substitution of a type constructor replaces its dictionary
+variable by the dictionary template of the substituent.
+Abstraction uses fresh type and dictionary variables; an
+application uses both of the smaller substitution identities.
+In particular, specializing the dictionary in the fourth
+displayed case of the type grammar gives the dictionary of
+its substituted body, modulo pure beta conversion. This
+is a structural calculation on the original type expressions;
+it does not recurse on the possibly much larger type
+obtained by impredicative substitution.
+
+We need the following witnessed majorization relation, the
+order-embedding analogue of the potential construction in
+Section~3. At $L$ a witness from an actual source order to a
+potential order is a recursive strict order embedding of
+their actual finite position names: it preserves and reflects
+comparison and is injective on valid names. At $A\to B$ a
+witness for an actual value $f$ and a potential $p$ is a
+recursive procedure which, on a related actual argument and
+potential argument with their witness, returns a witness for
+the result of application. At $\forall X:K.A$ it accepts
+the finite payload of an admissible datum for $X$ and
+returns the specialization witness. These operations are
+ordinary pure applications of operators.
+
+For precision, at proper kind an admissible datum consists
+of a source type, a potential type, a binary-join dictionary,
+a relation on actual typed value pairs with numerical witness
+codes, and a recursive transformer which sends a witness
+into either selected input to a witness into its join.
+The relation is saturated under pure definitional conversion.
+At a higher kind $K\to *$ a datum consists of source and
+potential type constructors, its polymorphic join dictionary,
+a family of proper data indexed by admissible lower-kind
+data, and a single recursive transformer-producing algorithm
+on their finite payloads. Equivalent proper data have equal
+normalized source and target types, convertible dictionaries
+and the same saturated witness contract. Equivalent higher
+data are defined pointwise on equivalent lower data.
+The higher family is required to be congruent for this
+equivalence. Witness programs need not be syntactically
+identical under the equivalence. The algorithms operate on
+finite payloads and are required to satisfy their contracts
+for every admissible semantic datum with that payload; they
+receive no oracle for the truth of a relation. The source
+and target types, constructor operands and dictionaries
+in these data respect the chosen kind grade.
+
+Interpret the type syntax in an admissible environment by
+structural induction. A variable selects its datum; a
+type abstraction interprets the proper body in the extended
+environment and packages the corresponding dictionary
+and witness transformer; an application selects the
+interpreted higher family at the interpreted operand.
+The arrow and universal cases use the witness contracts
+just given. Simultaneous induction proves congruence and
+the semantic substitution theorem. For arrows, equivalent
+argument data give the same domain of related argument
+triples, and equivalent result data give the same output
+witness contract. For universals the contracts quantify
+over the same admissible lower data, with the body induction
+in the extended environment. Type abstractions use that
+induction at equivalent supplied data; type applications
+use the congruence of the already interpreted higher
+family. This proves the required type-conversion property
+also for impredicative specialization. At $L$, definitional
+conversion leaves the head order constructors and the
+selected child normalizations unchanged by confluence,
+so the same finite position address has the same validity
+and comparison. Thus the base witness relation is indeed
+conversion-saturated.
+
+The witness for a source value related to one particular
+member of a finite join can be transported to the whole
+join. At $L$ this is the inclusion of its indicated ordered
+summand. At an arrow, apply the selected member's witness
+to the supplied related argument, then use the codomain
+join transformer. At a universal, specialize the selected
+member at the supplied admissible datum and use the body
+join transformer in the extended environment. The higher
+variable, abstraction and application cases of the
+dictionary equation are handled by the supplied algorithm,
+by packaging the body algorithm, and by applying the
+already interpreted higher transformer producer respectively.
+This proves the join property by the structural type
+interpretation above; finite binary composition gives it
+for every nonempty finite join. No comparison between the
+extensional values of functions is involved.
+
+The elementary order constants, sum, product and exponent
+words are related to the identical potential operations.
+Their witnesses at $L$ are the empty or identity embedding,
+the disjoint-sum, product and finite-word embedding actions.
+For the indexed sum primitive, the potential natural
+number type is
+\[
+ P(N)=\forall X.\mathsf J_*(X)\to(X\to X)\to X\to X .
+\]
+The ordinary Church numeral $n:N$ is related to
+$\nu(n)=\Lambda X.\lambda d_X. n[X]$: applying the related
+function witnesses $n$ times proves its witness contract
+at every proper type and dictionary. Accordingly define
+the potential sum of $F:P(N)\to L$ as
+$\op{sum}(\lambda n:N.F(\nu(n)))$. For the selected
+summand number $n$, the source operator's witness applied
+to the related numeral pair gives its recursive embedding
+into that potential summand. Retaining the summand tag
+and using that embedding proves the sum witness. This uses
+only the actual mathematical order operation.
+
+\paragraph{The aggregate construction.}
+Fix a grade $g$ and a budget $b$ on finite type signatures.
+A signature consists of a kind context $\Theta$, a
+variable context $\Gamma$, and a proper result type $A$.
+Use canonical normalized type syntax, bound the total
+encoded size of signatures by $b$, and admit normalized
+intermediate types and type operands of encoded size at
+most $b$ (only kinds at most $K_g$). All free indices of
+such types lie in $\Theta$. For fixed $b$ there are finitely
+many type signatures and type operands, generated from
+the type grammar. Every fixed finite source operator
+formation has all of its signatures admitted at some
+budget, by normalizing the types and increasing $b$.
+
+Recursively on a formation depth $s$, construct a partial
+aggregate expression $M_{b,s}(\Theta,\Gamma,A)$ of type
+$P(A)$, with the corresponding potential context and
+dictionary variables. The expression at depth zero is
+absent. At depth $s+1$, include the following rule
+alternatives, each only if the displayed signatures are
+admitted and all its smaller-depth aggregates are present:
+\begin{enumerate}
+\item The potential variable for each context variable
+of type $A$, and the fixed potential implementation
+for each primitive of type $A$.
+\item If $A=B\to C$, the single expression
+$\lambda x:P(B).M_{b,s}(\Theta,\Gamma,x:B,C)$.
+\item If $A=\forall X:K.B$, the single expression
+$\Lambda X:K.\lambda d_X. M_{b,s}(\Theta,X:K,\Gamma^\uparrow,B)$,
+with the context lifted to the fresh type binder.
+\item For each admitted intermediate proper type $B$, the single
+application of the aggregates for $B\to A$ and $B$:
+\[
+ M_{b,s}(\Theta,\Gamma,B\to A)\,
+ M_{b,s}(\Theta,\Gamma,B).
+\]
+\item For each admitted quantified type $\forall X:K.B$ and
+operand $U:K$ with normalized $B[U/X]=A$, the single
+specialization
+\[
+ M_{b,s}(\Theta,\Gamma,\forall X:K.B)[P(U)](j_U).
+\]
+\end{enumerate}
+Take their finite dictionary join in a fixed order of rule
+and type refinements; if there are no alternatives the
+aggregate is absent. This is a finite recursion on depth,
+over types and formation-rule alternatives. It does not
+enumerate expressions, derivations of well-foundedness or
+program results. In particular the application alternative
+combines two aggregate operators, not a list of pairs of
+the possible expressions of their types. For instance,
+joining two arguments of order type $1$ and then applying
+$\omega^X$ produces $\omega^2$, whereas exponentiating them
+separately and adding gives $\omega\cdot2$. Higher-type
+aggregation changes the actual ordinal construction.
+
+By induction on depth, a signature's aggregate is present
+if and only if there is at least one bounded formation of
+that signature. The forward implication reads back a
+single included rule alternative and one smaller-depth
+formation for each aggregate used; it does not evaluate
+any generated order. The converse follows by inspection
+of the formation rule at the root. In particular we never
+use an uninhabited type as if a default value were
+available. The recursion computes one finite pure operator
+expression from $g,b,s,\Theta,\Gamma,A$ when the aggregate
+is present.
+
+For any actual bounded source expression $t:A$ at that
+signature and depth, in an admissible related context its
+value is related to the value of the aggregate. The
+witness is recursive in the indicated source formation
+and the supplied related context witnesses. Prove this
+by induction on the depth. A variable or primitive is
+related to its designated alternative by the environment
+or the primitive witness, then the join transports its
+witness into the aggregate. For term abstraction, use
+the smaller-depth assertion on the source body after
+extending by an arbitrary related argument; this gives
+the precise arrow witness for the single abstraction
+alternative. For type abstraction, extend by an
+arbitrary admissible datum of the bound kind and use the
+body assertion; its witness is uniform in the actual
+datum payload. Freshness preserves the earlier context
+witnesses. For an application, the induction gives
+witnesses for the actual function and actual argument into
+their respective aggregates. Invoke the function witness
+on that related argument pair. The result is related to
+the one application of aggregate to aggregate. For a
+specialization, invoke the universal witness with the
+interpreted actual type operand and its dictionary
+payload. Semantic substitution identifies the result
+contract with the normalized result type. In each
+case the join lemma then transports the selected
+alternative's witness into the whole aggregate. These
+witness constructions are recursive on the finite
+formation, packaging ordinary recursive procedures for
+the abstractors and invoking the supplied procedures at
+application. No test of the truth of a logical relation,
+and no enumeration of other source expressions, takes
+place. For every admissible input the procedure
+terminates with its contracted witness by the induction
+just proved. At base $L$ it is an actual recursive order
+embedding, not merely an ordinal inequality.
+
+Define a single open aggregate operator at each stage,
+using the context consisting of one order variable $x:L$:
+\[
+ U_{g,b}(X)=M_{b,b}(\varnothing,[x:L],L)[x:=X],
+\]
+with the empty order when the aggregate is absent.
+It is a pure unary mathematical order action. Every fixed
+closed order expression of grade at most $g$ weakens to
+this one-variable context at a sufficiently large finite
+budget. More generally each admitted unary action at a
+bounded signature is embedded into this aggregate action
+uniformly in $X$, by using the identity embedding of the
+supplied order as the context witness. This embedding is
+natural: the primitive position actions, selected-summand
+inclusions and substitutions commute with relabeling the
+opaque operand's points. Type and rule selection depends
+only on the finite syntactic signatures, and no higher
+operator can inspect the supplied order. The witness
+induction maintains this commutation, including application
+and specialization. All position maps use actual addresses;
+there is no comparison of arbitrary functional denotations.
+
+
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:autonomous-closure}]
+For each stage $n$ form the operator
+\[
+ F_{g,n}(X)=\omega+
+   \sum_{b\le n}(U_{g,b}(X)+1).
+\]
+It uses exactly one aggregate operator at each budget, not a sum
+indexed by individually formed expressions. All of its finite
+sums are admitted pure actions; hence it is an effective
+dilator by the order-operator theorem proved above.
+The initial $\omega$ is itself
+$\op{sum}(\lambda n.1_L)$.
+The cut inclusion retains the initial $\omega$ block
+and the earlier tagged aggregate stages, and is natural on
+every input order $X$.
+
+These stages admit effective \emph{substitution closure}.
+For an admitted multi-variable action $A$ and finite cuts
+$n_1,\ldots,n_m$, the ordinary substituted action
+\[
+ X\longmapsto A(F_{g,n_1}(X),\ldots,F_{g,n_m}(X))
+\]
+has a finite formation whose normalized type signatures and
+depth are covered at a computable budget $r$.
+The universal aggregate theorem embeds its whole order into
+$U_{g,r}(X)$ and hence naturally below the separator of stage
+$r$ in $F_{g,r}(X)$. Likewise any finite closed higher-type
+application produces an admitted formation and its aggregate.
+No individual output orders of the substituted action have
+to be calculated or inserted as separate blocks.
+
+Put $X=0$. Each cutoff has literally the indicated initial
+$\omega$ plus finitely many orders of fixed expressions.
+Their same-sort well-foundedness proof, including the
+finite-sum argument, gives the first claim. For an all-natural
+numerical domain, represent the positions in the suffix using
+even numerical codes with the bounded canonical receipts above;
+the odd codes and rejected even codes occupy the initial
+$\omega$ in ordinary numerical order. There are infinitely
+many such codes, so this is an exact primitive-recursive copy
+of the intended stage, not a changed order type. The common
+stage inclusions refer to the structural pointed expression
+names, independently of the choice of numerical copies.
+Since every stage is a recursive initial segment of the
+uniform sum on those names, $O_g$ is computable, and the
+provable stage ordinals are strictly below $\alpha_{g+2}$.
+
+For the second claim we give the effective map. Fix a width
+and compile the well-ordering proof of $\HH_{g,d}$ in Article~2
+to its chronological first-failure reader $t$.
+For legal physical history $w$, supply $t$ the numerical
+codes of the successive prefixes
+\[
+  \mathrm{code}([]),\ \mathrm{code}(w\upharpoonright1),
+           \ldots,\ \mathrm{code}(w).
+\]
+Every consecutive pair descends in $\HH_{g,d}$, since proper
+extensions precede their prefixes. The first-failure
+theorem implies that the resulting dialogue prefix is
+nonterminal. At that prefix use the address of the question
+in $E(t)$ from (*): each supplied reply enters the left
+summand and selects its reply number, and the final address
+is the right singleton. Extension of a history therefore
+makes its position smaller. For incomparable histories, the
+first differing physical digit also orders the first differing
+reply codes: the literal word coding
+$\mathrm{code}(a::w)=1+\pi(a,\mathrm{code}(w))$, where
+$\pi$ is the Cantor pairing, is strictly increasing in
+the appended digit for any fixed common prefix. Thus the
+two lexical comparisons agree. Distinct histories give
+distinct addresses. Map the invalid history codes (which
+come numerically before all valid ones in $\HH_{g,d}$)
+to their numerical positions in the common initial $\omega$.
+Obtain a budget $b$ covering the formation signatures of
+$E(t)$ after weakening to the one-order-variable context.
+The universal aggregate witness embeds its actual order
+recursively into $U_{g,b}(0)$. Compose this map with the
+structural dialogue-address map and the stage inclusion.
+Structural addresses and their unique finite receipts can
+be generated recursively, so this gives the asserted effective
+embedding. If necessary the fixed-width proof can be found
+by a terminating search in its decidable proof syntax, as
+Article~2 proves existence; that is a way to obtain the
+\emph{comparison map}, not a formation rule of the hierarchy.
+In particular the choice of a derivation does not enter the
+target order's definition.
+
+The width norms are cofinal by Article~2, so these embeddings
+give the reverse bound. The increasing union of the cutoffs
+has order type exactly $\alpha_{g+2}$.
+
+For the closure-point assertion, let $S_g$ be the set of
+ordinary order types of the independently formed closed
+expressions. Its supremum is the same, since every closed
+expression embeds into one aggregate stage and every
+finite cutoff is a closed expression. It has no maximum
+(by adding $1$). Given $\beta_1,\ldots,\beta_m<\sup S_g$,
+each $\beta_i$ embeds into a closed expression's order.
+The functorial action of any admitted operator on these
+embeddings puts its value on the $\beta_i$ below the value
+on the closed expressions. Substitution makes the latter
+a closed expression, hence its type is below $\sup S_g$.
+Conversely closure under the indicated order operations
+and typed operator formation bounds every generated closed
+expression by induction on that formation. This proves the
+least-closure description. It is closure under the admitted
+typed countable sums and higher operator applications, not
+under arbitrary external countable sequences of smaller
+ordinals. In particular it need not be a fixed point of
+every operation at the boundary itself.
+    
+For the union use $\omega+\sum_{b\le n}(U_{b,b}(0)+1)$,
+allowing both grade and signature budget $b$ at stage $b$. A fixed cut is proved well-founded in an
+appropriate finite $Z_{n+2}$; every finite-grade action and
+every width embedding occurs in the union. The same two
+bounds give $\alpha_\omega$.
+\end{proof}
+
+\paragraph{An orbit-only generating vocabulary.}
+The indexed sum does not have to be taken as primitive.
+For the exact same two-bound theorem it suffices to retain
+$0_L$, $1_L$, addition, and the earlier mathematical
+operator $\op{Orbit}$ of Section~1:
+\[
+ \op{Orbit}(a,f,p)=\sum_{n<\omega}(p(f^n(a))+1).
+\]
+Use its type
+$\forall S:*.\, S\to(S\to S)\to(S\to L)\to L$.
+The fixed-expression upper proof extends directly: after
+formation, the $n$th child is $p(f^n(a))$ and the additional
+point is a singleton. The auxiliary traversal asks for $n$,
+forms the Church iterate at the translated proper type $S$,
+and forces the corresponding order thunk. The order
+induction uses exactly the countable-sum argument above.
+In the potential interpretation, the corresponding
+primitive is the same $\op{Orbit}$ at the translated
+state type $P(S)$ (ignore the added join dictionary).
+Inductively the related seeds and endomorphisms give related
+finite iterates, and the related projections give the
+constituent order embeddings. Extend by each last singleton
+and retain the summand index. This gives the required
+primitive witness for the aggregate construction.
+
+For the lower comparison, replace $\op{sum}(\lambda n.\,h v(n)k)$
+in the ask clause by
+\[
+ \op{Orbit}[N](\underline0,\mathsf{succ},
+                 \lambda n.\,h v(n)k).
+\]
+Each reply summand has only acquired an additional endpoint;
+the recursive extension-first history embedding retains the
+old positions in that summand and the final singleton of the
+whole sum. Formula (*) becomes an embedding rather than an
+isomorphism, which is sufficient for the lower bound.
+The initial $\omega$ of the aggregate stages is generated by
+the constant-zero projection. Thus the supremum, natural cut
+inclusions and effective history embeddings all hold for this
+smaller pure operator vocabulary as well. Its infinitary
+operation is ordinary iteration of an endomorphism followed
+by ordinal summation, rather than a primitive mimicking a
+numerical request.
+
+The hierarchy in Theorem~\ref{thm:autonomous-closure}
+describes the ordinal by independently specified operations
+on orders, and not by listing well-ordering proofs.
+The calculus of higher-kind abstraction is part of the
+operator vocabulary. Each stage is a single aggregate action
+formed by joining its rule alternatives before application.
+Neither its comparator nor its legality test imports complete
+history orders or the individual output orders of a roster of
+operator expressions. The cofinal comparison is a theorem.
+An identification with a narrower first-order vocabulary
+of collapsing functions, or with a previously named
+collapsing ordinal, would be a different theorem. Nor would
+the global comparison of extensional values of all operator
+expressions follow from the position comparisons, as the
+preceding obstruction demonstrates. The stage hierarchy
+instead supplies an effective, naturally increasing system
+of order operators with explicit closure and effective
+history embeddings.
+
+
 \section{Conclusion}
 
 The pure orbit algebra describes the finite-order norms by
@@ -4389,7 +5172,14 @@ the generalized iterative collapse supplies cofinal
 fundamental sequences and the structural position syntax
 gives effective comparisons without evaluating semantic ranks.
 The dilator and ptyx interpretations express finite-support
-structure of arbitrary pure actions.
+structure of pure actions. The autonomous closure theorem further
+gives naturally increasing finite dilator cuts with computable
+substitution closure, and an effective embedding of each physical
+history order into one of those cuts. Its operators are given
+in their own order-theoretic terms, not by a proof or history
+enumeration. The closure vocabulary is polymorphic; it is not
+an identification with a previously named first-order collapsing
+function.
 
 The two complementary history-based Bachmann--Howard
 notations give the same calibrated supremum and also

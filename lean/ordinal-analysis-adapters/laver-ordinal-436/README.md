@@ -14,8 +14,7 @@ ordinal interpretation in [laver-ordinal-mathlib](../../laver-ordinal-mathlib/RE
   as a class position. This is distinct from the sparse spectrum of designated
   root ranks across all charts.
 
-There is no computability claim for the choice-based isomorphism, nor a new
-theory-specific upper or lower calibration theorem here. The independent class-order, descent, embedding, cofinality, and pointwise rank projections are additional actual instances. Cofinality here concerns the history map onto a fixed compiled quotient; it is not a grade-ceiling argument. All named declarations passed strict Lean 4.36.0 with standard axioms only; the rooted accessibility instance is axiom-free.
+There is no computability claim for the choice-based isomorphism. The fixed-chart results and their scope are distinct from the grade-wide calibration below. The independent class-order, descent, embedding, cofinality, and pointwise rank projections are additional actual instances. Cofinality here concerns the history map onto a fixed compiled quotient; it is not a grade-ceiling argument. All named declarations passed strict Lean 4.36.0 with standard axioms only; the rooted accessibility instance is axiom-free.
 
 To share the existing Mathlib cache with the concrete ordinal library, build
 that library according to its README, build `../../ordinal-analysis`
@@ -25,3 +24,7 @@ cd ../../laver-ordinal-mathlib
 lake env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD/../ordinal-analysis/.lake/build/lib/lean"; lean --trust=0 -DwarningAsError=true ../ordinal-analysis-adapters/laver-ordinal-436/LaverConcreteCapabilities.lean'
 ```
 Alternatively the local Lake package declares both dependencies explicitly.
+
+## Finite-order and union calibration
+
+`NativeGradeCalibrationCapabilities.lean` registers the exact supremum, upper-bound and least-upper-bound contracts for both the same-grade selected-query source ranks and the independent native algebraic actor ranks. Each finite profile is indexed by `g` and corresponds to `Z_(g+2)`; the union profiles range over the actual admitted finite-grade roots. The ceiling is the supremum of certified numerical well-order types (and their countable union), not a new arbitrary target valuation. The four `Provides` instances can be synthesized directly and all sixteen theorem/dictionary axiom reports passed strict Lean 4.36.0 using only standard axioms.

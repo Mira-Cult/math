@@ -59,3 +59,9 @@ is an exact order isomorphism onto its physical-history image and gives
 a well-ordered notation for that image. This lower comparison does not
 identify the full recursively supported collapse term order with the
 canonical image.
+
+For the literal raw comparison and legality of all accepted stage-zero
+collapse terms and the corresponding PRA proof transport, see the
+optional [finite-order-collapsing-arithmetic](../finite-order-collapsing-arithmetic/README.md)
+package. It reuses the original arithmetic-model helpers without
+making them prerequisites of the order-operator core.

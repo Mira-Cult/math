@@ -10,6 +10,8 @@ See [standard-system interface profiles](STANDARD_PROFILES.md). Concrete standar
 
 Start with the [mathematical view of the matrix](MATHEMATICAL_MATRIX.md) for a comparison of abstract analyses. The [capability categories](CAPABILITY_CATEGORIES.md) distinguish general mathematical goals from implementation laws and protocol-specific contracts.
 
+The [rule-generated aggregate operator theorem](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/04-collapsing-functions/manuscript.pdf) (Article 4, Theorem 13.1) proves both order-theoretic bounds at paper level, including recursive clock-history embeddings. The [direct native reader and chart calibration](../laver-arithmetic-bridge/NATIVE-COMPILER.md) now has checked ordinary-ordinal supremum capabilities.
+
 The [autonomous ordinal-operator calibration target](../ordinal-analysis/AUTONOMOUS.md) states the three additional mathematical requirements for an independent classical notation.
 
 See [proved capability obstructions](OBSTRUCTIONS.md) and the historical [201-row coverage assessment](COVERAGE_ASSESSMENT.md).
