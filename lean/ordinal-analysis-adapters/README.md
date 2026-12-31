@@ -10,11 +10,11 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**219 independent capability IDs; 386 populated theory-profile cells.**
+**219 independent capability IDs; 402 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
-| PRA | 2 | 0 | 2 |
+| PRA | 18 | 0 | 18 |
 | PA (ε₀) | 44 | 3 | 47 |
 | RCA₀ | 40 | 3 | 43 |
 | WKL₀ | 40 | 3 | 43 |
@@ -43,7 +43,7 @@ estimates, not the current matrix).
 
 | Analysis | Main verified interfaces |
 |---|---|
-| PRA | [Actual quantifier-free source calculus](pra-436/README.md), exact arbitrary-model soundness/completeness. |
+| PRA | [Actual quantifier-free source calculus](pra-436/README.md), exact arbitrary-model soundness/completeness, [typed finite checker and canonical certificate codec](pra-436/OrdinalAnalysisAdaptersPRA436/Certificates.lean). |
 | PA | [ε₀ numerical notation and literal Hilbert certificates](pa-436/README.md); [ordinary ordinals, fundamental sequences and bounded cut elimination](pa-mathlib-436/README.md); [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean); [canonical operator grammar and symbolic comparison](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/IntrinsicCNF.lean); [arbitrary-arity PR arithmetic formulas](../pa-logic/PALogic/PRRepresentation.lean). |
 | RCA₀, WKL₀, finite induction fragments | [Effective ω^ω/finite ω-tower notation cutoffs](pa-436/README.md). [Actual source proof checkers, numerical codecs and coded-model soundness](rca0-wkl0-436/README.md). [Exact finite-power exhaustion and operations on the same ω^ω carrier](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean). Ordinal proof transfer remains separate. |
 | ACA₀ | [Actual arithmetic-comprehension Hilbert calculus and certificate checker](aca0-436/README.md); [ε₀ notation](pa-436/README.md), [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean), [canonical operator grammar](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/IntrinsicCNF.lean). |
