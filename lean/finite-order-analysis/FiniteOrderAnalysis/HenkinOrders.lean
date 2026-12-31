@@ -2,3 +2,6 @@ import FiniteOrderAnalysis.HenkinWordOrder
 import FiniteOrderAnalysis.HenkinOrderConstructors
 import FiniteOrderAnalysis.HenkinReachability
 import FiniteOrderAnalysis.HenkinOrderSuccessor
+import FiniteOrderAnalysis.HenkinIndexedRows
+import FiniteOrderAnalysis.HenkinTransfiniteRecursion
+import FiniteOrderAnalysis.HenkinCollapseWellFounded
