@@ -1,1 +1,2 @@
 import WellFoundedRanks.Tree
+import WellFoundedRanks.OrdinalOperations

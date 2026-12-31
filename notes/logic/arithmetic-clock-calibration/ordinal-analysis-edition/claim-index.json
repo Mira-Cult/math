@@ -623,7 +623,7 @@
       "line": 257,
       "statement": "[Two history-based collapsing notations]\\label{th:legacycollapse}\nFor each finite $g$ we construct computable well-orders $B_g$\nand $\\mathcal X_g$, with master orders $B_\\omega$ and\n$\\mathcal X_\\omega$, such that\n\\[\n \\otp(B_g)=\\otp(\\mathcal X_g)=\\alpha_{g+2},\\qquad\n \\otp(B_\\omega)=\\otp(\\mathcal X_\\omega)=\\alpha_\\omega .\n\\]\nTheir terminal collapsing arguments denote these exact ordinals.\nAll fixed finite cutoffs are provably well-founded in the\nmatching finite order of arithmetic, and for each external\n$g$ the entire orders $B_g$ and $\\mathcal X_g$ are provably\nwell-founded in $Z_{g+3}$. From a compiled proof one obtains\nfixed endpoint terms with strict literal comparisons along\nall counted native functional steps in $B_g$ and all counted\nphysical clock steps in $\\mathcal X_g$.",
       "formalization_status": "Partly checked",
-      "scope": "History-based collapsing notation source compiler and local comparison checked; ordinal supremum and interpretation paper-level.",
+      "scope": "Literal clock-native marks, exact legal history comparison, decorated-history dilator and all grade-width cutoffs of clock-native host operators verified. Exact full history-based order calibration and named theory well-foundedness remain separate.",
       "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
     },
     {
@@ -648,8 +648,8 @@
       "source": "04-collapsing-functions/manuscript.tex",
       "line": 446,
       "statement": "[Exact fair-orbit value]\\label{th:orbit-exact}\nFor a closed typed grade-at-most-$g$ reader $t$, of result type\n$\\CN$, one effectively constructs a closed pure ordinal expression\n$e_t:I$ of grade at most $g$, using only $0_I,1_I,\\operatorname{Plus}$\nand $\\operatorname{Orbit}$ (in fact only $1_I$ and\n$\\operatorname{Orbit}$ are needed as ordinal primitives), with\n\\[\n                 |e_t|=\\omega^{\\rho(\\mathcal D_g(t))}.\n\\]\nThere is also an effective assignment of positions of the resulting\nindex to the visible query histories, strictly decreasing at each\nquery. The construction does not require a bound on the rank as input.",
-      "formalization_status": "Paper",
-      "scope": "Exact fair-orbit exponential of reader rank, with decreasing visible history positions.",
+      "formalization_status": "Partly checked",
+      "scope": "`Aperture.Tree.fairTranslate_exact` proves actual W-tree fair-orbit exponential rank comparison in both directions. Effective typed proof-to-expression compiler and visible-history assignment remain separately scoped.",
       "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
     },
     {
@@ -726,8 +726,8 @@
       "source": "04-collapsing-functions/manuscript.tex",
       "line": 2403,
       "statement": "[Pure actions and their higher supports]\\label{th:orbitptyx}\nEvery closed pure action $A:I\\to I$ in the ordinal algebra\ninduces an effective dilator $D_A$, with\n$\\otp D_A(X)=|A(X)|$ on countable coherent decorated inputs $X$\n(where the left side uses the strict predecessor order).\nEvery closed pure action transformer\n$A:(I\\to I)\\to(I\\to I)$ induces an effective ptyx, that is,\na functor on predilators with the finite higher-support image\nlaw which preserves dilatorhood, in the sense of Freund\n\\cite[Definition~3.1]{freundptyx}. Effective presentations are\nuniform on supplied effective input records; the functors are\ndefined on arbitrary set-coded inputs.",
-      "formalization_status": "Paper",
-      "scope": "Pure actions yield effective dilators and specified action transformers ptykes, with finite support laws.",
+      "formalization_status": "Partly checked",
+      "scope": "Actual order-functor and higher-operator closure, canonical full-support trace decomposition, exact predilator-domain finite higher support, and concrete clock-native orbit preservation checked. Full typed pure action interpretation and effectivity are separate.",
       "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
     },
     {
@@ -779,7 +779,7 @@
       "line": 3352,
       "statement": "[Clock-native collapse and proof descent]\\label{th:clockcollapse}\nFor $g\\ge0$,\n\\[\n \\otp(\\mathcal X_g)=\\chi_g(\\upsilon_g)=\\alpha_{g+2},\n \\qquad \\otp(\\mathcal X_\\omega)=\\chi_\\omega(\\upsilon_\\omega)=\\alpha_\\omega.\n\\]\nThe assignment taking the successive physical histories of a\ncompiled reader to terms in $\\mathcal X_g$ is effective, and every\ncounted controller transition strictly decreases the assigned\nterm below the fixed endpoint for its width. This assignment\nuses the clock history only, without access to its typing\ncertificate during execution.",
       "formalization_status": "Partly checked",
-      "scope": "Concrete effective source-step/marker comparator; no separate entire mathematical collapse calibration theorem in Lean.",
+      "scope": "`FiniteTrace.ClockNative.mark_valid_exact`, `mark_order_exact`, `legal_physical_step` check actual physical histories and raw structural comparison below fixed endpoints. Exact whole ordinal calibration remains separate.",
       "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
     },
     {
@@ -882,8 +882,8 @@
       "source": "05-reading-strategies/manuscript.tex",
       "line": 212,
       "statement": "[Single questions]\\label{th:single}\nWrite $B(D)=2+\\gamma$. Then $U(D)=\\omega+\\gamma$. Equivalently,\n\\begin{equation}\\label{eq:pair}\nU(D)=\n\\begin{cases}\n\\omega+m & \\text{if }B(D)=m+2<\\omega,\\\\\n\\omega+B(D) & \\text{if }\\omega\\le B(D)<\\omega^2,\\\\\nB(D) & \\text{if }B(D)\\ge\\omega^2.\n\\end{cases}\n\\end{equation}\nThe minimum is the same for strategies required to return the first\nfailure.",
-      "formalization_status": "Paper",
-      "scope": "Exact individual-query minimum, including finite-to-limit boundary.",
+      "formalization_status": "Checked core",
+      "scope": "`SingleRanks.allInfiniteSingleRank`, `allInfiniteSingleOptimality`, `optimalSingleFirst`, `shiftedBlockFormula` give actual exact singleton-family minimum and earliest-failure output, equivalent to B=2+γ and U=ω+γ.",
       "source_sha256": "6b70921226b97bb16f778e84ab8c770dc8790843cc75e29854ef83ef6cd5b72b"
     },
     {
@@ -895,8 +895,8 @@
       "source": "05-reading-strategies/manuscript.tex",
       "line": 348,
       "statement": "[Effective finite-position bounds]\\label{th:effective-position}\nFor any computable presentation $D$ of $\\omega+1$, with\nits top point regarded as a fixed numerical constant, the\nindividual minimum $U^X(D)=\\omega$. The batch minimum is\n$2$ if $X$ computes a function $b$ with\n$\\pos(x)\\le b(x)<\\omega$ for every $x$ below the top, and is\n$\\omega$ otherwise. Both statements hold for returning the\nfirst failure and its endpoints. No uniform extraction of the\nbound from a strategy of unknown finite rank is claimed.",
-      "formalization_status": "Paper",
-      "scope": "Oracle-relative finite batch optimality on any computable copy of omega+1, equivalent to effective finite position map.",
+      "formalization_status": "Partly checked",
+      "scope": "`ReadingRanks.finitePositionExact` verifies exact batch rank two under a supplied upper function; `EffectivePosition.transition`, `bound_of_next`, and `simulate_sound/complete` verify the finite-prefix extraction mechanism; oracle-relative computational realization requires its own proof.",
       "source_sha256": "6b70921226b97bb16f778e84ab8c770dc8790843cc75e29854ef83ef6cd5b72b"
     },
     {

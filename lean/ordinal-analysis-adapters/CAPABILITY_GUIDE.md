@@ -4,6 +4,7 @@
 
 ## How to read a capability
 
+- The [mathematical / implementation / protocol classification](CAPABILITY_CATEGORIES.md) separates what is studied mathematically from the machinery used to certify it.
 - An ID such as Calibration.ExactRankSelector is shorthand for OrdinalAnalysis.Capability.Calibration.ExactRankSelector.
 - A proposition-valued structure or abbreviation is a law or existence claim. A data-valued structure can additionally supply an operation, e.g. a quotation, compiler, or program index. Lean data can still be noncomputable; an interpreted syntax and computation law are needed for executability.
 - Parameters such as the source calculus, order, formula, runtime, numerical ABI, rank comparison, resource cost, and realization family are part of the claim. Two witnesses can satisfy the same contract with different parameters.
@@ -753,7 +754,7 @@ abbrev Capability.Justification.ObjectCheckerSound (B : NamedBase) (truth : B.pr
 
 A literal object-base proof of the nominated implication expressing that a higher operator preserves the specified well-ordering principle. It fixes the formula and semantic meaning rather than asserting ordinary host preservation alone.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L135-L140)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L156-L161)
 
 <details>
 <summary>Exact declaration and parameters</summary>
@@ -3540,23 +3541,26 @@ structure Capability.Operator.FunctorEmbedding (F G : OrderFunctor.{u}) where
 
 ### Operator.HigherFiniteSupport
 
-Supplies finite support terms from chosen probes of an input order functor for each output element of a higher operator, with naturality and exact range. This is the next-type analogue of finite support.
+Supplies finite supported probe terms for the nominated class of admitted input functors, with naturality and exact range. Admission may be trivial or require an actual finite-support dictionary (predilators). These are parameters of one capability, not separate IDs.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L116-L124)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L129-L140)
 
 <details>
 <summary>Exact declaration and parameters</summary>
 
 ```lean
-structure Capability.Operator.HigherFiniteSupport (P : HigherOperator.{u}) (probe : Nat → RelationalOrder.{u}) where
-  support : (F : OrderFunctor.{u}) → (A : RelationalOrder.{u}) →
+structure Capability.Operator.HigherFiniteSupport (P : HigherOperator.{u})
+    (probe : Nat → RelationalOrder.{u}) (Admitted : OrderFunctor.{u} → Sort v) where
+  support : ∀ {F : OrderFunctor.{u}}, Admitted F → (A : RelationalOrder.{u}) →
     ((P.obj F).obj A).Carrier → List (OperatorSupportTerm probe F)
-  natural : ∀ {F G : OrderFunctor.{u}} (e : Capability.Operator.FunctorEmbedding F G) A x y,
-    y ∈ support G A (((P.map e).component A).embed x) ↔
-      ∃ t, t ∈ support F A x ∧ OperatorSupportTerm.transport e t = y
-  range : ∀ {F G : OrderFunctor.{u}} (e : Capability.Operator.FunctorEmbedding F G) A y,
+  natural : ∀ {F G : OrderFunctor.{u}} (hF : Admitted F) (hG : Admitted G)
+    (e : Capability.Operator.FunctorEmbedding F G) A x y,
+    y ∈ support hG A (((P.map e).component A).embed x) ↔
+      ∃ t, t ∈ support hF A x ∧ OperatorSupportTerm.transport e t = y
+  range : ∀ {F G : OrderFunctor.{u}} (_hF : Admitted F) (hG : Admitted G)
+    (e : Capability.Operator.FunctorEmbedding F G) A y,
     (∃ x, ((P.map e).component A).embed x = y) ↔
-      ∀ t, t ∈ support G A y → ∃ s, OperatorSupportTerm.transport e s = t
+      ∀ t, t ∈ support hG A y → ∃ s, OperatorSupportTerm.transport e s = t
 ```
 
 </details>
@@ -3596,34 +3600,44 @@ abbrev Capability.Operator.HigherOperatorIdentityLaw (P : HigherOperator.{u}) : 
 
 ### Operator.HigherSupportExactRange
 
-An output element is in the range of an induced higher-operator map exactly when all of its finite supported probe terms come from the source functor. This is the higher-type support/range law.
+An element lies in the range of an induced higher-operator map exactly when its finite supported probe terms come from the admitted source functor. The input admission evidence is fixed as a parameter.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L65-L67)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L73-L80)
 
 <details>
 <summary>Exact declaration and parameters</summary>
 
 ```lean
-abbrev Capability.Operator.HigherSupportExactRange (P : HigherOperator.{u}) (probe : Nat → RelationalOrder.{u}) (support : (F : OrderFunctor.{u}) → (A : RelationalOrder.{u}) → ((P.obj F).obj A).Carrier → List (OperatorSupportTerm probe F)) : Prop :=
-  ∀ {F G : OrderFunctor.{u}} (e : Capability.Operator.FunctorEmbedding F G) A y,
-    (∃ x, ((P.map e).component A).embed x = y) ↔ ∀ t, t ∈ support G A y → ∃ s, OperatorSupportTerm.transport e s = t
+abbrev Capability.Operator.HigherSupportExactRange (P : HigherOperator.{u})
+    (probe : Nat → RelationalOrder.{u}) (Admitted : OrderFunctor.{u} → Sort v)
+    (support : ∀ {F : OrderFunctor.{u}}, Admitted F → (A : RelationalOrder.{u}) →
+      ((P.obj F).obj A).Carrier → List (OperatorSupportTerm probe F)) : Prop :=
+  ∀ {F G : OrderFunctor.{u}} (hF : Admitted F) (hG : Admitted G)
+    (e : Capability.Operator.FunctorEmbedding F G) A y,
+    (∃ x, ((P.map e).component A).embed x = y) ↔
+      ∀ t, t ∈ support hG A y → ∃ s, OperatorSupportTerm.transport e s = t
 ```
 
 </details>
 
 ### Operator.HigherSupportNatural
 
-The finite support term list of an element transforms exactly under induced functor embeddings. It separately certifies naturality at the higher operator level.
+Support membership transforms exactly under higher-operator maps between input functors carrying the nominated admission evidence. The admission family and probes are explicit parameters.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L58-L60)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L58-L65)
 
 <details>
 <summary>Exact declaration and parameters</summary>
 
 ```lean
-abbrev Capability.Operator.HigherSupportNatural (P : HigherOperator.{u}) (probe : Nat → RelationalOrder.{u}) (support : (F : OrderFunctor.{u}) → (A : RelationalOrder.{u}) → ((P.obj F).obj A).Carrier → List (OperatorSupportTerm probe F)) : Prop :=
-  ∀ {F G : OrderFunctor.{u}} (e : Capability.Operator.FunctorEmbedding F G) A x y,
-    y ∈ support G A (((P.map e).component A).embed x) ↔ ∃ t, t ∈ support F A x ∧ OperatorSupportTerm.transport e t = y
+abbrev Capability.Operator.HigherSupportNatural (P : HigherOperator.{u})
+    (probe : Nat → RelationalOrder.{u}) (Admitted : OrderFunctor.{u} → Sort v)
+    (support : ∀ {F : OrderFunctor.{u}}, Admitted F → (A : RelationalOrder.{u}) →
+      ((P.obj F).obj A).Carrier → List (OperatorSupportTerm probe F)) : Prop :=
+  ∀ {F G : OrderFunctor.{u}} (hF : Admitted F) (hG : Admitted G)
+    (e : Capability.Operator.FunctorEmbedding F G) A x y,
+    y ∈ support hG A (((P.map e).component A).embed x) ↔
+      ∃ t, t ∈ support hF A x ∧ OperatorSupportTerm.transport e t = y
 ```
 
 </details>
@@ -3632,7 +3646,7 @@ abbrev Capability.Operator.HigherSupportNatural (P : HigherOperator.{u}) (probe 
 
 The higher operator sends any functor with a DilatorSpec to a functor with a DilatorSpec. It states preservation at the next type, not just that one nominated output order is well-founded.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L129-L130)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L150-L151)
 
 <details>
 <summary>Exact declaration and parameters</summary>

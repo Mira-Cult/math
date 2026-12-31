@@ -4,6 +4,8 @@
 
 **[Complete guide to all 214 capabilities](CAPABILITY_GUIDE.md)** — plain-language purpose, precise parameters, and actual Lean declarations.
 
+The [capability categories](CAPABILITY_CATEGORIES.md) distinguish general mathematical goals from implementation laws and protocol-specific contracts.
+
 See [proved capability obstructions](OBSTRUCTIONS.md) and the historical [201-row coverage assessment](COVERAGE_ASSESSMENT.md).
 
 The [source-transport API](../ordinal-analysis/TRANSPORT.md) gives exact typed pullbacks of applicable operations, with 11 new granular laws. It does not confer exact ordinal cofinality or literal PRA reduction by theory inclusion alone.
@@ -90,6 +92,8 @@ Exact source locators:
 - [guarded-sequent-436](guarded-sequent-436/OrdinalAnalysisAdaptersGuarded436.lean): actual `stockCompiler`, `directCompiler`, `admittedNormalization`, retaining original admission. This is cut-freeness in the enriched target, not arbitrary same-budget normalization in the original source proof syntax.
 - [editor-436](editor-436/OrdinalAnalysisAdaptersEditor436.lean): checked source admission and caller-selected exact scoped edit; no automatic edit search or metered normalization.
 - [accounting-436](accounting-436/OrdinalAnalysisAdaptersAccounting436.lean): actual backed queue accounting, exact spend, empty-credit result and duplicate permission prohibition.
+- [collapse-436](collapse-436/README.md): concrete first- and second-type native collapse operator capability instances (host-level preservation, with domain-parameterized higher support).
+- [ordinal-analysis-mathlib](../ordinal-analysis-mathlib/README.md): exact cross-cutting reading-strategy ordinal minima for finite batches and single queries.
 - [laver-ordinal-436](laver-ordinal-436/README.md): exact ordinary ordinal rank recursion, actor-to-class rank equality, fair-path history isomorphism, and fixed-quotient cut exhaustion.
 - [laver-436](laver-436/LaverOrdinalAnalysisAdapter.lean): intrinsic rank quotient WF, typed/raw same-grade proof-existence registry and literal original-source object-PRA descent registry.
 - [paid-scripts-436](paid-scripts-436/OrdinalAnalysisAdaptersPaidScripts436.lean): local paid receipt histories, strict mark descent, exact PR comparator and answer, and port law. This is not whole-program resource or source compiler calibration.

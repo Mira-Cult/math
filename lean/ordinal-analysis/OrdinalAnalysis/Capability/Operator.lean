@@ -55,18 +55,34 @@ abbrev Capability.Operator.NaturalFunctorEmbedding {F G : OrderFunctor.{u}} (com
 theorem Capability.Operator.natural_ofFunctorEmbedding {F G : OrderFunctor.{u}} (E : Capability.Operator.FunctorEmbedding F G) : Capability.Operator.NaturalFunctorEmbedding E.component :=
   E.natural
 
-abbrev Capability.Operator.HigherSupportNatural (P : HigherOperator.{u}) (probe : Nat → RelationalOrder.{u}) (support : (F : OrderFunctor.{u}) → (A : RelationalOrder.{u}) → ((P.obj F).obj A).Carrier → List (OperatorSupportTerm probe F)) : Prop :=
-  ∀ {F G : OrderFunctor.{u}} (e : Capability.Operator.FunctorEmbedding F G) A x y,
-    y ∈ support G A (((P.map e).component A).embed x) ↔ ∃ t, t ∈ support F A x ∧ OperatorSupportTerm.transport e t = y
+abbrev Capability.Operator.HigherSupportNatural (P : HigherOperator.{u})
+    (probe : Nat → RelationalOrder.{u}) (Admitted : OrderFunctor.{u} → Sort v)
+    (support : ∀ {F : OrderFunctor.{u}}, Admitted F → (A : RelationalOrder.{u}) →
+      ((P.obj F).obj A).Carrier → List (OperatorSupportTerm probe F)) : Prop :=
+  ∀ {F G : OrderFunctor.{u}} (hF : Admitted F) (hG : Admitted G)
+    (e : Capability.Operator.FunctorEmbedding F G) A x y,
+    y ∈ support hG A (((P.map e).component A).embed x) ↔
+      ∃ t, t ∈ support hF A x ∧ OperatorSupportTerm.transport e t = y
 
-theorem Capability.Operator.natural_ofHigherFiniteSupport {P : HigherOperator.{u}} {probe : Nat → RelationalOrder.{u}} (H : Capability.Operator.HigherFiniteSupport P probe) : Capability.Operator.HigherSupportNatural P probe H.support :=
+theorem Capability.Operator.natural_ofHigherFiniteSupport {P : HigherOperator.{u}}
+    {probe : Nat → RelationalOrder.{u}} {Admitted : OrderFunctor.{u} → Sort v}
+    (H : Capability.Operator.HigherFiniteSupport P probe Admitted) :
+    Capability.Operator.HigherSupportNatural P probe Admitted H.support :=
   H.natural
 
-abbrev Capability.Operator.HigherSupportExactRange (P : HigherOperator.{u}) (probe : Nat → RelationalOrder.{u}) (support : (F : OrderFunctor.{u}) → (A : RelationalOrder.{u}) → ((P.obj F).obj A).Carrier → List (OperatorSupportTerm probe F)) : Prop :=
-  ∀ {F G : OrderFunctor.{u}} (e : Capability.Operator.FunctorEmbedding F G) A y,
-    (∃ x, ((P.map e).component A).embed x = y) ↔ ∀ t, t ∈ support G A y → ∃ s, OperatorSupportTerm.transport e s = t
+abbrev Capability.Operator.HigherSupportExactRange (P : HigherOperator.{u})
+    (probe : Nat → RelationalOrder.{u}) (Admitted : OrderFunctor.{u} → Sort v)
+    (support : ∀ {F : OrderFunctor.{u}}, Admitted F → (A : RelationalOrder.{u}) →
+      ((P.obj F).obj A).Carrier → List (OperatorSupportTerm probe F)) : Prop :=
+  ∀ {F G : OrderFunctor.{u}} (hF : Admitted F) (hG : Admitted G)
+    (e : Capability.Operator.FunctorEmbedding F G) A y,
+    (∃ x, ((P.map e).component A).embed x = y) ↔
+      ∀ t, t ∈ support hG A y → ∃ s, OperatorSupportTerm.transport e s = t
 
-theorem Capability.Operator.range_ofHigherFiniteSupport {P : HigherOperator.{u}} {probe : Nat → RelationalOrder.{u}} (H : Capability.Operator.HigherFiniteSupport P probe) : Capability.Operator.HigherSupportExactRange P probe H.support :=
+theorem Capability.Operator.range_ofHigherFiniteSupport {P : HigherOperator.{u}}
+    {probe : Nat → RelationalOrder.{u}} {Admitted : OrderFunctor.{u} → Sort v}
+    (H : Capability.Operator.HigherFiniteSupport P probe Admitted) :
+    Capability.Operator.HigherSupportExactRange P probe Admitted H.support :=
   H.range
 
 end OrdinalAnalysis

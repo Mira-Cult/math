@@ -3,7 +3,7 @@ import OrdinalAnalysis.Justification
 set_option autoImplicit false
 namespace OrdinalAnalysis
 
-universe u
+universe u v
 
 /-- A strict linear order on an independently given carrier.
 Well-foundedness is a separate hypothesis, not assumed for the category. -/
@@ -98,6 +98,19 @@ structure HigherOperator where
       ((map (Capability.Operator.FunctorEmbedding.comp f g)).component A).embed x =
       ((map g).component A).embed (((map f).component A).embed x)
 
+/-- The canonical finite linear order, in the selected universe. -/
+def RelationalOrder.finite (n : Nat) : RelationalOrder.{u} where
+  Carrier := ULift (Fin n)
+  lt a b := a.down.val < b.down.val
+  irrefl a := Nat.lt_irrefl a.down.val
+  trans _ _ _ := Nat.lt_trans
+  total := by
+    intro a b
+    rcases Nat.lt_trichotomy a.down.val b.down.val with h | h | h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inl (ULift.ext (Fin.ext h))
+    · exact Or.inr (Or.inr h)
+
 /-- A finite test object and an element of the input operator on it.
 A chosen family of test objects is supplied separately (e.g. finite
 linear orders); this does not define a particular ptyx trace convention. -/
@@ -109,19 +122,27 @@ def OperatorSupportTerm.transport {probe : Nat → RelationalOrder.{u}} {F G : O
     OperatorSupportTerm probe G :=
   ⟨x.1, (e.component (probe x.1)).embed x.2⟩
 
-/-- An optional higher-type finite-support law on the action of the
-operator. Natural transformations transport the finite support, and
-support membership detects the range of their image. A particular
-ptyx definition may in addition require canonical full-support terms. -/
-structure Capability.Operator.HigherFiniteSupport (P : HigherOperator.{u}) (probe : Nat → RelationalOrder.{u}) where
-  support : (F : OrderFunctor.{u}) → (A : RelationalOrder.{u}) →
+/-- Higher-type finite support, on the independently nominated class of
+input functors. Admission may be trivial or require an actual finite-support
+dictionary (predilators), among other choices. Natural embeddings transport
+support terms and membership detects the range of their image. -/
+structure Capability.Operator.HigherFiniteSupport (P : HigherOperator.{u})
+    (probe : Nat → RelationalOrder.{u}) (Admitted : OrderFunctor.{u} → Sort v) where
+  support : ∀ {F : OrderFunctor.{u}}, Admitted F → (A : RelationalOrder.{u}) →
     ((P.obj F).obj A).Carrier → List (OperatorSupportTerm probe F)
-  natural : ∀ {F G : OrderFunctor.{u}} (e : Capability.Operator.FunctorEmbedding F G) A x y,
-    y ∈ support G A (((P.map e).component A).embed x) ↔
-      ∃ t, t ∈ support F A x ∧ OperatorSupportTerm.transport e t = y
-  range : ∀ {F G : OrderFunctor.{u}} (e : Capability.Operator.FunctorEmbedding F G) A y,
+  natural : ∀ {F G : OrderFunctor.{u}} (hF : Admitted F) (hG : Admitted G)
+    (e : Capability.Operator.FunctorEmbedding F G) A x y,
+    y ∈ support hG A (((P.map e).component A).embed x) ↔
+      ∃ t, t ∈ support hF A x ∧ OperatorSupportTerm.transport e t = y
+  range : ∀ {F G : OrderFunctor.{u}} (_hF : Admitted F) (hG : Admitted G)
+    (e : Capability.Operator.FunctorEmbedding F G) A y,
     (∃ x, ((P.map e).component A).embed x = y) ↔
-      ∀ t, t ∈ support G A y → ∃ s, OperatorSupportTerm.transport e s = t
+      ∀ t, t ∈ support hG A y → ∃ s, OperatorSupportTerm.transport e s = t
+
+/-- A convenience specialization of the same capability, not a new
+capability: finite probes and input functors equipped with finite support. -/
+abbrev Capability.Operator.PredilatorHigherSupport (P : HigherOperator.{u}) :=
+  Capability.Operator.HigherFiniteSupport P RelationalOrder.finite Capability.Operator.FiniteSupport
 
 /-- Preservation of dilators by the exact higher operator; separate from
 an object derivation and from finite-support conditions on the higher

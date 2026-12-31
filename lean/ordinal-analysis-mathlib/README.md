@@ -22,11 +22,14 @@ To build:
 
 ```sh
 MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-MATHLIB_CACHE_DIR="$PWD/.mathlib-cache" lake exe cache get Mathlib.SetTheory.Ordinal.Rank
+MATHLIB_CACHE_DIR="$PWD/.mathlib-cache" lake exe cache get Mathlib.SetTheory.Ordinal.Rank Mathlib.Computability.RecursiveIn
 lake build
 lake env lean --trust=0 -DwarningAsError=true -DElab.async=false OrdinalAnalysisMathlib/ReadingRanks.lean
 lake env lean --trust=0 -DwarningAsError=true OrdinalAnalysisMathlib/ReadingCapabilities.lean
+lake env lean --trust=0 -DwarningAsError=true OrdinalAnalysisMathlib/SingleRanks.lean
 ```
+
+[SingleRanks.lean](OrdinalAnalysisMathlib/SingleRanks.lean) proves the exact single-question optimum on every infinite numerical well-order, with a selected earliest-failure strategy and its restricted optimality. It verifies the equivalent formula B = 2 + γ, U = ω + γ using actual ordinal addition. [RelativeComputability.lean](OrdinalAnalysisMathlib/RelativeComputability.lean) proves the relative recursive minimization helper; the full oracle-relative reading theorem is still separate.
 
 The exact Mathlib release is pinned in the manifest. The optional package
 contains legacy imports into the mathlib module system (Lake may display

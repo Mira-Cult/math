@@ -10,6 +10,7 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 - [Collapsing notation and worked examples](../../../../lean/finite-order-collapsing/)
 - [Methodology formalization](../ordinal-analysis-methodology/formalization/)
 - [Exact finite-batch optimality and ordinary rank bounds](../../../../lean/ordinal-analysis-mathlib/README.md)
+- [Native collapse operator proofs and actual capability instances](../../../../lean/ordinal-analysis-adapters/collapse-436/README.md)
 - [General object-PRA trace reduction](../../../../lean/original-seed-recoder/TRACE-REDUCTION.md)
 
 | Statement | Status | Evidence scope |
@@ -61,19 +62,19 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 | [Article 3, Theorem 7.4](03-left-distributive-charts/manuscript.tex#L926) | Partly checked | Direct intrinsic calibration paper proof, using exact typed source coverage and fixed-root evidence; historical paid-order endpoints distinct. |
 | [Article 3, Corollary 7.5](03-left-distributive-charts/manuscript.tex#L954) | Paper | Computable intrinsic-block order, not a literal object-source selector. |
 | [Article 4, Theorem 2.1](04-collapsing-functions/manuscript.tex#L199) | Imported | Exact typed-reader and clock calibration from Article 2; corresponding kernel tree-rank roots listed above. |
-| [Article 4, Theorem 2.2](04-collapsing-functions/manuscript.tex#L257) | Partly checked | History-based collapsing notation source compiler and local comparison checked; ordinal supremum and interpretation paper-level. |
+| [Article 4, Theorem 2.2](04-collapsing-functions/manuscript.tex#L257) | Partly checked | Literal clock-native marks, exact legal history comparison, decorated-history dilator and all grade-width cutoffs of clock-native host operators verified. Exact full history-based order calibration and named theory well-foundedness remain separate. |
 | [Article 4, Theorem 3.3](04-collapsing-functions/manuscript.tex#L379) | Paper | Pure ordinal grammar with exact all-grade cofinality, syntax-directed majorants and same-grade realization. |
-| [Article 4, Theorem 3.4](04-collapsing-functions/manuscript.tex#L446) | Paper | Exact fair-orbit exponential of reader rank, with decreasing visible history positions. |
+| [Article 4, Theorem 3.4](04-collapsing-functions/manuscript.tex#L446) | Partly checked | `Aperture.Tree.fairTranslate_exact` proves actual W-tree fair-orbit exponential rank comparison in both directions. Effective typed proof-to-expression compiler and visible-history assignment remain separately scoped. |
 | [Article 4, Corollary 3.5](04-collapsing-functions/manuscript.tex#L675) | Paper | Exact reader and pure-expression spectra; recursive selectors from fixed numerical and Cantor-list names. |
 | [Article 4, Theorem 4.5](04-collapsing-functions/manuscript.tex#L1438) | Paper | Iterative generalized collapsing transformer on coherent nonzero index records; ordinary ordinal value and pure implementation. |
 | [Article 4, Corollary 4.12](04-collapsing-functions/manuscript.tex#L2040) | Paper | Explicit strict lower estimate $\psi_0(\varepsilon_{\Omega_\omega+1})<\alpha_2$, and iterated generalized collapse increases. |
 | [Article 4, Theorem 4.13](04-collapsing-functions/manuscript.tex#L2082) | Paper | Direct same-sort well-foundedness of the countable-index Buchholz term system, independently of pure transformer implementation. |
 | [Article 4, Theorem 5.1](04-collapsing-functions/manuscript.tex#L2169) | Paper | Recursive isomorphism to one PR-compared first-order position syntax; local comparison and normalized cofinal sequences, not a global well-order. |
-| [Article 4, Theorem 5.4](04-collapsing-functions/manuscript.tex#L2403) | Paper | Pure actions yield effective dilators and specified action transformers ptykes, with finite support laws. |
+| [Article 4, Theorem 5.4](04-collapsing-functions/manuscript.tex#L2403) | Partly checked | Actual order-functor and higher-operator closure, canonical full-support trace decomposition, exact predilator-domain finite higher support, and concrete clock-native orbit preservation checked. Full typed pure action interpretation and effectivity are separate. |
 | [Article 4, Proposition 5.5](04-collapsing-functions/manuscript.tex#L2563) | Paper | Undecidability and extensional-majorant obstruction; see also Article 1. |
 | [Article 4, Proposition 5.6](04-collapsing-functions/manuscript.tex#L2594) | Paper | Syntax-dependent effective decorated majorants necessarily overestimate at least one rank-one reader by an infinite value. |
 | [Article 4, Theorem 6.3](04-collapsing-functions/manuscript.tex#L3158) | Partly checked | Exact finite marker construction and strict source comparisons are checked; literal terminal ordinal value is mathematical. |
-| [Article 4, Theorem 7.2](04-collapsing-functions/manuscript.tex#L3352) | Partly checked | Concrete effective source-step/marker comparator; no separate entire mathematical collapse calibration theorem in Lean. |
+| [Article 4, Theorem 7.2](04-collapsing-functions/manuscript.tex#L3352) | Partly checked | `FiniteTrace.ClockNative.mark_valid_exact`, `mark_order_exact`, `legal_physical_step` check actual physical histories and raw structural comparison below fixed endpoints. Exact whole ordinal calibration remains separate. |
 | [Article 4, Corollary 7.3](04-collapsing-functions/manuscript.tex#L3452) | Paper | Raw clock-native collapse: literal PRA derivability from the original contradiction checker by prefix map and model completeness. |
 | [Article 4, Theorem 8.1](04-collapsing-functions/manuscript.tex#L3585) | Partly checked | Grade-zero checker projection and original source retained; class-table uniform WF at every grade is a paper proof. |
 | [Article 4, Theorem 9.2](04-collapsing-functions/manuscript.tex#L3726) | Paper | Classical collapsed initial segments; no exact kernel theorem assigned. |
@@ -81,8 +82,8 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 | [Article 4, Corollary 10.4](04-collapsing-functions/manuscript.tex#L4165) | Paper | Boundary separator at the specified notation prefix. |
 | [Article 4, Proposition 11.1](04-collapsing-functions/manuscript.tex#L4235) | Paper | Exact continuation substitution profile; extensional comparison obstruction. |
 | [Article 5, Theorem 3.1](05-reading-strategies/manuscript.tex#L175) | Checked core | `OrdinalAnalysisMathlib.ReadingRanks.allInfiniteBatchRank`, `allInfiniteBatchOptimality`, `allInfiniteBatchFirst` prove the exact minimum over every correct deterministic nonempty finite-batch strategy, for every infinite numerical well-order. Canonical block coordinates constructed in `blockCopy`. |
-| [Article 5, Theorem 3.2](05-reading-strategies/manuscript.tex#L212) | Paper | Exact individual-query minimum, including finite-to-limit boundary. |
-| [Article 5, Theorem 4.1](05-reading-strategies/manuscript.tex#L348) | Paper | Oracle-relative finite batch optimality on any computable copy of omega+1, equivalent to effective finite position map. |
+| [Article 5, Theorem 3.2](05-reading-strategies/manuscript.tex#L212) | Checked core | `SingleRanks.allInfiniteSingleRank`, `allInfiniteSingleOptimality`, `optimalSingleFirst`, `shiftedBlockFormula` give actual exact singleton-family minimum and earliest-failure output, equivalent to B=2+γ and U=ω+γ. |
+| [Article 5, Theorem 4.1](05-reading-strategies/manuscript.tex#L348) | Partly checked | `ReadingRanks.finitePositionExact` verifies exact batch rank two under a supplied upper function; `EffectivePosition.transition`, `bound_of_next`, and `simulate_sound/complete` verify the finite-prefix extraction mechanism; oracle-relative computational realization requires its own proof. |
 | [Article 5, Corollary 4.2](05-reading-strategies/manuscript.tex#L419) | Paper | Exact oracle-relative batch dichotomy for the coded c.e. set example; individual-query optimum remains omega. |
 | [Article 5, Theorem 6.1](05-reading-strategies/manuscript.tex#L528) | Paper | Exact optimal chronology criterion. |
 | [Article 5, Theorem 7.1](05-reading-strategies/manuscript.tex#L598) | Paper | Cofinal family of actual certified orders, independent of the clock compiler. |

@@ -67,6 +67,7 @@ out = [
     "",
     "## How to read a capability",
     "",
+    "- The [mathematical / implementation / protocol classification](CAPABILITY_CATEGORIES.md) separates what is studied mathematically from the machinery used to certify it.",
     "- An ID such as Calibration.ExactRankSelector is shorthand for OrdinalAnalysis.Capability.Calibration.ExactRankSelector.",
     "- A proposition-valued structure or abbreviation is a law or existence claim. A data-valued structure can additionally supply an operation, e.g. a quotation, compiler, or program index. Lean data can still be noncomputable; an interpreted syntax and computation law are needed for executability.",
     "- Parameters such as the source calculus, order, formula, runtime, numerical ABI, rank comparison, resource cost, and realization family are part of the claim. Two witnesses can satisfy the same contract with different parameters.",

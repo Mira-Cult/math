@@ -22,3 +22,11 @@ import OrdinalAnalysis.Chronological
 import OrdinalAnalysis.PrivateWork
 import OrdinalAnalysis.FinitePosition
 import OrdinalAnalysis.BatchedUpper
+import OrdinalAnalysis.OperatorClosure
+import OrdinalAnalysis.OperatorTrace
+import OrdinalAnalysis.OperatorLists
+import OrdinalAnalysis.OperatorHistories
+import OrdinalAnalysis.OperatorHigher
+import OrdinalAnalysis.SingleAdversary
+import OrdinalAnalysis.SingleUpper
+import OrdinalAnalysis.EffectivePosition
