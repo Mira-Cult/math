@@ -3,3 +3,4 @@ import L2LogicMathlib436.FormulaPrinterPR
 import L2LogicMathlib436.AssignmentNumeric
 import L2LogicMathlib436.ModelSentence
 import L2LogicMathlib436.ModelOpening
+import L2LogicMathlib436.ModelScope

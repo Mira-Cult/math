@@ -13,3 +13,4 @@ import L2Logic.CodedATR0
 import L2Logic.ACA0Context
 import L2Logic.StrongInduction
 import L2Logic.ArithmeticRelations
+import L2Logic.RelationScope
