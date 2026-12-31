@@ -2,9 +2,7 @@
 
 The listing objection in Article 2 asks for more than an order whose type
 is the supremum of certified well-orders. It asks to describe that ordinal
-using operators defined on orders in their own terms. The [three
-capabilities](OrdinalAnalysis/Autonomous.lean) separate several exact
-formal requirements.
+using operators defined on orders in their own terms. The [autonomous notation capabilities](OrdinalAnalysis/Autonomous.lean) separate several exact formal requirements, alongside the [aggregate generation contract](OrdinalAnalysis/Aggregate.lean).
 
 1. **IntrinsicOperatorGeneration.** A finite many-sorted signature and its
    structural interpretation come before any theory parameters. Operator
@@ -27,6 +25,13 @@ formal requirements.
    a literal object-theoretic proof of well-foundedness in the nominated
    theory T_k, with exact formula meaning. There is no assumption of a
    single internal proof of the unbounded union.
+4. **AggregateOperatorGeneration.** The finite formation grammar produces
+   one term at each populated signature by joining rule potentials before
+   application. A bounded formation and exact evaluation connect every
+   source term to the aggregate, and the dependent witness relation
+   supplies strict embeddings of the corresponding orders. It does not
+   require an extensional canonical representation of bare operator terms.
+
 
 `AutonomousCalibration` is a **convenient composition** of these and
 existing order, numerical decision and embedding contracts, not an
@@ -87,10 +92,7 @@ whereas the article compares pointed structural positions in the
 generated orders. UniformTheoryHierarchy asks for one master
 notation with nested initial grade domains, not merely the separately
 exhausted grade orders and a diagonal union. The paper does not
-silently instantiate these stronger contracts. The new aggregate
-generation theorem warrants its own exact witness rather than
-weakening the existing capability types. The additional kernel
-instantiations are distinct from the mathematical result.
+silently instantiate these stronger contracts. The new aggregate generation theorem has its own exact contract. The [concrete syntax adapter](../ordinal-analysis-adapters/aggregate-436/README.md) now verifies the actual finite-kind dictionary construction, term formation, stage synthesis and bounded-formation exhaustion, and the neutral order-arithmetic library verifies the semantic primitives. The full concrete semantic dominance relation and named-theory cut-WF instantiation remain separate from these checked components.
 
 ## Reusable expression types
 

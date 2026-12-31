@@ -59,6 +59,7 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Notation.HostEmbeddingExists
 #check OrdinalAnalysis.Capability.Notation.InitialSegmentExhaustion
 #check OrdinalAnalysis.Capability.Notation.IntrinsicOperatorGeneration
+#check OrdinalAnalysis.Capability.Notation.AggregateOperatorGeneration
 #check OrdinalAnalysis.Capability.Notation.LegalCheckExact
 #check OrdinalAnalysis.Capability.Notation.MapCofinal
 #check OrdinalAnalysis.Capability.Notation.MapInjective

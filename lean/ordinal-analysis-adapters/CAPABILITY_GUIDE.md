@@ -1,6 +1,6 @@
 # Complete ordinal-analysis capability guide
 
-**218 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
+**219 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
 
 ## How to read a capability
 
@@ -853,7 +853,7 @@ structure Capability.Justification.UniformTheoryHierarchy
 
 ## Notation
 
-25 contracts. The legal carrier and strict relation, decision tests, maps between presentations, fundamental sequences and semantically specified operations. An embedding, an isomorphism, and equality of ordinal suprema are different.
+26 contracts. The legal carrier and strict relation, decision tests, maps between presentations, fundamental sequences and semantically specified operations. An embedding, an isomorphism, and equality of ordinal suprema are different.
 
 ### Notation.CofinalEmbedding
 
@@ -1057,6 +1057,30 @@ structure Capability.Notation.IntrinsicOperatorGeneration
   compare : ∀ t u a b, O.legal t → O.legal u →
     value (I.eval t) = some a → value (I.eval u) = some b →
     (O.before t u ↔ before a b)
+```
+
+</details>
+
+### Notation.AggregateOperatorGeneration
+
+A finite signature-and-rule grammar generates one aggregate by joining potentials before rule application. Every nominated source expression has a bounded formation; the dependent witness relation supplies actual embeddings of source orders into the synthesized aggregate stage. Missing stages remain absent. This is not an extensional canonical normal-form criterion, a numerical realization, object-theory well-foundedness, or single-master initial grade hierarchy.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Aggregate.lean#L424-L433)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Notation.AggregateOperatorGeneration
+    {S : Type u} {F : Aggregate.Formation.{u,v} S}
+    (A : Aggregate.Algebra.{u,v,w,z,q} F) (root : S)
+    (Term : Type u) (denote : Term → A.Source root)
+    (sourceOrder : A.Source root → RelationalOrder.{v})
+    (potentialOrder : A.Potential root → RelationalOrder.{v}) where
+  locate : (t : Term) → (b : Nat) × Aggregate.Derivation F b b root
+  evaluation : ∀ t, A.evaluate (locate t).1 (locate t).2 = denote t
+  embedding : ∀ a p, A.Related root a p →
+    RelationalEmbedding (sourceOrder a) (potentialOrder p)
 ```
 
 </details>

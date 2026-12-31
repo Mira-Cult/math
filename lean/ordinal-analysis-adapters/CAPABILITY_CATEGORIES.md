@@ -2,7 +2,7 @@
 
 This is an editorial classification for comparing substantially different ordinal analyses, not a theorem that every other field is dispensable. Each ID is still a separately typed contract. Classifications may change as the interface is refined.
 
-Of 218 contracts: 115 general mathematical or proof-theoretic goals; 70 reusable implementation and formalization laws; 33 contracts tied to the chosen operational protocol.
+Of 219 contracts: 116 general mathematical or proof-theoretic goals; 70 reusable implementation and formalization laws; 33 contracts tied to the chosen operational protocol.
 
 The mathematical group includes optional research directions such as higher order operators and optimal information strategies, as well as familiar criteria such as weak-base descent and exact calibration. It is not a checklist that every legitimate ordinal analysis must satisfy.
 
@@ -12,7 +12,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 |---|---:|---:|---:|
 | Derivation | 17 | 17 | 0 |
 | Justification | 9 | 3 | 0 |
-| Notation | 23 | 2 | 0 |
+| Notation | 24 | 2 | 0 |
 | Reduction | 16 | 24 | 22 |
 | Calibration | 15 | 0 | 0 |
 | Realization | 10 | 24 | 6 |
@@ -20,7 +20,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Operator | 15 | 0 | 0 |
 | Resource | 0 | 0 | 5 |
 | Strength | 2 | 0 | 0 |
-| **Total** | 115 | 70 | 33 |
+| **Total** | 116 | 70 | 33 |
 
 ## Individual classifications
 
@@ -83,6 +83,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Notation.HostEmbeddingExists | Mathematical |
 | Notation.InitialSegmentExhaustion | Mathematical |
 | Notation.IntrinsicOperatorGeneration | Mathematical |
+| Notation.AggregateOperatorGeneration | Mathematical |
 | Notation.LegalCheckExact | Implementation |
 | Notation.MapCofinal | Mathematical |
 | Notation.MapInjective | Mathematical |

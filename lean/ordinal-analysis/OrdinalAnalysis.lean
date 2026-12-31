@@ -41,3 +41,5 @@ import OrdinalAnalysis.EffectiveSingle
 import OrdinalAnalysis.ProofOutput
 import OrdinalAnalysis.ReadingCertificates
 import OrdinalAnalysis.ProofOutputTransport
+import OrdinalAnalysis.Aggregate
+import OrdinalAnalysis.OperatorArithmetic

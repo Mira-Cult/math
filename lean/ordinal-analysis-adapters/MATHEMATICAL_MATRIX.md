@@ -1,6 +1,6 @@
 # Mathematical capabilities across ordinal analyses
 
-This view shows the 115 contracts classified as general mathematical or proof-theoretic goals. The [full matrix](GRANULAR_MATRIX.md) also records implementation and protocol laws. The [classification](CAPABILITY_CATEGORIES.md) is editorial, not a necessary-and-sufficient definition.
+This view shows the 116 contracts classified as general mathematical or proof-theoretic goals. The [full matrix](GRANULAR_MATRIX.md) also records implementation and protocol laws. The [classification](CAPABILITY_CATEGORIES.md) is editorial, not a necessary-and-sufficient definition.
 
 [✓](GRANULAR_MATRIX.md#scopes-and-parameters) = exact Lean witness; [●](GRANULAR_MATRIX.md#scopes-and-parameters) = scoped mathematical/source evidence. — = not assessed or not populated. N/A = no fixed protocol.
 
@@ -54,6 +54,7 @@ This view shows the 115 contracts classified as general mathematical or proof-th
 | [Notation.HostEmbeddingExists](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L50) | — | — | — | — | — | — | — | — | — |
 | [Notation.InitialSegmentExhaustion](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L189) | — | — | — | — | [✓](veblen-436/OrdinalAnalysisAdaptersVeblen436/Fundamental.lean#L65) | — | — | — | [● aggregate](PAPER_EVIDENCE.md#aggregate-operator-closure) |
 | [Notation.IntrinsicOperatorGeneration](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L165) | — | — | — | — | — | — | — | — | — |
+| [Notation.AggregateOperatorGeneration](../ordinal-analysis/OrdinalAnalysis/Aggregate.lean#L424) | — | — | — | — | — | — | — | — | [● aggregate](PAPER_EVIDENCE.md#aggregate-operator-closure) |
 | [Notation.MapCofinal](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L80) | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L146) | — |
 | [Notation.MapInjective](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L62) | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L130) | — |
 | [Notation.NotationOperation](../ordinal-analysis/OrdinalAnalysis/Notation.lean#L51) | [✓ +](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/Notation.lean#L79) / [✓ ω^](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/Notation.lean#L90) | — | — | [✓ +](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/Notation.lean#L79) / [✓ ω^](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/Notation.lean#L90) | [✓ Veblen](veblen-436/OrdinalAnalysisAdaptersVeblen436/Notation.lean#L95) / [✓ succ](veblen-436/OrdinalAnalysisAdaptersVeblen436/Fundamental.lean#L49) | — | — | — | — |

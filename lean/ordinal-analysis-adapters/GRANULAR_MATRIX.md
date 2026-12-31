@@ -1,6 +1,6 @@
 # Individually named ordinal-analysis capabilities
 
-**218 individually listed contracts.** The names below are relative to the common Lean prefix `OrdinalAnalysis.Capability.`; e.g. `Notation.FundamentalSequence` means the actual symbol `OrdinalAnalysis.Capability.Notation.FundamentalSequence`. The headings are navigational, not composite yes/no contracts.
+**219 individually listed contracts.** The names below are relative to the common Lean prefix `OrdinalAnalysis.Capability.`; e.g. `Notation.FundamentalSequence` means the actual symbol `OrdinalAnalysis.Capability.Notation.FundamentalSequence`. The headings are navigational, not composite yes/no contracts.
 
 [✓](#scopes-and-parameters) = exact Lean witness at the linked declaration (either a law/proof or a typed data witness, as specified by its capability). [●](#scopes-and-parameters) = paper-level or directly matching mathematical/source evidence at the stated scope, not a new adapter. — = not assessed or not populated; it is **not** an unsolved-problem mark. N/A = no such protocol has been fixed. Generic projection lemmas and toy examples are not theory instances.
 
@@ -74,7 +74,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 
 ### Notation
 
-25 independent IDs in this domain.
+26 independent IDs in this domain.
 
 | Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -89,6 +89,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Notation.HostEmbeddingExists](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L50) | — | — | — | — | — | — | — | — | — |
 | [Notation.InitialSegmentExhaustion](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L189) | — | — | — | — | [✓](veblen-436/OrdinalAnalysisAdaptersVeblen436/Fundamental.lean#L65) | — | — | — | [● aggregate](PAPER_EVIDENCE.md#aggregate-operator-closure) |
 | [Notation.IntrinsicOperatorGeneration](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L165) | — | — | — | — | — | — | — | — | — |
+| [Notation.AggregateOperatorGeneration](../ordinal-analysis/OrdinalAnalysis/Aggregate.lean#L424) | — | — | — | — | — | — | — | — | [● aggregate](PAPER_EVIDENCE.md#aggregate-operator-closure) |
 | [Notation.LegalCheckExact](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L24) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean#L20) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean#L18) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean#L18) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean#L20) | [✓ Veblen](veblen-436/OrdinalAnalysisAdaptersVeblen436/Notation.lean#L27) | [✓ PF host](parameter-free-436/ReaderCapabilities.lean#L21) | [✓](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean#L15) | [✓](laver-436/MarkerCapabilities.lean#L19) | — |
 | [Notation.MapCofinal](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L80) | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L146) | — |
 | [Notation.MapInjective](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L62) | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L130) | — |

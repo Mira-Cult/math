@@ -217,6 +217,7 @@ rank_names = "laver-charts-436/NativeRankNameNotation.lean"
 evidence("Realization.RawArithmeticDecision","Laver",exact_laver("laver-charts-436/NativeLaverEffectiveNotation.lean","markerDecision").replace("[✓]","[✓ fixed chart]"))
 theory[("Realization.RawArithmeticDecision","Clock")] += " / "+exact_laver(rank_names,"gradeEffective").replace("[✓]","[✓ reader names]")+" / "+exact_laver(rank_names,"masterEffective").replace("[✓]","[✓ union names]")
 evidence("Notation.InitialSegmentExhaustion","Collapse","[● aggregate]("+SELECTOR_BASE+"aggregate-operator-closure)")
+evidence("Notation.AggregateOperatorGeneration","Collapse","[● aggregate]("+SELECTOR_BASE+"aggregate-operator-closure)")
 collapse_ops="collapse-436/OperatorCapabilities.lean"
 for key,name in {
     "Operator.FiniteSupport":"finiteSupport",

@@ -2,9 +2,9 @@
 
 **Start here:** [Seven dimensions of an ordinal analysis](ANALYSIS_INTERFACES.md), with the reusable Lean interfaces for each dimension.
 
-The [detailed comparison of 218 individual capability contracts](GRANULAR_MATRIX.md) records exact Lean declarations and separately marked paper evidence. The seven dimensions are not bundled yes/no checkmarks.
+The [detailed comparison of 219 individual capability contracts](GRANULAR_MATRIX.md) records exact Lean declarations and separately marked paper evidence. The seven dimensions are not bundled yes/no checkmarks.
 
-**[Complete guide to all 218 capabilities](CAPABILITY_GUIDE.md)** — plain-language purpose, precise parameters, and actual Lean declarations.
+**[Complete guide to all 219 capabilities](CAPABILITY_GUIDE.md)** — plain-language purpose, precise parameters, and actual Lean declarations.
 
 See [standard-system interface profiles](STANDARD_PROFILES.md). Concrete standard notation profiles now include [PA, ACA₀, RCA₀, WKL₀ and finite ω-towers](pa-436/README.md), together with [the classical Γ₀ Veblen interface](veblen-436/README.md). The optional [ordinary-ordinal interpretation of CNF](pa-mathlib-436/README.md) verifies exact intervals, operations and fundamental sequences. The [shared literal PR ABI](arithmetic-coding-436/README.md) is independent of any calculus.
 
