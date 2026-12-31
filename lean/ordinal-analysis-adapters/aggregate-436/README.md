@@ -118,3 +118,34 @@ directions, preserving closure equivalence. It does not assert a
 global source-history embedding.
 
 `GradedStage` checks grade membership of the actual existing `semanticAlgebra.synth` result and its `ordinarySemanticStage` wrapper. For the literal object-theory normalization of its auxiliary tagged traversal, see the optional [aggregate-traversal-436](../aggregate-traversal-436/README.md) adapter. This pure aggregate package does not depend on Stock or source proof generation.
+
+## Exact literal numerical receipt order
+
+The actual pure order evaluator and its admissibility relation have
+executable finite fuel witnesses (`EvaluationFuel`, `AdmissionFuel`).
+Annotation erasure preserves execution and admission exactly
+(`ErasedRuntime`, `ErasedAdmission`, `ErasedAddresses`).
+`RuntimeCodes` and `RuntimeCodeInjection` give injective structural
+numeric codes; `NumeralCodePR` constructs the exact Church numeral code.
+`EvaluationReceiptPR` and `AdmissionReceiptPR` implement literal
+primitive-recursive validation of finite evaluation and order-position
+receipts, with exact soundness and completeness for canonical inputs.
+The reusable finite guard compiler and bounded least-receipt scanner
+are in `ArithmeticCoding.ReceiptGuard` and `ArithmeticCoding.LeastReceipt`.
+
+`NumericReceiptOrder` selects unique least valid receipts by a literal
+primitive-recursive guard. Its valid numerical presentation is
+order-isomorphic to the actual structural address order, and its total
+comparison puts invalid numerical codes first. Host well-foundedness
+is proved from the actual order meaning, not from any proof-listing
+or ordinal-valued oracle.
+
+`NumericReceiptNotation` instantiates the existing literal serialized PR
+ABI for the actual fixed padded notation. Every emitted ordinary stage
+has a least arithmetic evaluation receipt, whose result code supplies
+the fixed comparator and this exact effective dictionary.
+
+This is the exact numeric presentation of the host semantic order.
+It does not yet establish the same-sort object-theory fixed-cut
+derivability, or the global selected-reader-to-order effective embedding.
+

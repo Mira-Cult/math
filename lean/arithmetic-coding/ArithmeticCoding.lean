@@ -9,3 +9,5 @@ import ArithmeticCoding.FastProgramIndex
 import ArithmeticCoding.ProgramDecode
 import ArithmeticCoding.PairingOrder
 import ArithmeticCoding.IndexedCourse
+import ArithmeticCoding.ReceiptGuard
+import ArithmeticCoding.LeastReceipt
