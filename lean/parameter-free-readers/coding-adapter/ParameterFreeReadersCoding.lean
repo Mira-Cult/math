@@ -23,3 +23,5 @@ import ParameterFreeReadersCoding.RecCandidateRule
 import ParameterFreeReadersCoding.HistoryDirectTop
 
 import ParameterFreeReadersCoding.HistoryCompressedMap
+import ParameterFreeReadersCoding.PositiveReaderConfig
+import ParameterFreeReadersCoding.WitnessFamilyElim
