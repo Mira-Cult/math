@@ -39,3 +39,5 @@ import L2Logic.PRWellFoundedness
 
 import L2Logic.RelationInduction
 import L2Logic.ContextFormulaEquiv
+
+import L2Logic.RelationOrdinaryInduction

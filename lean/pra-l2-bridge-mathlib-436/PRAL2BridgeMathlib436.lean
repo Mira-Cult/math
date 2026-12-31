@@ -41,3 +41,5 @@ import PRAL2BridgeMathlib436.LiteralFormulaSubstitutionValidity
 import PRAL2BridgeMathlib436.LiteralSubstitutionSound
 
 import PRAL2BridgeMathlib436.LiteralEqualitySubstitutionRow
+
+import PRAL2BridgeMathlib436.LiteralCompleteSoundness
