@@ -1,1 +1,3 @@
 import FiniteOrderAnalysis.HenkinWordOrder
+import FiniteOrderAnalysis.HenkinOrderConstructors
+import FiniteOrderAnalysis.HenkinReachability

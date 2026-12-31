@@ -117,3 +117,4 @@ against the actual compiled literal source iterator, in both
 directions, preserving closure equivalence. It does not assert a
 global source-history embedding.
 
+`GradedStage` checks grade membership of the actual existing `semanticAlgebra.synth` result and its `ordinarySemanticStage` wrapper. For the literal object-theory normalization of its auxiliary tagged traversal, see the optional [aggregate-traversal-436](../aggregate-traversal-436/README.md) adapter. This pure aggregate package does not depend on Stock or source proof generation.

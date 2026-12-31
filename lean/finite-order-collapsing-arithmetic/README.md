@@ -24,6 +24,13 @@ package; the older arithmetic-model proof helpers are reused here.
   they do not identify the historical bare Stock encoding with the current
   canonical checker.
 
+- `ClockNativeFields.sourceDecodedAt`, `sourceDecodedLength`,
+  `sourceDecodedFields`: exact recovery of the chronological word, stage
+  length, grade and width in arbitrary PRA models, with grade and width
+  fixed by the launch alone. `fixedGrade` proves that the canonical
+  fixed-grade checker stays in the literal grade-g restriction of the
+  master raw comparison. No distinct grade-omitted grammar is asserted.
+
 The full well-foundedness of the recursively supported term order is a
 separate calibration statement; the raw decision and order-isomorphism
 theorems do not assume it. Build using Lean 4.36.0 and `lake build`.
