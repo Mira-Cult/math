@@ -23,3 +23,5 @@ admissible-set systems (KP, KPi, KPM). Missing formal interfaces do not
 imply that the classical mathematics is unknown. A strength or
 calibration statement is credited only at its actual established scope;
 a host notation for an ordinal is not a proof of calibration of a theory.
+
+The [Goodstein application profile](goodstein-mathlib-436/README.md) applies the PA notation to actual hereditary descent and exact Hardy inequalities; its model and diagonal theorems live at separately stated scopes.

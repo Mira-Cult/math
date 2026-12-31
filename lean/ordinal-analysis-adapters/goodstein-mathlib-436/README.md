@@ -71,3 +71,13 @@ lake env lean --trust=0 -DwarningAsError=true -DElab.async=false Verification.le
 [`verify.sh`](verify.sh) runs both. The release receipt records the exact
 public dependency source pin and strict modular replay; see the JSON
 files under `verification/`.
+
+## Capability instances
+
+Import [Capabilities.lean](OrdinalAnalysisAdaptersGoodsteinMathlib436/Capabilities.lean)
+directly for the literal Goodstein application profile. It proves that the
+actual positive run steps are accessible, that every assigned PA CNF is
+legal, and that every such step strictly descends in the published ε₀ order.
+Its `Provides` dictionary was independently checked with trust zero.
+This is an application component, not a claim about arbitrary PA proof
+reductions.

@@ -20,3 +20,14 @@ Lean 4.36.0, Mathlib v4.36.0. Build with `lake build`; the
 [ATR₀ notation benchmark adapter](../ordinal-analysis-adapters/veblen-436/)
 uses the exact legal carrier and comparator. Calibration against the
 object theory is a separate result.
+
+## Intrinsic successor, limit and cofinality operations
+
+`Fundamental` proves the exact nonzero-limit test against Mathlib
+`IsSuccLimit`, the actual syntactic successor and its ordinal value, and
+the canonical Γ₀ tower obtained by iterating φₐ(0).
+`OperationCoding` gives literal PR code realizations of successor,
+the limit predicate, addition, Veblen application, the tower, and an
+increasing cofinal sequence at each legal limit. The last uses bounded
+code scanning with syntactic succession (not a specified traditional
+fundamental-sequence convention).

@@ -253,7 +253,11 @@ for key in ["Notation.WellFoundedSpec","Notation.OrderIrreflexive","Notation.Ord
 for key in ["Notation.LegalCheckExact","Notation.ComparisonCheckExact"]:
     evidence(key,"ATR",exact_laver(veblen,"gammaDecision").replace("[✓]","[✓ Veblen]"))
 evidence("Notation.OrderIsomorphism","ATR",exact_laver(veblen,"gammaIso").replace("[✓]","[✓ Veblen]"))
-evidence("Notation.NotationOperation","ATR",exact_laver(veblen,"gammaVeblenOperation").replace("[✓]","[✓ Veblen]"))
+veblen_fund="veblen-436/OrdinalAnalysisAdaptersVeblen436/Fundamental.lean"
+for key in ["Notation.FundamentalSequence","Notation.FundamentalBelow","Notation.FundamentalIncreasing","Notation.FundamentalCofinal"]:
+    evidence(key,"ATR",exact_laver(veblen_fund,"gammaProvidesFundamental").replace("[✓]","[✓ Veblen]"))
+evidence("Notation.InitialSegmentExhaustion","ATR",exact_laver(veblen_fund,"gammaExhaustion"))
+evidence("Notation.NotationOperation","ATR",exact_laver(veblen,"gammaVeblenOperation").replace("[✓]","[✓ Veblen]")+" / "+exact_laver(veblen_fund,"gammaSuccessorOperation").replace("[✓]","[✓ succ]"))
 evidence("Realization.RawArithmeticDecision","ATR",exact_laver("veblen-436/OrdinalAnalysisAdaptersVeblen436/Effective.lean","gammaRawDecision").replace("[✓]","[✓ Veblen]"))
 evidence("Derivation.ProofExistence","PA",exact_laver("pa-436/OrdinalAnalysisAdaptersPA436/ProofTheory.lean","paCutFreeExistence")+" / "+exact_laver("pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/CutElimination.lean","boundedCutProofExistence").replace("[✓]","[✓ bounded cuts]"))
 evidence("Strength.WitnessBound","PA",exact_laver("pa-436/OrdinalAnalysisAdaptersPA436/ProofTheory.lean","paWitnessBound"))
@@ -296,7 +300,7 @@ for col in ["PA","ACA"]:
     for key in ["Notation.NotationOperation","Notation.NotationOperationDomain","Notation.NotationOperationValue"]:
         evidence(key,col,exact_laver(pa_semantics,"addOperation").replace("[✓]","[✓ +]")+" / "+exact_laver(pa_semantics,"omegaPowOperation").replace("[✓]","[✓ ω^]"))
 for key in ["Notation.NotationOperationDomain","Notation.NotationOperationValue"]:
-    evidence(key,"ATR",exact_laver(veblen,"gammaVeblenOperation").replace("[✓]","[✓ Veblen]"))
+    evidence(key,"ATR",exact_laver(veblen,"gammaVeblenOperation").replace("[✓]","[✓ Veblen]")+" / "+exact_laver(veblen_fund,"gammaSuccessorOperation").replace("[✓]","[✓ succ]"))
 evidence("Resource.StaticWidth","Clock",paper(UNIFIED+"#L1683"))
 for key in ["Derivation.LiteralObjectDerivation","Justification.LiteralArithmeticDescent"]:
     evidence(key,"Clock",paper("https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean#L41"))
@@ -309,7 +313,7 @@ for key in ["Derivation.LiteralObjectDerivation","Justification.LiteralArithmeti
 # entire operational proof controller or used to infer the PRA claims.
 components={}
 def component(key,col,val):
-    if key not in ids or col not in ("Stock","Guarded","Editor","Wallet","Paid","NativeChart"):
+    if key not in ids or col not in ("Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein"):
         raise SystemExit(f"orphan component evidence: {key}, {col}")
     if (key,col) in components:
         raise SystemExit(f"duplicate component evidence: {key}, {col}")
@@ -343,6 +347,13 @@ for key,val in {
 }.items(): component(key,"Paid",val)
 
 component("Calibration.CutExhaustion","NativeChart",exact_concrete("cutExhaustion"))
+goodstein="goodstein-mathlib-436/OrdinalAnalysisAdaptersGoodsteinMathlib436/Capabilities.lean"
+for key,name in {
+    "Reduction.DescentSpec":"providesDescent",
+    "Reduction.DescentLegal":"descentLegal",
+    "Reduction.DescentStrict":"descentStrict",
+    "Reduction.RootedAccessibility":"rootedAccessibility",
+}.items(): component(key,"Goodstein",exact_laver(goodstein,name))
 
 headers=["PA","RCA","WKL","ACA","ATR","PiCA","Clock","Laver","Collapse"]
 out=["# Individually named ordinal-analysis capabilities",
@@ -395,13 +406,13 @@ out += ["","## Checked component profiles",
     "",
     "These are deliberately separate from the full finite-order analyses. E.g. a checked guarded cut-free compiler does not on its own establish all-runtime reduction, arbitrary optimality, or literal PRA descent.",
     "",
-    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial | Native chart |",
-    "|---|---:|---:|---:|---:|---:|---:|",
+    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial | Native chart | Goodstein run |",
+    "|---|---:|---:|---:|---:|---:|---:|---:|",
 ]
 for full,n,module,line in rows:
     if not any(k[0]==full for k in components): continue
     link=f"[{full}](../ordinal-analysis/OrdinalAnalysis/{module}#L{line})"
-    out.append("| "+link+" | "+" | ".join(components.get((full,c),"—") for c in ["Stock","Guarded","Editor","Wallet","Paid","NativeChart"])+" |")
+    out.append("| "+link+" | "+" | ".join(components.get((full,c),"—") for c in ["Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein"])+" |")
 out += ["","## Operational dictionaries (opt-in)",
     "",
     "The capability itself is a Lean type, not a string or a lookup result. Some capability witnesses supply algorithms or other data; some supply only propositions. The thin [Adapters API](../ordinal-analysis/OrdinalAnalysis/Adapters.lean) uses an explicitly selected, dependent profile and a local typeclass dictionary. The entries below link actual dictionaries and their operation checks; they are not extra capability IDs or global instances.",
@@ -422,7 +433,7 @@ out += ["","## Operational dictionaries (opt-in)",
 ]
 out += ["","## Scopes and parameters",
     "",
-    "- **Theory/profile.** PA means the ordinary classical first-order theory and conventional ε₀ analysis; the five subsystem ordinals are the usual standard reverse-mathematical conventions, not full induction variants. The ✓ Hilbert cells refer to the existing classical PA object calculus and actual finite certificate checker (semantic soundness for the standard arithmetic model under every valuation; host proof reification uses choice, not a PR printer). The qualified ✓ CNF cells are actual primitive-recursive classical CNF notation contracts for PA, ACA₀, RCA₀ and WKL₀, not object-theory calibration theorems. The ✓ Veblen cells concern the exact Γ₀ finite Veblen normal forms with computable symbolic operations and literal PR legality/comparison. The qualified ✓ Buchholz cells check the actual finite conventional cuts and their finite-index countable union; these do not prove the exact semantic ψ₀(Ωω) identification or the full Π¹₁-CA₀ calibration. The qualified ✓ PF host cells concern the actual parameter-free reader of Article 6 (ambient WF and exact literal PR numerical presentation), not a checked object-Π¹₁-CA₀ ordinal calibration or object-theory derivation. Zₖ means the stated full finite-order arithmetic with k≥2 and its finite-proof union; the three columns distinguish the graded clock, native Laver quotient, and derived collapsing notation. The independent well-ordering demand game is recorded separately as cross-cutting capability evidence.",
+    "- **Theory/profile.** PA means the ordinary classical first-order theory and conventional ε₀ analysis; the five subsystem ordinals are the usual standard reverse-mathematical conventions, not full induction variants. The ✓ Hilbert cells refer to the existing classical PA object calculus and actual finite certificate checker (semantic soundness for the standard arithmetic model under every valuation; host proof reification uses choice, not a PR printer). The qualified ✓ CNF cells are actual primitive-recursive classical CNF notation contracts for PA, ACA₀, RCA₀ and WKL₀, not object-theory calibration theorems. The ✓ Veblen cells concern the exact Γ₀ finite Veblen normal forms with literal PR legality/comparison, PR fundamental sequences and stage tower, and verified initial exhaustion; not ATR₀ object derivability. The qualified ✓ Buchholz cells check the actual finite conventional cuts and their finite-index countable union; these do not prove the exact semantic ψ₀(Ωω) identification or the full Π¹₁-CA₀ calibration. The qualified ✓ PF host cells concern the actual parameter-free reader of Article 6 (ambient WF and exact literal PR numerical presentation), not a checked object-Π¹₁-CA₀ ordinal calibration or object-theory derivation. Zₖ means the stated full finite-order arithmetic with k≥2 and its finite-proof union; the three columns distinguish the graded clock, native Laver quotient, and derived collapsing notation. The independent well-ordering demand game is recorded separately as cross-cutting capability evidence.",
     "- **Weak base.** For comparable numerical descent, proof-checking, and consistency reduction the default object base is first-order **PRA**, with exact arities/codes, source acceptance, literal numeric comparator and quantified/free-variable convention fixed. A checked result relative to ZFC, ACA₀, or another base is a differently parameterized instance; it is not credited as PRA. The library itself is fully parameterized by the chosen base and formula/checker. A first-order PRA reduction statement on numbers is not a direct second-order assertion WO(D) about all set-coded descents. For WO or a relative well-ordering principle, record the actual expressive object theory (e.g. RCA₀), formula and interpretation in a separate qualified profile. No new object-WF claim is scored simply because the library now expresses it. The literal arithmetic descent paper/source marks link the existing exact PRA Derives plain [] contradiction-trajectory statements for the original seed recoder and intrinsic graph marker. The collapsing notation has literal object derivability of the continuing-step raw-source/reply-prefix descent monitor (stopped branches pass) and separate [closed-source guard legality](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/finite-order-collapsing/FiniteOrderCollapsing/PRA/LazyPRASemanticProtocol.lean#L85), and a separate paper derivation of LiteralArithmeticDescent for the raw clock-native syntax (not typed-cost or computation-record padding). These are Prop-valued object derivability results, not newly instantiated materialized ObjectProof records, nonstopping proofs or direct WO proofs.",
     "- **Presentation.** The Clock order/comparison checks refer to the valid-history subdomain of the public rootless order. Its rooted accessibility is not automatically AllLegalFamily; its typed PR syntax comparator is not automatically RawArithmeticDecision on malformed pair codes. Laver intrinsicWF refers to a fixed good carrier/local staircase, typedProofExistence to admitted typed roots; neither is a literal executable printer of all source proofs. The older Laver arithmetic bridge has existing public source but was not freshly replayed in this pass. The new concrete Laver rank recursion, rank map and chart history isomorphism are kernel-checked for actual good charts and their compiled fair source histories (ordinary Mathlib ordinal interpretation, host-level isomorphism). The exact class-order and descent dictionaries use the actual actors and their intrinsic quotient; the history-embedding instances are host-level and cofinal in a fixed compiled quotient, not a grade-wide cofinality or effective algorithm. The numerical legality/comparison instances use the existing literal marker-address PR syntax on each given interface and root. The fixed-quotient cut-exhaustion check is a component only, not a claim about the sparse designated-root spectrum. The collapsing column is a distinct notation calibration, not an asserted independent proof-theory construction. Its checked operator dictionaries refer to the actual clock-native decorated history operator at each finite grade and its second-type orbit; the higher finite support laws are parameterized on the predilator admission family. No claim on unsupported input functors, object-theoretical preservation, or all pure action syntax follows from these marks.",
     "- **Scope of paper marks.** The standard ordinals follow the conventional literature (Simpson, chapter IX; Schütte); upper and least-upper-bound clauses are the two halves of the exact supremum statement. The finite-order calibration marks point to the precise combined paper theorems. The reading results for all deterministic finite-batch strategies are checked neutral StrategyRanks and StrategyOptimality instances, with exact ordinal minimum and earliest-failure output. The singleton-query minimum and the oracle-relative effective-subfamily dichotomy have checked RestrictedStrategyOptimality witnesses at their separate scopes. No novel result is inferred from an empty cell.",

@@ -1,2 +1,3 @@
 import OrdinalAnalysisAdaptersVeblen436.Notation
 import OrdinalAnalysisAdaptersVeblen436.Effective
+import OrdinalAnalysisAdaptersVeblen436.Fundamental

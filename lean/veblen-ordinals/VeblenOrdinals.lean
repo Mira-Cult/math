@@ -1,2 +1,4 @@
 import VeblenOrdinals.Syntax
 import VeblenOrdinals.RawCoding
+import VeblenOrdinals.Fundamental
+import VeblenOrdinals.OperationCoding
