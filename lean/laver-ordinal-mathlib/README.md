@@ -36,3 +36,27 @@ to the module system; the file is intentionally a legacy bridge because the
 intrinsic library has not yet been ported to the module system. Strict
 individual Lean elaboration passes. All eleven printed endpoint axiom reports
 contain only Lean's standard axioms.
+
+## Exact-ceiling obstructions
+
+`StockCeilingObstruction.stockCeilingStrict` proves Article 1,
+Proposition 9.1 for the actual presentable orders of every Z_k (k≥2):
+the concrete PR successor comparator has type α+1 and an accepted
+same-sort Stock proof, so each certified order has type strictly below
+the exact grade norm. `certificateCeilingStrict` is the theory-parametric
+version with a proof predicate, its well-order soundness, and its
+closure under this exact successor comparator. The literal Stock
+closure is proved in `FiniteOrderAnalysis.HenkinOrderSuccessor`;
+the distinct ACA₀ syntactic proof of the implication is not asserted
+here.
+
+`NativeEvaluatorObstruction.nativeCofinalEvaluatorImpossiblePlus`
+and `pureCofinalEvaluatorImpossible` prove Proposition 9.3 for actual
+same-grade finite closed raw typed query terms. The constructed
+reader literally asks for a code, applies the evaluator, and invokes
+the uniform reader. Typedness, closed scope, and the selected β
+macro are proved. The code-value supremum (even their successor
+supremum for the direct run premise) is strictly below the calibrated
+grade norm. No decidability of valid grammar codes, abstract
+closure under universal readers, or separate normalization premise
+on all invalid inputs is assumed.
