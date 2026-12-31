@@ -8,8 +8,8 @@ This view shows the 115 contracts classified as general mathematical or proof-th
 
 | Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Derivation.DerivationSound](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L147) | — | — | — | — | — | — | — | — | — |
-| [Derivation.FixedModelSoundness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L199) | — | — | — | — | — | — | — | — | — |
+| [Derivation.DerivationSound](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L147) | [✓ Hilbert](pa-436/OrdinalAnalysisAdaptersPA436/Certificates.lean#L40) | — | — | — | — | — | — | — | — |
+| [Derivation.FixedModelSoundness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L199) | [✓ Hilbert](pa-436/OrdinalAnalysisAdaptersPA436/Certificates.lean#L79) | — | — | — | — | — | — | — | — |
 | [Derivation.FormulaSemanticPreservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L279) | — | — | — | — | — | — | — | — | — |
 | [Derivation.FormulaSemanticReflection](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L284) | — | — | — | — | — | — | — | — | — |
 | [Derivation.FragmentConservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L252) | — | — | — | — | — | — | — | — | — |
@@ -20,7 +20,7 @@ This view shows the 115 contracts classified as general mathematical or proof-th
 | [Derivation.ProofFamily](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L21) | — | — | — | — | — | — | — | — | — |
 | [Derivation.ProofTransformation](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L12) | — | — | — | — | — | — | — | — | — |
 | [Derivation.SemanticCompleteness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L193) | — | — | — | — | — | — | — | — | — |
-| [Derivation.SemanticSoundness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L189) | — | — | — | — | — | — | — | — | — |
+| [Derivation.SemanticSoundness](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L189) | [✓ Hilbert](pa-436/OrdinalAnalysisAdaptersPA436/Certificates.lean#L75) | — | — | — | — | — | — | — | — |
 | [Derivation.SyntacticPreservation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L244) | — | — | — | — | — | — | — | — | — |
 | [Derivation.SyntacticProofTranslation](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L256) | — | — | — | — | — | — | — | — | — |
 | [Derivation.SyntacticReflection](../ordinal-analysis/OrdinalAnalysis/Derivations.lean#L247) | — | — | — | — | — | — | — | — | — |

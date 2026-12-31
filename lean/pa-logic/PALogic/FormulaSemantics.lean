@@ -287,7 +287,7 @@ theorem holds_subst (p : Form) (x : Nat) (s : Term) (hs : SafeSubst x s p) :
       simp only [env_update_idem]
     · rcases hs with heq | ⟨hynot, hsp⟩
       · exact False.elim (hyx heq)
-      · simp only [Form.subst, if_neg hyx]
+      · simp only [Form.subst, ite_eq_right hyx]
         change (∀ w : Nat, (p.subst x s).holds (env.update y w)) ↔
                (∀ w : Nat, p.holds ((env.update x (s.eval env)).update y w))
         constructor

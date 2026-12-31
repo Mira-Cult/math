@@ -21,3 +21,22 @@ The same module also exposes `normedCutElimination`: an actual cut-free
 derivation with resulting height obtained by iterated omega exponentiation,
 exact original sequent and parameter, and cut rank zero. It does not
 constitute a primitive-recursive proof-code printer.
+
+
+## Literal Hilbert PA proof certificates
+
+The existing [Hilbert calculus](../../pa-logic/PALogic/Hilbert.lean) now
+has an independent [finite certificate syntax and Boolean checker](../../pa-logic/PALogic/ProofCertificate.lean).
+The checker tests all 19 literal rule forms, both children of MP,
+generalization and the substitution side conditions. Its acceptance
+relation is sound and complete for the original `Derives` predicate.
+
+[Certificates.lean](OrdinalAnalysisAdaptersPA436/Certificates.lean)
+instantiates the proof-checker, materialization, host reification and
+semantic soundness capabilities. Standard arithmetic truth is evaluated
+under all assignments; no completeness for standard truth, raw
+numerical PR checker, or executable conversion from an erased
+`Derives` proof is claimed. Proof reification from that proposition
+uses classical choice. The PA adapter package build passed 123 jobs;
+the original certificate module and adapter separately passed strict
+kernel checks.
