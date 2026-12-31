@@ -16,3 +16,16 @@ it uses Mathlib's actual universal evaluator to produce a computable
 maximum-plus-one function which eventually strictly exceeds every
 certified program. It does not presume a soundness proof for a particular
 object theory.
+## Explicit independent universal partial-recursive code
+
+[ExplicitUniversalMachine.lean](ArithmeticCodingMathlib/ExplicitUniversalMachine.lean)
+defines an executable Mathlib Code AST using a literal primitive-recursive
+finite evaluation-receipt checker and ordinary unbounded minimization.
+The theorem `explicitUniversalMachineExact` proves equality with the
+independent Mathlib partial evaluator for every numerical code and input,
+including nontermination. Soundness is induction on receipt size;
+completeness is induction on actual bounded evaluation fuel and code.
+The new `ExplicitCodeProgram` library supplies direct composition,
+binding, indexed application and numerical closure/curry constructors.
+The universal implementation is deliberately simple, not a complexity
+claim; its raw numerical receipt enumeration can be expensive.
