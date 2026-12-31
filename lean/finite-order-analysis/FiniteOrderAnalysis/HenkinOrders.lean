@@ -5,3 +5,4 @@ import FiniteOrderAnalysis.HenkinOrderSuccessor
 import FiniteOrderAnalysis.HenkinIndexedRows
 import FiniteOrderAnalysis.HenkinTransfiniteRecursion
 import FiniteOrderAnalysis.HenkinCollapseWellFounded
+import FiniteOrderAnalysis.HenkinNuCollapse
