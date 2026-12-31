@@ -27,3 +27,4 @@ import L2Logic.PRGraphTransport
 import L2Logic.PRGraphTotality
 
 import L2Logic.PRGraphCoherence
+import L2Logic.PRGraphSuccessor
