@@ -4764,10 +4764,29 @@ ordinary pure applications of operators.
 
 For precision, at proper kind an admissible datum consists
 of a source type, a potential type, a binary-join dictionary,
-a relation on actual typed value pairs with numerical witness
-codes, and a recursive transformer which sends a witness
-into either selected input to a witness into its join.
-The relation is saturated under pure definitional conversion.
+a class of valid potential values, a relation on actual typed
+value pairs with numerical witness codes, and a recursive
+transformer which sends a witness into either selected input
+to a witness into its join. Validity and the relation are
+saturated under pure definitional conversion. The relation
+only witnesses valid potentials, and the dictionary takes
+two valid inputs to a valid output.
+
+Validity is also interpreted structurally: at $L$ a potential
+denotes an actual order; at an arrow application to each
+valid potential argument terminates and gives a valid
+result; at a universal specialization on each admissible
+datum terminates and gives a valid result. At a variable
+use its supplied validity class. The higher-kind data
+specify this class pointwise. Thus joining two potentials
+does not require witnesses relating both members to the
+same source value, but it does require both to be valid.
+The primitive operators, type and term abstractions,
+application and the dictionaries preserve this validity by
+the ordinary typed totality argument and induction on
+formation. In particular every potential in the aggregate
+construction below satisfies it before the witness for a
+selected member is transported.
 At a higher kind $K\to *$ a datum consists of source and
 potential type constructors, its polymorphic join dictionary,
 a family of proper data indexed by admissible lower-kind
