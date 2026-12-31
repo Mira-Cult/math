@@ -35,3 +35,4 @@ import FiniteOrderCollapsing.ClockNativeOperators
 import FiniteOrderCollapsing.ClockNativeEmbedding
 
 import FiniteOrderCollapsing.Lazy.CostPositions
+import FiniteOrderCollapsing.Lazy.CostRawWellFounded
