@@ -35,3 +35,5 @@ import OrdinalAnalysisExamples.ListingInterpreter
 import OrdinalAnalysisExamples.ConditionalTagged
 import OrdinalAnalysisExamples.GrammarClosureSemantic
 import OrdinalAnalysisExamples.GoodsteinNumerics
+import OrdinalAnalysisExamples.ControlledLength
+import OrdinalAnalysisExamples.TaskSharpness

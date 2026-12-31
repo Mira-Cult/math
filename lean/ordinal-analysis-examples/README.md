@@ -39,3 +39,18 @@ specify the exact mathematical scope.
 recurrence, bounded run and literal first-hit graph of the Goodstein
 separator example. Its ordinal termination and model-theoretic
 strength comparison are distinct mathematical statements.
+
+`ControlledLength.sharpLength` is the exact finite indexed-state
+version of Article 1, Proposition 4.4: a decreasing sequence of
+\(\omega i+j\) labels with both coefficients bounded by n+s has at most
+(n+1)(2^(n+1)-1) states, and an extremal sequence starts at (n,n)
+for each n.
+
+`TaskSharpness.rankBelowLabel`, `sharpnessFromTask` and
+`sharpnessFromDecreasingLabels` verify Proposition 5.3 with actual
+ReadingProblem strategies and correctness, exact transcript rank
+recursion, a proof-to-problem map and a lower bound ranging over
+all correct strategies. `exactCalibration` and `exactSupremum`
+give actual supremum calibration under the explicit limit condition
+on the ceiling; they do not silently identify a cofinal subset of
+an open successor cut with that successor.
