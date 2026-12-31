@@ -21,3 +21,5 @@ import ParameterFreeReadersCoding.HistoryTopSource
 import ParameterFreeReadersCoding.SimpleReaderLabels
 import ParameterFreeReadersCoding.RecCandidateRule
 import ParameterFreeReadersCoding.HistoryDirectTop
+
+import ParameterFreeReadersCoding.HistoryCompressedMap

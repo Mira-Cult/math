@@ -36,3 +36,5 @@ import ParameterFreeReaders.BuchholzIDLeastChild
 import ParameterFreeReaders.BuchholzIDLeastChildUnique
 import ParameterFreeReaders.BuchholzIDCandidateRules
 import ParameterFreeReaders.BuchholzIDStrongInduction
+
+import ParameterFreeReaders.BuchholzIDSourceRowReplace

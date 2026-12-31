@@ -38,3 +38,4 @@ import L2Logic.RelationFreshQuantifier
 import L2Logic.PRWellFoundedness
 
 import L2Logic.RelationInduction
+import L2Logic.ContextFormulaEquiv
