@@ -53,3 +53,9 @@ See also the [grade-zero projection replay](replay/grade-zero-projection-receipt
 ## Native history operators
 
 [ClockNative.lean](FiniteOrderCollapsing/ClockNative.lean) checks actual clock-native marks, exact legality and comparison, physical descent and the fixed endpoint. [ClockNativeOperators.lean](FiniteOrderCollapsing/ClockNativeOperators.lean) constructs the actual decorated-history dilators at all grade-width cutoffs and the master, and a concrete second-type orbit preserving dilatorhood. The general higher finite-support contract is parameterized on admitted input functors; these proofs use input predilators. The [thin adapter](../ordinal-analysis-adapters/collapse-436/README.md) records the exact neutral capabilities. The host-level preservation and mark proofs were strictly checked under Lean 4.36.0, with a 124-job targeted Lake build; this is not a literal object-theoretic well-ordering proof or the separate original-contradiction PRA bridge.
+
+The [canonical fixed-width history marker](FiniteOrderCollapsing/ClockNativeEmbedding.lean)
+is an exact order isomorphism onto its physical-history image and gives
+a well-ordered notation for that image. This lower comparison does not
+identify the full recursively supported collapse term order with the
+canonical image.

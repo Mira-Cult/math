@@ -197,6 +197,12 @@ for key,name in {
     "Strategy.RestrictedStrategyOptimality":"singleProofOptimality",
 }.items():
     reading_evidence[key] += " / " + exact_laver(proof_output,name).replace("[✓]","[✓ proof output]")
+clock_verified = "graded-clocks-436/OrdinalAnalysisAdapters436/VerifiedClockNotation.lean"
+evidence("Realization.RawArithmeticDecision","Clock",exact_laver(clock_verified,"historyRawDecision").replace("[✓]","[✓ histories]")+" / "+exact_laver(clock_verified,"paddedRawDecision").replace("[✓]","[✓ padded]"))
+marker_adapter = "collapse-436/CollapseMarkerCapabilities.lean"
+for key in ["Notation.WellFoundedSpec","Notation.OrderIrreflexive","Notation.OrderTransitive","Notation.OrderComparable"]:
+    evidence(key,"Collapse",exact_laver(marker_adapter,"markerProvidesWO").replace("[✓]","[✓ fixed marker]"))
+evidence("Notation.OrderIsomorphism","Collapse",exact_laver(marker_adapter,"markerProvidesIso").replace("[✓]","[✓ fixed marker]"))
 collapse_ops="collapse-436/OperatorCapabilities.lean"
 for key,name in {
     "Operator.FiniteSupport":"finiteSupport",

@@ -34,3 +34,4 @@ import OrdinalAnalysisExamples.StoppingSemantic
 import OrdinalAnalysisExamples.ListingInterpreter
 import OrdinalAnalysisExamples.ConditionalTagged
 import OrdinalAnalysisExamples.GrammarClosureSemantic
+import OrdinalAnalysisExamples.GoodsteinNumerics

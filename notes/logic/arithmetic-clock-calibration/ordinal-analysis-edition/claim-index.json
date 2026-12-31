@@ -193,8 +193,8 @@
       "source": "01-methodology/manuscript.tex",
       "line": 1918,
       "statement": "\\label{prop:goodstein-separator}\nPut $A=\\ACA$. There is an explicit primitive-recursive first-zero\ngraph for a numerical clock $L$, whose totality is a true arithmetic\nsentence $C$, such that\n\\[\n \\mathrm{PT}(A)\\subsetneq \\mathrm{PT}(A+C)\n                 \\subsetneq\\mathrm{PT}(A+\\Omega(A)),\n \\qquad\n \\pord A=\\pord{A+C}=\\pord{A+\\Omega(A)}=\\varepsilon_0.\n\\]\nHere $\\Omega(A)$ asserts the existence of one ordinary countable coded\n$\\omega$-model of $A$ together with its coded full compositional\nsatisfaction relation. No prescribed seed set or $\\beta$-correctness is\nrequired.",
-      "formalization_status": "Paper",
-      "scope": "Explicit fixed-norm separation of provably total functions.",
+      "formalization_status": "Partly checked",
+      "scope": "GoodsteinNumerics.hereditaryRecurrence, runPR and literalFirstHit verify the actual bounded hereditary base-change and PR first-zero graph; ordinal termination, Hardy comparison and the coded ω-model separation remain separate.",
       "source_sha256": "500c63d3e22259f308aaf96e405ef0f2e40a66515e5e7a2522ada9b6ea03cc51"
     },
     {
@@ -779,7 +779,7 @@
       "line": 3352,
       "statement": "[Clock-native collapse and proof descent]\\label{th:clockcollapse}\nFor $g\\ge0$,\n\\[\n \\otp(\\mathcal X_g)=\\chi_g(\\upsilon_g)=\\alpha_{g+2},\n \\qquad \\otp(\\mathcal X_\\omega)=\\chi_\\omega(\\upsilon_\\omega)=\\alpha_\\omega.\n\\]\nThe assignment taking the successive physical histories of a\ncompiled reader to terms in $\\mathcal X_g$ is effective, and every\ncounted controller transition strictly decreases the assigned\nterm below the fixed endpoint for its width. This assignment\nuses the clock history only, without access to its typing\ncertificate during execution.",
       "formalization_status": "Partly checked",
-      "scope": "`FiniteTrace.ClockNative.mark_valid_exact`, `mark_order_exact`, `legal_physical_step` check actual physical histories and raw structural comparison below fixed endpoints. Exact whole ordinal calibration remains separate.",
+      "scope": "ClockNativeEmbedding.fixedMarkerIso and fixedMarkerWellOrdered verify the exact fixed-width physical-history marker order, all legal markers and strict local transitions. The full recursively supported collapse upper calibration remains separate.",
       "source_sha256": "bfcd09418c4c4e0460d743f58ebff1873d65c8996f1d0f646b599ef52bf0ad46"
     },
     {
@@ -1027,7 +1027,7 @@
       "statement": "\\label{prop:trace-reduction}\nFix a primitive-recursive predicate $\\operatorname{Accept}(p)=1$.\nSuppose in $\\PRA$, conditional on acceptance, the designated\ninitial state and legal initial prefix satisfy a primitive-recursive\ninvariant $I(p,s,w)$ including compatibility of state with history.\nFor every such configuration assume $\\PRA$ proves that the\ndesignated step is a transition of $K$ at its designated legal digit,\nthat the appended history and next state are compatible, and that\n$I$ holds again. Let the launch, step, digit, and list functions\nbe primitive recursive. Then there is a primitive-recursive\nmap $F(p,n)$ with\n\\[\n\\PRA\\vdash\\operatorname{Accept}(p)=1\\ \\longrightarrow\\\n F(p,n+1)<_K F(p,n),\n\\]\nwhere $<_K$ is the numerical extension-first lexicographic comparison\non legal words.",
       "formalization_status": "Checked core",
       "scope": "`Aperture.PRA.TraceReduction.Protocol.byAppend` constructs the actual literal empty-context PRA descent derivation from the stated local invariant and append derivations, using reverse-history plus length PR encoding and the original forward comparator.",
-      "source_sha256": "43ad778ddf68bbdb58d2b0d743054ff61878ecafbd80bb8ec69395fefffe0eba"
+      "source_sha256": "f2e04deca40b2e4fbf04fc3da14494c990e2702ede718ff9047308a1dcc0896e"
     }
   ]
 }

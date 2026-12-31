@@ -1,3 +1,4 @@
 import OrdinalAnalysisAdapters436.GradedClocks
 import OrdinalAnalysisAdapters436.ArithmeticSource
 import OrdinalAnalysisAdapters436.Registry
+import OrdinalAnalysisAdapters436.VerifiedClockNotation

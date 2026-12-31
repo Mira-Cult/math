@@ -34,3 +34,8 @@ specify the exact mathematical scope.
 - `ListingRecords`: bounded numerical records and literal PR comparisons for the certified proof-listing construction.
 - `StoppingSemantic` and `ConditionalTail`: model-relative stopping and witness implications, and literal PR orders whose comparison depends on the existence of a contradiction certificate.
 
+
+`GoodsteinNumerics` verifies the numerical hereditary base-change
+recurrence, bounded run and literal first-hit graph of the Goodstein
+separator example. Its ordinal termination and model-theoretic
+strength comparison are distinct mathematical statements.
