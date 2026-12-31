@@ -5,3 +5,4 @@ import PRALogic.Protocol
 
 import PRALogic.CertificateCoding
 import PRALogic.ProofDecode
+import PRALogic.CertificateBuilder

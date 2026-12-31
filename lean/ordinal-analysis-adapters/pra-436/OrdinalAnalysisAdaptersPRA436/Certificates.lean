@@ -1,4 +1,4 @@
-import PRALogic.ProofDecode
+import PRALogic.CertificateBuilder
 import PRALogic.Completeness
 import OrdinalAnalysis.Adapters
 
@@ -125,6 +125,15 @@ def reflexiveCertificate (t : Tm) : Proof := .node (.refl [] t) Fin.elim0
 example : check (reflexiveCertificate Tm.zero) ⟨[],.eq Tm.zero Tm.zero⟩ = true := by decide
 example : check (reflexiveCertificate Tm.zero) ⟨[],.bot⟩ = false := by decide
 
+/-- No choice or proof search: a caller's actual checked finite derivation
+is returned through the common literal object-proof interface. -/
+def checkedLiteral {j : Judgment} (d : Checked j) : Capability.Derivation.LiteralProof calculus j :=
+  ⟨d.proof,d.check_true⟩
+
+example : Capability.Derivation.LiteralProof calculus ⟨[],.imp .bot .bot⟩ :=
+  checkedLiteral (Checked.identity [] .bot)
+
+#print axioms checkedLiteral
 #print axioms checkerExact
 #print axioms materializationSound
 #print axioms materializationComplete
