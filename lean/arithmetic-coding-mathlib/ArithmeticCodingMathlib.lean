@@ -6,3 +6,5 @@ import ArithmeticCodingMathlib.LiteralRecursiveMachine
 import ArithmeticCodingMathlib.SerialPRFold
 import ArithmeticCodingMathlib.SerializedMachineCompiler
 import ArithmeticCodingMathlib.SerializedComparator
+
+import ArithmeticCodingMathlib.ComputableListFold
