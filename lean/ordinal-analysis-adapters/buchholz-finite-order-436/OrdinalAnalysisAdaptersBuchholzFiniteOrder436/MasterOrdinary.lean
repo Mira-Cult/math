@@ -2,7 +2,7 @@ import OrdinalAnalysisAdaptersBuchholzFiniteOrder436.HenkinMasterCutCapability
 import OrdinalAnalysisAdaptersBuchholzFiniteOrder436.MasterCutHost
 import OrdinalAnalysisAdaptersBuchholzFiniteOrder436.PrefixedLabelRealization
 import OrdinalAnalysisAdaptersBuchholzFiniteOrder436.CombinedOrdinary
-import OrdinalAnalysisAdaptersBuchholzMathlib436.ExtendedBHGenerated
+import OrdinalAnalysisAdaptersBuchholzMathlib436.ExtendedSyntax
 set_option autoImplicit false
 set_option linter.style.haveILetI false
 namespace FiniteOrderAnalysis.HenkinRelativeWordOrder.NumericInterpretation.Host
@@ -88,22 +88,10 @@ theorem masterSeparatorValue (N : Nat) :
 
 theorem masterBelowSeparatorExact (N : Nat) (x : ambientOrd.Carrier) :
     (∃ a : (MasterNumerical N).Carrier,(MasterNumerical N).lt a (masterSeparator N)∧
-       (masterOrdinaryEmbedding N).embed a=x)↔(Ordinal.ToType.mk.symm x).val<ClassicalBuchholz.unionBenchmark := by
-  constructor
-  · rintro ⟨a,ha,rfl⟩
-    have h := (Ordinal.ToType.mk (o:=ω₁)).symm.lt_iff_lt.mpr
-      (((masterOrdinaryEmbedding N).exact a (masterSeparator N)).mpr ha)
-    change _ < (Ordinal.ToType.mk.symm ((masterOrdinaryEmbedding N).embed (masterSeparator N))).val at h
-    rwa [masterSeparatorValue] at h
-  · intro hx
-    obtain ⟨a,ha⟩ := (masterOrdinaryImage N x).mpr
-      (extendedPrefixGenerated _ (masterCutoffDilator N) (masterCutoffCountableActual N) x hx)
-    refine ⟨a,?_,ha⟩
-    apply ((masterOrdinaryEmbedding N).exact a (masterSeparator N)).mp
-    rw [ha]
-    apply (Ordinal.ToType.mk (o:=ω₁)).symm.lt_iff_lt.mp
-    change (Ordinal.ToType.mk.symm x).val < (Ordinal.ToType.mk.symm ((masterOrdinaryEmbedding N).embed (masterSeparator N))).val
-    rwa [masterSeparatorValue]
+       (masterOrdinaryEmbedding N).embed a=x)↔(Ordinal.ToType.mk.symm x).val<ClassicalBuchholz.unionBenchmark :=
+  extendedSyntaxBelowMarker (masterCutoffDilator N) (masterCutoffCountableActual N)
+    (masterSyntax N) (masterSyntaxSurj N) (masterSeparator N)
+    ((masterRawArguments N).decodeCode Extended.separator) x
 
 #print axioms masterOrdinaryIso
 #print axioms masterSeparatorValue
