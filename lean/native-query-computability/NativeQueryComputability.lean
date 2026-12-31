@@ -12,3 +12,4 @@ import NativeQueryComputability.SourceInstructionTranslation
 
 import NativeQueryComputability.SourceCheckEvents
 import NativeQueryComputability.SourceEventPrune
+import NativeQueryComputability.LegacyOracle
