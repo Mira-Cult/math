@@ -72,3 +72,31 @@ No effective numerical address embedding, named-theory object proof of
 each cutoff, source clock-history embedding, or exact Z_k calibration
 is asserted by this profile. The simple-typed profile remains available.
 
+## Finite numerical addresses and checked lower-translation components
+
+`Addresses` and `StageAddresses` supply exhaustive finite structural
+position names for actual order meanings and the actual generated
+aggregate orders. `AddressCodes` gives an exact executable canonical
+numerical codec using the shared arithmetic pairing and a structural
+comparison independent of evaluating operators. Its semantic domain
+uses actual indexed evaluation witnesses; literal primitive-recursive
+receipt validity and effective embedding selection are not asserted.
+
+The executable pure continuation compiler (`OrderCPSTypes`,
+`OrderCPSBuilders`, `OrderCPSCompiler`, `OrderCPSShape`) is typed and
+query-free, and its erased syntax agrees across type annotations.
+`CPSErasure` identifies the exact same actual semantic order and
+admissible positions. `CPSAskRuntime` and `CPSNumeralRuntime` verify the
+actual query head sum, singleton marker, numeric child and Church
+iteration equations. `ValueEquiv` composes actual closure relabellings
+while preserving meaning and identical finite addresses.
+
+The clock-side `GradedClocks.HistoryTrace` and
+`NativeProofReaderSuspension` prove exact chronological prefix
+comparison (including invalid padding), and actual next-query
+reachability of every legal fixed-width history under the existing
+accepted proof family. These are checked components: no global
+selected-source CPS runtime-to-address correspondence, effective
+history-to-aggregate address embedding, named-theory cutoff theorem,
+or Z_k calibration is claimed in this supplement.
+
