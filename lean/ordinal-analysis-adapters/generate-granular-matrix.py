@@ -348,6 +348,15 @@ for key,name in {
     "Derivation.SemanticSoundness":"semanticSoundness",
     "Derivation.FixedModelSoundness":"fixedModelSoundness",
 }.items(): evidence(key,"ACA",exact_laver(aca_cert,name).replace("[✓]","[✓ Hilbert]"))
+aca_successor="aca0-436/OrdinalAnalysisAdaptersACA0436/SuccessorWF.lean"
+for key,name in {
+    "Justification.FormulaMeaning":"exactMeaning",
+    "Justification.BaseImplication":"implication",
+    "Justification.ObjectRelativeWF":"relative",
+    "Justification.ImplicitRelativeWF":"implicitRelative",
+    "Justification.ImplicationSemantics":"implicationSemantics",
+    "Justification.RelativeWellFoundedness":"hostRelative",
+}.items(): evidence(key,"ACA",exact_laver(aca_successor,name).replace("[✓]","[✓ successor WF]"))
 aca_codecs="aca0-436/OrdinalAnalysisAdaptersACA0436/Codecs.lean"
 for key,name in {
     "Realization.ProofCodec":"proofCodec",

@@ -24,3 +24,15 @@ ordinal notation/calibration, or primitive-recursive numerical
 realization of checker operations.
 
 The `Codecs` module verifies canonical formula, proof, and judgment encodings and an exact executable raw numerical checker. Primitive-recursive realization of this numerical checker remains a separate obligation.
+
+`SuccessorWF` adds a qualified, literal relative-WF capability:
+for every actual PR comparison p, the original ACA0 checker accepts
+a proof of the implication from its set-induction WO formula to that
+of the canonical greatest-point extension. `implication` is checked
+certificate data obtained by host reification (not a PR proof printer);
+`relative` binds the same literal formula and full standard semantics
+to the precise `ObjectRelativeWF` contract. `implicitRelative` supplies
+the independent source derivability proposition, and `hostRelative`
+proves the corresponding host implication on the actual all-N orders.
+The premise is not proved by these dictionaries, and the full ceiling
+is not asserted well-founded inside ACA0.
