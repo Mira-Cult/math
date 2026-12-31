@@ -29,3 +29,14 @@ The new `ExplicitCodeProgram` library supplies direct composition,
 binding, indexed application and numerical closure/curry constructors.
 The universal implementation is deliberately simple, not a complexity
 claim; its raw numerical receipt enumeration can be expensive.
+
+## Conservative fast bounded interpreter
+
+[`FastUniversalFuel`](ArithmeticCodingMathlib/FastUniversalFuel.lean) executes
+the exact ordinary Mathlib Code syntax by nesting-depth fuel rather than by a
+bound on every encountered natural number. It stops at the first failure
+or exhausted fuel, including inside minimization. `fastFuelSound`,
+`fastFuelMono`, and `fastFuelComplete` establish exact partial semantics;
+`universalFastExact` identifies its eventual successful output with the
+independently constructed universal receipt machine. It does not alter the
+machine's mathematical definition or imply a general runtime bound.

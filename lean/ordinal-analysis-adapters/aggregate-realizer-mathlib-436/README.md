@@ -79,3 +79,35 @@ terminating numerical proof search selects such an input. This is an
 input-location bridge only; the independently generated ordinal
 operator aggregate is unchanged. No uniform primitive-recursive final
 embedding is asserted.
+
+## Runnable compact signature demonstration
+
+From this package, after building the dependencies, run:
+
+```sh
+lake --wfail env lean --trust=0 -DwarningAsError=true examples/CompactGeneratedStage.lean
+```
+
+The example uses the exact existing independent aggregate generator on the
+small signature `[star]; [I] |- I`, bound 1, round 3. The observed emitted
+term is `I+(I+I)`. Evaluating with I equal to the ordinary countable sum of
+singletons gives three copies of omega. The existing ground join's
+left-tag numerical code executes through the conservative fast interpreter:
+
+| Source index | Source code | Image code | Actual code output | Admitted |
+|---:|---:|---:|---:|:---:|
+| 0 | 16 | 153 | 153 | true |
+| 1 | 23 | 300 | 300 | true |
+| 2 | 40 | 861 | 861 | true |
+| 3 | 73 | 2775 | 2775 | true |
+| 4 | 131 | 8778 | 8778 | true |
+
+The underlying order meaning, all-input code evaluation, injectivity,
+admission, and exact comparison are kernel-checked. The concrete emitted
+term is an actual runtime observation, not a kernel-certified equality;
+`stageThreeEvaluates` proves the evaluation from that equality. This is a
+small signature demonstration, not execution of the full clock-width map.
+The full root has six context entries and the original type pool contains
+doubly-exponentially many entries (including repetitions), so enumerating
+its first fitting stage is not a practical demo. The uniform correctness
+theorem is unchanged.
