@@ -61,7 +61,7 @@ def transport (C : Collapse r) (f : X→Y) (g : Y→X)
     have h := (exactG _ _).mp (hs y hy)
     rwa [gf] at h
 
-private theorem bounded_G (m j : Nat) (t : Term) (ht : Bounded m t) :
+theorem bounded_G (m j : Nat) (t : Term) (ht : Bounded m t) :
     ∀ q∈G j t, Bounded m q := by
   induction t with
   | zero => simp [G]

@@ -63,6 +63,14 @@ targets. This is the mathematical least-collapse characterization of
 the paper's U boundary, not a new verification of a separate canonical
 raw BH comparator or a literal object-Π¹₁-CA₀ well-order derivation.
 
+BuchholzUFinite additionally proves that the actual padding collapse
+restricts to every finite prefix N with all ordinary nested indices
+bounded by 2N+2. UFiniteBoundary supplies existence of its least
+ordinary collapse target, the explicit bound ψ₀(ε_(Ω_(2N+2)+1)),
+and strict inequality below the full boundary ψ₀(Ωω). This is an
+ambient bound on the finite least-collapse order; no literal
+Π¹₁-CA₀ fixed-cut well-order derivation is inferred.
+
 At m=1 this is the conventional Bachmann–Howard ordinal benchmark for
 KP with infinity and ID₁. See also [Jäger and Rathjen, *Simplified cut
 elimination for Kripke–Platek set theory*](https://home.inf.unibe.ch/gerhard.jaeger/22-simplified-cut-elimination.pdf).
