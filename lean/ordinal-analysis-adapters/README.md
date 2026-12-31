@@ -51,7 +51,7 @@ estimates, not the current matrix).
 | Π¹₁-CA₀ classical notation | [Effective finite-index Buchholz cuts and countable union](parameter-free-readers-436/README.md); [independent ordinary ψ interpretation](buchholz-mathlib-436/README.md). [Actual Π¹₁-CA₀ source checker and coded-model soundness](analytical-436/README.md). Not the full object-theory calibration. |
 | Π¹₁-CA + BI | [Actual textbook licensed infinitary proof theory](buchholz-proof-theory-436/README.md): embedding, cut-free proof existence, collapse and Π⁰₂ witness bounds. Distinct from Π¹₁-CA₀. |
 | KP (Bachmann–Howard benchmark) | [Exact independent ordinary ψ interval](buchholz-mathlib-436/README.md) with PR comparator and fundamental sequences; not a new literal KP proof-calculus theorem. |
-| Goodstein application | [Exact ε₀ descent, Hardy bounds and coded-model theorem](goodstein-mathlib-436/README.md). |
+| Goodstein application | [Exact ε₀ descent, Hardy bounds and coded-model theorem](goodstein-mathlib-436/README.md); [literal source-certified diagonal](goodstein-mathlib-436/OrdinalAnalysisAdaptersGoodsteinMathlib436/ClosedSourceDiagonal.lean), [exact fixed-extra raw PR checker](aca0-mathlib-436/README.md). |
 
 The conventional ordinals are mathematical benchmarks, not an inference
 from the existence of a Lean representation. See [standard profiles](STANDARD_PROFILES.md)

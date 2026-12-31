@@ -419,7 +419,7 @@ for key in ["Derivation.LiteralObjectDerivation","Justification.LiteralArithmeti
 # entire operational proof controller or used to infer the PRA claims.
 components={}
 def component(key,col,val):
-    if key not in ids or col not in ("Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein","SimpleAggregate"):
+    if key not in ids or col not in ("Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein","SimpleAggregate","FixedExtraACA"):
         raise SystemExit(f"orphan component evidence: {key}, {col}")
     if (key,col) in components:
         raise SystemExit(f"duplicate component evidence: {key}, {col}")
@@ -453,6 +453,7 @@ for key,val in {
 }.items(): component(key,"Paid",val)
 
 component("Calibration.CutExhaustion","NativeChart",exact_concrete("cutExhaustion"))
+component("Realization.RawProofCheck","FixedExtraACA",exact_laver("aca0-mathlib-436/OrdinalAnalysisAdaptersACA0Mathlib436/FixedChecker.lean","rawProofCheck").replace("[✓]","[✓ literal PR]"))
 goodstein="goodstein-mathlib-436/OrdinalAnalysisAdaptersGoodsteinMathlib436/Capabilities.lean"
 for key,name in {
     "Reduction.DescentSpec":"providesDescent",
@@ -517,15 +518,15 @@ for full,n,module,line in rows:
     out.append("| "+link+" | "+reading_evidence[full]+" |")
 out += ["","## Checked component profiles",
     "",
-    "These are deliberately separate from the full finite-order analyses. The simple aggregate is a genuine simply typed semantic operator grammar with joins and iterated Orbit (host order embeddings and entire stage-union WF), not the full impredicative grammar. E.g. a checked guarded cut-free compiler does not on its own establish all-runtime reduction, arbitrary optimality, or literal PRA descent.",
+    "These are deliberately separate from the full finite-order analyses. The ACA₀ + fixed extra axiom component has an exact all-raw-input literal PR checker for each fixed extra formula; its chosen checked code uses host choice, not a uniform materialized constant. The simple aggregate is a genuine simply typed semantic operator grammar with joins and iterated Orbit (host order embeddings and entire stage-union WF), not the full impredicative grammar. E.g. a checked guarded cut-free compiler does not on its own establish all-runtime reduction, arbitrary optimality, or literal PRA descent.",
     "",
-    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial | Native chart | Goodstein run | Simple aggregate |",
-    "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    "| Capability ID | Stock source admission | Guarded target | Caller-selected editor | Funded wallet | Paid script/dial | Native chart | Goodstein run | Simple aggregate | ACA₀ + fixed extra axiom |",
+    "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
 ]
 for full,n,module,line in rows:
     if not any(k[0]==full for k in components): continue
     link=f"[{full}](../ordinal-analysis/OrdinalAnalysis/{module}#L{line})"
-    out.append("| "+link+" | "+" | ".join(components.get((full,c),"—") for c in ["Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein","SimpleAggregate"])+" |")
+    out.append("| "+link+" | "+" | ".join(components.get((full,c),"—") for c in ["Stock","Guarded","Editor","Wallet","Paid","NativeChart","Goodstein","SimpleAggregate","FixedExtraACA"])+" |")
 out += ["","## Operational dictionaries (opt-in)",
     "",
     "The capability itself is a Lean type, not a string or a lookup result. Some capability witnesses supply algorithms or other data; some supply only propositions. The thin [Adapters API](../ordinal-analysis/OrdinalAnalysis/Adapters.lean) uses an explicitly selected, dependent profile and a local typeclass dictionary. The entries below link actual dictionaries and their operation checks; they are not extra capability IDs or global instances.",

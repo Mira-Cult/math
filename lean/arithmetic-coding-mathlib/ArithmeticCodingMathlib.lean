@@ -8,3 +8,4 @@ import ArithmeticCodingMathlib.SerializedMachineCompiler
 import ArithmeticCodingMathlib.SerializedComparator
 
 import ArithmeticCodingMathlib.ComputableListFold
+import ArithmeticCodingMathlib.NumericCourse
