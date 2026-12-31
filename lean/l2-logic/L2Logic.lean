@@ -15,3 +15,6 @@ import L2Logic.StrongInduction
 import L2Logic.ArithmeticRelations
 import L2Logic.RelationScope
 import L2Logic.ACA0PAEmbedding
+import L2Logic.BetaTotality
+import L2Logic.Pi11Accessibility
+import L2Logic.Pi11AccessibilityPR
