@@ -63,8 +63,40 @@ position occur in its finite prefix. The lower includes each exact pure
 stage into the full order. The resulting equality and the union theorem
 do not assume cofinality or well-foundedness of an additional object.
 
-The fixed-prefix embedding above is into a literal accepted all-N
-numerical bound; it does not assert that the whole padded numerical bound
-equals the pure prefix carrier. The individual fixed-stage exact valid
-subtype isomorphism is in `aggregate-traversal-436`. No cross-grade
-initial segment assertion is made.
+## Exact fixed cutoff and its numerical padding
+
+Import `AggregateCutoffCertificate` and `AggregatePaddedCutType`.
+`fixedCutOrderIso g n` supplies the exact bijective comparison-preserving
+valid numerical subtype for the genuine prefix of stages 0 through n,
+including the separators. The validity guard is literally PR and binary,
+identifying the exact image of the stage-indexed numerical map. Restricting
+the same accepted tagged sum to that guard via the previously proved
+Henkin model cut closure yields `prefixCutStock`: an accepted object
+Z_(g+2) derivation of the literal WO sentence for `prefixCutPR g n`.
+
+The all-natural-number comparator has precisely the additional initial
+numeric padding specified in the paper. `rejectedType g n` proves that
+the rejected codes have order type ω (explicitly infinite in numeric order).
+`cutSumIso` is the exact all-N order isomorphism to the lexicographic sum
+of rejected codes and the actual finite prefix; hence
+```lean
+paddedCutType (g n : Nat) :
+    Ordinal.type (CutLT g n) = ω + Ordinal.type (PrefixLT g n)
+```
+No invalid position is identified with a pure structural position.
+
+## Exact capability dictionaries
+
+Import `AggregateCapabilities`. The neutral `SupremumCalibration`
+dictionaries `aggregateStageCalibration`, `aggregateFullPrefixCalibration`,
+`aggregateFullUnionCalibration`, `aggregateStageUnionCalibration`, and
+`aggregatePaddedPrefixCalibration` refer to these actual families. The
+directed initial-cut exhaustion is calibrated by `fullPrefixSup`.
+`numericalWFMeaning` proves the literal WO formula semantics independently
+of any accepted proof (the actual Stock standard satisfaction relation).
+`stageObjectWF`, `prefixObjectWF`, and `exactPerGradeCuts` bind the actual
+same-grade proof and formula meanings. Both `stageEffectiveNotation`
+and `cutoffEffectiveNotation` use the existing actual primitive recursive
+ABI of the literal binary comparator and actual strict total order.
+
+No cross-grade initial segment assertion is made.

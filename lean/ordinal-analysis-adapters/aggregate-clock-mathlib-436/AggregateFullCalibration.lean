@@ -25,19 +25,44 @@ theorem pLexIff {ι : Type} {α : ι→Type} {r : ι→ι→Prop} {s : ∀ i, α
 abbrev StageOrder (g b : Nat) :=
   Aggregate.stageOrder (semanticAlgebra g) OrderFormation.root potentialOrder b
 
-theorem certifyStage (g b : Nat) : ∃ P : Present (g+2),
-    Nonempty (RelEmbedding (StageOrder g b).lt (presentRelation P)) := by
-  unfold StageOrder Aggregate.stageOrder
+structure OrderCert (g : Nat) (A : RelationalOrder.{0}) where
+  present : Present (g+2)
+  guard : PR 1
+  embed : RelEmbedding A.lt (presentRelation present)
+  rangeExact : ∀ r, unary guard r=1 ↔ ∃ a,embed a=r
+
+abbrev StageCert (g b : Nat) := OrderCert g (StageOrder g b)
+
+theorem certifyStageExact (g b : Nat) : Nonempty (StageCert g b) := by
+  unfold StageCert StageOrder Aggregate.stageOrder
   cases h : (semanticAlgebra g).synth b b OrderFormation.root with
   | none =>
-    refine ⟨numericPresent (g+2) (by omega),⟨⟨⟨fun x=>Fin.elim0 x.down,?_⟩,?_⟩⟩⟩
-    · intro a; exact Fin.elim0 a.down
-    · intro a; exact Fin.elim0 a.down
-  | some p => exact stageCertificate ⟨b,⟨p,h⟩⟩
+    let e : RelEmbedding (RelationalOrder.finite 0).lt
+        (presentRelation (numericPresent (g+2) (by omega))) :=
+      ⟨⟨fun x=>Fin.elim0 x.down,fun {a}=>Fin.elim0 a.down⟩,fun {a}=>Fin.elim0 a.down⟩
+    refine ⟨⟨numericPresent (g+2) (by omega),.zero,e,?_⟩⟩
+    intro r
+    constructor
+    · intro hx
+      change (0:Nat)=1 at hx
+      contradiction
+    · rintro ⟨x,_⟩
+      exact Fin.elim0 x.down
+  | some p =>
+    obtain ⟨P,q,e,he⟩ := stageCertificateExact ⟨b,⟨p,h⟩⟩
+    exact ⟨⟨P,q,e,he⟩⟩
+theorem certifyStage (g b : Nat) : ∃ P : Present (g+2),
+    Nonempty (RelEmbedding (StageOrder g b).lt (presentRelation P)) := by
+  obtain ⟨C⟩ := certifyStageExact g b
+  exact ⟨C.present,⟨C.embed⟩⟩
 
-def stageP (g b : Nat) : Present (g+2) := Classical.choose (certifyStage g b)
+def stageCert (g b : Nat) : StageCert g b := Classical.choice (certifyStageExact g b)
+def stageP (g b : Nat) : Present (g+2) := (stageCert g b).present
 def stageE (g b : Nat) : RelEmbedding (StageOrder g b).lt (presentRelation (stageP g b)) :=
-  Classical.choice (Classical.choose_spec (certifyStage g b))
+  (stageCert g b).embed
+def stageGuard (g b : Nat) : PR 1 := (stageCert g b).guard
+theorem stageGuardRange (g b r : Nat) : unary (stageGuard g b) r=1 ↔ ∃ a,stageE g b a=r :=
+  (stageCert g b).rangeExact r
 
 def tagP (g tag : Nat) : Present (g+2) :=
   if tag%2=0 then stageP g (tag/2) else numericPresent (g+2) (by omega)
