@@ -34,3 +34,4 @@ import ParameterFreeReadersCoding.UniformAliasBank
 import ParameterFreeReadersCoding.GeneralUniformAliasBank
 import ParameterFreeReadersCoding.NamedCompressed
 import ParameterFreeReadersCoding.WitnessOracleCongruence
+import ParameterFreeReadersCoding.TypedNamedConventional

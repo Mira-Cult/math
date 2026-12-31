@@ -9,7 +9,7 @@ open L2Logic.L2 PALogic.Spec.PA PALogic.PRRepresentation PALogic.PAControls Aper
 open L2Logic.ACA0.Context LogicCommon.Hilbert
 variable {T : L2.Form→Prop} {Γ : List L2.Form}
 
-def existsR {m : Nat} (r : Relation (m+1)) : Relation m := .neg (.all (.neg r))
+abbrev existsR {m : Nat} (r : Relation (m+1)) : Relation m := Relation.ex r
 
 theorem existsCompileIntro {m : Nat} (r:Relation (m+1)) (ts:Fin m→Term) (v:Term)
     (d:D T Γ (r.compile (Fin.cases v ts))) : D T Γ ((existsR r).compile ts) := by

@@ -56,3 +56,6 @@ import PRAL2BridgeMathlib436.LiteralArithmeticAbsolute
 import PRAL2BridgeMathlib436.LiteralClosedArithmetic
 
 import PRAL2BridgeMathlib436.LiteralFiniteWitnessCollection
+
+import PRAL2BridgeMathlib436.LiteralLeastReceiptObject
+import PRAL2BridgeMathlib436.LiteralLeastOutputBody
