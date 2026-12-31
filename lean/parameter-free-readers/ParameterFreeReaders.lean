@@ -18,3 +18,4 @@ import ParameterFreeReaders.FailureReader
 import ParameterFreeReaders.DrawHistory
 import ParameterFreeReaders.BuchholzMajorization
 import ParameterFreeReaders.BuchholzSubstitution
+import ParameterFreeReaders.BuchholzIDCheckedCompiler
