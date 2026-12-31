@@ -1,0 +1,2 @@
+# Clock-native Buchholz prefixes
+This optional Mathlib adapter proves countability preservation of the actual clock-native decorated-history functors and their finite-width/grade-indexed sums. It instantiates the ordinary ambient collapse on omega-one of U + 1 + J_g, each fixed cutoff, and the diagonal clock master, and proves that each generated least collapse has the exact U-prefix marker. This is host-level existence and an exact initial marker, not a literal object-theory proof of well-foundedness in Z_k or an exact calibration of the entire combined tail.
