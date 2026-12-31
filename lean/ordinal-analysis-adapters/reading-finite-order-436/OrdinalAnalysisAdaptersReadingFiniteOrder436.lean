@@ -1,0 +1,1 @@
+import OrdinalAnalysisAdaptersReadingFiniteOrder436.StockReadingSpectrum
