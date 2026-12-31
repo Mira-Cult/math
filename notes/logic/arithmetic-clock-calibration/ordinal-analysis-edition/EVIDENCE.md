@@ -10,6 +10,7 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 - [Collapsing notation and worked examples](../../../../lean/finite-order-collapsing/)
 - [Methodology formalization](../ordinal-analysis-methodology/formalization/)
 - [Exact finite-batch optimality and ordinary rank bounds](../../../../lean/ordinal-analysis-mathlib/README.md)
+- [Parameter-free readers and literal PR history orders](../../../../lean/parameter-free-readers/README.md)
 - [Native collapse operator proofs and actual capability instances](../../../../lean/ordinal-analysis-adapters/collapse-436/README.md)
 - [General object-PRA trace reduction](../../../../lean/original-seed-recoder/TRACE-REDUCTION.md)
 
@@ -89,8 +90,8 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 | [Article 5, Theorem 7.1](05-reading-strategies/manuscript.tex#L598) | Paper | Cofinal family of actual certified orders, independent of the clock compiler. |
 | [Article 5, Corollary 7.2](05-reading-strategies/manuscript.tex#L655) | Paper | Exact minima spectra under the stated order convention. |
 | [Article 5, Proposition 7.3](05-reading-strategies/manuscript.tex#L704) | Checked core | `ReadingRanks.privateBounds` and `privateAbsorption` prove the two bounds and equality under absorption for actual ordinary ordinal well-founded ranks and arbitrary finite delays. |
-| [Article 6, Theorem 1.1](06-parameter-free-readers/manuscript.tex#L161) | Paper | Parameter-free reader calibration to the Buchholz ordinal; no exact checked endpoint claimed. |
-| [Article 6, Theorem 1.2](06-parameter-free-readers/manuscript.tex#L196) | Paper | Finite-level bounds between consecutive finite iterated-inductive-definition ordinals; no exact per-level upper equality claimed. |
-| [Article 6, Theorem 6.1](06-parameter-free-readers/manuscript.tex#L725) | Paper | Positive local-domain extension over all finite acyclic declarations; fixed-list bounds, finite-ID accessibility and effective labels. |
+| [Article 6, Theorem 1.1](06-parameter-free-readers/manuscript.tex#L161) | Partly checked | Actual parameter-free typed reader ambient accessibility, literal PR legality and padded history comparison, all-step strict descent and the conventional finite Buchholz cuts verified. Object-Π¹₁-CA₀ derivability and exact calibration remain separate. |
+| [Article 6, Theorem 1.2](06-parameter-free-readers/manuscript.tex#L196) | Partly checked | Actual Buchholz finite-index words, guarded accessibility rows, complete host finite-cut induction, and syntactic cutoff cofinality (`finiteCutWF`, `collapsedTowerCofinal`, `freshCutWF`) verified. Finite-ID derivability and ordinal calibration bridges remain separate. |
+| [Article 6, Theorem 6.1](06-parameter-free-readers/manuscript.tex#L725) | Partly checked | Finite acyclic named-type resolution and actual positive reader accessibility verified. Literal PR history comparison and descent including private steps verified. Finite-ID derivations, labels and dependency-height ordinal bounds remain separate. |
 | [Article 6, Theorem A.1](06-parameter-free-readers/manuscript.tex#L1264) | Paper | Effective labels on the paths of a supplied finite ID accessibility proof. |
 | [Article 7, Proposition 1](07-formalization/manuscript.tex#L200) | Checked core | `Aperture.PRA.TraceReduction.Protocol.byAppend` constructs the actual literal empty-context PRA descent derivation from the stated local invariant and append derivations, using reverse-history plus length PR encoding and the original forward comparator. |

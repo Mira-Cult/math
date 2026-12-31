@@ -30,4 +30,23 @@ for x in ids:
     out.append(f"| {x} | {labels[cats[x]]} |")
 out += ["", "See the [complete capability guide](CAPABILITY_GUIDE.md) for the formal definitions and the [matrix](GRANULAR_MATRIX.md) for checked evidence."]
 (root / "CAPABILITY_CATEGORIES.md").write_text("\n".join(out)+"\n")
+matrix = (root / "GRANULAR_MATRIX.md").read_text().split("## Cross-cutting reading-strategy evidence", 1)[0]
+primary = ["# Mathematical capabilities across ordinal analyses", "",
+           f"This view shows the {counts['mathematical']} contracts classified as general mathematical or proof-theoretic goals. The [full matrix](GRANULAR_MATRIX.md) also records implementation and protocol laws. The [classification](CAPABILITY_CATEGORIES.md) is editorial, not a necessary-and-sufficient definition.", "",
+           "[✓](GRANULAR_MATRIX.md#scopes-and-parameters) = exact Lean witness; [●](GRANULAR_MATRIX.md#scopes-and-parameters) = scoped mathematical/source evidence. — = not assessed or not populated. N/A = no fixed protocol.", ""]
+import re
+for domain in domains:
+    selected = [x for x in ids if x.startswith(domain+".") and cats[x] == "mathematical"]
+    if not selected:
+        continue
+    primary += [f"## {domain}", "", "| Capability ID | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Zₖ clock | Zₖ Laver | Zₖ collapse |",
+                "|---|"+"---:|"*9]
+    for line in matrix.splitlines():
+        m = re.match(r"^\| \[([^]]+)\]", line)
+        if m and m.group(1) in selected:
+            primary.append(line)
+    primary.append("")
+primary += ["See the [full parameter and presentation notes](GRANULAR_MATRIX.md#scopes-and-parameters) for the meaning of checked scopes, and the [cross-cutting reading-strategy results](GRANULAR_MATRIX.md#cross-cutting-reading-strategy-evidence)."]
+(root / "MATHEMATICAL_MATRIX.md").write_text("\n".join(primary)+"\n")
+assert sum(1 for line in primary if line.startswith("| [")) == counts["mathematical"]
 print(dict(counts))
