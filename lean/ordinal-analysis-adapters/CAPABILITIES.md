@@ -2,8 +2,6 @@
 
 The [granular capability matrix](GRANULAR_MATRIX.md) is now the primary index: each row is one exact, separately instantiable Lean contract, with compact links to scoped evidence. The old aggregate witnesses below remain useful for consumers and API compatibility, and projection lemmas recover their individual fields.
 
-For an individual explanation and exact Lean declaration for each of the 214 canonical contracts, use the [complete capability guide](CAPABILITY_GUIDE.md).
-
 The structures below are independent contracts, not a mandatory checklist for every ordinal analysis. A theory can have several analyses using different source calculi, ordinal presentations, runtimes, and verification bases. A witness is an actual value of the specified Lean structure, or separately cited mathematics matching its hypotheses. Do not infer one contract from a similarly named theorem.
 
 All individually scored capability IDs now use the single prefix `OrdinalAnalysis.Capability.`, followed by a descriptive domain and name. For current evidence, canonical source anchors and operational dictionaries use the [granular matrix](GRANULAR_MATRIX.md). Historical composite implementation records and metadata below retain their original API names solely for compatibility; they are not additional individually scored rows.
