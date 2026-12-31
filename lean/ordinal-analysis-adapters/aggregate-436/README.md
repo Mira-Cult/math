@@ -100,3 +100,20 @@ selected-source CPS runtime-to-address correspondence, effective
 history-to-aggregate address embedding, named-theory cutoff theorem,
 or Z_k calibration is claimed in this supplement.
 
+## Literal PR address comparison and Church iteration
+
+`AddressComparePR` and `AddressValidityPR` prove that the concrete
+syntax validity guard and comparator on all numerical addresses are
+literal primitive-recursive terms, including rejection of malformed
+syntax. `ExponentWordPR` gives a literal primitive-recursive conversion
+of canonical exponent addresses to the shared packed-word encoding.
+`ArithmeticCoding.IndexedCourse` supplies the reusable bounded
+course-of-values recursion. These results are about structural syntax:
+the semantic legality of indexed positions still requires appropriate
+evaluation receipts.
+
+`CPSIteratorRuntime` matches the actual pure dynamic numeral iteration
+against the actual compiled literal source iterator, in both
+directions, preserving closure equivalence. It does not assert a
+global source-history embedding.
+
