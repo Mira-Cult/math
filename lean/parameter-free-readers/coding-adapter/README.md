@@ -123,9 +123,15 @@ the literal checked CPS target evaluates to the first failing index,
 consuming exactly the required consecutive replies. Together with
 `chronologicalLevelTyped` and `Stream.evalTrace`, this gives actual
 grade-preserving execution, not a strategy-only simulation.
-The remaining source obligation is to produce the addressed reader
-from the full arithmetic finite-ID proof of the cut. The abstract
-ordinal rank of finite-cut first-failure strategies is checked
-separately in the rank adapter.
+The full finite-index arithmetic cut induction reader is now materialized by RNAllRows. The remaining source obligation for a positive-index CutTIProgram is the addressed failure-predicate specialization and ABI bridge. The abstract ordinal rank of finite-cut first-failure strategies is checked separately in the rank adapter.
 
-`OmegaCut.omegaCutProgram : CutTIProgram 0 1` is an actual closed grade-zero program for the first conventional cut. `omegaCutCompare` verifies its literal PR order equals natural order; `omegaCutReaderDraws` verifies the exact actual chronological draw transcript tree. The general positive-index finite-ID source proof producer is a separate obligation.
+`OmegaCut.omegaCutProgram : CutTIProgram 0 1` is an actual closed grade-zero program for the first conventional cut. `omegaCutCompare` verifies its literal PR order equals natural order; `omegaCutReaderDraws` verifies the exact actual chronological draw transcript tree. The positive-index cut formula reader compiler is now complete; the addressed failure-predicate specialization remains separate.
+
+
+## Positive finite Buchholz cut induction reader
+
+[RNAllRows.lean](ParameterFreeReadersCoding/RNAllRows.lean) implements `ObjectID.finiteCutTIProgram (m k : Nat) (hm : 0<m) (P : Formula)`, returning a computed `RowProgram m (transfinite (finiteCutFormula m k) orderTemplate P)`. The checked `finiteCutTIProgramLevel` and `finiteCutTIProgramReal` statements verify the literal reader's grade and realization under every answer candidate and numeric valuation of the concrete m-row interpretation.
+
+The compiler constructs explicit finite source proofs, actual primitive-recursive arithmetic witnesses, numerical induction terms, and executable finite proof rosters. `WordTI.wordTISchemaLevel/Real` lifts a single explicit principal induction instance to native legal words. The principal-sector and `RNInduction` modules recursively combine the actual earlier row readers and the preceding cut. `RNAllRows` uses actual code-size strong numerical induction and row closure to obtain the internal generator conditions, then `FinalCutProgram` closes the genuine finite cut.
+
+There is no assumed TI, ordinal rank, or well-foundedness proof in the constructor. The arithmetic graph and witness correctness are proved in Lean; no claim is made that every arithmetic theorem has been recoded as a literal PA derivation. The indexed first-failure stream specialization, positive-cut actual query rank, and whole-hierarchy cofinal calibration are separate obligations. The existing grade-zero `OmegaCut.omegaCutProgram` and conventional finite-union results are unchanged.

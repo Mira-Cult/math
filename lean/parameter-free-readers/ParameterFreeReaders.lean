@@ -12,3 +12,5 @@ import ParameterFreeReaders.FuelInduction
 import ParameterFreeReaders.BuchholzRelativeOrder
 import ParameterFreeReaders.BuchholzUTransport
 import ParameterFreeReaders.BuchholzUFinite
+import ParameterFreeReaders.BuchholzInduction
+import ParameterFreeReaders.ClosedLogic
