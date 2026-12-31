@@ -1,3 +1,4 @@
 import OrdinalAnalysisAdaptersGoodsteinMathlib436.HardyCompare
 import OrdinalAnalysisAdaptersGoodsteinMathlib436.OmegaModel
 import ArithmeticCodingMathlib.CertifiedDiagonal
+import OrdinalAnalysisAdaptersGoodsteinMathlib436.CodedGoodstein
