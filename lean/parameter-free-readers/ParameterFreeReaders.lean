@@ -38,3 +38,5 @@ import ParameterFreeReaders.BuchholzIDCandidateRules
 import ParameterFreeReaders.BuchholzIDStrongInduction
 
 import ParameterFreeReaders.BuchholzIDSourceRowReplace
+
+import ParameterFreeReaders.BuchholzIDRelationalLeastChild

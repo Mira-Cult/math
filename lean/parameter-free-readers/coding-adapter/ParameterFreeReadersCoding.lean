@@ -25,3 +25,5 @@ import ParameterFreeReadersCoding.HistoryDirectTop
 import ParameterFreeReadersCoding.HistoryCompressedMap
 import ParameterFreeReadersCoding.PositiveReaderConfig
 import ParameterFreeReadersCoding.WitnessFamilyElim
+import ParameterFreeReadersCoding.GroundCompressedLabel
+import ParameterFreeReadersCoding.RelativeBranchRoot
