@@ -643,3 +643,96 @@ theorem compileSeedPathIso {S : Type} (G : SourceGraph S) (q : S) :
 #print axioms compileSeedPathIso
 end
 end NativeOrderAssembly
+
+
+namespace NativeOrderAssembly
+open NativeLazyReceipt NativeLazyReceipt.Semantic NativeFiniteActorLD
+noncomputable section
+
+theorem actualStepClassLt {M : Carrier} (G : Good M) (P : LocalStair G)
+    (q p : Paired M) (h : Step M p.val q.val) :
+    classLt G P (rankMk G P p) (rankMk G P q) := by
+  obtain ⟨ha,s,rfl⟩ := (stepIffAct G q p).mp h
+  have hq : rankMk G P q ≠ classZero G P := fun e => ((rankMkZero G P q).mp e) ha
+  change classLt G P (classMul G P (rankMk G P q) (rankMk G P s)) (rankMk G P q)
+  rw [classProductExact]
+  by_cases hlt : classLt G P (rankMk G P s) (rankMk G P q)
+  · rw [ite_eq_left (Or.inr hlt)]
+    exact hlt
+  · rw [ite_eq_right (fun h=>h.elim hq hlt)]
+    exact classZeroLower G P _ hq
+
+/-- The intrinsic quotient order identifies exactly all attainable
+lower classes of a fixed actual actor, not merely a simulation. -/
+theorem classLowerIffMove {M : Carrier} (G : Good M) (P : LocalStair G)
+    (c : RankClass G P) (q : Paired M) :
+    classLt G P c (rankMk G P q) ↔
+      ∃ p : Paired M, Step M p.val q.val ∧ rankMk G P p=c := by
+  constructor
+  · intro h
+    obtain ⟨p,rfl⟩:=Quotient.exists_rep c
+    change lowerRank G p q at h
+    exact ⟨act G q p,(stepIffAct G q _).2 ⟨h.1,p,rfl⟩,
+      (rankMkEq G P _ _).2 (lowerRankSelect G P h)⟩
+  · rintro ⟨p,h,rfl⟩
+    exact actualStepClassLt G P q p h
+
+theorem Iso.apply_symm {A B : Type} {r : A→A→Prop} {s : B→B→Prop}
+    (I : Iso r s) (b : B) : I.f (I.symm.f b)=b :=
+  Classical.choose_spec (I.surj b)
+
+theorem Iso.symm_apply {A B : Type} {r : A→A→Prop} {s : B→B→Prop}
+    (I : Iso r s) (a : A) : I.symm.f (I.f a)=a :=
+  I.inj (I.apply_symm (I.f a))
+
+/-- An address is strictly below the current address exactly if some
+genuine right-multiplication move attains that address. -/
+theorem addressLowerIffMove {A : Type} {r : A→A→Prop} {M : Carrier}
+    (G : Good M) (P : LocalStair G) (I : Iso r (classLt G P))
+    (a : A) (q : Paired M) :
+    r a (I.symm.f (rankMk G P q)) ↔
+      ∃ p : Paired M, Step M p.val q.val ∧ I.symm.f (rankMk G P p)=a := by
+  rw [←I.order,I.apply_symm,classLowerIffMove G P]
+  constructor
+  · rintro ⟨p,h,e⟩
+    exact ⟨p,h,by rw [e,I.symm_apply]⟩
+  · rintro ⟨p,h,e⟩
+    exact ⟨p,h,by rw [←e,I.apply_symm]⟩
+
+abbrev ChartAddress {S : Type} (G : SourceGraph S) (q : S) :=
+  Sum (Sum Unit Unit) (Paths G q)
+def chartAddressLt {S : Type} (G : SourceGraph S) (q : S) :
+    ChartAddress G q→ChartAddress G q→Prop :=
+  sumLt (sumLt unitLt unitLt) (pathLt G q)
+
+noncomputable def compileAddressIso {S : Type} (G : SourceGraph S) (q : S) :
+    Iso (chartAddressLt G q)
+      (classLt (Compile.compute G q CompileCanary.seed).board.good (allCompiledStair G q)) :=
+  Classical.choice (compileSeedPathIso G q)
+
+noncomputable def address {S : Type} (G : SourceGraph S) (q : S)
+    (a : Paired (Compile.compute G q CompileCanary.seed).board.desc.sem) :
+    ChartAddress G q :=
+  (compileAddressIso G q).symm.f (rankMk _ _ a)
+
+theorem compileAddressMoveIff {S : Type} (G : SourceGraph S) (q : S)
+    (a : Paired (Compile.compute G q CompileCanary.seed).board.desc.sem)
+    (b : ChartAddress G q) :
+    chartAddressLt G q b (address G q a) ↔
+      ∃ p : Paired (Compile.compute G q CompileCanary.seed).board.desc.sem,
+        Step (Compile.compute G q CompileCanary.seed).board.desc.sem p.val a.val ∧
+          address G q p=b :=
+  addressLowerIffMove _ _ (compileAddressIso G q) b a
+
+theorem compileAddressStep {S : Type} (G : SourceGraph S) (q : S)
+    (a p : Paired (Compile.compute G q CompileCanary.seed).board.desc.sem)
+    (h : Step (Compile.compute G q CompileCanary.seed).board.desc.sem p.val a.val) :
+    chartAddressLt G q (address G q p) (address G q a) :=
+  (compileAddressMoveIff G q a (address G q p)).2 ⟨p,h,rfl⟩
+
+#print axioms classLowerIffMove
+#print axioms addressLowerIffMove
+#print axioms compileAddressMoveIff
+#print axioms compileAddressStep
+end
+end NativeOrderAssembly

@@ -19,6 +19,7 @@ import NativeFiniteActorLD
 import NativeFiniteActorLabels
 import NativeFiniteActorLiftMaps
 import NativeGraphSource
+import NativeMarkerClassIso
 import NativeIntrinsicAllMoveRank
 import NativeIntrinsicClassGeometry
 import NativeIntrinsicExtension

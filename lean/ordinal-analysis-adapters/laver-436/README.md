@@ -11,3 +11,7 @@ This small adapter references checked mathematical theorems from [laver-algebras
 These entries do not invent a stronger generic capability than the underlying theorem. In particular proof existence is not an executable proof-data compiler. No source theorem, product law or proof compiler is implemented here.
 
 See the [capability matrix](../README.md) for the mathematical versus checked-implementation distinction.
+
+## Numerical marker capability instances
+
+[MarkerCapabilities.lean](MarkerCapabilities.lean) packages the actual `validCodePR` and `beforeCodePR` programs and their checked semantics for every marker interface and root. The checks use literal PR syntax. Their scope is the legal numerical marker block; they do not assert a separate arithmetic-calibration result. The physical chart comparison with this block is proved in [NativeMarkerClassIso](../../laver-arithmetic-bridge/NativeMarkerClassIso.lean).

@@ -15,8 +15,7 @@ ordinal interpretation in [laver-ordinal-mathlib](../../laver-ordinal-mathlib/RE
   root ranks across all charts.
 
 There is no computability claim for the choice-based isomorphism, nor a new
-theory-specific upper or lower calibration theorem here. All four named
-capabilities passed strict Lean 4.36.0 with standard axioms only.
+theory-specific upper or lower calibration theorem here. The independent class-order, descent, embedding, cofinality, and pointwise rank projections are additional actual instances. Cofinality here concerns the history map onto a fixed compiled quotient; it is not a grade-ceiling argument. All named declarations passed strict Lean 4.36.0 with standard axioms only; the rooted accessibility instance is axiom-free.
 
 To share the existing Mathlib cache with the concrete ordinal library, build
 that library according to its README, build `../../ordinal-analysis`
