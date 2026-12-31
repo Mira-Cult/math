@@ -38,3 +38,7 @@ import OrdinalAnalysisExamples.GoodsteinNumerics
 import OrdinalAnalysisExamples.ControlledLength
 import OrdinalAnalysisExamples.TaskSharpness
 import OrdinalAnalysisExamples.EvaluatorObstruction
+import OrdinalAnalysisExamples.RelativePrimitive
+import OrdinalAnalysisExamples.GeneralComparisonPR
+import OrdinalAnalysisExamples.ReaderPR
+import OrdinalAnalysisExamples.CoverComputability
