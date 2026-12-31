@@ -118,5 +118,9 @@ theorem is unchanged.
 combines the verified decorated finite-value test and the exact returned-tree
 rank-loss obstruction. `firstSeenLiteral` is a literal PR bounded detection
 circuit and `boundedCountRep` compiles its count using the actual grade-zero
-Church numeral compiler. This does not by itself verify the outer native
-reader query count.
+Church numeral compiler. The outer native reader query count is verified by the dynamic reader
+results below.
+
+### Native finite-rank loss
+
+`DynamicFiniteReaderComputable` proves that the actual grade-zero reader family is recursively computable in the historical term-code ABI, using a fixed syntax template and recursive substitution. `NativeRankLoss.nativeRankLossExact` (namespace `OrdinalAnalysis.Continuation`) identifies the historical selected-source ordinal rank with the bounded-halting tree rank, and `nativeRankFinite` proves that every family member has a finite rank. `nativeRankLoss` proves that a computable assignment of valid decorated majorants with an effective finite-value test must assign an ordinal at least ω to some actual rank-one reader. This does not assert undecidability of comparing arbitrary physical clock microstep ranks or an unprovided extensional comparator.

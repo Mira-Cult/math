@@ -77,7 +77,8 @@ finite-value test, using well-founded predecessor traversal.
 rank-one / first-detection-plus-one returned-tree family and the no-finite-loss
 majorant contradiction. The separate native numerical adapter compiles the
 bounded count through the grade-zero Church numeral compiler. The full outer
-reader realization is a distinct obligation (Article 4, Proposition 5.6).
+reader realization is verified in the dynamic finite-reader modules below
+(Article 4, Proposition 5.6).
 
 [`OrbitRankObstruction`](OrbitRankObstruction.lean) verifies ordinary
 ordinal addition and fair-orbit ranks for the existing well-founded tree
@@ -88,3 +89,7 @@ the two orbit outcomes, and cofinality. This is the mathematical obstruction,
 not a claim to have formalized every pure decorated Orbit expression or the
 additional collapsing operator G (Article 4, Proposition 5.5 and related tree
 translation).
+
+### Dynamic finite readers
+
+`DynamicFiniteReaderCore` and `DynamicFiniteReaderRank` construct literal closed grade-zero readers from any binary primitive-recursive circuit. A first reply (r) evaluates the circuit on the fixed parameter and (r), then performs exactly the resulting number of further ignored asks. `readerOrdinalRank` computes their actual historical selected-source ordinal rank as the supremum of these finite child ranks plus one. No physical microstep rank equation is asserted.
