@@ -65,3 +65,38 @@ calibration is unchanged. These local selected and mathematical
 theorems do not yet prove selected semantics of the entire generated
 package, collapseAt and finite raw-entry compiler; they are not an
 assertion of whole-term G iteration correctness.
+
+## Actual selected local runtime extension
+
+The base selected representation is generalized from typed occurrences to
+`RawOccurrences`, which records actual package values and the dependent child
+selected by each represented numeral. `Occurrences.toRaw` and its coercion
+preserve the original typed source interface as the special case with a
+representative-independent child. No unchecked typing assertion about arbitrary
+observational numeric representatives is used.
+
+The initial pure grade-zero index now has the full selected index-view
+representation (`omegaTypedSeedRep`): literal mask and padded comparator,
+coherent finite and limit decorated lookup, and exact cover. The normalized
+prepend view and packing/unpacking representation are exact.
+
+`collapseFoldSelected` and `collapseFoldSelectedAt` prove the actual four-handler
+Church collapse fold under the explicit operation laws `CollapseFields`,
+`HighPackRep`, and actual tag comparator. The retained high branch uses its
+original lexical pack-coordinate template, and the collapsed branch performs the
+actual finite diagonal. `LocalFoldRep` is the isolated lexical-fold contract
+used for subsequent transport induction.
+
+The generated node proofs expose actual tag, containment, index/child,
+record witness, direct zero/successor/numeric/add/high constructors, root
+extraction and exported fold projection. The actual dependent raw occurrence
+roster is reconstructed from the coherent decorated input and actual selected
+child callbacks. The local map and mutual-map proofs preserve the represented
+class tree under the explicitly stated lower transport/field and local fold
+contracts.
+
+These are strict local selected runtime theorems. They are not a claim that
+all generated seed/vector/extraction/pack-coordinate operations, the full
+finite raw-code interpreter, or unrestricted iteration of the typed G term
+have yet been proved semantically correct. The independent ordinary ordinal
+calibration remains unchanged.

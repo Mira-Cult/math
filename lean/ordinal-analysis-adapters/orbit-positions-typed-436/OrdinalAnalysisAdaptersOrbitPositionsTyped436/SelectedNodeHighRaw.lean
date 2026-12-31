@@ -57,7 +57,7 @@ theorem rawNodeCallbackSilent (b : Tm g [] [] CN) (h : Tm g [] [] (.arr PL L)) (
   exact .refl _
 
 namespace Abstract
-variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) (sys : Occurrences I lt g) [DecidableEq I] [DecidableRel lt]
+variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) (sys : RawOccurrences I lt g) [DecidableEq I] [DecidableRel lt]
 
 theorem rawSinjectLocalRep {b : I} (o : sys.Occ) (h : lt b (sys.tag o)) (k : ClosedTm g CN) (w : Term)
     (t : ClassTree wf b) (hk : NumRep (sys.label b) k.term) (hw : SGlobal wf sys b t w) :
@@ -69,8 +69,8 @@ theorem rawSinjectLocalRep {b : I} (o : sys.Occ) (h : lt b (sys.tag o)) (k : Clo
   refine ⟨_,.refl _,rawInjectedVectorValue k w,?_⟩
   simp only [ne,ite_false,h,dite_true]
   intro j hj
-  let c := sys.child o b h
-  have rep := hr c (sys.childContains o b h)
+  let c := sys.child o b h j hj
+  have rep := hr c (sys.childContains o b h j hj)
   have e₁ := silentAppL (rawInjectedBankProjection k w) j
   have e₂ := rawInjectedBankSilent k w j (sys.label b) hk hj
   exact slocalPrefix wf sys b c t (rawWApplyPrefix (silentTrans e₁ (silentTrans e₂ e))) rep

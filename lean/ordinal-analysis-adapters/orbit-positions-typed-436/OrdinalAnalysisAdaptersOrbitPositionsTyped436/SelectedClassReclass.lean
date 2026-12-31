@@ -5,7 +5,7 @@ set_option maxHeartbeats 2000000
 universe u
 namespace NativeLongAsk.IterativeCollapseTerms.Abstract
 open NativeLazyReceipt
-variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) {g : Nat} (sys : Occurrences I lt g) [DecidableEq I] [DecidableRel lt]
+variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) {g : Nat} (sys : RawOccurrences I lt g) [DecidableEq I] [DecidableRel lt]
 
 /-- Restrict a selected answer at the larger class to the smaller
 class. The actual high callback tests the same lower-class global

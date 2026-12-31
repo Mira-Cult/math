@@ -39,7 +39,7 @@ variable {g : Nat} {Δ : List Kind} {Γ : List Ty}
 theorem rawLAddTerm (x y : Tm g Δ Γ L) : (lAdd x y).term=rawLAdd x.term y.term := rfl
 
 namespace Abstract
-variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) (sys : Occurrences I lt g) [DecidableEq I] [DecidableRel lt]
+variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) (sys : RawOccurrences I lt g) [DecidableEq I] [DecidableRel lt]
 variable {a : I}
 
 theorem selectedAddSuccLaw (u : ClassTree wf a) (t : RawTree {b:I // lt b a} (fun b=>ClassTree wf b.val)) (x : Term)

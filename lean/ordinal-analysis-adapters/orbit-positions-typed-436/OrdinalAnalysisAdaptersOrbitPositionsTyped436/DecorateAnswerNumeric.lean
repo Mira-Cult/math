@@ -94,7 +94,7 @@ theorem decorateNumLaw {J : Type u} {D : J→Type u} {I : Index}
   exact decorateAnswerApply (r j jTerm hj) (numPosition C e S a hs.1 k) (hs.2 j) childCode hcode
 
 def selectedDecorateAnswer {I : Type u} {lt : I→I→Prop}
-    (wf : WellFounded lt) (g : Nat) (sys : Occurrences I lt g) [DecidableEq I] [DecidableRel lt]
+    (wf : WellFounded lt) (g : Nat) (sys : RawOccurrences I lt g) [DecidableEq I] [DecidableRel lt]
     (b : I) {K : Index} (P : PRIndexPresentation K) (C : CoherentTags K) (e : Encoding K) (S : ImmediateSuccessors C)
     (q : Nat→Nat→Nat) (hq : HasTagCover C q) (cw : WellFounded (@countableBefore K))
     (branch cover cmp : Term) (hb : BranchTableSemantics C branch) (hv : CoverTableSemantics C q cover)
@@ -125,7 +125,7 @@ def selectedDecorateAnswer {I : Type u} {lt : I→I→Prop}
   highLaw := fun c f k x hk hx _=>decorateHighLaw (J:={c:I // lt c b}) (D:=fun c=>ClassTree wf c.val) C e S q cw g c f k x hk hx
 
 theorem decorateRawRep {I : Type u} {lt : I→I→Prop}
-    (wf : WellFounded lt) (g : Nat) (sys : Occurrences I lt g) [DecidableEq I] [DecidableRel lt]
+    (wf : WellFounded lt) (g : Nat) (sys : RawOccurrences I lt g) [DecidableEq I] [DecidableRel lt]
     (b : I) (t : ClassTree wf b) (x : Tm g [] [] L) (hr : STree wf sys b t x.term)
     {K : Index} (P : PRIndexPresentation K) (C : CoherentTags K) (e : Encoding K) (S : ImmediateSuccessors C)
     (q : Nat→Nat→Nat) (hq : HasTagCover C q) (cw : WellFounded (@countableBefore K))

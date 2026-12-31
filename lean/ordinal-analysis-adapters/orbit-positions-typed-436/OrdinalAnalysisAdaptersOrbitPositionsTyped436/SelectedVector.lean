@@ -40,7 +40,7 @@ theorem vectorFnSilent (x : Term) (hx : Value x) : Silent (.app (vectorFn (g:=g)
   silentBeta L _ hx
 
 namespace Abstract
-variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) (sys : Occurrences I lt g) [DecidableEq I] [DecidableRel lt]
+variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) (sys : RawOccurrences I lt g) [DecidableEq I] [DecidableRel lt]
 
 /-- Root extraction of the actual exported vector function is correct on
 all represented source trees, even when the argument initially computes. -/
@@ -58,8 +58,8 @@ property at the normalized source value, explicitly separated from
 vector correctness at the current root. -/
 theorem selectedVectorLower {b : I} (o : sys.Occ) (h : lt b (sys.tag o)) (x : Term) (t : ClassTree wf b)
     (r : STree wf sys b t x)
-    (copyLower : ∀ v,Silent x v→Value v→STree wf sys b t v→∀ k,NumRep (sys.label b) k→
-      SLocal wf sys b (sys.child o b h) t (rawWApply (.app (rawVectorBank (g:=g) v) k) (sys.package (sys.child o b h)).term)) :
+    (copyLower : ∀ v,Silent x v→Value v→STree wf sys b t v→∀ k (hk : NumRep (sys.label b) k),
+      SLocal wf sys b (sys.child o b h k hk) t (rawWApply (.app (rawVectorBank (g:=g) v) k) (sys.package (sys.child o b h k hk)))) :
     SLocal wf sys b o t (.app (vectorFn (g:=g) (Δ:=[]) (Γ:=[])).term x) := by
   obtain ⟨v,e,hv,k⟩ := (streeEq wf sys b t x).mp r
   have ne : sys.tag o≠b := by intro e; subst b; exact wf.irrefl.irrefl _ h
@@ -68,7 +68,7 @@ theorem selectedVectorLower {b : I} (o : sys.Occ) (h : lt b (sys.tag o)) (x : Te
   simp only [ne,ite_false,h,dite_true]
   intro j hj
   have hr := copyLower v e hv ((streeEq wf sys b t v).mpr ⟨v,.refl _,hv,k⟩) j hj
-  exact slocalPrefix wf sys b (sys.child o b h) t (rawWApplyPrefix (silentAppL (rawVectorBankProject v hv) j)) hr
+  exact slocalPrefix wf sys b (sys.child o b h j hj) t (rawWApplyPrefix (silentAppL (rawVectorBankProject v hv) j)) hr
 
 #print axioms selectedVectorRoot
 #print axioms selectedVectorLower

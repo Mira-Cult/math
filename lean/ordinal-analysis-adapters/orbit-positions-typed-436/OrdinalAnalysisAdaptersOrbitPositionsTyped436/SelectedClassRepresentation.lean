@@ -1,3 +1,4 @@
+import OrdinalAnalysisAdaptersOrbitPositionsTyped436.RawOccurrences
 import OrdinalAnalysisAdaptersOrbitPositionsTyped436.ClassRepresentations
 import OrdinalAnalysisAdaptersOrbitPositionsTyped436.DescriptorSemantics
 import OrdinalAnalysisAdaptersOrbitPositionsTyped436.IterativeSelectedTrees
@@ -9,7 +10,7 @@ namespace NativeLongAsk.IterativeCollapseTerms.Abstract
 open IterativeCollapseTypes OrderPotential OrderFormation OrderGradedTyping NativeLazyReceipt
 open NativeQuery.NativeSelectedSemantics (NumRep)
 variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) {g : Nat}
-variable (sys : Occurrences I lt g)
+variable (sys : RawOccurrences I lt g)
 
 /-- What is observable at a raw L fold. The result may be a numeral,
 J tree, package, or any other relation with selected-prefix closure.
@@ -62,11 +63,11 @@ bank is tested only in the designated child and at any numeral of that
 label. No value or totality requirement is imposed on unused fields. -/
 noncomputable def selectedLocalAt [DecidableEq I] [DecidableRel lt] (b : I)
     (rep : ClassTree wf b→Term→Prop) : sys.Occ→ClassTree wf b→Term→Prop :=
-  (occurrenceWF sys wf).fix (C:=fun _ => ClassTree wf b→Term→Prop) (fun o lower t p =>
+  (rawOccurrenceWF sys wf).fix (C:=fun _ => ClassTree wf b→Term→Prop) (fun o lower t p =>
     ∃ v,Silent p v ∧ Value v ∧ if sys.tag o=b then rep t (rawTop v)
       else if h : lt b (sys.tag o) then
-        ∀ k,NumRep (sys.label b) k→ let c := sys.child o b h
-          lower c (sys.childLess o b h) t (rawWApply (.app (rawBank v) k) (sys.package c).term)
+        ∀ k (hk : NumRep (sys.label b) k), let c := sys.child o b h k hk
+          lower c (sys.childLess o b h k hk) t (rawWApply (.app (rawBank v) k) (sys.package c))
       else False)
 
 structure SelectedSuite (b : I) where
@@ -77,7 +78,7 @@ structure SelectedSuite (b : I) where
 def selectedAt [DecidableEq I] [DecidableRel lt] (b : I) (below : ∀ c,lt c b→SelectedSuite wf sys c) : SelectedSuite wf sys b :=
   let tr := SelectedTree wf sys b (fun c h=>(below c h).global)
   let lr := selectedLocalAt wf sys b tr
-  ⟨tr,lr,fun t w => ∃ v,Silent w v ∧ Value v ∧ ∀ o,sys.contains o b→ lr o t (rawWApply v (sys.package o).term)⟩
+  ⟨tr,lr,fun t w => ∃ v,Silent w v ∧ Value v ∧ ∀ o,sys.contains o b→ lr o t (rawWApply v (sys.package o))⟩
 
 noncomputable def selectedRepresentations [DecidableEq I] [DecidableRel lt] (b : I) : SelectedSuite wf sys b :=
   wf.fix (C:=SelectedSuite wf sys) (fun b below=>selectedAt wf sys b below) b

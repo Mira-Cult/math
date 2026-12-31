@@ -46,12 +46,12 @@ theorem nodeCallbackSilent (b : Tm g [] [] CN) (h : Tm g [] [] (.arr PL L)) (w :
   exact .refl _
 
 namespace Abstract
-variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) (sys : Occurrences I lt g) [DecidableEq I] [DecidableRel lt]
+variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) (sys : RawOccurrences I lt g) [DecidableEq I] [DecidableRel lt]
 
 theorem slocalEq (b : I) (o : sys.Occ) (t : ClassTree wf b) (p : Term) :
     SLocal wf sys b o t p ↔ ∃ v,Silent p v ∧ Value v ∧ if sys.tag o=b then STree wf sys b t (rawTop v)
-      else if h : lt b (sys.tag o) then ∀ k,NumRep (sys.label b) k→let c:=sys.child o b h
-        SLocal wf sys b c t (rawWApply (.app (rawBank v) k) (sys.package c).term)
+      else if h : lt b (sys.tag o) then ∀ k (hk : NumRep (sys.label b) k),let c:=sys.child o b h k hk
+        SLocal wf sys b c t (rawWApply (.app (rawBank v) k) (sys.package c))
       else False := by
   unfold SLocal STree
   rw [selectedRepresentationsEq wf sys b]
@@ -87,8 +87,8 @@ theorem sinjectLocalRep {b : I} (o : sys.Occ) (h : lt b (sys.tag o)) (k : Closed
   refine ⟨_,.refl _,substitutedInjectValue k w,?_⟩
   simp only [ne,ite_false,h,dite_true]
   intro j hj
-  let c := sys.child o b h
-  have rep := hr c (sys.childContains o b h)
+  let c := sys.child o b h j hj
+  have rep := hr c (sys.childContains o b h j hj)
   have e₁ := silentAppL (substitutedBankProjection k w) j
   have e₂ := substitutedBankSilent k w j (sys.label b) hk hj
   exact slocalPrefix wf sys b c t (rawWApplyPrefix (silentTrans e₁ (silentTrans e₂ e))) rep

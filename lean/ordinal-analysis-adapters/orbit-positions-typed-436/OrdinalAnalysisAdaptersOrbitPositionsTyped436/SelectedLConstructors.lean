@@ -25,7 +25,7 @@ theorem rawLNumTerm (f : Tm g Δ Γ (.arr CN L)) : (lNum f).term=rawLNum f.term 
 theorem rawLHighTerm (k : Tm g Δ Γ CN) (f : Tm g Δ Γ (.arr W L)) : (lHigh k f).term=rawLHigh k.term f.term := rfl
 
 namespace Abstract
-variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) (sys : Occurrences I lt g) [DecidableEq I] [DecidableRel lt]
+variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) (sys : RawOccurrences I lt g) [DecidableEq I] [DecidableRel lt]
 abbrev STree (b : I) := (selectedRepresentations wf sys b).tree
 abbrev SLocal (b : I) := (selectedRepresentations wf sys b).localRep
 abbrev SGlobal (b : I) := (selectedRepresentations wf sys b).global
@@ -49,7 +49,7 @@ theorem streeFold (b : I) (t : ClassTree wf b) (x : Term) (r : STree wf sys b t 
   exact h.closePrefix (silentApps (silentSpec e R) _) (k R h)
 
 theorem sglobalEq (b : I) (t : ClassTree wf b) (w : Term) :
-    SGlobal wf sys b t w ↔ ∃ v,Silent w v ∧ Value v ∧ ∀ o,sys.contains o b→SLocal wf sys b o t (rawWApply v (sys.package o).term) := by
+    SGlobal wf sys b t w ↔ ∃ v,Silent w v ∧ Value v ∧ ∀ o,sys.contains o b→SLocal wf sys b o t (rawWApply v (sys.package o)) := by
   unfold SGlobal SLocal
   rw [selectedRepresentationsEq wf sys b]
   rfl

@@ -19,7 +19,7 @@ theorem diagonalStepSilent (f b w : Term) (h : Value w) : Silent (.app (diagonal
   exact e
 
 namespace Abstract
-variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) {g : Nat} (sys : Occurrences I lt g) [DecidableEq I] [DecidableRel lt]
+variable {I : Type u} {lt : I→I→Prop} (wf : WellFounded lt) {g : Nat} (sys : RawOccurrences I lt g) [DecidableEq I] [DecidableRel lt]
 
 /-- The actual finite diagonal iteration at W. Every intermediate
 value is normalized and represented at its own class, even when the
