@@ -2,7 +2,7 @@
 
 **Mira · December 2026**
 
-[**Download the complete linked research edition (249 pages)**](ordinal-analysis-research-edition.pdf).
+[**Download the complete linked research edition (251 pages)**](ordinal-analysis-research-edition.pdf).
 [Introduction: A Game That Measures Arithmetic](frontmatter.pdf) · [LaTeX](frontmatter.tex).
 
 Seven independently readable articles relate the operational, left-distributive algebraic, and collapsing presentations, with theory-relative calibration, proof reduction, independence and structural benchmarks. Each article has its own numbering and bibliography. The collected edition provides linked contents, bookmarks and precise cross-article references.
@@ -15,7 +15,7 @@ Seven independently readable articles relate the operational, left-distributive 
 | Collapsing Functions for Finite-Order Arithmetic | [PDF](04-collapsing-functions/manuscript.pdf) | [TeX](04-collapsing-functions/manuscript.tex) | 139–202 |
 | Optimal Reading Strategies for Well-Ordering Problems | [PDF](05-reading-strategies/manuscript.pdf) | [TeX](05-reading-strategies/manuscript.tex) | 203–212 |
 | Parameter-Free Polymorphism and the Ordinal of Query Computations | [PDF](06-parameter-free-readers/manuscript.pdf) | [TeX](06-parameter-free-readers/manuscript.tex) | 213–237 |
-| From Derivations to Ordinal Terms | [PDF](07-formalization/manuscript.pdf) | [TeX](07-formalization/manuscript.tex) | 238–249 |
+| From Derivations to Ordinal Terms | [PDF](07-formalization/manuscript.pdf) | [TeX](07-formalization/manuscript.tex) | 238–251 |
 
 ## Mathematical and formal evidence
 
@@ -28,6 +28,7 @@ Seven independently readable articles relate the operational, left-distributive 
 
 Run sh build.sh with pdfLaTeX, the usual LaTeX packages, Python 3 and PyMuPDF installed. Three passes per article resolve cross-references. The final assembly verifies that every included article page matches its standalone PDF, and that links and bookmark destinations are valid. [Render receipt](render-receipt.json) gives source hashes and PDF ranges.
 
-For changes to statements, rebuild Articles 1–6, intentionally run python check-theorem-status.py --write, then rebuild Article 7. The published check script validates the exact theorem index against the LaTeX source and compiled numbering.
+For editorial changes, rebuild Articles 1–6, run python check-theorem-status.py --write, then rebuild Article 7. The script preserves the reviewed evidence scopes in claim-index.json and updates exact source locators, hashes and compiled numbering. A changed mathematical statement requires deliberate review and an updated canonical claim record before regeneration.
 
 The [collapsing verification script](../../../../lean/finite-order-collapsing/verify.sh) accepts no argument or --worked; unknown and extra arguments exit 2 before starting a build. The exact formal replay instructions and toolchain scope are in Article 7.
+

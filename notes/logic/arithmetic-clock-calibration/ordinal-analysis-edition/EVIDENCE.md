@@ -1,6 +1,6 @@
 # Theorem-to-source evidence
 
-This is a guide to the 79 indexed mathematical statements. For the checked library and named formal endpoints, consult Article 7 and the linked workspaces. Status refers to the whole statement at its stated scope. This living source index may be newer than the rendered snapshot of Article 7.
+This is a guide to the 79 indexed mathematical statements. For the checked library and named formal endpoints, consult Article 7 and the linked workspaces. Status refers to the whole statement at its stated scope. The printed status table is generated from the same reviewed claim index. The living source index may be newer than a previously downloaded PDF.
 
 The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mathlib/README.md) and [native history-order isomorphism](../../../../lean/laver-algebras/NativePathOrderIso.lean) extend the algebraic results; the [exact numerical marker bridge](../../../../lean/laver-arithmetic-bridge/NativeMarkerClassIso.lean) identifies the actual physical chart's valid numerical block with its intrinsic quotient.
 
@@ -17,28 +17,28 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 
 | Statement | Status | Evidence scope |
 |---|---|---|
-| [Article 1, Theorem 2.1](01-methodology/manuscript.tex#L436) | Paper | Exact Turing-degree separation for comparisons of rank-omega trees. |
-| [Article 1, Theorem 2.2](01-methodology/manuscript.tex#L476) | Paper | Structural reader comparison via decreasing labels. |
-| [Article 1, Proposition 3.2](01-methodology/manuscript.tex#L629) | Paper | Uniform finite-bound obstruction after one reply. |
-| [Article 1, Theorem 4.1](01-methodology/manuscript.tex#L828) | Paper | Computability depends on the presentation of omega+1. |
-| [Article 1, Proposition 4.3](01-methodology/manuscript.tex#L913) | Paper | Exact labelling criterion. |
-| [Article 1, Proposition 4.4](01-methodology/manuscript.tex#L1005) | Paper | Sharp controlled length bound. |
-| [Article 1, Proposition 5.1](01-methodology/manuscript.tex#L1103) | Partly checked | `ListingOrder` and `ListingCalibration` verify the certified sum order, prefix/cofinal embeddings and exact ambient calibration; literal PR bounded evaluators and exact numerical witnesses remain separate. |
-| [Article 1, Proposition 5.2](01-methodology/manuscript.tex#L1181) | Paper | Initial-segment realization with stated presentation hypotheses. |
-| [Article 1, Proposition 5.3](01-methodology/manuscript.tex#L1239) | Paper | Matching upper and strategy lower bounds. |
-| [Article 1, Proposition 5.4](01-methodology/manuscript.tex#L1276) | Paper | No uniform effective exact rank selector. |
-| [Article 1, Proposition 6.2](01-methodology/manuscript.tex#L1442) | Paper | Finite private-work bound. |
-| [Article 1, Proposition 7.1](01-methodology/manuscript.tex#L1647) | Paper | Weak-base witness implication. |
-| [Article 1, Corollary 7.3](01-methodology/manuscript.tex#L1719) | Paper | Externally equal presentations with different provable segments. |
-| [Article 1, Theorem 7.4](01-methodology/manuscript.tex#L1844) | Imported | Walsh's theorem (Article 1, exact cited locator). |
-| [Article 1, Proposition 7.5](01-methodology/manuscript.tex#L1887) | Paper | Explicit fixed-norm separation of provably total functions. |
-| [Article 1, Proposition 9.1](01-methodology/manuscript.tex#L2195) | Paper | Unprovability of the whole exact ceiling. |
-| [Article 1, Proposition 9.2](01-methodology/manuscript.tex#L2216) | Paper | Uniform closure grammar lies below the exact ceiling. |
-| [Article 1, Proposition 9.3](01-methodology/manuscript.tex#L2279) | Paper | No single internally typed cofinal evaluator. |
-| [Article 1, Proposition 9.4](01-methodology/manuscript.tex#L2331) | Paper | Extensional comparison undecidable. |
-| [Article 1, Proposition 9.5](01-methodology/manuscript.tex#L2355) | Paper | No effective extensional majorant below ceiling. |
-| [Article 1, Theorem 9.6](01-methodology/manuscript.tex#L2417) | Partly checked | `OrdinalAnalysis.RankDiagonal`: finite-branch diagonal construction, height and no-label proof; literal PR numerical coding and second linear-order construction remain separate. |
-| [Article 1, Proposition 9.7](01-methodology/manuscript.tex#L2477) | Checked core | `OrdinalProperties.LimitPosition.Halting.concreteLimitObstruction`: actual literal PR comparator, well-founded linear order of lexicographic-triple rank ω³, and no computable classifier (Mathlib halting theorem). |
+| [Article 1, Theorem 2.1](01-methodology/manuscript.tex#L467) | Paper | Exact Turing-degree separation for comparisons of rank-omega trees. |
+| [Article 1, Theorem 2.2](01-methodology/manuscript.tex#L507) | Paper | Structural reader comparison via decreasing labels. |
+| [Article 1, Proposition 3.2](01-methodology/manuscript.tex#L660) | Paper | Uniform finite-bound obstruction after one reply. |
+| [Article 1, Theorem 4.1](01-methodology/manuscript.tex#L859) | Paper | Computability depends on the presentation of omega+1. |
+| [Article 1, Proposition 4.3](01-methodology/manuscript.tex#L944) | Paper | Exact labelling criterion. |
+| [Article 1, Proposition 4.4](01-methodology/manuscript.tex#L1036) | Paper | Sharp controlled length bound. |
+| [Article 1, Proposition 5.1](01-methodology/manuscript.tex#L1134) | Partly checked | `ListingOrder` and `ListingCalibration` verify the certified sum order, prefix/cofinal embeddings and exact ambient calibration; literal PR bounded evaluators and exact numerical witnesses remain separate. |
+| [Article 1, Proposition 5.2](01-methodology/manuscript.tex#L1212) | Paper | Initial-segment realization with stated presentation hypotheses. |
+| [Article 1, Proposition 5.3](01-methodology/manuscript.tex#L1270) | Paper | Matching upper and strategy lower bounds. |
+| [Article 1, Proposition 5.4](01-methodology/manuscript.tex#L1307) | Paper | No uniform effective exact rank selector. |
+| [Article 1, Proposition 6.2](01-methodology/manuscript.tex#L1473) | Paper | Finite private-work bound. |
+| [Article 1, Proposition 7.1](01-methodology/manuscript.tex#L1678) | Paper | Weak-base witness implication. |
+| [Article 1, Corollary 7.3](01-methodology/manuscript.tex#L1750) | Paper | Externally equal presentations with different provable segments. |
+| [Article 1, Theorem 7.4](01-methodology/manuscript.tex#L1875) | Imported | Walsh's theorem (Article 1, exact cited locator). |
+| [Article 1, Proposition 7.5](01-methodology/manuscript.tex#L1918) | Paper | Explicit fixed-norm separation of provably total functions. |
+| [Article 1, Proposition 9.1](01-methodology/manuscript.tex#L2226) | Paper | Unprovability of the whole exact ceiling. |
+| [Article 1, Proposition 9.2](01-methodology/manuscript.tex#L2247) | Paper | Uniform closure grammar lies below the exact ceiling. |
+| [Article 1, Proposition 9.3](01-methodology/manuscript.tex#L2310) | Paper | No single internally typed cofinal evaluator. |
+| [Article 1, Proposition 9.4](01-methodology/manuscript.tex#L2362) | Paper | Extensional comparison undecidable. |
+| [Article 1, Proposition 9.5](01-methodology/manuscript.tex#L2386) | Paper | No effective extensional majorant below ceiling. |
+| [Article 1, Theorem 9.6](01-methodology/manuscript.tex#L2448) | Partly checked | `OrdinalAnalysis.RankDiagonal`: finite-branch diagonal construction, height and no-label proof; literal PR numerical coding and second linear-order construction remain separate. |
+| [Article 1, Proposition 9.7](01-methodology/manuscript.tex#L2508) | Checked core | `OrdinalProperties.LimitPosition.Halting.concreteLimitObstruction`: actual literal PR comparator, well-founded linear order of lexicographic-triple rank ω³, and no computable classifier (Mathlib halting theorem). |
 | [Article 2, Theorem 1.1](02-graded-clock/manuscript.tex#L256) | Partly checked | Clock equality, certified-order and compiled-reader comparisons: {Calibration.finite}, {omegaLimit}, {strictGrowth}. Unrestricted typed-reader equality: paper proof of Theorem 3.1. |
 | [Article 2, Theorem 3.1](02-graded-clock/manuscript.tex#L466) | Partly checked | Fixed-root and source reader components; arbitrary typed-dialogue exact supremum is a paper theorem. |
 | [Article 2, Proposition 5.1](02-graded-clock/manuscript.tex#L748) | Checked core | {Levels.Zero.sameMeasure}, {Calibration.finite}, {strictGrowth}; matching rank comparisons, not tree identities. |
@@ -95,4 +95,5 @@ The checked [concrete ordinal interpretation](../../../../lean/laver-ordinal-mat
 | [Article 6, Theorem 1.2](06-parameter-free-readers/manuscript.tex#L196) | Partly checked | Actual Buchholz finite-index words, guarded accessibility rows, complete host finite-cut induction, and syntactic cutoff cofinality (`finiteCutWF`, `collapsedTowerCofinal`, `freshCutWF`) verified. Finite-ID derivability and ordinal calibration bridges remain separate. |
 | [Article 6, Theorem 6.1](06-parameter-free-readers/manuscript.tex#L725) | Partly checked | Finite acyclic named-type resolution and actual positive reader accessibility verified. Literal PR history comparison and descent including private steps verified. Finite-ID derivations, labels and dependency-height ordinal bounds remain separate. |
 | [Article 6, Theorem A.1](06-parameter-free-readers/manuscript.tex#L1264) | Paper | Effective labels on the paths of a supplied finite ID accessibility proof. |
-| [Article 7, Proposition 1](07-formalization/manuscript.tex#L200) | Checked core | `Aperture.PRA.TraceReduction.Protocol.byAppend` constructs the actual literal empty-context PRA descent derivation from the stated local invariant and append derivations, using reverse-history plus length PR encoding and the original forward comparator. |
+| [Article 7, Proposition 1](07-formalization/manuscript.tex#L245) | Checked core | `Aperture.PRA.TraceReduction.Protocol.byAppend` constructs the actual literal empty-context PRA descent derivation from the stated local invariant and append derivations, using reverse-history plus length PR encoding and the original forward comparator. |
+
