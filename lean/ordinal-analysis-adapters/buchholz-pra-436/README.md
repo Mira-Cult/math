@@ -9,3 +9,9 @@ The endpoints `compareIrreflDerives`, `compareTransDerives`, `pairCrossDerives`,
 `GeneratorCourse` proves the exact two-parameter packed course-table equations for the distinct first-generator and full-generator scanners. `GeneratorLegality` proves actual generator bounds, threshold monotonicity, nested-generator closure, and equivalence of the actual OPR check to the generator comparison condition. `LegalModel` supplies the exact recursive legality and the first-generator legality theorem.
 
 `GeneratorPRA` exposes literal object derivations of all the generator, code-bound, threshold and nested-generator formulas of the finite-ID `RowStructuralArithmetic` module, with the original numerical functions and packed tags 13/14. No well-foundedness hypothesis is used. Transfer to the relational PA graph-formula syntax remains separate.
+
+## Native word and sector arithmetic
+
+The model-generic `descendingTest` lemma justifies a quantifier-free arithmetic induction with changing auxiliary registers by transporting a failed test down a primitive-recursively decreasing measure. This supplies the exact native/packed word inverse equations, append, repeat, length, drop, membership and prefix equations.
+
+`SectorModel` proves principal-sector bounds by the actual native comparison; `DecomposeModel` and `SplitModel` prove the exact Skolem-producing prefix decomposition and leading-repeat split. These results hold even in nonstandard PRA models. `WordPRA` and `SectorPRA` use the actual finite-ID source matrices and substitution of the exact numerical witness programs. The resulting derivations are literal object PRA. They do not assert the relational PA or Pi11-CA0 closure until the graph-formula interpretation is separately applied.
