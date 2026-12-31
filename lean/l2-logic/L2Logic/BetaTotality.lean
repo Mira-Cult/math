@@ -9,17 +9,18 @@ namespace L2Logic.ACA0.Context
 open L2Logic.L2 PALogic.Spec.PA PALogic.Spec.TraceEncoding PALogic.PAControls LogicCommon.Hilbert
 variable {T : L2.Form→Prop}
 
-theorem betaTotality (b c i : Term) (hb11 : 11∉b.vars) (hc11 : 11∉c.vars) (hi11 : 11∉i.vars) :
-    ∃ v : Nat, v≠11 ∧ v∉b.vars ∧ v∉c.vars ∧ v∉i.vars ∧
+theorem betaTotalityAvoid (b c i : Term) (avoid : List Nat) (hb11 : 11∉b.vars) (hc11 : 11∉c.vars) (hi11 : 11∉i.vars) :
+    ∃ v : Nat, v≠11 ∧ v∉b.vars ∧ v∉c.vars ∧ v∉i.vars ∧ v∉avoid ∧
       L2Logic.ACA0.Derives T (.ex0 v (L2Logic.L2.ofPA (betaForm b c i (.var v)))) := by
   let s:=Term.mul (.add i (.num 1)) c
   let m:=Term.add (.num 1) s
   have hm11 : 11∉m.vars := by simp [m,s,Term.vars,Term.num,hc11,hi11]
   have mEq : D T [] (.eq m (.succ s)) :=
     eqTrans (liftPA (succ_add .zero s)) (congrSucc (liftPA (zero_add s)))
-  obtain ⟨q,v,hqv,hqb,hvb,hqs,hvs,hq11,hv11,d⟩:=boundedDivisionSuccessorAvoid (T:=T) b s [11]
-  have hq11' : q≠11:=by simpa using hq11
-  have hv11' : v≠11:=by simpa using hv11
+  obtain ⟨q,v,hqv,hqb,hvb,hqs,hvs,hq11,hv11,d⟩:=boundedDivisionSuccessorAvoid (T:=T) b s (11::avoid)
+  have hq11' : q≠11:=by simp at hq11; exact hq11.1
+  have hv11' : v≠11:=by simp at hv11; exact hv11.1
+  have hva : v∉avoid := by simp at hv11; exact hv11.2
   have hqci : q∉i.vars ∧ q∉c.vars := by simpa [s,Term.vars,Term.num,List.mem_append] using hqs
   have hvci : v∉i.vars ∧ v∉c.vars := by simpa [s,Term.vars,Term.num,List.mem_append] using hvs
   let atom:=boundedDivBody b (.succ s) (.var q) (.var v)
@@ -65,7 +66,13 @@ theorem betaTotality (b c i : Term) (hb11 : 11∉b.vars) (hc11 : 11∉c.vars) (h
   have outer : D T [] (.ex0 q ev):=lift d
   have final : D T [] goal :=
     ex0Elim outer inner (by intro f hf; simp at hf) (freshGoal q (.inl rfl))
-  exact ⟨v,hv11',hvb,hvci.2,hvci.1,final⟩
+  exact ⟨v,hv11',hvb,hvci.2,hvci.1,hva,final⟩
+
+theorem betaTotality (b c i : Term) (hb11 : 11∉b.vars) (hc11 : 11∉c.vars) (hi11 : 11∉i.vars) :
+    ∃ v : Nat, v≠11 ∧ v∉b.vars ∧ v∉c.vars ∧ v∉i.vars ∧
+      L2Logic.ACA0.Derives T (.ex0 v (L2Logic.L2.ofPA (betaForm b c i (.var v)))) := by
+  obtain ⟨v,hv11,hvb,hvc,hvi,_,d⟩:=betaTotalityAvoid (T:=T) b c i [] hb11 hc11 hi11
+  exact ⟨v,hv11,hvb,hvc,hvi,d⟩
 
 #print axioms betaTotality
 end L2Logic.ACA0.Context
