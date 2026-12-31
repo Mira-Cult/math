@@ -1,2 +1,5 @@
 import L2LogicMathlib436.ProofNumeric
 import L2LogicMathlib436.FormulaPrinterPR
+import L2LogicMathlib436.AssignmentNumeric
+import L2LogicMathlib436.ModelSentence
+import L2LogicMathlib436.ModelOpening
