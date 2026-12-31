@@ -9,3 +9,6 @@ import PRAL2Bridge.PredicateOrderTransfer
 import PRAL2Bridge.PRPredicateRoster
 import PRAL2Bridge.PRGraphValueCheck
 import PRAL2Bridge.PRProjectionRoster
+
+import PRAL2Bridge.PRProjectedValues
+import PRAL2Bridge.PRProjectedContradiction

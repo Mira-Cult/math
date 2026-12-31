@@ -52,3 +52,6 @@ import L2Logic.RelationProject
 import L2Logic.RelationComprehension
 import L2Logic.RelationLeastEliminate
 import L2Logic.RelationLeastRead
+
+import L2Logic.ArithSetRename
+import L2Logic.RelationFiberScope
