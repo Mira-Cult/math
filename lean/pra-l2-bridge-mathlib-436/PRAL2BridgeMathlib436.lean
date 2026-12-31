@@ -48,3 +48,5 @@ import PRAL2BridgeMathlib436.LiteralFormulaTemplates
 import PRAL2BridgeMathlib436.LiteralFixedTermLaws
 import PRAL2BridgeMathlib436.LiteralArithmeticReadback
 import PRAL2BridgeMathlib436.LiteralComparisonReadback
+
+import PRAL2BridgeMathlib436.LiteralCompilerTemplate
