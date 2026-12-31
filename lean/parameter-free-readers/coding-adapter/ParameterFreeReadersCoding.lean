@@ -31,3 +31,4 @@ import ParameterFreeReadersCoding.LocalAliasWitness
 import ParameterFreeReadersCoding.RelativeBranchInvariant
 import ParameterFreeReadersCoding.SimpleCompressed
 import ParameterFreeReadersCoding.UniformAliasBank
+import ParameterFreeReadersCoding.GeneralUniformAliasBank
