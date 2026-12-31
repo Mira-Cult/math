@@ -21,3 +21,13 @@ import OrderGradedTyping
 import OrderGradedFormation
 import OrderTraversal
 import OrderTraversalShape
+import OrderCPSSubstitution
+import OrderCPSReductions
+import OrderCPSVisibleFocus
+import OrderTypeDenotation
+import OrderCPSGraded
+import OrderGradedReduction
+import OrderTypeConfluence
+import OrderGradedInversion
+import OrderSelectedPreservation
+import OrderCPSTypedVisible

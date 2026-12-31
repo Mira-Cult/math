@@ -149,3 +149,21 @@ This is the exact numeric presentation of the host semantic order.
 It does not yet establish the same-sort object-theory fixed-cut
 derivability, or the global selected-reader-to-order effective embedding.
 
+
+## Selected-reader history embedding
+
+The local typed CPS bridge preserves every selected source step at its
+original finite kind grade. Actual silent execution preserves structural
+address admission; actual visible execution admits the terminal marker
+and embeds the reply's order at the corresponding indexed child. The
+dynamic Church numeral is related to the literal compiled source numeral
+at its full polymorphic type, not just on saturated computations.
+`HistoryAddress` composes these exact local maps over complete selected
+traces, and `PureFormationTree` proves that every grade-checked pure
+term is a finite formation tree of the existing grammar.
+
+The optional [aggregate-clock-436](../aggregate-clock-436/README.md)
+adapter assembles the full host order embedding of the original padded
+clock-history comparators into an actual generated aggregate stage.
+No recursive realization of the latter embedding or same-sort
+object-theory fixed-cut proof is asserted by this host theorem.
