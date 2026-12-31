@@ -14,7 +14,7 @@
 
 ## Reader selector
 
-[Article 2](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex): Effective exact realization (cor:rank-selector), Effective union selector (cor:master-rank-selector). Total recursive exact visible rank, not physical rank or primitive-recursive production.
+[Article 2](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex): Effective exact realization (cor:rank-selector), Effective union selector (cor:master-rank-selector). Exact visible reader rank, not physical rank or primitive-recursive production. The [fixed and union rank selector dictionaries](laver-ordinal-436/NativeRankSelectorCapabilities.lean) now check exact rank equality and spectrum for actual executable Lean term producers; [numerical name orders](laver-charts-436/NativeRankNameNotation.lean) have literal PR comparisons. External recursive-machine realization remains distinct from the host selector dictionary.
 
 ## Orbit selector
 

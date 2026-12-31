@@ -14,7 +14,7 @@ capability evidence.
 | Independent ω^ω benchmark | [Prime-product presentation on all natural numbers](reading-436/README.md) | Verified comparison code and order type; no named object-theory calibration claim |
 | Finite first-order induction fragments | [Uniform finite ω-tower cutoff family](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean) with [exact interval isomorphisms](pa-mathlib-436/README.md) | Cutoff benchmarks, not a blanket proof compiler |
 | ATR₀ | [Full Γ₀ finite Veblen notation](veblen-436/README.md), exact ordinal interval plus literal PR decision | Theory-specific proof transfer is separate |
-| Conventional finite-index Buchholz cuts | [Uniform effective cut profiles](parameter-free-readers-436/README.md) | [Actual finite row proof/reader and cut code](../parameter-free-readers/README.md); not a full Π¹₁-CA₀ or finite-ID analysis |
+| Conventional finite-index Buchholz cuts and countable union | [Uniform effective cut and union profiles](parameter-free-readers-436/README.md) | [Actual finite row proof/reader and cut code](../parameter-free-readers/README.md); countable notation, PR comparison, cofinal limit sequences; [first fresh cutoff equals ε₀](buchholz-mathlib-436/README.md). Not a full Π¹₁-CA₀ or finite-ID analysis |
 | Zₖ, Zω | [Graded clock, native algebra, collapsing profiles](README.md) | Distinct explicit source-proof, rank and weak-base results |
 
 The standard set to extend includes PRA, the induction fragments, the
