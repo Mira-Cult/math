@@ -18,3 +18,4 @@ import L2Logic.ACA0PAEmbedding
 import L2Logic.BetaTotality
 import L2Logic.Pi11Accessibility
 import L2Logic.Pi11AccessibilityPR
+import L2Logic.BetaUnique
