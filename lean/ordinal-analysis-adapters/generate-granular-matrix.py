@@ -502,6 +502,39 @@ out += ["","## Scopes and parameters",
     "Run `python3 generate-granular-matrix.py` in the adapter directory within the released public repository. The canonical [ID manifest](CAPABILITY_IDS.json) and exact declaration scan generate both the matrix links and the fail-fast Lean audit. Individual source links use stable file names and line anchors. The checked projection adapter is [granular-checks-436](granular-checks-436/OrdinalAnalysisAdaptersGranular436.lean). Older public sources are pinned explicitly. For the integrated source/API/axiom receipt see [the check receipt](../ordinal-analysis/CHECKS.md).",
 ]
 (ROOT/"GRANULAR_MATRIX.md").write_text("\n".join(out)+"\n")
+# Keep the compact README snapshot synchronized with the exact manifest.
+summary_labels = {
+    "PRA":"PRA", "PA":"PA (ε₀)", "RCA":"RCA₀", "WKL":"WKL₀",
+    "ACA":"ACA₀", "ATR":"ATR₀", "PiCA":"Π¹₁-CA₀",
+    "PiCABI":"Π¹₁-CA + BI", "KP":"KP (BH benchmark)",
+    "Clock":"Zₖ / Zω clock", "Laver":"Zₖ / Zω Laver",
+    "Collapse":"Zₖ / Zω collapse",
+}
+summary = [
+    f"**{len(rows)} independent capability IDs; {len(theory)} populated theory-profile cells.**",
+    "",
+    "| Theory and particular analysis | Checked cells | Paper-only cells | Total populated |",
+    "|---|---:|---:|---:|",
+]
+for col in headers:
+    values = [v for (key,profile),v in theory.items() if profile == col]
+    checked = sum("✓" in v for v in values)
+    paper_only = sum("✓" not in v and "●" in v for v in values)
+    summary.append(f"| {summary_labels[col]} | {checked} | {paper_only} | {len(values)} |")
+summary += [
+    "",
+    "Counts report linked evidence at its stated scopes, rather than a completeness score. A mixed cell counts once as checked; the full matrix separates the additional paper claim. Cross-cutting and component profiles are tabulated separately.",
+]
+readme=ROOT/"README.md"
+if readme.exists():
+    current=readme.read_text()
+    start="<!-- PROFILE SUMMARY START -->"
+    end="<!-- PROFILE SUMMARY END -->"
+    if start in current and end in current:
+        head,tail=current.split(start,1)
+        _,foot=tail.split(end,1)
+        readme.write_text(head+start+"\n"+"\n".join(summary)+"\n"+end+foot)
+
 (CORE.parent/"MatrixAudit.lean").write_text("import OrdinalAnalysis\n\nset_option warningAsError true\n\n"+"\n".join("#check OrdinalAnalysis.Capability."+n for n in ids)+"\n")
 print(f"{len(rows)} matrix IDs; {len(theory)} theory evidence cells; {len(reading_evidence)} cross-cutting reading results; {len(components)} scoped component evidence cells")
 
