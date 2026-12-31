@@ -15,3 +15,13 @@ The endpoints `compareIrreflDerives`, `compareTransDerives`, `pairCrossDerives`,
 The model-generic `descendingTest` lemma justifies a quantifier-free arithmetic induction with changing auxiliary registers by transporting a failed test down a primitive-recursively decreasing measure. This supplies the exact native/packed word inverse equations, append, repeat, length, drop, membership and prefix equations.
 
 `SectorModel` proves principal-sector bounds by the actual native comparison; `DecomposeModel` and `SplitModel` prove the exact Skolem-producing prefix decomposition and leading-repeat split. These results hold even in nonstandard PRA models. `WordPRA` and `SectorPRA` use the actual finite-ID source matrices and substitution of the exact numerical witness programs. The resulting derivations are literal object PRA. They do not assert the relational PA or Pi11-CA0 closure until the graph-formula interpretation is separately applied.
+
+`TraceReady.lean` proves exact uniform coverage of the actual finite
+Buchholz cut proof's arithmetic roster: every numerical instance of
+`finiteCutProofTrace m k hm P` belongs to the 33 explicitly verified
+formula families (`ArithmeticReady`). The theorem covers arbitrary
+finite parameters and predicates, including the recursive row and sector
+proofs; it is not a claim about sampled traces or arbitrary true
+arithmetic formulas. This establishes the exact arithmetic inventory,
+not by itself the translation from these literal PRA matrices to the
+named second-order graph formulas.
