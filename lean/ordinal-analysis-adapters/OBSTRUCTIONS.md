@@ -21,6 +21,13 @@ Full paper-level proofs are in [Article 1, §9, Limits on possible capabilities]
 
 [`Adapters.Refutes`](../ordinal-analysis/OrdinalAnalysis/Refutation.lean) is the negative counterpart of `Provides`. [`Scoped.RefutedAt`](../ordinal-analysis/OrdinalAnalysis/ScopedRefutation.lean) fixes the same complete scope and contract as a positive query. The proof excludes every dictionary inhabitant, including data-producing contracts, and is not instance-search failure. [`RefutationCriteria`](../ordinal-analysis/OrdinalAnalysis/RefutationCriteria.lean) gives general missing-rank and unbounded-trace criteria; these criteria alone do not assert any concrete theory instance. Single-scope negative witnesses remain separate from paper-level obstructions, and never increase the positive witness count.
 
+### Concrete negative dictionaries
+
+| Contract | Fixed analysis and scope | Refutation |
+|---|---|---|
+| `Derivation.LiteralObjectDerivation` | Stock at grade g+2, the literal arithmetic-only controlled all-width termination principle at grade g | [✗ same sort](controlled-reflection-436/ControlledReflectionRefutations.lean#L35). [Next sort and fixed width](controlled-reflection-436/ControlledReflectionRefutations.lean#L45) have actual positive witnesses. |
+| `Derivation.LiteralObjectDerivation` | Stock finite-order union, its literal controlled all-grade termination principle | [✗ union](controlled-reflection-436/ControlledReflectionRefutations.lean#L69). |
+
 ## Kernel-checked instances of the obstructions
 
 The checked source-level results below refer to the exact restricted objects stated in their declarations; they do not turn impossible requests into positive capability marks.
