@@ -2,8 +2,21 @@
 """Summarize the editorial classification of each independent capability."""
 from pathlib import Path
 from collections import Counter
+import argparse
 import json
 root = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--check", action="store_true", help="verify generated views without editing")
+args = parser.parse_args()
+
+def emit(name, content):
+    path = root / name
+    if args.check:
+        if not path.exists() or path.read_text() != content:
+            raise SystemExit(f"stale generated file: {name}")
+    else:
+        path.write_text(content)
+
 ids = json.loads((root / "CAPABILITY_IDS.json").read_text())
 rows = [tuple(s.split("\t")) for s in (root / "CAPABILITY_CATEGORIES.tsv").read_text().splitlines() if s]
 cats = dict(rows)
@@ -29,7 +42,7 @@ out += ["| **Total** | "+" | ".join(str(counts[k]) for k in labels)+" |", "",
 for x in ids:
     out.append(f"| {x} | {labels[cats[x]]} |")
 out += ["", "See the [complete capability guide](CAPABILITY_GUIDE.md) for the formal definitions and the [matrix](GRANULAR_MATRIX.md) for checked evidence."]
-(root / "CAPABILITY_CATEGORIES.md").write_text("\n".join(out)+"\n")
+emit("CAPABILITY_CATEGORIES.md", "\n".join(out)+"\n")
 matrix = (root / "GRANULAR_MATRIX.md").read_text().split("## Cross-cutting reading-strategy evidence", 1)[0]
 primary = ["# Mathematical capabilities across ordinal analyses", "",
            f"This view shows the {counts['mathematical']} contracts classified as general mathematical or proof-theoretic goals. The [full matrix](GRANULAR_MATRIX.md) also records implementation and protocol laws. The [classification](CAPABILITY_CATEGORIES.md) is editorial, not a necessary-and-sufficient definition.", "",
@@ -47,6 +60,6 @@ for domain in domains:
             primary.append(line)
     primary.append("")
 primary += ["See the [full parameter and presentation notes](GRANULAR_MATRIX.md#scopes-and-parameters) for the meaning of checked scopes, and the [cross-cutting reading-strategy results](GRANULAR_MATRIX.md#cross-cutting-reading-strategy-evidence)."]
-(root / "MATHEMATICAL_MATRIX.md").write_text("\n".join(primary)+"\n")
+emit("MATHEMATICAL_MATRIX.md", "\n".join(primary)+"\n")
 assert sum(1 for line in primary if line.startswith("| [")) == counts["mathematical"]
 print(dict(counts))
