@@ -17,3 +17,5 @@ import ArithmeticCodingMathlib.CertifiedCeiling
 import ArithmeticCodingMathlib.BoundedPRCode
 
 import ArithmeticCodingMathlib.CertifiedSearchComputability
+
+import ArithmeticCodingMathlib.FiniteBranchingFold

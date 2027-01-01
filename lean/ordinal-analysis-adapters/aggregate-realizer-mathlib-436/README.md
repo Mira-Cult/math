@@ -197,3 +197,18 @@ every numerical proof index. The theorem `cutProofCodeComputable`
 reduces recursion-theoretic computability of the exact optional cut
 proof printer to that of `cutTargetCode` (actual generated target
 sequent code). It does not assert that remaining premise.
+
+The finite-stage generator has an exact erased synthesis implementation
+using explicit bounded-depth finite frontiers, without semantic data.
+`erasedStageExact` identifies its entire output with the original
+dependent semantic aggregate's stage term. The generic
+`FiniteBranchingFold` library verifies exact primitive-recursive
+and total-recursive first-order implementations of bounded finite
+branching evaluation and structural recursion with decreasing size.
+`AggregateStageComputability` isolates computability of the actual
+synthesis in two concrete local operations, dependencies and joins.
+The actual canonical type-field decoder, finite-kind inference,
+capture-safe type renaming and substitution, type pool and immediate
+beta-conversion edges, and finite formation shape coding have separate
+unconditional computability or primitive-recursiveness theorems.
+These do not yet prove computability of the entire emitted stage.
