@@ -19,3 +19,4 @@ import ArithmeticCodingMathlib.BoundedPRCode
 import ArithmeticCodingMathlib.CertifiedSearchComputability
 
 import ArithmeticCodingMathlib.FiniteBranchingFold
+import ArithmeticCodingMathlib.SyntaxC

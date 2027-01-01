@@ -226,3 +226,5 @@ numerical comparator syntax and full proof-to-ordinal selector remain
 separate obligations.
 
 The actual open-traversal term and historical numerical term code are total recursive (AggregateTraversalComputability). Capture-safe type and simultaneous term substitution are verified for arbitrary computable variable families, retaining the original binder depths. This result does not claim the subsequent comparator-code generator or full witness selector is primitive recursive.
+
+The actual padded comparison PR syntax and target Stock sequent are total recursively generated. The exact finite-cut accepted proof index is total recursive, by the literal normalized proof-acceptance guard and certified terminating least search for the already fixed cut. No complexity bound or primitive-recursive claim for this emitter is made.
