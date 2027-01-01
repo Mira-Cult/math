@@ -102,3 +102,15 @@ proves that the ordinary closed compiler erases the valuation entirely,
 and `toProgressSource` returns the exact uniform source record required
 by open-progress ordinal extraction. It does not assert that a particular
 native board already has such source proof data with only m rows.
+
+The uniform initial-source Henkin layer provides actual finite ordinary
+proof syntax, substitution and fresh eigenvariable generalization,
+consistency extension, a cofinal ordinary formula schedule, and a
+quotient term model with full logical truth laws and unrestricted
+expanded-language induction and row leastness. `UniformHenkin.complete`
+extracts one initial raw proof if every such model satisfies the target
+sequent; `UniformInitial.progressFromModels` connects that exact
+proof to open-progress ordinal extraction. `uniformGraphTotal` reuses
+the actual PR graph totality source proof after a uniform symbol
+translation that leaves the positive even graph symbols unchanged.
+The native m-layer Skolem-tree/model instantiation remains separate.
