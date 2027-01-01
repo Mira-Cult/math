@@ -29,8 +29,8 @@ Full paper-level proofs are in [Article 1, §9, Limits on possible capabilities]
 | `Derivation.LiteralObjectDerivation` | Stock finite-order union, its literal controlled all-grade termination principle | [✗ union](controlled-reflection-436/ControlledReflectionRefutations.lean#L69). |
 
 | `Justification.ObjectWF` | The literal rooted all-width history order at grade g, in its own Z_(g+2) | [✗ same sort](aggregate-clock-mathlib-436/OperationalWideRefutations.lean#L33). [✓ next sort](aggregate-clock-mathlib-436/OperationalWideRefutations.lean#L41). |
-| `Resource.HistoryCostUpper` | All grade-zero width-zero histories including unrestricted launch, actual length, every finite bound with fixed input | [✗ unrestricted bound](laver-ordinal-436/WidthZeroHistoryCost.lean#L189). [✓ fixed launch](laver-ordinal-436/WidthZeroHistoryCost.lean#L185) has a sharp host bound. |
-| `Resource.TraceCostUpper` | Same unrestricted-launch physical clock with actual labeled-digit traces | [✗ unrestricted bound](laver-ordinal-436/WidthZeroTraceCost.lean#L157). [✓ fixed launch](laver-ordinal-436/WidthZeroTraceCost.lean#L143), with a terminal attaining trace at the host-selected maximum. |
+| `Resource.HistoryCostUpper` | All grade-zero width-zero histories including unrestricted launch, actual length, every finite bound with fixed input | [✗ unrestricted bound](laver-ordinal-436/WidthZeroHistoryCost.lean#L189). [✓ fixed launch](laver-ordinal-436/WidthZeroHistoryCost.lean#L185) has the explicit sharp bound [3p+2 after launch](laver-ordinal-436/WidthZeroClosedCost.lean#L124-L166). |
+| `Resource.TraceCostUpper` | Same unrestricted-launch physical clock with actual labeled-digit traces | [✗ unrestricted bound](laver-ordinal-436/WidthZeroTraceCost.lean#L157). [✓ fixed launch](laver-ordinal-436/WidthZeroTraceCost.lean#L143), with a terminal attaining trace at the explicit maximum 3p+2 after launch. |
 
 ## Kernel-checked instances of the obstructions
 

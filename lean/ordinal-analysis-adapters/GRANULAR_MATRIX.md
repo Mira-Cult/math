@@ -295,11 +295,11 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 
 | Capability ID | PRA | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Π¹₁-CA+BI | KP (BH) | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Resource.HistoryCostAttained](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L30) | — | — | — | — | — | — | — | — | — | [✓ fixed launch](laver-ordinal-436/WidthZeroHistoryCost.lean#L187) | — | — |
-| [Resource.HistoryCostUpper](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L24) | — | — | — | — | — | — | — | — | — | [✓ fixed launch](laver-ordinal-436/WidthZeroHistoryCost.lean#L185) / [✗ unrestricted launch](laver-ordinal-436/WidthZeroHistoryCost.lean#L189) | — | — |
+| [Resource.HistoryCostAttained](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L30) | — | — | — | — | — | — | — | — | — | [✓ 3p+2](laver-ordinal-436/WidthZeroClosedCost.lean#L162) | — | — |
+| [Resource.HistoryCostUpper](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L24) | — | — | — | — | — | — | — | — | — | [✓ 3p+2](laver-ordinal-436/WidthZeroClosedCost.lean#L160) / [✗ unrestricted launch](laver-ordinal-436/WidthZeroHistoryCost.lean#L189) | — | — |
 | [Resource.StaticWidth](../ordinal-analysis/OrdinalAnalysis/Families.lean#L45) | — | — | — | — | — | — | — | — | — | [●](PAPER_EVIDENCE.md#finite-order-calibration) | — | — |
-| [Resource.TraceCostAttained](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L18) | — | — | — | — | — | — | — | — | — | [✓ fixed launch](laver-ordinal-436/WidthZeroTraceCost.lean#L145) | — | — |
-| [Resource.TraceCostUpper](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L12) | — | — | — | — | — | — | — | — | — | [✓ fixed launch](laver-ordinal-436/WidthZeroTraceCost.lean#L143) / [✗ unrestricted launch](laver-ordinal-436/WidthZeroTraceCost.lean#L157) | — | — |
+| [Resource.TraceCostAttained](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L18) | — | — | — | — | — | — | — | — | — | [✓ 3p+2](laver-ordinal-436/WidthZeroClosedCost.lean#L166) | — | — |
+| [Resource.TraceCostUpper](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L12) | — | — | — | — | — | — | — | — | — | [✓ 3p+2](laver-ordinal-436/WidthZeroClosedCost.lean#L164) / [✗ unrestricted launch](laver-ordinal-436/WidthZeroTraceCost.lean#L157) | — | — |
 | [Resource.LeastWitnessCost](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L152) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Resource.FeasibleCostEquivalence](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L162) | — | — | — | — | — | — | — | — | — | — | — | — |
 
