@@ -49,3 +49,15 @@ Bounded canonical decoding rejects malformed or noncanonical codes;
 `rawCheckExact` equates the executable numerical checker with actual
 certificate admission. This is not a primitive-recursive realization
 theorem.
+
+## Literal primitive-recursive proof and Σ₁ receipt checks
+
+[NumericCheck.lean](OrdinalAnalysisAdaptersPA436/NumericCheck.lean) proves
+that the actual primitive-recursive PA certificate checker agrees with the
+existing raw checker for every natural-number input, including malformed
+encodings. Its syntax, substitution, all nineteen rule cases and arbitrary
+numerical-code converse live in [PALogic/NumericCheck](../../pa-logic/PALogic/NumericCheck).
+The independent [PA Σ₁ receipt verifier](../../pa-analysis/PAAnalysis/SigmaReceipt/README.md)
+recognizes both syntax-only and truth receipts for the original formula
+codes in arbitrary packed environments. These exact numerical checks are
+not themselves the quantified object-PRA reflection reductions.

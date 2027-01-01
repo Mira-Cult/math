@@ -17,3 +17,5 @@ import ArithmeticCoding.WordIndex
 import ArithmeticCoding.SuccessorOrder
 
 import ArithmeticCoding.ParametricWordMap
+
+import ArithmeticCoding.BoundedReceiptGuard

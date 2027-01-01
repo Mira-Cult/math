@@ -2,6 +2,7 @@ import PAAnalysis.ProofTheory.Bounding
 
 import PAAnalysis.OrdinalCoding
 import PAAnalysis.OrdinalCutoffs
+import PAAnalysis.SigmaReceipt.SigmaReceiptComplete
 
 /-! Canonical PA ordinal-analysis leaf. The underlying proof terms are
 the former BeeperPA proof-theory development, now using the one
