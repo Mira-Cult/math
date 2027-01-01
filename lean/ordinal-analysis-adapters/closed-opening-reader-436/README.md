@@ -77,3 +77,21 @@ compressed history predicate has both row-zero polarities
 (`reachOKNotPositive`, `reachOKNegNotPositive`). These statements delimit
 the current translation and straightforward row sharing, not the
 possibility of a sharper ordinal bound by a different proof.
+
+## Open progression proof elimination
+
+`OpenProgress.progressSourceBound` gives a direct finite ordinary
+Buchholz source bound *without introducing an accessibility row*. Its
+premise `UniformProgressSource` is one fixed finite raw proof, with m>0
+actual operator rows, whose validity holds for every external threshold
+valuation of the unary parameter P. The conclusion is a sub-sequent of
+`∃x(¬P(x)∧∀z(¬R(z,x)∨P(z))), P(top)` for a host well-order R on all
+naturals with greatest point. The normalizer does not inspect the
+parameter valuation (`Proof.exposeTruthIndependent`). Literal ordinary
+proof exposure preserves the rowless subformula grammar, axiom
+complementarity/true-literal validity, and all required premise slots.
+A threshold-set induction on the actual conventional labels gives an
+ordinal bound strictly below `finiteLevelOrdinal m = ψ₀(Ω_{m+1})`.
+There is no assumption about the proof-theoretic norm of ID or Π¹₁-CA₀.
+This is a reusable source-proof extraction theorem; the native board's
+actual uniform m-row source proof still needs a separate construction.
