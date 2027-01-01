@@ -26,3 +26,15 @@ a host-level assumption or a serialized proof printer. Likewise the
 Stock family witnesses are existential, not executable proof-data
 production contracts. All twelve declarations passed strict Lean 4.36.0
 kernel replay, using actual library objects and only standard axioms.
+
+## Literal bounded-matrix arithmetic formula
+
+The original witnesses above retain their least-relation PR formula. The additive
+`Arithmetical` namespace uses the exact normalized source arithmetic formula
+(one universal seed, existential stage and shared witness bound, then a bounded
+matrix) proved equivalent at every allowed source sort. The actual same-driver
+witnesses are `Arithmetical.formulaMeaning`, `fixedWidth`, `nextSort`,
+`widthProofFamily`, `nextProofFamily`, `gradeIndependence` and `unionIndependence`.
+These instantiate existing contracts without adding another capability ID or
+asserting any executable accepted-proof printer. They passed strict Lean replay
+with standard axioms only, together with all original witness declarations.
