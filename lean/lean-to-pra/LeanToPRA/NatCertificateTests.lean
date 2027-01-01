@@ -1,7 +1,8 @@
 import LeanToPRA.NatCertificate
 import LeanToPRA.OperationRegistrationTests
 set_option autoImplicit false
-set_option maxHeartbeats 5000000
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 10000
 namespace LeanToPRA.NatCertificateTests
 open Aperture.PRA.Object Aperture.PRA.Object.Certificates.Compact
 open LeanToPRA.OperationRegistrationTests
@@ -66,4 +67,21 @@ run_cmd do
   if ok then throwError "Unsupported compact proof dependency unexpectedly compiled"
   unless (LeanToCalculus.cached (←getEnv) `PRA.NatCertificate decl).isNone do
     throwError "Rejected compact proof acquired a cache entry"
+end LeanToPRA.NatCertificateTests
+
+namespace LeanToPRA.NatCertificateTests
+open Aperture.PRA.Object Aperture.PRA.Object.Certificates.Compact
+@[calculus_source] theorem priorZero (x : Nat) : 0+x=x := by
+  induction x with
+  | zero=>rfl
+  | succ i ih=>exact congrArg Nat.succ ih
+
+theorem reuseUnderInduction (x : Nat) : 0+x=x := by
+  induction x with
+  | zero=>rfl
+  | succ i _=>exact priorZero (i+1)
+
+pra_compile_nat_certificate reuseUnderInduction
+#print axioms reuseUnderInduction_nat_certificate
+#eval (reuseUnderInduction_nat_certificate.table.rows.length,reuseUnderInduction_nat_tokens.length)
 end LeanToPRA.NatCertificateTests

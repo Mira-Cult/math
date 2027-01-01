@@ -234,29 +234,41 @@ substitution utility does not claim every substitution succeeds.
 
 Current constructive rules: reflexivity, symmetry, transitivity, contextual
 PR congruence, fixed computation equations (zero, projection, composition,
-recursion at zero/successor), and equational induction whose base and step are
-discharged by deterministic bounded computation and equality-hypothesis
-rewriting. This last path recognizes the actual induction motive and emits the
-original induction rule. It rejects a goal if the local equalities cannot be
-certified; it is not a general tactic proof reifier. Arbitrary equality
-transports, general logical proof terms, strong induction, and arithmetic
-lemma calls without a supported computation rule or a previously checked
-compact certificate are still unsupported by the constructive frontend.
+recursion at zero/successor), local hypotheses, and equational induction.
+Induction now first recursively compiles the original supplied base and step
+proof bodies. Equation transports such as `Eq.mpr` are rebuilt by recursively
+compiling their premise and certifying both changed endpoints with actual
+bounded PR computation and hypothesis rewriting. A previously compiled
+theorem is instantiated and weakened into the actual local context, including
+an induction-step context. If the base/step syntax is unsupported, an explicit
+diagnostic records a fallback to deterministic local equational induction;
+all returned rows must still pass the independent exact checker.
+
+`set_option pra.compactFuel 48` adjusts the local computation/hypothesis
+rewriting budget (default 24). A larger token stream may also require a
+larger ordinary Lean `maxRecDepth` or `maxHeartbeats` setting. The checker
+rejects a goal if local equalities cannot be certified. Arbitrary dependent
+equality transports, general logical proof terms, strong induction and
+arithmetic lemma calls without a supported computation rule or an already
+checked compact certificate remain outside this constructive fragment.
 
 For example, the existing `Aperture.Code.runPlus` theorem
 `test plus i j = j+i` in ArithmeticCoding/PrimitiveOps.lean is compiled
 directly, without copying its source proof, by
 `pra_compile_nat_certificate Aperture.Code.runPlus`. Its 32-row/368-token
 certificate (786 portable UTF-8 bytes) proves the exact literal quoted equality.
-The measured standalone strict Lean process for compilation, literal kernel
-acceptance and axiom audit took 22.445 seconds including imports; peak RSS was
-1,636,884 KiB. In arbitrary PRA models,
+After the recursive-premise upgrade, the measured standalone strict Lean
+process for compilation, literal kernel acceptance and axiom audit took
+11.537 seconds including imports; peak RSS was 1,644,072 KiB. In arbitrary PRA models,
 the two sides of this particular theorem are the same named PR operation with
 the same argument order; its original Lean induction is still compiled to
 actual local PRA rules. In contrast, the independently tested ordinary
 `0+x=x` induction requires an actual nontrivial induction hypothesis and
-produces 34 rows/376 tokens. Arithmetic source theorem reuse yields 12 rows and
-143 tokens for `addZeroAgain` above.
+produces 40 rows/428 tokens with recursive premise compilation. Arithmetic
+source theorem reuse yields 12 rows and 143 tokens for `addZeroAgain` above.
+An additional actual induction-step dependency test imports a previously
+compiled induction proof at a new numerical argument, weakens it into the
+local hypothesis context and checks a 99-row/1,032-token proof.
 
 Export a checked table with the original portable formatter
 `Aperture.PRA.Object.Certificates.Compact.text`. From the PRA package the

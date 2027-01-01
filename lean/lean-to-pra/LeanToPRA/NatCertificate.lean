@@ -8,36 +8,58 @@ open Aperture.PRA.Object Aperture.PRA.Object.Certificates
 open Aperture.PRA.Object.Certificates.Compact
 open Lean Meta Elab Command Term
 
+register_option pra.compactFuel : Nat := {
+  defValue := 24
+  descr := "Bound for local original PR computation and hypothesis rewriting during compact proof emission" }
+
+
 /-- Constructive proof fragment; proof rows are emitted bottom-up. -/
-def reflRow (t : Tm) : Builder Nat := emitRow (.refl [] t) []
-def symmRow (t u : Tm) (p : Builder Nat) : Builder Nat := do
+def reflRow (g : List Fm) (t : Tm) : Builder Nat := emitRow (.refl g t) []
+def symmRow (g : List Fm) (t u : Tm) (p : Builder Nat) : Builder Nat := do
   let i←p
-  emitRow (.symm [] t u) [i]
-def transRow (t u v : Tm) (p q : Builder Nat) : Builder Nat := do
+  emitRow (.symm g t u) [i]
+def transRow (g : List Fm) (t u v : Tm) (p q : Builder Nat) : Builder Nat := do
   let i←p;let j←q
-  emitRow (.trans [] t u v) [i,j]
+  emitRow (.trans g t u v) [i,j]
 
 /-- A contextual equality uses the selected premise at changed occurrences
 and reflexivity at unchanged ones. An incompatible syntax pair emits an
 invalid local row, which the independent checker necessarily rejects. -/
-def congrFrom (a b : Tm) (p : Nat) : Tm → Tm → Builder Nat
-  | t,u => if tmEq t u then reflRow t
+def congrFrom (g : List Fm) (a b : Tm) (p : Nat) : Tm → Tm → Builder Nat
+  | t,u => if tmEq t u then reflRow g t
     else if tmEq t a && tmEq u b then pure p
     else match t,u with
-      | @Tm.op n f ts,@Tm.op m g us =>
+      | @Tm.op n f ts,@Tm.op m f2 us =>
         if h:n=m then
-          if prEq f (h.symm ▸ g) then do
+          if prEq f (h.symm ▸ f2) then do
             let vs : Fin n → Tm := fun i=>us (h ▸ i)
-            let refs ← (List.ofFn (fun i=>congrFrom a b p (ts i) (vs i))).mapM id
-            emitRow (.cong [] f ts vs) refs
-          else emitRow (.trans [] t t u) []
-        else emitRow (.trans [] t t u) []
-      | _,_=>emitRow (.trans [] t t u) []
+            let refs ← (List.ofFn (fun i=>congrFrom g a b p (ts i) (vs i))).mapM id
+            emitRow (.cong g f ts vs) refs
+          else emitRow (.trans g t t u) []
+        else emitRow (.trans g t t u) []
+      | _,_=>emitRow (.trans g t t u) []
 termination_by structural t _ => t
 
-def congrRow (a b t u : Tm) (p : Builder Nat) : Builder Nat := do
+def congrRow (g : List Fm) (a b t u : Tm) (p : Builder Nat) : Builder Nat := do
   let i←p
-  congrFrom a b i t u
+  congrFrom g a b i t u
+
+/-- Transport an actual recursively compiled equation across locally
+certifiable equalities of its two endpoints. The emitted proof uses original
+transitivity/symmetry and original computation rules, not host Eq.mp. -/
+def transportEqRow (g : List Fm) (fuel : Nat) (t u a b : Tm)
+    (prem : Builder Nat) : Builder Nat := do
+  let p←prem
+  let l←proveComputation g fuel t a
+  let r←proveComputation g fuel b u
+  let q←emitRow (.trans g t a b) [l,p]
+  emitRow (.trans g t b u) [q,r]
+
+def inductionRow (g : List Fm) (p : Fm) (t : Tm) (k : Nat)
+    (base step : Builder Nat) : Builder Nat := do
+  let b←base
+  let s←step
+  emitRow (.induction g p t k) [b,s]
 
 /-- The decision procedure's materialized token acceptance yields actual
 constructive table data, not just an existential derivability statement. -/
@@ -71,21 +93,31 @@ private def tmSyntax (xs : Array Expr) (e : Expr) : TermElabM (TSyntax `term) :=
 
 /-- Inspect the actual checked model proof created by NatProof. No use is
 made of standard-model truth or the metatheorem of completeness here. -/
-private partial def proofRows (xs : Array Expr) (proof : Expr) : TermElabM (TSyntax `term) := do
+private partial def proofRows (xs : Array Expr) (proof : Expr)
+    (ctx : Array Expr := #[]) : TermElabM (TSyntax `term) := do
+  let gfs ← ctx.toList.reverse.mapM (fun h=>do
+    let f ← LeanToPRA.quoteFm xs (←inferType h)
+    exprToSyntax f)
+  let gs := gfs.toArray
+  let g ← `(([$gs,*] : List Fm))
+  let fuel := quote (pra.compactFuel.get (←getOptions))
+  if ctx.contains proof then
+    let p ← exprToSyntax (←LeanToPRA.quoteFm xs (←inferType proof))
+    return ← `(emitRow (.hyp $g $p) [])
   let proof := proof.headBeta
   let args := proof.getAppArgs
   match proof.getAppFn.constName? with
   | some ``Eq.refl | some ``rfl =>
     let (t,_) ← endpoints proof
     let t ← tmSyntax xs t
-    `(reflRow $t)
+    `(reflRow $g $t)
   | some ``Eq.symm =>
     let prem := args.back!
     let (t,u) ← endpoints prem
     let t ← tmSyntax xs t
     let u ← tmSyntax xs u
-    let p ← proofRows xs prem
-    `(symmRow $t $u $p)
+    let p ← proofRows xs prem ctx
+    `(symmRow $g $t $u $p)
   | some ``Eq.trans =>
     let a := args[args.size-2]!
     let b := args.back!
@@ -94,9 +126,9 @@ private partial def proofRows (xs : Array Expr) (proof : Expr) : TermElabM (TSyn
     let t ← tmSyntax xs t
     let u ← tmSyntax xs u
     let v ← tmSyntax xs v
-    let p ← proofRows xs a
-    let q ← proofRows xs b
-    `(transRow $t $u $v $p $q)
+    let p ← proofRows xs a ctx
+    let q ← proofRows xs b ctx
+    `(transRow $g $t $u $v $p $q)
   | some ``congrArg =>
     let prem := args.back!
     let (a,b) ← endpoints prem
@@ -105,8 +137,8 @@ private partial def proofRows (xs : Array Expr) (proof : Expr) : TermElabM (TSyn
     let b ← tmSyntax xs b
     let t ← tmSyntax xs t
     let u ← tmSyntax xs u
-    let p ← proofRows xs prem
-    `(congrRow $a $b $t $u $p)
+    let p ← proofRows xs prem ctx
+    `(congrRow $g $a $b $t $u $p)
   | some ``Aperture.PRA.Model.induction =>
     let motive := args[args.size-5]!
     let m ← inferType args.back!
@@ -114,25 +146,54 @@ private partial def proofRows (xs : Array Expr) (proof : Expr) : TermElabM (TSyn
       LeanToPRA.quoteFm (#[z]++xs) ((mkApp motive z).headBeta)
     let p ← exprToSyntax body
     let t ← tmSyntax xs args.back!
-    `(computeInduction [] 24 $p $t)
+    try
+      let baseExpr := args[args.size-3]!
+      let stepExpr := args[args.size-2]!
+      let base ← proofRows xs baseExpr ctx
+      let k := xs.size+1
+      let step ← withLocalDeclD `i m fun i =>
+        withLocalDeclD `ih ((mkApp motive i).headBeta) fun h =>
+          proofRows (xs.push (mkConst ``Nat.zero) |>.push i)
+            ((mkAppN stepExpr #[i,h]).headBeta) (ctx.push h)
+      logInfo "Compact PRA: recursively compiled actual induction premises"
+      `(inductionRow $g $p $t $(quote k) $base $step)
+    catch _ =>
+      logInfo "Compact PRA: local equational induction compilation fallback"
+      `(computeInduction $g $fuel $p $t)
   | some ``Aperture.PRA.addZ | some ``Aperture.PRA.addS
   | some ``Aperture.PRA.subZ | some ``Aperture.PRA.subS
   | some ``Aperture.PRA.predZ | some ``Aperture.PRA.predS =>
     let (t,u) ← endpoints proof
     let t ← tmSyntax xs t
     let u ← tmSyntax xs u
-    `(proveComputation [] 24 $t $u)
-  | some ``id => proofRows xs args.back!
+    `(proveComputation $g $fuel $t $u)
+  | some ``Eq.mpr | some ``Eq.mp =>
+    let prem := args.back!
+    let (a,b) ← endpoints prem
+    let (t,u) ← endpoints proof
+    let a ← tmSyntax xs a
+    let b ← tmSyntax xs b
+    let t ← tmSyntax xs t
+    let u ← tmSyntax xs u
+    let p ← proofRows xs prem ctx
+    `(transportEqRow $g $fuel $t $u $a $b $p)
+  | some ``of_eq_true =>
+    let (t,u) ← endpoints proof
+    let t ← tmSyntax xs t
+    let u ← tmSyntax xs u
+    `(proveComputation $g $fuel $t $u)
+  | some ``id => proofRows xs args.back! ctx
   | some n =>
     let entries := LeanToCalculus.artifactCache.getState (←getEnv)
     let some a := entries.find? (fun a=>a.backend==`PRA.NatCertificate && a.source.appendAfter "_nat_model"==n) |
       throwError "Compact PRA: no constructive row compiler for dependency {n}"
     let ts ← (args.extract 3 args.size).mapM (tmSyntax xs)
     let cert := mkIdent a.target
+    let q ← exprToSyntax (←LeanToPRA.quoteFm xs (←inferType proof))
     `(do
       match ←instantiateRoot ($cert).table [$ts,*] with
-      | some i=>pure i
-      | none=>emitRow (.trans [] .zero .zero .zero) [])
+      | some i=>if List.isEmpty $g then pure i else emitRow (.weaken [] $g $q) [i]
+      | none=>emitRow (.trans $g .zero .zero .zero) [])
   | none => throwError "Compact PRA: unsupported proof expression {proof}"
 
 /-- Evaluation is an untrusted compiler implementation. The resulting
