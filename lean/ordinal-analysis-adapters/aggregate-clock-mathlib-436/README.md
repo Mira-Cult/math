@@ -180,3 +180,7 @@ numericCofinalLower (g : Nat) :
 Thus the literal PR numeric notation carries the earlier proved exact
 cut order types and their cofinal lower bound. The upper same-grade
 source proof is not inferred merely from this host result.
+
+## Effective numerical notation dictionary
+
+Import `NumericAggregateCapabilities`. The executable PR checks `numericLegalBitPR` and `numericCompareBitPR` use the actual finite trace grammar, with both comparison operands required legal; all raw codes produce a bit. `numericEffectiveNotation` supplies the theory-neutral `EffectiveWellOrderedNotation` dictionary in the literal PR ABI. `numericOrderIsomorphism` identifies the legal carrier with the original ordinary trace cut. The order isomorphism is a host-level witness, not an assertion that its inverse is primitive recursive or a same-grade source derivation.
