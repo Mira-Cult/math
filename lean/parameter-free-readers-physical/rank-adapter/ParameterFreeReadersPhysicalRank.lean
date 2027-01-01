@@ -1,3 +1,4 @@
 import ParameterFreeReadersPhysicalRank.DirectPhysicalRank
 
 import ParameterFreeReadersPhysicalRank.CPS.PhysicalRank
+import ParameterFreeReadersPhysicalRank.CPS.PositiveObservation
