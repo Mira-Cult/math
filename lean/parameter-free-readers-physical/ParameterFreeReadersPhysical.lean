@@ -1,1 +1,2 @@
 import ParameterFreeReadersPhysical.GammaCertificate
+import ParameterFreeReadersPhysical.ConcretePhysicalAdequacy

@@ -1,4 +1,6 @@
 import GradedClocks.ClosedOpening.TypedFactor
+import GradedClocks.ClosedOpening.RawCompatibility
+import GradedClocks.ClosedOpening.StaticObservationExact
 import GradedClocks.ArrowFloor.Rule
 
 /-! Online closed-interface restriction of the actual graded physical clock. -/
