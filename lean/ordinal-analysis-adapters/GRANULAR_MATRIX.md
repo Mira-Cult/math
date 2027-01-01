@@ -316,7 +316,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Strength.ReflectionCalibration](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L20) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Strength.ProvablyTotalDominance](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L53) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Strength.NextStageDominance](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L60) | — | — | — | — | — | — | — | — | — | — | — | — |
-| [Strength.ReflectionProgression](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L104) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Strength.ReflectionProgression](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L104) | — | — | — | — | — | — | — | — | — | [✓ literal numerical Π₁](controlled-reflection-436/ControlledReflectionCapabilities/LiteralGradePi1Reflection.lean#L137) | — | — |
 | [Strength.LimitTheoryUnion](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L115) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Strength.StageFeasibility](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L130) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Strength.StageCoherence](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L136) | — | — | — | — | — | — | — | — | — | — | — | — |

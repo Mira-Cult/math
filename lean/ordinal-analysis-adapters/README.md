@@ -10,7 +10,7 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**240 independent capability IDs; 434 populated theory-profile cells.**
+**240 independent capability IDs; 435 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Mathematical evidence only | Refuted only | Total populated |
 |---|---:|---:|---:|---:|
@@ -23,7 +23,7 @@ requirements independently usable and comparable.
 | Π¹₁-CA₀ | 43 | 3 | 0 | 46 |
 | Π¹₁-CA + BI | 3 | 0 | 0 | 3 |
 | KP (BH benchmark) | 17 | 0 | 0 | 17 |
-| Zₖ / Zω clock | 39 | 1 | 2 | 42 |
+| Zₖ / Zω clock | 40 | 1 | 2 | 43 |
 | Zₖ / Zω Laver | 31 | 2 | 0 | 33 |
 | Zₖ / Zω collapse | 35 | 3 | 0 | 38 |
 
@@ -75,6 +75,12 @@ uses separately specified finite reflection extensions of the literal ACA₀
 proof calculus, with exact checker and totality meaning and actual later-stage
 proofs of each earlier reflection sentence. It is a distinct comparison
 profile, not an assertion of reflection progression for the graded clock.
+
+The [intrinsic graded Stock reflection progression](controlled-reflection-436/README.md)
+proves that every later grade proves the earlier grade's reflection sentence
+for the independently generated numerical Π₁ fragment, in literal bounded-matrix
+arithmetic syntax. Strict derivability inclusion follows by the original
+checker-specific incompleteness theorem. This scope is not blanket Π₂ reflection.
 
 ## Standard systems and representations
 

@@ -1,5 +1,6 @@
 import OrdinalAnalysis
 import GradedClockReflection
+import ControlledReflectionCapabilities.LiteralGradePi1Reflection
 
 /-! Thin capability records for actual graded-clock reflection.
 Existence of accepted Stock proof data and Prop-valued literal PRA

@@ -38,3 +38,36 @@ witnesses are `Arithmetical.formulaMeaning`, `fixedWidth`, `nextSort`,
 These instantiate existing contracts without adding another capability ID or
 asserting any executable accepted-proof printer. They passed strict Lean replay
 with standard axioms only, together with all original witness declarations.
+
+## Intrinsic finite-grade numerical Pi1 reflection progression
+
+The independent fragment consists of the universal PR nonacceptance
+sentences, one for each unary PR program q, with meaning
+`∀ n, q(n) ≠ 1`. The literal source consistency sentence uses precisely
+the original native contradiction checker for the given Stock grade.
+Its equivalence to uniform reflection on this fragment is a host theorem:
+a numerical counterexample to a represented sentence is witnessed in
+every source Henkin model, so a proof of that false sentence yields an
+actual Stock contradiction; conversely a contradiction proves the
+false constant-one nonacceptance sentence.
+
+`GradedClockReflection.Pi1Progression.progression` uses the actual
+controlled next-sort derivation and native consistency implication to
+promote this reflection at every later grade. `strictInclusion` combines
+this with the checked source-specific Gödel-II theorem and ordinary
+standard-model consistency, proving proper derivability inclusion at
+each pair of distinct ordered grades.
+
+`GradedClockReflection.Pi1Progression.Literal.progression` has the same
+contract for an arithmetic-only formula in the literal 0,S,+,× syntax:
+two universal binders (input and graph-witness bound), followed by the
+negation of the verified bounded graph matrix. Its equivalence to the
+original represented nonacceptance formula is checked in every source
+Henkin model and yields actual original-calculus derivability in both
+directions. The literal version has its own strictInclusion theorem.
+
+Both have exact scoped `progressionWitness` capability dictionaries,
+with no claimed weak base for the host-level contract. This is the
+independently specified generated numerical Pi1 fragment, not a claim
+of literal uniform reflection for arbitrary higher-order, all raw
+syntactic Pi1, or Pi2 formulas.
