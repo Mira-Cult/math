@@ -212,3 +212,15 @@ capture-safe type renaming and substitution, type pool and immediate
 beta-conversion edges, and finite formation shape coding have separate
 unconditional computability or primitive-recursiveness theorems.
 These do not yet prove computability of the entire emitted stage.
+
+The remaining local dependencies and joins are now closed:
+`AggregateStageTotality.actualOpenStageTermComputable` and
+`actualSemanticTermComputable` give unconditional Mathlib
+total-recursive computability of the original independently generated
+open stage and, more generally, semantic aggregate term at every grade,
+bound, depth, and finite signature. The actual ordered roster is
+preserved, including duplicates, and the right-associated join is
+computed without any semantic oracle or proof search. This concerns
+emitted terms; the additional traversal substitution, generated
+numerical comparator syntax and full proof-to-ordinal selector remain
+separate obligations.
