@@ -57,3 +57,7 @@ The older inlined `pureGClosed` is retained as a formation-checked
 implementation. The selected semantic and iteration results above apply
 specifically to `pureGCourseClosed`; no runtime equivalence of the two
 implementations is asserted.
+
+### Exact interactive rank of the fixed grade-zero G orbit
+
+`DecoratedDialogue` interprets the existing Church J tree with delayed query thunks. `DialogueRank` proves accessibility and exact actual selected quiet-graph rank; `CoherentDialogueRank` identifies this with the ordinary tag position. `GOrbitDialogue` supplies one closed grade-zero term whose actual query rank is the supremum of the concrete G iterates. `GradeZeroRawBridge` checks the original raw source typing and closed syntax; `GOrbitGradeBound.gOrbitRankStrict` proves the strict grade-two arithmetic ordinal bound by the actual source calibration. No enumeration of typed programs or proof search occurs in the dialogue.
