@@ -536,7 +536,7 @@ theorem isSucc_add_one (a : E0) : (a + 1).isSucc = true := by
 theorem fund_add_one (a : E0) (n : Nat) : fund (a + 1) n = a := by
   apply Subtype.ext
   change (fund (a + 1) n).val = a.val
-  simp only [fund, dif_neg (add_one_ne_zero a)]
+  simp only [fund, dite_eq_right (add_one_ne_zero a)]
   suffices ∀ x : RawE0, rawFund n (rawAdd x (.cons .zero .zero)) = x from this a.val
   intro x
   induction x with
@@ -571,14 +571,14 @@ theorem eq_fund_add_one_of_isSucc {a : E0} (hs : a.isSucc = true) :
   have hne : a ≠ 0 := by intro h; subst h; exact nomatch hs
   apply Subtype.ext
   change rawAdd (fund a 0).val (.cons .zero .zero) = a.val
-  simp only [fund, dif_neg hne]
+  simp only [fund, dite_eq_right hne]
   exact (isSuccRaw_eq_add_one a.val hs).1
 
 theorem fund_eq_fund_zero_of_isSucc {a : E0} (hs : a.isSucc = true) (n : Nat) :
     fund a n = fund a 0 := by
   have hne : a ≠ 0 := by intro h; subst h; exact nomatch hs
   apply Subtype.ext
-  simp only [fund, dif_neg hne]
+  simp only [fund, dite_eq_right hne]
   exact (isSuccRaw_eq_add_one a.val hs).2 n
 
 private theorem predSuccRaw_of_isSuccRaw : (x : RawE0) → isSuccRaw x = true →
@@ -663,7 +663,7 @@ private theorem append_step_lift {k : Nat} {x y : E0} (hs : Step k x y) :
         obtain ⟨eh, rh, hne⟩ := rawAppend_nonempty ρ eb rb
         rw [hne] at hv; cases hv
     have hval : (fund big k).val = rawAppend ρ (fund a k).val := by
-      simp only [fund, dif_neg hbig, dif_neg ha]
+      simp only [fund, dite_eq_right hbig, dite_eq_right ha]
       exact rawFund_rawAppend k ρ hav
     refine ⟨hval ▸ (fund big k).property, ?_⟩
     have hst : Step k (fund big k) big := .single hbig
@@ -700,11 +700,11 @@ private theorem omegaPow_step {k : Nat} {a b : E0} (hs : Step k a b) :
         have hpred : predSuccRaw (.cons ee er) = some (rawFund 0 (.cons ee er)) :=
           predSuccRaw_of_isSuccRaw (.cons ee er) hsucc_raw
         have hfund0_val : (fund d 0).val = rawFund 0 (.cons ee er) := by
-          simp only [fund, dif_neg hd, hdv]
+          simp only [fund, dite_eq_right hd, hdv]
         have hfk : fund d k = fund d 0 := fund_eq_fund_zero_of_isSucc hsucc k
         rw [hfk]
         have hwf : (fund (omegaPow d) k).val = repeatOmega (fund d 0).val (k + 1) := by
-          simp only [fund, dif_neg hwne]
+          simp only [fund, dite_eq_right hwne]
           change rawFund k (.cons d.val .zero) = repeatOmega (fund d 0).val (k + 1)
           rw [hfund0_val, hdv]
           simp only [rawFund, hpred]
@@ -733,7 +733,7 @@ private theorem omegaPow_step {k : Nat} {a b : E0} (hs : Step k a b) :
           predSuccRaw_of_not_isSuccRaw (.cons ee er) hnsucc
         have hwf : fund (omegaPow d) k = omegaPow (fund d k) := by
           apply Subtype.ext
-          simp only [fund, dif_neg hwne, dif_neg hd]
+          simp only [fund, dite_eq_right hwne, dite_eq_right hd]
           change rawFund k (.cons d.val .zero) = .cons (rawFund k d.val) .zero
           rw [hdv]
           simp only [rawFund, hpred]
@@ -755,11 +755,11 @@ private theorem fund_mono_step_raw (m : Nat) :
       let γ : E0 := ⟨rawFund 0 (.cons ee er),
         (rawFund_props 0 (.cons ee er) hecnf (fun h => nomatch h)).1⟩
       have hfm : (fund ⟨.cons (.cons ee er) .zero, hxcnf⟩ m).val = repeatOmega γ.val (m + 1) := by
-        simp only [fund, dif_neg hx, rawFund, hp]
+        simp only [fund, dite_eq_right hx, rawFund, hp]
         rfl
       have hfm1 : (fund ⟨.cons (.cons ee er) .zero, hxcnf⟩ (m + 1)).val =
           rawAppend (repeatOmega γ.val (m + 1)) (omegaPow γ).val := by
-        simp only [fund, dif_neg hx, rawFund, hp]
+        simp only [fund, dite_eq_right hx, rawFund, hp]
         exact repeatOmega_append_one γ.val (m + 1)
       have h1step : Step (m + 1) 0 (omegaPow γ) :=
         zero_step_of_ne_zero (m + 1) (omegaPow γ) (fun h => nomatch (congrArg Subtype.val h))
@@ -776,11 +776,11 @@ private theorem fund_mono_step_raw (m : Nat) :
       have he_ne : e ≠ 0 := fun h => nomatch (congrArg Subtype.val h)
       have hfm : fund ⟨.cons (.cons ee er) .zero, hxcnf⟩ m = omegaPow (fund e m) := by
         apply Subtype.ext
-        simp only [fund, dif_neg hx, dif_neg he_ne, rawFund, hp]
+        simp only [fund, dite_eq_right hx, dite_eq_right he_ne, rawFund, hp]
         rfl
       have hfm1 : fund ⟨.cons (.cons ee er) .zero, hxcnf⟩ (m + 1) = omegaPow (fund e (m + 1)) := by
         apply Subtype.ext
-        simp only [fund, dif_neg hx, dif_neg he_ne, rawFund, hp]
+        simp only [fund, dite_eq_right hx, dite_eq_right he_ne, rawFund, hp]
         rfl
       rw [hfm, hfm1]
       rcases fund_mono_step_raw m (.cons ee er) hecnf (fun h => nomatch h) with heq | hst
@@ -794,11 +794,11 @@ private theorem fund_mono_step_raw (m : Nat) :
     have htail_ne : tail ≠ 0 := fun h => nomatch (congrArg Subtype.val h)
     have hfm : (fund ⟨.cons e (.cons e2 r2), hxcnf⟩ m).val =
         rawAppend (.cons e .zero) (fund tail m).val := by
-      simp only [fund, dif_neg hx, dif_neg htail_ne, rawFund, rawAppend]
+      simp only [fund, dite_eq_right hx, dite_eq_right htail_ne, rawFund, rawAppend]
       rfl
     have hfm1 : (fund ⟨.cons e (.cons e2 r2), hxcnf⟩ (m + 1)).val =
         rawAppend (.cons e .zero) (fund tail (m + 1)).val := by
-      simp only [fund, dif_neg hx, dif_neg htail_ne, rawFund, rawAppend]
+      simp only [fund, dite_eq_right hx, dite_eq_right htail_ne, rawFund, rawAppend]
       rfl
     rcases fund_mono_step_raw m (.cons e2 r2) hrcnf (fun h => nomatch h) with heq | hst
     · refine .inl (Subtype.ext ?_)
@@ -1054,7 +1054,7 @@ theorem lt_fund_of_not_isSucc {a b : E0} {k : Nat}
     (hne : a ≠ 0) (hns : a.isSucc = false) (hlt : b < a) (hnorm : norm b ≤ k) :
     b < fund a k := by
   change RawE0.ltb b.val (fund a k).val = true
-  simp only [fund, dif_neg hne]
+  simp only [fund, dite_eq_right hne]
   exact raw_lt_fund_of_limit k a.val a.property (fun hv => hne (Subtype.ext hv)) hns
     b.val b.property hlt hnorm
 
