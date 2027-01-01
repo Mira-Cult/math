@@ -10,7 +10,7 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**238 independent capability IDs; 429 populated theory-profile cells.**
+**238 independent capability IDs; 431 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
@@ -23,7 +23,7 @@ requirements independently usable and comparable.
 | Π¹₁-CA₀ | 43 | 3 | 46 |
 | Π¹₁-CA + BI | 3 | 0 | 3 |
 | KP (BH benchmark) | 17 | 0 | 17 |
-| Zₖ / Zω clock | 36 | 1 | 37 |
+| Zₖ / Zω clock | 38 | 1 | 39 |
 | Zₖ / Zω Laver | 31 | 2 | 33 |
 | Zₖ / Zω collapse | 35 | 3 | 38 |
 
@@ -57,6 +57,12 @@ actually publishes the independently audited cut-free guarded proof tree
 for an original checked Stock input. Its terminal-normalization contract
 has a reachable finished state; it does not assert a cut-free proof in
 the original axiom-leaf grammar.
+
+The [guard-extended Stock equation fragment](guarded-stock-transport-436/README.md)
+transports each accepted closed numerical-equation proof to an actual
+published guarded normal certificate, reflecting the original equation.
+The original one-cut proof of 0+0=0 is a worked example; the original
+literal cut-free Stock obstruction is unchanged.
 
 ## Standard systems and representations
 

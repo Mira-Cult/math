@@ -168,8 +168,8 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Reduction.SourceContradictionPreserved](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L57) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.SourceInferenceCommutes](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L49) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.SourceJudgmentInjective](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L53) | — | — | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.SourceNormalizationReflected](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L85) | — | — | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.SourceTerminalLift](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L78) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Reduction.SourceNormalizationReflected](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L85) | — | — | — | — | — | — | — | — | — | [✓ guarded equation fragment](guarded-stock-transport-436/OrdinalAnalysisAdaptersGuardedStockTransport436/Profiles.lean#L31) | — | — |
+| [Reduction.SourceTerminalLift](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L78) | — | — | — | — | — | — | — | — | — | [✓ guarded equation fragment](guarded-stock-transport-436/OrdinalAnalysisAdaptersGuardedStockTransport436/Profiles.lean#L27) | — | — |
 | [Reduction.StepSimulationComplete](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L59) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.StepSimulationForward](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L52) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.StrictMachineDescent](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L208) | — | — | — | — | — | — | — | — | — | — | — | — |
