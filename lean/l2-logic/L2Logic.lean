@@ -66,3 +66,6 @@ import L2Logic.PRGraphScope
 import L2Logic.PRStopping
 
 import L2Logic.RelationPRComposition
+
+import L2Logic.NumberRenaming
+import L2Logic.RCA0NumberRenaming
