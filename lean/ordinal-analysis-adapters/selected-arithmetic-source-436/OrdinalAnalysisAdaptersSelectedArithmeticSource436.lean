@@ -1,1 +1,3 @@
 import OrdinalAnalysisAdaptersSelectedArithmeticSource436.TowerSentence
+import OrdinalAnalysisAdaptersSelectedArithmeticSource436.Legacy.ACACofinal
+import OrdinalAnalysisAdaptersSelectedArithmeticSource436.Legacy.NamedSafety

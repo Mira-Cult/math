@@ -1,1 +1,3 @@
 import ArithmeticCalculusL2.LexicalSyntax
+import ArithmeticCalculusL2.Normalization
+import ArithmeticCalculusL2.RawScopedParse

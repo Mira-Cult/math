@@ -41,3 +41,27 @@ selected compiler upper bound and exact reader rank interface are not changed.
 No selected-compiler cofinality is claimed as kernel-checked here.
 
 Build with Lean 4.36.0 and lake --wfail build.
+
+
+## Original least-set source representation
+
+The legacy modules prove literal ACA0 derivability of the exact original
+Stock well-order formula for every finite tower comparator. The arithmetic
+beta representation is not a substitute for the original source language.
+The proof uses arithmetic induction for membership of an arbitrary
+closed set and arithmetic comprehension of the graph's paired image,
+then proves the exact reserved-name formula equivalence for every PR
+description. The source pairing is literally (i+r)^2+i, with a checked
+injectivity proof in arithmetic, not the internal Cantor packing.
+
+* Legacy.Representation: legacyBetaEqvAt proves both source implications
+  for all primitive-recursive descriptions and arbitrary arities.
+* Legacy.WOParity: exact named/scoped/raw original WO syntax correspondence;
+  legacyWORawDerives carries a literal ACA0 derivation to actual original
+  Stock proof data with the independently checked arithmetic gate.
+* Legacy.ACACofinal: towerLegacyAdmitted gives an actual accepted original
+  Stock proof at every tower. Together with towerSup this supplies the
+  cofinal source family, not merely a cofinal abstract family of orders.
+  The selected compiler rank transfer is checked separately in the
+  original archived compiler ABI; no new proof of the compiler rank theorem
+  or its PA first-order source admission is asserted here.
