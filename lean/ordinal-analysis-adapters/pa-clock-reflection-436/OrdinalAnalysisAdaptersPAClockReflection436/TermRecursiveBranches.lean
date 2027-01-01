@@ -13,9 +13,8 @@ open scoped Aperture.PRA.Packed
 variable {M:Type} [Ops M] [Aperture.PRA.Model M] {k:Nat}
 attribute [local irreducible] graphTemplate directLawInstance
 
-def succSourceProof (d:GraphProofData succCtorPR)(cert:Nat)(o e n a child:PR k):PR k:=
+def succContextProof (d:GraphProofData succCtorPR)(cert:Nat)(o e g a child:PR k):PR k:=
   let t:=PR.comp succCtorPR (fun _=>a)
-  let g:=agreementContext o e n
   let u:=canonT a
   let p:=graphValueCode succCtorPR o (fun _=>a)
   let q:=termGraph o a e u
@@ -23,23 +22,21 @@ def succSourceProof (d:GraphProofData succCtorPR)(cert:Nat)(o e n a child:PR k):
   let law:=directLawInstance succDirectBody cert o (args4 (numeralAt a) e u (numeralAt t))
   ctxLaw2 g p q r (weakenCode g p (d.compile k o (fun _=>a))) child law
 
-theorem succSourceProofValid (d:GraphProofData succCtorPR)(cert:Nat)(o e n a child:PR k)(v:Fin k→M)
+theorem succContextProofValid (d:GraphProofData succCtorPR)(cert:Nat)(o e g a child:PR k)(v:Fin k→M)
     (hd:d.Valid)(hb:d.Bounded (eval o v))
     (hc:test checkedPR cert (encodeFormula (positionalLaw succDirectBody))=1)
     (hbound:lit (formCode (positionalLaw succDirectBody))<ₚeval o v)
-    (he:LowTerm o e v)(hu:LowTerm o (canonT a) v)
-    (hchild:VProof (eval child v) (eval (termSourceGoal o a e (agreementContext o e n)) v)):
-    VProof (eval (succSourceProof d cert o e n a child) v)
-      (eval (mkImp (agreementContext o e n) (termGraph o (PR.comp succCtorPR (fun _=>a)) e (mkSucc (canonT a)))) v):=by
+    (he:LowTerm o e v)(hu:LowTerm o (canonT a) v)(hg:VForm (eval g v))
+    (hchild:VProof (eval child v) (eval (termSourceGoal o a e g) v)):
+    VProof (eval (succContextProof d cert o e g a child) v)
+      (eval (mkImp g (termGraph o (PR.comp succCtorPR (fun _=>a)) e (mkSucc (canonT a)))) v):=by
   let t:=PR.comp succCtorPR (fun _=>a)
-  let g:=agreementContext o e n
   let u:=canonT a
   let p:=graphValueCode succCtorPR o (fun _=>a)
   let q:=termGraph o a e u
   let r:=termGraph o t e (mkSucc u)
   let xs:=args4 (numeralAt a) e u (numeralAt t)
   let law:=directLawInstance succDirectBody cert o xs
-  have hg:=agreementContextValid o e n v he.1
   have hp:VForm (eval p v):=graphNumeralValid _ _ _ _ _
   have hq:=termGraphValid o a e u v he.1 hu.1
   have hr:=termGraphValid o t e (mkSucc u) v he.1 (validSucc _ _ hu.1)
@@ -68,10 +65,9 @@ theorem arithmeticTermProofValid (mul:Bool)(cert:Nat)(o u w:PR k)(v:Fin k→M)
   rw [eq0,eq1] at h
   exact h
 
-def binarySourceProof (mul:Bool)(d:GraphProofData (binaryCtorPR mul))(cert arithCert:Nat)
-    (o e n a b childa childb:PR k):PR k:=
+def binaryContextProof (mul:Bool)(d:GraphProofData (binaryCtorPR mul))(cert arithCert:Nat)
+    (o e g a b childa childb:PR k):PR k:=
   let t:=PR.comp (binaryCtorPR mul) (args2 a b)
-  let g:=agreementContext o e n
   let u:=canonT a
   let w:=canonT b
   let out:=arithmeticOutput mul u w
@@ -88,21 +84,20 @@ def binarySourceProof (mul:Bool)(d:GraphProofData (binaryCtorPR mul))(cert arith
   let hqrs:=ctxAndProof g q (mkAnd r s) childa hrs
   ctxLaw2 g p (mkAnd q (mkAnd r s)) z hp hqrs law
 
-theorem binarySourceProofValid (mul:Bool)(d:GraphProofData (binaryCtorPR mul))(cert arithCert:Nat)
-    (o e n a b childa childb:PR k)(v:Fin k→M)
+theorem binaryContextProofValid (mul:Bool)(d:GraphProofData (binaryCtorPR mul))(cert arithCert:Nat)
+    (o e g a b childa childb:PR k)(v:Fin k→M)
     (hd:d.Valid)(hb:d.Bounded (eval o v))
     (hc:test checkedPR cert (encodeFormula (positionalLaw (binaryTermDirectBody mul)))=1)
     (hbound:lit (formCode (positionalLaw (binaryTermDirectBody mul)))<ₚeval o v)
     (ha:test checkedPR arithCert (encodeFormula (arithmeticGraphLaw mul))=1)
     (hab:lit (formCode (arithmeticGraphLaw mul))<ₚeval o v)
-    (he:LowTerm o e v)(hu:LowTerm o (canonT a) v)(hw:LowTerm o (canonT b) v)
-    (hca:VProof (eval childa v) (eval (termSourceGoal o a e (agreementContext o e n)) v))
-    (hcb:VProof (eval childb v) (eval (termSourceGoal o b e (agreementContext o e n)) v)):
-    VProof (eval (binarySourceProof mul d cert arithCert o e n a b childa childb) v)
-      (eval (mkImp (agreementContext o e n) (termGraph o (PR.comp (binaryCtorPR mul) (args2 a b)) e
+    (he:LowTerm o e v)(hu:LowTerm o (canonT a) v)(hw:LowTerm o (canonT b) v)(hg:VForm (eval g v))
+    (hca:VProof (eval childa v) (eval (termSourceGoal o a e g) v))
+    (hcb:VProof (eval childb v) (eval (termSourceGoal o b e g) v)):
+    VProof (eval (binaryContextProof mul d cert arithCert o e g a b childa childb) v)
+      (eval (mkImp g (termGraph o (PR.comp (binaryCtorPR mul) (args2 a b)) e
         (arithmeticOutput mul (canonT a) (canonT b)))) v):=by
   let t:=PR.comp (binaryCtorPR mul) (args2 a b)
-  let g:=agreementContext o e n
   let u:=canonT a
   let w:=canonT b
   let out:=arithmeticOutput mul u w
@@ -113,7 +108,6 @@ theorem binarySourceProofValid (mul:Bool)(d:GraphProofData (binaryCtorPR mul))(c
   let z:=termGraph o t e out
   let xs:=args7 (numeralAt a) (numeralAt b) e u w (numeralAt t) out
   let law:=directLawInstance (binaryTermDirectBody mul) cert o xs
-  have hg:=agreementContextValid o e n v he.1
   have hp:VForm (eval p v):=graphNumeralValid _ _ _ _ _
   have hq:=termGraphValid o a e u v he.1 hu.1
   have hr:=termGraphValid o b e w v he.1 hw.1
@@ -137,5 +131,37 @@ theorem binarySourceProofValid (mul:Bool)(d:GraphProofData (binaryCtorPR mul))(c
   have hrs:=andCodeValid r s v hr hs
   have hQRS:=ctxAndValid g q (mkAnd r s) childa _ v hg hq hrs hca hRS
   exact ctxLaw2Valid g p _ z _ _ law v hg hp (andCodeValid q _ v hq hrs) hz hP hQRS hl
+def succSourceProof (d:GraphProofData succCtorPR)(cert:Nat)(o e n a child:PR k):PR k:=
+  succContextProof d cert o e (agreementContext o e n) a child
+
+theorem succSourceProofValid (d:GraphProofData succCtorPR)(cert:Nat)(o e n a child:PR k)(v:Fin k→M)
+    (hd:d.Valid)(hb:d.Bounded (eval o v))
+    (hc:test checkedPR cert (encodeFormula (positionalLaw succDirectBody))=1)
+    (hbound:lit (formCode (positionalLaw succDirectBody))<ₚeval o v)
+    (he:LowTerm o e v)(hu:LowTerm o (canonT a) v)
+    (hchild:VProof (eval child v) (eval (termSourceGoal o a e (agreementContext o e n)) v)):
+    VProof (eval (succSourceProof d cert o e n a child) v)
+      (eval (mkImp (agreementContext o e n) (termGraph o (PR.comp succCtorPR (fun _=>a)) e (mkSucc (canonT a)))) v):=by
+  exact succContextProofValid d cert o e _ a child v hd hb hc hbound he hu (agreementContextValid o e n v he.1) hchild
+
+def binarySourceProof (mul:Bool)(d:GraphProofData (binaryCtorPR mul))(cert arithCert:Nat)
+    (o e n a b childa childb:PR k):PR k:=
+  binaryContextProof mul d cert arithCert o e (agreementContext o e n) a b childa childb
+
+theorem binarySourceProofValid (mul:Bool)(d:GraphProofData (binaryCtorPR mul))(cert arithCert:Nat)
+    (o e n a b childa childb:PR k)(v:Fin k→M)
+    (hd:d.Valid)(hb:d.Bounded (eval o v))
+    (hc:test checkedPR cert (encodeFormula (positionalLaw (binaryTermDirectBody mul)))=1)
+    (hbound:lit (formCode (positionalLaw (binaryTermDirectBody mul)))<ₚeval o v)
+    (ha:test checkedPR arithCert (encodeFormula (arithmeticGraphLaw mul))=1)
+    (hab:lit (formCode (arithmeticGraphLaw mul))<ₚeval o v)
+    (he:LowTerm o e v)(hu:LowTerm o (canonT a) v)(hw:LowTerm o (canonT b) v)
+    (hca:VProof (eval childa v) (eval (termSourceGoal o a e (agreementContext o e n)) v))
+    (hcb:VProof (eval childb v) (eval (termSourceGoal o b e (agreementContext o e n)) v)):
+    VProof (eval (binarySourceProof mul d cert arithCert o e n a b childa childb) v)
+      (eval (mkImp (agreementContext o e n) (termGraph o (PR.comp (binaryCtorPR mul) (args2 a b)) e
+        (arithmeticOutput mul (canonT a) (canonT b)))) v):=by
+  exact binaryContextProofValid mul d cert arithCert o e _ a b childa childb v hd hb hc hbound ha hab he hu hw
+    (agreementContextValid o e n v he.1) hca hcb
 #print axioms binarySourceProofValid
 end PALogic.Spec.PA.NumericSyntax.SigmaReceipt.Model
