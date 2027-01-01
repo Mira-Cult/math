@@ -102,3 +102,37 @@ is its accepted literal Stock proof for the full numerical
 **traversal receipt order**, not yet the open structural order with
 arbitrary inputs or its ordinary indexed collapse. Those relative
 operator and fixed-point transfers require separate justification.
+
+### Exact standard-model open traversal coordinates
+
+Import `OpenTraversalCheck` for the full coupled simulation. The marked
+runtime records the designated atom explicitly and erases it to either
+zero (the baseline) or the original inert open evaluator marker.
+`Run.markedEval` simultaneously proves actual marked evaluation and erased
+selected traversal, without conflating a marked atom with an ordinary
+constructor. `openStageTraversalRealizes` connects the exact synthesized
+open stage and its actual typed traversal; `ShapeTraversal.observe` and
+`ShapeTraversal.child` handle all constructor tags (including terminal 6)
+and each actual numerical indexed child. The new literal PR
+`openCanonicalTag` extends the existing canonical tag observations by 6.
+The existing canonical child receipt checker is unchanged.
+`ActualNode.childStrict` proves strict descent of each actual constructor
+child in the same literal traversal KB relation proved well-founded by
+`openStageTraversalStock` at Z_(g+2).
+
+`actualStageTraceExact` identifies the same structural address in both
+receipt presentations for every fixed successful open stage:
+```lean
+actualStageTraceExact {g b k : Nat} {t : Term}
+    (ht : openStageTraversal g b=some t) (a : Address) :
+    TraceAdmits k (code t) a ↔ StageAdmits g b k a
+``
+Thus the two standard-model presentations have identical structural
+coordinates, comparison and input-atom supports/relabelling, even though
+their receipt numbers can differ. `traceCheckExact` supplies a checked
+bounded executable admission test with eventual acceptance for every
+valid coordinate. This is a Lean executable Bool checker, not yet a
+literal PR AST for the full open flat receipt checker. The source
+receipt order proof already exists; arbitrary-input WOP and the
+same-grade source proof of the ordinary indexed collapse itself require
+further object-level transfer. No uniform across-cutoff proof is claimed.
