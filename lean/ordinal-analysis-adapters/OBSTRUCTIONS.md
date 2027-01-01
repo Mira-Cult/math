@@ -53,3 +53,45 @@ This is not an impossibility theorem for traditional collapsing notations: separ
 The [reverse-certificate witness](https://github.com/Mira-Cult/math/blob/c8eef63e388c7ce891d7999d89f0af5ad53aed67/lean/ordinal-analysis-examples/OrdinalAnalysisExamples/ReverseCertificate.lean) derives PR local record generation from fixed code and PR timing bounds, hence a literal PR descending map under syntactic certificate acceptance and exact program selection. The object-PRA proof of those syntactic premises and the resulting implication is a separate obligation. In contrast, [the older global-prefix record implementation](https://github.com/Mira-Cult/math/blob/d5d807ece6dfdce7e6d9170ed5d34625c86779df/lean/ordinal-analysis-examples/OrdinalAnalysisExamples/ListingGlobalRecordObstruction.lean) cannot have a PR valid-record generator even in a single fixed block if the whole enumerated interpreter is non-PR. That difference is an actual representation issue, not a matter of calling arbitrary recursive evaluation primitive recursive.
 
 Uniform well-order reflection for the actual certified presentations also implies well-foundedness of the listing by stabilization of the numerical block index. Thus relative justification, order comparison, rank selection and computable descent need their concrete parameters and independent mathematical motivation. They are not by themselves a proof of intrinsic ordinal structure.
+
+**Finite-support normal dilator control (Lean checked).** A nonconstant
+natural operation with arbitrary finite supports is not sufficient either.
+For any relational linear order R, define
+`D_R(X) = R + ω^X`, using the finite nonincreasing exponent-word
+presentation of ω^X. On embeddings f:X→Y it acts by identity on R and
+by applying f to each exponent in the right summand. A left-summand
+element has empty support; a right-summand element has its actual finite
+list of exponents as support. Both the naturality and exact image
+condition hold on arbitrary linear orders (not only well-orders), and
+the right summand genuinely depends on X, with supports of unbounded
+finite cardinality. If R is well founded, the ordinal function
+ξ↦otp(R)+ω^ξ is strictly increasing and continuous at nonzero limits.
+Conversely, preservation of well-foundedness implies that R is well
+founded, since R embeds as an initial segment of every D_R(X).
+
+The [literal Lean negative control](../ordinal-analysis-examples/OrdinalAnalysisExamples/PrefixDilator.lean)
+constructs the actual DilatorSpec, initial-segment embedding, support
+equalities for both summands, naturality, and the equivalence
+`Nonempty (DilatorSpec (withPrefix R)) ↔ WellFounded R.lt`.
+Even changing R along an arbitrary order embedding gives a natural
+functor embedding; composition is exact. These are genuine positive
+instances of the structural contracts, not placeholders.
+
+Apply the construction to the certified-order listing cuts L_d. Each
+fixed d has a source proof of preservation in any target which proves
+WO(L_d) and the ordinary uniform exponentiation WOP. In particular this
+applies to the full finite-order arithmetic theories. The resulting
+family is uniformly presented, with strict coherent natural embeddings
+induced by the cut inclusions. At X=0 the value is otp(L_d)+1; its
+supremum is exactly α_T. The initial cut of D_{L_d}(0) given by its left
+summand is literally L_d; these left cuts, not the full augmented
+D_{L_d}(0), have coherent initial inclusions. No single target proof of
+uniform preservation for all d is claimed: it would imply uniform
+well-foundedness of the lists and contradict the calibrated ceiling.
+
+This exposes a different weakness from the opaque lookup example:
+even genuine ordinary normality, natural embeddings, and exact finite
+support allow the strength to be hidden in a family of nullary trace
+labels. One must independently specify and audit the origin of those
+labels (and any external index families), not merely require a real
+finite-support functor.
