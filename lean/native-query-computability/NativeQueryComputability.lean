@@ -15,3 +15,5 @@ import NativeQueryComputability.SourceEventPrune
 import NativeQueryComputability.LegacyOracle
 
 import NativeQueryComputability.SourceClosedExact
+import NativeQueryComputability.FormulaMachineExact
+import NativeQueryComputability.GeneratedCutFormulaComputability
