@@ -12,3 +12,4 @@ import GradedClockReflection.Width
 import GradedClockReflection.AbsoluteThreshold
 import GradedClockReflection.WidthSpecialization
 import GradedClockReflection.LiteralWidth
+import GradedClockReflection.Arithmetic

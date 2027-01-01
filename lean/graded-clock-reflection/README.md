@@ -44,9 +44,15 @@ adapters.
   union sentence is true, unproved and unrefuted in the recursive union.
   All these are unconditional ambient theorems.
 
-The represented computation uses the source's existing
-least-relation PR formula; no syntactically arithmetical Π₂ formula bridge
-is claimed here.
+The arithmetic adapter preserves that exact PR computation while replacing the
+least-relation representation by an independently verified literal normalized
+arithmetical Π₂ formula in the original 0,S,+,× language. See the
+[arithmetic graph library](../finite-order-analysis/FiniteOrderAnalysis/ArithmeticGraph/README.md).
+Arithmetic.fixedWidth, strictThreshold, absoluteThreshold, and
+absoluteNoUnion transfer the original checker endpoints to that formula;
+standardMeaning identifies the exact numerical matrix in standard semantics.
+The bounded matrix uses the ordinary order abbreviation, expanded in raw Fm.
+No proof-code printer or PRA proof of the arithmetical transcription is asserted.
 
 ## Verification
 
