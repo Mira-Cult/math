@@ -174,7 +174,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Reduction.StepSimulationForward](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L52) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.StrictMachineDescent](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L208) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.TerminalJudgmentPreserved](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L127) | — | — | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.TerminalNormalization](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L121) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Reduction.TerminalNormalization](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L121) | — | — | — | — | — | — | — | — | — | [✓ guarded normalizer](guarded-controller-436/OrdinalAnalysisAdaptersGuardedController436/Profile.lean#L33) | — | — |
 | [Reduction.TerminalZero](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L20) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.ValidityPreservation](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L157) | — | — | — | — | — | — | — | — | — | — | — | — |
 

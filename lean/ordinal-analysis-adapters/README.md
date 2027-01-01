@@ -10,7 +10,7 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**238 independent capability IDs; 428 populated theory-profile cells.**
+**238 independent capability IDs; 429 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
@@ -23,7 +23,7 @@ requirements independently usable and comparable.
 | Π¹₁-CA₀ | 43 | 3 | 46 |
 | Π¹₁-CA + BI | 3 | 0 | 3 |
 | KP (BH benchmark) | 17 | 0 | 17 |
-| Zₖ / Zω clock | 35 | 1 | 36 |
+| Zₖ / Zω clock | 36 | 1 | 37 |
 | Zₖ / Zω Laver | 31 | 2 | 33 |
 | Zₖ / Zω collapse | 35 | 3 | 38 |
 
@@ -51,6 +51,12 @@ an accepted literal Π¹₁-CA₀ well-ordering proof for the exact all-play
 numerical order at every fixed external level and width. Its named-base
 `ObjectWF` witness includes the literal comparator's meaning; it is not
 a uniform object assertion over all levels and widths.
+
+The [guarded ordinary controller](guarded-controller-436/README.md)
+actually publishes the independently audited cut-free guarded proof tree
+for an original checked Stock input. Its terminal-normalization contract
+has a reachable finished state; it does not assert a cut-free proof in
+the original axiom-leaf grammar.
 
 ## Standard systems and representations
 
