@@ -10,15 +10,15 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**222 independent capability IDs; 406 populated theory-profile cells.**
+**223 independent capability IDs; 409 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
 | PRA | 18 | 0 | 18 |
-| PA (ε₀) | 46 | 3 | 49 |
+| PA (ε₀) | 47 | 3 | 50 |
 | RCA₀ | 40 | 3 | 43 |
 | WKL₀ | 40 | 3 | 43 |
-| ACA₀ | 52 | 3 | 55 |
+| ACA₀ | 53 | 4 | 57 |
 | ATR₀ | 40 | 3 | 43 |
 | Π¹₁-CA₀ | 41 | 3 | 44 |
 | Π¹₁-CA + BI | 3 | 0 | 3 |

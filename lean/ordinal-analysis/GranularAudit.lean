@@ -164,3 +164,6 @@ set_option warningAsError true
 
 #print axioms OrdinalAnalysis.Capability.Notation.FirstOrderOrdinalSemantics.eval_exact
 #print axioms OrdinalAnalysis.Capability.Justification.ObjectOperatorPreservation.toHost
+
+#print axioms OrdinalAnalysis.Capability.Operator.GroundBasisExpansion.translate_exact
+#print axioms OrdinalAnalysis.Capability.Operator.GroundBasisExpansion.noEscape

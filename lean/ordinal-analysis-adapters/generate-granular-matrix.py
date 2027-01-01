@@ -487,10 +487,12 @@ for col in ["PA","ACA"]:
     evidence("Notation.IntrinsicOperatorGeneration",col,exact_laver(pa_intrinsic,"intrinsic").replace("[✓]","[✓ CNF grammar]"))
     evidence("Notation.SymbolicComparison",col,exact_laver(pa_intrinsic,"omegaPlusFinite").replace("[✓]","[✓ ω+n<ω²]"))
     theory[("Notation.OrderIsomorphism",col)] += " / "+exact_laver(pa_intrinsic,"canonicalIso").replace("[✓]","[✓ canonical terms]")
+evidence("Justification.ObjectOperatorPreservation","ACA",paper("https://doi.org/10.1016/0168-0072(94)90076-0").replace("[●]","[● ω^X]"))
 pa_conventional="pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean"
 for col in ["PA","ACA"]:
     evidence("Notation.FirstOrderOrdinalSemantics",col,exact_laver(pa_conventional,"firstOrderOrdinalSemantics").replace("[✓]","[✓ ordinary 0,+,ω^]"))
     evidence("Calibration.FirstOrderLeastClosure",col,exact_laver(pa_conventional,"epsilonLeastClosure").replace("[✓]","[✓ ε₀]"))
+    evidence("Operator.GroundBasisExpansion",col,exact_laver(pa_conventional,"doubledExpansion").replace("[✓]","[✓ derived op]"))
 pa_towers="pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean"
 for col in ["PA","ACA"]:
     evidence("Notation.InitialSegmentExhaustion",col,exact_laver(pa_towers,"e0TowerExhaustion"))

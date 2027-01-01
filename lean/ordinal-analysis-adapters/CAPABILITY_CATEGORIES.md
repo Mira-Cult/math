@@ -2,7 +2,7 @@
 
 This is an editorial classification for comparing substantially different ordinal analyses, not a theorem that every other field is dispensable. Each ID is still a separately typed contract. Classifications may change as the interface is refined.
 
-Of 222 contracts: 119 general mathematical or proof-theoretic goals; 70 reusable implementation and formalization laws; 33 contracts tied to the chosen operational protocol.
+Of 223 contracts: 120 general mathematical or proof-theoretic goals; 70 reusable implementation and formalization laws; 33 contracts tied to the chosen operational protocol.
 
 The mathematical group includes optional research directions such as higher order operators and optimal information strategies, as well as familiar criteria such as weak-base descent and exact calibration. It is not a checklist that every legitimate ordinal analysis must satisfy.
 
@@ -17,10 +17,10 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Calibration | 16 | 0 | 0 |
 | Realization | 10 | 24 | 6 |
 | Strategy | 8 | 0 | 0 |
-| Operator | 15 | 0 | 0 |
+| Operator | 16 | 0 | 0 |
 | Resource | 0 | 0 | 5 |
 | Strength | 2 | 0 | 0 |
-| **Total** | 119 | 70 | 33 |
+| **Total** | 120 | 70 | 33 |
 
 ## Individual classifications
 
@@ -241,6 +241,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Operator.OperatorSupportExactRange | Mathematical |
 | Operator.OperatorSupportNatural | Mathematical |
 | Operator.WellOrderPreservation | Mathematical |
+| Operator.GroundBasisExpansion | Mathematical |
 | Resource.HistoryCostAttained | Protocol |
 | Resource.HistoryCostUpper | Protocol |
 | Resource.StaticWidth | Protocol |

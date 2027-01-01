@@ -76,6 +76,76 @@ theorem Capability.Notation.FirstOrderOrdinalSemantics.eval_exact
       funext i
       exact ih i
 
+/-- Variables for the argument positions of a source symbol, transported
+to the nominated target sorts. Repeated use of a variable in an expansion
+is permitted, but no additional semantic input is introduced. -/
+abbrev FirstOrderOrdinalBasis.ArgumentVariables
+    {G H : OperatorSignature} (sortMap : Fin G.sortCount → Fin H.sortCount)
+    (f : G.Symbol) (s : Fin H.sortCount) :=
+  { i : Fin (G.spec f).input.length // sortMap ((G.spec f).input.get i) = s }
+
+/-- The only admissible retyping of an actual ground value is transport
+along equality of ground sorts. In particular, an arbitrary rank-valued
+encoding of natural numbers cannot be hidden in the sort map. -/
+def FirstOrderOrdinalBasis.transportValue
+    {G H : OperatorSignature} {Rank : Type v}
+    (B : FirstOrderOrdinalBasis G Rank) (C : FirstOrderOrdinalBasis H Rank)
+    (sortMap : Fin G.sortCount → Fin H.sortCount)
+    (sortExact : ∀ s, C.sort (sortMap s) = B.sort s)
+    (s : Fin G.sortCount) (a : B.interpretation.Value s) :
+      C.interpretation.Value (sortMap s) :=
+  cast (congrArg (fun k => Option (OrdinalGroundSort.Value Rank k)) (sortExact s).symm) a
+
+/-- A relative syntactic explanation of every proposed primitive using the
+fixed, independently selected target basis. The exact law is on all ground
+arguments, including partial ones. Unlike merely asserting first-order
+factorization, this does not allow arbitrary new black-box operations
+relative to the nominated basis. It is not an absolute naturalness test. -/
+structure Capability.Operator.GroundBasisExpansion
+    {G H : OperatorSignature} {Rank : Type v}
+    (B : FirstOrderOrdinalBasis G Rank) (C : FirstOrderOrdinalBasis H Rank)
+    (sortMap : Fin G.sortCount → Fin H.sortCount)
+    (sortExact : ∀ s, C.sort (sortMap s) = B.sort s) where
+  expand : (f : G.Symbol) →
+    OpenOperatorTerm H (FirstOrderOrdinalBasis.ArgumentVariables sortMap f)
+      (sortMap (G.spec f).output)
+  exact : ∀ f args,
+    B.transportValue C sortMap sortExact (G.spec f).output (B.primitive f args) =
+      C.interpretation.evalOpen
+        (fun k (x : FirstOrderOrdinalBasis.ArgumentVariables sortMap f k) => x.property ▸ B.transportValue C sortMap sortExact
+          ((G.spec f).input.get x.val) (args x.val)) (expand f)
+
+namespace Capability.Operator.GroundBasisExpansion
+variable {G H : OperatorSignature} {Rank : Type v}
+variable {B : FirstOrderOrdinalBasis G Rank} {C : FirstOrderOrdinalBasis H Rank}
+variable {sortMap : Fin G.sortCount → Fin H.sortCount}
+variable {sortExact : ∀ s, C.sort (sortMap s) = B.sort s}
+variable (E : GroundBasisExpansion B C sortMap sortExact)
+
+def translate {s : Fin G.sortCount} : OperatorTerm G s → OperatorTerm H (sortMap s)
+  | .var x => nomatch x
+  | .app f args => (E.expand f).subst
+      (fun {k} (x : FirstOrderOrdinalBasis.ArgumentVariables sortMap f k) => x.property ▸ translate (args x.val))
+
+/-- Relative expansion compiles every closed term, not merely each named
+operation in isolation. Its value is unchanged, with no semantic retyping
+beyond the declared equal ground sorts. -/
+theorem translate_exact {s : Fin G.sortCount} (t : OperatorTerm G s) :
+    B.transportValue C sortMap sortExact s (B.interpretation.eval t) =
+      C.interpretation.eval (E.translate t) := by
+  induction t with
+  | var x => exact nomatch x
+  | app f args ih =>
+    simp only [translate,OperatorInterpretation.eval,OperatorInterpretation.evalOpen]
+    rw [E.exact, C.interpretation.eval_subst]
+    congr
+    funext k x
+    rcases x with ⟨i,eq⟩
+    subst k
+    exact ih i
+
+end Capability.Operator.GroundBasisExpansion
+
 /-- Closure of the independently nominated sorted domains at a boundary.
 The domains may include large auxiliary ordinal sorts, as in traditional
 collapsing systems. Undefined primitive results impose no obligation. -/
@@ -86,6 +156,35 @@ def FirstOrderOrdinalBasis.ClosedAt {G : OperatorSignature} {Rank : Type v}
   ∀ f args a,
     (∀ i x, args i = some x → cut ((G.spec f).input.get i) bound x) →
     B.primitive f args = some a → cut (G.spec f).output bound a
+
+/-- Structural induction on the actual finite syntax of a closed term.
+Hence a sublanguage obtained by exact basis expansion cannot escape any
+closed boundary of the accepted basis. -/
+theorem FirstOrderOrdinalBasis.closedEval
+    {G : OperatorSignature} {Rank : Type v} {B : FirstOrderOrdinalBasis G Rank}
+    {cut : (s : Fin G.sortCount) → Rank → OrdinalGroundSort.Value Rank (B.sort s) → Prop}
+    {bound : Rank} (h : B.ClosedAt cut bound)
+    {s : Fin G.sortCount} (t : OperatorTerm G s) (a : OrdinalGroundSort.Value Rank (B.sort s)) :
+    B.interpretation.eval t = some a → cut s bound a := by
+  induction t with
+  | var x => exact nomatch x
+  | app f args ih =>
+    intro ha
+    exact h f (fun i=>B.interpretation.eval (args i)) a (fun i x hx=>ih i x hx) ha
+
+theorem Capability.Operator.GroundBasisExpansion.noEscape
+    {G H : OperatorSignature} {Rank : Type v}
+    {B : FirstOrderOrdinalBasis G Rank} {C : FirstOrderOrdinalBasis H Rank}
+    {sortMap : Fin G.sortCount → Fin H.sortCount}
+    {sortExact : ∀ s, C.sort (sortMap s) = B.sort s}
+    (E : Capability.Operator.GroundBasisExpansion B C sortMap sortExact)
+    {cut : (s : Fin H.sortCount) → Rank → OrdinalGroundSort.Value Rank (C.sort s) → Prop}
+    {bound : Rank} (h : C.ClosedAt cut bound)
+    {s : Fin G.sortCount} (t : OperatorTerm G s) (a : OrdinalGroundSort.Value Rank (C.sort (sortMap s))) :
+    B.transportValue C sortMap sortExact s (B.interpretation.eval t)=some a →
+      cut (sortMap s) bound a := by
+  rw [E.translate_exact t]
+  exact FirstOrderOrdinalBasis.closedEval h (E.translate t) a
 
 /-- The claimed ordinal is the least boundary whose domains are closed
 under the nominated first-order primitives. Unlike a rank supremum this
@@ -121,5 +220,7 @@ theorem Capability.Justification.ObjectOperatorPreservation.toHost
   H.meaning.exact.mp (sound.sound H.derivation.proof formula H.derivation.accepted)
 
 #print axioms Capability.Notation.FirstOrderOrdinalSemantics.eval_exact
+#print axioms Capability.Operator.GroundBasisExpansion.translate_exact
+#print axioms Capability.Operator.GroundBasisExpansion.noEscape
 #print axioms Capability.Justification.ObjectOperatorPreservation.toHost
 end OrdinalAnalysis

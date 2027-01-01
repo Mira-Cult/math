@@ -110,6 +110,45 @@ theorem epsilonLeastClosure :
       | succ n ih => rw [Function.iterate_succ_apply']; exact pow _ ih
     exact (not_lt_of_ge (le_of_lt (hi n))) hn
 
+/-- A genuinely derived primitive, a ↦ ω^(a+a), expands to the fixed
+ordinary basis; it is not a fresh opaque ordinal-valued operation. -/
+abbrev doubledSignature : OperatorSignature where
+  sortCount := 1
+  symbols := [⟨[],0⟩,⟨[0],0⟩]
+
+abbrev doubledBasis : FirstOrderOrdinalBasis doubledSignature Ordinal.{0} where
+  sort _ := .ordinal
+  primitive f args := by
+    revert args
+    refine Fin.cases ?_ (fun f' => ?_) f
+    · intro _; exact some 0
+    · refine Fin.cases ?_ (fun i => Fin.elim0 i) f'
+      intro args
+      exact (args ⟨0, by decide⟩).map (fun a => ω ^ (a+a))
+
+abbrev doubledSortMap : Fin doubledSignature.sortCount → Fin signature.sortCount := fun _ => 0
+
+def doubledExpansion :
+    Capability.Operator.GroundBasisExpansion doubledBasis conventionalBasis doubledSortMap (fun _ => rfl) where
+  expand f := by
+    refine Fin.cases ?_ (fun f' => ?_) f
+    · exact zero
+    · refine Fin.cases ?_ (fun i => Fin.elim0 i) f'
+      let x : Term (FirstOrderOrdinalBasis.ArgumentVariables doubledSortMap (1 : doubledSignature.Symbol)) :=
+        .var ⟨⟨0, by decide⟩, rfl⟩
+      exact pow (plus x x)
+  exact f args := by
+    revert args
+    refine Fin.cases ?_ (fun f' => ?_) f
+    · intro _; rfl
+    · refine Fin.cases ?_ (fun i => Fin.elim0 i) f'
+      intro args
+      let x : Option Ordinal.{0} := args ⟨0, by decide⟩
+      change x.map (fun a => ω ^ (a+a)) = ((do let a ← x; let b ← x; pure (a+b))).map (fun x => ω ^ x)
+      cases x <;> rfl
+
+#print axioms doubledExpansion
+
 #print axioms epsilonLeastClosure
 
 #print axioms conventionalBasis

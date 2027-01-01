@@ -1,6 +1,6 @@
 # Complete ordinal-analysis capability guide
 
-**222 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
+**223 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
 
 ## How to read a capability
 
@@ -855,7 +855,7 @@ structure Capability.Justification.UniformTheoryHierarchy
 
 One exact object-base formula and derivation verifies preservation of well-ordering by the fixed type-one order operator uniformly over all admissible coded inputs in the nominated family. The base and family are parameters. This is stronger than externally choosing a separate proof for each fixed argument; the whole exact target norm cannot be uniformly proved well-founded in that target.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L106-L112)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L205-L211)
 
 <details>
 <summary>Exact declaration and parameters</summary>
@@ -2745,7 +2745,7 @@ abbrev Capability.Calibration.SupremumUpperBound {Index : Type u} {Rank : Type v
 
 A nominated value is the least ordinal boundary at which the actual independently specified sorted domains are closed under the fixed first-order primitives. The domains may allow separately bounded auxiliary ordinal sorts. Undefined outputs impose no closure condition; effective notation, cut-WF and cofinal comparison are distinct.
 
-[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L93-L98)
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L192-L197)
 
 <details>
 <summary>Exact declaration and parameters</summary>
@@ -3661,7 +3661,7 @@ abbrev Capability.Strategy.StrategyTerminates (P : ReadingProblem) (S : P.Strate
 
 ## Operator
 
-15 contracts. Functorial order transformations and transformations of those functors, with finite support and well-order preservation separated. Dilator and ptyx-style witnesses require their actual support and naturality laws.
+16 contracts. Functorial order transformations and transformations of those functors, with finite support and well-order preservation separated. Dilator and ptyx-style witnesses require their actual support and naturality laws.
 
 ### Operator.DilatorSpec
 
@@ -3936,6 +3936,33 @@ The supplied order functor takes each well-founded input relation to a well-foun
 ```lean
 structure Capability.Operator.WellOrderPreservation (F : OrderFunctor.{u}) : Prop where
   wf : ∀ A, WellFounded A.lt → WellFounded (F.obj A).lt
+```
+
+</details>
+
+### Operator.GroundBasisExpansion
+
+Each primitive is expanded into an open expression over a separately nominated fixed ground operator basis, with an exact law for all partial or defined ordinal/natural inputs. The sort map transports actual ground values only along equality, preventing a hidden semantic encoding in the translation. The checked structural translation preserves closed term values; a closed boundary of the accepted basis cannot be exceeded by such expansions. This is a relative syntax and semantics contract, not an absolute judgment that the selected target basis is natural.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L104-L116)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Operator.GroundBasisExpansion
+    {G H : OperatorSignature} {Rank : Type v}
+    (B : FirstOrderOrdinalBasis G Rank) (C : FirstOrderOrdinalBasis H Rank)
+    (sortMap : Fin G.sortCount → Fin H.sortCount)
+    (sortExact : ∀ s, C.sort (sortMap s) = B.sort s) where
+  expand : (f : G.Symbol) →
+    OpenOperatorTerm H (FirstOrderOrdinalBasis.ArgumentVariables sortMap f)
+      (sortMap (G.spec f).output)
+  exact : ∀ f args,
+    B.transportValue C sortMap sortExact (G.spec f).output (B.primitive f args) =
+      C.interpretation.evalOpen
+        (fun k (x : FirstOrderOrdinalBasis.ArgumentVariables sortMap f k) => x.property ▸ B.transportValue C sortMap sortExact
+          ((G.spec f).input.get x.val) (args x.val)) (expand f)
 ```
 
 </details>
