@@ -27,3 +27,9 @@ actual selected contradiction driver) and GraphReplayPolicy (the
 actual interactive replay; all legal replies retained, some private
 choices excluded). Their named Provides witnesses preserve exactly
 those scopes.
+
+The RCA₀/WKL₀ ground-reader source, tuple certificates and scheduled
+rank machinery are implemented once in `ground-reader-436`. The eight
+older transfer module paths remain compatibility imports; their public
+declarations and scope instances use the same canonical implementation.
+Importing both package roots does not introduce duplicate declarations.
