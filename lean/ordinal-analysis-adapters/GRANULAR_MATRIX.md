@@ -1,6 +1,6 @@
 # Individually named ordinal-analysis capabilities
 
-**223 individually listed contracts.** The names below are relative to the common Lean prefix `OrdinalAnalysis.Capability.`; e.g. `Notation.FundamentalSequence` means the actual symbol `OrdinalAnalysis.Capability.Notation.FundamentalSequence`. The headings are navigational, not composite yes/no contracts.
+**225 individually listed contracts.** The names below are relative to the common Lean prefix `OrdinalAnalysis.Capability.`; e.g. `Notation.FundamentalSequence` means the actual symbol `OrdinalAnalysis.Capability.Notation.FundamentalSequence`. The headings are navigational, not composite yes/no contracts.
 
 [✓](#scopes-and-parameters) = exact Lean witness at the linked declaration (either a law/proof or a typed data witness, as specified by its capability). [●](#scopes-and-parameters) = paper-level or directly matching mathematical/source evidence at the stated scope, not a new adapter. — = not assessed or not populated; it is **not** an unsolved-problem mark. N/A = no such protocol has been fixed. Generic projection lemmas and toy examples are not theory instances.
 
@@ -263,7 +263,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 
 ### Operator
 
-16 independent IDs in this domain.
+18 independent IDs in this domain.
 
 | Capability ID | PRA | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Π¹₁-CA+BI | KP (BH) | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -283,6 +283,8 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Operator.OperatorSupportNatural](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L11) | — | — | — | — | — | — | — | — | — | — | — | [✓](collapse-436/OperatorCapabilities.lean#L18) |
 | [Operator.WellOrderPreservation](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L58) | — | — | — | — | — | — | — | — | — | — | — | [✓](collapse-436/OperatorCapabilities.lean#L12) |
 | [Operator.GroundBasisExpansion](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L104) | — | [✓ derived op](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean#L131) | — | — | [✓ derived op](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean#L131) | — | — | — | — | — | — | — |
+| [Operator.NormalSupportCut](../ordinal-analysis/OrdinalAnalysis/NormalOperators.lean#L29) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Operator.InitialEmbeddingPreservation](../ordinal-analysis/OrdinalAnalysis/NormalOperators.lean#L37) | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ### Resource
 

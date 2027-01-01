@@ -10,7 +10,7 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**223 independent capability IDs; 409 populated theory-profile cells.**
+**225 independent capability IDs; 409 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
@@ -119,3 +119,5 @@ The standard Big Five ordinals and initial-segment results are listed in [Simpso
 For older scoped replay details and historical comparison tables, see
 the [previous source-linked overview](https://github.com/Mira-Cult/math/blob/31b28195dc7fee7bc3cd29f75401558f60cc3e04/lean/ordinal-analysis-adapters/README.md).
 The current matrix and evidence index supersede its coverage counts.
+
+The [support-cut normality and initial-embedding laws](../ordinal-analysis/OrdinalAnalysis/NormalOperators.lean) are verified for ordinary exponentiation. The [adversarial examples](OBSTRUCTIONS.md) show why even those laws do not establish the independent origin of a notation’s generators or trace comparisons.

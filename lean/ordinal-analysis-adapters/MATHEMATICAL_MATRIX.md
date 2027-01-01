@@ -1,6 +1,6 @@
 # Mathematical capabilities across ordinal analyses
 
-This view shows the 120 contracts classified as general mathematical or proof-theoretic goals. The [full matrix](GRANULAR_MATRIX.md) also records implementation and protocol laws. The [classification](CAPABILITY_CATEGORIES.md) is editorial, not a necessary-and-sufficient definition.
+This view shows the 122 contracts classified as general mathematical or proof-theoretic goals. The [full matrix](GRANULAR_MATRIX.md) also records implementation and protocol laws. The [classification](CAPABILITY_CATEGORIES.md) is editorial, not a necessary-and-sufficient definition.
 
 [✓](GRANULAR_MATRIX.md#scopes-and-parameters) = exact Lean witness; [●](GRANULAR_MATRIX.md#scopes-and-parameters) = scoped mathematical/source evidence. — = not assessed or not populated. N/A = no fixed protocol.
 
@@ -161,6 +161,8 @@ This view shows the 120 contracts classified as general mathematical or proof-th
 | [Operator.OperatorSupportNatural](../ordinal-analysis/OrdinalAnalysis/Capability/Operator.lean#L11) | — | — | — | — | — | — | — | — | — | — | — | [✓](collapse-436/OperatorCapabilities.lean#L18) |
 | [Operator.WellOrderPreservation](../ordinal-analysis/OrdinalAnalysis/Operators.lean#L58) | — | — | — | — | — | — | — | — | — | — | — | [✓](collapse-436/OperatorCapabilities.lean#L12) |
 | [Operator.GroundBasisExpansion](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L104) | — | [✓ derived op](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean#L131) | — | — | [✓ derived op](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean#L131) | — | — | — | — | — | — | — |
+| [Operator.NormalSupportCut](../ordinal-analysis/OrdinalAnalysis/NormalOperators.lean#L29) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Operator.InitialEmbeddingPreservation](../ordinal-analysis/OrdinalAnalysis/NormalOperators.lean#L37) | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Strength
 

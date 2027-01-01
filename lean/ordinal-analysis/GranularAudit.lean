@@ -167,3 +167,7 @@ set_option warningAsError true
 
 #print axioms OrdinalAnalysis.Capability.Operator.GroundBasisExpansion.translate_exact
 #print axioms OrdinalAnalysis.Capability.Operator.GroundBasisExpansion.noEscape
+
+#print axioms OrdinalAnalysis.Capability.Operator.NormalSupportCut.initialPreservation
+#print axioms OrdinalAnalysis.Capability.Operator.exponentNormal
+#print axioms OrdinalAnalysis.Capability.Operator.exponentInitial

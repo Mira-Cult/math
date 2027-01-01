@@ -1,4 +1,4 @@
-import OrdinalAnalysis.OperatorArithmetic
+import OrdinalAnalysis.NormalOperators
 
 /-! # A negative control for finite-support operator criteria
 
@@ -131,6 +131,38 @@ theorem changePrefixCompose {R S T : RelationalOrder.{u}}
   obtain ⟨⟨b⟩, w⟩ := z
   cases b <;> rfl
 
+
+/-- This is normal also in the stronger support-cut sense, not merely
+a normal function on order types. The marker is the ordinary exponent
+word in the second summand. -/
+def supportMarker (R : RelationalOrder.{u}) :
+    FunctorEmbedding OrderFunctor.idFunctor (withPrefix R) where
+  component A := (A.exponentMarker).comp (suffix R A)
+  natural := fun _ _ => rfl
+
+theorem supportNormal (R : RelationalOrder.{u}) (hR : WellFounded R.lt) :
+    NormalSupportCut (withPrefix R) (spec R hR).support (supportMarker R) where
+  exactCut A t x := by
+    obtain ⟨⟨b⟩,w⟩ := t
+    cases b
+    · change R.Carrier at w
+      change ((withPrefix R).obj A).lt ((leftPart R A).embed w)
+        ((suffix R A).embed ((A.exponentMarker).embed x)) ↔
+        ∀ a, a ∈ (spec R hR).support.support A ((leftPart R A).embed w) → A.lt a x
+      rw [prefixSupport]
+      exact ⟨fun _ a h => False.elim (List.not_mem_nil h),
+        fun _ => prefixBeforeSuffix R A w ((A.exponentMarker).embed x)⟩
+    · change A.ExponentWord at w
+      change ((withPrefix R).obj A).lt ((suffix R A).embed w)
+        ((suffix R A).embed ((A.exponentMarker).embed x)) ↔
+        ∀ a, a ∈ (spec R hR).support.support A ((suffix R A).embed w) → A.lt a x
+      change ((withPrefix R).obj A).lt ((suffix R A).embed w) ((suffix R A).embed ((A.exponentMarker).embed x)) ↔ ∀ a, a ∈ w.val → A.lt a x
+      exact ((suffix R A).exact w ((A.exponentMarker).embed x)).trans (A.exponentMarkerCut w x)
+
+theorem preservesInitial (R : RelationalOrder.{u}) (hR : WellFounded R.lt) :
+    InitialEmbeddingPreservation (withPrefix R) :=
+  (supportNormal R hR).initialPreservation
+
 end OrdinalAnalysis.PrefixDilator
 
 #print axioms OrdinalAnalysis.PrefixDilator.spec
@@ -143,3 +175,6 @@ end OrdinalAnalysis.PrefixDilator
 
 #print axioms OrdinalAnalysis.PrefixDilator.changePrefix
 #print axioms OrdinalAnalysis.PrefixDilator.changePrefixCompose
+
+#print axioms OrdinalAnalysis.PrefixDilator.supportNormal
+#print axioms OrdinalAnalysis.PrefixDilator.preservesInitial

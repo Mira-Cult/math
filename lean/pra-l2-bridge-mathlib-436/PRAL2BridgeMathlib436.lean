@@ -67,3 +67,14 @@ import PRAL2BridgeMathlib436.LiteralCodedTheorem
 import PRAL2BridgeMathlib436.LiteralComputedTheorem
 import PRAL2BridgeMathlib436.LiteralCodedInduction
 import PRAL2BridgeMathlib436.LiteralCodedInductionUniform
+
+import PRAL2BridgeMathlib436.Trajectory.Append
+import PRAL2BridgeMathlib436.Trajectory.Steps
+import PRAL2BridgeMathlib436.Trajectory.Formula
+import PRAL2BridgeMathlib436.Trajectory.Finite
+import PRAL2BridgeMathlib436.Trajectory.Agreement
+import PRAL2BridgeMathlib436.Trajectory.Endpoint
+import PRAL2BridgeMathlib436.Trajectory.CountableGraph
+import PRAL2BridgeMathlib436.Trajectory.Rules
+import PRAL2BridgeMathlib436.Trajectory.LeastChoice
+import PRAL2BridgeMathlib436.Trajectory.LeastTransition

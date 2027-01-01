@@ -95,3 +95,73 @@ support allow the strength to be hidden in a family of nullary trace
 labels. One must independently specify and audit the origin of those
 labels (and any external index families), not merely require a real
 finite-support functor.
+
+Two stronger conventional operator laws are checked separately:
+[NormalSupportCut and InitialEmbeddingPreservation](../ordinal-analysis/OrdinalAnalysis/NormalOperators.lean).
+The normality marker identifies its entire predecessor cut by finite
+supports. This implies preservation of initial embeddings by the exact
+support-range law. The prefixed exponentiation counterexample above
+satisfies both laws, not just scalar normality: its marker is the suffix
+word `[x]` at input x. Every left-summand element lies before it and
+has empty support; a suffix word lies before it exactly when all
+exponents lie strictly below x. The source-independent ordinary
+exponentiation operation supplies these same laws without the prefix.
+
+**Normal Veblen closure does not cure a hidden seed roster (paper
+proof).** Let Γ(X) be the ordinary relativized Veblen term system over a
+linear order X of labels for strongly critical ordinals, as in
+[Freund–Rathjen, Definition 4.5, Proposition 4.8, Lemma 4.10 and Corollary 4.11](https://arxiv.org/html/2112.08005#S4).
+The normal-form grammar has genuine addition and Veblen operations,
+a finite-support functor action, the support-cut normality law, and
+preserves initial embeddings. Its uniform well-order preservation is
+provable in Π¹₁-CA₀. Apply this one operator to the certified-order
+listing cuts L_d. In any full finite-order arithmetic theory T as
+above, each Γ(L_d) has a source proof of well-foundedness, and hence
+its type is <α_T by successor closure. Every term of Γ(L) contains
+finitely many labels, all in some L_d. The maps Γ(L_d)→Γ(L) are
+initial by normality. Finally the marker embeds L into Γ(L), so
+`otp(Γ(L)) = sup_d otp(Γ(L_d)) = α_T`. This is a normal Veblen
+notation with exact coherent stages, effective normal-form syntax and
+comparisons (using the listing comparator), and full genuine ordinal
+operations, not a mere relabeling of ranks. Its defect is the choice of
+the input label order. Thus even a strictly conventional recognizable
+operator grammar with exact calibration does not force its parameters
+to have an independent origin.
+
+**Counterexample with no empty-support trace labels (paper proof).**
+Even forbidding the opaque constant seed is insufficient. Let R be any
+strict linear order on ℕ. For each input linear order X take the
+nonempty finite subsets of X. For two subsets compare first their
+maximums. At equal maximum compare cardinalities, with size one
+always first and sizes n+2 ordered by n in R; break a remaining tie
+lexicographically using the increasing lists of their elements.
+Relabeling every member along an input embedding is the functor map.
+The support of a term is precisely its subset. This gives exact
+naturality and image: an output subset is in the image exactly when
+every member has a preimage. With the marker x↦{x}, a term is below
+the marker if and only if its maximum (equivalently every member) is
+below x. In particular the operator is support-normal and preserves
+initial embeddings.
+
+For well-founded X and R, the comparison is an ordered sum over X
+(maximum), then over 1+R (size), with each fiber a suborder of fixed
+finite-length lexicographic lists in X. Every fiber is well founded
+by induction on the fixed length, so the whole order is well founded.
+Conversely, in X=ω+1 the subsets {ω,0,…,n} for n∈ℕ have a common
+maximum, distinct sizes n+2, and comparison exactly R. Thus preservation
+on all well-orders is equivalent to well-foundedness of R.
+
+There are no terms on the empty input and exactly one full-support
+trace on each nonempty finite input (the whole input). The number of
+terms on a finite input of size n is 2^n−1 regardless of R. Moreover,
+for any externally fixed N, choose an R whose initial numerical block
+through N is ordered as usual and whose infinite tail carries any
+nominated hidden order. Every finite trace diagram through input size
+N agrees literally with the ordinary-size baseline, while the same
+infinite-input embedding recovers the hidden tail order. If R is
+primitive recursive, validity and comparison on finite sets of
+numerical input points are primitive recursive relative to the input
+comparator. In this negative control the dangerous parameter is not
+an extra symbol or an empty-support generator: it is the comparison
+law for the trace arities. Checking a fixed finite table of traces,
+or only their arity counts, cannot justify the intended independence.

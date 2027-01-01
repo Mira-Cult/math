@@ -48,6 +48,7 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Justification.ObjectWF
 #check OrdinalAnalysis.Capability.Justification.RelativeWellFoundedness
 #check OrdinalAnalysis.Capability.Justification.UniformTheoryHierarchy
+#check OrdinalAnalysis.Capability.Justification.ObjectOperatorPreservation
 #check OrdinalAnalysis.Capability.Notation.CofinalEmbedding
 #check OrdinalAnalysis.Capability.Notation.ComparisonCheckExact
 #check OrdinalAnalysis.Capability.Notation.ComparisonPreserved
@@ -74,6 +75,7 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Notation.StrictEmbedding
 #check OrdinalAnalysis.Capability.Notation.SymbolicComparison
 #check OrdinalAnalysis.Capability.Notation.WellFoundedSpec
+#check OrdinalAnalysis.Capability.Notation.FirstOrderOrdinalSemantics
 #check OrdinalAnalysis.Capability.Reduction.ActualSourceEdit
 #check OrdinalAnalysis.Capability.Reduction.CompiledEntry
 #check OrdinalAnalysis.Capability.Reduction.CompiledTyping
@@ -151,6 +153,7 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Calibration.SupremumCalibration
 #check OrdinalAnalysis.Capability.Calibration.SupremumLeast
 #check OrdinalAnalysis.Capability.Calibration.SupremumUpperBound
+#check OrdinalAnalysis.Capability.Calibration.FirstOrderLeastClosure
 #check OrdinalAnalysis.Capability.Realization.AritySpec
 #check OrdinalAnalysis.Capability.Realization.CodecCanonical
 #check OrdinalAnalysis.Capability.Realization.CodecRoundTrip
@@ -214,6 +217,9 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Operator.OperatorSupportExactRange
 #check OrdinalAnalysis.Capability.Operator.OperatorSupportNatural
 #check OrdinalAnalysis.Capability.Operator.WellOrderPreservation
+#check OrdinalAnalysis.Capability.Operator.GroundBasisExpansion
+#check OrdinalAnalysis.Capability.Operator.NormalSupportCut
+#check OrdinalAnalysis.Capability.Operator.InitialEmbeddingPreservation
 #check OrdinalAnalysis.Capability.Resource.HistoryCostAttained
 #check OrdinalAnalysis.Capability.Resource.HistoryCostUpper
 #check OrdinalAnalysis.Capability.Resource.StaticWidth

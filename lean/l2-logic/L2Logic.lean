@@ -64,3 +64,5 @@ import L2Logic.ProvabilityLogic
 
 import L2Logic.PRGraphScope
 import L2Logic.PRStopping
+
+import L2Logic.RelationPRComposition

@@ -59,3 +59,4 @@ import OrdinalAnalysis.OrdinaryBHCoherence
 import OrdinalAnalysis.OrdinaryBHDirected
 
 import OrdinalAnalysis.Conventional
+import OrdinalAnalysis.NormalOperators

@@ -1,6 +1,6 @@
 # Complete ordinal-analysis capability guide
 
-**223 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
+**225 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
 
 ## How to read a capability
 
@@ -3661,7 +3661,7 @@ abbrev Capability.Strategy.StrategyTerminates (P : ReadingProblem) (S : P.Strate
 
 ## Operator
 
-16 contracts. Functorial order transformations and transformations of those functors, with finite support and well-order preservation separated. Dilator and ptyx-style witnesses require their actual support and naturality laws.
+18 contracts. Functorial order transformations and transformations of those functors, with finite support and well-order preservation separated. Dilator and ptyx-style witnesses require their actual support and naturality laws.
 
 ### Operator.DilatorSpec
 
@@ -3963,6 +3963,43 @@ structure Capability.Operator.GroundBasisExpansion
       C.interpretation.evalOpen
         (fun k (x : FirstOrderOrdinalBasis.ArgumentVariables sortMap f k) => x.property ▸ B.transportValue C sortMap sortExact
           ((G.spec f).input.get x.val) (args x.val)) (expand f)
+```
+
+</details>
+
+### Operator.NormalSupportCut
+
+A specified natural marker into a finite-support order functor cuts off exactly those terms whose entire support lies strictly below the marked input. The contract is the strong support-defined normality of a predilator; it is independent of well-order preservation. Even this law can conceal arbitrary well-ordered support-free labels, so it is not an independence or naturalness assertion.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/NormalOperators.lean#L29-L34)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Operator.NormalSupportCut (F : OrderFunctor.{u})
+    (S : Capability.Operator.FiniteSupport F)
+    (marker : Capability.Operator.FunctorEmbedding OrderFunctor.idFunctor F) : Prop where
+  exactCut : ∀ A (t : (F.obj A).Carrier) (x : A.Carrier),
+    (F.obj A).lt t ((marker.component A).embed x) ↔
+      ∀ a, a ∈ S.support A t → A.lt a x
+```
+
+</details>
+
+### Operator.InitialEmbeddingPreservation
+
+Every actual functor map of an initial-segment order embedding has predecessor-closed image. This law is separate from general functoriality or preservation of well-foundedness. It follows from the support-cut normality law with exact finite supports, and is useful for coherent ordinal notation cuts.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/NormalOperators.lean#L37-L39)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Operator.InitialEmbeddingPreservation (F : OrderFunctor.{u}) : Prop :=
+  ∀ {A B : RelationalOrder.{u}} (e : RelationalEmbedding A B),
+    e.InitialImage → (F.map e).InitialImage
 ```
 
 </details>
