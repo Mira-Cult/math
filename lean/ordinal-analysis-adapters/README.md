@@ -10,7 +10,7 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**226 independent capability IDs; 410 populated theory-profile cells.**
+**238 independent capability IDs; 410 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
@@ -123,3 +123,7 @@ The current matrix and evidence index supersede its coverage counts.
 The [support-cut normality and initial-embedding laws](../ordinal-analysis/OrdinalAnalysis/NormalOperators.lean) are verified for ordinary exponentiation. The [adversarial examples](OBSTRUCTIONS.md) show why even those laws do not establish the independent origin of a notation’s generators or trace comparisons.
 
 [Indexed ordinal terms](../ordinal-analysis/OrdinalAnalysis/IndexedOrdinal.lean) extend the finite-signature interface to a countable numerical trace alphabet with individually finite arities and actual open-ordinal substitution.
+
+The additional [reflection, growth and coherence contracts](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean) compare logical strength, numerical domination, stage feasibility and exact witness cost without conflating them with ordinary ordinal calibration. The [negative controls](OBSTRUCTIONS.md) show why none of those contracts establishes an independently generated notation by itself.
+
+The [finite conflict reduction](../ordinal-analysis/OrdinalAnalysis/FiniteConflict.lean) supplies an exact generic finite all-stream validation-to-WF theorem; its finite hitting-list algorithm and edge-case semantics require no proof roster.

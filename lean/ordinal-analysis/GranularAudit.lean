@@ -175,3 +175,11 @@ set_option warningAsError true
 #print axioms OrdinalAnalysis.IndexedOrdinalInterpretation.denotesUnique
 #print axioms OrdinalAnalysis.IndexedOrdinalInterpretation.denotesSubst
 #print axioms OrdinalAnalysis.Capability.Notation.IndexedOrdinalGeneration.valueUnique
+
+#print axioms OrdinalAnalysis.Capability.Justification.ObjectReflectionCalibration.toHost
+#print axioms OrdinalAnalysis.Capability.Strength.ProvablyTotalDominance.nextStages
+#print axioms OrdinalAnalysis.Capability.Strength.StageCoherence.feasible
+#print axioms OrdinalAnalysis.Capability.Resource.FeasibleCostEquivalence.minimum_eq
+#print axioms OrdinalAnalysis.FiniteConflict.noDescent_iff_wf
+#print axioms OrdinalAnalysis.FiniteConflict.winner_iff_wf
+#print axioms OrdinalAnalysis.FiniteConflict.reduction

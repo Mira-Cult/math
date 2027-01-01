@@ -193,3 +193,81 @@ ordinary ordinal-valued functions on *all* well-orders does not
 recover the support and comparison maps a collapsing notation
 requires. A scalar-only comparison theorem is not itself a
 support-aware compiler.
+
+## Reflection and growth controls
+
+The [general reflection and growth contracts](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean)
+keep external reflection, object-base equivalence, numerical domination,
+next-stage growth, ordinary ordinal strength, theory extension, limit
+union, finite-stage feasibility, coherent families and exact costs separate.
+The [checked generic examples](../ordinal-analysis-examples/OrdinalAnalysisExamples/ReflectionGrowthAdversary.lean)
+test several ways these contracts can be satisfied without an independent
+ordinal notation.
+
+**Certified-program diagonal clock.** Consider any recursively
+axiomatized theory T with a decidable certified-total-program roster
+(include proof-checking data in the code where needed), ordinary
+arithmetic representation and standard computation traces. On input n
+run every program certified by a code ≤n on every input ≤n. If all
+halt, return one more than their maximum output, or zero if the
+roster is empty. This is a deterministic partial recursive function
+whose totality is equivalent to actual totality of every certified
+program. The finite-roster graph version, unique least bound and
+pointwise domination are kernel-checked as clockTotalIff,
+leastClockUnique, and actualDominates. Under the usual source
+representability assumptions this is equivalent to external
+Σ₁ reflection: Σ₁ soundness gives true halting at each standard
+input of any provably total program; conversely a false provable
+Σ₁ existential sentence yields a certified-total program which
+searches for its nonexistent witness and never halts. Every certified
+total function is eventually strictly dominated, and iterating the
+strict step max(n+1,C(n)) gives eventual next-stage domination.
+This is deliberately a proof roster, not a native algebraic ordinal
+analysis, despite exact reflection and growth.
+
+**All-stream failed edges.** Let the roster instead consist of
+certified recursive well-orders (or equivalent PR computation-receipt
+lifts). For each finite code cutoff h and every infinite numerical
+stream require a finite prefix in which each of the listed relations
+has a failed adjacent descent edge. This is equivalent to external
+truth of each listed WO theorem: use a cutoff containing any particular
+certificate for one direction, and take a finite maximum of its
+failure positions in the other. The actual generic finite-roster
+equivalence is checked as allStreamIff. In an arithmetic theory with
+the standard recursive-tree normal form for Π¹₁ sentences, the
+external truth claim is the corresponding Π¹₁ reflection principle.
+Adding this claim in a suitable sound extension can strictly increase
+the recursive well-order norm. Even this stronger promotion test
+therefore needs independent provenance of the generated relations.
+
+**Feasibility, coherence and cost.** At stage n let the valid labels
+be natural numbers m≥n, and require consecutive labels to agree.
+Every stage is feasible, but there is no compatible infinite family:
+the common retained value m fails at stage m+1. The generic
+StageFeasibility witness and nonexistence of StageCoherence are
+checked as stageFeasible and noCoherence. Likewise a single always
+valid witness can be assigned any arbitrary numerical cost schedule
+without changing feasibility or its logical strength; even the exact
+least-cost law then holds. The arbitraryReceiptCost example checks
+this explicitly. Comparing concrete receipt packings requires
+equality of the nominated feasible cost spectra (or a separate
+proof that the minima agree), not merely equivalent validity.
+A growth bound from the length of actual failed-edge prefixes can be
+less encoding-sensitive than a bit-cap bound, but must still specify
+the stream and the counted operational events.
+
+**Proof-free uniform cut selection (paper obstruction).** Suppose a
+recursive initial-cut family O_n has fixed-cut WO proofs in T, and
+each fixed successor extension has a fixed recursive presentation
+whose code-level correctness is provable in T. A total recursive
+selector s on arbitrary relation program indices cannot always
+choose a cut which bounds every T-provably well-founded represented
+order, even when the presentation is restricted to accepted
+recursive WO indices. Use an acceptable general-recursive program numbering, with source-verifiable fixed-template specialization and universal-evaluation equations. The explicit recursion-theorem template e computes its own index, runs s(e), and invokes the fixed successor comparator at that cut. Because s is total on the ambient indices, the particular s(e)=n computation is finite; verifying its concrete trace and the fixed comparator-call equations in T gives the uniform comparator identity of e with O_n+1. Thus this specific e is T-provably WO without requiring T to prove uniform totality of s. This argument does not apply if the proposed e falls outside a restricted literal PR program grammar, or if s is merely partial on accepted inputs. But it is
+strictly larger than the very cut selected for it. An effective
+selector given an actual accepted WO proof, rather than just its
+program index, is a different requirement. This argument requires
+the stated representation and source-verification hypotheses; it
+is not an obstruction to every partial or proof-directed compiler.
+
+**Generic finite conflict duality.** The [finite conflict compiler](../ordinal-analysis/OrdinalAnalysis/FiniteConflict.lean) takes a finite list of edges E of relation labels and their actual strict relations R_e. A stream wins if some edge has a finite failed descent step for every one of its labels. Enumerate all finite sublists of the flattened roster that meet every edge; for each such hitting list H take the pointwise intersection of its relations. The all-stream winner assertion is exactly equivalent to well-foundedness of all these finite intersection relations (including the empty-edge and empty-family cases). The generic exact FiniteWFReduction dictionary and the no-infinite-descent equivalence are checked; pruning to minimal hitting sets is an optional finite optimization. This theorem neither fixes the origin of the finite conflict data nor supplies source adequacy. Using a proof-generated conflict roster would be another degenerate instance of the same law.

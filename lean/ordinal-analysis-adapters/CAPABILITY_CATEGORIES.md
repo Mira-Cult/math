@@ -2,7 +2,7 @@
 
 This is an editorial classification for comparing substantially different ordinal analyses, not a theorem that every other field is dispensable. Each ID is still a separately typed contract. Classifications may change as the interface is refined.
 
-Of 226 contracts: 123 general mathematical or proof-theoretic goals; 70 reusable implementation and formalization laws; 33 contracts tied to the chosen operational protocol.
+Of 238 contracts: 135 general mathematical or proof-theoretic goals; 70 reusable implementation and formalization laws; 33 contracts tied to the chosen operational protocol.
 
 The mathematical group includes optional research directions such as higher order operators and optimal information strategies, as well as familiar criteria such as weak-base descent and exact calibration. It is not a checklist that every legitimate ordinal analysis must satisfy.
 
@@ -11,16 +11,16 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Domain | Mathematical | Implementation | Protocol |
 |---|---:|---:|---:|
 | Derivation | 17 | 17 | 0 |
-| Justification | 10 | 3 | 0 |
+| Justification | 11 | 3 | 0 |
 | Notation | 26 | 2 | 0 |
 | Reduction | 16 | 24 | 22 |
-| Calibration | 16 | 0 | 0 |
+| Calibration | 17 | 0 | 0 |
 | Realization | 10 | 24 | 6 |
 | Strategy | 8 | 0 | 0 |
 | Operator | 18 | 0 | 0 |
-| Resource | 0 | 0 | 5 |
-| Strength | 2 | 0 | 0 |
-| **Total** | 123 | 70 | 33 |
+| Resource | 2 | 0 | 5 |
+| Strength | 10 | 0 | 0 |
+| **Total** | 135 | 70 | 33 |
 
 ## Individual classifications
 
@@ -73,6 +73,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Justification.RelativeWellFoundedness | Mathematical |
 | Justification.UniformTheoryHierarchy | Mathematical |
 | Justification.ObjectOperatorPreservation | Mathematical |
+| Justification.ObjectReflectionCalibration | Mathematical |
 | Notation.CofinalEmbedding | Mathematical |
 | Notation.ComparisonCheckExact | Implementation |
 | Notation.ComparisonPreserved | Mathematical |
@@ -179,6 +180,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Calibration.SupremumLeast | Mathematical |
 | Calibration.SupremumUpperBound | Mathematical |
 | Calibration.FirstOrderLeastClosure | Mathematical |
+| Calibration.StrictNormGrowth | Mathematical |
 | Realization.AritySpec | Implementation |
 | Realization.CodecCanonical | Implementation |
 | Realization.CodecRoundTrip | Implementation |
@@ -250,7 +252,17 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Resource.StaticWidth | Protocol |
 | Resource.TraceCostAttained | Protocol |
 | Resource.TraceCostUpper | Protocol |
+| Resource.LeastWitnessCost | Mathematical |
+| Resource.FeasibleCostEquivalence | Mathematical |
 | Strength.IndependenceSpec | Mathematical |
 | Strength.WitnessBound | Mathematical |
+| Strength.ReflectionCalibration | Mathematical |
+| Strength.ProvablyTotalDominance | Mathematical |
+| Strength.NextStageDominance | Mathematical |
+| Strength.ReflectionProgression | Mathematical |
+| Strength.LimitTheoryUnion | Mathematical |
+| Strength.StageFeasibility | Mathematical |
+| Strength.StageCoherence | Mathematical |
+| Strength.FiniteWFReduction | Mathematical |
 
 See the [complete capability guide](CAPABILITY_GUIDE.md) for the formal definitions and the [matrix](GRANULAR_MATRIX.md) for checked evidence.

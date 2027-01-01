@@ -1,6 +1,6 @@
 # Complete ordinal-analysis capability guide
 
-**226 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
+**238 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
 
 ## How to read a capability
 
@@ -629,7 +629,7 @@ structure Capability.Derivation.UniformProofFamily {Index : Type u} {Formula : T
 
 ## Justification
 
-13 contracts. What the host mathematics or a nominated weak object theory actually proves. A relative-WF implication is not a proof of its premise. The base, exact formula, checker, and interpretation are inputs, not inferred from the theory name.
+14 contracts. What the host mathematics or a nominated weak object theory actually proves. A relative-WF implication is not a proof of its premise. The base, exact formula, checker, and interpretation are inputs, not inferred from the theory name.
 
 ### Justification.BaseImplication
 
@@ -868,6 +868,30 @@ structure Capability.Justification.ObjectOperatorPreservation
   meaning : Capability.Justification.FormulaMeaning truth formula
     (∀ i, admissible i → WellFounded (input i).lt → WellFounded (F.obj (input i)).lt)
   derivation : Capability.Justification.BaseProof base formula
+```
+
+</details>
+
+### Justification.ObjectReflectionCalibration
+
+Literal proof objects for both directions of the fixed reflection equivalence in a named base, with exact meanings for the two formulas under a nominated base semantics. A sound base transfers the two checked derivations to the external ReflectionCalibration contract; neither direction proves the reflection principle itself.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L27-L36)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Justification.ObjectReflectionCalibration
+    {Formula : Type u} (B : NamedBase)
+    (provable fragment truth : Formula → Prop) (assertion : Prop)
+    (baseTruth : B.presentation.Formula → Prop)
+    (clockFormula reflectionFormula : B.presentation.Formula) where
+  clockMeaning : Capability.Justification.FormulaMeaning baseTruth clockFormula assertion
+  reflectionMeaning : Capability.Justification.FormulaMeaning baseTruth reflectionFormula
+    (UniformReflection provable fragment truth)
+  forward : Capability.Justification.BaseImplication B clockFormula reflectionFormula
+  backward : Capability.Justification.BaseImplication B reflectionFormula clockFormula
 ```
 
 </details>
@@ -2476,7 +2500,7 @@ abbrev Capability.Reduction.ValidityPreservation {S : Signature} (M : Machine S)
 
 ## Calibration
 
-16 contracts. Upper and lower bounds, exact rank cuts, selected representatives and comparisons of actual rank families. The rank order, successor, equivalence and realization type are nominated parameters.
+17 contracts. Upper and lower bounds, exact rank cuts, selected representatives and comparisons of actual rank families. The rank order, successor, equivalence and realization type are nominated parameters.
 
 ### Calibration.CalibratedStrictMap
 
@@ -2776,6 +2800,24 @@ structure Capability.Calibration.FirstOrderLeastClosure
     (le : Rank → Rank → Prop) (bound : Rank) : Prop where
   closed : B.ClosedAt cut bound
   least : ∀ a, B.ClosedAt cut a → le bound a
+```
+
+</details>
+
+### Calibration.StrictNormGrowth
+
+Every strictly later index in the nominated progression has strictly larger chosen ordinal norm. The rank comparison is a parameter. This property must not be inferred from the growth of a numerical clock or the existence of a syntactic reflection extension without its semantic comparison.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L123-L126)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Calibration.StrictNormGrowth {Index : Type u} {Rank : Type v}
+    (before : Index → Index → Prop) (lt : Rank → Rank → Prop)
+    (norm : Index → Rank) : Prop where
+  strict : ∀ i j, before i j → lt (norm i) (norm j)
 ```
 
 </details>
@@ -4025,7 +4067,7 @@ abbrev Capability.Operator.InitialEmbeddingPreservation (F : OrderFunctor.{u}) :
 
 ## Resource
 
-5 contracts. Natural-number bounds on specified admitted traces, histories, and static source width, together with sharpness when attained. These are distinct from ordinal rank.
+7 contracts. Natural-number bounds on specified admitted traces, histories, and static source width, together with sharpness when attained. These are distinct from ordinal rank.
 
 ### Resource.HistoryCostAttained
 
@@ -4109,9 +4151,49 @@ abbrev Capability.Resource.TraceCostUpper {S : Signature} (T : Target S) (cost :
 
 </details>
 
+### Resource.LeastWitnessCost
+
+Exact attained least cost under the specified validity relation and cost metric; the missing-value case asserts that no witness exists. The selected metric could be bit cap, operations, or failed-edge prefix length; this is not a representation invariance or an executable search.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L152-L157)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Resource.LeastWitnessCost {Stage : Type u} {Candidate : Type v}
+    (valid : Stage → Candidate → Prop) (cost : Stage → Candidate → Nat)
+    (minimum : Stage → Option Nat) : Prop where
+  someExact : ∀ h m, minimum h = some m ↔
+    (∃ c, valid h c ∧ cost h c = m) ∧ ∀ c, valid h c → m ≤ cost h c
+  noneExact : ∀ h, minimum h = none ↔ ¬ ∃ c, valid h c
+```
+
+</details>
+
+### Resource.FeasibleCostEquivalence
+
+Two witness representations have the same set of attainable costs at every stage under separately nominated validity and cost functions. This suffices for equality of exact least-witness costs. Equivalent feasibility alone does not imply this, and no invariance under unspecified encodings is presumed.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L162-L167)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Resource.FeasibleCostEquivalence {Stage : Type u}
+    {Left : Type v} {Right : Type w}
+    (leftValid : Stage → Left → Prop) (leftCost : Stage → Left → Nat)
+    (rightValid : Stage → Right → Prop) (rightCost : Stage → Right → Nat) : Prop where
+  exact : ∀ h m, (∃ c, leftValid h c ∧ leftCost h c = m) ↔
+    ∃ c, rightValid h c ∧ rightCost h c = m
+```
+
+</details>
+
 ## Strength
 
-2 contracts. Applications to formula independence and witness bounds, tied to specified theories, formulas, truth predicates and semantics.
+10 contracts. Applications to formula independence and witness bounds, tied to specified theories, formulas, truth predicates and semantics.
 
 ### Strength.IndependenceSpec
 
@@ -4159,6 +4241,155 @@ structure WitnessBound {Sentence : Type u} {Parameter : Type v}
     (accepted : Sentence → Prop) (holds : Sentence → Nat → Nat → Prop)
     (bound : Parameter → Nat → Nat → Prop) : Prop where
   sound : ∀ s, accepted s → ∃ p, ∀ n, ∃ w, bound p n w ∧ holds s n w
+```
+
+</details>
+
+### Strength.ReflectionCalibration
+
+Exact external equivalence between a nominated assertion (e.g. totality of a definite numerical clock or existence of an all-stream witness) and uniform reflection for a nominated formula fragment of a source presentation. The provability relation, fragment and semantic truth predicate are independent parameters; the result is not an object-base derivation.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L20-L22)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Strength.ReflectionCalibration {Formula : Type u}
+    (provable fragment truth : Formula → Prop) (assertion : Prop) : Prop where
+  exact : assertion ↔ UniformReflection provable fragment truth
+```
+
+</details>
+
+### Strength.ProvablyTotalDominance
+
+A fixed total numerical function eventually strictly exceeds every actual function in the nominated certified-total family, pointwise on all sufficiently large inputs. It is not a computation realization or ordinal calibration. The certified family, exact semantics and computation witnesses remain separately specified.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L53-L56)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Strength.ProvablyTotalDominance {Program : Type u}
+    (certified : Program → Prop) (value : Program → Nat → Nat)
+    (clock : Nat → Nat) : Prop where
+  dominates : ∀ p, certified p → ∃ N, ∀ n, N ≤ n → value p n < clock n
+```
+
+</details>
+
+### Strength.NextStageDominance
+
+A given sequence of stages eventually exceeds every bound and has its next value eventually strictly above every nominated certified-total function evaluated at the preceding stage. A strict iterating step that bounds an eventual-dominance clock supplies this law. Different cost metrics and encodings are distinct parameters.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L60-L65)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Strength.NextStageDominance {Program : Type u}
+    (certified : Program → Prop) (value : Program → Nat → Nat)
+    (stage : Nat → Nat) : Prop where
+  unbounded : ∀ b, ∃ N, ∀ n, N ≤ n → b ≤ stage n
+  dominates : ∀ p, certified p → ∃ N, ∀ n, N ≤ n →
+    value p (stage n) < stage (n+1)
+```
+
+</details>
+
+### Strength.ReflectionProgression
+
+A nominated indexed family of proof systems in a common formula language extends earlier systems along the index relation and proves the separately specified earlier reflection formulas, whose meanings identify the exact reflection class. No soundness or ordinal increase follows solely from the contract.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L104-L110)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Strength.ReflectionProgression {Index : Type u}
+    {Formula : Type v} (before : Index → Index → Prop)
+    (provable : Index → Formula → Prop) (fragment truth : Formula → Prop)
+    (reflection : Index → Formula) : Prop where
+  meaning : ∀ i, truth (reflection i) ↔ UniformReflection (provable i) fragment truth
+  monotone : ∀ i j, before i j → ∀ f, provable i f → provable j f
+  promotes : ∀ i j, before i j → provable j (reflection i)
+```
+
+</details>
+
+### Strength.LimitTheoryUnion
+
+Provability at each specified limit index is exactly membership in the union of provabilities at earlier indices. The order and limit predicates are parameters; effectiveness, concrete proof translation, soundness and ordinal norm continuity are separate.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L115-L119)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Strength.LimitTheoryUnion {Index : Type u}
+    {Formula : Type v} (before : Index → Index → Prop)
+    (isLimit : Index → Prop) (provable : Index → Formula → Prop) : Prop where
+  exact : ∀ i, isLimit i → ∀ f, provable i f ↔
+    ∃ j, before j i ∧ provable j f
+```
+
+</details>
+
+### Strength.StageFeasibility
+
+Every fixed finite stage has an actual valid object. This states existence per stage only and does not give a chosen family, a recursive construction, compatibility, or a uniform proof in the source theory.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L130-L132)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Strength.StageFeasibility {Candidate : Nat → Type u}
+    (valid : ∀ n, Candidate n → Prop) : Prop where
+  existsStage : ∀ n, ∃ c, valid n c
+```
+
+</details>
+
+### Strength.StageCoherence
+
+A selected valid object at every finite stage, with the nominated compatibility law holding between consecutive objects. This is actual family data, not just pointwise existence, and is not by itself a numerical realization or a claim of literal equality of all old presentation codes.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L136-L141)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Strength.StageCoherence {Candidate : Nat → Type u}
+    (valid : ∀ n, Candidate n → Prop)
+    (compatible : ∀ n, Candidate n → Candidate (n+1) → Prop) where
+  select : ∀ n, Candidate n
+  legal : ∀ n, valid n (select n)
+  coherent : ∀ n, compatible n (select n) (select (n+1))
+```
+
+</details>
+
+### Strength.FiniteWFReduction
+
+The stage validation assertion is equivalent to well-foundedness of every relation in a specified finite relation roster. This applies to finite conflict and hitting-set extraction from algebraic constraints, and is not a claim that the relation roster was independently generated or is computable unless its numerical realization is separately supplied.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/FiniteConflict.lean#L12-L14)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Strength.FiniteWFReduction {Stage : Type u} {Code : Type v}
+    (validation : Stage → Prop) (relations : Stage → List (Code → Code → Prop)) : Prop where
+  exact : ∀ h, validation h ↔ ∀ r, r ∈ relations h → WellFounded r
 ```
 
 </details>

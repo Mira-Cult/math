@@ -62,3 +62,5 @@ import OrdinalAnalysis.Conventional
 import OrdinalAnalysis.NormalOperators
 import OrdinalAnalysis.OrdinaryBHMinimal
 import OrdinalAnalysis.IndexedOrdinal
+import OrdinalAnalysis.ReflectionGrowth
+import OrdinalAnalysis.FiniteConflict

@@ -17,3 +17,4 @@ import OrdinalAnalysisMathlib.OmegaLexClosure
 
 import OrdinalAnalysisMathlib.ConventionalAdversary
 import OrdinalAnalysisMathlib.OrdinaryBHOmegaOne
+import OrdinalAnalysisMathlib.TraceIndexedOrdinal

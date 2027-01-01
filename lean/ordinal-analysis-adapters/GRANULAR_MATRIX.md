@@ -1,6 +1,6 @@
 # Individually named ordinal-analysis capabilities
 
-**226 individually listed contracts.** The names below are relative to the common Lean prefix `OrdinalAnalysis.Capability.`; e.g. `Notation.FundamentalSequence` means the actual symbol `OrdinalAnalysis.Capability.Notation.FundamentalSequence`. The headings are navigational, not composite yes/no contracts.
+**238 individually listed contracts.** The names below are relative to the common Lean prefix `OrdinalAnalysis.Capability.`; e.g. `Notation.FundamentalSequence` means the actual symbol `OrdinalAnalysis.Capability.Notation.FundamentalSequence`. The headings are navigational, not composite yes/no contracts.
 
 [✓](#scopes-and-parameters) = exact Lean witness at the linked declaration (either a law/proof or a typed data witness, as specified by its capability). [●](#scopes-and-parameters) = paper-level or directly matching mathematical/source evidence at the stated scope, not a new adapter. — = not assessed or not populated; it is **not** an unsolved-problem mark. N/A = no such protocol has been fixed. Generic projection lemmas and toy examples are not theory instances.
 
@@ -55,7 +55,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 
 ### Justification
 
-13 independent IDs in this domain.
+14 independent IDs in this domain.
 
 | Capability ID | PRA | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Π¹₁-CA+BI | KP (BH) | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -72,6 +72,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Justification.RelativeWellFoundedness](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L10) | — | — | — | — | [✓ successor WF](aca0-436/OrdinalAnalysisAdaptersACA0436/SuccessorWF.lean#L96) | — | — | — | — | — | — | — |
 | [Justification.UniformTheoryHierarchy](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L224) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Justification.ObjectOperatorPreservation](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L205) | — | — | — | — | [● ω^X](https://doi.org/10.1016/0168-0072(94)90076-0) | — | — | — | — | — | — | — |
+| [Justification.ObjectReflectionCalibration](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L27) | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ### Notation
 
@@ -179,7 +180,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 
 ### Calibration
 
-16 independent IDs in this domain.
+17 independent IDs in this domain.
 
 | Capability ID | PRA | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Π¹₁-CA+BI | KP (BH) | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -199,6 +200,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Calibration.SupremumLeast](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L68) | — | [●](https://doi.org/10.1007/978-3-642-66473-1) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | — | — | [✓ reader](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L51) / [✓ union](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L63) | [✓ visible](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L54) / [✓ union](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L66) / [✓ physical](laver-ordinal-436/PhysicalChartCapabilities.lean#L56) / [✓ physical union](laver-ordinal-436/PhysicalChartCapabilities.lean#L64) | [●](PAPER_EVIDENCE.md#finite-order-calibration) / [✓ aggregate stages](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L26) / [✓ aggregate cuts](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L83) / [✓ padded cuts](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L272) / [✓ aggregate grade union](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L32) |
 | [Calibration.SupremumUpperBound](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L64) | — | [●](https://doi.org/10.1007/978-3-642-66473-1) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | — | — | [✓ reader](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L45) / [✓ union](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L57) | [✓ visible](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L48) / [✓ union](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L60) / [✓ physical](laver-ordinal-436/PhysicalChartCapabilities.lean#L52) / [✓ physical union](laver-ordinal-436/PhysicalChartCapabilities.lean#L60) | [●](PAPER_EVIDENCE.md#finite-order-calibration) / [✓ aggregate stages](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L26) / [✓ aggregate cuts](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L83) / [✓ padded cuts](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L272) / [✓ aggregate grade union](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L32) |
 | [Calibration.FirstOrderLeastClosure](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L192) | — | [✓ ε₀](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean#L94) | — | — | [✓ ε₀](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean#L94) | — | — | — | — | — | — | — |
+| [Calibration.StrictNormGrowth](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L123) | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ### Realization
 
@@ -289,7 +291,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 
 ### Resource
 
-5 independent IDs in this domain.
+7 independent IDs in this domain.
 
 | Capability ID | PRA | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Π¹₁-CA+BI | KP (BH) | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -298,15 +300,25 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Resource.StaticWidth](../ordinal-analysis/OrdinalAnalysis/Families.lean#L45) | — | — | — | — | — | — | — | — | — | [●](PAPER_EVIDENCE.md#finite-order-calibration) | — | — |
 | [Resource.TraceCostAttained](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L18) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Resource.TraceCostUpper](../ordinal-analysis/OrdinalAnalysis/Capability/Resource.lean#L12) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Resource.LeastWitnessCost](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L152) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Resource.FeasibleCostEquivalence](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L162) | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ### Strength
 
-2 independent IDs in this domain.
+10 independent IDs in this domain.
 
 | Capability ID | PRA | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Π¹₁-CA+BI | KP (BH) | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [Strength.IndependenceSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Strength.lean#L14) | — | — | — | — | — | — | — | — | — | [✓ grade](controlled-reflection-436/ControlledReflectionCapabilities.lean#L80) / [✓ union](controlled-reflection-436/ControlledReflectionCapabilities.lean#L88) | — | — |
 | [Strength.WitnessBound](../ordinal-analysis/OrdinalAnalysis/Capability/Strength.lean#L11) | — | [✓](pa-436/OrdinalAnalysisAdaptersPA436/ProofTheory.lean#L33) | — | — | — | — | — | [✓](buchholz-proof-theory-436/OrdinalAnalysisAdaptersBuchholzProof436/ProofTheory.lean#L62) | — | — | — | — |
+| [Strength.ReflectionCalibration](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L20) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Strength.ProvablyTotalDominance](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L53) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Strength.NextStageDominance](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L60) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Strength.ReflectionProgression](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L104) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Strength.LimitTheoryUnion](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L115) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Strength.StageFeasibility](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L130) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Strength.StageCoherence](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L136) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Strength.FiniteWFReduction](../ordinal-analysis/OrdinalAnalysis/FiniteConflict.lean#L12) | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Cross-cutting reading-strategy evidence
 

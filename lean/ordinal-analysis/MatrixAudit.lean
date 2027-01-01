@@ -49,6 +49,7 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Justification.RelativeWellFoundedness
 #check OrdinalAnalysis.Capability.Justification.UniformTheoryHierarchy
 #check OrdinalAnalysis.Capability.Justification.ObjectOperatorPreservation
+#check OrdinalAnalysis.Capability.Justification.ObjectReflectionCalibration
 #check OrdinalAnalysis.Capability.Notation.CofinalEmbedding
 #check OrdinalAnalysis.Capability.Notation.ComparisonCheckExact
 #check OrdinalAnalysis.Capability.Notation.ComparisonPreserved
@@ -155,6 +156,7 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Calibration.SupremumLeast
 #check OrdinalAnalysis.Capability.Calibration.SupremumUpperBound
 #check OrdinalAnalysis.Capability.Calibration.FirstOrderLeastClosure
+#check OrdinalAnalysis.Capability.Calibration.StrictNormGrowth
 #check OrdinalAnalysis.Capability.Realization.AritySpec
 #check OrdinalAnalysis.Capability.Realization.CodecCanonical
 #check OrdinalAnalysis.Capability.Realization.CodecRoundTrip
@@ -226,5 +228,15 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Resource.StaticWidth
 #check OrdinalAnalysis.Capability.Resource.TraceCostAttained
 #check OrdinalAnalysis.Capability.Resource.TraceCostUpper
+#check OrdinalAnalysis.Capability.Resource.LeastWitnessCost
+#check OrdinalAnalysis.Capability.Resource.FeasibleCostEquivalence
 #check OrdinalAnalysis.Capability.Strength.IndependenceSpec
 #check OrdinalAnalysis.Capability.Strength.WitnessBound
+#check OrdinalAnalysis.Capability.Strength.ReflectionCalibration
+#check OrdinalAnalysis.Capability.Strength.ProvablyTotalDominance
+#check OrdinalAnalysis.Capability.Strength.NextStageDominance
+#check OrdinalAnalysis.Capability.Strength.ReflectionProgression
+#check OrdinalAnalysis.Capability.Strength.LimitTheoryUnion
+#check OrdinalAnalysis.Capability.Strength.StageFeasibility
+#check OrdinalAnalysis.Capability.Strength.StageCoherence
+#check OrdinalAnalysis.Capability.Strength.FiniteWFReduction
