@@ -7,3 +7,4 @@ import ArithmeticHenkin.CanonicalPRAFormulaTruth
 import ArithmeticHenkin.CanonicalPRAInduction
 import ArithmeticHenkin.RelationInductionAxiom
 import ArithmeticHenkin.FirstOrderModelAxioms
+import ArithmeticHenkin.DefinableGraphRead

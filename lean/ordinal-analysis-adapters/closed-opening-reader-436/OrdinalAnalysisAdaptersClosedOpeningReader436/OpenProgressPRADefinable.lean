@@ -9,7 +9,7 @@ variable (parity : GraphParity base) (s : Seed B (thresholdTruth R base 1))
 local notation "M" => ModelNumber parity s
 local notation "HE" => eqGraphParity (R:=R) parity
 local notation "ES" => eqGraphSymbol
-local instance : Aperture.PRA.Ops M := modelOps parity s
+local instance instOpsOpenProgressPRADefinable : Aperture.PRA.Ops M := modelOps parity s
 
 def graphDef {n : Nat} (f : (Fin n→M)→M) : Type :=
   s.Definable ES HE (fun xs : Fin (n+1)→M=>xs 0=f (fun i=>xs i.succ))

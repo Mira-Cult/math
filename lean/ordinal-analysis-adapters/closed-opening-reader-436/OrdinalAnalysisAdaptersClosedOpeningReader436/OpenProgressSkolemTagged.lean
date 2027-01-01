@@ -11,8 +11,8 @@ variable (parity : GraphParity base) (s : Seed B (thresholdTruth R base 1))
 local notation "M" => ModelNumber parity s
 local notation "HE" => eqGraphParity (R:=R) parity
 local notation "ES" => eqGraphSymbol
-local instance : Ops M := modelOps parity s
-local instance : Model M := modelPRA parity s
+local instance instOpsOpenProgressSkolemTagged : Ops M := modelOps parity s
+local instance instModelOpenProgressSkolemTagged : Model M := modelPRA parity s
 
 theorem bankChildRead (i k : Nat) (tests : List Formula) (X : M→Prop) (ρ : Nat→M) :
     s.evalWith ES HE i X (bankChild i tests k) ρ ↔

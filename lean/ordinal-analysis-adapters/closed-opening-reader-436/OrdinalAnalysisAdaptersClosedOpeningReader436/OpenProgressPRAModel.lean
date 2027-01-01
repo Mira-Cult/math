@@ -8,7 +8,7 @@ variable (parity : GraphParity base) (s : Seed B (thresholdTruth R base 1))
 local notation "M" => ModelNumber parity s
 local notation "HE" => eqGraphParity (R:=R) parity
 local notation "ES" => eqGraphSymbol
-local instance : Aperture.PRA.Ops M := modelOps parity s
+local instance instOpsOpenProgressPRAModel : Aperture.PRA.Ops M := modelOps parity s
 
 def eqTermDef (f g : M→M)
     (df : graphDef parity s (fun xs : Fin 1→M=>f (xs 0)))

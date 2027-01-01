@@ -12,8 +12,8 @@ variable (parity : GraphParity base) (s : Seed B (thresholdTruth R base 1))
 local notation "M" => ModelNumber parity s
 local notation "HE" => eqGraphParity (R:=R) parity
 local notation "ES" => eqGraphSymbol
-local instance : Ops M := modelOps parity s
-local instance : Model M := modelPRA parity s
+local instance instOpsOpenProgressSkolemNodes : Ops M := modelOps parity s
+local instance instModelOpenProgressSkolemNodes : Model M := modelPRA parity s
 
 theorem graph1Read (i : Nat) (X : M→Prop) (p : PR 1) (a t : NTerm) (ρ : Nat→M) :
     s.evalWith ES HE i X (graphAtom p [a] t) ρ ↔

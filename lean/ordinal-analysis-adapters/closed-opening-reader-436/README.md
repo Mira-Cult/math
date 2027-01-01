@@ -113,7 +113,7 @@ sequent; `UniformInitial.progressFromModels` connects that exact
 proof to open-progress ordinal extraction. `uniformGraphTotal` reuses
 the actual PR graph totality source proof after a uniform symbol
 translation that leaves the positive even graph symbols unchanged.
-The native m-layer Skolem-tree/model instantiation remains separate.
+The following native instantiation supplies the actual finite layer matrices.
 
 The OpenProgress model layer constructs actual primitive-recursive operations on each
 ordinary-source Henkin quotient and verifies the PRA model equations and definable
@@ -121,8 +121,7 @@ induction. The native arithmetized relation translation has exact semantic readb
 and syntactic row/free-variable bounds. The finite Skolem test syntax eliminates
 the current-row oracle from each tagged tree operator; nativeBank has exactly the
 specified number of positive unary rows, one per actual closed-opening layer.
-The remaining branch/readback proof of equivalence with layer comprehension is
-separate; these modules alone do not prove the sharp physical rank bound.
+The branch/readback modules below compare these rows with the original layer comprehension.
 
 The packed-environment model readback and Skolem prefix semantics give exact
 interpretations of the existing unary oracle translation, finite due tests,
@@ -130,5 +129,21 @@ tagged roots/child clauses, and the actual finite native bank. In every ordinary
 source Henkin model, each bank row is closed under exactly its tagged child
 relation and is least among all first-order definable closed predicates,
 including predicates with free earlier/later rows and the external oracle.
-The full comparison of these rows with native analytic layer comprehension
-requires the separate definable branch and witness-collection argument.
+Canonical definable branch selection and uniform finite internal witness collection
+prove the two directions of comparison with the actual native layer comprehension.
+Only the specific table and branch formulas are required to be in the finite-row
+definable set domain; the construction never assumes closure under arbitrary
+undeclared row symbols.
+
+
+The final positive-level bound uses the literal shifted all-code board order
+and exactly one positive ordinary-source row for every closed-opening layer.
+The source-model proof works at arbitrary internal numbers, using the actual
+finite prenex/Skolem assignment and child guards, full-language leastness,
+the original arithmetic contextual native-layer minimum derivation, and exact
+ordinary-source open-progress extraction. The actual all-play history rank,
+both physical measurements and the padded order type are strictly below
+the corresponding finite-index Buchholz ordinal. The endpoints
+`actualUniformSource`, `actualHistoryTypeSharpPsi`, `actualHistorySharpRank`,
+and `actualBoardSharpPsi` use no supplied ordinal norm, external row, or
+model hypothesis. Level zero remains the separate epsilon-zero calibration.

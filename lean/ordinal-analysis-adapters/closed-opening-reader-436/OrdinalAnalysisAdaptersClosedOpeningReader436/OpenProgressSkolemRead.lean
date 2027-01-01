@@ -12,8 +12,8 @@ variable (parity : GraphParity base) (s : Seed B (thresholdTruth R base 1))
 local notation "M" => ModelNumber parity s
 local notation "HE" => eqGraphParity (R:=R) parity
 local notation "ES" => eqGraphSymbol
-local instance : Ops M := modelOps parity s
-local instance : Model M := modelPRA parity s
+local instance instOpsOpenProgressSkolemRead : Ops M := modelOps parity s
+local instance instModelOpenProgressSkolemRead : Model M := modelPRA parity s
 
 def vec2 (a b : M) : Fin 2→M := Fin.cases a (fun _=>b)
 def vec3 (a b c : M) : Fin 3→M := Fin.cases a (fun j=>Fin.cases b (fun _=>c) j)

@@ -52,3 +52,5 @@ import ParameterFreeReadersCoding.DependencyGroupedSource
 import ParameterFreeReadersCoding.HighHeadCounterexample
 
 import ParameterFreeReadersCoding.VeblenWitness.Observation
+
+import ParameterFreeReadersCoding.PathWordModel

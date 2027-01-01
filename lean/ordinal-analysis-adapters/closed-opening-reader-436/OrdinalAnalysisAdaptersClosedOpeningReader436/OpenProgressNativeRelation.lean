@@ -21,8 +21,8 @@ variable (parity : GraphParity base) (s : Seed B (thresholdTruth R base 1))
 local notation "M" => ModelNumber parity s
 local notation "HE" => eqGraphParity (R:=R) parity
 local notation "ES" => eqGraphSymbol
-local instance : Aperture.PRA.Ops M := modelOps parity s
-local instance : Aperture.PRA.Model M := modelPRA parity s
+local instance instOpsOpenProgressNativeRelation : Aperture.PRA.Ops M := modelOps parity s
+local instance instModelOpenProgressNativeRelation : Aperture.PRA.Model M := modelPRA parity s
 
 theorem modelOne : (Aperture.PRA.O : M)=s.mkTerm ES HE (.num 1) := by
   change modelEval parity s .succ (Aperture.PRA.push (modelEval parity s (.zero : PR 0) Fin.elim0) Fin.elim0)=_

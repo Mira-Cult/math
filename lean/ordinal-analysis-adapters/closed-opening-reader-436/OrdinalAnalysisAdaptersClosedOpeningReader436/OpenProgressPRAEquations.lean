@@ -57,7 +57,7 @@ theorem modelInj (x y : M) (hxy : s.successor ES HE x=s.successor ES HE y) : x=y
     rw [s.evalArithNeg] at h
     exact False.elim (h (by simpa [s.termValueSucc,s.termValueVar,s.arithEq,ρ] using hxy))
 
-local instance : Aperture.PRA.Ops M := modelOps parity s
+local instance instOpsOpenProgressPRAEquations : Aperture.PRA.Ops M := modelOps parity s
 
 theorem modelEquations : Aperture.PRA.Equations M where
   nz x := by
