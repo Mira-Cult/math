@@ -70,6 +70,12 @@ proof measures: all owed sites have an accepted changed edit, yet the same
 selector can retain a cut and increase its count. Both stronger requirements
 are recorded as scoped refutations, not as unproved or inapplicable cells.
 
+The [canonical ACA₀ program-totality reflection tower](reflection-progression-436/README.md)
+uses separately specified finite reflection extensions of the literal ACA₀
+proof calculus, with exact checker and totality meaning and actual later-stage
+proofs of each earlier reflection sentence. It is a distinct comparison
+profile, not an assertion of reflection progression for the graded clock.
+
 ## Standard systems and representations
 
 | Analysis | Main verified interfaces |
