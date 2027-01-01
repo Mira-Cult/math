@@ -77,7 +77,7 @@ This view shows the 135 contracts classified as general mathematical or proof-th
 
 | Capability ID | PRA | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Π¹₁-CA + BI | KP BH | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Reduction.ContradictionCannotFinish](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L133) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Reduction.ContradictionCannotFinish](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L133) | — | — | — | — | — | — | — | — | — | [✓ direct physical](stock-physical-436/OrdinalAnalysisAdaptersStockPhysical436/DirectStockPhysical.lean#L232) | — | — |
 | [Reduction.DescentLegal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L307) | — | — | — | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L151) | — |
 | [Reduction.DescentSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L14) | — | — | — | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L98) | — |
 | [Reduction.DescentStrict](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L311) | — | — | — | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L156) | — |

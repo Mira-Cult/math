@@ -10,7 +10,7 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**238 independent capability IDs; 426 populated theory-profile cells.**
+**238 independent capability IDs; 428 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
@@ -23,12 +23,18 @@ requirements independently usable and comparable.
 | Π¹₁-CA₀ | 43 | 3 | 46 |
 | Π¹₁-CA + BI | 3 | 0 | 3 |
 | KP (BH benchmark) | 17 | 0 | 17 |
-| Zₖ / Zω clock | 33 | 1 | 34 |
+| Zₖ / Zω clock | 35 | 1 | 36 |
 | Zₖ / Zω Laver | 31 | 2 | 33 |
 | Zₖ / Zω collapse | 35 | 3 | 38 |
 
 Counts report linked evidence at its stated scopes, rather than a completeness score. A mixed cell counts once as checked; the full matrix separates the additional paper claim. Cross-cutting and component profiles are tabulated separately.
 <!-- PROFILE SUMMARY END -->
+
+The [direct Stock physical driver](stock-physical-436/README.md) supplies
+source-indexed progress and contradiction nontermination, with a genuine
+ordinary terminating trace as a nonvacuity check. These are host-level
+physical-protocol capabilities, not a proof-output normalizer or object-PRA
+claims.
 
 A checkmark is a Lean-verified witness at its linked, stated parameters.
 A filled paper mark cites the corresponding mathematical result.

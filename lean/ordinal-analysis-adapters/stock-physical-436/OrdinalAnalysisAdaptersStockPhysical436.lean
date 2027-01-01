@@ -1,0 +1,1 @@
+import OrdinalAnalysisAdaptersStockPhysical436.DirectStockPhysical

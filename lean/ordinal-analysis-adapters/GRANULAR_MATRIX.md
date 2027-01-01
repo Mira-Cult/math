@@ -122,12 +122,12 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Reduction.CompilerOutputSound](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L28) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.ConsumptionMonotone](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L101) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.ContradictionAdmission](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L163) | — | — | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.ContradictionCannotFinish](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L133) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Reduction.ContradictionCannotFinish](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L133) | — | — | — | — | — | — | — | — | — | [✓ direct physical](stock-physical-436/OrdinalAnalysisAdaptersStockPhysical436/DirectStockPhysical.lean#L232) | — | — |
 | [Reduction.DescentLegal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L307) | — | — | — | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L151) | — |
 | [Reduction.DescentSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L14) | — | — | — | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L98) | — |
 | [Reduction.DescentStrict](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L311) | — | — | — | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L156) | — |
 | [Reduction.DriverInitialization](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L214) | — | — | — | — | — | — | — | — | — | — | — | — |
-| [Reduction.DriverProgress](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L220) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Reduction.DriverProgress](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L220) | — | — | — | — | — | — | — | — | — | [✓ direct physical](stock-physical-436/OrdinalAnalysisAdaptersStockPhysical436/DirectStockPhysical.lean#L228) | — | — |
 | [Reduction.EditJudgmentPreservation](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L181) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.EditScope](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L169) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.EveryLegalReply](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L107) | — | — | — | — | — | — | — | — | — | — | — | — |
