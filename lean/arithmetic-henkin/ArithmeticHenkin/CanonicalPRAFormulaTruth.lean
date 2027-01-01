@@ -1,5 +1,5 @@
 import ArithmeticHenkin.CanonicalNumberQuotient
-import L2Logic.PRATranslatedInduction
+import PRAL2Bridge.PRATranslatedInduction
 import PRALogic.Semantics
 
 /-! Literal original PRA terms and quantifier-free formulas interpreted

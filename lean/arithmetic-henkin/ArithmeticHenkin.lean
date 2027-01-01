@@ -6,3 +6,4 @@ import ArithmeticHenkin.QFReification
 import ArithmeticHenkin.CanonicalPRAFormulaTruth
 import ArithmeticHenkin.CanonicalPRAInduction
 import ArithmeticHenkin.RelationInductionAxiom
+import ArithmeticHenkin.FirstOrderModelAxioms

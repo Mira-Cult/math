@@ -24,3 +24,30 @@ second-order satisfaction model or introduce a new proof checker.
 All proofs are ordinary Lean theorem proofs, with only standard
 `propext`, `Classical.choice`, and `Quot.sound` as applicable. No numerical
 claim about an ordinal ceiling is included in this general logic library.
+
+
+## Fixed-predicate arithmetic models and first-order completeness
+
+The `DefinableSets` through `PAInductionExpansion` modules build the
+definable-subset expansion of an arbitrary (not necessarily standard) PA
+number model with two fixed unary predicate constants. They reify each
+finite definability derivation in actual `L2.Form` numerical syntax with
+free set names 0 and 1 only; odd parameter names and even bound names
+provide explicit capture avoidance. `PAFormulaModel.expansion` shows
+that induction in the actual two-predicate arithmetic formula schema
+suffices for all these definable predicates, and `sourceSound` verifies
+each original ACA0 source axiom and rule in the expansion.
+
+`L2Logic.ACA0.FirstOrder` is a separate Hilbert proof predicate sharing
+the actual named formula syntax and PA axioms. It has no set quantifier
+rules or comprehension; the bound-number alpha conversion is admitted
+as a derived syntactic renaming rule. `erase` removes opaque
+set-quantified subformula atoms, with exact numerical substitution and
+fresh-name laws. The saturation, numerical term quotient, finite
+avoidance representative, structural truth, and source-induction model
+proofs establish `FirstOrder.complete`: every arithmetical formula with
+only the two free predicates, valid in every `PAFormulaModel`, has a
+proof in this first-order Hilbert presentation. Thus the model theorem
+is not a standard-number argument nor a claim about the full powerset.
+Translation to a specific raw checker or ordinal compiler is a separate
+adapter obligation.
