@@ -104,3 +104,38 @@ No cross-grade initial segment assertion is made.
 ### Pure order type comparisons
 
 `PureRootOrd` gives the actual ordinary order type of a grade-certified pure root, obtained from the existing semantic evaluator and its exact finite addresses. `PureSwitchOrder` proves the no-hit and eventual-hit switch-sum order equalities by explicit address embeddings, the majorizing repeated order construction, and the literal ordinary values ω and ω·ω. It does not equate extensional order values with structural notation-address equality.
+
+## Ordinary indexed collapse of the actual open aggregate
+
+Import `OpenAggregateCalibration`. The independent finite-kind synthesis
+uses exactly one additional opaque base-order parameter (`openRoot`),
+not a proof roster. The checked evaluator transports that input through its
+actual full polymorphic computation. `prefixFunctor g n` is the order
+functor with initial ω and the actual first n+1 open stages, each with its
+separator. Its finite supports, well-order preservation, initial prefix
+embeddings into the full union, and exhaustive union are checked in
+`OpenAggregateFunctor`.
+
+`alphabet g n` gives the exact numeric full-support trace bijection. Each
+label specifies an arity, a finite address with even tags marking input
+atoms and odd tags marking fixed index branches, and its unique least
+finite acceptance fuel. Admission is a total bounded numerical test;
+structural comparison and finite numerical relabeling execute no evaluator.
+`decision g n` proves this exact finite trace comparison table, including
+all increasing tuple substitutions. `ordinaryCollapse g n` interprets the
+literal indexed first-order term grammar by the ordinary minimal collapse
+on ω₁; `ordinaryNotationWF` and `ordinaryDecision` prove host
+well-foundedness and exact executable syntax comparison. `ordinaryConstantEmbedding`
+maps the actual empty-input order into literal zero-arity terms.
+
+`closedStageIntoOrdinary` proves that every successful closed stage embeds
+in some finite ordinary open cutoff, by contextual graded renaming and
+the original full logical majorization. Consequently
+```lean
+ordinaryCofinalLower (g : Nat) :
+    gradeNorm (g+2) ≤ ⨆ n, ordinaryStageType g n
+```
+This is the exact per-grade cofinal lower bound. The same-grade object
+Stock proof of well-foundedness of each **open collapsing** cutoff (and
+hence the reverse norm bound) is distinct from the existing accepted
+Stock proof for the closed aggregate cutoff and is not claimed here.
