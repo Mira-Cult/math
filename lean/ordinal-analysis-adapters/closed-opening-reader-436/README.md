@@ -45,3 +45,25 @@ imported proof-theoretic ordinal norm premise. The existing independently
 verified literal analytic reader upper applies to the one constructed
 reader. This package proves strict global β bounds, not a sharp upper at
 each finite ordinary opening level.
+
+## Width-independent finite opening level bound
+
+`boardReaderDirLevelTyped` checks the very same direct compiler at
+reader level m+1 for every width. Stored folds contribute one universal
+even though their physical form level is zero. The actual grouped
+ordinary source proof has m+2 rows (including history accessibility).
+`finiteLevelOrdinaryPsi` identifies this exact finite convention:
+finiteLevelOrdinal j = ψ₀(Ω_{j+1}) for positive j. Each such finite
+benchmark is an epsilon fixed point (`finiteLevelEpsilon`), proved using
+eligible principal collapse slices within its own finite horizon.
+Consequently `actualBoardFiniteLevelStrict`, `actualHistoryFiniteLevelStrict`,
+and `actualHistoryTypeFinitePsiStrict` give strict bounds at
+ψ₀(Ω_{m+3}), uniformly in width. The last is the exact padded K
+order-type theorem, not merely a physical-rank comparison. No sharp
+finite-level calibration at ψ₀(Ω_{m+1}) is asserted; the level-zero
+arrow-only epsilon-zero result is unchanged.
+
+`directBoardReaderProvides` is a scoped `PointwiseRankUpper` dictionary
+for the concrete map from (opening level, physical width) to the actual
+closed reader. `directBoardFiniteUpperCapability` is only a
+`SupremumUpperBound`, not a claim of exact finite-level supremum.
