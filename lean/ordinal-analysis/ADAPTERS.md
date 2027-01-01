@@ -113,3 +113,7 @@ law. Host exact selection, existential cut exhaustion and cofinal
 attainment remain different claims. The core toy examples evaluate both
 the selected output and its admitted numerical code, and check the
 host, numeric and certified variants.
+
+## Negative evidence
+
+`import OrdinalAnalysis.Refutation` provides `Adapters.Refutes profile Contract`: an actual refutation of every possible positive dictionary at that exact profile. It is constructively equivalent to `¬ Nonempty (Provides profile Contract)`, not to a failed instance search. For a fully fixed mathematical scope use `OrdinalAnalysis.Scoped.RefutedAt` from `OrdinalAnalysis.ScopedRefutation`. The `installRefutation` and `readRefutation` functions use precisely the same `Fixed` scope and contract as `install` and `read`. In the matrix a negative mark is independent of the positive witness count; open or inapplicable scopes are not refutations.

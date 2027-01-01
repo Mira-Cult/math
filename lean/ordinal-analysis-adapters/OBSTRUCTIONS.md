@@ -1,6 +1,6 @@
 # Capability obstructions and weak-test counterexamples
 
-These are **mathematical obstructions for specified parameters**, not a new category of missing matrix entry. A contract can be meaningful and attainable for one analysis but impossible for another choice of carrier, base, input class, or metric. A blank cell means unassessed/unpopulated, not impossible. The primary [capability matrix](GRANULAR_MATRIX.md) and [coverage assessment](COVERAGE_ASSESSMENT.md) remain separate.
+These are **mathematical obstructions for specified parameters**. In a scoped matrix, ✗ records a mathematical refutation, rather than a missing positive witness. A contract can be meaningful and attainable for one analysis but impossible for another choice of carrier, base, input class, or metric. A blank cell means unassessed/unpopulated, not impossible. The primary [capability matrix](GRANULAR_MATRIX.md) and [coverage assessment](COVERAGE_ASSESSMENT.md) remain separate.
 
 Full paper-level proofs are in [Article 1, §9, Limits on possible capabilities](../../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/01-methodology/manuscript.tex). In the rendered article they appear as Propositions 9.1–9.6, Theorem 9.7 and Propositions 9.8–9.10. These are mathematics, not new Lean instances.
 
@@ -16,6 +16,10 @@ Full paper-level proofs are in [Article 1, §9, Limits on possible capabilities]
 | Effective labels into any one fixed computable notation from a known small rank | Thm. 9.7: for every fixed computable well-order A, some PR tree of rank ω has no recursive decreasing A-label; some PR order on N of type ω has no recursive embedding into A. | Direct effective structural or proof-directed translation. Host existence and scalar calibration do not supply algorithms. | `Notation.HostEmbeddingExists`, `Realization.EffectiveDescentLabel`, `Realization.EffectiveEmbedding`, `Realization.RawNumericalEmbedding` |
 | Computable recognition of successor vs nonzero limit positions from the PR comparator | Prop. 9.8: a PR order of known type ω³ encodes bounded-halting initial blocks with pivots that are limits iff machines never halt. | Designate limit expressions structurally and certify sequences on that domain; effective completeness of the designation is a separate contract. | `Notation.FundamentalSequence`, `Notation.FundamentalBelow`, `Notation.FundamentalCofinal`, `Notation.ComparisonCheckExact` |
 | A finite worst-case physical length depending only on fixed input, over all unrestricted replies | One fixed query program asks n then takes n private steps. Every run terminates but lengths are unbounded. | Transcript-parametrized or norm-controlled cost; genuinely sharp bounds under the nominated resource restriction. | `Resource.TraceCostUpper`, `Resource.HistoryCostUpper` |
+
+## Typed negative evidence
+
+[`Adapters.Refutes`](../ordinal-analysis/OrdinalAnalysis/Refutation.lean) is the negative counterpart of `Provides`. [`Scoped.RefutedAt`](../ordinal-analysis/OrdinalAnalysis/ScopedRefutation.lean) fixes the same complete scope and contract as a positive query. The proof excludes every dictionary inhabitant, including data-producing contracts, and is not instance-search failure. [`RefutationCriteria`](../ordinal-analysis/OrdinalAnalysis/RefutationCriteria.lean) gives general missing-rank and unbounded-trace criteria; these criteria alone do not assert any concrete theory instance. Single-scope negative witnesses remain separate from paper-level obstructions, and never increase the positive witness count.
 
 ## Kernel-checked instances of the obstructions
 

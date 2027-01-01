@@ -66,3 +66,8 @@ import OrdinalAnalysis.ReflectionGrowth
 import OrdinalAnalysis.FiniteConflict
 
 import OrdinalAnalysis.FiniteConflictDelay
+
+import OrdinalAnalysis.Refutation
+import OrdinalAnalysis.RefutationCriteria
+import OrdinalAnalysis.Scoped
+import OrdinalAnalysis.ScopedRefutation

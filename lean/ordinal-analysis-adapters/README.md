@@ -10,7 +10,7 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**238 independent capability IDs; 418 populated theory-profile cells.**
+**238 independent capability IDs; 419 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
@@ -23,7 +23,7 @@ requirements independently usable and comparable.
 | Π¹₁-CA₀ | 43 | 3 | 46 |
 | Π¹₁-CA + BI | 3 | 0 | 3 |
 | KP (BH benchmark) | 17 | 0 | 17 |
-| Zₖ / Zω clock | 26 | 1 | 27 |
+| Zₖ / Zω clock | 27 | 1 | 28 |
 | Zₖ / Zω Laver | 31 | 2 | 33 |
 | Zₖ / Zω collapse | 35 | 3 | 38 |
 
@@ -32,7 +32,7 @@ Counts report linked evidence at its stated scopes, rather than a completeness s
 
 A checkmark is a Lean-verified witness at its linked, stated parameters.
 A filled paper mark cites the corresponding mathematical result.
-An empty cell is unassessed/unpopulated, not an unsolved problem.
+An empty cell is unassessed/unpopulated, not an unsolved problem. A negative mark (✗) is an actual refutation at specified parameters, with no implication for other scopes.
 A notation benchmark does not automatically prove a theory's exact
 calibration; neither does host well-foundedness prove object-theory
 well-foundedness. See [proved obstructions](OBSTRUCTIONS.md) and
