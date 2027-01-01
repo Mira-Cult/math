@@ -6603,23 +6603,187 @@ initial subgrammars of the one common order $B_g$.
 There is no stage separator added to their collapsed
 ordinal values.
 
-For an externally fixed $n$,
-Theorem~\ref{thm:autonomous-closure} proves in $\Z_{g+2}$
-the well-order preservation of the fixed aggregate
-$\mathsf{Agg}_{g,n}$ on arbitrary coded countable well-orders.
-Applying the computable Bachmann--Howard principle in that
-theory gives the well-order proof of $B_{g,n}$. The
-finite-comparison algorithm gives a fixed recursive
-numerical presentation. Equivalently one can use the
-canonical bounded computation receipts on the legal domain,
-as above: code the first successful record for all tests
-through the underlying numerical code, using the larger
-record for each pairwise comparison. The fixed-cut totality
-proof establishes the existence and uniqueness of these
-records. Keeping precisely the legal receipt domain avoids
-changing the exact ordinal by the insertion of numerical
-padding. It is the common structural terms, not individually
-padded all-natural copies, which are literal initial segments.
+For an externally fixed $n$, the well-order preservation
+of $\mathsf{Agg}_{g,n}$ can be justified directly in
+$\Z_{g+2}$. Here is a concrete numerical presentation of
+that argument; it also explains how to obtain an ordinal
+comparison procedure that does not invoke an uncountable
+ordinal in the source theory.
+
+Choose one fixed stage with a successful synthesis. Its
+open term has one extra variable of base-order type, in
+addition to the six primitive order constructors. The
+ordinary wrapper closes the potential dictionary arguments,
+using the extra variable in the corresponding position.
+For the auxiliary traversal, replace the base-order type
+by the type of a numerical constructor probe. The six
+ordinary primitives return the tags for zero, one, sum,
+product, exponentiation and indexed sum. Give the extra
+variable the terminal tag $6$. This is the same traversal
+used for closed orders, with an additional terminal
+case; substituting the traversal type and the closed
+primitive probes preserves the grade. The additional
+probe is the constant function returning the numeral $6$.
+Consequently the fixed open traversal is a well-typed
+closed numerical reader of grade $g$. The typed
+normalization argument of Article~2 applies to it in
+$\Z_{g+2}$: no infinite sequence of selected transitions
+from that root exists.
+
+The addresses of the open order now have certificates
+consisting of finite observed constructor and child
+traversals. A tag $6$ permits an atom of the supplied input
+order $X$, with address $\operatorname{indexed}(2i,*)$
+for $i\in X$; an indexed-sum branch is instead tagged by
+$2j+1$. In a sum, product or exponent word, use the
+ordinary address constructors and certify the indicated
+subaddresses at the actual child states. Decreasing
+exponent words are checked by comparing their entries.
+A zero observation at a query identifies the constructor;
+a positive reply selects the child from that same query
+state. It is the positive-reply histories, not the terminal
+zero-observation histories, that concatenate when following
+a branch. Local transition and receipt checks are
+primitive recursive relative to the domain and comparison
+of $X$. The least successful finite receipt for a given
+address makes the numerical code unique.
+
+On finite input orders, the full-support trace of an
+address consists of its actual even-tagged atom positions.
+Relabel these positions by an increasing map, leaving
+the odd tags and the other constructors unchanged.
+Induction on addresses proves the functor laws, exact
+support transport and preservation and reflection of
+comparison. Conversely, if the support of an address
+is contained in the range of the map, replace its atoms
+by their unique preimages. The same constructor receipts
+certify the resulting address, and every word comparison
+is preserved. Least receipt selection is arithmetical,
+using the existence of the transformed finite receipt.
+Thus this numerical presentation satisfies the exact
+finite-support range law. On arbitrary coded input
+orders, sorting the finitely many atoms of an address
+and replacing them by their finite indices gives its
+unique full-support trace presentation. The inverse
+relabelling is the finite-amalgamation comparison
+described above.
+
+Suppose now that $X$ is well ordered. There is an
+explicit relative ordinal labelling of this address order.
+Let $K$ be the full history order of the fixed typed
+traversal; its well-ordering is justified at the same
+grade by the normalization theorem. Form
+\[
+ Y=X+\sum_{h\in K}2 .
+\]
+The standard $\varepsilon$ term system on $Y$, with
+named epsilon constants $\varepsilon_y$, is well founded
+by the epsilon well-ordering principle, a consequence
+of $\Pi^1_1$ comprehension~\cite[Definition 3.4 and
+Proposition 3.6, Theorem 4.6]{freund}.
+For a history $h$, write
+$\lambda_h=\varepsilon_{(h,0)}$ and
+$\mu_h=\varepsilon_{(h,1)}$. Every genuine child history
+$h'$ properly extends $h$ and precedes it in $K$, so
+$\mu_{h'}<\lambda_h$. All $\varepsilon_x$ for $x\in X$
+also lie below $\lambda_h$.
+
+At each constructor choose the least valid numerical
+child receipt for the particular branch. The same
+branch of two compared addresses then uses the same
+actual child history. This is arithmetical leastness,
+not the choice of a family of sets. Define $v_h(a)$,
+for an address $a$ at history $h$, by finite recursion.
+The unit has value $0$ and an atom $x$ has value
+$\varepsilon_x$. With $v_i$ denoting the recursively
+assigned values of the subaddresses, use
+\[
+\begin{aligned}
+ \text{sum, branch }i & \quad\lambda_h i+v_i\quad(i=0,1)\\
+ \text{product} & \quad\lambda_h v_{\rm primary}+v_{\rm secondary}\\
+ \text{exponent word} & \quad\omega^{v_0}+\cdots+\omega^{v_{r-1}}\\
+ \text{indexed sum, branch }i & \quad\lambda_h i+v_i .
+\end{aligned}
+\]
+The empty word has value $0$. The recursion does not
+follow an infinite computation: every subaddress uses
+strictly smaller finite syntax and its valid receipt.
+Induction on this syntax gives $v_h(a)<\mu_h$.
+Indeed all child values are below $\lambda_h$, and
+$\lambda_h^2$ and $\lambda_h\omega$ are below
+$\mu_h$; the finite exponent sums are below
+$\lambda_h$. For comparison, if $p<q$ and $a,b<\lambda_h$,
+then
+$\lambda_h p+a<\lambda_h q+b$, whereas at equal
+primary coordinate comparison reduces to $a<b$.
+Consequently the sum and product blocks reflect
+their lexicographic comparisons. The indexed blocks
+do likewise, and the exponent words compare exactly
+by their Cantor normal forms. Thus induction on the
+total size of two addresses proves that $v_h$ is an
+order embedding. These are finite normal-form
+operations in the relative epsilon system, so the
+argument and the graph of the finite recursion are
+available by number induction and arithmetic
+comprehension in the source theory.
+
+This proves the well-order preservation of the open
+stage: a descending sequence of its addresses would
+give one in the epsilon order. Failed syntheses
+contribute empty stages, and the finite ordered sum
+with its separators and initial $\omega$ preserves
+well-orders as well. The auxiliary $K$ in this
+argument is only an upper justification; it does not
+enter the definition or comparison of the trace
+alphabet.
+
+The source theory therefore has a coded dilator and,
+by the computable Bachmann--Howard principle, a
+well-ordering proof of its finite collapsing term
+system. Finite trace receipts give a decidable
+primitive-recursive presentation, using the same
+size-decreasing comparison of terms. The external
+ordinary interpretation uses $\omega_1$; the
+source proof can instead interpret the finite terms
+in a countable Bachmann--Howard fixed point supplied
+by that principle. A numerical padding of invalid
+codes before the legal domain, if required by the
+presentation convention for $\alpha_{g+2}$, has a
+well-ordering proof too.
+
+For the numerical comparator one may equally use
+bounded evaluation receipts of the independent
+order action. These certify the same structural
+addresses. To see this, interpret the open input
+as a distinguished atom and relate each pure
+evaluation value to its traversal probe, replacing
+the atom by the terminal $6$ probe. Lookup preserves
+the environment correspondence; abstraction stores
+the related environment, application uses the two
+evaluation subruns and then function application,
+and specialization uses the evaluation and
+polymorphic body. The indexed-sum case follows
+the same numerical application to the selected
+Church numeral. The constructor tags and child
+observations therefore agree with those of the
+pure order action by induction on its finite
+evaluations. Induction on an address now gives
+the correspondence of valid coordinates in both
+directions, with identical relabelling and comparison.
+Canonical finite receipt numbers need not be the
+same in the two presentations: the bijection
+retains the structural address and replaces the
+receipt by the least one in the other presentation.
+It carries full-support labels to full-support
+labels, hence extends recursively to an order
+isomorphism of collapsing terms. This is enough
+for the upper bound on the ordinary ordinal values
+of the executable notation, without requiring the
+source theory to identify the two different receipt
+encodings. The common structural terms, not
+individually padded all-natural copies, are the
+literal initial subgrammars.
+
 
 By the effective lower comparison of
 Theorem~\ref{thm:autonomous-closure}, every $\HH_{g,d}$
