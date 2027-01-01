@@ -161,3 +161,6 @@ set_option warningAsError true
 #print axioms OrdinalAnalysis.Adapters.fundamental_below
 #print axioms OrdinalAnalysis.Adapters.translate_sound
 #print axioms OrdinalAnalysis.Adapters.produceProof_sound
+
+#print axioms OrdinalAnalysis.Capability.Notation.FirstOrderOrdinalSemantics.eval_exact
+#print axioms OrdinalAnalysis.Capability.Justification.ObjectOperatorPreservation.toHost

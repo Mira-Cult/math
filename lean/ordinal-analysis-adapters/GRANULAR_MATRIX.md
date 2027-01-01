@@ -1,6 +1,6 @@
 # Individually named ordinal-analysis capabilities
 
-**219 individually listed contracts.** The names below are relative to the common Lean prefix `OrdinalAnalysis.Capability.`; e.g. `Notation.FundamentalSequence` means the actual symbol `OrdinalAnalysis.Capability.Notation.FundamentalSequence`. The headings are navigational, not composite yes/no contracts.
+**222 individually listed contracts.** The names below are relative to the common Lean prefix `OrdinalAnalysis.Capability.`; e.g. `Notation.FundamentalSequence` means the actual symbol `OrdinalAnalysis.Capability.Notation.FundamentalSequence`. The headings are navigational, not composite yes/no contracts.
 
 [✓](#scopes-and-parameters) = exact Lean witness at the linked declaration (either a law/proof or a typed data witness, as specified by its capability). [●](#scopes-and-parameters) = paper-level or directly matching mathematical/source evidence at the stated scope, not a new adapter. — = not assessed or not populated; it is **not** an unsolved-problem mark. N/A = no such protocol has been fixed. Generic projection lemmas and toy examples are not theory instances.
 
@@ -55,7 +55,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 
 ### Justification
 
-12 independent IDs in this domain.
+13 independent IDs in this domain.
 
 | Capability ID | PRA | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Π¹₁-CA+BI | KP (BH) | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -71,10 +71,11 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Justification.ObjectWF](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L56) | — | — | — | — | [✓ arrow-floor fixed width](arrow-floor-aca-436/OrdinalAnalysisAdaptersArrowFloorACA436/FixedWidthWF.lean#L54) | — | [✓ fixed Buchholz cut](buchholz-pi11-proof-436/OrdinalAnalysisAdaptersBuchholzPi11Proof436/FixedCutTheorem.lean#L23) / [✓ generated U cut](buchholz-pi11-proof-436/OrdinalAnalysisAdaptersBuchholzPi11Proof436/UObjectCapability.lean#L86) | — | — | — | — | [✓ fixed-stage Zₖ](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L207) / [✓ fixed-cut Zₖ](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L238) |
 | [Justification.RelativeWellFoundedness](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L10) | — | — | — | — | [✓ successor WF](aca0-436/OrdinalAnalysisAdaptersACA0436/SuccessorWF.lean#L96) | — | — | — | — | — | — | — |
 | [Justification.UniformTheoryHierarchy](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L224) | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Justification.ObjectOperatorPreservation](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L106) | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ### Notation
 
-26 independent IDs in this domain.
+27 independent IDs in this domain.
 
 | Capability ID | PRA | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Π¹₁-CA+BI | KP (BH) | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -104,6 +105,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Notation.StrictEmbedding](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L16) | — | [✓ CNF interval](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/Notation.lean#L102) | [✓ CNF interval](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/Notation.lean#L110) | [✓ CNF interval](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/Notation.lean#L114) | [✓ CNF interval](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/Notation.lean#L106) | [✓ Veblen interval](veblen-436/OrdinalAnalysisAdaptersVeblen436/Notation.lean#L42) | [✓ finite-index union](buchholz-mathlib-436/OrdinalAnalysisAdaptersBuchholzMathlib436/UnionInterpretation.lean#L95) | — | [✓ BH interval](buchholz-mathlib-436/OrdinalAnalysisAdaptersBuchholzMathlib436/FreshEffective.lean#L45) | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L119) | [✓ fixed marker](collapse-436/CollapseMarkerCapabilities.lean#L18) |
 | [Notation.SymbolicComparison](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L105) | — | [✓ ω+n<ω²](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/IntrinsicCNF.lean#L153) | — | — | [✓ ω+n<ω²](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/IntrinsicCNF.lean#L153) | — | — | — | — | — | — | — |
 | [Notation.WellFoundedSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Notation.lean#L13) | — | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean#L28) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean#L27) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/Cutoffs.lean#L27) | [✓ CNF](pa-436/OrdinalAnalysisAdaptersPA436/EpsilonZero.lean#L28) | [✓ Veblen](veblen-436/OrdinalAnalysisAdaptersVeblen436/Notation.lean#L17) | [✓ PF host](parameter-free-436/ReaderCapabilities.lean#L29) | [✓ reduction](buchholz-proof-theory-436/OrdinalAnalysisAdaptersBuchholzProof436/CutElimination.lean#L27) | [✓ BH](buchholz-mathlib-436/OrdinalAnalysisAdaptersBuchholzMathlib436/FreshEffective.lean#L108) | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/graded-clocks-436/OrdinalAnalysisAdapters436/GradedClocks.lean#L34) | [✓](https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/lean/ordinal-analysis-adapters/laver-436/LaverOrdinalAnalysisAdapter.lean#L18) / [✓ full recursive block order](laver-ordinal-436/NativeAnnotatedChartCapabilities.lean#L79) | [✓ fixed marker](collapse-436/CollapseMarkerCapabilities.lean#L15) / [✓ stage union host](aggregate-436/OrdinalAnalysisAdaptersAggregate436/SemanticProfile.lean#L32) / [✓ stage PR](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L203) / [✓ cut PR](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L256) |
+| [Notation.FirstOrderOrdinalSemantics](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L40) | — | [✓ ordinary 0,+,ω^](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean#L30) | — | — | [✓ ordinary 0,+,ω^](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean#L30) | — | — | — | — | — | — | — |
 
 ### Reduction
 
@@ -176,7 +178,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 
 ### Calibration
 
-15 independent IDs in this domain.
+16 independent IDs in this domain.
 
 | Capability ID | PRA | PA ε₀ | RCA₀ | WKL₀ | ACA₀ | ATR₀ | Π¹₁-CA₀ | Π¹₁-CA+BI | KP (BH) | Zₖ clock | Zₖ Laver | Zₖ collapse |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -195,6 +197,7 @@ Jump to any domain: [Derivation](#derivation) · [Justification](#justification)
 | [Calibration.SupremumCalibration](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L14) | — | [●](https://doi.org/10.1007/978-3-642-66473-1) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | — | — | [✓ reader](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L32) / [✓ union](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L38) | [✓ visible](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L35) / [✓ union](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L41) / [✓ physical](laver-ordinal-436/PhysicalChartCapabilities.lean#L44) / [✓ physical union](laver-ordinal-436/PhysicalChartCapabilities.lean#L48) | [●](PAPER_EVIDENCE.md#finite-order-calibration) / [✓ aggregate stages](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L26) / [✓ aggregate cuts](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L83) / [✓ padded cuts](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L272) / [✓ aggregate grade union](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L32) |
 | [Calibration.SupremumLeast](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L68) | — | [●](https://doi.org/10.1007/978-3-642-66473-1) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | — | — | [✓ reader](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L51) / [✓ union](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L63) | [✓ visible](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L54) / [✓ union](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L66) / [✓ physical](laver-ordinal-436/PhysicalChartCapabilities.lean#L56) / [✓ physical union](laver-ordinal-436/PhysicalChartCapabilities.lean#L64) | [●](PAPER_EVIDENCE.md#finite-order-calibration) / [✓ aggregate stages](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L26) / [✓ aggregate cuts](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L83) / [✓ padded cuts](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L272) / [✓ aggregate grade union](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L32) |
 | [Calibration.SupremumUpperBound](../ordinal-analysis/OrdinalAnalysis/Capability/Calibration.lean#L64) | — | [●](https://doi.org/10.1007/978-3-642-66473-1) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | [●](https://doi.org/10.1017/CBO9780511581007) | — | — | [✓ reader](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L45) / [✓ union](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L57) | [✓ visible](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L48) / [✓ union](laver-ordinal-436/NativeGradeCalibrationCapabilities.lean#L60) / [✓ physical](laver-ordinal-436/PhysicalChartCapabilities.lean#L52) / [✓ physical union](laver-ordinal-436/PhysicalChartCapabilities.lean#L60) | [●](PAPER_EVIDENCE.md#finite-order-calibration) / [✓ aggregate stages](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L26) / [✓ aggregate cuts](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L83) / [✓ padded cuts](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L272) / [✓ aggregate grade union](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L32) |
+| [Calibration.FirstOrderLeastClosure](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L93) | — | [✓ ε₀](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean#L94) | — | — | [✓ ε₀](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean#L94) | — | — | — | — | — | — | — |
 
 ### Realization
 

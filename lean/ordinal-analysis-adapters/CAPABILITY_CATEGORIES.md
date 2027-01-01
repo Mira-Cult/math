@@ -2,7 +2,7 @@
 
 This is an editorial classification for comparing substantially different ordinal analyses, not a theorem that every other field is dispensable. Each ID is still a separately typed contract. Classifications may change as the interface is refined.
 
-Of 219 contracts: 116 general mathematical or proof-theoretic goals; 70 reusable implementation and formalization laws; 33 contracts tied to the chosen operational protocol.
+Of 222 contracts: 119 general mathematical or proof-theoretic goals; 70 reusable implementation and formalization laws; 33 contracts tied to the chosen operational protocol.
 
 The mathematical group includes optional research directions such as higher order operators and optimal information strategies, as well as familiar criteria such as weak-base descent and exact calibration. It is not a checklist that every legitimate ordinal analysis must satisfy.
 
@@ -11,16 +11,16 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Domain | Mathematical | Implementation | Protocol |
 |---|---:|---:|---:|
 | Derivation | 17 | 17 | 0 |
-| Justification | 9 | 3 | 0 |
-| Notation | 24 | 2 | 0 |
+| Justification | 10 | 3 | 0 |
+| Notation | 25 | 2 | 0 |
 | Reduction | 16 | 24 | 22 |
-| Calibration | 15 | 0 | 0 |
+| Calibration | 16 | 0 | 0 |
 | Realization | 10 | 24 | 6 |
 | Strategy | 8 | 0 | 0 |
 | Operator | 15 | 0 | 0 |
 | Resource | 0 | 0 | 5 |
 | Strength | 2 | 0 | 0 |
-| **Total** | 116 | 70 | 33 |
+| **Total** | 119 | 70 | 33 |
 
 ## Individual classifications
 
@@ -72,6 +72,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Justification.ObjectWF | Mathematical |
 | Justification.RelativeWellFoundedness | Mathematical |
 | Justification.UniformTheoryHierarchy | Mathematical |
+| Justification.ObjectOperatorPreservation | Mathematical |
 | Notation.CofinalEmbedding | Mathematical |
 | Notation.ComparisonCheckExact | Implementation |
 | Notation.ComparisonPreserved | Mathematical |
@@ -98,6 +99,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Notation.StrictEmbedding | Mathematical |
 | Notation.SymbolicComparison | Mathematical |
 | Notation.WellFoundedSpec | Mathematical |
+| Notation.FirstOrderOrdinalSemantics | Mathematical |
 | Reduction.ActualSourceEdit | Protocol |
 | Reduction.CompiledEntry | Implementation |
 | Reduction.CompiledTyping | Implementation |
@@ -175,6 +177,7 @@ Implementation laws are theory-neutral: source and target admission, exact proof
 | Calibration.SupremumCalibration | Mathematical |
 | Calibration.SupremumLeast | Mathematical |
 | Calibration.SupremumUpperBound | Mathematical |
+| Calibration.FirstOrderLeastClosure | Mathematical |
 | Realization.AritySpec | Implementation |
 | Realization.CodecCanonical | Implementation |
 | Realization.CodecRoundTrip | Implementation |

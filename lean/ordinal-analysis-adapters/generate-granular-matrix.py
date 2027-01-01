@@ -487,6 +487,10 @@ for col in ["PA","ACA"]:
     evidence("Notation.IntrinsicOperatorGeneration",col,exact_laver(pa_intrinsic,"intrinsic").replace("[✓]","[✓ CNF grammar]"))
     evidence("Notation.SymbolicComparison",col,exact_laver(pa_intrinsic,"omegaPlusFinite").replace("[✓]","[✓ ω+n<ω²]"))
     theory[("Notation.OrderIsomorphism",col)] += " / "+exact_laver(pa_intrinsic,"canonicalIso").replace("[✓]","[✓ canonical terms]")
+pa_conventional="pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean"
+for col in ["PA","ACA"]:
+    evidence("Notation.FirstOrderOrdinalSemantics",col,exact_laver(pa_conventional,"firstOrderOrdinalSemantics").replace("[✓]","[✓ ordinary 0,+,ω^]"))
+    evidence("Calibration.FirstOrderLeastClosure",col,exact_laver(pa_conventional,"epsilonLeastClosure").replace("[✓]","[✓ ε₀]"))
 pa_towers="pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean"
 for col in ["PA","ACA"]:
     evidence("Notation.InitialSegmentExhaustion",col,exact_laver(pa_towers,"e0TowerExhaustion"))

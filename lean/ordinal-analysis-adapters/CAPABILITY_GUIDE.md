@@ -1,6 +1,6 @@
 # Complete ordinal-analysis capability guide
 
-**219 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
+**222 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
 
 ## How to read a capability
 
@@ -629,7 +629,7 @@ structure Capability.Derivation.UniformProofFamily {Index : Type u} {Formula : T
 
 ## Justification
 
-12 contracts. What the host mathematics or a nominated weak object theory actually proves. A relative-WF implication is not a proof of its premise. The base, exact formula, checker, and interpretation are inputs, not inferred from the theory name.
+13 contracts. What the host mathematics or a nominated weak object theory actually proves. A relative-WF implication is not a proof of its premise. The base, exact formula, checker, and interpretation are inputs, not inferred from the theory name.
 
 ### Justification.BaseImplication
 
@@ -851,9 +851,30 @@ structure Capability.Justification.UniformTheoryHierarchy
 
 </details>
 
+### Justification.ObjectOperatorPreservation
+
+One exact object-base formula and derivation verifies preservation of well-ordering by the fixed type-one order operator uniformly over all admissible coded inputs in the nominated family. The base and family are parameters. This is stronger than externally choosing a separate proof for each fixed argument; the whole exact target norm cannot be uniformly proved well-founded in that target.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L106-L112)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Justification.ObjectOperatorPreservation
+    {Input : Type w} (base : NamedBase) (F : OrderFunctor.{v})
+    (input : Input → RelationalOrder.{v}) (admissible : Input → Prop)
+    (truth : base.presentation.Formula → Prop) (formula : base.presentation.Formula) where
+  meaning : Capability.Justification.FormulaMeaning truth formula
+    (∀ i, admissible i → WellFounded (input i).lt → WellFounded (F.obj (input i)).lt)
+  derivation : Capability.Justification.BaseProof base formula
+```
+
+</details>
+
 ## Notation
 
-26 contracts. The legal carrier and strict relation, decision tests, maps between presentations, fundamental sequences and semantically specified operations. An embedding, an isomorphism, and equality of ordinal suprema are different.
+27 contracts. The legal carrier and strict relation, decision tests, maps between presentations, fundamental sequences and semantically specified operations. An embedding, an isomorphism, and equality of ordinal suprema are different.
 
 ### Notation.CofinalEmbedding
 
@@ -1345,6 +1366,27 @@ Underlying declaration: [source](../ordinal-analysis/OrdinalAnalysis/Spec.lean#L
 ```lean
 structure WellFoundedSpec {Code : Type u} (O : Order Code) : Prop where
   wf : WellFounded O.lt
+```
+
+</details>
+
+### Notation.FirstOrderOrdinalSemantics
+
+Every primitive operation of the fixed grammar factors exactly through the independently specified ordinal and natural-number value domain (possibly partial). Its semantics cannot depend on an extra higher-type object once the ground values are fixed. The whole open or closed term evaluation commutes with this factorization. The actual primitive basis still needs an independent mathematical definition; this is not a universal naturalness test.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L40-L46)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Notation.FirstOrderOrdinalSemantics
+    {G : OperatorSignature} {Rank : Type v}
+    (I : OperatorInterpretation.{u} G) (B : FirstOrderOrdinalBasis G Rank) where
+  readout : (s : Fin G.sortCount) → I.Value s → B.interpretation.Value s
+  commutes : ∀ f args,
+    readout (G.spec f).output (I.apply f args) =
+      B.primitive f (fun i => readout ((G.spec f).input.get i) (args i))
 ```
 
 </details>
@@ -2415,7 +2457,7 @@ abbrev Capability.Reduction.ValidityPreservation {S : Signature} (M : Machine S)
 
 ## Calibration
 
-15 contracts. Upper and lower bounds, exact rank cuts, selected representatives and comparisons of actual rank families. The rank order, successor, equivalence and realization type are nominated parameters.
+16 contracts. Upper and lower bounds, exact rank cuts, selected representatives and comparisons of actual rank families. The rank order, successor, equivalence and realization type are nominated parameters.
 
 ### Calibration.CalibratedStrictMap
 
@@ -2695,6 +2737,26 @@ Every rank in the nominated family is below or equal to the proposed supremum. T
 abbrev Capability.Calibration.SupremumUpperBound {Index : Type u} {Rank : Type v}
     (le : Rank → Rank → Prop) (family : Index → Rank) (sup : Rank) :=
   ∀ i, le (family i) sup
+```
+
+</details>
+
+### Calibration.FirstOrderLeastClosure
+
+A nominated value is the least ordinal boundary at which the actual independently specified sorted domains are closed under the fixed first-order primitives. The domains may allow separately bounded auxiliary ordinal sorts. Undefined outputs impose no closure condition; effective notation, cut-WF and cofinal comparison are distinct.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L93-L98)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Calibration.FirstOrderLeastClosure
+    {G : OperatorSignature} {Rank : Type v} (B : FirstOrderOrdinalBasis G Rank)
+    (cut : (s : Fin G.sortCount) → Rank → OrdinalGroundSort.Value Rank (B.sort s) → Prop)
+    (le : Rank → Rank → Prop) (bound : Rank) : Prop where
+  closed : B.ClosedAt cut bound
+  least : ∀ a, B.ClosedAt cut a → le bound a
 ```
 
 </details>

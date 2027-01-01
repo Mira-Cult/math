@@ -10,15 +10,15 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**219 independent capability IDs; 402 populated theory-profile cells.**
+**222 independent capability IDs; 406 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
 | PRA | 18 | 0 | 18 |
-| PA (ε₀) | 44 | 3 | 47 |
+| PA (ε₀) | 46 | 3 | 49 |
 | RCA₀ | 40 | 3 | 43 |
 | WKL₀ | 40 | 3 | 43 |
-| ACA₀ | 50 | 3 | 53 |
+| ACA₀ | 52 | 3 | 55 |
 | ATR₀ | 40 | 3 | 43 |
 | Π¹₁-CA₀ | 41 | 3 | 44 |
 | Π¹₁-CA + BI | 3 | 0 | 3 |
@@ -89,6 +89,8 @@ distinguishes exact checked endpoints and completed paper proofs.
   separate pure aggregate profile within the collapsing analysis;
   it neither assumes single-master initial grades nor asserts that
   any fixed Zₖ proves its whole grade-union order well-founded.
+
+The [conventional ordinal basis and least-closure regression](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/ConventionalCNF.lean) checks the ordinary first-order interpretation and least closed ordinal for PA/ACA₀; [the new generic contracts](../ordinal-analysis/OrdinalAnalysis/Conventional.lean) also express uniform object operator preservation at any specified base. These do not yet certify a full finite-order first-order ordinal notation.
 
 The [actual independent ordinal-operator problem and its contracts](../ordinal-analysis/AUTONOMOUS.md)
 explain the distinction between a rule-generated order, proof enumeration,
