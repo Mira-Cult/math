@@ -19,10 +19,32 @@ private theorem eqGuard {k:Nat}(a b:PR k)(v:Fin k→M)(h:eval (eqBit a b) v≠Z)
   · exact e
   · rw [ite_eq_right e,Equations.zero] at h;exact False.elim (h rfl)
 
+/-- Literal source fields and canonical child wrapper. The latter uses
+the original checker row's actual stored height. -/
+def sourceFieldPR (i:Nat):PR 1:=two wordGetDPR (constant i) (one second second)
+def sourceField (i:Nat)(d:M):M:=at1 (sourceFieldPR i) d
+def sourceChildPR (i:Nat):PR 1:=pair (one first (one rows (sourceFieldPR i))) (sourceFieldPR i)
+def sourceChild (i:Nat)(d:M):M:=at1 (sourceChildPR i) d
+theorem sourceFieldOn (i tag:Nat)(d:M)(xs:List M)(h:G d=parentCode tag xs):
+    sourceField i d=(xs[i]?).getD Z := by
+  unfold sourceField sourceFieldPR at1
+  simp only [twoE,constE,oneE,gE]
+  change at2 wordGetDPR (lit i) (G (G d))=_
+  rw [h,parentCode,sndPair,wordGet]
+theorem sourceChildOn (i tag:Nat)(d:M)(xs:List M)(h:G d=parentCode tag xs):
+    sourceChild i d=pairN (F (at1 rows ((xs[i]?).getD Z))) ((xs[i]?).getD Z) := by
+  unfold sourceChild sourceChildPR at1
+  simp only [pairE,oneE,fE]
+  change pairN (F (at1 rows (sourceField i d))) (sourceField i d)=_
+  rw [sourceFieldOn i tag d xs h];rfl
 /-- Arbitrary accepted source tag 1 has its actual accepted
 generalization child at strictly smaller original proof height. -/
-theorem acceptedGenRead (d f:M)(h:VProof d f)(tag:F (G d)=lit 1):
-    ∃ x q c:M,VForm q∧G f=allN x (G q)∧VProof c q∧F d=S (F c)∧G c<ₚG d := by
+theorem acceptedGenMachine (d f:M)(h:VProof d f)(tag:F (G d)=lit 1):
+    let x:=sourceField 0 d
+    let q:=sourceField 1 d
+    let c:=sourceChild 2 d
+    VForm q∧G f=allN x (G q)∧VProof c q∧F d=S (F c)∧G c<ₚG d := by
+  dsimp only
   obtain ⟨hd,hr,hf⟩:=proofRead h
   let w:=G (G d)
   have dw:pairN (lit 1) w=G d:=by rw [←tag];exact decodePair _
@@ -65,7 +87,12 @@ theorem acceptedGenRead (d f:M)(h:VProof d f)(tag:F (G d)=lit 1):
   have ff:=congrArg G E
   rw [fstPair,fstPair] at hh
   rw [sndPair,sndPair] at ff
-  refine ⟨x,q,child,qv,ff,ca,?_,?_⟩
+  have par:G d=parentCode 1 [x,q,c]:=by rw [←dw,eq];rfl
+  have sx:sourceField 0 d=x:=sourceFieldOn 0 1 _ _ par
+  have sq:sourceField 1 d=q:=sourceFieldOn 1 1 _ _ par
+  have sc:sourceChild 2 d=child:=sourceChildOn 2 1 _ _ par
+  rw [sx,sq,sc]
+  refine ⟨qv,ff,ca,?_,?_⟩
   · change F d=S (F (pairN (F (at1 rows c)) c));rw [fstPair];exact hh
   · change G (pairN (F (at1 rows c)) c)<ₚG d
     rw [sndPair,←dw,eq]
@@ -74,10 +101,15 @@ theorem acceptedGenRead (d f:M)(h:VProof d f)(tag:F (G d)=lit 1):
 /-- Arbitrary accepted MP source row exposes both actual accepted
 children, their canonical formulas, exact maximum child height, and
 strict raw-code decrease. -/
-theorem acceptedMPRead (d f:M)(h:VProof d f)(tag:F (G d)=Z):
-    ∃ p q c e:M,VForm p∧VForm q∧G f=G q∧
+theorem acceptedMPMachine (d f:M)(h:VProof d f)(tag:F (G d)=Z):
+    let p:=sourceField 0 d
+    let q:=sourceField 1 d
+    let c:=sourceChild 2 d
+    let e:=sourceChild 3 d
+    VForm p∧VForm q∧G f=G q∧
       VProof c (at2 (mkImp (.proj 0) (.proj 1)) p q)∧VProof e p∧
       F d=S (mmax (F c) (F e))∧G c<ₚG d∧G e<ₚG d := by
+  dsimp only
   obtain ⟨hd,hr,hf⟩:=proofRead h
   let w:=G (G d)
   have dw:pairN (lit 0) w=G d:=by change pairN Z w=_;rw [←tag];exact decodePair _
@@ -149,7 +181,13 @@ theorem acceptedMPRead (d f:M)(h:VProof d f)(tag:F (G d)=Z):
   have ff:=congrArg G E
   rw [fstPair,fstPair] at hh
   rw [sndPair,sndPair] at ff
-  refine ⟨p,q,c',e',pv,qv,ff,ca,da,?_,?_,?_⟩
+  have par:G d=parentCode 0 [p,q,c,e]:=by rw [←dw,eq];rfl
+  have sp:sourceField 0 d=p:=sourceFieldOn 0 0 _ _ par
+  have sq:sourceField 1 d=q:=sourceFieldOn 1 0 _ _ par
+  have sc:sourceChild 2 d=c':=sourceChildOn 2 0 _ _ par
+  have se:sourceChild 3 d=e':=sourceChildOn 3 0 _ _ par
+  rw [sp,sq,sc,se]
+  refine ⟨pv,qv,ff,ca,da,?_,?_,?_⟩
   · change F d=S (mmax (F (pairN (F (at1 rows c)) c)) (F (pairN (F (at1 rows e)) e)))
     rw [fstPair,fstPair];exact hh
   · change G (pairN (F (at1 rows c)) c)<ₚG d
@@ -158,6 +196,14 @@ theorem acceptedMPRead (d f:M)(h:VProof d f)(tag:F (G d)=Z):
   · change G (pairN (F (at1 rows e)) e)<ₚG d
     rw [sndPair,←dw,eq]
     exact leTrans (wordMemberLt e [p,q,c,e] (by simp)) (sndSmall _ _)
-#print axioms acceptedGenRead
-#print axioms acceptedMPRead
+theorem acceptedGenRead (d f:M)(h:VProof d f)(tag:F (G d)=lit 1):
+    ∃ x q c:M,VForm q∧G f=allN x (G q)∧VProof c q∧F d=S (F c)∧G c<ₚG d :=
+  ⟨sourceField 0 d,sourceField 1 d,sourceChild 2 d,acceptedGenMachine d f h tag⟩
+theorem acceptedMPRead (d f:M)(h:VProof d f)(tag:F (G d)=Z):
+    ∃ p q c e:M,VForm p∧VForm q∧G f=G q∧
+      VProof c (at2 (mkImp (.proj 0) (.proj 1)) p q)∧VProof e p∧
+      F d=S (mmax (F c) (F e))∧G c<ₚG d∧G e<ₚG d :=
+  ⟨sourceField 0 d,sourceField 1 d,sourceChild 2 d,sourceChild 3 d,acceptedMPMachine d f h tag⟩
+#print axioms acceptedGenMachine
+#print axioms acceptedMPMachine
 end PALogic.Spec.PA.Certificate.NumericalCheck.Model
