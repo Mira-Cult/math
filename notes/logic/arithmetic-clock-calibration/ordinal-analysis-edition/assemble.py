@@ -19,7 +19,7 @@ ARTICLES=[
 ("06-parameter-free-readers","Parameter-Free Polymorphism and the Ordinal of Query Computations",
  "Restricted typed readers, positive extensions and conventional ordinal labels."),
 ("07-formalization","From Derivations to Ordinal Terms",
- "Exact theorem statements, source-transport dictionaries, and formalization status."),
+ "Proof encodings, source-transport dictionaries, and worked ordinal terms."),
 ]
 out=fitz.open()
 W,H=595.28,841.89

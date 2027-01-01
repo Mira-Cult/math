@@ -1,4 +1,4 @@
-"""Check or regenerate the printed status table from the exact claim index.
+"""Check or regenerate the separate theorem-to-source evidence index.
 
 The claim-index.json is the canonical reviewed status/scope inventory.
 Editorial movements of unchanged theorem statements update line numbers,
@@ -13,50 +13,12 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--write", action="store_true", help="regenerate table and exact theorem locators")
+parser.add_argument("--write", action="store_true", help="regenerate external evidence table and exact theorem locators")
 args = parser.parse_args()
 index_path = root / "claim-index.json"
 old = json.loads(index_path.read_text())
 meta = {c["id"]: c for c in old["claims"]}
 assert len(meta) == len(old["claims"])
-names = {"theorem": "Thm.", "proposition": "Prop.", "corollary": "Cor."}
-
-def tex_scope(scope):
-    # Existing mathematical TeX scopes remain valid; inline Markdown code
-    # in the living index is rendered as a breakable monospaced locator.
-    scope = re.sub(r"`([^`]+)`", lambda m: r"\nolinkurl{" + m[1] + "}", scope)
-    replacements = {
-        "Π¹₁-CA₀": r"$\Pi^1_1$-CA$_0$",
-        "ω³": r"$\omega^3$",
-        "ω": r"$\omega$",
-        "γ": r"$\gamma$",
-    }
-    for a,b in replacements.items():
-        scope = scope.replace(a,b)
-    # New evidence often names Lean declarations without Markdown backticks.
-    # Protect existing math and explicit TeX locators, and typeset bare
-    # qualified identifiers as breakable literal names.
-    protected = re.split(r"(\\[A-Za-z]+\{[^{}]*\}|\$[^$]*\$)", scope)
-    pattern = re.compile(r"(?<![A-Za-z0-9_])(?:[A-Za-z][A-Za-z0-9_]*\.)+[A-Za-z][A-Za-z0-9_]*(?:/[A-Za-z][A-Za-z0-9_]*)?")
-    for i in range(0, len(protected), 2):
-        plain = protected[i]
-        parts = pattern.split(plain)
-        matches = list(pattern.finditer(plain))
-        result=[]
-        for j,part in enumerate(parts):
-            result.append(part.replace("_",r"\_"))
-            if j<len(matches):
-                result.append(r"\nolinkurl{"+matches[j][0]+"}")
-        protected[i]="".join(result)
-    return "".join(protected).replace(r"\nolinkurl{", r"\leanloc{")
-
-out = [
-    r"\footnotesize",
-    r"\begin{longtable}{@{}p{.19\linewidth}p{.15\linewidth}>{\raggedright\arraybackslash}p{.58\linewidth}@{}}",
-    r"\caption{Status of the numbered main theorems, propositions and corollaries. Internal locators refer to the final article numbering.}\label{tab:status}\\",
-    r"\toprule Article and result & Status & Scope or named witness\\ \midrule\endfirsthead",
-    r"\toprule Article and result & Status & Scope or named witness\\ \midrule\endhead",
-]
 claims=[]
 missing=[]
 def read_claim(source, n, folder, kind, lab, num, start, text):
@@ -69,9 +31,6 @@ def read_claim(source, n, folder, kind, lab, num, start, text):
         raise SystemExit(f"Statement changed: {ident}. Review its evidence and update the canonical statement deliberately.")
     status, scope = prev["formalization_status"], prev["scope"]
     witness = prev.get("witness_url")
-    link = (r" \href{" + witness + r"}{[source]}") if witness else ""
-    prefix = "Introduction" if n==0 else f"Article {n}"
-    out.append(f"{prefix}, {names[kind]}~{num} & {status} & {tex_scope(scope)}{link}" + r"\\[2pt]")
     result = {"id":ident,"article":n,"kind":kind,"label":lab,"number":num,
             "source":"frontmatter.tex" if n==0 else folder+"/manuscript.tex","line":source.count("\n",0,start)+1,
             "statement":text.strip(),"formalization_status":status,"scope":scope,
@@ -103,13 +62,10 @@ end=s.index(r"\end{proposition}",m.end())
 chunk=s[m.end():end]
 c=read_claim(s,7,"07-formalization","proposition","prop:trace-reduction","1",m.start(),chunk)
 if not c: raise SystemExit("Article 7 evidence missing")
-out += [r"\bottomrule\end{longtable}",r"\normalsize"]
 if missing: raise SystemExit(f"Missing theorem labels / scope assignments: {missing}")
-updated=re.sub(r"% STATUS-TABLE-BEGIN.*?% STATUS-TABLE-END",
-               lambda _: "% STATUS-TABLE-BEGIN\n"+"\n".join(out)+"\n% STATUS-TABLE-END",s,flags=re.S)
-assert updated.count("% STATUS-TABLE-BEGIN")==1 and updated.count("% STATUS-TABLE-END")==1
-c["source_sha256"]=hashlib.sha256(updated.encode()).hexdigest()
-c["line"]=updated.count("\n",0,m.start())+1
+assert "% STATUS-TABLE-BEGIN" not in s, "The proof-status ledger belongs in the source crosswalk, not the manuscript."
+c["source_sha256"]=hashlib.sha256(s.encode()).hexdigest()
+c["line"]=s.count("\n",0,m.start())+1
 claims.append(c)
 assert set(meta)=={c["id"] for c in claims}, "Missing or unexpected claim IDs"
 index={"format":old["format"],"scope":old["scope"],"claims":claims}
@@ -128,10 +84,8 @@ for claim in claims:
 evidence = evidence_prefix + "\n".join(markdown_rows) + "\n\n"
 if args.write:
     evidence_path.write_text(evidence)
-    p.write_text(updated)
     index_path.write_text(j)
 else:
-    assert updated==s, "Theorem status table is stale: run --write after building Articles 1--6."
     assert index_path.read_text()==j, "Claim index is stale."
     assert evidence_path.read_text()==evidence, "Evidence table is stale."
 print(f"Verified {len(claims)} named main statements against source and TeX numbering.")

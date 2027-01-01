@@ -89,7 +89,8 @@ translation contains. We distinguish several things an ordinal analysis
 can provide: a bound, a computable comparison, a proof transformation,
 witnesses that the bound is sharp, and a reduction provable in a weak
 theory. We prove when one yields another and give obstructions when it
-does not. In particular, for every independently fixed computable
+does not. Seven mathematical dimensions organize these requirements;
+explicit degenerate constructions test the limits of their definitions. In particular, for every independently fixed computable
 well-order there is a primitive-recursive relation of rank $\omega$
 with no recursive decreasing labelling in that order. A positive
 comparison theorem identifies the decreasing labellings that are
@@ -135,7 +136,8 @@ dependence of a result on the presentation of an ordinal.
 Section~5 separates upper bounds, sharpness and selection of witnesses.
 Sections~6 and~7 turn to proof transformations and weak-base verification.
 Section~9 gives mathematical obstructions to several tempting
-requirements. A positive result in Section~2 runs alongside these
+requirements. Section~\ref{sec:capability-profile} brings them together
+in a seven-dimensional capability profile. A positive result in Section~2 runs alongside these
 separations: translations into the program which reads a sequence
 until it fails to descend in a well-order are equivalent to
 decreasing labellings in that order with two boundary symbols.
@@ -328,7 +330,7 @@ Article~2 obtains
 The new width $d'$ is computed from the proof resource bound,
 not assumed to be larger by an order-monotonicity argument.
 In this way the operations constrain their own escalation.
-Corollary~5.5 of Article~2 identifies actual names for every
+Corollary~5.6 of Article~2 identifies actual names for every
 finite-grade ordinal in the single master history order: the
 position of its grade root is exactly $\alpha_{g+2}$.
 Theorem~7.2 gives a complementary controlled-reply
@@ -2896,6 +2898,496 @@ largest input size on the baseline's accepting transcript.
 It does not apply to a proof checker which examines a
 uniform well-order preservation argument.
 
+\section{A capability profile tested by counterexamples}
+\label{sec:capability-profile}
+
+The seven dimensions introduced above can now be made more precise.
+The counterexamples in the preceding sections suggest a useful way
+of choosing the definitions: ask what an apparently successful
+witness is actually required to accomplish, and then try to satisfy
+that requirement by a construction which has deliberately omitted
+the mathematical content of interest.
+
+There is an important difference between tightening a definition and
+changing the question. An order obtained by listing certified
+well-orders really can have the exact type $\pord T$; it would be
+incorrect to reject its calibration on grounds of naturalness. What
+it lacks is a different kind of evidence, concerning the origin of
+its comparisons and the structure responsible for its strength.
+The purpose of a capability profile is to keep these conclusions
+separate.
+
+For a given profile fix the analyzed theory $T$, a presentation of
+its derivations, the source and target reduction relations, a
+notation $N$ with an indicated order, and, where relevant, a
+realization class $\mathcal E$ for maps and a theory $B$ in which
+they are justified. These are parameters, not consequences of
+specifying an ordinal. A map may be supplied as a host-language
+function, as a general recursive index, as a primitive-recursive
+program, or together with a proof in $B$ that its numerical
+implementation has the required behavior. In particular, a proof
+of existence in the host need not provide executable program data.
+The same distinction applies to a family of accepted proofs and
+a compiler producing their certificates.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}L{.26\linewidth}Y Y@{}}
+\toprule
+Dimension & Representative capabilities & A test of the definition\\
+\midrule
+Notation and operations & Legal codes; exact comparison; ordinal
+interpretation; fundamental sequences; substitution &
+Equal ordinal values, or a known order type, need not make
+every requested operation effective.\\
+Intrinsic ordinal structure & Independent generation; operator laws;
+finite support; least closure; structural restrictions &
+Hide a certificate roster in an otherwise conventional
+operator.\\
+Exact calibration & Source upper bound; cofinal lower map; exact
+rank realization; attained selectors &
+A listing is calibrated; attainment does not supply a
+selector on bare codes.\\
+Proof transformation and descent & Proof compilation; judgment and
+step preservation; strict descent; normalization &
+Change the admitted task or count irrelevant steps.\\
+Formal justification & Literal object proof; exact formula meaning;
+weak-base reduction; relative well-foundedness &
+Replace an object proof by ambient truth, or presuppose
+the target well-order.\\
+Uniformity and transfer & Effective families; coherent embeddings;
+fragment preservation; source translation &
+Use isomorphic orders with a noneffective translation.\\
+Mathematical consequences & Consistency; reflection; witnessing;
+optimality; quantitative resource laws &
+Add artificial growth or use an external proof roster.\\
+\bottomrule
+\end{tabularx}
+\caption{Seven dimensions of a capability profile. The tests are
+not exclusions from the definition of an ordinal analysis; each
+identifies a separate property that requires its own witness.}
+\label{tab:capability-profile}
+\end{table}
+
+\subsection{Notation and operations}
+
+The first requirement is that the expressions actually denote an
+ordered system. For a numerical presentation specify a set of legal
+codes $A\subseteq\N$ and a strict linear well-order $<_N$ on $A$.
+A supplied interpretation $v:A\to\mathrm{Ord}$ is comparison-exact
+when
+\[
+ a<_N b\quad\Longleftrightarrow\quad v(a)<v(b).
+\]
+If $v$ is also a bijection onto $[0,\lambda)$, the names are
+canonical positions rather than merely upper bounds of objects
+embedded in the notation. Existence of an abstract ordinal
+interpretation of a well-order is different from specifying the
+finite rules by which its names are formed and compared.
+
+Effectiveness should be required separately for admission, comparison
+and each operator. For example, a fundamental-sequence operation is a
+map $a[n]$ on a specified class of nonzero limit names with
+$a[n]<_N a$ and
+\[
+ v(a)=\sup_{n<\omega}v(a[n]).
+\]
+Monotonicity of the sequence in $n$ is another useful law.
+A notation may give this operation on its syntactically designated
+limit terms without furnishing an algorithm to recognize all
+limit positions of an arbitrary computable copy of the order.
+Likewise an expression with free ordinal or numerical variables
+comes with a context, a class of allowed valuations, and a
+substitution law: interpretation after syntactic substitution
+agrees with interpretation under the substituted valuation.
+Monotonicity of a context in its hole is an additional law, not a
+property of every substitution.
+
+The tests here are Propositions~\ref{prop:orbit-comparison}
+and~\ref{prop:limit-kind-obstruction}. Arbitrary effective orbit
+expressions can encode a halting question in equality of their
+ordinary values. Even a primitive-recursive comparison of a known
+order type need not decide whether a particular position is a
+successor or a limit. Thus a total comparison algorithm for a
+restricted canonical grammar is a genuine capability; extending
+its domain to arbitrary expressions can be impossible. The
+important questions are which codes the algorithm accepts and
+whether its comparison is exact on that domain.
+
+\subsection{Intrinsic ordinal structure}
+
+An analysis can specify how terms are generated independently of
+a proof predicate: primitive constructors, arities and comparison
+rules, and operations on the orders or positions being studied.
+This can be strengthened by an exact closure description. If
+$C$ is the set of values generated by the legal terms and
+$\lambda$ is its intended boundary, one asks for generation,
+comparison and a proof that $\lambda$ is the least boundary
+closed under the nominated operators, with the specified
+restrictions on arguments. One must state those restrictions:
+uniform closure under a larger family could have a different
+boundary or no recursive presentation at all.
+
+For operators on linear orders, finite support is a particularly
+useful structural condition. An action $D$ sends an embedding
+$f:X\hookrightarrow Y$ to an embedding $D(f)$, preserves
+identity and composition, and associates to $a\in D(X)$ a finite
+support $s_X(a)\subseteq X$. The support law requires
+$s_Y(D(f)a)=f[s_X(a)]$; the exact range law is
+\[
+ b\in\operatorname{rng}D(f)
+ \quad\Longleftrightarrow\quad
+ s_Y(b)\subseteq\operatorname{rng}f .
+\]
+This is a condition on all the specified linear orders and
+embeddings. A dilator additionally preserves well-foundedness.
+A support-normal operator with natural markers $m_X(x)$ has
+predecessor cut
+$\{a:s_X(a)<x\}$ at $m_X(x)$, where the inequality means
+that every member of the support is below $x$. Thus the comparisons are
+compatible with passage to initial suborders, not merely the
+ordinal-valued function on isomorphism classes. A different
+useful condition is a basis expansion: each primitive has a
+term in a separately specified ordinal basis with the same
+value under every permitted valuation.
+
+None of these structural laws alone determines the provenance of
+the trace comparisons. The opaque lookup operator of
+Proposition~\ref{prop:lookup-adversary} has a legitimate ordinary
+interpretation and least closure. One can also attach a hidden
+seed roster to genuine Veblen operations. More strikingly,
+Proposition~\ref{prop:arity-control} encodes an arbitrary order in
+the comparison of sizes of finite subsets, with exactly one
+full-support trace at each positive arity and no nullary trace.
+The diagrams on every finite input through any chosen bound can
+agree with those of the ordinary baseline. Testing finite diagrams
+alone, even adaptively, cannot certify preservation of
+well-foundedness.
+
+The appropriate strengthening depends on what is meant to be
+explained. Derive the actual finite trace comparison from stated
+operator laws; exhibit a reduction to an independently nominated
+basis when available; prove well-order preservation from an
+independent principle; and test natural restrictions against
+known ordinals. These are positive mathematical results. There is
+no asserted universal decidable predicate of naturalness, and
+even exact conventional closure laws permit parameters whose
+origin must be examined. The independent trace basis and
+ordinary collapsing interpretation in Article~4 illustrate the
+distinction between the origin of the operators and their
+subsequent ordinal comparison.
+
+\subsection{Exact calibration}
+
+For a target ordinal $\alpha_T=\pord T$, let $O_d$ be the
+specified fixed-stage orders. The upper and lower capabilities
+are different. A source upper proof supplies, for every fixed
+$d$, a proof in $T$ of $\WO(O_d)$ for the agreed numerical
+presentation. A cofinal lower comparison sends each admitted
+$T$-certified order $D$ into some $O_d$; an effective comparison
+supplies an actual map, with its domain and input evidence fixed.
+Together, under the hypotheses on the certified presentations,
+these imply
+\[
+ \sup_d\otp(O_d)=\alpha_T.
+\]
+The same equality may instead be proved for a family of tree
+ranks. It is important to identify which rank is used and whether
+an ordinary order type has also been compared to it.
+
+There are several distinct stronger requirements. A cofinal family
+may eventually dominate every smaller ordinal without attaining
+every one. An exact realization property for a class of names
+$A$ asks for witnesses $x$ with $\rk(x)=v(a)$ for each $a\in A$.
+An exact rank selector supplies a chosen map $a\mapsto x$, with
+the equality proved under the specified realization class
+$\mathcal E$. An isomorphism of whole notation orders or a
+pointwise rank-preserving map is still stronger than equality of
+suprema. At an exact ceiling one must not require a single
+source-provable stage attaining that ceiling
+(Proposition~\ref{prop:ceiling-obstruction}).
+
+These distinctions are essential to interpreting an exact
+calibration. Proposition~\ref{prop:list} constructs a listing
+with the correct norm, fixed certified widths and cofinal
+inclusions. It passes those tests. Proposition~\ref{prop:select}
+separates attainment from effective choice of witnesses.
+Another obstruction arises when a selector is given only an
+arbitrary recursive comparator index, not a proof of its
+well-ordering. If a total recursive selector assigns an enclosing
+fixed cut, and the cut's successor presentation can be certified,
+a self-referential program can run the selector on its own index
+and return that very successor comparator. Under a
+source-verifiable specialization and evaluation convention, this
+particular program is certified but too large for its selected
+cut. One cannot infer the existence of a uniform proof-free
+selector from the exact ordinal comparison alone. A compiler
+taking an accepted derivation as input has different parameters.
+
+\subsection{Proof transformation and descent}
+
+Let $\mathrm{Der}_T$ be the actual accepted derivations, with
+their conclusions, and let $\longrightarrow$ be a specified
+proof or computation step relation. A proof transformation
+supplies a map on $\mathrm{Der}_T$ and a theorem of preservation
+of the intended conclusion or of its translated judgment.
+A compiler into an execution system additionally gives the
+initial configuration and specifies the legal replies and
+steps of that system. A descent assignment $\ell$ must be
+defined at every configuration in its stipulated domain and obey
+\[
+ c\longrightarrow c'\quad\Longrightarrow\quad
+ \ell(c')<_N\ell(c).
+\]
+If only selected steps are simulated, the selection rule and its
+coverage of the intended reduction have to be part of the
+statement. An assignment on arbitrary configurations of an
+unrelated well-founded system is not yet a descent assignment
+for the original proof calculus.
+
+Other useful contracts distinguish an actual normalizing
+procedure from existence of a normal form, specify which cut
+ranks or budgets are retained, and preserve the computational
+output (for example a numerical witness or a returned proof of
+failure). Proof data should be tied to an exact acceptance
+relation; soundness of a checker that rejects all candidate
+codes is vacuous for purposes of compiling the intended theory.
+Similarly a contradiction descent theorem must use the intended
+source predicate, not an empty or substituted contradiction
+predicate.
+
+The principal tests are the comparison and translation
+theorems of Sections~2--4. Two programs with the same rank and
+identical coarse length bounds may have no effective step
+translation of the required kind. Replacing proofs by a system
+whose steps are chosen solely for ease of labelling, or making
+the translated domain artificially smaller, can conceal the
+missing operation. In contrast, a checked map on the actual proof
+codes, exact admission and output meaning, and a local decrease
+on all nominated steps give independently usable pieces of an
+analysis. One should additionally state whether private
+intermediate moves are counted, erased, or bounded by a
+specified simulation theorem.
+
+\subsection{Formal justification}
+
+The analyzed theory $T$ is not necessarily the base $B$ in
+which one verifies its reduction. Nor is the host theory in
+which one constructs the proof necessarily either of these.
+For a fixed order presentation $D$, a literal object
+well-ordering capability provides a formula $W_D$, an exact
+meaning theorem identifying it with $\WO(D)$ under the chosen
+semantics, and an accepted $T$-derivation of that very formula.
+A relative capability might instead prove
+$B\vdash P\to W_D$, for a separately specified principle $P$.
+It does not prove $P$.
+
+For a numerical descent from a contradiction, the desired
+statement might have the form
+\[
+ B\vdash\forall p,n\,
+ (\Prf_T(p,\bot)\to
+    F(p,n)\in A\ \land\ F(p,n+1)<_N F(p,n)),
+\]
+with concrete codes for $F$, $A$, the comparator, the proof predicate,
+and the base's formula. Arithmetic coding is relevant here: the
+assertion is about the actual original programs in arbitrary
+models of $B$, not merely their behavior on standard numbers.
+A semantic implication between suitable model classes, a proof
+of certificate existence, and an executable certificate printer
+are different kinds of evidence.
+
+The ceiling and uniform-closure obstructions in
+Propositions~\ref{prop:ceiling-obstruction}--\ref{prop:finite-operator-envelope}
+show why a family of external fixed-cut proofs should not be
+required to be one internal proof of all cuts. In the full
+calibration setting that stronger assertion would contradict
+successor closure at the ceiling. The same distinction is
+essential for very strong set theories. A reduction of
+$T=\mathsf{ZFC}+I_0^{\#}$ verified in $B=\mathsf{ZFC}$
+would be a different capability from a reduction verified in PRA.
+The rank of a universe or of an actual elementary embedding
+cannot be identified with a recursive proof-theoretic ordinal
+without an additional calibration theorem. A proof relative to
+an unproved well-foundedness premise is useful as a transfer
+theorem, not as an independent proof of the premise.
+
+\subsection{Uniformity and transfer}
+
+Suppose $N_i$ is a family of presentations. A uniformity
+capability can supply one effective algorithm for their
+admission, comparisons or proof maps, rather than a separate
+unspecified existence claim for each $i$. Coherent inclusion
+is stronger than a family of ordinal inequalities: it
+specifies maps $e_{ij}:N_i\to N_j$ for $i\leq j$, satisfying
+\[
+ e_{ii}=\mathrm{id},\qquad e_{jk}e_{ij}=e_{ik},
+\]
+and preservation and reflection of comparison. Initial image
+and exact exhaustion by finite stages are separate properties.
+This is what permits the same expression to be used in the
+larger notation and gives a precise meaning to a uniform union.
+
+Another transfer starts with a proof translation from a
+fragment $S$ into $T$. It must preserve the relevant judgments
+and actual proof admission; to infer an exact restricted
+ordinal one needs the target compiler to preserve the
+designated fragment and a sharp bound for its image. The
+inclusion of theories by itself gives an upper bound at the
+larger norm, not a sharp bound at the smaller one. For example,
+the arithmetic policy of Article~2 is a restriction on actual
+compiled readers which is calibrated at $\varepsilon_0$,
+while the unrestricted grade-zero clock has a much larger
+ceiling.
+
+The change-of-copy example of Theorem~\ref{th:copy} and the
+computable labelling obstruction of Section~9 show that equal
+order type does not give an effective embedding or a
+computable normalization map between two presentations.
+Even effective cofinal embeddings in both directions do not
+imply an effective position map. For a concrete test, adapt
+the classical sparse copy of $\omega$ (see the proof of
+Theorem~4.7 in~\cite{sparsecopy}). Put a marker $m_e$ in block
+$e$, followed by one optional point coded by $(e,t)$ if
+program $e$ on input $e$ first halts at time $t$. The domain
+test is primitive recursive because the proposed time is part
+of the code. Order by block and then by marker or optional
+point. This has type $\omega$. The maps $n\mapsto m_n$ and
+$m_e\mapsto 2e$, $(e,t)\mapsto2e+1$ are primitive-recursive
+cofinal embeddings in the two directions. But if $r$ gives
+the exact ordinary position of each point, then
+\[
+ r(m_{e+1})-r(m_e)=1+\mathbf 1_{K}(e),
+\]
+where $K$ is the diagonal halting set. Exact position
+selection therefore computes $K$; conversely $K$ suffices to
+compute these positions. An initial embedding, rather than
+a merely cofinal one, would preserve positions.
+Adding invalid-code padding, duplicating states or changing
+which histories are admitted may preserve a supremum while
+changing the actual comparison or costs. A transfer capability
+therefore states the data being preserved, the realization
+class of its map, and whether it is exact on every point,
+on certified points only, or merely cofinal. For a hierarchy
+such as $\Z_\omega$ it also distinguishes an externally uniform
+proof generator for each finite stage from an internal proof
+of the whole union.
+
+\subsection{Mathematical consequences}
+
+An analysis becomes useful when its constructions support
+other theorems. Consistency reduction, reflection and
+witness extraction are distinct. For instance, termination
+of a specified program family might imply $\Con(T)$ in $B$,
+or the stronger uniform $\Sigma_1$ reflection principle
+$\RFN_{\Sigma_1}(T)$, or be equivalent to the nominated
+reflection assertion. The direction, formula fragment,
+soundness or model hypotheses, and base must be stated.
+Growth domination of functions proved total in $T$ is another
+contract, as is a proof that a promotion produces a
+strictly stronger theory. A strict reflection implication
+does not by definition compare the proof-theoretic
+ordinals of different presentations.
+
+One can stress-test these consequences by constructing a
+clock from a roster of certified programs. Run every
+program with certificate code at most $n$ on every input
+at most $n$, and, if they all halt, return one more than
+their maximum output (return zero for an empty roster).
+This clock is total exactly when every certified program
+is total. If $T$ is $\Sigma_1$-sound, all computations
+asserted to terminate by such certificates do terminate.
+Conversely, suppose the source can certify the totality
+of the program that ignores its input and searches for a
+witness to any proved $\Sigma_1$ sentence. If such a
+sentence were false, its certified program would never
+halt, contradicting totality of the clock. Thus under
+these explicit representability conditions the clock tests
+external $\Sigma_1$ reflection, and it eventually dominates
+each certified-total program. It says little about an
+intrinsic ordinal construction: the strength was put into
+the certificate roster. A uniform finite-stage feasibility
+condition need not even give a compatible infinite family.
+At stage $n$ require a numerical label $m\ge n$, and require
+consecutive labels to agree. Each stage is feasible; no
+infinite compatible family exists.
+
+A different test concerns resource metrics. Let a finite
+family $\mathcal A$ of sets of relation labels specify that
+a stream is settled when every label of at least one set
+has failed at some observed transition. Write $\tau_e$
+for the first failing prefix length for label $e$, or
+$\infty$ if it never fails. The exact least prefix is
+\[
+ M=\min_{A\in\mathcal A}\max_{e\in A}\tau_e
+   =\max_{H\text{ hits every }A\in\mathcal A}
+       \min_{e\in H}\tau_e .
+\]
+Here $H$ ranges over subsets of the finite roster of labels.
+Use $\max\varnothing=0$ and $\min\varnothing=\infty$.
+At any finite horizon the labels not yet failed hit every
+$A$ exactly when the prefix is unsettled; taking all finite
+horizons proves the equality, including nontermination.
+It yields a direct one-pass computation using the live
+roster and records of first failures. This is exact
+least-witness cost, not just existence of a finite witness.
+
+Yet subdividing every original transition into $K$ steps
+multiplies every finite first-failure time and $M$ by $K$.
+This can be done with genuine relations on states
+$(x,j)$, $0\le j<K$: each relation allows the common
+countdown $(x,j+1)\longrightarrow(x,j)$ and, at zero, a
+transition to $(y,K-1)$ precisely when its original
+relation permits $x\longrightarrow y$. Well-foundedness
+of each nonempty intersection of relations is unchanged:
+an infinite refined descent cannot stay in countdowns
+forever, and each original descent lifts. The empty
+hitting intersection is ill founded on either inhabited
+carrier. Thus the exact all-stream well-foundedness
+condition survives while the measured prefix grows.
+
+There is also an ordinal distinction here. The tree of
+unsettled finite histories is the finite union of the
+descent trees of the hitting-list intersections.
+Every constituent is hereditary: once a label has
+failed it cannot become live again. The rank of the
+union at each node is exactly the maximum of the
+constituent ranks there, with rank zero for inactive
+constituents. Indeed this maximum strictly decreases
+along every retained edge and bounds the union rank
+by induction; each constituent embeds in the union,
+giving the opposite inequality. This is a tree-rank
+identity, not a Kleene--Brouwer order-type identity.
+In particular all streams can settle without a
+uniform finite bound on the length of their prefixes.
+
+The examples show why resource and optimality requirements
+need a nominated task, observation model and step unit.
+A numerical growth theorem can be preserved by a proof
+roster or strengthened by subdivision without revealing
+a new source of logical strength. The lower bounds on
+every correct strategy in Article~5 are stronger in the
+relevant respect: they measure a specified demand,
+rather than an arbitrary implementation of that demand.
+
+\paragraph{A comparison procedure.}
+For each asserted capability one can ask for its objects
+and parameter choices, its exact statement, its
+realization class and its formal base. Then apply the
+tests in Table~\ref{tab:capability-profile}. If a degenerate
+example satisfies the statement, preserve the true theorem
+and ask which further property distinguishes the intended
+construction. Do not infer the missing property from the
+number of verified capabilities. This procedure scales to
+the analysis of stronger theories without requiring all
+classical analyses to share a notation or a proof calculus.
+The full granular catalogue and exact source witnesses
+are maintained with the library~\cite{matrix}; Article~7
+explains how they can be instantiated without conflating
+different presentations of the same theory.
+
 \section{What to specify}\label{sec:end}
 
 Tables~\ref{tab:comparisons}--\ref{tab:degrees} have different
@@ -2991,8 +3483,7 @@ $^d$A numerical continuing-step descent, not a full contradiction
 trajectory. $^e$Literal native fixed-grade contradiction reduction in the
 corresponding clock-native comparator (Article~4, Corollary~7.3).
 Run means per-step descent, not equality of implementation
-costs. The exact statements and their formalization status are indexed
-in Article~7.}
+costs. Article~7 describes the formal interfaces.}
 \label{tab:theories}
 \end{table}
 
@@ -3103,8 +3594,10 @@ Annals of Pure and Applied Logic 28 (1985), 33--71.
 \url{https://doi.org/10.1016/0168-0072(85)90030-2}.
 \bibitem{schuette} K. Sch\"utte, \emph{Proof Theory}, Springer, 1977.
 \url{https://doi.org/10.1007/978-3-642-66473-1}.
+\bibitem{sparsecopy} R. Dimitrov, V. Harizanov, A. Morozov, P. Shafer, A. A. Soskova and S. V. Vatev, \emph{On cohesive powers of linear orders}.
+\href{https://arxiv.org/abs/2009.00340v3}{arXiv:2009.00340v3}, Theorem~4.7 proof.
 \bibitem{matrix} Mira, \emph{Ordinal-analysis capabilities and adapters} (2026).
-\href{https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/ordinal-analysis-adapters/GRANULAR_MATRIX.md}{Individually named capability contracts, exact evidence links, and source-transport interface}.
+\href{https://github.com/Mira-Cult/math/blob/4e4a365844414baeb35a907d3da2a19101440951/lean/ordinal-analysis-adapters/GRANULAR_MATRIX.md}{Individually named capability contracts, exact evidence links, and source-transport interface}.
 \bibitem{op} Mira, \emph{The Graded Clock and the Ordinal of Finite-Order Arithmetic} (2026), Article 2 of this edition.
 \href{https://github.com/Mira-Cult/math/tree/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis}{Paper and formalization workspace}.
 \href{https://github.com/Mira-Cult/math/blob/main/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex}{Article source}.

@@ -87,15 +87,17 @@ in the corresponding theory, and every physical clock width embeds
 effectively into a cut. Collapsing the finite traces of this hierarchy
 gives one ordinary ordinal-valued function at each grade, with finite
 terms denoting precisely $[0,\alpha_{g+2})$ and provably well-founded
-fixed initial cuts. Its trace alphabet is independently specified by
-the order algebra.
+fixed initial cuts. The independent order algebra generates this trace alphabet through
+a polymorphic type discipline, rather than a fixed classical cardinal
+hierarchy. The collapse gives canonical ordinary names for the
+already calibrated ordinal, not a larger ordinal.
 Part II constructs two history-based Bachmann--Howard notations.
 There the argument operator already carries the calibrated strength;
 the collapse supplies the finite-support ordinal syntax and descent
 comparison rather than increasing the ceiling. We transfer the object-PRA contradiction reduction to the raw
 clock-native notation, and recover classical benchmarks in distinct
 argument alphabets. Further independent cardinal-Veblen collapses
-have choice-free upper proofs. We give a single first-order bound
+have direct upper proofs by comprehension. We give a single first-order bound
 for all finite simple types of the pure algebra and one impredicative
 expression that exceeds it.
 \end{abstract}
@@ -2591,7 +2593,7 @@ $|e|\leq|M(e)|<\alpha_{g+2}$ and
 for every closed expression of that grade.
 \end{proposition}
 \begin{proof}
-Apply Propositions~9.4 and~9.5 of Article~1 \cite{methodology},
+Apply Propositions~9.5 and~9.6 of Article~1 \cite{methodology},
 which give the extensional comparison and majorant obstructions.
 Their required operations are admitted here at every fixed
 grade: Church numerals and pairs use only kind-zero
@@ -5240,7 +5242,7 @@ Here we instead generate arguments from ordinal indices and finite
 generator sets alone. Varying Buchholz's index range gives a normal
 function. Allowing the subscript itself to be a term, as in Rathjen's
 cardinal-Veblen notation, gives a second benchmark: exact BH collapses
-with relative Veblen completion and a choice-free well-ordering proof
+with relative Veblen completion and a direct well-ordering proof
 in $\Pi^1_2\text{-}\mathsf{CA}_0$. Neither construction uses readers.
 
 \subsection{An ordinal-indexed normal function}
@@ -5400,7 +5402,7 @@ $\Pi^1_1\text{-}\mathsf{TR}_0$ well-ordering proof for every fixed
 finite iteration. Uniform dilatorhood across iterations needs a
 separate $\Pi^1_2$ induction argument, and we do not claim cofinality.
 
-\subsection{The maximal distinguished universe without choice}
+\subsection{The maximal distinguished universe by comprehension}
 
 We next use the dynamic cardinal notation of Rathjen,
 \emph{Investigations of subsystems of second order arithmetic and
@@ -5419,20 +5421,25 @@ the finite generator set $K_\mu(a)$. In particular
 $\psi_\mu(a)$ is legal when $K_\mu(a)<a$, and eligible collapses
 compare by subscript and argument.
 
-\begin{theorem}[Choice-free cardinal Veblen]
+\begin{theorem}[Cardinal Veblen well-ordering]
 \label{thm:choice-free-cardinal-veblen}
 $\Pi^1_2\text{-}\mathsf{CA}_0$ proves the well-foundedness of
-the full recursive order $OT(\Phi)$, without any countable choice
-or dependent-choice axiom. In particular
+the full recursive order $OT(\Phi)$. In particular
 $\psi_0(\Gamma^\Phi_0)$ is strictly below the well-ordering norm
 of that theory, assuming its $\Pi^1_1$ soundness.
 \end{theorem}
+
+The argument below constructs the maximal distinguished set directly
+by comprehension. It does not claim a stronger choice-free theory:
+$\Pi^1_2$ comprehension already implies the corresponding strong
+$\Sigma^1_2$ dependent-choice scheme (Simpson, Theorem VII.6.9,
+\href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{overview}).
 
 \begin{proof}
 Use the distinguished sets of Rathjen's Section~11, whose results
 are proved in $\Pi^1_1\text{-}\mathsf{CA}_0$. For clarity,
 $\mu^+$ is the next regular cardinal and $S(a)$ is the cardinal
-band of a term. Write $W[U]$ for the accessible part of a subset
+band of a term. Throughout this argument the Greek indices $\mu,\nu,\tau$ range over cardinal terms and zero (Convention~10.13 in the source). Write $W[U]$ for the accessible part of a subset
 of notation codes and put
 \[
  M^U_\mu=\{a<\mu^+:\ \,\forall\nu\in U\cap\mu\,
@@ -5830,6 +5837,7 @@ For a depth $d$ put
        \quad(i=R-1,\ldots,2).
 \]
 Each $C_i^d$ depends only on coordinates $i$ and above.
+Since each Veblen function is normal and hence dominates the identity, $C_i^d\ge h_i+1>h_i$.
 They strictly increase with depth; $C_i^{d+1}$ is an
 epsilon-number fixed by every $\varphi_j$ with
 $j<C_{i+1}^{d+1}$ (by $\varphi_d$ at the top).
@@ -6346,23 +6354,54 @@ finite trace labels.
 For each finite grade $g$, there is a single ordinary
 ordinal-valued collapsing function $\psi_g$, with a recursively
 presented finite-support trace alphabet, whose finite closed
-terms form an effective linear well-order $B_g$. The function
+terms form an effective linear well-order $B^{\mathrm{tr}}_g$. The function
 has only numerical trace labels and ordinary ordinal arguments.
 \begin{enumerate}
 \item The interpretation of the legal terms is a bijection onto
 the actual ordinal interval $[0,\alpha_{g+2})$; the recursive
 comparison is the ordinary ordinal comparison of their values.
 \item There is a uniformly effective increasing sequence of
-initial subgrammars $B_{g,n}$ exhausting $B_g$, each with a
+initial subgrammars $B^{\mathrm{tr}}_{g,n}$ exhausting $B^{\mathrm{tr}}_g$, each with a
 well-ordering proof in $\Z_{g+2}$ for a fixed recursive numerical
 presentation.
 \item Every physical history order $\HH_{g,d}$ embeds
-effectively into some $B_{g,n}$.
+effectively into some $B^{\mathrm{tr}}_{g,n}$.
 \end{enumerate}
 The same construction for the finite-order union gives a single
 $\psi_\omega$ with value interval $[0,\alpha_\omega)$ and fixed
 cuts provably well-founded in $\Z_\omega$.
 \end{theorem}
+
+Here the construction of the trace alphabet is essential, not
+an incidental restriction. The three conclusions about the
+term order, taken by themselves, also hold for a proof listing.
+Indeed let $L$ be the listing order of Article~1, Proposition~5.1,
+with its certified initial cuts $L_n$, and take the constant
+dilator $D(X)=L$. Every support is empty. In the least-collapse
+definition below, the collapse of a label of $L$ is then
+precisely its position in $L$ (by transfinite induction).
+Every term is a zero-arity name. The term order is $L$ itself,
+its values are the entire interval below the calibrated norm,
+its fixed cuts have the listing's well-ordering proofs, and
+each certified clock width maps into its corresponding
+listing block. Thus exact cofinality, ordinary values and
+effective width embeddings do not rule out that construction.
+
+The new content in our case is that the argument orders
+are generated by one independently specified order-operator
+hierarchy acting on arbitrary inputs, with its support and
+comparison laws derived from the operators. Their cofinality
+is already established in Theorem~\ref{thm:autonomous-closure};
+the collapse does not increase that supremum. It converts
+the trace actions into canonical ordinary ordinal names with
+coherent initial cut inclusions.
+
+In particular the trace cuts themselves cross the classical benchmarks. The strict inequality $\psi_0(\varepsilon_{\Omega_\omega+1})<\alpha_2$ established above and $\sup_n\otp(B^{\mathrm{tr}}_{0,n})=\alpha_2$ imply that some finite budget $n$ satisfies
+\[
+ \varepsilon_0<\Gamma_0<\psi_0(\Omega_\omega)
+ <\psi_0(\varepsilon_{\Omega_\omega+1})<\otp(B^{\mathrm{tr}}_{0,n}).
+\]
+These are bounds on the actual trace alphabet, not on an auxiliary system of classical terms.
 
 The trace alphabet is part of the definition of the collapsing
 function. In this theorem it is specified independently by the
@@ -6592,16 +6631,20 @@ Define the ordinary collapsing function $\psi_g$ by
 \eqref{eq:trace-ordinary-terms} with the trace of $D_g$.
 Every finite term lies in a subgrammar
 \[
- B_{g,n}=B(\mathsf{Agg}_{g,n}),
+ B^{\mathrm{tr}}_{g,n}=B(\mathsf{Agg}_{g,n}),
 \]
 since its finite tree has finitely many trace labels.
 Conversely every such subgrammar embeds in the whole one.
 The inclusion retains each literal label on a fixed
 arity, and \eqref{eq:trace-inclusion-exact} preserves
-ordinary values. The $B_{g,n}$ are therefore actual
-initial subgrammars of the one common order $B_g$.
+ordinary values. The $B^{\mathrm{tr}}_{g,n}$ are therefore actual
+initial subgrammars of the one common order $B^{\mathrm{tr}}_g$.
 There is no stage separator added to their collapsed
-ordinal values.
+ordinal values. The superscript distinguishes this trace
+notation from the typed-cost order $B_g$ of Part II:
+Theorem~8.1 concerns that earlier order. Here the
+same-grade proofs are for fixed trace cuts; no
+whole-union source proof is inferred from that theorem.
 
 For an externally fixed $n$, the well-order preservation
 of $\mathsf{Agg}_{g,n}$ can be justified directly in
@@ -6788,14 +6831,14 @@ literal initial subgrammars.
 By the effective lower comparison of
 Theorem~\ref{thm:autonomous-closure}, every $\HH_{g,d}$
 embeds into a finite $\mathsf{Agg}_{g,n}(0)$. Follow this by
-zero-arity collapse in $B_{g,n}$. These are effective maps
+zero-arity collapse in $B^{\mathrm{tr}}_{g,n}$. These are effective maps
 of the actual history positions, including the initial
 illegal-code part of the source order. This gives the
-lower inequality $\otp(B_g)\ge\alpha_{g+2}$. On the other
+lower inequality $\otp(B^{\mathrm{tr}}_g)\ge\alpha_{g+2}$. On the other
 hand each fixed cut is provably well founded in $\Z_{g+2}$,
 and hence has type strictly less than $\alpha_{g+2}$ by
 successor closure. Exhaustion by the initial cuts gives
-$\otp(B_g)\le\alpha_{g+2}$. Combining with the exact value
+$\otp(B^{\mathrm{tr}}_g)\le\alpha_{g+2}$. Combining with the exact value
 interpretation proves the first three claims of
 Theorem~\ref{thm:trace-indexed-collapse}.
 
@@ -6807,14 +6850,19 @@ inclusions, the least ambient collapse, the effective width
 embeddings and the two bounds apply without change.
 This proves the union claim.
 
-The single collapsing function thus gives a literal notation
-for all ordinals below the calibrated ceiling. One can
-compare its closed finite terms by their tree structure,
-without evaluating a closed higher-type function or
-computing the rank of a dialogue. Its trace labels nevertheless
-arise from the independent order-operator hierarchy, and it
-is their structural laws that supply the strength of the
-notation. Whether those same laws admit a substantially
+The single collapsing function thus gives a numerical notation
+for all ordinals below the calibrated ceiling. There are three
+different operations on its names. Comparing two admitted
+terms requires the finite trace amalgamation and comparisons
+of smaller trees. Checking admission also checks the finite
+evaluation or traversal receipts carried by the trace labels.
+Generating an admitted label in the first place requires the
+corresponding finite evaluation and its canonical receipt.
+The higher-type work is therefore not absent: it enters
+the construction and certification of the labels, whereas
+comparison on admitted names does not compute a dialogue's
+ordinal rank. Its independently specified order-operator
+laws supply the strength of the notation. Whether those same laws admit a substantially
 smaller ordinary cardinal-indexed basis remains an intriguing
 question. Merely having Bachmann--Howard syntax with arbitrary
 trace labels would not suffice, as the counterexamples in
