@@ -428,3 +428,11 @@ one (inside the supremum). These are tree ranks, not Kleene--Brouwer
 linear order types. Even all-stream settlement need not give a finite
 uniform upper bound on prefix lengths: for a singleton edge testing
 descending naturals, arbitrarily long finite descents are legal.
+
+
+## Cut elimination and edit progress depend on the source grammar
+
+The [literal Stock obstruction](../arithmetic-calculus/ArithmeticCalculus/LiteralCutObstruction.lean) proves that the closed atom 0+0=0 is derivable in the original calculus, but not by any cut-free original Stock proof. The original one-cut proof has minimal cut count among proofs of that very sequent; no judgment-preserving replacement can strictly decrease it. The [guarded contrast](../guarded-sequent/GuardedSequent/Stock/LiteralCutContrast.lean) checks the actual executable normalization and the independently accepted guarded result of the same source proof. These are not obstructions to cut elimination in analytic reformulations.
+
+- [Combined terminal-transport obstruction](editor-436/OrdinalAnalysisAdaptersEditor436/LiteralCutTransportObstruction.lean): for the literal original cut-free grammar, a controller whose finished output for this input is normal cannot have both `SourceTerminalLift` and `SourceNormalizationReflected` on that same run. Neither isolated contract is negated globally.
+- [Actual Patch.issue counterexample](editor-436/OrdinalAnalysisAdaptersEditor436/EditDischargeObstruction.lean): a syntactically changed, independently accepted local replacement can retain the cut at the nominated site. Mere `EveryOwedEdit` coverage is not a discharge law. A stricter law could demand site discharge and independently measured progress; a uniform strict original cut-count decrease is impossible at the preceding minimal proof.
