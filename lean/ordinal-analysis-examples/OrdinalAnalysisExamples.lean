@@ -43,3 +43,7 @@ import OrdinalAnalysisExamples.GeneralComparisonPR
 import OrdinalAnalysisExamples.ReaderPR
 import OrdinalAnalysisExamples.CoverComputability
 import OrdinalAnalysisExamples.ListingGlobalRecordObstruction
+import OrdinalAnalysisExamples.FiberRecord
+import OrdinalAnalysisExamples.FiberListing
+import OrdinalAnalysisExamples.FiberDescent
+import OrdinalAnalysisExamples.ReverseCertificate

@@ -14,3 +14,4 @@ import ArithmeticCodingMathlib.CanonicalEncoding
 import ArithmeticCodingMathlib.ExplicitCodeProgram
 import ArithmeticCodingMathlib.FastUniversalFuel
 import ArithmeticCodingMathlib.CertifiedCeiling
+import ArithmeticCodingMathlib.BoundedPRCode
