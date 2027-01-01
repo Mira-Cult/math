@@ -1,6 +1,7 @@
 import OrdinalAnalysis.Adapters
 import PRALogic.Completeness
 import OrdinalAnalysisAdaptersPRA436.Certificates
+import OrdinalAnalysisAdaptersPRA436.QuantifiedCertificates
 
 /-! The actual free-variable quantifier-free PRA calculus, with its
 full arbitrary-model soundness and completeness. This profile does not

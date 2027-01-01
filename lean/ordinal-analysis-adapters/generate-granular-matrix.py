@@ -111,6 +111,10 @@ def evidence(key,col,val):
     if (key,col) in theory:
         raise SystemExit(f"duplicate primary evidence: {key}, {col}")
     theory[(key,col)]=val
+# Actual PA diagonal ε₀ clock: separate literal quantified PRA and host reflection.
+reflection_pa = "pa-clock-reflection-436/OrdinalAnalysisAdaptersPAClockReflection436/FullReflection.lean"
+evidence("Justification.ObjectReflectionCalibration","PA",exact_laver(reflection_pa,"objectReflection").replace("[✓]","[✓ PRA (Σ₁)]"))
+evidence("Strength.ReflectionCalibration","PA",exact_laver(reflection_pa,"reflection").replace("[✓]","[✓ Σ₁]"))
 # Qualified exact selection and spectrum evidence: typed visible readers,
 # not all-legal physical clock ranks; pure Orbit expressions without G.
 for key in ["Calibration.ExactRankSelector", "Calibration.CutExhaustion"]:

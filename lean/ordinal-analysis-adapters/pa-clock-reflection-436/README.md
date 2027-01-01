@@ -42,5 +42,10 @@ default choice is separate from the executable explicit-data constructor.
 
 The other modules implement the exact original-source formula guards,
 receipt readback, numerical finite-cut iteration, and its proof of
-acceptance. Conditional `ForwardPlumbing` is only the logical composition
-interface, not an unconditional forward reflection reduction.
+acceptance. `ForwardPlumbing` is the reusable logical composition interface.
+
+## Forward reduction and exact calibration
+
+[`FullReflection.forward`](OrdinalAnalysisAdaptersPAClockReflection436/FullReflection.lean) is the unconditional literal quantified PRA implication in the other direction. The actual accepted PA source proof is converted to a proper signed preproof, then the original stack pays every normalized transition. The complete dispatcher handles all 19 original source tags, including finite induction and paired quantifier/substitution rules, with the actual numerical receipt, resource cap and ordinal endpoints proved in arbitrary PRA models. `forwardPrograms` establishes the primitive-recursive challenge and witness/receipt programs for the exact source matrix. The reduction assumes neither well-foundedness of an ordinal notation nor the truth of a source proof.
+
+`FullReflection.objectReflection` and `FullReflection.reflection` instantiate the two common reflection capabilities. The first uses the separately checked quantified PRA certificate syntax, with reification by choice from derivability; it does not claim that a huge concrete default proof file has been serialized. The second gives the mathematical equivalence with uniform reflection for the exact independent canonical Σ₁ syntax and ordinary formula satisfaction. Both proof directions are statements of derivability, not proofs of reflection or totality themselves.
