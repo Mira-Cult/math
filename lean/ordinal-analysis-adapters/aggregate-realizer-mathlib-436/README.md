@@ -170,3 +170,23 @@ compiler data. These are executable Lean definitions with exact
 kernel-checked correctness. No separate Mathlib `Computable` theorem
 for the whole selector, primitive-recursive proof producer, or literal
 PRA derivation is asserted.
+
+The optional `compileUniformCertifiedOrdinary` and
+`compileAcceptedCertifiedOrdinary` return the actual selected cutoff,
+the same embedding machine, and a numerical code of an accepted
+Stock derivation of that cutoff's exact well-ordering formula.
+The extra certified least search prints a proof of the already
+selected cut; it does not generate the ordinal notation, choose
+the cutoff, or enter the embedding computation. Correctness is
+`uniformCertifiedCutAccepted` / `acceptedCertifiedCutAccepted`.
+
+`assembleGeneratedCodePrimrec` verifies primitive-recursive code
+assembly from the already generated closed machine, aggregate witness,
+and canonical gate/constructor machine codes.
+`assembleOrdinaryCodeExact` identifies assembly with the actual
+selected machine. The separate generic
+`Aperture.Code.leastSearchComputable` proves Mathlib computability
+of the certified least-search operation given a computable guard.
+These are components of a recursion-theoretic characterization,
+not a primitive-recursiveness or Mathlib `Computable` proof for
+the entire selector.
