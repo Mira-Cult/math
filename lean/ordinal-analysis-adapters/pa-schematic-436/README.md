@@ -27,3 +27,17 @@ program construction. The theorem does not assert an internal PR
 compiler on every raw numerical schematic proof code, nor prove
 arbitrary alpha-equivalence transport between different binder
 allocation schemes.
+
+## Canonical arbitrary-model term environments
+
+The additive `SchemaAlpha*` modules identify the actual shifted
+schematic compiler's logical-size normalized output with a canonical
+raw term environment interpreter (`schemaNormInitial`), commute
+one and two dynamic numerical specializations through it
+(`schemaNormSpecialize`, `schemaNormSpecializeTwo`), and prove
+compatibility with the existing L2 source alpha-environment
+(`schemaNormAlphaEnv`). The actual existing PR-representation graph
+compiler's normalized formula depends only on its model raw term
+argument/output values (`schemaGraphPattern`, `schemaGraphCongr`),
+not on surrounding binder allocation. These are general syntax laws
+used by separately scoped ordinal proof printers.

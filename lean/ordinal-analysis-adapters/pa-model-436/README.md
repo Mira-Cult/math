@@ -60,3 +60,18 @@ transport on its positive instances. Completeness relative to another
 alpha-equivalence representation and equality of particular ordinal
 reflection templates are separate theorems; no uniform iterated
 ordinal reflection proof is claimed.
+
+## Logical-skeleton normalization
+
+The additive `PALogicalSize` / `PALogicalAlpha*` variant assigns
+reserved binder names by **logical skeleton size** rather than full
+term height. This size is invariant under arbitrary numerical term
+substitution. Its separately checked PR proof printer and transport
+(`logicalAlphaTransportMPAtValid`) support an explicit common
+namespace chosen above all intermediate source formulas.
+`PALogicalAlphaSubstitution` verifies literal normalization/substitution
+commutation; `PALogicalAlphaRename` verifies equality under a local
+capture-safe binder renaming. `PALogicalAlphaFreeLow` proves low-name
+free-variable absence preservation. The raw substitution calculus
+also proves free-absence identity, rename composition, and generalized
+free-slot composition (`PAModelSubComposeFree`).
