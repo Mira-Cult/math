@@ -28,6 +28,10 @@ Full paper-level proofs are in [Article 1, §9, Limits on possible capabilities]
 | `Derivation.LiteralObjectDerivation` | Stock at grade g+2, the literal arithmetic-only controlled all-width termination principle at grade g | [✗ same sort](controlled-reflection-436/ControlledReflectionRefutations.lean#L35). [Next sort and fixed width](controlled-reflection-436/ControlledReflectionRefutations.lean#L45) have actual positive witnesses. |
 | `Derivation.LiteralObjectDerivation` | Stock finite-order union, its literal controlled all-grade termination principle | [✗ union](controlled-reflection-436/ControlledReflectionRefutations.lean#L69). |
 
+| `Justification.ObjectWF` | The literal rooted all-width history order at grade g, in its own Z_(g+2) | [✗ same sort](aggregate-clock-mathlib-436/OperationalWideRefutations.lean#L33). [✓ next sort](aggregate-clock-mathlib-436/OperationalWideRefutations.lean#L41). |
+| `Resource.HistoryCostUpper` | All grade-zero width-zero histories including unrestricted launch, actual length, every finite bound with fixed input | [✗ unrestricted bound](laver-ordinal-436/WidthZeroHistoryCost.lean#L189). [✓ fixed launch](laver-ordinal-436/WidthZeroHistoryCost.lean#L185) has a sharp host bound. |
+| `Resource.TraceCostUpper` | Same unrestricted-launch physical clock with actual labeled-digit traces | [✗ unrestricted bound](laver-ordinal-436/WidthZeroTraceCost.lean#L157). [✓ fixed launch](laver-ordinal-436/WidthZeroTraceCost.lean#L143), with a terminal attaining trace at the host-selected maximum. |
+
 ## Kernel-checked instances of the obstructions
 
 The checked source-level results below refer to the exact restricted objects stated in their declarations; they do not turn impossible requests into positive capability marks.
