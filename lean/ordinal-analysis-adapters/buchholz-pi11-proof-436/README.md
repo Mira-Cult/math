@@ -73,3 +73,10 @@ The fixed-expression result is meta-level uniform and does not assert a
 single internal Pi¹₁-CA₀ proof of all original history well-orders.
 The existing conventional rank bounds and exact spectra remain separate
 theorems in the reader libraries.
+
+The explicit named language has the same literal fixed-history result:
+`originalNamedHistoryWO p bank h` accepts any acyclic declaration
+list and actual closed `PositiveTyped` derivation, not just declarations
+produced by the original naming compiler. Its companion endpoints
+are `originalNamedHistoryCertificate`, `originalNamedHistoryObjectWF`,
+and `originalNamedHistoryProofFamily` (indexed by `NamedReaderInput`).
