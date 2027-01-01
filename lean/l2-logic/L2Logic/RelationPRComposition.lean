@@ -26,7 +26,10 @@ theorem liftedPRValue {k n:Nat}(gs:Fin k→PR n)(ts:Fin n→Term)(us:Fin k→Ter
     ∀ i,D T Γ (graph (liftPRInputs gs i) (Fin.cases v ts) (Fin.cases v us i)):=by
   intro i
   refine Fin.cases (eqRefl v) (fun j=>?_) i
-  exact (projectGraphRead (gs j) Fin.succ (Fin.cases v ts) (us j)).mpr (ds j)
+  simp only [liftPRInputs, Fin.cases_succ]
+  have ht := projectGraphRead (T := T) (Γ := Γ) (gs j) Fin.succ (Fin.cases v ts) (us j)
+  simp only [Fin.cases_succ] at ht
+  exact ht.mpr (ds j)
 
 theorem mapPRRead {k n:Nat}(r:Relation k)(gs:Fin k→PR n)(ts:Fin n→Term)(us:Fin k→Term)
     (ds:∀ i,D T Γ (graph (gs i) ts (us i))):

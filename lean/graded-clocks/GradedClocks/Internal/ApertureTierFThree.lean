@@ -122,7 +122,7 @@ theorem family (x : Proper) (p o : Nat) (u : Proper) :
   | ground | var => rfl
   | app f x ih =>
     rw [annotation,Graded.Live.instApp,instantiate]
-    simp only [localCut,argOperand,ite_true,Graded.Live.plug,ih]
+    simp only [localCut,argOperand,ite_true,Graded.Live.plug,Graded.ParametricLive.plug,ih]
     split
     · simpa only [weakId] using graft (instantiate _ p o x) 0 0 (weaken p o 1 0 _)
     · rfl

@@ -40,11 +40,11 @@ private theorem threeE {n : Nat} (f : PR 3) (x y z : PR n) (v : Fin n→M) :
   refine Fin.cases rfl (fun j=>Fin.cases rfl (fun k=>Fin.cases rfl (fun l=>Fin.elim0 l) k) j) i
 
 private theorem numericConstE {n : Nat} (i : Nat) (v : Fin n→M) :
-    eval (Numeric.constant i) v=lit i := by
+    eval (Aperture.Code.constant i) v=lit i := by
   induction i with
   | zero => exact Equations.zero _
   | succ i ih =>
-    change eval (inc (Numeric.constant i)) v=_
+    change eval (inc (Aperture.Code.constant i)) v=_
     rw [incE,ih]
     rfl
 
