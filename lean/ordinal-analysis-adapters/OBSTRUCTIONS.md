@@ -165,3 +165,15 @@ comparator. In this negative control the dangerous parameter is not
 an extra symbol or an empty-support generator: it is the comparison
 law for the trace arities. Checking a fixed finite table of traces,
 or only their arity counts, cannot justify the intended independence.
+
+The arity-comparison construction is now **kernel checked**:
+[ArityDilator.lean](../ordinal-analysis-examples/OrdinalAnalysisExamples/ArityDilator.lean)
+instantiates both normality laws and the finite-support contract,
+proves no empty support labels and exactly one full-support trace
+at each positive finite input, recovers an arbitrary hidden order,
+and verifies literal finite-diagram camouflage. Its [exact
+cofinality application](ARITY-CONTROL-ADDENDUM.md) shows how the
+same comparison-only mechanism fabricates the entire calibrated
+ceiling in a coherent family. This is paper-level use of the
+checked generic construction, not a literal source-calculus
+formalization of the listing cut preservation proofs.
