@@ -1,0 +1,38 @@
+import LeanToPRA
+import LeanToPRA.FeatureTests
+
+set_option autoImplicit false
+namespace LeanToPRA.Tests
+open Aperture.PRA.Object Aperture.PRA.Object.Certificates
+
+def identityData : Checked ⟨[],pra_matrix[x]{x = x -> x = x}⟩ := by
+  pra_certificate
+
+theorem codeAccepted : rawCheck identityData.request=true := identityData.raw_check_true
+#print axioms codeAccepted
+end LeanToPRA.Tests
+
+namespace LeanToPRA.Tests
+open Lean Elab Command
+open Aperture.PRA Aperture.Bridge Aperture.Code
+open scoped Aperture.PRA.Packed
+
+run_cmd do
+  let env ← getEnv
+  let p := LeanToCalculus.plan env `LeanToPRA.Examples.secondModel
+  unless p.order == #[`LeanToPRA.Examples.firstModel,`LeanToPRA.Examples.secondModel] do
+    throwError "Unexpected selected dependency plan: {p.order}"
+  for n in p.order do
+    unless (LeanToCalculus.cached env `PRA n).isSome do
+      throwError "Missing checked cache entry for {n}"
+
+example (g : FiniteGraph.Graph) :
+    fromPRA (Key:=FiniteGraph.PackedAdjacencyKey)
+      (toPRA (Key:=FiniteGraph.PackedAdjacencyKey) g)=some g :=
+  FiniteGraph.readCode g
+
+example (g : FiniteGraph.Graph) : unary FiniteGraph.graphRepresentation.guardPR
+    (toPRA (Key:=FiniteGraph.PackedAdjacencyKey) g)=1 :=
+  (FiniteGraph.graphValidExact _).mpr (FiniteGraph.validCode g)
+
+end LeanToPRA.Tests
