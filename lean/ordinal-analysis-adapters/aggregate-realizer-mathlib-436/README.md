@@ -224,3 +224,5 @@ computed without any semantic oracle or proof search. This concerns
 emitted terms; the additional traversal substitution, generated
 numerical comparator syntax and full proof-to-ordinal selector remain
 separate obligations.
+
+The actual open-traversal term and historical numerical term code are total recursive (AggregateTraversalComputability). Capture-safe type and simultaneous term substitution are verified for arbitrary computable variable families, retaining the original binder depths. This result does not claim the subsequent comparator-code generator or full witness selector is primitive recursive.
