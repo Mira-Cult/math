@@ -149,3 +149,24 @@ grade and width, not a primitive-recursive or object-PRA compiler claim.
 
 The underlying two numerical constructor modules live in
 `aggregate-traversal-436`: `ClosedOpenAddress` and `ClosedOpenNumeric`.
+
+## Executable uniform ordinary-collapse compiler
+
+`compileUniformOrdinary g d : OrdinaryClockOutput` is the actual
+proof-erased executable cutoff and recursive-machine selector.
+`compileUniformOrdinaryCorrect` proves that its selected machine is
+total on every numerical history code and has the exact comparison,
+zero-child legality and same-grade fixed-cut Stock proof advertised
+above. The open formation is selected by decidable exact term match
+and a certified terminating numerical search, rather than choice.
+The selected witness's numerical code is executed at runtime by the
+returned machine. The direct alternative
+`compileAcceptedOrdinary g d i hexact` accepts an actual supplied
+original Stock proof of the nominated width's history-ordering
+sentence. Its correctness is the same and does not search for a
+source proof. The generic `composeClockWithOpenCorrect` and
+`compileClockToOrdinaryCorrect` are reusable on checked closed/open
+compiler data. These are executable Lean definitions with exact
+kernel-checked correctness. No separate Mathlib `Computable` theorem
+for the whole selector, primitive-recursive proof producer, or literal
+PRA derivation is asserted.
