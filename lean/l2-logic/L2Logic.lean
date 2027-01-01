@@ -69,3 +69,5 @@ import L2Logic.RelationPRComposition
 
 import L2Logic.NumberRenaming
 import L2Logic.RCA0NumberRenaming
+import L2Logic.PRCompilerRenaming
+import L2Logic.PRCompilerShift

@@ -16,3 +16,6 @@ import PALogic.PRScope
 import PALogic.PRNumeralProof
 
 import PALogic.NumericCheck
+import PALogic.PRPositiveComposition
+import PALogic.PRStableSubstitution
+import PALogic.PRParameterSafety
