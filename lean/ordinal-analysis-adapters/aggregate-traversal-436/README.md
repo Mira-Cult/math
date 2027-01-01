@@ -136,3 +136,42 @@ literal PR AST for the full open flat receipt checker. The source
 receipt order proof already exists; arbitrary-input WOP and the
 same-grade source proof of the ordinary indexed collapse itself require
 further object-level transfer. No uniform across-cutoff proof is claimed.
+
+### Literal PR certificate order for the open stage
+
+Import `OpenTraversalFlatOrder` for the numeric receipt presentation.
+`openValidReceipt : PR 2` and `openLeastPosition : PR 2` are actual
+primitive-recursive expression trees. The key is (source, (input arity,
+structural address)); the receipt is a word of finite, backward-indexed
+rows and a selected row number. Each row checks the actual canonical
+tag and child receipts. Even index tags mark the finite input atoms and
+odd index tags the true indexed-sum positions. Empty exponent lists
+also require the actual child receipt.
+
+`openFlatReceiptComplete` extends any accepted prefix by finitely many
+rows for each actual coordinate; `openFlatReceiptSound` reconstructs
+a legal coordinate by induction on the row index, including the
+nonincreasing exponent condition. Consequently
+
+```lean
+actualStageFlatExact {g b k : Nat} {t : Term}
+    (ht : openStageTraversal g b=some t) (a : Address) :
+    (∃ r,test openValidReceipt r (encode (code t) (encode k a.code))=1) ↔
+      StageAdmits g b k a
+```
+
+is exact for every finite input arity and successful open stage.
+`openValidPosition q k : PR 1` checks the least receipt for its actual
+address, and `openPaddedPositionBefore q k : PR 2` puts invalid
+receipt codes into an initial ordinary numerical block and compares
+valid codes by the original address comparator.
+`openCanonNameExact`, `openCanonNameInjective`, and
+`openCanonNameSurjective` give the exact valid-code order isomorphism.
+The name selection is existential/noncomputable at the host type level;
+the receipt validity and strict comparison are literal PR expressions.
+
+This is stronger than the preceding bounded Lean checker: it gives a
+literal primitive-recursive receipt presentation and standard-model
+coordinate equivalence. It does not by itself claim a literal
+Z_(g+2) derivation of its arbitrary-input well-ordering principle or
+of the resulting ordinary collapse.
