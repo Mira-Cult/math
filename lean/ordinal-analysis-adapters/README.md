@@ -53,7 +53,7 @@ estimates, not the current matrix).
 | KP (Bachmann–Howard benchmark) | [Exact independent ordinary ψ interval](buchholz-mathlib-436/README.md) with PR comparator and fundamental sequences; not a new literal KP proof-calculus theorem. |
 | Goodstein application | [Exact ε₀ descent, Hardy bounds and coded-model theorem](goodstein-mathlib-436/README.md); [literal source-certified diagonal](goodstein-mathlib-436/OrdinalAnalysisAdaptersGoodsteinMathlib436/ClosedSourceDiagonal.lean), [exact fixed-extra raw PR checker](aca0-mathlib-436/README.md). |
 
-The conventional ordinals are mathematical benchmarks, not an inference
+The [conventional ordinal benchmark table](CONVENTIONAL_BENCHMARKS.md) records exact classical boundaries, fixed-cut source justification, and the independently proved simple-type and polymorphic separations. The conventional ordinals are mathematical benchmarks, not an inference
 from the existence of a Lean representation. See [standard profiles](STANDARD_PROFILES.md)
 for scope and source links.
 

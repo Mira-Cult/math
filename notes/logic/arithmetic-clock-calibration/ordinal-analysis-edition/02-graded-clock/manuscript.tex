@@ -818,6 +818,151 @@ to a particular run, although closure alone does not
 single out the ordinal.
 
 
+\subsection{Small guard widths}
+
+The first four widths have an exact common rank, followed by a
+strict jump. Write $\rho_{\rm p}$ for rank counting only prompts.
+
+\begin{proposition}\label{prop:small-width}
+For every $g\in\N$, the actual clock, with every legal choice
+permitted, satisfies
+\[
+\begin{array}{@{}c@{\quad}cc@{}}
+\toprule
+d&\rho(\C_{g,d})&\rho_{\rm p}(\C_{g,d})\\
+\midrule
+0,1,2,3&\omega&\omega\\
+d\ge4&\ge\omega^\omega&\ge\omega^\omega\\
+\bottomrule
+\end{array}
+\]
+No equality is asserted in the second row.
+\end{proposition}
+\begin{proof}
+\emph{Widths at most three.}
+The only instructions introducing a call are the second subbuild,
+an arrow call, a guard call, a loop successor and an ask
+(Table~\ref{tab:machine}). Except for a guard call, all insert a
+fresh $W$ around the callee. A direct call of $\bullet$ therefore
+immediately follows a positive-depth guard peel. All guard depths
+are at most $d$. The new gate consequently stores a continuation
+$f=G_{h-1,m,\bar r}(x)$ for some $1\le h\le d$; no other rule
+creates a gate. At $d=0$ there are no direct atom calls.
+At ask the next two calls first peel $W(f)$, then either block
+at $h=1$ or place $W(N_{a,1})$ under a guard of depth
+$h-2\le d-2$, independently of $a$.
+
+Call a box a protected numeral (respectively iterator) if it
+consists of a chain of guards ending in $N_{a,b}$
+(respectively $I_a(y)$), containing a guard of depth at most one
+(respectively zero). For $d\le3$, every fresh reply after the two private steps is
+thus a protected numeral, unless the play blocks. A call or opening of a protected numeral peels its
+guards; depth zero blocks. Otherwise it must peel a depth-one
+guard, placing a depth-zero return transport on the stack.
+The raw numeral call constructs $W(I_a(x))$; opening with flag
+one constructs $W(N_{a,0})$, and opening with flag zero blocks.
+Neither consults the value $a$. The outstanding transports
+immediately wrap the result, including the depth-zero guard,
+before another instruction can consume it. A protected iterator
+can therefore never be called or opened at its raw constructor:
+its guard chain blocks first. No loop can be launched.
+
+Outside these finite
+guard-peeling and return sequences, each numeral in the root,
+pool, saved payload, closure or stack occurs in a protected
+numeral chain, and each iterator occurs in a protected iterator
+chain. During the exceptional sequences the numerical fields
+are not inspected, and the same protection is restored on return.
+Launch introduces only an atom; picks, binding, feeding and second
+subbuilds copy, capture or schedule whole boxes. Closure and atom
+calls store the whole argument; arrow calls schedule a wire and
+wrapped call. Transport, unsealing, closure and paired openings
+wrap whole boxes or captures. Guard peels outside the exceptional
+sequences leave numerical chains inside the underlying box intact.
+Blank, arrow and paired wires wrap or store whole inputs; a reverse
+hit stores the whole guarded input. For a forward hit, $\tau$ cannot expose a numeral or
+iterator through a chain of guards: lookup is undefined on those
+raw constructors. If lookup exposes a tag, a successful hit
+returns the \emph{whole saved payload}; it does not remove the
+guard chain of a numerical object within that payload. The
+end/gate exclusion tests only its constructor. Observation uses
+the same lookup, so either stops, blocks or passes the existing
+whole continuation to ask. This proves the invariant by induction on transitions, including
+hidden payloads; no iterator count reaches a loop instruction.
+
+Replace every ask digit by zero. The cases just checked prove
+that every finite play can be replayed with exactly the same
+instruction sequence, blocked or completed status, and prompt
+positions: corresponding configurations differ only in the
+values in their protected numeral and iterator chains, including
+the harmless transient copies in the exceptional sequences.
+After a fixed launch, choose one representative per distinct
+non-ask action: picks have finitely many residues, builds and
+wires finitely many alternatives, and private digits are ignored.
+The canonical subtree of the actual tree is finitely branching
+and well-founded, hence has finite height by K\"onig's lemma.
+Length preservation bounds all plays after this launch by that
+height. The root rank is at most $\omega$.
+Conversely launch at allowance $p$ and choose feed $p$ times in
+the successive left subbuilds. All are retained build prompts,
+so the root rank is at least $\omega$.
+
+\emph{Width at least four.}
+Use only identity links $S_0$, no wires or openings.
+Let $B=W(\bullet)$. Feeding $B$ a fresh closure creates a gate
+whose continuation has two depth-$(d-1)$ guards around the
+closure's fresh $W$. On reply, the ensuing calls supply the
+closure body with a numeral $P$ of minimum guard depth $d-2$.
+Calling $P$ with a fresh step closure gives the step closure and
+returned iterator minimum guard depth $d-3$. Both are positive
+for $d\ge4$. The iterator loops using the same step closure.
+Its accumulator may acquire depth-zero guards; we only capture
+and return it, never call or open it. Identity guards of any depth
+preserve the outcome of observation, including a tag's continuation.
+
+Set $b_1=0$ and $b_{j+1}=b_j+5$.
+A level-$j$ gate over $a$ is made by feeding $B$ a closure
+with body allowance at least $b_j$, first capture $a$ and last
+capture $B$ (these may coincide). At its ask, the body pool is
+$[P,a,\ldots,B]$. The following are build choices in the
+actual menu, with pick indices counted from zero.
+At level one, pick slot $1$; after return transports, observe $a$.
+At level $j+1$, choose feed, inner feed, pick slot $0$,
+bind; then, in the outer second subbuild, pick slot $1$.
+The inner application calls the reply numeral with the newly
+bound step closure; the outer application invokes the resulting
+iterator on $a$. If the body allowance is $p$, the step closure
+has allowance $p-3$. On each loop call its pool is
+$[y,P,a,\ldots,B]$, where $y$ is the previous accumulator.
+Choose feed, pick last, bind. This feeds $B$ a freshly bound
+closure capturing $y$ first and $B$ last, with body allowance
+$p-5\ge b_j$. It is precisely a level-$j$ gate over $y$.
+The allowance inequalities guarantee the positive builds;
+picks use the prescribed residues. Reply $n$ therefore accumulates
+$n$ successive level-$j$ gates, each over the previous result.
+After return transports, observation reaches the last gate, or
+$a$ when $n=0$. The original last capture is unchanged.
+
+Write $r(a)$ for the prompt rank with only observation of $a$
+pending. Added identity guards preserve it: observation finds the
+same tag, and ask overwrites the current box. If only a wrapped
+accumulator is reachable, use its observation, reachable by
+returning the accumulator (reply zero at a higher-level gate).
+Induct on $j$ that a level-$j$ gate over $a$ has rank at least
+$r(a)+\omega^{j-1}$. Level one returns $a$ after its ask.
+At the next level each intermediate accumulator satisfies the
+induction hypothesis; the $n$ accumulated gates have rank at least
+$r(a)+\omega^{j-1}\cdot n$. Taking the supremum over replies gives
+\[
+ \sup_{n<\omega}\bigl(r(a)+\omega^{j-1}\cdot n+1\bigr)
+     =r(a)+\omega^j.
+\]
+Initially launch at $b_j+2=5(j-1)+2$, choose feed, pick the
+sole $B$, bind. This makes a level-$j$ gate over $B$. Since $r(B)=0$, the
+supremum over launch choices is at least $\omega^\omega$ for prompt rank, and full rank is no smaller.
+\end{proof}
+
+
 \paragraph{Higher ceilings and exact root positions.}
 Let $W_g$ be the rooted width-choice order from
 Appendix~\ref{app:next-sort}. Its valid words are the empty root and

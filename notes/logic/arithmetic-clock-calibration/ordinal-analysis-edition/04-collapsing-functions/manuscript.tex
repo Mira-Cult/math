@@ -91,8 +91,11 @@ Part II constructs two history-based Bachmann--Howard notations.
 There the argument operator already carries the calibrated strength;
 the collapse supplies the finite-support ordinal syntax and descent
 comparison rather than increasing the ceiling. We transfer the object-PRA contradiction reduction to the raw
-clock-native notation, and identifies five classical benchmarks in
-two separate argument alphabets.
+clock-native notation, and recover classical benchmarks in distinct
+argument alphabets. Further independent cardinal-Veblen collapses
+have choice-free upper proofs. We give a single first-order bound
+for all finite simple types of the pure algebra and one impredicative
+expression that exceeds it.
 \end{abstract}
 
 \section{Adding up an orbit}
@@ -193,7 +196,7 @@ an infinite descending sequence in $D$. We use the convention
   \alpha_\omega&=\sup_{k\ge2}\alpha_k .
   \end{aligned}
 \]
-Finite invalid-code padding is always made explicit when an
+The initial numerical padding of invalid codes is always made explicit when an
 order is initially defined on a proper arithmetic domain.
 Adding an initial or final numerical block preserves
 provable well-foundedness. No individual provable order
@@ -693,7 +696,7 @@ pure orbit-expression values from the finite Cantor-list
 presentation $\omega^{L_g}$ of that same ordinal.
 \end{corollary}
 \begin{proof}
-Use Article~2, Corollary~5.3 (effective exact reader ranks)
+Use Article~2, Corollary~5.4 (effective exact reader ranks)
 \cite{sharedclock}, for $L_g$ and its recursive selector
 $\sigma_g$. A finite nonincreasing list
 $(a_0,\ldots,a_{m-1})$ in $L_g$ is a Cantor-list name;
@@ -1457,7 +1460,7 @@ its raw cofinal child operations are \eqref{eq:iterative}; they
 admit a coherent normalization to increasing fundamental sequences.
 In particular $G(X)=T(1_I+X)$ is a total ordinal operation.
 \end{theorem}
-\paragraph{Formalization.} The raw branch, cofinality and ordinary-value laws are kernel-verified; the full polymorphic implementation is the remaining formalization in Article~7, Table~3.
+\paragraph{Formalization.} The raw branch, cofinality, ordinary-value and pure transformer representation laws are kernel-verified. A fixed closed pure term takes a Church numeral to the corresponding iterated index, with exact call-by-value evaluation; see Article~7.
 
 The comparison and cofinality proof gives all ordinal and
 numerical operations of this transformer. There is a typing
@@ -1466,7 +1469,7 @@ arguments in the lower class $T_\mu$, and one cannot give a
 different product type for every countable index. The following
 implementation resolves it by a fixed polymorphic interface.
 We include the details to show that the same grade is retained
-in Theorem~\ref{th:orbitcal}, even after arbitrary accounts
+in Theorem~\ref{th:orbitcal}, even after arbitrary applications
 of $G$.
 
 \subsection{Uniform proper-type implementation}\label{sec:typedpsi}
@@ -4394,7 +4397,7 @@ of the preceding proof. Article~7 gives reproduction instructions for both demon
 
 
 \clearpage
-\section{An autonomous closure of order operators}\label{sec:autonomous-operators}
+\section{An intrinsic closure of order operators}\label{sec:autonomous-operators}
 
 An ordinal given as the supremum of the ranks of computations is
 not yet described by the operations under which it is closed.
@@ -4407,7 +4410,7 @@ definition requires neither a proof predicate nor a rule for
 executing a reader. The comparison with readers enters only in
 the proofs of the two bounds.
 
-\begin{theorem}[Autonomous operator closure]\label{thm:autonomous-closure}
+\begin{theorem}[Pure operator closure]\label{thm:autonomous-closure}
 For each finite grade $g$ there is a computable increasing family
 of effective dilators $\mathsf{Agg}_{g,n}$, with natural initial embeddings
 from stage $n$ into stage $n+1$, obtained by the pure order-operator
@@ -4438,12 +4441,15 @@ expressions alone would simply restate their supremum. The content is
 that the stages are effective dilators, that formation and substitution
 are controlled by a single aggregate action per budget, and that the
 upper and lower comparisons hold. We quantify over operators admitted
-by the grammar, not arbitrary external transformations of orders. Its type
-formation is related to the reader language, but its constants have
-independent order-theoretic meanings and its terms cannot inspect
-an element, a proof or a computation history. The comparison and
-calibration theorems therefore concern a specified algebra of
-operators, not a proof list. The least-closure characterization is
+by the grammar, not arbitrary external transformations of orders. Under Curry--Howard, searching for a bounded formation in the
+typed grammar can be read as bounded search for a propositional
+proof. The aggregate majorizes every expression of that bounded
+formation. This is not an enumeration of proofs of well-ordering in
+$Z_{g+2}$: its constants have independent order-theoretic meanings,
+and its terms cannot inspect an element or a computation history.
+The substantive theorem is that alternatives can be joined before
+higher-type application, producing a single effective dilator with
+same-grade upper bounds and effective lower embeddings. The least-closure characterization is
 relative to that algebra. Identification with a narrower first-order
 hierarchy is a separate mathematical strengthening, not a condition
 on the two bounds.
@@ -5222,6 +5228,1083 @@ preceding obstruction demonstrates. The stage hierarchy
 instead supplies an effective, naturally increasing system
 of order operators with explicit closure and effective
 history embeddings.
+
+
+\section{Classical ordinal-indexed collapse benchmarks}
+\label{sec:autonomous-cardinal-collapse}
+
+A collapse on previously calibrated arguments inherits their strength.
+Here we instead generate arguments from ordinal indices and finite
+generator sets alone. Varying Buchholz's index range gives a normal
+function. Allowing the subscript itself to be a term, as in Rathjen's
+cardinal-Veblen notation, gives a second benchmark: exact BH collapses
+with relative Veblen completion and a choice-free well-ordering proof
+in $\Pi^1_2\text{-}\mathsf{CA}_0$. Neither construction uses readers.
+
+\subsection{An ordinal-indexed normal function}
+
+For a linear order $I$ with a minimum $0$, let $P(I)$ be the order of
+legal Buchholz principals $D_i(a)$ for $i\in I$. Arguments are zero
+or finite nonincreasing lists of principals. Principals compare first
+by index and then by argument; lists compare lexicographically, with
+a proper prefix smaller. Let $G_j$ take the union over a list and satisfy
+\[
+ G_j(0)=\varnothing,\qquad
+ G_j(D_i(a))=
+ \begin{cases}\{a\}\cup G_j(a)&j\le i,\\
+ \varnothing&i<j.
+ \end{cases}
+\]
+The legality condition at $D_i(a)$ is that $a$ is legal and
+$G_i(a)<a$, where comparison with a finite set means comparison with
+every member. This is the term system of Buchholz~\cite{buchholz} with its index order
+made a parameter. Write $L(I)$ for the block of zero-index principals.
+Define the effective order operator
+\[
+                   F_{\mathrm B}(X)=\omega^{L(1+X)}.
+\]
+On the right, exponentiation means the order of finite
+nonincreasing lists, including the empty list.
+
+\begin{theorem}[Ordinal-indexed Buchholz functions]
+\label{thm:ordinal-indexed-buchholz}
+$F_{\mathrm B}$ is a finite-support dilator, with well-order
+preservation provable in $\Pi^1_1\text{-}\mathsf{TR}_0$.
+For each positive countable ordinal $\nu$, let $\psi_i^\nu$ be the
+Buchholz hull functions with index range $i<\nu$, interpreted at
+actual uncountable cardinals $\Omega_i$ for $i>0$ and $\Omega_0=1$.
+Put
+\[
+ M_\nu=
+ \begin{cases}
+ \Omega_\nu&\nu\text{ limit},\\
+ \min\{\varepsilon>\Omega_\eta:\omega^\varepsilon=\varepsilon\}
+       &\nu=\eta+1,
+ \end{cases}
+ \qquad f(\nu)=\psi_0^\nu(M_\nu).
+\]
+Then $\operatorname{otp} F_{\mathrm B}(X)=
+f(1+\operatorname{otp}X)$ on well-orders. The ordinal function
+$f$ is strictly increasing and continuous at limits. It has the
+classical values
+\[
+ \begin{array}{c|cccc}
+ \nu&1&n+1\ (0<n<\omega)&\omega&\omega+1\\ \hline
+ f(\nu)&\varepsilon_0&
+ \psi_0(\varepsilon_{\Omega_n+1})&
+ \psi_0(\Omega_\omega)&\psi_0(\varepsilon_{\Omega_\omega+1}).
+ \end{array}
+\]
+The $\varepsilon$ subscript here uses Buchholz's convention for the
+least epsilon number strictly above the indicated cardinal.
+\end{theorem}
+
+\begin{proof}
+Syntax induction gives unique finite supports: the nonzero index
+labels of a term. Relabeling along an order embedding preserves and
+reflects the comparisons and $G$ tests, and can be inverted precisely
+on terms with support in its range. Thus the construction is a
+predilator. For any well-order $I$, the map
+$D_i(a)\mapsto(i,a)$ identifies $P(I)$ with the $I$-fixed point of
+$Y\mapsto\omega^Y$ in the sense of Freund and Rathjen,
+\emph{Well ordering principles for iterated $\Pi^1_1$-comprehension},
+Definition~1.4 and Example~1.5
+(\href{https://doi.org/10.1007/s00029-023-00879-2}{Selecta Math.,
+2023}). The immediate list entries are the support in that fixed
+point, whose recursive generator condition is precisely the $G_i$
+test above. The subterm dependency is acyclic, and every argument
+meeting the image condition has its principal as preimage.
+Corollary~1.8 of that paper proves well-order preservation uniformly
+in the index order over $\Pi^1_1$ transfinite recursion.
+
+For the ordinal interpretation, use Buchholz's finite-stage hull
+definition in \emph{A new system of proof-theoretic ordinal functions},
+\href{https://epub.ub.uni-muenchen.de/3841/1/3841.pdf}{APAL 32
+(1986), \S1}: start $C_i^\nu(\alpha)$ with $\Omega_i$, close under
+finite ordinal addition and eligible $\psi_j^\nu(\xi)$ for
+$\xi<\alpha$ and $j<\nu$, and take the least omitted ordinal as
+$\psi_i^\nu(\alpha)$. The eligibility condition is
+$\xi\in C_j^\nu(\xi)$. The cardinality bound
+$|C_i^\nu(\alpha)|\le\max(\aleph_0,|\Omega_i|)$ holds since
+the index range is countable. In particular
+$\Omega_i\le\psi_i^\nu(\alpha)<\Omega_{i+1}$.
+The finite hull induction of Buchholz's Lemmas~1.2--1.7 is unchanged:
+eligible collapses compare strictly at the same index and have unique
+representations. A principal in the hull's $i$-band must come from
+a collapse at index $i$ with eligible argument below $\alpha$.
+This gives $C_i^\nu(\alpha)\cap\Omega_{i+1}=\psi_i^\nu(\alpha)$.
+The successor and limit calculation gives
+$\psi_i^\nu(\xi)=\omega^{\Omega_i+\xi}$ below the first epsilon
+number above $\Omega_i$ for $i>0$, and $\psi_0^\nu(\xi)=\omega^\xi$
+below $\varepsilon_0$.
+
+All these hulls lie below $M_\nu$. At a limit range this follows from
+the index bands; at a successor range it follows by induction on the
+finite hull stages, using the preceding formula at the highest
+index. Thus they stabilize at $M_\nu$. The generator correspondence in
+Buchholz's Lemmas~1.9 and 2.2--2.3 extends verbatim: in the stabilized
+zero hull, a value belongs to $C_i^\nu(\alpha)$ exactly when all
+its finite $G_i$ generators are below $\alpha$. For an eligible
+principal this follows by the uniqueness of its collapse
+representation; for sums it follows by taking the union of the
+generator sets. Interpreting $D_i$ by $\psi_i^\nu$ and lists by
+normal ordinal addition therefore gives an order isomorphism from
+the legal term order onto $C_0^\nu(M_\nu)$. Its segment below
+$\Omega_1$ consists exactly of lists of zero-index principals.
+This proves the formula for $f$.
+
+For strict growth, all terms using indices below $\nu$ lie below the
+new legal zero-principal $D_0(D_\nu(0))$ in the enlarged low order.
+For continuity one must not assume these syntactic inclusions have
+initial image. If $\eta<\lambda$ and $\alpha\le\Omega_\eta$,
+the hulls with ranges $\eta$ and $\lambda$ agree below
+$\Omega_\eta$, for all subscripts $i<\eta$. Prove this by
+induction on $\alpha$ and finite closure stage: a new-index output
+is at least $\Omega_\eta$, and cannot participate in a sum below
+that bound; an old-index collapse uses an argument
+$\xi<\alpha$ and agrees by the induction hypothesis, including
+its eligibility test. The least omitted ordinals for old indices
+are below $\Omega_\eta$, so their collapse values agree as well.
+For limit $\lambda$, the endpoints $M_\eta$ at successor
+$\eta<\lambda$ are cofinal in $\Omega_\lambda$.
+Buchholz's limit formula for $\psi$ (Lemma~1.6(b)) now gives
+$f(\lambda)=\sup_{\eta<\lambda}f(\eta)$. The displayed special
+values follow by this restricted-hull agreement with the original
+index range $\omega+1$; see also Buchholz's Theorem~3.7 for the
+$ID_n$ and $ID_\omega$ ordinals.
+\end{proof}
+
+There is an exact \emph{normal} dilator representation, despite the
+possible failure of initial-image preservation by $F_{\mathrm B}$.
+Set
+\[
+ N(X)=F_{\mathrm B}(0)+\sum_{x\in X}
+       \bigl(1+F_{\mathrm B}(X_{\le x})\bigr).
+\]
+Include $x$ in every support of its indexed block. The first marker
+of that block cuts the terms whose supports lie strictly below $x$,
+which is Aczel's normality condition. If
+$g(\alpha)=f(1+\alpha)$, induction on $\alpha$ shows
+$\operatorname{otp}N(\alpha)=g(\alpha)$: the new successor block
+has type $1+g(\alpha+1)$ and absorbs all preceding blocks, since
+$g(\alpha+1)$ is an infinite additive principal strictly larger
+than $g(\alpha)$. The limit equation is continuity of $g$.
+The canonical derivative denotes the increasing enumeration of
+fixed points of $g$ (Freund--Rathjen,
+\href{https://arxiv.org/abs/1904.04630}{Derivatives of normal
+functions in reverse mathematics}, Theorem~4.12 and
+Corollary~5.11). Their Theorem~5.8 gives a
+$\Pi^1_1\text{-}\mathsf{TR}_0$ well-ordering proof for every fixed
+finite iteration. Uniform dilatorhood across iterations needs a
+separate $\Pi^1_2$ induction argument, and we do not claim cofinality.
+
+\subsection{The maximal distinguished universe without choice}
+
+We next use the dynamic cardinal notation of Rathjen,
+\emph{Investigations of subsystems of second order arithmetic and
+set theory in strength between $\Pi^1_1$-CA and
+$\Delta^1_2$-CA+BI: Part I},
+\href{https://eprints.whiterose.ac.uk/id/eprint/76751/1/Diss.pdf}
+{2010, \S\S9--11}. See also \cite{rathjencardinal}. In this paragraph $\psi$ has Rathjen's convention,
+not Buchholz's preceding one. The primitive recursive normal form
+system $OT(\Phi)$ uses sums, ordinary Veblen $\varphi$, cardinal
+Veblen $\Phi$ (starting from the enumeration $\Phi_0$ of
+uncountable cardinals), and $\psi_\mu$ at any uncountable cardinal
+$\mu$ or zero. Singular cardinal subscripts are allowed.
+Put $\Gamma^\Phi_0=\min\{a:\Phi_a(0)=a\}$.
+The source's Lemma~10.9 tests membership in a collapse hull by
+the finite generator set $K_\mu(a)$. In particular
+$\psi_\mu(a)$ is legal when $K_\mu(a)<a$, and eligible collapses
+compare by subscript and argument.
+
+\begin{theorem}[Choice-free cardinal Veblen]
+\label{thm:choice-free-cardinal-veblen}
+$\Pi^1_2\text{-}\mathsf{CA}_0$ proves the well-foundedness of
+the full recursive order $OT(\Phi)$, without any countable choice
+or dependent-choice axiom. In particular
+$\psi_0(\Gamma^\Phi_0)$ is strictly below the well-ordering norm
+of that theory, assuming its $\Pi^1_1$ soundness.
+\end{theorem}
+
+\begin{proof}
+Use the distinguished sets of Rathjen's Section~11, whose results
+are proved in $\Pi^1_1\text{-}\mathsf{CA}_0$. For clarity,
+$\mu^+$ is the next regular cardinal and $S(a)$ is the cardinal
+band of a term. Write $W[U]$ for the accessible part of a subset
+of notation codes and put
+\[
+ M^U_\mu=\{a<\mu^+:\ \,\forall\nu\in U\cap\mu\,
+                   SC_\nu(a)\subseteq U\},\qquad
+ W^U_\mu=W[M^U_\mu].
+\]
+Here $SC_\nu$ is the finite strongly critical constituent operation
+of Definition~11.1. A distinguished set $Q$ satisfies
+$S(a)\in Q$ for $a\in Q$ and
+$Q\cap\mu^+=W^Q_\mu$ for each cardinal $\mu\in Q$,
+including zero. Lemma~11.6(ii) says that such a $Q$ is well-ordered.
+Proposition~11.9 says that
+\[
+ \mu\in M^Q_\mu\ \wedge\ M^Q_\mu\cap\mu\subseteq Q
+ \ \Longrightarrow\ 
+ \mu\in W^Q_\mu\ \wedge\ W^Q_\mu\text{ distinguished}.
+\]
+
+First, distinguishedness has a genuine $\Pi^1_1$ formulation:
+require $\mathrm{WO}(Q)$, the band condition above, and,
+for each cardinal $\mu\in Q$, require the row
+$A=Q\cap\mu^+$ to be a subset of $M^Q_\mu$, downward
+closed in it and progressive on it. The latter conditions are
+arithmetic in $Q$. The original definition implies these
+conditions by Lemmas~11.4 and 11.6. Conversely induction in
+$A$ gives $A\subseteq W[M^Q_\mu]$ using downward closure and
+progressivity of the accessible part. Its leastness gives the
+reverse inclusion using progressivity of $A$. This proves the
+equivalence without collecting a sequence of existential witnesses.
+
+Consequently $\Sigma^1_2$ comprehension, available by complement
+in $\Pi^1_2\text{-}\mathsf{CA}_0$, forms the single set
+\[
+                  W=\{a:\exists Q\ (Q\text{ distinguished},\ a\in Q)\}.
+\]
+This set is itself distinguished. The band condition is inherited
+from an individual witness $Q$. For any cardinal $\mu\in W$,
+find a distinguished $Q$ containing $\mu$. Proposition~11.12
+gives $W\cap\mu^+=Q\cap\mu^+$. Each $SC_\nu$ constituent
+with $\nu<\mu$ lies below $\nu^+\le\mu$, so
+$M^W_\mu=M^Q_\mu$. Thus $W^W_\mu=W^Q_\mu=W\cap\mu^+$.
+Lemma~11.6(ii) now gives $\mathrm{WO}(W)$. The empty set is
+distinguished, and Proposition~11.9 at $\mu=0$ gives a
+distinguished set containing zero. The source's
+Propositions~11.13(ii), 11.15(ii) and Lemma~11.21(ii) give
+closure of $W$ under addition, ordinary Veblen operations, and
+eligible $\psi$ on constituents in $W$.
+
+It remains to prove cardinal-Veblen closure. Use induction on
+$\eta\in W$ and then $\gamma\in W$, assuming closure under
+$\Phi_\xi$ for all $\xi\in W\cap\eta$ and all arguments in $W$,
+and assuming $\Phi_\eta(\delta)\in W$ for $\delta\in W\cap\gamma$.
+Write $\theta=\Phi_\eta(\gamma)$. If $\theta=\gamma$ we
+are done. Otherwise the two proper arguments are below the
+cardinal $\theta$. For every $\nu\in W\cap\theta$ the
+constituents $SC_\nu(\theta)$ are the union of those of its
+arguments and belong to $W$ by Lemma~11.7(ii);
+thus $\theta\in M^W_\theta$.
+
+We show $M^W_\theta\cap\theta\subseteq W$ by induction on
+finite normal form size of $r\in M^W_\theta\cap\theta$.
+For zero, sums and ordinary noncritical Veblen terms the
+conclusion follows from the induction hypothesis on their
+constituents and the established closures: their constituents
+remain in $M^W_\theta\cap\theta$ by the union rule for $SC$.
+For a strongly critical term $r$, if $S(r)\le\nu$ for some
+cardinal $\nu\in W\cap\theta$, then $SC_\nu(r)=\{r\}$, so
+$r\in W$. We may thus suppose all such $\nu$ are below $S(r)$.
+If $r=\psi_\mu(b)$, this means $\nu<\mu=S(r)$, and the
+$SC_\nu$ constituents of $\mu$ are included in those of $r$.
+Hence $\mu\in M^W_\theta\cap\theta$; by syntax induction
+$\mu\in W$, a contradiction. If $r=\Phi_\xi(\delta)$,
+the same constituent argument applies to both proper
+arguments and yields $\xi,\delta\in W$. By Veblen comparison
+(Lemma~9.3), $r<\Phi_\eta(\gamma)$ implies one of:
+$\xi<\eta$; $\xi=\eta$ and $\delta<\gamma$; or
+$\eta<\xi$ and $r<\gamma$. In the first two cases the outer
+or inner induction hypothesis gives $r\in W$. In the third,
+$S(\gamma)\in W\cap\theta$ and
+$S(r)\le S(\gamma)$, contradicting the remaining assumption
+on cardinal bands. This completes syntax induction.
+
+Proposition~11.9, now applied to the distinguished set $W$,
+with $\mu=\theta$, produces a distinguished $W^W_\theta$
+containing $\theta$. Hence $\theta\in W$. Both transfinite
+inductions are over the already well-ordered set $W$, and their
+predicates are arithmetic in that parameter. No sequence
+of chosen distinguished sets is required; this is where full
+$\Sigma^1_2$ comprehension replaces the choice construction of
+the source's Lemma~14.1.
+
+Finally induction on the finite normal forms of $OT(\Phi)$
+uses the zero, sum, $\varphi$, $\Phi$ and eligible $\psi$
+closures to show $OT(\Phi)\subseteq W$. Thus $W$ is precisely
+the full notation and its actual order is well-founded.
+Its low restriction has type $\psi_0(\Gamma^\Phi_0)$ by
+Rathjen's Theorem~10.7 and Proposition~10.3(vi).
+A recursive singleton extension of that restriction is also
+provably well-founded, giving the strict inequality of norms.
+\end{proof}
+
+\subsection{An exact dynamic-argument sandwich}
+
+The cardinal-Veblen construction can also be read through
+ordinary BH terms. We describe two choices of a cutoff sequence
+$B_n$:
+\[
+ \begin{array}{lll}
+ B_0=\Omega_1,&B_{n+1}=\Phi_0(B_n),
+      &B_n\nearrow\Phi_1(0),\\
+ B_0=\Omega_1,&B_{n+1}=\Phi_{B_n}(0),
+      &B_n\nearrow\Gamma^\Phi_0.
+ \end{array}
+\]
+Write $B$ for the respective limit. All $B_n$ are pure
+cardinal terms with empty $K_0$.
+
+For a linear order $X$ define $A_n(X)$ by the normalized
+Rathjen argument grammar below $B_n$, replacing all maximal
+zero-subscript $\psi$ terms by opaque strongly critical atoms
+from $X$. Permit sums, ordinary $\varphi$, cardinal $\Phi$ and
+positive-subscript $\psi$, and require every \emph{exposed}
+subterm, including subscripts and arguments, to be below $B_n$.
+In the first sequence only $\Phi_0$ occurs below the cutoff.
+All positive $K_\mu$ tests ignore the low atoms. The relative
+Veblen completion $V(X)$ uses just zero, these critical atoms,
+normalized sums and ordinary Veblen terms.
+
+These are effective finite-support predilators. To check this
+explicitly, compare the finitely many distinct atom labels in
+a term or a pair, and substitute an increasing roster of the
+concrete strongly critical terms
+$\psi_0(0),\psi_0(1),\ldots$. Positive generator tests ignore
+their interiors. Comparison uses the cardinal bands for $\Phi$
+and $\psi$, the Veblen comparison rules for $\varphi$ and
+$\Phi$, and the usual list comparison for sums. In comparison
+with a Veblen expression, an atom $s$ behaves as the strongly
+critical value $\varphi_s(0)=s$; the recursive comparison is
+against proper subterms of the expression. These cases prove
+by finite syntax induction that every comparison and exposed
+cutoff test is unchanged under substitution of \emph{any}
+increasing roster of low strongly critical terms. The occurring
+labels are the exact finite support, since they can be
+inverted along embeddings. Both operators preserve
+well-orders in the ambient universe by interpreting a countable
+support order in actual countable strongly critical ordinals.
+For any positive $\psi$ the interpreted low atoms are in
+the initial hull, so introduce no eligibility obligation.
+A descending sequence over an arbitrary well-order would
+use only a countable set of labels, reducing to that case.
+
+\begin{theorem}[Bounded dynamic-cardinal collapses]
+\label{thm:dynamic-cardinal-collapses}
+For either cutoff sequence,
+\[
+       \sup_n\operatorname{otp}V(\operatorname{BH}(A_n))
+                         =\psi_0(B).
+\]
+Each component strictly embeds, by recursive operations on
+normal forms, in the actual source cut below
+$\psi_0(B_{n+3})$. In the first sequence every fixed component
+is provably well-ordered in $\Pi^1_1\text{-}\mathsf{TR}_0$;
+in the second the upper proof is available already in
+$\Pi^1_2\text{-}\mathsf{CA}_0$.
+\end{theorem}
+
+\begin{proof}
+For the upper embedding use as BH target the block $L$ of
+eligible $\psi_0(c)$ with $c<B_{n+3}$. Expand the atoms
+of a label $a\in A_n(L)$ to their actual critical terms.
+Set
+\[
+ p_a=\Phi_0(B_n+a+1),\quad
+ \lambda_a=\max(\{0\}\cup K_0(p_a)),\quad
+ \theta(a)=\psi_0(\lambda_a+p_a).
+\]
+The marker $p_a$ is strictly increasing in $a$, lies strictly
+between $B_n$ and $B_{n+2}$, and is a proper $\Phi_0$ form
+(the argument is a successor). Its generator set is exactly
+$K_0(a)$, since $B_n$ is pure cardinal syntax and the
+addition retains the argument's principal summands.
+Exposed generators lie below $B_n$, while internal
+generators of a low atom $\psi_0(c)$ are bounded by its
+argument $c<B_{n+3}$. Thus $\lambda_a+p_a<B_{n+3}$.
+The hereditary $K$ rule yields
+$K_0(\lambda_a+p_a)\subseteq K_0(p_a)
+\le\lambda_a<\lambda_a+p_a$, proving eligibility.
+Each support atom has $c\in K_0(p_a)$, so lies below
+$\theta(a)$.
+
+Suppose $a<b$ and all supports of $a$ are below $\theta(b)$.
+Then every exposed generator of $p_a$ is below
+$B_n<p_b$. Every internal generator from a support
+$\psi_0(c)$ lies below $\lambda_b+p_b$, since eligible
+$\psi_0$ comparison gives $c<\lambda_b+p_b$ and
+$K_0(c)<c$. Therefore $\lambda_a<\lambda_b+p_b$.
+For additive principals $p<q$, one has
+$\xi<\eta+q\Rightarrow\xi+p<\eta+q$ by comparison of
+normalized summand lists: appending $p$ cannot repair a
+deficiency against a list whose last entry is $q$.
+It follows that $\theta(a)<\theta(b)$.
+These are exactly the ordinary BH collapse axioms.
+
+Evaluation into this collapse gives a strict embedding
+$\operatorname{BH}(A_n)\to L$, and relative Veblen
+completion embeds into the full low interval below
+$\psi_0(B_{n+3})$, which is strongly critical. All
+operations in the embedding are finite syntax recursions.
+For the first sequence, Rathjen's Proposition~12.2,
+Lemmas~11.21, 12.8--12.9 give well-ordering of the
+specific fixed source cuts used here, not just of
+some orders with their types. For the second sequence
+Theorem~\ref{thm:choice-free-cardinal-veblen} gives the
+actual source order well-founded.
+
+For the lower embedding take an entire initial segment
+below $\psi_0(B_m)$. Lemma~10.9 gives
+$K_0(t)<B_m$ for every low term in this segment.
+In particular every occurrence of a $\psi$ argument
+anywhere in $t$ lies below $B_m$;
+other proper constituents are bounded by their parent.
+One fixed cutoff $B_n>B_m,\Omega_1$ therefore bounds
+all subterms of \emph{every} term in the segment.
+For a low critical $s=\psi_0(a)$, abstract the maximal
+low critical subtrees of $a$ into atoms. The resulting
+label meets the $A_n$ tests. Each support
+$s'=\psi_0(c)$ has $c\in K_0(a)$ and hence $c<a$,
+so $s'<s$. Recursion over syntax sends $s$ to the
+BH constructor with these recursively replaced supports.
+Induction on the combined size of two compared terms
+proves strictness: support comparisons are smaller pairs,
+the abstract labels retain the order of arguments, and
+each support of the smaller term lies below the image
+of the larger term. The BH comparison rule applies.
+Completion by $V$ now embeds the entire original initial
+low interval into $V(\operatorname{BH}(A_n))$.
+
+The fixed cutoffs $\psi_0(B_m)$ are cofinal in $\psi_0(B)$:
+each low term of the limit hull has finitely many $K_0$ generators,
+hence occurs in a fixed initial interval. This gives equality.
+\end{proof}
+
+Rathjen identifies the first endpoint with the
+$\Pi^1_1\text{-}\mathsf{TR}_0$ ordinal (Part~I, \S16, table~(ii)),
+but reserves the upper-bound proof for Part~II. Our fixed-cut
+proofs and exact identity with his ordinal expression do not use
+that announced upper proof. The second endpoint is strictly below
+the norm of $\Pi^1_2\text{-}\mathsf{CA}_0$ and therefore below
+the $Z_2$ ceiling. More cardinal symbols alone cannot overcome
+this limitation if the same arithmetic distinguished-set
+laws and single maximal-universe argument still apply.
+
+
+\subsection{A strict bound for the finite simple types}
+\label{sec:finite-kinds-barrier}
+
+The use of polymorphism cannot be replaced merely by allowing
+arbitrarily high finite simple types. We prove this by constructing
+an independent first-order order containing the ordinary positions
+of every expression in the monomorphic fragment.
+
+\begin{proposition}[Finite simple-type bound]\label{prop:finite-kinds-bound}
+Consider the pure ordinal algebra with base type $I$, ordinal zero, one, addition, multiplication,
+and omega exponentiation, the generalized Buchholz operation $G$, and
+\emph{monomorphic} instances of $\op{Orbit}$, at arbitrary finite
+simple arrow types. There is a single independently specified
+recursive order $L$ for which $Z_2\vdash\WO(L)$, and an effective
+order embedding of the ordinary position order of every closed
+ground expression of this fragment into $L$. In particular the
+supremum of these ordinal values is strictly below $\alpha_2$.
+\end{proposition}
+
+\begin{proof}
+We describe the target order before comparing it to expressions.
+Write $E(X)$ for the disjoint ordered sum
+\[
+ (X+1)+(\omega+1)+(G(X)+1)+(X+X+1)
+ +(X\cdot X+1)+(\omega^X+1).
+\]
+The displayed blocks provide effective embeddings of each fixed
+primitive result whenever its actual operands embed in $X$.
+The generalized Buchholz order $G(X)$ uses the tag alphabet
+$1+X+1$ and preserves well-orders in $Z_2$: identify its legal
+principals with the $(1+X+1)$-fixed point of the finite
+nonincreasing-list dilator, using the proper-subterm support and
+the generator test as the exact image condition. The generalized
+fixed-point theorem applies to this arbitrary coded tag order
+\cite[Theorem~1.6 and Corollary~1.8]{freundrathjen}. The zero-tag
+block gives the countable order. The remaining summands use the
+ordinary well-order principles for sums, products and Cantor
+lists. All these finite-support operators act on actual order
+embeddings by label substitution.
+
+For any fixed such operator $D$, define $S_D(A,X)$ by finite
+hereditary stage terms. A baseline atom lies in $A$. A stage term
+has a label $x\in X$ and a finite $D$-payload whose input atoms are
+baseline atoms or strictly earlier stage terms. Compare first by
+stage label, then by the original $D$ comparator on the payload,
+recursively comparing its embedded input atoms. Include one
+terminal point in each stage. All membership/comparison recursion
+descends explicit finite constructor trees. If $P_x$ denotes the
+actual prefix before stage $x$, its block is literally
+$D(P_x)+1$: the payload/input-atom substitution gives the
+isomorphism in both directions. Label substitution is functorial,
+and the inverse substitution on supports proves the corresponding
+image property. In $Z_2$, well-order induction on $x$ proves the
+well-foundedness of each block: the earlier blocks and baseline
+form a well-ordered sum, and the $D$ preservation principle applies
+to this actual prefix. A nonempty subset of a sum has a least
+occurring index by arithmetic comprehension and a least point in
+that block. This same argument proves preservation for the entire
+$S_D$.
+
+Use the ordinary Veblen term alphabet below $\Gamma_0$, together
+with a last level denoted $\top$. Its actual notation is
+well-ordered in $Z_2$: Freund's minimal fixed-point theorem
+identifies this Veblen notation at empty parameter with the
+minimal collapse of $Y\mapsto1+2\times Y^2$
+\cite[Theorem~3.5]{freundlich}, and $\Pi^1_1$-comprehension gives
+a well-founded fixed point
+\cite[Theorem~4.6]{freund}. Define simultaneously, by finite
+hereditary syntax with ordinary level labels,
+\[
+ D_a(X)=E(X)+\sum_{j<a}(K_j(X)+1),
+ \qquad K_a(X)=S_{D_a}(X+1,\omega)+1 .
+\]
+An earlier-level payload bears an explicit label $j<a$; a stage
+payload contains a finite tree of earlier input atoms. Comparison
+and validity use recursive constructor tests, not transfinite
+evaluation of a function. Thus the common syntax gives arithmetic
+presentations at arbitrary level labels. Induction along the
+Veblen order, using the preceding stage argument at each level,
+proves in $Z_2$ that $K_a(X)$ is well-ordered for every
+well-ordered $X$, including the last level. We will take
+$L=K_{\top}(0)$.
+
+The following actual embedding maps will be used: $X$ and $E(X)$
+embed into $K_a(X)$ by baseline and first-stage inclusions;
+$K_j(X)$ embeds into $K_a(X)$ for $j\le a$, by its earlier-level
+block or identity. In particular
+\[
+ K_j(K_j(X))\hookrightarrow K_{j+1}(X):
+\]
+map $K_j(X)$ into the prefix containing the first stage, apply
+the $K_j$ support action, and use the $j$ block of the second
+stage. A strictly increasing sequence of selected level labels
+$j_n<a$ gives an embedding of the sum of
+$K_{j_n}(X)+1$ into $D_a(X)$ and hence into $K_a(X)$.
+
+We give the comparison for all finite simple types. In curried
+ground-result form give $I$ level zero and an arrow type level
+one greater than the maximum level of its argument types.
+In beta-normal, eta-long form a non-ground argument is an
+abstraction of a ground body, or a variable. Orbit has an
+eta-long seed and update at its state type, and a ground
+projection. Count a ground application or Orbit constructor as
+one above its finitely many ground subbodies. This normalization
+preserves the ordinary compositional interpretation: the
+substitution law follows by term induction (at Orbit compare the
+two iterations for each numerical block), and eta by the
+interpretation of arrows as functions on presentation objects.
+This assertion concerns ordinary positions, not raw evaluation
+or receipt-code identity.
+
+Fix a finite type ceiling $R\ge2$ and an ambient vector
+$(b,h_2,\ldots,h_R)$ of proper level labels, with $h_i\ge1$.
+Witnesses on the \emph{source} side have the following form,
+relative to a fixed tuple of actual ground parameter orders.
+A level-one operator is bounded at $b$ if, whenever the supplied
+ordinary arguments and fixed ground parameters embed into a
+common $X$, its actual output embeds effectively into $K_b(X)$.
+For a level-$r$ operator, $r\ge2$, give lower threshold
+coordinates and a top parameter $s$. On actual lower-level
+operator arguments with ambient bounds
+$(p,k_2,\ldots,k_{r-1})$ above these thresholds, the witness maps
+its output into
+\[
+ K_{p+V_r(s;k_2,\ldots,k_{r-1})}(X),\qquad
+ V_r=u_2,\quad u_r=s,\quad
+ u_i=\varphi_{u_{i+1}}(k_i+1).
+\]
+The ordinary arguments and all fixed parameters must again
+embed in $X$; one may enlarge the fixed parameter tuple.
+Argument witnesses have their own thresholds below the
+corresponding ambient coordinates. These witness relations are
+upward closed in the indices. In particular $\varphi_a(x+1)$
+strictly increases in both $x$ and $a$: a value at a larger
+index is a limit fixed by the smaller-index function.
+No operator value occurs in the independent target syntax.
+
+For a depth $d$ put
+\[
+ C_R^d=\varphi_d(h_R+1),\qquad
+ C_i^d=\varphi_{C_{i+1}^d}(h_i+1)
+       \quad(i=R-1,\ldots,2).
+\]
+Each $C_i^d$ depends only on coordinates $i$ and above.
+They strictly increase with depth; $C_i^{d+1}$ is an
+epsilon-number fixed by every $\varphi_j$ with
+$j<C_{i+1}^{d+1}$ (by $\varphi_d$ at the top).
+For an expression of depth at most $d$ we claim an effective
+embedding of its actual output into $K_{b+C_2^d}(X)$, assuming
+level-one bounds $\le b$ and the higher threshold/top witnesses
+bounded by the ambient vector. The assertion is uniform in
+the supplied actual parameter/input embeddings into $X$ and
+actual source witnesses.
+
+Induct on depth. Constants and variables use the baseline or
+envelope. To pass from child depth $d$ to $d+1$, write
+$v=b+C_2^d$, $w=b+C_2^{d+1}$.
+A level-one argument abstraction has pointwise bound $v$ by
+the child theorem at arbitrary actual arguments/common targets,
+with all actual fixed ground parameters adjoined. A level-$r$
+abstraction has lower thresholds equal to the ambient lower
+coordinates and top parameter $C_r^d$. Indeed test any
+incoming lower argument vector
+$(p,k_2,\ldots,k_{r-1})$ above the thresholds and apply the
+child theorem with precisely these higher lower-coordinate
+bounds. Its shift is exactly
+$V_r(C_r^d;k_2,\ldots,k_{r-1})$, because $C_r^d$ does not
+depend on the altered lower coordinates. This constructs
+actual witnesses uniformly for all supplied lower arguments.
+
+For an ordinary primitive or operator application, map every
+ground child into $Y=K_v(X)$. Primitives and level-one
+applications give maps into $K_v(Y)$ and thence into
+$K_{v+1}(X)\hookrightarrow K_w(X)$.
+For a level-$r$ application choose lower coordinates
+$p=v$, $k_i=C_i^d$ and use the child abstraction witnesses.
+With $s\le h_r$ its new increment satisfies
+\[
+ V_r(s;C_2^d,\ldots,C_{r-1}^d)<C_2^{d+1}.
+\]
+Start with $s<C_r^{d+1}$ and descend the displayed Veblen
+recursion: at coordinate $i$ the input index is below
+$C_{i+1}^{d+1}$ and the successor argument is below the
+limit fixed point $C_i^{d+1}$. This proves the inequality.
+For $m=v+V_r$ the actual result embeds into $K_m(Y)$, then
+$K_m(K_m(X))$ and $K_{m+1}(X)$. Since
+$C_2^{d+1}$ is additive principal, $m+1<w$.
+
+For a ground-state Orbit use the marked stages of
+$K_{v+1}(X)$. Place the seed in stage zero, and successively
+use the child theorem on the actual prefix before stage $n+1$
+for the next state and projection. Each maps to the $K_v$
+subblock of that stage. Map the projection endpoint to the
+stage terminal point. Hence the ordered projection sum maps
+into $K_{v+1}(X)$.
+
+For a level-one operator-state Orbit the successive pointwise
+state bounds are $b_n=b+C_2^d\cdot(n+1)$: apply the child
+abstraction argument at each step with base $b_n$, retaining
+the higher coordinates. The projection maps into
+$K_{b_{n+1}}(X)$. All these strictly increasing labels are
+below $w$.
+
+For a level-$r$ state with $2\le r\le R$, its lower thresholds
+remain the original ambient lower coordinates, and its
+successive top parameters are
+\[
+ s_0=C_r^d(h),\qquad
+ s_{n+1}=C_r^d(h[r:=s_n]).
+\]
+This is the actual witness recurrence by the child abstraction
+argument with coordinate $r$ raised to $s_n$; here $h[r:=s_n]$
+changes only that coordinate. The recurrence strictly increases
+and stays below $C_r^{d+1}(h)$: its update function is
+$\varphi_d(s+1)$ if $r=R$ and
+$\varphi_{C_{r+1}^d(h)}(s+1)$ otherwise, and the stated cap
+is a limit fixed point of the relevant Veblen function.
+The child theorem for projection at time $n$ gives the label
+\[
+ q_n=b+C_2^d(h[r:=s_n]).
+\]
+The label sequence strictly increases and stays below $w$.
+The increase propagates downward by strict Veblen
+index comparison; the upper bound propagates by the same
+fixed-point comparison used for application.
+Map each projection in either operator-state case, with its
+added endpoint, into its own selected level block of $D_w(X)$
+and thence $K_w(X)$.
+
+In each Orbit argument, an input position specifies a finite
+outer block number $n$. Construct the witness/state maps through
+this finite number of updates using the already compiled child
+bodies, then apply the projection map to the supplied position
+or send its endpoint to the stated terminal tag. Ordinary
+induction gives totality on valid positions. All target maps
+are the explicit support/constructor maps above; no semantic
+rank of a function is computed. This proves the uniform
+induction claim.
+
+For a closed expression take $b=0$, all $h_i=1$ and $X=0$.
+The hypotheses on external witnesses are vacuous, and every
+proper level embeds in $K_{\top}(0)$. We have a single
+recursive and provably well-ordered target $L$ for all finite
+ceilings and depths. Appending a point to $L$ gives a larger
+recursive $Z_2$-provably well-ordered order, whence
+$\otp(L)<\alpha_2$.
+\end{proof}
+
+This result rules out rank-preserving flattening of the full
+impredicative pure algebra into the monomorphic simple-type
+fragment, even if such a flattening were allowed to be
+noneffective: its exact grade-zero supremum is $\alpha_2$
+(Theorem~\ref{th:orbitcal}), whereas the entire monomorphic
+fragment embeds below that supremum. The obstruction is not a
+finite maximum simple type order. The same independent target
+handles them all. What still requires a new collapsing principle
+is impredicative specialization, not an additional finite
+simple arrow level.
+
+\begin{corollary}[Finite specialization]\label{cor:finite-specialization-bound}
+The same bound applies to the proper-type polymorphic fragment
+having a checked finite acyclic specialization graph, in which
+each universal type has a finite roster of closed instances.
+More generally, if each projection of a closed Orbit separately
+admits such a finite specialization, its ordinary value is
+bounded by $\otp((L+1)\cdot\omega)<\alpha_2$, whether or not a
+single common finite roster exists. This latter embedding is
+effective when the actual projection terms and their certificates
+are uniformly obtainable.
+\end{corollary}
+\begin{proof}
+First extend the finite-kind induction to heterogeneous finite
+tuples of state coordinates. At time $n$ retain every captured
+ground state parameter so far, with embeddings into
+$Y_n=K_{b_n}(X)$, and the operator witnesses relative to that
+enlarged tuple. Start with $b_0=b+C_2^d(h)+1$ and
+$h_{i,0}=C_i^d(h)$, and update
+\[
+ b_{n+1}=b_n+C_2^d(h_n)+1,\qquad
+ h_{i,n+1}=C_i^d(h_n).
+\]
+The abstraction argument gives the next operator witnesses,
+with the old lower thresholds (below the new coordinates).
+Ground updates and the projection map into
+$K_{b_n+C_2^d(h_n)}(Y_n)$, thence into $Y_{n+1}$ by the
+two-stage map. Preserve earlier parameter embeddings by the
+level inclusion. The simultaneous vector remains below the
+next-depth caps: descending on $i$, each
+$C_i^d(h_n)$ lies below $C_i^{d+1}(h)$ by the same fixed-point
+comparison. Since $C_2^{d+1}(h)$ is additive principal, the
+strictly increasing $b_n$ remain below $b+C_2^{d+1}(h)$.
+The projection's actual block and endpoint therefore map to
+the corresponding level block with label $b_{n+1}$. This
+extends the proof to finite heterogeneous state tuples.
+General finite products reduce to such tuples by the ordinary
+currying and product-distribution isomorphisms.
+
+For the specialization certificate, include arrow/product
+subtype edges and, from each closed universal type
+$U=\forall X.A$, edges to every $A[T/X]$ in its specified
+finite closed instance roster. Acyclicity permits recursion on
+this finite type graph: replace $U$ by the finite product of
+the translated $A[T/X]$. Expand each type abstraction by
+cloning its body at every selected instance, and replace
+each type application by the checked corresponding projection.
+Check membership of all required closed types/instances and
+type-check the resulting simple/product expression.
+A first-class polymorphic primitive is expanded into its
+corresponding finite family of monomorphic instances.
+Recursion on the finite graph defines the semantic relation:
+ground values have effective position isomorphisms, arrows
+take related arguments to related outputs, products use
+component relations, and universal values relate each selected
+specialization to its product component. Term induction
+preserves this relation: the type-abstraction case uses the
+cloned body at the chosen closed type, and type application
+selects its component. For Orbit, ordinary induction on the
+block number relates the actual iterated states; the projection
+isomorphisms extend over their terminal points and form an
+effective isomorphism of the whole ordered sum. Thus the
+checked finite expansion preserves ordinary positions in both
+directions, and the finite-kind proposition applies.
+
+For separately certified outer Orbit projections, use a
+distinct copy of $L+1$ for every projection block and its
+terminal point. The ordered sum is $ (L+1)\cdot\omega$;
+its well-foundedness is proved in $Z_2$, and appending a point
+gives the strict bound. The component embeddings are uniform
+when the separate certificates are uniformly obtainable.
+\end{proof}
+
+The finite-roster condition is substantive. For instance, a
+state of type $U=\forall X.X\to X$ can update
+$f$ to
+$\Lambda X.\lambda x:X.\bigl(f[X\to X](\lambda y:X.y)\bigr)(x)$
+and project $f[I](0_I)$. A roster closed under these
+specializations must contain $T_0=I$ and
+$T_{n+1}=T_n\to T_n$ for every $n$. With the polymorphic
+identity seed the ordinal output is merely $\omega$;
+the example demonstrates an unbounded syntactic specialization
+demand, not a large ordinal lower bound.
+
+
+\subsection{A polymorphic expression beyond the simple-type bound}
+\label{sec:polymorphic-escape}
+
+We can exceed the particular bound of
+Proposition~\ref{prop:finite-kinds-bound} by one explicit term.
+The construction uses a Church tree separate from $I$. It
+requires neither an eliminator on the opaque ordinal index nor a
+new primitive.
+
+\begin{proposition}[Escape from the monomorphic palette]
+\label{prop:polymorphic-escape}
+In the pure grade-zero algebra, with $G$ adjoined, there is a
+fixed closed expression $e:I$ satisfying
+\[
+                   \otp(L)<|e|<\alpha_2,
+       \qquad L=K_{\top}(0).
+\]
+Here the left comparison is an assertion about ordinary order
+types, not a uniform algorithm extracting conventional ordinal
+names from all Church subtrees.
+\end{proposition}
+\begin{proof}
+\emph{Church ordinal trees.}
+Use the proper polymorphic type
+\[
+ O=\forall R:*.~R\to(R\to R)\to((\CN\to R)\to R)\to R.
+\]
+The zero, successor and limit constructors, denoted $z,s,l$,
+are the actual abstractions
+\[
+\begin{aligned}
+ z&=\Lambda R.\lambda z_R\,s_R\,l_R.\ z_R,\\
+ s(t)&=\Lambda R.\lambda z_R\,s_R\,l_R.\
+                  s_R(t[R]z_Rs_Rl_R),\\
+ l(f)&=\Lambda R.\lambda z_R\,s_R\,l_R.\
+                  l_R(\lambda n.\,f(n)[R]z_Rs_Rl_R).
+\end{aligned}
+\]
+Here $f:\CN\to O$. Write $t[R](z',s',l')$ for the
+corresponding fold. These expressions are well-typed at kind
+zero, including specializations at proper types containing
+universals. The last lambda delays selection of a numerical
+child. The trees used below have value zero, successor value
+or the supremum of a strictly increasing cofinal limit
+sequence. For these trees that value agrees with ordinary
+tree rank (the limit supremum is unchanged by adding one
+to each child value). By structural induction, a represented
+tree realizes its abstract fold against represented answer
+handlers: the displayed beta equations establish the zero
+and successor clauses, and each represented Church numeral
+applied to the suspended callback establishes the chosen
+child clause. No behavior on arbitrary nonnumerical terms
+is required. This is the same finite-type representation
+argument as for $J$, but $O$ carries neither tags nor
+an $I$-index.
+
+Ordinal addition of represented $O$ values is the fold of
+the second argument, with first argument as zero answer and
+$s,l$ as the other answers. Iterating addition of a fixed
+$O$ value $u$ from zero for $n$ steps represents $|u|\cdot n$;
+if $|u|>0$ its limit over $n$ represents $|u|\cdot\omega$.
+The iteration is Church iteration at $O$. Thus the fold
+with zero answer $s(z)$, successor answer
+$u\mapsto u\cdot\omega$ just constructed, and limit answer $l$
+is a pure term $\operatorname{Exp}:O\to O$ representing
+$\omega^{|t|}$ on input $t$. These claims follow from the
+ordinary addition and exponentiation recurrences; the
+successor answer in $\operatorname{Exp}$ receives only
+positive values, so every displayed limit is genuine.
+
+\emph{A tree of value $\Gamma_0+1$.}
+We first implement enumeration of the common fixed points
+of a represented numerical family of normal ordinal
+functions $f_i:O\to O$, with positive zero values and only
+limit ordinals as fixed points. These hypotheses hold
+for the Veblen functions below. Choose a primitive-recursive
+fair sequence $q(0),q(1),\dots$ of numerical indices in
+which every index appears infinitely often, for instance
+one component of the Cantor pair decoding. For an $O$
+value $u$, define
+\[
+ x_0=s(u),\qquad x_{k+1}=s(f_{q(k)}(x_k)),\qquad
+ B_f(u)=l(\lambda k.x_k).
+\]
+The $k$th state $x_k$ is computed by Church iteration at
+the proper type $\CN\times O$ with seed $(0,s(u))$, update
+$(i,x)\mapsto(i+1,s(f_{q(i)}(x)))$, followed by projection.
+Products are Church encoded. This is a fixed term from
+$f:\CN\to(O\to O)$, not an ordinal recursion primitive.
+
+The represented values of $x_k$ strictly increase because
+normal functions are above the identity. Write $\lambda$
+for their supremum. For every $i$, the infinitely many
+indices $k$ with $q(k)=i$ give a cofinal subsequence, hence
+continuity gives $f_i(\lambda)\le\lambda$, and the reverse
+inequality follows from normality. Thus $\lambda$ is a
+common fixed point above $|u|$. If $c>|u|$ is any common
+fixed point, then $c$ is a limit and each iterate is less
+than $c$, by strict monotonicity and induction on $k$.
+Therefore $B_f(u)$ represents the least such common fixed
+point. The term
+\[
+ \operatorname{Enum}(f)=
+ \lambda t:O.\ t[O](B_f(z),B_f,l)
+\]
+enumerates the common fixed points in order: zero gives
+the first, successor the least one strictly above the preceding
+value, and limit their supremum. There is no common fixed
+point zero, by the positive-zero hypothesis.
+
+Now let $V:O\to(O\to O)$ be the fixed term folding its
+argument at $O\to O$, with answers
+\[
+     \operatorname{Exp},\qquad
+     h\mapsto\operatorname{Enum}(\lambda n.h),\qquad
+     h\mapsto\operatorname{Enum}(h).
+\]
+Tree induction shows that $V(a)$ represents the ordinary
+Veblen function $\varphi_{|a|}$, with $\varphi_0=\omega^{(-)}$.
+At successor the fixed points of $\varphi_\xi$ are
+enumerated. At limit $\lambda$, the supplied child family
+has cofinal indices $\xi_n<\lambda$. A common fixed point
+of the functions $\varphi_{\xi_n}$ is a fixed point of all
+earlier functions: for $\beta<\lambda$, choose $\xi_n>\beta$
+and use that such a point lies in the range of
+$\varphi_{\xi_n}$. The converse is immediate. This verifies
+the standard Veblen defining recurrences
+(cf.~\cite{freundlich}). Every Veblen function has positive
+zero value, and its fixed points are limits: at zero they
+are epsilon numbers, and at positive indices the values
+are themselves fixed by $\varphi_0$. Thus all applications
+of $\operatorname{Enum}$ meet its stated hypotheses.
+
+Set $a_0=s(z)$, $a_{n+1}=V(a_n)(z)$ and
+\[
+ \gamma=l(\lambda n.a_n),\qquad \gamma^+=s(\gamma).
+\]
+The sequence is again Church iteration at $O$. Its values
+strictly increase: $\varphi_\beta(0)>\varphi_\xi(0)$ for
+$\xi<\beta$, since that positive smaller value is not a
+fixed point of its own strictly increasing function.
+Let $\eta=\sup_n|a_n|$. For any $\beta<\eta$ all sufficiently
+late $|a_{n+1}|$ are fixed by $\varphi_\beta$, so their limit
+is fixed as well. Hence $\varphi_\eta(0)\le\eta$;
+the reverse inequality holds because the index map
+$\xi\mapsto\varphi_\xi(0)$ is strictly increasing.
+Any positive fixed point $c=\varphi_c(0)$ bounds every
+$|a_n|$ by numerical induction. Consequently $\eta$ is
+the first such fixed point, namely $\Gamma_0$. The concrete
+tree $\gamma^+$ has value $\Gamma_0+1$.
+
+\emph{A fold into the ordinal operators.}
+All subsequent operations are on $I$, not on the auxiliary
+tree type. The order $K_a(X)$ was defined in the preceding
+subsection by the exact marked-stage decomposition. In this
+ordinary-value comparison identify the level labels with
+their ordinal positions; the same definition extends one
+level to $\Gamma_0+1$. The value at level $\Gamma_0$ is
+unchanged by this extension and is $\otp(L)$ at input zero.
+
+First put $Q(X)=G(X+X+\omega)$ and let $E'(X)$ be six copies
+of $Q(X)+1$ in ordered sum. This is a fixed pure $I\to I$
+term, with $\omega$ given by the constant-zero Orbit.
+Each summand of $E(X)$ embeds into the corresponding summand
+of $E'(X)$. Indeed, in $G(X+X+\omega)$ the legal principals
+$D_0(D_j0)$ are strictly increasing in the nonzero alphabet
+label $j$ (Section~\ref{sec:iterativepsi}). Use the first
+$X$ block, the final $\omega$ block, the relabelling of $G(X)$,
+and both $X$ blocks for the four respective operands
+$X,\omega,G(X),X+X$. For $X\cdot X$ use decreasing
+two-principal lists with the major coordinate in the second
+$X$ block and minor coordinate in the first.
+For $\omega^X$ use the finite nonincreasing lists in the
+first block. Added endpoints map to the explicit $+1$ points.
+Thus $E(X)\le E'(X)$, and $E'$ is monotone by the support
+action of $G$.
+
+For any pure $D:I\to I$, define
+\[
+ H(D)(X)=X+1+
+   \op{Orbit}[I](X+1,\lambda Y.\,Y+D(Y)+1,D)+1 .
+\]
+The $i$th state is exactly the prefix $P_i$ in the
+marked-stage decomposition $P_0=X+1$,
+$P_{i+1}=P_i+D(P_i)+1$. Its projection is $D(P_i)$;
+the Orbit supplies the stage endpoint. Thus the displayed
+value is $S_D(X+1,\omega)+1$. In particular, if $D\le D'$
+pointwise and $D'$ is monotone, induction on $i$ compares
+the actual prefix values, and their limiting sums give
+$H(D)\le H(D')$. This uses the exact stage values, not a
+rank estimate for their encodings.
+
+Fold $\gamma^+$ at answer type $I\to I$ with the following
+three answers:
+\[
+\begin{aligned}
+ &H(E'),\\
+ &f\mapsto H(\lambda X.\,
+                     E'(X)+(f(X)+1)+(f(X)+1)),\\
+ &h\mapsto H\bigl(\lambda X.\,
+           E'(X)+\op{Orbit}[\CN](0,\operatorname{succ},
+                                  \lambda n.\,h(n)(X))\bigr).
+\end{aligned}
+\]
+Apply the resulting operator $F$ to $0_I$; this is the
+promised closed expression $e$. It uses only the original
+ordinal primitives and the fixed pure Church terms above,
+not a fold of the opaque type $I$ itself.
+
+For a represented level tree of value $a$, write $F_a$ for
+the corresponding folded operator. We prove by tree induction
+that it is monotone and $K_a(X)\le F_a(X)$ pointwise.
+Monotonicity is preserved by all three clauses and the
+numerical stage iteration in $H$. At zero use $E\le E'$.
+At a successor $\xi+1$, the earlier-level sum
+$\sum_{b<\xi}(K_b(X)+1)$ embeds into the first payload stage
+of $K_\xi(X)$ by the input embedding $X\to X+1$ and its
+earlier-level block inclusions. The last block is
+$K_\xi(X)+1$. Thus $D_{\xi+1}(X)$ is bounded by
+$E'(X)+(F_\xi(X)+1)+(F_\xi(X)+1)$, and the comparison
+for $H$ proves the induction step.
+
+At a limit $\lambda$, let $a_n<\lambda$ be the cofinal
+child levels. Partition the earlier labels $b<\lambda$
+by the least $n$ with $b<a_n$. This map is nondecreasing,
+and each part is a suborder of
+$\sum_{b<a_n}(K_b(X)+1)$, which embeds into the first
+payload stage of $K_{a_n}(X)$. By induction its type is
+at most $F_{a_n}(X)$. Send each part to its corresponding
+Orbit summand, preserving the block order; the initial
+$E$ block maps to $E'$. Thus the limit handler's input
+bounds $D_\lambda(X)$, and $H$ proves the claim.
+All comparisons use the exact ordinary payload and stage
+orders of the independent syntax. The partition can be
+computed when actual conventional level names for the
+children are supplied; no such uniform name-extraction
+claim for Church subtrees is needed here.
+
+With $a=|\gamma^+|=\Gamma_0+1$ this gives
+\[
+ |e|\ \ge K_{\Gamma_0+1}(0)
+       >K_{\Gamma_0}(0)=\otp(L).
+\]
+The strict inequality follows from the first payload stage
+of $K_{\Gamma_0+1}(0)$, containing
+$K_{\Gamma_0}(1)+1$, and the input inclusion $0\to1$.
+Finally $e$ is a fixed grade-zero expression of the pure
+algebra with $G$, so Theorem~\ref{th:orbitcal} gives
+$|e|<\alpha_2$.
+\end{proof}
+
+This is a separation by an actual ordinal value, unlike the
+unbounded-instance example whose output was only $\omega$.
+The essential additional construction is a specialization
+of $O$ at $O\to O$ and then at $I\to I$;
+the latter fold generates an operator recursion along the
+first tree. Neither specialization can be replaced by
+an assumed finite simple-type bound for the entire
+impredicative algebra.
+
+\paragraph{Limitation of fixed numerical iterations.}
+The same comparison extends to any fixed represented
+coherent $O$ tree, with $K_a$ defined by the identical
+hereditary-stage grammar on its ordinary level interval.
+Suppose one fixed pure term $f:\CN\to O$ generates
+represented trees of strictly increasing values $a_n$.
+Then $t=s(l(f))$ is a single finite pure term of value
+$\lambda+1$ for $\lambda=\sup_n a_n$. Applying the same
+three-answer operator fold to $t$, and its result to $0_I$,
+gives a fixed expression of value at least
+$K_{\lambda+1}(0)>K_{a_n}(0)$ for every $n$, by the
+preceding induction and the earlier-level inclusions.
+The fixed-expression upper bound is still $\alpha_2$.
+Consequently a hierarchy of this form, whenever its stages
+are generated by one fixed proper-type numerical term in
+the grade-zero algebra, cannot be cofinal in $\alpha_2$.
+The finite-type polymorphic escape is a new benchmark,
+not an exact traditional ordinal notation for $Z_2$.
 
 
 \section{Conclusion}
@@ -6175,7 +7258,7 @@ This proves the required internal $\Z_{g+3}$ statement.
 \href{https://github.com/Mira-Cult/math/blob/main/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/03-left-distributive-charts/manuscript.tex}{Article source}.
 
 \bibitem{methodology} Mira, \emph{What Should an Ordinal Analysis Provide?},
-Article 1 of this edition (2026), Section~9, Propositions~9.4--9.5.
+Article 1 of this edition (2026), Section~9, Propositions~9.5--9.6.
 \href{https://github.com/Mira-Cult/math/blob/main/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/01-methodology/manuscript.tex}{Article source}.
 \bibitem{freund} Anton Freund, \emph{Computable aspects of the
 Bachmann--Howard principle}, \href{https://arxiv.org/abs/1809.06774v3}{arXiv:1809.06774v3}.
@@ -6213,6 +7296,12 @@ $\Pi^1_1$-comprehension}, Selecta Mathematica (N.S.) \textbf{29} (2023), article
 \bibitem{rathjenfromarithmetic}
 M. Rathjen, \href{https://michrathjen.github.io/preprints.html}{\emph{Proof Theory: From arithmetic to set theory}},
 lecture notes (July 2, 2014), Theorem~10.2(i).
+
+\bibitem{rathjencardinal}
+M. Rathjen, \emph{Investigations of subsystems of second order arithmetic and
+set theory in strength between $\Pi^1_1$-CA and $\Delta^1_2$-CA+BI: Part I},
+2010, Sections~9--16.
+\href{https://eprints.whiterose.ac.uk/id/eprint/76751/1/Diss.pdf}{Author's manuscript}.
 
 \end{thebibliography}
 \end{document}

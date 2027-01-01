@@ -279,9 +279,9 @@ but the equality of suprema is proved by translation through the
 reader calibration. In fact there are exact recursive selectors: every
 ordinal below $\alpha_{g+2}$ is the rank of a reader and the value
 of a pure expression, with effective selection from fixed ordered
-names. The precise construction is given in Article~2, Corollary~5.3
+names. The precise construction is given in Article~2, Corollary~5.4
 and Article~4, Corollary~3.5. The single union selector of
-Article~2, Corollary~5.4 preserves the grade of the name's block.
+Article~2, Corollary~5.5 preserves the grade of the name's block.
 The exact spectrum gives a structural description of $\alpha_k$.
 A concrete check against the established Buchholz hierarchy is especially
 useful: taking the
@@ -1197,6 +1197,30 @@ in the block, whenever $p$ passes the contradiction checker.
 Neither the construction nor this verification assumes consistency.
 Exact calibration and literal weak-base descent alone therefore
 do not distinguish an analysis from a proof list.
+In fact the same negative control has an exact rank spectrum.
+For each legal point $a$ of $L$, take the tree of finite strictly
+descending histories rooted at $a$. Its rank is exactly the
+order type of $L_{<a}$, by the ordinary rank recursion, not
+merely bounded by that type. The starting name $a$ itself is
+an effective selector from names to realized ranks. The history
+relation is primitive recursive on the local records just
+described. Even an exact rank realization is therefore not an
+independence criterion for the notation.
+
+The listing has a nonvacuous relative well-foundedness theorem
+too. Assume the uniform assertion that each accepted $T$-certificate
+denotes its asserted well-order (the relevant instance of reflection
+for $T$). Any descending sequence of block indices eventually
+stabilizes; its remaining projection would descend inside a
+certified order. Hence $\mathsf{ACA}_0$ proves well-foundedness
+of $L$ relative to this assertion. Conversely well-foundedness
+of the listing implies the well-foundedness part of that
+reflection instance by inclusion. The underlying principle is
+not a proof of the conclusion built into a side condition:
+it describes the soundness of the original certificate family.
+This supplies further individually meaningful capabilities
+without making the listing a structural ordinal analysis.
+
 
 In this argument, justification of the order uses the very
 soundness hypothesis the reader might have hoped to obtain from
@@ -1342,7 +1366,7 @@ Conversely, if a generated subfamily has a computable inverse
 recovering the chosen name and comparison of names is decidable,
 then its ranks are comparable effectively. This conclusion only
 applies on that subfamily. A positive result of this kind is available
-for the typed readers of this edition: Article~2, Corollary~5.3
+for the typed readers of this edition: Article~2, Corollary~5.4
 constructs a fixed numerical order of type $\alpha_{g+2}$ and
 a recursive selector of a reader of exactly the rank named by
 each position. Searching for a proof of well-foundedness of
@@ -2335,6 +2359,67 @@ which cannot be combined into those three fixed formulas.
 There is a distinct obstruction even if no such uniform
 preservation proof in $T$ is available.
 
+
+\begin{proposition}[A bounded-argument envelope]\label{prop:finite-operator-envelope}
+Let $T$ be as above and also have induction for all formulas of its
+language. Suppose a finite basis of operations on countable ordinal
+values is given by uniform effective transformations of well-order
+presentations with numerical parameters. Suppose the transformations
+are extensional in the order types of their arguments, and $T$ proves
+their output totality and well-order preservation uniformly on all
+coded well-orders and all numerical parameters. There is a single
+recursive order, provably well-founded in $T$, of type strictly below
+$\Lambda$ which bounds the values of every finite closed expression
+over this basis. No monotonicity of the operations is required.
+\end{proposition}
+\begin{proof}
+For an order $X$ put $\widehat X=X+1$, with new greatest element
+$\top$, and write $X_{<a}$ for the initial cut at $a$ (including
+$X_{<\top}=X$). If $X$ has type $\xi$, these cuts realize every
+ordinal at most $\xi$. For the primitive transformations $D_i$,
+of respective fixed ordinal arities $r_i$, define
+\[
+ E(X)=(X+1)+(\omega+1)+
+ \sum_i\sum_{\vec n}\sum_{\vec a\in\widehat X^{r_i}}
+  (D_i(X_{<a_1},\ldots,X_{<a_{r_i}};\vec n)+1).
+\]
+The numerical parameters are enumerated numerically; the last sum
+uses the finite lexicographic product order. The sum over a
+zero-length tuple has one member. All these presentation operations
+are effective uniformly in $X$. The well-ordering of a dependent
+sum of well-orders follows in $T$ by projecting a nonempty subset
+onto its indices, finding its least index, and then its least
+element in that fiber. Thus the uniform preservation hypotheses
+give $\WO(X)\to\WO(E(X))$ in $T$.
+
+By full induction $T$ proves well-foundedness of the uniform
+iterative sequence $X_0=0$, $X_{j+1}=E(X_j)$. It therefore proves
+$\WO(S)$ for $S=\sum_{j<\omega}(X_j+1)$. If a
+primitive-recursive presentation is required, use the finite
+canonical computation records of Proposition~\ref{prop:grammar-obstruction}.
+They are available uniformly from the proved totality of each
+successive presentation. The resulting padded order and its
+one-point extension are provably well-founded in $T$.
+
+Externally, extensionality ensures that $E(X_j)$ contains, as a
+summand, the value of each primitive on ordinal arguments at most
+$\otp(X_j)$ and any numerical parameter. Hence it bounds each
+such value strictly. Induction on term formation places every
+closed term below some $\otp(X_j)$ and hence below $\otp(S)$.
+Since a provable presentation of $S$ admits a provable one-point
+extension, its type is strictly below $\Lambda$.
+\end{proof}
+
+The same argument works with an effectively indexed basis if its
+preservation hypothesis is uniform in the index, and with partial
+operations whose domain is uniformly recognized in $T$ and whose
+defined outputs satisfy the hypotheses: return zero on undefined
+inputs. The obstruction is specifically to uniform justification
+inside the target theory; separate proofs for externally fixed
+cuts, a stronger foundation, or auxiliary uncountable ordinals
+can evade these hypotheses. It does not rule out a classical
+collapsing notation for full arithmetic.
+
 \begin{proposition}[No single internal cofinal evaluator]\label{prop:evaluator-obstruction}
 Consider a typed query calculus whose finite closed computations
 have well-founded query trees with supremum of ranks $\Lambda$.
@@ -2633,6 +2718,44 @@ Unrestricted replies & Finite bound on all physical runs of a fixed program
 \end{table}
 
 
+
+\begin{proposition}[An opaque first-order primitive]\label{prop:lookup-adversary}
+Every well-order $R$ on $\N$ has a finite first-order term grammar
+with canonical names, exact ordinal comparison and a least closed
+ordinal of type $\otp(R)$. If $R$ has a primitive-recursive
+comparison, the names and comparison can use that same numerical
+presentation.
+\end{proposition}
+\begin{proof}
+Use two sorts, natural numbers and ordinals, with three primitives:
+natural zero, natural successor, and a unary ordinal operation
+$L(n)=\otp(R_{<n})$. The closed ordinal terms have the canonical
+form $L(S^n0)$. Their comparison is exactly $R$ on the indices $n$.
+Every ordinal strictly below $\otp(R)$ is realized. For closure
+at an ordinal $\xi$, require every natural value to be admitted
+and every ordinal output to be below $\xi$. Closure under $L$
+then holds precisely when every position of $R$ lies below
+$\xi$. Its least such boundary is $\otp(R)$. The index $n$
+itself is a code for the canonical term, so the comparison can
+be inherited literally from $R$.
+\end{proof}
+
+Even the combination of first-order syntax, intrinsic normal
+forms and a least-closure characterization does not exclude a
+listing: choose $R$ to be the order in Proposition~\ref{prop:list}.
+In that example the new ordinal primitive hides the entire
+construction. This is a stringent negative control for proposed
+notation interfaces. One useful additional relative property is
+that a proposed primitive has an expansion as an expression
+over a separately specified basis, with equality of meanings
+for all its arguments. For example, the operation
+$a\mapsto\omega^{a+a}$ expands in the ordinary zero, addition
+and exponentiation vocabulary. Structural induction then proves
+that the expanded expressions stay in every closed boundary
+of that basis. Such a contract tests the use of a specified
+basis; the independent mathematical motivation and definition
+of the basis itself cannot be replaced by a naturalness flag.
+
 \section{What to specify}\label{sec:end}
 
 Tables~\ref{tab:comparisons}--\ref{tab:degrees} have different
@@ -2818,7 +2941,7 @@ D.~Fern\'andez-Duque and A.~Weiermann,
 \bibitem{gentzen} G. Gentzen, \emph{Die Widerspruchsfreiheit der reinen Zahlentheorie},
 Mathematische Annalen 112 (1936), 493--565.
 \url{https://doi.org/10.1007/BF01565428}.
-\bibitem{goodstein} R. L. Goodstein, \emph{On the restricted ordinal theorem}, The Journal of Symbolic Logic 9 (1944), 33--41.\url{https://doi.org/10.2307/2268019}.
+\bibitem{goodstein} R. L. Goodstein, \emph{On the restricted ordinal theorem}, The Journal of Symbolic Logic 9 (1944), 33--41. \url{https://doi.org/10.2307/2268019}.
 \bibitem{kirbyparis} L. Kirby and J. Paris, \emph{Accessible independence results for Peano arithmetic},
 Bulletin of the London Mathematical Society 14 (1982), 285--293.
 \url{https://doi.org/10.1112/blms/14.4.285}.
