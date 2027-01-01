@@ -60,3 +60,4 @@ import OrdinalAnalysis.OrdinaryBHDirected
 
 import OrdinalAnalysis.Conventional
 import OrdinalAnalysis.NormalOperators
+import OrdinalAnalysis.OrdinaryBHMinimal

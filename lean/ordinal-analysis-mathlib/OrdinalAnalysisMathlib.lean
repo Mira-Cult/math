@@ -16,3 +16,4 @@ import OrdinalAnalysisMathlib.ProofOutputRanks
 import OrdinalAnalysisMathlib.OmegaLexClosure
 
 import OrdinalAnalysisMathlib.ConventionalAdversary
+import OrdinalAnalysisMathlib.OrdinaryBHOmegaOne
