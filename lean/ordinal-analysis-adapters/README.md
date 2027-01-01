@@ -10,24 +10,24 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**238 independent capability IDs; 431 populated theory-profile cells.**
+**240 independent capability IDs; 434 populated theory-profile cells.**
 
-| Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
-|---|---:|---:|---:|
-| PRA | 18 | 0 | 18 |
-| PA (ε₀) | 47 | 3 | 50 |
-| RCA₀ | 40 | 3 | 43 |
-| WKL₀ | 40 | 3 | 43 |
-| ACA₀ | 55 | 3 | 58 |
-| ATR₀ | 40 | 3 | 43 |
-| Π¹₁-CA₀ | 43 | 3 | 46 |
-| Π¹₁-CA + BI | 3 | 0 | 3 |
-| KP (BH benchmark) | 17 | 0 | 17 |
-| Zₖ / Zω clock | 38 | 1 | 39 |
-| Zₖ / Zω Laver | 31 | 2 | 33 |
-| Zₖ / Zω collapse | 35 | 3 | 38 |
+| Theory and particular analysis | Checked cells | Mathematical evidence only | Refuted only | Total populated |
+|---|---:|---:|---:|---:|
+| PRA | 18 | 0 | 0 | 18 |
+| PA (ε₀) | 47 | 3 | 0 | 50 |
+| RCA₀ | 40 | 3 | 0 | 43 |
+| WKL₀ | 40 | 3 | 0 | 43 |
+| ACA₀ | 55 | 3 | 0 | 58 |
+| ATR₀ | 40 | 3 | 0 | 43 |
+| Π¹₁-CA₀ | 43 | 3 | 0 | 46 |
+| Π¹₁-CA + BI | 3 | 0 | 0 | 3 |
+| KP (BH benchmark) | 17 | 0 | 0 | 17 |
+| Zₖ / Zω clock | 39 | 1 | 2 | 42 |
+| Zₖ / Zω Laver | 31 | 2 | 0 | 33 |
+| Zₖ / Zω collapse | 35 | 3 | 0 | 38 |
 
-Counts report linked evidence at its stated scopes, rather than a completeness score. A mixed cell counts once as checked; the full matrix separates the additional paper claim. Cross-cutting and component profiles are tabulated separately.
+Counts report linked evidence at its stated scopes, rather than a completeness score. A mixed cell counts once as checked; separate scopes are linked in the full matrix. Cross-cutting and component profiles are tabulated separately.
 <!-- PROFILE SUMMARY END -->
 
 The [direct Stock physical driver](stock-physical-436/README.md) supplies
@@ -63,6 +63,12 @@ transports each accepted closed numerical-equation proof to an actual
 published guarded normal certificate, reflecting the original equation.
 The original one-cut proof of 0+0=0 is a worked example; the original
 literal cut-free Stock obstruction is unchanged.
+
+The [literal edit-selection example](editor-436/OrdinalAnalysisAdaptersEditor436/StockEditCoverage.lean)
+separates coverage of every owed edit from actual discharge and decreasing
+proof measures: all owed sites have an accepted changed edit, yet the same
+selector can retain a cut and increase its count. Both stronger requirements
+are recorded as scoped refutations, not as unproved or inapplicable cells.
 
 ## Standard systems and representations
 

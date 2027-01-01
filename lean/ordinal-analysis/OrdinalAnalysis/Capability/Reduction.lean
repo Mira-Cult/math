@@ -361,4 +361,25 @@ theorem Capability.Reduction.allLegal_ofSeparate {Index : Type u} {State : Type 
     Capability.Reduction.AllLegalFamily F :=
   ⟨root,closed,wf⟩
 
+/-- A genuinely selected edit at a currently owed source occurrence
+leaves no residual instance of that obligation. The predicate
+`unresolved before site after` describes the residual obligation in the
+edited source, including any independently specified transport of sites.
+This is an edit law, not a coverage/existence law. -/
+abbrev Capability.Reduction.OwedSiteDischarge {S : Signature} (T : Target S) (M : Machine S)
+    (selected : S.Source → S.State → S.Port → S.Source → S.Source → Prop)
+    (unresolved : S.Source → S.Port → S.Source → Prop) : Prop :=
+  ∀ p x port before after, M.invariant p x → T.owed (M.view x) port before →
+    selected p x port before after → ¬ unresolved before port after
+
+/-- A genuinely selected edit at a currently owed occurrence strictly
+lowers the independently specified proof measure. The relation need not
+be inferred well-founded from this law: any such claim needs separate
+evidence about the supplied strict comparison. -/
+abbrev Capability.Reduction.OwedEditMeasureDecrease {S : Signature} (T : Target S) (M : Machine S)
+    (selected : S.Source → S.State → S.Port → S.Source → S.Source → Prop)
+    {A : Type} (measure : S.Source → A) (strict : A → A → Prop) : Prop :=
+  ∀ p x port before after, M.invariant p x → T.owed (M.view x) port before →
+    selected p x port before after → strict (measure after) (measure before)
+
 end OrdinalAnalysis

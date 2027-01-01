@@ -683,16 +683,75 @@ component("Justification.ObjectWF","OrbitPositions",exact_laver(orbit_stage,"lit
 component("Justification.BaseProof","OrbitPositions",exact_laver(orbit_stage,"literalStageObjectWF").replace("[✓]","[✓ finite G stages, Z₂]"))
 component("Justification.FormulaMeaning","OrbitPositions",exact_laver(orbit_stage,"literalStageMeaning").replace("[✓]","[✓ finite G stages]"))
 headers=["PRA","PA","RCA","WKL","ACA","ATR","PiCA","PiCABI","KP","Clock","Laver","Collapse"]
+
+# Source-verified supplemental cells are kept separate from the earlier
+# manifest so that later regeneration cannot erase a published witness or
+# a typed refutation. A cell may contain distinct positive and negative scopes.
+supplement = ROOT / "CAPABILITY_EVIDENCE.tsv"
+if supplement.exists():
+    seen = set()
+    for record in supplement.read_text().splitlines():
+        if not record or record.startswith("#"):
+            continue
+        key, col, mark = record.split("\t", 2)
+        assert key in ids and col in headers and (key, col) not in seen, record
+        assert any(sign in mark for sign in ("✓", "●", "✗")), record
+        theory[key, col] = mark
+        seen.add((key, col))
+
+# Each scoped row records the exact named Lean dictionary selected by an
+# independently checked typed request. Choose one representative for a previously
+# unpopulated cell, preferring theory over component over benchmark. Preserve
+# the previous positive and scoped negative marks. The complete index records
+# all alternative scopes, not merely the representative displayed here.
+scoped_index = ROOT / "SCOPED.md"
+if scoped_index.exists():
+    profile_names = dict(zip(
+        ["PRA", "PA ε₀", "RCA₀", "WKL₀", "ACA₀", "ATR₀", "Π¹₁-CA₀", "Π¹₁-CA+BI",
+         "KP (BH)", "Zₖ clock", "Zₖ Laver", "Zₖ collapse"], headers, strict=True))
+    candidates = {}
+    domain = ""
+    for line in scoped_index.read_text().splitlines():
+        if line.startswith("## "):
+            domain = line[3:]
+        if not line.startswith("| ["):
+            continue
+        parts = line.split(" | ")
+        assert len(parts) == 4, line
+        atom = re.match(r"^\| \[([^]]+)\]", parts[0])
+        subject = re.match(r"^\*\*(benchmark|component|theory) · (host|numeric|machine)( · named base)?\*\*", parts[2])
+        link = re.search(r"\]\(([^)]+)\)", parts[3])
+        assert atom and subject and link, line
+        key = domain + "." + atom[1]
+        assert key in ids, key
+        path = link[1].split("#")[0]
+        assert (ROOT / path).is_file(), path
+        for profile in parts[1].split(", "):
+            if profile not in profile_names:
+                continue
+            col = profile_names[profile]
+            priority = ({"benchmark": 1, "component": 2, "theory": 3}[subject[1]], bool(subject[3]))
+            candidate = (priority, f"[✓ {subject[1]}]({link[1]})")
+            if (key, col) not in candidates or candidate[0] > candidates[key, col][0]:
+                candidates[key, col] = candidate
+    for pair, (_, mark) in candidates.items():
+        old = theory.get(pair)
+        if old is None:
+            theory[pair] = mark
+        elif "✓" not in old:
+            theory[pair] = old + " / " + mark
+
 out=["# Individually named ordinal-analysis capabilities",
     "",
     f"**{len(rows)} individually listed contracts.** The names below are relative to the common Lean prefix `OrdinalAnalysis.Capability.`; e.g. `Notation.FundamentalSequence` means the actual symbol `OrdinalAnalysis.Capability.Notation.FundamentalSequence`. The headings are navigational, not composite yes/no contracts.",
     "",
-    "[✓](#scopes-and-parameters) = exact Lean witness at the linked declaration (either a law/proof or a typed data witness, as specified by its capability). [●](#scopes-and-parameters) = paper-level or directly matching mathematical/source evidence at the stated scope, not a new adapter. — = not assessed or not populated; it is **not** an unsolved-problem mark. N/A = no such protocol has been fixed. Generic projection lemmas and toy examples are not theory instances.",
+    "[✓](#scopes-and-parameters) = exact Lean witness at the linked declaration (either a law/proof or a typed data witness, as specified by its capability). [●](#scopes-and-parameters) = paper-level or directly matching mathematical/source evidence at the stated scope, not a new adapter. — = not assessed or not populated; it is **not** an unsolved-problem mark. N/A = no such protocol has been fixed. **✗** = refuted at the stated parameters; see [scoped obstructions](OBSTRUCTIONS.md). Generic projection lemmas and toy examples are not theory instances.",
     "",
     "**[Complete capability guide](CAPABILITY_GUIDE.md):** purpose, exact parameters and Lean definitions for every individually named contract.",
     "",
     "See [the mathematical / implementation / protocol classification](CAPABILITY_CATEGORIES.md), [proved capability obstructions](OBSTRUCTIONS.md) for requirements that are impossible at specified parameters, and [coverage assessment](COVERAGE_ASSESSMENT.md) for parameter-dependent estimates. Neither is a primary checkmark.",
     "",
+    *(["**[Typed scope index](SCOPED.md):** exact benchmark, component and theory requests, with a Lean-backed lookup command.", ""] if scoped_index.exists() else []),
     "## Normalized profile comparison",
     "",
     "Jump to any domain: " + " · ".join(f"[{d}](#{d.lower()})" for d in dict.fromkeys(x.split(".")[0] for x in ids)),
@@ -787,17 +846,18 @@ summary_labels = {
 summary = [
     f"**{len(rows)} independent capability IDs; {len(theory)} populated theory-profile cells.**",
     "",
-    "| Theory and particular analysis | Checked cells | Paper-only cells | Total populated |",
-    "|---|---:|---:|---:|",
+    "| Theory and particular analysis | Checked cells | Mathematical evidence only | Refuted only | Total populated |",
+    "|---|---:|---:|---:|---:|",
 ]
 for col in headers:
     values = [v for (key,profile),v in theory.items() if profile == col]
     checked = sum("✓" in v for v in values)
     paper_only = sum("✓" not in v and "●" in v for v in values)
-    summary.append(f"| {summary_labels[col]} | {checked} | {paper_only} | {len(values)} |")
+    refuted_only = sum("✓" not in v and "●" not in v and "✗" in v for v in values)
+    summary.append(f"| {summary_labels[col]} | {checked} | {paper_only} | {refuted_only} | {len(values)} |")
 summary += [
     "",
-    "Counts report linked evidence at its stated scopes, rather than a completeness score. A mixed cell counts once as checked; the full matrix separates the additional paper claim. Cross-cutting and component profiles are tabulated separately.",
+    "Counts report linked evidence at its stated scopes, rather than a completeness score. A mixed cell counts once as checked; separate scopes are linked in the full matrix. Cross-cutting and component profiles are tabulated separately.",
 ]
 readme=ROOT/"README.md"
 if readme.exists():

@@ -1,6 +1,6 @@
 # Complete ordinal-analysis capability guide
 
-**238 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
+**240 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
 
 ## How to read a capability
 
@@ -1436,7 +1436,7 @@ structure Capability.Notation.FirstOrderOrdinalSemantics
 
 ## Reduction
 
-62 contracts. The genuine compiler, runtime invariants, dialogue ports, local descent, reduction families and transport between source presentations. These laws concern the actual transitions at a fixed interface, not an unrelated simulation with the same ordinal.
+64 contracts. The genuine compiler, runtime invariants, dialogue ports, local descent, reduction families and transport between source presentations. These laws concern the actual transitions at a fixed interface, not an unrelated simulation with the same ordinal.
 
 ### Reduction.ActualSourceEdit
 
@@ -1720,6 +1720,44 @@ Whenever an invariant runtime state owes an edit of a specified source proof at 
 ```lean
 abbrev Capability.Reduction.EveryOwedEdit {S : Signature} (T : Target S) (M : Machine S) (selected : S.Source → S.State → S.Port → S.Source → S.Source → Prop) : Prop :=
   ∀ p x port before, M.invariant p x → T.owed (M.view x) port before → ∃ after, selected p x port before after
+```
+
+</details>
+
+### Reduction.OwedSiteDischarge
+
+Every actually selected edit at an owed occurrence eliminates the residual obligation specified independently on the edited source (including any nominated correspondence of source sites). It does not assert that an edit is available.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L369-L373)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.OwedSiteDischarge {S : Signature} (T : Target S) (M : Machine S)
+    (selected : S.Source → S.State → S.Port → S.Source → S.Source → Prop)
+    (unresolved : S.Source → S.Port → S.Source → Prop) : Prop :=
+  ∀ p x port before after, M.invariant p x → T.owed (M.view x) port before →
+    selected p x port before after → ¬ unresolved before port after
+```
+
+</details>
+
+### Reduction.OwedEditMeasureDecrease
+
+Every actually selected edit at an owed occurrence decreases a separately specified source-proof measure in the supplied strict comparison. Coverage, site discharge and well-foundedness of that comparison require their own witnesses.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L379-L383)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+abbrev Capability.Reduction.OwedEditMeasureDecrease {S : Signature} (T : Target S) (M : Machine S)
+    (selected : S.Source → S.State → S.Port → S.Source → S.Source → Prop)
+    {A : Type} (measure : S.Source → A) (strict : A → A → Prop) : Prop :=
+  ∀ p x port before after, M.invariant p x → T.owed (M.view x) port before →
+    selected p x port before after → strict (measure after) (measure before)
 ```
 
 </details>

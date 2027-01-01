@@ -33,7 +33,7 @@ out += ["", "See the [complete capability guide](CAPABILITY_GUIDE.md) for the fo
 matrix = (root / "GRANULAR_MATRIX.md").read_text().split("## Cross-cutting reading-strategy evidence", 1)[0]
 primary = ["# Mathematical capabilities across ordinal analyses", "",
            f"This view shows the {counts['mathematical']} contracts classified as general mathematical or proof-theoretic goals. The [full matrix](GRANULAR_MATRIX.md) also records implementation and protocol laws. The [classification](CAPABILITY_CATEGORIES.md) is editorial, not a necessary-and-sufficient definition.", "",
-           "[✓](GRANULAR_MATRIX.md#scopes-and-parameters) = exact Lean witness; [●](GRANULAR_MATRIX.md#scopes-and-parameters) = scoped mathematical/source evidence. — = not assessed or not populated. N/A = no fixed protocol.", ""]
+           "[✓](GRANULAR_MATRIX.md#scopes-and-parameters) = exact Lean witness; [●](GRANULAR_MATRIX.md#scopes-and-parameters) = scoped mathematical/source evidence. — = not assessed or not populated. N/A = no fixed protocol. **✗** = refuted at the stated parameters; see [scoped obstructions](OBSTRUCTIONS.md).", ""]
 import re
 for domain in domains:
     selected = [x for x in ids if x.startswith(domain+".") and cats[x] == "mathematical"]

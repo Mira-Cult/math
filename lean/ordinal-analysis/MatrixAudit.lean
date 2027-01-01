@@ -95,6 +95,8 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Reduction.EditScope
 #check OrdinalAnalysis.Capability.Reduction.EveryLegalReply
 #check OrdinalAnalysis.Capability.Reduction.EveryOwedEdit
+#check OrdinalAnalysis.Capability.Reduction.OwedSiteDischarge
+#check OrdinalAnalysis.Capability.Reduction.OwedEditMeasureDecrease
 #check OrdinalAnalysis.Capability.Reduction.FamilyAllStatesWF
 #check OrdinalAnalysis.Capability.Reduction.FamilyIncludesSourceSteps
 #check OrdinalAnalysis.Capability.Reduction.FamilyLaunchLegal

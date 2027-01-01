@@ -1,6 +1,6 @@
 # Mathematical capabilities across ordinal analyses
 
-This view shows the 135 contracts classified as general mathematical or proof-theoretic goals. The [full matrix](GRANULAR_MATRIX.md) also records implementation and protocol laws. The [classification](CAPABILITY_CATEGORIES.md) is editorial, not a necessary-and-sufficient definition.
+This view shows the 136 contracts classified as general mathematical or proof-theoretic goals. The [full matrix](GRANULAR_MATRIX.md) also records implementation and protocol laws. The [classification](CAPABILITY_CATEGORIES.md) is editorial, not a necessary-and-sufficient definition.
 
 [✓](GRANULAR_MATRIX.md#scopes-and-parameters) = exact Lean witness; [●](GRANULAR_MATRIX.md#scopes-and-parameters) = scoped mathematical/source evidence. — = not assessed or not populated. N/A = no fixed protocol. **✗** = refuted at the stated parameters; see [scoped obstructions](OBSTRUCTIONS.md).
 
@@ -81,6 +81,7 @@ This view shows the 135 contracts classified as general mathematical or proof-th
 | [Reduction.DescentLegal](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L307) | — | — | — | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L151) | — |
 | [Reduction.DescentSpec](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L14) | — | — | — | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L98) | — |
 | [Reduction.DescentStrict](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L311) | — | — | — | — | — | — | — | — | — | — | [✓](laver-ordinal-436/LaverConcreteCapabilities.lean#L156) | — |
+| [Reduction.OwedEditMeasureDecrease](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L379) | — | — | — | — | — | — | — | — | — | [✗ original cut count](editor-436/OrdinalAnalysisAdaptersEditor436/StockEditProfile.lean#L29) | — | — |
 | [Reduction.FamilyAllStatesWF](../ordinal-analysis/OrdinalAnalysis/Capability/Reduction.lean#L271) | — | — | — | — | — | — | — | — | — | [✓ grade-zero closed board](graded-clocks-436/OrdinalAnalysisAdapters436/ClosedOpeningCapabilities.lean#L127) | — | — |
 | [Reduction.FragmentPreservingCompilation](../ordinal-analysis/OrdinalAnalysis/Capability/SourceTransport.lean#L61) | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Reduction.HostDescentLabelExists](../ordinal-analysis/OrdinalAnalysis/EffectiveComparison.lean#L75) | — | — | — | — | — | — | — | — | — | — | — | — |
