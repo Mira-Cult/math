@@ -91,5 +91,26 @@ def atomGraphBridgeLaw (l neg:Bool):PALogic.Spec.PA.Form :=
   PALogic.PRRepresentation.graphClose 2 (atomGraphBridgeBody l neg)
 theorem atomGraphBridgeDerives (l neg:Bool):Derives (atomGraphBridgeLaw l neg) :=
   PALogic.PRRepresentation.graphCloseDerives _ _ (atomGraphBridgeBodyDerives l neg)
+/-- The other direction for the positive strict-comparison graph, needed
+when the direct bounded-universal law's premise is instantiated. -/
+def ltGraphBackBody:PALogic.Spec.PA.Form:=
+  .imp (atomGraphBody true false) (atomNative true false a b)
+def ltGraphBackLaw:PALogic.Spec.PA.Form:=
+  PALogic.PRRepresentation.graphClose 2 ltGraphBackBody
+theorem ltGraphBackBodyDerives:Derives ltGraphBackBody:=by
+  rw [←eraseOfPA ltGraphBackBody]
+  apply diagramComplete
+  intro s
+  let Dg:=s.diagram
+  letI : Aperture.PRA.Ops (Number Dg):=numberOps Dg
+  letI : Aperture.PRA.Model (Number Dg):=numberModel Dg
+  change Dg.Has (ofPA ltGraphBackBody)
+  rw [ltGraphBackBody,ofPA,Dg.imp]
+  intro h
+  rw [atomGraphBody,eraseExact,directGraphTruth Dg (ZValue Dg).symm (fun t=>(succValue Dg t).symm),atomTruthGExact] at h
+  exact (nativeLtHas Dg a b).mpr h
+theorem ltGraphBackDerives:Derives ltGraphBackLaw:=
+  PALogic.PRRepresentation.graphCloseDerives _ _ ltGraphBackBodyDerives
+#print axioms ltGraphBackDerives
 #print axioms atomGraphBridgeDerives
 end PALogic.Spec.PA.NumericSyntax.SigmaReceipt.Model
