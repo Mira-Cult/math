@@ -1,0 +1,18 @@
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.ReadyOracleEntryRead
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.OracleUnderReady
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.ReadyOracleTaskEntry
+set_option autoImplicit false
+set_option maxHeartbeats 300000
+set_option maxRecDepth 2048
+set_option warning.simp.otherHead false
+namespace ParameterFreeReaders.Buchholz.ID.ND
+open Candidates
+attribute [local simp] analyticEntryInst
+derive_ready_relative entryPredicateRead
+derive_ready_relative entryPositiveRead
+derive_ready_relative entryHeaderRead
+derive_ready_relative taskCellSpec
+derive_ready_relative bitCellSpec
+#print axioms taskCellSpec_ready
+#print axioms bitCellSpec_ready
+end ParameterFreeReaders.Buchholz.ID.ND

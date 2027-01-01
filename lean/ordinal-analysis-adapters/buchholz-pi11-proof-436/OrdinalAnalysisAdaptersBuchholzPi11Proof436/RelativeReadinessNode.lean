@@ -1,0 +1,9 @@
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.RelativeReadinessBase
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.ReadyDeriveRelativeEarly
+set_option maxRecDepth 8192
+set_option maxHeartbeats 200000
+namespace ParameterFreeReaders.Buchholz.ID
+attribute [local simp] ND.nodeChecksRename ND.edgeChecksRename shiftT2Succ shiftT3Succ relativeRenameSucc
+attribute [local simp] ND.minRelBadRename ND.nodeChecksAt ND.nodeCheckBodyAt ND.edgeChecksAtJ ND.edgeChecksAtX ND.edgeChecksAtY
+derive_ready_relative_early ND.appendNodeChecks
+end ParameterFreeReaders.Buchholz.ID

@@ -1,0 +1,19 @@
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.RelativeReadinessAgreement
+import ParameterFreeReadersCoding.RelativeTableCellAgreement
+import ParameterFreeReadersCoding.RelativeBranchWitnessInvariant
+set_option maxRecDepth 8192
+set_option maxHeartbeats 300000
+namespace ParameterFreeReaders.Buchholz.ID
+attribute [local simp] ND.branchRecordSubst ND.branchTailSubst ND.branchValueSubst ND.branchTotalRename ND.branchValueRename ND.branchTailAt ND.branchValueAt ND.branchRecordAt
+attribute [local simp] ND.invAtSubst ND.invAtRename ND.boundInvSubst ND.branchInvSubst ND.branchInvRename ND.boundInvAt
+attribute [local simp] ND.tableValueAgreeSubst ND.tableAgreementSubst ND.tableInvariantSubst ND.tableInvariantRename ND.tableInvAt ND.tableAgreementAt ND.tableValueAtY ND.tableValueAtZ
+attribute [local simp] ND.tableCellSubst ND.tableCellRename ND.tableCellTotalRename ND.tableCellAt ND.appendRelSubst ND.appendRelRename
+attribute [local simp] ND.pathRecordSubst ND.pathRecordRename ND.shiftCancel ND.minRelBadSubst relativeRenameSucc
+derive_ready_relative ND.branchValueIntro
+derive_ready_relative ND.branchRecordsAgree
+derive_ready_relative ND.relativeBranchRoot
+derive_ready_relative ND.relativeBranchBad
+derive_ready_relative ND.branchInvElim
+derive_ready_relative ND.tableAgreeIntro
+derive_ready_relative ND.tableCellIntro
+end ParameterFreeReaders.Buchholz.ID

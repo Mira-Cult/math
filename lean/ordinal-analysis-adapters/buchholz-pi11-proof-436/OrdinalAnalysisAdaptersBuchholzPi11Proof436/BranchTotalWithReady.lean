@@ -1,0 +1,8 @@
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.BranchTotalWith
+set_option maxRecDepth 4096
+set_option maxHeartbeats 200000
+namespace ParameterFreeReaders.Buchholz.ID
+attribute [local simp] ND.branchTotalRename ND.branchValueAt ND.pathRecordRename ND.pathExistsRename relativeRenameSucc
+attribute [local simp] ND.branchRecordSubst ND.branchTailSubst ND.branchValueSubst ND.branchRecordRename
+derive_ready_relative ND.relativeBranchTotalWith
+end ParameterFreeReaders.Buchholz.ID

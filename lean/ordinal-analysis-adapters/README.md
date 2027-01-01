@@ -10,7 +10,7 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**238 independent capability IDs; 410 populated theory-profile cells.**
+**238 independent capability IDs; 412 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
@@ -20,7 +20,7 @@ requirements independently usable and comparable.
 | WKL₀ | 40 | 3 | 43 |
 | ACA₀ | 54 | 3 | 57 |
 | ATR₀ | 40 | 3 | 43 |
-| Π¹₁-CA₀ | 41 | 3 | 44 |
+| Π¹₁-CA₀ | 43 | 3 | 46 |
 | Π¹₁-CA + BI | 3 | 0 | 3 |
 | KP (BH benchmark) | 17 | 0 | 17 |
 | Zₖ / Zω clock | 20 | 1 | 21 |
@@ -48,7 +48,7 @@ estimates, not the current matrix).
 | RCA₀, WKL₀, finite induction fragments | [Effective ω^ω/finite ω-tower notation cutoffs](pa-436/README.md). [Actual source proof checkers, numerical codecs and coded-model soundness](rca0-wkl0-436/README.md). [Exact finite-power exhaustion and operations on the same ω^ω carrier](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean). Ordinal proof transfer remains separate. |
 | ACA₀ | [Actual arithmetic-comprehension Hilbert calculus and certificate checker](aca0-436/README.md); [ε₀ notation](pa-436/README.md), [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean), [canonical operator grammar](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/IntrinsicCNF.lean); [literal uniform ω^X well-ordering preservation](aca0-wop-436/OrdinalAnalysisAdaptersACA0WOP436/Dictionary.lean#L23). |
 | ATR₀ | [Actual Γ₀ Veblen notation](veblen-436/README.md), PR legality, comparison, operations, fundamental sequences and exhaustion; [actual ATR₀ source checker and coded-model soundness](analytical-436/README.md). |
-| Π¹₁-CA₀ classical notation | [Effective finite-index Buchholz cuts and countable union](parameter-free-readers-436/README.md); [independent ordinary ψ interpretation, including the full-alphabet ψ₀(Ωω) identity](buchholz-mathlib-436/README.md). [Actual Π¹₁-CA₀ source checker and coded-model soundness](analytical-436/README.md). [Literal well-ordering proofs for all positive finite Buchholz cuts](buchholz-pi11-proof-436/README.md). [Actual full ω-index Stock Z₂ well-ordering and strict bound below α₂](buchholz-finite-order-436/README.md). Not the full all-reader upper calibration. |
+| Π¹₁-CA₀ classical notation | [Effective finite-index Buchholz cuts and countable union](parameter-free-readers-436/README.md); [independent ordinary ψ interpretation, including the full-alphabet ψ₀(Ωω) identity](buchholz-mathlib-436/README.md). [Actual Π¹₁-CA₀ source checker and coded-model soundness](analytical-436/README.md). [Literal well-ordering proofs for all positive finite Buchholz cuts](buchholz-pi11-proof-436/README.md). [Actual full ω-index Stock Z₂ well-ordering and strict bound below α₂](buchholz-finite-order-436/README.md). For every closed original parameter-free reader with an actual typing derivation and every primitive-recursive ternary operator, the [literal Π¹₁-CA₀ object-WF dictionary](buchholz-pi11-proof-436/OrdinalAnalysisAdaptersBuchholzPi11Proof436/ReadyOriginalHistoryCapability.lean#L27) proves well-foundedness of its exact padded history comparator on all natural-number codes. The [proof family](buchholz-pi11-proof-436/OrdinalAnalysisAdaptersBuchholzPi11Proof436/ReadyOriginalHistoryFamily.lean#L15) supplies existence of accepted Hilbert certificates, indexed by the program, term, type and actual typing derivation. The dictionary selects proof data noncomputably; neither an executable or primitive-recursive proof printer nor cofinal calibration of the whole theory follows. No claim here of calibration for unrestricted readers. |
 | Π¹₁-CA + BI | [Actual textbook licensed infinitary proof theory](buchholz-proof-theory-436/README.md): embedding, cut-free proof existence, collapse and Π⁰₂ witness bounds. Distinct from Π¹₁-CA₀. |
 | KP (Bachmann–Howard benchmark) | [Exact independent ordinary ψ interval](buchholz-mathlib-436/README.md) with PR comparator and fundamental sequences; not a new literal KP proof-calculus theorem. |
 | Goodstein application | [Exact ε₀ descent, Hardy bounds and coded-model theorem](goodstein-mathlib-436/README.md); [literal source-certified diagonal](goodstein-mathlib-436/OrdinalAnalysisAdaptersGoodsteinMathlib436/ClosedSourceDiagonal.lean), [exact fixed-extra raw PR checker](aca0-mathlib-436/README.md). |

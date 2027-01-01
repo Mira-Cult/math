@@ -39,3 +39,37 @@ well-foundedness sentence, nor does it establish the whole-system
 ordinal comparison by itself. The finite-ID realization, ordinary
 semantic Buchholz benchmark, and exact lower and upper comparisons
 are separate results in their corresponding libraries.
+
+## Original parameter-free chronological history
+
+For every original closed typing derivation `h : Typed [] t A` and
+primitive-recursive operation `p : PR 3`, the original chronological
+padded history comparison has a literal Pi¹₁-CA₀ well-foundedness
+derivation. In namespace `ParameterFreeReaders.Buchholz.ID.Candidates`:
+
+- `originalTypedHistoryWO p h` and
+  `originalLevelTypedHistoryWO p h` are actual original-calculus
+  derivations of `originalHistoryWOFormula p t`. No arithmetic leaf,
+  source proof, semantic truth, or alias-candidate premise is supplied
+  externally.
+- `originalHistoryCompareFullMeaning` independently verifies that this
+  exact formula means well-foundedness of the original padded history
+  comparator, not merely of the augmented order or a conventional bound.
+- `originalTypedHistoryCertificate p h` gives existence of an accepted
+  original Hilbert certificate. This is not a claim of efficient or
+  primitive-recursive proof-code synthesis.
+- `originalTypedHistoryObjectWF p h` packages that accepted proof with
+  the exact original order and full formula meaning in the standard
+  OrdinalAnalysis ObjectWF interface.
+- `originalTypedHistoryProofFamily` is the literal proof-existence family
+  on `OriginalReaderInput` (a PR operation and an actual closed original
+  typing derivation).
+
+The proof uses the finite typed derivation, ordinary positive
+accessibility rows, literal finite proof-producing alias witnesses
+(including mixed variance), compressed history accessibility, and
+arbitrary-PRA-model correctness of the concrete arithmetic leaves.
+The fixed-expression result is meta-level uniform and does not assert a
+single internal Pi¹₁-CA₀ proof of all original history well-orders.
+The existing conventional rank bounds and exact spectra remain separate
+theorems in the reader libraries.

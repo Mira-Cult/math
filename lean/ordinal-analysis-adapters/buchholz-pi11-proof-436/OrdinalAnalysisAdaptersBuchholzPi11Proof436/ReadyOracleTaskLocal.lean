@@ -1,0 +1,19 @@
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.ReadyOracleTaskTruth
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.EnvReadbackReady
+set_option autoImplicit false
+set_option maxHeartbeats 300000
+set_option maxRecDepth 2048
+set_option warning.simp.otherHead false
+namespace ParameterFreeReaders.Buchholz.ID.ND
+open Candidates
+attribute [local simp] Formula.replace envOracleEx envOracleDisj envOracleAll envOracleConj
+derive_ready_relative taskTruth
+derive_ready_relative taskActivity
+derive_ready_relative taskConjLeft
+derive_ready_relative taskConjRight
+derive_ready_relative taskAllChild
+derive_ready_oracle_cases taskOracleLiteral
+derive_ready_relative taskActiveRead
+derive_ready_relative taskDisjBranches
+#print axioms taskAllChild_ready
+end ParameterFreeReaders.Buchholz.ID.ND

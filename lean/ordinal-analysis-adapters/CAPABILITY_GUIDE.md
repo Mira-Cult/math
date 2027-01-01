@@ -465,7 +465,7 @@ structure ProofExistence (I : Type u) (J : Type v)
 
 ### Derivation.ProofFamily
 
-For every index there exists accepted proof data for the independently specified indexed formula. It is a family of existence theorems, not a uniform proof printer.
+For every index there exists accepted proof data for the independently specified indexed formula. It is a family of existence theorems, not a uniform proof printer. The [original closed parameter-free reader instance](buchholz-pi11-proof-436/OrdinalAnalysisAdaptersBuchholzPi11Proof436/ReadyOriginalHistoryFamily.lean#L15) is indexed by exact original typing derivations and uses the original Π¹₁-CA₀ Hilbert checker; proof existence does not provide an executable printer.
 
 [Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Capability/Derivation.lean#L21-L21)
 
@@ -794,7 +794,7 @@ structure Capability.Justification.ObjectRelativeWF {Code : Type u} (B : NamedBa
 
 ### Justification.ObjectWF
 
-A checked proof of a formula whose exact meaning is unconditional well-foundedness of the nominated order. Stronger than conditional relative justification; requires a theory that can state the formula.
+A checked proof of a formula whose exact meaning is unconditional well-foundedness of the nominated order. Stronger than conditional relative justification; requires a theory that can state the formula. Concrete instance: For every closed original parameter-free reader with an actual typing derivation and every primitive-recursive ternary operator, the [literal Π¹₁-CA₀ object-WF dictionary](buchholz-pi11-proof-436/OrdinalAnalysisAdaptersBuchholzPi11Proof436/ReadyOriginalHistoryCapability.lean#L27) proves well-foundedness of its exact padded history comparator on all natural-number codes. The [proof family](buchholz-pi11-proof-436/OrdinalAnalysisAdaptersBuchholzPi11Proof436/ReadyOriginalHistoryFamily.lean#L15) supplies existence of accepted Hilbert certificates, indexed by the program, term, type and actual typing derivation. The dictionary selects proof data noncomputably; neither an executable or primitive-recursive proof printer nor cofinal calibration of the whole theory follows.
 
 [Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L56-L59)
 

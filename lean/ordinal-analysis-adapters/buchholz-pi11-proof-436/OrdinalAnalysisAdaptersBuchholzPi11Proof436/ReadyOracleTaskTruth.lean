@@ -1,0 +1,21 @@
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.ReadyDeriveOracleCases
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.ReadyWitnessEquiv
+set_option autoImplicit false
+set_option maxHeartbeats 250000
+set_option maxRecDepth 2048
+set_option warning.simp.otherHead false
+namespace ParameterFreeReaders.Buchholz.ID.Candidates
+derive_ready dropLeftConj
+end ParameterFreeReaders.Buchholz.ID.Candidates
+namespace ParameterFreeReaders.Buchholz.ID.ND
+open Candidates
+attribute [local simp] envOracleEx envOracleDisj envOracleAll envOracleConj
+derive_ready_oracle_cases taskActiveTruth
+derive_ready_oracle_cases taskActivePos
+derive_ready_relative taskTruthFromActive
+derive_ready_relative taskActiveFromTruth
+derive_ready_relative bitTruthFromActive
+derive_ready_relative bitActiveFromTruth
+derive_ready_relative bitZeroFromNeg
+#print axioms taskActiveFromTruth_ready
+end ParameterFreeReaders.Buchholz.ID.ND

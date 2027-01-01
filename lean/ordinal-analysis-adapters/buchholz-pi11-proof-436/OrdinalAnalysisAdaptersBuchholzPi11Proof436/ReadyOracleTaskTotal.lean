@@ -1,0 +1,14 @@
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.ReadyOracleTaskEntry
+set_option autoImplicit false
+set_option maxHeartbeats 250000
+set_option maxRecDepth 2048
+set_option warning.simp.otherHead false
+namespace ParameterFreeReaders.Buchholz.ID.ND
+open Candidates Aperture.Bridge
+attribute [local simp] taskExAtA taskExAtEnv taskTotalAt taskTotalRename envOracleEx envOracleDisj envOracleAll envOracleConj
+derive_ready_relative taskExIntro
+derive_ready_relative taskTotalIntro
+derive_ready_relative taskExActiveTotal
+derive_ready_oracle_cases taskTotal
+#print axioms taskTotal_ready
+end ParameterFreeReaders.Buchholz.ID.ND

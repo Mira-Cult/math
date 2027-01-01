@@ -1,0 +1,13 @@
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.RelativeReadinessBase
+import OrdinalAnalysisAdaptersBuchholzPi11Proof436.LeastRelativeReady
+set_option maxRecDepth 8192
+set_option maxHeartbeats 300000
+namespace ParameterFreeReaders.Buchholz.ID
+attribute [local simp] ND.agreementAtX ND.agreementAtY ND.pathsAgreeSubst ND.pathsAgreeRename ND.pathAgreementSubst ND.pathAgreementRename
+attribute [local simp] ND.pathRecordSubst ND.pathRecordRename ND.nodeChecksRename ND.edgeChecksRename shiftT2Succ shiftT3Succ relativeRenameSucc
+attribute [local simp] pathsAgreeAt pathsAgreeShiftAt
+derive_ready_relative ND.agreementElim
+derive_ready_relative ND.pathsAgreeZero
+derive_ready_relative ND.pathsAgreeStep
+derive_ready_relative ND.relativePathsAgree
+end ParameterFreeReaders.Buchholz.ID
