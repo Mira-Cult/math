@@ -7,3 +7,5 @@ import ParameterFreeReadersPhysical.ScopedAnnotation
 
 import ParameterFreeReadersPhysical.FactorCompleteness
 import ParameterFreeReadersPhysical.CPSAdmission
+
+import ParameterFreeReadersPhysical.ModeCorrespondence

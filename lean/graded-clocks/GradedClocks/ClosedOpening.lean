@@ -1,3 +1,5 @@
+import GradedClocks.ClosedOpening.BoardRawProjection
+import GradedClocks.ClosedOpening.BoardClockRank
 import GradedClocks.ClosedOpening.Admission
 import GradedClocks.ClosedOpening.TypedFactor
 import GradedClocks.ClosedOpening.RawCompatibility
