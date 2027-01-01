@@ -130,9 +130,9 @@ theorem descLimitLaw (a : Nat) (cover : Nat→Nat) (children : Nat→Decorated)
 
 def descriptorAnswer (g : Nat) : JAnswer g Desc where
   kind := descG _ _
-  leaf := descLeafHandler
-  succ := descSuccHandler
-  limit := descLimitHandler
+  leaf := (descLeafHandler (g:=g)).term
+  succ := (descSuccHandler (g:=g)).term
+  limit := (descLimitHandler (g:=g)).term
   leafValue := .lam _ _
   succValue := .lam _ _
   limitValue := .lam _ _

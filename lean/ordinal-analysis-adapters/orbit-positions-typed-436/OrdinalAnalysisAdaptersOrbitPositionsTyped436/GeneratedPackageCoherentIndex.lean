@@ -50,6 +50,43 @@ theorem DecoratedCoherent.lookupPath {I : Index} {C : CoherentTags I} {q : Nat�
       have ne:b≠i:=fun e' => tagIrrefl e hi (e' ▸ hl)
       exact ⟨t,ht,.limit (by rw [containsNumeral hb (.inr hl)];decide) ne hlp⟩
 
+theorem containsNumeralAt {I : Index} {a b : Nat} (R : Nat→Nat→Nat)
+    (hr : ∀ i j,I.valid i=true→I.valid j=true→R i j=beforeNumeral I i j)
+    (hb : I.valid b=true) (ha : I.valid a=true) (h : TagLe I b a) :
+    containsValue (validNumeral I) R a b=1 := by
+  rcases h with e|lt
+  · subst b; simp [containsValue,validNumeral,hb]
+  · unfold containsValue
+    rw [show R b a=beforeNumeral I b a from hr b a hb ha]
+    simp [validNumeral,hb,beforeNumeral,lt]
+
+theorem DecoratedCoherent.lookupPathWith {I : Index} {C : CoherentTags I} {q : Nat→Nat→Nat}
+    (e : Encoding I) (S : ImmediateSuccessors C) (hq : HasTagCover C q) (R : Nat→Nat→Nat)
+    (hr : ∀ i j,I.valid i=true→I.valid j=true→R i j=beforeNumeral I i j) {a : Nat} {d : Decorated}
+    (h : DecoratedCoherent C q a d) (b : Nat) (hb : I.valid b=true) (hle : TagLe I b a) :
+    ∃ t,DecoratedCoherent C q b t ∧ LookupPath (validNumeral I) R d b t := by
+  induction h generalizing b with
+  | leaf i hi h=>
+    rcases hle with rfl|hl
+    · exact ⟨_,.leaf _ hi h,.root _ (by simp [validNumeral,Decorated.tag,hi])⟩
+    · have eq:=C.zeroExact i hi h
+      subst i
+      rcases C.min b hb with rfl|hmin
+      · exact False.elim (tagIrrefl e C.bottomValid hl)
+      · exact False.elim (tagAsymm e C.bottomValid hb hmin hl)
+  | succ i μ d hi h hc ih=>
+    rcases hle with rfl|hl
+    · exact ⟨_,.succ _ _ _ hi h hc,.root _ (by simp [validNumeral,Decorated.tag,hi])⟩
+    · obtain ⟨t,ht,hlp⟩:=ih b hb (S.cover i μ hi h b hb hl)
+      have ne:b≠i:=fun e' => tagIrrefl e hi (e' ▸ hl)
+      exact ⟨t,ht,.succ (by rw [containsNumeralAt R hr hb hi (.inr hl)];decide) ne hlp⟩
+  | limit i f ds hi h hc ih=>
+    rcases hle with rfl|hl
+    · exact ⟨_,.limit _ _ _ hi h hc,.root _ (by simp [validNumeral,Decorated.tag,hi])⟩
+    · obtain ⟨t,ht,hlp⟩:=ih (q i b) b hb (.inr (hq i f hi h b hb hl))
+      have ne:b≠i:=fun e' => tagIrrefl e hi (e' ▸ hl)
+      exact ⟨t,ht,.limit (by rw [containsNumeralAt R hr hb hi (.inr hl)];decide) ne hlp⟩
+
 /-- The generated package's literal selected `childIndex` field returns
 an actual coherent decorated subtree at every admitted coordinate, not
 merely a matching tag or a code for a promising child. -/

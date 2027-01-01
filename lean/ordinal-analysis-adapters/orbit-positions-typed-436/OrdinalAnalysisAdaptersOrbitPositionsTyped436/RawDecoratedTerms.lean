@@ -40,7 +40,7 @@ theorem JRep.rawLeaf {a : Nat} (tag : Term) (ht : NumRep a tag) : JRep g (.leaf 
   refine ⟨_,.refl _,.gen _ _,?_⟩
   intro R h
   apply h.closePrefix (rawJAbstractRun _ h)
-  have t := restoreInsert tag R [h.limit.term,h.succ.term,h.leaf.term] 3 rfl
+  have t := restoreInsert tag R [h.limit,h.succ,h.leaf] 3 rfl
   unfold Term.tyPlug at t ⊢
   simpa only [JAnswer.handlers,List.reverse_cons,List.reverse_nil,List.nil_append,List.cons_append,Term.tySub,Term.sub,jShift,t,env] using h.leafLaw a tag ht
 
@@ -49,8 +49,8 @@ theorem JRep.rawSucc {a : Nat} {d : Decorated} (tag child : Term) (ht : NumRep a
   refine ⟨_,.refl _,.gen _ _,?_⟩
   intro R h
   apply h.closePrefix (rawJAbstractRun _ h)
-  have t := restoreInsert tag R [h.limit.term,h.succ.term,h.leaf.term] 3 rfl
-  have c := restoreInsert child R [h.limit.term,h.succ.term,h.leaf.term] 3 rfl
+  have t := restoreInsert tag R [h.limit,h.succ,h.leaf] 3 rfl
+  have c := restoreInsert child R [h.limit,h.succ,h.leaf] 3 rfl
   unfold Term.tyPlug at t c ⊢
   simp only [JAnswer.handlers,List.reverse_cons,List.reverse_nil,List.nil_append,List.cons_append,Term.tySub,appsTySub,List.map_cons,List.map_nil,Term.sub,appsSub,jShift,env,t,c]
   exact h.succLaw a d tag (h.run child) ht (hc.fold h)
@@ -61,9 +61,9 @@ theorem JRep.rawLimit {a : Nat} {cover : Nat→Nat} {children : Nat→Decorated}
   refine ⟨_,.refl _,.gen _ _,?_⟩
   intro R h
   apply h.closePrefix (rawJAbstractRun _ h)
-  have t := restoreInsert tag R [h.limit.term,h.succ.term,h.leaf.term] 3 rfl
-  have k := restoreInsert c R [h.limit.term,h.succ.term,h.leaf.term] 3 rfl
-  have f := restoreUnder cs R [h.limit.term,h.succ.term,h.leaf.term] 3 rfl
+  have t := restoreInsert tag R [h.limit,h.succ,h.leaf] 3 rfl
+  have k := restoreInsert c R [h.limit,h.succ,h.leaf] 3 rfl
+  have f := restoreUnder cs R [h.limit,h.succ,h.leaf] 3 rfl
   unfold Term.tyPlug at t k f ⊢
   have r := h.limitLaw a cover children tag c (branchBody CN cs R h.handlers) ht hc (by
     intro n u hu
@@ -106,6 +106,21 @@ theorem rawJLimitSub (tag cover children : Term) (f : Nat→Term) :
     ((jShift tag).sub (liftEnv 3 (fun i=>(f i).tyRen (·+1))))) ((jShift cover).sub (liftEnv 3 (fun i=>(f i).tyRen (·+1)))))
     (.lam CN (apps (.spec (.app (((jShift children).ren (·+1)).sub (Term.upSub (liftEnv 3 (fun i=>(f i).tyRen (·+1))))) (.var 0)) (.var 0)) [.var 3,.var 2,.var 1])))) = _
   rw [termSubLift,jShiftSub,jShiftSub,jShiftSub]
+
+/-- Typed source constructors remain thin wrappers of the same raw
+selected representation, with no typing restriction on observers. -/
+theorem JRep.leaf {a : Nat} (tag : Tm g [] [] CN) (ht : NumRep a tag.term) : JRep g (.leaf a) (jLeaf tag).term :=
+  JRep.rawLeaf tag.term ht
+
+theorem JRep.succ {a : Nat} {d : Decorated} (tag : Tm g [] [] CN) (child : Tm g [] [] J)
+    (ht : NumRep a tag.term) (hc : JRep g d child.term) : JRep g (.succ a d) (jSucc tag child).term :=
+  JRep.rawSucc tag.term child.term ht hc
+
+theorem JRep.limit {a : Nat} {cover : Nat→Nat} {children : Nat→Decorated}
+    (tag : Tm g [] [] CN) (c : Tm g [] [] (.arr CN CN)) (cs : Tm g [] [] (.arr CN J))
+    (ht : NumRep a tag.term) (hc : ∀ n u,NumRep n u→NumRep (cover n) (.app c.term u))
+    (hs : ∀ n u,NumRep n u→JRep g (children n) (.app cs.term u)) : JRep g (.limit a cover children) (jLimit tag c cs).term :=
+  JRep.rawLimit tag.term c.term cs.term ht hc hs
 
 #print axioms JRep.rawLeaf
 #print axioms JRep.rawSucc

@@ -1,102 +1,59 @@
-# Pure typed iterative collapse infrastructure (Lean 4.36)
+# Pure typed iterative collapse (Lean 4.36)
 
-This optional package contains the actual grade-preserving, query-free term
-syntax for the iterative collapse construction, its proper-type Church record
-and decorated-tree operators, and the verified numerical compiler/selected
-execution lemmas. The independent order-theoretic calibration remains in the
-orbit-positions and Buchholz adapter packages; importing this package does
-not assert a new calibration theorem.
+This optional package implements the actual grade-zero, query-free
+Church-record and decorated-tree collapse iteration. The independent
+ordinary ordinal construction and literal same-sort numerical certification
+remain in the orbit-positions and Buchholz adapter packages.
 
-Key declarations in `NativeLongAsk.IterativeCollapseTerms`:
+## Actual selected runtime
 
-- `pureGClosedFormation`, `pureGClosedPure`: the actual closed grade-zero
-  term at IndexTy → IndexTy is well-formed and pure. Its current normalized
-  prepend ABI uses bottom 1 and top 0; this matches the finite omega-seed
-  orbit. The collapse stage uses the input bottom dynamically.
-- `collapseViewNumericRep`: exact dynamic numerical mask and comparison
-  fields, under the explicitly given input representations.
-- `courseAtRep`: actual selected course-of-values Church iteration matches
-  its finite table recurrence, under the specified answer/step representation.
-- `leastAboveRep`, `scanAboveLeast`, `normalizedChildRep`: exact bounded
-  first-success and successive normalized-child numerical behavior under
-  supplied numerical branch/comparison/cover representations.
-- `repeatCodeTermRep`: finite list repetition with actual selected CBV.
-- `JRep` and its constructor/fold laws: selected extensional decorated-tree
-  representation, and the reusable class tree/fold representation lemmas.
+The full course-of-values implementation is `pureGCourseClosed` (IndexTy
+to IndexTy), with actual pure and grade-zero formation evidence. The
+normalized prepend ABI uses bottom label 1, top label 0, as throughout the
+omega-seed orbit. The input bottom of the collapse is dynamic.
 
-These statements establish actual syntax and its stated local/numerical
-semantic contracts. They do **not** yet prove that applying the whole
-`pureGClosed` term to an arbitrary represented coherent index returns the
-correct decorated output at every field, or that iterating that term realizes
-the ordinal heights of the independent G construction. No such whole-term
-semantic calibration is asserted by this package.
+- `omegaTypedSeedRep`: exact seed mask, padded comparison, coherent
+  finite/limit decorated lookup and strict-cover behavior.
+- `actualGeneratedFields`, `actualGeneratedHighPack`, `actualGeneratedLift`:
+  simultaneous class/occurrence induction for the actual generated
+  lexical package, with its original fold/seed syntax-only inputs
+  recovered by `actualFoldData` and `actualSeedReadData`.
+- `finiteClassRuntimeOfFields`: the exact literal finite raw-table course
+  realizes the abstract class-tree interpretation of every legal code
+  at every permitted outer class. This also includes the countable bottom
+  class and the higher-class inputs and finite high diagonals.
+- `actualFiniteClassRuntime` and `actualPureTCourseRep`: the checked
+  operation laws imply the actual collapse-stage selected representation,
+  without assuming a finite evaluator or generated field semantics.
+- `actualTypedOrbitRep` and `actualTypedOrbitNumeric`: every finite typed
+  stage term has the full independent normalized host-occurrence
+  representation. Its actual numerical mask and padded comparison are
+  precisely the programs `iteratePrograms n`, not chosen order copies.
+- `pureGCourseBeta`: exact selected application of the fixed G lambda.
+  `typedGOrbitProgram` is one fixed pure grade-zero term of type CN →
+  IndexTy. `typedGOrbitRun` proves its actual selected run from every
+  observationally represented numeral, and `typedGOrbitCalibrated`
+  supplies its selected typed value together with full exact independent
+  host-index representation. The iteration itself contains no proof
+  search, oracle, or ordinal-rank predicate.
 
-## Selected numerical and class semantics
+The selected decorated J-answer relation now quantifies over actual raw
+value handlers with explicit operational laws, rather than assuming a
+typing witness for arbitrary observational numeral representatives. The
+raw occurrence roster records the exact selected child for each particular
+represented numeral. It retains all source seed children and the actual
+padded comparator; agreement is required only on admitted labels.
+`Occurrences.toRaw` and its coercion preserve the typed special case.
 
-The follow-up modules check the complete selected numerical domain,
-branch, and cover recurrences (`domainTableRep`, `branchTableRep`,
-`coverTableRep`), including arbitrary valid high inputs and actual
-finite high-diagonal iterations. Only the admitted-label comparator
-must agree with the independent order; arbitrary padded invalid labels
-are not assumed to agree. The finite table executes no unused entries.
+The independent exact height and strict growth are
+`hostIterationHeightEq` and `hostIteration_strict` in the host ordinary
+ordinal package. The optional finite-order bridge
+`iteratedPresentCode`, `iteratedHeight_lt_Z2` proves that the very same
+literal padded comparator has an accepted Z₂ well-ordering certificate
+and height below the calibrated Z₂ ordinal. No semantic proof-search or
+ordinal cutoff test appears in the typed G implementation.
 
-`normalizedLookupRep` identifies the actual bounded least-success
-operation with the original normalized branch index, not simply an
-arbitrary equivalent cofinal sequence. The canonical decorated tree
-has the exact independent successor/limit/cover descriptors
-(`canonicalDecorationMatches`, `canonicalTopMatches`,
-`collapseCoverStrict`).
-
-The actual selected class tree representation has value-normalizing
-local/global interfaces and an extensional selected L fold. The
-mathematical raw-code interpretation satisfies `interpCountableShape`
-by the literal seed, addition, collapse and reclassification equations,
-including the finite high diagonal. The exact selected
-`decorateRawRep` turns a represented matching countable class tree
-into its canonical normalized decorated J tree. The actual prepend
-lookup similarly preserves the shifted decorated representation under
-its explicit admitted-mask hypotheses (`prependLookupRep`).
-
-`pureGCourseFormation` and `pureGCoursePure` check the additive actual
-G implementation that captures one shared finite raw-entry step and
-uses the verified partial course-of-values combinator. The earlier
-inlined implementation remains unchanged. The independent ordinal
-calibration is unchanged. These local selected and mathematical
-theorems do not yet prove selected semantics of the entire generated
-package, collapseAt and finite raw-entry compiler; they are not an
-assertion of whole-term G iteration correctness.
-
-## Actual selected local runtime extension
-
-The base selected representation is generalized from typed occurrences to
-`RawOccurrences`, which records actual package values and the dependent child
-selected by each represented numeral. `Occurrences.toRaw` and its coercion
-preserve the original typed source interface as the special case with a
-representative-independent child. No unchecked typing assertion about arbitrary
-observational numeric representatives is used.
-
-The initial pure grade-zero index now has the full selected index-view
-representation (`omegaTypedSeedRep`): literal mask and padded comparator,
-coherent finite and limit decorated lookup, and exact cover. The normalized
-prepend view and packing/unpacking representation are exact.
-
-`collapseFoldSelected` and `collapseFoldSelectedAt` prove the actual four-handler
-Church collapse fold under the explicit operation laws `CollapseFields`,
-`HighPackRep`, and actual tag comparator. The retained high branch uses its
-original lexical pack-coordinate template, and the collapsed branch performs the
-actual finite diagonal. `LocalFoldRep` is the isolated lexical-fold contract
-used for subsequent transport induction.
-
-The generated node proofs expose actual tag, containment, index/child,
-record witness, direct zero/successor/numeric/add/high constructors, root
-extraction and exported fold projection. The actual dependent raw occurrence
-roster is reconstructed from the coherent decorated input and actual selected
-child callbacks. The local map and mutual-map proofs preserve the represented
-class tree under the explicitly stated lower transport/field and local fold
-contracts.
-
-These are strict local selected runtime theorems. They are not a claim that
-all generated seed/vector/extraction/pack-coordinate operations, the full
-finite raw-code interpreter, or unrestricted iteration of the typed G term
-have yet been proved semantically correct. The independent ordinary ordinal
-calibration remains unchanged.
+The older inlined `pureGClosed` is retained as a formation-checked
+implementation. The selected semantic and iteration results above apply
+specifically to `pureGCourseClosed`; no runtime equivalence of the two
+implementations is asserted.

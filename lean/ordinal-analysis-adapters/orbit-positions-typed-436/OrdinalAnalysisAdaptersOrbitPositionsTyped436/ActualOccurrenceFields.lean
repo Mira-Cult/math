@@ -6,9 +6,9 @@ set_option maxHeartbeats 2500000
 namespace NativeLongAsk.IterativeCollapseTerms.Abstract
 open NativeLongAsk.OrderSemantic.OrbitPosition
 open IterativeCollapseTypes NativeLazyReceipt NativeQuery.NativeSelectedSemantics
-variable {I : Index} (C : CoherentTags I) (q : Nat→Nat→Nat) (g : Nat) (e : Encoding I) (S : ImmediateSuccessors C)
+variable {I : Index} (C : CoherentTags I) (q : Nat→Nat→Nat) (g : Nat) (R : Nat→Nat→Nat) (e : Encoding I) (S : ImmediateSuccessors C)
 variable (hq : HasTagCover C q) (wf : WellFounded (@beforeTag I))
-local notation "sys" => actualOccurrences C q g e S hq
+local notation "sys" => actualOccurrences C q g R e S hq
 
 theorem actualNodeValue (o : (sys).Occ) : Value ((sys).package o) := o.witness.value
 

@@ -101,9 +101,9 @@ theorem generatedLimitContains (a : Nat) (cover labels : Nat→Nat) (k c f : Ter
 
 def generatedContainsAnswer : JAnswer g U where
   kind := UG _ _
-  leaf := generatedLeafHandler valid before
-  succ := generatedSuccHandler valid before
-  limit := generatedLimitHandler valid before
+  leaf := (generatedLeafHandler valid before).term
+  succ := (generatedSuccHandler valid before).term
+  limit := (generatedLimitHandler valid before).term
   leafValue := .lam _ _
   succValue := .lam _ _
   limitValue := .lam _ _

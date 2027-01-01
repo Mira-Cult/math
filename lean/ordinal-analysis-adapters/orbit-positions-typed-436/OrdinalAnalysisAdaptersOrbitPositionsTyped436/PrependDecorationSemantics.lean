@@ -97,9 +97,9 @@ theorem prependLimitLaw (a : Nat) (cover : Nat→Nat) (children : Nat→Decorate
 
 def prependAnswer (g : Nat) : JAnswer g J where
   kind := JG _ _
-  leaf := prependLeafHandler
-  succ := prependSuccHandler
-  limit := prependLimitHandler
+  leaf := (prependLeafHandler (g:=g)).term
+  succ := (prependSuccHandler (g:=g)).term
+  limit := (prependLimitHandler (g:=g)).term
   leafValue := .lam _ _
   succValue := .lam _ _
   limitValue := .lam _ _

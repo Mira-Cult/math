@@ -43,9 +43,9 @@ theorem generatedLimitIndex (a : Nat) (cover : Nat→Nat) (d : Nat→Decorated) 
 
 def generatedIndexAnswer : JAnswer g U where
   kind := UG _ _
-  leaf := generatedLeafHandler valid before
-  succ := generatedSuccHandler valid before
-  limit := generatedLimitHandler valid before
+  leaf := (generatedLeafHandler valid before).term
+  succ := (generatedSuccHandler valid before).term
+  limit := (generatedLimitHandler valid before).term
   leafValue := .lam _ _
   succValue := .lam _ _
   limitValue := .lam _ _
