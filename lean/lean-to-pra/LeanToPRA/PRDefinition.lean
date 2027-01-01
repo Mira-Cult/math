@@ -1,0 +1,175 @@
+import LeanToPRA.NatProof
+set_option autoImplicit false
+namespace LeanToPRA.PRDefinition
+open Aperture.PRA Aperture.Bridge Aperture.Code
+open Lean Meta Elab Command Term
+
+/-- A piece of compiled standard arithmetic, with its independently
+computed host meaning and actual PR evaluation correctness. -/
+structure StandardProgram (n : Nat) where
+  program : PR n
+  meaning : (Fin n→Nat)→Nat
+  correct : ∀ v,program.eval v=meaning v
+
+def StandardProgram.projection {n : Nat} (i : Fin n) : StandardProgram n :=
+  ⟨.proj i,fun v=>v i,fun _=>rfl⟩
+def StandardProgram.literal (n k : Nat) : StandardProgram n :=
+  ⟨constant k,fun _=>k,runConstant k⟩
+
+def StandardProgram.applyOperation {n m : Nat} {host : (Fin m→Nat)→Nat}
+    (d : ModelOperation naturalRepresentation m host)
+    (ps : Fin m→StandardProgram n) : StandardProgram n where
+  program:=.comp d.program (fun i=>(ps i).program)
+  meaning:=fun v=>host (fun i=>(ps i).meaning v)
+  correct:=by
+    intro v
+    change d.program.eval (fun i=>(ps i).program.eval v)=host (fun i=>(ps i).meaning v)
+    have e : (fun i=>(ps i).program.eval v)=(fun i=>(ps i).meaning v) :=
+      funext fun i=>(ps i).correct v
+    rw [e]
+    let w:=fun i=>(ps i).meaning v
+    have c:=d.exactStandard w
+    have q:=d.exactProgram Nat w
+    change d.read Nat w=host w at c
+    change d.read Nat w=d.program.eval w at q
+    exact q.symm.trans c
+
+theorem StandardProgram.recEval {n : Nat} (b : StandardProgram n)
+    (s : StandardProgram (n+2)) (v : Fin n→Nat) (k : Nat) :
+    (PR.recN b.program s.program).eval (push k v)=
+    Nat.rec (b.meaning v) (fun i acc=>s.meaning (push acc (push i v))) k := by
+  change Nat.rec (motive:=fun _=>Nat) (b.program.eval v)
+    (fun i acc=>s.program.eval (push acc (push i v))) k=_
+  induction k with
+  | zero=>exact b.correct v
+  | succ k ih=>
+    change s.program.eval (push (Nat.rec (motive:=fun _=>Nat) (b.program.eval v)
+      (fun i acc=>s.program.eval (push acc (push i v))) k) (push k v)) =
+      s.meaning (push (Nat.rec (motive:=fun _=>Nat) (b.meaning v)
+      (fun i acc=>s.meaning (push acc (push i v))) k) (push k v))
+    rw [ih,s.correct]
+
+/-- Capture only the parameters actually used by the recursive body.
+Unneeded arguments must not be retained in the recursive state: doing so
+would prevent literal computation-rule comparison of successive calls. -/
+def StandardProgram.recursion {n k : Nat} (b : StandardProgram k)
+    (s : StandardProgram (k+2)) (major : StandardProgram n)
+    (captures : Fin k→StandardProgram n) : StandardProgram n where
+  program:=.comp (.recN b.program s.program)
+    (push major.program (fun i=>(captures i).program))
+  meaning:=fun v=>
+    let w:=fun i=>(captures i).meaning v
+    Nat.rec (b.meaning w) (fun i acc=>s.meaning (push acc (push i w))) (major.meaning v)
+  correct:=by
+    intro v
+    change (PR.recN b.program s.program).eval
+      (fun i=>(push major.program (fun j=>(captures j).program) i).eval v)=_
+    have e : (fun i=>(push major.program (fun j=>(captures j).program) i).eval v)=
+        push (major.meaning v) (fun i=>(captures i).meaning v) := by
+      funext i
+      exact Fin.cases (major.correct v) (fun j=>(captures j).correct v) i
+    rw [e,StandardProgram.recEval]
+
+/-- Construct a fully explicit finite vector in the original PR syntax. -/
+private def vector (xs : Array (TSyntax `term)) : MetaM (TSyntax `term) := do
+  let mut v ← `(Fin.elim0)
+  for x in xs.toList.reverse do v ← `(Aperture.PRA.push $x $v)
+  pure v
+
+private def proj (n i : Nat) : MetaM (TSyntax `term) :=
+  `((StandardProgram.projection ⟨$(quote i),by decide⟩ : StandardProgram $(quote n)))
+
+/-- Reflect a transparent ordinary Nat definition made of registered PR
+operations, numerals, projections, composition and nondependent Nat.rec.
+The generated dictionary is subsequently proved in Lean, with exact
+standard interpretation at the source definition; syntax inspection alone
+does not constitute that proof. -/
+private partial def reflect (xs : Array Expr) (e : Expr) : MetaM (TSyntax `term) := do
+  let e := e.headBeta
+  if let some i := xs.toList.idxOf? e then return ← proj xs.size i
+  if let some n ← getNatValue? e then return ← `(StandardProgram.literal $(quote xs.size) $(quote n))
+  let args:=e.getAppArgs
+  let head:=e.getAppFn.constName?
+  let mapped := match head with
+    | some ``HAdd.hAdd=>some ``Nat.add
+    | some ``HSub.hSub=>some ``Nat.sub
+    | _=>head
+  if let some source:=mapped then
+    if let some r:=(NatProof.availableOperations (←getEnv)).find? (fun r=>r.source==source) then
+      let inputs:=args.extract (args.size-r.arity) args.size
+      unless ← isDefEq e (mkAppN (mkConst source) inputs) do
+        throwError "PR definition: noncanonical overloaded operation {e}"
+      let ps←inputs.mapM (reflect xs)
+      let vs←vector ps
+      let d:=mkIdent r.dictionary
+      return ← `((StandardProgram.applyOperation $d $vs : StandardProgram $(quote xs.size)))
+  if head==some ``Nat.rec || head==some ``Nat.recAux then
+    unless args.size==4 do throwError "PR definition: unexpected recursor application"
+    let motive:=args[0]!
+    let captured:=xs.filter fun x=>
+      args[1]!.containsFVar x.fvarId! || args[2]!.containsFVar x.fvarId!
+    let base←reflect captured args[1]!
+    let step←withLocalDeclD `i (mkConst ``Nat) fun i=>do
+      unless ← isDefEq ((mkApp motive i).headBeta) (mkConst ``Nat) do
+        throwError "PR definition: recursion motive is not the constant Nat type"
+      withLocalDeclD `acc (mkConst ``Nat) fun acc=>
+        reflect (#[acc,i]++captured) ((mkAppN args[2]! #[i,acc]).headBeta)
+    let major←reflect xs args[3]!
+    let cs←captured.mapM (reflect xs)
+    let v←vector cs
+    return ← `((StandardProgram.recursion $base $step $major $v : StandardProgram $(quote xs.size)))
+  throwError "PR definition: unsupported source expression {e}; use explicit primitive recursion or a registered PR operation"
+
+private def compileOperation (decl : Name) : CommandElabM Name := do
+  if let some r:=(NatProof.availableOperations (←getEnv)).find? (fun r=>r.source==decl) then
+    return r.dictionary
+  let (arity,program)←liftTermElabM do
+    let ci←getConstInfo decl
+    let some body:=ci.value? (allowOpaque:=false) |
+      throwError "PR definition: source definition body unavailable"
+    forallTelescope ci.type fun xs ty=>do
+      unless ← isDefEq ty (mkConst ``Nat) do throwError "PR definition: Nat result required"
+      for x in xs do unless ← isDefEq (←inferType x) (mkConst ``Nat) do
+        throwError "PR definition: Nat inputs required"
+      pure (xs.size,←reflect xs ((mkAppN body xs).headBeta))
+  let certifiedName:=decl.appendAfter "_pra_standard"
+  let cid:=mkIdent ((Name.str .anonymous "_root_")++certifiedName)
+  elabCommand (← `(def $cid : StandardProgram $(quote arity) := $program))
+  let c:=mkIdent certifiedName
+  let programName:=decl.appendAfter "_pra_program"
+  let pid:=mkIdent ((Name.str .anonymous "_root_")++programName)
+  elabCommand (← `(def $pid : PR $(quote arity) := ($c).program))
+  let p:=mkIdent programName
+  let sourceId:=mkIdent decl
+  let args←(List.range arity).toArray.mapM fun i=>`(v $(quote i))
+  let host←`(fun v : Fin $(quote arity)→Nat=>$sourceId $args*)
+  let dict:=decl.appendAfter "_pra_dictionary"
+  let did:=mkIdent ((Name.str .anonymous "_root_")++dict)
+  elabCommand (← `(def $did : LeanToPRA.ModelOperation LeanToPRA.naturalRepresentation $(quote arity) $host where
+    program := $p
+    read := fun _ _ v=>eval $p v
+    exactProgram := by intro M _ _ v; rfl
+    exactStandard := by
+      intro v
+      change ($c).program.eval v=_
+      rw [($c).correct]
+      rfl))
+  if (←get).messages.hasErrors then
+    throwError "PR definition: exact standard representation proof failed; supply a checked operation dictionary"
+  let dictId:=mkIdent dict
+  elabCommand (← `(pra_register_nat_operation $sourceId using $dictId))
+  pure (decl.appendAfter "_pra_operation")
+
+def backend : LeanToCalculus.Backend where
+  name:=`PRA.NatOperation
+  compile:=compileOperation
+
+elab "pra_compile_nat_operation " source:ident : command => do
+  let decl←resolveGlobalConstNoOverload source
+  let _←LeanToCalculus.runWith backend decl (fun env n=>
+    LeanToCalculus.sourceAttribute.hasTag env n &&
+      match env.find? n with
+      | some (.defnInfo _)=>true
+      | _=>false)
+
+end LeanToPRA.PRDefinition

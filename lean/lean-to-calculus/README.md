@@ -26,3 +26,11 @@ been compiled. For a concrete backend see the sibling `lean-to-pra`.
 Build and test: `lake --wfail build LeanToCalculus +LeanToCalculus.Tests`.
 The test imports the public root and instantiates a non-numerical target
 representation, as well as checked transport composition.
+
+Backends with different supported source declaration classes can use
+`runWith backend root select` to choose the requested dependency subgraph.
+The explicit root is still always compiled and the unselected frontier is
+reported. The original `run` API retains its default selection of all
+`@[calculus_source]` tagged declarations. For example, a proof compiler
+and an operation-definition compiler can share the engine without treating
+a tagged function body as a theorem.

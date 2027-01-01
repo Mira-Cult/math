@@ -67,9 +67,12 @@ structure Backend where
 entries are scoped by backend and immutable source declaration name.
 An exception identifies the actual failed source and leaves no fake
 artifact entry. The unselected frontier remains explicit. -/
-def run (b : Backend) (root : Name) : CommandElabM (Array Artifact × Plan) := do
+def runWith (b : Backend) (root : Name)
+    (select : Environment→Name→Bool) :
+    CommandElabM (Array Artifact × Plan) := do
   unless (← getEnv).contains root do throwError "Unknown source declaration {root}"
-  let p := plan (← getEnv) root
+  let env ← getEnv
+  let p := plan env root (select env)
   let mut results := #[]
   for source in p.order do
     if let some a := cached (← getEnv) b.name source then
@@ -84,5 +87,9 @@ def run (b : Backend) (root : Name) : CommandElabM (Array Artifact × Plan) := d
       modifyEnv (artifactCache.addEntry · a)
       results := results.push a
   return (results,p)
+
+/-- Default dependency-tag behavior, kept as the original API. -/
+def run (b : Backend) (root : Name) : CommandElabM (Array Artifact × Plan) :=
+  runWith b root (fun env=>sourceAttribute.hasTag env)
 
 end LeanToCalculus

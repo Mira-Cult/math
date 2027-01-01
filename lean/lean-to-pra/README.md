@@ -203,7 +203,11 @@ pra_compile_nat_certificate twiceUnfold
 
 The ordinary Nat frontend also recognizes the original `Aperture.Bridge.test`
 and `Aperture.Code.unary` evaluations of a named closed PR program. Dynamic
-program-valued arguments are not yet supported by this frontend.
+program-valued arguments are not yet supported by this frontend. The original
+`Aperture.Batch.encode` Cantor pairing is built in, and `Aperture.KB.pack
+[x,y,...]` accepts explicit finite lists of represented Nat expressions
+using the actual canonical packed-list construction. Arbitrary list-valued
+variables are not silently encoded.
 
 ## Constructive compact proof certificates
 
@@ -289,3 +293,80 @@ lake --wfail build LeanToPRA +LeanToPRA.Tests \
   +LeanToPRA.OperationRegistrationTests +LeanToPRA.NatCertificateTests \
   +LeanToPRA.RunPlusAcceptance
 ```
+
+
+## Automatic PR definition compilation
+
+The operation compiler can lower ordinary transparent Nat definitions without
+a manually supplied PR dictionary:
+
+```lean
+import LeanToPRA
+
+@[calculus_source] def triple (x : Nat) : Nat := x+x+x
+@[calculus_source] def repeated (x n : Nat) : Nat :=
+  Nat.rec 0 (fun _ acc=>acc+x) n
+
+def composed (x n : Nat) : Nat := triple (repeated x n)
+pra_compile_nat_operation composed
+#check composed_pra_program
+#check composed_pra_operation
+
+theorem repeatedZero (x : Nat) : repeated x 0=0 := rfl
+theorem repeatedStep (x n : Nat) :
+    repeated x (n+1)=repeated x n+x := rfl
+pra_compile_nat_computation repeatedZero
+pra_compile_nat_computation repeatedStep
+
+theorem reuse (x n : Nat) :
+    repeated x (n+1)=repeated x n+x := repeatedStep x n
+pra_compile_nat_certificate reuse
+```
+
+The definition compiler follows tagged operation dependencies through the
+generic engine's backend-specific `runWith` selection. It constructs a
+`StandardProgram` from original PR constructors and a checked correctness
+law at each projection, numeral, registered operation application and
+constant-result Nat.rec. Only the free parameters genuinely captured by
+the recursive body enter the recursion state. The resulting
+`_pra_program` is the actual original PR AST; the coherent operation
+dictionary derives its exact standard source semantics from the structural
+proof and its arbitrary-model interpretation from the actual program. No
+standard-model truth is used as a proof of arbitrary-model equality.
+
+This frontend recognizes explicit nondependent `Nat.rec` and `Nat.recAux`
+and registered operations. General well-founded recursion, arbitrary
+higher-type arguments, and the equation compiler's general `Nat.brecOn`
+course-of-values encoding are not accepted automatically. Such a source
+operation can instead use an independently checked PR dictionary when one
+exists, as with the canonical pairing program. A negative regression
+checks unsupported strong recursion does not acquire a cache entry.
+
+For a source reflexivity proof whose equal terms evaluate differently in
+an arbitrary model until PR computation rules are applied,
+`pra_compile_nat_computation` inspects that reflexivity constructor and
+reifies its exact source statement. It then independently certifies the
+result using actual local PR computation rules and derives its model
+theorem by soundness. The zero and successor equations above need actual
+computation and are not merely quoted syntactic reflexivity: their accepted
+tables have 24 and 84 rows (293 and 986 tokens). The downstream proof-body
+compiler reuses the successor table as a checked dependency.
+
+The separate explicit `pra_certify_nat_computation` command requests a
+direct checked computational proof of a named source equation. It does
+not claim to reconstruct an arbitrary supplied source proof body. In the
+original PA reflection adapter, `tests/LeanToPRAComputationAcceptance.lean`
+uses this operation on the existing theorem
+`OrdinalAnalysis.PAReflection.packedTwoExact (x y) :
+  test packedTwo x y = pack [x,y]`. The output is 181 actual original rule
+rows, 2,073 tokens, 4,990 portable UTF-8 bytes. The additional arithmetic
+instance at `x+1,y+2` is compiled by actual theorem-call inspection and
+its compact dependency is substituted directly, producing the same 181
+rows and 2,091 tokens (5,017 bytes). Both exact accepted object judgments
+and their arbitrary-model readback are checked. The optional integration
+fixture is compiled with the Lean-to-PRA and PA reflection package objects
+on the Lean import path; the core Lean-to-PRA library does not depend on
+the ordinal-analysis adapter.
+
+All core operation and proof tests are included in
+`lake --wfail build LeanToPRA +LeanToPRA.Tests`.

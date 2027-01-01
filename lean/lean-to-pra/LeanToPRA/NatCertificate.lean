@@ -202,22 +202,13 @@ below. Using eval for data does not introduce a native-decide axiom. -/
 private unsafe def emitTokensImpl (e : Expr) : MetaM (List Nat) :=
   evalExpr (List Nat) (mkApp (mkConst ``List [Level.zero]) (mkConst ``Nat)) e
 @[implemented_by emitTokensImpl]
-private opaque emitTokens (e : Expr) : MetaM (List Nat)
+opaque emitTokens (e : Expr) : MetaM (List Nat)
 
-private def compileArtifact (decl : Name) : CommandElabM Name := do
-  let target := decl.appendAfter "_nat_pra"
-  let targetId := mkIdent target
-  let model := decl.appendAfter "_nat_model"
-  let j ← `((⟨[],($targetId).formula⟩ : Judgment))
-  let stream ← liftTermElabM do
-    let recipe ← do
-      let ci ← getConstInfo model
-      let some body := ci.value? (allowOpaque:=true) |
-        throwError "Compact PRA: model proof body unavailable"
-      forallTelescope ci.type fun bs _ => proofRows (bs.extract 3 bs.size) ((mkAppN body bs).headBeta)
-    let e ← elabTerm (← `(encodePacked (produce $recipe $j))) (some (mkApp (mkConst ``List [Level.zero]) (mkConst ``Nat)))
-    synthesizeSyntheticMVarsNoPostponing
-    emitTokens (←instantiateMVars e)
+/-- Materialize untrusted generated token data and check it against an
+independently provided exact target judgment. Shared by constructive
+frontends. -/
+def emitCertificate (decl : Name) (j : TSyntax `term) (stream : List Nat) :
+    CommandElabM Name := do
   let ts := decl.appendAfter "_nat_tokens"
   let tsName := mkIdent ((Name.str .anonymous "_root_") ++ ts)
   let tok := quote stream
@@ -238,13 +229,29 @@ private def compileArtifact (decl : Name) : CommandElabM Name := do
   logInfo m!"Nat proof → constructive compact certificate {artifact}; {stream.length} tokens"
   pure artifact
 
+private def compileArtifact (decl : Name) : CommandElabM Name := do
+  let target := decl.appendAfter "_nat_pra"
+  let targetId := mkIdent target
+  let model := decl.appendAfter "_nat_model"
+  let j ← `((⟨[],($targetId).formula⟩ : Judgment))
+  let stream ← liftTermElabM do
+    let recipe ← do
+      let ci ← getConstInfo model
+      let some body := ci.value? (allowOpaque:=true) |
+        throwError "Compact PRA: model proof body unavailable"
+      forallTelescope ci.type fun bs _ => proofRows (bs.extract 3 bs.size) ((mkAppN body bs).headBeta)
+    let e ← elabTerm (← `(encodePacked (produce $recipe $j))) (some (mkApp (mkConst ``List [Level.zero]) (mkConst ``Nat)))
+    synthesizeSyntheticMVarsNoPostponing
+    emitTokens (←instantiateMVars e)
+  emitCertificate decl j stream
+
 def backend : LeanToCalculus.Backend where
   name := `PRA.NatCertificate
   compile := compileArtifact
 
 elab "pra_compile_nat_certificate " source:ident : command => do
   let decl ← resolveGlobalConstNoOverload source
-  let _ ← LeanToCalculus.run LeanToPRA.NatProof.backend decl
-  let _ ← LeanToCalculus.run backend decl
+  let _ ← LeanToCalculus.runWith LeanToPRA.NatProof.backend decl LeanToPRA.NatProof.selectProof
+  let _ ← LeanToCalculus.runWith backend decl LeanToPRA.NatProof.selectProof
 
 end LeanToPRA.NatCertificate

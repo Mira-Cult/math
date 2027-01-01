@@ -6,3 +6,5 @@ import LeanToPRA.Representation
 import LeanToPRA.Certificates
 import LeanToPRA.NatProof
 import LeanToPRA.NatCertificate
+import LeanToPRA.PRDefinition
+import LeanToPRA.ComputationProof

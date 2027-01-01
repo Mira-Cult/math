@@ -15,6 +15,21 @@ theorem at2PlusE {M : Type} [Ops M] (x y : M) :
 theorem at2MinusE {M : Type} [Ops M] (x y : M) :
     at2 minus x y=y ⊖ₚ x := rfl
 
+/-- Original Cantor pairing as a represented binary Nat operation. -/
+def pairingDictionary : ModelOperation naturalRepresentation 2
+    (fun v=>Aperture.Batch.encode (v 0) (v 1)) where
+  program:=Aperture.Code.pair (.proj 0) (.proj 1)
+  read:=fun _ _ v=>eval (Aperture.Code.pair (.proj 0) (.proj 1)) v
+  exactProgram:=by intro M _ _ v; rfl
+  exactStandard:=by
+    intro v
+    change (Aperture.Code.pair (.proj 0) (.proj 1)).eval v=_
+    rw [runPair]
+    rfl
+
+def pairRead {M : Type} [Ops M] (x y : M) : M :=
+  pairingDictionary.read M (push x (push y Fin.elim0))
+
 /-- A source-symbol dictionary records the actual source constant, model
 operation, finite arity and a checked standard-meaning declaration.
 The compiler's output is additionally checked in all PRA models. -/
@@ -28,7 +43,8 @@ structure OperationRule where
 def operations : Array OperationRule := #[
   ⟨``Nat.add,``NatOperations.addRead,2,``NatOperations.addition⟩,
   ⟨``Nat.sub,``NatOperations.subRead,2,``NatOperations.subtraction⟩,
-  ⟨``Nat.succ,``NatOperations.succRead,1,``NatOperations.successor⟩]
+  ⟨``Nat.succ,``NatOperations.succRead,1,``NatOperations.successor⟩,
+  ⟨``Aperture.Batch.encode,``pairRead,2,``pairingDictionary⟩]
 
 /-- Additional concrete operation dictionaries are stored persistently. Every
 registration constructs a checked dictionary at precisely the source constant
@@ -105,6 +121,19 @@ private partial def quoteNat (xs : Array Expr) (ns : Array (TSyntax `ident)) (e 
   if let some i := indexed xs e then return ⟨ns[i]!.raw⟩
   let args := e.getAppArgs
   let head := e.getAppFn.constName?
+  if head==some ``Aperture.KB.pack then
+    /- Only a finite syntactic list is accepted here. It is the original
+    canonical pack, not an encoding of an arbitrary Lean list function. -/
+    let rec packList (l : Expr) : MetaM (TSyntax `term) := do
+      let l←whnf l
+      let as:=l.getAppArgs
+      if l.getAppFn.isConstOf ``List.nil then `(Aperture.PRA.Z)
+      else if l.getAppFn.isConstOf ``List.cons then
+        let a←quoteNat xs ns as[1]!
+        let b←packList as[2]!
+        `(Aperture.PRA.S (pairRead $a $b))
+      else throwError "Nat proof compiler: pack requires an explicit finite list of represented terms"
+    return ←packList args[0]!
   /- These are the original standard evaluators of a fixed PR program,
   not arbitrary functions of Nat. Their model versions have exactly the
   same program and input order. -/
@@ -220,7 +249,7 @@ private partial def quoteProof (xs : Array Expr) (ns : Array (TSyntax `ident)) (
       `($f _ $as*)
   | none => throwError "Nat proof compiler: unsupported proof expression {pr}"
 
-private def sourceShape (source : Name) :
+def sourceShape (source : Name) :
     MetaM (Array (TSyntax `ident) × TSyntax `term) := do
   let info ← getConstInfo source
   forallTelescope info.type fun xs body => do
@@ -272,9 +301,17 @@ def backend : LeanToCalculus.Backend where
       throwError "Nat proof compiler: artifact contains unsupported axioms {axioms}"
     pure target
 
+/-- Tagged ordinary arithmetic theorems are proof dependencies; tagged
+primitive-recursive definitions belong to the separate operation backend. -/
+def selectProof (env : Environment) (n : Name) : Bool :=
+  LeanToCalculus.sourceAttribute.hasTag env n &&
+    match env.find? n with
+    | some (.thmInfo _)=>true
+    | _=>false
+
 elab "pra_compile_nat " source:ident : command => do
   let decl ← resolveGlobalConstNoOverload source
-  let (results,p) ← LeanToCalculus.run backend decl
+  let (results,p) ← LeanToCalculus.runWith backend decl selectProof
   for r in results do logInfo m!"Nat proof → PRA: {r.source} → {r.target}"
   logInfo m!"Selected declarations: {p.order.size}; unselected frontier: {p.frontier.size}"
 
