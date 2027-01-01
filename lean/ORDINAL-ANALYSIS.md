@@ -1,22 +1,61 @@
 # Reusable Lean proof theory and ordinal analysis
 
-The [218 individually named capability contracts and theory matrix](ordinal-analysis-adapters/GRANULAR_MATRIX.md) give the precise API and scoped evidence. The accompanying [research edition](../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/README.md) explains the mathematical distinctions.
+The [individually named capability contracts and theory matrix](ordinal-analysis-adapters/GRANULAR_MATRIX.md) give the precise API and scoped evidence. The accompanying [research edition](../notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/README.md) explains the mathematical distinctions.
 
 These packages provide small reusable interfaces, calculi, proof-building tools, and concrete ordinal-analysis witnesses. They are independent of the research papers' larger source-proof printer and historical proof archives. The generic ordinal-analysis library imports no concrete calculus or ordinal system.
 
-## Getting started
+## Getting started: bring your own order
 
-Clone this repository, install Elan, and build from the selected package directory with its `lean-toolchain`. For a new local Lake project, add a dependency such as:
+The neutral core has no declared third-party Lake dependencies and imports no concrete calculus. You can develop a notation or a new analysis in a separate project. The following minimal client uses Lean 4.36.0, the core's checked-in toolchain.
+
+In an empty project, put `leanprover/lean4:v4.36.0` in `lean-toolchain` and create `lakefile.toml`:
 
 ```toml
+name = "ordinal_analysis_client"
 [[require]]
 name = "ordinal_analysis"
-path = "/path/to/math/lean/ordinal-analysis"
+git = "https://github.com/Mira-Cult/math.git"
+rev = "2130e93c65f54201fda240bea97c6a7c7f12b0ad"
+subDir = "lean/ordinal-analysis"
 ```
 
-Then import `OrdinalAnalysis` in Lean. For a concrete system, depend on its own package. Do not copy library files into a project or mix their relocated declarations with the same historical flat proof archive in one Lean environment.
+Create `Example.lean`:
 
-The PA, L2, Buchholz, PA analysis, LogicCommon and neutral OrdinalAnalysis packages target Lean 4.33.1. The other packages here target 4.36.0. Neutral sources such as LogicCommon and OrdinalAnalysis are compiled with the requesting toolchain. Build in separate working trees for the two compiler versions; do not share compiled .olean files between versions.
+```lean
+import OrdinalAnalysis.Capability.Notation
+open OrdinalAnalysis
+
+def myOrder : Order Nat where
+  legal n := n % 2 = 0
+  before := Nat.lt
+
+theorem myWF : Capability.Notation.WellFoundedSpec myOrder :=
+  WellFoundedSpec.ofAmbient Nat.lt_wfRel.wf
+
+theorem myCompare : Capability.Notation.ComparisonCheckExact myOrder
+    (fun a b => decide (a < b)) := by
+  intro a b _ _
+  simp [myOrder]
+
+example : ¬ Capability.Notation.ComparisonCheckExact myOrder
+    (fun a b => decide (a ≤ b)) := by
+  intro h
+  simpa [myOrder] using h 0 0 (by rfl) (by rfl)
+```
+
+Run:
+
+```sh
+lake update --keep-toolchain
+lake --wfail build +OrdinalAnalysis.Capability.Notation:olean
+lake --wfail env lean --trust=0 -DwarningAsError=true Example.lean
+```
+
+The legal terms here are even natural numbers. The first theorem proves host well-foundedness, the second verifies exact strict comparison on legal inputs, and the final theorem rules out the proposed non-strict comparison. This is a deliberately small example of authoring two independent capability witnesses rather than claiming a complete ordinal analysis. The example was checked in a fresh client with a local copy of the exact pinned public core sources, a one-package Lake manifest and no Mathlib or theory adapters. It does not establish a primitive-recursive comparator certificate, a proof inside PRA, or a theory calibration.
+
+For local development, clone the repository and replace the git dependency fields with `path = "/path/to/math/lean/ordinal-analysis"`. You can then import `OrdinalAnalysis` for the complete neutral API. Concrete systems live in their own adapter packages; select those only as needed. Do not copy individual library files or mix relocated declarations with the historical flat proof archive in one Lean environment.
+
+Use the toolchain specified by the selected package's `lean-toolchain`. The neutral core is checked with 4.36.0 in the example above; older developments may require a different toolchain. Keep separate build directories for different compiler versions rather than sharing `.olean` files.
 
 ## Package entry points
 
@@ -31,6 +70,9 @@ The PA, L2, Buchholz, PA analysis, LogicCommon and neutral OrdinalAnalysis packa
 | [ordinal-analysis](ordinal-analysis/lakefile.toml) | `OrdinalAnalysis` | Independent typed capabilities and registry |
 | [arithmetic-coding](arithmetic-coding/lakefile.toml) | `ArithmeticCoding` | Primitive recursion, pairing and word coding |
 | [pra-logic](pra-logic/lakefile.toml) | `PRALogic` | Actual free-variable object PRA, model semantics; optional automation (`PRALogic.Automation`) |
+| [lean-to-calculus](lean-to-calculus/README.md) | `LeanToCalculus` | Theory-neutral proof compilation engine and representation dictionaries |
+| [lean-to-pra](lean-to-pra/README.md) | `LeanToPRA` | Checked model quotation and supported ordinary Lean Nat proof compilation, including compact executable PRA certificates |
+| [lean-to-stock](lean-to-stock/README.md) | `LeanToStock` | Verified fallback transport from PRA into the original Stock calculus (derivability) |
 | [arithmetic-calculus](arithmetic-calculus/lakefile.toml) | `ArithmeticCalculus` | Typed finite-order source calculus, executable admission |
 | [proof-plans](proof-plans/lakefile.toml) | `ProofPlans` | Typed proof skeletons that compute exact open obligations |
 | [arithmetic-proof-plans](arithmetic-proof-plans/lakefile.toml) | `ArithmeticProofPlans` | Source rules and proof-plan templates |
