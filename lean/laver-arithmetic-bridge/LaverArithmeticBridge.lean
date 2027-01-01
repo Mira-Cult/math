@@ -56,8 +56,9 @@ import NativeSemanticSafeLift
 import NativeStaircaseLift
 import NativeUpperDependencyAudit
 
-/-! Complete current algebraic ordinal-analysis audit surface. Import only a specific endpoint for smaller clients. -/
 import NativeProofReaderSuspension
 import NativeGradeTypingBridge
 import NativeDependencyWellFounded
 import NativeProofReaderGrade
+
+/-! Complete current algebraic ordinal-analysis audit surface. Import only a specific endpoint for smaller clients. -/

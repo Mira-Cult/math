@@ -4,34 +4,11 @@ open Bridge Code
 
 variable {M : Type} [Ops M] [Model M] {k : Nat}
 
-def run (u : PR 1) (n s : M) := at2 (iterate u) n s
-
-omit [Model M] in
-@[pra_eval] theorem iterE (u : PR 1) (n z : M) : at2 (iterate u) n z = run u n z := rfl
-
-@[pra_eval] theorem runZ (u : PR 1) (s : M) : run u Z s = s := by
-  unfold run at2 iterate
-  rw [Equations.recZ,Equations.proj]; rfl
-
-@[pra_eval] theorem runS (u : PR 1) (i s : M) : run u (S i) s = at1 u (run u i s) := by
-  unfold run at2 iterate
-  rw [Equations.recS,oneE,Equations.proj]; rfl
-
-theorem runPlus (u : PR 1) (i j s : M) :
-    run u (i ⊕ₚ j) s = run u j (run u i s) := by
-  refine Model.induction (fun n => run u (i ⊕ₚ n) s = run u n (run u i s)) (by pra_matrix) ?_ ?_ j
-  · rw [addZ,runZ]
-  · intro n ih; rw [addS,runS,ih,runS u n]
-
-theorem runStable {u : PR 1} {s : M} (h : at1 u s = s) (n : M) : run u n s = s := by
-  refine Model.induction (fun i => run u i s = s) (by pra_matrix) (runZ _ _) ?_ n
-  intro i ih; rw [runS,ih,h]
-
-theorem pad {u : PR 1} {s t n m : M} (h : run u n s = t)
-    (frozen : at1 u t = t) (more : n ≤ₚ m) : run u m s = t := by
-  have e := runPlus u n (m ⊖ₚ n) s
-  rw [invSub _ _ more,h,runStable frozen] at e
-  exact e
+/-! The primitive-recursive iteration interface is shared with every
+PRA model. In particular only the canonical Packed.iterE rewrite is
+registered; duplicate iteration definitions interfere with the
+pra_eval normal form. -/
+export Packed (run iterE runZ runS runPlus runStable pad)
 
 theorem skipEq (a u v : M) :
     at1 skip (pairN (consN a u) (consN a v)) = pairN u v := by
