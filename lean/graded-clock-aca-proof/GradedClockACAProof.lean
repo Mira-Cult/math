@@ -3,3 +3,5 @@ import GradedClockACAProof.RelationFullInduction
 import GradedClockACAProof.ArrowFloorLiteral
 import GradedClockACAProof.ArrowFloorACA
 import GradedClockACAProof.ArrowFloorProgressive
+
+import GradedClockACAProof.GeneralUpper

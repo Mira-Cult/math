@@ -45,6 +45,13 @@ well-foundedness. See [proved obstructions](OBSTRUCTIONS.md) and
 [scope-specific research questions](COVERAGE_ASSESSMENT.md) (historical
 estimates, not the current matrix).
 
+
+The [closed-opening board adapter](closed-opening-pi11-436/README.md) gives
+an accepted literal Π¹₁-CA₀ well-ordering proof for the exact all-play
+numerical order at every fixed external level and width. Its named-base
+`ObjectWF` witness includes the literal comparator's meaning; it is not
+a uniform object assertion over all levels and widths.
+
 ## Standard systems and representations
 
 | Analysis | Main verified interfaces |
