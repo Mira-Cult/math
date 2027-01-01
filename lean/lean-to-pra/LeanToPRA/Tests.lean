@@ -8,6 +8,7 @@ import LeanToPRA.PRDefinitionTests
 import LeanToPRA.ProducerSharingTests
 import LeanToPRA.MultiplicationTests
 import LeanToPRA.ConditionalTests
+import LeanToPRA.BrecTests
 
 set_option autoImplicit false
 namespace LeanToPRA.Tests

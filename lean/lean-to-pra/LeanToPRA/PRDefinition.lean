@@ -90,6 +90,21 @@ def StandardProgram.ifLe {n : Nat} (x y a b : StandardProgram n) : StandardProgr
     rw [runLt,y.correct,x.correct,b.correct,a.correct]
     split <;> split <;> omega
 
+/-- The equation compiler's course-of-values recursor reduces to ordinary
+primitive recursion when its step inspects only the immediately previous
+value. The tail-independence obligation is a real Lean proof. -/
+theorem immediateBrec (F : (n : Nat) → Nat.below (motive:=fun _=>Nat) n → Nat)
+    (b : Nat) (s : Nat→Nat→Nat)
+    (h0 : F 0 PUnit.unit=b)
+    (hS : ∀ n a (t : Nat.below (motive:=fun _=>Nat) n),F n.succ ⟨a,t⟩=s n a)
+    (n : Nat) : Nat.brecOn (motive:=fun _=>Nat) n F=Nat.rec (motive:=fun _=>Nat) b s n := by
+  induction n with
+  | zero => exact h0
+  | succ n ih =>
+    change F n.succ (Nat.brecOn.go (motive:=fun _=>Nat) n F)=s n (Nat.rec (motive:=fun _=>Nat) b s n)
+    rw [←ih]
+    exact hS n _ _
+
 /-- Construct a fully explicit finite vector in the original PR syntax. -/
 private def vector (xs : Array (TSyntax `term)) : MetaM (TSyntax `term) := do
   let mut v ← `(Fin.elim0)
@@ -107,6 +122,9 @@ does not constitute that proof. -/
 private partial def reflect (xs : Array Expr) (e : Expr) : MetaM (TSyntax `term) := do
   let e := e.headBeta
   if let .letE _ _ value body _ := e then return ← reflect xs (body.instantiate1 value)
+  if let .proj .. := e then
+    let w ← withReducible (whnf e)
+    if w != e then return ← reflect xs w
   if let some i := xs.toList.idxOf? e then return ← proj xs.size i
   if let some n ← getNatValue? e then return ← `(StandardProgram.literal $(quote xs.size) $(quote n))
   let args:=e.getAppArgs
@@ -137,6 +155,9 @@ private partial def reflect (xs : Array Expr) (e : Expr) : MetaM (TSyntax `term)
     | some ``HAdd.hAdd=>some ``Nat.add
     | some ``HSub.hSub=>some ``Nat.sub
     | some ``HMul.hMul=>some ``Nat.mul
+    | some ``HPow.hPow=>some ``Nat.pow
+    | some ``HMod.hMod=>some ``Nat.mod
+    | some ``HDiv.hDiv=>some ``Nat.div
     | _=>head
   if let some source:=mapped then
     if let some r:=(NatProof.availableOperations (←getEnv)).find? (fun r=>r.source==source) then
@@ -147,6 +168,28 @@ private partial def reflect (xs : Array Expr) (e : Expr) : MetaM (TSyntax `term)
       let vs←vector ps
       let d:=mkIdent r.dictionary
       return ← `((StandardProgram.applyOperation $d $vs : StandardProgram $(quote xs.size)))
+  if head==some ``Nat.brecOn then
+    unless args.size==3 do throwError "PR definition: unexpected equation-compiler recursor"
+    let motive:=args[0]!
+    let body:=args[2]!
+    let captured:=xs.filter fun x=>body.containsFVar x.fvarId!
+    let b←withReducible (whnf (mkAppN body #[mkNatLit 0,mkConst ``PUnit.unit [Level.succ Level.zero]]))
+    let base←reflect captured b
+    let step←withLocalDeclD `i (mkConst ``Nat) fun i=>do
+      unless ← isDefEq ((mkApp motive i).headBeta) (mkConst ``Nat) do
+        throwError "PR definition: course-of-values result is not the constant Nat type"
+      withLocalDeclD `acc (mkConst ``Nat) fun acc=>do
+        let below:=mkApp2 (mkConst ``Nat.below [Level.succ Level.zero]) motive i
+        withLocalDeclD `tail below fun tail=>do
+          let pair←mkAppM ``PProd.mk #[acc,tail]
+          let e←withReducible (whnf (mkAppN body #[mkApp (mkConst ``Nat.succ) i,pair]))
+          -- Tail is deliberately not a represented variable. Any nontrivial
+          -- access to older recursive results is rejected here.
+          reflect (#[acc,i]++captured) e
+    let major←reflect xs args[1]!
+    let cs←captured.mapM (reflect xs)
+    let v←vector cs
+    return ← `((StandardProgram.recursion $base $step $major $v : StandardProgram $(quote xs.size)))
   if head==some ``Nat.rec || head==some ``Nat.recAux then
     unless args.size==4 do throwError "PR definition: unexpected recursor application"
     let motive:=args[0]!
@@ -197,7 +240,11 @@ private def compileOperation (decl : Name) : CommandElabM Name := do
       intro v
       change ($c).program.eval v=_
       rw [($c).correct]
-      rfl))
+      first
+      | rfl
+      | symm
+        delta $sourceId
+        apply immediateBrec <;> intros <;> rfl))
   if (←get).messages.hasErrors then
     throwError "PR definition: exact standard representation proof failed; supply a checked operation dictionary"
   let dictId:=mkIdent dict

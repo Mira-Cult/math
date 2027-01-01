@@ -136,8 +136,8 @@ equational Nat theorems, reconstructing each supported inference in an
 arbitrary PRA model. Its initial operation dictionary is generic in the
 represented source type and carries actual PR programs, exact
 arbitrary-model readback, and standard representation meaning.
-Nat addition, multiplication, truncated subtraction, successor and pairing
-are concrete instances.
+Nat addition, multiplication, exponentiation, division, remainder, truncated
+subtraction, successor, predecessor and pairing are concrete instances.
 
 ```lean
 import LeanToPRA
@@ -337,8 +337,9 @@ standard-model truth is used as a proof of arbitrary-model equality.
 This frontend recognizes explicit nondependent `Nat.rec` and `Nat.recAux`
 and registered operations, local `let` bindings and nondependent `if` expressions
 whose condition is ordinary Nat equality or order. General well-founded recursion, arbitrary
-higher-type arguments, and the equation compiler's general `Nat.brecOn`
-course-of-values encoding are not accepted automatically. Such a source
+higher-type arguments, and arbitrary access to earlier recursive results are not accepted automatically.
+The equation compiler's `Nat.brecOn` encoding is supported when its step depends
+only on the immediately preceding result; the kernel checks this restriction. Such a source
 operation can instead use an independently checked PR dictionary when one
 exists, as with the canonical pairing program. A negative regression
 checks unsupported strong recursion does not acquire a cache entry.
@@ -436,8 +437,8 @@ pra_compile_nat_operation cappedProduct
 ```
 
 The multiplication program is the original primitive recursion already used
-by the finite-graph encoding. It now lives in the reusable operation
-dictionary, with exact all-model zero, successor, commutativity,
+by the finite-graph encoding. Its numerical implementation now lives in
+`ArithmeticCoding.NumericOperations`, with exact all-model zero, successor, commutativity,
 associativity and distributivity laws; the old graph name is an alias.
 The definition compiler lowers ordinary equality, strict inequality and
 weak inequality tests to the original `eqIf` and `ltIf` PR programs.
@@ -461,3 +462,48 @@ certified with `pra_certify_nat_computation`. The computation frontend
 checks the exact newly reified formula against the existing proof artifact
 before reusing it; it creates the independent compact certificate only once.
 The regression calls the computation command twice and checks cache reuse.
+
+## Ordinary recursive definitions and full basic arithmetic
+
+One-step structural recursion written with Lean's ordinary equation syntax
+is accepted, not just an explicit recursor:
+
+```lean
+import LeanToPRA
+
+def sumTo : Nat → Nat
+| 0 => 0
+| n+1 => sumTo n+n
+
+pra_compile_nat_operation sumTo
+
+theorem sumToStep (n : Nat) : sumTo (n+1)=sumTo n+n := rfl
+pra_compile_nat_computation sumToStep
+#check sumToStep_nat_certificate.derives
+```
+
+The compiler inspects the actual equation compiler's `Nat.brecOn` body.
+For an immediate-predecessor step it constructs an ordinary original PR
+recursion, and Lean checks the axiom-free `immediateBrec` lemma, including
+the equality of the step for every older-results tail. Access to an earlier
+recursive value is not silently dropped: the negative two-predecessor
+regression is rejected and acquires no cache entry. The source sum equation
+at zero has 190 proof tokens, its successor equation 727, and a separate
+ordinary proof reuses the latter 727-token checked certificate.
+
+The general product, power and quotient PR programs and their exact host
+evaluation laws are in the independent arithmetic-coding module
+`ArithmeticCoding.NumericOperations`. Division and remainder include
+the Lean natural-number convention at divisor zero. The reusable model
+operation dictionary also provides all-model arithmetic laws, including
+division and remainder by zero and exponentiation at zero/successor.
+A real ordinary definition mixing power, predecessor, remainder and division
+is compiled and evaluates to 3 and 7 at the two test inputs (one with divisor
+zero). The exact compact power-zero, zero-dividend and predecessor-successor
+certificates contain respectively 364, 233 and 402 tokens. These are original
+object proof rows, not a host computation oracle.
+
+When a source proof uses definitional equality between `n+1` and
+`n.succ`, the compiler retains the original quoted PR expression and
+transports the model equality using checked arithmetic laws. This avoids
+requiring those two terms to be definitionally equal in every PRA model.

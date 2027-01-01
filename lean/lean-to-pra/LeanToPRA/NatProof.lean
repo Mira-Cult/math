@@ -43,6 +43,10 @@ structure OperationRule where
 def operations : Array OperationRule := #[
   ⟨``Nat.add,``NatOperations.addRead,2,``NatOperations.addition⟩,
   ⟨``Nat.mul,``NatOperations.mulRead,2,``NatOperations.multiplication⟩,
+  ⟨``Nat.pow,``NatOperations.powRead,2,``NatOperations.exponentiation⟩,
+  ⟨``Nat.mod,``NatOperations.modRead,2,``NatOperations.remainderOperation⟩,
+  ⟨``Nat.div,``NatOperations.divRead,2,``NatOperations.quotientOperation⟩,
+  ⟨``Nat.pred,``NatOperations.predRead,1,``NatOperations.predecessor⟩,
   ⟨``Nat.sub,``NatOperations.subRead,2,``NatOperations.subtraction⟩,
   ⟨``Nat.succ,``NatOperations.succRead,1,``NatOperations.successor⟩,
   ⟨``Aperture.Batch.encode,``pairRead,2,``pairingDictionary⟩]
@@ -115,6 +119,10 @@ def lemmaRules : Array (Name × Name) := #[
   (``Nat.mul_zero,``NatOperations.mulReadRightZ),(``Nat.mul_succ,``NatOperations.mulReadRightS),
   (``Nat.mul_comm,``NatOperations.mulReadComm),(``Nat.mul_assoc,``NatOperations.mulReadAssoc),
   (``Nat.add_mul,``NatOperations.mulReadAdd),(``Nat.mul_add,``NatOperations.mulReadAddRight),
+  (``Nat.pow_zero,``NatOperations.powReadZero),(``Nat.pow_succ,``NatOperations.powReadSucc),
+  (``Nat.zero_mod,``NatOperations.modReadZeroLeft),(``Nat.mod_zero,``NatOperations.modReadZeroRight),
+  (``Nat.zero_div,``NatOperations.divReadZeroLeft),(``Nat.div_zero,``NatOperations.divReadZeroRight),
+  (``Nat.pred_zero,``NatOperations.predReadZero),(``Nat.pred_succ,``NatOperations.predReadSucc),
   (``Nat.sub_self,``subSelf),(``Nat.sub_zero,``subZ),
   (``Nat.zero_sub,``subZero)]
 
@@ -162,6 +170,9 @@ private partial def quoteNat (xs : Array Expr) (ns : Array (TSyntax `ident)) (e 
     | some ``HAdd.hAdd => some ``Nat.add
     | some ``HSub.hSub => some ``Nat.sub
     | some ``HMul.hMul => some ``Nat.mul
+    | some ``HPow.hPow => some ``Nat.pow
+    | some ``HMod.hMod => some ``Nat.mod
+    | some ``HDiv.hDiv => some ``Nat.div
     | _ => head
   if let some source := mapped then
     if let some r := (availableOperations (←getEnv)).find? (fun r=>r.source==source) then
@@ -294,7 +305,16 @@ private def sourceData (source : Name) :
     let lhs ← quoteNat xs ns as[1]!
     let rhs ← quoteNat xs ns as[2]!
     let prop ← `($lhs = $rhs)
-    let proof ← quoteProof xs ns (mkAppN value xs)
+    let rawProof ← quoteProof xs ns (mkAppN value xs)
+    -- Nat's definitional equality may identify n+1 with n.succ while
+    -- their literal PR model interpretations need an arithmetic proof.
+    -- Preserve the exact quoted statement and use only verified
+    -- all-model arithmetic equations for this final transport.
+    let proof ← `(by
+      first
+      | exact $rawProof
+      | simpa only [NatOperations.addReadE,NatOperations.subReadE,
+          NatOperations.succReadE,at2PlusE,at2MinusE,lit,addZ,addS,subZ,subS] using $rawProof)
     pure (ns,prop,proof)
 
 def backend : LeanToCalculus.Backend where

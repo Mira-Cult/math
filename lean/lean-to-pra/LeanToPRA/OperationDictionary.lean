@@ -1,4 +1,5 @@
 import LeanToPRA.Representation
+import ArithmeticCoding.NumericOperations
 import PRALogic.ModelAutomation.PackedArithmetic
 
 /-! A represented source operation has both its exact standard graph
@@ -36,44 +37,131 @@ def subtraction : ModelOperation naturalRepresentation 2 (fun v=>v 0-v 1) where
     change test minus (v 1) (v 0)=_
     exact runMinus _ _
 
-def productProgram : PR 2 := .recN .zero (add (.proj 0) (.proj 2))
+abbrev productProgram := Aperture.Code.productProgram
 
-theorem productProgramExact (a b : Nat) : test productProgram a b=a*b := by
-  induction a with
-  | zero=>exact (Nat.zero_mul b).symm
-  | succ a ih =>
-    change (add (.proj (0:Fin 3)) (.proj 2)).eval (cons (test productProgram a b) (cons a (cons b Fin.elim0)))=_
-    rw [runAdd]
-    change test productProgram a b+b=_
-    rw [ih,Nat.succ_mul]
+theorem productProgramExact (a b : Nat) : test productProgram a b=a*b :=
+  Aperture.Code.productProgramExact a b
 
-/-- The original recursive multiplication program is shared with graph
-encodings; the represented operation is not a host arithmetic oracle. -/
-def multiplication : ModelOperation naturalRepresentation 2 (fun v=>v 0*v 1) where
-  program := productProgram
-  read := fun _ _ v=>eval productProgram v
+/-- Turn an actual binary PR implementation and its proved standard
+semantics into the coherent numeric operation dictionary. -/
+def binaryDictionary (p : PR 2) (f : Nat→Nat→Nat)
+    (correct : ∀ x y, test p x y=f x y) :
+    ModelOperation naturalRepresentation 2 (fun v=>f (v 0) (v 1)) where
+  program := p
+  read := fun _ _ v=>eval p v
   exactProgram := by intro M _ _ v; rfl
   exactStandard := by
     intro v
     have h : (push (v 0) (push (v 1) Fin.elim0))=v := by
       funext i
       exact Fin.cases rfl (fun j=>Fin.cases rfl (fun k=>k.elim0) j) i
-    change productProgram.eval v=_
+    change p.eval v=_
     rw [←h]
-    exact productProgramExact _ _
+    exact correct _ _
+
+def multiplication : ModelOperation naturalRepresentation 2 (fun v=>v 0*v 1) :=
+  binaryDictionary productProgram Nat.mul productProgramExact
+
+def remainderOperation : ModelOperation naturalRepresentation 2 (fun v=>v 0%v 1) :=
+  binaryDictionary remainder Nat.mod runRem
+
+def quotientOperation : ModelOperation naturalRepresentation 2 (fun v=>v 0/v 1) :=
+  binaryDictionary quotientProgram Nat.div quotientProgramExact
+
+def exponentiation : ModelOperation naturalRepresentation 2 (fun v=>v 0^v 1) :=
+  binaryDictionary (two powerProgram (.proj 1) (.proj 0)) Nat.pow (by
+    intro x n
+    unfold test
+    rw [runTwo]
+    exact powerProgramExact n x)
+
+def predecessor : ModelOperation naturalRepresentation 1 (fun v=>(v 0).pred) where
+  program := pred
+  read := fun _ _ v=>P (v 0)
+  exactProgram := by
+    intro M _ _ v
+    unfold P at1
+    congr 1
+    funext i
+    exact Fin.cases rfl (fun j=>j.elim0) i
+  exactStandard := by
+    intro v
+    change unary pred (v 0)=(v 0).pred
+    rw [runPred]
+    cases v 0 <;> rfl
+
+def predRead {M : Type} [Ops M] (x : M) : M := P x
+theorem predReadZero {M : Type} [Ops M] [Model M] : predRead (Z:M)=Z := predZ
+theorem predReadSucc {M : Type} [Ops M] [Model M] (x:M) : predRead (S x)=x := predS x
+def modRead {M : Type} [Ops M] (x y : M) : M := at2 remainder x y
+def divRead {M : Type} [Ops M] (x y : M) : M := at2 quotientProgram x y
+def powRead {M : Type} [Ops M] (x y : M) : M := at2 (two powerProgram (.proj 1) (.proj 0)) x y
 
 def mulRead {M : Type} [Ops M] (x y : M) : M := at2 productProgram x y
 
 theorem mulReadZ {M : Type} [Ops M] [Model M] (y : M) :
     mulRead Z y=Z := by
-  unfold mulRead at2 productProgram
+  unfold mulRead at2 productProgram Aperture.Code.productProgram
   rw [Equations.recZ,Equations.zero]
 
 theorem mulReadS {M : Type} [Ops M] [Model M] (x y : M) :
     mulRead (S x) y=mulRead x y ⊕ₚ y := by
-  unfold mulRead at2 productProgram
+  unfold mulRead at2 productProgram Aperture.Code.productProgram
   rw [Equations.recS,addE,Equations.proj,Equations.proj]
   rfl
+
+theorem powReadBase {M : Type} [Ops M] [Model M] (x y:M) :
+    powRead x y=at2 powerProgram y x := by
+  unfold powRead at2
+  rw [twoE,Equations.proj,Equations.proj]
+  rfl
+
+theorem powReadZero {M : Type} [Ops M] [Model M] (x:M) :
+    powRead x Z=lit 1 := by
+  rw [powReadBase]
+  unfold at2 powerProgram
+  rw [Equations.recZ,constE]
+
+theorem powReadSucc {M : Type} [Ops M] [Model M] (x y:M) :
+    powRead x (S y)=mulRead (powRead x y) x := by
+  rw [powReadBase,powReadBase]
+  unfold at2 powerProgram mulRead
+  rw [Equations.recS,twoE,Equations.proj,Equations.proj]
+  rfl
+
+theorem modReadZeroLeft {M : Type} [Ops M] [Model M] (x:M) :
+    modRead Z x=Z := by
+  unfold modRead at2 remainder
+  rw [Equations.recZ,Equations.zero]
+
+theorem divReadZeroLeft {M : Type} [Ops M] [Model M] (x:M) :
+    divRead Z x=Z := by
+  unfold divRead at2 quotientProgram
+  rw [Equations.recZ,Equations.zero]
+
+section
+variable {M : Type} [Ops M] [Model M]
+attribute [local instance] Classical.propDecidable
+theorem modReadSucc (x y:M) :
+    modRead (S x) y=if S (modRead x y)=y then Z else S (modRead x y) := by
+  unfold modRead at2 remainder
+  simp only [Equations.recS,Packed.eqIfE',incE,Equations.proj,Equations.zero]
+  rfl
+
+theorem modReadZeroRight (x:M) : modRead x Z=x := by
+  refine Model.induction (fun i=>modRead i Z=i) (by unfold modRead; pra_matrix) (modReadZeroLeft _) ?_ x
+  intro i ih;rw [modReadSucc,ih,ite_eq_right (Equations.nz _)]
+
+theorem divReadSucc (x y:M) :
+    divRead (S x) y=if modRead (S x) y=Z then S (divRead x y) else divRead x y := by
+  unfold divRead at2 quotientProgram modRead
+  simp only [Equations.recS,Packed.eqIfE',twoE,incE,Equations.proj,Equations.zero]
+  rfl
+
+theorem divReadZeroRight (x:M) : divRead x Z=Z := by
+  refine Model.induction (fun i=>divRead i Z=Z) (by unfold divRead; pra_matrix) (divReadZeroLeft _) ?_ x
+  intro i ih;rw [divReadSucc,modReadZeroRight,ite_eq_right (Equations.nz _),ih]
+end
 
 section
 variable {M : Type} [Ops M] [Model M]
@@ -128,7 +216,17 @@ theorem succReadE {M : Type} [Ops M] (x : M) : succRead x=S x := rfl
 
 #print axioms addition
 #print axioms subtraction
+#print axioms binaryDictionary
 #print axioms multiplication
+#print axioms exponentiation
+#print axioms quotientOperation
+#print axioms remainderOperation
+#print axioms predecessor
+#print axioms powReadSucc
+#print axioms modReadZeroLeft
+#print axioms divReadZeroLeft
+#print axioms modReadZeroRight
+#print axioms divReadZeroRight
 #print axioms mulReadZ
 #print axioms mulReadS
 #print axioms mulReadComm
