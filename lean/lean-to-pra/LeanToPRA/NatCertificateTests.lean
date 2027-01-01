@@ -56,7 +56,7 @@ end LeanToPRA.NatCertificateTests
 
 namespace LeanToPRA.NatCertificateTests
 open Lean Elab Command
-theorem semanticOnly (x y : Nat) : x+y=y+x := Nat.add_comm x y
+theorem semanticOnly (x y : Nat) : x*y=y*x := Nat.mul_comm x y
 pra_compile_nat semanticOnly
 run_cmd do
   let decl := `LeanToPRA.NatCertificateTests.semanticOnly

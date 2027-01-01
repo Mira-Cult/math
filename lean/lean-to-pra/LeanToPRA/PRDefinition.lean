@@ -1,5 +1,6 @@
 import LeanToPRA.NatProof
 import PRALogic.TwoHistory
+import PRALogic.FiniteWindow
 set_option autoImplicit false
 namespace LeanToPRA.PRDefinition
 open Aperture.PRA Aperture.Bridge Aperture.Code
@@ -34,6 +35,14 @@ def StandardProgram.applyOperation {n m : Nat} {host : (Fin m→Nat)→Nat}
     change d.read Nat w=host w at c
     change d.read Nat w=d.program.eval w at q
     exact q.symm.trans c
+
+/-- Literal model readback of a composed registered operation. -/
+theorem StandardProgram.applyOperationRead {n m:Nat}{host:(Fin m→Nat)→Nat}
+    (d:ModelOperation naturalRepresentation m host)(ps:Fin m→StandardProgram n)
+    {M:Type}[Ops M][Model M] (v:Fin n→M):
+    eval (StandardProgram.applyOperation d ps).program v=d.read M (fun i=>eval (ps i).program v):=by
+  change eval (.comp d.program (fun i=>(ps i).program)) v=_
+  rw [Equations.comp,d.exactProgram]
 
 theorem StandardProgram.recEval {n : Nat} (b : StandardProgram n)
     (s : StandardProgram (n+2)) (v : Fin n→Nat) (k : Nat) :
@@ -121,6 +130,46 @@ def StandardProgram.twoRecursion {n k : Nat} (b0 b1 : StandardProgram k)
     rw [e]
     exact congrArg Prod.fst (StandardProgram.twoEval b0 b1 s _ _)
 
+/-- Host semantics of the decoded newest-first finite-window state. -/
+def windowMeaning {w k:Nat} (b:Fin (w+1)→StandardProgram k)
+    (s:StandardProgram ((w+1)+(k+1))) (v:Fin k→Nat) (n:Nat):Fin (w+1)→Nat :=
+  Nat.rec (motive:=fun _=>Fin (w+1)→Nat) (fun j=>(b j).meaning v)
+    (fun i r=>push (s.meaning (FiniteWindow.args r i v)) (fun j=>r j.castSucc)) n
+
+theorem StandardProgram.windowEval {w k:Nat} (b:Fin (w+1)→StandardProgram k)
+    (s:StandardProgram ((w+1)+(k+1))) (v:Fin k→Nat) (n:Nat):
+    FiniteWindow.values (M:=Nat) (fun j=>(b j).program) s.program n v=windowMeaning b s v n:=by
+  induction n with
+  | zero =>
+    change FiniteWindow.values (M:=Nat) (fun j=>(b j).program) s.program Z v=_
+    rw [FiniteWindow.valuesZero]
+    funext j
+    exact (b j).correct v
+  | succ n ih =>
+    change FiniteWindow.values (M:=Nat) (fun j=>(b j).program) s.program (S n) v=_
+    rw [FiniteWindow.valuesSucc,ih]
+    change push (s.program.eval (FiniteWindow.args (windowMeaning b s v n) n v)) _=_
+    rw [s.correct]
+    rfl
+
+def StandardProgram.windowRecursion {w n k:Nat} (b:Fin (w+1)→StandardProgram k)
+    (s:StandardProgram ((w+1)+(k+1))) (major:StandardProgram n)
+    (captures:Fin k→StandardProgram n):StandardProgram n where
+  program:=.comp (FiniteWindow.output (fun j=>(b j).program) s.program)
+    (push major.program (fun i=>(captures i).program))
+  meaning:=fun v=>windowMeaning b s (fun i=>(captures i).meaning v) (major.meaning v) (Fin.last w)
+  correct:=by
+    intro v
+    change (FiniteWindow.output (fun j=>(b j).program) s.program).eval
+      (fun i=>(push major.program (fun j=>(captures j).program) i).eval v)=_
+    have e : (fun i=>(push major.program (fun j=>(captures j).program) i).eval v)=
+        push (major.meaning v) (fun i=>(captures i).meaning v) := by
+      funext i
+      exact Fin.cases (major.correct v) (fun j=>(captures j).correct v) i
+    rw [e]
+    change eval (FiniteWindow.output (fun j=>(b j).program) s.program) (push (major.meaning v) (fun i=>(captures i).meaning v))=_
+    rw [FiniteWindow.outputRead,StandardProgram.windowEval]
+
 /-- Exact first-order comparison choices compile to existing primitive
 recursive arithmetic instructions, not a Boolean oracle. -/
 def StandardProgram.ifEq {n : Nat} (x y a b : StandardProgram n) : StandardProgram n where
@@ -198,6 +247,80 @@ theorem twoBrecProgram {k : Nat} (F : (n : Nat) → Nat.below (motive:=fun _=>Na
     (n : Nat) : Nat.brecOn (motive:=fun _=>Nat) n F=(twoMeaning b0 b1 s v n).1 :=
   twoBrec F (b0.meaning v) (b1.meaning v) (fun i a b=>s.meaning (push a (push b (push i v)))) h0 h1 hS n
 
+/-- Reconstruct exactly a finite newest-first prefix of the dependent
+`Nat.below` value, retaining the older tail as an opaque parameter. -/
+def belowPrefix : (w n:Nat)→(Fin w→Nat)→Nat.below (motive:=fun _=>Nat) n→
+    Nat.below (motive:=fun _=>Nat) (n+w)
+  | 0,_,_,t=>t
+  | w+1,n,r,t=>⟨r 0,belowPrefix w n (fun j=>r j.succ) t⟩
+
+noncomputable def belowState (F:(n:Nat)→Nat.below (motive:=fun _=>Nat) n→Nat):
+    (n:Nat)→Nat.below (motive:=fun _=>Nat) n
+  | 0=>PUnit.unit
+  | n+1=>Nat.brecOn.go (motive:=fun _=>Nat) n F
+
+theorem belowStateSucc (F:(n:Nat)→Nat.below (motive:=fun _=>Nat) n→Nat)(n:Nat):
+    belowState F n.succ=⟨Nat.brecOn (motive:=fun _=>Nat) n F,belowState F n⟩:=by
+  cases n <;> rfl
+
+theorem brecState (F:(n:Nat)→Nat.below (motive:=fun _=>Nat) n→Nat)(n:Nat):
+    Nat.brecOn (motive:=fun _=>Nat) n F=F n (belowState F n):=by
+  cases n <;> rfl
+
+theorem belowStatePrefix (F:(n:Nat)→Nat.below (motive:=fun _=>Nat) n→Nat)
+    (w n:Nat):
+    belowState F (n+w)=belowPrefix w n
+      (fun j=>Nat.brecOn (motive:=fun _=>Nat) (n+(w-1-j.val)) F) (belowState F n):=by
+  induction w with
+  | zero=>rfl
+  | succ w ih=>
+    change belowState F (n+w).succ=_
+    rw [belowStateSucc,belowPrefix,ih]
+    congr 1
+    congr 1
+    funext j
+    congr 1
+    simp only [Fin.val_succ]
+    omega
+
+/-- A bounded window source proof uses only the literal initial values
+and a step independent of all entries outside this finite prefix.
+The theorem is uniform in the external width and captured environment. -/
+theorem windowBrecProgram {w k:Nat} (F:(n:Nat)→Nat.below (motive:=fun _=>Nat) n→Nat)
+    (b:Fin (w+1)→StandardProgram k)(s:StandardProgram ((w+1)+(k+1)))(v:Fin k→Nat)
+    (h0:∀ j:Fin (w+1),Nat.brecOn (motive:=fun _=>Nat) (w-j.val) F=(b j).meaning v)
+    (hS:∀ n (r:Fin (w+1)→Nat) (t:Nat.below (motive:=fun _=>Nat) n),
+      F (n+(w+1)) (belowPrefix (w+1) n r t)=s.meaning (FiniteWindow.args r n v))
+    (n:Nat):Nat.brecOn (motive:=fun _=>Nat) n F=windowMeaning b s v n (Fin.last w):=by
+  have eq (n:Nat):windowMeaning b s v n=fun j=>Nat.brecOn (motive:=fun _=>Nat) (n+(w-j.val)) F:=by
+    induction n with
+    | zero=>
+      funext j
+      change (b j).meaning v=Nat.brecOn (motive:=fun _=>Nat) (0+(w-j.val)) F
+      rw [Nat.zero_add]
+      exact (h0 j).symm
+    | succ n ih=>
+      funext j
+      change push (s.meaning (FiniteWindow.args (windowMeaning b s v n) n v))
+        (fun j=>windowMeaning b s v n j.castSucc) j=_
+      rw [ih]
+      refine Fin.cases ?_ (fun j=>?_) j
+      · change s.meaning (FiniteWindow.args (fun j=>Nat.brecOn (motive:=fun _=>Nat) (n+(w-j.val)) F) n v)=
+          Nat.brecOn (motive:=fun _=>Nat) (n.succ+(w-(0:Fin (w+1)).val)) F
+        have hn:n.succ+(w-(0:Fin (w+1)).val)=n+(w+1):=by simp;omega
+        rw [hn,brecState,belowStatePrefix]
+        exact (hS n _ _).symm
+      · change Nat.brecOn (motive:=fun _=>Nat) (n+(w-j.castSucc.val)) F=
+          Nat.brecOn (motive:=fun _=>Nat) (n.succ+(w-j.succ.val)) F
+        congr 1
+        simp only [Fin.val_castSucc,Fin.val_succ]
+        have h:=j.isLt
+        omega
+  rw [eq]
+  change Nat.brecOn (motive:=fun _=>Nat) n F=Nat.brecOn (motive:=fun _=>Nat) (n+(w-(Fin.last w).val)) F
+  have z:n+(w-(Fin.last w).val)=n:=by simp
+  rw [z]
+
 /-- Construct a fully explicit finite vector in the original PR syntax. -/
 private def vector (xs : Array (TSyntax `term)) : MetaM (TSyntax `term) := do
   let mut v ← `(Fin.elim0)
@@ -206,6 +329,59 @@ private def vector (xs : Array (TSyntax `term)) : MetaM (TSyntax `term) := do
 
 private def proj (n i : Nat) : MetaM (TSyntax `term) :=
   `((StandardProgram.projection ⟨$(quote i),by decide⟩ : StandardProgram $(quote n)))
+
+/-- Additional search fuel, in candidate widths, beyond the finite
+syntactic size of the equation-compiler body. There is no theorem-level
+window-size bound. -/
+register_option pra.windowExtraFuel : Nat := {
+  defValue := 0
+  descr := "Extra candidate widths for statically finite Nat.brecOn lookback inference" }
+
+private partial def localNatVector (n:Nat)(xs:Array Expr)(f:Array Expr→MetaM (TSyntax `term)):
+    MetaM (TSyntax `term) := do
+  if n=0 then f xs
+  else
+    withLocalDeclD (Name.mkSimple s!"history{xs.size}") (mkConst ``Nat) fun x=>
+      localNatVector (n-1) (xs.push x) f
+
+private def packBelow (xs:Array Expr)(tail:Expr):MetaM Expr := do
+  let mut r:=tail
+  for x in xs.toList.reverse do
+    r←mkAppM ``PProd.mk #[x,r]
+  pure r
+
+/-- Construct a dependent finite case proof of literal initial equations.
+Each case receives its exact dependent motive (not a syntactically
+generated nondependent lambda with implicit motive inference). -/
+private partial def finiteReflProof (ty:Expr):MetaM Expr := do
+  let ty←whnf (←instantiateMVars ty)
+  let .forallE name dom body bi:=ty | throwError "Expected a fixed finite initial-value goal"
+  unless dom.getAppFn.isConstOf ``Fin do throwError "Expected finite window index"
+  let width ← whnf (←instantiateMVars dom.getAppArgs.back!)
+  let some n←getNatValue? width | throwError "Window width is not a literal numeral: {width}"
+  withLocalDecl name bi dom fun j=>do
+    let goal:=body.instantiate1 j
+    if n=0 then
+      let proof←mkAppOptM ``Fin.elim0 #[some goal,some j]
+      return ←mkLambdaFVars #[j] proof
+    let motive:=Expr.lam name dom body bi
+    let app:=mkAppN (mkConst ``Fin.cases [Level.zero]) #[mkNatLit (n-1),motive]
+    let .forallE _ baseType _ _←whnf (←inferType app) | throwError "Expected initial-base premise"
+    let baseType←whnf baseType
+    unless baseType.getAppFn.isConstOf ``Eq do throwError "Expected a literal initial equality"
+    let refl←mkEqRefl baseType.getAppArgs[1]!
+    unless ← isDefEq (←inferType refl) baseType do
+      throwError "Initial window equality is not definitional: {baseType}"
+    let app:=mkApp app refl
+    let .forallE _ tailType _ _←whnf (←inferType app) | throwError "Expected finite-tail premise"
+    let rest←finiteReflProof tailType
+    mkLambdaFVars #[j] (mkAppN app #[rest,j])
+
+open Lean Elab Tactic in
+elab "pra_finite_init" : tactic => do
+  withMainContext do
+    let proof←finiteReflProof (←(←getMainGoal).getType)
+    closeMainGoal `pra_finite_init proof
 
 /-- Reflect a transparent ordinary Nat definition made of registered PR
 operations, numerals, projections, composition and nondependent Nat.rec.
@@ -287,25 +463,65 @@ private partial def reflect (xs : Array Expr) (e : Expr) : MetaM (TSyntax `term)
     catch _ => pure none
     if let some step:=immediate then
       return ← `((StandardProgram.recursion $base $step $major $v : StandardProgram $(quote xs.size)))
-    -- The sole additional supported history shape has two consecutive
-    -- values. A third or variable lookback leaves an unrepresented
-    -- tail in the expression and therefore fails reification.
-    let base1←withLocalDeclD `previous (mkConst ``Nat) fun a=>do
-      let pair←mkAppM ``PProd.mk #[a,mkConst ``PUnit.unit [Level.succ Level.zero]]
-      let e←withReducible (whnf (mkAppN body #[mkNatLit 1,pair]))
-      reflect captured e
-    let step←withLocalDeclD `i (mkConst ``Nat) fun i=>do
-      unless ← isDefEq ((mkApp motive i).headBeta) (mkConst ``Nat) do
-        throwError "PR definition: course-of-values result is not the constant Nat type"
-      withLocalDeclD `newer (mkConst ``Nat) fun a=>withLocalDeclD `older (mkConst ``Nat) fun b=>do
-        let below:=mkApp2 (mkConst ``Nat.below [Level.succ Level.zero]) motive i
-        withLocalDeclD `tail below fun tail=>do
-          let rest←mkAppM ``PProd.mk #[b,tail]
-          let state←mkAppM ``PProd.mk #[a,rest]
-          let n:=mkApp (mkConst ``Nat.succ) (mkApp (mkConst ``Nat.succ) i)
-          let e←withReducible (whnf (mkAppN body #[n,state]))
-          reflect (#[a,b,i]++captured) e
-    return ← `((StandardProgram.twoRecursion $base $base1 $step $major $v : StandardProgram $(quote xs.size)))
+    -- Preserve the optimized two-value representation when possible.
+    -- A larger fixed prefix is attempted only if this reification fails.
+    let two ← try
+      let base1←withLocalDeclD `previous (mkConst ``Nat) fun a=>do
+        let pair←mkAppM ``PProd.mk #[a,mkConst ``PUnit.unit [Level.succ Level.zero]]
+        let e←withReducible (whnf (mkAppN body #[mkNatLit 1,pair]))
+        reflect captured e
+      let step←withLocalDeclD `i (mkConst ``Nat) fun i=>do
+        unless ← isDefEq ((mkApp motive i).headBeta) (mkConst ``Nat) do
+          throwError "PR definition: course-of-values result is not the constant Nat type"
+        withLocalDeclD `newer (mkConst ``Nat) fun a=>withLocalDeclD `older (mkConst ``Nat) fun b=>do
+          let below:=mkApp2 (mkConst ``Nat.below [Level.succ Level.zero]) motive i
+          withLocalDeclD `tail below fun tail=>do
+            let rest←mkAppM ``PProd.mk #[b,tail]
+            let state←mkAppM ``PProd.mk #[a,rest]
+            let n:=mkApp (mkConst ``Nat.succ) (mkApp (mkConst ``Nat.succ) i)
+            let e←withReducible (whnf (mkAppN body #[n,state]))
+            reflect (#[a,b,i]++captured) e
+      pure (some (← `((StandardProgram.twoRecursion $base $base1 $step $major $v : StandardProgram $(quote xs.size)))))
+    catch _ => pure none
+    if let some two:=two then return two
+    -- Any larger fixed width uses the same packed vector compiler.
+    -- Scan the finite equation-compiler syntax for a sufficient
+    -- search budget; a caller may extend it for unusual helpers.
+    let extra:=pra.windowExtraFuel.get (←getOptions)
+    let bodySize:=body.sizeWithoutSharing
+    let codeSize←match body.getAppFn.constName? with
+      | some c=>do
+        let ci←getConstInfo c
+        pure (((ci.value? (allowOpaque:=false)).map (fun e=>e.sizeWithoutSharing)).getD 0)
+      | none=>pure 0
+    for width in List.range (bodySize+codeSize+extra+1) do
+      if width<3 then continue
+      let attempt←try
+        -- Initial values are actual finite source expressions, built
+        -- by applying the same course function to its prior values.
+        let mut raw : Array Expr := #[]
+        let mut initial : Array (TSyntax `term) := #[]
+        for j in List.range width do
+          let t←packBelow raw.reverse (mkConst ``PUnit.unit [Level.succ Level.zero])
+          let e←withReducible (whnf (mkAppN body #[mkNatLit j,t]))
+          let b←reflect captured e
+          raw:=raw.push e
+          initial:=initial.push b
+        let bvec←vector initial.reverse
+        let step←withLocalDeclD `i (mkConst ``Nat) fun i=>do
+          unless ←isDefEq ((mkApp motive i).headBeta) (mkConst ``Nat) do
+            throwError "PR definition: course-of-values result is not the constant Nat type"
+          localNatVector width #[] fun hs=>do
+            let below:=mkApp2 (mkConst ``Nat.below [Level.succ Level.zero]) motive i
+            withLocalDeclD `tail below fun tail=>do
+              let state←packBelow hs tail
+              let n:=(List.range width).foldl (fun x _=>mkApp (mkConst ``Nat.succ) x) i
+              let e←withReducible (whnf (mkAppN body #[n,state]))
+              reflect (hs++#[i]++captured) e
+        pure (some (← `((StandardProgram.windowRecursion $bvec $step $major $v : StandardProgram $(quote xs.size)))))
+      catch _=>pure none
+      if let some result:=attempt then return result
+    throwError "PR definition: could not certify a fixed finite history; dynamic or deeper unsupported access remains"
   if head==some ``Nat.rec || head==some ``Nat.recAux then
     unless args.size==4 do throwError "PR definition: unexpected recursor application"
     let motive:=args[0]!
@@ -365,7 +581,14 @@ private def compileOperation (decl : Name) : CommandElabM Name := do
         change $sourceId $args* = ($c).meaning v
         delta $sourceId
         unfold $c StandardProgram.twoRecursion
-        apply twoBrecProgram <;> intros <;> rfl))
+        apply twoBrecProgram <;> intros <;> rfl
+      | symm
+        change $sourceId $args* = ($c).meaning v
+        delta $sourceId
+        unfold $c StandardProgram.windowRecursion
+        apply windowBrecProgram
+        · pra_finite_init
+        · intros; rfl))
   if (←get).messages.hasErrors then
     throwError "PR definition: exact standard representation proof failed; supply a checked operation dictionary"
   let dictId:=mkIdent dict

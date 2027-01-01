@@ -3,6 +3,7 @@ import PRALogic.Compact
 import PRALogic.CompactReduction
 import PRALogic.CompactInstantiation
 import PRALogic.CompactLogic
+import PRALogic.CompactArithmetic
 set_option autoImplicit false
 namespace LeanToPRA.NatCertificate
 open Aperture.PRA.Object Aperture.PRA.Object.Certificates
@@ -284,6 +285,17 @@ private partial def proofRows (xs : Array Expr) (proof : Expr)
         set checkpoint
         logInfo "Compact PRA: local equational induction compilation fallback"
         `(computeInduction $g $fuel $p $t)
+    | some ``Aperture.PRA.addZero | some ``Aperture.PRA.addSucc
+    | some ``Aperture.PRA.addComm | some ``Aperture.PRA.addAssoc =>
+      let (name,arity) : Name × Nat := match proof.getAppFn.constName? with
+        | some ``Aperture.PRA.addZero => (``leftZeroTable,1)
+        | some ``Aperture.PRA.addSucc => (``leftSuccTable,2)
+        | some ``Aperture.PRA.addComm => (``addCommTable,2)
+        | _ => (``addAssocTable,3)
+      let table := mkIdent name
+      let as : Array (TSyntax `term) ← (args.extract (args.size-arity) args.size).mapM (fun e=>tmSyntax xs e)
+      let p ← fmSyntax xs (←inferType proof)
+      `(arithmeticFromTable $g $table [$as,*] $p)
     | some ``Aperture.PRA.addZ | some ``Aperture.PRA.addS
     | some ``Aperture.PRA.subZ | some ``Aperture.PRA.subS
     | some ``Aperture.PRA.predZ | some ``Aperture.PRA.predS =>
@@ -361,7 +373,7 @@ def emitCertificate (decl : Name) (j : TSyntax `term) (stream : List Nat) :
   let tsId := mkIdent ts
   let check := decl.appendAfter "_nat_accepted"
   let checkName := mkIdent ((Name.str .anonymous "_root_") ++ check)
-  elabCommand (← `(theorem $checkName : tokenCheckFor $tsId $j = true := by decide))
+  elabCommand (← `(theorem $checkName : tokenCheckFor $tsId $j = true := by rw [←tokenCheckForFast_eq]; decide))
   let artifact := decl.appendAfter "_nat_certificate"
   let name := mkIdent ((Name.str .anonymous "_root_") ++ artifact)
   let checkId := mkIdent check

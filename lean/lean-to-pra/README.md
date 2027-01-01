@@ -1,5 +1,7 @@
 # Lean to PRA
 
+[Quickstart: compile a theorem, a recursive function, and a finite-data encoding](QUICKSTART.md).
+
 A first practical backend for the theory-neutral `lean-to-calculus` engine.
 It imports the existing literal PRA object and quantified calculi; it does
 not redefine their proof rules or add a proof axiom.
@@ -487,8 +489,9 @@ For an immediate-predecessor step it constructs an ordinary original PR
 recursion, and Lean checks the axiom-free `immediateBrec` lemma, including
 the equality of the step for every older-results tail. The compiler tries this representation first.
 If reflection requires a second consecutive value, it attempts the explicit
-two-value packed-history construction described below; deeper or dynamic
-lookback is rejected and acquires no cache entry. The source sum equation
+two-value packed-history construction described below, and then the
+generic finite-window construction for any larger statically inferred
+width. Unsupported dynamic lookback is rejected and acquires no cache entry. The source sum equation
 at zero has 190 proof tokens, its successor equation 727, and a separate
 ordinary proof reuses the latter 727-token checked certificate.
 
@@ -588,12 +591,52 @@ both return `[0,1,1,2,3]`. The paired recurrence tests use the semantic
 proof-artifact backend; they do not claim a portable token certificate
 for the general pairing projection laws.
 
-The precise supported fallback has two initial expressions independent
-of the earlier-results tail, and a nondependent Nat step inspecting at
-most the two most recent recursive values. A three-predecessor definition
-and a dynamically indexed well-founded recursive definition remain actual
-negative regressions: neither is admitted or cached. No claim of general
-course-of-values or arbitrary well-founded recursion compilation is made.
+The optimized two-value fallback requires two initial expressions
+independent of the earlier-results tail and a nondependent Nat step
+inspecting at most the two most recent recursive values. Larger fixed
+windows use the following common construction.
+
+### Fixed finite windows
+
+The old negative `BrecTests.tooFar` regression is now also positive,
+with the source definition unchanged:
+
+```lean
+def tooFar : Nat → Nat
+| 0 => 0
+| 1 => 1
+| 2 => 2
+| n+3 => tooFar n + tooFar (n+1) + tooFar (n+2)
+
+pra_compile_nat_operation tooFar
+#check tooFar_pra_operation
+#check tooFar_pra_program
+```
+
+The new intrinsic `PRALogic.FiniteWindow` represents a nonempty fixed
+window by a newest-first vector of original nested PR pairs. Its
+`valuesZero`, `valuesSucc`, `outputRead`, `outputInitial` and
+`outputWindowStep` theorems are uniform in every external finite width
+and in every PRA model. The compiler tries the optimized one- and
+two-value cases before the common finite-window representation.
+It reads the actual equation compiler's body at finite candidate
+widths, using a budget derived from its syntax (extendible via
+`pra.windowExtraFuel`); there is no built-in maximum window width.
+The kernel then verifies the exact finite initial values and that
+the later step is independent of the older-results tail. The
+`windowBrecProgram` theorem derives the original standard-source
+equality for every input, without trusting the syntax recognizer.
+
+The test suite accepts the unchanged three-value definition and a
+distinct four-value definition with a captured Nat parameter. The
+original three-value step has exact literal PRA derivability through
+its checked all-model source equation. The dynamically indexed
+well-founded recursive definition remains an actual negative test,
+with no cache entry. This is a statically finite window compiler,
+not general course-of-values or arbitrary well-founded recursion
+reification. The recurrence artifact is a checked semantic
+derivability proof; no portable compact token certificate is claimed
+for general packed-window projection laws.
 
 ## Compositional finite data
 
@@ -667,3 +710,26 @@ compiler for arbitrary nested quantified Lean proof terms.
 The integrated suite now passes 438 jobs. The separately published PA
 reflection capability remains checked against this extended certificate
 system.
+
+## Reusable compact arithmetic proof schemas
+
+The ordinary proof compiler now reuses literal checked tables for
+addition's left-zero, left-successor, commutativity and associativity
+laws, including instantiation at compound terms. The tables use the
+original PR computation equations and the actual quantifier-free
+induction rule. The compiler independently checks each instantiated
+portable token stream against the requested matrix.
+
+The portable token checker also has a proven equivalent single-decode
+implementation, `tokenCheckForFast`. The public acceptance theorem still
+states the original `tokenCheckFor` judgment; the kernel evaluates the
+equivalent faster computation. This is a change to the implementation,
+not to which proof codes the original checker accepts.
+
+More complex arithmetic lemmas may still be supported by model-uniform
+derivability without a practical materialized token certificate. For
+example, multiplication commutativity is supported as a model-uniform
+derivation; a portable compact certificate for that law is not claimed.
+
+The combined strict PRA/Stock build passed 444 jobs, including the
+arbitrary fixed-window tests and the portable addition certificates.

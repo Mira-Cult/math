@@ -264,3 +264,36 @@ theorem tokenCheckForSound (ts : List Nat) (expected : Judgment)
 #print axioms decodeEncode
 #print axioms textCheckSound
 end Aperture.PRA.Object.Certificates.Compact
+
+namespace Aperture.PRA.Object.Certificates.Compact
+
+/-- Validate the decoded syntax and its requested target in one pass.
+Unlike the historical token checker, this does not decode the packed
+table a second time through PackedTable.check. -/
+def tokenCheckForFast (ts : List Nat) (expected : Judgment) : Bool :=
+  match decodeTokens ts with
+  | none=>false
+  | some t=>match t.decode with
+    | none=>false
+    | some (rs,j)=>checkTable rs t.root j && judgmentEq j expected
+
+theorem tokenCheckForFast_eq (ts : List Nat) (expected : Judgment) :
+    tokenCheckForFast ts expected = tokenCheckFor ts expected := by
+  unfold tokenCheckForFast tokenCheckFor
+  cases h : decodeTokens ts with
+  | none => rfl
+  | some t =>
+    change (match t.decode with
+      | none=>false
+      | some (rs,j)=>checkTable rs t.root j && judgmentEq j expected) =
+      (match t.decode with
+      | none=>false
+      | some (_,j)=>t.check && judgmentEq j expected)
+    cases e : t.decode with
+    | none => rfl
+    | some p =>
+      rcases p with ⟨rs,j⟩
+      simp only [PackedTable.check,e]
+
+#print axioms tokenCheckForFast_eq
+end Aperture.PRA.Object.Certificates.Compact
