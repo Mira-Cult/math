@@ -67,12 +67,17 @@ theorem capToOmega (g d : Nat) (full : Bool) :
   intro h
   exact strict f g (Tree.trans h (child (fun n => cap g n full) d))
 
+/-- A paid numeral request is the only visible instruction in the
+scripted/raw realization semantics. Both raw and generic runtimes use
+this one predicate. -/
+abbrev queryVisible {P W : Type} : Op P W → Bool
+  | .ask .. => true
+  | _ => false
+
 namespace Raw
 variable {gMax d : Nat}
 
-def visible : Instr gMax d → Bool
-  | .ask .. => true
-  | _ => false
+abbrev visible : Instr gMax d → Bool := queryVisible
 
 theorem rankMap (b : Body gMax d) (s : Config gMax d) (hs : Stops (rules b) s)
     (hc : Stops (clock gMax d) (project s)) (full : Bool) :

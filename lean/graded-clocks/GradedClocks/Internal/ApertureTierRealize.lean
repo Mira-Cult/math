@@ -1,4 +1,4 @@
-import GradedClocks.Internal.ApertureTierEmit
+import GradedClocks.Realization.RawRuntime
 
 /-! Logical relations for explicit-ρ erasure. Administrative work runs
 against the actual continuation stack. Only ask consumes a visible reply.
@@ -9,12 +9,24 @@ open Aperture.Graded.Raw
 open Aperture.Pure (T Sees Head church)
 variable {gM d : Nat} {b : Body gM d}
 
-inductive Shows (b : Body gM d) : Config gM d → Tree Nat → Prop where
-  | done {x} : Shows b (.run x []) .leaf
-  | privateStep {x k op t} : visible op = false →
-      Shows b (step (rules b) x k 0 op) t → Shows b (.run x (op::k)) t
-  | ask {x k f u} : (∀ n, Shows b (step (rules b) x k n (.ask f)) (u n)) →
-      Shows b (.run x (.ask f::k)) (.node u)
+abbrev Shows (b : Body gM d) : Config gM d → Tree Nat → Prop :=
+  ParametricRealize.Shows (ParametricRealize.rawModeRuntime b).toRuntime
+
+namespace Shows
+theorem done {x : Value gM d} : Shows b (.run x []) .leaf :=
+  ParametricRealize.Shows.done
+theorem privateStep {x : Value gM d} {k : List (Instr gM d)} {op : Instr gM d} {t : Tree Nat}
+    (hidden : visible op=false) (h : Shows b (step (rules b) x k 0 op) t) :
+    Shows b (.run x (op::k)) t :=
+  ParametricRealize.Shows.privateStep (by cases op <;> exact hidden) h
+theorem ask {x : Value gM d} {k : List (Instr gM d)} {f : Value gM d} {u : Nat→Tree Nat}
+    (h : ∀ n, Shows b (step (rules b) x k n (.ask f)) (u n)) :
+    Shows b (.run x (.ask f::k)) (.node u) :=
+  ParametricRealize.Shows.ask h
+abbrev rec {gM d : Nat} {b : Body gM d} := @ParametricRealize.Shows.rec (Body gM d) gM d (ParametricRealize.rawModeRuntime b).toRuntime
+abbrev recOn {gM d : Nat} {b : Body gM d} := @ParametricRealize.Shows.recOn (Body gM d) gM d (ParametricRealize.rawModeRuntime b).toRuntime
+abbrev casesOn {gM d : Nat} {b : Body gM d} := @ParametricRealize.Shows.casesOn (Body gM d) gM d (ParametricRealize.rawModeRuntime b).toRuntime
+end Shows
 
 abbrev Demand (gM d : Nat) := T → Value gM d → Prop
 
@@ -37,28 +49,16 @@ variable {m : Link} {r : Bool} {h i j : Nat} {A B C D : Demand gM d} {c : Nat}
 
 theorem atomMap (e : m.get r c i = some j) (pin : c ≠ 0 → m.get r (c-1) 0 = some 0) :
     Maps m r h (At c i A) (At c j A) := by
-  rintro t x ⟨v,f,g⟩
-  refine ⟨v,?_,g⟩
-  cases c with
-  | zero => simp [atom,f,e]
-  | succ c => simp [atom,f,e]; exact pin (Nat.succ_ne_zero _)
+  first | (apply Aperture.Graded.ParametricRealize.atomMap (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.atomMap <;> assumption)
 
 theorem arrMap (contr : Maps m (!r) h C A) (cov : Maps m r h B D) :
     Maps m r (h+1) (Arr b A B) (Arr b C D) := by
-  intro t f hf n x hx k u post
-  apply Shows.privateStep rfl
-  apply hf n _ (contr n x hx) (.transport h m r::k) u
-  intro y hy
-  exact .privateStep rfl (post _ (cov _ _ hy))
+  first | (apply Aperture.Graded.ParametricRealize.arrMap (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.arrMap <;> assumption)
 
 theorem allMap {α : Type} {F G : α → Demand gM d}
     (child : ∀ i, Maps (.lift none m) r h (F i) (G i)) :
     Maps m r (h+1) (All b F) (All b G) := by
-  intro t f hf i k u post
-  apply Shows.privateStep rfl
-  apply hf i (.transport h (.lift none m) r::k) u
-  intro y hy
-  exact .privateStep rfl (post _ (child i _ _ hy))
+  first | (apply Aperture.Graded.ParametricRealize.allMap (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.allMap <;> assumption)
 
 -- Use agreement on all ports so the same proof covers reverse identity
 -- and the lift of identity under each paired opening.
@@ -66,30 +66,19 @@ def Identity (m : Link) := ∀ r c i, m.get r c i = some i
 def Wraps (h : Nat) (A : Demand gM d) :=
   ∀ {n m r}, h ≤ n → Identity m → Maps m r n A A
 
-theorem atomWrap : Wraps 0 (At c i A) :=
-  fun _ g => atomMap (g _ _ _) (fun _ => g _ _ _)
+theorem atomWrap : Wraps 0 (At c i A) := by
+  first | (apply Aperture.Graded.ParametricRealize.atomWrap (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.atomWrap <;> assumption)
 
 theorem arrWrap (a : Wraps i A) (g : Wraps j B) :
     Wraps (max i j + 1) (Arr b A B) := by
-  intro n m r hn e
-  cases n with
-  | zero => omega
-  | succ n => exact arrMap (a (by omega) e) (g (by omega) e)
+  first | (apply Aperture.Graded.ParametricRealize.arrWrap (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.arrWrap <;> assumption)
 
 theorem allWrap {α : Type} {F : α → Demand gM d} (child : ∀ i, Wraps h (F i)) :
     Wraps (h+1) (All b F) := by
-  intro n m r hn e
-  cases n with
-  | zero => omega
-  | succ n =>
-    apply allMap
-    intro i
-    apply child i (by omega)
-    intro s c j
-    cases j <;> simp [Link.get,e _ _ _]
+  first | (apply Aperture.Graded.ParametricRealize.allWrap (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.allWrap <;> assumption)
 
-theorem selfWrap (a : Wraps h A) (le : h ≤ d) {t x} (f : A t x) : A t (wrap d x) :=
-  a le (m := .shift 0) (r := false) (by intro s c j; cases s <;> simp [Link.get]) t x f
+theorem selfWrap (a : Wraps h A) (le : h ≤ d) {t x} (f : A t x) : A t (wrap d x) := by
+  first | (apply Aperture.Graded.ParametricRealize.selfWrap (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.selfWrap <;> assumption)
 
 end Aperture.Graded.Realize
 
@@ -101,84 +90,41 @@ variable {gM d : Nat} {b : Body gM d} {A B : Demand gM d}
 def Closed (A : Demand gM d) := ∀ {m n x}, Head m n → A n x → A m x
 
 theorem arrClosed (h : Closed B) : Closed (Arr b A B) := by
-  intro m n f e g u x hx k t post
-  exact g u x hx k t (fun y hy => post y (h (.left e) hy))
+  first | (apply Aperture.Graded.ParametricRealize.arrClosed (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.arrClosed <;> assumption)
 
 theorem allClosed {α : Type} {F : α → Demand gM d} (h : ∀ i, Closed (F i)) :
     Closed (All b F) := by
-  intro m n f e g i k t post
-  exact g i k t (fun y hy => post y (h i e hy))
+  first | (apply Aperture.Graded.ParametricRealize.allClosed (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.allClosed <;> assumption)
 
 theorem atClosed {c i} (a : Closed A) : Closed (At c i A) := by
-  rintro m n f e ⟨x,h,g⟩
-  exact ⟨x,h,a e g⟩
+  first | (apply Aperture.Graded.ParametricRealize.atClosed (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.atClosed <;> assumption)
 
-structure Slot (gM d : Nat) where
-  pred : Demand gM d
-  closed : Closed pred
+abbrev Slot (gM d : Nat) := ParametricRealize.Slot (Body gM d) gM
+
+namespace Slot
+abbrev mk {gM d : Nat} := @ParametricRealize.Slot.mk (Body gM d) gM
+abbrev pred {gM d : Nat}  (s : Slot gM d) := ParametricRealize.Slot.pred s
+abbrev closed {gM d : Nat}  (s : Slot gM d) := @ParametricRealize.Slot.closed (Body gM d) gM s
+noncomputable abbrev rec {gM d : Nat} := @ParametricRealize.Slot.rec (Body gM d) gM
+noncomputable abbrev recOn {gM d : Nat} := @ParametricRealize.Slot.recOn (Body gM d) gM
+noncomputable abbrev casesOn {gM d : Nat} := @ParametricRealize.Slot.casesOn (Body gM d) gM
+end Slot
 
 def X (s : Slot gM d) := At 0 0 s.pred
 def Num (b : Body gM d) := All b (fun s => Arr b (Arr b (X s) (X s)) (Arr b (X s) (X s)))
 
-theorem numWrap : Wraps 3 (Num b) :=
-  allWrap fun _ => arrWrap (arrWrap atomWrap atomWrap) (arrWrap atomWrap atomWrap)
+theorem numWrap : Wraps 3 (Num b) := by
+  first | (apply Aperture.Graded.ParametricRealize.numWrap (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.numWrap <;> assumption)
 
 theorem numClosed : Closed (Num b) := by
-  unfold Num
-  apply allClosed
-  intro s
-  apply arrClosed
-  apply arrClosed
-  exact atClosed (A := s.pred) (c := 0) (i := 0) s.closed
+  first | (apply Aperture.Graded.ParametricRealize.numClosed (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.numClosed <;> assumption)
 
 theorem iter {s : Slot gM d} {f x g v} (hg : Arr b (X s) (X s) f g) (hv : X s x v)
     (n : Nat) (le : 1 ≤ d) : Admin b v (.loop n g) (X s (power f x n)) := by
-  induction n generalizing x v with
-  | zero =>
-    intro k t post
-    exact .privateStep rfl (post v hv)
-  | succ n ih =>
-    intro k t post
-    apply Shows.privateStep rfl
-    have w := selfWrap (arrWrap (b := b) (i := 0) (j := 0) atomWrap atomWrap) le hg
-    apply w x _ hv (.loop n g::k) t
-    intro y hy
-    have eq : power f x (n+1) = power f (.app f x) n := by
-      clear ih post
-      induction n with
-      | zero => rfl
-      | succ n h => exact congrArg (T.app f) h
-    rw [eq] at post
-    exact ih hy k t post
+  first | (apply Aperture.Graded.ParametricRealize.iter (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.iter <;> assumption)
 
 theorem numOK (le : 3 ≤ d) (n) : Num b (church n) (.num n true) := by
-  intro s k t post
-  let R := X s
-  have a : Wraps 0 R := atomWrap
-  have g : Wraps 1 (Arr b R R) := arrWrap a a
-  apply Shows.privateStep rfl
-  apply post
-  apply selfWrap (arrWrap g g) (by omega)
-  intro f u hf l v cont
-  apply Shows.privateStep rfl
-  apply cont
-  apply selfWrap g (by omega)
-  intro x y hx j w finish
-  apply Shows.privateStep rfl
-  apply iter hf hx n (by omega) j w
-  intro z hz
-  apply finish
-  have c : Closed (X s) := atClosed (A := s.pred) (c := 0) (i := 0) s.closed
-  apply c (.left .beta)
-  unfold plug
-  rw [sub,subPower]
-  change X s (.app (.lam (power (Pure.shift f) (.var 0) n)) x) z
-  apply c .beta
-  unfold plug
-  rw [subPower]
-  change X s (power (plug (Pure.shift f) x) x n) z
-  rw [dropShift]
-  exact hz
+  first | (apply Aperture.Graded.ParametricRealize.numOK (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.numOK <;> assumption)
 
 def Payload (b : Body gM d) : Demand gM d := fun m x => ∀ t, Sees m t →
   (x = .endMark ∧ t = .leaf) ∨
@@ -187,38 +133,19 @@ def Payload (b : Body gM d) : Demand gM d := fun m x => ∀ t, Sees m t →
 
 def Ground (b : Body gM d) := At 0 0 (Payload b)
 
-theorem payloadClosed : Closed (Payload b) :=
-  fun h g t obs => g t ((Tier.Factor.headIff h).mp obs)
+theorem payloadClosed : Closed (Payload b) := by
+  first | (apply Aperture.Graded.ParametricRealize.payloadClosed (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.payloadClosed <;> assumption)
 
 theorem observe {m x t} (h : Ground b m x) (e : Sees m t) :
     Shows b (.run x [.observe]) t := by
-  obtain ⟨v,eq,g⟩ := selfWrap (h := 0) atomWrap (Nat.zero_le d) h
-  apply Shows.privateStep rfl
-  rcases g t e with ⟨rfl,rfl⟩ | ⟨f,u,rfl,rfl,more⟩
-  · rw [step,show (rules b).d = d from rfl,eq]
-    exact .done
-  · rw [step,show (rules b).d = d from rfl,eq]
-    exact .ask more
+  first | (apply Aperture.Graded.ParametricRealize.observe (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.observe <;> assumption)
 
 theorem terminal : Ground b .z .dot := by
-  refine ⟨.endMark,rfl,?_⟩
-  intro t e
-  cases e with
-  | stop => exact .inl ⟨rfl,rfl⟩
-  | beta g => cases g
+  first | (apply Aperture.Graded.ParametricRealize.terminal (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.terminal <;> assumption)
 
 theorem gate (le : 4 ≤ d) {m f} (hf : Arr b (Num b) (Ground b) m f) :
     Ground b (.q m) (.tag 0 0 (.gate f)) := by
-  refine ⟨_,rfl,?_⟩
-  intro t e
-  cases e with
-  | beta g => cases g
-  | @ask _ u g =>
-    refine .inr ⟨f,u,rfl,rfl,?_⟩
-    intro n
-    have w := selfWrap (arrWrap numWrap atomWrap) (by omega) hf
-    exact w (church n) _ (selfWrap numWrap (by omega) (numOK (by omega) n))
-      [.observe] _ (fun x hx => observe hx (g n))
+  first | (apply Aperture.Graded.ParametricRealize.gate (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.gate <;> assumption)
 
 end Aperture.Graded.Realize
 
@@ -235,39 +162,56 @@ def Builds (b : Body gM d) (l : List (Value gM d)) (p : (Prog gM)) (Q : Value gM
   ∀ (a : Nat) (h : p.height ≤ a) (w : p.width ≤ d) x,
     Admin b x (.build ⟨a,p,h,w⟩ l) Q
 
+/-- A raw program can carry either bind mode; their erased syntax is the same. -/
+def modeOfRaw {g : Nat} : Prog g → ParametricRealize.ModeProg g
+  | .var i => .var i
+  | .bind p => .lam (modeOfRaw p)
+  | .feed p q => .feed (modeOfRaw p) (modeOfRaw q)
+  | .seal p w => .seal (modeOfRaw p) w
+  | .replay p => .replay (modeOfRaw p)
+
+@[simp] theorem modeOfRawRaw {g : Nat} (p : Prog g) : (modeOfRaw p).raw=p := by
+  induction p <;> simp [modeOfRaw,ParametricRealize.ModeProg.raw, *]
+
+theorem buildsModeIff {mode : ParametricRealize.ModeProg gM} {Q : Value gM d→Prop} :
+    ParametricRealize.Mode.Builds (ParametricRealize.rawModeRuntime b) l mode Q ↔
+      Builds b l mode.raw Q := by
+  constructor
+  · intro h a hp w x
+    exact h ⟨a,mode.raw,hp,w⟩ rfl x
+  · intro h plan e x
+    obtain ⟨a,p,hp,w⟩:=plan
+    change p=mode.raw at e
+    subst p
+    exact h a hp w x
+
+theorem buildsToMode {p : Prog gM} {mode : ParametricRealize.ModeProg gM}
+    {Q : Value gM d→Prop} (h : Builds b l p Q) (e : mode.raw=p) :
+    ParametricRealize.Mode.Builds (ParametricRealize.rawModeRuntime b) l mode Q :=
+  buildsModeIff.mpr (e.symm ▸ h)
+
+theorem buildsFromMode {p : Prog gM} {mode : ParametricRealize.ModeProg gM}
+    {Q : Value gM d→Prop}
+    (h : ParametricRealize.Mode.Builds (ParametricRealize.rawModeRuntime b) l mode Q)
+    (e : mode.raw=p) : Builds b l p Q := e ▸ buildsModeIff.mp h
+
 theorem variableOK {Q : Value gM d → Prop} {y} (e : l[i]? = some y) (g : Q y) :
     Builds b l (.var i) Q := by
-  intro a h w x k t post
-  apply Shows.privateStep rfl
-  change Shows b (pick l (min i (l.length-1)) k) t
-  have lt := (List.getElem?_eq_some_iff.mp e).choose
-  rw [Nat.min_eq_left (by omega),pick,e]
-  exact post y g
+  exact buildsModeIff.mp (ParametricRealize.Mode.variableOK (b:=ParametricRealize.rawModeRuntime b) e g)
 
 theorem lamOK (wa : Wraps i A) (wb : Wraps j B) (size : max i j + 1 ≤ d)
     (body : ∀ u y, A u y → Builds b (y::l) p (B (.app m u))) :
     Builds b l (.bind p) (Arr b A B m) := by
-  intro a h w x k t post
-  apply Shows.privateStep rfl
-  simp only [step,rules,select]
-  apply post
-  apply selfWrap (arrWrap wa wb) size
-  intro u y hy k' t' post'
-  apply Shows.privateStep rfl
-  exact body u y hy _ _ _ _ _ _ post'
+  apply buildsFromMode (mode:=.lam (modeOfRaw p))
+  · exact ParametricRealize.Mode.lamOK wa wb size (fun u y hy=>buildsToMode (body u y hy) (modeOfRawRaw p))
+  · simp [ParametricRealize.ModeProg.raw]
 
 theorem feedOK (wa : Wraps i A) (wb : Wraps j B) (size : max i j + 1 ≤ d)
     (f : Builds b l p (Arr b A B m)) (g : Builds b l q (A n)) :
     Builds b l (.feed p q) (B (.app m n)) := by
-  intro a h w x k t post
-  apply Shows.privateStep rfl
-  simp only [step,rules,select]
-  apply f
-  intro y hy
-  apply Shows.privateStep rfl
-  apply g
-  intro v hv
-  exact selfWrap (arrWrap wa wb) size hy n v hv k t post
+  apply buildsFromMode (mode:=.feed (modeOfRaw p) (modeOfRaw q))
+  · exact ParametricRealize.Mode.feedOK wa wb size (buildsToMode f (modeOfRawRaw p)) (buildsToMode g (modeOfRawRaw q))
+  · simp [ParametricRealize.ModeProg.raw]
 
 def raised (d : Nat) (l : List (Value gM d)) := l.map (Box.guard d (.shift 1) false)
 
@@ -275,56 +219,26 @@ theorem genOK {α : Type} {F : α → Demand gM d}
     (wF : ∀ a, Wraps i (F a)) (size : i+1 ≤ d)
     (body : ∀ a, Builds b (raised d l) p (F a m)) :
     Builds b l (.bind p) (All b F m) := by
-  intro a h w x k t post
-  apply Shows.privateStep rfl
-  simp only [step,rules,select]
-  apply post
-  apply selfWrap (allWrap wF) size
-  intro u k' t' post'
-  apply Shows.privateStep rfl
-  exact body u _ _ _ _ _ _ post'
+  apply buildsFromMode (mode:=.gen (modeOfRaw p))
+  · exact ParametricRealize.Mode.genOK wF size (fun a=>buildsToMode (body a) (modeOfRawRaw p))
+  · simp [ParametricRealize.ModeProg.raw]
 
 theorem zOK (e : l[i]? = some (wrap d .dot)) :
-    Builds b l (.var i) (Ground b .z) :=
-  variableOK e (selfWrap (A := Ground b) atomWrap (Nat.zero_le d) terminal)
+    Builds b l (.var i) (Ground b .z) := by
+  exact buildsModeIff.mp (ParametricRealize.Mode.zOK (b:=ParametricRealize.rawModeRuntime b) e)
 
 theorem qOK (size : 5 ≤ d) (e : l[i]? = some (wrap d .dot))
     (arg : Builds b l p (Arr b (Num b) (Ground b) m)) :
     Builds b l (.feed (.var i) p) (Ground b (.q m)) := by
-  let A := Arr b (Num b) (Ground b)
-  have a : Wraps 4 A := arrWrap numWrap atomWrap
-  have w : Wraps 0 (Ground b) := atomWrap
-  -- The dot can be called at the q port. The result is a delayed gate.
-  have dot : ∀ n f, A n f → Admin b f (.call .dot) (Ground b (.q n)) := by
-    intro n f hf k t post
-    exact .privateStep rfl (post _ (selfWrap w (Nat.zero_le _) (gate (by omega) hf)))
-  let Q := fun f => ∀ n v, A n v → Admin b v (.call f) (Ground b (.q n))
-  have lift (u : Nat) (le : 4 ≤ u) {f} (hf : Q f) : Q (wrap (u+1) f) := by
-    intro n v hv k t post
-    apply Shows.privateStep rfl
-    have eq : Identity (.shift 0) := by intro r c j; cases r <;> simp [Link.get]
-    apply hf n _ (a le eq n v hv) (.transport u (.shift 0) false :: k) t
-    intro y hy
-    exact .privateStep rfl (post _ (w (Nat.zero_le _) eq _ _ hy))
-  have keep {f} (hf : Q f) : Q (wrap d f) := by
-    rw [show wrap d f = wrap (d-1+1) f by rw [Nat.sub_add_cancel (by omega)]]
-    exact lift _ (by omega) hf
-  intro a' h width x k t post
-  apply Shows.privateStep rfl
-  simp only [step,rules,select]
-  apply variableOK e (keep dot)
-  intro y hy
-  apply Shows.privateStep rfl
-  apply arg
-  intro v hv
-  exact keep hy _ _ hv k t post
+  apply buildsFromMode (mode:=.feed (.var i) (modeOfRaw p))
+  · exact ParametricRealize.Mode.qOK size e (buildsToMode arg (modeOfRawRaw p))
+  · simp [ParametricRealize.ModeProg.raw]
 
 def Root (b : Body gM d) (m : T) := Builds b [wrap d .dot] b.p (Ground b m)
 
 theorem launch {t} (h : Root b m) (obs : Pure.Sees m t) : Shows b start t := by
-  apply Shows.privateStep rfl
-  cases b with
-  | mk n p sz w => exact h n sz w _ [.observe] t (fun _ hx => observe hx obs)
+  exact ParametricRealize.Mode.launch (b:=ParametricRealize.rawModeRuntime b)
+    (buildsToMode h (modeOfRawRaw b.p)) (by change b.p=(modeOfRaw b.p).raw; simp) obs
 
 end Aperture.Graded.Realize
 
@@ -340,8 +254,7 @@ def Both (b : Body gM d) (w : (Wire gM)) (z : Nat) (A B : Demand gM d) :=
   Through b w z false A B ∧ Through b w z true B A
 
 theorem blank (g : Maps (gap z) (!r) d A B) : Through b .blank z r A B := by
-  intro n h t x hx k s post
-  exact .privateStep rfl (post _ (g t x hx))
+  first | (apply Aperture.Graded.ParametricRealize.blank (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.blank <;> assumption)
 
 def Saved (A : Demand gM d) : Demand gM d := fun t x => saved x = true ∧ A t x
 
@@ -351,90 +264,39 @@ def pin (c : Nat) (z : Nat) :=
 theorem hitOK (hc : c ≤ gM) (depth : c ≠ 0 → z ≠ 0)
     (forward : Maps (pin c z) false d A B) (reverse : Maps (pin c z) true d B A) :
     Both b (.hit ⟨c,Nat.lt_succ_of_le hc⟩) z (At c z (Saved A)) B := by
-  have valid : (c != 0 && z == 0) = false := by cases c <;> simp_all
-  constructor
-  · intro n h t x hx k s post
-    obtain ⟨y,eq,save,g⟩ := selfWrap (A := At c z (Saved A)) atomWrap (Nat.zero_le d) hx
-    apply Shows.privateStep rfl
-    change Shows b (hit d z false c x k) s
-    simp only [hit,valid,eq,save,Bool.false_eq_true,ite_false,beq_self_eq_true,
-      Bool.and_self,ite_true]
-    exact post _ (forward t y g)
-  · intro n h t x hx k s post
-    apply Shows.privateStep rfl
-    change Shows b (hit d z true c x k) s
-    simp only [hit,valid,Bool.false_eq_true,ite_false,ite_true]
-    apply post
-    exact selfWrap (A := At c z (Saved A)) atomWrap (Nat.zero_le d)
-      ⟨_,rfl,rfl,reverse t x hx⟩
+  first | (apply Aperture.Graded.ParametricRealize.hitOK (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.hitOK <;> assumption)
 
 def Stable (d : Nat) (A : Demand gM d) := ∀ t x, A t x → A t (wrap d x)
 
-theorem stable (w : Wraps i A) (h : i ≤ d) : Stable d A :=
-  fun _ _ => selfWrap w h
+theorem stable (w : Wraps i A) (h : i ≤ d) : Stable d A := by
+  first | (apply Aperture.Graded.ParametricRealize.stable (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.stable <;> assumption)
 
 theorem arrow (f : Through b w z (!r) C A) (g : Through b u z r B D)
     (src : Stable d (Arr b A B)) (dst : Stable d (Arr b C D)) :
     Through b (.arr w u) z r (Arr b A B) (Arr b C D) := by
-  intro n h t x hx k s post
-  apply Shows.privateStep rfl
-  simp only [step,rules,Raw.decide]
-  apply post
-  apply dst
-  intro a y hy l v cont
-  apply Shows.privateStep rfl
-  simp only [step,rules]
-  apply f _ _ a y hy
-  intro p hp
-  apply src t x hx a p hp
-  intro q hq
-  exact g _ _ _ _ hq _ _ cont
+  first | (apply Aperture.Graded.ParametricRealize.arrow (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.arrow <;> assumption)
 
 theorem paired {α : Type} {F G : α → Demand gM d}
     (child : ∀ a, Through b w (z+1) r (F a) (G a))
     (src : Stable d (All b F)) (dst : Stable d (All b G)) :
     Through b (.pair w) z r (All b F) (All b G) := by
-  intro n h t x hx k s post
-  apply Shows.privateStep rfl
-  simp only [step,rules,Raw.decide]
-  apply post
-  apply dst
-  intro a l v cont
-  apply Shows.privateStep rfl
-  simp only [step,rules]
-  apply src t x hx a
-  intro y hy
-  exact child a _ _ _ _ hy _ _ cont
+  first | (apply Aperture.Graded.ParametricRealize.paired (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.paired <;> assumption)
 
 theorem openOK {α : Type} {F : α → Demand gM d} {l p t}
     (src : Stable d (All b F)) (f : Builds b l p (All b F t)) (a : α)
     (g : Through b w 0 false (F a) B) :
     Builds b l (.seal p w) (B t) := by
-  intro n h e x k s post
-  apply Shows.privateStep rfl
-  simp only [step,rules,select]
-  apply f
-  intro y hy
-  apply Shows.privateStep rfl
-  simp only [step,rules]
-  apply src t y hy a
-  intro v hv
-  exact g _ _ _ _ hv _ _ post
+  apply buildsFromMode (mode:=.seal (modeOfRaw p) w)
+  · exact ParametricRealize.Mode.openOK src (buildsToMode f (modeOfRawRaw p)) a g
+  · simp [ParametricRealize.ModeProg.raw]
 
 theorem replayOK {α : Type} {F : α → Demand gM d} {l p t}
     (src : Stable d (All b F)) (f : Builds b l p (All b F t)) (a : α)
     (g : Maps (gap 1) true d (F a) B) :
     Builds b l (.replay p) (B t) := by
-  intro n h e x k s post
-  apply Shows.privateStep rfl
-  simp only [step,rules,select]
-  apply f
-  intro y hy
-  apply Shows.privateStep rfl
-  simp only [step,rules]
-  apply src t y hy a
-  intro v hv
-  exact .privateStep rfl (post _ (g t v hv))
+  apply buildsFromMode (mode:=.replay (modeOfRaw p))
+  · exact ParametricRealize.Mode.replayOK src (buildsToMode f (modeOfRawRaw p)) a g
+  · simp [ParametricRealize.ModeProg.raw]
 
 end Aperture.Graded.Realize
 
@@ -443,49 +305,40 @@ open Aperture.Graded.Raw
 open Aperture.Tier.Factor (Cut cut)
 variable {gM d i j k l z : Nat} {b : Body gM d} {A B C D : Demand gM d} {w u : Cut} {c : Nat}
 
-structure Cast (b : Body gM d) (z : Nat) (w : Cut)
-    (i j : Nat) (A B : Demand gM d) : Prop where
-  src : Wraps i A
-  dst : Wraps j B
-  moves : i ≤ d → j ≤ d → ∀ ok : w.color ≤ gM, Both b (cut w ok) z A B
+abbrev Cast (b : Body gM d) (z : Nat) (w : Cut)
+    (i j : Nat) (A B : Demand gM d) : Prop :=
+  ParametricRealize.Cast (ParametricRealize.rawModeRuntime b).toRuntime z w i j A B
+
+namespace Cast
+abbrev mk {gM d : Nat} {b : Body gM d} := @ParametricRealize.Cast.mk (Body gM d) gM d (ParametricRealize.rawModeRuntime b).toRuntime
+abbrev src {gM d : Nat} {b : Body gM d} {z : Nat} {w : Cut} {i j : Nat} {A B : Demand gM d} (s : Cast b z w i j A B) := @ParametricRealize.Cast.src (Body gM d) gM d (ParametricRealize.rawModeRuntime b).toRuntime z w i j A B s
+abbrev dst {gM d : Nat} {b : Body gM d} {z : Nat} {w : Cut} {i j : Nat} {A B : Demand gM d} (s : Cast b z w i j A B) := @ParametricRealize.Cast.dst (Body gM d) gM d (ParametricRealize.rawModeRuntime b).toRuntime z w i j A B s
+abbrev moves {gM d : Nat} {b : Body gM d} {z : Nat} {w : Cut} {i j : Nat} {A B : Demand gM d} (s : Cast b z w i j A B) := @ParametricRealize.Cast.moves (Body gM d) gM d (ParametricRealize.rawModeRuntime b).toRuntime z w i j A B s
+noncomputable abbrev rec {gM d : Nat} {b : Body gM d} := @ParametricRealize.Cast.rec (Body gM d) gM d (ParametricRealize.rawModeRuntime b).toRuntime
+noncomputable abbrev recOn {gM d : Nat} {b : Body gM d} := @ParametricRealize.Cast.recOn (Body gM d) gM d (ParametricRealize.rawModeRuntime b).toRuntime
+noncomputable abbrev casesOn {gM d : Nat} {b : Body gM d} := @ParametricRealize.Cast.casesOn (Body gM d) gM d (ParametricRealize.rawModeRuntime b).toRuntime
+end Cast
 
 theorem unmarked {x y} (f : (gap z).get true c x = some y)
     (g : (gap z).get false c y = some x)
     (s : c ≠ 0 → (gap z).get true (c-1) 0 = some 0)
     (t : c ≠ 0 → (gap z).get false (c-1) 0 = some 0) :
-    Cast b z .blank 0 0 (At c x A) (At c y A) where
-  src := atomWrap
-  dst := atomWrap
-  moves _ _ _ := ⟨blank (atomMap f s),blank (atomMap g t)⟩
+    Cast b z .blank 0 0 (At c x A) (At c y A) := by
+  first | (apply Aperture.Graded.ParametricRealize.unmarked (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.unmarked <;> assumption)
 
 theorem marked (depth : c ≠ 0 → z ≠ 0) (wB : Wraps j B)
     (f : j ≤ d → Maps (pin c z) false d A B)
     (g : j ≤ d → Maps (pin c z) true d B A) :
-    Cast b z (.hit c) 0 j (At c z (Saved A)) B where
-  src := atomWrap
-  dst := wB
-  moves _ h ok := hitOK ok depth (f h) (g h)
+    Cast b z (.hit c) 0 j (At c z (Saved A)) B := by
+  first | (apply Aperture.Graded.ParametricRealize.marked (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.marked <;> assumption)
 
 theorem Cast.arr (f : Cast b z w i j A B) (g : Cast b z u k l C D) :
-    Cast b z (.arr w u) (max i k + 1) (max j l + 1) (Arr b A C) (Arr b B D) where
-  src := arrWrap f.src g.src
-  dst := arrWrap f.dst g.dst
-  moves h e ok := by
-    have x := f.moves (by omega) (by omega) (Nat.max_le.mp ok).1
-    have y := g.moves (by omega) (by omega) (Nat.max_le.mp ok).2
-    have a := stable (arrWrap (b := b) f.src g.src) h
-    have r := stable (arrWrap (b := b) f.dst g.dst) e
-    exact ⟨arrow x.2 y.1 a r,arrow x.1 y.2 r a⟩
+    Cast b z (.arr w u) (max i k + 1) (max j l + 1) (Arr b A C) (Arr b B D) := by
+  first | (apply Aperture.Graded.ParametricRealize.Cast.arr (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.Cast.arr <;> assumption)
 
 theorem Cast.all {α : Type} {F G : α → Demand gM d}
     (a : ∀ t, Cast b (z+1) w i j (F t) (G t)) :
-    Cast b z (.all w) (i+1) (j+1) (All b F) (All b G) where
-  src := allWrap fun t => (a t).src
-  dst := allWrap fun t => (a t).dst
-  moves h e ok := by
-    have x := fun t => (a t).moves (by omega) (by omega) ok
-    have s := stable (allWrap (b := b) (F := F) fun t => (a t).src) h
-    have r := stable (allWrap (b := b) (F := G) fun t => (a t).dst) e
-    exact ⟨paired (fun t => (x t).1) s r,paired (fun t => (x t).2) r s⟩
+    Cast b z (.all w) (i+1) (j+1) (All b F) (All b G) := by
+  first | (apply Aperture.Graded.ParametricRealize.Cast.all (b:=(Aperture.Graded.ParametricRealize.rawModeRuntime b).toRuntime) <;> assumption) | (apply Aperture.Graded.ParametricRealize.Cast.all <;> assumption)
 
 end Aperture.Graded.Realize
