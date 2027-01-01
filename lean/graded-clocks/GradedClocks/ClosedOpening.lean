@@ -1,4 +1,4 @@
-import GradedClocks.ClosedOpening.Projection
+import GradedClocks.ClosedOpening.TypedFactor
 import GradedClocks.ArrowFloor.Rule
 
 /-! Online closed-interface restriction of the actual graded physical clock. -/

@@ -49,3 +49,36 @@ the optional examples and umbrella) replayed with Lean 4.36.0
 (commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) under
 `-DwarningAsError=true`; the recorded endpoint axioms are only
 `propext`, `Quot.sound`, and `Classical.choice`.
+
+## Compiling a finite typed factor into a private strategy
+
+The board admission relation above is unchanged. These modules instead
+compile an explicitly chosen finite, typed factor syntax into one legal
+private strategy on that board.
+
+- `Digits.lean`: all five typed local Build choices are encoded into
+  the original numerical digit ABI, with exact decoder equalities
+  `Plan.buildPick`, `buildBind`, `buildFeed`, `buildSeal`, and
+  `buildReplay`.
+- `StaticStrategy.lean`: a finite static choice tree bears the checked
+  local digits. `strategyStep` and `strategyPlay` project each step
+  and every finite execution exactly to the original board, preserving
+  stored closure plans and stencils, all reentries and all numerical replies.
+  Runtime pool mismatch causes the same refusal in both executions.
+  `FactorPlan.compileComplete` generates the strategy when the declared
+  factor derivation supplies the local checks.
+- `TypedFactor.lean`: a width-free typed factor has only local scope,
+  ordinary level, pool and mask premises. Fuel is set at finite syntax
+  height; `TypedFactor.compilesAt` proves all sufficiently large widths
+  work. `FactorPlan.autoLaunch` is an executable compiler computing
+  the width and checked strategy, and `autoLaunchComplete` proves
+  success for every such typed factor.
+- `AutoExample.lean` (optional): the earlier live polymorphic example
+  is now compiled from finite factor syntax, not a predetermined tape.
+  It infers width 5, generates all private digits, and reaches the end
+  in 52 actual moves with exactly one genuine query at position 40,
+  uniformly for every natural reply.
+
+This is the static factor-to-board compiler, not yet the full
+source-reader-to-factor compiler or the semantic simulation for an
+arbitrary source reader. The latter is a separate paper theorem.
