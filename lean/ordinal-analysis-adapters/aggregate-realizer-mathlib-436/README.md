@@ -190,3 +190,10 @@ of the certified least-search operation given a computable guard.
 These are components of a recursion-theoretic characterization,
 not a primitive-recursiveness or Mathlib `Computable` proof for
 the entire selector.
+
+`OrdinaryProofSearchComputability` verifies the actual normalized
+raw proof acceptance guard primitive recursive, with exact output for
+every numerical proof index. The theorem `cutProofCodeComputable`
+reduces recursion-theoretic computability of the exact optional cut
+proof printer to that of `cutTargetCode` (actual generated target
+sequent code). It does not assert that remaining premise.
