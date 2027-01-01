@@ -9,6 +9,7 @@ import LeanToPRA.ProducerSharingTests
 import LeanToPRA.MultiplicationTests
 import LeanToPRA.ConditionalTests
 import LeanToPRA.BrecTests
+import LeanToPRA.QFCompactTests
 
 set_option autoImplicit false
 namespace LeanToPRA.Tests

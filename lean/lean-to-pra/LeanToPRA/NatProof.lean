@@ -108,6 +108,9 @@ elab "pra_register_nat_operation " source:ident " using " dictionary:ident : com
   modifyEnv (operationRegistry.addEntry · ⟨decl,read,arity,checked⟩)
   logInfo m!"Registered literal PR operation {decl} → {read}"
 
+theorem leTransRead {M : Type} [Ops M] [Model M] (x y z:M)
+    (h:LEq x y)(k:LEq y z):LEq x z:=leTrans h k
+
 /-- Registered proof rules are actual model-uniform theorem constants,
 not flags asserting that a theorem of Nat is arithmetically sound. The
 kernel checks every instantiation against the reified endpoint. -/
@@ -123,6 +126,8 @@ def lemmaRules : Array (Name × Name) := #[
   (``Nat.zero_mod,``NatOperations.modReadZeroLeft),(``Nat.mod_zero,``NatOperations.modReadZeroRight),
   (``Nat.zero_div,``NatOperations.divReadZeroLeft),(``Nat.div_zero,``NatOperations.divReadZeroRight),
   (``Nat.pred_zero,``NatOperations.predReadZero),(``Nat.pred_succ,``NatOperations.predReadSucc),
+  (``Nat.le_refl,``leR),(``Nat.zero_le,``leZ),(``Nat.le_trans,``leTransRead),
+  (``Nat.lt_irrefl,``notLT),
   (``Nat.sub_self,``subSelf),(``Nat.sub_zero,``subZ),
   (``Nat.zero_sub,``subZero)]
 
@@ -192,11 +197,43 @@ private partial def quoteNat (xs : Array Expr) (ns : Array (TSyntax `ident)) (e 
 private partial def quoteAny (xs : Array Expr) (ns : Array (TSyntax `ident)) (e : Expr) :
     MetaM (TSyntax `term) := do
   let e := e.headBeta
+  let as:=e.getAppArgs
   if e.getAppFn.isConstOf ``Eq then
-    let as := e.getAppArgs
-    let t ← quoteAny xs ns as[1]!
-    let u ← quoteAny xs ns as[2]!
+    let t ← quoteNat xs ns as[1]!
+    let u ← quoteNat xs ns as[2]!
     `($t = $u)
+  else if e.getAppFn.isConstOf ``Ne then
+    let t←quoteNat xs ns as[1]!
+    let u←quoteNat xs ns as[2]!
+    `($t ≠ $u)
+  else if e.getAppFn.isConstOf ``LT.lt || e.getAppFn.isConstOf ``Nat.lt ||
+      e.getAppFn.isConstOf ``LE.le || e.getAppFn.isConstOf ``Nat.le then
+    let x:=as[as.size-2]!
+    let y:=as.back!
+    let t←quoteNat xs ns x
+    let u←quoteNat xs ns y
+    if ←isDefEq e (mkApp2 (mkConst ``Nat.lt) x y) then `(Aperture.PRA.Packed.LTh $t $u)
+    else if ←isDefEq e (mkApp2 (mkConst ``Nat.le) x y) then `(Aperture.PRA.Packed.LEq $t $u)
+    else throwError "Nat proof compiler: noncanonical overloaded comparison"
+  else if e.isConstOf ``False then `(False)
+  else if e.isConstOf ``True then `(False → False)
+  else if e.getAppFn.isConstOf ``Iff then
+    let l←quoteAny xs ns as[0]!
+    let r←quoteAny xs ns as[1]!
+    `(($l → $r) ∧ ($r → $l))
+  else if e.getAppFn.isConstOf ``And || e.getAppFn.isConstOf ``Or then
+    let l←quoteAny xs ns as[0]!
+    let r←quoteAny xs ns as[1]!
+    if e.getAppFn.isConstOf ``And then `($l ∧ $r) else `($l ∨ $r)
+  else if e.getAppFn.isConstOf ``Not then
+    let p←quoteAny xs ns as[0]!
+    `(¬ $p)
+  else if let .forallE _ p q _:=e then
+    unless (←isProp p) && !q.hasLooseBVars do
+      throwError "Nat proof compiler: expected an independent quantifier-free implication"
+    let a←quoteAny xs ns p
+    let b←quoteAny xs ns q
+    `($a → $b)
   else if ← isDefEq (←inferType e) (mkConst ``Nat) then
     quoteNat xs ns e
   else
@@ -213,9 +250,68 @@ private partial def quoteProof (xs : Array Expr) (ns : Array (TSyntax `ident)) (
     let b←withLetDecl name.getId ty val fun x=>
       quoteProof xs ns (body.instantiate1 x) (hyps.push (x,name))
     return ← `(let $name := $v; $b)
-  if let some h := hyps.find? (fun h=>h.1==pr) then return ⟨h.2.raw⟩
+  if let .lam _ ty body _:=pr then
+    unless ←isProp ty do throwError "Nat proof compiler: only proof-valued local lambdas are supported"
+    let name:=mkIdent (Name.mkSimple s!"premise{hyps.size}")
+    let b←withLocalDeclD name.getId ty fun x=>
+      quoteProof xs ns (body.instantiate1 x) (hyps.push (x,name))
+    return ← `(fun $name=>$b)
+  if let some h := hyps.find? (fun h=>h.1==pr.getAppFn) then
+    let args←pr.getAppArgs.mapM (fun a=>quoteProof xs ns a hyps)
+    return ← `($(h.2) $args*)
+  if let .proj name i body:=pr then
+    unless name==``And || name==``Iff do throwError "Nat proof compiler: unsupported proof projection {pr}"
+    let h←quoteProof xs ns body hyps
+    if i==0 then return ← `(And.left $h)
+    else if i==1 then return ← `(And.right $h)
+    else throwError "Nat proof compiler: noncanonical conjunction projection"
   let args := pr.getAppArgs
   match pr.getAppFn.constName? with
+  | some ``True.intro => `(fun h=>h)
+  | some ``And.intro | some ``Iff.intro =>
+    let p←quoteProof xs ns args[args.size-2]! hyps
+    let q←quoteProof xs ns args.back! hyps
+    `(And.intro $p $q)
+  | some ``And.left | some ``And.right =>
+    let h←quoteProof xs ns args.back! hyps
+    if pr.getAppFn.isConstOf ``And.left then `(And.left $h) else `(And.right $h)
+  | some ``Iff.mp | some ``Iff.mpr =>
+    let h←quoteProof xs ns args[args.size-2]! hyps
+    let p←quoteProof xs ns args.back! hyps
+    if pr.getAppFn.isConstOf ``Iff.mp then `(And.left $h $p) else `(And.right $h $p)
+  | some ``Or.inl | some ``Or.inr =>
+    let h←quoteProof xs ns args.back! hyps
+    if pr.getAppFn.isConstOf ``Or.inl then `(Or.inl $h) else `(Or.inr $h)
+  | some ``Or.elim =>
+    let h←quoteProof xs ns args[args.size-3]! hyps
+    let l←quoteProof xs ns args[args.size-2]! hyps
+    let r←quoteProof xs ns args.back! hyps
+    `(Or.elim $h $l $r)
+  | some ``Or.casesOn | some ``Or.rec =>
+    unless args.size==6 do throwError "Nat proof compiler: unexpected disjunction recursor"
+    let major:=if pr.getAppFn.isConstOf ``Or.casesOn then args[3]! else args[5]!
+    let left:=if pr.getAppFn.isConstOf ``Or.casesOn then args[4]! else args[3]!
+    let right:=if pr.getAppFn.isConstOf ``Or.casesOn then args[5]! else args[4]!
+    withLocalDeclD `choice (←inferType major) fun x=>do
+      if ((mkApp args[2]! x).headBeta).containsFVar x.fvarId! then
+        throwError "Nat proof compiler: dependent disjunction elimination is unsupported"
+    let h←quoteProof xs ns major hyps
+    let l←quoteProof xs ns left hyps
+    let r←quoteProof xs ns right hyps
+    `(Or.elim $h $l $r)
+  | some ``And.casesOn | some ``And.rec =>
+    unless args.size==5 do throwError "Nat proof compiler: unexpected conjunction recursor"
+    let major:=if pr.getAppFn.isConstOf ``And.casesOn then args[3]! else args[4]!
+    let branch:=if pr.getAppFn.isConstOf ``And.casesOn then args[4]! else args[3]!
+    withLocalDeclD `choice (←inferType major) fun x=>do
+      if ((mkApp args[2]! x).headBeta).containsFVar x.fvarId! then
+        throwError "Nat proof compiler: dependent conjunction elimination is unsupported"
+    let h←quoteProof xs ns major hyps
+    let f←quoteProof xs ns branch hyps
+    `($f (And.left $h) (And.right $h))
+  | some ``False.elim =>
+    let h←quoteProof xs ns args.back! hyps
+    `(False.elim $h)
   | some ``Eq.refl | some ``rfl =>
     let t ← quoteAny xs ns args[1]!
     `(Eq.refl $t)
@@ -269,7 +365,8 @@ private partial def quoteProof (xs : Array Expr) (ns : Array (TSyntax `ident)) (
           some (source.appendAfter "_nat_model") else none
     let some target := target |
       throwError "Nat proof compiler: unsupported proof dependency {source}; register a checked model lemma or compile its supported proof body"
-    let as ← args.mapM (quoteNat xs ns)
+    let as ← args.mapM (fun a=>do
+      if ←isProp (←inferType a) then quoteProof xs ns a hyps else quoteNat xs ns a)
     let f : TSyntax `term := ⟨(mkIdent target).raw⟩
     if (lemmaRules.find? (fun p=>p.1==source)).isSome then
       `($f $as*)
@@ -277,16 +374,20 @@ private partial def quoteProof (xs : Array Expr) (ns : Array (TSyntax `ident)) (
       `($f _ $as*)
   | none => throwError "Nat proof compiler: unsupported proof expression {pr}"
 
-def sourceShape (source : Name) :
-    MetaM (Array (TSyntax `ident) × TSyntax `term) := do
+private partial def withNatBinders {α : Type} (ty : Expr) (xs : Array Expr)
+    (k : Array Expr→Expr→MetaM α) : MetaM α := do
+  match ty with
+  | .forallE name domain body info =>
+    if ←isDefEq domain (mkConst ``Nat) then
+      withLocalDecl name info domain fun x=>withNatBinders (body.instantiate1 x) (xs.push x) k
+    else k xs ty
+  | _ => k xs ty
+
+def sourceShape (source : Name) : MetaM (Array (TSyntax `ident) × TSyntax `term) := do
   let info ← getConstInfo source
-  forallTelescope info.type fun xs body => do
-    for x in xs do
-      unless ← isDefEq (←inferType x) (mkConst ``Nat) do
-        throwError "Nat proof compiler: first backend supports ordinary Nat binders only"
+  withNatBinders info.type #[] fun xs body => do
     let ns := (List.range xs.size).toArray.map (fun i=>mkIdent (Name.mkSimple s!"a{i}"))
-    unless body.getAppFn.isConstOf ``Eq do
-      throwError "Nat proof compiler: first backend supports equational endpoints only"
+    unless ←isProp body do throwError "Nat proof compiler: expected a quantifier-free proposition"
     pure (ns,←quoteAny xs ns body)
 
 private def sourceData (source : Name) :
@@ -294,17 +395,10 @@ private def sourceData (source : Name) :
   let info ← getConstInfo source
   let some value := info.value? (allowOpaque:=true) |
     throwError "Nat proof compiler: source proof body unavailable"
-  forallTelescope info.type fun xs body => do
-    for x in xs do
-      unless ← isDefEq (←inferType x) (mkConst ``Nat) do
-        throwError "Nat proof compiler: first backend supports ordinary Nat binders only"
+  withNatBinders info.type #[] fun xs body => do
     let ns := (List.range xs.size).toArray.map (fun i=>mkIdent (Name.mkSimple s!"a{i}"))
-    unless body.getAppFn.isConstOf ``Eq do
-      throwError "Nat proof compiler: first backend supports equational endpoints only"
-    let as := body.getAppArgs
-    let lhs ← quoteNat xs ns as[1]!
-    let rhs ← quoteNat xs ns as[2]!
-    let prop ← `($lhs = $rhs)
+    unless ←isProp body do throwError "Nat proof compiler: expected a quantifier-free proposition"
+    let prop ← quoteAny xs ns body
     let rawProof ← quoteProof xs ns (mkAppN value xs)
     -- Nat's definitional equality may identify n+1 with n.succ while
     -- their literal PR model interpretations need an arithmetic proof.

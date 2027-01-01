@@ -103,7 +103,7 @@ elab "pra_quote " h:term : term => do
   let proof ← elabTerm h none
   synthesizeSyntheticMVarsNoPostponing
   let ty ← inferType proof
-  let (form, _count) ← forallBoundedTelescope ty (some 3) fun bs rest => do
+  let (form, count) ← forallBoundedTelescope ty (some 3) fun bs rest => do
     unless bs.size == 3 do
       throwError "PRA quotation expects ∀ (M : Type) [Ops M] [Model M], ..."
     let m := bs[0]!
@@ -118,13 +118,21 @@ elab "pra_quote " h:term : term => do
       pure (f,xs.size)
   let formStx ← exprToSyntax form
   let hStx ← exprToSyntax proof
+  let m:=mkIdent `modelType
+  let ops:=mkIdent `modelOps
+  let model:=mkIdent `modelLaws
+  let v:=mkIdent `valuation
+  let vals←(List.range count).toArray.mapM fun i=>`($v $(quote i))
   let result ← `((⟨$formStx, by
       apply Aperture.PRA.Object.ofModelsClosed
-      intro M _ _ ν
+      intro $m $ops $model $v
       first
       | apply $hStx
       | simp only [pra_surface_eval,Aperture.PRA.push,Fin.cases_zero,Fin.cases_succ] <;>
-          apply $hStx⟩ : Compiled))
+          apply $hStx
+      | let proofFn := $hStx
+        have h := @proofFn $m $ops $model $vals*
+        simpa only [pra_surface_eval,Aperture.PRA.push,Fin.cases_zero,Fin.cases_succ] using h⟩ : Compiled))
   elabTerm result (some (mkConst ``Compiled))
 
 end LeanToPRA

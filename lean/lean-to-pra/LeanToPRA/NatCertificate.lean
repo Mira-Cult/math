@@ -2,6 +2,7 @@ import LeanToPRA.NatProof
 import PRALogic.Compact
 import PRALogic.CompactReduction
 import PRALogic.CompactInstantiation
+import PRALogic.CompactLogic
 set_option autoImplicit false
 namespace LeanToPRA.NatCertificate
 open Aperture.PRA.Object Aperture.PRA.Object.Certificates
@@ -87,6 +88,9 @@ private def endpoints (p : Expr) : MetaM (Expr × Expr) := do
   let args := ty.getAppArgs
   pure (args[1]!,args[2]!)
 
+private def fmSyntax (xs : Array Expr) (e : Expr) : TermElabM (TSyntax `term) := do
+  pure ⟨(←exprToSyntax (←LeanToPRA.quoteFm xs e)).raw⟩
+
 private def tmSyntax (xs : Array Expr) (e : Expr) : TermElabM (TSyntax `term) := do
   let t ← LeanToPRA.quoteTm xs e
   pure ⟨(←exprToSyntax t).raw⟩
@@ -127,7 +131,7 @@ private partial def proofRows (xs : Array Expr) (proof : Expr)
     let some e:=state.entries[i]? | throwError "Invalid compact producer cache entry"
     modify fun st=>{st with hits:=st.hits+1}
     return ← `(pure $(e.name))
-  let recipe ← do
+  let build : RecipeM (TSyntax `term) := do
     let gfs ← ctx.toList.reverse.mapM (fun h=>do
       let f ← LeanToPRA.quoteFm xs (←inferType h)
       exprToSyntax f)
@@ -137,8 +141,94 @@ private partial def proofRows (xs : Array Expr) (proof : Expr)
     if ctx.contains proof then
       let p ← exprToSyntax (←LeanToPRA.quoteFm xs (←inferType proof))
       return ← `(emitRow (.hyp $g $p) [])
+    /- A proof-valued application is compiled as a sequence of literal
+       implication eliminations, preserving the original local assumptions. -/
+    let applyPremises (initial : TSyntax `term) (fn : Expr) (args : Array Expr) : RecipeM (TSyntax `term) := do
+      let mut action:=initial
+      let mut current:=fn
+      for arg in args do
+        let p←fmSyntax xs (←inferType arg)
+        current:=mkApp current arg
+        let q←fmSyntax xs (←inferType current)
+        let h←proofRows xs arg ctx
+        action←`(do let f←($action);let a←($h);useImp $g $p $q f a)
+      return action
+    if let .lam name ty body _:=proof then
+      let p←fmSyntax xs ty
+      let (q,h)←withLocalDeclD name ty fun x=>do
+        let e:=body.instantiate1 x
+        let q←fmSyntax xs (←inferType e)
+        let h←proofRows xs e (ctx.push x)
+        pure (q,h)
+      return ← `(do let a←($h);emitRow (.impI $g $p $q) [a])
+    if ctx.contains proof.getAppFn then
+      let root←proofRows xs proof.getAppFn ctx
+      return ← applyPremises root proof.getAppFn proof.getAppArgs
+    let all:=proof.getAppArgs
+    if (proof.getAppFn.isConstOf ``And.left || proof.getAppFn.isConstOf ``And.right) && all.size>3 then
+      let head:=mkAppN proof.getAppFn (all.extract 0 3)
+      let root←proofRows xs head ctx
+      return ← applyPremises root head (all.extract 3 all.size)
+    if let .proj ..:=proof.getAppFn then
+      if !all.isEmpty then
+        let root←proofRows xs proof.getAppFn ctx
+        return ← applyPremises root proof.getAppFn all
+    if let .proj name i prem := proof then
+      unless name==``And do throwError "Compact PRA: unsupported proof projection"
+      let ty←inferType prem
+      let as:=ty.getAppArgs
+      let p←fmSyntax xs as[0]!
+      let q←fmSyntax xs as[1]!
+      let h←proofRows xs prem ctx
+      if i==0 then return ← `(do let a←($h);andLeftHandle $g $p $q a)
+      else if i==1 then return ← `(do let a←($h);andRightHandle $g $p $q a)
+      else throwError "Compact PRA: noncanonical conjunction projection"
     let args := proof.getAppArgs
     match proof.getAppFn.constName? with
+    | some ``And.intro =>
+      let l:=args[args.size-2]!
+      let r:=args.back!
+      let p←fmSyntax xs (←inferType l)
+      let q←fmSyntax xs (←inferType r)
+      let h←proofRows xs l ctx
+      let k←proofRows xs r ctx
+      `(do let a←($h);let b←($k);andIntroHandle $g $p $q a b)
+    | some ``And.left | some ``And.right =>
+      let prem:=args.back!
+      let ty←inferType prem
+      let as:=ty.getAppArgs
+      let p←fmSyntax xs as[0]!
+      let q←fmSyntax xs as[1]!
+      let h←proofRows xs prem ctx
+      if proof.getAppFn.isConstOf ``And.left then
+        `(do let a←($h);andLeftHandle $g $p $q a)
+      else `(do let a←($h);andRightHandle $g $p $q a)
+    | some ``Or.inl | some ``Or.inr =>
+      let ty←inferType proof
+      let as:=ty.getAppArgs
+      let p←fmSyntax xs as[0]!
+      let q←fmSyntax xs as[1]!
+      let h←proofRows xs args.back! ctx
+      if proof.getAppFn.isConstOf ``Or.inl then
+        `(do let a←($h);orLeftHandle $g $p $q a)
+      else `(do let a←($h);orRightHandle $g $p $q a)
+    | some ``Or.elim =>
+      let prem:=args[args.size-3]!
+      let ty←inferType prem
+      let as:=ty.getAppArgs
+      let p←fmSyntax xs as[0]!
+      let q←fmSyntax xs as[1]!
+      let r←fmSyntax xs (←inferType proof)
+      let h←proofRows xs prem ctx
+      let l←withLocalDeclD `left as[0]! fun x=>
+        proofRows xs ((mkApp args[args.size-2]! x).headBeta) (ctx.push x)
+      let k←withLocalDeclD `right as[1]! fun x=>
+        proofRows xs ((mkApp args.back! x).headBeta) (ctx.push x)
+      `(do let a←($h);let b←($l);let c←($k);orElimHandle $g $p $q $r a b c)
+    | some ``False.elim =>
+      let p←fmSyntax xs (←inferType proof)
+      let h←proofRows xs args.back! ctx
+      `(do let a←($h);emitRow (.falseE $g $p) [a])
     | some ``Eq.refl | some ``rfl =>
       let (t,_) ← endpoints proof
       let t ← tmSyntax xs t
@@ -221,14 +311,21 @@ private partial def proofRows (xs : Array Expr) (proof : Expr)
       let entries := LeanToCalculus.artifactCache.getState (←getEnv)
       let some a := entries.find? (fun a=>a.backend==`PRA.NatCertificate && a.source.appendAfter "_nat_model"==n) |
         throwError "Compact PRA: no constructive row compiler for dependency {n}"
-      let ts : Array (TSyntax `term) ← (args.extract 3 args.size).mapM (fun e=>do tmSyntax xs e)
+      let mut count:=3
+      for arg in args.extract 3 args.size do
+        if ←isDefEq (←inferType arg) args[0]! then count:=count+1
+        else break
+      let ts : Array (TSyntax `term) ← (args.extract 3 count).mapM (fun e=>do tmSyntax xs e)
       let cert := mkIdent a.target
-      let q ← exprToSyntax (←LeanToPRA.quoteFm xs (←inferType proof))
-      `(do
+      let fn:=mkAppN proof.getAppFn (args.extract 0 count)
+      let q←fmSyntax xs (←inferType fn)
+      let base←`(do
         match ←instantiateRoot ($cert).table [$ts,*] with
         | some i=>if List.isEmpty $g then pure i else emitRow (.weaken [] $g $q) [i]
         | none=>emitRow (.trans $g .zero .zero .zero) [])
+      applyPremises base fn (args.extract count args.size)
     | none => throwError "Compact PRA: unsupported proof expression {proof}"
+  let recipe←build
   let st←get
   let name:=mkIdent (Name.mkSimple s!"row{st.entries.size}")
   set {st with memo:=st.memo.insert key st.entries.size,entries:=st.entries.push ⟨xs,ctx,proof,name,recipe⟩}
@@ -289,7 +386,12 @@ private def compileArtifact (decl : Name) : CommandElabM Name := do
       let some body := ci.value? (allowOpaque:=true) |
         throwError "Compact PRA: model proof body unavailable"
       forallTelescope ci.type fun bs _ => do
-        let (root,st)←(proofRows (bs.extract 3 bs.size) ((mkAppN body bs).headBeta)).run {}
+        let mut count:=3
+        for x in bs.extract 3 bs.size do
+          if ←isDefEq (←inferType x) bs[0]! then count:=count+1
+          else break
+        let original←mkLambdaFVars (bs.extract count bs.size) ((mkAppN body bs).headBeta)
+        let (root,st)←(proofRows (bs.extract 3 count) original).run {}
         logInfo m!"Compact producer: {st.visits} expression visits, {st.hits} memo hits, {st.entries.size} distinct recipes"
         assembleRecipe root st
     let e ← elabTerm (← `(encodePacked (produce $recipe $j))) (some (mkApp (mkConst ``List [Level.zero]) (mkConst ``Nat)))

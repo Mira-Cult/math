@@ -507,3 +507,44 @@ When a source proof uses definitional equality between `n+1` and
 `n.succ`, the compiler retains the original quoted PR expression and
 transports the model equality using checked arithmetic laws. This avoids
 requiring those two terms to be definitionally equal in every PRA model.
+
+## Quantifier-free logical proof bodies and portable certificates
+
+Ordinary Lean conjunctions, disjunctions, implications, negations, disequalities
+and equivalences are compiled through the original PRA implication-and-bottom
+formula constructors. No new logical rule is trusted. For example:
+
+```lean
+import LeanToPRA
+
+theorem chooseEquality (x y : Nat) (h : x = y ∨ y = x) :
+    x+1 = y+1 := by
+  rcases h with a | b
+  · exact congrArg (fun n => n+1) a
+  · exact congrArg (fun n => n+1) b.symm
+
+pra_compile_nat_certificate chooseEquality
+#check chooseEquality_nat_certificate.derives
+#check chooseEquality_nat_tokens
+#check chooseEquality_nat_accepted
+```
+
+Both term-style elimination and ordinary tactic-generated conjunction/disjunction
+case proofs are tested, as are truth, contradiction elimination, and a projection
+of an equivalence through a registered theorem dependency. The independent
+compact checker accepts the exact quoted judgment using its existing local
+rule checks; the derived builders in `PRALogic.CompactLogic` expand to those
+rules rather than extending the trusted calculus. In the direct regression
+run the two tactic-case certificates have 216 and 152 tokens. The registered
+conjunction has 143 tokens, its downstream projection 200, and the downstream
+equivalence projection 183. These are actual accepted token streams, not
+estimates from source proof size.
+
+The separate semantic proof frontend accepts additional verified basic order
+laws, including transitivity and irreflexivity; those particular laws are
+not claimed to have portable compact certificates from this release.
+Formula inspection is quantifier-free after the outer model variables and
+proof premises: the explicit existential negative test is rejected and
+creates no checked artifact. This does not claim arbitrary propositional
+tactics, unbounded quantified proof reification, or all Lean arithmetic
+proofs are supported.
