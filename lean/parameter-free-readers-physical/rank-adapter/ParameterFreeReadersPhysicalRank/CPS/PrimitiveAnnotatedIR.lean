@@ -1,5 +1,5 @@
 import GradedClocks.Realization.CPS.Primitive
-import ParameterFreeReadersPhysical.CPSMatch
+import ParameterFreeReadersPhysical.ChurchErase
 import ParameterFreeReadersPhysical.ScopedAnnotation
 
 namespace ParameterFreeReaders.PhysicalPlacement

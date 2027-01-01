@@ -3,7 +3,7 @@ import ParameterFreeReadersPhysicalRank.CPS.NamedPoolAlignment
 import ParameterFreeReadersPhysicalRank.CPS.TypedPhysicalCompilation
 import ParameterFreeReadersPhysicalRank.CPS.NamedInferComplete
 import ParameterFreeReadersPhysicalRank.CPS.PositiveObservation
-import ParameterFreeReadersPhysicalRank.DirectPhysicalRank
+import ParameterFreeReadersRank.VeblenWitness.TreeRankMono
 import GradedClocks.ClosedOpening.StaticObservationExact
 
 namespace ParameterFreeReaders.PhysicalPlacement
