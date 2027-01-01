@@ -91,110 +91,158 @@ private def tmSyntax (xs : Array Expr) (e : Expr) : TermElabM (TSyntax `term) :=
   let t ← LeanToPRA.quoteTm xs e
   pure ⟨(←exprToSyntax t).raw⟩
 
-/-- Inspect the actual checked model proof created by NatProof. No use is
-made of standard-model truth or the metatheorem of completeness here. -/
+/-- Scope-sensitive producer cache. Every cached entry is an actual Lean
+proof expression with precisely the active model variable and premise
+mapping; its builder row handle is emitted once. -/
+structure RecipeEntry where
+  vars : Array Expr
+  context : Array Expr
+  proof : Expr
+  name : TSyntax `ident
+  recipe : TSyntax `term
+
+structure RecipeKey where
+  vars : Array Expr
+  context : Array Expr
+  proof : Expr
+  deriving BEq, Hashable
+
+structure RecipeState where
+  memo : Std.HashMap RecipeKey Nat := {}
+  entries : Array RecipeEntry := #[]
+  visits : Nat := 0
+  hits : Nat := 0
+
+private abbrev RecipeM := StateT RecipeState TermElabM
+
 private partial def proofRows (xs : Array Expr) (proof : Expr)
-    (ctx : Array Expr := #[]) : TermElabM (TSyntax `term) := do
-  let gfs ← ctx.toList.reverse.mapM (fun h=>do
-    let f ← LeanToPRA.quoteFm xs (←inferType h)
-    exprToSyntax f)
-  let gs := gfs.toArray
-  let g ← `(([$gs,*] : List Fm))
-  let fuel := quote (pra.compactFuel.get (←getOptions))
-  if ctx.contains proof then
-    let p ← exprToSyntax (←LeanToPRA.quoteFm xs (←inferType proof))
-    return ← `(emitRow (.hyp $g $p) [])
-  let proof := proof.headBeta
-  let args := proof.getAppArgs
-  match proof.getAppFn.constName? with
-  | some ``Eq.refl | some ``rfl =>
-    let (t,_) ← endpoints proof
-    let t ← tmSyntax xs t
-    `(reflRow $g $t)
-  | some ``Eq.symm =>
-    let prem := args.back!
-    let (t,u) ← endpoints prem
-    let t ← tmSyntax xs t
-    let u ← tmSyntax xs u
-    let p ← proofRows xs prem ctx
-    `(symmRow $g $t $u $p)
-  | some ``Eq.trans =>
-    let a := args[args.size-2]!
-    let b := args.back!
-    let (t,u) ← endpoints a
-    let (_,v) ← endpoints b
-    let t ← tmSyntax xs t
-    let u ← tmSyntax xs u
-    let v ← tmSyntax xs v
-    let p ← proofRows xs a ctx
-    let q ← proofRows xs b ctx
-    `(transRow $g $t $u $v $p $q)
-  | some ``congrArg =>
-    let prem := args.back!
-    let (a,b) ← endpoints prem
-    let (t,u) ← endpoints proof
-    let a ← tmSyntax xs a
-    let b ← tmSyntax xs b
-    let t ← tmSyntax xs t
-    let u ← tmSyntax xs u
-    let p ← proofRows xs prem ctx
-    `(congrRow $g $a $b $t $u $p)
-  | some ``Aperture.PRA.Model.induction =>
-    let motive := args[args.size-5]!
-    let m ← inferType args.back!
-    let body ← withLocalDeclD `z m fun z =>
-      LeanToPRA.quoteFm (#[z]++xs) ((mkApp motive z).headBeta)
-    let p ← exprToSyntax body
-    let t ← tmSyntax xs args.back!
-    try
-      let baseExpr := args[args.size-3]!
-      let stepExpr := args[args.size-2]!
-      let base ← proofRows xs baseExpr ctx
-      let k := xs.size+1
-      let step ← withLocalDeclD `i m fun i =>
-        withLocalDeclD `ih ((mkApp motive i).headBeta) fun h =>
-          proofRows (xs.push (mkConst ``Nat.zero) |>.push i)
-            ((mkAppN stepExpr #[i,h]).headBeta) (ctx.push h)
-      logInfo "Compact PRA: recursively compiled actual induction premises"
-      `(inductionRow $g $p $t $(quote k) $base $step)
-    catch _ =>
-      logInfo "Compact PRA: local equational induction compilation fallback"
-      `(computeInduction $g $fuel $p $t)
-  | some ``Aperture.PRA.addZ | some ``Aperture.PRA.addS
-  | some ``Aperture.PRA.subZ | some ``Aperture.PRA.subS
-  | some ``Aperture.PRA.predZ | some ``Aperture.PRA.predS =>
-    let (t,u) ← endpoints proof
-    let t ← tmSyntax xs t
-    let u ← tmSyntax xs u
-    `(proveComputation $g $fuel $t $u)
-  | some ``Eq.mpr | some ``Eq.mp =>
-    let prem := args.back!
-    let (a,b) ← endpoints prem
-    let (t,u) ← endpoints proof
-    let a ← tmSyntax xs a
-    let b ← tmSyntax xs b
-    let t ← tmSyntax xs t
-    let u ← tmSyntax xs u
-    let p ← proofRows xs prem ctx
-    `(transportEqRow $g $fuel $t $u $a $b $p)
-  | some ``of_eq_true =>
-    let (t,u) ← endpoints proof
-    let t ← tmSyntax xs t
-    let u ← tmSyntax xs u
-    `(proveComputation $g $fuel $t $u)
-  | some ``id => proofRows xs args.back! ctx
-  | some n =>
-    let entries := LeanToCalculus.artifactCache.getState (←getEnv)
-    let some a := entries.find? (fun a=>a.backend==`PRA.NatCertificate && a.source.appendAfter "_nat_model"==n) |
-      throwError "Compact PRA: no constructive row compiler for dependency {n}"
-    let ts ← (args.extract 3 args.size).mapM (tmSyntax xs)
-    let cert := mkIdent a.target
-    let q ← exprToSyntax (←LeanToPRA.quoteFm xs (←inferType proof))
-    `(do
-      match ←instantiateRoot ($cert).table [$ts,*] with
-      | some i=>if List.isEmpty $g then pure i else emitRow (.weaken [] $g $q) [i]
-      | none=>emitRow (.trans $g .zero .zero .zero) [])
-  | none => throwError "Compact PRA: unsupported proof expression {proof}"
+    (ctx : Array Expr := #[]) : RecipeM (TSyntax `term) := do
+  let proof:=proof.headBeta
+  modify fun st=>{st with visits:=st.visits+1}
+  if let .letE _ _ value body _ := proof then
+    return ← proofRows xs (body.instantiate1 value) ctx
+  let key : RecipeKey := ⟨xs,ctx,proof⟩
+  let state←get
+  if let some i:=state.memo.get? key then
+    let some e:=state.entries[i]? | throwError "Invalid compact producer cache entry"
+    modify fun st=>{st with hits:=st.hits+1}
+    return ← `(pure $(e.name))
+  let recipe ← do
+    let gfs ← ctx.toList.reverse.mapM (fun h=>do
+      let f ← LeanToPRA.quoteFm xs (←inferType h)
+      exprToSyntax f)
+    let gs := gfs.toArray
+    let g ← `(([$gs,*] : List Fm))
+    let fuel := quote (pra.compactFuel.get (←getOptions))
+    if ctx.contains proof then
+      let p ← exprToSyntax (←LeanToPRA.quoteFm xs (←inferType proof))
+      return ← `(emitRow (.hyp $g $p) [])
+    let args := proof.getAppArgs
+    match proof.getAppFn.constName? with
+    | some ``Eq.refl | some ``rfl =>
+      let (t,_) ← endpoints proof
+      let t ← tmSyntax xs t
+      `(reflRow $g $t)
+    | some ``Eq.symm =>
+      let prem := args.back!
+      let (t,u) ← endpoints prem
+      let t ← tmSyntax xs t
+      let u ← tmSyntax xs u
+      let p ← proofRows xs prem ctx
+      `(symmRow $g $t $u $p)
+    | some ``Eq.trans =>
+      let a := args[args.size-2]!
+      let b := args.back!
+      let (t,u) ← endpoints a
+      let (_,v) ← endpoints b
+      let t ← tmSyntax xs t
+      let u ← tmSyntax xs u
+      let v ← tmSyntax xs v
+      let p ← proofRows xs a ctx
+      let q ← proofRows xs b ctx
+      `(transRow $g $t $u $v $p $q)
+    | some ``congrArg =>
+      let prem := args.back!
+      let (a,b) ← endpoints prem
+      let (t,u) ← endpoints proof
+      let a ← tmSyntax xs a
+      let b ← tmSyntax xs b
+      let t ← tmSyntax xs t
+      let u ← tmSyntax xs u
+      let p ← proofRows xs prem ctx
+      `(congrRow $g $a $b $t $u $p)
+    | some ``Aperture.PRA.Model.induction =>
+      let motive := args[args.size-5]!
+      let m ← inferType args.back!
+      let body ← withLocalDeclD `z m fun z =>
+        LeanToPRA.quoteFm (#[z]++xs) ((mkApp motive z).headBeta)
+      let p ← exprToSyntax body
+      let t ← tmSyntax xs args.back!
+      let checkpoint←get
+      try
+        let baseExpr := args[args.size-3]!
+        let stepExpr := args[args.size-2]!
+        let base ← proofRows xs baseExpr ctx
+        let k := xs.size+1
+        let step ← withLocalDeclD `i m fun i =>
+          withLocalDeclD `ih ((mkApp motive i).headBeta) fun h =>
+            proofRows (xs.push (mkConst ``Nat.zero) |>.push i)
+              ((mkAppN stepExpr #[i,h]).headBeta) (ctx.push h)
+        logInfo "Compact PRA: recursively compiled actual induction premises"
+        `(inductionRow $g $p $t $(quote k) $base $step)
+      catch _ =>
+        set checkpoint
+        logInfo "Compact PRA: local equational induction compilation fallback"
+        `(computeInduction $g $fuel $p $t)
+    | some ``Aperture.PRA.addZ | some ``Aperture.PRA.addS
+    | some ``Aperture.PRA.subZ | some ``Aperture.PRA.subS
+    | some ``Aperture.PRA.predZ | some ``Aperture.PRA.predS =>
+      let (t,u) ← endpoints proof
+      let t ← tmSyntax xs t
+      let u ← tmSyntax xs u
+      `(proveComputation $g $fuel $t $u)
+    | some ``Eq.mpr | some ``Eq.mp =>
+      let prem := args.back!
+      let (a,b) ← endpoints prem
+      let (t,u) ← endpoints proof
+      let a ← tmSyntax xs a
+      let b ← tmSyntax xs b
+      let t ← tmSyntax xs t
+      let u ← tmSyntax xs u
+      let p ← proofRows xs prem ctx
+      `(transportEqRow $g $fuel $t $u $a $b $p)
+    | some ``of_eq_true =>
+      let (t,u) ← endpoints proof
+      let t ← tmSyntax xs t
+      let u ← tmSyntax xs u
+      `(proveComputation $g $fuel $t $u)
+    | some ``id => proofRows xs args.back! ctx
+    | some n =>
+      let entries := LeanToCalculus.artifactCache.getState (←getEnv)
+      let some a := entries.find? (fun a=>a.backend==`PRA.NatCertificate && a.source.appendAfter "_nat_model"==n) |
+        throwError "Compact PRA: no constructive row compiler for dependency {n}"
+      let ts : Array (TSyntax `term) ← (args.extract 3 args.size).mapM (fun e=>do tmSyntax xs e)
+      let cert := mkIdent a.target
+      let q ← exprToSyntax (←LeanToPRA.quoteFm xs (←inferType proof))
+      `(do
+        match ←instantiateRoot ($cert).table [$ts,*] with
+        | some i=>if List.isEmpty $g then pure i else emitRow (.weaken [] $g $q) [i]
+        | none=>emitRow (.trans $g .zero .zero .zero) [])
+    | none => throwError "Compact PRA: unsupported proof expression {proof}"
+  let st←get
+  let name:=mkIdent (Name.mkSimple s!"row{st.entries.size}")
+  set {st with memo:=st.memo.insert key st.entries.size,entries:=st.entries.push ⟨xs,ctx,proof,name,recipe⟩}
+  `(pure $name)
+
+/-- The output is a sequential do-block with one local row handle per
+distinct inspected proof expression in its active scope. Earlier handles
+are referenced by name rather than re-running their recipes. -/
+private def assembleRecipe (root : TSyntax `term) (st : RecipeState) :
+    TermElabM (TSyntax `term) := do
+  let mut body:=root
+  for e in st.entries.toList.reverse do
+    body ← `(do let $(e.name) ← ($(e.recipe)); ($body))
+  pure body
 
 /-- Evaluation is an untrusted compiler implementation. The resulting
 literal tokens are accepted only by the ordinary kernel-checked theorem
@@ -234,16 +282,24 @@ private def compileArtifact (decl : Name) : CommandElabM Name := do
   let targetId := mkIdent target
   let model := decl.appendAfter "_nat_model"
   let j ← `((⟨[],($targetId).formula⟩ : Judgment))
+  let start ← IO.monoNanosNow
   let stream ← liftTermElabM do
     let recipe ← do
       let ci ← getConstInfo model
       let some body := ci.value? (allowOpaque:=true) |
         throwError "Compact PRA: model proof body unavailable"
-      forallTelescope ci.type fun bs _ => proofRows (bs.extract 3 bs.size) ((mkAppN body bs).headBeta)
+      forallTelescope ci.type fun bs _ => do
+        let (root,st)←(proofRows (bs.extract 3 bs.size) ((mkAppN body bs).headBeta)).run {}
+        logInfo m!"Compact producer: {st.visits} expression visits, {st.hits} memo hits, {st.entries.size} distinct recipes"
+        assembleRecipe root st
     let e ← elabTerm (← `(encodePacked (produce $recipe $j))) (some (mkApp (mkConst ``List [Level.zero]) (mkConst ``Nat)))
     synthesizeSyntheticMVarsNoPostponing
     emitTokens (←instantiateMVars e)
-  emitCertificate decl j stream
+  let materialized ← IO.monoNanosNow
+  let out ← emitCertificate decl j stream
+  let checked ← IO.monoNanosNow
+  logInfo m!"Compact producer ns={materialized-start}; materialized kernel check ns={checked-materialized}"
+  pure out
 
 def backend : LeanToCalculus.Backend where
   name := `PRA.NatCertificate
@@ -251,7 +307,10 @@ def backend : LeanToCalculus.Backend where
 
 elab "pra_compile_nat_certificate " source:ident : command => do
   let decl ← resolveGlobalConstNoOverload source
+  let start ← IO.monoNanosNow
   let _ ← LeanToCalculus.runWith LeanToPRA.NatProof.backend decl LeanToPRA.NatProof.selectProof
+  let model ← IO.monoNanosNow
+  logInfo m!"Nat proof/model compilation ns={model-start}"
   let _ ← LeanToCalculus.runWith backend decl LeanToPRA.NatProof.selectProof
 
 end LeanToPRA.NatCertificate

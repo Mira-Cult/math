@@ -5,6 +5,7 @@ import LeanToPRA.OperationRegistrationTests
 import LeanToPRA.NatCertificateTests
 import LeanToPRA.RunPlusAcceptance
 import LeanToPRA.PRDefinitionTests
+import LeanToPRA.ProducerSharingTests
 
 set_option autoImplicit false
 namespace LeanToPRA.Tests

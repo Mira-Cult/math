@@ -185,6 +185,14 @@ private partial def quoteAny (xs : Array Expr) (ns : Array (TSyntax `ident)) (e 
 private partial def quoteProof (xs : Array Expr) (ns : Array (TSyntax `ident)) (pr : Expr)
     (hyps : Array (Expr × TSyntax `ident) := #[]) : MetaM (TSyntax `term) := do
   let pr := pr.headBeta
+  if let .letE _ ty val body _ := pr then
+    unless ← isProp ty do
+      throwError "Nat proof compiler: only proof-valued local sharing is currently supported"
+    let name:=mkIdent (Name.mkSimple s!"shared{hyps.size}")
+    let v←quoteProof xs ns val hyps
+    let b←withLetDecl name.getId ty val fun x=>
+      quoteProof xs ns (body.instantiate1 x) (hyps.push (x,name))
+    return ← `(let $name := $v; $b)
   if let some h := hyps.find? (fun h=>h.1==pr) then return ⟨h.2.raw⟩
   let args := pr.getAppArgs
   match pr.getAppFn.constName? with
@@ -194,7 +202,7 @@ private partial def quoteProof (xs : Array Expr) (ns : Array (TSyntax `ident)) (
   | some ``Eq.symm =>
     let p ← quoteProof xs ns args.back! hyps
     `(Eq.symm $p)
-  | some ``Eq.trans =>
+  | some ``Eq.trans | some ``Trans.trans =>
     let p ← quoteProof xs ns args[args.size-2]! hyps
     let q ← quoteProof xs ns args.back! hyps
     `(Eq.trans $p $q)

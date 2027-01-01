@@ -370,3 +370,48 @@ the ordinal-analysis adapter.
 
 All core operation and proof tests are included in
 `lake --wfail build LeanToPRA +LeanToPRA.Tests`.
+
+## Producer-side proof sharing
+
+The compact producer now retains source proof-valued local let bindings
+during ordinary proof inspection. The subsequent checked recipe compiler
+uses a hash map keyed by the actual Lean proof expression, its active
+model-variable mapping and local hypothesis context. A memo hit references
+a previously emitted row handle rather than rerunning that recipe.
+Distinct substitutions or induction contexts cannot be silently aliased.
+Fallback from unsupported recursive premise compilation restores the
+previous recipe state. The final independent kernel checker remains the
+authority on every emitted rule and the expected root.
+
+The producer reports source/model construction, recipe and token
+materialization, and materialized kernel acceptance times separately.
+Ordinary `calc` equality chains also reconstruct the actual two
+`Trans.trans` premises via equality transitivity. The backend still
+rejects unsupported proof forms and does not claim arbitrary source
+expression trees can always be represented compactly.
+
+Measured strict Lean regression (actual source proof input, not an
+already-built table):
+
+| Fixture | Stored Expr nodes | Visits / hits / distinct recipes | Rows | Bytes |
+|---|---:|---:|---:|---:|
+| 30-level ordinary Lean let-bound proof diamond | 646 | 92 / 30 / 31 | 31 | 559 |
+| 30-level repeated instantiated arithmetic theorem | 4386 | 95 / 31 / 33 | 44 | 842 |
+
+Input sizes count stored expression syntax without expanding proof-valued
+lets. The first source/model compilation took 49.33 ms, producer and token
+materialization 142.12 ms, and kernel acceptance 928.28 ms. The second
+source/model compilation took 182.73 ms; dependency producer/check
+37.86/544.08 ms, root producer/check 426.60/2070.68 ms. Independent direct
+text replay 1000 times took 0.934 s and 3.529 s respectively. Whole test
+process wall time was 17.970 s including imports, all additional scope
+regressions and text replay, with 1,706,556 KiB peak RSS. These are measured
+observations of actual generated proofs, not asymptotic claims.
+
+The distinct-argument arithmetic `calc` test has five expression visits,
+zero memo hits and 27 checked rows. A separate proof using two independently
+bound ordinary inductions has 15 expression visits, one memo hit and 46
+checked rows. Both exact target judgments and all other producer tests
+pass ordinary kernel acceptance with only standard axioms.
+
+All tests run through the normal `LeanToPRA.Tests` entrypoint.
