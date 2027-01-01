@@ -29,6 +29,20 @@ python3 scoped_lookup.py rca Reduction.CompilerExactDomain
 ```
 The checker independently elaborates the expected subject, actual presentation and parameters, resolves the named dictionary, checks the requested capability atom and audits its axioms. Run `python3 scoped_lookup.py --all --json /tmp/scoped-capabilities.json` to replay the whole fixed request roster.
 
+## Supplement: complete RCA₀ and WKL₀ Ground Fan proof compilers
+
+The [functional-reader adapter](ground-reader-functional-436/) installs additional independently typed scope requests at [FunctionalReaderScopes.lean](ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalReaderScopes.lean), outside the original fixed 1,567-request lookup roster. The theory parameter is `false` for RCA₀ and `true` for WKL₀. These are component/host requests for every accepted **literal PR well-ordering certificate** of the named source theory, not all arithmetic conclusions; no object-PRA proof or legacy physical-microstep correspondence is implied. The paid family is parameterized by any numerical startup assignment.
+
+| Contract | Profiles | Exact scope | Provides |
+|---|---|---|---|
+| CompilerExactDomain | RCA₀, WKL₀ | All admitted literal PR WO certificates | [selectedDomain](ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalReaderScopes.lean#L50) |
+| CompilerOutputSound | RCA₀, WKL₀ | Actual compiler, original source validity | [selectedSound](ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalReaderScopes.lean#L53) |
+| SupremumCalibration | RCA₀, WKL₀ | Successful image: fresh / paid, ω^ω | [selectedFresh](ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalReaderScopes.lean#L97) / [selectedPaid](ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalReaderScopes.lean#L103) |
+| SupremumUpperBound | RCA₀, WKL₀ | Same exact fresh / paid families | [selectedFreshUpper](ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalReaderScopes.lean#L99) / [selectedPaidUpper](ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalReaderScopes.lean#L105) |
+| SupremumLeast | RCA₀, WKL₀ | Same exact fresh / paid families | [selectedFreshLeast](ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalReaderScopes.lean#L101) / [selectedPaidLeast](ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalReaderScopes.lean#L107) |
+
+The original tuple-restricted witnesses remain available for their own scope. To check these new scope dictionaries, build the optional functional-reader adapter; the named scope module contains direct `inferInstance` regressions and axiom reports.
+
 ## Calibration
 
 | Contract | Profiles | Scope | Provides |

@@ -23,10 +23,11 @@ The [pure ordinal-operator closure theorem](04-collapsing-functions/manuscript.p
 
 ## Mathematical and formal evidence
 
-- [238 separately specified capabilities and adapters](../../../../lean/ordinal-analysis-adapters/GRANULAR_MATRIX.md) and [the theory-neutral Lean library](../../../../lean/ordinal-analysis/).
+- [240 separately specified capabilities and adapters](../../../../lean/ordinal-analysis-adapters/GRANULAR_MATRIX.md) and [the theory-neutral Lean library](../../../../lean/ordinal-analysis/).
 - [Theorem-to-source evidence map](EVIDENCE.md), [direct pinned Lean witness crosswalk](LEAN-WITNESSES.md), and [exact 94-statement claim index with direct source links](claim-index.json). The separate source crosswalk records the exact declarations and their scope.
 - [Verified original-seed object-PRA reduction](../operational-ordinal-analysis/formalization/original-seed-pra-recoder/README.md), [PA predicate-source adapter](../operational-ordinal-analysis/formalization/pa-stock-reader/README.md), [public clock calibration](../core/), [Laver algebraic work](../algebraic-ordinal-analysis/) and [collapsing notation library](../../../../lean/finite-order-collapsing/).
-- [Bounded-loop readers from RCA₀ and WKL₀ descent proofs](ground-script-compiler.md): abstract mathematical compiler and rank benchmark; not a replay of legacy physical clock microsteps or a new Lean formalization.
+- [Bounded-loop readers from RCA₀ and WKL₀ descent proofs](ground-script-compiler.md): the paper-level compiler and rank benchmark.
+- [Verified proof-to-Ground-Fan implementation](../../../../lean/ordinal-analysis-adapters/ground-reader-functional-436/README.md): direct functional extraction for every accepted literal PR well-ordering certificate of RCA₀ or WKL₀, with exact fresh/paid successful-image suprema ω^ω. The WKL₀ implementation uses a finite majorant and bounded search, rather than the paper's separate proof-conversion route through RCA₀. Neither route is a replay of legacy physical clock microsteps.
 
 ## Reproduce the edition
 
