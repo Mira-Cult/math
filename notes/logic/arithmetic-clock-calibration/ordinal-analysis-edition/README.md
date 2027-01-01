@@ -29,6 +29,8 @@ The [pure ordinal-operator closure theorem](04-collapsing-functions/manuscript.p
 - [Bounded-loop readers from RCA₀ and WKL₀ descent proofs](ground-script-compiler.md): the paper-level compiler and rank benchmark.
 - [Verified proof-to-Ground-Fan implementation](../../../../lean/ordinal-analysis-adapters/ground-reader-functional-436/README.md): direct functional extraction for every accepted literal PR well-ordering certificate of RCA₀ or WKL₀, with exact fresh/paid successful-image suprema ω^ω. The WKL₀ implementation uses a finite majorant and bounded search, rather than the paper's separate proof-conversion route through RCA₀. Neither route is a replay of legacy physical clock microsteps.
 
+- [Verified positive closed-opening spectrum](../../../../lean/ordinal-analysis-adapters/closed-opening-spectrum-436/README.md): strict fixed-width bounds and exact supremum ψ₀(Ωₘ₊₁) at each positive level m, with ψ₀(Ωω) for the positive-level union, in the actual board's visible and full ranks and separately its padded numerical order type. This is a restriction of the machine, not a calibration of an entire finite-order arithmetic theory.
+
 ## Reproduce the edition
 
 Run sh build.sh with pdfLaTeX, the usual LaTeX packages, Python 3 and PyMuPDF installed. Three passes per article resolve cross-references. The final assembly verifies that every included article page matches its standalone PDF, and that links and bookmark destinations are valid. [Render receipt](render-receipt.json) gives source hashes and PDF ranges.

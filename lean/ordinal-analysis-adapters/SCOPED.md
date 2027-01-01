@@ -43,6 +43,18 @@ The [functional-reader adapter](ground-reader-functional-436/) installs addition
 
 The original tuple-restricted witnesses remain available for their own scope. To check these new scope dictionaries, build the optional functional-reader adapter; the named scope module contains direct `inferInstance` regressions and axiom reports.
 
+## Supplement: exact positive closed-opening spectrum
+
+[Scopes.lean](closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/Scopes.lean) provides separate **benchmark · host** requests, not a full finite-order arithmetic theory calibration. Its observation parameter is one of `visible`, `full`, and `paddedOrder`, with the latter measuring the actual padded numerical history order rather than pointwise board rank. The level parameter is a positive natural number m. The level ceiling is ψ₀(Ωₘ₊₁), and the union over positive levels and widths has ceiling ψ₀(Ωω).
+
+| Contract | Exact positive-level benchmark | Exact positive-level union benchmark |
+|---|---|---|
+| SupremumCalibration | [levelSupremum](closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/Scopes.lean#L55) | [unionSupremum](closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/Scopes.lean#L66) |
+| SupremumUpperBound | [levelUpper](closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/Scopes.lean#L79) | [unionUpper](closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/Scopes.lean#L87) |
+| SupremumLeast | [levelLeast](closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/Scopes.lean#L83) | [unionLeast](closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/Scopes.lean#L91) |
+
+All three observations have independently checked typeclass queries. These additional requests are supplied by the optional [closed-opening spectrum adapter](closed-opening-spectrum-436/), separate from the original fixed lookup roster.
+
 ## Calibration
 
 | Contract | Profiles | Scope | Provides |
