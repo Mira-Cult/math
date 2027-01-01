@@ -853,7 +853,7 @@ structure Capability.Justification.UniformTheoryHierarchy
 
 ### Justification.ObjectOperatorPreservation
 
-One exact object-base formula and derivation verifies preservation of well-ordering by the fixed type-one order operator uniformly over all admissible coded inputs in the nominated family. The base and family are parameters. This is stronger than externally choosing a separate proof for each fixed argument; the whole exact target norm cannot be uniformly proved well-founded in that target.
+One exact object-base formula and derivation verifies preservation of well-ordering by the fixed type-one order operator uniformly over all admissible coded inputs in the nominated family. The base and family are parameters. This is stronger than externally choosing a separate proof for each fixed argument; the whole exact target norm cannot be uniformly proved well-founded in that target. In the ACA₀ example, the [uniform exponentiation dictionary](aca0-wop-436/OrdinalAnalysisAdaptersACA0WOP436/Dictionary.lean#L23) fixes the independently defined ordinary exponent-word functor ω^X and all coded strict linear orders. It has the exact source-formula interpretation and a checked original Hilbert certificate obtained by noncomputable reification. It does not give a general operator-preservation scheme for ACA₀ or a uniform executable proof printer.
 
 [Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L205-L211)
 

@@ -39,7 +39,7 @@ This view shows the 135 contracts classified as general mathematical or proof-th
 | [Justification.ObjectWF](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L56) | — | — | — | — | [✓ arrow-floor fixed width](arrow-floor-aca-436/OrdinalAnalysisAdaptersArrowFloorACA436/FixedWidthWF.lean#L54) | — | [✓ fixed Buchholz cut](buchholz-pi11-proof-436/OrdinalAnalysisAdaptersBuchholzPi11Proof436/FixedCutTheorem.lean#L23) / [✓ generated U cut](buchholz-pi11-proof-436/OrdinalAnalysisAdaptersBuchholzPi11Proof436/UObjectCapability.lean#L86) | — | — | — | — | [✓ fixed-stage Zₖ](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L207) / [✓ fixed-cut Zₖ](aggregate-clock-mathlib-436/AggregateCapabilities.lean#L238) |
 | [Justification.RelativeWellFoundedness](../ordinal-analysis/OrdinalAnalysis/Justification.lean#L10) | — | — | — | — | [✓ successor WF](aca0-436/OrdinalAnalysisAdaptersACA0436/SuccessorWF.lean#L96) | — | — | — | — | — | — | — |
 | [Justification.UniformTheoryHierarchy](../ordinal-analysis/OrdinalAnalysis/Autonomous.lean#L224) | — | — | — | — | — | — | — | — | — | — | — | — |
-| [Justification.ObjectOperatorPreservation](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L205) | — | — | — | — | [● ω^X](https://doi.org/10.1016/0168-0072(94)90076-0) | — | — | — | — | — | — | — |
+| [Justification.ObjectOperatorPreservation](../ordinal-analysis/OrdinalAnalysis/Conventional.lean#L205) | — | — | — | — | [✓ ω^X](aca0-wop-436/OrdinalAnalysisAdaptersACA0WOP436/Dictionary.lean#L23) | — | — | — | — | — | — | — |
 | [Justification.ObjectReflectionCalibration](../ordinal-analysis/OrdinalAnalysis/ReflectionGrowth.lean#L27) | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Notation

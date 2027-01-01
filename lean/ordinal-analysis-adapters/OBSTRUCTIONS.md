@@ -323,3 +323,27 @@ compiler allowed to inspect the actual support/comparison data or
 embedding graphs; those may retain the information absent from
 the scalar probes. For finitely many probe ordinals take an
 infinite recursive W bounding all of them.
+
+**No finite positive certifier of arbitrary dilator preservation (Lean
+checked).** The preceding arity construction also distinguishes actual
+dilators from locally indistinguishable *non*-dilators. Take the natural
+arity ordering as the baseline and, for any finite bound N, replace its
+tail after N by the reverse natural order. Both have the same term
+carriers, maps, supports and all finite diagram comparisons through N.
+The modified order fails well-order preservation already at ω+1,
+where its reverse-natural tail embeds. In particular every test using
+only those diagrams that accepts the ordinary baseline falsely accepts
+some non-dilator.
+
+Even adaptive positive tests fail if an accepting transcript must
+inspect finitely many finite diagrams. Such a transcript on the
+baseline has a maximum input size N, and the modified operator has
+the same answers throughout that transcript, including all adaptive
+queries. The checked theorem
+[`noFinitePositiveCertifier`](../ordinal-analysis-examples/OrdinalAnalysisExamples/FiniteTraceObstruction.lean)
+formalizes the exact finite-observation locality premise and the
+impossibility of accepting the baseline soundly. This is a black-box
+restriction: a source-aware proof checker inspecting the operator's
+defining equations or a supplied proof is not subject to that
+premise. It is not a claim that testing finitely many instances in
+addition to an actual uniform proof is worthless.

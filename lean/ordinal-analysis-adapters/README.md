@@ -18,7 +18,7 @@ requirements independently usable and comparable.
 | PA (ε₀) | 47 | 3 | 50 |
 | RCA₀ | 40 | 3 | 43 |
 | WKL₀ | 40 | 3 | 43 |
-| ACA₀ | 53 | 4 | 57 |
+| ACA₀ | 54 | 3 | 57 |
 | ATR₀ | 40 | 3 | 43 |
 | Π¹₁-CA₀ | 41 | 3 | 44 |
 | Π¹₁-CA + BI | 3 | 0 | 3 |
@@ -46,7 +46,7 @@ estimates, not the current matrix).
 | PRA | [Actual quantifier-free source calculus](pra-436/README.md), exact arbitrary-model soundness/completeness, [typed finite checker, executable canonical codecs and exact all-number raw checker](pra-436/OrdinalAnalysisAdaptersPRA436/Certificates.lean). |
 | PA | [ε₀ numerical notation and literal Hilbert certificates](pa-436/README.md); [ordinary ordinals, fundamental sequences and bounded cut elimination](pa-mathlib-436/README.md); [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean); [canonical operator grammar and symbolic comparison](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/IntrinsicCNF.lean); [arbitrary-arity PR arithmetic formulas](../pa-logic/PALogic/PRRepresentation.lean). |
 | RCA₀, WKL₀, finite induction fragments | [Effective ω^ω/finite ω-tower notation cutoffs](pa-436/README.md). [Actual source proof checkers, numerical codecs and coded-model soundness](rca0-wkl0-436/README.md). [Exact finite-power exhaustion and operations on the same ω^ω carrier](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean). Ordinal proof transfer remains separate. |
-| ACA₀ | [Actual arithmetic-comprehension Hilbert calculus and certificate checker](aca0-436/README.md); [ε₀ notation](pa-436/README.md), [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean), [canonical operator grammar](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/IntrinsicCNF.lean). |
+| ACA₀ | [Actual arithmetic-comprehension Hilbert calculus and certificate checker](aca0-436/README.md); [ε₀ notation](pa-436/README.md), [intrinsic finite-tower exhaustion](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/TowerExhaustion.lean), [canonical operator grammar](pa-mathlib-436/OrdinalAnalysisAdaptersPAMathlib436/IntrinsicCNF.lean); [literal uniform ω^X well-ordering preservation](aca0-wop-436/OrdinalAnalysisAdaptersACA0WOP436/Dictionary.lean#L23). |
 | ATR₀ | [Actual Γ₀ Veblen notation](veblen-436/README.md), PR legality, comparison, operations, fundamental sequences and exhaustion; [actual ATR₀ source checker and coded-model soundness](analytical-436/README.md). |
 | Π¹₁-CA₀ classical notation | [Effective finite-index Buchholz cuts and countable union](parameter-free-readers-436/README.md); [independent ordinary ψ interpretation, including the full-alphabet ψ₀(Ωω) identity](buchholz-mathlib-436/README.md). [Actual Π¹₁-CA₀ source checker and coded-model soundness](analytical-436/README.md). [Literal well-ordering proofs for all positive finite Buchholz cuts](buchholz-pi11-proof-436/README.md). [Actual full ω-index Stock Z₂ well-ordering and strict bound below α₂](buchholz-finite-order-436/README.md). Not the full all-reader upper calibration. |
 | Π¹₁-CA + BI | [Actual textbook licensed infinitary proof theory](buchholz-proof-theory-436/README.md): embedding, cut-free proof existence, collapse and Π⁰₂ witness bounds. Distinct from Π¹₁-CA₀. |
