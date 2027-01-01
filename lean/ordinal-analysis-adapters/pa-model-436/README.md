@@ -24,3 +24,39 @@ parameters. `PAModelFresh`, `PAModelSubCompose`, and `PAModelGuards`
 use that induction to prove exact substitutions, free-variable and
 capture guards for arbitrary valid numeric model syntax. These are
 used by the optional schematic PA proof compiler.
+
+## Capture-guarded equivalence and logical proof composition
+
+`PAAlphaProof` and `PAPropositionalProof` implement original-checker
+proof-code composition for implication, contextual modus ponens,
+negation/implication congruence, and universal lifting, for arbitrary
+valid model formulas and checked input proofs. `PAModelSubSelf`,
+`PAModelFreeRemoved`, `PAModelSafeInvariant`, and `PAAlphaInverse`
+prove literal raw substitution laws in arbitrary PRA models using only
+source-QF induction.
+
+`PAAlphaGuarded.alphaGuardedBoth` verifies the two actual PR proof
+constructors for a single universal-binder renaming. The assumptions
+are distinct names, absence of the destination name as a free
+variable, and both original checker capture guards on the input body.
+The exact inverse substitution is derived, not assumed.
+
+`PAAlphaNormalForm` gives a literal PR bottom-up normalized formula,
+renaming each binder into a namespace reserved above the original
+input, with the original local syntax height as its label. The actual
+normalized syntax is valid and creates no free names in that reserved
+namespace (`PAAlphaNormalValid`, `PAAlphaNormalFree`).
+`PAAlphaProofCourse` computes the two original proof codes by a
+second literal parametric course table. `PAAlphaNormalizationProof`
+verifies that both are accepted by the original PA checker on all
+arbitrary valid raw formula codes below the reserved namespace.
+`PAAlphaTransport` selects a shared namespace above two input
+formulas and produces a checked forward implication and modus ponens
+transport whenever their computed normalized forms agree.
+No proof search or semantic truth leaf is used.
+
+This supplies the numerical alpha-equality check and proof-producing
+transport on its positive instances. Completeness relative to another
+alpha-equivalence representation and equality of particular ordinal
+reflection templates are separate theorems; no uniform iterated
+ordinal reflection proof is claimed.
