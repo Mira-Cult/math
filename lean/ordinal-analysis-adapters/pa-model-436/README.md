@@ -1,0 +1,5 @@
+# Actual PA syntax and proof constructors in arbitrary PRA models
+
+This package verifies the literal primitive-recursive numerical syntax and source certificate index of the original PALogic Hilbert PA calculus (`PALogic.NumericCheck`). It supplies the exact row for all nineteen source constructors, primitive-recursive code-producing syntax and proof constructors preserving model-level validity/acceptance, dynamic substitution preservation by literal strong Boolean induction, variable/free/capture guard equations, and exact canonical numeral printing and safety. All source proof constructor correctness theorems hold in arbitrary PRA models. The optional adapter depends on the unchanged PA and PRA core packages; its shared indexed/parametric course adapters reuse existing model implementations.
+
+This does **not** provide a uniform ordinal-cut source proof family, internal uniform reflection, or either quantified PRA reflection reduction. The row checks validate constructions; they do not prove that arbitrary accepted PA conclusions are true in PRA models.

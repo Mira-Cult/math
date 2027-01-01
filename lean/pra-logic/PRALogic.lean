@@ -11,3 +11,7 @@ import PRALogic.ModelAutomation.LeastSelection
 
 import PRALogic.ModelAutomation.ConditionalOrder
 import PRALogic.ModelAutomation.ConditionalTaggedModel
+
+import PRALogic.ModelAutomation.IndexedCourse
+import PRALogic.ModelAutomation.ParametricCourse
+import PRALogic.ModelAutomation.WordIndex
