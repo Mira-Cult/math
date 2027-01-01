@@ -139,3 +139,44 @@ This is the exact per-grade cofinal lower bound. The same-grade object
 Stock proof of well-foundedness of each **open collapsing** cutoff (and
 hence the reverse norm bound) is distinct from the existing accepted
 Stock proof for the closed aggregate cutoff and is not claimed here.
+
+## Literal PR ordinary indexed collapse codes
+
+Import `OpenAggregateNumericBH`. The actual independently generated
+finite trace functor is unchanged. `flatAlphabet` / `flatDecision`
+interpret the literal primitive-recursive trace labels and pair
+comparison of the traversal package with one unique full-support
+receipt per original finite trace. `multiplicityDecision` proves
+that sparse ranks (counting all argument occurrences) give the same
+relative finite trace comparison as the dense finite amalgamation.
+
+`numericLessDenotes` proves exact comparison with the genuine
+ordinary ordinal denotations by induction on strictly smaller pairs
+of finite node codes. `numericLegalRawIff` identifies every admitted
+raw natural with a legal denoting indexed ordinal tree, and conversely.
+`numericIso`, `numericCanonicalIso` and `numericWF` give the exact
+order isomorphism and host well-foundedness. `flatEndpointExact`
+proves changing the canonical trace receipt alphabet leaves the
+ordinary ordinal endpoint unchanged under the same minimal collapse.
+`numericOriginalIso` therefore identifies the literal PR numerical
+notation with the *original* independent aggregate cut's initial
+ordinal segment, not just an order of some unrelated ordinal rank.
+
+The literal PR programs are `bhLegalPR g n : PR 1` and
+`bhComparePR : PR 2`. Their legality/comparison, actual ordinary
+denotation, exact initial-segment semantics and endpoint transfer are
+kernel-checked. Literal same-grade source proof of arbitrary-input
+WOP and its ordinary BH fixed-cut transfer are still separate; this
+host WF theorem is not a literal Stock derivation.
+
+Import `NumericAggregateCalibration` for the exact host order-type
+equality and lower calibration:
+```lean
+numericStageTypeExact (g n : Nat) :
+    numericStageType g n = ordinaryStageType g n
+numericCofinalLower (g : Nat) :
+    gradeNorm (g+2) ≤ ⨆ n,numericStageType g n
+```
+Thus the literal PR numeric notation carries the earlier proved exact
+cut order types and their cofinal lower bound. The upper same-grade
+source proof is not inferred merely from this host result.

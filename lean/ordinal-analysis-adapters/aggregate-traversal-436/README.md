@@ -175,3 +175,54 @@ literal primitive-recursive receipt presentation and standard-model
 coordinate equivalence. It does not by itself claim a literal
 Z_(g+2) derivation of its arbitrary-input well-ordering principle or
 of the resulting ordinary collapse.
+
+### Actual primitive-recursive finite trace alphabet
+
+Import `OpenTraversalLabelPR` for the entire finite-prefix trace
+alphabet and its relative pair comparison. `flatLabelPR g n : PR 1`
+is literal primitive-recursive admission for fixed external grade and
+cutoff. It checks the original arity/address/receipt layout. The finite
+dispatch roster is obtained from the already synthesized open
+traversal terms at the fixed stage numbers. Base and separator positions
+have receipt zero; a body coordinate has its actual least flat
+receipt. `atomsMemberPRExact` and `fullSupportPRExact` check the
+original finite support literally. `relabelAddressPRExact` computes the
+original relabelling along any packed finite input map.
+
+`flatLabelRawExact` proves raw admission equivalent to the original
+structural prefix coordinate, the canonical flat receipt and full
+support, rejecting malformed address codes. `flatLabelCanonExists`
+and `flatLabelCanonUnique` identify one canonical numeric code for
+each original full-support prefix coordinate. The literal PR
+`flatLabelPairPR : PR 4` compares two such coordinates after their
+two finite input maps are supplied as packed words;
+`flatLabelPairExact` proves the exact original coordinate comparator.
+No actual ordinal or semantic denotation is passed to this program.
+
+These are numerical ABI theorems for the actual independent aggregate
+trace family, not a source-proof enumeration. The direct literal
+same-grade derivation of arbitrary-input WOP and of the indexed BH
+syntax remains a separate task.
+
+### Literal numerical indexed BH notation
+
+Import `NumericBHLegal`. A finite node is coded by one plus the
+Cantor pair of its trace label and packed child list. The comparison
+`bhComparePR : PR 2` is an actual pair-of-node course recursion.
+Relative pair ranks count each child's own index and the number of
+strictly smaller arguments in the opposite list. This uses only
+earlier cross comparisons; the two support guards compare a proper
+child against the opposite parent. In particular reversed parent
+comparisons are earlier by strict decrease of the Cantor diagonal
+sum, not by an unproved monotonicity of pair coordinates.
+
+`bhCompareRuleExact` proves the literal program satisfies the
+two-clause BH comparison rule on every raw finite node pair.
+`bhLegalPR g n : PR 1` is one-tree course admission checking the
+actual full-support trace label, exact child arity, all increasing
+argument comparisons and recursively admitted children.
+`numericLegalNodeExact` proves that law in both directions;
+`numericLegalNotZero` and `indexedNodeRecode` account for all raw
+numerical inputs. It is not necessary to assume any ordinal
+denotation or proof code inside either program. The optional
+Mathlib adapter supplies the exact actual ordinal interpretation.
