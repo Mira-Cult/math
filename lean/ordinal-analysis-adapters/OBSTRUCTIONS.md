@@ -387,3 +387,29 @@ step subdivision changes the quantitative prefix metric without
 changing the finite conflict well-foundedness condition. A proof of
 fixed-stream receipt independence is not a proof of invariance under
 changes to the counted step unit.
+
+**Unsettled-tree rank (Lean checked).** Exact prefix timing on a
+fixed stream is different from the ordinal rank of the tree of all
+still-unsettled finite prefixes. The latter tree is literally the
+finite union of the descent trees of the hitting-list intersections:
+every retained prefix has a live hitting list, and each such live
+list certifies that no edge is settled. Each constituent is hereditary,
+so a discarded list cannot reappear on an extension.
+
+The generic [finite hereditary union theorem](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/FiniteHereditaryUnionRank.lean)
+proves well-foundedness of the union and identifies its rank at every
+node as the maximum of the finitely many constituent ranks, assigning
+rank zero to inactive constituents. The maximum decreases on every
+union edge because any constituent active at the child was active at
+the parent, and at least one such constituent strictly decreases.
+Induction and the ordinary rank recursion prove equality, not just a
+majorization. [The literal conflict instance](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/FiniteConflictRank.lean)
+uses actual finite lists of numerical observations, checks exact
+equality of relations with the unsettled tree, and proves the same
+rank formula at every node. A nonempty live history has rank equal to
+the original intersection relation's rank at its latest value; the
+empty root has rank the supremum of all those individual ranks plus
+one (inside the supremum). These are tree ranks, not Kleene--Brouwer
+linear order types. Even all-stream settlement need not give a finite
+uniform upper bound on prefix lengths: for a singleton edge testing
+descending naturals, arbitrarily long finite descents are legal.

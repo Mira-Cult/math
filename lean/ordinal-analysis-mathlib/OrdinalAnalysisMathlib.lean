@@ -21,3 +21,5 @@ import OrdinalAnalysisMathlib.TraceIndexedOrdinal
 import OrdinalAnalysisMathlib.TraceIndexedComparison
 import OrdinalAnalysisMathlib.TraceIndexedAmalgamation
 import OrdinalAnalysisMathlib.UniformSelectorObstruction
+
+import OrdinalAnalysisMathlib.FiniteConflictRank
