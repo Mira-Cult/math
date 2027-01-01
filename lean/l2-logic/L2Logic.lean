@@ -61,3 +61,6 @@ import L2Logic.RelationCompValues
 
 import L2Logic.CodedNatDescent
 import L2Logic.ProvabilityLogic
+
+import L2Logic.PRGraphScope
+import L2Logic.PRStopping

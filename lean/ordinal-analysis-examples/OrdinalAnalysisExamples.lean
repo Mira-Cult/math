@@ -42,3 +42,4 @@ import OrdinalAnalysisExamples.RelativePrimitive
 import OrdinalAnalysisExamples.GeneralComparisonPR
 import OrdinalAnalysisExamples.ReaderPR
 import OrdinalAnalysisExamples.CoverComputability
+import OrdinalAnalysisExamples.ListingGlobalRecordObstruction
