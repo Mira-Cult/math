@@ -1,4 +1,5 @@
 import LeanToPRA.NatProof
+import PRALogic.TwoHistory
 set_option autoImplicit false
 namespace LeanToPRA.PRDefinition
 open Aperture.PRA Aperture.Bridge Aperture.Code
@@ -70,6 +71,56 @@ def StandardProgram.recursion {n k : Nat} (b : StandardProgram k)
       exact Fin.cases (major.correct v) (fun j=>(captures j).correct v) i
     rw [e,StandardProgram.recEval]
 
+/-- The decoded state contains consecutive values. The recursive step
+has inputs newer value, older value, predecessor index, then captures. -/
+def twoMeaning {k : Nat} (b0 b1 : StandardProgram k) (s : StandardProgram (k+3))
+    (v : Fin k→Nat) (n : Nat) : Nat × Nat :=
+  Nat.rec (b0.meaning v,b1.meaning v)
+    (fun i state=>(state.2,s.meaning (push state.2 (push state.1 (push i v))))) n
+
+theorem StandardProgram.twoEval {k : Nat} (b0 b1 : StandardProgram k)
+    (s : StandardProgram (k+3)) (v : Fin k→Nat) (n : Nat) :
+    ((TwoHistory.output b0.program b1.program s.program).eval (push n v),
+      (TwoHistory.output b0.program b1.program s.program).eval (push n.succ v))=
+      twoMeaning b0 b1 s v n := by
+  induction n with
+  | zero =>
+    change (eval (TwoHistory.output b0.program b1.program s.program) (push Z v),
+      eval (TwoHistory.output b0.program b1.program s.program) (push (S Z) v))=_
+    rw [TwoHistory.outputZero,TwoHistory.outputOne]
+    change (b0.program.eval v,b1.program.eval v)=(b0.meaning v,b1.meaning v)
+    rw [b0.correct,b1.correct]
+  | succ n ih =>
+    have a:=congrArg Prod.fst ih
+    have b:=congrArg Prod.snd ih
+    change (TwoHistory.output b0.program b1.program s.program).eval (push n v)=(twoMeaning b0 b1 s v n).1 at a
+    change (TwoHistory.output b0.program b1.program s.program).eval (push n.succ v)=(twoMeaning b0 b1 s v n).2 at b
+    change ((TwoHistory.output b0.program b1.program s.program).eval (push n.succ v),
+      eval (TwoHistory.output b0.program b1.program s.program) (push (S (S n)) v))=_
+    rw [TwoHistory.outputStep]
+    change ((TwoHistory.output b0.program b1.program s.program).eval (push n.succ v),
+      s.program.eval (push ((TwoHistory.output b0.program b1.program s.program).eval (push n.succ v))
+        (push ((TwoHistory.output b0.program b1.program s.program).eval (push n v)) (push n v))))=_
+    rw [a,b,s.correct]
+    rfl
+
+def StandardProgram.twoRecursion {n k : Nat} (b0 b1 : StandardProgram k)
+    (s : StandardProgram (k+3)) (major : StandardProgram n)
+    (captures : Fin k→StandardProgram n) : StandardProgram n where
+  program:=.comp (TwoHistory.output b0.program b1.program s.program)
+    (push major.program (fun i=>(captures i).program))
+  meaning:=fun v=>(twoMeaning b0 b1 s (fun i=>(captures i).meaning v) (major.meaning v)).1
+  correct:=by
+    intro v
+    change (TwoHistory.output b0.program b1.program s.program).eval
+      (fun i=>(push major.program (fun j=>(captures j).program) i).eval v)=_
+    have e : (fun i=>(push major.program (fun j=>(captures j).program) i).eval v)=
+        push (major.meaning v) (fun i=>(captures i).meaning v) := by
+      funext i
+      exact Fin.cases (major.correct v) (fun j=>(captures j).correct v) i
+    rw [e]
+    exact congrArg Prod.fst (StandardProgram.twoEval b0 b1 s _ _)
+
 /-- Exact first-order comparison choices compile to existing primitive
 recursive arithmetic instructions, not a Boolean oracle. -/
 def StandardProgram.ifEq {n : Nat} (x y a b : StandardProgram n) : StandardProgram n where
@@ -104,6 +155,48 @@ theorem immediateBrec (F : (n : Nat) → Nat.below (motive:=fun _=>Nat) n → Na
     change F n.succ (Nat.brecOn.go (motive:=fun _=>Nat) n F)=s n (Nat.rec (motive:=fun _=>Nat) b s n)
     rw [←ih]
     exact hS n _ _
+
+/-- Exact tail-independent two-predecessor reduction. Both initial
+values and the step's independence of every earlier result are checked
+by ordinary Lean proof, not assumed from inspection. -/
+theorem twoBrec (F : (n : Nat) → Nat.below (motive:=fun _=>Nat) n → Nat)
+    (b0 b1 : Nat) (s : Nat→Nat→Nat→Nat)
+    (h0 : F 0 PUnit.unit=b0)
+    (h1 : ∀ a : Nat, F 1 ⟨a,PUnit.unit⟩=b1)
+    (hS : ∀ n a b (t : Nat.below (motive:=fun _=>Nat) n),
+      F n.succ.succ ⟨a,⟨b,t⟩⟩=s n a b)
+    (n : Nat) : Nat.brecOn (motive:=fun _=>Nat) n F=
+      (Nat.rec (motive:=fun _=>Nat × Nat) (b0,b1) (fun i p=>(p.2,s i p.2 p.1)) n).1 := by
+  have hpair (n : Nat) :
+      (Nat.brecOn (motive:=fun _=>Nat) n F,Nat.brecOn (motive:=fun _=>Nat) n.succ F)=
+        Nat.rec (motive:=fun _=>Nat × Nat) (b0,b1) (fun i p=>(p.2,s i p.2 p.1)) n := by
+    induction n with
+    | zero =>
+      change (F 0 PUnit.unit,F 1 ⟨F 0 PUnit.unit,PUnit.unit⟩)=(b0,b1)
+      rw [h0,h1]
+    | succ n ih =>
+      have a:=congrArg Prod.fst ih
+      have b:=congrArg Prod.snd ih
+      have st:Nat.brecOn (motive:=fun _=>Nat) n.succ.succ F=
+        s n (Nat.brecOn (motive:=fun _=>Nat) n.succ F) (Nat.brecOn (motive:=fun _=>Nat) n F):=by
+        exact hS n _ _ _
+      change (Nat.brecOn (motive:=fun _=>Nat) n.succ F,Nat.brecOn (motive:=fun _=>Nat) n.succ.succ F)=_
+      rw [st]
+      change Nat.brecOn (motive:=fun _=>Nat) n F=(Nat.rec (motive:=fun _=>Nat × Nat) (b0,b1) (fun i p=>(p.2,s i p.2 p.1)) n).1 at a
+      change Nat.brecOn (motive:=fun _=>Nat) n.succ F=(Nat.rec (motive:=fun _=>Nat × Nat) (b0,b1) (fun i p=>(p.2,s i p.2 p.1)) n).2 at b
+      rw [a,b]
+  exact congrArg Prod.fst (hpair n)
+
+/-- Program-indexed version avoids higher-order unification of the
+step body at projections of the paired host state. -/
+theorem twoBrecProgram {k : Nat} (F : (n : Nat) → Nat.below (motive:=fun _=>Nat) n → Nat)
+    (b0 b1 : StandardProgram k) (s : StandardProgram (k+3)) (v : Fin k→Nat)
+    (h0 : F 0 PUnit.unit=b0.meaning v)
+    (h1 : ∀ a : Nat, F 1 ⟨a,PUnit.unit⟩=b1.meaning v)
+    (hS : ∀ n a b (t : Nat.below (motive:=fun _=>Nat) n),
+      F n.succ.succ ⟨a,⟨b,t⟩⟩=s.meaning (push a (push b (push n v))))
+    (n : Nat) : Nat.brecOn (motive:=fun _=>Nat) n F=(twoMeaning b0 b1 s v n).1 :=
+  twoBrec F (b0.meaning v) (b1.meaning v) (fun i a b=>s.meaning (push a (push b (push i v)))) h0 h1 hS n
 
 /-- Construct a fully explicit finite vector in the original PR syntax. -/
 private def vector (xs : Array (TSyntax `term)) : MetaM (TSyntax `term) := do
@@ -175,21 +268,44 @@ private partial def reflect (xs : Array Expr) (e : Expr) : MetaM (TSyntax `term)
     let captured:=xs.filter fun x=>body.containsFVar x.fvarId!
     let b←withReducible (whnf (mkAppN body #[mkNatLit 0,mkConst ``PUnit.unit [Level.succ Level.zero]]))
     let base←reflect captured b
-    let step←withLocalDeclD `i (mkConst ``Nat) fun i=>do
-      unless ← isDefEq ((mkApp motive i).headBeta) (mkConst ``Nat) do
-        throwError "PR definition: course-of-values result is not the constant Nat type"
-      withLocalDeclD `acc (mkConst ``Nat) fun acc=>do
-        let below:=mkApp2 (mkConst ``Nat.below [Level.succ Level.zero]) motive i
-        withLocalDeclD `tail below fun tail=>do
-          let pair←mkAppM ``PProd.mk #[acc,tail]
-          let e←withReducible (whnf (mkAppN body #[mkApp (mkConst ``Nat.succ) i,pair]))
-          -- Tail is deliberately not a represented variable. Any nontrivial
-          -- access to older recursive results is rejected here.
-          reflect (#[acc,i]++captured) e
     let major←reflect xs args[1]!
     let cs←captured.mapM (reflect xs)
     let v←vector cs
-    return ← `((StandardProgram.recursion $base $step $major $v : StandardProgram $(quote xs.size)))
+    -- Prefer the smaller original one-value representation whenever
+    -- the syntactic readback does not inspect the older-results tail.
+    let immediate ← try
+      let step←withLocalDeclD `i (mkConst ``Nat) fun i=>do
+        unless ← isDefEq ((mkApp motive i).headBeta) (mkConst ``Nat) do
+          throwError "PR definition: course-of-values result is not the constant Nat type"
+        withLocalDeclD `acc (mkConst ``Nat) fun acc=>do
+          let below:=mkApp2 (mkConst ``Nat.below [Level.succ Level.zero]) motive i
+          withLocalDeclD `tail below fun tail=>do
+            let pair←mkAppM ``PProd.mk #[acc,tail]
+            let e←withReducible (whnf (mkAppN body #[mkApp (mkConst ``Nat.succ) i,pair]))
+            reflect (#[acc,i]++captured) e
+      pure (some step)
+    catch _ => pure none
+    if let some step:=immediate then
+      return ← `((StandardProgram.recursion $base $step $major $v : StandardProgram $(quote xs.size)))
+    -- The sole additional supported history shape has two consecutive
+    -- values. A third or variable lookback leaves an unrepresented
+    -- tail in the expression and therefore fails reification.
+    let base1←withLocalDeclD `previous (mkConst ``Nat) fun a=>do
+      let pair←mkAppM ``PProd.mk #[a,mkConst ``PUnit.unit [Level.succ Level.zero]]
+      let e←withReducible (whnf (mkAppN body #[mkNatLit 1,pair]))
+      reflect captured e
+    let step←withLocalDeclD `i (mkConst ``Nat) fun i=>do
+      unless ← isDefEq ((mkApp motive i).headBeta) (mkConst ``Nat) do
+        throwError "PR definition: course-of-values result is not the constant Nat type"
+      withLocalDeclD `newer (mkConst ``Nat) fun a=>withLocalDeclD `older (mkConst ``Nat) fun b=>do
+        let below:=mkApp2 (mkConst ``Nat.below [Level.succ Level.zero]) motive i
+        withLocalDeclD `tail below fun tail=>do
+          let rest←mkAppM ``PProd.mk #[b,tail]
+          let state←mkAppM ``PProd.mk #[a,rest]
+          let n:=mkApp (mkConst ``Nat.succ) (mkApp (mkConst ``Nat.succ) i)
+          let e←withReducible (whnf (mkAppN body #[n,state]))
+          reflect (#[a,b,i]++captured) e
+    return ← `((StandardProgram.twoRecursion $base $base1 $step $major $v : StandardProgram $(quote xs.size)))
   if head==some ``Nat.rec || head==some ``Nat.recAux then
     unless args.size==4 do throwError "PR definition: unexpected recursor application"
     let motive:=args[0]!
@@ -244,7 +360,12 @@ private def compileOperation (decl : Name) : CommandElabM Name := do
       | rfl
       | symm
         delta $sourceId
-        apply immediateBrec <;> intros <;> rfl))
+        apply immediateBrec <;> intros <;> rfl
+      | symm
+        change $sourceId $args* = ($c).meaning v
+        delta $sourceId
+        unfold $c StandardProgram.twoRecursion
+        apply twoBrecProgram <;> intros <;> rfl))
   if (←get).messages.hasErrors then
     throwError "PR definition: exact standard representation proof failed; supply a checked operation dictionary"
   let dictId:=mkIdent dict

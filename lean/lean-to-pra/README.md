@@ -485,9 +485,10 @@ pra_compile_nat_computation sumToStep
 The compiler inspects the actual equation compiler's `Nat.brecOn` body.
 For an immediate-predecessor step it constructs an ordinary original PR
 recursion, and Lean checks the axiom-free `immediateBrec` lemma, including
-the equality of the step for every older-results tail. Access to an earlier
-recursive value is not silently dropped: the negative two-predecessor
-regression is rejected and acquires no cache entry. The source sum equation
+the equality of the step for every older-results tail. The compiler tries this representation first.
+If reflection requires a second consecutive value, it attempts the explicit
+two-value packed-history construction described below; deeper or dynamic
+lookback is rejected and acquires no cache entry. The source sum equation
 at zero has 190 proof tokens, its successor equation 727, and a separate
 ordinary proof reuses the latter 727-token checked certificate.
 
@@ -548,3 +549,92 @@ proof premises: the explicit existential negative test is rejected and
 creates no checked artifact. This does not claim arbitrary propositional
 tactics, unbounded quantified proof reification, or all Lean arithmetic
 proofs are supported.
+
+## Statically bounded two-value recursion
+
+The same ordinary definition API now also lowers a two-predecessor
+course-of-values body without rewriting the source recurrence. For example,
+the old negative `BrecTests.earlier` regression is now positive:
+
+```lean
+import LeanToPRA
+
+def earlier : Nat → Nat
+| 0 => 0
+| 1 => 1
+| n+2 => earlier n + earlier (n+1)
+
+pra_compile_nat_operation earlier
+#check earlier_pra_operation
+#check earlier_pra_program
+```
+
+The generator emits a single original PR recursion over a paired state.
+At index zero the state is the pair of the first two values, and
+a transition replaces `(a,b)` by `(b,step(i,b,a))`. The output is the
+first projection. The new intrinsic `PRALogic.TwoHistory` proves its zero,
+one and two-step equations in **every** PRA model using the original
+pair/projection laws. The ordinary source interpretation is independently
+proved by `twoBrec` and `twoBrecProgram`, including tail-independence
+for all older results, rather than assuming it from the syntactic match.
+The one-value optimization is retained as the first attempt.
+
+The original test checks exact source agreement for every natural-number
+input and ordinary literal PRA derivability of the zero, one and successor
+equations via `pra_register_nat` and the checked model equations. A
+downstream ordinary proof reuses the registered equation and compiles
+automatically. As a small smoke test, the original PR evaluator and source
+both return `[0,1,1,2,3]`. The paired recurrence tests use the semantic
+proof-artifact backend; they do not claim a portable token certificate
+for the general pairing projection laws.
+
+The precise supported fallback has two initial expressions independent
+of the earlier-results tail, and a nondependent Nat step inspecting at
+most the two most recent recursive values. A three-predecessor definition
+and a dynamically indexed well-founded recursive definition remain actual
+negative regressions: neither is admitted or cached. No claim of general
+course-of-values or arbitrary well-founded recursion compilation is made.
+
+## Compositional finite data
+
+`LeanToPRA.CompositeRepresentation` supplies literal primitive-recursive
+guards for Booleans, products, options and finite lists, using the existing
+canonical pairing and packed-word encoding. Typeclass inference composes
+these dictionaries automatically. For example, no new encoding is needed
+for a graph annotated with an optional list of vertex indices:
+
+```lean
+import LeanToPRA.CompositeRepresentation
+import LeanToPRA.GraphGuard
+
+open LeanToPRA
+abbrev AnnotatedGraphKey :=
+  ProductKey FiniteGraph.PackedAdjacencyKey (OptionKey (ListKey NaturalKey))
+
+example (g : FiniteGraph.Graph) (xs : Option (List Nat)) :
+    fromPRA (Key:=AnnotatedGraphKey)
+      (toPRA (Key:=AnnotatedGraphKey) (g,xs)) = some (g,xs) :=
+  (inferInstance : PRARepresentation AnnotatedGraphKey
+    (FiniteGraph.Graph × Option (List Nat))).roundtrip _
+```
+
+Every nested decoder rejects invalid numerical codes. The PR guard agrees
+with the full validity predicate, including malformed element encodings.
+The generic word guard scans precisely the actual finite packed word; it
+does not assume that its input is well-formed.
+
+`LeanToPRA.HeterogeneousOperations` gives a finite-arity operation dictionary
+with a potentially different represented input type in each argument and
+an independently chosen output representation. Its literal PR program
+has a model-uniform readback and exact standard encoding law. The
+`resultGuard` and `resultDecode` theorems supply the reusable result
+contracts; the prior homogeneous operation dictionary embeds unchanged.
+The ordinary Nat proof-term frontend remains the first automatic
+frontend; these representation/operation dictionaries do not claim
+automatic proof compilation for arbitrary Lean structures or functions.
+
+The regression suite checks nested graph and list round trips, invalid
+Boolean elements in lists/options/products, and a heterogeneous Boolean/Nat
+pair constructor. It also runs the independent quantified PRA checker
+tests, including variable-binding and arithmetic rejection. The combined
+PRA/Stock build passed 434 jobs under strict settings.

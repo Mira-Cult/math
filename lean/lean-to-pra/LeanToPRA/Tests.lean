@@ -10,6 +10,8 @@ import LeanToPRA.MultiplicationTests
 import LeanToPRA.ConditionalTests
 import LeanToPRA.BrecTests
 import LeanToPRA.QFCompactTests
+import LeanToPRA.CompositeRepresentationTests
+import PRALogic.QuantifiedCertificateTests
 
 set_option autoImplicit false
 namespace LeanToPRA.Tests

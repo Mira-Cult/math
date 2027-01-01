@@ -8,3 +8,5 @@ import LeanToPRA.NatProof
 import LeanToPRA.NatCertificate
 import LeanToPRA.PRDefinition
 import LeanToPRA.ComputationProof
+import LeanToPRA.CompositeRepresentation
+import LeanToPRA.HeterogeneousOperations
