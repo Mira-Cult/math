@@ -31,6 +31,9 @@ The [pure ordinal-operator closure theorem](04-collapsing-functions/manuscript.p
 
 - [Verified positive closed-opening spectrum](../../../../lean/ordinal-analysis-adapters/closed-opening-spectrum-436/README.md): strict fixed-width bounds and exact supremum ψ₀(Ωₘ₊₁) at each positive level m, with ψ₀(Ωω) for the positive-level union, in the actual board's visible and full ranks and separately its padded numerical order type. This is a restriction of the machine, not a calibration of an entire finite-order arithmetic theory.
 
+- [Exact PA diagonal-stack reflection](../../../../lean/ordinal-analysis-adapters/pa-clock-reflection-436/README.md): both directions of the literal PRA equivalence between termination of the original diagonal ε₀ stack and uniform numerical Σ₁ receipt reflection for PA, with an explicit primitive-recursive forward challenge and witness/receipt construction. This is a separate numerical benchmark from the hereditary Goodstein separation in Article 1.
+- [Reusable Lean-to-calculus compilation libraries](../../../../lean/lean-to-pra/README.md): checked ordinary Nat proof compilation, compact certificates, primitive-recursive operations, compositional finite-data encodings and checked transport to Stock.
+
 ## Reproduce the edition
 
 Run sh build.sh with pdfLaTeX, the usual LaTeX packages, Python 3 and PyMuPDF installed. Three passes per article resolve cross-references. The final assembly verifies that every included article page matches its standalone PDF, and that links and bookmark destinations are valid. [Render receipt](render-receipt.json) gives source hashes and PDF ranges.
