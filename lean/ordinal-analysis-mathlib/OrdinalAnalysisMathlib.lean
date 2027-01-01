@@ -18,3 +18,6 @@ import OrdinalAnalysisMathlib.OmegaLexClosure
 import OrdinalAnalysisMathlib.ConventionalAdversary
 import OrdinalAnalysisMathlib.OrdinaryBHOmegaOne
 import OrdinalAnalysisMathlib.TraceIndexedOrdinal
+import OrdinalAnalysisMathlib.TraceIndexedComparison
+import OrdinalAnalysisMathlib.TraceIndexedAmalgamation
+import OrdinalAnalysisMathlib.UniformSelectorObstruction

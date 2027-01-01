@@ -271,3 +271,55 @@ the stated representation and source-verification hypotheses; it
 is not an obstruction to every partial or proof-directed compiler.
 
 **Generic finite conflict duality.** The [finite conflict compiler](../ordinal-analysis/OrdinalAnalysis/FiniteConflict.lean) takes a finite list of edges E of relation labels and their actual strict relations R_e. A stream wins if some edge has a finite failed descent step for every one of its labels. Enumerate all finite sublists of the flattened roster that meet every edge; for each such hitting list H take the pointwise intersection of its relations. The all-stream winner assertion is exactly equivalent to well-foundedness of all these finite intersection relations (including the empty-edge and empty-family cases). The generic exact FiniteWFReduction dictionary and the no-infinite-descent equivalence are checked; pruning to minimal hitting sets is an optional finite optimization. This theorem neither fixes the origin of the finite conflict data nor supplies source adequacy. Using a proof-generated conflict roster would be another degenerate instance of the same law.
+
+The [actual general-recursive self-index obstruction](../ordinal-analysis-mathlib/OrdinalAnalysisMathlib/UniformSelectorObstruction.lean)
+now supplies a checked universal program template, its fixed-point code,
+the accepted-index contradiction under explicit source comparator equality
+and acceptance transport hypotheses, and the ordinary ordinal fact that a
+successor extension cannot embed into its predecessor cut. It deliberately
+does not turn the semantic recursion theorem into an object-theoretic
+proof, or claim a fixed point within a syntactically total PR language.
+
+**Bounded scalar probes do not bound arbitrary dilators (paper proof).**
+Fix an infinite recursive well-order W, let Y be a recursive copy of
+otp(W)+1 and enumerate its distinct elements as y_0,y_1,... . For any
+recursive well-order B, define D_B(X) to be the Kleene--Brouwer order of
+finite words of pairs (i_j,x_j) in the ordered alphabet N×X, comparing
+the numerical component first. Admit a word precisely if the i_j form a
+strictly B-descending sequence and y_j↦x_j embeds the finite initial
+enumeration of Y into X. This is an effective finite-support functor:
+its maps relabel all x_j, its support is their finite set, and the exact
+image law follows by inverse relabeling. For any well-order X it has
+no infinite path because B is well founded, and its alphabet is well
+ordered. The KB theorem makes D_B(X) a well-order. Thus these are
+genuine dilators, not merely functors that pass finite tests.
+
+Drop the B-descending condition at X=W, allowing arbitrary natural
+i_j, and call the resulting KB order A. A is one recursive well-order
+independent of B: an infinite path would supply an embedding Y→W,
+contrary to their types. Every D_B(W) embeds literally in A. But at
+X=Y freeze x_j=y_j. The resulting subtree is the full tree of finite
+B-descending sequences, with root rank otp(B). The KB position of
+a node dominates its subtree rank (children strictly precede their
+parent, so induction gives this inequality). Consequently the order
+types of D_B(Y) are unbounded among recursive ordinals as B varies.
+
+Even exact scalar probe values can be made identical. Choose the
+recursive additively indecomposable ordinal Λ=ω^(otp(A)+1), and
+put F_B(X)=D_B(X)+Λ, a genuine dilator with a fixed constant summand.
+For every actual ordinal X≤otp(W), D_B(X) embeds A, hence
+otp(F_B(X))=Λ independently of B. At Y the values remain unbounded
+because they contain the first summand D_B(Y). The common scalar
+bound at W can even be accompanied by effective embeddings into
+the same Λ: send the A positions c to the exponent singleton ω^c
+and send the final Λ summand to ω^otp(A)+γ.
+
+Thus no rule depending only on any fixed bounded tuple of scalar
+probe values (or their common ordinal bound) can give a recursive
+upper bound for all effective dilators at Y. This is not a
+restriction on a fixed independently generated family with
+additional branch structure. In particular it does not prohibit a
+compiler allowed to inspect the actual support/comparison data or
+embedding graphs; those may retain the information absent from
+the scalar probes. For finitely many probe ordinals take an
+infinite recursive W bounding all of them.
