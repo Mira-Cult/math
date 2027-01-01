@@ -1,0 +1,7 @@
+import PAHenkinReplay436.PACompleteness
+import GradedClockACAProof.RelationFullInduction
+set_option warningAsError true
+set_option maxHeartbeats 50000000
+set_option maxRecDepth 10000
+pa_replay L2Logic.ACA0.ArithmeticHenkin.fullInduction
+#print axioms PAProofReplay.L2Logic.ACA0.ArithmeticHenkin.fullInduction

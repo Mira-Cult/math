@@ -1,0 +1,17 @@
+import L2Logic.PAReplay.PAGraphReplay
+import ArithmeticHenkin.Saturation
+import ArithmeticHenkin.CanonicalPRAInduction
+import ArithmeticHenkin.FreshRepresentative
+import ArithmeticHenkin.RelationInductionAxiom
+import GradedClockACAProof.RelationTruth
+set_option maxHeartbeats 50000000
+set_option maxRecDepth 10000
+set_option warningAsError true
+pa_replay L2Logic.ACA0.ArithmeticHenkin.Seed.diagram
+#print axioms PAProofReplay.L2Logic.ACA0.ArithmeticHenkin.Seed.diagram
+pa_replay L2Logic.ACA0.ArithmeticHenkin.numberModel
+#print axioms PAProofReplay.L2Logic.ACA0.ArithmeticHenkin.numberModel
+pa_replay L2Logic.ACA0.ArithmeticHenkin.freshRepresentative
+#print axioms PAProofReplay.L2Logic.ACA0.ArithmeticHenkin.freshRepresentative
+pa_replay L2Logic.ACA0.ArithmeticHenkin.relationTruth
+#print axioms PAProofReplay.L2Logic.ACA0.ArithmeticHenkin.relationTruth
