@@ -1,5 +1,6 @@
 import PRALogic.Quantified
 import PRALogic.Certificates
+import PRALogic.CompactProofCodec
 
 /-! Independently checkable finite proof trees for the quantified PRA shell.
 All matrix leaves are checked by the original quantifier-free certificate
@@ -12,9 +13,9 @@ open Object
 abbrev MatrixProof := Object.Certificates.Proof
 
 local instance : DecidableEq Fm := fun p q =>
-  if h : Object.Certificates.fmEqual p q = true then
-    isTrue ((Object.Certificates.fmEqual_exact p q).mp h)
-  else isFalse (fun e => h ((Object.Certificates.fmEqual_exact p q).mpr e))
+  if h : Object.Certificates.Compact.fmEq p q = true then
+    isTrue ((Object.Certificates.Compact.fmEqExact p q).mp h)
+  else isFalse (fun e => h ((Object.Certificates.Compact.fmEqExact p q).mpr e))
 
 deriving instance DecidableEq for Formula
 
@@ -31,6 +32,7 @@ def Judgment.derivable (j : Judgment) : Prop := Derives j.context j.conclusion
 inductive Rule where
   | hyp (Γ : List Formula) (p : Formula)
   | matrix (Γ : List Formula) (Δ : List Fm) (p : Fm) (c : MatrixProof)
+  | packedMatrix (Γ : List Formula) (Δ : List Fm) (p : Fm) (tokens : List Nat)
   | impI (Γ : List Formula) (p q : Formula)
   | impE (Γ : List Formula) (p q : Formula)
   | allI (Γ : List Formula) (p : Formula)
@@ -42,7 +44,7 @@ inductive Rule where
 
 def Rule.conclusion : Rule → Judgment
   | .hyp Γ p | .classical Γ p | .botE Γ p => ⟨Γ,p⟩
-  | .matrix Γ _ p _ => ⟨Γ,.matrix p⟩
+  | .matrix Γ _ p _ | .packedMatrix Γ _ p _ => ⟨Γ,.matrix p⟩
   | .impI Γ p q => ⟨Γ,.imp p q⟩
   | .impE Γ _ q | .exE Γ _ q => ⟨Γ,q⟩
   | .allI Γ p => ⟨Γ,.all p⟩
@@ -51,7 +53,7 @@ def Rule.conclusion : Rule → Judgment
 
 def Rule.premises : Rule → List Judgment
   | .hyp _ _ => []
-  | .matrix Γ Δ _ _ => Δ.map (fun q => ⟨Γ,.matrix q⟩)
+  | .matrix Γ Δ _ _ | .packedMatrix Γ Δ _ _ => Δ.map (fun q => ⟨Γ,.matrix q⟩)
   | .impI Γ p q => [⟨p::Γ,q⟩]
   | .impE Γ p q => [⟨Γ,.imp p q⟩,⟨Γ,p⟩]
   | .allI Γ p => [⟨shifted Γ,p⟩]
@@ -64,6 +66,7 @@ def Rule.premises : Rule → List Judgment
 def Rule.side : Rule → Bool
   | .hyp Γ p => decide (p ∈ Γ)
   | .matrix _ Δ p c => Object.Certificates.check c ⟨Δ,p⟩
+  | .packedMatrix _ Δ p ts => Object.Certificates.Compact.tokenCheckFor ts ⟨Δ,p⟩
   | _ => true
 
 theorem Rule.sound (r : Rule) (ok : r.side = true)
@@ -73,6 +76,10 @@ theorem Rule.sound (r : Rule) (ok : r.side = true)
   | matrix Γ Δ p c =>
     apply Derives.matrixRule (Object.Certificates.Accepted.sound
       ((Object.Certificates.check_exact c ⟨Δ,p⟩).mp ok))
+    intro q hq
+    exact h ⟨Γ,.matrix q⟩ (List.mem_map.mpr ⟨q,hq,rfl⟩)
+  | packedMatrix Γ Δ p ts =>
+    apply Derives.matrixRule (Object.Certificates.Compact.tokenCheckForSound ts ⟨Δ,p⟩ ok)
     intro q hq
     exact h ⟨Γ,.matrix q⟩ (List.mem_map.mpr ⟨q,hq,rfl⟩)
   | impI Γ p q => exact .impI (h ⟨p::Γ,q⟩ (by simp [Rule.premises]))
@@ -177,6 +184,45 @@ theorem checked_iff (j : Judgment) : (∃ c, check c j = true) ↔ j.derivable :
   ⟨fun ⟨c,h⟩ => Accepted.sound ((check_exact c j).mp h),
    fun d => let ⟨c,h⟩ := complete d; ⟨c,(check_exact c j).mpr h⟩⟩
 
+/-- Actual checked proof data, using compact token programs for arbitrarily
+shared quantifier-free matrix leaves. This composition never expands
+those leaf proof DAGs into trees or invokes semantic completeness. -/
+structure Checked (j : Judgment) where
+  proof : Proof
+  accepted : check proof j = true
+
+theorem Checked.derives {j : Judgment} (c : Checked j) : j.derivable :=
+  ((check_exact c.proof j).mp c.accepted).sound
+
+def Checked.build (r : Rule) (side : r.side = true)
+    (cs : (i : Fin r.premises.length) → Checked (r.premises.get i)) :
+    Checked r.conclusion :=
+  ⟨.node r (fun i => (cs i).proof),
+    (check_exact _ _).mpr (.node r _ side (fun i => (check_exact _ _).mp (cs i).accepted))⟩
+
+/-- Embed an existing portable matrix certificate directly. Its exact
+target is checked independently; no expanded matrix proof is constructed. -/
+def Checked.fromTokens (Γ : List Formula) (p : Fm) (ts : List Nat)
+    (h : Object.Certificates.Compact.tokenCheckFor ts ⟨[],p⟩ = true) :
+    Checked ⟨Γ,.matrix p⟩ :=
+  build (.packedMatrix Γ [] p ts) h (fun i => i.elim0)
+
+def Checked.allI {Γ : List Formula} {p : Formula}
+    (d : Checked ⟨shifted Γ,p⟩) : Checked ⟨Γ,.all p⟩ :=
+  build (.allI Γ p) rfl (fun i => Fin.cases d (fun j=>j.elim0) i)
+
+def Checked.allE {Γ : List Formula} {p : Formula} (d : Checked ⟨Γ,.all p⟩) (t : Tm) :
+    Checked ⟨Γ,p.plug t⟩ :=
+  build (.allE Γ p t) rfl (fun i => Fin.cases d (fun j=>j.elim0) i)
+
+def Checked.exI {Γ : List Formula} {p : Formula} (t : Tm)
+    (d : Checked ⟨Γ,p.plug t⟩) : Checked ⟨Γ,.ex p⟩ :=
+  build (.exI Γ p t) rfl (fun i => Fin.cases d (fun j=>j.elim0) i)
+
+#print axioms Checked.derives
+#print axioms Checked.fromTokens
+#print axioms Checked.allI
+#print axioms Checked.exI
 #print axioms Rule.sound
 #print axioms check_exact
 #print axioms checked_iff

@@ -638,3 +638,32 @@ Boolean elements in lists/options/products, and a heterogeneous Boolean/Nat
 pair constructor. It also runs the independent quantified PRA checker
 tests, including variable-binding and arithmetic rejection. The combined
 PRA/Stock build passed 434 jobs under strict settings.
+
+## Actual quantified proof data
+
+```lean
+import LeanToPRA.Quantified
+import LeanToPRA.RunPlusAcceptance
+
+pra_compile_nat_sentence Aperture.Code.runPlus
+#check Aperture.Code.runPlus_nat_sentence.derives
+```
+
+This composes the automatically generated compact proof with the
+quantified first-order proof rules and binds its free numerical slots.
+The exact result is a `Quantified.Certificates.Checked` object. The
+matrix leaf retains the original portable tokens and checks the exact
+requested judgment using the compact checker; it never expands a shared
+matrix proof into a full tree. The outer formula comparison uses
+structural equality, not enormous recursively paired formula codes.
+
+The checked `allI`, `allE` and `exI` constructors also let a caller
+compose quantified derivations explicitly, including existential witnesses
+given as actual PRA terms. The test suite contains an automatic universal
+closure of the original `runPlus` proof and a literal quantified proof of
+`∀ n, ∃ m, m = n` with a compact matrix leaf. This is not an automatic
+compiler for arbitrary nested quantified Lean proof terms.
+
+The integrated suite now passes 438 jobs. The separately published PA
+reflection capability remains checked against this extended certificate
+system.
