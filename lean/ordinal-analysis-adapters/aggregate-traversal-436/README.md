@@ -226,3 +226,23 @@ argument comparisons and recursively admitted children.
 numerical inputs. It is not necessary to assume any ordinal
 denotation or proof code inside either program. The optional
 Mathlib adapter supplies the exact actual ordinal interpretation.
+
+## Arbitrary source-model comparison and trace infrastructure
+
+Import `OpenTraversalModelSource` for the literal model-local equations
+of raw ordinary indexed BH legality and comparison. The exact finite
+cross-rank word reflects the underlying order when the displayed support
+is linearly ordered. Actual open traversal admission, support and
+renaming are decoded in arbitrary source models, including atoms and
+the selected stage receipt.
+
+The reusable source theorem `FiniteOrderAnalysis.HenkinBHLinearity.Presentation.linear`
+derives strict linearity from the two comparison clauses and local trace
+order, by internal numerical induction. The theorem
+`FiniteOrderAnalysis.HenkinBHAccessibilityWeak.Grammar.noBadOfTrace`
+derives no-bad-set well-foundedness from the actual comparison
+alternatives and source-visible trace preservation on accessible supports.
+These two generic transfer theorems do not assert that all their
+premises have yet been instantiated for the ordinary aggregate cut.
+The remaining actual trace-comparison parity and trace-WOP proof are
+distinct from the already verified model-local arithmetic.
