@@ -81,3 +81,24 @@ Import `TraversalPaddedOrder` for the actual strict total
 embeds the exact valid subtype as the final block. This is a dictionary for
 the same comparator already proved in the named source theory by
 `fixedStageStock`, not another ordering or an assumed WO.
+
+## Actual open aggregate traversal
+
+Import `OpenStageTraversalStock`. The independent actual open stage
+has one additional base-order variable. `OpenAggregateTraversal` closes
+its eight target-context entries with the same pure operators and
+join dictionary, then substitutes the same typed traversal primitives
+plus the terminal tag 6 for the open input. `openStageTraversalG` is the
+checked grade-g typing proof of that exact generated root.
+`openStageTraversalComp` proves the actual computation invariant in
+each Henkin model of Z_(g+2), and
+```lean
+openStageTraversalStock {g b : Nat} {t : NativeLongAsk.Term}
+    (h : openStageTraversal g b = some t) :
+    ∃ q : Pf, infer (Ctx.empty (g+2)) q =
+      some ⟨[],[WO (formula (beforeCodePR sourceI (tmCode t)))]⟩
+``
+is its accepted literal Stock proof for the full numerical
+**traversal receipt order**, not yet the open structural order with
+arbitrary inputs or its ordinary indexed collapse. Those relative
+operator and fixed-point transfers require separate justification.
