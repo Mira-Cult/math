@@ -28,3 +28,23 @@ for all-legal board ranks or for the private-step rank. The generic CPS
 semantics reside in `GradedClocks.Realization.CPS`; the source
 elaboration here handles the actual `recurringOp` dispatcher, not
 an arbitrary supplied primitive-recursive dispatcher.
+
+## General physical source acceptance
+
+The `CPS.TypedPhysicalCompilation` theorem covers every closed
+`LevelTyped m [] t .nat` reader and every literal arity-three
+primitive-recursive dispatcher. Its certificate contains the actual
+annotated source with unchanged erasure, exact named Church/CPS target
+erasure, actual factor program, and a genuine checked physical
+`TypedFactor`. The width is `certificate.width`, and `rootCompiles`
+proves the plan launches at that width. This includes the existing
+positive and cut reader constructors at each grade. The scope proof
+closes unused free type indices at Nat without changing the erased
+term or level. Factor completeness is structural, including the
+actual Seal adapter through ordinary and stored universals.
+
+This is the accepted physical plan and its pure target erasure.
+Equality of the arbitrary original reader's observed query tree and
+its selected physical strategy additionally needs the generic mode
+correspondence; the exact Γ₀ and Γ₀+1 physical rank theorems above
+already have that correspondence.

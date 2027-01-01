@@ -4,3 +4,6 @@ import ParameterFreeReadersPhysical.ConcretePhysicalAdequacy
 import ParameterFreeReadersPhysical.CPSMatch
 
 import ParameterFreeReadersPhysical.ScopedAnnotation
+
+import ParameterFreeReadersPhysical.FactorCompleteness
+import ParameterFreeReadersPhysical.CPSAdmission

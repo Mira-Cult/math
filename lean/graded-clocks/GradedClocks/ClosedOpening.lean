@@ -1,3 +1,4 @@
+import GradedClocks.ClosedOpening.Admission
 import GradedClocks.ClosedOpening.TypedFactor
 import GradedClocks.ClosedOpening.RawCompatibility
 import GradedClocks.ClosedOpening.StaticObservationExact
@@ -22,3 +23,4 @@ theorem Aperture.Arrow.boardEqArrowFloor (d : Nat) :
   simp [Aperture.Arrow.board,Aperture.Graded.ArrowFloor.arrowClock,hsel]
 
 #print axioms Aperture.Arrow.boardEqArrowFloor
+
