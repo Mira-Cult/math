@@ -43,3 +43,4 @@ import FiniteOrderCollapsing.ClockNativeCuts
 import FiniteOrderCollapsing.PRA.CostIteratorCases
 
 import FiniteOrderCollapsing.PRA.CostStepDeterministic
+import FiniteOrderCollapsing.ClockNormality

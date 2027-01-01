@@ -19,3 +19,4 @@ import PALogic.NumericCheck
 import PALogic.PRPositiveComposition
 import PALogic.PRStableSubstitution
 import PALogic.PRParameterSafety
+import PALogic.NumericalProofs

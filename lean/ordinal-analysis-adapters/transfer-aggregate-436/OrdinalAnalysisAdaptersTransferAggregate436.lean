@@ -1,0 +1,4 @@
+import OrdinalAnalysisAdaptersTransfer436
+import OrdinalAnalysisAdaptersTransferAggregate436.CeilingsScopes
+import OrdinalAnalysisAdaptersTransferAggregate436.DecisionsScopes
+import OrdinalAnalysisAdaptersTransferAggregate436.JustificationScopes

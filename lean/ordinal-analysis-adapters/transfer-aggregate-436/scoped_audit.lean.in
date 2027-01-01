@@ -1,0 +1,59 @@
+open Lean
+open Lean.Meta
+
+/-- Follow aliases, universal applications, and the existential with an
+equality constraint in the terminal-zero law. Stop at the requested atom. -/
+private partial def hasTarget (t : Expr) (expected : Name) (fuel : Nat := 12) : MetaM Bool := do
+  if fuel == 0 then return false
+  let t := t.headBeta
+  if t.getAppFn.constName? == some expected then return true
+  let normalized ← withCanUnfoldPred (fun _ c => pure (c.name != expected)) (whnf t)
+  if normalized.getAppFn.constName? == some expected then return true
+  if t.isForall then
+    return ← forallTelescope t fun _ body => hasTarget body expected (fuel - 1)
+  if t.isAppOf ``Exists then
+    return ← lambdaTelescope t.getAppArgs.back! fun _ body => hasTarget body expected (fuel - 1)
+  if t.isAppOf ``And then return ← hasTarget t.getAppArgs.back! expected (fuel - 1)
+  if let some unfolded ← unfoldDefinition? t then
+    return ← hasTarget unfolded expected (fuel - 1)
+  return false
+
+/-- Report the actual subject and interpreter tags from the elaborated
+scope. The caller independently checks the corresponding projections. -/
+private def scopeTags (value : Expr) : MetaM (String × String × String) :=
+  lambdaTelescope value fun _ call => do
+    let scope := call.consumeMData.getAppArgs[3]!
+    let tag (proj : Name) : MetaM String := do
+      let field ← whnf (← mkAppM proj #[scope])
+      let some (.str _ label) := field.getAppFn.constName? |
+        throwError "could not determine {proj} for {scope}"
+      return label
+    return (← tag ``Scope.subject, ← tag ``Scope.realization, ← tag ``Scope.base)
+
+set_option maxHeartbeats 30000000 in
+run_cmd do
+  let keys := "EXPECTED".splitOn " "
+  let mut entries := #[]
+  for key in keys do
+    let n := ("ScopeChecks.query" ++ toString entries.size).toName
+    let c ← getConstInfo n
+    for a in (← collectAxioms n) do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains a do
+        throwError "unexpected axiom {a} in {n}"
+    let some value := c.value? | throwError "no body for {n}"
+    let rec body (e : Expr) : Expr :=
+      match e with
+      | .lam _ _ b _ | .mdata _ b => body b
+      | _ => e
+    let call := body value
+    unless call.isAppOf ``OrdinalAnalysis.Scoped.read do throwError "unexpected selector in {n}"
+    let some inst := call.getAppArgs.back!.getAppFn.constName? | throwError "unnamed witness in {n}"
+    let nsPrefix := if key.startsWith "TheoryNorm." then "OrdinalAnalysis." else "OrdinalAnalysis.Capability."
+    let ok ← Lean.Elab.Command.liftTermElabM <| hasTarget c.type (nsPrefix ++ key).toName
+    unless ok do logError m!"{n} expected {key} in {c.type}"
+    let fmt ← Lean.Elab.Command.liftTermElabM <| Lean.Meta.ppExpr c.type
+    let tags ← Lean.Elab.Command.liftTermElabM <| scopeTags value
+    entries := entries.push (toJson (key, inst.toString, fmt.pretty 150, tags))
+  IO.FS.writeFile "scopes.json" (Json.arr entries).compress
+  logInfo m!"Audited {entries.size} fixed scope requests"
+end ScopeChecks

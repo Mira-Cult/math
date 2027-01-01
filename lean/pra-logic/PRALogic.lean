@@ -15,3 +15,5 @@ import PRALogic.ModelAutomation.ConditionalTaggedModel
 import PRALogic.ModelAutomation.IndexedCourse
 import PRALogic.ModelAutomation.ParametricCourse
 import PRALogic.ModelAutomation.WordIndex
+import PRALogic.Discharge
+import PRALogic.NumericalCertificates

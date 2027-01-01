@@ -23,3 +23,8 @@ import OrdinalAnalysisMathlib.TraceIndexedAmalgamation
 import OrdinalAnalysisMathlib.UniformSelectorObstruction
 
 import OrdinalAnalysisMathlib.FiniteConflictRank
+import OrdinalAnalysisMathlib.CacheService
+import OrdinalAnalysisMathlib.CountableSupport
+import OrdinalAnalysisMathlib.Countdown
+import OrdinalAnalysisMathlib.FreeScripts
+import OrdinalAnalysisMathlib.RegisterSchedule

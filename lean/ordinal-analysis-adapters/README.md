@@ -5,30 +5,39 @@ ordinal, a proof-to-reduction compiler, a weak-base proof, or further
 structural and quantitative consequences. This library makes these
 requirements independently usable and comparable.
 
-**[Full capability matrix](GRANULAR_MATRIX.md) · [Mathematical-only matrix](MATHEMATICAL_MATRIX.md) · [Capability guide](CAPABILITY_GUIDE.md) · [Seven dimensions](ANALYSIS_INTERFACES.md)**
+**[Full capability matrix](GRANULAR_MATRIX.md) · [Mathematical-only matrix](MATHEMATICAL_MATRIX.md) · [Capability guide](CAPABILITY_GUIDE.md) · [Seven dimensions](ANALYSIS_INTERFACES.md) · [Typed scope index](SCOPED.md)**
 
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**240 independent capability IDs; 435 populated theory-profile cells.**
+**240 independent capability IDs; 1548 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Mathematical evidence only | Refuted only | Total populated |
 |---|---:|---:|---:|---:|
-| PRA | 18 | 0 | 0 | 18 |
-| PA (ε₀) | 47 | 3 | 0 | 50 |
-| RCA₀ | 40 | 3 | 0 | 43 |
-| WKL₀ | 40 | 3 | 0 | 43 |
-| ACA₀ | 55 | 3 | 0 | 58 |
-| ATR₀ | 40 | 3 | 0 | 43 |
-| Π¹₁-CA₀ | 43 | 3 | 0 | 46 |
-| Π¹₁-CA + BI | 3 | 0 | 0 | 3 |
-| KP (BH benchmark) | 17 | 0 | 0 | 17 |
-| Zₖ / Zω clock | 40 | 1 | 2 | 43 |
-| Zₖ / Zω Laver | 31 | 2 | 0 | 33 |
-| Zₖ / Zω collapse | 35 | 3 | 0 | 38 |
+| PRA | 50 | 0 | 0 | 50 |
+| PA (ε₀) | 129 | 3 | 0 | 132 |
+| RCA₀ | 151 | 0 | 0 | 151 |
+| WKL₀ | 151 | 0 | 0 | 151 |
+| ACA₀ | 141 | 3 | 0 | 144 |
+| ATR₀ | 114 | 3 | 0 | 117 |
+| Π¹₁-CA₀ | 121 | 3 | 1 | 125 |
+| Π¹₁-CA + BI | 39 | 0 | 0 | 39 |
+| KP (BH benchmark) | 60 | 0 | 0 | 60 |
+| Zₖ / Zω clock | 206 | 0 | 2 | 208 |
+| Zₖ / Zω Laver | 182 | 1 | 0 | 183 |
+| Zₖ / Zω collapse | 185 | 3 | 0 | 188 |
 
 Counts report linked evidence at its stated scopes, rather than a completeness score. A mixed cell counts once as checked; separate scopes are linked in the full matrix. Cross-cutting and component profiles are tabulated separately.
 <!-- PROFILE SUMMARY END -->
+
+For RCA₀ and WKL₀, the
+[ground-reader compiler](ground-reader-436/README.md) checks the
+original source certificate and directly recognizes the cofinal
+Cantor-tuple grammar. Its chronological, fresh, prompt and countdown
+image suprema equal ω^ω. The scope is that grammar, not an arbitrary
+admitted-proof normalizer. A separate [refutation of natural-valued
+descent labels](ground-reader-436/OrdinalAnalysisAdaptersGroundReader436/TupleNaturalObstruction.lean#L53)
+holds for the actual accepted two-coordinate relation.
 
 The [direct Stock physical driver](stock-physical-436/README.md) supplies
 source-indexed progress and contradiction nontermination, with a genuine
@@ -51,6 +60,10 @@ an accepted literal Π¹₁-CA₀ well-ordering proof for the exact all-play
 numerical order at every fixed external level and width. Its named-base
 `ObjectWF` witness includes the literal comparator's meaning; it is not
 a uniform object assertion over all levels and widths.
+The [direct conventional comparison](closed-opening-reader-436/README.md)
+proves that both the full physical rank and the padded numerical history
+order lie strictly below ψ₀(Ωω), without importing a theory-norm theorem.
+For its precise typed scopes, see the independent upper-bound theorems.
 
 The [guarded ordinary controller](guarded-controller-436/README.md)
 actually publishes the independently audited cut-free guarded proof tree

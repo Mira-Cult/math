@@ -19,3 +19,5 @@ import ArithmeticCoding.SuccessorOrder
 import ArithmeticCoding.ParametricWordMap
 
 import ArithmeticCoding.BoundedReceiptGuard
+import ArithmeticCoding.RegisterCompiler
+import ArithmeticCoding.SmallExtraction
