@@ -123,3 +123,12 @@ the current-row oracle from each tagged tree operator; nativeBank has exactly th
 specified number of positive unary rows, one per actual closed-opening layer.
 The remaining branch/readback proof of equivalence with layer comprehension is
 separate; these modules alone do not prove the sharp physical rank bound.
+
+The packed-environment model readback and Skolem prefix semantics give exact
+interpretations of the existing unary oracle translation, finite due tests,
+tagged roots/child clauses, and the actual finite native bank. In every ordinary
+source Henkin model, each bank row is closed under exactly its tagged child
+relation and is least among all first-order definable closed predicates,
+including predicates with free earlier/later rows and the external oracle.
+The full comparison of these rows with native analytic layer comprehension
+requires the separate definable branch and witness-collection argument.
