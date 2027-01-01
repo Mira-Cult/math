@@ -44,3 +44,4 @@ import ParameterFreeReaders.NamedCompilation
 import ParameterFreeReaders.BuchholzIDEmptyBankTransport
 
 import ParameterFreeReaders.VeblenWitness.TypedSource
+import ParameterFreeReaders.BuchholzIDPrenexSemantics
