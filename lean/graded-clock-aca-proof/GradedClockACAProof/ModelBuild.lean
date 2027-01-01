@@ -14,7 +14,7 @@ open L2Logic L2Logic.ACA0.ArithmeticHenkin
 open ModelValue ModelGuard ModelControl ModelTypedPool ModelBuildRules ModelBuildConsume
 open scoped Aperture.PRA.Packed
 
-variable (Dg : SetDiagram Pi11CA0.Extra)
+variable {Θ : L2.Form → Prop} (Dg : SetDiagram Θ)
 local notation "Db" => Dg.toLogicalDiagram
 local notation "N" => Number Db
 local notation "B" => predicateAssignment Db

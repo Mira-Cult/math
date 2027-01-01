@@ -102,7 +102,7 @@ theorem payload {B : Nat → M → Prop} (n d : Nat) (s : Stage) (Y : Nat) (a : 
   | fold a =>
     exact (ModelLogical.certified C n d a x r).trans (ModelLogical.certified B n d a x r).symm
 
-variable (Dg : SetDiagram Pi11CA0.Extra)
+variable {Θ : L2.Form → Prop} (Dg : SetDiagram Θ)
 local notation "Db" => Dg.toLogicalDiagram
 local notation "N" => Number Db
 local notation "B" => predicateAssignment Db
@@ -125,7 +125,7 @@ theorem inheritedT (n d H j : Nat) (ht : ∀ l ∈ tower n d H j,Dg.Has l.setup)
     constructor
     · intro hP
       let Δ := Γ++[P]
-      have h : ∀ l ∈ tower n d H j,D Pi11CA0.Extra Δ l.setup :=
+      have h : ∀ l ∈ tower n d H j,D Θ Δ l.setup :=
         fun l hl=>hyp (List.mem_append_left _ (List.mem_map.mpr ⟨l,hl,rfl⟩))
       apply Dg.toLogicalDiagram.apply ((read_T n d H j ts h).mp (hyp (by simp [Δ,P]))) _
       intro p hp
@@ -135,7 +135,7 @@ theorem inheritedT (n d H j : Nat) (ht : ∀ l ∈ tower n d H j,Dg.Has l.setup)
       · rw [List.mem_singleton.mp h]; exact hP
     · intro hq
       let Δ := Γ++[Q]
-      have h : ∀ l ∈ tower n d H j,D Pi11CA0.Extra Δ l.setup :=
+      have h : ∀ l ∈ tower n d H j,D Θ Δ l.setup :=
         fun l hl=>hyp (List.mem_append_left _ (List.mem_map.mpr ⟨l,hl,rfl⟩))
       apply Dg.toLogicalDiagram.apply ((read_T n d H j ts h).mpr (hyp (by simp [Δ,Q]))) _
       intro p hp

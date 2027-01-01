@@ -25,6 +25,7 @@ open L2Logic.ACA0.Context
 open LogicCommon.Hilbert
 
 abbrev T := Pi11CA0.Extra
+variable {Θ : Form → Prop}
 
 def tag (n i : Nat) (a : Term) : Term := .add (.mul a (.num (n+1))) (.num i)
 
@@ -61,30 +62,30 @@ theorem comprehension (z x U J : Nat) (ps : List Form)
     simp [data,Form.freeSetVars,hf]
   exact .extra ⟨data,ok,rfl⟩
 
-private theorem tagBound (h : i ≤ n) : D T Γ (.lt (.num i) (.num (n+1))) := by
+private theorem tagBound (h : i ≤ n) : D Θ Γ (.lt (.num i) (.num (n+1))) := by
   induction h with
   | refl => exact ltSuccFromEq (eqRefl _)
   | step _ ih => exact ltSuccRight ih
 
 private theorem distinct {goal : Form} (ne : i ≠ j)
-    (e : D T Γ (.eq (.num i) (.num j))) : D T Γ goal := by
+    (e : D Θ Γ (.eq (.num i) (.num j))) : D Θ Γ goal := by
   induction i generalizing j with
   | zero =>
     cases j with
     | zero => exact False.elim (ne rfl)
-    | succ j => exact mp (mp ((under T Γ).ex_falso _ _) (lift (.ax (.pa1 (.num j))))) (eqSymm e)
+    | succ j => exact mp (mp ((under Θ Γ).ex_falso _ _) (lift (.ax (.pa1 (.num j))))) (eqSymm e)
   | succ i ih =>
     cases j with
-    | zero => exact mp (mp ((under T Γ).ex_falso _ _) (lift (.ax (.pa1 (.num i))))) e
+    | zero => exact mp (mp ((under Θ Γ).ex_falso _ _) (lift (.ax (.pa1 (.num i))))) e
     | succ j => exact ih (fun h => ne (congrArg Nat.succ h)) (succInject e)
 
 /-- Under equality of addresses the object theory recovers both fields. -/
 theorem recover {a b : Term} (hi : i ≤ n) (hj : j ≤ n)
-    (e : D T Γ (.eq (tag n i a) (tag n j b))) :
-    D T Γ (.and (.eq a b) (.eq (.num i) (.num j))) :=
+    (e : D Θ Γ (.eq (tag n i a) (tag n j b))) :
+    D Θ Γ (.and (.eq a b) (.eq (.num i) (.num j))) :=
   divisionUnique (a:=tag n i a) (s:=.num n)
-    ((under T Γ).and_intro (eqRefl _) (tagBound hi))
-    ((under T Γ).and_intro e (tagBound hj))
+    ((under Θ Γ).and_intro (eqRefl _) (tagBound hi))
+    ((under Θ Γ).and_intro e (tagBound hj))
 
 private theorem numVars (n : Nat) : (Term.num n).vars = [] := by
   induction n <;> simp_all [Term.num,Term.vars]
@@ -112,7 +113,7 @@ private theorem instantiate (n i k : Nat) (xz : x ≠ z) (xy : x ≠ y)
         fixed,substNumFresh p z _ f,eq]
 
 private theorem selectClause {a : Term} (h : ps[i]? = some p)
-    (proof : D T Γ (clauses n x a k ps)) : D T Γ (clause n x a (k+i) p) := by
+    (proof : D Θ Γ (clauses n x a k ps)) : D Θ Γ (clause n x a (k+i) p) := by
   induction ps generalizing i k with
   | nil => simp at h
   | cons q ps ih =>
@@ -121,20 +122,20 @@ private theorem selectClause {a : Term} (h : ps[i]? = some p)
     | zero =>
       simp at h
       subst q
-      exact mp ((under T Γ).and_left _ _) proof
+      exact mp ((under Θ Γ).and_left _ _) proof
     | succ i =>
       rw [List.getElem?_cons_succ] at h
       rw [show k + (i+1) = k+1+i by omega]
-      exact ih h (mp ((under T Γ).and_right _ _) proof)
+      exact ih h (mp ((under Θ Γ).and_right _ _) proof)
 
 private theorem collectClauses {a : Term}
-    (branch : ∀ j q, ps[j]? = some q → D T Γ (clause n x a (k+j) q)) :
-    D T Γ (clauses n x a k ps) := by
+    (branch : ∀ j q, ps[j]? = some q → D Θ Γ (clause n x a (k+j) q)) :
+    D Θ Γ (clauses n x a k ps) := by
   induction ps generalizing k with
   | nil => exact eqRefl .zero
   | cons p ps ih =>
     rw [clauses]
-    apply (under T Γ).and_intro (branch 0 p rfl)
+    apply (under Θ Γ).and_intro (branch 0 p rfl)
     apply ih
     intro j q e
     rw [show k+1+j = k+(j+1) by omega]
@@ -142,7 +143,7 @@ private theorem collectClauses {a : Term}
 
 private theorem single (h : ps[i]? = some p) (xy : x ≠ y)
     (safe : SafeSubst0 x (.var y) p) (U : Nat) :
-    D T [] (.iff (.all1 U (clauses ps.length x (tag ps.length i (.var y)) 0 ps))
+    D Θ [] (.iff (.all1 U (clauses ps.length x (tag ps.length i (.var y)) 0 ps))
        (.all1 U (p.subst0 x (.var y)))) := by
   let a := tag ps.length i (.var y)
   let whole := Form.all1 U (clauses ps.length x a 0 ps)
@@ -150,7 +151,7 @@ private theorem single (h : ps[i]? = some p) (xy : x ≠ y)
   apply iffIntro
   · apply introImp
     apply gen1 _ (by simp [Form.freeSetVars])
-    have sel := selectClause h (all1Self (hyp (T:=T) (Γ:=[whole]) (p:=whole) (by simp)))
+    have sel := selectClause h (all1Self (hyp (T:=Θ) (Γ:=[whole]) (p:=whole) (by simp)))
     rw [Nat.zero_add,clause] at sel
     have sub := all0Elim sel (.var y) ⟨trivial,safe⟩
     have fixed := PALogic.PAControls.term_subst_of_not_mem a x (.var y)
@@ -167,25 +168,25 @@ private theorem single (h : ps[i]? = some p) (xy : x ≠ y)
     let Δ := [part, Form.eq a (tag ps.length j (.var x))]
     obtain ⟨hi,_⟩ := List.getElem?_eq_some_iff.mp h
     obtain ⟨hj,_⟩ := List.getElem?_eq_some_iff.mp e
-    have both := recover (Γ:=Δ) (a:=.var y) (b:=.var x)
+    have both := recover (Θ:=Θ) (Γ:=Δ) (a:=.var y) (b:=.var x)
       (Nat.le_of_lt hi) (Nat.le_of_lt hj) (hyp (by simp [Δ,a]))
     by_cases same : i = j
     · subst j
       have eq : q = p := Option.some.inj (e.symm.trans h)
       rw [eq]
-      have swap : D T Δ (.eq (.var y) (.var x)) := mp ((under T Δ).and_left _ _) both
-      have val : D T Δ (p.subst0 x (.var y)) := all1Self (X:=U) (hyp (by simp [Δ,part]))
-      have rule := lift (T:=T) (Γ:=Δ) (.ax (.eqSubst x (.var y) (.var x) p safe (safeNumSelf _ _)))
+      have swap : D Θ Δ (.eq (.var y) (.var x)) := mp ((under Θ Δ).and_left _ _) both
+      have val : D Θ Δ (p.subst0 x (.var y)) := all1Self (X:=U) (hyp (by simp [Δ,part]))
+      have rule := lift (T:=Θ) (Γ:=Δ) (.ax (.eqSubst x (.var y) (.var x) p safe (safeNumSelf _ _)))
       rw [substNumSelf] at rule
       exact mp (mp rule swap) val
-    · exact distinct same (mp ((under T Δ).and_right _ _) both)
+    · exact distinct same (mp ((under Θ Δ).and_right _ _) both)
 
 /-- Exact access inside a proof. Only the syntactic guards for substitution
 are needed once the literal table equation is available. -/
-theorem access (ht : D T Γ (definition z x U J ps)) (h : ps[i]? = some p)
+theorem access (ht : D Θ Γ (definition z x U J ps)) (h : ps[i]? = some p)
     (xz : x ≠ z) (xy : x ≠ y) (fresh : ∀ q ∈ ps, z ∉ q.freeNumVars)
     (safe : SafeSubst0 x (.var y) p) :
-    D T Γ (.iff (.mem (tag ps.length i (.var y)) J) (.all1 U (p.subst0 x (.var y)))) := by
+    D Θ Γ (.iff (.mem (tag ps.length i (.var y)) J) (.all1 U (p.subst0 x (.var y)))) := by
   obtain ⟨sf,eq⟩ := instantiate ps.length i 0 xz xy fresh
   have hs := all0ElimWeak ht (tag ps.length i (.var y)) (by
     simp [Form.iff,Form.and,WeakSafe,sf])
@@ -195,9 +196,9 @@ theorem access (ht : D T Γ (definition z x U J ps)) (h : ps[i]? = some p)
 /-- Prepending the membership test for the previous table makes every
 one of its bits arithmetically readable from the new table. -/
 theorem previous {I : Nat}
-    (ht : D T Γ (definition z x U J (.mem (.var x) I :: ps))) (ui : U ≠ I)
+    (ht : D Θ Γ (definition z x U J (.mem (.var x) I :: ps))) (ui : U ≠ I)
     (xz : x ≠ z) (xy : x ≠ y) (fresh : ∀ q ∈ ps, z ∉ q.freeNumVars) :
-    D T Γ (.iff (.mem (tag (ps.length+1) 0 (.var y)) J) (.mem (.var y) I)) := by
+    D Θ Γ (.iff (.mem (tag (ps.length+1) 0 (.var y)) J) (.mem (.var y) I)) := by
   have row := access (y:=y) ht (i:=0) (p:=.mem (.var x) I) rfl xz xy (by
     intro q h
     rcases List.mem_cons.mp h with rfl|h
@@ -245,9 +246,9 @@ theorem derives : Pi11CA0.Derives (.ex1 l.J l.setup) := by
 
 def address (i : Nat) (a : Term) := tag (l.ps.length+1) i a
 
-theorem row (ht : D T Γ l.setup) (h : l.ps[i]? = some p)
+theorem row (ht : D Θ Γ l.setup) (h : l.ps[i]? = some p)
     (xy : l.x ≠ y) (safe : SafeSubst0 l.x (.var y) p) :
-    D T Γ (.iff (.mem (l.address (i+1) (.var y)) l.J)
+    D Θ Γ (.iff (.mem (l.address (i+1) (.var y)) l.J)
       (.all1 l.U (p.subst0 l.x (.var y)))) := by
   apply access ht (i:=i+1) h l.xz xy _ safe
   intro q hq
@@ -274,15 +275,15 @@ private theorem setupFresh (yf : ∀ p ∈ l.ps, y ∉ p.freeNumVars)
 
 /-- The inherited predicate can be applied at any term, in particular
 at the code of a row in a still earlier table. -/
-theorem project (ht : D T Γ l.setup) (a : Term) :
-    D T Γ (.iff (.mem (l.address 0 a) l.J) (.mem a l.I)) := by
+theorem project (ht : D Θ Γ l.setup) (a : Term) :
+    D Θ Γ (.iff (.mem (l.address 0 a) l.J) (.mem a l.I)) := by
   let avoid := l.x :: l.z :: l.ps.flatMap Form.freeNumVars
   let b := PALogic.PAControls.freshVar avoid
   have fr : b ∉ avoid := PALogic.PAControls.freshVar_not_mem _
   simp only [avoid,List.mem_cons,List.mem_flatMap,not_or] at fr
   have f := l.setupFresh (y:=b)
     (fun q h e => fr.2.2 ⟨q,h,e⟩) fr.1 fr.2.1
-  have all : D T [l.setup] (.all0 b
+  have all : D Θ [l.setup] (.all0 b
       (.iff (.mem (l.address 0 (.var b)) l.J) (.mem (.var b) l.I))) :=
     gen0 (previous (hyp (p:=l.setup) (by simp)) l.ui l.xz (Ne.symm fr.1) l.fresh)
       (by simpa using f)
@@ -321,7 +322,7 @@ def output (I : Nat) : List Layer → Nat
 arithmetic membership at the top reads the old bit. The index term
 contains no set names, even when intermediate predicates do. -/
 theorem readThrough {I : Nat} {ls : List Layer} (nest : Nested Γ I ls)
-    (a : Term) : D T (Γ ++ ls.map Layer.setup)
+    (a : Term) : D Θ (Γ ++ ls.map Layer.setup)
       (.iff (.mem (carry a ls) (output I ls)) (.mem a I)) := by
   induction ls generalizing Γ I a with
   | nil =>
@@ -338,7 +339,7 @@ input table and locally bound payload as its other rows. -/
 theorem rowThrough {I : Nat} {l : Layer} {ls : List Layer}
     (nest : Nested Γ I (l::ls)) (h : l.ps[i]? = some p)
     (xy : l.x ≠ y) (safe : SafeSubst0 l.x (.var y) p) :
-    D T (Γ ++ (l::ls).map Layer.setup)
+    D Θ (Γ ++ (l::ls).map Layer.setup)
       (.iff (.mem (carry (l.address (i+1) (.var y)) ls) (output l.J ls))
         (.all1 l.U (p.subst0 l.x (.var y)))) := by
   rw [List.map_cons,← List.singleton_append,← List.append_assoc]

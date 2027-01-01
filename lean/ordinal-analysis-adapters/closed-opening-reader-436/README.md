@@ -95,3 +95,10 @@ ordinal bound strictly below `finiteLevelOrdinal m = ψ₀(Ω_{m+1})`.
 There is no assumption about the proof-theoretic norm of ID or Π¹₁-CA₀.
 This is a reusable source-proof extraction theorem; the native board's
 actual uniform m-row source proof still needs a separate construction.
+
+`OpenProgressParametric` supplies one ordinary source proof data tree
+with parametrically valid numerical leaves. `compileClosedIndependent`
+proves that the ordinary closed compiler erases the valuation entirely,
+and `toProgressSource` returns the exact uniform source record required
+by open-progress ordinal extraction. It does not assert that a particular
+native board already has such source proof data with only m rows.

@@ -31,7 +31,7 @@ theorem firstMem (n d H k : Nat) (positive : 0<k) :
     | zero => simp [CertificateInduction.layer,Layers.level,Layers.tower]
     | succ k => exact List.mem_append_left _ (ih (by omega))
 
-variable (Dg : SetDiagram Pi11CA0.Extra)
+variable {Θ : L2.Form → Prop} (Dg : SetDiagram Θ)
 local notation "Db" => Dg.toLogicalDiagram
 local notation "N" => Number Db
 local notation "B" => predicateAssignment Db
@@ -148,24 +148,21 @@ theorem startModel (n d H : Nat) (positive : 0<n)
     rw [Physical.overwidth _ _ _ _ _ _ _ large]
     exact blocked C
 
-theorem startDerives (n d : Nat) (positive : 0<n) : Pi11CA0.Derives (ObjectOrder.startGoal n d) := by
-  unfold ObjectOrder.startGoal
-  apply Layers.discharge n d 1 n (Γ:=[])
-  · simp
-  · intro X h
-    change X ∈ ((ConeForm.T (boardNextPR n d) 1).compile Root.initial).freeSetVars at h
-    rw [Relation.compileSetNames,ConeForm.T_setNames] at h
-    simp at h
-    omega
-  change D Pi11CA0.Extra ([] ++ List.map Pi11CA0.Tests.Layer.setup (Layers.tower n d 1 n)) ((ConeForm.T (boardNextPR n d) 1).compile Root.initial)
+/-- Native start proof using only the actual finite table equations.
+The ambient extra theory is arbitrary (in particular empty).
+This isolates the exact finite comprehension requirements from the
+model calculation. -/
+theorem startFromTables (n d H : Nat) (positive : 0<n) :
+    D Θ ((Layers.tower n d H n).map Pi11CA0.Tests.Layer.setup)
+      ((ConeForm.T (boardNextPR n d) H).compile Root.initial) := by
   apply extractSetAt
   intro Dg h
   let Dbase := Dg.toLogicalDiagram
   letI := numberOps Dbase
   letI := numberModel Dbase
-  have tables : ∀ l∈Layers.tower n d 1 n,Dg.Has l.setup :=
-    fun l hl=>h _ (by simp only [List.nil_append,List.mem_map]; exact ⟨l,hl,rfl⟩)
-  have g := startModel Dg n d 1 positive tables
+  have tables : ∀ l∈Layers.tower n d H n,Dg.Has l.setup :=
+    fun l hl=>h _ (List.mem_map.mpr ⟨l,hl,rfl⟩)
+  have g := startModel Dg n d H positive tables
   have litNum (i : Nat) : mkNumber Dbase (.num i)=lit i := by
     induction i with
     | zero => exact (ZValue Dbase).symm
@@ -182,6 +179,18 @@ theorem startDerives (n d : Nat) (positive : 0<n) : Pi11CA0.Derives (ObjectOrder
   rw [e]
   exact g
 
+
+theorem startDerives (n d : Nat) (positive : 0<n) : Pi11CA0.Derives (ObjectOrder.startGoal n d) := by
+  unfold ObjectOrder.startGoal
+  apply Layers.discharge n d 1 n (Γ:=[])
+  · simp
+  · intro X h
+    change X ∈ ((ConeForm.T (boardNextPR n d) 1).compile Root.initial).freeSetVars at h
+    rw [Relation.compileSetNames,ConeForm.T_setNames] at h
+    simp at h
+    omega
+  exact startFromTables (Θ:=Pi11CA0.Extra) n d 1 positive
+
 /-- Literal checked object well-order proof at every fixed external
 level and width, for the original numerical order including padding. -/
 theorem derives (n d : Nat) : Pi11CA0.Derives (ObjectOrder.sentence n d) :=
@@ -190,5 +199,6 @@ theorem derives (n d : Nat) : Pi11CA0.Derives (ObjectOrder.sentence n d) :=
 theorem checked (n d : Nat) : ∃ c,Pi11CA0.check c (ObjectOrder.sentence n d)=true :=
   (Pi11CA0.derivesIffCheck _).mp (derives n d)
 
+#print axioms startFromTables
 #print axioms checked
 end Aperture.Graded.Port.Numerical.GeneralUpper

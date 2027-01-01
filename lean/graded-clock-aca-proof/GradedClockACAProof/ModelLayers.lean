@@ -42,7 +42,7 @@ theorem allSetCongr {Θ : L2.Form → Prop} {p q : L2.Form} (X : Nat)
   intro Γ
   exact ⟨mp (weaken rule (by simp)),mp (weaken back (by simp))⟩
 
-variable (Dg : SetDiagram Pi11CA0.Extra)
+variable {Θ : L2.Form → Prop} (Dg : SetDiagram Θ)
 local notation "Dbase" => Dg.toLogicalDiagram
 local notation "N" => Number Dbase
 local notation "B" => predicateAssignment Dbase
@@ -103,12 +103,12 @@ theorem rowModel (n d i : Nat) (s : Stage) (a : Form) (h : a ∈ bodies d i)
       Dg.Has (.all1 (s.I+1) (p.subst0 1 (.var y))) :=
     ⟨Dg.toLogicalDiagram.mp e.1,Dg.toLogicalDiagram.mp e.2⟩
   let R := Logical.opening s.T (value n d s (fun _=>s.I+1) a)
-  have sub : ∀ Γ,D Pi11CA0.Extra Γ (p.subst0 1 (.var y)) ↔
-      D Pi11CA0.Extra Γ (R.compile (fun _=>.var y)) := by
+  have sub : ∀ Γ,D Θ Γ (p.subst0 1 (.var y)) ↔
+      D Θ Γ (R.compile (fun _=>.var y)) := by
     intro Γ
-    have u := compileSubstDerives (T:=Pi11CA0.Extra) (Γ:=Γ) R
+    have u := compileSubstDerives (T:=Θ) (Γ:=Γ) R
       (fun _=>.var 1) 1 (.var y) safe
-    change D Pi11CA0.Extra Γ ((R.compile (fun _=>.var 1)).subst0 1 (.var y)) ↔ _
+    change D Θ Γ ((R.compile (fun _=>.var 1)).subst0 1 (.var y)) ↔ _
     simpa only [Term.subst,ite_true] using u
   have allSub := Dg.toLogicalDiagram.iffDerivation (allSetCongr (s.I+1) sub)
   have read := allSetRelation Dg R (fun _=>.var y) (s.I+1)

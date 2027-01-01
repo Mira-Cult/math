@@ -80,21 +80,21 @@ theorem carry_names (l : Layer) (p : Relation m) (X : Nat) (e : X ≠ l.J) :
     X ∉ (carry l p).setNames := by
   induction p <;> simp_all [carry,setNames]
 
-theorem carry_bit (l : Layer) (setup : D Pi11CA0.Extra Γ l.setup)
+theorem carry_bit (l : Layer) (setup : D Θ Γ l.setup)
     (p : PR m) (ts : Fin m → Term) (a : Term)
-    (h : D Pi11CA0.Extra Γ (graph p ts a)) :
-    D Pi11CA0.Extra Γ ((carry l (.mem l.I p)).compile ts) ↔
-      D Pi11CA0.Extra Γ ((Relation.mem l.I p).compile ts) := by
+    (h : D Θ Γ (graph p ts a)) :
+    D Θ Γ ((carry l (.mem l.I p)).compile ts) ↔
+      D Θ Γ ((Relation.mem l.I p).compile ts) := by
   rw [carry, memCompileValue _ _ _ _ (address_graph l 0 h), memCompileValue _ _ _ _ h]
   have e := l.project setup a
   exact ⟨mp ((under _ Γ).iff_mp e), mp ((under _ Γ).iff_mpr e)⟩
 
 /-- Internal reindexing of a predicate with precisely one allowed set
 parameter. The input terms need satisfy no bound. -/
-theorem carry_read (l : Layer) (setup : D Pi11CA0.Extra Γ l.setup)
+theorem carry_read (l : Layer) (setup : D Θ Γ l.setup)
     (p : Relation m) (ts : Fin m → Term) (scope : ∀ X ∈ p.setNames, X = l.I) :
-    D Pi11CA0.Extra Γ ((carry l p).compile ts) ↔
-      D Pi11CA0.Extra Γ (p.compile ts) := by
+    D Θ Γ ((carry l p).compile ts) ↔
+      D Θ Γ (p.compile ts) := by
   induction p generalizing Γ with
   | check _ => rfl
   | mem X p =>
@@ -266,8 +266,8 @@ def advance (n d i : Nat) (s : Stage) : Stage where
   onlyInput X h := Classical.byContradiction fun e => carry_names _ _ X e h
 
 theorem advance_read (n d i : Nat) (s : Stage) (ts : Fin 2 → Term)
-    (h : D Pi11CA0.Extra Γ (bank n d i s).setup) :
-    D Pi11CA0.Extra Γ ((advance n d i s).T.compile ts) ↔ D Pi11CA0.Extra Γ (s.T.compile ts) :=
+    (h : D Θ Γ (bank n d i s).setup) :
+    D Θ Γ ((advance n d i s).T.compile ts) ↔ D Θ Γ (s.T.compile ts) :=
   carry_read _ h _ ts s.onlyInput
 
 theorem row_index (n : Nat) (s : Stage) {a : Form} {i : Nat} (h : a ∈ bodies d i) :
@@ -278,8 +278,8 @@ theorem row_index (n : Nat) (s : Stage) {a : Form} {i : Nat} (h : a ∈ bodies d
   rfl
 
 theorem row (n : Nat) (s : Stage) {a : Form} {i : Nat} (h : a ∈ bodies d i)
-    (setup : D Pi11CA0.Extra Γ (bank n d i s).setup) :
-    D Pi11CA0.Extra Γ (.iff
+    (setup : D Θ Γ (bank n d i s).setup) :
+    D Θ Γ (.iff
       (.mem ((bank n d i s).address ((bodies d i).idxOf a + 1) (.var 0)) (s.I+2))
       (.all1 (s.I+1) ((test n d s a).subst0 1 (.var 0)))) :=
   (bank n d i s).row setup (row_index n s h) (y:=0)
@@ -295,16 +295,16 @@ The body of the universal has no parameter from U. -/
 theorem closed_read (n : Nat) (s : Stage) (U : Nat → Nat) {a : Form} {i z : Nat}
     (ok : (Form.closed a).check (i+1) (max d 2) z)
     (ts : Fin 2 → Term)
-    (eq : D Pi11CA0.Extra Γ (graph (pair (.proj 0) (.proj 1)) ts (.var 0)))
-    (setup : D Pi11CA0.Extra Γ (bank n d i s).setup) :
-    D Pi11CA0.Extra Γ ((value n d (advance n d i s) U (.closed a)).compile ts) ↔
-    D Pi11CA0.Extra Γ (.all1 (s.I+1) ((test n d s a).subst0 1 (.var 0))) := by
+    (eq : D Θ Γ (graph (pair (.proj 0) (.proj 1)) ts (.var 0)))
+    (setup : D Θ Γ (bank n d i s).setup) :
+    D Θ Γ ((value n d (advance n d i s) U (.closed a)).compile ts) ↔
+    D Θ Γ (.all1 (s.I+1) ((test n d s a).subst0 1 (.var 0))) := by
   obtain ⟨fit,lev,height⟩ := Form.checked.mp ok
   rw [Form.level] at lev
   rw [Form.heightCode] at height
   have h : a ∈ bodies d i := admitted.mpr ⟨fit,by omega,by omega⟩
   have e := row n s h setup
-  change D Pi11CA0.Extra Γ ((Relation.mem (s.I+2) (lookup (bodies d i) a)).compile ts) ↔ _
+  change D Θ Γ ((Relation.mem (s.I+2) (lookup (bodies d i) a)).compile ts) ↔ _
   rw [lookup_address n d i s,memCompileValue _ _ _ _ (address_graph _ _ eq)]
   exact ⟨mp ((under _ Γ).iff_mp e),mp ((under _ Γ).iff_mpr e)⟩
 
@@ -429,7 +429,7 @@ theorem nested (n d H k : Nat) (fr : ∀ p ∈ Γ, ∀ X ∈ p.freeSetVars, X �
 
 /-- Literal membership of H from a single term and the last table. -/
 theorem read_H (n d H k : Nat) (fr : ∀ p ∈ Γ, ∀ X ∈ p.freeSetVars, X ≤ H) (a : Term) :
-    D Pi11CA0.Extra (Γ ++ (tower n d H k).map Layer.setup)
+    D Θ (Γ ++ (tower n d H k).map Layer.setup)
       (.iff (.mem (Pi11CA0.Tests.carry a (tower n d H k)) (level n d H k).I) (.mem a H)) := by
   rw [← top]
   exact Pi11CA0.Tests.readThrough (nested n d H k fr) a
@@ -437,9 +437,9 @@ theorem read_H (n d H k : Nat) (fr : ∀ p ∈ Γ, ∀ X ∈ p.freeSetVars, X �
 /-- Internal transport of the *whole* T formula, including all of its
 numerical quantifiers, back to the board at parameters n,d. -/
 theorem read_T (n d H k : Nat) (ts : Fin 2 → Term)
-    (ht : ∀ l ∈ tower n d H k, D Pi11CA0.Extra Γ l.setup) :
-    D Pi11CA0.Extra Γ ((level n d H k).T.compile ts) ↔
-      D Pi11CA0.Extra Γ ((ConeForm.T (boardNextPR n d) H).compile ts) := by
+    (ht : ∀ l ∈ tower n d H k, D Θ Γ l.setup) :
+    D Θ Γ ((level n d H k).T.compile ts) ↔
+      D Θ Γ ((ConeForm.T (boardNextPR n d) H).compile ts) := by
   induction k with
   | zero => rfl
   | succ k ih =>

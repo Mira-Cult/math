@@ -40,7 +40,7 @@ theorem claimRead {M : Type} [Aperture.PRA.Ops M] [Aperture.PRA.Model M]
     all_goals simp only [takePair,Fin.cases_zero,Fin.cases_succ,Equations.proj]; rfl
   rw [e1,e2,checkerRead]
 
-variable (Dg : SetDiagram Pi11CA0.Extra)
+variable {Θ : L2.Form → Prop} (Dg : SetDiagram Θ)
 local notation "Db" => Dg.toLogicalDiagram
 local notation "N" => Number Db
 local notation "B" => predicateAssignment Db

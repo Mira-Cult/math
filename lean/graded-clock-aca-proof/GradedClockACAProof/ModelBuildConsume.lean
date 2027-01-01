@@ -81,7 +81,7 @@ theorem gapLiteral (z : Nat) : (lit (Graded.Code.link (Graded.gap z)) : M) = gap
   rw [gapAtE,Equations.proj] at h
   exact h.symm
 
-variable (Dg : SetDiagram Pi11CA0.Extra)
+variable {Θ : L2.Form → Prop} (Dg : SetDiagram Θ)
 local notation "Db" => Dg.toLogicalDiagram
 local notation "N" => Number Db
 local notation "B₀" => predicateAssignment Db

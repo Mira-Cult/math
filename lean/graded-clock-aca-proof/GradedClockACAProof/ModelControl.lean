@@ -156,7 +156,7 @@ theorem loopSucc (C : Physical.BoardClosed n d T) (x f k i : M)
   rw [loopStep,ArrowFloor.Arithmetic.loop,fstPair,sndPair,condS,predS]
   exact paysOut p
 
-variable (Dg : SetDiagram Pi11CA0.Extra)
+variable {Θ : L2.Form → Prop} (Dg : SetDiagram Θ)
 local notation "Db" => Dg.toLogicalDiagram
 
 /-- The actual cone interpretation is closed under every actual
