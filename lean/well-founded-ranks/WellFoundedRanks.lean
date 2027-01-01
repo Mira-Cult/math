@@ -1,2 +1,4 @@
 import WellFoundedRanks.Tree
 import WellFoundedRanks.OrdinalOperations
+
+import WellFoundedRanks.TreeChild
