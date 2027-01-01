@@ -10,6 +10,11 @@ namespace LeanToPRA.NatProof
 open Aperture.PRA Aperture.PRA.Packed Aperture.Bridge Aperture.Code
 open Lean Meta Elab Command Term
 
+theorem at2PlusE {M : Type} [Ops M] (x y : M) :
+    at2 plus x y=y ⊕ₚ x := rfl
+theorem at2MinusE {M : Type} [Ops M] (x y : M) :
+    at2 minus x y=y ⊖ₚ x := rfl
+
 /-- A source-symbol dictionary records the actual source constant, model
 operation, finite arity and a checked standard-meaning declaration.
 The compiler's output is additionally checked in all PRA models. -/
@@ -24,6 +29,63 @@ def operations : Array OperationRule := #[
   ⟨``Nat.add,``NatOperations.addRead,2,``NatOperations.addition⟩,
   ⟨``Nat.sub,``NatOperations.subRead,2,``NatOperations.subtraction⟩,
   ⟨``Nat.succ,``NatOperations.succRead,1,``NatOperations.successor⟩]
+
+/-- Additional concrete operation dictionaries are stored persistently. Every
+registration constructs a checked dictionary at precisely the source constant
+and a model function whose body is that dictionary's interpretation. -/
+initialize operationRegistry : SimplePersistentEnvExtension OperationRule (Array OperationRule) ←
+  registerSimplePersistentEnvExtension {
+    name := `praNatOperationRegistry
+    addEntryFn := Array.push
+    addImportedFn := fun entries=>entries.foldl (fun acc xs=>acc++xs) #[] }
+
+def availableOperations (env : Environment) : Array OperationRule :=
+  operations ++ operationRegistry.getState env
+
+/-- Register an ordinary Nat-valued operation of fixed finite arity. The
+provided dictionary must have exact standard meaning at the nominated source
+constant, as well as a verified arbitrary-model PR interpretation. -/
+elab "pra_register_nat_operation " source:ident " using " dictionary:ident : command => do
+  let decl ← resolveGlobalConstNoOverload source
+  let supplied ← resolveGlobalConstNoOverload dictionary
+  unless (availableOperations (←getEnv)).all (fun r=>r.source != decl) do
+    throwError "Nat proof compiler: operation {decl} is already registered"
+  let arity ← liftTermElabM do
+    let ci ← getConstInfo decl
+    forallTelescope ci.type fun xs result => do
+      unless ← isDefEq result (mkConst ``Nat) do
+        throwError "Nat operation registration requires a Nat result"
+      for x in xs do
+        unless ← isDefEq (←inferType x) (mkConst ``Nat) do
+          throwError "Nat operation registration requires Nat arguments"
+      pure xs.size
+  let indices := (List.range arity).toArray
+  let sourceId := mkIdent decl
+  let args ← indices.mapM fun i => `(v $(quote i))
+  let host ← `(fun v : Fin $(quote arity) → Nat => $sourceId $args*)
+  let checked := decl.appendAfter "_pra_operation"
+  let checkedId := mkIdent ((Name.str .anonymous "_root_") ++ checked)
+  let suppliedId := mkIdent supplied
+  let dType ← `(ModelOperation naturalRepresentation $(quote arity) $host)
+  elabCommand (← `(def $checkedId : $dType := $suppliedId))
+  let names := indices.map (fun i=>mkIdent (Name.mkSimple s!"a{i}"))
+  let read := decl.appendAfter "_pra_read"
+  let readId := mkIdent ((Name.str .anonymous "_root_") ++ read)
+  let dId := mkIdent checked
+  let mut v ← `(Fin.elim0)
+  for a in names.toList.reverse do
+    v ← `(push $a $v)
+  if arity=0 then
+    elabCommand (← `(def $readId {M : Type} [Ops M] : M := ($dId).read M $v))
+  else
+    elabCommand (← `(def $readId {M : Type} [Ops M] ($names* : M) : M := ($dId).read M $v))
+  if (←get).messages.hasErrors then
+    throwError "Nat operation registration: supplied dictionary does not check at the exact source operation"
+  let axioms ← Lean.collectAxioms checked
+  unless axioms.all (fun a=>[`propext,`Classical.choice,`Quot.sound].contains a) do
+    throwError "Nat operation registration: unsupported axioms {axioms}"
+  modifyEnv (operationRegistry.addEntry · ⟨decl,read,arity,checked⟩)
+  logInfo m!"Registered literal PR operation {decl} → {read}"
 
 /-- Registered proof rules are actual model-uniform theorem constants,
 not flags asserting that a theorem of Nat is arithmetically sound. The
@@ -43,13 +105,30 @@ private partial def quoteNat (xs : Array Expr) (ns : Array (TSyntax `ident)) (e 
   if let some i := indexed xs e then return ⟨ns[i]!.raw⟩
   let args := e.getAppArgs
   let head := e.getAppFn.constName?
+  /- These are the original standard evaluators of a fixed PR program,
+  not arbitrary functions of Nat. Their model versions have exactly the
+  same program and input order. -/
+  if head==some ``Aperture.Bridge.test || head==some ``Aperture.Code.unary then
+    let program := args[0]!
+    unless !program.hasFVar && !program.hasLooseBVars && !program.hasMVar do
+      throwError "Nat proof compiler: expected a fixed closed PR program"
+    let some programName := program.constName? |
+      throwError "Nat proof compiler: name the fixed PR program or register its operation dictionary"
+    let p : TSyntax `term := ⟨(mkIdent programName).raw⟩
+    if head==some ``Aperture.Bridge.test then
+      let a ← quoteNat xs ns args[1]!
+      let b ← quoteNat xs ns args[2]!
+      return ← `(Aperture.PRA.at2 $p $a $b)
+    else
+      let a ← quoteNat xs ns args[1]!
+      return ← `(Aperture.PRA.at1 $p $a)
   let mapped : Option Name :=
     match head with
     | some ``HAdd.hAdd => some ``Nat.add
     | some ``HSub.hSub => some ``Nat.sub
     | _ => head
   if let some source := mapped then
-    if let some r := operations.find? (fun r=>r.source==source) then
+    if let some r := (availableOperations (←getEnv)).find? (fun r=>r.source==source) then
       unless ← isDefEq (←inferType e) (mkConst ``Nat) do
         throwError "Nat proof compiler: operation does not have the registered source type"
       let inputs := args.extract (args.size-r.arity) args.size
@@ -80,7 +159,7 @@ private partial def quoteProof (xs : Array Expr) (ns : Array (TSyntax `ident)) (
   if let some h := hyps.find? (fun h=>h.1==pr) then return ⟨h.2.raw⟩
   let args := pr.getAppArgs
   match pr.getAppFn.constName? with
-  | some ``Eq.refl =>
+  | some ``Eq.refl | some ``rfl =>
     let t ← quoteAny xs ns args[1]!
     `(Eq.refl $t)
   | some ``Eq.symm =>
@@ -121,8 +200,8 @@ private partial def quoteProof (xs : Array Expr) (ns : Array (TSyntax `ident)) (
     let b ← quoteProof xs ns args[1]! hyps
     let major ← quoteNat xs ns args[3]!
     `(Aperture.PRA.Model.induction (fun $i => $p) (by pra_qf)
-        (by first | (simp only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,lit,addZ,addS,subZ,subS]; done) | simpa only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,lit,addZ,addS,subZ,subS] using $b)
-        (fun $i $ih => by first | (simp only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,lit,addZ,addS,subZ,subS]; done) | simpa only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,lit,addZ,addS,subZ,subS] using $s)
+        (by first | (simp only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,at2PlusE,at2MinusE,lit,addZ,addS,subZ,subS]; done) | simpa only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,at2PlusE,at2MinusE,lit,addZ,addS,subZ,subS] using $b)
+        (fun $i $ih => by first | (simp only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,at2PlusE,at2MinusE,lit,addZ,addS,subZ,subS]; done) | simpa only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,at2PlusE,at2MinusE,lit,addZ,addS,subZ,subS] using $s)
         $major)
   | some source =>
     let env ← getEnv

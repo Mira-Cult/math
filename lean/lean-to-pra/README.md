@@ -98,13 +98,13 @@ laws are the current theorem-quotation entry point.
 | Named quantified syntax and capture-safe substitution | exact literal clock pattern and binder-shift regression |
 | Finite graph representation | canonical host roundtrip; exact PR validity and edge operations; checked model theorem |
 | Dependency discovery and cache reuse | first/second model theorem and concrete graph dependencies, plus integration assertions |
-| Constructive certificate data | `pra_certificate` uses existing Type-valued checked constructor builder; actual raw checker acceptance test |
-| Unsupported input | Nat-only and higher-type source theorems rejected; invalid graph codes rejected |
+| Constructive certificate data | `pra_certificate` uses Type-valued checked constructor builder; `pra_compile_nat_certificate` emits and independently checks portable compact proof tables |
+| Unsupported input | Semantic quotation rejects Nat-only theorems; Nat proof inspection rejects unsupported proof terms, noncanonical arithmetic and higher-type inputs; invalid graph codes rejected |
 
 The automatic semantic backend requires a theorem uniform in
 `(M : Type) [Ops M] [Model M]`. A theorem specialized to standard
-`Nat` does not meet this obligation, even if true. Ordinary Nat-only
-proof-term reification, arbitrary external functions or higher-type/set
+`Nat` does not meet this obligation, even if true. Ordinary Nat-only proof-term reification uses the separate front end
+described below. Arbitrary external functions or higher-type/set
 operations, arbitrary host conditionals/recursion, and automatic
 representation-driven lifting of arbitrary host statements are not
 implemented. A user can expose a verified PR program and prove its
@@ -116,10 +116,9 @@ A semantic `Compiled` artifact supplies literal derivability. Its
 using the original completeness result. This does **not** compute the
 certificate. For constructive data use the existing `Certificates.Checked`
 builder; the small deterministic `pra_certificate` tactic handles its
-logical/reflexive cases and leaves other obligations visible. The
-actual numerical proof-code assembler and the pointwise quantified
-witness-extraction/Herbrand compiler are separate extensions, not inferred
-from quantifier-free model completeness.
+logical/reflexive cases and leaves other obligations visible. The executable compact proof-code assembler described below is a separate
+backend; pointwise quantified witness extraction/Herbrand compilation is not
+inferred from quantifier-free model completeness.
 
 Build and test: `lake --wfail build LeanToPRA +LeanToPRA.Tests`.
 The tests import the public library entrypoint and use only the original
@@ -168,6 +167,113 @@ Unsupported source functions, noncanonical overloaded arithmetic,
 strong induction and other proof forms outside this initial fragment
 are rejected. The earlier limitation on Nat-only proofs refers to the
 semantic `pra_quote` backend: this new proof inspector does not infer
-model truth from a standard-Nat proof. General dependent proof-term
-compilation, all source arithmetic operations, and executable proof
-data for arbitrary interpreted Nat proofs remain separate work.
+model truth from a standard-Nat proof. General dependent proof-term compilation and all source arithmetic operations
+remain separate work. Constructive data is available for the additional subset
+below.
+
+
+## User-defined primitive-recursive operations
+
+Register a fixed finite-arity ordinary Nat operation with a coherent
+`ModelOperation naturalRepresentation n host` dictionary. The dictionary
+contains an actual PR program, arbitrary-model interpretation and its PR
+readback law, and exact standard semantics at the source operation. The
+registration elaborator checks the supplied dictionary against the *named
+source constant* and stores a persistent operation record.
+
+```lean
+import LeanToPRA
+open Aperture.PRA Aperture.Bridge Aperture.Code
+
+def twice (x : Nat) : Nat := x+x
+
+def twiceDictionary : LeanToPRA.ModelOperation
+    LeanToPRA.naturalRepresentation 1 (fun v=>twice (v 0)) where
+  program := add (.proj 0) (.proj 0)
+  read := fun _ _ v=>plusM (v 0) (v 0)
+  exactProgram := by intro M _ _ v; simp only [addE,Equations.proj]
+  exactStandard := by intro v;exact runPlus _ _
+
+pra_register_nat_operation twice using twiceDictionary
+
+theorem twiceUnfold (x : Nat) : twice x=x+x := rfl
+pra_compile_nat_certificate twiceUnfold
+#check twiceUnfold_nat_certificate.derives
+```
+
+The ordinary Nat frontend also recognizes the original `Aperture.Bridge.test`
+and `Aperture.Code.unary` evaluations of a named closed PR program. Dynamic
+program-valued arguments are not yet supported by this frontend.
+
+## Constructive compact proof certificates
+
+```lean
+import LeanToPRA
+
+@[calculus_source] theorem addZero (x : Nat) : x+0=x := Nat.add_zero x
+
+theorem addZeroAgain (x : Nat) : (x+1)+0=x+1 := addZero (x+1)
+pra_compile_nat_certificate addZeroAgain
+
+#check addZeroAgain_nat_tokens
+#check addZeroAgain_nat_accepted
+#check addZeroAgain_nat_certificate
+#check addZeroAgain_nat_certificate.derives
+```
+
+The compiler inspects the translated proof's actual equational constructor
+dependencies, emits local original PRA rules into a shared reference table,
+materializes the versioned numerical token stream, and checks it against the
+exact previously quoted `_nat_pra.formula` by ordinary kernel `decide`.
+The artifact is actual `CheckedPacked` data and not a proof-existence
+statement. A tagged dependency is compiled once; subsequent theorem calls
+instantiate its original checked table by substituting arguments and remapping
+backward references. The independent root checker rejects malformed or
+incorrect instances, including failed induction freshness. The generic
+substitution utility does not claim every substitution succeeds.
+
+Current constructive rules: reflexivity, symmetry, transitivity, contextual
+PR congruence, fixed computation equations (zero, projection, composition,
+recursion at zero/successor), and equational induction whose base and step are
+discharged by deterministic bounded computation and equality-hypothesis
+rewriting. This last path recognizes the actual induction motive and emits the
+original induction rule. It rejects a goal if the local equalities cannot be
+certified; it is not a general tactic proof reifier. Arbitrary equality
+transports, general logical proof terms, strong induction, and arithmetic
+lemma calls without a supported computation rule or a previously checked
+compact certificate are still unsupported by the constructive frontend.
+
+For example, the existing `Aperture.Code.runPlus` theorem
+`test plus i j = j+i` in ArithmeticCoding/PrimitiveOps.lean is compiled
+directly, without copying its source proof, by
+`pra_compile_nat_certificate Aperture.Code.runPlus`. Its 32-row/368-token
+certificate (786 portable UTF-8 bytes) proves the exact literal quoted equality.
+The measured standalone strict Lean process for compilation, literal kernel
+acceptance and axiom audit took 22.445 seconds including imports; peak RSS was
+1,636,884 KiB. In arbitrary PRA models,
+the two sides of this particular theorem are the same named PR operation with
+the same argument order; its original Lean induction is still compiled to
+actual local PRA rules. In contrast, the independently tested ordinary
+`0+x=x` induction requires an actual nontrivial induction hypothesis and
+produces 34 rows/376 tokens. Arithmetic source theorem reuse yields 12 rows and
+143 tokens for `addZeroAgain` above.
+
+Export a checked table with the original portable formatter
+`Aperture.PRA.Object.Certificates.Compact.text`. From the PRA package the
+standalone checker is:
+
+```sh
+lake env lean --run Tools/CheckCompact.lean proof-table.txt
+```
+
+That validates the file's declared root. If the consumer has a preselected
+theorem, use `tokenCheckFor` with the independent expected judgment. The
+metaprogram's evaluation of token data is untrusted: only its independently
+kernel-checked result receives a constructive certificate.
+
+Full regression:
+```sh
+lake --wfail build LeanToPRA +LeanToPRA.Tests \
+  +LeanToPRA.OperationRegistrationTests +LeanToPRA.NatCertificateTests \
+  +LeanToPRA.RunPlusAcceptance
+```

@@ -1,6 +1,9 @@
 import LeanToPRA
 import LeanToPRA.NatProofTests
 import LeanToPRA.FeatureTests
+import LeanToPRA.OperationRegistrationTests
+import LeanToPRA.NatCertificateTests
+import LeanToPRA.RunPlusAcceptance
 
 set_option autoImplicit false
 namespace LeanToPRA.Tests

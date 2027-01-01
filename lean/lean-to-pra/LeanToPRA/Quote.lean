@@ -28,7 +28,7 @@ private def variableIndex (xs : Array Expr) (e : Expr) : Option Nat :=
 
 /-- The reifier only recognizes actual model terms. Model-independent
 PR programs may be arbitrary local parameters. -/
-private partial def quoteTm (xs : Array Expr) (e : Expr) : MetaM Expr := do
+partial def quoteTm (xs : Array Expr) (e : Expr) : MetaM Expr := do
   if let some i := variableIndex xs e then
     return mkApp (mkConst ``Tm.var) (mkNatLit i)
   let args := e.getAppArgs
@@ -60,7 +60,7 @@ private partial def quoteTm (xs : Array Expr) (e : Expr) : MetaM Expr := do
   else
     throwError "PRA quotation: unsupported model term {e}; expose a fixed PR program using eval/at1/at2/at3, or provide a checked model-uniform lemma"
 
-private partial def quoteFm (xs : Array Expr) (e : Expr) : MetaM Expr := do
+partial def quoteFm (xs : Array Expr) (e : Expr) : MetaM Expr := do
   let e ← instantiateMVars e
   let as := e.getAppArgs
   if e.getAppFn.isConstOf ``Eq && as.size=3 then
