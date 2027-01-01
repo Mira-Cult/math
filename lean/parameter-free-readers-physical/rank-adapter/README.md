@@ -15,3 +15,16 @@ the original reader-to-CPS compiler enters these results.
   in both all-choice board ranks.
 
 Build with `lake build`.
+
+## Original reader preservation
+
+`CPS.PhysicalRank` separately verifies the actual original annotated CBV
+Γ₀ and Γ₀+1 reader terms, through the published Church and optimized
+CPS compiler. The proof compares finite reply-stream indices in every
+execution, identifies the complete observed tree, and transports it
+through the checked mode plan to the actual physical board. The selected
+query trees have exact ranks Γ₀ and Γ₀+1. This is not a claim of equality
+for all-legal board ranks or for the private-step rank. The generic CPS
+semantics reside in `GradedClocks.Realization.CPS`; the source
+elaboration here handles the actual `recurringOp` dispatcher, not
+an arbitrary supplied primitive-recursive dispatcher.

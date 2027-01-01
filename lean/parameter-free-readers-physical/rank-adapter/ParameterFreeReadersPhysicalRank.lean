@@ -1,1 +1,3 @@
 import ParameterFreeReadersPhysicalRank.DirectPhysicalRank
+
+import ParameterFreeReadersPhysicalRank.CPS.PhysicalRank

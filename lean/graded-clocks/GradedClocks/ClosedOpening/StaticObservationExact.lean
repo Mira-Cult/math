@@ -45,5 +45,25 @@ theorem staticObservationExact (root : Static n d (Plan.initial p)) {s : StaticS
     funext a
     exact Classical.choose_spec (ih a)
 
+/-- Uniform typed-term transport to one accepted physical strategy.
+This simultaneously gives exact selected query readout and inclusion
+in the actual all-choice board. All static compiler front ends use
+this same theorem. -/
+theorem physicalObservationExact {m : Pure.T}
+    (D : Tier.Deriv [] m .ground) (hc : (Tier.Factor.factor D).color≤0)
+    (width : 3*Tier.Scan.height D+6≤d)
+    (root : Static n d (Plan.initial p))
+    (matchP : root.mode=modeErase id 0 (Tier.Factor.factor D) hc)
+    {t : Tree Nat} (obs : Pure.Sees m t) :
+    ∃ hs : Stops (strategyRules root) start,
+      branch ParametricRealize.visible start (accessible hs)=t ∧
+      BoardShows n d start t := by
+  have h : (staticModeRuntime root).fitsMode ((staticModeRuntime root).root 0)
+      (modeErase id 0 (Tier.Factor.factor D) hc) 1 := ⟨rfl,matchP⟩
+  have h := ParametricLive.realizes D width (staticModeRuntime root) hc h obs
+  obtain ⟨hs,hTree⟩ := staticObservationExact root h
+  exact ⟨hs,hTree,actualFromStatic root h⟩
+
 #print axioms staticObservationExact
+#print axioms physicalObservationExact
 end Aperture.Graded.Port

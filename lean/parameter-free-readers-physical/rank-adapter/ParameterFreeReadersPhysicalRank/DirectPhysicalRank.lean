@@ -45,11 +45,8 @@ theorem directPhysical {ir : IR} {f : FactorPlan} {m : Pure.T} {tree : Tree Nat}
   have he' : root.mode=modeErase id 0 (Tier.Factor.factor w.2) hc := by
     rw [show root.mode=f.modeAt (Plan.initial f.height) from cert.emittedMode _]
     exact hm.symm
-  have hmatch : (staticModeRuntime root).fitsMode ((staticModeRuntime root).root 0)
-      (modeErase id 0 (Tier.Factor.factor w.2) hc) 1 := ⟨rfl,he'⟩
-  have h := ParametricLive.realizes w.2 (Nat.le_max_right ..) (staticModeRuntime root) hc hmatch (he.symm ▸ obs)
-  obtain ⟨hs,hTree⟩ := staticObservationExact root h
-  exact ⟨d,root,hs,hTree,actualFromStatic root h⟩
+  obtain ⟨hs,hTree,hBoard⟩ := physicalObservationExact w.2 hc (Nat.le_max_right ..) root he' (he.symm ▸ obs)
+  exact ⟨d,root,hs,hTree,hBoard⟩
 
 theorem factorFromCertificate {s : Option FactorPlan}
     {w : Sigma fun f : FactorPlan => TypedFactor 1 (Plan.initial f.height) f}
