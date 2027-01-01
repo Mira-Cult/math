@@ -242,7 +242,24 @@ order, by internal numerical induction. The theorem
 `FiniteOrderAnalysis.HenkinBHAccessibilityWeak.Grammar.noBadOfTrace`
 derives no-bad-set well-foundedness from the actual comparison
 alternatives and source-visible trace preservation on accessible supports.
-These two generic transfer theorems do not assert that all their
-premises have yet been instantiated for the ordinary aggregate cut.
-The remaining actual trace-comparison parity and trace-WOP proof are
-distinct from the already verified model-local arithmetic.
+Both transfers are now instantiated for the original numerical ordinary
+indexed BH cuts. Source-visible numerical induction proves equality and
+comparison parity between actual-value relabelled finite traces and the
+literal pair-rank program. Canonical full support recovers the sorted
+argument roster from the actual trace, and the unique least receipt
+recovers the original raw node. This proves trace injectivity and
+strict linearity of the actual BH comparator. Independent same-grade
+typed traversal normalization then gives trace WOP on accessible supports,
+so the minimal-bad-root argument yields source well-foundedness.
+
+The exact endpoint is
+`NativeLongAsk.OrderSemantic.OpenAggregate.ModelTraversal.actualFixedCutStock (g n : Nat)`.
+It gives an accepted original Stock derivation at grade g+2 of
+`WO (formula (paddedActual g n))` for every externally fixed natural
+grade and prefix cutoff. The comparator is the original
+`bhComparePR` on successfully admitted `bhLegalPR` codes; the
+invalid codes form a numerical initial block. The theorem uses no
+host ordinal-rank or external trace-WF premise. Its proof is via the
+actual same-grade source Henkin semantics and completeness; it asserts
+existence of a finite accepted derivation, not a primitive-recursive
+proof producer or a source-internal uniform assertion over all cutoffs.
