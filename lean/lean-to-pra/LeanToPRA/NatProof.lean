@@ -42,6 +42,7 @@ structure OperationRule where
 
 def operations : Array OperationRule := #[
   ⟨``Nat.add,``NatOperations.addRead,2,``NatOperations.addition⟩,
+  ⟨``Nat.mul,``NatOperations.mulRead,2,``NatOperations.multiplication⟩,
   ⟨``Nat.sub,``NatOperations.subRead,2,``NatOperations.subtraction⟩,
   ⟨``Nat.succ,``NatOperations.succRead,1,``NatOperations.successor⟩,
   ⟨``Aperture.Batch.encode,``pairRead,2,``pairingDictionary⟩]
@@ -110,6 +111,10 @@ def lemmaRules : Array (Name × Name) := #[
   (``Nat.add_comm,``addComm),(``Nat.add_assoc,``addAssoc),
   (``Nat.zero_add,``addZero),(``Nat.add_zero,``addZ),
   (``Nat.succ_add,``addSucc),(``Nat.add_succ,``addS),
+  (``Nat.zero_mul,``NatOperations.mulReadZ),(``Nat.succ_mul,``NatOperations.mulReadS),
+  (``Nat.mul_zero,``NatOperations.mulReadRightZ),(``Nat.mul_succ,``NatOperations.mulReadRightS),
+  (``Nat.mul_comm,``NatOperations.mulReadComm),(``Nat.mul_assoc,``NatOperations.mulReadAssoc),
+  (``Nat.add_mul,``NatOperations.mulReadAdd),(``Nat.mul_add,``NatOperations.mulReadAddRight),
   (``Nat.sub_self,``subSelf),(``Nat.sub_zero,``subZ),
   (``Nat.zero_sub,``subZero)]
 
@@ -118,6 +123,7 @@ private def indexed (xs : Array Expr) (e : Expr) : Option Nat := xs.toList.idxOf
 private partial def quoteNat (xs : Array Expr) (ns : Array (TSyntax `ident)) (e : Expr) :
     MetaM (TSyntax `term) := do
   let e := e.headBeta
+  if let .letE _ _ value body _ := e then return ← quoteNat xs ns (body.instantiate1 value)
   if let some i := indexed xs e then return ⟨ns[i]!.raw⟩
   let args := e.getAppArgs
   let head := e.getAppFn.constName?
@@ -155,6 +161,7 @@ private partial def quoteNat (xs : Array Expr) (ns : Array (TSyntax `ident)) (e 
     match head with
     | some ``HAdd.hAdd => some ``Nat.add
     | some ``HSub.hSub => some ``Nat.sub
+    | some ``HMul.hMul => some ``Nat.mul
     | _ => head
   if let some source := mapped then
     if let some r := (availableOperations (←getEnv)).find? (fun r=>r.source==source) then
@@ -166,7 +173,9 @@ private partial def quoteNat (xs : Array Expr) (ns : Array (TSyntax `ident)) (e 
       let as ← inputs.mapM (quoteNat xs ns)
       let f : TSyntax `term := ⟨(mkIdent r.model).raw⟩
       return ← `($f $as*)
-  if let some n ← getNatValue? e then return ← `(lit $(quote n))
+  if let some n ← getNatValue? e then
+    let modelType := mkIdent `M
+    return ← `((lit $(quote n) : $modelType))
   throwError "Nat proof compiler: unsupported source term {e}"
 
 private partial def quoteAny (xs : Array Expr) (ns : Array (TSyntax `ident)) (e : Expr) :
@@ -294,10 +303,11 @@ def backend : LeanToCalculus.Backend where
     let (xs,p,h) ← liftTermElabM (sourceData source)
     let model := source.appendAfter "_nat_model"
     let mName := mkIdent ((Name.str .anonymous "_root_") ++ model)
+    let m := mkIdent `M
     if xs.isEmpty then
-      elabCommand (← `(theorem $mName (M : Type) [Ops M] [Model M] : $p := $h))
+      elabCommand (← `(theorem $mName ($m : Type) [Ops $m] [Model $m] : $p := $h))
     else
-      elabCommand (← `(theorem $mName (M : Type) [Ops M] [Model M] ($xs* : M) : $p := $h))
+      elabCommand (← `(theorem $mName ($m : Type) [Ops $m] [Model $m] ($xs* : $m) : $p := $h))
     let target := source.appendAfter "_nat_pra"
     let name := mkIdent ((Name.str .anonymous "_root_") ++ target)
     let modelId := mkIdent model
@@ -336,10 +346,11 @@ elab "pra_register_nat " source:ident " using " proof:ident : command => do
   let model := decl.appendAfter "_nat_model"
   let mName := mkIdent ((Name.str .anonymous "_root_") ++ model)
   let pr := mkIdent proofName
+  let m := mkIdent `M
   if xs.isEmpty then
-    elabCommand (← `(theorem $mName (M : Type) [Ops M] [Model M] : $p := by apply $pr))
+    elabCommand (← `(theorem $mName ($m : Type) [Ops $m] [Model $m] : $p := by apply $pr))
   else
-    elabCommand (← `(theorem $mName (M : Type) [Ops M] [Model M] ($xs* : M) : $p := by apply $pr))
+    elabCommand (← `(theorem $mName ($m : Type) [Ops $m] [Model $m] ($xs* : $m) : $p := by apply $pr))
   let target := decl.appendAfter "_nat_pra"
   let name := mkIdent ((Name.str .anonymous "_root_") ++ target)
   let modelId := mkIdent model

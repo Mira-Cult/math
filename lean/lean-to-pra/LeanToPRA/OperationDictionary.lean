@@ -36,6 +36,74 @@ def subtraction : ModelOperation naturalRepresentation 2 (fun v=>v 0-v 1) where
     change test minus (v 1) (v 0)=_
     exact runMinus _ _
 
+def productProgram : PR 2 := .recN .zero (add (.proj 0) (.proj 2))
+
+theorem productProgramExact (a b : Nat) : test productProgram a b=a*b := by
+  induction a with
+  | zero=>exact (Nat.zero_mul b).symm
+  | succ a ih =>
+    change (add (.proj (0:Fin 3)) (.proj 2)).eval (cons (test productProgram a b) (cons a (cons b Fin.elim0)))=_
+    rw [runAdd]
+    change test productProgram a b+b=_
+    rw [ih,Nat.succ_mul]
+
+/-- The original recursive multiplication program is shared with graph
+encodings; the represented operation is not a host arithmetic oracle. -/
+def multiplication : ModelOperation naturalRepresentation 2 (fun v=>v 0*v 1) where
+  program := productProgram
+  read := fun _ _ v=>eval productProgram v
+  exactProgram := by intro M _ _ v; rfl
+  exactStandard := by
+    intro v
+    have h : (push (v 0) (push (v 1) Fin.elim0))=v := by
+      funext i
+      exact Fin.cases rfl (fun j=>Fin.cases rfl (fun k=>k.elim0) j) i
+    change productProgram.eval v=_
+    rw [←h]
+    exact productProgramExact _ _
+
+def mulRead {M : Type} [Ops M] (x y : M) : M := at2 productProgram x y
+
+theorem mulReadZ {M : Type} [Ops M] [Model M] (y : M) :
+    mulRead Z y=Z := by
+  unfold mulRead at2 productProgram
+  rw [Equations.recZ,Equations.zero]
+
+theorem mulReadS {M : Type} [Ops M] [Model M] (x y : M) :
+    mulRead (S x) y=mulRead x y ⊕ₚ y := by
+  unfold mulRead at2 productProgram
+  rw [Equations.recS,addE,Equations.proj,Equations.proj]
+  rfl
+
+section
+variable {M : Type} [Ops M] [Model M]
+theorem mulReadRightZ (x : M) : mulRead x Z=Z := by
+  refine Model.induction (fun i => mulRead i Z=Z) (by unfold mulRead; pra_matrix) (mulReadZ _) ?_ x
+  intro i ih; rw [mulReadS,ih,addZ]
+theorem mulReadRightS (x y : M) : mulRead x (S y)=mulRead x y ⊕ₚ x := by
+  refine Model.induction (fun i=>mulRead i (S y)=mulRead i y ⊕ₚ i)
+    (by unfold mulRead; pra_matrix) ?_ ?_ x
+  · rw [mulReadZ,mulReadZ,addZ]
+  · intro i ih
+    rw [mulReadS,mulReadS,ih,addS,addS,addAssoc,addAssoc,addComm i y]
+theorem mulReadComm (x y : M) : mulRead x y=mulRead y x := by
+  refine Model.induction (fun i=>mulRead i y=mulRead y i) (by unfold mulRead; pra_matrix) ?_ ?_ x
+  · rw [mulReadZ,mulReadRightZ]
+  · intro i ih; rw [mulReadS,mulReadRightS,ih]
+theorem mulReadAdd (x y z : M) : mulRead (x ⊕ₚ y) z=mulRead x z ⊕ₚ mulRead y z := by
+  refine Model.induction (fun i=>mulRead (x ⊕ₚ i) z=mulRead x z ⊕ₚ mulRead i z)
+    (by unfold mulRead; pra_matrix) ?_ ?_ y
+  · rw [addZ,mulReadZ,addZ]
+  · intro i ih; rw [addS,mulReadS,mulReadS,ih,addAssoc]
+theorem mulReadAddRight (x y z : M) : mulRead x (y ⊕ₚ z)=mulRead x y ⊕ₚ mulRead x z := by
+  rw [mulReadComm x (y ⊕ₚ z),mulReadAdd,mulReadComm y x,mulReadComm z x]
+theorem mulReadAssoc (x y z : M) : mulRead (mulRead x y) z=mulRead x (mulRead y z) := by
+  refine Model.induction (fun i=>mulRead (mulRead i y) z=mulRead i (mulRead y z))
+    (by unfold mulRead; pra_matrix) ?_ ?_ x
+  · rw [mulReadZ,mulReadZ,mulReadZ]
+  · intro i ih; rw [mulReadS,mulReadAdd,ih,mulReadS]
+end
+
 def successor : ModelOperation naturalRepresentation 1 (fun v=>(v 0).succ) where
   program := .succ
   read := fun M _ v=>S (v 0)
@@ -60,6 +128,11 @@ theorem succReadE {M : Type} [Ops M] (x : M) : succRead x=S x := rfl
 
 #print axioms addition
 #print axioms subtraction
+#print axioms multiplication
+#print axioms mulReadZ
+#print axioms mulReadS
+#print axioms mulReadComm
+#print axioms mulReadAssoc
 #print axioms successor
 end NatOperations
 end LeanToPRA

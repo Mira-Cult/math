@@ -70,6 +70,26 @@ def StandardProgram.recursion {n k : Nat} (b : StandardProgram k)
       exact Fin.cases (major.correct v) (fun j=>(captures j).correct v) i
     rw [e,StandardProgram.recEval]
 
+/-- Exact first-order comparison choices compile to existing primitive
+recursive arithmetic instructions, not a Boolean oracle. -/
+def StandardProgram.ifEq {n : Nat} (x y a b : StandardProgram n) : StandardProgram n where
+  program:=eqIf x.program y.program a.program b.program
+  meaning:=fun v=>if x.meaning v=y.meaning v then a.meaning v else b.meaning v
+  correct:=by intro v; rw [runEq,x.correct,y.correct,a.correct,b.correct]
+
+def StandardProgram.ifLt {n : Nat} (x y a b : StandardProgram n) : StandardProgram n where
+  program:=ltIf x.program y.program a.program b.program
+  meaning:=fun v=>if x.meaning v<y.meaning v then a.meaning v else b.meaning v
+  correct:=by intro v; rw [runLt,x.correct,y.correct,a.correct,b.correct]
+
+def StandardProgram.ifLe {n : Nat} (x y a b : StandardProgram n) : StandardProgram n where
+  program:=ltIf y.program x.program b.program a.program
+  meaning:=fun v=>if x.meaning v≤y.meaning v then a.meaning v else b.meaning v
+  correct:=by
+    intro v
+    rw [runLt,y.correct,x.correct,b.correct,a.correct]
+    split <;> split <;> omega
+
 /-- Construct a fully explicit finite vector in the original PR syntax. -/
 private def vector (xs : Array (TSyntax `term)) : MetaM (TSyntax `term) := do
   let mut v ← `(Fin.elim0)
@@ -86,13 +106,37 @@ standard interpretation at the source definition; syntax inspection alone
 does not constitute that proof. -/
 private partial def reflect (xs : Array Expr) (e : Expr) : MetaM (TSyntax `term) := do
   let e := e.headBeta
+  if let .letE _ _ value body _ := e then return ← reflect xs (body.instantiate1 value)
   if let some i := xs.toList.idxOf? e then return ← proj xs.size i
   if let some n ← getNatValue? e then return ← `(StandardProgram.literal $(quote xs.size) $(quote n))
   let args:=e.getAppArgs
   let head:=e.getAppFn.constName?
+  if head==some ``ite then
+    unless args.size==5 do throwError "PR definition: unexpected conditional"
+    let condition:=args[1]!
+    let cs:=condition.getAppArgs
+    let pname:=condition.getAppFn.constName?
+    unless cs.size≥2 do throwError "PR definition: expected numerical comparison"
+    let a:=cs[cs.size-2]!
+    let b:=cs[cs.size-1]!
+    let result←if pname==some ``Eq && (←isDefEq (←inferType a) (mkConst ``Nat)) && (←isDefEq condition (←mkEq a b)) then
+        pure (mkIdent ``StandardProgram.ifEq)
+      else if (pname==some ``LT.lt || pname==some ``Nat.lt) &&
+        (←isDefEq condition (mkApp2 (mkConst ``Nat.lt) a b)) then
+        pure (mkIdent ``StandardProgram.ifLt)
+      else if (pname==some ``LE.le || pname==some ``Nat.le) &&
+        (←isDefEq condition (mkApp2 (mkConst ``Nat.le) a b)) then
+        pure (mkIdent ``StandardProgram.ifLe)
+      else throwError "PR definition: conditional must test an ordinary Nat equality/order comparison"
+    let x←reflect xs a
+    let y←reflect xs b
+    let u←reflect xs args[3]!
+    let v←reflect xs args[4]!
+    return ← `(($result $x $y $u $v : StandardProgram $(quote xs.size)))
   let mapped := match head with
     | some ``HAdd.hAdd=>some ``Nat.add
     | some ``HSub.hSub=>some ``Nat.sub
+    | some ``HMul.hMul=>some ``Nat.mul
     | _=>head
   if let some source:=mapped then
     if let some r:=(NatProof.availableOperations (←getEnv)).find? (fun r=>r.source==source) then

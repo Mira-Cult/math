@@ -1,5 +1,5 @@
 import LeanToPRA.FiniteGraph
-import LeanToPRA.Representation
+import LeanToPRA.OperationDictionary
 
 set_option autoImplicit false
 namespace LeanToPRA.FiniteGraph
@@ -7,16 +7,10 @@ open Aperture.Bridge Aperture.Code Aperture.Batch Aperture.KB
 
 /-- Numerical validity uses the same packed representation as the
 operation. The finite scan is an actual primitive recursion. -/
-def productPR : PR 2 := .recN .zero (add (.proj 0) (.proj 2))
+abbrev productPR := LeanToPRA.NatOperations.productProgram
 
-theorem productExact (a b : Nat) : test productPR a b=a*b := by
-  induction a with
-  | zero=>exact (Nat.zero_mul b).symm
-  | succ a ih =>
-    change (add (.proj (0:Fin 3)) (.proj 2)).eval (cons (test productPR a b) (cons a (cons b Fin.elim0)))=_
-    rw [runAdd]
-    change test productPR a b+b=_
-    rw [ih,Nat.succ_mul]
+theorem productExact (a b : Nat) : test productPR a b=a*b :=
+  LeanToPRA.NatOperations.productProgramExact a b
 
 def bitStep : PR 3 :=
     chooseZero (.proj 0) .zero

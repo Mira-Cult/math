@@ -26,9 +26,7 @@ pra_compile conditionalLaw
 
 theorem mulStep (M : Type) [Ops M] [Model M] (x y : M) :
     at2 FiniteGraph.productPR (S x) y = at2 FiniteGraph.productPR x y ⊕ₚ y := by
-  unfold FiniteGraph.productPR at2
-  rw [Equations.recS,addE,Equations.proj,Equations.proj]
-  rfl
+  exact NatOperations.mulReadS x y
 pra_compile mulStep
 
 theorem loopZero (M : Type) [Ops M] [Model M] (x : M) :

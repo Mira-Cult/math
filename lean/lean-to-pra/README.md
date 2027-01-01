@@ -136,8 +136,8 @@ equational Nat theorems, reconstructing each supported inference in an
 arbitrary PRA model. Its initial operation dictionary is generic in the
 represented source type and carries actual PR programs, exact
 arbitrary-model readback, and standard representation meaning.
-Nat addition, truncated subtraction and successor are the first
-concrete instances.
+Nat addition, multiplication, truncated subtraction, successor and pairing
+are concrete instances.
 
 ```lean
 import LeanToPRA
@@ -335,7 +335,8 @@ proof and its arbitrary-model interpretation from the actual program. No
 standard-model truth is used as a proof of arbitrary-model equality.
 
 This frontend recognizes explicit nondependent `Nat.rec` and `Nat.recAux`
-and registered operations. General well-founded recursion, arbitrary
+and registered operations, local `let` bindings and nondependent `if` expressions
+whose condition is ordinary Nat equality or order. General well-founded recursion, arbitrary
 higher-type arguments, and the equation compiler's general `Nat.brecOn`
 course-of-values encoding are not accepted automatically. Such a source
 operation can instead use an independently checked PR dictionary when one
@@ -415,3 +416,48 @@ checked rows. Both exact target judgments and all other producer tests
 pass ordinary kernel acceptance with only standard axioms.
 
 All tests run through the normal `LeanToPRA.Tests` entrypoint.
+
+
+## Arithmetic conditionals and closed equations
+
+A definition can use ordinary multiplication, a local let-bound value and an
+ordinary decidable comparison; it need not mention the object calculus:
+
+```lean
+import LeanToPRA
+
+def cappedProduct (x y b : Nat) : Nat :=
+  let p := x*y
+  if p ≤ b then p else b
+
+pra_compile_nat_operation cappedProduct
+#check cappedProduct_pra_program
+#check cappedProduct_pra_operation
+```
+
+The multiplication program is the original primitive recursion already used
+by the finite-graph encoding. It now lives in the reusable operation
+dictionary, with exact all-model zero, successor, commutativity,
+associativity and distributivity laws; the old graph name is an alias.
+The definition compiler lowers ordinary equality, strict inequality and
+weak inequality tests to the original `eqIf` and `ltIf` PR programs.
+A compound or unsupported predicate is rejected, not implicitly supplied
+as a Boolean oracle.
+
+The tests compile actual user-written definitions for distance and bounded
+distance (the three selected inputs evaluate to 2, 6 and 0). A closed
+equation `zeroChoice 0 = 1` for
+`zeroChoice x := if x = 0 then 1 else 2` produces a checked 675-token
+PRA proof table. In the multiplication tests, arithmetic computation
+produces 147 tokens for `0*x=0`, 550 for the zero input to a let-bound
+scale-and-offset operation and 558 for the successor equation. A downstream
+Lean proof reuses that 558-token checked certificate. Ordinary commutativity
+and distributivity theorems also compile to literal object derivability via
+their checked model laws. These semantic artifacts are not claimed to
+provide executable compact proofs of every arithmetic law.
+
+A semantic proof may be compiled first with `pra_compile_nat` and then
+certified with `pra_certify_nat_computation`. The computation frontend
+checks the exact newly reified formula against the existing proof artifact
+before reusing it; it creates the independent compact certificate only once.
+The regression calls the computation command twice and checks cache reuse.
