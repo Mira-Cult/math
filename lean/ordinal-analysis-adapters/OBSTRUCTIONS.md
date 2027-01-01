@@ -347,3 +347,43 @@ restriction: a source-aware proof checker inspecting the operator's
 defining equations or a supplied proof is not subject to that
 premise. It is not a claim that testing finitely many instances in
 addition to an actual uniform proof is worthless.
+
+**Exact finite conflict prefix and metric dependence (Lean checked).**
+Fix a finite family of hyperedges and a stream of relation tests.
+Let τ_e be the first prefix length containing a failure of label e,
+or ∞ if no failure ever occurs. The least settled prefix length is
+
+    M = min_{A an edge} max_{e∈A} τ_e
+      = max_{H a hitting list} min_{e∈H} τ_e.
+
+Here min of an empty family is ∞ and max of an empty family is 0.
+At a prefix of length n, the labels that have not failed hit every
+edge exactly when the prefix is unsettled. This threshold argument
+proves the equality, including the empty cases. The executable
+[`scanState`](../ordinal-analysis/OrdinalAnalysis/FiniteConflictDeadline.lean)
+keeps the still-live labels and earliest settled prefix, using only
+one scan of the original tested transitions; it does not enumerate
+hitting lists or repeatedly run a feasibility solver. The same
+module checks exact minimality, nontermination and a generic
+LeastWitnessCost dictionary for this nominated transition-count
+metric. Computing a complete infinite-stream deadline is not
+claimed decidable.
+
+This metric is invariant under a representation change only when
+the actual stream test history and counted step unit are preserved.
+For any positive integer K, replace each step by K steps: K−1
+genuine countdown transitions, then the original relation test.
+[`FiniteConflictDelay`](../ordinal-analysis/OrdinalAnalysis/FiniteConflictDelay.lean)
+implements a common finite countdown state extension, proves that
+the delayed stream tests are exactly this stretched schedule and
+that the least settled prefix scales by K. It also proves that
+each nonempty intersection of the delayed relations is literally the
+countdown extension of the old intersection, and preserves and
+reflects its well-foundedness (lexicographic counter decrease in one
+direction, an actual finite transitive-closure path in the other).
+An empty hitting list corresponds to the universal relation on both
+nonempty carriers, and is ill-founded on both. Therefore arbitrary
+step subdivision changes the quantitative prefix metric without
+changing the finite conflict well-foundedness condition. A proof of
+fixed-stream receipt independence is not a proof of invariance under
+changes to the counted step unit.

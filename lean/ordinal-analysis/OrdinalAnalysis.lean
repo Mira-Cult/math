@@ -64,3 +64,5 @@ import OrdinalAnalysis.OrdinaryBHMinimal
 import OrdinalAnalysis.IndexedOrdinal
 import OrdinalAnalysis.ReflectionGrowth
 import OrdinalAnalysis.FiniteConflict
+
+import OrdinalAnalysis.FiniteConflictDelay
