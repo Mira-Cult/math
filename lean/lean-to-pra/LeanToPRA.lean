@@ -4,3 +4,4 @@ import LeanToPRA.Quote
 import LeanToPRA.Backend
 import LeanToPRA.Representation
 import LeanToPRA.Certificates
+import LeanToPRA.NatProof

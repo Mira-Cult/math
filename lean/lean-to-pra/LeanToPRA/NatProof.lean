@@ -1,0 +1,234 @@
+import LeanToPRA.OperationDictionary
+import PRALogic.ModelAutomation.PackedArithmetic
+
+/-! First proof-term backend for ordinary Nat equations. It inspects actual
+Lean theorem bodies and rebuilds only supported equational inferences in
+an arbitrary PRA model. Standard-Nat theorem truth is never used as a
+proof of its all-model interpretation. -/
+set_option autoImplicit false
+namespace LeanToPRA.NatProof
+open Aperture.PRA Aperture.PRA.Packed Aperture.Bridge Aperture.Code
+open Lean Meta Elab Command Term
+
+/-- A source-symbol dictionary records the actual source constant, model
+operation, finite arity and a checked standard-meaning declaration.
+The compiler's output is additionally checked in all PRA models. -/
+structure OperationRule where
+  source : Name
+  model : Name
+  arity : Nat
+  dictionary : Name
+  deriving Inhabited
+
+def operations : Array OperationRule := #[
+  ⟨``Nat.add,``NatOperations.addRead,2,``NatOperations.addition⟩,
+  ⟨``Nat.sub,``NatOperations.subRead,2,``NatOperations.subtraction⟩,
+  ⟨``Nat.succ,``NatOperations.succRead,1,``NatOperations.successor⟩]
+
+/-- Registered proof rules are actual model-uniform theorem constants,
+not flags asserting that a theorem of Nat is arithmetically sound. The
+kernel checks every instantiation against the reified endpoint. -/
+def lemmaRules : Array (Name × Name) := #[
+  (``Nat.add_comm,``addComm),(``Nat.add_assoc,``addAssoc),
+  (``Nat.zero_add,``addZero),(``Nat.add_zero,``addZ),
+  (``Nat.succ_add,``addSucc),(``Nat.add_succ,``addS),
+  (``Nat.sub_self,``subSelf),(``Nat.sub_zero,``subZ),
+  (``Nat.zero_sub,``subZero)]
+
+private def indexed (xs : Array Expr) (e : Expr) : Option Nat := xs.toList.idxOf? e
+
+private partial def quoteNat (xs : Array Expr) (ns : Array (TSyntax `ident)) (e : Expr) :
+    MetaM (TSyntax `term) := do
+  let e := e.headBeta
+  if let some i := indexed xs e then return ⟨ns[i]!.raw⟩
+  let args := e.getAppArgs
+  let head := e.getAppFn.constName?
+  let mapped : Option Name :=
+    match head with
+    | some ``HAdd.hAdd => some ``Nat.add
+    | some ``HSub.hSub => some ``Nat.sub
+    | _ => head
+  if let some source := mapped then
+    if let some r := operations.find? (fun r=>r.source==source) then
+      unless ← isDefEq (←inferType e) (mkConst ``Nat) do
+        throwError "Nat proof compiler: operation does not have the registered source type"
+      let inputs := args.extract (args.size-r.arity) args.size
+      unless ← isDefEq e (mkAppN (mkConst source) inputs) do
+        throwError "Nat proof compiler: noncanonical overloaded operation {e}"
+      let as ← inputs.mapM (quoteNat xs ns)
+      let f : TSyntax `term := ⟨(mkIdent r.model).raw⟩
+      return ← `($f $as*)
+  if let some n ← getNatValue? e then return ← `(lit $(quote n))
+  throwError "Nat proof compiler: unsupported source term {e}"
+
+private partial def quoteAny (xs : Array Expr) (ns : Array (TSyntax `ident)) (e : Expr) :
+    MetaM (TSyntax `term) := do
+  let e := e.headBeta
+  if e.getAppFn.isConstOf ``Eq then
+    let as := e.getAppArgs
+    let t ← quoteAny xs ns as[1]!
+    let u ← quoteAny xs ns as[2]!
+    `($t = $u)
+  else if ← isDefEq (←inferType e) (mkConst ``Nat) then
+    quoteNat xs ns e
+  else
+    throwError "Nat proof compiler: unsupported proposition or term {e}"
+
+private partial def quoteProof (xs : Array Expr) (ns : Array (TSyntax `ident)) (pr : Expr)
+    (hyps : Array (Expr × TSyntax `ident) := #[]) : MetaM (TSyntax `term) := do
+  let pr := pr.headBeta
+  if let some h := hyps.find? (fun h=>h.1==pr) then return ⟨h.2.raw⟩
+  let args := pr.getAppArgs
+  match pr.getAppFn.constName? with
+  | some ``Eq.refl =>
+    let t ← quoteAny xs ns args[1]!
+    `(Eq.refl $t)
+  | some ``Eq.symm =>
+    let p ← quoteProof xs ns args.back! hyps
+    `(Eq.symm $p)
+  | some ``Eq.trans =>
+    let p ← quoteProof xs ns args[args.size-2]! hyps
+    let q ← quoteProof xs ns args.back! hyps
+    `(Eq.trans $p $q)
+  | some ``id => quoteProof xs ns args.back! hyps
+  | some ``Eq.mpr =>
+    let p ← quoteProof xs ns args[args.size-2]! hyps
+    let q ← quoteProof xs ns args.back! hyps
+    `(Eq.mpr $p $q)
+  | some ``Eq.mp =>
+    let p ← quoteProof xs ns args[args.size-2]! hyps
+    let q ← quoteProof xs ns args.back! hyps
+    `(Eq.mp $p $q)
+  | some ``congrArg =>
+    unless ← isDefEq args[0]! (mkConst ``Nat) do
+      throwError "Nat proof compiler: congruence argument is not of the represented Nat type"
+    let f := args[4]!
+    let i := mkIdent (Name.mkSimple s!"b{xs.size}")
+    let body ← withLocalDeclD i.getId (mkConst ``Nat) fun x =>
+      quoteAny (xs.push x) (ns.push i) (mkApp f x)
+    let h ← quoteProof xs ns args.back! hyps
+    `(congrArg (fun $i => $body) $h)
+  | some ``Nat.rec | some ``Nat.recAux =>
+    let motive := args[0]!
+    let i := mkIdent (Name.mkSimple s!"b{xs.size}")
+    let ih := mkIdent (Name.mkSimple s!"ih{hyps.size}")
+    let (p,s) ← withLocalDeclD i.getId (mkConst ``Nat) fun x => do
+      let predicate := (mkApp motive x).headBeta
+      let p ← quoteAny (xs.push x) (ns.push i) predicate
+      let s ← withLocalDeclD ih.getId predicate fun h =>
+        quoteProof (xs.push x) (ns.push i) (mkAppN args[2]! #[x,h]) (hyps.push (h,ih))
+      pure (p,s)
+    let b ← quoteProof xs ns args[1]! hyps
+    let major ← quoteNat xs ns args[3]!
+    `(Aperture.PRA.Model.induction (fun $i => $p) (by pra_qf)
+        (by first | (simp only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,lit,addZ,addS,subZ,subS]; done) | simpa only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,lit,addZ,addS,subZ,subS] using $b)
+        (fun $i $ih => by first | (simp only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,lit,addZ,addS,subZ,subS]; done) | simpa only [NatOperations.addReadE,NatOperations.subReadE,NatOperations.succReadE,lit,addZ,addS,subZ,subS] using $s)
+        $major)
+  | some source =>
+    let env ← getEnv
+    let target :=
+      match lemmaRules.find? (fun p=>p.1==source) with
+      | some r=>some r.2
+      | none=>if (LeanToCalculus.cached env `PRA.NatProof source).isSome then
+          some (source.appendAfter "_nat_model") else none
+    let some target := target |
+      throwError "Nat proof compiler: unsupported proof dependency {source}; register a checked model lemma or compile its supported proof body"
+    let as ← args.mapM (quoteNat xs ns)
+    let f : TSyntax `term := ⟨(mkIdent target).raw⟩
+    if (lemmaRules.find? (fun p=>p.1==source)).isSome then
+      `($f $as*)
+    else
+      `($f _ $as*)
+  | none => throwError "Nat proof compiler: unsupported proof expression {pr}"
+
+private def sourceShape (source : Name) :
+    MetaM (Array (TSyntax `ident) × TSyntax `term) := do
+  let info ← getConstInfo source
+  forallTelescope info.type fun xs body => do
+    for x in xs do
+      unless ← isDefEq (←inferType x) (mkConst ``Nat) do
+        throwError "Nat proof compiler: first backend supports ordinary Nat binders only"
+    let ns := (List.range xs.size).toArray.map (fun i=>mkIdent (Name.mkSimple s!"a{i}"))
+    unless body.getAppFn.isConstOf ``Eq do
+      throwError "Nat proof compiler: first backend supports equational endpoints only"
+    pure (ns,←quoteAny xs ns body)
+
+private def sourceData (source : Name) :
+    MetaM (Array (TSyntax `ident) × TSyntax `term × TSyntax `term) := do
+  let info ← getConstInfo source
+  let some value := info.value? (allowOpaque:=true) |
+    throwError "Nat proof compiler: source proof body unavailable"
+  forallTelescope info.type fun xs body => do
+    for x in xs do
+      unless ← isDefEq (←inferType x) (mkConst ``Nat) do
+        throwError "Nat proof compiler: first backend supports ordinary Nat binders only"
+    let ns := (List.range xs.size).toArray.map (fun i=>mkIdent (Name.mkSimple s!"a{i}"))
+    unless body.getAppFn.isConstOf ``Eq do
+      throwError "Nat proof compiler: first backend supports equational endpoints only"
+    let as := body.getAppArgs
+    let lhs ← quoteNat xs ns as[1]!
+    let rhs ← quoteNat xs ns as[2]!
+    let prop ← `($lhs = $rhs)
+    let proof ← quoteProof xs ns (mkAppN value xs)
+    pure (ns,prop,proof)
+
+def backend : LeanToCalculus.Backend where
+  name := `PRA.NatProof
+  compile source := do
+    let (xs,p,h) ← liftTermElabM (sourceData source)
+    let model := source.appendAfter "_nat_model"
+    let mName := mkIdent ((Name.str .anonymous "_root_") ++ model)
+    if xs.isEmpty then
+      elabCommand (← `(theorem $mName (M : Type) [Ops M] [Model M] : $p := $h))
+    else
+      elabCommand (← `(theorem $mName (M : Type) [Ops M] [Model M] ($xs* : M) : $p := $h))
+    let target := source.appendAfter "_nat_pra"
+    let name := mkIdent ((Name.str .anonymous "_root_") ++ target)
+    let modelId := mkIdent model
+    elabCommand (← `(def $name : Compiled := pra_quote @$modelId))
+    if (← get).messages.hasErrors then
+      throwError "Nat proof compiler: translated proof failed kernel elaboration"
+    let axioms ← Lean.collectAxioms target
+    unless axioms.all (fun a=>[`propext,`Classical.choice,`Quot.sound].contains a) do
+      throwError "Nat proof compiler: artifact contains unsupported axioms {axioms}"
+    pure target
+
+elab "pra_compile_nat " source:ident : command => do
+  let decl ← resolveGlobalConstNoOverload source
+  let (results,p) ← LeanToCalculus.run backend decl
+  for r in results do logInfo m!"Nat proof → PRA: {r.source} → {r.target}"
+  logInfo m!"Selected declarations: {p.order.size}; unselected frontier: {p.frontier.size}"
+
+/-- Register a reusable source-library theorem using a supplied actual
+model-uniform proof. The compiler reifies the source statement and the
+kernel checks the counterpart at exactly that model formula; a registration
+cannot assert an arbitrary theorem of Nat is valid in every model. -/
+elab "pra_register_nat " source:ident " using " proof:ident : command => do
+  let decl ← resolveGlobalConstNoOverload source
+  let proofName ← resolveGlobalConstNoOverload proof
+  unless (LeanToCalculus.cached (←getEnv) `PRA.NatProof decl).isNone do
+    throwError "Nat proof compiler: a checked artifact already exists for {decl}"
+  let (xs,p) ← liftTermElabM (sourceShape decl)
+  let model := decl.appendAfter "_nat_model"
+  let mName := mkIdent ((Name.str .anonymous "_root_") ++ model)
+  let pr := mkIdent proofName
+  if xs.isEmpty then
+    elabCommand (← `(theorem $mName (M : Type) [Ops M] [Model M] : $p := by apply $pr))
+  else
+    elabCommand (← `(theorem $mName (M : Type) [Ops M] [Model M] ($xs* : M) : $p := by apply $pr))
+  let target := decl.appendAfter "_nat_pra"
+  let name := mkIdent ((Name.str .anonymous "_root_") ++ target)
+  let modelId := mkIdent model
+  elabCommand (← `(def $name : Compiled := pra_quote @$modelId))
+  if (←get).messages.hasErrors then
+    throwError "Nat proof compiler: supplied model theorem does not match the reified source statement"
+  let axioms ← Lean.collectAxioms target
+  unless axioms.all (fun a=>[`propext,`Classical.choice,`Quot.sound].contains a) do
+    throwError "Nat proof compiler: registered model proof contains unsupported axioms {axioms}"
+  modifyEnv (LeanToCalculus.artifactCache.addEntry · ⟨decl,`PRA.NatProof,target⟩)
+  logInfo m!"Registered checked Nat theorem {decl} → {target}"
+
+elab "pra_inspect_nat " source:ident : command => do
+  inspectArtifact `PRA.NatProof (←resolveGlobalConstNoOverload source)
+
+end LeanToPRA.NatProof

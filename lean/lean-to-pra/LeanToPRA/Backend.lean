@@ -35,19 +35,21 @@ elab "pra_compile " source:ident : command => do
 
 /-- Inspect actual checked artifacts without claiming a rule count for
 an opaque completeness proof or unfolding the embedded PR programs. -/
-elab "pra_inspect " source:ident : command => do
-  let decl ← resolveGlobalConstNoOverload source
+def inspectArtifact (backend decl : Name) : CommandElabM Unit := do
   let env ← getEnv
-  let some a := LeanToCalculus.cached env `PRA decl |
+  let some a := LeanToCalculus.cached env backend decl |
     throwError "No compiled PRA artifact for {decl}; run pra_compile first"
   let p := LeanToCalculus.plan env decl
   let formula ← liftTermElabM do
     let e ← Meta.mkAppM ``Compiled.formula #[mkConst a.target]
     Meta.ppExpr (← Meta.whnf e)
-  logInfo m!"Backend: PRA (literal Object.Derives); artifact: {a.target}"
+  logInfo m!"Backend: {backend} (literal Object.Derives); artifact: {a.target}"
   logInfo m!"Formula: {formula}"
   logInfo m!"Selected dependencies: {p.order}"
   logInfo m!"Unselected frontier: {p.frontier}"
   logInfo m!"Axioms: {← Lean.collectAxioms a.target}"
+
+elab "pra_inspect " source:ident : command => do
+  inspectArtifact `PRA (←resolveGlobalConstNoOverload source)
 
 end LeanToPRA

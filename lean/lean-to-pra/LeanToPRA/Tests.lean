@@ -1,4 +1,5 @@
 import LeanToPRA
+import LeanToPRA.NatProofTests
 import LeanToPRA.FeatureTests
 
 set_option autoImplicit false
@@ -35,4 +36,18 @@ example (g : FiniteGraph.Graph) : unary FiniteGraph.graphRepresentation.guardPR
     (toPRA (Key:=FiniteGraph.PackedAdjacencyKey) g)=1 :=
   (FiniteGraph.graphValidExact _).mpr (FiniteGraph.validCode g)
 
+end LeanToPRA.Tests
+
+namespace LeanToPRA.Tests
+-- Importing the optional DSL must not reserve the ordinary Bool identifier.
+def ordinaryFalse : Bool := false
+example : ordinaryFalse=false := rfl
+example : (pra_matrix[x]{¬ (x = x) ∨ ⊥}) =
+    Aperture.PRA.Object.Fm.disj (.neg (.eq (.var 0) (.var 0))) .bot := rfl
+end LeanToPRA.Tests
+
+namespace LeanToPRA.Tests
+def ordinaryTrue : Bool := true
+def not (x : Bool) : Bool := Bool.not x
+example : not ordinaryFalse=ordinaryTrue := rfl
 end LeanToPRA.Tests

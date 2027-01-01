@@ -129,3 +129,45 @@ Run `pra_inspect flipSum` to display the checked artifact name, literal
 formula, selected declarations, unselected direct dependency frontier and
 actual axiom audit. It does not invent proof-rule counts for an opaque
 completeness proof.
+
+## Ordinary Nat proof inspection
+
+An additive backend inspects actual ordinary Lean proof bodies for
+equational Nat theorems, reconstructing each supported inference in an
+arbitrary PRA model. Its initial operation dictionary is generic in the
+represented source type and carries actual PR programs, exact
+arbitrary-model readback, and standard representation meaning.
+Nat addition, truncated subtraction and successor are the first
+concrete instances.
+
+```lean
+import LeanToPRA
+
+@[calculus_source] theorem first (x y : Nat) : x+y=y+x :=
+  Nat.add_comm x y
+
+theorem second (x y z : Nat) : x+(y+z)=z+(x+y) := by
+  exact Eq.trans (Nat.add_assoc x y z).symm (first (x+y) z)
+
+pra_compile_nat second
+pra_inspect_nat second
+#check second_nat_pra.derivation
+```
+
+The Nat backend reconstructs reflexivity, symmetry, transitivity,
+congruence, equality transports used by ordinary `rw`, registered
+arithmetic lemma calls, and Nat.rec/Nat.recAux induction with a
+reified equational QF motive. Both generated model theorem and actual
+literal object derivation are kernel checked. The tests include ordinary
+`rw` and `induction` source proofs, not just direct proof constants.
+`pra_register_nat source using modelLemma` registers an additional
+library theorem at its exact reified model statement; the supplied
+counterpart must pass the kernel check before caching.
+
+Unsupported source functions, noncanonical overloaded arithmetic,
+strong induction and other proof forms outside this initial fragment
+are rejected. The earlier limitation on Nat-only proofs refers to the
+semantic `pra_quote` backend: this new proof inspector does not infer
+model truth from a standard-Nat proof. General dependent proof-term
+compilation, all source arithmetic operations, and executable proof
+data for arbitrary interpreted Nat proofs remain separate work.

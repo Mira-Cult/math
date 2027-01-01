@@ -54,11 +54,11 @@ syntax:65 praTerm:65 " - " praTerm:66 : praTerm
 declare_syntax_cat praForm
 syntax praTerm:65 " = " praTerm:65 : praForm
 syntax praTerm:65 " != " praTerm:65 : praForm
-syntax "false" : praForm
+syntax "⊥" : praForm
 syntax "(" praForm ")" : praForm
-syntax:75 "not " praForm:75 : praForm
-syntax:60 praForm:61 " and " praForm:60 : praForm
-syntax:55 praForm:56 " or " praForm:55 : praForm
+syntax:75 "¬" praForm:75 : praForm
+syntax:60 praForm:61 " ∧ " praForm:60 : praForm
+syntax:55 praForm:56 " ∨ " praForm:55 : praForm
 syntax:50 praForm:51 " -> " praForm:50 : praForm
 syntax:40 "forall " ident ", " praForm:40 : praForm
 syntax:40 "exists " ident ", " praForm:40 : praForm
@@ -109,15 +109,15 @@ private partial def emitMatrix (ctx : List Name) (s : TSyntax `praForm) : MacroM
   | `(praForm| $t:praTerm != $u:praTerm) =>
     let t ← emitTerm ctx t; let u ← emitTerm ctx u
     `(Aperture.PRA.Object.Fm.neg (Aperture.PRA.Object.Fm.eq $t $u))
-  | `(praForm| false) => `(Aperture.PRA.Object.Fm.bot)
+  | `(praForm| ⊥) => `(Aperture.PRA.Object.Fm.bot)
   | `(praForm| ($p:praForm)) => emitMatrix ctx p
-  | `(praForm| not $p:praForm) =>
+  | `(praForm| ¬ $p:praForm) =>
     let p ← emitMatrix ctx p
     `(Aperture.PRA.Object.Fm.neg $p)
-  | `(praForm| $p:praForm and $q:praForm) =>
+  | `(praForm| $p:praForm ∧ $q:praForm) =>
     let p ← emitMatrix ctx p; let q ← emitMatrix ctx q
     `(Aperture.PRA.Object.Fm.conj $p $q)
-  | `(praForm| $p:praForm or $q:praForm) =>
+  | `(praForm| $p:praForm ∨ $q:praForm) =>
     let p ← emitMatrix ctx p; let q ← emitMatrix ctx q
     `(Aperture.PRA.Object.Fm.disj $p $q)
   | `(praForm| $p:praForm -> $q:praForm) =>
@@ -134,14 +134,14 @@ private partial def emitFormula (ctx : List Name) (s : TSyntax `praForm) : Macro
     let p ← emitFormula (x.getId::ctx) p
     `(Aperture.PRA.Quantified.Formula.ex $p)
   | `(praForm| ($p:praForm)) => emitFormula ctx p
-  | `(praForm| false) => `(Aperture.PRA.Quantified.Formula.bot)
-  | `(praForm| not $p:praForm) =>
+  | `(praForm| ⊥) => `(Aperture.PRA.Quantified.Formula.bot)
+  | `(praForm| ¬ $p:praForm) =>
     let p ← emitFormula ctx p
     `(Aperture.PRA.Quantified.Formula.neg $p)
-  | `(praForm| $p:praForm and $q:praForm) =>
+  | `(praForm| $p:praForm ∧ $q:praForm) =>
     let p ← emitFormula ctx p; let q ← emitFormula ctx q
     `(Aperture.PRA.Quantified.Formula.conj $p $q)
-  | `(praForm| $p:praForm or $q:praForm) =>
+  | `(praForm| $p:praForm ∨ $q:praForm) =>
     let p ← emitFormula ctx p; let q ← emitFormula ctx q
     `(Aperture.PRA.Quantified.Formula.disj $p $q)
   | `(praForm| $p:praForm -> $q:praForm) =>
