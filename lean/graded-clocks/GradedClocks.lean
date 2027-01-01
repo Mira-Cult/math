@@ -5,3 +5,5 @@ import GradedClocks.Reader
 import GradedClocks.Numerical
 import GradedClocks.HistoryTrace
 import GradedClocks.ArrowFloor
+import GradedClocks.ClosedOpening
+import GradedClocks.Internal.ApertureTierFaithful
