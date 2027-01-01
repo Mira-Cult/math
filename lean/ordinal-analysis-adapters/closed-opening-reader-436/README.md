@@ -67,3 +67,13 @@ arrow-only epsilon-zero result is unchanged.
 for the concrete map from (opening level, physical width) to the actual
 closed reader. `directBoardFiniteUpperCapability` is only a
 `SupremumUpperBound`, not a claim of exact finite-level supremum.
+
+`nestedFoldFeed` and `nestedFoldNoDisplayedLevel` demonstrate a concrete
+legal maximum-level form and rule out lowering the displayed representation
+by mere type bookkeeping. `selfFoldFeed` / `selfFoldSeal` verify a literal
+self-specializing fold; a naive finite product of all monomorphic
+instances would require its own type inside a component. The actual
+compressed history predicate has both row-zero polarities
+(`reachOKNotPositive`, `reachOKNegNotPositive`). These statements delimit
+the current translation and straightforward row sharing, not the
+possibility of a sharper ordinal bound by a different proof.
