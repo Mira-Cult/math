@@ -17,3 +17,6 @@ import NativeQueryComputability.LegacyOracle
 import NativeQueryComputability.SourceClosedExact
 import NativeQueryComputability.FormulaMachineExact
 import NativeQueryComputability.GeneratedCutFormulaComputability
+
+import NativeQueryComputability.ClockSyntaxPR
+import NativeQueryComputability.ExactReaderCode

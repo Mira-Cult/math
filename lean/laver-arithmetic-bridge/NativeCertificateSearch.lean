@@ -55,3 +55,32 @@ def effectiveReader (k : Nat) (p : PR 2)
 #print axioms searchFrom
 #print axioms effectiveReader
 end NativeQuery.NativeCertificateSearch
+
+namespace NativeQuery.RecursiveCertificateSearch
+open NativeQuery.NativeCertificateSearch Z3Source Aperture.Bridge
+theorem searchFromExact (k : Nat) (p : PR 2) (h : ∃ j, Accepts k p j)
+    (j : Nat) (hj : Accepts k p j) (least : ∀ i<j, ¬Accepts k p i)
+    (i : Nat) (hi : i≤j) (bound : i≤Classical.choose h) :
+    (searchFrom k p h i bound).val=decodedProof j := by
+  have hbound : j≤Classical.choose h := by
+    by_cases e : j≤Classical.choose h
+    · exact e
+    · exact False.elim (least _ (by omega) (Classical.choose_spec h))
+  have aux (d : Nat) : ∀ (i : Nat) (hi : i≤Classical.choose h), i+d=j →
+      (searchFrom k p h i hi).val=decodedProof j := by
+    induction d with
+    | zero =>
+      intro i hi e
+      have eq : i=j := by omega
+      subst i
+      rw [searchFrom]
+      simp [hj]
+    | succ d ih =>
+      intro i hi e
+      have no : ¬Accepts k p i := least _ (by omega)
+      rw [searchFrom]
+      simp only [dite_eq_right no]
+      exact ih (i+1) (by omega) (by omega)
+  exact aux (j-i) i bound (by omega)
+
+end NativeQuery.RecursiveCertificateSearch
