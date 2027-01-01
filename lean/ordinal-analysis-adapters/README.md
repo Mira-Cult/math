@@ -10,7 +10,7 @@ requirements independently usable and comparable.
 ## Published Lean witness matrix
 
 <!-- PROFILE SUMMARY START -->
-**225 independent capability IDs; 409 populated theory-profile cells.**
+**226 independent capability IDs; 410 populated theory-profile cells.**
 
 | Theory and particular analysis | Checked cells | Paper-only cells | Total populated |
 |---|---:|---:|---:|
@@ -25,7 +25,7 @@ requirements independently usable and comparable.
 | KP (BH benchmark) | 17 | 0 | 17 |
 | Zₖ / Zω clock | 20 | 1 | 21 |
 | Zₖ / Zω Laver | 31 | 2 | 33 |
-| Zₖ / Zω collapse | 35 | 2 | 37 |
+| Zₖ / Zω collapse | 35 | 3 | 38 |
 
 Counts report linked evidence at its stated scopes, rather than a completeness score. A mixed cell counts once as checked; the full matrix separates the additional paper claim. Cross-cutting and component profiles are tabulated separately.
 <!-- PROFILE SUMMARY END -->
@@ -121,3 +121,5 @@ the [previous source-linked overview](https://github.com/Mira-Cult/math/blob/31b
 The current matrix and evidence index supersede its coverage counts.
 
 The [support-cut normality and initial-embedding laws](../ordinal-analysis/OrdinalAnalysis/NormalOperators.lean) are verified for ordinary exponentiation. The [adversarial examples](OBSTRUCTIONS.md) show why even those laws do not establish the independent origin of a notation’s generators or trace comparisons.
+
+[Indexed ordinal terms](../ordinal-analysis/OrdinalAnalysis/IndexedOrdinal.lean) extend the finite-signature interface to a countable numerical trace alphabet with individually finite arities and actual open-ordinal substitution.

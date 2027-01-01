@@ -233,6 +233,7 @@ rank_names = "laver-charts-436/NativeRankNameNotation.lean"
 evidence("Realization.RawArithmeticDecision","Laver",exact_laver("laver-charts-436/NativeLaverEffectiveNotation.lean","markerDecision").replace("[✓]","[✓ fixed chart]"))
 theory[("Realization.RawArithmeticDecision","Clock")] += " / "+exact_laver(rank_names,"gradeEffective").replace("[✓]","[✓ reader names]")+" / "+exact_laver(rank_names,"masterEffective").replace("[✓]","[✓ union names]")
 semantic_aggregate="aggregate-436/OrdinalAnalysisAdaptersAggregate436/SemanticProfile.lean"
+evidence("Notation.IndexedOrdinalGeneration","Collapse",paper(SELECTOR_BASE+"trace-indexed-ordinary-collapse"))
 evidence("Notation.InitialSegmentExhaustion","Collapse",exact_laver(semantic_aggregate,"initialCuts").replace("[✓]","[✓ grade host]")+" / [● aggregate]("+SELECTOR_BASE+"aggregate-operator-closure)")
 
 evidence("Notation.AggregateOperatorGeneration","Collapse",exact_laver(semantic_aggregate,"generationDictionary").replace("[✓]","[✓ all finite kinds host]")+" / [● calibration]("+SELECTOR_BASE+"aggregate-operator-closure)")

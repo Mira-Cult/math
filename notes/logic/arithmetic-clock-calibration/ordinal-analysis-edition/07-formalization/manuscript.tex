@@ -181,7 +181,14 @@ filling the hole and then interpreting agrees with interpreting the
 context at the value of the replacement. Strict descent inside such
 a context requires an additional monotonicity law. The grammar and
 its interpretation do not by themselves certify an independent
-ordinal analysis. A first-order semantics witness forces each
+ordinal analysis. A countably indexed finite-arity signature
+also lets a collapse have a numerical trace alphabet with
+no global bound on the finite arities. The
+\ttt{IndexedOrdinalGeneration} contract specifies the exact
+legal domain and the interpretation of its ordinary-valued
+operands; it makes no claim of effective comparison merely
+from the existence of those values.
+A first-order semantics witness forces each
 primitive's interpretation to factor through ordinal and natural
 values. A least-closure witness identifies the least boundary
 closed under those actual primitives. Neither excludes the opaque
@@ -193,6 +200,32 @@ basis. These contracts have ordinary Cantor normal form instances
 as well as a checked adversarial example. Uniform operator
 preservation is a separate object-theoretic capability, with its
 input domain and base theory explicit.
+
+For an order functor with actual finite supports,
+\ttt{NormalSupportCut} specifies the natural marker whose
+predecessors are exactly the terms supported below an input
+point. The exact support-range law then gives
+\ttt{InitialEmbeddingPreservation}. Both laws hold for
+ordinary exponent words. The generic arity-comparison
+counterexample of Article~1, Proposition~9.10, satisfies
+the same laws, even with one full-support trace on each
+positive finite input. Its hidden order enters only in
+the comparison of arities. Thus these are genuine structural
+capabilities, not substitutes for examining the trace
+alphabet's independent mathematical definition.
+
+The ambient ordinary collapsing semantics of Article~4,
+Theorem~15.1, uses the least collapse on $\omega_1$.
+The reusable \ttt{OrdinaryBHMinimal} and
+\ttt{OrdinaryBHOmegaOne} modules verify its existence from
+the actual countable finite traces and well-order
+preservation of the nominated functor. They also verify
+the exact comparison, the initial image of the canonical
+term interpretation, and the commuting law for initial
+functor embeddings. These are general mathematical lemmas
+of the notation library. The same-grade proof and
+cofinality for the concrete independently generated
+aggregate family are supplied in Article~4.
 
 We use a typeclass dictionary to make witnesses available implicitly
 when a specific presentation has been selected. The same
@@ -668,6 +701,7 @@ Article 1, Prop.~9.6 & Checked core & \leanloc{OrbitValues.noExtensionalMajorant
 Article 1, Thm.~9.7 & Checked core & \leanloc{DiagonalLinearOrder.obstructionForAnyComputableTarget} proves both low-rank obstructions for arbitrary computable decidable domains and comparisons, with literal PR numerical tree and all-N linear order and exact ordinary ordinal ranks $\omega$. \href{https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/ordinal-analysis-examples/OrdinalAnalysisExamples/DiagonalLinearOrder.lean#L331}{[source]}\\[2pt]
 Article 1, Prop.~9.8 & Checked core & \leanloc{OrdinalProperties.LimitPosition.Halting.concreteLimitObstruction}: actual literal PR comparator, well-founded linear order of lexicographic-triple rank $\omega^3$, and no computable classifier (Mathlib halting theorem). \href{https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/ordinal-analysis-mathlib/OrdinalAnalysisMathlib/HaltingPivot.lean#L100}{[source]}\\[2pt]
 Article 1, Prop.~9.9 & Checked core & \leanloc{ConventionalAdversary.firstOrder}, intrinsic, canonicalIso and leastClosure check this artificial grammar for every well-order on Nat, even with the ordinary cut predicate. \href{https://github.com/Mira-Cult/math/blob/34caea1a75addee22874d118cd80cfa41d1ad900/lean/ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ConventionalAdversary.lean}{[source]}\\[2pt]
+Article 1, Prop.~9.10 & Partly checked & ArityDilator supplies actual support-normal functor, exact finite trace structure, hidden order embedding, rigidity of finite diagrams, and preservation iff hidden order is well founded. The calibrated listing-cut application is a complete paper proof. \href{https://github.com/Mira-Cult/math/blob/eed50c4ed89ac64e480ec38797c23657cbeb3fcd/lean/ordinal-analysis-examples/OrdinalAnalysisExamples/ArityDilator.lean}{[source]}\\[2pt]
 Article 2, Thm.~1.1 & Partly checked & Clock equality, strict grade growth and fixed widths checked; unrestricted reader norm/compiled ranks, certified infinite spectrum, actual literal union order and successor-ceiling obstruction checked. The full arbitrary reader receipt proof and combined literal source endpoints are separately scoped under Appendix D.1. \href{https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/laver-ordinal-mathlib/NativeExactGradeCalibration.lean}{[source]}\\[2pt]
 Article 2, Thm.~3.1 & Checked core & \leanloc{NativeExactGradeCalibration.nativeSourceGradeNorm} and nativeSourceUnionNorm, gradeRootNormStrict and exactProofReaderSourceRank verify independent actual typed-reader calibration, strict upper and exact compiler rank. The exact native source adapter uses rawHistoricalRootStock and its historical receipt comparison, rather than assuming the full literal Appendix D presentation. \href{https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/laver-ordinal-mathlib/NativeExactGradeCalibration.lean#L25}{[source]}\\[2pt]
 Article 2, Prop.~5.1 & Checked core & \ttt{Levels.Zero.sameMeasure}, \ttt{Calibration.finite}, \ttt{strictGrowth}; matching rank comparisons, not tree identities. \href{https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/finite-order-analysis/FiniteOrderAnalysis/Internal/ApertureBasalResult.lean#L46}{[source]}\\[2pt]
@@ -720,6 +754,7 @@ Article 4, Thm.~14.3 & Paper & Exact two classical boundaries by recursive BH/Ve
 Article 4, Prop.~14.4 & Paper & Complete ordinary compositional-position proof: independent hereditary K level palette indexed by Gamma-zero, recursive vector of Veblen majorants for every finite simple type, actual orbit block and endpoint embeddings. Not raw receipt-code transport or impredicative cofinality.\\[2pt]
 Article 4, Cor.~14.5 & Paper & Complete ordinary-position translation for finite acyclic specialization graphs, including heterogeneous state Orbit; separate projection upper and effective uniformity premise stated. No claim of literal evaluator-receipt equivalence or general System F flattening.\\[2pt]
 Article 4, Prop.~14.6 & Paper & Audited explicit grade-zero pure polymorphic Church-ordinal tree, Veblen fold and higher-order hereditary-stage fold strictly exceed the common monomorphic bound. Ordinary comparison, not a kernel-checked global effective extraction of conventional codes.\\[2pt]
+Article 4, Thm.~15.1 & Partly checked & Actual least ordinal collapse on omega one from countable finite traces and WOP, exact canonical comparison, initial denotation range and commuting initial embeddings checked generically by omegaOneCollapseFromTraces, denotationRange, finiteInitialExtends and minimalEvaluationCommutes. Established aggregate calibration and finite trace maps checked at their stated core scopes; concrete entire trace-indexed family assembly remains paper-level. \href{https://github.com/Mira-Cult/math/blob/9b76efa19df569dd02b0bfd4e7d741764ff26291/lean/ordinal-analysis-mathlib/OrdinalAnalysisMathlib/OrdinaryBHOmegaOne.lean}{[source]}\\[2pt]
 Article 5, Thm.~3.1 & Checked core & \leanloc{OrdinalAnalysisMathlib.ReadingRanks.allInfiniteBatchRank}, \leanloc{allInfiniteBatchOptimality}, \leanloc{allInfiniteBatchFirst} prove the exact minimum over every correct deterministic nonempty finite-batch strategy, for every infinite numerical well-order. Canonical block coordinates constructed in \leanloc{blockCopy}. \href{https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/ordinal-analysis-mathlib/OrdinalAnalysisMathlib/ReadingRanks.lean#L547}{[source]}\\[2pt]
 Article 5, Thm.~3.2 & Checked core & \leanloc{SingleRanks.allInfiniteSingleRank}, \leanloc{allInfiniteSingleOptimality}, \leanloc{optimalSingleFirst}, \leanloc{shiftedBlockFormula} give actual exact singleton-family minimum and earliest-failure output, equivalent to B=2+$\gamma$ and U=$\omega$+$\gamma$. \href{https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/ordinal-analysis-mathlib/OrdinalAnalysisMathlib/SingleRanks.lean#L132}{[source]}\\[2pt]
 Article 5, Thm.~4.1 & Checked core & \leanloc{EffectiveOptimality.effectiveBatchDichotomy} and effectiveSingleOptimality prove the full actual oracle-relative rank optimum on any computable copy of omega+1; \leanloc{FinitePosition.first_output} and \leanloc{EffectiveSingle.first_output} verify earliest failure and recorded endpoints. \href{https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/ordinal-analysis-mathlib/OrdinalAnalysisMathlib/EffectiveOptimality.lean#L120}{[source]}\\[2pt]

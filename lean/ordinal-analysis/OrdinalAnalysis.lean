@@ -61,3 +61,4 @@ import OrdinalAnalysis.OrdinaryBHDirected
 import OrdinalAnalysis.Conventional
 import OrdinalAnalysis.NormalOperators
 import OrdinalAnalysis.OrdinaryBHMinimal
+import OrdinalAnalysis.IndexedOrdinal

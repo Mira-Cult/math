@@ -58,6 +58,7 @@ set_option warningAsError true
 #check OrdinalAnalysis.Capability.Notation.FundamentalIncreasing
 #check OrdinalAnalysis.Capability.Notation.FundamentalSequence
 #check OrdinalAnalysis.Capability.Notation.HostEmbeddingExists
+#check OrdinalAnalysis.Capability.Notation.IndexedOrdinalGeneration
 #check OrdinalAnalysis.Capability.Notation.InitialSegmentExhaustion
 #check OrdinalAnalysis.Capability.Notation.IntrinsicOperatorGeneration
 #check OrdinalAnalysis.Capability.Notation.AggregateOperatorGeneration

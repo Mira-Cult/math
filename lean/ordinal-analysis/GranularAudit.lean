@@ -171,3 +171,7 @@ set_option warningAsError true
 #print axioms OrdinalAnalysis.Capability.Operator.NormalSupportCut.initialPreservation
 #print axioms OrdinalAnalysis.Capability.Operator.exponentNormal
 #print axioms OrdinalAnalysis.Capability.Operator.exponentInitial
+
+#print axioms OrdinalAnalysis.IndexedOrdinalInterpretation.denotesUnique
+#print axioms OrdinalAnalysis.IndexedOrdinalInterpretation.denotesSubst
+#print axioms OrdinalAnalysis.Capability.Notation.IndexedOrdinalGeneration.valueUnique

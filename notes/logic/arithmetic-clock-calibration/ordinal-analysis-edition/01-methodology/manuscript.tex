@@ -2756,6 +2756,131 @@ of that basis. Such a contract tests the use of a specified
 basis; the independent mathematical motivation and definition
 of the basis itself cannot be replaced by a naturalness flag.
 
+\subsection{Ordinary normality is not a source-independence test}
+
+A stronger test than ordinary well-order preservation asks
+that the support of an operator locate its initial cuts. Let
+$D$ be a finite-support order functor. A natural marker
+$\mu_X:X\hookrightarrow D(X)$ is called normal if
+\[
+ s<_{D(X)}\mu_X(x)
+ \quad\Longleftrightarrow\quad
+ \forall y\in \operatorname{supp}_X(s),\ y<_X x.
+\]
+This implies preservation of initial embeddings: if a proposed
+predecessor of an image point used a support outside the image,
+the marker at that support point would separate it from the
+image point. Normality is an important property of such
+familiar constructions as ordinary ordinal exponentiation and
+the relativized Veblen term system. Nevertheless it does not
+ascertain where the comparison rules get their strength.
+
+For example, if $R$ is an arbitrary linear order, the genuine
+order operator $X\mapsto R+\omega^X$ has finite supports and
+is normal. Its marker is the exponent word $[x]$ in the
+second summand. Well-order preservation is equivalent to
+well-foundedness of $R$, because $R$ embeds as the initial
+summand of every value. One might therefore wish to prohibit
+the empty-support labels that carry the hidden order.
+The following example shows that even this restriction leaves
+another way to hide $R$.
+
+\begin{proposition}[Hidden arity comparison]\label{prop:arity-control}
+For every strict linear order $R$ on $\N$ there is a normal
+finite-support order functor $D_R$ with the following
+properties.
+\begin{enumerate}
+\item An element is a nonempty finite subset of its input order,
+and its support is precisely that subset. In particular there
+are no empty-support elements, and on each positive finite
+input there is exactly one element with full support.
+\item $D_R$ preserves well-foundedness exactly when $R$ is
+well-founded.
+\item For every $N$ there is a choice of the arity comparison
+that agrees with ordinary numerical arity on every
+finite trace diagram of input size at most $N$, yet
+still recovers an arbitrary nominated hidden order $R$
+from the value on $\omega+1$.
+\end{enumerate}
+Using these operators with the listing cuts of a recursively
+axiomatized, $\Pi^1_1$-sound full finite-order arithmetic
+theory $T$ gives effective initial cuts, all separately
+provably well-founded in $T$, whose supremum is exactly
+$\alpha_T$.
+\end{proposition}
+\begin{proof}
+On the nonempty finite subsets of $X$, compare maximum
+elements first. For subsets with the same maximum compare
+sizes: the singleton comes first, and sizes $i+2,j+2$
+are compared by $i<_R j$. For equal maximum and size,
+compare the increasing lists of the subsets lexicographically.
+An embedding of inputs acts by relabeling the members of
+a subset. It preserves and reflects the comparison, and the
+finite-support range condition is immediate: an output subset
+has a preimage if and only if each of its members does.
+The marker is $x\mapsto\{x\}$. A subset precedes this marker
+if and only if its maximum, and hence every member, is
+below $x$. This proves all the support and normality laws.
+There is precisely one full-support subset of each positive
+finite input.
+
+Suppose $X$ and $R$ are well ordered. The comparison is an
+ordered sum over the maximum in $X$, then over $1+R$
+for the size, and then over fixed-length increasing lists
+in the predecessors of the maximum. Each last fiber
+is well ordered by finite lexicographic product and
+restriction. Thus the entire sum is well founded.
+Conversely the subsets $\{\omega,0,\ldots,i\}$ of
+$\omega+1$ have the same maximum and respective sizes
+$i+2$. They give a strict embedding of $R$ into
+$D_R(\omega+1)$.
+
+To make the comparison agree with ordinary arity through
+any fixed finite bound $N$, use the ordinary order on the
+first $N$ numerical indices and append the given order $R$
+on the remaining indices. On finite inputs of size at most
+$N$ no comparison uses the tail, and the maps and supports
+are unchanged. On $\omega+1$, the subsets of the
+corresponding tail sizes recover $R$ by the same embedding.
+The number of elements on every finite input of size $n$
+is $2^n-1$, independent of the choice of arity comparison.
+
+Finally, take the canonical recursive listing cut $L_d$
+of $T$ for each $d$. Extend its order to a linear order
+$R_d$ on all natural codes by placing the valid codes
+first and the invalid ones in their ordinary numerical
+order afterward. Each fixed $R_d$ is provably well-founded
+in $T$, by the fixed-cut proof for $L_d$ and the
+well-founded numerical tail. Pad its arity indices by an
+ordinary finite prefix of length $d$. Let $B_d$ be the
+value of the resulting finite-subset operator on
+$\omega+1$. The ordered-sum proof above is a uniform
+elementary well-ordering argument in the source theory
+once the well-founded arity order is supplied, so each
+fixed $B_d$ is provably well-founded in $T$.
+The finite prefix sums
+\[
+ S_n=\sum_{d\le n}(B_d+1)
+\]
+are recursive initial segments of a single recursive
+order and are separately provably well-founded in $T$.
+Their types are below $\alpha_T$ by successor closure.
+Each $L_d$ embeds into the corresponding $B_d$, so
+their supremum is exactly $\alpha_T$.
+\end{proof}
+
+The last conclusion is an exact calibration in a coherent
+family, even though the nonempty-subset carrier has just one
+full-support trace of every positive arity. The hidden data
+enter through the laws comparing different arities.
+It is therefore not enough to audit which constructors
+are admitted, or how many trace labels appear at each
+finite level. The provenance of their comparison must
+also be specified. In a genuine independent construction
+the order on traces should follow from the nominated
+ordinal operations rather than a well-order certificate
+roster.
+
 \section{What to specify}\label{sec:end}
 
 Tables~\ref{tab:comparisons}--\ref{tab:degrees} have different

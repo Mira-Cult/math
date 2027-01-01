@@ -49,3 +49,4 @@ import OrdinalAnalysisExamples.FiberDescent
 import OrdinalAnalysisExamples.ReverseCertificate
 import OrdinalAnalysisExamples.PrefixDilator
 import OrdinalAnalysisExamples.ArityDilator
+import OrdinalAnalysisExamples.IndexedOrdinalExample

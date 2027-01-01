@@ -1,6 +1,6 @@
 # Complete ordinal-analysis capability guide
 
-**225 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
+**226 separate contracts.** This guide explains every canonical ID in the [matrix](GRANULAR_MATRIX.md). Each entry gives its mathematical purpose and the exact Lean declaration, with all of its parameters and fields. It is a reference for implementers and readers, not a claim that any particular analysis satisfies all entries.
 
 ## How to read a capability
 
@@ -874,7 +874,7 @@ structure Capability.Justification.ObjectOperatorPreservation
 
 ## Notation
 
-27 contracts. The legal carrier and strict relation, decision tests, maps between presentations, fundamental sequences and semantically specified operations. An embedding, an isomorphism, and equality of ordinal suprema are different.
+28 contracts. The legal carrier and strict relation, decision tests, maps between presentations, fundamental sequences and semantically specified operations. An embedding, an isomorphism, and equality of ordinal suprema are different.
 
 ### Notation.CofinalEmbedding
 
@@ -1028,6 +1028,25 @@ Asserts existence of an exact strict embedding between the nominated source and 
 ```lean
 abbrev Capability.Notation.HostEmbeddingExists {A : Type u} {B : Type v}
     (r : A → A → Prop) (s : B → B → Prop) := Nonempty (StrictEmbedding r s)
+```
+
+</details>
+
+### Notation.IndexedOrdinalGeneration
+
+The legal closed terms are precisely the well-defined finite applications in a specified countable numerical alphabet, whose labels have individually finite but potentially unbounded arity. Each primitive receives only its numerical label and the actual finite tuple of ordinary values, with a partial structural interpretation. The value assigned to a legal term agrees with this interpretation. The corresponding open expression grammar supports variables and exact substitution. Canonical equality, effective comparison, and ordinal well-foundedness are separate contracts; the alphabet’s mathematical independence is not asserted merely from its type.
+
+[Canonical Lean definition](../ordinal-analysis/OrdinalAnalysis/IndexedOrdinal.lean#L85-L89)
+
+<details>
+<summary>Exact declaration and parameters</summary>
+
+```lean
+structure Capability.Notation.IndexedOrdinalGeneration {S : IndexedOrdinalSignature}
+    {Value : Type v} (I : IndexedOrdinalInterpretation S Value)
+    (O : Order (IndexedOrdinalTerm S)) (value : O.Carrier → Value) : Prop where
+  domain : ∀ t, O.legal t ↔ ∃ a, I.Denotes (fun x : Empty => nomatch x) t a
+  valueExact : ∀ t : O.Carrier, I.Denotes (fun x : Empty => nomatch x) t.val (value t)
 ```
 
 </details>

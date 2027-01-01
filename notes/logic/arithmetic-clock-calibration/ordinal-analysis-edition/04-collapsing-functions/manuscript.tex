@@ -84,9 +84,11 @@ ordinal actions and their transformers induce dilators and ptykes.
 An independently defined hierarchy of pure order-operator cuts
 has the same exact supremum: every cut is provably well-founded
 in the corresponding theory, and every physical clock width embeds
-effectively into a cut. Its higher-type operands are the independently
-formed closed operator expressions, rather than ordinals in a previously
-named first-order hierarchy.
+effectively into a cut. Collapsing the finite traces of this hierarchy
+gives one ordinary ordinal-valued function at each grade, with finite
+terms denoting precisely $[0,\alpha_{g+2})$ and provably well-founded
+fixed initial cuts. Its trace alphabet is independently specified by
+the order algebra.
 Part II constructs two history-based Bachmann--Howard notations.
 There the argument operator already carries the calibrated strength;
 the collapse supplies the finite-support ordinal syntax and descent
@@ -6306,6 +6308,353 @@ the grade-zero algebra, cannot be cofinal in $\alpha_2$.
 The finite-type polymorphic escape is a new benchmark,
 not an exact traditional ordinal notation for $Z_2$.
 
+
+\section{A coherent collapse with ordinary ordinal arguments}
+\label{sec:trace-indexed-collapse}
+
+The construction in Theorem~\ref{thm:autonomous-closure} gives
+the ordinal of finite-order arithmetic as a closure under
+higher-type actions. We would also like to manipulate names for
+its ordinals without invoking a function-valued argument in an
+ordinal comparison. The finite-support structure supplies a way
+to do so. A point of an order functor applied to an order is
+described by a finite list of positions in the order and one
+label specifying what happens at those positions. We will
+collapse those labels directly.
+
+The resulting notation has the ordinary Bachmann--Howard
+comparison law. Each application of the collapsing function
+takes a numerical label and a finite tuple of ordinals. The
+labels come from the independent aggregate of order operators,
+rather than from the syntax of an arithmetic proof or the
+history of a computation.
+
+For a small illustration take $D(X)=1+X$. Its trace has
+one nullary label $c$ and one unary label $u$. In the
+associated least collapse, $\theta(c)=0$ and
+$\theta(u;\xi)=\xi+1$: the constant point lies first,
+and collapsing the point with support $\{\xi\}$ gives the
+least ordinal above that support and the preceding eligible
+collapse values. The closed terms
+$\theta(c),\theta(u;\theta(c)),\ldots$ therefore name exactly
+the finite ordinals. The mechanism is the same in the
+larger system below; the difference is the family of
+finite trace labels.
+
+\begin{theorem}[Trace-indexed ordinary collapsing functions]
+\label{thm:trace-indexed-collapse}
+For each finite grade $g$, there is a single ordinary
+ordinal-valued collapsing function $\psi_g$, with a recursively
+presented finite-support trace alphabet, whose finite closed
+terms form an effective linear well-order $B_g$. The function
+has only numerical trace labels and ordinary ordinal arguments.
+\begin{enumerate}
+\item The interpretation of the legal terms is a bijection onto
+the actual ordinal interval $[0,\alpha_{g+2})$; the recursive
+comparison is the ordinary ordinal comparison of their values.
+\item There is a uniformly effective increasing sequence of
+initial subgrammars $B_{g,n}$ exhausting $B_g$, each with a
+well-ordering proof in $\Z_{g+2}$ for a fixed recursive numerical
+presentation.
+\item Every physical history order $\HH_{g,d}$ embeds
+effectively into some $B_{g,n}$.
+\end{enumerate}
+The same construction for the finite-order union gives a single
+$\psi_\omega$ with value interval $[0,\alpha_\omega)$ and fixed
+cuts provably well-founded in $\Z_\omega$.
+\end{theorem}
+
+The trace alphabet is part of the definition of the collapsing
+function. In this theorem it is specified independently by the
+finite-kind order algebra of \S\ref{sec:autonomous-operators}.
+The theorem thus gives an ordinary ordinal-valued collapse with
+an independent trace basis. Eliminating that basis in favor of
+one of the familiar fixed first-order ordinal/cardinal
+alphabets would be a further identification.
+
+\subsection{Finite supports and an uncountable collapse}
+
+Write $D$ for an effective dilator. Let $D\langle k\rangle$
+denote its value on the finite order $\{0,\ldots,k-1\}$, and
+write $\operatorname{Tr}_D(k)$ for the elements of
+$D\langle k\rangle$ with full support. If $a\in D(X)$, denote
+its finite support by $\operatorname{supp}(a)\subseteq X$.
+Naturality and the exact support-range law give a unique
+description of $a$ as
+\[
+ D(e)(r), \qquad
+ r\in\operatorname{Tr}_D(k),\quad
+ e:\{0,\ldots,k-1\}\hookrightarrow X,
+\]
+where $e$ is the increasing enumeration of its support.
+Uniqueness follows from injectivity of the map of $D$ and
+the uniquely ordered support. To compare two such descriptions
+we need only apply the two labels to the finite order given by
+the union of their supports, and compare them there. We assume
+an effective presentation of these finite trace data, as supplied
+by \S\ref{sec:autonomous-operators}.
+
+For the ambient ordinal interpretation take $\Omega=\omega_1$.
+The same trace construction makes sense on $\Omega$. It gives a
+well-order: the supports in a hypothetical infinite descending
+sequence in $D(\Omega)$ form a countable union of finite sets.
+By the exact range law and comparison reflection that whole
+sequence would lift to $D(Y)$ for a countable well-order
+$Y\subseteq\Omega$. Moreover $D(\delta)$ is countable whenever
+$\delta<\Omega$, since it has countably many trace labels
+and every support is finite.
+
+Define $\vartheta_D:D(\Omega)\to\Omega$ by recursion on $D(\Omega)$:
+\begin{equation}\label{eq:trace-collapse-minimum}
+ \vartheta_D(a)=\min\left\{\delta<\Omega:
+ \begin{array}{l}
+ \operatorname{supp}(a)\subseteq\delta,\\
+ \text{if }b<a\text{ and }\operatorname{supp}(b)\subseteq\delta,
+       \text{ then }\vartheta_D(b)<\delta
+ \end{array}\right\}.
+\end{equation}
+The minimum exists. Start with a countable ordinal $\delta_0$
+above the support of $a$. Having chosen $\delta_i$, take a
+countable $\delta_{i+1}>\delta_i$ above the already-defined
+$\vartheta_D(b)$ for every $b<a$ supported in $\delta_i$.
+There are countably many such $b$, by the finite-support
+range law and the countability of $D(\delta_i)$. At
+$\delta=\sup_i\delta_i<\Omega$ every finite support in
+$\delta$ is contained in some $\delta_i$, so $\delta$ is
+eligible in \eqref{eq:trace-collapse-minimum}.
+
+For a finite set of ordinals write $S<\xi$ if every element
+of $S$ is less than $\xi$. The two defining properties give
+the precise comparison
+\begin{equation}\label{eq:trace-bh-comparison}
+ \vartheta_D(a)<\vartheta_D(b)
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ a<b\ \text{and}\ \operatorname{supp}(a)<\vartheta_D(b),\\
+ \hfill\text{or}\\
+ \vartheta_D(a)\le z\text{ for some }z\in\operatorname{supp}(b).
+ \end{cases}
+\end{equation}
+Indeed, the first alternative uses the closure condition, and
+the second uses the support bound for $b$. Conversely, suppose
+the left inequality holds. If $a<b$, its support is below
+$\vartheta_D(a)$ and hence below $\vartheta_D(b)$. Otherwise
+$b<a$. If every member of $\operatorname{supp}(b)$ were
+less than $\vartheta_D(a)$, the closure condition for $a$
+would imply the reverse inequality. The two defining
+properties also show that the collapse is injective:
+for distinct $a,b$ with equal values, the smaller point
+would have support below that common value, forcing a strict
+inequality.
+
+This ambient construction is a way to specify the ordinary
+ordinal meaning of the collapse. It does not require a
+sort for uncountable ordinals inside $\Z_k$.
+
+\subsection{The term grammar and its exact values}
+
+For any such trace alphabet use just the finite terms
+\begin{equation}\label{eq:trace-ordinary-terms}
+ \theta(r;t_0,\ldots,t_{k-1}),
+ \qquad r\in\operatorname{Tr}_D(k),
+ \qquad t_0<\cdots<t_{k-1}.
+\end{equation}
+The zero-arity labels give constants. To compare two terms,
+apply \eqref{eq:trace-bh-comparison}: the comparison of $a$
+and $b$ is the comparison of their labels in the finite
+ordered amalgamation of the two argument lists; the support
+tests compare an argument of one term with the other term.
+These are comparisons of smaller total tree size. This
+defines legality and comparison by finite recursion. In
+particular, forming and comparing a term never requires
+testing an infinite well-order for well-foundedness.
+
+Write $B(D)$ for this term system. Its interpretation takes
+the already interpreted arguments $\xi_0,\ldots,\xi_{k-1}$,
+forms $D(e)(r)$ with $e(i)=\xi_i$, and applies
+$\vartheta_D$. This is a first-order partial ordinal operation
+defined on increasing tuples of countable ordinals with
+the nominated finite trace label. By induction on the total
+size of pairs of terms, \eqref{eq:trace-bh-comparison} gives
+exact comparison of the denotations. The same induction
+shows that distinct legal terms have distinct denotations:
+injectivity of $\vartheta_D$ reduces equality to equality of
+the underlying point of $D(\Omega)$, and the unique trace
+representation reduces the latter to equality of labels and
+argument values. Thus the recursive comparison is linear and
+well founded.
+
+There is a useful extra fact about taking the \emph{least}
+ordinal in \eqref{eq:trace-collapse-minimum}. The image $S$
+of the interpretation of $B(D)$ is an initial segment, not
+merely a subset of the ordinals. Suppose otherwise and let
+$\delta$ be the least missing ordinal below some member of
+$S$. Choose a term with value at least $\delta$ of least
+tree size. Its proper arguments all have values less than
+$\delta$, so the corresponding point $a$ of $D(\Omega)$ is
+supported in $\delta$ and satisfies $\vartheta_D(a)\ge\delta$.
+Choose the least $b\le a$ with these two properties.
+Every $c<b$ supported in $\delta$ has $\vartheta_D(c)<\delta$.
+Consequently $\delta$ itself satisfies the defining condition
+for $\vartheta_D(b)$, and hence $\vartheta_D(b)=\delta$.
+Every member of $\operatorname{supp}(b)$ is below $\delta$
+and therefore has a term. Using their increasing list and
+the unique trace label of $b$ in
+\eqref{eq:trace-ordinary-terms} gives a term of value $\delta$.
+This is a contradiction. If there are no terms, the assertion
+is immediate. We have proved
+\[
+ \{\llbracket t\rrbracket:t\in B(D)\}
+ = [0,\otp(B(D))).
+\]
+In particular the denotation of a term is its ordinary
+position in the notation.
+
+This is the usual finite-trace form of the minimal
+Bachmann--Howard fixed point. We use Freund's computable
+Bachmann--Howard principle~\cite[Definition 4.1 and
+Theorem 4.6]{freund}: the term-system operation on the
+coded predilator is computable, and in $\Pi^1_1$ comprehension
+the resulting term order is well founded for a dilator.
+Our ambient interpretation above identifies its actual
+ordinal values. The use of $\Omega$ in that interpretation
+adds no hypothesis to the fixed-cut proof in the source
+arithmetic.
+
+Notice in particular that $D(0)$ embeds in $B(D)$.
+Every element of $D(0)$ has empty support and hence gives
+a zero-arity term. On those terms the first alternative
+in \eqref{eq:trace-bh-comparison} is simply the original
+comparison in $D(0)$, and the second has no witness.
+The embedding is just the insertion of the zero-arity
+label.
+
+\subsection{Initial embeddings of the collapse}
+
+Suppose $j:D\to E$ is a natural embedding of finite-support
+dilators with exact support transport and initial image on
+every finite input order. Its map on $\Omega$ has initial
+image. For if $b<j_\Omega(a)$, restrict both points to the
+finite union of their supports. The restriction of $b$
+precedes the image of the restriction of $a$, so initiality
+on that finite order supplies a preimage of $b$, which
+relabels into $\Omega$.
+
+Transfinite induction on $a$ in $D(\Omega)$ now gives
+\begin{equation}\label{eq:trace-inclusion-exact}
+ \vartheta_E(j_\Omega(a))=\vartheta_D(a).
+\end{equation}
+The sets over which the minima in
+\eqref{eq:trace-collapse-minimum} are taken are identical:
+the support conditions agree, and every predecessor of
+$j_\Omega(a)$ is the image of a predecessor of $a$ whose
+collapse value agrees by induction.
+
+Translate each term of $B(D)$ to the term of $B(E)$ obtained
+by applying $j$ to its trace label on the finite arity and
+recursively translating its arguments. Exact support transport
+makes the translated label legal. By
+\eqref{eq:trace-inclusion-exact} and induction on terms,
+the two interpretations agree exactly. Since each interpretation
+has an initial image, the induced map of term systems is initial.
+These are ordinary value-preserving maps, not merely inequalities
+of the types of the term systems.
+
+\subsection{The full finite-order arithmetic ordinal}
+
+We apply the preceding construction to the independently
+defined dilators $\mathsf{Agg}_{g,n}$ of
+Theorem~\ref{thm:autonomous-closure}. Recall that their
+actions have the form
+\[
+ \mathsf{Agg}_{g,n}(X)=
+ \omega+\sum_{i\le n}\bigl(U_{g,i}(X)+1\bigr),
+\]
+where $U_{g,i}$ is the pure order action for the $i$th
+aggregate budget. Their trace inclusion retains the stage
+tag, is natural with exact supports, and is initial on
+every input. The aggregate is formed by joining alternatives
+before applying them, not by enumerating arithmetic proofs
+or evaluating reader histories.
+
+Set $D_g=\bigcup_n\mathsf{Agg}_{g,n}$.
+For every countable well-order $X$, the ambient order
+$D_g(X)$ is well founded: the tail of a descending sequence
+would stay in the finite initial stage of its first point.
+The action of $D_g$ and its finite trace comparison are
+computable. A trace carries its finite stage tag, and two
+traces can be compared in a computably selected common
+finite stage. The finite supports are the actual supports
+of these operator actions.
+
+Define the ordinary collapsing function $\psi_g$ by
+\eqref{eq:trace-collapse-minimum} for $D_g$ and use
+\eqref{eq:trace-ordinary-terms} with the trace of $D_g$.
+Every finite term lies in a subgrammar
+\[
+ B_{g,n}=B(\mathsf{Agg}_{g,n}),
+\]
+since its finite tree has finitely many trace labels.
+Conversely every such subgrammar embeds in the whole one.
+The inclusion retains each literal label on a fixed
+arity, and \eqref{eq:trace-inclusion-exact} preserves
+ordinary values. The $B_{g,n}$ are therefore actual
+initial subgrammars of the one common order $B_g$.
+There is no stage separator added to their collapsed
+ordinal values.
+
+For an externally fixed $n$,
+Theorem~\ref{thm:autonomous-closure} proves in $\Z_{g+2}$
+the well-order preservation of the fixed aggregate
+$\mathsf{Agg}_{g,n}$ on arbitrary coded countable well-orders.
+Applying the computable Bachmann--Howard principle in that
+theory gives the well-order proof of $B_{g,n}$. The
+finite-comparison algorithm gives a fixed recursive
+numerical presentation. Equivalently one can use the
+canonical bounded computation receipts on the legal domain,
+as above: code the first successful record for all tests
+through the underlying numerical code, using the larger
+record for each pairwise comparison. The fixed-cut totality
+proof establishes the existence and uniqueness of these
+records. Keeping precisely the legal receipt domain avoids
+changing the exact ordinal by the insertion of numerical
+padding. It is the common structural terms, not individually
+padded all-natural copies, which are literal initial segments.
+
+By the effective lower comparison of
+Theorem~\ref{thm:autonomous-closure}, every $\HH_{g,d}$
+embeds into a finite $\mathsf{Agg}_{g,n}(0)$. Follow this by
+zero-arity collapse in $B_{g,n}$. These are effective maps
+of the actual history positions, including the initial
+illegal-code part of the source order. This gives the
+lower inequality $\otp(B_g)\ge\alpha_{g+2}$. On the other
+hand each fixed cut is provably well founded in $\Z_{g+2}$,
+and hence has type strictly less than $\alpha_{g+2}$ by
+successor closure. Exhaustion by the initial cuts gives
+$\otp(B_g)\le\alpha_{g+2}$. Combining with the exact value
+interpretation proves the first three claims of
+Theorem~\ref{thm:trace-indexed-collapse}.
+
+For $\Z_\omega$ use the diagonal aggregate family from the
+union construction of Theorem~\ref{thm:autonomous-closure}.
+Every fixed prefix is a dilator whose well-order preservation
+is provable in a suitable finite $\Z_k$. The natural initial
+inclusions, the least ambient collapse, the effective width
+embeddings and the two bounds apply without change.
+This proves the union claim.
+
+The single collapsing function thus gives a literal notation
+for all ordinals below the calibrated ceiling. One can
+compare its closed finite terms by their tree structure,
+without evaluating a closed higher-type function or
+computing the rank of a dialogue. Its trace labels nevertheless
+arise from the independent order-operator hierarchy, and it
+is their structural laws that supply the strength of the
+notation. Whether those same laws admit a substantially
+smaller ordinary cardinal-indexed basis remains an intriguing
+question. Merely having Bachmann--Howard syntax with arbitrary
+trace labels would not suffice, as the counterexamples in
+Article~1 show.
 
 \section{Conclusion}
 
