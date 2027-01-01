@@ -1,1 +1,4 @@
 import PASigmaReceiptModel436.SourceDerivation
+import PASigmaReceiptModel436.LawDictionary
+import PASigmaReceiptModel436.ReceiptShape
+import PASigmaReceiptModel436.ReceiptDynamicShape
