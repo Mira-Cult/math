@@ -86,3 +86,5 @@ import OrdinalAnalysis.StaticVerifier
 import OrdinalAnalysis.TheoryNorm
 import OrdinalAnalysis.TransferBoundaries
 import OrdinalAnalysis.WeakBaseTransfer
+import OrdinalAnalysis.NormalEnvelope
+import OrdinalAnalysis.ScalarApplicationObstruction

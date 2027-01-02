@@ -45,3 +45,4 @@ import ParameterFreeReaders.BuchholzIDEmptyBankTransport
 
 import ParameterFreeReaders.VeblenWitness.TypedSource
 import ParameterFreeReaders.BuchholzIDPrenexSemantics
+import ParameterFreeReaders.StreamTotal
