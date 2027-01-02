@@ -1,6 +1,6 @@
 # Direct Lean witness crosswalk
 
-This supplements the [80-statement evidence index](EVIDENCE.md). Each section is keyed by its stable claim ID in [claim-index.json](claim-index.json). The links below are pinned to the source snapshot of 31 December 2026, not supplied as a substitute for the corresponding mathematical proof. The canonical status and current scope are generated from [claim-index.json](claim-index.json) into the Article 7 table and EVIDENCE.md. Earlier pinned witnesses below describe the scope at that source snapshot; subsequent entries supply refinements. This supplemental crosswalk is not a competing status ledger.
+This supplements the [indexed mathematical statements](EVIDENCE.md). Each section is keyed by its stable claim ID in [claim-index.json](claim-index.json). The links below are pinned to the source snapshot of 31 December 2026, not supplied as a substitute for the corresponding mathematical proof. The canonical status and current scope are generated from [claim-index.json](claim-index.json) into EVIDENCE.md. Earlier pinned witnesses below describe the scope at that source snapshot; subsequent entries supply refinements. This supplemental crosswalk is not a competing status ledger.
 
 ## Article 4, Theorem 13.1 — autonomous operator closure
 
@@ -22,7 +22,7 @@ Claim IDs: `1:prop:orbit-comparison`, `1:prop:majorant-obstruction`, `4:prop:orb
 - [`OrbitValues.lean`](https://github.com/Mira-Cult/math/blob/8df0a6eccc596a6e6afce546875c2fe310bce5d4/lean/ordinal-analysis-examples/OrdinalAnalysisExamples/OrbitValues.lean): generic `noOrdinalTieBreak` and bounded-orbit majorant obstruction.
 - [`noLiteralOrbitEquality` and `noPureExtensionalMajorantOrbitWitnesses`](https://github.com/Mira-Cult/math/blob/8df0a6eccc596a6e6afce546875c2fe310bce5d4/lean/ordinal-analysis-adapters/aggregate-realizer-mathlib-436/OrdinalAnalysisAdaptersAggregateRealizerMathlib436/LiteralOrbitObstruction.lean#L86-L126): literal pure grade-zero Orbit witnesses with ω and ω² values, total recursive term coding, and the all-grade obstruction using calibrated cofinality for the pure root grammar.
 
-The generic tie-break result and literal equality result have different proof roots; the latter does not by itself provide a comparator or isomorphism for the entire extended decorated syntax. See also the [capability obstructions guide](../../../../lean/ordinal-analysis-adapters/OBSTRUCTIONS.md).
+The generic tie-break result and literal equality result have different proof roots; the latter does not by itself provide a comparator or isomorphism for the entire extended decorated syntax. See also the [capability obstructions guide](https://github.com/Mira-Cult/math/tree/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/ordinal-analysis-adapters/OBSTRUCTIONS.md).
 
 ## Article 3, Corollary 7.5 — exact recursive intrinsic-block order
 
@@ -184,6 +184,157 @@ The linked modules were checked with Lean 4.36.0. The original named 14-root Nan
 
 ## Exact PA numerical reflection and the reusable compiler
 
-- [FullReflection.lean](https://github.com/Mira-Cult/math/blob/42a4a99e17ee2a62d5bd17b267bb2866c5dd7daf/lean/ordinal-analysis-adapters/pa-clock-reflection-436/OrdinalAnalysisAdaptersPAClockReflection436/FullReflection.lean) gives both literal quantified PRA implications (`forward`, `backward`), the actual primitive-recursive forward programs (`forwardPrograms`), and the two typed reflection-capability witnesses (`objectReflection`, `reflection`). This is the separate diagonal stack, not the hereditary Goodstein clock of Article 1. The exact mathematical domain and semantics are in `ReflectionCapabilities.lean`; its source fragment is canonical Σ₁ syntax with the original free-variable guard, and truth is ordinary satisfaction. Both directions passed strict kernel checking with the standard axioms only.
+- [FullReflection.lean](https://github.com/Mira-Cult/math/blob/42a4a99e17ee2a62d5bd17b267bb2866c5dd7daf/lean/ordinal-analysis-adapters/pa-clock-reflection-436/OrdinalAnalysisAdaptersPAClockReflection436/FullReflection.lean) gives both literal quantified PRA implications (`forward`, `backward`), the actual primitive-recursive forward programs (`forwardPrograms`), and the two typed reflection-capability witnesses (`objectReflection`, `reflection`). This is the separate diagonal stack, not the hereditary Goodstein clock of Article 1. `forwardPrograms` proves existence of the three actual PR syntax objects and the checked matrix; the explicit-data implementation is in `ProperForwardGlue`. No default serialized certificate bundle is inferred. The exact mathematical domain and semantics are in `ReflectionCapabilities.lean`; its source fragment is canonical Σ₁ syntax with the original free-variable guard, and truth is ordinary satisfaction. Both directions passed strict kernel checking with the standard axioms only.
 - [QuantifiedCertificates.lean](https://github.com/Mira-Cult/math/blob/448881619bc73ac3c6d2db2096bff83791796534/lean/pra-logic/PRALogic/QuantifiedCertificates.lean) is the independent checked proof-tree presentation used by the named PRA adapter. It proves certificate soundness and completeness for the actual quantified derivability relation. The capability reifies a derivability proof into certificate existence by choice; it does not claim a serialized enormous default proof.
 - [Lean-to-PRA and Lean-to-Stock compiler](https://github.com/Mira-Cult/math/tree/7c643eee69623b9c62922dc4dddb0dc1aa4990b3/lean/lean-to-pra) supplies compact proof certificates for its supported ordinary Nat proof grammar, checked primitive-recursive definition lowering, and compositional representations for finite data. The full integrated test suite passed 434 jobs, including original arithmetic computation proofs, proof sharing, negative tests, and the two-value recurrence regression.
+
+
+## Structural restrictions and proof-to-reader compilers
+
+- [Exact grade-zero width four](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/laver-ordinal-mathlib/ClockWidthFourExact.lean#L54): `NativeQuery.ClockEarlyOrdinal.gradeZeroWidthFourExact` states equality with ω^ω, for both full and visible rank. The upper lemma bounds all original legal moves by the early-machine rank. The lower lemma is the concrete cap construction. This is not an all-grade assertion at width four.
+- [Direct native reader bound](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/laver-ordinal-mathlib/NativeReaderClockCalibration.lean): `rawDerivationClockBound`, `everyRawTypedClockBound`, `everyRawTypedNormStrictViaClock` on the original raw typed reader grammar. The width is computed by `RawDerivation.width`; finite data are preserved through type normalization and dummy-thunk simulation. The comparison counts original replies, not equality of private reduction counts.
+- [Positive closed-opening spectra](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/ordinal-analysis-adapters/closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/Spectrum.lean): `allBoardRankStrict`, `allBoardLevelSupPsi`, `allBoardOrderLevelSupPsi`, `allBoardUnionSupPsi`, `allBoardOrderUnionSupPsi` establish strict individual-width bounds and exact level and positive union ceilings, comparing the actual all-choice full and visible ranks and separately the padded numerical history order type. See the [scoped dictionaries](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/ordinal-analysis-adapters/closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/Scopes.lean). They are host mathematical benchmark dictionaries, not an identification of fixed-width rank with KB order type or invented object-level well-foundedness proof.
+- [Original RCA₀ compiler](https://github.com/Mira-Cult/math/blob/66f2ef8876ea0ff6bff925a4b742f4805245ff34/lean/ordinal-analysis-adapters/ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalActualRCA.lean): `actualRCATerm`, `actualRCATerm_sound`, `actualRCACompiler`. [Exact RCA₀ image](https://github.com/Mira-Cult/math/blob/66f2ef8876ea0ff6bff925a4b742f4805245ff34/lean/ordinal-analysis-adapters/ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalActualRCACalibration.lean): `actualRCAFreshCalibration`, `actualRCAPaidCalibration`.
+- [Original WKL₀ compiler](https://github.com/Mira-Cult/math/blob/66f2ef8876ea0ff6bff925a4b742f4805245ff34/lean/ordinal-analysis-adapters/ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalActualWKL.lean): `actualWKLTerm`, `actualWKLTerm_sound`, `actualWKLCompiler`. [Exact WKL₀ image](https://github.com/Mira-Cult/math/blob/66f2ef8876ea0ff6bff925a4b742f4805245ff34/lean/ordinal-analysis-adapters/ground-reader-functional-436/OrdinalAnalysisAdaptersGroundReaderFunctional436/FunctionalActualWKLCalibration.lean): `actualWKLFreshCalibration`, `actualWKLPaidCalibration`. Both compiler profiles take every original accepted literal well-ordering certificate, with a successful extraction into the ground reader and exact image supremum ω^ω in both fresh and paid ranks. WKL₀ uses its finite majorant and bounded search, not a branch oracle; these are not claims of literal PRA proofs of the entire interpretation.
+
+## Reusable compiler and regression evidence (January 1, 2027)
+
+- [Lean-to-calculus core](https://github.com/Mira-Cult/math/tree/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/lean-to-calculus): backend-neutral representation, operation, calculus and proof-transport interfaces. [Lean-to-Stock](https://github.com/Mira-Cult/math/tree/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/lean-to-stock) transports the supported literal PRA judgment into Stock proof existence, not a serialized constructive Stock proof.
+- [Lean-to-PRA Quickstart](https://github.com/Mira-Cult/math/blob/44186f8917b8a7e386af23f9510cf46e63e40694/lean/lean-to-pra/QUICKSTART.md), [reference and tests](https://github.com/Mira-Cult/math/blob/44186f8917b8a7e386af23f9510cf46e63e40694/lean/lean-to-pra/README.md): ordinary Nat proof inspection, portable compact certificates for supported rules, automatic universal closure, explicit existential introduction, compositional finite-data representations, primitive-recursive definition lowering including arbitrary fixed predecessor windows, and transport of PRA derivability to Stock. The compiler rejects unsupported dynamic lookback and nonrepresentable dependencies; model-uniform proof existence and materialized proof rows are distinct interfaces. The combined strict build passed 444 jobs.
+- [DAG sharing](https://github.com/Mira-Cult/math/commit/3ae218472ccb7e1d2c4b3ea2c32e715aeb3c2403): a real 30-level source proof diamond with over a billion expanded leaves compiles to 31 checked rows (559 bytes). The [actual producer stress tests](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/lean-to-pra/LeanToPRA/ProducerSharingTests.lean) also report a repeated instantiated theorem diamond of 44 rows and 842 bytes. These are measured compressed certificates, not asymptotic bounds on all proofs.
+- [Matrix generator and exact evidence data](https://github.com/Mira-Cult/math/commit/e712bc28b66d661abb4f1eb58ef6f80c85a1d431): canonical 240 IDs and 1,550 populated theory cells retained in the granular matrix. The mathematical-only view is generated from the same input. [Final arithmetic reuse and strict reverse-dependency regression](https://github.com/Mira-Cult/math/commit/a167c8d4d3c7389778f48c5c9a386b590f3d267e): 5,241 modules passed and all 1,567 fixed typed capability queries had identical outcomes. The latter includes component and scoped checks, not 1,567 distinct capability definitions.
+
+# Review-round crosswalk refinements
+
+The canonical evidence table and claim index should remain generated for all
+indexed statements after the revised articles have been integrated. This
+addendum is to be merged into LEAN-WITNESSES.md (not counted as another
+numbered theorem or separate status system).
+
+## Article 2, Theorem 3.1 and Appendix D.1–D.2
+
+- [NativeExactGradeCalibration.lean](https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/laver-ordinal-mathlib/NativeExactGradeCalibration.lean):
+  `nativeSourceGradeNorm`, `nativeChartGradeNorm`,
+  `nativeSourceUnionNorm`, `nativeChartUnionNorm`. Unlike
+  `Calibration.finite`, these quantify over independently typed designated
+  roots (the definition GradeRoot requires original RawTypedFwd, scope and
+  a literal initial trace), not only outputs of a compiler from an accepted
+  arithmetic certificate.
+- [NativeRawForwardBridge.lean](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/laver-arithmetic-bridge/NativeRawForwardBridge.lean):
+  `rawHistoricalRootStock` supplies the actual literal same-sort
+  Stock source certificate, with actual original typed/scope and trace
+  premises. [NativeHistoricalTypedUpper.lean](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/laver-ordinal-mathlib/NativeHistoricalTypedUpper.lean):
+  `typedActualChartUpper` and `gradeRootEmbedding` connect that literal
+  comparator to the real chart history.
+- [NativeReaderClockCalibration.lean](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/laver-ordinal-mathlib/NativeReaderClockCalibration.lean):
+  `rawDerivationClockBound`, `everyRawTypedClockBound`,
+  `everyRawTypedNormStrictViaClock` are the alternative actual upper
+  for every raw typed root. [NativeReaderClockRank.lean](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/laver-ordinal-mathlib/NativeReaderClockRank.lean):
+  `actualNativeClockBound` is the earlier intermediate theorem conditional
+  on NormalizedCheck; the full theorem discharges it. These are host rank
+  comparisons, not substitute literal object-source WO derivations.
+
+## Article 4, outstanding navigation entries
+
+- `4:th:iterative` (4.5):
+  [ActualTypedOrbitProgram.lean](https://github.com/Mira-Cult/math/blob/4838e679881fc33f9bda5fc0f0cda3c2398efd57/lean/ordinal-analysis-adapters/orbit-positions-typed-436/OrdinalAnalysisAdaptersOrbitPositionsTyped436/ActualTypedOrbitProgram.lean),
+  `typedGOrbitCalibrated`: actual closed Church-numeral iterator;
+  the existing table records the full generated course and beta proof.
+- `4:th:orbitsyntax` (5.1):
+  [GeneratedPackageCoherentIndex.lean](https://github.com/Mira-Cult/math/blob/e338ec778244e17803ccc4f6a6cbc5f1c15da6cf/lean/ordinal-analysis-adapters/orbit-positions-typed-436/OrdinalAnalysisAdaptersOrbitPositionsTyped436/GeneratedPackageCoherentIndex.lean).
+  `generatedCoherentLookup` and `DecoratedCoherent.lookupPathWith` check the
+  actual generated local fields; the structural position isomorphism has
+  the companion operator-level witnesses. Full
+  arbitrary pure-expression evaluator separate.
+- `4:th:orbitptyx` (5.4):
+  [ClockNativeOperators.lean](https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/finite-order-collapsing/FiniteOrderCollapsing/ClockNativeOperators.lean):
+  `clockOperatorDilator`, `clockHigherStageSupport`, and
+  `clockHigherOrbitPreservation`: actual operator/support decomposition
+  and clock-native orbit preservation.
+  General higher-type pure action interpretation and effectivity are not
+  inferred from these component proofs.
+- `4:th:collapsebound` (6.3):
+  [LazyNumericDescent.lean](https://github.com/Mira-Cult/math/blob/1bebf2cffd9549bbd310b612f4ae84a1ec3bcbf6/lean/finite-order-collapsing/FiniteOrderCollapsing/Numeric/LazyNumericDescent.lean).
+  `numericStepDescent`, `monitorEquation`, `monitorCorrect`: actual
+  finite marker construction and strict source comparison;
+  literal terminal ordinal-value identification is mathematical.
+- `4:th:clockcollapse` (7.2):
+  [FullMasterOrdinary.lean](https://github.com/Mira-Cult/math/blob/2b5b3232b2954782251132e0f05518150c28abe9/lean/ordinal-analysis-adapters/buchholz-finite-order-436/OrdinalAnalysisAdaptersBuchholzFiniteOrder436/FullMasterOrdinary.lean).
+  `fullMasterOrdinaryIso`, `masterFullInitial`, `masterFullCoherent`,
+  `fullMasterNumericalExhaust`: exact U+1+J full master, ordinary host
+  isomorphism and coherent cuts;
+  original X_g raw marker/width descent distinct from its own exact
+  terminal ceiling.
+- `4:th:uniform-z3` (8.1):
+  [CostCollapseHostTerms.lean](https://github.com/Mira-Cult/math/blob/d5d807ece6dfdce7e6d9170ed5d34625c86779df/lean/ordinal-analysis-adapters/buchholz-finite-order-436/OrdinalAnalysisAdaptersBuchholzFiniteOrder436/CostCollapseHostTerms.lean).
+  `termCodeStrict` and `originalTypedCutWF`: actual finite typed-cost
+  cut embeddings into same-grade literal
+  Stock-certified comparisons; full clock-native source WO one extra sort;
+  full typed-cost master literal source WO distinct.
+
+## Article 4, Theorems 13.1–13.4 and 15.1 — independent equational justification
+
+- [EquationalCandidates.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/typed-query-calculus/EquationalCandidates.lean) and [EquationalGround.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/typed-query-calculus/EquationalGround.lean): fundamental candidate theorem, least ground generation and pure formations.
+- [EquationalGeneratedReadback.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/aggregate-436/OrdinalAnalysisAdaptersAggregate436/EquationalGeneratedReadback.lean), [EquationalOpen.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/aggregate-436/OrdinalAnalysisAdaptersAggregate436/EquationalOpen.lean), [EquationalAggregate.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/aggregate-436/OrdinalAnalysisAdaptersAggregate436/EquationalAggregate.lean): direct finite readback and generated-good, open-input and stage preservation.
+- [EquationalStageExact.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/aggregate-436/OrdinalAnalysisAdaptersAggregate436/EquationalStageExact.lean), [EquationalNumericLinear.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/aggregate-clock-436/OrdinalAnalysisAdaptersAggregateClock436/EquationalNumericLinear.lean), [EquationalNumericOrder.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/aggregate-clock-436/OrdinalAnalysisAdaptersAggregateClock436/EquationalNumericOrder.lean): exact stage alphabet/comparison parity, numerical linearity and well-foundedness. The actual equational upper proof does not use the old reader upper. The new canonical receipt PR algorithm and internal fixed-cut proof are supplied at the paper level; the exact host statements do not themselves constitute a literal Stock certificate for the new comparator.
+- [UntypedReceiptObstruction.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/aggregate-436/OrdinalAnalysisAdaptersAggregate436/UntypedReceiptObstruction.lean) and [EquationalTreeObstruction.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/aggregate-436/OrdinalAnalysisAdaptersAggregate436/EquationalTreeObstruction.lean): actual non-ground loop and exact tree-generation equivalence given the explicit node equations. The reduction establishing Π¹₁-completeness of untyped generation is proved mathematically in Article 4.
+
+## Article 6
+
+- `6:thm:finite-levels` (1.2):
+  [OriginalReaderQuery.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/OriginalReaderQuery.lean#L13-L47):
+  `sourceQueryStrict`, `sourceQueryExact`.
+  [OriginalReaderSpectrum.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/OriginalReaderSpectrum.lean#L59-L117):
+  `sourceFullStrict`, `sourceFullExact`, `sourceHistoryStrict`,
+  `sourceHistoryExact`. These quantify the original LevelTyped closed
+  numerical reader and literal PR3 dispatch; all three suprema are exactly
+  the ordinary positive finite-level ordinal. Earlier grouped m+1 bounds
+  remain useful as conventional-label bounds, not the exact rank theorem.
+  The dependent named-interface extension is separate.
+- `6:thm:positive` (6.1):
+  [ReadyOriginalNamedHistory.lean](https://github.com/Mira-Cult/math/blob/25694097bb472303dcadf266b7bf9da012313fbe/lean/ordinal-analysis-adapters/buchholz-pi11-proof-436/OrdinalAnalysisAdaptersBuchholzPi11Proof436/ReadyOriginalNamedHistory.lean):
+  `originalNamedHistoryWO` literal original order for every acyclic
+  declaration bank and PositiveTyped reader. Finite dependency-height
+  bounds and effective labels via supplied source derivations are distinct
+  from a uniform numerical proof-code printer.
+
+## Article 2, Proposition 5.9 — width five
+
+[WidthFiveDynamic.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/laver-ordinal-mathlib/WidthFiveDynamic.lean): `widthFivePromptStrict` and `widthFiveFullStrict` give the strict lower bound ω^ω+1 on the original all-legal grade-zero machine. The two companion sources prove the actual loop/call-path identities and increment induction, not a surrogate script. See the [replay record](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/laver-ordinal-mathlib/WIDTH-FIVE.md).
+
+[WidthFiveAmplifiedRoot.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/laver-ordinal-mathlib/WidthFiveAmplifiedRoot.lean): `widthFiveAmplifiedPrompt` and `widthFiveAmplifiedFull` strengthen the original lower bound to ω^(ω+1)+1 by an actual further closure packaging and iteration in the same width-five clock.
+
+## Article 6, Theorem A.3 — uniform open progression
+Claim ID: `6:thm:uniform-progress`. The printed theorem treats a fixed
+finite ordinary positive-ID bank and an open arithmetic predicate,
+under arbitrary threshold valuations with a common valid axiom clause.
+The relevant exact public witnesses are the [truth-independent proof
+heads and exposure](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/ordinal-analysis-adapters/closed-opening-reader-436/OrdinalAnalysisAdaptersClosedOpeningReader436/OpenProgressUniform.lean),
+the [threshold rule estimates](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/ordinal-analysis-adapters/closed-opening-reader-436/OrdinalAnalysisAdaptersClosedOpeningReader436/OpenProgressThreshold.lean),
+[uniform source and sharp-bound construction](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/ordinal-analysis-adapters/closed-opening-reader-436/OrdinalAnalysisAdaptersClosedOpeningReader436/OpenProgressSharpFinal.lean),
+and [the actual board source and sharp bound](https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/lean/ordinal-analysis-adapters/closed-opening-reader-436/OrdinalAnalysisAdaptersClosedOpeningReader436/OpenProgressSharpActual.lean).
+Article 6's normalization and cofinal lower construction precede Article 2
+Theorem 6.6; Article 6 Theorem 1.2 follows from it.
+
+## Article 6, Theorem 2.2 — level-zero readers
+Claim ID: `6:thm:level-zero`. The new direct proof uses arithmetical
+candidate predicates in an arbitrary ACA₀ model and the literal
+simply typed suspended fan with primitive recursion at arbitrary
+arrow types. The exact three original-reader suprema are ε₀.
+[ZeroReaderSpectrum.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/ZeroReaderSpectrum.lean#L45-L68):
+zeroReaderQuerySpectrum, zeroReaderFullSpectrum and zeroReaderHistorySpectrum
+now prove the exact actual original family at ε₀. [ZeroReaderUpper.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/ZeroReaderUpper.lean#L15-L48)
+proves all three strict individual bounds, and [ZeroReaderScopes.lean](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436/ZeroReaderScopes.lean)
+provides the precise capability dictionaries. These results use actual Nat/Rec
+source syntax, arbitrary PR dispatcher semantics and a direct structural
+typed-tree comparison. The literal ACA₀ fixed-reader well-ordering assertion
+is still the independently reviewed mathematical argument, not a checked
+literal source derivation.
+
+## Article 4, Lemma 13.5 — normal envelope
+The exact order functor, finite cutoff support, initial map,
+and last-fibre embedding are given by
+[NormalEnvelope.lean and related scope](https://github.com/Mira-Cult/math/blob/beefda8fa8cd64fdfb830c649fd2f63825d69c0c/lean/ordinal-analysis-adapters/aggregate-436/SCALAR-OBSTRUCTIONS.md).
+The manuscript's ordinary normal envelope preserves the staged bound
+via its same-sort fixed-cut input and one-point addition. It is not a
+first-order scalar generation theorem for the full grade.

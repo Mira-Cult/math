@@ -58,23 +58,25 @@
 \title{\bfseries Ordinal Ranks in Left-Distributive Binary-Tree Algebras\\[2pt]
 \large Laver-style charts calibrated to finite-order arithmetic}
 \author{Mira}
-\date{December 2026}
+\date{January 2027}
+\hyphenation{ar-gu-ment ar-gu-ments di-rec-tion di-rec-tions suf-fi-cient con-struct-ed}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We construct algebras of finite binary trees satisfying the
+We construct algebras of pairs of finite binary trees satisfying the
 left-distributive law $x(yz)=(xy)(xz)$ whose multiplication alone
-determines a well-ordered quotient. A lift adds one new class above
+determines a well-ordered quotient. A local lift of a chart adds one new class above
 all existing classes, and compatible unions take suprema. Following
 these operations along a countable well-founded computation of rank
 $\xi$ gives an actor of rank $1+\omega^\xi$ in the game that counts
 every right multiplication at an active actor. For independently typed
 polymorphic readers of grade $g$, the supremum of these ranks is the
-proof-theoretic ordinal of $(g+2)$-sorted arithmetic. The upper bound
-uses same-sort well-foundedness of the numerical marker order, and the
-lower bound uses the common proof-to-reader interpretation; neither
-uses calibration of the graded clock. Rows of nonzero square-zero
+proof-theoretic ordinal of $(g+2)$-sorted arithmetic. The algebraic rank theorem is independent of arithmetic. Its arithmetic
+application transfers the same-sort well-foundedness theorem for typed
+reader receipts to the intrinsic quotient; its lower bound uses the
+shared proof-to-reader interpretation. Neither direction of this
+calibration needs the physical graded clock. Rows of nonzero square-zero
 elements of the ordinary Laver inverse limit have finite range.
 Already the chart of a computation with one question has no
 homomorphism to that limit preserving and reflecting the terminal class.
@@ -132,7 +134,7 @@ For arithmetic calibration let $E_0=\N$, and let sort $E_{i+1}$
 consist of sets of elements of $E_i$. Write $\Z_k$ for the ordinary
 choice-free arithmetic of sorts $E_0,\dots,E_{k-1}$, with full
 comprehension at each set sort and full induction; $\Z_\omega$ is
-the union over finite ceilings. We use the ordinary well-ordering norm
+the union over finite ceilings. Working with the intended full sort model, we use the ordinary well-ordering norm
 \[
   \alpha_k=\sup\{\otp(D):D\text{ a primitive-recursive strict linear order on }\N,
                              \ \Z_k\vdash\WO(D)\},
@@ -142,9 +144,11 @@ successive pair not descending in $D$. The common arithmetic
 interpretation of proofs as numerical readers is established in
 \cite{sharedreader}. The interpretation itself does not enumerate
 candidate proofs during execution. For the lower bound we use the observer and chronological-reader
-translation. The independent upper bound uses the companion's same-sort
-reducibility theorem for every well-typed native root. Neither depends on
-the graded clock's calibration. Section~\ref{alg:sec:physical-intrinsic}
+translation. The upper bound transfers the companion's same-sort
+receipt-order theorem for every well-typed native root to the intrinsic
+quotient. Thus the algebraic realization and its rank calculation are
+proved here, whereas both arithmetic bounds use the common typed-reader
+analysis. Neither bound needs the physical clock calibration. Section~\ref{alg:sec:physical-intrinsic}
 separately applies that clock calibration to a chart of physical moves.
 
 \begin{theorem}[Arithmetic calibration]\label{th:calintro}
@@ -172,8 +176,8 @@ multiplication recovers a well-order. There are two requirements:
 every legal multiplication must be accounted for, not just a
 chosen simulation, and the bound of a fixed typed source must be
 provable in the matching finite-order theory. The first requirement
-is algebraic; the second will use a direct finite-sort reducibility
-argument.
+is algebraic; for the second we transfer the fixed-root receipt-order
+theorem of the common typed-reader analysis.
 
 A binary-tree carrier records potential actors. Multiplication
 applies a row operation to the two components of an actor. A
@@ -192,8 +196,9 @@ properties needed for the calculation.
 
 \begin{theorem}[Algebraic realization]\label{alg:thm:main}
 Let $q$ be an initial state in a well-founded transition system,
-with nonterminal successors fairly enumerated by an infinite sequence
-in which each occurs infinitely often. Give a terminal state rank
+where terminal states have no successors and, at each nonterminal state,
+the nonempty countable set of all successors is enumerated by an infinite
+sequence in which every successor occurs infinitely often. Give a terminal state rank
 zero and a state $q$ the rank
 \[
            \rho(q)=\sup_{p\text{ successor of }q}(\rho(p)+1).
@@ -213,6 +218,14 @@ We first prove the algebraic construction for arbitrary well-founded
 sources, and only afterwards restrict its inputs by arithmetic typing.
 
 
+\paragraph{Notation guide.}
+$\mathcal T$ denotes finite ordered binary trees, $M$ the
+chart (a subtree-closed subfamily), $q=(a,b)$ an actor, and
+$\bar q=\langle a,b\rangle$ its tree root. $F_q$ is the
+row evaluation. $\rho$ is the game rank and $\operatorname{otp}$
+the type of its intrinsic quotient. $\mathsf{CN}$ is the
+Church numeral type when the proof compiler is introduced
+in Section~7.
 \section{Tree rows and their game}\label{alg:sec:rows}
 Let $\T$ be the finite ordered binary trees generated by a leaf $\leaf$
 and pairing $\pair{x}{y}$. Put $\ell(\leaf)=1$ and
@@ -705,8 +718,6 @@ $\omega^\beta$; dropping other summands gives the lower bound
 $\omega^\beta\cdot\omega=\omega^{\beta+1}$ on the full sum.
 Taking their supremum and using continuity gives the equality.
 \end{proof}
-This is the ordinal identity common to the tree-chart construction
-and the pure orbit interpretation of Article~4.
 
 \begin{theorem}[Exact rank formula]\label{alg:thm:exp}
 Suppose the seed is a good board with the local staircase invariant and
@@ -715,10 +726,9 @@ root compiled at source state $q$ has rank
 $\gamma+\omega^{\rho(q)}$ and its quotient has type
 $\gamma+\omega^{\rho(q)}+1$.
 If the seed quotient has arbitrary type $\delta$, the root rank is
-$\delta$ at an inactive state and $\delta+\omega^{\rho(q)}$ otherwise.
+$\delta$ at a terminal source state and $\delta+\omega^{\rho(q)}$ otherwise.
 \end{theorem}
-The fair repetition identity of Article~1, Lemma~1.1, also
-applies here. The ordinal calculation underlying the following proof is the universal-tree
+The ordinal calculation underlying the following proof is the universal-tree
 Kleene--Brouwer calculation of Aschenbrenner and Pong
 \cite[Lem.~4.11 and (4.7)]{AP}: the fair unfolding has infinitely
 many children and tail-cofinal child ranks. Here those sums are realized
@@ -804,30 +814,30 @@ comparison is primitive recursive even when obtaining the next
 state is not.
 
 \subsection{The source grammar and the proof compiler}
-Use the finite-kind polymorphic language with a numerical query,
-with kinds $K_0=*$ and $K_{j+1}=K_j\to *$.
-The types are variables, arrows between proper types, universal
-types over $K_j$, type abstractions with proper body
-and type applications. At grade $g$ all kinds in these rules are
-among $K_0,\ldots,K_g$. The term constructors are variables,
-typed abstraction and application, type abstraction and specialization,
-and $\mathrm{ask}\,f$ with $f:\CN\to A$, where
-$\CN=\forall X:*.\,(X\to X)\to X\to X$.
-Conversion uses forward type beta reduction.
-A root is a closed term of type $\CN$ with a typing derivation
-and a derivation of the indicated kind restriction; no proof of
-arithmetic or ordinal bound is part of this grammar.
-Evaluation is call-by-value, requesting a number when the
-argument of $\mathrm{ask}$ has become a value.
-For example $\mathrm{ask}\,(\lambda x:\CN.x)$ has visible rank $1$,
-so its compiled root has rank $\omega$; a closed value has rank $2$.
+The common source language is the finite-kind polymorphic
+reader of Article~2, Appendix~C~\cite{sharedreader}.
+For this application recall that its proper types use arrows
+and universal quantification over $K_0=*, K_{j+1}=K_j\to *$,
+with type abstraction and application. At grade $g$ the kinds
+range from $K_0$ to $K_g$. The numerical type is
+$\CN=\forall X:*.\,(X\to X)\to X\to X$; an
+$\mathrm{ask}\,f$ requests a numeral after its argument
+$f:\CN\to A$ has become a value. The language has the usual
+term and type abstractions and applications, forward type-beta
+conversion, and call-by-value evaluation.
+A root is a closed term of type $\CN$ with a typing and
+kind-restriction derivation, not a proof or an ordinal annotation.
+For example $\mathrm{ask}\,(\lambda x:\CN.x)$ has visible
+rank $1$ and its compiled chart root has rank $\omega$;
+a closed value has designated rank $2$.
 
-The source language is related to System F and its computational
-interpretation of arithmetic \cite[Ch.~15]{girardtypes}. The particular
-algebraic claim is not normalization alone: it concerns the
-intrinsic classes and all right operands of the resulting chart.
-
-The lower-bound construction uses the common proof-to-reader interpretation~\cite{sharedreader}, but need not pass through the untyped graded clock, its guard/wire factorization, or its rank theorem. We give the remaining translation explicitly.
+The source language belongs to the System F tradition
+\cite[Ch.~15]{girardtypes}. What is new in the algebraic claim
+is not normalization but the intrinsic classes and all right
+operands of the compiled chart. The lower bound shares the
+proof-to-reader interpretation with Article~2, not its physical
+machine or guard/wire factorization. The following translation
+is all that is needed to enter the algebraic construction.
 
 \begin{lemma}[Translation of a numerical reader]\label{alg:lem:native-reader}
 Suppose an addressed numerical computation has a well-scoped finite typing derivation in the intermediate language in~\cite{sharedreader}, with specialization grades at most $g$, with only the numerical oracle as free computational input. Suppose that on every numerical stream it returns an index of a failed edge for a fixed primitive-recursive comparison. Then there is an effectively constructed closed native term of type $\CN$, of grade $g$, whose requests are chronological and stop with the first failed edge.
@@ -938,8 +948,9 @@ Its compiled chart covers that reader, so its rank is at least
 the order type of $D$. Taking suprema gives equality. A proof in the union uses only finitely many sorts; hence $\alpha_\omega=\sup_g\alpha_{g+2}$, and the supremum of the chart ranks over all grades equals that norm.
 \end{proof}
 
-The result can be sharpened for the fixed two-label seed.
-Article~2, Corollary~5.4, supplies a recursive reader of each exact
+An additional effective spectrum statement for the fixed two-label
+seed uses the separate clock-based selector. Article~2, Corollary~5.4
+\cite{sharedreader}, supplies a recursive reader of each exact
 rank named in its fixed order $L_g$ of type $\alpha_{g+2}$.
 Theorem~\ref{alg:thm:exp} therefore gives precisely the designated
 chart-root ranks
@@ -1013,13 +1024,13 @@ paths is exactly the intrinsic class comparison, with the same seed
 prefix. Repeating the children preserves the source rank: at a node
 the supremum of the child ranks plus one is unchanged. At fixed grade
 and width, if $\rho$ is the physical root rank, the designated class
-therefore has rank $\gamma+\omega^\rho$, by the chart rank calculation.
+therefore has rank $1+\omega^\rho$, by the chart rank calculation with the two-label seed.
 The repeated path order is provably well-founded in the source theory
 at that grade. Indeed, an infinite descending path sequence would give
 an infinite branch by arithmetical Kleene--Brouwer extraction, and
 projecting its indices would give an infinite physical execution.
 The established cofinal physical graph ranks give the lower cut,
-since $\gamma+\omega^\rho\geq\rho$; the same-grade provably
+since $1+\omega^\rho\geq\rho$; the same-grade provably
 well-founded path order gives the upper cut. The supremum is exactly
 $\alpha_{g+2}$ at grade $g$.
 
@@ -1075,9 +1086,9 @@ ordinary inverse limit.
 The algebraic construction separates a generic rank-realization theorem
 from arithmetic calibration. Its tree carrier admits a local extension
 that increases the intrinsic quotient by exactly one class, and a fair
-unfolding of a dialogue turns ranks into powers of $\omega$. The
-fixed-root well-foundedness proof concerns all right operands; the
-lower bound uses the computational interpretation of arithmetic proofs.
+unfolding of a dialogue turns ranks into powers of $\omega$. The exact intrinsic address isomorphism transfers the shared typed-reader
+well-foundedness theorem to all right operands of the chart. The lower
+bound uses the same computational interpretation of arithmetic proofs.
 These together establish Theorem~\ref{th:calintro}. The separate
 physical-move chart uses the graded clock as its source; it is not
 needed in the native calibration. The square-zero obstruction shows
@@ -1103,9 +1114,9 @@ University Press, 1989, Chs.~6, 14--15.
 algebras and embedding algebras}, Advances in Mathematics 130 (1997),
 201--241. \url{https://arxiv.org/abs/math/9209202}.
 \bibitem{sharedreader} Mira, \emph{The Graded Clock and the Ordinal of Finite-Order Arithmetic} (2026),
-Article 2 of this edition, Appendices B--D (proof interpretation,
+Companion paper (Article 2 in the collected edition), Appendices B--D (proof interpretation,
 chronological reader translation, and numerical receipt order),
 Sections 4--5 and Appendices E--I (clock).
-\href{https://github.com/Mira-Cult/math/blob/main/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex}{Article source}. 
+\href{https://github.com/Mira-Cult/math/blob/982e7c4d914daa919510f5590af26bcfa0000816/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/02-graded-clock/manuscript.tex}{Article source}. 
 \end{thebibliography}
 \end{document}

@@ -3,6 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype,array}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Parameter-Free Polymorphism and the Ordinal of Query Computations},pdfauthor={Mira}}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \hyphenation{parameter-free well-founded non-standard ordinal-notation}
@@ -30,14 +31,21 @@ language with recursion on natural numbers, require that the body
 of every universal type $\forall X.B$ have no free variable besides
 $X$. The supremum of the resulting ranks is
 $\psi_0(\Omega_\omega)$, the proof-theoretic ordinal of $\PiCA$.
-The same value is obtained whether we count questions, count all
-computation steps, or take the order types of complete history
-comparisons. We extend the language to allow certain positive
+At level zero the supremum is $\varepsilon_0$; at each positive
+finite level $m$ it is exactly $\psi_0(\Omega_{m+1})=|\ID_m|$.
+These finite-level values
+and their union are the same whether we count questions, count
+all computation steps, or take the order types of complete
+history comparisons. We extend the language to allow certain positive
 dependencies on other variables, with local argument types and
 arbitrary finite lists of immutable closed type names. Its
 supremum is unchanged. For each fixed reader of the extended
 language we give a recursive assignment of decreasing terms in
-Buchholz's conventional notation to all legal histories.
+Buchholz's conventional notation to all legal histories. At the
+ground level, we translate actual proofs of well-ordering in
+$\mathsf{RCA}_0$ and $\mathsf{WKL}_0$ into bounded-loop readers
+with exact rank supremum $\omega^\omega$; the latter translation
+eliminates the branch witness by finite majorization.
 \end{abstract}
 
 \section{Programs that ask questions}
@@ -48,8 +56,9 @@ and then repeats this entire computation $n$ times has query
 rank $\omega^2$. How far can this go?
 
 The answer depends on what programs may pass to one another.
-The arrow-only clock of the companion analysis has supremum
-$\varepsilon_0$, whereas unrestricted impredicative readers
+The simply typed readers of our original language have
+supremum $\varepsilon_0$, as does the arrow-only clock of the
+companion analysis. Unrestricted impredicative readers
 at the first grade reach the ordinal of second-order
 arithmetic \cite{clock}. Between these two lies an interesting
 landmark.
@@ -90,6 +99,12 @@ We turn the closure and leastness proofs into readers that
 find a failure of descent in an arbitrary sequence. A
 chronological query service makes the rank of the resulting
 reader equal to the order type of the cut.
+
+At the other end, Section~7 translates proofs of well-ordering in
+$\mathsf{RCA}_0$ and $\mathsf{WKL}_0$ into ground readers. Its
+answer is not just a rank bound on toy loop scripts: the same
+$\omega^\omega$ supremum holds on the successful image of a
+compiler for the literal source proofs.
 
 The restriction can also be loosened. The value
 \[
@@ -190,27 +205,121 @@ Induction on the hull construction therefore gives
 $C_0(\alpha)\cap[\alpha,\Omega_{m+1})=\varnothing$;
 Lemma 1.2(h) makes the hull and its collapse constant up
 to $\Omega_{m+1}$. Thus our level-$m$ lower bound is already
-cofinal in $|\ID_m|$. We can state the finite-level comparison
-separately from the exact limit result.
+cofinal in $|\ID_m|$. The physical placement theorem in
+Article~2 supplies the matching upper bound without another
+inductive-definition row.
 
-\begin{theorem}[Finite levels]\label{thm:finite-levels}
+\begin{theorem}[Exact finite levels]\label{thm:finite-levels}
 For every $m\ge1$, let $q_m,p_m,k_m$ be the suprema,
 over parameter-free readers of level at most $m$, of query
-rank, full history rank and history order type, respectively.
+rank, full history rank and padded history order type, respectively.
 Then
 \[
- |\ID_m|\ \le\ q_m\ \le\ p_m\ \le\ k_m\ \le\ |\ID_{m+1}|.
+ q_m=p_m=k_m=|\ID_m|=\psi_0(\Omega_{m+1}).
 \]
-Each individual measure is strictly below $|\ID_{m+1}|$.
+Each individual measure is strictly below this common value.
 \end{theorem}
-The lower construction in Sections~3--5 gives the first
-inequality; the upper bound is proved in
-Section~\ref{sec:finite-level-upper} and its ordinal consequence.
-We do not assert a matching upper bound at each separate finite level.
-Article~7 records the exact ambient suprema, source-selected
-conventional cuts, and the literal original-history well-ordering
-proof, separately from the effective choice of conventional
-labels.
+\begin{proof}
+Put $\beta=|\ID_m|$ and fix an arbitrary closed reader in the
+original level-$m$ grammar of Section~1. Its numerical primitives
+can be combined into one fixed primitive-recursive three-argument
+dispatcher (code and two numerical arguments); a fixed finite
+tuple of arguments is handled by pairing. This is an implementation
+of the same numerical operations and does not add ordinary
+universal binders. If a typing derivation contains free type indices
+outside the scope of any generalization, substitute the numerical
+type for those indices, lifting the substitution through each
+binder. This preserves the level bound and parameter-freeness,
+and changes no erased term or transition. In particular the
+placement map does not require an extra scoping hypothesis on
+the admitted source derivation.
+
+Article~2, Lemma~6.5 places this reader on an actual
+$B_{m,d}$ for a finite width $d$, using marked numerical folds
+and the suspension-preserving continuation translation. It
+preserves all fresh query replies and termination along each
+stream, hence the whole query tree. The private strategy is
+admitted in the all-choice board; the strict fixed-width
+bound of Article~2, Theorem~6.6 gives its query rank $\xi<\beta$.
+This uses the physical upper bound for all legal plays, not merely
+the cofinal selected physical programs.
+
+The ordinal $\beta$ is an epsilon number. For completeness,
+the cofinal finite cuts in Sections~3--5 and Article~2
+admit full induction in $\ID_m$. Induction on their
+nonincreasing finite words (the word-induction argument in
+Article~2) gives the orders of type $\omega^\delta$ for
+cut types $\delta$ cofinal in $\beta$. These orders, and their
+one-point extensions, have the same finite arithmetic
+presentations and induction proofs. By the definition of the
+proof-theoretic ordinal, $\omega^\delta<\beta$.
+Continuity gives $\omega^\beta\le\beta$; the reverse
+inequality holds for every ordinal. In particular $\beta$ is
+closed under successor, finite sums and multiplication, and
+exponentiation to base $\omega$ of smaller ordinals.
+
+Every original private stack move is deterministic; only
+$\draw$ branches over numbers. Thus Article~1, Proposition~6.2
+applies to the original reader's full well-founded tree, not
+to the full tree of its translated physical program.
+If $\xi=0$, the full tree is a finite chain. In general its
+full rank $\eta$ satisfies
+\[
+                \xi\le\eta<\omega\cdot(\xi+1)<\beta.
+\]
+Deleting or inserting finite private work need not preserve
+individual ranks, but cannot cross this epsilon ceiling.
+
+For the order type, a well-founded history tree of rank $a$
+with children ordered by numerical digit has extension-first
+Kleene--Brouwer type at most $\omega^a+1$. For a leaf
+its type is $1$, which satisfies the bound at $a=0$.
+For any nonleaf the proper descendants are the ordered sum of
+the child trees, followed by the root. Each child has rank
+$b<a$ and by induction type at most $\omega^b+1$.
+If $a=c+1$, every child contribution is at most
+$\omega^c\cdot2$ and a sum of at most $\omega$ such blocks
+is at most $\omega^{c+1}$. If $a$ is a nonzero limit,
+every finite partial sum of the child blocks is less
+than $\omega^a$, since its finitely many exponents are
+bounded by some $c<a$ with $c+1<a$. The finite child sums
+or the supremum of their partial sums are therefore at most
+$\omega^a$. Adding the root proves the bound in either case.
+At the actual root, $a=\eta$. The invalid numerical codes
+form a possibly finite initial block of type at most $\omega$.
+Consequently the padded history comparison has type
+at most $\omega+\omega^\eta+1<\beta$.
+
+The cofinal lower construction in Sections~3--5 uses actual
+closed readers of level at most $m$. Their query ranks
+approach $\beta$ from below. Projection from full histories
+to queries and the extension-first history order give
+$q_m\le p_m\le k_m$, so all three suprema equal $\beta$.
+\end{proof}
+
+At level zero the corresponding exact value is $\varepsilon_0$
+(Theorem~\ref{thm:level-zero}); its proof uses the original
+simply typed reader directly, rather than the placement with
+marked numeral folds.
+The proof dependencies are acyclic. Sections~3--5 construct the
+cofinal typed readers directly from ordinary finite-row cuts;
+Appendix~\ref{app:finite-id}, including Theorem~\ref{thm:uniform-progress},
+normalizes such finite-row proofs and the free-progression source.
+Article~2, Theorem~6.6 uses those two results together with its
+physical placement and safety argument. Only then does
+Theorem~\ref{thm:finite-levels} transfer the exact finite spectra
+back to these original readers.
+
+The positive-level result concerns the original parameter-free
+grammar, including arbitrary finite repetition of its closed
+types. Replacing occurrences of closed types by finite acyclic
+names is harmless when they can be expanded to that grammar
+without exceeding level $m$. The more general dependent
+named-type language in Section~\ref{sec:positive} uses a
+different dependency-height measure and is not in the scope
+of this finite-level placement argument. We keep its own
+finite-inductive-definition proof and conventionally labelled
+histories, with exact union calibration, below.
 
 \section{The upper bound for an arbitrary reader}\label{sec:original-upper}
 
@@ -343,6 +452,120 @@ rank. The query tree embeds by filling in deterministic
 private transitions, preserving proper extension, and hence
 has the same upper bound. This proves the upper half of
 Theorem~\ref{thm:main} independently of any source compiler.
+
+\subsection{The simply typed endpoint}
+
+\begin{theorem}[Level zero]\label{thm:level-zero}
+With the same definitions of the three suprema as in
+Theorem~\ref{thm:finite-levels}, at level zero we have
+\[
+                 q_0=p_0=k_0=\varepsilon_0.
+\]
+Each individual history order is provably well-founded in
+$\Aca$ and all three individual measures are strictly below
+$\varepsilon_0$.
+\end{theorem}
+\begin{proof}
+A level-zero derivation contains no type abstraction or
+specialization and no universal type. Substitute $\N$ for
+any free type variables; this does not change its erased
+program. The candidate argument just given therefore needs
+only arithmetical definitions in the set $H$. In particular
+its arrow clause quantifies over numbers coding values and
+stacks, not over candidate sets. Each fixed type has a
+finite arithmetic candidate formula, as do the recursion
+invariant and the good-cone predicate. Every use of induction
+in the argument, including induction on the numerical
+iteration count in the recursion rule, is arithmetic in $H$.
+The same least-element argument works in every Henkin model
+of $\Aca$ (including nonstandard numerical domains). Apply
+it to the range of a proposed descending graph in the
+padded numerical history order, formed by arithmetic
+comprehension. Completeness gives $\Aca\vdash\WO(K_r)$ for
+each fixed level-zero reader $r$. The classical ordinal
+of $\Aca$ is $\varepsilon_0$ \cite[table in \S1]{marconemontalban}.
+Since provable well-orders are closed under adjoining a
+greatest point, each history type is strictly below this
+ordinal; it also bounds both tree ranks.
+
+For cofinality the arrow-floor fan construction of Article~2,
+\S6.2, has a direct realization in our original syntax.
+Use auxiliary simple types $A$ with a ground leaf $o$ and
+arrows; their actual reader types are
+\[
+ C_o=\N\to\N,\qquad C_{A\to B}=C_A\to C_B.
+\]
+At ground the value is suspended until it receives a dummy
+numeral. Put $Z=\lambda u{:}\N.0$. For
+$A=A_1\to\cdots\to A_l\to o$, write
+$\operatorname{Fan}_A(f,x)$ for the suspended computation
+which asks for $n$ and resumes with $f^n x$. Its translation,
+where $f:C_A\to C_A$ and $x:C_A$ are suspended values, is
+the following literal expression of the reader grammar:
+\[
+ \lambda a_1{:}C_{A_1}\ldots a_l{:}C_{A_l}.\lambda u{:}\N.\,
+   \bigl(\Rec_{C_A}(\draw,x,\lambda i{:}\N.\lambda v{:}C_A.fv)
+        \bigr)\,a_1\cdots a_l\,u .
+\]
+Here $f$ and $x$ are prepared inside the final suspension
+if they are themselves expressions. Translate other
+abstractions and applications homomorphically. In this
+simple auxiliary grammar, preparation of a suspended
+value, including any partial saturation before the final dummy
+is supplied, takes no draws: variables are values, abstractions
+capture their environment, application combines suspended
+values, and the fan binds all arguments and the dummy
+before executing its body. These assertions follow
+simultaneously by induction on the expression and type.
+On forcing the fan, call-by-value evaluation reads the
+one count and then uses the native recursion constructor
+at result type $C_A$, carrying a functional accumulator.
+The step ignores its index. Numerical induction on the
+count proves that the resulting suspension implements
+$f^n x$ on the retained arguments. Its subsequent forcing
+therefore has the same query tree as the auxiliary fan
+script. No Church polymorphism or representation of
+function-valued recursion by ground iteration is required.
+
+Set $A_0=o$, $A_{i+1}=A_i\to A_i$, and define in the
+auxiliary grammar
+\[
+ \operatorname{Tick}(x)=\operatorname{Fan}_o(\mathrm{id},x),
+ \qquad L_i(f)(x)=\operatorname{Fan}_{A_i}(f,x).
+\]
+Each $L_i$ has type $A_{i+2}$, so the application
+$M_j=L_jL_{j-1}\cdots L_0\operatorname{Tick}\,Z$
+is well typed at $o$. Its actual reader is the translation
+applied to the dummy numeral zero.
+
+For clarity, at type $A_1$ an operation represents $a>0$
+if it sends any ground query rank $\gamma$ to $\gamma+a$;
+at type $A_{i+1}$, $i\ge1$, it represents $r>0$ if it
+sends a represented $a$ at $A_i$ to $a\omega^r$.
+A pointwise question among an increasing family with
+parameters cofinal in a limit $\lambda$ represents
+$\lambda$: at ground this is continuity of addition on
+the right in $\sup_n(\gamma+a_n+1)=\gamma+\lambda$,
+and at higher type apply the preceding case to the
+outputs $a\omega^{r_n}$, cofinal in $a\omega^\lambda$.
+Tick represents $1$. For a represented $a$ at $A_1$,
+the $n$th fan branch of $L_0$ gives $\gamma+an$, so
+$L_0$ sends $a$ to $a\omega$. The positive branches $n\ge1$
+are cofinal; the identity branch $n=0$ is dominated by them.
+No representation at parameter zero is required.
+For $i\ge1$, iterating a represented $r$ sends $a$ to
+$a\omega^{rn}$; the fan supremum sends it to
+$a\omega^{r\omega}$. Thus $L_i$ sends $r$ to $r\omega$,
+and each $L_i$ represents $1$ one type higher.
+Successive applications in $M_j$ give the tower
+$T_{j+1}$, where $T_0=1$ and $T_{k+1}=\omega^{T_k}$.
+For example the first reader has query rank $\omega$,
+the second $\omega^\omega$. These are exact ranks
+of the original suspended reader programs by the
+query-tree equality above. Since $\sup_jT_{j+1}
+=\varepsilon_0$, they supply the lower bound for
+all three measures.
+\end{proof}
 
 \section{Finite proof templates for cofinal ordinal cuts}\label{sec:original-cuts}
 We now give the mathematical source of the programs. No proof
@@ -1125,12 +1348,14 @@ universal subexpression. Every name in a translated declaration
 body comes from a proper universal subexpression of the type
 being declared and has strictly smaller universal nesting
 level. Thus a level-$m$ reader yields a declaration list
-of dependency height at most $m$. In particular the lower
-construction at level $m\ge1$ is cofinal in $|\ID_m|$,
-whereas all three rank measures for level-$m$ readers are
-strictly below $|\ID_{m+1}|$ by the ordinal consequence below.
-The comparison is directional, rather than a claim of exact
-finite-level calibration.
+of dependency height at most $m$. The grouped construction
+supplies a direct finite-inductive-definition proof and
+conventional history labels below $|\ID_{m+1}|$.
+This bound is not needed for the sharper host ordinal
+estimate of Theorem~\ref{thm:finite-levels}; the latter uses
+the physical placement and the finite private-work estimate.
+In particular we do not infer that the dependent named-type
+extension at fixed dependency height has that sharper spectrum.
 
 \subsection{Ordinal consequence}
 
@@ -1203,6 +1428,394 @@ well-order ordinal of $\mathsf{RCA}_0$ and $\mathsf{WKL}_0$.
 This is a calibrated script sublanguage, not a theorem that all
 grade-zero move sequences obey a finite ground-script discipline.
 
+\subsection{From an actual \texorpdfstring{$\mathsf{RCA}_0$ or $\mathsf{WKL}_0$}{RCA0 or WKL0} proof to a ground reader}
+
+The ground restriction has a further property that its numerical
+rank calculation alone does not establish. A proof of a particular
+well-ordering must explain how to find a failed comparison, not just
+certify that some suitable reader exists. A loop program for each
+lexicographic tuple order would give a cofinal family but would not
+supply such a compiler for arbitrary proofs. We now show how to
+obtain the program directly from the original arithmetic proof.
+
+For a binary primitive-recursive term $p$ put
+\(y<_{p}x\) when $p(y,x)=1$. The literal source sentence, denoted
+$\WO_p$, says that no set of number pairs is the graph of a total,
+single-valued function $f:\N\to\N$ with
+$f(i+1)<_p f(i)$ for every $i$. The entire numerical domain is used;
+we do not impose linearity or a separate domain predicate on $p$.
+An input is the pair $(p,c)$ where $c$ is a finite proof certificate
+for this sentence in the arithmetic source calculus. Its logical
+formulas use implication, negation, universal number and set
+quantification and the usual derived connectives. The arithmetic
+axioms, restricted $\Sigma^0_1$ induction and the
+$\Delta^0_1$ comprehension schema are the nonlogical rules of the
+$\mathsf{RCA}_0$ checker. The $\mathsf{WKL}_0$ checker admits in
+addition the binary-tree path axiom. We use these actual checkers,
+not a recognition condition on a proof's shape or on the tuple
+orders. The source formulas for primitive-recursive relations are
+obtained from the recursive graph definitions, rather than from new
+predicate symbols with postulated meanings.
+
+\begin{theorem}[Original-source extraction]\label{thm:ground-source}
+For each $T\in\{\mathsf{RCA}_0,\mathsf{WKL}_0\}$ there is an
+effective compiler on $(p,c)$ with exactly the following domain:
+$c$ is accepted by the original $T$ checker for $\WO_p$. On this
+domain it produces a finite oracle-relative primitive-recursive
+register program. For every stream $f:\N\to\N$ it witnesses an
+index $i$ satisfying
+\[
+                     p(f(i+1),f(i))\ne1.
+\]
+The chronological cache and scheduled execution of this program
+terminate with the first failed edge, retaining precisely the
+prefix of $f$ through that edge. Finite startup delays are allowed.
+No additional proof or semantic witness is supplied to the compiler.
+\end{theorem}
+
+Here is the construction, using the finite-type functional
+interpretation of the source formulas. It is important that recursion
+in the intermediate language returns \emph{numbers}, not functions.
+The types are $N$ and $A\to B$, with $N$ denoting $\N$; set variables
+are represented by $N\to N$, with zero denoting membership.
+Terms are the usual simply typed lambdas and applications, numerals,
+primitive-recursive operations and the indexed oracle $f:N\to N$.
+The only recursion constructor is
+\[
+  R(n,z,s),\qquad z:N,\quad s:N\to N\to N,
+  \qquad R(0,z,s)=z,\quad R(i+1,z,s)=s(R(i,z,s),i).
+\]
+In particular a lambda may return a function containing a bounded
+loop, but a loop cannot accumulate a function at successive stages.
+
+\paragraph{The matrix and the logical rules.}
+Associate to each negative-formula $A$ two finite tuples of types,
+its witness and counterexample types, and a decidable matrix
+$A^{\mathrm D}(u,v)$. Atoms have empty tuples; their matrix is the
+arithmetic or membership test. For the constructors the matrices are
+\begin{align*}
+ (A\to B)^{\mathrm D}((F,G),(u,w))
+     &\equiv A^{\mathrm D}(u,G(u,w))\to B^{\mathrm D}(F(u),w),\\
+ (\neg A)^{\mathrm D}(G,u)&\equiv\neg A^{\mathrm D}(u,G(u)),\\
+ (\forall x\,A(x))^{\mathrm D}(F,(x,v))&\equiv A(x)^{\mathrm D}(F(x),v).
+\end{align*}
+In the last line $x$ is either a number or a function representing a
+set. Empty tuples and finite tuples of functions are interpreted
+componentwise; there is no new product-type recursor. These equations
+are also the recursive definition of the term computing the matrix.
+
+For a proof of $A$ from $A_1,\ldots,A_l$, compile an output tuple
+$O(\vec u)$ and a tuple of requests $Q(\vec u,v)=(q_j)_{j\le l}$.
+Their invariant is
+\begin{equation}\label{eq:ground-sequent}
+  \bigwedge_{j=1}^l A_j^{\mathrm D}(u_j,q_j)
+     \quad\Longrightarrow\quad A^{\mathrm D}(O(\vec u),v).
+\end{equation}
+In the implication-elimination rule first apply the antecedent
+proof's output $a$ to the implication proof's output $(F,G)$.
+The new output is $F(a)$, and the former proof is challenged at
+$G(a,v)$. The resulting requests on a shared premise can differ.
+Given two requests $s,t$ at $A_j$, select $s$ if its matrix is
+false and $t$ otherwise. Satisfaction at the selected request is
+equivalent to satisfaction at both. Do this separately for each
+premise. This is a numerical matrix test followed by a conditional
+at each component type, defined pointwise at arrows. Thus the
+contraction used in combining the proofs is not an unbounded search.
+Implication introduction abstracts the premise witness from the
+output and abstracts the corresponding request to obtain $G$.
+Negation introduction and elimination use these same request and
+application operations with the empty output type for falsity.
+The hypothesis and weakening rules use projections and discard
+unused requests; atomic stability evaluates the matrix, and equality
+substitution preserves its tests under equal numerical values.
+Universal introduction abstracts an extra numerical or set-valued
+argument, and elimination applies the abstraction to the indicated
+term or set. Freshness of the introduced variable preserves the
+premise context. These rules prove~\eqref{eq:ground-sequent} by
+induction on the original proof (its Hilbert axioms and rules have
+finite negative natural-deduction derivations); they make no use of
+an enumeration of well-ordering proofs.
+
+\paragraph{The arithmetic leaves.}
+The elementary arithmetic axioms have true numerical matrices. The
+two remaining $\mathsf{RCA}_0$ leaves require actual constructions.
+For every formula of the source's $\Sigma^0_1$ grammar, pack its
+existential number witnesses into a single number using recursive
+pairing. There is a decidable numerical test $D_i(z)$ for the packed
+witness at an index $i$. The recursive translation of bounded
+formulas computes their finite tests. Existential introduction adds
+one numerical coordinate and negation supplies the dual challenge.
+This gives three operations: synthesis $S_i(z)$ of a functional
+witness from a successful numerical witness, extraction $E_i(u)$
+of a number from a functional witness, and a challenge $C_i(u)$.
+If $D_i(z)$ holds, the synthesized witness satisfies every counter;
+if the matrix at $(u,C_i(u))$ holds, $D_i(E_i(u))$ holds. These two
+facts follow by the same recursion on the formula, with finite
+recursion on bounded quantified ranges. The dual construction for
+a $\Pi^0_1$ formula gives a canonical witness and extraction of a
+numerical refutation from a failed matrix challenge.
+
+Consider induction for $A(i)\in\Sigma^0_1$. From a base witness $b$
+and the witness $(F_i,G_i)$ for the step $A(i)\to A(i+1)$, form the
+numeric course
+\[
+ z_0=E_0(b),\qquad
+ z_{i+1}=E_{i+1}(F_i(S_i(z_i))).
+\]
+This is exactly number-valued recursion. At a requested $n$, return
+$S_n(z_n)$. To justify this output using the base and step premises,
+test the $n+1$ course positions. If a test fails, use the least
+failed index. Index zero requests $C_0(b)$ at the base; at $i+1$ the
+previous test is successful. Request the step at $S_i(z_i)$ and
+$C_{i+1}(F_i(S_i(z_i)))$. Satisfaction there would contradict the
+failed numerical extraction, by the matrix for implication. If none
+fails, synthesis at $n$ satisfies the requested counter. All selection
+among course positions is bounded by $n+1$. The code for the step
+functions can have arbitrary finite type, but the recursive state is
+the number $z_i$. This is why the construction stays in the ground
+language.
+
+For comprehension, write its two premise directions as
+$P(x)\to Q(x)$ and $Q(x)\to P(x)$, with $P\in\Sigma^0_1$ and
+$Q\in\Pi^0_1$, and use a fresh set variable $X$. At each $x$, apply
+the backward implication's witness to the canonical $Q$ witness.
+Extract a numerical $P$ witness and test it. Define membership in
+$X$ by this test. If successful, synthesis realizes $P(x)$. If it
+fails, the backward implication's counter selects a failed matrix
+for the canonical $Q$ witness, yielding a numerical refutation of
+$Q(x)$. Feed that refutation, via the dual challenge operation, to
+the forward implication on any proposed $P$ witness. Satisfaction
+of the two requested implication matrices refutes the proposed
+witness at the resulting $P$ challenge. These are precisely the
+matrices for $x\in X\to P(x)$ and $P(x)\to x\in X$. Abstracting
+the construction over $x$ supplies the set-valued witness and its
+requests for the comprehension conclusion. Freshness of $X$ ensures
+that installing this function changes neither premise. This creates
+one membership function from the two implication witnesses; it does
+not search through all numbers for a successful existential witness.
+
+\paragraph{Reading the well-ordering sentence.}
+For a given stream $f$, represent its actual graph by the zero-set
+of the function on pair codes which tests $f(i)=u$ at $(i,u)$.
+The graph formulas for the source PR comparison use finite recursion
+certificates: each primitive operation has its defining equation,
+composition combines the selected graph outputs, and recursion
+records a finite course of intermediate values. The correctness
+of the graph test follows by numerical recursion over that course.
+In the arithmetic graph formula the course is represented by finite
+remainder codes (the finite Chinese remainder coding of sequences);
+these codes and their tests are numerical witnesses and challenges,
+not higher-type recursive states. This supplies both the positive
+receipt for a correct comparison and its selected refutation.
+In the graph of $f$ the totality, uniqueness and domain components
+of the bad-graph formula have explicit witnesses. Its descending
+component is the universal comparison of consecutive graph entries.
+The matrix proof of $\WO_p$ refutes the bad-graph formula at one
+selected counter; its descending component selects an index $i$.
+If the comparison there succeeded, all four components of the
+bad-graph matrix would hold at the counters requested by the
+refutation, a contradiction. The extracted closed number term
+therefore returns a failed comparison for every $f$.
+
+\paragraph{Eliminating weak K\"onig's lemma.}
+For the additional $\mathsf{WKL}_0$ leaf use the literal binary
+heap: positive $k$ has children $2k,2k+1$ and level $d$ is
+$[2^d,2^{d+1})$. Membership in a tree $T$ is written $T(k)=0$.
+The equivalent local form of the path axiom is
+\[
+ \forall T\bigl[(\forall m\,\exists n\,A(T,m,n))\to
+        \exists B\,\forall m\,\exists n\,C(T,B,m,n)\bigr].
+\]
+Here $A$ asserts the local tree test at $m$ (zero excluded and
+parents present when a child is present), $m<n$ and $T(n)=0$.
+The test $C$ requires the same local tree test for $B$, inclusion
+in $T$ at $m$, no fork at $m$, and $m<n$ with $B(n)=0$. The
+conversion between this formula and the usual tree/unboundedness
+and unbounded subbranch formula uses the ordinary conjunction,
+universal and existential rules, with their usual freshness conditions. Treat this
+one formula as a premise when compiling a source with WKL leaves.
+
+Given the antecedent's reach witness $a(m)$ and a positive integer
+$N$, either some $m\le L=2^N+a(2^N)$ fails the antecedent test
+$A(T,m,a(m))$, or every such test succeeds. In the latter case
+$a(2^N)>2^N$ lies in the tree; repeated parent division produces a
+node at level $N$, all of whose ancestors are present. Let $B$
+be just its finite ancestor path. Put $B(j)=0$ on the path and
+$1$ elsewhere, and for $m<N$ put $g(m)$ equal to the path node at
+level $m+1$ (zero otherwise). Then
+\[
+ \forall m<N\ C(T,B,m,g(m)),\qquad
+ B(j)\le1,\qquad g(m)\le 2^{m+2}.
+\]
+The first alternative instead requests the failed antecedent; no
+branch is needed.
+
+To choose a sufficiently large finite depth, use strong
+majorization at finite types: at numbers it is $\le$, and at arrows
+$f\preceq f^*$ requires $f(x)\preceq f^*(x^*)$ and
+$f^*(x)\preceq f^*(x^*)$ whenever $x\preceq x^*$. The second
+condition makes the right-hand functional monotone under the same
+relation. Every primitive-recursive numerical term has a monotone
+majorant, obtained by recursion on its construction, taking bounded
+maxima over smaller arguments if needed. For an elementary term its
+majorant is defined through application and abstraction by this
+relation; at a number-valued recursion use a monotone envelope of
+the step, taking a maximum with the previous accumulator so that
+larger bounds and more iterations preserve the estimate. Induction
+on the term and on the numeric recursion proves majorization.
+The raw stream has a computable nondecreasing pointwise majorant,
+for instance the successive finite maximum with an increasing
+numerical baseline.
+
+In the WKL premise a matrix challenge is a functional $h(B,g)$.
+If $h^*$ strongly majorizes it, take $N=h^*(\mathbf1,r)+1$, where
+$\mathbf1$ is constantly one and $r(m)=2^{m+2}$. Every finite
+path pair just constructed is majorized by $(\mathbf1,r)$,
+so its challenged index is strictly below $N$. Thus either the
+antecedent has a selected failure below $L$ or the consequent
+matrix succeeds at the challenged index. For fixed $T,a,h$, choose
+semantically a witness tuple satisfying the bounds and local matrix
+at the least possible certificate depth (use arbitrary defaults if
+none exists). Such a witness is supplied by a finite path or a
+failed test. The chosen function-valued components need never be
+computed. The tuple is majorized for every supplied majorant
+$a^*,h^*$ by the fixed tuple
+\[
+                   (\mathbf1,r,2^N+a^*(2^N)),
+          \qquad N=h^*(\mathbf1,r)+1.
+\]
+Indeed the least depth is at most $N$, and $a^*$ is monotone.
+All entries of the majorant tuple are elementary terms.
+
+The compiled proof with this one premise gives a numerical
+counteredge in its semantic witness environment: its actual
+premise request is majorizable and the finite certificate just
+proved satisfies that selected premise matrix. Apply the
+syntax-directed majorant compiler to the counteredge term itself
+and substitute the explicit majorant tuple. This gives a closed
+numeric bound $b(f)$, evaluated against the computable stream
+envelope. The semantic counteredge index is at most $b(f)$.
+The executable program scans $0,\ldots,b(f)$ on the original
+stream, retaining a failed index whenever it finds one. At least
+one must be found. Thus the semantic selection of witness tuples
+has been eliminated from the program: only numerical bounded
+recursion and indexed reads occur in the result. In particular
+neither a function choosing infinite branches nor a supplied
+majorant for an unspecified proof is used at runtime.
+
+\paragraph{Compilation and the chronological cache.}
+The number-result lambda term is converted to finite
+oracle-relative PR syntax by a recursion on its term tree.
+At an arrow the compiler stores a closure accepting a syntactic
+substitution of its numeric register environment and a compiled
+argument; application invokes it. A number-result recursion
+installs a single register loop with the count and base already
+computed, and substitutes the accumulator and index registers in
+the compiled step. The substitution invariant states that each
+numeric result is the same as evaluation of the typed term; the
+arrow case is its preservation under every substitution and
+argument application. Induction on the term, and numeric induction
+in the loop case, give that invariant. In particular the closed
+number term yields ordinary finite register code, without runtime
+functions or proof interpretation. Rejected input certificates
+produce no program, and every accepted input supplies the above
+output; there is no second syntactic restriction on the source.
+
+The register program may ask for an indexed value $f(j)$, but the
+cache fills all missing positions through $j$ in chronological
+order and tests every adjacent edge as it arrives. It exits at the
+first failed comparison. Otherwise it supplies the requested value
+from the stored prefix, with a bounded stack-reading loop. If the
+register program returns its counteredge index $i$ without an exit,
+the service of index $i+1$ forces the failed test; thus an exit must
+occur. All fresh prompts have precisely the next chronological
+index. The unique first failed edge and its stored prefix therefore
+agree with the original stream; any finite choice of prompts is
+consistent with the corresponding stream prefix. The scheduled
+version charges one prompt followed by a countdown of the digit plus
+one steps, and allows a finite startup countdown. The full paid rank
+also charges private prompts: local work uses digit zero and a loop
+unfolding uses its finite loop bound. Every local
+read, test and register update is preserved by this schedule.
+This proves Theorem~\ref{thm:ground-source}. The full functional and numerical constructions are given in~\cite{functional-reader}.
+
+\begin{theorem}[Exact rank of the compiled image]\label{thm:ground-source-rank}
+For each of the two theories in Theorem~\ref{thm:ground-source},
+over the successful outputs of its compiler the supremum of the
+fresh-query ranks is $\omega^\omega$. The supremum of the full
+paid-instruction ranks is also $\omega^\omega$, for any assignment
+of a finite startup countdown to each successful output.
+\end{theorem}
+\begin{proof}
+The upper bound concerns the actual scheduled register machine,
+not a theorem-dependent list of programs. Erase the registers to a
+finite stack of remaining scripts $\mathit{tick}$, $a;b$, and
+$\mathit{loop}(a)$. A register read has a fixed finite skeleton
+consisting of numerical code, a loop filling the missing prefix, and
+a loop reading the cached stack. Every iteration of a register loop
+has the skeleton of its fixed body; a failed comparison erases the
+remaining stack. Define the script weights and stack label by
+\begin{align*}
+ w(\mathit{tick})&=1,& w(a;b)&=w(b)+w(a),&
+ w(\mathit{loop}(a))&=w(a)\omega,\\
+ \ell(a::k)&=\ell(k)+w(a),& \ell([])&=0.
+\end{align*}
+Unfolding a loop at its actual digit $n$ replaces its weight
+$w(a)\omega$ by $w(a)n$, strictly smaller; sequencing exposes its two operands in execution
+order without a prompt or a change of label. The next prompt in
+the first operand decreases the label by the induction hypothesis. An early exit drops the label to zero.
+The structural induction on register code and the two cache loops
+shows that every installed residual machine keeps this stack
+annotation. With current countdown $k$ the ordinal
+$\omega\ell+k$ strictly decreases on every paid step: at a
+countdown step $k$ decreases by one, and at a prompt a strict drop in
+$\ell$ absorbs any new finite countdown. All these labels are below
+$\omega^\omega$ since each stack has only finite nesting depth.
+This bounds the full rank of each fixed installed program, including
+its startup. Skipping the private instructions and retaining the
+fresh singleton requests gives a correct reading strategy, whose
+rank is no larger than the full rank.
+
+For the reverse inequality, for each finite $n\ge0$ take the PR
+comparison of recursively paired $(n+1)$-tuples in lexicographic
+order, of type $\omega^{n+1}$. There is an original
+$\mathsf{RCA}_0$ certificate for its $\WO_p$: from a proposed total
+descending graph, use $\Sigma^0_1$ least-number on the first
+coordinate attained in the graph, then on the second among rows
+with that first coordinate, and so on. Attainment with any fixed
+finite prefix is existential over a graph entry and its finite
+numerical decoding certificates, hence in the permitted grammar.
+At the end there is an attained least tuple; the very next graph
+entry contradicts leastness. These finite least-number applications
+and graph projections are original source deductions, also accepted
+by the WKL checker. The concrete tuple comparison and its numerical
+graph receipts, and the source derivations, are given in
+\cite{ground-tuples}. By the exact compiler domain, every one has a
+successful output with its comparison unchanged.
+
+Even a correct reader allowed arbitrary finite batches of indices
+for a well-order of infinite type $\xi$ has rank at least
+$1+\beta$ when $\xi=\omega\beta+r$ with $r<\omega$
+(Article~5, Theorem~3.1); a singleton
+request is a permitted batch. Applied to the installed tuple
+program this gives fresh rank at least $\omega^n$, independent of
+how its finite register code selects the requests. Paid rank is at
+least fresh rank. Taking the supremum over $n$ gives
+$\sup_n\omega^n=\omega^\omega$. Both upper bounds already hold
+for the entire compiled image, so both suprema are exact. The
+statement is about the actual well-order-proof compiler profile;
+it does not assert that every derivation of an arbitrary judgment
+is a ground reader.
+\end{proof}
+
+The functional translation in these two theorems is useful also
+as a test of the restriction itself. Its numerical loops and the
+rank formula make no mention of a proof system once a program
+has been installed. The source checker determines which programs
+are generated by the proof compiler, not which transitions are legal
+in their execution. The well-ordering interpretation of ordinary
+proofs and the rank theorem are therefore distinct steps.
+
 The positive extension of Section~\ref{sec:positive} shows that
 the crucial boundary of our finite-ID argument is not merely
 the occurrence of an older variable under a binder.
@@ -1216,11 +1829,25 @@ the same classical ordinal and assigning conventional
 decreasing terms to its individual histories.
 
 These restrictions govern accepted typed readers and every
-numerical reply to them. They do not identify unrestricted
-impredicative polymorphism with a known classical collapsing
-notation or determine all legal physical choices of a decorated
-clock. A new rule for physically opening or rebuilding a type
-interface requires its own all-play guard and closure argument.
+numerical reply to them. The companion closed-opening physical
+clock has a different guard, limiting each legal opening of an
+actual stored interface. Article~2 proves its sharper all-play
+comparison: for each positive opening level $m$, the suprema
+across widths of visible ranks, full ranks and padded numerical
+history-order types are all $\psi_0(\Omega_{m+1})$; their positive
+union is $\psi_0(\Omega_\omega)$ \cite{opening-spectrum}.
+It does not follow merely by deleting private moves from our
+original typed-reader argument. Its upper bound uses the actual
+opening guard and all permitted numerical replies, and its lower
+bound places the cofinal typed readers within that guard. In
+particular the individual tree rank need not be the type of its
+padded numerical comparison. Theorem~\ref{thm:finite-levels} transfers the exact positive
+finite-level suprema to the original parameter-free reader
+presentation by retaining query ranks and separately controlling
+the original private moves and history order. This does not
+identify individual ranks or history order types across the
+two presentations, or extend the fixed-level theorem to the
+more general dependent named interface language.
 
 \paragraph{Acknowledgment.} Mira posed and directed the research. OpenAI assistants contributed to the mathematical development, formalization and writing; Claude and Gemini supplied editorial reviews.
 
@@ -1394,7 +2021,11 @@ one at the outer logical connective or quantifier (taking the
 maximum of the subformula ranks for binary connectives).
 
 A finite proof term has an end sequent $\Gamma(h)$ and degree
-$d(h)$. An exposed inference $\mathcal I$ has a principal
+$d(h)$. For an initial ordinary proof its grade is the maximum
+of $i+1$ over its leastness instances at row $i$, with maximum
+zero when there is none; in a bank of $\nu$ rows it is at most
+$\nu$. The outer collapse $D_\sigma$ has exposed grade $\sigma$.
+An exposed inference $\mathcal I$ has a principal
 sequent $\Delta(\mathcal I)$, minor sequents $\Delta_i(\mathcal I)$
 and indices $i$. A finite proof constructor forms the union
 of its principal sequent and the child sequents with their
@@ -1438,9 +2069,12 @@ the head is never high of level $\ge\sigma$, and each
 actual child belongs to $I_\sigma$. The latter property
 does not follow merely from $h\vdash_m^\sigma\Gamma$.
 \begin{remark}[Why the outer collapse is required]\label{rem:high-head}
-We use the high-head exclusion of Buchholz's Lemma 0.10
-\cite{buc2010} only with the structural condition just stated.
-The end-sequent judgment alone would not justify this exclusion. To see this, take one inductive level,
+Buchholz's Definition 0.9, Lemma 0.10 and Definition 0.11
+\cite[p.~186]{buc2010} motivate the high-head exclusion
+needed here. Our own judgment $h\vdash_m^\sigma\Gamma$,
+as defined above solely by end sequent and degree, would
+not justify it. To see this in our finite proof-term
+representation, take one inductive level,
 with operator $A(X,x)\equiv 0=0$ and new predicate $P$.
 Let $h_0$ be the closure inference on the true arithmetic
 axiom $0=0$, so that $\Gamma(h_0)=\{P(0)\}$.
@@ -1453,14 +2087,16 @@ level zero. The closed stored cut
                   h=\operatorname{Cut}_{P(0)}(h_0,h_1)
 \]
 has arithmetic end sequent and degree zero. Nevertheless,
-its head is still high of level zero. In Definition~0.7 the high
-inference has empty principal sequent; Definition~0.8(1.3) gives
-the high head, and the nonprincipal cut equation in
-Definition~0.8(3) propagates it. Thus $h\vdash^0_0\Gamma(h)$ does not exclude
-that head. The source uses the restricted class $I_\sigma$
-in Definition 0.11 and its following remark. We prove
-the corresponding outer-$D_\sigma$ invariant, together with
-(G), directly from Definition 0.8 below.
+its head is still high of level zero: the high inference
+has empty principal sequent, and the nonprincipal stored-cut
+equation propagates that head. Thus in our representation
+$h\vdash^0_0\Gamma(h)$ does not exclude it.
+This is why the extra syntactic invariant (I) is explicit
+in our proof. Buchholz's inductive definition 0.11 is
+formulated on a restricted class $I_\sigma$; the example
+is not a claim about all the hypotheses of his source
+calculus. We verify our outer-$D_\sigma$ invariant and (G)
+directly for the term and head equations below.
 \end{remark}
 Numeral substitution at the universal eigenvariable preserves
 the finite proof degree. The existential witness term $t$ must
@@ -2008,7 +2644,278 @@ decides truth of $P$ or performs a search through proof
 certificates in order to compare ordinal terms. This proves
 Theorem~\ref{thm:id-label}.
 
+\subsection{Uniform normalization with a free progression predicate}
+\label{app:uniform-progress}
+
+A second use of the same normalization concerns a free unary
+arithmetic predicate rather than an accessibility atom. It is
+essential to normalize \emph{one proof} for all choices of the
+predicate. Normalizing separate proofs for separate valuations
+would not give the common ordinal bound on the comparison
+needed in Article~2.
+
+Fix distinct arithmetic symbols for a numerical well-order $R$
+and a free unary predicate $P$, leaving the other arithmetic
+symbols fixed. For each number $z$ use the threshold valuation
+$P_z(x)\equiv R(x,z)$. If an untyped numerical presentation of
+the arithmetic signature permits other arities for the symbol
+$P$, give those occurrences the constant-false interpretation.
+The bank of $\nu$ positive scoped row operators is fixed
+syntactically, including any occurrence of the free symbol $P$
+in an operator. Write
+\[
+ \begin{aligned}
+ E&=\exists x\,W(x),&
+ W(x)&=\neg P(x)\land C(x),\\
+ C(x)&=\forall y\,(\neg R(y,x)\lor P(y)),&
+ L(x,y)&=\neg R(y,x)\lor P(y).
+ \end{aligned}
+\]
+Here $E$ is the assertion that a minimal counterexample to
+$P$ exists. For a closed sequent $\Gamma$ and a specified
+greatest point $b$ of $R$, put
+\[
+ S(\Gamma)=\{z:\neg R(b,z),     \text{every }F\in\Gamma\setminus\{E\}
+                 \text{ is false under }P_z\}.
+ \tag{S}
+\]
+The order on a subset is always the inherited $R$.
+
+\begin{theorem}[Uniform open progression]\label{thm:uniform-progress}
+Let $\nu\ge1$ be finite. Suppose a single finite ordinary
+$\ID_\nu$ source derivation with grade at most $\nu$
+in a fixed scoped positive bank of $\nu$ operators has a
+closed end sequent contained in $\{E,P(b)\}$.
+Its syntax, including arithmetic axiom clauses, must be
+the same for every threshold valuation $P_z$, and its
+axiom clauses must be valid at every such valuation.
+Then there is one normalized proof syntax with a common
+legal countable Buchholz label at every actual proof-child
+state. The root label lies strictly below
+$\beta_\nu=\psi_0(\Omega_{\nu+1})=|\ID_\nu|$, all
+child labels strictly decrease, and every state of label
+$a$ and sequent $\Gamma$ satisfies
+\[
+               \operatorname{otp}(S(\Gamma))\le\omega^a .
+\]
+In particular $\operatorname{otp}(R)<\beta_\nu$.
+No additional accessibility row for $R$ is introduced.
+\end{theorem}
+\begin{proof}
+\emph{Uniform syntax.}
+A finite derivation is an ordinary one-sided proof tree
+with fixed witnesses for existential rules, fixed choices
+for disjunction rules, and fixed cut formulas. An arithmetic
+initial clause is a finite disjunction of signed arithmetic
+literals valid under every numerical assignment and threshold
+valuation; a complementary-literal axiom is independent of
+truth. The particular true literal may change with the
+valuation. The usual translation of the finite proof tree
+into the source constructors of this appendix leaves the
+clause itself as an axiom node. In particular it does not
+choose its true literal. All logical translations, cut
+orientation, eigenvariable renaming, ordinary induction
+and leastness constructors depend only on the formulas
+and row indices. If numerical parameters remain hidden
+in the finite derivation, substitute the numeral zero for
+all of them, lifting through binders. Since the original
+conclusion is closed, the translated sequent is still
+contained in $\{E,P(b)\}$. The arithmetical axiom hypothesis
+and substitution ensure logical validity separately at
+every threshold.
+
+For the common normalization use exactly the source
+constructors in the preceding argument: if $h$ has
+cut degree $d$ and depth $e$ (leaves have depth zero), the normalized root
+is $D_0E^d h$, with majorizer
+$D_0D_\nu^{\,d}(B\cdot 2^e)$, where
+$B=D_\nu D_\nu0$; here $E^d h$ denotes iteration of the
+cut-degree-lowering constructor, not the progression
+formula $E$. The preceding initial-witness construction admits the bound
+$2^e$: a leaf uses one copy, a unary inference needs at most
+one extra copy of its child bound, and a binary inference needs
+at most the sum of its two child bounds. Numeral substitution
+does not increase the stored depth. Thus the same $2^e$ bound
+is chosen by induction on the fixed finite source syntax.
+The root is legal and has degree zero, and its
+outer collapse is in $I_0$. It suffices to use any one
+fixed numerical interpretation to construct the majorizer
+witnesses: the source head and its child terms never
+consult the truth interpretation. Indeed an axiom exposes
+its whole clause; conjunction, disjunction, existential
+and closure expose their indicated stored children; a
+universal exposes the child obtained by numeral substitution;
+induction computes its finite numeral instance; leastness
+exposes its fixed high head and substitution procedure.
+Inversion, reduction, substitution, degree lowering and
+collapse act on these exposed heads by the structural
+equations above. Induction on the finite source term
+therefore gives equality of exposed heads and child
+functions under any two arithmetic valuations. Reduction
+of a cut against an axiom tests membership of a cut
+formula in the clause, not the truth value of that formula.
+
+The construction of the majorizers uses precisely these
+child functions and restricted fundamental steps. Fix
+the resulting labelled tree; its finite path codes,
+proof terms and labels can be reused without any change
+of interpretation. For each $z$ the normalized root
+retains logical validity under $P_z$: the operations
+$E$ and $D_0$ leave the end sequent unchanged and preserve
+validity, and its exclusively arithmetic end formulas
+satisfy positivity at index zero. The sequent-and-degree
+invariant (G) and the structural $I_0$ invariant from
+this appendix propagate under each actual child at
+each valuation. Induction on the length of a path now
+gives validity, closedness, degree zero and membership
+in $I_0$ simultaneously for every threshold. Every
+actual child has the \emph{same} syntax as in the fixed
+majorizer construction, so the previously proved strict
+ordinal descent applies. The root-bound calculation of
+the preceding subsection puts all the labels below
+$\psi_0(\varepsilon_{\Omega_\nu+1})=\beta_\nu$.
+
+\emph{The formulas that can remain.}
+Initially the end formulas are $E$ and $P(b)$. At degree
+zero all cuts are on arithmetic literals: a cut on a
+positive inductive atom is complex, just as a cut on a
+compound formula is. The structural $I_0$ invariant
+excludes every high head. At any exposed ordinary
+inference its principal formulas are contained in the
+current sequent and the child sequent is contained in
+that sequent together with the indicated minor.
+Consequently, by induction along actual paths, every
+sequent contains only arithmetic literals, $E$, $W(x)$,
+$C(x)$ and $L(x,y)$ for numerical $x,y$. To check this
+roster, existential introduction of $E$ adds $W(x)$
+at its closed witness, conjunction adds one of $\neg
+P(x)$ and $C(x)$, universal introduction adds $L(x,y)$,
+and disjunction adds one of the two arithmetic literals
+of $L(x,y)$. The closure rule has an inductive principal
+atom and hence cannot occur in this roster. Repetition
+and weakening only delete formulas; arithmetic cuts add
+a signed arithmetic literal. This proves the invariant
+without a subformula assumption on the original finite
+proof.
+
+\emph{Threshold estimates.}
+For any $x,y,z$ the elementary order identities under
+$P_z$ are
+\[
+ L(x,y)\text{ true}\ \Longleftrightarrow       \neg R(y,x)\lor R(y,z),\qquad
+ C(x)\text{ true}\ \Longleftrightarrow\ \neg R(z,x),
+ \qquad W(x)\text{ true}\ \Longleftrightarrow\ x=z.
+\]
+For the second identity, if $z<_R x$ the instance $y=z$
+fails; otherwise every predecessor of $x$ lies below $z$.
+The third follows by combining the second with $\neg P_z(x)$.
+
+Induct on the ordinal label $a$ of an actual state.
+If a child with added minor $\Delta$ has sequent
+$\Gamma'\subseteq\Gamma\cup\Delta$, then
+$S(\Gamma\cup\Delta)\subseteq S(\Gamma')$.
+Thus any threshold set obtained by making the minor false
+has inherited order type at most the child bound.
+All child labels $a'$ are strictly smaller than $a$,
+so that bound is at most $\omega^{a'}<\omega^a$.
+At a live inference $a>0$ because a child exists, and
+finite ordered sums of types smaller than $\omega^a$
+are again smaller than $\omega^a$. We give the complete
+remaining case analysis.
+
+At an arithmetic or complementary-literal axiom, at least
+one literal is true under each threshold valuation. It
+belongs to the current sequent and cannot be the compound
+formula $E$, so $S(\Gamma)$ is empty. Repetition only
+restricts the sequent, whence $S(\Gamma)$ is contained
+in the child's threshold set. At the disjunction
+$L(x,y)$, its falsity implies the falsity of the minor
+selected by the rule, giving the same bound by inclusion.
+
+At existential introduction of $E$ with witness $x$,
+all retained thresholds other than $x$ make $W(x)$
+false, hence lie in the minor's threshold set. Split
+them into those below $x$ and those above $x$, each of
+type less than $\omega^a$, and insert at most the one
+point $x$. The resulting ordered sum is smaller than
+$\omega^a$. At conjunction introduction of $W(x)$,
+the retained thresholds exclude $x$ itself. Those $z<_R x$
+make $C(x)$ false and those $x<_R z$ make $\neg P(x)$
+false. The respective two minor bounds give two ordered
+pieces, whose sum is again less than $\omega^a$.
+
+At universal introduction of $C(x)$, every retained
+threshold $z$ has $z<_R x$. Choose the numerical minor
+$y=z$. For every earlier retained threshold $u<_R z$,
+both disjuncts of $L(x,z)$ are false under $P_u$.
+Hence the whole proper initial segment of the retained
+threshold order below $z$ is included in this child's
+threshold set. It has type less than $\omega^a$.
+Since this holds at every element $z$, the entire
+retained order has type at most $\omega^a$; otherwise
+the element of position $\omega^a$ in the retained
+order would contradict the bound on its initial segment.
+
+Finally, at a degree-zero cut the cut literal and its
+negation are the two minors. If its arithmetic symbol
+is not $P$, or its arity has the fixed false convention,
+its value is independent of $z$. All retained thresholds
+belong to the child with the false minor. Otherwise it
+is $P(x)$ or $\neg P(x)$ at a closed numerical argument.
+The thresholds $z\le_R x$ and $x<_R z$ give two ordered
+pieces, each lying in the appropriate false-minor
+threshold set. Their sum has type less than $\omega^a$.
+All possibilities are exhausted by the roster and
+degree-zero invariant. This completes the ordinal
+induction.
+
+At the root, the sequent contains only $E$ and possibly
+$P(b)$. The latter is false for every threshold since
+$b$ is greatest, and $\neg R(b,z)$ always holds.
+Thus $S(\Gamma)=\N$, with the actual order $R$. If $a_0$
+is the root label, the estimate gives
+$\operatorname{otp}(R)\le\omega^{a_0}<\beta_\nu$,
+since $\beta_\nu$ is an epsilon number. Its epsilon
+property may be proved directly from the cofinal cuts of
+Section~3: induction on nonincreasing finite words on
+each cut extends the provable types through exponentiation
+to base $\omega$, and continuity then gives
+$\omega^{\beta_\nu}=\beta_\nu$. This last argument uses
+only the finite-row cut constructions and not the
+calibration in Theorem~\ref{thm:finite-levels}.
+\end{proof}
+
+The hypothesis of a uniform proof is stronger than
+$\forall z\,\exists h_z$ where $h_z$ is valid at the
+individual threshold. In the application of Article~2,
+one uses the common first-order calculus with a free
+predicate: arithmetic axiom clauses must be valid at
+every threshold, and full expanded-language induction
+and leastness of the fixed rows are the ordinary
+schemata. If the desired sequent has no proof in that
+common calculus, the negated end formulas are consistent
+in it. Enumerating formulas, adjoining either a formula
+or its negation consistently, and adjoining a fresh
+numerical witness to each accepted existential yields
+a saturated term model. All its literal arithmetic
+axioms, induction and row closure and leastness
+instances hold by the truth lemma. This is the model
+construction to which the finite-row table argument of
+Article~2 applies: its arithmetic domain may be
+nonstandard and the interpreted free predicate need
+not be a standard threshold. The minimal-counterexample
+argument refutes the negation of the sequent in every
+such model. Hence completeness gives a single ordinary
+derivation from the common axioms. Normalization here
+requires neither a new row for the comparison nor a
+uniform choice of separately extracted proofs.
+
 \begin{thebibliography}{99}
+\bibitem{marconemontalban}
+A. Marcone and A. Montalb\'an, \emph{The Veblen functions for
+computability theorists}, Journal of Symbolic Logic \textbf{76} (2011),
+575--602, \href{https://doi.org/10.2178/jsl/1305810765}{doi:10.2178/jsl/1305810765}.
+
 \bibitem{ac}
 T. Altenkirch and T. Coquand,
 \emph{A finitary subsystem of the polymorphic $\lambda$-calculus},
@@ -2032,7 +2939,7 @@ Ann. Pure Appl. Logic \textbf{156} (2008), 3--12.
 R. Akiyoshi and K. Terui,
 \emph{Strong normalization for the parameter-free polymorphic
 lambda calculus based on the $\Omega$-rule},
-FSCD 2016, LIPIcs 52, 5:1--5:17.
+FSCD 2016, LIPIcs 52, 5:1--5:15.
 \url{https://doi.org/10.4230/LIPIcs.FSCD.2016.5}.
 
 \bibitem{buchholz}
@@ -2045,7 +2952,8 @@ Ann. Pure Appl. Logic \textbf{32} (1986), 195--207.
 M. Rathjen,
 \emph{Proof Theory: From arithmetic to set theory},
 2014 lecture notes, Theorem 10.2.
-\url{https://michrathjen.github.io/preprints.html}.
+\href{https://www1.maths.leeds.ac.uk/~rathjen/Sepp-chiemsee.pdf}{Author's manuscript},
+\href{https://studylib.net/doc/7934574/proof-theory--from-arithmetic-to-set-theory}{text mirror}.
 
 \bibitem{buc2010}
 W. Buchholz,
@@ -2065,6 +2973,19 @@ revision 25 February 2003, \S8.
 Mira, \emph{The Graded Clock and the Ordinal of Finite-Order Arithmetic},
 2026, companion article in this edition.
 \href{https://github.com/Mira-Cult/math/tree/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/logic/arithmetic-clock-calibration/pa-arrow-floor}{Arrow-only floor proof and formal development}.
+
+\bibitem{functional-reader}
+Mira, \emph{Functional interpretation into ground readers}, 2027.
+\href{https://github.com/Mira-Cult/math/tree/66f2ef8876ea0ff6bff925a4b742f4805245ff34/lean/ordinal-analysis-adapters/ground-reader-functional-436}{Original RCA and WKL source translations and rank theorems}.
+
+\bibitem{ground-tuples}
+Mira, \emph{Ground readers: well-ordering certificates for finite
+lexicographic tuple orders}, 2026, companion mathematical development.
+\href{https://github.com/Mira-Cult/math/blob/66f2ef8876ea0ff6bff925a4b742f4805245ff34/lean/ordinal-analysis-adapters/ground-reader-436/OrdinalAnalysisAdaptersGroundReader436/RestrictedAllTuples.lean}{Literal tuple source deductions}.
+
+\bibitem{opening-spectrum}
+Mira, \emph{Closed-opening spectra}, 2027, companion mathematical development.
+\href{https://github.com/Mira-Cult/math/blob/94125f382c50ed62f2eca70e78cf3e34b18c20cd/lean/ordinal-analysis-adapters/closed-opening-spectrum-436/OrdinalAnalysisAdaptersClosedOpeningSpectrum436.lean}{Exact finite positive-level and union spectra}.
 
 \end{thebibliography}
 \end{document}

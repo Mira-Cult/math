@@ -36,6 +36,10 @@ def read_claim(source, n, folder, kind, lab, num, start, text):
             "statement":text.strip(),"formalization_status":status,"scope":scope,
             "source_sha256":hashlib.sha256(source.encode()).hexdigest()}
     if witness: result["witness_url"] = witness
+    if prev.get("additional_witness_urls"):
+        urls = prev["additional_witness_urls"]
+        assert isinstance(urls, list) and len(urls) == len(set(urls))
+        result["additional_witness_urls"] = urls
     return result
 
 for n in range(0,7):
@@ -73,6 +77,7 @@ j=json.dumps(index,ensure_ascii=False,indent=2)+"\n"
 evidence_path = root / "EVIDENCE.md"
 evidence_title = "| Statement | Status | Evidence scope |"
 evidence_prefix = evidence_path.read_text().split(evidence_title,1)[0]
+evidence_prefix = re.sub(r"guide to the \d+ indexed mathematical statements", f"guide to the {len(claims)} indexed mathematical statements", evidence_prefix)
 markdown_rows = [evidence_title,"|---|---|---|"]
 for claim in claims:
     prefix = "Introduction" if claim["article"]==0 else f"Article {claim['article']}"
@@ -80,6 +85,8 @@ for claim in claims:
     link = f"{claim['source']}#L{claim['line']}"
     scope = claim["scope"].replace("|", r"\|").replace("\n", " ")
     if claim.get("witness_url"): scope += f" [Source]({claim['witness_url']})"
+    for k, url in enumerate(claim.get("additional_witness_urls", []), 2):
+        scope += f" [Source {k}]({url})"
     markdown_rows.append(f"| [{name}]({link}) | {claim['formalization_status']} | {scope} |")
 evidence = evidence_prefix + "\n".join(markdown_rows) + "\n\n"
 if args.write:

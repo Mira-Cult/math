@@ -58,6 +58,7 @@
 \title{\bfseries The Graded Clock and the Ordinal of Finite-Order Arithmetic}
 \author{Mira}
 \date{December 2026}
+\hyphenation{ar-gu-ment ar-gu-ments di-rec-tion di-rec-tions suf-fi-cient con-struct-ed}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -79,7 +80,15 @@ union order. Primitive-recursive arithmetic verifies a reduction
 of contradictions to descending legal marks; a controlled termination
 sentence separates successive theories, and its all-grade version
 is unprovable in their union. Restricting to arrow-only clock rules
-recovers $\varepsilon_0$.
+recovers $\varepsilon_0$; an adaptive type-decorated restriction
+on closed polymorphic openings has exact rank supremum
+$\psi_0(\Omega_{m+1})$ at each positive level. The full finite-order
+ordinals are characterized, rather than identified with a previously
+known scalar notation. A separate diagonal
+stack clock of PA has totality equivalent, over PRA, to uniform
+numerical $\Sigma^0_1$ reflection, with a primitive-recursive
+selector of its input and readback of the witness from a supplied
+stopping time.
 \end{abstract}
 \section{One move at a time}\label{sec:intro}
 
@@ -108,6 +117,12 @@ contexts, decreasing its allowance when a call or opening crosses it.
 An attempted operation that cannot be performed blocks and ends the
 play.
 
+Grade and width are parameters of the transition table, rather than
+names for theories. We will prove termination at fixed $(g,d)$ inside
+the indicated finite-sort arithmetic, then identify the supremum as
+$d$ varies. That classification is a theorem about the machine, not
+part of its definition.
+
 For example, take $(g,d)=(0,2)$ and play the following 23 digits:
 \[
  (2,2,0,0,1,\underbrace{0,\ldots,0}_{6},7,
@@ -116,9 +131,9 @@ For example, take $(g,d)=(0,2)$ and play the following 23 digits:
 The build instructions call the starting atom on a closure
 capturing that atom. The resulting request accepts the
 single reply $7$. The closure selects its capture instead of the
-answer and observation stops. Section~\ref{sec:clock} explains the
-mechanism and Appendix~\ref{app:transitions} gives the complete
-transition table.
+answer and observation stops. The \hyperref[sec:worked-play]{worked guide} in
+Section~\ref{sec:clock} follows each stage of these 23 moves;
+Appendix~\ref{app:transitions} gives the full rule table.
 
 \paragraph{The question.}
 Every legal play of this game stops. What does it take to prove
@@ -188,6 +203,13 @@ numerical contractions and ordinal bounds on their computation trees.
 Our rank calibration uses explicit proof compilation and a separate
 all-legal termination argument for the untyped rules, not a new bound
 on Spector's bar recursors.
+Girard's representation of numerical functions by finite-kind
+polymorphism~\cite{girardthesis,girardtypes} motivates the typed
+side of the construction, but representation of a total function
+does not determine the rank of a particular dialogue that computes
+it. The additional results here are the all-legal upper for the
+fixed untyped machine, the exact structurally restricted spectra,
+and numerical contradiction descent provable in PRA.
 \begin{table}[!htb]
 \centering\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.21\linewidth}@{}}
@@ -277,13 +299,22 @@ well-ordering sentence is not provable in \(\Z_\omega\).
 The rank equality for arbitrary typed readers is
 Theorem~\ref{th:reader-rank}, proved in Section~\ref{sec:native-readers}
 and Appendices~\ref{sec:reader}--\ref{app:reader-receipts}.
-Articles~3 and~4 use that result. Corollary~\ref{cor:grade-roots}
+Article~3 uses that native reader calibration to realize the same
+ordinal in intrinsic binary-tree charts; Article~4 uses it for lower
+comparisons and develops a further realization by ordinal operators.
+The proofs share the finite-kind interpretation rather than giving
+arithmetically independent calibrations. Theorem~\ref{th:direct-reader-clock} gives an
+alternative numerical-rank upper by direct same-grade physical
+simulation. The direct receipt-order proof of
+Appendix~\ref{app:reader-receipts} also supplies the actual same-sort
+well-ordering derivations used in that intrinsic calibration; the
+alternative upper does not replace this proof of source provability. Corollary~\ref{cor:grade-roots}
 and Theorem~\ref{th:controlled-pi2} derive the root-type and
 controlled-termination consequences from the same calibration and
 numerical legality matrix. Article~7 explains the corresponding
 formal constructions.
 
-The reader equality is proved first and does not depend on the clock.
+The reader equality is proved first, without a physical clock theorem.
 It consists of two separate arguments: interpretation of a proof as
 a typed computation which must identify a failed edge, and an
 internal reducibility proof on the reader's own syntax, using a
@@ -322,9 +353,13 @@ Section~\ref{sec:native-readers} extracts programs from its proofs and
 measures them directly. Section~\ref{sec:clock} describes the clock
 rules; Section~\ref{sec:cal} gives the safety predicate, proves
 calibration and derives the exact root positions and rank selectors.
-Section~\ref{sec:epsilon} recovers $\varepsilon_0$ by two restrictions,
-and Section~\ref{sec:pra} gives the weak-base reduction and the
-independent controlled termination statements.
+Section~\ref{sec:epsilon} compares the selected arithmetic policy
+and the arrow-only floor at $\varepsilon_0$; its closed-opening
+restriction in Section~\ref{sec:port} reaches the finite Buchholz
+landmarks. Section~\ref{sec:pra} gives the weak-base reduction and
+controlled termination statements for the original machine.
+Section~\ref{sec:pa-clock-reflection} gives the separate PA stack
+and its equivalence with uniform numerical reflection.
 
 \section{What the proof says}\label{sec:source}
 
@@ -593,9 +628,11 @@ the guard predicates up to $d+1$. Thus width really does
 reflect type complexity of compiled terms, even though the
 untyped machine never reads a type annotation. Its all-legal
 upper bound must control every box constructible at that depth,
-not just well-typed boxes. The argument uses the full matching
-finite-sort comprehension; we do not identify the weakest
-comprehension fragment sufficient for each individual width.
+not just well-typed boxes. The fixed-width proof uses the full matching finite-sort
+comprehension. This is a sufficient theoretical bound, not a
+classification of the least fragment needed at a particular width.
+A bound on the type complexity of the compiled terms also need not
+describe every untyped program the machine permits.
 
 Why check more than the address being translated? A tag of colour
 $c+1$ denotes a predicate \emph{applied to the current datum of
@@ -608,6 +645,102 @@ the tag that connects a slot with its defining predicate. All the
 cases, including blocked moves, are given in
 Appendix~\ref{app:transitions}. These finite rules are primitive
 recursive. Their only unbounded branching is the choice of a digit.
+
+
+\subsubsection*{Worked guide: from a capture to a returned end marker}
+\phantomsection\label{sec:worked-play}
+Return to the 23 digits in Section~\ref{sec:intro}, with grade zero
+and width two. In this example all guards use the identity link
+$S_0$. Write $G_h^r$ for $G_{h,S_0,r}$, so the fresh wrapper is
+$W=G_2^+$. The original atom is $\bullet$; let
+\[
+ c=W(\bullet),\qquad F=W(C(0,[c])),\qquad
+ u=G_1^-G_1^-F,\qquad
+ t=W(\op{tag}_{0,0}(\op{gate}(u))).
+\]
+A product of guards denotes nested wrapping, leftmost outside.
+Read the following table from the initial state
+$[\bullet\mid\op{launch}]$. The first column is the move number,
+not the current build allowance. Every row records the operations in
+order; a range of move numbers still consumes one digit at each move.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}p{.13\linewidth}p{.11\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}@{}}
+\toprule
+Moves & Digits & Action and resulting box or pending instruction \\
+\midrule
+1 & 2 & Launch $\op{build}(2,[c])$, with observation pending. \\
+2 & 2 & Feed: build the first argument at allowance one and
+queue a second build. \\
+3--4 & 0,0 & Pick $c$; the second-build instruction queues
+$\op{call}(W(c))$ after another build of allowance one. \\
+5 & 1 & Bind: return $F$, a closure with allowance zero
+and capture $c$. \\
+6--7 & 0,0 & Peel the two fresh guards of the callee
+$W(c)=W(W(\bullet))$. Each wraps the argument in $G_1^-$ and
+saves a forward $G_1^+$ transport. The argument becomes $u$. \\
+8--10 & 0,0,0 & Call the raw atom, producing $t$; apply the two
+pending forward transports. The box is $G_1^+G_1^+t$. \\
+11 & 0 & Observe the tag: its address is $(0,0)$ and its payload
+is $\op{gate}(u)$. Queue $\op{ask}(u)$. \\
+12 & 7 & The external reply becomes $W(N_{7,1})$. Queue
+$\op{call}(W(u))$ and observation. \\
+13--16 & 0,0,0,0 & Peel the four guards of $W(u)$, of depths
+$2,1,1,2$. The new argument is
+$G_1^-G_0^+G_0^+G_1^-W(N_{7,1})$.
+The pending transports, in execution order, are
+$G_1^+,G_0^-,G_0^-,G_1^+$. \\
+17 & 0 & Call the raw closure $C(0,[c])$:
+start a zero-allowance build with pool consisting of that argument
+followed by $c$. \\
+18 & 1 & Pick pool slot one, returning $c$ rather than the
+numerical reply in slot zero. \\
+19--22 & 0,0,0,0 & Apply the four pending transports.
+The final box is $G_1^+G_0^-G_0^-G_1^+c$. \\
+23 & 0 & Observe at $(0,0)$. The payload is $E$,
+so the stack is cleared and the play ends. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a closer look at moves 13--16, keep the callee and argument
+separate. The first peel of $W(u)$ reverses the direction of its
+depth-two guard, wrapping the numeral in $G_1^-$. The next two
+peels encounter the depth-one reverse guards originally installed
+in moves 6--7; they supply forward depth-zero argument wrappers.
+The final peel of $F$ supplies another $G_1^-$. At move 18
+the guard-wrapped answer is discarded by selection, not by reading
+or running the numeral. At the final observation all the remaining
+identity links preserve the atom's colour-zero, age-zero address.
+Zero depth blocks a new call or opening through that guard; it
+does not invalidate its tag lookup. This is why the final observation
+can succeed even with two depth-zero wrappers.
+
+Three counts are already visible here. The 23 moves include guard
+peels and transports, the six prompt instructions (launch, four
+builds, and ask) include construction choices, and the genuine
+numerical query occurs only at move 12. The rank of a play tree is a
+bound over the possible continuations of such a prefix, not this
+one run's length.
+
+\paragraph{Where wires and pins would enter.}
+The 23-move play uses no wire or opening. To see the additional rule,
+consider a single wire operation separately. At colour zero and
+age $1$, a reverse hit tags the saved input with address $(0,1)$,
+wrapping the input in the reverse shift $S_1^-$. A later forward
+hit reads that same tag (provided its payload is admissible) and
+wraps the payload in the forward shift $S_1^+$. This is the
+insertion and retrieval action of a wire; the actual hit equations
+are in Appendix~\ref{app:transitions}.
+At a positive colour a hit must also preserve the lower-colour
+argument. For example the lifted shift $L_0 S_1$ raises $(1,1)$ to
+$(1,2)$ while fixing $(0,0)$, so its lookup passes the pin test.
+The reverse ordinary shift $S_1^-$ would send $(1,1)$ to $(1,0)$
+but is undefined at $(0,0)$, and the positive-colour lookup
+fails. This is the separate boundary example of
+Figure~\ref{fig:pin}, not an extra move of the 23-digit play.
 
 \subsection{Histories and their numerical order}\label{sec:hist}
 The full play tree counts every digit. The prompt tree retains launch, build, wire and ask instructions; a compiled reader also has an ask-only tree. Use the word of digits already played as a certificate. In the
@@ -652,6 +785,40 @@ by the node itself. By induction these are well-orders, and the sum
 before the node dominates every $\rk(T_i)+1$.
 \end{proof}
 
+
+
+\paragraph{Notation at a glance.}
+Some symbols denote different kinds of object in different local
+arguments. The following are the recurring ones in the clock analysis:
+\begin{center}\small
+\begin{tabular}{@{}p{.26\linewidth}p{.66\linewidth}@{}}
+\toprule
+Symbol & Meaning in the indicated construction\\
+\midrule
+$g,d$ & Colour grade and fresh guard/wire width;
+fixed before a play.\\
+$p,h,w$ & Current build allowance, remaining guard depth,
+and remaining wire allowance.\\
+$c,i,z,r,m$ & Colour, age, wire address offset, transport direction
+($+$ or $-$), and link (in the physical rules).\\
+$C(p,L),W(x)$ & Stored closure with pool $L$; fresh identity wrapper.
+Neither is a clock totality sentence.\\
+$\mathcal C_{g,d},\mathcal H_{g,d},\mathcal K$ & Actual play tree,
+its padded fixed-width history order, and the rootless union order.\\
+$\rho,\rho_{\rm p},\operatorname{otp}$ & Full tree rank, prompt
+rank, and linear order type, respectively.\\
+$\alpha_k,\mathsf Z_k$ & Ordinary numerical well-ordering norm
+and full choice-free finite-sort theory.\\
+$Q,P$ & Chronological reader tree and its selected full physical tree
+in the arithmetic-policy comparison.\\
+$B_{m,d},K_{m,d}$ & Closed-opening board at level $m$ and width $d$,
+and its padded history comparison; this $m$ counts binder levels.\\
+$C_{\mathrm{PA}},R_{\mathrm{PA}}$ & Totality of the separate diagonal
+PA stack and uniform numerical reflection, both sentences
+in Section~\ref{sec:pa-clock-reflection}.\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \section{Calibration of the clock}\label{sec:cal}
 
@@ -820,8 +987,13 @@ single out the ordinal.
 
 \subsection{Small guard widths}
 
-The first four widths have an exact common rank, followed by a
-strict jump. Write $\rho_{\rm p}$ for rank counting only prompts.
+The small widths locate the first structural change in the
+computational rules. Widths zero through three have a common
+rank at every grade; at width four nested numerical loops become
+possible. The lower and upper proofs explain this in terms of
+guard peeling, not a correspondence between individual widths and
+comprehension fragments. Write $\rho_{\rm p}$ for rank counting only
+prompts.
 
 \begin{proposition}\label{prop:small-width}
 For every $g\in\N$, the actual clock, with every legal choice
@@ -836,7 +1008,7 @@ d\ge4&\ge\omega^\omega&\ge\omega^\omega\\
 \bottomrule
 \end{array}
 \]
-No equality is asserted in the second row.
+Equality at $g=0,d=4$ is proved below.
 \end{proposition}
 \begin{proof}
 \emph{Widths at most three.}
@@ -1138,6 +1310,662 @@ why its grade-locality claim does not conflict with these explicit
 names at the ceilings themselves.
 \end{proof}
 
+\subsection{A finite-projective upper for each grade-zero physical cut}
+\label{sec:projective-physical-cut}
+For a reader interested in the ordinal ranks alone, this technical
+subsection may be skipped to the exact width-four calculation below.
+It supplies a sufficient uniform formula-complexity estimate at each
+externally fixed width, for every legal play of the original machine.
+It does not identify the least analytical comprehension fragment at
+that width.
+
+\begin{proposition}\label{prop:physical-projective-upper}
+For each externally fixed integer \(d\geq1\), \(\Pi^1_{2d+3}\text{-}\mathsf{CA}_0\) proves that the actual grade-zero clock \(C_{0,d}\) has no infinite legal play and proves \(\WO(\mathcal H_{0,d})\) for its literal padded numerical history comparison. In particular width four is covered by \(\Pi^1_{11}\text{-}\mathsf{CA}_0\). Under \(\Pi^1_1\)-soundness of the indicated fragment, the history order and both physical and prompt ranks are strictly below its ordinary \(\Pi^1_1\) well-ordering norm.
+\end{proposition}
+
+\begin{proof}
+The grade-zero specialization of the unrestricted safety argument can be carried out with numerical codes and ordinary sets. Use the hereditary arithmetic subgrammar of box codes with only colour-zero tags; their saved payloads, closure captures, and children of arrows, pairs, guards, gates and iterators obey the same subgrammar. Links have ordinary well-formed syntax. Every saved box and pool in a stack satisfies the same condition. The initial state satisfies it, and each actual transition preserves it by the constructor equations, since every hit of the grade-zero menu has colour zero. Induction on internally coded length establishes this condition for every valid history. All numerical object quantifiers below range over such codes, without excluding any legal choice from the actual start.
+
+Let \(\operatorname{Stop}(s)\) state that there is no infinite legal play from \(s\), using a set coding a sequence of states and reply digits. Its matrix is arithmetic, so it is \(\Pi^1_1\). Terminal and blocked states satisfy it, and if every actual successor of a runnable state satisfies it, so does that state: a purported infinite play has a first digit and an arithmetically coded tail.
+
+We need the following elementary prenex bookkeeping fact, which uses no countable choice. An existential number quantifier preserves prenex \(\Sigma^1_m\) and a universal number quantifier preserves prenex \(\Pi^1_m\) for \(m\geq1\). Replace the quantified number by a set constrained to be its singleton. Singletons exist by arithmetic comprehension; the final arithmetic matrix decodes its unique element. Under the arithmetic guard that decoded element is independent of every subsequent set quantifier, so the singleton quantifier merges into the initial same-polarity block. An opposite-polarity numerical quantifier increases the index by at most one. Finite conjunction and disjunction in the same prenex class are handled by renaming bound variables and combining same-polarity blocks; negation exchanges the classes. A formula of either class of index \(m\) has a representation in the other class of index \(m+1\) by an unused leading quantifier. This argument works in arbitrary Henkin models and does not choose a sequence of witnesses.
+
+An environment \(G\) is one set of numerical pairs, with its \(i\)th row a predicate on boxes. Write \(G[X]\) for extension by a new zeroth row \(X\); extensions are arithmetically definable. For each external \(0\leq h\leq d+1\) put
+\[
+\begin{split}
+ A(G,f)&:\Longleftrightarrow
+    \forall i,u\,(\tau(f)=(0,i,u)\Rightarrow u\in G_i),\\
+ \operatorname{Good}(o,x,Q)&:\Longleftrightarrow
+  \forall k[(\forall y\,(Q(y)\Rightarrow\operatorname{Stop}(y,k)))
+     \Rightarrow\operatorname{Stop}(x,o::k)],\\
+ S_0(G,f)&:=A(G,f),\\
+ S_{h+1}(G,f)&:=A(G,f)\land
+  \forall x[S_h(G,x)\Rightarrow
+    \operatorname{Good}(\operatorname{call} f,x,S_h(G,-))]\\
+ &\qquad\land\forall X\,
+    \operatorname{Good}(\operatorname{opening},f,S_h(G[X],-)).
+\end{split}
+\]
+Here \(\tau\) is actual atom lookup and \(\operatorname{Stop}(x,k)\) abbreviates the state with root \(x\) and stack \(k\). Each external \(h\) is expanded as a finite formula; there is no uniform truth predicate.
+
+For \(h\geq1\), \(S_h\) is \(\Pi^1_{2h}\). Indeed Good is equivalently
+\[
+ \forall k[(\exists y(Q(y)\land\neg\operatorname{Stop}(y,k)))
+    \lor\operatorname{Stop}(x,o::k)].
+\]
+For arithmetic \(Q\), the existential disjunct is \(\Sigma^1_1\), the other \(\Pi^1_1\); both belong to \(\Pi^1_2\), which the outer universal preserves. Hence \(S_1\) is \(\Pi^1_2\). If \(S_h\) is \(\Pi^1_{2h}\), use its \(\Sigma^1_{2h+1}\) representation for the existential disjunct. Conjunction with \(\neg\operatorname{Stop}\), existential number quantification and disjunction with \(\operatorname{Stop}\) preserve \(\Sigma^1_{2h+1}\); the outer universal gives \(\Pi^1_{2h+2}\). The negation of the antecedent \(S_h\) in the call clause is \(\Sigma^1_{2h}\), which also lies in \(\Pi^1_{2h+2}\). Opening has the same upper class. Thus the genuine scope-pivot set \(P_T=\{f:S_d(T,f)\}\) exists by \(\Pi^1_{2d}\) comprehension.
+
+We give the safety cases, directly specializing the unrestricted proof
+of Appendix~\ref{app:clock-internal}. Compatible environments and links identify the corresponding rows in both directions, an arithmetic condition with set parameters. Atom lookup through a guard returns the same payload at its transported age. For compatible \(G,D\) and \(h\leq s,t\leq d+1\), \(S_s(G,f)\) gives \(S_t(D,G_{h,m,r}(f))\). Unroll induction on \(h\): zero-depth call/opening block; a positive call wraps its argument at depth \(h-1\) with reversed link, calls the child, then transports back with forward link at depth \(h-1\). Apply both smaller-depth cases and the call clause. Positive opening uses the lifted link after extending both environments by the same arbitrary \(X\). This proves opening and atom clauses. The identity wrapper \(W\) consequently converts \(S_{d+1}(G,f)\) to \(S_d(G,Wf)\), and \(S_d(G,f)\) to \(S_{d+1}(G,Wf)\).
+
+At age \(z\) the scope has unchanged common rows below \(z\), inserted row \(G_z=P_T\), and remaining rows \(G_{z+1+i}=T_i,\ D_{z+i}=T_i\). These identities give insertion, deletion and lifted-link compatibility. A successful forward hit reads a payload in \(G_z=S_d(T,-)\); if the saved-payload test succeeds transport gives \(S_d(D,-)\), otherwise it blocks. Reverse hit transfers the input by inverse compatibility into \(S_d(T,-)\) and tags the whole guarded input; its raw call/opening block and lookup returns the required payload. Blank uses gap transport. Externally unroll the induction on wire budget \(w\leq d\). Arrow at \(w=n+1\) uses reverse wire \(n\), saved wrapped call, and forward wire \(n\); paired opening uses saved wrapped opening followed by wire \(n\) at \(z+1\) under the extended scope. Apply the smaller-wire statement. These are exactly all legal grade-zero wire choices.
+
+Induction on arbitrary numerical build allowance \(p\) is uniform over \(G\), finite pool and starting code. At zero the actual pick returns a safe pool entry or blocks. The five positive choices are pick; bind (its closure call prefixes a safe argument and its opening shifts the captures under \(G[X]\)); feed (use both smaller subbuilds and the actual pending wrapped call); seal (build, open with \(P_G\), then the proved scope wire); replay (open against \(G_0\) and use the replay deletion compatibility for its equal top row). These give Good for the actual stack, including its private second and unseal instructions. The induction formula is \(\Pi^1_{2d+2}\): Pool is \(\Pi^1_{2d}\), its negation belongs to \(\Pi^1_{2d+2}\), and Good with \(S_d\) is \(\Pi^1_{2d+2}\) by the calculation above; all outer quantifiers are universal.
+
+The finite loop-count induction is likewise uniform over \(G\) and two safe argument codes. Zero returns the argument; successor uses the wrapped saved step's call clause then the remaining loop induction. Its induction formula is again \(\Pi^1_{2d+2}\). A wrapped numeral is safe: raw call constructs the wrapped iterator (use loop), flag-one opening gives wrapped flag-zero numeral, whose opening blocks, and atom lookup is empty. Every possible ask digit therefore yields a safe wrapped numeral. The constant outside row consists of end and gates whose ask with any starting code and stack satisfies \(\operatorname{Stop}\), a \(\Pi^1_1\) predicate. Observation uses that row: stops, blocks, or invokes the gate's actual ask. The wrapped dot is safe: opening blocks, atom lookup is the end, and call creates the wrapped tag containing a gate with continuation equal to its safe argument. Such a gate's ask, for any numeral, uses the saved argument's call clause followed by observation. Hence it belongs to the outside row. Every launch builds from the single wrapped-dot pool and then observes, yielding \(\operatorname{Stop}(\operatorname{start})\).
+
+The only nonarithmetic set formations here are the pivot and outside rows and the two numerical induction predicates. Form each induction predicate as a set and apply induction to membership. Guard and wire inductions unroll at fixed width, so no induction on a uniform truth predicate is used. All link and scope identities are arithmetic in supplied sets. The universal guard assertion is at most \(\Pi^1_{2d+3}\) (one additional block to negate an \(S_{d+1}\) antecedent), giving the advertised conservative level.
+
+For the actual padded numerical presentation, use the
+primitive-recursive transition on packed state codes. Its constructor
+equations, including the subcode recursions for link lookup and the
+cached atom fields, are arithmetic. Internal induction on the bounded
+recognizer iteration identifies its live flag with legality of the
+internally coded finite history: consume each remaining digit by the
+coded step, signal forbidden extension, and freeze on the empty
+remaining word. The input word code bounds the number of consumptions.
+The comparator's four branches put invalid histories first, comparing
+two invalid codes numerically, and use the literal numerical
+Kleene--Brouwer comparison on valid histories. These tests require
+neither external standardness of the word nor host accessibility.
+
+A descending sequence of valid words gives an infinite legal path: by arithmetic comprehension form the set of prefixes extended by infinitely many terms of the sequence. It contains the empty prefix. If it contains \(u\), all but at most one term of the subsequence properly extend \(u\). Their next digits are nonincreasing by the Kleene--Brouwer comparison and stabilize at the least digit occurring. Thus some child \(ui\) again belongs to the set. Choose the least such \(i\) by numerical recursion to obtain an infinite legal branch, contradiction. The invalid initial numerical block cannot contain an infinite descent either. This proves the literal \(\WO(\mathcal H_{0,d})\). Taking the successor presentation proves strictness below the norm when the fragment is sound; child descent bounds the full rank by the history order, and prompt contraction cannot increase rank.
+\end{proof}
+
+This gives a source-relative upper for every fixed width. At the first live-loop width, the exact rank can be computed directly.
+
+\subsection{Exact rank at width four in grade zero}
+\label{sec:width-four-exact}
+Width four is the first width that admits live numerical loops.
+At grade zero it admits exactly enough iteration to obtain the
+first limit of the finite powers of \(\omega\).
+
+\begin{theorem}\label{thm:width-four-exact}
+For the actual all-legal grade-zero physical clock of width four,
+the full and prompt ranks are both \(\omega^\omega\):
+\[
+ \rho(C_{0,4})=\rho_{\rm p}(C_{0,4})=\omega^\omega.
+\]
+\end{theorem}
+
+The restriction on grade in this theorem is substantive. The
+upper proof will use the fact that at grade zero a live loop
+cannot use its accumulator as an executable higher-order value,
+even through a saved wire payload.
+
+\begin{proof}
+The lower bound is Proposition~\ref{prop:small-width}.
+We prove the prompt upper and then account for private steps.
+
+The proof proceeds through the loop invariant (W4.1),
+template transfer (W4.2--3), finite template height (W4.4), and
+ordinal accounting (W4.5).
+
+\paragraph{Lemma W4.1 (Loop invariant).}
+Instead of assigning arbitrary predicates to ages, attach finite
+role codes: \(\mathsf{empty},\mathsf{ground},\mathsf{safe}(T)\),
+where \(T\) is a finite list of role codes, with default tail
+\(\mathsf{empty}\). The outside context is
+\(O=[\mathsf{ground}]\). A tag at a ground role stores the end
+or a gate whose continuation is typed at \(O\); at
+\(\mathsf{safe}(T)\) it stores a whole box at context \(T\).
+Compatibility of links identifies the literal role codes
+of mapped ages, in both directions. A scope inserts
+\(\mathsf{safe}(T)\) and its extension prefixes the same role
+on both sides. Closures type all their captures in their context;
+arrows and pairs retain the scope of the saved child. Opening
+records its inserted role, and guard calls use the inverse
+compatibility followed by the forward return. This is a
+structural typing of the actual transitions, including hidden
+payloads, rather than a test on the outer box alone.
+
+Write \(B_j(x)\) for the presence of a guard of depth at most
+\(j\) in the leading guard chain of \(x\). We need the following
+width-four invariant, which has a direct constructor proof.
+
+\begin{quote}
+Every reached raw loop has its accumulator \(x\) and its step
+box \(f\) at outside context \(O\); moreover \(B_0(x)\) and
+\(B_1(f)\) hold.
+\end{quote}
+
+For completeness, the role invariant is maintained together
+with a numerical guard credit. At ordinary boxes the credit
+is the minimum depth of the consecutive leading return transports,
+or five when none are owed. For a callee it is separately bounded
+by the minimum original depths consumed in the current call;
+if that minimum is less than five, the argument has an actual
+leading guard of at most the minimum minus one. An opening
+uses the analogous owed-call credit. A guard of depth \(h\)
+passes the minimum of \(h\) and the current credit to its child.
+The credit is reset to five inside each separately stored
+payload or captured pool. True numerals originate at \(O\)
+and have credit at most two after the two initial ask peels;
+false numerals have credit at most one. An iterator has credit
+at most one, and if its credit is positive its home is \(O\).
+The raw numeral call produces the iterator in the numeral's
+home context. For a true numeral this is \(O\); for a false
+numeral its call must have consumed a guard of depth at most
+one, so its result owes a depth-zero guard. Thus an iterator
+with positive callable credit, which is necessary for a raw
+iterator call, must be outside. The actual argument to the
+raw numeral has a leading guard at most one; this is the
+iterator's stored step. Calling the iterator places a depth-zero
+guard around its accumulator. Calling that step either blocks
+at zero or peels a depth-one guard, laying down a depth-zero
+return immediately before the next loop. In the stack invariant,
+each loop entry has either a root with \(B_0\), or a zero-depth
+return in its contiguous transport prefix. Other operations
+above that prefix do not change it.
+
+Here the full box/stack typing, not a semantic assertion of
+opacity, supplies the home statement. The transport case
+uses literal compatible row equality. At a forward hit the
+matching safe role supplies its saved box in exactly the
+required home context, whereas a ground role supplies an
+unsaved end or gate. Reverse hit stores a whole compatible
+argument. For a guard call the consumed credit falls to the
+minimum of its previous value and the peeled depth; opening
+uses the lifted compatibility. Build and closure calls extend
+well-typed pools; the current code of a newly pending build
+may be ignored, as in a closure opening, until a choice
+produces its first result. Seal inserts the safe role,
+replay replaces the equal top role, and arrow and paired
+operations use the recorded scope. Ask has two exceptional
+private steps before introduction of its protected numeral.
+These are all the actual transition cases; in particular neither
+a safe tag nor an inner scope is silently identified with an
+outside ground payload. The initial one-entry pool is typed at
+\(O\). This gives the invariant by induction on the finite
+legal history. The induction keeps all three invariants simultaneously.
+
+Consequently every raw loop accumulator has either absent atom
+or outside-age-zero atom with end/gate payload, has leading
+guard zero, and cannot be used as a function, opened, or
+unwrapped by a forward hit. This last point would be false for
+an arbitrary depth-zero box in an internal safe role.
+
+\paragraph{An early-observation extension.}
+For use in the proof only, extend the actual raw dot call so
+that digit zero retains the old transition and any nonzero
+digit returns the same newly made gate tag but discards the
+stack and observes it immediately. Call the extension \(E\).
+The original clock is a subrelation, choosing zero at the
+modified rule. The extension still terminates. Indeed the
+unrestricted safety proof uses the property that the saved
+continuation \(f\) of a gate, at the outside environment, has
+the safe ask property on every digit. In its proof of dot
+safety it already derives that the new \(\operatorname{gate}(f)\)
+belongs to the ground row, by calling the safe saved
+argument on a wrapped numeral and then observing. In the
+zero branch give the new safe tag to the assumed continuation;
+in the other branch use exactly its ground-row proof and
+observation with the empty continuation. Every other safety
+case is unchanged. The same proof applies with only outside
+row zero occupied by the ground predicate. Hence every
+actual \(E\)-play is finite. The structural invariant above
+also extends: the new branch just selects the already typed
+outside tag and resets its continuation to the single
+observation. No loop barrier is owed in that stack.
+
+After launch, every actual stack in either clock is empty,
+a sole ask, or a finite list of nonobserving local instructions
+followed by the sole bottom observation. This is an invariant:
+launch inserts this bottom instruction; each local operation
+leaves its suffix intact; observation replaces itself by ask
+or terminates, and ask inserts call followed by observation.
+The early branch resets the stack to observation. Thus every
+reached observation/ask has empty suffix. In particular
+observing a created gate depends on its saved continuation
+alone, not on a discarded stack.
+
+\paragraph{Opaque markers and templates.}
+Relative to a typed role context, call a box opaque if its
+leading chain contains a depth-zero guard or ends in a raw tag,
+and its atom lookup is absent or exposes a ground-role
+payload. A raw dot without a zero guard is not opaque.
+Neither raw end nor raw gate is replaced as a marker.
+Every opaque box therefore passes the saved-box test if
+stored as a payload. Call/opening of an opaque box blocks:
+the leading chain reaches zero or the raw tag itself blocks.
+Its forward hit also blocks, since lookup either fails or
+exposes the unsaved end/gate. Compatible guarding preserves
+opacity: lookup may be killed or its age translated into the
+same role with the same payload. The box can be stored,
+captured and returned whole. In particular a new safe-role
+tag storing an opaque value is \emph{not} itself opaque merely
+because of its payload; a hit on that new tag returns the
+whole opaque value under another guard. We distinguish that
+case. Observing a marker either stops, blocks or invokes
+exactly the ground gate it carries.
+
+A template of a finite annotated box replaces each maximal
+opaque subbox by a marker at its typed context, replaces
+all positive numeral and iterator counts by one (retains zero
+and the flag), and retains all other constructors, link
+directions, allowances, ages, colours, scope annotations
+and role codes. Use the particular representative consisting
+of a zero-depth identity guard around the end for a marker.
+It has the same saved-test class (true), types at any
+context/credit, and cannot return executable data. Its atom
+may differ from the original marker's, but this cannot
+alter a nonobserving forward hit, which blocks in both.
+If a gate continuation itself is replaced, its representative
+still has a leading guard of depth less than four. A stored
+step's leading guard-at-most-one condition is also preserved.
+
+The annotations here are finite constructor derivation trees,
+not semantic predicate witnesses. A closure pool supplies one
+derivation per capture; an opening records its role descriptor
+from seal, replay or a paired extension; a link maps literal
+role codes. The structural updates of these annotations use
+the retained shape and those role codes, never hidden marker
+witnesses. Replacing a marker retains its context. A retained
+safe-role tag retains the home context of its saved payload,
+even when the latter is a marker.
+
+We record two matching facts, and give their proof since the
+distinction between arbitrary counts and opaque data is
+essential. A stage means the computation before the next
+observation, beginning with the build after launch or the
+call after a supplied ask reply. We may also end the stage
+prefix at a chosen fresh raw-dot gate creation.
+
+\paragraph{Lemma W4.2 (Matching fact 1).} From matching annotated templates with
+equal literal counts, every nonblocking nonobserving prefix
+and every completed nonobserving computation transfers,
+preserving the template labels of its new gate creations.
+The only irrelevant difference may be private peels into an
+opaque blocker.
+
+For the lookup case, a retained root cannot have an erased
+opaque ancestor in its leading guard chain, since compatible
+wrapping would then make the whole root opaque. Thus that
+chain has shared guard syntax. The raw nonempty lookup is
+dot or tag; corresponding retained tags return the shared
+colour/age and matched payload, with the saved-test class
+preserved (marker true, raw end/gate false). Shared guard
+translations therefore delete both lookups or give the same
+age and matched payload. A successful safe-role hit obtains
+the same home type and applies corresponding guards. A whole
+opaque operand instead blocks, as already proved. Reverse
+hit stores the whole operand. Compatible transport preserves
+holes and never turns a ground hole into a safe-role atom.
+Build inspects only allowance and pool length; the pick,
+bind, feed, seal, replay and second choices therefore use
+the same positions, annotations and appended instructions.
+Closure call/opening extends corresponding pools, and the
+arrow and paired rules schedule corresponding wire and
+saved-child operations. Guards peel matching depths and
+links until any hole, at which call/opening certainly blocks
+and cannot continue a nonblocking prefix. Raw dot creates a
+gate over the matching argument; numeral call and numeral
+opening copy the count and respectively retain or switch
+the flag; raw iterator copies its count into the loop.
+Ordinary transport wraps a hole without accessing it.
+Each newly opaque box can be promoted to a marker in both
+computations, because their retained lookup/guard shape
+agrees and opaque children stay opaque under compatible guards.
+The ignored root of a build-pending state need not match:
+build never inspects it, and feed only passes it on to the
+first subbuild. A successful child build supplies the new
+matched root. In loops, the outside zero-guard invariant
+gives opaque accumulators at each iteration and the saved
+step is unchanged. Transfer each of the matching number of
+iterations. These are all the nonobserving rules.
+
+\paragraph{Lemma W4.3 (Matching fact 2).} A selected creation in a stage with
+arbitrary counts has the same creation-template label in
+a stage from the same starting template with positive
+counts normalized to one. This includes normalization of the
+current ask reply. A completed nonobserving computation
+without a distinguished creation likewise has a normalized
+completion up to template, treating the whole result of a
+completed positive loop as opaque.
+
+To prove this, induct on completed or partial finite
+call/return segments. A completed operation frame ends at
+the first resumption of its original stack suffix. A partial
+frame ends at a chosen creation before this resumption.
+Expand the first literal step. Its finite list of appended
+local instructions gives an initial list of completed child
+frames, followed, for a partial frame, by at most one
+unfinished child containing the chosen creation. A creation
+at the first step needs no child. Every child segment
+used in this induction is shorter than its parent, since the
+parent's first step is not included. This includes raw
+iterator followed by loop; loop successor followed by step
+call and remaining loop; and a positive guard followed
+by its child then transport. Equivalently flatten the
+finite countdown into its successive step-call frames.
+Early observation is selected only at the distinguished
+final creation, never in a completed frame.
+
+Apply the matching cases for nonloop rules, which never
+inspect numerical magnitude. Zero loop returns the opaque
+accumulator. For a completed positive loop, choose one
+actual completed iteration and normalize that step call by
+induction. The normalized loop executes this single
+successful iteration and its returned accumulator is once
+again an outside zero-guard marker. This matches the
+whole actual completed-loop output, whatever the numerical
+count; no equality of the underlying data is asserted.
+If the chosen creation is within an iteration, choose that
+particular iteration as the single normalized step and
+apply induction to its prefix. Its old accumulator
+is outside opaque, so it matches the normalized initial
+accumulator and its saved step still has the same template.
+The preceding iterations are dispensable for this selected
+creation. If the creation lies after the completed loop,
+apply the completed-loop clause first and then its return
+transports and remaining continuation. Guarding the returned
+marker retains opacity. This proves the two transfer
+statements simultaneously. All other numerical occurrences
+are copied or captured, so every use of the same positive
+reply is normalized to one, not assigned independent
+numerical choices. For matching fact 1 with literal equal
+counts zero or one, simply transfer the same completed
+child frames up to the selected prefix; a marker's blocking
+private peels cannot occur earlier in a nonblocking
+creation prefix. Neither matching fact requires equality
+of physical execution lengths.
+
+\paragraph{Lemma W4.4 (Finite template graph).}
+For a fixed launch, the creation templates of all actual gates
+belong to a finite directed acyclic graph whose edges include every
+fresh creation possible within a stage. Fix the launch allowance \(p\). Consider \(E\)-plays after
+this launch with all ask replies zero or one (build and
+wire choices unrestricted, early observation allowed).
+Every numeral and iterator count in such a play is zero or
+one, since ask is the only fresh numerical input and the
+other rules copy it.
+
+There are finitely many initial creation templates: the
+initial build has no numerical replies, its choices have
+finite representatives, and the actual \(E\)-tree is
+well-founded. Taking one digit per identical successor gives
+a finite tree by K\"onig's lemma. Each initial creation
+can be observed by the early rule. Define an edge \(t\to t'\)
+from an actually reachable normalized gate template \(t\):
+supply a digit zero or one to that gate, follow a nonobserving
+prefix ending at a fresh gate of template \(t'\), and use
+early observation there. Take the component generated by the
+initial creation templates. Matching fact 1 makes the outgoing
+template set independent of the actual reachable normalized
+representative: the literal counts are zero or one, and
+the nonobserving control does not inspect old marker content.
+Each successor has a normalized reachable representative,
+and the set of successors is finite, because one such
+representative's stage has finite branching after identifying
+identical successors, and is well-founded.
+
+The graph has no infinite path: lift its successive edges
+from any actual reachable normalized representative of the
+first node, using matching fact 1 at each fresh creation.
+Each nonempty lifted segment supplies a reply and jumps at the
+new gate, so their concatenation would be an infinite
+\(E\)-play. Thus the finitely branching unfolding from the
+finite initial set has finite height, again by K\"onig's
+lemma. Write \(h(t)\) for node height, strictly decreasing
+along edges. Matching fact 2 proves that every fresh gate
+created in an arbitrary-count stage of the original clock
+with initial template \(t\) has a successor template in
+this same graph. In the initial build its template belongs
+to the initial set. Thus all actually created gates from
+this launch, even those that might be discarded or later
+returned as old data, have templates in this finite component.
+Collecting discarded creations is legitimate: the early
+extension can observe each one with its actual continuation,
+and its safety proof established termination for that jump.
+
+\paragraph{Lemma W4.5 (Ordinal accounting).}
+At a fixed launch, the prompt rank is below $\omega^\omega$.
+For an actual created gate \(g\), let \(r(g)\) be the prompt
+rank of observing its literal tag at outside age zero,
+equivalently of its saved ask with empty suffix. It exists
+even for a discarded gate because \(E\) can observe it
+immediately at creation and the original clock is a
+subrelation. For each marker in its saved continuation,
+set its data rank to \(r(g_{\rm old})\) if lookup exposes
+a ground gate \(g_{\rm old}\), and zero for absent atom
+or end. This intrinsic data rank is independent of age:
+compatible guarding keeps the same payload or kills lookup.
+Let \(\beta\) be the maximum of the finitely many marker
+ranks, with empty maximum zero.
+
+We use the following provenance property of an actual
+nonobserving stage. Every opaque marker with ground gate
+payload carries a gate that was either already in an initial
+marker or created by an earlier raw dot call in the stage.
+An old ground tag is itself opaque, even without a zero guard,
+and a failed atom cannot acquire a new payload by guarding.
+Copying and capturing preserve whole markers. Forward hit
+on a marker blocks; a forward hit on a retained safe-role
+tag can recover a stored marker but cannot change a safe
+role into a ground role, since compatible links preserve
+role codes. Reverse hit stores guarded data under a safe
+role, not a new ground gate. Other constructors wrap or
+store their input, or have empty atom. Raw dot is the
+only constructor of a new ground gate tag. This proves
+the provenance statement by finite induction over actual
+nonobserving steps, including all loop iterations. Thus
+a freshly made gate's marker bound is at most the maximum
+of the initial \(\beta\) and ranks of previously created
+gates of this stage. It is not necessary that these previous
+gates have lower height than one another.
+
+We claim, by induction on the finite template height,
+uniformly for every actually created concretization of \(t\),
+\[
+ r(g)\ \leq\ \beta+\omega^{h(t)+1}.
+\]
+Fix a particular actual reply \(n\), which need not be
+normalized. Until the next observation, termination or
+block, there is no further ask, so possible choices have
+finite representatives per state. Private digits have
+identical successors. Well-foundedness gives a finite
+representative height \(N(n)\), also bounding the number of
+creations and the physical or prompt overhead for that
+reply. If \(h(t)=0\), there is no fresh gate (otherwise
+there is an outgoing edge), and the next observed rank is
+at most \(\beta\). The finite overhead plus ask has
+supremum at most \(\omega\), giving the assertion.
+
+If \(h=h(t)\geq1\), list the fresh gates \(g_1,\ldots,g_m\)
+of any computation in this stage in chronological order.
+Their template heights are all less than \(h\). By the
+induction assertion and provenance property, finite
+induction in \(i\) gives
+\[
+ r(g_i)\leq\beta+\omega^h\,i.
+\]
+The next observed rank is therefore at most
+\(\beta+\omega^h N(n)\). Grafting rank-bounded continuation
+trees at the leaves of the finite representative stage
+increases the bound by at most its finite height, by
+finite induction using the node supremum of child ranks
+plus one. The total, including the ask, is bounded by
+\(\beta+\omega^h(N(n)+2)\). Taking the supremum over replies
+gives \(\beta+\omega^h\omega=\beta+\omega^{h+1}\), as claimed.
+
+In the initial build the marker bound is zero. For the fixed
+launch its representative height is finite, say \(M\); it
+makes at most \(M\) gates whose template heights are bounded
+by a finite \(H\) in the graph. The same chronological
+accounting gives their ranks at most \(\omega^{H+1}M\).
+Adding the finite initial overhead still gives a rank
+strictly below \(\omega^{H+2}\), hence below \(\omega^\omega\).
+Taking the launch supremum of child ranks plus one over all
+\(p\) gives the required prompt upper.
+
+Finally, for every accessible state the full rank is at most
+\(\omega\) times its prompt rank plus a finite remainder:
+induct on its actual tree. A private head is deterministic,
+so increment the finite remainder by one. At a prompt
+head, each child's finite remainder plus one is less than
+\(\omega\), so its full rank plus one is at most
+\(\omega(\rho_{\rm p}(\text{child})+1)\); take the supremum.
+The finite remainder at launch is therefore zero.
+Since
+\(\omega\omega^\omega=\omega^\omega\), it gives the full
+upper and completes the proof.
+\end{proof}
+
+\subsection{A strict jump at width five}
+\label{sec:width-five-lower}
+At width five the protected loop accumulator can itself be an
+executable box. This makes a stronger construction possible than the
+finite powers used for the lower bound at width four.
+
+\paragraph{Auxiliary lemma W5.1 (One dynamic exponent).}
+At width five there is a fuel-nine gate of rank at least
+$\omega^\omega$, reached by a fixed finite launch. The proof also
+constructs physical closures adding each finite power of $\omega$
+to the rank of their arguments. In particular,
+$\rho_{\rm p}(\mathcal C_{0,5})\geq\omega^\omega+1$.
+\begin{proof}
+We use selected paths of the original clock. Let $r(a)$ denote the
+prompt rank of observing a box $a$ with empty suffix, whenever that
+state is accessible. Say that a physical box $f$ adds $\beta$ if,
+for every argument $a$ and stack suffix, a finite actual call of
+$f$ returns a box $y$ with that same suffix, and accessibility of
+observing $y$ implies accessibility of observing $a$ and
+$r(y)\geq r(a)+\beta$. This is a property of selected physical boxes,
+not an additional instruction. A positive-depth identity guard
+preserves it: peel the guard, call the saved box on the guarded
+argument, and execute the return transport. The argument and result
+transports preserve the actual atom lookup, hence their observation
+ranks. A zero-depth guard does not have this property.
+
+Let $b=W_5(\bullet)$ be the original basal dot. A raw closure with
+fuel $p+2$ and a captured copy of $b$ adds one. Calling it places
+$a$ at the head of the pool. Choose Feed, select the basal dot in
+the first subbuild, and Bind in the second. The raw dot call creates
+a gate whose saved continuation has fuel $p$ and the pool containing
+$a$. It may return that captured $a$ after one reply.
+
+Suppose now $f$ adds $\omega^j$ and a pool $L$ contains $b$.
+The raw closure with fuel four and captures $f::L$ adds
+$\omega^{j+1}$. On argument $a$ it builds a gate, as above, with
+continuation fuel two and captured pool $a::f::L$. After a reply $n$
+its pool consists of the guarded numeral, $a,f$ and $L$, in this
+order. Choose Feed and Feed; pick the numeral with digit zero,
+pick $f$ with digit two at fuel zero, and pick $a$ with digit five
+at fuel one. The actual calls construct the iterator of the picked
+step $f$ and invoke it $n$ times on $a$. All the extra guards on
+$f$ at width five are positive. By induction over these original
+loop steps the returned observation has rank at least
+$r(a)+\omega^j n$. Taking the supremum over the actual reply $n$
+gives $r(a)+\omega^{j+1}$.
+
+The new construction uses the preceding rank increment as a
+\emph{physical loop accumulator}. Use the ordinary numerical
+iterator setup in the width-four lower-bound proof, now at width
+five, choosing the saved step closure to have fuel five. In that
+setup the guard list on the saved step call has minimum depth two:
+it consists of the fresh width-five wrapper, the reversed numeral
+guards each reduced by one, and another width-five wrapper. The
+numeral guards have depths $5,4,3,3,4,5$. Thus the corresponding
+argument and return guards have minimum depth one. In the
+fuel-five step body choose Bind (digit one) rather than building a
+gate. This makes a closure of fuel four holding the previous
+accumulator at the head of its capture pool, as well as the
+original basal dot. After the return transports it is still
+executable. The preceding paragraph proves that one such actual
+iteration changes an increment-$\omega^j$ box to an
+increment-$\omega^{j+1}$ box. The same positive-depth condition
+holds for the starting accumulator and the return of the outer
+iterator. Hence an actual loop of $n$ iterations, starting with
+an increment-one box $F_0$, returns an increment-$\omega^n$ box.
+
+A gate with fixed continuation fuel nine and captured pool
+$[F_0,a]$ (with $a=b$) can use its numerical reply $n$ to run
+that construction. In its fuel-nine Build choose Feed. The left
+fuel-eight subbuild is the numerical iterator setup just specified
+(in the width-four construction's notation $p=8$, since the step has allowance $p-3=5$); it returns the
+increment-$\omega^n$ box. The right fuel-eight subbuild selects
+$a$ with digit ten, namely pool index two after the reply.
+The pending wrapped call applies the newly built box to $a$.
+The fixed gate therefore has rank at least $r(a)+\omega^n$ for
+all $n$, and hence at least $\omega^\omega$. The unbounded
+exponent came from one actual numerical reply, not unbounded
+initial build fuel.
+
+For specificity, launch with digit thirteen. Choose Feed and then
+Bind in both subbuilds, obtaining two closures of fuel eleven
+with the basal dot captured. The call of the first on the second
+passes the latter under two positive identity guards, giving the
+increment-one $F_0$. In the first closure's fuel-eleven Build use
+the dot-gate construction with continuation fuel nine, selecting
+the basal dot from index one of $[F_0,b]$. Execute the two return
+transports. This is precisely the fixed gate just analyzed.
+The initial launch itself is a real prompt, so its rank is at
+least $\omega^\omega+1$. Full rank dominates prompt rank.
+
+\end{proof}
+
+\begin{proposition}\label{prop:width-five-lower}
+For the actual all-legal grade-zero clock,
+\[
+ \rho(\C_{0,5})\ \geq\ \rho_{\rm p}(\C_{0,5})\
+ \ \geq\ \omega^{\omega+1}+1.
+\]
+In particular both ranks strictly exceed their width-four values.
+\end{proposition}
+\begin{proof}
+
+We show the stronger bound
+\[
+       \omega^{\omega+1}+1\leq\rho_{\rm p}(\C_{0,5})
+                      \leq\rho(\C_{0,5}).
+\]
+Using Lemma W5.1, the fuel-two picked-step iterator works with arbitrary
+captured pool indices, and with any larger fuel, by taking the
+original pick digit at each of its three leaves. Consequently a
+gate with such a continuation, capturing an increment-$\beta$
+box $f$ and an argument $a$, can on every reply $n$ iterate $f$
+exactly $n$ times on $a$. Its observation rank is at least
+$r(a)+\beta\omega$.
+
+The preceding fuel-nine dynamic gate can itself be packaged as an
+increment-$\omega^\omega$ operator on an arbitrary argument $a$.
+Use a raw closure of fuel thirteen with captures $F_0::L$, where
+$L$ contains the basal dot. On argument $a$, its Build chooses
+Feed, Bind (which forms a closure of fuel eleven), and then picks
+$F_0$ from index one. The ordinary wrapped call places $F_0$
+under two positive guards at the head of the pool of that
+fuel-eleven closure, followed by $a,F_0,L$. That closure creates
+the fuel-nine dynamic gate of the preceding proof. The two
+return transports preserve atom lookup. Thus the resulting
+physical closure adds $\omega^\omega$ to the observation rank
+of its argument. No additional guard depth is required.
+
+Launch now with digit seventeen. Two successive Feed/Bind pairs
+(first forming fuel-fifteen closures, then fuel-thirteen closures)
+install this increment-$\omega^\omega$ box, together with its
+increment-one captured box and the basal dot. The remaining
+fuel-thirteen build creates a gate with continuation fuel eleven,
+capturing those three boxes in that order. On each reply $n$
+its ordinary picked iteration calls the first box $n$ times on
+the basal dot. The gate rank is at least
+$\sup_n\omega^\omega n=\omega^{\omega+1}$, and the initial
+launch supplies the additional prompt. This is still a lower
+bound, rather than an exact calibration of width five.
+
+\end{proof}
+
+The finite-projective upper of Proposition~\ref{prop:physical-projective-upper} remains a conservative bound; the exact rank of width five is not determined here.
+
 \section{A restriction with a familiar ordinal}\label{sec:epsilon}
 To test the calibration against an established ordinal, we now restrict
 the computation grammar. There are two different
@@ -1186,7 +2014,16 @@ arithmetic-comprehension and induction proof compiler. This concerns
 selected controllers, not all grade-zero plays at their widths.
 \end{theorem}
 \begin{proof}
-\emph{Arithmetic source.} In the first-order presentation interpret
+We establish the simply typed source reduction (A1), two independent
+upper estimates for its dialogue (A2--3), the full physical cost
+bound (A4), and a cofinal family of source proofs (A5).
+The first and last steps establish the specified compiler's image;
+the middle steps apply to each simply typed reader.
+
+\paragraph{Lemma A1 (Arithmetic source reduction).}
+The nominated graph-equation and arithmetic-comprehension
+source derivations yield numerical failure readers using only
+finite simple types and numeral recursion. In the first-order presentation interpret
 each free predicate pointwise by $J\{0:\text{the graph entry is true}\}$,
 where $J$ is the continuation type of Appendix~\ref{sec:reader}.
 The actual numerical answer realizes totality of $X$, and the
@@ -1274,13 +2111,13 @@ discharged in $\mathrm{PA}(X,Y)$, just as the comprehension
 identity is discharged there. Set extensionality has already
 been expanded. The result is an
 actual first-order arithmetic derivation, on which the
-finite-type fold above operates. This establishes a
-mathematical reduction; it is not a claim that this
-particular cut-elimination procedure is the same implementation
-as the arithmetic-output compiler. For the rank estimate the
+finite-type fold above operates. For the rank estimate the
 actual simply typed output restriction is the essential fact.
 
-\emph{A bound in number arithmetic.}
+\paragraph{Lemma A2 (Arithmetic upper).}
+For each fixed simply typed addressed reader, the actual numerical
+history order has an $\mathsf{ACA}_0$ well-ordering proof, and
+its chronological rank is below $\varepsilon_0$.
 One can prove the requisite upper bound without importing an ordinal
 assignment for System T. We use the simply typed addressed source
 before the polymorphic encoding in Appendix~\ref{app:cps-tree}.
@@ -1413,7 +2250,9 @@ than the history order type by Lemma~\ref{lem:kb}. This proves
 $\rho(Q)<\varepsilon_0$ for every fixed simply typed reader,
 including those output by the stated compilers.
 
-\emph{An explicit external bound.}
+\paragraph{Lemma A3 (An effective static tower bound).}
+The same chronological tree is the dialogue of a specified System T
+term, with an effective finite-tower rank bound below $\varepsilon_0$.
 Use the dialogue semantics of G\"odel's System T in Xiao--Sun
 \cite[\S2.3, equations (7)--(10) and Theorem~1.1]{xiaosun}.
 At ground type its objects are numerical dialogue trees; arrows
@@ -1469,7 +2308,9 @@ after erasing the actual address and result labels (addresses
 are successive and the numerical branch labels are unchanged).
 Thus Xiao--Sun also gives an explicit static finite-tower bound for $\rho(Q)$; the preceding arithmetic proof did not require that result.
 
-\emph{Counting private steps.} The literal controller simulation in
+\paragraph{Lemma A4 (Counting private steps).}
+For each installed reader, $\rho(Q)\le\rho(P)\le
+\omega\rho(Q)+j$ for some finite $j$. The literal controller simulation in
 Appendix~\ref{app:source-clock} gives $Q$ after contracting selected
 private chains, so $\rho(Q)\le\rho(P)$. Let $\operatorname{wait}_j(T)$
 prepend a chain of $j$ steps to a tree. Define its dilation by
@@ -1499,7 +2340,11 @@ Enlarging the cited finite tower by another $\omega$-exponentiation
 (starting at least $\omega^\omega$) gives a static tower bound for
 both ranks, without bounding the finite length of all runs.
 
-\emph{Cofinality from proofs.}
+\paragraph{Lemma A5 (Cofinality from actual proofs).}
+The original graph-equation source sequents and the arithmetic-comprehension
+well-ordering derivations for the tower orders below are admitted
+by the respective compilers, and their selected dialogue ranks
+are cofinal in $\varepsilon_0$.
 Let $D_0$ be numerical order and $D_{n+1}$ the lexicographic order
 of canonical codes of finite nonincreasing $D_n$-lists, with proper
 prefix smaller; place invalid codes first in numerical order.
@@ -1589,6 +2434,13 @@ element always fails); the initial request has rank
 $1+\lambda_n=\lambda_n$. The compiled selected tree has at least
 this rank. The cofinal tower sequence and the preceding upper
 bound prove each asserted supremum.
+In the first-order case the assertion concerns the original
+graph-equation compiler, with the finite maximum of induction
+recipe levels supplied as its admissible cap. It is not a
+cofinality assertion about a stricter importer for an externally
+specified PA proof syntax. The same bound and cofinality transfer
+apply to actual successful outputs of the arithmetic-comprehension
+compiler~\cite{selectedarith}, for every legal installation width.
 \end{proof}
 
 \subsection{The all-legal arrow-only floor}\label{sec:arrow-floor}
@@ -1773,6 +2625,1052 @@ according to residual ordinal bounds; it is not the unchanged-reply
 compiler above. The two independent tests give concrete
 information about the grammar which proof listing alone does not give.
 
+\subsection{Closed polymorphic openings}\label{sec:port}
+
+A guard limits the distance over which a value can be called.
+What happens if we also limit the interfaces that can be opened?
+We give an adaptive, type-decorated restriction of the grade-zero
+clock. It tests local interface information, so its legal plays are
+type-correct plays, not all plays of the untyped machine. The
+parameter counts nested universal interfaces whose bodies can
+use just the newly bound type variable. Captured \emph{values}
+remain available. We separate off a restricted form of iteration
+which includes both the numbers supplied by the clock and their
+continuation translations.
+
+There are two reasons to state the rule on plays. First, the erased
+clock loses type dependencies. In
+\[
+ \left(\Lambda X.\,
+     (\lambda f^{A\to A}.Z)((\Lambda Y.\lambda x^A.x)[o])\right)[o]
+\]
+take $Z$ to be the outside end value, $o$ its type, and let $A$ be
+$o$ or $X$. The two inner stencils are arrows with blank leaves.
+Both openings run, and the machine code, including the maps used
+to pass through the openings, is identical. Only the first inner
+interface is closed. Second, on returning to a stored closure a
+player can make new choices in its body. A bound for fixed terms
+alone would leave out these plays.
+
+\subsubsection{The rule}
+
+Write $R_{m,d}$ for the following language of digit histories,
+including prefixes, at guard $d$. Always allow the arrow restriction.
+It starts with any allowance, consumes every digit and blocks on a
+positive Build with residue three or four modulo five. For $m=0$
+this is the whole language. For $m>0$ take its union with the
+following second language $B_{m,d}$. Equivalently implement the union
+incrementally: the current record contains the states of the two
+checkers (initially both at Launch), or a stopped or rejected marker
+for each. Advance every active checker on the next digit, preserving
+its own captured decorations; a digit after its terminal state
+rejects that branch. A prefix belongs to the union exactly when at
+least one checker has admitted it, including its terminal or blocked
+last move. The next digit is admitted if at least one branch admits
+it. Induction on word length identifies this record semantics with
+the union of the two history languages, without restarting either
+checker. An unsuccessful Build consumes a digit and blocks in that
+checker. No digit may follow termination or blocking in the same
+checker.
+
+The second check decorates pending Builds, including those in
+closures and Second instructions, with a goal, a scope size, an
+ordered list of pool interfaces and a bit. It decorates wires with their remaining stencil and stored arrow and pair boxes with the two child stencils (the remaining one for a pair). These decorations persist in captured pools, tags, guard payloads and saved Second instructions. It stores no code for the future Builds.
+The interface grammar is
+\[
+        o,\qquad X_i,\qquad A\to B,\qquad
+        \forall X.B,\qquad [X.B].
+\]
+Number type slots from the most recent. Both binders require
+$B$ to be scoped in a \emph{single} slot, even in a larger context.
+In brackets it must also be simple, built from $o$, slots and
+arrows. Call a bracketed interface a stored fold.
+The level counts ordinary universals on a longest such branch,
+taking maxima at arrows and zero at leaves and stored folds.
+The bracket rule on bodies below is essential to this convention.
+Ordinary binder closure is the parameter-free condition of Aehlig,
+\emph{Parameter-Free Polymorphic Types}~\cite{aehlig-port}, Definitions 1 and 4.
+Akiyoshi and Terui make the corresponding distinction for
+parameter-free polymorphic terms: their uniform normalization theorem
+uses one additional inductive-definition level (Theorem~17,
+p.~5:11), whereas the local normalization of terms using a fixed
+finite collection of types is available at the original level
+(Theorem~27, p.~5:14)~\cite{aki-terui-port}. Here the analogous
+locality comes from fixing the width before play.
+
+A plan $(p,z,A,L,b)$ has allowance $p$, scope size $z$, result
+$A$, pool list $L$ and bit $b$. Require $p,z\le d$, $|L|\le d+1$,
+and all displayed forms scoped in $z$, of level at most $m$ and
+tree height at most $d$ (leaves zero). Pool entries are ordinary
+forms, inaccessible slots or the outside port. The latter offers
+either $o$ or $(N\to o)\to o$, where
+\[
+                 N=[X.(X\to X)\to X\to X].
+\]
+Inside a stored fold ($b=1$) the port is unavailable and only
+simple and bracketed forms may occur as goals and live entries.
+Check the declared pool length against the actual pool length. Check the current plan on each Build and check all immediate
+child plans before committing the action. Launch on $p$ gives
+$(p,0,o,(\text{port}),0)$.
+
+Use the clock's selection from $p$, pool length and digit, with
+these additional conditions. Every child gets allowance $p-1$
+and inherits fields unless specified. An inside plan with bracketed
+goal allows only Pick.
+\begin{enumerate}
+\item Pick requires an entry offering the goal.
+\item Bind at an arrow requests its codomain with the domain
+  prepended. At a universal increase $z$ by one, raise the free
+  slot numbers of the pool, and request the body. At a stored fold
+  increase $z$ by one, request the body, set the bit, and mask
+  every entry except previously stored folds. Masking changes
+  neither position nor physical capture.
+\item Feed reads a form $D$ and requests $D\to A$ and $D$.
+\item Seal reads a binder $F$ with body $B$ and an operand $D$
+  satisfying the form bounds. Require $A=B[D/X]$, with no
+  descent into closed binders. Request $F$ and use the ordinary
+  stencil of $B$ marking its free slot zero. It must fit budget
+  $d$. Inside a fold require $F$ bracketed and $D$ simple.
+\item Replay reads a binder $F$ with body $A$, requires $z>0$
+  and requests $F$. Inside a fold require $F$ bracketed.
+  The clock opens and deletes age one, keeping age zero.
+\end{enumerate}
+
+Read forms from the unused quotient of the digit by five,
+low digits first. Use tags $0,\ldots,4$ in grammar order in
+radix five and a slot index in radix $d+1$ after a slot tag.
+Traverse children in prefix order. At depth $d+1$ return ground
+without reading a digit. This bounded procedure decodes every
+allowed form from its prefix, leaving any given suffix. The
+stencil uses a hit for the marked slot, blanks for the other leaves,
+an arrow at an arrow and a pair under either binder, increasing
+the marked age. At Wire require the canonical decision digit,
+zero for blank, one for arrow, two for pair, and one at budget
+zero or three at positive budget for a hit. All other digits,
+including \emph{every} Ask reply, are unrestricted.
+
+The record update and its finite iteration give a primitive recursive
+test on words. All enabled plans
+at fixed $m,d$ form a finite collection. The unbounded allowance
+on the second board can fail on the first Build. Erasing a plan
+to its allowance and a stencil to its budget commutes with each
+step up to a possible earlier block. Indeed the Build residue is
+unchanged and each wire digit gives the stated decision. Erasure acts recursively on decorated boxes, all captured lists, saved Second plans, tag payloads, guard payloads and the arrow and pair boxes bearing their stencils. It commutes with the original shift, lift and wrapping operations: these move only age and physical box fields, retaining the decorations of each stored instruction and child. In particular a call on an arrow box carries the domain stencil in the opposite direction and the codomain stencil in the original direction; an opening of a pair retains the child stencil with its gap age increased by one. The same statement holds for a closure opened repeatedly: every captured plan retains its original scope and allowance, and each new body is chosen against the retained plan; no global freshness counter is required. Tests on atoms and saved physical payloads remain unchanged. A refused Build is a terminal prefix even when the erased machine would continue. Thus every accepted word is an actual grade-zero
+history with the same digits. Raising $m$ preserves every
+successful check and can extend a blocked history.
+
+\paragraph{A play.}
+Open $\Lambda X.\lambda x^X.x$ at ground and feed it the
+result of applying the port to $\lambda u^N.Z$.
+Use the direct code, with no auxiliary maps, $d=6$ and $p=4$.
+Counting Launch as row zero, the Build rows and digits are
+\[
+\begin{array}{c|rrrrrrrrr}
+  \text{row}&1&2&3&8&13&14&16&31&46\\ \hline
+  \text{digit}&2&4568&1&1&696832862&0&1&0&5 .
+\end{array}
+\]
+Use the required Wire digits and zero at ignored positions.
+The reverse hit at 25 saves the gate and the forward hit at 36
+restores it. Row 40 asks once. For every answer the clock stops
+cleanly after 52 moves. The query rank of this script is one and
+the physical rank is 52. For the prefixes of these particular
+tapes, each answer contributes twelve nodes in extension-first
+order, followed in the sum by the 41 common ancestors. The type
+is $\omega+41$, or $\omega\cdot2+41$ with invalid codes first.
+Retaining arbitrary ignored digits gives a different order.
+
+\subsubsection{An upper bound for all plays}
+
+Let $K_{m,d}$ order all natural numbers, with invalid word codes
+first in numerical order and members of $R_{m,d}$ next in
+extension-first Kleene--Brouwer order, siblings by digit. Use
+Buchholz's 1986 notation and write
+\[
+        \beta_j=\psi_0(\Omega_j)
+        =\operatorname{otp}\{a\in\mathrm{OT}:a<D_0D_j0\},
+        \qquad j=1,2,\ldots .
+\]
+Here $\Omega_0=1$ and $\Omega_j=\aleph_j$ for $j>0$.
+The equality uses Lemmas 1.2(a), 2.2 and 2.3(b) of
+\emph{A new system of proof-theoretic ordinal functions}~\cite{buchholz-port}.
+
+\begin{theorem}\label{thm:portupper}
+For each fixed external pair $m,d$, $\Pi^1_1\text{-CA}_0$ proves
+$\operatorname{WO}(K_{m,d})$. This bounds the rank of every permitted
+physical move, prompt and genuine query under any strategy.
+\end{theorem}
+The assertion is not a uniform well-foundedness theorem for the sum over
+all $m,d$. Use canonical actual clock word codes; noncanonical or
+duplicate representations are treated as invalid numerical padding.
+The erased history of a refused Build ends at the consumed digit.
+
+\paragraph{Cones and calls.}
+Fix standard $m,d$, an arbitrary model of $\Pi^1_1\text{-CA}_0$ and an inhabited set $H$ of codes. In either constituent
+tree of histories say a prefix is good if its cone contains no
+member of $H$ or has a least such member in extension-first
+order. If all its child cones are good, so is the prefix.
+Choose the least digit of an occupied child cone if there is
+one. Otherwise only the prefix itself can contribute. This uses
+the arithmetic least-number principle with $H$.
+
+Write $T(x,k)$ when every valid prefix ending with the exact decorated current box $x$ and exact decorated stack $k$ is good. Thus stored closure plans, saved Second plans, the retained stencils of each stored arrow or pair box, and decorated tag payloads are part of the parameters. In each constituent use $H$ intersected with its accepted histories. This is arithmetic in $H$.
+It holds at a blocked state and on empty stacks, and passes
+from all legal successors to their parent. For a box predicate
+$S$ put
+\[
+ G(u,x,S)\ \equiv\
+ \forall k\,\big[(\forall y\,(S(y)\Rightarrow T(y,k)))
+              \Rightarrow T(x,u::k)\big].
+\]
+All variables here range over coded decorated machine objects in the model, including the instructions and inputs of every $G$ test. A refused transition is terminal. Even an ignored-digit transition is included.
+We use the same definition for a fixed list of instructions
+in place of $u$. These assertions compose by substituting
+the remaining stack. A statement about $G$ may therefore be
+proved one instruction at a time, using successor closure at
+\emph{every} step. In particular a forced step still counts.
+Define
+\[
+ \begin{split}
+ E(v) &\ \equiv\ v=\mathsf{end}\ \lor\
+   \exists f\,(v=\mathsf{gate}(f)\land
+                      \forall x,k\, T(x,\mathsf{ask}(f)::k)),\\
+ [i;U](v)&\ \equiv\
+   \forall t\,(\mathsf{atom}(v)=(0,i,t)\Rightarrow U(t)).
+ \end{split}
+\]
+Absent atoms satisfy the second condition. This convention is
+important at exhausted guards.
+
+The arrow constituent needs only arithmetic in $H$. For clarity,
+put $S_0=[0;E]$ and
+\[
+ S_{h+1}(f)=S_0(f)\land
+    \forall x\,(S_h(x)\Rightarrow G(\mathsf{call}(f),x,S_h)).
+\]
+An identity guard of height $h$ takes $S_s$ to $S_t$ whenever
+$h\le s,t$. Use just indices through $d+1$. At height zero calls
+block. At positive height the argument travels from $S_{t-1}$
+to $S_{s-1}$ and the result returns, both at height $h-1$.
+The atom is unchanged. Induction on allowance now proves Build
+good to $S_d$ from an $S_d$ pool. Pick reads that pool, Bind
+wraps a closure in $S_{d+1}$ by the induction hypothesis, and
+Feed wraps its first result to use it at $S_{d+1}$. The other
+two positive residues block. Induction on the counter proves
+Loop good to $S_d$ with $S_d$ initial value and function, taking
+the wrapped function at $S_{d+1}$. The two successive calls
+of a number produce a wrapped iterator and this very loop,
+so the wrapped number satisfies $S_d$. A wrapped dot does too.
+Its bare call on $f$ returns a wrapped tag with gate $f$.
+The gate condition follows by passing each wrapped number to
+wrapped $f$, then observing the result. Indeed Observe on
+$S_d$ terminates, invokes the certified Ask or blocks. This
+proves goodness at Launch for the arrow constituent.
+
+\paragraph{Ordinary universals and stored folds.}
+Assume henceforth $m\ge1$ and use $B_{m,d}$. Interpret
+ground at age $r$ by $[r;E]$ and each free slot $i$ by
+$[i;U_i]$, with $U_i$ any available set of payloads. We write
+$S_r(A)$, suppressing the assignment, and define
+\[
+\begin{split}
+ S_r(A\to B)(f)&=\forall x\,
+      (S_r(A)(x)\Rightarrow G(\mathsf{call}(f),x,S_r(B))),\\
+ L_r(B,f)&=\forall U\, G(\mathsf{opening},f,
+                                 S_{r+1}(B;U)),\\
+ S_r(\forall X.B)(f)&= L_r(B,f),\\
+ S_r([X.D])(f)&= C_r(D,f).
+\end{split}
+\]
+The notation after the semicolon assigns $U$ to slot zero.
+The body can refer to no other slot. In the Build argument
+$r=z$. We allow arbitrary numerical $r$ in transport lemmas.
+
+Here is the arithmetic relation $C$. Use \emph{internal finite} certificate trees coded by a child-before-parent list with strict reduction of size (or a primitive-recursive tree code with strictly smaller child codes), with simple bodies $D$ scoped in one slot,
+of height at most $\max(d,2)$ so that the body of $N$ is
+always available. A node proving $C_r(D,f)$ has one of
+the following forms. The proof is used only in the argument.
+The clock neither stores nor requests this certificate.
+\begin{enumerate}
+\item The number box $(a,\mathsf{true})$ with the body of $N$
+  is allowed at any $r$.
+\item A closure has a valid inside plan with depth $r+1$,
+  goal $D$ and list matching the length of its captured pool.
+  Each entry is inaccessible or a stored fold $[X.D']$.
+  In the latter case its captured value $v$ has a child
+  certificate $C_r(D',v)$.
+\item A guard on a value with certificate $C_s(D,v)$ is allowed
+  if its link in the indicated direction takes $s$ to $r$
+  at colour zero. Its height can be zero.
+\item A pair on a value with certificate $C_s(D,v)$, at age
+  $j$ and direction $b$, is allowed when the blank link
+  $\mathsf{gap}(j)$ in direction $\neg b$ takes $s$ to $r$.
+  The retained stencil is the arrow tree of $D$ with every
+  leaf blank and a valid remaining budget.
+\end{enumerate}
+A certificate is checked by local numerical tests on a coded
+tree. In particular $C$ has no hidden quantification over $U$.
+
+For each fixed standard $m,d$, form $J_0=H,J_1,\ldots,J_m$ externally by successive applications of $\Pi^1_1$ comprehension: at each stage collect the universal one-set tests for the finitely many formulas required by the interpretation of the bounded type templates, with earlier tables as parameters. Include copies of the earlier tables. No truth predicate for an unbounded formula grammar is used. By induction on forms, $S_r(A)$ at level $i$ is arithmetic in
+$J_i$ and the free payload sets, uniformly in the numerical
+variables. At arrows first read both predicates at the larger
+level. At an ordinary universal the inner formula mentions
+just $J_{i-1}$ and the new $U$, since $H$ itself is readable
+from $J_{i-1}$ and no older payload set occurs in the body.
+This is exactly where closure of the type is used. In particular
+all interpretations needed as operands are available by
+arithmetic comprehension. For a simple $D$, $L_r(D,f)$ is
+arithmetic in $J_1$. We next prove
+\begin{equation}\label{eq:portfold}
+                   C_r(D,f)\ \Longrightarrow\ L_r(D,f).
+\end{equation}
+The converse is unnecessary.
+
+\paragraph{Transport.}
+The following two facts do not use~\eqref{eq:portfold}.
+
+First, a guard takes corresponding interpretations to one another
+if its link carries the ground age and the relevant slot ages to
+the specified ages, preserving their payload predicates.
+For arrows the correspondence is componentwise. At either binder
+the body is unchanged and only the outside ground age has to
+be carried. The assertion holds in both directions and at every
+guard height. At colour zero the two directions of a link are
+partial inverses, by the shift and lift equations. At a leaf this
+gives the implication for atoms, including the case when an atom
+disappears. At arrows and ordinary universals a height-zero
+elimination blocks. At positive height use induction on the
+form. A call guards the argument in the other direction,
+uses the old function, and transports the result. An opening
+uses the old opening and transports under the lifted link,
+which fixes the new zero and carries the two increased ground
+ages to one another. For brackets use the guard constructor of
+$C$. The ordinary universal argument also proves preservation
+of $L$ on a simple body without using $C$. We shall in particular
+use identity wrapping at any height.
+
+Second, Wire with the stencil of $B$ at zero converts in both
+directions between
+\[
+       S_{r+1}(B;S_r(D))
+          \qquad\text{and}\qquad S_r(B[D/X]).
+\]
+Here $B$ is scoped in one slot, $D$ is any admissible operand,
+and the forward direction is left to right. Conversion means
+$G$ for the actual instruction on an input satisfying the
+indicated predicate. Prove this by induction on the stencil.
+At the marked leaf a reverse hit stores a guarded copy of the
+operand under tag zero. The guard is an identity shift.
+A forward hit that succeeds recovers a payload satisfying
+$S_r(D)$ by the atom test, then guards it in the other direction.
+A mismatch or a forbidden payload blocks. At ground the blank
+link deletes the fresh age, or inserts it in reverse. At an arrow
+the instruction returns a wrapped arrow box. A call on this
+box converts its argument backwards, calls the wrapped old
+function and converts the result forwards. This proves both
+directions simultaneously.
+
+For precision, beneath a binder use the subsidiary assertion for
+a stencil with no hits. At gap position $j$ the two ground ages
+are related by that gap and each used slot is carried by it
+with its payload unchanged. The leaf case is the blank rule.
+The arrow argument just given still applies. For an ordinary
+universal, the pair box on opening opens the wrapped old box and
+uses the subwire at $j+1$. This gap fixes the new zero and
+relates the increased ground ages. Apply the subsidiary assertion
+to the body for the very same $U$. For brackets the pair box is
+certified directly by the fourth clause of $C$, because the
+simple body's stencil has only blank leaves. In both cases the
+outer wrap is harmless by the guard fact. This proves the
+subsidiary assertion and handles the binder case of the main
+induction. Indeed after crossing a binder the marked age is
+at least one and no longer occurs in the body. No assumption
+that a value is used just once occurs in either argument.
+
+\paragraph{The inside calculation.}
+For an inside plan with a simple goal, interpret simple entries
+as above and entries $[X.D]$ by $L_r(D,-)$, \emph{without}
+assuming~\eqref{eq:portfold}. Inaccessible entries impose no
+condition. With a pool of the declared length satisfying these
+predicates, Build is good to the goal interpretation for every
+current box. An inside plan with bracketed goal is good to the
+corresponding $L$.
+
+Prove these assertions together by external induction on
+$p\le d$. For bracketed goals there is only Pick. At a simple
+goal, Pick and refusal are immediate. Bind at an arrow returns
+a wrapped closure. An actual call on the unwrapped closure
+prepends the supplied argument, so the smaller Build gives the
+required assertion. In Feed the function goal must be simple
+since its head is an arrow and the inside check passed. Apply
+the two smaller assertions, using Second to save the wrapped
+function and then calling it. In Seal the smaller Build supplies
+$L$ for the stored fold. Its operand is simple. Take the
+available set interpreting it as $U$, use the opening of the
+wrapped value and then the wire conversion. The part of that
+conversion used here is entirely simple. In Replay take the
+\emph{payload set} $U_0$ of the current zero slot as $U$.
+The subsequent reverse gap at one fixes zero and carries $r+1$
+to $r$ since $r=z>0$. The body uses no other free slot.
+This proves the inside assertions.
+
+\begin{lemma}\label{lem:portcertificate}
+Every certificate satisfies~\eqref{eq:portfold}, including those
+of nonstandard size.
+\end{lemma}
+\begin{proof}
+Induct in the model on the size of a coded certificate, taking
+all roots and values together. Use a finite conjunction over the
+allowed $D$. This induction is legitimate since $C$ is arithmetic
+and $L$ on these bodies is arithmetic in $J_1$.
+
+A number opens to the wrapped second number box. Given a step
+function on $[0;U]$, a call returns the wrapped iterator, and
+its call on an initial value runs the counted loop. Induction
+on its numerical counter with $H,U$ proves the assertion for
+the loop, since its successor clause calls the wrapped step
+function before the smaller loop. This works for any available
+$U$. A closure opens by shifting the entire captured pool by
+one. Each accessible entry satisfies $L$ by the induction
+hypothesis and still does so at the new root by guard transport.
+Apply the inside calculation to the body at the new slot $U$.
+Other slots can be assigned the empty predicate since neither
+the goal nor any live captured type uses them. A guard uses
+the transport fact for $L$. A pair opens the wrapped underlying
+value, whose $L$ is given by induction, and converts its
+simple result by the subsidiary blank-leaf assertion at the
+increased gap. This covers every certificate constructor.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:portupper}]
+It remains to prove the Build assertion outside stored folds.
+Use the same external induction on allowance with the pool now
+interpreted by $S$, including $C$ for bracketed entries. A port
+must satisfy both its interfaces. Pick, arrow introduction and
+Feed use precisely the preceding call argument with the new
+predicates. For ordinary universal introduction consider any
+available $U$. The actual opening shifts all captured entries.
+Guard transport gives the raised pool at the new root, and
+the smaller Build proves the body assertion. This establishes
+$L$ before the outer wrap. At bracket introduction the closure
+before wrapping has a certificate, with child certificates
+from exactly the older folds surviving the mask.
+In Seal or Replay use $L$ directly or obtain it by
+Lemma~\ref{lem:portcertificate}. For Seal the interpretation
+of \emph{any} permitted operand is available, even one at the
+full level $m$. Use it and the wire conversion. Replay uses
+$U_0$ and the gap at one as before. All valid subplans are
+covered by the induction, even if two invocations of the
+very same closure choose different actions.
+
+At root zero the dot has the end atom. At increased ground age or under a lifted scope, use the guard transport of both of the dot's root interfaces, retaining the outside port only outside stored-fold masks. A bare call on an
+argument of type $N\to o$ returns a wrapped tag with its gate.
+For any Ask reply the wrapped number has a certificate of type
+$N$ even at the smallest widths. Call the wrapped argument and observe the result.
+Observe on $S_0(o)$ either ends, blocks or invokes exactly the
+Ask guaranteed by $E$. Thus both
+port requirements hold. Launch now gives a good empty cone.
+An oversized initial plan blocks on its first Build.
+
+If $H$ contains an invalid code take its least invalid code.
+Otherwise take the earlier of the minima from the occupied
+constituents. Hence every inhabited set of codes has a least member, as required. A history decreases strictly in this order at every
+move. Keeping fewer moves, or fixing any of the private choices
+as a function of the history, preserves the bound.
+\end{proof}
+
+
+\subsubsection{Placing closed-interface readers on the physical board}
+
+The upper proof concerns plays, not a prescribed program syntax. For the
+lower bound we use a class of programs already certified in the reader
+calculus: closed parameter-free readers of level at most $m$, with natural
+numbers, numerical primitive recursion at arbitrary result type, and a
+fresh numerical draw. These are the terms of the level-restricted reader
+language in Article~6, in particular the readers of the positive finite
+Buchholz cuts. Each
+ordinary universal body is closed in its own bound type slot; a term
+under a generalization need not already be a value.
+
+\begin{lemma}\label{lem:portplacement}
+Every such fixed closed reader has a private strategy on $B_{m,d}$ for all
+sufficiently large $d$. Its visible fresh-query tree is exactly that of the
+reader. A suitable $d$ is computable from the finite typed syntax before
+any replies are known. The full physical tree of this strategy is bounded
+by the order of all legal board histories.
+\end{lemma}
+\begin{proof}
+First replace numerical types by the marked Church numeral interface
+\[
+ N=[X.(X\to X)\to X\to X].
+\]
+Preserve ordinary binders, arrows and applications; each literal natural
+number is the closed fold applying its supplied step the indicated
+finite number of times. The numerical successor uses the previous $N$
+by Pick under its bracketed binder. A draw invokes the port on the
+identity continuation, thus obtaining a raw numeral. Primitive
+recursive dispatcher operations have their fixed Church implementations;
+primitive recursion in these implementations can use precisely the
+following homogeneous arrow construction, so no Church pair with an
+open universal is necessary.
+
+For a numerical recursion into arbitrary result type $A$, evaluate
+the count $n$, base $z:A$ and step $s:N\to A\to A$ in their original
+order. Apply the numeral at
+\[
+ Q=N\to A\to A,\qquad q_0=\lambda i\,a.a,\qquad
+ q'=\lambda q.\lambda i\,a.q(\operatorname{succ}i)(s\,i\,a).
+\]
+The result is $(n[Q]q'q_0)\,0\,z$.
+After the count iterator has built its chain of closures, applying it
+executes the body of $s$ at the successive numerals
+$0,\dots,n-1$, once each, carrying the previous result. The count,
+base and step computations occurred beforehand. Therefore the
+call-by-value query transcript is preserved, even when $s$ contains
+draws. This invokes the homogeneous fold at an arrow type but does
+not create any ordinary universal. Fixed primitive recursive
+dispatchers contain no draws.
+
+For the following CPS passage put $C(A)=(A\to o)\to o$ and define
+\[
+\begin{gathered}
+ V(o)=o,\quad V(X)=X,\quad V(A\to B)=VA\to C(VB),\\
+ V(\forall X.B)=\forall X.C(VB),\qquad
+ V([X.B])=[X.C(VB)].
+\end{gathered}
+\]
+Translate a computation of type $A$ to $C(VA)$; write $[t]k$ for
+running its translation with continuation $k$. The basic clauses are
+\[
+\begin{aligned}
+ [\lambda x.t]k&=k(\lambda x.\lambda h.[t]h),\\
+ [f\,a]k&=[f](\lambda u.[a](\lambda v.u\,v\,k)),\\
+ [\Lambda X.t]k&=k(\Lambda X.\lambda h.[t]h),\\
+ [t[D]]k&=[t](\lambda u.u[V(D)]\,k).
+\end{aligned}
+\]
+The translation for a draw with continuation function $f$ is
+\[
+ [f](\lambda u.\mathsf{port}(\lambda raw.\,
+ u(\operatorname{convert}(raw))\,k));
+\]
+bare draw is the identity case.
+The extra continuation inside a universal is necessary: it suspends
+the body of a generalization that is not a value. Its execution is
+resumed only at specialization. Both translations commute with
+specialization by structural induction, since inserted numerical types
+are closed and substitutions stop at the closed binders. In particular
+the ordinary level of every displayed type remains at most $m$.
+
+The pure conversion from raw $N$ to $VN$ generalizes over $X$ with only
+the old raw numeral as a used capture. It has the usual return
+continuation wrappers at the universal and function introduction.
+Write $k_X=X\to o$; given the final continuation and the supplied step
+$f:X\to C(X)$, specialize the old number at $k_X$ and iterate
+\[
+ h\longmapsto\lambda x^X.f\,x\,h
+\]
+on the supplied final continuation, then apply the result to the
+initial value. All types inside this bracketed body are simple.
+Likewise the CPS successor uses its previous marked numeral only by
+Pick and specializes it at the fresh slot. There is no free ordinary
+universal in these constructions and no use of the port inside a
+stored fold. The final continuation returns the end atom.
+
+Use the actual grade-zero specialization adapter: at a leaf the map
+is the identity at the resulting type; at an arrow it sends $f$ to
+$\lambda x.v(f(u(x)))$, with the domain map $u$ reversed; at a binder
+it sends $w$ to the generalization of the body map applied to Replay
+of $w$. Hence Replay opens the same closed type at the fresh slot
+and preserves the stated interface. At a bracketed binder the only
+used older value is the same bracketed $w$ fetched by Pick; its body
+map acts at simple types with a simple operand. All other used captures
+in these numerical folds are previously stored numbers. The restrictions
+on the inside mask therefore hold, including after administrative
+renaming and substitution.
+
+The finite resulting derivation defines the digit policy, not an extra
+board rule. Choose $d$ at least the erased guard, program height, all
+interface and stencil heights, all scope sizes and all pool lengths
+needed by the finite annotated syntax. Use the erased program height
+as allowance at Launch. At each Build choose the corresponding digit:
+for Pick at pool index $i$ it is $5i$ at positive allowance and $i$ at
+zero; for Feed encode the argument type, for Seal the binder and operand,
+and for Replay the binder type. Use the original Bind residue and the
+canonical Wire decisions, with annotations retained in all stored
+closures and boxes.
+
+This placement has a hereditary invariant. Every pending Build
+(including those captured in a value or stored by Second) bears the
+same static subterm, allowance, type environment and pool alignment;
+every stored arrow or pair box bears the two remaining child stencils
+or the single pair stencil respectively. Guard/shift and wrapping
+operate on age and box fields and preserve these decorations. The
+domain and codomain of a stored arrow are transported in opposite
+directions, and the stored pair child stencil advances its gap index
+on opening. Reopening a closure chooses the same static local plan at
+the next body root; its captured values need not have arisen at the
+same invocation and no global stack of type slots is accumulated.
+The static maximum therefore remains valid regardless of the number
+of reentries or of times that Church recursion is iterated.
+
+Each private step projects to an actual instruction on the annotated
+board, and its erasure is the physical step. Every genuine query yields
+the same numerical reply to the reader as to the board. The preceding
+call-by-value and suspension arguments show finite evaluation
+simulation for every numerical stream: private arithmetic, fixed
+dispatcher operations, the CPS conversions and specialization maps
+make no additional draws; on each stream the order of the reader's
+draws and its stopping point are unchanged. Thus the query trees
+are identical (a numerical query tree is determined by its stopping
+length on every infinite reply stream). The physical tree retains the
+private moves as well; the full legal board admits this strategy.
+\end{proof}
+
+
+\subsubsection{Positive numerical cuts}
+For the lower comparison we recall the positive finite-row proof templates for the ordinary Buchholz sections. The argument specializes the induction on
+generators of Freund and Rathjen, \emph{Well ordering principles
+for iterated $\Pi^1_1$-comprehension}, Section 3, especially
+Proposition 3.9. There is no inductive definition for the highest
+label.
+
+Use zero as the empty word and a principal $D_i t$ as a letter,
+with a singleton identified with its letter. Letters are compared
+by label and then argument, words lexicographically with proper
+prefixes smaller. Take nonincreasing words of legal letters.
+Write $G_i(t)$ for the union of $\{u\}\cup G_i(u)$ over
+letters $D_j u$ of $t$ with $j\ge i$. A letter $D_i t$ is legal
+if its argument is legal and $O_i(t)$ holds, where $O_i(t)$
+means $G_i(t)<t$ elementwise. These are the finite-label clauses
+of Buchholz's $\mathrm{OT}$. Put
+\[
+   b_k=D_m^k0,\qquad c_k=D_0b_k,\qquad
+   \delta_{m,k}=o(c_k)\qquad(k\ge1).
+\]
+The tower generators are shorter towers. The $c_k$ are legal
+and below $D_0D_{m+1}0$. They are cofinal there. Indeed every
+word below the latter term has outer labels zero, and inside an
+outer argument $t$ all labels are at most $m$, because
+$G_0(t)<t<D_{m+1}0$. Every finite term with these labels is
+below some $b_k$ by syntax induction on the leading argument.
+Apply this to the leading argument of the word.
+
+Let $L$ consist of all legal terms with labels at most $m$
+everywhere. For $t\in L$ let $F_i(t)$ collect arguments at the
+first label $i$ on each path through strictly higher labels.
+On a letter $D_j u$ take $\{u\}$ if $j=i$, $F_i(u)$ if $j>i$,
+and the empty set otherwise. Take unions over words. We have
+\[
+ \begin{gathered}
+   F_i(t)\subseteq G_i(t),\qquad G_j(t)\subseteq G_i(t)
+               \quad(i\le j),\\
+   u\in F_j(t)\ \Longrightarrow\
+    O_j(u),\quad |u|<|t|,\quad
+             F_i(u)\subseteq F_i(t)\quad(i<j).
+ \end{gathered}
+\]
+Here bars denote syntax size. The inclusion follows by continuing
+through the same path at the smaller label. All tests and finite
+collections are primitive recursive.
+
+Use exactly the following rows $i<m$, in increasing order.
+\[
+\begin{split}
+ M_i(t)&\ \equiv\ t\in L\land O_i(t)\land
+                      \bigwedge_{j<i} F_j(t)\subseteq W_j,\\
+ A_i(X,t)&\ \equiv\ M_i(t)\land
+              \forall u<t\,(M_i(u)\to X(u)),\\
+ W_i&=\mu X.A_i(X).
+\end{split}
+\]
+In these formulas $u<t$ is the term comparison and the finite
+subset notation means testing each listed argument. Equivalently
+one can use one operator with the row as numerical parameter
+and a tagged table of earlier rows. Every $W_i$ lies in $M_i$
+by leastness, using $M_i$ itself. It supports transfinite
+induction for any formula $D$ of the expanded first-order
+language. Given progressivity on $W_i$, apply leastness to
+$F(t)=(W_i(t)\to D(t))$. Indeed $A_i(F,t)$ gives $D(u)$ at
+every earlier member of $W_i$, as needed.
+
+We spell out the finite iteration used in the proof templates.
+Induction for arbitrary formulas on a linear order passes to
+its suborders given by formulas, and to finite ordered sums,
+by relativization and successive induction. It also passes
+to the lexicographic order of nonincreasing finite words.
+Given a progressive formula on words, call a prefix good if
+every strictly smaller word satisfies that formula. Prove by
+induction on a letter $a$, for every good prefix $v$, that every
+admissible continuation headed by $a$ satisfies the formula.
+First prove goodness of $va^j$ for each admissible $j$ by number
+induction. A predecessor of $va^{j+1}$ is smaller than $va^j$,
+is $va^j$ itself, or continues it by a smaller letter. These
+cases use respectively goodness, progressivity and the outer
+induction hypothesis. Now split off all the leading copies
+of $a$ in the continuation. Apply progressivity if no letters
+remain and the outer hypothesis otherwise. The empty prefix
+is good, proving the assertion. This proof uses number induction
+with all the predicates in question.
+
+Put
+\[
+\begin{split}
+ W&=\{D_i t:i<m,\ W_i(t)\},\\
+ M&=\{t\in L:\text{for all }i<m,\ F_i(t)\subseteq W_i\},\\
+ N_j&=\{t\in M:t<b_j\}.
+\end{split}
+\]
+Induction on $W$ follows by the finite sum argument.
+Induction on $N_0$ is trivial. Each $N_{j+1}$ embeds into
+nonincreasing words on
+\[
+           W+\{D_m t:t\in N_j,\ O_m(t)\}.
+\]
+The lower letters belong to $W$. A highest-label argument
+is below $b_j$ by comparison with $b_{j+1}$ and belongs to
+$M$ because every $F_i$ with $i<m$ continues through that
+label. This gives a finite derivation of the required induction
+instances on $N_k$ by \emph{external} iteration $k$ times.
+
+Within this derivation prove simultaneously for $i<m$
+\[
+           t\in N_k,\quad O_i(t)\quad\Longrightarrow\quad W_i(t)
+\]
+by induction on $N_k$. At the step $t$ prove by induction on
+the syntax size of $s$, simultaneously for all $i<m$, that
+$O_i(t),\ s<t,\ M_i(s)$ imply $W_i(s)$. It suffices to put
+$s$ in $M$ and invoke the main induction hypothesis. Prove
+$F_j(s)\subseteq W_j$ in order of increasing $j<m$. Below
+$i$ this is given. For $j\ge i$ and $u\in F_j(s)$ we have
+$M_j(u)$ by the preceding inclusions and $O_j(u)$. Moreover
+\[
+            u\in G_j(s)\subseteq G_i(s)<s<t,\qquad O_j(t).
+\]
+Apply the size induction hypothesis at $j$ to get $W_j(u)$.
+This proves the assertion for $s$. Since $M_i(t)$ follows
+from $t\in M$ and $O_i(t)$, the closure axiom for $W_i$
+now finishes the main step.
+
+Finally, a term in $L$ lying with all its internal arguments
+below $b_k$ belongs to $N_k$. Prove this by syntax induction,
+using the last result on each member of $F_i$.
+Every letter of a word below $c_k$ has the form $D_0 t$ with
+$G_0(t)<t<b_k$, hence belongs to $W$. The word induction
+above therefore proves induction on the strict cut at $c_k$.
+
+For definiteness enumerate the cut by increasing numerical code.
+Use the pairing $p_*(x,y)=(x+y)(x+y+1)/2+y$, code the empty
+word by zero and a head $D_i t$ with tail $v$ by
+$1+p_*(i,p_*(\ulcorner t\urcorner,\ulcorner v\urcorner))$.
+The maximum code of the words of $0,\ldots,r$ copies of
+$D_0 0$ bounds the search through index $r$. Rank among valid
+codes gives the inverse. These bounded computations and the
+proof of bijectivity use ordinary arithmetic induction. Let
+$p_{m,k}(y,x)$ return one exactly when the word at $y$ is
+strictly earlier than the word at $x$. For any function $g$,
+if every adjacent test passed, the property of being absent
+from the enumerated sequence at $g(0),g(1),\ldots$ would be
+progressive on the cut. The next term witnesses progressivity
+by contradiction. Induction contradicts the first term.
+
+This is a positive finite-row derivation of the numerical failure
+sentence used by the chronological parameter-free reader theorem of
+Article~6. The row operators are fixed and use only earlier row symbols;
+their positive translations have at most $m$ ordinary universal levels.
+The admitted typed source and its exact reader rank are therefore
+available for each cut. Its numerical test is the just-described
+primitive-recursive comparison, not an oracle deciding provability.
+That reader first asks for an element, then for its proposed strict
+predecessor, stopping at the first failure. At an element of order
+position $\xi$ the remaining rank is $1+\xi$, by the predecessor
+recurrence including rejected children. The root has rank
+$1+\delta_{m,k}=\delta_{m,k}$ since these cuts are infinite limit
+ordinals. Lemma~\ref{lem:portplacement} preserves the entire query tree.
+
+\subsubsection{The calibration and the limit of the finite boards}
+
+For fixed $m>0$, let $Q_m$ be the supremum of genuine-query ranks under
+all legal private strategies of this type-decorated restriction over all $d$; $P_m$ the supremum of
+physical ranks of full legal trees; and $K_m$ the supremum of the
+types of the orders $K_{m,d}$. The prompt supremum lies between $Q_m$
+and $P_m$.
+
+\begin{theorem}[Exact closed-opening calibration]\label{thm:portsharp}
+With $\mathrm{ID}_m$ denoting $m$ successively positive inductive
+definitions with full expanded-language induction and leastness, for
+every $m>0$ we have
+\[
+ Q_m=P_m=K_m=|\mathrm{ID}_m|=\psi_0(\Omega_{m+1}).
+\]
+The supremum of prompt ranks has the same value. Each fixed-width
+padded history order and each of the full and prompt physical ranks
+is strictly below this value. Hence
+\[
+ \sup_{m>0} Q_m=\sup_{m>0}P_m=\sup_{m>0}K_m
+ =\psi_0(\Omega_\omega).
+\]
+At level $m=0$ the arrow-only floor has rank supremum $\varepsilon_0$.
+\end{theorem}
+
+\begin{proof}
+The lower bound was just proved: the ordinary finite Buchholz cuts
+at $D_0 D_m^k0$ are cofinal in
+$\beta_{m+1}=\psi_0(\Omega_{m+1})=|\mathrm{ID}_m|$.
+The middle inequalities follow by retaining genuine queries in the
+physical tree and using the extension-first order as a strict descent
+label for all its edges.
+
+The upper bound requires a more economical use of the safety
+tables than starting with a new accessibility predicate for the
+whole board. Fix $m,d$ and adjoin a greatest point to $K_{m,d}$:
+encode this point by $0$ and the old elements by their successors.
+Call the resulting relation $L$. Introduce a free predicate $P$ on
+numbers, independent of the comparison. We construct one finite
+ordinary $\mathrm{ID}_m$ source derivation, valid under all threshold
+valuations with unchanged proof syntax, of the open sequent
+\[
+ \exists x\,[\neg P(x)\land
+       \forall y\,(y<_Lx\to P(y))],\quad P(0).
+ \tag{*}
+\]
+In other words, failure of $P$ at the new top has a minimal
+counterexample. Crucially the outer progress predicate is a free
+arithmetic predicate; it is not an additional inductive definition.
+
+Here is the finite-row construction. Begin the table with
+$H(x)=\neg P(x+1)$; this is the counterexample set on the old
+numerical order. For each of the $m$ successive ordinary opening
+layers take the finite roster of arithmetic tests
+$\forall U\,\theta(t,J,U)$ from the opening safety proof.
+Include the inherited table $J$ by a distinguished address. For
+each new test form the recursive tree of finite counterexample
+and Skolem-witness approximations to $\exists U\,\neg\theta$.
+Use the numerical parameter and test tag to take their disjoint
+union in one positive accessibility operator. The next table
+combines the inherited row with the accessibility-root tests:
+each address in the new row is constrained by the defining
+predicate of the earlier row or the test indexed at that address.
+Thus only the $m$ successive positive operators occur.
+The tree construction uses arithmetical prenex form and least
+numerical witnesses relative to the earlier predicates. In the
+definable-set domain of a model, a definable branch through a
+root contradicts accessibility by leastness (apply it to the
+complement of the branch). Conversely, a nonaccessible node
+has a nonaccessible child by closure; repeated least-child
+choice gives a definable branch. Number induction in the expanded
+language verifies these finite graph and address operations even
+at internal, nonstandard numbers.
+
+In this argument the branch found from a failed test is definable
+using the complete earlier table and the current accessibility
+row. Its defining formula mentions no unbound later row. Hence
+the table readback is valid for the entire definable-set domain,
+not just for sets of standard numbers constructed externally.
+The local safety proof and the least-cone argument of
+Theorem~\ref{thm:portupper} can therefore be read with initial
+counterexample predicate $H$ in that domain. If $H$ is inhabited,
+they give a least member in the actual old history comparison.
+If $H$ is empty and $\neg P(0)$, the new top is minimal outside
+$P$. These are precisely the two cases of (*).
+Completeness of the finite expanded first-order calculus now
+gives the single finite derivation, with the same $m$-operator
+bank for the free predicate $P$. No additional operator
+asserting accessibility of the entire history order was used.
+
+We now apply the uniform open-progression theorem of Article~6,
+Theorem~A.3~\cite{openprogress}, which extends the ordinary finite-row normalization
+of that article to an open arithmetic predicate. Its proof gives
+a single normalized proof syntax with common legal labels, for
+all threshold valuations simultaneously. Here $L$ is a numerical
+well-order by Theorem~\ref{thm:portupper} and the adjoining operation,
+$0$ is its greatest element, the bank just built has exactly $m$
+scoped positive rows, and the source sequent (*) is fixed.
+The initial and arithmetic leaves are valid under every valuation
+$P_z(x)\iff x<_L z$; the row formulas are the same syntactic
+formulas with free $P$. All other arithmetic parameters are fixed;
+any residual numerical parameters can be set to zero.
+Thus the hypotheses of Theorem~A.3 apply to this actual source
+proof, not to a family of proofs chosen separately for each $z$.
+
+For a normalized proof state of label $a<\beta_{m+1}$, that theorem
+bounds the order of thresholds retained by falsity of its side
+formulas by $\omega^a$. Its induction uses the fixed syntax: an
+existential witness for the minimal-counterexample formula removes
+at most its one threshold, a conjunction divides the two ordered
+intervals, and a universal cone or a literal cut is handled by
+the corresponding initial-interval or two-piece estimate.
+At the root $P_z(0)$ is false for every $z$, so every element of $L$
+is retained. Consequently
+\[
+ \operatorname{otp}(K_{m,d})\leq\operatorname{otp}(L)
+ \leq\omega^a<\beta_{m+1},
+\]
+using that $\beta_{m+1}$ is an epsilon number. This proves the sharp
+upper bound with no new accessibility row for the whole board.
+The proof uses only Article~6's independent finite-row normalization
+and its uniform open-progression extension, not the exact reader
+spectrum that is deduced there from this theorem.
+The same order bounds the physical observations by the actual
+child-to-history comparison~\cite{closed-opening-sharp}.
+
+The preceding cofinal lower therefore identifies all three
+suprema at each positive $m$; deleting private steps cannot
+increase rank, and the prompt rank is between the genuine
+query lower and the full upper. Taking the supremum of the
+finite Buchholz sections gives
+$\sup_{j<\omega}\psi_0(\Omega_j)=\psi_0(\Omega_\omega)$.
+For $m=0$ use the arrow floor.
+\end{proof}
+
+The unrestricted grade-zero clock has strictly greater query supremum:
+full second-order arithmetic proves well-foundedness of the union
+of the finite Buchholz cuts. For each numerical finite label bound
+construct the finite table of positive inductive definitions by
+$\Pi^1_1$ comprehension and induction on the existence of the table.
+The generator proof in the preceding section works uniformly with
+that bound and is arithmetic in the table. A descending sequence
+below $D_0D_\omega0$ stays in a single finite section determined by
+its first term. Adjoining a greatest point gives a provable order
+of type $\psi_0(\Omega_\omega)+1$, whose chronological reader gives
+the strict comparison. The restricted union, unlike a listing of
+theorems or a preselected list of scripts, is defined by the same
+five local Build and Wire restrictions on every permitted play.
+
+\subsubsection{A proof-free Veblen computation}
+
+There is a much smaller independent witness of genuine polymorphic
+growth. It starts with no arithmetic proof, no comparison of source
+derivations and no encoded ordinal notation. We exhibit two specific
+level-one readers whose query ranks are $\Gamma_0$ and $\Gamma_0+1$,
+respectively. They have strategies on the physical board $B_{1,d}$
+by Lemma~\ref{lem:portplacement}.
+
+Use the ordinary closed universal type
+\[
+ O=\forall R.\,R\to(R\to R)\to((\nu\to R)\to R)\to R,
+\]
+where $\nu$ is the native numerical type. Its Church constructors
+are denoted by $Z,S,L$:
+\[
+\begin{aligned}
+ Z&=\Lambda R.\lambda z\,s\,\ell.z,\\
+ S(t)&=\Lambda R.\lambda z\,s\,\ell.s(t[R]z\,s\,\ell),\\
+ L(f)&=\Lambda R.\lambda z\,s\,\ell.\ell(\lambda n.f(n)[R]z\,s\,\ell).
+\end{aligned}
+\]
+These definitions have no numerical queries. They may capture $t$
+or $f$ because $O$ is an ordinary closed universal, not a marked
+stored numeral. Write $\operatorname{Fold}(t;z,s,\ell)=t[R]z\,s\,\ell$,
+at whichever result type $R$ is indicated by the arguments.
+Primitive recursion $\operatorname{Iter}(a,e,n)$ starts at $a$ and
+applies $e(i,-)$ at $i=0,\dots,n-1$. All recursions below are numerical,
+not an unbounded recursive operator on $O$.
+
+The following finite expressions define operations on $O$:
+\[
+\begin{aligned}
+ A(a,b)&=\operatorname{Fold}(b;a,S,L),\\
+ M(a)&=L(\lambda n.\operatorname{Iter}(Z,\lambda i\,x.A(x,a),n)),\\
+ W(a)&=\operatorname{Fold}(a;S(Z),M,L).
+\end{aligned}
+\]
+Their types are $O\to O\to O$, $O\to O$ and $O\to O$.
+For any represented increasing limit tree, assign values $0$, $a+1$,
+$\sup_n a_n$ to its three constructors, with $a_n$ strictly increasing
+at each use of $L$. Then $A$ gives ordinal addition, $M(a)$ gives
+$a\cdot\omega$ when $a>0$, and $W(a)$ gives $\omega^a$. The induction
+is on the represented tree using continuity in the right operand.
+All applications of $M$ in $W$ are to nonzero values.
+
+Fix a primitive-recursive schedule $q:\mathbb N\to\mathbb N$ in which
+every index appears arbitrarily late, for example the first
+coordinate of the inverse of a Cantor pairing (each $j$ occurs at
+the pair $(j,b+1)$ beyond any specified $b$). For a family
+$h:\nu\to O\to O$ put
+\[
+\begin{aligned}
+ B_h(a)&=L\bigl(\lambda n.\operatorname{Iter}
+   (S(a),\,\lambda i\,x.S(h(q(i))(x)),\,n)\bigr),\\
+ E_h(a)&=\operatorname{Fold}(a;B_h(Z),B_h,L).
+\end{aligned}
+\]
+If $h(j,-)$ represents a normal ordinal function $F_j$, all common
+fixed points are positive limit ordinals, and $a$ has rank-value
+$\alpha$, then $B_h(a)$ represents the least common fixed point
+strictly above $\alpha$. To see this, the finite branch values
+start at $\alpha+1$ and advance by $x\mapsto F_{q(i)}(x)+1$.
+The sequence increases strictly because a normal
+function is everywhere at least the identity. It remains below
+any common fixed point above $\alpha$, since such a point is a limit.
+At its supremum $\sigma$, each $F_j(\sigma)=\sigma$: for every stage
+$b$ choose $i\ge b$ with $q(i)=j$ and use monotonicity to obtain
+$F_j(x_b)\le F_j(x_i)<x_{i+1}\le\sigma$, then continuity and
+$F_j(\sigma)\ge\sigma$. Thus $E_h$ represents the normal enumeration
+of the common fixed points, starting at the least positive one,
+moving at a successor to the next one and taking suprema at limits.
+
+Now define
+\[
+ V(a)=\operatorname{Fold}\left(a;\,
+ W,\ \lambda h.E_{\lambda n.h},\ \lambda h.E_h\right).
+\]
+Here the result type of the fold is $O\to O$.
+By induction on represented trees, $V(a)$ represents
+$\varphi_\alpha$ whenever $a$ represents $\alpha$.
+At zero this is $\omega$-exponentiation. At a successor it enumerates
+the fixed points of the preceding Veblen function. These are common
+fixed points of all functions with smaller indices, by the defining
+fixed-point property of the Veblen hierarchy. At a limit the sequence
+of indices is strictly increasing and cofinal in the limit; to be
+fixed by all functions at those indices is equivalent to being fixed
+by all functions at smaller indices. Every relevant common fixed
+point is a positive limit: the Veblen values are positive powers of
+$\omega$, and a fixed point cannot equal $1$ by strict increase and
+positivity at zero. In each of the three cases the represented
+function is normal, so the induction verifies also strictness at
+the limit constructors and the hypotheses of $B_h$.
+
+Finally take the fixed closed expression
+\[
+ G=L(\lambda n.\operatorname{Iter}
+           (S(Z),\,\lambda i\,a.V(a)(Z),\,n)).
+\]
+Since $a_0=1$ and $a_{n+1}=\varphi_{a_n}(0)$, the branch values of $G$
+are the usual increasing sequence defining $\Gamma_0$.
+Their supremum is exactly the first fixed point of
+$\alpha\mapsto\varphi_\alpha(0)$ by its normality and the strict
+positivity of $\varphi_0(0)=1$.
+
+To turn this value into a query rank without performing any query
+during construction, fold at the result type $\nu\to\nu$. Use
+\[
+ z'=\lambda v.0,\qquad
+ s'=\lambda t.\lambda v.t(\mathsf{draw}),\qquad
+ \ell'=\lambda f.\lambda v.(f(\mathsf{draw}))\,0.
+\]
+The observer is $\operatorname{Fold}(G;z',s',\ell')\,0$.
+At a successor, the argument $t$ is already a suspended computation;
+its construction made no queries. Invoking the new suspended function
+asks once, ignores the reply, then invokes its predecessor. At a
+limit only the selected branch is constructed and invoked after the
+single draw. Thus by induction on the represented tree the actual
+query-rank recurrence is $0$, $a+1$, and $\sup_n(a_n+1)$.
+The last is $\sup_n a_n$ for the strictly increasing branch values
+established above. Applying the observer to $S(G)$ adds one query
+with the same continuation for every reply, giving the exact rank
+$\Gamma_0+1$.
+
+The constructors, folds, fixed-point iteration and observer above
+are all finite reader syntax with one ordinary closed binder in
+its types. Arrow types and numerical recursion at $O$ or $O\to O$
+do not raise the ordinary level. Lemma~\ref{lem:portplacement}
+therefore supplies actual legal strategies on $B_{1,d}$ at fixed
+finite width. These examples do not claim that all level-one plays
+are bounded by $\Gamma_0$. Their role is to show explicitly how
+the polymorphic rule can generate Veblen fixed points and their
+diagonal rather than encoding a sequence of well-order proofs.
+
 \section{Reduction of a contradiction in primitive-recursive arithmetic}\label{sec:pra}
 The external termination proof and the same-theory proofs above do
 not themselves give a weak-base reduction of a contradiction. The
@@ -1915,10 +3813,13 @@ meaning is necessary. Write $V(g,d,h)$ for the primitive-recursive
 public history test; its literal grade-fixed-width-choice form
 checks $[d]\cat h$ (the code is $1+\pi(d,\ulcorner h\urcorner)$).
 The sentence is
+\begingroup
+\renewcommand{\theHequation}{controlled-pi2.\arabic{equation}}
 \begin{equation}\label{eq:controlled-pi2}
    \forall b\,\exists n\,
        \bigl(g'\ne g\ \lor\ V(g,d,h_b(n))=0\bigr).
 \end{equation}
+\endgroup
 All the functions in the matrix are fixed primitive-recursive
 functions, hence this is a $\Pi^0_2$ sentence in the usual numerical
 coding. A seed with mismatched grade satisfies it immediately.
@@ -2027,9 +3928,8 @@ Consequently for each fixed $\Sigma^0_1$ sentence $\sigma$,
 PA proves $\sigma\to\mathrm{Pr}_g(\ulcorner\sigma\urcorner)$.
 Apply this to the fixed sentence $\mathrm{Pr}_g(\ulcorner A\urcorner)$.
 This supplies the third derivability condition for the same
-native proof coding. The argument is an arithmetization of
-the displayed calculus, not an additional claim of a
-kernel-checked derivability-condition package.
+native proof coding. The argument provides the derivability conditions for the
+displayed calculus.
 
 The ordinary second incompleteness theorem now applies, with
 arithmetic contradiction $0=S0$ as the fixed false sentence.
@@ -2050,6 +3950,563 @@ test. It is weaker in observation than unrestricted tree
 well-foundedness, and the proof gives its exact threshold without
 asserting equality of the two sentence forms in a weak base.
 \end{proof}
+
+\section{A single clock and uniform \texorpdfstring{$\Sigma^0_1$}{Sigma-1} reflection for PA}
+\label{sec:pa-clock-reflection}
+The ordinal $\varepsilon_0$ can be used in more than one way to measure
+PA. The following clock makes a different, uniform assertion: its
+termination on every numerical input supplies a single arithmetic
+sentence. This is the diagonal fast-growing stack, distinct from the hereditary
+base-change Goodstein machine of Article~1. Its input is a single integer,
+and the initial ordinal is a tower depending on that integer. The following three transition rules completely specify its computation.
+
+Write $D_0=\{0\}$ and let $D_{j+1}$ consist of the finite nonincreasing
+words of elements of $D_j$, ordered lexicographically, with a proper
+prefix smaller than its extension. A word $(a_0,\ldots,a_{r-1})$ denotes
+$\omega^{a_0}+\cdots+\omega^{a_{r-1}}$; the empty word denotes zero.
+Use the recursive pairing code for these words and trees. Membership
+in $D_j$, comparison of codes in a common cut, concatenation, and the
+following stack transition are primitive recursive, uniformly in their
+numerical arguments. Let $b_0=1$ and $b_{j+1}=\omega^{b_j}$.
+For input $n$ start with the stack $[b_{n+1}]$ and counter $x=n$.
+An empty stack stays empty; otherwise, writing $a$ for the first
+entry and $s$ for the rest, the transitions are
+\[
+\begin{array}{c|c}
+\text{first entry}&\text{new stack and counter}\\ \hline
+0&(s,x+1)\\
+a=c+1&([\underbrace{c,\ldots,c}_{x+1}]\mathbin{\smallfrown}s,x)\\
+a\text{ a nonzero limit}&([a[x]]\mathbin{\smallfrown}s,x).
+\end{array}
+\]
+Here $a[x]$ is the usual finite CNF fundamental sequence: on the last
+nonzero exponent $d+1$ it substitutes $x+1$ copies of $d$; on a limit
+exponent it applies the same rule recursively. Denote the remaining
+stack code after $t$ transitions by $r(n,t)$ and put
+$C_{\mathrm{PA}}=\forall n\,\exists t\,(r(n,t)=0)$.
+
+The sentence $C_{\mathrm{PA}}$ is the totality assertion for this stack.
+Its reflection counterpart $R_{\mathrm{PA}}$ is uniform numerical
+$\Sigma^0_1$ reflection for the original PA proof checker. In its
+primitive-recursive receipt presentation it says that an accepted PA
+proof of the universal closure of $\exists w\,\theta(z,w)$, with
+a separately verified $\Sigma^0_1$ body $\theta$, supplies for every
+$n$ a numerical witness $w$ and a finite evaluation receipt for
+$\theta(n,w)$. The syntax certificate recognizes the admitted body
+without asserting its truth. The receipt verifies truth by checking
+all the entries of the finite evaluation tree, including every child
+of a bounded universal. The body grammar allows literals, conjunction, disjunction, existential
+quantification and bounded universal quantification. A fixed
+primitive-recursive predicate is presented by its ordinary arithmetic
+graph; its nested existential witnesses occur in the receipt. This is the numerical presentation of
+reflection used in the reduction; it does not use truth for arbitrary
+arithmetic formulas. In full detail, for a canonical body code $f$,
+syntax receipt $s$, source proof $p$ and numerical input $n$, put
+\[
+\begin{split}
+ H(f,s,p)&\equiv \operatorname{syntax}(f,0,s)=1\ \land\ \\
+ &\qquad \operatorname{free}(f)=1\ \land\
+ \operatorname{check}(p,\operatorname{sentence}(f))=1,\\
+ V(f,n,w,a)&\equiv\operatorname{verify}(f,\operatorname{pack}[n,w],a)=1.
+\end{split}
+\]
+The first test is a syntax-only evaluation at environment zero; the
+second restricts the free slots of the raw body to $0,1$; the third
+checks the exact closure $\forall z\,\exists w\,\theta(z,w)$.
+The last test is the positive truth receipt at the two-slot environment.
+Thus $R_{\mathrm{PA}}$ is the sentence $\forall f,s,p\,(H(f,s,p)\to
+\forall n\,\exists w,a\,V(f,n,w,a))$. The body syntax and evaluation
+receipt are independent of the proof checker. In the standard numbers,
+existence of the respective receipts is exactly membership in the
+canonical $\Sigma^0_1$ fragment and ordinary truth of the instance;
+the syntactic guard does not test truth.
+
+\begin{theorem}[Reflection implies stack-clock termination]
+\label{th:pa-clock-reflection-reverse}
+$\PRA\vdash R_{\mathrm{PA}}\to C_{\mathrm{PA}}$.
+\end{theorem}
+\begin{proof}
+The finite induction cuts must be used uniformly in the proof
+\emph{codes}, not assumed well-founded for arbitrary numerical $j$
+inside PA. For a predicate $A$ and cut $D_j$, write
+$B_j(A,p)$ for $\forall y\in D_j\,(y<p\to A(y))$ and
+$\operatorname{TI}_j(A)$ for the implication from progressivity on
+$D_j$ to $\forall y\in D_j\,A(y)$.
+
+We first establish two ordinary schematic PA deductions. The base
+$\operatorname{TI}_0(A)$ holds because zero has no predecessor. For
+the step define the prefix-extension predicate
+\[
+J_{j+1}(A)(e) \;\equiv\;
+\forall p\,[p,p\mathbin{\smallfrown}(e)\in D_{j+1}\to
+  (B_{j+1}(A,p)\to B_{j+1}(A,p\mathbin{\smallfrown}(e)))] .
+\]
+If $A$ is progressive on $D_{j+1}$, then $J_{j+1}(A)$ is progressive
+on $D_j$. Indeed, suppose we can extend prefixes by every
+$d\in D_j$ with $d<e$. If
+$y<p\mathbin{\smallfrown}(e)$ is not already below $p$, the first
+$|p|$ entries of $y$ equal those of $p$, and the remaining tail,
+if nonempty, has entries less than $e$. Starting with $B_{j+1}(A,p)$,
+append these entries one at a time using the assumed extensions.
+At the last prefix, progressivity of $A$ gives $A(y)$.
+Ordinary arithmetic induction on the finite tail (equivalently on
+its numerical code) proves this assertion with $p$ as a variable.
+It therefore proves the extension at $e$, even for internally
+finite words of nonstandard length. Once all $J_{j+1}(A)(e)$ hold,
+the identical finite-tail argument, starting with the empty word,
+gives $A(y)$ for every $y\in D_{j+1}$. Consequently PA proves the
+single schematic implication, with $j$ a numerical variable,
+\[
+ \operatorname{TI}_j(J_{j+1}(A))
+       \longrightarrow \operatorname{TI}_{j+1}(A).
+\tag{*}
+\]
+This uses full ordinary induction on the first-order formula of
+prefix extension, not transfinite induction as an additional axiom.
+The two deductions can be written as fixed finite proof templates
+with an arithmetic predicate placeholder. Occurrences of the
+placeholder may be replaced by any ordinary arithmetic formula by
+capture-free substitution, including in induction instances.
+
+Next let $s(n,t)$ denote the stack at time $t$. Reading its entries
+in reverse order yields a CNF word $v(n,t)$. The initial word is
+$[b_{n+1}]\in D_{n+3}$, and every subsequent word belongs to this
+same cut. Deleting the first zero removes a final exponent zero
+in the reversed word; replacing a positive exponent replaces its
+final occurrence by one or finitely many strictly smaller exponents.
+The two CNF facts needed here are closure of $D_j$ under its
+fundamental-sequence operations and strict lexicographic decrease in
+each nonempty transition. Both follow by numerical course induction
+on the tree code, using the recursion on the last exponent. The
+nonincreasing-word condition is preserved: the unchanged prefix
+already ended in an exponent at least as large as the replaced one.
+Thus PA, uniformly in $n,t$, proves
+\[
+ r(n,t)\ne0\quad\Rightarrow\quad
+ v(n,t+1)<_{D_{n+3}}v(n,t).
+\]
+Let $A_n(a)$ be $\forall t\,(v(n,t)\ne a)$. Under the assumption of
+nontermination it is progressive on $D_{n+3}$: if an omitted-value
+claim fails at $a=v(n,t)$, the next value is a smaller counterexample
+to the induction hypothesis. But $A_n(v(n,0))$ is false.
+This gives a third fixed finite arithmetic proof template, of
+$\operatorname{TI}_{n+3}(A_n)\to\exists t\,(r(n,t)=0)$,
+with a numerical parameter $n$.
+
+We describe the uniform proof-code construction. Fix $n$, put
+$m=n+3$, form $P_m=A_n$, and iterate the prefix jump backward,
+$P_i=J_{i+1}(P_{i+1})$ for $i=m-1,\ldots,0$. Start with the base
+proof for $P_0$ and apply (*) in forward order for $i=0,\ldots,m-1$;
+this gives a proof of $\operatorname{TI}_m(A_n)$.
+Appending the final template gives a PA proof of the stated
+existential termination sentence for the numeral $n$.
+The input is a numeral in that graph formula. Universally close
+an unused variable $z$ to get $\forall z\,\exists t\,\theta_n(t)$,
+where $\theta_n$ is the graph of the fixed stopping predicate with
+input $n$ and Boolean output one. This is the precise shape required
+by the reflection checker.
+
+All these proof-code operations are finite syntactic operations:
+printing a numeral, substituting into one of three fixed proof
+templates, renaming bound variables by a common fresh-number
+offset, applying modus ponens, and universal closure. The entire
+construction is primitive recursion on the numerical cutoff, first
+for the predicates and then for the proofs. In PRA the predicate
+codes remain well-formed and have the prescribed free-variable
+support, by quantifier-free induction on the first course table.
+Quantifier-free induction on the second table proves that each
+printed proof is accepted and concludes the prescribed formula.
+When successive templates use different bound-variable indices,
+one first prints the elementary alpha-equivalence deductions with a
+fresh common offset larger than all the variable codes. These
+deductions transport the checked conclusion before applying modus
+ponens. This argument proves acceptance for arbitrary numerical
+$n$ in PRA; it is stronger than asserting a metatheoretic PA proof
+exists for each standard numeral.
+
+Applying $R_{\mathrm{PA}}$ to this accepted proof at $z=0$ supplies a witness and a
+checked arithmetic receipt for the original predicate
+$r(n,t)=0$. Unfolding the receipt for that fixed graph recovers the
+literal primitive-recursive computation, hence a stopping time.
+Since the input was arbitrary, the implication $R_{\mathrm{PA}}\to C_{\mathrm{PA}}$ follows
+in PRA.
+\end{proof}
+
+
+\begin{theorem}[Stack-clock termination implies receipt reflection]
+\label{th:pa-clock-reflection-forward}
+For the totality sentence $C_{\mathrm{PA}}$ and reflection sentence $R_{\mathrm{PA}}$
+defined above, $\PRA\vdash C_{\mathrm{PA}}\to R_{\mathrm{PA}}$.
+\end{theorem}
+\begin{proof}
+We give a paper proof using the pointwise, finite-input form of the
+proof-theoretic bound. A direct source-reduction construction, described
+after the corollary, realizes the same numerical implication.
+It is important not to appeal to a conservation result for an
+implication between two totality principles.
+
+Use the numerical predicates $H,V$ just defined; all their constituent
+checks are primitive recursive.
+
+We first record the syntax translation required to use the ordinary
+arithmetical proof-theoretic bound. Work temporarily in $I\Sigma_1$,
+with its conservative primitive-recursive function notation.
+Choose, once and for all, a relational $\Sigma_1$ representation
+$A(f,n)=\exists z\,D(f,n,z)$ of
+$\exists w,a\,V(f,n,w,a)$, with a bounded matrix $D$.
+The representation can put $w,a$ and the computation certificate
+for the \emph{fixed} verification program into the existential
+variable $z$. Hence $I\Sigma_1$ proves the equivalence, including
+extraction of $w,a$ from a witness for $D$. In particular the size of
+the bounded matrix is fixed independently of the code $f$.
+This choice avoids assuming that the admitted original body grammar
+is literally prenex $\Sigma_1$: it includes bounded universals of
+positive existential formulas.
+
+We need the following uniform syntactic translation:
+\[
+ I\Sigma_1\vdash \forall f,s,p,n\,
+ \exists d\,[H(f,s,p)\to
+       \operatorname{Proof}_{\mathrm{F}}(d,A(\bar f,\bar n))].
+ \tag{R1}
+\]
+The right-hand predicate checks a finite, closed proof in the
+union of Freund's finite systems $Z_j$ (with the numerical index
+included in $d$), using the relational language and the bounded
+formula boxing of his Definition 1.1. The bar in this formula denotes
+the operation of printing a numeral, not a separate metatheoretic
+assertion for each numeral.
+
+Here are the details of the proof-code translation underlying (R1).
+The original checker's nineteen rows can be unfolded by numerical
+course induction on strictly smaller packed child codes. Its two
+inference rows yield modus ponens and generalization; its logical
+and equality axiom rows yield ordinary Hilbert instances with the
+checked freshness and substitution conditions; and its arithmetic
+and induction rows yield the corresponding PA axioms. This produces
+a proof of the exact closed body sentence, not a soundness assertion
+about its arbitrary arithmetical subformulas. Specialize its first
+quantifier at $\bar n$.
+
+The conversion of the resulting existential body to the receipt
+representation is also syntactic. For an admitted subbody $\eta$,
+with raw code $u$, construct a proof of the implication
+\[
+ E_\eta(e)\ \wedge\ \eta\quad\longrightarrow\quad
+ \exists a\,\operatorname{TrueRow}(\bar u,e,a),
+ \tag{R2}
+\]
+universally closed over the free parameters and the new environment
+variable $e$. Here $E_\eta(e)$ is the finite conjunction asserting
+that the packed environment reads the source variable at each of
+its free slots; $\operatorname{TrueRow}$ tests an accepted row with
+mode one, raw formula $u$, and environment $e$.
+Use numerical course recursion on the syntax receipt. The following
+are the proof construction steps, where an arithmetic graph is
+always the ordinary graph of the indicated fixed PR program.
+\begin{itemize}
+\item In the four literal cases, a subsidiary term-code recursion
+  constructs the equality between the source term and the result of
+  the packed term evaluator, under the analogous environment
+  agreement. Its five cases are variable read, zero, successor,
+  addition and multiplication. Apply the corresponding fixed
+  literal receipt introduction law.
+\item For conjunction apply both child implications and the binary
+  introduction law. For disjunction use the implication of the
+  chosen true disjunct and a syntax-only row of the other. The latter
+  is obtained syntactically: rebuild the accepted parse with mode
+  zero and environment zero; no truth of the other disjunct is
+  inferred.
+\item For an existential binder $i$, use the child implication with
+  the environment updated at $i$ by the witnessing source variable.
+  Agreement at $i$ follows from the update-hit equation and at all
+  other free slots from the update-miss equations. Compose with
+  the fixed existential receipt introduction law and discharge
+  the object existential by the ordinary quantifier rules.
+\item For a bounded universal with bound term $b$, use the term
+  evaluator equality for $b$ and the same updated-environment
+  argument for each $i<b$. The syntax guard ensures that the
+  bound does not contain the bound variable. The resulting
+  $\forall i<b\,\exists a\,\operatorname{TrueRow}(\bar u,e[i:=i],a)$
+  (with distinct bound variable and slot names understood) supplies
+  a packed list of child receipts by ordinary numerical induction
+  in PA, adjoining one witness at a time. The fixed bounded-universal
+  introduction law builds the parent receipt; the separately
+  supplied syntax row for the child also covers the empty bound.
+\end{itemize}
+The fixed introduction laws here are just arithmetic statements
+about the original receipt guard. For example, the universal law
+checks each child at its exact updated environment, its mode one
+and its matching raw formula, and uses an actual packed child table.
+It does not need a truth predicate for the formula represented by
+that raw code. The laws are PA theorems by unfolding the PR local
+guard and numerical induction for packing. The formula-code
+operations (pairing, canonical height, free-slot and substitution
+tests) similarly have fixed PR graph laws. Closed numerical facts
+about these fixed programs admit uniform numeral proofs: evaluate
+composition from its operand graphs, and evaluate a recursion by
+a finite table of the initial and successive graph equations.
+Use equality substitution for each table entry. These are nested
+primitive recursions on fixed program syntax and on its recursion
+arguments, and their proof-check correctness follows by numerical
+induction in $I\Sigma_1$.
+
+Thus (R2) is produced by combining fixed arithmetic proofs with
+ordinary logical proof templates, capture-free formula substitution,
+fresh-variable renaming, and primitive-recursive finite conjunction
+formation and elimination. At a compound node the child
+\emph{proof codes}, not a semantic induction hypothesis about
+arbitrary arithmetical truth, are passed to the proof constructors.
+The verification invariant is that the course entry passes the
+ordinary PA proof check and has the exact implication (R2) as its
+conclusion. It is a numerical predicate, so the verification of
+the recursion requires no induction on semantic satisfaction.
+The same argument verifies the syntax-only rebuilding and the
+term equality subrecursion. As a result this is uniform also for
+internally finite parse trees; it is not an external induction on
+standard formulas.
+
+The root free-variable guard allows (R2) to be used with
+$e=\operatorname{pack}[n,w]$. The canonical formula validity
+and raw-form equality guards turn its conclusion into
+$V(f,n,w,a)$. Existential introduction and the fixed relational
+representation theorem give a PA proof of $A(\bar f,\bar n)$.
+
+For clarity, the last change from the PA Hilbert calculus to
+Freund's finite proof system is a syntactic translation as well.
+Translate implication and negation into the Tait connectives,
+replace each term involving $+$ or $\cdot$ by its graph with
+fresh value variables, and use the elementary graph totality and
+functionality derivations in the relational system. Equality
+substitution and the arithmetic axioms are transported by these
+graph derivations; induction is applied to the translated formula.
+Prenex transformations and dummy quantifiers put the finitely
+many induction instances into a common finite arithmetical level.
+Freund's bounded-formula boxing construction and the free-cut
+elimination on pp.~7--10 of
+the uniform reflection analysis~\cite{freund-finite-reflection} are available in $I\Sigma_1$;
+insert repetitions to equalize the heights of binary premises.
+The endpoint is exactly the boxed single existential formula
+$A(\bar f,\bar n)$. This proves (R1). For (R1) it suffices that
+this final translation is $I\Sigma_1$-provably total; no primitive
+recursive bound for full PA cut elimination is asserted.
+
+Now fix such a finite proof $d$. Its height $h$, term depth $q$,
+and cut rank $c$ are computed by finite syntax recursion. Choose
+\[
+ N(d)=2+c+2h+3^{\max(1,q)+1}.
+\]
+This is a primitive-recursive numerical clock input. Suppose
+$r(N(d),t)=0$ for a supplied stopping trace length $t$.
+The ordinal notation used above has $b_0=1$,
+$b_{j+1}=\omega^{b_j}$ and the limit convention
+$(\gamma+\omega^{\delta+1})[x]=
+ \gamma+\omega^\delta(x+1)$, with recursion on a limit exponent.
+These agree with the fundamental sequences in Freund's proof.
+The stack rule evaluates the Wainer functions
+$F_0(x)=x+1$, $F_{\delta+1}(x)=F_\delta^{x+1}(x)$,
+$F_\lambda(x)=F_{\lambda[x]}(x)$; its initial ordinal is
+$b_{N+1}$. This correspondence is already valid for a
+\emph{supplied finite} computation in $I\Sigma_1$:
+unfold the recorded trace into the finite evaluation tree, matching
+a successor expansion with its successive $x+1$ child calls and
+a limit expansion with one child call. Empty-stack stuttering
+can be deleted. Equivalently, scan the trace backward and assemble
+the evaluation subtree certificates for the pending stack entries.
+Primitive recursion and induction on the finite trace establish
+the graph equations, including the composition of the successor
+iterations. The finite-computation graph equations for the
+Sommer representation used by Freund are available in
+$I\Sigma_1$ (Sommer, Theorem 5.3,
+\cite{sommer-ti}); their use here is induction
+on a supplied finite tree, not induction over all ordinals.
+The conversion of the finite CNF codes is structural.
+Consequently $F_{b_{N+1}}(N)$ is defined, i.e. the value
+$F_{\varepsilon_0}(N)$ in Freund's precise diagonal convention
+is defined. No assumption of totality of this function is made.
+
+The proof of Freund's Theorem 3.13 now gives the crucial finite
+bound. Write $K_0=F_{b_N}(N)$. It is defined and $K_0\geq N$.
+For the $N-1$-fold exponentiation notation used in that paper,
+put
+\[
+ \beta=\omega_{N-1}^{\,2h+1},\qquad
+ K=F_\beta(3^{\max(1,q)+1}).
+\]
+By the step-down construction and Lemma 3.8 in the proof of
+Theorem 3.13 this $K$ is defined, since $2h$ and
+$3^{\max(1,q)+1}$ are at most $K_0$.
+The embedded finite proof followed by the $N-1$ reduction operations
+(the first $E_0$, then $N-2$ ordinary $E$'s) has ordinal $\beta$,
+cut rank at most one, and end sequent consisting of the original
+single existential endpoint, possibly with negative numerical-domain
+side formulas. This is exactly the calculation in Theorem 3.12.
+If the single existential endpoint were false in the bounded
+truth test at $K$, the reduced proof and $K$ would form a bad pair.
+Corollary 3.11 excludes such a pair in $I\Sigma_1$ by a finite
+descending numerical bound. Therefore the endpoint is true in
+that bounded test, which supplies a witness for $D(\bar f,\bar n,z)$.
+Its fixed graph readback yields $w,a$ with $V(f,n,w,a)$.
+This is the extension of the finite contradiction bound to
+the single $\Sigma_1$ endpoint, not an invocation of a global
+reflection theorem with its totality premise removed.
+
+In particular, in primitive-recursive function notation
+$I\Sigma_1$ proves the pointwise sentence
+\[
+ \forall f,s,p,n,d,t\;\exists w,a\;
+ \bigl[
+ H(f,s,p)\wedge
+ \operatorname{Proof}_{\mathrm{F}}(d,A(\bar f,\bar n))\wedge
+ r(N(d),t)=0 \ \longrightarrow\ V(f,n,w,a)
+ \bigr].
+ \tag{R3}
+\]
+All predicates in its matrix, including the syntactic proof
+condition and the literal stack stop test, are primitive
+recursive. The same applies to (R1), with arbitrary default
+proof code when its guard fails. Parsons' $\Pi_2$ conservation
+theorem for $I\Sigma_1$ over PRA~\cite{joosten-parsons}, equivalently in the language
+of PR symbols, therefore gives both (R1) and (R3) in quantified
+PRA. This application is to these two \emph{pointwise}
+universal-existential sentences. It does not pass the generally
+more complex sentence $C_{\mathrm{PA}}\to R_{\mathrm{PA}}$ through a $\Pi_2$-conservation
+theorem.
+
+Finally, assume $C_{\mathrm{PA}}$ in PRA. Given $f,s,p,n$ satisfying $H$,
+use (R1) to obtain a proof $d$ of the fixed verifier endpoint.
+Specialize $C_{\mathrm{PA}}$ at $N(d)$ to obtain $t$. Use (R3) to obtain
+$w,a$ satisfying the actual verifier test. Generalization
+gives precisely $R_{\mathrm{PA}}$, with its original syntax-only antecedent
+and true-receipt consequent.
+\end{proof}
+
+
+
+\begin{corollary}[Exact weak-base clock calibration]
+\label{cor:pa-clock-reflection-exact}
+\(\PRA\vdash C_{\mathrm{PA}}\leftrightarrow R_{\mathrm{PA}}\). There exist primitive-recursive functions
+$N(q), W(q,t), A(q,t)$, where $q$ packs $(f,p,s,n)$, such that
+\[
+ \PRA\vdash H(f,s,p)\land r(N(q),t)=0\ \longrightarrow\
+ V(f,n,W(q,t),A(q,t)).
+\]
+In particular, a stopping time for the single selected input suffices
+for both the numerical witness and its original truth receipt.
+\end{corollary}
+\begin{proof}
+The equivalence is the conjunction of the two implications.
+For the effective form, apply the usual witnessing version of
+Parsons' theorem to the two pointwise sentences (R1) and (R3).
+Equivalently, present PRA as a universal theory in the PR language
+and use Herbrand's theorem for the quantifier-free matrices:
+a finite list of witness terms can be combined by selecting the
+first which satisfies the matrix, with a default when its guard
+fails. This provides a PR function for \(d\) in (R1) and a PR
+function for the pair \((w,a)\) in (R3), with their matrix
+properties provable in quantifier-free PRA. Composing the proof
+selector with \(N\) gives the clock input; the second function
+reads the witnesses from the input data and a supplied stopping
+time. In particular the effective assertion is not derived from
+the existence of witnesses in the standard model alone.
+\end{proof}
+
+\paragraph{Direct execution of the proof.}
+The preceding proof uses conservation only for two pointwise numerical
+matrices. A direct construction proves the same matrix and does not
+require a prior translation through another theory's proof system
+\cite{literal-pa-reflection}. It is useful to distinguish its three
+parts, because a strict ordinal decrease alone does not bound a
+computation by a supplied finite stack trace.
+
+First, embed the actual finite PA proof into a retained one-sided
+signed-calculus state, with its numerical valuation and recorded
+resource bounds. Modus ponens becomes a cut, generalization introduces
+the numerical reply, the logical axioms give finite prefix reductions
+ending at identity, and the arithmetic and equality rows reduce their
+actual evaluated terms. Substitution uses the paired reduction of a
+formula and its complemented mate. At an induction instance, unfold
+the actual successor course at its selected numerical argument. This
+course has finite counted rank; its resource branch is a finite
+proof of availability of the selected number, not a claim that that
+number is already bounded by a free variable. Sibling ranks are
+equalized using a genuine access step. This gives finite local
+reductions for every row of the original nineteen-row proof checker.
+The cut and inversion operators commute with these retained rules;
+elimination of a cut degree raises the ordinal by one
+$\omega$-exponentiation without changing the end sequent. Iterating
+this constructor for the finite cut-degree bound installs the
+cut-degree-zero root. The root remains a code for a proof with
+on-demand premises, rather than an already materialized infinitary
+tree. The local verification is by bounded numerical recursion on
+its finite syntax and on the selected child index.
+
+Second, descend towards a numerical witness with a finite roster of
+possible receipt failures. For a connective retain a false alternative
+and its entry in this roster; for a universal branch choose the
+numerical argument designated by the failed receipt test. For an
+existential the proof supplies the numerical witness, and one follows
+the matrix branch. A resource literal records an available number or
+its absence. A resource cut chooses the false literal. At a terminal
+axiom a true signed literal, a complementary atomic pair, or a resource
+pair cannot all be marked false. If the original goal receipt has
+already been produced, return it; otherwise the selected branch
+continues. The choice is a finite numerical scan of the current
+roster with its exact syntax guard, including the original term
+evaluator and the bounded-universal child table. This gives the
+literal positive-mode receipt at success. It does not test arbitrary
+formula truth.
+
+Third, use finite step-down certificates to charge each selected
+proof step to the original stack. A certificate is built from a
+fundamental-sequence step, composition, common-prefix addition, and
+exponentiation. It verifies that a parent label $\alpha$ can reach
+$\beta+1$ for the selected child label $\beta$, or $\beta+2$ in the
+existential rule, at a stated numerical base. Use the inflated stack
+label $\omega^{\omega^\alpha}$. The extra tail, exposed before the
+inflated child, pays for the next numerical reserve. If $c$ is the
+current counter, the paid growth is at least
+\[
+ G(c)=3^{1+3^{c(c+1)}+c}.
+\]
+Here the state carries the actual maximum of its stored resource and
+valuation bounds, say $k$, and a fixed syntactic weighting $B$ of the
+input. Readiness requires the current counter to dominate $4,k,B$
+and $3^{1+3^{B(k+1)}+B}$. A selected universal query is less than
+$3^{B(k+1)}$. Its child cap is at most the maximum of the old cap
+and the reply. In a nonuniversal rule the selected index is a
+finite side or a stored witness, already bounded by the old cap;
+a new arithmetic term evaluation can require the enlarged bound
+$3^{(k+2)^2}$. Both kinds of child cap are at most the old counter
+by the readiness inequality (the initial weight and cap are at
+least four). This distinction matters: one cannot apply quadratic
+cap growth to a new, possibly large universal reply. The local
+step-down certificate is paid at the current counter, not merely
+at some larger ordinal. The next actual stack prefix at the
+inflated child has counter at least $G(c)$, which reestablishes the
+readiness inequality for the carried child bounds. The finite
+certificate construction uses the above four step-down operations;
+for the extra growth, exhaust the reserved suffix before the child.
+This is a bounded scan within a supplied terminating trace, hence a
+primitive-recursive operation even when the bound is an internal
+number of a model of PRA. The initial challenge chooses a sufficiently
+large diagonal tower and enters the inflated root with the prescribed
+initial reserve, also by scanning the supplied trace. Each live
+proof step consumes a positive number of its remaining transitions.
+If the selected stack has stopped after $t$ transitions, the finite
+course of at most $t+1$ proof steps must have returned the original
+receipt; the invariant excludes a still-live proof at the empty
+stack. Numerical induction on the course length proves the matrix
+in quantifier-free PRA.
+
+The explicit finite-source rules and paid executor establish the
+existence of the three primitive-recursive programs in the corollary
+for the original checker and the literal stack. This assertion does
+not designate a particular exported default program code as the
+unique compiler. In particular it is stronger than existence of a
+witness in the standard numbers, but separate from choosing and
+publishing one canonical executable artifact for that compiler.
+
 
 \appendix
 \section{The finite-order source calculus}\label{app:source-rules}
@@ -3054,6 +5511,234 @@ To verify the projection, a successful macro has a checked first reply with matc
 
 This produces a set of terms, containing the original quiet term of the root, in which every element has a successor in the same set. By (C) and its complement argument, that quiet term cannot compute in any candidate. This contradicts the fundamental lemma and its preservation along the initial trace. Hence the displayed well-ordering sentence holds in every model; equivalently it has a derivation in the fixed-sort source theory.
 \end{proof}
+\subsection{An independent clock upper bound for every typed reader}
+\label{sec:direct-reader-clock}
+The passage from an admitted arithmetic proof to its reader is not
+needed for the upper half of the reader calibration.  In particular,
+the following argument treats readers whose original typing derivation
+contains arbitrary legal forward type conversions and whose polymorphic
+bodies may themselves make observations.
+
+\begin{theorem}\label{th:direct-reader-clock}
+Let \(t\) be a closed reader of the original native grade-\(g\)
+calculus, and let \(\mathcal D\) be any finite original forward-conversion
+typing derivation (including arbitrary legal forward type-conversion
+steps). There is a width
+\(d=d(\mathcal D)\), computable by structural operations on
+\(\mathcal D\), such that the actual reply-dialogue rank of \(t\) is
+at most the rank of the grade-\(g\), width-\(d\) all-legal clock.
+In particular it is strictly below \(\alpha_{g+2}\).
+The same statement holds with any proper result type in place of
+the numeral result type.
+\end{theorem}
+
+\begin{proof}
+We give the translation to the addressed calculus used in the
+clock simulation.  It is important to establish both the typing
+translation and the operational translation: simply deleting type
+abstractions would not preserve evaluation.
+
+\emph{Type normalization.}
+Write \(K_0=*\), \(K_{j+1}=K_j\to *\) for the native ladder.
+A type of proper kind is represented in the addressed grammar by a
+proper type; a type of kind \(K_{j+1}\) is represented by its long
+proper body under one implicit additional variable of kind \(K_j\).
+The native kind context is a list of kind indices.  Replace a
+variable at raw index \(i\) by the variable at its index among the
+earlier variables of its own kind. In positive kind use its long
+form: a neutral at kind \(K_{j+1}\) is applied to the fresh
+implicit \(K_j\)-variable, itself in long form.  This recursion on
+kind ends at an ordinary variable.  Arrows are mapped componentwise.
+A type lambda is represented by its body under the additional
+implicit variable; an application is hereditary instantiation of
+the represented operator with the represented operand at the
+operand's kind. In particular a type lambda of kind \(K_{j+1}\)
+does not require a new universal specialization of grade \(j+1\).
+For a universal we use a suspended body:
+\[
+  [\forall X:K_j.\,B]=\forall_j X.\,(N\to[B]),
+\]
+where \(N=\forall X:*.\,(X\to X)\to X\to X\) is the closed,
+\emph{unmodified} Church numeral type in the addressed calculus.
+
+Here is the precise hereditary-normalization law. If the operand
+\(A\) has kind \(K_j\) and \(B\) has proper kind in the extended
+context, then
+\begin{equation}\label{eq:direct-hereditary-normalization}
+ [B[A/X]]
+   =\operatorname{inst}_j([A],[B]).
+\end{equation}
+Weakening by a raw binder is weakening in just its own kind bank.
+Forward type conversion preserves the represented type, literally,
+not just up to a further conversion in the addressed calculus.
+
+For completeness, these equalities can be seen using the ordinary
+simply typed type-level lambda calculus. Reify a long proper type
+back into that calculus by interpreting a bank index as the
+corresponding variable in the original kind context. Reify a
+positive body as a lambda over its implicit operand. A neutral
+positive head with its argument is reified as application; the
+universal constructor is a typed constant, with an abstracted
+body as operand. Under this reification the long neutral variable
+is its eta expansion. The addressed hereditary instantiation
+reifies to substitution followed by beta-eta normalization. Indeed,
+under a binder it weakens the argument at that binder's kind;
+at an inactive head it substitutes into the operand and renames
+the head; at the active head of positive kind it opens the
+argument's long body with the substituted operand. The last
+operation is hereditary substitution at strictly smaller kind.
+At proper kind an active variable is simply replaced. Arrow
+components and universal bodies use the structural recursion.
+Induction first on the kind of substitution and then on the
+type gives the assertion, including the implicit-operand case.
+Reification is injective on these long forms: the original
+kind context determines the inverse of each bank-index map,
+and reification displays each constructor and implicit binder.
+
+Equivalently, first perform the homomorphic raw type translation
+which inserts \(N\to-\) at every original universal. It commutes
+with capture-avoiding substitution, since the inserted \(N\)
+is closed, and preserves type-level beta conversion. The long
+normalization just described computes the beta-eta long form
+of this translation: the variable, arrow, lambda and universal
+cases follow from their constructors, and the application case
+from hereditary instantiation. Uniqueness of typed long forms
+in the simply typed type-level lambda calculus proves
+(\ref{eq:direct-hereditary-normalization}), weakening and
+conversion invariance. This argument is at the finite ladder
+of kinds of the original annotation derivation; it introduces
+no kind beyond that already present. In particular a universal
+over \(K_j\) is permitted at sort \(g+2\) exactly when
+\(j+1<g+2\), that is, \(j\leq g\).
+
+\emph{Term translation and static width.}
+Use a map from original term slots to addressed term slots.
+The translation \(L\) commutes with variable lookup, term
+lambda (extending that map) and application. Its other cases,
+written with fresh dummy variables, are
+\[
+\begin{array}{rcl}
+ L(\Lambda X.\,m)&=&\lambda z:N.\,L(m),\\
+ L(m[A])&=&L(m)\,0_N,\\
+ L(\operatorname{ask}f)&=&L(f)\,
+       ((\lambda n.\lambda z.n)\,\operatorname{draw}).
+\end{array}
+\]
+Here the type abstraction and specialization are implicit in
+the addressed typing certificate, not in the displayed
+term syntax. In the first line the original slot map is shifted
+past a new unused term slot; \(0_N\) is the closed zero numeral.
+In the last line the returned unmodified numeral \(n:N\) is
+specialized at the proper type variable, so the inner dummy
+lambda has the modified numeral body. Thus the actual type of
+that argument is
+\(\forall_0 X.\,N\to(X\to X)\to X\to X\), exactly the normalized
+native numeral type.
+
+Induction on \(\mathcal D\) now gives an addressed typing
+certificate. Variables, term lambdas and applications use their
+respective addressed rules. For a universal the typing context
+is weakened in the indicated kind bank and the extra term-slot
+type is \(N\); the new lambda is already a value, as required
+by the addressed generalization rule. For specialization,
+hereditary instantiation gives \(N\to[B[A/X]]\), and applying
+the pure dummy discharges that arrow. For an observation the
+typed draw and its grade-zero repacking have the numeral type
+just computed. The conversion rule changes no normalized
+type by the conversion equality. This is a construction on
+the given finite typing derivation; no arithmetic source proof,
+reader normalization proof, or proof search has been supplied.
+
+Apply the static guard and width calculation of the addressed
+clock simulation to the resulting closed typed expression.
+The bound there is a numerical function of the finite typing
+certificate, not a function of replies. In the addressed
+implementation it is \(3s+6\), where \(s\) is the final
+static score of that certificate, including its inserted
+dummy operations. With this width the actual addressed
+closure-machine reply tree \(T\) embeds monotonically in the
+all-legal clock cap of grade \(g\). In particular its ordinal
+rank is bounded by that cap. No assertion about termination of
+the original source reader was used.
+
+\emph{Operational correspondence.}
+Erase type annotations but keep the native value constructors
+\(\Lambda\) and specialization steps as operations. The
+addressed closure machine reifies to the same unannotated
+term representation: environments are simultaneous substitutions,
+closures are lambdas with their environments substituted,
+Church numerical values and finite iteration values are their
+finite lambda expressions, and pending argument, function and
+iteration frames rebuild the corresponding evaluation contexts.
+Substituting the empty environment at the initial state gives
+exactly \(L(t)\). The machine's transitions reify by substitution
+in a lambda, by the finite Church iteration equations, or by
+one observation followed by the returned Church value. Therefore
+the selected tree \(T\) above is a dialogue tree for this
+expression: a silent transition leaves the tree unchanged and
+a query gives its immediate family of numerical children.
+
+The slot-map translation commutes with capture-avoiding term
+substitution by structural induction: under a term lambda
+extend the substitution, under a type lambda shift past its
+unused dummy slot, and in specialization and observation
+the added expressions are closed. An original term beta
+step therefore becomes a selected beta step. An original
+type-beta step becomes application of the dummy lambda to
+\(0_N\), whose substituted body is unchanged. Values translate
+to values. Finally a native observation first evaluates its
+function; the addressed application does this in the same
+order, then evaluates the draw argument. For a reply \(n\)
+the draw supplies the ordinary Church numeral; the repacking
+application reduces silently to the lambda that is the
+translation of the native numeral. Consequently one native
+reply is exactly one addressed reply with the same number,
+followed only by silent administrative operations. The
+application-left, application-right, specialization and query
+contexts preserve these facts by their selected evaluation
+rules. Every original silent step thus has a nonempty silent
+simulation, and every original reply a nonempty simulation
+with exactly the specified reply.
+
+This also proves existence of the original accessible
+dialogue, rather than presupposing it. The addressed selected
+tree is well-founded and its dialogue derivation includes the
+finite silent segments. Induction on that derivation shows
+accessibility of its initial selected expression: in a silent
+case there is exactly one selected successor; in a reply
+case every successor is one of the exhibited children; at a
+value there is none. Accessibility is inherited by the
+nonempty transitive closure of the selected step relation.
+Pull it back along \(L\) using the simulations just established.
+The original reader is accessible, so its silent normalization
+and subsequent actual quiet reply macros exist.
+
+For a quiet original state \(q\), suppose the corresponding
+addressed expression has dialogue \(U\). If \(q\) is inactive,
+its reply rank is zero. If it is active, determinism of the
+selected silent reductions and uniqueness of the endpoint
+for each fixed numerical reply imply that \(U\) is a node
+with children \(U_n\), and the actual original quiet endpoint
+after reply \(n\) translates to a dialogue of tree \(U_n\).
+The silent tail changes no reply tree. Induction on the actual
+accessible quiet-state relation gives
+\[
+ \rho(q)=\sup_i\bigl(\rho(q_i)+1\bigr)
+ \leq \sup_n\bigl(\rho(U_n)+1\bigr)=\rho(U).
+\]
+Here \(i\) runs through the fair numerical schedule: its
+first coordinate is the actual reply used, and repetitions
+do not change the supremum. This comparison applies to
+the initial quiet normalization of \(t\), consuming only
+silent target steps before the first reply. Hence
+\(\rho(t)\leq\rho(T)\leq\rho(\operatorname{cap}_{g,d})\).
+The strict fixed-width bound in the original grade yields
+the claimed strict inequality. This alternative upper argument
+uses the physical clock directly; it does not invoke the
+well-ordering proof of the reader's numerical receipt order
+or apply the proof-to-reader compiler.
+\end{proof}
+
 \section{Rules of the graded clock}\label{app:transitions}
 The following rules admit all digits. A controller chooses its private digits and takes the digit at an ask from the sequence.
 
@@ -4886,10 +7571,6 @@ exceeds $\alpha_{g+2}$, so the finite-order norms increase strictly.
 This proves the exact threshold $g+3$.
 
 
-The companion formalization article collects the source locations
-for the finite annotated grammar, graph observer, receipt
-checker, safety, and simulation. The mathematical arguments here
-do not use proof objects in that implementation as premises.
 \section{Numerical details of the object-PRA reduction}\label{app:pra-invariant}
 Theorem~\ref{th:pra-contradiction} uses the following numerical
 invariant verification, including the original bare checker and the
@@ -5165,11 +7846,9 @@ source certificate grammar. In particular the matrix traversal
 for positive-sort transport and the type/certificate check are
 proved by the failing-child principle using the smaller proper
 field as the measure, with the direction, binder depth and
-absolute port slots in the request. The exact native source
-packets and their local checks are specified in
-\cite{nativepra} (\texttt{SourceRequest}, \texttt{SourcePlan},
-\texttt{SourceFinish}, \texttt{SourceTransportSet},
-\texttt{PortCompre}, \texttt{ZeroIndBody}). Thus (S-PRA) holds as a
+absolute port slots in the request. The native source packets use precisely these local tests
+and record the corresponding request, plan, transport, comprehension
+and induction-body certificates~\cite{nativepra}. Thus (S-PRA) holds as a
 numerical implication for every row, even for nonstandard
 proof-word or formula fields. The recursive proof compiler
 preserves this numerical implication: a failed parent test
@@ -5442,6 +8121,52 @@ companion formalization (Lean source and frozen dependency archive),
 \bibitem{recodedpra}
 Mira, \emph{Calibrated primitive-recursive contradiction reduction},
 companion formalization, \url{https://github.com/Mira-Cult/math/blob/b2b8e04d29b2feb6ed19c098f61b4e7f83bea706/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/original-seed-pra-recoder/StockSponsorPRARecodeFinal.lean}.
+
+\bibitem{aehlig-port} K. Aehlig, \emph{Parameter-Free Polymorphic Types},
+Annals of Pure and Applied Logic 156 (2008), 3--12.
+\url{https://www.linta.de/~aehlig/university/pub/07-F.pdf}.
+\bibitem{aki-terui-port} R. Akiyoshi and K. Terui,
+\emph{Strong Normalization for the Parameter-Free Polymorphic Lambda Calculus Based on the Omega-Rule}, FSCD 2016, LIPIcs 52, 5:1--5:15.
+\url{https://doi.org/10.4230/LIPIcs.FSCD.2016.5}.
+\bibitem{buchholz-port} W. Buchholz, \emph{A new system of proof-theoretic ordinal functions}, Annals of Pure and Applied Logic 32 (1986), 195--207.
+\url{https://doi.org/10.1016/0168-0072(86)90052-7}.
+
+
+\bibitem{freund-finite-reflection}
+A. Freund, \emph{A uniform characterization of $\Sigma_1$-reflection
+over the fragments of Peano arithmetic}, 2015,
+\href{https://arxiv.org/abs/1512.05122v1}{arXiv:1512.05122v1}.
+
+\bibitem{sommer-ti}
+R. Sommer, \emph{Transfinite induction within Peano arithmetic},
+Annals of Pure and Applied Logic 76 (1995), 231--289.
+\href{https://doi.org/10.1016/0168-0072(95)00029-G}{DOI: 10.1016/0168-0072(95)00029-G}.
+
+\bibitem{joosten-parsons}
+J. J. Joosten, \emph{Two proofs of Parsons' theorem}, 2004,
+\url{https://www.phil.uu.nl/ozsl/articles/joosten01.pdf}.
+
+\bibitem{literal-pa-reflection}
+Mira, \emph{Literal diagonal PA stack and uniform numerical reflection},
+companion constructions and derivations,
+\url{https://github.com/Mira-Cult/math/tree/42a4a99e17ee2a62d5bd17b267bb2866c5dd7daf/lean/ordinal-analysis-adapters/pa-clock-reflection-436}.
+
+\bibitem{openprogress}
+Mira, \emph{Parameter-Free Polymorphism and the Ordinal of Query Computations},
+Article 6 of this edition, Appendix~A, Theorem~A.3.
+\href{https://github.com/Mira-Cult/math/blob/main/notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/06-parameter-free-readers/manuscript.tex}{Article source}.
+
+\bibitem{closed-opening-sharp}
+Mira, \emph{Sharp finite closed-opening spectra and the ordinary
+progress-source bound}, companion construction,
+\url{https://github.com/Mira-Cult/math/tree/94125f382c50ed62f2eca70e78cf3e34b18c20cd/lean/ordinal-analysis-adapters/closed-opening-spectrum-436};
+progress-source and threshold arguments in
+\url{https://github.com/Mira-Cult/math/blob/94125f382c50ed62f2eca70e78cf3e34b18c20cd/lean/ordinal-analysis-adapters/closed-opening-reader-436/OrdinalAnalysisAdaptersClosedOpeningReader436/OpenProgressSharpActual.lean}.
+
+\bibitem{selectedarith}
+Mira, \emph{Exact selected-policy arithmetic calibration},
+companion construction and cofinality proof,
+\url{https://github.com/Mira-Cult/math/blob/a167c8d4d3c7389778f48c5c9a386b590f3d267e/notes/logic/arithmetic-clock-calibration/operational-ordinal-analysis/formalization/selected-arithmetic-rank/COFINALITY.md}.
 
 \end{thebibliography}
 \end{document}

@@ -11,9 +11,9 @@ ARTICLES=[
 ("02-graded-clock","The Graded Clock and the Ordinal of Finite-Order Arithmetic",
  "Universal graded clock, exact calibration and the arithmetic floor."),
 ("03-left-distributive-charts","Ordinal Ranks in Left-Distributive Binary-Tree Algebras",
- "Intrinsic chart orders, direct same-sort bounds and the algebraic rank theorem."),
+ "Intrinsic chart ranks and arithmetic transfer through typed receipts."),
 ("04-collapsing-functions","Pure Ordinal Operators and Collapsing Functions for Finite-Order Arithmetic",
- "Pure ordinal algebra, iterative collapse, fixed-position syntax and proof descent."),
+ "Pure ordinal algebra, history collapses and independent operator cuts."),
 ("05-reading-strategies","Optimal Reading Strategies for Well-Ordering Problems",
  "Exact lower bounds on every correct strategy, batching and proof-producing readings."),
 ("06-parameter-free-readers","Parameter-Free Polymorphism and the Ordinal of Query Computations",
@@ -29,13 +29,13 @@ def textbox(p, rect, text, size=12, font="hebo", color=ink):
         raise ValueError(f"text overflow: {text}")
 def rule(p,y): p.draw_line(fitz.Point(58,y),fitz.Point(W-58,y),color=ink,width=.65)
 p=out.new_page(width=W,height=H)
-textbox(p,(58,68,W-58,105),"RESEARCH EDITION   /   DECEMBER 2026",11,"hebo",accent)
+textbox(p,(58,68,W-58,105),"RESEARCH EDITION   /   JANUARY 2027",11,"hebo",accent)
 rule(p,114)
 textbox(p,(58,182,W-58,375),"Ordinal Analysis\nof Finite-Order\nArithmetic",38,"hebo")
 textbox(p,(60,400,W-60,465),"Clocks, algebras and ordinal operators",19,"hebo",muted)
 textbox(p,(60,514,W-60,550),"Mira",20,"hebo")
 textbox(p,(60,625,W-60,704),"Seven articles relating distinct constructions of the finite-order arithmetic ordinals, structural benchmarks and effective proof reductions.",14,"helv",muted)
-textbox(p,(60,713,W-60,768),"Mira posed and directed the research. OpenAI assistants developed mathematical arguments, formalizations and the exposition; Claude and Gemini supplied reviews; Claude also contributed an introduction draft. Article 7 identifies the verification scope.",9,"helv",muted)
+textbox(p,(60,713,W-60,768),"Mira posed and directed the research. OpenAI assistants developed mathematical arguments, formalizations and the exposition; Claude and Gemini supplied reviews; Claude also contributed an introduction draft. A separate formalization supplement identifies the verification scope.",9,"helv",muted)
 rule(p,773)
 textbox(p,(58,786,W-58,812),"Collected manuscripts  |  Linked contents and individual article bookmarks",9,"helv",muted)
 p=out.new_page(width=W,height=H)
